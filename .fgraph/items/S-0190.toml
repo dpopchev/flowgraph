@@ -85,3 +85,8 @@ task = "T-0863"
 text = "red: exit 1"
 noted = 2026-11-27 13:52:03+00:00
 task = "T-0871"
+
+[[progress]]
+text = "before the two fixes: the check prints 1 failed, 1004 passed (tests/task/test_task_remove.py::test_a_task_in_backlog_is_removed_with_its_reason_its_check_and_its_time_to_the_second expects \"make test\", the check is RedFirst) and pyright 2 errors (that file, tests/status/test_document.py:27)"
+noted = 2026-11-27 14:28:52+00:00
+task = "T-0872"

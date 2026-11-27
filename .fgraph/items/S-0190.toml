@@ -50,3 +50,8 @@ description = "Change README.md and docs/domain-model.md only; find each passage
 check = "grep -q -- '--guard' README.md && grep -q -- '--guard' docs/domain-model.md && grep -q 'RedFirst' docs/domain-model.md && grep -q 'guard = true' docs/domain-model.md"
 expected_output = "changed: README.md, in the paragraph on the check of a Task, and docs/domain-model.md, in the passage on the check of a Task and in Persistence, say that fgraph add task --check COMMAND --guard adds a Task whose check is meant to pass on its first run; that the check of a Task is one of RedFirst, Guard or NoCheck (src/flowgraph/task/check.py), carried by every move and by an amend; that the file keeps guard = true only for a guard, so a file written before reads its check as RedFirst; and that fgraph show lists guard yes under it, its JSON and the brief JSON give guard"
 created = 2026-11-27 13:12:58+00:00
+
+[[progress]]
+text = "red: exit 1 (8 marked tests fail on their values under --runxfail; argparse refuses --guard with exit 2)"
+noted = 2026-11-27 13:18:41+00:00
+task = "T-0863"

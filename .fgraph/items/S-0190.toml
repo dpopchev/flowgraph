@@ -69,3 +69,8 @@ started = 2026-11-27 13:51:17+00:00
 text = "red: exit 1 (8 marked tests fail on their values under --runxfail; argparse refuses --guard with exit 2)"
 noted = 2026-11-27 13:18:41+00:00
 task = "T-0863"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-11-27 13:52:03+00:00
+task = "T-0871"

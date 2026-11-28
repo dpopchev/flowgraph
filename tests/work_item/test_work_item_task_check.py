@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from flowgraph.criterion import make_commit, make_scenario
-from flowgraph.task import make_task, make_task_id
+from flowgraph.task import NO_CHECK, make_task, make_task_id
 from flowgraph.work_item import (
     WorkItemState,
     append_task,
@@ -70,7 +70,7 @@ def test_a_task_with_its_check_reads_back_whole_in_any_state(
 def test_a_file_whose_task_holds_no_check_reads_with_none(tmp_path: Path) -> None:
     (tmp_path / "items").mkdir()
     (tmp_path / "items" / "CH-0001.toml").write_text(OLD, encoding="utf-8")
-    assert read_work_item(tmp_path, ID).tasks[0].check is None
+    assert read_work_item(tmp_path, ID).tasks[0].check == NO_CHECK
 
 
 def test_the_detail_of_a_work_item_lists_the_check_of_its_task(tmp_path: Path) -> None:

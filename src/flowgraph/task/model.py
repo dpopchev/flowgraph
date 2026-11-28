@@ -8,6 +8,7 @@ from datetime import datetime
 from typing import assert_never
 
 from flowgraph.criterion import Evidence, evidence_text, said
+from flowgraph.task.check import NO_CHECK, TaskCheck, check_command, is_guard, make_check
 from flowgraph.task.id import TaskId, task_id_text
 
 
@@ -20,7 +21,7 @@ class Task:
     expected_output: str
     description: str
     created: datetime
-    check: str | None = None
+    check: TaskCheck = NO_CHECK
 
 
 @dataclass(frozen=True)
@@ -33,7 +34,7 @@ class StartedTask:
     description: str
     created: datetime
     started: datetime
-    check: str | None = None
+    check: TaskCheck = NO_CHECK
 
 
 @dataclass(frozen=True)
@@ -49,7 +50,7 @@ class BlockedTask:
     reason: str
     since: datetime
     waiting_on: str
-    check: str | None = None
+    check: TaskCheck = NO_CHECK
 
 
 @dataclass(frozen=True)
@@ -64,7 +65,7 @@ class CompletedTask:
     started: datetime
     completed: datetime
     commit: Evidence
-    check: str | None = None
+    check: TaskCheck = NO_CHECK
 
 
 @dataclass(frozen=True)
@@ -78,7 +79,7 @@ class RemovedTask:
     created: datetime
     removed: datetime
     reason: str
-    check: str | None = None
+    check: TaskCheck = NO_CHECK
 
 
 # A Task in any of its states, as the file of its Story keeps it.
@@ -102,6 +103,7 @@ class TaskRow:
     reason: str = ""
     waiting_on: str = ""
     check: str = ""
+    guard: bool = False
 
 
 class TaskNotFoundError(Exception):
@@ -159,14 +161,15 @@ def make_task(
     description: str,
     created: datetime,
     check: str | None = None,
+    guard: bool = False,
 ) -> Task:
     """A Task in Backlog, its created time kept to the second, with the command that checks it.
 
     Raises EmptyPartError when the title or the expected output is blank, or the check is given
-    and blank.
+    and blank, and GuardError when a guard is given with no check.
     """
     parts = said("title", title), said("output", expected_output)
-    kept = None if check is None else said("check", check)
+    kept = make_check(check, guard)
     return Task(task_id, *parts, description, created.replace(microsecond=0), kept)
 
 
@@ -198,7 +201,8 @@ def row_of(task: TaskState) -> TaskRow:
         task.expected_output,
         task.description,
         task_state_name(task),
-        check=task.check or "",
+        check=check_command(task.check) or "",
+        guard=is_guard(task.check),
     )
     match task:
         case Task() | StartedTask():

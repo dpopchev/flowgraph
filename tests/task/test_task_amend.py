@@ -9,6 +9,8 @@ from flowgraph.criterion import EmptyPartError, make_commit
 from flowgraph.task import (
     BlockedError,
     CompletedAlreadyError,
+    Guard,
+    RedFirst,
     StartedAlreadyError,
     TaskAmendment,
     TaskRemovedError,
@@ -37,7 +39,7 @@ DONE = completed(BEGUN, ON, make_commit("abc1234"))
     [
         (TaskAmendment(title="another"), replace(TASK, title="another")),
         (TaskAmendment(expected_output="another"), replace(TASK, expected_output="another")),
-        (TaskAmendment(check="make lint"), replace(TASK, check="make lint")),
+        (TaskAmendment(check="make lint"), replace(TASK, check=RedFirst("make lint"))),
         (TaskAmendment(description="why"), replace(TASK, description="why")),
     ],
     ids=["title", "output", "check", "description"],
@@ -77,7 +79,7 @@ def test_a_blank_title_output_or_check_is_refused_naming_it(
 
 def test_a_check_given_to_a_task_that_held_none_is_kept() -> None:
     bare = make_task(ID, "a task", "an output", "", CREATED)
-    assert amended(bare, TaskAmendment(check="make lint")).check == "make lint"
+    assert amended(bare, TaskAmendment(check="make lint")).check == RedFirst("make lint")
 
 
 @pytest.mark.parametrize(
@@ -95,3 +97,13 @@ def test_a_task_that_is_not_in_backlog_is_refused_with_its_whole_line(
 ) -> None:
     with pytest.raises(error, match=f"^{line}$"):
         amended(task, TaskAmendment(title="another"))
+
+
+def test_an_amend_of_the_title_of_a_guard_keeps_the_guard() -> None:
+    guard = make_task(ID, "a task", "an output", "", CREATED, "make test", guard=True)
+    assert amended(guard, TaskAmendment(title="another")).check == Guard("make test")
+
+
+def test_an_amend_giving_a_check_to_a_guard_gives_a_guard() -> None:
+    guard = make_task(ID, "a task", "an output", "", CREATED, "make test", guard=True)
+    assert amended(guard, TaskAmendment(check="make lint")).check == Guard("make lint")

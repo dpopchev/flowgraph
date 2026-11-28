@@ -7,7 +7,7 @@ realizes = 2
 complexity = "medium"
 created = 2026-11-27 12:05:48+00:00
 started = 2026-11-27 13:16:26+00:00
-agent = "sonnet-s190c"
+agent = "sonnet-s190d"
 
 [criterion]
 given = "a Task whose check is meant to pass on its first run"

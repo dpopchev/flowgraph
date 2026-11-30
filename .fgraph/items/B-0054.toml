@@ -1,0 +1,10 @@
+id = "B-0054"
+state = "backlog"
+title = "Cut the directories that hold no record which fgraph --dir reads as an empty record, and would write into, from every one to none"
+description = "Seen on 2026-11-30 by two planning subagents while B-0045 was reproduced in a throwaway repository: the read was run, the write into DIR/items is read from the code and not run. It is apart from B-0045, whose one meaning of --dir does not need it. skills/intake/scripts/check-intake.sh of ~/.claude works today only through this: it runs fgraph -d DIR init and then writes its config and items into DIR itself."
+created = 2026-11-30 12:25:36+00:00
+filed_during = "B-0045"
+
+[criterion]
+observed = "fgraph --dir DIR status, DIR a directory that is no record, as the DIR given to fgraph -d DIR init, which makes the record in DIR/.fgraph, exits 0 and prints backlog (0) and completed (0), with no word that DIR holds no record; locate of src/flowgraph/record/location.py takes any directory given, so a write given -d DIR would be made in DIR/items"
+expected = "a --dir that names a directory holding no record is refused in one line that names it, nothing read and nothing written"

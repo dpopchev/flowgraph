@@ -50,3 +50,8 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: Choices taken where the Decision is silent: (1) the words are matched exactly as Tasks write them, Out of bounds: with a capital O and the colon; out of bounds: in lower case, or the words without the colon, are not cut; (2) each of the three texts (title, output, description) is cut at its own first occurrence, so a title or an output holding the words loses what follows them too; (3) the cut is made in files_not_named alone, so the three readers (fgraph complete through check_files_named, fgraph commit through commit_task, fgraph brief --not-named through not_named_of) take it with no change, and path_words keeps its contract. Tasks filed before the fix keep their directory words and are read by the new rule once it lands."
 noted = 2026-11-30 12:58:18+00:00
 mark = "open"
+
+[[progress]]
+text = "red: exit 0 (check passes with the three marked tests xfailed; under --runxfail complete/commit exit 0 and brief prints nothing, the guard passes)"
+noted = 2026-11-30 19:14:46+00:00
+task = "T-0966"

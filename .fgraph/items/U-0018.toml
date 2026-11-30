@@ -9,6 +9,11 @@ completed = 2026-11-30 20:20:44+00:00
 agent = "haiku-u0018"
 commit = "d81816b6"
 
+[verified]
+answer = "yes"
+text = "Run on main at e36353b7, after the landing at d81816b6: time uv run fgraph status on the record of flowgraph took 2.4 s (about 40 s before; cProfile of 2026-11-30 had 16,575 reads of item files in check_relations); uv run pytest tests/functional/test_reads_once.py printed 3 passed; make check with TMPDIR outside every work tree printed 5890 passed in 527.67s and [DONE] all checks passed, exit 0; git status clean."
+on = 2026-11-30 20:31:08+00:00
+
 [criterion]
 given = "a record of many work items under many Features"
 when = "any fgraph command runs"

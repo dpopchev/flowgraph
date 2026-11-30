@@ -3,3 +3,6 @@ enabled = true
 parallel = 5
 driver = "agent"
 merge = "merge-commit"
+
+[status]
+backlog = 1

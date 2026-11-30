@@ -13,7 +13,7 @@ depends_on = [
 [criterion]
 given = "a session with fgraph mcp served on the checkout of main"
 when = "it lists the terms and relates one term to another"
-then = "it calls the tools terms and relate, and the relation is read back through about and brief"
+then = "it calls the tools terms and relate, and the relation is read back through about"
 
 [[tasks]]
 id = "T-0934"

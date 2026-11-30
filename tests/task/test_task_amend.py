@@ -32,6 +32,8 @@ ID = make_task_id(1)
 TASK = make_task(ID, "a task", "an output", "how", CREATED, "make test")
 BEGUN = started(TASK, ON)
 DONE = completed(BEGUN, ON, make_commit("abc1234"))
+HELD = blocked(BEGUN, "no key", "developer", ON)
+BACKLOG_ALONE = "its title, its output and its check are amended in Backlog alone"
 
 
 @pytest.mark.parametrize(
@@ -85,8 +87,12 @@ def test_a_check_given_to_a_task_that_held_none_is_kept() -> None:
 @pytest.mark.parametrize(
     ("task", "error", "line"),
     [
-        (BEGUN, StartedAlreadyError, "T-0001 is started already"),
-        (blocked(BEGUN, "no key", "developer", ON), BlockedError, "T-0001 is blocked"),
+        (BEGUN, StartedAlreadyError, f"T-0001 is started: {BACKLOG_ALONE}"),
+        (
+            blocked(BEGUN, "no key", "developer", ON),
+            BlockedError,
+            f"T-0001 is blocked: {BACKLOG_ALONE}",
+        ),
         (DONE, CompletedAlreadyError, "T-0001 is completed already"),
         (removed(TASK, "not needed", ON), TaskRemovedError, "T-0001 is removed already"),
     ],
@@ -107,3 +113,32 @@ def test_an_amend_of_the_title_of_a_guard_keeps_the_guard() -> None:
 def test_an_amend_giving_a_check_to_a_guard_gives_a_guard() -> None:
     guard = make_task(ID, "a task", "an output", "", CREATED, "make test", guard=True)
     assert amended(guard, TaskAmendment(check="make lint")).check == Guard("make lint")
+
+
+@pytest.mark.parametrize(
+    ("task", "expected"),
+    [(BEGUN, replace(BEGUN, description="why")), (HELD, replace(HELD, description="why"))],
+    ids=["started", "blocked"],
+)
+def test_the_description_of_a_started_or_blocked_task_is_rewritten(
+    task: TaskState, expected: TaskState
+) -> None:
+    assert amended(task, TaskAmendment(description="why")) == expected
+
+
+@pytest.mark.parametrize("task", [BEGUN, HELD], ids=["started", "blocked"])
+def test_a_blank_description_clears_that_of_a_started_or_blocked_task(task: TaskState) -> None:
+    assert amended(task, TaskAmendment(description=" ")).description == ""
+
+
+@pytest.mark.parametrize("task", [BEGUN, HELD], ids=["started", "blocked"])
+@pytest.mark.parametrize(
+    "amendment",
+    [TaskAmendment(expected_output="x"), TaskAmendment(check="make lint")],
+    ids=["output", "check"],
+)
+def test_an_output_or_a_check_given_to_a_started_or_blocked_task_is_refused(
+    task: TaskState, amendment: TaskAmendment
+) -> None:
+    with pytest.raises((StartedAlreadyError, BlockedError), match=BACKLOG_ALONE):
+        amended(task, amendment)

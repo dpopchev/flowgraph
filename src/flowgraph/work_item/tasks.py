@@ -1,7 +1,8 @@
 """The moves of a Task inside its work item: only a started work item moves its Tasks.
 
 No Task of a blocked work item moves: each move is refused naming the block. The amend of a Task
-in Backlog is here too, though it is no move: it takes the work items that take a new Task.
+of a Task is here too, though it is no move: it takes the work items that take a new Task, and
+a started or blocked Task takes its description with a deviation, kept on the work item.
 """
 
 from dataclasses import replace
@@ -9,12 +10,15 @@ from datetime import datetime
 from typing import assert_never
 
 from flowgraph.criterion import Evidence
+from flowgraph.knowledge import KnowledgeLine
 from flowgraph.task import (
     BlockedError,
+    BlockedTask,
     CompletedAlreadyError,
     ItemInBacklogError,
     NotBlockedError,
     NotStartedError,
+    StartedTask,
     Task,
     TaskAmendment,
     TaskId,
@@ -28,7 +32,7 @@ from flowgraph.task import (
     task_of,
     unblocked_among,
 )
-from flowgraph.work_item.amend import NoPartError
+from flowgraph.work_item.amend import NoPartError, check_deviation
 from flowgraph.work_item.id import work_item_id_text
 from flowgraph.work_item.model import (
     BlockedWorkItem,
@@ -39,6 +43,7 @@ from flowgraph.work_item.model import (
     StartedWorkItem,
     WorkItem,
     WorkItemState,
+    noted_work_item,
 )
 
 
@@ -101,31 +106,48 @@ def blocked_task(
             assert_never(unreachable)
 
 
-def _amended_named(task: TaskState, amendment: TaskAmendment) -> Task:
-    """The Task amended, once its state has passed; NoPartError when the amendment is empty."""
+def _amended_named(
+    task: TaskState, amendment: TaskAmendment, deviation: KnowledgeLine | None
+) -> Task | StartedTask | BlockedTask:
+    """The Task amended, once its state has passed and its deviation been checked.
+
+    Raises NoPartError when the amendment is empty, as the last of the refusals.
+    """
     new = amended(task, amendment)
+    started = isinstance(task, StartedTask | BlockedTask)
+    check_deviation(task_id_text(task.id), started, deviation)
     if amendment == TaskAmendment():
         raise NoPartError(f"amend rewrites no part of {task_id_text(task.id)}: name one")
     return new
 
 
-def amended_task(item: WorkItemState, task_id: TaskId, amendment: TaskAmendment) -> OpenWorkItem:
-    """The work item with its Task in Backlog of that id amended, in the place it had.
+def amended_task(
+    item: WorkItemState,
+    task_id: TaskId,
+    amendment: TaskAmendment,
+    deviation: KnowledgeLine | None = None,
+) -> OpenWorkItem:
+    """The work item with its Task of that id amended, in the place it had.
 
-    A work item in Backlog, started or blocked takes it, as it takes a new Task. Raises
-    TaskNotFoundError when the item holds no such Task, the refusal of `amended` for a Task that
-    is not in Backlog, CompletedAlreadyError when the item is completed, RemovedAlreadyError
-    when it is removed and NoPartError when the amendment names no part.
+    A work item in Backlog, started or blocked takes it, as it takes a new Task. A Task in Backlog
+    is amended without a deviation; a started or blocked one with its description alone and its
+    deviation, kept on the work item after the lines it had. Raises TaskNotFoundError when the
+    item holds no such Task, the refusal of `amended` for a Task that is not in Backlog,
+    DeviationError when a started Task has no deviation or one in Backlog has one,
+    CompletedAlreadyError when the item is completed, RemovedAlreadyError when it is removed and
+    NoPartError when the amendment names no part.
     """
     task = task_of(item.tasks, task_id)
     named = task_id_text(task_id)
     match item:
         case WorkItem():
-            new = _amended_named(task, amendment)
+            new = _amended_named(task, amendment, deviation)
             return replace(item, tasks=tuple(new if t.id == task_id else t for t in item.tasks))
         case StartedWorkItem() | BlockedWorkItem():
-            new = _amended_named(task, amendment)
-            return replace(item, tasks=tuple(new if t.id == task_id else t for t in item.tasks))
+            new = _amended_named(task, amendment, deviation)
+            tasks = tuple(new if t.id == task_id else t for t in item.tasks)
+            held = replace(item, tasks=tasks)
+            return held if deviation is None else noted_work_item(held, deviation)
         case CompletedWorkItem():
             raise CompletedAlreadyError(f"{named} is completed already")
         case RemovedWorkItem():

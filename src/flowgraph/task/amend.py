@@ -1,6 +1,10 @@
-"""The amend of a Task in Backlog, part by part: it is no move, the Task stays in Backlog."""
+"""The amend of a Task, part by part: it is no move, the Task stays in its state.
 
-from dataclasses import dataclass
+A Task in Backlog takes every part; a started or blocked one takes its description alone, its
+title, its output and its check being amended in Backlog alone.
+"""
+
+from dataclasses import dataclass, replace
 from typing import assert_never
 
 from flowgraph.task.check import check_command, is_guard
@@ -19,6 +23,8 @@ from flowgraph.task.model import (
     make_task,
 )
 
+ALONE = "its title, its output and its check are amended in Backlog alone"
+
 
 @dataclass(frozen=True)
 class TaskAmendment:
@@ -35,30 +41,46 @@ def _given[T](part: T | None, was: T) -> T:
     return was if part is None else part
 
 
-def amended(task: TaskState, amendment: TaskAmendment) -> Task:
-    """The Task in Backlog rebuilt with the parts given, each other part as it was.
+def _description(amendment: TaskAmendment, was: str) -> str:
+    """The description given, or the one the Task had; a blank one clears it."""
+    description = _given(amendment.description, was)
+    return description if description.strip() else ""
 
-    A blank description clears it. Raises EmptyPartError when a title, an output or a check given
-    is blank, StartedAlreadyError when the Task is started, BlockedError when it is blocked,
-    CompletedAlreadyError when it is completed and TaskRemovedError when it is removed.
+
+def _backlog_alone(amendment: TaskAmendment) -> bool:
+    """True when the amendment names a part that only a Task in Backlog takes."""
+    parts = (amendment.title, amendment.expected_output, amendment.check)
+    return any(part is not None for part in parts)
+
+
+def amended(task: TaskState, amendment: TaskAmendment) -> Task | StartedTask | BlockedTask:
+    """The Task rebuilt in its own state with the parts given, each other part as it was.
+
+    A blank description clears it. A started or blocked Task takes its description alone. Raises
+    EmptyPartError when a title, an output or a check given is blank, StartedAlreadyError when a
+    started Task is given another part, BlockedError when a blocked one is, CompletedAlreadyError
+    when it is completed and TaskRemovedError when it is removed.
     """
     named = task_id_text(task.id)
     match task:
         case Task():
-            description = _given(amendment.description, task.description)
             return make_task(
                 task.id,
                 _given(amendment.title, task.title),
                 _given(amendment.expected_output, task.expected_output),
-                description if description.strip() else "",
+                _description(amendment, task.description),
                 task.created,
                 _given(amendment.check, check_command(task.check)),
                 is_guard(task.check),
             )
         case StartedTask():
-            raise StartedAlreadyError(f"{named} is started already")
+            if _backlog_alone(amendment):
+                raise StartedAlreadyError(f"{named} is started: {ALONE}")
+            return replace(task, description=_description(amendment, task.description))
         case BlockedTask():
-            raise BlockedError(f"{named} is blocked")
+            if _backlog_alone(amendment):
+                raise BlockedError(f"{named} is blocked: {ALONE}")
+            return replace(task, description=_description(amendment, task.description))
         case CompletedTask():
             raise CompletedAlreadyError(f"{named} is completed already")
         case RemovedTask():

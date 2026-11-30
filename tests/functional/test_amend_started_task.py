@@ -148,7 +148,6 @@ def test_a_title_or_an_output_is_refused_naming_the_three_parts(
     )
 
 
-@XFAIL
 def test_a_description_without_a_deviation_is_refused(tmp_path: Path) -> None:
     amend = ["amend", "T-0001", "--description", "a new how"]
     assert refusal(runs(tmp_path, *STARTED, amend)) == (

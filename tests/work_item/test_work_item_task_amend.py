@@ -6,6 +6,7 @@ from datetime import UTC, datetime
 import pytest
 
 from flowgraph.criterion import make_commit, make_scenario
+from flowgraph.knowledge import DEVIATION, make_knowledge_line
 from flowgraph.task import (
     CompletedAlreadyError,
     StartedAlreadyError,
@@ -17,6 +18,7 @@ from flowgraph.task import (
     started,
 )
 from flowgraph.work_item import (
+    DeviationError,
     NoPartError,
     RemovedAlreadyError,
     WorkItem,
@@ -52,6 +54,8 @@ COMPLETED = completed_work_item(replace(STARTED, tasks=(DONE,)), ON, make_commit
 REMOVED = removed_work_item(BACKLOG, "filed by mistake", ON)
 AMENDMENT = TaskAmendment(title="a new title")
 AMENDED = replace(OTHER, title="a new title")
+HOW = TaskAmendment(description="a new how")
+LINE = make_knowledge_line(DEVIATION, "the description names one more file", ON)
 
 
 @pytest.mark.model
@@ -73,8 +77,9 @@ def test_a_task_in_backlog_of_a_blocked_work_item_is_amended_and_every_other_par
 
 @pytest.mark.model
 def test_the_started_task_of_a_started_work_item_is_refused() -> None:
-    with pytest.raises(StartedAlreadyError, match=r"^T-0001 is started already$"):
-        amended_task(STARTED, FIRST, AMENDMENT)
+    alone = "its title, its output and its check are amended in Backlog alone"
+    with pytest.raises(StartedAlreadyError, match=f"^T-0001 is started: {alone}$"):
+        amended_task(STARTED, FIRST, AMENDMENT, LINE)
 
 
 @pytest.mark.model
@@ -96,9 +101,33 @@ def test_an_amendment_of_no_part_is_refused_naming_the_task() -> None:
 
 
 @pytest.mark.model
-def test_the_state_is_refused_before_the_missing_part() -> None:
-    with pytest.raises(StartedAlreadyError):
+def test_a_started_task_given_no_part_and_no_deviation_asks_for_the_deviation() -> None:
+    with pytest.raises(DeviationError, match=r"^T-0001 is started: amend it with --deviation"):
         amended_task(STARTED, FIRST, TaskAmendment())
+
+
+@pytest.mark.model
+@pytest.mark.parametrize("item", [STARTED, BLOCKED], ids=["started", "blocked"])
+def test_the_started_task_is_amended_with_a_deviation_kept_last_on_the_work_item(
+    item: WorkItemState,
+) -> None:
+    amended = amended_task(item, FIRST, HOW, LINE)
+    assert (amended.tasks[0], amended.knowledge[-1]) == (
+        replace(started(TASK, ON), description="a new how"),
+        LINE,
+    )
+
+
+@pytest.mark.model
+def test_a_started_task_given_a_description_and_no_deviation_is_refused() -> None:
+    with pytest.raises(DeviationError, match=r"^T-0001 is started: amend it with --deviation"):
+        amended_task(STARTED, FIRST, HOW)
+
+
+@pytest.mark.model
+def test_a_task_in_backlog_given_a_deviation_is_refused() -> None:
+    with pytest.raises(DeviationError, match=r"^T-0002 is in Backlog: it has no agreed plan"):
+        amended_task(STARTED, SECOND, AMENDMENT, LINE)
 
 
 @pytest.mark.model

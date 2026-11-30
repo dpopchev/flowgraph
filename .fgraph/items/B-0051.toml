@@ -15,3 +15,8 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: Not planned: its expected offers two fixes and the record holds no decision between them (no finding is filed on B-0051 for the choice, though the note left it open): (a) --not-named says which tree it read, a line beside the list; (b) it lists the dirty paths of both trees. They are different work, and (b) is what criterion 1 of F-0038 (B-0049) asks of --not-named, so under (b) B-0051 and the brief part of B-0049 are one change (see the open of B-0049, point 2). Leading: (b), with each path of the checkout said with its tree on the error output and the output left as it is -- a lane goes on when --not-named prints nothing (/home/dimitar/.claude/agents/lane.md, step 4), and test_run_on_main_it_lists_the_files_of_the_worktree of tests/functional/test_brief_not_named.py holds the output of a run on main to the files of the worktree alone. (a) is the answer if the developer wants --not-named to stay the read of one tree. Under either, the words 'Run on main or in the worktree it reads the worktree' of README.md and 'read from main or from the worktree' of docs/domain-model.md change, and tests/brief/test_not_named.py and tests/functional/test_brief_not_named.py are the test files of the change. Complexity is an estimate under the leading option."
 noted = 2026-11-30 09:13:55+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-11-30: fgraph brief ID --not-named lists the dirty paths of both trees, those of the checkout of main on the error output, its output left as it is."
+noted = 2026-11-30 09:55:07+00:00

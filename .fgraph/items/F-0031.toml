@@ -14,3 +14,11 @@ kind = "finding"
 text = "Open, for the developer, asked with the draft of 2026-11-25 and not answered: the first pass has a blocked state require an edge of relation/depends.py. Today --waiting-on is a text that is not blank, and README.md blocks on developer, the reviewer and the sponsor; a required edge to an item refuses each of those. The reading of the coordinator, the smaller: waiting_on stays a text, and no work item is filed for it. If the developer wants the edge, it is a Story of its own, a change of what fgraph block takes."
 noted = 2026-11-25 09:04:14+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-11-30: what a block waits on stays a text that is not blank, as developer or the reviewer; no edge to an item is required and no work item is filed for one."
+noted = 2026-11-30 12:58:56+00:00
+supersedes = [
+    "F-0031#1",
+]

@@ -7,5 +7,5 @@ criteria = [
     "an agent that keeps a note through the tool note can give it every option of fgraph note: standing, open, about, governs and supersedes",
     "a coordinator files a plan through tools: add of each kind, amend, remove and reorder",
     "an agent closes and configures a record through the tools release, goal, config show and config set",
-    "an agent writes a term and a relation through the tools terms and relate, on main alone",
+    "an agent lists the terms through the tool terms and writes a relation through the tool relate, on main alone",
 ]

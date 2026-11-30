@@ -1,7 +1,9 @@
 """The files a commit may change: those the brief of a Task names.
 
 The brief of a Task -- its title, its expected output and its description -- names the files its
-commit may change (S-0142, the scope rule 1 of board 1); the rule reads words, not intent.
+commit may change (S-0142, the scope rule 1 of board 1); the rule reads words, not intent. A text
+is read up to the words Out of bounds: alone, so a file put out of bounds after them is not named
+(B-0053).
 """
 
 import re
@@ -24,6 +26,8 @@ class FilesNotNamedError(ValueError):
     """A completion at a commit that changed a file its brief does not name; lists each file."""
 
 
+# The words that end what a text names: a text is read up to the first of them, alone (B-0053).
+OUT_OF_BOUNDS = "Out of bounds:"
 _OPENING = "([{<\"'`"
 _CLOSING = ")]}>\"'`,;:.!?"
 _LINE_OR_TEST = re.compile(r":(?=[0-9:])")
@@ -45,8 +49,10 @@ def files_not_named(changed: Iterable[str], brief: Iterable[str]) -> list[str]:
     """The files, in the order given, that no text of the brief names.
 
     A file, as git writes it, is named when a word of a text equals it, or ends in / and starts it.
+    Each text is read up to its first OUT_OF_BOUNDS, alone; a text without it is read whole
+    (B-0053).
     """
-    words = frozenset().union(*(path_words(text) for text in brief))
+    words = frozenset().union(*(path_words(text.partition(OUT_OF_BOUNDS)[0]) for text in brief))
     directories = tuple(word for word in words if word.endswith("/"))
     return [file for file in changed if file not in words and not file.startswith(directories)]
 

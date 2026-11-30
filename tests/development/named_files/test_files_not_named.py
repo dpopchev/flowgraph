@@ -22,6 +22,7 @@ NAMED = [
     ("src/a.py:12", "src/a.py"),
     ("src/a.py::test_x", "src/a.py"),
     ("`src/a.py:12`,", "src/a.py"),
+    ("changed: src/a.py Out of bounds: src/b.py", "src/a.py"),
 ]
 
 NOT_NAMED = [
@@ -37,6 +38,9 @@ NOT_NAMED = [
     ("src/*.py", "src/a.py"),
     ("src\\a.py", "src/a.py"),
     ("./ / .", "a.txt"),
+    ("a title Out of bounds: tests/unit/", "tests/unit/a/test_x.py"),
+    ("an output Out of bounds: src/a.py", "src/a.py"),
+    ("changed: src/a.py Out of bounds: src/b.py", "src/b.py"),
 ]
 
 
@@ -63,6 +67,11 @@ def test_a_file_named_in_one_text_of_three_is_named_whichever_text_holds_it(plac
     brief = ["a title", "an output", "a description"]
     brief[place] = "src/a.py"
     assert files_not_named(["src/a.py"], brief) == []
+
+
+def test_the_words_out_of_bounds_cut_their_own_text_alone() -> None:
+    brief = ["Out of bounds: src/b.py", "changed: src/a.py"]
+    assert files_not_named(["src/a.py", "src/b.py"], brief) == ["src/b.py"]
 
 
 def test_no_file_changed_gives_no_file() -> None:

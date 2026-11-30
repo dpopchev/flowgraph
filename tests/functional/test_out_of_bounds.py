@@ -42,9 +42,6 @@ COMMIT_LINE = (
 )
 DIRECTORY = "src/"
 OUTSIDE = "Change src/named.py alone. Out of bounds: every file under " + DIRECTORY
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="B-0053: a directory put out of bounds names every file under it"
-)
 
 
 @dataclass(frozen=True)
@@ -167,7 +164,6 @@ class TestAFileUnderADirectoryPutOutOfBounds:
     def worktree(self, tmp_path: Path) -> Path:
         return started_task(tmp_path, "changed: src/named.py", description=OUTSIDE)
 
-    @XFAIL
     def test_complete_is_refused_naming_the_file_under_the_directory(self, worktree: Path) -> None:
         sha = committed(worktree, "src/named.py", "src/other.py")
         refused = complete(worktree, sha)
@@ -176,13 +172,11 @@ class TestAFileUnderADirectoryPutOutOfBounds:
             [LINE.format(sha=sha, files="src/other.py")],
         )
 
-    @XFAIL
     def test_commit_is_refused_naming_the_file_under_the_directory(self, worktree: Path) -> None:
         changed(worktree, "src/named.py", "src/other.py")
         refused = commit(worktree, *MESSAGE)
         assert (refused.status, last_line(refused)) == (2, [COMMIT_LINE])
 
-    @XFAIL
     def test_brief_not_named_lists_the_file_under_the_directory(self, worktree: Path) -> None:
         changed(worktree, "src/named.py", "src/other.py")
         assert not_named(worktree).out == "src/other.py\n"

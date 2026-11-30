@@ -27,6 +27,8 @@ NOT_NAMED = (
     "{task} cannot commit: its brief does not name {files} -- nothing is committed; "
     "take each back or have the brief name it"
 )
+# The ids a commit of the work of a Task ends with, which the red proof finds it by (B-0047).
+CITED = "({item}, {task})"
 
 
 class CommitTaskError(ValueError):
@@ -55,6 +57,6 @@ def commit_task(item: str, message: str, store: Store, record: Path, open_git: O
     unnamed = files_not_named(files, (task.title, task.expected_output, task.description))
     if unnamed:
         raise CommitTaskError(NOT_NAMED.format(task=name, files=", ".join(unnamed)))
-    ids = f"{work_item_id_text(holder.id)}, {name}"
-    sha = work_tree.commit_files([Path(file) for file in files], f"{text} ({ids})")
+    ids = CITED.format(item=work_item_id_text(holder.id), task=name)
+    sha = work_tree.commit_files([Path(file) for file in files], f"{text} {ids}")
     return Said(f"committed {name} of {work_item_id_text(holder.id)} at {sha}\n")

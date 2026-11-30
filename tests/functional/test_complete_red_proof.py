@@ -31,7 +31,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-XFAIL = pytest.mark.xfail(strict=True, reason="B-0047: fgraph complete runs no red proof")
 WAY_OUT = "if it is a guard, remove T-0001 and add it again with fgraph add task --guard"
 
 
@@ -137,7 +136,6 @@ class TestATaskWhoseCheckHeldBeforeItsFirstWorkCommit:
         before = git(worktree, "rev-parse", "HEAD")
         return Refused(worktree, first, before, complete(worktree, "T-0001", first))
 
-    @XFAIL
     def test_complete_exits_with_two_and_names_the_check_the_commit_and_the_way_out(
         self, held: Refused
     ) -> None:
@@ -147,11 +145,9 @@ class TestATaskWhoseCheckHeldBeforeItsFirstWorkCommit:
         )
         assert (held.refused.status, held.refused.err.splitlines()[-1:]) == (2, [said])
 
-    @XFAIL
     def test_the_task_stays_started(self, held: Refused) -> None:
         assert f"  S-0001  0/1 T  {TITLE}\n" in fgraph(["status"], held.worktree).out
 
-    @XFAIL
     def test_nothing_is_written(self, held: Refused) -> None:
         assert git(held.worktree, "rev-parse", "HEAD") == held.before
 

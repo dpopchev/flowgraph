@@ -15,7 +15,10 @@ class CheckError(ValueError):
 
 
 class TaskCheckError(Exception):
-    """A Task completed while its check fails; names the Task, the command and its status."""
+    """A Task completed while its check fails, or whose check held before its work (B-0047).
+
+    Names the Task and the command, and the status it exited with or the first work commit.
+    """
 
 
 def check_task_passes(task: str, check: str | None, directory: Path, run_check: RunGate) -> None:

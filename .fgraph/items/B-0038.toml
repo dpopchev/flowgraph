@@ -10,6 +10,11 @@ agent = "haiku-b0038"
 commit = "5ea5cbe4"
 filed_during = "Q-0002"
 
+[verified]
+answer = "yes"
+text = "Run on main at 29d0e78c, after the landing at 5ea5cbe4, in a throwaway record under local/scratch with git given no identity (GIT_AUTHOR_*, GIT_COMMITTER_* and EMAIL unset, HOME and XDG_CONFIG_HOME an empty folder, GIT_CONFIG_NOSYSTEM=1): fgraph add story T exited 2 printing its usage line and 'fgraph: error: git has no identity to commit with: set user.name and user.email', no line of git; HEAD did not move, .fgraph/items held no file and git status was clean: nothing written."
+on = 2026-11-30 23:20:35+00:00
+
 [criterion]
 observed = "seen by the subagent of Q-0002 on 2026-11-25 in a throwaway repository with no git identity in the environment and none configured: a write of fgraph exits 2 and the last line of its error output is the line of git, fatal: empty ident name ... not allowed, so a tool of fgraph mcp returns that line as its refusal"
 expected = "the write exits 2 with one line of fgraph that says git has no identity to commit with and names user.name and user.email, nothing written"

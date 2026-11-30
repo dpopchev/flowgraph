@@ -11,6 +11,11 @@ completed = 2026-11-30 08:31:31+00:00
 agent = "sonnet-s190e"
 commit = "e5e44a06"
 
+[verified]
+answer = "yes"
+text = "Run on 2026-11-30 with main at bc0fca00 (the landing e5e44a06), in a throwaway repository under local/scratch/s190, the development on, identity from the environment. fgraph add task \"a title\" --parent S-0001 --output \"changed: work.txt\" --check true --guard printed: added T-0001 to S-0001. fgraph show S-0001 listed: guard            yes; its JSON gave {\"id\":\"T-0001\",\"check\":\"true\",\"guard\":true}. After fgraph start S-0001, fgraph start T-0001 and fgraph commit T-0001 (work commit 04c03269), with the check true exiting 0 before that commit, fgraph complete T-0001 --commit 04c03269 printed: completed T-0001 of S-0001 at 04c03269f46ecedd54c90d4fb3d559daeaacf62d, exit 0. The JSON then gave state completed, guard true, and .fgraph/items/S-0001.toml held guard = true."
+on = 2026-11-30 08:33:03+00:00
+
 [criterion]
 given = "a Task whose check is meant to pass on its first run"
 when = "it is added with fgraph add task --guard, started, and completed at a commit before which its check already held"

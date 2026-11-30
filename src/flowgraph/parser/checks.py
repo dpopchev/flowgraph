@@ -18,6 +18,7 @@ from flowgraph.development.remove_started import check_remove_on_main
 from flowgraph.development.scope import check_complete_on_main, check_start_on_main
 from flowgraph.development.start_branch import check_branch_free
 from flowgraph.development.task_check import check_task_amended, check_task_checked
+from flowgraph.development.task_red import check_task_red
 from flowgraph.development.task_run import check_task_run
 from flowgraph.development.task_scope import check_task_in_worktree
 from flowgraph.feature.start import check_start_under_feature
@@ -40,7 +41,9 @@ def check_command(
     """Raise the refusal of the command when one of the checks before its write fails.
 
     A complete refuses a commit the repository does not hold, then a commit of a Task that changed
-    a file its brief does not name (S-0142), before the check of its Task runs.
+    a file its brief does not name (S-0142), before the check of its Task runs; then the check
+    is run once more at the parent of the first work commit of the Task, and a RedFirst check
+    that exits 0 there is refused (B-0047).
     A start checks, last, that the branch it would make is not there already.
     A block, an unblock or a commit of a Task is checked in the worktree of its work item before
     the copy of main is read (B-0032). A remove of a started or a blocked work item is made on
@@ -54,6 +57,7 @@ def check_command(
         check_commit_held(args.id, args.commit, record, open_git, config)
         check_files_named(args.id, args.commit, store, record, open_git, config)
         check_task_run(args.id, store, record, open_git, cwd, run_check)
+        check_task_red(args.id, args.commit, store, record, open_git, config, cwd, run_check)
     if args.command == "start":
         check_slug_branched(args.id, args.slug, config.development.enabled, record / CONFIG)
         check_agent_taken(args.id, args.agent, config.development.enabled, record / CONFIG)

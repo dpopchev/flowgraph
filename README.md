@@ -593,7 +593,16 @@ and completed as it was. `fgraph complete` of a Task that holds a check runs it,
 in the worktree of its work item, and writes what it prints as it prints it. A
 check that exits with another status than 0 refuses the complete with exit 2,
 naming the Task, the command and the status; nothing is written and the Task
-stays started. A check that passes completes the Task as before. Only the
+stays started. A check that passes completes the Task as before. The complete
+then runs the check once more, at the parent of the first commit on the branch
+whose subject cites the Task, as `fgraph commit` writes it (`feat: ...
+(S-0001, T-0001)`), in a worktree of its own that it removes after. Where the
+check exits 0 there, the check could not fail, so the complete is refused
+with exit 2 and nothing is written, the line saying its check
+exits 0 before its first work commit and naming the way out: remove the Task
+and add it again with `fgraph add task --guard`. A Task added with `--guard`
+asks no such proof, and neither does a Task with no check, a complete with no
+commit or work that no commit subject cites. Only the
 complete of a Task runs a check: the complete of a work item and `fgraph land`
 run none.
 
@@ -603,6 +612,8 @@ fgraph add task "Add the show command" --parent S-0001 \
 # added T-0001 to S-0001
 fgraph complete T-0001 --commit 677f9b0
 # fgraph: error: T-0001 cannot complete: its check "make test" exited with status 2
+fgraph complete T-0001 --commit 8c1d2e4
+# fgraph: error: T-0001 cannot complete: its check "make test" exits 0 before its first work commit 8c1d2e4 -- nothing is written; if it is a guard, remove T-0001 and add it again with fgraph add task --guard
 ```
 
 The complete of a Task also reads the files its commit changed and refuses one

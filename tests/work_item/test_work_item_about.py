@@ -22,6 +22,7 @@ from flowgraph.work_item import (
     noted_work_item,
     read_work_item,
     read_work_item_detail,
+    read_work_item_rows,
     removed_work_item,
     started_work_item,
     write_work_item,
@@ -73,6 +74,11 @@ def test_the_terms_are_read_back_as_written(tmp_path: Path, item: WorkItemState)
 def test_the_terms_are_read_back_by_the_detail_as_plain_data(tmp_path: Path) -> None:
     write_work_item(tmp_path, ABOUT)
     assert read_work_item_detail(tmp_path, ID).about == ["gate", "lane"]
+
+
+def test_the_terms_are_read_back_by_the_row_as_plain_data(tmp_path: Path) -> None:
+    write_work_item(tmp_path, ABOUT)
+    assert read_work_item_rows(tmp_path, CHORE)[0].about == ["gate", "lane"]
 
 
 def test_the_terms_of_a_line_are_read_back_as_written(tmp_path: Path) -> None:

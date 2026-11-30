@@ -8,7 +8,19 @@ import argparse
 
 # The commands that write nothing, so they never take the lock; config show is one too. mcp writes
 # nothing itself: each call of a tool is a run of its own that takes the lock when it writes.
-READS = ("status", "watch", "show", "about", "brief", "knowledge", "terms", "graph", "goal", "mcp")
+READS = (
+    "status",
+    "watch",
+    "show",
+    "about",
+    "brief",
+    "knowledge",
+    "terms",
+    "graph",
+    "goal",
+    "context",
+    "mcp",
+)
 
 
 def takes_lock(args: argparse.Namespace) -> bool:

@@ -2,9 +2,9 @@
 
 Every command prints its own help. A command asked for its help is given without its required
 arguments, so the arguments are read for the command they name before argparse parses them.
-The commands that read or move an item are built in flowgraph.parser.item_commands; goal is
-built in flowgraph.parser.goal, commit in flowgraph.parser.commit and hand in
-flowgraph.parser.hand.
+The commands that read or move an item are built in flowgraph.parser.item_commands; context is
+built in flowgraph.parser.context, goal in flowgraph.parser.goal, commit in
+flowgraph.parser.commit and hand in flowgraph.parser.hand.
 """
 
 import argparse
@@ -15,6 +15,7 @@ from pathlib import Path
 from flowgraph.parser.add import add_kinds
 from flowgraph.parser.base import HELP, Commands, new_command
 from flowgraph.parser.commit import commit_command
+from flowgraph.parser.context import context_command
 from flowgraph.parser.goal import goal_command
 from flowgraph.parser.hand import hand_command
 from flowgraph.parser.item_commands import item_commands
@@ -82,6 +83,7 @@ def build_command_line() -> CommandLine:
     config = new_command(commands, "config", "show the configuration of the record, or set a key")
     actions = _config_actions(config.add_subparsers(dest="action", metavar="ACTION", required=True))
     goal = goal_command(commands)
+    context = context_command(commands)
     sync = new_command(
         commands, "sync", "merge main into the branch of a started work item, run in its worktree"
     )
@@ -101,6 +103,7 @@ def build_command_line() -> CommandLine:
             ("config",): config,
             **{("config", name): action for name, action in actions.items()},
             ("goal",): goal,
+            ("context",): context,
             ("sync",): sync,
             ("mcp",): mcp,
         },

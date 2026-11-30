@@ -3,6 +3,7 @@
 from flowgraph.about.document import AboutFormatError
 from flowgraph.brief.document import BriefFormatError
 from flowgraph.brief.not_named import NotNamedError
+from flowgraph.context import ContextBudgetError
 from flowgraph.criterion import (
     CommitError,
     CommitNeededError,
@@ -167,6 +168,7 @@ REFUSED = (
     GoalDriverError,
     EmptyGoalError,
     GoalHoursError,
+    ContextBudgetError,
     TermError,
     TermFileError,
     TermNotFoundError,

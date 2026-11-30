@@ -30,6 +30,7 @@ COMMANDS = [
     ("about",),
     ("brief",),
     ("goal",),
+    ("context",),
     ("start",),
     ("hand",),
     ("commit",),

@@ -13,8 +13,6 @@ from flowgraph.cli import open_files, run
 
 pytestmark = pytest.mark.functional
 
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0183: fgraph has no context command")
-
 WIDTH = 150
 FILLER = "x" * 1000
 QUESTIONS = 12
@@ -146,66 +144,54 @@ class TestTheRecordTheContextReads:
 
 
 class TestTheContextOfARecordUnderTheDefaultBudget:
-    @XFAIL
     def test_context_exits_with_zero(self, printed: Outcome) -> None:
         assert printed.status == 0
 
-    @XFAIL
     def test_context_starts_with_the_status(self, printed: Outcome, status: Outcome) -> None:
         assert printed.out.startswith(status.out)
 
-    @XFAIL
     def test_context_is_at_most_ten_thousand_characters(self, printed: Outcome) -> None:
         assert 0 < len(printed.out) <= 10_000
 
-    @XFAIL
     def test_context_lists_the_twelve_questions_cut_newest_first(
         self, printed: Outcome, status: Outcome, cut: list[str]
     ) -> None:
         assert body(printed.out, status) == cut
 
-    @XFAIL
     def test_each_question_line_is_at_most_the_width(
         self, printed: Outcome, status: Outcome
     ) -> None:
         lines = body(printed.out, status)
         assert lines and all(len(line) <= WIDTH for line in lines)
 
-    @XFAIL
     def test_context_ends_with_the_two_live_lines_that_are_not_open(self, printed: Outcome) -> None:
         assert printed.out.splitlines()[-1] == closing(2).rstrip("\n")
 
-    @XFAIL
     def test_a_superseded_line_is_not_in_the_context(self, printed: Outcome) -> None:
         assert printed.out != "" and "an old question" not in printed.out
 
 
 class TestTheContextUnderANarrowBudget:
-    @XFAIL
     def test_context_lists_the_first_five_questions(
         self, narrow: Outcome, status: Outcome, cut: list[str]
     ) -> None:
         assert body(narrow.out, status) == cut[:FIT]
 
-    @XFAIL
     def test_context_is_at_most_the_budget(self, narrow: Outcome, status: Outcome) -> None:
         budget = len(status.out) + FIT * (WIDTH + 1) + len(closing(QUESTIONS + 2 - FIT))
         assert 0 < len(narrow.out) <= budget
 
-    @XFAIL
     def test_context_ends_with_the_nine_lines_left_out(self, narrow: Outcome) -> None:
         assert narrow.out.splitlines()[-1] == closing(QUESTIONS + 2 - FIT).rstrip("\n")
 
 
 class TestABudgetThatIsRefused:
-    @XFAIL
     def test_a_budget_of_zero_is_refused_in_one_line(self, cwd: Path) -> None:
         refused = fgraph(["context", "--budget", "0"], cwd)
         assert refused.err.splitlines()[-1] == (
             "fgraph: error: the budget is '0': give a whole number of 1 or more"
         )
 
-    @XFAIL
     def test_a_budget_under_the_status_is_refused_naming_both_numbers(
         self, cwd: Path, status: Outcome
     ) -> None:

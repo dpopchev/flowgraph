@@ -2,6 +2,7 @@ id = "B-0046"
 state = "backlog"
 title = "Cut the checks of a Task written in the form of board 1, a command then -> and an expected result, that fgraph takes silently from every one to none"
 description = "From the inbox note 2026-11-25-claude-limits-against-board-1 of the session of ~/.claude, filed as written; observed with the wheel of v0.20.0."
+complexity = "low"
 created = 2026-11-27 12:03:22+00:00
 
 [criterion]

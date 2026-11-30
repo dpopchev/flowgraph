@@ -64,3 +64,11 @@ kind = "finding"
 text = "Open, from the WBS draft of 2026-11-30 (its S-0198): the draft refuses a landing when an active item cites a superseded knowledge line, where this Story tells the agent. Tell or refuse is decided by the developer when the item is ordered."
 noted = 2026-11-30 08:02:51+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-11-30: the agent is told of a superseded governing line, in fgraph brief; the landing is not refused for it."
+noted = 2026-11-30 13:05:29+00:00
+supersedes = [
+    "S-0172#3",
+]

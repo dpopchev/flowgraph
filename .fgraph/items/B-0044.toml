@@ -35,3 +35,9 @@ description = "Change README.md only; find the passage by grep, never by line nu
 check = "grep -q 'fgraph --version' README.md"
 expected_output = "changed: README.md, after the passage of the help menu, says fgraph --version prints the one line fgraph <version>, the version of the wheel, exits 0 and needs no record"
 created = 2026-11-30 09:50:38+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Open, from the planning of its Tasks on 2026-11-30: none; assumed, and pinned by the Tasks: the line is fgraph <version>, the version is that of the installed distribution (importlib.metadata.version of flowgraph, 0.20.0 in pyproject.toml, the last tag v0.20.0 today), and it is read through a callable injected into run, a contract by default, so the first Task asserts the shape of the line and the second its exact text with a fake."
+noted = 2026-11-30 09:51:05+00:00
+mark = "open"

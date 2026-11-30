@@ -58,3 +58,11 @@ mark = "open"
 kind = "decision"
 text = "The developer said on 2026-11-25: add first-pass Tasks to each work item of F-0026 to F-0029, and review them once U-0018 and Q-0003 are completed. The Tasks of S-0168 (its four Tasks) are that first pass, written by the coordinator before either was completed: they build the refusal of the draft, which the open finding of S-0168 questions, and a first rule for which words are files, which U-0029 owns. The coordinator reviews them once U-0018 and Q-0003 are completed and before S-0168 starts, and notes the review here as a decision naming each Task kept, amended or removed; until that line is here, S-0168 is not started."
 noted = 2026-11-25 08:19:43+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-11-30: the start is refused for a shared file of the source and of the tests alone; a shared README.md or docs/domain-model.md refuses nothing, every pair of work items naming both."
+noted = 2026-11-30 13:04:26+00:00
+supersedes = [
+    "S-0168#1",
+]

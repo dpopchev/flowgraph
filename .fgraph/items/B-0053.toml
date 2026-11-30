@@ -58,3 +58,8 @@ mark = "open"
 text = "red: exit 0 (check passes with the three marked tests xfailed; under --runxfail complete/commit exit 0 and brief prints nothing, the guard passes)"
 noted = 2026-11-30 19:14:46+00:00
 task = "T-0966"
+
+[[progress]]
+text = "red: exit 1 (4 new model rows and the per-text cut test fail on files_not_named before the cut)"
+noted = 2026-11-30 19:40:43+00:00
+task = "T-0967"

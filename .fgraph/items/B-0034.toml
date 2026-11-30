@@ -14,9 +14,17 @@ expected = "each passage names the four words, or names no count"
 
 [[tasks]]
 id = "T-0881"
-state = "backlog"
+state = "completed"
 title = "Correct the passages of README.md and docs/domain-model.md on the words of development.merge -> four words, pull-request among them"
 description = "Two files, docs only: README.md and docs/domain-model.md. No source and no test changes. development.merge takes four words since S-0097 -- merge-commit, squash, fast-forward, pull-request -- as both files say elsewhere (grep -n 'one of four words' README.md docs/domain-model.md). Three passages still count three. (1) README.md, the paragraph on a config.toml fgraph refuses: grep -n 'none of its three words' README.md -- three becomes four. (2) docs/domain-model.md, the bullet on the same refusal: grep -n 'none of its three words' docs/domain-model.md -- three becomes four. (3) docs/domain-model.md, the bullet 'A landing is taken up when the branch of the work item brings no change to main ...': grep -n 'merge-commit, squash and fast-forward' docs/domain-model.md -- it names three ways. A landing by pull-request is taken up too, once main holds its pull request merged: merged_by and _held of src/flowgraph/development/way.py answer the commit main is on when the branch brings no change, and the bullet 'By pull-request ...' of the same file says 'it is taken up as any landing'. The bullet names the four, or no way by name, and keeps its other sentences (no merge and no commit, the gate run again, the fast-forward refused after main moved on). Keep the lines wrapped as the paragraphs around them are; change no other passage. Out of bounds: every file under src/ and tests/, every other passage of the two files -- the three ways tests/functional/test_land_push_refused.py runs a landing taken up by are not of this Task."
 check = "! grep -q 'none of its three words' README.md docs/domain-model.md && ! grep -q 'merge-commit, squash and fast-forward' README.md docs/domain-model.md && grep -q 'none of its four words' README.md && grep -q 'none of its four words' docs/domain-model.md"
 expected_output = "changed: the passage of README.md and the passage of docs/domain-model.md on a config.toml that is refused say a merge that is none of its four words; the bullet of docs/domain-model.md on a landing taken up names the four ways of merging, or none by name, and says how one by pull-request is taken up. No passage says three"
 created = 2026-11-30 08:52:38+00:00
+started = 2026-11-30 22:45:22+00:00
+completed = 2026-11-30 22:54:40+00:00
+commit = "cae01f2498d67f50875f4188a5ae6f34ce3aadca"
+
+[[progress]]
+text = "red: exit 1 (check run on the HEAD copies of the two files in a scratch folder; the edit was made before the red run, so the red is the HEAD content, not a fresh failing state of the worktree)"
+noted = 2026-11-30 22:46:48+00:00
+task = "T-0881"

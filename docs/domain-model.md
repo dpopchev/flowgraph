@@ -2975,7 +2975,7 @@ development too.
   branches.
 - A `config.toml` that holds a table or a key the configuration does not
   have, a value of another type than its key takes, a `parallel` below 1 or
-  no whole number, a `merge` that is none of its three words, a `gate` that
+  no whole number, a `merge` that is none of its four words, a `gate` that
   is empty, blank or no text, or no TOML, is refused with exit 2 naming the
   file and the key, whatever the command. The help option needs no record
   and reads none.
@@ -3373,12 +3373,13 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   push is left to the developer.
 - A landing is taken up when the branch of the work item brings no change to
   `main`, merged by hand or by a landing that stopped after its merge, by
-  each way of merging: merge-commit, squash and fast-forward. It makes no
-  merge and no commit, checks that the work item completes, runs the gate
-  again on the tree `main` has, and completes the work item at the commit
-  `main` is on, then pushes and removes as a landing does. A fast-forward
-  taken up after `main` moved on is refused as a fast-forward is, `main`
-  holding a commit the branch lacks.
+  each way of merging: merge-commit, squash, fast-forward or pull-request.
+  It makes no merge and no commit, checks that the work item completes, runs
+  the gate again on the tree `main` has, and completes the work item at the
+  commit `main` is on, then pushes and removes as a landing does. A
+  fast-forward taken up after `main` moved on is refused as a fast-forward
+  is, `main` holding a commit the branch lacks. A `pull-request` landing is
+  taken up as any landing, once `main` holds its pull request merged.
 - With `[delivery] tag = "feature-close"` the landing that will complete a
   Feature -- the one of its last work item -- tags `main`, and with
   `tag = "close"` so does the landing of a work item that stands alone

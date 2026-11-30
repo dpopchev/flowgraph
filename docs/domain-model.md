@@ -1756,8 +1756,9 @@ The design the Stories of F-0022 are built on:
 - A refusal (exit 2) is returned as its last line of error output with `isError: true`, as
   the model read it and quoted it; an argument the schema refuses is a result with `isError:
   true` too, as `claude mcp serve` does, never a protocol error; an unknown method is -32601.
-  The last line of error output is a line of git, not of fgraph, when git refuses (no
-  identity): said as it is.
+  Since B-0038 a git step that git refuses for no identity is one line of fgraph, the
+  refusal a tool returns: `fgraph: error: git has no identity to commit with: set user.name and user.email`.
+  A git step refused for another reason still ends in the error output of git.
 - The streams of the protocol are kept from the check and the gate: before it reads, the
   server keeps `os.dup(0)` and `os.dup(1)` for the protocol, points fd 0 at /dev/null and fd 1
   at fd 2 (`os.dup2`), so `checked` and `gated` go to stderr and every line of stdout is a

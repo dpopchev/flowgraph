@@ -3488,8 +3488,9 @@ record`. A write that leaves its file as it was
 makes no commit. Outside a git work tree a write is made as before, with no
 commit and no warning, and so is every write of a record with the commits
 turned off. A commit git refuses exits 2 and names the git command, and every
-file the write changed is put back as it was. The commits of the development
-and their messages stay yours.
+file the write changed is put back as it was. A commit git refuses because it has
+no identity exits 2 with the one line `fgraph: error: git has no identity to commit with: set user.name and user.email`, and the files are put back the same way.
+The commits of the development and their messages stay yours.
 
 Two `fgraph` run at one time on one record write one after the other: every
 write takes the lock of its record before it reads and holds it through its

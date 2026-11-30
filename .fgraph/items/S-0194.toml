@@ -1,0 +1,11 @@
+id = "S-0194"
+state = "backlog"
+title = "Cut the claims of a handed work item that never run out from every one to none, each a lease its holder renews"
+description = "Filed on the word of the developer of 2026-11-30 from the WBS draft of that day; its Tasks are written when it is ordered. The draft numbers it S-0199, Atomic Agent Claim Leases with TTL & hand/return, under its F-0044; the record gave it the next free id. Target modules of the draft: parser/locked.py, work_item/agent.py, work_item/handed.py, mcp/moves.py. The claim of the next work item exists since F-0025, with no expiry."
+complexity = "medium"
+created = 2026-11-30 08:01:50+00:00
+
+[criterion]
+given = "a handed work item whose holder claimed it with a lease"
+when = "another agent claims it before the lease runs out, and again after it ran out with no renewal"
+then = "the first claim is refused in one line that names the holder and when the lease runs out, and the second is taken"

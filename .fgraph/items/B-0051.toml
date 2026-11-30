@@ -54,3 +54,11 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: One thing remains. Independent when landed one after another: each of the three adds src/flowgraph/development/checkout_dirty.py and its test only when main lacks them. Worked at the same time, the second to land brings its own copy, and git merges an add/add only when the two copies are the same bytes; then the later worktree merges main and keeps the copy of main. No depends-on is needed for it. The words of the error output, checkout of main: <path> on a line per file, are mine: the decision says where the paths go, not how a line reads."
 noted = 2026-11-30 12:15:14+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled on 2026-11-30 by the Decision on this item: --not-named lists the dirty paths of both trees, those of the checkout on the error output."
+noted = 2026-11-30 14:08:56+00:00
+supersedes = [
+    "B-0051#1",
+]

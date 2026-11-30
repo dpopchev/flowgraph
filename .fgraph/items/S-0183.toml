@@ -93,3 +93,8 @@ supersedes = [
     "S-0183#2",
     "S-0183#4",
 ]
+
+[[progress]]
+text = "red: exit 4 before the file existed; under --runxfail 12 fail on the invalid choice context"
+noted = 2026-11-30 21:38:25+00:00
+task = "T-0930"

@@ -35,3 +35,9 @@ description = "Change README.md and docs/domain-model.md only; find each passage
 check = "grep -q 'cannot be written as UTF-8' README.md && grep -q 'cannot be written as UTF-8' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, Persistence, after the bullet on a write read back before it replaces the file, and README.md, after the passage of the files refused in one line, say a text that cannot be written as UTF-8 is refused before any file is made, exit 2, with the line <path>: 'a t\\udcfftle' cannot be written as UTF-8, and that no .tmp file is left"
 created = 2026-11-30 09:48:00+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Open, from the planning of its Tasks on 2026-11-30: none; assumed, and pinned by the first Task: the refusal is made at the write (write_checked), where the traceback rises and the .tmp file is left, and names the file and the text as ascii() writes it. It would move to the arguments, in run() of src/flowgraph/cli.py (239 of 250 lines), only if a command that saves two files may not leave the first written when the second is refused; none was seen: each of the four commands reproduced left its .tmp file and no other file."
+noted = 2026-11-30 09:48:19+00:00
+mark = "open"

@@ -60,3 +60,11 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: Two things remain. (1) Its Tasks state the commit alone, by the decision of 2026-11-30; criterion 1 of F-0038, which B-0049 realizes, still names --not-named and land too, and those are B-0051 and B-0050: until criterion 1 is amended, the verify of B-0049 can answer for the commit alone. (2) Independent when landed one after another: each of the three adds src/flowgraph/development/checkout_dirty.py and its test only when main lacks them. Worked at the same time, the second to land brings its own copy, and git merges an add/add only when the two copies are the same bytes; the descriptions fix what it takes, answers and tests, not the bytes. Then the later worktree merges main and keeps the copy of main. No depends-on is needed for it."
 noted = 2026-11-30 12:06:55+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled on 2026-11-30 by the Decision on this item and the amend of criterion 1 of F-0038: fgraph commit warns, and the split is by command, the commit here, the landing in B-0050, --not-named in B-0051."
+noted = 2026-11-30 14:08:12+00:00
+supersedes = [
+    "B-0049#2",
+]

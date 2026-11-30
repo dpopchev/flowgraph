@@ -619,7 +619,9 @@ fgraph complete T-0001 --commit 8c1d2e4
 The complete of a Task also reads the files its commit changed and refuses one
 the title, the output and the description of the Task do not name, by its path
 from the top of the repository or by a directory with a trailing slash, a line
-number or a test name after a colon cut, so `src/a.py:12` names `src/a.py`; the
+number or a test name after a colon cut, so `src/a.py:12` names `src/a.py`; each text
+is read up to the words `Out of bounds:` alone, so what a Task puts out of bounds after them
+names no file (B-0053), and `fgraph commit` and `fgraph brief --not-named` read the same; the
 files of the record are never asked; with the development off nothing is asked:
 
 ```sh

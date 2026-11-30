@@ -1805,8 +1805,10 @@ commit, a Task as a work item.
   `src/a.py:12` and `src/a.py::test_x` name `src/a.py`, as `fgraph brief` reads a
   governed path (the decision of 2026-11-24 on S-0142). A bare file name names a
   file at the top alone, a pattern is not read, the check of the Task is not
-  part of the brief, and a file the brief names to leave alone is named all the
-  same. The files under the directory of the record are never asked, since
+  part of the brief. Each text is read up to the words `Out of bounds:` alone (the decision of
+  2026-11-30 on B-0053), so a file or a directory a Task puts out of bounds after them names no
+  file; `check_files_named`, `commit_task` and `not_named_of` read it the same. The files under
+  the directory of the record are never asked, since
   `fgraph` commits its own writes there. A file not named exits 2 with the line
   below, each such file listed, nothing saved and the check of the Task not run:
   `fgraph: error: T-0001 cannot complete: the commit 3e9ae5c changed what its brief does not name: docs/notes.md`.

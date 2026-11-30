@@ -8,3 +8,8 @@ filed_during = "U-0029"
 [criterion]
 observed = "a Task whose text holds a directory with a trailing slash in a sentence that puts it out of bounds, as: Out of bounds: every file under src/flowgraph/parser/ -- has every file under that directory taken as named by files_not_named of src/flowgraph/development/named_files.py (a file is named when a word of a text ends in / and starts it), so fgraph complete, fgraph commit and fgraph brief --not-named hold nothing back there"
 expected = "a file a Task puts out of bounds is not taken as named by the gate"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-11-30: the gate reads nothing after the words Out of bounds: in a text of a Task, so a directory named there names no file. No Task is reworded."
+noted = 2026-11-30 12:27:37+00:00

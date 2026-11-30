@@ -59,7 +59,7 @@ WHOLE = (
     "completed (0)\n"
 )
 SHORT = (
-    "backlog (5)\n  S-0001  []  title 1\n  ... 4 more, 0 can start\n"
+    "backlog (5)\n  S-0001  []  title 1\n  ... 4 more; 1 can start, next S-0001\n"
     "in-progress (0)\ncompleted (0)\n"
 )
 
@@ -119,7 +119,7 @@ def test_status_counts_the_next_to_start_the_top_leaves_out_and_does_not_list_it
     assert listed.out.splitlines()[1:4] == [
         "~ S-0001  []  title 1",
         "  depends on S-0002",
-        "  ... 4 more, 1 can start",
+        "  ... 4 more; 1 can start, next S-0002",
     ]
 
 

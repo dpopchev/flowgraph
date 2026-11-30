@@ -38,7 +38,7 @@ def test_the_next_to_start_left_out_by_the_top_is_counted_in_the_more_line_and_n
     assert status_text(rows, same_top(2)).splitlines()[1:-2] == [
         "  S-0001  []  a title",
         "  S-0002  []  a title",
-        "  ... 2 more, 1 can start",
+        "  ... 2 more; 1 can start, next S-0004",
     ]
 
 
@@ -47,7 +47,7 @@ def test_the_next_to_start_inside_the_top_is_listed_once() -> None:
     assert status_text(rows, same_top(2)).splitlines()[1:-2] == [
         "  S-0001  []  a title",
         "  S-0002  []  a title",
-        "  ... 1 more, 0 can start",
+        "  ... 1 more; 1 can start, next S-0002",
     ]
 
 

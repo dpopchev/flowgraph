@@ -15,13 +15,6 @@ import pytest
 from flowgraph.cli import open_files, run
 
 pytestmark = pytest.mark.functional
-XFAIL = pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "S-0195: the more-line does not say how many of the whole Backlog can start"
-        " nor name the next one"
-    ),
-)
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -68,13 +61,11 @@ def more_line(out: str) -> str:
     return next(line for line in out.splitlines() if line.startswith("  ... "))
 
 
-@XFAIL
 def test_status_names_the_next_to_start_in_the_more_line(tmp_path: Path) -> None:
     out = runs(tmp_path, *FIVE, STATUS).out
     assert more_line(out) == "  ... 4 more; 1 can start, next S-0001"
 
 
-@XFAIL
 def test_watch_names_the_next_to_start_in_the_more_line(tmp_path: Path) -> None:
     out = runs(tmp_path, *FIVE, WATCH).out
     assert more_line(out) == "  ... 4 more; 1 can start, next S-0001"

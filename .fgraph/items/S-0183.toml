@@ -9,6 +9,11 @@ completed = 2026-11-30 22:08:20+00:00
 agent = "sonnet-s0183"
 commit = "e0c0ec63"
 
+[verified]
+answer = "yes"
+text = "Run on main at 223faf98, after the landing at e0c0ec63: uv run fgraph context exited 0 and printed 9,949 characters in 75 lines of plain text: the status as fgraph status prints it (backlog top with '... 25 more; 3 can start, next F-0034', in-progress, completed, removed), then the open questions newest first, one line each cut at 150 characters (as '2026-11-25  finding  U-0019#2  Open at the review ...'), then '... 279 more: fgraph knowledge --live'; fgraph context --help names --budget N, 10000 by default."
+on = 2026-11-30 22:08:40+00:00
+
 [criterion]
 given = "a record of fgraph and a SessionStart hook"
 when = "the hook runs the one command"

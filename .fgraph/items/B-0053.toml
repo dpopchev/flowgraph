@@ -28,6 +28,15 @@ check = "uv run pytest tests/functional/test_out_of_bounds.py tests/development/
 expected_output = "changed: files_not_named of src/flowgraph/development/named_files.py reads each text of the brief up to the first Out of bounds: alone, so a word after them names no file, for fgraph complete, fgraph commit and fgraph brief --not-named alike; tests/development/named_files/test_files_not_named.py states it; no xfail mark is left in tests/functional/test_out_of_bounds.py"
 created = 2026-11-30 12:57:14+00:00
 
+[[tasks]]
+id = "T-0968"
+state = "backlog"
+title = "Update README.md and docs/domain-model.md to say the words after Out of bounds: in a text of a Task name no file"
+description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Write the words Out of bounds: in backticks, whole on one line in each file, since the check greps them. README.md: grep -n 'by a directory with a trailing slash, a line' README.md finds the passage of the complete of a Task held to its brief: add that each text is read up to the words Out of bounds: alone, so what a Task names there to leave alone is not named, and that fgraph commit and fgraph brief --not-named read the same (B-0053). docs/domain-model.md: grep -n 'names to leave alone is named all the' docs/domain-model.md finds the sentence of the named files that says such a file is named all the same: it becomes that each text is read up to the first Out of bounds: alone, the decision of 2026-11-30 on B-0053, and the three readers named, check_files_named, commit_task and not_named_of. If grep -n 'not-named' docs/domain-model.md finds a passage of the rule fgraph brief --not-named lists by that the change makes false, make it true and say so. Out of bounds: every source and test file."
+check = "grep -q 'Out of bounds:' README.md && grep -q 'Out of bounds:' docs/domain-model.md && ! grep -q 'names to leave alone is named all the' docs/domain-model.md"
+expected_output = "changed: README.md, in the passage of the complete of a Task held to its brief, and docs/domain-model.md, in the passage of the named files, say a text of a Task is read up to the words Out of bounds: alone, for fgraph complete, fgraph commit and fgraph brief --not-named, so a file or a directory put out of bounds there is not named; the line saying a file the brief names to leave alone is named all the same is gone"
+created = 2026-11-30 12:57:48+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "The developer decided on 2026-11-30: the gate reads nothing after the words Out of bounds: in a text of a Task, so a directory named there names no file. No Task is reworded."

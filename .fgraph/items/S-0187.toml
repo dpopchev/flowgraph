@@ -58,3 +58,8 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: The amended Then reads the relation back 'through about and brief', but fgraph brief shows no relation of a term: its terms hold a name and a meaning alone (src/flowgraph/brief/document.py, brief_of of src/flowgraph/brief/read.py), in text and in JSON. Planned so: the relation is read back through the tool about of both terms (part_of of one, parts of the other), and the tool brief is called as a guard that lists the term the Story is about, named as that. The developer decides whether the Then drops 'and brief', or the brief is to list the relations of its terms, which is a change of fgraph brief and a work item of its own; the Tasks stand either way but for that one guard. Thinnest reading taken for terms: the tool gives the text fgraph terms prints, and fgraph terms gains no --format json."
 noted = 2026-11-30 12:02:36+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-11-30: the Then drops the brief, which shows no relation of a term; the relation is read back through about alone."
+noted = 2026-11-30 12:29:33+00:00

@@ -1,6 +1,7 @@
 """The file of a work item in the record: one TOML file per item, named by its id, its Tasks inside.
 
-A kind reads the files of its own prefix; a file of another prefix is left alone. The work item
+A kind reads the files of its own prefix; a file of another prefix is left alone. A file whose id
+is not its name is refused. The work item
 and the primitives its file holds are built from each other in flowgraph.work_item.primitives.
 """
 
@@ -65,9 +66,23 @@ def _read_file(path: Path, kind: Kind) -> HeldItemFile:
         raise WorkItemFileError(f"{path} holds no {kind.noun}: {error}") from error
 
 
+def _read_named(path: Path, kind: Kind) -> HeldItemFile:
+    """The content of one file of a work item, whose id is the stem of its name.
+
+    Raises WorkItemFileError naming the file and the two ids when the id it holds is another,
+    once the file validated.
+    """
+    held = _read_file(path, kind)
+    if held.id != path.stem:
+        raise WorkItemFileError(
+            f"{path} holds no {kind.noun}: its id is {held.id}, not {path.stem}"
+        )
+    return held
+
+
 def _files_of(record: Path, kind: Kind) -> list[HeldItemFile]:
     """The content of every file of a work item of that kind in the record, in no order."""
-    return [_read_file(path, kind) for path in (record / ITEMS).glob(f"{kind.prefix}-*.toml")]
+    return [_read_named(path, kind) for path in (record / ITEMS).glob(f"{kind.prefix}-*.toml")]
 
 
 def work_item_path(record: Path, item_id: WorkItemId) -> Path:
@@ -95,7 +110,8 @@ def _answer_held(held: HeldItemFile) -> str:
 def read_work_item_rows(record: Path, kind: Kind) -> list[WorkItemRow]:
     """Adapter: the rows of the work items of that kind in the record, by id, each with its Tasks.
 
-    Raises WorkItemFileError naming the first file of the kind that does not hold one.
+    Raises WorkItemFileError naming the first file of the kind that does not hold one, or whose
+    id is not its name.
     """
     rows = [
         WorkItemRow(
@@ -133,10 +149,11 @@ def read_work_item(record: Path, item_id: WorkItemId, kinds: Sequence[Kind] = ()
     WorkItemNotFoundError when the record holds no such item and WorkItemFileError when its file
     does not hold one, as when it holds more than one started Task, the criterion of another
     kind, a commit that is no sha, an agent that is none, an id it depends on that is of no kind,
-    a progress line that names no Task of it or a blank title or reason.
+    a progress line that names no Task of it, a blank title or reason, or an id that is not the
+    name of its file.
     """
     path = _held_path(record, item_id)
-    held = _read_file(path, item_id.kind)
+    held = _read_named(path, item_id.kind)
     try:
         return item_held(held, item_id.kind, kinds)
     except (
@@ -161,9 +178,9 @@ def read_work_item_detail(record: Path, item_id: WorkItemId) -> WorkItemDetail:
     """Adapter: the work item of that id in the record, with its Tasks, as plain data.
 
     Raises WorkItemNotFoundError when the record holds no such item and WorkItemFileError when
-    its file does not hold one.
+    its file does not hold one or holds another id than its name.
     """
-    held = _read_file(_held_path(record, item_id), item_id.kind)
+    held = _read_named(_held_path(record, item_id), item_id.kind)
     answer = verified_held(held)
     block_reason, waiting_on = block_held(held)
     return WorkItemDetail(
@@ -205,7 +222,8 @@ def read_work_item_detail(record: Path, item_id: WorkItemId) -> WorkItemDetail:
 def read_task_ids(record: Path, kind: Kind) -> list[str]:
     """Adapter: the ids of every Task of the work items of that kind in the record, in no order.
 
-    Raises WorkItemFileError naming the first file of the kind that does not hold one.
+    Raises WorkItemFileError naming the first file of the kind that does not hold one, or whose
+    id is not its name.
     """
     return [task.id for held in _files_of(record, kind) for task in held.tasks]
 

@@ -1812,7 +1812,8 @@ and its text: the id of its item, `#` and its place among the lines of that
 item, counted from 1 in the order noted, as `S-0001#2`. `--kind` narrows the list to `finding`, `decision` or `deviation`;
 another word exits 2 naming the three. `fgraph knowledge --live` lists the live
 lines alone, those no later line supersedes, a line with no mark among them; it is
-the list to read at the start of a session. `fgraph knowledge --search TEXT` narrows
+the list to read at the start of a session, and `fgraph context` is the command a
+hook runs. `fgraph knowledge --search TEXT` narrows
 the list to the lines whose text holds the text, whatever the case of either,
 as a part of a word too. `--kind`, `--about` and `--search` narrow the same
 list, a line being listed when it meets each one given. Only the text of the
@@ -1852,6 +1853,30 @@ fgraph knowledge --search STORE
 
 fgraph knowledge --search budget --kind finding
 # no finding lines holding 'budget' in the record
+```
+
+`fgraph context` is the one command a SessionStart hook runs. It prints what `fgraph
+status` prints, then the open questions of the record, the live lines marked open,
+newest first, each on its line and cut to 150 characters, as many as fit, then a
+closing line `... N more: fgraph knowledge --live` that counts the live lines it did
+not print. The whole is at most `--budget` characters, 10000 where none is given. A
+budget that is no whole number of 1 or more, or under what the status and the closing
+line take, is refused in one line and exits 2. It writes nothing and takes no lock.
+
+```sh
+fgraph context
+# backlog (1)
+#   S-0001  []  a title
+# in-progress (0)
+# completed (0)
+# 2026-11-30  finding  S-0001#1  is the queue one file too  (open)
+# ... 1 more: fgraph knowledge --live
+
+fgraph context --budget 0
+# fgraph: error: the budget is '0': give a whole number of 1 or more
+
+fgraph context --budget 10
+# fgraph: error: the budget of 10 characters is under the 100 the status and its closing line take: give --budget 100 or more
 ```
 
 `fgraph knowledge --format json` prints the same lines as one JSON document another tool reads, each with its ref, its kind, its time, its item, its text, its mark, its terms, the files it governs and the refs it supersedes, keys sorted and null for nothing, the same bytes on two runs; the filters narrow it as they narrow the text; text stays the default; another word is refused naming both, exit 2:
@@ -3544,6 +3569,7 @@ Each subpackage of `src/flowgraph/` holds one aggregate or one command group;
 | -------------- | -------------------------------------------------- |
 | `about/`       | the links of an item, a term or a file             |
 | `bug/`         | the Bug kind and its ids                           |
+| `context/`     | the status and the open questions under a budget   |
 | `criterion/`   | the criterion of a work item and its commit        |
 | `development/` | branch, commits, scope, gate and landing           |
 | `feature/`     | the Feature, its states, moves and commands        |

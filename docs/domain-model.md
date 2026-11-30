@@ -2128,9 +2128,18 @@ and its merge tool.
   exit 2, before the record is read, naming both:
   `--format 'xml' is not text or json, the two formats of knowledge`. Both formats read
   one list, `listed_knowledge` of `src/flowgraph/knowledge/list.py`; the document is
-  `knowledge_json` of `src/flowgraph/knowledge/document.py`. This is the list a session
-  start reads; fgraph cuts it to no
-  length: the hook that reads it composes it with `fgraph status` (F-0014).
+  `knowledge_json` of `src/flowgraph/knowledge/document.py`. fgraph cuts it to no
+  length. A SessionStart hook runs `fgraph context` (S-0183, the decision of 2026-11-30):
+  it prints the text of `fgraph status`, then the open questions, the live lines marked
+  open, newest first, each one line of at most 150 characters (a longer line is cut to its
+  first 147 characters and three dots), none passed over, as many as `--budget`
+  characters hold, 10000 where none is given, then the closing line `... N more: fgraph
+  knowledge --live` that counts every live line left out. A budget that is no whole
+  number of 1 or more, or under what the status and the closing line take, is refused in
+  one line, exit 2. It is of `READS`, so it takes no lock and writes nothing. Its modules
+  are `src/flowgraph/context/model.py` (the budget and the cut, pure),
+  `src/flowgraph/context/read.py` (the read of the record) and
+  `src/flowgraph/parser/context.py` (the command).
 - A blocked Task is kept as `state = "blocked"` with its `started` time, its
   `since` time, its `reason` and its `waiting_on`. Only a started work item's
   file may hold one, and it is read back through its start and its block.

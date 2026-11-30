@@ -1,10 +1,11 @@
-"""The views a command line asks for: knowledge, terms, graph, about and show, each its text."""
+"""The views a command line asks for: knowledge, terms, graph, about, show, context, each text."""
 
 import argparse
 from pathlib import Path
 
 from flowgraph.about import about_item
 from flowgraph.brief.read import brief_output
+from flowgraph.context import context_output
 from flowgraph.development.commit import OpenGit, Said
 from flowgraph.feature.item import show_any_item
 from flowgraph.goal.read import goal_output
@@ -13,6 +14,8 @@ from flowgraph.knowledge.document import knowledge_output
 from flowgraph.record import Config
 from flowgraph.record.archive import check_archived
 from flowgraph.record.store import Store
+from flowgraph.status import tops_of
+from flowgraph.status.next import start_limit
 from flowgraph.term.item import terms_text
 
 
@@ -51,6 +54,12 @@ def view_said(
             )
         case "goal":
             return Said(goal_output(args.id, args.hours, store, config.development))
+        case "context":
+            return Said(
+                context_output(
+                    args.budget, store, tops_of(config.status), start_limit(config.development)
+                )
+            )
         case "show":
             check_archived(args.id, config.archive, record)
             return Said(show_any_item(args.id, store, args.format))

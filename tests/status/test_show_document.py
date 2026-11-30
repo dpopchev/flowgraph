@@ -1,6 +1,7 @@
 """The JSON documents of fgraph show of a work item and of a Feature: the keys of their contract."""
 
 import json
+from dataclasses import replace
 from datetime import UTC, datetime
 from typing import Any
 
@@ -23,6 +24,7 @@ pytestmark = pytest.mark.view
 NOW = datetime(2026, 1, 1, 12, 30, tzinfo=UTC)
 STARTED_TASK = TaskRow("T-0002", "a task", "changed: src/gate.py", "", "started", check="make test")
 BACKLOG_TASK = TaskRow("T-0003", "another task", "an output", "", "backlog")
+GUARD_TASK = TaskRow("T-0004", "a guard", "an output", "", "backlog", check="true", guard=True)
 STORY = WorkItemDetail(
     "S-0002",
     "a title",
@@ -201,6 +203,11 @@ def test_a_task_holds_its_bucket(place: int, bucket: str) -> None:
 
 def test_a_task_holds_its_check() -> None:
     assert story()["tasks"][0]["check"] == "make test"
+
+
+def test_a_guard_task_holds_guard_true() -> None:
+    document = json.loads(work_item_json(replace(STORY, tasks=[GUARD_TASK])))
+    assert document["tasks"][0]["guard"] is True
 
 
 def test_a_task_holds_its_own_progress_lines() -> None:

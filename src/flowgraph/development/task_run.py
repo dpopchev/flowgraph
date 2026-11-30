@@ -8,7 +8,14 @@ from flowgraph.development.scope import worktree_of_item
 from flowgraph.development.task_check import check_task_passes
 from flowgraph.item.moves import load_holder
 from flowgraph.record.store import Store
-from flowgraph.task import StartedTask, TaskIdError, TaskNotFoundError, parse_task_id, task_id_text
+from flowgraph.task import (
+    StartedTask,
+    TaskIdError,
+    TaskNotFoundError,
+    check_command,
+    parse_task_id,
+    task_id_text,
+)
 from flowgraph.work_item import BlockedWorkItem
 
 
@@ -32,4 +39,4 @@ def check_task_run(
     for task in holder.tasks:
         if task.id == task_id and isinstance(task, StartedTask):
             where = worktree_of_item(record, open_git, holder.id) or cwd
-            check_task_passes(task_id_text(task_id), task.check, where, run_check)
+            check_task_passes(task_id_text(task_id), check_command(task.check), where, run_check)

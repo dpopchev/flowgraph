@@ -1,6 +1,7 @@
 """The JSON document of a brief: the keys of its contract, null for nothing, the same bytes."""
 
 import json
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -180,6 +181,7 @@ def test_a_task_holds_its_parts_and_null_for_the_empty_ones() -> None:
             "commit": None,
             "description": None,
             "expected_output": "changed: src/gate.py",
+            "guard": False,
             "id": "T-0002",
             "reason": None,
             "state": "started",
@@ -187,6 +189,11 @@ def test_a_task_holds_its_parts_and_null_for_the_empty_ones() -> None:
             "waiting_on": None,
         }
     ]
+
+
+def test_a_guard_task_holds_guard_true() -> None:
+    guard = TaskRow("T-0003", "a guard", "an output", "", "backlog", check="true", guard=True)
+    assert parsed(replace(STARTED, detail=replace(STORY, tasks=[guard])))["tasks"][0]["guard"]
 
 
 def test_the_feature_holds_its_parts_and_its_knowledge() -> None:

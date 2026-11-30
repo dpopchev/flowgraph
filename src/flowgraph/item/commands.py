@@ -204,13 +204,14 @@ def write_task(
     store: Store,
     now: Now,
     check: str | None = None,
+    guard: bool = False,
 ) -> Written:
     """Write a Task for the work item named as parent, with its check when given; what it says.
 
     Its id is the next free one across every kind. Raises WorkItemIdError when the parent is the
     id of no kind, WorkItemNotFoundError when the record holds no such item,
-    CompletedAlreadyError when it is completed and EmptyPartError when a part is blank; nothing
-    is saved.
+    CompletedAlreadyError when it is completed, GuardError when a guard has no check and
+    EmptyPartError when a part is blank; nothing is saved.
     """
     holder = parse_work_item_id_of_any_kind(parent)
     written = work_item.add_task(
@@ -223,6 +224,7 @@ def write_task(
         save_work_item=store.save_work_item,
         now=now,
         check=check,
+        guard=guard,
     )
     task = task_id_text(written)
     message = MESSAGE.format(f"add {task} of {work_item_id_text(holder)}")

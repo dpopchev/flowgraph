@@ -15,6 +15,7 @@ from flowgraph.record.queue import make_queue
 from flowgraph.record.store import Store
 from flowgraph.story import STORY, make_story_id
 from flowgraph.task import (
+    RedFirst,
     StartedAlreadyError,
     TaskIdError,
     TaskNotFoundError,
@@ -90,7 +91,9 @@ def test_the_story_saved_holds_the_new_title_and_the_other_task_as_it_was() -> N
 
 def test_the_output_and_the_check_reach_the_task() -> None:
     saved = amended(Amendment(output="a new output", check="make lint"))
-    assert saved[0].tasks[1] == replace(SECOND, expected_output="a new output", check="make lint")
+    assert saved[0].tasks[1] == replace(
+        SECOND, expected_output="a new output", check=RedFirst("make lint")
+    )
 
 
 @pytest.mark.parametrize(

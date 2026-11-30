@@ -17,7 +17,7 @@ from flowgraph.knowledge import KnowledgeRow
 from flowgraph.parent import FeatureIdError, RealizesError
 from flowgraph.record import ITEMS
 from flowgraph.relation import RelationError
-from flowgraph.task import TaskIdError, TaskInProgressError, TaskNotFoundError
+from flowgraph.task import GuardError, TaskIdError, TaskInProgressError, TaskNotFoundError
 from flowgraph.work_item.agent import AgentError
 from flowgraph.work_item.held_file import (
     HELD_ITEM,
@@ -149,6 +149,7 @@ def read_work_item(record: Path, item_id: WorkItemId, kinds: Sequence[Kind] = ()
         WorkItemIdError,
         RelationError,
         EmptyPartError,
+        GuardError,
         TaskIdError,
         TaskNotFoundError,
     ) as error:

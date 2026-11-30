@@ -72,6 +72,7 @@ def _task(task: TaskRow, progress: Iterable[ProgressRow]) -> Part:
         "commit": task.commit or None,
         "description": task.description or None,
         "expected_output": task.expected_output or None,
+        "guard": task.guard,
         "id": task.id,
         "progress": _progress(line for line in progress if line.task == task.id),
         "reason": task.reason or None,

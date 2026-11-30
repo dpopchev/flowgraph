@@ -1,6 +1,17 @@
 """A Task: one deliverable of a work item, and the Tasks of one work item among themselves."""
 
 from flowgraph.task.amend import TaskAmendment, amended
+from flowgraph.task.check import (
+    NO_CHECK,
+    Guard,
+    GuardError,
+    NoCheck,
+    RedFirst,
+    TaskCheck,
+    check_command,
+    is_guard,
+    make_check,
+)
 from flowgraph.task.id import (
     TaskId,
     TaskIdError,
@@ -45,20 +56,26 @@ from flowgraph.task.model import (
 from flowgraph.task.moves import blocked, completed, removed, started, unblocked
 
 __all__ = [
+    "NO_CHECK",
     "BlockedError",
     "BlockedTask",
     "CompletedAlreadyError",
     "CompletedTask",
+    "Guard",
+    "GuardError",
     "ItemInBacklogError",
+    "NoCheck",
     "NoTaskError",
     "NotBlockedError",
     "NotStartedError",
     "OpenTaskError",
+    "RedFirst",
     "RemovedTask",
     "StartedAlreadyError",
     "StartedTask",
     "Task",
     "TaskAmendment",
+    "TaskCheck",
     "TaskId",
     "TaskIdError",
     "TaskInProgressError",
@@ -71,8 +88,11 @@ __all__ = [
     "at_most_one_started",
     "blocked",
     "blocked_among",
+    "check_command",
     "completed",
     "completed_among",
+    "is_guard",
+    "make_check",
     "make_task",
     "make_task_id",
     "next_task_id",

@@ -10,6 +10,9 @@ from flowgraph.item.held_time import HeldTime
 from flowgraph.task import (
     BlockedTask,
     CompletedTask,
+    Guard,
+    NoCheck,
+    RedFirst,
     RemovedTask,
     StartedTask,
     Task,
@@ -36,6 +39,7 @@ class TaskFile(BaseModel):
     title: str
     description: str = ""
     check: str | None = None
+    guard: bool = False
     expected_output: str
     created: HeldTime
 
@@ -50,6 +54,7 @@ class StartedTaskFile(BaseModel):
     title: str
     description: str = ""
     check: str | None = None
+    guard: bool = False
     expected_output: str
     created: HeldTime
     started: HeldTime
@@ -65,6 +70,7 @@ class BlockedTaskFile(BaseModel):
     title: str
     description: str = ""
     check: str | None = None
+    guard: bool = False
     expected_output: str
     created: HeldTime
     started: HeldTime
@@ -83,6 +89,7 @@ class CompletedTaskFile(BaseModel):
     title: str
     description: str = ""
     check: str | None = None
+    guard: bool = False
     expected_output: str
     created: HeldTime
     started: HeldTime
@@ -100,6 +107,7 @@ class RemovedTaskFile(BaseModel):
     title: str
     description: str = ""
     check: str | None = None
+    guard: bool = False
     expected_output: str
     created: HeldTime
     removed: HeldTime
@@ -126,7 +134,15 @@ AnyTaskFile = TaskFile | StartedTaskFile | BlockedTaskFile | CompletedTaskFile |
 def task_primitives(task: TaskState) -> dict[str, object]:
     """The Task as the primitives its table holds; a description or a check only when it has one."""
     described = {"description": task.description} if task.description else {}
-    checked = {} if task.check is None else {"check": task.check}
+    match task.check:
+        case RedFirst(command):
+            checked: dict[str, object] = {"check": command}
+        case Guard(command):
+            checked = {"check": command, "guard": True}
+        case NoCheck():
+            checked = {}
+        case _ as unchecked:
+            assert_never(unchecked)
     match task:
         case Task():
             moves: dict[str, object] = {}
@@ -170,6 +186,7 @@ def backlog_task(held: AnyTaskFile) -> Task:
         held.description,
         held.created,
         held.check,
+        held.guard,
     )
 
 
@@ -206,6 +223,7 @@ def task_row(held: AnyTaskFile) -> TaskRow:
         held.description,
         held.state,
         check=held.check or "",
+        guard=held.guard,
     )
     match held:
         case TaskFile() | StartedTaskFile():

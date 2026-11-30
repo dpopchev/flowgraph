@@ -8,6 +8,7 @@ from flowgraph.criterion import EmptyPartError, make_commit
 from flowgraph.task import (
     CompletedAlreadyError,
     NotBlockedError,
+    RedFirst,
     RemovedTask,
     TaskRemovedError,
     TaskRow,
@@ -45,7 +46,7 @@ def test_a_task_in_backlog_is_removed_with_its_reason_its_check_and_its_time_to_
         CREATED,
         LATER.replace(microsecond=0),
         "a reason",
-        "make test",
+        RedFirst("make test"),
     )
 
 

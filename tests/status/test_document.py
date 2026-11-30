@@ -22,7 +22,7 @@ def story(item: str, state: str = "backlog", **more: Any) -> WorkItemRow:
     return WorkItemRow(item, "a title", state, created=CREATED, **more)
 
 
-def task(item: str, state: str, **more: str) -> TaskRow:
+def task(item: str, state: str, **more: Any) -> TaskRow:
     """A Task in that state."""
     return TaskRow(item, "a task", "an output", "", state, **more)
 

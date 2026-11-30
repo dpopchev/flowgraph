@@ -18,7 +18,7 @@ from flowgraph.story import (
     story_detail,
     write_story,
 )
-from flowgraph.task import make_task, make_task_id
+from flowgraph.task import Guard, RedFirst, Task, make_task, make_task_id
 
 pytestmark = pytest.mark.edge
 
@@ -92,3 +92,37 @@ def test_a_written_story_is_read_as_its_detail(tmp_path: Path) -> None:
 def test_the_detail_of_a_story_the_record_does_not_hold_is_refused(tmp_path: Path) -> None:
     with pytest.raises(StoryNotFoundError, match=r"^no Story S-0001 in the record$"):
         read_story_detail(tmp_path, make_story_id(1))
+
+
+CHECKED = make_task(make_task_id(1), "a task title", "an output", "", CREATED, "make test")
+GUARD = make_task(make_task_id(1), "a task title", "an output", "", CREATED, "make test", True)
+
+
+def read_tasks(record: Path, task: Task) -> list[dict[str, object]]:
+    """The tasks of the file of S-0001 written with the Task given."""
+    write_story(record, append_task(STORY, task))
+    held = tomllib.loads((record / "items" / "S-0001.toml").read_text("utf-8"))
+    return list(held["tasks"])
+
+
+def test_a_guard_task_is_written_with_guard_true_in_its_table(tmp_path: Path) -> None:
+    assert read_tasks(tmp_path, GUARD)[0]["guard"] is True
+
+
+def test_the_table_of_a_red_first_task_has_no_key_guard(tmp_path: Path) -> None:
+    assert "guard" not in read_tasks(tmp_path, CHECKED)[0]
+
+
+def test_a_table_with_a_check_and_no_guard_reads_back_red_first(tmp_path: Path) -> None:
+    write_story(tmp_path, append_task(STORY, CHECKED))
+    assert read_story(tmp_path, make_story_id(1)).tasks[0].check == RedFirst("make test")
+
+
+def test_a_table_with_guard_true_reads_back_as_a_guard(tmp_path: Path) -> None:
+    write_story(tmp_path, append_task(STORY, GUARD))
+    assert read_story(tmp_path, make_story_id(1)).tasks[0].check == Guard("make test")
+
+
+def test_the_detail_of_a_guard_task_has_guard_true(tmp_path: Path) -> None:
+    write_story(tmp_path, append_task(STORY, GUARD))
+    assert read_story_detail(tmp_path, make_story_id(1)).tasks[0].guard is True

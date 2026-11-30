@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from typing import assert_never
 
+from flowgraph.task.check import check_command, is_guard
 from flowgraph.task.id import task_id_text
 from flowgraph.task.model import (
     BlockedError,
@@ -51,7 +52,8 @@ def amended(task: TaskState, amendment: TaskAmendment) -> Task:
                 _given(amendment.expected_output, task.expected_output),
                 description if description.strip() else "",
                 task.created,
-                _given(amendment.check, task.check),
+                _given(amendment.check, check_command(task.check)),
+                is_guard(task.check),
             )
         case StartedTask():
             raise StartedAlreadyError(f"{named} is started already")

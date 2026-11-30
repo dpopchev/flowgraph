@@ -5,4 +5,4 @@ driver = "agent"
 merge = "merge-commit"
 
 [status]
-backlog = 10
+backlog = 5

@@ -10,3 +10,9 @@ created = 2026-11-27 12:05:28+00:00
 given = "a lane working its work item in its wi/ worktree"
 when = "it writes the checkout or the worktree of another lane"
 then = "the commands of its work item name the path; under development.mode trunk the checkout is the tree of the lane"
+
+[[knowledge]]
+kind = "finding"
+text = "Open, from the planning of its Tasks on 2026-11-30: Not planned: its When and its title disagree, and its Then needs a decision the record holds as open. The title and criterion 4 of F-0038 say a write OUTSIDE EVERY open wi/ worktree; the When says 'the checkout or the worktree of another lane', and the worktree of another lane is an open wi/ worktree (the hook of today, _lane_verdict of /home/dimitar/.claude/skills/fgraph/hooks/scope.py, admits a path under any of them). Reading 1, the title: inside the repository the one tree outside every wi/ worktree is the checkout of main, whose dirty paths B-0049 has the commands name under mode branch and not under trunk -- S-0188 is then met by B-0049 and has no Task of its own. Reading 2, the When: the commands of a work item also name what is dirty in the worktree of another work item; fgraph reads git status and cannot tell which lane wrote a file, which is the third point of the open finding of B-0049 ('how a change another agent makes ... is kept from being counted as the write of that lane'). A write outside the repository leaves nothing git shows, so only a read made before the write answers it: that is S-0189, whose drafted fgraph scope PATH answers out for a path in no work tree and for a tree no started work item owns, and under trunk answers the checkout by the started Task. To decide: which reading; and under reading 2, whose commands name a path dirty in another worktree, and by which rule a lane is not held to the work in progress of its neighbour. Complexity is an estimate under reading 2."
+noted = 2026-11-30 09:15:11+00:00
+mark = "open"

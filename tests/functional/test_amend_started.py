@@ -41,7 +41,6 @@ IN_BACKLOG = (
 BACKLOG_ALONE = (
     "{} is started: its complexity, its parent and what it depends on are amended in Backlog alone"
 )
-TASK_ONLY = "T-0001 takes no --deviation: a Task keeps no knowledge line"
 KNOWLEDGE = f"Knowledge (1)\n  deviation  2026-01-01  {D}\n"
 AMEND_STORY = ["amend", "S-0001"]
 AMEND_THEN = [*AMEND_STORY, "--then", "a new state"]
@@ -176,10 +175,10 @@ def test_a_completed_story_is_refused_with_a_deviation(tmp_path: Path) -> None:
     assert refusal(outcome) == refused("S-0001 is completed already")
 
 
-def test_a_task_takes_no_deviation(tmp_path: Path) -> None:
+def test_a_task_in_backlog_given_a_deviation_is_refused(tmp_path: Path) -> None:
     amend = ["amend", "T-0001", "--title", "x", "--deviation", D]
     outcome = runs(tmp_path, ADD_STORY, ADD_TASK, amend)
-    assert refusal(outcome) == refused(TASK_ONLY)
+    assert refusal(outcome) == refused(IN_BACKLOG.format("T-0001"))
 
 
 class TestAStartedFeatureAmendedWithItsDeviation:

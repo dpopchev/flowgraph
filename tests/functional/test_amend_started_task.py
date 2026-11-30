@@ -40,7 +40,6 @@ COMPLETED = [*STARTED, ["complete", "T-0001", "--commit", "abc1234"]]
 D = "the description names one more file"
 AMEND = ["amend", "T-0001", "--description", "a new how", "--deviation", D]
 KNOWLEDGE = f"Knowledge (1)\n  deviation  2026-01-01  {D}\n"
-XFAIL = pytest.mark.xfail(strict=True, reason="B-0052: a started Task takes no amend")
 
 
 @dataclass(frozen=True)
@@ -91,7 +90,6 @@ def shown(cwd: Path, argvs: Sequence[Sequence[str]], item: str) -> dict[str, obj
     return json.loads(runs(cwd, *argvs, ["show", item, "--format", "json"]).out)
 
 
-@XFAIL
 @pytest.mark.parametrize(
     "argvs",
     [STARTED, BLOCKED, ITEM_BLOCKED],
@@ -101,19 +99,16 @@ def test_amend_names_the_task_and_its_work_item(argvs: list[list[str]], tmp_path
     assert runs(tmp_path, *argvs, AMEND).out == "amended T-0001 of S-0001\n"
 
 
-@XFAIL
 def test_the_description_of_the_task_is_rewritten(tmp_path: Path) -> None:
     item = shown(tmp_path, [*STARTED, AMEND], "S-0001")
     tasks: list[dict[str, str]] = item["tasks"]  # type: ignore[assignment]
     assert tasks[0]["description"] == "a new how"
 
 
-@XFAIL
 def test_the_deviation_is_kept_as_the_knowledge_of_the_work_item(tmp_path: Path) -> None:
     assert runs(tmp_path, *STARTED, AMEND, ["show", "S-0001"]).out.endswith(KNOWLEDGE)
 
 
-@XFAIL
 def test_a_work_item_under_a_feature_is_amended_and_the_feature_keeps_none(
     tmp_path: Path,
 ) -> None:
@@ -122,13 +117,11 @@ def test_a_work_item_under_a_feature_is_amended_and_the_feature_keeps_none(
     assert (outcome.status, feature["knowledge"]) == (0, [])
 
 
-@XFAIL
 def test_the_work_item_under_a_feature_keeps_the_deviation(tmp_path: Path) -> None:
     item: dict[str, list[dict[str, str]]] = shown(tmp_path, [*UNDER, AMEND], "S-0001")  # type: ignore[assignment]
     assert [line["text"] for line in item["knowledge"]] == [D]
 
 
-@XFAIL
 @pytest.mark.parametrize(
     ("argvs", "state"),
     [(STARTED, "started"), (BLOCKED, "blocked")],
@@ -159,7 +152,6 @@ def test_a_description_without_a_deviation_is_refused(tmp_path: Path) -> None:
     )
 
 
-@XFAIL
 def test_a_task_in_backlog_given_a_deviation_is_refused(tmp_path: Path) -> None:
     amend = ["amend", "T-0002", "--description", "a new how", "--deviation", D]
     assert refusal(runs(tmp_path, *STARTED, amend)) == (

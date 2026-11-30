@@ -149,6 +149,19 @@ def test_a_task_is_amended_and_its_work_item_saved_once_whole() -> None:
 
 
 @pytest.mark.command
+def test_a_task_amended_with_a_deviation_is_saved_with_it_once() -> None:
+    saved: list[WorkItemState] = []
+    amend_task(
+        task_id=FIRST,
+        amendment=HOW,
+        deviation=LINE,
+        load_holder=lambda _: STARTED,
+        save_work_item=saved.append,
+    )
+    assert saved == [amended_task(STARTED, FIRST, HOW, LINE)]
+
+
+@pytest.mark.command
 def test_an_amend_names_the_work_item_that_holds_the_task() -> None:
     held = amend_task(
         task_id=SECOND,

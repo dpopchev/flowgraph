@@ -3,6 +3,7 @@
 from collections.abc import Callable, Iterable
 
 from flowgraph.criterion import Evidence
+from flowgraph.knowledge import KnowledgeLine
 from flowgraph.record import Now
 from flowgraph.task import (
     TaskAmendment,
@@ -125,16 +126,19 @@ def amend_task(
     *,
     task_id: TaskId,
     amendment: TaskAmendment,
+    deviation: KnowledgeLine | None = None,
     load_holder: LoadHolder,
     save_work_item: SaveWorkItem,
 ) -> WorkItemId:
-    """Amend the Task in Backlog of that id, save its work item whole and return its id.
+    """Amend the Task of that id, save its work item whole and return its id.
+
+    A started or blocked Task takes its description with its deviation, kept on the work item.
 
     Raises TaskNotFoundError when no item holds the Task, or the refusal of `amended_task`;
     nothing is saved.
     """
     item = load_holder(task_id)
-    save_work_item(amended_task(item, task_id, amendment))
+    save_work_item(amended_task(item, task_id, amendment, deviation))
     return item.id
 
 

@@ -8,7 +8,7 @@ from flowgraph.parser.base import Commands, new_command
 def amend_command(commands: Commands) -> argparse.ArgumentParser:
     """The parser of amend, which rewrites parts of a work item, a Feature or a Task.
 
-    One in Backlog, or a started work item or Feature with its deviation.
+    One in Backlog, or a started work item, Feature or Task with its deviation.
     """
     amend = new_command(
         commands,

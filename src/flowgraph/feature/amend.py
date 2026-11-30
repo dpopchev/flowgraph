@@ -1,7 +1,7 @@
 """The amendment of a Feature, beside that of a work item: `fgraph amend` takes both.
 
-It takes a Task in Backlog too, by its id, through `amend_task_item`, which refuses a part no
-Task has and a Task that is started, blocked, completed or removed.
+It takes a Task too, by its id, through `amend_task_item`, which refuses a part no Task has: a
+started or blocked Task takes its description with its deviation, kept on its work item.
 
 A Feature is to its work items what a work item is to its Tasks: its wording is rewritten, part
 by part, in Backlog as it is and once started with its deviation. It is not a move: the state of
@@ -34,7 +34,6 @@ from flowgraph.record.store import Store
 from flowgraph.task import CompletedAlreadyError
 from flowgraph.work_item import (
     Amendment,
-    DeviationError,
     NoPartError,
     NoSuchPartError,
     check_deviation,
@@ -144,17 +143,14 @@ def amend_named(
 
     Returns what the write says. The criteria are those of a Feature, given in place of the
     ones it had; the other parts of its amendment are its title and its description. A started
-    Feature or work item is amended with its deviation, kept on it in the same save. A Task
-    takes its title, output, check and description alone: the refusals of `amend_task_item`, and
-    no deviation. Raises NoSuchPartError when a part of a work item is given to a Feature or
-    criteria to a work item, DeviationError when a deviation is given for a Task,
+    Feature or work item is amended with its deviation, kept on it in the same save; so is a
+    started or blocked Task, its description alone, the line kept on its work item. Raises
+    NoSuchPartError when a part of a work item is given to a Feature or criteria to a work item,
     FeatureNotFoundError when the record holds no such Feature, or the refusal of its amend; for
     any other id the refusal of `amend_item`. Nothing is saved.
     """
     if is_task_id(item):
-        if deviation is not None:
-            raise DeviationError(f"{item} takes no --deviation: a Task keeps no knowledge line")
-        return amend_task_item(item, parts, criteria, store)
+        return amend_task_item(item, parts, criteria, store, deviation)
     if not is_feature_id(item):
         if criteria is not None:
             named = work_item_id_text(parse_amended_id(item))

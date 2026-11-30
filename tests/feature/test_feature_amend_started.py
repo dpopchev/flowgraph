@@ -148,10 +148,3 @@ def test_a_started_feature_amended_with_its_deviation_is_saved_once_holding_it()
     saved: list[FeatureState] = []
     amend_named("F-0001", Amendment(title="x"), None, store(saved, STARTED), LINE)
     assert saved == [replace(STARTED, title="x", knowledge=(LINE,))]
-
-
-@pytest.mark.command
-def test_a_task_takes_no_deviation() -> None:
-    refusal = r"^T-0001 takes no --deviation: a Task keeps no knowledge line$"
-    with pytest.raises(DeviationError, match=refusal):
-        amend_named("T-0001", Amendment(title="x"), None, store(), LINE)

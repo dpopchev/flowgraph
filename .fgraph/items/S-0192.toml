@@ -10,7 +10,7 @@ created = 2026-11-30 07:59:49+00:00
 [criterion]
 given = "a record with items in progress and completed, each with the times of its moves"
 when = "fgraph status is run, as text and with --format json"
-then = "each item in progress and completed lists its lead time, its cycle time and its held share, the same on every run over the same record, and nothing is written"
+then = "each item in progress and completed lists its lead time, its cycle time and its held share, the same on every run over the same record at one time of the clock, and nothing is written"
 
 [[tasks]]
 id = "T-0902"

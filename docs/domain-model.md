@@ -147,6 +147,17 @@ under the Task, and carried by every move of the Task. A Task written before
 holds none and is read as before. `complete` runs it (Persistence). An amend of
 the Task in Backlog rewrites it (S-0144).
 
+The check is the sum `TaskCheck = RedFirst | Guard | NoCheck` of
+`src/flowgraph/task/check.py` (S-0190). `NoCheck` is the value of a Task added
+with the development off, as `NoCommit` is of a completion without a commit.
+`RedFirst` is a check that is meant to fail first; `Guard` is one meant to pass
+on its first run, added with `fgraph add task --check COMMAND --guard`. `--guard`
+with no `--check` is refused, `GuardError`: `a guard needs its check: --guard is
+given with --check COMMAND`. Every move carries the kind of the check, and an
+amend keeps it. `fgraph show` lists `guard yes` under a guard, and its JSON and
+the JSON of the brief give `guard`. There is no way yet to make a written Task a
+guard, or a guard no longer one.
+
 A Story, a Bug, an Upkeep and a Spike carry a complexity: `low`, `medium` or
 `high`, none when it is left out, the reading of S-0112. It is set by `fgraph
 add` and by `fgraph amend`, the latter in Backlog alone, and every move carries it: the start, the completion and the removal
@@ -1928,7 +1939,8 @@ and its merge tool.
   never moves.
 - A Task is one `[[tasks]]` table inside the file of its work item, in the
   order written, with its own `state` line. Its parent is the file that holds
-  it, so no `parent` field is stored.
+  it, so no `parent` field is stored. A guard Task holds `guard = true`, written
+  only for a guard, so a file written before reads its check as `RedFirst`.
 - The next Task id is one above the highest in the record of every worktree
   of the repository, the developer's decision of 2026-11-21: `main` and the
   worktree of a started work item hand out no id twice. The record of another

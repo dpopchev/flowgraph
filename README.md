@@ -584,7 +584,11 @@ With the development on (`development.enabled`), a Task is added with the
 command that checks it, `--check COMMAND`, which `fgraph show` lists under the
 Task; without it the add exits 2 naming `--check`, and a blank command is
 refused. With the development off, `--check` exits 2 naming
-`development.enabled`. A Task added before holds no check and is read, started
+`development.enabled`. `--guard` with `--check` adds a Task whose check is meant
+to pass on its first run, so `fgraph complete` asks no red of it, and `fgraph
+show` lists `guard yes` under it: `fgraph add task "Keep make check green"
+--parent S-0001 --output "..." --check "make check" --guard`; `--guard` with no
+check is refused. A Task added before holds no check and is read, started
 and completed as it was. `fgraph complete` of a Task that holds a check runs it,
 in the worktree of its work item, and writes what it prints as it prints it. A
 check that exits with another status than 0 refuses the complete with exit 2,

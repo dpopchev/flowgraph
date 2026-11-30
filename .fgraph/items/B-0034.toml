@@ -1,11 +1,13 @@
 id = "B-0034"
-state = "started"
+state = "completed"
 title = "Cut the passages of README.md and docs/domain-model.md that say development.merge takes three words from two to none"
 description = "Found by the subagent of S-0097 on 2026-11-24, in passages no Task of S-0097 names, and found again by grep by the coordinator on main that day; filed at the end of the Backlog and not burned. Its Tasks and its complexity are written when it is ordered."
 complexity = "low"
 created = 2026-11-24 08:44:23+00:00
 started = 2026-11-30 22:44:23+00:00
+completed = 2026-11-30 22:55:08+00:00
 agent = "haiku-b0034"
+commit = "ce6567d0"
 filed_during = "S-0097"
 
 [criterion]

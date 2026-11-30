@@ -12,16 +12,17 @@ the same bytes.
 """
 
 import json
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 
 from flowgraph.feature import feature_bucket
 from flowgraph.knowledge.list import KnowledgeEntry, collected
-from flowgraph.parent import parse_feature_id
+from flowgraph.parent import feature_id_text, parse_feature_id
 from flowgraph.record.store import Store
 from flowgraph.relation.depends import record_standing
-from flowgraph.status import rows_by_id, rows_under
+from flowgraph.status import rows_by_id
 from flowgraph.status.buckets import BUCKETS
 from flowgraph.task import TaskRow
+from flowgraph.work_item import WorkItemId, WorkItemRow
 
 # The one format of the graph, and the default.
 JSON = "json"
@@ -73,24 +74,35 @@ def task_node(task: TaskRow, item_state: str) -> Node:
     return {**_node(task.id, "task", task.title, bucket), "state": task.state}
 
 
-def _feature_parts(store: Store) -> tuple[list[Node], list[Edge]]:
-    """The node of every Feature of the record, and its edges to the terms it is about."""
+def _feature_parts(
+    store: Store, rows: Mapping[WorkItemId, WorkItemRow]
+) -> tuple[list[Node], list[Edge]]:
+    """The node of every Feature of the record, and its edges to the terms it is about.
+
+    It is given the rows of the record, read once, and reads none of its own.
+    """
     nodes: list[Node] = []
     edges: list[Edge] = []
     for text in store.features.find_feature_ids():
         held = store.features.load_feature(parse_feature_id(text))
-        states = [row.state for row in rows_under(held.id, store).values()]
+        named = feature_id_text(held.id)
+        states = [row.state for row in rows.values() if row.parent == named]
         nodes.append(_node(text, "feature", held.title, feature_bucket(held, states)))
         edges += [("about", text, term) for term in held.about]
     return nodes, edges
 
 
-def _item_parts(store: Store) -> tuple[list[Node], list[Edge]]:
-    """The nodes of every work item and Task of the record, and the edges the items name."""
+def _item_parts(
+    store: Store, rows: Mapping[WorkItemId, WorkItemRow]
+) -> tuple[list[Node], list[Edge]]:
+    """The nodes of every work item and Task of the record, and the edges the items name.
+
+    It is given the rows of the record, read once, and reads none of its own.
+    """
     standing = record_standing(store)
     nodes: list[Node] = []
     edges: list[Edge] = []
-    for item_id, row in rows_by_id(store).items():
+    for item_id, row in rows.items():
         nodes.append(_node(row.id, item_id.kind.noun.lower(), row.title, standing[row.id].bucket))
         named = [
             ("under", row.parent),
@@ -139,7 +151,8 @@ def _edges_in_order(edges: Iterable[Edge]) -> list[dict[str, str]]:
 
 def nodes_and_edges(store: Store) -> tuple[list[Node], list[Edge]]:
     """Every node and every edge of the record, in no order: the plain data the views read."""
-    parts = [_feature_parts(store), _item_parts(store), _term_parts(store)]
+    rows = rows_by_id(store)
+    parts = [_feature_parts(store, rows), _item_parts(store, rows), _term_parts(store)]
     return [node for part in parts for node in part[0]], [
         edge for part in parts for edge in part[1]
     ]

@@ -80,7 +80,6 @@ def reads(cwd: Path, features: int) -> dict[str, int]:
     return counts
 
 
-@XFAIL
 def test_status_reads_the_rows_as_often_with_three_features_as_with_one(tmp_path: Path) -> None:
     assert reads(tmp_path / "three", 3)["rows"] == reads(tmp_path / "one", 1)["rows"]
 

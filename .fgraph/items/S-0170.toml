@@ -88,6 +88,11 @@ supersedes = [
     "S-0170#1",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Seen by the lane on 2026-11-30 while working T-0926 and T-0927, its Tasks' text corrected in their tests, not in the Tasks: (1) a Feature added first is not the first line of the Backlog: a Feature the queue does not place is listed after the items the queue places, so the test reorders it (fgraph reorder F-0001 --before S-0003) to have a top of 1 name it; (2) can_start names an id the top leaves out only for rows marked next_to_start (start_now_ids reads that flag), so the test marks the rows and takes a top of 0. A Task text that says a first-added Feature is the first line does not hold."
+noted = 2026-11-30 21:02:35+00:00
+
 [[progress]]
 text = "red: exit 4 (file absent); under --runxfail the four marked tests fail"
 noted = 2026-11-30 20:19:15+00:00

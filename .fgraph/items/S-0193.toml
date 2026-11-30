@@ -14,12 +14,13 @@ then = "fgraph terms lists the terms of the project apart from those of the proc
 
 [[tasks]]
 id = "T-0907"
-state = "backlog"
+state = "started"
 title = "Add tests/functional/test_terms_apart.py, failing on the criterion of S-0193"
 description = "One new file, no source change: tests/functional/test_terms_apart.py (new), functional as its pytestmark, one assert per test, on a record in a temporary directory outside git. Copy NOW, Outcome and fgraph of tests/functional/test_add_term.py. The reading is that of the draft of 2026-11-30 (S-0193, its open finding): a term is of the process when its name is one of the 22 names the record of flowgraph holds, of the project otherwise, and nothing else marks it; if a later line of S-0193 decides otherwise, write that and say so in the hand-back. A fixture builds the record through fgraph add term NAME --means TEXT: backlog ('where the work waits') and gate ('a check'), two of the process, then churn ('a customer who left'), of the project; listed is the outcome of fgraph terms. XFAIL = pytest.mark.xfail(strict=True, reason='S-0193: fgraph terms lists every term in one list'), each mark written @XFAIL. Red tests under XFAIL: test_terms_lists_the_term_of_the_project_apart_from_those_of_the_process (listed.out == 'project (1)\\n  churn  a customer who left\\nprocess (2)\\n  backlog  where the work waits\\n  gate  a check\\n'); test_a_record_of_terms_of_the_process_alone_lists_no_project (before churn is added: 'process (2)\\n  backlog  where the work waits\\n  gate  a check\\n'); test_a_record_of_terms_of_the_project_alone_lists_no_process (a second record holding churn alone: 'project (1)\\n  churn  a customer who left\\n'). No guard test: a name that reads as an item id is refused at the add already, stated by tests/functional/test_term_name_of_an_id.py, and a record with no term by tests/functional/test_term_refused.py. See each marked test fail under --runxfail on the text of today, one list with no heading. Existing tests: none changes. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_terms_apart.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_terms_apart.py"
 expected_output = "created: tests/functional/test_terms_apart.py states that in a record that holds terms of the process, fgraph terms lists a term of the project added to it under project and the terms of the process under process, and that a term named as one of the process is never listed under project. Each red test carries a strict xfail naming S-0193"
 created = 2026-11-30 09:39:48+00:00
+started = 2026-11-30 22:10:07+00:00
 
 [[tasks]]
 id = "T-0908"

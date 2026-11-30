@@ -21,7 +21,6 @@ from flowgraph.cli import open_files, run
 
 pytestmark = pytest.mark.functional
 
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0170: the tool status gives the whole document")
 BOUND = 50_000
 STORIES = 40
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -215,23 +214,19 @@ def test_the_feature_of_the_backlog_lists_its_two_work_items(given: dict[str, An
     assert [each["id"] for each in feature["work_items"]] == ["S-0001", "S-0002"]
 
 
-@XFAIL
 def test_the_text_of_the_result_is_under_the_bound(called: dict[str, Any]) -> None:
     assert len(called["content"][0]["text"]) < BOUND
 
 
-@XFAIL
 def test_the_content_is_one_text_that_the_short_document_prints(
     called: dict[str, Any], short: Outcome
 ) -> None:
     assert called["content"] == [{"type": "text", "text": short.out}]
 
 
-@XFAIL
 def test_the_backlog_lists_one_item(given: dict[str, Any]) -> None:
     assert len(bucket(given, "backlog")["items"]) == 1
 
 
-@XFAIL
 def test_no_item_holds_its_tasks(given: dict[str, Any]) -> None:
     assert not any("tasks" in each for each in work_items(given))

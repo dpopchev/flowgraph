@@ -19,7 +19,7 @@ from flowgraph.status.buckets import (
     IN_PROGRESS_BUCKET,
     REMOVED_BUCKET,
 )
-from flowgraph.status.document import JSON, chosen_format, status_json
+from flowgraph.status.document import JSON, chosen_format, status_json, status_short_json
 from flowgraph.status.next import NEXT_ONLY, StartLimit, with_start_now
 from flowgraph.status.placed import PlacedFeature, placed_features, waiting_features, with_features
 from flowgraph.status.rows import BACKLOG, COMPLETED, backlog_as_added, rows_by_id
@@ -124,13 +124,20 @@ def watch_item(store: Store, tops: Tops, limit: StartLimit, buckets: Collection[
 
 
 def status_output(
-    store: Store, tops: Tops, format_: str, width: int | None, limit: StartLimit
+    store: Store,
+    tops: Tops,
+    format_: str,
+    width: int | None,
+    limit: StartLimit,
+    short: bool = False,
 ) -> str:
     """The status of the record in the format asked for: text cut to the width, or the document.
 
-    The document lists every item, whatever the tops, and is never cut. Raises StatusFormatError
-    when the format is neither; the record is not read then.
+    The document lists every item, whatever the tops, and is never cut to the width; with short
+    it lists the top of each bucket and no Tasks, and the text is the same either way. Raises
+    StatusFormatError when the format is neither; the record is not read then.
     """
     if chosen_format(format_) == JSON:
-        return status_json(status_rows(store, limit))
+        rows = status_rows(store, limit)
+        return status_short_json(rows, tops) if short else status_json(rows)
     return cut_lines(status_item(store, tops, limit), width)

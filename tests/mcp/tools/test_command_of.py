@@ -14,7 +14,7 @@ REFUSED = "the arguments of status are refused: "
 
 def test_the_directory_and_the_argv_of_status() -> None:
     assert command_of(STATUS, {"directory": "/src/project"}) == Command(
-        Path("/src/project"), ["status", "--format", "json"]
+        Path("/src/project"), ["status", "--format", "json", "--short"]
     )
 
 

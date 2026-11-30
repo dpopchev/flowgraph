@@ -19,6 +19,15 @@ def test_status_asks_for_every_item_with_all_alone(argv: list[str], every: bool)
 
 
 @pytest.mark.parametrize(
+    ("argv", "short"),
+    [(["status"], False), (["status", "--short"], True)],
+    ids=["whole", "short"],
+)
+def test_status_asks_for_the_short_document_with_short_alone(argv: list[str], short: bool) -> None:
+    assert PARSER.parse_args(argv).short is short
+
+
+@pytest.mark.parametrize(
     ("argv", "whole"),
     [(["status"], False), (["status", "--backlog"], True)],
     ids=["the-top", "whole-backlog"],

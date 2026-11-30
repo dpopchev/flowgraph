@@ -244,6 +244,6 @@ def command_said(
         case "status":
             limit = start_limit(config.development)
             tops = tops_asked(tops_of(config.status), every=args.all, backlog=args.backlog)
-            return Said(status_output(store, tops, args.format, width(), limit))
+            return Said(status_output(store, tops, args.format, width(), limit, args.short))
         case _:
             return view_said(args, store, cwd, open_git, record, config)

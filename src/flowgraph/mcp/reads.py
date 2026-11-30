@@ -30,7 +30,7 @@ class AboutArguments(ToolArguments):
 
 
 def _status(_: ToolArguments) -> list[str]:
-    return ["status", "--format", "json"]
+    return ["status", "--format", "json", "--short"]
 
 
 def _brief(arguments: BriefArguments) -> list[str]:
@@ -51,8 +51,9 @@ def _about(arguments: AboutArguments) -> list[str]:
 
 STATUS = Tool(
     "status",
-    "List the items of the record by bucket, as fgraph status --format json prints them; "
-    "run in the worktree of a work item, the record of main",
+    "List the items of the record by bucket, as fgraph status --format json --short prints them: "
+    "each bucket with its count and the first items the configuration lists, no Tasks; read a "
+    "work item whole with the tool show; run in the worktree of a work item, the record of main",
     ToolArguments,
     _status,
 )

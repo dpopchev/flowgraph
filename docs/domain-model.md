@@ -1096,9 +1096,16 @@ criterion. It is added and then it stands.
   it, and a file that holds no term is refused when read, naming the file.
 - `fgraph add term NAME --means TEXT` adds it as one write and one commit, `chore:
   add term gate in the record`, and says `added gate`. The name of a term the record
-  holds already is refused. `fgraph terms` lists every term by name with its meaning,
-  or says in one line that the record holds none, and `fgraph show NAME` prints
-  the term with its meaning; a name that is no term of the record is refused.
+  holds already is refused. `fgraph terms` lists the terms in two groups,
+  `project (N)` then `process (N)`, each term two columns in by name with its
+  meaning, a group that holds none left out, or says in one line that the record
+  holds none, and `fgraph show NAME` prints the term with its meaning; a name
+  that is no term of the record is refused.
+- The terms of the process are the 22 names PROCESS of
+  `src/flowgraph/term/process.py` holds, the ones the record of flowgraph words;
+  `term_of` says the side of a name, of the project for any other. The meaning of
+  each stays in the record of the project; `fgraph init` adds none; `fgraph show`,
+  `fgraph brief`, `fgraph about` and `fgraph graph` list a term as before (S-0193).
 - A term is written on `main` alone, the developer's decision of 2026-11-22. On
   the branch of a work item `fgraph add term` is refused, exit 2, naming the work
   item the branch owns, and writes nothing. The worktree of a started work item

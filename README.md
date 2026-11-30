@@ -26,7 +26,7 @@ record. The closing of a completed Story, Bug or
 Upkeep is answered with `fgraph verify`: yes or no, with what the run of its
 criterion printed, which `fgraph show` lists; a no files a Bug that amends it.
 A term of the project, a word with what it
-means, is added with `fgraph add term`, listed by `fgraph terms` and shown by
+means, is added with `fgraph add term`, listed by `fgraph terms`, the terms of the project apart from those of the process, and shown by
 `fgraph show` of its name. `fgraph about` answers what an item is linked to: it
 lists the Feature, the work items, the terms and the knowledge lines of a work
 item or a Feature, each under its relation. `fgraph graph` exports the nodes and
@@ -80,9 +80,19 @@ A term is a node of the record with no flow, kept by its name:
 
 ```sh
 fgraph add term gate --means "a check every deliverable passes before it lands"
-fgraph terms                # gate  a check every deliverable passes before it lands
+fgraph terms                # for a record holding gate and one term of the project, lane:
+                            # project (1)
+                            #   lane  one work item in its own worktree
+                            # process (1)
+                            #   gate  a check every deliverable passes before it lands
 fgraph show gate            # the term with its meaning and the day it was added
 ```
+
+A term is of the process of fgraph when its name is one of the 22 fgraph holds
+(backlog, blocked, bucket, bug, completed, criterion, delivery, development,
+feature, gate, in-progress, knowledge-line, landing, planned, record, removed,
+spike, story, task, term, upkeep, work-item), of the project otherwise; nothing
+in its file says which.
 
 Two terms are related by one of two kinds, `is-a` or `part-of`, with `fgraph
 relate`; each side shows the relation:

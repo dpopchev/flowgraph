@@ -17,10 +17,12 @@ expected = "both docstrings say M and able count the items of the Backlog that c
 
 [[tasks]]
 id = "T-0976"
-state = "started"
+state = "completed"
 title = "Reword the docstrings of status_text and _top_of_backlog in src/flowgraph/status/text.py -> they say the count is within development.parallel less the work items started"
 description = "Change src/flowgraph/status/text.py only, its two docstrings: status_text, the sentence that says M counts every item of the Backlog that can start, and _top_of_backlog, the sentence that says the ids in able are every item of the Backlog that can start. Each says the items that can start within development.parallel less the work items started, every one when parallel is left out. Find each passage by grep, never by line number; plain ASCII; no code, test, README.md or docs change. Out of bounds: src/flowgraph/status/next.py and README.md."
 check = "grep -q 'development.parallel' src/flowgraph/status/text.py && ! grep -q 'M counts every item of' src/flowgraph/status/text.py && ! grep -q 'able are every item of the Backlog' src/flowgraph/status/text.py && uv run ruff check src/flowgraph/status/text.py"
 expected_output = "changed: src/flowgraph/status/text.py, the docstrings of status_text and _top_of_backlog alone"
 created = 2026-11-30 22:10:55+00:00
 started = 2026-11-30 22:45:32+00:00
+completed = 2026-11-30 22:54:04+00:00
+commit = "48dedaead06ef93a010770a782f0917c7d1a5f06"

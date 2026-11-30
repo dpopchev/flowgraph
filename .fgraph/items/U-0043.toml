@@ -1,11 +1,13 @@
 id = "U-0043"
-state = "started"
+state = "completed"
 title = "Raise the version pyproject.toml and uv.lock name for flowgraph from 0.20.0 to 0.21.0, the version of the next tag"
 description = "Filed on the word of the developer of 2026-11-30: bump, then tag. fgraph release tags main and does not bump a version a project keeps in a file of its own; v0.20.0 was bumped by hand in the commit 7479c474, in pyproject.toml and in uv.lock. S-0180 is the Story that makes this step go."
 complexity = "low"
 created = 2026-11-30 14:15:45+00:00
 started = 2026-11-30 14:18:30+00:00
+completed = 2026-11-30 14:40:10+00:00
 agent = "haiku-u43a"
+commit = "aef413ec"
 progress = [
     { text = "red: exit 1", noted = 2026-11-30 14:20:06+00:00, task = "T-0972" },
 ]

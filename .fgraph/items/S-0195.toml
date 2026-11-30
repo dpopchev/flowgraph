@@ -43,3 +43,8 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: Decided from the code, the developer may turn it: (1) the id named is the first item that can start BEYOND the top, the one the more-line counts, not next_to_start of the JSON when that one is shown; when the next item that can start is already shown, and no hidden one can, the line is unchanged (`... N more, M can start`, M counted as today, 0 then). When a shown item can start and a hidden one too, the line names the hidden one (tests/functional/test_status_no_start_mark.py is that case, S-0002). (2) when nothing can start the line is unchanged, `... N more, 0 can start`. (3) the Story names the line with 4 can start; the counts are not changed. (4) the fgraph watch frame takes the line from the same function (watch_item of view.py calls status_text), so it changes with no extra source; Task 1 pins it too."
 noted = 2026-11-30 13:13:17+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-11-30: the line counts what can start in the whole Backlog and names the next one, shown or hidden. Seen that day with status.backlog = 10: the frame of fgraph watch read ... 26 more, 0 can start while B-0052, B-0053, S-0170 and S-0195, all shown, could start. The title, the Given and the Then are amended to it."
+noted = 2026-11-30 14:03:14+00:00

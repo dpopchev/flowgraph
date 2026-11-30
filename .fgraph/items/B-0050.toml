@@ -54,3 +54,9 @@ mark = "open"
 kind = "decision"
 text = "The developer decided on 2026-11-30: fgraph land refuses while the checkout of main holds a dirty path, exit 2 before the merge, nothing merged, one line naming the paths."
 noted = 2026-11-30 09:54:46+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Open, from the planning of its Tasks on 2026-11-30: Two things remain. (1) What counts as dirty at a refusal: the Tasks take the files uncommitted_files lists, the read of --not-named and of fgraph commit: a tracked file changed and a new file git neither tracks nor ignores. So a report or a build a gate leaves in the checkout, not ignored, refuses the next landing. If the developer means tracked files alone (the title of B-0049 says 'dirty tracked files'; fgraph sync refuses on tracked files alone), the read is another and the three work items change with it. (2) Independent when landed one after another: each of the three adds src/flowgraph/development/checkout_dirty.py and its test only when main lacks them. Worked at the same time, the second to land brings its own copy, and git merges an add/add only when the two copies are the same bytes; then the later worktree merges main and keeps the copy of main. No depends-on is needed for it. Not run: whether every landing test of the suite keeps a clean checkout was read from its fixtures, not proved by a run."
+noted = 2026-11-30 12:11:18+00:00
+mark = "open"

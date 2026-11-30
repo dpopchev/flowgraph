@@ -16,3 +16,11 @@ kind = "finding"
 text = "Open, for the developer, asked with the draft of 2026-11-25 and not answered: (1) the order -- the coordinator recommends that U-0040, the tables of every state against every move, lands before F-0030, F-0031 and F-0032 start, as the net under their three refactorings, where the first pass has it last; it is filed under F-0033, the last of Phase 3, until the developer orders it. (2) Where a superseded governing line is said to a started work item, S-0172: fgraph brief, fgraph status or fgraph complete. (3) B-0025 may hold nothing now: BlockedWorkItem of work_item/model.py and RemovedTask of task/model.py exist and grep finds no passage of docs/domain-model.md saying a move is not built; it is checked when it is ordered."
 noted = 2026-11-25 09:04:49+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-11-30: U-0040, the test of every state against every move, is first in F-0033, the net under the refactorings of F-0030, F-0031 and F-0032; a superseded governing line is told to the agent in fgraph brief (S-0172); B-0025 is removed as done."
+noted = 2026-11-30 13:01:53+00:00
+supersedes = [
+    "F-0033#1",
+]

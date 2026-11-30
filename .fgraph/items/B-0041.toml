@@ -69,3 +69,8 @@ task = "T-0914"
 text = "red: exit 1 (4 DID NOT RAISE in test_work_item_file_name.py; 4 work item tests fail under --runxfail)"
 noted = 2026-11-30 23:29:33+00:00
 task = "T-0915"
+
+[[progress]]
+text = "red: exit 1 (DID NOT RAISE FeatureFileError; 3 Feature tests fail under --runxfail)"
+noted = 2026-11-30 23:40:24+00:00
+task = "T-0916"

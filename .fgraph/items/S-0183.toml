@@ -1,9 +1,11 @@
 id = "S-0183"
-state = "backlog"
+state = "started"
 title = "Raise the reads a SessionStart hook prints from one command, under a budget of characters, from none to one: the status, the live knowledge lines and the open questions"
 description = "From the inbox note 2026-11-25-claude-limits-against-board-1 of the session of ~/.claude, filed as written. Board 1 had board context. ~/.claude prints fgraph status alone meanwhile (W-669 there)."
 complexity = "medium"
 created = 2026-11-27 12:04:38+00:00
+started = 2026-11-30 21:36:34+00:00
+agent = "sonnet-s0183"
 
 [criterion]
 given = "a record of fgraph and a SessionStart hook"

@@ -2,6 +2,7 @@ id = "B-0045"
 state = "backlog"
 title = "Cut the meanings fgraph gives --dir, one for init and another for every other command, from two to one"
 description = "From the inbox note 2026-11-25-claude-limits-against-board-1 of the session of ~/.claude, filed as written; observed with the wheel of v0.20.0."
+complexity = "low"
 created = 2026-11-27 12:03:12+00:00
 
 [criterion]

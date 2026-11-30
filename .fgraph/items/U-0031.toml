@@ -9,6 +9,11 @@ completed = 2026-11-30 20:50:10+00:00
 agent = "haiku-u0031"
 commit = "45ecee3b"
 
+[verified]
+answer = "yes"
+text = "Run on main at 0622c0d0, after the landing at 45ecee3b, with a private TMPDIR outside every work tree (pytest on tests/test_conftest.py, tests/test_conftest_temporary.py and tests/functional/test_init_record.py, 22 passed each): five runs in a row left pytest-0..2, then a window of three (pytest-2,3,4 after run 5); a run killed by SIGKILL left pytest-6/.lock, and two later runs left pytest-6,7,8 then the killed directory aged out, never more than three numbered directories; two runs at one time left pytest-0,1 and no .lock. The full case is held by test_a_full_disk_exits_with_a_failure_status, test_a_full_disk_runs_no_test_after_the_first and test_a_full_disk_names_the_directory_in_one_line (a fake full disk), all passed; not tried on a real full disk."
+on = 2026-11-30 20:52:10+00:00
+
 [criterion]
 given = "a machine whose /tmp is a tmpfs of 1,048,576 inodes, and the suite of this repository, whose functional tests each make a git repository under tmp_path"
 when = "make check is run several times, some of them at one time or ended by a signal"

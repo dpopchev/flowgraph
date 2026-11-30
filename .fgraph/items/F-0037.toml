@@ -19,3 +19,11 @@ mark = "open"
 kind = "decision"
 text = "The developer decided on 2026-11-30: the path of the quickstart is init, add, start, land, verify. What becomes of docs/board-review.md stays open."
 noted = 2026-11-30 13:03:45+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-11-30: what becomes of docs/board-review.md is decided when U-0042 is ordered, which rewrites the documents; it is kept open on U-0042."
+noted = 2026-11-30 14:12:11+00:00
+supersedes = [
+    "F-0037#1",
+]

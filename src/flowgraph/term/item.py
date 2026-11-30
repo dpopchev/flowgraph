@@ -15,6 +15,7 @@ from flowgraph.record import Now
 from flowgraph.record.store import KINDS, Store
 from flowgraph.relation import Standing, closes_cycle
 from flowgraph.term.model import TermError, make_term, named_by, relate
+from flowgraph.term.process import TermOf, term_of
 from flowgraph.work_item import parse_work_item_id
 
 
@@ -133,12 +134,25 @@ def term_text(shown: TermShown) -> str:
 
 
 def terms_text(store: Store) -> str:
-    """The lines fgraph terms writes: each term by name with its meaning, or one line for none."""
+    """The lines fgraph terms writes: the terms of the project, then those of the process.
+
+    Each group is under 'project (N)' or 'process (N)', each term two columns in by name with its
+    meaning; a group with no term is left out, and one line says so for none. The side of a term
+    is term_of its name, read at each listing and kept nowhere.
+    """
     names = sorted(store.terms.find_term_names())
     if not names:
         return "no terms in the record\n"
-    terms = (store.terms.load_term(name) for name in names)
-    return "".join(f"{term.name}  {term.meaning}\n" for term in terms)
+    terms = [store.terms.load_term(name) for name in names]
+    groups = (
+        (side, [term for term in terms if term_of(term.name) is side])
+        for side in (TermOf.PROJECT, TermOf.PROCESS)
+    )
+    return "".join(
+        f"{side.value} ({len(held)})\n" + "".join(f"  {t.name}  {t.meaning}\n" for t in held)
+        for side, held in groups
+        if held
+    )
 
 
 def items_about(name: str, store: Store) -> list[str]:

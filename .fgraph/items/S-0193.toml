@@ -14,39 +14,51 @@ then = "fgraph terms lists the terms of the project apart from those of the proc
 
 [[tasks]]
 id = "T-0907"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_terms_apart.py, failing on the criterion of S-0193"
 description = "One new file, no source change: tests/functional/test_terms_apart.py (new), functional as its pytestmark, one assert per test, on a record in a temporary directory outside git. Copy NOW, Outcome and fgraph of tests/functional/test_add_term.py. The reading is that of the draft of 2026-11-30 (S-0193, its open finding): a term is of the process when its name is one of the 22 names the record of flowgraph holds, of the project otherwise, and nothing else marks it; if a later line of S-0193 decides otherwise, write that and say so in the hand-back. A fixture builds the record through fgraph add term NAME --means TEXT: backlog ('where the work waits') and gate ('a check'), two of the process, then churn ('a customer who left'), of the project; listed is the outcome of fgraph terms. XFAIL = pytest.mark.xfail(strict=True, reason='S-0193: fgraph terms lists every term in one list'), each mark written @XFAIL. Red tests under XFAIL: test_terms_lists_the_term_of_the_project_apart_from_those_of_the_process (listed.out == 'project (1)\\n  churn  a customer who left\\nprocess (2)\\n  backlog  where the work waits\\n  gate  a check\\n'); test_a_record_of_terms_of_the_process_alone_lists_no_project (before churn is added: 'process (2)\\n  backlog  where the work waits\\n  gate  a check\\n'); test_a_record_of_terms_of_the_project_alone_lists_no_process (a second record holding churn alone: 'project (1)\\n  churn  a customer who left\\n'). No guard test: a name that reads as an item id is refused at the add already, stated by tests/functional/test_term_name_of_an_id.py, and a record with no term by tests/functional/test_term_refused.py. See each marked test fail under --runxfail on the text of today, one list with no heading. Existing tests: none changes. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_terms_apart.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_terms_apart.py"
 expected_output = "created: tests/functional/test_terms_apart.py states that in a record that holds terms of the process, fgraph terms lists a term of the project added to it under project and the terms of the process under process, and that a term named as one of the process is never listed under project. Each red test carries a strict xfail naming S-0193"
 created = 2026-11-30 09:39:48+00:00
+started = 2026-11-30 22:10:07+00:00
+completed = 2026-11-30 22:17:48+00:00
+commit = "308b83dda9071f9703d4885b2853beaa72f8934f"
 
 [[tasks]]
 id = "T-0908"
-state = "backlog"
+state = "completed"
 title = "Add src/flowgraph/term/process.py: the 22 names of the terms of the process of fgraph, and term_of, which says of a name whether its term is of the process or of the project"
 description = "The model. fgraph holds no notion of a built-in term today: every term is a file of terms/ added by fgraph add term, fgraph init adds none, and the 22 of the record of flowgraph were added by hand (read with uv run fgraph terms on 2026-11-30). The reading of the draft of that day (S-0193, its open finding; if a later line of S-0193 decides otherwise, write that and say so): the names of those 22 are a closed set fgraph holds, and a term is of the process when its name is one of them, of the project otherwise; so no file of a term changes, no record is moved, and a term of the project cannot be named as one of the process, since the name alone says which it is. One new source file and one new test file. New src/flowgraph/term/process.py, pure: PROCESS, a frozenset of the 22 names: backlog, blocked, bucket, bug, completed, criterion, delivery, development, feature, gate, in-progress, knowledge-line, landing, planned, record, removed, spike, story, task, term, upkeep, work-item; TermOf, an Enum of PROJECT = 'project' and PROCESS = 'process', each its heading in the list; term_of(name: str) -> TermOf. Its docstring says the meanings stay in the record, where each project words them, and that the set is the one place a name of the process is written. New tests/term/test_term_process.py, model as its pytestmark, one assert each: the set holds 22 names; gate is of the process; churn is of the project; every name of the set is a term name (is_term_name of flowgraph.term); a name that only starts as one, gate-keeper, is of the project. Red first: a typed stub of term_of raising NotImplementedError, the tests seen failing for that reason, then the body. Existing tests: none changes. Out of bounds: src/flowgraph/term/model.py, src/flowgraph/term/item.py, src/flowgraph/term/__init__.py, every other file of src/ and of tests/, the docs."
 check = "uv run pytest tests/term -q -p no:cacheprovider && grep -q '^def term_of' src/flowgraph/term/process.py && make lines && uv run pyright"
 expected_output = "created: src/flowgraph/term/process.py holds PROCESS, the 22 names, TermOf, the two sides, and term_of(name) -> TermOf; created: tests/term/test_term_process.py states them. Nothing of fgraph calls it yet"
 created = 2026-11-30 09:40:09+00:00
+started = 2026-11-30 22:17:58+00:00
+completed = 2026-11-30 22:26:05+00:00
+commit = "8114137200aac8fb6dea6fb270e3d4d885ec53e4"
 
 [[tasks]]
 id = "T-0909"
-state = "backlog"
+state = "completed"
 title = "List the terms of the project apart from those of the process in fgraph terms: terms_text of src/flowgraph/term/item.py writes each group under its heading"
 description = "If grep -n '^def term_of' src/flowgraph/term/process.py finds nothing, the Task before has not landed: stop and say so. One source file and five test files. src/flowgraph/term/item.py (175 lines on 2026-11-30; make lines holds 250): grep -n '^def terms_text' finds the view; it lists the terms of the project first, under the line 'project (N)', then those of the process under 'process (N)', N the count of the group, each term on a line two columns in, 'NAME  MEANING', by name; a group that holds no term is left out, heading too; a record with no term still says 'no terms in the record'. The side of a term is term_of of its name (flowgraph.term.process), read at each listing and kept nowhere. Its docstring says so. Tests, red first: tests/functional/test_terms_apart.py, remove XFAIL and every mark and see the three fail before the source changes. Existing tests that change, each the text of fgraph terms, found by grep -rn 'terms_text\\|\\[\"terms\"\\]' tests on 2026-11-30: tests/term/test_term_item.py (test_the_terms_are_listed_by_name_each_with_its_meaning: gate and work-item are both of the process, so 'process (2)\\n  gate  a check every deliverable passes\\n  work-item  a unit of work\\n'; add beside it one test with a term of the project, as make_term('lane', ...), listed under project before process); tests/functional/test_add_term.py (test_terms_lists_it_with_its_meaning: 'process (1)\\n  gate  ' then the meaning); tests/functional/test_term_worktree.py (test_terms_lists_those_of_main_as_main_holds_them: 'project (1)\\n  lane  one work item in its own worktree\\nprocess (1)\\n  gate  a check every deliverable passes\\n'); tests/functional/test_term_name_of_an_id.py (test_a_term_written_before_under_such_a_name_is_read_as_before: 'project (1)\\n  f15  a meaning\\n'). tests/functional/test_term_refused.py stays as it is. The terms of fgraph brief and fgraph about, the text and the JSON of fgraph show of a term, fgraph graph and the help of the command stay as they are. If another test fails, stop and say which. Out of bounds: src/flowgraph/term/model.py, src/flowgraph/term/document.py, src/flowgraph/term/about.py, src/flowgraph/parser/, src/flowgraph/brief/, src/flowgraph/about/, every other file of src/ and of tests/, the docs."
 check = "uv run pytest tests/term tests/functional/test_terms_apart.py tests/functional/test_add_term.py tests/functional/test_term_worktree.py tests/functional/test_term_name_of_an_id.py tests/functional/test_term_refused.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_terms_apart.py && grep -q 'term_of' src/flowgraph/term/item.py && make lines && uv run pyright"
 expected_output = "changed: terms_text of src/flowgraph/term/item.py lists the terms of the project under 'project (N)' and those of the process under 'process (N)', each term two columns in, by name with its meaning, a group that holds none left out, and still says no terms in the record for none. No xfail mark is left in tests/functional/test_terms_apart.py"
 created = 2026-11-30 09:40:33+00:00
+started = 2026-11-30 22:26:15+00:00
+completed = 2026-11-30 22:35:26+00:00
+commit = "6509902be3d28b679ae4fff93f4489fb31080eb7"
 
 [[tasks]]
 id = "T-0910"
-state = "backlog"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say fgraph terms lists the terms of the project apart from those of the process"
 description = "Change README.md and docs/domain-model.md only; both are huge, so find each passage by grep and never read them whole; plain ASCII; no source or test change. README.md: grep -n 'fgraph terms                #' finds the sh block of a term (if it finds nothing, stop and say so): its comment showed one line for gate; write under the command, as comment lines, what it prints now for a record holding gate and one term of the project, lane: '# project (1)', '#   lane  one work item in its own worktree', '# process (1)', '#   gate  a check every deliverable passes before it lands'; after the block, two sentences: a term is of the process of fgraph when its name is one of the 22 fgraph holds (list them), of the project otherwise, and nothing in its file says which. grep -n 'listed by `fgraph terms`' finds the overview sentence: it gains 'the terms of the project apart from those of the process'. docs/domain-model.md: grep -n '`fgraph terms` lists every term by name' finds the bullet (if it finds nothing, stop and say so): rewrite its sentence on fgraph terms to the two groups, 'project (N)' then 'process (N)', each term two columns in, a group that holds none left out; and add one bullet after it: the terms of the process are the 22 names PROCESS of src/flowgraph/term/process.py holds, the ones the record of flowgraph words; term_of says the side of a name; the meaning of each stays in the record of the project; fgraph init adds none; fgraph show, fgraph brief, fgraph about and fgraph graph list a term as before (S-0193). Keep 'terms of the process' and src/flowgraph/term/process.py each whole on one line: the check greps them. Out of bounds: every file under src/ and tests/."
 check = "grep -q 'process (' README.md && grep -q 'terms of the process' docs/domain-model.md && grep -q 'src/flowgraph/term/process.py' docs/domain-model.md"
 expected_output = "changed: README.md shows the two groups fgraph terms prints; docs/domain-model.md says a term is of the process when its name is one of the 22 of src/flowgraph/term/process.py and of the project otherwise, that fgraph terms lists each group under its heading, and what stays as it was"
 created = 2026-11-30 09:40:57+00:00
+started = 2026-11-30 22:35:36+00:00
+completed = 2026-11-30 22:43:16+00:00
+commit = "fa6e0561f927bcc30e4be7ef427540321ee5a21b"
 
 [[knowledge]]
 kind = "finding"
@@ -66,3 +78,23 @@ noted = 2026-11-30 14:11:02+00:00
 supersedes = [
     "S-0193#1",
 ]
+
+[[progress]]
+text = "red: exit 1 (the three tests fail under --runxfail on the one-list text; the check itself failed before the file existed)"
+noted = 2026-11-30 22:11:09+00:00
+task = "T-0907"
+
+[[progress]]
+text = "red: exit 1 (3 tests fail with NotImplementedError on the typed stub of term_of)"
+noted = 2026-11-30 22:19:30+00:00
+task = "T-0908"
+
+[[progress]]
+text = "red: exit 1 (the three tests of test_terms_apart.py fail with the xfail marks removed, before the source changed)"
+noted = 2026-11-30 22:28:52+00:00
+task = "T-0909"
+
+[[progress]]
+text = "red: exit 1 (the check run on README.md and docs/domain-model.md of HEAD fails before the edit)"
+noted = 2026-11-30 22:37:14+00:00
+task = "T-0910"

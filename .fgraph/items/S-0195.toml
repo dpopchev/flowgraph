@@ -48,3 +48,12 @@ mark = "open"
 kind = "decision"
 text = "The developer decided on 2026-11-30: the line counts what can start in the whole Backlog and names the next one, shown or hidden. Seen that day with status.backlog = 10: the frame of fgraph watch read ... 26 more, 0 can start while B-0052, B-0053, S-0170 and S-0195, all shown, could start. The title, the Given and the Then are amended to it."
 noted = 2026-11-30 14:03:14+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Open, from the rewording of its Tasks on 2026-11-30: Readings taken, the developer may turn them: (1) when nothing in the whole Backlog can start the line reads `  ... N more; 0 can start`, with no `next`; (2) when no item is hidden no line is printed, as today; (3) 'the whole Backlog' is the rows of the Backlog bucket, counted with start_now_ids(in_bucket) in status_text, so M and next are those of that bucket; this equals can_start and next_to_start of the JSON except that the JSON also holds work items under a started Feature, which the Backlog line does not count; (4) under the default limit (NEXT_ONLY) only one line is marked, so with the default configuration M is 0 or 1; the Story's 4 can start needs development.parallel above 1; (5) the functional test uses five Stories that wait for nothing with the top at one (the shown S-0001 can start, none hidden does), so the old line reads `4 more, 0 can start` and the new one `4 more; 1 can start, next S-0001`, the very case that prompted the amendment; (6) 7 of the 17 pinned lines change their count and not only their punctuation, because a shown item can start: tests/functional/test_status_backlog_top.py line of SHORT (0 -> 1, next S-0001), tests/functional/test_watch.py (0 -> 1, next S-0001), tests/functional/test_status_task_count.py (0 -> 1, next S-0001), tests/functional/test_status_configured.py three lines (0 -> 1, next S-0005), tests/status/text/test_status_next.py guard case (0 -> 1, next S-0002), tests/status/text/test_status_start_now.py second line (1 -> 2, next S-0001), tests/functional/test_status_no_start_mark.py (2 -> 3, next S-0001); these values are ASSUMED from the fixtures read and the default NEXT_ONLY limit, to be confirmed from the failing output when T-0970 runs; the unit-test rows are marked by hand, so the others are certain."
+noted = 2026-11-30 14:15:12+00:00
+mark = "open"
+supersedes = [
+    "S-0195#1",
+]

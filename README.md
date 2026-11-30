@@ -1250,7 +1250,7 @@ fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 
 A `config.toml` fgraph refuses -- a table or a key the configuration does not
 have, a value of another type than the key takes, a `parallel` below 1, a
-`merge` that is none of its three words, an empty `gate`, a text that is no
+`merge` that is none of its four words, an empty `gate`, a text that is no
 TOML -- exits 2 naming the file and the key, whatever the command:
 
 ```sh

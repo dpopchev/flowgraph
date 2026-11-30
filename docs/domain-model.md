@@ -2901,6 +2901,27 @@ development too.
   check: a run that completes a Task that holds one is given its runner, and
   the default raises, a contract as that of the gate (U-0023), so no run
   passes a check it did not run.
+  The complete then runs a RedFirst check once more, answering B-0047 by the
+  rule of the developer of 2026-11-27: at the parent of the first commit on
+  the branch whose subject cites the Task, as `fgraph commit` writes it
+  (`feat: ... (S-0001, T-0001)`), checked out detached in a worktree of its
+  own that it removes after, even when the check raises. Where the check
+  exits 0 there the complete is refused with exit 2 and one line,
+  `T-0001 cannot complete: its check "make test" exits 0 before its first
+  work commit SHA -- nothing is written; if it is a guard, remove T-0001 and
+  add it again with fgraph add task --guard`, naming the way out; nothing is
+  written and the Task stays started. Its check exits 0 before its first work commit
+  is the one case refused: a check that fails at the parent for any reason
+  counts as red. Before is that parent, so a record commit (`chore: ... in
+  the record`) and a merge of main, which cite no Task, do not move it; the
+  history is read first-parent from the commit given. No proof is run for a
+  Guard or a NoCheck (S-0190), a complete with no commit or with a text that
+  is no sha, the development off, or work no commit subject cites, as work
+  committed by hand. The effect is `first_parent_subjects` and
+  `checked_out_at` of `src/flowgraph/development/before_git.py`, two steps of
+  `WorkTree`; the decision is `check_task_red` of
+  `src/flowgraph/development/task_red.py`, and the cited ids are `CITED` of
+  `src/flowgraph/development/commit_task.py`.
 - `[git] commit` turns the commits of the record off. It is on by default,
   the reading of S-0040, off until set shown and not taken: inside a git work
   tree that does not ignore the record `fgraph` commits every write of it, as

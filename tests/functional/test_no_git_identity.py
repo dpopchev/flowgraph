@@ -19,9 +19,6 @@ pytestmark = pytest.mark.functional
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 LINE = "fgraph: error: git has no identity to commit with: set user.name and user.email"
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="B-0038: a refusal for no git identity ends in the lines of git"
-)
 
 
 @dataclass(frozen=True)
@@ -95,7 +92,6 @@ class TestAnInitWithoutIdentity:
     def test_leaves_no_dot_directory_behind(self, refused: Outcome, checkout: Path) -> None:
         assert not (checkout / ".fgraph").exists()
 
-    @XFAIL
     def test_ends_its_error_with_the_one_line_of_fgraph(self, refused: Outcome) -> None:
         assert refused.err.splitlines()[1:] == [LINE]
 
@@ -125,6 +121,5 @@ class TestAnAddWithoutIdentity:
     def test_leaves_no_item_behind(self, refused: Outcome, checkout: Path) -> None:
         assert not (checkout / ".fgraph" / "items" / "S-0001.toml").exists()
 
-    @XFAIL
     def test_ends_its_error_with_the_one_line_of_fgraph(self, refused: Outcome) -> None:
         assert refused.err.splitlines()[1:] == [LINE]

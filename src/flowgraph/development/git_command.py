@@ -14,16 +14,36 @@ class GitError(Exception):
     """A git command that exited non-zero; the message names the command and its error output."""
 
 
+# The one line a commit or a tag refused for no identity is, in place of the lines of git (B-0038).
+NO_IDENTITY = "git has no identity to commit with: set user.name and user.email"
+IDENTITY_COMMANDS = ("commit", "tag")
+IDENTITY_VARIABLES = ("GIT_AUTHOR_IDENT", "GIT_COMMITTER_IDENT")
+
+
+def _has_identity(work_tree: Path) -> bool:
+    """Whether git has both identities, as git var of each says, in the work tree."""
+    return all(
+        subprocess.run(
+            ["git", "var", variable], cwd=work_tree, capture_output=True, text=True
+        ).returncode
+        == 0
+        for variable in IDENTITY_VARIABLES
+    )
+
+
 def run_git(work_tree: Path, *args: str) -> str:
     """Adapter: the output of the git command run in the work tree, stripped.
 
-    Raises GitError naming the command and its error output when it exits non-zero.
+    Raises GitError naming the command and its error output when it exits non-zero. A commit or a
+    tag that git refuses for no identity raises GitError with the one line NO_IDENTITY instead.
     """
     try:
         done = subprocess.run(
             ["git", *args], cwd=work_tree, check=True, capture_output=True, text=True
         )
     except subprocess.CalledProcessError as error:
+        if args and args[0] in IDENTITY_COMMANDS and not _has_identity(work_tree):
+            raise GitError(NO_IDENTITY) from error
         command = " ".join(["git", *args])
         raise GitError(f"{command} failed: {error.stderr.strip()}") from error
     return done.stdout.strip()

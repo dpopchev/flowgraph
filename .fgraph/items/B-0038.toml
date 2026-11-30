@@ -53,3 +53,8 @@ mark = "open"
 text = "red: exit 0 under the xfail marks; under --runxfail the two identity tests fail on the lines of git ('Author identity unknown' for init, 'add S-0001 ... Author identity unknown' for add), not on the one line"
 noted = 2026-11-30 22:56:57+00:00
 task = "T-0911"
+
+[[progress]]
+text = "red: exit 1 -- the two identity tests of test_git_command.py failed on the match (the message was the lines of git: Author identity unknown / Committer identity unknown) before the change; green after it"
+noted = 2026-11-30 23:06:05+00:00
+task = "T-0912"

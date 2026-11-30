@@ -2,6 +2,7 @@ id = "B-0052"
 state = "backlog"
 title = "Cut the started and blocked Tasks fgraph amend refuses although its help says a started item is amended with its deviation from every one to none"
 description = "Found by the coordinator on 2026-11-27 while amending T-0864 on the word of the developer, at the halt of the lane of S-0190."
+complexity = "medium"
 created = 2026-11-27 13:48:35+00:00
 filed_during = "S-0190"
 

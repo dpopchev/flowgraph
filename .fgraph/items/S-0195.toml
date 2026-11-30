@@ -39,13 +39,15 @@ commit = "ea2f78498486f19b9e87d0494ba7a787fa7dbe36"
 
 [[tasks]]
 id = "T-0971"
-state = "started"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to show the more-line counts what can start in the whole Backlog and names the next one"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. docs/domain-model.md: grep -n 'N more, M' finds three passages (the next to start view, the Backlog top of S-0130, the top of InProgress, which wraps `M can` and `start` over two lines: read it whole); in each, write the line as `... N more; M can start, next ID`, and say once, in the first, that M counts the items of the whole Backlog that can start, those the top lists included, that ID is the next to start, shown or hidden, that the line is `... N more; 0 can start` with no next when none can, and that the JSON holds can_start and next_to_start as before (S-0195); the passage of S-0130 says M is no longer those of the N more alone. README.md: grep -n 'N more, M can start' finds two passages (the next to start section and the section on status.backlog, where M is said to be the lines of those more); the same in short; and the example block `fgraph status` of a Backlog of five, grep -n 'more, 0 can start' README.md, reads `#   ... 4 more; 1 can start, next S-0001`, S-0001 being shown and able to start. If grep -n 'S-0195' of the two files finds another line when this Task runs, make it true and say so."
 check = "grep -qF 'N more; M can start, next ID' README.md && grep -qF 'N more; M can start, next ID' docs/domain-model.md && grep -qF '... 4 more; 1 can start, next S-0001' README.md"
 expected_output = "changed: README.md, in its three passages that quote the more-line of the Backlog, and docs/domain-model.md, in its three passages that quote `... N more, M can start`, show it as `... N more; M can start, next ID` and say M counts the items of the whole Backlog that can start, shown or hidden, ID is the next one to start, and the line reads `; 0 can start` with no next when none can"
 created = 2026-11-30 13:12:48+00:00
 started = 2026-11-30 21:27:13+00:00
+completed = 2026-11-30 21:35:36+00:00
+commit = "5f0d368a6f489138d9c8f5af919bacf5d85942f6"
 
 [[knowledge]]
 kind = "finding"

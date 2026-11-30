@@ -21,3 +21,8 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: Not planned: its open finding of 2026-11-27 leaves 'refuse or warn on a dirty checkout at land' to the developer, and the two are different Tasks: a refusal is exit 2 before the merge with nothing merged, a warning is exit 0 with the landing made and one line on the error output naming the paths. Leading: warn -- its title counts landings fgraph makes, and the finding itself says a refusal blocks a goal run mid-way. What speaks for a refusal: land_item of src/flowgraph/development/land.py runs the gate at the top of the checkout while the merge is held (check_gate is given work_tree.path), so with a dirty checkout the gate checks a tree main will not hold. Its criterion is also the land part of criterion 1 of F-0038 (B-0049): see the open of B-0049, point 2. Once decided it is three Tasks: a new file under tests/functional/, the read and the line in a new module beside land.py (land.py holds 233 of the 250 lines make lines allows, so the change cannot grow it by much), then README.md and docs/domain-model.md. Complexity is an estimate under the leading option."
 noted = 2026-11-30 09:12:36+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-11-30: fgraph land refuses while the checkout of main holds a dirty path, exit 2 before the merge, nothing merged, one line naming the paths."
+noted = 2026-11-30 09:54:46+00:00

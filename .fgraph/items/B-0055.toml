@@ -1,0 +1,10 @@
+id = "B-0055"
+state = "backlog"
+title = "Cut the rules of fgraph that say whether a text names a path from two, which read the same text apart, to one"
+description = "Filed on the word of the developer of 2026-11-30 in place of U-0029, which it supersedes: the one rule changes what fgraph brief lists under Governed by for twelve readings, three gained (a directory with a trailing slash, a leading ./, the title of a Task) and nine lost (a path joined to other text), and an Upkeep carries no change of behavior. fgraph complete, fgraph commit and fgraph brief --not-named print what they printed."
+complexity = "low"
+created = 2026-11-30 12:36:48+00:00
+
+[criterion]
+observed = "fgraph brief lists the lines that govern a path by one rule and the gate of fgraph complete takes a file as named by another: run on 27 texts the two read 11 apart, and fgraph brief does not read the title of a Task, which the gate reads"
+expected = "one rule, the words of the gate of fgraph complete, read by fgraph brief and by the gate alike over the title, the output and the description of a Task"

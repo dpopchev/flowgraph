@@ -91,3 +91,8 @@ task = "T-0908"
 text = "red: exit 1 (the three tests of test_terms_apart.py fail with the xfail marks removed, before the source changed)"
 noted = 2026-11-30 22:28:52+00:00
 task = "T-0909"
+
+[[progress]]
+text = "red: exit 1 (the check run on README.md and docs/domain-model.md of HEAD fails before the edit)"
+noted = 2026-11-30 22:37:14+00:00
+task = "T-0910"

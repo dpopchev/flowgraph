@@ -1,9 +1,11 @@
 id = "S-0193"
-state = "backlog"
+state = "started"
 title = "Raise the kinds of term a record keeps apart from one to two: the terms of the project beside the 22 of the process"
 description = "Filed on the word of the developer of 2026-11-30 from the WBS draft of that day; its Tasks are written when it is ordered. The draft numbers it S-0193 under its F-0042, Project Domain Ontology & Path-Governed Knowledge Provenance, whose two other rows are already built (append-only knowledge lines with their supersedes, F-0003; the governing lines and terms of a brief, F-0021 and F-0024). Target modules of the draft: term/model.py, term/item.py, record/store.py, parser/add.py. On 2026-11-30 fgraph graph of flowgraph held no about edge: no item names a term."
 complexity = "medium"
 created = 2026-11-30 08:00:41+00:00
+started = 2026-11-30 22:09:29+00:00
+agent = "sonnet-s0193"
 
 [criterion]
 given = "a record that holds the terms of the process of fgraph"

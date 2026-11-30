@@ -81,3 +81,12 @@ noted = 2026-11-30 13:07:04+00:00
 supersedes = [
     "S-0183#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled on 2026-11-30 by the Decisions on this item: the open questions are cut to 150 characters each, newest first, and the next item that can start is named by fgraph status itself, S-0195."
+noted = 2026-11-30 14:10:12+00:00
+supersedes = [
+    "S-0183#2",
+    "S-0183#4",
+]

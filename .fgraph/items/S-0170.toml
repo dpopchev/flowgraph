@@ -10,6 +10,11 @@ agent = "sonnet-s0170"
 commit = "8b05d923"
 filed_during = "Q-0002"
 
+[verified]
+answer = "yes"
+text = "Run on main at 4f43a293, after the landing at 8b05d923, with claude -p in the checkout of flowgraph (its record of about 340 items), one MCP server each, --strict-mcp-config, the prompt calling mcp__fgraph__status once: with fgraph mcp of main (uv run --project), the tool result was 23,371 characters of JSON read inline, the model quoting F-0034, Q-0005 and S-0173 and the buckets backlog 31, in-progress 1, completed 138, removed 12; with the installed fgraph of before (the control), the result was 'Error: result (545,021 characters across 14,195 lines) exceeds maximum allowed tokens. Output has been saved to .../tool-results/mcp-fgraph-status-....txt', no item id."
+on = 2026-11-30 21:03:44+00:00
+
 [criterion]
 given = "the server of fgraph mcp on a record whose fgraph status --format json prints more than Claude Code gives its model inline, as the record of flowgraph: 417,348 characters on 2026-11-25"
 when = "a session of Claude Code calls the tool status"

@@ -8,11 +8,6 @@ complexity = "high"
 created = 2026-11-27 12:03:31+00:00
 started = 2026-11-30 08:31:36+00:00
 agent = "opus-b47a"
-progress = [
-    { text = "red: exit 4", noted = 2026-11-30 08:43:41+00:00, task = "T-0867" },
-    { text = "red: exit 4", noted = 2026-11-30 11:44:58+00:00, task = "T-0868" },
-    { text = "red: exit 1", noted = 2026-11-30 12:35:50+00:00, task = "T-0869" },
-]
 depends_on = [
     "S-0190",
 ]
@@ -75,3 +70,23 @@ kind = "finding"
 text = "Accepted on the plan agreed by the developer on 2026-11-27: work that no commit subject cites, committed by raw git commit and not through fgraph commit or the tool commit of fgraph mcp, runs no red proof, so a lane could pass a check that cannot fail that way. Falling back to the parent of --commit SHA would close it but breaks tests/functional/test_complete_task_check.py:135-137 and the fgraph mcp tests that commit by raw git. Open: whether to close it later, and whether T-0052 of ~/.claude was committed by hand."
 noted = 2026-11-27 13:13:48+00:00
 mark = "open"
+
+[[progress]]
+text = "red: exit 4"
+noted = 2026-11-30 08:43:41+00:00
+task = "T-0867"
+
+[[progress]]
+text = "red: exit 4"
+noted = 2026-11-30 11:44:58+00:00
+task = "T-0868"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-11-30 12:35:50+00:00
+task = "T-0869"
+
+[[progress]]
+text = "the fake WorkTree of tests/development/task_red/test_task_red.py gives find_branches as lambda pattern: [] rather than never: check_task_red finds the worktree of the item through worktree_of_item, which asks find_branches of the work tree open_git answers, so a never there fails every proof; the other five required steps stay never"
+noted = 2026-11-30 12:47:08+00:00
+task = "T-0869"

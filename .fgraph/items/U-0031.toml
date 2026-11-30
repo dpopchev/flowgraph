@@ -26,13 +26,15 @@ commit = "b4165b90b51d850972d84494b0bf0728f5fcad13"
 
 [[tasks]]
 id = "T-0880"
-state = "started"
+state = "completed"
 title = "End the run in tests/conftest.py at the first test that meets a full temporary directory -> one line saying it is full"
 description = "Two files: tests/conftest.py and tests/test_conftest_temporary.py, the file the Task before this one made. No file of src/, pyproject.toml or mk/ changes. On 2026-11-25 /tmp ran out of inodes while three runs were under way and every later test failed in its fixture, one error each, none saying why. What must be true: when the setup or the body of a test raises an OSError whose errno is ENOSPC (no space or no inode left on the device), the session ends there -- no later test runs -- with a non-zero exit status and one line that names the temporary directory (tempfile.gettempdir()) and the directory pytest keeps under it, and holds the words 'is full'; any other error fails its test as before. The way is a hook of the conftest that reads the exception of the report and calls pytest.exit; no threshold of free inodes is read and no setting is added. Red first, in tests/test_conftest_temporary.py, as its other tests are written (a throwaway session of pytester given the text of the conftest, one assert per test): a session of two tests, the first with a fixture that raises OSError(errno.ENOSPC, ...), prints the line; the same session runs no second test; a session whose test raises another OSError fails that test and runs the next. See the first two fail before tests/conftest.py changes. Existing tests: none changes; if one fails, stop and say which. Out of bounds: tests/test_conftest.py, every file under src/ and tests/functional/, pyproject.toml, Makefile, mk/, the docs."
 check = "grep -q ENOSPC tests/conftest.py && grep -q 'is full' tests/conftest.py && uv run pytest tests/test_conftest.py tests/test_conftest_temporary.py -q -p no:cacheprovider && uv run pyright"
 expected_output = "changed: tests/conftest.py ends the session at the first test whose setup or body raises an OSError of errno ENOSPC, with a non-zero exit status and one line naming the temporary directory and saying it is full, in place of one failure per test with no word of the cause; tests/test_conftest_temporary.py states it"
 created = 2026-11-30 08:49:28+00:00
 started = 2026-11-30 20:38:04+00:00
+completed = 2026-11-30 20:49:27+00:00
+commit = "e9f6022d97f0a60ab47f5ef8bcd4e406ad58f3e0"
 
 [[knowledge]]
 kind = "finding"

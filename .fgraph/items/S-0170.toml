@@ -63,3 +63,11 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: ASSUMED: what the tool passes is an option of fgraph status, --short, read with --format json and changing nothing for text, as --all changes nothing for JSON; the two formats and the refusal of another word stay as they are. If the developer wants another word, the Tasks change by that word alone."
 noted = 2026-11-30 11:52:58+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled on 2026-11-30 by the Decision on this item: the tool status gives the tops of the configuration with the Tasks left out, the JSON of the command line stays whole, the bound is 50,000 characters."
+noted = 2026-11-30 14:09:50+00:00
+supersedes = [
+    "S-0170#1",
+]

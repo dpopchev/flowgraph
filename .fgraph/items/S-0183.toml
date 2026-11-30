@@ -101,3 +101,8 @@ supersedes = [
 text = "red: exit 4 before the file existed; under --runxfail 12 fail on the invalid choice context"
 noted = 2026-11-30 21:38:25+00:00
 task = "T-0930"
+
+[[progress]]
+text = "red: exit 1 (13 failed on NotImplementedError of the stubs)"
+noted = 2026-11-30 21:46:20+00:00
+task = "T-0931"

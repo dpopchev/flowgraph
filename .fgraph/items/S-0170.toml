@@ -15,39 +15,51 @@ then = "the model is given items of the record in the result itself, not an erro
 
 [[tasks]]
 id = "T-0926"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_mcp_status_short.py, failing on the criterion of S-0170"
 description = "One new file, no source change: tests/functional/test_mcp_status_short.py (new), pytestmark = pytest.mark.functional, one assert per test. The record is a plain temporary directory holding .fgraph/ (the development off, no git, the configuration at its defaults: status.backlog 1, status.in-progress all, status.completed 5, status.removed 5), filled in process through run() as fgraph() of tests/functional/test_status_json.py does (copy its Outcome, fgraph and bucket), each command asserted exit 0: add feature 'a feature title' --criterion 'a developer sees it', first, so it is the first line of the Backlog; two Stories under it (--parent F-0001), each with one Task; forty Stories that stand alone, each titled 'story NN ' followed by 1,500 times the letter x, each with one Task; one more Story with one Task, started. If fgraph refuses a title that long, add more Stories with shorter titles until the guard on the size holds, and say so. Then fgraph mcp run as one process ([sys.executable, -m, flowgraph.cli, mcp], with environment() of tests/functional/test_mcp_status.py), its messages written whole on stdin and closed, timeout 60: id 0 initialize (protocolVersion 2025-11-25), the notification notifications/initialized, id 1 tools/call of status with directory the record. whole = what fgraph status --format json prints in process; short = fgraph status --format json --short in process, through a helper that gives exit 2 when argparse refuses the option (catch SystemExit as fgraph() of tests/functional/test_knowledge_live.py does); given = json.loads of the text of the result of id 1. XFAIL = pytest.mark.xfail(strict=True, reason='S-0170: the tool status gives the whole document'), each mark written @XFAIL. Red tests under XFAIL: the text of the result is under 50,000 characters; the content of the result == one text, short.out; the backlog bucket of given lists one item; no item of given, in a bucket or among the work_items of a Feature, holds the key tasks. Guards, no mark, true today and after: whole.out is over 50,000 characters (the record is that of the Given); the counts of the four buckets of given are those of whole; parametrized over can_start, next_to_start and ready_for_review, given holds what whole holds; the Feature of the backlog of given lists its two work items; a work item of whole still holds its tasks (the command line stays whole); the result is no tool error; the session exits 0. See each marked test fail under --runxfail: the result is the whole document today, and fgraph status refuses --short as an unrecognized argument. Existing tests: none changes; if one fails, stop and say which. Out of bounds: every file under src/, every other test file, README.md, docs/."
 check = "uv run pytest tests/functional/test_mcp_status_short.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_mcp_status_short.py"
 expected_output = "created: tests/functional/test_mcp_status_short.py states that, on a record whose fgraph status --format json prints more than 50,000 characters, the tool status of fgraph mcp answers with one text under 50,000 characters -- what fgraph status --format json --short prints: each bucket with its whole count and the first items the tops of the configuration list, no work item holding its Tasks -- while the command line still prints the whole document. Each red test carries a strict xfail naming S-0170"
 created = 2026-11-30 11:50:39+00:00
+started = 2026-11-30 20:17:14+00:00
+completed = 2026-11-30 20:29:55+00:00
+commit = "2fb4c2ab2ac256d2ea04ce2e673831499ed52d92"
 
 [[tasks]]
 id = "T-0927"
-state = "backlog"
+state = "completed"
 title = "Add status_short_json to src/flowgraph/status/document.py: the document under the tops with the Tasks left out"
 description = "Two files. (1) src/flowgraph/status/document.py (150 lines on 2026-11-30, about 185 after; make lines holds 250): status_short_json(rows: Iterable[Row], tops: Tops) -> str, beside status_json (grep -n '^def status_json' src/flowgraph/status/document.py; if it finds nothing, stop and say so). It is the document status_json gives with two cuts and nothing else changed (the decision of 2026-11-30 on S-0170): the items of a bucket are its first ones, as many as top_of(tops, bucket) of src/flowgraph/status/tops.py says, every one when the top is None, in the order status_json lists them, and its count stays the number of all of them; a work item holds no key tasks, in a bucket and among the work_items of a Feature alike, and keeps its progress. can_start, next_to_start and ready_for_review are read over every row, so an id the top leaves out is still named there; no item is pinned after the top as the text pins one. The keys stay sorted, the indent two, the text ends with a newline. Build both documents from one private function so the keys have one home; status_json keeps its signature and its bytes. The docstring of the module says what the short document is and that fgraph status --format json --short prints it (the option is the next Task). (2) tests/status/test_document_short.py (new), pytestmark = pytest.mark.view, with story(), task() and feature() as tests/status/test_document.py builds them (copy them), one assert each, red first: a bucket under a top of 1 lists its first item alone; its count is that of all its items; a top of None lists every item; a work item holds no key tasks; it keeps its progress, completed of total; a work item under a Feature holds no key tasks; can_start names an id the top leaves out; next_to_start is the first of can_start; the document holds the four buckets; the text ends with a newline. Red first: a typed stub that raises NotImplementedError, the tests seen failing for it, then the body. Nothing calls it yet. Existing tests: tests/status passes before and after, tests/status/test_document.py unchanged; if one fails, stop and say which. Out of bounds: src/flowgraph/status/view.py, src/flowgraph/parser/, src/flowgraph/mcp/, every other file of src/ and of tests/, the docs."
 check = "test -f tests/status/test_document_short.py && uv run pytest tests/status -q -p no:cacheprovider && grep -q 'def status_short_json' src/flowgraph/status/document.py && make lines && uv run pyright"
 expected_output = "changed: src/flowgraph/status/document.py gains status_short_json(rows, tops), the document of status with each bucket listing its first items up to its top beside its whole count, every work item without its tasks, and can_start, next_to_start and ready_for_review as status_json gives them; created: tests/status/test_document_short.py states it. status_json and every command print what they printed"
 created = 2026-11-30 11:51:12+00:00
+started = 2026-11-30 20:30:11+00:00
+completed = 2026-11-30 20:41:53+00:00
+commit = "62992a3ab214adca2d31e36d8787377648213f75"
 
 [[tasks]]
 id = "T-0928"
-state = "backlog"
+state = "completed"
 title = "Print the short document with fgraph status --format json --short and give it by the tool status of src/flowgraph/mcp/reads.py"
 description = "Four source files and six test files. If grep -n 'def status_short_json' src/flowgraph/status/document.py finds nothing, the Task before has not landed: stop and say so. (1) src/flowgraph/parser/item_commands.py (211 lines on 2026-11-30): grep -n 'status = new_command' finds the parser of status; it gains --short, a store_true, its help saying that with json it lists the top of each heading and leaves the Tasks out, and that text lists the top of each anyway. (2) src/flowgraph/status/view.py (136 lines): grep -n '^def status_output' finds it; it takes short: bool = False last, and for json with short gives status_short_json(status_rows(store, limit), tops); json without it stays whole whatever the tops, and text is as it was whether or not short is given. The two formats and the refusal of another word do not change. (3) src/flowgraph/parser/command.py holds 249 of the 250 lines make lines allows: change the one line grep -n 'status_output(store, tops, args.format' src/flowgraph/parser/command.py finds, giving args.short as the last argument on that same line (it stays under 100 characters), and add no line; if the line does not fit, stop and say so. The tops are those the command asks for, so --all and --backlog widen the short document as they widen the text. (4) src/flowgraph/mcp/reads.py (89 lines): grep -n 'def _status' finds the argv of the tool; it returns [status, --format, json, --short], and the description of STATUS says it gives each bucket with its count and the first items the configuration lists, no Tasks, and that a work item is read whole with the tool show. Tests, red first, each seen failing before its source: tests/parser/test_status_all.py gains that status asks for the short document with --short alone, not by default; tests/status/test_output.py gains that json with short under same_top(3) lists three of the seven items of the backlog beside its count of seven, and that text with short is the text without it; tests/mcp/tools/test_command_of.py: test_the_directory_and_the_argv_of_status expects [status, --format, json, --short]; tests/mcp/protocol/test_replied.py: STATUS_COMMAND holds that argv; tests/functional/test_mcp_status.py: test_the_call_gives_what_status_prints compares with fgraph status --format json --short (grep -n 'def test_the_call_gives_what_status_prints'); tests/functional/test_mcp_status_short.py: remove XFAIL and every mark, see every test pass. Found on 2026-11-30 by grep -rn of the argv over tests: those three files pin it and no other; tests/functional/test_mcp_closing.py and the tests of status read fgraph status --format json on the command line, which does not change. If another test fails, stop and say which and what it printed. Out of bounds: src/flowgraph/status/document.py beyond an import, src/flowgraph/mcp/tools.py, protocol.py, stdio.py, moves.py, closing.py, every other file of src/ and of tests/, README.md, docs/."
 check = "uv run pytest tests/status tests/parser tests/mcp tests/functional/test_mcp_status_short.py tests/functional/test_mcp_status.py tests/functional/test_mcp_reads.py tests/functional/test_status_json.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_mcp_status_short.py && grep -q -- '--short' src/flowgraph/mcp/reads.py && grep -q -- '--short' src/flowgraph/parser/item_commands.py && grep -q 'args.short' src/flowgraph/parser/command.py && make lines && uv run pyright"
 expected_output = "changed: fgraph status takes --short (src/flowgraph/parser/item_commands.py), which with --format json prints status_short_json under the tops the command asks for and changes nothing for text; status_output of src/flowgraph/status/view.py takes it; the status case of src/flowgraph/parser/command.py passes it on its one line; the tool status of src/flowgraph/mcp/reads.py runs status --format json --short; the tests that pin the argv of the tool say so; no xfail mark is left in tests/functional/test_mcp_status_short.py. fgraph status --format json with no --short prints the whole document"
 created = 2026-11-30 11:51:49+00:00
+started = 2026-11-30 20:42:07+00:00
+completed = 2026-11-30 20:53:16+00:00
+commit = "402bc58b333850c0c362c559d538d47ac15fce77"
 
 [[tasks]]
 id = "T-0929"
-state = "backlog"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say the tool status gives the short document of fgraph status --format json --short"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Keep the words 'status --format json --short' whole on one line in each file: the check greps them. Write what the code does when this Task runs: read status_short_json of src/flowgraph/status/document.py and _status of src/flowgraph/mcp/reads.py first. README.md, two edits: (1) grep -n 'nothing for JSON, which lists every item anyway' README.md finds the passage on fgraph status --format json (one line on 2026-11-30; if it finds nothing, stop and say so); after its sentence on --all and --backlog: fgraph status --format json --short prints the same document cut for a reader with a bound -- each bucket with its whole count and its first items, as many as the tops of the configuration list, and no Tasks under a work item; can_start, next_to_start and ready_for_review stay whole; --short changes nothing for text. (2) grep -n 'the five reads of fgraph mcp' README.md finds the sentence on the reads; say there that the tool status gives that short document, so a big record is answered in the result itself, and that a work item is read whole with the tool show. docs/domain-model.md, three edits: (1) grep -n '^## Status as JSON' finds the section; after the sentence that --all changes nothing for JSON (grep -n 'changes nothing for JSON'), a paragraph on --short: the two cuts, what stays whole, that an id the top leaves out is still named by can_start and ready_for_review, that the keys and the bytes of the whole document do not change (S-0170, the decision of 2026-11-30); (2) grep -n 'The tool of S-0157 is' and grep -n 'Its reads are the five reads of fgraph mcp' find where Tools over stdio says what the tool status returns: it runs fgraph status --format json --short since S-0170; (3) grep -n 'the Story of the tool `status` writes which it does' finds the fact the probe left open in Answer: add that S-0170 settled it with the short document, measured on the record of flowgraph on 2026-11-30 at 23,626 characters against 502,119 whole. If a grep finds nothing, stop and say so. Out of bounds: every file under src/ and tests/, every other file of docs/."
 check = "grep -q 'status --format json --short' README.md && grep -q 'status --format json --short' docs/domain-model.md && grep -q 'S-0170' docs/domain-model.md"
 expected_output = "changed: README.md, in the passages on fgraph status --format json and on fgraph mcp, and docs/domain-model.md, in Status as JSON and in Tools over stdio, say that fgraph status --format json --short prints each bucket with its whole count and the first items the tops list, no work item holding its Tasks, that the tool status gives it, and that the command line without --short stays whole"
 created = 2026-11-30 11:52:21+00:00
+started = 2026-11-30 20:53:27+00:00
+completed = 2026-11-30 21:00:41+00:00
+commit = "158f3c84adbb516f529939abf1c254dde87eaa6f"
 
 [[knowledge]]
 kind = "finding"
@@ -73,3 +85,23 @@ noted = 2026-11-30 14:09:50+00:00
 supersedes = [
     "S-0170#1",
 ]
+
+[[progress]]
+text = "red: exit 4 (file absent); under --runxfail the four marked tests fail"
+noted = 2026-11-30 20:19:15+00:00
+task = "T-0926"
+
+[[progress]]
+text = "red: exit 1 (10 tests failed on the raising stub status_short_json)"
+noted = 2026-11-30 20:32:17+00:00
+task = "T-0927"
+
+[[progress]]
+text = "red: exit 1 (11 tests failed before the source: --short, argv, xfail guards run without marks)"
+noted = 2026-11-30 20:43:52+00:00
+task = "T-0928"
+
+[[progress]]
+text = "red: exit 1 (README.md at HEAD holds no status --format json --short)"
+noted = 2026-11-30 20:54:08+00:00
+task = "T-0929"

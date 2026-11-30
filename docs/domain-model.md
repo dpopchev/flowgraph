@@ -1228,7 +1228,15 @@ read by a consumer that parses it, so the keys below are a contract. `text` is t
 and prints what status printed before; another word is refused naming both, exit 2, as
 `fgraph graph` refuses one. `--all` changes nothing for JSON, which lists every item
 anyway, and neither does `--backlog`; `fgraph watch` stays text. The keys of every object are sorted, the indent is two
-and the text ends with a newline, so two runs on one record print the same bytes. A key
+and the text ends with a newline, so two runs on one record print the same bytes.
+
+`fgraph status --format json --short` prints the document under two cuts and no other change
+(S-0170, the decision of 2026-11-30): each bucket lists its first items, as many as the tops of
+the configuration say (`--all` and `--backlog` widen them as they widen the text), and its `count`
+stays that of every item; a work item holds no key `tasks`, in a bucket and under a Feature alike,
+and keeps its `progress`. `can_start`, `next_to_start` and `ready_for_review` stay whole, so an id
+the top leaves out is still named by `can_start` and `ready_for_review`. The keys and the bytes of
+the document without `--short` do not change; `--short` changes nothing for text. A key
 that holds nothing is `null`, never an empty text; a list that holds nothing is `[]`.
 
 - Document: `buckets`, one object per bucket, always the four, in the order of the flow
@@ -1297,7 +1305,8 @@ the worktree of a work item; the result is what the command printed, a refusal i
 tool error (`isError`). `mcp` writes nothing itself and is of `READS`, so the server holds no lock
 while it serves and each write takes its own as the command line does; it needs no record; it
 exits 0 when stdin closes. The tool of S-0157 is `status`, its one argument `directory`, returning
-what `fgraph status --format json` prints there. The modules are `src/flowgraph/mcp/tools.py` (a
+what `fgraph status --format json --short` prints there since S-0170, the short document of Status
+as JSON, so the result of a big record is given in itself. The modules are `src/flowgraph/mcp/tools.py` (a
 tool as data), `reads.py` (the reads), `protocol.py` (the reply to a line) and
 `src/flowgraph/mcp/stdio.py` (the shell).
 
@@ -1751,7 +1760,9 @@ Two facts the Stories do not state, found by the probe (the answer holds with th
   inline at its default of 25,000 tokens (`MAX_MCP_OUTPUT_TOKENS`) and saved it to a file. The
   json of `status` lists every item whether or not `--all` is given, so the tool `status`
   gives the model nothing here unless it takes a cut or declares `anthropic/maxResultSizeChars`
-  (not tried): the Story of the tool `status` writes which it does.
+  (not tried): the Story of the tool `status` writes which it does. S-0170 settled it with the
+  short document, measured on the record of flowgraph on 2026-11-30 at 23,626 characters against
+  502,119 whole.
 - `complete` and `land` of a work item name the directory of main, and the Tasks the worktree:
   the tools `complete` and `land` take `directory` as the others do, and the model must name
   the one of the row of Who writes what.

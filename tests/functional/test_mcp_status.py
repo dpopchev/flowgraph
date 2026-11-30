@@ -177,7 +177,7 @@ def test_the_tool_status_requires_directory(session: Outcome) -> None:
 
 
 def test_the_call_gives_what_status_prints(session: Outcome, record: Record) -> None:
-    text = record.cli("status", "--format", "json").out
+    text = record.cli("status", "--format", "json", "--short").out
     assert result(session, 2).get("content") == [{"type": "text", "text": text}]
 
 

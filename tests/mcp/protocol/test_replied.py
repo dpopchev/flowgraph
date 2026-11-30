@@ -14,7 +14,7 @@ pytestmark = pytest.mark.view
 
 VERSION = "0.19.0"
 PROBE = "server-discover-probe-1"
-STATUS_COMMAND = Command(Path("/src/project"), ["status", "--format", "json"])
+STATUS_COMMAND = Command(Path("/src/project"), ["status", "--format", "json", "--short"])
 EMPTY = Ran(0, "{}\n", "")
 CALL = {"name": "status", "arguments": {"directory": "/src/project"}}
 

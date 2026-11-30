@@ -1,5 +1,9 @@
 """The JSON document of status: the buckets with every item of them, and the next to start.
 
+The short document, `status_short_json`, is the same cut for a reader with a bound: each bucket
+lists its first items under its top, no work item holds its Tasks, and what fgraph status
+--format json --short prints is that document.
+
 A second formatter of the rows `flowgraph.status.view` lists, beside the text: no fact is
 computed here. The document holds `buckets`, each with its `name`, its `count` and every one of
 its `items`, in the order of the flow and of the rows given, and `next_to_start`, the id of the
@@ -28,6 +32,7 @@ from flowgraph.record.store import KINDS
 from flowgraph.status.buckets import BUCKETS, is_listed_in
 from flowgraph.status.next import start_now_ids
 from flowgraph.status.review import counted, review_ids
+from flowgraph.status.tops import Tops, top_of
 from flowgraph.task import TaskRow
 from flowgraph.work_item import WorkItemRow
 
@@ -64,12 +69,25 @@ def status_json(rows: Iterable[Row]) -> str:
     The keys are sorted and the text ends with a newline, so two runs on one record print the
     same bytes.
     """
-    listed = list(rows)
+    return _document(list(rows), None)
+
+
+def status_short_json(rows: Iterable[Row], tops: Tops) -> str:
+    """The short document of the rows: each bucket cut to its top, no work item holding its Tasks.
+
+    A bucket lists its first items, as many as its top says (every one for None) and counts all
+    of them; `can_start`, `next_to_start` and `ready_for_review` are read over every row.
+    """
+    return _document(list(rows), tops)
+
+
+def _document(listed: list[Row], tops: Tops | None) -> str:
+    """The document of the rows; cut to those tops without Tasks when given, whole when None."""
     buckets = [
         {
             "name": bucket,
             "count": len(items),
-            "items": [_item(row) for row in items],
+            "items": [_item(row, short=tops is not None) for row in _first(items, bucket, tops)],
         }
         for bucket, states in BUCKETS
         for items in [[row for row in listed if is_listed_in(row, bucket, states)]]
@@ -84,25 +102,31 @@ def status_json(rows: Iterable[Row]) -> str:
     return json.dumps(document, indent=2, sort_keys=True) + "\n"
 
 
-def _item(row: Row) -> Item:
+def _first(items: list[Row], bucket: str, tops: Tops | None) -> list[Row]:
+    """The items of a bucket under its top; every one when there are no tops or the top is None."""
+    top = None if tops is None else top_of(tops, bucket)
+    return items if top is None else items[:top]
+
+
+def _item(row: Row, *, short: bool = False) -> Item:
     """One item of a bucket: a work item, or a Feature."""
     match row:
         case FeatureRow():
-            return _feature(row)
+            return _feature(row, short)
         case WorkItemRow():
-            return _work_item(row)
+            return _work_item(row, short)
         case _ as unreachable:
             assert_never(unreachable)
 
 
-def _work_item(row: WorkItemRow) -> Item:
-    """A work item with its Tasks; its kind is that of the prefix of its id.
+def _work_item(row: WorkItemRow, short: bool = False) -> Item:
+    """A work item with its Tasks, none when short; its kind is that of the prefix of its id.
 
     Its block is held while it waits on someone.
     """
     kinds = {kind.prefix: kind.noun.lower() for kind in KINDS}
     block = {"reason": row.block_reason, "waiting_on": row.waiting_on} if row.waiting_on else None
-    return {
+    item = {
         "agent": row.agent or None,
         "block": block,
         "id": row.id,
@@ -120,6 +144,9 @@ def _work_item(row: WorkItemRow) -> Item:
         "tasks": [_task(task) for task in row.tasks],
         "waits_for": list(row.waits_for),
     }
+    if short:
+        del item["tasks"]
+    return item
 
 
 def _task(task: TaskRow) -> Item:
@@ -134,7 +161,7 @@ def _task(task: TaskRow) -> Item:
     }
 
 
-def _feature(row: FeatureRow) -> Item:
+def _feature(row: FeatureRow, short: bool = False) -> Item:
     """A Feature with every work item under it; its block when it waits on someone."""
     block = {"reason": row.block_reason, "waiting_on": row.waiting_on} if row.waiting_on else None
     return {
@@ -146,5 +173,5 @@ def _feature(row: FeatureRow) -> Item:
         "progress": {"completed": row.completed, "total": row.held},
         "waits_for": list(row.waits_for),
         "block": block,
-        "work_items": [_work_item(each) for each in row.work_items],
+        "work_items": [_work_item(each, short) for each in row.work_items],
     }

@@ -167,6 +167,12 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
         metavar="FORMAT",
         help=f"the format it prints: {document.TEXT}, the default, or {document.JSON}",
     )
+    status.add_argument(
+        "--short",
+        action="store_true",
+        help=f"with {document.JSON}, list the top of each heading and leave the Tasks out; "
+        f"{document.TEXT} lists the top of each anyway",
+    )
     watch = new_command(
         commands, "watch", "follow the record live: redraw its status every interval"
     )

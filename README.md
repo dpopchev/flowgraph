@@ -406,7 +406,9 @@ the checkout of main or the worktree of a work item, and is given what the comma
 prints; a refusal comes back as its one line. The server writes nothing itself
 and ends when the session closes its input; the five reads of fgraph mcp are
 status, brief, show, knowledge and about, each given the JSON its command prints
-with `--format json`. Beside them, the moves of fgraph mcp
+with `--format json`; the tool status gives the short document of
+`fgraph status --format json --short`, so a big record is answered in the result itself, and
+a work item is read whole with the tool show. Beside them, the moves of fgraph mcp
 are start, hand, block, unblock, note, commit (directory, id, message) and complete, each called in
 the directory its command is run in, main for the start of a work item, its worktree for its Tasks.
 The commit runs `fgraph commit` in the worktree the call names and answers with its line, which ends
@@ -734,6 +736,10 @@ default and prints what `fgraph status` has
 always printed; another word is refused naming both, with exit 2. `--all` changes
 nothing for JSON, which lists every item anyway, and neither does `--backlog`;
 `fgraph watch` stays text.
+`fgraph status --format json --short` prints the same document cut for a reader with a bound:
+each bucket with its whole count and its first items, as many as the tops of the configuration
+list, and no Tasks under a work item; `can_start`, `next_to_start` and `ready_for_review` stay
+whole; `--short` changes nothing for text.
 The keys are sorted, so two runs on one record print the same bytes; every key is
 listed in `docs/domain-model.md`, section Status as JSON.
 

@@ -21,3 +21,8 @@ check = "! grep -q 'none of its three words' README.md docs/domain-model.md && !
 expected_output = "changed: the passage of README.md and the passage of docs/domain-model.md on a config.toml that is refused say a merge that is none of its four words; the bullet of docs/domain-model.md on a landing taken up names the four ways of merging, or none by name, and says how one by pull-request is taken up. No passage says three"
 created = 2026-11-30 08:52:38+00:00
 started = 2026-11-30 22:45:22+00:00
+
+[[progress]]
+text = "red: exit 1 (check run on the HEAD copies of the two files in a scratch folder; the edit was made before the red run, so the red is the HEAD content, not a fresh failing state of the worktree)"
+noted = 2026-11-30 22:46:48+00:00
+task = "T-0881"

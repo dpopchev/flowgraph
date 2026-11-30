@@ -15,13 +15,15 @@ then = "the line that counts the hidden items says how many items of the whole B
 
 [[tasks]]
 id = "T-0969"
-state = "started"
+state = "completed"
 title = "Add tests/functional/test_status_next_line.py, failing on the criterion of S-0195"
 description = "One new file, no source change: tests/functional/test_status_next_line.py (about 80 lines; it does not exist today), functional as its pytestmark, one assert per test, end to end on a record in a temporary directory through the file adapters. Copy NOW, CRITERION, Outcome, fgraph and runs from tests/functional/test_status_next.py, and define FIVE as five Stories added with the CRITERION and no dependency, so each waits for nothing and, under the default limit, only S-0001 is marked as able to start. XFAIL = pytest.mark.xfail(strict=True, reason='S-0195: the more-line does not say how many of the whole Backlog can start nor name the next one'). Red tests under XFAIL: the line of the output of `status` that starts with two spaces and three dots == `  ... 4 more; 1 can start, next S-0001`, the shown S-0001 being the one that can start; the same of `watch --count 1` (the frame is the text of status, so it takes the line from the same function). Find the line by its start, never by its place. Red first: run the file and see both fail, the old line being `  ... 4 more, 0 can start`, then add the marks. Existing tests: none changes in this Task. Out of bounds: every file of src, every other test file, README.md and docs/domain-model.md."
 check = "uv run pytest tests/functional/test_status_next_line.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_status_next_line.py"
 expected_output = "created: tests/functional/test_status_next_line.py states that, in a Backlog of five Stories that wait for nothing, the top of the Backlog being one, so that the one shown can start and none hidden can, fgraph status and fgraph watch --count 1 each print the more-line `  ... 4 more; 1 can start, next S-0001`. Each red test carries a strict xfail naming S-0195"
 created = 2026-11-30 13:11:44+00:00
 started = 2026-11-30 21:02:47+00:00
+completed = 2026-11-30 21:11:04+00:00
+commit = "b39fbb9102eaa0ebba8616f8707883ea780c906f"
 
 [[tasks]]
 id = "T-0970"

@@ -110,7 +110,7 @@ def _item_parts(
             ("filed during", row.filed_during),
             ("superseded by", row.superseded_by),
             ("amends", row.amends),
-            *(("about", term) for term in store.find_work_item_detail(item_id).about),
+            *(("about", term) for term in row.about),
         ]
         edges += [(kind, row.id, to) for kind, to in named if to]
         for task in row.tasks:

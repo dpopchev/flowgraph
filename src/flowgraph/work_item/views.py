@@ -46,7 +46,7 @@ class WorkItemRow:
     the next to start when it is the first line of the Backlog its start would take, set there too.
     It realizes the place of the criterion of its Feature it names, None for none. The age its
     branch is older than, as `development.branch_max` writes it, is set by the store that reads
-    the clock and empty where no age is set.
+    the clock and empty where no age is set. The terms it is about are as written, empty for none.
     """
 
     id: str
@@ -72,6 +72,7 @@ class WorkItemRow:
     waits_for: list[str] = field(default_factory=list[str], kw_only=True)
     next_to_start: bool = field(default=False, kw_only=True)
     branch_older_than: str = field(default="", kw_only=True)
+    about: list[str] = field(default_factory=list[str], kw_only=True)
 
 
 @dataclass

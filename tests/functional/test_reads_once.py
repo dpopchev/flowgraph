@@ -19,10 +19,6 @@ pytestmark = pytest.mark.functional
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
-XFAIL = pytest.mark.xfail(
-    strict=True,
-    reason="U-0018: the rows are read once per Feature and the detail twice per work item",
-)
 
 
 def fgraph(argv: list[str], cwd: Path, open_store: OpenStore = open_files) -> int:
@@ -84,7 +80,6 @@ def test_status_reads_the_rows_as_often_with_three_features_as_with_one(tmp_path
     assert reads(tmp_path / "three", 3)["rows"] == reads(tmp_path / "one", 1)["rows"]
 
 
-@XFAIL
 def test_status_reads_the_detail_of_a_work_item_once(tmp_path: Path) -> None:
     assert reads(tmp_path, 3)["detail"] == 3
 

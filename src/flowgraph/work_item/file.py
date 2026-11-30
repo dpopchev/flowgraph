@@ -119,6 +119,7 @@ def read_work_item_rows(record: Path, kind: Kind) -> list[WorkItemRow]:
             superseded_by=superseded_held(held),
             amends=held.amends,
             verified=_answer_held(held),
+            about=held.about,
         )
         for held in _files_of(record, kind)
     ]

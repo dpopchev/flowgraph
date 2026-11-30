@@ -14,6 +14,11 @@ progress = [
 ]
 filed_during = "S-0190"
 
+[verified]
+answer = "yes"
+text = "Run on main after the landing at 8393de31, in a throwaway record under local/scratch: fgraph amend T-0001 --description 'a new how' --deviation '...' on a started Task of the started S-0001 printed 'amended T-0001 of S-0001', exit 0; fgraph show S-0001 printed 'description a new how' and 'deviation 2026-11-30 the description names one more file' on S-0001; blocked, the same amend printed 'amended T-0001 of S-0001', exit 0; --title on the blocked Task was refused with 'T-0001 is blocked: its title, its output and its check are amended in Backlog alone', exit 2."
+on = 2026-11-30 18:58:31+00:00
+
 [criterion]
 observed = "fgraph amend T-0864 --description TEXT on a blocked Task of the started S-0190 is refused with T-0864 is blocked; with --deviation it is refused with T-0864 takes no --deviation: a Task keeps no knowledge line; unblocked, amended of src/flowgraph/task/amend.py:35-41 refuses a started Task too, while fgraph amend --help says rewrite parts of a work item, a Feature or a Task: in Backlog, or started with its deviation"
 expected = "a started or blocked Task takes an amend of its description with the deviation kept on its work item or its root, or the help of fgraph amend says a Task is amended in Backlog alone and names the way out (remove it and add another)"

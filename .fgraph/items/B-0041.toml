@@ -61,3 +61,8 @@ mark = "open"
 text = "red: exit 1 (file absent at first; then 8 failed under --runxfail on the refusal and the file, 1 guard passed)"
 noted = 2026-11-30 23:22:22+00:00
 task = "T-0914"
+
+[[progress]]
+text = "red: exit 1 (4 DID NOT RAISE in test_work_item_file_name.py; 4 work item tests fail under --runxfail)"
+noted = 2026-11-30 23:29:33+00:00
+task = "T-0915"

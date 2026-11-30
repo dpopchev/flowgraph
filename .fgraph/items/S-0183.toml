@@ -109,3 +109,8 @@ task = "T-0930"
 text = "red: exit 1 (13 failed on NotImplementedError of the stubs)"
 noted = 2026-11-30 21:46:20+00:00
 task = "T-0931"
+
+[[progress]]
+text = "red: exit 1 (marks removed: 12 failed, argparse refuses context as an invalid choice)"
+noted = 2026-11-30 21:54:17+00:00
+task = "T-0932"

@@ -1,9 +1,11 @@
 id = "B-0038"
-state = "backlog"
+state = "started"
 title = "Cut the refusals of fgraph that end in a line of git, when git has no identity to commit with, from every one to none"
 description = "Filed at the end of the Backlog, outside F-0022, and not burned (docs/domain-model.md, Tools over stdio, Wire). Not reproduced by the coordinator. Its Tasks are written when it is ordered."
 complexity = "low"
 created = 2026-11-25 08:51:26+00:00
+started = 2026-11-30 22:55:34+00:00
+agent = "haiku-b0038"
 filed_during = "Q-0002"
 
 [criterion]

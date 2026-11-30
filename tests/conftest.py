@@ -3,9 +3,18 @@
 The file is a markdown table, one row per test -- its module, its name inside the module, and its
 seconds over setup, call and teardown -- the slowest first, rewritten by every run that passes the
 option. `make test` passes it; other runs leave the last report alone.
+
+The conftest also clears the lock that a run which ended without cleaning up left on its
+directory under the temporary root, so pytest keeps the last three runs as it means to. A lock
+whose process still runs stays, and a run given --basetemp keeps no numbered run to clear.
 """
 
-from collections.abc import Iterable, Mapping
+import errno
+import getpass
+import os
+import tempfile
+from collections.abc import Callable, Iterable, Mapping
+from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -56,6 +65,63 @@ def write_slowest(path: Path, text: str) -> None:
     """Write the report, creating its folder."""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
+
+
+def dead_locks(pids: Mapping[Path, int], running: Callable[[int], bool]) -> list[Path]:
+    """The lock files whose process no longer runs."""
+    return [lock for lock, pid in pids.items() if not running(pid)]
+
+
+def read_pids(root: Path) -> dict[Path, int]:
+    """The pid each run lock under root holds; a lock with no positive pid in it is left out."""
+    pids: dict[Path, int] = {}
+    for lock in root.glob("pytest-*/.lock"):
+        with suppress(OSError, ValueError):
+            pid = int(lock.read_text(encoding="utf-8"))
+            if pid > 0:
+                pids[lock] = pid
+    return pids
+
+
+def process_runs(pid: int) -> bool:
+    """Whether a process with this pid runs, asked by signal 0, which sends nothing."""
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _clear_dead_run_locks(
+    request: pytest.FixtureRequest, tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    if request.config.getoption("basetemp") is not None:
+        return
+    root = tmp_path_factory.getbasetemp().parent
+    for lock in dead_locks(read_pids(root), process_runs):
+        with suppress(OSError):
+            lock.unlink()
+
+
+def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo[None]) -> None:
+    """End the run at the first test whose setup or body meets a full temporary directory.
+
+    A full temporary directory (ENOSPC) fails every later test in its fixture with no word of the
+    cause, so the run stops at once and names the directory.
+    """
+    if call.excinfo is None:
+        return
+    error = call.excinfo.value
+    if isinstance(error, OSError) and error.errno == errno.ENOSPC:
+        root = Path(tempfile.gettempdir()) / f"pytest-of-{getpass.getuser()}"
+        pytest.exit(
+            f"the temporary directory {tempfile.gettempdir()} is full: "
+            f"pytest keeps its runs under {root}",
+            returncode=1,
+        )
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:

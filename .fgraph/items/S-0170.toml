@@ -27,13 +27,15 @@ commit = "2fb4c2ab2ac256d2ea04ce2e673831499ed52d92"
 
 [[tasks]]
 id = "T-0927"
-state = "started"
+state = "completed"
 title = "Add status_short_json to src/flowgraph/status/document.py: the document under the tops with the Tasks left out"
 description = "Two files. (1) src/flowgraph/status/document.py (150 lines on 2026-11-30, about 185 after; make lines holds 250): status_short_json(rows: Iterable[Row], tops: Tops) -> str, beside status_json (grep -n '^def status_json' src/flowgraph/status/document.py; if it finds nothing, stop and say so). It is the document status_json gives with two cuts and nothing else changed (the decision of 2026-11-30 on S-0170): the items of a bucket are its first ones, as many as top_of(tops, bucket) of src/flowgraph/status/tops.py says, every one when the top is None, in the order status_json lists them, and its count stays the number of all of them; a work item holds no key tasks, in a bucket and among the work_items of a Feature alike, and keeps its progress. can_start, next_to_start and ready_for_review are read over every row, so an id the top leaves out is still named there; no item is pinned after the top as the text pins one. The keys stay sorted, the indent two, the text ends with a newline. Build both documents from one private function so the keys have one home; status_json keeps its signature and its bytes. The docstring of the module says what the short document is and that fgraph status --format json --short prints it (the option is the next Task). (2) tests/status/test_document_short.py (new), pytestmark = pytest.mark.view, with story(), task() and feature() as tests/status/test_document.py builds them (copy them), one assert each, red first: a bucket under a top of 1 lists its first item alone; its count is that of all its items; a top of None lists every item; a work item holds no key tasks; it keeps its progress, completed of total; a work item under a Feature holds no key tasks; can_start names an id the top leaves out; next_to_start is the first of can_start; the document holds the four buckets; the text ends with a newline. Red first: a typed stub that raises NotImplementedError, the tests seen failing for it, then the body. Nothing calls it yet. Existing tests: tests/status passes before and after, tests/status/test_document.py unchanged; if one fails, stop and say which. Out of bounds: src/flowgraph/status/view.py, src/flowgraph/parser/, src/flowgraph/mcp/, every other file of src/ and of tests/, the docs."
 check = "test -f tests/status/test_document_short.py && uv run pytest tests/status -q -p no:cacheprovider && grep -q 'def status_short_json' src/flowgraph/status/document.py && make lines && uv run pyright"
 expected_output = "changed: src/flowgraph/status/document.py gains status_short_json(rows, tops), the document of status with each bucket listing its first items up to its top beside its whole count, every work item without its tasks, and can_start, next_to_start and ready_for_review as status_json gives them; created: tests/status/test_document_short.py states it. status_json and every command print what they printed"
 created = 2026-11-30 11:51:12+00:00
 started = 2026-11-30 20:30:11+00:00
+completed = 2026-11-30 20:41:53+00:00
+commit = "62992a3ab214adca2d31e36d8787377648213f75"
 
 [[tasks]]
 id = "T-0928"

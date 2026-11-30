@@ -14,6 +14,11 @@ depends_on = [
     "S-0190",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on 2026-11-30 with main at 8840e843 (the landing b5d6b5b4), in a throwaway repository under local/scratch/b47, the development on, identity from the environment. T-0001 added with --check true, started, its work committed with fgraph commit (10d69414): fgraph complete T-0001 --commit 10d69414 exited 2 and printed: fgraph: error: T-0001 cannot complete: its check \"true\" exits 0 before its first work commit 10d694140bf625a2a58f6023d65931c9c1010876 -- nothing is written; if it is a guard, remove T-0001 and add it again with fgraph add task --guard. fgraph show then gave T-0001 state started. Beside it, T-0003 of a second Story, added with --check \"test -f red.txt\", red before its work commit a3fad474: fgraph complete T-0003 --commit a3fad474 printed completed T-0003 of S-0002 at a3fad47474f5fb0e47c7f4439e0fb18635edc7d9, exit 0."
+on = 2026-11-30 14:02:22+00:00
+
 [criterion]
 observed = "T-0052 of S-0012 in ~/.claude completed although its check exited 0 before the edit, the file already naming --governs; the lane noted red: exit 0 -- guard and complete printed completed"
 expected = "complete refuses, or warns, when the check holds at the parent of the first work commit of the Task"

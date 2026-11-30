@@ -6,6 +6,9 @@ complexity = "low"
 created = 2026-11-30 14:15:45+00:00
 started = 2026-11-30 14:18:30+00:00
 agent = "haiku-u43a"
+progress = [
+    { text = "red: exit 1", noted = 2026-11-30 14:20:06+00:00, task = "T-0972" },
+]
 
 [criterion]
 given = "main ahead of v0.20.0 by landed behavior, with pyproject.toml and uv.lock naming 0.20.0"
@@ -14,9 +17,12 @@ then = "the wheel it builds is named for the version 0.21.0, and make check pass
 
 [[tasks]]
 id = "T-0972"
-state = "backlog"
+state = "completed"
 title = "Set the version of pyproject.toml and of flowgraph in uv.lock -> 0.21.0"
 description = "Two files change and no other: pyproject.toml and uv.lock. In pyproject.toml the one line grep -n '^version = ' prints becomes version = \"0.21.0\". In uv.lock the version line right under the line name = \"flowgraph\" (grep -n -A1 '^name = \"flowgraph\"' uv.lock) becomes version = \"0.21.0\": run uv lock and see with git diff that it changed that one line alone; if it changes any other line, undo it with git checkout of uv.lock, make the one edit by hand, and say so. No source file, no test and no doc changes; README.md and docs/domain-model.md name no version of the package."
 check = "grep -q '^version = \"0.21.0\"' pyproject.toml && grep -A1 '^name = \"flowgraph\"' uv.lock | grep -q '^version = \"0.21.0\"'"
 expected_output = "changed: pyproject.toml holds version = \"0.21.0\" and uv.lock names the package flowgraph at 0.21.0"
 created = 2026-11-30 14:16:08+00:00
+started = 2026-11-30 14:19:39+00:00
+completed = 2026-11-30 14:39:09+00:00
+commit = "56c4cfdd1f5c571bef6a9d632867b999acbbff98"

@@ -56,3 +56,11 @@ mark = "open"
 kind = "decision"
 text = "The developer accepted on 2026-11-30: the 22 names of the terms of the process are a closed set in the code; a term of any other name is a term of the project, and no term file changes."
 noted = 2026-11-30 09:59:24+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Settled on 2026-11-30 by the Decision on this item: the 22 names of the terms of the process are a closed set in the code."
+noted = 2026-11-30 14:11:02+00:00
+supersedes = [
+    "S-0193#1",
+]

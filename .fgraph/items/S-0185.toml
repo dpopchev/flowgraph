@@ -76,3 +76,11 @@ noted = 2026-11-30 13:06:02+00:00
 supersedes = [
     "S-0185#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled on 2026-11-30 by the Decision on this item: the tools that add take no confirmation argument."
+noted = 2026-11-30 14:11:25+00:00
+supersedes = [
+    "S-0185#2",
+]

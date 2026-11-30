@@ -19,3 +19,11 @@ kind = "finding"
 text = "Open, for the developer: the index is weighed after U-0018 by its Spike, whose answer may be no; the developer said file to the draft that says so. If the index is wanted whatever the times, the Spike is a design Spike alone."
 noted = 2026-11-25 10:01:59+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-11-30: the index is not wanted whatever the times. Q-0005 measures, its bar of a yes being the reads faster with the index on both records, and a no removes the Stories of F-0034."
+noted = 2026-11-30 13:02:30+00:00
+supersedes = [
+    "F-0034#2",
+]

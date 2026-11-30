@@ -9,6 +9,11 @@ completed = 2026-11-30 23:56:32+00:00
 agent = "sonnet-b0041"
 commit = "097213ec"
 
+[verified]
+answer = "yes"
+text = "Run on main at 0e667ef3, after the landing at 097213ec, in a throwaway record under local/scratch: items/S-0003.toml copied by hand from S-0001.toml (and F-0009.toml from F-0001.toml), committed; fgraph status, fgraph note S-0003 --finding, fgraph note S-0001 --finding and fgraph show F-0001 each exited 2 with the one line 'fgraph: error: .../.fgraph/items/S-0003.toml holds no Story: its id is S-0001, not S-0003' after the usage line; the md5 of every item file was unchanged after the four commands: nothing written. The Feature copy was not reached, the first file refused first; the Feature case is held by tests/feature/test_feature_file_name.py."
+on = 2026-11-30 23:56:54+00:00
+
 [criterion]
 observed = "seen on 2026-11-25 in a throwaway record by the read-only subagent that drafted the Tasks of B-0039, not reproduced by the coordinator: items/S-0003.toml copied by hand from S-0001.toml, its id S-0001, is no refusal -- fgraph status exits 0, and fgraph note S-0003 --finding a finding exits 0, prints noted S-0003 and writes the line into items/S-0001.toml"
 expected = "a file of items/ whose name and id disagree is refused in one line that names the file and the two ids, exit 2, at every command, and nothing is written"

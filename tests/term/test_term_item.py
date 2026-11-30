@@ -125,7 +125,16 @@ def test_a_blank_meaning_is_refused_naming_the_part() -> None:
 @pytest.mark.view
 def test_the_terms_are_listed_by_name_each_with_its_meaning() -> None:
     assert terms_text(store([WORK_ITEM, GATE])) == (
-        "gate  a check every deliverable passes\nwork-item  a unit of work\n"
+        "process (2)\n  gate  a check every deliverable passes\n  work-item  a unit of work\n"
+    )
+
+
+@pytest.mark.view
+def test_a_term_of_the_project_is_listed_before_those_of_the_process() -> None:
+    lane = make_term("lane", "one work item in its own worktree", ADDED)
+    assert terms_text(store([GATE, lane])) == (
+        "project (1)\n  lane  one work item in its own worktree\n"
+        "process (1)\n  gate  a check every deliverable passes\n"
     )
 
 

@@ -61,7 +61,7 @@ def test_a_term_written_before_under_such_a_name_is_read_as_before(tmp_path: Pat
     (terms / "f15.toml").write_text(
         'name = "f15"\nmeaning = "a meaning"\nadded = 2026-01-01T00:00:00Z\n', "utf-8"
     )
-    assert fgraph(["terms"], tmp_path) == (0, "f15  a meaning\n", "")
+    assert fgraph(["terms"], tmp_path) == (0, "project (1)\n  f15  a meaning\n", "")
 
 
 @pytest.mark.parametrize("name", ["f0", "x15", "f15a"])

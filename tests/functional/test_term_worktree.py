@@ -120,7 +120,8 @@ class TestTermsReadInTheWorktreeOfAStartedWorkItem:
 
     def test_terms_lists_those_of_main_as_main_holds_them(self, listed: Outcome) -> None:
         assert listed.out == (
-            "gate  a check every deliverable passes\nlane  one work item in its own worktree\n"
+            "project (1)\n  lane  one work item in its own worktree\n"
+            "process (1)\n  gate  a check every deliverable passes\n"
         )
 
     def test_show_of_a_term_added_on_main_after_the_start_prints_its_meaning(

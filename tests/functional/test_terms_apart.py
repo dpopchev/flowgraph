@@ -15,7 +15,6 @@ from flowgraph.cli import open_files, run
 pytestmark = pytest.mark.functional
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0193: fgraph terms lists every term in one list")
 
 
 @dataclass(frozen=True)
@@ -58,7 +57,6 @@ class TestARecordOfTermsOfTheProcessAndOfTheProject:
         fgraph(["add", "term", "churn", "--means", "a customer who left"], tmp_path)
         return fgraph(["terms"], tmp_path)
 
-    @XFAIL
     def test_terms_lists_the_term_of_the_project_apart_from_those_of_the_process(
         self, listed: Outcome
     ) -> None:
@@ -69,7 +67,6 @@ class TestARecordOfTermsOfTheProcessAndOfTheProject:
 
 
 class TestARecordOfTermsOfTheProcessAlone:
-    @XFAIL
     def test_a_record_of_terms_of_the_process_alone_lists_no_project(self, tmp_path: Path) -> None:
         add_process_terms(tmp_path)
         assert fgraph(["terms"], tmp_path).out == (
@@ -78,7 +75,6 @@ class TestARecordOfTermsOfTheProcessAlone:
 
 
 class TestARecordOfTermsOfTheProjectAlone:
-    @XFAIL
     def test_a_record_of_terms_of_the_project_alone_lists_no_process(self, tmp_path: Path) -> None:
         fgraph(["add", "term", "churn", "--means", "a customer who left"], tmp_path)
         assert fgraph(["terms"], tmp_path).out == "project (1)\n  churn  a customer who left\n"

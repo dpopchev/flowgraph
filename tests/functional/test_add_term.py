@@ -53,7 +53,7 @@ class TestATermAddedToARecordWithNoTerms:
         assert added.status == 0
 
     def test_terms_lists_it_with_its_meaning(self, added: Outcome, tmp_path: Path) -> None:
-        assert fgraph(["terms"], tmp_path).out == f"gate  {MEANING}\n"
+        assert fgraph(["terms"], tmp_path).out == f"process (1)\n  gate  {MEANING}\n"
 
     def test_show_of_its_name_prints_its_meaning(self, added: Outcome, tmp_path: Path) -> None:
         assert MEANING in fgraph(["show", "gate"], tmp_path).out

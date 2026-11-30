@@ -32,8 +32,9 @@ def status_text(
     top, each heading having its own, it lists that many of its items, the first ones given,
     then how many more it holds; its count stays that of all of them. A line that can
     start that the top leaves out is listed after it in InProgress; in the Backlog it is counted
-    in the more-line, `... N more; M can start, next ID`, and not listed; M counts every item of
-    the Backlog that can start and ID is the first of them. Only the buckets named in
+    in the more-line, `... N more; M can start, next ID`, and not listed; M counts the items of
+    the Backlog that can start within development.parallel less the work items started, every
+    one when parallel is left out, and ID is the first of them. Only the buckets named in
     `buckets` are listed, heading and items; none lists every bucket.
     """
     listed = list(rows)
@@ -83,8 +84,9 @@ def _item_lines(row: WorkItemRow | FeatureRow) -> str:
 def _top_of_backlog(items: Sequence[str], top: int | None, able: Sequence[str]) -> list[str]:
     """The first items up to the top, then how many more there are, how many can start and the next.
 
-    The ids in able are every item of the Backlog that can start, shown or left out, in their
-    order; the first of them is named, and none is named when none can start.
+    The ids in able are the items of the Backlog that can start within development.parallel
+    less the work items started, every one when parallel is left out, in their order; the first
+    of them is named, and none is named when none can start.
     """
     if top is None or len(items) <= top:
         return list(items)

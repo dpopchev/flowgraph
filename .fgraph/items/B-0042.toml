@@ -44,3 +44,8 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: none; assumed, and pinned by the first Task: the refusal is made at the write (write_checked), where the traceback rises and the .tmp file is left, and names the file and the text as ascii() writes it. It would move to the arguments, in run() of src/flowgraph/cli.py (239 of 250 lines), only if a command that saves two files may not leave the first written when the second is refused; none was seen: each of the four commands reproduced left its .tmp file and no other file."
 noted = 2026-11-30 09:48:19+00:00
 mark = "open"
+
+[[progress]]
+text = "red: exit 0 with the xfail tests, and under --runxfail 9 fail on UnicodeEncodeError"
+noted = 2026-11-30 23:58:20+00:00
+task = "T-0918"

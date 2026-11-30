@@ -1,15 +1,15 @@
 id = "S-0195"
 state = "backlog"
-title = "Raise the lines of fgraph status that name the next item that can start, when the top of the Backlog it shows cannot, from none to one"
+title = "Raise the lines of fgraph status that say how many items of the whole Backlog can start, and name the next one, from none to one"
 description = "Filed on the word of the developer of 2026-11-30 as a Story of its own, from the question open on S-0183 since 2026-11-27. Seen that day in fgraph watch: under B-0052, which held no Task, the frame read ... 34 more, 4 can start, and did not say that S-0170 was the next to start. fgraph status --format json already holds next_to_start; this is the text alone. Its Tasks are written when planned."
 complexity = "low"
 created = 2026-11-30 13:06:36+00:00
 filed_during = "S-0183"
 
 [criterion]
-given = "a record whose first item of the Backlog cannot start and a later one that can, with status.backlog = 1"
+given = "a record with more items in the Backlog than status.backlog shows, where items that can start are among those shown"
 when = "fgraph status is run"
-then = "the line that counts the hidden items names the next one that can start, as: ... 34 more, 4 can start, next S-0170"
+then = "the line that counts the hidden items says how many items of the whole Backlog can start and names the next one, shown or hidden, as: ... 26 more; 4 can start, next B-0052"
 
 [[tasks]]
 id = "T-0969"

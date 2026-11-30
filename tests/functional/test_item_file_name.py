@@ -24,9 +24,6 @@ ADD_STORY = ["add", "story", "a title", *CRITERION]
 ADD_FEATURE = ["add", "feature", "a title", "--criterion", "a criterion"]
 NOTE_STORY = ["note", "S-0003", "--finding", "a finding"]
 NOTE_FEATURE = ["note", "F-0002", "--finding", "a finding"]
-XFAIL_FEATURE = pytest.mark.xfail(
-    strict=True, reason="B-0041: a Feature file named for another id is read"
-)
 
 
 @dataclass(frozen=True)
@@ -116,7 +113,6 @@ def test_a_note_on_the_id_of_the_name_leaves_the_other_item_as_it_was(tmp_path: 
     assert items(tmp_path, "S-0001.toml").read_text(encoding="utf-8") == before
 
 
-@XFAIL_FEATURE
 @pytest.mark.parametrize("argv", [["status"], NOTE_FEATURE], ids=["status", "note"])
 def test_a_feature_file_named_for_another_id_is_refused(
     tmp_path: Path, argv: Sequence[str]
@@ -126,7 +122,6 @@ def test_a_feature_file_named_for_another_id_is_refused(
     assert refusal(fgraph(argv, tmp_path)) == (2, [expected])
 
 
-@XFAIL_FEATURE
 def test_a_note_on_the_id_of_the_name_leaves_the_other_feature_as_it_was(tmp_path: Path) -> None:
     features(tmp_path)
     before = items(tmp_path, "F-0001.toml").read_text(encoding="utf-8")

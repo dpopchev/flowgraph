@@ -3171,17 +3171,24 @@ A Task still in Backlog is rewritten with `fgraph amend` too: its title with
 `--title`, its output with `--output`, its check with `--check` and its
 description with `--description`, a blank one clearing it. A part without its
 option stays, and so do its id and its place among the Tasks. The Task of a
-work item in Backlog, started or blocked is taken; a Task that is started,
-blocked or completed is refused naming its state, and so is a part of a work
-item given to a Task. `--check` is refused with the development off, as
-`fgraph add task` refuses it:
+work item in Backlog, started or blocked is taken; a Task that is started or
+blocked, of a started or blocked work item, takes `--description` with
+`--deviation`, the deviation kept on the work item that holds it (B-0052);
+given its title, its output or its check it is refused, since
+its title, its output and its check are amended in Backlog alone. A completed
+Task is refused naming its state, and so is a part of a work item given to a
+Task. `--check` is refused with the development off, as `fgraph add task`
+refuses it:
 
 ```sh
 fgraph amend T-0001 --output "fgraph status lists both kinds under Backlog"
 # amended T-0001 of S-0001
 
+fgraph amend T-0001 --description "name one more file" --deviation "the description names one more file"
+# amended T-0001 of S-0001
+
 fgraph amend T-0001 --title "List both kinds"
-# fgraph: error: T-0001 is started already
+# fgraph: error: T-0001 is started: its title, its output and its check are amended in Backlog alone
 ```
 
 A work item filed by mistake or superseded is removed from the Backlog with

@@ -66,3 +66,9 @@ noted = 2026-11-30 13:04:26+00:00
 supersedes = [
     "S-0168#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Open, from the rewording of its Tasks on 2026-11-30: Rule written: a file counts when its path is under src or under tests (first segment src or tests, in T-0750 by path_words kept to those words); every other path, README.md and docs/domain-model.md included, refuses nothing. The developer may turn it, for example to the suffix .py. The criterion is unchanged and holds: its Given and Then name src/a.py, a file of the source. T-0749 gains a fourth Story and a guard (S-0004 shares README.md and docs/domain-model.md with S-0001 and starts); its check is as drafted and red by construction (the file is new). Open finding of S-0168 (the three readings) is now decided by this and is still marked open in the record, for the coordinator to answer. The FIRST PASS preface of each Task, which says to stop until a later line of S-0168 says the Tasks were reviewed, is kept word for word: the coordinator notes that review as a decision. Cut word for word in the old descriptions: every word ending in a slash (src/, tests/, src/flowgraph/development/, src/flowgraph/parser/) is reworded; the new T-0752 greps 'refuses nothing' and the changed phrase, both red today (not run, README.md and docs hold neither)."
+noted = 2026-11-30 13:10:44+00:00
+mark = "open"

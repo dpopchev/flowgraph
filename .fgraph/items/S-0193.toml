@@ -26,12 +26,13 @@ commit = "308b83dda9071f9703d4885b2853beaa72f8934f"
 
 [[tasks]]
 id = "T-0908"
-state = "backlog"
+state = "started"
 title = "Add src/flowgraph/term/process.py: the 22 names of the terms of the process of fgraph, and term_of, which says of a name whether its term is of the process or of the project"
 description = "The model. fgraph holds no notion of a built-in term today: every term is a file of terms/ added by fgraph add term, fgraph init adds none, and the 22 of the record of flowgraph were added by hand (read with uv run fgraph terms on 2026-11-30). The reading of the draft of that day (S-0193, its open finding; if a later line of S-0193 decides otherwise, write that and say so): the names of those 22 are a closed set fgraph holds, and a term is of the process when its name is one of them, of the project otherwise; so no file of a term changes, no record is moved, and a term of the project cannot be named as one of the process, since the name alone says which it is. One new source file and one new test file. New src/flowgraph/term/process.py, pure: PROCESS, a frozenset of the 22 names: backlog, blocked, bucket, bug, completed, criterion, delivery, development, feature, gate, in-progress, knowledge-line, landing, planned, record, removed, spike, story, task, term, upkeep, work-item; TermOf, an Enum of PROJECT = 'project' and PROCESS = 'process', each its heading in the list; term_of(name: str) -> TermOf. Its docstring says the meanings stay in the record, where each project words them, and that the set is the one place a name of the process is written. New tests/term/test_term_process.py, model as its pytestmark, one assert each: the set holds 22 names; gate is of the process; churn is of the project; every name of the set is a term name (is_term_name of flowgraph.term); a name that only starts as one, gate-keeper, is of the project. Red first: a typed stub of term_of raising NotImplementedError, the tests seen failing for that reason, then the body. Existing tests: none changes. Out of bounds: src/flowgraph/term/model.py, src/flowgraph/term/item.py, src/flowgraph/term/__init__.py, every other file of src/ and of tests/, the docs."
 check = "uv run pytest tests/term -q -p no:cacheprovider && grep -q '^def term_of' src/flowgraph/term/process.py && make lines && uv run pyright"
 expected_output = "created: src/flowgraph/term/process.py holds PROCESS, the 22 names, TermOf, the two sides, and term_of(name) -> TermOf; created: tests/term/test_term_process.py states them. Nothing of fgraph calls it yet"
 created = 2026-11-30 09:40:09+00:00
+started = 2026-11-30 22:17:58+00:00
 
 [[tasks]]
 id = "T-0909"

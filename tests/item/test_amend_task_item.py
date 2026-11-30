@@ -10,6 +10,7 @@ import pytest
 from flowgraph.criterion import make_scenario
 from flowgraph.item.amend import amend_task_item
 from flowgraph.item.commands import Written
+from flowgraph.knowledge import DEVIATION, make_knowledge_line
 from flowgraph.parent import STANDALONE
 from flowgraph.record.queue import make_queue
 from flowgraph.record.store import Store
@@ -46,6 +47,7 @@ STARTED = started_task(
     make_task_id(1),
     BEGUN,
 )
+LINE = make_knowledge_line(DEVIATION, "the description names one more file", BEGUN)
 ONLY_A_TASK = "a Task is amended by its title, its output, its check and its description"
 
 
@@ -131,3 +133,9 @@ def test_a_task_the_record_does_not_hold_is_not_amended() -> None:
 def test_a_task_id_below_one_is_refused() -> None:
     with pytest.raises(TaskIdError):
         amend_task_item("T-0000", Amendment(title="a new title"), None, store([]))
+
+
+def test_the_deviation_of_a_started_task_is_kept_last_on_the_story_that_holds_it() -> None:
+    saved: list[WorkItemState] = []
+    amend_task_item("T-0001", Amendment(description="a new how"), None, store(saved), LINE)
+    assert saved[0].knowledge[-1] == LINE

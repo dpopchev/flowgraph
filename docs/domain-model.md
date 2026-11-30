@@ -631,8 +631,9 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   started: amend it with --deviation TEXT, what changes in what it was agreed
   to do`; with it for an item in Backlog, `S-0001 is in Backlog: it has no
   agreed plan to deviate from -- amend it without --deviation`. A deviation
-  alone is `fgraph note`; a Task takes none, `T-0001 takes no --deviation: a
-  Task keeps no knowledge line`.
+  alone is `fgraph note`; a started or blocked Task takes one with its
+  description, kept on its work item, and a Task in Backlog given one is
+  refused as a work item in Backlog is.
 - With the development on, a started work item is amended in its worktree,
   one commit of its branch, and refused on main naming that worktree; a
   started Feature is amended on main.
@@ -708,9 +709,11 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   Tasks stay. It is one write of the file of the work item that holds it,
   saved whole.
 - The work items that take it are those that take a new Task: one in Backlog,
-  started or blocked; a completed or a removed one refuses. A Task that is not
-  in Backlog is refused naming its state, `T-0001 is started already`,
-  `T-0001 is blocked`, `T-0001 is completed already`. A part that is no part
+  started or blocked; a completed or a removed one refuses. A started or
+  blocked Task takes `--description` with its deviation (B-0052) and refuses
+  its title, its output and its check, as
+  `T-0001 is started: its title, its output and its check are amended in Backlog alone`;
+  a completed Task stays refused, `T-0001 is completed already`. A part that is no part
   of a Task is refused naming it, `T-0001 has no then: a Task is amended by
   its title, its output, its check and its description`, and `--output` or
   `--check` given to a work item the other way round, `S-0001 has no output:
@@ -1810,7 +1813,8 @@ commit, a Task as a work item.
   One commit is measured, so work made in several commits is held to its brief
   by the one given. A work item completed by hand, `fgraph land`, the
   development off and a record outside a git work tree are not asked. A Task
-  takes no amend, so the way out is a commit of the named files alone, or a
+  takes an amend of its description with a deviation, so the way out is also
+  a description that names the file, a commit of the named files alone, or a
   Task of its own for the other file. The check is `check_files_named` of
   `src/flowgraph/development/named_files.py`, run after the commit is known to
   git and before the check of the Task.
@@ -3054,6 +3058,7 @@ written as its command run in the directory it names:
 | start a Feature | `main`: `fgraph` commits it with its first work item and makes the branch of that one |
 | add a Task to a started work item | its branch |
 | amend a Task in Backlog of a started work item | its branch |
+| amend a started or blocked Task, with its deviation | its branch |
 | start, block, unblock, complete and remove its Tasks | its branch |
 | hand a started work item to an agent | its branch: `fgraph hand` in its worktree, or from `main` with `--dir` on the record of that worktree |
 | block and unblock a started work item | its branch: `fgraph block` and `fgraph unblock` in its worktree, or from `main` with `--dir` on the record of that worktree |

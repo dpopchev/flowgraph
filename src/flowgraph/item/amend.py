@@ -6,6 +6,7 @@ from dataclasses import fields
 from flowgraph import work_item
 from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.moves import load_holder
+from flowgraph.knowledge import KnowledgeLine
 from flowgraph.record.store import Store
 from flowgraph.task import TaskAmendment, parse_task_id, task_id_text
 from flowgraph.work_item import Amendment, NoSuchPartError, work_item_id_text
@@ -33,9 +34,15 @@ def _of_task(named: str, parts: Amendment, criteria: Sequence[str] | None) -> Ta
 
 
 def amend_task_item(
-    item: str, parts: Amendment, criteria: Sequence[str] | None, store: Store
+    item: str,
+    parts: Amendment,
+    criteria: Sequence[str] | None,
+    store: Store,
+    deviation: KnowledgeLine | None = None,
 ) -> Written:
-    """Amend the Task in Backlog of that id in the work item that holds it; what the write says.
+    """Amend the Task of that id in the work item that holds it; what the write says.
+
+    A started or blocked Task takes its description with its deviation, kept on that work item.
 
     Raises TaskIdError when the text is no Task id, NoSuchPartError when a part is given that no
     Task has, TaskNotFoundError when the record holds no such Task, or the refusal of the amend of
@@ -47,6 +54,7 @@ def amend_task_item(
     holder = work_item.amend_task(
         task_id=task_id,
         amendment=amendment,
+        deviation=deviation,
         load_holder=load_holder(store),
         save_work_item=store.save_work_item,
     )

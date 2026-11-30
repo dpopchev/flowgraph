@@ -2,6 +2,7 @@ id = "B-0054"
 state = "backlog"
 title = "Cut the directories that hold no record which fgraph --dir reads as an empty record, and would write into, from every one to none"
 description = "Seen on 2026-11-30 by two planning subagents while B-0045 was reproduced in a throwaway repository: the read was run, the write into DIR/items is read from the code and not run. It is apart from B-0045, whose one meaning of --dir does not need it. skills/intake/scripts/check-intake.sh of ~/.claude works today only through this: it runs fgraph -d DIR init and then writes its config and items into DIR itself."
+complexity = "medium"
 created = 2026-11-30 12:25:36+00:00
 filed_during = "B-0045"
 

@@ -64,6 +64,7 @@ def _task(task: TaskRow) -> Part:
         "state": task.state,
         "expected_output": task.expected_output or None,
         "check": task.check or None,
+        "guard": task.guard,
         "description": task.description or None,
         "commit": task.commit or None,
         "reason": task.reason or None,

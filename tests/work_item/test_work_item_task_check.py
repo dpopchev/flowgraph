@@ -6,9 +6,10 @@ from pathlib import Path
 import pytest
 
 from flowgraph.criterion import make_commit, make_scenario
-from flowgraph.task import NO_CHECK, make_task, make_task_id
+from flowgraph.task import NO_CHECK, Guard, make_task, make_task_id
 from flowgraph.work_item import (
     WorkItemState,
+    add_task,
     append_task,
     blocked_task,
     completed_task,
@@ -76,3 +77,20 @@ def test_a_file_whose_task_holds_no_check_reads_with_none(tmp_path: Path) -> Non
 def test_the_detail_of_a_work_item_lists_the_check_of_its_task(tmp_path: Path) -> None:
     write_work_item(tmp_path, BARE)
     assert read_work_item_detail(tmp_path, ID).tasks[0].check == "make test"
+
+
+def test_a_task_added_as_a_guard_is_saved_with_a_guard_check() -> None:
+    saved: list[WorkItemState] = []
+    add_task(
+        parent=ID,
+        title="a task title",
+        expected_output="an output",
+        description="",
+        load_work_item=lambda _: make_work_item(ID, "a title", SCENARIO, "", CREATED),
+        find_task_ids=list,
+        save_work_item=saved.append,
+        now=lambda: CREATED,
+        check="make test",
+        guard=True,
+    )
+    assert saved[0].tasks[0].check == Guard("make test")

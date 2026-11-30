@@ -193,6 +193,8 @@ def show_text(detail: StoryDetail | UpkeepDetail) -> str:
         lines.append(f"    expected output  {task.expected_output}\n")
         if task.check:
             lines.append(f"    check            {task.check}\n")
+        if task.guard:
+            lines.append("    guard            yes\n")
         if task.description:
             lines.append(f"    description      {task.description}\n")
         for line in detail.progress:

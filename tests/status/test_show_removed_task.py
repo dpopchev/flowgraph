@@ -37,3 +37,13 @@ def test_a_removed_task_is_shown_in_removed_with_its_reason() -> None:
 def test_a_task_in_backlog_is_shown_with_no_bucket_and_no_reason() -> None:
     waiting = TaskRow("T-0001", "a task", "an output", "", "backlog")
     assert shown(waiting) == ["  T-0001  a task", "    expected output  an output"]
+
+
+def test_a_guard_task_is_shown_with_its_check_and_a_guard_line() -> None:
+    guard = TaskRow("T-0001", "a task", "an output", "", "backlog", check="true", guard=True)
+    assert shown(guard) == [
+        "  T-0001  a task",
+        "    expected output  an output",
+        "    check            true",
+        "    guard            yes",
+    ]

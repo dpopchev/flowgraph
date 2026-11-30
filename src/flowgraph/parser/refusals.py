@@ -50,6 +50,7 @@ from flowgraph.status.top import NothingToStartError
 from flowgraph.task import (
     BlockedError,
     CompletedAlreadyError,
+    GuardError,
     ItemInBacklogError,
     NoTaskError,
     NotBlockedError,
@@ -110,6 +111,7 @@ REFUSED = (
     SyncError,
     VersionError,
     CheckError,
+    GuardError,
     TaskCheckError,
     FilesNotNamedError,
     NotOnMainError,

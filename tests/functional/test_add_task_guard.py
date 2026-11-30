@@ -32,7 +32,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0190: fgraph add task takes no --guard")
 
 
 @dataclass(frozen=True)
@@ -180,37 +179,29 @@ def plain(tmp_path: Path) -> tuple[Path, str, dict[str, Any]]:
 
 
 class TestATaskAddedWithGuard:
-    @XFAIL
     def test_the_add_adds_the_task(self, guarded: Guarded) -> None:
         assert guarded.added.out == "added T-0001 to S-0001\n"
 
-    @XFAIL
     def test_show_lists_guard_yes_under_the_task(self, guarded: Guarded) -> None:
         assert "    guard            yes\n" in guarded.shown
 
-    @XFAIL
     def test_the_json_of_show_gives_guard_true(self, guarded: Guarded) -> None:
         assert first_task(guarded.shown_json).get("guard") is True
 
-    @XFAIL
     def test_the_json_of_the_brief_gives_guard_true(self, guarded: Guarded) -> None:
         assert first_task(guarded.briefed).get("guard") is True
 
-    @XFAIL
     def test_the_file_holds_guard_true_in_the_table_of_the_task(self, guarded: Guarded) -> None:
         assert guarded.before.get("guard") is True
 
-    @XFAIL
     def test_complete_exits_0_at_the_work_commit(self, guarded: Guarded) -> None:
         said = f"completed T-0001 of S-0001 at {guarded.sha}\n"
         assert (guarded.completed.status, guarded.completed.out) == (0, said)
 
-    @XFAIL
     def test_the_completed_task_still_holds_guard_true(self, guarded: Guarded) -> None:
         assert guarded.after.get("guard") is True
 
 
-@XFAIL
 def test_a_guard_with_no_check_is_refused_by_name(tmp_path: Path) -> None:
     checkout = tmp_path / "plain"
     checkout.mkdir()

@@ -24,6 +24,11 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
         metavar="COMMAND",
         help="the command that checks the Task; needed with the development on, refused off",
     )
+    task.add_argument(
+        "--guard",
+        action="store_true",
+        help="its check is meant to pass on its first run, so fgraph complete asks no red of it",
+    )
     upkeep = new_command(
         kinds, "upkeep", "work that keeps a behavior, with its one Given / When / Then"
     )

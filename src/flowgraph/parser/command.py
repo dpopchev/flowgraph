@@ -83,7 +83,14 @@ def _written(
     match args.command:
         case "add" if args.kind == "task":
             return write_task(
-                args.parent, args.title, args.output, args.description, store, now, args.check
+                args.parent,
+                args.title,
+                args.output,
+                args.description,
+                store,
+                now,
+                args.check,
+                args.guard,
             )
         case "add" if args.kind == "term":
             return add_term_item(args.name, args.means, store, now)

@@ -385,9 +385,11 @@ of work item. The developer said so on 2026-11-21.
   the Backlog; with `development.driver` agent planned also means each work
   item holds a complexity (S-0129), and with the driver a developer the Tasks
   alone decide; a line not planned reads `[]`. With the
-  development off the Tasks are not read. Each line that can start which the top
-  of the Backlog leaves out is counted in its more-line, `... N more, M can
-  start`, and not listed; a Backlog where nothing can start counts none. It is a view of
+  development off the Tasks are not read. The more-line of the Backlog reads
+  `... N more; M can start, next ID`: M counts every item of the Backlog that can start, shown
+  or left out, and ID is the first of them, the next to start, shown or hidden; with nothing that
+  can start it reads `... N more; 0 can start` with no next. The JSON holds `can_start` and
+  `next_to_start` as before (S-0195). It is a view of
   `fgraph status` and `fgraph watch`: no `next` command exists. The view holds
   it as data on the row, beside what the row waits for.
 - `fgraph start` given no id starts the first of them (S-0121, the decision of
@@ -450,9 +452,9 @@ of work item. The developer said so on 2026-11-21.
   worked below it. Completed and Removed keep the first five, in the order each
   is listed in, then one line `... N more` for the N it does not list. The
   Backlog lists its first line alone, the developer's decision of 2026-11-23
-  (S-0130), then one line `... N more, M can start`, N the lines
-  it does not list and M those of them that can start, the same lines
-  `can_start` of the JSON names. The count beside the heading stays that of
+  (S-0130), then one line `... N more; M can start, next ID`, N the lines
+  it does not list, M the items of the whole Backlog that can start, shown or not, and ID the
+  first of them, the next to start (S-0195). The count beside the heading stays that of
   all its items, and a heading with no more than its top has no such line.
   `fgraph status --backlog` lists the whole Backlog and leaves Completed and
   Removed short; `fgraph status --all` lists every line of every bucket. A
@@ -510,8 +512,8 @@ of work item. The developer said so on 2026-11-21.
   one whose every Task is removed is not (S-0147). With no key InProgress has
   no top, so the next sentence holds only where `status.in-progress` sets a
   top: a line that can start which the top leaves out is listed
-  after it, apart from the count of those more, in InProgress; in the Backlog a line that can start beyond the top is counted
-  in the more-line, `... N more, M can start`, and not listed.
+  after it, apart from the count of those more, in InProgress; in the Backlog the more-line counts as M every line that can start,
+  shown or not, and names the first of them as next: `... N more; M can start, next ID`.
 - Under a Feature of InProgress `fgraph status` lists each started work item
   of it, the developer's words of 2026-11-21 -- a Feature is to its work
   items what a work item is to its Tasks: the work item as one of InProgress

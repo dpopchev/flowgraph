@@ -689,9 +689,10 @@ start only once planned: a work item holds a Task, and a Feature's work items in
 hold one; with `development.driver` set to `agent` planned also means each
 work item holds a complexity, and with the driver a developer the Tasks alone
 decide; a line not planned reads `[]`, and with the
-development off the Tasks are not read. A line that can start which the top of the Backlog leaves
-out is counted in its more-line, `... N more, M can start`, and not listed; a Backlog where
-nothing can start counts none. No `next` command is added. This replaces the next to start
+development off the Tasks are not read. The more-line of the Backlog reads `... N more; M can start, next ID`:
+M counts every item of the Backlog that can start, shown or left out, and ID is the first of
+them, the next to start, shown or hidden; with nothing that can start it reads `... N more; 0 can start`
+with no next. The JSON holds `can_start` and `next_to_start` as before (S-0195). No `next` command is added. This replaces the next to start
 alone of S-0086.
 
 ```sh
@@ -2951,7 +2952,7 @@ fgraph status
 the heading holds: unless the configuration says otherwise (`status.backlog`,
 `status.in-progress`, `status.completed` and `status.removed`), every item of
 InProgress, the top 5 of Completed and Removed, and the first line of the Backlog
-alone, with `... N more, M can start`, M the lines of those more that can start. A Feature counts as one item, as a work
+alone, with `... N more; M can start, next ID`, M the items of the whole Backlog that can start and ID the next one to start, shown or hidden. A Feature counts as one item, as a work
 item does. The count beside the heading stays that of all its items:
 
 ```sh
@@ -2973,7 +2974,7 @@ A Backlog of five under a plain `fgraph status` lists its first line:
 fgraph status
 # backlog (5)
 #   S-0001  [1 T]  Add the show command
-#   ... 4 more, 0 can start
+#   ... 4 more; 1 can start, next S-0001
 # in-progress (0)
 # completed (0)
 ```

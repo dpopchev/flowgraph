@@ -93,3 +93,8 @@ task = "T-0869"
 text = "the fake WorkTree of tests/development/task_red/test_task_red.py gives find_branches as lambda pattern: [] rather than never: check_task_red finds the worktree of the item through worktree_of_item, which asks find_branches of the work tree open_git answers, so a never there fails every proof; the other five required steps stay never"
 noted = 2026-11-30 12:47:08+00:00
 task = "T-0869"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-11-30 13:34:30+00:00
+task = "T-0870"

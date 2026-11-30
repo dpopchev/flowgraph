@@ -98,3 +98,8 @@ task = "T-0927"
 text = "red: exit 1 (11 tests failed before the source: --short, argv, xfail guards run without marks)"
 noted = 2026-11-30 20:43:52+00:00
 task = "T-0928"
+
+[[progress]]
+text = "red: exit 1 (README.md at HEAD holds no status --format json --short)"
+noted = 2026-11-30 20:54:08+00:00
+task = "T-0929"

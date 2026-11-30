@@ -91,6 +91,12 @@ started = 2026-11-27 14:28:36+00:00
 completed = 2026-11-28 12:36:01+00:00
 commit = "6b69d92a87ab757f1bc69f431656020e0147be0e"
 
+[[knowledge]]
+kind = "finding"
+text = "Reported by the lane of 2026-11-30: each make check took 14 to 24 minutes (5820 tests passed), measured while five planning subagents and writes of the record loaded the machine; the time on a quiet machine is not measured. Open: whether the time of the suite needs a work item of its own."
+noted = 2026-11-30 09:53:17+00:00
+mark = "open"
+
 [[progress]]
 text = "red: exit 1 (8 marked tests fail on their values under --runxfail; argparse refuses --guard with exit 2)"
 noted = 2026-11-27 13:18:41+00:00

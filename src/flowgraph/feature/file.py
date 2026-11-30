@@ -145,12 +145,16 @@ def read_feature(record: Path, feature_id: FeatureId) -> FeatureState:
     """Adapter: the Feature of that id in the record, whole.
 
     Raises FeatureNotFoundError when the record holds no such Feature and FeatureFileError when
-    its file does not hold one.
+    its file does not hold one or holds another id than its name.
     """
     path = feature_file(record, feature_id)
     if not path.is_file():
         raise FeatureNotFoundError(feature_id)
-    return _read_file(path)
+    feature = _read_file(path)
+    if feature_id_text(feature.id) != path.stem:
+        held = feature_id_text(feature.id)
+        raise FeatureFileError(f"{path} holds no Feature: its id is {held}, not {path.stem}")
+    return feature
 
 
 def read_feature_ids(record: Path) -> list[str]:

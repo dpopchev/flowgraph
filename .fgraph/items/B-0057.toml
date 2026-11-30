@@ -13,6 +13,11 @@ progress = [
 ]
 filed_during = "S-0195"
 
+[verified]
+answer = "yes"
+text = "Run on main at f6584e19, after the landing at c1fb9d35: grep -c 'within development.parallel' src/flowgraph/status/text.py printed 2 (status_text and _top_of_backlog), grep -c of the old wordings printed 0; git diff --stat of the landing over src, README.md, docs and tests names src/flowgraph/status/text.py alone (6 insertions, 4 deletions, docstrings only): code and README.md unchanged."
+on = 2026-11-30 22:54:51+00:00
+
 [criterion]
 observed = "status_text (src/flowgraph/status/text.py:35-36) says 'M counts every item of the Backlog that can start' and _top_of_backlog (text.py:86) says 'The ids in able are every item of the Backlog that can start'; with development.parallel = 3 and none started, fgraph status printed '... 25 more; 3 can start, next F-0034' while 27 lines wait for nothing and are planned: with_start_now cuts the places at parallel less the started (src/flowgraph/status/next.py:186, 197), as README.md says (grep -n 'less the work items started' README.md)"
 expected = "both docstrings say M and able count the items of the Backlog that can start within development.parallel less the work items started, every one when parallel is left out; the code and README.md unchanged"

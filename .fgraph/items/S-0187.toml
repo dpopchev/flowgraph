@@ -10,3 +10,9 @@ created = 2026-11-27 12:05:18+00:00
 given = "a session with fgraph mcp served on the checkout of main"
 when = "it writes a term or a relation"
 then = "it calls the tools terms and relate, read back through about and brief"
+
+[[knowledge]]
+kind = "finding"
+text = "Open, from the planning of its Tasks on 2026-11-30: Not planned: the criterion has the session write a term through a tool named terms, but fgraph terms is a read -- it lists the terms (src/flowgraph/parser/views.py; README.md: fgraph add term adds one, fgraph terms lists them) -- and a term is written by fgraph add term, which S-0185 already serves as one of its adds. Two readings, different work: (1) leading: a tool is the command of its name (docs/domain-model.md, Answer: a tool per command), so the tool terms lists the terms and the tool relate writes the relation; the term itself is written through the add of a term of S-0185, which S-0187 then depends on, and the title and the criterion of S-0187 and criterion 4 of F-0039 are amended to one write, relate, and one read, terms; (2) the tool terms writes a term, fgraph add term under another name, and S-0185 drops the term from its adds. Under (1) one more question: fgraph terms prints text alone and takes no --format, where every read of fgraph mcp gives JSON -- whether terms gains --format json first. Either way it is about 3 Tasks once settled, in the shape of S-0186."
+noted = 2026-11-30 09:33:44+00:00
+mark = "open"

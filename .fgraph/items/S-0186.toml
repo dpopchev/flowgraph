@@ -4,6 +4,7 @@ title = "Raise the moves of the close and of the configuration an agent makes as
 description = "From the inbox note 2026-11-26-claude-mcp-gaps of the session of ~/.claude, filed as written."
 parent = "F-0039"
 realizes = 3
+complexity = "medium"
 created = 2026-11-27 12:05:07+00:00
 
 [criterion]

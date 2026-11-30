@@ -68,3 +68,11 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: ASSUMED, the open Finding of the item of 2026-11-27: the tools take no confirmation argument, as the criterion and criterion 2 of F-0039 are written -- an argument the agent itself fills holds nothing, and no tool takes the approval of a landing either. If the developer wants one, it is one required field on the models of the second and third Tasks. ASSUMED: add is seven tools, add_story and so on, not one tool add with a kind: a kind takes its own required arguments and the input schema of a tool is one object. S-0185 and S-0186 both change the line SERVED of src/flowgraph/mcp/stdio.py and the same two passages of the docs: land one before the other starts, or expect a merge by hand."
 noted = 2026-11-30 09:30:41+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-11-30: the tools that add take no confirmation argument; agreeing the plan before the first add is the part of the coordinator, not of the tool."
+noted = 2026-11-30 13:06:02+00:00
+supersedes = [
+    "S-0185#1",
+]

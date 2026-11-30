@@ -52,3 +52,12 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: none. The side finding is left as it is and is not needed by the one meaning: fgraph --dir DIR status, DIR a directory that is no record, still reads DIR as an empty record (locate of src/flowgraph/record/location.py); after B-0045 fgraph --dir DIR init on such a DIR is refused by name, so init no longer leads into it. It is a Bug of its own to file."
 noted = 2026-11-30 12:20:35+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled on 2026-11-30 by the Decision on this item: --dir has one meaning. Nothing is open on its Tasks."
+noted = 2026-11-30 14:07:18+00:00
+supersedes = [
+    "B-0045#1",
+    "B-0045#3",
+]

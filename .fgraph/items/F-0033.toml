@@ -8,7 +8,6 @@ criteria = [
     "a user whose record fgraph cannot read or write is told so in one line, never by a traceback",
     "a user whose record holds knowledge lines that supersede one another in a cycle is refused in one line at every command",
     "an agent on a started work item is told when a line that governs one of its files was superseded since its start",
-    "a developer reads in the tables of docs/domain-model.md only the moves fgraph makes",
     "a user who gives --supersedes with a progress line is refused in one line, nothing written",
 ]
 

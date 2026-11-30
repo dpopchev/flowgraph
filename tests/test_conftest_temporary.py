@@ -79,3 +79,52 @@ def test_a_run_locked_by_a_running_process_keeps_its_lock(
         "pytest-4": False,
         "pytest-5": False,
     }
+
+
+FULL = """
+import errno
+import pytest
+
+@pytest.fixture
+def full_disk():
+    raise OSError(errno.ENOSPC, "No space left on device")
+
+def test_first(full_disk):
+    pass
+
+def test_second():
+    pass
+"""
+
+OTHER_ERROR = """
+import errno
+
+def test_first():
+    raise OSError(errno.EIO, "Input/output error")
+
+def test_second():
+    pass
+"""
+
+
+def full_run(pytester: pytest.Pytester, source: str) -> pytest.RunResult:
+    pytester.makeconftest(CONFTEST)
+    pytester.makepyfile(test_sample=source)
+    return pytester.runpytest_inprocess("-v")
+
+
+def test_a_full_disk_exits_with_a_failure_status(pytester: pytest.Pytester) -> None:
+    assert full_run(pytester, FULL).ret != 0
+
+
+def test_a_full_disk_runs_no_test_after_the_first(pytester: pytest.Pytester) -> None:
+    assert "test_second" not in full_run(pytester, FULL).stdout.str()
+
+
+def test_a_full_disk_names_the_directory_in_one_line(pytester: pytest.Pytester) -> None:
+    lines = full_run(pytester, FULL).outlines
+    assert any("is full" in line and "pytest-of-" in line for line in lines)
+
+
+def test_another_oserror_fails_its_test_and_runs_the_next(pytester: pytest.Pytester) -> None:
+    full_run(pytester, OTHER_ERROR).assert_outcomes(failed=1, passed=1)

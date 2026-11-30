@@ -9,7 +9,10 @@ directory under the temporary root, so pytest keeps the last three runs as it me
 whose process still runs stays, and a run given --basetemp keeps no numbered run to clear.
 """
 
+import errno
+import getpass
 import os
+import tempfile
 from collections.abc import Callable, Iterable, Mapping
 from contextlib import suppress
 from dataclasses import dataclass
@@ -101,6 +104,24 @@ def _clear_dead_run_locks(
     for lock in dead_locks(read_pids(root), process_runs):
         with suppress(OSError):
             lock.unlink()
+
+
+def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo[None]) -> None:
+    """End the run at the first test whose setup or body meets a full temporary directory.
+
+    A full temporary directory (ENOSPC) fails every later test in its fixture with no word of the
+    cause, so the run stops at once and names the directory.
+    """
+    if call.excinfo is None:
+        return
+    error = call.excinfo.value
+    if isinstance(error, OSError) and error.errno == errno.ENOSPC:
+        root = Path(tempfile.gettempdir()) / f"pytest-of-{getpass.getuser()}"
+        pytest.exit(
+            f"the temporary directory {tempfile.gettempdir()} is full: "
+            f"pytest keeps its runs under {root}",
+            returncode=1,
+        )
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:

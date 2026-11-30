@@ -9,3 +9,9 @@ filed_during = "S-0095"
 given = "main, where fgraph land of a Spike takes --answer beside --decision, proven by a test of the parser alone, the complete of a Spike sharing the code"
 when = "make check runs"
 then = "it passes with a functional test that lands a Spike with its decision and its answer on a real git repository, seen failing first"
+
+[[knowledge]]
+kind = "finding"
+text = "Open, from the planning of its Tasks on 2026-11-30: The count is at its target already: two functional tests land a Spike with its decision and its answer on a real git repository, both added on 2026-11-24, the day after the item was filed -- test_a_spike_landed_with_its_decision_prints_no_run_line of tests/functional/test_land_run_line.py (1ce43fc3, S-0151) and test_a_spike_closes_on_its_own_answer_and_the_release_tags of tests/functional/test_release_verified.py (be6d798e, S-0149). So no Task; I propose removing U-0024 as done by those two. I would keep it if the developer wants what neither states: that fgraph show lists the answer after the land, or that a land of a Spike without --answer is refused (both are stated for fgraph complete alone, tests/functional/test_complete_spike_answer.py). Such a test would pass on its first run, the land sharing the code of the complete (not run by me), so its Task cannot be seen failing first."
+noted = 2026-11-30 08:40:27+00:00
+mark = "open"

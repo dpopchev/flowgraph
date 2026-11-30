@@ -10,6 +10,11 @@ agent = "haiku-s0195"
 commit = "93f402b7"
 filed_during = "S-0183"
 
+[verified]
+answer = "yes"
+text = "Run on main at ce61e4f7, after the landing at 93f402b7: uv run fgraph status printed the Backlog top of five lines (F-0034, F-0035, F-0026, F-0038, F-0039) then '  ... 26 more; 3 can start, next F-0034': the line that counts the hidden items says how many of the whole Backlog can start and names the next one, here a line shown."
+on = 2026-11-30 21:36:25+00:00
+
 [criterion]
 given = "a record with more items in the Backlog than status.backlog shows, where items that can start are among those shown"
 when = "fgraph status is run"

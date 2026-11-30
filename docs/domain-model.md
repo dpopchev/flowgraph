@@ -2690,6 +2690,13 @@ and its merge tool.
   nothing written, one line naming the file and why, `fgraph: error:
   <path> holds no Story: <why>`, `holds no Feature: <why>` or `holds no
   queue: <why>`, never a Python traceback.
+- A file of `items/` whose id is not the name of the file -- one copied by
+  hand, as `items/S-0003.toml` holding the id `S-0001` -- is refused when the
+  record is read, by every command, exit 2 and nothing written:
+  `fgraph: error: <path> holds no Story: its id is S-0001, not S-0003`. A
+  Feature file is refused the same, with `holds no Feature`, as a term file
+  named for another term already was (B-0041); before it, a write to the id of
+  the name went to the file of the other item.
 - A file of a work item, of a Feature, of a term or the queue that holds a
   key the model does not take, or a state it does not know, or lacks a key
   its state takes, is refused in one line in the words of fgraph naming the

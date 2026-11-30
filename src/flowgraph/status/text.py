@@ -32,7 +32,8 @@ def status_text(
     top, each heading having its own, it lists that many of its items, the first ones given,
     then how many more it holds; its count stays that of all of them. A line that can
     start that the top leaves out is listed after it in InProgress; in the Backlog it is counted
-    in the more-line, `... N more, M can start`, and not listed. Only the buckets named in
+    in the more-line, `... N more; M can start, next ID`, and not listed; M counts every item of
+    the Backlog that can start and ID is the first of them. Only the buckets named in
     `buckets` are listed, heading and items; none lists every bucket.
     """
     listed = list(rows)
@@ -50,7 +51,7 @@ def status_text(
         lines.append(f"{bucket} ({len(held)})\n")
         top = top_of(tops, bucket)
         if bucket == BACKLOG_BUCKET:
-            lines.extend(_top_of_backlog(held, top, pinned))
+            lines.extend(_top_of_backlog(held, top, start_now_ids(in_bucket)))
         else:
             lines.extend(_top_of(held, top, pinned))
     return "".join(lines)
@@ -79,16 +80,16 @@ def _item_lines(row: WorkItemRow | FeatureRow) -> str:
             assert_never(unreachable)
 
 
-def _top_of_backlog(items: Sequence[str], top: int | None, can_start: Collection[int]) -> list[str]:
-    """The first items up to the top, then how many more there are and how many can start.
+def _top_of_backlog(items: Sequence[str], top: int | None, able: Sequence[str]) -> list[str]:
+    """The first items up to the top, then how many more there are, how many can start and the next.
 
-    The places in can_start at or beyond the top are counted in the more-line, never listed;
-    every item without a top or when the top leaves none out.
+    The ids in able are every item of the Backlog that can start, shown or left out, in their
+    order; the first of them is named, and none is named when none can start.
     """
     if top is None or len(items) <= top:
         return list(items)
-    able = sum(at >= top for at in can_start)
-    return [*items[:top], f"  ... {len(items) - top} more, {able} can start\n"]
+    named = f", next {able[0]}" if able else ""
+    return [*items[:top], f"  ... {len(items) - top} more; {len(able)} can start{named}\n"]
 
 
 def _top_of(items: Sequence[str], top: int | None, pinned: Collection[int] = ()) -> list[str]:

@@ -15,30 +15,39 @@ then = "the line that counts the hidden items says how many items of the whole B
 
 [[tasks]]
 id = "T-0969"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_status_next_line.py, failing on the criterion of S-0195"
 description = "One new file, no source change: tests/functional/test_status_next_line.py (about 80 lines; it does not exist today), functional as its pytestmark, one assert per test, end to end on a record in a temporary directory through the file adapters. Copy NOW, CRITERION, Outcome, fgraph and runs from tests/functional/test_status_next.py, and define FIVE as five Stories added with the CRITERION and no dependency, so each waits for nothing and, under the default limit, only S-0001 is marked as able to start. XFAIL = pytest.mark.xfail(strict=True, reason='S-0195: the more-line does not say how many of the whole Backlog can start nor name the next one'). Red tests under XFAIL: the line of the output of `status` that starts with two spaces and three dots == `  ... 4 more; 1 can start, next S-0001`, the shown S-0001 being the one that can start; the same of `watch --count 1` (the frame is the text of status, so it takes the line from the same function). Find the line by its start, never by its place. Red first: run the file and see both fail, the old line being `  ... 4 more, 0 can start`, then add the marks. Existing tests: none changes in this Task. Out of bounds: every file of src, every other test file, README.md and docs/domain-model.md."
 check = "uv run pytest tests/functional/test_status_next_line.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_status_next_line.py"
 expected_output = "created: tests/functional/test_status_next_line.py states that, in a Backlog of five Stories that wait for nothing, the top of the Backlog being one, so that the one shown can start and none hidden can, fgraph status and fgraph watch --count 1 each print the more-line `  ... 4 more; 1 can start, next S-0001`. Each red test carries a strict xfail naming S-0195"
 created = 2026-11-30 13:11:44+00:00
+started = 2026-11-30 21:02:47+00:00
+completed = 2026-11-30 21:11:04+00:00
+commit = "b39fbb9102eaa0ebba8616f8707883ea780c906f"
 
 [[tasks]]
 id = "T-0970"
-state = "backlog"
+state = "completed"
 title = "Count what can start in the whole Backlog and name the next one in the more-line in src/flowgraph/status/text.py -> `... N more; M can start, next ID`"
 description = "Eleven files change. Source: src/flowgraph/status/text.py (107 lines today, about 110 after, under the 250 of make lines): status_text passes start_now_ids(in_bucket), the ids of the rows of the Backlog marked as able to start in their order, to _top_of_backlog, the only caller, in place of the places of pinned; there the line is f'  ... {len(items) - top} more; {len(able)} can start' and ends `, next {able[0]}` only when able is not empty. The more-line is still printed only when the top leaves an item out. Fix the docstring of status_text and that of _top_of_backlog, which quote the more-line and say the places at or beyond the top are counted. The text comes to fgraph watch from the same function (watch_item of src/flowgraph/status/view.py calls status_text), so nothing else changes; the JSON, can_start and next_to_start, is not touched. Tests, red first: change the expectation of each pinned line, see it fail, then the source. Seventeen lines in nine files; those with an id and a count that change beyond the punctuation: tests/status/text/test_status_top.py (four lines: `  ... 1 more; 0 can start`, `  ... 2 more; 0 can start` twice, and `  ... 2 more; 1 can start, next S-0003`), tests/status/text/test_status_start_now.py (`  ... 3 more; 2 can start, next S-0003` and `  ... 1 more; 2 can start, next S-0001`, the shown S-0001 now counted), tests/status/text/test_status_next.py (`  ... 2 more; 1 can start, next S-0004` and, the item that can start being inside the top, `  ... 1 more; 1 can start, next S-0002`), tests/functional/test_status_next.py (`  ... 6 more; 1 can start, next S-0007`), tests/functional/test_status_backlog_top.py (SHORT, `  ... 4 more; 1 can start, next S-0001`, and `  ... 4 more; 1 can start, next S-0002`), tests/functional/test_status_no_start_mark.py (`  ... 2 more; 3 can start, next S-0001`), tests/functional/test_status_configured.py (three lines: `  ... 1 more; 1 can start, next S-0005` twice and `  ... 2 more; 1 can start, next S-0005`), tests/functional/test_status_task_count.py (`  ... 1 more; 1 can start, next S-0001`), tests/functional/test_watch.py (`  ... 5 more; 1 can start, next S-0001`). Where a functional id or count is not sure, take it from the failing output only when it is the rule's: the first row of the Backlog marked as able to start, the count of every row so marked. In tests/functional/test_status_next_line.py remove XFAIL and its marks. If any other test fails, stop and say which. Out of bounds: every other file of src, every other test file, README.md and docs/domain-model.md."
 check = "uv run pytest tests/status/text tests/functional/test_status_next.py tests/functional/test_status_next_line.py tests/functional/test_status_backlog_top.py tests/functional/test_status_no_start_mark.py tests/functional/test_status_configured.py tests/functional/test_status_task_count.py tests/functional/test_watch.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_status_next_line.py && grep -q '; 1 can start, next S-0007' tests/functional/test_status_next.py && make lines && uv run pyright"
 expected_output = "changed: _top_of_backlog of src/flowgraph/status/text.py writes `  ... N more; M can start, next ID` when at least one item of the whole Backlog can start, M counting those shown and hidden and ID the first of them in the order of the Backlog, shown or hidden; `  ... N more; 0 can start`, with no next, when none can; no line when no item is hidden. The 17 pinned lines of nine test files read that form, and no xfail mark is left in tests/functional/test_status_next_line.py"
 created = 2026-11-30 13:12:15+00:00
+started = 2026-11-30 21:11:17+00:00
+completed = 2026-11-30 21:26:59+00:00
+commit = "ea2f78498486f19b9e87d0494ba7a787fa7dbe36"
 
 [[tasks]]
 id = "T-0971"
-state = "backlog"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to show the more-line counts what can start in the whole Backlog and names the next one"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. docs/domain-model.md: grep -n 'N more, M' finds three passages (the next to start view, the Backlog top of S-0130, the top of InProgress, which wraps `M can` and `start` over two lines: read it whole); in each, write the line as `... N more; M can start, next ID`, and say once, in the first, that M counts the items of the whole Backlog that can start, those the top lists included, that ID is the next to start, shown or hidden, that the line is `... N more; 0 can start` with no next when none can, and that the JSON holds can_start and next_to_start as before (S-0195); the passage of S-0130 says M is no longer those of the N more alone. README.md: grep -n 'N more, M can start' finds two passages (the next to start section and the section on status.backlog, where M is said to be the lines of those more); the same in short; and the example block `fgraph status` of a Backlog of five, grep -n 'more, 0 can start' README.md, reads `#   ... 4 more; 1 can start, next S-0001`, S-0001 being shown and able to start. If grep -n 'S-0195' of the two files finds another line when this Task runs, make it true and say so."
 check = "grep -qF 'N more; M can start, next ID' README.md && grep -qF 'N more; M can start, next ID' docs/domain-model.md && grep -qF '... 4 more; 1 can start, next S-0001' README.md"
 expected_output = "changed: README.md, in its three passages that quote the more-line of the Backlog, and docs/domain-model.md, in its three passages that quote `... N more, M can start`, show it as `... N more; M can start, next ID` and say M counts the items of the whole Backlog that can start, shown or hidden, ID is the next one to start, and the line reads `; 0 can start` with no next when none can"
 created = 2026-11-30 13:12:48+00:00
+started = 2026-11-30 21:27:13+00:00
+completed = 2026-11-30 21:35:36+00:00
+commit = "5f0d368a6f489138d9c8f5af919bacf5d85942f6"
 
 [[knowledge]]
 kind = "finding"

@@ -104,3 +104,8 @@ task = "T-0902"
 text = "red: exit 1 (8 failed with NotImplementedError on the typed stub of flow_times)"
 noted = 2026-12-01 21:57:54+00:00
 task = "T-0903"
+
+[[progress]]
+text = "red: exit 1 (14 failed: NotImplementedError of the typed stub of timed, KeyError flow in the document, no line of the times in the text; the no-flow guards pass)"
+noted = 2026-12-01 22:13:17+00:00
+task = "T-0904"

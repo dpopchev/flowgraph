@@ -80,6 +80,11 @@ kind = "deviation"
 text = "T-0631 of S-0105 names tests/status/watch/test_pipe.py, on the developer's word of 2026-12-01: its first-line assert pins a frame without the head"
 noted = 2026-12-01 09:47:09+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "State at the restart of 2026-12-01: T-0631 started, its source done and its edits uncommitted in this worktree (cli.py, status/view.py, watch_shell.py, test_watch_frame.py xfail marks removed, test_output.py, test_watch.py in part); 17 tests pin a frame without the head: test_watch.py (two edits left: the two-frame test and the first-line-then-more slice [1:3] -> [2:4]), test_status_backlog_top.py (SHORT and WHOLE take the head 0/5 W  <START + 5 s>), test_status_task_count.py (slice [:3] -> [1:4]), test_watch_worktree.py (FRAME of watch takes 0/3 W  <NOW>), tests/status/watch/test_pipe.py (named since the amendment); the list in /home/dimitar/.cache/fgraph-lane-tmp-s0105/fails.log. Auto mode denied two Edit calls of the lane on test_watch.py. Next: finish the test edits, T-0631's check, make check, commit, complete; then T-0632."
+noted = 2026-12-01 09:47:21+00:00
+
 [[progress]]
 text = "red: exit 1 (7 failed, NotImplementedError)"
 noted = 2026-12-01 09:13:12+00:00

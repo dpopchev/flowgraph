@@ -61,3 +61,8 @@ created = 2026-11-23 21:28:19+00:00
 kind = "decision"
 text = "The developer decided on 2026-11-23, asked before its Tasks were drafted: S-0105 is narrowed to the progress of the record and the time of the frame; which buckets a frame lists is left to F-0017 and its configuration."
 noted = 2026-11-23 20:31:09+00:00
+
+[[progress]]
+text = "red: exit 1 (7 failed, NotImplementedError)"
+noted = 2026-12-01 09:13:12+00:00
+task = "T-0630"

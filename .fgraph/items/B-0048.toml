@@ -85,3 +85,8 @@ task = "T-0887"
 text = "red: exit 1 (the grep of the phrase in README.md and docs/domain-model.md finds nothing before the change)"
 noted = 2026-12-01 19:01:11+00:00
 task = "T-0888"
+
+[[progress]]
+text = "gate: make check started in TMPDIR B-0048-tmp-3, log B-0048-check-3.log"
+noted = 2026-12-01 19:01:22+00:00
+task = "T-0888"

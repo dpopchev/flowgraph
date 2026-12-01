@@ -10,6 +10,11 @@ agent = "haiku-u0045"
 commit = "8f68392e"
 filed_during = "U-0028"
 
+[verified]
+answer = "yes"
+text = "Run on main at 54c0e904 (after the landing 8f68392e of U-0045): make check exit 0, `6152 passed in 615.55s`, `[DONE] all checks passed`; the grep of T-0983 over the ten files of tests/status (marked, mark, marks, unmarked, marking; pytest.mark and the quoted markers left out) finds 0 lines on main. The other files of tests/status that say marked name the markers ! @ ~ or a holding Feature, kept as the hand-back reports."
+on = 2026-12-01 08:52:08+00:00
+
 [criterion]
 given = "main after U-0028, where src/flowgraph/status and the five files it renamed say can start, and eleven files of tests/status still say marked in about 90 lines"
 when = "make check runs"

@@ -9,6 +9,11 @@ completed = 2026-12-01 04:46:51+00:00
 agent = "haiku-b0042"
 commit = "670c7253"
 
+[verified]
+answer = "yes"
+text = "Run on main at 670c7253, in a throwaway record (git init, fgraph init, one story S-0001), each argument holding the byte 0xff: `fgraph add story 'a t\\xfftle' ...` printed `fgraph: error: .../.fgraph/items/S-0002.toml: 'a t\\udcfftle' cannot be written as UTF-8`, exit 2; `fgraph note S-0001 --finding 'a t\\xfftle'` printed `fgraph: error: .../.fgraph/items/S-0001.toml: 'a t\\udcfftle' cannot be written as UTF-8`, exit 2. No traceback; find .fgraph -name '*.tmp*' counted 0; items/ holds only S-0001.toml, byte-identical to before (cmp). The error line follows argparse's usage line, as every refusal of fgraph does."
+on = 2026-12-01 04:47:19+00:00
+
 [criterion]
 observed = "seen on 2026-11-25 in a throwaway record by the read-only subagent that drafted the Tasks of B-0039, not reproduced by the coordinator: fgraph add story given a title holding the byte 0xff, an argument decoded with surrogateescape, ends in a traceback, UnicodeEncodeError: surrogates not allowed, exit 1, raised by write_text in write_checked of src/flowgraph/item/file.py, and leaves items/S-0003.toml.tmp in the record"
 expected = "the command is refused in one line that names the text it cannot write, exit 2, and leaves no file behind"

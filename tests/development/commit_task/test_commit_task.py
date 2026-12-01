@@ -121,6 +121,20 @@ def test_its_message_ends_with_the_ids_of_the_work_item_and_the_task() -> None:
     assert committed(["src/a.py"])[2] == "fix: a change (S-0001, T-0001)"
 
 
+def test_a_message_ending_with_its_citation_is_cited_once() -> None:
+    given: list[str] = []
+
+    def commit_files(_: Sequence[Path], message: str) -> str:
+        given.append(message)
+        return SHA
+
+    tree = work_tree(["src/a.py"], commit_files)
+    commit_task(
+        "T-0001", "fix: a change (S-0001, T-0001)", holding(STARTED), RECORD, lambda _: tree
+    )
+    assert given == ["fix: a change (S-0001, T-0001)"]
+
+
 def test_a_file_of_the_record_is_not_committed() -> None:
     assert committed([".fgraph/stories/S-0001.toml", "src/a.py"])[1] == [Path("src/a.py")]
 

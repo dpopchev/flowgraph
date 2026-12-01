@@ -88,3 +88,8 @@ noted = 2026-12-01 21:44:50+00:00
 supersedes = [
     "S-0192#1",
 ]
+
+[[progress]]
+text = "red: under --runxfail 4 failed (StopIteration: status --times unknown so no line; KeyError flow), 3 guards passed"
+noted = 2026-12-01 21:46:40+00:00
+task = "T-0902"

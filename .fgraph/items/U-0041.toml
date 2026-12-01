@@ -144,3 +144,8 @@ noted = 2026-12-01 18:31:54+00:00
 text = "red: exit 1 (no BENCH_MEDIAN_MAX_MS line in mk/python.mk yet; the check ran as bash -c)"
 noted = 2026-12-01 18:33:01+00:00
 task = "T-0988"
+
+[[progress]]
+text = "red: exit 1 (README.md and docs/domain-model.md hold no make bench line yet, and docs/domain-model.md no BENCH_MEDIAN_MAX_MS; the check ran as bash -c)"
+noted = 2026-12-01 19:01:26+00:00
+task = "T-0828"

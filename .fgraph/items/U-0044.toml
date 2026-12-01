@@ -13,6 +13,11 @@ progress = [
 ]
 filed_during = "B-0054"
 
+[verified]
+answer = "yes"
+text = "Run on main at 899c3dc9: src/flowgraph/cli.py holds 178 lines (was 250); `uv run fgraph --version` -> `fgraph 0.21.0`, `uv run fgraph status` lists the buckets as before; `python -m flowgraph.cli --version` and `python -m flowgraph.entry --version` -> `fgraph 0.21.0`, exit 0; pyproject.toml names fgraph = flowgraph.entry:main. make check passed in the lane (6110 passed) with no test changed. The installed ~/.local/bin/fgraph keeps the old entry until the developer reinstalls."
+on = 2026-12-01 07:41:49+00:00
+
 [criterion]
 given = "main after B-0054, src/flowgraph/cli.py at 250 lines, the cap make lines holds every module of src/ to"
 when = "fgraph is run as the installed command and make check runs"

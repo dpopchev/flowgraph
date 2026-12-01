@@ -1,0 +1,11 @@
+id = "B-0060"
+state = "backlog"
+title = "Cut the answers of the tool status of fgraph mcp too long for an agent to read from every one on a record of 150 completed items to none"
+description = "Reported by haiku-u0028 and seen by the coordinator the same day. fgraph status --format json carries every item of every bucket; the MCP tool serves that JSON."
+complexity = "medium"
+created = 2026-12-01 07:42:41+00:00
+filed_during = "U-0028"
+
+[criterion]
+observed = "on 2026-12-01 mcp__fgraph__status on the checkout of flowgraph (149 completed items) answered 548,447 characters in 14,249 lines; the harness saved it to a file and the lanes and the coordinator could not read it, while fgraph status prints a top of each bucket in a few lines"
+expected = "the tool status answers what fgraph status prints, the top of each bucket and the more-lines, or takes the same --all and --backlog to ask for more"

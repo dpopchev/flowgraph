@@ -1,0 +1,11 @@
+id = "S-0202"
+state = "backlog"
+title = "Raise the categories the line under a cut bucket of fgraph status and watch counts apart from one line to one each: more, can start, next"
+description = "From the developer's request of 2026-12-01 (inbox note, item 8): why show ... 6 more; 2 can start, next F-0035 in one line; I like the next, but make them in different categories, not in one; otherwise I like the truncation. Its Tasks are written when it is ordered."
+complexity = "low"
+created = 2026-12-01 16:04:57+00:00
+
+[criterion]
+given = "a record whose Backlog holds more lines than its top shows, two of them able to start"
+when = "fgraph status or fgraph watch lists the Backlog"
+then = "how many more, how many can start and which is next are each said apart, the truncation and the next kept"

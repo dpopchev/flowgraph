@@ -1801,6 +1801,415 @@ each call a run of fgraph in process with fd 0 and fd 1 kept for the protocol, p
 Claude Code 2.1.332 (docs/domain-model.md, Tools over stdio: Wire, Where a call is written,
 The mcp package).
 
+## Read index
+
+Q-0005 (Spike of F-0034) asks: once U-0018 has cut the repeated reads, does a SQLite index
+under `.fgraph/.cache/`, refreshed for a file when the hash of its content changes, answer
+fgraph status, show and about in less time than parsing each file of the record once, on the
+record of flowgraph and on a synthetic one of 1,500 files? The bar of a yes is the Decision of
+2026-11-30 on F-0034: the reads faster with the index, warm, on both records, the build from
+none said beside. This part measures the reads; the parts after it measure what keeps the
+index true, what a read that writes it meets, where it lives, and answer.
+
+### Reads measured
+
+All numbers are the best of three runs, taken on 2026-12-01 on Python 3.14.7, ext4, WSL2, and
+the machine was NOT idle: other lanes ran test suites at the same time (load average 1.6 to
+4.3 over the runs; `uptime` printed 1.57 before the first command table, 3.90 before the part
+table and 4.30 after the last run), so each time is a ceiling and the ratios are what to read.
+The probes are throwaways under `local/scratch/a1/`, on the standard library and flowgraph.
+
+How the records are made:
+
+- `record`: a copy of `.fgraph/` of this worktree (`cp -r`, never indexed in place): 347 item
+  files (41 of them Features), 22 terms, `queue.toml` and `config.toml`, 371 files, 3.36 MB.
+  It sits inside the git worktree of Q-0005, so the commands read the git state of that
+  worktree; the same for every column.
+- `synthetic`: the copy whose `items/` gains four whole copies of every item file (347 x 5 =
+  1,735 item files, so at least 1,500), each id `[SUBQFT]-dddd` shifted by 1000 times the
+  number of the copy in the name of the file and in its text, so the relations of a copy name
+  files of the same copy; terms, `config.toml` and `queue.toml` copied once: 1,759 files,
+  16.77 MB with the terms. `fgraph status` there exits 0, no change of the probe needed.
+
+The index of the probe: `local/scratch/a1/<record>.sqlite3`, one table `parse (sha256 TEXT
+PRIMARY KEY, data TEXT)`, the parse written as JSON with each datetime, date and time as a
+table of one key `$datetime`, `$date` or `$time` to its isoformat, decoded by an `object_hook`.
+`tomllib.loads` is replaced by a wrapper that hashes the text, selects the row, decodes it on a
+hit and parses and inserts on a miss -- the work the index of the Stories does at a read, under
+the real commands. Decode check: the repr of the decoded parse equals that of `tomllib.loads`
+for every file of both records (371 of 371 and 1,759 of 1,759) and for a file of offset, local
+and fractional datetimes, a date, a time, `inf`, `-inf` and `nan`: equal.
+
+A command is `run()` of `src/flowgraph/cli.py` in process with the effects `main()` of
+`src/flowgraph/entry.py` gives it, `write` and `write_error` appended to lists, each run in a
+fresh interpreter; the seconds are those of `run()` alone. The import of `flowgraph.cli` took
+0.19 to 0.35 s here (about 1.0 s on 2026-11-25) and is not in the seconds. The commands:
+`fgraph status`, `fgraph show S-0173` (a Story with Tasks) and `fgraph about bucket` (a term).
+
+TOML parses of one command, counted by a wrapper of `tomllib.loads` (by the sha256 of the
+text):
+
+| Command | record: parses / files / most one file | synthetic: parses / files / most one file |
+|---|---|---|
+| status | 1,678 / 371 / 5 | 8,290 / 1,759 / 5 |
+| show S-0173 | 2,290 / 370 / 8 | 11,350 / 1,758 / 8 |
+| about bucket | 5,293 / 370 / 16 | 26,189 / 1,758 / 16 |
+
+So with U-0018 completed one status parses each file about 4.5 times, not once (22,801 parses
+for 288 files, about 79 each, on 2026-11-25), and an about parses a file up to 16 times. The
+record read once is therefore a floor under today's command, not what it does.
+
+The pieces, in ms, best of three, `uptime` load 3.9 to 4.2 (other lanes running suites):
+
+| What | record (371 files) | synthetic (1,759 files) |
+|---|---|---|
+| read of the bytes of every file | 6.6 | 36.2 |
+| sha256 of the bytes (read and hash) | 5.4 | 38.5 |
+| `tomllib.loads` of each (text held) | 320.7 | 1,768.7 |
+| `tomllib` and HELD_ITEM of each item file (a) | 353.4 | 1,785.1 |
+| JSON decode of every parse | 16.8 | 77.8 |
+| JSON encode of every parse | 19.9 | 135.3 |
+| read of each through the index: bytes, sha256, one select, one decode | 20.6 | 150.6 |
+| build from none, one transaction per file, WAL, synchronous NORMAL (b) | 477.1 | 2,407.6 |
+| build from none, one transaction per file, WAL, synchronous FULL (b) | 2,324.9 | 10,798.1 |
+| index file | 3.78 MB | 18.77 MB |
+
+(a) The 41 Feature files of `items/` are refused by HELD_ITEM (they have their own model); the
+time is of the parse of every item file with the validation of 306 work items and the refusal
+of the 41 (1,530 and 205 for the synthetic record). (b) The build includes the parse of every
+file (the 321 and 1,769 ms above) and the encode.
+
+Against the draft of 2026-11-25 (313 and 1,768 files, two suites loading the machine): the
+bytes 3.6 and 17.5 ms there, 6.6 and 36.2 here (the files are more and larger: 3.36 and
+16.77 MB against 2.34 and 14.0); `tomllib.loads` 359 and 1,791 ms there, 321 and 1,769 here,
+the same within the load; with HELD_ITEM 372 and 1,881 there, 353 and 1,785 here; the JSON
+decode 12 and 76 there, 17 and 78 here; through the index 42 and 183 there, 21 and 151 here;
+the index file 2.7 and 15.9 MB there, 3.78 and 18.77 here; the build from none 2.5 s FULL and
+1.0 s NORMAL for 313 files there, 2.3 s and 0.48 s for 371 here. Confirmed in substance: a FULL
+build costs 6 to 7 times the parses it stores, NORMAL about 1.5 times.
+
+The seconds of each command whole, `run()` in process, best of three, `uptime` load 1.6 to 4.3:
+
+record (371 files):
+
+| Command | read as today | each file once (memo) | index warm | index from none |
+|---|---|---|---|---|
+| status | 1.363 | 0.544 | 0.392 | 0.765 |
+| show S-0173 | 1.838 | 0.593 | 0.463 | 0.781 |
+| about bucket | 3.898 | 1.062 | 1.036 | 1.690 |
+
+synthetic (1,759 files):
+
+| Command | read as today | each file once (memo) | index warm | index from none |
+|---|---|---|---|---|
+| status | 8.646 | 2.925 | 2.343 | 3.983 |
+| show S-0173 | 12.806 | 3.670 | 2.666 | 4.757 |
+| about bucket | 27.450 | 6.877 | 7.051 | 9.370 |
+
+The columns: "read as today" is the command unchanged, after U-0018; "each file once (memo)" the same
+command with `tomllib.loads` wrapped by a dictionary of the parse by the sha256 of the text for
+the life of the command, the floor the hypothesis names (it still reads and hashes every file
+and validates it at each read); "index warm" the index built before, no miss (hits 1,678,
+2,290 and 5,293 for the record, 8,290, 11,350 and 26,189 for the synthetic one); "index from
+none" the index deleted before the command, which then misses once per file (371 and 1,759
+misses, one insert each). A second set of the two middle columns for about on the synthetic
+record, interleaved at load 4.1 to 4.3: memo 6.826, 6.569, 6.999 s, warm 7.602, 7.331,
+7.679 s -- the order is the same.
+
+What the tables say:
+
+- The index is far faster than the command as it reads today: 3.5 and 3.7 times on status
+  (1.363 to 0.392 s on the record, 8.646 to 2.343 s on the synthetic one), 4.0 and 4.8 on
+  show, 3.8 and 3.9 on about.
+- It is not faster than the record read once on every command. It wins on status and show by
+  0.15 and 0.13 s on the record and 0.58 and 1.00 s on the synthetic record: the saving is the
+  one parse of each file (0.32 and 1.77 s), less what a hit costs. It ties on about on the
+  record (1.036 against 1.062 s) and LOSES on about on the synthetic record (7.05 against 6.88
+  s, and 7.33 against 6.57 s in the second set): the 26,189 reads of about each cost a select
+  and a JSON decode (a parse repeated 16 times is now a decode repeated 16 times), more than the
+  1,758 parses the index spares.
+- The first command after the index is deleted, and the first in a new worktree, is faster than
+  the command as it reads today (0.765 against 1.363 s on status, 3.983 against 8.646 s) but
+  slower than the record read once on every command and both records (0.765 against 0.544 s,
+  3.983 against 2.925 s on status): the misses cost one transaction each.
+- A memo for the life of one command, which needs no file, no folder, no invalidation and no
+  lock, gives 2.5 to 4.0 times on every command on both records from the command as it reads
+  today, and the warm index adds 1.0 to 1.4 times on top of it where it wins at all.
+
+### Invalidation
+
+What keeps a row true to its file: the hash of the bytes at every read, a stat alone, or a stat
+then the hash. Measured on 2026-12-01 on the two copies of Reads measured, best of three, in ms,
+`uptime` load 1.5 to 1.9 (other lanes running suites, so a ceiling):
+
+| What, for every file once | record (371 files) | synthetic (1,759 files) |
+|---|---|---|
+| `os.stat`, size and mtime_ns | 0.6 | 4.4 |
+| sha256 of the bytes (read and hash) | 4.5 | 27.2 |
+| stat then read and hash | 5.5 | 33.4 |
+| for comparison: `tomllib.loads` of each (Reads measured) | 320.7 | 1,768.7 |
+
+The draft of 2026-11-25 saw sha256 6.4 and 35.8 ms and stat 1.6 and 10.6 ms for 313 and 1,768
+files; here the hash is 4.5 and 27.2 ms and the stat 0.6 and 4.4, the same order under another
+load. The hash of a whole pass is 1.4 and 1.5 percent of the parses it replaces; the stat
+saves 3.9 and 22.8 ms of it. A command reads a file up to 16 times (Reads measured), so a hash
+at every read is up to 16 passes of it: 72 and 435 ms for about, 1.8 and 1.6 percent of the
+3.9 and 27.5 s of about as it reads today, and 6 percent of its 7.05 s warm on the synthetic
+record.
+
+What a stat misses, each probed (the file system is ext4, which `stat -f -c %T` names
+ext2/ext3):
+
+- A file rewritten with other bytes of the same size and its mtime put back by `os.utime` (as
+  `cp -p`, `touch -r` and `rsync -t` leave it): size and mtime_ns equal, so a stat alone serves
+  the old row; the sha256 differs and the hash refuses it. Probed: stat equal = True, sha256
+  equal = False.
+- Two writes of the same size within one tick of the mtime: the mtime of this file system moves
+  in steps of 3,999,998 to 4,000,000 ns (a tick of 4 ms; 51 distinct values in 200 ms of
+  writes). Two writes of one size back to back left the same st_mtime_ns in 1,759 of 2,000
+  tries (88 percent). A write by fgraph and a second by a hook or an agent within 4 ms is one
+  such pair; a stat alone serves the first row for the second bytes.
+- The mtime that git checkout, git merge, git stash pop and git worktree add leave, in a
+  throwaway repository under `local/scratch/a1/git` (identity from the four GIT_ variables of
+  the run, GIT_CONFIG_GLOBAL and GIT_CONFIG_SYSTEM at /dev/null): each sets the mtime to the
+  time it writes the file, inside the window of the command, not the time of the commit (the
+  new file of worktree add had an mtime 0.68 s after the commit it holds). The stat changed
+  across each of them, and in 40 trials of `git checkout main` then `git checkout b`, two
+  commits of one size, 0 of 40 left a stat equal across different bytes (a checkout takes
+  about 5 ms, longer than a tick). So git does not defeat a stat by itself; the two cases
+  above do.
+
+Rows, probed with a read(path) that hashes the bytes, selects the row of its path and decodes
+it when the hash is its own, else parses and writes it (`path TEXT PRIMARY KEY, sha256, data`):
+
+- A row per path, served only when the sha256 of the bytes read now is its own, so a row is true
+  of the bytes it was hashed from whoever wrote the file: an edited file read as a miss, and
+  the same bytes put back read as a miss too (the row held the edited ones); no row serves
+  bytes it was not hashed from.
+- Built by path: 371 rows in 622 ms and 1,759 rows in 2,726 ms (NORMAL, one transaction each,
+  the parses included); every file read by path warm: 42 and 183 ms, all hits but the one
+  whose row the removal probe had dropped.
+- A file deleted leaves its row. Opening the index, WAL set, listing its rows against the
+  listing of the folder and removing the rows of the files gone: 1.4 and 2.8 ms with none to
+  remove, 6.0 and 14.4 ms with one removed, and the listing of the folder (`rglob`) costs
+  3.7 and 7.2 ms that a command pays already (the draft saw 3.6 and 8.7 ms for 313 rows). A row
+  of a deleted file never serves, since a read starts from a path that exists; the removal is
+  for the size of the file.
+- A file whose parse raises (no TOML): `id = = nope` raised `TOMLDecodeError` from the read, its
+  message equal to that of `tomllib.loads` of the file, and left 0 rows, so the refusal of
+  fgraph stays word for word and the file is read again at the next read.
+
+The verdict, weighed on those times: the hash at every read. A pass costs 4.5 and 27.2 ms,
+about 1.5 percent of a pass of parses; it is true whatever mtime a tool leaves (cp -p, rsync
+-t, a second write within a tick) and takes no state of the file system. A stat alone is wrong
+in the two probed cases, one of them (a write within 4 ms) common to a program that writes
+twice. A stat then the hash, the hash made only when the stat changed, serves the same two
+wrong rows as a stat alone; made always, it is the hash plus 1.0 and 6.2 ms. The cost of the
+hash is not what decides the index: the times of Reads measured are.
+
+### Reads that write
+
+The reads of fgraph take no lock today (READS of `src/flowgraph/parser/locked.py`); a read that
+fills the index writes.
+Probed on 2026-12-01 with a throwaway `read(path)`: it reads the bytes, hashes them, selects the
+row of the path and decodes it when the hash is its own, else parses and writes the row
+(`INSERT OR REPLACE`); the connection opened at the first read by
+`sqlite3.connect(<copy>/.cache/index.sqlite3, timeout=1.0, isolation_level=None)`, `journal_mode`
+WAL, the folder `.cache/` made inside the copy with a `.gitignore` holding `*`; every error of
+sqlite3 or of the file system caught and the read then gives the parse, and the store gives the
+index up for its life. `uptime` load 2.3 to 2.8 (other lanes running suites).
+
+- Four processes building the index from none at one time, on the 371 files of `record`: each
+  took 1.11 to 1.13 s, each parsed (missed) 152, 164, 184 and 190 files and hit the rest, each
+  read every file equal to `tomllib` (371 of 371), no error, exit 0 for all four, 371 rows in
+  the end, and a read afterwards hit 371 of 371. WAL lets the four insert in turn, each insert
+  waiting on the others for milliseconds; no read raised. The draft saw 1.0 s and 182 to 212 of
+  313.
+- A read while another process holds `BEGIN EXCLUSIVE` on the index: the selects go on (3 hits
+  in 1.4 and 3.1 ms, in two runs); a miss parses, then its insert waits the timeout of 1.0 s and
+  raises `sqlite3.OperationalError: database is locked`, and the read gives the parse. A store
+  that goes on using the index waits the timeout again at each miss: 8 misses cost 6.04 s with
+  5 of them waiting (the holder let go at 6 s, so the last three wrote). The store that gives
+  the index up at the first error: 8 misses cost 1.02 s, 1 error, every read the parse. So the
+  read waits once, raises nothing out of the store, and parses.
+- A file an fgraph write replaces between the read of its bytes and the write of its row: with
+  the order bytes, hash of those bytes, parse of those same bytes, row, the row holds the hash
+  and the parse of v1 whatever the file is by then (probed: the file replaced right after the
+  read of the bytes; the read gave v1, the row's hash was that of v1, its data v1, and the next
+  read, of v2, missed and wrote v2). Any order keeps a row true to its hash so long as the parse
+  is of the bytes hashed, never of a second read of the file: probed the wrong order (hash the
+  bytes, read the file again for the parse), which left a row with the hash of v1 and the data
+  of v2, untrue. So the read decodes `bytes`, never `path.read_text()` twice.
+- An index file that is no database: `sqlite3.DatabaseError: file is not a database` at the
+  first statement (the `PRAGMA`), every read gave the parse, and with no giving up each read
+  raised again (2 errors for 2 reads). The index stays broken until the file is removed:
+  removing it and making it anew gave a miss then a hit. So a `DatabaseError` removes the file
+  once, and an `OSError` while removing it gives the index up.
+- A record folder that cannot be written (`chmod 555` on the copy of `.fgraph/`): `mkdir` of
+  `.cache/` raised `PermissionError: [Errno 13]`, the read gave the parse, and no `.cache/`
+  folder was left. The index is then never made in a record the reader cannot write, and a
+  read-only checkout reads as it does today.
+- The `ResourceWarning` of Python 3.14.7 for a connection collected unclosed: with the
+  connection held by the read and not closed, `python -W always` printed `ResourceWarning:
+  unclosed database in <sqlite3.Connection object ...>` at the collection (and the same showed
+  in the probe itself); with `weakref.finalize(read, connection.close)` at the open, no
+  warning. An open and a close at each read cost 142.1 ms for 313 warm reads (0.45 ms each)
+  against 40.5 ms with the connection kept (the draft: 0.39 ms, 120 ms). So one connection
+  kept, closed by `weakref.finalize`.
+- The journal and synchronous modes kept: WAL (the only mode in which the four processes and
+  the selects while another holds the lock above go on) and `synchronous=NORMAL`, from the
+  builds of Reads measured: one transaction per file cost 477 ms under NORMAL and 2,325 ms under
+  FULL for 371 files (2,408 and 10,798 ms for 1,759). A power loss under NORMAL can lose the
+  last rows, never corrupt the file, and a lost row is a miss. WAL makes two more files beside
+  the index, `-wal` and `-shm`, which the `.gitignore` of `.cache/` covers.
+
+### Where it lives
+
+Each copy of the record keeps its own, `.fgraph/.cache/` in the worktree of a work item, built
+anew at its first read there; or one for the repository under `git rev-parse --git-common-dir`,
+its rows keyed by worktree and path. The records one command opens, counted by a spy on
+`open_store` in a throwaway repository under `local/scratch/a1/wt` with the development on and
+two started work items (`fgraph start --agent`, two worktrees under `proj.worktrees`), `uptime`
+load 3.0:
+
+| Command | run in | open_store calls | distinct records |
+|---|---|---|---|
+| status | main | 11 | 3 (main 1, each worktree 5) |
+| status | each worktree | 11 | 3 (the same) |
+| show of a work item | main | 12 | 3 |
+| about of a work item | main | 16 | 3 |
+| show or about | in a worktree | 2 | 2 |
+
+The calls are those of `across_worktrees` and `find_task_ids`, `where_written` and `main_store`
+(`grep -n 'open_store(' src/flowgraph/development/worktrees.py`): each started row opens the
+store of its worktree five times in one status. An index per record opens one connection per
+call at 0.22 ms best and 0.38 ms median (connect, WAL, synchronous, create if missing, close),
+so 11 opens cost 2.4 to 4.2 ms, or one per distinct record if the store keeps its connection,
+as above. Making the file in a record with none cost 24.9 ms best and 33.9 ms median per record,
+so a status that meets 3 records new to it makes 3 files: about 75 to 100 ms, on top of the
+build of each at its first read (477 ms for 371 files, NORMAL).
+
+- One per copy (leading): a worktree removed takes its index with it (`git worktree remove` of
+  a worktree holding one exited 0, the ignored file not counting as a change), a copy never
+  holds rows of another copy, and one process owns the index of one record. The price: the
+  first read in each new worktree is the build from none, 0.77 s on this record and 4.0 s on
+  the synthetic one for status (Reads measured), against 1.36 s and 8.65 s for the command as
+  it reads today, 0.54 s and 2.9 s for the record read once.
+- One per repository under `git rev-parse --git-common-dir`: no build at the first read of a
+  worktree (the rows of the paths of main are served by hash wherever the bytes are the same,
+  most of them), and nothing for git to ignore, since `.git` is never listed; but rows keyed by
+  worktree and path grow with each worktree and never go with it (nothing runs at a `git
+  worktree remove` of fgraph's own, nor of a `git` one), and every worktree and every lane
+  writes one file, which the four-process probe above shows survives, at the price of the
+  timeouts of `BEGIN EXCLUSIVE` held by any of them.
+
+How git ignores it, each run in a throwaway repository under `local/scratch/a1/ign` (identity
+from the environment of the run):
+
+- `.fgraph/.cache/.gitignore` holding `*`: `git status --porcelain --untracked-files=all`
+  printed nothing; `git add -A .fgraph` staged nothing; `git check-ignore -v` named
+  `.fgraph/.cache/.gitignore:1:*` for the index, for its `-wal` and for the `.gitignore` itself;
+  `git worktree add` made no `.cache/` in the new worktree (it is not tracked, so a worktree
+  builds its own); `git worktree remove` of a worktree holding one exited 0 with no
+  `--force` (`remove_worktree` of `src/flowgraph/development/git.py` runs it with none);
+  `uncommitted_files` of `src/flowgraph/development/uncommitted_git.py`, which lists the files
+  git neither tracks nor ignores, printed `[]` in the checkout and in the worktree holding one.
+- A line of the `.gitignore` of the repository (`.fgraph/.cache/`): status printed nothing,
+  `check-ignore -v` named `.gitignore:1`, `uncommitted_files` printed `[]`. It is the user's
+  file, which fgraph does not write today (it writes nothing of the repository outside
+  `.fgraph/`), and a repository that never added the line shows the index.
+- A `.fgraph/.gitignore` holding `.cache/`: status printed nothing, `check-ignore -v` named
+  `.fgraph/.gitignore:1`, `uncommitted_files` printed `[]`, and the file, tracked, reaches each
+  new worktree. But `init_record` of `src/flowgraph/record/init.py` writes `config.toml` alone
+  today, and a record made before would hold none until something writes it.
+- Nothing ignoring it (the case of a record that has no `.gitignore` of this kind and a reader
+  that makes the folder): `git status` printed `?? .fgraph/.cache/index.sqlite3`, `-shm` and
+  `-wal`, and `uncommitted_files` printed the same three files, so a started work item would
+  show uncommitted files it never wrote. Hence the `.gitignore` made inside `.cache/` by the
+  same read that makes the folder, the one of the first case, which needs no other file.
+
+### Index answer
+
+The bar is the Decision of 2026-11-30 on F-0034: the index is not wanted whatever the times; a
+yes needs fgraph status, show and about faster with the index, warm, on both records, the
+build from none said beside them. The hypothesis of Q-0005 names what they are faster than:
+the record read once, each file parsed once. The seconds, from Reads measured (best of three,
+load 1.6 to 4.3, other lanes running suites):
+
+| Command, record / synthetic | as today | each file once | index warm | index from none |
+|---|---|---|---|---|
+| status | 1.363 / 8.646 | 0.544 / 2.925 | 0.392 / 2.343 | 0.765 / 3.983 |
+| show S-0173 | 1.838 / 12.806 | 0.593 / 3.670 | 0.463 / 2.666 | 0.781 / 4.757 |
+| about bucket | 3.898 / 27.450 | 1.062 / 6.877 | 1.036 / 7.051 | 1.690 / 9.370 |
+
+Answer: NO to the hypothesis. Warm, the index is faster than the record read once on four of
+the six cells (status and show on both records), ties on one (about, record: 1.036 against
+1.062 s) and is slower on one (about, synthetic: 7.05 against 6.88 s, 7.33 against 6.57 s
+interleaved at the same load). The bar asks the six, and it fails on the sixth: a command that
+reads a file up to 16 times pays a select and a JSON decode at each of the 26,189 reads of about
+on the synthetic record, more than the 1,758 parses the index spares. Where it wins it wins by
+0.13 to 1.00 s, the saving of the one parse of each file, and it pays for that with the build
+from none, 0.77 s and 3.98 s for status (0.22 and 1.06 s above the record read once), at the
+first read after `.fgraph/.cache/` is deleted and in each new worktree, with a file, a
+`.gitignore` and two more files (`-wal`, `-shm`) to keep in each copy of the record.
+
+The reading that flips it, said plainly: against the command as it reads TODAY the index wins
+on all six, 3.5 to 4.8 times (status 1.363 to 0.392 s and 8.646 to 2.343 s). But so does a
+memo of the parse for the life of one command, 2.5 to 4.0 times, with no file, no folder, no
+hash of the index, no invalidation and no lock: the repeated reads (4.5 parses a file in one
+status, 16 in one about, after U-0018) are what costs, and they are cut by parsing each file
+once in the command, not by a file kept on disk. If the developer reads the bar against today's
+command, the answer is yes and the shape below is the one the evidence gives.
+
+The points of the decision, on that evidence:
+
+- Whether a read may write the index: yes if it is built; the reads take no lock, and a miss
+  inserts under WAL with a timeout of 1.0 s. Four processes building at once all read every file
+  equal to `tomllib`, exit 0 (Reads that write); a held `BEGIN EXCLUSIVE` costs one wait of 1.0 s
+  and the parse, never an error out of a read, when the store gives the index up at the first
+  error.
+- Where the index lives for the worktree of a work item: in each copy of the record,
+  `.fgraph/.cache/index.sqlite3`, built anew at its first read there (Where it lives). One per
+  repository under the git common dir is not leading: rows by worktree never go with it.
+- Rows per file (the parse of each file) or the edges alone: the parse of each file. The
+  measures are of that; the edges were not measured here, and a row per file serves every
+  command (status, show, about read the parse), while edges alone would still parse each file
+  for its fields.
+- How git ignores it: `.fgraph/.cache/.gitignore` holding `*`, made by the same read that makes
+  the folder; probed to leave git status, git add, git worktree add and git worktree remove
+  untouched, and `uncommitted_files` empty. A line of the repository `.gitignore` or a
+  `.fgraph/.gitignore` of `fgraph init` is not needed, and a record made before has neither.
+- The hash or the stat: the hash of the bytes at every read, 4.5 and 27.2 ms for a pass of
+  every file; a stat alone misses a rewrite of the same size with the mtime put back and 88
+  percent of two writes of one size within the 4 ms tick of ext4 (Invalidation).
+- What S-0173, S-0174 and S-0175 build, if the answer were yes: `src/flowgraph/record/index.py`,
+  a cache of what each TOML file of `items/` and `terms/` parses to, in
+  `.fgraph/.cache/index.sqlite3` of each copy of the record; a row per path (`path`, `sha256`,
+  `data` as JSON with `$datetime`, `$date` and `$time` tables), served only when the sha256 of
+  the bytes read now is its own, else the file is parsed and its row written by the read
+  itself, no lock of fgraph; any failure of the index gives the parse with no word and the
+  store gives the index up, a `DatabaseError` removing the file once; one connection kept per
+  record, closed by `weakref.finalize`, WAL and `synchronous=NORMAL`; the parse always of the
+  bytes hashed, never of a second read of the file; the file adapters take the read as a
+  `ReadToml` callable, so the Store and every view stay as they are. The points that differ
+  from the drafted shape: the `.cache/.gitignore` is made by the read, not by `fgraph init`;
+  the connection is kept and finalized, not opened at each read; the rows of a deleted file
+  are removed when the index is opened (1.4 to 14 ms) and not by a command; the edges of S-0175
+  are not supported by this Spike and need their own measure before they start.
+- With the answer no: S-0173, S-0174 and S-0175 are to be removed (the coordinator halts for the
+  developer's word; this Task removes nothing). What stays: cutting the repeated reads inside
+  one command to one parse of each file, a memo kept for the life of the command, which this
+  Spike measured at 2.5 to 4.0 times on both records and which needs a Story of its own if the
+  developer wants it.
+
+The one sentence the landing gives as `--decision`: No, a SQLite index of the parse of each file
+is not built: warm it is 3.5 to 4.8 times faster than the command as it reads today but not
+faster than the record read once (status 0.39 against 0.54 s, about 7.05 against 6.88 s on the
+synthetic record, with a build from none of 0.77 s and 3.98 s for status), the repeated reads
+(4.5 parses of a file in a status, 16 in an about) being what costs; S-0173, S-0174 and S-0175
+are to be removed (docs/domain-model.md, Read index: Reads measured, Invalidation, Reads that
+write, Where it lives, Index answer).
+
 ## Evidence
 
 A completed item carries the proof that it is completed. For a work item,

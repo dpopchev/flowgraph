@@ -76,3 +76,8 @@ task = "T-0895"
 text = "red: exit 1, functional test_mcp_record with marks removed: 16 failed, 3 passed, Unknown tool before the tuple gained RECORD_TOOLS"
 noted = 2026-12-01 21:58:06+00:00
 task = "T-0895"
+
+[[progress]]
+text = "red: exit 1, the greps for config_set and RECORD_TOOLS find nothing in README.md and docs/domain-model.md"
+noted = 2026-12-01 22:12:09+00:00
+task = "T-0896"

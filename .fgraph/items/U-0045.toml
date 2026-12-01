@@ -1,11 +1,13 @@
 id = "U-0045"
-state = "started"
+state = "completed"
 title = "Cut the files of tests/status that still say a line is marked as able to start, in test names, parameters and docstrings, from eleven to none"
 description = "From the hand-back of haiku-u0028 on 2026-12-01 and the planner's open Finding on U-0028 of 2026-11-30: the title of U-0028 reached its tests, its Task named five files."
 complexity = "low"
 created = 2026-12-01 07:42:37+00:00
 started = 2026-12-01 08:22:28+00:00
+completed = 2026-12-01 08:41:05+00:00
 agent = "haiku-u0045"
+commit = "8f68392e"
 filed_during = "U-0028"
 
 [criterion]

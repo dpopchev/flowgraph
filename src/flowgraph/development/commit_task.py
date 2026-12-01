@@ -58,5 +58,6 @@ def commit_task(item: str, message: str, store: Store, record: Path, open_git: O
     if unnamed:
         raise CommitTaskError(NOT_NAMED.format(task=name, files=", ".join(unnamed)))
     ids = CITED.format(item=work_item_id_text(holder.id), task=name)
-    sha = work_tree.commit_files([Path(file) for file in files], f"{text} {ids}")
+    subject = text if text.endswith(f" {ids}") else f"{text} {ids}"
+    sha = work_tree.commit_files([Path(file) for file in files], subject)
     return Said(f"committed {name} of {work_item_id_text(holder.id)} at {sha}\n")

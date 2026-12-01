@@ -1,9 +1,11 @@
 id = "B-0058"
-state = "backlog"
+state = "started"
 title = "Cut the commit subjects of fgraph commit that cite the work item and Task twice, when the message given already ends with the citation, from every one to none"
 description = "src/flowgraph/development/commit_task.py:60-61 appends CITED to the message with no check of its end. Found by the coordinator checking the hand-back of B-0042 (lane haiku-b0042)."
 complexity = "low"
 created = 2026-12-01 04:47:38+00:00
+started = 2026-12-01 05:10:22+00:00
+agent = "haiku-b0058"
 filed_during = "B-0042"
 
 [criterion]

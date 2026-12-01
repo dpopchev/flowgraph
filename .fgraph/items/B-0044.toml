@@ -9,6 +9,11 @@ completed = 2026-12-01 06:00:30+00:00
 agent = "haiku-b0044"
 commit = "331ad41c"
 
+[verified]
+answer = "yes"
+text = "Run on main at 331ad41c: `fgraph --version` in the checkout printed `fgraph 0.21.0`, exit 0; in an empty directory with no record it printed `fgraph 0.21.0`, exit 0, and made no file. 0.21.0 is the version of pyproject.toml on main (the installed distribution's, read through importlib.metadata); the last tag is v0.20.0."
+on = 2026-12-01 06:01:18+00:00
+
 [criterion]
 observed = "fgraph --version prints fgraph: error: unrecognized arguments: --version"
 expected = "the version of the wheel, which a skill and a hook need to say which fgraph answered"

@@ -105,3 +105,8 @@ task = "T-0899"
 text = "red: exit 1 (marks removed: 6 failed in tests/functional/test_limits.py and 5 in tests/feature, 11 failed before the source change)"
 noted = 2026-12-01 20:16:03+00:00
 task = "T-0900"
+
+[[progress]]
+text = "red: exit 1 (the greps for limits.started in README.md fail first)"
+noted = 2026-12-01 20:31:39+00:00
+task = "T-0901"

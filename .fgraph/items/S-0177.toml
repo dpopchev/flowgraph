@@ -1,5 +1,5 @@
 id = "S-0177"
-state = "started"
+state = "completed"
 title = "Raise what fgraph tells of a superseded knowledge line from that it is superseded to what it touched: the files it governed and the started work items on them"
 description = "Phase 4, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0035). The knowledge supersession impact analysis of the first pass. It stands on S-0172 of Phase 3, which tells a started work item of a superseded line. Open: the command that asks it. Its first-pass Tasks are drafted the same day and reviewed before the phase starts."
 parent = "F-0035"
@@ -7,7 +7,9 @@ realizes = 2
 complexity = "medium"
 created = 2026-11-25 09:51:07+00:00
 started = 2026-12-01 12:42:35+00:00
+completed = 2026-12-01 14:00:42+00:00
 agent = "sonnet-s0177"
+commit = "b223113e"
 depends_on = [
     "S-0176",
 ]

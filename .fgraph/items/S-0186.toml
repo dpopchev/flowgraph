@@ -68,3 +68,8 @@ task = "T-0894"
 text = "red: exit 2, tests/mcp/record collection error on the missing module flowgraph.mcp.record (module set aside, then restored); green 10 passed. Stub step skipped, module written with the tests"
 noted = 2026-12-01 21:57:02+00:00
 task = "T-0895"
+
+[[progress]]
+text = "red: exit 1, functional test_mcp_record with marks removed: 16 failed, 3 passed, Unknown tool before the tuple gained RECORD_TOOLS"
+noted = 2026-12-01 21:58:06+00:00
+task = "T-0895"

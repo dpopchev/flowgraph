@@ -64,13 +64,15 @@ commit = "d5aeed496e20efe7a735f1c7523b9fc8e26b476c"
 
 [[tasks]]
 id = "T-0893"
-state = "started"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say a coordinator files a plan through the tools of fgraph mcp"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Keep add_story, ADD_TOOLS and PLANNING_TOOLS each whole on a line: the check greps them. Write what the modules hold when this Task runs: read src/flowgraph/mcp/adds.py and src/flowgraph/mcp/planning.py first. README.md: grep -n 'no tool of fgraph mcp takes the approval of a landing' README.md finds the sentence that ends the prose on fgraph mcp (one line on 2026-11-30; if it finds nothing, stop and say so); after it, before the sh block: a coordinator files a plan with no shell through the adds, one tool per kind -- add_feature, add_story, add_upkeep, add_bug, add_spike, add_task and add_term -- and through amend, remove and reorder; each takes the options of its command as arguments, an option given several times as a list, and is called in the directory fgraph writes that move in. docs/domain-model.md: grep -n 'CLOSING_TOOLS' docs/domain-model.md finds the end of the paragraph of S-0160 in Tools over stdio (if it finds nothing, stop and say so); after that paragraph and before the heading '### Wire', a paragraph: S-0185 adds the planning moves; the arguments of each tool; add is seven tools, since the input schema of a tool is one object and each kind takes its own arguments, so the tool per command of Answer is a tool per kind here; every option is given as --option=value and the title or the name after --, so a text that starts with a dash is kept; each is written where its command run in the directory of the call writes it (Who writes what); no tool confirms a plan -- the developer agrees a plan before the first add, outside fgraph; the tools are ADD_TOOLS of src/flowgraph/mcp/adds.py and PLANNING_TOOLS of src/flowgraph/mcp/planning.py. S-0186 adds its own sentences after the same two anchors: keep them if they are there. Out of bounds: every file under src/ and tests/, every other file of docs/."
 check = "grep -q 'add_story' README.md && grep -q 'add_story' docs/domain-model.md && grep -q 'ADD_TOOLS' docs/domain-model.md && grep -q 'PLANNING_TOOLS' docs/domain-model.md"
 expected_output = "changed: README.md, in the passage on fgraph mcp, and docs/domain-model.md, in Tools over stdio, name the planning moves of fgraph mcp -- add_feature, add_story, add_upkeep, add_bug, add_spike, add_task, add_term, amend, remove and reorder -- their arguments, why add is one tool per kind, and that no tool confirms a plan; docs/domain-model.md names ADD_TOOLS of src/flowgraph/mcp/adds.py and PLANNING_TOOLS of src/flowgraph/mcp/planning.py"
 created = 2026-11-30 09:30:15+00:00
 started = 2026-12-01 20:22:47+00:00
+completed = 2026-12-01 20:34:21+00:00
+commit = "451052390a11d0988d3bd28d91da6a9b108d26fd"
 
 [[knowledge]]
 kind = "finding"

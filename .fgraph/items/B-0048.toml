@@ -43,3 +43,11 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: ASSUMED: B-0048 adds governs too, as its expected names all five, although T-0841 of S-0182 (in Backlog) plans the same field and T-0843 of S-0182 plans a sentence saying the tool still takes no --about and no --supersedes. The Tasks above take either order (the second to land finds governs there, and T-0841 stops by its own description), but T-0841 and T-0843 want amending or removing once B-0048 is ordered. ASSUMED: standing and open are one argument, mark, since the command takes one of the two."
 noted = 2026-11-30 09:27:00+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-01 (ok as drafted): the tool note takes all five options of fgraph note, governs included; standing and open are one argument, mark, since the command takes one of the two. T-0841 and T-0843 of S-0182 are to be amended or removed when S-0182 is ordered."
+noted = 2026-12-01 18:03:37+00:00
+supersedes = [
+    "B-0048#1",
+]

@@ -25,3 +25,8 @@ noted = 2026-11-25 07:51:37+00:00
 kind = "decision"
 text = "The developer said on 2026-11-25: add first-pass Tasks to each work item of F-0026 to F-0029, and remember to review them once U-0018 and Q-0003 are completed. Filed that day: the first-pass Tasks of S-0166, S-0167, S-0168 and S-0169, each opening with the words FIRST PASS and each Story holding the decision that its Tasks are reviewed before it starts. The review is the coordinator's, made once U-0018 and Q-0003 are completed and noted on each Story; none of the four Stories is started before its review is noted."
 noted = 2026-11-25 08:20:56+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer ordered on 2026-12-01 (q3) F-0026 started with its Spike Q-0003, in the third lane beside U-0041 and B-0048, outside the goal line of F-0035 and F-0039; the answer of Q-0003 is confirmed by the developer before it lands."
+noted = 2026-12-01 19:00:10+00:00

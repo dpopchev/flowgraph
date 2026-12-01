@@ -54,3 +54,8 @@ noted = 2026-12-01 18:03:37+00:00
 supersedes = [
     "B-0048#1",
 ]
+
+[[progress]]
+text = "red: exit 1 (before the xfail marks: the list test failed; under --runxfail 8 failed with 'Extra inputs are not permitted', 3 guards passed)"
+noted = 2026-12-01 18:05:58+00:00
+task = "T-0886"

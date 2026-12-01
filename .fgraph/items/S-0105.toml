@@ -64,6 +64,11 @@ kind = "decision"
 text = "The developer decided on 2026-11-23, asked before its Tasks were drafted: S-0105 is narrowed to the progress of the record and the time of the frame; which buckets a frame lists is left to F-0017 and its configuration."
 noted = 2026-11-23 20:31:09+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "From the hand-back of sonnet-s0105 on 2026-12-01: (1) T-0631 names src/flowgraph/cli.py for _watch and read_frame, moved by U-0044 to src/flowgraph/watch_shell.py (watch_frames, inner read_frame); run() of cli.py calls watch_frames with no now; T-0631 needs watch_shell.py beside cli.py and src/flowgraph/status/view.py. (2) T-0629's description said a frame at width 80 and height 4 holds the head and the first two lines of status; _cut_height of src/flowgraph/status/watch.py keeps height - 2 lines, so the test states the head, one line of status and the more-line, which matches the mechanics T-0631 describes. (3) fgraph block refuses a Task in Backlog, so a lane whose start of a Task is denied cannot block it."
+noted = 2026-12-01 09:14:50+00:00
+
 [[progress]]
 text = "red: exit 1 (7 failed, NotImplementedError)"
 noted = 2026-12-01 09:13:12+00:00

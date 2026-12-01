@@ -1,11 +1,12 @@
 id = "S-0173"
-state = "backlog"
+state = "started"
 title = "Raise the reads of fgraph answered from an index it rebuilds by itself from none to one, the status"
 description = "Phase 4, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0034). The thin end to end of its Feature, built as the decision of its Spike says. Its first-pass Tasks are drafted the same day and reviewed before the phase starts."
 parent = "F-0034"
 realizes = 1
 complexity = "medium"
 created = 2026-11-25 09:45:16+00:00
+started = 2026-12-01 08:56:50+00:00
 depends_on = [
     "Q-0005",
 ]

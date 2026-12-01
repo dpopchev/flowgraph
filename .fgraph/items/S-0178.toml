@@ -89,3 +89,8 @@ supersedes = [
 text = "red: exit 1 (the file did not exist; with the marks under --runxfail the six tests fail on their property: refusal, empty out)"
 noted = 2026-12-01 14:13:26+00:00
 task = "T-0815"
+
+[[progress]]
+text = "red: exit 1 (pytest tests/term: 8 failed on the NotImplementedError stub, 141 passed; check also fails: no terms_reached body)"
+noted = 2026-12-01 14:22:16+00:00
+task = "T-0816"

@@ -611,7 +611,14 @@ Task added on a branch never takes an id main hands out meanwhile.
 With the development on (`development.enabled`), a Task is added with the
 command that checks it, `--check COMMAND`, which `fgraph show` lists under the
 Task; without it the add exits 2 naming `--check`, and a blank command is
-refused. With the development off, `--check` exits 2 naming
+refused. A check in the form of board 1, a command then `->` and an expected
+result, is refused at `fgraph add task --check` and at `fgraph amend --check`
+with `fgraph: error: a check takes no -> with an expected result: it is one
+shell command judged by its exit status -- the shell reads a bare -> as a redirection into a file`,
+since the shell would redirect the output into a file and judge the command
+before the arrow alone; an arrow inside quotes, as
+`grep -q 'a -> b' README.md`, is taken; and a check a record already holds in
+that form is left as it is, read and run as before. With the development off, `--check` exits 2 naming
 `development.enabled`. `--guard` with `--check` adds a Task whose check is meant
 to pass on its first run, so `fgraph complete` asks no red of it, and `fgraph
 show` lists `guard yes` under it: `fgraph add task "Keep make check green"

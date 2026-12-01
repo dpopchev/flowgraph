@@ -86,3 +86,9 @@ def test_the_row_of_a_red_first_task_has_guard_false() -> None:
 def test_the_row_of_a_task_with_no_check_reads_none() -> None:
     task: Task = make_task(make_task_id(1), "a task", "an output", "", CREATED)
     assert row_of(task).check == ""
+
+
+def test_a_task_made_with_an_arrow_check_still_holds_it() -> None:
+    arrow = "grep -c 'hello' work.txt -> 1"
+    task = make_task(make_task_id(1), "a task", "an output", "", CREATED, arrow)
+    assert task.check == RedFirst(arrow)

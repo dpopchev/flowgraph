@@ -142,7 +142,13 @@ The `check` of a Task is the command that checks it, one text, optional. With
 the development on (`development.enabled`) it is needed: `fgraph add task`
 without `--check` is refused with exit 2 naming it. With the development off it
 is refused, naming `development.enabled`. A blank one is refused where the Task
-is built. It is kept in the file of the work item, listed by `fgraph show`
+is built. A check whose shell words hold a bare `->` is refused, exit 2, with its
+line, the shell reads a bare -> as a redirection into a file (B-0046, the decision
+of the developer of 2026-11-30: refused at the write of
+a check given, by `check_task_checked` and `check_task_amended` of
+`src/flowgraph/development/task_check.py`, never by `make_check`, so a file that
+holds one is still read and its Task still completed on that check); an arrow
+inside quotes is taken. It is kept in the file of the work item, listed by `fgraph show`
 under the Task, and carried by every move of the Task. A Task written before
 holds none and is read as before. `complete` runs it (Persistence). An amend of
 the Task in Backlog rewrites it (S-0144).
@@ -725,7 +731,9 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   is refused in the words of the add, `a Task takes no --check: the
   development is off -- set development.enabled = true in <file>`; with it on
   a check given is kept; and none is asked of an amend that names none, since
-  an amend keeps the parts not given. It is committed as `chore: amend T-0001
+  an amend keeps the parts not given; an amend that gives a check with a bare
+  `->` is refused the same way, while an amend of another part keeps the check
+  the Task had. It is committed as `chore: amend T-0001
   of S-0001 in the record`. With the development on a Task in Backlog of a
   started work item is amended in the worktree of that work item and refused
   on `main` naming it, as every write of its Tasks is.

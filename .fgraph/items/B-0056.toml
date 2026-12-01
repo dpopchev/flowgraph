@@ -37,13 +37,15 @@ commit = "d64fba4a44469ce325fb5b7d0c96e9dee817b671"
 
 [[tasks]]
 id = "T-0975"
-state = "started"
+state = "completed"
 title = "Change README.md and docs/domain-model.md -> they say a set commits the config file whenever it differs from the commit of main, also at the value it holds"
 description = "Files changed: README.md and docs/domain-model.md, and no other. Both are huge: find the passages by grep, never read whole. In README.md grep -n 'changes nothing and makes no' and edit that paragraph (it begins `A set is a write of the record as any other`): say that a set commits the config file alone whenever the file differs from the commit of main, also when the key already holds the value given (a hand-edited file left uncommitted is committed by a set of the value it holds), and makes no commit when the file equals the commit of main. Keep the sentence about the configuration the set leaves deciding whether it is committed. In docs/domain-model.md grep -n 'when it leaves the file as it was' and edit the bullet beginning `A set is a write of the record as any other`: replace that clause with the same rule, using the phrase `differs from the commit of main` in it. These passages exist: README.md line of `changes nothing and makes no` and docs/domain-model.md line of `leaves the file as it was` were both seen. Write plain ASCII. Each phrase of the check is red today (grep exit 1 on `differs from the commit of main` in both files)."
 check = "grep -q 'differs from the commit of main' README.md && grep -q 'differs from the commit of main' docs/domain-model.md && ! grep -q 'changes nothing and makes no' README.md && ! grep -q 'when it leaves the file as it was' docs/domain-model.md"
 expected_output = "changed: README.md, in the paragraph after the unset example that opens `A set is a write of the record as any other`, drops `a set to the value the file writes already changes nothing and makes no commit` for a sentence holding `differs from the commit of main`; docs/domain-model.md, in the bullet `A set is a write of the record as any other: journaled by the store`, drops `without a commit when it leaves the file as it was` for the same wording"
 created = 2026-11-30 14:17:40+00:00
 started = 2026-12-01 07:16:31+00:00
+completed = 2026-12-01 07:18:14+00:00
+commit = "58a6096eab7cd5f810f14b4b03d3d4ac330d0be1"
 
 [[knowledge]]
 kind = "finding"

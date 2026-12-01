@@ -9,3 +9,8 @@ filed_during = "U-0028"
 [criterion]
 observed = "on 2026-12-01 mcp__fgraph__status on the checkout of flowgraph (149 completed items) answered 548,447 characters in 14,249 lines; the harness saved it to a file and the lanes and the coordinator could not read it, while fgraph status prints a top of each bucket in a few lines"
 expected = "the tool status answers what fgraph status prints, the top of each bucket and the more-lines, or takes the same --all and --backlog to ask for more"
+
+[[knowledge]]
+kind = "finding"
+text = "Checked by the coordinator on 2026-12-01: main already meets the expected. The tool status of fgraph mcp runs fgraph status --format json --short since S-0170 (402bc58b, src/flowgraph/mcp/reads.py:33): 23,851 characters on this record, against 554,211 without --short. The 548,447 observed came from the installed ~/.local/bin/fgraph, built before S-0170 and not reinstalled. Proposed: remove B-0060 as met by S-0170, on the developer's word."
+noted = 2026-12-01 08:22:45+00:00

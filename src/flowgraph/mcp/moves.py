@@ -50,12 +50,27 @@ class BlockArguments(ItemArguments):
 
 
 class NoteArguments(ItemArguments):
-    """The arguments of note: the kind of the note and its text."""
+    """The arguments of note: the kind of the note, its text and its options."""
 
     kind: Literal["finding", "decision", "deviation", "progress"] = Field(
         description="the kind of the note"
     )
     text: str = Field(description="the text of the note")
+    mark: Literal["standing", "open"] | None = Field(
+        default=None,
+        description=(
+            "standing: the line holds until a later line supersedes it; open: not settled yet;"
+            " one of the two, none for a progress line"
+        ),
+    )
+    about: list[str] = Field(default_factory=list, description="a term the line is about")
+    governs: list[str] = Field(default_factory=list, description="a file the line governs")
+    supersedes: list[str] = Field(
+        default_factory=list,
+        description=(
+            "an earlier line this one supersedes, by the ref fgraph knowledge lists, as S-0001#2"
+        ),
+    )
 
 
 class CommitArguments(ItemArguments):
@@ -98,7 +113,15 @@ def _unblock(given: ItemArguments) -> list[str]:
 
 
 def _note(given: NoteArguments) -> list[str]:
-    return ["note", given.id, f"--{given.kind}={given.text}"]
+    return [
+        "note",
+        given.id,
+        f"--{given.kind}={given.text}",
+        *([f"--{given.mark}"] if given.mark is not None else []),
+        *[f"--about={term}" for term in given.about],
+        *[f"--governs={path}" for path in given.governs],
+        *[f"--supersedes={ref}" for ref in given.supersedes],
+    ]
 
 
 def _commit(given: CommitArguments) -> list[str]:
@@ -133,7 +156,9 @@ MOVE_TOOLS = (
     Tool("unblock", "Unblock a blocked work item or Task" + ANSWERS, ItemArguments, _unblock),
     Tool(
         "note",
-        "Note a finding, a decision, a deviation or the progress of an item" + ANSWERS,
+        "Note a finding, a decision, a deviation or the progress of an item, with its mark"
+        " (standing or open), the terms it is about, the files it governs and the lines it"
+        " supersedes" + ANSWERS,
         NoteArguments,
         _note,
     ),

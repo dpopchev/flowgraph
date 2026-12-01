@@ -18,8 +18,6 @@ import pytest
 
 pytestmark = pytest.mark.functional
 
-XFAIL = pytest.mark.xfail(strict=True, reason="B-0048: the tool note takes kind and text alone")
-
 SCRIPT: Sequence[Sequence[str]] = (
     ("add", "term", "gate", "--means", "a check before a landing"),
     (
@@ -199,7 +197,6 @@ def line(record: Record, text: str) -> dict[str, Any]:
     return next((entry for entry in lines if entry.get("text") == text), {})
 
 
-@XFAIL
 def test_the_note_tool_lists_the_four_options(session: Outcome) -> None:
     properties = listed(session, "note").get("inputSchema", {}).get("properties", {})
     assert {"mark", "about", "governs", "supersedes"} <= set(properties)
@@ -210,43 +207,36 @@ def test_the_note_tool_requires_its_directory_id_kind_and_text(session: Outcome)
     assert schema.get("required") == ["directory", "id", "kind", "text"]
 
 
-@XFAIL
 def test_the_reply_of_a_standing_decision_is_what_the_command_prints(session: Outcome) -> None:
     assert result(session, 2).get("content") == [{"type": "text", "text": "noted S-0001\n"}]
 
 
-@XFAIL
 def test_a_decision_kept_standing_is_read_back_standing(session: Outcome, record: Record) -> None:
     assert line(record, "keep one file per item").get("mark") == "standing"
 
 
-@XFAIL
 def test_a_decision_kept_about_a_term_is_read_back_about_it(
     session: Outcome, record: Record
 ) -> None:
     assert line(record, "keep one file per item").get("about") == ["gate"]
 
 
-@XFAIL
 def test_a_decision_governing_a_file_is_read_back_governing_it(
     session: Outcome, record: Record
 ) -> None:
     assert line(record, "keep one file per item").get("governs") == ["src/gate.py"]
 
 
-@XFAIL
 def test_a_decision_superseding_a_line_is_read_back_superseding_it(
     session: Outcome, record: Record
 ) -> None:
     assert line(record, "keep one file per item").get("supersedes") == ["S-0001#1"]
 
 
-@XFAIL
 def test_a_finding_kept_open_is_read_back_open(session: Outcome, record: Record) -> None:
     assert line(record, "is the queue one file too").get("mark") == "open"
 
 
-@XFAIL
 def test_a_mark_that_is_neither_is_refused_naming_both(session: Outcome) -> None:
     assert result(session, 4).get("content") == [{"type": "text", "text": REFUSED}]
 

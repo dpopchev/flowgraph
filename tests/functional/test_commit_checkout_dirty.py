@@ -36,9 +36,6 @@ WARNING = (
     "fgraph: warning: the checkout of main holds changes not committed: {files} "
     "-- the commit of T-0001 leaves them where they are\n"
 )
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="B-0049: fgraph commit says nothing of a dirty file of the checkout of main"
-)
 
 
 @dataclass(frozen=True)
@@ -142,12 +139,10 @@ def worktree(tmp_path: Path) -> Path:
 
 
 class TestTheDirtyCheckoutOfMain:
-    @XFAIL
     def test_a_tracked_file_changed_there_is_named_by_one_warning(self, worktree: Path) -> None:
         outcome = commit(worktree, *MESSAGE)
         assert (outcome.status, outcome.err) == (0, WARNING.format(files="other.txt"))
 
-    @XFAIL
     def test_untracked_and_tracked_files_are_named_in_order(
         self, worktree: Path, tmp_path: Path
     ) -> None:

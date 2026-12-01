@@ -3,12 +3,16 @@
 The files changed and not committed in the work tree of the record, each named by the brief of
 the Task -- its title, its expected output and its description -- by files_not_named, the rule
 fgraph complete holds that commit to (S-0142) and fgraph brief --not-named lists by (S-0153). It
-writes no file of the record and does not complete the Task (S-0161).
+writes no file of the record and does not complete the Task (S-0161). In a worktree of a work
+item it also names the files changed and not committed in the checkout of main, by one warning
+on the error output (B-0049); on main the checkout is the tree of the commit and nothing is said.
 """
 
 from pathlib import Path
 
 from flowgraph.criterion import said
+from flowgraph.development.branch import MAIN
+from flowgraph.development.checkout_dirty import dirty_checkout
 from flowgraph.development.commit import OpenGit, Said
 from flowgraph.development.named_files import files_not_named, outside_record
 from flowgraph.item.moves import load_holder
@@ -29,6 +33,11 @@ NOT_NAMED = (
 )
 # The ids a commit of the work of a Task ends with, which the red proof finds it by (B-0047).
 CITED = "({item}, {task})"
+# The warning of a commit made off main while the checkout of main holds files not committed.
+DIRTY = (
+    "fgraph: warning: the checkout of main holds changes not committed: {files} "
+    "-- the commit of {task} leaves them where they are\n"
+)
 
 
 class CommitTaskError(ValueError):
@@ -57,7 +66,9 @@ def commit_task(item: str, message: str, store: Store, record: Path, open_git: O
     unnamed = files_not_named(files, (task.title, task.expected_output, task.description))
     if unnamed:
         raise CommitTaskError(NOT_NAMED.format(task=name, files=", ".join(unnamed)))
+    dirty = dirty_checkout(record, open_git) if work_tree.current_branch() != MAIN else []
     ids = CITED.format(item=work_item_id_text(holder.id), task=name)
     subject = text if text.endswith(f" {ids}") else f"{text} {ids}"
     sha = work_tree.commit_files([Path(file) for file in files], subject)
-    return Said(f"committed {name} of {work_item_id_text(holder.id)} at {sha}\n")
+    warning = DIRTY.format(files=", ".join(dirty), task=name) if dirty else ""
+    return Said(f"committed {name} of {work_item_id_text(holder.id)} at {sha}\n", warning)

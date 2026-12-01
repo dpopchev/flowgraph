@@ -44,3 +44,8 @@ created = 2026-12-01 07:20:54+00:00
 kind = "finding"
 text = "Seen again in B-0056 on 2026-12-01 (haiku-b0056): the refusal 'has no started Task' also comes between two Tasks -- after T-0973 completed and before T-0974 started -- not only once every Task is completed. The expected covers it: with no started Task, list the files no Task of the work item names."
 noted = 2026-12-01 07:07:38+00:00
+
+[[progress]]
+text = "red: exit 2 (with --runxfail the three cases fail on status 2, the refusal)"
+noted = 2026-12-01 07:24:52+00:00
+task = "T-0979"

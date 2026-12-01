@@ -55,3 +55,8 @@ noted = 2026-12-01 18:03:39+00:00
 supersedes = [
     "S-0186#1",
 ]
+
+[[progress]]
+text = "red: under --runxfail 16 failed, 3 passed (exit 1): the marked tests fail on the missing tools; check itself exits 0 as the file is test-only"
+noted = 2026-12-01 21:46:03+00:00
+task = "T-0894"

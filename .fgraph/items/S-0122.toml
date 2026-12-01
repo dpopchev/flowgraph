@@ -76,6 +76,11 @@ kind = "decision"
 text = "The developer decided on 2026-12-01 (split): src/flowgraph/work_item/file.py is split first by U-0046; S-0122 then takes main into its branch and commits T-0626 as written, its check unchanged."
 noted = 2026-12-01 07:49:19+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Verified again on main at 6c67ad1d on 2026-12-01 with the removals reversed, the run that tells the two orders apart (the criterion's own order puts S-0001 first by number too): S-0001 removed, then S-0002 -> fgraph status lists S-0002 (then this one) above S-0001 (first removed) under removed (2). Kind and number would list S-0001 first."
+noted = 2026-12-01 09:00:22+00:00
+
 [[progress]]
 text = "red: exit 4 (file absent); under --runxfail the four marked tests fail on the order, 2 guards pass"
 noted = 2026-12-01 07:45:50+00:00

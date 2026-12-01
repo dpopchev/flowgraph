@@ -113,3 +113,8 @@ task = "T-0818"
 text = "red: exit 1 (xfail marks removed: 6 tests of test_about_file_through.py fail on the refusal, empty out; test_a_feature_is_refused_in_one_line fails on the new line)"
 noted = 2026-12-01 14:41:08+00:00
 task = "T-0819"
+
+[[progress]]
+text = "red: exit 1 (the greps for the rules that hold for a file find nothing in README.md)"
+noted = 2026-12-01 14:51:02+00:00
+task = "T-0822"

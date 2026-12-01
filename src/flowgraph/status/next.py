@@ -52,7 +52,7 @@ NEXT_ONLY = NextOnly()
 
 
 def start_limit(development: Development) -> StartLimit:
-    """The limit the development sets on the lines marked: off, within a number, or none."""
+    """The limit the development sets on the lines that can start: off, within a number, or none."""
     if not development.enabled:
         return NextOnly()
     match development.parallel:
@@ -77,9 +77,9 @@ def _can_start(line: Line) -> bool:
 
 
 def with_next(lines: Sequence[Line]) -> list[Line]:
-    """The lines of the Backlog in their order, the first one that can start marked as the next.
+    """The lines of the Backlog in their order, the first one that can start is the next.
 
-    None is marked when no line can start.
+    None is the next when no line can start.
     """
     first = next((at for at, line in enumerate(lines) if _can_start(line)), None)
     return [replace(line, next_to_start=at == first) for at, line in enumerate(lines)]
@@ -151,8 +151,8 @@ def _startable_under(row: Line, driver: Driver) -> list[int]:
             assert_never(unreachable)
 
 
-def _marked(at: int, row: Line, places: Collection[_Place]) -> Line:
-    """The row with its own mark and those of its work items set by the places taken."""
+def _with_places(at: int, row: Line, places: Collection[_Place]) -> Line:
+    """The row with its own can-start flag and those of its work items set by the places taken."""
     match row:
         case FeatureRow():
             items = [
@@ -167,19 +167,19 @@ def _marked(at: int, row: Line, places: Collection[_Place]) -> Line:
 
 
 def with_start_now(rows: Sequence[Line], limit: StartLimit, started: int) -> list[Line]:
-    """The rows in their order, each place that can start now marked.
+    """The rows in their order, each place that can start now flagged.
 
     Under a limit the places are those it leaves after the work items started. The first to take
     them are the work items in Backlog of the started Features, in the order the rows hold the
     Features, then the lines of the Backlog in their order; a line that waits or is not planned
     is skipped; planned asks a complexity of each work item when the driver is an agent. Off,
-    the first line of the Backlog that can start is marked alone, planned or not.
+    the first line of the Backlog that can start is flagged alone, planned or not.
     """
     match limit:
         case NextOnly():
             at_backlog = [at for at, row in enumerate(rows) if _in_backlog(row)]
-            marked = dict(zip(at_backlog, with_next([rows[at] for at in at_backlog]), strict=True))
-            return [marked.get(at, row) for at, row in enumerate(rows)]
+            ready = dict(zip(at_backlog, with_next([rows[at] for at in at_backlog]), strict=True))
+            return [ready.get(at, row) for at, row in enumerate(rows)]
         case NoLimit(driver):
             room = None
         case Within(most, driver):
@@ -195,11 +195,11 @@ def with_start_now(rows: Sequence[Line], limit: StartLimit, started: int) -> lis
         if _in_backlog(row) and _can_start(row) and _planned(row, driver)
     ]
     places = [*under, *lines][:room]
-    return [_marked(at, row, places) for at, row in enumerate(rows)]
+    return [_with_places(at, row, places) for at, row in enumerate(rows)]
 
 
 def _own_ids(row: Line) -> list[str]:
-    """The ids of the work items marked under the row, the Feature's own mark apart."""
+    """The ids of the work items that can start under the row, the Feature's own flag apart."""
     match row:
         case FeatureRow():
             return [item.id for item in row.work_items if item.next_to_start]
@@ -210,7 +210,7 @@ def _own_ids(row: Line) -> list[str]:
 
 
 def start_now_ids(rows: Iterable[Line]) -> list[str]:
-    """The ids of the places marked as able to start now, in the order they take them.
+    """The ids of the places that can start now, in the order they take them.
 
     The work items under the started Features first, then the lines of the Backlog.
     """

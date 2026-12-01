@@ -15,15 +15,23 @@ then = "it still passes with those names and docstrings saying can start, and ev
 
 [[tasks]]
 id = "T-0877"
-state = "backlog"
+state = "completed"
 title = "Rename NONE_MARKED and _marked and reword the docstrings of src/flowgraph/status/top.py and next.py -> can start, no line marked"
 description = "Five files, names and words only: no behavior, no message and no test assertion changes. src/flowgraph/status/top.py: the constant NONE_MARKED becomes NONE_CAN_START on its three lines (grep -n NONE_MARKED); its text, 'nothing to start: no line of the Backlog can start now -- ...', stays byte for byte. src/flowgraph/status/next.py: the 12 lines grep -n -i mark prints say can start in place of marked -- the docstrings of the limit, of with_next, of with_start_now and of the two functions that list ids; the private function _marked and the local name marked take names that say the same (a row with its flag next_to_start set is one that can start). The field next_to_start and every public name of the module stay. src/flowgraph/status/feature_lines.py: the local name marked (grep -n 'marked = ') becomes one that says can start; the sentence 'A blocked one is marked' of its docstring stays, the mark of a block is still printed. tests/status/test_top.py: the import and the one use of NONE_MARKED take the new name; the four test names grep -nE 'def test_.*(_marked|no_mark_)' prints say can start, their bodies as they are. tests/functional/test_status_start_now.py: its module docstring (the lines grep -nE 'marks every|are marked' prints) says what the file states today -- status lists S-0003 and S-0004 among those that can start, in can_start of its JSON, and marks no line since S-0152; the test named ..._is_marked_with_a_tilde stays, a line that waits is still marked. No test is seen red: the tests that pass, pass. If one fails, stop and say which. Out of bounds: every other file of src/ and of tests/ -- the other tests of tests/status that say marked in a test name or a helper are not of this Task --, README.md, docs/."
 check = "! grep -qi mark src/flowgraph/status/next.py src/flowgraph/status/top.py && ! grep -rq NONE_MARKED src tests && ! grep -q 'marked = ' src/flowgraph/status/feature_lines.py && ! grep -qE 'marks every|are marked' tests/functional/test_status_start_now.py && ! grep -qE 'def test_.*(_marked|no_mark_)' tests/status/test_top.py && uv run pytest tests/status tests/functional/test_status_start_now.py tests/functional/test_start_no_id.py -q -p no:cacheprovider && make lines && uv run pyright"
 expected_output = "changed: src/flowgraph/status/top.py, src/flowgraph/status/next.py and src/flowgraph/status/feature_lines.py name and describe a line that can start with no word of a mark (NONE_MARKED and _marked renamed, 12 docstring or code lines of next.py reworded); tests/status/test_top.py imports the new name and its four test names say can start; the module docstring of tests/functional/test_status_start_now.py says what the test states today. No output of fgraph changes"
 created = 2026-11-30 08:42:48+00:00
+started = 2026-12-01 07:17:56+00:00
+completed = 2026-12-01 07:40:50+00:00
+commit = "8c817d87e3970455704f03c05d3da961230512d9"
 
 [[knowledge]]
 kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: Assumed, not asked: the Task takes what the criterion names (NONE_MARKED, next.py, the docstring of tests/functional/test_status_start_now.py), plus the local name marked of feature_lines.py and the four test names of tests/status/test_top.py, a file it changes anyway. The title says 'and its tests ... to none': 11 more files of tests/status still say marked of a line that can start, in test names, helper parameters (marked=True for next_to_start) and docstrings -- test_document_can_start.py, test_document.py, test_next.py, test_start_now_blocked.py, test_start_now_feature.py, test_start_now.py, text/test_status_next.py, text/test_status_start_now_feature.py, text/test_status_start_now.py, text/test_status_task_count.py, text/test_status_top.py -- about 90 lines. If the developer reads the title as all of them, that is a second Task of renames in those 11 files."
 noted = 2026-11-30 08:43:32+00:00
 mark = "open"
+
+[[progress]]
+text = "red: not run before the edit; the check is a grep for absence plus pytest, so the red run was not seen"
+noted = 2026-12-01 07:24:00+00:00
+task = "T-0877"

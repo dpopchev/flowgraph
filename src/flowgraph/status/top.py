@@ -16,7 +16,7 @@ from flowgraph.status.view import status_rows
 EMPTY = "nothing to start: the Backlog is empty"
 
 # The message when the Backlog holds lines and none can start; {first} is its first line.
-NONE_MARKED = (
+NONE_CAN_START = (
     "nothing to start: no line of the Backlog can start now -- "
     "fgraph start {first} says why its first line cannot"
 )
@@ -35,7 +35,7 @@ def _in_backlog(row: Line) -> bool:
 def top_of(rows: Sequence[Line]) -> str:
     """The id of the first line that can start, of the rows status lists.
 
-    Raises NothingToStartError with EMPTY or NONE_MARKED when none can start.
+    Raises NothingToStartError with EMPTY or NONE_CAN_START when none can start.
     """
     ids = start_now_ids(rows)
     if ids:
@@ -43,7 +43,7 @@ def top_of(rows: Sequence[Line]) -> str:
     backlog = [row for row in rows if _in_backlog(row)]
     if not backlog:
         raise NothingToStartError(EMPTY)
-    raise NothingToStartError(NONE_MARKED.format(first=backlog[0].id))
+    raise NothingToStartError(NONE_CAN_START.format(first=backlog[0].id))
 
 
 def top_to_start(store: Store, limit: StartLimit) -> str:

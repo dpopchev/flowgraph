@@ -11,7 +11,7 @@ from flowgraph.feature import FeatureRow
 from flowgraph.item.commands import Store
 from flowgraph.record.queue import make_queue
 from flowgraph.status.next import NextOnly, NoLimit
-from flowgraph.status.top import EMPTY, NONE_MARKED, NothingToStartError, top_of, top_to_start
+from flowgraph.status.top import EMPTY, NONE_CAN_START, NothingToStartError, top_of, top_to_start
 from flowgraph.story import STORY
 from flowgraph.task import TaskRow
 from flowgraph.work_item import WorkItemRow
@@ -64,7 +64,7 @@ def feature(item: str, held: int, work_items: list[WorkItemRow] | None = None) -
 
 def refusal(first: str) -> str:
     """The whole line of the refusal naming the first line of the Backlog, matched exactly."""
-    return "^" + re.escape(NONE_MARKED.format(first=first)) + "$"
+    return "^" + re.escape(NONE_CAN_START.format(first=first)) + "$"
 
 
 def empty() -> str:
@@ -72,12 +72,12 @@ def empty() -> str:
     return "^" + re.escape(EMPTY) + "$"
 
 
-def test_of_two_lines_the_second_marked_gives_its_id() -> None:
+def test_of_two_lines_the_second_can_start_gives_its_id() -> None:
     rows = [row("S-0001"), replace(row("S-0002"), next_to_start=True)]
     assert top_of(rows) == "S-0002"
 
 
-def test_of_two_lines_both_marked_gives_the_first() -> None:
+def test_of_two_lines_both_can_start_gives_the_first() -> None:
     rows = [
         replace(row("S-0001"), next_to_start=True),
         replace(row("S-0002"), next_to_start=True),
@@ -85,14 +85,14 @@ def test_of_two_lines_both_marked_gives_the_first() -> None:
     assert top_of(rows) == "S-0001"
 
 
-def test_a_work_item_marked_under_a_started_feature_comes_before_a_marked_line() -> None:
+def test_started_feature_item_that_can_start_comes_before_a_line_that_can_start() -> None:
     under = replace(row("S-0002"), next_to_start=True)
     started = replace(feature("F-0001", 2, [under]), bucket="in-progress", is_started=True)
     rows = [replace(row("S-0005"), next_to_start=True), started]
     assert top_of(rows) == "S-0002"
 
 
-def test_no_mark_over_two_lines_in_backlog_names_the_first_line() -> None:
+def test_none_can_start_over_two_lines_in_backlog_names_the_first_line() -> None:
     with pytest.raises(NothingToStartError, match=refusal("S-0001")):
         top_of([row("S-0001"), row("S-0002")])
 

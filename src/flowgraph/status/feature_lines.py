@@ -40,9 +40,9 @@ def feature_lines(feature: FeatureRow) -> str:
         "" if feature.bucket == COMPLETED_BUCKET else f"{feature.completed}/{feature.held} W  "
     )
     commit = f"{feature.commit}  " if feature.commit else ""
-    marked = (row for row in feature.work_items if row.next_to_start)
+    startable = (row for row in feature.work_items if row.next_to_start)
     started = (
-        line for row in (*feature.started, *marked) for line in work_item_lines(row).splitlines()
+        line for row in (*feature.started, *startable) for line in work_item_lines(row).splitlines()
     )
     done = (
         line

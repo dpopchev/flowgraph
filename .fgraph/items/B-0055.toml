@@ -9,6 +9,11 @@ completed = 2026-12-01 07:15:37+00:00
 agent = "haiku-b0055"
 commit = "7e9e4837"
 
+[verified]
+answer = "yes"
+text = "Run on main at 7e9e4837 in a throwaway record, development on, a decision on S-0002 governing src/gate.py, S-0001 with T-0001: with the path in the Task's title only (`Rename the gate in src/gate.py -> named`), `fgraph brief S-0001 --format json` lists the line `the gate keeps its name` under governed_by (the title is read now); with the description `edit ./src/gate.py` the line is listed (a leading ./ is read now); with the description `run it as --file=src/gate.py` governed_by is empty (a path after = is not taken, as the gate of fgraph complete does not take it). The three readings the planner's Finding names for the functional test, now the rule of named_files.py."
+on = 2026-12-01 07:17:23+00:00
+
 [criterion]
 observed = "fgraph brief lists the lines that govern a path by one rule and the gate of fgraph complete takes a file as named by another: run on 27 texts the two read 11 apart, and fgraph brief does not read the title of a Task, which the gate reads"
 expected = "one rule, the words of the gate of fgraph complete, read by fgraph brief and by the gate alike over the title, the output and the description of a Task"

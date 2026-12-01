@@ -17,6 +17,11 @@ depends_on = [
     "U-0047",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main at 6c771a93 (merge 21ab11a1), TMPDIR on disk: make bench made the synthetic record of 1,500 files and asked each question a hundred times in one process, printing `waits for  median 1298.6 ms of 100 runs  bound 3393.0 ms`, `touched  median 1709.8 ms of 100 runs  bound 3393.0 ms`, `rules  median 2110.9 ms of 100 runs  bound 3393.0 ms`, then `[DONE] the three questions held 3393 ms on 1500 files`, exit 0. BENCH_MEDIAN_MAX_MS ?= 3393 in mk/python.mk, the bound by the developer's rule (1.5 x the slowest median of the first run after U-0047, 2261.9 ms); make bench fails above it and is not of make check."
+on = 2026-12-01 19:28:24+00:00
+
 [criterion]
 given = "main with the three questions built, and a synthetic record of 1,500 item files made by a script of the suite"
 when = "a make target asks each question a hundred times in one process"

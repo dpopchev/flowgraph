@@ -1,9 +1,12 @@
 id = "B-0060"
-state = "backlog"
+state = "removed"
 title = "Cut the answers of the tool status of fgraph mcp too long for an agent to read from every one on a record of 150 completed items to none"
 description = "Reported by haiku-u0028 and seen by the coordinator the same day. fgraph status --format json carries every item of every bucket; the MCP tool serves that JSON."
 complexity = "medium"
 created = 2026-12-01 07:42:41+00:00
+removed = 2026-12-01 08:30:02+00:00
+reason = "removed on the word of the developer of 2026-12-01: main meets its expected since S-0170 (the tool status runs fgraph status --format json --short, 23,851 characters on this record); the 548,447 observed came from the installed fgraph built before S-0170"
+superseded_by = "S-0170"
 filed_during = "U-0028"
 
 [criterion]

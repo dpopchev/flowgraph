@@ -440,9 +440,15 @@ of work item. The developer said so on 2026-11-21.
   one never started whose work items are all removed, derived Completed, is
   placed by its created time. At one time with a work item it follows it, and
   Features of one time are listed by number.
-- Removed is listed by kind and number, a removed work item of a Feature too:
-  it keeps its own line there. The removed Features follow the work items,
-  by number (S-0058): a removed Feature is one line in place of its work
+- Removed is listed the last removed first, as InProgress lists the last
+  started and Completed the last completed, the developer's request of
+  2026-11-23 (S-0122); a removed work item of a Feature that is not removed
+  keeps its own line there, placed by its removed time; a removed Feature is
+  placed among the work items by the time it was removed (S-0058 listed the
+  Features after them, by number); items removed at one time are listed by
+  kind and number, the work items before the Features. The row of a work item
+  holds its removed time for this (`src/flowgraph/work_item/views.py`) and the
+  JSON gains no key. A removed Feature is one line in place of its work
   items, as a Feature is in any bucket, so the work items under it are on no
   line of their own, those removed before it too; the completed ones of a
   removed Feature are on no line either, and its show lists them Completed
@@ -2581,7 +2587,7 @@ and its merge tool.
   Backlog does not, and the Feature stays started.
 - `fgraph status` lists a removed Feature under Removed as a removed work
   item is listed, its id, its title and its reason, `F-0001  <title>  --
-  <reason>`, after the removed work items (Order). The line holds no
+  <reason>`, among the removed work items, by the time it was removed (Order). The line holds no
   progress, alone among the lines of a Feature: its reason stands in its
   place, as the work items under it are removed, or completed before it was.
   Its work items are on no line of their own, as under a Feature of any

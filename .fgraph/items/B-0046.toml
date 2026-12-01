@@ -9,6 +9,11 @@ completed = 2026-12-01 06:46:11+00:00
 agent = "haiku-b0046"
 commit = "d576ddf7"
 
+[verified]
+answer = "yes"
+text = "Run on main at d576ddf7 in a throwaway record, development on: `fgraph add task ... --check \"grep -c 'hello' work.txt -> 1\"` refused, exit 2: `a check takes no -> with an expected result: it is one shell command judged by its exit status -- the shell reads a bare -> as a redirection into a file`; `fgraph add task ... --check \"grep -q 'a -> b' f\"` (arrow inside quotes) -> `added T-0001 to S-0001`, exit 0; `fgraph amend T-0001 --check \"true -> 1\"` refused with the same line, exit 2. No file `1` was made."
+on = 2026-12-01 06:47:57+00:00
+
 [criterion]
 observed = "a check grep -c 'hello' work.txt -> 1 is run through a shell by fgraph complete: the arrow redirects the output into a file named 1 in the worktree and the check passes on the exit status of grep alone"
 expected = "fgraph add task --check refuses or warns on a check holding ' -> ', or its help says it is one shell command judged by its exit status with no expected result"

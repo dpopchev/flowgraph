@@ -33,3 +33,8 @@ supersedes = [
 kind = "decision"
 text = "The developer decided on 2026-12-01 (unpin): S-0175 of F-0034 was removed when Q-0005 answered no (no SQLite index); S-0176, S-0177 and S-0178 no longer depend on it and answer their questions over the files of the record, as fgraph graph reads them. F-0035 waits in the Backlog for its own fgraph goal line; its first-pass Tasks, written on the reading that S-0175 holds the edges as rows, are reviewed before it starts, as those of Q-0005 were."
 noted = 2026-12-01 09:11:11+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-01 (redraft, bound after U-0047): the 19 first-pass Tasks of S-0176, S-0177, S-0178 and U-0041 are reviewed and amended to read the files of the record (Q-0005 no; S-0173 to S-0175 removed): the FIRST PASS and S-0175 sentences removed from each; T-0805 names paths by files_not_named, the rule of governing since B-0055, its S-0172 guard dropped; T-0824 warms one untimed run and takes --bound-ms required; T-0827 halts for the developer to name BOUND_MS from the first run on 1,500 files; T-0828 and T-0810 say what holds today; main() is read in src/flowgraph/entry.py (U-0044). S-0177 no longer depends on S-0172. U-0041: its When drops the index; its Then fails above BOUND_MS, the bound the developer sets from the first run after U-0047; it depends on U-0047 beside S-0176 to S-0178."
+noted = 2026-12-01 11:01:57+00:00

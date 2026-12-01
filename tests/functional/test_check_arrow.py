@@ -34,7 +34,6 @@ LINE = (
     "fgraph: error: a check takes no -> with an expected result: it is one shell command"
     " judged by its exit status -- the shell reads a bare -> as a redirection into a file"
 )
-XFAIL = pytest.mark.xfail(strict=True, reason="B-0046: a check with a bare -> is taken silently")
 
 
 @dataclass(frozen=True)
@@ -86,14 +85,12 @@ def refusal(outcome: Outcome) -> tuple[int, list[str]]:
     return outcome.status, outcome.err.splitlines()[-1:]
 
 
-@XFAIL
 def test_an_add_with_a_bare_arrow_is_refused(tmp_path: Path) -> None:
     development_on(tmp_path)
     outcome = runs(tmp_path, ADD_STORY, [*ADD_FIRST, "--check", ARROW])
     assert refusal(outcome) == (2, [LINE])
 
 
-@XFAIL
 def test_a_refused_add_writes_no_task(tmp_path: Path) -> None:
     development_on(tmp_path)
     runs(tmp_path, ADD_STORY)
@@ -102,7 +99,6 @@ def test_a_refused_add_writes_no_task(tmp_path: Path) -> None:
     assert after == before
 
 
-@XFAIL
 def test_an_amend_with_a_bare_arrow_is_refused(tmp_path: Path) -> None:
     development_on(tmp_path)
     runs(tmp_path, *WITH_CHECKS)
@@ -110,7 +106,6 @@ def test_an_amend_with_a_bare_arrow_is_refused(tmp_path: Path) -> None:
     assert refusal(outcome) == (2, [LINE])
 
 
-@XFAIL
 def test_a_refused_amend_changes_no_check(tmp_path: Path) -> None:
     development_on(tmp_path)
     runs(tmp_path, *WITH_CHECKS)
@@ -154,7 +149,7 @@ def test_a_check_in_a_record_with_a_bare_arrow_is_left_by_an_amend_of_the_title(
 
 
 def _rewrite_first_check(cwd: Path) -> None:
-    """Put the arrow check in the file of S-0001 in place of the first check, as a record holds it."""
+    """Put the arrow check in S-0001 in place of its first check, as a record holds it."""
     path = cwd / ".fgraph" / "items" / "S-0001.toml"
     text = path.read_text(encoding="utf-8")
     path.write_text(text.replace('check = "make test"', f'check = "{ARROW}"', 1), encoding="utf-8")

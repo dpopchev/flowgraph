@@ -55,3 +55,53 @@ def test_a_task_added_the_way_the_development_asks_is_taken(
     check: str | None, development_on: bool
 ) -> None:
     assert check_task_checked(check, development_on, CONFIG) is None
+
+
+ARROW = "grep -c 'hello' work.txt -> 1"
+ARROW_LINE = (
+    r"^a check takes no -> with an expected result: it is one shell command judged by its exit"
+    r" status -- the shell reads a bare -> as a redirection into a file$"
+)
+
+
+def test_a_check_with_a_bare_arrow_is_refused_by_a_task_added() -> None:
+    with pytest.raises(CheckError, match=ARROW_LINE):
+        check_task_checked(ARROW, True, CONFIG)
+
+
+def test_a_check_with_a_bare_arrow_is_refused_by_a_task_amended() -> None:
+    with pytest.raises(CheckError, match=ARROW_LINE):
+        check_task_amended(ARROW, True, CONFIG)
+
+
+@pytest.mark.parametrize(
+    "check",
+    [
+        "grep -q 'a -> b' README.md",
+        'grep -q "a -> b" README.md',
+        "grep -q '->' README.md",
+        "echo 'open",
+    ],
+    ids=["single-quoted", "double-quoted", "only-in-quotes", "quote-not-closed"],
+)
+def test_an_arrow_inside_quotes_is_taken_by_a_task_added(check: str) -> None:
+    assert check_task_checked(check, True, CONFIG) is None
+
+
+@pytest.mark.parametrize(
+    "check",
+    [
+        "grep -q 'a -> b' README.md",
+        'grep -q "a -> b" README.md',
+        "grep -q '->' README.md",
+        "echo 'open",
+    ],
+    ids=["single-quoted", "double-quoted", "only-in-quotes", "quote-not-closed"],
+)
+def test_an_arrow_inside_quotes_is_taken_by_a_task_amended(check: str) -> None:
+    assert check_task_amended(check, True, CONFIG) is None
+
+
+def test_an_arrow_check_with_the_development_off_is_refused_naming_the_key() -> None:
+    with pytest.raises(CheckError, match=r"^a Task takes no --check: the development is off"):
+        check_task_checked(ARROW, False, CONFIG)

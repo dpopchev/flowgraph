@@ -15,10 +15,12 @@ then = "it passes with those tests saying can start, and no test of tests/status
 
 [[tasks]]
 id = "T-0983"
-state = "started"
+state = "completed"
 title = "Reword the tests of tests/status that say a line is marked as able to start -> they say can start, every test passing as before"
 description = "Files: tests/status/test_document_can_start.py, tests/status/test_document.py, tests/status/test_document_short.py, tests/status/test_next.py, tests/status/test_start_now_feature.py, tests/status/test_start_now.py, tests/status/text/test_status_next.py, tests/status/text/test_status_start_now_feature.py, tests/status/text/test_status_start_now.py, tests/status/text/test_status_task_count.py. 43 lines on 2026-12-01 (grep -nwiE 'marked|mark|marks|unmarked|marking' on them, pytest.mark and the quoted markers left out). The source says can start since U-0028 (NONE_MARKED, _marked, next_to_start); the field next_to_start of WorkItemRow is a name of src/ and stays. A rename: no test added, removed or changed in what it asserts; run tests/status before and after and compare the count."
 check = "! grep -nwiE 'marked|mark|marks|unmarked|marking' tests/status/test_document_can_start.py tests/status/test_document.py tests/status/test_document_short.py tests/status/test_next.py tests/status/test_start_now_feature.py tests/status/test_start_now.py tests/status/text/test_status_next.py tests/status/text/test_status_start_now_feature.py tests/status/text/test_status_start_now.py tests/status/text/test_status_task_count.py | grep -v 'pytest\\.mark' | grep -qvE \"[\\`'\\\"][@~!>=]\" && uv run pytest -q -p no:cacheprovider tests/status && uv run ruff check tests/status"
 expected_output = "the ten test files named below say can start (or the next to start) where they said marked, mark or unmarked for a line able to start: test names, helper names and parameters, docstrings and comments; no marked for the markers @, ~, ! is touched; no assert changes what it compares; tests/status passes with the same count"
 created = 2026-12-01 08:21:40+00:00
 started = 2026-12-01 08:23:20+00:00
+completed = 2026-12-01 08:40:40+00:00
+commit = "13ec066b4e5ccf62714325fb1ba28b8e777a572e"

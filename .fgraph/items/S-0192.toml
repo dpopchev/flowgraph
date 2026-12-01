@@ -96,3 +96,8 @@ supersedes = [
 text = "red: under --runxfail 4 failed (StopIteration: status --times unknown so no line; KeyError flow), 3 guards passed"
 noted = 2026-12-01 21:46:40+00:00
 task = "T-0902"
+
+[[progress]]
+text = "red: exit 1 (8 failed with NotImplementedError on the typed stub of flow_times)"
+noted = 2026-12-01 21:57:54+00:00
+task = "T-0903"

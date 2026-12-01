@@ -47,8 +47,8 @@ def bucket(
     return next(each for each in short(rows, tops)["buckets"] if each["name"] == name)
 
 
-def marked() -> list[WorkItemRow]:
-    """Seven Stories of the Backlog, the first marked as able to start."""
+def can_start() -> list[WorkItemRow]:
+    """Seven Stories of the Backlog, the first able to start."""
     return [story("S-0001", next_to_start=True), *seven()[1:]]
 
 
@@ -92,11 +92,11 @@ def test_a_work_item_under_a_feature_holds_no_key_tasks() -> None:
 
 
 def test_can_start_names_an_id_the_top_leaves_out() -> None:
-    assert short(marked(), same_top(0))["can_start"] == ["S-0001"]
+    assert short(can_start(), same_top(0))["can_start"] == ["S-0001"]
 
 
 def test_next_to_start_is_the_first_of_can_start() -> None:
-    document = short(marked(), same_top(0))
+    document = short(can_start(), same_top(0))
     assert document["next_to_start"] == document["can_start"][0]
 
 

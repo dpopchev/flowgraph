@@ -24,7 +24,7 @@ def feature(item: str, held: int, waits_for: list[str] | None = None) -> Feature
 
 
 def named(lines: list[WorkItemRow | FeatureRow]) -> list[str]:
-    """The ids of the lines marked as the next to start."""
+    """The ids of the lines that can start next."""
     return [each.id for each in lines if each.next_to_start]
 
 

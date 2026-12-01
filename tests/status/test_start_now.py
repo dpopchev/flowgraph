@@ -1,4 +1,4 @@
-"""The lines that can start now: the limit of the development, and the lines it leaves marked."""
+"""The lines that can start now: the limit of the development, and the lines it leaves for later."""
 
 from datetime import UTC, datetime
 
@@ -99,8 +99,8 @@ def test_the_next_line_with_a_complexity_takes_the_place_within_1_driven_by_an_a
 
 def test_a_feature_whose_second_work_item_has_no_complexity_takes_no_place() -> None:
     items = [row("S-0001", complexity="low"), row("S-0002")]
-    marked = with_start_now([feature("F-0001", 2, items)], NoLimit(Driver.AGENT), 0)
-    assert start_now_ids(marked) == []
+    listed = with_start_now([feature("F-0001", 2, items)], NoLimit(Driver.AGENT), 0)
+    assert start_now_ids(listed) == []
 
 
 def test_no_limit_still_marks_a_work_item_with_no_complexity() -> None:
@@ -166,5 +166,5 @@ def test_the_lines_are_given_back_in_the_order_given() -> None:
     ]
 
 
-def test_no_id_is_listed_for_lines_none_of_which_is_marked() -> None:
+def test_no_id_is_listed_for_lines_none_of_which_can_start() -> None:
     assert start_now_ids(FOUR) == []

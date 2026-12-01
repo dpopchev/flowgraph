@@ -1,4 +1,4 @@
-"""The text of status for the next to start: its line marked `=`, counted when the top cuts."""
+"""The text of status for the next to start: its line shown `=`, counted when the top cuts."""
 
 from datetime import UTC, datetime
 
@@ -19,11 +19,11 @@ def plain(item: int) -> WorkItemRow:
     return WorkItemRow(f"S-{item:04}", "a title", "backlog", created=CREATED)
 
 
-def test_the_next_to_start_is_marked() -> None:
+def test_the_next_to_start_can_start() -> None:
     assert status_text([NEXT]).splitlines()[1] == "  S-0002  []  a title"
 
 
-def test_a_feature_that_is_the_next_to_start_is_marked() -> None:
+def test_a_feature_that_is_the_next_to_start_can_start() -> None:
     feature = FeatureRow("F-0001", "a feature", "backlog", 0, 2, next_to_start=True)
     assert status_text([feature]).splitlines()[1] == "  F-0001  0/2 W  a feature"
 

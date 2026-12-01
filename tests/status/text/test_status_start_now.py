@@ -1,4 +1,4 @@
-"""The text of status when several lines can start now: each marked `=`, counted past the top."""
+"""The text of status when several lines can start now: each shown `=`, counted past the top."""
 
 from datetime import UTC, datetime
 
@@ -12,13 +12,15 @@ pytestmark = pytest.mark.view
 CREATED = datetime(2026, 1, 1, tzinfo=UTC)
 
 
-def line(item: int, *, marked: bool = False) -> WorkItemRow:
-    """A work item in Backlog of that number, marked as able to start now or not."""
-    return WorkItemRow(f"S-{item:04}", "a title", "backlog", created=CREATED, next_to_start=marked)
+def line(item: int, *, can_start: bool = False) -> WorkItemRow:
+    """A work item in Backlog of that number, able to start now or not."""
+    return WorkItemRow(
+        f"S-{item:04}", "a title", "backlog", created=CREATED, next_to_start=can_start
+    )
 
 
-def test_every_line_that_can_start_is_marked() -> None:
-    rows = [line(1, marked=True), line(2), line(3, marked=True)]
+def test_every_line_that_can_start_is_listed() -> None:
+    rows = [line(1, can_start=True), line(2), line(3, can_start=True)]
     assert status_text(rows).splitlines()[1:-2] == [
         "  S-0001  []  a title",
         "  S-0002  []  a title",
@@ -26,8 +28,8 @@ def test_every_line_that_can_start_is_marked() -> None:
     ]
 
 
-def test_every_marked_line_the_top_leaves_out_is_counted_in_the_more_line_and_not_listed() -> None:
-    rows = [line(1), line(2), line(3, marked=True), line(4), line(5, marked=True)]
+def test_every_can_start_line_the_top_leaves_out_is_counted_and_not_listed() -> None:
+    rows = [line(1), line(2), line(3, can_start=True), line(4), line(5, can_start=True)]
     assert status_text(rows, same_top(2)).splitlines()[1:-2] == [
         "  S-0001  []  a title",
         "  S-0002  []  a title",
@@ -35,8 +37,8 @@ def test_every_marked_line_the_top_leaves_out_is_counted_in_the_more_line_and_no
     ]
 
 
-def test_a_marked_line_inside_the_top_is_listed_and_one_beyond_it_is_counted() -> None:
-    rows = [line(1, marked=True), line(2), line(3, marked=True)]
+def test_a_can_start_line_inside_the_top_is_listed_and_one_beyond_it_is_counted() -> None:
+    rows = [line(1, can_start=True), line(2), line(3, can_start=True)]
     assert status_text(rows, same_top(2)).splitlines()[1:-2] == [
         "  S-0001  []  a title",
         "  S-0002  []  a title",
@@ -45,5 +47,5 @@ def test_a_marked_line_inside_the_top_is_listed_and_one_beyond_it_is_counted() -
 
 
 def test_the_count_of_the_heading_stays_that_of_every_line() -> None:
-    rows = [line(1), line(2), line(3, marked=True), line(4, marked=True)]
+    rows = [line(1), line(2), line(3, can_start=True), line(4, can_start=True)]
     assert status_text(rows, same_top(1)).splitlines()[0] == "backlog (4)"

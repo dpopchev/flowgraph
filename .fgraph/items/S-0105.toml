@@ -97,3 +97,8 @@ noted = 2026-12-01 09:55:05+00:00
 text = "red: exit 1 (7 failed, NotImplementedError)"
 noted = 2026-12-01 09:13:12+00:00
 task = "T-0630"
+
+[[progress]]
+text = "red: exit 1 (README.md holds no head of a frame; docs/domain-model.md:595 ends a line with A frame is what `fgraph status`)"
+noted = 2026-12-01 10:16:02+00:00
+task = "T-0632"

@@ -2684,6 +2684,12 @@ and its merge tool.
 - A command loads a work item whole, changes it and saves it whole. The file
   is validated as it is read; a write is read back before it replaces the
   file.
+- A text UTF-8 cannot encode -- an argument holding a byte that is no UTF-8,
+  which the command line decodes with surrogateescape -- is refused at the
+  write, before any file is made: exit 2, `fgraph: error: <path>:
+  'a t\udcfftle' cannot be written as UTF-8`, the file as it was and no `.tmp`
+  file beside it (B-0042, `UnwritableTextError` of `src/flowgraph/item/file.py`).
+  Before it the command ended in a traceback and left `<id>.toml.tmp`.
 - A file of a work item, of a Feature or the queue that holds none of them
   -- no TOML, a commit that is no sha, two started Tasks, the criterion of
   another kind -- is refused as every other refusal is (B-0019): exit 2,

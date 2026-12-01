@@ -97,3 +97,8 @@ task = "T-0898"
 text = "red: exit 1 (typed stubs raising NotImplementedError: 22 failed in tests/development/limits/test_limits.py)"
 noted = 2026-12-01 20:02:53+00:00
 task = "T-0899"
+
+[[progress]]
+text = "red: exit 1 (marks removed: 6 failed in tests/functional/test_limits.py and 5 in tests/feature, 11 failed before the source change)"
+noted = 2026-12-01 20:16:03+00:00
+task = "T-0900"

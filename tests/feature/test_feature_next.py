@@ -46,6 +46,7 @@ STARTED = started_feature(FEATURE, DAY[5])
 NO_QUEUE = make_queue([])
 UNLIMITED = make_config("")
 ONE_AT_ONCE = make_config("[development]\nenabled = true\nparallel = 1\n")
+ONE_STARTED = make_config("[limits]\nstarted = 1\n")
 DRIVEN_BY_AN_AGENT = make_config('[development]\nenabled = true\ndriver = "agent"\n')
 COMPLETED_ALONE = "completed S-0001 at abc1234\n"
 
@@ -214,6 +215,12 @@ NOT_STARTED = [
         "S-0002 cannot start: development.parallel = 1, started already: S-0003",
     ),
     (
+        [ready(1), story(2), started(3, STANDALONE)],
+        ONE_STARTED,
+        (),
+        "S-0002 cannot start: limits.started = 1, started already: S-0003",
+    ),
+    (
         [ready(1), story(2)],
         DRIVEN_BY_AN_AGENT,
         (),
@@ -231,6 +238,7 @@ NOT_STARTED = [
 WHY_NOT = [
     "without-a-task",
     "beside-as-many-as-parallel-starts",
+    "beside-as-many-started-as-limits-started",
     "without-a-complexity-driven-by-an-agent",
     "out-of-the-scope-of-the-branch",
     "a-title-that-gives-no-slug",

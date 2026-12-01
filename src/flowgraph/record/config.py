@@ -18,7 +18,8 @@ age is said. `[development] approver` names who approves a landing: `agent` unle
 `[delivery] push = true` pushes main once a landing is whole; it is false by
 default. `[delivery] tag` tags main with its version at `feature-close`, `close` (a work item
 alone too) or never, `none`, the default. `[archive] board` is the path of the `.board/` of
-board 1 the record points at, with no default, so left out the record points at none. Each layer
+board 1 the record points at, with no default, so left out the record points at none. `[limits]
+started` and `agent` limit the work items started and the work items an agent holds. Each layer
 is a value (`flowgraph.record.layers`). `[status]` sets how many lines each bucket lists and
 `[watch] buckets` the buckets a frame of watch shows (`flowgraph.record.listing`). What a file
 refused says is `flowgraph.record.config_refusal`, and the tables of the file are
@@ -48,6 +49,7 @@ from flowgraph.record.layers import (
     Mode,
     Parallel,
 )
+from flowgraph.record.limits import Limits, make_limits
 from flowgraph.record.listing import (
     StatusLists,
     WatchShows,
@@ -100,6 +102,7 @@ class Config:
     development: Development
     delivery: Delivery
     archive: Archive
+    limits: Limits
     status: StatusLists
     watch: WatchShows
 
@@ -169,6 +172,7 @@ def make_config(text: str) -> Config:
         development=development,
         delivery=delivery,
         archive=make_archive(held.archive),
+        limits=make_limits(held.limits),
         status=make_status_lists(held.status),
         watch=make_watch_shows(held.watch),
     )

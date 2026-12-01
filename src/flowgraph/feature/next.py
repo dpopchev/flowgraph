@@ -14,6 +14,7 @@ from typing import assert_never
 from flowgraph.criterion import Decision
 from flowgraph.development import SlugError
 from flowgraph.development.driver import NoComplexityError, check_complexity
+from flowgraph.development.limits import LimitError, check_started_limit
 from flowgraph.development.parallel import ParallelError, check_parallel
 from flowgraph.development.scope import OutOfScopeError
 from flowgraph.feature import (
@@ -38,6 +39,7 @@ NOT_STARTED = (
     NoTaskError,
     NoComplexityError,
     ParallelError,
+    LimitError,
     BlockedError,
     StartWaitsError,
     OutOfScopeError,
@@ -81,6 +83,7 @@ def start_next(item_id: WorkItemId, store: Store, now: Now, config: Config) -> W
     check_start_under_feature(named, store)
     check_start_waits(named, store)
     check_parallel(named, store.find_work_item_rows, config)
+    check_started_limit(named, store.find_work_item_rows, config)
     check_complexity(named, store.load_work_item, config)
     return start_item(named, None, store, now)
 

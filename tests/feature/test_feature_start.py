@@ -10,6 +10,7 @@ import pytest
 from flowgraph.criterion import NO_COMMIT, make_scenario
 from flowgraph.development import make_slug
 from flowgraph.development.driver import NoComplexityError
+from flowgraph.development.limits import LimitError
 from flowgraph.development.parallel import ParallelError
 from flowgraph.feature import (
     FeatureNotFoundError,
@@ -64,6 +65,7 @@ COMPLETED = completed_feature(STARTED, DAY[6], NO_COMMIT)
 NO_QUEUE = make_queue([])
 UNLIMITED = make_config("")
 ONE_AT_ONCE = make_config("[development]\nenabled = true\nparallel = 1\n")
+ONE_STARTED = make_config("[limits]\nstarted = 1\n")
 DEVELOPED = make_config("[development]\nenabled = true\n")
 DRIVEN_BY_AN_AGENT = make_config('[development]\nenabled = true\ndriver = "agent"\n')
 AGENT_OFF = make_config('[development]\ndriver = "agent"\n')
@@ -266,6 +268,13 @@ REFUSED = [
         ParallelError,
         r"F-0001 cannot start: development\.parallel = 1, started already: S-0002",
     ),
+    (
+        [story(1), started(2, STANDALONE)],
+        FEATURE,
+        ONE_STARTED,
+        LimitError,
+        r"F-0001 cannot start: limits\.started = 1, started already: S-0002",
+    ),
 ]
 REFUSALS = [
     "no-work-item",
@@ -278,6 +287,7 @@ REFUSALS = [
     "started-already",
     "completed-already",
     "beside-as-many-started-as-parallel",
+    "beside-as-many-started-as-limits-started",
 ]
 
 

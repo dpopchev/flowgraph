@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from flowgraph.record.archive import ArchiveTable
 from flowgraph.record.layers import Approver, Driver, Merge, Mode, TagAt
+from flowgraph.record.limits import LimitsTable
 from flowgraph.record.listing import StatusTable, WatchTable
 
 
@@ -60,5 +61,6 @@ class ConfigFile(_Table):
     development: _DevelopmentTable = _DevelopmentTable()
     delivery: _DeliveryTable = _DeliveryTable()
     archive: ArchiveTable = ArchiveTable()
+    limits: LimitsTable = LimitsTable()
     status: StatusTable = StatusTable()
     watch: WatchTable = WatchTable()

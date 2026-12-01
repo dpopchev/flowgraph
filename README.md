@@ -65,6 +65,7 @@ the typed edges of the whole record as JSON.
 | the links of an item            | `fgraph about` lists every relation, both sides, by id   |
 | the brief of a work item        | `fgraph brief` prints it whole, as text or as JSON       |
 | the commit of a Task            | `fgraph commit` commits the files its brief names        |
+| the scope of a path             | `fgraph scope` exits 0 if the brief names a path, else 1 |
 | the /goal line of a Feature     | `fgraph goal` prints it, for a developer to paste        |
 | the export of the record        | `fgraph graph` prints its nodes and edges as JSON        |
 | the tools of an agent session   | `fgraph mcp` serves them over stdio, no shell            |
@@ -389,6 +390,19 @@ checkout is the tree of the commit and nothing is said.
 fgraph commit T-0001 --message 'fix: name the gate'
 # committed T-0001 of S-0001 at 3e9ae5c...
 # fgraph: warning: the checkout of main holds changes not committed: other.txt -- the commit of T-0001 leaves them where they are
+```
+
+A PreToolUse hook asks before a write whether the brief allows it: `fgraph scope PATH` exits 0
+when the brief of the started Task names the path or git ignores it, 1 with one line on the error
+output when it does not, and 2 on a refusal. The tree of the path decides the work item, wherever
+fgraph runs; under the trunk the checkout is answered by the started Task. It writes nothing.
+
+```sh
+fgraph scope src/named.py
+# exit 0, nothing said
+fgraph scope other.txt
+# fgraph: other.txt is out of the brief: T-0001 of S-0001 does not name it
+# exit 1
 ```
 
 `fgraph goal F-0001` prints one `/goal` line for a developer to paste into Claude

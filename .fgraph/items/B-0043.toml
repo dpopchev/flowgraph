@@ -79,3 +79,8 @@ supersedes = [
     "B-0043#1",
     "B-0043#2",
 ]
+
+[[progress]]
+text = "red: exit 1 (--runxfail: both marked tests fail on err '' != the warning)"
+noted = 2026-12-01 04:49:39+00:00
+task = "T-0962"

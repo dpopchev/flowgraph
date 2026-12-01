@@ -5,13 +5,14 @@ rows at each listing.
 """
 
 from collections.abc import Sequence
+from datetime import timedelta
 
 from flowgraph.status.review import counted, ready_for_review
 from flowgraph.status.rows import BACKLOG
 from flowgraph.story import StoryRow
 from flowgraph.task import TaskRow
 from flowgraph.upkeep import UpkeepRow
-from flowgraph.work_item import BLOCKED, IN_PROGRESS, STARTED
+from flowgraph.work_item import BLOCKED, IN_PROGRESS, STARTED, FlowTimes
 
 # The mark is not special at the start of a line pasted into Markdown nor in a search by a
 # regular expression: the set the developer chose on 2026-11-23 (S-0139), whose mark of a line
@@ -34,8 +35,11 @@ def work_item_lines(row: StoryRow | UpkeepRow) -> str:
     line of its own, in the order written. A completed one holds a commit or not: one it holds
     stands before the title, so a line cut to a width keeps it; a reason is on a line below it.
     One in Backlog is listed with the count of its Tasks in brackets, `[]` for none, between its id
-    and its title: the developer's frame of 2026-11-23.
+    and its title: the developer's frame of 2026-11-23. A row that holds the times of its flow
+    lists them on a line below its own, after the age of the branch and a block, before its
+    Tasks; a row that holds none, as every row built by hand, is written as before.
     """
+    timed = flow_text(row.flow)
     if row.state in IN_PROGRESS:
         done, total = _progress(row)
         worked = "".join(_task_line(task) for task in row.tasks)
@@ -44,11 +48,12 @@ def work_item_lines(row: StoryRow | UpkeepRow) -> str:
         line = f"{row.id}  {done}/{total} T  {handed}{row.title}"
         if row.waiting_on:
             head = added_below(f"! {line}", older)
-            return f"{added_below(head, block_text(row.waiting_on, row.block_reason))}\n{worked}"
+            blocked = added_below(head, block_text(row.waiting_on, row.block_reason))
+            return f"{added_below(blocked, timed)}\n{worked}"
         mark = f"{READY_FOR_REVIEW} " if ready_for_review(row) else "  "
-        return f"{added_below(f'{mark}{line}', older)}\n{worked}"
+        return f"{added_below(added_below(f'{mark}{line}', older), timed)}\n{worked}"
     if row.commit:
-        return f"  {row.id}  {row.commit}  {row.title}\n"
+        return f"{added_below(f'  {row.id}  {row.commit}  {row.title}', timed)}\n"
     why = ", ".join(
         part
         for part in (f"superseded by {row.superseded_by}" if row.superseded_by else "", row.reason)
@@ -59,16 +64,38 @@ def work_item_lines(row: StoryRow | UpkeepRow) -> str:
     named = (
         f"{row.id}  {_held(row)}  {row.title}" if row.state == BACKLOG else f"{row.id}  {row.title}"
     )
-    return f"{waiting_line(named, row.waits_for)}\n"
+    return f"{added_below(waiting_line(named, row.waits_for), timed)}\n"
 
 
 def completed_line(row: StoryRow | UpkeepRow) -> str:
     """The line of a completed work item under its Feature in progress: its id, Tasks and title.
 
     It holds no commit, agent or Task line: a completed work item is read, not descended into.
+    The times of its flow are on a line below it when its row holds them.
     """
     done, total = _progress(row)
-    return f"  {row.id}  {done}/{total} T  {row.title}\n"
+    return f"{added_below(f'  {row.id}  {done}/{total} T  {row.title}', flow_text(row.flow))}\n"
+
+
+def flow_text(flow: FlowTimes | None) -> str:
+    """The times of a flow as `lead 4d, cycle 3d, held 25%`, empty for none.
+
+    Each time is written by its largest whole unit, days from a day on, hours from an hour on,
+    else minutes, and the held share as whole percent.
+    """
+    if flow is None:
+        return ""
+    held = round(flow.held_share * 100)
+    return f"lead {_span(flow.lead)}, cycle {_span(flow.cycle)}, held {held}%"
+
+
+def _span(span: timedelta) -> str:
+    """A time by its largest whole unit: `4d`, `5h` or `12m`, `0m` under a minute."""
+    minutes = int(span.total_seconds()) // 60
+    for unit, size in (("d", 1440), ("h", 60)):
+        if minutes >= size:
+            return f"{minutes // size}{unit}"
+    return f"{minutes}m"
 
 
 def _held(row: StoryRow | UpkeepRow) -> str:

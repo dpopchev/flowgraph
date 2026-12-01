@@ -1,11 +1,13 @@
 id = "U-0028"
-state = "started"
+state = "completed"
 title = "Cut the names and docstrings of src/flowgraph/status and its tests that still speak of a line marked as able to start from several to none"
 description = "Found at the review of the hand-back of S-0152 on 2026-11-24 by the coordinator, by grep on main at 0e049f5; filed at the end of the Backlog and not burned. T-0635 named the comment of one line of next.py and the docstrings of top.py; the agent left the rest as outside its brief. Counted: NONE_MARKED on 5 lines of src/flowgraph/status/top.py and tests/status/test_top.py; the word marked on lines 55, 80, 82, 170, 176, 181, 182, 202 and 213 of src/flowgraph/status/next.py, for the flag next_to_start of a row; lines 1 and 5 of tests/functional/test_status_start_now.py, the second naming the equals sign as a mark. Its Tasks and its complexity are written when it is ordered."
 complexity = "low"
 created = 2026-11-24 19:33:41+00:00
 started = 2026-12-01 07:16:14+00:00
+completed = 2026-12-01 07:42:18+00:00
 agent = "haiku-u0028"
+commit = "bbff05d2"
 filed_during = "S-0152"
 
 [criterion]

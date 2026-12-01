@@ -110,3 +110,8 @@ task = "T-0799"
 text = "red: exit 1 (marks removed: 7 functional tests and the 2 parser tests fail, 1 guard passes)"
 noted = 2026-12-01 11:57:50+00:00
 task = "T-0801"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-01 12:27:53+00:00
+task = "T-0803"

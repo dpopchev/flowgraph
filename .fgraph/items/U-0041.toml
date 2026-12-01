@@ -106,6 +106,11 @@ kind = "deviation"
 text = "T-0827 of U-0041 names the rename Task T-0988; the amend before misnamed it T-0989."
 noted = 2026-12-01 18:08:02+00:00
 
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-01 (use 1.5x the slowest median and a more descriptive name about who bounds what): the bound of make bench is 1.5 times the slowest of the three medians of the first run on 1,500 files after U-0047, rounded up to a whole millisecond, set by T-0827 with no halt; the make variable is named BENCH_MEDIAN_MAX_MS, the most milliseconds make bench allows for the median of each question, renamed from BOUND_MS by T-0988 before T-0828."
+noted = 2026-12-01 18:08:22+00:00
+
 [[progress]]
 text = "red: exit 1 (6 errors and 1 failure, each NotImplementedError from the synthetic_record stub; the check ran as bash -c)"
 noted = 2026-12-01 17:32:20+00:00

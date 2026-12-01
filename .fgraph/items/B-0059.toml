@@ -14,12 +14,13 @@ expected = "fgraph brief ID --not-named on a work item with no started Task list
 
 [[tasks]]
 id = "T-0979"
-state = "backlog"
+state = "started"
 title = "Add tests/functional/test_brief_not_named_done.py -> the expected of B-0059, red under a strict xfail"
 description = "Files: tests/functional/test_brief_not_named_done.py (new), modeled on tests/functional/test_brief_not_named.py (read it, copy its helpers, do not import from it). Git identity from the environment, never git config. No source change."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_brief_not_named_done.py && grep -q 'xfail(strict=True' tests/functional/test_brief_not_named_done.py"
 expected_output = "tests/functional/test_brief_not_named_done.py states, through fgraph brief ID --not-named on a real git repository with a started work item and its worktree: (1) every Task completed, a file committed on the branch that no Task names is listed; (2) every Task completed, every file named lists nothing, exit 0; (3) between two Tasks (one completed, the next in backlog) the same; each marked pytest.mark.xfail(strict=True, reason naming B-0059), so the file passes today"
 created = 2026-12-01 07:20:45+00:00
+started = 2026-12-01 07:22:28+00:00
 
 [[tasks]]
 id = "T-0980"

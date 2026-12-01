@@ -102,6 +102,11 @@ supersedes = [
     "S-0185#2",
 ]
 
+[[knowledge]]
+kind = "deviation"
+text = "T-0889 of S-0185 compares fgraph show of six items in place of fgraph status --format json of the whole record, on the developer's word of 2026-12-01; B-0066 restores the comparison of status."
+noted = 2026-12-01 21:42:17+00:00
+
 [[progress]]
 text = "red: exit 1 -- the check passes pytest (13 passed, 26 xfailed) but its grep and the 26 marked tests under --runxfail fail (26 failed, 13 passed): Unknown tool, no result"
 noted = 2026-12-01 19:21:32+00:00

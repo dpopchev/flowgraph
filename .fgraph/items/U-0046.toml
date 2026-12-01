@@ -10,3 +10,12 @@ filed_during = "S-0122"
 given = "main after U-0044, src/flowgraph/work_item/file.py at 246 lines, the cap make lines holds every module of src/ to"
 when = "fgraph is run and make check runs"
 then = "every command answers as before, make check passes, and src/flowgraph/work_item/file.py holds at most 200 lines"
+
+[[tasks]]
+id = "T-0982"
+state = "backlog"
+title = "Move read_work_item_detail and read_task_ids out of src/flowgraph/work_item/file.py -> file.py at most 200 lines, every read unchanged"
+description = "Files: src/flowgraph/work_item/file.py (the two reads moved out, imports trimmed), src/flowgraph/work_item/detail_file.py (new: read_work_item_detail, read_task_ids), src/flowgraph/work_item/__init__.py (imports them from detail_file), and src/flowgraph/work_item/held_file.py only if a shared helper is placed there (it is at 244 of 250 lines: prefer making a helper of file.py public). A step: no behavior changes and no test changes; the suite as it stands is the proof."
+check = "test $(wc -l < src/flowgraph/work_item/file.py) -le 200 && test -f src/flowgraph/work_item/detail_file.py && make check"
+expected_output = "src/flowgraph/work_item/file.py holds at most 200 lines; read_work_item_detail and read_task_ids live in src/flowgraph/work_item/detail_file.py, re-exported by src/flowgraph/work_item/__init__.py under the same names; a helper both modules need is shared without importing a private name across modules; make check passes with no test changed"
+created = 2026-12-01 07:49:01+00:00

@@ -10,6 +10,11 @@ agent = "sonnet-b0054"
 commit = "0338feb8"
 filed_during = "B-0045"
 
+[verified]
+answer = "yes"
+text = "Run on main at 0338feb8 in a throwaway git repository: `fgraph -d empty status` and `fgraph -d empty add story ...`, empty/ an existing directory with no record, each refused, exit 2, in one line: `--dir .../empty holds no record: no config.toml and no items in it`; empty/ still held nothing afterwards. `fgraph -d rec init` then `fgraph -d rec status` printed the empty buckets, exit 0; a record found by name (.fgraph/ in the repository, no --dir) still answers `fgraph status`, exit 0."
+on = 2026-12-01 07:02:23+00:00
+
 [criterion]
 observed = "fgraph --dir DIR status, DIR a directory that is no record, as the DIR given to fgraph -d DIR init, which makes the record in DIR/.fgraph, exits 0 and prints backlog (0) and completed (0), with no word that DIR holds no record; locate of src/flowgraph/record/location.py takes any directory given, so a write given -d DIR would be made in DIR/items"
 expected = "a --dir that names a directory holding no record is refused in one line that names it, nothing read and nothing written"

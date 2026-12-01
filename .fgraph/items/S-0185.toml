@@ -87,3 +87,8 @@ noted = 2026-11-30 14:11:25+00:00
 supersedes = [
     "S-0185#2",
 ]
+
+[[progress]]
+text = "red: exit 1 -- the check passes pytest (13 passed, 26 xfailed) but its grep and the 26 marked tests under --runxfail fail (26 failed, 13 passed): Unknown tool, no result"
+noted = 2026-12-01 19:21:32+00:00
+task = "T-0889"

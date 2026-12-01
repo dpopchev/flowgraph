@@ -37,12 +37,13 @@ commit = "b517dd1cdd19d70f91d7b54745fcd5879bb41072"
 
 [[tasks]]
 id = "T-0948"
-state = "backlog"
+state = "started"
 title = "Update README.md and docs/domain-model.md to say fgraph --dir PATH init makes the record at PATH"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Keep the words makes the record at the path on one line in each file: the check greps them. README.md: grep -n 'still names the directory' README.md finds the passage of fgraph init (`fgraph init` makes the record of a directory: ... or in the one `--dir` names, which still names the directory `.fgraph/` is made in); it becomes: with `--dir PATH`, `fgraph init` makes the record at the path, the same path every later command is given; else the folder the key names; else `.fgraph/` in the directory it runs in. Say the two refusals with their lines -- `--dir PATH is a directory already: fgraph init makes the record at the path --dir names, so name one that is not there` and `--dir names PATH, but PARENT is no directory` -- and add to the example block under it `fgraph --dir path/to/record init` with `# record: path/to/record`. The sentence on a directory that holds `.fgraph/` or `fgraph/` stays, for an init with no --dir. docs/domain-model.md: grep -n 'or in the one .--dir. names' docs/domain-model.md finds the bullet of Persistence on fgraph init; say there that with `--dir PATH` init makes the record at the path, as every other command reads `--dir` (B-0045, the decision of the developer of 2026-11-30: one meaning, where init read it as the directory to make `.fgraph/` in before), and the two refusals. The passages on where the record is located (grep -n 'the record is located in this order' docs/domain-model.md; grep -n 'looks for the record in this order' README.md) are true already and stay. If grep -n 'B-0045' of the two files finds another line when this Task runs, make it true and say so."
 check = "grep -q 'makes the record at the path' README.md && grep -q 'makes the record at the path' docs/domain-model.md && ! grep -q 'still names the directory' README.md && ! grep -q 'or in the one .--dir. names' docs/domain-model.md"
 expected_output = "changed: README.md, in the passage of fgraph init, and docs/domain-model.md, Persistence, in the bullet of fgraph init, say --dir has one meaning: fgraph --dir PATH init makes the record at the path, refused when the path is a directory already or its parent is none; neither says any more that --dir names the directory .fgraph/ is made in"
 created = 2026-11-30 12:19:57+00:00
+started = 2026-12-01 06:25:48+00:00
 
 [[knowledge]]
 kind = "finding"

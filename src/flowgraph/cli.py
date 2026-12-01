@@ -150,7 +150,7 @@ def run(
                     store = aged(store, config.development, now)
                     check_relations(path, store, held)
                     if args.command == "watch":
-                        watch_frames(args, store, write, wait, width, height, config)
+                        watch_frames(args, store, write, wait, width, height, config, now)
                         return 0
                     said = command_said(
                         args, store, now, path, open_git, width, config, run_gate, cwd, run_check

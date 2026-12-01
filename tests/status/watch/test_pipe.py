@@ -29,16 +29,22 @@ def watching(tmp_path: Path) -> Iterator[subprocess.Popen[str]]:
     process.wait()
 
 
-def first_line(process: subprocess.Popen[str]) -> str:
-    """The first line the process writes to its pipe within PATIENCE seconds; empty without one."""
+def line_after_head(process: subprocess.Popen[str]) -> str:
+    """The line under the head of the first frame, read within PATIENCE seconds; empty without.
+
+    The frame is written whole, so once its head is ready the line under it is too.
+    """
     assert process.stdout is not None
     with selectors.DefaultSelector() as selector:
         selector.register(process.stdout, selectors.EVENT_READ)
         ready = selector.select(PATIENCE)
-    return process.stdout.readline() if ready else ""
+    if not ready:
+        return ""
+    process.stdout.readline()
+    return process.stdout.readline()
 
 
 def test_the_first_frame_of_watch_reaches_a_pipe_before_the_second_is_due(
     watching: subprocess.Popen[str],
 ) -> None:
-    assert first_line(watching) == "backlog (0)\n"
+    assert line_after_head(watching) == "backlog (0)\n"

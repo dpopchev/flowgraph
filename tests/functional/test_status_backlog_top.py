@@ -62,6 +62,8 @@ SHORT = (
     "backlog (5)\n  S-0001  []  title 1\n  ... 4 more; 1 can start, next S-0001\n"
     "in-progress (0)\ncompleted (0)\n"
 )
+# The head of the frame watch draws after FIVE: none of five completed, at START plus 5 s.
+HEAD = "0/5 W  2026-01-01 00:00:05+00:00\n"
 
 
 @dataclass(frozen=True)
@@ -109,7 +111,7 @@ def test_status_lists_the_first_line_of_the_backlog_alone(tmp_path: Path) -> Non
 
 
 def test_watch_lists_the_first_line_of_the_backlog_alone(tmp_path: Path) -> None:
-    assert pair(after(tmp_path, FIVE, ["watch", "--count", "1"])) == (0, SHORT)
+    assert pair(after(tmp_path, FIVE, ["watch", "--count", "1"])) == (0, HEAD + SHORT)
 
 
 def test_status_counts_the_next_to_start_the_top_leaves_out_and_does_not_list_it(
@@ -128,7 +130,7 @@ def test_status_backlog_lists_the_whole_backlog(tmp_path: Path) -> None:
 
 
 def test_watch_backlog_lists_the_whole_backlog(tmp_path: Path) -> None:
-    assert pair(after(tmp_path, FIVE, ["watch", "--backlog", "--count", "1"])) == (0, WHOLE)
+    assert pair(after(tmp_path, FIVE, ["watch", "--backlog", "--count", "1"])) == (0, HEAD + WHOLE)
 
 
 def test_status_backlog_leaves_completed_at_its_top_five(tmp_path: Path) -> None:
@@ -150,7 +152,7 @@ def test_status_all_lists_the_whole_backlog(tmp_path: Path) -> None:
 
 
 def test_watch_all_lists_the_whole_backlog(tmp_path: Path) -> None:
-    assert pair(after(tmp_path, FIVE, ["watch", "--all", "--count", "1"])) == (0, WHOLE)
+    assert pair(after(tmp_path, FIVE, ["watch", "--all", "--count", "1"])) == (0, HEAD + WHOLE)
 
 
 def test_status_json_lists_every_item_of_the_backlog(tmp_path: Path) -> None:

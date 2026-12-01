@@ -592,8 +592,16 @@ of work item. The developer said so on 2026-11-21.
   2026-11-21, "file a story for a fgraph watch command", after board 1's
   watch: until then the live view took two commands, `watch` around `fgraph
   status`, and status then wrote to a pipe and cut no line. Four readings
-  were decided when its Story was ordered. A frame is what `fgraph status`
-  writes, read anew from the record each time: watch writes a frame, waits
+  were decided when its Story was ordered. A frame is its own (S-0105, the
+  developer's decision of 2026-11-23 narrowing it to two things): a head
+  line, `N/M W  <time>`, the work items of the record completed of those it
+  holds, counted from the rows status lists so a Feature counts its own and
+  a removed one is not held, then the time of the frame as the clock of the
+  run gives it; under it what `fgraph status` lists, read anew from the
+  record each time, for the buckets the configuration names (S-0136). The
+  head is computed in `src/flowgraph/status/frame.py` from the rows and a
+  time given to it, the clock an effect `run()` takes as a callable, as the
+  width is. Watch writes a frame, waits
   and writes the next, every 5 seconds or every `-n SECS`, a part of a
   second too. Each line is cut to the width of the terminal as status cuts
   it, the width asked for again at every frame. `--all` lists every item and

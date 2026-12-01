@@ -3076,14 +3076,18 @@ Written to a pipe or a file, `fgraph status | less` or `fgraph status > f`,
 every line is whole. Only status is cut, and the frames of `fgraph watch`
 with it; `fgraph show` writes as before.
 
-`fgraph watch` follows the record live: it writes what `fgraph status` writes
-as a frame, waits 5 seconds and writes the next, each frame read anew from
-the record. On a terminal a frame replaces the one before it, each line cut
-to the width the terminal has then, and a frame as tall as the terminal or
-taller is cut to one line under its height, its last line naming the lines
-it left out (`... 5 more lines`); written to a pipe or a file the frames
-follow each other, every line whole, each one reaching the pipe as it is
-written, so `fgraph watch | cat` shows a frame every interval. Ctrl-C ends
+`fgraph watch` follows the record live: a frame opens with one line of its
+own, the work items of the record completed of those it holds and
+the time of the frame, then lists what `fgraph status` lists, for the buckets
+`watch.buckets` names; the line is cut to the width and counts toward the
+height as any other. Watch writes a frame, waits 5 seconds and writes the
+next, each frame read anew from the record. On a terminal a frame replaces
+the one before it, each line cut to the width the terminal has then, and a
+frame as tall as the terminal or taller is cut to one line under its height,
+its last line naming the lines it left out (`... 5 more lines`); written to a
+pipe or a file the frames follow each other, every line whole, each one
+reaching the pipe as it is written, so `fgraph watch | cat` shows a frame
+every interval. Ctrl-C ends
 it, with exit 0:
 
 ```sh
@@ -3093,6 +3097,18 @@ fgraph watch --all      # every item in each frame, as fgraph status --all
 fgraph watch --backlog   # the whole Backlog in each frame
 fgraph watch --count 3  # three frames, then exit 0
 ```
+
+```sh
+fgraph watch --count 1
+# 12/40 W  2026-11-23 14:05:09+00:00
+# backlog (28)
+#   S-0041  []  Raise the kinds of work item fgraph adds from 1 to 2
+# ...
+```
+
+The count is that of every work item, under a Feature or standing alone, a
+removed one not held; the time is the one the clock of the run gives, in UTC.
+`fgraph status` prints no such line and its JSON holds no such key.
 
 A frame shows the buckets `watch.buckets` names.
 

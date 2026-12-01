@@ -1936,6 +1936,79 @@ What the tables say:
   lock, gives 2.5 to 4.0 times on every command on both records from the command as it reads
   today, and the warm index adds 1.0 to 1.4 times on top of it where it wins at all.
 
+### Invalidation
+
+What keeps a row true to its file: the hash of the bytes at every read, a stat alone, or a stat
+then the hash. Measured on 2026-12-01 on the two copies of Reads measured, best of three, in ms,
+`uptime` load 1.5 to 1.9 (other lanes running suites, so a ceiling):
+
+| What, for every file once | record (371 files) | synthetic (1,759 files) |
+|---|---|---|
+| `os.stat`, size and mtime_ns | 0.6 | 4.4 |
+| sha256 of the bytes (read and hash) | 4.5 | 27.2 |
+| stat then read and hash | 5.5 | 33.4 |
+| for comparison: `tomllib.loads` of each (Reads measured) | 320.7 | 1,768.7 |
+
+The draft of 2026-11-25 saw sha256 6.4 and 35.8 ms and stat 1.6 and 10.6 ms for 313 and 1,768
+files; here the hash is 4.5 and 27.2 ms and the stat 0.6 and 4.4, the same order under another
+load. The hash of a whole pass is 1.4 and 1.5 percent of the parses it replaces; the stat
+saves 3.9 and 22.8 ms of it. A command reads a file up to 16 times (Reads measured), so a hash
+at every read is up to 16 passes of it: 72 and 435 ms for about, 1.8 and 1.6 percent of the
+3.9 and 27.5 s of about as it reads today, and 6 percent of its 7.05 s warm on the synthetic
+record.
+
+What a stat misses, each probed (the file system is ext4, which `stat -f -c %T` names
+ext2/ext3):
+
+- A file rewritten with other bytes of the same size and its mtime put back by `os.utime` (as
+  `cp -p`, `touch -r` and `rsync -t` leave it): size and mtime_ns equal, so a stat alone serves
+  the old row; the sha256 differs and the hash refuses it. Probed: stat equal = True, sha256
+  equal = False.
+- Two writes of the same size within one tick of the mtime: the mtime of this file system moves
+  in steps of 3,999,998 to 4,000,000 ns (a tick of 4 ms; 51 distinct values in 200 ms of
+  writes). Two writes of one size back to back left the same st_mtime_ns in 1,759 of 2,000
+  tries (88 percent). A write by fgraph and a second by a hook or an agent within 4 ms is one
+  such pair; a stat alone serves the first row for the second bytes.
+- The mtime that git checkout, git merge, git stash pop and git worktree add leave, in a
+  throwaway repository under `local/scratch/a1/git` (identity from the four GIT_ variables of
+  the run, GIT_CONFIG_GLOBAL and GIT_CONFIG_SYSTEM at /dev/null): each sets the mtime to the
+  time it writes the file, inside the window of the command, not the time of the commit (the
+  new file of worktree add had an mtime 0.68 s after the commit it holds). The stat changed
+  across each of them, and in 40 trials of `git checkout main` then `git checkout b`, two
+  commits of one size, 0 of 40 left a stat equal across different bytes (a checkout takes
+  about 5 ms, longer than a tick). So git does not defeat a stat by itself; the two cases
+  above do.
+
+Rows, probed with a read(path) that hashes the bytes, selects the row of its path and decodes
+it when the hash is its own, else parses and writes it (`path TEXT PRIMARY KEY, sha256, data`):
+
+- A row per path, served only when the sha256 of the bytes read now is its own, so a row is true
+  of the bytes it was hashed from whoever wrote the file: an edited file read as a miss, and
+  the same bytes put back read as a miss too (the row held the edited ones); no row serves
+  bytes it was not hashed from.
+- Built by path: 371 rows in 622 ms and 1,759 rows in 2,726 ms (NORMAL, one transaction each,
+  the parses included); every file read by path warm: 42 and 183 ms, all hits but the one
+  whose row the removal probe had dropped.
+- A file deleted leaves its row. Opening the index, WAL set, listing its rows against the
+  listing of the folder and removing the rows of the files gone: 1.4 and 2.8 ms with none to
+  remove, 6.0 and 14.4 ms with one removed, and the listing of the folder (`rglob`) costs
+  3.7 and 7.2 ms that a command pays already (the draft saw 3.6 and 8.7 ms for 313 rows). A row
+  of a deleted file never serves, since a read starts from a path that exists; the removal is
+  for the size of the file.
+- A file whose parse raises (no TOML): `id = = nope` raised `TOMLDecodeError` from the read, its
+  message equal to that of `tomllib.loads` of the file, and left 0 rows, so the refusal of
+  fgraph stays word for word and the file is read again at the next read.
+
+The verdict, weighed on those times: the hash at every read. A pass costs 4.5 and 27.2 ms,
+about 1.5 percent of a pass of parses; it is true whatever mtime a tool leaves (cp -p, rsync
+-t, a second write within a tick) and takes no state of the file system. A stat alone is wrong
+in the two probed cases, one of them (a write within 4 ms) common to a program that writes
+twice. A stat then the hash, the hash made only when the stat changed, serves the same two
+wrong rows as a stat alone; made always, it is the hash plus 1.0 and 6.2 ms. The cost of the
+hash is not what decides the index: the times of Reads measured are.
+
+## Evidence
+
 A completed item carries the proof that it is completed. For a work item,
 under a Feature or standing alone, that is the commit on `main` that holds it.
 For a Feature it is the evidence of the completion of its last work item.

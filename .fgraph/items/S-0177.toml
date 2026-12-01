@@ -81,3 +81,8 @@ noted = 2026-12-01 11:05:46+00:00
 supersedes = [
     "S-0177#2",
 ]
+
+[[progress]]
+text = "red: exit 1 (the check on the absent file; then the first draft of the live-line test XPASSed strict, vacuously, and was made to need a non-empty answer)"
+noted = 2026-12-01 12:45:45+00:00
+task = "T-0804"

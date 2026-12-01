@@ -1486,6 +1486,14 @@ in the directory of the call writes it (Who writes what). No tool confirms a pla
 agrees a plan before the first add, outside fgraph. The tools are `ADD_TOOLS` of
 `src/flowgraph/mcp/adds.py` and `PLANNING_TOOLS` of `src/flowgraph/mcp/planning.py`.
 
+S-0186 adds four tools on the record as a whole: `release` (directory, version), `goal` (directory,
+id, hours), `config_show` (directory) and `config_set` (directory, key, value). `goal` and
+`config_show` give the text their commands print, which have no JSON. The two actions of
+`fgraph config` are two tools, the name of a tool being one word, and `fgraph config unset` is not
+served. A release is refused as on the command line -- nothing completed since the last tag, a work
+item with no answer of `fgraph verify`, a version tagged already -- its one line a tool error. No
+tool takes an approval. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
+
 ### Wire
 
 The probe is a server of about 120 lines on the standard library and pydantic: it reads one

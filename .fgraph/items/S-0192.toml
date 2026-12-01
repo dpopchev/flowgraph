@@ -73,3 +73,8 @@ noted = 2026-11-30 09:58:42+00:00
 kind = "deviation"
 text = "On the developer's word of 2026-12-01: the times of the flow are always in fgraph status --format json and in its text under --times alone, so the text of status without --times and fgraph watch print what they print today; T-0902, T-0905 and T-0906 amended so, T-0905 changing no test of the text."
 noted = 2026-12-01 21:44:34+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-01 (drafted, text under --times): (2) the held share is the share of the lead time spent in the Backlog before the start; (3) a Feature lists no time of its own; (4) the times are always in fgraph status --format json and in its text under --times alone, fgraph watch and the text without --times unchanged."
+noted = 2026-12-01 21:44:39+00:00

@@ -52,12 +52,13 @@ commit = "584ebe3a122e1e057e3c0c45481477146c388e6a"
 
 [[tasks]]
 id = "T-0892"
-state = "backlog"
+state = "started"
 title = "Serve the planning moves: SERVED of src/flowgraph/mcp/stdio.py holds ADD_TOOLS and PLANNING_TOOLS"
 description = "Two files. If grep -n '^ADD_TOOLS' src/flowgraph/mcp/adds.py or grep -n '^PLANNING_TOOLS' src/flowgraph/mcp/planning.py finds nothing, the Tasks before have not landed: stop and say so. (1) src/flowgraph/mcp/stdio.py (113 lines on 2026-11-30): grep -n '^SERVED' src/flowgraph/mcp/stdio.py finds the tuple of the tools served (one line; if it finds none, stop and say so); it gains *ADD_TOOLS and *PLANNING_TOOLS after whatever it holds, imported from flowgraph.mcp.adds and flowgraph.mcp.planning in their sorted places. (2) tests/functional/test_mcp_planning.py: remove XFAIL and every mark. Red first: remove the marks, see the tests fail on Unknown tool, then the tuple; see every test pass. The server lists ten tools more: the tests of the check that read tools/list pick their tools by name and pass before and after (seen on 2026-11-30: no file of tests/ names SERVED or counts the tools listed); if one fails, stop and say which and what it printed. If tests/functional/test_agents.py exists (it does not on 2026-11-30: S-0182 is in Backlog), its guard fails until docs/agents.md names each tool as mcp__fgraph__<name>: add the ten names to the list of that page, the third file of this Task then, and say so. S-0186 changes the same line of SERVED: if it landed first, keep what it added. Out of bounds: src/flowgraph/mcp/adds.py, planning.py, tools.py, protocol.py and the other modules of src/flowgraph/mcp/, src/flowgraph/parser/, every other file of src/ and of tests/, README.md, docs/domain-model.md."
 check = "uv run pytest tests/mcp tests/functional/test_mcp_planning.py tests/functional/test_mcp_status.py tests/functional/test_mcp_reads.py tests/functional/test_mcp_moves.py tests/functional/test_mcp_closing.py tests/functional/test_mcp_claim.py tests/functional/test_mcp_commit.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_mcp_planning.py && grep -q 'ADD_TOOLS' src/flowgraph/mcp/stdio.py && grep -q 'PLANNING_TOOLS' src/flowgraph/mcp/stdio.py && make lines && uv run pyright"
 expected_output = "changed: SERVED of src/flowgraph/mcp/stdio.py holds ADD_TOOLS and PLANNING_TOOLS after the tools it held, so fgraph mcp lists and runs the ten planning moves; no xfail mark is left in tests/functional/test_mcp_planning.py; every tool served before answers what it answered"
 created = 2026-11-30 09:29:49+00:00
+started = 2026-12-01 20:04:51+00:00
 
 [[tasks]]
 id = "T-0893"

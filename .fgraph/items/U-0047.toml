@@ -78,6 +78,11 @@ kind = "finding"
 text = "Measured by the coordinator on 2026-12-01, in one process on the record of flowgraph with the start of the interpreter left out, best of three, load about 0.7, run.__wrapped__ against run of the U-0047 branch: status 2.27 -> 0.97 s, show S-0122 3.32 -> 1.09 s, about backlog 4.07 -> 1.68 s (the deviation of the amend of that day misprints show as 2.25-3.32)."
 noted = 2026-12-01 16:56:32+00:00
 
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-01 (redo and amend): the ambient memo of T-0985 is redone injected by T-0987, handed one model up to opus-u0047; the Then of U-0047 is amended to each file parsed once and at least twice as fast in one process."
+noted = 2026-12-01 16:56:42+00:00
+
 [[progress]]
 text = "red: exit 1 (--runxfail: 3 failed, a file parsed 8 to 10 times; the check passes by xfail design)"
 noted = 2026-12-01 15:50:40+00:00

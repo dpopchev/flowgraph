@@ -3717,9 +3717,18 @@ make sync       # create or refresh .venv from uv.lock
 make check      # lint, the line limit, typecheck and test
 uv run fgraph   # run the command
 make wheel      # build the wheel into build/dist/
+make bench      # time the three questions across several edges, by hand
 ```
 
 `make help` lists every target.
+
+`make bench` writes a synthetic record of 1,500 Story files in a temporary
+directory (`tests/bench/synthetic.py`) and asks each of the three questions of
+`fgraph about --through` a hundred times in one process, as a call of `fgraph mcp`
+runs fgraph, the import of `flowgraph.cli` left out. It prints the median of each,
+read from the files of the record with no index kept (Q-0005), and fails above
+`BENCH_MEDIAN_MAX_MS`, the bound set after U-0047 (`make bench BENCH_MEDIAN_MAX_MS=20`
+for another). It is not of `make check`: a timing fails on a loaded machine.
 
 `make check` holds every module under `src/` to 250 lines: `make lines`, one
 of its checks, names each module above the limit with its lines and fails.

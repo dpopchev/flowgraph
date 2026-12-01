@@ -1,5 +1,5 @@
 id = "U-0041"
-state = "started"
+state = "completed"
 title = "Raise the questions across several edges that hold a measured bound from none to three"
 description = "Phase 4, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0035). The bound is measured in one process: the import of flowgraph.cli alone takes 0.4 to 0.65 s, so no command answers in 15 ms from a shell. Open: whether the target is of make check or run by hand, a timing in the suite failing on a loaded machine. Its first-pass Tasks are drafted the same day and reviewed before the phase starts."
 parent = "F-0035"
@@ -7,7 +7,9 @@ realizes = 4
 complexity = "low"
 created = 2026-11-25 09:52:32+00:00
 started = 2026-12-01 17:30:31+00:00
+completed = 2026-12-01 19:19:21+00:00
 agent = "haiku-u0041"
+commit = "21ab11a1"
 depends_on = [
     "S-0176",
     "S-0177",
@@ -18,43 +20,67 @@ depends_on = [
 [criterion]
 given = "main with the three questions built, and a synthetic record of 1,500 item files made by a script of the suite"
 when = "a make target asks each question a hundred times in one process"
-then = "it prints the median time of each and fails when one is above BOUND_MS, the bound the developer sets from the first run after U-0047"
+then = "it prints the median time of each and fails when one is above BENCH_MEDIAN_MAX_MS, the bound the developer sets from the first run after U-0047"
 
 [[tasks]]
 id = "T-0823"
-state = "backlog"
+state = "completed"
 title = "Add tests/bench/synthetic.py: a synthetic record of 1,500 Story files written through the store, and the three questions to ask of it"
 description = "Reviewed on 2026-12-01 on the developer's word (F-0035): Q-0005 answered no and S-0173 to S-0175 are removed, so it reads the files of the record; line counts dated 2026-11-25 are illustrative, run wc -l. A step of an Upkeep: no source change, no command prints anything new. Phase 3 (F-0031) reworks the state types: if grep -n '^def make_work_item' src/flowgraph/work_item/model.py, '^def started_work_item' src/flowgraph/work_item/moves.py, '^def make_task' src/flowgraph/task/model.py, '^def make_knowledge_line' src/flowgraph/knowledge/model.py or '^def relate' src/flowgraph/term/model.py finds nothing, stop and say so. Two new files. (1) tests/bench/synthetic.py (new, about 110 lines): docstring a synthetic record for make bench, written through the store as the commands write it, so its files are those fgraph writes, and the three questions across several edges asked of it (U-0041); nothing runs at import (pytest imports it under --doctest-modules). @dataclass(frozen=True) class Questions: waits: tuple[str, ...], touched: tuple[str, ...], rules: tuple[str, ...], the argv of each. def synthetic_record(directory: Path, files: int = 1500, now: datetime = a fixed time) -> Questions; raises ValueError(f'{files} files: the record is chains of 50, so a multiple of 50') for a count that is not a multiple of 50 of at least 50. It makes directory/.fgraph/, store = open_files(it) of src/flowgraph/record/store.py, then: twenty terms t01 to t20, make_term(f't{k:02d}', f'a synthetic term {k}', now), each but the last related part-of the next by relate(term, PART_OF, ...) of src/flowgraph/term/model.py, saved by store.terms.save_term; for each n of 1 to files, the Story make_work_item(make_work_item_id(STORY, n), f'synthetic story {n}', Scenario('a state', 'an action', 'another'), '', now, depends_on=(make_work_item_id(STORY, n - 1),) when n % 50 != 1, else none); when n % 5 == 0, append_task of make_task(make_task_id(n // 5), 'change a module', f'changed: src/m{(n - 5) % 50}.py holds it', '', now), and noted_work_item of make_knowledge_line(DECISION, f'rule {n}', now, about=(f't{(n // 5) % 20 + 1:02d}',), governs=(f'src/m{n % 50}.py',), supersedes=(the ref of the line of Story n - 5, f'{id}#1',) when n % 10 == 0, else none); when n % 50 == 0, started_work_item(item, now); store.save_work_item(item). Questions(('about', 'S-0050', '--through'), ('about', 'S-0045#1', '--through'), ('about', 'src/m40.py', '--through')): S-0050 waits for 49 Stories through depends on; S-0045#1 governs src/m45.py, is superseded by S-0050#1 and is named by the Task of every started Story; src/m40.py is governed by the live line of every Story n with n % 50 == 40, about a term that walks part of up to t20. 1,500 files give 300 lines, 150 of them superseded, 30 started Stories. (2) tests/bench/test_synthetic.py (new, about 60 lines), edge as its pytestmark (an adapter against a local resource: it writes in tmp_path), one assert each, on 100 files: the store holds 100 rows of STORY; twenty term names; two started rows; the row of S-0050 depends on S-0049; the row of S-0051 depends on none; Questions.waits == ('about', 'S-0050', '--through'); 60 files raise ValueError. Red first: Questions whole, synthetic_record a typed stub raising NotImplementedError, the tests seen failing for their own reason, then the body. Existing tests: none changes; if one fails, stop and say which. Out of bounds: every file under src/, every other test file, mk/, the docs."
 check = "uv run pytest tests/bench -q -p no:cacheprovider && grep -q '^def synthetic_record' tests/bench/synthetic.py && uv run ruff check tests/bench && uv run pyright"
 expected_output = "created: synthetic_record(directory, files, now) of tests/bench/synthetic.py writes under directory/.fgraph/ a record of that many Stories, twenty terms and the depends on, lines, Tasks and starts the three questions walk, through the store open_files gives, and returns the three argv of fgraph that ask them; created: tests/bench/test_synthetic.py states its shape on 100 files. Every command prints what it printed before"
 created = 2026-11-25 10:48:30+00:00
+started = 2026-12-01 17:30:57+00:00
+completed = 2026-12-01 17:47:18+00:00
+commit = "a4e0b944ad09f9f5c9800bcf45a85638e2fee48f"
 
 [[tasks]]
 id = "T-0824"
-state = "backlog"
+state = "completed"
 title = "Add tests/bench/questions.py: the three questions asked a hundred times each in one process, their medians and the bound"
 description = "Reviewed on 2026-12-01 on the developer's word (F-0035): Q-0005 answered no and S-0173 to S-0175 are removed, so it reads the files of the record; line counts dated 2026-11-25 are illustrative, run wc -l. A step of an Upkeep: no source change. If grep -q 'through' src/flowgraph/parser/item_commands.py fails, S-0176 to S-0178 have not landed: stop and say so. Two new files. (1) tests/bench/questions.py (new, about 80 lines): docstring the three questions across several edges timed in one process, as a call of fgraph mcp runs fgraph (F-0022): the import of flowgraph.cli, 0.4 to 0.65 s on 2026-11-25, and the start of the interpreter are left out (U-0041). NAMES = ('waits for', 'touched', 'rules'), in the order of Questions. def timed_line(name: str, seconds: Sequence[float], bound_ms: float) -> tuple[str, bool]: ms = 1000 * statistics.median(seconds); (f'{name}  median {ms:.1f} ms of {len(seconds)} runs  bound {bound_ms:.1f} ms', ms <= bound_ms). def main(argv: Sequence[str] | None = None) -> int: argparse --files (default 1500), --times (default 100), --bound-ms (required: the bound is the developer's, set after U-0047); with tempfile.TemporaryDirectory(prefix='fgraph-bench-') as a directory outside the git work tree of the repository, so no git work tree is found and no worktree composed, questions = synthetic_record(Path(it), files); fgraph = partial(run, is_dir=Path.is_dir, open_store=open_files, open_git=open_git, now=lambda: datetime.now(UTC), load_config=read_config, find_named=record_named), the effects main() of src/flowgraph/entry.py binds (moved there by U-0044) that a read takes (about is of READS: no lock); for each question, one run untimed (it warms what one process keeps between runs), then --times runs, each timed by time.perf_counter() around fgraph(argv, directory, write=out.append, write_error=err.append); a run that exits other than 0 raises SystemExit naming the question and its last error line, a failure loud; print each timed_line; when one does not hold, write f'above the bound of {bound} ms: {names}' to stderr and return 1, else 0. if __name__ == '__main__': raise SystemExit(main()). (2) tests/bench/test_questions.py (new, about 40 lines), view as its pytestmark, one assert each: 0.001, 0.002 and 0.030 s give the median 2.0 ms in the line; a median below the bound holds; one above does not; one equal holds; the line names the count of runs. Red first: timed_line and main typed stubs raising NotImplementedError, the tests seen failing for their own reason, then the bodies. Existing tests: none changes; if one fails, stop and say which. Out of bounds: every file under src/, tests/bench/synthetic.py, every other test file, mk/, the docs."
 check = "uv run pytest tests/bench -q -p no:cacheprovider && uv run python -m tests.bench.questions --files 50 --times 1 --bound-ms 600000 && uv run ruff check tests/bench && uv run pyright"
 expected_output = "created: main(argv) of tests/bench/questions.py makes the synthetic record in a temporary directory outside any git work tree, asks each question once untimed, then --times times through run() of src/flowgraph/cli.py on the effects main() gives a read, prints one line per question with its median in milliseconds and the bound, and returns 1 when a median is above --bound-ms; timed_line(name, seconds, bound_ms) gives that line and whether it holds; created: tests/bench/test_questions.py states timed_line. Every command prints what it printed before"
 created = 2026-11-25 10:48:42+00:00
+started = 2026-12-01 17:47:24+00:00
+completed = 2026-12-01 18:02:36+00:00
+commit = "58c2e468b633cb07bb278c82e00389be583a09a4"
 
 [[tasks]]
 id = "T-0827"
-state = "backlog"
+state = "completed"
 title = "Add the target bench to mk/python.mk: the three questions timed by hand, not of make check"
-description = "Reviewed on 2026-12-01 on the developer's word (F-0035): Q-0005 answered no and S-0173 to S-0175 are removed, so it reads the files of the record; line counts dated 2026-11-25 are illustrative, run wc -l. A step of an Upkeep: one file, mk/python.mk (107 lines on 2026-11-25, about 120 after); it is not counted by make lines. Right after the target test-quick (grep -n '^test-quick:' mk/python.mk), comment lines: the bound of make bench in milliseconds, the record and the runs it times; a command line gives others (make bench BOUND_MS=20); run by hand: a timing fails on a loaded machine, so it is not of CHECKS (U-0041). Then BOUND_MS ?= 600000 (a placeholder the halt below replaces), BENCH_FILES ?= 1500, BENCH_TIMES ?= 100 (MAKEFLAGS warns on an undefined variable: ?= defines each), and .PHONY: bench / bench: ## Time the three questions across several edges in one process -- by hand, not of check, its recipe @$(RUN) python -m tests.bench.questions --files $(BENCH_FILES) --times $(BENCH_TIMES) --bound-ms $(BOUND_MS), then $(call log_done,the three questions held $(BOUND_MS) ms on $(BENCH_FILES) files). bench is added to neither CHECKS nor DELIVERABLES. The check runs it on 50 files with a wide bound, the machine being loaded; once the check passes, run make bench once on 1,500 files by hand and quote its three lines in a progress note of U-0041, then halt: [HALT] U-0041: name BOUND_MS from these medians; set BOUND_MS ?= the value the developer names, rerun the check, and quote the run in the evidence of the close. make check is not run here. Out of bounds: every file but mk/python.mk."
+description = "Reviewed on 2026-12-01 on the developer's word (F-0035): Q-0005 answered no and S-0173 to S-0175 are removed, so it reads the files of the record; line counts dated 2026-11-25 are illustrative, run wc -l. A step of an Upkeep: one file, mk/python.mk (107 lines on 2026-11-25, about 120 after); it is not counted by make lines. Right after the target test-quick (grep -n '^test-quick:' mk/python.mk), comment lines: the bound of make bench in milliseconds, the record and the runs it times; a command line gives others (make bench BOUND_MS=20); run by hand: a timing fails on a loaded machine, so it is not of CHECKS (U-0041). Then BOUND_MS ?= 600000 (a placeholder the rule below replaces), BENCH_FILES ?= 1500, BENCH_TIMES ?= 100 (MAKEFLAGS warns on an undefined variable: ?= defines each), and .PHONY: bench / bench: ## Time the three questions across several edges in one process -- by hand, not of check, its recipe @$(RUN) python -m tests.bench.questions --files $(BENCH_FILES) --times $(BENCH_TIMES) --bound-ms $(BOUND_MS), then $(call log_done,the three questions held $(BOUND_MS) ms on $(BENCH_FILES) files). bench is added to neither CHECKS nor DELIVERABLES. The check runs it on 50 files with a wide bound, the machine being loaded; once the check passes, run make bench once on 1,500 files by hand and quote its three lines in a progress note of U-0041, then set BOUND_MS ?= the slowest of the three medians times 1.5, rounded up to a whole millisecond, by the developer's rule of 2026-12-01 (no halt: that is the bound the developer named), rerun the check, and quote the run and the value in a progress note of U-0041. The rename of BOUND_MS to BENCH_MEDIAN_MAX_MS is T-0988, the Task after this one. make check is not run here. Out of bounds: every file but mk/python.mk."
 check = "make bench BENCH_FILES=50 BENCH_TIMES=1 BOUND_MS=600000 && make help | grep -q bench && ! grep -q '^CHECKS.*bench' mk/python.mk"
 expected_output = "changed: mk/python.mk holds BOUND_MS ?= the bound the developer named from the first run after U-0047, BENCH_FILES ?= 1500 and BENCH_TIMES ?= 100 and the target bench, listed by make help, which runs python -m tests.bench.questions with them and fails when a median is above the bound; it is not of CHECKS, so make check times nothing"
 created = 2026-11-25 10:49:20+00:00
+started = 2026-12-01 18:02:46+00:00
+completed = 2026-12-01 18:32:24+00:00
+commit = "fe788fee22b5e8b43b81e3d2b78d62b5281d5826"
 
 [[tasks]]
 id = "T-0828"
-state = "backlog"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say make bench times the three questions across several edges, by hand"
-description = "Reviewed on 2026-12-01 on the developer's word (F-0035): Q-0005 answered no and S-0173 to S-0175 are removed, so it reads the files of the record; line counts dated 2026-11-25 are illustrative, run wc -l. Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. README.md: grep -n 'make wheel      # build the wheel into build/dist/' README.md finds the sh block of Develop; after that line, make bench      # time the three questions across several edges, by hand; after the line make help lists every target., a paragraph: make bench writes a synthetic record of 1,500 Story files in a temporary directory (tests/bench/synthetic.py) and asks each of the three questions of fgraph about --through a hundred times in one process, as a call of fgraph mcp runs fgraph, the import of flowgraph.cli left out; it prints the median of each, read from the files of the record with no index kept (Q-0005), and fails above BOUND_MS, the bound the developer set after U-0047 (make bench BOUND_MS=20 for another); it is not of make check, a timing failing on a loaded machine. docs/domain-model.md: grep -n 'the rules that hold for a file' docs/domain-model.md finds the bullet of S-0178 in the section About; after it, a bullet: the bound of the three questions (U-0041), measured by make bench (tests/bench/questions.py, the target in mk/python.mk) as above, with the three medians of the run on 1,500 files the close of the Task of the target quotes (uv run fgraph show U-0041), its date and the commit it ran on. If grep -n 'U-0041' of the two files finds another line when this Task runs, make it true and say so. Out of bounds: every file but README.md and docs/domain-model.md."
-check = "grep -q 'make bench' README.md && grep -q 'make bench' docs/domain-model.md && grep -q 'BOUND_MS' docs/domain-model.md"
-expected_output = "changed: README.md, in the section Develop, lists make bench with what it times, its bound BOUND_MS, set by the developer from the first run after U-0047, in one process on a synthetic record of 1,500 files, run by hand and not of make check; docs/domain-model.md, after the bullets of fgraph about --through, says the same with the medians the close of the Task of the target recorded"
+description = "Reviewed on 2026-12-01 on the developer's word (F-0035): Q-0005 answered no and S-0173 to S-0175 are removed, so it reads the files of the record; line counts dated 2026-11-25 are illustrative, run wc -l. Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. README.md: grep -n 'make wheel      # build the wheel into build/dist/' README.md finds the sh block of Develop; after that line, make bench      # time the three questions across several edges, by hand; after the line make help lists every target., a paragraph: make bench writes a synthetic record of 1,500 Story files in a temporary directory (tests/bench/synthetic.py) and asks each of the three questions of fgraph about --through a hundred times in one process, as a call of fgraph mcp runs fgraph, the import of flowgraph.cli left out; it prints the median of each, read from the files of the record with no index kept (Q-0005), and fails above BENCH_MEDIAN_MAX_MS, the bound the developer set after U-0047 (make bench BENCH_MEDIAN_MAX_MS=20 for another); it is not of make check, a timing failing on a loaded machine. docs/domain-model.md: grep -n 'the rules that hold for a file' docs/domain-model.md finds the bullet of S-0178 in the section About; after it, a bullet: the bound of the three questions (U-0041), measured by make bench (tests/bench/questions.py, the target in mk/python.mk) as above, with the three medians of the run on 1,500 files the close of the Task of the target quotes (uv run fgraph show U-0041), its date and the commit it ran on. If grep -n 'U-0041' of the two files finds another line when this Task runs, make it true and say so. Out of bounds: every file but README.md and docs/domain-model.md."
+check = "grep -q 'make bench' README.md && grep -q 'make bench' docs/domain-model.md && grep -q 'BENCH_MEDIAN_MAX_MS' docs/domain-model.md"
+expected_output = "changed: README.md, in the section Develop, lists make bench with what it times, its bound BENCH_MEDIAN_MAX_MS, set by the developer from the first run after U-0047, in one process on a synthetic record of 1,500 files, run by hand and not of make check; docs/domain-model.md, after the bullets of fgraph about --through, says the same with the medians the close of the Task of the target recorded"
 created = 2026-11-25 10:49:32+00:00
+started = 2026-12-01 19:01:18+00:00
+completed = 2026-12-01 19:18:44+00:00
+commit = "1b1d7356170e1662d301ec0dd57592a33c388588"
+
+[[tasks]]
+id = "T-0988"
+state = "completed"
+title = "Rename BOUND_MS of mk/python.mk -> BENCH_MEDIAN_MAX_MS, the most milliseconds make bench allows for the median of each question"
+description = "On the developer's word of 2026-12-01 (use a more descriptive name about who bounds what): one file, mk/python.mk. After T-0827 is completed, rename the variable BOUND_MS to BENCH_MEDIAN_MAX_MS at each of its places in mk/python.mk -- its ?= line with the value T-0827 set, its comment lines, the recipe of bench (--bound-ms $(BENCH_MEDIAN_MAX_MS)) and the log_done line -- and say in the comment that it is the most milliseconds make bench allows for the median of each of the three questions. The flag --bound-ms of tests/bench/questions.py (T-0824, completed) stays. Work this Task before T-0828, whose docs name BENCH_MEDIAN_MAX_MS. Red: run the check first and see it exit non-zero. Out of bounds: every file but mk/python.mk."
+check = "grep -q '^BENCH_MEDIAN_MAX_MS ?=' mk/python.mk && ! grep -qw BOUND_MS mk/python.mk && make bench BENCH_FILES=50 BENCH_TIMES=1 BENCH_MEDIAN_MAX_MS=600000"
+expected_output = "changed: mk/python.mk names the bound of make bench BENCH_MEDIAN_MAX_MS, with its value and its comment lines as T-0827 left them, the recipe passing it to --bound-ms; no BOUND_MS is left in mk/python.mk; make bench takes BENCH_MEDIAN_MAX_MS on the command line"
+created = 2026-12-01 18:07:49+00:00
+started = 2026-12-01 18:32:41+00:00
+completed = 2026-12-01 19:01:07+00:00
+commit = "257f9e5e9f211c3f97b30345c19f5a6479a9e59a"
 
 [[knowledge]]
 kind = "decision"
@@ -74,3 +100,56 @@ noted = 2026-12-01 11:05:54+00:00
 supersedes = [
     "U-0041#2",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "On the developer's word of 2026-12-01: the make variable BOUND_MS is named BENCH_MEDIAN_MAX_MS, the most milliseconds make bench allows for the median of each question, and its value is set by rule, 1.5 times the slowest median of the first run on 1,500 files, rounded up; T-0827 no longer halts for it. The flag --bound-ms of tests/bench/questions.py (T-0824, completed) stays."
+noted = 2026-12-01 18:07:11+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "On the developer's word of 2026-12-01: T-0827 sets BOUND_MS by rule, 1.5 times the slowest median of the first run on 1,500 files rounded up, and no longer halts; its check and output keep the name BOUND_MS, since a started Task's check is amended in Backlog alone, and the rename to BENCH_MEDIAN_MAX_MS is a Task of its own."
+noted = 2026-12-01 18:07:45+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "T-0827 of U-0041 names the rename Task T-0988; the amend before misnamed it T-0989."
+noted = 2026-12-01 18:08:02+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-01 (use 1.5x the slowest median and a more descriptive name about who bounds what): the bound of make bench is 1.5 times the slowest of the three medians of the first run on 1,500 files after U-0047, rounded up to a whole millisecond, set by T-0827 with no halt; the make variable is named BENCH_MEDIAN_MAX_MS, the most milliseconds make bench allows for the median of each question, renamed from BOUND_MS by T-0988 before T-0828."
+noted = 2026-12-01 18:08:22+00:00
+
+[[progress]]
+text = "red: exit 1 (6 errors and 1 failure, each NotImplementedError from the synthetic_record stub; the check ran as bash -c)"
+noted = 2026-12-01 17:32:20+00:00
+task = "T-0823"
+
+[[progress]]
+text = "red: exit 1 (5 failures, each NotImplementedError from the timed_line and main stubs; the check ran as bash -c)"
+noted = 2026-12-01 17:48:43+00:00
+task = "T-0824"
+
+[[progress]]
+text = "red: exit 2 (no target bench yet, make bench BENCH_FILES=50 BENCH_TIMES=1 BOUND_MS=600000 said No rule to make target 'bench'); the check passed after the target was added; the 1,500-file by-hand run is in progress with BOUND_MS=600000"
+noted = 2026-12-01 18:08:43+00:00
+task = "T-0827"
+
+[[progress]]
+text = "make bench by hand on 1,500 files, 100 runs each, bound 600000 ms (2026-12-01): \"waits for  median 1258.2 ms of 100 runs  bound 600000.0 ms\" / \"touched  median 1828.2 ms of 100 runs  bound 600000.0 ms\" / \"rules  median 2261.9 ms of 100 runs  bound 600000.0 ms\". Slowest median 2261.9 ms x 1.5 = 3392.85, rounded up: BOUND_MS set to 3393 by the rule of 2026-12-01 (no halt)."
+noted = 2026-12-01 18:12:49+00:00
+
+[[progress]]
+text = "T-0827 check rerun with BOUND_MS ?= 3393 (BENCH_FILES=50, BENCH_TIMES=1, BOUND_MS=600000): three lines printed, exit 0; make check exit 0, 6354 passed."
+noted = 2026-12-01 18:31:54+00:00
+
+[[progress]]
+text = "red: exit 1 (no BENCH_MEDIAN_MAX_MS line in mk/python.mk yet; the check ran as bash -c)"
+noted = 2026-12-01 18:33:01+00:00
+task = "T-0988"
+
+[[progress]]
+text = "red: exit 1 (README.md and docs/domain-model.md hold no make bench line yet, and docs/domain-model.md no BENCH_MEDIAN_MAX_MS; the check ran as bash -c)"
+noted = 2026-12-01 19:01:26+00:00
+task = "T-0828"

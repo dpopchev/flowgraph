@@ -52,3 +52,8 @@ mark = "open"
 text = "red: exit 0 (check); under --runxfail the three tests fail: status 2, empty output, error output 'unrecognized arguments: --version'"
 noted = 2026-12-01 05:32:13+00:00
 task = "T-0921"
+
+[[progress]]
+text = "red: exit 1 (tests/parser/test_version_option.py: 3 failed, 2 passed; tests/functional/test_version_option.py: run() got an unexpected keyword argument 'version')"
+noted = 2026-12-01 05:41:45+00:00
+task = "T-0922"

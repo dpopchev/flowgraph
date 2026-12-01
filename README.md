@@ -1404,6 +1404,8 @@ fgraph config show
 # development.approver = "agent"
 # delivery.push = false
 # delivery.tag = "none"
+# limits.started = none
+# limits.agent = none
 # archive.board = none
 # status.backlog = 1
 # status.in-progress = "all"
@@ -1476,6 +1478,8 @@ fgraph config show
 # development.approver = "agent"
 # delivery.push = false
 # delivery.tag = "none"
+# limits.started = none
+# limits.agent = none
 # archive.board = none
 # status.backlog = 1
 # status.in-progress = "all"
@@ -1500,6 +1504,8 @@ so `fgraph config set development.gate true` names the command `true`:
 | `development.approver` | `agent` or `developer`                                     | `fgraph config set development.approver developer` |
 | `delivery.push`        | `true` or `false`                                          | `fgraph config set delivery.push true`            |
 | `delivery.tag`         | `feature-close`, `close` or `none`                         | `fgraph config set delivery.tag close`            |
+| `limits.started`       | a whole number of 1 or more                                | `fgraph config set limits.started 2`              |
+| `limits.agent`         | a whole number of 1 or more                                | `fgraph config set limits.agent 1`                |
 | `archive.board`        | the path of the `.board/` of board 1                       | `fgraph config set archive.board .board`          |
 | `status.backlog`       | a whole number of 1 or more, or `all`                      | `fgraph config set status.backlog 3`              |
 | `status.in-progress`   | a whole number of 1 or more, or `all`                      | `fgraph config set status.in-progress all`        |
@@ -2956,6 +2962,20 @@ fgraph start S-0002
 
 fgraph start S-0003
 # fgraph: error: S-0003 cannot start: development.parallel = 2, started already: S-0001, S-0002
+```
+
+Two keys of `[limits]` refuse a start or a hand the same way, with exit 2 and
+nothing written: `limits.started` is the most work items started at once, a
+blocked one not counted, whether the development is on or off, and
+`limits.agent` is the most work items in progress one agent holds. Neither has
+a default.
+
+```sh
+fgraph start S-0003
+# fgraph: error: S-0003 cannot start: limits.started = 2, started already: S-0001, S-0002
+
+fgraph hand S-0002 --agent sonnet-a1
+# fgraph: error: S-0002 cannot be handed to sonnet-a1: limits.agent = 1, held already: S-0001
 ```
 
 The completion of S-0001 starts the next one by itself (above), beside those

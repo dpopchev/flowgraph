@@ -3374,6 +3374,18 @@ development too.
   above 1 is refused naming both keys, with the line `development.parallel is
   2 while development.mode is trunk: the trunk holds one started work item at
   a time`.
+- `[limits] started` is the most work items in the state started at once, a
+  blocked one not counted, read with the development on or off; `[limits]
+  agent` is the most work items in progress one agent holds, one number for
+  every agent. Neither has a default. A start is checked against both, after
+  `development.parallel`, the start of a Feature and the next work item a
+  completion starts too, and a hand against `limits.agent`. The refusal is one
+  line, exit 2, nothing written: `S-0003 cannot start: limits.started = 2,
+  started already: S-0001, S-0002` and `S-0002 cannot be handed to sonnet-a1:
+  limits.agent = 1, held already: S-0001`. An unblock is not checked, and
+  `fgraph status` counts what can start by `development.parallel` alone. The
+  model is `Limits` of `src/flowgraph/record/limits.py` and the checks are
+  `src/flowgraph/development/limits.py` (S-0191).
 - With the development on and `parallel` set, the start of a work item in
   Backlog is refused with exit 2, nothing written and no branch made, when
   that many work items are started already. The refusal names the key,

@@ -50,7 +50,7 @@ from flowgraph.item import (
 from flowgraph.item.file_refusal import file_refusal
 from flowgraph.parent import FeatureId, FeatureIdError, feature_id_text, parse_feature_id
 from flowgraph.record import ITEMS
-from flowgraph.record.parse_memo import parse_toml
+from flowgraph.record.parse_memo import Parse
 
 
 class FeatureNotFoundError(Exception):
@@ -73,7 +73,7 @@ def feature_file(record: Path, feature_id: FeatureId) -> Path:
     return record / ITEMS / f"{feature_id_text(feature_id)}.toml"
 
 
-def _read_file(path: Path) -> FeatureState:
+def _read_file(path: Path, parse: Parse) -> FeatureState:
     """The Feature one file holds, built through its constructor and its moves.
 
     A file without a state line, as every one written before a Feature had a state, holds a
@@ -82,7 +82,7 @@ def _read_file(path: Path) -> FeatureState:
     take is refused in one line, the first such error; a time with no offset is refused so.
     """
     try:
-        written = parse_toml(path.read_text(encoding="utf-8"))
+        written = parse(path.read_text(encoding="utf-8"))
         held = HELD_FEATURE.validate_python({"state": IN_BACKLOG, **written})
         commit = evidence_written(held.commit if isinstance(held, CompletedFeatureFile) else "")
     except ValidationError as error:
@@ -142,7 +142,7 @@ def _moves_primitives(feature: FeatureState) -> dict[str, object]:
             assert_never(unreachable)
 
 
-def read_feature(record: Path, feature_id: FeatureId) -> FeatureState:
+def read_feature(record: Path, feature_id: FeatureId, parse: Parse = tomllib.loads) -> FeatureState:
     """Adapter: the Feature of that id in the record, whole.
 
     Raises FeatureNotFoundError when the record holds no such Feature and FeatureFileError when
@@ -151,7 +151,7 @@ def read_feature(record: Path, feature_id: FeatureId) -> FeatureState:
     path = feature_file(record, feature_id)
     if not path.is_file():
         raise FeatureNotFoundError(feature_id)
-    feature = _read_file(path)
+    feature = _read_file(path, parse)
     if feature_id_text(feature.id) != path.stem:
         held = feature_id_text(feature.id)
         raise FeatureFileError(f"{path} holds no Feature: its id is {held}, not {path.stem}")
@@ -189,6 +189,6 @@ def write_feature(record: Path, feature: FeatureState) -> None:
     write_checked(
         path,
         primitives,
-        lambda beside: _read_file(beside) == feature,
+        lambda beside: _read_file(beside, tomllib.loads) == feature,
         FeatureMismatchError(f"{path}: the Feature written reads back different"),
     )

@@ -1,16 +1,54 @@
-"""The parse memo of U-0047: a text is parsed once in a run, and again in the next."""
+"""The parse memo of U-0047: one memo parses a text once; a store reads through the parse given."""
 
 import tomllib
 from copy import deepcopy
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from flowgraph.record.parse_memo import parse_toml, per_run
-from flowgraph.term import make_term, read_term, write_term
+from flowgraph.cli import run
+from flowgraph.parent import parse_feature_id
+from flowgraph.record.parse_memo import Parse, make_memo
+from flowgraph.record.store import open_files
+from flowgraph.story import STORY
+from flowgraph.term import read_term
+from flowgraph.work_item import parse_work_item_id
+
+pytestmark = pytest.mark.edge
 
 TEXT = 'name = "gate"\n'
+NOW = datetime(2026, 1, 1, tzinfo=UTC)
+CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
+STEPS = [
+    ["add", "feature", "a feature title", "--criterion", "a developer sees it"],
+    ["add", "term", "gate", "--means", "a check before a landing"],
+    ["add", "story", "a story", *CRITERION, "--parent", "F-0001"],
+    ["add", "task", "a task", "--parent", "S-0001", "--output", "an output"],
+    ["add", "story", "another story", *CRITERION, "--parent", "F-0001"],
+    ["reorder", "S-0002", "--before", "S-0001"],
+]
+ERRORS = "the setup of the record must succeed"
+
+
+@pytest.fixture
+def record(tmp_path: Path) -> Path:
+    """A record in tmp_path: a Feature, a term, two Stories, one with a Task, and the queue."""
+    (tmp_path / ".fgraph").mkdir()
+    for step in STEPS:
+        status = run(
+            step,
+            tmp_path,
+            Path.is_dir,
+            lambda _: None,
+            lambda _: None,
+            open_store=open_files,
+            open_git=lambda _: None,
+            now=lambda: NOW,
+        )
+        assert status == 0, ERRORS
+    return tmp_path / ".fgraph"
 
 
 @pytest.fixture
@@ -27,65 +65,95 @@ def calls(monkeypatch: pytest.MonkeyPatch) -> list[str]:
     return seen
 
 
-def test_a_text_is_parsed_once_in_a_run(calls: list[str]) -> None:
-    @per_run
-    def run() -> None:
-        parse_toml(TEXT)
-        parse_toml(TEXT)
+def recording(seen: list[str]) -> Parse:
+    """A parse that notes each text it is given, then parses it."""
 
-    run()
+    def parse(text: str) -> dict[str, Any]:
+        seen.append(text)
+        return tomllib.loads(text)
+
+    return parse
+
+
+def text_of(record: Path, name: str) -> str:
+    """The text of the file of that name in the record."""
+    return (record / name).read_text(encoding="utf-8")
+
+
+def test_a_text_is_parsed_once_by_one_memo(calls: list[str]) -> None:
+    parse = make_memo()
+    parse(TEXT)
+    parse(TEXT)
     assert calls == [TEXT]
 
 
-def test_a_changed_text_is_parsed_anew_in_a_run(calls: list[str]) -> None:
-    @per_run
-    def run() -> None:
-        parse_toml(TEXT)
-        parse_toml(TEXT + 'other = "x"\n')
-
-    run()
+def test_a_changed_text_is_parsed_anew_by_one_memo(calls: list[str]) -> None:
+    parse = make_memo()
+    parse(TEXT)
+    parse(TEXT + 'other = "x"\n')
     assert len(calls) == 2
 
 
 def test_the_parse_is_what_tomllib_gives(calls: list[str]) -> None:
-    assert per_run(parse_toml)(TEXT) == {"name": "gate"}
+    assert make_memo()(TEXT) == {"name": "gate"}
 
 
-def test_the_next_run_parses_again(calls: list[str]) -> None:
-    run = per_run(parse_toml)
-    run(TEXT)
-    run(TEXT)
+def test_a_new_memo_parses_again(calls: list[str]) -> None:
+    make_memo()(TEXT)
+    make_memo()(TEXT)
     assert len(calls) == 2
 
 
-def test_a_run_inside_a_run_has_a_memo_of_its_own(calls: list[str]) -> None:
-    inner = per_run(parse_toml)
-
-    @per_run
-    def outer() -> None:
-        parse_toml(TEXT)
-        inner(TEXT)
-
-    outer()
-    assert len(calls) == 2
+def test_two_stores_opened_with_one_memo_parse_a_file_once(record: Path, calls: list[str]) -> None:
+    parse = make_memo()
+    open_files(record, parse=parse).terms.load_term("gate")
+    open_files(record, parse=parse).terms.load_term("gate")
+    assert len(calls) == 1
 
 
-def test_outside_a_run_every_call_parses(calls: list[str]) -> None:
-    parse_toml(TEXT)
-    parse_toml(TEXT)
-    assert len(calls) == 2
+def test_a_reader_leaves_the_parse_it_was_given_as_it_was(record: Path) -> None:
+    parse = make_memo()
+    before = deepcopy(parse(text_of(record, "terms/gate.toml")))
+    read_term(record, "gate", parse=parse)
+    assert parse(text_of(record, "terms/gate.toml")) == before
 
 
-def test_a_reader_leaves_the_parse_it_was_given_as_it_was(tmp_path: Path) -> None:
-    term = make_term("gate", "a check", datetime(2026, 1, 1, tzinfo=UTC))
-    (tmp_path / "terms").mkdir()
-    write_term(tmp_path, term)
-    text = (tmp_path / "terms" / "gate.toml").read_text(encoding="utf-8")
+class TestOpenFilesReadsThroughTheParseGiven:
+    """Each read of a store of open_files parses the file it reads through the parse given."""
 
-    @per_run
-    def run() -> bool:
-        before = deepcopy(parse_toml(text))
-        read_term(tmp_path, "gate")
-        return parse_toml(text) == before
+    def test_load_work_item(self, record: Path) -> None:
+        seen: list[str] = []
+        store = open_files(record, parse=recording(seen))
+        store.load_work_item(parse_work_item_id(STORY, "S-0001"))
+        assert text_of(record, "items/S-0001.toml") in seen
 
-    assert run()
+    def test_find_work_item_detail(self, record: Path) -> None:
+        seen: list[str] = []
+        store = open_files(record, parse=recording(seen))
+        store.find_work_item_detail(parse_work_item_id(STORY, "S-0001"))
+        assert text_of(record, "items/S-0001.toml") in seen
+
+    def test_find_work_item_rows(self, record: Path) -> None:
+        seen: list[str] = []
+        open_files(record, parse=recording(seen)).find_work_item_rows(STORY)
+        assert text_of(record, "items/S-0001.toml") in seen
+
+    def test_find_task_ids(self, record: Path) -> None:
+        seen: list[str] = []
+        open_files(record, parse=recording(seen)).find_task_ids()
+        assert text_of(record, "items/S-0001.toml") in seen
+
+    def test_load_feature(self, record: Path) -> None:
+        seen: list[str] = []
+        open_files(record, parse=recording(seen)).features.load_feature(parse_feature_id("F-0001"))
+        assert text_of(record, "items/F-0001.toml") in seen
+
+    def test_load_term(self, record: Path) -> None:
+        seen: list[str] = []
+        open_files(record, parse=recording(seen)).terms.load_term("gate")
+        assert text_of(record, "terms/gate.toml") in seen
+
+    def test_load_queue(self, record: Path) -> None:
+        seen: list[str] = []
+        open_files(record, parse=recording(seen)).load_queue()
+        assert text_of(record, "queue.toml") in seen

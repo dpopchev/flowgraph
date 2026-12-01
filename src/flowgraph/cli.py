@@ -51,7 +51,7 @@ from flowgraph.record import (
 )
 from flowgraph.record.init import MakeDir, RemoveDir, init_record
 from flowgraph.record.lock import LockRecord
-from flowgraph.record.parse_memo import per_run
+from flowgraph.record.parse_memo import make_memo
 from flowgraph.record.store import OpenStore, Store, open_files
 from flowgraph.relation.read import check_relations
 from flowgraph.status.terminal import Height, Width, no_terminal
@@ -61,7 +61,6 @@ from flowgraph.watch_shell import Write, watch_frames
 __all__ = ["Store", "open_files", "open_git", "read_config", "record_named", "run", "run_gate"]
 
 
-@per_run
 def run(
     argv: Sequence[str],
     cwd: Path,
@@ -109,10 +108,13 @@ def run(
     `development.branch_max`: said, never refused. A write takes the lock of its record through
     lock_record before it reads, the default takes none, and a write not given it in time fails with
     2. mcp and --version need no record: mcp serves the commands as tools through serve, --version
-    answers through version, the version of the wheel; each default serves or reads none. Each
-    call keeps the parse of each file of the record in memory until it returns (per_run), so a
-    file is parsed once; the call of a tool of mcp is a run, with a memo of its own.
+    answers through version, the version of the wheel; each default serves or reads none. Handed
+    open_files itself (checked by identity), a call opens every store with one memo of make_memo,
+    so a file is parsed once; the call of a tool of mcp is a run, with a memo of its own. Any
+    other open_store, as a fake, is used as given.
     """
+    if open_store is open_files:
+        open_store = partial(open_files, parse=make_memo())
     command_line = build_command_line()
     parser = command_line.parser
     asked = help_asked(argv, command_line)

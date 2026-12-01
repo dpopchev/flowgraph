@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 from flowgraph.item import write_checked
 from flowgraph.item.file_refusal import file_refusal
 from flowgraph.parent import FeatureIdError, parse_feature_id
-from flowgraph.record.parse_memo import parse_toml
+from flowgraph.record.parse_memo import Parse
 from flowgraph.record.queue import Placed, Queue, QueueError, make_queue, placed_text
 from flowgraph.work_item import Kind, WorkItemIdError, parse_work_item_id
 
@@ -50,34 +50,34 @@ def _id_placed(text: str, kinds: Sequence[Kind]) -> Placed:
         raise QueueError(f"{text!r} is no {nouns} or Feature id") from None
 
 
-def _queue_held(content: str, kinds: Sequence[Kind]) -> Queue:
+def _queue_held(content: str, kinds: Sequence[Kind], parse: Parse) -> Queue:
     """The queue the content of a queue file holds, built through its constructor.
 
     Raises tomllib.TOMLDecodeError, ValidationError or QueueError when it holds none.
     """
-    held = _QueueFile.model_validate(parse_toml(content))
+    held = _QueueFile.model_validate(parse(content))
     return make_queue(_id_placed(text, kinds) for text in held.backlog)
 
 
-def _read_file(path: Path, kinds: Sequence[Kind]) -> Queue:
+def _read_file(path: Path, kinds: Sequence[Kind], parse: Parse) -> Queue:
     """The queue one file holds; raises QueueFileError naming it, a refused key in one line."""
     content = path.read_text(encoding="utf-8")
     try:
-        return _queue_held(content, kinds)
+        return _queue_held(content, kinds, parse)
     except ValidationError as error:
         raise QueueFileError(f"{path} holds no queue: {file_refusal(error)}") from error
     except (tomllib.TOMLDecodeError, QueueError) as error:
         raise QueueFileError(f"{path} holds no queue: {error}") from error
 
 
-def read_queue(record: Path, kinds: Sequence[Kind]) -> Queue:
+def read_queue(record: Path, kinds: Sequence[Kind], parse: Parse = tomllib.loads) -> Queue:
     """Adapter: the queue of the record, its ids those of the kinds given.
 
     A record without a queue file holds the empty queue. Raises QueueFileError naming the file
     when it does not hold a queue.
     """
     path = record / QUEUE
-    return _read_file(path, kinds) if path.is_file() else make_queue([])
+    return _read_file(path, kinds, parse) if path.is_file() else make_queue([])
 
 
 def write_queue(record: Path, kinds: Sequence[Kind], queue: Queue) -> None:
@@ -91,6 +91,6 @@ def write_queue(record: Path, kinds: Sequence[Kind], queue: Queue) -> None:
     write_checked(
         path,
         {"backlog": [placed_text(placed) for placed in queue.placed]},
-        lambda beside: _read_file(beside, kinds) == queue,
+        lambda beside: _read_file(beside, kinds, tomllib.loads) == queue,
         QueueMismatchError(f"{path}: the queue written reads back different"),
     )

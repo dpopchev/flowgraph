@@ -15,13 +15,15 @@ expected = "--not-named lists other.txt, or commit or land refuses or warns, nam
 
 [[tasks]]
 id = "T-0937"
-state = "started"
+state = "completed"
 title = "Add tests/functional/test_commit_checkout_dirty.py, failing on the decision of B-0049"
 description = "The decision of the developer of 2026-11-30 on B-0049: fgraph commit names a dirty path of the checkout of main by a warning, one line on the error output, exit 0, the commit made. One new file, no source change: tests/functional/test_commit_checkout_dirty.py (about 150 lines), functional as its pytestmark, one assert per test, on a real git repository in a temporary directory with the development on, never a faked git, the identity of its commits from the environment. Copy IDENTITY, Outcome, fgraph, git, started_task, changed, commit, MESSAGE and the environment fixture of tests/functional/test_commit_task.py. The fixture: worktree = started_task(tmp_path, 'changed: src/named.py'); in the checkout tmp_path / 'project' write other.txt, git add it and commit it on main, then write it again with another text and commit nothing; changed(worktree, 'src/named.py'). WARNING = 'fgraph: warning: the checkout of main holds changes not committed: {files} -- the commit of T-0001 leaves them where they are\\n'. XFAIL = pytest.mark.xfail(strict=True, reason='B-0049: fgraph commit says nothing of a dirty file of the checkout of main'). Red tests under XFAIL, commit run in the worktree: (1) (status, err) == (0, WARNING with other.txt); (2) with a new file new.txt written in the checkout too, which git neither tracks nor ignores, err == WARNING with 'new.txt, other.txt'. Guards, no mark, each passing today: (a) out == 'committed T-0001 of S-0001 at <sha>\\n', the sha read by git rev-parse HEAD of the worktree; (b) git show --name-only --format= HEAD of the worktree == 'src/named.py'; (c) git status --porcelain of the checkout after the commit == 'M other.txt' (the helper git strips its output); (d) with a clean checkout err == ''; (e) with a .gitignore holding local/ committed on main and local/notes.txt written in the checkout, nothing else changed there, err == ''. If a guard fails on its first run, stop and say which. Existing tests: none changes. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_commit_checkout_dirty.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_commit_checkout_dirty.py"
 expected_output = "created: tests/functional/test_commit_checkout_dirty.py states that, S-0001 started in its worktree with T-0001 started and naming src/named.py, and other.txt, a tracked file of the checkout of main, changed there and not committed, fgraph commit T-0001 run in the worktree exits 0 with the one line fgraph: warning: the checkout of main holds changes not committed: other.txt -- the commit of T-0001 leaves them where they are on the error output; and, as guards, that the commit is made and holds src/named.py alone, that other.txt stays as it was changed, and that a clean checkout and a path git ignores there say nothing. Each red test carries a strict xfail naming B-0049"
 created = 2026-11-30 12:04:46+00:00
 started = 2026-12-01 11:16:14+00:00
+completed = 2026-12-01 11:29:58+00:00
+commit = "655924ecf5b3a8fc506cada6f64ca702742b47b5"
 
 [[tasks]]
 id = "T-0938"

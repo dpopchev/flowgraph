@@ -9,6 +9,7 @@ started = 2026-12-01 19:00:21+00:00
 agent = "sonnet-q0003"
 progress = [
     { text = "red: exit 1", noted = 2026-12-01 19:01:15+00:00, task = "T-0739" },
+    { text = "red: exit 1", noted = 2026-12-01 19:21:03+00:00, task = "T-0740" },
 ]
 
 [criterion]

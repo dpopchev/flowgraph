@@ -1068,7 +1068,13 @@ Task started`; a blank message, with `message is empty`; a record outside a git 
 `T-0001 has no files to commit: the record is not inside a git work tree`; and, run on main for
 a Task whose work item has a worktree, in the words of the block of a Task, `S-0001 is started:
 its Tasks are written in its worktree, <worktree>`. The command is `commit_task` of
-`src/flowgraph/development/commit_task.py`.
+`src/flowgraph/development/commit_task.py`. A commit made off main also reads the checkout of
+main: the files it holds changed and not committed, those under the directory of the record left
+out, are named by one warning line, `fgraph: warning: the checkout of main holds changes not
+committed: <files> -- the commit of T-0001 leaves them where they are`, exit 0 and the commit
+made; a path git ignores is never named. The read is `dirty_checkout` of
+`src/flowgraph/development/checkout_dirty.py`, the files `uncommitted_files` lists in the work
+tree on main; it is asked only off main (B-0049).
 
 ## Goal
 

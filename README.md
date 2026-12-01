@@ -321,6 +321,17 @@ fgraph complete T-0001 --commit 3e9ae5c
 # fgraph: error: T-0001 cannot commit: its brief does not name other.txt -- nothing is committed; take each back or have the brief name it
 ```
 
+A commit made in the worktree of a work item also reads the checkout of main: each file changed
+and not committed there, never a path git ignores and never a file of the record, is named by
+one warning line on the error output, exit 0, the commit made as before. Under the trunk the
+checkout is the tree of the commit and nothing is said.
+
+```sh
+fgraph commit T-0001 --message 'fix: name the gate'
+# committed T-0001 of S-0001 at 3e9ae5c...
+# fgraph: warning: the checkout of main holds changes not committed: other.txt -- the commit of T-0001 leaves them where they are
+```
+
 `fgraph goal F-0001` prints one `/goal` line for a developer to paste into Claude
 Code, naming the work items of the Feature in Backlog in the order they start. It
 reads the record and writes nothing, and fgraph never sets the goal itself. The ids,
@@ -423,7 +434,8 @@ a work item is read whole with the tool show. Beside them, the moves of fgraph m
 are start, hand, block, unblock, note, commit (directory, id, message) and complete, each called in
 the directory its command is run in, main for the start of a work item, its worktree for its Tasks.
 The commit runs `fgraph commit` in the worktree the call names and answers with its line, which ends
-with the sha the tool complete takes.
+with the sha the tool complete takes; the warning of a dirty checkout of main follows the line as a
+second text.
 The id of the tool start is optional:
 with no id the tool start takes the first line of the Backlog that can start, as `fgraph start --agent NAME` does, and answers with the line that names it; the status tool holds `next_to_start`, the line it would take.
 A coordinator lands a work item and answers its closing with the tools land and verify, run

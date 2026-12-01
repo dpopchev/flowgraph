@@ -15,30 +15,39 @@ expected = "--not-named lists other.txt, or commit or land refuses or warns, nam
 
 [[tasks]]
 id = "T-0937"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_commit_checkout_dirty.py, failing on the decision of B-0049"
 description = "The decision of the developer of 2026-11-30 on B-0049: fgraph commit names a dirty path of the checkout of main by a warning, one line on the error output, exit 0, the commit made. One new file, no source change: tests/functional/test_commit_checkout_dirty.py (about 150 lines), functional as its pytestmark, one assert per test, on a real git repository in a temporary directory with the development on, never a faked git, the identity of its commits from the environment. Copy IDENTITY, Outcome, fgraph, git, started_task, changed, commit, MESSAGE and the environment fixture of tests/functional/test_commit_task.py. The fixture: worktree = started_task(tmp_path, 'changed: src/named.py'); in the checkout tmp_path / 'project' write other.txt, git add it and commit it on main, then write it again with another text and commit nothing; changed(worktree, 'src/named.py'). WARNING = 'fgraph: warning: the checkout of main holds changes not committed: {files} -- the commit of T-0001 leaves them where they are\\n'. XFAIL = pytest.mark.xfail(strict=True, reason='B-0049: fgraph commit says nothing of a dirty file of the checkout of main'). Red tests under XFAIL, commit run in the worktree: (1) (status, err) == (0, WARNING with other.txt); (2) with a new file new.txt written in the checkout too, which git neither tracks nor ignores, err == WARNING with 'new.txt, other.txt'. Guards, no mark, each passing today: (a) out == 'committed T-0001 of S-0001 at <sha>\\n', the sha read by git rev-parse HEAD of the worktree; (b) git show --name-only --format= HEAD of the worktree == 'src/named.py'; (c) git status --porcelain of the checkout after the commit == 'M other.txt' (the helper git strips its output); (d) with a clean checkout err == ''; (e) with a .gitignore holding local/ committed on main and local/notes.txt written in the checkout, nothing else changed there, err == ''. If a guard fails on its first run, stop and say which. Existing tests: none changes. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_commit_checkout_dirty.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_commit_checkout_dirty.py"
 expected_output = "created: tests/functional/test_commit_checkout_dirty.py states that, S-0001 started in its worktree with T-0001 started and naming src/named.py, and other.txt, a tracked file of the checkout of main, changed there and not committed, fgraph commit T-0001 run in the worktree exits 0 with the one line fgraph: warning: the checkout of main holds changes not committed: other.txt -- the commit of T-0001 leaves them where they are on the error output; and, as guards, that the commit is made and holds src/named.py alone, that other.txt stays as it was changed, and that a clean checkout and a path git ignores there say nothing. Each red test carries a strict xfail naming B-0049"
 created = 2026-11-30 12:04:46+00:00
+started = 2026-12-01 11:16:14+00:00
+completed = 2026-12-01 11:29:58+00:00
+commit = "655924ecf5b3a8fc506cada6f64ca702742b47b5"
 
 [[tasks]]
 id = "T-0938"
-state = "backlog"
+state = "completed"
 title = "Warn at fgraph commit: commit_task of src/flowgraph/development/commit_task.py -> names the dirty paths of the checkout of main"
 description = "THE READ, shared with B-0050 and B-0051, whichever lands first adds it: dirty_checkout(record: Path, open_git: OpenGit) -> list[str] of src/flowgraph/development/checkout_dirty.py, with tests/development/checkout_dirty/test_dirty_checkout.py. Run test -f src/flowgraph/development/checkout_dirty.py in the worktree first. If it is there, use it as it is and change neither file; if what it takes or answers is not what is said here, stop and say so. If it is not there, add both files in this Task, red first (a typed stub raising NotImplementedError, the tests failing for their own reason, then the body). What it answers: the files changed and not committed in the checkout of main, as paths from its top, in the order uncommitted_files of the WorkTree gives them (a tracked file changed, staged or not, and a new file git does not ignore), those under the directory of the record left out by outside_record of src/flowgraph/development/named_files.py; the checkout of main is the work tree open_git gives for the record when its current_branch() is main (MAIN of src/flowgraph/development/branch.py), else the work tree open_git gives for the path its find_worktree(MAIN) answers; [] when the record is outside a git work tree, when no work tree is on main and when open_git gives none for that path. It reads and never writes. Its tests, view as their pytestmark, one assert each, the work trees faked as listing of tests/brief/test_not_named.py fakes one: the files of a work tree on main; a file under the directory of the record left out; from a work tree on wi/S-0001-a the files of the work tree of main, not its own; no work tree on main; none opened at that path; a record outside a git work tree. THE CHANGE, three more files. src/flowgraph/development/commit_task.py: when the work tree of the record is not on main (the commit runs in the worktree of a work item), commit_task asks dirty_checkout(record, open_git) before it commits and, when it answers a file, says Said(<the line of the commit as today>, 'fgraph: warning: the checkout of main holds changes not committed: <files joined by a comma and a space> -- the commit of <task> leaves them where they are\\n'); on main, as under the trunk, it asks nothing and warns nothing; the commit, its line and every refusal stay as they are; the module docstring says it. tests/development/commit_task/test_commit_task.py: its helper work_tree gives current_branch=never today, so give it a branch; add, one assert each: the warning for one file; two files joined in the order read; a clean checkout warns nothing; on main the checkout is not asked; the line of the commit is the same beside a warning. tests/functional/test_commit_checkout_dirty.py: remove XFAIL and its marks. Red first: remove the marks, see the two tests fail, then the change. src/flowgraph/parser/command.py holds 249 of the 250 lines make lines allows and needs no change: commit_task keeps its five parameters. fgraph mcp passes the error output of a run that exits 0 on as a second text (ran_result of src/flowgraph/mcp/tools.py), so the tool commit carries the warning with no change. Out of bounds: src/flowgraph/development/named_files.py and commit.py (read, not changed), src/flowgraph/parser/, src/flowgraph/mcp/, src/flowgraph/brief/, src/flowgraph/development/land.py, every other test file, the docs."
 check = "uv run pytest tests/functional/test_commit_checkout_dirty.py tests/functional/test_commit_task.py tests/functional/test_mcp_commit.py tests/development/commit_task tests/development/checkout_dirty -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_commit_checkout_dirty.py && grep -q 'dirty_checkout' src/flowgraph/development/commit_task.py && grep -q '^def dirty_checkout' src/flowgraph/development/checkout_dirty.py && make lines && uv run pyright"
 expected_output = "changed: commit_task of src/flowgraph/development/commit_task.py, run in a work tree that is not on main, says as its warning the one line of the decision naming the files dirty_checkout answers, and commits as before; created or found: dirty_checkout of src/flowgraph/development/checkout_dirty.py with tests/development/checkout_dirty/test_dirty_checkout.py; changed: tests/development/commit_task/test_commit_task.py states the warning. No xfail mark is left in tests/functional/test_commit_checkout_dirty.py"
 created = 2026-11-30 12:05:29+00:00
+started = 2026-12-01 11:30:04+00:00
+completed = 2026-12-01 11:46:58+00:00
+commit = "91e735caaed8bc55903e2b4f8a886aac1142ffe6"
 
 [[tasks]]
 id = "T-0939"
-state = "backlog"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say fgraph commit warns of a dirty checkout of main"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Keep the words leaves them where they are on one line in each file: the check greps them. README.md: grep -n 'A changed file the brief does not name refuses the whole commit' finds the passage of fgraph commit: after its sh block add a short passage -- a commit made in the worktree of a work item also reads the checkout of main and names what is changed and not committed there by one warning line on the error output, exit 0, the commit made as before; never a path git ignores, never a file of the record; under the trunk the checkout is the tree of the commit and nothing is said -- with the line as a comment of an sh block. grep -n 'The commit runs `fgraph commit` in the worktree' finds the passage of the tool commit of fgraph mcp: say the warning follows the line of the commit as a second text. docs/domain-model.md: grep -n 'The command is `commit_task`' finds the end of the passage of fgraph commit: add there the same, with the line as commit_task words it, that the read is dirty_checkout of src/flowgraph/development/checkout_dirty.py (the files uncommitted_files lists in the work tree on main, those under the directory of the record left out), that it is asked only off main, and B-0049. If that file already describes dirty_checkout, as a passage of B-0050 or B-0051 landed before, name it and do not describe it twice. If grep -n 'B-0049' of the two files finds another line when this Task runs, make it true and say so. Out of bounds: every file under src/ and tests/."
 check = "grep -q 'leaves them where they are' README.md && grep -q 'leaves them where they are' docs/domain-model.md && grep -q 'development/checkout_dirty.py' docs/domain-model.md"
 expected_output = "changed: README.md, in the passage of fgraph commit, and docs/domain-model.md, in the passage of fgraph commit of its section Brief, say that a commit made in the worktree of a work item names the files changed and not committed in the checkout of main by one warning line on the error output, exit 0, the commit made, with the line, what counts as changed, and dirty_checkout of src/flowgraph/development/checkout_dirty.py"
 created = 2026-11-30 12:06:13+00:00
+started = 2026-12-01 11:47:06+00:00
+completed = 2026-12-01 12:01:10+00:00
+commit = "581502ea7630f18c5295f73669c910ee7657ea46"
 
 [[knowledge]]
 kind = "finding"
@@ -70,3 +79,18 @@ noted = 2026-11-30 14:08:12+00:00
 supersedes = [
     "B-0049#2",
 ]
+
+[[progress]]
+text = "red: exit 0 (2 strict xfail, 5 guards pass)"
+noted = 2026-12-01 11:17:02+00:00
+task = "T-0937"
+
+[[progress]]
+text = "red: exit 1 (2 commit_task warning tests failed before the change; checkout_dirty stub raised NotImplementedError, 6 failed)"
+noted = 2026-12-01 11:33:46+00:00
+task = "T-0938"
+
+[[progress]]
+text = "red: exit 1 (the docs carried no leaves them where they are and no checkout_dirty.py before the edit)"
+noted = 2026-12-01 11:47:51+00:00
+task = "T-0939"

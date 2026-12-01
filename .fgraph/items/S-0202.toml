@@ -9,3 +9,9 @@ created = 2026-12-01 16:04:57+00:00
 given = "a record whose Backlog holds more lines than its top shows, two of them able to start"
 when = "fgraph status or fgraph watch lists the Backlog"
 then = "how many more, how many can start and which is next are each said apart, the truncation and the next kept"
+
+[[knowledge]]
+kind = "finding"
+text = "Open from the request of 2026-12-01: the categories -- one line each for more, can start and next, or the more counted by bucket or by kind; whether watch and status change together."
+noted = 2026-12-01 16:05:40+00:00
+mark = "open"

@@ -10,6 +10,11 @@ agent = "opus-u0047"
 commit = "baf674e7"
 filed_during = "Q-0005"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on 2026-12-01 in one process (the start of the interpreter left out, best of three, load about 1.2), tomllib.loads wrapped before flowgraph is imported so every reader is counted, the code before the merge (8e53a368) against main after it (baf674e7), output sha256 compared. This record, 383 files: status 2.71 -> 1.03 s, most parses of one file 5 -> 1; show S-0122 3.72 -> 0.95 s, 8 -> 1; about backlog 3.93 -> 1.39 s, 8 -> 1. Synthetic record built as Q-0005 did (four shifted copies of every item file), 1,819 files: status 11.71 -> 3.43 s, 5 -> 1; show 14.84 -> 3.52 s, 8 -> 1; about 15.90 -> 4.16 s, 8 -> 1. Every output byte-identical before and after (sha256 08f7c80d0f09, 413094f6f78e, 3dd60b3c5f6b; 8cb164458519 on the synthetic). Each file parsed at most once, each command 2.6x to 4.2x faster: the amended Then holds."
+on = 2026-12-01 17:30:25+00:00
+
 [criterion]
 given = "main after U-0018, where one fgraph status parses each file of this record 4.5 times on average (1,678 parses for 371 files), a show up to 8 and an about up to 16 (5,293 parses for 370 files), measured by Q-0005 on 2026-12-01"
 when = "fgraph status, show and about run on this record and on a synthetic one of 1,759 files"

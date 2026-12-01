@@ -37,12 +37,13 @@ commit = "6fc9d797573d0c4a75f96dfff499c09bdbf808dc"
 
 [[tasks]]
 id = "T-0951"
-state = "backlog"
+state = "started"
 title = "Update README.md and docs/domain-model.md to say a check with a bare -> is refused at the add and the amend"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Keep the words the shell reads a bare -> as a redirection into a file on one line in each file: the check greps reads a bare -> as a redirection. The line to quote, whole: `fgraph: error: a check takes no -> with an expected result: it is one shell command judged by its exit status -- the shell reads a bare -> as a redirection into a file`. README.md: grep -n 'and a blank command is' README.md finds the passage of the check of a Task (With the development on (`development.enabled`), a Task is added with the command that checks it); after the sentence on a blank command say that a check in the form of board 1, a command then -> and an expected result, is refused at `fgraph add task --check` and at `fgraph amend --check` with that line, since the shell would redirect the output into a file and judge the command before the arrow alone; that an arrow inside quotes, as `grep -q 'a -> b' README.md`, is taken; and that a check a record already holds in that form is left as it is, read and run as before. docs/domain-model.md, two places: grep -n 'is refused with exit 2 naming it. With the development off it' docs/domain-model.md finds the passage on the check of a Task added, and grep -n 'Its check follows the add of a Task' docs/domain-model.md the bullet on the check of an amend; say the refusal in the first with its line (B-0046, the decision of the developer of 2026-11-30: refused at the write of a check given, by `check_task_checked` and `check_task_amended` of `src/flowgraph/development/task_check.py`, never by `make_check`, so a file that holds one is still read and its Task still completed on that check), and in the second that an amend that gives such a check is refused the same way while an amend of another part keeps the check the Task had. The row of the table of board 1 (grep -n 'the command before' docs/domain-model.md) is history and stays. If grep -n 'B-0046' of the two files finds another line when this Task runs, make it true and say so."
 check = "grep -q 'reads a bare -> as a redirection' README.md && grep -q 'reads a bare -> as a redirection' docs/domain-model.md"
 expected_output = "changed: README.md, in the passage of the check of a Task, and docs/domain-model.md, where the add of a Task with its check and the amend of its check are described, say a check whose shell words hold a bare -> is refused, exit 2, with its line, that an arrow inside quotes is taken and that a check already in a record is left as it is"
 created = 2026-11-30 12:24:07+00:00
+started = 2026-12-01 06:44:26+00:00
 
 [[knowledge]]
 kind = "finding"

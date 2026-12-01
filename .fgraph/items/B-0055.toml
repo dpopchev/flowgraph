@@ -49,3 +49,8 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: (1) The functional test states three of the twelve readings, all through fgraph brief --format json: the title of a Task (gained), a leading ./ (gained) and a path after an equals sign (lost); the other nine are stated by the unit tests of the second Task. The functional file does not state the gate: fgraph complete is unchanged and tests/functional/test_complete_named_files.py already holds it. (2) The Decision of 2026-11-30 is on U-0029, which the Bug supersedes: the Tasks still cite it by that id; if the coordinator carries it to the Bug, the id in the description of the second Task and in the passage of the docs is the one to change. (3) Consequence seen, no question: under the one rule a directory written with a trailing slash names every file below it, also in a sentence that says to leave it alone, so a brief gains lines under Governed by: on this record 8 live lines govern a path today, 3 under src and 5 under tests."
 noted = 2026-11-30 12:44:34+00:00
 mark = "open"
+
+[[progress]]
+text = "red: exit 0 under the strict xfail marks; with --runxfail the three marked tests fail on their asserts (title not read, ./ not named, --file= named)"
+noted = 2026-12-01 06:49:38+00:00
+task = "T-0952"

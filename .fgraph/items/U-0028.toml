@@ -10,6 +10,11 @@ agent = "haiku-u0028"
 commit = "bbff05d2"
 filed_during = "S-0152"
 
+[verified]
+answer = "yes"
+text = "Run on main at 98b3f6b7 (after the landing bbff05d2 of U-0028): make check exit 0, `6143 passed in 496.20s`, `[DONE] all checks passed`. The source diff of U-0028 changes names and docstrings only (no string literal a command prints), so every command prints what it printed; NONE_MARKED, _marked and the docstrings of top.py, next.py and test_status_start_now.py say can start."
+on = 2026-12-01 07:51:50+00:00
+
 [criterion]
 given = "main, where fgraph status marks no line of the Backlog as able to start since S-0152, and NONE_MARKED of src/flowgraph/status/top.py, eight docstring or code lines of src/flowgraph/status/next.py and the module docstring of tests/functional/test_status_start_now.py still say marked"
 when = "make check runs"

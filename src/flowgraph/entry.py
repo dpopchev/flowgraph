@@ -1,0 +1,52 @@
+"""The entry point of the `fgraph` command: it wires the real effects into flowgraph.cli.run."""
+
+import importlib.metadata
+import sys
+import time
+from datetime import UTC, datetime
+from functools import partial
+from pathlib import Path
+
+from flowgraph.cli import open_files, open_git, read_config, record_named, run, run_gate
+from flowgraph.mcp.stdio import serve_stdio
+from flowgraph.record.lock import lock_files
+from flowgraph.status.terminal import terminal_height, terminal_width
+
+
+def main() -> None:
+    """Run the command in the working directory of the process, on its arguments and streams.
+
+    Each write to stdout is flushed, so a frame of watch reaches a pipe as it is written. A call of
+    a tool of fgraph mcp is a run on these same effects, given its own two streams.
+    """
+    fgraph = partial(
+        run,
+        is_dir=Path.is_dir,
+        open_store=open_files,
+        open_git=open_git,
+        now=lambda: datetime.now(UTC),
+        wait=time.sleep,
+        load_config=read_config,
+        run_gate=run_gate,
+        run_check=run_gate,
+        make_dir=Path.mkdir,
+        remove_dir=Path.rmdir,
+        find_named=record_named,
+        lock_record=partial(lock_files, wait=time.sleep),
+        version=partial(importlib.metadata.version, "flowgraph"),
+    )
+    sys.exit(
+        fgraph(
+            sys.argv[1:],
+            Path.cwd(),
+            write=partial(print, end="", flush=True),
+            write_error=sys.stderr.write,
+            width=terminal_width,
+            height=terminal_height,
+            serve=partial(serve_stdio, fgraph),
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()

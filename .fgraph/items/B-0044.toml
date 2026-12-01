@@ -13,12 +13,13 @@ expected = "the version of the wheel, which a skill and a hook need to say which
 
 [[tasks]]
 id = "T-0921"
-state = "backlog"
+state = "started"
 title = "Add tests/functional/test_version_option.py, failing on the expected of B-0044"
 description = "One new file, no source change: tests/functional/test_version_option.py (new, about 70 lines), functional as its pytestmark, one assert per test, run through run of flowgraph.cli with no record, as tests/functional/test_help_menu.py runs the menu: copy its never_read and the Store it gives open_store, is_dir=lambda _: False and the cwd Path('/work'); keep the output and the error output apart (two lists) and turn the exit of argparse into the status as fgraph of tests/functional/test_amend_task.py does (except SystemExit). run is called with its signature of today: the version it prints is an effect the next Task injects, and that Task gives the helper of this file its fake. Reproduced on 2026-11-30 with fgraph of main: fgraph --version prints usage: fgraph [-h] [-d PATH] COMMAND ... and fgraph: error: unrecognized arguments: --version, exit 2. XFAIL = pytest.mark.xfail(strict=True, reason='B-0044: fgraph --version is an unrecognized argument'). Red tests under XFAIL, a class with one fixture, the outcome of ['--version']: it exits with 0; its output is one line, fgraph, a blank and a version (re.fullmatch(r'fgraph \\S+\\n', out) is not None); its error output is empty. No guard: that fgraph release keeps its own --version VERSION is pinned already by test_the_help_of_release_names_the_version_it_may_be_given of tests/functional/test_command_help.py and by tests/functional/test_release.py. See each marked test fail under --runxfail on the status 2 or on the texts, none on the arrangement. Existing tests: none changes; if one fails, stop and say which. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_version_option.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_version_option.py"
 expected_output = "created: tests/functional/test_version_option.py states that fgraph --version, with no record, exits 0, writes the one line fgraph <version> to the output and nothing to the error output. Each red test carries a strict xfail naming B-0044"
 created = 2026-11-30 09:49:57+00:00
+started = 2026-12-01 05:30:41+00:00
 
 [[tasks]]
 id = "T-0922"

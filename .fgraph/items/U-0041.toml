@@ -75,3 +75,8 @@ noted = 2026-12-01 11:05:54+00:00
 supersedes = [
     "U-0041#2",
 ]
+
+[[progress]]
+text = "red: exit 1 (6 errors and 1 failure, each NotImplementedError from the synthetic_record stub; the check ran as bash -c)"
+noted = 2026-12-01 17:32:20+00:00
+task = "T-0823"

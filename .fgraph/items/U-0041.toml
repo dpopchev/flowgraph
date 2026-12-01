@@ -10,12 +10,13 @@ depends_on = [
     "S-0176",
     "S-0177",
     "S-0178",
+    "U-0047",
 ]
 
 [criterion]
 given = "main with the three questions built, and a synthetic record of 1,500 item files made by a script of the suite"
-when = "a make target asks each question a hundred times in one process, the index built"
-then = "it prints the median time of each and fails when one is above the bound the developer set, the first pass naming 15 ms"
+when = "a make target asks each question a hundred times in one process"
+then = "it prints the median time of each and fails when one is above BOUND_MS, the bound the developer sets from the first run after U-0047"
 
 [[tasks]]
 id = "T-0823"

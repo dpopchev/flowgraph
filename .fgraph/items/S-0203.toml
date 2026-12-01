@@ -9,3 +9,9 @@ created = 2026-12-01 16:05:01+00:00
 given = "a directory with no record"
 when = "the developer runs fgraph init"
 then = ".fgraph/config.toml holds every key of the configuration, each with its default commented out and a line saying what it is for"
+
+[[knowledge]]
+kind = "finding"
+text = "Open from the request of 2026-12-01: fgraph init alone, or a new fgraph config init that writes the file of an existing record too; what happens to a config.toml that already holds keys."
+noted = 2026-12-01 16:05:44+00:00
+mark = "open"

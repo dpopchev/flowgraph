@@ -1,11 +1,13 @@
 id = "S-0174"
-state = "backlog"
+state = "removed"
 title = "Raise the reads of fgraph answered from the index from one, the status, to six: show, brief, about, knowledge and graph too"
 description = "Phase 4, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0034). It waits for the Story of the status. Its first-pass Tasks are drafted the same day and reviewed before the phase starts."
 parent = "F-0034"
 realizes = 2
 complexity = "low"
 created = 2026-11-25 09:47:17+00:00
+removed = 2026-12-01 09:10:01+00:00
+reason = "removed on the word of the developer of 2026-12-01 (no): Q-0005 answered no -- a SQLite index is not faster than the record read once on both records; the repeated parses are cut by U-0047, in memory for one command"
 depends_on = [
     "S-0173",
 ]

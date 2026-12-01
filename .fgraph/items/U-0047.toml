@@ -50,3 +50,8 @@ noted = 2026-12-01 09:11:42+00:00
 kind = "decision"
 text = "The developer ordered U-0047 on 2026-12-01 (order u47), under the combined goal of F-0035 and F-0038, so U-0041 can start once it lands. It starts after S-0189 lands: both change src/flowgraph/cli.py (239 of 250 lines) and docs/domain-model.md, and two started work items never change one file."
 noted = 2026-12-01 15:45:49+00:00
+
+[[progress]]
+text = "red: exit 1 (--runxfail: 3 failed, a file parsed 8 to 10 times; the check passes by xfail design)"
+noted = 2026-12-01 15:50:40+00:00
+task = "T-0984"

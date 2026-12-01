@@ -60,3 +60,8 @@ task = "T-0979"
 text = "red: exit 1 (unit tests of tests/brief/test_not_named.py: 16 failed, no branch_files field yet)"
 noted = 2026-12-01 07:26:42+00:00
 task = "T-0980"
+
+[[progress]]
+text = "red: exit 1 (README still held the refusal example, no passage in either doc before the edit; seen from the grep reads before editing)"
+noted = 2026-12-01 07:42:34+00:00
+task = "T-0981"

@@ -55,13 +55,15 @@ commit = "a1672916ec27858eca49f8a81ff019d7279285dc"
 
 [[tasks]]
 id = "T-0809"
-state = "started"
+state = "completed"
 title = "Answer fgraph about REF --through: through_item reads the ref of a knowledge line and lists what it touched"
 description = "Reviewed on 2026-12-01 on the developer's word (F-0035): Q-0005 answered no and S-0173 to S-0175 are removed, so it reads the files of the record; line counts dated 2026-11-25 are illustrative, run wc -l. If grep -n '^def through_item' src/flowgraph/about/through.py finds nothing, S-0176 has not landed: stop and say so. Four files. (1) src/flowgraph/about/through.py (about 60 lines once S-0176 landed, about 85 after): in through_item, right after the format is chosen, a text that holds # is the ref of a line: item, mark, place = text.rpartition('#') and ref = f'{id_spelled(item)}{mark}{place}', as supersedes_asked of src/flowgraph/knowledge/supersede.py spells one; touched = line_touched(ref, collected(store), rows_by_id(store).values()); None raises AboutThroughError(f'{text} is no knowledge line of the record: fgraph knowledge lists each line with its ref'), the text as typed; else touched_json or touched_text of it. THROUGH_TAKES becomes '--through is answered for a work item or the ref of a knowledge line: {item} is neither'. The module docstring adds: of the ref of a knowledge line, what it touched (S-0177). (2) src/flowgraph/parser/item_commands.py: the help of --through (grep -n 'every work item it waits for through depends on') ends '; of the ref of a knowledge line, the files it governs, the lines that supersede it and the started work items whose Tasks name those files'. (3) tests/functional/test_about_through.py: the line of the refusal of F-0001 becomes 'fgraph: error: --through is answered for a work item or the ref of a knowledge line: F-0001 is neither'; that one test changes. (4) tests/functional/test_about_line_touched.py: remove XFAIL and its marks. Red first: the marks removed, the tests seen failing, then the body. Existing tests: none changes but the one of (3); if another fails, stop and say which. Out of bounds: src/flowgraph/about/touched.py, document.py and view.py, src/flowgraph/brief/, src/flowgraph/knowledge/, src/flowgraph/parser/views.py and refusals.py, every other file of src/ and of tests/, the docs."
 check = "uv run pytest tests/functional/test_about_line_touched.py tests/functional/test_about_through.py tests/functional/test_about_links.py tests/parser tests/about -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_about_line_touched.py && make lines && uv run pyright"
 expected_output = "changed: through_item of src/flowgraph/about/through.py reads a text that holds # as the ref of a knowledge line, in any spelling of its id, and gives touched_text or touched_json of line_touched over collected(store) and rows_by_id(store); a ref no line holds raises AboutThroughError naming it as typed; THROUGH_TAKES names the ref of a knowledge line too; the help of --through says it. No xfail mark is left in tests/functional/test_about_line_touched.py"
 created = 2026-11-25 10:41:44+00:00
 started = 2026-12-01 13:33:57+00:00
+completed = 2026-12-01 13:49:53+00:00
+commit = "297bd19e5ac4d2e6009d7b71ba8da6a43d0e70e0"
 
 [[tasks]]
 id = "T-0810"

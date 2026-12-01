@@ -9,3 +9,9 @@ created = 2026-12-01 16:04:21+00:00
 given = "a developer whose machine runs in the zone Europe/Sofia"
 when = "they read a time fgraph prints: a frame of watch, a note, a status"
 then = "every time is in UTC and says so, so none reads as a local time"
+
+[[knowledge]]
+kind = "finding"
+text = "Open from the request of 2026-12-01: which times mislead today -- a frame of watch already prints UTC with +00:00; the wish read as every time fgraph prints in UTC with its zone said; the other reading is the local time of the developer with its zone. Which times to cover (notes, status, show, watch) is open too."
+noted = 2026-12-01 16:05:23+00:00
+mark = "open"

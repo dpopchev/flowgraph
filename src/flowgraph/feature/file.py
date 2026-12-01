@@ -50,6 +50,7 @@ from flowgraph.item import (
 from flowgraph.item.file_refusal import file_refusal
 from flowgraph.parent import FeatureId, FeatureIdError, feature_id_text, parse_feature_id
 from flowgraph.record import ITEMS
+from flowgraph.record.parse_memo import parse_toml
 
 
 class FeatureNotFoundError(Exception):
@@ -81,7 +82,7 @@ def _read_file(path: Path) -> FeatureState:
     take is refused in one line, the first such error; a time with no offset is refused so.
     """
     try:
-        written = tomllib.loads(path.read_text(encoding="utf-8"))
+        written = parse_toml(path.read_text(encoding="utf-8"))
         held = HELD_FEATURE.validate_python({"state": IN_BACKLOG, **written})
         commit = evidence_written(held.commit if isinstance(held, CompletedFeatureFile) else "")
     except ValidationError as error:

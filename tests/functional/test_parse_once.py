@@ -73,24 +73,18 @@ def most(counted: Counter[str]) -> int:
     return max(counted.values(), default=0)
 
 
-REASON = "U-0047: a command still parses a file more than once"
-
-
-@pytest.mark.xfail(strict=True, reason=REASON)
 def test_status_parses_each_file_at_most_once(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     assert most(parses_of(["status"], tmp_path, monkeypatch)) <= 1
 
 
-@pytest.mark.xfail(strict=True, reason=REASON)
 def test_show_parses_each_file_at_most_once(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     assert most(parses_of(["show", "S-0001"], tmp_path, monkeypatch)) <= 1
 
 
-@pytest.mark.xfail(strict=True, reason=REASON)
 def test_about_parses_each_file_at_most_once(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

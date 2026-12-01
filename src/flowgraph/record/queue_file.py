@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 from flowgraph.item import write_checked
 from flowgraph.item.file_refusal import file_refusal
 from flowgraph.parent import FeatureIdError, parse_feature_id
+from flowgraph.record.parse_memo import parse_toml
 from flowgraph.record.queue import Placed, Queue, QueueError, make_queue, placed_text
 from flowgraph.work_item import Kind, WorkItemIdError, parse_work_item_id
 
@@ -54,7 +55,7 @@ def _queue_held(content: str, kinds: Sequence[Kind]) -> Queue:
 
     Raises tomllib.TOMLDecodeError, ValidationError or QueueError when it holds none.
     """
-    held = _QueueFile.model_validate(tomllib.loads(content))
+    held = _QueueFile.model_validate(parse_toml(content))
     return make_queue(_id_placed(text, kinds) for text in held.backlog)
 
 

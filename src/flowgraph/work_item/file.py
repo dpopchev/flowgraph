@@ -18,6 +18,7 @@ from flowgraph.item import NoOffsetError, task_row, write_checked
 from flowgraph.item.file_refusal import file_refusal
 from flowgraph.parent import FeatureIdError, RealizesError
 from flowgraph.record import ITEMS
+from flowgraph.record.parse_memo import parse_toml
 from flowgraph.relation import RelationError
 from flowgraph.task import GuardError, TaskIdError, TaskInProgressError, TaskNotFoundError
 from flowgraph.work_item.agent import AgentError
@@ -62,7 +63,7 @@ def _read_file(path: Path, kind: Kind) -> HeldItemFile:
     with no offset is refused so.
     """
     try:
-        return HELD_ITEM.validate_python(tomllib.loads(path.read_text(encoding="utf-8")))
+        return HELD_ITEM.validate_python(parse_toml(path.read_text(encoding="utf-8")))
     except ValidationError as error:
         raise WorkItemFileError(
             f"{path} holds no {kind.noun}: {file_refusal(error, tagged=True)}"

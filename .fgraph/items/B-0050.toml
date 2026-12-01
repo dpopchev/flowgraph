@@ -93,3 +93,8 @@ task = "T-0940"
 text = "red: exit 1 (marks removed: 4 failed, 2 passed in tests/functional/test_land_dirty.py)"
 noted = 2026-12-01 12:28:55+00:00
 task = "T-0941"
+
+[[progress]]
+text = "red: not run before the edit (the greps of the passages found no such text in README.md or docs/domain-model.md); check exit 0 after"
+noted = 2026-12-01 13:33:01+00:00
+task = "T-0942"

@@ -15,3 +15,8 @@ criteria = [
 kind = "decision"
 text = "The developer pasted on 2026-12-01 at 11:15Z the goal line of fgraph goal F-0038 (8 hours): this session coordinates F-0038 beside F-0035, each work item handed whole to one lane, at most 3 at once; B-0049, B-0050, B-0051 and S-0189 name each other's files and run one after another."
 noted = 2026-12-01 11:15:38+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer pasted on 2026-12-01 one combined goal line for F-0035 and F-0038 (8 hours), written by the coordinator since a session holds one goal and fgraph goal takes one Feature: this session coordinates both, at most 3 lanes at once, never two that name the same file."
+noted = 2026-12-01 11:17:46+00:00

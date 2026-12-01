@@ -9,3 +9,9 @@ created = 2026-12-01 16:04:17+00:00
 given = "a repository of fgraph whose main holds landed work"
 when = "the developer runs the delivery command of fgraph"
 then = "the delivery is complete: for fgraph itself, the fgraph on the PATH is the one built from main, as make install -C does by hand today"
+
+[[knowledge]]
+kind = "finding"
+text = "Open from the request of 2026-12-01: the name of the command and what complete means beyond the local install of fgraph (a release tag, a push, a wheel installed elsewhere); whether it is a command of fgraph or a make target fgraph calls."
+noted = 2026-12-01 16:05:20+00:00
+mark = "open"

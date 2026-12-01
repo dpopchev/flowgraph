@@ -72,3 +72,8 @@ task = "T-0886"
 text = "red: exit 1 (8 new tests of test_move_tools.py fail on 'Extra inputs are not permitted' before the fields)"
 noted = 2026-12-01 18:24:41+00:00
 task = "T-0887"
+
+[[progress]]
+text = "gate: make check started in TMPDIR B-0048-tmp-2, log B-0048-check-2.log (16 min)"
+noted = 2026-12-01 18:29:05+00:00
+task = "T-0887"

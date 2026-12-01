@@ -3,7 +3,8 @@
 Read by the rule fgraph complete holds the commit of the Task to, files_not_named of
 flowgraph.development.named_files (S-0142), over the same three texts: the title, the expected
 output and the description of the started Task of the work item. A file listed is one the
-complete refuses once it is committed. It reads, never writes (S-0153).
+complete refuses once it is committed. It reads, never writes (S-0153). For a brief with a
+worktree, the files changed in the checkout of main are read too, named or not (B-0051).
 """
 
 import json
@@ -12,6 +13,7 @@ from pathlib import Path
 
 from flowgraph.brief.document import JSON
 from flowgraph.brief.model import Brief
+from flowgraph.development.checkout_dirty import dirty_checkout
 from flowgraph.development.commit import OpenGit
 from flowgraph.development.named_files import files_not_named
 from flowgraph.work_item import STARTED
@@ -57,3 +59,19 @@ def not_named_document(files: Sequence[str], format_: str) -> str:
     if format_ == JSON:
         return json.dumps(list(files)) + "\n"
     return "".join(f"{file}\n" for file in files)
+
+
+def dirty_checkout_of(brief: Brief, record: Path, open_git: OpenGit) -> list[str]:
+    """The files changed and not committed in the checkout of main, for a brief with a worktree.
+
+    Named or not, since in the checkout they are in the wrong tree (B-0051). [] for a brief with
+    no worktree, with git not asked.
+    """
+    if brief.worktree is None:
+        return []
+    return dirty_checkout(record, open_git)
+
+
+def dirty_checkout_document(files: Sequence[str]) -> str:
+    """Each file of the checkout of main on its line as checkout of main: <path>, empty for none."""
+    return "".join(f"checkout of main: {file}\n" for file in files)

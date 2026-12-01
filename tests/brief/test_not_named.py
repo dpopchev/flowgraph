@@ -1,13 +1,21 @@
 """The files changed that the brief of the started Task does not name: the read and its document."""
 
 from collections.abc import Callable
+from dataclasses import replace
 from pathlib import Path
 from typing import Never
 
 import pytest
 
 from flowgraph.brief.model import Brief
-from flowgraph.brief.not_named import NotNamedError, not_named_document, not_named_of
+from flowgraph.brief.not_named import (
+    NotNamedError,
+    dirty_checkout_document,
+    dirty_checkout_of,
+    not_named_document,
+    not_named_of,
+)
+from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import WorkTree
 from flowgraph.task.model import TaskRow
 from flowgraph.work_item.views import WorkItemDetail
@@ -182,3 +190,35 @@ def test_the_json_document_is_a_list_and_a_newline() -> None:
 
 def test_the_json_document_of_no_file_is_an_empty_list() -> None:
     assert not_named_document([], "json") == "[]\n"
+
+
+def on_main(path: Path, files: list[str]) -> WorkTree:
+    """A work tree at the path on main, whose uncommitted files are those."""
+    return replace(listing(path, files), current_branch=lambda: MAIN)
+
+
+def checkout_dirty(brief: Brief, main: list[str]) -> list[str]:
+    """What dirty_checkout_of answers for the brief over a checkout on main with those files."""
+    return dirty_checkout_of(brief, RECORD, {RECORD: on_main(HOME, main)}.__getitem__)
+
+
+def test_a_brief_with_a_worktree_answers_the_files_dirty_on_main() -> None:
+    assert checkout_dirty(brief_of(STARTED, worktree=WORKTREE), ["other.txt"]) == ["other.txt"]
+
+
+def test_a_file_the_brief_names_is_answered_when_dirty_on_main_too() -> None:
+    assert checkout_dirty(brief_of(STARTED, worktree=WORKTREE), ["src/a.py"]) == ["src/a.py"]
+
+
+def test_a_brief_with_no_worktree_answers_none_and_asks_git_nothing() -> None:
+    assert dirty_checkout_of(brief_of(STARTED), RECORD, never) == []
+
+
+def test_the_checkout_document_of_two_files_is_each_on_its_line() -> None:
+    assert dirty_checkout_document(["a.txt", "b.txt"]) == (
+        "checkout of main: a.txt\ncheckout of main: b.txt\n"
+    )
+
+
+def test_the_checkout_document_of_no_file_is_empty() -> None:
+    assert dirty_checkout_document([]) == ""

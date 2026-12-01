@@ -17,10 +17,6 @@ from flowgraph.cli import open_files, open_git, read_config, run
 
 pytestmark = pytest.mark.functional
 
-XFAIL = pytest.mark.xfail(
-    strict=True,
-    reason="B-0051: --not-named reads the worktree alone and says nothing of the checkout of main",
-)
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 TITLE = "Raise the Stories fgraph lists from 0 to 1"
@@ -135,7 +131,6 @@ def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 
 
 class TestTheDirtyPathsOfTheCheckoutOfMain:
-    @XFAIL
     def test_run_in_the_checkout_it_lists_the_worktree_and_the_dirty_main(
         self, tmp_path: Path
     ) -> None:
@@ -143,14 +138,12 @@ class TestTheDirtyPathsOfTheCheckoutOfMain:
         listed = not_named(tmp_path / "project")
         assert (listed.status, listed.out, listed.err) == (0, "other.txt\n", MAIN_TXT)
 
-    @XFAIL
     def test_run_in_the_worktree_it_says_the_dirty_main_on_the_error_output(
         self, tmp_path: Path
     ) -> None:
         worktree = dirty_worktree(tmp_path, ("src/named.py", "other.txt"), ("main.txt",))
         assert not_named(worktree).err == MAIN_TXT
 
-    @XFAIL
     def test_with_format_json_it_says_the_dirty_main_on_the_error_output(
         self, tmp_path: Path
     ) -> None:
@@ -158,7 +151,6 @@ class TestTheDirtyPathsOfTheCheckoutOfMain:
         listed = not_named(worktree, "--format", "json")
         assert (listed.out, listed.err) == ('["other.txt"]\n', MAIN_TXT)
 
-    @XFAIL
     def test_a_file_the_brief_names_changed_in_the_checkout_is_said_too(
         self, tmp_path: Path
     ) -> None:
@@ -168,7 +160,6 @@ class TestTheDirtyPathsOfTheCheckoutOfMain:
         listed = not_named(worktree)
         assert listed.err == MAIN_TXT + "checkout of main: src/named.py\n"
 
-    @XFAIL
     def test_with_nothing_unnamed_in_the_worktree_the_named_dirty_file_is_said(
         self, tmp_path: Path
     ) -> None:

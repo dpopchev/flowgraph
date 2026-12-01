@@ -14,7 +14,6 @@ from pydantic import ValidationError
 from flowgraph.criterion import CommitError, CriterionError, DecisionError, EmptyPartError
 from flowgraph.item import NoOffsetError, task_row, write_checked
 from flowgraph.item.file_refusal import file_refusal
-from flowgraph.knowledge import KnowledgeRow
 from flowgraph.parent import FeatureIdError, RealizesError
 from flowgraph.record import ITEMS
 from flowgraph.relation import RelationError
@@ -46,8 +45,7 @@ from flowgraph.work_item.model import (
     WorkItemState,
 )
 from flowgraph.work_item.primitives import item_held, item_primitives
-from flowgraph.work_item.progress import ProgressRow
-from flowgraph.work_item.views import DependsRow, VerifiedRow, WorkItemDetail, WorkItemRow
+from flowgraph.work_item.views import WorkItemRow
 
 
 def _read_file(path: Path, kind: Kind) -> HeldItemFile:
@@ -66,7 +64,7 @@ def _read_file(path: Path, kind: Kind) -> HeldItemFile:
         raise WorkItemFileError(f"{path} holds no {kind.noun}: {error}") from error
 
 
-def _read_named(path: Path, kind: Kind) -> HeldItemFile:
+def read_named(path: Path, kind: Kind) -> HeldItemFile:
     """The content of one file of a work item, whose id is the stem of its name.
 
     Raises WorkItemFileError naming the file and the two ids when the id it holds is another,
@@ -80,9 +78,9 @@ def _read_named(path: Path, kind: Kind) -> HeldItemFile:
     return held
 
 
-def _files_of(record: Path, kind: Kind) -> list[HeldItemFile]:
+def files_of(record: Path, kind: Kind) -> list[HeldItemFile]:
     """The content of every file of a work item of that kind in the record, in no order."""
-    return [_read_named(path, kind) for path in (record / ITEMS).glob(f"{kind.prefix}-*.toml")]
+    return [read_named(path, kind) for path in (record / ITEMS).glob(f"{kind.prefix}-*.toml")]
 
 
 def work_item_path(record: Path, item_id: WorkItemId) -> Path:
@@ -93,7 +91,7 @@ def work_item_path(record: Path, item_id: WorkItemId) -> Path:
     return record / ITEMS / f"{work_item_id_text(item_id)}.toml"
 
 
-def _held_path(record: Path, item_id: WorkItemId) -> Path:
+def held_path(record: Path, item_id: WorkItemId) -> Path:
     """The file of the work item of that id; raises WorkItemNotFoundError without one."""
     path = work_item_path(record, item_id)
     if not path.is_file():
@@ -137,7 +135,7 @@ def read_work_item_rows(record: Path, kind: Kind) -> list[WorkItemRow]:
             verified=_answer_held(held),
             about=held.about,
         )
-        for held in _files_of(record, kind)
+        for held in files_of(record, kind)
     ]
     return sorted(rows, key=lambda row: parse_work_item_id(kind, row.id).number)
 
@@ -152,8 +150,8 @@ def read_work_item(record: Path, item_id: WorkItemId, kinds: Sequence[Kind] = ()
     a progress line that names no Task of it, a blank title or reason, or an id that is not the
     name of its file.
     """
-    path = _held_path(record, item_id)
-    held = _read_named(path, item_id.kind)
+    path = held_path(record, item_id)
+    held = read_named(path, item_id.kind)
     try:
         return item_held(held, item_id.kind, kinds)
     except (
@@ -172,60 +170,6 @@ def read_work_item(record: Path, item_id: WorkItemId, kinds: Sequence[Kind] = ()
         TaskNotFoundError,
     ) as error:
         raise WorkItemFileError(f"{path} holds no {item_id.kind.noun}: {error}") from error
-
-
-def read_work_item_detail(record: Path, item_id: WorkItemId) -> WorkItemDetail:
-    """Adapter: the work item of that id in the record, with its Tasks, as plain data.
-
-    Raises WorkItemNotFoundError when the record holds no such item and WorkItemFileError when
-    its file does not hold one or holds another id than its name.
-    """
-    held = _read_named(_held_path(record, item_id), item_id.kind)
-    answer = verified_held(held)
-    block_reason, waiting_on = block_held(held)
-    return WorkItemDetail(
-        id=held.id,
-        title=held.title,
-        state=held.state,
-        description=held.description,
-        tasks=[task_row(task) for task in held.tasks],
-        commit=commit_held(held),
-        agent=agent_held(held),
-        reason=block_reason or reason_held(held),
-        waiting_on=waiting_on,
-        parent=held.parent,
-        realizes=held.realizes,
-        complexity=held.complexity or "",
-        knowledge=[
-            KnowledgeRow(
-                line.kind,
-                line.noted,
-                line.text,
-                line.about,
-                line.governs,
-                line.mark or "",
-                line.supersedes,
-            )
-            for line in held.knowledge
-        ],
-        about=held.about,
-        depends_on=[DependsRow(each) for each in held.depends_on],
-        filed_during=held.filed_during,
-        superseded_by=superseded_held(held),
-        amends=held.amends,
-        verified=None if answer is None else VerifiedRow(answer.answer, answer.text, answer.on),
-        progress=[ProgressRow(line.noted, line.text, line.task) for line in held.progress],
-        **held.criterion.model_dump(),
-    )
-
-
-def read_task_ids(record: Path, kind: Kind) -> list[str]:
-    """Adapter: the ids of every Task of the work items of that kind in the record, in no order.
-
-    Raises WorkItemFileError naming the first file of the kind that does not hold one, or whose
-    id is not its name.
-    """
-    return [task.id for held in _files_of(record, kind) for task in held.tasks]
 
 
 def write_work_item(record: Path, item: WorkItemState, kinds: Sequence[Kind] = ()) -> None:

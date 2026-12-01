@@ -30,10 +30,9 @@ from flowgraph.work_item.complexity import (
     ComplexityError,
     make_complexity,
 )
+from flowgraph.work_item.detail_file import read_task_ids, read_work_item_detail
 from flowgraph.work_item.file import (
-    read_task_ids,
     read_work_item,
-    read_work_item_detail,
     read_work_item_rows,
     work_item_path,
     write_work_item,

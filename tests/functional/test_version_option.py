@@ -14,10 +14,6 @@ from flowgraph.cli import Store, run
 
 pytestmark = pytest.mark.functional
 
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="B-0044: fgraph --version is an unrecognized argument"
-)
-
 
 def never_read(*_: object) -> Never:
     """The read of one Story, which the version never asks for."""
@@ -59,6 +55,7 @@ def outcome() -> Outcome:
                 ),
                 open_git=lambda _: None,
                 now=lambda: datetime(2026, 1, 1, tzinfo=UTC),
+                version=lambda: "1.2.3",
             )
     except SystemExit as refused:  # argparse refuses an option it does not know, before the run
         status = int(str(refused.code))
@@ -67,14 +64,14 @@ def outcome() -> Outcome:
 
 
 class TestVersionOption:
-    @XFAIL
     def test_exits_with_zero(self, outcome: Outcome) -> None:
         assert outcome.status == 0
 
-    @XFAIL
     def test_prints_the_one_line_fgraph_and_the_version(self, outcome: Outcome) -> None:
         assert re.fullmatch(r"fgraph \S+\n", outcome.out) is not None
 
-    @XFAIL
+    def test_prints_the_version_it_is_given(self, outcome: Outcome) -> None:
+        assert outcome.out == "fgraph 1.2.3\n"
+
     def test_writes_nothing_to_the_error_output(self, outcome: Outcome) -> None:
         assert outcome.err == ""

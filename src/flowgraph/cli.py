@@ -5,6 +5,7 @@ is run on the record by flowgraph.parser.command.
 """
 
 import argparse
+import importlib.metadata
 import sys
 import time
 from collections.abc import Callable, Sequence
@@ -33,6 +34,7 @@ from flowgraph.parser.not_given import (
     no_lock,
     no_removal,
     no_serve,
+    no_version,
     no_wait,
 )
 from flowgraph.record import (
@@ -116,6 +118,7 @@ def run(
     find_named: FindNamed = no_name,
     lock_record: LockRecord = no_lock,
     serve: Serve = no_serve,
+    version: Callable[[], str] = no_version,
 ) -> int:
     """Read the arguments, locate the record in cwd, run the command and return the exit status.
 
@@ -142,7 +145,8 @@ def run(
     that their branch is older than `development.branch_max`: said, never refused. A write takes
     the lock of its record through lock_record before it reads, the default takes none, and a
     write not given it within the wait fails with 2. mcp serves the commands as tools through
-    serve, which needs no record; the default serves none.
+    serve, which needs no record; the default serves none. --version answers through version, the
+    version of the wheel, which needs no record; the default reads none.
     """
     command_line = build_command_line()
     parser = command_line.parser
@@ -151,6 +155,9 @@ def run(
         write(asked)
         return 0
     args = ids_read(parser.parse_args(argv))
+    if args.version_asked:
+        write(f"fgraph {version()}\n")
+        return 0
     if args.command == "init":
         try:
             made = init_record(
@@ -223,6 +230,7 @@ def main() -> None:
         remove_dir=Path.rmdir,
         find_named=record_named,
         lock_record=partial(lock_files, wait=time.sleep),
+        version=partial(importlib.metadata.version, "flowgraph"),
     )
     sys.exit(
         fgraph(

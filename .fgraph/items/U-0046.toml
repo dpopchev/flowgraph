@@ -10,6 +10,11 @@ agent = "sonnet-u0046"
 commit = "8391731c"
 filed_during = "S-0122"
 
+[verified]
+answer = "yes"
+text = "Run on main at 8391731c: src/flowgraph/work_item/file.py holds 190 lines (was 246); the moved reads answer: `fgraph show B-0043` prints the item with its bucket and agent, `fgraph brief U-0046 --format json` reads its detail and 1 Task, `fgraph status` lists the buckets. make check passed in the lane with no test changed."
+on = 2026-12-01 08:10:00+00:00
+
 [criterion]
 given = "main after U-0044, src/flowgraph/work_item/file.py at 246 lines, the cap make lines holds every module of src/ to"
 when = "fgraph is run and make check runs"

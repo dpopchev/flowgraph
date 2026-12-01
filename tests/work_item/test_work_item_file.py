@@ -86,6 +86,7 @@ def test_the_work_items_of_a_kind_are_read_as_rows_by_id(tmp_path: Path) -> None
             "completed",
             "abc1234",
             created=CREATED,
+            started=ON,
             completed=ON,
             tasks=[done],
         ),

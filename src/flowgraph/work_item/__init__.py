@@ -37,6 +37,7 @@ from flowgraph.work_item.file import (
     work_item_path,
     write_work_item,
 )
+from flowgraph.work_item.flow import FlowTimes, flow_times
 from flowgraph.work_item.id import (
     Kind,
     KindError,
@@ -128,6 +129,7 @@ __all__ = [
     "DeviationError",
     "FindTaskIds",
     "FindWorkItemRows",
+    "FlowTimes",
     "JoinParent",
     "Kind",
     "KindError",
@@ -172,6 +174,7 @@ __all__ = [
     "complete_task",
     "completed_task",
     "completed_work_item",
+    "flow_times",
     "holder_of",
     "make_complexity",
     "make_kind",

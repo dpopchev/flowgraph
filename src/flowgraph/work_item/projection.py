@@ -29,11 +29,11 @@ from flowgraph.work_item.views import DependsRow, VerifiedRow, WorkItemDetail, W
 
 
 def _started_on(item: WorkItemState) -> datetime | None:
-    """The started time of a started or blocked work item; none in any other, as its file reads."""
+    """The started time of a work item, a completed one's too; none for any other, as its file."""
     match item:
-        case StartedWorkItem() | BlockedWorkItem():
+        case StartedWorkItem() | BlockedWorkItem() | CompletedWorkItem():
             return item.started
-        case WorkItem() | CompletedWorkItem() | RemovedWorkItem():
+        case WorkItem() | RemovedWorkItem():
             return None
         case _ as unreachable:
             assert_never(unreachable)

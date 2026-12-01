@@ -101,6 +101,18 @@ test-quick: ## Pytest stopping at the first failure
 	$(call _pytest,-x -q)
 	$(call log_done,quick tests passed)
 
+# The bound of make bench in milliseconds, the record and the runs it times. A
+# command line gives others (make bench BOUND_MS=20). Run by hand, not of check:
+# a timing fails on a loaded machine.
+BOUND_MS    ?= 3393
+BENCH_FILES ?= 1500
+BENCH_TIMES ?= 100
+
+.PHONY: bench
+bench: ## Time the three questions across several edges in one process -- by hand, not of check
+	@$(RUN) python -m tests.bench.questions --files $(BENCH_FILES) --times $(BENCH_TIMES) --bound-ms $(BOUND_MS)
+	$(call log_done,the three questions held $(BOUND_MS) ms on $(BENCH_FILES) files)
+
 .PHONY: clean-python
 clean-python: ## Remove local/cache/ -- the python tool caches
 	@rm -rf $(CACHE)

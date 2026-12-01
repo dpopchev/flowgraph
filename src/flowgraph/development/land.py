@@ -39,6 +39,7 @@ from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import OpenGit, Said, WorkTree, branch_started, commit_written
 from flowgraph.development.gate import RunGate, check_gate
 from flowgraph.development.git import GitError
+from flowgraph.development.land_clean import check_checkout_clean
 from flowgraph.development.release import release_landing, tags_landing
 from flowgraph.development.way import Check, LandError, make_way, merged_by, removed_by
 from flowgraph.feature import CompletedFeature
@@ -157,7 +158,8 @@ def land_item(
     makes a commit and no message is given or makes none and one is, when the record is outside
     a git work tree, when the work tree is not on main, when the push of the delivery is on and
     main tracks no branch of a remote, when the work item has no branch or
-    several or when a fast-forward finds a commit on main that the branch lacks, the refusal of
+    several, when the checkout holds a change not committed or when a fast-forward finds a
+    commit on main that the branch lacks, the refusal of
     the complete when a Task of it is not completed or its decision is missing, GateError when
     the gate exits with another status than 0, and GitError when git refuses a step. Nothing is
     merged unless main is moved; a step refused after it says how far the landing came. A record
@@ -201,6 +203,7 @@ def land_item(
     if config.delivery.push:
         delivery.check_main_tracked(text, work_tree)
     branch = _branch_to_land(text, work_tree.find_branches(f"wi/{text}-*"))
+    check_checkout_clean(text, record, open_git)
     landing = Landing(store, now, work_tree)
     completes = partial(_check_completes, item_id, decision, landing)
     passes = partial(check_gate, text, config.development.gate, work_tree.path, run_gate)

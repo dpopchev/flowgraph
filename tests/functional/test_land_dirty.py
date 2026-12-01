@@ -44,9 +44,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="B-0050: a landing is made with the checkout of main dirty"
-)
 
 
 def refusal(files: str) -> str:
@@ -155,24 +152,20 @@ class TestALandingBesideATrackedFileChanged:
     def refused(self, dirty: Path) -> Landed:
         return land(LAND, dirty)
 
-    @XFAIL
     def test_land_exits_with_two_and_names_the_file(self, refused: Landed) -> None:
         assert (refused.outcome.status, refused.outcome.err.splitlines()[-1:]) == (
             2,
             [refusal("other.txt")],
         )
 
-    @XFAIL
     def test_main_stays_where_it_was(self, refused: Landed, dirty: Path) -> None:
         assert git(dirty, "rev-parse", "HEAD") == refused.before
 
-    @XFAIL
     def test_the_branch_stays(self, refused: Landed, dirty: Path) -> None:
         assert git(dirty, "branch", "--list", BRANCH, "--format=%(refname:short)") == BRANCH
 
 
 class TestALandingBesideANewFileGitDoesNotIgnore:
-    @XFAIL
     def test_land_names_the_new_file_beside_the_changed_one(self, dirty: Path) -> None:
         (dirty / "new.txt").write_text("a new file\n", encoding="utf-8")
         outcome = land(LAND, dirty).outcome

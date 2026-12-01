@@ -20,6 +20,7 @@ from flowgraph.status.buckets import (
     REMOVED_BUCKET,
 )
 from flowgraph.status.document import JSON, chosen_format, status_json, status_short_json
+from flowgraph.status.frame import frame_head, record_progress
 from flowgraph.status.next import NEXT_ONLY, StartLimit, with_start_now
 from flowgraph.status.placed import PlacedFeature, placed_features, waiting_features, with_features
 from flowgraph.status.rows import BACKLOG, COMPLETED, backlog_as_added, rows_by_id
@@ -114,12 +115,17 @@ def status_item(store: Store, tops: Tops = WHOLE, limit: StartLimit = NEXT_ONLY)
     return status_text(status_rows(store, limit), tops)
 
 
-def watch_item(store: Store, tops: Tops, limit: StartLimit, buckets: Collection[str]) -> str:
-    """The text of a frame of watch: the items of the record by the buckets named.
+def watch_item(
+    store: Store, tops: Tops, limit: StartLimit, buckets: Collection[str], at: datetime
+) -> str:
+    """The text of a frame of watch: its head line, then the items of the buckets named.
 
-    A frame lists the buckets the configuration names, which status does not (S-0136).
+    A frame is its own: the progress of the record and the time of the frame, then the buckets
+    the configuration names, which status does not (S-0105, S-0136). The progress counts the
+    whole record whatever the buckets shown; the rows are read once.
     """
-    return status_text(status_rows(store, limit), tops, buckets)
+    rows = status_rows(store, limit)
+    return frame_head(record_progress(rows), at) + status_text(rows, tops, buckets)
 
 
 def status_output(

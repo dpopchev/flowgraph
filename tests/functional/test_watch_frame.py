@@ -22,9 +22,6 @@ ADD_FEATURE = ["add", "feature", "a feature title", "--criterion", "a criterion"
 UNDER_FEATURE = ["--parent", "F-0001"]
 ADD_TASK = ["add", "task", "a task title", "--output", "an output"]
 CLEAR = "\x1b[H\x1b[2J"
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="S-0105: a frame of watch is fgraph status byte for byte"
-)
 
 
 def completed(number: int) -> list[list[str]]:
@@ -139,30 +136,25 @@ def watched(cwd: Path, now: Callable[[], datetime] | None = None, count: str = "
     return fgraph(["watch", "--count", count], cwd, now or at(LATER))
 
 
-@XFAIL
 def test_the_first_line_of_a_frame_is_the_progress_and_the_time(every: Path) -> None:
     assert watched(every).out.splitlines()[0] == head(1, 3, LATER)
 
 
-@XFAIL
 def test_a_frame_without_its_first_line_is_what_status_prints(every: Path) -> None:
     printed = fgraph(["status"], every, at(LATER)).out
     assert watched(every).out.partition("\n")[2] == printed
 
 
-@XFAIL
 def test_a_feature_counts_its_work_items_with_those_standing_alone(tmp_path: Path) -> None:
     first = watched(record(tmp_path, UNDER)).out.splitlines()[0]
     assert first.startswith("1/3 W")
 
 
-@XFAIL
 def test_an_empty_record_has_no_work_item_completed_of_none_held(tmp_path: Path) -> None:
     first = watched(record(tmp_path, EMPTY)).out.splitlines()[0]
     assert first.startswith("0/0 W")
 
 
-@XFAIL
 def test_each_frame_carries_the_time_the_clock_gives_for_it(every: Path) -> None:
     later = START + timedelta(seconds=5)
     out = watched(every, ticking(START, later), count="2").out
@@ -170,13 +162,11 @@ def test_each_frame_carries_the_time_the_clock_gives_for_it(every: Path) -> None
     assert stamped == [head(1, 3, START), head(1, 3, later)]
 
 
-@XFAIL
 def test_on_a_terminal_a_frame_starts_with_clear_then_the_head(every: Path) -> None:
     out = fgraph(["watch", "--count", "1"], every, at(LATER), width=80).out
     assert out.startswith(f"{CLEAR}{head(1, 3, LATER)}\n")
 
 
-@XFAIL
 def test_on_a_terminal_the_head_counts_toward_the_height_of_the_frame(every: Path) -> None:
     printed = fgraph(["status"], every, at(LATER)).out.splitlines()
     out = fgraph(["watch", "--count", "1"], every, at(LATER), width=80, height=4).out

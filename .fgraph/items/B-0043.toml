@@ -49,13 +49,15 @@ commit = "89f5ccf61b0cbeb8030f6d1c88c7dabb61f77d11"
 
 [[tasks]]
 id = "T-0965"
-state = "started"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say a write of a record git ignores by a rule that does not name it warns"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Keep the words is ignored by git by the rule on one line in each file. README.md: grep -n 'every write is made with no commit and no warning' README.md finds the passage: a rule that names the record itself (its name, with or without a leading or a trailing slash) leaves every write uncommitted with no warning, as before; a rule that ignores it without naming it, as * with !.gitignore, makes every write, fgraph init included, say on the error output fgraph: warning: nothing committed: /src/project/.fgraph is ignored by git by the rule * of .gitignore:1, while git.commit is true; add that example. docs/domain-model.md: grep -n 'is written without a commit and without a warning, the' docs/domain-model.md finds the bullet of the decision of 2026-11-21: rewrite it as narrowed by the decision of 2026-11-30 on B-0043, naming the warning, its rule read by git check-ignore -v (src/flowgraph/development/ignore_git.py) and the case of git.commit = false, which stays silent; the next bullet (grep -n 'is written the' docs/domain-model.md near it, the record whose configuration holds commit = false) stays true. If grep -n 'without a warning' of the two files finds another line about a record git ignores that the change makes false, make it true and say so. Out of bounds: every source and test file."
 check = "grep -q 'is ignored by git by the rule' README.md && grep -q 'is ignored by git by the rule' docs/domain-model.md && ! grep -q 'is written without a commit and without a warning, the' docs/domain-model.md"
 expected_output = "changed: README.md, in the passage of a record git ignores, and docs/domain-model.md, in the bullet of the decision of 2026-11-21, say a rule that names the record itself keeps it uncommitted without a warning, while a rule that does not (as * with !.gitignore) has every write, init included, warn with fgraph: warning: nothing committed: <record> is ignored by git by the rule <pattern> of <source>:<line> (B-0043, the decision of 2026-11-30)"
 created = 2026-11-30 12:54:29+00:00
 started = 2026-12-01 05:20:12+00:00
+completed = 2026-12-01 05:29:05+00:00
+commit = "b8cd937013af22e75153f7c370f7c792283db526"
 
 [[knowledge]]
 kind = "finding"

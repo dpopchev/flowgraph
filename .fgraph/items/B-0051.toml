@@ -7,6 +7,7 @@ realizes = 3
 complexity = "low"
 created = 2026-11-27 12:04:28+00:00
 started = 2026-12-01 13:33:55+00:00
+agent = "haiku-b0051"
 
 [criterion]
 observed = "fgraph brief ID --not-named run from the checkout reads only the worktree of the work item, never the checkout it runs from"
@@ -14,30 +15,39 @@ expected = "it says which tree it read, or lists the dirty paths of both"
 
 [[tasks]]
 id = "T-0943"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_brief_not_named_checkout.py, failing on the decision of B-0051"
 description = "The decision of the developer of 2026-11-30 on B-0051: fgraph brief ID --not-named lists the dirty paths of both trees, those of the checkout of main on the error output, its output left as it is. One new file, no source change: tests/functional/test_brief_not_named_checkout.py (about 170 lines), functional as its pytestmark, one assert per test, on a real git repository in a temporary directory with the development on, never a faked git, the identity of its commits from the environment. Copy IDENTITY, Outcome, fgraph, git, started_task, changed, not_named and the environment fixture of tests/functional/test_brief_not_named.py. The fixture: worktree = started_task(tmp_path, 'changed: src/named.py'); changed(worktree, 'src/named.py', 'other.txt'); in the checkout tmp_path / 'project' write main.txt, git add it and commit it on main, then write it again with another text and commit nothing. XFAIL = pytest.mark.xfail(strict=True, reason='B-0051: --not-named reads the worktree alone and says nothing of the checkout of main'). Red tests under XFAIL: (1) run in the checkout, (status, out, err) == (0, 'other.txt\\n', 'checkout of main: main.txt\\n'); (2) run in the worktree, err == 'checkout of main: main.txt\\n'; (3) with --format json, (out, err) == ('[\"other.txt\"]\\n', 'checkout of main: main.txt\\n'); (4) with src/named.py written in the checkout too, a file the brief names, err == 'checkout of main: main.txt\\ncheckout of main: src/named.py\\n'; (5) with src/named.py alone changed in the worktree, (out, err) == ('', 'checkout of main: main.txt\\n'). Guards, no mark, each passing today since nothing is written to the error output today: (a) a clean checkout, err == ''; (b) with a .gitignore holding local/ committed on main and local/notes.txt written in the checkout, nothing else changed there, err == ''; (c) with a line added to .fgraph/config.toml of the checkout and nothing else changed there, err == ''; (d) git rev-parse HEAD and git status --porcelain of the checkout are the same before and after the run. If a guard fails on its first run, stop and say which. Existing tests: none changes; test_run_on_main_it_lists_the_files_of_the_worktree of tests/functional/test_brief_not_named.py keeps holding the output. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_brief_not_named_checkout.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_brief_not_named_checkout.py"
 expected_output = "created: tests/functional/test_brief_not_named_checkout.py states that, S-0001 started in its worktree with T-0001 started, other.txt changed in the worktree and main.txt, a tracked file of the checkout of main, changed there, fgraph brief S-0001 --not-named prints other.txt on its output as before and the line checkout of main: main.txt on the error output, exit 0, run in the checkout and run in the worktree, under --format json too; that a file the brief names, changed in the checkout, is listed there; that with nothing unnamed in the worktree the output is empty; and, as guards, that a clean checkout, a path git ignores and a file of the record say nothing and that nothing is written. Each red test carries a strict xfail naming B-0051"
 created = 2026-11-30 12:13:20+00:00
+started = 2026-12-01 13:35:48+00:00
+completed = 2026-12-01 13:50:08+00:00
+commit = "ef7ed34314372fd3441838a9040b00b0baaf184f"
 
 [[tasks]]
 id = "T-0944"
-state = "backlog"
+state = "completed"
 title = "List the checkout of main at --not-named: src/flowgraph/brief/not_named.py and view_said -> its dirty paths on the error output"
 description = "THE READ, shared with B-0049 and B-0050, whichever lands first adds it: dirty_checkout(record: Path, open_git: OpenGit) -> list[str] of src/flowgraph/development/checkout_dirty.py, with tests/development/checkout_dirty/test_dirty_checkout.py. Run test -f src/flowgraph/development/checkout_dirty.py in the worktree first. If it is there, use it as it is and change neither file; if what it takes or answers is not what is said here, stop and say so. If it is not there, add both files in this Task, red first (a typed stub raising NotImplementedError, the tests failing for their own reason, then the body). What it answers: the files changed and not committed in the checkout of main, as paths from its top, in the order uncommitted_files of the WorkTree gives them (a tracked file changed, staged or not, and a new file git does not ignore), those under the directory of the record left out by outside_record of src/flowgraph/development/named_files.py; the checkout of main is the work tree open_git gives for the record when its current_branch() is main (MAIN of src/flowgraph/development/branch.py), else the work tree open_git gives for the path its find_worktree(MAIN) answers; [] when the record is outside a git work tree, when no work tree is on main and when open_git gives none for that path. It reads and never writes. Its tests, view as their pytestmark, one assert each, the work trees faked as listing of tests/brief/test_not_named.py fakes one: the files of a work tree on main; a file under the directory of the record left out; from a work tree on wi/S-0001-a the files of the work tree of main, not its own; no work tree on main; none opened at that path; a record outside a git work tree. THE CHANGE, five more files. src/flowgraph/brief/not_named.py: a function that answers, for a brief whose worktree is not None, what dirty_checkout(record, open_git) answers -- every file, whether the brief names it or not, since in the checkout it is in the wrong tree -- and [] for a brief with no worktree, with git not asked; and the document of those files, each on its line as 'checkout of main: <path>', empty for none, the same under either format; not_named_of and not_named_document stay as they are; the module docstring says it. src/flowgraph/brief/read.py: with not_named, brief_output reads the brief once and answers both texts, the output as today and that document. src/flowgraph/parser/views.py: view_said says the document as the warning of what brief says (Said.warning, which run writes to the error output), the output as before; without --not-named nothing changes. tests/brief/test_not_named.py: add, one assert each, with a fake work tree that has a branch (its listing gives current_branch=never): a brief with a worktree answers the files of the checkout of main; a file the brief names is answered too; a brief with no worktree answers none and asks git nothing; the document of two files; the document of none is empty. tests/functional/test_brief_not_named_checkout.py: remove XFAIL and its marks. Red first: remove the marks, see the five tests fail, then the change. grep -rn 'brief_output' src tests finds its one caller, view_said. The tool brief of fgraph mcp runs brief --format json without --not-named and needs no change. Out of bounds: src/flowgraph/development/named_files.py and commit.py (read, not changed), src/flowgraph/parser/command.py (249 lines) and brief.py, src/flowgraph/mcp/, src/flowgraph/development/commit_task.py and land.py, every other test file, the docs."
 check = "uv run pytest tests/functional/test_brief_not_named_checkout.py tests/functional/test_brief_not_named.py tests/functional/test_brief.py tests/brief tests/development/checkout_dirty -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_brief_not_named_checkout.py && grep -q 'dirty_checkout' src/flowgraph/brief/not_named.py && grep -q '^def dirty_checkout' src/flowgraph/development/checkout_dirty.py && make lines && uv run pyright"
 expected_output = "changed: src/flowgraph/brief/not_named.py answers, for a brief that has a worktree, the files dirty_checkout answers, and their document, each on its line as checkout of main: <path>; brief_output of src/flowgraph/brief/read.py and view_said of src/flowgraph/parser/views.py say that document as the warning of what brief --not-named says, its output as before; created or found: dirty_checkout of src/flowgraph/development/checkout_dirty.py with tests/development/checkout_dirty/test_dirty_checkout.py; changed: tests/brief/test_not_named.py states them. No xfail mark is left in tests/functional/test_brief_not_named_checkout.py"
 created = 2026-11-30 12:13:58+00:00
+started = 2026-12-01 13:50:16+00:00
+completed = 2026-12-01 14:03:00+00:00
+commit = "389ffeda2f53493e0da491b7945209658b9f3e82"
 
 [[tasks]]
 id = "T-0945"
-state = "backlog"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say --not-named lists the checkout of main on the error output"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. README.md: grep -n 'the worktree it reads the worktree' finds the sentence that says a run on main or in the worktree reads the worktree: make it say that the output is the worktree of the work item, wherever it runs, and that the error output lists each file changed and not committed in the checkout of main, on its line as checkout of main: <path>, whether the brief names it or not, never a path git ignores, never a file of the record, under --format json too; so an output that is empty still says every file of the worktree is named. Add the line to the sh block below it as a comment. docs/domain-model.md: grep -n 'main or from the worktree' finds the same sentence of the passage of --not-named: say the same there, that the read is dirty_checkout of src/flowgraph/development/checkout_dirty.py (the files uncommitted_files lists in the work tree on main, those under the directory of the record left out), asked only for a work item that has a worktree, that the document is said as the warning of the view, and B-0051. If that file already describes dirty_checkout, as a passage of B-0049 or B-0050 landed before, name it and do not describe it twice. If grep -n 'B-0051' of the two files finds another line when this Task runs, make it true and say so. Out of bounds: every file under src/ and tests/."
 check = "grep -q 'checkout of main: ' README.md && grep -q 'checkout of main: ' docs/domain-model.md && grep -q 'development/checkout_dirty.py' docs/domain-model.md"
 expected_output = "changed: README.md, in the passage of fgraph brief --not-named, and docs/domain-model.md, in the passage of --not-named of its section Brief, say the output lists the files of the worktree the brief does not name, as before, and the error output each file changed and not committed in the checkout of main as checkout of main: <path>, with what counts as changed and dirty_checkout of src/flowgraph/development/checkout_dirty.py"
 created = 2026-11-30 12:14:35+00:00
+started = 2026-12-01 14:03:05+00:00
+completed = 2026-12-01 14:11:07+00:00
+commit = "feb60385ec2e717894ebda7035d86c5896f1343c"
 
 [[knowledge]]
 kind = "finding"
@@ -63,3 +73,18 @@ noted = 2026-11-30 14:08:56+00:00
 supersedes = [
     "B-0051#1",
 ]
+
+[[progress]]
+text = "red: exit 4 (file not found: tests/functional/test_brief_not_named_checkout.py)"
+noted = 2026-12-01 13:36:36+00:00
+task = "T-0943"
+
+[[progress]]
+text = "red: exit 1 (check: ! grep -q xfail fails with the marks present); with the marks removed, 5 failed and 4 guards passed in tests/functional/test_brief_not_named_checkout.py"
+noted = 2026-12-01 13:51:09+00:00
+task = "T-0944"
+
+[[progress]]
+text = "red: exit 1 (grep -q 'checkout of main: ' README.md fails)"
+noted = 2026-12-01 14:03:10+00:00
+task = "T-0945"

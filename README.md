@@ -332,7 +332,11 @@ file changed, staged or not, and a new file git does not ignore -- that the titl
 expected output and the description of its started Task do not name, by the rule `fgraph
 complete` holds the commit of the Task to; nothing when every file is named. The files of
 the record are never listed. `--format json` prints them as a JSON list. Run on main or in
-the worktree it reads the worktree. It writes nothing. With no Task started, between two Tasks
+the worktree it reads the worktree. Its error output says each file changed and not committed in
+the checkout of main, on its line as `checkout of main: <path>`, whether the brief names it or
+not, never a path git ignores nor a file of the record, under `--format json` too (B-0051); an
+empty output still says every file of the worktree is named. It writes nothing. With no Task
+started, between two Tasks
 or once all are completed, it lists instead the files changed on the branch since it left main,
 committed or not, that no Task of the work item names. A work item with no worktree and no
 started Task, and a record outside a git work tree, are refused, exit 2:
@@ -340,6 +344,7 @@ started Task, and a record outside a git work tree, are refused, exit 2:
 ```sh
 fgraph brief S-0002 --not-named
 # docs/notes.md
+# (error output) checkout of main: other.txt
 ```
 
 Then `fgraph commit T-0001 --message TEXT` commits them: every file changed and not committed in

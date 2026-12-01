@@ -119,3 +119,8 @@ task = "T-0891"
 text = "red: exit 1 -- with the marks removed and SERVED unchanged, tests/functional/test_mcp_planning.py: 26 failed, 13 passed (Unknown tool); the grep of ADD_TOOLS in stdio.py found nothing"
 noted = 2026-12-01 20:10:39+00:00
 task = "T-0892"
+
+[[progress]]
+text = "red: exit 1 -- the greps of add_story in README.md and the three names in docs/domain-model.md fail"
+noted = 2026-12-01 20:22:54+00:00
+task = "T-0893"

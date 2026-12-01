@@ -1,8 +1,9 @@
 id = "F-0038"
-state = "backlog"
+state = "started"
 title = "Raise the writes outside the brief of a started work item that fgraph names, in the checkout of main and in other worktrees, from none to every one"
 description = "Grouped on the word of the developer of 2026-11-27 from the inbox notes of the session of ~/.claude filed that day. Kept apart from F-0028, which compares the files of two started work items."
 created = 2026-11-27 12:40:32+00:00
+started = 2026-12-01 11:15:44+00:00
 criteria = [
     "a coordinator who left a dirty path in the checkout of main while a work item is started in branch mode sees fgraph commit name it in a warning, the commit made",
     "a developer who lands a work item with the checkout of main dirty sees the dirty paths named",

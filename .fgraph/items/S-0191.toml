@@ -73,3 +73,8 @@ noted = 2026-12-01 19:32:51+00:00
 supersedes = [
     "S-0191#1",
 ]
+
+[[progress]]
+text = "red: exit 1 (6 failed under --runxfail: the state test on 'limits is no table of the configuration'; the check as printed before the file existed fails on the missing file)"
+noted = 2026-12-01 19:34:56+00:00
+task = "T-0897"

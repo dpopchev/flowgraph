@@ -44,3 +44,11 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: ASSUMED: the tool release is served as the command is, with no approval and no hold: no key of the configuration holds a release for the developer as development.approver holds a landing, so that a release is the word of the developer stays a rule of the session, not of fgraph. Say if the tool must wait for the developer as land does. ASSUMED: fgraph config show and fgraph config set are the tools config_show and config_set, the name of a tool being one word; the four go in one new module, src/flowgraph/mcp/record.py, and CLOSING_TOOLS stays land and verify. S-0185 and S-0186 both change the line SERVED of src/flowgraph/mcp/stdio.py and the same two passages of the docs."
 noted = 2026-11-30 09:33:01+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-01 (ok as drafted): the tool release is served as the command is, with no approval and no hold -- a release on the word of the developer stays a rule of the session; config_show and config_set are the tools of fgraph config show and set; the four go in src/flowgraph/mcp/record.py, CLOSING_TOOLS staying land and verify."
+noted = 2026-12-01 18:03:39+00:00
+supersedes = [
+    "S-0186#1",
+]

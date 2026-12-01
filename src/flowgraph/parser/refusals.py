@@ -1,6 +1,7 @@
 """The refusals of a command: each is written as a usage error, whichever command raises it."""
 
 from flowgraph.about.document import AboutFormatError
+from flowgraph.about.through import AboutThroughError
 from flowgraph.brief.document import BriefFormatError
 from flowgraph.brief.not_named import NotNamedError
 from flowgraph.context import ContextBudgetError
@@ -163,6 +164,7 @@ REFUSED = (
     ComplexityError,
     FormatError,
     AboutFormatError,
+    AboutThroughError,
     StatusFormatError,
     BriefFormatError,
     ShowFormatError,

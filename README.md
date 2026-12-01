@@ -248,6 +248,21 @@ fgraph about S-0002 --format xml
 # fgraph: error: --format 'xml' is not text or json, the two formats of about
 ```
 
+`fgraph about ID --through` lists in place of the links what is reached through
+several edges; of a work item, every work item it waits for through depends on,
+directly or through others, nearest first, each once, with its bucket, its title
+and `(via ID)`, the work item whose depends on names it. A completed work item is
+neither listed nor followed, since it holds nothing back; `--format json` prints
+the same under `waits_for`; a Feature, a term or a file is refused, exit 2:
+
+```sh
+fgraph about S-0003 --through
+# S-0003  the third title
+#   waits for (2)
+#     S-0002  backlog  the second title  (via S-0003)
+#     S-0001  backlog  the first title  (via S-0002)
+```
+
 `fgraph brief` prints the whole brief of a work item in any state, the input a
 coordinator hands an agent: the text of `fgraph show`, then the branch and the
 worktree git holds for it under `Worktree`, its Feature with its knowledge, the

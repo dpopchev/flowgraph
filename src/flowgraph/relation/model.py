@@ -7,7 +7,8 @@ items it waits for, none by default; `filed_during` is the one it was found duri
 `amends` is the completed one whose landed behavior it changes, if any.
 
 A relation holds the ids of the items it names whatever their type, so this module needs no work
-item: the views read the record as plain data.
+item: the views read the record as plain data. What a work item waits for through several
+depends on is read here too (S-0176).
 """
 
 from collections.abc import Iterable, Mapping, Sequence
@@ -51,6 +52,16 @@ class Waited:
 
     id: str
     bucket: str
+
+
+@dataclass(frozen=True)
+class WaitedThrough:
+    """A work item another one waits for through depends on, with the bucket it is listed in and
+    the work item whose depends on names it."""
+
+    id: str
+    bucket: str
+    via: str
 
 
 def make_relations[Id](
@@ -115,6 +126,28 @@ def waiting_for(item: str, record: Mapping[str, Standing]) -> list[Waited]:
         return []
     held = [(named, record[named]) for named in standing.depends_on if named in record]
     return [Waited(named, there.bucket) for named, there in held if not there.completed]
+
+
+def waits_through(item: str, record: Mapping[str, Standing]) -> list[WaitedThrough]:
+    """The work items the item waits for through depends on, directly or through others.
+
+    Nearest first: those it names in the order written, then those they name; each once, under
+    the first that names it. A completed one is neither listed nor followed, since it holds
+    nothing back; a removed one is listed and followed, as `waiting_for` lists it, its bucket
+    removed. An id the record does not hold waits for nothing, and the walk ends on a work item
+    already reached, so a cycle ends it.
+    """
+    reached: list[WaitedThrough] = []
+    seen = {item}
+    pending = [(named, item) for named in record[item].depends_on] if item in record else []
+    for named, via in pending:
+        standing = record.get(named)
+        if standing is None or standing.completed or named in seen:
+            continue
+        seen.add(named)
+        reached.append(WaitedThrough(named, standing.bucket, via))
+        pending.extend((each, named) for each in standing.depends_on)
+    return reached
 
 
 def closes_cycle(item: str, depends_on: Sequence[str], record: Mapping[str, Standing]) -> bool:

@@ -116,6 +116,7 @@ def named(repository: Path) -> Path:
     """The repository with a Story in `.dpopchev/`, the folder git config fgraph.record names."""
     record = repository / NAMED
     record.mkdir()
+    (record / "config.toml").write_text("[development]\nenabled = false\n", encoding="utf-8")
     assert fgraph(["--dir", str(record), *ADD_STORY], repository).status == 0
     git(repository, "config", "fgraph.record", NAMED)
     return repository
@@ -192,6 +193,9 @@ class TestARecordInTheFolderTheKeyNames:
 
     def test_dir_names_another_folder_whatever_the_key_says(self, named: Path) -> None:
         (named / "other").mkdir()
+        (named / "other" / "config.toml").write_text(
+            "[development]\nenabled = false\n", encoding="utf-8"
+        )
         outcome = fgraph(["--dir", str(named / "other")], named)
         assert outcome.out.endswith(f"record: {named / 'other'}\n")
 

@@ -32,6 +32,7 @@ from flowgraph.record.config import (
     write_settings,
 )
 from flowgraph.record.journal import Change, changed_files, noted, restore
+from flowgraph.record.location import ITEMS
 from flowgraph.record.queue import LoadQueue, Queue, SaveQueue
 from flowgraph.record.queue_file import QUEUE, read_queue, write_queue
 from flowgraph.spike import SPIKE
@@ -70,6 +71,19 @@ FindChangedFiles = Callable[[], list[Path]]
 
 # Put every file written since the store was opened back as it was before.
 RestoreFiles = Callable[[], object]
+
+# True when the record holds a config.toml or an items directory; raises nothing.
+HoldsRecord = Callable[[], bool]
+
+
+def _holds_any() -> bool:
+    """The holds_record of a store built without files: it holds a record."""
+    return True
+
+
+def holds_files(record: Path) -> bool:
+    """Adapter: the record holds a config file, or an items directory."""
+    return (record / CONFIG).is_file() or (record / ITEMS).is_dir()
 
 
 @dataclass(frozen=True)
@@ -158,6 +172,7 @@ class Store:
     load_settings: LoadSettings = dict
     save_settings: SaveSettings = _take_no_settings
     load_written: LoadWorkItem | None = None
+    holds_record: HoldsRecord = _holds_any
 
 
 # The store of the record in that directory.
@@ -220,4 +235,5 @@ def open_files(record: Path) -> Store:
         terms=terms,
         load_settings=partial(read_settings, record),
         save_settings=save_settings,
+        holds_record=partial(holds_files, record),
     )

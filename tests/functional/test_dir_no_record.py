@@ -15,9 +15,6 @@ from flowgraph.cli import open_files, read_config, run
 
 pytestmark = pytest.mark.functional
 
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="B-0054: --dir takes a directory that holds no record"
-)
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CONFIG = "[development]\nenabled = false\n"
 ADD_STORY = [
@@ -88,34 +85,28 @@ def added(work: Path, target: Path) -> Outcome:
 
 
 class TestStatusGivenADirectoryThatHoldsNoRecord:
-    @XFAIL
     def test_exits_with_two(self, status: Outcome) -> None:
         assert status.status == 2
 
-    @XFAIL
     def test_names_the_directory_in_its_last_line(self, status: Outcome, target: Path) -> None:
         expected = (
             f"fgraph: error: --dir {target} holds no record: no config.toml and no items in it"
         )
         assert status.err.splitlines()[-1] == expected
 
-    @XFAIL
     def test_prints_nothing(self, status: Outcome) -> None:
         assert status.out == ""
 
 
 class TestAWriteGivenADirectoryThatHoldsNoRecord:
-    @XFAIL
     def test_exits_with_two(self, added: Outcome) -> None:
         assert added.status == 2
 
-    @XFAIL
     def test_writes_nothing_in_the_directory(self, added: Outcome, target: Path) -> None:
         assert list(target.iterdir()) == []
 
 
 class TestADirectoryThatHoldsTheRecordInItsDotDirectory:
-    @XFAIL
     def test_is_refused_with_two(self, work: Path, target: Path) -> None:
         (target / ".fgraph").mkdir()
         (target / ".fgraph" / "config.toml").write_text(CONFIG)

@@ -52,6 +52,7 @@ from flowgraph.record import (
     no_name,
     read_config,
     why_missing,
+    why_no_record,
 )
 from flowgraph.record.init import MakeDir, RemoveDir, init_record
 from flowgraph.record.lock import LockRecord, lock_files
@@ -124,29 +125,26 @@ def run(
 
     The record is the --dir given, else the folder find_named names, else `.fgraph/` or `fgraph/`.
 
-    The help option needs no record, after a command as alone: it prints the help of the command
-    the arguments name; so does init, which makes the record through make_dir, removes it again
-    through remove_dir when git refuses its commit, and fails with 2 where one is held. Every
-    other call fails with 2 when there is no record. A write finds the
-    git work tree of the record through open_git and is committed there. Run in the worktree of
-    a work item, status and watch read the record of main, as a run on main does; every other
-    command reads the record it is run on. The lines of status are
-    cut to the width of the terminal; without one, as by default, they are whole. Watch writes
-    its frames as it goes, each cut to the height of the terminal too, and waits between two by
-    wait, which by default returns at once; it
-    exits with 0 once its count is written or Ctrl-C ends it. The configuration of the record is
-    read through load_config before any command runs, the defaults by default; one that is
-    refused fails with 2, whatever the command, and so does a record whose relation names nothing
-    or closes a cycle, which is checked as the worktrees compose it, before any command runs. A
-    landing runs the gate of the configuration through run_gate, which a run that lands under a
-    gate is given: the default runs none. The complete of a Task that holds a check runs it
-    through run_check, which a run that completes such a Task is given: the default runs none
-    and refuses to, as that of the gate does. The rows of a started work item say, through `aged`,
-    that their branch is older than `development.branch_max`: said, never refused. A write takes
-    the lock of its record through lock_record before it reads, the default takes none, and a
-    write not given it within the wait fails with 2. mcp serves the commands as tools through
-    serve, which needs no record; the default serves none. --version answers through version, the
-    version of the wheel, which needs no record; the default reads none.
+    The help option needs no record, after a command as alone: it prints the help of the command the
+    arguments name; so does init, which makes the record through make_dir, removes it again through
+    remove_dir when git refuses its commit, and fails with 2 where one is held. Every other call
+    fails with 2 when there is no record or a --dir holds none. A write finds the git work tree of
+    the record through open_git and is committed there. Run in the worktree of a work item, status
+    and watch read the record of main, as a run on main does; every other command reads the record
+    it is run on. Status lines are cut to the terminal width; without one, as by default, they are
+    whole. Watch writes its frames as it goes, each cut to the terminal height too, and waits
+    between two by wait, which by default returns at once; it exits with 0 once its count is written
+    or Ctrl-C ends it. The configuration of the record is read through load_config before any
+    command runs, the defaults by default; one that is refused fails with 2, whatever the command,
+    and so does a record whose relation names nothing or closes a cycle, checked as the worktrees
+    compose it. A landing runs the gate of the configuration through run_gate, given to a run that
+    lands under one: the default runs none. The complete of a Task that holds a check runs it
+    through run_check, given to a run that completes one: the default runs none and refuses to, like
+    the gate. The rows of a started work item say, through `aged`, that their branch is older than
+    `development.branch_max`: said, never refused. A write takes the lock of its record through
+    lock_record before it reads, the default takes none, and a write not given it in time fails with
+    2. mcp and --version need no record: mcp serves the commands as tools through serve, --version
+    answers through version, the version of the wheel; each default serves or reads none.
     """
     command_line = build_command_line()
     parser = command_line.parser
@@ -173,6 +171,9 @@ def run(
     if args.command == "mcp":
         return serve()
     match locate(cwd, args.dir, is_dir, find_named):
+        case Given(located) if not open_store(located).holds_record():
+            write_error(f"{parser.format_usage()}fgraph: error: {why_no_record(located)}\n")
+            return 2
         case Found(located) | Given(located):
             path = read_record(args.command, located, open_git)
             store = within(

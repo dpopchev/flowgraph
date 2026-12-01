@@ -1,0 +1,11 @@
+id = "B-0059"
+state = "backlog"
+title = "Cut the runs of fgraph brief --not-named on a work item whose Tasks are all completed that end in a refusal from every one to none"
+description = "Reported in the hand-back of haiku-b0046 on 2026-12-01. The coordinator checks a hand-back by git diff --stat main...HEAD by hand instead."
+complexity = "low"
+created = 2026-12-01 06:50:51+00:00
+filed_during = "B-0046"
+
+[criterion]
+observed = "in the worktree of B-0046, its three Tasks completed and not landed, fgraph brief B-0046 --not-named refused with 'has no started Task', so the lane and the coordinator could not list a changed file no Task names before the landing"
+expected = "fgraph brief ID --not-named on a work item with no started Task lists the files changed on its branch that no Task of the work item names, none when every one is named"

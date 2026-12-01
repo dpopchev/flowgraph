@@ -59,6 +59,11 @@ check = "grep -q \"last removed first\" README.md && grep -q \"last removed firs
 expected_output = "changed: docs/domain-model.md, Order, says Removed is listed the last removed first, a removed Feature among the work items by the time it was removed and those of one time by kind and number, the developer's request of 2026-11-23 (S-0122), and no longer by kind and number then the Features; README.md says it once and its example of two removed items lists the Feature removed last above the Story removed before it"
 created = 2026-11-23 21:28:06+00:00
 
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-01 (split): src/flowgraph/work_item/file.py is split first by U-0046; S-0122 then takes main into its branch and commits T-0626 as written, its check unchanged."
+noted = 2026-12-01 07:49:19+00:00
+
 [[progress]]
 text = "red: exit 4 (file absent); under --runxfail the four marked tests fail on the order, 2 guards pass"
 noted = 2026-12-01 07:45:50+00:00

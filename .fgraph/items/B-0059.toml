@@ -38,12 +38,13 @@ commit = "8b496ecfc7052abdff80e8deed7318806ff7f670"
 
 [[tasks]]
 id = "T-0981"
-state = "backlog"
+state = "started"
 title = "Say in README.md and docs/domain-model.md that fgraph brief --not-named with no started Task lists the files no Task of the work item names"
 description = "Files: README.md (the passage at the example of fgraph brief S-0002 --not-named), docs/domain-model.md (the passage of fgraph brief ID --not-named). Docs only."
 check = "! grep -q 'has no started Task: --not-named reads the brief of the Task started' README.md && grep -q 'no Task of the work item names' README.md && grep -q 'no Task of the work item names' docs/domain-model.md"
 expected_output = "README.md and docs/domain-model.md say that with no Task started --not-named lists the files changed on the branch that no Task of the work item names; the README example of the refusal 'has no started Task' is gone"
 created = 2026-12-01 07:20:54+00:00
+started = 2026-12-01 07:42:02+00:00
 
 [[knowledge]]
 kind = "finding"

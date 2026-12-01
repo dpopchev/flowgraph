@@ -11,6 +11,11 @@ completed = 2026-12-01 12:01:44+00:00
 agent = "haiku-b0049"
 commit = "0a7ce6f5"
 
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at a051ca71 (merge 0a7ce6f5) in a throwaway repository under local/scratch, development on, identity from GIT_AUTHOR_/GIT_COMMITTER_: S-0001 started in branch mode, T-0001 naming named.txt started in its worktree, other.txt tracked and changed in the checkout of main. fgraph commit T-0001 printed `committed T-0001 of S-0001 at 76fd2f71...` and on the error output `fgraph: warning: the checkout of main holds changes not committed: other.txt -- the commit of T-0001 leaves them where they are`, exit 0; git status of the checkout still `M other.txt`. Criterion 1 of F-0038: the dirty path named by a warning, the commit made."
+on = 2026-12-01 12:02:36+00:00
+
 [criterion]
 observed = "U-0001 started, T-0001 naming named.txt; other.txt written in the checkout; fgraph brief U-0001 --not-named prints nothing, fgraph commit T-0001 commits named.txt alone, complete and land exit 0, git status of the checkout still shows M other.txt"
 expected = "--not-named lists other.txt, or commit or land refuses or warns, naming the dirty checkout path"

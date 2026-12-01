@@ -37,12 +37,13 @@ commit = "e945f90cfbaf570e92384d67b4910a7cd9a28fb0"
 
 [[tasks]]
 id = "T-0920"
-state = "backlog"
+state = "started"
 title = "Update README.md and docs/domain-model.md to say a text UTF-8 cannot encode is refused at the write"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII (the text is written with its escape, 'a t\\udcfftle', never the byte); no source or test change. Keep the words cannot be written as UTF-8 on one line in each file: the check greps them. docs/domain-model.md: grep -n 'a write is read back before it replaces the' docs/domain-model.md finds the bullet of Persistence (A command loads a work item whole, changes it and saves it whole); after that bullet add one: a text UTF-8 cannot encode -- an argument holding a byte that is no UTF-8, which the command line decodes with surrogateescape -- is refused at the write, before any file is made, exit 2, `fgraph: error: <path>: 'a t\\udcfftle' cannot be written as UTF-8`, the file as it was and no `.tmp` file beside it (B-0042, `UnwritableTextError` of `src/flowgraph/item/file.py`); before it the command ended in a traceback and left `<id>.toml.tmp`. README.md: grep -n 'names the file and the key or the state, never the lines of the validator' README.md finds the passage of the files refused in one line; after its example block add a short paragraph and one example: fgraph add story given a title holding a byte that is no UTF-8 prints `# fgraph: error: /src/project/.fgraph/items/S-0003.toml: 'a t\\udcfftle' cannot be written as UTF-8` and writes nothing. T-0772 of B-0039 writes beside the same two passages: keep its lines. If grep -n 'B-0042' of the two files finds another line when this Task runs, make it true and say so."
 check = "grep -q 'cannot be written as UTF-8' README.md && grep -q 'cannot be written as UTF-8' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, Persistence, after the bullet on a write read back before it replaces the file, and README.md, after the passage of the files refused in one line, say a text that cannot be written as UTF-8 is refused before any file is made, exit 2, with the line <path>: 'a t\\udcfftle' cannot be written as UTF-8, and that no .tmp file is left"
 created = 2026-11-30 09:48:00+00:00
+started = 2026-12-01 00:14:31+00:00
 
 [[knowledge]]
 kind = "finding"

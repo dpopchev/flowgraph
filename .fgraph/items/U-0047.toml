@@ -39,13 +39,15 @@ commit = "b9ca634dca3fcac8c735df1cbee721d7f08c8bea"
 
 [[tasks]]
 id = "T-0986"
-state = "started"
+state = "completed"
 title = "Say in docs/domain-model.md, Read index, that a command parses each file of the record at most once, kept in memory for the run"
 description = "Files: docs/domain-model.md only, placed by grep -n '^### Index answer' docs/domain-model.md, after that part. Times: best of three of uv run fgraph status, show S-0122 and about backlog on main before the change and in the worktree after, with uptime beside. Docs only."
 check = "grep -q '^### Parsed once' docs/domain-model.md"
 expected_output = "docs/domain-model.md, the section Read index of Q-0005, ends with a part ### Parsed once: the memo of U-0047, keyed by the sha256 of the text, made per run and shared by its stores, and the times of fgraph status, show and about on this record before and after"
 created = 2026-12-01 09:12:25+00:00
 started = 2026-12-01 16:23:25+00:00
+completed = 2026-12-01 16:39:52+00:00
+commit = "f4ab62af85dbf017d10247dba992ca4a035ea005"
 
 [[knowledge]]
 kind = "decision"

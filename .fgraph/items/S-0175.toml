@@ -1,11 +1,13 @@
 id = "S-0175"
-state = "backlog"
+state = "removed"
 title = "Raise the edges of the record the index holds as rows of a subject, a kind and an object from none to every one fgraph graph exports"
 description = "Phase 4, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0034). The triple store of the first pass. Open: whether the supersedes and the governs of the knowledge lines, which fgraph graph lists apart from its edges, are rows too. Its first-pass Tasks are drafted the same day and reviewed before the phase starts."
 parent = "F-0034"
 realizes = 3
 complexity = "medium"
 created = 2026-11-25 09:48:25+00:00
+removed = 2026-12-01 09:09:56+00:00
+reason = "removed on the word of the developer of 2026-12-01 (no): Q-0005 answered no -- a SQLite index is not faster than the record read once on both records; the repeated parses are cut by U-0047, in memory for one command"
 depends_on = [
     "S-0173",
     "S-0174",

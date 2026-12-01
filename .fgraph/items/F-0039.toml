@@ -9,3 +9,8 @@ criteria = [
     "an agent closes and configures a record through the tools release, goal, config show and config set",
     "an agent lists the terms through the tool terms and writes a relation through the tool relate, on main alone",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The developer pasted on 2026-12-01 at 17:58Z one combined goal line for F-0035 and F-0039 (8 hours), written by the coordinator since a session holds one goal: this session coordinates both, at most 3 lanes at once, never two that change one file. The open choices of B-0048 and S-0186 are not yet answered: those two wait for the developer's word."
+noted = 2026-12-01 17:58:33+00:00

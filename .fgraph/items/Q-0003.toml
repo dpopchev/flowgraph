@@ -7,6 +7,9 @@ complexity = "medium"
 created = 2026-11-25 07:45:33+00:00
 started = 2026-12-01 19:00:21+00:00
 agent = "sonnet-q0003"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-01 19:01:15+00:00, task = "T-0739" },
+]
 
 [criterion]
 hypothesis = "Do two writes of fgraph made at one time in two worktrees of one repository give two items one id, or leave copies of the record that conflict at fgraph sync or at the landing?"

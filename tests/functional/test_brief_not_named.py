@@ -204,13 +204,15 @@ def test_a_clean_worktree_lists_nothing(tmp_path: Path) -> None:
     assert (listed.status, listed.out) == (0, "")
 
 
-def test_a_work_item_with_no_started_task_is_refused(tmp_path: Path) -> None:
-    worktree = started_task(tmp_path, "an output", start_task=False)
-    refused = not_named(worktree)
-    said = (
-        "fgraph: error: S-0001 has no started Task: --not-named reads the brief of the Task started"
-    )
-    assert (refused.status, refused.err.splitlines()[-1:]) == (2, [said])
+def test_a_work_item_with_no_started_task_lists_the_files_changed_on_its_branch(
+    tmp_path: Path,
+) -> None:
+    worktree = started_task(tmp_path, "changed: src/named.py", start_task=False)
+    changed(worktree, "src/named.py", "other.txt")
+    git(worktree, "add", "other.txt")
+    git(worktree, "commit", "--quiet", "--message", "chore: add a stray")
+    listed = not_named(worktree)
+    assert (listed.status, listed.out) == (0, "other.txt\n")
 
 
 def test_a_record_outside_a_git_work_tree_is_refused(tmp_path: Path) -> None:

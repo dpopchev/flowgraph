@@ -21,26 +21,35 @@ NO_WORK_TREE = "{id} has no files changed to read: the record is not inside a gi
 
 
 class NotNamedError(ValueError):
-    """A work item with no started Task, or a record outside a git work tree."""
+    """A work item with no started Task and no worktree, or a record outside a git work tree."""
 
 
 def not_named_of(brief: Brief, record: Path, open_git: OpenGit) -> list[str]:
-    """The files changed and not committed that the brief of the started Task does not name.
+    """The files changed that the brief of the started Task, or of every Task, does not name.
 
-    Read from the worktree of the brief, else from the work tree of the record; the files under
-    the directory of the record are never listed. Raises NotNamedError when the work item has no
-    started Task, before git is asked, and when the record is not inside a git work tree.
+    With a started Task: the files changed and not committed, over the three texts of that Task.
+    With none, and a worktree held: the files changed on the branch since it left main, committed
+    or not, over the texts of every Task of the work item (B-0059). Read from the worktree of the
+    brief, else from the work tree of the record; the files under the directory of the record are
+    never listed. Raises NotNamedError when the work item has no started Task and no worktree,
+    before git is asked, and when the record is not inside a git work tree.
     """
     task = next((task for task in brief.detail.tasks if task.state == STARTED), None)
-    if task is None:
+    if task is None and brief.worktree is None:
         raise NotNamedError(NO_STARTED_TASK.format(id=brief.detail.id))
     home = open_git(record)
     if home is None:
         raise NotNamedError(NO_WORK_TREE.format(id=brief.detail.id))
     inside = f"{record.resolve().relative_to(home.path.resolve()).as_posix()}/"
     work_tree = (open_git(brief.worktree) if brief.worktree else None) or home
-    files = [file for file in work_tree.uncommitted_files() if not file.startswith(inside)]
-    return files_not_named(files, (task.title, task.expected_output, task.description))
+    files = work_tree.uncommitted_files()
+    tasks = [task] if task else brief.detail.tasks
+    if task is None:
+        files = sorted({*files, *work_tree.branch_files()})
+    texts = [
+        text for each in tasks for text in (each.title, each.expected_output, each.description)
+    ]
+    return files_not_named([file for file in files if not file.startswith(inside)], texts)
 
 
 def not_named_document(files: Sequence[str], format_: str) -> str:

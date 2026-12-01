@@ -53,3 +53,8 @@ mark = "open"
 text = "red: exit 1 (six tests fail under --runxfail: status exits 0, add writes in target)"
 noted = 2026-12-01 06:32:36+00:00
 task = "T-0955"
+
+[[progress]]
+text = "red: exit 1 (ImportError why_no_record, no holds_record, six functional tests fail with the marks removed)"
+noted = 2026-12-01 06:35:53+00:00
+task = "T-0956"

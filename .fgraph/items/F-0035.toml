@@ -38,3 +38,8 @@ noted = 2026-12-01 09:11:11+00:00
 kind = "decision"
 text = "The developer decided on 2026-12-01 (redraft, bound after U-0047): the 19 first-pass Tasks of S-0176, S-0177, S-0178 and U-0041 are reviewed and amended to read the files of the record (Q-0005 no; S-0173 to S-0175 removed): the FIRST PASS and S-0175 sentences removed from each; T-0805 names paths by files_not_named, the rule of governing since B-0055, its S-0172 guard dropped; T-0824 warms one untimed run and takes --bound-ms required; T-0827 halts for the developer to name BOUND_MS from the first run on 1,500 files; T-0828 and T-0810 say what holds today; main() is read in src/flowgraph/entry.py (U-0044). S-0177 no longer depends on S-0172. U-0041: its When drops the index; its Then fails above BOUND_MS, the bound the developer sets from the first run after U-0047; it depends on U-0047 beside S-0176 to S-0178."
 noted = 2026-12-01 11:01:57+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer pasted on 2026-12-01 at 11:09Z the goal line of fgraph goal F-0035 (8 hours): this session coordinates F-0035, each work item handed whole to one lane, at most 3 at once."
+noted = 2026-12-01 11:09:09+00:00

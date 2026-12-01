@@ -1,0 +1,11 @@
+id = "S-0199"
+state = "backlog"
+title = "Raise the lines of what an item depends on that fgraph watch opens with -- from none to every one"
+description = "From the developer's request of 2026-12-01 (inbox note, item 4). Its Tasks are written when it is ordered."
+complexity = "low"
+created = 2026-12-01 16:04:28+00:00
+
+[criterion]
+given = "a record whose Backlog holds a work item that depends on another"
+when = "fgraph watch draws a frame"
+then = "the line under it that names what it depends on opens with a leading --"

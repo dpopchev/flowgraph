@@ -54,7 +54,7 @@ def _row(row: KnowledgeRow) -> Part:
     return knowledge_fields(row)
 
 
-def _entry(entry: KnowledgeEntry) -> Part:
+def entry_part(entry: KnowledgeEntry) -> Part:
     """A knowledge line with the id of its item: its nine keys; an empty mark or ref is null."""
     return {**knowledge_fields(entry), "item": entry.item, "ref": entry.ref or None}
 
@@ -88,7 +88,9 @@ def _term(links: TermLinks) -> Part:
         "kinds": links.kinds,
         "parts": links.parts,
         "items": [{"id": each.id, "via": each.via or None} for each in links.items],
-        "knowledge": [{**_entry(line.entry), "via": line.via or None} for line in links.knowledge],
+        "knowledge": [
+            {**entry_part(line.entry), "via": line.via or None} for line in links.knowledge
+        ],
     }
 
 
@@ -109,7 +111,7 @@ def _file(links: FileLinks) -> Part:
     return {
         "path": links.path,
         "kind": "file",
-        "governed_by": [_entry(entry) for entry in links.governed_by],
+        "governed_by": [entry_part(entry) for entry in links.governed_by],
         "touched_by": [_touching(each) for each in links.touched_by],
     }
 

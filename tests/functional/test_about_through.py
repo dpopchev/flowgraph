@@ -115,7 +115,8 @@ def test_a_feature_is_refused_in_one_line(tmp_path: Path) -> None:
     outcome = runs(tmp_path, FEATURE, ["about", "F-0001", "--through"])
     assert (outcome.status, last_error_line(outcome)) == (
         2,
-        "fgraph: error: --through is answered for a work item: F-0001 is not one",
+        "fgraph: error: --through is answered for a work item or the ref of a knowledge line: "
+        "F-0001 is neither",
     )
 
 

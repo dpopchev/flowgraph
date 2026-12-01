@@ -53,7 +53,9 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
         "--through",
         action="store_true",
         help="list in place of the links what is reached through several edges: of a work item, "
-        "every work item it waits for through depends on",
+        "every work item it waits for through depends on; of the ref of a knowledge line, the "
+        "files it governs, the lines that supersede it and the started work items whose Tasks "
+        "name those files",
     )
     brief = brief_command(commands)
     start = start_command(commands)

@@ -989,10 +989,24 @@ its count and each linked item is one line, its id, its bucket and its title.
   item whose depends on names it. A completed work item is neither listed nor followed,
   since it holds nothing back; a removed one is listed and followed, as `fgraph start`
   names it. A Feature, a term or a file is refused, exit 2, in one line: `--through is
-  answered for a work item: F-0001 is not one`. `--format json` prints `id`, `kind`,
-  `title` and `waits_for` (`bucket`, `id`, `title`, `via`). It is read by `waits_through`
-  of `src/flowgraph/relation/model.py`, the shell `src/flowgraph/about/through.py` and the
-  words of `src/flowgraph/about/waits.py`.
+  answered for a work item or the ref of a knowledge line: F-0001 is neither`. `--format
+  json` prints `id`, `kind`, `title` and `waits_for` (`bucket`, `id`, `title`, `via`). It
+  is read by `waits_through` of `src/flowgraph/relation/model.py`, the shell
+  `src/flowgraph/about/through.py` and the words of `src/flowgraph/about/waits.py`.
+- `--through` of the ref of a knowledge line (S-0177), as `S-0001#1` in any spelling of
+  its id, lists what a superseded line touched: the lines that supersede it under
+  `superseded by`, the files it governs under `governs`, and under `started on them` each
+  started or blocked work item whose Tasks name one of those files as a whole path, with
+  `(names PATH)`. A live line is answered the same, with no `superseded by`; every Task of
+  a started work item is read, completed ones too. A ref no line holds is refused, exit 2,
+  in one line: `S-0001#9 is no knowledge line of the record: fgraph knowledge lists each
+  line with its ref`. `--format json` prints `governs`, `item`, `kind` (`line`), `ref`,
+  `started` (`bucket`, `id`, `names`, `title`), `superseded_by` (the nine keys of a line)
+  and `text`. It is read by `line_touched` of `src/flowgraph/about/touched.py` with
+  `named_paths` of `src/flowgraph/brief/model.py`, the rule of governing, and worded by
+  the same module. S-0172 of F-0033, once landed, tells the agent of a started work item
+  when a line on its files was superseded since its start; this answers whoever asks of
+  the line.
 
 ## Brief
 

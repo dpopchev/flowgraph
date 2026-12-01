@@ -58,3 +58,8 @@ noted = 2026-12-01 15:45:49+00:00
 text = "red: exit 1 (--runxfail: 3 failed, a file parsed 8 to 10 times; the check passes by xfail design)"
 noted = 2026-12-01 15:50:40+00:00
 task = "T-0984"
+
+[[progress]]
+text = "red: exit 1 (stub raising NotImplementedError: 7 failed in tests/record/test_parse_memo.py; test_parse_once.py xfail marks still on)"
+noted = 2026-12-01 16:07:29+00:00
+task = "T-0985"

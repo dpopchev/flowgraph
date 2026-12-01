@@ -56,3 +56,8 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: Planned on these calls, each one the developer may turn before it starts: the command is fgraph scope PATH (the When says 'or similar'); exit 0 is in, exit 1 is out with one line on the error output, exit 2 stays the refusal of every command; 'the brief' is that of the started Task (its title, expected output and description, by files_not_named, the rule of --not-named and of complete), not every Task of the work item; the work item is the owner of the wi/ branch of the tree the path is in, wherever fgraph runs, and without a branch per work item (trunk, or the development off) the started Tasks of the record; a path git ignores is in; a file of the record is answered by the brief as any other, unlike --not-named, which never lists one, since a hook asks before a write made by hand; a path of the checkout of main under mode branch and a path outside the repository are out. No tool of fgraph mcp is added. Not in this work item: a read of fgraph took 79.7 seconds on this record when measured, so a hook that asks per write waits that long (see the findings)."
 noted = 2026-11-30 09:19:52+00:00
 mark = "open"
+
+[[progress]]
+text = "red: exit 1 (pytest --runxfail: 10 failed, 1 passed (the guard); the marks make the check itself pass)"
+noted = 2026-12-01 15:01:42+00:00
+task = "T-0882"

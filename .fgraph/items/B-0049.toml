@@ -79,3 +79,8 @@ supersedes = [
 text = "red: exit 0 (2 strict xfail, 5 guards pass)"
 noted = 2026-12-01 11:17:02+00:00
 task = "T-0937"
+
+[[progress]]
+text = "red: exit 1 (2 commit_task warning tests failed before the change; checkout_dirty stub raised NotImplementedError, 6 failed)"
+noted = 2026-12-01 11:33:46+00:00
+task = "T-0938"

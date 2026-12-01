@@ -19,6 +19,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/functional/test_brief_not_na
 expected_output = "tests/functional/test_brief_not_named_done.py states, through fgraph brief ID --not-named on a real git repository with a started work item and its worktree: (1) every Task completed, a file committed on the branch that no Task names is listed; (2) every Task completed, every file named lists nothing, exit 0; (3) between two Tasks (one completed, the next in backlog) the same; each marked pytest.mark.xfail(strict=True, reason naming B-0059), so the file passes today"
 created = 2026-12-01 07:20:45+00:00
 
+[[tasks]]
+id = "T-0980"
+state = "backlog"
+title = "List the files no Task names with no started Task: not_named_of of src/flowgraph/brief/not_named.py -> the branch and the uncommitted files against every Task of the work item"
+description = "Files: src/flowgraph/brief/not_named.py (the no-started-Task case: every Task's texts, the branch files plus the uncommitted ones; NO_STARTED_TASK kept only where no worktree is held, or removed), src/flowgraph/development/commit.py (WorkTree: a new field branch_files: Callable[[], list[str]] with a default that lists none, bound in its open_git), src/flowgraph/development/uncommitted_git.py (the git read of the files changed between the merge base of HEAD with the branch main lands on and HEAD, -z, as paths from the top), tests/brief/test_not_named.py (unit cases of the new branch, red first), tests/functional/test_brief_not_named.py (its case pinning the refusal of a work item with no started Task changes to the listing), tests/functional/test_brief_not_named_done.py (xfail marks removed)."
+check = "! grep -q 'xfail' tests/functional/test_brief_not_named_done.py && uv run pytest -q -p no:cacheprovider tests/functional/test_brief_not_named_done.py tests/functional/test_brief_not_named.py tests/brief/test_not_named.py && make lines && uv run pyright src/flowgraph"
+expected_output = "with a started Task, fgraph brief ID --not-named answers as today; with none, it lists the files changed on the branch of the work item since it left main (committed and not), outside the record, that no Task of the work item names by files_not_named over the title, output and description of each; a work item with no worktree is refused as today; the xfail marks of tests/functional/test_brief_not_named_done.py are removed and it passes"
+created = 2026-12-01 07:20:50+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Seen again in B-0056 on 2026-12-01 (haiku-b0056): the refusal 'has no started Task' also comes between two Tasks -- after T-0973 completed and before T-0974 started -- not only once every Task is completed. The expected covers it: with no started Task, list the files no Task of the work item names."

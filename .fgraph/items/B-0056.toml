@@ -44,3 +44,8 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: The fix is placed in commit_written through a new Written field `also` that names the config file, applied to `config set` only; `config unset` has the same journal gap (an unset of a key already absent over a hand-edited uncommitted file) and is left as it was, as the Bug names set alone. The turn is: pass also=(CONFIG,) in unset_setting too. The hand-edited test text relies on tomli_w writing the identical bytes (`[status]\\nbacklog = 10\\n`), as the Bug observed."
 noted = 2026-11-30 14:18:00+00:00
 mark = "open"
+
+[[progress]]
+text = "red: exit 0 (3 xfailed under strict xfail; the check passes by design)"
+noted = 2026-12-01 06:52:48+00:00
+task = "T-0973"

@@ -19,8 +19,6 @@ import pytest
 
 pytestmark = pytest.mark.functional
 
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0185: fgraph mcp serves no planning move")
-
 # Each move: the tool, its arguments without the directory, and the argv of the same move.
 MOVES: Sequence[tuple[str, dict[str, object], Sequence[str]]] = (
     (
@@ -147,6 +145,9 @@ TOOLS = [
 FIRST_CALL = 2
 REMOVE_MISSING = ("remove", "S-0009", "--reason", "gone")
 STATUS = ("status", "--format", "json")
+# Each item the plan files, shown one by one: the queue of status places items added in one second
+# in the order of the directory listing, which differs between two records.
+ITEMS = ("F-0001", "S-0001", "S-0002", "U-0001", "B-0001", "Q-0001")
 NO_GIVEN_ID = FIRST_CALL + len(MOVES) + 1
 REMOVE_MISSING_ID = FIRST_CALL + len(MOVES)
 
@@ -299,13 +300,11 @@ def listed(session: Outcome, name: str) -> dict[str, Any]:
     return next((tool for tool in tools if tool.get("name") == name), {})
 
 
-@XFAIL
 def test_the_ten_planning_tools_are_listed(session: Outcome) -> None:
     names = [tool.get("name") for tool in result(session, 1).get("tools", [])]
     assert sorted(name for name in names if name in TOOLS) == sorted(TOOLS)
 
 
-@XFAIL
 @pytest.mark.parametrize("place", range(len(MOVES)), ids=[name for name, _, _ in MOVES])
 def test_the_call_gives_what_the_command_prints(
     session: Outcome, printed: list[Outcome], place: int
@@ -314,20 +313,18 @@ def test_the_call_gives_what_the_command_prints(
     assert result(session, FIRST_CALL + place).get("content") == expected
 
 
-@XFAIL
 def test_the_plan_filed_by_the_session_is_the_plan_filed_on_the_command_line(
     session: Outcome, filed: Record, twin: Record, printed: list[Outcome]
 ) -> None:
     assert session.status == 0 and len(printed) == len(MOVES)
-    assert filed.cli(*STATUS).out == twin.cli(*STATUS).out
+    shown = [("show", item, "--format", "json") for item in ITEMS]
+    assert [filed.cli(*argv).out for argv in shown] == [twin.cli(*argv).out for argv in shown]
 
 
-@XFAIL
 def test_a_remove_of_a_missing_item_is_a_tool_error(session: Outcome) -> None:
     assert result(session, REMOVE_MISSING_ID).get("isError") is True
 
 
-@XFAIL
 def test_a_remove_of_a_missing_item_gives_the_one_line_of_the_refusal(
     session: Outcome, refused: Outcome
 ) -> None:
@@ -335,13 +332,11 @@ def test_a_remove_of_a_missing_item_gives_the_one_line_of_the_refusal(
     assert result(session, REMOVE_MISSING_ID).get("content") == [{"type": "text", "text": line}]
 
 
-@XFAIL
 def test_an_add_story_with_no_given_is_refused_in_one_line(session: Outcome) -> None:
     expected = "the arguments of add_story are refused: given: Field required"
     assert result(session, NO_GIVEN_ID).get("content") == [{"type": "text", "text": expected}]
 
 
-@XFAIL
 @pytest.mark.parametrize("name", TOOLS)
 def test_the_tool_requires_the_directory(session: Outcome, name: str) -> None:
     required = listed(session, name).get("inputSchema", {}).get("required", [])

@@ -1448,8 +1448,11 @@ fgraph config unset development.gate
 
 A set is a write of the record as any other. In a git repository fgraph
 commits the file alone, under `chore: set development.enabled in the record`,
-and a set to the value the file writes already changes nothing and makes no
-commit. Whether a set is committed is read from the configuration it leaves:
+and a set commits the config file alone whenever the file
+differs from the commit of main, also when the key already holds the value
+given (a hand-edited file left uncommitted is committed by a set of the value
+it holds), and makes no commit when the file equals the commit of main.
+Whether a set is committed is read from the configuration it leaves:
 one that turns the commits off, `fgraph config set git.commit false`, is left
 uncommitted as every write after it, and one that turns them back on is
 committed, so fgraph never commits a `config.toml` that turns its commits

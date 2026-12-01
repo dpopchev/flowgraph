@@ -515,18 +515,25 @@ fgraph --version
 `fgraph add --help` lists the kinds it adds, and each kind prints its own:
 `fgraph add story --help`.
 
-`fgraph init` makes the record of a directory: with the key `fgraph.record` set
-and no `--dir`, the folder the key names, refused when that folder is there;
-else `.fgraph/` in the directory it runs in, or in the one `--dir` names, which
-still names the directory `.fgraph/` is made in. It prints the record it made. It
-writes a `.fgraph/config.toml` at the defaults, commits on and development off,
-and in a git work tree it commits that file as `chore: make the record`. A
-directory that holds `.fgraph/` or `fgraph/` is refused, exit 2, naming it, and
-nothing is written. It is the one command that runs with no record:
+`fgraph init` makes the record: with `--dir PATH`, the record at the path, the same
+path every later command is given; else with the key `fgraph.record` set, the
+folder the key names; else `.fgraph/` in the directory it runs in. A path given
+makes the record at the path, as every other command reads `--dir`: it is refused
+when the path is a directory already (`--dir PATH is a directory already: fgraph
+init makes the record at the path --dir names, so name one that is not there`),
+and when its parent is no directory (`--dir names PATH, but PARENT is no
+directory`). It prints the record it made. It writes a `config.toml` at the
+defaults, commits on and development off, and in a git work tree it commits that
+file as `chore: make the record`. A directory that holds `.fgraph/` or `fgraph/` is
+refused, exit 2, naming it, and nothing is written. It is the one command that runs
+with no record:
 
 ```sh
 fgraph init
 # record: /path/to/project/.fgraph
+
+fgraph --dir path/to/record init
+# record: path/to/record
 ```
 
 A repository that holds a `.board/` of board 1 keeps it whole as an archive: it

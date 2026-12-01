@@ -1,4 +1,4 @@
-"""Where fgraph init puts the record: `.fgraph/` in the directory, unless one is held there."""
+"""Where fgraph init puts the record: the path --dir gives, else the key's folder, else .fgraph/."""
 
 from collections.abc import Collection
 from pathlib import Path
@@ -21,9 +21,9 @@ def test_puts_the_record_in_the_directory_it_runs_in() -> None:
     assert place_record(CWD, None, dirs().__contains__) == CWD / ".fgraph"
 
 
-def test_puts_the_record_in_the_directory_given() -> None:
+def test_puts_the_record_at_the_path_given() -> None:
     other = CWD / "other"
-    assert place_record(CWD, other, dirs("/work/other").__contains__) == other / ".fgraph"
+    assert place_record(CWD, other, dirs("/work").__contains__) == other
 
 
 def test_refuses_a_directory_that_holds_the_dot_directory() -> None:
@@ -36,9 +36,16 @@ def test_refuses_a_directory_that_holds_the_plain_directory() -> None:
         place_record(CWD, None, dirs("/work/fgraph").__contains__)
 
 
-def test_refuses_a_directory_given_that_is_none() -> None:
-    with pytest.raises(NoDirectoryError, match="--dir /work/missing is no directory"):
-        place_record(CWD, CWD / "missing", dirs().__contains__)
+def test_refuses_a_path_given_that_is_a_directory() -> None:
+    line = r"^--dir /work/other is a directory already: fgraph init makes the record at the path"
+    with pytest.raises(RecordHeldError, match=line):
+        place_record(CWD, CWD / "other", dirs("/work", "/work/other").__contains__)
+
+
+def test_refuses_a_path_given_whose_parent_is_no_directory() -> None:
+    line = r"^--dir names /work/missing/record, but /work/missing is no directory$"
+    with pytest.raises(NoDirectoryError, match=line):
+        place_record(CWD, CWD / "missing" / "record", dirs("/work").__contains__)
 
 
 NAMED = CWD / ".dpopchev"
@@ -64,6 +71,6 @@ def test_refuses_a_folder_named_whose_parent_is_no_directory() -> None:
         place_record(CWD, None, dirs("/work").__contains__, named)
 
 
-def test_puts_the_record_in_the_directory_given_whatever_is_named() -> None:
+def test_puts_the_record_at_the_path_given_whatever_is_named() -> None:
     other = CWD / "other"
-    assert place_record(CWD, other, dirs("/work/other").__contains__, NAMED) == other / ".fgraph"
+    assert place_record(CWD, other, dirs("/work").__contains__, NAMED) == other

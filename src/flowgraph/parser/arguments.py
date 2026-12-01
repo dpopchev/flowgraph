@@ -78,8 +78,8 @@ def build_command_line() -> CommandLine:
     init = new_command(
         commands,
         "init",
-        "make the record: the folder git config fgraph.record names, else .fgraph/ in this "
-        "directory or in the --dir one",
+        "make the record: at the --dir path, else the folder git config fgraph.record names, "
+        "else .fgraph/ in this directory",
     )
     add = new_command(commands, "add", "add an item to the record")
     kinds = add_kinds(add.add_subparsers(dest="kind", metavar="KIND", required=True))

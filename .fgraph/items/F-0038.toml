@@ -9,3 +9,8 @@ criteria = [
     "an agent that runs fgraph brief ID --not-named from the checkout is told which tree it read, or sees the dirty paths of both",
     "a PreToolUse hook that asks fgraph whether a path is in the brief of the started work item is answered by its exit status",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The developer pasted on 2026-12-01 at 11:15Z the goal line of fgraph goal F-0038 (8 hours): this session coordinates F-0038 beside F-0035, each work item handed whole to one lane, at most 3 at once; B-0049, B-0050, B-0051 and S-0189 name each other's files and run one after another."
+noted = 2026-12-01 11:15:38+00:00

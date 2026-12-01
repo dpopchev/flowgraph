@@ -9,6 +9,11 @@ completed = 2026-12-01 05:29:32+00:00
 agent = "sonnet-b0043"
 commit = "702e6f09"
 
+[verified]
+answer = "yes"
+text = "Run on main at 702e6f09, in two throwaway records. A, .gitignore of `*` and `!.gitignore` committed: fgraph init, fgraph config set git.commit true and fgraph add story each exit 0 and print `fgraph: warning: nothing committed: <dir>/.fgraph is ignored by git by the rule * of .gitignore:1`; git log shows only the init commit. B, .gitignore of `.fgraph/` (the record kept untracked on purpose): fgraph init and fgraph add story print their lines, exit 0, no warning. Per the Decision of 2026-11-30 (warn after the write, only where the rule does not name the record); the words follow the planner's Finding, with no re-include hint."
+on = 2026-12-01 05:30:28+00:00
+
 [criterion]
 observed = "a .gitignore of * and !.gitignore committed, then fgraph init, fgraph config set and fgraph add write the record, exit 0 and commit nothing, with no line saying so; git log --oneline shows no commit of the record"
 expected = "a refusal or a warning that names the ignore rule and the lines that re-include .fgraph/, as [WARN] the record is ignored by git: nothing was committed"

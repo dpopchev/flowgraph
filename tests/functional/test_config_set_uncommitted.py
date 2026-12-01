@@ -104,18 +104,13 @@ def checkout(tmp_path: Path) -> Path:
     return path
 
 
-@pytest.mark.xfail(strict=True, reason=REASON)
 def test_git_log_holds_the_set_commit_over_first(checkout: Path) -> None:
-    assert git(checkout, "log", "--format=%s") == (
-        "chore: set status.backlog in the record\nfirst"
-    )
+    assert git(checkout, "log", "--format=%s") == ("chore: set status.backlog in the record\nfirst")
 
 
-@pytest.mark.xfail(strict=True, reason=REASON)
 def test_git_status_is_empty_after_the_set(checkout: Path) -> None:
     assert changes(checkout) == ""
 
 
-@pytest.mark.xfail(strict=True, reason=REASON)
 def test_the_commit_holds_the_config_file_alone(checkout: Path) -> None:
     assert git(checkout, "show", "--name-only", "--format=") == CONFIG

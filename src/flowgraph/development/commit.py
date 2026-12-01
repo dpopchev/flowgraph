@@ -212,6 +212,10 @@ def commit_written(
             warning = _ignored_warning(work_tree, record, top)
     else:
         files = [file.resolve().relative_to(top) for file in store.find_changed_files()]
+        if written.also:
+            listed = {Path(name) for name in work_tree.uncommitted_files()}
+            named = [(record / name).resolve().relative_to(top) for name in written.also]
+            files += [file for file in named if file in listed and file not in files]
         if not files:
             return Said(written.out)
         try:

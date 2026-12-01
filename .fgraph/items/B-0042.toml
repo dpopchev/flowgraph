@@ -52,3 +52,8 @@ mark = "open"
 text = "red: exit 0 with the xfail tests, and under --runxfail 9 fail on UnicodeEncodeError"
 noted = 2026-11-30 23:58:20+00:00
 task = "T-0918"
+
+[[progress]]
+text = "red: exit 2 at collection of tests/item/test_write_checked.py (ImportError on UnwritableTextError), before the change; the functional tests failed on UnicodeEncodeError under --runxfail"
+noted = 2026-12-01 00:07:34+00:00
+task = "T-0919"

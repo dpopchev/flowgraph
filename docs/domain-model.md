@@ -3909,6 +3909,12 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   work item is looked for (`check_main_tracked`,
   `src/flowgraph/development/delivery.py`), when no branch `wi/<id>-*` or more
   than one is there,
+  when the checkout of `main` holds a change not committed (B-0050), with the line `<id> cannot
+  land: the checkout of main holds changes not committed: <files> -- nothing is merged;
+  commit each or take it back`, checked once the branch to land is found and before the merge
+  (`check_checkout_clean`, `src/flowgraph/development/land_clean.py`), the files read by
+  `dirty_checkout` of `src/flowgraph/development/checkout_dirty.py` as the commit of a Task reads
+  them,
   when a `fast-forward` finds a commit on `main` that the branch lacks, when
   git refuses the merge, and -- the merge held dropped again -- when a Task
   of the work item is not completed, when the gate of the record exits with

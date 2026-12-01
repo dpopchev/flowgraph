@@ -7,6 +7,7 @@ realizes = 2
 complexity = "medium"
 created = 2026-11-27 12:04:17+00:00
 started = 2026-12-01 12:01:48+00:00
+agent = "sonnet-b0050"
 
 [criterion]
 observed = "fgraph land U-0001 from a checkout with other.txt modified makes the merge and prints nothing of the dirty file"
@@ -14,30 +15,39 @@ expected = "land refuses or warns, as git merge would on a conflicting path, nam
 
 [[tasks]]
 id = "T-0940"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_land_dirty.py, failing on the decision of B-0050"
 description = "The decision of the developer of 2026-11-30 on B-0050: fgraph land refuses while the checkout of main holds a dirty path, exit 2 before the merge, nothing merged, one line naming the paths. One new file, no source change: tests/functional/test_land_dirty.py (about 150 lines), functional as its pytestmark, one assert per test, on a real git repository in a temporary directory, never a faked git, the identity of its commits from the environment. Copy IDENTITY, Outcome, Landed, fgraph, git, ready_to_land, land, LAND, BRANCH, WORKTREE, SQUASH and the environment fixture of tests/functional/test_land_merge.py. The fixture dirty: checkout = ready_to_land(tmp_path, SQUASH); write other.txt in the checkout, git add it and commit it on main, then write it again with another text and commit nothing. REFUSAL = 'fgraph: error: S-0001 cannot land: the checkout of main holds changes not committed: {files} -- nothing is merged; commit each or take it back'. XFAIL = pytest.mark.xfail(strict=True, reason='B-0050: a landing is made with the checkout of main dirty'). Red tests under XFAIL, on land(LAND, dirty): (1) (status, the last line of err) == (2, [REFUSAL with other.txt]); (2) git rev-parse HEAD of the checkout == the commit main was on before; (3) git branch --list of BRANCH in the checkout prints BRANCH; (4) with a new file new.txt written in the checkout too, which git neither tracks nor ignores, the last line of err == REFUSAL with 'new.txt, other.txt'. Guards, no mark, each passing today: (a) after the landing is run, git status --porcelain of the checkout still lists other.txt as changed, the line 'M other.txt' once the helper git strips it (run it in a fixture of its own with nothing else changed); (b) in a second checkout made by ready_to_land, with a .gitignore holding local/ committed on main and local/notes.txt written, nothing else changed, the landing exits 0. If a guard fails on its first run, stop and say which. Existing tests: none changes. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_land_dirty.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_land_dirty.py"
 expected_output = "created: tests/functional/test_land_dirty.py states that, S-0001 ready to land and other.txt, a tracked file of the checkout of main, changed there and not committed, fgraph land S-0001 exits 2 with the one line S-0001 cannot land: the checkout of main holds changes not committed: other.txt -- nothing is merged; commit each or take it back, main where it was and the branch of S-0001 still there; that a new file git does not ignore is named beside it; and, as guards, that other.txt stays as it was changed and that a path git ignores does not refuse the landing. Each red test carries a strict xfail naming B-0050"
 created = 2026-11-30 12:09:09+00:00
+started = 2026-12-01 12:02:19+00:00
+completed = 2026-12-01 12:26:19+00:00
+commit = "1d0a3ea5f39251c9dd8c84326bcdb069da0a580b"
 
 [[tasks]]
 id = "T-0941"
-state = "backlog"
+state = "completed"
 title = "Refuse fgraph land beside a dirty checkout: check_checkout_clean of src/flowgraph/development/land_clean.py, called by land_item before the merge"
 description = "THE READ, shared with B-0049 and B-0051, whichever lands first adds it: dirty_checkout(record: Path, open_git: OpenGit) -> list[str] of src/flowgraph/development/checkout_dirty.py, with tests/development/checkout_dirty/test_dirty_checkout.py. Run test -f src/flowgraph/development/checkout_dirty.py in the worktree first. If it is there, use it as it is and change neither file; if what it takes or answers is not what is said here, stop and say so. If it is not there, add both files in this Task, red first (a typed stub raising NotImplementedError, the tests failing for their own reason, then the body). What it answers: the files changed and not committed in the checkout of main, as paths from its top, in the order uncommitted_files of the WorkTree gives them (a tracked file changed, staged or not, and a new file git does not ignore), those under the directory of the record left out by outside_record of src/flowgraph/development/named_files.py; the checkout of main is the work tree open_git gives for the record when its current_branch() is main (MAIN of src/flowgraph/development/branch.py), else the work tree open_git gives for the path its find_worktree(MAIN) answers; [] when the record is outside a git work tree, when no work tree is on main and when open_git gives none for that path. It reads and never writes. Its tests, view as their pytestmark, one assert each, the work trees faked as listing of tests/brief/test_not_named.py fakes one: the files of a work tree on main; a file under the directory of the record left out; from a work tree on wi/S-0001-a the files of the work tree of main, not its own; no work tree on main; none opened at that path; a record outside a git work tree. THE CHANGE, four more files. src/flowgraph/development/land_clean.py (new): check_checkout_clean(item: str, record: Path, open_git: OpenGit) -> None raises LandError of src/flowgraph/development/way.py, which is of REFUSED already, with '<item> cannot land: the checkout of main holds changes not committed: <files joined by a comma and a space> -- nothing is merged; commit each or take it back' when dirty_checkout answers a file, and passes when it answers none; it reads and never writes, never reverts and never stashes. tests/development/land_clean/test_checkout_clean.py (new), view as its pytestmark, one assert each: one file refused with the line whole; two files joined in the order read; a clean checkout passes. src/flowgraph/development/land.py: grep -n '_branch_to_land(text' finds where the branch to land is found in land_item: call check_checkout_clean(text, record, open_git) right after it, before merged_by, and say in the docstring of land_item that LandError is raised when the checkout holds a change not committed. land.py holds 233 of the 250 lines make lines allows: the import, the call and the words of the docstring are all it gains. tests/functional/test_land_dirty.py: remove XFAIL and its marks. Red first: remove the marks, see the four tests fail, then the change. Every landing of the suite passes this check now. Read before this was written: the functional tests that land (the files of the check) commit what they write in the checkout or write it under .fgraph/, and the work trees faked by tests/development/land/test_land.py, tests/development/land/test_land_tag.py and tests/mcp/closing/test_closing_tools.py are on main and list no change; none was run. If a test of the check fails because its checkout is dirty, stop and say which: it is not changed in this Task. Out of bounds: src/flowgraph/development/way.py, named_files.py and commit.py (read, not changed), src/flowgraph/parser/ (command.py holds 249 lines), src/flowgraph/brief/, src/flowgraph/development/commit_task.py, every other test file, the docs."
 check = "uv run pytest tests/functional/test_land_*.py tests/functional/test_block_feature_branch.py tests/functional/test_block_work_item_branch.py tests/functional/test_complete_feature_branch.py tests/functional/test_complete_named_files.py tests/functional/test_hand.py tests/functional/test_ignored_record_branch.py tests/functional/test_mcp_closing.py tests/functional/test_release.py tests/functional/test_release_feature_close.py tests/functional/test_release_verified.py tests/functional/test_remove_started_work_item.py tests/functional/test_remove_task_branch.py tests/functional/test_start_agent.py tests/functional/test_start_next_branch.py tests/development/land tests/development/land_clean tests/development/checkout_dirty tests/mcp/closing -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_land_dirty.py && grep -q '^def check_checkout_clean' src/flowgraph/development/land_clean.py && grep -q 'check_checkout_clean' src/flowgraph/development/land.py && grep -q '^def dirty_checkout' src/flowgraph/development/checkout_dirty.py && make lines && uv run pyright"
 expected_output = "created: check_checkout_clean(item, record, open_git) of src/flowgraph/development/land_clean.py raises LandError with the one line of the decision naming the files dirty_checkout answers, and tests/development/land_clean/test_checkout_clean.py states it; created or found: dirty_checkout of src/flowgraph/development/checkout_dirty.py with tests/development/checkout_dirty/test_dirty_checkout.py; changed: land_item of src/flowgraph/development/land.py calls the check once the branch to land is found, before the merge, so the landing exits 2 with nothing merged. No xfail mark is left in tests/functional/test_land_dirty.py"
 created = 2026-11-30 12:09:54+00:00
+started = 2026-12-01 12:27:39+00:00
+completed = 2026-12-01 12:54:03+00:00
+commit = "a437aeb65debc21c70ec2c3d97a4769aa671c056"
 
 [[tasks]]
 id = "T-0942"
-state = "backlog"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say a landing is refused beside a dirty checkout of main"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Keep the words commit each or take it back on one line in each file: the check greps them. README.md: grep -n '`fgraph land` does' finds the passage of the landing: after its first sh block add a short passage -- a landing is refused, exit 2, before the merge and with nothing merged, while the checkout of main holds a file changed and not committed: a tracked file changed, staged or not, and a new file git does not ignore; never a file of the record; the file is left as it is -- with the line as a comment of an sh block. grep -n 'A gate checks the tree' finds the passage on what a gate leaves in the checkout: say that a file a gate leaves changed or new there, unless git ignores it, refuses the next landing until it is committed or taken back. docs/domain-model.md: grep -n 'A landing is refused, with nothing merged, when the development is off' finds the bullet of the refusals of a landing: add the refusal there, with the line as check_checkout_clean of src/flowgraph/development/land_clean.py words it, that it is checked once the branch to land is found and before the merge, that the read is dirty_checkout of src/flowgraph/development/checkout_dirty.py (the files uncommitted_files lists in the work tree on main, those under the directory of the record left out), and B-0050. If that file already describes dirty_checkout, as a passage of B-0049 or B-0051 landed before, name it and do not describe it twice. If grep -n 'B-0050' of the two files finds another line when this Task runs, make it true and say so. Out of bounds: every file under src/ and tests/."
 check = "grep -q 'commit each or take it back' README.md && grep -q 'commit each or take it back' docs/domain-model.md && grep -q 'development/land_clean.py' docs/domain-model.md"
 expected_output = "changed: README.md, in the passage of fgraph land and in the passage on what a gate leaves in the checkout, and docs/domain-model.md, in the list of the refusals of a landing, say fgraph land exits 2 before the merge, nothing merged, while the checkout of main holds a file changed and not committed, with the line, what counts as changed, and check_checkout_clean of src/flowgraph/development/land_clean.py"
 created = 2026-11-30 12:10:38+00:00
+started = 2026-12-01 12:54:06+00:00
+completed = 2026-12-01 13:33:13+00:00
+commit = "7bc24570a1e76462b160ead52bb6b191ac2d5611"
 
 [[knowledge]]
 kind = "finding"
@@ -75,3 +85,18 @@ supersedes = [
     "B-0050#1",
     "B-0050#2",
 ]
+
+[[progress]]
+text = "red: exit 1 (file absent before the Write: pytest found no file); then 2 passed, 4 xfailed"
+noted = 2026-12-01 12:03:04+00:00
+task = "T-0940"
+
+[[progress]]
+text = "red: exit 1 (marks removed: 4 failed, 2 passed in tests/functional/test_land_dirty.py)"
+noted = 2026-12-01 12:28:55+00:00
+task = "T-0941"
+
+[[progress]]
+text = "red: not run before the edit (the greps of the passages found no such text in README.md or docs/domain-model.md); check exit 0 after"
+noted = 2026-12-01 13:33:01+00:00
+task = "T-0942"

@@ -2184,6 +2184,16 @@ checkout it runs in is not on `main`, when `delivery.push` is `true` and
 several, when the record is outside a git work tree, when git refuses the
 merge, or when the gate of the record fails.
 
+A land is refused too, before the merge and with nothing merged, while the
+checkout of `main` holds a file changed and not committed: a tracked file
+changed, staged or not, and a new file git does not ignore, never a file of the
+record. It exits 2 and names each file; the file is left as it is:
+
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# fgraph: error: S-0001 cannot land: the checkout of main holds changes not committed: other.txt -- nothing is merged; commit each or take it back
+```
+
 That is a landing by `merge-commit`, the way of a record whose `config.toml`
 names no `[development] merge`. With `merge = "squash"` the same command puts
 the work of the branch on `main` as one commit of its own under the message,
@@ -2282,7 +2292,9 @@ that the gate changes goes with the merge when it is dropped, and is left
 changed in the checkout when the gate passes, as the commit of a landing holds
 what the merge staged alone. A file the gate writes or changes outside the
 merge -- a report, a cache, a build -- stays in the checkout, uncommitted,
-whatever the gate exits with.
+whatever the gate exits with. Unless git ignores it, a file the gate leaves
+changed or new there refuses the next landing until it is committed or taken
+back.
 
 An Upkeep is work that keeps a behavior and changes the inside, such as a
 split of a module. Its criterion is a Given / When / Then whose When already

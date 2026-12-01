@@ -42,3 +42,8 @@ created = 2026-12-01 09:12:25+00:00
 kind = "decision"
 text = "The developer decided on 2026-12-01 (no, so it will be in memory cache): the repeated parses are cut by keeping the parse of each file in memory for the life of one command, nothing written to disk; this narrows decision (4) of U-0018 (no memo of parsed files in the adapter), which does not bar a memo that lives for one command."
 noted = 2026-12-01 09:11:42+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer ordered U-0047 on 2026-12-01 (order u47), under the combined goal of F-0035 and F-0038, so U-0041 can start once it lands. It starts after S-0189 lands: both change src/flowgraph/cli.py (239 of 250 lines) and docs/domain-model.md, and two started work items never change one file."
+noted = 2026-12-01 15:45:49+00:00

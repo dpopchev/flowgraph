@@ -13,6 +13,11 @@ depends_on = [
     "S-0137",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main at 6c67ad1d in a throwaway record: S-0001 and S-0002 added, S-0002 removed, then S-0001; `fgraph status` printed under `removed (2)`: `S-0001  one` (then this one) above `S-0002  two` (first removed) -- the last removed first, where kind and number put S-0002 below S-0001 only by chance of number before. make check passed in the lane (6165 passed); the order tests pass in the worktree with no xfail left (11 passed)."
+on = 2026-12-01 09:00:08+00:00
+
 [criterion]
 given = "a record where S-0002 was removed and then S-0001"
 when = "fgraph status is run"

@@ -1,0 +1,11 @@
+id = "B-0058"
+state = "backlog"
+title = "Cut the commit subjects of fgraph commit that cite the work item and Task twice, when the message given already ends with the citation, from every one to none"
+description = "src/flowgraph/development/commit_task.py:60-61 appends CITED to the message with no check of its end. Found by the coordinator checking the hand-back of B-0042 (lane haiku-b0042)."
+complexity = "low"
+created = 2026-12-01 04:47:38+00:00
+filed_during = "B-0042"
+
+[criterion]
+observed = "fgraph commit T-0919 --message 'fix: refuse a text UTF-8 cannot encode before the write (B-0042, T-0919)' commits the subject 'fix: ... (B-0042, T-0919) (B-0042, T-0919)'; on main 670c7253 the subjects of e945f90c and 5bc2ba43 (B-0042) and of B-0034's T-0881 carry the citation twice"
+expected = "the subject cites the work item and Task once: a message that already ends with ' (B-0042, T-0919)' is committed as given, any other message gets the citation appended as today"

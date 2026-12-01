@@ -17,9 +17,6 @@ from flowgraph.cli import open_files, run
 pytestmark = pytest.mark.functional
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="S-0177: fgraph about tells nothing of what a superseded line touched"
-)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 RECORD = (
     ["add", "story", "the first title", *CRITERION],
@@ -121,19 +118,16 @@ def document(record: Path) -> dict[str, object]:
     return json.loads(out)
 
 
-@XFAIL
 def test_the_text_lists_the_superseding_line_the_files_and_the_started_work_item(
     record: Path,
 ) -> None:
     assert fgraph(["about", "S-0001#1", "--through"], record).out == TEXT
 
 
-@XFAIL
 def test_a_ref_is_read_in_any_spelling_of_its_id(record: Path) -> None:
     assert fgraph(["about", "s1#1", "--through"], record).out == TEXT
 
 
-@XFAIL
 def test_the_json_holds_seven_keys(record: Path) -> None:
     assert sorted(document(record)) == [
         "governs",
@@ -146,7 +140,6 @@ def test_the_json_holds_seven_keys(record: Path) -> None:
     ]
 
 
-@XFAIL
 def test_the_json_lists_the_started_work_item_with_the_file_it_names(record: Path) -> None:
     assert document(record)["started"] == [
         {
@@ -158,24 +151,20 @@ def test_the_json_lists_the_started_work_item_with_the_file_it_names(record: Pat
     ]
 
 
-@XFAIL
 def test_the_json_lists_the_superseding_line(record: Path) -> None:
     superseded_by = document(record)["superseded_by"]
     assert [line["ref"] for line in superseded_by] == ["S-0001#2"]  # type: ignore[index]
 
 
-@XFAIL
 def test_the_json_lists_the_files_it_governs(record: Path) -> None:
     assert document(record)["governs"] == ["src/gate.py", "src/lane.py"]
 
 
-@XFAIL
 def test_a_live_line_lists_no_superseding_line(record: Path) -> None:
     out = fgraph(["about", "S-0001#2", "--through"], record).out
     assert out.startswith("S-0001#2  ") and "superseded by" not in out
 
 
-@XFAIL
 def test_a_ref_no_line_holds_is_refused_in_one_line(record: Path) -> None:
     outcome = fgraph(["about", "S-0001#9", "--through"], record)
     assert (outcome.status, outcome.err.strip().splitlines()[-1]) == (

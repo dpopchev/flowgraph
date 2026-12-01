@@ -59,23 +59,23 @@ UNDER = [story(1, "started"), story(2), story(3), story(4)]
 
 
 def test_each_work_item_in_backlog_under_a_started_feature_takes_a_place() -> None:
-    marked = with_start_now([feature(1, UNDER)], Within(3), 1)
-    assert start_now_ids(marked) == ["S-0002", "S-0003"]
+    listed = with_start_now([feature(1, UNDER)], Within(3), 1)
+    assert start_now_ids(listed) == ["S-0002", "S-0003"]
 
 
 def test_the_places_of_a_started_feature_come_before_the_lines_of_the_backlog() -> None:
-    marked = with_start_now([line(9), feature(1, UNDER)], Within(3), 1)
-    assert start_now_ids(marked) == ["S-0002", "S-0003"]
+    listed = with_start_now([line(9), feature(1, UNDER)], Within(3), 1)
+    assert start_now_ids(listed) == ["S-0002", "S-0003"]
 
 
 def test_a_line_of_the_backlog_takes_the_place_the_work_items_of_a_feature_leave() -> None:
-    marked = with_start_now([line(9), feature(1, UNDER[:3])], Within(4), 1)
-    assert start_now_ids(marked) == ["S-0002", "S-0003", "S-0009"]
+    listed = with_start_now([line(9), feature(1, UNDER[:3])], Within(4), 1)
+    assert start_now_ids(listed) == ["S-0002", "S-0003", "S-0009"]
 
 
-def test_the_lines_marked_stay_in_the_rows_given() -> None:
-    marked = with_start_now([line(9), feature(1, UNDER)], Within(4), 1)
-    assert [row.id for row in marked] == ["S-0009", "F-0001"]
+def test_the_lines_that_can_start_stay_in_the_rows_given() -> None:
+    listed = with_start_now([line(9), feature(1, UNDER)], Within(4), 1)
+    assert [row.id for row in listed] == ["S-0009", "F-0001"]
 
 
 def test_the_work_items_of_the_first_started_feature_come_before_those_of_the_second() -> None:
@@ -99,11 +99,11 @@ def test_a_work_item_with_no_complexity_under_a_started_feature_takes_no_place_b
     None
 ):
     under = [story(1), story(2, complexity="low")]
-    marked = with_start_now([feature(1, under)], NoLimit(Driver.AGENT), 0)
-    assert start_now_ids(marked) == ["S-0002"]
+    listed = with_start_now([feature(1, under)], NoLimit(Driver.AGENT), 0)
+    assert start_now_ids(listed) == ["S-0002"]
 
 
-def test_a_started_work_item_is_not_marked() -> None:
+def test_a_started_work_item_is_not_listed() -> None:
     assert start_now_ids(with_start_now([feature(1, [story(1, "started")])], NoLimit(), 1)) == []
 
 
@@ -123,8 +123,8 @@ def test_a_feature_in_backlog_takes_one_place_through_its_first_work_item() -> N
 
 
 def test_the_limit_counts_the_work_items_started_under_a_feature() -> None:
-    marked = with_start_now([feature(1, UNDER)], Within(2), 1)
-    assert start_now_ids(marked) == ["S-0002"]
+    listed = with_start_now([feature(1, UNDER)], Within(2), 1)
+    assert start_now_ids(listed) == ["S-0002"]
 
 
 def test_with_the_development_off_nothing_under_a_feature_is_marked() -> None:

@@ -19,10 +19,10 @@ def tasks(count: int) -> list[TaskRow]:
     return [TaskRow(f"T-{n:04}", "a task", "an output", "", "backlog") for n in range(1, count + 1)]
 
 
-def backlog(count: int, *, marked: bool = False) -> WorkItemRow:
-    """A work item in Backlog holding that many Tasks, marked as the next to start or not."""
+def backlog(count: int, *, can_start: bool = False) -> WorkItemRow:
+    """A work item in Backlog holding that many Tasks, the next to start or not."""
     return WorkItemRow(
-        "S-0001", "a title", "backlog", created=CREATED, tasks=tasks(count), next_to_start=marked
+        "S-0001", "a title", "backlog", created=CREATED, tasks=tasks(count), next_to_start=can_start
     )
 
 
@@ -49,7 +49,7 @@ def test_one_that_waits_keeps_its_mark_and_its_words_around_the_brackets() -> No
 
 
 def test_the_next_to_start_keeps_its_mark_before_the_brackets() -> None:
-    assert lines(backlog(0, marked=True))[1] == "  S-0001  []  a title"
+    assert lines(backlog(0, can_start=True))[1] == "  S-0001  []  a title"
 
 
 def test_a_completed_work_item_with_no_commit_reads_as_before() -> None:
@@ -62,7 +62,7 @@ def test_a_removed_work_item_with_no_reason_reads_as_before() -> None:
     assert status_text([row]).splitlines()[-1] == "  S-0001  a title"
 
 
-def test_a_work_item_marked_under_a_started_feature_reads_its_brackets_two_columns_in() -> None:
+def test_a_can_start_work_item_under_a_started_feature_reads_brackets_two_columns_in() -> None:
     row = WorkItemRow(
         "S-0003", "a title", "backlog", created=CREATED, tasks=tasks(1), next_to_start=True
     )

@@ -14,9 +14,11 @@ pytestmark = pytest.mark.view
 CREATED = datetime(2026, 1, 1, tzinfo=UTC)
 
 
-def story(item: int, *, marked: bool = False) -> WorkItemRow:
-    """A Story in Backlog of that number, marked as able to start now or not."""
-    return WorkItemRow(f"S-{item:04}", "a title", "backlog", created=CREATED, next_to_start=marked)
+def story(item: int, *, can_start: bool = False) -> WorkItemRow:
+    """A Story in Backlog of that number, able to start now or not."""
+    return WorkItemRow(
+        f"S-{item:04}", "a title", "backlog", created=CREATED, next_to_start=can_start
+    )
 
 
 def feature(item: int, work_items: list[WorkItemRow], started: list[WorkItemRow]) -> FeatureRow:
@@ -34,7 +36,7 @@ def feature(item: int, work_items: list[WorkItemRow], started: list[WorkItemRow]
 
 
 FIRST = replace(story(1), state="started")
-WITH_TWO = feature(1, [FIRST, story(2, marked=True), story(3, marked=True)], [FIRST])
+WITH_TWO = feature(1, [FIRST, story(2, can_start=True), story(3, can_start=True)], [FIRST])
 
 
 def progress(rows: list[FeatureRow]) -> list[str]:
@@ -43,7 +45,7 @@ def progress(rows: list[FeatureRow]) -> list[str]:
     return lines[lines.index("in-progress (1)") + 1 : lines.index("completed (0)")]
 
 
-def test_each_marked_work_item_is_listed_under_its_feature_after_the_started_ones() -> None:
+def test_each_work_item_that_can_start_is_listed_under_its_feature_after_the_started_ones() -> None:
     assert progress([WITH_TWO])[1:] == [
         "    S-0001  0/0 T  a title",
         "    S-0002  []  a title",
@@ -51,14 +53,12 @@ def test_each_marked_work_item_is_listed_under_its_feature_after_the_started_one
     ]
 
 
-def test_a_work_item_not_marked_is_not_listed_under_its_feature() -> None:
+def test_a_work_item_not_able_to_start_is_not_listed_under_its_feature() -> None:
     plain = feature(1, [FIRST, story(2)], [FIRST])
     assert progress([plain])[1:] == ["    S-0001  0/0 T  a title"]
 
 
-def test_the_feature_holding_a_marked_work_item_is_listed_after_the_top_that_leaves_it_out() -> (
-    None
-):
+def test_the_feature_with_a_can_start_work_item_is_listed_after_the_top_leaves_it_out() -> None:
     plain = [feature(number, [story(number + 10)], []) for number in (2, 3)]
     lines = status_text([*plain, WITH_TWO], same_top(1)).splitlines()
     assert lines[lines.index("in-progress (3)") + 1 :][:5] == [

@@ -136,3 +136,8 @@ noted = 2026-12-01 18:12:49+00:00
 [[progress]]
 text = "T-0827 check rerun with BOUND_MS ?= 3393 (BENCH_FILES=50, BENCH_TIMES=1, BOUND_MS=600000): three lines printed, exit 0; make check exit 0, 6354 passed."
 noted = 2026-12-01 18:31:54+00:00
+
+[[progress]]
+text = "red: exit 1 (no BENCH_MEDIAN_MAX_MS line in mk/python.mk yet; the check ran as bash -c)"
+noted = 2026-12-01 18:33:01+00:00
+task = "T-0988"

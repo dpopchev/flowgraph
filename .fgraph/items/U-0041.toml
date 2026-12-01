@@ -67,12 +67,13 @@ created = 2026-11-25 10:49:32+00:00
 
 [[tasks]]
 id = "T-0988"
-state = "backlog"
+state = "started"
 title = "Rename BOUND_MS of mk/python.mk -> BENCH_MEDIAN_MAX_MS, the most milliseconds make bench allows for the median of each question"
 description = "On the developer's word of 2026-12-01 (use a more descriptive name about who bounds what): one file, mk/python.mk. After T-0827 is completed, rename the variable BOUND_MS to BENCH_MEDIAN_MAX_MS at each of its places in mk/python.mk -- its ?= line with the value T-0827 set, its comment lines, the recipe of bench (--bound-ms $(BENCH_MEDIAN_MAX_MS)) and the log_done line -- and say in the comment that it is the most milliseconds make bench allows for the median of each of the three questions. The flag --bound-ms of tests/bench/questions.py (T-0824, completed) stays. Work this Task before T-0828, whose docs name BENCH_MEDIAN_MAX_MS. Red: run the check first and see it exit non-zero. Out of bounds: every file but mk/python.mk."
 check = "grep -q '^BENCH_MEDIAN_MAX_MS ?=' mk/python.mk && ! grep -qw BOUND_MS mk/python.mk && make bench BENCH_FILES=50 BENCH_TIMES=1 BENCH_MEDIAN_MAX_MS=600000"
 expected_output = "changed: mk/python.mk names the bound of make bench BENCH_MEDIAN_MAX_MS, with its value and its comment lines as T-0827 left them, the recipe passing it to --bound-ms; no BOUND_MS is left in mk/python.mk; make bench takes BENCH_MEDIAN_MAX_MS on the command line"
 created = 2026-12-01 18:07:49+00:00
+started = 2026-12-01 18:32:41+00:00
 
 [[knowledge]]
 kind = "decision"

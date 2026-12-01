@@ -87,3 +87,8 @@ task = "T-0937"
 text = "red: exit 1 (2 commit_task warning tests failed before the change; checkout_dirty stub raised NotImplementedError, 6 failed)"
 noted = 2026-12-01 11:33:46+00:00
 task = "T-0938"
+
+[[progress]]
+text = "red: exit 1 (the docs carried no leaves them where they are and no checkout_dirty.py before the edit)"
+noted = 2026-12-01 11:47:51+00:00
+task = "T-0939"

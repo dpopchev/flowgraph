@@ -28,3 +28,8 @@ noted = 2026-11-30 14:11:48+00:00
 supersedes = [
     "F-0035#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-01 (unpin): S-0175 of F-0034 was removed when Q-0005 answered no (no SQLite index); S-0176, S-0177 and S-0178 no longer depend on it and answer their questions over the files of the record, as fgraph graph reads them. F-0035 waits in the Backlog for its own fgraph goal line; its first-pass Tasks, written on the reading that S-0175 holds the edges as rows, are reviewed before it starts, as those of Q-0005 were."
+noted = 2026-12-01 09:11:11+00:00

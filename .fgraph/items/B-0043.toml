@@ -98,6 +98,11 @@ supersedes = [
     "B-0043#2",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "From the hand-back of sonnet-b0043: on T-0963 and T-0964 the tests and the source were written together, and red was shown afterwards by taking the source away (T-0963 exit 2 on import, T-0964 10 failed), not seen before the source was written. The checks pass and make check passed (6055); lanes since B-0044 are told to see the test fail before writing source."
+noted = 2026-12-01 05:30:35+00:00
+
 [[progress]]
 text = "red: exit 1 (--runxfail: both marked tests fail on err '' != the warning)"
 noted = 2026-12-01 04:49:39+00:00

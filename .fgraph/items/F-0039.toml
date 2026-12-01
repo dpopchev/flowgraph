@@ -1,8 +1,9 @@
 id = "F-0039"
-state = "backlog"
+state = "started"
 title = "Raise the moves an agent makes as tools of fgraph mcp, with no shell, from those of one work item to every move of the record"
 description = "Grouped on the word of the developer of 2026-11-27 from the inbox notes of the session of ~/.claude filed that day."
 created = 2026-11-27 12:40:42+00:00
+started = 2026-12-01 18:03:48+00:00
 criteria = [
     "an agent that keeps a note through the tool note can give it every option of fgraph note: standing, open, about, governs and supersedes",
     "a coordinator files a plan through tools: add of each kind, amend, remove and reorder",

@@ -11,6 +11,11 @@ completed = 2026-12-01 21:42:28+00:00
 agent = "sonnet-s0185"
 commit = "6b49b899"
 
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at 6522018d (merge 6b49b899) on a scratch record in its own git repository, a session over fgraph mcp stdio with no shell: tools/list holds add_feature, add_story, add_upkeep, add_bug, add_spike, add_task, add_term, amend, remove and reorder beside the moves before; the calls answered `added F-0001`, `added S-0001` (under F-0001, realizes 1), `added S-0002`, `added T-0001 to S-0001`, `amended S-0002`, `moved S-0002 before F-0001`, `removed S-0002`, none an error. fgraph status --all then lists F-0001 (0/1 W) in Backlog and S-0002 `another story renamed` in Removed with its reason. A plan is filed through the tools of fgraph mcp. Landed with the noted deviation of T-0889 (show of six items in place of status), restored by B-0066."
+on = 2026-12-01 21:43:13+00:00
+
 [criterion]
 given = "a coordinator on the checkout of main with fgraph mcp served"
 when = "it files a plan"

@@ -67,13 +67,15 @@ commit = "2b61ee6b40f4554d1f6245d55772fdb3e1ed1a98"
 
 [[tasks]]
 id = "T-0822"
-state = "started"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say fgraph about FILE --through lists the rules that hold for a file with the terms they reach"
 description = "Reviewed on 2026-12-01 on the developer's word (F-0035): Q-0005 answered no and S-0173 to S-0175 are removed, so it reads the files of the record; line counts dated 2026-11-25 are illustrative, run wc -l. Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Keep the words the rules that hold for a file on one line in each file: the check greps them. README.md: grep -n 'what a superseded line touched' README.md finds the passage of S-0177; after its sh block, a paragraph: of the path of a file, fgraph about FILE --through lists the rules that hold for a file: under Governed by the live lines that govern it, those no later line supersedes, newest first, as fgraph brief lists them, and under Terms every term those lines are about, then every term those are a kind of or part of, to any depth, nearest first, each with its meaning and its edge, (S-0001#2 about gate) or (gate part of lane); the walk goes up, where fgraph about of a term walks down to the terms under it; a file no live line governs is said so in one line, exit 0; --format json prints the same under governed_by and terms (from, meaning, name, relation); a term is refused, exit 2; then an sh block of fgraph about src/gate.py --through with the lines the functional test of S-0178 states, as comment lines. docs/domain-model.md: grep -n 'what a superseded line touched' docs/domain-model.md finds the bullet of S-0177 in the section About; after it, a bullet: the rule as above (S-0178), the relation spelled as fgraph graph spells its edges, the refusal line, read by terms_reached of src/flowgraph/term/reach.py, worded by src/flowgraph/about/rules.py and asked through src/flowgraph/about/through.py; the reading of path-to-invariant resolution of the first pass, as its Feature's open finding keeps it. If grep -n 'S-0178' of the two files finds another line when this Task runs, make it true and say so. Out of bounds: every file but README.md and docs/domain-model.md."
 check = "grep -q 'the rules that hold for a file' README.md && grep -q 'the rules that hold for a file' docs/domain-model.md && grep -q 'terms_reached' docs/domain-model.md && grep -q 'about/rules.py' docs/domain-model.md"
 expected_output = "changed: README.md and docs/domain-model.md, after the passage of fgraph about REF --through, say that fgraph about FILE --through lists the rules that hold for a file: the live lines that govern it under Governed by and under Terms every term they reach through about, is a and part of, nearest first, each with its meaning and its edge, as text and as JSON, a file no live line governs said so in one line, and name terms_reached of src/flowgraph/term/reach.py and src/flowgraph/about/rules.py"
 created = 2026-11-25 10:47:09+00:00
 started = 2026-12-01 14:50:49+00:00
+completed = 2026-12-01 14:59:42+00:00
+commit = "07257e3f79bd60b5089f01baef241c4d8a872dc4"
 
 [[knowledge]]
 kind = "decision"

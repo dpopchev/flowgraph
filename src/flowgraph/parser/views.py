@@ -47,7 +47,7 @@ def view_said(
             return Said(graph_text(args.format, store))
         case "about":
             if args.through:
-                return Said(through_item(args.id, store, args.format))
+                return Said(through_item(args.id, store, cwd, open_git, args.format))
             return Said(about_item(args.id, store, cwd, open_git, args.format))
         case "brief":
             return brief_output(

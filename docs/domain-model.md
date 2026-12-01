@@ -988,9 +988,9 @@ its count and each linked item is one line, its id, its bucket and its title.
   others, nearest first, each once, with its bucket, its title and `(via ID)`, the work
   item whose depends on names it. A completed work item is neither listed nor followed,
   since it holds nothing back; a removed one is listed and followed, as `fgraph start`
-  names it. A Feature, a term or a file is refused, exit 2, in one line: `--through is
-  answered for a work item or the ref of a knowledge line: F-0001 is neither`. `--format
-  json` prints `id`, `kind`, `title` and `waits_for` (`bucket`, `id`, `title`, `via`). It
+  names it. A Feature or a term is refused, exit 2, in one line: `--through is answered
+  for a work item, the ref of a knowledge line or a file: F-0001 is none of them`.
+  `--format json` prints `id`, `kind`, `title` and `waits_for` (`bucket`, `id`, `title`, `via`). It
   is read by `waits_through` of `src/flowgraph/relation/model.py`, the shell
   `src/flowgraph/about/through.py` and the words of `src/flowgraph/about/waits.py`.
 - `--through` of the ref of a knowledge line (S-0177), as `S-0001#1` in any spelling of
@@ -1007,6 +1007,19 @@ its count and each linked item is one line, its id, its bucket and its title.
   the same module. S-0172 of F-0033, once landed, tells the agent of a started work item
   when a line on its files was superseded since its start; this answers whoever asks of
   the line.
+- `--through` of the path of a file (S-0178) lists the rules that hold for a file: under
+  `Governed by` the live lines that govern it, those no later line supersedes, newest
+  first, as the brief reads them, and under `Terms` every term those lines are about, then
+  every term those are a kind of or part of, to any depth, nearest first, each with its
+  meaning and its edge, spelled as `fgraph graph` spells its edges: `(S-0001#2 about gate)`
+  or `(gate part of lane)`. The walk goes up, where `fgraph about` of a term goes down. A
+  file no live line governs is said so in one line, exit 0; a term is refused, exit 2, in
+  the one line above. A file is read from the disk or from the lines that govern it, never
+  from git. `--format json` prints `governed_by` (the nine keys of a line), `kind`
+  (`file`), `path` and `terms` (`from`, `meaning`, `name`, `relation`). It is read by
+  `terms_reached` of `src/flowgraph/term/reach.py`, worded by `src/flowgraph/about/rules.py`
+  and asked through `src/flowgraph/about/through.py`. The reading of path-to-invariant
+  resolution of the first pass is the one its Feature's open finding keeps.
 
 ## Brief
 

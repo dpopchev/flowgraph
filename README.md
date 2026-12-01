@@ -253,7 +253,7 @@ several edges; of a work item, every work item it waits for through depends on,
 directly or through others, nearest first, each once, with its bucket, its title
 and `(via ID)`, the work item whose depends on names it. A completed work item is
 neither listed nor followed, since it holds nothing back; `--format json` prints
-the same under `waits_for`; a Feature, a term or a file is refused, exit 2:
+the same under `waits_for`; a Feature or a term is refused, exit 2:
 
 ```sh
 fgraph about S-0003 --through
@@ -281,6 +281,25 @@ fgraph about S-0001#1 --through
 #     src/lane.py
 #   started on them (1)
 #     S-0002  in-progress  the second title  (names src/gate.py)
+```
+
+Of the path of a file, `fgraph about FILE --through` lists the rules that hold for a file:
+under `Governed by` the live lines that govern it, those no later line supersedes,
+newest first, as `fgraph brief` lists them, and under `Terms` every term those lines
+are about, then every term those are a kind of or part of, to any depth, nearest
+first, each with its meaning and its edge, `(S-0001#2 about gate)` or
+`(gate part of lane)`. The walk goes up, where `fgraph about` of a term walks down to
+the terms under it. A file no live line governs is said so in one line, exit 0;
+`--format json` prints the same under `governed_by` and `terms` (`from`, `meaning`,
+`name`, `relation`); a term is refused, exit 2:
+
+```sh
+fgraph about src/gate.py --through
+# Governed by
+#   decision  2026-01-01  S-0001  the gate holds no state
+# Terms
+#   gate  a check before a landing  (S-0001#2 about gate)
+#   lane  a path of work at one time  (gate part of lane)
 ```
 
 `fgraph brief` prints the whole brief of a work item in any state, the input a

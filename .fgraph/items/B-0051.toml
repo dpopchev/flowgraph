@@ -11,6 +11,11 @@ completed = 2026-12-01 14:11:47+00:00
 agent = "haiku-b0051"
 commit = "6ecfd628"
 
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at a7d65edf (merge 6ecfd628) in a throwaway repository under local/scratch, development on: S-0001 started in branch mode, T-0001 naming named.txt started in its worktree, stray.txt changed there unnamed, other.txt tracked and changed in the checkout of main. fgraph brief S-0001 --not-named run from the checkout printed `stray.txt` on its output and `checkout of main: other.txt` on its error output (plus `checkout of main: out.txt` and `err.txt`, the untracked files the run redirected into, counted dirty as decided on 2026-11-30), exit 0. Criterion 3 of F-0038: the dirty paths of both trees listed, the checkout's on the error output."
+on = 2026-12-01 14:12:14+00:00
+
 [criterion]
 observed = "fgraph brief ID --not-named run from the checkout reads only the worktree of the work item, never the checkout it runs from"
 expected = "it says which tree it read, or lists the dirty paths of both"

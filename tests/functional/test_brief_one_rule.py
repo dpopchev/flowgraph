@@ -1,4 +1,4 @@
-"""The expected of the Bug B-0055: fgraph brief names a governed path by the rule of fgraph complete.
+"""The expected of the Bug B-0055: fgraph brief names a governed path by fgraph complete's rule.
 
 Run end to end through `run` on a record in a temporary directory, through the file adapters of
 the package; no git is opened, so a --governs path is kept as given.
@@ -15,8 +15,6 @@ import pytest
 from flowgraph.cli import open_files, run
 
 pytestmark = pytest.mark.functional
-
-XFAIL = pytest.mark.xfail(strict=True, reason="B-0055: fgraph brief names a path by a rule of its own")
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 STORY = ["add", "story", "a title", "--given", "a", "--when", "b", "--then", "c"]
@@ -73,26 +71,34 @@ def task_argv(title: str, output: str) -> list[str]:
 
 
 def governed_by_task(tmp_path: Path, title: str, output: str) -> list[str]:
-    """The governed lines of S-0001 once a Task with the title and output is filed beside its decision."""
+    """The governed lines of S-0001 once a Task with this title and output is filed beside it."""
     runs(tmp_path, STORY, FIRST, task_argv(title, output))
     return governed_texts(tmp_path)
 
 
 def test_a_task_whose_output_names_the_governed_path_governs_it(tmp_path: Path) -> None:
-    assert governed_by_task(tmp_path, "a task title", "changed: src/gate.py holds the gate") == [DECISION]
+    assert governed_by_task(tmp_path, "a task title", "changed: src/gate.py holds the gate") == [
+        DECISION
+    ]
 
 
-@XFAIL
 def test_a_task_whose_title_names_the_governed_path_governs_it(tmp_path: Path) -> None:
     title = "Hold src/gate.py -> the gate holds no state"
     assert governed_by_task(tmp_path, title, "changed: the gate holds no state") == [DECISION]
 
 
-@XFAIL
-def test_a_task_whose_output_names_the_path_with_a_leading_dot_slash_governs_it(tmp_path: Path) -> None:
-    assert governed_by_task(tmp_path, "a task title", "changed: ./src/gate.py holds the gate") == [DECISION]
+def test_a_task_whose_output_names_the_path_with_a_leading_dot_slash_governs_it(
+    tmp_path: Path,
+) -> None:
+    assert governed_by_task(tmp_path, "a task title", "changed: ./src/gate.py holds the gate") == [
+        DECISION
+    ]
 
 
-@XFAIL
-def test_a_task_whose_output_joins_the_path_after_an_equals_sign_does_not_govern_it(tmp_path: Path) -> None:
-    assert governed_by_task(tmp_path, "a task title", "changed: --file=src/gate.py holds the gate") == []
+def test_a_task_whose_output_joins_the_path_after_an_equals_sign_does_not_govern_it(
+    tmp_path: Path,
+) -> None:
+    assert (
+        governed_by_task(tmp_path, "a task title", "changed: --file=src/gate.py holds the gate")
+        == []
+    )

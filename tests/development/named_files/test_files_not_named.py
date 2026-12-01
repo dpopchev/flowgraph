@@ -41,6 +41,14 @@ NOT_NAMED = [
     ("a title Out of bounds: tests/unit/", "tests/unit/a/test_x.py"),
     ("an output Out of bounds: src/a.py", "src/a.py"),
     ("changed: src/a.py Out of bounds: src/b.py", "src/b.py"),
+    ("changed: --file=src/a.py", "src/a.py"),
+    ("changed: src/a.py.bak", "src/a.py"),
+    ("changed: src/a.py's", "src/a.py"),
+    ("changed: src/a.py|src/b.py", "src/a.py"),
+    ("changed: src/a.py,src/b.py", "src/a.py"),
+    ("changed: **src/a.py**", "src/a.py"),
+    ("changed: [src/a.py](x)", "src/a.py"),
+    ("changed: a:src/a.py", "src/a.py"),
 ]
 
 

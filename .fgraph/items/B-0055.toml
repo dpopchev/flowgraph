@@ -13,13 +13,15 @@ expected = "one rule, the words of the gate of fgraph complete, read by fgraph b
 
 [[tasks]]
 id = "T-0952"
-state = "started"
+state = "completed"
 title = "Add tests/functional/test_brief_one_rule.py -> the expected of the Bug stated through fgraph brief, three red tests under a strict xfail naming B-0055"
 description = "One new file, no source change: tests/functional/test_brief_one_rule.py (new), pytestmark = pytest.mark.functional, one assert per test, run in process through run() on a record in a temporary directory, no git opened. Copy the header, NOW, STORY, Outcome, fgraph(argv, cwd), runs and governed_texts of tests/functional/test_brief_live.py, which runs fgraph brief S-0001 --format json and gives the text of each line under governed_by. The record, built before each test: STORY, then the decision DECISION = 'the gate holds no state' noted on S-0001 with --governs src/gate.py, then one Task added as add task 'TITLE' --parent S-0001 --output 'OUTPUT' as that file adds its TASK; each test gives the TITLE and the OUTPUT its case needs and asserts governed_texts(tmp_path). Three red tests under XFAIL = pytest.mark.xfail(strict=True, reason='B-0055: fgraph brief names a path by a rule of its own'), each mark written @XFAIL: (1) the title of the Task is 'Hold src/gate.py -> the gate holds no state' and its output 'changed: the gate holds no state', so governed_texts == [DECISION] (the brief does not read the title today); (2) the output is 'changed: ./src/gate.py holds the gate', so governed_texts == [DECISION] (a leading dot-slash is dropped by the gate and not by the brief); (3) the output is 'changed: --file=src/gate.py holds the gate', so governed_texts == [] (a path joined to other text after an equals sign is not named by the gate; the brief lists it today). One guard with no mark, said so in a comment above it: the output is 'changed: src/gate.py holds the gate' and governed_texts == [DECISION], as today. See each marked test fail under --runxfail on the assert it states. Existing tests: none changes; if one fails, stop and say which. Out of bounds: every file of src, every other test file, README.md and every file of docs."
 check = "uv run pytest tests/functional/test_brief_one_rule.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_brief_one_rule.py && grep -q B-0055 tests/functional/test_brief_one_rule.py"
 expected_output = "created: tests/functional/test_brief_one_rule.py states, through fgraph brief --format json on a real record, that a Task names a path for Governed by by the rule of fgraph complete: three tests, each red today under a strict xfail naming B-0055 -- the title of a Task that holds src/gate.py governs it, ./src/gate.py in the expected output governs it, and --file=src/gate.py in the expected output does not -- and one guard with no mark, a bare src/gate.py in the expected output governs it"
 created = 2026-11-30 12:43:03+00:00
 started = 2026-12-01 06:48:35+00:00
+completed = 2026-12-01 06:50:48+00:00
+commit = "26caabdef17cfa6ba43022da36dff02adfe0ddea"
 
 [[tasks]]
 id = "T-0953"

@@ -14,6 +14,11 @@ depends_on = [
     "S-0139",
 ]
 
+[verified]
+answer = "yes"
+text = "On main at c117db94 (head eb44cdb1), 2026-12-01T10:29Z: fgraph watch --count 1 printed `248/293 W  2026-12-01 10:29:01+00:00` as its first line, then `backlog (14)` and its lines, exit 0; fgraph status printed `backlog (14)` as its first line, no head; fgraph status --format json holds no key progress (False)."
+on = 2026-12-01 10:29:12+00:00
+
 [criterion]
 given = "a record with items in every bucket"
 when = "fgraph watch draws a frame"

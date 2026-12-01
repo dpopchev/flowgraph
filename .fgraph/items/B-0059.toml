@@ -10,6 +10,11 @@ agent = "sonnet-b0059"
 commit = "206f53c2"
 filed_during = "B-0046"
 
+[verified]
+answer = "yes"
+text = "Run on the worktree of B-0059 at a9a5fcf6 (the tree landed unchanged as 206f53c2), every Task completed, no Task started: `fgraph brief B-0059 --not-named` printed nothing, exit 0 (the 8 files changed on the branch, committed, each named by a Task; before the fix this refused with `has no started Task`); with an untracked stray.txt added, it printed `stray.txt`, exit 0; stray.txt removed before the landing. The functional test tests/functional/test_brief_not_named_done.py states the committed-stray and between-Tasks cases; make check passed in the lane (6152 passed)."
+on = 2026-12-01 07:45:17+00:00
+
 [criterion]
 observed = "in the worktree of B-0046, its three Tasks completed and not landed, fgraph brief B-0046 --not-named refused with 'has no started Task', so the lane and the coordinator could not list a changed file no Task names before the landing"
 expected = "fgraph brief ID --not-named on a work item with no started Task lists the files changed on its branch that no Task of the work item names, none when every one is named"

@@ -1,8 +1,7 @@
 """The criterion of B-0059: --not-named with no started Task lists the files no Task names.
 
 Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read. Each
-case is a strict xfail until the source of B-0059 lands.
+git; the identity of its commits comes from the environment and no git config is read.
 """
 
 import subprocess
@@ -29,7 +28,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-RED = pytest.mark.xfail(strict=True, reason="B-0059: --not-named is refused with no started Task")
 
 
 @dataclass(frozen=True)
@@ -123,7 +121,6 @@ def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
 
 
-@RED
 def test_every_task_completed_a_file_committed_that_no_task_names_is_listed(
     tmp_path: Path,
 ) -> None:
@@ -136,7 +133,6 @@ def test_every_task_completed_a_file_committed_that_no_task_names_is_listed(
     assert (listed.status, listed.out) == (0, "other.txt\n")
 
 
-@RED
 def test_every_task_completed_every_file_named_lists_nothing(tmp_path: Path) -> None:
     worktree = worktree_of(tmp_path, ["changed: src/named.py"])
     completed(worktree, "T-0001", "src/named.py")
@@ -144,7 +140,6 @@ def test_every_task_completed_every_file_named_lists_nothing(tmp_path: Path) -> 
     assert (listed.status, listed.out) == (0, "")
 
 
-@RED
 def test_between_two_tasks_a_file_committed_that_no_task_names_is_listed(
     tmp_path: Path,
 ) -> None:

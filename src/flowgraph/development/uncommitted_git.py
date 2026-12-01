@@ -18,3 +18,14 @@ def uncommitted_files(work_tree: Path) -> list[str]:
     )
     parts = (*tracked.split("\0"), *untracked.split("\0"))
     return sorted({part for part in parts if part})
+
+
+def branch_files(work_tree: Path, trunk: str) -> list[str]:
+    """Adapter: the files changed between the merge base of HEAD with the trunk and HEAD.
+
+    As paths from its top, sorted, each once; the commits of the branch alone,
+    never what the trunk gained since. Raises GitError naming the command when git refuses, as
+    when the trunk branch does not exist.
+    """
+    names = run_git(work_tree, "diff", "--name-only", "-z", f"{trunk}...HEAD")
+    return sorted({part for part in names.split("\0") if part})

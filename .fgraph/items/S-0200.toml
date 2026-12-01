@@ -9,3 +9,9 @@ created = 2026-12-01 16:04:50+00:00
 given = "a record with items in every bucket"
 when = "fgraph watch draws a frame"
 then = "its buckets are headed Backlog, In Progress, Completed and Removed, capitalized words, not backlog and in-progress"
+
+[[knowledge]]
+kind = "finding"
+text = "Open from the request of 2026-12-01: whether fgraph status heads its buckets the same, and whether the keys of status --format json stay backlog and in-progress (the brief keeps them unless a wish says otherwise)."
+noted = 2026-12-01 16:05:34+00:00
+mark = "open"

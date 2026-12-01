@@ -3,6 +3,7 @@
 The kinds of work item a record holds are listed here, once.
 """
 
+import tomllib
 from collections.abc import Callable
 from dataclasses import dataclass
 from functools import partial
@@ -33,6 +34,7 @@ from flowgraph.record.config import (
 )
 from flowgraph.record.journal import Change, changed_files, noted, restore
 from flowgraph.record.location import ITEMS
+from flowgraph.record.parse_memo import Parse
 from flowgraph.record.queue import LoadQueue, Queue, SaveQueue
 from flowgraph.record.queue_file import QUEUE, read_queue, write_queue
 from flowgraph.spike import SPIKE
@@ -179,16 +181,16 @@ class Store:
 OpenStore = Callable[[Path], Store]
 
 
-def read_every_task_id(record: Path) -> list[str]:
+def read_every_task_id(record: Path, parse: Parse = tomllib.loads) -> list[str]:
     """Adapter: the ids of every Task of every kind in the record, as written, in no order."""
-    return [task for kind in KINDS for task in work_item.read_task_ids(record, kind)]
+    return [task for kind in KINDS for task in work_item.read_task_ids(record, kind, parse)]
 
 
-def open_files(record: Path) -> Store:
-    """The store of the record in that directory, kept as its files.
+def open_files(record: Path, parse: Parse = tomllib.loads) -> Store:
+    """The store of the record in that directory, kept as its files, each read through parse.
 
     It journals each file before it writes it, so it names the files a write changed and puts
-    them back as they were.
+    them back as they were. A memo of make_memo given as parse is shared by every store it opens.
     """
     journal: list[Change] = []
 
@@ -218,16 +220,18 @@ def open_files(record: Path) -> Store:
         write_settings(record, settings)
 
     features = FeatureStore(
-        partial(read_feature, record), save_feature, partial(read_feature_ids, record)
+        partial(read_feature, record, parse=parse), save_feature, partial(read_feature_ids, record)
     )
-    terms = TermStore(partial(read_term, record), save_term, partial(read_term_names, record))
+    terms = TermStore(
+        partial(read_term, record, parse=parse), save_term, partial(read_term_names, record)
+    )
     return Store(
-        find_work_item_rows=partial(work_item.read_work_item_rows, record),
-        load_work_item=partial(work_item.read_work_item, record, kinds=KINDS),
-        find_work_item_detail=partial(work_item.read_work_item_detail, record),
-        find_task_ids=partial(read_every_task_id, record),
+        find_work_item_rows=partial(work_item.read_work_item_rows, record, parse=parse),
+        load_work_item=partial(work_item.read_work_item, record, kinds=KINDS, parse=parse),
+        find_work_item_detail=partial(work_item.read_work_item_detail, record, parse=parse),
+        find_task_ids=partial(read_every_task_id, record, parse),
         save_work_item=save_work_item,
-        load_queue=partial(read_queue, record, KINDS),
+        load_queue=partial(read_queue, record, KINDS, parse),
         save_queue=save_queue,
         find_changed_files=lambda: changed_files(journal),
         restore_files=lambda: restore(journal),

@@ -3,10 +3,12 @@
 Both read through the validated file of flowgraph.work_item.file and hold no more than a view of it.
 """
 
+import tomllib
 from pathlib import Path
 
 from flowgraph.item import task_row
 from flowgraph.knowledge import KnowledgeRow
+from flowgraph.record.parse_memo import Parse
 from flowgraph.work_item.file import files_of, held_path, read_named
 from flowgraph.work_item.held_file import (
     agent_held,
@@ -21,13 +23,15 @@ from flowgraph.work_item.progress import ProgressRow
 from flowgraph.work_item.views import DependsRow, VerifiedRow, WorkItemDetail
 
 
-def read_work_item_detail(record: Path, item_id: WorkItemId) -> WorkItemDetail:
+def read_work_item_detail(
+    record: Path, item_id: WorkItemId, parse: Parse = tomllib.loads
+) -> WorkItemDetail:
     """Adapter: the work item of that id in the record, with its Tasks, as plain data.
 
     Raises WorkItemNotFoundError when the record holds no such item and WorkItemFileError when
     its file does not hold one or holds another id than its name.
     """
-    held = read_named(held_path(record, item_id), item_id.kind)
+    held = read_named(held_path(record, item_id), item_id.kind, parse)
     answer = verified_held(held)
     block_reason, waiting_on = block_held(held)
     return WorkItemDetail(
@@ -66,10 +70,10 @@ def read_work_item_detail(record: Path, item_id: WorkItemId) -> WorkItemDetail:
     )
 
 
-def read_task_ids(record: Path, kind: Kind) -> list[str]:
+def read_task_ids(record: Path, kind: Kind, parse: Parse = tomllib.loads) -> list[str]:
     """Adapter: the ids of every Task of the work items of that kind in the record, in no order.
 
     Raises WorkItemFileError naming the first file of the kind that does not hold one, or whose
     id is not its name.
     """
-    return [task.id for held in files_of(record, kind) for task in held.tasks]
+    return [task.id for held in files_of(record, kind, parse) for task in held.tasks]

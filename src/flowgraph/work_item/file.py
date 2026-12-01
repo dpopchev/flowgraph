@@ -18,6 +18,7 @@ from flowgraph.item import NoOffsetError, task_row, write_checked
 from flowgraph.item.file_refusal import file_refusal
 from flowgraph.parent import FeatureIdError, RealizesError
 from flowgraph.record import ITEMS
+from flowgraph.record.parse_memo import Parse
 from flowgraph.relation import RelationError
 from flowgraph.task import GuardError, TaskIdError, TaskInProgressError, TaskNotFoundError
 from flowgraph.work_item.agent import AgentError
@@ -55,14 +56,14 @@ from flowgraph.work_item.primitives import item_held, item_primitives
 from flowgraph.work_item.views import WorkItemRow
 
 
-def _read_file(path: Path, kind: Kind) -> HeldItemFile:
+def _read_file(path: Path, kind: Kind, parse: Parse) -> HeldItemFile:
     """The content of one file of a work item of that kind; raises WorkItemFileError naming it.
 
     A key or a state the model does not take is refused in one line, the first such error; a time
     with no offset is refused so.
     """
     try:
-        return HELD_ITEM.validate_python(tomllib.loads(path.read_text(encoding="utf-8")))
+        return HELD_ITEM.validate_python(parse(path.read_text(encoding="utf-8")))
     except ValidationError as error:
         raise WorkItemFileError(
             f"{path} holds no {kind.noun}: {file_refusal(error, tagged=True)}"
@@ -71,13 +72,13 @@ def _read_file(path: Path, kind: Kind) -> HeldItemFile:
         raise WorkItemFileError(f"{path} holds no {kind.noun}: {error}") from error
 
 
-def read_named(path: Path, kind: Kind) -> HeldItemFile:
+def read_named(path: Path, kind: Kind, parse: Parse = tomllib.loads) -> HeldItemFile:
     """The content of one file of a work item, whose id is the stem of its name.
 
     Raises WorkItemFileError naming the file and the two ids when the id it holds is another,
     once the file validated.
     """
-    held = _read_file(path, kind)
+    held = _read_file(path, kind, parse)
     if held.id != path.stem:
         raise WorkItemFileError(
             f"{path} holds no {kind.noun}: its id is {held.id}, not {path.stem}"
@@ -85,9 +86,10 @@ def read_named(path: Path, kind: Kind) -> HeldItemFile:
     return held
 
 
-def files_of(record: Path, kind: Kind) -> list[HeldItemFile]:
+def files_of(record: Path, kind: Kind, parse: Parse = tomllib.loads) -> list[HeldItemFile]:
     """The content of every file of a work item of that kind in the record, in no order."""
-    return [read_named(path, kind) for path in (record / ITEMS).glob(f"{kind.prefix}-*.toml")]
+    paths = (record / ITEMS).glob(f"{kind.prefix}-*.toml")
+    return [read_named(path, kind, parse) for path in paths]
 
 
 def work_item_path(record: Path, item_id: WorkItemId) -> Path:
@@ -123,7 +125,9 @@ def _answer_held(held: HeldItemFile) -> str:
     return "" if answer is None else answer.answer
 
 
-def read_work_item_rows(record: Path, kind: Kind) -> list[WorkItemRow]:
+def read_work_item_rows(
+    record: Path, kind: Kind, parse: Parse = tomllib.loads
+) -> list[WorkItemRow]:
     """Adapter: the rows of the work items of that kind in the record, by id, each with its Tasks.
 
     Raises WorkItemFileError naming the first file of the kind that does not hold one, or whose
@@ -154,12 +158,14 @@ def read_work_item_rows(record: Path, kind: Kind) -> list[WorkItemRow]:
             verified=_answer_held(held),
             about=held.about,
         )
-        for held in files_of(record, kind)
+        for held in files_of(record, kind, parse)
     ]
     return sorted(rows, key=lambda row: parse_work_item_id(kind, row.id).number)
 
 
-def read_work_item(record: Path, item_id: WorkItemId, kinds: Sequence[Kind] = ()) -> WorkItemState:
+def read_work_item(
+    record: Path, item_id: WorkItemId, kinds: Sequence[Kind] = (), parse: Parse = tomllib.loads
+) -> WorkItemState:
     """Adapter: the work item of that id in the record, whole.
 
     The ids it depends on are read as those of its own kind or of the kinds given. Raises
@@ -170,7 +176,7 @@ def read_work_item(record: Path, item_id: WorkItemId, kinds: Sequence[Kind] = ()
     name of its file.
     """
     path = held_path(record, item_id)
-    held = read_named(path, item_id.kind)
+    held = read_named(path, item_id.kind, parse)
     try:
         return item_held(held, item_id.kind, kinds)
     except (
@@ -204,6 +210,6 @@ def write_work_item(record: Path, item: WorkItemState, kinds: Sequence[Kind] = (
     write_checked(
         path,
         item_primitives(item),
-        lambda beside: item_held(_read_file(beside, kind), kind, kinds) == item,
+        lambda beside: item_held(_read_file(beside, kind, tomllib.loads), kind, kinds) == item,
         WorkItemMismatchError(f"{path}: the {kind.noun} written reads back different"),
     )

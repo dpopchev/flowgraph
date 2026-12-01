@@ -2297,6 +2297,42 @@ synthetic record, with a build from none of 0.77 s and 3.98 s for status), the r
 are to be removed (docs/domain-model.md, Read index: Reads measured, Invalidation, Reads that
 write, Where it lives, Index answer).
 
+### Parsed once
+
+U-0047 builds the memo that answer left open: a command parses each file of the record at most
+once, the parse kept in memory for the life of one command run and nothing written to disk. It
+narrows decision (4) of U-0018, which refused a memo of parsed files in the adapter and does not
+bar one that lives for one command (the developer's decision of 2026-12-01).
+
+- `src/flowgraph/record/parse_memo.py`: `Parse`, a named `Callable` of the text to its parse,
+  and `make_memo()`, which makes a fresh one keeping each parse by the sha256 of its text, so a
+  file a write changed is parsed anew with no invalidation. The module keeps no state of its own.
+- The parse is passed down, never ambient: the readers of work item, Feature, term and queue
+  files, and the detail and Task ids of a work item, take it as a parameter, `tomllib.loads` by
+  default; `open_files(record, parse)` hands it to every one of them.
+- `run` of `flowgraph.cli`, handed `open_files` itself (checked by identity), binds
+  `partial(open_files, parse=make_memo())` once per call, so each call, one CLI process or one
+  tool call of `fgraph mcp`, has a memo of its own, shared by every store that run opens (the
+  checkout, the worktrees, `held_elsewhere`), and dropped when it returns. `OpenStore` keeps its
+  signature, and any other `open_store`, as the fakes of the tests, is used as given.
+- A parse handed out is never mutated by its readers: pydantic validates without changing its
+  input, which `tests/record/test_parse_memo.py` states. `config.toml` is read once per run and
+  is left out.
+- `tests/functional/test_parse_once.py` counts the parses of `status`, `show` and `about` by the
+  sha256 of the text: none above one.
+
+Times, best of three of `uv run fgraph` (the start of uv included) on this record on
+2026-12-01, load average about 1.2 (`uptime`):
+
+| Command | Before (main) | After (U-0047) |
+|---|---|---|
+| status | 3.03 s | 1.97 s |
+| show S-0122 | 3.82 s | 1.52 s |
+| about backlog | 5.02 s | 2.25 s |
+
+The record has grown since Q-0005 measured it (0.54, 0.59 and 1.06 s for the record read once,
+without the start of uv), so the two series do not compare to the second.
+
 ## Evidence
 
 A completed item carries the proof that it is completed. For a work item,

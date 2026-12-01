@@ -12,6 +12,7 @@ from flowgraph.development.approval import check_approved
 from flowgraph.development.commit import OpenGit
 from flowgraph.development.commit_held import check_commit_held
 from flowgraph.development.driver import check_complexity
+from flowgraph.development.limits import check_agent_limit, check_started_limit
 from flowgraph.development.named_files import check_files_named
 from flowgraph.development.parallel import check_parallel
 from flowgraph.development.remove_started import check_remove_on_main
@@ -51,6 +52,7 @@ def check_command(
     An amend of a Task that gives a check is refused with the development off (S-0144).
     A land is held for the developer under development.approver = developer before any git step
     (S-0099), ahead of the other refusals of a landing.
+    A start is refused past limits.started and limits.agent, a hand past limits.agent (S-0191).
     """
     if args.command == "complete":
         check_complete_on_main(args.id, record, open_git)
@@ -65,6 +67,8 @@ def check_command(
         check_start_under_feature(args.id, store)
         check_start_waits(args.id, store)
         check_parallel(args.id, store.find_work_item_rows, config)
+        check_started_limit(args.id, store.find_work_item_rows, config)
+        check_agent_limit(args.id, args.agent, store.find_work_item_rows, config)
         check_complexity(args.id, store.load_work_item, config)
         check_branch_free(args.id, args.slug, store, record, open_git, config)
     if args.command == "add" and args.kind == "task":
@@ -73,6 +77,7 @@ def check_command(
         check_task_amended(args.check, config.development.enabled, record / CONFIG)
     if args.command == "hand":
         check_agent_taken(args.id, args.agent, config.development.enabled, record / CONFIG)
+        check_agent_limit(args.id, args.agent, store.find_work_item_rows, config)
     if args.command in ("block", "unblock", "commit"):
         check_task_in_worktree(args.id, store, record, open_git)
     if args.command == "remove":

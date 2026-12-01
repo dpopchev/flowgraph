@@ -29,9 +29,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="S-0191: fgraph holds no limit per state or per holder"
-)
 
 
 @dataclass(frozen=True)
@@ -136,14 +133,12 @@ class TestAStartPastLimitsStartedOne:
     def refused(self, by_state: Path) -> Outcome:
         return fgraph(["start", "S-0002"], by_state)
 
-    @XFAIL
     def test_a_start_past_the_limit_of_the_state_exits_with_two_naming_the_limit_and_its_work_item(
         self, refused: Outcome
     ) -> None:
         expected = "fgraph: error: S-0002 cannot start: limits.started = 1, started already: S-0001"
         assert (refused.status, refused.err.splitlines()[-1:]) == (2, [expected])
 
-    @XFAIL
     def test_nothing_is_written_by_the_start_refused(
         self, refused: Outcome, by_state: Path
     ) -> None:
@@ -154,7 +149,6 @@ class TestAStartPastLimitsStartedOne:
 
 
 class TestAStartAndAHandPastLimitsAgentOne:
-    @XFAIL
     def test_a_start_to_an_agent_at_its_limit_exits_with_two_naming_the_limit_and_its_work_item(
         self, by_agent: Path
     ) -> None:
@@ -162,7 +156,6 @@ class TestAStartAndAHandPastLimitsAgentOne:
         held = "S-0003 cannot be handed to sonnet-a1: limits.agent = 1, held already: S-0001"
         assert (refused.status, refused.err.splitlines()[-1:]) == (2, [f"fgraph: error: {held}"])
 
-    @XFAIL
     def test_no_branch_is_made_by_the_start_refused(self, by_agent: Path) -> None:
         fgraph(["start", "S-0003", "--agent", "sonnet-a1"], by_agent)
         branches = git(by_agent, "branch", "--list", "--format=%(refname:short)", "wi/*")
@@ -171,7 +164,6 @@ class TestAStartAndAHandPastLimitsAgentOne:
             "wi/S-0002-another-title",
         ]
 
-    @XFAIL
     def test_a_hand_to_an_agent_at_its_limit_exits_with_two_naming_the_limit_and_its_work_item(
         self, second: Path
     ) -> None:
@@ -179,7 +171,6 @@ class TestAStartAndAHandPastLimitsAgentOne:
         held = "S-0002 cannot be handed to sonnet-a1: limits.agent = 1, held already: S-0001"
         assert (refused.status, refused.err.splitlines()[-1:]) == (2, [f"fgraph: error: {held}"])
 
-    @XFAIL
     def test_nothing_is_written_by_the_hand_refused(self, second: Path) -> None:
         fgraph(["hand", "S-0002", "--agent", "sonnet-a1"], second)
         assert (git(second, "status", "--porcelain"), git(second, "log", "-1", "--format=%s")) == (

@@ -14,6 +14,7 @@ from typing import assert_never
 from flowgraph import work_item
 from flowgraph.development import make_slug, slug_of_title
 from flowgraph.development.driver import NO_COMPLEXITY, NoComplexityError, asks_complexity
+from flowgraph.development.limits import check_agent_limit, check_feature_started_limit
 from flowgraph.development.parallel import check_feature_parallel
 from flowgraph.feature import (
     BlockedFeature,
@@ -124,8 +125,9 @@ def start_feature_item(
     FeatureNotFoundError when the record holds no such Feature, StartedAlreadyError when it is
     started, CompletedAlreadyError when it is completed, RemovedAlreadyError when it is
     removed, NoWorkItemError when it has no work item in Backlog, StartWaitsError naming what its
-    first work item still waits for, ParallelError when as many
-    work items are started as the configuration starts at once, SlugError when the slug given
+    first work item still waits for, ParallelError or LimitError when as many
+    work items are started as the configuration starts at once, or the agent holds as many as it
+    allows, SlugError when the slug given
     is no slug, NoTaskError naming the Feature when its first work item has no Task or, with
     the development on, when a work item of it in Backlog has none, the first in start order named,
     and NoComplexityError naming the Feature and the first one in start order that holds no
@@ -142,6 +144,8 @@ def start_feature_item(
         check_planned(feature_id, store, complexity=asks_complexity(config))
     check_first_waits(named, first, store)
     check_feature_parallel(feature_id, store.find_work_item_rows, config)
+    check_feature_started_limit(feature_id, store.find_work_item_rows, config)
+    check_agent_limit(named, agent, store.find_work_item_rows, config)
     held = store.load_work_item(first)
     branch = make_slug(slug) if slug is not None else slug_of_title(held.title)
     handed = None if agent is None else make_agent(agent)

@@ -49,6 +49,12 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
         metavar="FORMAT",
         help=f"the format it prints: {about_document.TEXT}, the default, or {about_document.JSON}",
     )
+    about.add_argument(
+        "--through",
+        action="store_true",
+        help="list in place of the links what is reached through several edges: of a work item, "
+        "every work item it waits for through depends on",
+    )
     brief = brief_command(commands)
     start = start_command(commands)
     block = new_command(commands, "block", "block a started work item, Task or Feature")

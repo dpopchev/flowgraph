@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from flowgraph.about import about_item
+from flowgraph.about.through import through_item
 from flowgraph.brief.read import brief_output
 from flowgraph.context import context_output
 from flowgraph.development.commit import OpenGit, Said
@@ -45,6 +46,8 @@ def view_said(
         case "graph":
             return Said(graph_text(args.format, store))
         case "about":
+            if args.through:
+                return Said(through_item(args.id, store, args.format))
             return Said(about_item(args.id, store, cwd, open_git, args.format))
         case "brief":
             return Said(

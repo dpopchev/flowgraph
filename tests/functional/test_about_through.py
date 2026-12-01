@@ -23,10 +23,6 @@ FIRST = ["add", "story", "the first title", *CRITERION]
 SECOND = ["add", "story", "the second title", *CRITERION, "--depends-on", "S-0001"]
 THIRD = ["add", "story", "the third title", *CRITERION, "--depends-on", "S-0002"]
 FEATURE = ["add", "feature", "a feature title", "--criterion", "a developer sees it"]
-XFAIL = pytest.mark.xfail(
-    strict=True,
-    reason="S-0176: fgraph about lists no work item a work item waits for through depends on",
-)
 
 
 @dataclass(frozen=True)
@@ -78,7 +74,6 @@ def last_error_line(outcome: Outcome) -> str:
     return outcome.err.strip().splitlines()[-1]
 
 
-@XFAIL
 def test_the_text_lists_each_work_item_waited_for_with_its_via(chain: Path) -> None:
     expected = (
         "S-0003  the third title\n"
@@ -89,7 +84,6 @@ def test_the_text_lists_each_work_item_waited_for_with_its_via(chain: Path) -> N
     assert fgraph(["about", "S-0003", "--through"], chain).out == expected
 
 
-@XFAIL
 def test_the_json_lists_each_work_item_waited_for(chain: Path) -> None:
     document = json.loads(fgraph(["about", "S-0003", "--through", "--format", "json"], chain).out)
     assert document["waits_for"] == [
@@ -98,19 +92,16 @@ def test_the_json_lists_each_work_item_waited_for(chain: Path) -> None:
     ]
 
 
-@XFAIL
 def test_the_json_holds_four_keys(chain: Path) -> None:
     document = json.loads(fgraph(["about", "S-0003", "--through", "--format", "json"], chain).out)
     assert sorted(document) == ["id", "kind", "title", "waits_for"]
 
 
-@XFAIL
 def test_a_work_item_that_depends_on_none_waits_for_nothing(chain: Path) -> None:
     out = fgraph(["about", "S-0001", "--through"], chain).out
     assert out == "S-0001  the first title\n  waits for nothing\n"
 
 
-@XFAIL
 def test_a_completed_work_item_is_neither_listed_nor_followed(tmp_path: Path) -> None:
     out = runs(tmp_path, *STANDING_ALONE, SECOND, THIRD, ["about", "S-0003", "--through"]).out
     assert out == (
@@ -120,7 +111,6 @@ def test_a_completed_work_item_is_neither_listed_nor_followed(tmp_path: Path) ->
     )
 
 
-@XFAIL
 def test_a_feature_is_refused_in_one_line(tmp_path: Path) -> None:
     outcome = runs(tmp_path, FEATURE, ["about", "F-0001", "--through"])
     assert (outcome.status, last_error_line(outcome)) == (
@@ -129,7 +119,6 @@ def test_a_feature_is_refused_in_one_line(tmp_path: Path) -> None:
     )
 
 
-@XFAIL
 def test_a_format_that_is_not_text_or_json_is_refused(chain: Path) -> None:
     outcome = fgraph(["about", "S-0003", "--through", "--format", "xml"], chain)
     assert (outcome.status, last_error_line(outcome)) == (

@@ -3,7 +3,7 @@
 Its Task tables are in flowgraph.item.task_file.
 """
 
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from pathlib import Path
 from typing import Literal, assert_never
 
@@ -169,6 +169,25 @@ def evidence_primitives(evidence: Evidence) -> dict[str, object]:
             assert_never(unreachable)
 
 
+class UnwritableTextError(ValueError):
+    """A text of a file of the record that UTF-8 cannot encode; the file is not written."""
+
+
+def texts_of(value: object) -> Iterator[str]:
+    """The texts of the primitives, the texts of their nested tables and lists included."""
+    match value:
+        case str():
+            yield value
+        case Mapping():
+            for part in value.values():
+                yield from texts_of(part)
+        case list() | tuple():
+            for part in value:
+                yield from texts_of(part)
+        case _:
+            return
+
+
 def write_checked(
     path: Path,
     primitives: Mapping[str, object],
@@ -179,7 +198,13 @@ def write_checked(
 
     The file is written beside the path and replaces it only when holds says the written file
     reads back as meant. Raises mismatch otherwise; the file at the path is then as it was.
+    A text UTF-8 cannot encode raises UnwritableTextError before any file is made.
     """
+    for text in texts_of(primitives):
+        try:
+            text.encode("utf-8")
+        except UnicodeEncodeError:
+            raise UnwritableTextError(f"{path}: {text!a} cannot be written as UTF-8") from None
     path.parent.mkdir(parents=True, exist_ok=True)
     beside = path.with_name(f"{path.name}.tmp")
     beside.write_text(tomli_w.dumps(primitives), encoding="utf-8")

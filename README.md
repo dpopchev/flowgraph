@@ -840,6 +840,14 @@ fgraph status
 # fgraph: error: /src/project/.fgraph/items/S-0001.toml holds no Story: started is missing, which the state blocked takes
 ```
 
+A title holding a byte that is no UTF-8 is refused the same way: one line naming
+the file and the text, exit 2, and the item file is not written, nor any `.tmp`
+file beside it:
+
+```sh
+# fgraph: error: /src/project/.fgraph/items/S-0003.toml: 'a t\udcfftle' cannot be written as UTF-8
+```
+
 A work item can name the one it was found during: `--filed-during ID` of
 `fgraph add`, of every kind of work item, once. The other work item has no
 say in it, and `fgraph show` lists it from both sides, the second read from the

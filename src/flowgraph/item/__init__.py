@@ -8,6 +8,7 @@ its own module: id, commands and moves.
 from flowgraph.item.file import (
     AnyCriterionFile,
     KnowledgeFile,
+    UnwritableTextError,
     criterion_held,
     criterion_primitives,
     decision_held,
@@ -39,6 +40,7 @@ __all__ = [
     "KnowledgeFile",
     "NoOffsetError",
     "TaskFile",
+    "UnwritableTextError",
     "backlog_task",
     "criterion_held",
     "criterion_primitives",

@@ -28,6 +28,7 @@ from flowgraph.work_item import (
     read_work_item,
     read_work_item_detail,
     read_work_item_rows,
+    removed_work_item,
     started_task,
     started_work_item,
     work_item_row,
@@ -119,6 +120,15 @@ def test_the_row_read_from_the_file_is_the_row_of_the_work_item(
 ) -> None:
     write_work_item(tmp_path, item)
     assert read_work_item_rows(tmp_path, CHORE) == [work_item_row(item)]
+
+
+@pytest.mark.edge
+def test_the_row_read_from_the_file_of_a_removed_work_item_holds_its_removed_time(
+    tmp_path: Path,
+) -> None:
+    gone = removed_work_item(ITEM, "filed by mistake", datetime(2026, 1, 2, 9, 0, 0, tzinfo=UTC))
+    write_work_item(tmp_path, gone)
+    assert read_work_item_rows(tmp_path, CHORE)[0].removed == gone.removed
 
 
 def test_the_table_of_a_removed_task_holds_its_keys_in_order(tmp_path: Path) -> None:

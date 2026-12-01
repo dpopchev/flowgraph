@@ -7,7 +7,9 @@ and the primitives its file holds are built from each other in flowgraph.work_it
 
 import tomllib
 from collections.abc import Sequence
+from datetime import datetime
 from pathlib import Path
+from typing import assert_never
 
 from pydantic import ValidationError
 
@@ -21,7 +23,12 @@ from flowgraph.task import GuardError, TaskIdError, TaskInProgressError, TaskNot
 from flowgraph.work_item.agent import AgentError
 from flowgraph.work_item.held_file import (
     HELD_ITEM,
+    BlockedItemFile,
+    CompletedItemFile,
     HeldItemFile,
+    ItemFile,
+    RemovedItemFile,
+    StartedItemFile,
     agent_held,
     block_held,
     commit_held,
@@ -99,6 +106,17 @@ def held_path(record: Path, item_id: WorkItemId) -> Path:
     return path
 
 
+def _removed_held(held: HeldItemFile) -> datetime | None:
+    """The removed time a validated file holds; none for an item not removed."""
+    match held:
+        case RemovedItemFile():
+            return held.removed
+        case ItemFile() | StartedItemFile() | BlockedItemFile() | CompletedItemFile():
+            return None
+        case _ as unreachable:
+            assert_never(unreachable)
+
+
 def _answer_held(held: HeldItemFile) -> str:
     """The answer of the closing a validated file holds as a text; empty for none."""
     answer = verified_held(held)
@@ -127,6 +145,7 @@ def read_work_item_rows(record: Path, kind: Kind) -> list[WorkItemRow]:
             block_reason=block_held(held)[0],
             waiting_on=block_held(held)[1],
             completed=completed_held(held),
+            removed=_removed_held(held),
             tasks=[task_row(task) for task in held.tasks],
             depends_on=held.depends_on,
             filed_during=held.filed_during,

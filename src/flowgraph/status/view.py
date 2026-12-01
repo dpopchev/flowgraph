@@ -74,8 +74,9 @@ def status_rows(store: Store, limit: StartLimit = NEXT_ONLY) -> list[WorkItemRow
     under its own. The Backlog lists the work items and the Features placed in its queue, then
     the others as they were added; InProgress the last started first and Completed the last
     completed first, a Feature by its last work item to reach it, a completed one by its own
-    completed time; Removed by kind and number, a work item of a Feature too, then the removed
-    Features by number. A removed Feature is listed in place of its work items as any other:
+    completed time; Removed the last removed first, a work item of a Feature that is not removed
+    too, a removed Feature among them by its removed time, those of one time by kind and
+    number. A removed Feature is listed in place of its work items as any other:
     they are on no line: removed with it or before, or completed. A work item under a Feature
     the record does not hold, as a file edited by hand names, is listed as one standing alone,
     since no line of a Feature lists it.
@@ -88,8 +89,7 @@ def status_rows(store: Store, limit: StartLimit = NEXT_ONLY) -> list[WorkItemRow
     in_queue = queued(store.load_queue(), backlog)
     started = [row for row in alone.values() if row.state in IN_PROGRESS]
     completed = [row for row in alone.values() if row.state == COMPLETED]
-    gone = [row for _, row in features if row.bucket == REMOVED_BUCKET]
-    with_them = {row.id for row in gone}
+    with_them = {row.id for _, row in features if row.bucket == REMOVED_BUCKET}
     removed = [
         row
         for row in rows.values()
@@ -100,8 +100,7 @@ def status_rows(store: Store, limit: StartLimit = NEXT_ONLY) -> list[WorkItemRow
         *(backlog[placed] for placed in in_queue),
         *with_features(started, features, IN_PROGRESS_BUCKET, last_first=True),
         *with_features(completed, features, COMPLETED_BUCKET, last_first=True),
-        *removed,
-        *gone,
+        *with_features(removed, features, REMOVED_BUCKET, last_first=True),
     ]
     return with_start_now(listed, limit, taken)
 

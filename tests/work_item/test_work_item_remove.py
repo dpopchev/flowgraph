@@ -243,8 +243,19 @@ def test_a_removed_work_item_is_named_removed_and_has_no_commit() -> None:
 def test_the_row_of_a_removed_work_item_names_its_reason() -> None:
     tasks = [TaskRow("T-0003", "a task title", "an output", "", "backlog")]
     assert work_item_row(GONE) == WorkItemRow(
-        "CH-0001", "a title", "removed", reason="filed by mistake", created=CREATED, tasks=tasks
+        "CH-0001",
+        "a title",
+        "removed",
+        reason="filed by mistake",
+        created=CREATED,
+        removed=ON.replace(microsecond=0),
+        tasks=tasks,
     )
+
+
+@pytest.mark.view
+def test_the_row_of_a_work_item_in_backlog_holds_no_removed_time() -> None:
+    assert work_item_row(ITEM).removed is None
 
 
 @pytest.mark.view

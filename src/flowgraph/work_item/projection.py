@@ -50,6 +50,17 @@ def _completed_on(item: WorkItemState) -> datetime | None:
             assert_never(unreachable)
 
 
+def _removed_on(item: WorkItemState) -> datetime | None:
+    """The removed time of a removed work item; none for one not removed."""
+    match item:
+        case RemovedWorkItem():
+            return item.removed
+        case WorkItem() | StartedWorkItem() | BlockedWorkItem() | CompletedWorkItem():
+            return None
+        case _ as unreachable:
+            assert_never(unreachable)
+
+
 def _named_text(named: WorkItemId | None) -> str:
     """The id of the work item another one names as written; empty for none."""
     return "" if named is None else work_item_id_text(named)
@@ -82,6 +93,7 @@ def work_item_row(item: WorkItemState) -> WorkItemRow:
         block_reason=block_of(item)[0],
         waiting_on=block_of(item)[1],
         completed=_completed_on(item),
+        removed=_removed_on(item),
         tasks=[row_of(task) for task in item.tasks],
         depends_on=[work_item_id_text(each) for each in item.relations.depends_on],
         filed_during=_named_text(item.relations.filed_during),

@@ -3430,10 +3430,10 @@ fgraph status
 # in-progress (0)
 # completed (0)
 # removed (2)
-#   S-0002  Raise the kinds of work item fgraph adds from 1 to 2
-#   superseded by S-0003
 #   F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
 #   dropped from the plan
+#   S-0002  Raise the kinds of work item fgraph adds from 1 to 2
+#   superseded by S-0003
 
 fgraph show F-0001
 # F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
@@ -3447,7 +3447,8 @@ fgraph show F-0001
 #   S-0004  Raise the Stories fgraph lists under InProgress from 0 to 1  removed
 ```
 
-The line of a removed Feature holds no progress: its reason stands in its
+Removed lists the last removed first, a Feature among the work items by the
+time it was removed. The line of a removed Feature holds no progress: its reason stands in its
 place, on a line of its own below it. The Feature and its work items are one write and one commit of the
 record, `chore: remove F-0001 in the record`. A work item of it that was
 removed before stays as it was, with the reason it had, and a completed one

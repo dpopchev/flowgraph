@@ -8,7 +8,7 @@ noted and never changed.
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import assert_never
+from typing import Any, Protocol, assert_never
 
 from flowgraph.criterion import said
 
@@ -200,3 +200,41 @@ def line_ref(item: str, place: int) -> str:
     amended or removed and is added after the lines the item keeps.
     """
     return f"{item}#{place}"
+
+
+class KnowledgeFields(Protocol):
+    """The parts every JSON knowledge line holds: a row of a view or an entry of a list."""
+
+    @property
+    def about(self) -> Sequence[str]: ...
+
+    @property
+    def governs(self) -> Sequence[str]: ...
+
+    @property
+    def kind(self) -> str: ...
+
+    @property
+    def mark(self) -> str: ...
+
+    @property
+    def noted(self) -> datetime: ...
+
+    @property
+    def supersedes(self) -> Sequence[str]: ...
+
+    @property
+    def text(self) -> str: ...
+
+
+def knowledge_fields(line: KnowledgeFields) -> dict[str, Any]:
+    """The seven keys every JSON knowledge line holds; an empty mark is null."""
+    return {
+        "about": list(line.about),
+        "governs": list(line.governs),
+        "kind": line.kind,
+        "mark": line.mark or None,
+        "noted": line.noted.isoformat(),
+        "supersedes": list(line.supersedes),
+        "text": line.text,
+    }

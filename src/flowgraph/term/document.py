@@ -6,6 +6,7 @@ empty list, the keys sorted, an indent of two and a newline.
 
 import json
 
+from flowgraph.knowledge import knowledge_fields
 from flowgraph.term.item import TermShown
 
 
@@ -18,17 +19,7 @@ def term_json(shown: TermShown) -> str:
         "kind": "term",
         "kinds": list(shown.kinds),
         "knowledge": [
-            {
-                "about": list(line.about),
-                "governs": list(line.governs),
-                "item": line.item,
-                "kind": line.kind,
-                "mark": line.mark or None,
-                "noted": line.noted.isoformat(),
-                "ref": line.ref or None,
-                "supersedes": list(line.supersedes),
-                "text": line.text,
-            }
+            {**knowledge_fields(line), "item": line.item, "ref": line.ref or None}
             for line in shown.knowledge
         ],
         "meaning": shown.meaning,

@@ -18,7 +18,7 @@ from flowgraph.about.links import (
     Touching,
 )
 from flowgraph.knowledge.list import KnowledgeEntry
-from flowgraph.knowledge.model import KnowledgeRow
+from flowgraph.knowledge.model import KnowledgeRow, knowledge_fields
 from flowgraph.record.store import KINDS
 
 # The two formats of about; the first is the default.
@@ -51,30 +51,12 @@ def _linked(each: Linked) -> Part:
 
 def _row(row: KnowledgeRow) -> Part:
     """A knowledge line of an item; an empty mark is null."""
-    return {
-        "about": list(row.about),
-        "governs": list(row.governs),
-        "kind": row.kind,
-        "mark": row.mark or None,
-        "noted": row.noted.isoformat(),
-        "supersedes": list(row.supersedes),
-        "text": row.text,
-    }
+    return knowledge_fields(row)
 
 
 def _entry(entry: KnowledgeEntry) -> Part:
     """A knowledge line with the id of its item: its nine keys; an empty mark or ref is null."""
-    return {
-        "about": list(entry.about),
-        "governs": list(entry.governs),
-        "item": entry.item,
-        "kind": entry.kind,
-        "mark": entry.mark or None,
-        "noted": entry.noted.isoformat(),
-        "ref": entry.ref or None,
-        "supersedes": list(entry.supersedes),
-        "text": entry.text,
-    }
+    return {**knowledge_fields(entry), "item": entry.item, "ref": entry.ref or None}
 
 
 def _item(links: ItemLinks) -> Part:

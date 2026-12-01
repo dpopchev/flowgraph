@@ -1,5 +1,5 @@
 id = "B-0051"
-state = "started"
+state = "completed"
 title = "Cut the runs of fgraph brief ID --not-named from the checkout that read the worktree alone without saying so from every one to none"
 description = "From the inbox note 2026-11-27-claude-checkout-scope of the session of ~/.claude (Q-0003 of ~/.claude), filed as written."
 parent = "F-0038"
@@ -7,7 +7,9 @@ realizes = 3
 complexity = "low"
 created = 2026-11-27 12:04:28+00:00
 started = 2026-12-01 13:33:55+00:00
+completed = 2026-12-01 14:11:47+00:00
 agent = "haiku-b0051"
+commit = "6ecfd628"
 
 [criterion]
 observed = "fgraph brief ID --not-named run from the checkout reads only the worktree of the work item, never the checkout it runs from"

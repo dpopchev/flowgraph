@@ -1,5 +1,5 @@
 id = "B-0050"
-state = "started"
+state = "completed"
 title = "Cut the landings fgraph makes with the checkout of main dirty that print nothing of the dirty paths from every one to none"
 description = "From the inbox note 2026-11-27-claude-checkout-scope of the session of ~/.claude (Q-0003 of ~/.claude), filed as written."
 parent = "F-0038"
@@ -7,7 +7,9 @@ realizes = 2
 complexity = "medium"
 created = 2026-11-27 12:04:17+00:00
 started = 2026-12-01 12:01:48+00:00
+completed = 2026-12-01 13:33:52+00:00
 agent = "sonnet-b0050"
+commit = "e72339dc"
 
 [criterion]
 observed = "fgraph land U-0001 from a checkout with other.txt modified makes the merge and prints nothing of the dirty file"

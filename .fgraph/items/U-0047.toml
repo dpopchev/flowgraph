@@ -103,3 +103,8 @@ task = "T-0985"
 text = "red: exit 1 (grep for '### Parsed once' finds nothing)"
 noted = 2026-12-01 16:23:36+00:00
 task = "T-0986"
+
+[[progress]]
+text = "red: exit 2 -- tests/record/test_parse_memo.py rewritten to the injected memo fails on the ambient code: ImportError, cannot import name 'Parse' from flowgraph.record.parse_memo"
+noted = 2026-12-01 17:03:36+00:00
+task = "T-0987"

@@ -66,6 +66,8 @@ class Written:
     item of a started Feature only, which a landing tags main at under `delivery.tag`.
     `unbranches` names the started work item a write removes, whose branch and worktree go once
     it is committed: set by the remove of a started or a blocked work item only.
+    `also` names the files of the record, relative to it, committed too when git lists them
+    uncommitted, though the write changed none: set by a set of the configuration only.
     """
 
     out: str
@@ -73,6 +75,7 @@ class Written:
     branch: ToBranch | None = None
     completes: FeatureId | None = None
     unbranches: WorkItemId | None = None
+    also: tuple[str, ...] = ()
 
 
 def reorder_item(item: str, before: str, store: Store) -> Written:

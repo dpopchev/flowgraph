@@ -4,6 +4,7 @@ import pytest
 
 from flowgraph.item.commands import Written
 from flowgraph.record import ConfigError, Settings, make_config
+from flowgraph.record.config import CONFIG
 from flowgraph.record.setting import set_setting
 
 pytestmark = pytest.mark.command
@@ -21,7 +22,9 @@ def test_a_set_saves_the_settings_with_the_key_set() -> None:
 def test_a_set_says_the_key_with_its_value_under_the_message_of_its_commit() -> None:
     done = set_setting("development.parallel", "2", lambda: ENABLED, lambda _: None)
     assert done.written == Written(
-        "set development.parallel = 2\n", "chore: set development.parallel in the record"
+        "set development.parallel = 2\n",
+        "chore: set development.parallel in the record",
+        also=(CONFIG,),
     )
 
 

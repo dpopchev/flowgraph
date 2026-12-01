@@ -3068,7 +3068,9 @@ development too.
   since the file is not at fault.
 - A set is a write of the record as any other: journaled by the store,
   committed alone as the git steps below state, put back when git refuses
-  the commit, and without a commit when it leaves the file as it was.
+  the commit, and committed whenever the file
+  differs from the commit of main, also when the key already holds the value
+  given, with no commit when the file equals it.
 - Whether a set is committed is read from the configuration it leaves, not
   from the one it found, chosen when S-0045 was built. A set that turns the
   commits off is left uncommitted, as every write after it; a set that turns

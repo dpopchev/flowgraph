@@ -5,7 +5,7 @@ description = "Seen on 2026-11-30 on main of flowgraph, with git.commit true: th
 complexity = "low"
 created = 2026-11-30 14:12:58+00:00
 started = 2026-12-01 06:50:29+00:00
-agent = "haiku-b0056"
+agent = "sonnet-b0056"
 
 [criterion]
 observed = "with .fgraph/config.toml edited by hand to hold status.backlog = 10 and not committed, fgraph config set status.backlog 10 printed set status.backlog = 10, exit 0, and committed nothing: git status still listed the file as modified, and only a set to another value and back committed it"
@@ -13,33 +13,47 @@ expected = "fgraph config set commits the file whenever it differs from the comm
 
 [[tasks]]
 id = "T-0973"
-state = "backlog"
+state = "completed"
 title = "Create tests/functional/test_config_set_uncommitted.py -> the expected of a set over a hand-edited config file, red under strict xfail"
 description = "Create the one new file tests/functional/test_config_set_uncommitted.py and change no other file, no source. Model it on tests/functional/test_config_commit.py (read it): pytestmark = pytest.mark.functional, the same fgraph() runner over run(...) with open_files, open_git and read_config, the same git() and changes() helpers, the identity of the commits from the environment in an autouse fixture with an empty GIT_CONFIG_GLOBAL, never git config. Copy those helpers into the new file, do not import from the other test module. Build the repository by hand: git init on main, commit README and .fgraph/config.toml holding \"[status]\\nbacklog = 5\\n\" under the message `first`, then write \"[status]\\nbacklog = 10\\n\" to the config file without committing (that is the canonical text tomli_w writes, so the set leaves the file byte-identical). Run `config set status.backlog 10` and state, one assert per test, the three expected facts of the description of the output. Mark every one of them with pytest.mark.xfail(strict=True, reason=\"B-0056: a set that leaves a hand-edited file as it is makes no commit\"). Today each test fails (the journal of the store sees no change, so no commit is made), so each xfails and the file passes. Seen with `uv run pytest tests/functional/test_config_set_uncommitted.py -q -p no:cacheprovider` showing only xfailed. Keep the module under 250 lines (make lines)."
 check = "uv run pytest tests/functional/test_config_set_uncommitted.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_config_set_uncommitted.py"
 expected_output = "created: tests/functional/test_config_set_uncommitted.py, a functional test file on a real git repository in tmp_path: main holds a committed .fgraph/config.toml with [status] backlog = 5, the file is then edited by hand to [status] backlog = 10 and left uncommitted, and `fgraph config set status.backlog 10` is run; one test states that git log then holds the commit `chore: set status.backlog in the record` over `first`, one that git status is then empty, one that the commit holds the config file alone; each is marked pytest.mark.xfail(strict=True) with a reason naming B-0056"
 created = 2026-11-30 14:16:53+00:00
+started = 2026-12-01 06:51:30+00:00
+completed = 2026-12-01 06:53:15+00:00
+commit = "495ca989e9aab6e1a8442e0b4172c8b1da68d5f2"
 
 [[tasks]]
 id = "T-0974"
-state = "backlog"
+state = "completed"
 title = "Change commit_written, Written and set_setting -> a set commits the config file whenever it differs from the commit of main, the xfail marks removed"
 description = "CAUSE (reproduced by reading): `config set` saves the settings through store.save_settings, which journals the file before the write; commit_written asks store.find_changed_files, which lists a file only when its content differs from the content journaled just before this write (src/flowgraph/record/journal.py changed_files). A hand-edited, uncommitted file that already holds the value is rewritten byte-identical, so the journal lists nothing and commit_written returns at `if not files`, while git still lists the file modified. FIX, the thinnest: ask git as well. Files this Task changes or creates: src/flowgraph/item/commands.py (231 lines today; add the field `also: tuple[str, ...] = ()` to Written and one docstring sentence), src/flowgraph/development/commit.py (214 lines; in commit_written, only when written.also is not empty, call work_tree.uncommitted_files() and add to `files` each name of `also`, taken under the record and made relative to the top as the changed files are, that it lists and that is not in `files` yet; keep the `if not files` return after it; about 8 lines), src/flowgraph/record/setting.py (237 lines today; import CONFIG from flowgraph.record.config and pass also=(CONFIG,) in the Written of set_setting only, 2 to 3 lines; leave unset_setting as it is), tests/record/setting/test_set_setting.py (42 lines; the test that compares done.written to a Written now expects also=(CONFIG,), import CONFIG from flowgraph.record.config), tests/development/commit/test_commit_written_also.py (NEW; tests/development/commit/test_commit_written.py holds 250 lines and must not grow, so its tests of this behavior go in a new file; write its own small store and work_tree fakes with a WorkTree whose uncommitted_files lists the config path, as the other test files of that folder do), tests/functional/test_config_set_uncommitted.py (delete the pytest.mark.xfail lines of the three tests and nothing else). Red first, seen failing before any source edit: in the new unit file, (a) a write with also=(\"config.toml\",) over a store that lists no changed file and a work tree listing \".fgraph/config.toml\" uncommitted commits that one file under the message; (b) the same with a work tree listing nothing makes no commit; (c) a file in `also` already among the changed files is committed once; (d) a write with an empty `also` never calls uncommitted_files. Also red first: the amended test of set_setting. Run each red, then edit the source, then green. Then delete the xfail marks of the functional file: with strict=True the functional tests XPASS-fail until the fix is in, which proves the fix end to end; do not remove them before. tests/functional/test_config_commit.py must stay green unchanged (a set to the value of a committed file still makes no commit, since git lists no change). Finish with make lines and uv run pyright green."
 check = "uv run pytest tests/development/commit/test_commit_written_also.py tests/record/setting/test_set_setting.py tests/development/commit/test_commit_written.py tests/functional/test_config_set_uncommitted.py tests/functional/test_config_commit.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_config_set_uncommitted.py && make lines && uv run pyright"
 expected_output = "changed: src/flowgraph/item/commands.py gives Written a field `also: tuple[str, ...] = ()`, the files of the record, named from it, that join the commit when git lists them uncommitted; src/flowgraph/development/commit.py commit_written adds each such file that work_tree.uncommitted_files() lists to the files to commit, so a write that changed no file still commits it; src/flowgraph/record/setting.py set_setting names CONFIG in `also`; tests/development/commit/test_commit_written_also.py (new) and tests/record/setting/test_set_setting.py state it; the xfail marks of tests/functional/test_config_set_uncommitted.py are removed and its tests pass"
 created = 2026-11-30 14:17:16+00:00
+started = 2026-12-01 06:54:00+00:00
+completed = 2026-12-01 07:13:52+00:00
+commit = "d64fba4a44469ce325fb5b7d0c96e9dee817b671"
 
 [[tasks]]
 id = "T-0975"
-state = "backlog"
+state = "completed"
 title = "Change README.md and docs/domain-model.md -> they say a set commits the config file whenever it differs from the commit of main, also at the value it holds"
 description = "Files changed: README.md and docs/domain-model.md, and no other. Both are huge: find the passages by grep, never read whole. In README.md grep -n 'changes nothing and makes no' and edit that paragraph (it begins `A set is a write of the record as any other`): say that a set commits the config file alone whenever the file differs from the commit of main, also when the key already holds the value given (a hand-edited file left uncommitted is committed by a set of the value it holds), and makes no commit when the file equals the commit of main. Keep the sentence about the configuration the set leaves deciding whether it is committed. In docs/domain-model.md grep -n 'when it leaves the file as it was' and edit the bullet beginning `A set is a write of the record as any other`: replace that clause with the same rule, using the phrase `differs from the commit of main` in it. These passages exist: README.md line of `changes nothing and makes no` and docs/domain-model.md line of `leaves the file as it was` were both seen. Write plain ASCII. Each phrase of the check is red today (grep exit 1 on `differs from the commit of main` in both files)."
 check = "grep -q 'differs from the commit of main' README.md && grep -q 'differs from the commit of main' docs/domain-model.md && ! grep -q 'changes nothing and makes no' README.md && ! grep -q 'when it leaves the file as it was' docs/domain-model.md"
 expected_output = "changed: README.md, in the paragraph after the unset example that opens `A set is a write of the record as any other`, drops `a set to the value the file writes already changes nothing and makes no commit` for a sentence holding `differs from the commit of main`; docs/domain-model.md, in the bullet `A set is a write of the record as any other: journaled by the store`, drops `without a commit when it leaves the file as it was` for the same wording"
 created = 2026-11-30 14:17:40+00:00
+started = 2026-12-01 07:16:31+00:00
+completed = 2026-12-01 07:18:14+00:00
+commit = "58a6096eab7cd5f810f14b4b03d3d4ac330d0be1"
 
 [[knowledge]]
 kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: The fix is placed in commit_written through a new Written field `also` that names the config file, applied to `config set` only; `config unset` has the same journal gap (an unset of a key already absent over a hand-edited uncommitted file) and is left as it was, as the Bug names set alone. The turn is: pass also=(CONFIG,) in unset_setting too. The hand-edited test text relies on tomli_w writing the identical bytes (`[status]\\nbacklog = 10\\n`), as the Bug observed."
 noted = 2026-11-30 14:18:00+00:00
 mark = "open"
+
+[[progress]]
+text = "red: exit 0 (3 xfailed under strict xfail; the check passes by design)"
+noted = 2026-12-01 06:52:48+00:00
+task = "T-0973"

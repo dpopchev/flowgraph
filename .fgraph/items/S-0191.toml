@@ -89,3 +89,8 @@ task = "T-0897"
 text = "red: exit 1 (typed stub make_limits raising NotImplementedError: 5 of 8 tests in tests/record/config/test_limits.py failed)"
 noted = 2026-12-01 19:50:12+00:00
 task = "T-0898"
+
+[[progress]]
+text = "red: exit 1 (typed stubs raising NotImplementedError: 22 failed in tests/development/limits/test_limits.py)"
+noted = 2026-12-01 20:02:53+00:00
+task = "T-0899"

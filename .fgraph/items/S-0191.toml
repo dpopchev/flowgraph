@@ -62,3 +62,11 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: (1) The keys. The criterion says a limit for a state or for a holder and names no key; the code holds one limit, development.parallel, which counts started and blocked together and says nothing with the development off. Drafted: a new table [limits] with limits.started (the most work items in the state started, a blocked one not counted, read with the development on or off) and limits.agent (the most work items in progress one agent holds, one number for every agent). The holder is read as the agent of fgraph start --agent and fgraph hand, the only holder of a work item the record keeps. Other readings: a key for every state (limits.blocked too: but a block is neither a start nor a hand, the two moves the When names), the keys under [development], or a number per named agent. (2) Not refused in this draft, since the When names a start and a hand alone: fgraph unblock, which takes a blocked work item back to started past limits.started. (3) Not changed: fgraph status, its can_start, and fgraph start with no id count what can start by development.parallel alone (start_limit of src/flowgraph/status/next.py), so under limits.started they may name a line the start then refuses; fgraph goal words development.parallel alone. (4) The words of the two refusals are mine: '<ID> cannot start: limits.started = <n>, started already: <ids>' and '<ID> cannot be handed to <agent>: limits.agent = <n>, held already: <ids>'."
 noted = 2026-11-30 09:36:27+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-01 (f41 as drafted): (1) a new table [limits] with limits.started (the most work items in the state started, a blocked one not counted, read with the development on or off) and limits.agent (the most work items in progress one agent holds); (2) fgraph unblock is not refused; (3) fgraph status, its can_start and fgraph start with no id stay counted by development.parallel alone -- the gap is filed as a Story of its own; (4) the refusals read '<ID> cannot start: limits.started = <n>, started already: <ids>' and '<ID> cannot be handed to <agent>: limits.agent = <n>, held already: <ids>'."
+noted = 2026-12-01 19:32:51+00:00
+supersedes = [
+    "S-0191#1",
+]

@@ -95,3 +95,8 @@ task = "T-0962"
 text = "red: exit 2 (module absent, tests error on import)"
 noted = 2026-12-01 04:59:44+00:00
 task = "T-0963"
+
+[[progress]]
+text = "red: exit 1 (10 failed without the source change)"
+noted = 2026-12-01 05:09:52+00:00
+task = "T-0964"

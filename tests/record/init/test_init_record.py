@@ -93,12 +93,12 @@ def init(
 ) -> Said:
     """Init the record of CWD, inside a git work tree or outside any, as git refuses as asked.
 
-    Only CWD and the directory given exist, so a folder named is made in CWD itself.
+    Only CWD exists, so a path given is made beside it and a folder named is made in CWD itself.
     """
     return init_record(
         CWD,
         given,
-        lambda path: path in (CWD, given),
+        lambda path: path == CWD,
         effects.made.append,
         lambda path: effects.undone.append(f"remove {path}"),
         lambda _: store(effects),
@@ -206,8 +206,8 @@ def never_named(directory: Path) -> Path | None:
     raise AssertionError(f"find_named asked for {directory}")
 
 
-def test_makes_the_record_in_the_directory_given_without_asking_the_key() -> None:
+def test_makes_the_record_at_the_path_given_without_asking_the_key() -> None:
     effects = Effects()
     given = CWD / "other"
     init(effects, inside_git=False, given=given, find_named=never_named)
-    assert effects.made == [given / ".fgraph"]
+    assert effects.made == [given]

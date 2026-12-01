@@ -1,4 +1,4 @@
-"""The record made by `fgraph init`: where it goes, the folder a key names before `.fgraph/`.
+"""The record made by `fgraph init`: the path --dir gives, else the key's folder, else `.fgraph/`.
 
 A record is a directory, and git commits no empty one, so init writes a `config.toml` at the
 defaults of every key it names: the commits of the record on, the development off.
@@ -25,27 +25,36 @@ RemoveDir = Callable[[Path], object]
 
 
 class RecordHeldError(ValueError):
-    """The directory holds a record already; names it."""
+    """The path to make the record at is a directory already, or holds a record; names it."""
 
 
 class NoDirectoryError(ValueError):
-    """The directory given to make the record in is no directory."""
+    """The parent of the path to make the record at is no directory; names both."""
 
 
 def place_record(
     directory: Path, given: Path | None, is_dir: IsDir, named: Path | None = None
 ) -> Path:
-    """The path of the record to make: the folder the key names, else `.fgraph/` in a directory.
+    """The path of the record to make: the path given, else the key's folder, else `.fgraph/`.
 
-    With no directory given the folder named comes first, and a `.fgraph/` beside it is not looked
-    at; `.fgraph/` is made in the directory given, else in `directory`. Raises NoDirectoryError
-    when the directory given is none or the parent of the folder named is none, and
-    RecordHeldError naming the record when the folder named, `.fgraph/` or `fgraph/` is held.
+    A path given IS the record, as every other command reads --dir: it is returned as given, and
+    neither the folder named nor `.fgraph/` is looked at. Raises RecordHeldError when the path
+    given is a directory already, and NoDirectoryError when its parent is no directory.
+    With no path given the folder named comes first, and a `.fgraph/` beside it is not looked
+    at; `.fgraph/` is made in `directory`. Raises NoDirectoryError when the parent of the folder
+    named is none, and RecordHeldError naming the record when the folder named, `.fgraph/` or
+    `fgraph/` is held.
     """
-    where = directory if given is None else given
-    if given is not None and not is_dir(given):
-        raise NoDirectoryError(f"--dir {given} is no directory")
-    if given is None and named is not None:
+    if given is not None:
+        if is_dir(given):
+            raise RecordHeldError(
+                f"--dir {given} is a directory already: fgraph init makes the record at the path "
+                "--dir names, so name one that is not there"
+            )
+        if not is_dir(given.parent):
+            raise NoDirectoryError(f"--dir names {given}, but {given.parent} is no directory")
+        return given
+    if named is not None:
         if is_dir(named):
             raise RecordHeldError(f"{named} holds a record already")
         if not is_dir(named.parent):
@@ -54,9 +63,9 @@ def place_record(
             )
         return named
     for name in NAMES:
-        if is_dir(where / name):
-            raise RecordHeldError(f"{where / name} holds a record already")
-    return where / NAMES[0]
+        if is_dir(directory / name):
+            raise RecordHeldError(f"{directory / name} holds a record already")
+    return directory / NAMES[0]
 
 
 def init_record(
@@ -71,8 +80,8 @@ def init_record(
 ) -> Said:
     """Make the record of the directory and say its path; commit it inside a git work tree.
 
-    The folder find_named names for the directory is made, else `.fgraph/`; a directory given
-    skips the key and `.fgraph/` is made in it.
+    The folder find_named names for the directory is made, else `.fgraph/`; a path given skips
+    the key and is the record.
 
     Raises the refusals of place_record, and GitError when git refuses the commit: the file
     written is taken back and the directory made is removed, so nothing of the record is left.

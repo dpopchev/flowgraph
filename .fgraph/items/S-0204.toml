@@ -9,3 +9,9 @@ created = 2026-12-01 19:18:57+00:00
 given = "a repository whose local/inbox holds two notes waiting to be filed"
 when = "the developer runs fgraph status or fgraph watch"
 then = "above the Backlog it shows what local/inbox holds; with no local/inbox, or an empty one, nothing is shown there"
+
+[[knowledge]]
+kind = "finding"
+text = "Open from the request of 2026-12-01: what is shown above the Backlog -- the count of notes, their file names, or each note's title line; status, watch or both; whether status --format json gains a key."
+noted = 2026-12-01 19:19:05+00:00
+mark = "open"

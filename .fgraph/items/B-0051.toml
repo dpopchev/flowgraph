@@ -39,13 +39,15 @@ commit = "389ffeda2f53493e0da491b7945209658b9f3e82"
 
 [[tasks]]
 id = "T-0945"
-state = "started"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say --not-named lists the checkout of main on the error output"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. README.md: grep -n 'the worktree it reads the worktree' finds the sentence that says a run on main or in the worktree reads the worktree: make it say that the output is the worktree of the work item, wherever it runs, and that the error output lists each file changed and not committed in the checkout of main, on its line as checkout of main: <path>, whether the brief names it or not, never a path git ignores, never a file of the record, under --format json too; so an output that is empty still says every file of the worktree is named. Add the line to the sh block below it as a comment. docs/domain-model.md: grep -n 'main or from the worktree' finds the same sentence of the passage of --not-named: say the same there, that the read is dirty_checkout of src/flowgraph/development/checkout_dirty.py (the files uncommitted_files lists in the work tree on main, those under the directory of the record left out), asked only for a work item that has a worktree, that the document is said as the warning of the view, and B-0051. If that file already describes dirty_checkout, as a passage of B-0049 or B-0050 landed before, name it and do not describe it twice. If grep -n 'B-0051' of the two files finds another line when this Task runs, make it true and say so. Out of bounds: every file under src/ and tests/."
 check = "grep -q 'checkout of main: ' README.md && grep -q 'checkout of main: ' docs/domain-model.md && grep -q 'development/checkout_dirty.py' docs/domain-model.md"
 expected_output = "changed: README.md, in the passage of fgraph brief --not-named, and docs/domain-model.md, in the passage of --not-named of its section Brief, say the output lists the files of the worktree the brief does not name, as before, and the error output each file changed and not committed in the checkout of main as checkout of main: <path>, with what counts as changed and dirty_checkout of src/flowgraph/development/checkout_dirty.py"
 created = 2026-11-30 12:14:35+00:00
 started = 2026-12-01 14:03:05+00:00
+completed = 2026-12-01 14:11:07+00:00
+commit = "feb60385ec2e717894ebda7035d86c5896f1343c"
 
 [[knowledge]]
 kind = "finding"

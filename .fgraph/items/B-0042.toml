@@ -60,3 +60,8 @@ task = "T-0918"
 text = "red: exit 2 at collection of tests/item/test_write_checked.py (ImportError on UnwritableTextError), before the change; the functional tests failed on UnicodeEncodeError under --runxfail"
 noted = 2026-12-01 00:07:34+00:00
 task = "T-0919"
+
+[[progress]]
+text = "red: exit 1, the two passages do not yet say cannot be written as UTF-8 (grep count 0 in README.md and docs/domain-model.md)"
+noted = 2026-12-01 00:15:02+00:00
+task = "T-0920"

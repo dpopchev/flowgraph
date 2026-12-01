@@ -1118,6 +1118,31 @@ made; a path git ignores is never named. The read is `dirty_checkout` of
 `src/flowgraph/development/checkout_dirty.py`, the files `uncommitted_files` lists in the work
 tree on main; it is asked only off main (B-0049).
 
+`fgraph scope PATH` answers by its exit status whether the brief of the started Task names a path;
+a hook asks it before a write. It is `path_scope` of `src/flowgraph/brief/path_scope.py`, a view:
+it reads and writes nothing. The path is read from the directory it is run in when relative and
+need not exist. The tree of the path is the worktree of the repository it is under; the work item
+is the owner of the branch `wi/<id>-*` of that tree, wherever fgraph runs. Said holds the status
+`run` returns, 0 by default. The cases, in order:
+
+- a record outside a git work tree is refused, exit 2: `<path> cannot be answered: the record is
+  not inside a git work tree`;
+- a path in no work tree of the repository is out: `it is in no work tree of the repository`;
+- a path git ignores in its tree is in, whatever the brief;
+- a tree on the branch of a work item: the Task is its started Task, and with none the path is
+  out, `<item> has no started Task`;
+- a tree no work item owns, when started work items have a branch of their own (the mode branch):
+  out, `it is in the worktree of no started work item`; under the trunk the started Tasks of
+  every work item are asked;
+- the path from the top of its tree is in when `files_not_named` of
+  `src/flowgraph/development/named_files.py` over the title, the expected output and the
+  description of the Task leaves it out of its answer, so a path under a directory named with a
+  trailing slash is in; else out, `<task> of <item> does not name it`, or `no started Task names
+  it` without an owner.
+
+An out is exit 1 and one line on the error output, `fgraph: <path as given> is out of the brief:
+<why>`; an in is exit 0 and says nothing. A file of the record is answered as any other.
+
 ## Goal
 
 `fgraph goal F-ID [--hours N]` prints one line, the `/goal` a developer pastes into Claude Code
@@ -3627,7 +3652,7 @@ seconds, then exits 2 with the line below, nothing written, and is run again:
 ```
 
 The views take none: `status`, `watch`, `show`, `about`, `brief`,
-`knowledge`, `terms`, `graph`, `goal` and `mcp`, which writes nothing itself, the `READS` of
+`knowledge`, `terms`, `graph`, `goal`, `scope` and `mcp`, which writes nothing itself, the `READS` of
 `src/flowgraph/parser/locked.py`, and `config show`; every other command,
 and one added later until it is listed there, takes it. A landing holds it
 through its gate, so another write of `main` waits or is refused meanwhile,

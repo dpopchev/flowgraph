@@ -111,10 +111,12 @@ OpenGit = Callable[[Path], WorkTree | None]
 
 @dataclass(frozen=True)
 class Said:
-    """What fgraph says of a command: its lines on the output, a warning on the error output."""
+    """What fgraph says of a command: its lines on the output, a warning on the error output, and
+    `status`, the exit status the command ends with: 0 unless the command answers by it."""
 
     out: str
     warning: str = ""
+    status: int = 0
 
 
 def open_git(directory: Path) -> WorkTree | None:

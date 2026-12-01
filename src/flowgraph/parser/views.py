@@ -5,6 +5,7 @@ from pathlib import Path
 
 from flowgraph.about import about_item
 from flowgraph.about.through import through_item
+from flowgraph.brief.path_scope import path_scope
 from flowgraph.brief.read import brief_output
 from flowgraph.context import context_output
 from flowgraph.development.commit import OpenGit, Said
@@ -12,7 +13,7 @@ from flowgraph.feature.item import show_any_item
 from flowgraph.goal.read import goal_output
 from flowgraph.graph import graph_text
 from flowgraph.knowledge.document import knowledge_output
-from flowgraph.record import Config
+from flowgraph.record import Config, branched
 from flowgraph.record.archive import check_archived
 from flowgraph.record.store import Store
 from flowgraph.status import tops_of
@@ -33,8 +34,8 @@ def view_said(
     The directory fgraph runs in, cwd, is where the path of fgraph about a file is taken from;
     the record is where git is asked for the branch and the worktree of a brief, and the
     configuration says who drives the goal and how many work items it runs at once, and where the
-    archive of board 1 is, which show names for an id of board 1. Raises the refusal of the view;
-    nothing is written.
+    archive of board 1 is, which show names for an id of board 1. scope answers by the status
+    of its Said whether the brief names a path. Raises the refusal of the view; nothing is written.
     """
     match args.command:
         case "knowledge":
@@ -55,6 +56,9 @@ def view_said(
             )
         case "goal":
             return Said(goal_output(args.id, args.hours, store, config.development))
+        case "scope":
+            branches = branched(config.development)
+            return path_scope(args.path, cwd, store, record, open_git, branches)
         case "context":
             return Said(
                 context_output(

@@ -7,6 +7,7 @@ realizes = 4
 complexity = "medium"
 created = 2026-11-27 12:05:38+00:00
 started = 2026-12-01 14:11:49+00:00
+agent = "sonnet-s0189"
 
 [criterion]
 given = "a work item started and a PreToolUse hook"
@@ -15,42 +16,74 @@ then = "its exit status answers in or out of the brief, so the hook holds no cop
 
 [[tasks]]
 id = "T-0882"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_scope_path.py, failing on the criterion of S-0189"
 description = "One new file, no source change: tests/functional/test_scope_path.py (about 190 lines), functional as its pytestmark, one assert per test, on a real git repository in a temporary directory, never a faked git, the identity of its commits from the environment. Copy IDENTITY, Outcome, fgraph (it turns the SystemExit of argparse into a status), git, started_task, changed and the environment fixture of tests/functional/test_brief_not_named.py; for the trunk copy the TRUNK configuration of tests/functional/test_trunk.py and build a second helper that starts S-0001 and T-0001 in the checkout. The command is fgraph scope PATH; it does not exist today, so every call exits 2 and every test below is red. XFAIL = pytest.mark.xfail(strict=True, reason='S-0189: fgraph has no scope command'). The Task T-0001 of S-0001 has --output 'changed: src/named.py'. Red tests under XFAIL, each comparing (status, out, err) or the status alone: (1) run in the worktree, scope src/named.py == (0, '', ''); (2) run in the worktree, scope other.txt == (1, '', 'fgraph: other.txt is out of the brief: T-0001 of S-0001 does not name it\\n'); (3) run in the checkout of main with the absolute path of src/named.py of the worktree, status 0; (4) run in the checkout with the absolute path of other.txt of the worktree, status 1; (5) with a .gitignore in the worktree that holds local/, scope local/notes.txt exits 0; (6) T-0001 not started (start_task=False), scope src/named.py == (1, '', 'fgraph: src/named.py is out of the brief: S-0001 has no started Task\\n'); (7) run in the checkout of main, S-0001 started in its worktree, scope src/named.py == (1, '', 'fgraph: src/named.py is out of the brief: it is in the worktree of no started work item\\n'); (8) the absolute path of a file of tmp_path outside the repository, run in the worktree, exits 1 and its error output ends ' is out of the brief: it is in no work tree of the repository\\n'; (9) under the trunk, run in the checkout, scope src/named.py exits 0; (10) under the trunk, scope other.txt == (1, '', 'fgraph: other.txt is out of the brief: no started Task names it\\n'). The path of a line is the path as it was typed. No file a test asks about needs to exist. Guard, no mark: git rev-parse HEAD and git status --porcelain of the worktree are the same before and after scope other.txt. Existing tests: none changes; if one fails, stop and say which. Out of bounds: every file under src/, every other test file, the docs, /home/dimitar/.claude."
 check = "uv run pytest tests/functional/test_scope_path.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_scope_path.py"
 expected_output = "created: tests/functional/test_scope_path.py states that, S-0001 started in its worktree with T-0001 started and naming src/named.py, fgraph scope src/named.py exits 0 and prints nothing, and fgraph scope other.txt exits 1 with the one line fgraph: other.txt is out of the brief: T-0001 of S-0001 does not name it on the error output; that the answer is the same run in the checkout of main with the absolute path; that a path git ignores is in; that a work item with no started Task, a path of the checkout of main under mode branch and a path outside the repository are out, each with its line; and that under mode trunk the checkout is answered by the started Task. Each red test carries a strict xfail naming S-0189"
 created = 2026-11-30 09:17:14+00:00
+started = 2026-12-01 15:00:57+00:00
+completed = 2026-12-01 15:10:01+00:00
+commit = "27786892f36b91fdc45c6504d2bf6cb760d3e624"
 
 [[tasks]]
 id = "T-0883"
-state = "backlog"
+state = "completed"
 title = "Add src/flowgraph/brief/path_scope.py: path_scope -> whether the brief of the started Task names a path, said with an exit status"
 description = "Three files: src/flowgraph/brief/path_scope.py (new), tests/brief/test_path_scope.py (new), src/flowgraph/development/commit.py. In commit.py, grep -n 'class Said' finds the dataclass: add the field status: int = 0 after warning and say in its docstring that it is the exit status the command ends with, 0 unless the command answers by it; every Said built today keeps comparing equal. path_scope.py is a view: it reads and writes nothing. path_scope(path: str, cwd: Path, store: Store, record: Path, open_git: OpenGit, branches: bool) -> Said, where branches is whether a started work item has a branch of its own (branched of flowgraph.record, given by the caller). What must be true, in this order: the path is read from cwd when it is relative and need not exist; open_git(record) None raises PathScopeError('<path> cannot be answered: the record is not inside a git work tree'); the tree of the path is the worktree, among find_worktrees() of that work tree, the resolved path is under, and with none it is out: 'it is in no work tree of the repository'; a path git ignores in its tree (ignores of the WorkTree open_git gives for that tree) is in; when the branch of the tree is wi/<id>-* (scope_of of src/flowgraph/development/scope.py) the Task is the started Task of the row of that work item among store.find_work_item_rows of every kind (KINDS of flowgraph.record.store), and with none it is out: '<item> has no started Task'; in a tree no work item owns it is out when branches is true: 'it is in the worktree of no started work item', and otherwise the Tasks are the started Tasks of every row; the path, as a posix path from the top of its tree, is in when files_not_named of src/flowgraph/development/named_files.py over the title, the expected output and the description of a Task leaves it out of its answer, else out: '<task> of <item> does not name it' under an owner, 'no started Task names it' without one. An out is Said('', 'fgraph: <path as given> is out of the brief: <why>\\n', 1); an in is Said(''). A file of the record is answered by the brief as any other. Red first: typed stubs raising NotImplementedError, the tests failing for their own reason, then the bodies. tests/brief/test_path_scope.py, view as its pytestmark, one assert each, the work trees faked as listing of tests/brief/test_not_named.py fakes one (with current_branch, find_worktrees and ignores given) and the store as store of tests/development/scope/test_task_scope.py: one test per line above, plus a path under a directory the Task names with a trailing slash is in, a relative path is read from cwd, and an ignored path is in whatever the brief. Keep the module under 250 lines. Out of bounds: src/flowgraph/brief/not_named.py, src/flowgraph/development/named_files.py and scope.py (read, not changed), src/flowgraph/parser/, src/flowgraph/cli.py, tests/functional/, the docs, /home/dimitar/.claude."
 check = "uv run pytest tests/brief tests/development/commit tests/development/land tests/development/release -q -p no:cacheprovider && grep -q '^def path_scope' src/flowgraph/brief/path_scope.py && grep -q 'status: int = 0' src/flowgraph/development/commit.py && make lines && uv run pyright"
 expected_output = "created: path_scope(path, cwd, store, record, open_git, branches) of src/flowgraph/brief/path_scope.py answers Said with status 0 and no text for a path in the brief, Said with status 1 and one line as its warning for a path out of it, and raises PathScopeError for a record outside a git work tree; changed: Said of src/flowgraph/development/commit.py holds status, 0 by default; created: tests/brief/test_path_scope.py states them. Nothing calls it yet"
 created = 2026-11-30 09:18:01+00:00
+started = 2026-12-01 15:10:02+00:00
+completed = 2026-12-01 15:20:03+00:00
+commit = "1030675fc5c33c2b2777c61e3e07027f633ccc69"
 
 [[tasks]]
 id = "T-0884"
-state = "backlog"
+state = "completed"
 title = "Wire fgraph scope PATH: scope_command of src/flowgraph/parser/scope.py, view_said, and run -> the exit status of what is said"
 description = "Nine files. src/flowgraph/parser/scope.py (new, built as src/flowgraph/parser/goal.py is): scope_command(commands) makes the command scope with new_command, its summary 'answer by the exit status whether the brief of the started Task names a path: 0 in, 1 out', and one argument path, metavar PATH, 'the path of the file, absolute or from this directory'. src/flowgraph/parser/arguments.py: import scope_command in its sorted place, build it beside goal, list it in the mapping as (\"scope\",), and name it in the module docstring beside goal. src/flowgraph/parser/locked.py: \"scope\" in READS, since it writes nothing. src/flowgraph/parser/refusals.py: import PathScopeError and list it in REFUSED. src/flowgraph/parser/views.py: in view_said, case \"scope\" returns path_scope(args.path, cwd, store, record, open_git, branched(config.development)); its docstring says so. src/flowgraph/cli.py: grep -n 'write_error(said.warning)' finds the end of run: it returns said.status in place of 0, and the docstring of run says a command that answers by its exit status ends with it; cli.py holds 239 of the 250 lines make lines allows, so add no more than that. tests/parser/test_help.py: (\"scope\",) joins the list of test_every_command_kind_under_add_and_action_under_config_has_its_help. tests/functional/test_command_help.py: (\"scope\",) joins COMMANDS. tests/functional/test_scope_path.py: remove XFAIL and its marks. Red first: remove the marks, see the ten tests fail, then the wiring. tests/parser/test_locked.py reads READS itself and needs no change; grep -rn 'READS' tests shows no other list of the commands. No tool of fgraph mcp is added: the hook runs the command line. If a test of the check that is not named here fails, stop and say which. Out of bounds: src/flowgraph/brief/, src/flowgraph/development/, src/flowgraph/mcp/, every other test file, the docs, /home/dimitar/.claude (the hook script there is changed by its own repository, never here)."
 check = "uv run pytest tests/functional/test_scope_path.py tests/functional/test_command_help.py tests/functional/test_brief_not_named.py tests/parser tests/brief -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_scope_path.py && grep -q '\"scope\"' src/flowgraph/parser/locked.py && make lines && uv run pyright"
 expected_output = "changed: build_command_line of src/flowgraph/parser/arguments.py holds scope, built by scope_command of the new src/flowgraph/parser/scope.py; view_said of src/flowgraph/parser/views.py answers it with path_scope; scope is of READS of src/flowgraph/parser/locked.py and PathScopeError of REFUSED of src/flowgraph/parser/refusals.py; run of src/flowgraph/cli.py returns the status of what is said, so fgraph scope exits 0 or 1. No xfail mark is left in tests/functional/test_scope_path.py"
 created = 2026-11-30 09:18:41+00:00
+started = 2026-12-01 15:20:04+00:00
+completed = 2026-12-01 15:34:07+00:00
+commit = "65fe4597ed2b86788e709761ce5fa60d578cc0a1"
 
 [[tasks]]
 id = "T-0885"
-state = "backlog"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say fgraph scope PATH answers in or out of the brief by its exit status"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Say what tests/functional/test_scope_path.py and tests/brief/test_path_scope.py state, in their words, and nothing they do not state. README.md: grep -n 'the commit of a Task' finds the row of the table near the top: add after it a row for the scope of a path, `fgraph scope` answering by its exit status, in the widths of the table; grep -n 'fgraph commit T-0001 --message TEXT' finds the passage of the commit: after its sh block add a short passage -- a PreToolUse hook asks before a write, fgraph scope PATH exits 0 when the brief of the started Task names the path or git ignores it, 1 with one line on the error output when it does not, 2 on a refusal; the tree of the path decides the work item, wherever fgraph runs; under the trunk the checkout is answered by the started Task -- with an sh block showing the two answers as comment lines. docs/domain-model.md: grep -n '^## Brief' finds the section and grep -n 'The command is `commit_task`' the end of its last passage: add after it the passage of fgraph scope with every case and its line as path_scope of src/flowgraph/brief/path_scope.py words it, that it reads by files_not_named of src/flowgraph/development/named_files.py, that a file of the record is answered as any other, that it writes nothing, and that Said holds the status run returns; grep -n 'the `READS` of' finds the list of the commands that take no lock: add scope to it. If grep -n 'S-0189' of the two files finds another line when this Task runs, make it true and say so. Out of bounds: every file under src/ and tests/, /home/dimitar/.claude."
 check = "grep -q 'fgraph scope' README.md && grep -q 'fgraph scope' docs/domain-model.md && grep -q 'brief/path_scope.py' docs/domain-model.md"
 expected_output = "changed: README.md, in the table of what fgraph keeps and after the passage of fgraph commit, and docs/domain-model.md, in its section Brief and in the list of the commands that take no lock, say fgraph scope PATH exits 0 for a path the brief of the started Task names, 1 with its one line for a path out of it and 2 on a refusal, with the rule of each case and src/flowgraph/brief/path_scope.py"
 created = 2026-11-30 09:19:19+00:00
+started = 2026-12-01 15:34:10+00:00
+completed = 2026-12-01 15:48:38+00:00
+commit = "5b997ae6aae1185d565a87169123288dde560893"
 
 [[knowledge]]
 kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: Planned on these calls, each one the developer may turn before it starts: the command is fgraph scope PATH (the When says 'or similar'); exit 0 is in, exit 1 is out with one line on the error output, exit 2 stays the refusal of every command; 'the brief' is that of the started Task (its title, expected output and description, by files_not_named, the rule of --not-named and of complete), not every Task of the work item; the work item is the owner of the wi/ branch of the tree the path is in, wherever fgraph runs, and without a branch per work item (trunk, or the development off) the started Tasks of the record; a path git ignores is in; a file of the record is answered by the brief as any other, unlike --not-named, which never lists one, since a hook asks before a write made by hand; a path of the checkout of main under mode branch and a path outside the repository are out. No tool of fgraph mcp is added. Not in this work item: a read of fgraph took 79.7 seconds on this record when measured, so a hook that asks per write waits that long (see the findings)."
 noted = 2026-11-30 09:19:52+00:00
 mark = "open"
+
+[[progress]]
+text = "red: exit 1 (pytest --runxfail: 10 failed, 1 passed (the guard); the marks make the check itself pass)"
+noted = 2026-12-01 15:01:42+00:00
+task = "T-0882"
+
+[[progress]]
+text = "red: exit 1 (pytest tests/brief/test_path_scope.py: 15 failed on the NotImplementedError stub)"
+noted = 2026-12-01 15:10:58+00:00
+task = "T-0883"
+
+[[progress]]
+text = "red: exit 1 (marks removed: 10 failed in test_scope_path.py, no scope command)"
+noted = 2026-12-01 15:20:48+00:00
+task = "T-0884"
+
+[[progress]]
+text = "red: exit 1 (the greps for fgraph scope and brief/path_scope.py find nothing)"
+noted = 2026-12-01 15:34:19+00:00
+task = "T-0885"

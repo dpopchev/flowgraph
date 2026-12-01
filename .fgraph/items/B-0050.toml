@@ -11,6 +11,11 @@ completed = 2026-12-01 13:33:52+00:00
 agent = "sonnet-b0050"
 commit = "e72339dc"
 
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at 946a9569 (merge e72339dc) in a throwaway repository under local/scratch, development on, identity from GIT_AUTHOR_/GIT_COMMITTER_: S-0001 started in branch mode, T-0001 completed in its worktree, other.txt tracked and changed in the checkout of main. fgraph land S-0001 printed `fgraph: error: S-0001 cannot land: the checkout of main holds changes not committed: other.txt -- nothing is merged; commit each or take it back`, exit 2, main still at `chore: start S-0001 in the record`; after git checkout other.txt the same land printed `landed S-0001 at 491784c`, exit 0. Criterion 2 of F-0038: the dirty paths named, by a refusal as the developer decided on 2026-11-30."
+on = 2026-12-01 13:35:16+00:00
+
 [criterion]
 observed = "fgraph land U-0001 from a checkout with other.txt modified makes the merge and prints nothing of the dirty file"
 expected = "land refuses or warns, as git merge would on a conflicting path, naming the dirty paths"

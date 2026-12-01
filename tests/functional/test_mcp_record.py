@@ -25,9 +25,6 @@ IDENTITY = {
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
 LEAF = "S-0001-raise-the-landings-of"
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="S-0186: fgraph mcp serves no release, goal or configuration"
-)
 
 
 @dataclass(frozen=True)
@@ -252,7 +249,6 @@ def test_a_refused_set_exits_with_two(run: Run) -> None:
     assert run.refused_key.status == 2
 
 
-@XFAIL
 def test_a_refused_release_exits_with_two(run: Run) -> None:
     assert run.refused_tag.status == 2
 
@@ -261,64 +257,52 @@ def test_the_session_exits_with_zero(run: Run) -> None:
     assert run.session.status == 0
 
 
-@XFAIL
 def test_the_four_tools_are_listed(run: Run) -> None:
     names = {tool["name"] for tool in result(run, 1).get("tools", [])}
     assert {"release", "goal", "config_show", "config_set"} <= names
 
 
-@XFAIL
 def test_config_show_gives_what_the_command_prints(run: Run) -> None:
     assert result(run, 2).get("content") == one_text(run.shown.out)
 
 
-@XFAIL
 def test_goal_gives_what_the_command_prints(run: Run) -> None:
     assert result(run, 3).get("content") == one_text(run.goal.out)
 
 
-@XFAIL
 def test_goal_with_hours_gives_what_the_command_prints(run: Run) -> None:
     assert result(run, 4).get("content") == one_text(run.goal4.out)
 
 
-@XFAIL
 def test_config_set_answers_the_line_of_the_set(run: Run) -> None:
     assert text(run, 5) == "set status.backlog = 3\n"
 
 
-@XFAIL
 def test_the_key_is_set(run: Run) -> None:
     assert "status.backlog = 3" in run.after.out.splitlines()
 
 
-@XFAIL
 def test_release_answers_the_tag_and_the_commit_it_tags(run: Run) -> None:
     short = git(run.project.path, run.project.environ, "rev-parse", "--short", "main")
     assert text(run, 6) == f"tagged v0.2.0 at {short}\n"
 
 
-@XFAIL
 def test_the_release_tag_is_annotated(run: Run) -> None:
     assert run.tag_kind == "tag"
 
 
-@XFAIL
 def test_a_refused_set_is_a_tool_error(run: Run) -> None:
     assert result(run, 7).get("isError") is True
 
 
-@XFAIL
 def test_a_refused_set_holds_its_one_line(run: Run) -> None:
     assert result(run, 7).get("content") == one_text(last_line(run.refused_key))
 
 
-@XFAIL
 def test_a_refused_release_holds_its_one_line(run: Run) -> None:
     assert result(run, 8).get("content") == one_text(last_line(run.refused_tag))
 
 
-@XFAIL
 @pytest.mark.parametrize(
     ("name", "required"),
     [

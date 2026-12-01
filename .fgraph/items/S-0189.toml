@@ -1,5 +1,5 @@
 id = "S-0189"
-state = "started"
+state = "completed"
 title = "Raise the reads a PreToolUse hook calls to tell whether a path is in the brief of the started work item from none to one"
 description = "From the inbox note 2026-11-27-claude-checkout-scope of the session of ~/.claude (Q-0003 of ~/.claude), filed as written."
 parent = "F-0038"
@@ -7,7 +7,9 @@ realizes = 4
 complexity = "medium"
 created = 2026-11-27 12:05:38+00:00
 started = 2026-12-01 14:11:49+00:00
+completed = 2026-12-01 15:49:15+00:00
 agent = "sonnet-s0189"
+commit = "1b4663bc"
 
 [criterion]
 given = "a work item started and a PreToolUse hook"

@@ -1,0 +1,11 @@
+id = "S-0196"
+state = "backlog"
+title = "Raise the commands that make the delivery of a repository complete from none to one, for fgraph its local install"
+description = "From the developer's request of 2026-12-01 (local/inbox note flowgraph-watch-show-init-wishes, item 1). Beside F-0036, which smoke-runs the built wheel installed alone. Its Tasks are written when it is ordered."
+complexity = "medium"
+created = 2026-12-01 16:04:17+00:00
+
+[criterion]
+given = "a repository of fgraph whose main holds landed work"
+when = "the developer runs the delivery command of fgraph"
+then = "the delivery is complete: for fgraph itself, the fgraph on the PATH is the one built from main, as make install -C does by hand today"

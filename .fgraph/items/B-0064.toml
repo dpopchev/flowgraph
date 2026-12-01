@@ -1,0 +1,12 @@
+id = "B-0064"
+state = "backlog"
+title = "Cut the pairs of Tasks fgraph add task gives one id when run at one time in the worktrees of two started work items from 12 in 20 to none"
+description = "Found by Q-0003 on 2026-12-01 (docs/domain-model.md, Ids given at one time in two worktrees; probe under local/scratch/q3 of its worktree): the lock is per copy of the record (B-0035). The same pair as the criterion of S-0166. Its Tasks are written when it is ordered."
+parent = "F-0026"
+complexity = "medium"
+created = 2026-12-01 19:54:12+00:00
+filed_during = "Q-0003"
+
+[criterion]
+observed = "fgraph add task run at one time in the worktrees of two started Stories prints 'added T-0007 to S-0001' and 'added T-0007 to S-0002' (12 of 20 rounds of the probe of Q-0003, exit 0, no other line); both Stories then land on main with sync and land saying merged and landed, and main holds two Tasks of one id in two files"
+expected = "each Task gets an id of its own, or one of the two adds is refused in one line; Persistence says the next Task id is one above the highest in the record of every worktree"

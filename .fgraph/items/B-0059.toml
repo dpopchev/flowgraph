@@ -28,6 +28,15 @@ check = "! grep -q 'xfail' tests/functional/test_brief_not_named_done.py && uv r
 expected_output = "with a started Task, fgraph brief ID --not-named answers as today; with none, it lists the files changed on the branch of the work item since it left main (committed and not), outside the record, that no Task of the work item names by files_not_named over the title, output and description of each; a work item with no worktree is refused as today; the xfail marks of tests/functional/test_brief_not_named_done.py are removed and it passes"
 created = 2026-12-01 07:20:50+00:00
 
+[[tasks]]
+id = "T-0981"
+state = "backlog"
+title = "Say in README.md and docs/domain-model.md that fgraph brief --not-named with no started Task lists the files no Task of the work item names"
+description = "Files: README.md (the passage at the example of fgraph brief S-0002 --not-named), docs/domain-model.md (the passage of fgraph brief ID --not-named). Docs only."
+check = "! grep -q 'has no started Task: --not-named reads the brief of the Task started' README.md && grep -q 'no Task of the work item names' README.md && grep -q 'no Task of the work item names' docs/domain-model.md"
+expected_output = "README.md and docs/domain-model.md say that with no Task started --not-named lists the files changed on the branch that no Task of the work item names; the README example of the refusal 'has no started Task' is gone"
+created = 2026-12-01 07:20:54+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Seen again in B-0056 on 2026-12-01 (haiku-b0056): the refusal 'has no started Task' also comes between two Tasks -- after T-0973 completed and before T-0974 started -- not only once every Task is completed. The expected covers it: with no started Task, list the files no Task of the work item names."

@@ -29,6 +29,15 @@ check = "! grep -q 'xfail' tests/functional/test_parse_once.py && uv run pytest 
 expected_output = "a new module src/flowgraph/record/parse_memo.py holds a memo of tomllib.loads keyed by the sha256 of the text (so a file a write changes is parsed anew, with no invalidation), made once per run of a command -- one CLI process, or one tool call of fgraph mcp -- and shared by every store that run opens; the readers of src/flowgraph/work_item/file.py, src/flowgraph/feature/file.py, src/flowgraph/term/model.py and src/flowgraph/record/queue_file.py take the parse through it, injected, the default parsing as today; tests/record/test_parse_memo.py states it (red first); the xfail marks of tests/functional/test_parse_once.py are removed and it passes; every command prints what it printed"
 created = 2026-12-01 09:12:23+00:00
 
+[[tasks]]
+id = "T-0986"
+state = "backlog"
+title = "Say in docs/domain-model.md, Read index, that a command parses each file of the record at most once, kept in memory for the run"
+description = "Files: docs/domain-model.md only, placed by grep -n '^### Index answer' docs/domain-model.md, after that part. Times: best of three of uv run fgraph status, show S-0122 and about backlog on main before the change and in the worktree after, with uptime beside. Docs only."
+check = "grep -q '^### Parsed once' docs/domain-model.md"
+expected_output = "docs/domain-model.md, the section Read index of Q-0005, ends with a part ### Parsed once: the memo of U-0047, keyed by the sha256 of the text, made per run and shared by its stores, and the times of fgraph status, show and about on this record before and after"
+created = 2026-12-01 09:12:25+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "The developer decided on 2026-12-01 (no, so it will be in memory cache): the repeated parses are cut by keeping the parse of each file in memory for the life of one command, nothing written to disk; this narrows decision (4) of U-0018 (no memo of parsed files in the adapter), which does not bar a memo that lives for one command."

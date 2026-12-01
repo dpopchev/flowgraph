@@ -71,3 +71,8 @@ noted = 2026-11-30 14:08:12+00:00
 supersedes = [
     "B-0049#2",
 ]
+
+[[progress]]
+text = "red: exit 0 (2 strict xfail, 5 guards pass)"
+noted = 2026-12-01 11:17:02+00:00
+task = "T-0937"

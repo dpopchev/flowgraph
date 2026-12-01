@@ -15,13 +15,15 @@ then = "each prints the bytes it printed, parses each file of the record at most
 
 [[tasks]]
 id = "T-0984"
-state = "started"
+state = "completed"
 title = "Add tests/functional/test_parse_once.py -> the criterion of U-0047 stated, red under a strict xfail"
 description = "Files: tests/functional/test_parse_once.py (new), its runner modeled on an existing functional test that calls run() with open_files (copy the helpers, do not import them). The modules of flowgraph call tomllib.loads through the module (Q-0005 counted them so), so one monkeypatch of tomllib.loads counts them all. No source change."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_parse_once.py && grep -q 'xfail(strict=True' tests/functional/test_parse_once.py"
 expected_output = "tests/functional/test_parse_once.py runs fgraph status, fgraph show of a Story with Tasks and fgraph about of a term through run() on a record built in tmp_path (a Feature, several Stories with Tasks and relations, two terms related part-of), with tomllib.loads wrapped by monkeypatch to count its calls by the sha256 of the text; one assert per test: each file of the record is parsed at most once in the run; each marked pytest.mark.xfail(strict=True, reason naming U-0047), so the file passes today"
 created = 2026-12-01 09:12:20+00:00
 started = 2026-12-01 15:50:02+00:00
+completed = 2026-12-01 16:06:53+00:00
+commit = "1ee01a3c24017ab90649108e561ffb49849be302"
 
 [[tasks]]
 id = "T-0985"

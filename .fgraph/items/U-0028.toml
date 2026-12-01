@@ -28,3 +28,8 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: Assumed, not asked: the Task takes what the criterion names (NONE_MARKED, next.py, the docstring of tests/functional/test_status_start_now.py), plus the local name marked of feature_lines.py and the four test names of tests/status/test_top.py, a file it changes anyway. The title says 'and its tests ... to none': 11 more files of tests/status still say marked of a line that can start, in test names, helper parameters (marked=True for next_to_start) and docstrings -- test_document_can_start.py, test_document.py, test_next.py, test_start_now_blocked.py, test_start_now_feature.py, test_start_now.py, text/test_status_next.py, text/test_status_start_now_feature.py, text/test_status_start_now.py, text/test_status_task_count.py, text/test_status_top.py -- about 90 lines. If the developer reads the title as all of them, that is a second Task of renames in those 11 files."
 noted = 2026-11-30 08:43:32+00:00
 mark = "open"
+
+[[progress]]
+text = "red: not run before the edit; the check is a grep for absence plus pytest, so the red run was not seen"
+noted = 2026-12-01 07:24:00+00:00
+task = "T-0877"

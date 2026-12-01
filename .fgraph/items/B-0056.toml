@@ -13,13 +13,15 @@ expected = "fgraph config set commits the file whenever it differs from the comm
 
 [[tasks]]
 id = "T-0973"
-state = "started"
+state = "completed"
 title = "Create tests/functional/test_config_set_uncommitted.py -> the expected of a set over a hand-edited config file, red under strict xfail"
 description = "Create the one new file tests/functional/test_config_set_uncommitted.py and change no other file, no source. Model it on tests/functional/test_config_commit.py (read it): pytestmark = pytest.mark.functional, the same fgraph() runner over run(...) with open_files, open_git and read_config, the same git() and changes() helpers, the identity of the commits from the environment in an autouse fixture with an empty GIT_CONFIG_GLOBAL, never git config. Copy those helpers into the new file, do not import from the other test module. Build the repository by hand: git init on main, commit README and .fgraph/config.toml holding \"[status]\\nbacklog = 5\\n\" under the message `first`, then write \"[status]\\nbacklog = 10\\n\" to the config file without committing (that is the canonical text tomli_w writes, so the set leaves the file byte-identical). Run `config set status.backlog 10` and state, one assert per test, the three expected facts of the description of the output. Mark every one of them with pytest.mark.xfail(strict=True, reason=\"B-0056: a set that leaves a hand-edited file as it is makes no commit\"). Today each test fails (the journal of the store sees no change, so no commit is made), so each xfails and the file passes. Seen with `uv run pytest tests/functional/test_config_set_uncommitted.py -q -p no:cacheprovider` showing only xfailed. Keep the module under 250 lines (make lines)."
 check = "uv run pytest tests/functional/test_config_set_uncommitted.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_config_set_uncommitted.py"
 expected_output = "created: tests/functional/test_config_set_uncommitted.py, a functional test file on a real git repository in tmp_path: main holds a committed .fgraph/config.toml with [status] backlog = 5, the file is then edited by hand to [status] backlog = 10 and left uncommitted, and `fgraph config set status.backlog 10` is run; one test states that git log then holds the commit `chore: set status.backlog in the record` over `first`, one that git status is then empty, one that the commit holds the config file alone; each is marked pytest.mark.xfail(strict=True) with a reason naming B-0056"
 created = 2026-11-30 14:16:53+00:00
 started = 2026-12-01 06:51:30+00:00
+completed = 2026-12-01 06:53:15+00:00
+commit = "495ca989e9aab6e1a8442e0b4172c8b1da68d5f2"
 
 [[tasks]]
 id = "T-0974"

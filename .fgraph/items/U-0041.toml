@@ -129,3 +129,7 @@ task = "T-0827"
 [[progress]]
 text = "make bench by hand on 1,500 files, 100 runs each, bound 600000 ms (2026-12-01): \"waits for  median 1258.2 ms of 100 runs  bound 600000.0 ms\" / \"touched  median 1828.2 ms of 100 runs  bound 600000.0 ms\" / \"rules  median 2261.9 ms of 100 runs  bound 600000.0 ms\". Slowest median 2261.9 ms x 1.5 = 3392.85, rounded up: BOUND_MS set to 3393 by the rule of 2026-12-01 (no halt)."
 noted = 2026-12-01 18:12:49+00:00
+
+[[progress]]
+text = "T-0827 check rerun with BOUND_MS ?= 3393 (BENCH_FILES=50, BENCH_TIMES=1, BOUND_MS=600000): three lines printed, exit 0; make check exit 0, 6354 passed."
+noted = 2026-12-01 18:31:54+00:00

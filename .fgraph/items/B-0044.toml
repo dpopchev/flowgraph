@@ -13,33 +13,52 @@ expected = "the version of the wheel, which a skill and a hook need to say which
 
 [[tasks]]
 id = "T-0921"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_version_option.py, failing on the expected of B-0044"
 description = "One new file, no source change: tests/functional/test_version_option.py (new, about 70 lines), functional as its pytestmark, one assert per test, run through run of flowgraph.cli with no record, as tests/functional/test_help_menu.py runs the menu: copy its never_read and the Store it gives open_store, is_dir=lambda _: False and the cwd Path('/work'); keep the output and the error output apart (two lists) and turn the exit of argparse into the status as fgraph of tests/functional/test_amend_task.py does (except SystemExit). run is called with its signature of today: the version it prints is an effect the next Task injects, and that Task gives the helper of this file its fake. Reproduced on 2026-11-30 with fgraph of main: fgraph --version prints usage: fgraph [-h] [-d PATH] COMMAND ... and fgraph: error: unrecognized arguments: --version, exit 2. XFAIL = pytest.mark.xfail(strict=True, reason='B-0044: fgraph --version is an unrecognized argument'). Red tests under XFAIL, a class with one fixture, the outcome of ['--version']: it exits with 0; its output is one line, fgraph, a blank and a version (re.fullmatch(r'fgraph \\S+\\n', out) is not None); its error output is empty. No guard: that fgraph release keeps its own --version VERSION is pinned already by test_the_help_of_release_names_the_version_it_may_be_given of tests/functional/test_command_help.py and by tests/functional/test_release.py. See each marked test fail under --runxfail on the status 2 or on the texts, none on the arrangement. Existing tests: none changes; if one fails, stop and say which. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_version_option.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_version_option.py"
 expected_output = "created: tests/functional/test_version_option.py states that fgraph --version, with no record, exits 0, writes the one line fgraph <version> to the output and nothing to the error output. Each red test carries a strict xfail naming B-0044"
 created = 2026-11-30 09:49:57+00:00
+started = 2026-12-01 05:30:41+00:00
+completed = 2026-12-01 05:40:13+00:00
+commit = "71a38d829003ef5b438147624654fe62bbbdcdbc"
 
 [[tasks]]
 id = "T-0922"
-state = "backlog"
+state = "completed"
 title = "Answer fgraph --version before the record is located: the option in src/flowgraph/parser/arguments.py, the line in run of src/flowgraph/cli.py"
 description = "Five files. (1) src/flowgraph/parser/arguments.py (134 lines on 2026-11-30): build_command_line gives the command line the option --version beside --dir: store_true, help 'print the version of fgraph and exit', under the dest version_asked -- NOT version: fgraph release holds --version VERSION of its own (grep -n '\"--version\"' src/flowgraph/parser/item_commands.py) and argparse copies the namespace of a command over that of the command line, so one dest would lose one of the two. (2) src/flowgraph/parser/not_given.py (52 lines): no_version() -> Never, the version of a run given none: a contract as no_serve is, raising AssertionError('run() was given no version to read'); the module docstring names it. (3) src/flowgraph/cli.py (239 lines on 2026-11-30; make lines holds 250: keep what this Task adds to 8 lines or fewer, and stop and say so if it cannot be done): run takes a keyword version: Callable[[], str] = no_version and, the arguments parsed, answers args.version_asked before init and before the record is located, write(f'fgraph {version()}\\n') and return 0, so it needs no record, as the help needs none. main binds version=partial(importlib.metadata.version, 'flowgraph'), the read serve_stdio of src/flowgraph/mcp/stdio.py makes for the server. The docstring of run says it in one sentence. (4) tests/parser/test_version_option.py (new, about 40 lines), view as its pytestmark, one assert per test, on build_command_line(): parse_args(['--version']).version_asked is True; parse_args(['status']).version_asked is False; '--version' is in the help of the command line (parser.format_help()); guards, named here and true today: parse_args(['release', '--version', 'v1.0.0']).version == 'v1.0.0' and parse_args(['release']).version is None. (5) tests/functional/test_version_option.py: its helper gives run version=lambda: '1.2.3'; add one test, the output is 'fgraph 1.2.3\\n'; remove XFAIL and its marks. Red first: the three option tests of test_version_option.py of tests/parser seen failing (argparse exits 2 on --version; the namespace has no version_asked), the new functional test seen failing (run takes no version: TypeError) and the marked ones under --runxfail, then the code. Existing tests: none changes: no test and no doc pins the usage line of the command line (grep -rnF '[-d PATH]' tests README.md docs finds nothing; tests/functional/test_help_menu.py asserts it starts with usage: fgraph); if one fails, stop and say which. Out of bounds: src/flowgraph/parser/command.py (249 of 250 lines), src/flowgraph/parser/item_commands.py, src/flowgraph/mcp/, src/flowgraph/development/version.py (the versions of a release, another thing), every other test file, the docs."
 check = "uv run pytest tests/functional/test_version_option.py tests/functional/test_help_menu.py tests/functional/test_command_help.py tests/functional/test_release.py tests/parser tests/mcp -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_version_option.py && grep -q -e '--version' src/flowgraph/parser/arguments.py && grep -q 'no_version' src/flowgraph/parser/not_given.py && make lines && uv run pyright"
 expected_output = "changed: build_command_line of src/flowgraph/parser/arguments.py gives the command line the option --version; run of src/flowgraph/cli.py answers it with the one line fgraph <version>, exit 0, with no record, the version read through an injected callable that main binds to importlib.metadata.version of flowgraph and that defaults to no_version of src/flowgraph/parser/not_given.py; tests/parser/test_version_option.py (new) states the option. No xfail mark is left in tests/functional/test_version_option.py"
 created = 2026-11-30 09:50:18+00:00
+started = 2026-12-01 05:40:28+00:00
+completed = 2026-12-01 05:52:19+00:00
+commit = "95d81c5a2b3e345080b90a8241f1bf5ccabba912"
 
 [[tasks]]
 id = "T-0923"
-state = "backlog"
+state = "completed"
 title = "Update README.md to say fgraph --version prints the version of the installed fgraph"
 description = "Change README.md only; find the passage by grep, never by line number; plain ASCII; no source or test change. grep -n 'prints the menu of the commands' README.md finds the passage of the help (`fgraph --help` prints the menu of the commands ... Neither needs a record); after its example block add a short paragraph and one example: `fgraph --version` prints the version of the installed fgraph on one line, as `# fgraph 0.20.0`, and exits 0; it needs no record either. Say it is the version of the wheel, the one pyproject.toml holds, which a tag of fgraph release does not bump (grep -n 'A version the project keeps in a file of its own' README.md finds where README.md says so). Keep fgraph --version on one line: the check greps it. docs/domain-model.md is not changed: no passage of it describes the help menu or the options of the command line (grep -n -e '--help' docs/domain-model.md finds one line, on fgraph mcp, seen on 2026-11-30); if that is no longer so when this Task runs, stop and say so. If grep -n 'B-0044' README.md finds another line when this Task runs, make it true and say so."
 check = "grep -q 'fgraph --version' README.md"
 expected_output = "changed: README.md, after the passage of the help menu, says fgraph --version prints the one line fgraph <version>, the version of the wheel, exits 0 and needs no record"
 created = 2026-11-30 09:50:38+00:00
+started = 2026-12-01 05:52:31+00:00
+completed = 2026-12-01 06:00:01+00:00
+commit = "b0e282e283dd49a54b84d9206418e7b457329cd7"
 
 [[knowledge]]
 kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: none; assumed, and pinned by the Tasks: the line is fgraph <version>, the version is that of the installed distribution (importlib.metadata.version of flowgraph, 0.20.0 in pyproject.toml, the last tag v0.20.0 today), and it is read through a callable injected into run, a contract by default, so the first Task asserts the shape of the line and the second its exact text with a fake."
 noted = 2026-11-30 09:51:05+00:00
 mark = "open"
+
+[[progress]]
+text = "red: exit 0 (check); under --runxfail the three tests fail: status 2, empty output, error output 'unrecognized arguments: --version'"
+noted = 2026-12-01 05:32:13+00:00
+task = "T-0921"
+
+[[progress]]
+text = "red: exit 1 (tests/parser/test_version_option.py: 3 failed, 2 passed; tests/functional/test_version_option.py: run() got an unexpected keyword argument 'version')"
+noted = 2026-12-01 05:41:45+00:00
+task = "T-0922"

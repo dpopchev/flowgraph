@@ -50,3 +50,8 @@ def no_removal(path: Path) -> Never:
 def no_serve() -> Never:
     """The serve of a run given none: a contract, such a run serves no tools."""
     raise AssertionError("run() was given no serve to serve the tools of fgraph")
+
+
+def no_version() -> Never:
+    """The version of a run given none to read: a contract, such a run names no version."""
+    raise AssertionError("run() was given no version to read")

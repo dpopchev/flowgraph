@@ -68,6 +68,12 @@ def build_command_line() -> CommandLine:
         help="the record directory, instead of the folder git config fgraph.record names, "
         ".fgraph/ or else fgraph/ in this directory",
     )
+    parser.add_argument(
+        "--version",
+        action="store_true",
+        dest="version_asked",
+        help="print the version of fgraph and exit",
+    )
     commands = parser.add_subparsers(dest="command", metavar="COMMAND")
     init = new_command(
         commands,

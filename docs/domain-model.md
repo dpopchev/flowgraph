@@ -1020,6 +1020,13 @@ its count and each linked item is one line, its id, its bucket and its title.
   `terms_reached` of `src/flowgraph/term/reach.py`, worded by `src/flowgraph/about/rules.py`
   and asked through `src/flowgraph/about/through.py`. The reading of path-to-invariant
   resolution of the first pass is the one its Feature's open finding keeps.
+- The bound of the three questions (U-0041) is measured by `make bench`
+  (`tests/bench/questions.py`, the target in `mk/python.mk`) on a synthetic record of
+  1,500 files, a hundred runs each in one process: the medians of the run of 2026-12-01
+  on the commit `58c2e468` were 1258.2 ms (`waits for`), 1828.2 ms (`touched`) and
+  2261.9 ms (`rules`); `BENCH_MEDIAN_MAX_MS` is set to 3393, 1.5 times the slowest, by
+  the rule of the developer. The run and the value are the notes of U-0041
+  (`uv run fgraph show U-0041`). It is run by hand, not of `make check`.
 
 ## Brief
 

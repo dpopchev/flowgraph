@@ -2007,6 +2007,127 @@ twice. A stat then the hash, the hash made only when the stat changed, serves th
 wrong rows as a stat alone; made always, it is the hash plus 1.0 and 6.2 ms. The cost of the
 hash is not what decides the index: the times of Reads measured are.
 
+### Reads that write
+
+The reads of fgraph take no lock today (READS of `src/flowgraph/parser/locked.py`); a read that
+fills the index writes.
+Probed on 2026-12-01 with a throwaway `read(path)`: it reads the bytes, hashes them, selects the
+row of the path and decodes it when the hash is its own, else parses and writes the row
+(`INSERT OR REPLACE`); the connection opened at the first read by
+`sqlite3.connect(<copy>/.cache/index.sqlite3, timeout=1.0, isolation_level=None)`, `journal_mode`
+WAL, the folder `.cache/` made inside the copy with a `.gitignore` holding `*`; every error of
+sqlite3 or of the file system caught and the read then gives the parse, and the store gives the
+index up for its life. `uptime` load 2.3 to 2.8 (other lanes running suites).
+
+- Four processes building the index from none at one time, on the 371 files of `record`: each
+  took 1.11 to 1.13 s, each parsed (missed) 152, 164, 184 and 190 files and hit the rest, each
+  read every file equal to `tomllib` (371 of 371), no error, exit 0 for all four, 371 rows in
+  the end, and a read afterwards hit 371 of 371. WAL lets the four insert in turn, each insert
+  waiting on the others for milliseconds; no read raised. The draft saw 1.0 s and 182 to 212 of
+  313.
+- A read while another process holds `BEGIN EXCLUSIVE` on the index: the selects go on (3 hits
+  in 1.4 and 3.1 ms, in two runs); a miss parses, then its insert waits the timeout of 1.0 s and
+  raises `sqlite3.OperationalError: database is locked`, and the read gives the parse. A store
+  that goes on using the index waits the timeout again at each miss: 8 misses cost 6.04 s with
+  5 of them waiting (the holder let go at 6 s, so the last three wrote). The store that gives
+  the index up at the first error: 8 misses cost 1.02 s, 1 error, every read the parse. So the
+  read waits once, raises nothing out of the store, and parses.
+- A file an fgraph write replaces between the read of its bytes and the write of its row: with
+  the order bytes, hash of those bytes, parse of those same bytes, row, the row holds the hash
+  and the parse of v1 whatever the file is by then (probed: the file replaced right after the
+  read of the bytes; the read gave v1, the row's hash was that of v1, its data v1, and the next
+  read, of v2, missed and wrote v2). Any order keeps a row true to its hash so long as the parse
+  is of the bytes hashed, never of a second read of the file: probed the wrong order (hash the
+  bytes, read the file again for the parse), which left a row with the hash of v1 and the data
+  of v2, untrue. So the read decodes `bytes`, never `path.read_text()` twice.
+- An index file that is no database: `sqlite3.DatabaseError: file is not a database` at the
+  first statement (the `PRAGMA`), every read gave the parse, and with no giving up each read
+  raised again (2 errors for 2 reads). The index stays broken until the file is removed:
+  removing it and making it anew gave a miss then a hit. So a `DatabaseError` removes the file
+  once, and an `OSError` while removing it gives the index up.
+- A record folder that cannot be written (`chmod 555` on the copy of `.fgraph/`): `mkdir` of
+  `.cache/` raised `PermissionError: [Errno 13]`, the read gave the parse, and no `.cache/`
+  folder was left. The index is then never made in a record the reader cannot write, and a
+  read-only checkout reads as it does today.
+- The `ResourceWarning` of Python 3.14.7 for a connection collected unclosed: with the
+  connection held by the read and not closed, `python -W always` printed `ResourceWarning:
+  unclosed database in <sqlite3.Connection object ...>` at the collection (and the same showed
+  in the probe itself); with `weakref.finalize(read, connection.close)` at the open, no
+  warning. An open and a close at each read cost 142.1 ms for 313 warm reads (0.45 ms each)
+  against 40.5 ms with the connection kept (the draft: 0.39 ms, 120 ms). So one connection
+  kept, closed by `weakref.finalize`.
+- The journal and synchronous modes kept: WAL (the only mode in which the four processes and
+  the selects while another holds the lock above go on) and `synchronous=NORMAL`, from the
+  builds of Reads measured: one transaction per file cost 477 ms under NORMAL and 2,325 ms under
+  FULL for 371 files (2,408 and 10,798 ms for 1,759). A power loss under NORMAL can lose the
+  last rows, never corrupt the file, and a lost row is a miss. WAL makes two more files beside
+  the index, `-wal` and `-shm`, which the `.gitignore` of `.cache/` covers.
+
+### Where it lives
+
+Each copy of the record keeps its own, `.fgraph/.cache/` in the worktree of a work item, built
+anew at its first read there; or one for the repository under `git rev-parse --git-common-dir`,
+its rows keyed by worktree and path. The records one command opens, counted by a spy on
+`open_store` in a throwaway repository under `local/scratch/a1/wt` with the development on and
+two started work items (`fgraph start --agent`, two worktrees under `proj.worktrees`), `uptime`
+load 3.0:
+
+| Command | run in | open_store calls | distinct records |
+|---|---|---|---|
+| status | main | 11 | 3 (main 1, each worktree 5) |
+| status | each worktree | 11 | 3 (the same) |
+| show of a work item | main | 12 | 3 |
+| about of a work item | main | 16 | 3 |
+| show or about | in a worktree | 2 | 2 |
+
+The calls are those of `across_worktrees` and `find_task_ids`, `where_written` and `main_store`
+(`grep -n 'open_store(' src/flowgraph/development/worktrees.py`): each started row opens the
+store of its worktree five times in one status. An index per record opens one connection per
+call at 0.22 ms best and 0.38 ms median (connect, WAL, synchronous, create if missing, close),
+so 11 opens cost 2.4 to 4.2 ms, or one per distinct record if the store keeps its connection,
+as above. Making the file in a record with none cost 24.9 ms best and 33.9 ms median per record,
+so a status that meets 3 records new to it makes 3 files: about 75 to 100 ms, on top of the
+build of each at its first read (477 ms for 371 files, NORMAL).
+
+- One per copy (leading): a worktree removed takes its index with it (`git worktree remove` of
+  a worktree holding one exited 0, the ignored file not counting as a change), a copy never
+  holds rows of another copy, and one process owns the index of one record. The price: the
+  first read in each new worktree is the build from none, 0.77 s on this record and 4.0 s on
+  the synthetic one for status (Reads measured), against 1.36 s and 8.65 s for the command as
+  it reads today, 0.54 s and 2.9 s for the record read once.
+- One per repository under `git rev-parse --git-common-dir`: no build at the first read of a
+  worktree (the rows of the paths of main are served by hash wherever the bytes are the same,
+  most of them), and nothing for git to ignore, since `.git` is never listed; but rows keyed by
+  worktree and path grow with each worktree and never go with it (nothing runs at a `git
+  worktree remove` of fgraph's own, nor of a `git` one), and every worktree and every lane
+  writes one file, which the four-process probe above shows survives, at the price of the
+  timeouts of `BEGIN EXCLUSIVE` held by any of them.
+
+How git ignores it, each run in a throwaway repository under `local/scratch/a1/ign` (identity
+from the environment of the run):
+
+- `.fgraph/.cache/.gitignore` holding `*`: `git status --porcelain --untracked-files=all`
+  printed nothing; `git add -A .fgraph` staged nothing; `git check-ignore -v` named
+  `.fgraph/.cache/.gitignore:1:*` for the index, for its `-wal` and for the `.gitignore` itself;
+  `git worktree add` made no `.cache/` in the new worktree (it is not tracked, so a worktree
+  builds its own); `git worktree remove` of a worktree holding one exited 0 with no
+  `--force` (`remove_worktree` of `src/flowgraph/development/git.py` runs it with none);
+  `uncommitted_files` of `src/flowgraph/development/uncommitted_git.py`, which lists the files
+  git neither tracks nor ignores, printed `[]` in the checkout and in the worktree holding one.
+- A line of the `.gitignore` of the repository (`.fgraph/.cache/`): status printed nothing,
+  `check-ignore -v` named `.gitignore:1`, `uncommitted_files` printed `[]`. It is the user's
+  file, which fgraph does not write today (it writes nothing of the repository outside
+  `.fgraph/`), and a repository that never added the line shows the index.
+- A `.fgraph/.gitignore` holding `.cache/`: status printed nothing, `check-ignore -v` named
+  `.fgraph/.gitignore:1`, `uncommitted_files` printed `[]`, and the file, tracked, reaches each
+  new worktree. But `init_record` of `src/flowgraph/record/init.py` writes `config.toml` alone
+  today, and a record made before would hold none until something writes it.
+- Nothing ignoring it (the case of a record that has no `.gitignore` of this kind and a reader
+  that makes the folder): `git status` printed `?? .fgraph/.cache/index.sqlite3`, `-shm` and
+  `-wal`, and `uncommitted_files` printed the same three files, so a started work item would
+  show uncommitted files it never wrote. Hence the `.gitignore` made inside `.cache/` by the
+  same read that makes the folder, the one of the first case, which needs no other file.
+
 ## Evidence
 
 A completed item carries the proof that it is completed. For a work item,

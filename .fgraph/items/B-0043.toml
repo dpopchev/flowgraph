@@ -25,13 +25,15 @@ commit = "0a35d84bc1b680f7ebc1baea269d214548501861"
 
 [[tasks]]
 id = "T-0963"
-state = "started"
+state = "completed"
 title = "Add src/flowgraph/development/ignore_git.py: the rule git ignores a path by, and whether it names the record itself"
 description = "Two new files: src/flowgraph/development/ignore_git.py (new, about 50 lines) and tests/development/commit/test_ignore_rule.py (new, about 110 lines). It is a module of its own because src/flowgraph/development/git.py is at 239 of the 250 lines make lines holds; it is shaped as src/flowgraph/development/history_git.py, one git read through run_git of src/flowgraph/development/git_command.py or subprocess.run with check=False as ignores of src/flowgraph/development/git.py does (git check-ignore exits 1 when nothing ignores the path). (1) IgnoreRule, a frozen dataclass: source (str, as git prints it, .gitignore or .git/info/exclude from the top), line (int) and pattern (str). (2) ignore_rule(work_tree: Path, path: Path) -> IgnoreRule | None, an adapter: git check-ignore -v --no-index -- <path resolved>, run in the work tree; the line git prints is source:line:pattern, a tab, the path (seen on 2026-11-30: .gitignore:1:* then the path); None on exit 1; GitError naming the command on an exit above 1. (3) names_itself(rule: IgnoreRule, record: Path, top: Path) -> bool, a view: the pattern with one leading slash and one trailing slash removed equals the name of the record directory, or its path from the top as posix. Red first: tests/development/commit/test_ignore_rule.py, edge for the adapter on a real git in tmp_path (identity from the environment and no git config, as tests/development/commit/test_touched_path.py arranges it): the rule of a .gitignore of * and !.gitignore is IgnoreRule('.gitignore', 1, '*'); the rule of a .gitignore holding .fgraph is IgnoreRule('.gitignore', 1, '.fgraph'); a line of .git/info/exclude is read with that source; a path nothing ignores gives None. Model for the view, parametrized: the patterns .fgraph, /.fgraph, and .fgraph with a trailing slash name the record .fgraph under the top; *, .* and ** do not; a record named .dpopchev is named by its own name. Existing tests: none changes. Out of bounds: src/flowgraph/development/git.py and src/flowgraph/development/commit.py (the next Task wires it), every other file of src and tests, the docs."
 check = "uv run pytest tests/development/commit/test_ignore_rule.py -q -p no:cacheprovider && make lines && uv run pyright"
 expected_output = "created: src/flowgraph/development/ignore_git.py holds IgnoreRule (its source, its line and its pattern), the adapter ignore_rule(work_tree, path) that reads git check-ignore -v --no-index and gives the rule or None, and the view names_itself(rule, record, top), true when the pattern without one leading and one trailing slash is the name of the record directory or its path from the top; tests/development/commit/test_ignore_rule.py states both"
 created = 2026-11-30 12:53:27+00:00
 started = 2026-12-01 04:58:04+00:00
+completed = 2026-12-01 05:07:45+00:00
+commit = "f5cd71a98d8f9fe47fbb08eb9f84eaea9983faf4"
 
 [[tasks]]
 id = "T-0964"

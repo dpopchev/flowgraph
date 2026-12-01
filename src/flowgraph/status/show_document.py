@@ -11,7 +11,7 @@ from collections.abc import Iterable
 from typing import Any
 
 from flowgraph.feature import FeatureDetail, criteria_rows
-from flowgraph.knowledge import KnowledgeRow
+from flowgraph.knowledge import KnowledgeRow, knowledge_fields
 from flowgraph.record.store import KINDS
 from flowgraph.status.buckets import BUCKETS
 from flowgraph.task import TaskRow
@@ -47,16 +47,7 @@ def _bucket(state: str) -> str:
 
 def _line(row: KnowledgeRow) -> Part:
     """A knowledge line with all its parts; the mark is null when it has none."""
-    return {
-        "about": list(row.about),
-        "governs": list(row.governs),
-        "kind": row.kind,
-        "mark": row.mark or None,
-        "noted": row.noted.isoformat(),
-        "superseded_by": list(row.superseded_by),
-        "supersedes": list(row.supersedes),
-        "text": row.text,
-    }
+    return {**knowledge_fields(row), "superseded_by": list(row.superseded_by)}
 
 
 def _progress(lines: Iterable[ProgressRow]) -> list[Part]:

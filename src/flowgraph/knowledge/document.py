@@ -10,6 +10,7 @@ from collections.abc import Iterable
 from typing import Any
 
 from flowgraph.knowledge.list import KnowledgeEntry, listed_knowledge, show_knowledge
+from flowgraph.knowledge.model import knowledge_fields
 from flowgraph.record.store import Store
 
 # The two formats of knowledge; the first is the default.
@@ -37,17 +38,7 @@ def chosen_knowledge_format(format_: str) -> str:
 
 def _line(entry: KnowledgeEntry) -> Part:
     """A knowledge line with its nine fields; a mark or a ref it has none of is null."""
-    return {
-        "about": list(entry.about),
-        "governs": list(entry.governs),
-        "item": entry.item,
-        "kind": entry.kind,
-        "mark": entry.mark or None,
-        "noted": entry.noted.isoformat(),
-        "ref": entry.ref or None,
-        "supersedes": list(entry.supersedes),
-        "text": entry.text,
-    }
+    return {**knowledge_fields(entry), "item": entry.item, "ref": entry.ref or None}
 
 
 def knowledge_json(entries: Iterable[KnowledgeEntry]) -> str:

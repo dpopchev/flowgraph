@@ -6,6 +6,9 @@ complexity = "low"
 created = 2026-11-24 21:53:10+00:00
 started = 2026-12-01 06:26:08+00:00
 agent = "haiku-u0030"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-01 06:28:21+00:00, task = "T-0878" },
+]
 depends_on = [
     "S-0154",
     "S-0155",
@@ -19,12 +22,15 @@ then = "each prints the bytes it printed before, the line written by one functio
 
 [[tasks]]
 id = "T-0878"
-state = "backlog"
+state = "completed"
 title = "Write the keys every JSON knowledge line shares in one function of src/flowgraph/knowledge -> read by show, knowledge, about and the term document"
 description = "Six files. The five writers are what grep -rn '\"mark\": .*mark or None' src/flowgraph prints: _line of src/flowgraph/knowledge/document.py (nine keys, of a KnowledgeEntry), _row (seven keys, of a KnowledgeRow) and _entry (nine) of src/flowgraph/about/document.py, _line of src/flowgraph/status/show_document.py (eight: the seven and superseded_by) and the dictionary written inside term_json of src/flowgraph/term/document.py (nine). The seven keys all of them hold -- about, governs, kind, mark, noted, supersedes, text -- are written by one new public function, which takes a KnowledgeRow or a KnowledgeEntry and keeps the expressions as they are (list(...) of the three lists, the mark as 'mark or None', noted.isoformat()). Its home is src/flowgraph/knowledge/model.py (202 lines), exported by src/flowgraph/knowledge/__init__.py; KnowledgeEntry lives in src/flowgraph/knowledge/list.py, which imports the model and is 235 of the 250 lines make lines allows, so the function names what it reads without importing the list (pyright reports an import cycle as an error). Each writer then returns that part with its own keys added: item and ref for an entry, superseded_by for show; _entry of about and _line of knowledge, the same nine keys, may stay two thin functions or become one call, as reads best. Every document is written with sort_keys=True (grep -n 'json.dumps' in the four modules), so the order the keys are added in changes no byte. No test is seen red: no behavior changes, the tests of the four documents that pass, pass (tests/knowledge/test_knowledge_document.py, tests/about/test_about_document.py, tests/status/test_show_document.py, tests/term/test_term_document.py and the three functional files of the check). If one fails, stop and say which. Out of bounds: _line of src/flowgraph/brief/document.py and _line of src/flowgraph/graph/view.py, which write a shorter line with no mark and other keys; src/flowgraph/item/file.py, which writes the file of the record; every other file of src/, every file of tests/, README.md, docs/."
 check = "test \"$(grep -rh '\"mark\": .*mark or None' src/flowgraph | wc -l)\" = 1 && uv run pytest tests/knowledge tests/about tests/status tests/term tests/functional/test_show_json.py tests/functional/test_knowledge_json.py tests/functional/test_about_json.py -q -p no:cacheprovider && make lines && uv run pyright"
 expected_output = "changed: one public function of src/flowgraph/knowledge writes the seven keys every knowledge line holds as JSON -- about, governs, kind, mark, noted, supersedes, text -- and _line of src/flowgraph/knowledge/document.py, _row and _entry of src/flowgraph/about/document.py, _line of src/flowgraph/status/show_document.py and term_json of src/flowgraph/term/document.py build their line from it, each adding the keys of its own; the expression that writes the mark stands once in src/flowgraph, five times before. fgraph show, fgraph knowledge and fgraph about print the bytes they printed"
 created = 2026-11-30 08:46:21+00:00
+started = 2026-12-01 06:27:49+00:00
+completed = 2026-12-01 06:46:55+00:00
+commit = "94b53a83eafa1fef20dce44eb5efea6baf16a5dd"
 
 [[knowledge]]
 kind = "finding"

@@ -1071,7 +1071,12 @@ commit of a Task to (S-0142), so a file listed is one the complete refuses once 
 line listed there governs a file the complete will take. The worktree is the one git holds for the work item, read from
 main or from the worktree, else the work tree of the record. The read is `not_named_of` of
 `src/flowgraph/brief/not_named.py`, the files listed by `uncommitted_files` of
-`src/flowgraph/development/uncommitted_git.py`. It writes nothing and is not conditioned on
+`src/flowgraph/development/uncommitted_git.py`. With a worktree, the brief also reads the checkout
+of main: `dirty_checkout` of `src/flowgraph/development/checkout_dirty.py`, the files
+`uncommitted_files` lists in the work tree on main, those under the directory of the record left
+out, named or not, said as the warning of the view, each on its line as `checkout of main: <path>`
+(`dirty_checkout_of` and `dirty_checkout_document` of `src/flowgraph/brief/not_named.py`, B-0051).
+It writes nothing and is not conditioned on
 `development.enabled`. Refused, exit 2: a work item with no started Task and no worktree, with
 `S-0002 has no started Task: --not-named reads the brief of the Task started`, read before git
 is asked, only when it holds no worktree either, and a record outside a git work tree, with `S-0002 has no files changed to read: the

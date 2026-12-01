@@ -4,9 +4,14 @@ from pathlib import Path
 
 from flowgraph.brief.document import JSON, brief_json, chosen_brief_format
 from flowgraph.brief.model import Brief, FeatureBrief, TermLine, governing
-from flowgraph.brief.not_named import not_named_document, not_named_of
+from flowgraph.brief.not_named import (
+    dirty_checkout_document,
+    dirty_checkout_of,
+    not_named_document,
+    not_named_of,
+)
 from flowgraph.brief.text import brief_text
-from flowgraph.development.commit import OpenGit, kept_in
+from flowgraph.development.commit import OpenGit, Said, kept_in
 from flowgraph.feature import feature_bucket, feature_detail
 from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.knowledge.list import collected, live_entries, newest_first
@@ -88,17 +93,21 @@ def brief_output(
     open_git: OpenGit,
     *,
     not_named: bool = False,
-) -> str:
+) -> Said:
     """The brief of the work item of that id in that format, text or JSON.
 
     The format is chosen before anything is read. With not_named, the files changed and not
     committed that the brief of its started Task does not name are printed in its place, in the
-    same format. Raises BriefFormatError naming both formats when it is neither, the refusals of
-    `brief_of` and, with not_named, NotNamedError of `not_named_of`: no started Task, or a
-    record outside a git work tree. Nothing is written.
+    same format, and the checkout of main's dirty files are said as the warning (B-0051). Raises
+    BriefFormatError naming both formats when it is neither, the refusals of `brief_of` and, with
+    not_named, NotNamedError of `not_named_of`: no started Task, or a record outside a git work
+    tree. Nothing is written.
     """
     chosen = chosen_brief_format(format_)
     brief = brief_of(item, store, record, open_git)
     if not_named:
-        return not_named_document(not_named_of(brief, record, open_git), chosen)
-    return brief_json(brief) if chosen == JSON else brief_text(brief)
+        return Said(
+            not_named_document(not_named_of(brief, record, open_git), chosen),
+            dirty_checkout_document(dirty_checkout_of(brief, record, open_git)),
+        )
+    return Said(brief_json(brief) if chosen == JSON else brief_text(brief))

@@ -6,6 +6,9 @@ parent = "F-0035"
 realizes = 2
 complexity = "medium"
 created = 2026-11-25 09:51:07+00:00
+depends_on = [
+    "S-0176",
+]
 
 [criterion]
 given = "a record where a line that governs two files is superseded by a later line, and a started work item whose Task names one of the two"

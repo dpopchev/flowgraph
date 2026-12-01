@@ -27,12 +27,13 @@ commit = "1ee01a3c24017ab90649108e561ffb49849be302"
 
 [[tasks]]
 id = "T-0985"
-state = "backlog"
+state = "started"
 title = "Keep the parse of each file in memory for one command run: src/flowgraph/record/parse_memo.py, read by the file adapters -> each file parsed at most once in a run"
 description = "Files: src/flowgraph/record/parse_memo.py (new), src/flowgraph/record/store.py (open_files takes the memo's parse), src/flowgraph/work_item/file.py, src/flowgraph/feature/file.py, src/flowgraph/term/model.py, src/flowgraph/record/queue_file.py (their tomllib.loads through the parse given), src/flowgraph/cli.py and src/flowgraph/entry.py (one memo per run, wired where open_store is given), src/flowgraph/record/__init__.py if it exports the new name, tests/record/test_parse_memo.py (new), tests/functional/test_parse_once.py (xfail marks removed). The developer's Decision of 2026-12-01 on U-0047: in memory, for one command, nothing on disk; it narrows decision (4) of U-0018. A parse handed out by the memo is never mutated by its readers (pydantic validates without changing its input): say so in the module docstring and state it in a unit test. config.toml is read once per run already and is left out."
 check = "! grep -q 'xfail' tests/functional/test_parse_once.py && uv run pytest -q -p no:cacheprovider tests/functional/test_parse_once.py tests/record/test_parse_memo.py && make lines && uv run pyright src/flowgraph"
 expected_output = "a new module src/flowgraph/record/parse_memo.py holds a memo of tomllib.loads keyed by the sha256 of the text (so a file a write changes is parsed anew, with no invalidation), made once per run of a command -- one CLI process, or one tool call of fgraph mcp -- and shared by every store that run opens; the readers of src/flowgraph/work_item/file.py, src/flowgraph/feature/file.py, src/flowgraph/term/model.py and src/flowgraph/record/queue_file.py take the parse through it, injected, the default parsing as today; tests/record/test_parse_memo.py states it (red first); the xfail marks of tests/functional/test_parse_once.py are removed and it passes; every command prints what it printed"
 created = 2026-12-01 09:12:23+00:00
+started = 2026-12-01 16:06:55+00:00
 
 [[tasks]]
 id = "T-0986"

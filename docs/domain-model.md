@@ -2333,6 +2333,82 @@ Times, best of three of `uv run fgraph` (the start of uv included) on this recor
 The record has grown since Q-0005 measured it (0.54, 0.59 and 1.06 s for the record read once,
 without the start of uv), so the two series do not compare to the second.
 
+## Writes at one time in two worktrees
+
+Q-0003 asks whether two writes of fgraph made at one time in two worktrees of
+one repository give two items one id, or leave copies of the record that
+conflict at `fgraph sync` or at the landing. Its probes ran on 2026-12-01 in
+throwaway git repositories, the identity of each commit from
+GIT_AUTHOR_NAME, GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME and GIT_COMMITTER_EMAIL,
+the development on, the fgraph of the worktree of Q-0003 at its tip. Known
+before the probes: the next Task id is one above the highest in the record of
+every worktree (Persistence), each write taking the lock of the copy it
+writes (B-0035).
+
+### Ids given at one time
+
+What was run. A record with two Stories, S-0001 and S-0002, each with one
+Task, both started, so each has its worktree. One round is `fgraph add task
+"rN one" --parent S-0001 --output o --check true` run in the worktree of
+S-0001 and `fgraph add task "rN two" --parent S-0002 ...` run in the worktree
+of S-0002, both started as two processes at one time (`subprocess.Popen` of
+both, then wait). The second probe is `fgraph add story` on `main` beside
+`fgraph add task --parent S-0001` in the worktree of S-0001, 10 rounds, on a
+record of its own.
+
+| Probe | Rounds | Both exit 0 | One id twice | Task lost | Non-add lines |
+|---|---|---|---|---|---|
+| add task in two worktrees | 20 | 20 | 12 | 0 | 0 |
+| add story on main, add task in a worktree | 10 | 10 | 0 | 0 | 0 |
+
+The rounds of the first probe that gave one id twice: 3, 4, 6, 7, 8, 9, 11,
+13, 14, 15, 19 and 20. The ids of each round, worktree of S-0001 then
+worktree of S-0002, as printed:
+
+```text
+round  1: added T-0003 to S-0001 | added T-0004 to S-0002
+round  2: added T-0005 to S-0001 | added T-0006 to S-0002
+round  3: added T-0007 to S-0001 | added T-0007 to S-0002
+round  4: added T-0008 to S-0001 | added T-0008 to S-0002
+round  5: added T-0009 to S-0001 | added T-0010 to S-0002
+round  6: added T-0011 to S-0001 | added T-0011 to S-0002
+round  7: added T-0012 to S-0001 | added T-0012 to S-0002
+round  8: added T-0013 to S-0001 | added T-0013 to S-0002
+round  9: added T-0014 to S-0001 | added T-0014 to S-0002
+round 10: added T-0015 to S-0001 | added T-0016 to S-0002
+round 11: added T-0017 to S-0001 | added T-0017 to S-0002
+round 12: added T-0018 to S-0001 | added T-0019 to S-0002
+round 13: added T-0020 to S-0001 | added T-0020 to S-0002
+round 14: added T-0021 to S-0001 | added T-0021 to S-0002
+round 15: added T-0022 to S-0001 | added T-0022 to S-0002
+round 16: added T-0023 to S-0001 | added T-0024 to S-0002
+round 17: added T-0025 to S-0001 | added T-0026 to S-0002
+round 18: added T-0027 to S-0001 | added T-0028 to S-0002
+round 19: added T-0029 to S-0001 | added T-0029 to S-0002
+round 20: added T-0030 to S-0001 | added T-0030 to S-0002
+```
+
+The second probe gave S-0003 to S-0012 on `main` and T-0003 to T-0012 in the
+worktree, one id each, none twice.
+
+On the last state of the first probe, `fgraph status` on `main` printed
+`S-0002  0/21 T  [a]  story 2` and `S-0001  0/21 T  [a]  story 1`; `fgraph
+show S-0001` in its worktree and `fgraph show S-0002` in its own each printed
+`Tasks (21)`, each Task once in its own file, the seed Task and the 20 of the
+rounds. Twelve ids are in both files (T-0007, T-0008, T-0011, T-0012, T-0013,
+T-0014, T-0017, T-0020, T-0021, T-0022, T-0029, T-0030), each for a different
+Task.
+
+`fgraph sync`, run in each worktree after the 20 rounds, printed:
+
+```text
+merged main into wi/S-0001-story-1 at 8784dd3
+wi/S-0002-story-2 holds main already at bfe650f
+```
+
+both exit 0. No line fgraph printed in either probe was other than an
+`added ...` line or the two `fgraph sync` lines above.
+
 ## Evidence
 
 A completed item carries the proof that it is completed. For a work item,

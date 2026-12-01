@@ -95,3 +95,8 @@ supersedes = [
 text = "red: exit 1 -- the check passes pytest (13 passed, 26 xfailed) but its grep and the 26 marked tests under --runxfail fail (26 failed, 13 passed): Unknown tool, no result"
 noted = 2026-12-01 19:21:32+00:00
 task = "T-0889"
+
+[[progress]]
+text = "red: exit 2 -- tests/mcp/adds failed to collect on the missing module flowgraph.mcp.adds; then on a typed stub raising NotImplementedError: 19 failed, 1 passed"
+noted = 2026-12-01 19:40:12+00:00
+task = "T-0890"

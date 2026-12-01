@@ -2409,6 +2409,98 @@ wi/S-0002-story-2 holds main already at bfe650f
 both exit 0. No line fgraph printed in either probe was other than an
 `added ...` line or the two `fgraph sync` lines above.
 
+### Merges of the record
+
+What was run. For each pair a fresh throwaway repository with the development
+on and Story S-0001 started, one guard Task T-0001 in it, so it has its
+worktree; the write of the worktree, the write of `main`, then `fgraph sync`
+in the worktree; and on a second copy of the same pair, the Tasks of S-0001
+completed in its worktree, then `fgraph land S-0001 --message ...` on `main`
+with no sync before it. `git status --short` of `main` printed nothing before
+each landing, so none was refused for a dirty checkout. A write that fgraph
+refused is a row of its own below the table, with the line as printed.
+
+| Pair, worktree write / main write | `fgraph sync` | `fgraph land` | Files in conflict |
+|---|---|---|---|
+| a: start and complete T-0001 / `add story` | merged | landed | none |
+| b: start and complete T-0001 / `reorder S-0003 --before S-0002` | merged | landed | none |
+| c: start and complete T-0001 / `note S-0002 --finding` | merged | landed | none |
+| d: `add task` to S-0001 / `add task` to Backlog S-0002 | merged | landed | none |
+| e: `amend S-0001 --description --deviation` / `add term`, `note F-0001 --finding` | merged | landed | none |
+| f: `note S-0001 --decision` / `land S-0002` | merged | landed | none |
+| g: complete T-0001, then `note S-0001 --finding` / S-0001 completed by hand | exit 2, conflict | exit 2, merge failed | `.fgraph/items/S-0001.toml` |
+| h1: start and complete T-0001 / `start S-0002` (Backlog, one Task) | merged | landed | none |
+| h2: `add task` to S-0001 / `remove S-0002` | merged | landed | none |
+| h3: `add task` to S-0001 / `note S-0001`, `amend S-0001` | merged | landed | none (both main writes refused) |
+| h5: `config set` / `config set development.merge squash` | merged | landed | none (the worktree write refused) |
+
+Every row but g exited 0 at `fgraph sync` and at `fgraph land`; the lines were
+`merged main into wi/S-0001-story-1 at <sha>` (or `holds main already at
+<sha>` where `main` had written nothing the branch lacked) and `landed S-0001
+at <sha>`, then `run: w -> t`. Pair f landed S-0002 on `main` first, so its
+sync merged the files of two work items and its landing came after the
+landing of the other, in both copies without a conflict.
+
+Pair g. The work item completed on `main` by hand while its branch lives: on
+`main`, `fgraph complete S-0001` printed `fgraph: error: S-0001 is completed
+with --commit: the development is on, development.enabled = true`, and with
+`--commit` of the head of `main`, `fgraph: error: S-0001 has Tasks to complete
+first: T-0001` (its Task is complete on the branch alone). So the probe
+merged the branch into `main` with `git merge --no-ff wi/S-0001-story-1 -m
+"chore: merge the branch by hand"`, then `fgraph complete S-0001 --commit
+<head of main>` printed `completed S-0001 at a883c44`; then, in the worktree,
+`fgraph note S-0001 --finding "found in wt after"` printed `noted S-0001`. The
+two lines of the conflict, as printed:
+
+```text
+$ [wt1] fgraph sync
+fgraph: error: main does not merge into wi/S-0001-story-1: conflict in .fgraph/items/S-0001.toml -- nothing is merged, the branch is as it was
+exit 2
+$ [main] fgraph land S-0001 --message feat: land S-0001
+fgraph: error: git merge --no-ff --no-commit --quiet wi/S-0001-story-1 failed: 
+exit 2
+```
+
+after each, `git status --short` of the checkout of `main` and of the worktree
+printed nothing, and `main` held no MERGE_HEAD. The line of the landing ends in
+`failed: ` with no reason after it, and names no file.
+
+Writes fgraph refused, the line as printed:
+
+```text
+$ [main] fgraph add term t1 --means a term
+fgraph: error: 't1' reads as the id T-0001: a term name is no id
+$ [main] fgraph note S-0001 --finding found on main about the started item
+fgraph: error: S-0001 is started: its Tasks are written in its worktree, <the worktree of S-0001>
+$ [main] fgraph amend S-0001 --description amended on main
+fgraph: error: S-0001 is started: amend it with --deviation TEXT, what changes in what it was agreed to do
+$ [wt1] fgraph config set development.merge squash
+fgraph: error: the configuration is not set here: the branch wi/S-0001-story-1 writes S-0001 alone
+$ [main] fgraph config set development.merge rebase
+fgraph: error: development.merge is "rebase": it takes merge-commit, squash, fast-forward or pull-request
+$ [main] fgraph start S-0002 --agent a
+fgraph: error: S-0002 has no Task to start with
+```
+
+The first was run again with `probe-term` as the term and printed `added
+probe-term`; the last with a Task added to S-0002 and printed `started S-0002`
+and `branch wi/S-0002-backlog-2 in <path>`.
+
+Pair h7, two worktrees. S-0001 and S-0002 each started with one guard Task;
+`fgraph add task` in the two worktrees started at one time (round 1 gave the
+one id twice in both copies): `added T-0003 to S-0001` and `added T-0003 to
+S-0002`. The Tasks of both completed in their worktrees, `fgraph land S-0002`
+then `fgraph land S-0001` on `main`, in one copy with `fgraph sync` in the
+worktree of S-0001 between, in the other with none. All exit 0: `landed
+S-0002 at <sha>`, `landed S-0001 at <sha>`, each `run: w -> t`, and the sync
+printed `merged main into wi/S-0001-story-1 at 3337e94`. On `main` after, in
+both copies, `fgraph status` printed `completed (2)` and `fgraph show
+S-0001` listed `T-0001  task 1` and `T-0003  r1 one`, `fgraph show S-0002`
+listed `T-0002  task 2` and `T-0003  r1 two`: two Tasks of one id on `main`,
+each in the file of its own work item, no line printed about it. `fgraph show
+T-0003` printed `fgraph: error: 'T-0003' is no Story, Upkeep, Bug, Spike or
+Feature id nor the name of a term`, exit 2, as it prints for any Task id.
+
 ## Evidence
 
 A completed item carries the proof that it is completed. For a work item,

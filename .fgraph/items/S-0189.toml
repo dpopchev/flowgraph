@@ -11,6 +11,11 @@ completed = 2026-12-01 15:49:15+00:00
 agent = "sonnet-s0189"
 commit = "1b4663bc"
 
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at 261064db (merge 1b4663bc) in a throwaway repository under local/scratch, development on: S-0001 started in branch mode, T-0001 naming src/named.py started in its worktree. In that worktree fgraph scope src/named.py printed nothing, exit 0; fgraph scope src/other.py printed `fgraph: src/other.py is out of the brief: T-0001 of S-0001 does not name it`, exit 1. Criterion 4 of F-0038: a hook asking fgraph is answered by its exit status."
+on = 2026-12-01 15:49:46+00:00
+
 [criterion]
 given = "a work item started and a PreToolUse hook"
 when = "the hook runs fgraph scope PATH or similar"

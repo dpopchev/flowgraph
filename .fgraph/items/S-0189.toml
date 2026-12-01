@@ -52,12 +52,13 @@ commit = "65fe4597ed2b86788e709761ce5fa60d578cc0a1"
 
 [[tasks]]
 id = "T-0885"
-state = "backlog"
+state = "started"
 title = "Update README.md and docs/domain-model.md to say fgraph scope PATH answers in or out of the brief by its exit status"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Say what tests/functional/test_scope_path.py and tests/brief/test_path_scope.py state, in their words, and nothing they do not state. README.md: grep -n 'the commit of a Task' finds the row of the table near the top: add after it a row for the scope of a path, `fgraph scope` answering by its exit status, in the widths of the table; grep -n 'fgraph commit T-0001 --message TEXT' finds the passage of the commit: after its sh block add a short passage -- a PreToolUse hook asks before a write, fgraph scope PATH exits 0 when the brief of the started Task names the path or git ignores it, 1 with one line on the error output when it does not, 2 on a refusal; the tree of the path decides the work item, wherever fgraph runs; under the trunk the checkout is answered by the started Task -- with an sh block showing the two answers as comment lines. docs/domain-model.md: grep -n '^## Brief' finds the section and grep -n 'The command is `commit_task`' the end of its last passage: add after it the passage of fgraph scope with every case and its line as path_scope of src/flowgraph/brief/path_scope.py words it, that it reads by files_not_named of src/flowgraph/development/named_files.py, that a file of the record is answered as any other, that it writes nothing, and that Said holds the status run returns; grep -n 'the `READS` of' finds the list of the commands that take no lock: add scope to it. If grep -n 'S-0189' of the two files finds another line when this Task runs, make it true and say so. Out of bounds: every file under src/ and tests/, /home/dimitar/.claude."
 check = "grep -q 'fgraph scope' README.md && grep -q 'fgraph scope' docs/domain-model.md && grep -q 'brief/path_scope.py' docs/domain-model.md"
 expected_output = "changed: README.md, in the table of what fgraph keeps and after the passage of fgraph commit, and docs/domain-model.md, in its section Brief and in the list of the commands that take no lock, say fgraph scope PATH exits 0 for a path the brief of the started Task names, 1 with its one line for a path out of it and 2 on a refusal, with the rule of each case and src/flowgraph/brief/path_scope.py"
 created = 2026-11-30 09:19:19+00:00
+started = 2026-12-01 15:34:10+00:00
 
 [[knowledge]]
 kind = "finding"

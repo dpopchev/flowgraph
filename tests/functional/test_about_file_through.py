@@ -20,9 +20,6 @@ pytestmark = pytest.mark.functional
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="S-0178: fgraph about of a file lists no term its lines reach"
-)
 RECORD = (
     ["add", "term", "gate", "--means", "a check before a landing"],
     ["add", "term", "lane", "--means", "a path of work at one time"],
@@ -122,34 +119,28 @@ def as_json(record: Path) -> dict[str, Any]:
     return json.loads(fgraph(["about", "src/gate.py", "--through", "--format", "json"], record).out)
 
 
-@XFAIL
 def test_the_text_lists_the_live_line_and_the_terms_it_reaches(record: Path) -> None:
     assert fgraph(["about", "src/gate.py", "--through"], record).out == TEXT
 
 
-@XFAIL
 def test_the_json_lists_the_terms_with_their_edges(record: Path) -> None:
     assert as_json(record)["terms"] == TERMS
 
 
-@XFAIL
 def test_the_json_lists_the_live_line_alone(record: Path) -> None:
     governed_by = as_json(record)["governed_by"]
     assert [part["ref"] for part in governed_by] == ["S-0001#2"]
 
 
-@XFAIL
 def test_the_json_holds_four_keys(record: Path) -> None:
     assert sorted(as_json(record)) == ["governed_by", "kind", "path", "terms"]
 
 
-@XFAIL
 def test_a_file_only_a_superseded_line_governs_is_said_so_in_one_line(record: Path) -> None:
     outcome = fgraph(["about", "src/old.py", "--through"], record)
     assert (outcome.status, outcome.out) == (0, "no live line of the record governs src/old.py\n")
 
 
-@XFAIL
 def test_a_term_is_refused_in_one_line(record: Path) -> None:
     outcome = fgraph(["about", "gate", "--through"], record)
     assert (outcome.status, last_error_line(outcome)) == (

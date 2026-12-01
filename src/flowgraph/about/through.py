@@ -1,19 +1,28 @@
 """What fgraph about --through lists in place of the links: what is reached through several edges.
 
 Of a work item, every work item it waits for through depends on (S-0176); of the ref of a
-knowledge line, what it touched (S-0177). A shell of the view: it
-reads the record as plain data and writes nothing.
+knowledge line, what it touched (S-0177); of a file, the live lines that govern it and every term
+they reach through is a and part of (S-0178). A shell of the view: it reads the record as plain
+data and writes nothing.
 """
 
+from pathlib import Path
+
 from flowgraph.about.document import JSON, TEXT, chosen_about_format
+from flowgraph.about.file import is_file_here, is_governed
+from flowgraph.about.rules import Rules, RuleTerm, rules_json, rules_text
 from flowgraph.about.touched import line_touched, touched_json, touched_text
 from flowgraph.about.waits import Waiting, Waits, waits_json, waits_text
+from flowgraph.development.commit import OpenGit
 from flowgraph.item.id import ItemIdError, id_spelled, parse_shown_id
-from flowgraph.knowledge.list import collected
+from flowgraph.knowledge.governed import placed
+from flowgraph.knowledge.list import collected, live_entries, newest_first
 from flowgraph.record.store import KINDS, Store
 from flowgraph.relation import waits_through
 from flowgraph.relation.depends import record_standing
 from flowgraph.status import rows_by_id
+from flowgraph.term import is_term_name
+from flowgraph.term.reach import terms_reached
 from flowgraph.work_item import WorkItemId
 
 
@@ -23,16 +32,21 @@ class AboutThroughError(ValueError):
 
 # The refusal of a text that is no id of a work item, with the text in place of {item}.
 THROUGH_TAKES = (
-    "--through is answered for a work item or the ref of a knowledge line: {item} is neither"
+    "--through is answered for a work item, the ref of a knowledge line or a file: "
+    "{item} is none of them"
 )
 
 
-def through_item(item: str, store: Store, format_: str = TEXT) -> str:
+def through_item(
+    item: str, store: Store, directory: Path, open_git: OpenGit, format_: str = TEXT
+) -> str:
     """What the work item waits for through depends on, as text or as JSON.
 
-    The format is chosen first, so one that is none is refused before the record is read. Raises
-    AboutThroughError for a text that is no id of a work item, a Feature id included, and the
-    refusal of `fgraph show` for an id the record holds no work item of.
+    The format is chosen first, so one that is none is refused before the record is read. A text
+    that is no id, no ref and no term of the record is the path of a file when it is a file from
+    the directory or a line governs it: its rules answer, git never asked. Raises
+    AboutThroughError for any other text, a Feature id included, and the refusal of `fgraph show`
+    for an id the record holds no work item of.
     """
     chosen = chosen_about_format(format_)
     if "#" in item:
@@ -40,6 +54,8 @@ def through_item(item: str, store: Store, format_: str = TEXT) -> str:
     try:
         placed = parse_shown_id(item)
     except ItemIdError as error:
+        if _is_file(item, store, directory, open_git):
+            return _rules(item, store, directory, open_git, chosen)
         raise AboutThroughError(THROUGH_TAKES.format(item=item)) from error
     if not isinstance(placed, WorkItemId):
         raise AboutThroughError(THROUGH_TAKES.format(item=item))
@@ -52,6 +68,31 @@ def through_item(item: str, store: Store, format_: str = TEXT) -> str:
     kinds = {kind.prefix: kind.noun.lower() for kind in KINDS}
     waits = Waits(detail.id, kinds[detail.id.partition("-")[0]], detail.title, waiting)
     return waits_json(waits) if chosen == JSON else waits_text(waits)
+
+
+def _is_file(text: str, store: Store, directory: Path, open_git: OpenGit) -> bool:
+    """True when the text is no term of the record and names a file, on the disk or by a line."""
+    if is_term_name(text) and text in store.terms.find_term_names():
+        return False
+    return is_file_here(text, directory) or is_governed(text, directory, store, open_git)
+
+
+def _rules(text: str, store: Store, directory: Path, open_git: OpenGit, chosen: str) -> str:
+    """The live lines that govern the file and the terms they reach, as text or as JSON."""
+    named = {text, placed(text, directory, open_git(directory))}
+    governed = [
+        entry
+        for entry in newest_first(live_entries(collected(store)), None)
+        if named.intersection(entry.governs)
+    ]
+    held = {name: store.terms.load_term(name) for name in store.terms.find_term_names()}
+    reached = tuple(
+        RuleTerm(each.name, held[each.name].meaning, each.relation, each.source)
+        for each in terms_reached(governed, held)
+        if each.name in held
+    )
+    rules = Rules(text, tuple(governed), reached)
+    return rules_json(rules) if chosen == JSON else rules_text(rules)
 
 
 def _line_touched(text: str, store: Store, chosen: str) -> str:

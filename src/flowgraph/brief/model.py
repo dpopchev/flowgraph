@@ -62,3 +62,16 @@ def governing(entries: Iterable[KnowledgeEntry], tasks: Sequence[TaskRow]) -> li
         for entry in entries
         if any(not files_not_named([path], texts) for path in entry.governs)
     ]
+
+
+def named_paths(paths: Sequence[str], tasks: Sequence[TaskRow]) -> list[str]:
+    """The paths a Task names, in the order given, by the rule of governing.
+
+    A path stands as a whole path in the title, the expected output or the description of a
+    Task, read as governing reads them: the paths files_not_named does not return (B-0055).
+    """
+    texts = [
+        part for task in tasks for part in (task.title, task.expected_output, task.description)
+    ]
+    unnamed = set(files_not_named(paths, texts))
+    return [path for path in paths if path not in unnamed]

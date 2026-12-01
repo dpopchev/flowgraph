@@ -12,6 +12,11 @@ progress = [
     { text = "red: exit 1", noted = 2026-11-30 14:20:06+00:00, task = "T-0972" },
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main at 041149b0 on 2026-12-01: pyproject.toml and uv.lock name version 0.21.0; make wheel printed Successfully built build/dist/flowgraph-0.21.0-py3-none-any.whl and [DONE] wheel built, exit 0; make check printed [DONE] tests passed and [DONE] all checks passed, exit 0."
+on = 2026-12-01 11:03:49+00:00
+
 [criterion]
 given = "main ahead of v0.20.0 by landed behavior, with pyproject.toml and uv.lock naming 0.20.0"
 when = "make wheel is run"

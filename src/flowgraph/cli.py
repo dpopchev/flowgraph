@@ -94,8 +94,9 @@ def run(
     the record through open_git and is committed there. Run in the worktree of a work item, status
     and watch read the record of main, as a run on main does; every other command reads the record
     it is run on. Status lines are cut to the terminal width; without one, as by default, they are
-    whole. Watch writes its frames as it goes, each cut to the terminal height too, and waits
-    between two by wait, which by default returns at once; it exits with 0 once its count is written
+    whole. A command that answers by its exit status, scope, ends with it. Watch writes its frames
+    as it goes, each cut to the terminal height too, and waits between two by wait, which by
+    default returns at once; it exits with 0 once its count is written
     or Ctrl-C ends it. The configuration of the record is read through load_config before any
     command runs, the defaults by default; one that is refused fails with 2, whatever the command,
     and so does a record whose relation names nothing or closes a cycle, checked as the worktrees
@@ -165,7 +166,7 @@ def run(
             write(said.out)
             if said.warning:
                 write_error(said.warning)
-            return 0
+            return said.status
         case NotFound() | GivenMissing() | NamedMissing() as missing:
             write_error(f"{parser.format_usage()}fgraph: error: {why_missing(missing)}\n")
             return 2

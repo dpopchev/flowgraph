@@ -18,6 +18,7 @@ READS = (
     "terms",
     "graph",
     "goal",
+    "scope",
     "context",
     "mcp",
 )

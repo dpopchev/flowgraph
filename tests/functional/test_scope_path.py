@@ -17,7 +17,6 @@ from flowgraph.cli import open_files, open_git, read_config, run
 
 pytestmark = pytest.mark.functional
 
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0189: fgraph has no scope command")
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 TITLE = "Raise the Stories fgraph lists from 0 to 1"
@@ -126,33 +125,27 @@ class TestAPathAskedInTheWorktreeOfAStartedTask:
     def worktree(self, tmp_path: Path) -> Path:
         return started_task(tmp_path)
 
-    @XFAIL
     def test_a_path_the_task_names_is_in_and_says_nothing(self, worktree: Path) -> None:
         assert scope(worktree, "src/named.py") == Outcome(0, "", "")
 
-    @XFAIL
     def test_a_path_the_task_does_not_name_is_out_with_one_line(self, worktree: Path) -> None:
         said = "fgraph: other.txt is out of the brief: T-0001 of S-0001 does not name it\n"
         assert scope(worktree, "other.txt") == Outcome(1, "", said)
 
-    @XFAIL
     def test_run_on_main_the_absolute_path_of_a_named_file_of_the_worktree_is_in(
         self, worktree: Path, tmp_path: Path
     ) -> None:
         assert scope(tmp_path / "project", worktree / "src/named.py").status == 0
 
-    @XFAIL
     def test_run_on_main_the_absolute_path_of_another_file_of_the_worktree_is_out(
         self, worktree: Path, tmp_path: Path
     ) -> None:
         assert scope(tmp_path / "project", worktree / "other.txt").status == 1
 
-    @XFAIL
     def test_a_path_git_ignores_is_in(self, worktree: Path) -> None:
         (worktree / ".gitignore").write_text("local/\n", encoding="utf-8")
         assert scope(worktree, "local/notes.txt").status == 0
 
-    @XFAIL
     def test_a_path_outside_the_repository_is_out(self, worktree: Path, tmp_path: Path) -> None:
         outside = scope(worktree, tmp_path / "outside.txt")
         ending = " is out of the brief: it is in no work tree of the repository\n"
@@ -167,14 +160,12 @@ class TestAPathAskedInTheWorktreeOfAStartedTask:
         ) == before
 
 
-@XFAIL
 def test_a_work_item_with_no_started_task_puts_every_path_out(tmp_path: Path) -> None:
     worktree = started_task(tmp_path, start_task=False)
     said = "fgraph: src/named.py is out of the brief: S-0001 has no started Task\n"
     assert scope(worktree, "src/named.py") == Outcome(1, "", said)
 
 
-@XFAIL
 def test_a_path_of_the_checkout_of_main_is_out_under_the_branch_mode(tmp_path: Path) -> None:
     started_task(tmp_path)
     said = (
@@ -183,12 +174,10 @@ def test_a_path_of_the_checkout_of_main_is_out_under_the_branch_mode(tmp_path: P
     assert scope(tmp_path / "project", "src/named.py") == Outcome(1, "", said)
 
 
-@XFAIL
 def test_under_the_trunk_a_path_the_started_task_names_is_in(tmp_path: Path) -> None:
     assert scope(trunk_task(tmp_path), "src/named.py").status == 0
 
 
-@XFAIL
 def test_under_the_trunk_a_path_no_started_task_names_is_out(tmp_path: Path) -> None:
     said = "fgraph: other.txt is out of the brief: no started Task names it\n"
     assert scope(trunk_task(tmp_path), "other.txt") == Outcome(1, "", said)

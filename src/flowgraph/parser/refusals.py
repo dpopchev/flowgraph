@@ -4,6 +4,7 @@ from flowgraph.about.document import AboutFormatError
 from flowgraph.about.through import AboutThroughError
 from flowgraph.brief.document import BriefFormatError
 from flowgraph.brief.not_named import NotNamedError
+from flowgraph.brief.path_scope import PathScopeError
 from flowgraph.context import ContextBudgetError
 from flowgraph.criterion import (
     CommitError,
@@ -169,6 +170,7 @@ REFUSED = (
     BriefFormatError,
     ShowFormatError,
     NotNamedError,
+    PathScopeError,
     GoalDriverError,
     EmptyGoalError,
     GoalHoursError,

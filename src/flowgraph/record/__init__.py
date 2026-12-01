@@ -49,6 +49,7 @@ from flowgraph.record.location import (
     locate,
     no_name,
     why_missing,
+    why_no_record,
 )
 
 __all__ = [
@@ -90,4 +91,5 @@ __all__ = [
     "no_name",
     "read_config",
     "why_missing",
+    "why_no_record",
 ]

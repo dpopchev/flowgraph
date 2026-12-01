@@ -1959,7 +1959,12 @@ and its merge tool.
   git work tree read nothing, so a record outside git is located as before. A
   key that names no directory exits 2 with `fgraph: error: git config
   fgraph.record names <path>, which is no directory -- run fgraph init, or name
-  another with git config fgraph.record PATH`. Worktrees share the
+  another with git config fgraph.record PATH`. A `--dir` that holds no record
+  -- no `config.toml` and no `items` directory -- exits 2 with `fgraph: error:
+  --dir <path> holds no record: no config.toml and no items in it`, run before
+  the configuration is loaded, so nothing is read or written; a record found by
+  name or by the key is not asked; init alone runs with a directory that holds
+  none; the Bug B-0054. Worktrees share the
   configuration of their clone and each reads the folder under its own top, so a
   tracked record is the directory at the same path inside each worktree, as the
   bullets on the Task ids and on status already say, while a folder git ignores

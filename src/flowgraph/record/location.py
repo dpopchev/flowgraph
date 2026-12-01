@@ -92,6 +92,11 @@ def locate(
     return NotFound(cwd, NAMES)
 
 
+def why_no_record(path: Path) -> str:
+    """The words after `fgraph: error:` for a --dir that holds no record."""
+    return f"--dir {path} holds no record: no config.toml and no items in it"
+
+
 def why_missing(missing: Missing) -> str:
     """The words after `fgraph: error:` for a record that was not found."""
     match missing:

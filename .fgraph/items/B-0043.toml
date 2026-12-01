@@ -13,39 +13,51 @@ expected = "a refusal or a warning that names the ignore rule and the lines that
 
 [[tasks]]
 id = "T-0962"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_ignored_record_warning.py, failing on the expected of B-0043"
 description = "One new file, no source change: tests/functional/test_ignored_record_warning.py (new, about 140 lines), functional as its pytestmark, one assert per test, on a real git repository in tmp_path, run as tests/functional/test_ignored_record.py runs it: copy its NOW, CRITERION, ADD_STORY, IDENTITY, Outcome, fgraph, git and the autouse environment fixture; run fgraph init as tests/functional/test_init_record.py runs it (make_dir=Path.mkdir) but with the real open_git, and without making the record first. Fixtures: accidental = a repository on main whose .gitignore holds the two lines * and !.gitignore, committed as its first commit; deliberate = the same with the one line .fgraph; excluded = the first commit of an empty .gitignore and the line /.fgraph written to .git/info/exclude. WARNING = 'fgraph: warning: nothing committed: {record} is ignored by git by the rule * of .gitignore:1' and a newline, the record formatted as the path of .fgraph under the checkout, as tests/functional/test_start_branch.py formats the warning no branch made. XFAIL = pytest.mark.xfail(strict=True, reason='B-0043: a write of a record git ignores by accident says nothing'). Red tests under XFAIL, on accidental: fgraph init has (status, err) == (0, WARNING); fgraph add story on a record made by hand (a config.toml holding [development] enabled = false) has (status, err) == (0, WARNING). Guards, no mark: on accidental the add says added S-0001 alone on the output and git rev-list --count HEAD stays 1; on deliberate and on excluded the err of the add is empty; on accidental with a config.toml holding [git] commit = false the err of the add is empty. Reproduced on 2026-11-30 by the earlier planner: in such a repository fgraph init, fgraph config set git.commit true and fgraph add story each exited 0 and printed their line alone, and git log showed the first commit alone. See each marked test fail under --runxfail on its err, none on the arrangement. Existing tests: none changes; if one fails, stop and say which. Out of bounds: every source file, every other test file, the docs."
 check = "uv run pytest tests/functional/test_ignored_record_warning.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_ignored_record_warning.py"
 expected_output = "created: tests/functional/test_ignored_record_warning.py states that in a git repository whose committed .gitignore holds * and !.gitignore, fgraph init and fgraph add story exit 0, commit nothing and write on the error output fgraph: warning: nothing committed: <record> is ignored by git by the rule * of .gitignore:1; and, as guards, that a rule naming the record itself (.fgraph in .gitignore, /.fgraph in .git/info/exclude) and git.commit = false warn of nothing; each red test under a strict xfail naming B-0043"
 created = 2026-11-30 12:52:55+00:00
+started = 2026-12-01 04:48:45+00:00
+completed = 2026-12-01 04:57:52+00:00
+commit = "0a35d84bc1b680f7ebc1baea269d214548501861"
 
 [[tasks]]
 id = "T-0963"
-state = "backlog"
+state = "completed"
 title = "Add src/flowgraph/development/ignore_git.py: the rule git ignores a path by, and whether it names the record itself"
 description = "Two new files: src/flowgraph/development/ignore_git.py (new, about 50 lines) and tests/development/commit/test_ignore_rule.py (new, about 110 lines). It is a module of its own because src/flowgraph/development/git.py is at 239 of the 250 lines make lines holds; it is shaped as src/flowgraph/development/history_git.py, one git read through run_git of src/flowgraph/development/git_command.py or subprocess.run with check=False as ignores of src/flowgraph/development/git.py does (git check-ignore exits 1 when nothing ignores the path). (1) IgnoreRule, a frozen dataclass: source (str, as git prints it, .gitignore or .git/info/exclude from the top), line (int) and pattern (str). (2) ignore_rule(work_tree: Path, path: Path) -> IgnoreRule | None, an adapter: git check-ignore -v --no-index -- <path resolved>, run in the work tree; the line git prints is source:line:pattern, a tab, the path (seen on 2026-11-30: .gitignore:1:* then the path); None on exit 1; GitError naming the command on an exit above 1. (3) names_itself(rule: IgnoreRule, record: Path, top: Path) -> bool, a view: the pattern with one leading slash and one trailing slash removed equals the name of the record directory, or its path from the top as posix. Red first: tests/development/commit/test_ignore_rule.py, edge for the adapter on a real git in tmp_path (identity from the environment and no git config, as tests/development/commit/test_touched_path.py arranges it): the rule of a .gitignore of * and !.gitignore is IgnoreRule('.gitignore', 1, '*'); the rule of a .gitignore holding .fgraph is IgnoreRule('.gitignore', 1, '.fgraph'); a line of .git/info/exclude is read with that source; a path nothing ignores gives None. Model for the view, parametrized: the patterns .fgraph, /.fgraph, and .fgraph with a trailing slash name the record .fgraph under the top; *, .* and ** do not; a record named .dpopchev is named by its own name. Existing tests: none changes. Out of bounds: src/flowgraph/development/git.py and src/flowgraph/development/commit.py (the next Task wires it), every other file of src and tests, the docs."
 check = "uv run pytest tests/development/commit/test_ignore_rule.py -q -p no:cacheprovider && make lines && uv run pyright"
 expected_output = "created: src/flowgraph/development/ignore_git.py holds IgnoreRule (its source, its line and its pattern), the adapter ignore_rule(work_tree, path) that reads git check-ignore -v --no-index and gives the rule or None, and the view names_itself(rule, record, top), true when the pattern without one leading and one trailing slash is the name of the record directory or its path from the top; tests/development/commit/test_ignore_rule.py states both"
 created = 2026-11-30 12:53:27+00:00
+started = 2026-12-01 04:58:04+00:00
+completed = 2026-12-01 05:07:45+00:00
+commit = "f5cd71a98d8f9fe47fbb08eb9f84eaea9983faf4"
 
 [[tasks]]
 id = "T-0964"
-state = "backlog"
+state = "completed"
 title = "Warn after a write of a record git ignores by a rule that does not name it: commit_written of src/flowgraph/development/commit.py and the init of src/flowgraph/cli.py"
 description = "Four files: src/flowgraph/development/commit.py (196 lines on 2026-11-30), src/flowgraph/cli.py (239 lines; this adds 2), tests/development/commit/test_commit_warning.py (new, about 90 lines: tests/development/commit/test_commit_written.py is at 250 lines and is not grown), tests/functional/test_ignored_record_warning.py. (1) src/flowgraph/development/commit.py: WorkTree gains the field ignore_rule: Callable[[Path], IgnoreRule | None], last, with a default that names no rule (as _ignores_nothing does for ignores), so every fake WorkTree of the tests stays as it is; open_git binds partial(ignore_git.ignore_rule, top). In commit_written, when config.git.commit is true and work_tree.ignores(record), the rule is read; when there is one and names_itself is false, the Said it returns carries the warning 'fgraph: warning: nothing committed: {record} is ignored by git by the rule {pattern} of {source}:{line}' and a newline, with the branch line of a start too; with git.commit false, a rule that names the record, or no rule, nothing more is said. Its module docstring and the docstring of commit_written say so. (2) src/flowgraph/cli.py: grep -n 'write(made.out)' src/flowgraph/cli.py finds the init path; it writes made.warning on the error output when there is one, as the path of every other command does (grep -n 'if said.warning' src/flowgraph/cli.py). init_record of src/flowgraph/record/init.py already returns the Said of commit_written and is not changed. Red first: tests/development/commit/test_commit_warning.py, command, with a fake WorkTree built as in tests/development/commit/test_commit_written.py (its RECORD, TOP, store, tree; ignores true for the record): a write whose rule is IgnoreRule('.gitignore', 1, '*') says its line and the warning; one whose rule is IgnoreRule('.gitignore', 1, '.fgraph') says no warning; one with the commits off says no warning and reads no rule; a start on the trunk with the accidental rule says its branch line and the warning. tests/functional/test_ignored_record_warning.py: remove XFAIL and its marks. See the new tests and the marked ones (under --runxfail) fail first, then the code. Existing tests: none changes; if one fails, stop and say which (tests/functional/test_ignored_record.py, tests/functional/test_ignored_record_branch.py, tests/functional/test_named_record.py, tests/functional/test_complete_commit_held.py and tests/functional/test_complete_named_files.py each ignore the record by a rule that names it, so they stay without a warning). Out of bounds: src/flowgraph/development/git.py, src/flowgraph/record/init.py, src/flowgraph/development/land.py, every other file of src and tests, the docs."
 check = "uv run pytest tests/functional/test_ignored_record_warning.py tests/functional/test_ignored_record.py tests/functional/test_ignored_record_branch.py tests/functional/test_named_record.py tests/functional/test_init_record.py tests/functional/test_start_branch.py tests/development/commit tests/record/init -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_ignored_record_warning.py && grep -q ignore_rule src/flowgraph/development/commit.py && grep -q made.warning src/flowgraph/cli.py && make lines && uv run pyright"
 expected_output = "changed: WorkTree of src/flowgraph/development/commit.py gains ignore_rule, bound by open_git to ignore_rule of src/flowgraph/development/ignore_git.py; commit_written, when git.commit is true and git ignores the record by a rule that does not name it, says the line fgraph: warning: nothing committed: <record> is ignored by git by the rule <pattern> of <source>:<line> as its warning; fgraph init writes that warning on the error output in src/flowgraph/cli.py; tests/development/commit/test_commit_warning.py states it; no xfail mark is left in tests/functional/test_ignored_record_warning.py"
 created = 2026-11-30 12:53:57+00:00
+started = 2026-12-01 05:07:59+00:00
+completed = 2026-12-01 05:19:58+00:00
+commit = "89f5ccf61b0cbeb8030f6d1c88c7dabb61f77d11"
 
 [[tasks]]
 id = "T-0965"
-state = "backlog"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say a write of a record git ignores by a rule that does not name it warns"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Keep the words is ignored by git by the rule on one line in each file. README.md: grep -n 'every write is made with no commit and no warning' README.md finds the passage: a rule that names the record itself (its name, with or without a leading or a trailing slash) leaves every write uncommitted with no warning, as before; a rule that ignores it without naming it, as * with !.gitignore, makes every write, fgraph init included, say on the error output fgraph: warning: nothing committed: /src/project/.fgraph is ignored by git by the rule * of .gitignore:1, while git.commit is true; add that example. docs/domain-model.md: grep -n 'is written without a commit and without a warning, the' docs/domain-model.md finds the bullet of the decision of 2026-11-21: rewrite it as narrowed by the decision of 2026-11-30 on B-0043, naming the warning, its rule read by git check-ignore -v (src/flowgraph/development/ignore_git.py) and the case of git.commit = false, which stays silent; the next bullet (grep -n 'is written the' docs/domain-model.md near it, the record whose configuration holds commit = false) stays true. If grep -n 'without a warning' of the two files finds another line about a record git ignores that the change makes false, make it true and say so. Out of bounds: every source and test file."
 check = "grep -q 'is ignored by git by the rule' README.md && grep -q 'is ignored by git by the rule' docs/domain-model.md && ! grep -q 'is written without a commit and without a warning, the' docs/domain-model.md"
 expected_output = "changed: README.md, in the passage of a record git ignores, and docs/domain-model.md, in the bullet of the decision of 2026-11-21, say a rule that names the record itself keeps it uncommitted without a warning, while a rule that does not (as * with !.gitignore) has every write, init included, warn with fgraph: warning: nothing committed: <record> is ignored by git by the rule <pattern> of <source>:<line> (B-0043, the decision of 2026-11-30)"
 created = 2026-11-30 12:54:29+00:00
+started = 2026-12-01 05:20:12+00:00
+completed = 2026-12-01 05:29:05+00:00
+commit = "b8cd937013af22e75153f7c370f7c792283db526"
 
 [[knowledge]]
 kind = "finding"
@@ -78,3 +90,23 @@ supersedes = [
     "B-0043#1",
     "B-0043#2",
 ]
+
+[[progress]]
+text = "red: exit 1 (--runxfail: both marked tests fail on err '' != the warning)"
+noted = 2026-12-01 04:49:39+00:00
+task = "T-0962"
+
+[[progress]]
+text = "red: exit 2 (module absent, tests error on import)"
+noted = 2026-12-01 04:59:44+00:00
+task = "T-0963"
+
+[[progress]]
+text = "red: exit 1 (10 failed without the source change)"
+noted = 2026-12-01 05:09:52+00:00
+task = "T-0964"
+
+[[progress]]
+text = "red: exit 1 (README.md and docs/domain-model.md held no 'is ignored by git by the rule' line)"
+noted = 2026-12-01 05:21:33+00:00
+task = "T-0965"

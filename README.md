@@ -3515,10 +3515,19 @@ fgraph add story "Raise the Stories fgraph lists under Backlog from 0 to 1" \
 # fgraph: error: /src/project/.fgraph is being written by another fgraph: run the command again
 ```
 
-A record git ignores is written without a commit. When a rule of `.gitignore`
-names the record, every write is made with no commit and no warning. With the
-development on, a start still makes the branch of the Story, at the commit
-`main` is on:
+A record git ignores is written without a commit. When a rule names the record
+itself, in `.gitignore` or in `.git/info/exclude` (its name, with or without a
+leading or a trailing slash), every write is made with no commit and no
+warning. A rule that ignores the record without naming it, as `*` with
+`!.gitignore`, makes every write, `fgraph init` included, say on the error
+output, while `git.commit` is true, the line that follows (B-0043):
+
+```text
+fgraph: warning: nothing committed: /src/project/.fgraph is ignored by git by the rule * of .gitignore:1
+```
+
+With the development on, a start still makes the branch of the Story, at the
+commit `main` is on:
 
 ```sh
 echo ".fgraph/" >> .gitignore

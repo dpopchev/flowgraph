@@ -3272,9 +3272,17 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   without a warning; only a start of a work item with the development on
   warns, that no branch was made. A write refused makes no commit and no
   branch.
-- A record git ignores is written without a commit and without a warning, the
-  developer's decision of 2026-11-21. The record is ignored when a rule git
-  reads names its directory, whether or not git still tracks a file of it.
+- A record git ignores is written without a commit, the developer's decision of
+  2026-11-21, narrowed by the decision of 2026-11-30 on B-0043. The record is
+  ignored when a rule git reads names its directory, whether or not git still
+  tracks a file of it. When the rule names the record itself (its name or its
+  path from the top, with or without a leading or a trailing slash), the write
+  is without a warning. When it does not, as `*` with `!.gitignore`, every
+  write, `fgraph init` included, says on the error output
+  `fgraph: warning: nothing committed: <record>` followed by
+  `is ignored by git by the rule <pattern> of <source>:<line>`; the rule is read by
+  `git check-ignore -v` (`src/flowgraph/development/ignore_git.py`). With
+  `git.commit = false` nothing is warned, whatever the rule.
 - A record whose configuration holds `[git] commit = false` is written the
   same way, without a commit and without a warning: every write takes the
   path of a record git ignores. Its start makes no branch, since its

@@ -13,6 +13,11 @@ progress = [
 ]
 filed_during = "B-0042"
 
+[verified]
+answer = "yes"
+text = "Run on main at 4ab00058, in a throwaway record (git init, fgraph init, development.enabled true, story S-0001 with T-0001, both started in its worktree): `fgraph commit T-0001 --message \"fix: change a (S-0001, T-0001)\"` committed the subject `fix: change a (S-0001, T-0001)` (cited once); `fgraph commit T-0001 --message \"fix: change a again\"` committed `fix: change a again (S-0001, T-0001)` (appended as before)."
+on = 2026-12-01 05:22:35+00:00
+
 [criterion]
 observed = "fgraph commit T-0919 --message 'fix: refuse a text UTF-8 cannot encode before the write (B-0042, T-0919)' commits the subject 'fix: ... (B-0042, T-0919) (B-0042, T-0919)'; on main 670c7253 the subjects of e945f90c and 5bc2ba43 (B-0042) and of B-0034's T-0881 carry the citation twice"
 expected = "the subject cites the work item and Task once: a message that already ends with ' (B-0042, T-0919)' is committed as given, any other message gets the citation appended as today"

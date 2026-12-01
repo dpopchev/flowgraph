@@ -38,6 +38,7 @@ from flowgraph.record.config import (
     settings_text,
 )
 from flowgraph.record.layers import Gate, Gated, Limit, Parallel, Ungated, Unlimited, age_text
+from flowgraph.record.limits import LIMITS_AGENT, LIMITS_STARTED
 from flowgraph.record.listing import (
     STATUS_BACKLOG,
     STATUS_COMPLETED,
@@ -135,6 +136,8 @@ KEYS = (
     Key(DEVELOPMENT_APPROVER, Takes.TEXT, lambda config: config.development.approver.value),
     Key(DELIVERY_PUSH, Takes.TRUTH, lambda config: config.delivery.push),
     Key(DELIVERY_TAG, Takes.TEXT, lambda config: config.delivery.tag.value),
+    Key(LIMITS_STARTED, Takes.COUNT, lambda config: _most(config.limits.started)),
+    Key(LIMITS_AGENT, Takes.COUNT, lambda config: _most(config.limits.agent)),
     Key(ARCHIVE_BOARD, Takes.TEXT, lambda config: _board(config.archive)),
     Key(STATUS_BACKLOG, Takes.COUNT, lambda config: listed_text(config.status.backlog)),
     Key(STATUS_IN_PROGRESS, Takes.COUNT, lambda config: listed_text(config.status.in_progress)),

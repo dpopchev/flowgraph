@@ -13,6 +13,7 @@ EVERY_KEY = (
     'driver = "agent"\nmode = "branch"\nbranch_max = "1d"\napprover = "developer"\n'
     '[delivery]\npush = true\ntag = "feature-close"\n'
     '[archive]\nboard = ".board"\n'
+    "[limits]\nstarted = 2\nagent = 1\n"
     '[status]\nbacklog = 3\nin-progress = 2\ncompleted = "all"\nremoved = 1\n'
     '[watch]\nbuckets = "completed, backlog"\n'
 )
@@ -33,6 +34,8 @@ def test_a_configuration_without_a_key_written_lists_every_key_at_its_default() 
         'development.approver = "agent"\n'
         "delivery.push = false\n"
         'delivery.tag = "none"\n'
+        "limits.started = none\n"
+        "limits.agent = none\n"
         "archive.board = none\n"
         "status.backlog = 1\n"
         'status.in-progress = "all"\n'
@@ -55,6 +58,8 @@ def test_a_configuration_with_every_key_written_lists_each_as_the_file_writes_it
         'development.approver = "developer"\n'
         "delivery.push = true\n"
         'delivery.tag = "feature-close"\n'
+        "limits.started = 2\n"
+        "limits.agent = 1\n"
         'archive.board = ".board"\n'
         "status.backlog = 3\n"
         "status.in-progress = 2\n"

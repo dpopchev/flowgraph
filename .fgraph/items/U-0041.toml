@@ -18,7 +18,7 @@ depends_on = [
 [criterion]
 given = "main with the three questions built, and a synthetic record of 1,500 item files made by a script of the suite"
 when = "a make target asks each question a hundred times in one process"
-then = "it prints the median time of each and fails when one is above BOUND_MS, the bound the developer sets from the first run after U-0047"
+then = "it prints the median time of each and fails when one is above BENCH_MEDIAN_MAX_MS, the bound the developer sets from the first run after U-0047"
 
 [[tasks]]
 id = "T-0823"
@@ -81,6 +81,11 @@ noted = 2026-12-01 11:05:54+00:00
 supersedes = [
     "U-0041#2",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "On the developer's word of 2026-12-01: the make variable BOUND_MS is named BENCH_MEDIAN_MAX_MS, the most milliseconds make bench allows for the median of each question, and its value is set by rule, 1.5 times the slowest median of the first run on 1,500 files, rounded up; T-0827 no longer halts for it. The flag --bound-ms of tests/bench/questions.py (T-0824, completed) stays."
+noted = 2026-12-01 18:07:11+00:00
 
 [[progress]]
 text = "red: exit 1 (6 errors and 1 failure, each NotImplementedError from the synthetic_record stub; the check ran as bash -c)"

@@ -1,11 +1,13 @@
 id = "B-0043"
-state = "started"
+state = "completed"
 title = "Cut the writes of fgraph on a record git ignores that commit nothing and say nothing, while git.commit is true, from every one to none"
 description = "From the inbox note 2026-11-25-claude-limits-against-board-1 of the session of ~/.claude, filed as written; observed with the wheel of v0.20.0. S-0023 made the write without a commit deliberate; this is the silence alone."
 complexity = "medium"
 created = 2026-11-27 12:02:53+00:00
 started = 2026-12-01 04:47:52+00:00
+completed = 2026-12-01 05:29:32+00:00
 agent = "sonnet-b0043"
+commit = "702e6f09"
 
 [criterion]
 observed = "a .gitignore of * and !.gitignore committed, then fgraph init, fgraph config set and fgraph add write the record, exit 0 and commit nothing, with no line saying so; git log --oneline shows no commit of the record"

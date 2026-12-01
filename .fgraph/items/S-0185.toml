@@ -7,6 +7,7 @@ realizes = 2
 complexity = "medium"
 created = 2026-11-27 12:04:58+00:00
 started = 2026-12-01 19:18:36+00:00
+agent = "sonnet-s0185"
 
 [criterion]
 given = "a coordinator on the checkout of main with fgraph mcp served"

@@ -72,3 +72,8 @@ task = "T-0882"
 text = "red: exit 1 (pytest tests/brief/test_path_scope.py: 15 failed on the NotImplementedError stub)"
 noted = 2026-12-01 15:10:58+00:00
 task = "T-0883"
+
+[[progress]]
+text = "red: exit 1 (marks removed: 10 failed in test_scope_path.py, no scope command)"
+noted = 2026-12-01 15:20:48+00:00
+task = "T-0884"

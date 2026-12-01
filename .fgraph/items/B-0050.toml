@@ -85,3 +85,8 @@ supersedes = [
 text = "red: exit 1 (file absent before the Write: pytest found no file); then 2 passed, 4 xfailed"
 noted = 2026-12-01 12:03:04+00:00
 task = "T-0940"
+
+[[progress]]
+text = "red: exit 1 (marks removed: 4 failed, 2 passed in tests/functional/test_land_dirty.py)"
+noted = 2026-12-01 12:28:55+00:00
+task = "T-0941"

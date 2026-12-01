@@ -11,6 +11,11 @@ completed = 2026-12-01 12:42:32+00:00
 agent = "sonnet-s0176"
 commit = "037b99c1"
 
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at f34bc79e (merge 037b99c1) on a scratch record where S-0003 depends on S-0002, which depends on S-0001, none completed: fgraph about S-0003 --through printed `S-0003  title 3`, `waits for (2)`, `S-0002  backlog  title 2  (via S-0003)`, `S-0001  backlog  title 1  (via S-0002)`, exit 0; --format json printed id S-0003, kind story, and waits_for with S-0002 via S-0003 and S-0001 via S-0002, each with bucket backlog and its title, exit 0."
+on = 2026-12-01 12:44:03+00:00
+
 [criterion]
 given = "a record where S-0003 depends on S-0002, which depends on S-0001, none of them completed"
 when = "a user asks fgraph what S-0003 waits for"

@@ -7,6 +7,7 @@ realizes = 2
 complexity = "medium"
 created = 2026-11-27 12:04:58+00:00
 started = 2026-12-01 19:18:36+00:00
+agent = "sonnet-s0185"
 
 [criterion]
 given = "a coordinator on the checkout of main with fgraph mcp served"
@@ -15,48 +16,63 @@ then = "it calls tools for add (feature, story, upkeep, bug, spike, task, term),
 
 [[tasks]]
 id = "T-0889"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_mcp_planning.py, failing on the criterion of S-0185"
 description = "One new file, no source change: tests/functional/test_mcp_planning.py (new), pytestmark = pytest.mark.functional, one assert per test. Shape it as tests/functional/test_mcp_reads.py: copy its Outcome, environment, cli, Record, parsed, replies and result. Two records, each a plain temporary directory holding .fgraph/ (the development off, no git): filed, which the session writes, and twin, which the command line writes with the same moves, so every expectation is what fgraph prints and no line of fgraph is written by hand. MOVES, in order, each a tool, its arguments without the directory, and the argv of the same move on the command line, both written out by hand (the argv is never built from the module under test): add_term {name gate, means 'a check before a landing'}; add_feature {title 'a feature title', criterion ['a developer sees it']}; add_story {title 'the first story', given 'a state', when 'an action', then another, parent F-0001, realizes '1', complexity low, about [gate]}; add_upkeep {title 'an upkeep title', given, when, then}; add_bug {title 'a bug title', observed 'it fails', expected 'it holds'}; add_spike {title 'a spike title', hypothesis 'Can one file hold it?'}; add_task {title 'a task title', parent S-0001, output 'changed: gate.py'} (no check: fgraph refuses one with the development off); add_story {title 'the second story', given, when, then}, which is S-0002; amend {id S-0002, title 'the second story renamed'}; reorder {id S-0002, before U-0001}; remove {id B-0001, reason 'not a bug'}. Then two refused calls: remove {id S-0009, reason gone}, and add_story {title 'no criterion'} with no given. The session: fgraph mcp run as one process in filed, its messages written whole on stdin and closed (timeout 120): id 0 initialize, the notification notifications/initialized, id 1 tools/list, ids 2 to 14 the thirteen calls in that order, each with directory filed. The twin: each argv of MOVES run by cli in twin, its Outcome kept, then remove S-0009 --reason gone. XFAIL = pytest.mark.xfail(strict=True, reason='S-0185: fgraph mcp serves no planning move'), each mark written @XFAIL. Red tests under XFAIL: the ten names are among those reply 1 lists; parametrized over the eleven moves, the content of its reply == one text, what its argv printed in twin; fgraph status --format json of filed prints what it prints of twin; the reply of remove S-0009 has isError true; its content == one text, the last line of the error output of that command in twin; the content of the add_story with no given == one text, the arguments of add_story are refused: given: Field required; each of the ten tools listed holds directory in the required of its inputSchema. Guards, no mark: every argv of MOVES exits 0 in twin; the status of twin lists S-0002 under the title 'the second story renamed' (the twin holds a plan); the session exits 0. See each marked test fail under --runxfail: a call of a tool the server does not hold is answered -32602, Unknown tool: add_term, and has no result. Existing tests: none changes; if one fails, stop and say which. Out of bounds: every file under src/, every other test file, README.md, docs/."
 check = "uv run pytest tests/functional/test_mcp_planning.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_mcp_planning.py"
 expected_output = "created: tests/functional/test_mcp_planning.py states that fgraph mcp lists add_feature, add_story, add_upkeep, add_bug, add_spike, add_task, add_term, amend, remove and reorder, that a plan filed through them answers each call with the line the command prints and leaves the record fgraph status --format json prints for the same plan filed on the command line, and that a refusal comes back as its one line. Each red test carries a strict xfail naming S-0185"
 created = 2026-11-30 09:28:14+00:00
+started = 2026-12-01 19:20:20+00:00
+completed = 2026-12-01 19:37:34+00:00
+commit = "a5054805a0d934a21a2386cda6b32c3f4f450ed2"
 
 [[tasks]]
 id = "T-0890"
-state = "backlog"
+state = "completed"
 title = "Add src/flowgraph/mcp/adds.py: the seven tools that add an item, one per kind, each the argv of fgraph add of that kind"
 description = "Two new files. (1) src/flowgraph/mcp/adds.py (new, about 200 lines; make lines holds 250: shorten a description before the module passes it, and if it still does, stop and say so). Its docstring: the adds of fgraph mcp, the tools a coordinator files a plan by; one tool per kind, since each kind takes its own arguments and the input schema of a tool is one object; each is fgraph add of that kind run in the directory the call names and written where fgraph writes it -- a work item, a Feature and a term on main, a Task of a started work item in its worktree. The arguments are pydantic models on ToolArguments of src/flowgraph/mcp/tools.py, so directory stays an argument of every tool (the constraint of S-0185) and an argument the command does not take is refused; each is named as its option with _ for -, a text as str, an optional one as str | None = None, an option given once per value as list[str], empty by default, each with a Field description in the words of the help of src/flowgraph/parser/add.py. add_story and add_upkeep: title, given, when, then; add_bug: title, observed, expected; add_spike: title, hypothesis; these four also description, parent, realizes, complexity, depends_on, filed_during, amends and about. add_feature: title, criterion (a list of at least one), description, about. add_task: title, parent, output, check, description. add_term: name, means. The argv: [add, KIND], then each option given as --option=value, a list once per value in its order, then --, then the title or the name: a text that starts with a dash is kept (seen on 2026-11-30 in a directory with no record: fgraph add story --given=a --when=b --then=c -- -x passes the parser, and the same title before the options, without --, is refused as a missing TITLE). No argument confirms a plan, and none is added that the command does not take. ADD_TOOLS holds the seven in the order feature, story, upkeep, bug, spike, task, term, each description saying what it adds and where it is run. (2) tests/mcp/adds/test_add_tools.py (new, its folder too), pytestmark = pytest.mark.view, shaped as tests/mcp/moves/test_move_tools.py (tool(name) and argv(name, **arguments) through command_of), one assert each: the seven names in order; the argv of each kind given its required arguments alone; a story given every relation passes each as its option; depends_on and about are given once per value in their order; a feature of two criteria gives --criterion= twice; a feature of no criterion is refused; a task with a check and one without; a title that starts with a dash is the last word, after --; a story with no given is refused with the arguments of add_story are refused: given: Field required; an argument no add takes (approved) is refused as an extra input; every tool holds directory in its required. Red first: the tests seen failing on the missing module, then typed stubs, then the models and the argv. Nothing serves the tools yet: tests/functional/test_mcp_planning.py keeps its marks and is not run here. Existing tests: none changes. Out of bounds: src/flowgraph/mcp/stdio.py, tools.py, protocol.py, moves.py, reads.py, closing.py, src/flowgraph/parser/, every other file of src/ and of tests/, the docs."
 check = "test -f tests/mcp/adds/test_add_tools.py && uv run pytest tests/mcp -q -p no:cacheprovider && grep -q '^ADD_TOOLS' src/flowgraph/mcp/adds.py && make lines && uv run pyright"
 expected_output = "created: src/flowgraph/mcp/adds.py holds ADD_TOOLS -- add_feature, add_story, add_upkeep, add_bug, add_spike, add_task and add_term -- each with directory and the arguments of fgraph add of its kind, building its argv with every option as --option=value and the title or the name after --; created: tests/mcp/adds/test_add_tools.py states the argv of each and the arguments refused. Nothing serves them yet and every command prints what it printed"
 created = 2026-11-30 09:28:49+00:00
+started = 2026-12-01 19:37:37+00:00
+completed = 2026-12-01 19:52:44+00:00
+commit = "7ae5cc638df910f82041a75f3cebe9fc6e4dbef1"
 
 [[tasks]]
 id = "T-0891"
-state = "backlog"
+state = "completed"
 title = "Add src/flowgraph/mcp/planning.py: the tools amend, remove and reorder, each the argv of its command"
 description = "Two new files. (1) src/flowgraph/mcp/planning.py (new, about 120 lines; make lines holds 250). Its docstring: the planning moves of fgraph mcp beside the adds (src/flowgraph/mcp/adds.py): amend, remove and reorder, each the command of its name run in the directory the call names and written where fgraph writes it; a text is given as --option=value, as src/flowgraph/mcp/moves.py explains. Reuse ItemArguments of src/flowgraph/mcp/moves.py for the directory and the id, as src/flowgraph/mcp/closing.py does. amend: id, and each option of src/flowgraph/parser/amend.py, all optional -- title, description, output, check, complexity, given, when, then, observed, expected, hypothesis, parent, realizes and deviation as str | None = None; criterion, depends_on and about as list[str], empty by default, given once per value, the word none taking them away as on the command line. remove: id, reason and superseded_by, both optional (fgraph says in its own line what a remove lacks). reorder: id and before, both required. The argv: [amend, ID, each option given as --option=value], [remove, ID, ...], [reorder, ID, --before=ID]. No tool takes an argument its command does not take. PLANNING_TOOLS = (amend, remove, reorder), each description in the words of the help of its command (src/flowgraph/parser/amend.py, src/flowgraph/parser/item_commands.py). (2) tests/mcp/planning/test_planning_tools.py (new, its folder too), pytestmark = pytest.mark.view, shaped as tests/mcp/closing/test_closing_tools.py, one assert each: the three names in order; an amend of a title runs [amend, S-0001, --title=...]; an amend of a criterion of a Feature gives --criterion= once per text; an amend of depends_on none gives --depends-on=none; an amend of a Task gives --output= and --check=; an amend with its deviation gives --deviation=; a text that starts with a dash is kept as the value; an amend given nothing but the id runs [amend, S-0001] (fgraph refuses it in its own line); a remove with a reason; a remove superseded by an id; a reorder runs [reorder, S-0002, --before=S-0001]; a reorder with no before is refused with the arguments of reorder are refused: before: Field required; every tool holds directory and id in its required. Red first: the tests seen failing on the missing module, then typed stubs, then the models and the argv. Existing tests: none changes. Out of bounds: src/flowgraph/mcp/stdio.py, tools.py, protocol.py, moves.py, reads.py, closing.py, adds.py, src/flowgraph/parser/, every other file of src/ and of tests/, the docs."
 check = "test -f tests/mcp/planning/test_planning_tools.py && uv run pytest tests/mcp -q -p no:cacheprovider && grep -q '^PLANNING_TOOLS' src/flowgraph/mcp/planning.py && make lines && uv run pyright"
 expected_output = "created: src/flowgraph/mcp/planning.py holds PLANNING_TOOLS -- amend, remove and reorder -- each with directory, the id and the options of its command, given as --option=value; created: tests/mcp/planning/test_planning_tools.py states the argv of each and the arguments refused. Nothing serves them yet and every command prints what it printed"
 created = 2026-11-30 09:29:19+00:00
+started = 2026-12-01 19:52:47+00:00
+completed = 2026-12-01 20:04:49+00:00
+commit = "584ebe3a122e1e057e3c0c45481477146c388e6a"
 
 [[tasks]]
 id = "T-0892"
-state = "backlog"
+state = "completed"
 title = "Serve the planning moves: SERVED of src/flowgraph/mcp/stdio.py holds ADD_TOOLS and PLANNING_TOOLS"
 description = "Two files. If grep -n '^ADD_TOOLS' src/flowgraph/mcp/adds.py or grep -n '^PLANNING_TOOLS' src/flowgraph/mcp/planning.py finds nothing, the Tasks before have not landed: stop and say so. (1) src/flowgraph/mcp/stdio.py (113 lines on 2026-11-30): grep -n '^SERVED' src/flowgraph/mcp/stdio.py finds the tuple of the tools served (one line; if it finds none, stop and say so); it gains *ADD_TOOLS and *PLANNING_TOOLS after whatever it holds, imported from flowgraph.mcp.adds and flowgraph.mcp.planning in their sorted places. (2) tests/functional/test_mcp_planning.py: remove XFAIL and every mark. Red first: remove the marks, see the tests fail on Unknown tool, then the tuple; see every test pass. The server lists ten tools more: the tests of the check that read tools/list pick their tools by name and pass before and after (seen on 2026-11-30: no file of tests/ names SERVED or counts the tools listed); if one fails, stop and say which and what it printed. If tests/functional/test_agents.py exists (it does not on 2026-11-30: S-0182 is in Backlog), its guard fails until docs/agents.md names each tool as mcp__fgraph__<name>: add the ten names to the list of that page, the third file of this Task then, and say so. S-0186 changes the same line of SERVED: if it landed first, keep what it added. Out of bounds: src/flowgraph/mcp/adds.py, planning.py, tools.py, protocol.py and the other modules of src/flowgraph/mcp/, src/flowgraph/parser/, every other file of src/ and of tests/, README.md, docs/domain-model.md."
 check = "uv run pytest tests/mcp tests/functional/test_mcp_planning.py tests/functional/test_mcp_status.py tests/functional/test_mcp_reads.py tests/functional/test_mcp_moves.py tests/functional/test_mcp_closing.py tests/functional/test_mcp_claim.py tests/functional/test_mcp_commit.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_mcp_planning.py && grep -q 'ADD_TOOLS' src/flowgraph/mcp/stdio.py && grep -q 'PLANNING_TOOLS' src/flowgraph/mcp/stdio.py && make lines && uv run pyright"
 expected_output = "changed: SERVED of src/flowgraph/mcp/stdio.py holds ADD_TOOLS and PLANNING_TOOLS after the tools it held, so fgraph mcp lists and runs the ten planning moves; no xfail mark is left in tests/functional/test_mcp_planning.py; every tool served before answers what it answered"
 created = 2026-11-30 09:29:49+00:00
+started = 2026-12-01 20:04:51+00:00
+completed = 2026-12-01 20:22:45+00:00
+commit = "d5aeed496e20efe7a735f1c7523b9fc8e26b476c"
 
 [[tasks]]
 id = "T-0893"
-state = "backlog"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say a coordinator files a plan through the tools of fgraph mcp"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Keep add_story, ADD_TOOLS and PLANNING_TOOLS each whole on a line: the check greps them. Write what the modules hold when this Task runs: read src/flowgraph/mcp/adds.py and src/flowgraph/mcp/planning.py first. README.md: grep -n 'no tool of fgraph mcp takes the approval of a landing' README.md finds the sentence that ends the prose on fgraph mcp (one line on 2026-11-30; if it finds nothing, stop and say so); after it, before the sh block: a coordinator files a plan with no shell through the adds, one tool per kind -- add_feature, add_story, add_upkeep, add_bug, add_spike, add_task and add_term -- and through amend, remove and reorder; each takes the options of its command as arguments, an option given several times as a list, and is called in the directory fgraph writes that move in. docs/domain-model.md: grep -n 'CLOSING_TOOLS' docs/domain-model.md finds the end of the paragraph of S-0160 in Tools over stdio (if it finds nothing, stop and say so); after that paragraph and before the heading '### Wire', a paragraph: S-0185 adds the planning moves; the arguments of each tool; add is seven tools, since the input schema of a tool is one object and each kind takes its own arguments, so the tool per command of Answer is a tool per kind here; every option is given as --option=value and the title or the name after --, so a text that starts with a dash is kept; each is written where its command run in the directory of the call writes it (Who writes what); no tool confirms a plan -- the developer agrees a plan before the first add, outside fgraph; the tools are ADD_TOOLS of src/flowgraph/mcp/adds.py and PLANNING_TOOLS of src/flowgraph/mcp/planning.py. S-0186 adds its own sentences after the same two anchors: keep them if they are there. Out of bounds: every file under src/ and tests/, every other file of docs/."
 check = "grep -q 'add_story' README.md && grep -q 'add_story' docs/domain-model.md && grep -q 'ADD_TOOLS' docs/domain-model.md && grep -q 'PLANNING_TOOLS' docs/domain-model.md"
 expected_output = "changed: README.md, in the passage on fgraph mcp, and docs/domain-model.md, in Tools over stdio, name the planning moves of fgraph mcp -- add_feature, add_story, add_upkeep, add_bug, add_spike, add_task, add_term, amend, remove and reorder -- their arguments, why add is one tool per kind, and that no tool confirms a plan; docs/domain-model.md names ADD_TOOLS of src/flowgraph/mcp/adds.py and PLANNING_TOOLS of src/flowgraph/mcp/planning.py"
 created = 2026-11-30 09:30:15+00:00
+started = 2026-12-01 20:22:47+00:00
+completed = 2026-12-01 20:34:21+00:00
+commit = "451052390a11d0988d3bd28d91da6a9b108d26fd"
 
 [[knowledge]]
 kind = "finding"
@@ -85,3 +101,38 @@ noted = 2026-11-30 14:11:25+00:00
 supersedes = [
     "S-0185#2",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-0889 of S-0185 compares fgraph show of six items in place of fgraph status --format json of the whole record, on the developer's word of 2026-12-01; B-0066 restores the comparison of status."
+noted = 2026-12-01 21:42:17+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-01 (land with deviation): S-0185 lands with tests/functional/test_mcp_planning.py comparing fgraph show of six items (ITEMS) in place of fgraph status --format json of the whole record, as T-0889 wrote it; B-0066 fixes the order of status and restores that comparison."
+noted = 2026-12-01 21:42:24+00:00
+
+[[progress]]
+text = "red: exit 1 -- the check passes pytest (13 passed, 26 xfailed) but its grep and the 26 marked tests under --runxfail fail (26 failed, 13 passed): Unknown tool, no result"
+noted = 2026-12-01 19:21:32+00:00
+task = "T-0889"
+
+[[progress]]
+text = "red: exit 2 -- tests/mcp/adds failed to collect on the missing module flowgraph.mcp.adds; then on a typed stub raising NotImplementedError: 19 failed, 1 passed"
+noted = 2026-12-01 19:40:12+00:00
+task = "T-0890"
+
+[[progress]]
+text = "red: exit 2 -- tests/mcp/planning failed to collect on the missing module flowgraph.mcp.planning; then on a typed stub raising NotImplementedError: 13 failed, 1 passed"
+noted = 2026-12-01 19:54:08+00:00
+task = "T-0891"
+
+[[progress]]
+text = "red: exit 1 -- with the marks removed and SERVED unchanged, tests/functional/test_mcp_planning.py: 26 failed, 13 passed (Unknown tool); the grep of ADD_TOOLS in stdio.py found nothing"
+noted = 2026-12-01 20:10:39+00:00
+task = "T-0892"
+
+[[progress]]
+text = "red: exit 1 -- the greps of add_story in README.md and the three names in docs/domain-model.md fail"
+noted = 2026-12-01 20:22:54+00:00
+task = "T-0893"

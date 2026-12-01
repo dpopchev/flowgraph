@@ -13,3 +13,9 @@ expected = "fgraph show T-nnnn shows the Task: its work item, title, expected ou
 kind = "decision"
 text = "The developer decided on 2026-12-01 (fgraph show should show tasks as well when asked): fgraph show T-nnnn shows the Task -- candidate A of the myclaude note, not a refusal that names its work item."
 noted = 2026-12-01 16:05:48+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Open from the myclaude note of 2026-12-01: which command the archive line of a real board-1 id names, now that myclaude has no skills/board/scripts/board.py -- the item file under .board/items/, or none."
+noted = 2026-12-01 16:05:51+00:00
+mark = "open"

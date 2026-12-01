@@ -983,6 +983,16 @@ its count and each linked item is one line, its id, its bucket and its title.
   `commit` -- null when only a Task touched it -- `title` and `tasks` with `id`, `commit`
   and `title`). `noted` and `added` are the full ISO time. A write and a refusal stay one
   line, never JSON (the decision of F-0018).
+- `--through` (S-0176) lists in place of the links what is reached through several edges;
+  of a work item, every work item it waits for through depends on, directly or through
+  others, nearest first, each once, with its bucket, its title and `(via ID)`, the work
+  item whose depends on names it. A completed work item is neither listed nor followed,
+  since it holds nothing back; a removed one is listed and followed, as `fgraph start`
+  names it. A Feature, a term or a file is refused, exit 2, in one line: `--through is
+  answered for a work item: F-0001 is not one`. `--format json` prints `id`, `kind`,
+  `title` and `waits_for` (`bucket`, `id`, `title`, `via`). It is read by `waits_through`
+  of `src/flowgraph/relation/model.py`, the shell `src/flowgraph/about/through.py` and the
+  words of `src/flowgraph/about/waits.py`.
 
 ## Brief
 

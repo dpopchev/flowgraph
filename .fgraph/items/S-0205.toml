@@ -1,0 +1,16 @@
+id = "S-0205"
+state = "backlog"
+title = "Cut the lines fgraph status names as able to start that fgraph start refuses for limits.started or limits.agent from every one to none"
+description = "Filed on the developer's word of 2026-12-01 (f41 as drafted), choice (3) of S-0191: its Tasks leave start_limit of src/flowgraph/status/next.py and the can_start of fgraph status counting by development.parallel alone. Its Tasks are written when it is ordered."
+parent = "F-0041"
+complexity = "low"
+created = 2026-12-01 19:32:54+00:00
+depends_on = [
+    "S-0191",
+]
+filed_during = "S-0191"
+
+[criterion]
+given = "a record whose configuration sets limits.started, with as many work items started as the limit"
+when = "the developer runs fgraph status, or fgraph start with no id"
+then = "no line is named as able to start that the start would refuse for limits.started or limits.agent"

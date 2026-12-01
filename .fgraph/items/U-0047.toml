@@ -5,7 +5,7 @@ description = "From the hand-back of sonnet-q0005 on 2026-12-01 (docs/domain-mod
 complexity = "medium"
 created = 2026-12-01 08:48:04+00:00
 started = 2026-12-01 15:49:26+00:00
-agent = "sonnet-u0047"
+agent = "opus-u0047"
 filed_during = "Q-0005"
 
 [criterion]

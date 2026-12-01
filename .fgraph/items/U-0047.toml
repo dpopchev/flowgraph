@@ -10,3 +10,8 @@ filed_during = "Q-0005"
 given = "main after U-0018, where one fgraph status parses each file of this record 4.5 times on average (1,678 parses for 371 files), a show up to 8 and an about up to 16 (5,293 parses for 370 files), measured by Q-0005 on 2026-12-01"
 when = "fgraph status, show and about run on this record and on a synthetic one of 1,759 files"
 then = "each prints the bytes it printed, parses each file of the record at most once, and takes the time Q-0005 measured for the record read once (status 0.54 s, show 0.59 s, about 1.06 s here, best of three)"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-01 (no, so it will be in memory cache): the repeated parses are cut by keeping the parse of each file in memory for the life of one command, nothing written to disk; this narrows decision (4) of U-0018 (no memo of parsed files in the adapter), which does not bar a memo that lives for one command."
+noted = 2026-12-01 09:11:42+00:00

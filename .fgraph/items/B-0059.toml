@@ -1,9 +1,11 @@
 id = "B-0059"
-state = "backlog"
+state = "started"
 title = "Cut the runs of fgraph brief --not-named on a work item whose Tasks are all completed that end in a refusal from every one to none"
 description = "Reported in the hand-back of haiku-b0046 on 2026-12-01. The coordinator checks a hand-back by git diff --stat main...HEAD by hand instead."
 complexity = "low"
 created = 2026-12-01 06:50:51+00:00
+started = 2026-12-01 07:21:28+00:00
+agent = "sonnet-b0059"
 filed_during = "B-0046"
 
 [criterion]

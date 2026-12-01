@@ -9,3 +9,8 @@ filed_during = "B-0046"
 [criterion]
 observed = "in the worktree of B-0046, its three Tasks completed and not landed, fgraph brief B-0046 --not-named refused with 'has no started Task', so the lane and the coordinator could not list a changed file no Task names before the landing"
 expected = "fgraph brief ID --not-named on a work item with no started Task lists the files changed on its branch that no Task of the work item names, none when every one is named"
+
+[[knowledge]]
+kind = "finding"
+text = "Seen again in B-0056 on 2026-12-01 (haiku-b0056): the refusal 'has no started Task' also comes between two Tasks -- after T-0973 completed and before T-0974 started -- not only once every Task is completed. The expected covers it: with no started Task, list the files no Task of the work item names."
+noted = 2026-12-01 07:07:38+00:00

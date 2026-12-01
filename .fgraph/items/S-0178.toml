@@ -97,3 +97,8 @@ task = "T-0815"
 text = "red: exit 1 (pytest tests/term: 8 failed on the NotImplementedError stub, 141 passed; check also fails: no terms_reached body)"
 noted = 2026-12-01 14:22:16+00:00
 task = "T-0816"
+
+[[progress]]
+text = "red: exit 1 (tests/about/test_rules_text.py: 8 failed on the NotImplementedError stubs)"
+noted = 2026-12-01 14:31:42+00:00
+task = "T-0818"

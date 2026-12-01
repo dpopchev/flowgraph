@@ -80,3 +80,8 @@ task = "T-0883"
 text = "red: exit 1 (marks removed: 10 failed in test_scope_path.py, no scope command)"
 noted = 2026-12-01 15:20:48+00:00
 task = "T-0884"
+
+[[progress]]
+text = "red: exit 1 (the greps for fgraph scope and brief/path_scope.py find nothing)"
+noted = 2026-12-01 15:34:19+00:00
+task = "T-0885"

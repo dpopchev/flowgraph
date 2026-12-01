@@ -11,6 +11,15 @@ given = "main after U-0018, where one fgraph status parses each file of this rec
 when = "fgraph status, show and about run on this record and on a synthetic one of 1,759 files"
 then = "each prints the bytes it printed, parses each file of the record at most once, and takes the time Q-0005 measured for the record read once (status 0.54 s, show 0.59 s, about 1.06 s here, best of three)"
 
+[[tasks]]
+id = "T-0984"
+state = "backlog"
+title = "Add tests/functional/test_parse_once.py -> the criterion of U-0047 stated, red under a strict xfail"
+description = "Files: tests/functional/test_parse_once.py (new), its runner modeled on an existing functional test that calls run() with open_files (copy the helpers, do not import them). The modules of flowgraph call tomllib.loads through the module (Q-0005 counted them so), so one monkeypatch of tomllib.loads counts them all. No source change."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_parse_once.py && grep -q 'xfail(strict=True' tests/functional/test_parse_once.py"
+expected_output = "tests/functional/test_parse_once.py runs fgraph status, fgraph show of a Story with Tasks and fgraph about of a term through run() on a record built in tmp_path (a Feature, several Stories with Tasks and relations, two terms related part-of), with tomllib.loads wrapped by monkeypatch to count its calls by the sha256 of the text; one assert per test: each file of the record is parsed at most once in the run; each marked pytest.mark.xfail(strict=True, reason naming U-0047), so the file passes today"
+created = 2026-12-01 09:12:20+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "The developer decided on 2026-12-01 (no, so it will be in memory cache): the repeated parses are cut by keeping the parse of each file in memory for the life of one command, nothing written to disk; this narrows decision (4) of U-0018 (no memo of parsed files in the adapter), which does not bar a memo that lives for one command."

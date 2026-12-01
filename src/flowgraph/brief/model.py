@@ -1,10 +1,10 @@
 """The brief of a work item as plain data, and which lines govern a path its Tasks name."""
 
-import re
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
+from flowgraph.development.named_files import files_not_named
 from flowgraph.knowledge.list import KnowledgeEntry
 from flowgraph.knowledge.model import KnowledgeRow
 from flowgraph.task.model import TaskRow
@@ -51,15 +51,14 @@ class Brief:
 def governing(entries: Iterable[KnowledgeEntry], tasks: Sequence[TaskRow]) -> list[KnowledgeEntry]:
     """The entries that govern a path a Task names, in the order given.
 
-    A path is named when it stands as a whole path in the expected output or the description of
-    a Task: no letter, digit, slash, dot, underscore or hyphen before it, and no letter, digit,
-    slash, underscore or hyphen after it.
+    A path is named by the rule fgraph complete holds a commit to (files_not_named): a word of
+    the title, the expected output or the description of a Task, read as the gate reads it.
     """
-    texts = [part for task in tasks for part in (task.expected_output, task.description)]
-    return [entry for entry in entries if any(_named(path, texts) for path in entry.governs)]
-
-
-def _named(path: str, texts: Iterable[str]) -> bool:
-    """True when one of the texts names the path as a whole path."""
-    whole = re.compile(rf"(?<![\w/.-]){re.escape(path)}(?![\w/-])")
-    return any(whole.search(text) for text in texts)
+    texts = [
+        part for task in tasks for part in (task.title, task.expected_output, task.description)
+    ]
+    return [
+        entry
+        for entry in entries
+        if any(not files_not_named([path], texts) for path in entry.governs)
+    ]

@@ -21,8 +21,16 @@ def task(expected_output: str, description: str = "") -> TaskRow:
     return TaskRow("T-0001", "a title", expected_output, description, "backlog")
 
 
+def titled(title: str, expected_output: str) -> TaskRow:
+    return TaskRow("T-0001", title, expected_output, "", "backlog")
+
+
 def kept(entries: list[KnowledgeEntry], tasks: list[TaskRow]) -> list[str]:
     return [entry.item for entry in governing(entries, tasks)]
+
+
+def kept_for_output(expected_output: str) -> list[str]:
+    return kept([line("S-0001", "src/gate.py")], [task(expected_output)])
 
 
 def test_a_line_governs_when_the_expected_output_of_a_task_names_its_path() -> None:
@@ -55,3 +63,62 @@ def test_a_line_with_one_path_named_among_several_governs() -> None:
 def test_the_lines_keep_the_order_they_were_given_in() -> None:
     entries = [line("S-0002", "src/gate.py"), line("S-0001", "src/gate.py")]
     assert kept(entries, [task("changed: src/gate.py")]) == ["S-0002", "S-0001"]
+
+
+def test_a_line_governs_when_the_title_of_a_task_names_its_path() -> None:
+    assert kept([line("S-0001", "src/gate.py")], [titled("Hold src/gate.py", "an output")]) == [
+        "S-0001"
+    ]
+
+
+def test_a_line_governs_when_the_output_names_its_directory_with_a_trailing_slash() -> None:
+    assert kept_for_output("changed: src/ holds the gate") == ["S-0001"]
+
+
+def test_a_line_governs_when_the_output_names_its_path_with_a_leading_dot_slash() -> None:
+    assert kept_for_output("changed: ./src/gate.py holds the gate") == ["S-0001"]
+
+
+def test_a_line_does_not_govern_a_path_joined_to_an_equals_sign() -> None:
+    assert kept_for_output("changed: --file=src/gate.py holds the gate") == []
+
+
+def test_a_line_does_not_govern_a_path_with_a_suffix() -> None:
+    assert kept_for_output("changed: src/gate.py.bak holds the gate") == []
+
+
+def test_a_line_does_not_govern_a_path_with_a_possessive() -> None:
+    assert kept_for_output("changed: src/gate.py's gate") == []
+
+
+def test_a_line_does_not_govern_a_path_joined_to_another_by_a_pipe() -> None:
+    assert kept_for_output("changed: src/gate.py|src/other.py") == []
+
+
+def test_a_line_does_not_govern_a_path_joined_to_another_by_a_comma() -> None:
+    assert kept_for_output("changed: src/gate.py,src/other.py") == []
+
+
+def test_a_line_does_not_govern_a_path_in_bold_markup() -> None:
+    assert kept_for_output("changed: **src/gate.py** holds the gate") == []
+
+
+def test_a_line_does_not_govern_a_path_in_link_markup() -> None:
+    assert kept_for_output("changed: [src/gate.py](x) holds the gate") == []
+
+
+def test_a_line_does_not_govern_a_path_after_a_colon_of_a_word() -> None:
+    assert kept_for_output("changed: a:src/gate.py holds the gate") == []
+
+
+def test_a_line_does_not_govern_a_path_followed_by_a_colon_and_a_word() -> None:
+    assert kept_for_output("changed: src/gate.py:test holds the gate") == []
+
+
+# Guards: a line number or a test name after the path is cut, so these pass on their first run.
+def test_a_line_governs_when_the_output_names_its_path_with_a_line_number() -> None:
+    assert kept_for_output("changed: src/gate.py:12 holds the gate") == ["S-0001"]
+
+
+def test_a_line_governs_when_the_output_names_its_path_with_a_test_name() -> None:
+    assert kept_for_output("changed: src/gate.py::test_x holds the gate") == ["S-0001"]

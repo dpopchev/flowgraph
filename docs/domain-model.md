@@ -993,10 +993,14 @@ so the brief of a work item that has none of them is exactly the text of `show`:
 - `Terms (n)`: each term the work item, its Feature or a line under `Governed by` is about, with
   its meaning, each once, in that order (S-0163).
 
-A governed path is named by a Task when it stands as a whole path in the expected output or the
-description of the Task: no letter, digit, slash, dot, underscore or hyphen before it, and no
-letter, digit, slash, underscore or hyphen after it. `src/gate.py` is named in `changed:
-src/gate.py holds the gate`, and is not named in `tests/src/gate.py` or in `src/gate.pyi`.
+A governed path is named by a Task by the rule the complete of a Task holds its commit to
+(`files_not_named`, the decision of 2026-11-30 on U-0029, carried to B-0055): a word of the
+title, the expected output or the description that is the path from the top of the repository,
+once the brackets, quotes and punctuation around it and one leading dot-slash are dropped, a
+line number or a test name after a colon cut, or a directory above the path written with a
+trailing slash. A path joined to other text with no space -- after an equals sign, inside
+markup, before a comma -- is not named. `src/gate.py` is named in `changed: src/gate.py holds
+the gate`, and is not named in `tests/src/gate.py` or in `src/gate.pyi`.
 
 `--format json` prints the same as one JSON document, a contract: the keys are sorted, the
 indent is two, the text ends with a newline, a key that holds nothing is `null` and a list that
@@ -1020,8 +1024,9 @@ held to the brief of its own Task at its complete. The files under the directory
 are never listed. The rule is `files_not_named` of `src/flowgraph/development/named_files.py`
 over the title, the expected output and the description, the one `fgraph complete` holds the
 commit of a Task to (S-0142), so a file listed is one the complete refuses once it is committed;
-it is not the rule by which `Governed by` names a path (`_named` of
-`src/flowgraph/brief/model.py`). The worktree is the one git holds for the work item, read from
+`Governed by` names a path by the same rule (`governing` of
+`src/flowgraph/brief/model.py`, the decision of 2026-11-30 on U-0029, carried to B-0055), so a
+line listed there governs a file the complete will take. The worktree is the one git holds for the work item, read from
 main or from the worktree, else the work tree of the record. The read is `not_named_of` of
 `src/flowgraph/brief/not_named.py`, the files listed by `uncommitted_files` of
 `src/flowgraph/development/uncommitted_git.py`. It writes nothing and is not conditioned on
@@ -1832,7 +1837,8 @@ commit, a Task as a work item.
   and of a line number or a test name after a colon, is its path from the top of
   the repository, or is a directory above it written with a trailing slash, so
   `src/a.py:12` and `src/a.py::test_x` name `src/a.py`, as `fgraph brief` reads a
-  governed path (the decision of 2026-11-24 on S-0142). A bare file name names a
+  governed path (the decision of 2026-11-24 on S-0142, and of 2026-11-30 on U-0029 for the
+  whole rule, title included). A bare file name names a
   file at the top alone, a pattern is not read, the check of the Task is not
   part of the brief. Each text is read up to the words `Out of bounds:` alone (the decision of
   2026-11-30 on B-0053), so a file or a directory a Task puts out of bounds after them names no

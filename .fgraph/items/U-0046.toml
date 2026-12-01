@@ -1,0 +1,12 @@
+id = "U-0046"
+state = "backlog"
+title = "Cut the lines of src/flowgraph/work_item/file.py from 246, at the cap of 250, to at most 200, so the work items that add to the file of a work item land without a split of their own"
+description = "On the developer's word of 2026-12-01 (split): T-0626 of S-0122 adds about 19 lines to file.py and is blocked at 265. This step lands first; S-0122 then takes main into its branch and commits T-0626 as written."
+complexity = "medium"
+created = 2026-12-01 07:48:52+00:00
+filed_during = "S-0122"
+
+[criterion]
+given = "main after U-0044, src/flowgraph/work_item/file.py at 246 lines, the cap make lines holds every module of src/ to"
+when = "fgraph is run and make check runs"
+then = "every command answers as before, make check passes, and src/flowgraph/work_item/file.py holds at most 200 lines"

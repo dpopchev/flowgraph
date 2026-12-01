@@ -1,8 +1,8 @@
-"""The criterion of S-0110: fgraph status marks every work item that can start now.
+"""The criterion of S-0110: fgraph status lists every work item that can start now.
 
 The record turns the development on with `parallel = 3` and holds S-0001 started, S-0002 to
 S-0005 in Backlog, each with a Task, S-0002 waiting for S-0004. The limit leaves two places, so
-S-0003 and S-0004 are marked `=`, and S-0005 is left out by the limit, not by a dependency. Run
+S-0003 and S-0004 can start, and S-0005 is left out by the limit, not by a dependency. Run
 end to end through `run` on a real git repository in a temporary directory, never a faked git;
 the identity of its commits comes from the environment and no git config is read.
 """

@@ -44,3 +44,8 @@ noted = 2026-12-01 11:01:57+00:00
 kind = "decision"
 text = "The developer pasted on 2026-12-01 at 11:09Z the goal line of fgraph goal F-0035 (8 hours): this session coordinates F-0035, each work item handed whole to one lane, at most 3 at once."
 noted = 2026-12-01 11:09:09+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer pasted on 2026-12-01 one combined goal line for F-0035 and F-0038 (8 hours), written by the coordinator since a session holds one goal and fgraph goal takes one Feature: this session coordinates both, at most 3 lanes at once, never two that name the same file. U-0047, on which U-0041 depends, is outside both Features and is not yet ordered by the developer."
+noted = 2026-12-01 11:17:40+00:00

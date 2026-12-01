@@ -2501,6 +2501,56 @@ each in the file of its own work item, no line printed about it. `fgraph show
 T-0003` printed `fgraph: error: 'T-0003' is no Story, Upkeep, Bug, Spike or
 Feature id nor the name of a term`, exit 2, as it prints for any Task id.
 
+### Answer of Q-0003
+
+Yes: two `fgraph add task` made at one time in two worktrees gave two Tasks
+one id in 12 of 20 rounds, and landed so on `main`; no pair of writes made
+with fgraph alone left copies of the record that conflict at `fgraph sync` or
+at the landing.
+
+1. Ids -- one Bug to file under F-0026 (the Feature that holds the Stories of
+   the Ids and of the Merges, F-0027 being merged into it on 2026-11-30).
+   Observed: `fgraph add task` run at one time in the worktrees of two
+   started Stories, 20 rounds, printed `added T-0007 to S-0001` and `added
+   T-0007 to S-0002` in 12 rounds, exit 0 both, no other line; after a landing
+   of both Stories `main` holds two Tasks `T-0003` in two files, and no
+   command printed a line about it. Expected: each Task an id of its own, or
+   one add refused in one line, as the Persistence part says (the next Task
+   id is one above the highest in the record of every worktree). `fgraph sync` and
+   `fgraph land` printed `merged` and `landed` for the two Stories that hold
+   the one id; the Bug names that too. None seen in 10 rounds of `fgraph add story` on `main` at one time with `fgraph add
+   task` in a worktree: no id twice.
+2. Merges -- none to file under F-0026 for a pair made with fgraph alone: of
+   the pairs a to h5 only g conflicted, and g is the one the domain model
+   names, a work item completed on `main` by hand while its branch lives; to
+   make it the probe merged the branch into `main` with git, since `fgraph
+   complete S-0001` on `main` was refused. One Bug for what g printed: the
+   landing says `fgraph: error: git merge --no-ff --no-commit --quiet
+   wi/S-0001-story-1 failed: ` with no reason and no file, where `fgraph sync`
+   says `conflict in .fgraph/items/S-0001.toml`. Observed: the line of the
+   landing ends in `failed: `; expected: `fgraph land` names the files in
+   conflict as `fgraph sync` does. The file in conflict is
+   `.fgraph/items/S-0001.toml` in both.
+3. The Stories, the decision being the developer's. S-0166 (Ids) stands as
+   written, reworded to the pair seen: its Given, When and Then name two
+   started work items and `fgraph add task` at one time, which is the pair
+   that gave one id twice; its Tasks hold a racing store in
+   tests/functional/test_writes_at_one_time.py, and the probe here ran two
+   real processes, the same pair. S-0167 (Merges) as written -- `fgraph sync`
+   then `fgraph land` merge with no conflict in a file of the record -- is
+   already true for every pair of writes probed but g: it is proposed for
+   removal with its criterion 3 as met by Q-0003, or reworded to the one line
+   of the landing in 2, the developer deciding. S-0168 and S-0169 were not
+   probed here and stand as written.
+4. Not probed: more than two worktrees; two worktrees writing at one time
+   anything but `add task`, two `fgraph note` of one work item, two starts at
+   one time (a test holds them, tests/functional/test_starts_at_one_time.py);
+   two writes at one time on `main` alone; a write made with the checkout of
+   `main` dirty; `fgraph land` with a gate set; two clones of one repository;
+   a remote; the Tasks of a work item completed by hand while its branch
+   lives, other than through git merge; and the files of two Stories that a
+   landing merges when both Tasks name one file (S-0168).
+
 ## Evidence
 
 A completed item carries the proof that it is completed. For a work item,

@@ -1931,7 +1931,10 @@ and its merge tool.
 - `fgraph init` makes the record of a directory: with the key `git config
   fgraph.record` set and no `--dir`, the folder the key names, refused when that
   folder is there or when its parent is no directory; else `.fgraph/` in the
-  directory it runs in, or in the one `--dir` names. A named folder is
+  directory it runs in. With `--dir PATH` init makes the record at the path, as every
+  other command reads `--dir` (B-0045, the Decision of 2026-11-30: one meaning, where
+  init read it as the directory to make `.fgraph/` in before); refused when the path
+  is a directory already or its parent is no directory. A named folder is
   committed or not by the rule of any record. Inside it writes `config.toml` alone,
   at the defaults (`[git] commit = true`, `[development] enabled = false`),
   since git commits no empty directory; `items/` comes with the first write. In

@@ -78,3 +78,8 @@ noted = 2026-12-01 11:05:41+00:00
 supersedes = [
     "S-0176#2",
 ]
+
+[[progress]]
+text = "red: exit 1 (file absent before the Write; under --runxfail 7 marked tests fail on the missing --through, 1 guard passes)"
+noted = 2026-12-01 11:10:24+00:00
+task = "T-0796"

@@ -1,12 +1,14 @@
 id = "Q-0003"
-state = "started"
+state = "completed"
 title = "Settle whether two writes of fgraph made at one time in two worktrees of one repository collide on an id or leave records that do not merge"
 description = "Phase 2, Concurrent Worktree and Merge Ergonomics: filed on the word of the developer of 2026-11-25, add the spike first to be next of U-0018, before the Features of the phase, whose rework its answer feeds: the ids across worktrees and the merge of the record. To probe in a throwaway repository with the development on: two fgraph add task run at one time in the worktrees of two started work items; an add on main while a worktree adds a Task; and which pairs of writes -- a Task move in a worktree beside an add, a reorder, a note or a landing on main -- leave copies of the record that conflict at fgraph sync or at fgraph land. Known on 2026-11-25: the next Task id is one above the highest in the record of every worktree (docs/domain-model.md, Persistence); T-0718 and T-0719 were added that day in two worktrees one after the other and got ids of their own; six landings and the syncs of that day met no conflict in the record, and no knowledge line holds the word conflict; a work item completed on main by hand while its branch lives is the one conflict the domain model names. Its Tasks are written when it is ordered."
 parent = "F-0026"
 complexity = "medium"
 created = 2026-11-25 07:45:33+00:00
 started = 2026-12-01 19:00:21+00:00
+completed = 2026-12-01 21:42:04+00:00
 agent = "sonnet-q0003"
+commit = "5a83eaac"
 progress = [
     { text = "red: exit 1", noted = 2026-12-01 19:01:15+00:00, task = "T-0739" },
     { text = "red: exit 1", noted = 2026-12-01 19:21:03+00:00, task = "T-0740" },
@@ -15,6 +17,8 @@ progress = [
 
 [criterion]
 hypothesis = "Do two writes of fgraph made at one time in two worktrees of one repository give two items one id, or leave copies of the record that conflict at fgraph sync or at the landing?"
+decision = "Two fgraph add task made at one time in the worktrees of two started work items give two Tasks one id (12 of 20 rounds), which land so on main; no pair of writes made with fgraph alone conflicts at fgraph sync or at the landing -- the one conflict, a work item completed on main by hand while its branch lives, is refused by fgraph land with no file named (B-0065). S-0166 and B-0064 carry the ids; S-0167 is removed, its claim holding for every pair probed but that one."
+answer = "yes"
 
 [[tasks]]
 id = "T-0739"

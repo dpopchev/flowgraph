@@ -94,3 +94,8 @@ task = "T-0796"
 text = "red: exit 1 (8 tests of test_waits_through fail on the NotImplementedError stub)"
 noted = 2026-12-01 11:26:25+00:00
 task = "T-0797"
+
+[[progress]]
+text = "red: exit 2 (check run with the two new modules moved aside: test_waits_text.py fails to import; bodies were written before the stub step, so no NotImplementedError stub was seen)"
+noted = 2026-12-01 11:40:26+00:00
+task = "T-0799"

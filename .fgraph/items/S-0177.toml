@@ -14,6 +14,11 @@ depends_on = [
     "S-0176",
 ]
 
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at f80a52ab (merge b223113e) on a scratch record in its own git repository: S-0001#1 governs src/gate.py and src/lane.py and is superseded by S-0001#2; S-0002 is started with a Task naming src/gate.py. fgraph about S-0001#1 --through printed the line, `superseded by (1)` with `S-0001#2  2026-12-01  the gate checks one`, `governs (2)` src/gate.py and src/lane.py, `started on them (1)` with `S-0002  in-progress  change the gate  (names src/gate.py)`, exit 0; --format json gave governs [src/gate.py, src/lane.py], superseded_by [S-0001#2], started [S-0002 in-progress names src/gate.py], exit 0."
+on = 2026-12-01 14:01:16+00:00
+
 [criterion]
 given = "a record where a line that governs two files is superseded by a later line, and a started work item whose Task names one of the two"
 when = "a user asks fgraph what the superseded line touched"

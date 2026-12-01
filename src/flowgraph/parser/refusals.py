@@ -30,6 +30,7 @@ from flowgraph.feature.item import OpenWorkItemError
 from flowgraph.feature.start import FeatureNotStartedError, NoWorkItemError
 from flowgraph.goal.model import EmptyGoalError, GoalDriverError, GoalHoursError
 from flowgraph.graph import FormatError
+from flowgraph.item import UnwritableTextError
 from flowgraph.item.commands import ItemIdError
 from flowgraph.item.progress import ProgressLineError
 from flowgraph.knowledge.document import KnowledgeFormatError
@@ -83,7 +84,7 @@ from flowgraph.work_item.agent import AgentError
 # a file of the record that holds no work item, no Feature or no queue (B-0019), and a relation
 # that names nothing or closes a cycle when the record is read (S-0078), and making a record where
 # one is held or in no directory (S-0082), and a release refused or of a version that is none
-# (S-0091).
+# (S-0091), and a text of a file of the record that UTF-8 cannot encode (B-0042).
 REFUSED = (
     RecordHeldError,
     NoDirectoryError,
@@ -92,6 +93,7 @@ REFUSED = (
     WorkItemFileError,
     FeatureFileError,
     QueueFileError,
+    UnwritableTextError,
     ItemIdError,
     ProgressLineError,
     WorkItemIdError,

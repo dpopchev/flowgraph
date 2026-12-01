@@ -21,9 +21,6 @@ NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 ADD_STORY = ["add", "story", "a title", *CRITERION]
 BAD = "a t\udcfftle"
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="B-0042: a text that is no UTF-8 ends in a traceback and leaves a .tmp file"
-)
 REFUSED = [
     pytest.param([], ["add", "story", BAD, *CRITERION], "items/S-0001.toml", id="story"),
     pytest.param(
@@ -73,7 +70,6 @@ def refused(setup: Sequence[Sequence[str]], argv: Sequence[str], cwd: Path) -> O
     return fgraph(argv, cwd)
 
 
-@XFAIL
 @pytest.mark.parametrize(("setup", "argv", "held"), REFUSED)
 def test_refusal_names_the_file_and_the_text(tmp_path: Path, setup, argv, held: str) -> None:
     """The refused command exits 2 with one error line naming the file and the text."""
@@ -85,7 +81,6 @@ def test_refusal_names_the_file_and_the_text(tmp_path: Path, setup, argv, held: 
     )
 
 
-@XFAIL
 @pytest.mark.parametrize(("setup", "argv", "held"), REFUSED)
 def test_refusal_leaves_no_tmp_file(tmp_path: Path, setup, argv, held: str) -> None:
     """No .tmp file is left in the record."""
@@ -93,7 +88,6 @@ def test_refusal_leaves_no_tmp_file(tmp_path: Path, setup, argv, held: str) -> N
     assert sorted(file.name for file in (tmp_path / ".fgraph").rglob("*.tmp")) == []
 
 
-@XFAIL
 def test_refused_note_leaves_the_item_as_it_was(tmp_path: Path) -> None:
     """The item file of the note refused is the same text as before the command."""
     refused([ADD_STORY], ["note", "S-0001", "--finding", BAD], tmp_path)

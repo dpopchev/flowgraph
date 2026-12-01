@@ -1,0 +1,11 @@
+id = "B-0063"
+state = "backlog"
+title = "Cut the readers that parse a file of the record outside the memo of its run that tests/functional/test_parse_once.py lets pass from every one to none"
+description = "Found by the lane opus-u0047 on 2026-12-01 while working T-0987 (redo of T-0985 injected): with detail_file.py left unnamed, show and about would parse a file twice and the test would still pass. Options it named: count through the memo's own parse, or assert that every store reader received the run's parse. Its Tasks are written when it is ordered."
+complexity = "low"
+created = 2026-12-01 16:58:54+00:00
+filed_during = "U-0047"
+
+[criterion]
+observed = "test_parse_once.py counts parses by monkeypatching tomllib.loads after import, so a reader whose default parse is bound at its definition (parse: Parse = tomllib.loads) parses outside the memo of the run and is not counted: the test passes while a file is parsed twice"
+expected = "the criterion test of U-0047 fails when any reader of a file of the record parses outside the memo of its run"

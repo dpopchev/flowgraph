@@ -452,14 +452,17 @@ search; then the folder the key `fgraph.record` of the git configuration of the
 clone names, a path relative to the root of the repository, read whatever
 directory of the work tree `fgraph` runs in; then `.fgraph/`, then `fgraph/`,
 in the directory it runs in. When none is there, it exits 2 and says to run
-`fgraph init` or to pass the path. The developer sets the key and `fgraph` only
+`fgraph init` or to pass the path. A `--dir` that names a directory that
+holds no record, no `config.toml` and no `items/` in it, exits 2 naming it, and
+nothing is read or written; `fgraph init` is the one command given a directory
+that holds none. The developer sets the key and `fgraph` only
 reads it: it lives in `.git/config`, which git does not track, so each clone
 names its own. A key that names a folder that is no directory exits 2 and falls
 back to nothing:
 
 ```sh
 fgraph                      # uses ./.fgraph/, else ./fgraph/
-fgraph --dir path/to/record # uses the directory given, without a search
+fgraph --dir path/to/record # uses the directory given, without a search; it must hold the record itself, else it holds no record and is refused
 git config fgraph.record .dpopchev  # said once per clone
 fgraph status               # reads <root>/.dpopchev, from any directory of the clone
 # fgraph: error: git config fgraph.record names /path/to/project/.dpopchev, which is no directory -- run fgraph init, or name another with git config fgraph.record PATH

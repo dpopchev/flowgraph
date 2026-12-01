@@ -68,3 +68,8 @@ noted = 2026-12-01 07:49:19+00:00
 text = "red: exit 4 (file absent); under --runxfail the four marked tests fail on the order, 2 guards pass"
 noted = 2026-12-01 07:45:50+00:00
 task = "T-0625"
+
+[[progress]]
+text = "red: exit 1 (4 functional and 3 unit tests fail on the order)"
+noted = 2026-12-01 08:12:44+00:00
+task = "T-0627"

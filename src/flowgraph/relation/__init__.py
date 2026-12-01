@@ -10,12 +10,14 @@ from flowgraph.relation.model import (
     Relations,
     Standing,
     Waited,
+    WaitedThrough,
     amended_by,
     closes_cycle,
     depended_on_by,
     make_relations,
     superseding,
     waiting_for,
+    waits_through,
     with_depends_on,
 )
 
@@ -24,11 +26,13 @@ __all__ = [
     "Relations",
     "Standing",
     "Waited",
+    "WaitedThrough",
     "amended_by",
     "closes_cycle",
     "depended_on_by",
     "make_relations",
     "superseding",
     "waiting_for",
+    "waits_through",
     "with_depends_on",
 ]

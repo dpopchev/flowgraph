@@ -39,13 +39,15 @@ commit = "a437aeb65debc21c70ec2c3d97a4769aa671c056"
 
 [[tasks]]
 id = "T-0942"
-state = "started"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say a landing is refused beside a dirty checkout of main"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Keep the words commit each or take it back on one line in each file: the check greps them. README.md: grep -n '`fgraph land` does' finds the passage of the landing: after its first sh block add a short passage -- a landing is refused, exit 2, before the merge and with nothing merged, while the checkout of main holds a file changed and not committed: a tracked file changed, staged or not, and a new file git does not ignore; never a file of the record; the file is left as it is -- with the line as a comment of an sh block. grep -n 'A gate checks the tree' finds the passage on what a gate leaves in the checkout: say that a file a gate leaves changed or new there, unless git ignores it, refuses the next landing until it is committed or taken back. docs/domain-model.md: grep -n 'A landing is refused, with nothing merged, when the development is off' finds the bullet of the refusals of a landing: add the refusal there, with the line as check_checkout_clean of src/flowgraph/development/land_clean.py words it, that it is checked once the branch to land is found and before the merge, that the read is dirty_checkout of src/flowgraph/development/checkout_dirty.py (the files uncommitted_files lists in the work tree on main, those under the directory of the record left out), and B-0050. If that file already describes dirty_checkout, as a passage of B-0049 or B-0051 landed before, name it and do not describe it twice. If grep -n 'B-0050' of the two files finds another line when this Task runs, make it true and say so. Out of bounds: every file under src/ and tests/."
 check = "grep -q 'commit each or take it back' README.md && grep -q 'commit each or take it back' docs/domain-model.md && grep -q 'development/land_clean.py' docs/domain-model.md"
 expected_output = "changed: README.md, in the passage of fgraph land and in the passage on what a gate leaves in the checkout, and docs/domain-model.md, in the list of the refusals of a landing, say fgraph land exits 2 before the merge, nothing merged, while the checkout of main holds a file changed and not committed, with the line, what counts as changed, and check_checkout_clean of src/flowgraph/development/land_clean.py"
 created = 2026-11-30 12:10:38+00:00
 started = 2026-12-01 12:54:06+00:00
+completed = 2026-12-01 13:33:13+00:00
+commit = "7bc24570a1e76462b160ead52bb6b191ac2d5611"
 
 [[knowledge]]
 kind = "finding"

@@ -11,7 +11,7 @@ filed_during = "Q-0005"
 [criterion]
 given = "main after U-0018, where one fgraph status parses each file of this record 4.5 times on average (1,678 parses for 371 files), a show up to 8 and an about up to 16 (5,293 parses for 370 files), measured by Q-0005 on 2026-12-01"
 when = "fgraph status, show and about run on this record and on a synthetic one of 1,759 files"
-then = "each prints the bytes it printed, parses each file of the record at most once, and takes the time Q-0005 measured for the record read once (status 0.54 s, show 0.59 s, about 1.06 s here, best of three)"
+then = "each prints the bytes it printed, parses each file of the record at most once, and runs at least twice as fast as before on the same record, timed in one process with the start of the interpreter left out"
 
 [[tasks]]
 id = "T-0984"
@@ -58,6 +58,11 @@ noted = 2026-12-01 09:11:42+00:00
 kind = "decision"
 text = "The developer ordered U-0047 on 2026-12-01 (order u47), under the combined goal of F-0035 and F-0038, so U-0041 can start once it lands. It starts after S-0189 lands: both change src/flowgraph/cli.py (239 of 250 lines) and docs/domain-model.md, and two started work items never change one file."
 noted = 2026-12-01 15:45:49+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "On the developer's word of 2026-12-01 (amend): the Then named the times Q-0005 measured on a smaller record (0.54, 0.59, 1.06 s); measured in one process on today's record the memo gives status 2.27 -> 0.97 s, show 2.25-3.32 -> 1.09 s, about 4.07 -> 1.68 s; the Then now asks for each file parsed once and at least twice as fast."
+noted = 2026-12-01 16:56:15+00:00
 
 [[progress]]
 text = "red: exit 1 (--runxfail: 3 failed, a file parsed 8 to 10 times; the check passes by xfail design)"

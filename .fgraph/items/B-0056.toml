@@ -1,9 +1,11 @@
 id = "B-0056"
-state = "backlog"
+state = "started"
 title = "Cut the runs of fgraph config set that print set and commit nothing, when the file already holds the value uncommitted, from every one to none"
 description = "Seen on 2026-11-30 on main of flowgraph, with git.commit true: the developer had edited the file by hand. The landing of B-0050 will refuse a landing on such a checkout, so the way to make it clean has to work. Its Tasks are written when planned."
 complexity = "low"
 created = 2026-11-30 14:12:58+00:00
+started = 2026-12-01 06:50:29+00:00
+agent = "haiku-b0056"
 
 [criterion]
 observed = "with .fgraph/config.toml edited by hand to hold status.backlog = 10 and not committed, fgraph config set status.backlog 10 printed set status.backlog = 10, exit 0, and committed nothing: git status still listed the file as modified, and only a set to another value and back committed it"

@@ -89,3 +89,8 @@ supersedes = [
 text = "red: exit 1 (the check on the absent file; then the first draft of the live-line test XPASSed strict, vacuously, and was made to need a non-empty answer)"
 noted = 2026-12-01 12:45:45+00:00
 task = "T-0804"
+
+[[progress]]
+text = "red: exit 1 (typed stubs raising NotImplementedError: 14 failed in tests/brief and tests/about)"
+noted = 2026-12-01 13:01:48+00:00
+task = "T-0805"

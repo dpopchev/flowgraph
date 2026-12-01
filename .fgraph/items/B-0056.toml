@@ -9,6 +9,11 @@ completed = 2026-12-01 07:18:56+00:00
 agent = "sonnet-b0056"
 commit = "ca526244"
 
+[verified]
+answer = "yes"
+text = "Run on main at ca526244 in a throwaway repository: after `fgraph config set status.backlog 5` (committed), .fgraph/config.toml hand-edited to `[status]\\nbacklog = 10\\n` and not committed (git status: ` M .fgraph/config.toml`); `fgraph config set status.backlog 10` printed `set status.backlog = 10`, exit 0, and committed the file: git status clean afterwards, last commit `chore: set status.backlog in the record`."
+on = 2026-12-01 07:19:56+00:00
+
 [criterion]
 observed = "with .fgraph/config.toml edited by hand to hold status.backlog = 10 and not committed, fgraph config set status.backlog 10 printed set status.backlog = 10, exit 0, and committed nothing: git status still listed the file as modified, and only a set to another value and back committed it"
 expected = "fgraph config set commits the file whenever it differs from the commit of main, as any other write of the record, also when the key already holds the value given"

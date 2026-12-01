@@ -18,7 +18,7 @@ def tool(name: str) -> Tool[Any]:
     return next(each for each in MOVE_TOOLS if each.name == name)
 
 
-def argv(name: str, **arguments: str) -> list[str]:
+def argv(name: str, **arguments: Any) -> list[str]:
     """The argv a call of the move with those arguments runs, in DIRECTORY."""
     return command_of(tool(name), {"directory": DIRECTORY, **arguments}).argv
 
@@ -102,6 +102,62 @@ def test_a_note_of_another_kind_is_refused() -> None:
 
 def test_a_text_that_starts_with_a_dash_is_kept_as_the_value() -> None:
     assert argv("note", id="S-0001", kind="finding", text="--x")[-1] == "--finding=--x"
+
+
+def test_a_note_standing_ends_with_standing() -> None:
+    assert argv("note", id="S-0001", kind="decision", text="a text", mark="standing")[-1] == (
+        "--standing"
+    )
+
+
+def test_a_note_open_ends_with_open() -> None:
+    assert argv("note", id="S-0001", kind="finding", text="a text", mark="open")[-1] == "--open"
+
+
+def test_a_note_about_two_terms_gives_each_in_order() -> None:
+    noted = argv("note", id="S-0001", kind="finding", text="a text", about=["gate", "lint"])
+    assert noted[3:] == ["--about=gate", "--about=lint"]
+
+
+def test_a_note_governing_a_file_gives_it() -> None:
+    noted = argv("note", id="S-0001", kind="decision", text="a text", governs=["src/gate.py"])
+    assert noted[-1] == "--governs=src/gate.py"
+
+
+def test_a_note_superseding_a_line_gives_its_ref() -> None:
+    noted = argv("note", id="S-0001", kind="decision", text="a text", supersedes=["S-0001#1"])
+    assert noted[-1] == "--supersedes=S-0001#1"
+
+
+def test_a_note_with_every_option_gives_them_after_the_text_in_order() -> None:
+    noted = argv(
+        "note",
+        id="S-0001",
+        kind="decision",
+        text="a text",
+        mark="standing",
+        about=["gate"],
+        governs=["src/gate.py"],
+        supersedes=["S-0001#1"],
+    )
+    assert noted[3:] == [
+        "--standing",
+        "--about=gate",
+        "--governs=src/gate.py",
+        "--supersedes=S-0001#1",
+    ]
+
+
+def test_a_note_with_a_mark_that_is_neither_is_refused() -> None:
+    message = "^the arguments of note are refused: mark: Input should be 'standing' or 'open'$"
+    with pytest.raises(ToolArgumentsError, match=message):
+        argv("note", id="S-0001", kind="finding", text="a text", mark="settled")
+
+
+def test_a_note_about_given_as_a_text_is_refused() -> None:
+    message = "^the arguments of note are refused: about: Input should be a valid list$"
+    with pytest.raises(ToolArgumentsError, match=message):
+        argv("note", id="S-0001", kind="finding", text="a text", about="gate")
 
 
 def test_a_commit_runs_commit_of_the_id_with_its_message() -> None:

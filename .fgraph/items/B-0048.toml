@@ -15,30 +15,39 @@ expected = "the options of fgraph note too: --standing, --open, --about TERM, --
 
 [[tasks]]
 id = "T-0886"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_mcp_note.py, failing on the expected of B-0048"
 description = "One new file, no source change: tests/functional/test_mcp_note.py (new), pytestmark = pytest.mark.functional, one assert per test. Shape it as tests/functional/test_mcp_reads.py: copy its Outcome, environment, cli, Record, parsed, replies and result -- a record in a plain temporary directory holding .fgraph/, the development off, no git; fgraph mcp run as one process ([sys.executable, -m, flowgraph.cli, mcp]), its messages written whole on stdin and closed, timeout 60. The record, made on the command line, each run asserted exit 0: add term gate --means 'a check before a landing'; add story 'the story title' --given 'a state' --when 'an action' --then another; note S-0001 --decision 'keep one store' (the line S-0001#1). The messages, one JSON a line: id 0 initialize (protocolVersion 2025-11-25), the notification notifications/initialized, id 1 tools/list, then three calls of the tool note, each with directory the record and id S-0001: id 2 {kind decision, text 'keep one file per item', mark standing, about [gate], governs [src/gate.py], supersedes [S-0001#1]}; id 3 {kind finding, text 'is the queue one file too', mark open}; id 4 {kind finding, text 'a text', mark settled}. After the session, lines = the lines of json.loads of fgraph knowledge --format json run in the record, and line(text) the one of that text, {} when there is none. XFAIL = pytest.mark.xfail(strict=True, reason='B-0048: the tool note takes kind and text alone'), each mark written @XFAIL. Red tests under XFAIL, one each: the properties of the inputSchema of note hold mark, about, governs and supersedes; the text of reply 2 is noted S-0001 and a newline; line('keep one file per item') holds mark standing; it holds about [gate]; it holds governs [src/gate.py] (outside a git work tree a path is kept as given); it holds supersedes [S-0001#1] (if the document writes a ref otherwise, write what fgraph knowledge --format json prints for the same note made on the command line, and say so); line('is the queue one file too') holds mark open; the content of reply 4 is one text, the arguments of note are refused: mark: Input should be 'standing' or 'open' (the message of pydantic, as test_a_note_of_another_kind_is_refused of tests/mcp/moves/test_move_tools.py reads it for kind). Guards, no mark: the session exits 0; the required of the inputSchema of note == [directory, id, kind, text]; line('a text') == {} (a refused call keeps nothing). See each marked test fail under --runxfail: today every call that names one of the four is refused with 'the arguments of note are refused: <name>: Extra inputs are not permitted' and keeps nothing. Existing tests: none changes; if one fails, stop and say which. Out of bounds: every file under src/, every other test file, README.md, docs/."
 check = "uv run pytest tests/functional/test_mcp_note.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_mcp_note.py"
 expected_output = "created: tests/functional/test_mcp_note.py states that the tool note of fgraph mcp lists mark, about, governs and supersedes in its input schema, that a decision kept through it standing, about a term, governing a file and superseding a line is read back so, that a finding is kept open, and that a mark that is neither is refused naming both. Each red test carries a strict xfail naming B-0048"
 created = 2026-11-30 09:25:20+00:00
+started = 2026-12-01 18:04:19+00:00
+completed = 2026-12-01 18:23:50+00:00
+commit = "47af9a2b90b9efa20ff7ef8a3a8db35e00b26c3a"
 
 [[tasks]]
 id = "T-0887"
-state = "backlog"
+state = "completed"
 title = "Raise the options of fgraph note the tool note passes from none to five: mark, about, governs and supersedes of NoteArguments in src/flowgraph/mcp/moves.py"
 description = "Three files. (1) src/flowgraph/mcp/moves.py (155 lines on 2026-11-30; make lines holds 250): grep -n 'class NoteArguments' src/flowgraph/mcp/moves.py finds the arguments of the tool note; if it finds nothing, or the tool note has moved to another module, stop and say so. If NoteArguments takes governs already (T-0841 of S-0182 landed first: grep -n 'governs' src/flowgraph/mcp/moves.py), keep that field and its argv as they are and add the other three. NoteArguments gains mark: Literal['standing', 'open'] | None = None -- one argument, since fgraph note takes one of the two and never both -- and about, governs and supersedes, each list[str], empty by default, each with a Field description in the words of the help of fgraph note (src/flowgraph/parser/knowledge.py: a term the line is about; a file the line governs; an earlier line this one supersedes, by the ref fgraph knowledge lists, as S-0001#2). _note returns [note, id, --<kind>=<text>], then --standing or --open when a mark is given, then --about=TERM, --governs=PATH and --supersedes=REF once per value in the order given: the --option=value form the docstring of the module explains. The tool checks nothing fgraph checks: a progress line given a mark, a term or a file is refused by fgraph in its own line (src/flowgraph/item/progress.py), which the call relays as a tool error. The description of the tool note names the options. (2) tests/mcp/moves/test_move_tools.py, through argv() as its neighbours, one assert each, red first -- seen failing on 'Extra inputs are not permitted' before the fields: a note standing ends with --standing; a note open ends with --open; a note about two terms gives --about= twice in their order; a note governing a file gives --governs=src/gate.py; a note superseding a line gives --supersedes=S-0001#1; a note with every one of them gives them in the order mark, about, governs, supersedes after the text; a mark that is neither is refused with the arguments of note are refused: mark: Input should be 'standing' or 'open'; about given as a text is refused (the message of pydantic as it reads when this Task runs). Its existing tests stay as they are and pass: a note given none of the four runs the argv it ran. (3) tests/functional/test_mcp_note.py: remove XFAIL and every mark; see every test pass. Out of bounds: src/flowgraph/mcp/tools.py, protocol.py, stdio.py, reads.py, closing.py, src/flowgraph/parser/, every other file of src/ and of tests/, the docs."
 check = "uv run pytest tests/mcp tests/functional/test_mcp_note.py tests/functional/test_mcp_moves.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_mcp_note.py && grep -q 'supersedes' src/flowgraph/mcp/moves.py && grep -q 'standing' tests/mcp/moves/test_move_tools.py && make lines && uv run pyright"
 expected_output = "changed: NoteArguments of src/flowgraph/mcp/moves.py takes mark (standing or open), about, governs and supersedes, none by default, and the argv of a note passes them after the text as --standing or --open, --about=TERM, --governs=PATH and --supersedes=REF, a list once per value; tests/mcp/moves/test_move_tools.py states it; no xfail mark is left in tests/functional/test_mcp_note.py; a note given none of them runs the argv it ran"
 created = 2026-11-30 09:25:54+00:00
+started = 2026-12-01 18:23:57+00:00
+completed = 2026-12-01 19:00:09+00:00
+commit = "9124bd5607e207f8d71bd4c1c596c0024918cd20"
 
 [[tasks]]
 id = "T-0888"
-state = "backlog"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say the tool note takes the options of fgraph note"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Keep the words 'the tool note takes the options of fgraph note' whole on one line in each file: the check greps them. README.md: grep -n 'the moves of fgraph mcp' README.md finds the sentence that lists the moves (one line on 2026-11-30; if it finds nothing, stop and say so); after the sentence on the commit that follows it, a sentence: the tool note takes the options of fgraph note too -- mark, standing or open, and about, governs and supersedes, each a list (B-0048). docs/domain-model.md: grep -n 'S-0159 adds the moves of fgraph mcp' docs/domain-model.md finds the paragraph of the moves (if it finds nothing, stop and say so); in it, after the sentence that ends with the file that holds the moves, a sentence: the tool note takes the options of fgraph note (B-0048): mark -- standing or open, one argument since the command takes one of the two -- and about, governs and supersedes, lists passed once per value as --about=TERM, --governs=PATH and --supersedes=REF after the text; a progress line given one is refused by fgraph in its own line. If either file already says 'the tool note takes governs' (T-0843 of S-0182 landed first), rewrite that sentence into this one, so no line says the tool takes no --about and no --supersedes. Out of bounds: every file under src/ and tests/, every other file of docs/."
 check = "grep -q 'the tool note takes the options of fgraph note' README.md && grep -q 'the tool note takes the options of fgraph note' docs/domain-model.md"
 expected_output = "changed: README.md, in the passage on fgraph mcp, and docs/domain-model.md, in Tools over stdio, say the tool note takes the options of fgraph note: mark (standing or open), about, governs and supersedes, each passed to the command after the text"
 created = 2026-11-30 09:26:28+00:00
+started = 2026-12-01 19:00:16+00:00
+completed = 2026-12-01 19:18:01+00:00
+commit = "1b7606f0055a1389203fb2b74be739afbdcfd9ec"
 
 [[knowledge]]
 kind = "finding"
@@ -53,3 +62,33 @@ noted = 2026-12-01 18:03:37+00:00
 supersedes = [
     "B-0048#1",
 ]
+
+[[progress]]
+text = "red: exit 1 (before the xfail marks: the list test failed; under --runxfail 8 failed with 'Extra inputs are not permitted', 3 guards passed)"
+noted = 2026-12-01 18:05:58+00:00
+task = "T-0886"
+
+[[progress]]
+text = "gate: make check started in TMPDIR B-0048-tmp-1, log B-0048-check-1.log (13 min)"
+noted = 2026-12-01 18:06:17+00:00
+task = "T-0886"
+
+[[progress]]
+text = "red: exit 1 (8 new tests of test_move_tools.py fail on 'Extra inputs are not permitted' before the fields)"
+noted = 2026-12-01 18:24:41+00:00
+task = "T-0887"
+
+[[progress]]
+text = "gate: make check started in TMPDIR B-0048-tmp-2, log B-0048-check-2.log (16 min)"
+noted = 2026-12-01 18:29:05+00:00
+task = "T-0887"
+
+[[progress]]
+text = "red: exit 1 (the grep of the phrase in README.md and docs/domain-model.md finds nothing before the change)"
+noted = 2026-12-01 19:01:11+00:00
+task = "T-0888"
+
+[[progress]]
+text = "gate: make check started in TMPDIR B-0048-tmp-3, log B-0048-check-3.log"
+noted = 2026-12-01 19:01:22+00:00
+task = "T-0888"

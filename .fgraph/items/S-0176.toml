@@ -52,13 +52,15 @@ commit = "651671833f0403b6a4c34a64e224bd8c02e32071"
 
 [[tasks]]
 id = "T-0801"
-state = "started"
+state = "completed"
 title = "Wire --through into fgraph about: the flag of its parser, the view it names and its refusal"
 description = "Reviewed on 2026-12-01 on the developer's word (F-0035): Q-0005 answered no and S-0173 to S-0175 are removed, so it reads the files of the record; line counts dated 2026-11-25 are illustrative, run wc -l. Five files, each edit found by grep. (1) src/flowgraph/parser/item_commands.py (211 lines on 2026-11-25, about 218 after): grep -n 'about_document.TEXT' finds the --format of about; right after that add_argument, about.add_argument('--through', action='store_true', help='list in place of the links what is reached through several edges: of a work item, every work item it waits for through depends on'). (2) src/flowgraph/parser/views.py (58 lines on 2026-11-25, about 62 after): import through_item from flowgraph.about.through in its sorted place; in case 'about', when args.through, return Said(through_item(args.id, store, args.format)); else what it returns today. (3) src/flowgraph/parser/refusals.py (172 lines on 2026-11-25): import AboutThroughError from flowgraph.about.through and list it in REFUSED right after AboutFormatError. (4) tests/parser/test_about_through.py (new, about 20 lines), edge as its pytestmark, as tests/parser/test_knowledge_live.py builds its parser: about S-0001 --through asks for it (through is True); about S-0001 alone does not (through is False). (5) tests/functional/test_about_through.py: remove XFAIL and its marks. Red first: the marks removed, the tests seen failing, then the wiring. about is of READS of src/flowgraph/parser/locked.py already, so --through takes no lock. fgraph mcp serves no tool of about on 2026-11-25 (READ_TOOLS of src/flowgraph/mcp/reads.py): none is added. Existing tests: tests/parser/test_help.py and tests/functional/test_command_help.py read the help of about; if one fails on the new line, stop and say which. Out of bounds: src/flowgraph/about/, src/flowgraph/relation/, src/flowgraph/mcp/, every other file of src/ and of tests/, the docs."
 check = "uv run pytest tests/functional/test_about_through.py tests/functional/test_about_links.py tests/functional/test_about_json.py tests/functional/test_command_help.py tests/parser tests/about -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_about_through.py && make lines && uv run pyright"
 expected_output = "changed: fgraph about ID --through prints through_item in place of the links, as text or as JSON; --through is a flag of the parser of about in src/flowgraph/parser/item_commands.py; view_said of src/flowgraph/parser/views.py calls through_item when it is given; AboutThroughError is of REFUSED of src/flowgraph/parser/refusals.py, so a Feature exits 2 in its one line; created: tests/parser/test_about_through.py. No xfail mark is left in tests/functional/test_about_through.py"
 created = 2026-11-25 10:33:24+00:00
 started = 2026-12-01 11:57:08+00:00
+completed = 2026-12-01 12:27:35+00:00
+commit = "fbfe4c332b45accf8bbb13ba9dae303ff9304f82"
 
 [[tasks]]
 id = "T-0803"

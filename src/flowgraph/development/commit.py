@@ -4,7 +4,8 @@ Every write shares this one step. With the development on and the mode branch, n
 the start of a work item also checks its branch out at that commit, in a worktree of its own.
 Outside a git work tree a write is left as its files, and so is the write of a record git
 ignores, whose start branches at HEAD, and every write of a record whose configuration turns
-the commits off. The steps only a landing and only a release take are held in
+the commits off. A record a broad rule ignores by accident, not one a rule names, is warned of
+after the write (B-0043). The steps only a landing and only a release take are held in
 flowgraph.development.steps.
 """
 
@@ -17,6 +18,7 @@ from pathlib import Path
 from flowgraph.development import before_git, git, history_git, pull_git, tag_git, uncommitted_git
 from flowgraph.development.branch import branch_of
 from flowgraph.development.git import GitError
+from flowgraph.development.ignore_git import IgnoreRule, ignore_rule, names_itself
 from flowgraph.development.steps import NO_LANDING, NO_RELEASE, LandingSteps, ReleaseSteps
 from flowgraph.item.commands import ToBranch, Written
 from flowgraph.record import Config, branched
@@ -30,6 +32,11 @@ HEAD = "HEAD"
 def _ignores_nothing(path: Path) -> bool:
     """The `ignores` of a work tree built without it: git ignores no path there."""
     return False
+
+
+def _names_no_rule(path: Path) -> IgnoreRule | None:
+    """The `ignore_rule` of a work tree built without it: no rule is read for a path."""
+    return None
 
 
 def _knows_no_commit(commit: str) -> None:
@@ -63,7 +70,8 @@ class WorkTree:
 
     `commit_files` commits the files, relative to the top, alone with a message and returns the
     sha; `add_worktree` checks out a new branch at a commit in a new worktree at a path;
-    `ignores` is true when a rule git reads names a path. `current_branch` names the branch the
+    `ignores` is true when a rule git reads names a path, `ignore_rule` gives that rule or None.
+    `current_branch` names the branch the
     work tree is on, empty on none; `find_branches` lists the branches matching a pattern;
     `find_worktree` is the worktree of a branch, or None; `find_worktrees` lists every worktree
     of the repository. `changed_files` lists the files a commit changed, as paths from the top, a
@@ -92,6 +100,7 @@ class WorkTree:
     touched_path: Callable[[str], bool] = _touches_no_path
     first_parent_subjects: Callable[[str], list[tuple[str, str]]] = _lists_no_subject
     checked_out_at: Callable[[str], AbstractContextManager[Path]] = _checks_out_nothing
+    ignore_rule: Callable[[Path], IgnoreRule | None] = _names_no_rule
 
 
 # The git work tree the directory is inside, or None when it is inside none.
@@ -146,6 +155,7 @@ def open_git(directory: Path) -> WorkTree | None:
         touched_path=partial(history_git.touched_path, top),
         first_parent_subjects=partial(before_git.first_parent_subjects, top),
         checked_out_at=partial(before_git.checked_out_at, top),
+        ignore_rule=partial(ignore_rule, top),
     )
 
 
@@ -160,6 +170,17 @@ def kept_in(record: Path, open_git: OpenGit) -> WorkTree | None:
     return work_tree
 
 
+def _ignored_warning(work_tree: WorkTree, record: Path, top: Path) -> str:
+    """The warning of a record a rule git reads ignores without naming it; empty otherwise."""
+    rule = work_tree.ignore_rule(record)
+    if rule is None or names_itself(rule, record.resolve(), top):
+        return ""
+    return (
+        f"fgraph: warning: nothing committed: {record} is ignored by git by the rule "
+        f"{rule.pattern} of {rule.source}:{rule.line}\n"
+    )
+
+
 def commit_written(
     written: Written, store: Store, record: Path, open_git: OpenGit, config: Config
 ) -> Said:
@@ -170,9 +191,11 @@ def commit_written(
     a start is checked out at HEAD. A write that changed no file makes no commit. With the
     development off or on the trunk the start of a work item is a write as any other: no
     branch, no worktree and no warning. With the commits off in the configuration a write is
-    left as that of a record git ignores. Raises GitError naming the git command when git refuses
-    a step: a commit refused puts the files back as they were, a worktree refused leaves the
-    start as it is, committed or written.
+    left as that of a record git ignores. With the commits on, a record git ignores by a rule
+    that does not name it, as `*`, adds the warning that nothing was committed, to the branch
+    line of a start too; a rule that names it, and the commits off, add none. Raises GitError
+    naming the git command when git refuses a step: a commit refused puts the files back as they
+    were, a worktree refused leaves the start as it is, committed or written.
     """
     to_branch = written.branch if branched(config.development) else None
     work_tree = open_git(record)
@@ -182,8 +205,11 @@ def commit_written(
         warning = f"fgraph: warning: no branch made: {record} is not inside a git work tree\n"
         return Said(written.out, warning)
     top = work_tree.path.resolve()
+    warning = ""
     if not config.git.commit or work_tree.ignores(record):
         at = HEAD
+        if config.git.commit:
+            warning = _ignored_warning(work_tree, record, top)
     else:
         files = [file.resolve().relative_to(top) for file in store.find_changed_files()]
         if not files:
@@ -194,8 +220,8 @@ def commit_written(
             store.restore_files()
             raise
     if to_branch is None:
-        return Said(written.out)
-    return Said(written.out + branch_started(to_branch, work_tree, at))
+        return Said(written.out, warning)
+    return Said(written.out + branch_started(to_branch, work_tree, at), warning)
 
 
 def branch_started(to_branch: ToBranch, work_tree: WorkTree, at: str = HEAD) -> str:

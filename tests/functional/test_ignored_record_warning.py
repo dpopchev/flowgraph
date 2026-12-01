@@ -26,9 +26,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="B-0043: a write of a record git ignores by accident says nothing"
-)
 
 
 @dataclass(frozen=True)
@@ -127,7 +124,6 @@ def excluded(tmp_path: Path) -> Path:
 
 
 class TestAnInitOnARecordGitIgnoresByAccident:
-    @XFAIL
     def test_init_warns_that_nothing_was_committed(self, accidental: Path) -> None:
         init = fgraph(["init"], accidental)
         assert (init.status, init.err) == (0, warning(accidental))
@@ -139,7 +135,6 @@ class TestAStoryAddedOnARecordGitIgnoresByAccident:
         keep_record(accidental, "[development]\nenabled = false\n")
         return fgraph(ADD_STORY, accidental)
 
-    @XFAIL
     def test_add_warns_that_nothing_was_committed(self, added: Outcome, accidental: Path) -> None:
         assert (added.status, added.err) == (0, warning(accidental))
 

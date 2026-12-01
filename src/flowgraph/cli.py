@@ -160,6 +160,8 @@ def run(
             write_error(f"{parser.format_usage()}fgraph: error: {error}\n")
             return 2
         write(made.out)
+        if made.warning:
+            write_error(made.warning)
         return 0
     if args.command == "mcp":
         return serve()

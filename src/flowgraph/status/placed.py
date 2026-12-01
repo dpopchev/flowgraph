@@ -83,8 +83,8 @@ def with_features(
 
 
 def _reached(row: WorkItemRow) -> datetime:
-    """The time the work item reached its state: completed, else started, else added."""
-    return row.completed or row.started or row.created
+    """The time the work item reached its state: removed, completed, started or, else, added."""
+    return row.removed or row.completed or row.started or row.created
 
 
 def _last_first(rows: Iterable[WorkItemRow], states: Collection[str]) -> list[WorkItemRow]:

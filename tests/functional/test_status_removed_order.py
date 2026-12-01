@@ -19,7 +19,6 @@ pytestmark = pytest.mark.functional
 
 START = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0122: Removed is listed by kind and number")
 ID_LINE = re.compile(r"^  ([A-Z]+-[0-9]{4})  ")
 
 
@@ -93,24 +92,20 @@ def removed_ids(out: str) -> list[str]:
 
 
 class TestRemovedOutOfTheOrderOfTheirNumbers:
-    @XFAIL
     def test_status_lists_the_last_removed_first(self, tmp_path: Path) -> None:
         listed = after(tmp_path, OUT_OF_ORDER, ["status", "--all"])
         assert ids(listed.out) == ["S-0002", "S-0003", "S-0001"]
 
-    @XFAIL
     def test_status_as_json_lists_them_in_that_order(self, tmp_path: Path) -> None:
         listed = after(tmp_path, OUT_OF_ORDER, ["status", "--all", "--format", "json"])
         assert removed_ids(listed.out) == ["S-0002", "S-0003", "S-0001"]
 
-    @XFAIL
     def test_watch_lists_them_in_that_order(self, tmp_path: Path) -> None:
         watched = after(tmp_path, OUT_OF_ORDER, ["watch", "--all", "--count", "1"])
         assert ids(watched.out) == ["S-0002", "S-0003", "S-0001"]
 
 
 class TestAFeatureRemovedBetweenTwoStories:
-    @XFAIL
     def test_status_places_it_by_the_time_it_was_removed(self, tmp_path: Path) -> None:
         listed = after(tmp_path, BETWEEN, ["status", "--all"])
         assert ids(listed.out) == ["S-0002", "F-0001", "S-0001"]

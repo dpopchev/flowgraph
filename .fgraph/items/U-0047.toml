@@ -66,3 +66,8 @@ task = "T-0984"
 text = "red: exit 1 (stub raising NotImplementedError: 7 failed in tests/record/test_parse_memo.py; test_parse_once.py xfail marks still on)"
 noted = 2026-12-01 16:07:29+00:00
 task = "T-0985"
+
+[[progress]]
+text = "red: exit 1 (grep for '### Parsed once' finds nothing)"
+noted = 2026-12-01 16:23:36+00:00
+task = "T-0986"

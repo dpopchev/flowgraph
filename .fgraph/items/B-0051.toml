@@ -81,3 +81,8 @@ task = "T-0943"
 text = "red: exit 1 (check: ! grep -q xfail fails with the marks present); with the marks removed, 5 failed and 4 guards passed in tests/functional/test_brief_not_named_checkout.py"
 noted = 2026-12-01 13:51:09+00:00
 task = "T-0944"
+
+[[progress]]
+text = "red: exit 1 (grep -q 'checkout of main: ' README.md fails)"
+noted = 2026-12-01 14:03:10+00:00
+task = "T-0945"

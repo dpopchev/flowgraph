@@ -9,3 +9,12 @@ filed_during = "B-0042"
 [criterion]
 observed = "fgraph commit T-0919 --message 'fix: refuse a text UTF-8 cannot encode before the write (B-0042, T-0919)' commits the subject 'fix: ... (B-0042, T-0919) (B-0042, T-0919)'; on main 670c7253 the subjects of e945f90c and 5bc2ba43 (B-0042) and of B-0034's T-0881 carry the citation twice"
 expected = "the subject cites the work item and Task once: a message that already ends with ' (B-0042, T-0919)' is committed as given, any other message gets the citation appended as today"
+
+[[tasks]]
+id = "T-0977"
+state = "backlog"
+title = "Cite the work item and Task once in the subject of fgraph commit -> src/flowgraph/development/commit_task.py"
+description = "Files: src/flowgraph/development/commit_task.py (lines 60-61: append CITED only when the message does not already end with it) and tests/development/commit_task/test_commit_task.py (the new test, red first, through the fakes the file already uses). README.md and docs/domain-model.md stay as they are: 'the text given with the ids at its end' holds either way."
+check = "uv run pytest -q tests/development/commit_task/test_commit_task.py::test_a_message_ending_with_its_citation_is_cited_once && uv run pytest -q tests/development/commit_task/test_commit_task.py && uv run ruff check src/flowgraph/development/commit_task.py tests/development/commit_task/test_commit_task.py"
+expected_output = "tests/development/commit_task/test_commit_task.py holds test_a_message_ending_with_its_citation_is_cited_once, seen failing first, and passes: a message that already ends with ' (S-0001, T-0001)' is committed as given; a message without it still gets the citation appended"
+created = 2026-12-01 05:10:04+00:00

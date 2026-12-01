@@ -120,3 +120,8 @@ task = "T-0823"
 text = "red: exit 1 (5 failures, each NotImplementedError from the timed_line and main stubs; the check ran as bash -c)"
 noted = 2026-12-01 17:48:43+00:00
 task = "T-0824"
+
+[[progress]]
+text = "red: exit 2 (no target bench yet, make bench BENCH_FILES=50 BENCH_TIMES=1 BOUND_MS=600000 said No rule to make target 'bench'); the check passed after the target was added; the 1,500-file by-hand run is in progress with BOUND_MS=600000"
+noted = 2026-12-01 18:08:43+00:00
+task = "T-0827"

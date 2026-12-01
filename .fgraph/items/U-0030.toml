@@ -1,11 +1,13 @@
 id = "U-0030"
-state = "started"
+state = "completed"
 title = "Cut the places in src/flowgraph that write a knowledge line as JSON from three to one"
 description = "Found on 2026-11-24 while the Tasks of F-0018 were written: its three Stories are built side by side on three branches, so each writes the JSON of a knowledge line itself. Filed at the end of the Backlog, outside Phase 1. Its Tasks are written when it is ordered."
 complexity = "low"
 created = 2026-11-24 21:53:10+00:00
 started = 2026-12-01 06:26:08+00:00
+completed = 2026-12-01 06:49:03+00:00
 agent = "haiku-u0030"
+commit = "0ca6e5f4"
 progress = [
     { text = "red: exit 1", noted = 2026-12-01 06:28:21+00:00, task = "T-0878" },
 ]

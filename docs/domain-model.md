@@ -2128,6 +2128,88 @@ from the environment of the run):
   show uncommitted files it never wrote. Hence the `.gitignore` made inside `.cache/` by the
   same read that makes the folder, the one of the first case, which needs no other file.
 
+### Index answer
+
+The bar is the Decision of 2026-11-30 on F-0034: the index is not wanted whatever the times; a
+yes needs fgraph status, show and about faster with the index, warm, on both records, the
+build from none said beside them. The hypothesis of Q-0005 names what they are faster than:
+the record read once, each file parsed once. The seconds, from Reads measured (best of three,
+load 1.6 to 4.3, other lanes running suites):
+
+| Command, record / synthetic | as today | each file once | index warm | index from none |
+|---|---|---|---|---|
+| status | 1.363 / 8.646 | 0.544 / 2.925 | 0.392 / 2.343 | 0.765 / 3.983 |
+| show S-0173 | 1.838 / 12.806 | 0.593 / 3.670 | 0.463 / 2.666 | 0.781 / 4.757 |
+| about bucket | 3.898 / 27.450 | 1.062 / 6.877 | 1.036 / 7.051 | 1.690 / 9.370 |
+
+Answer: NO to the hypothesis. Warm, the index is faster than the record read once on four of
+the six cells (status and show on both records), ties on one (about, record: 1.036 against
+1.062 s) and is slower on one (about, synthetic: 7.05 against 6.88 s, 7.33 against 6.57 s
+interleaved at the same load). The bar asks the six, and it fails on the sixth: a command that
+reads a file up to 16 times pays a select and a JSON decode at each of the 26,189 reads of about
+on the synthetic record, more than the 1,758 parses the index spares. Where it wins it wins by
+0.13 to 1.00 s, the saving of the one parse of each file, and it pays for that with the build
+from none, 0.77 s and 3.98 s for status (0.22 and 1.06 s above the record read once), at the
+first read after `.fgraph/.cache/` is deleted and in each new worktree, with a file, a
+`.gitignore` and two more files (`-wal`, `-shm`) to keep in each copy of the record.
+
+The reading that flips it, said plainly: against the command as it reads TODAY the index wins
+on all six, 3.5 to 4.8 times (status 1.363 to 0.392 s and 8.646 to 2.343 s). But so does a
+memo of the parse for the life of one command, 2.5 to 4.0 times, with no file, no folder, no
+hash of the index, no invalidation and no lock: the repeated reads (4.5 parses a file in one
+status, 16 in one about, after U-0018) are what costs, and they are cut by parsing each file
+once in the command, not by a file kept on disk. If the developer reads the bar against today's
+command, the answer is yes and the shape below is the one the evidence gives.
+
+The points of the decision, on that evidence:
+
+- Whether a read may write the index: yes if it is built; the reads take no lock, and a miss
+  inserts under WAL with a timeout of 1.0 s. Four processes building at once all read every file
+  equal to `tomllib`, exit 0 (Reads that write); a held `BEGIN EXCLUSIVE` costs one wait of 1.0 s
+  and the parse, never an error out of a read, when the store gives the index up at the first
+  error.
+- Where the index lives for the worktree of a work item: in each copy of the record,
+  `.fgraph/.cache/index.sqlite3`, built anew at its first read there (Where it lives). One per
+  repository under the git common dir is not leading: rows by worktree never go with it.
+- Rows per file (the parse of each file) or the edges alone: the parse of each file. The
+  measures are of that; the edges were not measured here, and a row per file serves every
+  command (status, show, about read the parse), while edges alone would still parse each file
+  for its fields.
+- How git ignores it: `.fgraph/.cache/.gitignore` holding `*`, made by the same read that makes
+  the folder; probed to leave git status, git add, git worktree add and git worktree remove
+  untouched, and `uncommitted_files` empty. A line of the repository `.gitignore` or a
+  `.fgraph/.gitignore` of `fgraph init` is not needed, and a record made before has neither.
+- The hash or the stat: the hash of the bytes at every read, 4.5 and 27.2 ms for a pass of
+  every file; a stat alone misses a rewrite of the same size with the mtime put back and 88
+  percent of two writes of one size within the 4 ms tick of ext4 (Invalidation).
+- What S-0173, S-0174 and S-0175 build, if the answer were yes: `src/flowgraph/record/index.py`,
+  a cache of what each TOML file of `items/` and `terms/` parses to, in
+  `.fgraph/.cache/index.sqlite3` of each copy of the record; a row per path (`path`, `sha256`,
+  `data` as JSON with `$datetime`, `$date` and `$time` tables), served only when the sha256 of
+  the bytes read now is its own, else the file is parsed and its row written by the read
+  itself, no lock of fgraph; any failure of the index gives the parse with no word and the
+  store gives the index up, a `DatabaseError` removing the file once; one connection kept per
+  record, closed by `weakref.finalize`, WAL and `synchronous=NORMAL`; the parse always of the
+  bytes hashed, never of a second read of the file; the file adapters take the read as a
+  `ReadToml` callable, so the Store and every view stay as they are. The points that differ
+  from the drafted shape: the `.cache/.gitignore` is made by the read, not by `fgraph init`;
+  the connection is kept and finalized, not opened at each read; the rows of a deleted file
+  are removed when the index is opened (1.4 to 14 ms) and not by a command; the edges of S-0175
+  are not supported by this Spike and need their own measure before they start.
+- With the answer no: S-0173, S-0174 and S-0175 are to be removed (the coordinator halts for the
+  developer's word; this Task removes nothing). What stays: cutting the repeated reads inside
+  one command to one parse of each file, a memo kept for the life of the command, which this
+  Spike measured at 2.5 to 4.0 times on both records and which needs a Story of its own if the
+  developer wants it.
+
+The one sentence the landing gives as `--decision`: No, a SQLite index of the parse of each file
+is not built: warm it is 3.5 to 4.8 times faster than the command as it reads today but not
+faster than the record read once (status 0.39 against 0.54 s, about 7.05 against 6.88 s on the
+synthetic record, with a build from none of 0.77 s and 3.98 s for status), the repeated reads
+(4.5 parses of a file in a status, 16 in an about) being what costs; S-0173, S-0174 and S-0175
+are to be removed (docs/domain-model.md, Read index: Reads measured, Invalidation, Reads that
+write, Where it lives, Index answer).
+
 ## Evidence
 
 A completed item carries the proof that it is completed. For a work item,

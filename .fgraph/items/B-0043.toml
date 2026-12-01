@@ -103,3 +103,8 @@ task = "T-0963"
 text = "red: exit 1 (10 failed without the source change)"
 noted = 2026-12-01 05:09:52+00:00
 task = "T-0964"
+
+[[progress]]
+text = "red: exit 1 (README.md and docs/domain-model.md held no 'is ignored by git by the rule' line)"
+noted = 2026-12-01 05:21:33+00:00
+task = "T-0965"

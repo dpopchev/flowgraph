@@ -103,3 +103,8 @@ task = "T-0889"
 text = "red: exit 2 -- tests/mcp/adds failed to collect on the missing module flowgraph.mcp.adds; then on a typed stub raising NotImplementedError: 19 failed, 1 passed"
 noted = 2026-12-01 19:40:12+00:00
 task = "T-0890"
+
+[[progress]]
+text = "red: exit 2 -- tests/mcp/planning failed to collect on the missing module flowgraph.mcp.planning; then on a typed stub raising NotImplementedError: 13 failed, 1 passed"
+noted = 2026-12-01 19:54:08+00:00
+task = "T-0891"

@@ -52,3 +52,8 @@ description = "Change README.md and docs/domain-model.md only; find each passage
 check = "grep -q \"last removed first\" README.md && grep -q \"last removed first\" docs/domain-model.md && ! grep -qi \"removed is listed by kind and number\" docs/domain-model.md && ! grep -q \"after the removed work items\" docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, Order, says Removed is listed the last removed first, a removed Feature among the work items by the time it was removed and those of one time by kind and number, the developer's request of 2026-11-23 (S-0122), and no longer by kind and number then the Features; README.md says it once and its example of two removed items lists the Feature removed last above the Story removed before it"
 created = 2026-11-23 21:28:06+00:00
+
+[[progress]]
+text = "red: exit 4 (file absent); under --runxfail the four marked tests fail on the order, 2 guards pass"
+noted = 2026-12-01 07:45:50+00:00
+task = "T-0625"

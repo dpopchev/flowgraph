@@ -9,6 +9,11 @@ completed = 2026-12-01 06:28:45+00:00
 agent = "haiku-b0045"
 commit = "c8f0deea"
 
+[verified]
+answer = "yes"
+text = "Run on main at c8f0deea in a throwaway git repository: `fgraph -d rec init` printed `record: .../rec`, exit 0, and made rec/ holding config.toml; `fgraph -d rec add story ...` printed `added S-0001`, exit 0, into rec/items; `fgraph -d rec status` listed `backlog (1) S-0001`. --dir names the record for init as for every other command. `fgraph -d <existing directory> init` is refused, exit 2: `--dir ... is a directory already: fgraph init makes the record at the path --dir names, so name one that is not there`. Side effect outside this record: ~/.claude skills/intake/scripts/check-intake.sh runs `fgraph -d $(mktemp -d) init` and is refused once fgraph is reinstalled; an inbox note to ~/.claude names the fix."
+on = 2026-12-01 06:30:39+00:00
+
 [criterion]
 observed = "fgraph -d DIR/.fgraph init in a directory with no record refuses as --dir DIR/.fgraph is no directory, while fgraph -d DIR init makes DIR/.fgraph and every later command takes -d DIR/.fgraph"
 expected = "one meaning of --dir for init and for the other commands, or a refusal that names the form init takes"

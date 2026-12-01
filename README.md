@@ -503,6 +503,15 @@ fgraph start --help
 #                 item; read with the development on
 ```
 
+`fgraph --version` prints the version of the installed fgraph on one line, and
+exits 0; it needs no record either. It is the version of the wheel, the one
+`pyproject.toml` holds, which `fgraph release` does not bump (see below):
+
+```sh
+fgraph --version
+# fgraph 0.21.0
+```
+
 `fgraph add --help` lists the kinds it adds, and each kind prints its own:
 `fgraph add story --help`.
 

@@ -509,6 +509,8 @@ the directory its command is run in, main for the start of a work item, its work
 The commit runs `fgraph commit` in the worktree the call names and answers with its line, which ends
 with the sha the tool complete takes; the warning of a dirty checkout of main follows the line as a
 second text.
+Also, the tool note takes the options of fgraph note: mark, standing or open, and about, governs
+and supersedes, each a list (B-0048).
 The id of the tool start is optional:
 with no id the tool start takes the first line of the Backlog that can start, as `fgraph start --agent NAME` does, and answers with the line that names it; the status tool holds `next_to_start`, the line it would take.
 A coordinator lands a work item and answers its closing with the tools land and verify, run

@@ -1442,6 +1442,10 @@ that starts with a dash is kept. `commit` runs `fgraph commit` in the directory 
 worktree of the work item, and answers with its line, `committed T-0001 of S-0001 at <sha>`, the sha
 the tool `complete` takes, so a Task is committed and completed with no shell (S-0164);
 `src/flowgraph/mcp/moves.py` holds it.
+Also, the tool note takes the options of fgraph note (B-0048): mark -- standing or open, one
+argument since the command takes one of the two -- and about, governs and supersedes, lists passed
+once per value as --about=TERM, --governs=PATH and --supersedes=REF after the text; a progress line
+given one is refused by fgraph in its own line.
 The id of the tool start is optional:
 with no id the tool start takes the first line of the Backlog that can start, as `fgraph start --agent NAME` does (S-0113, S-0121), and answers with the line that names it, so an agent claims its work with no shell (S-0165); `next_to_start` of the status tool is the line it would take.
 Each is written where that command run in the directory of the call writes it (Who writes what):

@@ -11,6 +11,11 @@ completed = 2026-12-01 19:18:33+00:00
 agent = "haiku-b0048"
 commit = "c103168c"
 
+[verified]
+answer = "yes"
+text = "Run with fgraph of main after the merge c103168c on a scratch record in its own git repository (a term gate, S-0001 with the decision S-0001#1), through fgraph mcp over stdio: tools/call note with kind decision, mark standing, about [gate], governs [src/gate.py], supersedes [S-0001#1] answered `noted S-0001`; tools/call note with kind finding, mark open answered `noted S-0001`. fgraph knowledge then lists S-0001#2 decision standing about [gate] governs [src/gate.py] supersedes [S-0001#1], and S-0001#3 finding open. The tool note takes the options of fgraph note: --standing and --open as mark, --about, --governs, --supersedes."
+on = 2026-12-01 19:20:16+00:00
+
 [criterion]
 observed = "the schema of mcp__fgraph__note takes kind and text alone"
 expected = "the options of fgraph note too: --standing, --open, --about TERM, --governs PATH, --supersedes REF"

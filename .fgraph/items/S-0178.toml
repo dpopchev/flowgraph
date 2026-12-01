@@ -7,6 +7,7 @@ realizes = 3
 complexity = "medium"
 created = 2026-11-25 09:51:50+00:00
 started = 2026-12-01 14:00:44+00:00
+agent = "sonnet-s0178"
 depends_on = [
     "S-0176",
 ]

@@ -16,7 +16,7 @@ from functools import partial
 from pathlib import Path
 
 from flowgraph.development import before_git, git, history_git, pull_git, tag_git, uncommitted_git
-from flowgraph.development.branch import branch_of
+from flowgraph.development.branch import MAIN, branch_of
 from flowgraph.development.git import GitError
 from flowgraph.development.ignore_git import IgnoreRule, ignore_rule, names_itself
 from flowgraph.development.steps import NO_LANDING, NO_RELEASE, LandingSteps, ReleaseSteps
@@ -78,8 +78,9 @@ class WorkTree:
     merge commit by what it brought to its first parent, and answers None for a sha git does not
     know. `touched_path` is true when a commit of the history of HEAD changed the file at a path
     from the top, a deleted file too. `uncommitted_files` lists the files changed in the work
-    tree and not committed, as paths from the top. `first_parent_subjects` lists the sha and
-    subject of each commit of the first-parent history of a commit, oldest first;
+    tree and not committed, as paths from the top; `branch_files` the files changed on the branch
+    since it left main, committed, as paths from the top (B-0059). `first_parent_subjects` lists
+    the sha and subject of each commit of the first-parent history of a commit, oldest first;
     `checked_out_at` checks a commit out detached in a worktree of its own, removed after the
     with (B-0047). `landing` holds the steps only a landing takes, `release` those only a
     release takes. Each step raises GitError when git refuses it.
@@ -95,6 +96,7 @@ class WorkTree:
     ignores: Callable[[Path], bool] = _ignores_nothing
     changed_files: Callable[[str], list[str] | None] = _knows_no_commit
     uncommitted_files: Callable[[], list[str]] = _lists_no_change
+    branch_files: Callable[[], list[str]] = _lists_no_change
     landing: LandingSteps = NO_LANDING
     release: ReleaseSteps = NO_RELEASE
     touched_path: Callable[[str], bool] = _touches_no_path
@@ -131,6 +133,7 @@ def open_git(directory: Path) -> WorkTree | None:
         ignores=partial(git.ignores, top),
         changed_files=partial(git.changed_files, top),
         uncommitted_files=partial(uncommitted_git.uncommitted_files, top),
+        branch_files=partial(uncommitted_git.branch_files, top, MAIN),
         landing=LandingSteps(
             merge=partial(git.merge_uncommitted, top),
             abort_merge=partial(git.abort_merge, top),

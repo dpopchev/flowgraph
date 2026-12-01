@@ -25,8 +25,8 @@ def never(*_: object) -> Never:
     raise AssertionError("the read asks for the files uncommitted alone")
 
 
-def listing(path: Path, files: list[str]) -> WorkTree:
-    """A work tree at the path whose uncommitted files are those."""
+def listing(path: Path, files: list[str], branch: list[str] | None = None) -> WorkTree:
+    """A work tree at the path whose uncommitted files are those and branch files the branch."""
     return WorkTree(
         path=path,
         commit_files=never,
@@ -36,6 +36,7 @@ def listing(path: Path, files: list[str]) -> WorkTree:
         find_worktree=never,
         find_worktrees=never,
         uncommitted_files=lambda: files,
+        branch_files=lambda: branch or [],
     )
 
 
@@ -112,7 +113,7 @@ def test_the_work_tree_of_the_record_is_read_when_git_holds_none_for_the_worktre
         pytest.param([], id="none"),
     ],
 )
-def test_a_work_item_with_no_started_task_is_refused_before_git_is_asked(
+def test_a_work_item_with_no_started_task_and_no_worktree_is_refused_before_git_is_asked(
     tasks: list[TaskRow],
 ) -> None:
     refused: Callable[[Path], Never] = never
@@ -121,6 +122,42 @@ def test_a_work_item_with_no_started_task_is_refused_before_git_is_asked(
         match=r"^S-0001 has no started Task: --not-named reads the brief of the Task started$",
     ):
         not_named_of(brief_of(*tasks), RECORD, refused)
+
+
+DONE = TaskRow("T-0001", "Change src/a.py", "an output", "", "completed")
+LATER = TaskRow("T-0002", "a title", "created: src/b.py", "", "backlog")
+
+
+def no_started(*tasks: TaskRow, branch: list[str], files: list[str] | None = None) -> list[str]:
+    """What not_named_of answers for tasks none started, in the worktree of the brief."""
+    places = {RECORD: listing(HOME, []), WORKTREE: listing(WORKTREE, files or [], branch)}
+    return not_named_of(brief_of(*tasks, worktree=WORKTREE), RECORD, places.__getitem__)
+
+
+def test_with_no_started_task_the_branch_files_no_task_names_are_listed() -> None:
+    assert no_started(DONE, branch=["src/a.py", "other.txt"]) == ["other.txt"]
+
+
+def test_with_no_started_task_the_uncommitted_files_are_listed_with_the_branch_files() -> None:
+    assert no_started(DONE, branch=["z.txt"], files=["y.txt", "src/a.py"]) == ["y.txt", "z.txt"]
+
+
+def test_with_no_started_task_a_file_named_by_a_later_task_is_not_listed() -> None:
+    assert no_started(DONE, LATER, branch=["src/b.py", "other.txt"]) == ["other.txt"]
+
+
+def test_with_no_started_task_a_file_in_both_reads_is_listed_once() -> None:
+    assert no_started(DONE, branch=["a.txt"], files=["a.txt"]) == ["a.txt"]
+
+
+def test_with_no_started_task_a_file_of_the_record_is_not_listed() -> None:
+    assert no_started(DONE, branch=[".fgraph/config.toml", "other.txt"]) == ["other.txt"]
+
+
+def test_with_a_started_task_the_branch_files_are_not_read() -> None:
+    places = {RECORD: listing(HOME, ["h.txt"]), WORKTREE: listing(WORKTREE, ["w.txt"], ["b.txt"])}
+    brief = brief_of(STARTED, DONE, worktree=WORKTREE)
+    assert not_named_of(brief, RECORD, places.__getitem__) == ["w.txt"]
 
 
 def test_a_record_outside_a_git_work_tree_is_refused() -> None:

@@ -1015,6 +1015,10 @@ holds nothing is `[]`, so two runs on one record print the same bytes. The keys 
 `worktree`. `noted` is the full ISO time. A format that is neither `text` nor `json` is refused
 naming both, exit 2.
 
+With no Task started (B-0059), between two Tasks or once all are completed, `--not-named` lists
+the files changed on the branch since it left main (`branch_files`, the merge base with main),
+committed or not, that no Task of the work item names, over the texts of every Task.
+
 `fgraph brief ID --not-named` prints the files changed in the worktree of the work item and not
 committed that the brief of its started Task does not name, one per line by path, or a JSON list
 under `--format json` (S-0153). Changed is what the next commit of the Task can hold -- the
@@ -1030,9 +1034,9 @@ line listed there governs a file the complete will take. The worktree is the one
 main or from the worktree, else the work tree of the record. The read is `not_named_of` of
 `src/flowgraph/brief/not_named.py`, the files listed by `uncommitted_files` of
 `src/flowgraph/development/uncommitted_git.py`. It writes nothing and is not conditioned on
-`development.enabled`. Refused, exit 2: a work item with no started Task, with
+`development.enabled`. Refused, exit 2: a work item with no started Task and no worktree, with
 `S-0002 has no started Task: --not-named reads the brief of the Task started`, read before git
-is asked, and a record outside a git work tree, with `S-0002 has no files changed to read: the
+is asked, only when it holds no worktree either, and a record outside a git work tree, with `S-0002 has no files changed to read: the
 record is not inside a git work tree`.
 
 `fgraph commit T-0001 --message TEXT` commits the work of the started Task (S-0161): every file

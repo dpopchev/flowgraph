@@ -63,6 +63,15 @@ check = "grep -q 'make bench' README.md && grep -q 'make bench' docs/domain-mode
 expected_output = "changed: README.md, in the section Develop, lists make bench with what it times, its bound BOUND_MS, set by the developer from the first run after U-0047, in one process on a synthetic record of 1,500 files, run by hand and not of make check; docs/domain-model.md, after the bullets of fgraph about --through, says the same with the medians the close of the Task of the target recorded"
 created = 2026-11-25 10:49:32+00:00
 
+[[tasks]]
+id = "T-0988"
+state = "backlog"
+title = "Rename BOUND_MS of mk/python.mk -> BENCH_MEDIAN_MAX_MS, the most milliseconds make bench allows for the median of each question"
+description = "On the developer's word of 2026-12-01 (use a more descriptive name about who bounds what): one file, mk/python.mk. After T-0827 is completed, rename the variable BOUND_MS to BENCH_MEDIAN_MAX_MS at each of its places in mk/python.mk -- its ?= line with the value T-0827 set, its comment lines, the recipe of bench (--bound-ms $(BENCH_MEDIAN_MAX_MS)) and the log_done line -- and say in the comment that it is the most milliseconds make bench allows for the median of each of the three questions. The flag --bound-ms of tests/bench/questions.py (T-0824, completed) stays. Work this Task before T-0828, whose docs name BENCH_MEDIAN_MAX_MS. Red: run the check first and see it exit non-zero. Out of bounds: every file but mk/python.mk."
+check = "grep -q '^BENCH_MEDIAN_MAX_MS ?=' mk/python.mk && ! grep -qw BOUND_MS mk/python.mk && make bench BENCH_FILES=50 BENCH_TIMES=1 BENCH_MEDIAN_MAX_MS=600000"
+expected_output = "changed: mk/python.mk names the bound of make bench BENCH_MEDIAN_MAX_MS, with its value and its comment lines as T-0827 left them, the recipe passing it to --bound-ms; no BOUND_MS is left in mk/python.mk; make bench takes BENCH_MEDIAN_MAX_MS on the command line"
+created = 2026-12-01 18:07:49+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "The developer said on 2026-11-25, on the draft of Phase 4 that offered its first-pass Tasks: great, file them. The Tasks of U-0041 (its 4 Tasks: T-0823, T-0824, T-0827, T-0828) are that first pass, drafted that day by a read-only subagent against the code of main at 0ecab493, before Phases 2 and 3 were completed, and filed by the coordinator, who checked their shape -- the opening sentence, the check, the ids they name -- and read their titles, outputs, checks and open points, not every description. They are reviewed before Phase 4 starts, the review noted here as a decision naming each Task kept, amended or removed; until that line is here, U-0041 is not started."

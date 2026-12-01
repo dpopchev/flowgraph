@@ -37,13 +37,15 @@ commit = "95d81c5a2b3e345080b90a8241f1bf5ccabba912"
 
 [[tasks]]
 id = "T-0923"
-state = "started"
+state = "completed"
 title = "Update README.md to say fgraph --version prints the version of the installed fgraph"
 description = "Change README.md only; find the passage by grep, never by line number; plain ASCII; no source or test change. grep -n 'prints the menu of the commands' README.md finds the passage of the help (`fgraph --help` prints the menu of the commands ... Neither needs a record); after its example block add a short paragraph and one example: `fgraph --version` prints the version of the installed fgraph on one line, as `# fgraph 0.20.0`, and exits 0; it needs no record either. Say it is the version of the wheel, the one pyproject.toml holds, which a tag of fgraph release does not bump (grep -n 'A version the project keeps in a file of its own' README.md finds where README.md says so). Keep fgraph --version on one line: the check greps it. docs/domain-model.md is not changed: no passage of it describes the help menu or the options of the command line (grep -n -e '--help' docs/domain-model.md finds one line, on fgraph mcp, seen on 2026-11-30); if that is no longer so when this Task runs, stop and say so. If grep -n 'B-0044' README.md finds another line when this Task runs, make it true and say so."
 check = "grep -q 'fgraph --version' README.md"
 expected_output = "changed: README.md, after the passage of the help menu, says fgraph --version prints the one line fgraph <version>, the version of the wheel, exits 0 and needs no record"
 created = 2026-11-30 09:50:38+00:00
 started = 2026-12-01 05:52:31+00:00
+completed = 2026-12-01 06:00:01+00:00
+commit = "b0e282e283dd49a54b84d9206418e7b457329cd7"
 
 [[knowledge]]
 kind = "finding"

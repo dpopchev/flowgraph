@@ -86,3 +86,8 @@ supersedes = [
 text = "red: exit 1 (file absent before the Write; under --runxfail 7 marked tests fail on the missing --through, 1 guard passes)"
 noted = 2026-12-01 11:10:24+00:00
 task = "T-0796"
+
+[[progress]]
+text = "red: exit 1 (8 tests of test_waits_through fail on the NotImplementedError stub)"
+noted = 2026-12-01 11:26:25+00:00
+task = "T-0797"

@@ -17,6 +17,11 @@ depends_on = [
     "S-0156",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on a fixed copy of this repository's record, with main at 075756e4 (before) and at 0ca6e5f4 (after the landing), every output compared with cmp: fgraph show B-0043 --format json (21826 bytes), fgraph show F-0034 --format json (5722), fgraph knowledge --format json (359483), fgraph about src/flowgraph/cli.py --format json (35830), fgraph about B-0043 --format json (6102), fgraph show backlog --format json (a term, 410): all byte-identical. make check passed in the lane (6065 passed); the grep count of the mark expression is 1."
+on = 2026-12-01 06:49:57+00:00
+
 [criterion]
 given = "main after S-0154, S-0155 and S-0156, where fgraph show, fgraph knowledge and fgraph about each write the JSON of a knowledge line in a module of its own"
 when = "fgraph show, fgraph knowledge and fgraph about are run with --format json on a record holding knowledge lines"

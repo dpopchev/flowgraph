@@ -1801,7 +1801,140 @@ each call a run of fgraph in process with fd 0 and fd 1 kept for the protocol, p
 Claude Code 2.1.332 (docs/domain-model.md, Tools over stdio: Wire, Where a call is written,
 The mcp package).
 
-## Evidence
+## Read index
+
+Q-0005 (Spike of F-0034) asks: once U-0018 has cut the repeated reads, does a SQLite index
+under `.fgraph/.cache/`, refreshed for a file when the hash of its content changes, answer
+fgraph status, show and about in less time than parsing each file of the record once, on the
+record of flowgraph and on a synthetic one of 1,500 files? The bar of a yes is the Decision of
+2026-11-30 on F-0034: the reads faster with the index, warm, on both records, the build from
+none said beside. This part measures the reads; the parts after it measure what keeps the
+index true, what a read that writes it meets, where it lives, and answer.
+
+### Reads measured
+
+All numbers are the best of three runs, taken on 2026-12-01 on Python 3.14.7, ext4, WSL2, and
+the machine was NOT idle: other lanes ran test suites at the same time (load average 1.6 to
+4.3 over the runs; `uptime` printed 1.57 before the first command table, 3.90 before the part
+table and 4.30 after the last run), so each time is a ceiling and the ratios are what to read.
+The probes are throwaways under `local/scratch/a1/`, on the standard library and flowgraph.
+
+How the records are made:
+
+- `record`: a copy of `.fgraph/` of this worktree (`cp -r`, never indexed in place): 347 item
+  files (41 of them Features), 22 terms, `queue.toml` and `config.toml`, 371 files, 3.36 MB.
+  It sits inside the git worktree of Q-0005, so the commands read the git state of that
+  worktree; the same for every column.
+- `synthetic`: the copy whose `items/` gains four whole copies of every item file (347 x 5 =
+  1,735 item files, so at least 1,500), each id `[SUBQFT]-dddd` shifted by 1000 times the
+  number of the copy in the name of the file and in its text, so the relations of a copy name
+  files of the same copy; terms, `config.toml` and `queue.toml` copied once: 1,759 files,
+  16.77 MB with the terms. `fgraph status` there exits 0, no change of the probe needed.
+
+The index of the probe: `local/scratch/a1/<record>.sqlite3`, one table `parse (sha256 TEXT
+PRIMARY KEY, data TEXT)`, the parse written as JSON with each datetime, date and time as a
+table of one key `$datetime`, `$date` or `$time` to its isoformat, decoded by an `object_hook`.
+`tomllib.loads` is replaced by a wrapper that hashes the text, selects the row, decodes it on a
+hit and parses and inserts on a miss -- the work the index of the Stories does at a read, under
+the real commands. Decode check: the repr of the decoded parse equals that of `tomllib.loads`
+for every file of both records (371 of 371 and 1,759 of 1,759) and for a file of offset, local
+and fractional datetimes, a date, a time, `inf`, `-inf` and `nan`: equal.
+
+A command is `run()` of `src/flowgraph/cli.py` in process with the effects `main()` of
+`src/flowgraph/entry.py` gives it, `write` and `write_error` appended to lists, each run in a
+fresh interpreter; the seconds are those of `run()` alone. The import of `flowgraph.cli` took
+0.19 to 0.35 s here (about 1.0 s on 2026-11-25) and is not in the seconds. The commands:
+`fgraph status`, `fgraph show S-0173` (a Story with Tasks) and `fgraph about bucket` (a term).
+
+TOML parses of one command, counted by a wrapper of `tomllib.loads` (by the sha256 of the
+text):
+
+| Command | record: parses / files / most one file | synthetic: parses / files / most one file |
+|---|---|---|
+| status | 1,678 / 371 / 5 | 8,290 / 1,759 / 5 |
+| show S-0173 | 2,290 / 370 / 8 | 11,350 / 1,758 / 8 |
+| about bucket | 5,293 / 370 / 16 | 26,189 / 1,758 / 16 |
+
+So with U-0018 completed one status parses each file about 4.5 times, not once (22,801 parses
+for 288 files, about 79 each, on 2026-11-25), and an about parses a file up to 16 times. The
+record read once is therefore a floor under today's command, not what it does.
+
+The pieces, in ms, best of three, `uptime` load 3.9 to 4.2 (other lanes running suites):
+
+| What | record (371 files) | synthetic (1,759 files) |
+|---|---|---|
+| read of the bytes of every file | 6.6 | 36.2 |
+| sha256 of the bytes (read and hash) | 5.4 | 38.5 |
+| `tomllib.loads` of each (text held) | 320.7 | 1,768.7 |
+| `tomllib` and HELD_ITEM of each item file (a) | 353.4 | 1,785.1 |
+| JSON decode of every parse | 16.8 | 77.8 |
+| JSON encode of every parse | 19.9 | 135.3 |
+| read of each through the index: bytes, sha256, one select, one decode | 20.6 | 150.6 |
+| build from none, one transaction per file, WAL, synchronous NORMAL (b) | 477.1 | 2,407.6 |
+| build from none, one transaction per file, WAL, synchronous FULL (b) | 2,324.9 | 10,798.1 |
+| index file | 3.78 MB | 18.77 MB |
+
+(a) The 41 Feature files of `items/` are refused by HELD_ITEM (they have their own model); the
+time is of the parse of every item file with the validation of 306 work items and the refusal
+of the 41 (1,530 and 205 for the synthetic record). (b) The build includes the parse of every
+file (the 321 and 1,769 ms above) and the encode.
+
+Against the draft of 2026-11-25 (313 and 1,768 files, two suites loading the machine): the
+bytes 3.6 and 17.5 ms there, 6.6 and 36.2 here (the files are more and larger: 3.36 and
+16.77 MB against 2.34 and 14.0); `tomllib.loads` 359 and 1,791 ms there, 321 and 1,769 here,
+the same within the load; with HELD_ITEM 372 and 1,881 there, 353 and 1,785 here; the JSON
+decode 12 and 76 there, 17 and 78 here; through the index 42 and 183 there, 21 and 151 here;
+the index file 2.7 and 15.9 MB there, 3.78 and 18.77 here; the build from none 2.5 s FULL and
+1.0 s NORMAL for 313 files there, 2.3 s and 0.48 s for 371 here. Confirmed in substance: a FULL
+build costs 6 to 7 times the parses it stores, NORMAL about 1.5 times.
+
+The seconds of each command whole, `run()` in process, best of three, `uptime` load 1.6 to 4.3:
+
+record (371 files):
+
+| Command | read as today | each file once (memo) | index warm | index from none |
+|---|---|---|---|---|
+| status | 1.363 | 0.544 | 0.392 | 0.765 |
+| show S-0173 | 1.838 | 0.593 | 0.463 | 0.781 |
+| about bucket | 3.898 | 1.062 | 1.036 | 1.690 |
+
+synthetic (1,759 files):
+
+| Command | read as today | each file once (memo) | index warm | index from none |
+|---|---|---|---|---|
+| status | 8.646 | 2.925 | 2.343 | 3.983 |
+| show S-0173 | 12.806 | 3.670 | 2.666 | 4.757 |
+| about bucket | 27.450 | 6.877 | 7.051 | 9.370 |
+
+The columns: "read as today" is the command unchanged, after U-0018; "each file once (memo)" the same
+command with `tomllib.loads` wrapped by a dictionary of the parse by the sha256 of the text for
+the life of the command, the floor the hypothesis names (it still reads and hashes every file
+and validates it at each read); "index warm" the index built before, no miss (hits 1,678,
+2,290 and 5,293 for the record, 8,290, 11,350 and 26,189 for the synthetic one); "index from
+none" the index deleted before the command, which then misses once per file (371 and 1,759
+misses, one insert each). A second set of the two middle columns for about on the synthetic
+record, interleaved at load 4.1 to 4.3: memo 6.826, 6.569, 6.999 s, warm 7.602, 7.331,
+7.679 s -- the order is the same.
+
+What the tables say:
+
+- The index is far faster than the command as it reads today: 3.5 and 3.7 times on status
+  (1.363 to 0.392 s on the record, 8.646 to 2.343 s on the synthetic one), 4.0 and 4.8 on
+  show, 3.8 and 3.9 on about.
+- It is not faster than the record read once on every command. It wins on status and show by
+  0.15 and 0.13 s on the record and 0.58 and 1.00 s on the synthetic record: the saving is the
+  one parse of each file (0.32 and 1.77 s), less what a hit costs. It ties on about on the
+  record (1.036 against 1.062 s) and LOSES on about on the synthetic record (7.05 against 6.88
+  s, and 7.33 against 6.57 s in the second set): the 26,189 reads of about each cost a select
+  and a JSON decode (a parse repeated 16 times is now a decode repeated 16 times), more than the
+  1,758 parses the index spares.
+- The first command after the index is deleted, and the first in a new worktree, is faster than
+  the command as it reads today (0.765 against 1.363 s on status, 3.983 against 8.646 s) but
+  slower than the record read once on every command and both records (0.765 against 0.544 s,
+  3.983 against 2.925 s on status): the misses cost one transaction each.
+- A memo for the life of one command, which needs no file, no folder, no invalidation and no
+  lock, gives 2.5 to 4.0 times on every command on both records from the command as it reads
+  today, and the warm index adds 1.0 to 1.4 times on top of it where it wins at all.
 
 A completed item carries the proof that it is completed. For a work item,
 under a Feature or standing alone, that is the commit on `main` that holds it.

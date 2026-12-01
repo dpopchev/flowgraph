@@ -4,9 +4,11 @@ started work items whose Tasks name one of those files (S-0177).
 It reads plain data and changes nothing.
 """
 
+import json
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 
+from flowgraph.about.document import entry_part
 from flowgraph.brief.model import named_paths
 from flowgraph.knowledge.list import KnowledgeEntry
 from flowgraph.status import BUCKETS
@@ -51,6 +53,55 @@ def line_touched(
         if (names := named_paths(line.governs, row.tasks))
     )
     return LineTouched(line, superseded_by, started)
+
+
+def touched_text(touched: LineTouched) -> str:
+    """The line, then what supersedes it, the files it governs and the work items on them.
+
+    A heading with nothing under it is left out.
+    """
+    line = touched.line
+    parts: list[tuple[str, list[str]]] = [
+        (
+            "superseded by",
+            [
+                f"{each.ref}  {each.noted.date().isoformat()}  {each.text}"
+                for each in touched.superseded_by
+            ],
+        ),
+        ("governs", list(line.governs)),
+        (
+            "started on them",
+            [
+                f"{each.id}  {each.bucket}  {each.title}  (names {', '.join(each.names)})"
+                for each in touched.started
+            ],
+        ),
+    ]
+    held = "".join(
+        f"  {heading} ({len(rows)})\n{''.join(f'    {row}\n' for row in rows)}"
+        for heading, rows in parts
+        if rows
+    )
+    return f"{line.ref}  {line.text}\n{held}"
+
+
+def touched_json(touched: LineTouched) -> str:
+    """What the line touched as a JSON document: its seven keys, sorted, a newline at the end."""
+    line = touched.line
+    document = {
+        "governs": list(line.governs),
+        "item": line.item,
+        "kind": "line",
+        "ref": line.ref,
+        "started": [
+            {"bucket": each.bucket, "id": each.id, "names": list(each.names), "title": each.title}
+            for each in touched.started
+        ],
+        "superseded_by": [entry_part(each) for each in touched.superseded_by],
+        "text": line.text,
+    }
+    return json.dumps(document, indent=2, sort_keys=True) + "\n"
 
 
 def _bucket_of(state: str) -> str:

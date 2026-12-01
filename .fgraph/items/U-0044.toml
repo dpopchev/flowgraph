@@ -1,0 +1,12 @@
+id = "U-0044"
+state = "backlog"
+title = "Cut the lines of src/flowgraph/cli.py from the cap of 250 to at most 200, so the work items that add a command or a flag to it land without a split of their own"
+description = "From the hand-back of sonnet-b0054 on 2026-12-01: cli.py reached 250 lines and its docstring of run was trimmed to stay there. Q-0005, S-0173, S-0174, S-0175 (F-0034), S-0122 and S-0105 each name cli.py and add to it; none names a split. This step comes first in lane 1, before any of them."
+complexity = "medium"
+created = 2026-12-01 07:02:54+00:00
+filed_during = "B-0054"
+
+[criterion]
+given = "main after B-0054, src/flowgraph/cli.py at 250 lines, the cap make lines holds every module of src/ to"
+when = "fgraph is run as the installed command and make check runs"
+then = "every command answers as before, make check passes, and src/flowgraph/cli.py holds at most 200 lines"

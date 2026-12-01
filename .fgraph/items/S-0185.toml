@@ -1,5 +1,5 @@
 id = "S-0185"
-state = "started"
+state = "completed"
 title = "Raise the planning moves an agent makes as tools of fgraph mcp from none to every one: add of each kind, amend, remove and reorder"
 description = "From the inbox note 2026-11-26-claude-mcp-gaps of the session of ~/.claude, filed as written. Constraint: every tool keeps the directory argument."
 parent = "F-0039"
@@ -7,7 +7,9 @@ realizes = 2
 complexity = "medium"
 created = 2026-11-27 12:04:58+00:00
 started = 2026-12-01 19:18:36+00:00
+completed = 2026-12-01 21:42:28+00:00
 agent = "sonnet-s0185"
+commit = "6b49b899"
 
 [criterion]
 given = "a coordinator on the checkout of main with fgraph mcp served"

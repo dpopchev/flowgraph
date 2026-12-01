@@ -11,6 +11,11 @@ completed = 2026-12-01 20:42:36+00:00
 agent = "sonnet-s0191"
 commit = "b7a785ee"
 
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at 2da8d352 (merge b7a785ee) in a throwaway repository under local/scratch, development on, parallel 5, [limits] started = 1 and agent = 1: S-0001 started handed to lane-a; fgraph start S-0002 printed `fgraph: error: S-0002 cannot start: limits.started = 1, started already: S-0001`, exit 2, no commit made; with limits.started raised to 2, fgraph start S-0002 --agent lane-a printed `fgraph: error: S-0002 cannot be handed to lane-a: limits.agent = 1, held already: S-0001`, exit 2, no commit made. A start and a hand past a limit of a state or of a holder exit 2 with one line naming the limit and the work items holding it, nothing written."
+on = 2026-12-01 20:42:59+00:00
+
 [criterion]
 given = "a record whose configuration sets a limit of work in progress for a state or for a holder, with as many work items there as the limit"
 when = "one more work item is started or handed past that limit"

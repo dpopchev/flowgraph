@@ -1476,6 +1476,16 @@ developer approves it`, and the developer lands it on the command line. The gate
 writes on the stderr of the server. The tools are `CLOSING_TOOLS` of
 `src/flowgraph/mcp/closing.py`.
 
+S-0185 adds the planning moves: `add_feature`, `add_story`, `add_upkeep`, `add_bug`, `add_spike`,
+`add_task` and `add_term`, then `amend`, `remove` and `reorder`; each takes `directory` and the
+arguments of its command, an option given several times as a list. Add is seven tools, since the
+input schema of a tool is one object and each kind takes its own arguments, so the tool per command
+of Answer is a tool per kind here. Every option is given as `--option=value` and the title or the
+name after `--`, so a text that starts with a dash is kept. Each is written where its command run
+in the directory of the call writes it (Who writes what). No tool confirms a plan: the developer
+agrees a plan before the first add, outside fgraph. The tools are `ADD_TOOLS` of
+`src/flowgraph/mcp/adds.py` and `PLANNING_TOOLS` of `src/flowgraph/mcp/planning.py`.
+
 ### Wire
 
 The probe is a server of about 120 lines on the standard library and pydantic: it reads one
@@ -2343,6 +2353,224 @@ Times, best of three of `uv run fgraph` (the start of uv included) on this recor
 
 The record has grown since Q-0005 measured it (0.54, 0.59 and 1.06 s for the record read once,
 without the start of uv), so the two series do not compare to the second.
+
+## Writes at one time in two worktrees
+
+Q-0003 asks whether two writes of fgraph made at one time in two worktrees of
+one repository give two items one id, or leave copies of the record that
+conflict at `fgraph sync` or at the landing. Its probes ran on 2026-12-01 in
+throwaway git repositories, the identity of each commit from
+GIT_AUTHOR_NAME, GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME and GIT_COMMITTER_EMAIL,
+the development on, the fgraph of the worktree of Q-0003 at its tip. Known
+before the probes: the next Task id is one above the highest in the record of
+every worktree (Persistence), each write taking the lock of the copy it
+writes (B-0035).
+
+### Ids given at one time
+
+What was run. A record with two Stories, S-0001 and S-0002, each with one
+Task, both started, so each has its worktree. One round is `fgraph add task
+"rN one" --parent S-0001 --output o --check true` run in the worktree of
+S-0001 and `fgraph add task "rN two" --parent S-0002 ...` run in the worktree
+of S-0002, both started as two processes at one time (`subprocess.Popen` of
+both, then wait). The second probe is `fgraph add story` on `main` beside
+`fgraph add task --parent S-0001` in the worktree of S-0001, 10 rounds, on a
+record of its own.
+
+| Probe | Rounds | Both exit 0 | One id twice | Task lost | Non-add lines |
+|---|---|---|---|---|---|
+| add task in two worktrees | 20 | 20 | 12 | 0 | 0 |
+| add story on main, add task in a worktree | 10 | 10 | 0 | 0 | 0 |
+
+The rounds of the first probe that gave one id twice: 3, 4, 6, 7, 8, 9, 11,
+13, 14, 15, 19 and 20. The ids of each round, worktree of S-0001 then
+worktree of S-0002, as printed:
+
+```text
+round  1: added T-0003 to S-0001 | added T-0004 to S-0002
+round  2: added T-0005 to S-0001 | added T-0006 to S-0002
+round  3: added T-0007 to S-0001 | added T-0007 to S-0002
+round  4: added T-0008 to S-0001 | added T-0008 to S-0002
+round  5: added T-0009 to S-0001 | added T-0010 to S-0002
+round  6: added T-0011 to S-0001 | added T-0011 to S-0002
+round  7: added T-0012 to S-0001 | added T-0012 to S-0002
+round  8: added T-0013 to S-0001 | added T-0013 to S-0002
+round  9: added T-0014 to S-0001 | added T-0014 to S-0002
+round 10: added T-0015 to S-0001 | added T-0016 to S-0002
+round 11: added T-0017 to S-0001 | added T-0017 to S-0002
+round 12: added T-0018 to S-0001 | added T-0019 to S-0002
+round 13: added T-0020 to S-0001 | added T-0020 to S-0002
+round 14: added T-0021 to S-0001 | added T-0021 to S-0002
+round 15: added T-0022 to S-0001 | added T-0022 to S-0002
+round 16: added T-0023 to S-0001 | added T-0024 to S-0002
+round 17: added T-0025 to S-0001 | added T-0026 to S-0002
+round 18: added T-0027 to S-0001 | added T-0028 to S-0002
+round 19: added T-0029 to S-0001 | added T-0029 to S-0002
+round 20: added T-0030 to S-0001 | added T-0030 to S-0002
+```
+
+The second probe gave S-0003 to S-0012 on `main` and T-0003 to T-0012 in the
+worktree, one id each, none twice.
+
+On the last state of the first probe, `fgraph status` on `main` printed
+`S-0002  0/21 T  [a]  story 2` and `S-0001  0/21 T  [a]  story 1`; `fgraph
+show S-0001` in its worktree and `fgraph show S-0002` in its own each printed
+`Tasks (21)`, each Task once in its own file, the seed Task and the 20 of the
+rounds. Twelve ids are in both files (T-0007, T-0008, T-0011, T-0012, T-0013,
+T-0014, T-0017, T-0020, T-0021, T-0022, T-0029, T-0030), each for a different
+Task.
+
+`fgraph sync`, run in each worktree after the 20 rounds, printed:
+
+```text
+merged main into wi/S-0001-story-1 at 8784dd3
+wi/S-0002-story-2 holds main already at bfe650f
+```
+
+both exit 0. No line fgraph printed in either probe was other than an
+`added ...` line or the two `fgraph sync` lines above.
+
+### Merges of the record
+
+What was run. For each pair a fresh throwaway repository with the development
+on and Story S-0001 started, one guard Task T-0001 in it, so it has its
+worktree; the write of the worktree, the write of `main`, then `fgraph sync`
+in the worktree; and on a second copy of the same pair, the Tasks of S-0001
+completed in its worktree, then `fgraph land S-0001 --message ...` on `main`
+with no sync before it. `git status --short` of `main` printed nothing before
+each landing, so none was refused for a dirty checkout. A write that fgraph
+refused is a row of its own below the table, with the line as printed.
+
+| Pair, worktree write / main write | `fgraph sync` | `fgraph land` | Files in conflict |
+|---|---|---|---|
+| a: start and complete T-0001 / `add story` | merged | landed | none |
+| b: start and complete T-0001 / `reorder S-0003 --before S-0002` | merged | landed | none |
+| c: start and complete T-0001 / `note S-0002 --finding` | merged | landed | none |
+| d: `add task` to S-0001 / `add task` to Backlog S-0002 | merged | landed | none |
+| e: `amend S-0001 --description --deviation` / `add term`, `note F-0001 --finding` | merged | landed | none |
+| f: `note S-0001 --decision` / `land S-0002` | merged | landed | none |
+| g: complete T-0001, then `note S-0001 --finding` / S-0001 completed by hand | exit 2, conflict | exit 2, merge failed | `.fgraph/items/S-0001.toml` |
+| h1: start and complete T-0001 / `start S-0002` (Backlog, one Task) | merged | landed | none |
+| h2: `add task` to S-0001 / `remove S-0002` | merged | landed | none |
+| h3: `add task` to S-0001 / `note S-0001`, `amend S-0001` | merged | landed | none (both main writes refused) |
+| h5: `config set` / `config set development.merge squash` | merged | landed | none (the worktree write refused) |
+
+Every row but g exited 0 at `fgraph sync` and at `fgraph land`; the lines were
+`merged main into wi/S-0001-story-1 at <sha>` (or `holds main already at
+<sha>` where `main` had written nothing the branch lacked) and `landed S-0001
+at <sha>`, then `run: w -> t`. Pair f landed S-0002 on `main` first, so its
+sync merged the files of two work items and its landing came after the
+landing of the other, in both copies without a conflict.
+
+Pair g. The work item completed on `main` by hand while its branch lives: on
+`main`, `fgraph complete S-0001` printed `fgraph: error: S-0001 is completed
+with --commit: the development is on, development.enabled = true`, and with
+`--commit` of the head of `main`, `fgraph: error: S-0001 has Tasks to complete
+first: T-0001` (its Task is complete on the branch alone). So the probe
+merged the branch into `main` with `git merge --no-ff wi/S-0001-story-1 -m
+"chore: merge the branch by hand"`, then `fgraph complete S-0001 --commit
+<head of main>` printed `completed S-0001 at a883c44`; then, in the worktree,
+`fgraph note S-0001 --finding "found in wt after"` printed `noted S-0001`. The
+two lines of the conflict, as printed:
+
+```text
+$ [wt1] fgraph sync
+fgraph: error: main does not merge into wi/S-0001-story-1: conflict in .fgraph/items/S-0001.toml -- nothing is merged, the branch is as it was
+exit 2
+$ [main] fgraph land S-0001 --message feat: land S-0001
+fgraph: error: git merge --no-ff --no-commit --quiet wi/S-0001-story-1 failed: 
+exit 2
+```
+
+after each, `git status --short` of the checkout of `main` and of the worktree
+printed nothing, and `main` held no MERGE_HEAD. The line of the landing ends in
+`failed: ` with no reason after it, and names no file.
+
+Writes fgraph refused, the line as printed:
+
+```text
+$ [main] fgraph add term t1 --means a term
+fgraph: error: 't1' reads as the id T-0001: a term name is no id
+$ [main] fgraph note S-0001 --finding found on main about the started item
+fgraph: error: S-0001 is started: its Tasks are written in its worktree, <the worktree of S-0001>
+$ [main] fgraph amend S-0001 --description amended on main
+fgraph: error: S-0001 is started: amend it with --deviation TEXT, what changes in what it was agreed to do
+$ [wt1] fgraph config set development.merge squash
+fgraph: error: the configuration is not set here: the branch wi/S-0001-story-1 writes S-0001 alone
+$ [main] fgraph config set development.merge rebase
+fgraph: error: development.merge is "rebase": it takes merge-commit, squash, fast-forward or pull-request
+$ [main] fgraph start S-0002 --agent a
+fgraph: error: S-0002 has no Task to start with
+```
+
+The first was run again with `probe-term` as the term and printed `added
+probe-term`; the last with a Task added to S-0002 and printed `started S-0002`
+and `branch wi/S-0002-backlog-2 in <path>`.
+
+Pair h7, two worktrees. S-0001 and S-0002 each started with one guard Task;
+`fgraph add task` in the two worktrees started at one time (round 1 gave the
+one id twice in both copies): `added T-0003 to S-0001` and `added T-0003 to
+S-0002`. The Tasks of both completed in their worktrees, `fgraph land S-0002`
+then `fgraph land S-0001` on `main`, in one copy with `fgraph sync` in the
+worktree of S-0001 between, in the other with none. All exit 0: `landed
+S-0002 at <sha>`, `landed S-0001 at <sha>`, each `run: w -> t`, and the sync
+printed `merged main into wi/S-0001-story-1 at 3337e94`. On `main` after, in
+both copies, `fgraph status` printed `completed (2)` and `fgraph show
+S-0001` listed `T-0001  task 1` and `T-0003  r1 one`, `fgraph show S-0002`
+listed `T-0002  task 2` and `T-0003  r1 two`: two Tasks of one id on `main`,
+each in the file of its own work item, no line printed about it. `fgraph show
+T-0003` printed `fgraph: error: 'T-0003' is no Story, Upkeep, Bug, Spike or
+Feature id nor the name of a term`, exit 2, as it prints for any Task id.
+
+### Answer of Q-0003
+
+Yes: two `fgraph add task` made at one time in two worktrees gave two Tasks
+one id in 12 of 20 rounds, and landed so on `main`; no pair of writes made
+with fgraph alone left copies of the record that conflict at `fgraph sync` or
+at the landing.
+
+1. Ids -- one Bug to file under F-0026 (the Feature that holds the Stories of
+   the Ids and of the Merges, F-0027 being merged into it on 2026-11-30).
+   Observed: `fgraph add task` run at one time in the worktrees of two
+   started Stories, 20 rounds, printed `added T-0007 to S-0001` and `added
+   T-0007 to S-0002` in 12 rounds, exit 0 both, no other line; after a landing
+   of both Stories `main` holds two Tasks `T-0003` in two files, and no
+   command printed a line about it. Expected: each Task an id of its own, or
+   one add refused in one line, as the Persistence part says (the next Task
+   id is one above the highest in the record of every worktree). `fgraph sync` and
+   `fgraph land` printed `merged` and `landed` for the two Stories that hold
+   the one id; the Bug names that too. None seen in 10 rounds of `fgraph add story` on `main` at one time with `fgraph add
+   task` in a worktree: no id twice.
+2. Merges -- none to file under F-0026 for a pair made with fgraph alone: of
+   the pairs a to h5 only g conflicted, and g is the one the domain model
+   names, a work item completed on `main` by hand while its branch lives; to
+   make it the probe merged the branch into `main` with git, since `fgraph
+   complete S-0001` on `main` was refused. One Bug for what g printed: the
+   landing says `fgraph: error: git merge --no-ff --no-commit --quiet
+   wi/S-0001-story-1 failed: ` with no reason and no file, where `fgraph sync`
+   says `conflict in .fgraph/items/S-0001.toml`. Observed: the line of the
+   landing ends in `failed: `; expected: `fgraph land` names the files in
+   conflict as `fgraph sync` does. The file in conflict is
+   `.fgraph/items/S-0001.toml` in both.
+3. The Stories, the decision being the developer's. S-0166 (Ids) stands as
+   written, reworded to the pair seen: its Given, When and Then name two
+   started work items and `fgraph add task` at one time, which is the pair
+   that gave one id twice; its Tasks hold a racing store in
+   tests/functional/test_writes_at_one_time.py, and the probe here ran two
+   real processes, the same pair. S-0167 (Merges) as written -- `fgraph sync`
+   then `fgraph land` merge with no conflict in a file of the record -- is
+   already true for every pair of writes probed but g: it is proposed for
+   removal with its criterion 3 as met by Q-0003, or reworded to the one line
+   of the landing in 2, the developer deciding. S-0168 and S-0169 were not
+   probed here and stand as written.
+4. Not probed: more than two worktrees; two worktrees writing at one time
+   anything but `add task`, two `fgraph note` of one work item, two starts at
+   one time (a test holds them, tests/functional/test_starts_at_one_time.py);
+   two writes at one time on `main` alone; a write made with the checkout of
+   `main` dirty; `fgraph land` with a gate set; two clones of one repository;
+   a remote; the Tasks of a work item completed by hand while its branch
+   lives, other than through git merge; and the files of two Stories that a
+   landing merges when both Tasks name one file (S-0168).
 
 ## Evidence
 

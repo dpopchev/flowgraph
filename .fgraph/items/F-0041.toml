@@ -7,3 +7,8 @@ criteria = [
     "a user who starts or hands a work item past the limit the configuration sets for its state or for its holder is refused in one line that names the work items holding that limit",
     "a user reads in fgraph status, as text and as JSON, the lead time, the cycle time and the held share of every item in progress and completed, and the read writes nothing",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The developer ordered on 2026-12-01 (f41 as drafted) F-0041 started with S-0191 in the third lane, beside S-0185 and Q-0003, outside the goal line of F-0035 and F-0039."
+noted = 2026-12-01 19:32:56+00:00

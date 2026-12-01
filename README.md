@@ -263,6 +263,26 @@ fgraph about S-0003 --through
 #     S-0001  backlog  the first title  (via S-0002)
 ```
 
+Of the ref of a knowledge line, as `S-0001#1` in any spelling of its id,
+`fgraph about REF --through` lists what a superseded line touched: the lines that
+supersede it under `superseded by`, the files it governs under `governs`, and under
+`started on them` each started or blocked work item whose Tasks name one of those
+files as a whole path, as the brief reads a path, with `(names PATH)`. A live line is
+answered the same, with no `superseded by`; `--format json` prints the same, kind
+`line`; a ref no line holds is refused, exit 2:
+
+```sh
+fgraph about S-0001#1 --through
+# S-0001#1  the gate holds a state
+#   superseded by (1)
+#     S-0001#2  2026-01-01  the gate holds no state
+#   governs (2)
+#     src/gate.py
+#     src/lane.py
+#   started on them (1)
+#     S-0002  in-progress  the second title  (names src/gate.py)
+```
+
 `fgraph brief` prints the whole brief of a work item in any state, the input a
 coordinator hands an agent: the text of `fgraph show`, then the branch and the
 worktree git holds for it under `Worktree`, its Feature with its knowledge, the

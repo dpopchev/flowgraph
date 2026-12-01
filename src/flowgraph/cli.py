@@ -4,13 +4,9 @@ Without a command it shows the help menu and names the record. The command the a
 is run on the record by flowgraph.parser.command.
 """
 
-import argparse
-import importlib.metadata
-import sys
-import time
+import importlib
 from collections.abc import Callable, Sequence
 from contextlib import nullcontext
-from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
 from typing import assert_never
@@ -21,7 +17,7 @@ from flowgraph.development.commit import OpenGit, open_git
 from flowgraph.development.config_git import record_named
 from flowgraph.development.scope import scope_in, within, worktree_of_item
 from flowgraph.development.worktrees import across_worktrees, held_elsewhere, read_record
-from flowgraph.mcp.stdio import Serve, serve_stdio
+from flowgraph.mcp.stdio import Serve
 from flowgraph.parser import REFUSED, build_command_line, help_asked
 from flowgraph.parser.command import command_said
 from flowgraph.parser.ids import ids_read
@@ -38,7 +34,6 @@ from flowgraph.parser.not_given import (
     no_wait,
 )
 from flowgraph.record import (
-    Config,
     FindNamed,
     Found,
     Given,
@@ -55,47 +50,14 @@ from flowgraph.record import (
     why_no_record,
 )
 from flowgraph.record.init import MakeDir, RemoveDir, init_record
-from flowgraph.record.lock import LockRecord, lock_files
+from flowgraph.record.lock import LockRecord
 from flowgraph.record.store import OpenStore, Store, open_files
 from flowgraph.relation.read import check_relations
-from flowgraph.status.buckets import shown_buckets
-from flowgraph.status.next import start_limit
-from flowgraph.status.terminal import Height, Width, no_terminal, terminal_height, terminal_width
-from flowgraph.status.tops import tops_asked, tops_of
-from flowgraph.status.view import watch_item
-from flowgraph.status.watch import Wait, framed, make_pace, watch
+from flowgraph.status.terminal import Height, Width, no_terminal
+from flowgraph.status.watch import Wait
+from flowgraph.watch_shell import Write, watch_frames
 
 __all__ = ["Store", "open_files", "open_git", "read_config", "record_named", "run", "run_gate"]
-
-# Write text to a stream; what it returns is ignored, so a stream's write and a list's append fit.
-Write = Callable[[str], object]
-
-
-def _watch(
-    args: argparse.Namespace,
-    store: Store,
-    write: Write,
-    wait: Wait,
-    width: Width,
-    height: Height,
-    config: Config,
-) -> None:
-    """Write the frames of watch on the record: each what status writes then, read anew.
-
-    A frame is cut to the width and the height the terminal has then and replaces the one
-    before it; without a width it is whole and follows it. The configuration sets how many
-    lines a frame counts as able to start and the buckets a frame lists. Raises PaceError when
-    the seconds or the count asked for are no positive number; no frame is written then.
-    """
-    pace = make_pace(args.seconds, args.count)
-    tops = tops_asked(tops_of(config.status), every=args.all, backlog=args.backlog)
-    limit = start_limit(config.development)
-    shown = shown_buckets(config.watch)
-
-    def read_frame() -> str:
-        return framed(watch_item(store, tops, limit, shown), width(), height())
-
-    watch(read_frame, write, wait, pace)
 
 
 def run(
@@ -188,7 +150,7 @@ def run(
                     store = aged(store, config.development, now)
                     check_relations(path, store, held)
                     if args.command == "watch":
-                        _watch(args, store, write, wait, width, height, config)
+                        watch_frames(args, store, write, wait, width, height, config)
                         return 0
                     said = command_said(
                         args, store, now, path, open_git, width, config, run_gate, cwd, run_check
@@ -211,40 +173,6 @@ def run(
             assert_never(unreachable)
 
 
-def main() -> None:
-    """Run the command in the working directory of the process, on its arguments and streams.
-
-    Each write to stdout is flushed, so a frame of watch reaches a pipe as it is written. A call of
-    a tool of fgraph mcp is a run on these same effects, given its own two streams.
-    """
-    fgraph = partial(
-        run,
-        is_dir=Path.is_dir,
-        open_store=open_files,
-        open_git=open_git,
-        now=lambda: datetime.now(UTC),
-        wait=time.sleep,
-        load_config=read_config,
-        run_gate=run_gate,
-        run_check=run_gate,
-        make_dir=Path.mkdir,
-        remove_dir=Path.rmdir,
-        find_named=record_named,
-        lock_record=partial(lock_files, wait=time.sleep),
-        version=partial(importlib.metadata.version, "flowgraph"),
-    )
-    sys.exit(
-        fgraph(
-            sys.argv[1:],
-            Path.cwd(),
-            write=partial(print, end="", flush=True),
-            write_error=sys.stderr.write,
-            width=terminal_width,
-            height=terminal_height,
-            serve=partial(serve_stdio, fgraph),
-        )
-    )
-
-
 if __name__ == "__main__":
-    main()
+    # `python -m flowgraph.cli` runs the entry point, imported by name (no cycle).
+    importlib.import_module("flowgraph.entry").main()

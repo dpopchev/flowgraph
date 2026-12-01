@@ -6,6 +6,9 @@ complexity = "medium"
 created = 2026-12-01 07:02:54+00:00
 started = 2026-12-01 07:03:41+00:00
 agent = "sonnet-u0044"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-01 07:05:00+00:00, task = "T-0978" },
+]
 filed_during = "B-0054"
 
 [criterion]
@@ -15,10 +18,13 @@ then = "every command answers as before, make check passes, and src/flowgraph/cl
 
 [[tasks]]
 id = "T-0978"
-state = "backlog"
+state = "completed"
 title = "Move main and _watch out of src/flowgraph/cli.py -> cli.py at most 200 lines, the entry point fgraph unchanged in behavior"
 description = "Files: src/flowgraph/cli.py (main and _watch moved out, imports trimmed), src/flowgraph/entry.py (new: main, as it is), src/flowgraph/watch_shell.py (new: _watch, imported by cli.run), pyproject.toml ([project.scripts] fgraph = flowgraph.entry:main), uv.lock if uv rewrites it. A step: no behavior changes and no test changes; the suite as it stands is the proof. entry.py imports run from cli, never the reverse."
 check = "test $(wc -l < src/flowgraph/cli.py) -le 200 && grep -q 'flowgraph.entry:main' pyproject.toml && make check"
 guard = true
 expected_output = "src/flowgraph/cli.py holds at most 200 lines; main(), the wiring of the effects, lives in src/flowgraph/entry.py and the [project.scripts] fgraph of pyproject.toml names flowgraph.entry:main; _watch lives in src/flowgraph/watch_shell.py; every name imported from flowgraph.cli today (run, open_files, read_config, open_git, Store, run_gate, record_named) still is; make check passes"
 created = 2026-12-01 07:03:05+00:00
+started = 2026-12-01 07:04:37+00:00
+completed = 2026-12-01 07:39:40+00:00
+commit = "4a184b9f8ed4ad3b1fc2c7c1d848c6fc07359ddf"

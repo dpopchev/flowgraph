@@ -40,12 +40,13 @@ commit = "a03de6ad5dd64380ec269607790a3268e95ffe03"
 
 [[tasks]]
 id = "T-0896"
-state = "backlog"
+state = "started"
 title = "Update README.md and docs/domain-model.md to say an agent closes and configures a record through the tools release, goal, config_show and config_set"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Keep config_set and RECORD_TOOLS each whole on a line: the check greps them. Write what the module holds when this Task runs: read src/flowgraph/mcp/record.py first. README.md: grep -n 'no tool of fgraph mcp takes the approval of a landing' README.md finds the sentence that ends the prose on fgraph mcp (one line on 2026-11-30; if it finds nothing, stop and say so); after it and after any sentence S-0185 added there, before the sh block: a session closes and configures a record with no shell -- release tags the head of main with its next version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the configuration and config_set sets one key -- each called on main. docs/domain-model.md: grep -n 'CLOSING_TOOLS' docs/domain-model.md finds the end of the paragraph of S-0160 in Tools over stdio (if it finds nothing, stop and say so); after that paragraph and any paragraph S-0185 added there, before the heading '### Wire', a paragraph: S-0186 adds four tools on the record as a whole: release (directory, version), goal (directory, id, hours), config_show (directory) and config_set (directory, key, value); goal and config_show give the text their commands print, which have no JSON; the two actions of fgraph config are two tools, the name of a tool being one word, and fgraph config unset is not served; a release is refused as on the command line -- nothing completed since the last tag, a work item with no answer of fgraph verify, a version tagged already -- its one line a tool error; no tool takes an approval; the tools are RECORD_TOOLS of src/flowgraph/mcp/record.py. Out of bounds: every file under src/ and tests/, every other file of docs/."
 check = "grep -q 'config_set' README.md && grep -q 'config_set' docs/domain-model.md && grep -q 'RECORD_TOOLS' docs/domain-model.md"
 expected_output = "changed: README.md, in the passage on fgraph mcp, and docs/domain-model.md, in Tools over stdio, name the tools release, goal, config_show and config_set with their arguments and where each is called; docs/domain-model.md names RECORD_TOOLS of src/flowgraph/mcp/record.py"
 created = 2026-11-30 09:32:39+00:00
+started = 2026-12-01 22:11:39+00:00
 
 [[knowledge]]
 kind = "finding"

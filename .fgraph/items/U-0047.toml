@@ -1,9 +1,11 @@
 id = "U-0047"
-state = "backlog"
+state = "started"
 title = "Cut the parses one fgraph command makes of a file of the record from up to sixteen to one"
 description = "From the hand-back of sonnet-q0005 on 2026-12-01 (docs/domain-model.md, Read index, on its branch): a memo of the parse for the life of one command is 2.5 to 4.0 times faster than the command as it reads today, with no file kept; the warm SQLite index is 3.5 to 4.8 times faster but not faster than the record read once. Open for the developer: decision (4) of U-0018 refused a memo of parsed files in the adapter; this item is that memo, for one command, unless the repeated reads are cut by passing rows down as U-0018 did."
 complexity = "medium"
 created = 2026-12-01 08:48:04+00:00
+started = 2026-12-01 15:49:26+00:00
+agent = "sonnet-u0047"
 filed_during = "Q-0005"
 
 [criterion]

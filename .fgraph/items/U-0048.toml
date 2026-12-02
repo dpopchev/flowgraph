@@ -28,12 +28,13 @@ commit = "4b89d37c7b896b17aac419f593f1dc39d1e25d28"
 
 [[tasks]]
 id = "T-0990"
-state = "backlog"
+state = "started"
 title = "Say in docs/domain-model.md that tests/functional/test_record_merges.py holds the pairs of writes merging"
 description = "Change docs/domain-model.md only; find the passage by grep -n '^### Merges of the record', never by line number; plain ASCII; no source or test change. At the end of that part, one paragraph: the pairs above are held by tests/functional/test_record_merges.py (U-0048), each merging at fgraph sync and landing at fgraph land, so criterion 3 of F-0026 cannot regress; the one conflict, pair g, is B-0065. Red: the check's grep exits 1 before the edit. Out of bounds: every file but docs/domain-model.md."
 check = "grep -q 'test_record_merges' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, the part Merges of the record, says the pairs of writes it lists are held merging at fgraph sync and landing at fgraph land by tests/functional/test_record_merges.py (U-0048), criterion 3 of F-0026"
 created = 2026-12-02 04:57:37+00:00
+started = 2026-12-02 06:09:29+00:00
 
 [[progress]]
 text = "red: exit 4 (the file is missing); the tests are guards of an Upkeep and pass on their first run, the design of the item"

@@ -42,12 +42,13 @@ commit = "408d8e1ba7a5c7ff26b48b014e256ec0dad53cac"
 
 [[tasks]]
 id = "T-0993"
-state = "backlog"
+state = "started"
 title = "Say in README.md and docs/domain-model.md that fgraph land names the files in conflict"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number (grep -n 'does not merge into' finds where sync's conflict is told: put the land's beside it in each file); plain ASCII; no source or test change. Write the refusal line as fgraph prints it after the Task before, '<ID> cannot land: main and <branch> conflict in <files> -- nothing is merged; run fgraph sync in its worktree', and one sentence: the merge is aborted, main left as it was (B-0065). Red: the greps exit 1 before the edit. Out of bounds: every file under src/ and tests/."
 check = "grep -q 'cannot land: main and' README.md && grep -q 'cannot land: main and' docs/domain-model.md"
 expected_output = "changed: README.md and docs/domain-model.md say that fgraph land, on a conflict with main, exits 2 naming the files in conflict and fgraph sync, nothing merged, as fgraph sync names them"
 created = 2026-12-02 04:58:03+00:00
+started = 2026-12-02 07:43:53+00:00
 
 [[knowledge]]
 kind = "deviation"

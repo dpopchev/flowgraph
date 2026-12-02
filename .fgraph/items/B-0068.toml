@@ -1,5 +1,5 @@
 id = "B-0068"
-state = "backlog"
+state = "started"
 title = "Cut the tests of main that fail since B-0061 landed from one to none"
 description = "Found by the lane haiku-s0205 on 2026-12-02 at the gate of T-1014; confirmed on main by the coordinator. B-0061 landed with development.gate = none, so no gate ran the whole suite at the landing. Blocks the open path: every lane's make check fails on it."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-02 11:44:19+00:00
+started = 2026-12-02 12:04:44+00:00
+agent = "haiku-b0068"
 filed_during = "S-0205"
 
 [criterion]

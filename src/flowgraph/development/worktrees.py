@@ -13,12 +13,15 @@ Run in the worktree of a work item, fgraph status and fgraph watch list the reco
 record_of_main names (S-0141). read_record says which record a command reads.
 """
 
+from collections.abc import Iterator
+from contextlib import ExitStack, contextmanager
 from dataclasses import replace
 from pathlib import Path
 
 from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import OpenGit, kept_in
 from flowgraph.development.scope import scope_of, worktree_of_item
+from flowgraph.record.lock import LockRecord
 from flowgraph.record.store import KINDS, OpenStore, Store
 from flowgraph.term import Term
 from flowgraph.work_item import (
@@ -66,6 +69,21 @@ def record_of_main(record: Path, open_git: OpenGit) -> Path | None:
     if home is None:
         return None
     return home / record.resolve().relative_to(work_tree.path.resolve())
+
+
+@contextmanager
+def lock_across(lock_record: LockRecord, located: Path, open_git: OpenGit) -> Iterator[None]:
+    """Hold the lock of the record of main, then that of the located record, through the block.
+
+    So two adds of a Task at one time in two worktrees read the ids one after the other (S-0166).
+    Main, and a record with no record of main, take the lock of the located record alone.
+    """
+    home = record_of_main(located, open_git)
+    with ExitStack() as held:
+        if home is not None:
+            held.enter_context(lock_record(home))
+        held.enter_context(lock_record(located))
+        yield
 
 
 # The commands that list the record of main when run in the worktree of a work item (S-0141).

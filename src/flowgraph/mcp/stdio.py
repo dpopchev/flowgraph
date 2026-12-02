@@ -21,6 +21,7 @@ from flowgraph.mcp.planning import PLANNING_TOOLS
 from flowgraph.mcp.protocol import RunCommand, replied
 from flowgraph.mcp.reads import READ_TOOLS
 from flowgraph.mcp.record import RECORD_TOOLS
+from flowgraph.mcp.terms import TERM_TOOLS
 from flowgraph.mcp.tools import Command, Ran, Tool
 
 # Write text to a stream; what it returns is ignored, so a stream's write and a list's append fit.
@@ -29,7 +30,15 @@ Write = Callable[[str], object]
 # Serve the tools of fgraph until the input closes; the exit status.
 Serve = Callable[[], int]
 
-SERVED = (*READ_TOOLS, *MOVE_TOOLS, *CLOSING_TOOLS, *ADD_TOOLS, *PLANNING_TOOLS, *RECORD_TOOLS)
+SERVED = (
+    *READ_TOOLS,
+    *MOVE_TOOLS,
+    *CLOSING_TOOLS,
+    *ADD_TOOLS,
+    *PLANNING_TOOLS,
+    *RECORD_TOOLS,
+    *TERM_TOOLS,
+)
 NOT_A_DIRECTORY = (
     "fgraph: error: {directory} is not a directory: a call runs fgraph in the directory it names"
 )

@@ -1,5 +1,5 @@
 id = "S-0166"
-state = "started"
+state = "completed"
 title = "Cut the pairs of fgraph add task run at one time in the worktrees of two started work items that are given one id from those Q-0003 sees to none"
 description = "Phase 2, Concurrent Worktree and Merge Ergonomics: filed on the word of the developer of 2026-11-25, work items for each feature, under a Feature filed as drafted and still to be reworked; its criterion follows the exit gate of the draft. The draft names every kind of item and K-* records; the record holds no K-* item and a work item is added on main under its lock (B-0035), so the Story is the Tasks, the one item two worktrees add. It waits for Q-0003: if no pair collides there it is reworded to a guard test or removed. Its Tasks are written once Q-0003 is answered."
 parent = "F-0026"
@@ -7,9 +7,17 @@ realizes = 1
 complexity = "medium"
 created = 2026-11-25 08:06:05+00:00
 started = 2026-12-01 21:42:04+00:00
+completed = 2026-12-02 05:50:13+00:00
+agent = "sonnet-s0166"
+commit = "4977f16d"
 depends_on = [
     "Q-0003",
 ]
+
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at 024b70bb (merge 4977f16d) in a throwaway repository under local/scratch, development on, S-0001 and S-0002 started each in its worktree: ten rounds of fgraph add task run as two processes at one time, one in each worktree, printed two different ids every round (added T-0004 to S-0001 | added T-0003 to S-0002, ... added T-0021 | T-0022), the lower id going to either side as the two raced; rounds with one id twice: 0 of 10; rounds with a refusal: 0; no Task lost. Q-0003 saw one id twice in 12 of 20 rounds before. Each Task gets an id of its own: the add of a Task takes the lock of main's record across the worktrees."
+on = 2026-12-02 05:51:38+00:00
 
 [criterion]
 given = "two started work items, each in its worktree"
@@ -18,30 +26,39 @@ then = "each Task gets an id of its own, or one is refused in one line, and no T
 
 [[tasks]]
 id = "T-0742"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_task_ids_at_one_time.py, failing on the criterion of S-0166"
 description = "FIRST PASS, written on 2026-11-25 before U-0018 and Q-0003 were completed and before the rework of its Feature: the coordinator reviews this Task once both are completed, before the work item starts (S-0166, its decision of 2026-11-25). If no later line of S-0166 says its Tasks were reviewed, stop and say so. Read first the part Ids given at one time of docs/domain-model.md, which Q-0003 wrote: if it saw no pair of adds give one id, stop and say so -- the Story is then reworded or removed. One new file, no source change: tests/functional/test_task_ids_at_one_time.py (about 140 lines), functional as its pytestmark, one assert per test, on a real git repository in a temporary directory with the development on, never a faked git, the identity of its commits from the environment. Copy from tests/functional/test_writes_at_one_time.py: START, CRITERION, IDENTITY, Outcome, fgraph(argv, cwd, open_store) and racing(cwd, inner, kept), the store that runs a second command at the moment the first has read its ids and not yet saved, so the two adds are made at one time with no chance in it; and the shape of a repository with the development on of tests/functional/test_brief_not_named.py. The record: two Stories, each with one Task, both started, so each has its worktree. Known on 2026-11-25: the lock of a write is that of one copy of the record, the worktree of a work item having its own (src/flowgraph/record/lock.py), and the next Task id is one above the highest in the record of every worktree. XFAIL = pytest.mark.xfail(strict=True, reason='S-0166: two worktrees give two Tasks one id'). Red tests under XFAIL, the add in the worktree of S-0001 racing the add in that of S-0002: the two ids the adds printed differ, or one outcome is status 2 with the one line of a record being written; fgraph show S-0001 run in its worktree lists the Task added there; fgraph show S-0002 lists its own. Guard, no mark: the two adds one after the other print two ids. Existing tests: none changes; if one fails, stop and say which. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_task_ids_at_one_time.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_task_ids_at_one_time.py"
 expected_output = "created: tests/functional/test_task_ids_at_one_time.py states that two fgraph add task made at one time, one in the worktree of each of two started Stories, give two Tasks two ids, or refuse one in one line, and that each Story then lists its own Task; and, as a guard, that the two adds made one after the other give two ids. Each red test carries a strict xfail naming S-0166"
 created = 2026-11-25 08:16:24+00:00
+started = 2026-12-02 04:59:24+00:00
+completed = 2026-12-02 05:14:58+00:00
+commit = "9987723d3168722ca3376cb908fd2927f52d5fff"
 
 [[tasks]]
 id = "T-0743"
-state = "backlog"
+state = "completed"
 title = "Take one lock across the worktrees of a repository for the add of a Task, so two adds at one time never read the same ids"
 description = "FIRST PASS, written on 2026-11-25 before U-0018 and Q-0003 were completed and before the rework of its Feature: the coordinator reviews this Task once both are completed, before the work item starts (S-0166, its decision of 2026-11-25). If no later line of S-0166 says its Tasks were reviewed, stop and say so. Open at the review: which writes take the shared lock -- the add of a Task alone, as here, or every Task write of a worktree -- since a landing holds the lock of main through its gate and a worktree would then wait on it; and whether the shared lock is the record of main or the git directory the worktrees share. First pass: src/flowgraph/development/worktrees.py gains lock_across(lock_record, located, open_git), a context manager that takes lock_record of record_of_main(located, open_git) when the located record is that of a worktree, then lock_record(located), and lock_record(located) alone otherwise; src/flowgraph/cli.py (near its 250 lines: S-0157 moves read_record out of it) takes it for args.command == add with args.kind == task and lock_record(path) for every other write. Red first: a typed stub, the unit tests failing for their own reason, then the body; then remove XFAIL and its marks from tests/functional/test_task_ids_at_one_time.py. New tests/development/worktrees/test_lock_across.py: with a lock that keeps what it is asked, a worktree takes the record of main then its own, in that order; main takes its own alone; a record with no record of main takes its own alone. Out of bounds: src/flowgraph/record/lock.py, src/flowgraph/parser/, every other file of src/ and of tests/, the docs."
 check = "uv run pytest tests/functional/test_task_ids_at_one_time.py tests/functional/test_writes_at_one_time.py tests/functional/test_starts_at_one_time.py tests/development/worktrees tests/record -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_task_ids_at_one_time.py && make lines && uv run pyright"
 expected_output = "changed: an fgraph add task run in the worktree of a work item takes, before it reads, the lock of the record of main and then that of its own copy, through lock_across of src/flowgraph/development/worktrees.py, which run() of src/flowgraph/cli.py takes in place of lock_record for that command; every other write takes the lock it took before; created: tests/development/worktrees/test_lock_across.py states it. No xfail mark is left in tests/functional/test_task_ids_at_one_time.py"
 created = 2026-11-25 08:16:38+00:00
+started = 2026-12-02 05:15:33+00:00
+completed = 2026-12-02 05:34:13+00:00
+commit = "6d82b9c908b9b60232cd33e206f10180ab5fcac7"
 
 [[tasks]]
 id = "T-0744"
-state = "backlog"
+state = "completed"
 title = "Update docs/domain-model.md to say the add of a Task takes one lock across the worktrees of a repository"
 description = "FIRST PASS, written on 2026-11-25 before U-0018 and Q-0003 were completed and before the rework of its Feature: the coordinator reviews this Task once both are completed, before the work item starts (S-0166, its decision of 2026-11-25). If no later line of S-0166 says its Tasks were reviewed, stop and say so. Change docs/domain-model.md only; find the passage by grep -n 'takes the lock of the directory of its record\\|every other command, and one added later', never by line number; plain ASCII; no source or test change. Keep the words two adds at one time in two worktrees on one line: the check greps them. After the sentences on which commands take the lock, add: the add of a Task in the worktree of a work item takes the lock of the record of main first, then its own, through `lock_across` of `src/flowgraph/development/worktrees.py`, so two adds at one time in two worktrees are given two ids, or one is refused as a record being written (S-0166, on the answer of Q-0003). README.md states no such passage (grep -n 'being written' README.md): if it does when this Task runs, stop and say so."
 check = "grep -q 'lock_across' docs/domain-model.md && grep -q 'two adds at one time in two worktrees' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, Persistence, says in the passage on the lock of a record that the add of a Task in the worktree of a work item takes the lock of the record of main too, so two adds at one time in two worktrees are given two ids (S-0166), and names lock_across"
 created = 2026-11-25 08:16:55+00:00
+started = 2026-12-02 05:34:20+00:00
+completed = 2026-12-02 05:49:41+00:00
+commit = "9530d118d1ced55953bead39b79f032bd8dc2ac4"
 
 [[knowledge]]
 kind = "finding"
@@ -53,3 +70,31 @@ mark = "open"
 kind = "decision"
 text = "The developer said on 2026-11-25: add first-pass Tasks to each work item of F-0026 to F-0029, and review them once U-0018 and Q-0003 are completed. The Tasks of S-0166 (its three Tasks) are that first pass, written by the coordinator before either was completed: they assume Q-0003 sees two adds give one id, and take one lock for the add of a Task alone. The coordinator reviews them once U-0018 and Q-0003 are completed and before S-0166 starts, and notes the review here as a decision naming each Task kept, amended or removed; until that line is here, S-0166 is not started."
 noted = 2026-11-25 08:17:11+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "Reviewed by the developer on 2026-12-02 (add task alone, lock of main), on the answer of Q-0003 (two fgraph add task at one time in two worktrees gave one id in 12 of 20 rounds): S-0166 stands. T-0742, T-0743 and T-0744 kept as written: the add of a Task in a worktree takes the lock of the record of main, then its own, through lock_across of src/flowgraph/development/worktrees.py; no other write takes it. Since the first pass, run() of src/flowgraph/cli.py takes lock_record(path) behind takes_lock(args) and is 185 lines: T-0743 wires lock_across there. The FIRST PASS lines of its Tasks are met by this review."
+noted = 2026-12-02 04:28:29+00:00
+supersedes = [
+    "S-0166#1",
+]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-0742 of S-0166: two tests its description lists under the strict xfail, fgraph show S-0001 and fgraph show S-0002 each in its own worktree listing its own Task, pass on the clash too (each worktree reads its own copy of the record), so a strict xfail would XPASS; they are unmarked tests that hold after T-0743, and the clash is red in the test that the ids under both Stories all differ. Accepted by the coordinator on 2026-12-02 as the correction of a mark that could not hold; nothing is loosened."
+noted = 2026-12-02 05:15:22+00:00
+
+[[progress]]
+text = "red: exit 1 under --runxfail, 2 failed 4 passed, 3 of 3 runs, both on the clash itself (two adds printed added T-0003 each; ids listed under the two Stories 3 distinct of 4); the arrangement raised nothing"
+noted = 2026-12-02 05:01:22+00:00
+task = "T-0742"
+
+[[progress]]
+text = "red: exit 1: test_lock_across.py 4 failed on the NotImplementedError stub; with the xfail marks removed and no wiring, test_task_ids_at_one_time.py 2 failed on the clash (one id twice)"
+noted = 2026-12-02 05:18:46+00:00
+task = "T-0743"
+
+[[progress]]
+text = "red: exit 1 (the check run on the committed docs/domain-model.md of HEAD, read after the edit was made)"
+noted = 2026-12-02 05:35:01+00:00
+task = "T-0744"

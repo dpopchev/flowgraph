@@ -11,6 +11,11 @@ completed = 2026-12-02 05:11:34+00:00
 agent = "sonnet-s0192"
 commit = "14d770bf"
 
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at 87d0fa3c (merge 14d770bf) on a scratch record (development off): S-0001 completed, S-0002 started. fgraph status --times listed `lead 0m, cycle 0m, held 81%` under S-0002 in-progress and `lead 0m, cycle 0m, held 60%` under S-0001 completed; plain fgraph status listed no such line; fgraph status --format json gave S-0002 flow {cycle_seconds 2, held_share 0.64, lead_seconds 6} and S-0001 {cycle_seconds 2, held_share 0.6, lead_seconds 5}; --format json --short gave flow null for both, as decided on 2026-12-02; git status after the reads showed nothing written. The times of an item in progress run to the clock (81% then 0.64 a run later), the same at one time of the clock, as the amended Then says."
+on = 2026-12-02 05:12:21+00:00
+
 [criterion]
 given = "a record with items in progress and completed, each with the times of its moves"
 when = "fgraph status is run with --format json, and as text with --times"

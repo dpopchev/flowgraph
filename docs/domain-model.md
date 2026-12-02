@@ -1507,6 +1507,14 @@ served. A release is refused as on the command line -- nothing completed since t
 item with no answer of `fgraph verify`, a version tagged already -- its one line a tool error. No
 tool takes an approval. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
 
+S-0187 adds the tools terms and relate: `terms` (`directory`) and `relate` (`directory`, `first`,
+`kind` -- is-a or part-of -- and `second`). `terms` is the one read that gives text, since
+`fgraph terms` has no JSON, so it is not of the five reads. `relate` is written on main alone and
+is refused on the branch of a work item as the command is, its one line a tool error. The relation
+is read back with the tool `about` of either term (`is_a`, `part_of`, `kinds`, `parts`); the brief
+of a work item lists its terms with their meanings and no relation. The tools are `TERM_TOOLS` of
+`src/flowgraph/mcp/terms.py`.
+
 ### Wire
 
 The probe is a server of about 120 lines on the standard library and pydantic: it reads one
@@ -2542,6 +2550,11 @@ listed `T-0002  task 2` and `T-0003  r1 two`: two Tasks of one id on `main`,
 each in the file of its own work item, no line printed about it. `fgraph show
 T-0003` printed `fgraph: error: 'T-0003' is no Story, Upkeep, Bug, Spike or
 Feature id nor the name of a term`, exit 2, as it prints for any Task id.
+
+The pairs a, b, c, d, e, f, h1 and h2 are held by
+`tests/functional/test_record_merges.py` (U-0048), each merging at `fgraph
+sync` and landing at `fgraph land`, exit 0, so criterion 3 of F-0026 cannot
+regress; the one conflict, pair g, is B-0065.
 
 ### Answer of Q-0003
 
@@ -3645,6 +3658,19 @@ development too.
   is started still, and the refusal names it among those `started already`.
   A started or blocked work item removed is not counted any more, so the
   start it held back is taken (S-0148).
+- A start is refused, exit 2, nothing written and no branch made, when its Tasks
+  name a source or test file the Tasks of a started work item name too, a path
+  under `src/` or under `tests/` (S-0168). The line is `S-0002 cannot start: its
+  Tasks name src/a.py, which the Tasks of S-0001, started, name too: land S-0001
+  first`. A word is a file by `path_words` of `named_files.py`, read up to the
+  words `Out of bounds:` alone, kept when its first segment is `src` or `tests`;
+  a directory with a trailing slash holds the files under it. A shared README.md
+  or docs/domain-model.md refuses nothing, the developer's decision of
+  2026-11-30: every pair of work items names both, and each merged cleanly. A
+  completed Task and a work item in Backlog hold none; a started or a blocked
+  work item holds the files of its Tasks not completed. The check is
+  `check_files_free` of `src/flowgraph/development/overlap.py`, after
+  `check_parallel` among the checks of a start of `parser/checks.py`.
   The start of a Feature, which starts one work item, is refused the same
   way, naming the Feature (Persistence). `fgraph status` counts as able to
   start now only as many work items as `parallel` leaves places for (Order).
@@ -3958,6 +3984,15 @@ seconds, then exits 2 with the line below, nothing written, and is run again:
 ```sh
 # fgraph: error: /src/project/.fgraph is being written by another fgraph: run the command again
 ```
+
+One write takes one lock more: the add of a Task in the worktree of a work item
+takes the lock of the record of `main` first, then its own, through
+`lock_across` of `src/flowgraph/development/worktrees.py`, so
+two adds at one time in two worktrees are given two ids, or one is refused as a
+record being written (S-0166, on the answer of Q-0003). Before it, the two
+worktrees each held their own lock and the two adds gave one id in 12 of 20
+rounds. On `main`, and where there is no record of `main`, the lock is its own
+alone, and every other write takes the lock it took before.
 
 The views take none: `status`, `watch`, `show`, `about`, `brief`,
 `knowledge`, `terms`, `graph`, `goal`, `scope` and `mcp`, which writes nothing itself, the `READS` of

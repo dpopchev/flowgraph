@@ -1,0 +1,12 @@
+id = "B-0067"
+state = "backlog"
+title = "Cut the resumed squash landings fgraph land refuses for the squash commit of their own branch from every one to none"
+description = "Found by the lane sonnet-s0169 on 2026-12-02 while working T-0754. Its Tasks are written when it is ordered."
+parent = "F-0026"
+complexity = "low"
+created = 2026-12-02 06:44:29+00:00
+filed_during = "S-0169"
+
+[criterion]
+observed = "with development.merge = squash and no gate, a landing taken up after its push was refused finds main holding the squash commit of the branch, a commit the branch lacks outside the record, and S-0169's check refuses it naming fgraph sync; the lane of S-0169 made tests/functional/test_land_push_refused.py sync before the taken-up squash landing for that reason"
+expected = "a landing taken up after its own squash commit reached main completes without a sync: the squash commit of the branch's own work is not counted as a commit of main the branch lacks"

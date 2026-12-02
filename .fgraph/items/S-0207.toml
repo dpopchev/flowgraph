@@ -1,0 +1,13 @@
+id = "S-0207"
+state = "backlog"
+title = "Raise the starts of a Feature that fgraph refuses when its first work item names a source or test file a started work item names from none to every one"
+description = "Found by the lane sonnet-s0168 on 2026-12-02: check_command of src/flowgraph/parser/checks.py calls check_files_free(args.id, store), which returns at once for a Feature id, as check_parallel does; the start of a Feature takes check_feature_parallel and check_feature_started_limit and should take a check_feature_files_free beside them. Its Tasks are written when it is ordered."
+parent = "F-0026"
+complexity = "low"
+created = 2026-12-02 06:31:09+00:00
+filed_during = "S-0168"
+
+[criterion]
+given = "a started work item whose Task names src/a.py, and a Feature in Backlog whose first work item's Task names it too"
+when = "fgraph start of the Feature is run"
+then = "it exits 2 in one line naming the file and the work item that holds it, nothing started, as fgraph start of a work item does since S-0168"

@@ -53,3 +53,11 @@ mark = "open"
 kind = "decision"
 text = "The developer said on 2026-11-25: add first-pass Tasks to each work item of F-0026 to F-0029, and review them once U-0018 and Q-0003 are completed. The Tasks of S-0166 (its three Tasks) are that first pass, written by the coordinator before either was completed: they assume Q-0003 sees two adds give one id, and take one lock for the add of a Task alone. The coordinator reviews them once U-0018 and Q-0003 are completed and before S-0166 starts, and notes the review here as a decision naming each Task kept, amended or removed; until that line is here, S-0166 is not started."
 noted = 2026-11-25 08:17:11+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "Reviewed by the developer on 2026-12-02 (add task alone, lock of main), on the answer of Q-0003 (two fgraph add task at one time in two worktrees gave one id in 12 of 20 rounds): S-0166 stands. T-0742, T-0743 and T-0744 kept as written: the add of a Task in a worktree takes the lock of the record of main, then its own, through lock_across of src/flowgraph/development/worktrees.py; no other write takes it. Since the first pass, run() of src/flowgraph/cli.py takes lock_record(path) behind takes_lock(args) and is 185 lines: T-0743 wires lock_across there. The FIRST PASS lines of its Tasks are met by this review."
+noted = 2026-12-02 04:28:29+00:00
+supersedes = [
+    "S-0166#1",
+]

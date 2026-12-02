@@ -15,6 +15,11 @@ depends_on = [
 ]
 filed_during = "S-0169"
 
+[verified]
+answer = "yes"
+text = "Run on main at 753febec (merge b7d30723): uv run pytest tests/functional/test_land_squash_taken_up.py tests/functional/test_land_push_refused.py tests/functional/test_land_behind_main.py tests/development/sync/test_behind_main.py printed 29 passed, among them the squash landing taken up after its refused push completing with no sync (test_land_squash_taken_up.py, real git and a refusing remote), test_a_landing_taken_up_completes_by_each_way[squash] with its S-0169 sync taken out, test_a_branch_whose_work_main_holds_as_one_squash_commit_is_behind_for_none, and the guards that a branch behind main for a file main changed otherwise is still refused. The lane's gate ran make check green (6659 passed); main changed nothing outside the record since its branch."
+on = 2026-12-02 08:56:46+00:00
+
 [criterion]
 observed = "with development.merge = squash and no gate, a landing taken up after its push was refused finds main holding the squash commit of the branch, a commit the branch lacks outside the record, and S-0169's check refuses it naming fgraph sync; the lane of S-0169 made tests/functional/test_land_push_refused.py sync before the taken-up squash landing for that reason"
 expected = "a landing taken up after its own squash commit reached main completes without a sync: the squash commit of the branch's own work is not counted as a commit of main the branch lacks"

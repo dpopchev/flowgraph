@@ -9,7 +9,7 @@ about = [
 complexity = "low"
 created = 2026-12-01 19:32:54+00:00
 started = 2026-12-02 11:15:40+00:00
-agent = "haiku-s0205"
+agent = "sonnet-s0205"
 depends_on = [
     "S-0191",
 ]

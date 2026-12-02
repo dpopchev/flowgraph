@@ -78,3 +78,8 @@ supersedes = [
 text = "red: exit 0 under the strict xfail marks; with --runxfail 13 of 15 fail on their assertion (the 2 guards pass); the check before the file existed is pytest exit 4 on the absent path"
 noted = 2026-12-02 10:56:59+00:00
 task = "T-1010"
+
+[[progress]]
+text = "red: tests/status/test_show_task.py collection error (no flowgraph.status.show_task) before the change"
+noted = 2026-12-02 11:01:28+00:00
+task = "T-1011"

@@ -180,7 +180,7 @@ class TestAStoryShownThatTheRecordDoesNotHold:
         assert outcome.err.endswith("fgraph: error: no Story S-0002 in the record\n")
 
 
-class TestAnIdShownThatIsNoStoryId:
+class TestATaskShownThatTheRecordDoesNotHold:
     @pytest.fixture
     def outcome(self) -> Outcome:
         return fgraph(["show", "T-0001"], {})
@@ -189,7 +189,4 @@ class TestAnIdShownThatIsNoStoryId:
         assert outcome.status == 2
 
     def test_names_the_id(self, outcome: Outcome) -> None:
-        assert outcome.err.endswith(
-            "fgraph: error: 'T-0001' is no Story, Upkeep, Bug, Spike or Feature id"
-            " nor the name of a term\n"
-        )
+        assert outcome.err.endswith("fgraph: error: no Task T-0001 in the record\n")

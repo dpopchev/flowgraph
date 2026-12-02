@@ -1,5 +1,5 @@
 id = "B-0068"
-state = "backlog"
+state = "completed"
 title = "Cut the tests of main that fail since B-0061 landed from one to none"
 description = "Found by the lane haiku-s0205 on 2026-12-02 at the gate of T-1014; confirmed on main by the coordinator. B-0061 landed with development.gate = none, so no gate ran the whole suite at the landing. Blocks the open path: every lane's make check fails on it."
 about = [
@@ -7,6 +7,10 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-02 11:44:19+00:00
+started = 2026-12-02 12:04:44+00:00
+completed = 2026-12-02 12:26:16+00:00
+agent = "haiku-b0068"
+commit = "add5bd25"
 filed_during = "S-0205"
 
 [criterion]
@@ -15,9 +19,22 @@ expected = "tests/functional/test_add_task.py passes on main: test_names_the_id,
 
 [[tasks]]
 id = "T-1017"
-state = "backlog"
+state = "completed"
 title = "Re-aim test_names_the_id of tests/functional/test_add_task.py -> it expects the refusal fgraph show T-0001 gives since B-0061"
 description = "One file: tests/functional/test_add_task.py. Find the test by grep -n 'class TestAnIdShownThatIsNoStoryId'; if it finds nothing, stop and say so. Re-aim test_names_the_id, by its name, to the refusal of B-0061: outcome.err ends with 'fgraph: error: no Task T-0001 in the record\\n'; test_exits_with_two is unchanged; the class may be renamed TestATaskShownThatTheRecordDoesNotHold to say what it holds now. No source change: the behavior is the one B-0061 decided and verified on 2026-12-02. Red first: the check exits 1 on main before the edit (1 failed); see it. Then make check whole, green. Out of bounds: src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_add_task.py -q -p no:cacheprovider"
 expected_output = "changed: test_names_the_id of TestAnIdShownThatIsNoStoryId in tests/functional/test_add_task.py asserts that the error ends with \"fgraph: error: no Task T-0001 in the record\\n\"; the class may be renamed to say a Task id the record does not hold; nothing else in the file changes"
 created = 2026-12-02 11:44:29+00:00
+started = 2026-12-02 12:05:01+00:00
+completed = 2026-12-02 12:25:37+00:00
+commit = "44cb3875da49b7bf0409416ad4595be9496f25e1"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-02 (parallel4): development.parallel raised from 3 to 4 to start B-0068 while S-0179, S-0205 and B-0062 held the three slots, S-0205 not parked; it goes back to 3 once B-0068 and B-0040 (started by the landing of S-0179, on the developer's go) have landed."
+noted = 2026-12-02 12:26:08+00:00
+
+[[progress]]
+text = "red: exit 1 (1 failed, 13 passed: test_names_the_id expects the old no-Story refusal; fgraph prints \"fgraph: error: no Task T-0001 in the record\")"
+noted = 2026-12-02 12:05:14+00:00
+task = "T-1017"

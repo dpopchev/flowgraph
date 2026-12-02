@@ -35,7 +35,7 @@ the typed edges of the whole record as JSON.
 | Part                            | State                                                    |
 | ------------------------------- | -------------------------------------------------------- |
 | the `fgraph` command            | runs, prints its help menu                               |
-| the wheel                       | built by `make wheel`, ships `fgraph`                    |
+| the wheel                       | built by `make wheel`, run alone by `make smoke`         |
 | where the record lives          | located on every call but `--help` and `fgraph init`     |
 | making a record                 | `fgraph init` makes `.fgraph/`, no `mkdir`               |
 | the record and its flow         | a work item with its Tasks, from Backlog to Completed    |
@@ -3799,8 +3799,17 @@ make sync       # create or refresh .venv from uv.lock
 make check      # lint, the line limit, typecheck and test
 uv run fgraph   # run the command
 make wheel      # build the wheel into build/dist/
+make smoke      # install the wheel alone and run fgraph and fgraph mcp there
 make bench      # time the three questions across several edges, by hand
 ```
+
+`make smoke` installs the built wheel alone, into a venv of its own under
+`local/state/smoke/`, and runs `fgraph init`, `fgraph add story`, `fgraph status`
+and one exchange of `fgraph mcp` there -- initialize, tools/list and a call of the
+tool status -- on a record of its own; the status and the exchange must print what
+the source prints, and the target fails on the first step that fails. It is of
+neither `make check` nor `make deliverables`: the install takes pydantic and
+tomli-w from the cache of uv or from the index.
 
 `make help` lists every target.
 

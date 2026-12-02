@@ -53,12 +53,13 @@ commit = "0304f4ac3ae7754446dd146a9f1fb2d4cca9c64e"
 
 [[tasks]]
 id = "T-1007"
-state = "backlog"
+state = "started"
 title = "Say in README.md and docs/domain-model.md that fgraph commit commits a deletion and both sides of a rename"
 description = "README.md and docs/domain-model.md only. Find the passages by grep -n 'fgraph commit' and grep -n 'uncommitted_files', never by line number; plain ASCII; one sentence in each file, ending (B-0062): fgraph commit commits a named file removed with git rm and both paths of a named git mv, so the brief names both paths of a rename. If neither grep finds a passage that says what fgraph commit commits, stop and say so. Red first: the check exits 1 before the edit; see it. Out of bounds: src/ and tests/."
 check = "grep -q 'B-0062' README.md && grep -q 'B-0062' docs/domain-model.md"
 expected_output = "changed: README.md and docs/domain-model.md say that fgraph commit commits what the brief names, a file removed with git rm and both paths of a git mv included, and nothing the brief does not name (B-0062)"
 created = 2026-12-02 10:29:43+00:00
+started = 2026-12-02 12:55:27+00:00
 
 [[knowledge]]
 kind = "finding"

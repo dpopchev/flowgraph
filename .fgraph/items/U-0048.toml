@@ -1,0 +1,13 @@
+id = "U-0048"
+state = "backlog"
+title = "Raise the pairs of writes on distinct items a test holds merging at fgraph sync and landing at fgraph land from none to those Q-0003 probed"
+description = "Filed on the developer's word of 2026-12-02 (guard Upkeep): criterion 3 of F-0026 lost its work item when S-0167 was removed, Q-0003 having shown it holds for every ordinary pair (docs/domain-model.md, Merges of the record). This Upkeep pins it so it cannot regress."
+parent = "F-0026"
+realizes = 3
+complexity = "medium"
+created = 2026-12-02 04:57:19+00:00
+
+[criterion]
+given = "two started work items, each in its worktree, and the checkout of main"
+when = "each pair of writes Q-0003 probed is made, one on main and one in a worktree, then fgraph sync and fgraph land run"
+then = "every pair merges at fgraph sync and lands at fgraph land, exit 0, with no conflict, as it does today, and a test holds it"

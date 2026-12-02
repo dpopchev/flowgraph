@@ -17,10 +17,12 @@ then = "the wheel it builds is named for the version 0.22.0, and make check pass
 
 [[tasks]]
 id = "T-1003"
-state = "started"
+state = "completed"
 title = "Set the version of pyproject.toml and of flowgraph in uv.lock -> 0.22.0"
 description = "Two files change and no other: pyproject.toml and uv.lock. In pyproject.toml the one line grep -n '^version = ' prints becomes version = \"0.22.0\". In uv.lock the version line right under the line name = \"flowgraph\" (grep -n -A1 '^name = \"flowgraph\"' uv.lock) becomes version = \"0.22.0\": run uv lock and see with git diff that it changed that one line alone; if it changes any other line, undo it with git checkout of uv.lock, make the one edit by hand with Edit, and say so. No source file, no test and no doc changes; README.md and docs/domain-model.md name no version of the package. Red: the check exits 1 before the edit."
 check = "grep -q '^version = \"0.22.0\"' pyproject.toml && grep -A1 '^name = \"flowgraph\"' uv.lock | grep -q '^version = \"0.22.0\"'"
 expected_output = "changed: pyproject.toml and uv.lock name the version 0.22.0 for flowgraph; no other line of either changes"
 created = 2026-12-02 09:08:05+00:00
 started = 2026-12-02 09:08:21+00:00
+completed = 2026-12-02 09:25:47+00:00
+commit = "947bcb004417f3d72a8e16bd9c9f1da17294fa87"

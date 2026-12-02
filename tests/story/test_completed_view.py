@@ -32,7 +32,14 @@ DONE = [TaskRow("T-0001", "a task", "an output", "", "completed", "abc1234")]
 
 def test_a_completed_story_reads_as_a_completed_row_with_its_commit() -> None:
     assert story_row(WHOLE) == StoryRow(
-        "S-0001", "a title", "completed", "def5678", created=CREATED, completed=CREATED, tasks=DONE
+        "S-0001",
+        "a title",
+        "completed",
+        "def5678",
+        created=CREATED,
+        started=CREATED,
+        completed=CREATED,
+        tasks=DONE,
     )
 
 

@@ -12,8 +12,11 @@ line that can start first, or null. A work item holds its `id`, `kind`, `title`,
 counting no removed Task), its `tasks` and the ids it `waits_for`. A work item holds its
 `complexity` too, the word or null, and its `agent`, the name or null. A work item holds its
 `block` as well -- the `reason` and what it is `waiting_on` while it is blocked, or null; its
-`reason` stays that of a removal. A Task holds its `id`, `title`, `state`, `commit`, `reason`
-and `waiting_on`; its `reason` while it is blocked or once it is removed.
+`reason` stays that of a removal. A work item holds its `flow` too: null for a row that holds
+none, else its `lead_seconds`, `cycle_seconds` (whole seconds) and `held_share` as the row holds
+it; the times of an item in progress run to the clock, so two runs print the same bytes at one
+time of the clock. A Feature holds no flow of its own. A Task holds its `id`, `title`, `state`,
+`commit`, `reason` and `waiting_on`; its `reason` while it is blocked or once it is removed.
 A Feature holds its `id`, `kind`, `title`, `commit`, `reason`,
 `progress` (its work items `completed` of `total`), the ids its first work item `waits_for`, its
 `block` -- the `reason` and what it is `waiting_on`, or null -- and its `work_items`: every work
@@ -34,7 +37,7 @@ from flowgraph.status.next import start_now_ids
 from flowgraph.status.review import counted, review_ids
 from flowgraph.status.tops import Tops, top_of
 from flowgraph.task import TaskRow
-from flowgraph.work_item import WorkItemRow
+from flowgraph.work_item import FlowTimes, WorkItemRow
 
 # The two formats of status; the first is the default.
 TEXT = "text"
@@ -143,10 +146,22 @@ def _work_item(row: WorkItemRow, short: bool = False) -> Item:
         },
         "tasks": [_task(task) for task in row.tasks],
         "waits_for": list(row.waits_for),
+        "flow": _flow(row.flow),
     }
     if short:
         del item["tasks"]
     return item
+
+
+def _flow(flow: FlowTimes | None) -> Item | None:
+    """The times of a work item in whole seconds and its held share, or none."""
+    if flow is None:
+        return None
+    return {
+        "lead_seconds": int(flow.lead.total_seconds()),
+        "cycle_seconds": int(flow.cycle.total_seconds()),
+        "held_share": flow.held_share,
+    }
 
 
 def _task(task: TaskRow) -> Item:

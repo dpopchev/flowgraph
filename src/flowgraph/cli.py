@@ -54,7 +54,9 @@ from flowgraph.record.lock import LockRecord
 from flowgraph.record.parse_memo import make_memo
 from flowgraph.record.store import OpenStore, Store, open_files
 from flowgraph.relation.read import check_relations
+from flowgraph.status.document import JSON
 from flowgraph.status.terminal import Height, Width, no_terminal
+from flowgraph.status.timed import timed
 from flowgraph.status.watch import Wait
 from flowgraph.watch_shell import Write, watch_frames
 
@@ -105,10 +107,12 @@ def run(
     lands under one: the default runs none. The complete of a Task that holds a check runs it
     through run_check, given to a run that completes one: the default runs none and refuses to, like
     the gate. The rows of a started work item say, through `aged`, that their branch is older than
-    `development.branch_max`: said, never refused. A write takes the lock of its record through
-    lock_record before it reads, the default takes none, and a write not given it in time fails with
-    2. mcp and --version need no record: mcp serves the commands as tools through serve, --version
-    answers through version, the version of the wheel; each default serves or reads none. Handed
+    `development.branch_max`: said, never refused. The rows of status as JSON, and of status with
+    --times, hold the times of their flow through `timed`; the short document, watch and the rest
+    do not. A write takes the lock of its record through lock_record before it reads, the default
+    takes none, and a write not given it in time fails with 2. mcp and --version need no record:
+    mcp serves the commands as tools through serve, --version answers through version, the
+    version of the wheel; each default serves or reads none. Handed
     open_files itself (checked by identity), a call opens every store with one memo of make_memo,
     so a file is parsed once; the call of a tool of mcp is a run, with a memo of its own. Any
     other open_store, as a fake, is used as given.
@@ -155,6 +159,10 @@ def run(
                 with lock_record(path) if takes_lock(args) else nullcontext():
                     config = load_config(path)
                     store = aged(store, config.development, now)
+                    if args.command == "status" and (
+                        (args.format == JSON and not args.short) or args.times
+                    ):
+                        store = timed(store, now)
                     check_relations(path, store, held)
                     if args.command == "watch":
                         watch_frames(args, store, write, wait, width, height, config, now)

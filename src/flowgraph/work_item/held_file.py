@@ -179,11 +179,11 @@ def reason_held(held: HeldItemFile) -> str:
 
 
 def started_held(held: HeldItemFile) -> datetime | None:
-    """The started time a validated file of a started or blocked item holds; none in any other."""
+    """The started time a validated file holds, a completed item's too; none for any other."""
     match held:
-        case StartedItemFile() | BlockedItemFile():
+        case StartedItemFile() | BlockedItemFile() | CompletedItemFile():
             return held.started
-        case ItemFile() | CompletedItemFile() | RemovedItemFile():
+        case ItemFile() | RemovedItemFile():
             return None
         case _ as unreachable:
             assert_never(unreachable)

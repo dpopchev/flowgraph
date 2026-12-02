@@ -1,0 +1,15 @@
+id = "B-0071"
+state = "backlog"
+title = "Cut the changes of other Tasks of its work item fgraph commit T-nnnn puts in the commit of one Task from every one to none"
+description = "Found by the lane sonnet-s0205 on 2026-12-02. Seen while a blocked Task (T-1015) left uncommitted work in the worktree and a new Task (T-1018) was worked before it. B-0062 (verified 2026-12-02) holds the commit to what the brief names; this asks the Task's files. Its Tasks are written when it is ordered."
+about = [
+    "task",
+    "development",
+]
+complexity = "medium"
+created = 2026-12-02 13:38:03+00:00
+filed_during = "S-0205"
+
+[criterion]
+observed = "On 2026-12-02 in the worktree of S-0205, mcp__fgraph__commit T-1018 (its description naming tests/functional/test_status_limits_started.py alone) made commit 4a07a991 holding that file and the uncommitted changes of T-1015 too -- src/flowgraph/parser/command.py, parser/views.py, status/next.py, status/view.py and watch_shell.py -- since fgraph commit takes every change the brief of the work item names, not those its Task names; the one guard was a refusal of an untracked file no Task names"
+expected = "fgraph commit T-nnnn commits the changes of the files its Task names alone, or refuses naming the changed files of the work item its Task does not name, so the commit of one Task holds no change of another"

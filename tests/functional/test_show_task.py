@@ -109,42 +109,34 @@ def archived(project: Path) -> None:
 
 
 class TestATaskOfARecordWithNoArchive:
-    @XFAIL
     def test_show_of_a_task_id_exits_with_zero(self, tmp_path: Path) -> None:
         plain(tmp_path)
         assert fgraph(["show", "T-0001"], tmp_path).status == 0
 
-    @XFAIL
     def test_show_of_a_task_id_names_its_work_item(self, tmp_path: Path) -> None:
         plain(tmp_path)
         assert "S-0001" in fgraph(["show", "T-0001"], tmp_path).out
 
-    @XFAIL
     def test_show_of_a_task_id_prints_its_title(self, tmp_path: Path) -> None:
         plain(tmp_path)
         assert TITLE in fgraph(["show", "T-0001"], tmp_path).out
 
-    @XFAIL
     def test_show_of_a_task_id_prints_its_expected_output(self, tmp_path: Path) -> None:
         plain(tmp_path)
         assert OUTPUT in fgraph(["show", "T-0001"], tmp_path).out
 
-    @XFAIL
     def test_show_of_a_task_id_prints_its_check(self, tmp_path: Path) -> None:
         plain(tmp_path)
         assert CHECK in fgraph(["show", "T-0001"], tmp_path).out
 
-    @XFAIL
     def test_show_of_a_task_id_prints_its_state(self, tmp_path: Path) -> None:
         plain(tmp_path)
         assert "backlog" in fgraph(["show", "T-0001"], tmp_path).out
 
-    @XFAIL
     def test_show_of_a_task_number_of_three_digits_exits_with_zero(self, tmp_path: Path) -> None:
         plain(tmp_path)
         assert fgraph(["show", "T-001"], tmp_path).status == 0
 
-    @XFAIL
     def test_show_of_a_task_number_in_lower_case_exits_with_zero(self, tmp_path: Path) -> None:
         plain(tmp_path)
         assert fgraph(["show", "t1"], tmp_path).status == 0

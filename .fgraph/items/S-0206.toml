@@ -54,3 +54,8 @@ noted = 2026-12-01 21:42:15+00:00
 text = "red: exit 1 under --runxfail: test_the_guard_task_is_not_refused refused with 'guard: Extra inputs are not permitted'; test_the_guard_task_is_listed_with_guard_true None is not True; the plain-task test passes unmarked"
 noted = 2026-12-02 06:53:37+00:00
 task = "T-0994"
+
+[[progress]]
+text = "red: exit 1: test_a_task_with_a_guard_gives_a_bare_guard and test_a_task_with_no_guard_gives_no_guard fail on today's TaskArguments, the guard refused as an extra input (no field yet; _option not reached)"
+noted = 2026-12-02 07:10:05+00:00
+task = "T-0995"

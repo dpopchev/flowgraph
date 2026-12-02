@@ -12,36 +12,28 @@ import pytest
 pytestmark = pytest.mark.functional
 
 METADATA = importlib.metadata.metadata("flowgraph")
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="B-0040: the metadata of the package is the placeholder of uv init"
-)
 
 
 def test_the_name_is_flowgraph() -> None:
     assert METADATA.get_all("Name") == ["flowgraph"]
 
 
-@XFAIL
 def test_the_summary_says_what_fgraph_is() -> None:
     assert METADATA.get_all("Summary") == ["flowgraph keeps the record of a project's work."]
 
 
-@XFAIL
 def test_the_license_is_mit() -> None:
     assert METADATA.get_all("License-Expression") == ["MIT"]
 
 
-@XFAIL
 def test_the_license_file_is_named() -> None:
     assert METADATA.get_all("License-File") == ["LICENSE"]
 
 
-@XFAIL
 def test_the_repository_is_linked() -> None:
     assert METADATA.get_all("Project-URL") == ["Repository, https://github.com/dpopchev/flowgraph"]
 
 
-@XFAIL
 def test_the_classifiers_are_the_five_named() -> None:
     expected: list[Any] = [
         "Development Status :: 3 - Alpha",

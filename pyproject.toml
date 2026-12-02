@@ -1,8 +1,10 @@
 [project]
 name = "flowgraph"
 version = "0.22.0"
-description = "Add your description here"
+description = "flowgraph keeps the record of a project's work."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "dimitar popchev", email = "dpopchev@gmail.com" }
 ]
@@ -11,6 +13,16 @@ dependencies = [
     "pydantic>=2.14.4",
     "tomli-w>=1.2.0",
 ]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development",
+]
+
+[project.urls]
+Repository = "https://github.com/dpopchev/flowgraph"
 
 [project.scripts]
 fgraph = "flowgraph.entry:main"

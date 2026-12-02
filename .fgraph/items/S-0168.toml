@@ -16,39 +16,51 @@ then = "it exits 2 in one line naming the file and the work item that holds it, 
 
 [[tasks]]
 id = "T-0749"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_start_overlap.py, failing on the criterion of S-0168"
 description = "FIRST PASS, written on 2026-11-25 before U-0018 and Q-0003 were completed and before the rework of its Feature: the coordinator reviews this Task once both are completed, before the work item starts (S-0168, its decision of 2026-11-25). If no later line of S-0168 says its Tasks were reviewed, stop and say so. One new file, no source change: tests/functional/test_start_overlap.py (about 130 lines), functional as its pytestmark, one assert per test, on a real git repository in a temporary directory with the development on, never a faked git, the identity of its commits from the environment. Copy the repository, IDENTITY, Outcome, fgraph and git of tests/functional/test_start_agent.py; set development.parallel to 3 in the fixture if the second start is refused for it. The record: four Stories, each with one Task: S-0001 and S-0002 with --output changed: src/a.py, S-0003 with --output changed: src/b.py, S-0004 with --output changed: README.md and docs/domain-model.md and S-0001 too with those two files in its output, each Task with --check true. XFAIL = pytest.mark.xfail(strict=True, reason='S-0168: a start is taken though a started work item names its file'). Red tests under XFAIL, after start S-0001: the status and the last error line of start S-0002 == (2, [fgraph: error: S-0002 cannot start: its Tasks name src/a.py, which the Tasks of S-0001, started, name too: land S-0001 first]); git branch --list wi/S-0002-* prints nothing. Guards, no mark: start S-0003 exits 0; start S-0004 exits 0, since a file of the docs shared with a started work item refuses nothing; and in a second repository, S-0001 landed, start S-0002 exits 0. Decided by the developer on 2026-11-30 (S-0168, its finding): the start is refused for a file of the source or of the tests alone, a path under src or under tests; a shared README.md or docs/domain-model.md refuses nothing, since every pair of work items names both. Existing tests: none changes; if one fails, stop and say which. Out of bounds: every file under src, every other test file, the docs."
 check = "uv run pytest tests/functional/test_start_overlap.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_start_overlap.py"
 expected_output = "created: tests/functional/test_start_overlap.py states that, S-0001 started with a Task that names src/a.py, fgraph start S-0002, whose Task names src/a.py too, exits 2 with the one line S-0002 cannot start: its Tasks name src/a.py, which the Tasks of S-0001, started, name too: land S-0001 first, and makes no branch; and, as guards, that S-0003, whose Task names src/b.py, starts, that S-0002 starts once S-0001 is completed, and that S-0004, whose Task names README.md and docs/domain-model.md as the Task of S-0001 does, starts while S-0001 is started. Each red test carries a strict xfail naming S-0168"
 created = 2026-11-25 08:18:47+00:00
+started = 2026-12-02 05:27:30+00:00
+completed = 2026-12-02 05:44:14+00:00
+commit = "6843602f2cd0b04e433ada4d67c853c72839f44c"
 
 [[tasks]]
 id = "T-0750"
-state = "backlog"
+state = "completed"
 title = "Add src/flowgraph/development/overlap.py: the source and test files the Tasks of a work item name that the Tasks of a started work item name too"
 description = "FIRST PASS, written on 2026-11-25 before U-0018 and Q-0003 were completed and before the rework of its Feature: the coordinator reviews this Task once both are completed, before the work item starts (S-0168, its decision of 2026-11-25). If no later line of S-0168 says its Tasks were reviewed, stop and say so. Open at the review: which words of a Task are files. First pass: the words path_words of src/flowgraph/development/named_files.py gives for the title, the expected output and the description of a Task, kept when they hold a slash or end in a dot and letters, and then only those whose path is under src or under tests (the first segment of the path is src or tests) -- a word such as README.md or docs/domain-model.md is dropped, since the developer decided on 2026-11-30 that a shared file of the docs refuses nothing;  U-0029, one rule for whether a text names a path, is the home of that rule and lands first if it is ordered first. A pure module but for the store it reads the rows from (store.find_work_item_rows of every kind, each row with its Tasks). The line: {item} cannot start: its Tasks name {file}, which the Tasks of {other}, started, name too: land {other} first. Red first: typed stubs raising NotImplementedError, the tests failing for their own reason, then the bodies. tests/development/overlap/test_shared_files.py, command as its pytestmark, one assert each, built as tests/development/named_files/test_check_files_named.py builds its work items: two started items naming one file share it; a completed Task of the other names none; a work item in Backlog holds none; a directory under src named with a trailing slash by one and a file under it by the other is shared; README.md and docs/domain-model.md named by both are not shared and raise nothing; no file shared raises nothing. Out of bounds: src/flowgraph/development/named_files.py, every file under src/flowgraph/parser, every other file of src and of tests, the docs."
 check = "uv run pytest tests/development/overlap tests/development/named_files -q -p no:cacheprovider && grep -q '^def check_files_free' src/flowgraph/development/overlap.py && make lines && uv run pyright"
 expected_output = "created: shared_files(rows, item) of src/flowgraph/development/overlap.py gives, for the work item to start, each file of the source or of the tests (a path under src or under tests) its Tasks name that the Tasks not completed of another started or blocked work item name too, with the id of that work item, and none for README.md, docs/domain-model.md or any other path; check_files_free(item, store) raises FilesHeldError with the one line of the criterion for the first; created: tests/development/overlap/test_shared_files.py states them. Nothing calls them yet"
 created = 2026-11-25 08:19:02+00:00
+started = 2026-12-02 05:44:17+00:00
+completed = 2026-12-02 06:01:57+00:00
+commit = "f8a160ba0451a23dacc38bf2c0fd7780634ca2e0"
 
 [[tasks]]
 id = "T-0751"
-state = "backlog"
+state = "completed"
 title = "Refuse fgraph start of a work item that names a source or test file a started work item names: check_files_free among the checks of a start"
 description = "FIRST PASS, written on 2026-11-25 before U-0018 and Q-0003 were completed and before the rework of its Feature: the coordinator reviews this Task once both are completed, before the work item starts (S-0168, its decision of 2026-11-25). If no later line of S-0168 says its Tasks were reviewed, stop and say so. Three files. src/flowgraph/parser/checks.py: import check_files_free in its sorted place; in the checks of a start, right after check_parallel(...), check_files_free(args.id, store); the docstring of check_command says a start checks that no started work item names a source or test file its Tasks name (S-0168). src/flowgraph/parser/refusals.py: import FilesHeldError and list it in REFUSED. tests/functional/test_start_overlap.py: remove XFAIL and its marks. Red first: remove the marks, see the two tests fail, then the wiring. The start of a Feature starts its first work item: it is checked the same way. The existing tests of a second start (the three files of the check) build work items whose Tasks name no file in common: if one is refused now, stop and say which. Out of bounds: every file under src/flowgraph/development, every other file of src and of tests, the docs."
 check = "uv run pytest tests/functional/test_start_overlap.py tests/functional/test_start_agent.py tests/functional/test_parallel.py tests/functional/test_start_feature_parallel.py tests/parser tests/development/overlap -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_start_overlap.py && make lines && uv run pyright"
 expected_output = "changed: check_command of src/flowgraph/parser/checks.py calls check_files_free for a start, after check_parallel; FilesHeldError is of REFUSED of src/flowgraph/parser/refusals.py, so the start exits 2 with its one line and nothing is started. No xfail mark is left in tests/functional/test_start_overlap.py"
 created = 2026-11-25 08:19:15+00:00
+started = 2026-12-02 06:02:00+00:00
+completed = 2026-12-02 06:18:07+00:00
+commit = "6b87017c49488ed3794bf01a9b4072070da2770d"
 
 [[tasks]]
 id = "T-0752"
-state = "backlog"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say a start is refused for a source or test file a started work item names"
 description = "FIRST PASS, written on 2026-11-25 before U-0018 and Q-0003 were completed and before the rework of its Feature: the coordinator reviews this Task once both are completed, before the work item starts (S-0168, its decision of 2026-11-25). If no later line of S-0168 says its Tasks were reviewed, stop and say so. Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Keep the words name a source or test file the Tasks of a started work item name on one line in each file, and the word refuses nothing for the files of the docs: the check greps them. docs/domain-model.md: grep -n 'development.parallel' finds the passage on how many work items are started at once; after it, a bullet: a start is refused, exit 2, when its Tasks name a source or test file, a path under src or under tests, the Tasks of a started work item name too (S-0168); a shared README.md or docs/domain-model.md refuses nothing, the developer's decision of 2026-11-30, with the line as src/flowgraph/development/overlap.py words it, the words that count as a file, and that a completed Task and a work item in Backlog hold none. README.md: grep -n 'development.parallel' finds its passage; the same in short, with the refusal as a comment line of an sh block. If grep -n 'S-0168' of the two files finds another line when this Task runs, make it true and say so."
 check = "grep -q 'name a source or test file the Tasks of a started work item name' README.md && grep -q 'name a source or test file the Tasks of a started work item name' docs/domain-model.md && grep -q 'development/overlap.py' docs/domain-model.md && grep -q 'refuses nothing' README.md && grep -q 'refuses nothing' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, in the passage on the checks of a start, and README.md, in the passage on starting a second work item, say a start is refused when its Tasks name a source or test file the Tasks of a started work item name, with the line, the rule by which a word is a file and that only a path under src or under tests counts, that a shared README.md or docs/domain-model.md refuses nothing, and development/overlap.py"
 created = 2026-11-25 08:19:30+00:00
+started = 2026-12-02 06:18:10+00:00
+completed = 2026-12-02 06:30:46+00:00
+commit = "e53285dd7feed3c3425d1febda72b5bee4e051ed"
 
 [[knowledge]]
 kind = "finding"
@@ -82,3 +94,23 @@ noted = 2026-12-02 04:33:58+00:00
 supersedes = [
     "S-0168#4",
 ]
+
+[[progress]]
+text = "red: exit 4"
+noted = 2026-12-02 05:27:52+00:00
+task = "T-0749"
+
+[[progress]]
+text = "red: exit 1 (check red as printed: grep of check_files_free def absent before stub; with typed stubs raising NotImplementedError, 15 failed in tests/development/overlap)"
+noted = 2026-12-02 05:45:32+00:00
+task = "T-0750"
+
+[[progress]]
+text = "red: exit 1 (marks removed: 2 failed, 3 passed in tests/functional/test_start_overlap.py)"
+noted = 2026-12-02 06:02:49+00:00
+task = "T-0751"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-02 06:18:17+00:00
+task = "T-0752"

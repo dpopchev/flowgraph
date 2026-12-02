@@ -29,10 +29,6 @@ BRANCHES = "wi/S-0001-*"
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 PUSH = "[delivery]\npush = true\n"
 SQUASH = '[development]\nenabled = true\nmerge = "squash"\n'
-XFAIL = pytest.mark.xfail(
-    strict=True,
-    reason="B-0067: the squash of the branch counts as a commit main has and it lacks",
-)
 IDENTITY = {
     "GIT_AUTHOR_NAME": "a developer",
     "GIT_AUTHOR_EMAIL": "developer@example.com",
@@ -131,12 +127,10 @@ def taken_up(tmp_path: Path, origin: Path) -> Outcome:
     return fgraph(LAND, checkout)
 
 
-@XFAIL
 def test_a_squash_landing_taken_up_exits_with_zero(taken_up: Outcome) -> None:
     assert taken_up.status == 0
 
 
-@XFAIL
 def test_a_squash_landing_taken_up_shows_the_story_under_completed(
     tmp_path: Path, origin: Path, taken_up: Outcome
 ) -> None:
@@ -144,7 +138,6 @@ def test_a_squash_landing_taken_up_shows_the_story_under_completed(
     assert "bucket       completed" in shown
 
 
-@XFAIL
 def test_a_squash_landing_taken_up_pushes_main_to_the_origin(
     tmp_path: Path, origin: Path, taken_up: Outcome
 ) -> None:

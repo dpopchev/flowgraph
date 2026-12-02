@@ -60,11 +60,17 @@ def behind_main(work_tree: Path, branch: str, inside: Path) -> list[str]:
     """Adapter: the files outside the directory `inside` that main changed since the branch.
 
     As paths from the top, in the order git lists them: the diff of the merge base of main and
-    the branch against main. Raises GitError naming the command when git refuses.
+    the branch against main, keeping a file only when its content on main differs from the
+    branch's, so the squash commit of the branch's own work lists none (B-0067). Raises
+    GitError naming the command when git refuses.
     """
     prefix = f"{inside.as_posix()}/"
     changed = run_git(work_tree, "diff", "--name-only", f"refs/heads/{branch}...{MAIN}")
-    return [file for file in changed.splitlines() if not file.startswith(prefix)]
+    against = run_git(work_tree, "diff", "--name-only", f"refs/heads/{branch}", MAIN)
+    differs = set(against.splitlines())
+    return [
+        file for file in changed.splitlines() if not file.startswith(prefix) and file in differs
+    ]
 
 
 def head_of(work_tree: Path) -> str:

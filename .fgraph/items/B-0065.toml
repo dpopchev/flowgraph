@@ -31,3 +31,12 @@ description = "If grep -n 'conflict in' src/flowgraph/development/sync.py finds 
 check = "uv run pytest tests/functional/test_land_conflict_named.py tests/development -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_land_conflict_named.py && make lines && uv run pyright"
 expected_output = "changed: the merge of fgraph land (src/flowgraph/development/git.py, run_git merge --no-ff --no-commit --quiet) on a conflict aborts the merge and refuses in one line '<ID> cannot land: main and <branch> conflict in <files> -- nothing is merged; run fgraph sync in its worktree', the files read as fgraph sync reads them; a unit test states it; no xfail mark is left in tests/functional/test_land_conflict_named.py"
 created = 2026-12-02 04:58:01+00:00
+
+[[tasks]]
+id = "T-0993"
+state = "backlog"
+title = "Say in README.md and docs/domain-model.md that fgraph land names the files in conflict"
+description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number (grep -n 'does not merge into' finds where sync's conflict is told: put the land's beside it in each file); plain ASCII; no source or test change. Write the refusal line as fgraph prints it after the Task before, '<ID> cannot land: main and <branch> conflict in <files> -- nothing is merged; run fgraph sync in its worktree', and one sentence: the merge is aborted, main left as it was (B-0065). Red: the greps exit 1 before the edit. Out of bounds: every file under src/ and tests/."
+check = "grep -q 'cannot land: main and' README.md && grep -q 'cannot land: main and' docs/domain-model.md"
+expected_output = "changed: README.md and docs/domain-model.md say that fgraph land, on a conflict with main, exits 2 naming the files in conflict and fgraph sync, nothing merged, as fgraph sync names them"
+created = 2026-12-02 04:58:03+00:00

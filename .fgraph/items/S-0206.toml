@@ -30,6 +30,15 @@ check = "uv run pytest tests/functional/test_mcp_add_guard.py tests/mcp tests/fu
 expected_output = "changed: TaskArguments of src/flowgraph/mcp/adds.py holds guard: bool = False, described in the words of the help of fgraph add task --guard; _option gives a bare --guard for a true flag and nothing for a false one; tests/mcp/adds/test_add_tools.py states both; no xfail mark is left in tests/functional/test_mcp_add_guard.py"
 created = 2026-12-02 06:51:51+00:00
 
+[[tasks]]
+id = "T-0996"
+state = "backlog"
+title = "Say in README.md and docs/domain-model.md that the tool add_task takes guard"
+description = "Change README.md and docs/domain-model.md only; find each passage by grep -n 'add_story' (the passage of the planning tools of S-0185), never by line number; plain ASCII; keep the words 'add_task takes guard' whole on one line in each file: the check greps them. One sentence each: the tool add_task takes guard, true for a Task whose check is meant to pass on its first run, as fgraph add task --guard (S-0206). Red: the greps exit 1 first. Out of bounds: every file under src/ and tests/."
+check = "grep -q 'add_task takes guard' README.md && grep -q 'add_task takes guard' docs/domain-model.md"
+expected_output = "changed: README.md and docs/domain-model.md say the tool add_task of fgraph mcp takes guard, as fgraph add task --guard does"
+created = 2026-12-02 06:51:53+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "The developer decided on 2026-12-01: S-0206 stays under F-0039, an mcp planning gap of the family of S-0185; its Tasks are written when it is ordered."

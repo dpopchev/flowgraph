@@ -16,18 +16,34 @@ then = "every pair merges at fgraph sync and lands at fgraph land, exit 0, with 
 
 [[tasks]]
 id = "T-0989"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_record_merges.py -> the pairs of writes Q-0003 probed held merging at sync and landing at land"
 description = "A step of an Upkeep: one new test file, no source change; the tests are guards and pass on their first run (the behavior holds today, Q-0003). Read first the part Merges of the record of docs/domain-model.md (grep -n '^### Merges of the record'), which lists the pairs and how each was made, and the probe pairs.sh it cites if it is still in the worktree of Q-0003 (it may be gone: the part is the source). functional as its pytestmark, one assert per test, never a compound assert; a real git repository in tmp_path with the development on (fgraph init, fgraph config set development.enabled true), its commit identity from GIT_AUTHOR_NAME, GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME and GIT_COMMITTER_EMAIL set by monkeypatch and GIT_CONFIG_GLOBAL to an empty file, never git config; fgraph run as tests/functional/test_watch_worktree.py runs it in a repository with worktrees. A fixture per pair, scope module, builds a fresh repository: two Stories each with a Task, the first started (its worktree made), then the write on main and the write in the worktree of the pair, then fgraph sync in the worktree, then the Task completed at its commit and fgraph land of the work item from main. Pairs, from the part: (a) start and complete a Task in the worktree / add story on main; (b) the same / fgraph reorder on main; (c) the same / note a finding on another item on main; (d) add task in the worktree / add task to a Backlog item on main; (e) amend with --deviation in the worktree / add term and a note on a Feature on main; (f) a note decision in the worktree / land of a second work item; (h1) the same as a / start a Backlog item on main; (h2) the same as a / remove a Backlog item on main. For each pair two tests: the sync exits 0; the land exits 0. Keep the checkout of main clean before each land (B-0050 refuses a landing beside a dirty one). Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_record_merges.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_record_merges.py"
 expected_output = "created: tests/functional/test_record_merges.py states, for each pair of writes Q-0003 probed (one on main, one in the worktree of a started work item), that fgraph sync merges and fgraph land lands, each exit 0 with no conflict; guard tests, passing on their first run, no xfail"
 created = 2026-12-02 04:57:34+00:00
+started = 2026-12-02 05:51:55+00:00
+completed = 2026-12-02 06:09:17+00:00
+commit = "4b89d37c7b896b17aac419f593f1dc39d1e25d28"
 
 [[tasks]]
 id = "T-0990"
-state = "backlog"
+state = "completed"
 title = "Say in docs/domain-model.md that tests/functional/test_record_merges.py holds the pairs of writes merging"
 description = "Change docs/domain-model.md only; find the passage by grep -n '^### Merges of the record', never by line number; plain ASCII; no source or test change. At the end of that part, one paragraph: the pairs above are held by tests/functional/test_record_merges.py (U-0048), each merging at fgraph sync and landing at fgraph land, so criterion 3 of F-0026 cannot regress; the one conflict, pair g, is B-0065. Red: the check's grep exits 1 before the edit. Out of bounds: every file but docs/domain-model.md."
 check = "grep -q 'test_record_merges' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, the part Merges of the record, says the pairs of writes it lists are held merging at fgraph sync and landing at fgraph land by tests/functional/test_record_merges.py (U-0048), criterion 3 of F-0026"
 created = 2026-12-02 04:57:37+00:00
+started = 2026-12-02 06:09:29+00:00
+completed = 2026-12-02 06:22:18+00:00
+commit = "bd4d2446c4a8fcccb43269b924a8fb090212e77f"
+
+[[progress]]
+text = "red: exit 4 (the file is missing); the tests are guards of an Upkeep and pass on their first run, the design of the item"
+noted = 2026-12-02 05:52:03+00:00
+task = "T-0989"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-02 06:09:36+00:00
+task = "T-0990"

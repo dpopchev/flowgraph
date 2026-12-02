@@ -49,3 +49,8 @@ created = 2026-12-02 06:51:57+00:00
 text = "red: exit 1 (under --runxfail, 4 of the 4 marked tests fail on the start: exit 0, started F-0001 with S-0002, no error line); the guard passes"
 noted = 2026-12-02 06:54:13+00:00
 task = "T-0997"
+
+[[progress]]
+text = "red: exit 1 (the 3 unit tests fail on the NotImplementedError stub; with the body and the xfail marks removed, the 4 functional tests fail, 19 pass: the start of F-0001 is not yet refused)"
+noted = 2026-12-02 07:10:03+00:00
+task = "T-0998"

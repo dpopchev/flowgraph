@@ -1,12 +1,14 @@
 id = "S-0206"
-state = "started"
+state = "completed"
 title = "Raise the guard Tasks a coordinator adds through the tool add_task of fgraph mcp from none to every one"
 description = "Found by the lane sonnet-s0185 on 2026-12-01: the tool add_task of src/flowgraph/mcp/adds.py takes title, parent, output, check and description, not --guard, which the command takes. Its Tasks are written when it is ordered."
 parent = "F-0039"
 complexity = "low"
 created = 2026-12-01 20:35:03+00:00
 started = 2026-12-02 06:52:13+00:00
+completed = 2026-12-02 07:43:47+00:00
 agent = "haiku-s0206"
+commit = "f9e3d208"
 filed_during = "S-0185"
 
 [criterion]

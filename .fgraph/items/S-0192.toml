@@ -106,6 +106,11 @@ kind = "deviation"
 text = "On the developer's word of 2026-12-02: the short document of fgraph status (--format json --short, printed by the tool status of fgraph mcp) holds no times of the flow, the full document and the text under --times hold them; the expected output of T-0905 reads the document as the full one."
 noted = 2026-12-02 04:30:45+00:00
 
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-02 (--short leaves out flow): the short document of fgraph status, which the tool status of fgraph mcp prints, holds no times of the flow; the full --format json holds them always and the text under --times. T-0905 and T-0906 amended so; tests/functional/test_mcp_status_short.py stays unchanged."
+noted = 2026-12-02 04:30:56+00:00
+
 [[progress]]
 text = "red: under --runxfail 4 failed (StopIteration: status --times unknown so no line; KeyError flow), 3 guards passed"
 noted = 2026-12-01 21:46:40+00:00

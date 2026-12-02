@@ -30,6 +30,41 @@ install: wheel ## Install the built wheel as a uv tool
 	@$(UV) tool install --force --reinstall $$(ls $(DIST)/*.whl) >/dev/null
 	$(call log_done,fgraph installed as a uv tool from $$(ls $(DIST)/*.whl))
 
+# The smoke run: the built wheel installed alone into a venv of its own under
+# $(SMOKE) runs fgraph init, add story and status on a record of its own, status
+# compared with what the source prints, and one exchange of fgraph mcp too. Not
+# of check nor of deliverables: the install takes pydantic and tomli-w from the
+# cache of uv or from the index.
+SMOKE        := $(STATE)/smoke
+SMOKE_FGRAPH := $(abspath $(SMOKE))/venv/bin/fgraph
+SMOKE_SOURCE := $(RUN) --project $(CURDIR) fgraph
+SMOKE_MCP     = printf '%s\n' \
+	'{"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"smoke","version":"1"}}}' \
+	'{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+	'{"jsonrpc":"2.0","id":1,"method":"tools/list"}' \
+	'{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"status","arguments":{"directory":"'"$$PWD"'"}}}'
+
+smoke: export GIT_CONFIG_GLOBAL := /dev/null
+smoke: export GIT_CONFIG_NOSYSTEM := 1
+smoke: export GIT_AUTHOR_NAME := smoke
+smoke: export GIT_AUTHOR_EMAIL := smoke@example.invalid
+smoke: export GIT_COMMITTER_NAME := smoke
+smoke: export GIT_COMMITTER_EMAIL := smoke@example.invalid
+
+.PHONY: smoke
+smoke: wheel ## Install the built wheel alone and run fgraph and fgraph mcp there
+	@rm -rf $(SMOKE)/venv $(SMOKE)/project && mkdir -p $(SMOKE)/project
+	@$(UV) venv --quiet --no-python-downloads --python $(PYTHON_VERSION) $(SMOKE)/venv
+	@$(UV) pip install --quiet --python $(SMOKE)/venv $$(ls $(DIST)/*.whl)
+	@cd $(SMOKE)/project && git init --quiet --initial-branch main && $(SMOKE_FGRAPH) init >/dev/null
+	@cd $(SMOKE)/project && $(SMOKE_FGRAPH) add story 'Raise the smoke runs of fgraph from 0 to 1' \
+		--given 'the built wheel' --when 'it is installed alone' --then 'it runs' | grep -qx 'added S-0001'
+	@cd $(SMOKE)/project && $(SMOKE_FGRAPH) status > ../status.wheel && $(SMOKE_SOURCE) status > ../status.source
+	@diff $(SMOKE)/status.wheel $(SMOKE)/status.source && grep -q 'S-0001' $(SMOKE)/status.wheel
+	@cd $(SMOKE)/project && $(SMOKE_MCP) | $(SMOKE_FGRAPH) mcp > ../mcp.wheel && $(SMOKE_MCP) | $(SMOKE_SOURCE) mcp > ../mcp.source
+	@diff $(SMOKE)/mcp.wheel $(SMOKE)/mcp.source && grep -q 'S-0001' $(SMOKE)/mcp.wheel
+	$(call log_done,smoke run passed: $$(ls $(DIST)/*.whl) installed alone in $(SMOKE)/venv)
+
 .PHONY: dist
 dist: check | $(DIST) ## Build the wheel and sdist into build/dist/
 	@rm -rf $(DIST)/*

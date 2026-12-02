@@ -1,10 +1,11 @@
 id = "B-0065"
-state = "backlog"
+state = "started"
 title = "Cut the refusals of fgraph land on a conflict in the record that name no file from every one to none"
 description = "Found by Q-0003 on 2026-12-01 (docs/domain-model.md, Merges of the record, pair g): the one pair of writes that conflicted; fgraph sync names the file, fgraph land does not. Its Tasks are written when it is ordered."
 parent = "F-0026"
 complexity = "low"
 created = 2026-12-01 19:54:14+00:00
+started = 2026-12-02 06:53:35+00:00
 depends_on = [
     "S-0169",
 ]

@@ -66,6 +66,11 @@ supersedes = [
     "S-0166#1",
 ]
 
+[[knowledge]]
+kind = "deviation"
+text = "T-0742 of S-0166: two tests its description lists under the strict xfail, fgraph show S-0001 and fgraph show S-0002 each in its own worktree listing its own Task, pass on the clash too (each worktree reads its own copy of the record), so a strict xfail would XPASS; they are unmarked tests that hold after T-0743, and the clash is red in the test that the ids under both Stories all differ. Accepted by the coordinator on 2026-12-02 as the correction of a mark that could not hold; nothing is loosened."
+noted = 2026-12-02 05:15:22+00:00
+
 [[progress]]
 text = "red: exit 1 under --runxfail, 2 failed 4 passed, 3 of 3 runs, both on the clash itself (two adds printed added T-0003 each; ids listed under the two Stories 3 distinct of 4); the arrangement raised nothing"
 noted = 2026-12-02 05:01:22+00:00

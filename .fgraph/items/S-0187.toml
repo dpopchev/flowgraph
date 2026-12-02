@@ -14,6 +14,11 @@ depends_on = [
     "S-0185",
 ]
 
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at c4261f0c (merge ea385f8d) on a scratch record in its own git repository, one session over fgraph mcp stdio with no shell: add_term gate and add_term lane answered `added gate`, `added lane`; relate first gate, kind part-of, second lane answered `related gate part-of lane`; terms listed `lane  a subagent on one work item` and `gate  a check before a landing`; about gate answered its document with part_of [lane]. The terms are listed and related through the tools, and the relation is read back through about."
+on = 2026-12-02 05:26:16+00:00
+
 [criterion]
 given = "a session with fgraph mcp served on the checkout of main"
 when = "it lists the terms and relates one term to another"

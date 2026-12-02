@@ -57,3 +57,8 @@ task = "T-0997"
 text = "red: exit 1 (the 3 unit tests fail on the NotImplementedError stub; with the body and the xfail marks removed, the 4 functional tests fail, 19 pass: the start of F-0001 is not yet refused)"
 noted = 2026-12-02 07:10:03+00:00
 task = "T-0998"
+
+[[progress]]
+text = "red: exit 1 (grep -q check_feature_files_free docs/domain-model.md before the sentence was added); green after the one-sentence insertion after the check_parallel line of the S-0168 passage"
+noted = 2026-12-02 07:28:08+00:00
+task = "T-0999"

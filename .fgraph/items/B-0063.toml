@@ -9,3 +9,12 @@ filed_during = "U-0047"
 [criterion]
 observed = "test_parse_once.py counts parses by monkeypatching tomllib.loads after import, so a reader whose default parse is bound at its definition (parse: Parse = tomllib.loads) parses outside the memo of the run and is not counted: the test passes while a file is parsed twice"
 expected = "the criterion test of U-0047 fails when any reader of a file of the record parses outside the memo of its run"
+
+[[tasks]]
+id = "T-1008"
+state = "backlog"
+title = "Add a test to tests/functional/test_parse_once.py for a reader whose parse default is bound at definition, failing under a strict xfail"
+description = "One file: tests/functional/test_parse_once.py (91 lines on 2026-12-02), no source change. The passage is parses_of (grep -n 'def parses_of'); if it finds nothing, stop and say so. Add a module-level function bound_reader(text, parse=tomllib.loads) that returns parse(text), and one test that calls it under the same counting parses_of sets up (the counting pulled into a helper counting(monkeypatch) that returns the Counter, if it reads better) and asserts that the most counted is 1. XFAIL = pytest.mark.xfail(strict=True, reason='B-0063: a default bound at definition is not counted'). See it fail under --runxfail on its assertion: nothing is counted, 0 and not 1. The three tests of the file stay as they are. Probed on 2026-12-02 outside the repository: with tomllib.loads replaced the way the file does, a reader with parse=tomllib.loads as its default is counted 0 times and one that calls tomllib.loads in its body once. Red first: before the change the check exits 1 on the grep; see it. Out of bounds: every file under src/, every other test, the docs."
+check = "uv run pytest tests/functional/test_parse_once.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_parse_once.py"
+expected_output = "changed: tests/functional/test_parse_once.py states that a reader defined with parse=tomllib.loads as its default, run under the counting of the file, is counted as one parse; its test carries a strict xfail naming B-0063"
+created = 2026-12-02 10:29:51+00:00

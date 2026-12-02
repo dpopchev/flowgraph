@@ -43,3 +43,8 @@ description = "Change README.md and docs/domain-model.md only; find each passage
 check = "grep -q 'cannot land: main and' README.md && grep -q 'cannot land: main and' docs/domain-model.md"
 expected_output = "changed: README.md and docs/domain-model.md say that fgraph land, on a conflict with main, exits 2 naming the files in conflict and fgraph sync, nothing merged, as fgraph sync names them"
 created = 2026-12-02 04:58:03+00:00
+
+[[progress]]
+text = "red: exit 1 under --runxfail: 2 failed (the last line names no notes.txt; names no fgraph sync), 4 guards passed. Lane error: the test file was written before fgraph start T-0991, so the check's own red (file absent) was not seen first."
+noted = 2026-12-02 06:56:05+00:00
+task = "T-0991"

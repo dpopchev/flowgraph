@@ -41,13 +41,15 @@ commit = "b6b117d07124e20cb877a1582a4b0633cf5c012f"
 
 [[tasks]]
 id = "T-1006"
-state = "started"
+state = "completed"
 title = "List both sides of a rename in uncommitted_files -> git mv of two named files is committed with the deletion of the old one"
 description = "Three files: src/flowgraph/development/uncommitted_git.py (31 lines on 2026-12-02, 31 after), tests/development/commit/test_uncommitted_files.py (grep -n 'staged_rename' finds the test to re-aim) and tests/functional/test_commit_deletions.py (the marks left by the Task before removed). If grep -n 'name-only' src/flowgraph/development/uncommitted_git.py finds nothing, stop and say so. Red first: re-aim test_a_staged_rename_is_listed_by_its_new_path to expect both paths after git mv README NOTES, ['NOTES', 'README'], under the name test_a_staged_rename_is_listed_by_both_paths, and see it fail; nothing else it asserts is loosened. Then the change: --no-renames added to the git diff of uncommitted_files, its docstring saying a staged rename is listed by both paths (B-0062). Then remove the XFAIL marks left in tests/functional/test_commit_deletions.py and the XFAIL name with them. This changes what S-0153 (T-0659) wrote, a staged rename listed by its new path, on the word of the developer of 2026-12-02 (B-0062, its decision of that day): every reader of uncommitted_files -- fgraph commit, fgraph brief --not-named, the check of a dirty checkout -- is given both sides, so a brief names both paths of a rename. Probed on 2026-12-02: after git mv c.txt c2.txt, git diff --name-only HEAD lists c2.txt alone. tests/development and tests/brief are run whole: if a test that is not of this Task fails, stop and say which. Red first: before the change the check exits 1 on the grep, the rename tests still marked; see it. Out of bounds: src/flowgraph/development/git.py and commit_git.py, every other file of src/, the docs."
 check = "uv run pytest tests/development tests/brief tests/functional/test_commit_deletions.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_commit_deletions.py && make lines && uv run pyright"
 expected_output = "changed: uncommitted_files of src/flowgraph/development/uncommitted_git.py lists a staged rename by its old and its new path (git diff --no-renames); tests/development/commit/test_uncommitted_files.py states it, test_a_staged_rename_is_listed_by_its_new_path become test_a_staged_rename_is_listed_by_both_paths; no xfail mark is left in tests/functional/test_commit_deletions.py"
 created = 2026-12-02 10:29:36+00:00
 started = 2026-12-02 12:00:53+00:00
+completed = 2026-12-02 12:55:24+00:00
+commit = "0304f4ac3ae7754446dd146a9f1fb2d4cca9c64e"
 
 [[tasks]]
 id = "T-1007"

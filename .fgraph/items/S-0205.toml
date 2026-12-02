@@ -46,13 +46,15 @@ commit = "5a3a71afab877563f7f9b1dc454ffaee2a89b022"
 
 [[tasks]]
 id = "T-1016"
-state = "started"
+state = "completed"
 title = "Say in README.md and docs/domain-model.md that fgraph status counts limits.started in what can start"
 description = "README.md and docs/domain-model.md only. Find the passages by grep -n 'can start' in each, never by line number; plain ASCII; one or two sentences in each, ending (S-0205): what fgraph status and fgraph watch name as able to start is held to limits.started, the started work items with a blocked one not counted, as well as to development.parallel; limits.agent is not read by them, fgraph start with no id never being refused for it. If the grep finds no passage in a file that says what can start, stop and say so. Red first: the check exits 1 before the edit; see it. Out of bounds: src/ and tests/."
 check = "grep -q 'S-0205' README.md && grep -q 'S-0205' docs/domain-model.md"
 expected_output = "changed: README.md and docs/domain-model.md say that the lines fgraph status and fgraph watch name as able to start leave room under limits.started as well as under development.parallel, and that limits.agent is not read by them (S-0205)"
 created = 2026-12-02 10:31:07+00:00
 started = 2026-12-02 14:12:56+00:00
+completed = 2026-12-02 14:13:28+00:00
+commit = "ec183c2f6c80fdf42a14a131841310030bd96d79"
 
 [[tasks]]
 id = "T-1018"

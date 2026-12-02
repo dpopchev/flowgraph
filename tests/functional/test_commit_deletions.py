@@ -127,11 +127,9 @@ class TestAFileRemovedWithGitRm:
         git(worktree, "rm", "--quiet", "gone.txt")
         return worktree
 
-    @XFAIL
     def test_the_commit_exits_0(self, removed: Path) -> None:
         assert commit(removed).status == 0
 
-    @XFAIL
     def test_the_commit_holds_the_deletion(self, removed: Path) -> None:
         commit(removed)
         assert shown(removed) == ["D\tgone.txt"]

@@ -1,8 +1,7 @@
 """The criterion of S-0207: a start of a Feature is refused for a file a started work item names.
 
 Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read. The
-refusals are marked xfail until the start of a Feature takes the check of its first work item.
+git; the identity of its commits comes from the environment and no git config is read.
 """
 
 import subprocess
@@ -21,9 +20,6 @@ NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 ADD_FEATURE = ["add", "feature", "a feature title", "--criterion", "a criterion"]
 CHECK = ("--check", "true")
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="S-0207: the start of a Feature takes no check of its files"
-)
 IDENTITY = {
     "GIT_AUTHOR_NAME": "a developer",
     "GIT_AUTHOR_EMAIL": "developer@example.com",
@@ -137,19 +133,15 @@ class TestAStartOfAFeatureWhoseFirstWorkItemNamesTheSourceFileOfAStartedStory:
     def refused(self, first_started: Path) -> Outcome:
         return fgraph(["start", "F-0001"], first_started)
 
-    @XFAIL
     def test_start_exits_with_two(self, refused: Outcome) -> None:
         assert refused.status == 2
 
-    @XFAIL
     def test_last_error_line_names_the_file(self, refused: Outcome) -> None:
         assert "src/a.py" in refused.err.splitlines()[-1]
 
-    @XFAIL
     def test_last_error_line_names_the_started_work_item(self, refused: Outcome) -> None:
         assert "S-0001" in refused.err.splitlines()[-1]
 
-    @XFAIL
     def test_nothing_is_started(self, refused: Outcome) -> None:
         assert "started F-0001" not in refused.out
 

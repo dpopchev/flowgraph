@@ -94,3 +94,8 @@ task = "T-1011"
 text = "red: the re-aimed archive tests fail on the old COMMAND line (12 failed) before the change; the show of a held Task was refused by the archive line until the change"
 noted = 2026-12-02 11:11:53+00:00
 task = "T-1012"
+
+[[progress]]
+text = "red: before the edit the B-0061 grep finds no id in README.md or docs/domain-model.md (count 0 in both), so the check exits 1"
+noted = 2026-12-02 11:14:15+00:00
+task = "T-1013"

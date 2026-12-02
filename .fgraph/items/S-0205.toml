@@ -17,6 +17,11 @@ depends_on = [
 ]
 filed_during = "S-0191"
 
+[verified]
+answer = "yes"
+text = "Run by haiku-s0205 on main (holding the merge eed20f99) on 2026-12-02, in a throwaway record with the development off: with limits.started 1 and S-0001 started, fgraph status prints no count of what can start, --format json gives can_start [] and next_to_start null, and fgraph start with no id and fgraph start S-0002 both exit 2 with \"S-0002 cannot start: limits.started = 1, started already: S-0001\"; with limits.started 2, can_start ['S-0002'] and fgraph start with no id starts S-0002 (one next line, the development off); with limits.started 1 and S-0001 and S-0002 both blocked, can_start ['S-0003'] and fgraph start with no id starts S-0003, a blocked item not counted. No line named as able to start was refused."
+on = 2026-12-02 14:15:58+00:00
+
 [criterion]
 given = "a record whose configuration sets limits.started, with as many work items started as the limit"
 when = "the developer runs fgraph status, or fgraph start with no id"

@@ -5,11 +5,16 @@ count its calls by the sha256 of the text it parses.
 """
 
 import hashlib
+import importlib
+import inspect
+import pkgutil
+import sys
 import tomllib
 from collections import Counter
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 
@@ -33,9 +38,6 @@ STEPS = [
     ["note", "S-0001", "--finding", "a thing learned", "--about", "gate"],
 ]
 ERRORS = "the setup of the record must succeed"
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="B-0063: a default bound at definition is not counted"
-)
 
 
 def bound_reader(
@@ -62,8 +64,23 @@ def fgraph(argv: list[str], cwd: Path) -> tuple[int, str]:
     return status, "".join(out)
 
 
+def modules_of_flowgraph() -> list[ModuleType]:
+    """The package flowgraph and every module under it, its __main__ left out."""
+    package = importlib.import_module("flowgraph")
+    names = [
+        info.name
+        for info in pkgutil.walk_packages(package.__path__, "flowgraph.")
+        if not info.name.endswith(".__main__")
+    ]
+    return [package, *map(importlib.import_module, names)]
+
+
 def counting(monkeypatch: pytest.MonkeyPatch) -> Counter[str]:
-    """Count each call of tomllib.loads by the sha256 of its text, until monkeypatch is undone."""
+    """Count each call of tomllib.loads by the sha256 of its text, until monkeypatch is undone.
+
+    A function whose default parse is the real tomllib.loads, bound when it was defined, gets
+    the counting parse as that default, so a reader that parses outside the memo is counted.
+    """
     counted: Counter[str] = Counter()
     real = tomllib.loads
 
@@ -72,6 +89,14 @@ def counting(monkeypatch: pytest.MonkeyPatch) -> Counter[str]:
         return real(text, parse_float=parse_float)
 
     monkeypatch.setattr(tomllib, "loads", loads)
+    for module in [*modules_of_flowgraph(), sys.modules[__name__]]:
+        for fn in vars(module).values():
+            if not inspect.isfunction(fn) or fn.__module__ != module.__name__:
+                continue
+            defaults = fn.__defaults__ or ()
+            if any(default is real for default in defaults):
+                patched = tuple(loads if default is real else default for default in defaults)
+                monkeypatch.setattr(fn, "__defaults__", patched)
     return counted
 
 
@@ -108,7 +133,6 @@ def test_about_parses_each_file_at_most_once(
     assert most(parses_of(["about", "gate"], tmp_path, monkeypatch)) <= 1
 
 
-@XFAIL
 def test_a_reader_bound_at_definition_is_counted(monkeypatch: pytest.MonkeyPatch) -> None:
     counted = counting(monkeypatch)
     bound_reader("a = 1\n")

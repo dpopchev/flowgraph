@@ -29,3 +29,12 @@ description = "Read first src/flowgraph/development/overlap.py (90 lines: shared
 check = "uv run pytest tests/functional/test_start_feature_overlap.py tests/functional/test_start_overlap.py tests/development/overlap tests/feature -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_start_feature_overlap.py && make lines && uv run pyright"
 expected_output = "changed: src/flowgraph/development/overlap.py holds check_feature_files_free, built on shared_files, refusing in one line naming the Feature, the file and the started work item that holds it; start_feature_item of src/flowgraph/feature/start.py calls it beside check_feature_parallel and check_feature_started_limit; tests/development/overlap/ states it; no xfail mark is left in tests/functional/test_start_feature_overlap.py"
 created = 2026-12-02 06:51:56+00:00
+
+[[tasks]]
+id = "T-0999"
+state = "backlog"
+title = "Say in docs/domain-model.md that the start of a Feature is refused for a shared source or test file"
+description = "Change docs/domain-model.md only; find the passage of S-0168 by grep -n 'refuses nothing' (the start refused for a shared source or test file), never by line number; plain ASCII. One sentence after it: the start of a Feature takes the same check on its first work item, through check_feature_files_free of src/flowgraph/development/overlap.py (S-0207). Red: the grep exits 1 first. Out of bounds: every file but docs/domain-model.md."
+check = "grep -q 'check_feature_files_free' docs/domain-model.md"
+expected_output = "changed: docs/domain-model.md says the start of a Feature is refused as the start of a work item is when its first work item names a source or test file a started work item names"
+created = 2026-12-02 06:51:57+00:00

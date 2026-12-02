@@ -17,13 +17,15 @@ expected = "fgraph show T-nnnn shows the Task: its work item, title, expected ou
 
 [[tasks]]
 id = "T-1010"
-state = "started"
+state = "completed"
 title = "Add tests/functional/test_show_task.py, failing on the expected of B-0061"
 description = "One new test file, tests/functional/test_show_task.py, no source change. functional as its pytestmark, one assert per test; read first tests/functional/test_archive_board.py (its BOARD files, its SET, its fgraph helper) and tests/functional/test_show_wrong_id.py and copy their helpers. The record: the Story S-0001 with the Task T-0001, its expected output 'an output' and, the development on, its check true. XFAIL = pytest.mark.xfail(strict=True, reason='B-0061: show refuses a Task or sends it to the archive'). Red under XFAIL, with no archive: fgraph show T-0001 exits 0; its output holds S-0001; the title; the expected output; the check; the state. Red under XFAIL, with archive.board = .board: fgraph show T-0001 exits 0 and shows the Task; fgraph show T-001 the same; fgraph show W-123 names <where>/items/W-123.md and no board.py; fgraph show T-0099, a Task the record does not hold, names <where>/items/T-099.md. Keep the tests of the record with no archive apart from those with archive.board set: the next Task takes the marks off the first group, the Task after it off the second. Guards, with no mark and passing today: fgraph show S-0001 under archive.board shows the Story; fgraph show T-0099 with no archive exits 2. See each marked test fail under --runxfail on its assertion, none on the arrangement. Probed on 2026-12-02 in a throwaway record: with no archive, fgraph show T-0001, T-001 and t1 each exit 2 with 'T-0001' is no Story, Upkeep, Bug, Spike or Feature id nor the name of a term; with archive.board = .board, fgraph show T-0001 answers T-001 is in the archive of board 1 at <where> -- show it with: uv run ~/.claude/skills/board/scripts/board.py --root ..., though the record holds T-0001. Red first: before the change the check exits 4, the file being absent; see it. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_show_task.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_show_task.py"
 expected_output = "created: tests/functional/test_show_task.py states that fgraph show T-nnnn prints the work item, the title, the expected output, the check and the state of the Task, with archive.board set too when the record holds the Task, and names the archive, by the item file and no command, only for an id the record does not hold; each red test carries a strict xfail naming B-0061"
 created = 2026-12-02 10:30:13+00:00
 started = 2026-12-02 10:55:57+00:00
+completed = 2026-12-02 10:59:46+00:00
+commit = "341538b1e8ddd4327b5dc851ba6049ea4ff239a0"
 
 [[tasks]]
 id = "T-1011"

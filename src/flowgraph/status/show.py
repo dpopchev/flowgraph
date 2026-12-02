@@ -4,10 +4,11 @@ from collections.abc import Iterable, Sequence
 
 from flowgraph.feature import CriterionRow, FeatureDetail, criteria_rows
 from flowgraph.knowledge import KnowledgeRow, about_text, governs_text, mark_text, superseded_text
-from flowgraph.status.buckets import BACKLOG_BUCKET, BUCKETS
+from flowgraph.status.buckets import BUCKETS
+from flowgraph.status.show_task import task_rows
 from flowgraph.story import StoryDetail, StoryRow
 from flowgraph.upkeep import UpkeepDetail, UpkeepRow
-from flowgraph.work_item import BLOCKED, ProgressRow
+from flowgraph.work_item import ProgressRow
 
 
 def _knowledge_lines(knowledge: Sequence[KnowledgeRow]) -> list[str]:
@@ -179,25 +180,7 @@ def show_text(detail: StoryDetail | UpkeepDetail) -> str:
     ]
     for task in detail.tasks:
         lines.append(f"  {task.id}  {task.title}\n")
-        task_bucket = next(name for name, states in BUCKETS if task.state in states)
-        if task.state == BLOCKED:
-            lines.append(f"    bucket           {task_bucket}, blocked\n")
-            lines.append(f"    reason           {task.reason}\n")
-            lines.append(f"    waiting on       {task.waiting_on}\n")
-        elif task_bucket != BACKLOG_BUCKET:
-            lines.append(f"    bucket           {task_bucket}\n")
-            if task.reason:
-                lines.append(f"    reason           {task.reason}\n")
-        if task.commit:
-            lines.append(f"    commit           {task.commit}\n")
-        lines.append(f"    expected output  {task.expected_output}\n")
-        if task.check:
-            lines.append(f"    check            {task.check}\n")
-        if task.guard:
-            lines.append("    guard            yes\n")
-        if task.description:
-            lines.append(f"    description      {task.description}\n")
-        for line in detail.progress:
-            if line.task == task.id:
-                lines.append(f"    progress         {line.noted.date().isoformat()}  {line.text}\n")
+        lines.extend(
+            f"    {label:<17}{value}\n" for label, value in task_rows(task, detail.progress)
+        )
     return "".join([*lines, *_knowledge_lines(detail.knowledge), *_progress_lines(detail.progress)])

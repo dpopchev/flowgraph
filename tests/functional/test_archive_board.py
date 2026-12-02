@@ -6,7 +6,7 @@ whole as an archive nothing writes to, and an item of the old board is found fro
 the id it held.
 
 The Decision of S-0120: a pointer, never a read of board 1. `archive.board` names the `.board/`;
-`fgraph show` of an id of board 1 says where it is archived and the command that shows it, and no
+`fgraph show` of an id of board 1 says where it is archived and the item file that holds it, and no
 file of the archive is opened. Run end to end through `run` on the real files in tmp_path.
 """
 
@@ -51,8 +51,8 @@ BOARD = {
     "items/T-456.md": "a closed Task\n",
 }
 LINE = (
-    "fgraph: error: {old} is in the archive of board 1 at {where} -- show it with: "
-    "uv run ~/.claude/skills/board/scripts/board.py --root {root} show {old}"
+    "fgraph: error: {old} is in the archive of board 1 at {where} -- read its file: "
+    "{where}/items/{old}.md"
 )
 NO_ID = "fgraph: error: {!r} is no Story, Upkeep, Bug, Spike or Feature id nor the name of a term"
 
@@ -98,7 +98,7 @@ def last_line(outcome: Outcome) -> str:
 
 def said(old: str, project: Path) -> str:
     """The line fgraph says for the old id in the project that holds its archive."""
-    return LINE.format(old=old, where=project / ".board", root=project)
+    return LINE.format(old=old, where=project / ".board")
 
 
 def board_bytes(project: Path) -> dict[str, bytes]:
@@ -175,19 +175,19 @@ class TestAnOldIdAskedOfARecordThatPointsAtTheArchive:
             ("w-7", "W-007"),
         ],
     )
-    def test_show_names_the_archive_and_the_command_that_shows_it(
+    def test_show_names_the_archive_and_the_item_file_that_holds_it(
         self, record: Path, asked: str, old: str
     ) -> None:
         outcome = fgraph(["show", asked], record)
         assert (outcome.status, outcome.out, last_line(outcome)) == (2, "", said(old, record))
 
-    def test_show_of_a_task_number_names_the_old_task_not_the_one_of_the_record(
+    def test_show_of_a_task_number_shows_the_task_of_the_record_it_reads_as(
         self, record: Path
     ) -> None:
         fgraph(ADD_STORY, record)
         fgraph(ADD_TASK, record)
         outcome = fgraph(["show", "T-1"], record)
-        assert (outcome.status, outcome.out, last_line(outcome)) == (2, "", said("T-001", record))
+        assert (outcome.status, "an output" in outcome.out) == (0, True)
 
 
 class TestWhatStaysAsItWas:
@@ -209,7 +209,8 @@ class TestWhatStaysAsItWas:
     def test_with_no_pointer_an_old_task_id_is_refused_as_read(self, beside: Path) -> None:
         fgraph(["init"], beside)
         outcome = fgraph(["show", "T-456"], beside)
-        assert (outcome.status, last_line(outcome)) == (2, NO_ID.format("T-0456"))
+        named = "fgraph: error: no Task T-0456 in the record"
+        assert (outcome.status, last_line(outcome)) == (2, named)
 
     @pytest.mark.parametrize("asked", ["X-123", "W-0"])
     def test_an_id_that_board_1_never_held_is_refused_as_no_id(

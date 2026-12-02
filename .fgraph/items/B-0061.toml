@@ -1,5 +1,5 @@
 id = "B-0061"
-state = "backlog"
+state = "completed"
 title = "Cut the Task ids fgraph show refuses or sends to the archive of board 1 from every one to none"
 description = "From the developer's request of 2026-12-01 (inbox note flowgraph-watch-show-init-wishes, item 5: fgraph show should show tasks as well when asked, fgraph show t984) and the myclaude note 2026-12-01-myclaude-show-task-id-sent-to-archive.md, the same case. Its Tasks are written when it is ordered."
 about = [
@@ -8,6 +8,15 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-01 16:04:46+00:00
+started = 2026-12-02 10:55:25+00:00
+completed = 2026-12-02 11:15:29+00:00
+agent = "haiku-b0061"
+commit = "c0483dfe"
+
+[verified]
+answer = "yes"
+text = "Run by haiku-b0061 on main (HEAD b0b15b2a, holding the merge c0483dfe) on 2026-12-02: fgraph show T-1010 exits 0 and prints the work item B-0061, title, state completed, commit, expected output and check; --format json holds work_item, title, expected_output, check, state; fgraph show T-9999 exits 2 with \"fgraph: error: no Task T-9999 in the record\", no board.py. In a throwaway record with archive.board = .board: fgraph show T-0001 (a held Task) exits 0 and shows it; fgraph show T-0099 exits 2 with \"T-099 is in the archive of board 1 at <repo>/.board -- read its file: <repo>/.board/items/T-099.md\", no command (the id in board 1's three-digit form, as the decision of 2026-12-02 names it)."
+on = 2026-12-02 11:17:25+00:00
 
 [criterion]
 observed = "fgraph show T-0984 in flowgraph exits 2 with: 'T-0984' is no Story, Upkeep, Bug, Spike or Feature id nor the name of a term; in myclaude, a record with archive.board = .board, fgraph show T-0091 (a Task of U-0013) answers with the archive line of board 1, the id cut to T-091 and a command, skills/board/scripts/board.py, gone from myclaude since its v2"
@@ -15,39 +24,51 @@ expected = "fgraph show T-nnnn shows the Task: its work item, title, expected ou
 
 [[tasks]]
 id = "T-1010"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_show_task.py, failing on the expected of B-0061"
 description = "One new test file, tests/functional/test_show_task.py, no source change. functional as its pytestmark, one assert per test; read first tests/functional/test_archive_board.py (its BOARD files, its SET, its fgraph helper) and tests/functional/test_show_wrong_id.py and copy their helpers. The record: the Story S-0001 with the Task T-0001, its expected output 'an output' and, the development on, its check true. XFAIL = pytest.mark.xfail(strict=True, reason='B-0061: show refuses a Task or sends it to the archive'). Red under XFAIL, with no archive: fgraph show T-0001 exits 0; its output holds S-0001; the title; the expected output; the check; the state. Red under XFAIL, with archive.board = .board: fgraph show T-0001 exits 0 and shows the Task; fgraph show T-001 the same; fgraph show W-123 names <where>/items/W-123.md and no board.py; fgraph show T-0099, a Task the record does not hold, names <where>/items/T-099.md. Keep the tests of the record with no archive apart from those with archive.board set: the next Task takes the marks off the first group, the Task after it off the second. Guards, with no mark and passing today: fgraph show S-0001 under archive.board shows the Story; fgraph show T-0099 with no archive exits 2. See each marked test fail under --runxfail on its assertion, none on the arrangement. Probed on 2026-12-02 in a throwaway record: with no archive, fgraph show T-0001, T-001 and t1 each exit 2 with 'T-0001' is no Story, Upkeep, Bug, Spike or Feature id nor the name of a term; with archive.board = .board, fgraph show T-0001 answers T-001 is in the archive of board 1 at <where> -- show it with: uv run ~/.claude/skills/board/scripts/board.py --root ..., though the record holds T-0001. Red first: before the change the check exits 4, the file being absent; see it. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_show_task.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_show_task.py"
 expected_output = "created: tests/functional/test_show_task.py states that fgraph show T-nnnn prints the work item, the title, the expected output, the check and the state of the Task, with archive.board set too when the record holds the Task, and names the archive, by the item file and no command, only for an id the record does not hold; each red test carries a strict xfail naming B-0061"
 created = 2026-12-02 10:30:13+00:00
+started = 2026-12-02 10:55:57+00:00
+completed = 2026-12-02 10:59:46+00:00
+commit = "341538b1e8ddd4327b5dc851ba6049ea4ff239a0"
 
 [[tasks]]
 id = "T-1011"
-state = "backlog"
+state = "completed"
 title = "Show a Task in fgraph show T-nnnn -> its work item, title, expected output, check and state"
 description = "Five files: src/flowgraph/status/show.py (203 lines on 2026-12-02, the block moved out, about the same after; grep -n 'for task in detail.tasks'), the new src/flowgraph/status/show_task.py (about 40 lines), src/flowgraph/feature/item.py (208 lines, about 216 after; grep -n 'def show_any_item'), the new tests/status/test_show_task.py (the view marker) and tests/functional/test_show_task.py (the marks of the tests with no archive removed). If either grep finds nothing, stop and say so. The work item that holds a Task id is found with the holder lookup of src/flowgraph/work_item/task_commands.py: read it first and use what it offers through its public names. Red first, unit tests with one assert each: a Task of a started work item is shown with its work item id, its title, its expected output, its check and its state; the JSON holds the same fields (fgraph show T-nnnn --format json prints the Task, B-0061, its decision of 2026-12-02); a Task id the record does not hold raises TaskNotFoundError; a completed Task is shown with its commit. Then the change. Then remove from tests/functional/test_show_task.py the XFAIL marks of the tests of a record with no archive only: those with archive.board set stay marked, a strict xfail that must still fail. A test that holds the refusal of a Task id, as in tests/functional/test_show_wrong_id.py, is re-aimed by name to what B-0061 expects, nothing else it asserts loosened; say which. tests/status and tests/feature are run whole: if a test that is not of this Task fails, stop and say which. Red first: before the change the check exits 4 or, the unit file absent, 1 on test -f; see it. Out of bounds: src/flowgraph/parser/views.py and src/flowgraph/record/archive.py (the next Task), every other file of src/, the docs."
 check = "uv run pytest tests/status tests/feature tests/functional/test_show_task.py tests/functional/test_show_json.py tests/functional/test_show_wrong_id.py -q -p no:cacheprovider && test -f tests/status/test_show_task.py && make lines && uv run pyright"
 expected_output = "created: src/flowgraph/status/show_task.py holds the text and the JSON of one Task, the block of a Task of show_text taken out of src/flowgraph/status/show.py; changed: show_any_item of src/flowgraph/feature/item.py answers a Task id from the work item that holds it and raises TaskNotFoundError when none does; created: tests/status/test_show_task.py states it; the marks of the tests of a record with no archive are out of tests/functional/test_show_task.py"
 created = 2026-12-02 10:30:23+00:00
+started = 2026-12-02 10:59:50+00:00
+completed = 2026-12-02 11:09:03+00:00
+commit = "dd12f62852cc8350e64099a7faab77ce02bcfcae"
 
 [[tasks]]
 id = "T-1012"
-state = "backlog"
+state = "completed"
 title = "Name the item file of board 1 in the archive line and ask the record before the archive for a Task -> fgraph show T-nnnn of a Task the record holds shows it"
 description = "Five files: src/flowgraph/record/archive.py (97 lines on 2026-12-02, about 96 after; grep -n 'COMMAND' and grep -n 'LINE'), src/flowgraph/parser/views.py (72 lines, about 78 after; grep -n 'check_archived'), tests/record/archive/test_archived.py, tests/functional/test_archive_board.py and tests/functional/test_show_task.py (the marks left by the Task before removed, and the XFAIL name with them). If a grep finds nothing, stop and say so. This changes what S-0120 wrote, the archive line naming board.py, on the word of the developer of 2026-12-02 (B-0061, its decision of that day): the line names the item file and no command, fgraph opens nothing and does not check that the file is there. Red first: re-aim the LINE that tests/functional/test_archive_board.py and tests/record/archive/test_archived.py expect to the new words and see them fail on the COMMAND of today; test_a_task_read_as_four_digits_is_named_as_board_1_wrote_it of test_archived.py and any other test that holds the old rule are re-aimed by name, nothing else they assert loosened; say which. Then the change: LINE and COMMAND of archive.py, the docstring of check_archived, which says fgraph show takes no Task, rewritten; in views.py the show asks the record for a T id before check_archived and names the archive only when the record holds no such Task and archive.board is set; an E or a W id, no kind of the record, goes to the archive as today. Then remove the marks left in tests/functional/test_show_task.py. tests/record/archive and tests/parser are run whole: if a test that is not of this Task fails, stop and say which. Red first: before the change the check exits 1 on the grep of xfail; see it. Out of bounds: src/flowgraph/feature/item.py, src/flowgraph/status/show.py and show_task.py, every other file of src/, the docs."
 check = "uv run pytest tests/record/archive tests/functional/test_archive_board.py tests/functional/test_show_task.py tests/parser -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_show_task.py && make lines && uv run pyright"
 expected_output = "changed: LINE of src/flowgraph/record/archive.py reads '<old> is in the archive of board 1 at <where> -- read its file: <where>/items/<old>.md' and COMMAND is gone; the show of src/flowgraph/parser/views.py asks the record for a T id first and names the archive only when the record holds none; tests/record/archive/test_archived.py and tests/functional/test_archive_board.py state the new line; no xfail mark is left in tests/functional/test_show_task.py"
 created = 2026-12-02 10:30:34+00:00
+started = 2026-12-02 11:09:10+00:00
+completed = 2026-12-02 11:13:35+00:00
+commit = "8c37d1d58234d0f4663051b84807d7196880937d"
 
 [[tasks]]
 id = "T-1013"
-state = "backlog"
+state = "completed"
 title = "Say in README.md and docs/domain-model.md that fgraph show prints a Task and what the archive line names"
 description = "README.md and docs/domain-model.md only. Find the passages by grep -n 'is in the archive of board 1' in each, never by line number; plain ASCII. In each: the example of the archive line reads as fgraph prints it now, the item file under .board/items/ and no command; one sentence says fgraph show T-nnnn prints the Task -- its work item, title, expected output, check and state -- and that the archive is named only for an id the record does not hold (B-0061). The lines of docs/domain-model.md that name board.py in the history of the review and of the move (grep -n 'board.py --root <repo>') are left as they are. If the grep finds no passage in a file, stop and say so. Red first: the check exits 1 before the edit; see it. Out of bounds: src/ and tests/."
 check = "grep -q 'B-0061' README.md && grep -q 'B-0061' docs/domain-model.md && ! grep -q 'skills/board/scripts/board.py --root' README.md"
 expected_output = "changed: README.md and docs/domain-model.md say that fgraph show T-nnnn prints the Task and that the archive line names the item file under .board/items/, for an id the record does not hold (B-0061); README.md names no board.py"
 created = 2026-12-02 10:30:40+00:00
+started = 2026-12-02 11:13:41+00:00
+completed = 2026-12-02 11:14:29+00:00
+commit = "42aced8148936ea7dc4478fe41ed0e431ef9bb86"
 
 [[knowledge]]
 kind = "decision"
@@ -67,3 +88,23 @@ noted = 2026-12-02 10:28:59+00:00
 supersedes = [
     "B-0061#2",
 ]
+
+[[progress]]
+text = "red: exit 0 under the strict xfail marks; with --runxfail 13 of 15 fail on their assertion (the 2 guards pass); the check before the file existed is pytest exit 4 on the absent path"
+noted = 2026-12-02 10:56:59+00:00
+task = "T-1010"
+
+[[progress]]
+text = "red: tests/status/test_show_task.py collection error (no flowgraph.status.show_task) before the change"
+noted = 2026-12-02 11:01:28+00:00
+task = "T-1011"
+
+[[progress]]
+text = "red: the re-aimed archive tests fail on the old COMMAND line (12 failed) before the change; the show of a held Task was refused by the archive line until the change"
+noted = 2026-12-02 11:11:53+00:00
+task = "T-1012"
+
+[[progress]]
+text = "red: before the edit the B-0061 grep finds no id in README.md or docs/domain-model.md (count 0 in both), so the check exits 1"
+noted = 2026-12-02 11:14:15+00:00
+task = "T-1013"

@@ -7,6 +7,7 @@ realizes = 3
 complexity = "low"
 created = 2026-11-25 09:54:08+00:00
 started = 2026-12-02 13:55:01+00:00
+agent = "haiku-s0180"
 
 [criterion]
 given = "main tagged v0.20.0 by fgraph release while pyproject.toml still names 0.19.0"

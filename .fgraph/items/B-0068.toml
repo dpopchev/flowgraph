@@ -24,3 +24,8 @@ check = "uv run pytest tests/functional/test_add_task.py -q -p no:cacheprovider"
 expected_output = "changed: test_names_the_id of TestAnIdShownThatIsNoStoryId in tests/functional/test_add_task.py asserts that the error ends with \"fgraph: error: no Task T-0001 in the record\\n\"; the class may be renamed to say a Task id the record does not hold; nothing else in the file changes"
 created = 2026-12-02 11:44:29+00:00
 started = 2026-12-02 12:05:01+00:00
+
+[[progress]]
+text = "red: exit 1 (1 failed, 13 passed: test_names_the_id expects the old no-Story refusal; fgraph prints \"fgraph: error: no Task T-0001 in the record\")"
+noted = 2026-12-02 12:05:14+00:00
+task = "T-1017"

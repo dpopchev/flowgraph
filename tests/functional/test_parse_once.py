@@ -7,6 +7,7 @@ count its calls by the sha256 of the text it parses.
 import hashlib
 import tomllib
 from collections import Counter
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -32,6 +33,16 @@ STEPS = [
     ["note", "S-0001", "--finding", "a thing learned", "--about", "gate"],
 ]
 ERRORS = "the setup of the record must succeed"
+XFAIL = pytest.mark.xfail(
+    strict=True, reason="B-0063: a default bound at definition is not counted"
+)
+
+
+def bound_reader(
+    text: str, parse: Callable[[str], dict[str, object]] = tomllib.loads
+) -> dict[str, object]:
+    """A reader whose default parse is bound at its definition, as the readers of the record are."""
+    return parse(text)
 
 
 def fgraph(argv: list[str], cwd: Path) -> tuple[int, str]:
@@ -51,11 +62,8 @@ def fgraph(argv: list[str], cwd: Path) -> tuple[int, str]:
     return status, "".join(out)
 
 
-def parses_of(argv: list[str], tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Counter[str]:
-    """Run argv on the record and count each parse by the sha256 of its text."""
-    for step in STEPS:
-        status, _ = fgraph(step, tmp_path)
-        assert status == 0, ERRORS
+def counting(monkeypatch: pytest.MonkeyPatch) -> Counter[str]:
+    """Count each call of tomllib.loads by the sha256 of its text, until monkeypatch is undone."""
     counted: Counter[str] = Counter()
     real = tomllib.loads
 
@@ -64,6 +72,15 @@ def parses_of(argv: list[str], tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
         return real(text, parse_float=parse_float)
 
     monkeypatch.setattr(tomllib, "loads", loads)
+    return counted
+
+
+def parses_of(argv: list[str], tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Counter[str]:
+    """Run argv on the record and count each parse by the sha256 of its text."""
+    for step in STEPS:
+        status, _ = fgraph(step, tmp_path)
+        assert status == 0, ERRORS
+    counted = counting(monkeypatch)
     fgraph(argv, tmp_path)
     return counted
 
@@ -89,3 +106,10 @@ def test_about_parses_each_file_at_most_once(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     assert most(parses_of(["about", "gate"], tmp_path, monkeypatch)) <= 1
+
+
+@XFAIL
+def test_a_reader_bound_at_definition_is_counted(monkeypatch: pytest.MonkeyPatch) -> None:
+    counted = counting(monkeypatch)
+    bound_reader("a = 1\n")
+    assert most(counted) == 1

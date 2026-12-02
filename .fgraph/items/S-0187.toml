@@ -43,13 +43,15 @@ commit = "d29e9e94217a53ef6d3b9627a209749d68ce17f7"
 
 [[tasks]]
 id = "T-0936"
-state = "started"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say an agent lists the terms and writes a relation through the tools terms and relate"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Keep the words 'the tools terms and relate' and the word TERM_TOOLS each whole on a line: the check greps them. Write what the module holds when this Task runs: read src/flowgraph/mcp/terms.py first. README.md: grep -n 'no tool of fgraph mcp takes the approval of a landing' README.md finds the sentence that ends the prose on fgraph mcp (one line on 2026-11-30; if it finds nothing, stop and say so); after it and after any sentence S-0185 or S-0186 added there, before the sh block: an agent reads and relates the terms of the record through the tools terms and relate -- terms gives the lines fgraph terms prints, relate writes that one term is-a or part-of another, on main alone, and a term itself is added with the add of a term. docs/domain-model.md: grep -n 'CLOSING_TOOLS' docs/domain-model.md finds the end of the paragraph of S-0160 in Tools over stdio (if it finds nothing, stop and say so); after that paragraph and any paragraph S-0185 or S-0186 added there, before the heading '### Wire', a paragraph: S-0187 adds the tools terms and relate: terms (directory) and relate (directory, first, kind, second); terms is the one read that gives text, fgraph terms having no JSON, and is not of the five reads; relate is refused on the branch of a work item, as the command is, its one line a tool error; the relation is read back with the tool about of either term (is_a, part_of, kinds, parts), the brief of a work item listing its terms with their meanings and no relation; the tools are TERM_TOOLS of src/flowgraph/mcp/terms.py. Out of bounds: every file under src/ and tests/, every other file of docs/."
 check = "grep -q 'the tools terms and relate' README.md && grep -q 'the tools terms and relate' docs/domain-model.md && grep -q 'TERM_TOOLS' docs/domain-model.md"
 expected_output = "changed: README.md, in the passage on fgraph mcp, and docs/domain-model.md, in Tools over stdio, name the tools terms and relate, their arguments, that terms gives text and relate is written on main alone; docs/domain-model.md names TERM_TOOLS of src/flowgraph/mcp/terms.py"
 created = 2026-11-30 12:01:52+00:00
 started = 2026-12-02 05:10:45+00:00
+completed = 2026-12-02 05:25:15+00:00
+commit = "14a9331c6021d9f6623b97c301c665ae56c8821c"
 
 [[knowledge]]
 kind = "finding"

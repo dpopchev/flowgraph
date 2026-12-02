@@ -43,12 +43,13 @@ commit = "087c582d22901283815019262e4a09583ddb9595"
 
 [[tasks]]
 id = "T-1002"
-state = "backlog"
+state = "started"
 title = "Say in docs/domain-model.md that the squash of the branch's own work is not counted behind main"
 description = "Change docs/domain-model.md only; find the passage of S-0169 by grep -n 'check_holds_main\\|behind_main', never by line number; plain ASCII. One sentence after it: behind_main counts a file only when main changed it since the branch and its content still differs from the branch's, so the squash commit of the branch's own work counts as nothing and a landing taken up after it completes with no sync (B-0067). Red: the grep exits 1 first. Out of bounds: every file but docs/domain-model.md."
 check = "grep -q 'B-0067' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, beside the passage of S-0169, says a file main changed counts behind the branch only when its content differs from the branch's, so a landing taken up after its own squash completes with no sync"
 created = 2026-12-02 06:52:03+00:00
+started = 2026-12-02 08:37:32+00:00
 
 [[progress]]
 text = "red: exit 1 under --runxfail: the squash taken-up landing exits 2 naming fgraph sync (3 red tests fail, the guard passes on its first run as the Task lists it)"

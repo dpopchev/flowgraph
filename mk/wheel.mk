@@ -65,8 +65,22 @@ smoke: wheel ## Install the built wheel alone and run fgraph and fgraph mcp ther
 	@diff $(SMOKE)/mcp.wheel $(SMOKE)/mcp.source && grep -q 'S-0001' $(SMOKE)/mcp.wheel
 	$(call log_done,smoke run passed: $$(ls $(DIST)/*.whl) installed alone in $(SMOKE)/venv)
 
+# A release builds the version of its tag: the version of pyproject.toml must be
+# that of the last v* tag reachable from HEAD, RELEASE_TAG naming another.
+RELEASE_TAG ?=
+
+.PHONY: tag-version
+tag-version: ## Refuse a version of pyproject.toml other than that of the last v* tag
+	@tag="$(RELEASE_TAG)"; [ -n "$$tag" ] || tag="$$(git describe --tags --abbrev=0 --match 'v*')"; \
+	version="$$($(UV) version --short)"; \
+	if [ "$$tag" != "v$$version" ]; then \
+		printf 'make dist: refused -- pyproject.toml names %s, the last tag %s: bump the version of pyproject.toml to %s\n' "$$version" "$$tag" "$${tag#v}" >&2; \
+		exit 1; \
+	fi
+	$(call log_done,pyproject.toml names $$($(UV) version --short)$(comma) the version of its last v* tag)
+
 .PHONY: dist
-dist: check | $(DIST) ## Build the wheel and sdist into build/dist/
+dist: tag-version check | $(DIST) ## Build the wheel and sdist into build/dist/
 	@rm -rf $(DIST)/*
 	@$(UV) build --out-dir $(DIST)
 	$(call log_done,built $$(ls $(DIST)/*.whl))

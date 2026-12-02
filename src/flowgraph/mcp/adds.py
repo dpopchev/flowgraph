@@ -101,6 +101,11 @@ class TaskArguments(_Item):
         description="the command that checks the Task; needed with the development on, refused off",
     )
     description: str | None = Field(default=None, description=FREE)
+    guard: bool = Field(
+        default=False,
+        description="its check is meant to pass on its first run, "
+        "so fgraph complete asks no red of it",
+    )
 
 
 class TermArguments(ToolArguments):
@@ -113,8 +118,10 @@ class TermArguments(ToolArguments):
 def _option(name: str, value: object) -> list[str]:
     """The options a field gives: none when it is unset, one per value of a list."""
     flag = "--" + name.replace("_", "-")
-    if value is None:
+    if value is None or value is False:
         return []
+    if value is True:
+        return [flag]
     if isinstance(value, list):
         return [f"{flag}={each}" for each in value]
     return [f"{flag}={value}"]

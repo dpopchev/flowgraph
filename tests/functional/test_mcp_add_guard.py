@@ -2,8 +2,8 @@
 
 Run end to end as a real process, `fgraph mcp`, on a git repository with the development on and
 one Story, S-0001. The Tasks the session adds are read back by fgraph show S-0001 --format json.
-The identity of every commit comes from the environment and no git config is read. The tests that
-need the tool to take guard are marked xfail, strict, until it does.
+The identity of every commit comes from the environment and no git config is read. The tests of the
+tool taking guard run with no mark.
 """
 
 import json
@@ -37,8 +37,6 @@ ADD_STORY = (
 SHOW = ("show", "S-0001", "--format", "json")
 GUARDED = "a guarded task"
 PLAIN = "a plain task"
-REASON = "S-0206: add_task takes no guard"
-xfail_until_guard = pytest.mark.xfail(strict=True, reason=REASON)
 
 
 def git(cwd: Path, environ: dict[str, str], *args: str) -> None:
@@ -140,12 +138,10 @@ def guards(record: dict[str, Any]) -> dict[str, object]:
     return {task["title"]: task.get("guard") for task in item.get("tasks", [])}
 
 
-@xfail_until_guard
 def test_the_guard_task_is_not_refused(record: dict[str, Any]) -> None:
     assert replies(record["session"]).get(1, {}).get("result", {}).get("isError") is not True
 
 
-@xfail_until_guard
 def test_the_guard_task_is_listed_with_guard_true(record: dict[str, Any]) -> None:
     assert guards(record).get(GUARDED) is True
 

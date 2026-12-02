@@ -28,13 +28,15 @@ commit = "a6a36e998242b419d5d2db4d6b9b62afe28d18f8"
 
 [[tasks]]
 id = "T-0995"
-state = "started"
+state = "completed"
 title = "Take guard in the tool add_task -> a bare --guard for a true flag"
 description = "Two files and a test file. src/flowgraph/mcp/adds.py (217 lines; make lines holds 250): TaskArguments gains guard: bool = Field(default=False, description=...) in the words of the help of --guard (src/flowgraph/parser/add.py: its check is meant to pass on its first run, so fgraph complete asks no red of it); _option (grep -n '^def _option') gives [flag] for a value that is True and [] for False, before the other cases, so no other field changes its argv. tests/mcp/adds/test_add_tools.py: one assert each, a true guard gives the argv ... --guard ... and a false one none. Red first: the unit tests fail on today's _option (--guard=True), then the change; then remove the xfail marks of tests/functional/test_mcp_add_guard.py and see it pass. Out of bounds: every other file of src/, the docs."
 check = "uv run pytest tests/functional/test_mcp_add_guard.py tests/mcp tests/functional/test_mcp_planning.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_mcp_add_guard.py && make lines && uv run pyright"
 expected_output = "changed: TaskArguments of src/flowgraph/mcp/adds.py holds guard: bool = False, described in the words of the help of fgraph add task --guard; _option gives a bare --guard for a true flag and nothing for a false one; tests/mcp/adds/test_add_tools.py states both; no xfail mark is left in tests/functional/test_mcp_add_guard.py"
 created = 2026-12-02 06:51:51+00:00
 started = 2026-12-02 07:09:49+00:00
+completed = 2026-12-02 07:26:20+00:00
+commit = "64bfaf1d0d88ca0ae7d8a5473183eb392305eea5"
 
 [[tasks]]
 id = "T-0996"

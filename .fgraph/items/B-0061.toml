@@ -41,13 +41,15 @@ commit = "dd12f62852cc8350e64099a7faab77ce02bcfcae"
 
 [[tasks]]
 id = "T-1012"
-state = "started"
+state = "completed"
 title = "Name the item file of board 1 in the archive line and ask the record before the archive for a Task -> fgraph show T-nnnn of a Task the record holds shows it"
 description = "Five files: src/flowgraph/record/archive.py (97 lines on 2026-12-02, about 96 after; grep -n 'COMMAND' and grep -n 'LINE'), src/flowgraph/parser/views.py (72 lines, about 78 after; grep -n 'check_archived'), tests/record/archive/test_archived.py, tests/functional/test_archive_board.py and tests/functional/test_show_task.py (the marks left by the Task before removed, and the XFAIL name with them). If a grep finds nothing, stop and say so. This changes what S-0120 wrote, the archive line naming board.py, on the word of the developer of 2026-12-02 (B-0061, its decision of that day): the line names the item file and no command, fgraph opens nothing and does not check that the file is there. Red first: re-aim the LINE that tests/functional/test_archive_board.py and tests/record/archive/test_archived.py expect to the new words and see them fail on the COMMAND of today; test_a_task_read_as_four_digits_is_named_as_board_1_wrote_it of test_archived.py and any other test that holds the old rule are re-aimed by name, nothing else they assert loosened; say which. Then the change: LINE and COMMAND of archive.py, the docstring of check_archived, which says fgraph show takes no Task, rewritten; in views.py the show asks the record for a T id before check_archived and names the archive only when the record holds no such Task and archive.board is set; an E or a W id, no kind of the record, goes to the archive as today. Then remove the marks left in tests/functional/test_show_task.py. tests/record/archive and tests/parser are run whole: if a test that is not of this Task fails, stop and say which. Red first: before the change the check exits 1 on the grep of xfail; see it. Out of bounds: src/flowgraph/feature/item.py, src/flowgraph/status/show.py and show_task.py, every other file of src/, the docs."
 check = "uv run pytest tests/record/archive tests/functional/test_archive_board.py tests/functional/test_show_task.py tests/parser -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_show_task.py && make lines && uv run pyright"
 expected_output = "changed: LINE of src/flowgraph/record/archive.py reads '<old> is in the archive of board 1 at <where> -- read its file: <where>/items/<old>.md' and COMMAND is gone; the show of src/flowgraph/parser/views.py asks the record for a T id first and names the archive only when the record holds none; tests/record/archive/test_archived.py and tests/functional/test_archive_board.py state the new line; no xfail mark is left in tests/functional/test_show_task.py"
 created = 2026-12-02 10:30:34+00:00
 started = 2026-12-02 11:09:10+00:00
+completed = 2026-12-02 11:13:35+00:00
+commit = "8c37d1d58234d0f4663051b84807d7196880937d"
 
 [[tasks]]
 id = "T-1013"

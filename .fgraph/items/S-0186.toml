@@ -11,6 +11,11 @@ completed = 2026-12-02 04:28:54+00:00
 agent = "sonnet-s0186"
 commit = "1acdc9a6"
 
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at 233bdc53 (merge 1acdc9a6) on a scratch record in its own git repository (F-0001 with S-0001 and its Task), sessions over fgraph mcp stdio with no shell: tools/list holds release, goal, config_show and config_set; config_set status.backlog 3 answered `set status.backlog = 3` and config.toml holds it; config_show listed every key; config_set development.enabled true and development.driver agent answered set; goal F-0001 hours 2 answered `/goal Develop F-0001 until fgraph show F-0001 lists S-0001 completed, or stop after 2 hours. ...`; release answered the command's own refusal as a tool error, `fgraph: error: nothing is completed: no release -- complete a work item first`, as the command does. A session closes and configures a record through the tools, with no shell."
+on = 2026-12-02 04:29:59+00:00
+
 [criterion]
 given = "a session with fgraph mcp served"
 when = "it closes a Feature or reads or sets the configuration"

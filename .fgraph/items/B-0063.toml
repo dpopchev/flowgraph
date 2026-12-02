@@ -17,23 +17,44 @@ expected = "the criterion test of U-0047 fails when any reader of a file of the 
 
 [[tasks]]
 id = "T-1008"
-state = "backlog"
+state = "completed"
 title = "Add a test to tests/functional/test_parse_once.py for a reader whose parse default is bound at definition, failing under a strict xfail"
 description = "One file: tests/functional/test_parse_once.py (91 lines on 2026-12-02), no source change. The passage is parses_of (grep -n 'def parses_of'); if it finds nothing, stop and say so. Add a module-level function bound_reader(text, parse=tomllib.loads) that returns parse(text), and one test that calls it under the same counting parses_of sets up (the counting pulled into a helper counting(monkeypatch) that returns the Counter, if it reads better) and asserts that the most counted is 1. XFAIL = pytest.mark.xfail(strict=True, reason='B-0063: a default bound at definition is not counted'). See it fail under --runxfail on its assertion: nothing is counted, 0 and not 1. The three tests of the file stay as they are. Probed on 2026-12-02 outside the repository: with tomllib.loads replaced the way the file does, a reader with parse=tomllib.loads as its default is counted 0 times and one that calls tomllib.loads in its body once. Red first: before the change the check exits 1 on the grep; see it. Out of bounds: every file under src/, every other test, the docs."
 check = "uv run pytest tests/functional/test_parse_once.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_parse_once.py"
 expected_output = "changed: tests/functional/test_parse_once.py states that a reader defined with parse=tomllib.loads as its default, run under the counting of the file, is counted as one parse; its test carries a strict xfail naming B-0063"
 created = 2026-12-02 10:29:51+00:00
+started = 2026-12-02 14:32:43+00:00
+completed = 2026-12-02 14:49:09+00:00
+commit = "3678fe5fe930e366f7fe3530e6ec8d93576931a0"
 
 [[tasks]]
 id = "T-1009"
-state = "backlog"
+state = "completed"
 title = "Count the parses of readers whose default is bound at definition in test_parse_once.py -> the criterion of U-0047 fails when a reader parses outside the memo"
 description = "One file: tests/functional/test_parse_once.py, no source change committed. The counting walks the modules of flowgraph with importlib and pkgutil, __main__ skipped, and for every function defined in the module (fn.__module__ equal to the name of the module) whose defaults hold the real tomllib.loads sets fn.__defaults__ by monkeypatch.setattr to the same defaults with the counting parse in its place. Then remove the XFAIL of the Task before, the test of bound_reader passing with no mark. Probed on 2026-12-02 on a copy of the file: twelve functions are patched -- read_feature of feature/file.py, read_queue of record/queue_file.py, read_every_task_id and open_files of record/store.py, read_term of term/model.py, read_work_item_detail and read_task_ids of work_item/detail_file.py, read_named, files_of, read_work_item_rows and read_work_item of work_item/file.py -- and the three tests of the file pass on main: no reader parses outside the memo today, the defect is of the test alone. So prove that it bites, by hand, in the worktree, and revert before the commit: bind one reader of src/flowgraph/work_item/detail_file.py to parse=tomllib.loads at the call that is given the memo today, see the three tests fail, and say so in a progress line; no file of src/ is committed. Red first: before the change the check exits 1 on the grep of xfail; see it. Out of bounds: every file under src/, every other test, the docs (a change of a test alone, no docs Task)."
 check = "uv run pytest tests/functional/test_parse_once.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_parse_once.py && grep -q '__defaults__' tests/functional/test_parse_once.py"
 expected_output = "changed: the counting of tests/functional/test_parse_once.py replaces, through monkeypatch, the default parse of every function of flowgraph that holds the real tomllib.loads by the counting one, the modules walked with pkgutil; no xfail mark is left in the file"
 created = 2026-12-02 10:30:00+00:00
+started = 2026-12-02 14:49:14+00:00
+completed = 2026-12-02 15:06:04+00:00
+commit = "83344a20d0741f1cb29a87d862c93ea4cf3f7b4c"
 
 [[knowledge]]
 kind = "finding"
 text = "Found at the draft of its Tasks on 2026-12-02: the readers that bind parse=tomllib.loads at definition are twelve functions, two files more than the item lists -- read_queue of src/flowgraph/record/queue_file.py and read_term of src/flowgraph/term/model.py beside those of work_item/detail_file.py, work_item/file.py, record/store.py and feature/file.py. A copy of tests/functional/test_parse_once.py that also replaces those defaults passes its three tests on main: no reader parses outside the memo today, the defect is of the test alone. Not checked: src/flowgraph/record/config.py calls tomllib.loads in its body, counted by the test but outside the memo; ASSUMED harmless, a count of the parses of config.toml in one command would say."
 noted = 2026-12-02 10:31:39+00:00
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-02 14:32:55+00:00
+task = "T-1008"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-02 14:49:19+00:00
+task = "T-1009"
+
+[[progress]]
+text = "red: exit 1. Probe by hand, reverted before commit: detail_file.py read_work_item_detail passed tomllib.loads instead of parse to read_named; the three tests failed (counts 2, 4, 5), no src/ file committed."
+noted = 2026-12-02 14:50:17+00:00
+task = "T-1009"

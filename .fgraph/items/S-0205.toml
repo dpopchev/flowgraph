@@ -85,6 +85,11 @@ kind = "deviation"
 text = "On the word of the developer of 2026-12-02 (amend): T-1015 names src/flowgraph/status/text.py too, since its frozen check runs test_the_text_counts_nothing_as_able_to_start, which needs the text to write no count of what can start when nothing can; its output is left as filed, fgraph amending the output of a blocked Task in Backlog alone; the blocked case of test_status_limits_started.py, the output of the completed T-1014, could not arrange its block with the development on and is fixed by the new T-1018, worked before T-1015 completes; the lane's two deviations (start_limit_of beside start_limit, the start with no id kept on start_limit(config.development)) are kept; S-0205 goes to sonnet-s0205, one model up, after a haiku lane polled its gate and wrote a fixture that failed silently."
 noted = 2026-12-02 13:12:54+00:00
 
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-02 (reaim): T-1019 added, re-aiming three tests of tests/status/text/test_status_top.py to a more line with no count of what can start, since T-1014 expects none and T-1015 writes none; it is worked before T-1015 completes. The commit of T-1018, 4a07a991, holds the source changes of T-1015 too (command.py, views.py, next.py, view.py, watch_shell.py), fgraph commit taking every change the brief of the work item names (filed as B-0071); history is kept as it is, and T-1015 completes on the commit of what is left."
+noted = 2026-12-02 13:49:53+00:00
+
 [[progress]]
 text = "red: exit 4"
 noted = 2026-12-02 11:21:12+00:00

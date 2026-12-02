@@ -20,3 +20,12 @@ description = "A step of an Upkeep: one new test file, no source change; the tes
 check = "uv run pytest tests/functional/test_record_merges.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_record_merges.py"
 expected_output = "created: tests/functional/test_record_merges.py states, for each pair of writes Q-0003 probed (one on main, one in the worktree of a started work item), that fgraph sync merges and fgraph land lands, each exit 0 with no conflict; guard tests, passing on their first run, no xfail"
 created = 2026-12-02 04:57:34+00:00
+
+[[tasks]]
+id = "T-0990"
+state = "backlog"
+title = "Say in docs/domain-model.md that tests/functional/test_record_merges.py holds the pairs of writes merging"
+description = "Change docs/domain-model.md only; find the passage by grep -n '^### Merges of the record', never by line number; plain ASCII; no source or test change. At the end of that part, one paragraph: the pairs above are held by tests/functional/test_record_merges.py (U-0048), each merging at fgraph sync and landing at fgraph land, so criterion 3 of F-0026 cannot regress; the one conflict, pair g, is B-0065. Red: the check's grep exits 1 before the edit. Out of bounds: every file but docs/domain-model.md."
+check = "grep -q 'test_record_merges' docs/domain-model.md"
+expected_output = "changed: docs/domain-model.md, the part Merges of the record, says the pairs of writes it lists are held merging at fgraph sync and landing at fgraph land by tests/functional/test_record_merges.py (U-0048), criterion 3 of F-0026"
+created = 2026-12-02 04:57:37+00:00

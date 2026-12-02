@@ -232,6 +232,7 @@ class TestAThirdStoryHandedThenLanded:
         self, handed: tuple[Outcome, Outcome], started: Path, worktrees: tuple[Path, Path]
     ) -> Outcome:
         finish_task(worktrees[1], "T-0003")
+        fgraph(["sync"], worktrees[1])
         return fgraph(LAND_THIRD, started)
 
     def test_it_is_completed_and_keeps_the_agent_it_was_handed_to(

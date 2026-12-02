@@ -16,6 +16,11 @@ def _lands_nothing(*_: object) -> Never:
     raise AssertionError("a work tree built without the steps of a landing takes none")
 
 
+def _lists_none(*_: object) -> list[str]:
+    """The `behind_main` of a work tree built without it: main changed no file since the branch."""
+    return []
+
+
 @dataclass(frozen=True)
 class LandingSteps:
     """The steps only a landing takes in a work tree, each bound to it.
@@ -32,7 +37,8 @@ class LandingSteps:
     branch to the one it tracks and returns the name of the remote; `upstream` names the remote
     a branch tracks and its ref there, refused for a branch that tracks none. `publish` pushes a
     branch, under its own name, to the remote another branch tracks and returns the name of the
-    remote. Each step raises GitError when git refuses it.
+    remote. `behind_main` lists the files outside the record, a directory under the top, that
+    main changed since a branch left it. Each step raises GitError when git refuses it.
     """
 
     merge: Callable[[str], str | None]
@@ -47,6 +53,7 @@ class LandingSteps:
     push: Callable[[str], str]
     upstream: Callable[[str], tuple[str, str]]
     publish: Callable[[str, str], str] = _lands_nothing
+    behind_main: Callable[[str, Path], list[str]] = _lists_none
 
 
 # The steps of a landing in a work tree built without them: each one refuses, as no such work

@@ -39,6 +39,7 @@ from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import OpenGit, Said, WorkTree, branch_started, commit_written
 from flowgraph.development.gate import RunGate, check_gate
 from flowgraph.development.git import GitError
+from flowgraph.development.land_behind import check_holds_main
 from flowgraph.development.land_clean import check_checkout_clean
 from flowgraph.development.release import release_landing, tags_landing
 from flowgraph.development.way import Check, LandError, make_way, merged_by, removed_by
@@ -204,6 +205,7 @@ def land_item(
         delivery.check_main_tracked(text, work_tree)
     branch = _branch_to_land(text, work_tree.find_branches(f"wi/{text}-*"))
     check_checkout_clean(text, record, open_git)
+    check_holds_main(text, branch, record, config, work_tree)
     landing = Landing(store, now, work_tree)
     completes = partial(_check_completes, item_id, decision, landing)
     passes = partial(check_gate, text, config.development.gate, work_tree.path, run_gate)

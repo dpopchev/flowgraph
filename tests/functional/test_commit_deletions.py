@@ -17,9 +17,6 @@ from flowgraph.cli import open_files, open_git, read_config, run
 
 pytestmark = pytest.mark.functional
 
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="B-0062: fgraph commit drops or refuses the deletion of a named file"
-)
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 TITLE = "Raise the Stories fgraph lists from 0 to 1"
@@ -141,12 +138,10 @@ class TestAFileRenamedWithGitMv:
         git(worktree, "mv", "old.txt", "new.txt")
         return worktree
 
-    @XFAIL
     def test_nothing_is_left_in_the_status(self, renamed: Path) -> None:
         commit(renamed)
         assert git(renamed, "status", "--porcelain") == ""
 
-    @XFAIL
     def test_the_commit_holds_the_deletion_of_the_old_path(self, renamed: Path) -> None:
         commit(renamed)
         assert shown(renamed) == ["A\tnew.txt", "D\told.txt"]

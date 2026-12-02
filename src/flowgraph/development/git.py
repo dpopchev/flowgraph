@@ -7,9 +7,9 @@ Each runs git through flowgraph.development.git_command, which names GitError.
 """
 
 import subprocess
-from collections.abc import Sequence
 from pathlib import Path
 
+from flowgraph.development.commit_git import commit_files as commit_files
 from flowgraph.development.git_command import GitError, run_git
 from flowgraph.development.sync_git import conflicted_files
 
@@ -37,22 +37,6 @@ def ignores(work_tree: Path, path: Path) -> bool:
     if done.returncode > 1:
         raise GitError(f"{' '.join(command)} failed: {done.stderr.strip()}")
     return done.returncode == 0
-
-
-def commit_files(work_tree: Path, files: Sequence[Path], message: str) -> str:
-    """Adapter: commit the files, relative to the work tree, alone with the message; its sha.
-
-    Whatever else is staged or changed stays as it was and out of the commit. Raises GitError
-    when git refuses a step; a commit refused leaves the files unstaged.
-    """
-    named = [str(file) for file in files]
-    run_git(work_tree, "add", "--", *named)
-    try:
-        run_git(work_tree, "commit", "--quiet", "--only", "--message", message, "--", *named)
-    except GitError:
-        run_git(work_tree, "reset", "--quiet", "--", *named)
-        raise
-    return run_git(work_tree, "rev-parse", "HEAD")
 
 
 def changed_files(work_tree: Path, commit: str) -> list[str] | None:

@@ -9,10 +9,11 @@ def uncommitted_files(work_tree: Path) -> list[str]:
     """Adapter: the files changed in the work tree and not committed, as paths from its top.
 
     The tracked files changed since HEAD, staged or not, and the files git neither tracks nor
-    ignores; sorted, each once. Raises GitError naming the command when git refuses, as
-    `git diff HEAD` does in a repository with no commit.
+    ignores; sorted, each once. A staged rename is listed by both paths (B-0062). Raises
+    GitError naming the command when git refuses, as `git diff HEAD` does in a repository
+    with no commit.
     """
-    tracked = run_git(work_tree, "diff", "--name-only", "-z", "HEAD")
+    tracked = run_git(work_tree, "diff", "--name-only", "--no-renames", "-z", "HEAD")
     untracked = run_git(
         work_tree, "ls-files", "--others", "--exclude-standard", "--full-name", "-z"
     )

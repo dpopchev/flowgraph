@@ -12,6 +12,15 @@ given = "a session on fgraph mcp with a started work item"
 when = "it calls the tool add_task with guard true"
 then = "a guard Task is added, as fgraph add task --guard adds one"
 
+[[tasks]]
+id = "T-0994"
+state = "backlog"
+title = "Add tests/functional/test_mcp_add_guard.py, failing on the criterion of S-0206"
+description = "One new test file, no source change. functional as its pytestmark, one assert per test; a session over fgraph mcp stdio as tests/functional/test_mcp_planning.py drives one (read it first: its Outcome, the messages, parsed); a record in tmp_path with the development on (Tasks take --check), one Story. Calls: add_task with parent S-0001, output, check true and guard true; add_task the same with no guard. Red under XFAIL = pytest.mark.xfail(strict=True, reason='S-0206: add_task takes no guard'): the first call is no tool error; fgraph show S-0001 --format json lists its first Task with guard true. Guard, no mark: the second Task lists guard false. See the marked tests fail under --runxfail on the refused argument, none on the arrangement. Out of bounds: every file under src/, every other test file, the docs."
+check = "uv run pytest tests/functional/test_mcp_add_guard.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_mcp_add_guard.py"
+expected_output = "created: tests/functional/test_mcp_add_guard.py states that the tool add_task of fgraph mcp, given guard true, adds a Task that fgraph show --format json lists with guard true, and as a guard that one added without it lists guard false; each red test carries a strict xfail naming S-0206"
+created = 2026-12-02 06:51:50+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "The developer decided on 2026-12-01: S-0206 stays under F-0039, an mcp planning gap of the family of S-0185; its Tasks are written when it is ordered."

@@ -1,0 +1,15 @@
+id = "U-0050"
+state = "backlog"
+title = "Cut the private names of src/flowgraph/status/show_document.py another module imports from two to none"
+description = "Found by the lane haiku-b0061 at the hand-back of B-0061 on 2026-12-02, in src/flowgraph/status/show_task.py. Its Tasks are written when it is ordered."
+about = [
+    "task",
+]
+complexity = "low"
+created = 2026-12-02 11:15:50+00:00
+filed_during = "B-0061"
+
+[criterion]
+given = "src/flowgraph/status/show_task.py imports _task and _canonical from src/flowgraph/status/show_document.py"
+when = "fgraph show T-nnnn and fgraph show S-nnnn run, as text and as JSON"
+then = "they print what they print today, and no module imports a name of show_document.py that starts with an underscore"

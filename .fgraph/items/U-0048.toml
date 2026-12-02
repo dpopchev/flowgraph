@@ -32,3 +32,8 @@ description = "Change docs/domain-model.md only; find the passage by grep -n '^#
 check = "grep -q 'test_record_merges' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, the part Merges of the record, says the pairs of writes it lists are held merging at fgraph sync and landing at fgraph land by tests/functional/test_record_merges.py (U-0048), criterion 3 of F-0026"
 created = 2026-12-02 04:57:37+00:00
+
+[[progress]]
+text = "red: exit 4 (the file is missing); the tests are guards of an Upkeep and pass on their first run, the design of the item"
+noted = 2026-12-02 05:52:03+00:00
+task = "T-0989"

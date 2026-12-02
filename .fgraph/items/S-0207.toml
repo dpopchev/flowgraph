@@ -41,3 +41,8 @@ description = "Change docs/domain-model.md only; find the passage of S-0168 by g
 check = "grep -q 'check_feature_files_free' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md says the start of a Feature is refused as the start of a work item is when its first work item names a source or test file a started work item names"
 created = 2026-12-02 06:51:57+00:00
+
+[[progress]]
+text = "red: exit 1 (under --runxfail, 4 of the 4 marked tests fail on the start: exit 0, started F-0001 with S-0002, no error line); the guard passes"
+noted = 2026-12-02 06:54:13+00:00
+task = "T-0997"

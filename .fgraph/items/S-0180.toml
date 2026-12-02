@@ -11,6 +11,11 @@ completed = 2026-12-02 14:32:13+00:00
 agent = "haiku-s0180"
 commit = "50d34f30"
 
+[verified]
+answer = "yes"
+text = "Run by haiku-s0180 on main (holding the merge 50d34f30) on 2026-12-02: mk/wheel.mk line 83 reads dist: tag-version check; make tag-version exits 0 with [DONE] pyproject.toml names 0.22.0, the version of its last v* tag; make tag-version RELEASE_TAG=v0.99.0 and make dist RELEASE_TAG=v0.99.0 each exit 2 at once, before make check, with the one line \"make dist: refused -- pyproject.toml names 0.22.0, the last tag v0.99.0: bump the version of pyproject.toml to 0.99.0\". The matching branch was shown by tag-version, not by a whole make dist."
+on = 2026-12-02 14:32:44+00:00
+
 [criterion]
 given = "main tagged v0.20.0 by fgraph release while pyproject.toml still names 0.19.0"
 when = "the developer runs make dist"

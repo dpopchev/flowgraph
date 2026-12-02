@@ -29,7 +29,8 @@ from flowgraph.feature import (
     feature_detail,
 )
 from flowgraph.item.commands import MESSAGE, Written
-from flowgraph.item.id import ItemIdError, parse_shown_id
+from flowgraph.item.id import ItemIdError, id_spelled, is_task_id, parse_shown_id
+from flowgraph.item.moves import load_holder
 from flowgraph.knowledge.supersede import superseded_rows
 from flowgraph.parent import (
     STANDALONE,
@@ -57,7 +58,8 @@ from flowgraph.status.show_document import (
     feature_json,
     work_item_json,
 )
-from flowgraph.task import CompletedAlreadyError
+from flowgraph.status.show_task import task_json, task_text
+from flowgraph.task import CompletedAlreadyError, TaskId, parse_task_id, task_id_text
 from flowgraph.term import is_term_name
 from flowgraph.term.document import term_json
 from flowgraph.term.item import term_shown, term_text
@@ -131,18 +133,33 @@ def _shown_id(item: str) -> Placed:
         raise ItemIdError(f"{error} nor the name of a term") from None
 
 
+def show_task_item(task_id: TaskId, store: Store, format_: str = TEXT) -> str:
+    """The text or JSON of the Task of that id, shown with the work item that holds it.
+
+    Raises TaskNotFoundError when the record holds no Task of that id.
+    """
+    holder = load_holder(store)(task_id)
+    work_item = store.find_work_item_detail(holder.id)
+    task = next(row for row in work_item.tasks if row.id == task_id_text(task_id))
+    return task_json(work_item, task) if format_ == JSON else task_text(work_item, task)
+
+
 def show_any_item(item: str, store: Store, format_: str = TEXT) -> str:
-    """What fgraph show gives of the term of that name, or the work item or Feature of that id.
+    """What fgraph show gives of the term of that name, the Task or work item or Feature of that id.
 
     The format is text or json, chosen first, before anything is read. Raises ShowFormatError
     naming both when it is neither, TermNotFoundError for a term name the record holds none of,
-    FeatureIdError for a Feature id below 1, ItemIdError for a text that is neither, and the
-    refusal of the record for an id it holds no item of. ItemIdError says the term too.
+    FeatureIdError for a Feature id below 1, ItemIdError for a text that is neither, the refusal
+    of the record for an id it holds no item of, and TaskNotFoundError for a Task id it holds no
+    Task of. ItemIdError says the term too.
     """
     chosen = chosen_show_format(format_)
     if is_term_name(item):
         shown = term_shown(item, store)
         return term_json(shown) if chosen == JSON else term_text(shown)
+    spelled = id_spelled(item)
+    if is_task_id(spelled):
+        return show_task_item(parse_task_id(spelled), store, chosen)
     match _shown_id(item):
         case FeatureId():
             return show_feature_item(item, store, chosen)

@@ -34,9 +34,7 @@ def refusal(text: str, cwd: Path) -> tuple[int, list[str]]:
     return status, "".join(err).splitlines()[-1:]
 
 
-@pytest.mark.parametrize(
-    "text", ["X-0001", "T-0001", "S-0000"], ids=["no-kind", "task", "below-one"]
-)
+@pytest.mark.parametrize("text", ["X-0001", "S-0000"], ids=["no-kind", "below-one"])
 def test_show_of_no_id_it_takes_exits_with_two_and_names_every_kind_the_feature_and_the_term(
     text: str, tmp_path: Path
 ) -> None:
@@ -45,6 +43,13 @@ def test_show_of_no_id_it_takes_exits_with_two_and_names_every_kind_the_feature_
         " nor the name of a term"
     )
     assert refusal(text, tmp_path) == (2, [named])
+
+
+def test_show_of_a_task_id_the_record_holds_none_of_exits_with_two_and_names_the_task(
+    tmp_path: Path,
+) -> None:
+    named = "fgraph: error: no Task T-0001 in the record"
+    assert refusal("T-0001", tmp_path) == (2, [named])
 
 
 def test_show_of_a_feature_id_below_one_exits_with_two_and_says_a_feature_id_counts_from_one(

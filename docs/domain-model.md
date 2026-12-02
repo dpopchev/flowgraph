@@ -4426,16 +4426,16 @@ case, a dash and a number of 1 or more exits 2 with one line, the id as board
 `/src/project`:
 
 ```text
-fgraph: error: W-123 is in the archive of board 1 at /src/project/.board -- show it with: uv run ~/.claude/skills/board/scripts/board.py --root /src/project show W-123
+fgraph: error: W-123 is in the archive of board 1 at /src/project/.board -- read its file: /src/project/.board/items/W-123.md
 ```
 
 fgraph reads the shape of the text alone: it opens no file of the archive,
 does not ask whether the path is there, and writes there never -- its commits
 name the files of the record alone. A T id is read as `T-0456` by the rule of
-Ids and named back as `T-456`, and `fgraph show` takes no Task, so under a
-pointer a T id asked of `show` is named as the old one even when the record
-holds a Task of that number. `w123` and `e7`, with no dash, stay names of
-terms. With no pointer every such text is refused as before, and `show` alone
+Ids and named back as `T-456`. `fgraph show` of a T id the record holds prints
+the Task -- its work item, title, expected output, check and state -- so the
+archive is named only for a T id the record does not hold (B-0061). `w123` and
+`e7`, with no dash, stay names of terms. With no pointer every such text is refused as before, and `show` alone
 answers: every other command refuses an old id as it did.
 
 ### Records measured

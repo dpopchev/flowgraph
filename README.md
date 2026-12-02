@@ -640,8 +640,8 @@ fgraph --dir path/to/record init
 
 A repository that holds a `.board/` of board 1 keeps it whole as an archive: it
 runs `fgraph init` beside it, points the record at it, and asks for an id of the
-old board, which `fgraph show` answers by naming the archive and the command
-that shows it:
+old board, which `fgraph show` answers by naming the archive and the item file
+that holds it:
 
 ```sh
 fgraph init
@@ -649,11 +649,14 @@ fgraph config set archive.board .board
 # set archive.board = ".board"
 
 fgraph show W-123
-# fgraph: error: W-123 is in the archive of board 1 at /path/to/project/.board -- show it with: uv run ~/.claude/skills/board/scripts/board.py --root /path/to/project show W-123
+# fgraph: error: W-123 is in the archive of board 1 at /path/to/project/.board -- read its file: /path/to/project/.board/items/W-123.md
 ```
 
 The open work is filed by hand with `fgraph add`; fgraph reads and writes no
 file of the old board, and `fgraph show` alone answers an E-, W- or T- id so.
+`fgraph show T-nnnn` prints a Task the record holds -- its work item, title,
+expected output, check and state -- and names the archive only for an id the
+record does not hold (B-0061).
 
 Add a Story with its
 title and its one Given / When / Then, then list the record by bucket. The

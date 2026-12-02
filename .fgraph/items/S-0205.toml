@@ -10,9 +10,6 @@ complexity = "low"
 created = 2026-12-01 19:32:54+00:00
 started = 2026-12-02 11:15:40+00:00
 agent = "haiku-s0205"
-progress = [
-    { text = "red: exit 4", noted = 2026-12-02 11:21:12+00:00, task = "T-1014" },
-]
 depends_on = [
     "S-0191",
 ]
@@ -55,3 +52,13 @@ created = 2026-12-02 10:31:07+00:00
 kind = "finding"
 text = "Found at the draft of its Tasks on 2026-12-02, in a throwaway record (development.driver agent, limits.agent 1, S-0001 started with --agent a1): the criterion holds for limits.agent already -- fgraph status names S-0002 and S-0003 as able to start and fgraph start with no id and no --agent starts S-0002; only fgraph start S-0002 --agent a1 is refused (cannot be handed to a1: limits.agent = 1, held already: S-0001), and the status knows no agent. So the Tasks change the count of limits.started alone. The sentence of the description that its Tasks leave start_limit counting by development.parallel alone is read as: they stop it counting by development.parallel alone."
 noted = 2026-12-02 10:31:35+00:00
+
+[[progress]]
+text = "red: exit 4"
+noted = 2026-12-02 11:21:12+00:00
+task = "T-1014"
+
+[[progress]]
+text = "red seen under --runxfail: 5 of 6 tests fail on their assertion (the guard passes); the file was absent before the change"
+noted = 2026-12-02 11:21:25+00:00
+task = "T-1014"

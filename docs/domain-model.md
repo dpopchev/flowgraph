@@ -2551,6 +2551,11 @@ each in the file of its own work item, no line printed about it. `fgraph show
 T-0003` printed `fgraph: error: 'T-0003' is no Story, Upkeep, Bug, Spike or
 Feature id nor the name of a term`, exit 2, as it prints for any Task id.
 
+The pairs a, b, c, d, e, f, h1 and h2 are held by
+`tests/functional/test_record_merges.py` (U-0048), each merging at `fgraph
+sync` and landing at `fgraph land`, exit 0, so criterion 3 of F-0026 cannot
+regress; the one conflict, pair g, is B-0065.
+
 ### Answer of Q-0003
 
 Yes: two `fgraph add task` made at one time in two worktrees gave two Tasks

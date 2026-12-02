@@ -56,13 +56,15 @@ created = 2026-12-02 10:31:07+00:00
 
 [[tasks]]
 id = "T-1018"
-state = "started"
+state = "completed"
 title = "Arrange the blocked case of tests/functional/test_status_limits_started.py with the development off -> S-0001 is blocked before fgraph status runs"
 description = "Amends the output of T-1014 (completed at 45b5bf91), on the word of the developer of 2026-12-02 (amend). One file: tests/functional/test_status_limits_started.py. Why: with development.enabled true, fgraph block S-0001 run on main exits 2 (S-0001 is started: its Tasks are written in its worktree), the fixture ignored the exit status, S-0001 stayed started and can_start was [] -- the strict xfail hid it. With the development on, main's record never holds a started work item blocked, so the case is arranged with the development off, which src/flowgraph/development/limits.py and T-1015 read limits.started under too. Find the test by grep -n 'blocked' in the file; if it finds nothing, stop and say so. Change: the configuration of that test sets development.enabled false (S-0001 started and blocked with fgraph start and fgraph block --reason TEXT --waiting-on TEXT on main; S-0002 and S-0003 in Backlog); the helper that runs fgraph for an arrangement raises with the command and its stderr on a non-zero exit (a raise in the fixture, not an assert, so each test keeps one assert); every arrangement of the file goes through it. Leave the XFAIL marks as they are: T-1015 removes them. The worktree holds the uncommitted change of T-1015 under src/: do not touch it, and commit with mcp__fgraph__commit, which commits the named file alone. Red first: before the change the check fails, test_can_start_lists_one_id finding can_start [] under --runxfail; see it. Out of bounds: every file but this one, the assertions of every test."
 check = "uv run pytest tests/functional/test_status_limits_started.py -q -p no:cacheprovider --runxfail -k blocked && grep -q 'development.enabled' tests/functional/test_status_limits_started.py"
 expected_output = "changed: in tests/functional/test_status_limits_started.py (the output of T-1014), the test that can_start lists one id with S-0001 blocked and limits.started 1 runs on a record with development.enabled false, where fgraph block S-0001 blocks it on main, and every fgraph call that arranges a test of the file raises when it exits non-zero, so an arrangement can no more fail silently; nothing any test asserts is changed"
 created = 2026-12-02 13:12:25+00:00
 started = 2026-12-02 13:13:22+00:00
+completed = 2026-12-02 13:35:13+00:00
+commit = "4a07a991fc5bb20f44a1efd5c462418d0cf51614"
 
 [[knowledge]]
 kind = "finding"

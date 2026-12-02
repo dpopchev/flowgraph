@@ -4249,7 +4249,10 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   <worktree> first` (S-0169); a main moved by writes of the record alone
   refuses nothing, nor does a `fast-forward`, which has its own refusal. With a
   gate set the landing goes on and the gate checks the merge held; the read is
-  `behind_main` of `src/flowgraph/development/sync_git.py`.
+  `behind_main` of `src/flowgraph/development/sync_git.py`. `behind_main` counts a
+  file only when main changed it since the branch and its content still differs
+  from the branch's, so the squash commit of the branch's own work counts as
+  nothing and a landing taken up after it completes with no sync (B-0067).
 - With `[delivery] push = true` `main` is pushed right after the merge,
   before anything of the record is written, and again as the last step of
   every way, with the tag between them (below), once the landing is

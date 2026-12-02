@@ -29,8 +29,13 @@ def git(cwd: Path, *args: str) -> str:
 
 def commit(cwd: Path, name: str) -> None:
     """Write the file of that name, its parents made, and commit it alone."""
+    commit_text(cwd, name, "a change\n")
+
+
+def commit_text(cwd: Path, name: str, text: str) -> None:
+    """Write the file of that name with that text, its parents made, and commit it alone."""
     (cwd / name).parent.mkdir(parents=True, exist_ok=True)
-    (cwd / name).write_text("a change\n", encoding="utf-8")
+    (cwd / name).write_text(text, encoding="utf-8")
     git(cwd, "add", name)
     git(cwd, "commit", "--quiet", "--message", f"change {name}")
 
@@ -68,4 +73,24 @@ def test_main_moved_by_a_file_of_the_record_alone_lists_none(checkout: Path) -> 
 
 def test_main_moved_by_a_file_outside_the_record_lists_it(checkout: Path) -> None:
     commit(checkout, "a.txt")
+    assert behind_main(checkout, "wi/S-0001-a-slug", INSIDE) == ["a.txt"]
+
+
+def test_a_branch_whose_work_main_holds_as_one_squash_commit_is_behind_for_none(
+    checkout: Path,
+) -> None:
+    git(checkout, "checkout", "--quiet", "wi/S-0001-a-slug")
+    commit(checkout, "a.txt")
+    git(checkout, "checkout", "--quiet", "main")
+    (checkout / "a.txt").write_text("a change\n", encoding="utf-8")
+    git(checkout, "add", "a.txt")
+    git(checkout, "commit", "--quiet", "--message", "feat: squash the branch")
+    assert behind_main(checkout, "wi/S-0001-a-slug", INSIDE) == []
+
+
+def test_a_branch_behind_main_for_a_file_main_changed_otherwise_lists_it(checkout: Path) -> None:
+    git(checkout, "checkout", "--quiet", "wi/S-0001-a-slug")
+    commit_text(checkout, "a.txt", "the branch\n")
+    git(checkout, "checkout", "--quiet", "main")
+    commit_text(checkout, "a.txt", "main\n")
     assert behind_main(checkout, "wi/S-0001-a-slug", INSIDE) == ["a.txt"]

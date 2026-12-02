@@ -96,3 +96,8 @@ task = "T-0934"
 text = "red: exit 1 on the unit tests (collection error: no module flowgraph.mcp.terms); then with a raising stub 4 failed NotImplementedError; with the functional marks removed 10 failed (Unknown tool), 5 passed"
 noted = 2026-12-02 04:56:27+00:00
 task = "T-0935"
+
+[[progress]]
+text = "red: exit 1 (the docs grep finds no 'the tools terms and relate' nor TERM_TOOLS in docs/domain-model.md before the edit)"
+noted = 2026-12-02 05:11:18+00:00
+task = "T-0936"

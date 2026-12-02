@@ -10,6 +10,9 @@ complexity = "medium"
 created = 2026-12-01 16:05:05+00:00
 started = 2026-12-02 10:55:22+00:00
 agent = "sonnet-b0062"
+progress = [
+    { text = "red: exit 4", noted = 2026-12-02 10:57:05+00:00, task = "T-1004" },
+]
 
 [criterion]
 observed = "after git mv rules/board.md rules/record.md in a wi/ worktree whose brief names both, fgraph commit exits 0 with a commit holding the add of rules/record.md alone, the D of rules/board.md left staged, fgraph complete passes and fgraph land merges then fails at git worktree remove; after git rm -q rules/board.md, fgraph commit refuses: git add -- rules/board.md failed: pathspec did not match any files"

@@ -14,6 +14,11 @@ depends_on = [
 ]
 filed_during = "Q-0003"
 
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at 98c5373a (merge d18f96d1) in a throwaway repository under local/scratch, development on, gate \"true\" (so S-0169's check does not stop the landing before the merge): S-0001's Task changed notes.txt in its worktree and main changed it otherwise. fgraph land S-0001 printed `fgraph: error: S-0001 cannot land: main and wi/S-0001-a-story conflict in notes.txt -- nothing is merged; run fgraph sync in its worktree`, exit 2; main did not move, no MERGE_HEAD left, git status clean. The merge ran make check green on main merged in (6653 passed). fgraph land names the files in conflict as fgraph sync does, the merge aborted."
+on = 2026-12-02 08:07:32+00:00
+
 [criterion]
 observed = "fgraph land of a branch whose work item was completed on main by hand prints 'fgraph: error: git merge --no-ff --no-commit --quiet wi/S-0001-story-1 failed: ' (exit 2, an empty reason, no file named; main left clean, no MERGE_HEAD)"
 expected = "fgraph land names the files in conflict as fgraph sync does: conflict in .fgraph/items/S-0001.toml"

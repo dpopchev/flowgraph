@@ -11,6 +11,7 @@ agent = "sonnet-s0179"
 progress = [
     { text = "red: exit 2", noted = 2026-12-02 10:56:16+00:00, task = "T-0780" },
     { text = "red: exit 2", noted = 2026-12-02 11:21:48+00:00, task = "T-0781" },
+    { text = "red: exit 1", noted = 2026-12-02 11:46:47+00:00, task = "T-0784" },
 ]
 depends_on = [
     "S-0160",

@@ -7,7 +7,7 @@ realizes = 4
 complexity = "low"
 created = 2026-11-25 08:08:01+00:00
 started = 2026-12-02 05:11:52+00:00
-agent = "haiku-s0169"
+agent = "sonnet-s0169"
 
 [criterion]
 given = "the development on, development.gate not set, and a started work item, its Tasks completed, whose branch lacks a commit of main that changed a file outside the record"

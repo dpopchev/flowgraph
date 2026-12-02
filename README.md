@@ -519,6 +519,7 @@ A coordinator files a plan with no shell through the adds, one tool per kind -- 
 add_story, add_upkeep, add_bug, add_spike, add_task and add_term -- and through amend, remove
 and reorder; each takes the options of its command as arguments, an option given several times as
 a list, and is called in the directory fgraph writes that move in.
+The tool add_task takes guard, true for a Task whose check is meant to pass on its first run, as fgraph add task --guard does (S-0206).
 A session closes and configures a record with no shell: release tags the head of main with its next
 version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the
 configuration and config_set sets one key, each called on main.

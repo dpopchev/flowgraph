@@ -84,3 +84,8 @@ task = "T-0742"
 text = "red: exit 1: test_lock_across.py 4 failed on the NotImplementedError stub; with the xfail marks removed and no wiring, test_task_ids_at_one_time.py 2 failed on the clash (one id twice)"
 noted = 2026-12-02 05:18:46+00:00
 task = "T-0743"
+
+[[progress]]
+text = "red: exit 1 (the check run on the committed docs/domain-model.md of HEAD, read after the edit was made)"
+noted = 2026-12-02 05:35:01+00:00
+task = "T-0744"

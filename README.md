@@ -1338,7 +1338,15 @@ fgraph release
 ```
 
 A version the project keeps in a file of its own, as `pyproject.toml`, is not
-bumped by `fgraph release`.
+bumped by `fgraph release`. In the checkout of flowgraph, `make dist` refuses a
+version of `pyproject.toml` other than that of the last `v*` tag reachable from
+HEAD, before it runs `make check`, so the wheel of a release carries the version
+of its tag: bump the version in a commit, then let `fgraph release` tag it.
+
+```sh
+make dist
+# make dist: refused -- pyproject.toml names 0.19.0, the last tag v0.20.0: bump the version of pyproject.toml to 0.20.0
+```
 
 The delivery tags `main` at a landing when the record says so:
 
@@ -3801,6 +3809,7 @@ make check      # lint, the line limit, typecheck and test
 uv run fgraph   # run the command
 make wheel      # build the wheel into build/dist/
 make smoke      # install the wheel alone and run fgraph and fgraph mcp there
+make dist       # check, then the wheel and the sdist of the version of the last v* tag
 make bench      # time the three questions across several edges, by hand
 ```
 

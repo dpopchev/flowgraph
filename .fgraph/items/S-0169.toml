@@ -57,3 +57,8 @@ noted = 2026-11-30 13:05:00+00:00
 supersedes = [
     "S-0169#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Reviewed and decided by the developer on 2026-12-02 (refuse, naming fgraph sync): with development.gate not set, fgraph land of a branch that lacks a commit of main changing a file outside the record exits 2 in one line naming fgraph sync, run in its worktree, nothing merged. T-0753 to T-0755 kept as written; every file they name is on main, src/flowgraph/development/commit.py at 249 of the 250 lines make lines holds and tests/functional/test_land_work_item.py at 240: the lane adds no line to commit.py or moves one out. The FIRST PASS lines of its Tasks are met by this review."
+noted = 2026-12-02 04:34:00+00:00

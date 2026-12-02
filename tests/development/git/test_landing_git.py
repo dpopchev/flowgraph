@@ -10,6 +10,7 @@ import pytest
 
 from flowgraph.development.git import (
     GitError,
+    MergeConflictError,
     abort_merge,
     branches_like,
     can_fast_forward,
@@ -140,8 +141,18 @@ def test_an_abort_without_a_merge_changes_nothing(checkout: Path) -> None:
 
 
 def test_a_merge_git_refuses_raises_naming_the_command(checkout: Path) -> None:
+    missing = "wi/CH-9999-missing"
+    with pytest.raises(GitError, match=rf"^git merge --no-ff --no-commit --quiet {missing} failed"):
+        merge_uncommitted(checkout, missing)
+
+
+def test_a_merge_conflicting_is_refused_naming_the_files_in_conflict(checkout: Path) -> None:
     commit(checkout, "work.txt", "other work\n")
-    with pytest.raises(GitError, match=rf"^git merge --no-ff --no-commit --quiet {BRANCH} failed"):
+    with pytest.raises(
+        MergeConflictError,
+        match=rf"^main and {BRANCH} conflict in work\.txt -- nothing is merged; "
+        r"run fgraph sync in its worktree$",
+    ):
         merge_uncommitted(checkout, BRANCH)
 
 

@@ -38,7 +38,7 @@ from flowgraph.development import delivery
 from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import OpenGit, Said, WorkTree, branch_started, commit_written
 from flowgraph.development.gate import RunGate, check_gate
-from flowgraph.development.git import GitError
+from flowgraph.development.git import GitError, MergeConflictError
 from flowgraph.development.land_behind import check_holds_main
 from flowgraph.development.land_clean import check_checkout_clean
 from flowgraph.development.release import release_landing, tags_landing
@@ -209,7 +209,10 @@ def land_item(
     landing = Landing(store, now, work_tree)
     completes = partial(_check_completes, item_id, decision, landing)
     passes = partial(check_gate, text, config.development.gate, work_tree.path, run_gate)
-    sha = merged_by(way, text, branch, work_tree, partial(_check_lands, completes, passes))
+    try:
+        sha = merged_by(way, text, branch, work_tree, partial(_check_lands, completes, passes))
+    except MergeConflictError as conflict:
+        raise GitError(f"{text} cannot land: {conflict}") from conflict
     if sha is None:
         return Said(delivery.requested(text, branch, work_tree))
     run = run_line(store.load_work_item(item_id).criterion)

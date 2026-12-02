@@ -150,10 +150,8 @@ class TestALandOfABranchThatConflictsWithMain:
     ) -> None:
         assert not is_merged(conflicting, BRANCH)
 
-    @pytest.mark.xfail(strict=True, reason=XFAIL)
     def test_the_last_line_names_the_file_in_conflict(self, refused: tuple[Outcome, str]) -> None:
         assert "notes.txt" in last_line(refused[0].err)
 
-    @pytest.mark.xfail(strict=True, reason=XFAIL)
     def test_the_last_line_names_fgraph_sync(self, refused: tuple[Outcome, str]) -> None:
         assert "fgraph sync" in last_line(refused[0].err)

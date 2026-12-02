@@ -2,12 +2,16 @@ id = "B-0061"
 state = "backlog"
 title = "Cut the Task ids fgraph show refuses or sends to the archive of board 1 from every one to none"
 description = "From the developer's request of 2026-12-01 (inbox note flowgraph-watch-show-init-wishes, item 5: fgraph show should show tasks as well when asked, fgraph show t984) and the myclaude note 2026-12-01-myclaude-show-task-id-sent-to-archive.md, the same case. Its Tasks are written when it is ordered."
+about = [
+    "task",
+    "record",
+]
 complexity = "low"
 created = 2026-12-01 16:04:46+00:00
 
 [criterion]
 observed = "fgraph show T-0984 in flowgraph exits 2 with: 'T-0984' is no Story, Upkeep, Bug, Spike or Feature id nor the name of a term; in myclaude, a record with archive.board = .board, fgraph show T-0091 (a Task of U-0013) answers with the archive line of board 1, the id cut to T-091 and a command, skills/board/scripts/board.py, gone from myclaude since its v2"
-expected = "fgraph show T-nnnn shows the Task: its work item, title, expected output, check and state; the archive line only for an id of board 1 (three digits)"
+expected = "fgraph show T-nnnn shows the Task: its work item, title, expected output, check and state; the archive line only for an id the record does not hold"
 
 [[knowledge]]
 kind = "decision"

@@ -13,3 +13,12 @@ filed_during = "Q-0003"
 [criterion]
 observed = "fgraph land of a branch whose work item was completed on main by hand prints 'fgraph: error: git merge --no-ff --no-commit --quiet wi/S-0001-story-1 failed: ' (exit 2, an empty reason, no file named; main left clean, no MERGE_HEAD)"
 expected = "fgraph land names the files in conflict as fgraph sync does: conflict in .fgraph/items/S-0001.toml"
+
+[[tasks]]
+id = "T-0991"
+state = "backlog"
+title = "Add tests/functional/test_land_conflict_named.py, failing on the expected of B-0065"
+description = "One new test file, no source change. functional as its pytestmark, one assert per test; a real git repository in tmp_path with the development on, identity from the GIT_AUTHOR_/GIT_COMMITTER_ variables by monkeypatch and an empty GIT_CONFIG_GLOBAL, as tests/functional/test_land_work_item.py builds it (read it first). The record: a tracked file notes.txt on main; a Story with one Task naming notes.txt, started; in its worktree notes.txt changed and committed through fgraph commit, the Task completed; on main notes.txt changed otherwise and committed by git, so the two conflict; then fgraph land of the Story from main. XFAIL = pytest.mark.xfail(strict=True, reason='B-0065: fgraph land names no file in conflict'). Red tests under XFAIL: the last line of the error output names notes.txt; it names fgraph sync. Guards, no mark, passing today: the land exits 2; main holds no MERGE_HEAD after it; the branch of the Story is not merged into main. See each marked test fail under --runxfail on the line, none on the arrangement. Out of bounds: every file under src/, every other test file, the docs."
+check = "uv run pytest tests/functional/test_land_conflict_named.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_land_conflict_named.py"
+expected_output = "created: tests/functional/test_land_conflict_named.py states that fgraph land of a branch that conflicts with main in a file exits 2 with one line naming that file and fgraph sync, nothing merged and no MERGE_HEAD left; each red test carries a strict xfail naming B-0065"
+created = 2026-12-02 04:57:59+00:00

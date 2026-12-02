@@ -3671,6 +3671,10 @@ development too.
   work item holds the files of its Tasks not completed. The check is
   `check_files_free` of `src/flowgraph/development/overlap.py`, after
   `check_parallel` among the checks of a start of `parser/checks.py`.
+  The start of a Feature takes the same check on its first work item, through
+  `check_feature_files_free` of `src/flowgraph/development/overlap.py` (S-0207),
+  refused as the start of a work item is when that work item names a source or
+  test file a started work item names.
   The start of a Feature, which starts one work item, is refused the same
   way, naming the Feature (Persistence). `fgraph status` counts as able to
   start now only as many work items as `parallel` leaves places for (Order).

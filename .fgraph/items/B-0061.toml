@@ -53,12 +53,13 @@ commit = "8c37d1d58234d0f4663051b84807d7196880937d"
 
 [[tasks]]
 id = "T-1013"
-state = "backlog"
+state = "started"
 title = "Say in README.md and docs/domain-model.md that fgraph show prints a Task and what the archive line names"
 description = "README.md and docs/domain-model.md only. Find the passages by grep -n 'is in the archive of board 1' in each, never by line number; plain ASCII. In each: the example of the archive line reads as fgraph prints it now, the item file under .board/items/ and no command; one sentence says fgraph show T-nnnn prints the Task -- its work item, title, expected output, check and state -- and that the archive is named only for an id the record does not hold (B-0061). The lines of docs/domain-model.md that name board.py in the history of the review and of the move (grep -n 'board.py --root <repo>') are left as they are. If the grep finds no passage in a file, stop and say so. Red first: the check exits 1 before the edit; see it. Out of bounds: src/ and tests/."
 check = "grep -q 'B-0061' README.md && grep -q 'B-0061' docs/domain-model.md && ! grep -q 'skills/board/scripts/board.py --root' README.md"
 expected_output = "changed: README.md and docs/domain-model.md say that fgraph show T-nnnn prints the Task and that the archive line names the item file under .board/items/, for an id the record does not hold (B-0061); README.md names no board.py"
 created = 2026-12-02 10:30:40+00:00
+started = 2026-12-02 11:13:41+00:00
 
 [[knowledge]]
 kind = "decision"

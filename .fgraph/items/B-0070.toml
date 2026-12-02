@@ -1,0 +1,14 @@
+id = "B-0070"
+state = "backlog"
+title = "Cut the syncs of a worktree with uncommitted work that need the stash every worktree shares from every one to none"
+description = "Found by the lane haiku-s0205 on 2026-12-02; the stash was the coordinator's instruction. Candidates: git merge --autostash keeps its stash in the per-worktree ref MERGE_AUTOSTASH, not refs/stash (to be probed); or a refusal that names committing the work first. Its Tasks are written when it is ordered."
+about = [
+    "development",
+]
+complexity = "medium"
+created = 2026-12-02 12:28:19+00:00
+filed_during = "S-0205"
+
+[criterion]
+observed = "On 2026-12-02 fgraph sync refused the worktrees of B-0062 and S-0205, each holding the uncommitted work of a Task blocked on a red main (fgraph sync merges main into a work tree with nothing uncommitted); the lanes moved the work aside with git stash push / pop around the sync as the coordinator told them, and since refs/stash is one for every worktree of a repository, the pop of the S-0205 lane applied the stash of the B-0062 lane (a modify/delete conflict on tests/functional/test_commit_deletions.py); no work was lost"
+expected = "a lane brings main into a worktree that holds the uncommitted work of a started Task without touching refs/stash: fgraph sync carries that work across the merge, or refuses naming a way that keeps it in the worktree alone"

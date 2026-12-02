@@ -9,6 +9,9 @@ complexity = "low"
 created = 2026-12-02 15:31:31+00:00
 started = 2026-12-02 15:31:41+00:00
 agent = "haiku-u0051"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-02 15:32:01+00:00, task = "T-1020" },
+]
 
 [criterion]
 given = "main ahead of v0.22.0 by landed behavior (B-0061, S-0179, B-0068, B-0062, B-0040, S-0205), with pyproject.toml and uv.lock naming 0.22.0"

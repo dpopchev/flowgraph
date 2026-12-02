@@ -11,6 +11,11 @@ agent = "haiku-s0206"
 commit = "f9e3d208"
 filed_during = "S-0185"
 
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at ec3499a2 (merge f9e3d208) on a scratch record in its own git repository, development on, one Story, a session over fgraph mcp stdio: add_task with guard true answered `added T-0001 to S-0001`, add_task with no guard answered `added T-0002 to S-0001`; fgraph show S-0001 --format json lists T-0001 with guard true and T-0002 with guard false. A guard Task is added through the tool as fgraph add task --guard adds one."
+on = 2026-12-02 07:44:09+00:00
+
 [criterion]
 given = "a session on fgraph mcp with a started work item"
 when = "it calls the tool add_task with guard true"

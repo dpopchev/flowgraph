@@ -7,6 +7,11 @@ started = 2026-11-21 06:10:29+00:00
 completed = 2026-11-21 06:10:30+00:00
 commit = "eeb394f"
 
+[verified]
+answer = "yes"
+text = "sh hello.sh printed hello"
+on = 2026-12-02 15:46:44+00:00
+
 [criterion]
 given = "a Story in Backlog"
 when = "a Task is added to it with its title and expected output"
@@ -22,3 +27,14 @@ created = 2026-11-21 06:10:29+00:00
 started = 2026-11-21 06:10:30+00:00
 completed = 2026-11-21 06:10:30+00:00
 commit = "7b8843d"
+
+[[knowledge]]
+kind = "decision"
+text = "hello.sh prints one line and nothing else"
+noted = 2026-12-02 15:46:40+00:00
+about = [
+    "greeting",
+]
+governs = [
+    "hello.sh",
+]

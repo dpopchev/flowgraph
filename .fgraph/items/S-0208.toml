@@ -1,0 +1,12 @@
+id = "S-0208"
+state = "backlog"
+title = "Raise the greetings hello.sh prints from none to one"
+about = [
+    "greeting",
+]
+created = 2026-12-02 15:46:30+00:00
+
+[criterion]
+given = "a checkout"
+when = "sh hello.sh runs"
+then = "it prints hello"

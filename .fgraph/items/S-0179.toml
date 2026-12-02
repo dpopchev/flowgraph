@@ -19,6 +19,11 @@ depends_on = [
     "S-0160",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by sonnet-s0179 on main (holding the merge 27db8e80) on 2026-12-02: make smoke exits 0, builds build/dist/flowgraph-0.22.0-py3-none-any.whl and ends [DONE] smoke run passed; status.wheel (4 lines, S-0001) and mcp.wheel (3 replies, S-0001 twice) diff empty against status.source and mcp.source; the tools/list reply lists the tools (status first); make smoke SMOKE_FGRAPH=false fails with make: *** [mk/wheel.mk:59: smoke] Error 1, make exit 2. fgraph init and add story are checked inside the recipe (exit 0, grep -qx added S-0001), not shown apart."
+on = 2026-12-02 12:09:02+00:00
+
 [criterion]
 given = "the wheel make wheel builds into build/dist/"
 when = "a make target installs it alone into a new environment and runs fgraph init, add story, status and one exchange with fgraph mcp there"

@@ -99,9 +99,9 @@ def test_a_file_removed_is_listed(checkout: Path) -> None:
     assert work_tree(checkout).uncommitted_files() == ["README"]
 
 
-def test_a_staged_rename_is_listed_by_its_new_path(checkout: Path) -> None:
+def test_a_staged_rename_is_listed_by_both_paths(checkout: Path) -> None:
     git(checkout, "mv", "README", "NOTES")
-    assert work_tree(checkout).uncommitted_files() == ["NOTES"]
+    assert work_tree(checkout).uncommitted_files() == ["NOTES", "README"]
 
 
 def test_a_file_staged_and_changed_again_is_listed_once(checkout: Path) -> None:

@@ -23,3 +23,11 @@ kind = "finding"
 text = "Open from the myclaude note of 2026-12-01: which command the archive line of a real board-1 id names, now that myclaude has no skills/board/scripts/board.py -- the item file under .board/items/, or none."
 noted = 2026-12-01 16:05:51+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer agreed on 2026-12-02 (agree-four), on the draft of its Tasks: (1) the expected reads \"the archive line only for an id the record does not hold\" in place of \"an id of board 1 (three digits)\" -- the parser pads T-091 and t91 to T-0091 before show reads them (the refusal quotes 'T-0001' for T-001), so three digits cannot be told; fgraph show asks the record for a T id first and names the archive only when the record holds none and archive.board is set; (2) the archive line names the item file, <where>/items/<old>.md, and no command -- skills/board/scripts/board.py is gone; fgraph opens nothing and does not check that the file is there; (3) fgraph show T-nnnn --format json prints the Task with the same fields. INFERRED, not seen: the layout of the board of myclaude, read from the .board/items/ of other repositories on this disk (E-001.md, T-001.md)."
+noted = 2026-12-02 10:28:59+00:00
+supersedes = [
+    "B-0061#2",
+]

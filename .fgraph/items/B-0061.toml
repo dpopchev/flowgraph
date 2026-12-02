@@ -13,6 +13,11 @@ completed = 2026-12-02 11:15:29+00:00
 agent = "haiku-b0061"
 commit = "c0483dfe"
 
+[verified]
+answer = "yes"
+text = "Run by haiku-b0061 on main (HEAD b0b15b2a, holding the merge c0483dfe) on 2026-12-02: fgraph show T-1010 exits 0 and prints the work item B-0061, title, state completed, commit, expected output and check; --format json holds work_item, title, expected_output, check, state; fgraph show T-9999 exits 2 with \"fgraph: error: no Task T-9999 in the record\", no board.py. In a throwaway record with archive.board = .board: fgraph show T-0001 (a held Task) exits 0 and shows it; fgraph show T-0099 exits 2 with \"T-099 is in the archive of board 1 at <repo>/.board -- read its file: <repo>/.board/items/T-099.md\", no command (the id in board 1's three-digit form, as the decision of 2026-12-02 names it)."
+on = 2026-12-02 11:17:25+00:00
+
 [criterion]
 observed = "fgraph show T-0984 in flowgraph exits 2 with: 'T-0984' is no Story, Upkeep, Bug, Spike or Feature id nor the name of a term; in myclaude, a record with archive.board = .board, fgraph show T-0091 (a Task of U-0013) answers with the archive line of board 1, the id cut to T-091 and a command, skills/board/scripts/board.py, gone from myclaude since its v2"
 expected = "fgraph show T-nnnn shows the Task: its work item, title, expected output, check and state; the archive line only for an id the record does not hold"

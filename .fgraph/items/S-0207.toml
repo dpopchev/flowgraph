@@ -40,13 +40,15 @@ commit = "be47a6dc91577384bd546dddf665079ed7724c9f"
 
 [[tasks]]
 id = "T-0999"
-state = "started"
+state = "completed"
 title = "Say in docs/domain-model.md that the start of a Feature is refused for a shared source or test file"
 description = "Change docs/domain-model.md only; find the passage of S-0168 by grep -n 'refuses nothing' (the start refused for a shared source or test file), never by line number; plain ASCII. One sentence after it: the start of a Feature takes the same check on its first work item, through check_feature_files_free of src/flowgraph/development/overlap.py (S-0207). Red: the grep exits 1 first. Out of bounds: every file but docs/domain-model.md."
 check = "grep -q 'check_feature_files_free' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md says the start of a Feature is refused as the start of a work item is when its first work item names a source or test file a started work item names"
 created = 2026-12-02 06:51:57+00:00
 started = 2026-12-02 07:27:44+00:00
+completed = 2026-12-02 07:43:56+00:00
+commit = "660d90e68e21e54a19d73d561085cba0e94baa3e"
 
 [[progress]]
 text = "red: exit 1 (under --runxfail, 4 of the 4 marked tests fail on the start: exit 0, started F-0001 with S-0002, no error line); the guard passes"

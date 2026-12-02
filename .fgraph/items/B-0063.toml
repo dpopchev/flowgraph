@@ -9,10 +9,6 @@ complexity = "low"
 created = 2026-12-01 16:58:54+00:00
 started = 2026-12-02 14:32:23+00:00
 agent = "haiku-b0063"
-progress = [
-    { text = "red: exit 1", noted = 2026-12-02 14:32:55+00:00, task = "T-1008" },
-    { text = "red: exit 1", noted = 2026-12-02 14:49:19+00:00, task = "T-1009" },
-]
 filed_during = "U-0047"
 
 [criterion]
@@ -45,3 +41,18 @@ started = 2026-12-02 14:49:14+00:00
 kind = "finding"
 text = "Found at the draft of its Tasks on 2026-12-02: the readers that bind parse=tomllib.loads at definition are twelve functions, two files more than the item lists -- read_queue of src/flowgraph/record/queue_file.py and read_term of src/flowgraph/term/model.py beside those of work_item/detail_file.py, work_item/file.py, record/store.py and feature/file.py. A copy of tests/functional/test_parse_once.py that also replaces those defaults passes its three tests on main: no reader parses outside the memo today, the defect is of the test alone. Not checked: src/flowgraph/record/config.py calls tomllib.loads in its body, counted by the test but outside the memo; ASSUMED harmless, a count of the parses of config.toml in one command would say."
 noted = 2026-12-02 10:31:39+00:00
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-02 14:32:55+00:00
+task = "T-1008"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-02 14:49:19+00:00
+task = "T-1009"
+
+[[progress]]
+text = "red: exit 1. Probe by hand, reverted before commit: detail_file.py read_work_item_detail passed tomllib.loads instead of parse to read_named; the three tests failed (counts 2, 4, 5), no src/ file committed."
+noted = 2026-12-02 14:50:17+00:00
+task = "T-1009"

@@ -869,7 +869,7 @@ nothing for JSON, which lists every item anyway, and neither does `--backlog`;
 each bucket with its whole count and its first items, as many as the tops of the configuration
 list, and no Tasks under a work item; `can_start`, `next_to_start` and `ready_for_review` stay
 whole; `--short` changes nothing for text.
-The keys are sorted, so two runs on one record print the same bytes; every key is
+The keys are sorted, so two runs on one record at one time of the clock print the same bytes; every key is
 listed in `docs/domain-model.md`, section Status as JSON.
 
 The document lists in `can_start` the ids of every work item that can start now, in
@@ -877,6 +877,25 @@ the order of the Backlog, and `[]` for none; `next_to_start`
 stays, the first of them or `null`. It lists in `ready_for_review` the ids of every work
 item marked `@`, in the order the text lists them, and `[]` for none; no item holds a key
 for it.
+
+Every work item of the full document (not of the `--short` one, which the tool `status` of
+`fgraph mcp` prints) holds `flow`: `null` before its start and once removed, else
+`lead_seconds` (from the time it was created to its end), `cycle_seconds` (from its start to its
+end) and `held_share` (the share of its lead time it was held in the Backlog before its start,
+from 0 to 1 in two places). The end of a completed work item is the time it was completed, that
+of one in progress the clock. The text of `fgraph status --times` lists the same on a line below
+the item, `lead 4d, cycle 3d, held 25%`, each time by its largest whole unit, `d`, `h` or `m`;
+the text without `--times`, and `fgraph watch`, list none. A Feature lists none of its own, and
+the read writes nothing.
+
+```sh
+fgraph status --times
+# backlog (0)
+# in-progress (1)
+#   S-0001  1/2 T  Raise the Stories fgraph lists
+#   lead 4d, cycle 3d, held 25%
+# completed (0)
+```
 
 ```sh
 fgraph status --format json

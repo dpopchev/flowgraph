@@ -44,3 +44,8 @@ description = "README.md and docs/domain-model.md only. Find the passages by gre
 check = "grep -q 'S-0205' README.md && grep -q 'S-0205' docs/domain-model.md"
 expected_output = "changed: README.md and docs/domain-model.md say that the lines fgraph status and fgraph watch name as able to start leave room under limits.started as well as under development.parallel, and that limits.agent is not read by them (S-0205)"
 created = 2026-12-02 10:31:07+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Found at the draft of its Tasks on 2026-12-02, in a throwaway record (development.driver agent, limits.agent 1, S-0001 started with --agent a1): the criterion holds for limits.agent already -- fgraph status names S-0002 and S-0003 as able to start and fgraph start with no id and no --agent starts S-0002; only fgraph start S-0002 --agent a1 is refused (cannot be handed to a1: limits.agent = 1, held already: S-0001), and the status knows no agent. So the Tasks change the count of limits.started alone. The sentence of the description that its Tasks leave start_limit counting by development.parallel alone is read as: they stop it counting by development.parallel alone."
+noted = 2026-12-02 10:31:35+00:00

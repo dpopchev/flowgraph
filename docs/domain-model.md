@@ -1476,6 +1476,24 @@ developer approves it`, and the developer lands it on the command line. The gate
 writes on the stderr of the server. The tools are `CLOSING_TOOLS` of
 `src/flowgraph/mcp/closing.py`.
 
+S-0185 adds the planning moves: `add_feature`, `add_story`, `add_upkeep`, `add_bug`, `add_spike`,
+`add_task` and `add_term`, then `amend`, `remove` and `reorder`; each takes `directory` and the
+arguments of its command, an option given several times as a list. Add is seven tools, since the
+input schema of a tool is one object and each kind takes its own arguments, so the tool per command
+of Answer is a tool per kind here. Every option is given as `--option=value` and the title or the
+name after `--`, so a text that starts with a dash is kept. Each is written where its command run
+in the directory of the call writes it (Who writes what). No tool confirms a plan: the developer
+agrees a plan before the first add, outside fgraph. The tools are `ADD_TOOLS` of
+`src/flowgraph/mcp/adds.py` and `PLANNING_TOOLS` of `src/flowgraph/mcp/planning.py`.
+
+S-0186 adds four tools on the record as a whole: `release` (directory, version), `goal` (directory,
+id, hours), `config_show` (directory) and `config_set` (directory, key, value). `goal` and
+`config_show` give the text their commands print, which have no JSON. The two actions of
+`fgraph config` are two tools, the name of a tool being one word, and `fgraph config unset` is not
+served. A release is refused as on the command line -- nothing completed since the last tag, a work
+item with no answer of `fgraph verify`, a version tagged already -- its one line a tool error. No
+tool takes an approval. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
+
 ### Wire
 
 The probe is a server of about 120 lines on the standard library and pydantic: it reads one

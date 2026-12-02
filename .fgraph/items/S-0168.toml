@@ -72,3 +72,11 @@ kind = "finding"
 text = "Open, from the rewording of its Tasks on 2026-11-30: Rule written: a file counts when its path is under src or under tests (first segment src or tests, in T-0750 by path_words kept to those words); every other path, README.md and docs/domain-model.md included, refuses nothing. The developer may turn it, for example to the suffix .py. The criterion is unchanged and holds: its Given and Then name src/a.py, a file of the source. T-0749 gains a fourth Story and a guard (S-0004 shares README.md and docs/domain-model.md with S-0001 and starts); its check is as drafted and red by construction (the file is new). Open finding of S-0168 (the three readings) is now decided by this and is still marked open in the record, for the coordinator to answer. The FIRST PASS preface of each Task, which says to stop until a later line of S-0168 says the Tasks were reviewed, is kept word for word: the coordinator notes that review as a decision. Cut word for word in the old descriptions: every word ending in a slash (src/, tests/, src/flowgraph/development/, src/flowgraph/parser/) is reworded; the new T-0752 greps 'refuses nothing' and the changed phrase, both red today (not run, README.md and docs hold neither)."
 noted = 2026-11-30 13:10:44+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "Reviewed and decided by the developer on 2026-12-02 (src and tests only): a start is refused when a Task of it names a path under src/ or tests/ that a Task of another started work item names; README.md, docs/domain-model.md and every other path refuse nothing, as the Tasks reworded on 2026-11-30 write. T-0749 to T-0752 kept as written; every file they name is on main (src/flowgraph/development/named_files.py 105 lines, src/flowgraph/parser/checks.py 86, refusals.py 184). The FIRST PASS lines of its Tasks are met by this review."
+noted = 2026-12-02 04:33:58+00:00
+supersedes = [
+    "S-0168#4",
+]

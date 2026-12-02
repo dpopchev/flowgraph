@@ -1,10 +1,12 @@
 id = "B-0064"
-state = "backlog"
+state = "removed"
 title = "Cut the pairs of Tasks fgraph add task gives one id when run at one time in the worktrees of two started work items from 12 in 20 to none"
 description = "Found by Q-0003 on 2026-12-01 (docs/domain-model.md, Ids given at one time in two worktrees; probe under local/scratch/q3 of its worktree): the lock is per copy of the record (B-0035). The same pair as the criterion of S-0166. Its Tasks are written when it is ordered."
 parent = "F-0026"
 complexity = "medium"
 created = 2026-12-01 19:54:12+00:00
+removed = 2026-12-02 04:28:30+00:00
+reason = "removed on the word of the developer of 2026-12-02: a duplicate of the criterion of S-0166, which carries the fix of two Tasks given one id by adds at one time in two worktrees"
 filed_during = "Q-0003"
 
 [criterion]

@@ -515,6 +515,13 @@ The id of the tool start is optional:
 with no id the tool start takes the first line of the Backlog that can start, as `fgraph start --agent NAME` does, and answers with the line that names it; the status tool holds `next_to_start`, the line it would take.
 A coordinator lands a work item and answers its closing with the tools land and verify, run
 on main, and no tool of fgraph mcp takes the approval of a landing.
+A coordinator files a plan with no shell through the adds, one tool per kind -- add_feature,
+add_story, add_upkeep, add_bug, add_spike, add_task and add_term -- and through amend, remove
+and reorder; each takes the options of its command as arguments, an option given several times as
+a list, and is called in the directory fgraph writes that move in.
+A session closes and configures a record with no shell: release tags the head of main with its next
+version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the
+configuration and config_set sets one key, each called on main.
 
 ```sh
 claude mcp add fgraph -- fgraph mcp

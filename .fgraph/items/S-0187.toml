@@ -1,11 +1,12 @@
 id = "S-0187"
-state = "backlog"
+state = "started"
 title = "Raise the tools of the ontology fgraph mcp serves from none to two: terms, which lists the terms, and relate, which writes a relation"
 description = "From the inbox note 2026-11-26-claude-mcp-gaps of the session of ~/.claude, filed as written. Constraint: a term and a relation stay written on main alone."
 parent = "F-0039"
 realizes = 4
 complexity = "low"
 created = 2026-11-27 12:05:18+00:00
+started = 2026-12-02 04:28:56+00:00
 depends_on = [
     "S-0185",
 ]

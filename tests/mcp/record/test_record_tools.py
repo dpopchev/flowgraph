@@ -1,0 +1,74 @@
+"""The record tools of fgraph mcp: the argv each call runs, and the arguments refused."""
+
+from typing import Any
+
+import pytest
+
+from flowgraph.mcp.record import RECORD_TOOLS
+from flowgraph.mcp.tools import Tool, ToolArgumentsError, command_of
+
+pytestmark = pytest.mark.view
+
+DIRECTORY = "/src/project"
+
+
+def tool(name: str) -> Tool[Any]:
+    """The record tool of that name."""
+    return next(each for each in RECORD_TOOLS if each.name == name)
+
+
+def argv(name: str, **arguments: Any) -> list[str]:
+    """The argv a call of the tool with those arguments runs, in DIRECTORY."""
+    return command_of(tool(name), {"directory": DIRECTORY, **arguments}).argv
+
+
+def test_the_record_tools_are_release_goal_config_show_and_config_set() -> None:
+    assert [each.name for each in RECORD_TOOLS] == ["release", "goal", "config_show", "config_set"]
+
+
+def test_a_release_runs_release() -> None:
+    assert argv("release") == ["release"]
+
+
+def test_a_release_of_a_version_gives_it() -> None:
+    assert argv("release", version="v1.0.0") == ["release", "--version=v1.0.0"]
+
+
+def test_a_goal_runs_goal_of_the_id() -> None:
+    assert argv("goal", id="F-0001") == ["goal", "F-0001"]
+
+
+def test_a_goal_bound_to_hours_gives_them() -> None:
+    assert argv("goal", id="F-0001", hours="4") == ["goal", "F-0001", "--hours=4"]
+
+
+def test_a_goal_with_no_id_is_refused() -> None:
+    message = "^the arguments of goal are refused: id: Field required$"
+    with pytest.raises(ToolArgumentsError, match=message):
+        argv("goal")
+
+
+def test_a_config_show_runs_config_show() -> None:
+    assert argv("config_show") == ["config", "show"]
+
+
+def test_a_config_set_runs_config_set_of_the_key_and_value() -> None:
+    assert argv("config_set", key="status.backlog", value="3") == [
+        "config",
+        "set",
+        "--",
+        "status.backlog",
+        "3",
+    ]
+
+
+def test_a_config_set_with_no_value_is_refused() -> None:
+    message = "^the arguments of config_set are refused: value: Field required$"
+    with pytest.raises(ToolArgumentsError, match=message):
+        argv("config_set", key="status.backlog")
+
+
+def test_a_release_given_the_approval_is_refused() -> None:
+    message = "^the arguments of release are refused: approved: Extra inputs are not permitted$"
+    with pytest.raises(ToolArgumentsError, match=message):
+        argv("release", approved=True)

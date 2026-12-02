@@ -17,13 +17,15 @@ expected = "tests/functional/test_add_task.py passes on main: test_names_the_id,
 
 [[tasks]]
 id = "T-1017"
-state = "started"
+state = "completed"
 title = "Re-aim test_names_the_id of tests/functional/test_add_task.py -> it expects the refusal fgraph show T-0001 gives since B-0061"
 description = "One file: tests/functional/test_add_task.py. Find the test by grep -n 'class TestAnIdShownThatIsNoStoryId'; if it finds nothing, stop and say so. Re-aim test_names_the_id, by its name, to the refusal of B-0061: outcome.err ends with 'fgraph: error: no Task T-0001 in the record\\n'; test_exits_with_two is unchanged; the class may be renamed TestATaskShownThatTheRecordDoesNotHold to say what it holds now. No source change: the behavior is the one B-0061 decided and verified on 2026-12-02. Red first: the check exits 1 on main before the edit (1 failed); see it. Then make check whole, green. Out of bounds: src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_add_task.py -q -p no:cacheprovider"
 expected_output = "changed: test_names_the_id of TestAnIdShownThatIsNoStoryId in tests/functional/test_add_task.py asserts that the error ends with \"fgraph: error: no Task T-0001 in the record\\n\"; the class may be renamed to say a Task id the record does not hold; nothing else in the file changes"
 created = 2026-12-02 11:44:29+00:00
 started = 2026-12-02 12:05:01+00:00
+completed = 2026-12-02 12:25:37+00:00
+commit = "44cb3875da49b7bf0409416ad4595be9496f25e1"
 
 [[progress]]
 text = "red: exit 1 (1 failed, 13 passed: test_names_the_id expects the old no-Story refusal; fgraph prints \"fgraph: error: no Task T-0001 in the record\")"

@@ -1,10 +1,11 @@
 id = "B-0067"
-state = "backlog"
+state = "started"
 title = "Cut the resumed squash landings fgraph land refuses for the squash commit of their own branch from every one to none"
 description = "Found by the lane sonnet-s0169 on 2026-12-02 while working T-0754. Its Tasks are written when it is ordered."
 parent = "F-0026"
 complexity = "low"
 created = 2026-12-02 06:44:29+00:00
+started = 2026-12-02 08:07:04+00:00
 depends_on = [
     "S-0169",
     "B-0065",

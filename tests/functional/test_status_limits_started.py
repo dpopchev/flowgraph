@@ -26,9 +26,8 @@ TITLES = ("title 1", "title 2", "title 3")
 ONE_STARTED = "[development]\nenabled = true\nparallel = 3\n[limits]\nstarted = 1\n"
 TWO_STARTED = "[development]\nenabled = true\nparallel = 3\n[limits]\nstarted = 2\n"
 # With development.enabled true main never holds a started work item blocked: this one is off.
-BLOCKED_ONE_STARTED ="[development]\nenabled = false\nparallel = 3\n[limits]\nstarted = 1\n"
+BLOCKED_ONE_STARTED = "[development]\nenabled = false\nparallel = 3\n[limits]\nstarted = 1\n"
 REFUSAL = "fgraph: error: S-0002 cannot start: limits.started = 1, started already: S-0001"
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0205: status names a start limits.started refuses")
 IDENTITY = {
     "GIT_AUTHOR_NAME": "a developer",
     "GIT_AUTHOR_EMAIL": "developer@example.com",
@@ -120,16 +119,13 @@ class TestStatusWithLimitsStartedOneAndOneStarted:
     def checkout(self, tmp_path: Path) -> Path:
         return make_checkout(tmp_path / "project", ONE_STARTED)
 
-    @XFAIL
     def test_can_start_is_empty(self, checkout: Path) -> None:
         assert can_start(checkout) == []
 
-    @XFAIL
     def test_next_to_start_is_none(self, checkout: Path) -> None:
         document = json.loads(fgraph(["status", "--format", "json"], checkout).out)
         assert document["next_to_start"] is None
 
-    @XFAIL
     def test_the_text_counts_nothing_as_able_to_start(self, checkout: Path) -> None:
         printed = fgraph(["status"], checkout).out
         assert "can start" not in printed
@@ -144,7 +140,6 @@ class TestStatusWithLimitsStartedTwoAndOneStarted:
     def checkout(self, tmp_path: Path) -> Path:
         return make_checkout(tmp_path / "project", TWO_STARTED)
 
-    @XFAIL
     def test_can_start_lists_one_id(self, checkout: Path) -> None:
         assert can_start(checkout) == ["S-0002"]
 
@@ -156,6 +151,5 @@ class TestStatusWithALimitsStartedOneAndABlockedStart:
         arrange(["block", "S-0001", "--reason", "a reason", "--waiting-on", "developer"], path)
         return path
 
-    @XFAIL
     def test_can_start_lists_one_id(self, checkout: Path) -> None:
         assert can_start(checkout) == ["S-0002"]

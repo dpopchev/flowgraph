@@ -3967,6 +3967,15 @@ seconds, then exits 2 with the line below, nothing written, and is run again:
 # fgraph: error: /src/project/.fgraph is being written by another fgraph: run the command again
 ```
 
+One write takes one lock more: the add of a Task in the worktree of a work item
+takes the lock of the record of `main` first, then its own, through
+`lock_across` of `src/flowgraph/development/worktrees.py`, so
+two adds at one time in two worktrees are given two ids, or one is refused as a
+record being written (S-0166, on the answer of Q-0003). Before it, the two
+worktrees each held their own lock and the two adds gave one id in 12 of 20
+rounds. On `main`, and where there is no record of `main`, the lock is its own
+alone, and every other write takes the lock it took before.
+
 The views take none: `status`, `watch`, `show`, `about`, `brief`,
 `knowledge`, `terms`, `graph`, `goal`, `scope` and `mcp`, which writes nothing itself, the `READS` of
 `src/flowgraph/parser/locked.py`, and `config show`; every other command,

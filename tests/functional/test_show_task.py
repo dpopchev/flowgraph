@@ -47,9 +47,6 @@ ARCHIVE_LINE = (
     "fgraph: error: {old} is in the archive of board 1 at {where} -- read its file: "
     "{where}/items/{old}.md"
 )
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="B-0061: show refuses a Task or sends it to the archive"
-)
 
 
 @dataclass(frozen=True)
@@ -147,24 +144,20 @@ class TestATaskOfARecordWithNoArchive:
 
 
 class TestATaskOfARecordWithTheArchiveSet:
-    @XFAIL
     def test_show_of_a_held_task_id_exits_with_zero(self, tmp_path: Path) -> None:
         archived(tmp_path)
         assert fgraph(["show", "T-0001"], tmp_path).status == 0
 
-    @XFAIL
     def test_show_of_a_held_task_id_prints_its_title(self, tmp_path: Path) -> None:
         archived(tmp_path)
         assert TITLE in fgraph(["show", "T-0001"], tmp_path).out
 
-    @XFAIL
     def test_show_of_a_held_task_number_of_three_digits_exits_with_zero(
         self, tmp_path: Path
     ) -> None:
         archived(tmp_path)
         assert fgraph(["show", "T-001"], tmp_path).status == 0
 
-    @XFAIL
     def test_show_of_an_old_work_item_id_names_its_item_file_and_no_command(
         self, tmp_path: Path
     ) -> None:
@@ -172,7 +165,6 @@ class TestATaskOfARecordWithTheArchiveSet:
         outcome = fgraph(["show", "W-123"], tmp_path)
         assert (outcome.status, last_line(outcome)) == (2, archive_line("W-123", tmp_path))
 
-    @XFAIL
     def test_show_of_an_absent_task_id_names_its_item_file_of_three_digits(
         self, tmp_path: Path
     ) -> None:

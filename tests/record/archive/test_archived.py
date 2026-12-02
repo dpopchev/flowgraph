@@ -16,10 +16,7 @@ from flowgraph.record.archive import (
 pytestmark = pytest.mark.model
 
 RECORD = Path("/src/project/.fgraph")
-LINE = (
-    "{old} is in the archive of board 1 at {where} -- show it with: "
-    "uv run ~/.claude/skills/board/scripts/board.py --root {root} show {old}"
-)
+LINE = "{old} is in the archive of board 1 at {where} -- read its file: {where}/items/{old}.md"
 
 
 def refused(text: str, archive: Archive, record: Path) -> str:
@@ -57,33 +54,33 @@ def test_a_text_that_is_no_id_of_board_1_has_no_old_id(text: str) -> None:
     assert old_id(text) is None
 
 
-def test_a_work_item_asked_is_named_at_the_archive_with_the_command_that_shows_it() -> None:
+def test_a_work_item_asked_is_named_at_the_archive_with_the_file_that_holds_it() -> None:
     assert refused("W-123", Archived(".board"), RECORD) == LINE.format(
-        old="W-123", where="/src/project/.board", root="/src/project"
+        old="W-123", where="/src/project/.board"
     )
 
 
 def test_a_task_read_as_four_digits_is_named_as_board_1_wrote_it() -> None:
     assert refused("T-0456", Archived(".board"), RECORD) == LINE.format(
-        old="T-456", where="/src/project/.board", root="/src/project"
+        old="T-456", where="/src/project/.board"
     )
 
 
 def test_an_absolute_pointer_stays_itself() -> None:
     assert refused("W-123", Archived("/old/.board"), RECORD) == LINE.format(
-        old="W-123", where="/old/.board", root="/old"
+        old="W-123", where="/old/.board"
     )
 
 
 def test_a_record_with_no_parent_names_the_board_beside_it() -> None:
     assert refused("W-123", Archived(".board"), Path(".fgraph")) == LINE.format(
-        old="W-123", where=".board", root="."
+        old="W-123", where=".board"
     )
 
 
-def test_a_root_with_a_space_is_quoted_for_the_shell() -> None:
+def test_a_board_path_with_a_space_is_named_as_written() -> None:
     message = refused("W-123", Archived(".board"), Path("/src/my project/.fgraph"))
-    assert message.endswith("--root '/src/my project' show W-123")
+    assert message.endswith("-- read its file: /src/my project/.board/items/W-123.md")
 
 
 def test_a_record_that_points_at_no_archive_refuses_nothing() -> None:

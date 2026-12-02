@@ -6,7 +6,6 @@ S-0120 of 2026-11-23).
 """
 
 import re
-import shlex
 from dataclasses import dataclass
 from pathlib import Path
 from typing import assert_never
@@ -55,15 +54,14 @@ def make_archive(table: ArchiveTable) -> Archive:
 
 
 class ArchivedError(ValueError):
-    """An id of board 1 asked of a record that points at its archive: where, and how to show it."""
+    """An id of board 1 asked of a record that points at its archive: where, and its item file."""
 
 
 # The id of board 1 as a command hands it over: the letter, a dash, a number of 1 or more.
 _OLD_ID = re.compile(r"([EWTewt])-0*([1-9][0-9]*)")
 
-# The command of board 1 that shows an item, and the line that names the archive and that command.
-COMMAND = "uv run ~/.claude/skills/board/scripts/board.py --root {root} show {old}"
-LINE = "{old} is in the archive of board 1 at {where} -- show it with: {command}"
+# The line that names the archive of board 1 and the item file of the id in it.
+LINE = "{old} is in the archive of board 1 at {where} -- read its file: {where}/items/{old}.md"
 
 
 def old_id(text: str) -> str | None:
@@ -75,11 +73,11 @@ def old_id(text: str) -> str | None:
 def check_archived(text: str, archive: Archive, record: Path) -> None:
     """Return when the text is no id of board 1 or the record points at no archive.
 
-    Raises ArchivedError otherwise, naming the id as board 1 wrote it, the archive and the command
-    that shows it. T needs the rule: `flowgraph.parser.ids` reads T-456 as T-0456 before any
-    command sees it, board 1 writes T-456 and T-1364, and `fgraph show` takes no Task, so under
-    a pointer every T id asked of show is named as the old one. It takes no callable and opens
-    nothing: that is how fgraph never reads board 1.
+    Raises ArchivedError otherwise, naming the id as board 1 wrote it, the archive and the item
+    file that holds it. T needs the rule: `flowgraph.parser.ids` reads T-456 as T-0456 before any
+    command sees it, board 1 writes T-456 and T-1364, so under a pointer every T id asked of show
+    that the record holds no Task of is named as the old one; the caller asks the record first.
+    It takes no callable and opens nothing: that is how fgraph never reads board 1.
     """
     match archive:
         case Unarchived():
@@ -89,9 +87,6 @@ def check_archived(text: str, archive: Archive, record: Path) -> None:
             if old is None:
                 return
             where = record.parent / board
-            root = shlex.quote(str(where.parent))
-            raise ArchivedError(
-                LINE.format(old=old, where=where, command=COMMAND.format(root=root, old=old))
-            )
+            raise ArchivedError(LINE.format(old=old, where=where))
         case _ as unreachable:
             assert_never(unreachable)

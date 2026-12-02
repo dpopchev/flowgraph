@@ -62,3 +62,8 @@ task = "T-0994"
 text = "red: exit 1: test_a_task_with_a_guard_gives_a_bare_guard and test_a_task_with_no_guard_gives_no_guard fail on today's TaskArguments, the guard refused as an extra input (no field yet; _option not reached)"
 noted = 2026-12-02 07:10:05+00:00
 task = "T-0995"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-02 07:26:34+00:00
+task = "T-0996"

@@ -14,6 +14,7 @@ from flowgraph.development.commit_held import check_commit_held
 from flowgraph.development.driver import check_complexity
 from flowgraph.development.limits import check_agent_limit, check_started_limit
 from flowgraph.development.named_files import check_files_named
+from flowgraph.development.overlap import check_files_free
 from flowgraph.development.parallel import check_parallel
 from flowgraph.development.remove_started import check_remove_on_main
 from flowgraph.development.scope import check_complete_on_main, check_start_on_main
@@ -52,6 +53,7 @@ def check_command(
     An amend of a Task that gives a check is refused with the development off (S-0144).
     A land is held for the developer under development.approver = developer before any git step
     (S-0099), ahead of the other refusals of a landing.
+    A start checks that no started work item names a source or test file its Tasks name (S-0168).
     A start is refused past limits.started and limits.agent, a hand past limits.agent (S-0191).
     """
     if args.command == "complete":
@@ -67,6 +69,7 @@ def check_command(
         check_start_under_feature(args.id, store)
         check_start_waits(args.id, store)
         check_parallel(args.id, store.find_work_item_rows, config)
+        check_files_free(args.id, store)
         check_started_limit(args.id, store.find_work_item_rows, config)
         check_agent_limit(args.id, args.agent, store.find_work_item_rows, config)
         check_complexity(args.id, store.load_work_item, config)

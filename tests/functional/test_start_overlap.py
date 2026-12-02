@@ -16,9 +16,6 @@ from flowgraph.cli import open_files, open_git, read_config, run
 
 pytestmark = pytest.mark.functional
 
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="S-0168: a start is taken though a started work item names its file"
-)
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 CHECK = ("--check", "true")
@@ -139,11 +136,9 @@ class TestAStartOfAStoryThatNamesTheSourceFileOfAStartedStory:
     def refused(self, first_started: Path) -> Outcome:
         return fgraph(["start", "S-0002"], first_started)
 
-    @XFAIL
     def test_start_exits_with_two_and_the_one_line(self, refused: Outcome) -> None:
         assert (refused.status, refused.err.splitlines()[-1:]) == (2, [REFUSAL])
 
-    @XFAIL
     def test_no_branch_is_made(self, refused: Outcome, first_started: Path) -> None:
         assert git(first_started, "branch", "--list", "wi/S-0002-*") == ""
 

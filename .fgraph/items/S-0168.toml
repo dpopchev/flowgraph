@@ -11,6 +11,11 @@ completed = 2026-12-02 06:31:19+00:00
 agent = "sonnet-s0168"
 commit = "7c06b5fb"
 
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at e2af75c3 (merge 7c06b5fb) in a throwaway repository under local/scratch, development on: S-0001 started, its Task naming src/a.py and README.md; fgraph start S-0002, whose Task names src/a.py, printed `fgraph: error: S-0002 cannot start: its Tasks name src/a.py, which the Tasks of S-0001, started, name too: land S-0001 first`, exit 2, no commit made; fgraph start S-0003, whose Task names README.md alone, printed `started S-0003`, exit 0, as decided (src and tests alone). The start of a Feature is not checked yet: S-0207."
+on = 2026-12-02 06:31:38+00:00
+
 [criterion]
 given = "a started work item whose Task names src/a.py, and a work item in Backlog whose Task names it too"
 when = "fgraph start of the second is run"

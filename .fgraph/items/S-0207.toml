@@ -11,3 +11,12 @@ filed_during = "S-0168"
 given = "a started work item whose Task names src/a.py, and a Feature in Backlog whose first work item's Task names it too"
 when = "fgraph start of the Feature is run"
 then = "it exits 2 in one line naming the file and the work item that holds it, nothing started, as fgraph start of a work item does since S-0168"
+
+[[tasks]]
+id = "T-0997"
+state = "backlog"
+title = "Add tests/functional/test_start_feature_overlap.py, failing on the criterion of S-0207"
+description = "One new test file, no source change. functional as its pytestmark, one assert per test; shaped as tests/functional/test_start_overlap.py of S-0168 (read it first and copy its helpers): a real git repository in tmp_path with the development on, identity from the GIT_AUTHOR_/GIT_COMMITTER_ variables, S-0001 started with a Task naming src/a.py; F-0001 with one Story whose Task names src/a.py; F-0002 with one Story whose Task names README.md alone. Red under XFAIL = pytest.mark.xfail(strict=True, reason='S-0207: the start of a Feature takes no check of its files'): fgraph start F-0001 exits 2; its last error line names src/a.py and S-0001; F-0001 is not started after it. Guard, no mark: fgraph start F-0002 exits 0. See the marked tests fail under --runxfail, none on the arrangement. Out of bounds: every file under src/, every other test file, the docs."
+check = "uv run pytest tests/functional/test_start_feature_overlap.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_start_feature_overlap.py"
+expected_output = "created: tests/functional/test_start_feature_overlap.py states that fgraph start of a Feature whose first work item names a source file a started work item names exits 2 in one line naming the file and that work item, nothing started, and as a guard that a first work item sharing README.md alone starts; each red test carries a strict xfail naming S-0207"
+created = 2026-12-02 06:51:54+00:00

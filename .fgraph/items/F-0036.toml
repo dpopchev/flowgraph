@@ -11,3 +11,8 @@ criteria = [
     "a user who reads the metadata of the package reads what fgraph is, its license and where its source is",
     "a developer who builds the wheel of a release reads in it the version of its tag, or is refused naming the two that differ",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The developer acknowledged the close of F-0036 on 2026-12-02 (bump): S-0179, B-0040 and S-0180 landed and verified; the decisions of their reviews kept; the release is v0.23.0, after U-0051 bumps pyproject.toml and uv.lock to 0.23.0, tagged by fgraph release on main, not pushed (delivery.push false)."
+noted = 2026-12-02 15:31:53+00:00

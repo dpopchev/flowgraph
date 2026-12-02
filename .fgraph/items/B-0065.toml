@@ -66,3 +66,8 @@ task = "T-0991"
 text = "red: exit 2 -- unit test test_a_merge_conflicting_is_refused_naming_the_files_in_conflict fails at collection (MergeConflict not in flowgraph.development.git); functional xfail marks removed: 2 failed (last line names no notes.txt, no fgraph sync), 4 guards passed."
 noted = 2026-12-02 07:22:00+00:00
 task = "T-0992"
+
+[[progress]]
+text = "red: exit 1 -- test_a_merge_git_refuses_raises_naming_the_command, re-aimed to a missing branch, expects the git-level GitError text; the conflict arrangement before the change failed on MergeConflictError (the amended red, now in test_a_merge_conflicting_is_refused_naming_the_files_in_conflict)."
+noted = 2026-12-02 07:26:23+00:00
+task = "T-0992"

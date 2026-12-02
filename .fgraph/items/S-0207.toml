@@ -16,27 +16,51 @@ then = "it exits 2 in one line naming the file and the work item that holds it, 
 
 [[tasks]]
 id = "T-0997"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_start_feature_overlap.py, failing on the criterion of S-0207"
 description = "One new test file, no source change. functional as its pytestmark, one assert per test; shaped as tests/functional/test_start_overlap.py of S-0168 (read it first and copy its helpers): a real git repository in tmp_path with the development on, identity from the GIT_AUTHOR_/GIT_COMMITTER_ variables, S-0001 started with a Task naming src/a.py; F-0001 with one Story whose Task names src/a.py; F-0002 with one Story whose Task names README.md alone. Red under XFAIL = pytest.mark.xfail(strict=True, reason='S-0207: the start of a Feature takes no check of its files'): fgraph start F-0001 exits 2; its last error line names src/a.py and S-0001; F-0001 is not started after it. Guard, no mark: fgraph start F-0002 exits 0. See the marked tests fail under --runxfail, none on the arrangement. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_start_feature_overlap.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_start_feature_overlap.py"
 expected_output = "created: tests/functional/test_start_feature_overlap.py states that fgraph start of a Feature whose first work item names a source file a started work item names exits 2 in one line naming the file and that work item, nothing started, and as a guard that a first work item sharing README.md alone starts; each red test carries a strict xfail naming S-0207"
 created = 2026-12-02 06:51:54+00:00
+started = 2026-12-02 06:52:52+00:00
+completed = 2026-12-02 07:08:14+00:00
+commit = "66de752b6d05b931ea76623e682dcf76918c6e7c"
 
 [[tasks]]
 id = "T-0998"
-state = "backlog"
+state = "completed"
 title = "Check the files of the first work item at the start of a Feature -> refused as the start of a work item is"
 description = "Read first src/flowgraph/development/overlap.py (90 lines: shared_files, check_files_free, HELD, FilesHeldError) and start_feature_item of src/flowgraph/feature/start.py (220 lines; make lines holds 250). Add check_feature_files_free(feature, first, store) in overlap.py: the rows of every kind, the row of the first work item in Backlog the start takes (the one start_feature_item names first), and for its first shared file raise FilesHeldError with the line of HELD worded for the Feature: '<F-id> cannot start: its work item <id> names <file>, which the Tasks of <other>, started, name too: land <other> first'. Call it in start_feature_item right after check_feature_started_limit, one line. Red first: a typed stub raising NotImplementedError and its unit tests in tests/development/overlap/ failing on it, then the body; then remove the xfail marks of tests/functional/test_start_feature_overlap.py and see it fail before the call is added. Out of bounds: src/flowgraph/parser/, every other file of src/, the docs."
 check = "uv run pytest tests/functional/test_start_feature_overlap.py tests/functional/test_start_overlap.py tests/development/overlap tests/feature -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_start_feature_overlap.py && make lines && uv run pyright"
 expected_output = "changed: src/flowgraph/development/overlap.py holds check_feature_files_free, built on shared_files, refusing in one line naming the Feature, the file and the started work item that holds it; start_feature_item of src/flowgraph/feature/start.py calls it beside check_feature_parallel and check_feature_started_limit; tests/development/overlap/ states it; no xfail mark is left in tests/functional/test_start_feature_overlap.py"
 created = 2026-12-02 06:51:56+00:00
+started = 2026-12-02 07:08:20+00:00
+completed = 2026-12-02 07:27:38+00:00
+commit = "be47a6dc91577384bd546dddf665079ed7724c9f"
 
 [[tasks]]
 id = "T-0999"
-state = "backlog"
+state = "completed"
 title = "Say in docs/domain-model.md that the start of a Feature is refused for a shared source or test file"
 description = "Change docs/domain-model.md only; find the passage of S-0168 by grep -n 'refuses nothing' (the start refused for a shared source or test file), never by line number; plain ASCII. One sentence after it: the start of a Feature takes the same check on its first work item, through check_feature_files_free of src/flowgraph/development/overlap.py (S-0207). Red: the grep exits 1 first. Out of bounds: every file but docs/domain-model.md."
 check = "grep -q 'check_feature_files_free' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md says the start of a Feature is refused as the start of a work item is when its first work item names a source or test file a started work item names"
 created = 2026-12-02 06:51:57+00:00
+started = 2026-12-02 07:27:44+00:00
+completed = 2026-12-02 07:43:56+00:00
+commit = "660d90e68e21e54a19d73d561085cba0e94baa3e"
+
+[[progress]]
+text = "red: exit 1 (under --runxfail, 4 of the 4 marked tests fail on the start: exit 0, started F-0001 with S-0002, no error line); the guard passes"
+noted = 2026-12-02 06:54:13+00:00
+task = "T-0997"
+
+[[progress]]
+text = "red: exit 1 (the 3 unit tests fail on the NotImplementedError stub; with the body and the xfail marks removed, the 4 functional tests fail, 19 pass: the start of F-0001 is not yet refused)"
+noted = 2026-12-02 07:10:03+00:00
+task = "T-0998"
+
+[[progress]]
+text = "red: exit 1 (grep -q check_feature_files_free docs/domain-model.md before the sentence was added); green after the one-sentence insertion after the check_parallel line of the S-0168 passage"
+noted = 2026-12-02 07:28:08+00:00
+task = "T-0999"

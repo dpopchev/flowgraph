@@ -15,6 +15,7 @@ from flowgraph import work_item
 from flowgraph.development import make_slug, slug_of_title
 from flowgraph.development.driver import NO_COMPLEXITY, NoComplexityError, asks_complexity
 from flowgraph.development.limits import check_agent_limit, check_feature_started_limit
+from flowgraph.development.overlap import check_feature_files_free
 from flowgraph.development.parallel import check_feature_parallel
 from flowgraph.feature import (
     BlockedFeature,
@@ -145,6 +146,7 @@ def start_feature_item(
     check_first_waits(named, first, store)
     check_feature_parallel(feature_id, store.find_work_item_rows, config)
     check_feature_started_limit(feature_id, store.find_work_item_rows, config)
+    check_feature_files_free(named, work_item_id_text(first), store)
     check_agent_limit(named, agent, store.find_work_item_rows, config)
     held = store.load_work_item(first)
     branch = make_slug(slug) if slug is not None else slug_of_title(held.title)

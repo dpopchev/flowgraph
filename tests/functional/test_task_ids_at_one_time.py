@@ -22,7 +22,6 @@ from flowgraph.record.store import OpenStore, Store
 
 pytestmark = pytest.mark.functional
 
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0166: two worktrees give two Tasks one id")
 START = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 ON = "[development]\nenabled = true\n"
@@ -175,11 +174,9 @@ def listed_or_refused(outcome: Outcome, ids: list[str]) -> bool:
 
 
 class TestTwoAddsAtOneTime:
-    @XFAIL
     def test_the_two_adds_print_two_ids_or_one_is_refused(self, raced: Raced) -> None:
         assert two_ids_or_one_refused(raced)
 
-    @XFAIL
     def test_the_ids_listed_under_the_two_stories_are_all_different(self, raced: Raced) -> None:
         ids = listed(raced.worktrees.first, "S-0001") + listed(raced.worktrees.second, "S-0002")
         assert len(set(ids)) == len(ids)

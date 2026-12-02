@@ -16,7 +16,12 @@ from flowgraph.development.branch_age import aged
 from flowgraph.development.commit import OpenGit, open_git
 from flowgraph.development.config_git import record_named
 from flowgraph.development.scope import scope_in, within, worktree_of_item
-from flowgraph.development.worktrees import across_worktrees, held_elsewhere, read_record
+from flowgraph.development.worktrees import (
+    across_worktrees,
+    held_elsewhere,
+    lock_across,
+    read_record,
+)
 from flowgraph.mcp.stdio import Serve
 from flowgraph.parser import REFUSED, build_command_line, help_asked
 from flowgraph.parser.command import command_said
@@ -155,8 +160,10 @@ def run(
                 partial(worktree_of_item, path, open_git),
             )
             held = partial(held_elsewhere, path, open_git, open_store)
+            adds_task = args.command == "add" and args.kind == "task"
+            holding = lock_across(lock_record, path, open_git) if adds_task else lock_record(path)
             try:
-                with lock_record(path) if takes_lock(args) else nullcontext():
+                with holding if takes_lock(args) else nullcontext():
                     config = load_config(path)
                     store = aged(store, config.development, now)
                     if args.command == "status" and (

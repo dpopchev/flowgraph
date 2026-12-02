@@ -26,7 +26,7 @@ def test_a_heading_lists_its_top_then_how_many_more() -> None:
         "backlog (3)\n"
         "  S-0001  []  title 1\n"
         "  S-0002  []  title 2\n"
-        "  ... 1 more; 0 can start\n"
+        "  ... 1 more\n"
         "in-progress (0)\n"
         "completed (0)\n"
     )
@@ -46,14 +46,14 @@ def test_a_feature_counts_once_toward_the_top_of_its_heading() -> None:
         "backlog (4)",
         "  S-0001  []  title 1",
         "  F-0001  0/0 W  a feature title",
-        "  ... 2 more; 0 can start",
+        "  ... 2 more",
     ]
 
 
 def test_each_bucket_is_listed_by_its_own_top() -> None:
     assert status_text(THREE, BACKLOG_ONLY).splitlines()[1:3] == [
         "  S-0001  []  title 1",
-        "  ... 2 more; 0 can start",
+        "  ... 2 more",
     ]
 
 

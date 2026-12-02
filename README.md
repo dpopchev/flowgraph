@@ -830,8 +830,8 @@ work item holds a complexity, and with the driver a developer the Tasks alone
 decide; a line not planned reads `[]`, and with the
 development off the Tasks are not read. The more-line of the Backlog reads `... N more; M can start, next ID`:
 M counts every item of the Backlog that can start, shown or left out, and ID is the first of
-them, the next to start, shown or hidden; with nothing that can start it reads `... N more; 0 can start`
-with no next. The JSON holds `can_start` and `next_to_start` as before (S-0195). No `next` command is added. This replaces the next to start
+them, the next to start, shown or hidden; with nothing that can start it reads `... N more`
+with no count and no next. The JSON holds `can_start` and `next_to_start` as before (S-0195). What `fgraph status` and `fgraph watch` name as able to start is held to `limits.started`, the started work items with a blocked one not counted, as well as to `development.parallel`; `limits.agent` is not read by them, `fgraph start` with no id never being refused for it (S-0205). No `next` command is added. This replaces the next to start
 alone of S-0086.
 
 ```sh

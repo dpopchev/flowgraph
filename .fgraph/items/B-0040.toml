@@ -15,6 +15,11 @@ progress = [
     { text = "red: exit 1", noted = 2026-12-02 13:37:32+00:00, task = "T-0790" },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by haiku-b0040 on main (holding the merge 6dfbd7f2) on 2026-12-02: make wheel exits 0 and builds build/dist/flowgraph-0.22.0-py3-none-any.whl; its METADATA holds Summary: flowgraph keeps the record of a project's work., License-Expression: MIT, License-File: LICENSE, the five classifiers, Project-URL: Repository, https://github.com/dpopchev/flowgraph; the wheel holds flowgraph-0.22.0.dist-info/licenses/LICENSE."
+on = 2026-12-02 13:55:38+00:00
+
 [criterion]
 observed = "pyproject.toml on main on 2026-11-25: description = Add your description here, the placeholder of uv init, and [project] names no license, no urls and no classifiers, while the repository holds LICENSE, MIT"
 expected = "the metadata of the built wheel says what fgraph is in one sentence, names the MIT license and its file, and links the repository"

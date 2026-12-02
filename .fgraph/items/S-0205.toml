@@ -1,5 +1,5 @@
 id = "S-0205"
-state = "started"
+state = "completed"
 title = "Cut the lines fgraph status names as able to start that fgraph start refuses for limits.started or limits.agent from every one to none"
 description = "Filed on the developer's word of 2026-12-01 (f41 as drafted), choice (3) of S-0191: its Tasks leave start_limit of src/flowgraph/status/next.py and the can_start of fgraph status counting by development.parallel alone. Its Tasks are written when it is ordered."
 about = [
@@ -9,11 +9,18 @@ about = [
 complexity = "low"
 created = 2026-12-01 19:32:54+00:00
 started = 2026-12-02 11:15:40+00:00
-agent = "haiku-s0205"
+completed = 2026-12-02 14:14:05+00:00
+agent = "sonnet-s0205"
+commit = "eed20f99"
 depends_on = [
     "S-0191",
 ]
 filed_during = "S-0191"
+
+[verified]
+answer = "yes"
+text = "Run by haiku-s0205 on main (holding the merge eed20f99) on 2026-12-02, in a throwaway record with the development off: with limits.started 1 and S-0001 started, fgraph status prints no count of what can start, --format json gives can_start [] and next_to_start null, and fgraph start with no id and fgraph start S-0002 both exit 2 with \"S-0002 cannot start: limits.started = 1, started already: S-0001\"; with limits.started 2, can_start ['S-0002'] and fgraph start with no id starts S-0002 (one next line, the development off); with limits.started 1 and S-0001 and S-0002 both blocked, can_start ['S-0003'] and fgraph start with no id starts S-0003, a blocked item not counted. No line named as able to start was refused."
+on = 2026-12-02 14:15:58+00:00
 
 [criterion]
 given = "a record whose configuration sets limits.started, with as many work items started as the limit"
@@ -22,32 +29,115 @@ then = "no line is named as able to start that the start would refuse for limits
 
 [[tasks]]
 id = "T-1014"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_status_limits_started.py, failing on the criterion of S-0205"
 description = "One new test file, tests/functional/test_status_limits_started.py, no source change. functional as its pytestmark, one assert per test; a real git repository, its identity from the environment; read first tests/functional/test_limits.py (the configuration written by hand and committed, three Stories each with one Task whose check is make test) and tests/functional/test_parallel.py and copy their helpers. The configuration: development.enabled true, development.parallel 3, limits.started 1; S-0001 started; S-0002 and S-0003 in Backlog, each with a Task. XFAIL = pytest.mark.xfail(strict=True, reason='S-0205: status names a start limits.started refuses'). Red under XFAIL: can_start of fgraph status --format json is empty; next_to_start is none; the text of fgraph status counts nothing as able to start; with limits.started 2 and one started, can_start lists one id; with S-0001 blocked and limits.started 1, can_start lists one id. Guard, with no mark and passing today: fgraph start with no id exits 2 naming limits.started. See each marked test fail under --runxfail on its assertion, none on the arrangement. Probed on 2026-12-02 in a throwaway record of that configuration: fgraph status prints 2 can start, next S-0002, the JSON can_start S-0002 and S-0003, and fgraph start S-0002 and fgraph start with no id both exit 2 with S-0002 cannot start: limits.started = 1, started already: S-0001. Red first: before the change the check exits 4, the file being absent; see it. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_status_limits_started.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_status_limits_started.py"
 expected_output = "created: tests/functional/test_status_limits_started.py states that with limits.started set and as many work items started as the limit fgraph status names no line as able to start -- the JSON with an empty can_start and no next_to_start, the text with no count of what can start -- and that a blocked work item is not counted against limits.started; each red test carries a strict xfail naming S-0205"
 created = 2026-12-02 10:30:50+00:00
+started = 2026-12-02 11:16:15+00:00
+completed = 2026-12-02 12:53:15+00:00
+commit = "45b5bf9162b23d2ff293c5e32f46b6bdf70537e5"
 
 [[tasks]]
 id = "T-1015"
-state = "backlog"
+state = "completed"
 title = "Count limits.started in the start limit of status -> no line is named as able to start that limits.started refuses"
-description = "Seven files: src/flowgraph/status/next.py (221 lines on 2026-12-02, about 232 after), src/flowgraph/status/view.py (148; grep -n 'taken ='), src/flowgraph/parser/command.py (249 of the 250 make lines holds: its two calls of start_limit get shorter, start_limit(config); if make lines names it, stop and say so), src/flowgraph/parser/views.py (72), src/flowgraph/watch_shell.py (47), the new tests/status/test_start_now_limits.py (the view marker; copy from tests/status/test_start_now.py and tests/status/test_start_now_blocked.py) and tests/functional/test_status_limits_started.py (marks removed, and the XFAIL name with them). Find the passages by grep -n 'def start_limit' and grep -n 'def with_start_now' in src/flowgraph/status/next.py and grep -rn 'start_limit(' src/flowgraph for its callers; if a grep finds nothing, or a caller in a file not named here, stop and say so. The refusal counts differently from the status of today: src/flowgraph/development/limits.py counts limits.started over the started work items alone, a blocked one not counted, and reads it with the development off too, while development.parallel counts the blocked ones and reads nothing with the development off; so the status needs both counts. Red first, unit tests with one assert each: the room is the smaller of development.parallel less those in progress and limits.started less those started, no row named when it is 0; a blocked work item is not counted in limits.started and is counted in development.parallel; limits.started with the development off limits the one next line; a key left out limits nothing, so every test of tests/status/test_start_now*.py stays as it is. limits.started is read through the limits of the configuration (the Limit of flowgraph.record.layers, Parallel or Unlimited). Then the change, then the marks out. limits.agent is not read: fgraph start with no id is never refused for it and the status knows no agent (S-0205, its finding of 2026-12-02). tests/status and the three functional files are run whole: if a test that is not of this Task fails, stop and say which. Red first: before the change the check exits 1 on the grep of xfail; see it. Out of bounds: src/flowgraph/development/ (the refusals are read, never changed), every other file of src/, the docs."
+description = "Eight files: src/flowgraph/status/next.py (221 lines on 2026-12-02, about 232 after), src/flowgraph/status/view.py (148; grep -n 'taken ='), src/flowgraph/status/text.py (grep -n '_top_of_backlog'; added on the word of the developer of 2026-12-02, amend: it writes '; N can start' even when N is 0, which test_the_text_counts_nothing_as_able_to_start refuses -- with no line able to start, the text holds no count of what can start), src/flowgraph/parser/command.py (249 of the 250 make lines holds: its two calls of start_limit get shorter, start_limit(config); if make lines names it, stop and say so), src/flowgraph/parser/views.py (72), src/flowgraph/watch_shell.py (47), the new tests/status/test_start_now_limits.py (the view marker; copy from tests/status/test_start_now.py and tests/status/test_start_now_blocked.py) and tests/functional/test_status_limits_started.py (marks removed, and the XFAIL name with them). Find the passages by grep -n 'def start_limit' and grep -n 'def with_start_now' in src/flowgraph/status/next.py and grep -rn 'start_limit(' src/flowgraph for its callers; if a grep finds nothing, or a caller in a file not named here, stop and say so. The refusal counts differently from the status of today: src/flowgraph/development/limits.py counts limits.started over the started work items alone, a blocked one not counted, and reads it with the development off too, while development.parallel counts the blocked ones and reads nothing with the development off; so the status needs both counts. Red first, unit tests with one assert each: the room is the smaller of development.parallel less those in progress and limits.started less those started, no row named when it is 0; a blocked work item is not counted in limits.started and is counted in development.parallel; limits.started with the development off limits the one next line; a key left out limits nothing, so every test of tests/status/test_start_now*.py stays as it is; the text names no count of what can start when nothing can (text.py). limits.started is read through the limits of the configuration (the Limit of flowgraph.record.layers, Parallel or Unlimited). Kept as worked by the lane haiku-s0205 (deviation of 2026-12-02): start_limit keeps its signature over the development with an optional started Limit, since tests/status/test_start_now.py calls start_limit(development) and stays unchanged, the configuration entry being start_limit_of(config); the start with no id in command.py keeps start_limit(config.development), since with the started room in it the start found no line and failed with nothing to start, not the refusal of limits.started the guard test needs. Then the change, then the marks out. limits.agent is not read: fgraph start with no id is never refused for it and the status knows no agent (S-0205, its finding of 2026-12-02). T-1018 is worked before this Task is completed, its blocked case arranged with the development off. tests/status and the three functional files are run whole: if a test that is not of this Task fails, stop and say which. Red first: before the change the check exits 1 on the grep of xfail; see it. Out of bounds: src/flowgraph/development/ (the refusals are read, never changed), every other file of src/, the docs."
 check = "uv run pytest tests/status tests/functional/test_status_limits_started.py tests/functional/test_limits.py tests/functional/test_parallel.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_status_limits_started.py && make lines && uv run pyright"
 expected_output = "changed: start_limit of src/flowgraph/status/next.py takes the configuration and carries the room limits.started leaves -- the started work items, a blocked one not counted, read with the development on or off -- with_start_now takes that count beside the one it takes, src/flowgraph/status/view.py passes it, and src/flowgraph/parser/command.py, src/flowgraph/parser/views.py and src/flowgraph/watch_shell.py call start_limit with the configuration; created: tests/status/test_start_now_limits.py states it; no xfail mark is left in tests/functional/test_status_limits_started.py"
 created = 2026-12-02 10:31:02+00:00
+started = 2026-12-02 12:53:19+00:00
+completed = 2026-12-02 14:12:54+00:00
+commit = "5a3a71afab877563f7f9b1dc454ffaee2a89b022"
 
 [[tasks]]
 id = "T-1016"
-state = "backlog"
+state = "completed"
 title = "Say in README.md and docs/domain-model.md that fgraph status counts limits.started in what can start"
 description = "README.md and docs/domain-model.md only. Find the passages by grep -n 'can start' in each, never by line number; plain ASCII; one or two sentences in each, ending (S-0205): what fgraph status and fgraph watch name as able to start is held to limits.started, the started work items with a blocked one not counted, as well as to development.parallel; limits.agent is not read by them, fgraph start with no id never being refused for it. If the grep finds no passage in a file that says what can start, stop and say so. Red first: the check exits 1 before the edit; see it. Out of bounds: src/ and tests/."
 check = "grep -q 'S-0205' README.md && grep -q 'S-0205' docs/domain-model.md"
 expected_output = "changed: README.md and docs/domain-model.md say that the lines fgraph status and fgraph watch name as able to start leave room under limits.started as well as under development.parallel, and that limits.agent is not read by them (S-0205)"
 created = 2026-12-02 10:31:07+00:00
+started = 2026-12-02 14:12:56+00:00
+completed = 2026-12-02 14:13:28+00:00
+commit = "ec183c2f6c80fdf42a14a131841310030bd96d79"
+
+[[tasks]]
+id = "T-1018"
+state = "completed"
+title = "Arrange the blocked case of tests/functional/test_status_limits_started.py with the development off -> S-0001 is blocked before fgraph status runs"
+description = "Amends the output of T-1014 (completed at 45b5bf91), on the word of the developer of 2026-12-02 (amend). One file: tests/functional/test_status_limits_started.py. Why: with development.enabled true, fgraph block S-0001 run on main exits 2 (S-0001 is started: its Tasks are written in its worktree), the fixture ignored the exit status, S-0001 stayed started and can_start was [] -- the strict xfail hid it. With the development on, main's record never holds a started work item blocked, so the case is arranged with the development off, which src/flowgraph/development/limits.py and T-1015 read limits.started under too. Find the test by grep -n 'blocked' in the file; if it finds nothing, stop and say so. Change: the configuration of that test sets development.enabled false (S-0001 started and blocked with fgraph start and fgraph block --reason TEXT --waiting-on TEXT on main; S-0002 and S-0003 in Backlog); the helper that runs fgraph for an arrangement raises with the command and its stderr on a non-zero exit (a raise in the fixture, not an assert, so each test keeps one assert); every arrangement of the file goes through it. Leave the XFAIL marks as they are: T-1015 removes them. The worktree holds the uncommitted change of T-1015 under src/: do not touch it, and commit with mcp__fgraph__commit, which commits the named file alone. Red first: before the change the check fails, test_can_start_lists_one_id finding can_start [] under --runxfail; see it. Out of bounds: every file but this one, the assertions of every test."
+check = "uv run pytest tests/functional/test_status_limits_started.py -q -p no:cacheprovider --runxfail -k blocked && grep -q 'development.enabled' tests/functional/test_status_limits_started.py"
+expected_output = "changed: in tests/functional/test_status_limits_started.py (the output of T-1014), the test that can_start lists one id with S-0001 blocked and limits.started 1 runs on a record with development.enabled false, where fgraph block S-0001 blocks it on main, and every fgraph call that arranges a test of the file raises when it exits non-zero, so an arrangement can no more fail silently; nothing any test asserts is changed"
+created = 2026-12-02 13:12:25+00:00
+started = 2026-12-02 13:13:22+00:00
+completed = 2026-12-02 13:35:13+00:00
+commit = "4a07a991fc5bb20f44a1efd5c462418d0cf51614"
+
+[[tasks]]
+id = "T-1019"
+state = "completed"
+title = "Re-aim three tests of tests/status/text/test_status_top.py -> the more line of a top with no line able to start holds no count of what can start"
+description = "On the word of the developer of 2026-12-02 (reaim): S-0205 writes no count of what can start when nothing can (T-1014 expected the text with no count; T-1015 changes src/flowgraph/status/text.py so), which these three tests, not named by T-1015, still expect as '; 0 can start'. One file: tests/status/text/test_status_top.py. Find each test by its name with grep -n; if one is not found, stop and say so. Re-aim each, by its name, to the more line T-1015's text.py writes when nothing can start: '  ... N more' with no count; every other line and assertion of the file unchanged, nothing loosened. The worktree holds the uncommitted text.py change of T-1015, so the check passes once the re-aim is made. Red first: the check fails before the edit (the 3 tests fail on the text.py change, the grep finds '0 can start'); see it. Out of bounds: every file but this one."
+check = "uv run pytest tests/status/text/test_status_top.py -q -p no:cacheprovider && ! grep -q '0 can start' tests/status/text/test_status_top.py"
+expected_output = "changed: test_a_heading_lists_its_top_then_how_many_more, test_a_feature_counts_once_toward_the_top_of_its_heading and test_each_bucket_is_listed_by_its_own_top of tests/status/text/test_status_top.py expect the line '  ... N more' with no '; 0 can start' when no line can start; nothing else any test of the file asserts is changed"
+created = 2026-12-02 13:49:48+00:00
+started = 2026-12-02 13:50:11+00:00
+completed = 2026-12-02 14:09:59+00:00
+commit = "f5b7bb896edfc84bc1bebfed351096a9cae31e6b"
 
 [[knowledge]]
 kind = "finding"
 text = "Found at the draft of its Tasks on 2026-12-02, in a throwaway record (development.driver agent, limits.agent 1, S-0001 started with --agent a1): the criterion holds for limits.agent already -- fgraph status names S-0002 and S-0003 as able to start and fgraph start with no id and no --agent starts S-0002; only fgraph start S-0002 --agent a1 is refused (cannot be handed to a1: limits.agent = 1, held already: S-0001), and the status knows no agent. So the Tasks change the count of limits.started alone. The sentence of the description that its Tasks leave start_limit counting by development.parallel alone is read as: they stop it counting by development.parallel alone."
 noted = 2026-12-02 10:31:35+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-02 (amend): T-1015 names src/flowgraph/status/text.py too, since its frozen check runs test_the_text_counts_nothing_as_able_to_start, which needs the text to write no count of what can start when nothing can; its output is left as filed, fgraph amending the output of a blocked Task in Backlog alone; the blocked case of test_status_limits_started.py, the output of the completed T-1014, could not arrange its block with the development on and is fixed by the new T-1018, worked before T-1015 completes; the lane's two deviations (start_limit_of beside start_limit, the start with no id kept on start_limit(config.development)) are kept; S-0205 goes to sonnet-s0205, one model up, after a haiku lane polled its gate and wrote a fixture that failed silently."
+noted = 2026-12-02 13:12:54+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-02 (reaim): T-1019 added, re-aiming three tests of tests/status/text/test_status_top.py to a more line with no count of what can start, since T-1014 expects none and T-1015 writes none; it is worked before T-1015 completes. The commit of T-1018, 4a07a991, holds the source changes of T-1015 too (command.py, views.py, next.py, view.py, watch_shell.py), fgraph commit taking every change the brief of the work item names (filed as B-0071); history is kept as it is, and T-1015 completes on the commit of what is left."
+noted = 2026-12-02 13:49:53+00:00
+
+[[progress]]
+text = "red: exit 4"
+noted = 2026-12-02 11:21:12+00:00
+task = "T-1014"
+
+[[progress]]
+text = "red seen under --runxfail: 5 of 6 tests fail on their assertion (the guard passes); the file was absent before the change"
+noted = 2026-12-02 11:21:25+00:00
+task = "T-1014"
+
+[[progress]]
+text = "waiting on the gate run (make check, TMPDIR outside WT) before the commit"
+noted = 2026-12-02 11:21:38+00:00
+task = "T-1014"
+
+[[progress]]
+text = "gate: make check run in progress (log: /home/dimitar/projects/flowgraph.worktrees/S-0205-tmp.log)"
+noted = 2026-12-02 11:21:42+00:00
+task = "T-1014"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-02 13:13:37+00:00
+task = "T-1018"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-02 13:36:18+00:00
+task = "T-1015"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-02 13:50:22+00:00
+task = "T-1019"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-02 14:13:01+00:00
+task = "T-1016"

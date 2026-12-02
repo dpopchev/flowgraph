@@ -82,16 +82,18 @@ def _item_lines(row: WorkItemRow | FeatureRow) -> str:
 
 
 def _top_of_backlog(items: Sequence[str], top: int | None, able: Sequence[str]) -> list[str]:
-    """The first items up to the top, then how many more there are, how many can start and the next.
+    """The first items up to the top, then how many more there are, and how many can start.
 
     The ids in able are the items of the Backlog that can start within development.parallel
     less the work items started, every one when parallel is left out, in their order; the first
-    of them is named, and none is named when none can start.
+    of them is named; with none able to start, no count of them is written.
     """
     if top is None or len(items) <= top:
         return list(items)
-    named = f", next {able[0]}" if able else ""
-    return [*items[:top], f"  ... {len(items) - top} more; {len(able)} can start{named}\n"]
+    more = f"  ... {len(items) - top} more"
+    if not able:
+        return [*items[:top], f"{more}\n"]
+    return [*items[:top], f"{more}; {len(able)} can start, next {able[0]}\n"]
 
 
 def _top_of(items: Sequence[str], top: int | None, pinned: Collection[int] = ()) -> list[str]:

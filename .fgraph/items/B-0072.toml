@@ -1,0 +1,14 @@
+id = "B-0072"
+state = "backlog"
+title = "Cut the passages of README.md and docs/domain-model.md that say what fgraph status counts as able to start as it was before S-0205 from those left to none"
+description = "Found by the lane sonnet-s0205 at the hand-back of S-0205 on 2026-12-02; its T-1016 changed the passages around README.md line 832 and docs/domain-model.md line 397. Line numbers are of the branch before the landing; find the passages by grep. Its Tasks are written when it is ordered."
+about = [
+    "backlog",
+]
+complexity = "low"
+created = 2026-12-02 14:14:21+00:00
+filed_during = "S-0205"
+
+[criterion]
+observed = "After S-0205 landed (eed20f99) the lane sonnet-s0205 saw, without reading them whole: README.md about line 3648 saying fgraph status counts what can start by development.parallel alone; README.md about line 3233 and docs/domain-model.md about lines 467 and 527 showing the more line of a top, not checked for the form '; 0 can start' S-0205 removed; README.md about lines 856 and 863 not read"
+expected = "README.md and docs/domain-model.md say, wherever they tell what fgraph status or fgraph watch names as able to start, that it is held to limits.started as well as development.parallel, and show the more line with no count when nothing can start (S-0205)"

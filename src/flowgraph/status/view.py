@@ -27,7 +27,7 @@ from flowgraph.status.rows import BACKLOG, COMPLETED, backlog_as_added, rows_by_
 from flowgraph.status.text import cut_lines, status_text
 from flowgraph.status.tops import WHOLE, Tops
 from flowgraph.status.waits import with_waits
-from flowgraph.work_item import IN_PROGRESS, WorkItemId, WorkItemRow
+from flowgraph.work_item import IN_PROGRESS, STARTED, WorkItemId, WorkItemRow
 
 
 def _backlog_lines(
@@ -97,13 +97,14 @@ def status_rows(store: Store, limit: StartLimit = NEXT_ONLY) -> list[WorkItemRow
         if row.state not in (BACKLOG, *IN_PROGRESS, COMPLETED) and row.parent not in with_them
     ]
     taken = sum(row.state in IN_PROGRESS for row in rows.values())
+    started_count = sum(row.state == STARTED for row in rows.values())
     listed = [
         *(backlog[placed] for placed in in_queue),
         *with_features(started, features, IN_PROGRESS_BUCKET, last_first=True),
         *with_features(completed, features, COMPLETED_BUCKET, last_first=True),
         *with_features(removed, features, REMOVED_BUCKET, last_first=True),
     ]
-    return with_start_now(listed, limit, taken)
+    return with_start_now(listed, limit, taken, started_count)
 
 
 def status_item(store: Store, tops: Tops = WHOLE, limit: StartLimit = NEXT_ONLY) -> str:

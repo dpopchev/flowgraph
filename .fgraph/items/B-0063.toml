@@ -30,3 +30,8 @@ description = "One file: tests/functional/test_parse_once.py, no source change c
 check = "uv run pytest tests/functional/test_parse_once.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_parse_once.py && grep -q '__defaults__' tests/functional/test_parse_once.py"
 expected_output = "changed: the counting of tests/functional/test_parse_once.py replaces, through monkeypatch, the default parse of every function of flowgraph that holds the real tomllib.loads by the counting one, the modules walked with pkgutil; no xfail mark is left in the file"
 created = 2026-12-02 10:30:00+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Found at the draft of its Tasks on 2026-12-02: the readers that bind parse=tomllib.loads at definition are twelve functions, two files more than the item lists -- read_queue of src/flowgraph/record/queue_file.py and read_term of src/flowgraph/term/model.py beside those of work_item/detail_file.py, work_item/file.py, record/store.py and feature/file.py. A copy of tests/functional/test_parse_once.py that also replaces those defaults passes its three tests on main: no reader parses outside the memo today, the defect is of the test alone. Not checked: src/flowgraph/record/config.py calls tomllib.loads in its body, counted by the test but outside the memo; ASSUMED harmless, a count of the parses of config.toml in one command would say."
+noted = 2026-12-02 10:31:39+00:00

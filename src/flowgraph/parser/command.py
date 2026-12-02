@@ -51,7 +51,7 @@ from flowgraph.record.setting import set_setting, show_config, unset_setting
 from flowgraph.record.store import Store
 from flowgraph.relation.depends import amends_asked, depends_asked, filed_during_asked
 from flowgraph.status import status_output, tops_asked, tops_of
-from flowgraph.status.next import start_limit
+from flowgraph.status.next import start_limit, start_limit_of
 from flowgraph.status.terminal import Width
 from flowgraph.status.top import top_to_start
 from flowgraph.term.about import about_asked
@@ -242,7 +242,7 @@ def command_said(
         case "sync":
             return sync_branch(record, open_git, config)
         case "status":
-            limit = start_limit(config.development)
+            limit = start_limit_of(config)
             tops = tops_asked(tops_of(config.status), every=args.all, backlog=args.backlog)
             return Said(status_output(store, tops, args.format, width(), limit, args.short))
         case _:

@@ -25,6 +25,8 @@ CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 TITLES = ("title 1", "title 2", "title 3")
 ONE_STARTED = "[development]\nenabled = true\nparallel = 3\n[limits]\nstarted = 1\n"
 TWO_STARTED = "[development]\nenabled = true\nparallel = 3\n[limits]\nstarted = 2\n"
+# With development.enabled true main never holds a started work item blocked: this one is off.
+BLOCKED_ONE_STARTED ="[development]\nenabled = false\nparallel = 3\n[limits]\nstarted = 1\n"
 REFUSAL = "fgraph: error: S-0002 cannot start: limits.started = 1, started already: S-0001"
 XFAIL = pytest.mark.xfail(strict=True, reason="S-0205: status names a start limits.started refuses")
 IDENTITY = {
@@ -63,6 +65,13 @@ def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
     return Outcome(status, "".join(out), "".join(err))
 
 
+def arrange(argv: Sequence[str], cwd: Path) -> None:
+    """Run the command of an arrangement in cwd; raises with it and its stderr on failure."""
+    done = fgraph(argv, cwd)
+    if done.status != 0:
+        raise RuntimeError(f"fgraph {' '.join(argv)} exited {done.status}: {done.err}")
+
+
 def git(cwd: Path, *args: str) -> str:
     """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
     done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
@@ -70,18 +79,22 @@ def git(cwd: Path, *args: str) -> str:
 
 
 def make_checkout(path: Path, config: str) -> Path:
-    """A git repository on main under the config: S-0001 started, S-0002 and S-0003 in Backlog."""
+    """A git repository on main under the config: S-0001 started, S-0002 and S-0003 in Backlog.
+
+    A Task is added with a check when the development is on, with none when it is off.
+    """
     path.mkdir()
     git(path, "init", "--quiet", "--initial-branch", "main")
     (path / ".fgraph").mkdir()
     (path / ".fgraph" / "config.toml").write_text(config, encoding="utf-8")
     git(path, "add", ".fgraph/config.toml")
     git(path, "commit", "--quiet", "--message", "chore: set the limits")
+    check = ["--check", "make test"] if "enabled = true" in config else []
     for number, title in enumerate(TITLES, start=1):
-        fgraph(["add", "story", title, *CRITERION], path)
+        arrange(["add", "story", title, *CRITERION], path)
         task = ["add", "task", "a task title", "--parent", f"S-{number:04d}"]
-        fgraph([*task, "--output", "an output", "--check", "make test"], path)
-    fgraph(["start", "S-0001"], path)
+        arrange([*task, "--output", "an output", *check], path)
+    arrange(["start", "S-0001"], path)
     return path
 
 
@@ -139,8 +152,8 @@ class TestStatusWithLimitsStartedTwoAndOneStarted:
 class TestStatusWithALimitsStartedOneAndABlockedStart:
     @pytest.fixture
     def checkout(self, tmp_path: Path) -> Path:
-        path = make_checkout(tmp_path / "project", ONE_STARTED)
-        fgraph(["block", "S-0001", "--reason", "a reason", "--waiting-on", "developer"], path)
+        path = make_checkout(tmp_path / "project", BLOCKED_ONE_STARTED)
+        arrange(["block", "S-0001", "--reason", "a reason", "--waiting-on", "developer"], path)
         return path
 
     @XFAIL

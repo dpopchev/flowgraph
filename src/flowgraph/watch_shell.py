@@ -7,7 +7,7 @@ from flowgraph.record import Config
 from flowgraph.record.location import Now
 from flowgraph.record.store import Store
 from flowgraph.status.buckets import shown_buckets
-from flowgraph.status.next import start_limit
+from flowgraph.status.next import start_limit_of
 from flowgraph.status.terminal import Height, Width
 from flowgraph.status.tops import tops_asked, tops_of
 from flowgraph.status.view import watch_item
@@ -38,7 +38,7 @@ def watch_frames(
     """
     pace = make_pace(args.seconds, args.count)
     tops = tops_asked(tops_of(config.status), every=args.all, backlog=args.backlog)
-    limit = start_limit(config.development)
+    limit = start_limit_of(config)
     shown = shown_buckets(config.watch)
 
     def read_frame() -> str:

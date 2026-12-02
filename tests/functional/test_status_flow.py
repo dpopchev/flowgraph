@@ -24,7 +24,6 @@ pytestmark = pytest.mark.functional
 DAY = datetime(2026, 1, 1, tzinfo=UTC)
 AT = DAY + timedelta(days=4)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0192: fgraph status lists no time of the flow")
 
 
 @dataclass(frozen=True)
@@ -121,17 +120,14 @@ def flow_of(out: str, item: str) -> Any:
     return next(each for b in buckets for each in b["items"] if each["id"] == item)["flow"]
 
 
-@XFAIL
 def test_the_text_lists_the_times_of_the_completed_story(reads: Reads) -> None:
     assert below(reads.text.out, "S-0001") == "  lead 4d, cycle 3d, held 25%"
 
 
-@XFAIL
 def test_the_text_lists_the_times_of_the_story_in_progress(reads: Reads) -> None:
     assert below(reads.text.out, "S-0002") == "  lead 4d, cycle 2d, held 50%"
 
 
-@XFAIL
 def test_the_document_holds_the_times_of_the_completed_story(reads: Reads) -> None:
     assert flow_of(reads.document.out, "S-0001") == {
         "cycle_seconds": 259200,
@@ -140,7 +136,6 @@ def test_the_document_holds_the_times_of_the_completed_story(reads: Reads) -> No
     }
 
 
-@XFAIL
 def test_the_document_holds_the_times_of_the_story_in_progress(reads: Reads) -> None:
     assert flow_of(reads.document.out, "S-0002") == {
         "cycle_seconds": 172800,

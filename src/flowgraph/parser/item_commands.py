@@ -182,6 +182,12 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
         help=f"with {document.JSON}, list the top of each heading and leave the Tasks out; "
         f"{document.TEXT} lists the top of each anyway",
     )
+    status.add_argument(
+        "--times",
+        action="store_true",
+        help="list the lead time, the cycle time and the held share of each work item "
+        "in progress and completed, on a line below it",
+    )
     watch = new_command(
         commands, "watch", "follow the record live: redraw its status every interval"
     )

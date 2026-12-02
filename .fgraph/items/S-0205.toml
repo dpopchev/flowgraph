@@ -68,13 +68,15 @@ commit = "4a07a991fc5bb20f44a1efd5c462418d0cf51614"
 
 [[tasks]]
 id = "T-1019"
-state = "started"
+state = "completed"
 title = "Re-aim three tests of tests/status/text/test_status_top.py -> the more line of a top with no line able to start holds no count of what can start"
 description = "On the word of the developer of 2026-12-02 (reaim): S-0205 writes no count of what can start when nothing can (T-1014 expected the text with no count; T-1015 changes src/flowgraph/status/text.py so), which these three tests, not named by T-1015, still expect as '; 0 can start'. One file: tests/status/text/test_status_top.py. Find each test by its name with grep -n; if one is not found, stop and say so. Re-aim each, by its name, to the more line T-1015's text.py writes when nothing can start: '  ... N more' with no count; every other line and assertion of the file unchanged, nothing loosened. The worktree holds the uncommitted text.py change of T-1015, so the check passes once the re-aim is made. Red first: the check fails before the edit (the 3 tests fail on the text.py change, the grep finds '0 can start'); see it. Out of bounds: every file but this one."
 check = "uv run pytest tests/status/text/test_status_top.py -q -p no:cacheprovider && ! grep -q '0 can start' tests/status/text/test_status_top.py"
 expected_output = "changed: test_a_heading_lists_its_top_then_how_many_more, test_a_feature_counts_once_toward_the_top_of_its_heading and test_each_bucket_is_listed_by_its_own_top of tests/status/text/test_status_top.py expect the line '  ... N more' with no '; 0 can start' when no line can start; nothing else any test of the file asserts is changed"
 created = 2026-12-02 13:49:48+00:00
 started = 2026-12-02 13:50:11+00:00
+completed = 2026-12-02 14:09:59+00:00
+commit = "f5b7bb896edfc84bc1bebfed351096a9cae31e6b"
 
 [[knowledge]]
 kind = "finding"

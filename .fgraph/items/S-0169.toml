@@ -101,3 +101,8 @@ task = "T-0753"
 text = "red: exit 1 -- xfail marks removed, the 3 tests of the criterion fail; behind_main as a typed stub raising NotImplementedError, its 3 unit tests fail"
 noted = 2026-12-02 05:34:16+00:00
 task = "T-0754"
+
+[[progress]]
+text = "red: exit 1 -- neither README.md nor docs/domain-model.md holds the words yet"
+noted = 2026-12-02 06:34:44+00:00
+task = "T-0755"

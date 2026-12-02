@@ -1,5 +1,5 @@
 id = "B-0062"
-state = "backlog"
+state = "started"
 title = "Cut the deletions of a named file fgraph commit drops or refuses from every one to none"
 description = "From the myclaude note 2026-12-01-myclaude-commit-drops-deletion.md (myclaude B-0023 falls back to git commit). OBSERVED there: commit_files runs git add -- *named (src/flowgraph/development/git.py:44). Its Tasks are written when it is ordered."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-01 16:05:05+00:00
+started = 2026-12-02 10:55:22+00:00
+agent = "sonnet-b0062"
 
 [criterion]
 observed = "after git mv rules/board.md rules/record.md in a wi/ worktree whose brief names both, fgraph commit exits 0 with a commit holding the add of rules/record.md alone, the D of rules/board.md left staged, fgraph complete passes and fgraph land merges then fails at git worktree remove; after git rm -q rules/board.md, fgraph commit refuses: git add -- rules/board.md failed: pathspec did not match any files"

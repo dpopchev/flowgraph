@@ -19,7 +19,7 @@ from flowgraph.record import Config, branched
 from flowgraph.record.archive import check_archived
 from flowgraph.record.store import Store
 from flowgraph.status import tops_of
-from flowgraph.status.next import start_limit
+from flowgraph.status.next import start_limit_of
 from flowgraph.task import TaskNotFoundError, parse_task_id
 from flowgraph.term.item import terms_text
 
@@ -76,9 +76,7 @@ def view_said(
             return path_scope(args.path, cwd, store, record, open_git, branches)
         case "context":
             return Said(
-                context_output(
-                    args.budget, store, tops_of(config.status), start_limit(config.development)
-                )
+                context_output(args.budget, store, tops_of(config.status), start_limit_of(config))
             )
         case "show":
             if not holds_task(args.id, store):

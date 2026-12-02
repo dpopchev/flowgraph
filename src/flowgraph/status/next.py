@@ -13,8 +13,8 @@ from dataclasses import dataclass, replace
 from typing import assert_never
 
 from flowgraph.feature import FeatureRow
-from flowgraph.record import Parallel, Unlimited
-from flowgraph.record.layers import Development, Driver
+from flowgraph.record import Config, Parallel, Unlimited
+from flowgraph.record.layers import UNLIMITED, Development, Driver, Limit
 from flowgraph.status.buckets import BACKLOG_BUCKET
 from flowgraph.work_item import WorkItemRow
 
@@ -28,6 +28,8 @@ BACKLOG = "backlog"
 class NextOnly:
     """The development is off: the next to start is the one line."""
 
+    started_most: int | None = None  # the most limits.started allows started; None for none
+
 
 @dataclass(frozen=True)
 class Within:
@@ -35,6 +37,7 @@ class Within:
 
     most: int
     driver: Driver = Driver.DEVELOPER
+    started_most: int | None = None  # the most limits.started allows started; None for none
 
 
 @dataclass(frozen=True)
@@ -42,6 +45,7 @@ class NoLimit:
     """The development is on and limits nothing: every line that waits for nothing can start."""
 
     driver: Driver = Driver.DEVELOPER
+    started_most: int | None = None  # the most limits.started allows started; None for none
 
 
 # How many lines can start now.
@@ -51,17 +55,23 @@ type StartLimit = NextOnly | Within | NoLimit
 NEXT_ONLY = NextOnly()
 
 
-def start_limit(development: Development) -> StartLimit:
-    """The limit the development sets on the lines that can start: off, within a number, or none."""
+def start_limit(development: Development, started: Limit = UNLIMITED) -> StartLimit:
+    """The limit the development sets on the lines that can start, carrying limits.started too."""
+    started_most = started.most if isinstance(started, Parallel) else None
     if not development.enabled:
-        return NextOnly()
+        return NextOnly(started_most)
     match development.parallel:
         case Unlimited():
-            return NoLimit(development.driver)
+            return NoLimit(development.driver, started_most)
         case Parallel(most):
-            return Within(most, development.driver)
+            return Within(most, development.driver, started_most)
         case _ as unreachable:
             assert_never(unreachable)
+
+
+def start_limit_of(config: Config) -> StartLimit:
+    """The limit the configuration sets on the lines that can start: its development and limits."""
+    return start_limit(config.development, config.limits.started)
 
 
 def _can_start(line: Line) -> bool:
@@ -166,26 +176,37 @@ def _with_places(at: int, row: Line, places: Collection[_Place]) -> Line:
             assert_never(unreachable)
 
 
-def with_start_now(rows: Sequence[Line], limit: StartLimit, started: int) -> list[Line]:
-    """The rows in their order, each place that can start now flagged.
+def _room(limit: StartLimit, started: int, started_count: int) -> int | None:
+    """The places the limits leave, the smaller of the two; None for none.
 
-    Under a limit the places are those it leaves after the work items started. The first to take
-    them are the work items in Backlog of the started Features, in the order the rows hold the
-    Features, then the lines of the Backlog in their order; a line that waits or is not planned
-    is skipped; planned asks a complexity of each work item when the driver is an agent. Off,
-    the first line of the Backlog that can start is flagged alone, planned or not.
+    The development counts the work items in progress, a blocked one too; limits.started counts
+    those started alone.
     """
-    match limit:
-        case NextOnly():
-            at_backlog = [at for at, row in enumerate(rows) if _in_backlog(row)]
-            ready = dict(zip(at_backlog, with_next([rows[at] for at in at_backlog]), strict=True))
-            return [ready.get(at, row) for at, row in enumerate(rows)]
-        case NoLimit(driver):
-            room = None
-        case Within(most, driver):
-            room = max(most - started, 0)
-        case _ as unreachable:
-            assert_never(unreachable)
+    parallel = max(limit.most - started, 0) if isinstance(limit, Within) else None
+    most = limit.started_most
+    started_room = None if most is None else max(most - started_count, 0)
+    return min((room for room in (parallel, started_room) if room is not None), default=None)
+
+
+def with_start_now(
+    rows: Sequence[Line], limit: StartLimit, started: int, started_count: int = 0
+) -> list[Line]:
+    """The rows in their order, each place that can start now flagged, under the room left.
+
+    The first places taken are the work items in Backlog of the started Features, then the lines
+    of the Backlog in their order; a line that waits or is not planned is skipped. Off, the first
+    line of the Backlog that can start is flagged alone, and none when the room is 0.
+    """
+    room = _room(limit, started, started_count)
+    if isinstance(limit, NextOnly):
+        at_backlog = [at for at, row in enumerate(rows) if _in_backlog(row)]
+        ready = (
+            dict(zip(at_backlog, with_next([rows[at] for at in at_backlog]), strict=True))
+            if room != 0
+            else {}
+        )
+        return [ready.get(at, row) for at, row in enumerate(rows)]
+    driver = limit.driver
     under: list[_Place] = [
         (at, item) for at, row in enumerate(rows) for item in _startable_under(row, driver)
     ]

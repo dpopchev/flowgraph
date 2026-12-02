@@ -8,6 +8,9 @@ complexity = "low"
 created = 2026-11-25 09:53:51+00:00
 started = 2026-12-02 12:08:13+00:00
 agent = "haiku-b0040"
+progress = [
+    { text = "red: exit 4", noted = 2026-12-02 13:17:17+00:00, task = "T-0789" },
+]
 
 [criterion]
 observed = "pyproject.toml on main on 2026-11-25: description = Add your description here, the placeholder of uv init, and [project] names no license, no urls and no classifiers, while the repository holds LICENSE, MIT"

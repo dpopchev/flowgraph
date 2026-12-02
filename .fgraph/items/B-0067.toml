@@ -14,3 +14,12 @@ filed_during = "S-0169"
 [criterion]
 observed = "with development.merge = squash and no gate, a landing taken up after its push was refused finds main holding the squash commit of the branch, a commit the branch lacks outside the record, and S-0169's check refuses it naming fgraph sync; the lane of S-0169 made tests/functional/test_land_push_refused.py sync before the taken-up squash landing for that reason"
 expected = "a landing taken up after its own squash commit reached main completes without a sync: the squash commit of the branch's own work is not counted as a commit of main the branch lacks"
+
+[[tasks]]
+id = "T-1000"
+state = "backlog"
+title = "Add tests/functional/test_land_squash_taken_up.py, failing on the expected of B-0067"
+description = "One new test file, no source change. functional as its pytestmark, one assert per test. Read first tests/functional/test_land_push_refused.py: its taken-up landing by each way, the remote that refuses a push, and the fgraph sync S-0169 added before the squash one; copy its helpers. Record: development on, merge squash, delivery.push true to a remote that refuses the first push; a Story with one Task completed; fgraph land refused at the push, then the remote accepts and fgraph land is run again with no sync. Red under XFAIL = pytest.mark.xfail(strict=True, reason='B-0067: the squash of the branch counts as a commit main has and it lacks'): the second land exits 0; the Story is completed after it. Guard, no mark: on a fresh record with merge squash, main changing notes.txt after the branch is cut, fgraph land exits 2 naming fgraph sync (S-0169 holds under squash). See the marked tests fail under --runxfail, none on the arrangement. Out of bounds: every file under src/, every other test file, the docs."
+check = "uv run pytest tests/functional/test_land_squash_taken_up.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_land_squash_taken_up.py"
+expected_output = "created: tests/functional/test_land_squash_taken_up.py states that with development.merge = squash a landing taken up after its push was refused completes with no fgraph sync, and as a guard that a branch behind main for a file main changed otherwise is still refused under squash; each red test carries a strict xfail naming B-0067"
+created = 2026-12-02 06:52:00+00:00

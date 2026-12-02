@@ -31,12 +31,13 @@ commit = "eec1c4276d57fab7f01020ca44b18cb7856b10f7"
 
 [[tasks]]
 id = "T-1001"
-state = "backlog"
+state = "started"
 title = "Count only the files whose content main changed away from the branch -> the squash of the branch's own work is not behind"
 description = "If grep -n '^def behind_main' src/flowgraph/development/sync_git.py finds nothing, S-0169 has not landed: stop and say so. Read behind_main: it lists git diff --name-only refs/heads/<branch>...main, the files main changed since the merge base. Keep a file only when it is also in git diff --name-only refs/heads/<branch> main, whose content differs between the branch and main: a squash commit of the branch's own work then lists none, and a file main changed otherwise still lists. Its docstring says so (B-0067). Unit tests in tests/development/sync/test_behind_main.py, real git, one assert each: a branch whose own work main holds as one squash commit is behind for no file; a branch behind main for a file main changed otherwise is behind for it. Red first: the unit test of the squash fails on today's behind_main; then the change; then remove the xfail marks of tests/functional/test_land_squash_taken_up.py, and take out of tests/functional/test_land_push_refused.py the fgraph sync S-0169 added before the squash taken-up landing alone, the test then passing as it did before S-0169. Out of bounds: src/flowgraph/development/land_behind.py, land.py, git.py, every other file of src/, the docs."
 check = "uv run pytest tests/functional/test_land_squash_taken_up.py tests/functional/test_land_push_refused.py tests/functional/test_land_behind_main.py tests/development/sync -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_land_squash_taken_up.py && make lines && uv run pyright"
 expected_output = "changed: behind_main of src/flowgraph/development/sync_git.py lists a file outside the record only when main changed it since the branch and its content on main differs from that on the branch; tests/development/sync/test_behind_main.py states it; the fgraph sync S-0169 added before the squash taken-up landing of tests/functional/test_land_push_refused.py is taken out; no xfail mark is left in tests/functional/test_land_squash_taken_up.py"
 created = 2026-12-02 06:52:01+00:00
+started = 2026-12-02 08:19:02+00:00
 
 [[tasks]]
 id = "T-1002"

@@ -12,3 +12,12 @@ created = 2026-12-02 15:31:31+00:00
 given = "main ahead of v0.22.0 by landed behavior (B-0061, S-0179, B-0068, B-0062, B-0040, S-0205), with pyproject.toml and uv.lock naming 0.22.0"
 when = "make wheel is run"
 then = "the wheel it builds is named for the version 0.23.0, and make check passes as it did"
+
+[[tasks]]
+id = "T-1020"
+state = "backlog"
+title = "Set the version of pyproject.toml and of flowgraph in uv.lock -> 0.23.0"
+description = "Two files change and no other: pyproject.toml and uv.lock. In pyproject.toml the one line grep -n '^version = ' prints becomes version = \"0.23.0\". In uv.lock the version line right under the line name = \"flowgraph\" (grep -n -A1 '^name = \"flowgraph\"' uv.lock) becomes version = \"0.23.0\": run uv lock and see with git diff that it changed that one line alone; if it changes any other line, undo it with git checkout of uv.lock, make the one edit by hand with Edit, and say so. No source file, no test and no doc changes. make tag-version is refused after this change until v0.23.0 is tagged (S-0180): that is expected and not part of the check; make check does not run it. Red: the check exits 1 before the edit."
+check = "grep -q '^version = \"0.23.0\"' pyproject.toml && grep -A1 '^name = \"flowgraph\"' uv.lock | grep -q '^version = \"0.23.0\"'"
+expected_output = "changed: pyproject.toml and uv.lock name the version 0.23.0 for flowgraph; no other line of either changes"
+created = 2026-12-02 15:31:38+00:00

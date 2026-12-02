@@ -12,6 +12,11 @@ progress = [
     { text = "red: exit 1", noted = 2026-12-02 09:08:38+00:00, task = "T-1003" },
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main at c31b345a (merge 84f823ae): pyproject.toml and uv.lock name version 0.22.0 for flowgraph; make wheel printed `Successfully built build/dist/flowgraph-0.22.0-py3-none-any.whl` and `[DONE] wheel built`, exit 0. The merge changed pyproject.toml and uv.lock alone (and the item file); the lane's make check on that same code printed 6659 passed and all checks passed."
+on = 2026-12-02 09:26:21+00:00
+
 [criterion]
 given = "main ahead of v0.21.0 by landed behavior, with pyproject.toml and uv.lock naming 0.21.0"
 when = "make wheel is run"

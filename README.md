@@ -1178,6 +1178,15 @@ fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 # fgraph: error: S-0001 cannot land: development.gate = "make check" exited with status 2
 ```
 
+With no gate set, a landing is refused instead, nothing merged, when the
+branch lacks a commit of `main` that changed a file outside the record; a gate
+set checks the merge held in its place:
+
+```sh
+fgraph land S-0002 --message "feat: land another Story"
+# fgraph: error: S-0002 cannot land: its branch lacks what main changed since outside the record: run fgraph sync in <its worktree> first
+```
+
 Nothing is merged then: the Story stays started, with its branch and its
 worktree, to be fixed there and landed again. A gate that passes lands as the
 landing is shown further down. The Tasks completed stay the first rule of a

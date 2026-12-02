@@ -4203,6 +4203,14 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   complete: before the commit of a `merge-commit` or a `squash`, and before
   a `fast-forward` drops the merge and moves `main`. A gate that fails drops
   the merge held, and no later step is taken.
+- With no gate set, a landing is refused before anything is merged when the
+  branch of the work item
+  lacks what main changed since outside the record -- `S-0002 cannot land: its
+  branch lacks what main changed since outside the record: run fgraph sync in
+  <worktree> first` (S-0169); a main moved by writes of the record alone
+  refuses nothing, nor does a `fast-forward`, which has its own refusal. With a
+  gate set the landing goes on and the gate checks the merge held; the read is
+  `behind_main` of `src/flowgraph/development/sync_git.py`.
 - With `[delivery] push = true` `main` is pushed right after the merge,
   before anything of the record is written, and again as the last step of
   every way, with the tag between them (below), once the landing is

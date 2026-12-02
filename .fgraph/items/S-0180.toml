@@ -53,3 +53,8 @@ noted = 2026-12-02 13:56:05+00:00
 text = "red: exit 2 (pending the check run above)"
 noted = 2026-12-02 13:56:33+00:00
 task = "T-0792"
+
+[[progress]]
+text = "red: exit 2 (make: No rule to make target 'tag-version'; the placeholder note above is superseded by this one). green: exit 0 after the change, tag-version prints [DONE] at 0.22.0 and refuses RELEASE_TAG=v0.0.0 in one line."
+noted = 2026-12-02 13:57:02+00:00
+task = "T-0792"

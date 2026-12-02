@@ -5,6 +5,10 @@ description = "Found by the lane sonnet-s0169 on 2026-12-02 while working T-0754
 parent = "F-0026"
 complexity = "low"
 created = 2026-12-02 06:44:29+00:00
+depends_on = [
+    "S-0169",
+    "B-0065",
+]
 filed_during = "S-0169"
 
 [criterion]

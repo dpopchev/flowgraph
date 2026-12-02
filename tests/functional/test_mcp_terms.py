@@ -2,7 +2,7 @@
 
 Run end to end as a real process, `fgraph mcp`, given on its stdin the messages of an agent session
 on a record holding two terms and a Story about one of them. The relation is read back through the
-tool about of both terms. The red tests are strict xfails until the tools terms and relate exist.
+tool about of both terms.
 """
 
 import json
@@ -17,8 +17,6 @@ from typing import Any
 import pytest
 
 pytestmark = pytest.mark.functional
-
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0187: fgraph mcp serves no terms and no relate")
 
 SCRIPT: Sequence[Sequence[str]] = (
     ("add", "term", "gate", "--means", "a check before a landing"),
@@ -178,45 +176,37 @@ def listed(session: Outcome, name: str) -> dict[str, Any]:
     return next((tool for tool in tools if tool.get("name") == name), {})
 
 
-@XFAIL
 def test_terms_and_relate_are_listed_as_tools(session: Outcome) -> None:
     names = [tool.get("name") for tool in result(session, 1).get("tools", [])]
     assert {"terms", "relate"} <= set(names)
 
 
-@XFAIL
 @pytest.mark.parametrize("name", list(REQUIRED))
 def test_the_tool_requires_its_arguments(session: Outcome, name: str) -> None:
     assert listed(session, name).get("inputSchema", {}).get("required") == REQUIRED[name]
 
 
-@XFAIL
 def test_terms_gives_what_fgraph_terms_prints(session: Outcome, record: Record) -> None:
     text = record.cli("terms").out
     assert result(session, 2).get("content") == [{"type": "text", "text": text}]
 
 
-@XFAIL
 def test_relate_answers_with_the_line_of_the_command(session: Outcome) -> None:
     assert result(session, 3).get("content") == [{"type": "text", "text": RELATED}]
 
 
-@XFAIL
 def test_the_relation_is_read_back_through_about_of_the_part(session: Outcome) -> None:
     assert document(session, 4).get("part_of") == ["lane"]
 
 
-@XFAIL
 def test_the_relation_is_read_back_through_about_of_the_whole(session: Outcome) -> None:
     assert document(session, 5).get("parts") == ["gate"]
 
 
-@XFAIL
 def test_a_relation_fgraph_refuses_is_a_tool_error(session: Outcome) -> None:
     assert result(session, 6).get("isError") is True
 
 
-@XFAIL
 def test_a_refused_relation_gives_the_one_line_of_the_refusal(
     session: Outcome, record: Record
 ) -> None:
@@ -224,7 +214,6 @@ def test_a_refused_relation_gives_the_one_line_of_the_refusal(
     assert result(session, 6).get("content") == [{"type": "text", "text": refusal}]
 
 
-@XFAIL
 def test_relate_without_its_second_term_is_refused_naming_it(session: Outcome) -> None:
     assert result(session, 7).get("content") == [{"type": "text", "text": REFUSED_ARGUMENTS}]
 

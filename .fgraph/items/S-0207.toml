@@ -11,6 +11,11 @@ agent = "haiku-s0207"
 commit = "fdbce84f"
 filed_during = "S-0168"
 
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at c3f116cd (merge fdbce84f) in a throwaway repository under local/scratch, development on: S-0001 started, its Task naming src/a.py; F-0001's first work item S-0002 names src/a.py; F-0002's names README.md alone. fgraph start F-0001 printed `fgraph: error: F-0001 cannot start: its work item S-0002 names src/a.py, which the Tasks of S-0001, started, name too: land S-0001 first`, exit 2, no commit made; fgraph start F-0002 printed `started F-0002 with S-0003`, exit 0. The merge ran make check green on main merged in (6646 passed). The start of a Feature is refused as the start of a work item is since S-0168."
+on = 2026-12-02 07:57:34+00:00
+
 [criterion]
 given = "a started work item whose Task names src/a.py, and a Feature in Backlog whose first work item's Task names it too"
 when = "fgraph start of the Feature is run"

@@ -75,3 +75,8 @@ supersedes = [
     "S-0187#1",
     "S-0187#3",
 ]
+
+[[progress]]
+text = "red: exit 4 (pytest finds no file tests/functional/test_mcp_terms.py, before the file exists)"
+noted = 2026-12-02 04:30:08+00:00
+task = "T-0934"

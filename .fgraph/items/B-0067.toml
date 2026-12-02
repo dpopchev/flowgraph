@@ -52,3 +52,8 @@ created = 2026-12-02 06:52:03+00:00
 text = "red: exit 1 under --runxfail: the squash taken-up landing exits 2 naming fgraph sync (3 red tests fail, the guard passes on its first run as the Task lists it)"
 noted = 2026-12-02 08:08:10+00:00
 task = "T-1000"
+
+[[progress]]
+text = "red: exit 1 -- the squash unit test fails on today's behind_main: assert ['a.txt'] == []"
+noted = 2026-12-02 08:20:43+00:00
+task = "T-1001"

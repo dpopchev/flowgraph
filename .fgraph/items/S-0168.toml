@@ -99,3 +99,8 @@ task = "T-0749"
 text = "red: exit 1 (check red as printed: grep of check_files_free def absent before stub; with typed stubs raising NotImplementedError, 15 failed in tests/development/overlap)"
 noted = 2026-12-02 05:45:32+00:00
 task = "T-0750"
+
+[[progress]]
+text = "red: exit 1 (marks removed: 2 failed, 3 passed in tests/functional/test_start_overlap.py)"
+noted = 2026-12-02 06:02:49+00:00
+task = "T-0751"

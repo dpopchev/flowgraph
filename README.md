@@ -2268,6 +2268,15 @@ fgraph sync
 # fgraph: error: main does not merge into wi/S-0001-...: conflict in <file> -- nothing is merged, the branch is as it was
 ```
 
+`fgraph land` of the same branch on that conflict is refused in one line that
+names the files in conflict and `fgraph sync`; the merge it held is aborted, so
+nothing is merged and `main` is left as it was (B-0065):
+
+```sh
+fgraph land S-0001 --message "feat: land the first Story"
+# fgraph: error: S-0001 cannot land: main and wi/S-0001-raise-the-stories-fgraph conflict in notes.txt -- nothing is merged; run fgraph sync in its worktree
+```
+
 The merge is then yours, `git merge main` in the worktree. The refusals of
 exit 2 are the development off, outside a git work tree, on `main` or on a
 branch no work item owns, and a tracked file changed and not committed (an

@@ -60,3 +60,8 @@ task = "T-1000"
 text = "red: exit 1 -- the squash unit test fails on today's behind_main: assert ['a.txt'] == []"
 noted = 2026-12-02 08:20:43+00:00
 task = "T-1001"
+
+[[progress]]
+text = "red: exit 1 -- grep -q 'B-0067' docs/domain-model.md exited 1 before the edit. Lane slip: the edit was made before T-1002 was started (start came after the edit, both before make check); the red was the grep run first, the start after."
+noted = 2026-12-02 08:37:35+00:00
+task = "T-1002"

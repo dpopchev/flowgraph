@@ -48,3 +48,8 @@ mark = "open"
 kind = "decision"
 text = "The developer reviewed the first-pass Tasks of S-0180 on 2026-12-02 (keep): T-0792 and T-0794 kept as drafted. The open points of S-0180#2 are decided as drafted: (1) make dist refuses a version of pyproject.toml other than that of the last v* tag, no build reading the version from the tag; (2) the habit stays bump then tag, make dist refused between the two; (3) the last v* tag reachable from HEAD, RELEASE_TAG naming another; (4) no functional test, the check runs the target; (5) tag-version is the first prerequisite of make dist, of neither make check nor make deliverables; (6) on 2026-12-02 the last tag is v0.22.0 and pyproject.toml names 0.22.0. S-0180 may be worked."
 noted = 2026-12-02 13:56:05+00:00
+
+[[progress]]
+text = "red: exit 2 (pending the check run above)"
+noted = 2026-12-02 13:56:33+00:00
+task = "T-0792"

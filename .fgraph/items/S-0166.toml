@@ -14,6 +14,11 @@ depends_on = [
     "Q-0003",
 ]
 
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at 024b70bb (merge 4977f16d) in a throwaway repository under local/scratch, development on, S-0001 and S-0002 started each in its worktree: ten rounds of fgraph add task run as two processes at one time, one in each worktree, printed two different ids every round (added T-0004 to S-0001 | added T-0003 to S-0002, ... added T-0021 | T-0022), the lower id going to either side as the two raced; rounds with one id twice: 0 of 10; rounds with a refusal: 0; no Task lost. Q-0003 saw one id twice in 12 of 20 rounds before. Each Task gets an id of its own: the add of a Task takes the lock of main's record across the worktrees."
+on = 2026-12-02 05:51:38+00:00
+
 [criterion]
 given = "two started work items, each in its worktree"
 when = "fgraph add task is run in both at one time"

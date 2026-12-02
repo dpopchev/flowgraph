@@ -13,6 +13,11 @@ agent = "haiku-b0063"
 commit = "a7c97eef"
 filed_during = "U-0047"
 
+[verified]
+answer = "yes"
+text = "Run by haiku-b0063 on main (holding the merge a7c97eef) on 2026-12-02: uv run pytest tests/functional/test_parse_once.py prints 4 passed on the checkout. In a throwaway copy made by git archive under local/scratch/, with the read_named call of src/flowgraph/work_item/detail_file.py given tomllib.loads in place of the memo's parse, the same test prints 3 failed, 1 passed: test_status_parses_each_file_at_most_once (2 <= 1), test_show_parses_each_file_at_most_once (4 <= 1), test_about_parses_each_file_at_most_once (5 <= 1). The copy was removed; the checkout was never edited and git status is empty."
+on = 2026-12-02 15:07:25+00:00
+
 [criterion]
 observed = "test_parse_once.py counts parses by monkeypatching tomllib.loads after import, so a reader whose default parse is bound at its definition (parse: Parse = tomllib.loads) parses outside the memo of the run and is not counted: the test passes while a file is parsed twice"
 expected = "the criterion test of U-0047 fails when any reader of a file of the record parses outside the memo of its run"

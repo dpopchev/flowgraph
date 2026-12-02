@@ -5,8 +5,7 @@ the start of a work item also checks its branch out at that commit, in a worktre
 Outside a git work tree a write is left as its files, and so is the write of a record git
 ignores, whose start branches at HEAD, and every write of a record whose configuration turns
 the commits off. A record a broad rule ignores by accident, not one a rule names, is warned of
-after the write (B-0043). The steps only a landing and only a release take are held in
-flowgraph.development.steps.
+after the write (B-0043). The steps of a landing and of a release are in development.steps.
 """
 
 from collections.abc import Callable, Sequence
@@ -20,6 +19,7 @@ from flowgraph.development.branch import MAIN, branch_of
 from flowgraph.development.git import GitError
 from flowgraph.development.ignore_git import IgnoreRule, ignore_rule, names_itself
 from flowgraph.development.steps import NO_LANDING, NO_RELEASE, LandingSteps, ReleaseSteps
+from flowgraph.development.sync_git import behind_main
 from flowgraph.item.commands import ToBranch, Written
 from flowgraph.record import Config, branched
 from flowgraph.record.store import Store
@@ -149,6 +149,7 @@ def open_git(directory: Path) -> WorkTree | None:
             push=partial(git.push, top),
             upstream=partial(git.upstream_of, top),
             publish=partial(pull_git.push_beside, top),
+            behind_main=partial(behind_main, top),
         ),
         release=ReleaseSteps(
             find_tags=partial(tag_git.tags_like, top),

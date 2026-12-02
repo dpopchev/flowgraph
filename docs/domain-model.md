@@ -1491,7 +1491,7 @@ writes on the stderr of the server. The tools are `CLOSING_TOOLS` of
 
 S-0185 adds the planning moves: `add_feature`, `add_story`, `add_upkeep`, `add_bug`, `add_spike`,
 `add_task` and `add_term`, then `amend`, `remove` and `reorder`; each takes `directory` and the
-arguments of its command, an option given several times as a list. Add is seven tools, since the
+arguments of its command, an option given several times as a list. The tool add_task takes guard, true for a Task whose check is meant to pass on its first run, as fgraph add task --guard does (S-0206). Add is seven tools, since the
 input schema of a tool is one object and each kind takes its own arguments, so the tool per command
 of Answer is a tool per kind here. Every option is given as `--option=value` and the title or the
 name after `--`, so a text that starts with a dash is kept. Each is written where its command run
@@ -4242,6 +4242,14 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   complete: before the commit of a `merge-commit` or a `squash`, and before
   a `fast-forward` drops the merge and moves `main`. A gate that fails drops
   the merge held, and no later step is taken.
+- With no gate set, a landing is refused before anything is merged when the
+  branch of the work item
+  lacks what main changed since outside the record -- `S-0002 cannot land: its
+  branch lacks what main changed since outside the record: run fgraph sync in
+  <worktree> first` (S-0169); a main moved by writes of the record alone
+  refuses nothing, nor does a `fast-forward`, which has its own refusal. With a
+  gate set the landing goes on and the gate checks the merge held; the read is
+  `behind_main` of `src/flowgraph/development/sync_git.py`.
 - With `[delivery] push = true` `main` is pushed right after the merge,
   before anything of the record is written, and again as the last step of
   every way, with the tag between them (below), once the landing is

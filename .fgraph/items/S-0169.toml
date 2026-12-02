@@ -1,5 +1,5 @@
 id = "S-0169"
-state = "started"
+state = "completed"
 title = "Cut the landings fgraph takes, with no gate set, of a branch that does not hold main from every one to none"
 description = "Phase 2, Concurrent Worktree and Merge Ergonomics: filed on the word of the developer of 2026-11-25, work items for each feature, under a Feature filed as drafted and still to be reworked; its criterion follows the exit gate of the draft. The draft speaks of a rebase and of re-running the criterion: the history is forward-only, so fgraph sync merges main into the branch, and fgraph verify runs nothing, so no criterion can be re-run yet. What a landing does already: it holds the merge, runs development.gate on it and drops it when the gate fails. The Story is the gap seen on 2026-11-25: with no gate set, S-0161 landed on a branch that did not hold the landing of S-0162 and the merged tree was checked by hand. B-0034 and U-0024 stand beside it in the Backlog. Its Tasks are written when it is reworked."
 parent = "F-0026"
@@ -7,7 +7,14 @@ realizes = 4
 complexity = "low"
 created = 2026-11-25 08:08:01+00:00
 started = 2026-12-02 05:11:52+00:00
-agent = "haiku-s0169"
+completed = 2026-12-02 06:53:32+00:00
+agent = "sonnet-s0169"
+commit = "3971c3d4"
+
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at 94972e0f (merge 3971c3d4) in a throwaway repository under local/scratch, development on, no gate, merge-commit: S-0001's Task completed in its worktree, then main committed a change to notes.txt outside the record. fgraph land S-0001 printed `fgraph: error: S-0001 cannot land: its branch lacks what main changed since outside the record: run fgraph sync in <its worktree> first`, exit 2, nothing merged; after fgraph sync in the worktree (`merged main into wi/S-0001-a-story`), fgraph land S-0001 printed `landed S-0001 at 1da37ba`, exit 0. The merge of S-0169 itself ran make check green on main merged in (6633 passed). Criterion 4 of F-0026."
+on = 2026-12-02 06:54:09+00:00
 
 [criterion]
 given = "the development on, development.gate not set, and a started work item, its Tasks completed, whose branch lacks a commit of main that changed a file outside the record"
@@ -16,30 +23,39 @@ then = "it exits 2 in one line naming fgraph sync, run in its worktree, and noth
 
 [[tasks]]
 id = "T-0753"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_land_behind_main.py, failing on the criterion of S-0169"
 description = "FIRST PASS, written on 2026-11-25 before U-0018 and Q-0003 were completed and before the rework of its Feature: the coordinator reviews this Task once both are completed, before the work item starts (S-0169, its decision of 2026-11-25). If no later line of S-0169 says its Tasks were reviewed, stop and say so. One new file, no source change: tests/functional/test_land_behind_main.py (about 170 lines), functional as its pytestmark, one assert per test, on a real git repository in a temporary directory with the development on, never a faked git, the identity of its commits from the environment. Copy the repository, IDENTITY, Outcome, fgraph, git and the way a Task is completed at a commit of tests/functional/test_land_work_item.py. The record: two Stories, each with one Task naming its own file, a.txt and b.txt, --check true; both started; in each worktree the Task started, its file committed, the Task completed at that commit; then fgraph land S-0001 on main. XFAIL = pytest.mark.xfail(strict=True, reason='S-0169: a branch that lacks what main changed is landed unchecked'). Red tests under XFAIL: the status and the last error line of fgraph land S-0002 == (2, [fgraph: error: S-0002 cannot land: its branch lacks what main changed since outside the record: run fgraph sync in <the worktree of S-0002> first]); git rev-parse main after it == the one before it. Guards, no mark, passing today and after: after fgraph sync in the worktree of S-0002, the land exits 0; in a second repository where main moved since the branch by fgraph add story alone, the land exits 0 with no sync; in a third, with development.gate set to true, the land of the branch behind exits 0, the gate run on the merge held. Seen on 2026-11-25: S-0161 landed so on a branch that did not hold the landing of S-0162. Open at the review (S-0169, its finding): refuse, as here, or have the landing run the sync, or set the gate. Existing tests: none changes; if one fails, stop and say which. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_land_behind_main.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_land_behind_main.py"
 expected_output = "created: tests/functional/test_land_behind_main.py states that, with no gate set, S-0001 landed and S-0002 worked on a branch cut before it, fgraph land S-0002 exits 2 with the one line S-0002 cannot land: its branch lacks what main changed since outside the record: run fgraph sync in <its worktree> first, main left where it was; and, as guards, that it lands after fgraph sync, that it lands when main moved by a write of the record alone, and that it lands with a gate set. Each red test carries a strict xfail naming S-0169"
 created = 2026-11-25 08:20:08+00:00
+started = 2026-12-02 05:13:45+00:00
+completed = 2026-12-02 05:31:11+00:00
+commit = "64216f5ae20d79df509d241fe767d8b06428d73f"
 
 [[tasks]]
 id = "T-0754"
-state = "backlog"
+state = "completed"
 title = "Refuse the landing, with no gate set, of a branch that lacks what main changed outside the record"
-description = "FIRST PASS, written on 2026-11-25 before U-0018 and Q-0003 were completed and before the rework of its Feature: the coordinator reviews this Task once both are completed, before the work item starts (S-0169, its decision of 2026-11-25). If no later line of S-0169 says its Tasks were reviewed, stop and say so. First pass: src/flowgraph/development/sync_git.py gains behind_main(work_tree, branch, inside) -> list[str], Adapter: git diff --name-only of the merge base of main and the branch against main, the paths under the directory of the record, inside, left out; proved on the real git in tests/development/sync/test_behind_main.py -- a branch that holds main lists none; main moved by a file of the record alone lists none; main moved by a.txt lists a.txt. It reaches the landing as a step of LandingSteps of src/flowgraph/development/steps.py, given in open_git of src/flowgraph/development/commit.py, with a default that lists none so no fake of the suite changes. land_item of src/flowgraph/development/land.py asks it right after the branch to land is found and before the merge, when the configuration sets no gate: the line is {item} cannot land: its branch lacks what main changed since outside the record: run fgraph sync in {worktree} first. With a gate set the landing goes on as before, the gate checking the merge held. Mind make lines: if land.py passes 250 lines, the check moves to a module of its own beside it, named in the hand-back. Red first: the adapter as a typed stub, its tests failing, then its body; then remove XFAIL and its marks from tests/functional/test_land_behind_main.py, see the two tests fail, then the check. Out of bounds: src/flowgraph/parser/, src/flowgraph/development/sync.py, every other file of src/ and of tests/, the docs."
+description = "AMENDED 2026-12-02 on the developer's word (name them, sync first; keep the fast-forward exemption): T-0754 also names src/flowgraph/development/land_behind.py (new, holding check_holds_main, since land.py would pass 250 lines with it inline) and three tests that landed a branch lacking a commit of main and are now refused as the Then says: tests/functional/test_hand.py, tests/functional/test_land_dirty.py and tests/functional/test_land_push_refused.py -- each runs fgraph sync in the worktree of the branch before its land, nothing asserted loosened. development.merge = fast-forward keeps its own refusal (cannot land by fast-forward: ... rebase ... or merge main into it) and is not given the new line. FIRST PASS, written on 2026-11-25 before U-0018 and Q-0003 were completed and before the rework of its Feature: the coordinator reviews this Task once both are completed, before the work item starts (S-0169, its decision of 2026-11-25). If no later line of S-0169 says its Tasks were reviewed, stop and say so. First pass: src/flowgraph/development/sync_git.py gains behind_main(work_tree, branch, inside) -> list[str], Adapter: git diff --name-only of the merge base of main and the branch against main, the paths under the directory of the record, inside, left out; proved on the real git in tests/development/sync/test_behind_main.py -- a branch that holds main lists none; main moved by a file of the record alone lists none; main moved by a.txt lists a.txt. It reaches the landing as a step of LandingSteps of src/flowgraph/development/steps.py, given in open_git of src/flowgraph/development/commit.py, with a default that lists none so no fake of the suite changes. land_item of src/flowgraph/development/land.py asks it right after the branch to land is found and before the merge, when the configuration sets no gate: the line is {item} cannot land: its branch lacks what main changed since outside the record: run fgraph sync in {worktree} first. With a gate set the landing goes on as before, the gate checking the merge held. Mind make lines: if land.py passes 250 lines, the check moves to a module of its own beside it, named in the hand-back. Red first: the adapter as a typed stub, its tests failing, then its body; then remove XFAIL and its marks from tests/functional/test_land_behind_main.py, see the two tests fail, then the check. Out of bounds: src/flowgraph/parser/, src/flowgraph/development/sync.py, every other file of src/ and of tests/, the docs."
 check = "uv run pytest tests/functional/test_land_behind_main.py tests/functional/test_land_work_item.py tests/functional/test_land_merge.py tests/functional/test_land_gate.py tests/functional/test_sync.py tests/development/sync tests/development/land -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_land_behind_main.py && make lines && uv run pyright"
 expected_output = "changed: behind_main(work_tree, branch, inside) of src/flowgraph/development/sync_git.py lists the files outside the record that main changed since the branch last held it; land_item of src/flowgraph/development/land.py raises LandError with the one line of the criterion, before anything is merged, when no gate is set and that list is not empty; created: tests/development/sync/test_behind_main.py states the adapter on the real git. No xfail mark is left in tests/functional/test_land_behind_main.py"
 created = 2026-11-25 08:20:21+00:00
+started = 2026-12-02 05:31:57+00:00
+completed = 2026-12-02 06:34:36+00:00
+commit = "66e967c7849f2dc8a4402279eb50a1f2112398e1"
 
 [[tasks]]
 id = "T-0755"
-state = "backlog"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say a landing with no gate set is refused for a branch that lacks what main changed"
 description = "FIRST PASS, written on 2026-11-25 before U-0018 and Q-0003 were completed and before the rework of its Feature: the coordinator reviews this Task once both are completed, before the work item starts (S-0169, its decision of 2026-11-25). If no later line of S-0169 says its Tasks were reviewed, stop and say so. Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Keep the words lacks what main changed since outside the record on one line in each file: the check greps them. docs/domain-model.md: grep -n 'the merge held' finds the passage on the landing; add a bullet: with no gate set, a landing is refused before anything is merged when the branch of the work item lacks what main changed since outside the record -- `S-0002 cannot land: its branch lacks what main changed since outside the record: run fgraph sync in <worktree> first` (S-0169); a main moved by writes of the record alone refuses nothing; with a gate set the landing goes on and the gate checks the merge held; the read is `behind_main` of `src/flowgraph/development/sync_git.py`. README.md: grep -n 'fgraph land' finds its passage; the same in short, with the refusal as a comment line of an sh block. If grep -n 'S-0169' of the two files finds another line when this Task runs, make it true and say so."
 check = "grep -q 'lacks what main changed since outside the record' README.md && grep -q 'lacks what main changed since outside the record' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, in the passage on the landing, and README.md, in the passage on fgraph land, say that with no gate set a landing is refused, nothing merged, when the branch lacks a commit of main that changed a file outside the record, with the line naming fgraph sync, and that a gate set checks the merge held in its place"
 created = 2026-11-25 08:20:33+00:00
+started = 2026-12-02 06:34:38+00:00
+completed = 2026-12-02 06:44:05+00:00
+commit = "5eca8da05acd2103097719240b809af874a9d091"
 
 [[knowledge]]
 kind = "finding"
@@ -64,3 +80,38 @@ supersedes = [
 kind = "decision"
 text = "Reviewed and decided by the developer on 2026-12-02 (refuse, naming fgraph sync): with development.gate not set, fgraph land of a branch that lacks a commit of main changing a file outside the record exits 2 in one line naming fgraph sync, run in its worktree, nothing merged. T-0753 to T-0755 kept as written; every file they name is on main, src/flowgraph/development/commit.py at 249 of the 250 lines make lines holds and tests/functional/test_land_work_item.py at 240: the lane adds no line to commit.py or moves one out. The FIRST PASS lines of its Tasks are met by this review."
 noted = 2026-12-02 04:34:00+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Corrected by the coordinator on 2026-12-02: the review line of that day said the lane adds no line to src/flowgraph/development/commit.py (249 lines); make lines refuses a module above 250 lines alone, so T-0754 may wire behind_main in open_git of commit.py as its description says, one line taking it to 250, or with fewer from land.py or steps.py if that is as plain. More than one line there is moved out first."
+noted = 2026-12-02 05:31:27+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "T-0754 of S-0169 names src/flowgraph/development/land_behind.py and tests/functional/test_hand.py, test_land_dirty.py and test_land_push_refused.py, which sync before their land, and leaves fast-forward its own refusal, on the developer's word of 2026-12-02."
+noted = 2026-12-02 06:19:21+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-02: T-0754 names src/flowgraph/development/land_behind.py and the three tests that landed a branch behind main (tests/functional/test_hand.py, test_land_dirty.py, test_land_push_refused.py), each syncing before its land; development.merge = fast-forward keeps its own refusal and is exempt from the new line."
+noted = 2026-12-02 06:19:34+00:00
+
+[[progress]]
+text = "red: exit 4 (file not found: tests/functional/test_land_behind_main.py), before the file exists"
+noted = 2026-12-02 05:13:53+00:00
+task = "T-0753"
+
+[[progress]]
+text = "red: exit 0 of the check after the file, then --runxfail: the 3 strict xfail tests fail (land S-0002 exits 0 not 2, no refusal line, main moved); the 3 guards pass"
+noted = 2026-12-02 05:15:20+00:00
+task = "T-0753"
+
+[[progress]]
+text = "red: exit 1 -- xfail marks removed, the 3 tests of the criterion fail; behind_main as a typed stub raising NotImplementedError, its 3 unit tests fail"
+noted = 2026-12-02 05:34:16+00:00
+task = "T-0754"
+
+[[progress]]
+text = "red: exit 1 -- neither README.md nor docs/domain-model.md holds the words yet"
+noted = 2026-12-02 06:34:44+00:00
+task = "T-0755"

@@ -184,4 +184,5 @@ def test_a_path_git_ignores_does_not_refuse_the_landing(tmp_path: Path) -> None:
     git(checkout, "commit", "--quiet", "--message", "chore: ignore local")
     (checkout / "local").mkdir()
     (checkout / "local" / "notes.txt").write_text("notes\n", encoding="utf-8")
+    fgraph(["sync"], tmp_path / WORKTREE)
     assert land(LAND, checkout).outcome.status == 0

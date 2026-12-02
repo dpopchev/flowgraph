@@ -161,6 +161,24 @@ def test_a_task_without_a_check() -> None:
     assert given == ["add", "task", "--parent=S-0001", "--output=changed: a.py", "--", "a title"]
 
 
+def test_a_task_with_a_guard_gives_a_bare_guard() -> None:
+    given = argv("add_task", title="a title", parent="S-0001", output="changed: a.py", guard=True)
+    assert given == [
+        "add",
+        "task",
+        "--parent=S-0001",
+        "--output=changed: a.py",
+        "--guard",
+        "--",
+        "a title",
+    ]
+
+
+def test_a_task_with_no_guard_gives_no_guard() -> None:
+    given = argv("add_task", title="a title", parent="S-0001", output="changed: a.py", guard=False)
+    assert given == ["add", "task", "--parent=S-0001", "--output=changed: a.py", "--", "a title"]
+
+
 def test_a_task_with_a_description() -> None:
     given = argv("add_task", title="t", parent="S-0001", output="o", description="free text")
     assert given[-3] == "--description=free text"

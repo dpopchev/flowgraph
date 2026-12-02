@@ -519,6 +519,7 @@ A coordinator files a plan with no shell through the adds, one tool per kind -- 
 add_story, add_upkeep, add_bug, add_spike, add_task and add_term -- and through amend, remove
 and reorder; each takes the options of its command as arguments, an option given several times as
 a list, and is called in the directory fgraph writes that move in.
+The tool add_task takes guard, true for a Task whose check is meant to pass on its first run, as fgraph add task --guard does (S-0206).
 A session closes and configures a record with no shell: release tags the head of main with its next
 version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the
 configuration and config_set sets one key, each called on main.
@@ -1190,6 +1191,15 @@ naming the command and its status:
 ```sh
 fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 # fgraph: error: S-0001 cannot land: development.gate = "make check" exited with status 2
+```
+
+With no gate set, a landing is refused instead, nothing merged, when the
+branch lacks a commit of `main` that changed a file outside the record; a gate
+set checks the merge held in its place:
+
+```sh
+fgraph land S-0002 --message "feat: land another Story"
+# fgraph: error: S-0002 cannot land: its branch lacks what main changed since outside the record: run fgraph sync in <its worktree> first
 ```
 
 Nothing is merged then: the Story stays started, with its branch and its

@@ -146,6 +146,8 @@ def taken_up(tmp_path: Path, origin: Path, development: str, argv: Sequence[str]
     """The land run again once the url of origin is put back; the sha is that of the first."""
     refused = refused_land(tmp_path, origin, development, argv)
     git(refused.checkout, "remote", "set-url", "origin", str(origin))
+    if "squash" in development:  # a squash leaves main with a commit its branch lacks
+        fgraph(["sync"], tmp_path / WORKTREE)
     return Refused(refused.checkout, fgraph(argv, refused.checkout), refused.sha)
 
 

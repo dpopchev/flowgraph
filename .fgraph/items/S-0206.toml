@@ -1,13 +1,20 @@
 id = "S-0206"
-state = "started"
+state = "completed"
 title = "Raise the guard Tasks a coordinator adds through the tool add_task of fgraph mcp from none to every one"
 description = "Found by the lane sonnet-s0185 on 2026-12-01: the tool add_task of src/flowgraph/mcp/adds.py takes title, parent, output, check and description, not --guard, which the command takes. Its Tasks are written when it is ordered."
 parent = "F-0039"
 complexity = "low"
 created = 2026-12-01 20:35:03+00:00
 started = 2026-12-02 06:52:13+00:00
+completed = 2026-12-02 07:43:47+00:00
 agent = "haiku-s0206"
+commit = "f9e3d208"
 filed_during = "S-0185"
+
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at ec3499a2 (merge f9e3d208) on a scratch record in its own git repository, development on, one Story, a session over fgraph mcp stdio: add_task with guard true answered `added T-0001 to S-0001`, add_task with no guard answered `added T-0002 to S-0001`; fgraph show S-0001 --format json lists T-0001 with guard true and T-0002 with guard false. A guard Task is added through the tool as fgraph add task --guard adds one."
+on = 2026-12-02 07:44:09+00:00
 
 [criterion]
 given = "a session on fgraph mcp with a started work item"
@@ -16,32 +23,56 @@ then = "a guard Task is added, as fgraph add task --guard adds one"
 
 [[tasks]]
 id = "T-0994"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_mcp_add_guard.py, failing on the criterion of S-0206"
 description = "One new test file, no source change. functional as its pytestmark, one assert per test; a session over fgraph mcp stdio as tests/functional/test_mcp_planning.py drives one (read it first: its Outcome, the messages, parsed); a record in tmp_path with the development on (Tasks take --check), one Story. Calls: add_task with parent S-0001, output, check true and guard true; add_task the same with no guard. Red under XFAIL = pytest.mark.xfail(strict=True, reason='S-0206: add_task takes no guard'): the first call is no tool error; fgraph show S-0001 --format json lists its first Task with guard true. Guard, no mark: the second Task lists guard false. See the marked tests fail under --runxfail on the refused argument, none on the arrangement. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_mcp_add_guard.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_mcp_add_guard.py"
 expected_output = "created: tests/functional/test_mcp_add_guard.py states that the tool add_task of fgraph mcp, given guard true, adds a Task that fgraph show --format json lists with guard true, and as a guard that one added without it lists guard false; each red test carries a strict xfail naming S-0206"
 created = 2026-12-02 06:51:50+00:00
+started = 2026-12-02 06:52:45+00:00
+completed = 2026-12-02 07:09:38+00:00
+commit = "a6a36e998242b419d5d2db4d6b9b62afe28d18f8"
 
 [[tasks]]
 id = "T-0995"
-state = "backlog"
+state = "completed"
 title = "Take guard in the tool add_task -> a bare --guard for a true flag"
 description = "Two files and a test file. src/flowgraph/mcp/adds.py (217 lines; make lines holds 250): TaskArguments gains guard: bool = Field(default=False, description=...) in the words of the help of --guard (src/flowgraph/parser/add.py: its check is meant to pass on its first run, so fgraph complete asks no red of it); _option (grep -n '^def _option') gives [flag] for a value that is True and [] for False, before the other cases, so no other field changes its argv. tests/mcp/adds/test_add_tools.py: one assert each, a true guard gives the argv ... --guard ... and a false one none. Red first: the unit tests fail on today's _option (--guard=True), then the change; then remove the xfail marks of tests/functional/test_mcp_add_guard.py and see it pass. Out of bounds: every other file of src/, the docs."
 check = "uv run pytest tests/functional/test_mcp_add_guard.py tests/mcp tests/functional/test_mcp_planning.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_mcp_add_guard.py && make lines && uv run pyright"
 expected_output = "changed: TaskArguments of src/flowgraph/mcp/adds.py holds guard: bool = False, described in the words of the help of fgraph add task --guard; _option gives a bare --guard for a true flag and nothing for a false one; tests/mcp/adds/test_add_tools.py states both; no xfail mark is left in tests/functional/test_mcp_add_guard.py"
 created = 2026-12-02 06:51:51+00:00
+started = 2026-12-02 07:09:49+00:00
+completed = 2026-12-02 07:26:20+00:00
+commit = "64bfaf1d0d88ca0ae7d8a5473183eb392305eea5"
 
 [[tasks]]
 id = "T-0996"
-state = "backlog"
+state = "completed"
 title = "Say in README.md and docs/domain-model.md that the tool add_task takes guard"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep -n 'add_story' (the passage of the planning tools of S-0185), never by line number; plain ASCII; keep the words 'add_task takes guard' whole on one line in each file: the check greps them. One sentence each: the tool add_task takes guard, true for a Task whose check is meant to pass on its first run, as fgraph add task --guard (S-0206). Red: the greps exit 1 first. Out of bounds: every file under src/ and tests/."
 check = "grep -q 'add_task takes guard' README.md && grep -q 'add_task takes guard' docs/domain-model.md"
 expected_output = "changed: README.md and docs/domain-model.md say the tool add_task of fgraph mcp takes guard, as fgraph add task --guard does"
 created = 2026-12-02 06:51:53+00:00
+started = 2026-12-02 07:26:27+00:00
+completed = 2026-12-02 07:42:35+00:00
+commit = "cc420db87626ff2e2dccab32750bd71b1417d6f4"
 
 [[knowledge]]
 kind = "decision"
 text = "The developer decided on 2026-12-01: S-0206 stays under F-0039, an mcp planning gap of the family of S-0185; its Tasks are written when it is ordered."
 noted = 2026-12-01 21:42:15+00:00
+
+[[progress]]
+text = "red: exit 1 under --runxfail: test_the_guard_task_is_not_refused refused with 'guard: Extra inputs are not permitted'; test_the_guard_task_is_listed_with_guard_true None is not True; the plain-task test passes unmarked"
+noted = 2026-12-02 06:53:37+00:00
+task = "T-0994"
+
+[[progress]]
+text = "red: exit 1: test_a_task_with_a_guard_gives_a_bare_guard and test_a_task_with_no_guard_gives_no_guard fail on today's TaskArguments, the guard refused as an extra input (no field yet; _option not reached)"
+noted = 2026-12-02 07:10:05+00:00
+task = "T-0995"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-02 07:26:34+00:00
+task = "T-0996"

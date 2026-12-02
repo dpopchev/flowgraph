@@ -46,3 +46,8 @@ created = 2026-12-02 06:51:53+00:00
 kind = "decision"
 text = "The developer decided on 2026-12-01: S-0206 stays under F-0039, an mcp planning gap of the family of S-0185; its Tasks are written when it is ordered."
 noted = 2026-12-01 21:42:15+00:00
+
+[[progress]]
+text = "red: exit 1 under --runxfail: test_the_guard_task_is_not_refused refused with 'guard: Extra inputs are not permitted'; test_the_guard_task_is_listed_with_guard_true None is not True; the plain-task test passes unmarked"
+noted = 2026-12-02 06:53:37+00:00
+task = "T-0994"

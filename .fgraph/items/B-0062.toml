@@ -10,9 +10,6 @@ complexity = "medium"
 created = 2026-12-01 16:05:05+00:00
 started = 2026-12-02 10:55:22+00:00
 agent = "sonnet-b0062"
-progress = [
-    { text = "red: exit 4", noted = 2026-12-02 10:57:05+00:00, task = "T-1004" },
-]
 
 [criterion]
 observed = "after git mv rules/board.md rules/record.md in a wi/ worktree whose brief names both, fgraph commit exits 0 with a commit holding the add of rules/record.md alone, the D of rules/board.md left staged, fgraph complete passes and fgraph land merges then fails at git worktree remove; after git rm -q rules/board.md, fgraph commit refuses: git add -- rules/board.md failed: pathspec did not match any files"
@@ -77,3 +74,13 @@ kind = "finding"
 text = "Open, carried from part (2) of B-0062#1 and no part of the Tasks of B-0062: whether fgraph complete should read the commit, not the work tree, for a check that reads files. Read on 2026-12-02: the check runs in the worktree of the work item (src/flowgraph/development/task_run.py) and the commit is held to the brief by the files git show --first-parent --name-only lists, which also lists a rename by its new path alone. Options: leave it, the commit and the work tree agreeing once B-0062 lands; run the check on the tree of the commit, a clean checkout for each complete, slower, a new adapter, and a change for every check that reads an untracked file or what a build wrote; or refuse a complete while something is left staged. A work item of its own if wanted: it becomes part of B-0062 only if a deletion or a rename is seen left behind after the fix with a passing check."
 noted = 2026-12-02 10:31:31+00:00
 mark = "open"
+
+[[progress]]
+text = "red: exit 4"
+noted = 2026-12-02 10:57:05+00:00
+task = "T-1004"
+
+[[progress]]
+text = "red: exit 1 (test -f of test_commit_git.py fails; pytest ran green before it)"
+noted = 2026-12-02 11:23:14+00:00
+task = "T-1005"

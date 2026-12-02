@@ -89,3 +89,8 @@ task = "T-1004"
 text = "red: exit 1 (test -f of test_commit_git.py fails; pytest ran green before it)"
 noted = 2026-12-02 11:23:14+00:00
 task = "T-1005"
+
+[[progress]]
+text = "red: exit 1 (earlier lane); resumed with the change in place, re-aim and marks removed"
+noted = 2026-12-02 11:36:58+00:00
+task = "T-1005"

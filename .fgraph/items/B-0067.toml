@@ -6,6 +6,7 @@ parent = "F-0026"
 complexity = "low"
 created = 2026-12-02 06:44:29+00:00
 started = 2026-12-02 08:07:04+00:00
+agent = "haiku-b0067"
 depends_on = [
     "S-0169",
     "B-0065",

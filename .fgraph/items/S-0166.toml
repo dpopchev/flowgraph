@@ -76,3 +76,8 @@ noted = 2026-12-02 05:15:22+00:00
 text = "red: exit 1 under --runxfail, 2 failed 4 passed, 3 of 3 runs, both on the clash itself (two adds printed added T-0003 each; ids listed under the two Stories 3 distinct of 4); the arrangement raised nothing"
 noted = 2026-12-02 05:01:22+00:00
 task = "T-0742"
+
+[[progress]]
+text = "red: exit 1: test_lock_across.py 4 failed on the NotImplementedError stub; with the xfail marks removed and no wiring, test_task_ids_at_one_time.py 2 failed on the clash (one id twice)"
+noted = 2026-12-02 05:18:46+00:00
+task = "T-0743"

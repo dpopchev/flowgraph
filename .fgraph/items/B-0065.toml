@@ -56,3 +56,8 @@ noted = 2026-12-02 07:20:07+00:00
 text = "red: exit 1 under --runxfail: 2 failed (the last line names no notes.txt; names no fgraph sync), 4 guards passed. Lane error: the test file was written before fgraph start T-0991, so the check's own red (file absent) was not seen first."
 noted = 2026-12-02 06:56:05+00:00
 task = "T-0991"
+
+[[progress]]
+text = "red: exit 2 -- unit test test_a_merge_conflicting_is_refused_naming_the_files_in_conflict fails at collection (MergeConflict not in flowgraph.development.git); functional xfail marks removed: 2 failed (last line names no notes.txt, no fgraph sync), 4 guards passed."
+noted = 2026-12-02 07:22:00+00:00
+task = "T-0992"

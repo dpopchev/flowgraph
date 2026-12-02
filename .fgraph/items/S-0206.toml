@@ -40,13 +40,15 @@ commit = "64bfaf1d0d88ca0ae7d8a5473183eb392305eea5"
 
 [[tasks]]
 id = "T-0996"
-state = "started"
+state = "completed"
 title = "Say in README.md and docs/domain-model.md that the tool add_task takes guard"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep -n 'add_story' (the passage of the planning tools of S-0185), never by line number; plain ASCII; keep the words 'add_task takes guard' whole on one line in each file: the check greps them. One sentence each: the tool add_task takes guard, true for a Task whose check is meant to pass on its first run, as fgraph add task --guard (S-0206). Red: the greps exit 1 first. Out of bounds: every file under src/ and tests/."
 check = "grep -q 'add_task takes guard' README.md && grep -q 'add_task takes guard' docs/domain-model.md"
 expected_output = "changed: README.md and docs/domain-model.md say the tool add_task of fgraph mcp takes guard, as fgraph add task --guard does"
 created = 2026-12-02 06:51:53+00:00
 started = 2026-12-02 07:26:27+00:00
+completed = 2026-12-02 07:42:35+00:00
+commit = "cc420db87626ff2e2dccab32750bd71b1417d6f4"
 
 [[knowledge]]
 kind = "decision"

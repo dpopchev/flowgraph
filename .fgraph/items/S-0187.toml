@@ -7,6 +7,7 @@ realizes = 4
 complexity = "low"
 created = 2026-11-27 12:05:18+00:00
 started = 2026-12-02 04:28:56+00:00
+agent = "haiku-s0187"
 depends_on = [
     "S-0185",
 ]
@@ -18,30 +19,39 @@ then = "it calls the tools terms and relate, and the relation is read back throu
 
 [[tasks]]
 id = "T-0934"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_mcp_terms.py, failing on the criterion of S-0187"
 description = "One new file, no source change: tests/functional/test_mcp_terms.py (new), pytestmark = pytest.mark.functional, one assert per test. Shape it as tests/functional/test_mcp_reads.py: copy its Outcome, environment, cli, Record, parsed, replies and result -- a record in a plain temporary directory holding .fgraph, the development off, no git. The record, made on the command line, each run asserted exit 0: add term gate --means 'a check before a landing'; add term lane --means 'one work item in its own worktree'; add story 'the story title' --given 'a state' --when 'an action' --then another --about gate. listed = fgraph terms on the command line, before the session. The session: fgraph mcp run as one process, its messages written whole on stdin and closed (timeout 60), every call with directory the record: id 0 initialize (protocolVersion 2025-11-25), the notification notifications/initialized, id 1 tools/list, id 2 terms {}, id 3 relate {first gate, kind part-of, second lane}, id 4 about {id gate}, id 5 about {id lane}, id 6 relate {first gate, kind owns, second lane}, id 7 relate {first gate, kind part-of}. The tool brief is not called. After it, on the command line: refused = relate gate owns lane. XFAIL = pytest.mark.xfail(strict=True, reason='S-0187: fgraph mcp serves no terms and no relate'), each mark written @XFAIL. Red tests under XFAIL: terms and relate are among the names reply 1 lists; the content of reply 2 == one text, listed.out; the text of reply 3 is related gate part-of lane and a newline (the line of relate_term_item of src/flowgraph/term/item.py); the part_of of the JSON of reply 4 == [lane]; the parts of the JSON of reply 5 == [gate]; reply 6 has isError true; its content == one text, the last line of refused.err; the content of reply 7 == one text, the arguments of relate are refused: second: Field required; the required of the inputSchema of terms == [directory] and of relate == [directory, first, kind, second] (parametrized). Guards, no mark: listed exits 0 and names both terms; refused exits 2; the session exits 0. See each marked test fail under --runxfail: a call of a tool the server does not hold is answered -32602, Unknown tool: terms, and has no result, so reply 4 holds no relation. Existing tests: none changes; if one fails, stop and say which. Out of bounds: every file of src, every other test file, README.md and every file of docs."
 check = "uv run pytest tests/functional/test_mcp_terms.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_mcp_terms.py"
 expected_output = "created: tests/functional/test_mcp_terms.py states that fgraph mcp lists the tools terms and relate, that terms gives what fgraph terms prints, that relate answers with the line of the command and the relation is read back through the tool about on both terms, and that a relation fgraph refuses comes back as its one line. Each red test carries a strict xfail naming S-0187"
 created = 2026-11-30 12:00:16+00:00
+started = 2026-12-02 04:29:29+00:00
+completed = 2026-12-02 04:41:29+00:00
+commit = "e257f6a8104e8bd102a7dececceacba9bde6f680"
 
 [[tasks]]
 id = "T-0935"
-state = "backlog"
+state = "completed"
 title = "Add src/flowgraph/mcp/terms.py -- the tools terms and relate -- and serve them in SERVED of src/flowgraph/mcp/stdio.py"
 description = "Four files. (1) src/flowgraph/mcp/terms.py (new, about 60 lines; make lines holds 250). Its docstring: the tools of fgraph mcp on the terms of a record (S-0187, the decision of 2026-11-30): terms lists them and relate writes a relation between two; a term itself is written by the add of a term (src/flowgraph/mcp/adds.py, S-0185); each is the command of its name run in the directory the call names; fgraph terms has one format, text, so the tool gives the lines it prints, a term and its meaning a line; a relation is written on main alone, and fgraph refuses one on the branch of a work item in its own line, which the call gives back as a tool error. Arguments on ToolArguments of src/flowgraph/mcp/tools.py: terms takes the directory alone and runs [terms]; relate takes first, kind and second, each a str with a Field description in the words of the help of relate (grep -n 'relate = new_command' src/flowgraph/parser/item_commands.py), the description of kind naming the kinds from KINDS of flowgraph.term so they keep one home, and runs [relate, --, FIRST, KIND, SECOND] (seen on 2026-11-30 in a directory with no record: fgraph relate -- gate is-a check passes the parser, and a first word that starts with a dash without -- is refused as a missing TERM). The tool checks nothing fgraph checks: a kind that is none, a term the record does not hold and a term related to itself are refused by fgraph in its line. TERM_TOOLS = (terms, relate). (2) tests/mcp/terms/test_term_tools.py (new, its folder too), pytestmark = pytest.mark.view, shaped as tests/mcp/closing/test_closing_tools.py, one assert each: the two names in order; terms runs [terms]; terms given an id is refused as an extra input; relate runs [relate, --, gate, part-of, lane]; relate with no second is refused with the arguments of relate are refused: second: Field required; a kind that is none is passed on as given; terms requires the directory alone. Red first: the tests seen failing on the missing module, then typed stubs, then the models and the argv. (3) src/flowgraph/mcp/stdio.py (113 lines on 2026-11-30): grep -n '^SERVED' finds the tuple of the tools served (if it finds none, stop and say so); it gains *TERM_TOOLS after whatever it holds -- S-0185 and S-0186 add their own to the same line: keep them -- imported from flowgraph.mcp.terms in its sorted place. (4) tests/functional/test_mcp_terms.py: remove XFAIL and every mark, after the unit tests are green and before the tuple changes, to see them fail on Unknown tool; then see every test pass. The server lists two tools more: no file of tests/ names SERVED or counts the tools listed (seen on 2026-11-30); if a test fails, stop and say which. If tests/functional/test_agents.py exists (it does not on 2026-11-30: S-0182 is in Backlog), its guard fails until docs/agents.md names each tool as mcp__fgraph__<name>: add the two there, a fifth file then, and say so. Out of bounds: src/flowgraph/mcp/reads.py (READ_TOOLS stays the five reads that give JSON), adds.py, tools.py, protocol.py, src/flowgraph/parser/, src/flowgraph/term/, every other file of src/ and of tests/, README.md, docs/domain-model.md."
 check = "test -f tests/mcp/terms/test_term_tools.py && uv run pytest tests/mcp tests/functional/test_mcp_terms.py tests/functional/test_mcp_status.py tests/functional/test_mcp_reads.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_mcp_terms.py && grep -q '^TERM_TOOLS' src/flowgraph/mcp/terms.py && grep -q 'TERM_TOOLS' src/flowgraph/mcp/stdio.py && make lines && uv run pyright"
 expected_output = "created: src/flowgraph/mcp/terms.py holds TERM_TOOLS -- terms (directory), which runs fgraph terms and gives the text it prints, and relate (directory, first, kind, second), which runs fgraph relate -- and tests/mcp/terms/test_term_tools.py states them; changed: SERVED of src/flowgraph/mcp/stdio.py holds TERM_TOOLS after the tools it held; no xfail mark is left in tests/functional/test_mcp_terms.py; every tool served before answers what it answered"
 created = 2026-11-30 12:01:02+00:00
+started = 2026-12-02 04:41:35+00:00
+completed = 2026-12-02 05:10:40+00:00
+commit = "d29e9e94217a53ef6d3b9627a209749d68ce17f7"
 
 [[tasks]]
 id = "T-0936"
-state = "backlog"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say an agent lists the terms and writes a relation through the tools terms and relate"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Keep the words 'the tools terms and relate' and the word TERM_TOOLS each whole on a line: the check greps them. Write what the module holds when this Task runs: read src/flowgraph/mcp/terms.py first. README.md: grep -n 'no tool of fgraph mcp takes the approval of a landing' README.md finds the sentence that ends the prose on fgraph mcp (one line on 2026-11-30; if it finds nothing, stop and say so); after it and after any sentence S-0185 or S-0186 added there, before the sh block: an agent reads and relates the terms of the record through the tools terms and relate -- terms gives the lines fgraph terms prints, relate writes that one term is-a or part-of another, on main alone, and a term itself is added with the add of a term. docs/domain-model.md: grep -n 'CLOSING_TOOLS' docs/domain-model.md finds the end of the paragraph of S-0160 in Tools over stdio (if it finds nothing, stop and say so); after that paragraph and any paragraph S-0185 or S-0186 added there, before the heading '### Wire', a paragraph: S-0187 adds the tools terms and relate: terms (directory) and relate (directory, first, kind, second); terms is the one read that gives text, fgraph terms having no JSON, and is not of the five reads; relate is refused on the branch of a work item, as the command is, its one line a tool error; the relation is read back with the tool about of either term (is_a, part_of, kinds, parts), the brief of a work item listing its terms with their meanings and no relation; the tools are TERM_TOOLS of src/flowgraph/mcp/terms.py. Out of bounds: every file under src/ and tests/, every other file of docs/."
 check = "grep -q 'the tools terms and relate' README.md && grep -q 'the tools terms and relate' docs/domain-model.md && grep -q 'TERM_TOOLS' docs/domain-model.md"
 expected_output = "changed: README.md, in the passage on fgraph mcp, and docs/domain-model.md, in Tools over stdio, name the tools terms and relate, their arguments, that terms gives text and relate is written on main alone; docs/domain-model.md names TERM_TOOLS of src/flowgraph/mcp/terms.py"
 created = 2026-11-30 12:01:52+00:00
+started = 2026-12-02 05:10:45+00:00
+completed = 2026-12-02 05:25:15+00:00
+commit = "14a9331c6021d9f6623b97c301c665ae56c8821c"
 
 [[knowledge]]
 kind = "finding"
@@ -73,3 +83,23 @@ supersedes = [
     "S-0187#1",
     "S-0187#3",
 ]
+
+[[progress]]
+text = "red: exit 4 (pytest finds no file tests/functional/test_mcp_terms.py, before the file exists)"
+noted = 2026-12-02 04:30:08+00:00
+task = "T-0934"
+
+[[progress]]
+text = "red seen under --runxfail: 10 failed (terms and relate unserved: Unknown tool), 5 guards pass; under the marks 10 xfailed, 5 passed"
+noted = 2026-12-02 04:31:03+00:00
+task = "T-0934"
+
+[[progress]]
+text = "red: exit 1 on the unit tests (collection error: no module flowgraph.mcp.terms); then with a raising stub 4 failed NotImplementedError; with the functional marks removed 10 failed (Unknown tool), 5 passed"
+noted = 2026-12-02 04:56:27+00:00
+task = "T-0935"
+
+[[progress]]
+text = "red: exit 1 (the docs grep finds no 'the tools terms and relate' nor TERM_TOOLS in docs/domain-model.md before the edit)"
+noted = 2026-12-02 05:11:18+00:00
+task = "T-0936"

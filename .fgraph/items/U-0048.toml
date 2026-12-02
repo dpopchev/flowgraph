@@ -11,6 +11,11 @@ completed = 2026-12-02 06:22:49+00:00
 agent = "sonnet-u0048"
 commit = "d8044e9d"
 
+[verified]
+answer = "yes"
+text = "Run on main at 73ee06f9 (merge d8044e9d): uv run pytest tests/functional/test_record_merges.py tests/functional/test_writes_at_one_time.py printed 35 passed. test_record_merges.py holds the eight pairs of writes Q-0003 probed (a, b, c, d, e, f, h1, h2), each made one on main and one in a worktree, fgraph sync exit 0 and fgraph land exit 0 per pair, in real git worktrees; the lane's gate printed 6604 passed. Every pair merges and lands with no conflict, as before, and a test now holds it: criterion 3 of F-0026."
+on = 2026-12-02 06:23:17+00:00
+
 [criterion]
 given = "two started work items, each in its worktree, and the checkout of main"
 when = "each pair of writes Q-0003 probed is made, one on main and one in a worktree, then fgraph sync and fgraph land run"

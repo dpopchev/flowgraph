@@ -66,3 +66,8 @@ task = "T-0792"
 text = "gate: make check exit 0, 6694 passed in 1029.29s"
 noted = 2026-12-02 14:15:17+00:00
 task = "T-0792"
+
+[[progress]]
+text = "red: before the edit, grep -n 'make dist' README.md found no line (the check's first grep); the check itself was not run before the edit. green: check exit 0 after the edit."
+noted = 2026-12-02 14:16:04+00:00
+task = "T-0794"

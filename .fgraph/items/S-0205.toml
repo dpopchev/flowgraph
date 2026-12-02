@@ -67,3 +67,8 @@ task = "T-1014"
 text = "waiting on the gate run (make check, TMPDIR outside WT) before the commit"
 noted = 2026-12-02 11:21:38+00:00
 task = "T-1014"
+
+[[progress]]
+text = "gate: make check run in progress (log: /home/dimitar/projects/flowgraph.worktrees/S-0205-tmp.log)"
+noted = 2026-12-02 11:21:42+00:00
+task = "T-1014"

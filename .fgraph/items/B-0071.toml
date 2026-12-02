@@ -13,3 +13,9 @@ filed_during = "S-0205"
 [criterion]
 observed = "On 2026-12-02 in the worktree of S-0205, mcp__fgraph__commit T-1018 (its description naming tests/functional/test_status_limits_started.py alone) made commit 4a07a991 holding that file and the uncommitted changes of T-1015 too -- src/flowgraph/parser/command.py, parser/views.py, status/next.py, status/view.py and watch_shell.py -- since fgraph commit takes every change the brief of the work item names, not those its Task names; the one guard was a refusal of an untracked file no Task names"
 expected = "fgraph commit T-nnnn commits the changes of the files its Task names alone, or refuses naming the changed files of the work item its Task does not name, so the commit of one Task holds no change of another"
+
+[[knowledge]]
+kind = "finding"
+text = "Open, from the second hand-back of sonnet-s0205 on 2026-12-02: mcp__fgraph__commit T-1019 refused (\"its brief does not name tests/functional/test_status_limits_started.py\") while the uncommitted changes of T-1015 were in the worktree, where the commit of T-1018 earlier swept the changes of T-1015 in. Which files a Task's commit takes or refuses -- those of the Task, of the work item, tracked or untracked -- is to be probed before the Tasks of B-0071 are written."
+noted = 2026-12-02 14:14:23+00:00
+mark = "open"

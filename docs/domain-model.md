@@ -1491,7 +1491,7 @@ writes on the stderr of the server. The tools are `CLOSING_TOOLS` of
 
 S-0185 adds the planning moves: `add_feature`, `add_story`, `add_upkeep`, `add_bug`, `add_spike`,
 `add_task` and `add_term`, then `amend`, `remove` and `reorder`; each takes `directory` and the
-arguments of its command, an option given several times as a list. Add is seven tools, since the
+arguments of its command, an option given several times as a list. The tool add_task takes guard, true for a Task whose check is meant to pass on its first run, as fgraph add task --guard does (S-0206). Add is seven tools, since the
 input schema of a tool is one object and each kind takes its own arguments, so the tool per command
 of Answer is a tool per kind here. Every option is given as `--option=value` and the title or the
 name after `--`, so a text that starts with a dash is kept. Each is written where its command run
@@ -3671,6 +3671,10 @@ development too.
   work item holds the files of its Tasks not completed. The check is
   `check_files_free` of `src/flowgraph/development/overlap.py`, after
   `check_parallel` among the checks of a start of `parser/checks.py`.
+  The start of a Feature takes the same check on its first work item, through
+  `check_feature_files_free` of `src/flowgraph/development/overlap.py` (S-0207),
+  refused as the start of a work item is when that work item names a source or
+  test file a started work item names.
   The start of a Feature, which starts one work item, is refused the same
   way, naming the Feature (Persistence). `fgraph status` counts as able to
   start now only as many work items as `parallel` leaves places for (Order).

@@ -19,6 +19,11 @@ HELD = (
     "{item} cannot start: its Tasks name {file}, which the Tasks of {other}, started, name too:"
     " land {other} first"
 )
+# The refusal of a start of a Feature whose first work item names a file a started work item names.
+FEATURE_HELD = (
+    "{feature} cannot start: its work item {item} names {file}, which the Tasks of {other},"
+    " started, name too: land {other} first"
+)
 _COMPLETED = "completed"
 _SOURCE = ("src/", "tests/")
 
@@ -67,6 +72,18 @@ def shared_files(rows: Iterable[WorkItemRow], item: WorkItemRow) -> list[tuple[s
         if row.id != item.id and row.state in IN_PROGRESS
         for file in _meeting(mine, _files(row.tasks))
     ]
+
+
+def check_feature_files_free(feature: str, first: str, store: Store) -> None:
+    """Raise FilesHeldError for the first file the first work item of the Feature shares."""
+    rows = [row for kind in KINDS for row in store.find_work_item_rows(kind)]
+    wanted = next((row for row in rows if row.id == first), None)
+    if wanted is None:
+        return
+    for file, other in shared_files(rows, wanted):
+        raise FilesHeldError(
+            FEATURE_HELD.format(feature=feature, item=first, file=file, other=other)
+        )
 
 
 def check_files_free(item: str, store: Store) -> None:

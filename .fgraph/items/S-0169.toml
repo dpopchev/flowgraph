@@ -11,6 +11,11 @@ completed = 2026-12-02 06:53:32+00:00
 agent = "sonnet-s0169"
 commit = "3971c3d4"
 
+[verified]
+answer = "yes"
+text = "Run with fgraph of main at 94972e0f (merge 3971c3d4) in a throwaway repository under local/scratch, development on, no gate, merge-commit: S-0001's Task completed in its worktree, then main committed a change to notes.txt outside the record. fgraph land S-0001 printed `fgraph: error: S-0001 cannot land: its branch lacks what main changed since outside the record: run fgraph sync in <its worktree> first`, exit 2, nothing merged; after fgraph sync in the worktree (`merged main into wi/S-0001-a-story`), fgraph land S-0001 printed `landed S-0001 at 1da37ba`, exit 0. The merge of S-0169 itself ran make check green on main merged in (6633 passed). Criterion 4 of F-0026."
+on = 2026-12-02 06:54:09+00:00
+
 [criterion]
 given = "the development on, development.gate not set, and a started work item, its Tasks completed, whose branch lacks a commit of main that changed a file outside the record"
 when = "fgraph land of the work item is run"

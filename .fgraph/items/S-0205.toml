@@ -62,3 +62,8 @@ task = "T-1014"
 text = "red seen under --runxfail: 5 of 6 tests fail on their assertion (the guard passes); the file was absent before the change"
 noted = 2026-12-02 11:21:25+00:00
 task = "T-1014"
+
+[[progress]]
+text = "waiting on the gate run (make check, TMPDIR outside WT) before the commit"
+noted = 2026-12-02 11:21:38+00:00
+task = "T-1014"

@@ -130,3 +130,8 @@ task = "T-0904"
 text = "red: exit 1 (marks removed, 4 failed 3 passed in tests/functional/test_status_flow.py)"
 noted = 2026-12-01 22:27:28+00:00
 task = "T-0905"
+
+[[progress]]
+text = "red: exit 1 (the greps for lead_seconds, held_share, flow.py and status --times found nothing)"
+noted = 2026-12-02 04:57:26+00:00
+task = "T-0906"

@@ -7,6 +7,11 @@ started = 2026-11-21 06:10:29+00:00
 completed = 2026-11-21 06:10:30+00:00
 commit = "eeb394f"
 
+[verified]
+answer = "yes"
+text = "sh hello.sh printed hello"
+on = 2026-12-02 15:46:44+00:00
+
 [criterion]
 given = "a Story in Backlog"
 when = "a Task is added to it with its title and expected output"

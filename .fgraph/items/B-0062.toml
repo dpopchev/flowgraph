@@ -54,3 +54,11 @@ kind = "finding"
 text = "Open from the myclaude note of 2026-12-01: (1) where the deletion is lost -- git add -- *named refuses a path gone from both index and worktree (git rm); ASSUMED, not checked, the git mv case never puts the deleted path in named; options git add --all -- *named, or skip git add for a named path absent from the worktree and leave it to git commit --only; (2) whether fgraph complete should read the commit, not the worktree, for a check that reads files."
 noted = 2026-12-01 16:05:54+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer agreed on 2026-12-02 (agree-four), on the draft of its Tasks, the answer to part (1) of B-0062#1: fgraph commit runs no git add for a named path gone from the work tree and leaves it to git commit --only, and uncommitted_files lists a staged rename by both paths (git diff --no-renames), so a brief names both paths of a rename; this changes what S-0153 (T-0659) wrote, a staged rename listed by its new path. Probed that day in a throwaway repository: git add --all -- PATH refuses a path gone from the index and the work tree as git add -- PATH does (exit 128, fatal: pathspec did not match any files), so that option is out; git commit --only commits a deletion staged by git rm and one made by a plain rm, leaves what else is staged, and refuses a path git does not know; the ASSUMED of B-0062#1 is true -- git diff --name-only HEAD lists a staged rename by its new path alone, so the old path never reaches the named paths, a second cause, in src/flowgraph/development/uncommitted_git.py. src/flowgraph/development/git.py and commit.py are each at the 250 lines make lines holds, so commit_files moves to a module of its own. Part (2) of B-0062#1 is left out of B-0062 and stays open, in the finding noted beside this line."
+noted = 2026-12-02 10:31:26+00:00
+supersedes = [
+    "B-0062#1",
+]

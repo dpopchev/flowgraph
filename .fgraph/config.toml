@@ -1,6 +1,6 @@
 [development]
 enabled = true
-parallel = 3
+parallel = 4
 driver = "agent"
 merge = "merge-commit"
 

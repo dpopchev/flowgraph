@@ -1494,6 +1494,14 @@ served. A release is refused as on the command line -- nothing completed since t
 item with no answer of `fgraph verify`, a version tagged already -- its one line a tool error. No
 tool takes an approval. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
 
+S-0187 adds the tools terms and relate: `terms` (`directory`) and `relate` (`directory`, `first`,
+`kind` -- is-a or part-of -- and `second`). `terms` is the one read that gives text, since
+`fgraph terms` has no JSON, so it is not of the five reads. `relate` is written on main alone and
+is refused on the branch of a work item as the command is, its one line a tool error. The relation
+is read back with the tool `about` of either term (`is_a`, `part_of`, `kinds`, `parts`); the brief
+of a work item lists its terms with their meanings and no relation. The tools are `TERM_TOOLS` of
+`src/flowgraph/mcp/terms.py`.
+
 ### Wire
 
 The probe is a server of about 120 lines on the standard library and pydantic: it reads one

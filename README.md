@@ -522,6 +522,9 @@ a list, and is called in the directory fgraph writes that move in.
 A session closes and configures a record with no shell: release tags the head of main with its next
 version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the
 configuration and config_set sets one key, each called on main.
+An agent reads and relates the terms of the record through the tools terms and relate: terms gives
+the lines fgraph terms prints, and relate writes that one term is-a or part-of another, on main
+alone; a term itself is added with the tool add_term.
 
 ```sh
 claude mcp add fgraph -- fgraph mcp

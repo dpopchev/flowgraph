@@ -1124,6 +1124,17 @@ Feature (further down). The next work item of a Feature, which the completion
 of the one before starts, stays in Backlog when the key refuses it, and the
 completion stands (further down).
 
+A start is refused as well when its Tasks
+name a source or test file the Tasks of a started work item name, a path under
+`src/` or under `tests/`: it exits 2 in one line naming the file and that work
+item, nothing started. A shared `README.md` or `docs/domain-model.md`
+refuses nothing, every pair of work items names both (S-0168):
+
+```sh
+fgraph start S-0002
+# fgraph: error: S-0002 cannot start: its Tasks name src/a.py, which the Tasks of S-0001, started, name too: land S-0001 first
+```
+
 The development says how a landing merges when the record names a way:
 
 ```toml

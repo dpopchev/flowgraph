@@ -3653,6 +3653,19 @@ development too.
   is started still, and the refusal names it among those `started already`.
   A started or blocked work item removed is not counted any more, so the
   start it held back is taken (S-0148).
+- A start is refused, exit 2, nothing written and no branch made, when its Tasks
+  name a source or test file the Tasks of a started work item name too, a path
+  under `src/` or under `tests/` (S-0168). The line is `S-0002 cannot start: its
+  Tasks name src/a.py, which the Tasks of S-0001, started, name too: land S-0001
+  first`. A word is a file by `path_words` of `named_files.py`, read up to the
+  words `Out of bounds:` alone, kept when its first segment is `src` or `tests`;
+  a directory with a trailing slash holds the files under it. A shared README.md
+  or docs/domain-model.md refuses nothing, the developer's decision of
+  2026-11-30: every pair of work items names both, and each merged cleanly. A
+  completed Task and a work item in Backlog hold none; a started or a blocked
+  work item holds the files of its Tasks not completed. The check is
+  `check_files_free` of `src/flowgraph/development/overlap.py`, after
+  `check_parallel` among the checks of a start of `parser/checks.py`.
   The start of a Feature, which starts one work item, is refused the same
   way, naming the Feature (Persistence). `fgraph status` counts as able to
   start now only as many work items as `parallel` leaves places for (Order).

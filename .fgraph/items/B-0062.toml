@@ -17,12 +17,13 @@ expected = "fgraph commit makes a commit holding every change the brief names, a
 
 [[tasks]]
 id = "T-1004"
-state = "backlog"
+state = "started"
 title = "Add tests/functional/test_commit_deletions.py, failing on the expected of B-0062"
 description = "One new test file, tests/functional/test_commit_deletions.py, no source change. functional as its pytestmark, one assert per test; a real git repository in tmp_path with the development on, its identity from the GIT_AUTHOR_ and GIT_COMMITTER_ variables by monkeypatch and an empty GIT_CONFIG_GLOBAL; read first tests/functional/test_commit_task.py and tests/functional/test_land_work_item.py and copy their helpers (fgraph, git, the environment). The record: the tracked files old.txt, gone.txt and other.txt on main; one Story with one Task whose description and expected output name old.txt, new.txt and gone.txt and whose check is true; the Story and the Task started, the work done in its worktree. XFAIL = pytest.mark.xfail(strict=True, reason='B-0062: fgraph commit drops or refuses the deletion of a named file'). Red under XFAIL: after git rm gone.txt, fgraph commit exits 0; its commit holds the deletion of gone.txt; after git mv old.txt new.txt, fgraph commit leaves git status --porcelain empty; its commit holds the deletion of old.txt. Guards, with no mark and passing today: a plain rm of gone.txt then fgraph commit commits the deletion; another.txt staged by hand stays staged and out of the commit; a file the brief does not name is still refused. See each marked test fail under --runxfail on its assertion, none on the arrangement. Probed on 2026-12-02 in a throwaway record: after git mv old.txt new.txt, fgraph commit exits 0 with new.txt alone in the commit and D old.txt left staged; after git rm, it exits 2 with git add -- new.txt failed: fatal: pathspec 'new.txt' did not match any files. Red first: before the change the check exits 4, the file being absent; see it. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_commit_deletions.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_commit_deletions.py"
 expected_output = "created: tests/functional/test_commit_deletions.py states that fgraph commit of a started Task whose brief names a file removed with git rm, and a file renamed with git mv with both names in the brief, makes a commit holding each deletion and the rename and leaves nothing staged outside it; each red test carries a strict xfail naming B-0062"
 created = 2026-12-02 10:29:08+00:00
+started = 2026-12-02 10:56:02+00:00
 
 [[tasks]]
 id = "T-1005"

@@ -70,3 +70,8 @@ noted = 2026-12-02 04:34:00+00:00
 text = "red: exit 4 (file not found: tests/functional/test_land_behind_main.py), before the file exists"
 noted = 2026-12-02 05:13:53+00:00
 task = "T-0753"
+
+[[progress]]
+text = "red: exit 0 of the check after the file, then --runxfail: the 3 strict xfail tests fail (land S-0002 exits 0 not 2, no refusal line, main moved); the 3 guards pass"
+noted = 2026-12-02 05:15:20+00:00
+task = "T-0753"

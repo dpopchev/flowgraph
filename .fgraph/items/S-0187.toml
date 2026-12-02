@@ -88,3 +88,8 @@ task = "T-0934"
 text = "red seen under --runxfail: 10 failed (terms and relate unserved: Unknown tool), 5 guards pass; under the marks 10 xfailed, 5 passed"
 noted = 2026-12-02 04:31:03+00:00
 task = "T-0934"
+
+[[progress]]
+text = "red: exit 1 on the unit tests (collection error: no module flowgraph.mcp.terms); then with a raising stub 4 failed NotImplementedError; with the functional marks removed 10 failed (Unknown tool), 5 passed"
+noted = 2026-12-02 04:56:27+00:00
+task = "T-0935"

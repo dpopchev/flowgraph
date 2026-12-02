@@ -24,6 +24,11 @@ def holds(work_tree: Path, branch: str) -> bool:
     return run_git(work_tree, "rev-list", "--count", f"HEAD..refs/heads/{branch}") == "0"
 
 
+def conflicted_files(work_tree: Path) -> list[str]:
+    """Adapter: the files in conflict of the merge held in the work tree, as git lists them."""
+    return run_git(work_tree, "diff", "--name-only", "--diff-filter=U").splitlines()
+
+
 def merge_branch(work_tree: Path, branch: str, message: str) -> list[str]:
     """Adapter: merge the branch into the work tree by one merge commit under the message.
 

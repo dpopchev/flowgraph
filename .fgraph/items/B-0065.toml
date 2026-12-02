@@ -6,6 +6,7 @@ parent = "F-0026"
 complexity = "low"
 created = 2026-12-01 19:54:14+00:00
 started = 2026-12-02 06:53:35+00:00
+agent = "haiku-b0065"
 depends_on = [
     "S-0169",
 ]
@@ -17,27 +18,66 @@ expected = "fgraph land names the files in conflict as fgraph sync does: conflic
 
 [[tasks]]
 id = "T-0991"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_land_conflict_named.py, failing on the expected of B-0065"
 description = "One new test file, no source change. functional as its pytestmark, one assert per test; a real git repository in tmp_path with the development on, identity from the GIT_AUTHOR_/GIT_COMMITTER_ variables by monkeypatch and an empty GIT_CONFIG_GLOBAL, as tests/functional/test_land_work_item.py builds it (read it first). The record: a tracked file notes.txt on main; a Story with one Task naming notes.txt, started; in its worktree notes.txt changed and committed through fgraph commit, the Task completed; on main notes.txt changed otherwise and committed by git, so the two conflict; then fgraph land of the Story from main. XFAIL = pytest.mark.xfail(strict=True, reason='B-0065: fgraph land names no file in conflict'). Red tests under XFAIL: the last line of the error output names notes.txt; it names fgraph sync. Guards, no mark, passing today: the land exits 2; main holds no MERGE_HEAD after it; the branch of the Story is not merged into main. See each marked test fail under --runxfail on the line, none on the arrangement. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_land_conflict_named.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_land_conflict_named.py"
 expected_output = "created: tests/functional/test_land_conflict_named.py states that fgraph land of a branch that conflicts with main in a file exits 2 with one line naming that file and fgraph sync, nothing merged and no MERGE_HEAD left; each red test carries a strict xfail naming B-0065"
 created = 2026-12-02 04:57:59+00:00
+started = 2026-12-02 06:55:58+00:00
+completed = 2026-12-02 07:10:32+00:00
+commit = "9d3d3ff7dcd2167514eacba11f66b09a5ed26846"
 
 [[tasks]]
 id = "T-0992"
-state = "backlog"
+state = "completed"
 title = "Name the files in conflict when fgraph land fails to merge -> one line as fgraph sync says it, the merge aborted"
-description = "If grep -n 'conflict in' src/flowgraph/development/sync.py finds nothing, stop and say so. Read first how fgraph sync names a conflict: src/flowgraph/development/sync.py (the line 'main does not merge into {on}: conflict in ...') and the git reads of src/flowgraph/development/sync_git.py it uses; and the merge of the landing, src/flowgraph/development/git.py (grep -n 'no-commit'), and src/flowgraph/development/land.py (236 lines of the 250 make lines holds) which calls it. The change: when that merge fails, read the files in conflict the way sync reads them (reuse its function, never a copy), abort the merge (git merge --abort) so main is left as it was, and refuse with the one line of the output above, through the error the landing raises today. Put the reading and the abort where the merge is, in git.py; land.py gains no line if it can. Red first: remove XFAIL and its marks from tests/functional/test_land_conflict_named.py and see the two fail; a unit test of the new refusal beside the tests of git.py in tests/development (find them by grep -rn 'no-commit\\|merge_held' tests/development), seen failing first. Existing tests: tests/development and tests/functional are run whole; if one fails, stop and say which. Out of bounds: src/flowgraph/development/sync.py and sync_git.py (read, not changed), every other file of src/, the docs."
+description = "AMENDED again 2026-12-02 on the developer's word (name it, re-aim the old test): T-0992 also names tests/development/git/test_landing_git.py, which holds its new unit test of the conflict refusal; there test_a_merge_git_refuses_raises_naming_the_command keeps its rule -- a merge git refuses raises GitError naming the command -- with a refusal that is no conflict, as a merge of a branch that does not exist; nothing it asserts is loosened. AMENDED 2026-12-02 on the developer's word (extract in sync_git.py): T-0992 also names src/flowgraph/development/sync_git.py, which it CHANGES despite the out-of-bounds line below: merge_branch reads the files in conflict inline (git diff --name-only --diff-filter=U); pull that read out as a function of its own in sync_git.py, conflicted_files(work_tree), used by merge_branch (sync prints exactly what it printed) and by the merge of the landing in src/flowgraph/development/git.py. src/flowgraph/development/sync.py stays read only. If grep -n 'conflict in' src/flowgraph/development/sync.py finds nothing, stop and say so. Read first how fgraph sync names a conflict: src/flowgraph/development/sync.py (the line 'main does not merge into {on}: conflict in ...') and the git reads of src/flowgraph/development/sync_git.py it uses; and the merge of the landing, src/flowgraph/development/git.py (grep -n 'no-commit'), and src/flowgraph/development/land.py (236 lines of the 250 make lines holds) which calls it. The change: when that merge fails, read the files in conflict the way sync reads them (reuse its function, never a copy), abort the merge (git merge --abort) so main is left as it was, and refuse with the one line of the output above, through the error the landing raises today. Put the reading and the abort where the merge is, in git.py; land.py gains no line if it can. Red first: remove XFAIL and its marks from tests/functional/test_land_conflict_named.py and see the two fail; a unit test of the new refusal beside the tests of git.py in tests/development (find them by grep -rn 'no-commit\\|merge_held' tests/development), seen failing first. Existing tests: tests/development and tests/functional are run whole; if one fails, stop and say which. Out of bounds: src/flowgraph/development/sync.py and sync_git.py (read, not changed), every other file of src/, the docs."
 check = "uv run pytest tests/functional/test_land_conflict_named.py tests/development -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_land_conflict_named.py && make lines && uv run pyright"
 expected_output = "changed: the merge of fgraph land (src/flowgraph/development/git.py, run_git merge --no-ff --no-commit --quiet) on a conflict aborts the merge and refuses in one line '<ID> cannot land: main and <branch> conflict in <files> -- nothing is merged; run fgraph sync in its worktree', the files read as fgraph sync reads them; a unit test states it; no xfail mark is left in tests/functional/test_land_conflict_named.py"
 created = 2026-12-02 04:58:01+00:00
+started = 2026-12-02 07:10:38+00:00
+completed = 2026-12-02 07:43:43+00:00
+commit = "408d8e1ba7a5c7ff26b48b014e256ec0dad53cac"
 
 [[tasks]]
 id = "T-0993"
-state = "backlog"
+state = "completed"
 title = "Say in README.md and docs/domain-model.md that fgraph land names the files in conflict"
 description = "Change README.md and docs/domain-model.md only; find each passage by grep, never by line number (grep -n 'does not merge into' finds where sync's conflict is told: put the land's beside it in each file); plain ASCII; no source or test change. Write the refusal line as fgraph prints it after the Task before, '<ID> cannot land: main and <branch> conflict in <files> -- nothing is merged; run fgraph sync in its worktree', and one sentence: the merge is aborted, main left as it was (B-0065). Red: the greps exit 1 before the edit. Out of bounds: every file under src/ and tests/."
 check = "grep -q 'cannot land: main and' README.md && grep -q 'cannot land: main and' docs/domain-model.md"
 expected_output = "changed: README.md and docs/domain-model.md say that fgraph land, on a conflict with main, exits 2 naming the files in conflict and fgraph sync, nothing merged, as fgraph sync names them"
 created = 2026-12-02 04:58:03+00:00
+started = 2026-12-02 07:43:53+00:00
+completed = 2026-12-02 07:57:17+00:00
+commit = "7d902813850c848d07bb635d81404efed5907b5c"
+
+[[knowledge]]
+kind = "deviation"
+text = "T-0992 of B-0065 changes src/flowgraph/development/sync_git.py to extract conflicted_files, used by fgraph sync and fgraph land, on the developer's word of 2026-12-02: the draft named it read only, but sync reads the files in conflict inline, with no function to reuse."
+noted = 2026-12-02 07:20:07+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "T-0992 of B-0065 names tests/development/git/test_landing_git.py, on the developer's word of 2026-12-02: its new unit test sits there, and the old test of a merge git refuses is re-aimed from a conflict to a refusal that is no conflict."
+noted = 2026-12-02 07:24:57+00:00
+
+[[progress]]
+text = "red: exit 1 under --runxfail: 2 failed (the last line names no notes.txt; names no fgraph sync), 4 guards passed. Lane error: the test file was written before fgraph start T-0991, so the check's own red (file absent) was not seen first."
+noted = 2026-12-02 06:56:05+00:00
+task = "T-0991"
+
+[[progress]]
+text = "red: exit 2 -- unit test test_a_merge_conflicting_is_refused_naming_the_files_in_conflict fails at collection (MergeConflict not in flowgraph.development.git); functional xfail marks removed: 2 failed (last line names no notes.txt, no fgraph sync), 4 guards passed."
+noted = 2026-12-02 07:22:00+00:00
+task = "T-0992"
+
+[[progress]]
+text = "red: exit 1 -- test_a_merge_git_refuses_raises_naming_the_command, re-aimed to a missing branch, expects the git-level GitError text; the conflict arrangement before the change failed on MergeConflictError (the amended red, now in test_a_merge_conflicting_is_refused_naming_the_files_in_conflict)."
+noted = 2026-12-02 07:26:23+00:00
+task = "T-0992"
+
+[[progress]]
+text = "red: exit 1 -- grep -q 'cannot land: main and' README.md && docs/domain-model.md before the edit."
+noted = 2026-12-02 07:44:28+00:00
+task = "T-0993"

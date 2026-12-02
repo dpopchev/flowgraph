@@ -4179,7 +4179,7 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   branch that holds `main` already says so and makes none. A conflict is
   aborted with `git merge --abort` after its files are read, and since a
   changed tracked file is refused first, the abort leaves the work tree as it
-  was: `main does not merge into <branch>: conflict in <files>`. The record
+  was: `main does not merge into <branch>: conflict in <files>`. `fgraph land` of the branch on that conflict is refused the same way, as `<ID> cannot land: main and <branch> conflict in <files> -- nothing is merged; run fgraph sync in its worktree`, its merge aborted, main left as it was (B-0065). The record
   merges as any file: `main` alone writes the queue, the Features, the terms,
   the configuration and the other work items, and the branch alone writes the
   file of its work item (the scope of a branch), so no file of `.fgraph/` is

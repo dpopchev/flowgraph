@@ -11,6 +11,11 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from flowgraph.development.git_command import GitError, run_git
+from flowgraph.development.sync_git import conflicted_files
+
+
+class MergeConflictError(GitError):
+    """A merge a landing refused on a conflict: the message names the files in conflict."""
 
 
 def work_tree_of(directory: Path) -> Path | None:
@@ -121,7 +126,13 @@ def merge_uncommitted(work_tree: Path, branch: str) -> str | None:
     try:
         run_git(work_tree, "merge", "--no-ff", "--no-commit", "--quiet", branch)
     except GitError:
+        files = conflicted_files(work_tree)
         abort_merge(work_tree)
+        if files:
+            raise MergeConflictError(
+                f"main and {branch} conflict in {', '.join(files)}"
+                " -- nothing is merged; run fgraph sync in its worktree"
+            ) from None
         raise
     if _merging(work_tree) and run_git(work_tree, "diff", "--cached", "--name-only"):
         return None

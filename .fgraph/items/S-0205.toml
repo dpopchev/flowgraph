@@ -22,16 +22,13 @@ then = "no line is named as able to start that the start would refuse for limits
 
 [[tasks]]
 id = "T-1014"
-state = "blocked"
+state = "started"
 title = "Add tests/functional/test_status_limits_started.py, failing on the criterion of S-0205"
 description = "One new test file, tests/functional/test_status_limits_started.py, no source change. functional as its pytestmark, one assert per test; a real git repository, its identity from the environment; read first tests/functional/test_limits.py (the configuration written by hand and committed, three Stories each with one Task whose check is make test) and tests/functional/test_parallel.py and copy their helpers. The configuration: development.enabled true, development.parallel 3, limits.started 1; S-0001 started; S-0002 and S-0003 in Backlog, each with a Task. XFAIL = pytest.mark.xfail(strict=True, reason='S-0205: status names a start limits.started refuses'). Red under XFAIL: can_start of fgraph status --format json is empty; next_to_start is none; the text of fgraph status counts nothing as able to start; with limits.started 2 and one started, can_start lists one id; with S-0001 blocked and limits.started 1, can_start lists one id. Guard, with no mark and passing today: fgraph start with no id exits 2 naming limits.started. See each marked test fail under --runxfail on its assertion, none on the arrangement. Probed on 2026-12-02 in a throwaway record of that configuration: fgraph status prints 2 can start, next S-0002, the JSON can_start S-0002 and S-0003, and fgraph start S-0002 and fgraph start with no id both exit 2 with S-0002 cannot start: limits.started = 1, started already: S-0001. Red first: before the change the check exits 4, the file being absent; see it. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_status_limits_started.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_status_limits_started.py"
 expected_output = "created: tests/functional/test_status_limits_started.py states that with limits.started set and as many work items started as the limit fgraph status names no line as able to start -- the JSON with an empty can_start and no next_to_start, the text with no count of what can start -- and that a blocked work item is not counted against limits.started; each red test carries a strict xfail naming S-0205"
 created = 2026-12-02 10:30:50+00:00
 started = 2026-12-02 11:16:15+00:00
-since = 2026-12-02 12:27:29+00:00
-reason = "Sync merged main at 1ae1b539, but git stash pop hit a modify/delete conflict on tests/functional/test_commit_deletions.py. The stash was not mine: the stash list is shared across worktrees, and another lane (B-0062) pushed or popped a stash between this lane's push and pop, so the pop applied B-0062's changes. Worktree reset to HEAD 1ae1b539; the untracked file tests/functional/test_status_limits_started.py restored from the lane's stash commit 24b5057 (148 lines, unchanged). No stash dropped. T-1014 not run through make check, not committed."
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1015"

@@ -7,6 +7,7 @@ git refuses it.
 
 from pathlib import Path
 
+from flowgraph.development.branch import MAIN
 from flowgraph.development.git_command import GitError, run_git
 
 
@@ -48,6 +49,17 @@ def merge_branch(work_tree: Path, branch: str, message: str) -> list[str]:
         run_git(work_tree, "merge", "--abort")  # a file in conflict means a merge is held
         return files
     return []
+
+
+def behind_main(work_tree: Path, branch: str, inside: Path) -> list[str]:
+    """Adapter: the files outside the directory `inside` that main changed since the branch.
+
+    As paths from the top, in the order git lists them: the diff of the merge base of main and
+    the branch against main. Raises GitError naming the command when git refuses.
+    """
+    prefix = f"{inside.as_posix()}/"
+    changed = run_git(work_tree, "diff", "--name-only", f"refs/heads/{branch}...{MAIN}")
+    return [file for file in changed.splitlines() if not file.startswith(prefix)]
 
 
 def head_of(work_tree: Path) -> str:

@@ -19,9 +19,6 @@ from flowgraph.cli import open_files, open_git, read_config, run, run_gate
 
 pytestmark = pytest.mark.functional
 
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="S-0169: a branch that lacks what main changed is landed unchecked"
-)
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 ENABLED = "[development]\nenabled = true\n"
@@ -166,7 +163,6 @@ def refused(behind: Path) -> tuple[Outcome, str]:
     return fgraph(LAND_SECOND, behind), before
 
 
-@XFAIL
 class TestABranchThatLacksWhatMainChanged:
     def test_land_exits_with_two(self, refused: tuple[Outcome, str]) -> None:
         assert refused[0].status == 2

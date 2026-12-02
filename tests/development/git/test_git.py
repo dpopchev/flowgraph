@@ -128,7 +128,8 @@ def test_what_else_was_staged_or_changed_stays_so(checkout: Path) -> None:
 
 
 def test_a_commit_git_refuses_raises_naming_the_command(checkout: Path) -> None:
-    with pytest.raises(GitError, match=r"^git add -- missing.toml failed: .*missing\.toml"):
+    refused = r"^git commit --quiet --only --message a message -- missing.toml failed: "
+    with pytest.raises(GitError, match=refused + r".*missing\.toml"):
         commit_files(checkout, [Path("missing.toml")], "a message")
 
 

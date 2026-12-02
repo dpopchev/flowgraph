@@ -1108,7 +1108,9 @@ record is not inside a git work tree`.
 `fgraph commit T-0001 --message TEXT` commits the work of the started Task (S-0161): every file
 changed and not committed in the work tree of the record, the files `--not-named` reads, the files
 under the directory of the record left out, in one commit by `commit_files`, whose message is the
-text given with the ids at its end, `fix: name the gate (S-0001, T-0001)`. It says `committed
+text given with the ids at its end, `fix: name the gate (S-0001, T-0001)`. It commits a named file
+removed with `git rm` and both paths of a named `git mv`, so the brief names both paths of a
+rename (B-0062). It says `committed
 T-0001 of S-0001 at <sha>`, the sha `fgraph complete T-0001 --commit` takes, and does not complete
 the Task; it writes no file of the record and takes its lock; it is not conditioned on
 `development.enabled`. Refused, exit 2, nothing committed: a changed file the brief does not

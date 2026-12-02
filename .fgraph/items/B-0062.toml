@@ -1,5 +1,5 @@
 id = "B-0062"
-state = "started"
+state = "completed"
 title = "Cut the deletions of a named file fgraph commit drops or refuses from every one to none"
 description = "From the myclaude note 2026-12-01-myclaude-commit-drops-deletion.md (myclaude B-0023 falls back to git commit). OBSERVED there: commit_files runs git add -- *named (src/flowgraph/development/git.py:44). Its Tasks are written when it is ordered."
 about = [
@@ -9,7 +9,14 @@ about = [
 complexity = "medium"
 created = 2026-12-01 16:05:05+00:00
 started = 2026-12-02 10:55:22+00:00
+completed = 2026-12-02 13:15:53+00:00
 agent = "sonnet-b0062"
+commit = "afb38684"
+
+[verified]
+answer = "yes"
+text = "Run by sonnet-b0062 on main (holding the merge afb38684) on 2026-12-02, in a throwaway record with the development off, T-0001 naming a.txt, b.txt, c.txt and c2.txt: with git rm a.txt, rm b.txt (unstaged), git mv c.txt c2.txt, fgraph commit T-0001 exits 0 and the commit holds D a.txt, D b.txt, R100 c.txt c2.txt, git status empty after. With other.txt, which the brief does not name, changed staged or unstaged, fgraph commit exits 2 with \"T-0001 cannot commit: its brief does not name other.txt -- nothing is committed; take each back or have the brief name it\", index and tree unchanged: nothing the brief does not name is committed, by refusal."
+on = 2026-12-02 13:17:01+00:00
 
 [criterion]
 observed = "after git mv rules/board.md rules/record.md in a wi/ worktree whose brief names both, fgraph commit exits 0 with a commit holding the add of rules/record.md alone, the D of rules/board.md left staged, fgraph complete passes and fgraph land merges then fails at git worktree remove; after git rm -q rules/board.md, fgraph commit refuses: git add -- rules/board.md failed: pathspec did not match any files"
@@ -17,39 +24,51 @@ expected = "fgraph commit makes a commit holding every change the brief names, a
 
 [[tasks]]
 id = "T-1004"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_commit_deletions.py, failing on the expected of B-0062"
 description = "One new test file, tests/functional/test_commit_deletions.py, no source change. functional as its pytestmark, one assert per test; a real git repository in tmp_path with the development on, its identity from the GIT_AUTHOR_ and GIT_COMMITTER_ variables by monkeypatch and an empty GIT_CONFIG_GLOBAL; read first tests/functional/test_commit_task.py and tests/functional/test_land_work_item.py and copy their helpers (fgraph, git, the environment). The record: the tracked files old.txt, gone.txt and other.txt on main; one Story with one Task whose description and expected output name old.txt, new.txt and gone.txt and whose check is true; the Story and the Task started, the work done in its worktree. XFAIL = pytest.mark.xfail(strict=True, reason='B-0062: fgraph commit drops or refuses the deletion of a named file'). Red under XFAIL: after git rm gone.txt, fgraph commit exits 0; its commit holds the deletion of gone.txt; after git mv old.txt new.txt, fgraph commit leaves git status --porcelain empty; its commit holds the deletion of old.txt. Guards, with no mark and passing today: a plain rm of gone.txt then fgraph commit commits the deletion; another.txt staged by hand stays staged and out of the commit; a file the brief does not name is still refused. See each marked test fail under --runxfail on its assertion, none on the arrangement. Probed on 2026-12-02 in a throwaway record: after git mv old.txt new.txt, fgraph commit exits 0 with new.txt alone in the commit and D old.txt left staged; after git rm, it exits 2 with git add -- new.txt failed: fatal: pathspec 'new.txt' did not match any files. Red first: before the change the check exits 4, the file being absent; see it. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_commit_deletions.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_commit_deletions.py"
 expected_output = "created: tests/functional/test_commit_deletions.py states that fgraph commit of a started Task whose brief names a file removed with git rm, and a file renamed with git mv with both names in the brief, makes a commit holding each deletion and the rename and leaves nothing staged outside it; each red test carries a strict xfail naming B-0062"
 created = 2026-12-02 10:29:08+00:00
+started = 2026-12-02 10:56:02+00:00
+completed = 2026-12-02 11:22:36+00:00
+commit = "4c14674035219389a844e31b5abb5194ff15a0ce"
 
 [[tasks]]
 id = "T-1005"
-state = "backlog"
+state = "completed"
 title = "Leave a named path gone from the work tree to git commit --only in commit_files -> a deletion staged by git rm is committed, not refused"
-description = "Four files: src/flowgraph/development/git.py (250 lines on 2026-12-02, the 250 make lines holds, so it cannot grow), the new src/flowgraph/development/commit_git.py (about 30 lines), the new tests/development/git/test_commit_git.py (the edge marker, the real git; copy IDENTITY, git and the checkout fixture of tests/development/git/test_git.py) and tests/functional/test_commit_deletions.py (marks removed). Find the passage by grep -n '^def commit_files' src/flowgraph/development/git.py; if it finds nothing, stop and say so. Step 1, under green: move commit_files as it is into commit_git.py and import it back into git.py as commit_files as commit_files, so src/flowgraph/development/commit.py and tests/development/git/test_git.py, which take it from git.py, are unchanged; tests/development/git and tests/development/commit stay green; git.py is then about 233 lines. Step 2, red first: unit tests in test_commit_git.py, one assert each, through commit_files of commit_git: a file removed with git rm is committed as a deletion; a file removed with a plain rm is committed as a deletion; what else was staged stays staged (as test_what_else_was_staged_or_changed_stays_so of test_git.py); a path git does not know still raises GitError naming the command; see them fail on the body of today. Then the change: the named paths for which (work_tree / path).exists() is false are left out of git add, and no git add runs for an empty list; git commit --only still takes every named path; the except branch, git reset -- named, is unchanged; the docstring says so (B-0062). Then remove from tests/functional/test_commit_deletions.py the XFAIL marks of the two git rm tests only: the two rename tests stay marked, a strict xfail that must still fail. Probed on 2026-12-02 in a throwaway repository: git add -- a.txt after git rm a.txt exits 128 with fatal: pathspec 'a.txt' did not match any files, and git add --all -- a.txt the same; git commit --only -m z -- a.txt b.txt c.txt c2.txt, with a.txt and b.txt deleted and c.txt renamed to c2.txt and other.txt staged apart, exits 0 with the two deletions and the rename, other.txt left staged; git commit --only -- d.txt after a plain rm d.txt exits 0 with the deletion; git commit --only -- missing.toml exits 1 with pathspec 'missing.toml' did not match any file(s) known to git. tests/development and the functional file are run whole: if a test that is not of this Task fails, stop and say which. Red first: before the change the check exits 4, test_commit_git.py being absent; see it. Out of bounds: src/flowgraph/development/commit.py (250 lines, no room), src/flowgraph/development/uncommitted_git.py (the next Task), every other file of src/, the docs."
+description = "Five files: src/flowgraph/development/git.py (250 lines on 2026-12-02, the 250 make lines holds, so it cannot grow), the new src/flowgraph/development/commit_git.py (about 30 lines), the new tests/development/git/test_commit_git.py (the edge marker, the real git; copy IDENTITY, git and the checkout fixture of tests/development/git/test_git.py), tests/development/git/test_git.py (one test re-aimed, below) and tests/functional/test_commit_deletions.py (marks removed). Find the passage by grep -n '^def commit_files' src/flowgraph/development/git.py; if it finds nothing, stop and say so. Step 1, under green: move commit_files as it is into commit_git.py and import it back into git.py as commit_files as commit_files, so src/flowgraph/development/commit.py, which takes it from git.py, is unchanged; tests/development/git and tests/development/commit stay green; git.py is then about 233 lines. Step 2, red first: unit tests in test_commit_git.py, one assert each, through commit_files of commit_git: a file removed with git rm is committed as a deletion; a file removed with a plain rm is committed as a deletion; what else was staged stays staged (as test_what_else_was_staged_or_changed_stays_so of test_git.py); a path git does not know still raises GitError naming the command; see them fail on the body of today. Then the change: the named paths for which (work_tree / path).exists() is false are left out of git add, and no git add runs for an empty list; git commit --only still takes every named path; the except branch, git reset -- named, is unchanged; the docstring says so (B-0062). Then re-aim test_a_commit_git_refuses_raises_naming_the_command of tests/development/git/test_git.py, by its name, to the message the change gives: GitError matching '^git commit --quiet --only --message a message -- missing.toml failed' in place of '^git add -- missing.toml failed'; nothing else it or test_git.py asserts is changed or loosened (decision of the developer of 2026-12-02, reaim). Then remove from tests/functional/test_commit_deletions.py the XFAIL marks of the two git rm tests only: the two rename tests stay marked, a strict xfail that must still fail. Probed on 2026-12-02 in a throwaway repository: git add -- a.txt after git rm a.txt exits 128 with fatal: pathspec 'a.txt' did not match any files, and git add --all -- a.txt the same; git commit --only -m z -- a.txt b.txt c.txt c2.txt, with a.txt and b.txt deleted and c.txt renamed to c2.txt and other.txt staged apart, exits 0 with the two deletions and the rename, other.txt left staged; git commit --only -- d.txt after a plain rm d.txt exits 0 with the deletion; git commit --only -- missing.toml exits 1 with pathspec 'missing.toml' did not match any file(s) known to git. tests/development and the functional file are run whole: if a test that is not of this Task fails, stop and say which. Red first: before the change the check exits 1, pytest green and test_commit_git.py absent; see it. Out of bounds: src/flowgraph/development/commit.py (250 lines, no room), src/flowgraph/development/uncommitted_git.py (the next Task), every other file of src/, every other test of test_git.py, the docs."
 check = "uv run pytest tests/development/git tests/development/commit tests/functional/test_commit_deletions.py -q -p no:cacheprovider && test -f tests/development/git/test_commit_git.py && make lines && uv run pyright"
 expected_output = "created: src/flowgraph/development/commit_git.py holds commit_files, which runs git add only for the named paths that exist in the work tree and git commit --only for all of them; changed: src/flowgraph/development/git.py imports it back under its name and defines it no more; created: tests/development/git/test_commit_git.py states it on the real git; no xfail mark of the git rm tests is left in tests/functional/test_commit_deletions.py"
 created = 2026-12-02 10:29:21+00:00
+started = 2026-12-02 11:22:38+00:00
+completed = 2026-12-02 12:00:43+00:00
+commit = "b6b117d07124e20cb877a1582a4b0633cf5c012f"
 
 [[tasks]]
 id = "T-1006"
-state = "backlog"
+state = "completed"
 title = "List both sides of a rename in uncommitted_files -> git mv of two named files is committed with the deletion of the old one"
 description = "Three files: src/flowgraph/development/uncommitted_git.py (31 lines on 2026-12-02, 31 after), tests/development/commit/test_uncommitted_files.py (grep -n 'staged_rename' finds the test to re-aim) and tests/functional/test_commit_deletions.py (the marks left by the Task before removed). If grep -n 'name-only' src/flowgraph/development/uncommitted_git.py finds nothing, stop and say so. Red first: re-aim test_a_staged_rename_is_listed_by_its_new_path to expect both paths after git mv README NOTES, ['NOTES', 'README'], under the name test_a_staged_rename_is_listed_by_both_paths, and see it fail; nothing else it asserts is loosened. Then the change: --no-renames added to the git diff of uncommitted_files, its docstring saying a staged rename is listed by both paths (B-0062). Then remove the XFAIL marks left in tests/functional/test_commit_deletions.py and the XFAIL name with them. This changes what S-0153 (T-0659) wrote, a staged rename listed by its new path, on the word of the developer of 2026-12-02 (B-0062, its decision of that day): every reader of uncommitted_files -- fgraph commit, fgraph brief --not-named, the check of a dirty checkout -- is given both sides, so a brief names both paths of a rename. Probed on 2026-12-02: after git mv c.txt c2.txt, git diff --name-only HEAD lists c2.txt alone. tests/development and tests/brief are run whole: if a test that is not of this Task fails, stop and say which. Red first: before the change the check exits 1 on the grep, the rename tests still marked; see it. Out of bounds: src/flowgraph/development/git.py and commit_git.py, every other file of src/, the docs."
 check = "uv run pytest tests/development tests/brief tests/functional/test_commit_deletions.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_commit_deletions.py && make lines && uv run pyright"
 expected_output = "changed: uncommitted_files of src/flowgraph/development/uncommitted_git.py lists a staged rename by its old and its new path (git diff --no-renames); tests/development/commit/test_uncommitted_files.py states it, test_a_staged_rename_is_listed_by_its_new_path become test_a_staged_rename_is_listed_by_both_paths; no xfail mark is left in tests/functional/test_commit_deletions.py"
 created = 2026-12-02 10:29:36+00:00
+started = 2026-12-02 12:00:53+00:00
+completed = 2026-12-02 12:55:24+00:00
+commit = "0304f4ac3ae7754446dd146a9f1fb2d4cca9c64e"
 
 [[tasks]]
 id = "T-1007"
-state = "backlog"
+state = "completed"
 title = "Say in README.md and docs/domain-model.md that fgraph commit commits a deletion and both sides of a rename"
 description = "README.md and docs/domain-model.md only. Find the passages by grep -n 'fgraph commit' and grep -n 'uncommitted_files', never by line number; plain ASCII; one sentence in each file, ending (B-0062): fgraph commit commits a named file removed with git rm and both paths of a named git mv, so the brief names both paths of a rename. If neither grep finds a passage that says what fgraph commit commits, stop and say so. Red first: the check exits 1 before the edit; see it. Out of bounds: src/ and tests/."
 check = "grep -q 'B-0062' README.md && grep -q 'B-0062' docs/domain-model.md"
 expected_output = "changed: README.md and docs/domain-model.md say that fgraph commit commits what the brief names, a file removed with git rm and both paths of a git mv included, and nothing the brief does not name (B-0062)"
 created = 2026-12-02 10:29:43+00:00
+started = 2026-12-02 12:55:27+00:00
+completed = 2026-12-02 13:15:23+00:00
+commit = "2bf21aca152b998811132fcf716473292f894090"
 
 [[knowledge]]
 kind = "finding"
@@ -70,3 +89,33 @@ kind = "finding"
 text = "Open, carried from part (2) of B-0062#1 and no part of the Tasks of B-0062: whether fgraph complete should read the commit, not the work tree, for a check that reads files. Read on 2026-12-02: the check runs in the worktree of the work item (src/flowgraph/development/task_run.py) and the commit is held to the brief by the files git show --first-parent --name-only lists, which also lists a rename by its new path alone. Options: leave it, the commit and the work tree agreeing once B-0062 lands; run the check on the tree of the commit, a clean checkout for each complete, slower, a new adapter, and a change for every check that reads an untracked file or what a build wrote; or refuse a complete while something is left staged. A work item of its own if wanted: it becomes part of B-0062 only if a deletion or a rename is seen left behind after the fix with a passing check."
 noted = 2026-12-02 10:31:31+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1005 now names tests/development/git/test_git.py: its change makes test_a_commit_git_refuses_raises_naming_the_command fail (git commit --only now raises for a path absent from the work tree, no git add runs for it); the developer decided on 2026-12-02 (reaim) to re-aim that test by name to the git commit message, nothing else loosened. The red of the check is exit 1, not 4, as observed by sonnet-b0062."
+noted = 2026-12-02 11:36:09+00:00
+
+[[progress]]
+text = "red: exit 4"
+noted = 2026-12-02 10:57:05+00:00
+task = "T-1004"
+
+[[progress]]
+text = "red: exit 1 (test -f of test_commit_git.py fails; pytest ran green before it)"
+noted = 2026-12-02 11:23:14+00:00
+task = "T-1005"
+
+[[progress]]
+text = "red: exit 1 (earlier lane); resumed with the change in place, re-aim and marks removed"
+noted = 2026-12-02 11:36:58+00:00
+task = "T-1005"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-02 12:01:21+00:00
+task = "T-1006"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-02 12:55:33+00:00
+task = "T-1007"

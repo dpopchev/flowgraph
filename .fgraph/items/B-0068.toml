@@ -13,6 +13,11 @@ agent = "haiku-b0068"
 commit = "add5bd25"
 filed_during = "S-0205"
 
+[verified]
+answer = "yes"
+text = "Run by haiku-b0068 on main (holding the merge add5bd25) on 2026-12-02: uv run pytest tests/functional/test_add_task.py prints 14 passed; git diff c0483dfe add5bd25 of the file shows only the class renamed TestATaskShownThatTheRecordDoesNotHold and test_names_the_id expecting \"fgraph: error: no Task T-0001 in the record\\n\", its status assert and fixture unchanged; make check exits 0 with 6677 passed in 1307.82s, [DONE] all checks passed."
+on = 2026-12-02 12:49:57+00:00
+
 [criterion]
 observed = "On main at c0483dfe and after, uv run pytest tests/functional/test_add_task.py fails TestAnIdShownThatIsNoStoryId::test_names_the_id: it expects fgraph show T-0001 on an empty record to end with \"fgraph: error: 'T-0001' is no Story, Upkeep, Bug, Spike or Feature id nor the name of a term\", but fgraph prints \"fgraph: error: no Task T-0001 in the record\", the refusal B-0061 decided on 2026-12-02; make check is red on main (1 failed, 6677 passed, 5 xfailed, seen by haiku-s0205), which blocks every started lane"
 expected = "tests/functional/test_add_task.py passes on main: test_names_the_id, re-aimed by its name, expects the refusal fgraph show gives since B-0061, \"fgraph: error: no Task T-0001 in the record\"; nothing else it asserts loosened; make check green"

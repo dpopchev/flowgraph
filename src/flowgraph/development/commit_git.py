@@ -1,0 +1,26 @@
+"""The git step of fgraph commit: commit the named files alone, a deletion among them."""
+
+from collections.abc import Sequence
+from pathlib import Path
+
+from flowgraph.development.git_command import GitError, run_git
+
+
+def commit_files(work_tree: Path, files: Sequence[Path], message: str) -> str:
+    """Adapter: commit the files, relative to the work tree, alone with the message; its sha.
+
+    Whatever else is staged or changed stays as it was and out of the commit. Raises GitError
+    when git refuses a step; a commit refused leaves the files unstaged. A named path gone from
+    the work tree gets no git add, which refuses it: git commit --only commits its deletion
+    (B-0062).
+    """
+    named = [str(file) for file in files]
+    present = [path for path in named if (work_tree / path).exists()]
+    if present:
+        run_git(work_tree, "add", "--", *present)
+    try:
+        run_git(work_tree, "commit", "--quiet", "--only", "--message", message, "--", *named)
+    except GitError:
+        run_git(work_tree, "reset", "--quiet", "--", *named)
+        raise
+    return run_git(work_tree, "rev-parse", "HEAD")

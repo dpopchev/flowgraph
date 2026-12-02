@@ -1,9 +1,11 @@
 id = "F-0041"
-state = "started"
+state = "completed"
 title = "Raise the rules of the flow fgraph holds a record to and the times of the flow it reports from one limit and no time to a limit per state and per holder and three times"
 description = "Agile Workflow Using Kanban, flow governance: filed on the word of the developer of 2026-11-30 from the WBS draft of that day, which numbers it F-0041 and names it Kanban Flow Governance & Algebraic Aggregate Primitives. Its third row there, the Upkeep U-0043 on the lifecycle combinators and the positive state types, is already filed as F-0030, F-0031 and F-0032 and stays there."
 created = 2026-11-30 07:57:54+00:00
 started = 2026-12-01 19:33:21+00:00
+completed = 2026-12-02 05:11:34+00:00
+commit = "14d770bf"
 criteria = [
     "a user who starts or hands a work item past the limit the configuration sets for its state or for its holder is refused in one line that names the work items holding that limit",
     "a user reads in fgraph status, as text and as JSON, the lead time, the cycle time and the held share of every item in progress and completed, and the read writes nothing",

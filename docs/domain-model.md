@@ -1348,7 +1348,8 @@ read by a consumer that parses it, so the keys below are a contract. `text` is t
 and prints what status printed before; another word is refused naming both, exit 2, as
 `fgraph graph` refuses one. `--all` changes nothing for JSON, which lists every item
 anyway, and neither does `--backlog`; `fgraph watch` stays text. The keys of every object are sorted, the indent is two
-and the text ends with a newline, so two runs on one record print the same bytes.
+and the text ends with a newline, so two runs on one record at one time of the clock print the
+same bytes.
 
 `fgraph status --format json --short` prints the document under two cuts and no other change
 (S-0170, the decision of 2026-11-30): each bucket lists its first items, as many as the tops of
@@ -1382,6 +1383,18 @@ that holds nothing is `null`, never an empty text; a list that holds nothing is 
   the one it was removed for.
 - A work item holds its `complexity` too, the reading of S-0112: `low`, `medium` or
   `high`, else `null`; a Task and a Feature hold none.
+- A work item of the full document (not of the `--short` one, which the tool `status` of
+  `fgraph mcp` prints) holds `flow` too (S-0192): `null` before its start and once removed,
+  else `lead_seconds` (whole seconds from the time it was created to its end), `cycle_seconds`
+  (from its start to its end) and `held_share` (the share of its lead time it was held in the
+  Backlog before its start, 0 to 1 in two places). The end of a completed work item is the time
+  it was completed, that of one in progress the clock, so the times of an item in progress run
+  to the clock. `FlowTimes` and `flow_times` of `src/flowgraph/work_item/flow.py` compute
+  them, `timed` of `src/flowgraph/status/timed.py` sets them on the rows, `run()` of
+  `src/flowgraph/cli.py` reads the store through it for the full document and for `--times`,
+  and the row of a completed work item keeps its started time for it. The record keeps of a
+  block only the `since` of the one open now, so the held share is the wait before the start
+  and never the time blocked. A Feature holds none of its own.
 - Task: `id`; `title`; `state` (`backlog`, `started`, `blocked`, `completed`, `removed`);
   `commit`; `reason` and `waiting_on`, those of a block, `null` unless it is blocked; a
   removed Task holds the `reason` it was removed for and `waiting_on` `null` (S-0147).

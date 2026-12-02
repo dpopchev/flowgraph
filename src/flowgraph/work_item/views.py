@@ -5,6 +5,7 @@ from datetime import datetime
 
 from flowgraph.knowledge import KnowledgeRow
 from flowgraph.task import TaskRow
+from flowgraph.work_item.flow import FlowTimes
 from flowgraph.work_item.progress import ProgressRow
 
 
@@ -47,6 +48,8 @@ class WorkItemRow:
     It realizes the place of the criterion of its Feature it names, None for none. The age its
     branch is older than, as `development.branch_max` writes it, is set by the store that reads
     the clock and empty where no age is set. The terms it is about are as written, empty for none.
+    Its started time stays once completed. Its times of the flow are set by the store that reads
+    the clock, none where it sets none.
     """
 
     id: str
@@ -73,6 +76,7 @@ class WorkItemRow:
     waits_for: list[str] = field(default_factory=list[str], kw_only=True)
     next_to_start: bool = field(default=False, kw_only=True)
     branch_older_than: str = field(default="", kw_only=True)
+    flow: FlowTimes | None = field(default=None, kw_only=True)
     about: list[str] = field(default_factory=list[str], kw_only=True)
 
 

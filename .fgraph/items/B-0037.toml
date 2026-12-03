@@ -12,6 +12,11 @@ agent = "haiku-b0037"
 commit = "821641e5"
 filed_during = "B-0033"
 
+[verified]
+answer = "yes"
+text = "Run on main at e6d79cbc (821641e5 an ancestor) in a throwaway record: fgraph note S-0001 --progress 'a text' --supersedes S-0001#1 exited 2 with 'fgraph: error: a progress line takes no --supersedes: it is no knowledge line', items/S-0001.toml identical after (cmp); the same of T-0001 exited 2, the file identical; the guard, a finding given --supersedes S-0001#1, exited 0."
+on = 2026-12-03 09:20:52+00:00
+
 [criterion]
 observed = "seen by the agent that drafted the Tasks of B-0033 on 2026-11-24, in a throwaway record with fgraph of 692df24: fgraph note of a progress line given --supersedes with the ref of an earlier line exits 0 and keeps the progress line, the option dropped and nothing said, as --standing and --open are dropped (B-0033)"
 expected = "a progress line given --supersedes exits 2 in one line naming the option, nothing written, as B-0033 refuses --standing and --open"

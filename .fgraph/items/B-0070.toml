@@ -14,3 +14,9 @@ filed_during = "S-0205"
 [criterion]
 observed = "On 2026-12-02 fgraph sync refused the worktrees of B-0062 and S-0205, each holding the uncommitted work of a Task blocked on a red main (fgraph sync merges main into a work tree with nothing uncommitted); the lanes moved the work aside with git stash push / pop around the sync as the coordinator told them, and since refs/stash is one for every worktree of a repository, the pop of the S-0205 lane applied the stash of the B-0062 lane (a modify/delete conflict on tests/functional/test_commit_deletions.py); no work was lost"
 expected = "a lane brings main into a worktree that holds the uncommitted work of a started Task without touching refs/stash: fgraph sync carries that work across the merge, or refuses naming a way that keeps it in the worktree alone"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-03 (agree, Q2): fgraph sync in a worktree with uncommitted work refuses, naming the way -- commit the Task's work or block the Task first -- and never uses the stash every worktree shares. Carrying the work across the merge is not done. Its expected is read in this sense (criterion 3 of F-0042)."
+noted = 2026-12-03 16:10:48+00:00
+mark = "standing"

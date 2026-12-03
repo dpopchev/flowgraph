@@ -62,3 +62,8 @@ task = "T-0806"
 text = "gate: make check running in the worktree since about 17:53 (suite with coverage, 6 min at 17:59), not hung; waiting for its exit before commit"
 noted = 2026-12-03 16:03:16+00:00
 task = "T-0806"
+
+[[progress]]
+text = "gate: pytest of the suite running in WT (PID 581188, 53% CPU, 7 min at 18:04); CPU shared with two lanes' suites; not hung; waiting for exit"
+noted = 2026-12-03 16:04:17+00:00
+task = "T-0806"

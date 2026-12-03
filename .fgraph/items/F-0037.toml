@@ -40,3 +40,8 @@ noted = 2026-12-03 07:21:31+00:00
 kind = "deviation"
 text = "The goal of 2026-12-03 runs F-0037 beside F-0033, before Phase 3 (F-0030 to F-0033) completes, against the order of its description, on the word of the developer who pasted it; the goal line was composed by the coordinator from two lines of fgraph goal, which takes one Feature (S-0209 files the several)."
 noted = 2026-12-03 07:21:32+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer acknowledged on 2026-12-03 (ack-keep, tag-now) the close of F-0037: S-0181, S-0182 and U-0042 landed and verified yes, its 3 criteria met; every decision kept (F-0037#2, F-0037#3, F-0037#4), the deviation F-0037#5 kept; the open findings of 2026-11-25 on S-0181, S-0182 and U-0042 and of 2026-11-30 on U-0042, answered by the review accepted that day, superseded; one release tags main for F-0033 and F-0037."
+noted = 2026-12-03 12:12:02+00:00

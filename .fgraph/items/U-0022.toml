@@ -17,21 +17,27 @@ then = "it still passes with the rule in one place, and fgraph status and fgraph
 
 [[tasks]]
 id = "T-0839"
-state = "backlog"
+state = "completed"
 title = "Read what a work item waits for through waits_for of src/flowgraph/status/waits.py in _waited_for of src/flowgraph/relation/depends.py"
 description = "Reviewed on 2026-12-03 by the coordinator against main at 3246dd65 and kept (U-0022, its decision of 2026-12-03). A step, no behavior changes. One file: src/flowgraph/relation/depends.py (209 lines, about 210 after). Today the rule of what a work item waits for -- the ids it depends on that the record holds and that are not completed, in the order written, for a work item in Backlog alone -- is stated twice: waits_for of src/flowgraph/status/waits.py, on WorkItemRow (its state backlog, completed), and waiting_for of src/flowgraph/relation/model.py, on Standing with each bucket, called by _waited_for of depends.py, which checks the Backlog itself. relation imports status already (from flowgraph.status import APART, BACKLOG, BUCKETS, COMPLETED, rows_by_id) and status imports no module of relation (the two are no pair), and status/waits.py imports work_item alone, so the one rule is that of status and no import cycle is made. _waited_for(item, store) becomes: named = work_item_id_text(item); rows = {row.id: row for row in rows_by_id(store).values()}; when named is not among rows, ''; else _listed([Waited(each, _bucket_of(rows[each].state)) for each in waits_for(rows[named], rows)]) -- waits_for gives none for a row not in Backlog, as the bucket check of today does; its docstring keeps its words and says the ids are those of waits_for. Import waits_for from flowgraph.status.waits in its sorted place. record_standing stays: depends_asked and src/flowgraph/graph/view.py use it. waiting_for stays in relation/model.py for the next Task, no longer called here. Red first: run the check before the change, see its grep fail and the tests it names green; then the change; the same tests green after. Existing tests: none changes; if one fails, stop and say which. Out of bounds: src/flowgraph/relation/model.py and src/flowgraph/relation/__init__.py (the next Task's), src/flowgraph/status/, src/flowgraph/brief/document.py, every other file of src/ and of tests/, the docs."
 check = "uv run pytest tests/relation tests/status/test_waits.py tests/functional/test_depends_on.py tests/functional/test_depends_on_refused.py tests/functional/test_status_waits.py tests/functional/test_status_next.py tests/functional/test_start_no_id.py tests/functional/test_start_feature.py -q -p no:cacheprovider && grep -q 'from flowgraph.status.waits import waits_for' src/flowgraph/relation/depends.py && make lines && uv run pyright"
 expected_output = "changed: _waited_for of src/flowgraph/relation/depends.py lists, each with its bucket, the ids waits_for of src/flowgraph/status/waits.py gives for the row of the work item, in place of waiting_for of src/flowgraph/relation/model.py; fgraph start and fgraph status say what they said"
 created = 2026-11-25 10:54:21+00:00
+started = 2026-12-03 13:53:36+00:00
+completed = 2026-12-03 16:30:44+00:00
+commit = "0cfba79431316e1e8bd8e8028d68c8a2387c3759"
 
 [[tasks]]
 id = "T-0840"
-state = "backlog"
+state = "completed"
 title = "Remove waiting_for from src/flowgraph/relation/model.py and src/flowgraph/relation/__init__.py: what a work item waits for in one function"
 description = "Reviewed on 2026-12-03 by the coordinator against main at 3246dd65 and amended, its scope widened to the test file and the docstring that name waiting_for (U-0022, its decision of 2026-12-03). A step, no behavior changes; if grep -q 'from flowgraph.status.waits import waits_for' src/flowgraph/relation/depends.py fails, the first Task is not completed: stop and say so. Five files, six if a case moves. grep -rn 'waiting_for' src tests finds, on 2026-12-03, src/flowgraph/relation/model.py (the def at about line 118 and the docstring of waits_through at about line 136), src/flowgraph/relation/__init__.py, src/flowgraph/relation/depends.py and tests/relation/test_relations.py (its import and 5 tests, about lines 15 and 44-67); the names of tests of tests/functional that hold waiting_for_the are not it; if it finds another, stop and say which. src/flowgraph/relation/model.py (169 lines, about 156 after): def waiting_for and its docstring go; in the docstring of waits_through, as `waiting_for` lists it becomes as `waits_for` of flowgraph.status.waits lists it; Waited stays, used by _listed of depends.py. src/flowgraph/relation/__init__.py (38 lines, about 36 after): waiting_for leaves its import and its __all__. src/flowgraph/relation/depends.py: waiting_for leaves its import from flowgraph.relation.model. src/flowgraph/status/waits.py (32 lines, about 33 after): its module docstring, Plain data read from the rows of the record, kept in one place for every view that lists it, gains: and for the refusal of a start, through _waited_for of flowgraph.relation.depends (U-0022). tests/relation/test_relations.py: its import of waiting_for and the 5 tests that call it go, each only after its case is seen covered by a test of tests/status/test_waits.py; a case not covered there is first moved there as a test of waits_for, one assert, in the style of that file, and seen passing (a guard this brief names) before its test here goes; say in the hand-back which cases moved. Red first: run the check before the change and see its grep fail; then the change. Existing tests that change: tests/relation/test_relations.py as above, and tests/status/test_waits.py only when a case moves; if another fails, stop and say which. Out of bounds: src/flowgraph/brief/document.py, every other file of src/ and of tests/, the docs."
 check = "uv run pytest tests/relation tests/status/test_waits.py tests/functional/test_depends_on.py tests/functional/test_depends_on_refused.py tests/functional/test_status_waits.py -q -p no:cacheprovider && ! grep -rq 'waiting_for' src/flowgraph && make lines && uv run pyright"
 expected_output = "changed: waiting_for leaves src/flowgraph/relation/model.py (its def, and its name in the docstring of waits_through), the import and __all__ of src/flowgraph/relation/__init__.py, the import of src/flowgraph/relation/depends.py and tests/relation/test_relations.py (its import and the 5 tests that call it, each case held by a test of waits_for in tests/status/test_waits.py); the module docstring of src/flowgraph/status/waits.py says the refusal of a start reads it too; waits_for of src/flowgraph/status/waits.py is the one function that says what a work item waits for, and fgraph status and fgraph start say what they said"
 created = 2026-11-25 10:54:35+00:00
+started = 2026-12-03 16:30:51+00:00
+completed = 2026-12-03 17:08:13+00:00
+commit = "10b391cb7bedb6f359f1e2a3049a4629117707ad"
 
 [[knowledge]]
 kind = "decision"
@@ -52,3 +58,13 @@ mark = "standing"
 supersedes = [
     "U-0022#2",
 ]
+
+[[progress]]
+text = "red: exit 1 (grep for waits_for import in relation/depends.py fails; the 117 tests before it pass)"
+noted = 2026-12-03 15:53:57+00:00
+task = "T-0839"
+
+[[progress]]
+text = "red: exit 1 (waiting_for still in src; the tests named pass; guard test test_a_work_item_that_depends_on_nothing_waits_for_nothing added to tests/status/test_waits.py, passing)"
+noted = 2026-12-03 16:32:20+00:00
+task = "T-0840"

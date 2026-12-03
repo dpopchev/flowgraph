@@ -115,27 +115,14 @@ def superseding(item: str, record: Mapping[str, Standing]) -> list[str]:
     return [named for named, standing in record.items() if standing.superseded_by == item]
 
 
-def waiting_for(item: str, record: Mapping[str, Standing]) -> list[Waited]:
-    """The work items the item depends on that are not completed, each with its bucket.
-
-    It is what a start still waits for: none once every one is completed. Reads the ids the
-    item names from the record; an item the record does not hold waits for nothing.
-    """
-    standing = record.get(item)
-    if standing is None:
-        return []
-    held = [(named, record[named]) for named in standing.depends_on if named in record]
-    return [Waited(named, there.bucket) for named, there in held if not there.completed]
-
-
 def waits_through(item: str, record: Mapping[str, Standing]) -> list[WaitedThrough]:
     """The work items the item waits for through depends on, directly or through others.
 
     Nearest first: those it names in the order written, then those they name; each once, under
     the first that names it. A completed one is neither listed nor followed, since it holds
-    nothing back; a removed one is listed and followed, as `waiting_for` lists it, its bucket
-    removed. An id the record does not hold waits for nothing, and the walk ends on a work item
-    already reached, so a cycle ends it.
+    nothing back; a removed one is listed and followed, as `waits_for` of flowgraph.status.waits
+    lists it, its bucket removed. An id the record does not hold waits for nothing, and the walk
+    ends on a work item already reached, so a cycle ends it.
     """
     reached: list[WaitedThrough] = []
     seen = {item}

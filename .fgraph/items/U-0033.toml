@@ -1,5 +1,5 @@
 id = "U-0033"
-state = "started"
+state = "completed"
 title = "Cut the near-literal copies of the block and the unblock among the work item, the Feature and the Task from six pairs to none"
 description = "Phase 3, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0030). Open, for the writing of its Tasks: whether one typed function states a move for three unions with pyright clean and in fewer lines than the three copies; a prototype answers it before the Tasks are written. Its Tasks are written before its Feature starts."
 parent = "F-0030"
@@ -7,7 +7,9 @@ realizes = 2
 complexity = "medium"
 created = 2026-11-25 08:54:58+00:00
 started = 2026-12-03 22:14:33+00:00
+completed = 2026-12-03 23:05:29+00:00
 agent = "sonnet-u0033"
+commit = "27a6f864"
 depends_on = [
     "U-0032",
 ]

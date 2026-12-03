@@ -27,6 +27,18 @@ class Verification:
     on: datetime
 
 
+@dataclass(frozen=True)
+class NoVerification:
+    """A completed work item not verified yet: none is a value of its closing, not a missing one."""
+
+
+# The one value of no answer of a closing.
+NO_VERIFICATION = NoVerification()
+
+# The answer of the closing of a completed work item, or none before it is verified.
+Closing = Verification | NoVerification
+
+
 class NotVerifiableError(ValueError):
     """A work item to verify that is not completed, or a Spike; the message names what it takes."""
 

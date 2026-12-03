@@ -4,7 +4,7 @@ from dataclasses import replace
 from typing import assert_never
 
 from flowgraph.task import BlockedError, CompletedAlreadyError, NotStartedError
-from flowgraph.work_item.agent import Agent
+from flowgraph.work_item.agent import Agent, Handed
 from flowgraph.work_item.id import WorkItemId, work_item_id_text
 from flowgraph.work_item.model import (
     BlockedWorkItem,
@@ -19,8 +19,8 @@ from flowgraph.work_item.model import (
 )
 
 
-def handed_work_item(started: StartedWorkItem, agent: Agent | None) -> StartedWorkItem:
-    """The started work item handed to the agent; as it was when there is none."""
+def handed_work_item(started: StartedWorkItem, agent: Handed) -> StartedWorkItem:
+    """The started work item handed to the agent, or to none."""
     return replace(started, agent=agent)
 
 

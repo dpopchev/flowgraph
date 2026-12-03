@@ -52,6 +52,7 @@ from flowgraph.work_item import (
     work_item_row,
     write_work_item,
 )
+from flowgraph.work_item.id import NO_SUCCESSOR
 
 CHORE = make_kind("Chore", "a", "CH")
 ONE = make_work_item_id(CHORE, 1)
@@ -299,7 +300,7 @@ def test_a_removed_work_item_keeps_the_work_item_that_supersedes_it() -> None:
 
 @pytest.mark.model
 def test_a_removed_work_item_with_a_reason_alone_is_superseded_by_none() -> None:
-    assert GONE.superseded_by is None
+    assert GONE.superseded_by == NO_SUCCESSOR
 
 
 @pytest.mark.model

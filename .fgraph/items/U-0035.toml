@@ -1,5 +1,5 @@
 id = "U-0035"
-state = "started"
+state = "completed"
 title = "Cut the fields of the states of a work item that hold None for a phase from five to none"
 description = "Phase 3, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0031). Its Tasks are written before its Feature starts."
 parent = "F-0031"
@@ -7,7 +7,9 @@ realizes = 1
 complexity = "medium"
 created = 2026-11-25 08:55:39+00:00
 started = 2026-12-03 17:27:41+00:00
+completed = 2026-12-03 21:22:04+00:00
 agent = "sonnet-u0035"
+commit = "314d02d7"
 progress = [
     { text = "red: exit 1", noted = 2026-12-03 19:56:51+00:00, task = "T-0756" },
     { text = "red: exit 1", noted = 2026-12-03 20:21:56+00:00, task = "T-0757" },

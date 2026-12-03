@@ -68,3 +68,8 @@ noted = 2026-12-03 22:19:09+00:00
 text = "red: exit 1 (the check failed on main; the new tests fail on the NotImplementedError stub)"
 noted = 2026-12-03 22:20:09+00:00
 task = "T-0791"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-03 22:21:53+00:00
+task = "T-0793"

@@ -1,5 +1,5 @@
 id = "U-0040"
-state = "started"
+state = "completed"
 title = "Raise the pairs of a state and a move a test states from some to every one, for the work item, the Feature and the Task"
 description = "Phase 3, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0033). A cell that shows a move fgraph makes wrongly is filed as a Bug, not fixed here. Its Tasks are written before its Feature starts."
 parent = "F-0033"
@@ -7,7 +7,9 @@ realizes = 1
 complexity = "medium"
 created = 2026-11-25 08:57:44+00:00
 started = 2026-12-03 07:21:36+00:00
+completed = 2026-12-03 08:52:48+00:00
 agent = "sonnet-u0040"
+commit = "703789f7"
 progress = [
     { text = "red: exit 4", noted = 2026-12-03 07:55:42+00:00, task = "T-0767" },
     { text = "red: exit 4", noted = 2026-12-03 08:16:32+00:00, task = "T-0768" },

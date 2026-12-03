@@ -1,0 +1,15 @@
+id = "S-0209"
+state = "backlog"
+title = "Raise the Features one /goal line of fgraph goal develops from one to every one the developer names"
+description = "Filed on the word of the developer of 2026-12-03 (agree), after fgraph goal f37 f33 was refused with unrecognized arguments: f33; goal_line and goal_output of src/flowgraph/goal take one FeatureId (S-0117, T-0408)."
+about = [
+    "feature",
+    "development",
+]
+complexity = "medium"
+created = 2026-12-03 07:20:18+00:00
+
+[criterion]
+given = "a record whose development is driven by an agent, with F-0033 and F-0037 each holding planned work items in Backlog"
+when = "the developer runs fgraph goal F-0033 F-0037"
+then = "it prints one /goal line that names both Features, each with its own work items listed under fgraph show <id>, with one bound of hours; one id named twice is refused, and each refusal of one Feature (no work item, not planned) is said as it is today"

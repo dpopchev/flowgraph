@@ -1,5 +1,5 @@
 id = "U-0053"
-state = "backlog"
+state = "started"
 title = "Raise the version pyproject.toml and uv.lock name for flowgraph from 0.23.0 to 0.24.0, the version of the next tag"
 description = "On the developer's word of 2026-12-03 (retag), at the close of F-0037: fgraph release tagged v0.24.0 at 55ea4d15 while pyproject.toml named 0.23.0 (F-0037, its open finding of 2026-12-03); the unpushed v0.24.0 was deleted. The bump before the tag, as U-0051 did for v0.23.0; fgraph release then tags v0.24.0."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-03 12:30:06+00:00
+started = 2026-12-03 12:30:15+00:00
+agent = "haiku-u0053"
 
 [criterion]
 given = "main ahead of v0.23.0 by landed behavior (F-0033, F-0037), with pyproject.toml and uv.lock naming 0.23.0"

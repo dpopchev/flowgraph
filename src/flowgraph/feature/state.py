@@ -8,7 +8,7 @@ state (`flowgraph.feature.moves`). Removed stands apart from the flow.
 from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from datetime import datetime
-from typing import assert_never
+from typing import TypedDict, assert_never
 
 from flowgraph.criterion import Evidence, evidence_text, said
 from flowgraph.knowledge import KnowledgeLine
@@ -100,6 +100,31 @@ class RemovedFeature:
 
 # A Feature in any of its states, as the record keeps it.
 FeatureState = Feature | StartedFeature | BlockedFeature | CompletedFeature | RemovedFeature
+
+
+class FeatureParts(TypedDict):
+    """The parts a Feature holds in every state, as each of its moves carries them to the next."""
+
+    id: FeatureId
+    title: str
+    description: str
+    criteria: tuple[str, ...]
+    created: datetime
+    knowledge: tuple[KnowledgeLine, ...]
+    about: tuple[str, ...]
+
+
+def parts_of(feature: FeatureState) -> FeatureParts:
+    """The parts the Feature holds, in whatever state, for its next state to carry."""
+    return FeatureParts(
+        id=feature.id,
+        title=feature.title,
+        description=feature.description,
+        criteria=feature.criteria,
+        created=feature.created,
+        knowledge=feature.knowledge,
+        about=feature.about,
+    )
 
 
 class NoCriterionError(ValueError):

@@ -20,6 +20,11 @@ depends_on = [
     "S-0182",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main at 6c1998ce (66e644c4 an ancestor): make check exit 0, 6865 passed in 743.49s, [DONE] all checks passed; every non-blank line of README.md before the landing (66e644c4^1) is a line of README.md, docs/reference.md, docs/quickstart.md, docs/agents.md or docs/domain-model.md (0 missing); README.md 182 lines, 11,676 bytes, opening on what flowgraph is, make install at lines 92-98, links to docs/quickstart.md, docs/agents.md, docs/reference.md and docs/domain-model.md; docs/reference.md 3,730 lines."
+on = 2026-12-03 10:53:46+00:00
+
 [criterion]
 given = "main, where README.md is 179,813 bytes on 2026-12-03 and holds every command with its examples, and docs/domain-model.md is the specification"
 when = "make check runs"

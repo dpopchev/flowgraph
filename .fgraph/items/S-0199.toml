@@ -2,6 +2,8 @@ id = "S-0199"
 state = "backlog"
 title = "Raise the lines of what an item depends on that fgraph watch opens with -- from none to every one"
 description = "From the developer's request of 2026-12-01 (inbox note, item 4). Its Tasks are written when it is ordered."
+parent = "F-0043"
+realizes = 2
 complexity = "low"
 created = 2026-12-01 16:04:28+00:00
 

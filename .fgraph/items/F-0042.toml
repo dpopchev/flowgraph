@@ -1,0 +1,22 @@
+id = "F-0042"
+state = "backlog"
+title = "Cut the commands that leave the record or its lanes needing repair by hand from five to none"
+description = "Grouped on 2026-12-03 on the word of the developer (agree) from the review of the Backlog by read-only subagent sonnet-groom: five bugs, each a command that leaves the record or a lane in a state the developer repairs by hand."
+about = [
+    "record",
+    "task",
+    "development",
+]
+created = 2026-12-03 16:09:33+00:00
+criteria = [
+    "a command fgraph refuses leaves no file of the record written",
+    "a record whose supersedes names no line of the record is refused by each command",
+    "fgraph sync in a worktree with uncommitted work refuses, naming the way, and never uses the stash every worktree shares",
+    "fgraph commit T-nnnn puts in its commit the files its Task names alone",
+    "a lane that runs fgraph add in its worktree is refused naming the way: the finding goes in its hand-back and the coordinator files it on main",
+]
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-03 (accept): a work item a landing starts in a Feature already in progress -- Q-0004 after U-0022, then U-0035 and U-0032 -- runs first, its first-pass Tasks reviewed before its lane starts; F-0042 waits for a free slot of development.parallel = 3, which stays as it is."
+noted = 2026-12-03 17:13:20+00:00

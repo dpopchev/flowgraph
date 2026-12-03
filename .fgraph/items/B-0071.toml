@@ -39,3 +39,9 @@ kind = "finding"
 text = "Open, from the second hand-back of sonnet-s0205 on 2026-12-02: mcp__fgraph__commit T-1019 refused (\"its brief does not name tests/functional/test_status_limits_started.py\") while the uncommitted changes of T-1015 were in the worktree, where the commit of T-1018 earlier swept the changes of T-1015 in. Which files a Task's commit takes or refuses -- those of the Task, of the work item, tracked or untracked -- is to be probed before the Tasks of B-0071 are written."
 noted = 2026-12-02 14:14:23+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer agreed on 2026-12-03 (agree-all) the Tasks of B-0071 drafted by read-only subagent sonnet-b0071, which answers its open finding B-0071#1: path_words of development/named_files.py strips a trailing colon, so the prose word src/: of T-1018 became the directory src/ and swept the src/ files of T-1015 into its commit (reproduced on main). The fix chosen: a directory word names its files only with two segments or more (src/flowgraph/ yes, src/ no), for commit and complete alike. T-1033 the red test, T-1034 the fix."
+noted = 2026-12-03 16:22:39+00:00
+mark = "standing"

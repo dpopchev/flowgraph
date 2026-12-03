@@ -1,5 +1,5 @@
 id = "S-0181"
-state = "started"
+state = "completed"
 title = "Raise the pages that take a new user from an empty directory to a landed and verified work item from none to one, docs/quickstart.md"
 description = "Phase 4, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0037). The quickstart of the first pass: init, add, start, complete or land, verify, and the registering of a rule as a term and a line that governs a file. Five minutes is held by the count of its commands, which a test runs. Its first-pass Tasks are drafted the same day and reviewed before the phase starts."
 parent = "F-0037"
@@ -7,7 +7,9 @@ realizes = 1
 complexity = "medium"
 created = 2026-11-25 09:54:44+00:00
 started = 2026-12-03 09:19:52+00:00
+completed = 2026-12-03 10:10:00+00:00
 agent = "sonnet-s0181"
+commit = "8e138ec1"
 progress = [
     { text = "red: exit 1", noted = 2026-12-03 09:21:18+00:00, task = "T-0831" },
     { text = "red: exit 1", noted = 2026-12-03 09:38:06+00:00, task = "T-0833" },

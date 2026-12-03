@@ -12,9 +12,9 @@ depends_on = [
 ]
 
 [criterion]
-given = "main, where README.md is 159,046 bytes on 2026-11-25 and holds every command with its examples, and docs/domain-model.md is the specification"
+given = "main, where README.md is 179,813 bytes on 2026-12-03 and holds every command with its examples, and docs/domain-model.md is the specification"
 when = "make check runs"
-then = "it still passes, README.md holding what fgraph is, the install and the links, and no passage of it lost: each is in docs/quickstart.md, docs/agents.md or docs/domain-model.md"
+then = "it still passes, README.md holding what fgraph is, the install and the links, and no passage of it lost: each is in docs/quickstart.md, docs/agents.md, docs/reference.md or docs/domain-model.md"
 
 [[tasks]]
 id = "T-0844"

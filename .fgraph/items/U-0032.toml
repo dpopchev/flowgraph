@@ -1,5 +1,5 @@
 id = "U-0032"
-state = "started"
+state = "completed"
 title = "Cut the places of src/flowgraph that word the refusal of a move inline from forty-one to one function per refusal"
 description = "Phase 3, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0030). The first of F-0030, so the copies of the moves are cut on one wording. Its Tasks are written before its Feature starts."
 parent = "F-0030"
@@ -7,7 +7,9 @@ realizes = 1
 complexity = "low"
 created = 2026-11-25 08:54:41+00:00
 started = 2026-12-03 20:03:41+00:00
+completed = 2026-12-03 22:14:33+00:00
 agent = "haiku-u0032"
+commit = "9fe97a4d"
 
 [criterion]
 given = "main, where the moves of the work item, the Feature and the Task raise their refusals with words written inline, counted by grep in src/flowgraph on 2026-11-25: is completed already 27 times, is in Backlog: start it first 8 times and is blocked: unblock it first 6 times"

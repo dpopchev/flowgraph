@@ -60,3 +60,8 @@ mark = "open"
 kind = "decision"
 text = "The developer agreed on 2026-12-04 (agree) the review of the first-pass Tasks of U-0033, made by read-only subagent sonnet-u0033 against main at 8c670cb7: its Tasks are reviewed. T-0791 and T-0793 kept, amended in their counts, imports and the cases as U-0032 left them; T-0795 kept, its check's two greps of src/flowgraph given --include='*.py' (bytecode under __pycache__ matches a grep -r, as T-0788 of U-0032 showed) and one count amended. Every check fails on main and can pass; no file reaches 250 lines. Answers: (1) the one table of refusals adds about 33 lines of src (about 31 to about 64) where the description asked for fewer: accepted, the rule read in one place is the goal and U-0034 reuses Move and refused; (2) the refusals still worded inline in task/amend.py, feature/remove.py, feature/move.py and work_item/tasks.py are not folded in: one Upkeep standing alone is filed in the Backlog, filed during U-0033; (3) the criterion is not changed. development.parallel stays at 3: U-0038 starts once U-0034 lands."
 noted = 2026-12-03 22:19:09+00:00
+
+[[progress]]
+text = "red: exit 1 (the check failed on main; the new tests fail on the NotImplementedError stub)"
+noted = 2026-12-03 22:20:09+00:00
+task = "T-0791"

@@ -1,5 +1,5 @@
 id = "B-0037"
-state = "started"
+state = "completed"
 title = "Cut the progress lines fgraph note takes with --supersedes, which it does not keep, from every one to none"
 description = "Filed at the end of the Backlog, outside Phase 1; it changes the lines B-0033 changes, so it is built after it. Its Tasks are written when it is ordered."
 parent = "F-0033"
@@ -7,7 +7,9 @@ realizes = 5
 complexity = "low"
 created = 2026-11-24 22:20:19+00:00
 started = 2026-12-03 07:21:42+00:00
+completed = 2026-12-03 09:19:42+00:00
 agent = "haiku-b0037"
+commit = "821641e5"
 filed_during = "B-0033"
 
 [criterion]

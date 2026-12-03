@@ -1,5 +1,5 @@
 id = "U-0040"
-state = "blocked"
+state = "started"
 title = "Raise the pairs of a state and a move a test states from some to every one, for the work item, the Feature and the Task"
 description = "Phase 3, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0033). A cell that shows a move fgraph makes wrongly is filed as a Bug, not fixed here. Its Tasks are written before its Feature starts."
 parent = "F-0033"
@@ -8,9 +8,6 @@ complexity = "medium"
 created = 2026-11-25 08:57:44+00:00
 started = 2026-12-03 07:21:36+00:00
 agent = "sonnet-u0040"
-since = 2026-12-03 07:22:31+00:00
-reason = "Tasks T-0767..T-0769 say: if no later line of U-0040 says its Tasks were reviewed, stop and say so. U-0040 holds only the 2026-11-25 first-pass decision (review pending) and an open finding; no line names each Task kept, amended or removed. F-0033 decisions of 2026-11-30 and 2026-12-03 order U-0040 first but are not that review line."
-waiting_on = "coordinator"
 
 [criterion]
 given = "main, where no test states a whole table of states against moves: the block and the unblock of a Feature are stated over three states, the other moves a refusal at a time"

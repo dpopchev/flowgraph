@@ -35,3 +35,9 @@ kind = "decision"
 text = "The developer decided on 2026-12-03 (agree, Q1): the refusal of fgraph add in a wi/ worktree stays; its words name the way -- the finding goes in the hand-back of the lane and the coordinator files it on main with --filed-during. fgraph does not write an add on main from a worktree. The lane instructions live in ~/.claude, outside this record, and are not changed by this work item. Its expected is read in this sense (criterion 5 of F-0042)."
 noted = 2026-12-03 16:10:44+00:00
 mark = "standing"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer agreed on 2026-12-03 (agree-all) the Tasks of B-0075 drafted by read-only subagent sonnet-b0075: the new words for a work item the record does not hold alone (an amend, a Task for another Story or a remove keeps its words); --filed-during names the work item the branch writes; no MCP test, as the MCP add tools run the same run() of cli.py; the guards (exit 2, nothing written) named inside T-1037. T-1037 the red test, T-1038 the refusal in development/scope.py and docs/reference.md. Complexity low."
+noted = 2026-12-03 16:22:48+00:00
+mark = "standing"

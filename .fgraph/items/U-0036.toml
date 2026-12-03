@@ -1,5 +1,5 @@
 id = "U-0036"
-state = "started"
+state = "completed"
 title = "Cut the answers of a Spike that hold None in src/flowgraph/criterion/model.py from two to none"
 description = "Phase 3, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0031). Its Tasks are written before its Feature starts."
 parent = "F-0031"
@@ -7,7 +7,9 @@ realizes = 2
 complexity = "low"
 created = 2026-11-25 08:55:55+00:00
 started = 2026-12-03 13:53:12+00:00
+completed = 2026-12-03 17:27:40+00:00
 agent = "haiku-u0036"
+commit = "521b4986"
 
 [criterion]
 given = "main, where the answer of Decision and that of Answer of src/flowgraph/criterion/model.py are each a Reply or None"

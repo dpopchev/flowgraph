@@ -54,12 +54,13 @@ commit = "b2ba0ef4"
 
 [[tasks]]
 id = "T-0843"
-state = "backlog"
+state = "started"
 title = "Update README.md to link docs/agents.md in the list Read next under its opening"
 description = "FIRST PASS, written on 2026-11-25 before Phases 2 and 3 were completed: the coordinator reviews this Task before its Feature starts (S-0182, its decision of 2026-11-25). If no later line of S-0182 says its Tasks were reviewed, stop and say so. Change README.md only; find the passage by grep, never by line number; plain ASCII; no source or test change. grep -n '^Read next:' README.md finds the list S-0181 added (if it finds nothing, stop and say so); after the item of docs/quickstart.md add - [docs/agents.md](docs/agents.md): give fgraph mcp to an agent session, read the brief of a work item and keep a knowledge line that governs a file. That the tool note takes governs is said already in README.md and docs/domain-model.md (B-0048): it is not said again. Change no other line of README.md: U-0042 proves no line of it is lost. Out of bounds: src/, tests/, docs/."
 check = "grep -qF '[docs/agents.md](docs/agents.md)' README.md"
 expected_output = "changed: README.md, in the list Read next under its opening, gains [docs/agents.md](docs/agents.md)"
 created = 2026-11-25 10:55:55+00:00
+started = 2026-12-03 10:12:23+00:00
 
 [[knowledge]]
 kind = "decision"

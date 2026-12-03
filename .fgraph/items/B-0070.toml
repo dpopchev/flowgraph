@@ -2,6 +2,8 @@ id = "B-0070"
 state = "backlog"
 title = "Cut the syncs of a worktree with uncommitted work that need the stash every worktree shares from every one to none"
 description = "Found by the lane haiku-s0205 on 2026-12-02; the stash was the coordinator's instruction. Candidates: git merge --autostash keeps its stash in the per-worktree ref MERGE_AUTOSTASH, not refs/stash (to be probed); or a refusal that names committing the work first. Its Tasks are written when it is ordered."
+parent = "F-0042"
+realizes = 3
 about = [
     "development",
 ]

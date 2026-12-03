@@ -27,7 +27,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0182: docs/agents.md does not exist")
 
 
 @dataclass(frozen=True)
@@ -125,32 +124,26 @@ def names(served: Outcome) -> list[str]:
     return [tool["name"] for tool in tools]
 
 
-@XFAIL
 def test_the_commands_of_the_page_each_exit_0(session: Session) -> None:
     assert session.statuses == [0] * 5
 
 
-@XFAIL
 def test_the_page_holds_claude_mcp_add(session: Session) -> None:
     assert "claude mcp add fgraph -- fgraph mcp" in session.page
 
 
-@XFAIL
 def test_the_tools_brief_note_and_about_are_listed(session: Session) -> None:
     assert {"brief", "note", "about"} <= set(names(session.served))
 
 
-@XFAIL
 def test_the_brief_of_s_0001_is_its_json(session: Session) -> None:
     assert json.loads(text(session.served, 2))["id"] == "S-0001"
 
 
-@XFAIL
 def test_the_note_is_answered_noted(session: Session) -> None:
     assert text(session.served, 3) == "noted S-0001\n"
 
 
-@XFAIL
 def test_about_hello_sh_lists_the_line_that_governs_it(session: Session) -> None:
     assert json.loads(text(session.served, 4))["governed_by"][0]["governs"] == ["hello.sh"]
 

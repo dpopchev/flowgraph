@@ -37,7 +37,7 @@ from flowgraph.work_item.errors import (
 )
 from flowgraph.work_item.id import WorkItemId
 from flowgraph.work_item.progress import ProgressLine
-from flowgraph.work_item.verification import Verification
+from flowgraph.work_item.verification import NO_VERIFICATION, Closing
 from flowgraph.work_item.views import WorkItemRow
 
 # The relations of a work item that names none.
@@ -131,7 +131,7 @@ class CompletedWorkItem:
     knowledge: tuple[KnowledgeLine, ...] = ()
     relations: Relations[WorkItemId] = NO_RELATIONS
     about: tuple[str, ...] = ()
-    verified: Verification | None = None
+    verified: Closing = NO_VERIFICATION
     progress: tuple[ProgressLine, ...] = ()
 
 

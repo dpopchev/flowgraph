@@ -29,6 +29,7 @@ from flowgraph.work_item.state import state_name
 from flowgraph.work_item.verification import (
     TAKES,
     NotVerifiableError,
+    NoVerification,
     Verdict,
     VerifiedAlreadyError,
     make_verification,
@@ -152,7 +153,7 @@ def verified_work_item(
     match item:
         case CompletedWorkItem(criterion=Answer()):
             raise NotVerifiableError(f"{named} is a Spike: {TAKES}")
-        case CompletedWorkItem(verified=None):
+        case CompletedWorkItem(verified=NoVerification()):
             return replace(item, verified=make_verification(answer, text, on))
         case CompletedWorkItem():
             raise VerifiedAlreadyError(f"{named} is verified already")

@@ -53,15 +53,18 @@ from flowgraph.work_item.moves import completed_work_item, started_work_item
 from flowgraph.work_item.progress_file import progress_held, progress_primitives
 from flowgraph.work_item.removal import removed_work_item
 from flowgraph.work_item.state import state_name
-from flowgraph.work_item.verification import make_verification
+from flowgraph.work_item.verification import NoVerification, Verification, make_verification
 
 
 def _verified_primitives(item: CompletedWorkItem) -> dict[str, object]:
     """The answer of the closing as its table, held only once the item has one."""
-    answer = item.verified
-    if answer is None:
-        return {}
-    return {"verified": {"answer": answer.answer, "text": answer.text, "on": answer.on}}
+    match item.verified:
+        case Verification() as answer:
+            return {"verified": {"answer": answer.answer, "text": answer.text, "on": answer.on}}
+        case NoVerification():
+            return {}
+        case _ as unreachable:
+            assert_never(unreachable)
 
 
 def _agent_primitives(

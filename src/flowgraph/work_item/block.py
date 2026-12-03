@@ -9,19 +9,18 @@ from typing import assert_never
 
 from flowgraph.criterion import said
 from flowgraph.record import Now
-from flowgraph.task import BlockedError, NotBlockedError, completed_already, in_backlog
-from flowgraph.work_item.id import WorkItemId, work_item_id_text
+from flowgraph.work_item.id import WorkItemId
 from flowgraph.work_item.model import (
     BlockedWorkItem,
     CompletedWorkItem,
     LoadWorkItem,
-    RemovedAlreadyError,
     RemovedWorkItem,
     SaveWorkItem,
     StartedWorkItem,
     WorkItem,
     WorkItemState,
 )
+from flowgraph.work_item.state import work_item_refusal
 
 
 def blocked_work_item(
@@ -33,10 +32,7 @@ def blocked_work_item(
     CompletedAlreadyError when it is completed, RemovedAlreadyError when it is removed and
     EmptyPartError when the reason or what it waits on is blank.
     """
-    named = work_item_id_text(item.id)
     match item:
-        case WorkItem():
-            raise in_backlog(named)
         case StartedWorkItem():
             return BlockedWorkItem(
                 item.id,
@@ -58,12 +54,8 @@ def blocked_work_item(
                 about=item.about,
                 progress=item.progress,
             )
-        case BlockedWorkItem():
-            raise BlockedError(f"{named} is blocked already")
-        case CompletedWorkItem():
-            raise completed_already(named)
-        case RemovedWorkItem():
-            raise RemovedAlreadyError(item.id)
+        case WorkItem() | BlockedWorkItem() | CompletedWorkItem() | RemovedWorkItem():
+            raise work_item_refusal("block", item)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -94,7 +86,7 @@ def unblocked_work_item(item: WorkItemState) -> StartedWorkItem:
                 progress=item.progress,
             )
         case WorkItem() | StartedWorkItem() | CompletedWorkItem() | RemovedWorkItem():
-            raise NotBlockedError(f"{work_item_id_text(item.id)} is not blocked")
+            raise work_item_refusal("unblock", item)
         case _ as unreachable:
             assert_never(unreachable)
 

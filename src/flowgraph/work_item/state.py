@@ -6,15 +6,19 @@ from flowgraph.criterion import evidence_text
 from flowgraph.task import (
     BlockedTask,
     CompletedTask,
+    Move,
     RemovedTask,
     StartedTask,
     StateName,
     Task,
     TaskState,
+    refused,
 )
+from flowgraph.work_item.id import work_item_id_text
 from flowgraph.work_item.model import (
     BlockedWorkItem,
     CompletedWorkItem,
+    RemovedAlreadyError,
     RemovedWorkItem,
     StartedWorkItem,
     WorkItem,
@@ -59,3 +63,8 @@ def commit_sha(item: WorkItemState | TaskState) -> str:
             return ""
         case _ as unreachable:
             assert_never(unreachable)
+
+
+def work_item_refusal(move: Move, item: WorkItemState) -> Exception:
+    """The refusal of the move of the work item in its state, in the words every command prints."""
+    return refused(move, state_name(item), work_item_id_text(item.id), RemovedAlreadyError(item.id))

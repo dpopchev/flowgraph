@@ -18,16 +18,24 @@ from flowgraph.feature.state import (
     RemovedFeature,
     StartedFeature,
     parts_of,
+    state_name,
 )
 from flowgraph.parent import feature_id_text
 from flowgraph.task import (
-    BlockedError,
-    NotBlockedError,
+    Move,
     StartedAlreadyError,
     completed_already,
     in_backlog,
+    refused,
     unblock_first,
 )
+
+
+def _refusal(move: Move, feature: FeatureState) -> Exception:
+    """The refusal of the move of the Feature in its state, in the words every command prints."""
+    return refused(
+        move, state_name(feature), feature_id_text(feature.id), FeatureRemovedError(feature.id)
+    )
 
 
 def started_feature(feature: FeatureState, on: datetime) -> StartedFeature:
@@ -61,8 +69,6 @@ def blocked_feature(
     EmptyPartError when the reason or what it waits on is blank.
     """
     match feature:
-        case Feature():
-            raise in_backlog(feature_id_text(feature.id))
         case StartedFeature():
             return BlockedFeature(
                 **parts_of(feature),
@@ -71,12 +77,8 @@ def blocked_feature(
                 since=on.replace(microsecond=0),
                 waiting_on=said("waiting on", waiting_on),
             )
-        case BlockedFeature():
-            raise BlockedError(f"{feature_id_text(feature.id)} is blocked already")
-        case CompletedFeature():
-            raise completed_already(feature_id_text(feature.id))
-        case RemovedFeature():
-            raise FeatureRemovedError(feature.id)
+        case Feature() | BlockedFeature() | CompletedFeature() | RemovedFeature():
+            raise _refusal("block", feature)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -90,7 +92,7 @@ def unblocked_feature(feature: FeatureState) -> StartedFeature:
         case BlockedFeature():
             return StartedFeature(**parts_of(feature), started=feature.started)
         case Feature() | StartedFeature() | CompletedFeature() | RemovedFeature():
-            raise NotBlockedError(f"{feature_id_text(feature.id)} is not blocked")
+            raise _refusal("unblock", feature)
         case _ as unreachable:
             assert_never(unreachable)
 

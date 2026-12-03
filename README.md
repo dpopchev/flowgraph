@@ -975,7 +975,8 @@ A record whose file was edited by hand or merged to name what is not there is
 refused when it is read, by every command, with exit 2 and nothing written: a
 parent, a dependency, a filed during, a superseded by, an amends or a term
 that the record does not hold, an amends of a work item that is not completed, and a cycle
-of dependencies or of one kind between terms. So is a file whose time holds no offset, a day alone as
+of dependencies or of one kind between terms, or of
+knowledge lines that supersede one another. So is a file whose time holds no offset, a day alone as
 `created = 2026-10-11`, and a file of `items/` whose id is not its name, as `S-0003.toml` copied by
 hand from `S-0001.toml`.
 
@@ -983,6 +984,7 @@ hand from `S-0001.toml`.
 fgraph status
 # fgraph: error: /src/project/.fgraph/items/B-0001.toml: amends names S-0001, which is not completed
 # fgraph: error: /src/project/.fgraph/items/S-0002.toml: depends on names S-0099, which is not in the record
+# fgraph: error: /src/project/.fgraph/items/S-0001.toml: supersedes closes a cycle: S-0001#1 -> S-0001#2 -> S-0001#1
 # fgraph: error: /src/project/.fgraph/items/S-0002.toml holds no Story: created = 2026-10-11 is a time with no offset: write it with one, as 2026-01-01 09:00:00+00:00
 # fgraph: error: /src/project/.fgraph/items/S-0003.toml holds no Story: its id is S-0001, not S-0003
 ```
@@ -994,6 +996,12 @@ names the file and the key or the state, never the lines of the validator:
 fgraph status
 # fgraph: error: /src/project/.fgraph/items/S-0001.toml holds no Story: token is no key of the state backlog
 # fgraph: error: /src/project/.fgraph/items/S-0001.toml holds no Story: started is missing, which the state blocked takes
+```
+
+A write whose file reads back different is refused the same way, the file as it was:
+
+```sh
+# fgraph: error: /src/project/.fgraph/items/S-0001.toml: the Story written reads back different
 ```
 
 A title holding a byte that is no UTF-8 is refused the same way: one line naming

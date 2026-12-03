@@ -82,3 +82,11 @@ noted = 2026-12-03 07:54:28+00:00
 kind = "finding"
 text = "From the hand-back of sonnet-u0040 on 2026-12-03: the red of each Task was exit 4 (the file absent), for T-0767 by moving the written file away and back; the experiments the descriptions ask for after the red (delete one cell and see the product test fail, change one line and see its cell fail) were not run, the lane reading them as covered by the product test and the exact-line match by construction. The checks passed; make check green three times (6745, 6771, 6797 passed)."
 noted = 2026-12-03 08:52:42+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "Closed on the word of the developer of 2026-12-03 (ack-keep): the open finding of 2026-11-25 was answered by the review decision of 2026-12-03 on U-0040, which names each Task kept or amended and each open point's answer."
+noted = 2026-12-03 10:00:21+00:00
+supersedes = [
+    "U-0040#2",
+]

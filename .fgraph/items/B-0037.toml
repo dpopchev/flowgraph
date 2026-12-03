@@ -12,6 +12,11 @@ agent = "haiku-b0037"
 commit = "821641e5"
 filed_during = "B-0033"
 
+[verified]
+answer = "yes"
+text = "Run on main at e6d79cbc (821641e5 an ancestor) in a throwaway record: fgraph note S-0001 --progress 'a text' --supersedes S-0001#1 exited 2 with 'fgraph: error: a progress line takes no --supersedes: it is no knowledge line', items/S-0001.toml identical after (cmp); the same of T-0001 exited 2, the file identical; the guard, a finding given --supersedes S-0001#1, exited 0."
+on = 2026-12-03 09:20:52+00:00
+
 [criterion]
 observed = "seen by the agent that drafted the Tasks of B-0033 on 2026-11-24, in a throwaway record with fgraph of 692df24: fgraph note of a progress line given --supersedes with the ref of an earlier line exits 0 and keeps the progress line, the option dropped and nothing said, as --standing and --open are dropped (B-0033)"
 expected = "a progress line given --supersedes exits 2 in one line naming the option, nothing written, as B-0033 refuses --standing and --open"
@@ -67,6 +72,14 @@ mark = "open"
 kind = "decision"
 text = "The developer accepted on 2026-12-03 (accept-all) the review of the first-pass Tasks, made against main at 52db019d by opus-f0033: T-0782 kept; T-0783 amended (src/flowgraph/parser/command.py is at 249 lines: the call becomes two lines, the file 248; stop above 249); T-0785 kept. The open finding answered: the two-line call, no step Task; the MCP note tool is fixed by the same change (mcp/moves.py builds --supersedes into the command)."
 noted = 2026-12-03 07:54:30+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "Closed on the word of the developer of 2026-12-03 (ack-keep): the open finding of 2026-11-25 was answered by the review decision of 2026-12-03 on B-0037, which names each Task kept or amended and each open point's answer."
+noted = 2026-12-03 10:00:23+00:00
+supersedes = [
+    "B-0037#2",
+]
 
 [[progress]]
 text = "red: exit 1 (3 failed under --runxfail: the two refusal tests and the file test; the guard passes); the file was written before a pre-creation run of the check, so the red is the --runxfail run"

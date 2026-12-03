@@ -1,0 +1,11 @@
+id = "B-0075"
+state = "backlog"
+title = "Cut the findings a lane is told to file with fgraph add from its wi/ branch, which fgraph refuses there, from every one to none"
+description = "Filed by the coordinator from the hand-back of sonnet-s0181 on 2026-12-03. The lane instructions live outside this repository (the fgraph skill and agents/lane.md of ~/.claude); this Bug is the fgraph side. Its Tasks are written when it is ordered."
+complexity = "medium"
+created = 2026-12-03 10:09:49+00:00
+filed_during = "S-0181"
+
+[criterion]
+observed = "On 2026-12-03 the lane of S-0181, told by its brief and the fgraph skill (Deliver) to file a finding with fgraph add --filed-during S-0181, ran it in its worktree and was refused: B-0075 is not written here: the branch wi/S-0181-raise-the-pages-that writes S-0181 alone; the finding reached the record only through the hand-back"
+expected = "a lane has one way to file a finding that fgraph takes from its worktree -- fgraph add with --filed-during writes it on main, or its refusal names the hand-back to the coordinator -- and the lane instructions and fgraph agree on it"

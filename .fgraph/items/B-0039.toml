@@ -1,5 +1,5 @@
 id = "B-0039"
-state = "started"
+state = "completed"
 title = "Cut the errors of fgraph that reach the user as a traceback from eight types to none"
 description = "Phase 3, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0033). Its first Task reproduces each before any is fixed. Its Tasks are written before its Feature starts."
 parent = "F-0033"
@@ -7,6 +7,19 @@ realizes = 2
 complexity = "medium"
 created = 2026-11-25 08:58:05+00:00
 started = 2026-12-03 08:52:49+00:00
+completed = 2026-12-03 09:49:59+00:00
+agent = "sonnet-b0039"
+commit = "16d3cb81"
+progress = [
+    { text = "red: exit 4", noted = 2026-12-03 08:53:56+00:00, task = "T-0770" },
+    { text = "red: exit 1", noted = 2026-12-03 09:16:02+00:00, task = "T-0771" },
+    { text = "red: exit 1", noted = 2026-12-03 09:33:44+00:00, task = "T-0772" },
+]
+
+[verified]
+answer = "yes"
+text = "Run on main at 82d713a6 (16d3cb81 an ancestor): tests/functional/test_write_refused.py 8 passed, no xfail left -- WorkItemMismatchError, FeatureMismatchError, TermMismatchError and QueueMismatchError each exit 2 with one line fgraph: error: ..., the save faked, and all four are in REFUSED; KindError, NoFeatureStoreError, NoTermStoreError and NoSettingsStoreError are shown as contracts no record reaches in docs/domain-model.md lines 3539-3541."
+on = 2026-12-03 09:50:34+00:00
 
 [criterion]
 observed = "counted by a read-only subagent on main on 2026-11-25, none reproduced: run() of src/flowgraph/cli.py turns into one line the types of REFUSED of src/flowgraph/parser/refusals.py alone, and FeatureMismatchError, TermMismatchError, QueueMismatchError, WorkItemMismatchError, NoFeatureStoreError, NoTermStoreError, NoSettingsStoreError and KindError are raised outside it, so a command that meets one would end in a traceback"
@@ -14,30 +27,39 @@ expected = "each of the eight is refused in one line, fgraph: error: ..., with e
 
 [[tasks]]
 id = "T-0770"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_write_refused.py, failing on the expected of B-0039: a write read back different ends in a traceback"
 description = "FIRST PASS, written on 2026-11-25 before Phase 2 was completed: the coordinator reviews this Task before its Feature starts (B-0039, its decision of 2026-11-25). If no later line of B-0039 says its Tasks were reviewed, stop and say so. One new file, no source change. Where each of the eight is raised (grep on 2026-11-25): WorkItemMismatchError, FeatureMismatchError, TermMismatchError and QueueMismatchError by write_work_item (src/flowgraph/work_item/file.py), write_feature (src/flowgraph/feature/file.py), write_term (src/flowgraph/term/model.py) and write_queue (src/flowgraph/record/queue_file.py), each the mismatch write_checked of src/flowgraph/item/file.py raises when the file written beside its path reads back different; KindError by make_kind (src/flowgraph/work_item/id.py) alone, called only on constants at import (STORY, SPIKE, UPKEEP, BUG); NoFeatureStoreError, NoTermStoreError and NoSettingsStoreError by the saves of a Store built without its Features, terms or settings (src/flowgraph/record/store.py), and open_files, the one store main() gives run(), builds all three. None was reproduced from a record on 2026-11-25: in a throwaway record, titles of two padded spaces and of a carriage return were written and read back as given. So the four mismatches are reached by faking the save, the effect run() takes as open_store, never by a record; the four contracts are the docs Task. tests/functional/test_write_refused.py (new, about 90 lines), functional as its pytestmark, one assert per test, through run() as tests/functional/test_file_refused.py runs it (open_files, open_git lambda _: None, a fixed now; copy Outcome and fgraph of tests/functional/test_add_term.py, given open_store as an argument). The record, built with open_files: add feature 'a feature' --criterion 'a developer sees it'; add story 'a title' --given a --when b --then c, twice; add term gate --means 'a check'. refusing(error) gives a save that raises the error. Cases, parametrized, ids work-item, feature, term, queue, each the argv, the store with one save replaced (dataclasses.replace of the Store, and of store.features or store.terms) and the line: note S-0001 --finding 'a text' with save_work_item raising WorkItemMismatchError(f'{path}: the Story written reads back different'), path work_item_path(record, make_story_id(1)); note F-0001 --finding 'a text' with features.save_feature raising FeatureMismatchError(... the Feature written ...), path feature_file(record, make_feature_id(1)); add term hall --means 'a room' with terms.save_term raising TermMismatchError(... the term written ...), path term_file(record, 'hall'); reorder S-0002 --before S-0001 with save_queue raising QueueMismatchError(... the queue written ...), path record / QUEUE of flowgraph.record.queue_file. These are the words each adapter raises with today (grep 'reads back different' src/flowgraph). XFAIL = pytest.mark.xfail(strict=True, reason='B-0039: a write read back different is no refusal'). Red test, under XFAIL: (status, the last line of err) == (2, [f'fgraph: error: {error}']). Guard, no mark: each argv run on open_files alone exits 0. Today each error leaves run() as a traceback: see each marked case fail under --runxfail on the raise, none on the arrangement. Existing tests: none changes; if one fails, stop and say which. Out of bounds: every file under src/, every other test file, the docs."
 check = "uv run pytest tests/functional/test_write_refused.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_write_refused.py"
 expected_output = "created: tests/functional/test_write_refused.py states that a write of a work item, a Feature, a term or the queue whose read back differs -- the store's save raising WorkItemMismatchError, FeatureMismatchError, TermMismatchError or QueueMismatchError as write_checked raises it -- makes the command exit 2 with the one line fgraph: error: <path>: the <noun> written reads back different. Each red test carries a strict xfail naming B-0039"
 created = 2026-11-25 09:48:55+00:00
+started = 2026-12-03 08:53:18+00:00
+completed = 2026-12-03 09:15:46+00:00
+commit = "41f354453fbc5b651e03bd5006dcffea57d6eabd"
 
 [[tasks]]
 id = "T-0771"
-state = "backlog"
+state = "completed"
 title = "Refuse a write read back different in one line: the four mismatch errors in REFUSED of src/flowgraph/parser/refusals.py"
 description = "FIRST PASS, written on 2026-11-25 before Phase 2 was completed: the coordinator reviews this Task before its Feature starts (B-0039, its decision of 2026-11-25). If no later line of B-0039 says its Tasks were reviewed, stop and say so. Two files. src/flowgraph/parser/refusals.py (172 lines on 2026-11-25, about 178 after): import FeatureMismatchError beside FeatureFileError from flowgraph.feature, QueueMismatchError beside QueueFileError from flowgraph.record.queue_file, TermMismatchError beside TermFileError from flowgraph.term and WorkItemMismatchError in the parenthesized import from flowgraph.work_item, each in its sorted place; in REFUSED list each right after the FileError of its kind (WorkItemFileError, FeatureFileError, QueueFileError, TermFileError); the comment above REFUSED gains: and a write whose file reads back different, its file as it was (B-0039). tests/functional/test_write_refused.py: remove XFAIL and its marks. Red first: remove the marks, see the four cases fail, then the imports. The file a mismatch names is as it was before (write_checked replaces it only once it reads back); a write of several files that meets one after an earlier save leaves the earlier file changed and not committed, as any refusal raised after a save does: not changed here, it is an open question of the review. Existing tests: none changes; if another fails, stop and say which. Out of bounds: src/flowgraph/cli.py, src/flowgraph/item/file.py, src/flowgraph/record/store.py, src/flowgraph/work_item/id.py, every other file of src/ and of tests/, the docs."
 check = "uv run pytest tests/functional/test_write_refused.py tests/functional/test_file_refused.py tests/parser -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_write_refused.py && grep -q 'QueueMismatchError' src/flowgraph/parser/refusals.py && make lines && uv run pyright"
 expected_output = "changed: REFUSED of src/flowgraph/parser/refusals.py holds WorkItemMismatchError, FeatureMismatchError, TermMismatchError and QueueMismatchError, so a write read back different exits 2 with its one line, fgraph: error: <path>: the <noun> written reads back different, never a traceback. No xfail mark is left in tests/functional/test_write_refused.py"
 created = 2026-11-25 09:49:59+00:00
+started = 2026-12-03 09:15:48+00:00
+completed = 2026-12-03 09:33:37+00:00
+commit = "30f4a055f38e16926913615409475d8c8c946dd7"
 
 [[tasks]]
 id = "T-0772"
-state = "backlog"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say a write read back different is refused in one line, and that four errors are contracts no record reaches"
 description = "FIRST PASS, written on 2026-11-25 before Phase 2 was completed: the coordinator reviews this Task before its Feature starts (B-0039, its decision of 2026-11-25). If no later line of B-0039 says its Tasks were reviewed, stop and say so. Change README.md (3510 lines on 2026-11-25) and docs/domain-model.md (3974 lines on 2026-11-25) only; find each passage by grep, never by line number; plain ASCII; no source or test change. Keep the words the Story written reads back different on one line in each file and contracts no record reaches on one line of docs/domain-model.md: the check greps them. docs/domain-model.md: grep -n 'a write is read back before it replaces the' docs/domain-model.md finds the bullet of Persistence; right after it, a bullet: a write whose file reads back different is refused as every other refusal is (B-0039): exit 2, one line naming the file, fgraph: error: <path>: the Story written reads back different, or the Feature, the term or the queue, and the file as it was; KindError, NoFeatureStoreError, NoTermStoreError and NoSettingsStoreError are contracts no record reaches: a kind is made once from constants at import (src/flowgraph/work_item/id.py), and open_files of src/flowgraph/record/store.py, the store main() gives run(), keeps the Features, the terms and the settings of its record, so a store built without them is one a test builds. README.md: grep -n 'names the file and the key or the state, never the lines of the validator' README.md finds the passage of the files refused in one line; after its sh block, one sentence -- a write whose file reads back different is refused the same way, the file as it was -- and an sh block with the comment line # fgraph: error: /src/project/.fgraph/items/S-0001.toml: the Story written reads back different. If grep -n 'B-0039' of the two files finds another line when this Task runs, make it true and say so."
 check = "grep -q 'the Story written reads back different' README.md && grep -q 'the Story written reads back different' docs/domain-model.md && grep -q 'NoSettingsStoreError' docs/domain-model.md && grep -q 'contracts no record reaches' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, Persistence, after the bullet on a write read back before it replaces the file, says a write read back different is refused, exit 2, fgraph: error: <path>: the Story written reads back different, its file as it was (B-0039), and that KindError, NoFeatureStoreError, NoTermStoreError and NoSettingsStoreError are contracts no record reaches, with why; README.md says the refusal after the passage of the files refused in one line"
 created = 2026-11-25 09:51:29+00:00
+started = 2026-12-03 09:33:38+00:00
+completed = 2026-12-03 09:49:36+00:00
+commit = "b8e32bdc1ff1f9970fe2b8dbcabb38f40358c9a1"
 
 [[knowledge]]
 kind = "decision"
@@ -59,3 +81,11 @@ noted = 2026-12-03 07:31:57+00:00
 kind = "decision"
 text = "The developer accepted on 2026-12-03 (accept-all) the review of the first-pass Tasks, made against main at 52db019d by opus-f0033: T-0770 kept, T-0771 kept, T-0772 kept, as written. The open finding answered: the four mismatch errors join REFUSED, KindError and the three NoXStore errors documented as contracts no record reaches; points 2 and 3 already closed by B-0042 and B-0041; point 4, the restore of the files on a refusal, filed as B-0073."
 noted = 2026-12-03 07:54:13+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "Closed on the word of the developer of 2026-12-03 (ack-keep): the open finding of 2026-11-25 was answered by the review decision of 2026-12-03 on B-0039, which names each Task kept or amended and each open point's answer."
+noted = 2026-12-03 10:00:25+00:00
+supersedes = [
+    "B-0039#2",
+]

@@ -901,11 +901,13 @@ record keeps: the `parent`, `depends on`, `filed during`, `superseded by` and `a
 work item, the `is-a` and `part-of` between two terms, and the terms a work item, a Feature
 or a knowledge line is about. Each must name a Feature, a work item or a term that the
 record holds. A cycle is a chain of one relation that comes back to where it started, of
-`depends on` between work items or of `is-a` or `part-of` between terms. A relation that
+`depends on` between work items or of `is-a` or `part-of` between terms, or of
+knowledge lines that supersede one another (S-0171), which no command closes and a hand edit or a merge can. A relation that
 fails is refused with exit 2, nothing written and no traceback, in one line that names the
 file that holds it:
 `fgraph: error: <path>: <relation> names <id>, which is not in the record`, or
-`fgraph: error: <path>: <relation> closes a cycle: S-0001 -> S-0002 -> S-0001`.
+`fgraph: error: <path>: <relation> closes a cycle: S-0001 -> S-0002 -> S-0001`, or, for the supersedes,
+`fgraph: error: <path>: supersedes closes a cycle: S-0001#1 -> S-0001#2 -> S-0001#1`, the file of the first ref.
 An `amends` must name a completed work item at the read as at the write (B-0028): an amends of a
 work item in Backlog, started, blocked or removed, as a file edited by hand or merged can hold, is
 refused the same way, `fgraph: error: <path>: amends names S-0001, which is not completed`; the
@@ -3529,6 +3531,18 @@ and its merge tool.
 - A command loads a work item whole, changes it and saves it whole. The file
   is validated as it is read; a write is read back before it replaces the
   file.
+- A write whose file reads back different is refused as every other refusal
+  is (B-0039): exit 2, one line naming the file, `fgraph: error: <path>:
+  the Story written reads back different`, or the Feature, the term or the
+  queue, and the file as it was (`WorkItemMismatchError`,
+  `FeatureMismatchError`, `TermMismatchError` and `QueueMismatchError` are in
+  `REFUSED` of `src/flowgraph/parser/refusals.py`). `KindError`,
+  `NoFeatureStoreError`, `NoTermStoreError` and `NoSettingsStoreError` are
+  contracts no record reaches: a kind is made once from constants at import
+  (`src/flowgraph/work_item/id.py`), and `open_files` of
+  `src/flowgraph/record/store.py`, the store `main()` gives `run()`, keeps the
+  Features, the terms and the settings of its record, so a store built
+  without them is one a test builds.
 - A text UTF-8 cannot encode -- an argument holding a byte that is no UTF-8,
   which the command line decodes with surrogateescape -- is refused at the
   write, before any file is made: exit 2, `fgraph: error: <path>:

@@ -99,6 +99,14 @@ kind = "decision"
 text = "The developer accepted on 2026-12-03 (accept-all) the review of the first-pass Tasks, made against main at 52db019d by opus-f0033: T-0777 kept; T-0776, T-0778 and T-0779 amended: a completed work item is told nothing (its row keeps the started time, so the state is read too), and fgraph brief --format json gains the key superseded, each {new, noted, old}, since lanes read their brief through mcp__fgraph__brief. The open finding answered: told in the brief (2026-11-30); a section, its heading and one line each; compared to the second."
 noted = 2026-12-03 07:54:31+00:00
 
+[[knowledge]]
+kind = "decision"
+text = "Closed on the word of the developer of 2026-12-03 (ack-keep): the open finding of 2026-11-25 was answered by the review decision of 2026-12-03 on S-0172, which names each Task kept or amended and each open point's answer."
+noted = 2026-12-03 10:00:30+00:00
+supersedes = [
+    "S-0172#2",
+]
+
 [[progress]]
 text = "red: exit 2 (file missing); marked tests fail under --runxfail on the missing section and key"
 noted = 2026-12-03 07:55:51+00:00

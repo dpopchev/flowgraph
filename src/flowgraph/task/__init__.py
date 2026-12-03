@@ -43,6 +43,7 @@ from flowgraph.task.model import (
     RemovedTask,
     StartedAlreadyError,
     StartedTask,
+    StateName,
     Task,
     TaskInProgressError,
     TaskNotFoundError,
@@ -54,7 +55,7 @@ from flowgraph.task.model import (
     task_state_name,
 )
 from flowgraph.task.moves import blocked, completed, removed, started, unblocked
-from flowgraph.task.refusal import completed_already, in_backlog, unblock_first
+from flowgraph.task.refusal import Move, completed_already, in_backlog, refused, unblock_first
 
 __all__ = [
     "NO_CHECK",
@@ -65,6 +66,7 @@ __all__ = [
     "Guard",
     "GuardError",
     "ItemInBacklogError",
+    "Move",
     "NoCheck",
     "NoTaskError",
     "NotBlockedError",
@@ -74,6 +76,7 @@ __all__ = [
     "RemovedTask",
     "StartedAlreadyError",
     "StartedTask",
+    "StateName",
     "Task",
     "TaskAmendment",
     "TaskCheck",
@@ -100,6 +103,7 @@ __all__ = [
     "make_task_id",
     "next_task_id",
     "parse_task_id",
+    "refused",
     "removed",
     "removed_among",
     "row_of",

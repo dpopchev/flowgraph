@@ -1,0 +1,14 @@
+id = "B-0076"
+state = "backlog"
+title = "Cut the docstrings of Written in src/flowgraph/item/commands.py that say a landing tags main from completes, which no module of src reads, from one to none"
+description = "Filed on 2026-12-03 from the hand-back of the lane sonnet-q0004 of Q-0004: doc drift outside its brief. U-0038 rewrites Written (happened); whether this is fixed there or alone is decided when U-0038's Tasks are written again. Its Tasks are written when it is ordered."
+about = [
+    "work-item",
+]
+complexity = "low"
+created = 2026-12-03 20:09:08+00:00
+filed_during = "Q-0004"
+
+[criterion]
+observed = "the docstring of Written of src/flowgraph/item/commands.py says a landing tags main from its field completes; no module of src/flowgraph reads completes (only tests/feature/test_feature_next.py about lines 308 and 330), and land.py asks completed_with of src/flowgraph/feature/complete.py itself (found by the lane of Q-0004 on 2026-12-03)"
+expected = "the docstring of Written says what reads each of its fields as the code does, or completes leaves Written when U-0038 rewrites it"

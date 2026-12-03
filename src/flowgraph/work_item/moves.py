@@ -13,6 +13,7 @@ from flowgraph.task import (
     StartedAlreadyError,
     all_completed,
 )
+from flowgraph.work_item.handed import agent_text
 from flowgraph.work_item.id import work_item_id_text
 from flowgraph.work_item.model import (
     BlockedWorkItem,
@@ -79,7 +80,8 @@ def started_work_item(item: WorkItemState, on: datetime) -> StartedWorkItem:
                 progress=item.progress,
             )
         case StartedWorkItem():
-            holder = f": {item.agent.name} holds it" if item.agent is not None else ""
+            name = agent_text(item)
+            holder = f": {name} holds it" if name else ""
             raise StartedAlreadyError(f"{work_item_id_text(item.id)} is started already{holder}")
         case BlockedWorkItem():
             raise BlockedError(f"{work_item_id_text(item.id)} is blocked: unblock it first")

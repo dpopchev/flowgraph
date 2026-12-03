@@ -30,6 +30,7 @@ from flowgraph.work_item import (
     write_work_item,
 )
 from flowgraph.work_item.agent import (
+    NO_AGENT,
     Agent,
     AgentError,
     agent_written,
@@ -73,7 +74,7 @@ def test_any_other_word_is_refused_naming_what_an_agent_is(word: str) -> None:
 
 @pytest.mark.model
 def test_an_empty_text_is_no_agent_as_written() -> None:
-    assert agent_written("") is None
+    assert agent_written("") == NO_AGENT
 
 
 @pytest.mark.model
@@ -83,7 +84,7 @@ def test_a_text_is_the_agent_it_names_as_written() -> None:
 
 @pytest.mark.model
 def test_a_started_work_item_has_no_agent_until_one_is_handed() -> None:
-    assert UNHANDED.agent is None
+    assert UNHANDED.agent == NO_AGENT
 
 
 @pytest.mark.model
@@ -93,7 +94,7 @@ def test_a_started_work_item_handed_to_an_agent_holds_it() -> None:
 
 @pytest.mark.model
 def test_handing_a_work_item_to_none_leaves_it_as_it_was() -> None:
-    assert handed_work_item(UNHANDED, None) == UNHANDED
+    assert handed_work_item(UNHANDED, NO_AGENT) == UNHANDED
 
 
 @pytest.mark.model
@@ -104,7 +105,7 @@ def test_a_completed_work_item_keeps_the_agent_it_had() -> None:
 @pytest.mark.model
 def test_a_completed_work_item_of_one_without_an_agent_has_none() -> None:
     done = completed_work_item(replace(UNHANDED, tasks=(DONE,)), ON, make_commit("abc1234"))
-    assert done.agent is None
+    assert done.agent == NO_AGENT
 
 
 @pytest.mark.model

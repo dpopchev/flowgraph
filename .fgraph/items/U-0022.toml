@@ -61,3 +61,8 @@ supersedes = [
 text = "red: exit 1 (grep for waits_for import in relation/depends.py fails; the 117 tests before it pass)"
 noted = 2026-12-03 15:53:57+00:00
 task = "T-0839"
+
+[[progress]]
+text = "red: exit 1 (waiting_for still in src; the tests named pass; guard test test_a_work_item_that_depends_on_nothing_waits_for_nothing added to tests/status/test_waits.py, passing)"
+noted = 2026-12-03 16:32:20+00:00
+task = "T-0840"

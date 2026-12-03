@@ -65,3 +65,8 @@ noted = 2026-12-03 07:54:30+00:00
 text = "red: exit 1 (3 failed under --runxfail: the two refusal tests and the file test; the guard passes); the file was written before a pre-creation run of the check, so the red is the --runxfail run"
 noted = 2026-12-03 07:55:36+00:00
 task = "T-0782"
+
+[[progress]]
+text = "red: exit 1 (3 failed: note_progress() got an unexpected keyword argument 'supersedes', tests/item/test_note_progress.py)"
+noted = 2026-12-03 08:22:56+00:00
+task = "T-0783"

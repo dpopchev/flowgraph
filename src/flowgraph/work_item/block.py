@@ -9,7 +9,7 @@ from typing import assert_never
 
 from flowgraph.criterion import said
 from flowgraph.record import Now
-from flowgraph.task import BlockedError, CompletedAlreadyError, NotBlockedError, NotStartedError
+from flowgraph.task import BlockedError, NotBlockedError, completed_already, in_backlog
 from flowgraph.work_item.id import WorkItemId, work_item_id_text
 from flowgraph.work_item.model import (
     BlockedWorkItem,
@@ -36,7 +36,7 @@ def blocked_work_item(
     named = work_item_id_text(item.id)
     match item:
         case WorkItem():
-            raise NotStartedError(f"{named} is in Backlog: start it first")
+            raise in_backlog(named)
         case StartedWorkItem():
             return BlockedWorkItem(
                 item.id,
@@ -61,7 +61,7 @@ def blocked_work_item(
         case BlockedWorkItem():
             raise BlockedError(f"{named} is blocked already")
         case CompletedWorkItem():
-            raise CompletedAlreadyError(f"{named} is completed already")
+            raise completed_already(named)
         case RemovedWorkItem():
             raise RemovedAlreadyError(item.id)
         case _ as unreachable:

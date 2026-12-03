@@ -13,12 +13,12 @@ from flowgraph.criterion import said
 from flowgraph.relation import RelationError
 from flowgraph.task import (
     BlockedTask,
-    CompletedAlreadyError,
     CompletedTask,
     RemovedTask,
     StartedTask,
     Task,
     TaskState,
+    completed_already,
     removed,
 )
 from flowgraph.work_item.id import (
@@ -134,7 +134,7 @@ def removed_work_item(
         case WorkItem() | StartedWorkItem() | BlockedWorkItem():
             return _gone(item, reason, on, superseded_by)
         case CompletedWorkItem():
-            raise CompletedAlreadyError(f"{work_item_id_text(item.id)} is completed already")
+            raise completed_already(work_item_id_text(item.id))
         case RemovedWorkItem():
             raise RemovedAlreadyError(item.id)
         case _ as unreachable:

@@ -22,10 +22,11 @@ from flowgraph.feature.state import (
 from flowgraph.parent import feature_id_text
 from flowgraph.task import (
     BlockedError,
-    CompletedAlreadyError,
     NotBlockedError,
-    NotStartedError,
     StartedAlreadyError,
+    completed_already,
+    in_backlog,
+    unblock_first,
 )
 
 
@@ -41,9 +42,9 @@ def started_feature(feature: FeatureState, on: datetime) -> StartedFeature:
         case StartedFeature():
             raise StartedAlreadyError(f"{feature_id_text(feature.id)} is started already")
         case BlockedFeature():
-            raise BlockedError(f"{feature_id_text(feature.id)} is blocked: unblock it first")
+            raise unblock_first(feature_id_text(feature.id))
         case CompletedFeature():
-            raise CompletedAlreadyError(f"{feature_id_text(feature.id)} is completed already")
+            raise completed_already(feature_id_text(feature.id))
         case RemovedFeature():
             raise FeatureRemovedError(feature.id)
         case _ as unreachable:
@@ -61,7 +62,7 @@ def blocked_feature(
     """
     match feature:
         case Feature():
-            raise NotStartedError(f"{feature_id_text(feature.id)} is in Backlog: start it first")
+            raise in_backlog(feature_id_text(feature.id))
         case StartedFeature():
             return BlockedFeature(
                 **parts_of(feature),
@@ -73,7 +74,7 @@ def blocked_feature(
         case BlockedFeature():
             raise BlockedError(f"{feature_id_text(feature.id)} is blocked already")
         case CompletedFeature():
-            raise CompletedAlreadyError(f"{feature_id_text(feature.id)} is completed already")
+            raise completed_already(feature_id_text(feature.id))
         case RemovedFeature():
             raise FeatureRemovedError(feature.id)
         case _ as unreachable:
@@ -103,7 +104,7 @@ def completed_feature(feature: FeatureState, on: datetime, commit: Evidence) -> 
     """
     match feature:
         case Feature():
-            raise NotStartedError(f"{feature_id_text(feature.id)} is in Backlog: start it first")
+            raise in_backlog(feature_id_text(feature.id))
         case StartedFeature() | BlockedFeature():
             return CompletedFeature(
                 **parts_of(feature),
@@ -112,7 +113,7 @@ def completed_feature(feature: FeatureState, on: datetime, commit: Evidence) -> 
                 commit=commit,
             )
         case CompletedFeature():
-            raise CompletedAlreadyError(f"{feature_id_text(feature.id)} is completed already")
+            raise completed_already(feature_id_text(feature.id))
         case RemovedFeature():
             raise FeatureRemovedError(feature.id)
         case _ as unreachable:
@@ -134,7 +135,7 @@ def removed_feature(feature: FeatureState, reason: str, on: datetime) -> Removed
                 reason=said("reason", reason),
             )
         case CompletedFeature():
-            raise CompletedAlreadyError(f"{feature_id_text(feature.id)} is completed already")
+            raise completed_already(feature_id_text(feature.id))
         case RemovedFeature():
             raise FeatureRemovedError(feature.id)
         case _ as unreachable:

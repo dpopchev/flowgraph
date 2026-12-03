@@ -24,3 +24,8 @@ noted = 2026-11-30 13:01:53+00:00
 supersedes = [
     "F-0033#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The developer pasted on 2026-12-03 at 09:21 +02:00 a /goal of 8 hours developing F-0033 and F-0037 together: until fgraph show F-0033 lists U-0040, B-0037, B-0039, S-0171 and S-0172 completed and F-0037 lists S-0181, S-0182 and U-0042 completed; at most 3 at once, never two at once naming one file outside README.md and docs/**; U-0040 starts first in F-0033 and U-0042 lands last."
+noted = 2026-12-03 07:21:29+00:00

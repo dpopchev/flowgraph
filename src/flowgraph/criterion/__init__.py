@@ -2,6 +2,7 @@
 
 from flowgraph.criterion.model import (
     NO_COMMIT,
+    NO_REPLY,
     STATES,
     Answer,
     Commit,
@@ -16,6 +17,8 @@ from flowgraph.criterion.model import (
     Evidence,
     Hypothesis,
     NoCommit,
+    NoReply,
+    Replied,
     Reply,
     Scenario,
     answered_before,
@@ -34,6 +37,7 @@ from flowgraph.criterion.run import run_line
 
 __all__ = [
     "NO_COMMIT",
+    "NO_REPLY",
     "STATES",
     "Answer",
     "Commit",
@@ -48,6 +52,8 @@ __all__ = [
     "Evidence",
     "Hypothesis",
     "NoCommit",
+    "NoReply",
+    "Replied",
     "Reply",
     "Scenario",
     "answered_before",

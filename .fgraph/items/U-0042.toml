@@ -87,3 +87,11 @@ mark = "open"
 kind = "decision"
 text = "The developer accepted on 2026-12-03 (accept-all) the review of the first-pass Tasks, made against main at 52db019d by opus-f0037: T-0844 amended (the sizes of 2026-12-03, line 80, the heading Terms, links, briefs and the tools of an agent, fgraph sync before the proof), T-0845 kept, T-0846 kept. Its Given and Then amended: docs/reference.md takes the reference, README.md is 179,813 bytes on 2026-12-03. docs/board-review.md is kept as it is, not linked from README.md. The cut is made by a throwaway script under local/scratch/, run once, its diff read before the commit; pyproject.toml keeps readme = README.md."
 noted = 2026-12-03 07:54:20+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "Closed on 2026-12-03 with F-0037 (ack-keep): the open points of U-0042#2 were answered by the review accepted that day, U-0042#4 -- the reference in docs/reference.md moved whole, the cut by a throwaway script, the proof run on the branch after fgraph sync, pyproject.toml keeps readme = README.md."
+noted = 2026-12-03 12:12:07+00:00
+supersedes = [
+    "U-0042#2",
+]

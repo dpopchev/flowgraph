@@ -29,7 +29,12 @@ from flowgraph.development.sync import SyncError
 from flowgraph.development.task_check import CheckError, TaskCheckError
 from flowgraph.development.version import VersionError
 from flowgraph.development.way import LandError
-from flowgraph.feature import FeatureFileError, FeatureNotFoundError, NoCriterionError
+from flowgraph.feature import (
+    FeatureFileError,
+    FeatureMismatchError,
+    FeatureNotFoundError,
+    NoCriterionError,
+)
 from flowgraph.feature.item import OpenWorkItemError
 from flowgraph.feature.start import FeatureNotStartedError, NoWorkItemError
 from flowgraph.goal.model import EmptyGoalError, GoalDriverError, GoalHoursError
@@ -46,7 +51,7 @@ from flowgraph.record.archive import ArchivedError
 from flowgraph.record.init import NoDirectoryError, RecordHeldError
 from flowgraph.record.lock import LockedError
 from flowgraph.record.queue import NotInBacklogError, SameItemError, UnderFeatureError
-from flowgraph.record.queue_file import QueueFileError
+from flowgraph.record.queue_file import QueueFileError, QueueMismatchError
 from flowgraph.relation import RelationError
 from flowgraph.relation.depends import StartWaitsError
 from flowgraph.relation.read import RelationReadError
@@ -68,7 +73,7 @@ from flowgraph.task import (
     TaskNotFoundError,
     TaskRemovedError,
 )
-from flowgraph.term import TermError, TermFileError, TermNotFoundError
+from flowgraph.term import TermError, TermFileError, TermMismatchError, TermNotFoundError
 from flowgraph.term.item import TermExistsError
 from flowgraph.work_item import (
     ComplexityError,
@@ -80,6 +85,7 @@ from flowgraph.work_item import (
     VerifiedAlreadyError,
     WorkItemFileError,
     WorkItemIdError,
+    WorkItemMismatchError,
     WorkItemNotFoundError,
 )
 from flowgraph.work_item.agent import AgentError
@@ -88,15 +94,19 @@ from flowgraph.work_item.agent import AgentError
 # a file of the record that holds no work item, no Feature or no queue (B-0019), and a relation
 # that names nothing or closes a cycle when the record is read (S-0078), and making a record where
 # one is held or in no directory (S-0082), and a release refused or of a version that is none
-# (S-0091), and a text of a file of the record that UTF-8 cannot encode (B-0042).
+# (S-0091), and a text of a file of the record that UTF-8 cannot encode (B-0042),
+# and a write whose file reads back different, its file as it was (B-0039).
 REFUSED = (
     RecordHeldError,
     NoDirectoryError,
     ConfigError,
     ArchivedError,
     WorkItemFileError,
+    WorkItemMismatchError,
     FeatureFileError,
+    FeatureMismatchError,
     QueueFileError,
+    QueueMismatchError,
     UnwritableTextError,
     ItemIdError,
     ProgressLineError,
@@ -181,6 +191,7 @@ REFUSED = (
     ContextBudgetError,
     TermError,
     TermFileError,
+    TermMismatchError,
     TermNotFoundError,
     TermExistsError,
 )

@@ -3531,6 +3531,18 @@ and its merge tool.
 - A command loads a work item whole, changes it and saves it whole. The file
   is validated as it is read; a write is read back before it replaces the
   file.
+- A write whose file reads back different is refused as every other refusal
+  is (B-0039): exit 2, one line naming the file, `fgraph: error: <path>:
+  the Story written reads back different`, or the Feature, the term or the
+  queue, and the file as it was (`WorkItemMismatchError`,
+  `FeatureMismatchError`, `TermMismatchError` and `QueueMismatchError` are in
+  `REFUSED` of `src/flowgraph/parser/refusals.py`). `KindError`,
+  `NoFeatureStoreError`, `NoTermStoreError` and `NoSettingsStoreError` are
+  contracts no record reaches: a kind is made once from constants at import
+  (`src/flowgraph/work_item/id.py`), and `open_files` of
+  `src/flowgraph/record/store.py`, the store `main()` gives `run()`, keeps the
+  Features, the terms and the settings of its record, so a store built
+  without them is one a test builds.
 - A text UTF-8 cannot encode -- an argument holding a byte that is no UTF-8,
   which the command line decodes with surrogateescape -- is refused at the
   write, before any file is made: exit 2, `fgraph: error: <path>:

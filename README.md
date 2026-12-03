@@ -993,6 +993,12 @@ fgraph status
 # fgraph: error: /src/project/.fgraph/items/S-0001.toml holds no Story: started is missing, which the state blocked takes
 ```
 
+A write whose file reads back different is refused the same way, the file as it was:
+
+```sh
+# fgraph: error: /src/project/.fgraph/items/S-0001.toml: the Story written reads back different
+```
+
 A title holding a byte that is no UTF-8 is refused the same way: one line naming
 the file and the text, exit 2, and the item file is not written, nor any `.tmp`
 file beside it:

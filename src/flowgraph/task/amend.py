@@ -12,7 +12,6 @@ from flowgraph.task.id import task_id_text
 from flowgraph.task.model import (
     BlockedError,
     BlockedTask,
-    CompletedAlreadyError,
     CompletedTask,
     RemovedTask,
     StartedAlreadyError,
@@ -22,6 +21,7 @@ from flowgraph.task.model import (
     TaskState,
     make_task,
 )
+from flowgraph.task.refusal import completed_already
 
 ALONE = "its title, its output and its check are amended in Backlog alone"
 
@@ -82,7 +82,7 @@ def amended(task: TaskState, amendment: TaskAmendment) -> Task | StartedTask | B
                 raise BlockedError(f"{named} is blocked: {ALONE}")
             return replace(task, description=_description(amendment, task.description))
         case CompletedTask():
-            raise CompletedAlreadyError(f"{named} is completed already")
+            raise completed_already(named)
         case RemovedTask():
             raise TaskRemovedError(f"{named} is removed already")
         case _ as unreachable:

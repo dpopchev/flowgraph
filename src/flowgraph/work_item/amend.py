@@ -24,7 +24,7 @@ from flowgraph.criterion import (
 from flowgraph.knowledge import KnowledgeLine
 from flowgraph.parent import NO_CRITERION, Parent, Realizes, realizes_under
 from flowgraph.relation import with_depends_on
-from flowgraph.task import CompletedAlreadyError, StartedAlreadyError
+from flowgraph.task import StartedAlreadyError, completed_already
 from flowgraph.work_item.complexity import Complexity
 from flowgraph.work_item.id import WorkItemId, work_item_id_text
 from flowgraph.work_item.model import (
@@ -234,7 +234,7 @@ def amended_work_item(
         case StartedWorkItem() | BlockedWorkItem():
             return _amended_started(item, amendment, deviation)
         case CompletedWorkItem():
-            raise CompletedAlreadyError(f"{named} is completed already")
+            raise completed_already(named)
         case RemovedWorkItem():
             raise RemovedAlreadyError(item.id)
         case _ as unreachable:

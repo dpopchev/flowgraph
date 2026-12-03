@@ -38,3 +38,9 @@ description = "Agreed by the developer on 2026-12-03 (agree-all: a docs Task, as
 check = "grep -q 'as it was before the command (B-0073)' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, in its passage on Persistence (grep -n 'reads back different' docs/domain-model.md), says that a command fgraph refuses leaves every file of the record as it was before the command, the files it wrote restored (B-0073)"
 created = 2026-12-03 16:21:27+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer agreed on 2026-12-03 (agree-all) the Tasks of B-0073 drafted by read-only subagent sonnet-b0073 (reproduced on main: a refused remove F-0001 leaves items/F-0001.toml written; cli.py except REFUSED does not call restore_files): T-1027 the red test, T-1028 the fix, T-1029 a docs Task in docs/domain-model.md. Scope as filed: only a refused command restores; a traceback or another non-zero status is not in it."
+noted = 2026-12-03 16:22:32+00:00
+mark = "standing"

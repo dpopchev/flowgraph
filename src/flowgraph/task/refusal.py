@@ -4,7 +4,7 @@ from flowgraph.task.model import BlockedError, CompletedAlreadyError, NotStarted
 
 
 def completed_already(named: str, refused: str = "") -> CompletedAlreadyError:
-    """The refusal of a move of an item that is completed already."""
+    """The refusal of a move of an item already completed."""
     return CompletedAlreadyError(f"{refused}{named} is completed already")
 
 

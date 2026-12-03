@@ -38,3 +38,8 @@ about = [
 governs = [
     "hello.sh",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Record drift found on 2026-12-03 by opus-f0037, reconciled on the word of the developer (accept-all): five commits of 2026-12-02 17:46 (2b0b8278..2144ff9b) were a run of the draft quickstart in the real checkout. Its decision governing hello.sh (2e79b088) and its verify of yes with sh hello.sh printed hello (2144ff9b) belong to that probe, not to S-0001; the term greeting it added stays (fgraph removes no term); S-0208 is removed and hello.sh is deleted by U-0052."
+noted = 2026-12-03 07:54:21+00:00

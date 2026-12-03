@@ -1,10 +1,12 @@
 id = "S-0208"
-state = "backlog"
+state = "removed"
 title = "Raise the greetings hello.sh prints from none to one"
 about = [
     "greeting",
 ]
 created = 2026-12-02 15:46:30+00:00
+removed = 2026-12-03 07:53:07+00:00
+reason = "removed on the word of the developer of 2026-12-03 (accept-all): filed on 2026-12-02 by a run of the draft quickstart in the real checkout (c057a86d), the example of the page, not work of flowgraph"
 
 [criterion]
 given = "a checkout"

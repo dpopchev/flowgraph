@@ -10,7 +10,7 @@ about = [
 created = 2026-12-03 16:09:33+00:00
 criteria = [
     "a command fgraph refuses leaves no file of the record written",
-    "a note whose supersedes names no line of the record is refused",
+    "a record whose supersedes names no line of the record is refused by each command",
     "fgraph sync in a worktree with uncommitted work refuses, naming the way, and never uses the stash every worktree shares",
     "fgraph commit T-nnnn puts in its commit the files its Task names alone",
     "a lane that runs fgraph add in its worktree is refused naming the way: the finding goes in its hand-back and the coordinator files it on main",

@@ -5,7 +5,7 @@ The moves between its states are in flowgraph.task.moves.
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import assert_never
+from typing import Literal, assert_never
 
 from flowgraph.criterion import Evidence, evidence_text, said
 from flowgraph.task.check import NO_CHECK, TaskCheck, check_command, is_guard, make_check
@@ -84,6 +84,9 @@ class RemovedTask:
 
 # A Task in any of its states, as the file of its Story keeps it.
 TaskState = Task | StartedTask | BlockedTask | CompletedTask | RemovedTask
+
+# A state of a Task, a work item or a Feature, as the record writes it.
+type StateName = Literal["backlog", "started", "blocked", "completed", "removed"]
 
 
 @dataclass
@@ -173,7 +176,7 @@ def make_task(
     return Task(task_id, *parts, description, created.replace(microsecond=0), kept)
 
 
-def task_state_name(task: TaskState) -> str:
+def task_state_name(task: TaskState) -> StateName:
     """The state of the Task as the record writes it."""
     match task:
         case Task():

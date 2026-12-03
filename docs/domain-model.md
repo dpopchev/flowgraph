@@ -263,7 +263,7 @@ and `RemovedTask`; the last adds removed on and reason, with no superseded by
 and no started time or block (S-0147).
 
 `CompletedSpike` also adds the decision, which answers its hypothesis, and the
-answer, yes or no, which a Spike completed before it was taken lacks.
+answer, yes or no, which a Spike completed before it was taken holds as `NoReply`.
 
 A kind whose criterion and payload match another's shares its state types and
 names them as its own: `Story` and `Upkeep` are both `WorkItem`, told apart
@@ -3113,7 +3113,7 @@ and its merge tool.
   file that holds an answer other than yes or no is refused naming the file.
   `fgraph show` lists the answer under the decision, and `fgraph knowledge`
   lists the decision with its answer. The answer is a type of its own
-  (`Reply`, with the `Decision` that carries it, `src/flowgraph/criterion/model.py`),
+  (`Reply`, with the `Decision` that carries it, `src/flowgraph/criterion/model.py`), a decision given without its yes or no, and a Spike completed before the answer was taken, hold `NoReply` in its place, a value of the answer and never a missing one (U-0036), as no commit is `NoCommit`; `Replied = Reply | NoReply`,
   not the `Verdict` of `fgraph verify`, which answers the closing of a Story, a
   Bug or an Upkeep and refuses a Spike. That the hypothesis reads as a yes/no
   question is not checked.
@@ -4614,7 +4614,7 @@ An issue, a spike and a bug, by kind:
 | `spike.research_question`, printed `question` | W-195, raw W-125 (s) | none | lost |
 | `spike.hypothesis`, printed `conjecture` | W-195, raw W-125 (s) | none | lost |
 | spike `## Outcome`, the Given / When / Then of its decision | W-195 | none | lost |
-| `spike.decision` | W-195 | the decision of a `CompletedSpike`, `complete --decision`; no answer, which a Spike completed before the answer was taken lacks (States are types) | kept |
+| `spike.decision` | W-195 | the decision of a `CompletedSpike`, `complete --decision`; a Spike completed before the answer was taken holds `NoReply` as its answer, never no answer (States are types) | kept |
 | `bug.actual` | W-188 | `--observed` | kept |
 | `bug.expected` | W-188 | `--expected` | kept |
 | bug `## Outcome`, a Given / When / Then | W-185, where it differs from `expected` | none | lost |

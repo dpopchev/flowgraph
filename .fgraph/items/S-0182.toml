@@ -14,6 +14,11 @@ depends_on = [
     "S-0181",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main at 9885b3e7 (a11000b1 an ancestor): tests/functional/test_agents.py 8 passed, no xfail, docs/agents.md 88 lines; the page's json block piped to fgraph mcp listed 30 tools, gave the brief of S-0001, answered the note noted S-0001 and about hello.sh governed_by S-0001#1; a real session, claude -p with fgraph mcp as its only MCP server in a throwaway record made by the page, listed the 30 mcp__fgraph__ tools, read the brief (title Raise the greetings hello.sh prints from none to one), kept the decision governing hello.sh (committed c993cbd note S-0001) and read it back with about; the real checkout unchanged."
+on = 2026-12-03 10:26:35+00:00
+
 [criterion]
 given = "a repository with a record and Claude Code"
 when = "its operator follows docs/agents.md"

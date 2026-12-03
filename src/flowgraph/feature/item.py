@@ -59,7 +59,7 @@ from flowgraph.status.show_document import (
     work_item_json,
 )
 from flowgraph.status.show_task import task_json, task_text
-from flowgraph.task import CompletedAlreadyError, TaskId, parse_task_id, task_id_text
+from flowgraph.task import TaskId, completed_already, parse_task_id, task_id_text
 from flowgraph.term import is_term_name
 from flowgraph.term.document import term_json
 from flowgraph.term.item import term_shown, term_text
@@ -218,7 +218,7 @@ def parent_named(parent: str | None, store: Store) -> Parent:
         case Feature() | StartedFeature() | BlockedFeature():
             return feature_id
         case CompletedFeature():
-            raise CompletedAlreadyError(f"{feature_id_text(feature_id)} is completed already")
+            raise completed_already(feature_id_text(feature_id))
         case RemovedFeature():
             raise FeatureRemovedError(feature_id)
         case _ as unreachable:

@@ -33,7 +33,7 @@ from flowgraph.record.queue import queued
 from flowgraph.record.store import Store
 from flowgraph.relation.depends import check_first_waits
 from flowgraph.status import backlog_as_added, rows_under
-from flowgraph.task import BlockedError, CompletedAlreadyError, NoTaskError, TaskId
+from flowgraph.task import BlockedError, NoTaskError, TaskId, completed_already
 from flowgraph.work_item import (
     BlockedWorkItem,
     CompletedWorkItem,
@@ -215,7 +215,7 @@ def check_start_under_feature(item: str, store: Store) -> None:
             held = f"{feature} is blocked, waiting on {waiting_on}"
             raise BlockedError(f"{named} cannot start: {held}: unblock it first")
         case CompletedFeature():
-            raise CompletedAlreadyError(f"{named} cannot start: {feature} is completed already")
+            raise completed_already(feature, f"{named} cannot start: ")
         case RemovedFeature():
             raise FeatureRemovedError(feature_id, f"{named} cannot start: ")
         case _ as unreachable:

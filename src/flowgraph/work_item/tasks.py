@@ -14,10 +14,8 @@ from flowgraph.knowledge import KnowledgeLine
 from flowgraph.task import (
     BlockedError,
     BlockedTask,
-    CompletedAlreadyError,
     ItemInBacklogError,
     NotBlockedError,
-    NotStartedError,
     StartedTask,
     Task,
     TaskAmendment,
@@ -25,7 +23,9 @@ from flowgraph.task import (
     TaskState,
     amended,
     blocked_among,
+    completed_already,
     completed_among,
+    in_backlog,
     removed_among,
     started_among,
     task_id_text,
@@ -72,7 +72,7 @@ def started_task(item: WorkItemState, task_id: TaskId, on: datetime) -> StartedW
         case BlockedWorkItem():
             raise _held(task, "cannot start", item)
         case CompletedWorkItem():
-            raise CompletedAlreadyError(f"{task} is completed already")
+            raise completed_already(task)
         case RemovedWorkItem():
             raise RemovedAlreadyError(item.id)
         case _ as unreachable:
@@ -92,14 +92,14 @@ def blocked_task(
     task = task_id_text(task_id)
     match item:
         case WorkItem():
-            raise NotStartedError(f"{task} is in Backlog: start it first")
+            raise in_backlog(task)
         case StartedWorkItem():
             tasks = blocked_among(item.tasks, task_id, reason, waiting_on, on)
             return replace(item, tasks=tasks)
         case BlockedWorkItem():
             raise _held(task, "cannot be blocked", item)
         case CompletedWorkItem():
-            raise CompletedAlreadyError(f"{task} is completed already")
+            raise completed_already(task)
         case RemovedWorkItem():
             raise RemovedAlreadyError(item.id)
         case _ as unreachable:
@@ -149,7 +149,7 @@ def amended_task(
             held = replace(item, tasks=tasks)
             return held if deviation is None else noted_work_item(held, deviation)
         case CompletedWorkItem():
-            raise CompletedAlreadyError(f"{named} is completed already")
+            raise completed_already(named)
         case RemovedWorkItem():
             raise RemovedAlreadyError(item.id)
         case _ as unreachable:
@@ -196,7 +196,7 @@ def removed_task(
         case BlockedWorkItem():
             raise _held(task, "cannot be removed", item)
         case CompletedWorkItem():
-            raise CompletedAlreadyError(f"{task} cannot be removed: {named} is completed already")
+            raise completed_already(named, f"{task} cannot be removed: ")
         case RemovedWorkItem():
             raise RemovedAlreadyError(item.id)
         case _ as unreachable:
@@ -216,13 +216,13 @@ def completed_task(
     task = task_id_text(task_id)
     match item:
         case WorkItem():
-            raise NotStartedError(f"{task} is in Backlog: start it first")
+            raise in_backlog(task)
         case StartedWorkItem():
             return replace(item, tasks=completed_among(item.tasks, task_id, on, commit))
         case BlockedWorkItem():
             raise _held(task, "cannot complete", item)
         case CompletedWorkItem():
-            raise CompletedAlreadyError(f"{task} is completed already")
+            raise completed_already(task)
         case RemovedWorkItem():
             raise RemovedAlreadyError(item.id)
         case _ as unreachable:

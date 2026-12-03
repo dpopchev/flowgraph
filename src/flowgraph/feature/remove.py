@@ -22,9 +22,9 @@ from flowgraph.relation.depends import superseded_by_asked
 from flowgraph.status import rows_by_id
 from flowgraph.task import (
     BlockedError,
-    CompletedAlreadyError,
     StartedAlreadyError,
     TaskId,
+    completed_already,
     task_id_text,
 )
 from flowgraph.work_item import (
@@ -64,9 +64,7 @@ def _removed_with(
         case CompletedWorkItem() if begun:
             return None
         case CompletedWorkItem():
-            raise CompletedAlreadyError(
-                f"{feature} cannot be removed: {named} is completed already"
-            )
+            raise completed_already(named, f"{feature} cannot be removed: ")
         case _ as unreachable:
             assert_never(unreachable)
 

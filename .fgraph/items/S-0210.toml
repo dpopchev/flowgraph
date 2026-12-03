@@ -1,7 +1,9 @@
 id = "S-0210"
-state = "backlog"
+state = "removed"
 title = "Raise the pages from 0 to 1"
 created = 2026-12-03 16:14:16+00:00
+removed = 2026-12-03 16:19:19+00:00
+reason = "removed on the word of the developer of 2026-12-03 (agree-all): added to main by mistake (0cbf3257) by a probe of the read-only drafter sonnet-b0075, whose uv run --directory ran fgraph in the real checkout; not work of flowgraph"
 
 [criterion]
 given = "a"

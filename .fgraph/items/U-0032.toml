@@ -8,6 +8,9 @@ complexity = "low"
 created = 2026-11-25 08:54:41+00:00
 started = 2026-12-03 20:03:41+00:00
 agent = "haiku-u0032"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-03 21:44:35+00:00, task = "T-0786" },
+]
 
 [criterion]
 given = "main, where the moves of the work item, the Feature and the Task raise their refusals with words written inline, counted by grep in src/flowgraph on 2026-11-25: is completed already 27 times, is in Backlog: start it first 8 times and is blocked: unblock it first 6 times"

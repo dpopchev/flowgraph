@@ -901,11 +901,13 @@ record keeps: the `parent`, `depends on`, `filed during`, `superseded by` and `a
 work item, the `is-a` and `part-of` between two terms, and the terms a work item, a Feature
 or a knowledge line is about. Each must name a Feature, a work item or a term that the
 record holds. A cycle is a chain of one relation that comes back to where it started, of
-`depends on` between work items or of `is-a` or `part-of` between terms. A relation that
+`depends on` between work items or of `is-a` or `part-of` between terms, or of
+knowledge lines that supersede one another (S-0171), which no command closes and a hand edit or a merge can. A relation that
 fails is refused with exit 2, nothing written and no traceback, in one line that names the
 file that holds it:
 `fgraph: error: <path>: <relation> names <id>, which is not in the record`, or
-`fgraph: error: <path>: <relation> closes a cycle: S-0001 -> S-0002 -> S-0001`.
+`fgraph: error: <path>: <relation> closes a cycle: S-0001 -> S-0002 -> S-0001`, or, for the supersedes,
+`fgraph: error: <path>: supersedes closes a cycle: S-0001#1 -> S-0001#2 -> S-0001#1`, the file of the first ref.
 An `amends` must name a completed work item at the read as at the write (B-0028): an amends of a
 work item in Backlog, started, blocked or removed, as a file edited by hand or merged can hold, is
 refused the same way, `fgraph: error: <path>: amends names S-0001, which is not completed`; the

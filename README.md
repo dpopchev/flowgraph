@@ -8,6 +8,8 @@ Read next:
 
 - [docs/quickstart.md](docs/quickstart.md): from an empty directory to a work item
   landed and verified, in 19 commands that a test runs.
+- [docs/agents.md](docs/agents.md): give fgraph mcp to an agent session, read the brief of a work
+  item and keep a knowledge line that governs a file.
 
 ## Status
 

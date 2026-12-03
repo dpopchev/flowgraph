@@ -71,3 +71,8 @@ mark = "open"
 kind = "decision"
 text = "The developer accepted on 2026-12-03 (accept-all) the review of the first-pass Tasks, made against main at 52db019d by opus-f0037: T-0838, T-0842 and T-0843 amended (IDENTITY in the environment of fgraph mcp, the 30 tools listed from tools/list, README.md gains the link alone); T-0841 removed, done by B-0048 (9124bd56) -- fgraph refuses the remove of a Task while S-0182 is in Backlog, so the coordinator removes it at the start, before the lane. S-0182 depends on S-0181 (page_commands.py on main). The open finding answered: local scope plus one sentence on --scope project; '.' kept with a sentence to give an absolute path."
 noted = 2026-12-03 07:54:18+00:00
+
+[[progress]]
+text = "red: exit 5 (file absent, no tests collected)"
+noted = 2026-12-03 10:11:09+00:00
+task = "T-0838"

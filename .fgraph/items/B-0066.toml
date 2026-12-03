@@ -1,14 +1,14 @@
 id = "B-0066"
 state = "backlog"
-title = "Cut the records whose Backlog fgraph status orders by the listing of the directory, for items added in one second, from every one to none"
+title = "Cut the pairs of records filed with the same moves whose Backlog fgraph status lists in two orders, as their seconds fall, from every one to none"
 description = "Found by the lane sonnet-s0185 on 2026-12-01 while working T-0889: its functional test compares fgraph show of six items in place of the status of the whole record for this reason. Its Tasks are written when it is ordered."
 complexity = "low"
 created = 2026-12-01 20:35:01+00:00
 filed_during = "S-0185"
 
 [criterion]
-observed = "backlog_as_added of src/flowgraph/status/rows.py sorts by created, kept to the second; items added within one second keep the order of the unsorted listing of rows, so the same 11 moves gave the queue S-0002,U-0001,F-0001,B-0001,Q-0001,S-0001 in one record and F-0001 first in another, and fgraph status --format json differs between the two"
-expected = "two records filed with the same moves list their Backlog in one order, for example with the id as the tie-break of created; then tests/functional/test_mcp_planning.py compares fgraph status --format json of filed and twin again, as T-0889 of S-0185 wrote it, and its line asserting session.status and the count of printed together is split in two"
+observed = "created is kept to the second, so two records filed with the same moves list their Backlog in an order that depends on where the seconds fall: the same five moves (add story, upkeep, feature, bug, story) listed S-0001, U-0001, B-0001, F-0001, S-0002 with no pause and S-0001, U-0001, F-0001, B-0001, S-0002 with 1.1 s between them (B-0066#1); items of one second are already one order, by kind and then number, never that of the listing of the directory"
+expected = "two records filed with the same moves list their Backlog in one order, so tests/functional/test_mcp_planning.py can compare fgraph status --format json of filed and twin again; the way, one of A, B or C of B-0066#1, is decided when it is ordered"
 
 [[knowledge]]
 kind = "finding"

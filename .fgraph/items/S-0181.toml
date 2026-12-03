@@ -16,6 +16,11 @@ progress = [
     { text = "red: exit 1", noted = 2026-12-03 09:54:02+00:00, task = "T-0834" },
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main at a3bf4da8 (8e138ec1 an ancestor): tests/functional/test_quickstart.py and test_page_commands.py 19 passed, no xfail left, docs/quickstart.md 100 lines; run fresh as a new user in an empty scratch directory, the 19 commands of the page's sh blocks each exited 0 and ended with fgraph terms listing greeting, fgraph about hello.sh listing the decision of S-0001 that governs it, S-0001 completed with its closing yes (sh hello.sh printed hello), one merge on main (the landing), git status clean; the real checkout unchanged."
+on = 2026-12-03 10:11:28+00:00
+
 [criterion]
 given = "an empty directory with git and fgraph installed"
 when = "the commands of docs/quickstart.md are run in the order written"

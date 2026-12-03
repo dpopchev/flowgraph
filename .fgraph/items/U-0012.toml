@@ -67,3 +67,8 @@ task = "T-0806"
 text = "gate: pytest of the suite running in WT (PID 581188, 53% CPU, 7 min at 18:04); CPU shared with two lanes' suites; not hung; waiting for exit"
 noted = 2026-12-03 16:04:17+00:00
 task = "T-0806"
+
+[[progress]]
+text = "gate: first runs stalled and were stopped (a poll-blocked pytest with no reader; a 500 s timeout cut the suite at 31%); the full make check is rerun in the foreground-equivalent background, with no timeout, to its real exit"
+noted = 2026-12-03 16:17:30+00:00
+task = "T-0806"

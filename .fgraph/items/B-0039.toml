@@ -1,5 +1,5 @@
 id = "B-0039"
-state = "started"
+state = "completed"
 title = "Cut the errors of fgraph that reach the user as a traceback from eight types to none"
 description = "Phase 3, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0033). Its first Task reproduces each before any is fixed. Its Tasks are written before its Feature starts."
 parent = "F-0033"
@@ -7,7 +7,9 @@ realizes = 2
 complexity = "medium"
 created = 2026-11-25 08:58:05+00:00
 started = 2026-12-03 08:52:49+00:00
+completed = 2026-12-03 09:49:59+00:00
 agent = "sonnet-b0039"
+commit = "16d3cb81"
 progress = [
     { text = "red: exit 4", noted = 2026-12-03 08:53:56+00:00, task = "T-0770" },
     { text = "red: exit 1", noted = 2026-12-03 09:16:02+00:00, task = "T-0771" },

@@ -7,7 +7,7 @@ realizes = 2
 complexity = "medium"
 created = 2026-11-25 09:55:20+00:00
 depends_on = [
-    "S-0160",
+    "S-0181",
 ]
 
 [criterion]

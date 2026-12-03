@@ -80,3 +80,8 @@ task = "T-0806"
 text = "red: exit 1 (the count of parts_of(feature) in moves.py is 0, not 5)"
 noted = 2026-12-03 16:51:45+00:00
 task = "T-0807"
+
+[[progress]]
+text = "green: T-0807 check exit 0 (1121 passed, 0 pyright errors); full gate running in background, no timeout"
+noted = 2026-12-03 16:54:21+00:00
+task = "T-0807"

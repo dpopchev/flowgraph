@@ -25,7 +25,6 @@ from flowgraph.work_item.file import work_item_path
 pytestmark = pytest.mark.functional
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
-XFAIL = pytest.mark.xfail(strict=True, reason="B-0039: a write read back different is no refusal")
 
 
 @dataclass(frozen=True)
@@ -151,7 +150,6 @@ def test_the_command_run_on_the_files_alone_exits_with_zero(index: int, record: 
     assert fgraph(argv, record).status == 0
 
 
-@XFAIL
 @pytest.mark.parametrize("index", range(4), ids=IDS)
 def test_a_write_read_back_different_exits_with_two_and_one_line(index: int, record: Path) -> None:
     argv, open_store, line = cases(record)[index]

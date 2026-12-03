@@ -39,3 +39,9 @@ kind = "decision"
 text = "The developer decided on 2026-12-03 (agree, Q2): fgraph sync in a worktree with uncommitted work refuses, naming the way -- commit the Task's work or block the Task first -- and never uses the stash every worktree shares. Carrying the work across the merge is not done. Its expected is read in this sense (criterion 3 of F-0042)."
 noted = 2026-12-03 16:10:48+00:00
 mark = "standing"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer agreed on 2026-12-03 (agree-all) to keep B-0070 at its smaller size: the read-only drafter sonnet-b0071 found that fgraph sync already refuses a worktree with uncommitted work and never stashes (no use of the stash in src; tests/functional/test_sync.py tests the refusal); the stash came from the lane instructions. What is left: T-1035 the refusal also names blocking the Task, T-1036 a guard test that the stash stays empty. Complexity low."
+noted = 2026-12-03 16:22:44+00:00
+mark = "standing"

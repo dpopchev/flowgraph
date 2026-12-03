@@ -9,3 +9,12 @@ created = 2026-12-03 07:52:57+00:00
 given = "main, where hello.sh was committed at the root by a run of the draft quickstart in the real checkout on 2026-12-02 (a9abfdba)"
 when = "make check runs"
 then = "it still passes, with no hello.sh at the root"
+
+[[tasks]]
+id = "T-1025"
+state = "backlog"
+title = "Delete hello.sh -> the root of the repository holds no hello.sh"
+description = "Delete hello.sh with git rm and commit it with fgraph commit; no other file changes. Before it, grep -rn 'hello.sh' src tests Makefile mk must find no reader of the file at the root (the tests make their own hello.sh in a temporary directory); if one reads it, stop and say which."
+check = "test ! -e hello.sh && make check"
+expected_output = "deleted: hello.sh, committed by a probe on 2026-12-02 (a9abfdba)"
+created = 2026-12-03 07:53:06+00:00

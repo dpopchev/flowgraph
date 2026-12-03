@@ -9,10 +9,8 @@ from flowgraph.task.id import task_id_text
 from flowgraph.task.model import (
     BlockedError,
     BlockedTask,
-    CompletedAlreadyError,
     CompletedTask,
     NotBlockedError,
-    NotStartedError,
     RemovedTask,
     StartedAlreadyError,
     StartedTask,
@@ -20,6 +18,7 @@ from flowgraph.task.model import (
     TaskRemovedError,
     TaskState,
 )
+from flowgraph.task.refusal import completed_already, in_backlog, unblock_first
 
 
 def started(task: TaskState, on: datetime) -> StartedTask:
@@ -42,9 +41,9 @@ def started(task: TaskState, on: datetime) -> StartedTask:
         case StartedTask():
             raise StartedAlreadyError(f"{task_id_text(task.id)} is started already")
         case BlockedTask():
-            raise BlockedError(f"{task_id_text(task.id)} is blocked: unblock it first")
+            raise unblock_first(task_id_text(task.id))
         case CompletedTask():
-            raise CompletedAlreadyError(f"{task_id_text(task.id)} is completed already")
+            raise completed_already(task_id_text(task.id))
         case RemovedTask():
             raise TaskRemovedError(f"{task_id_text(task.id)} is removed already")
         case _ as unreachable:
@@ -60,7 +59,7 @@ def blocked(task: TaskState, reason: str, waiting_on: str, on: datetime) -> Bloc
     """
     match task:
         case Task():
-            raise NotStartedError(f"{task_id_text(task.id)} is in Backlog: start it first")
+            raise in_backlog(task_id_text(task.id))
         case StartedTask():
             return BlockedTask(
                 task.id,
@@ -77,7 +76,7 @@ def blocked(task: TaskState, reason: str, waiting_on: str, on: datetime) -> Bloc
         case BlockedTask():
             raise BlockedError(f"{task_id_text(task.id)} is blocked already")
         case CompletedTask():
-            raise CompletedAlreadyError(f"{task_id_text(task.id)} is completed already")
+            raise completed_already(task_id_text(task.id))
         case RemovedTask():
             raise TaskRemovedError(f"{task_id_text(task.id)} is removed already")
         case _ as unreachable:
@@ -126,7 +125,7 @@ def removed(task: TaskState, reason: str, on: datetime) -> RemovedTask:
                 task.check,
             )
         case CompletedTask():
-            raise CompletedAlreadyError(f"{task_id_text(task.id)} is completed already")
+            raise completed_already(task_id_text(task.id))
         case RemovedTask():
             raise TaskRemovedError(f"{task_id_text(task.id)} is removed already")
         case _ as unreachable:
@@ -141,7 +140,7 @@ def completed(task: TaskState, on: datetime, commit: Evidence) -> CompletedTask:
     """
     match task:
         case Task():
-            raise NotStartedError(f"{task_id_text(task.id)} is in Backlog: start it first")
+            raise in_backlog(task_id_text(task.id))
         case StartedTask():
             return CompletedTask(
                 task.id,
@@ -155,9 +154,9 @@ def completed(task: TaskState, on: datetime, commit: Evidence) -> CompletedTask:
                 task.check,
             )
         case BlockedTask():
-            raise BlockedError(f"{task_id_text(task.id)} is blocked: unblock it first")
+            raise unblock_first(task_id_text(task.id))
         case CompletedTask():
-            raise CompletedAlreadyError(f"{task_id_text(task.id)} is completed already")
+            raise completed_already(task_id_text(task.id))
         case RemovedTask():
             raise TaskRemovedError(f"{task_id_text(task.id)} is removed already")
         case _ as unreachable:

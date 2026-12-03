@@ -19,10 +19,13 @@ from flowgraph.work_item import (
 
 # The refusal of a progress line given a mark, the option named as the word of its mark.
 NO_MARK = "a progress line takes no --{mark}: it is no knowledge line"
+# The refusal of a progress line given the refs of lines it supersedes (B-0037).
+NO_SUPERSEDES = "a progress line takes no --supersedes: it is no knowledge line"
 
 
 class ProgressLineError(ValueError):
-    """A progress line asked for what it does not take: a Feature, a term, a file or a mark."""
+    """A progress line asked for what it does not take: a Feature, a term, a file, a mark or
+    the lines it supersedes."""
 
 
 def note_progress(
@@ -33,13 +36,14 @@ def note_progress(
     about: Sequence[str] | None = None,
     governs: Sequence[str] | None = None,
     mark: str | None = None,
+    supersedes: Sequence[str] | None = None,
 ) -> Written:
     """Keep the progress line on the work item of that id, or on the one that holds the Task.
 
-    The line of a Task names it. Raises ProgressLineError for a Feature, with terms, files or a
-    mark (naming its option), ItemIdError when the text is no id, WorkItemNotFoundError or
-    TaskNotFoundError when the record holds no such item and EmptyPartError when the text is
-    blank; nothing is saved.
+    The line of a Task names it. Raises ProgressLineError for a Feature, with terms, files, a
+    mark or the refs of lines it supersedes (naming its option), ItemIdError when the text is no
+    id, WorkItemNotFoundError or TaskNotFoundError when the record holds no such item and
+    EmptyPartError when the text is blank; nothing is saved.
     """
     if about or governs:
         raise ProgressLineError(
@@ -47,6 +51,8 @@ def note_progress(
         )
     if mark is not None:
         raise ProgressLineError(NO_MARK.format(mark=mark))
+    if supersedes:
+        raise ProgressLineError(NO_SUPERSEDES)
     match parse_moved_id(item):
         case FeatureId() as it:
             raise ProgressLineError(

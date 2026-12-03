@@ -9,7 +9,7 @@ from typing import Any
 import pytest
 
 from flowgraph.brief.document import BriefFormatError, brief_json, chosen_brief_format
-from flowgraph.brief.model import Brief, FeatureBrief, TermLine
+from flowgraph.brief.model import Brief, FeatureBrief, Superseded, TermLine
 from flowgraph.knowledge.list import KnowledgeEntry
 from flowgraph.knowledge.model import KnowledgeRow
 from flowgraph.task.model import TaskRow
@@ -100,6 +100,7 @@ def test_the_top_level_keys_are_the_contract() -> None:
         "kind",
         "knowledge",
         "state",
+        "superseded",
         "tasks",
         "terms",
         "title",
@@ -248,3 +249,10 @@ def test_a_list_a_brief_holds_nothing_in_is_empty(key: str) -> None:
 def test_a_format_that_is_neither_is_refused_naming_the_word_and_both() -> None:
     with pytest.raises(BriefFormatError, match="--format 'xml' is not text or json"):
         chosen_brief_format("xml")
+
+
+def test_a_line_superseded_since_the_start_is_listed_under_superseded() -> None:
+    brief = replace(STARTED, superseded=(Superseded("S-0001#1", "S-0001#2", NOW),))
+    assert json.loads(brief_json(brief))["superseded"] == [
+        {"new": "S-0001#2", "noted": "2026-01-01T12:30:00+00:00", "old": "S-0001#1"}
+    ]

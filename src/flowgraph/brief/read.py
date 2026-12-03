@@ -3,7 +3,7 @@
 from pathlib import Path
 
 from flowgraph.brief.document import JSON, brief_json, chosen_brief_format
-from flowgraph.brief.model import Brief, FeatureBrief, TermLine, governing
+from flowgraph.brief.model import Brief, FeatureBrief, TermLine, governing, superseded_since
 from flowgraph.brief.not_named import (
     dirty_checkout_document,
     dirty_checkout_of,
@@ -19,7 +19,7 @@ from flowgraph.parent import parse_feature_id
 from flowgraph.record.store import Store
 from flowgraph.relation.depends import bucketed
 from flowgraph.status import rows_under
-from flowgraph.work_item import WorkItemId, work_item_id_text
+from flowgraph.work_item import IN_PROGRESS, WorkItemId, work_item_id_text
 
 
 def _held_by_git(
@@ -74,6 +74,14 @@ def brief_of(item: str, store: Store, record: Path, open_git: OpenGit) -> Brief:
     names = dict.fromkeys(
         [*detail.about, *feature_about, *(name for entry in governed for name in entry.about)]
     )
+    started = next(
+        (
+            row.started
+            for row in store.find_work_item_rows(item_id.kind)
+            if row.id == detail.id and row.state in IN_PROGRESS
+        ),
+        None,
+    )
     branch, worktree = _held_by_git(item_id, record, open_git)
     return Brief(
         detail,
@@ -82,6 +90,7 @@ def brief_of(item: str, store: Store, record: Path, open_git: OpenGit) -> Brief:
         feature,
         governed,
         tuple(TermLine(name, store.terms.load_term(name).meaning) for name in names),
+        tuple(superseded_since(collected(store), detail.tasks, started)),
     )
 
 

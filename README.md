@@ -311,7 +311,8 @@ and the terms it, its Feature or a line under `Governed by` is about under
 `Terms`. A section with nothing in it is left out. A Task names a path in its
 title, its output or its description by the rule the complete of a Task reads, below.
 Under `Governed by` a line a later line supersedes is left out;
-`fgraph about` of a file lists every one. `--format json` prints the same as one
+`fgraph about` of a file lists every one. A started work item is told under
+`Superseded since its start` each such line superseded since it started, with the refs of both. `--format json` prints the same as one
 JSON document, keys sorted and `null` for nothing, the same bytes on two runs. A
 Feature id, a Task id and an id the record does not hold are refused, exit 2:
 
@@ -326,6 +327,8 @@ fgraph brief S-0002
 #   F-0001  in-progress  Land work safely
 # Governed by
 #   decision  2026-11-22  S-0001  the gate holds no state
+# Superseded since its start
+#   S-0001#1 superseded by S-0003#1 on 2026-11-23
 # Terms (1)
 #   gate  a check every deliverable passes before it lands
 fgraph brief S-0002 --format json

@@ -1007,7 +1007,7 @@ its count and each linked item is one line, its id, its bucket and its title.
   `started` (`bucket`, `id`, `names`, `title`), `superseded_by` (the nine keys of a line)
   and `text`. It is read by `line_touched` of `src/flowgraph/about/touched.py` with
   `named_paths` of `src/flowgraph/brief/model.py`, the rule of governing, and worded by
-  the same module. S-0172 of F-0033, once landed, tells the agent of a started work item
+  the same module. `fgraph brief` tells the agent of a started work item (S-0172)
   when a line on its files was superseded since its start; this answers whoever asks of
   the line.
 - `--through` of the path of a file (S-0178) lists the rules that hold for a file: under
@@ -1040,7 +1040,7 @@ or Removed. The id of a Feature, the id of a Task and an id of no kind are refus
 naming the four kinds; so is an id the record holds no work item of. It holds data alone: no
 sentence on how the work is done.
 
-The text is the text of `fgraph show ID`, then four sections, each left out when it has nothing,
+The text is the text of `fgraph show ID`, then five sections, each left out when it has nothing,
 so the brief of a work item that has none of them is exactly the text of `show`:
 
 - `Worktree`: the branch `wi/ID-*` and the path of the worktree git holds for it, the first
@@ -1051,6 +1051,13 @@ so the brief of a work item that has none of them is exactly the text of `show`:
   of the work item names, last noted first; a line a later line supersedes is left out (S-0162),
   by `live_entries`, the rule of `fgraph knowledge --live`, where `fgraph about` of a file lists
   every one.
+- `Superseded since its start`: for a started or blocked work item, each line that governs a path
+  one of its Tasks names and that a line noted after its start supersedes, one line each,
+  `S-0001#1 superseded by S-0001#2 on 2026-01-03`, in the order of the lines that supersede
+  them (S-0172), by `superseded_since` of `src/flowgraph/brief/model.py`; the start and the line
+  are compared to the second, as both are kept, though the line prints the day; none for a work
+  item in Backlog, completed or removed; `--format json` holds it as `superseded`, each
+  `{new, noted, old}`.
 - `Terms (n)`: each term the work item, its Feature or a line under `Governed by` is about, with
   its meaning, each once, in that order (S-0163).
 

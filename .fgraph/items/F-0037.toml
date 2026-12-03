@@ -32,3 +32,8 @@ supersedes = [
 kind = "decision"
 text = "The developer pasted on 2026-12-03 at 09:21 +02:00 a /goal of 8 hours developing F-0033 and F-0037 together: until fgraph show F-0033 lists U-0040, B-0037, B-0039, S-0171 and S-0172 completed and F-0037 lists S-0181, S-0182 and U-0042 completed; at most 3 at once, never two at once naming one file outside README.md and docs/**; U-0040 starts first in F-0033 and U-0042 lands last."
 noted = 2026-12-03 07:21:31+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "The goal of 2026-12-03 runs F-0037 beside F-0033, before Phase 3 (F-0030 to F-0033) completes, against the order of its description, on the word of the developer who pasted it; the goal line was composed by the coordinator from two lines of fgraph goal, which takes one Feature (S-0209 files the several)."
+noted = 2026-12-03 07:21:32+00:00

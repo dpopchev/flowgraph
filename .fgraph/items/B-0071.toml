@@ -2,6 +2,8 @@ id = "B-0071"
 state = "backlog"
 title = "Cut the changes of other Tasks of its work item fgraph commit T-nnnn puts in the commit of one Task from every one to none"
 description = "Found by the lane sonnet-s0205 on 2026-12-02. Seen while a blocked Task (T-1015) left uncommitted work in the worktree and a new Task (T-1018) was worked before it. B-0062 (verified 2026-12-02) holds the commit to what the brief names; this asks the Task's files. Its Tasks are written when it is ordered."
+parent = "F-0042"
+realizes = 4
 about = [
     "task",
     "development",

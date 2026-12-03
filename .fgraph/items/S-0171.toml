@@ -57,3 +57,8 @@ mark = "open"
 kind = "decision"
 text = "The developer accepted on 2026-12-03 (accept-all) the review of the first-pass Tasks, made against main at 52db019d by opus-f0033: T-0773 amended (a work item file writes its knowledge lines as [[knowledge]] tables, a Feature file as an inline table: the edits of the fixture follow each), T-0774 kept, T-0775 kept. The open finding answered: a supersedes naming no line is filed as B-0074, not folded in; supersedes kept apart from ACYCLIC; the file form is the amend of T-0773."
 noted = 2026-12-03 07:54:15+00:00
+
+[[progress]]
+text = "red: exit 1 under --runxfail: 8 of 8 red tests fail on status 0 where 2 is expected; the check exits 0 with the xfail marks (the file was written before the check was first run, not before it, so no exit 1 of the check was seen)"
+noted = 2026-12-03 09:20:04+00:00
+task = "T-0773"

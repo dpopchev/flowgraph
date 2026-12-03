@@ -126,6 +126,10 @@ def brief_json(brief: Brief) -> str:
         "worktree": None if brief.worktree is None else str(brief.worktree),
         "feature": _feature(brief.feature),
         "governed_by": _governing(brief.governed_by),
+        "superseded": [
+            {"old": each.old, "new": each.new, "noted": each.noted.isoformat()}
+            for each in brief.superseded
+        ],
         "terms": [{"name": term.name, "meaning": term.meaning} for term in brief.terms],
     }
     return json.dumps(document, indent=2, sort_keys=True) + "\n"

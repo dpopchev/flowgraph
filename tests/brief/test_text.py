@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from flowgraph.brief.model import Brief, FeatureBrief, TermLine
+from flowgraph.brief.model import Brief, FeatureBrief, Superseded, TermLine
 from flowgraph.brief.text import brief_text
 from flowgraph.knowledge.list import KnowledgeEntry
 from flowgraph.knowledge.model import KnowledgeRow
@@ -75,3 +75,17 @@ def test_the_governing_lines_are_listed_under_governed_by() -> None:
 def test_the_terms_are_listed_with_their_count_and_meaning() -> None:
     brief = Brief(DETAIL, None, None, None, (), (TermLine("gate", "a check"),))
     assert brief_text(brief).removeprefix(show_text(DETAIL)) == "Terms (1)\n  gate  a check\n"
+
+
+def test_a_line_superseded_since_the_start_is_listed_right_after_governed_by() -> None:
+    brief = Brief(
+        DETAIL, None, None, None, (GOVERNING,), (), (Superseded("S-0001#1", "S-0001#2", NOW),)
+    )
+    assert brief_text(brief).removeprefix(show_text(DETAIL)) == (
+        "Governed by\n  decision  2026-01-01  S-0001  no state\n"
+        "Superseded since its start\n  S-0001#1 superseded by S-0001#2 on 2026-01-01\n"
+    )
+
+
+def test_a_brief_with_no_line_superseded_prints_no_section() -> None:
+    assert "Superseded" not in brief_text(BARE)

@@ -8,9 +8,6 @@ complexity = "low"
 created = 2026-11-22 11:31:13+00:00
 started = 2026-12-03 13:52:47+00:00
 agent = "haiku-u0012"
-progress = [
-    { text = "red: exit 2", noted = 2026-12-03 15:54:44+00:00, task = "T-0806" },
-]
 
 [criterion]
 given = "main, where each move of a Feature rebuilds its state by naming every field"
@@ -55,3 +52,13 @@ mark = "standing"
 supersedes = [
     "U-0012#2",
 ]
+
+[[progress]]
+text = "red: exit 2"
+noted = 2026-12-03 15:54:44+00:00
+task = "T-0806"
+
+[[progress]]
+text = "gate: make check running in the worktree since about 17:53 (suite with coverage, 6 min at 17:59), not hung; waiting for its exit before commit"
+noted = 2026-12-03 16:03:16+00:00
+task = "T-0806"

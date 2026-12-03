@@ -1,0 +1,11 @@
+id = "B-0073"
+state = "backlog"
+title = "Cut the files a refused command leaves written from every one to none"
+description = "Filed on the word of the developer of 2026-12-03 (accept-all), from the open finding of B-0039 and its review by opus-f0033; outside the Then of B-0039. Its Tasks are written when it is ordered."
+complexity = "medium"
+created = 2026-12-03 07:52:54+00:00
+filed_during = "B-0039"
+
+[criterion]
+observed = "run() of src/flowgraph/cli.py catches a REFUSED error without calling store.restore_files() (cli.py:180), so a command refused after one of its writes leaves that file written; open_files keeps a journal, so the restore is at hand (found by the review of B-0039 on 2026-12-03, its point 4)"
+expected = "a refused command leaves every file of the record as it was before it ran"

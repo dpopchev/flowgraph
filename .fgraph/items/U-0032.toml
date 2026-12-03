@@ -1,6 +1,6 @@
 id = "U-0032"
 state = "blocked"
-title = "Cut the places of src/flowgraph that word the refusal of a move inline from forty to one function per refusal"
+title = "Cut the places of src/flowgraph that word the refusal of a move inline from forty-one to one function per refusal"
 description = "Phase 3, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0030). The first of F-0030, so the copies of the moves are cut on one wording. Its Tasks are written before its Feature starts."
 parent = "F-0030"
 realizes = 1
@@ -12,7 +12,7 @@ reason = "started by the landing of U-0012 on 2026-12-03 while U-0035 is in prog
 waiting_on = "U-0035"
 
 [criterion]
-given = "main, where the moves of the work item, the Feature and the Task raise their refusals with words written inline, counted by grep in src/flowgraph on 2026-11-25: is completed already 26 times, is in Backlog: start it first 8 times and is blocked: unblock it first 6 times"
+given = "main, where the moves of the work item, the Feature and the Task raise their refusals with words written inline, counted by grep in src/flowgraph on 2026-11-25: is completed already 27 times, is in Backlog: start it first 8 times and is blocked: unblock it first 6 times"
 when = "make check runs"
 then = "it still passes with each of those refusals worded by one function, and every command of fgraph prints what it printed"
 
@@ -53,3 +53,8 @@ kind = "finding"
 text = "Open at the review of its first-pass Tasks, from their draft of 2026-11-25: (1) Count drift: grep -rn 'is completed already' src/flowgraph prints 27 lines on 2026-11-25, not the 26 of the Given; the other two are 8 and 6 as measured. Drafted against 27 (14 in the six modules of the moves, 13 elsewhere). (2) Shape picked: one function per refusal returning the error (raise completed_already(named)), with a refused prefix for the five sites that word the refused move first, as FeatureRemovedError(feature_id, refused) and _held of work_item/tasks.py already do. The alternatives: functions returning the words alone (raise CompletedAlreadyError(completed_already(named)), longer at every site), or a constructor on each error class (changes the classes every test raises). Home: a new src/flowgraph/task/refusal.py beside the classes of task/model.py (216 lines, too near 250 for this and the table of U-0033). (3) Scope kept to the three phrases the Given counts. Left inline on purpose: is started already, is blocked already, is not blocked, is removed already, is blocked and {held}: unblock it first. U-0033 and U-0034 state is blocked already, is not blocked and is started already once for the moves, inside refused; the other sites (feature/remove.py, feature/move.py, task/amend.py, work_item/tasks.py) keep theirs. Widen U-0032 to them? (4) No docs Task: neither README.md nor docs/domain-model.md quotes these words or says where they are written (grep of the three phrases there finds nothing)."
 noted = 2026-11-25 10:19:15+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "deviation"
+text = "The developer agreed on 2026-12-03 (agree) the review of read-only subagent sonnet-u0032 against main at 314d02d7: the counts of the title and the Given re-counted on main, 41 inline refusals (27, 8 and 6); the Then is unchanged."
+noted = 2026-12-03 21:43:39+00:00

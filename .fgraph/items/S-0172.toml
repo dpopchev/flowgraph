@@ -88,3 +88,8 @@ noted = 2026-12-03 07:54:31+00:00
 text = "red: exit 2 (file missing); marked tests fail under --runxfail on the missing section and key"
 noted = 2026-12-03 07:55:51+00:00
 task = "T-0776"
+
+[[progress]]
+text = "red: exit 1 (def superseded_since absent from model.py)"
+noted = 2026-12-03 08:16:36+00:00
+task = "T-0777"

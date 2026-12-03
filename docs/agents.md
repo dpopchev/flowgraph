@@ -1,0 +1,88 @@
+# Agents
+
+`fgraph mcp` is a stdio server of the Model Context Protocol that an agent session starts. Each call
+is a run of fgraph in the directory it names, the checkout of main or the worktree of a work item;
+a refusal comes back as its one line. The server writes nothing itself and ends when its input
+closes.
+
+## Serve it
+
+The record it is tried on is the smaller path, with the development off (no config): git makes the
+repository, fgraph the record and one work item with one Task, started.
+
+```sh
+git init -q -b main
+fgraph init
+# record: <path>/.fgraph
+fgraph add story "Raise the greetings hello.sh prints from none to one" --given "a checkout" --when "sh hello.sh runs" --then "it prints hello"
+# added S-0001
+fgraph add task "Add hello.sh, which prints hello" --parent S-0001 --output "created: hello.sh"
+# added T-0001 to S-0001
+fgraph start S-0001
+# started S-0001
+```
+
+Give the server to Claude Code from the repository:
+
+```sh
+claude mcp add fgraph -- fgraph mcp
+```
+
+This is the local scope, kept for you alone; `--scope project` writes a `.mcp.json` the repository
+tracks. The session then lists the tools as `mcp__fgraph__<name>`.
+
+## The tools
+
+Each tool runs the command of its name and gives back what it prints; the order is that of
+`tools/list`. No tool takes the approval of a landing (S-0160).
+
+- `mcp__fgraph__status`: the items of the record by bucket
+- `mcp__fgraph__brief`: the brief of a work item
+- `mcp__fgraph__show`: a work item, a Feature or a term
+- `mcp__fgraph__knowledge`: the knowledge lines of the record
+- `mcp__fgraph__about`: the links of a work item, a Feature, a term or a file
+- `mcp__fgraph__start`: start a work item or a Task
+- `mcp__fgraph__hand`: hand a started work item to an agent
+- `mcp__fgraph__block`: block a work item or a Task with its reason
+- `mcp__fgraph__unblock`: unblock it
+- `mcp__fgraph__note`: note a finding, a decision, a deviation or progress, with the files it governs
+- `mcp__fgraph__commit`: commit the work of a started Task
+- `mcp__fgraph__complete`: complete a Task at its commit, refused when its check fails
+- `mcp__fgraph__land`: land a work item on main
+- `mcp__fgraph__verify`: keep the answer of the closing of a completed work item
+- `mcp__fgraph__add_feature`: add a Feature
+- `mcp__fgraph__add_story`: add a Story
+- `mcp__fgraph__add_upkeep`: add an Upkeep
+- `mcp__fgraph__add_bug`: add a Bug
+- `mcp__fgraph__add_spike`: add a Spike
+- `mcp__fgraph__add_task`: add a Task of a work item
+- `mcp__fgraph__add_term`: add a term
+- `mcp__fgraph__amend`: rewrite parts of a work item, a Feature or a Task
+- `mcp__fgraph__remove`: remove a work item, a Task or a Feature, with its reason
+- `mcp__fgraph__reorder`: put a work item or a Feature of the Backlog before another
+- `mcp__fgraph__release`: tag the head of main with its next version
+- `mcp__fgraph__goal`: print the /goal line of a Feature
+- `mcp__fgraph__config_show`: list every key of the configuration
+- `mcp__fgraph__config_set`: set one key of the configuration
+- `mcp__fgraph__terms`: list the terms of the record
+- `mcp__fgraph__relate`: relate a term to another, is-a or part-of
+
+## Read a brief and keep a line
+
+At the start of a work item a session reads its brief, keeps a decision that governs the file it is
+about, then reads the file back with about. A session sends these messages itself; the block is
+what `fgraph mcp` answers on a pipe, one message a line, run in the directory of the record. Every
+call names `.`, read from the directory the server runs in: give an absolute path to name another,
+as a session in the worktree of a work item names that worktree.
+
+```json
+{"jsonrpc": "2.0", "id": 0, "method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "a-client", "version": "1"}}}
+{"jsonrpc": "2.0", "method": "notifications/initialized"}
+{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
+{"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "brief", "arguments": {"directory": ".", "id": "S-0001"}}}
+{"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "note", "arguments": {"directory": ".", "id": "S-0001", "kind": "decision", "text": "hello.sh prints one line and nothing else", "governs": ["hello.sh"]}}}
+{"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "about", "arguments": {"directory": ".", "id": "hello.sh"}}}
+```
+
+The reply to id 3 is `noted S-0001`, and the reply to id 4 lists that decision under
+`governed_by` of hello.sh.

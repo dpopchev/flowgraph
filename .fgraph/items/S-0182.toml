@@ -7,6 +7,7 @@ realizes = 2
 complexity = "medium"
 created = 2026-11-25 09:55:20+00:00
 started = 2026-12-03 10:10:00+00:00
+agent = "sonnet-s0182"
 depends_on = [
     "S-0181",
 ]
@@ -18,39 +19,50 @@ then = "the session lists the tools of fgraph mcp, reads the brief of a work ite
 
 [[tasks]]
 id = "T-0838"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_agents.py, failing on the criterion of S-0182"
 description = "FIRST PASS, written on 2026-11-25 before Phases 2 and 3 were completed: the coordinator reviews this Task before its Feature starts (S-0182, its decision of 2026-11-25). If no later line of S-0182 says its Tasks were reviewed, stop and say so. It waits for S-0160 (uv run fgraph show S-0160): if S-0160 is not completed, stop and say so. One new file, no source change: tests/functional/test_agents.py (about 140 lines), pytestmark = pytest.mark.functional, one assert per test, on a real git repository the page makes in a temporary directory, the identity of its commits from the environment, never a faked git. A test cannot run Claude Code: the page holds the messages a session sends, one JSON-RPC message a line in a block fenced json, and the test gives them to fgraph mcp run as a process, as tests/functional/test_mcp_status.py runs it ([sys.executable, -m, flowgraph.cli, mcp], input the messages joined by newlines, capture_output=True, text=True, timeout=60). Reuse blocks, commands, Command, script and split of tests/functional/page_commands.py (S-0181): if grep -n '^def blocks' tests/functional/page_commands.py finds nothing, stop and say so. AGENTS = Path(__file__).parents[2] / docs / agents.md; IDENTITY and the environment as tests/functional/test_quickstart.py builds them (PATH first the directory of sys.executable). The environment of fgraph mcp holds IDENTITY too: without it the note answers git has no identity to commit with (seen on 2026-12-03). Module fixture session(tmp_path_factory): an empty directory; the text of AGENTS when it is a file, else ''; walk its blocks in order: the commands of a block fenced sh run in the directory through script and split, as tests/functional/test_quickstart.py runs them, each with its Outcome, but a command whose first word is claude is read and not run (Claude Code is not in a test); a block fenced json is the stdin of one run of fgraph mcp in the directory, its Outcome kept as the session; the replies as replies() of tests/functional/test_mcp_status.py reads them (by id; parsed of a line that is no JSON object gives {}), and text(id_) the text of content[0] of the result of that id. The ids the page gives: 0 initialize, 1 tools/list, 2 tools/call brief of S-0001, 3 tools/call note of S-0001 with governs [hello.sh], 4 tools/call about of hello.sh, each with directory '.' (a relative directory is read from the directory the server runs in: the docstring of command_of in the tools module of fgraph mcp). XFAIL = pytest.mark.xfail(strict=True, reason='S-0182: docs/agents.md does not exist'). Red tests under XFAIL: the statuses of the commands run == [0] * 5 (git init -q -b main, fgraph init, fgraph add story, fgraph add task, fgraph start S-0001); the page holds claude mcp add fgraph -- fgraph mcp; {brief, note, about} <= the names of the tools of reply 1; json.loads(text(2))[id] == S-0001; text(3) == 'noted S-0001\\n'; json.loads(text(4))[governed_by][0][governs] == [hello.sh]. Guards, no mark: every tool the server lists is named in the page as mcp__fgraph__<name> ([name for name in names if f'mcp__fgraph__{name}' not in text] == []), so a tool added later fails the page; the status of the session == 0. Existing tests: none changes; if one fails, stop and say which. Out of bounds: every file under src/, tests/functional/page_commands.py, every other test file, README.md, docs/."
 check = "uv run pytest tests/functional/test_agents.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_agents.py"
 expected_output = "created: tests/functional/test_agents.py states that the commands of docs/agents.md make a record with S-0001 started, that fgraph mcp, given on its stdin the messages of the page, lists the tools brief, note and about, gives the brief of S-0001 as its JSON, answers the note with noted S-0001 and about hello.sh with the line that governs it, that the page holds claude mcp add fgraph -- fgraph mcp and names every tool the server lists as mcp__fgraph__<name>, and that the server exits 0 when its input closes. Each red test carries a strict xfail naming S-0182"
 created = 2026-11-25 10:53:37+00:00
+started = 2026-12-03 10:10:36+00:00
+completed = 2026-12-03 10:11:21+00:00
+commit = "90e023a2"
 
 [[tasks]]
 id = "T-0841"
-state = "backlog"
+state = "removed"
 title = "Raise the files the tool note of fgraph mcp keeps a line governing from none to those it names: an argument governs of src/flowgraph/mcp/moves.py"
 description = "FIRST PASS, written on 2026-11-25 before Phases 2 and 3 were completed: the coordinator reviews this Task before its Feature starts (S-0182, its decision of 2026-11-25). If no later line of S-0182 says its Tasks were reviewed, stop and say so. Two files. S-0159 left --governs out of the tool note on purpose, its criterion naming none (uv run fgraph show S-0159, its Task of the moves: No other option of these commands is served: --slug of start, --about, --governs, ...); the Then of S-0182 names it, so it is added here and nothing else is: no --about, no --supersedes. src/flowgraph/mcp/moves.py (119 lines on the branch of S-0159 on 2026-11-25, about 127 after; make lines holds 250): grep -n 'class NoteArguments' src/flowgraph/mcp/moves.py; if it finds nothing, or the tool note has moved to another module or takes governs already, stop and say so. NoteArguments gains governs: list[str] = Field(default=[], description='the paths of the files the line governs, each from the top of the work tree; none by default'); _note returns ['note', given.id, f'--{given.kind}={given.text}', *(f'--governs={path}' for path in given.governs)] -- the --option=value form the module docstring explains; the description of the tool note gains: , with the files it governs. Red first: the tests below fail on the refused argument (extra forbid), then the field. tests/mcp/moves/test_move_tools.py, view as its pytestmark, one assert each, through argv() as its neighbours: a note with governs [hello.sh] runs [note, S-0001, --decision=t, --governs=hello.sh]; with two paths, two --governs in their order; a note with no governs runs what it ran (the existing test of the note, unchanged); governs given as a string is refused with the arguments of note are refused: governs: Input should be a valid list (the message of pydantic as it reads when this Task runs). Probe once by hand, in a throwaway record under /home/dimitar/.cache/fgraph-tmp/, that fgraph note S-0001 --decision=t --governs=hello.sh is kept and fgraph about hello.sh lists it under Governed by; if it is refused, stop and say so. Existing tests: tests/mcp and tests/functional/test_mcp_moves.py pass before and after; if one fails, stop and say which. Out of bounds: src/flowgraph/mcp/tools.py, protocol.py, stdio.py, reads.py, the closing tools of S-0160, src/flowgraph/parser/, every other file of src/ and of tests/, the docs."
 check = "uv run pytest tests/mcp tests/functional/test_mcp_moves.py tests/functional/test_mcp_status.py -q -p no:cacheprovider && grep -q 'governs' src/flowgraph/mcp/moves.py && make lines && uv run pyright"
 expected_output = "changed: NoteArguments of src/flowgraph/mcp/moves.py takes governs, a list of paths, none by default, and the argv of a note passes each as --governs=PATH after the text, so a session keeps a knowledge line that governs a file; tests/mcp/moves/test_move_tools.py states it; every other tool runs the argv it ran"
 created = 2026-11-25 10:55:00+00:00
+removed = 2026-12-03 10:10:08+00:00
+reason = "removed on the word of the developer of 2026-12-03 (accept-all): done by B-0048 (9124bd56), the tool note takes mark, about, governs and supersedes"
 
 [[tasks]]
 id = "T-0842"
-state = "backlog"
+state = "completed"
 title = "Add docs/agents.md: serve fgraph mcp to a session, read the brief of a work item and keep a knowledge line that governs a file"
 description = "FIRST PASS, written on 2026-11-25 before Phases 2 and 3 were completed: the coordinator reviews this Task before its Feature starts (S-0182, its decision of 2026-11-25). If no later line of S-0182 says its Tasks were reviewed, stop and say so. Two files: docs/agents.md (new, at most 100 lines) and tests/functional/test_agents.py (remove XFAIL and its marks). Red first: remove the marks, see the tests fail for the missing page, then write it. Plain ASCII, the voice of README.md and of docs/quickstart.md. Ground every sentence in what runs: read the passage on fgraph mcp of README.md (grep -n 'claude mcp add fgraph -- fgraph mcp' README.md) and ## Tools over stdio of docs/domain-model.md (grep -n '^## Tools over stdio' docs/domain-model.md); if either finds nothing, stop and say so. Shape: # Agents; one paragraph: fgraph mcp is a stdio server of the Model Context Protocol that a session starts; each call is a run of fgraph in the directory it names, the checkout of main or the worktree of a work item; a refusal comes back as its one line; the server writes nothing itself and ends when its input closes. ## Serve it: a sh block of the record it is tried on, the development off (no config), the smaller path -- git init -q -b main; fgraph init (# record: <path>/.fgraph); fgraph add story \"Raise the greetings hello.sh prints from none to one\" --given \"a checkout\" --when \"sh hello.sh runs\" --then \"it prints hello\" (# added S-0001); fgraph add task \"Add hello.sh, which prints hello\" --parent S-0001 --output \"created: hello.sh\" (# added T-0001 to S-0001); fgraph start S-0001 (# started S-0001) -- then a sh block with claude mcp add fgraph -- fgraph mcp, which the test reads and does not run, and a sentence that the session then lists the tools as mcp__fgraph__<name>. ## The tools: one line per tool of the server, in the order tools/list gives them (30 on 2026-12-03: status, brief, show, knowledge, about, start, hand, block, unblock, note, commit, complete, land, verify, add_feature, add_story, add_upkeep, add_bug, add_spike, add_task, add_term, amend, remove, reorder, release, goal, config_show, config_set, terms, relate -- list them from the reply of tools/list, not from this text), as mcp__fgraph__<name> and what it runs; that no tool takes the approval of a landing (S-0160). ## Read a brief and keep a line: what a session does at the start of a work item -- the brief, then a decision that governs the file it is about, then about of the file -- with the block fenced json the test gives to fgraph mcp, one message a line, exactly: {\"jsonrpc\": \"2.0\", \"id\": 0, \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"a-client\", \"version\": \"1\"}}}; {\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}; {\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}; then ids 2, 3, 4: tools/call of brief {directory: ., id: S-0001}, of note {directory: ., id: S-0001, kind: decision, text: hello.sh prints one line and nothing else, governs: [hello.sh]} and of about {directory: ., id: hello.sh}; a sentence before it that a session sends these itself and the block is what fgraph mcp answers on a pipe, and that a session in the worktree of a work item names that worktree as its directory. Keep the ids, S-0001 and hello.sh: the test reads them. If tools/list gives another tool when this Task runs, name it in the page: the guard test fails otherwise. Out of bounds: every file under src/, tests/functional/page_commands.py, every other test file, README.md, docs/domain-model.md, docs/quickstart.md."
 check = "uv run pytest tests/functional/test_agents.py tests/functional/test_page_commands.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_agents.py && test \"$(wc -l < docs/agents.md)\" -le 100"
 expected_output = "created: docs/agents.md says how an operator gives fgraph mcp to a Claude Code session (claude mcp add fgraph -- fgraph mcp), lists every tool the server serves as mcp__fgraph__<name>, and shows the record it is tried on and the messages a session sends to read the brief of S-0001, keep a decision that governs hello.sh and read it back; no xfail mark is left in tests/functional/test_agents.py"
 created = 2026-11-25 10:55:13+00:00
+started = 2026-12-03 10:11:29+00:00
+completed = 2026-12-03 10:12:22+00:00
+commit = "b2ba0ef4"
 
 [[tasks]]
 id = "T-0843"
-state = "backlog"
+state = "completed"
 title = "Update README.md to link docs/agents.md in the list Read next under its opening"
 description = "FIRST PASS, written on 2026-11-25 before Phases 2 and 3 were completed: the coordinator reviews this Task before its Feature starts (S-0182, its decision of 2026-11-25). If no later line of S-0182 says its Tasks were reviewed, stop and say so. Change README.md only; find the passage by grep, never by line number; plain ASCII; no source or test change. grep -n '^Read next:' README.md finds the list S-0181 added (if it finds nothing, stop and say so); after the item of docs/quickstart.md add - [docs/agents.md](docs/agents.md): give fgraph mcp to an agent session, read the brief of a work item and keep a knowledge line that governs a file. That the tool note takes governs is said already in README.md and docs/domain-model.md (B-0048): it is not said again. Change no other line of README.md: U-0042 proves no line of it is lost. Out of bounds: src/, tests/, docs/."
 check = "grep -qF '[docs/agents.md](docs/agents.md)' README.md"
 expected_output = "changed: README.md, in the list Read next under its opening, gains [docs/agents.md](docs/agents.md)"
 created = 2026-11-25 10:55:55+00:00
+started = 2026-12-03 10:12:23+00:00
+completed = 2026-12-03 10:24:26+00:00
+commit = "14a8896a"
 
 [[knowledge]]
 kind = "decision"
@@ -67,3 +79,18 @@ mark = "open"
 kind = "decision"
 text = "The developer accepted on 2026-12-03 (accept-all) the review of the first-pass Tasks, made against main at 52db019d by opus-f0037: T-0838, T-0842 and T-0843 amended (IDENTITY in the environment of fgraph mcp, the 30 tools listed from tools/list, README.md gains the link alone); T-0841 removed, done by B-0048 (9124bd56) -- fgraph refuses the remove of a Task while S-0182 is in Backlog, so the coordinator removes it at the start, before the lane. S-0182 depends on S-0181 (page_commands.py on main). The open finding answered: local scope plus one sentence on --scope project; '.' kept with a sentence to give an absolute path."
 noted = 2026-12-03 07:54:18+00:00
+
+[[progress]]
+text = "red: exit 5 (file absent, no tests collected)"
+noted = 2026-12-03 10:11:09+00:00
+task = "T-0838"
+
+[[progress]]
+text = "red: exit 1 (6 failed, marks removed, page absent)"
+noted = 2026-12-03 10:12:03+00:00
+task = "T-0842"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-03 10:12:28+00:00
+task = "T-0843"

@@ -4,6 +4,11 @@ flowgraph keeps the record of a project's work. It enforces an agile flow --
 work is planned, done and landed in small steps, each one a checked move -- and
 it builds the ontology of the project on the way: its terms and how they relate.
 
+Read next:
+
+- [docs/quickstart.md](docs/quickstart.md): from an empty directory to a work item
+  landed and verified, in 19 commands that a test runs.
+
 ## Status
 
 Early: `fgraph init` makes the record of a directory, `fgraph` adds a Story to it, writes its Tasks, takes them from

@@ -311,7 +311,8 @@ and the terms it, its Feature or a line under `Governed by` is about under
 `Terms`. A section with nothing in it is left out. A Task names a path in its
 title, its output or its description by the rule the complete of a Task reads, below.
 Under `Governed by` a line a later line supersedes is left out;
-`fgraph about` of a file lists every one. `--format json` prints the same as one
+`fgraph about` of a file lists every one. A started work item is told under
+`Superseded since its start` each such line superseded since it started, with the refs of both. `--format json` prints the same as one
 JSON document, keys sorted and `null` for nothing, the same bytes on two runs. A
 Feature id, a Task id and an id the record does not hold are refused, exit 2:
 
@@ -326,6 +327,8 @@ fgraph brief S-0002
 #   F-0001  in-progress  Land work safely
 # Governed by
 #   decision  2026-11-22  S-0001  the gate holds no state
+# Superseded since its start
+#   S-0001#1 superseded by S-0003#1 on 2026-11-23
 # Terms (1)
 #   gate  a check every deliverable passes before it lands
 fgraph brief S-0002 --format json
@@ -967,7 +970,8 @@ A record whose file was edited by hand or merged to name what is not there is
 refused when it is read, by every command, with exit 2 and nothing written: a
 parent, a dependency, a filed during, a superseded by, an amends or a term
 that the record does not hold, an amends of a work item that is not completed, and a cycle
-of dependencies or of one kind between terms. So is a file whose time holds no offset, a day alone as
+of dependencies or of one kind between terms, or of
+knowledge lines that supersede one another. So is a file whose time holds no offset, a day alone as
 `created = 2026-10-11`, and a file of `items/` whose id is not its name, as `S-0003.toml` copied by
 hand from `S-0001.toml`.
 
@@ -975,6 +979,7 @@ hand from `S-0001.toml`.
 fgraph status
 # fgraph: error: /src/project/.fgraph/items/B-0001.toml: amends names S-0001, which is not completed
 # fgraph: error: /src/project/.fgraph/items/S-0002.toml: depends on names S-0099, which is not in the record
+# fgraph: error: /src/project/.fgraph/items/S-0001.toml: supersedes closes a cycle: S-0001#1 -> S-0001#2 -> S-0001#1
 # fgraph: error: /src/project/.fgraph/items/S-0002.toml holds no Story: created = 2026-10-11 is a time with no offset: write it with one, as 2026-01-01 09:00:00+00:00
 # fgraph: error: /src/project/.fgraph/items/S-0003.toml holds no Story: its id is S-0001, not S-0003
 ```
@@ -1976,8 +1981,9 @@ structure note, the red line of a Task. `fgraph note ID --progress TEXT` keeps
 one on a work item in any state, or on a Task of it, kept on its work item and
 naming the Task, as one write and one commit. A progress line is no knowledge:
 `fgraph knowledge` never lists it, and it takes no `--about`, no `--governs`,
-no `--standing` and no `--open`, each refused naming the option, as
-`a progress line takes no --standing: it is no knowledge line`; a Feature takes
+no `--standing`, no `--open` and no `--supersedes`, each refused naming the
+option, as `a progress line takes no --standing: it is no knowledge line` and
+`a progress line takes no --supersedes: it is no knowledge line`; a Feature takes
 none. `fgraph show` lists the lines of a Task under it, and
 those of the work item under `Progress (n)` after the knowledge lines:
 

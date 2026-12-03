@@ -160,9 +160,8 @@ def _written(
         case "remove":
             return remove_named(args.id, args.reason, store, now, args.superseded_by)
         case "note" if args.progress is not None:
-            return note_progress(
-                args.id, args.progress, store, now, args.about, args.governs, args.mark
-            )
+            asked = (args.about, args.governs, args.mark, args.supersedes)
+            return note_progress(args.id, args.progress, store, now, *asked)
         case "note":
             kind, text = next(
                 (kind, text)

@@ -901,11 +901,13 @@ record keeps: the `parent`, `depends on`, `filed during`, `superseded by` and `a
 work item, the `is-a` and `part-of` between two terms, and the terms a work item, a Feature
 or a knowledge line is about. Each must name a Feature, a work item or a term that the
 record holds. A cycle is a chain of one relation that comes back to where it started, of
-`depends on` between work items or of `is-a` or `part-of` between terms. A relation that
+`depends on` between work items or of `is-a` or `part-of` between terms, or of
+knowledge lines that supersede one another (S-0171), which no command closes and a hand edit or a merge can. A relation that
 fails is refused with exit 2, nothing written and no traceback, in one line that names the
 file that holds it:
 `fgraph: error: <path>: <relation> names <id>, which is not in the record`, or
-`fgraph: error: <path>: <relation> closes a cycle: S-0001 -> S-0002 -> S-0001`.
+`fgraph: error: <path>: <relation> closes a cycle: S-0001 -> S-0002 -> S-0001`, or, for the supersedes,
+`fgraph: error: <path>: supersedes closes a cycle: S-0001#1 -> S-0001#2 -> S-0001#1`, the file of the first ref.
 An `amends` must name a completed work item at the read as at the write (B-0028): an amends of a
 work item in Backlog, started, blocked or removed, as a file edited by hand or merged can hold, is
 refused the same way, `fgraph: error: <path>: amends names S-0001, which is not completed`; the
@@ -1007,7 +1009,7 @@ its count and each linked item is one line, its id, its bucket and its title.
   `started` (`bucket`, `id`, `names`, `title`), `superseded_by` (the nine keys of a line)
   and `text`. It is read by `line_touched` of `src/flowgraph/about/touched.py` with
   `named_paths` of `src/flowgraph/brief/model.py`, the rule of governing, and worded by
-  the same module. S-0172 of F-0033, once landed, tells the agent of a started work item
+  the same module. `fgraph brief` tells the agent of a started work item (S-0172)
   when a line on its files was superseded since its start; this answers whoever asks of
   the line.
 - `--through` of the path of a file (S-0178) lists the rules that hold for a file: under
@@ -1040,7 +1042,7 @@ or Removed. The id of a Feature, the id of a Task and an id of no kind are refus
 naming the four kinds; so is an id the record holds no work item of. It holds data alone: no
 sentence on how the work is done.
 
-The text is the text of `fgraph show ID`, then four sections, each left out when it has nothing,
+The text is the text of `fgraph show ID`, then five sections, each left out when it has nothing,
 so the brief of a work item that has none of them is exactly the text of `show`:
 
 - `Worktree`: the branch `wi/ID-*` and the path of the worktree git holds for it, the first
@@ -1051,6 +1053,13 @@ so the brief of a work item that has none of them is exactly the text of `show`:
   of the work item names, last noted first; a line a later line supersedes is left out (S-0162),
   by `live_entries`, the rule of `fgraph knowledge --live`, where `fgraph about` of a file lists
   every one.
+- `Superseded since its start`: for a started or blocked work item, each line that governs a path
+  one of its Tasks names and that a line noted after its start supersedes, one line each,
+  `S-0001#1 superseded by S-0001#2 on 2026-01-03`, in the order of the lines that supersede
+  them (S-0172), by `superseded_since` of `src/flowgraph/brief/model.py`; the start and the line
+  are compared to the second, as both are kept, though the line prints the day; none for a work
+  item in Backlog, completed or removed; `--format json` holds it as `superseded`, each
+  `{new, noted, old}`.
 - `Terms (n)`: each term the work item, its Feature or a line under `Governed by` is about, with
   its meaning, each once, in that order (S-0163).
 
@@ -2866,7 +2875,9 @@ and its merge tool.
   item or a Task of it`), `--about` or `--governs` (`a progress line takes no
   --about and no --governs: it is no knowledge line`), `--standing` or `--open`
   (`a progress line takes no --standing: it is no knowledge line`: a mark is for
-  a knowledge line, and a progress line keeps none), a blank text (`text is
+  a knowledge line, and a progress line keeps none), `--supersedes`
+  (`a progress line takes no --supersedes: it is no knowledge line`: a progress
+  line supersedes no line and none supersedes it, B-0037), a blank text (`text is
   empty`) and an id the record does not hold (`no Task T-0009 in the record`,
   `no Story S-0009 in the record`). `fgraph show` lists the lines of a Task under
   it as `progress`, with the day and the text, and those of the work item under

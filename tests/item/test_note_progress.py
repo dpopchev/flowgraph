@@ -141,3 +141,25 @@ def test_a_progress_line_of_a_task_given_a_mark_is_refused_naming_its_option() -
     line = "a progress line takes no --standing: it is no knowledge line"
     with pytest.raises(ProgressLineError, match=f"^{re.escape(line)}$"):
         note_progress("T-0001", "a text", store([STARTED], []), lambda: ON, mark="standing")
+
+
+SUPERSEDES = "a progress line takes no --supersedes: it is no knowledge line"
+
+
+def test_a_progress_line_given_supersedes_is_refused_naming_the_option() -> None:
+    with pytest.raises(ProgressLineError, match=f"^{re.escape(SUPERSEDES)}$"):
+        note_progress("S-0001", "a text", store([STARTED], []), lambda: ON, supersedes=["S-0001#1"])
+
+
+def test_a_progress_line_given_supersedes_saves_nothing() -> None:
+    saved: list[WorkItemState] = []
+    with pytest.raises(ProgressLineError):
+        note_progress(
+            "S-0001", "a text", store([STARTED], saved), lambda: ON, supersedes=["S-0001#1"]
+        )
+    assert saved == []
+
+
+def test_a_progress_line_of_a_task_given_supersedes_is_refused_naming_the_option() -> None:
+    with pytest.raises(ProgressLineError, match=f"^{re.escape(SUPERSEDES)}$"):
+        note_progress("T-0001", "a text", store([STARTED], []), lambda: ON, supersedes=["S-0001#1"])

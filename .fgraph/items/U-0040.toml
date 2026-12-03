@@ -16,6 +16,11 @@ progress = [
     { text = "red: exit 4", noted = 2026-12-03 08:35:25+00:00, task = "T-0769" },
 ]
 
+[verified]
+answer = "yes"
+text = "make check on main at fef09a38 (code identical to the merge 703789f7, only record files differ): exit 0, 6797 passed in 1066.39s, [DONE] all checks passed; the three tables tests/work_item/test_work_item_table.py, tests/feature/test_feature_table.py and tests/task/test_task_table.py: 88 passed, TABLE at lines 66, 49 and 49; no source change in U-0040"
+on = 2026-12-03 09:12:01+00:00
+
 [criterion]
 given = "main, where no test states a whole table of states against moves: the block and the unblock of a Feature are stated over three states, the other moves a refusal at a time"
 when = "make check runs"

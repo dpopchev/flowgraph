@@ -6,13 +6,11 @@ from flowgraph.relation import (
     RelationError,
     Relations,
     Standing,
-    Waited,
     amended_by,
     closes_cycle,
     depended_on_by,
     make_relations,
     superseding,
-    waiting_for,
     with_depends_on,
 )
 
@@ -37,34 +35,6 @@ def test_an_id_named_twice_is_kept_once() -> None:
 def test_a_work_item_that_names_itself_is_refused_by_name() -> None:
     with pytest.raises(RelationError, match=r"^S-2 cannot depend on itself$"):
         make_relations("S-2", ["S-1", "S-2"])
-
-
-def test_a_work_item_waits_for_what_it_depends_on_that_is_not_completed() -> None:
-    record = {"S-1": WAITING, "S-2": Standing("backlog", False, ("S-1",))}
-    assert waiting_for("S-2", record) == [Waited("S-1", "backlog")]
-
-
-def test_a_work_item_waits_for_each_one_not_completed_with_its_bucket() -> None:
-    record = {
-        "S-1": Standing("in-progress", False),
-        "S-3": WAITING,
-        "S-2": Standing("backlog", False, ("S-1", "S-3")),
-    }
-    assert waiting_for("S-2", record) == [Waited("S-1", "in-progress"), Waited("S-3", "backlog")]
-
-
-def test_a_work_item_waits_for_nothing_once_what_it_depends_on_is_completed() -> None:
-    record = {"S-1": DONE, "S-2": Standing("backlog", False, ("S-1",))}
-    assert waiting_for("S-2", record) == []
-
-
-def test_a_work_item_that_depends_on_none_waits_for_nothing() -> None:
-    assert waiting_for("S-1", {"S-1": WAITING}) == []
-
-
-def test_a_work_item_waits_for_a_removed_one_too() -> None:
-    record = {"S-1": Standing("removed", False), "S-2": Standing("backlog", False, ("S-1",))}
-    assert waiting_for("S-2", record) == [Waited("S-1", "removed")]
 
 
 def test_a_dependency_back_on_the_item_closes_a_cycle() -> None:

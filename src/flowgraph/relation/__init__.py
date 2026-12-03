@@ -16,7 +16,6 @@ from flowgraph.relation.model import (
     depended_on_by,
     make_relations,
     superseding,
-    waiting_for,
     waits_through,
     with_depends_on,
 )
@@ -32,7 +31,6 @@ __all__ = [
     "depended_on_by",
     "make_relations",
     "superseding",
-    "waiting_for",
     "waits_through",
     "with_depends_on",
 ]

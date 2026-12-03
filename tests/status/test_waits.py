@@ -42,6 +42,11 @@ def test_a_work_item_waits_for_nothing_once_each_one_it_depends_on_is_completed(
     assert waits_for(held["S-0002"], held) == []
 
 
+def test_a_work_item_that_depends_on_nothing_waits_for_nothing() -> None:
+    held = record(row("S-0001", "backlog"))
+    assert waits_for(held["S-0001"], held) == []
+
+
 def test_a_started_work_item_waits_for_nothing() -> None:
     held = record(row("S-0001", "backlog"), row("S-0002", "started", ["S-0001"]))
     assert waits_for(held["S-0002"], held) == []

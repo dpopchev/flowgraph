@@ -7,7 +7,7 @@ realizes = 3
 complexity = "low"
 created = 2026-11-25 08:58:25+00:00
 started = 2026-12-03 09:18:20+00:00
-agent = "haiku-s0171"
+agent = "sonnet-s0171"
 
 [criterion]
 given = "a record where two knowledge lines each supersede the other, as a hand edit or a merge of two worktrees leaves them"

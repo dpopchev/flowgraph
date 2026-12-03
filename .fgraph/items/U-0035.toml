@@ -7,6 +7,7 @@ realizes = 1
 complexity = "medium"
 created = 2026-11-25 08:55:39+00:00
 started = 2026-12-03 17:27:41+00:00
+agent = "sonnet-u0035"
 
 [criterion]
 given = "main, where agent of the started, the blocked and the completed work item, verified of the completed one and superseded_by of the removed one are each a value or None (src/flowgraph/work_item/model.py)"

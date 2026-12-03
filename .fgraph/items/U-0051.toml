@@ -15,6 +15,11 @@ progress = [
     { text = "red: exit 1", noted = 2026-12-02 15:32:01+00:00, task = "T-1020" },
 ]
 
+[verified]
+answer = "yes"
+text = "run by haiku-u0051 on main at 6900b429 (merge 5e6d0217), clean tree: make wheel -> \"[DONE] wheel built: build/dist/flowgraph-0.23.0-py3-none-any.whl\"; make check -> exit 0, \"6709 passed in 611.84s\", coverage 95%, \"[DONE] all checks passed\"; git status --short empty after"
+on = 2026-12-03 07:03:44+00:00
+
 [criterion]
 given = "main ahead of v0.22.0 by landed behavior (B-0061, S-0179, B-0068, B-0062, B-0040, S-0205), with pyproject.toml and uv.lock naming 0.22.0"
 when = "make wheel is run"

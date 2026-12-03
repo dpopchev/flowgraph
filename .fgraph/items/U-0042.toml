@@ -36,13 +36,15 @@ commit = "c1fb908ea3c7a96f1cf624ee62dc4b492fa91914"
 
 [[tasks]]
 id = "T-0845"
-state = "started"
+state = "completed"
 title = "Update README.md to an overview whose list Read next links the quickstart, the guide, the reference and the specification"
 description = "FIRST PASS, written on 2026-11-25 before Phases 2 and 3 were completed: the coordinator reviews this Task before its Feature starts (U-0042, its decision of 2026-11-25). If no later line of U-0042 says its Tasks were reviewed, stop and say so. Change README.md only; plain ASCII; find the place by grep: grep -n '^Read next:' README.md (if it finds nothing, stop and say so). The list holds the items of docs/quickstart.md (S-0181) and docs/agents.md (S-0182); add, after them, - [docs/reference.md](docs/reference.md): every command of fgraph with its examples, and - [docs/domain-model.md](docs/domain-model.md): the model of the record, its item types, states and rules, the specification. Relative links: README.md is read at the top of the repository. Add lines only: a line of README.md on main that is changed or removed fails the check, whose second part is the proof of the Task before. The reader of README.md then reads, in order: what fgraph is, where to go next, the status and the parts, the install, the development and the license. Out of bounds: docs/, src/, tests/, pyproject.toml."
 check = "grep -qF '[docs/quickstart.md](docs/quickstart.md)' README.md && grep -qF '[docs/agents.md](docs/agents.md)' README.md && grep -qF '[docs/reference.md](docs/reference.md)' README.md && grep -qF '[docs/domain-model.md](docs/domain-model.md)' README.md && ! git show main:README.md | grep -vx '[[:space:]]*' | grep -vxF -f README.md -f docs/reference.md -f docs/quickstart.md -f docs/agents.md -f docs/domain-model.md | grep -q . && test \"$(wc -c < README.md)\" -le 16000"
 expected_output = "changed: README.md, its list Read next holding [docs/quickstart.md](docs/quickstart.md), [docs/agents.md](docs/agents.md), [docs/reference.md](docs/reference.md) and [docs/domain-model.md](docs/domain-model.md), each with one line of what it is for; no line README.md held is removed"
 created = 2026-11-25 10:56:45+00:00
 started = 2026-12-03 10:26:27+00:00
+completed = 2026-12-03 10:26:54+00:00
+commit = "22a33d4a7af613955a88277d5d29812e2236b86b"
 
 [[tasks]]
 id = "T-0846"

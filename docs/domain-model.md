@@ -5,6 +5,9 @@ item moves. Agreed by the developer in conversation on 2026-11-20, remark by
 remark; the open questions at the end are the agent's readings, not yet
 confirmed. It replaces the model of board 1 (`docs/board-review.md`, group 1).
 
+The commands of fgraph with their examples are `docs/reference.md`; the first
+steps are `docs/quickstart.md` and `docs/agents.md` (U-0042).
+
 ## Levels
 
 Containment is a typed `parent` reference, never inheritance: each type below
@@ -407,7 +410,7 @@ of work item. The developer said so on 2026-11-21.
   of a start run, so every refusal of a start names it, the one that holds a
   start to main among them. The rule is written once, in
   `src/flowgraph/status/next.py`, and `src/flowgraph/status/top.py` reads it. The
-  same cases as the README paragraph hold, the development off and on. The two
+  same cases as the paragraph of docs/reference.md hold, the development off and on. The two
   refusals, exit 2 and nothing written: `nothing to start: the Backlog is empty`
   and `nothing to start: no line of the Backlog can start now, fgraph status
   marks none -- fgraph start {first} says why its first line cannot`. A start

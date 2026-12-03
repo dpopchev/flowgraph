@@ -9,6 +9,9 @@ complexity = "low"
 created = 2026-12-03 12:30:06+00:00
 started = 2026-12-03 12:30:15+00:00
 agent = "haiku-u0053"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-03 12:30:36+00:00, task = "T-1026" },
+]
 
 [criterion]
 given = "main ahead of v0.23.0 by landed behavior (F-0033, F-0037), with pyproject.toml and uv.lock naming 0.23.0"
@@ -17,9 +20,12 @@ then = "the wheel it builds is named for the version 0.24.0, and make check pass
 
 [[tasks]]
 id = "T-1026"
-state = "backlog"
+state = "completed"
 title = "Set the version of pyproject.toml and of flowgraph in uv.lock -> 0.24.0"
 description = "Two files change and no other: pyproject.toml and uv.lock. In pyproject.toml the one line grep -n '^version = ' prints becomes version = \"0.24.0\". In uv.lock the version line right under the line name = \"flowgraph\" (grep -n -A1 '^name = \"flowgraph\"' uv.lock) becomes version = \"0.24.0\": run uv lock and see with git diff that it changed that one line alone; if it changes any other line, undo it with git checkout of uv.lock, make the one edit by hand with Edit, and say so. No source file, no test and no doc changes. make tag-version is refused after this change until v0.24.0 is tagged (S-0180): that is expected and not part of the check; make check does not run it. Red: the check exits 1 before the edit."
 check = "grep -q '^version = \"0.24.0\"' pyproject.toml && grep -A1 '^name = \"flowgraph\"' uv.lock | grep -q '^version = \"0.24.0\"'"
 expected_output = "changed: pyproject.toml and uv.lock name the version 0.24.0 for flowgraph; no other line of either changes"
 created = 2026-12-03 12:30:13+00:00
+started = 2026-12-03 12:30:32+00:00
+completed = 2026-12-03 12:45:11+00:00
+commit = "283fead056a777e0d0bc5b7c42be8ff24a418c3d"

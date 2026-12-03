@@ -53,3 +53,8 @@ mark = "standing"
 supersedes = [
     "U-0022#2",
 ]
+
+[[progress]]
+text = "red: exit 1 (grep for waits_for import in relation/depends.py fails; the 117 tests before it pass)"
+noted = 2026-12-03 15:53:57+00:00
+task = "T-0839"

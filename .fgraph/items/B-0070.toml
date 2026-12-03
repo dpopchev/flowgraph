@@ -24,6 +24,16 @@ check = "uv run pytest tests/functional/test_sync.py -q -p no:cacheprovider -k U
 expected_output = "changed: the refusal of sync_branch in src/flowgraph/development/sync.py ends -- commit the Task's work, or block the Task first (fgraph block T-nnnn --reason TEXT --waiting-on TEXT), then sync; tests/functional/test_sync.py states that message in test_sync_is_refused_naming_the_file and in the endswith of test_the_change_is_still_there"
 created = 2026-12-03 16:22:01+00:00
 
+[[tasks]]
+id = "T-1036"
+state = "backlog"
+title = "Add a test to tests/functional/test_sync.py that a refused sync leaves the stash empty -> sync never uses the stash every worktree shares"
+description = "Drafted on 2026-12-03 by read-only subagent sonnet-b0071 and agreed by the developer (agree-all). A guard: the behavior already holds on main (grep -rn stash src finds no use), so the test passes on its first run; it keeps the decision of 2026-12-03 on B-0070 that sync never uses the stash every worktree shares. One file: tests/functional/test_sync.py, no source change. Use the existing refused fixture of class TestAnUncommittedChange; one assert: git(worktree, 'stash', 'list') == '' (through the subprocess helper the file already uses). Before the test exists the check exits 5 (no test selected). Existing tests: none changes. Out of bounds: every file under src/, every other test, the docs."
+check = "uv run pytest tests/functional/test_sync.py -q -p no:cacheprovider -k stash"
+guard = true
+expected_output = "changed: tests/functional/test_sync.py holds, in class TestAnUncommittedChange, a test that after the refused sync git stash list in the worktree prints nothing"
+created = 2026-12-03 16:22:06+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "The developer decided on 2026-12-03 (agree, Q2): fgraph sync in a worktree with uncommitted work refuses, naming the way -- commit the Task's work or block the Task first -- and never uses the stash every worktree shares. Carrying the work across the merge is not done. Its expected is read in this sense (criterion 3 of F-0042)."

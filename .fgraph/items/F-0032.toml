@@ -24,3 +24,8 @@ noted = 2026-11-30 13:01:11+00:00
 supersedes = [
     "F-0032#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-03 (small-first): once U-0035 lands, U-0032 of F-0030 is reviewed and runs first; the Tasks of U-0038 are written again for the answer of Q-0004 meanwhile, by a read-only subagent, and shown to the developer before it starts; U-0019, which rewires the imports of every subpackage, runs later and alone, when no other code lane runs."
+noted = 2026-12-03 20:19:34+00:00

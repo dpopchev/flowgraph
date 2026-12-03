@@ -11,6 +11,11 @@ completed = 2026-12-03 17:27:40+00:00
 agent = "haiku-u0036"
 commit = "521b4986"
 
+[verified]
+answer = "yes"
+text = "Run on main by read-only subagent haiku-u0036 on 2026-12-03 at 139d2e7e (the merge 521b4986 of U-0036 plus 40 later commits, U-0012 and Q-0004 among them): make check exit 0, 6864 passed in 15m41s, all checks passed; the byte probe of T-0760 (every work item file of .fgraph read and written back with tomli_w) printed 0 differing files; grep '^Replied = Reply | NoReply' src/flowgraph/criterion/model.py finds line 47, so Decision.answer and Answer.answer are a Replied that says whether the Spike was answered. The subagent's wider grep 'answer: Reply | None' matched line 156, the parameter of make_decision, which T-0760 keeps by the decision U-0036#3 (None there is an answer not given on the command line) and which returns Decision(text, NO_REPLY if answer is None else answer) -- read by the coordinator at lines 156-165: no field of a Decision or an Answer holds None."
+on = 2026-12-03 20:37:39+00:00
+
 [criterion]
 given = "main, where the answer of Decision and that of Answer of src/flowgraph/criterion/model.py are each a Reply or None"
 when = "make check runs"

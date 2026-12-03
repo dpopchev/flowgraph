@@ -45,7 +45,7 @@ from flowgraph.work_item import (
     WorkItemState,
     work_item_id_text,
 )
-from flowgraph.work_item.agent import make_agent
+from flowgraph.work_item.agent import NO_AGENT, make_agent
 from flowgraph.work_item.handed import handed_work_item
 
 
@@ -150,7 +150,7 @@ def start_feature_item(
     check_agent_limit(named, agent, store.find_work_item_rows, config)
     held = store.load_work_item(first)
     branch = make_slug(slug) if slug is not None else slug_of_title(held.title)
-    handed = None if agent is None else make_agent(agent)
+    handed = NO_AGENT if agent is None else make_agent(agent)
     try:
         begun = handed_work_item(work_item.started_work_item(held, on), handed)
     except NoTaskError as error:

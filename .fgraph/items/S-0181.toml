@@ -70,3 +70,8 @@ mark = "open"
 kind = "decision"
 text = "The developer accepted on 2026-12-03 (accept-all) the review of the first-pass Tasks, made against main at 52db019d by opus-f0037: T-0831, T-0833 and T-0834 amended. The page runs with the development on, in one shell (script and split of page_commands.py), 19 commands, at most 100 lines, S-0001 landed and verified; the word tests/ is taken out of the description of T-0831, which the start read as naming every test file; the count of commands is the bound, no time; test_page_commands.py kept, marked view; make install stays in README.md, Use."
 noted = 2026-12-03 07:54:17+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "From the hand-back of sonnet-s0181 on 2026-12-03: hello.sh tracked on main and the S-0001 line governing it, left by the probe of 2026-12-02, were found again; already filed as U-0052 and the finding on S-0001 of 2026-12-03, not filed twice; the fgraph add the lane was refused is B-0075. The test of the quickstart runs in a temporary directory and is unaffected."
+noted = 2026-12-03 10:09:57+00:00

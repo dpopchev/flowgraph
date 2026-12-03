@@ -40,3 +40,12 @@ kind = "finding"
 text = "Open at the review of its first-pass Tasks, from their draft of 2026-11-25: (1) The shape: NoReply as a value of the answer is the smaller change. The other reading splits Answer into Answer, always with a Reply, and a variant AnsweredBefore of Criterion. Every match over Criterion (STATES, criterion_parts, settled, amend.py _amended_criterion and PARTS, verify.py _expected_of, criterion/run.py run_line) would gain a case. Which does the developer mean by a type that says whether the Spike was answered? (2) A Decision with NoReply is still built for a decision given without its answer. A completion must keep its refusal words and their order (a Story completed with --decision and no --answer says it takes no decision, before any answer is asked). So make_decision cannot refuse it earlier without changing what fgraph complete prints. (3) src/flowgraph/criterion/model.py goes from 231 to about 243 of the 250 lines make lines holds, and U-0037 adds about 3 more (OpenCriterion). A later Feature that grows it will need a split. (4) This record holds no Spike file completed before the answer was taken: both completed Spike files with a decision hold an answer. So the byte probe does not exercise NoReply on a file; tests/work_item/test_work_item_answer.py test_a_file_holding_a_decision_and_no_answer_is_read_as_before does."
 noted = 2026-11-25 09:33:46+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer agreed on 2026-12-03 (agree) the review of the first-pass Tasks of U-0036, made by read-only subagent sonnet-u0036 against main at 3246dd65: its Tasks are reviewed. T-0760 kept, amended: item/file.py is 214 lines. T-0761 kept, amended: the row of the table of docs/domain-model.md that says a Spike completed before the answer was taken lacks one is made true too. Both checks fail on main, for the right reason. The open finding answered: (1) NoReply as a value of the answer; (2) make_decision builds Decision(text, NO_REPLY), the refusals of a completion kept; (3) model.py at about 243 of 250 lines, no split now; (4) no new test, tests/work_item/test_work_item_answer.py covers the old file. U-0036 runs before U-0035, in parallel with U-0012 and U-0022, which name none of its source files."
+noted = 2026-12-03 13:52:34+00:00
+mark = "standing"
+supersedes = [
+    "U-0036#2",
+]

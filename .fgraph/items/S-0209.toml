@@ -40,3 +40,12 @@ description = "Changes src/flowgraph/mcp/tools.py and the new tests/mcp/tools/te
 check = "uv run pytest tests/mcp/tools/test_goal_several.py"
 expected_output = "the MCP tool goal takes several Feature ids and returns the one /goal line the CLI prints; tests/mcp/tools/test_goal_several.py proves it"
 created = 2026-12-03 07:20:32+00:00
+
+[[tasks]]
+id = "T-1024"
+state = "backlog"
+title = "Say the several ids in the goal passage of the docs -> README.md and docs/domain-model.md name fgraph goal ID [ID ...]"
+description = "Changes README.md and docs/domain-model.md."
+check = "grep -q 'fgraph goal ID \\[ID' README.md"
+expected_output = "README.md and docs/domain-model.md name the usage fgraph goal ID [ID ...]"
+created = 2026-12-03 07:20:33+00:00

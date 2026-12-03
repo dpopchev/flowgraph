@@ -50,9 +50,6 @@ COMPLETE = ["complete", "S-0001"]
 BRIEF = ["brief", "S-0001"]
 BRIEF_JSON = ["brief", "S-0001", "--format", "json"]
 HEADING = "Superseded since its start"
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="S-0172: a brief says nothing of a line superseded since the start"
-)
 
 
 @dataclass(frozen=True)
@@ -113,19 +110,16 @@ def test_the_brief_of_a_started_record_exits_0(tmp_path: Path) -> None:
     assert runs(tmp_path, (BRIEF, LATER)).status == 0
 
 
-@XFAIL
 def test_the_brief_tells_the_line_superseded_since_the_start(tmp_path: Path) -> None:
     started(tmp_path)
     assert f"{HEADING}\n  S-0001#1 superseded by S-0001#2 on 2026-01-03\n" in brief_out(tmp_path)
 
 
-@XFAIL
 def test_the_section_comes_right_after_governed_by(tmp_path: Path) -> None:
     started(tmp_path)
     assert f"Governed by\n  decision  2026-01-03  S-0001  {NEW}\n{HEADING}\n" in brief_out(tmp_path)
 
 
-@XFAIL
 def test_the_json_brief_holds_the_superseded_line(tmp_path: Path) -> None:
     started(tmp_path)
     document = json.loads(runs(tmp_path, (BRIEF_JSON, LATER)).out)

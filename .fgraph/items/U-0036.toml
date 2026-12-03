@@ -60,3 +60,8 @@ supersedes = [
 text = "red: exit 1 (the grep of Replied = Reply | NoReply fails on main; the pytest part passes, 719 passed; the byte probe prints 0)"
 noted = 2026-12-03 15:54:01+00:00
 task = "T-0760"
+
+[[progress]]
+text = "red: exit 1 (grep of 'never a missing one (U-0036)' and NoReply fails on main)"
+noted = 2026-12-03 16:32:28+00:00
+task = "T-0761"

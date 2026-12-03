@@ -70,3 +70,8 @@ mark = "open"
 kind = "decision"
 text = "The developer accepted on 2026-12-03 (accept-all) the review of the first-pass Tasks, made against main at 52db019d by opus-f0033: T-0767 kept, T-0768 kept, T-0769 kept, as written; all 85 cells give on main today the next state or the line their Task lists. The open finding answered: no docs Task; the tables at the level of the model; today's words stated, no Bug filed; the started state with its Task completed; the repeated tests kept."
 noted = 2026-12-03 07:54:28+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "From the hand-back of sonnet-u0040 on 2026-12-03: the red of each Task was exit 4 (the file absent), for T-0767 by moving the written file away and back; the experiments the descriptions ask for after the red (delete one cell and see the product test fail, change one line and see its cell fail) were not run, the lane reading them as covered by the product test and the exact-line match by construction. The checks passed; make check green three times (6745, 6771, 6797 passed)."
+noted = 2026-12-03 08:52:42+00:00

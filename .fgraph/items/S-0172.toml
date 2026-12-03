@@ -11,6 +11,11 @@ completed = 2026-12-03 09:18:20+00:00
 agent = "sonnet-s0172"
 commit = "b00941e1"
 
+[verified]
+answer = "yes"
+text = "Run on main at 09e15f93 (b00941e1 an ancestor) in a throwaway record: S-0001 started with T-0001 naming src/gate.py, S-0001#1 governing it, then S-0001#2 noted 2 s after the start with --supersedes S-0001#1. fgraph brief S-0001 printed 'Superseded since its start' / '  S-0001#1 superseded by S-0001#2 on 2026-12-03'; --format json and the tool brief of fgraph mcp gave superseded [{new S-0001#2, noted 2026-12-03T09:19:15+00:00, old S-0001#1}]; a work item in Backlog printed no such section and superseded []. Exit 0 each."
+on = 2026-12-03 09:19:50+00:00
+
 [criterion]
 given = "a started work item whose Task names a file a knowledge line governs, and a later line noted after its start that supersedes that line"
 when = "its agent reads its brief"

@@ -28,7 +28,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0181: docs/quickstart.md does not exist")
 
 
 @dataclass(frozen=True)
@@ -99,39 +98,32 @@ def ran(tmp_path_factory: pytest.TempPathFactory) -> Ran:
     return Ran(path, environ, page, list(zip(found, outcomes, strict=False)))
 
 
-@XFAIL
 def test_the_commands_each_exit_0(ran: Ran) -> None:
     assert [o.status for _, o in ran.ran] == [0] * COMMANDS
 
 
-@XFAIL
 def test_the_page_says_how_many_commands_it_has(ran: Ran) -> None:
     assert f"{COMMANDS} commands" in ran.page
 
 
-@XFAIL
 def test_the_term_greeting_is_registered(ran: Ran) -> None:
     lines = ran.cli("terms").out.splitlines()
     start = lines.index("project (1)") + 1 if "project (1)" in lines else len(lines)
     assert [line.split()[0] for line in lines[start:] if line.strip()][:1] == ["greeting"]
 
 
-@XFAIL
 def test_a_knowledge_line_governs_hello_sh(ran: Ran) -> None:
     assert ran.json("about", "hello.sh")["governed_by"][0]["governs"] == ["hello.sh"]
 
 
-@XFAIL
 def test_the_work_item_is_completed(ran: Ran) -> None:
     assert ran.json("show", "S-0001")["bucket"] == "completed"
 
 
-@XFAIL
 def test_its_closing_is_answered_yes(ran: Ran) -> None:
     assert ran.json("show", "S-0001")["verified"]["answer"] == "yes"
 
 
-@XFAIL
 def test_main_holds_one_merge_the_landing(ran: Ran) -> None:
     done = subprocess.run(
         ["git", "log", "--merges", "--oneline", "main"],

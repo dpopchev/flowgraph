@@ -26,7 +26,7 @@ from flowgraph.record import DEVELOPMENT_ENABLED, Config, Now
 from flowgraph.record.store import KINDS, Store
 from flowgraph.task import TaskId, task_id_text
 from flowgraph.work_item import WorkItemId, parse_work_item_id, work_item_id_text
-from flowgraph.work_item.agent import AgentError, make_agent
+from flowgraph.work_item.agent import NO_AGENT, AgentError, make_agent
 
 
 def load_holder(store: Store) -> work_item.LoadHolder:
@@ -58,7 +58,7 @@ def start_item(
         case WorkItemId() as item_id:
             title = store.load_work_item(item_id).title
             named = make_slug(slug) if slug is not None else slug_of_title(title)
-            handed = None if agent is None else make_agent(agent)
+            handed = NO_AGENT if agent is None else make_agent(agent)
             work_item.start_work_item(
                 item_id=item_id,
                 load_work_item=store.load_work_item,

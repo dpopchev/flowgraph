@@ -3,8 +3,8 @@
 from dataclasses import replace
 from typing import assert_never
 
-from flowgraph.task import BlockedError, CompletedAlreadyError, NotStartedError
-from flowgraph.work_item.agent import Agent
+from flowgraph.task import NotStartedError, completed_already, unblock_first
+from flowgraph.work_item.agent import Agent, Handed
 from flowgraph.work_item.id import WorkItemId, work_item_id_text
 from flowgraph.work_item.model import (
     BlockedWorkItem,
@@ -19,8 +19,8 @@ from flowgraph.work_item.model import (
 )
 
 
-def handed_work_item(started: StartedWorkItem, agent: Agent | None) -> StartedWorkItem:
-    """The started work item handed to the agent; as it was when there is none."""
+def handed_work_item(started: StartedWorkItem, agent: Handed) -> StartedWorkItem:
+    """The started work item handed to the agent, or to none."""
     return replace(started, agent=agent)
 
 
@@ -37,9 +37,9 @@ def handed_over(item: WorkItemState, agent: Agent) -> StartedWorkItem:
             named = work_item_id_text(item.id)
             raise NotStartedError(f"{named} is in Backlog: its start names the agent with --agent")
         case BlockedWorkItem():
-            raise BlockedError(f"{work_item_id_text(item.id)} is blocked: unblock it first")
+            raise unblock_first(work_item_id_text(item.id))
         case CompletedWorkItem():
-            raise CompletedAlreadyError(f"{work_item_id_text(item.id)} is completed already")
+            raise completed_already(work_item_id_text(item.id))
         case RemovedWorkItem():
             raise RemovedAlreadyError(item.id)
         case _ as unreachable:

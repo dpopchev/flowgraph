@@ -20,6 +20,18 @@ class Agent:
     name: str
 
 
+@dataclass(frozen=True)
+class NoAgent:
+    """A work item handed to no agent: none is a value of its agent, not a missing one."""
+
+
+# The one value of no agent.
+NO_AGENT = NoAgent()
+
+# The agent a started, blocked or completed work item is handed to, or none.
+Handed = Agent | NoAgent
+
+
 class AgentError(ValueError):
     """A text that is no agent, or an agent named where a start takes none."""
 
@@ -33,9 +45,9 @@ def make_agent(text: str) -> Agent:
     return Agent(text)
 
 
-def agent_written(text: str) -> Agent | None:
-    """The agent a file holds as text; none for the empty text a work item without one holds."""
-    return make_agent(text) if text else None
+def agent_written(text: str) -> Handed:
+    """The agent a file holds as text; NO_AGENT for the empty text a work item without one holds."""
+    return make_agent(text) if text else NO_AGENT
 
 
 def check_agent_taken(

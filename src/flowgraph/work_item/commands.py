@@ -10,7 +10,7 @@ from flowgraph.criterion import Criterion
 from flowgraph.knowledge import UNMARKED, KnowledgeKind, KnowledgeLine, Mark, make_knowledge_line
 from flowgraph.parent import NO_CRITERION, STANDALONE, Parent, Realizes
 from flowgraph.record import Now
-from flowgraph.work_item.agent import Agent
+from flowgraph.work_item.agent import NO_AGENT, Handed
 from flowgraph.work_item.amend import Amendment, CheckMove, CheckRealizes, amended_work_item
 from flowgraph.work_item.complexity import Complexity
 from flowgraph.work_item.handed import handed_work_item
@@ -133,7 +133,7 @@ def start_work_item(
     load_work_item: LoadWorkItem,
     save_work_item: SaveWorkItem,
     now: Now,
-    agent: Agent | None = None,
+    agent: Handed = NO_AGENT,
 ) -> None:
     """Start the work item of that id now, handed to the agent when one is given, and save it.
 

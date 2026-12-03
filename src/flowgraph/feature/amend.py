@@ -31,7 +31,7 @@ from flowgraph.item.id import is_task_id, parse_amended_id
 from flowgraph.knowledge import KnowledgeLine
 from flowgraph.parent import feature_id_text, parse_feature_id
 from flowgraph.record.store import Store
-from flowgraph.task import CompletedAlreadyError
+from flowgraph.task import completed_already
 from flowgraph.work_item import (
     Amendment,
     NoPartError,
@@ -105,7 +105,7 @@ def amended_feature(
             amended = _rewritten(feature, amendment)
             return amended if deviation is None else noted_feature(amended, deviation)
         case CompletedFeature():
-            raise CompletedAlreadyError(f"{named} is completed already")
+            raise completed_already(named)
         case RemovedFeature():
             raise FeatureRemovedError(feature.id)
         case _ as unreachable:

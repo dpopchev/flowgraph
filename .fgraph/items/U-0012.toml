@@ -11,6 +11,11 @@ completed = 2026-12-03 20:03:40+00:00
 agent = "haiku-u0012"
 commit = "c6774247"
 
+[verified]
+answer = "yes"
+text = "Run on main by read-only subagent haiku-u0012 on 2026-12-03 at f0a915ae (the merge c6774247 of U-0012 plus one record-only commit): grep -c 'parts_of(feature)' src/flowgraph/feature/moves.py prints 5; grep of feature.(title|description|criteria|created|knowledge|about) in moves.py exit 1, so no move names a part a Feature holds in every state and a new part is written into FeatureParts and parts_of alone; tests/feature/test_feature_parts.py 3 passed (its guard ties FeatureParts to the fields the five states share); make check exit 0, 6864 passed in 14m15s, all checks passed."
+on = 2026-12-03 20:20:03+00:00
+
 [criterion]
 given = "main, where each move of a Feature rebuilds its state by naming every field"
 when = "a Feature gains a field, as its knowledge lines in S-0064"

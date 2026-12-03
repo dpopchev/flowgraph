@@ -6,13 +6,14 @@ from typing import assert_never
 
 from flowgraph.criterion import Answer, Decision, Evidence, settled
 from flowgraph.task import (
-    BlockedError,
-    CompletedAlreadyError,
     NoTaskError,
-    NotStartedError,
     StartedAlreadyError,
     all_completed,
+    completed_already,
+    in_backlog,
+    unblock_first,
 )
+from flowgraph.work_item.handed import agent_text
 from flowgraph.work_item.id import work_item_id_text
 from flowgraph.work_item.model import (
     BlockedWorkItem,
@@ -28,6 +29,7 @@ from flowgraph.work_item.state import state_name
 from flowgraph.work_item.verification import (
     TAKES,
     NotVerifiableError,
+    NoVerification,
     Verdict,
     VerifiedAlreadyError,
     make_verification,
@@ -43,7 +45,7 @@ def still_open(item: WorkItemState) -> OpenWorkItem:
         case WorkItem() | StartedWorkItem() | BlockedWorkItem():
             return item
         case CompletedWorkItem():
-            raise CompletedAlreadyError(f"{work_item_id_text(item.id)} is completed already")
+            raise completed_already(work_item_id_text(item.id))
         case RemovedWorkItem():
             raise RemovedAlreadyError(item.id)
         case _ as unreachable:
@@ -79,12 +81,13 @@ def started_work_item(item: WorkItemState, on: datetime) -> StartedWorkItem:
                 progress=item.progress,
             )
         case StartedWorkItem():
-            holder = f": {item.agent.name} holds it" if item.agent is not None else ""
+            name = agent_text(item)
+            holder = f": {name} holds it" if name else ""
             raise StartedAlreadyError(f"{work_item_id_text(item.id)} is started already{holder}")
         case BlockedWorkItem():
-            raise BlockedError(f"{work_item_id_text(item.id)} is blocked: unblock it first")
+            raise unblock_first(work_item_id_text(item.id))
         case CompletedWorkItem():
-            raise CompletedAlreadyError(f"{work_item_id_text(item.id)} is completed already")
+            raise completed_already(work_item_id_text(item.id))
         case RemovedWorkItem():
             raise RemovedAlreadyError(item.id)
         case _ as unreachable:
@@ -104,7 +107,7 @@ def completed_work_item(
     """
     match item:
         case WorkItem():
-            raise NotStartedError(f"{work_item_id_text(item.id)} is in Backlog: start it first")
+            raise in_backlog(work_item_id_text(item.id))
         case StartedWorkItem():
             done = all_completed(item.tasks, work_item_id_text(item.id))
             return CompletedWorkItem(
@@ -127,9 +130,9 @@ def completed_work_item(
                 progress=item.progress,
             )
         case BlockedWorkItem():
-            raise BlockedError(f"{work_item_id_text(item.id)} is blocked: unblock it first")
+            raise unblock_first(work_item_id_text(item.id))
         case CompletedWorkItem():
-            raise CompletedAlreadyError(f"{work_item_id_text(item.id)} is completed already")
+            raise completed_already(work_item_id_text(item.id))
         case RemovedWorkItem():
             raise RemovedAlreadyError(item.id)
         case _ as unreachable:
@@ -150,7 +153,7 @@ def verified_work_item(
     match item:
         case CompletedWorkItem(criterion=Answer()):
             raise NotVerifiableError(f"{named} is a Spike: {TAKES}")
-        case CompletedWorkItem(verified=None):
+        case CompletedWorkItem(verified=NoVerification()):
             return replace(item, verified=make_verification(answer, text, on))
         case CompletedWorkItem():
             raise VerifiedAlreadyError(f"{named} is verified already")

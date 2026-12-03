@@ -2,7 +2,8 @@
 
 A relation is checked at the write by the command that makes it; a file edited by hand or merged
 can still name an id or a term that is not in the record, or close a cycle of what depends on what
-or of one kind between terms. This reads every edge of the record as plain data, those of
+or of one kind between terms, or close a cycle of the knowledge lines that supersede one another.
+This reads every edge of the record as plain data, those of
 `flowgraph.graph` and the terms its knowledge lines are about, and refuses the first that is
 broken, naming the file that holds it. A relation that names a work item the write would refuse
 is broken too: an amends of a work item that is not completed. It reads and writes nothing else.
@@ -118,12 +119,13 @@ def check_relations(record: Path, store: Store, elsewhere: Elsewhere) -> None:
     item one holds is not a missing id. Raises RelationReadError with one line, the file that
     holds the relation first, for the first relation in the order of its kind and its ends that
     names an id or a term the record does not hold, or an amends of a work item not completed,
-    then for the first cycle; nothing is written.
+    then for the first cycle; the cycle of supersedes is checked last (S-0171). Nothing is written.
     """
     nodes, edges = nodes_and_edges(store)
     kinds = {str(node["id"]): str(node["kind"]) for node in nodes}
     buckets = {str(node["id"]): node["bucket"] for node in nodes}
-    lines = [("about", entry.item, term) for entry in collected(store) for term in entry.about]
+    entries = collected(store)
+    lines = [("about", entry.item, term) for entry in entries for term in entry.about]
     named = sorted({edge for edge in [*edges, *lines] if edge[0] in ENDS})
     for edge in named:
         refused = _names(edge, kinds, buckets, elsewhere)
@@ -138,3 +140,10 @@ def check_relations(record: Path, store: Store, elsewhere: Elsewhere) -> None:
         if cycle is not None:
             path = _file_of(record, cycle[0], kinds)
             raise RelationReadError(f"{path}: {kind} closes a cycle: {' -> '.join(cycle)}")
+    supersedes = {
+        entry.ref: list(entry.supersedes) for entry in entries if entry.ref and entry.supersedes
+    }
+    cycle = find_cycle(supersedes)
+    if cycle is not None:
+        path = _file_of(record, cycle[0].partition("#")[0], kinds)
+        raise RelationReadError(f"{path}: supersedes closes a cycle: {' -> '.join(cycle)}")

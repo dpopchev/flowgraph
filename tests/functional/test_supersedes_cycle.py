@@ -27,9 +27,6 @@ BUILT = [
     ["note", "S-0002", "--finding", "a third line", "--supersedes", "S-0001#1"],
     ["note", "F-0001", "--finding", "a line of the feature"],
 ]
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="S-0171: no check reads the supersedes of the knowledge lines"
-)
 
 
 def fgraph(argv: list[str], cwd: Path) -> tuple[int, str]:
@@ -98,28 +95,24 @@ CYCLES = [
         WITHIN,
         "S-0001#1 -> S-0001#2 -> S-0001#1",
         "items/S-0001.toml",
-        marks=XFAIL,
         id="within-an-item",
     ),
     pytest.param(
         BETWEEN,
         "S-0001#1 -> S-0002#1 -> S-0001#1",
         "items/S-0001.toml",
-        marks=XFAIL,
         id="between-items",
     ),
     pytest.param(
         WITH_FEATURE,
         "F-0001#1 -> S-0001#2 -> F-0001#1",
         "items/F-0001.toml",
-        marks=XFAIL,
         id="with-a-feature",
     ),
     pytest.param(
         ITSELF,
         "S-0001#1 -> S-0001#1",
         "items/S-0001.toml",
-        marks=XFAIL,
         id="itself",
     ),
 ]
@@ -146,7 +139,6 @@ WITHIN_READS = [
 
 
 @pytest.mark.parametrize("argv", WITHIN_READS)
-@XFAIL
 def test_each_read_of_a_cycle_within_an_item_exits_with_two_naming_the_file_and_the_cycle(
     argv: list[str], record: Path
 ) -> None:
@@ -161,7 +153,6 @@ def test_each_read_of_a_cycle_within_an_item_exits_with_two_naming_the_file_and_
     )
 
 
-@XFAIL
 def test_a_write_of_a_record_with_a_cycle_within_an_item_leaves_every_file_as_it_was(
     record: Path,
 ) -> None:

@@ -7,6 +7,9 @@ complexity = "medium"
 created = 2026-11-25 08:56:43+00:00
 started = 2026-12-03 17:08:43+00:00
 agent = "sonnet-q0004"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-03 17:26:50+00:00 },
+]
 
 [criterion]
 hypothesis = "Can the five reactions fgraph decides inside a command of another aggregate -- the Feature completed by its last work item, the next work item started, the first work item started with its Feature, the Bug filed by a closing answered no, the work items removed with their Feature -- each be returned by its move as a value and run at one boundary, every command printing and committing what it does today?"

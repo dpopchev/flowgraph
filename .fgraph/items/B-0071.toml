@@ -2,6 +2,8 @@ id = "B-0071"
 state = "backlog"
 title = "Cut the changes of other Tasks of its work item fgraph commit T-nnnn puts in the commit of one Task from every one to none"
 description = "Found by the lane sonnet-s0205 on 2026-12-02. Seen while a blocked Task (T-1015) left uncommitted work in the worktree and a new Task (T-1018) was worked before it. B-0062 (verified 2026-12-02) holds the commit to what the brief names; this asks the Task's files. Its Tasks are written when it is ordered."
+parent = "F-0042"
+realizes = 4
 about = [
     "task",
     "development",
@@ -14,8 +16,32 @@ filed_during = "S-0205"
 observed = "On 2026-12-02 in the worktree of S-0205, mcp__fgraph__commit T-1018 (its description naming tests/functional/test_status_limits_started.py alone) made commit 4a07a991 holding that file and the uncommitted changes of T-1015 too -- src/flowgraph/parser/command.py, parser/views.py, status/next.py, status/view.py and watch_shell.py -- since fgraph commit takes every change the brief of the work item names, not those its Task names; the one guard was a refusal of an untracked file no Task names"
 expected = "fgraph commit T-nnnn commits the changes of the files its Task names alone, or refuses naming the changed files of the work item its Task does not name, so the commit of one Task holds no change of another"
 
+[[tasks]]
+id = "T-1033"
+state = "backlog"
+title = "Add a test to tests/functional/test_commit_task.py for a description that says src/: in prose -> its refusal of src/other.py, under a strict xfail"
+description = "Drafted on 2026-12-03 by read-only subagent sonnet-b0071 and agreed by the developer (agree-all). One file: tests/functional/test_commit_task.py (209 lines on 2026-12-03), no source change. Cause, probed on main 2026-12-03: path_words of src/flowgraph/development/named_files.py strips a trailing : and ., so the prose word src/: becomes the directory word src/, and a file under src/ passes as named; the description of T-1018 said 'uncommitted change of T-1015 under src/: do not touch it', which swept the src/ files of T-1015 into its commit. Add to class TestTheCommitRefused one test built on started_task(tmp_path, 'changed: tests/named.py', description='One file: tests/named.py. The change of T-1015 under src/: do not touch it. Out of bounds: every file but this one.') and changed(worktree, 'tests/named.py', 'src/other.py'); assert last(commit(worktree, *MESSAGE)) == (2, ['fgraph: error: T-0001 cannot commit: its brief does not name src/other.py -- nothing is committed; take each back or have the brief name it']) (take the exact words from the existing refusal test of the file). XFAIL = pytest.mark.xfail(strict=True, reason='B-0071: a prose word src/: names the directory src/'). Red first: before the change the check exits 1 on its grep; see the test fail under --runxfail on exit 0 against 2. Existing tests: the others of the file stay as they are and pass. Out of bounds: every file under src/, every other test, the docs."
+check = "uv run pytest tests/functional/test_commit_task.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_commit_task.py"
+expected_output = "changed: tests/functional/test_commit_task.py states that a Task whose description reads The change of T-1015 under src/: do not touch it. refuses fgraph commit when src/other.py changed beside the named tests/named.py, with the last line fgraph: error: T-0001 cannot commit: its brief does not name src/other.py -- nothing is committed; take each back or have the brief name it; the test carries a strict xfail naming B-0071"
+created = 2026-12-03 16:21:50+00:00
+
+[[tasks]]
+id = "T-1034"
+state = "backlog"
+title = "Read a directory word of two segments or more as naming its files in src/flowgraph/development/named_files.py -> a bare src/: in prose names nothing"
+description = "Drafted on 2026-12-03 by read-only subagent sonnet-b0071 and agreed by the developer (agree-all): the fix is (a) of its draft, a directory word of two segments or more. Three files. src/flowgraph/development/named_files.py (105 lines; grep -n 'directories =' finds the line): directories = tuple(word for word in words if word.endswith('/') and '/' in word[:-1]). The test file of files_not_named under tests/development/named_files/ (ls it first; the one holding the files_not_named tests; if there is none, stop and say so): two tests, one assert each, a bare src/ names no file of src/, src/flowgraph/ names src/flowgraph/x.py. tests/functional/test_commit_task.py: remove the XFAIL mark of the previous Task. check_files_named at fgraph complete reads the same function, so the fix covers both. Red first: write the two unit tests, see the bare src/ one fail, then the change. Existing tests: if a case that relies on a bare top-level directory word such as tests/ naming its files fails, stop and say which; do not edit it. Out of bounds: src/flowgraph/development/commit_task.py, every other file, the docs."
+check = "uv run pytest tests/functional/test_commit_task.py tests/development/named_files tests/functional/test_complete_commit_held.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_commit_task.py"
+expected_output = "changed: src/flowgraph/development/named_files.py keeps as directories only the words that end in / and hold a / before it (src/flowgraph/ yes, src/ no), for fgraph commit and for the check of fgraph complete alike; a unit test beside the existing tests of files_not_named states that a bare src/ names no file of src/ and src/flowgraph/ names its files; the xfail mark of the previous Task is removed"
+created = 2026-12-03 16:21:55+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open, from the second hand-back of sonnet-s0205 on 2026-12-02: mcp__fgraph__commit T-1019 refused (\"its brief does not name tests/functional/test_status_limits_started.py\") while the uncommitted changes of T-1015 were in the worktree, where the commit of T-1018 earlier swept the changes of T-1015 in. Which files a Task's commit takes or refuses -- those of the Task, of the work item, tracked or untracked -- is to be probed before the Tasks of B-0071 are written."
 noted = 2026-12-02 14:14:23+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer agreed on 2026-12-03 (agree-all) the Tasks of B-0071 drafted by read-only subagent sonnet-b0071, which answers its open finding B-0071#1: path_words of development/named_files.py strips a trailing colon, so the prose word src/: of T-1018 became the directory src/ and swept the src/ files of T-1015 into its commit (reproduced on main). The fix chosen: a directory word names its files only with two segments or more (src/flowgraph/ yes, src/ no), for commit and complete alike. T-1033 the red test, T-1034 the fix."
+noted = 2026-12-03 16:22:39+00:00
+mark = "standing"

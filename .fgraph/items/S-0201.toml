@@ -2,6 +2,8 @@ id = "S-0201"
 state = "backlog"
 title = "Raise the frames of fgraph watch that say where the record they read is from none to every one"
 description = "From the developer's request of 2026-12-01 (inbox note, item 7). Its Tasks are written when it is ordered."
+parent = "F-0043"
+realizes = 4
 complexity = "low"
 created = 2026-12-01 16:04:54+00:00
 

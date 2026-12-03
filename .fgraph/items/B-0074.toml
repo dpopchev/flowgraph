@@ -2,6 +2,8 @@ id = "B-0074"
 state = "backlog"
 title = "Cut the supersedes of a knowledge line that name no line of the record, which fgraph lets pass, from every one to none"
 description = "Filed on the word of the developer of 2026-12-03 (accept-all), from point 1 of the open finding of S-0171: kept apart from S-0171, whose Then is the cycle. Its Tasks are written when it is ordered."
+parent = "F-0042"
+realizes = 2
 complexity = "low"
 created = 2026-12-03 07:52:56+00:00
 filed_during = "S-0171"
@@ -9,3 +11,36 @@ filed_during = "S-0171"
 [criterion]
 observed = "a knowledge line whose supersedes names a ref no line holds (S-0001#9, written by hand into the file) leaves fgraph status, show, knowledge and brief at exit 0 (seen in a throwaway record on 2026-12-03 by the review of S-0171)"
 expected = "each command exits 2 with one line naming the file and the ref no line holds, as a cycle of supersedes is refused by S-0171"
+
+[[tasks]]
+id = "T-1030"
+state = "backlog"
+title = "Add tests/functional/test_supersedes_dangling.py, failing on the expected of B-0074: a supersedes naming no line of the record exits 0"
+description = "Drafted on 2026-12-03 by read-only subagent sonnet-b0073 and agreed by the developer (agree-all). One new file (about 90 lines), no source change. Copy the harness of tests/functional/test_supersedes_cycle.py (fgraph, replacing, broken, files_of, its BUILT fixture). The finding's line is an inline table: edit it with replacing('00:00:00+00:00 }', '00:00:00+00:00, supersedes = [\"S-0001#9\"] }') or the way WITH_FEATURE does (grep -n 'supersedes' tests/functional/test_supersedes_cycle.py). Parametrize over ['status'], ['show', 'S-0001'], ['knowledge'], ['brief', 'S-0001'], plus the write test. The exact error line is pinned here, so the next Task agrees with it. XFAIL = pytest.mark.xfail(strict=True, reason='B-0074: a supersedes naming no line is let pass'). fgraph note --supersedes already refuses a bad ref at write time (knowledge/supersede.py); what passes is a file edited by hand or merged (criterion 2 of F-0042 as reworded on 2026-12-03). Red first: under --runxfail the red tests fail on exit 0 against 2 (all four exit 0 in a probe on main 2026-12-03); before the change the check exits 1 (the file is missing). Existing tests: none changes. Out of bounds: every file under src/, every other test, the docs."
+check = "uv run pytest tests/functional/test_supersedes_dangling.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_supersedes_dangling.py"
+expected_output = "created: tests/functional/test_supersedes_dangling.py states that a record whose items/S-0001.toml holds a finding with supersedes = ['S-0001#9'] written by hand makes each of status, show S-0001, knowledge and brief S-0001 exit 2 with the last line fgraph: error: <record>/items/S-0001.toml: supersedes names S-0001#9, which no line of the record holds, and a write (add story) leaves every file as it was; each red test carries a strict xfail naming B-0074"
+created = 2026-12-03 16:21:32+00:00
+
+[[tasks]]
+id = "T-1031"
+state = "backlog"
+title = "Refuse a supersedes naming no line in check_relations of src/flowgraph/relation/read.py -> each command exits 2 naming the file and the ref"
+description = "Drafted on 2026-12-03 by read-only subagent sonnet-b0073 and agreed by the developer (agree-all). Two files. src/flowgraph/relation/read.py (149 lines, about 158 after): in check_relations, after the cycle check of S-0171 (it already has entries = collected(store)), build held = {entry.ref for entry in entries if entry.ref}; for each entry, for each ref of entry.supersedes not in held, raise RelationReadError(f'{_file_of(record, entry.item, kinds)}: supersedes names {ref}, which no line of the record holds'); if entry.item is not the id of the file as the cycle code derives it (cycle[0].partition('#')[0]), use the cycle code's way and say so. The docstring of check_relations gains one clause. The real record of main holds no such ref (probed 2026-12-03), so fgraph keeps reading its own record. If a test of a record across worktrees fails on lines of another worktree, stop and say so. tests/functional/test_supersedes_dangling.py: remove XFAIL and its marks. Red first: remove the marks, see the read tests and the write test fail, then add the check. Existing tests: none changes; if one fails, stop and say which (candidates: test_note_supersedes, test_brief_superseded, test_supersedes_cycle, tests/relation). Out of bounds: src/flowgraph/knowledge/supersede.py (the write-time refusal stays), src/flowgraph/cli.py, every other file, the docs (the next Task)."
+check = "uv run pytest tests/functional/test_supersedes_dangling.py tests/functional/test_supersedes_cycle.py tests/functional/test_note_supersedes.py tests/functional/test_brief_superseded.py tests/relation -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_supersedes_dangling.py && grep -q 'which no line of the record holds' src/flowgraph/relation/read.py && make lines && uv run pyright"
+expected_output = "changed: check_relations of src/flowgraph/relation/read.py raises RelationReadError <file>: supersedes names <ref>, which no line of the record holds, for the first such ref in the order of the entries, after the cycle check, so status, show, knowledge and brief exit 2 with one line and a write leaves every file as it was; no xfail mark is left in tests/functional/test_supersedes_dangling.py"
+created = 2026-12-03 16:21:38+00:00
+
+[[tasks]]
+id = "T-1032"
+state = "backlog"
+title = "Say in README.md and docs/domain-model.md that a supersedes naming no line of the record is refused -> beside the words of the refused cycle of S-0171"
+description = "Agreed by the developer on 2026-12-03 (agree-all: a docs Task, as B-0039 and S-0171 had). Two files, docs only: README.md and docs/domain-model.md; find each passage by grep -n 'closes a cycle', never by line number; plain ASCII; one sentence each, inside its paragraph, quoting the error line as the previous Task wrote it (grep -n 'which no line of the record holds' src/flowgraph/relation/read.py). If grep -n 'closes a cycle' finds nothing in one of the two files, stop and say so. Out of bounds: every other file."
+check = "grep -q 'which no line of the record holds' README.md && grep -q 'which no line of the record holds' docs/domain-model.md"
+expected_output = "changed: README.md and docs/domain-model.md, each where the refusal of a supersedes that closes a cycle is worded (grep -n 'closes a cycle'), say that a supersedes naming no line of the record is refused the same way, with the words which no line of the record holds"
+created = 2026-12-03 16:21:44+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer agreed on 2026-12-03 (agree-all) the Tasks of B-0074 drafted by read-only subagent sonnet-b0073, and reworded criterion 2 of F-0042 to: a record whose supersedes names no line of the record is refused by each command. fgraph note --supersedes already refuses a bad ref at write time; the defect is a file edited by hand or merged, which status, show, knowledge and brief read with exit 0 (probed on main). T-1030 the red test, T-1031 the check in check_relations of relation/read.py, T-1032 a docs Task in README.md and docs/domain-model.md."
+noted = 2026-12-03 16:22:35+00:00
+mark = "standing"

@@ -21,9 +21,9 @@ from flowgraph.relation.model import (
     closes_cycle,
     filed_during_it,
     superseding,
-    waiting_for,
 )
-from flowgraph.status import APART, BACKLOG, BUCKETS, COMPLETED, rows_by_id
+from flowgraph.status import APART, BUCKETS, COMPLETED, rows_by_id
+from flowgraph.status.waits import waits_for
 from flowgraph.task import TaskId
 from flowgraph.work_item import (
     DependsRow,
@@ -173,10 +173,11 @@ def _waited_for(item: WorkItemId, store: Store) -> str:
     A work item that is not in Backlog waits for nothing: its start is refused for that.
     """
     named = work_item_id_text(item)
-    record = record_standing(store)
-    if named not in record or record[named].bucket != _bucket_of(BACKLOG):
+    rows = {row.id: row for row in rows_by_id(store).values()}
+    if named not in rows:
         return ""
-    return _listed(waiting_for(named, record))
+    waited = waits_for(rows[named], rows)
+    return _listed([Waited(each, _bucket_of(rows[each].state)) for each in waited])
 
 
 def check_start_waits(item: str, store: Store) -> None:

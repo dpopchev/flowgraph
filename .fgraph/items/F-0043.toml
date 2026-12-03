@@ -1,0 +1,17 @@
+id = "F-0043"
+state = "backlog"
+title = "Raise the parts of a frame of fgraph watch the developer asked for from none to six"
+description = "Grouped on 2026-12-03 on the word of the developer (agree) from the review of the Backlog by read-only subagent sonnet-groom: six Stories of the frame of fgraph watch, sharing src/flowgraph/status/frame.py and its line renderers, so one lane takes them in order. The wording questions of each Story (does fgraph status follow watch, which location, which categories, what an inbox note shows) are answered when the Feature is ordered."
+about = [
+    "backlog",
+    "bucket",
+]
+created = 2026-12-03 16:09:38+00:00
+criteria = [
+    "each line of the Backlog shows a count in brackets, a Feature as [n W]",
+    "each line of what an item depends on opens with --",
+    "the headings of the buckets are words: Backlog, In Progress, Completed, Removed",
+    "each frame says where the record it reads is",
+    "the line under a cut bucket counts more, can start and next apart",
+    "the notes of local/inbox are shown above the Backlog",
+]

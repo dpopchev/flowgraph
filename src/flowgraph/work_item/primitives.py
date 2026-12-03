@@ -8,6 +8,7 @@ from flowgraph.criterion import (
     Answer,
     CriterionError,
     Hypothesis,
+    NoReply,
     answered_before,
     evidence_written,
 )
@@ -202,7 +203,11 @@ def item_held(held: HeldItemFile, kind: Kind, kinds: Sequence[Kind] = ()) -> Wor
                 case CompletedItemFile():
                     commit = evidence_written(held.commit)
                     question = begun.criterion
-                    if decision and decision.answer is None and isinstance(question, Hypothesis):
+                    if (
+                        decision
+                        and isinstance(decision.answer, NoReply)
+                        and isinstance(question, Hypothesis)
+                    ):
                         earlier = answered_before(question.question, decision.text)
                         begun = replace(begun, criterion=earlier)
                         decision = None

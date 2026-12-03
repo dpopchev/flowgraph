@@ -35,14 +35,27 @@ Reply = Literal["yes", "no"]
 
 
 @dataclass(frozen=True)
+class NoReply:
+    """A decision given without its yes or no: none is a value of the answer, not a missing one."""
+
+
+# The one value of no reply.
+NO_REPLY = NoReply()
+
+# The yes or no of a decision or of a completed Spike, or none: one completed before the
+# answer was taken holds none.
+Replied = Reply | NoReply
+
+
+@dataclass(frozen=True)
 class Decision:
     """What completes a Spike: the decision, and the yes or no of its hypothesis.
 
-    The answer is None only when a decision is given without it, which a completion refuses.
+    The answer is NO_REPLY only when a decision is given without it, which a completion refuses.
     """
 
     text: str
-    answer: Reply | None
+    answer: Replied
 
 
 @dataclass(frozen=True)
@@ -54,7 +67,7 @@ class Answer:
 
     question: str
     decision: str
-    answer: Reply | None = None
+    answer: Replied = NO_REPLY
 
 
 # The criterion of a work item: the one its kind takes, a hypothesis answered once completed.
@@ -149,7 +162,7 @@ def make_decision(text: str | None, answer: Reply | None) -> Decision | None:
         if answer is not None:
             raise DecisionError("an answer is given beside its decision")
         return None
-    return Decision(text, answer)
+    return Decision(text, NO_REPLY if answer is None else answer)
 
 
 def answered_before(question: str, decision: str) -> Answer:
@@ -173,7 +186,7 @@ def settled(criterion: Criterion, decision: Decision | None, named: str) -> Crit
                 stated = STATES[Hypothesis]
                 raise DecisionError(f"{named} is completed with its decision: it states {stated}")
             text = said("decision", decision.text)
-            if decision.answer is None:
+            if isinstance(decision.answer, NoReply):
                 raise DecisionError(f"{named} is completed with its answer: yes or no")
             return Answer(criterion.question, text, decision.answer)
         case Scenario() | Defect() | Answer():
@@ -197,7 +210,9 @@ def criterion_parts(criterion: Criterion) -> dict[str, str]:
             return {"hypothesis": criterion.question}
         case Answer():
             held = {"hypothesis": criterion.question, "decision": criterion.decision}
-            return held if criterion.answer is None else {**held, "answer": criterion.answer}
+            if isinstance(criterion.answer, NoReply):
+                return held
+            return {**held, "answer": criterion.answer}
         case _ as unreachable:
             assert_never(unreachable)
 

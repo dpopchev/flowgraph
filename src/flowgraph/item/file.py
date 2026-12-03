@@ -11,6 +11,7 @@ import tomli_w
 from pydantic import BaseModel, ConfigDict
 
 from flowgraph.criterion import (
+    NO_REPLY,
     Commit,
     Criterion,
     Decision,
@@ -147,11 +148,11 @@ def criterion_held(held: AnyCriterionFile) -> Criterion:
 def decision_held(held: AnyCriterionFile) -> Decision | None:
     """The decision a validated criterion table holds; None for one without a decision.
 
-    The answer of a table written before it was taken is None.
+    The answer of a table written before it was taken is NO_REPLY.
     """
     match held:
         case AnswerFile():
-            return Decision(held.decision, held.answer)
+            return Decision(held.decision, NO_REPLY if held.answer is None else held.answer)
         case CriterionFile() | DefectFile() | HypothesisFile():
             return None
         case _ as unreachable:

@@ -12,6 +12,11 @@ agent = "haiku-u0022"
 commit = "ae7a653c"
 filed_during = "S-0085"
 
+[verified]
+answer = "yes"
+text = "Run on main by read-only subagent haiku-u0022 on 2026-12-03 at 40570c9e (after the merge ae7a653c of U-0022; U-0036 landed since): make check exit 0, 6861 passed in 21m48s, all checks passed; grep -rn waiting_for src/flowgraph exit 1 (the rule in one place, waits_for of status/waits.py); fgraph status --format json --short exit 0, waits_for of U-0037 ['U-0035', 'U-0036'] as before. fgraph start was not run (a write); its refusals and starts are held by tests/functional/test_depends_on_refused.py and test_start_*.py inside make check."
+on = 2026-12-03 19:55:34+00:00
+
 [criterion]
 given = "main, where waits_for of src/flowgraph/status/waits.py and waiting_for of src/flowgraph/relation/model.py state the same rule, since relation imports status and status cannot import it back"
 when = "make check runs"

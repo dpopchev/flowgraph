@@ -10,6 +10,9 @@ Read next:
   landed and verified, in 19 commands that a test runs.
 - [docs/agents.md](docs/agents.md): give fgraph mcp to an agent session, read the brief of a work
   item and keep a knowledge line that governs a file.
+- [docs/reference.md](docs/reference.md): every command of fgraph with its examples.
+- [docs/domain-model.md](docs/domain-model.md): the model of the record, its item types,
+  states and rules, the specification.
 
 ## Status
 

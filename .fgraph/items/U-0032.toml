@@ -57,12 +57,13 @@ waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1039"
-state = "backlog"
+state = "started"
 title = "Reword the docstring of completed_already in src/flowgraph/task/refusal.py -> no docstring of refusal.py quotes the words of a refusal"
 description = "Filed on 2026-12-03 by the coordinator from the hand-back of haiku-u0032: T-0786 (completed at d38a9332) wrote the docstring of completed_already as 'The refusal of a move of an item that is completed already.', quoting the words its brief said a docstring does not quote, so the frozen check of T-0788 counts 4 phrases in refusal.py, not 3, and T-0788 is blocked on it. A completed Task's output is changed by a new Task (scope rule 4). Change src/flowgraph/task/refusal.py line 7 only: the docstring becomes 'The refusal of a move of an item already completed.' (or another wording without the three phrases). No other line, no test changes. Red first: the check fails now on its grep (line 7 holds the phrase). Commit ONLY src/flowgraph/task/refusal.py: the uncommitted changes of T-0788 in this worktree are set aside first (B-0071: fgraph commit puts other changes in the commit of one Task). Out of bounds: every other file."
 check = "uv run pytest tests/task/refusal -q -p no:cacheprovider && ! grep -q 'item that is completed already' src/flowgraph/task/refusal.py && test \"$(grep -cE 'is completed already|is in Backlog: start it first|is blocked: unblock it first' src/flowgraph/task/refusal.py)\" -eq 3 && uv run pyright src/flowgraph/task/refusal.py"
 expected_output = "changed: src/flowgraph/task/refusal.py, the docstring of completed_already says what it refuses without the words is completed already, so the three phrases occur in refusal.py once each, in the f-strings of completed_already, in_backlog and unblock_first"
 created = 2026-12-03 21:53:34+00:00
+started = 2026-12-03 21:54:01+00:00
 
 [[knowledge]]
 kind = "decision"

@@ -40,13 +40,15 @@ commit = "ad51377216a5f74e981c24c6817527c8c1372330"
 
 [[tasks]]
 id = "T-0785"
-state = "started"
+state = "completed"
 title = "Update README.md and docs/domain-model.md to say a progress line takes no --supersedes"
 description = "FIRST PASS, written on 2026-11-25 before Phase 2 was completed: the coordinator reviews this Task before its Feature starts (B-0037, its decision of 2026-11-25). If no later line of B-0037 says its Tasks were reviewed, stop and say so. Change README.md and docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Keep the words a progress line takes no --supersedes: it is no knowledge line on one line in each file: the check greps them. docs/domain-model.md: grep -n 'a progress line takes no --standing: it is no knowledge line' docs/domain-model.md finds the refusals of a progress line in Persistence; after the clause of --standing or --open, add: `--supersedes` (`a progress line takes no --supersedes: it is no knowledge line`: a progress line supersedes no line and none supersedes it, B-0037). README.md: grep -n 'no `--standing` and no `--open`, each refused naming the option' README.md finds the passage of progress lines; it becomes no `--standing`, no `--open` and no `--supersedes`, each refused naming the option, and after the example of --standing, or `a progress line takes no --supersedes: it is no knowledge line`. Keep each edit inside its sentence. If grep -n 'B-0037' of the two files finds another line when this Task runs, make it true and say so."
 check = "grep -q 'a progress line takes no --supersedes: it is no knowledge line' README.md && grep -q 'a progress line takes no --supersedes: it is no knowledge line' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, Persistence, in the refusals of a progress line, and README.md, in the passage of progress lines, list --supersedes among the options a progress line refuses, with the line a progress line takes no --supersedes: it is no knowledge line"
 created = 2026-11-25 10:09:40+00:00
 started = 2026-12-03 08:43:13+00:00
+completed = 2026-12-03 09:19:16+00:00
+commit = "4c1c375aa0fa259fba573cb619cd77a43a3cf36b"
 
 [[knowledge]]
 kind = "decision"

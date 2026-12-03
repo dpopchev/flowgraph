@@ -51,3 +51,8 @@ kind = "finding"
 text = "Open at the review of its first-pass Tasks, from their draft of 2026-11-25: (1) src/flowgraph/parser/command.py is at 242 of the 250 lines make lines holds (2026-11-25) and passing args.supersedes makes ruff split the call to about 249: Phase 2 may grow the file first. The other shapes: note_progress given the whole Namespace (it would then read about, governs, mark and supersedes itself), or a step Task that moves the case of note out of command.py first. (2) Reproduced on 2026-11-25 in a throwaway record (fgraph of main): note S-0001 --progress 'a text' --supersedes S-0001#1 exits 0 and keeps the progress line, the option dropped, as B-0037 observed."
 noted = 2026-11-25 10:11:17+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer accepted on 2026-12-03 (accept-all) the review of the first-pass Tasks, made against main at 52db019d by opus-f0033: T-0782 kept; T-0783 amended (src/flowgraph/parser/command.py is at 249 lines: the call becomes two lines, the file 248; stop above 249); T-0785 kept. The open finding answered: the two-line call, no step Task; the MCP note tool is fixed by the same change (mcp/moves.py builds --supersedes into the command)."
+noted = 2026-12-03 07:54:30+00:00

@@ -51,3 +51,11 @@ kind = "finding"
 text = "From the release of 2026-12-03: fgraph release tagged v0.24.0 at 55ea4d15 (v0.23.0 was already tagged and pushed at 30462f6c), while pyproject.toml and uv.lock at that commit name 0.23.0, so a wheel built from v0.24.0 says 0.23.0; fgraph release neither raises nor checks the version the project names. v0.24.0 is local, not pushed (delivery.push = false). Which: delete the unpushed v0.24.0, raise pyproject.toml to 0.24.0 as U-0051 did and tag again; or keep it and ship the fix as v0.24.1."
 noted = 2026-12-03 12:12:46+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer chose on 2026-12-03 (retag) the answer to F-0037#7: the unpushed v0.24.0 at 55ea4d15 was deleted, U-0053 raised pyproject.toml and uv.lock to 0.24.0 (landed 29125c3e, verified yes), and fgraph release tagged v0.24.0 at ea7d9a8a, whose pyproject.toml names 0.24.0. That fgraph release does not check the version the project names is not filed."
+noted = 2026-12-03 12:59:13+00:00
+supersedes = [
+    "F-0037#7",
+]

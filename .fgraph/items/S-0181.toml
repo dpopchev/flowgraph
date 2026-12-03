@@ -87,3 +87,11 @@ noted = 2026-12-03 10:09:57+00:00
 kind = "finding"
 text = "From the criterion run of 2026-12-03: the page's run prints sh: hello.sh: No such file or directory on stderr while every command exits 0 -- likely the check of T-0001 run red before hello.sh exists; the page shows stdout lines only, so a reader sees it only in a terminal. Not traced."
 noted = 2026-12-03 10:11:29+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "Closed on 2026-12-03 with F-0037 (ack-keep): the open points of S-0181#2 were answered by the review accepted that day, S-0181#3 -- development on, one shell, 19 commands, the count the bound, test_page_commands.py kept, make install in README.md."
+noted = 2026-12-03 12:12:04+00:00
+supersedes = [
+    "S-0181#2",
+]

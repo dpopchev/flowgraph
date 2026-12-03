@@ -65,3 +65,8 @@ noted = 2026-12-03 07:54:15+00:00
 text = "red: exit 1 under --runxfail: 8 of 8 red tests fail on status 0 where 2 is expected; the check exits 0 with the xfail marks (the file was written before the check was first run, not before it, so no exit 1 of the check was seen)"
 noted = 2026-12-03 09:20:04+00:00
 task = "T-0773"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-03 09:29:21+00:00
+task = "T-0774"

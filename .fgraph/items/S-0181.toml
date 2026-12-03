@@ -82,3 +82,8 @@ noted = 2026-12-03 07:54:17+00:00
 kind = "finding"
 text = "From the hand-back of sonnet-s0181 on 2026-12-03: hello.sh tracked on main and the S-0001 line governing it, left by the probe of 2026-12-02, were found again; already filed as U-0052 and the finding on S-0001 of 2026-12-03, not filed twice; the fgraph add the lane was refused is B-0075. The test of the quickstart runs in a temporary directory and is unaffected."
 noted = 2026-12-03 10:09:57+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "From the criterion run of 2026-12-03: the page's run prints sh: hello.sh: No such file or directory on stderr while every command exits 0 -- likely the check of T-0001 run red before hello.sh exists; the page shows stdout lines only, so a reader sees it only in a terminal. Not traced."
+noted = 2026-12-03 10:11:29+00:00

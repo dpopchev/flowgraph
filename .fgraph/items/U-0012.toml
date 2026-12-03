@@ -75,3 +75,8 @@ task = "T-0806"
 text = "gate: first runs stalled and were stopped (a poll-blocked pytest with no reader; a 500 s timeout cut the suite at 31%); the full make check is rerun in the foreground-equivalent background, with no timeout, to its real exit"
 noted = 2026-12-03 16:17:30+00:00
 task = "T-0806"
+
+[[progress]]
+text = "red: exit 1 (the count of parts_of(feature) in moves.py is 0, not 5)"
+noted = 2026-12-03 16:51:45+00:00
+task = "T-0807"

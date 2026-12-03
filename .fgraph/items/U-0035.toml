@@ -17,6 +17,11 @@ progress = [
     { text = "red: exit 1", noted = 2026-12-03 21:00:31+00:00, task = "T-0759" },
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main by read-only subagent haiku-u0035 on 2026-12-03 at a0a6ba1f (the merge 314d02d7 of U-0035 plus one record commit): make check exit 0, 6864 passed in 13m26s, all checks passed; the byte probe (every work item file of .fgraph read and written back) printed 0; NoAgent (work_item/agent.py:24), NoVerification (work_item/verification.py:31) and NoSuccessor (work_item/id.py:34) hold the five fields the Given names -- agent of the started, blocked and completed work item, verified of the completed one, superseded_by of the removed one. The coordinator's wider grep of '| None' in work_item/model.py matched only complexity: Complexity | None of each state, which the Given does not name (a complexity is not given, not a phase), and parameters of a function."
+on = 2026-12-03 21:37:31+00:00
+
 [criterion]
 given = "main, where agent of the started, the blocked and the completed work item, verified of the completed one and superseded_by of the removed one are each a value or None (src/flowgraph/work_item/model.py)"
 when = "make check runs"

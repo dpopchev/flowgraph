@@ -22,3 +22,12 @@ description = "Changes src/flowgraph/goal/model.py and the new tests/goal/test_g
 check = "uv run pytest tests/goal/test_goal_several.py"
 expected_output = "goal_line in src/flowgraph/goal/model.py words one line for several Features, each listed under its own fgraph show, and tests/goal/test_goal_several.py proves it"
 created = 2026-12-03 07:20:29+00:00
+
+[[tasks]]
+id = "T-1022"
+state = "backlog"
+title = "Read several Feature ids at the shell -> fgraph goal ID [ID ...] prints the one line; a repeated id is refused"
+description = "Changes src/flowgraph/goal/read.py, src/flowgraph/cli.py and the new tests/functional/test_goal_several.py."
+check = "uv run pytest tests/functional/test_goal_several.py"
+expected_output = "fgraph goal F-a F-b prints one /goal line naming both Features; fgraph goal F-a F-a is refused; tests/functional/test_goal_several.py proves both"
+created = 2026-12-03 07:20:30+00:00

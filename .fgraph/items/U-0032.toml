@@ -11,6 +11,11 @@ completed = 2026-12-03 22:14:33+00:00
 agent = "haiku-u0032"
 commit = "9fe97a4d"
 
+[verified]
+answer = "yes"
+text = "Run on main by read-only subagent haiku-u0032 on 2026-12-04 at 8c670cb7 (the merge 9fe97a4d of U-0032 plus one record commit, chore: complete U-0032 and start U-0033 in the record): grep -rlE --include='*.py' of the three phrases (is completed already, is in Backlog: start it first, is blocked: unblock it first) over src/flowgraph lists src/flowgraph/task/refusal.py alone, and grep -c in it prints 3, so each refusal is worded by one function; make check exit 0, 6868 passed in 16m55s, all checks passed -- its functional tests hold what each command prints."
+on = 2026-12-03 22:33:00+00:00
+
 [criterion]
 given = "main, where the moves of the work item, the Feature and the Task raise their refusals with words written inline, counted by grep in src/flowgraph on 2026-11-25: is completed already 27 times, is in Backlog: start it first 8 times and is blocked: unblock it first 6 times"
 when = "make check runs"

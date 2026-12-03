@@ -104,3 +104,8 @@ task = "T-0777"
 text = "red: exit 1 (6 tests fail: 3 functional unmarked, 2 document, 1 text)"
 noted = 2026-12-03 08:38:36+00:00
 task = "T-0778"
+
+[[progress]]
+text = "red: exit 1 (grep finds no Superseded since its start in README.md)"
+noted = 2026-12-03 08:59:14+00:00
+task = "T-0779"

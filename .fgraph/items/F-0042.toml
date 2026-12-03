@@ -15,3 +15,8 @@ criteria = [
     "fgraph commit T-nnnn puts in its commit the files its Task names alone",
     "a lane that runs fgraph add in its worktree is refused naming the way: the finding goes in its hand-back and the coordinator files it on main",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-03 (accept): a work item a landing starts in a Feature already in progress -- Q-0004 after U-0022, then U-0035 and U-0032 -- runs first, its first-pass Tasks reviewed before its lane starts; F-0042 waits for a free slot of development.parallel = 3, which stays as it is."
+noted = 2026-12-03 17:13:20+00:00

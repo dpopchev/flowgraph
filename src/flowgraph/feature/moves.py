@@ -1,7 +1,8 @@
 """The moves of a Feature between its states: each returns the Feature in its next state.
 
 A started one is blocked and unblocked back to started, as a Task is; one in Backlog, started or
-blocked is removed with its reason, and a removed Feature takes no move.
+blocked is removed with its reason, and a removed Feature takes no move. Each builds its next
+state from parts_of, so a part a Feature holds in every state is carried by every move (U-0012).
 """
 
 from datetime import datetime
@@ -16,6 +17,7 @@ from flowgraph.feature.state import (
     FeatureState,
     RemovedFeature,
     StartedFeature,
+    parts_of,
 )
 from flowgraph.parent import feature_id_text
 from flowgraph.task import (
@@ -35,16 +37,7 @@ def started_feature(feature: FeatureState, on: datetime) -> StartedFeature:
     """
     match feature:
         case Feature():
-            return StartedFeature(
-                feature.id,
-                feature.title,
-                feature.description,
-                feature.criteria,
-                feature.created,
-                on.replace(microsecond=0),
-                feature.knowledge,
-                feature.about,
-            )
+            return StartedFeature(**parts_of(feature), started=on.replace(microsecond=0))
         case StartedFeature():
             raise StartedAlreadyError(f"{feature_id_text(feature.id)} is started already")
         case BlockedFeature():
@@ -71,17 +64,11 @@ def blocked_feature(
             raise NotStartedError(f"{feature_id_text(feature.id)} is in Backlog: start it first")
         case StartedFeature():
             return BlockedFeature(
-                feature.id,
-                feature.title,
-                feature.description,
-                feature.criteria,
-                feature.created,
-                feature.started,
-                said("reason", reason),
-                on.replace(microsecond=0),
-                said("waiting on", waiting_on),
-                feature.knowledge,
-                feature.about,
+                **parts_of(feature),
+                started=feature.started,
+                reason=said("reason", reason),
+                since=on.replace(microsecond=0),
+                waiting_on=said("waiting on", waiting_on),
             )
         case BlockedFeature():
             raise BlockedError(f"{feature_id_text(feature.id)} is blocked already")
@@ -100,16 +87,7 @@ def unblocked_feature(feature: FeatureState) -> StartedFeature:
     """
     match feature:
         case BlockedFeature():
-            return StartedFeature(
-                feature.id,
-                feature.title,
-                feature.description,
-                feature.criteria,
-                feature.created,
-                feature.started,
-                feature.knowledge,
-                feature.about,
-            )
+            return StartedFeature(**parts_of(feature), started=feature.started)
         case Feature() | StartedFeature() | CompletedFeature() | RemovedFeature():
             raise NotBlockedError(f"{feature_id_text(feature.id)} is not blocked")
         case _ as unreachable:
@@ -128,16 +106,10 @@ def completed_feature(feature: FeatureState, on: datetime, commit: Evidence) -> 
             raise NotStartedError(f"{feature_id_text(feature.id)} is in Backlog: start it first")
         case StartedFeature() | BlockedFeature():
             return CompletedFeature(
-                feature.id,
-                feature.title,
-                feature.description,
-                feature.criteria,
-                feature.created,
-                feature.started,
-                on.replace(microsecond=0),
-                commit,
-                feature.knowledge,
-                feature.about,
+                **parts_of(feature),
+                started=feature.started,
+                completed=on.replace(microsecond=0),
+                commit=commit,
             )
         case CompletedFeature():
             raise CompletedAlreadyError(f"{feature_id_text(feature.id)} is completed already")
@@ -157,15 +129,9 @@ def removed_feature(feature: FeatureState, reason: str, on: datetime) -> Removed
     match feature:
         case Feature() | StartedFeature() | BlockedFeature():
             return RemovedFeature(
-                feature.id,
-                feature.title,
-                feature.description,
-                feature.criteria,
-                feature.created,
-                on.replace(microsecond=0),
-                said("reason", reason),
-                feature.knowledge,
-                feature.about,
+                **parts_of(feature),
+                removed=on.replace(microsecond=0),
+                reason=said("reason", reason),
             )
         case CompletedFeature():
             raise CompletedAlreadyError(f"{feature_id_text(feature.id)} is completed already")

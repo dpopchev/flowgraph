@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from flowgraph.criterion import (
+    NO_REPLY,
     Answer,
     Decision,
     DecisionError,
@@ -55,7 +56,7 @@ def test_a_hypothesis_completed_with_the_answer_no_holds_it_beside_its_decision(
 @pytest.mark.model
 def test_a_hypothesis_completed_with_a_decision_and_no_answer_is_refused_naming_it() -> None:
     with pytest.raises(DecisionError, match=r"^PR-0001 is completed with its answer: yes or no$"):
-        completed_work_item(READY, ON, COMMIT, Decision("too big", None))
+        completed_work_item(READY, ON, COMMIT, Decision("too big", NO_REPLY))
 
 
 @pytest.mark.model

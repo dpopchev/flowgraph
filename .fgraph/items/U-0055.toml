@@ -1,0 +1,15 @@
+id = "U-0055"
+state = "backlog"
+title = "Cut the reactions decided inside the unblock of a Feature from one to none: the next work item it starts"
+description = "Filed on 2026-12-03 on the word of the developer (reshape) from the review of the Tasks of Q-0004 (its open finding of 2026-11-25, point 1): a sixth reaction, in neither U-0038 nor U-0039, filed of its own rather than widening U-0039, which already holds three. Standalone for now; whether it joins F-0032 as a criterion is decided when it is ordered, after the answer of Q-0004. Its Tasks are written when it is ordered."
+about = [
+    "feature",
+]
+complexity = "medium"
+created = 2026-12-03 17:16:58+00:00
+filed_during = "Q-0004"
+
+[criterion]
+given = "main, where unblock_named of src/flowgraph/feature/block.py starts the next work item of an unblocked Feature through start_next, inside the command of the Feature"
+when = "fgraph unblock F-nnnn runs on a Feature none of whose work items is started"
+then = "the next work item is started as today, returned by the unblock as a value and run at the one boundary of F-0032, and the command prints and commits what it did"

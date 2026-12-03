@@ -11,6 +11,11 @@ completed = 2026-12-03 09:47:48+00:00
 agent = "sonnet-s0171"
 commit = "dec18fee"
 
+[verified]
+answer = "yes"
+text = "Run on main at 052a781c (dec18fee an ancestor) in a throwaway record: S-0001#1 edited by hand to supersede S-0001#2, which supersedes S-0001#1; fgraph status, show S-0001, knowledge and brief S-0001 each exited 2 with the one line fgraph: error: <record>/items/S-0001.toml: supersedes closes a cycle: S-0001#1 -> S-0001#2 -> S-0001#1, the form a cycle of depends_on is refused in; before the edit fgraph status exited 0."
+on = 2026-12-03 09:49:06+00:00
+
 [criterion]
 given = "a record where two knowledge lines each supersede the other, as a hand edit or a merge of two worktrees leaves them"
 when = "any command of fgraph is run"

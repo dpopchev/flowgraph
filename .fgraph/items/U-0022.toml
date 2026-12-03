@@ -41,3 +41,12 @@ kind = "finding"
 text = "Open at the review of its first-pass Tasks, from their draft of 2026-11-25: (1) No docs Task: README.md and docs/domain-model.md describe what a work item waits for (Depends on; waits_for of Show as JSON and Status as JSON) but not where the rule lives (grep 'waits.py\\|waiting_for' finds neither on 2026-11-25). (2) A third statement of the rule, outside the two of the Given: brief/document.py words waits_for as the depends_on of the detail whose bucket is not Completed, without the Backlog condition of the other two. Left as it is; file it, or widen U-0022? (3) The rule goes to status/waits.py and not to relation/: relation imports status and status none of relation, so the opposite would make a new pair for U-0019."
 noted = 2026-11-25 10:55:35+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer agreed on 2026-12-03 (agree) the review of the first-pass Tasks of U-0022, made by read-only subagent sonnet-u0022 against main at 3246dd65: its Tasks are reviewed. T-0839 kept, its line count reworded. T-0840 kept, amended and its scope widened on the word of the developer: tests/relation/test_relations.py imports waiting_for and calls it in 5 tests, and the docstring of waits_through in relation/model.py names it, so as drafted its check could not pass; both are now in it, each case of the 5 tests kept in tests/status/test_waits.py before its test goes. Both checks fail on main, for the right reason. The open finding answered: (1) no docs Task; (2) the third statement of the rule in brief/document.py is filed as its own work item, not folded into U-0022; (3) the rule lives in status/waits.py. Run in parallel with U-0012 and U-0036, which name none of its files."
+noted = 2026-12-03 13:52:32+00:00
+mark = "standing"
+supersedes = [
+    "U-0022#2",
+]

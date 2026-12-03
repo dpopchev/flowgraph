@@ -209,7 +209,7 @@ knowledge`, `about`, `brief`, `graph` or `status`. It is kept in any state of
 the work item and of the Task, and is never amended or removed (S-0143).
 
 A completed Story, Bug or Upkeep also holds the answer of its closing once it
-is verified, none before. It is its own fact, a `Verification` of the
+is verified, `NoVerification` before. It is its own fact, a `Verification` of the
 completed work item and never a knowledge line: the answer, yes or no, the
 text the run of its criterion printed and the time. The question per kind is
 the one its criterion states: for a Story, does the Then hold on the trunk; for
@@ -245,10 +245,20 @@ needs. The same five exist for `Story`, `Bug`, `Spike`, `Upkeep` and `Task`;
 | Type | Bucket | Adds |
 |---|---|---|
 | `Story` | Backlog | the attributes of its kind, above |
-| `StartedStory` | InProgress | started, the agent it is handed to or none |
+| `StartedStory` | InProgress | started, the agent it is handed to or `NoAgent` |
 | `BlockedStory` | InProgress, shown as blocked | reason, since, waiting on |
-| `CompletedStory` | Completed | completed on, evidence, the agent it had or none |
-| `RemovedStory` | Removed | removed on, reason, superseded by or none |
+| `CompletedStory` | Completed | completed on, evidence, the agent it had or `NoAgent` |
+| `RemovedStory` | Removed | removed on, reason, superseded by or `NoSuccessor` |
+
+None is a value of each of these, never a missing one (U-0035): the agent is an
+`Agent` or `NoAgent` (`src/flowgraph/work_item/agent.py`), the answer of the
+closing of a completed one a `Verification` or `NoVerification`
+(`src/flowgraph/work_item/verification.py`) and what supersedes a removed one a
+`WorkItemId` or `NoSuccessor` (`src/flowgraph/work_item/id.py`), as the
+evidence is a `Commit` or `NoCommit` and the parent a Feature or standing
+alone. No state holds a field that is None for a phase, and a file holds the
+key `agent`, the table `verified` and the key `superseded_by` only when there
+is one, as before.
 
 A `RemovedStory` reached from a `StartedStory` or a `BlockedStory` holds no
 started time, no agent and no block: its completed Tasks are kept and its

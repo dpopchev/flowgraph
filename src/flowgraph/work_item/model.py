@@ -35,7 +35,7 @@ from flowgraph.work_item.errors import (
 from flowgraph.work_item.errors import (
     WorkItemNotFoundError as WorkItemNotFoundError,
 )
-from flowgraph.work_item.id import WorkItemId
+from flowgraph.work_item.id import NO_SUCCESSOR, Successor, WorkItemId
 from flowgraph.work_item.progress import ProgressLine
 from flowgraph.work_item.verification import NO_VERIFICATION, Closing
 from flowgraph.work_item.views import WorkItemRow
@@ -156,7 +156,7 @@ class RemovedWorkItem:
     complexity: Complexity | None = None
     knowledge: tuple[KnowledgeLine, ...] = ()
     relations: Relations[WorkItemId] = NO_RELATIONS
-    superseded_by: WorkItemId | None = None
+    superseded_by: Successor = NO_SUCCESSOR
     about: tuple[str, ...] = ()
     progress: tuple[ProgressLine, ...] = ()
 

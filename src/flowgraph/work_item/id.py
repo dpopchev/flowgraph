@@ -30,6 +30,19 @@ class WorkItemId:
         return work_item_id_text(self)
 
 
+@dataclass(frozen=True)
+class NoSuccessor:
+    """A removed work item no other supersedes: none is a value of what supersedes it, not a
+    missing one."""
+
+
+# The one value of no successor.
+NO_SUCCESSOR = NoSuccessor()
+
+# The work item that supersedes a removed one, or none.
+Successor = WorkItemId | NoSuccessor
+
+
 class KindError(ValueError):
     """A kind of work item without a noun, or with a prefix that is not capital letters."""
 

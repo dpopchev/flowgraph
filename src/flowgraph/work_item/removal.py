@@ -21,7 +21,13 @@ from flowgraph.task import (
     TaskState,
     removed,
 )
-from flowgraph.work_item.id import WorkItemId, work_item_id_text
+from flowgraph.work_item.id import (
+    NO_SUCCESSOR,
+    NoSuccessor,
+    Successor,
+    WorkItemId,
+    work_item_id_text,
+)
 from flowgraph.work_item.model import (
     BlockedWorkItem,
     CompletedWorkItem,
@@ -39,11 +45,12 @@ def _reason_kept(reason: str, superseded_by: WorkItemId | None) -> str:
     return said("reason", reason) if superseded_by is None else reason.strip()
 
 
-def _superseded_by_kept(item: WorkItemId, superseded_by: WorkItemId | None) -> WorkItemId | None:
-    """The work item that supersedes the item; raises RelationError when it is the item itself."""
+def _superseded_by_kept(item: WorkItemId, superseded_by: WorkItemId | None) -> Successor:
+    """The work item that supersedes the item, NO_SUCCESSOR for none; raises RelationError when
+    it is the item itself."""
     if superseded_by == item:
         raise RelationError(f"{work_item_id_text(item)} cannot be superseded by itself")
-    return superseded_by
+    return NO_SUCCESSOR if superseded_by is None else superseded_by
 
 
 def _removed_with(
@@ -63,11 +70,17 @@ def _removed_with(
     return tuple(kept)
 
 
-def _why(reason: str, superseded_by: WorkItemId | None) -> str:
+def _why(reason: str, by: Successor) -> str:
     """The reason the open Tasks go for: that of the work item, else what supersedes it."""
-    if reason or superseded_by is None:
+    if reason:
         return reason
-    return f"superseded by {work_item_id_text(superseded_by)}"
+    match by:
+        case WorkItemId():
+            return f"superseded by {work_item_id_text(by)}"
+        case NoSuccessor():
+            return reason
+        case _ as unreachable:
+            assert_never(unreachable)
 
 
 def _gone(
@@ -143,7 +156,13 @@ def superseded_by_of(item: WorkItemState) -> str:
     """The id of the work item that supersedes a removed one as written; empty for none."""
     match item:
         case RemovedWorkItem():
-            return "" if item.superseded_by is None else work_item_id_text(item.superseded_by)
+            match item.superseded_by:
+                case WorkItemId() as named:
+                    return work_item_id_text(named)
+                case NoSuccessor():
+                    return ""
+                case _ as unreachable:
+                    assert_never(unreachable)
         case WorkItem() | StartedWorkItem() | BlockedWorkItem() | CompletedWorkItem():
             return ""
         case _ as unreachable:

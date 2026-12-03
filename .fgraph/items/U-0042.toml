@@ -95,3 +95,11 @@ noted = 2026-12-03 12:12:07+00:00
 supersedes = [
     "U-0042#2",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Closed on 2026-12-03 with F-0037 (ack-keep): the open question of U-0042#3 was answered by U-0042#4 -- docs/board-review.md kept as it is, not linked from README.md."
+noted = 2026-12-03 12:12:09+00:00
+supersedes = [
+    "U-0042#3",
+]

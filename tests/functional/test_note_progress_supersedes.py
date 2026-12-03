@@ -1,7 +1,7 @@
 """The criterion of B-0037: a progress line given --supersedes is refused, not kept.
 
 Run end to end through `run` on a record in a temporary directory, through the file adapters of
-the package; no git is opened. The red tests are strict xfails until the refusal is built.
+the package; no git is opened.
 """
 
 from collections.abc import Sequence
@@ -20,7 +20,6 @@ ADD_STORY = ["add", "story", "a title", "--given", "a", "--when", "b", "--then",
 ADD_TASK = ["add", "task", "a task title", "--parent", "S-0001", "--output", "an output"]
 ADD_LINE = ["note", "S-0001", "--finding", "an earlier line"]
 RECORD = (ADD_STORY, ADD_TASK, ["start", "S-0001"], ["start", "T-0001"], ADD_LINE)
-XFAIL = pytest.mark.xfail(strict=True, reason="B-0037: a progress line drops --supersedes")
 
 
 @dataclass(frozen=True)
@@ -68,7 +67,6 @@ def record(tmp_path: Path) -> Path:
     return tmp_path
 
 
-@XFAIL
 @pytest.mark.parametrize("item", ["S-0001", "T-0001"], ids=["item", "task"])
 def test_a_progress_line_given_supersedes_is_refused_naming_the_option(
     record: Path, item: str
@@ -80,7 +78,6 @@ def test_a_progress_line_given_supersedes_is_refused_naming_the_option(
     )
 
 
-@XFAIL
 def test_a_progress_line_given_supersedes_leaves_the_file_of_the_work_item_as_it_was(
     record: Path,
 ) -> None:

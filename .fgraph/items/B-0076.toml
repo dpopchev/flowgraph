@@ -12,3 +12,8 @@ filed_during = "Q-0004"
 [criterion]
 observed = "the docstring of Written of src/flowgraph/item/commands.py says a landing tags main from its field completes; no module of src/flowgraph reads completes (only tests/feature/test_feature_next.py about lines 308 and 330), and land.py asks completed_with of src/flowgraph/feature/complete.py itself (found by the lane of Q-0004 on 2026-12-03)"
 expected = "the docstring of Written says what reads each of its fields as the code does, or completes leaves Written when U-0038 rewrites it"
+
+[[knowledge]]
+kind = "decision"
+text = "Decided on 2026-12-03 with the Tasks of U-0038 (agree): the docstring of Written is fixed by T-0817 of U-0038; B-0076 is completed when U-0038 lands, with no Task of its own."
+noted = 2026-12-03 20:27:06+00:00

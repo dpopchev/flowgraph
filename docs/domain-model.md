@@ -1532,7 +1532,9 @@ id, hours), `config_show` (directory) and `config_set` (directory, key, value). 
 `fgraph config` are two tools, the name of a tool being one word, and `fgraph config unset` is not
 served. A release is refused as on the command line -- nothing completed since the last tag, a work
 item with no answer of `fgraph verify`, a version tagged already -- its one line a tool error. No
-tool takes an approval. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
+tool takes an approval. config_set refuses development.approver, development.gate and delivery.push the
+same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, a fourth key being one more
+member, and its one line is a tool error. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
 
 S-0187 adds the tools terms and relate: `terms` (`directory`) and `relate` (`directory`, `first`,
 `kind` -- is-a or part-of -- and `second`). `terms` is the one read that gives text, since

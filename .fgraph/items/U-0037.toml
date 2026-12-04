@@ -1,5 +1,5 @@
 id = "U-0037"
-state = "blocked"
+state = "started"
 title = "Cut the states of a work item its types build and its moves refuse from four to none"
 description = "Phase 3, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0031). Its Tasks are written before its Feature starts."
 parent = "F-0031"
@@ -7,9 +7,6 @@ realizes = 3
 complexity = "high"
 created = 2026-11-25 08:56:09+00:00
 started = 2026-12-03 21:22:05+00:00
-since = 2026-12-03 21:22:20+00:00
-reason = "started by the landing of U-0035 on 2026-12-03; the developer said that day to complete F-0030 and F-0032 first (F-0042, its decision of 2026-12-03), so U-0037 of F-0031 waits; its first-pass Tasks are reviewed against main when it is unblocked"
-waiting_on = "F-0030, F-0032"
 depends_on = [
     "U-0035",
     "U-0036",

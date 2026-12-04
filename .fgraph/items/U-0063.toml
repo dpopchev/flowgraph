@@ -86,3 +86,8 @@ task = "T-1047"
 text = "red: exit 1 -- with item/knowledge and relation/work_item removed from PAIRS_LEFT, test 1 fails naming both."
 noted = 2026-12-04 12:07:20+00:00
 task = "T-1048"
+
+[[progress]]
+text = "red: exit 1 -- with knowledge/term removed from PAIRS_LEFT, test 1 fails naming it."
+noted = 2026-12-04 12:09:24+00:00
+task = "T-1049"

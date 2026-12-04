@@ -1,0 +1,3 @@
+name = "worktree"
+meaning = "The checkout of the branch of a started work item, in a folder beside the checkout of main, where its Tasks are worked and committed."
+added = 2026-12-04 18:54:49.741369+00:00

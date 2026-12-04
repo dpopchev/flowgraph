@@ -14,6 +14,11 @@ depends_on = [
     "U-0033",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main at ce28b22d (the merge 0f0efb2a plus one record commit) by read-only subagent haiku-u0034 on 2026-12-04: make check exit 0, 6900 passed in 493.95s, [DONE] all checks passed. Each rule stated once: the start, block, unblock, complete and remove of task/moves.py (22-147) and feature/moves.py (27-123) refuse through refused, those of the work item through work_item_refusal (work_item/moves.py 86, 125; removal.py 136); no raise of a refusal class left in task/moves.py or feature/moves.py; type Move of task/refusal.py:35 names the five moves. The rules that differ kept apart: a blocked Feature completes (feature/moves.py:95 case StartedFeature() | BlockedFeature()); a work item needs a Task (NoTaskError, work_item/moves.py:56), names its agent (is started already{holder}, :84), checks its Tasks (all_completed :104, settled :108); its removal takes its Tasks and a successor (_gone, removal.py:85, 134). No state class derives from another. fgraph status and fgraph show print; git status clean after the run."
+on = 2026-12-04 05:36:04+00:00
+
 [criterion]
 given = "main after the block and the unblock are stated once, where the start of a Task and of a Feature, the start of a work item against each of them, the complete of a Task and of a work item and the remove of a Task and of a Feature are near-literal copies"
 when = "make check runs"

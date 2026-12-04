@@ -12,6 +12,7 @@ from typing import assert_never
 
 from flowgraph.feature import Feature, removed_feature
 from flowgraph.item.commands import MESSAGE, Written, remove_item
+from flowgraph.item.happened import FeatureRemoved
 from flowgraph.item.id import parse_moved_id
 from flowgraph.item.moves import load_holder
 from flowgraph.parent import FeatureId, feature_id_text
@@ -19,7 +20,7 @@ from flowgraph.record import Now
 from flowgraph.record.store import Store
 from flowgraph.relation import RelationError
 from flowgraph.relation.depends import superseded_by_asked
-from flowgraph.status import rows_by_id
+from flowgraph.status import rows_under
 from flowgraph.task import (
     BlockedError,
     StartedAlreadyError,
@@ -69,6 +70,21 @@ def _removed_with(
             assert_never(unreachable)
 
 
+def removed_under(
+    feature: FeatureId, reason: str, on: datetime, begun: bool, store: Store
+) -> list[RemovedWorkItem]:
+    """The work items of the Feature removed with it, in the order of the record.
+
+    One left as it is, by `_removed_with`, is not among them; its refusals are raised.
+    """
+    named = feature_id_text(feature)
+    gone = [
+        _removed_with(named, store.load_work_item(held), reason, on, begun)
+        for held in rows_under(feature, store)
+    ]
+    return [item for item in gone if item is not None]
+
+
 def _remove_task(task_id: TaskId, reason: str, store: Store, now: Now) -> Written:
     """Remove the Task of that id from its started work item for the reason; what it says."""
     holder = remove_task(
@@ -92,9 +108,11 @@ def remove_named(
     item is removed from it, in Backlog, started or blocked. A Feature is removed with every work
     item of it in Backlog, each for the same reason, as one write; one removed before stays as
     it was, and under a started or blocked Feature a completed one does too. The Feature is
-    saved first, so a save of it refused, as on the branch of a work item, leaves nothing
-    written. Raises ItemIdError naming every kind when the text is the id of none, TaskIdError
-    or FeatureIdError for an id below 1, FeatureNotFoundError when the record holds no such
+    saved first and alone, so a save of it refused, as on the branch of a work item, leaves
+    nothing written; its work items in Backlog are removed by `reacted` of flowgraph.item.react
+    after it, in the same write, a refused save of one putting every file back.
+    Raises ItemIdError naming every kind when the text is the id of none, TaskIdError or
+    FeatureIdError for an id below 1, FeatureNotFoundError when the record holds no such
     Feature, EmptyPartError when the reason is blank, CompletedAlreadyError or
     RemovedAlreadyError when the Feature is completed or removed, and StartedAlreadyError when a
     work item of it is started, or CompletedAlreadyError when one is completed under a Feature
@@ -128,12 +146,7 @@ def _remove_feature(feature_id: FeatureId, reason: str, store: Store, now: Now) 
     loaded = store.features.load_feature(feature_id)
     removed = removed_feature(loaded, reason, on)
     begun = not isinstance(loaded, Feature)
-    under = [item_id for item_id, row in rows_by_id(store).items() if row.parent == named]
-    with_it = [
-        _removed_with(named, store.load_work_item(held), reason, on, begun) for held in under
-    ]
+    removed_under(feature_id, reason, on, begun, store)
     store.features.save_feature(removed)
-    for gone in with_it:
-        if gone is not None:
-            store.save_work_item(gone)
-    return Written(f"removed {named}\n", MESSAGE.format(f"remove {named}"))
+    happened = (FeatureRemoved(feature_id, reason, on, begun),)
+    return Written(f"removed {named}\n", MESSAGE.format(f"remove {named}"), happened=happened)

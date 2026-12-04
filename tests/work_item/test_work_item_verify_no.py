@@ -27,6 +27,7 @@ from flowgraph.work_item import (
     WorkItemId,
     WorkItemRow,
     WorkItemState,
+    add_bug_of_no,
     append_task,
     completed_task,
     completed_work_item,
@@ -73,17 +74,26 @@ def test_a_completed_work_item_keeps_the_answer_no_with_the_text_and_the_time() 
 def verify_no(
     item: WorkItemState, rows: list[WorkItemRow] | None = None, join: Parent = STANDALONE
 ) -> tuple[WorkItemId, list[WorkItemState]]:
-    """Answer no on the work item, its Bugs of the kind Fault; the Bug id and what was saved."""
+    """Answer no on the work item, its Bugs of the kind Fault; the Bug id and what was saved.
+
+    The work item is saved first and the Bug second.
+    """
     saved: list[WorkItemState] = []
-    added = verify_work_item_no(
+    answered = verify_work_item_no(
         item_id=item.id,
         text=TEXT,
-        bug=FAULT,
-        find_bug_rows=lambda: [] if rows is None else rows,
-        join=lambda _: join,
         load_work_item=lambda _: item,
         save_work_item=saved.append,
         now=lambda: ON,
+    )
+    added = add_bug_of_no(
+        item=answered,
+        text=TEXT,
+        on=ON,
+        bug=FAULT,
+        find_bug_rows=lambda: [] if rows is None else rows,
+        join=lambda _: join,
+        save_work_item=saved.append,
     )
     return added, saved
 
@@ -99,7 +109,7 @@ def test_a_no_saves_a_bug_in_backlog_amending_the_work_item_its_expected_the_the
         ON,
         amends=make_work_item_id(CHORE, 1),
     )
-    assert saved[0] == bug
+    assert saved[1] == bug
 
 
 @pytest.mark.command
@@ -111,19 +121,19 @@ def test_the_bug_takes_the_next_bug_id() -> None:
 @pytest.mark.command
 def test_the_bug_filed_on_a_bug_expects_what_that_bug_expected() -> None:
     _, saved = verify_no(FAULT_DONE, [work_item_row(FAULT_DONE)])
-    assert saved[0].criterion == make_defect(TEXT, "it works")
+    assert saved[1].criterion == make_defect(TEXT, "it works")
 
 
 @pytest.mark.command
-def test_the_work_item_is_saved_after_the_bug_with_the_answer_no() -> None:
+def test_the_work_item_is_saved_before_the_bug_with_the_answer_no() -> None:
     _, saved = verify_no(CHORE_DONE)
-    assert saved[1:] == [verified_work_item(CHORE_DONE, TEXT, ON, "no")]
+    assert saved[:1] == [verified_work_item(CHORE_DONE, TEXT, ON, "no")]
 
 
 @pytest.mark.command
 def test_the_bug_is_added_under_the_parent_the_join_gives() -> None:
     _, saved = verify_no(CHORE_DONE, join=make_feature_id(1))
-    assert saved[0].parent == make_feature_id(1)
+    assert saved[1].parent == make_feature_id(1)
 
 
 @pytest.mark.command
@@ -133,9 +143,6 @@ def test_a_no_on_a_spike_is_refused_and_nothing_is_saved() -> None:
         verify_work_item_no(
             item_id=PROBE_DONE.id,
             text=TEXT,
-            bug=FAULT,
-            find_bug_rows=list,
-            join=lambda parent: parent,
             load_work_item=lambda _: PROBE_DONE,
             save_work_item=saved.append,
             now=lambda: ON,

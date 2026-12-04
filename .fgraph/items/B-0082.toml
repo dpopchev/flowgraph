@@ -1,0 +1,10 @@
+id = "B-0082"
+state = "backlog"
+title = "Cut the subpackages of src/flowgraph the table of README.md leaves out from two, brief/ and goal/, to none"
+complexity = "low"
+created = 2026-12-04 10:12:59+00:00
+filed_during = "U-0062"
+
+[criterion]
+observed = "the subpackage table of README.md (lines 156-177 on main at 2f31e966) has no row for brief/ or goal/, both subpackages of src/flowgraph (found by read-only drafter opus-u0062 on 2026-12-04)"
+expected = "the table has one row per subpackage of src/flowgraph, brief/ and goal/ included"

@@ -52,3 +52,9 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: (1) Size: four Tasks of 76, 35, 76 and 18 files, each mechanical (remove three definitions, add one import) but long for one sitting; if that is too much for one agent, the item is broken down into one interim Upkeep per family, same greps. (2) The counts moved since the item was filed (95 and 94 files then): the thresholds 126, 92, 17 of the checks are measured at ade47a6b; a test file added before the item is ordered with a helper of its own raises them and they are measured again then. (3) Assumed, not asked: the ten files on a fake store or with no record are in the count (the title says none), their own helper keeping only its wiring under another name; and the five files that call run() through a helper of another name and define none of the three (test_about_item_refused.py, test_file_refused.py, test_graph_refused.py, test_show_wrong_id.py, test_wrong_feature_id.py) are outside it. (4) The helpers git (79 files), environment (75) and checkout (42) are copied as widely and are not named by the item: not planned here."
 noted = 2026-11-30 08:38:57+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "On 2026-12-04 the developer agreed (group 3) that the counts of U-0020 are stale -- its Given says 95 and 94 files, its Tasks hold thresholds measured at ade47a6b, and tests/functional has grown since (about 239 test files, a count of the review of the Backlog, not measured again). They are left as they are until the item is ordered, as its finding of 2026-11-30 (point 2) already says: it is last in the Backlog and every item landed before it adds test files, so a count measured now is stale again by then. Measured again, and the Given and the four checks amended, when it is ordered."
+noted = 2026-12-04 18:15:02+00:00
+mark = "open"

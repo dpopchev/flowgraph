@@ -1,4 +1,7 @@
-"""The reactions to a completion: its Feature completed, or its next work item started."""
+"""The reactions to a write: a completion completes its Feature or starts its next work item.
+
+The start of a Feature starts its first work item.
+"""
 
 from collections.abc import Sequence
 from datetime import UTC, datetime
@@ -11,7 +14,7 @@ from flowgraph.development import make_slug
 from flowgraph.development.scope import OutOfScopeError
 from flowgraph.feature import FeatureState, completed_feature, make_feature, started_feature
 from flowgraph.item.commands import ToBranch, Written
-from flowgraph.item.happened import WorkItemCompleted
+from flowgraph.item.happened import FeatureStarted, WorkItemCompleted
 from flowgraph.item.react import reacted
 from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
 from flowgraph.record import make_config
@@ -32,6 +35,8 @@ from flowgraph.work_item import (
     started_work_item,
     work_item_row,
 )
+from flowgraph.work_item.agent import NO_AGENT, Agent
+from flowgraph.work_item.handed import handed_work_item
 
 pytestmark = pytest.mark.command
 
@@ -83,6 +88,8 @@ def store(
     restores: list[None],
     *,
     refuse_feature: bool = False,
+    saved_items: list[WorkItemState] | None = None,
+    refuse_item: bool = False,
 ) -> Store:
     """The store of a record holding those Stories and the started Feature.
 
@@ -93,7 +100,11 @@ def store(
     features: dict[FeatureId, FeatureState] = {F1: STARTED}
 
     def save_work_item(item: WorkItemState) -> None:
+        if refuse_item:
+            raise OutOfScopeError("the work item is not written here")
         held[item.id] = item
+        if saved_items is not None:
+            saved_items.append(item)
 
     def save_feature(saved_feature: FeatureState) -> None:
         if refuse_feature:
@@ -129,11 +140,20 @@ def react(
     saved_features: list[FeatureState] | None = None,
     restores: list[None] | None = None,
     refuse_feature: bool = False,
+    saved_items: list[WorkItemState] | None = None,
+    refuse_item: bool = False,
 ) -> Written:
     """React to the write on a record of those Stories; what the write then says."""
     features = [] if saved_features is None else saved_features
     restored = [] if restores is None else restores
-    held = store(items, features, restored, refuse_feature=refuse_feature)
+    held = store(
+        items,
+        features,
+        restored,
+        refuse_feature=refuse_feature,
+        saved_items=saved_items,
+        refuse_item=refuse_item,
+    )
     return reacted(written, held, lambda: NOW, UNLIMITED)
 
 
@@ -204,3 +224,32 @@ def test_a_work_item_standing_alone_leaves_the_write_as_it_is() -> None:
 def test_a_write_with_nothing_happened_is_returned_as_it_is() -> None:
     written = Written(COMPLETED_ALONE, COMPLETE_MESSAGE)
     assert react([done(), story(3)], written) == written
+
+
+def feature_start(agent: Agent | None = None) -> Written:
+    """What the start of F-0001 with S-0003 says, as the move returns it, handed to that agent."""
+    handed = NO_AGENT if agent is None else agent
+    return Written(
+        "started F-0001 with S-0003\n",
+        "chore: start F-0001 in the record",
+        ToBranch(S3, make_slug("title-3")),
+        happened=(FeatureStarted(F1, S3, DAY[7], handed),),
+    )
+
+
+def test_a_feature_started_saves_its_first_work_item_started_at_its_time() -> None:
+    saved_items: list[WorkItemState] = []
+    react([story(3)], feature_start(), saved_items=saved_items)
+    assert saved_items == [started_work_item(story(3), DAY[7])]
+
+
+def test_the_first_work_item_is_handed_to_the_agent_the_start_names() -> None:
+    saved_items: list[WorkItemState] = []
+    react([story(3)], feature_start(Agent("sonnet-a1")), saved_items=saved_items)
+    assert saved_items == [
+        handed_work_item(started_work_item(story(3), DAY[7]), Agent("sonnet-a1"))
+    ]
+
+
+def test_a_feature_started_leaves_the_write_as_it_is() -> None:
+    assert react([story(3)], feature_start()) == feature_start()

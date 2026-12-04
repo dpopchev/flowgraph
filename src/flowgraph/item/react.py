@@ -3,21 +3,23 @@
 A move saves its own aggregate alone and says in `Written.happened` what it did; reacted runs
 what each of those values asks of another aggregate, in the same write and before its commit:
 the completion of a work item completes its Feature when it is the last of it, else starts the
-next work item of that Feature.
+next work item of that Feature; the start of a Feature starts its first work item.
 """
 
 from typing import assert_never
 
+from flowgraph import work_item
 from flowgraph.feature import CompletedFeature
 from flowgraph.feature.complete import completed_with
 from flowgraph.feature.next import NOT_STARTED, next_of, start_next
 from flowgraph.item.commands import MESSAGE, Written
-from flowgraph.item.happened import WorkItemCompleted
+from flowgraph.item.happened import FeatureStarted, WorkItemCompleted
 from flowgraph.item.moves import at_evidence
 from flowgraph.parent import feature_id_text
 from flowgraph.record import Config, Now
 from flowgraph.record.store import Store
 from flowgraph.work_item import CompletedWorkItem, work_item_id_text
+from flowgraph.work_item.handed import handed_work_item
 
 
 def _feature_completed(
@@ -65,6 +67,21 @@ def _completion_reacted(
     return Written(written.out + started.out, MESSAGE.format(both), started.branch)
 
 
+def _first_started(started: FeatureStarted, store: Store) -> None:
+    """Save the first work item a Feature starts with, started at that time.
+
+    A failure puts every file of the record back, the Feature the move saved included, and is
+    raised.
+    """
+    try:
+        held = store.load_work_item(started.first)
+        begun = work_item.started_work_item(held, started.on)
+        store.save_work_item(handed_work_item(begun, started.agent))
+    except Exception:
+        store.restore_files()
+        raise
+
+
 def reacted(written: Written, store: Store, now: Now, config: Config) -> Written:
     """React to each value the write says happened, in order; what the write then says.
 
@@ -75,6 +92,8 @@ def reacted(written: Written, store: Store, now: Now, config: Config) -> Written
         match happened:
             case WorkItemCompleted(item=done):
                 written = _completion_reacted(written, done, store, now, config)
+            case FeatureStarted() as started:
+                _first_started(started, store)
             case _ as unreachable:
                 assert_never(unreachable)
     return written

@@ -39,6 +39,15 @@ check = "test -f tests/status/text/test_status_inbox.py && uv run pytest tests/s
 expected_output = "changed: status_text of src/flowgraph/status/text.py takes inbox, the names, and writes 'inbox (n)' (a frame: 'Inbox (n)') with each name two spaces in, above the first bucket, nothing for none; status_item and watch_item of src/flowgraph/status/view.py pass store.find_inbox(); created: tests/status/text/test_status_inbox.py states it; no xfail mark is left in tests/functional/test_inbox_above_backlog.py; the JSON of status is unchanged"
 created = 2026-12-04 17:45:47+00:00
 
+[[tasks]]
+id = "T-1121"
+state = "backlog"
+title = "Change docs/reference.md and docs/domain-model.md to say status and watch list the notes of local/inbox above the Backlog"
+description = "Two files, prose only, plain ASCII; keep what the earlier work items of F-0043 added. In docs/reference.md find by grep the sentence that begins 'fgraph status lists the headings in the order above' and add after its paragraph: 'It lists the notes of local/inbox above the Backlog: inbox (n), then the name of each note, nothing when there is none; a frame of fgraph watch lists them the same under Inbox (n); the JSON holds no such key (S-0204).' Keep 'notes of local/inbox above the Backlog' whole on one line. In docs/domain-model.md add a bullet after the one S-0201 added (the one with 'record: <path>') saying the same, with the folder as the one beside the record directory (the record of main in a worktree). Out of bounds: every file but these two."
+check = "grep -qF 'notes of local/inbox above the Backlog' docs/reference.md && grep -qF 'notes of local/inbox above the Backlog' docs/domain-model.md"
+expected_output = "changed: docs/reference.md, the status section and the watch section, says fgraph status and a frame of fgraph watch list inbox (n) and the name of each note of local/inbox above the Backlog, nothing for none, the JSON unchanged; changed: docs/domain-model.md gains a bullet with the same facts, naming S-0204 and the developer's request of 2026-12-01"
+created = 2026-12-04 17:45:48+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open from the request of 2026-12-01: what is shown above the Backlog -- the count of notes, their file names, or each note's title line; status, watch or both; whether status --format json gains a key."

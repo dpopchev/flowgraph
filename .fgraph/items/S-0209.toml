@@ -5,6 +5,8 @@ description = "Filed on the word of the developer of 2026-12-03 (agree), after f
 about = [
     "feature",
     "development",
+    "goal",
+    "work-item",
 ]
 complexity = "medium"
 created = 2026-12-03 07:20:18+00:00

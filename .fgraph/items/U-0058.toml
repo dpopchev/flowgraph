@@ -17,6 +17,11 @@ depends_on = [
 ]
 filed_during = "U-0019"
 
+[verified]
+answer = "yes"
+text = "Run on 2026-12-04 by read-only subagent haiku-u0058 on main at 2f31e966 (the code of the landing f6da50a7; the diff after it is .fgraph/items/U-0058.toml alone): grep -c '(\"development\", \"item\")' tests/test_subpackage_imports.py printed 0; env TMPDIR=/tmp make check printed 'make exit=0', '6925 passed in 663.22s (0:11:03)', '[DONE] tests passed', '[DONE] all checks passed'. TMPDIR=/tmp set for the run because of B-0079."
+on = 2026-12-04 10:13:33+00:00
+
 [criterion]
 given = "main after U-0019, where src/flowgraph/item/commands.py and src/flowgraph/item/moves.py import Slug from flowgraph.development, which imports flowgraph.item back, and PAIRS_LEFT of tests/test_subpackage_imports.py holds sixteen pairs"
 when = "make check runs with the check of the imports taken per subpackage"

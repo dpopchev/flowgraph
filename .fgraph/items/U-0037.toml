@@ -84,3 +84,8 @@ noted = 2026-12-04 04:34:53+00:00
 kind = "decision"
 text = "The developer said on 2026-12-04 (both, taking agree-all): the review of read-only subagent opus-u0037 against main at 1579ed85 is agreed. T-0762, T-0763, T-0764, T-0765 and T-0766 are amended as it proposed (each kept in design, amended for stale facts; T-0764 names the constructor make_started_tasks). The open points of 2026-11-25: (1) option A, pyright refuses the direct build and one smart constructor refuses at runtime, no __post_init__ (rules/python.md:194); dataclasses.replace stays unchecked by pyright 1.1.414 and the docs say so (T-0766); (2) a verified Spike is refused by a check in one place, verified_work_item, not a type split; (3) one NewType StartedTasks built by make_started_tasks; (4) the replace(item, tasks=...) sites of work_item/tasks.py are not wrapped; (5) the settle callable of T-0762; (6) a completed work item with no Task stays out of U-0037; (7) closed, U-0037 depends on U-0035 and U-0036; (8) complexity stays high, the lane opus; (9) closed by the decision of F-0031 of 2026-11-30 (waiting_on stays text) and its description (no handed state required). Found by the review and filed: B-0080, B-0081. U-0037 is unblocked and its lane starts, in parallel with Q-0006, which shares no file with it; U-0058 waits for U-0037 to land (both change src/flowgraph/item/commands.py)."
 noted = 2026-12-04 08:44:13+00:00
+
+[[progress]]
+text = "red: exit 1 (the grep of Settle in moves.py; the 118 named tests pass before the change)"
+noted = 2026-12-04 08:45:22+00:00
+task = "T-0762"

@@ -1,3 +1,6 @@
 name = "closing"
 meaning = "The answer, yes or no, with its evidence, that fgraph verify keeps on a completed Story, Bug or Upkeep once its criterion is run on main."
 added = 2026-12-04 18:54:58.537061+00:00
+part_of = [
+    "delivery",
+]

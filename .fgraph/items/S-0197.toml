@@ -37,6 +37,15 @@ check = "uv run pytest tests -q -p no:cacheprovider && ! grep -q 'date().isoform
 expected_output = "changed: src/flowgraph/across/knowledge_list.py, src/flowgraph/across/knowledge_governed.py, src/flowgraph/about/text.py and src/flowgraph/about/touched.py print utc_day in place of date().isoformat(); the xfail mark of test (3) of tests/functional/test_dates_utc.py is gone; the whole suite is green"
 created = 2026-12-04 17:41:57+00:00
 
+[[tasks]]
+id = "T-1122"
+state = "backlog"
+title = "Print the days of fgraph brief and of the head of a term as utc_day, removing the last mark of tests/functional/test_dates_utc.py"
+description = "Part c of three; the last. Red first: rewrite the expectations below and remove the last mark (test (4)), see them fail, then change the renderers. Source (find each passage by grep -n 'date().isoformat()' on its file, never by a line number). src/flowgraph/brief/text.py (two sites: the knowledge line and 'superseded by ... on DAY'), src/flowgraph/across/term_item.py (_head_text, the day added). Tests (6 files): tests/brief/test_text.py (55 and 86 only), tests/term/test_term_item.py (149), tests/functional/test_brief.py (150 only), test_brief_superseded.py (115 only), test_about_items.py (145, 153 only), and tests/functional/test_dates_utc.py (remove the last XFAIL and its definition; the file keeps its tests). If grep -rn 'date().isoformat()' src still finds a site after the three parts, change it too and say which file. Out of bounds: src/flowgraph/status/, src/flowgraph/about/, src/flowgraph/across/knowledge_*.py, every JSON document module, the frame of watch, README.md, docs/."
+check = "uv run pytest tests -q -p no:cacheprovider && ! grep -rq 'date().isoformat()' src && ! grep -q xfail tests/functional/test_dates_utc.py && make lines && uv run pyright"
+expected_output = "changed: src/flowgraph/brief/text.py and src/flowgraph/across/term_item.py print utc_day; no date().isoformat() is left in src and no xfail mark in tests/functional/test_dates_utc.py; the whole suite is green"
+created = 2026-12-04 18:07:16+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open from the request of 2026-12-01: which times mislead today -- a frame of watch already prints UTC with +00:00; the wish read as every time fgraph prints in UTC with its zone said; the other reading is the local time of the developer with its zone. Which times to cover (notes, status, show, watch) is open too."

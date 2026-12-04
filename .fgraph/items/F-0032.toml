@@ -39,3 +39,8 @@ noted = 2026-12-03 22:37:35+00:00
 kind = "decision"
 text = "The developer said on 2026-12-04 (agree-both): the answer of Q-0006 is taken. The pairs left after U-0058 are cut by four Upkeeps, one per family, in the order Q-0006 probed: U-0062 COMMAND (development/feature), U-0063 VIEW (eight pairs), U-0064 VALUE (three pairs), U-0065 STORE (three pairs), each depending on the one before, U-0062 on U-0058, and U-0059, which realizes criterion 3, now on U-0065. The names of the new subpackages (command, view, held, store) are provisional, settled when each is ordered. U-0058 runs first with its Task T-1042 as drafted by sonnet-u0058."
 noted = 2026-12-04 09:48:59+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer said on 2026-12-04 (across): the subpackage of the family VIEW (U-0063) is named across, as its drafter opus-u0063 proposed: three of its eleven modules write and four hold the checks a command asks, so view, already the CQRS role, the pytest marker and the views.py modules, would misname it; across names what they share, each reads aggregates other than its own on the store. Its modules are named <package>_<module>.py. The six Tasks of U-0063 are agreed as drafted against the end state of U-0062; U-0064 and U-0065 are drafted against that name."
+noted = 2026-12-04 12:04:05+00:00

@@ -1,12 +1,14 @@
 id = "U-0062"
-state = "started"
+state = "completed"
 title = "Cut the pairs of subpackages of src/flowgraph that import each other from fifteen to fourteen: the commands that write a second aggregate sit above development"
 description = "The family COMMAND of the answer of Q-0006 (its decision and progress note of 2026-12-04), filed on the word of the developer of 2026-12-04 (agree-both). Moves the eleven modules named in the Given to a new subpackage, its name provisional (command); probed by Q-0006 to cut development/feature and add no pair. Its Tasks are written when it is ordered."
 parent = "F-0032"
 complexity = "high"
 created = 2026-12-04 09:48:32+00:00
 started = 2026-12-04 10:27:15+00:00
+completed = 2026-12-04 10:51:03+00:00
 agent = "opus-u0062"
+commit = "f664d27e"
 depends_on = [
     "U-0058",
 ]

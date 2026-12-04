@@ -1,0 +1,15 @@
+id = "U-0068"
+state = "backlog"
+title = "Cut the tests of the item file shapes kept apart from src/flowgraph/held from three to none"
+description = "Found by read-only drafter sonnet-u0064 on 2026-12-04; the counterpart of U-0066 and U-0067 for U-0064. Its Tasks are written when it is ordered."
+complexity = "low"
+created = 2026-12-04 12:17:05+00:00
+depends_on = [
+    "U-0064",
+]
+filed_during = "U-0064"
+
+[criterion]
+given = "main after U-0064, where the modules of src/flowgraph/held keep their tests in tests/item/file_refusal, tests/item/test_held_time.py and tests/item/test_write_checked.py"
+when = "make check runs"
+then = "it still passes with those tests in tests/held beside their modules"

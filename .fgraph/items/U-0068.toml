@@ -2,6 +2,10 @@ id = "U-0068"
 state = "backlog"
 title = "Cut the tests of the item file shapes kept apart from src/flowgraph/held from three to none"
 description = "Found by read-only drafter sonnet-u0064 on 2026-12-04; the counterpart of U-0066 and U-0067 for U-0064. Its Tasks are written when it is ordered."
+about = [
+    "record",
+    "work-item",
+]
 complexity = "low"
 created = 2026-12-04 12:17:05+00:00
 depends_on = [

@@ -1,3 +1,6 @@
 name = "check"
 meaning = "The one command of a Task, judged by its exit status, that fails until the output of the Task exists and is run when the Task is completed."
 added = 2026-12-04 18:54:54.430609+00:00
+part_of = [
+    "task",
+]

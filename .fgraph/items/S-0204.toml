@@ -12,6 +12,15 @@ given = "a repository whose local/inbox holds two notes waiting to be filed"
 when = "the developer runs fgraph status or fgraph watch"
 then = "above the Backlog it shows what local/inbox holds; with no local/inbox, or an empty one, nothing is shown there"
 
+[[tasks]]
+id = "T-1118"
+state = "backlog"
+title = "Add tests/functional/test_inbox_above_backlog.py -> failing on the criterion of S-0204"
+description = "One new file, no source change: tests/functional/test_inbox_above_backlog.py (new), pytestmark = pytest.mark.functional, one assert per test. Copy CRITERION, Outcome, fgraph, at and record of tests/functional/test_watch_frame.py (the record lives in tmp_path/.fgraph, so the inbox is tmp_path/'local'/'inbox'). Fixture notes: record(tmp_path, [add story 'title 1' with CRITERION]); then (tmp_path / 'local' / 'inbox').mkdir(parents=True) and two files 2026-12-01-flowgraph-a.md and 2026-12-01-flowgraph-b.md written with 'a note'. XFAIL = pytest.mark.xfail(strict=True, reason='S-0204: status and watch show nothing of local/inbox'). Red tests under XFAIL, one each: `status` lines[:4] == ['inbox (2)', '  2026-12-01-flowgraph-a.md', '  2026-12-01-flowgraph-b.md', 'backlog (1)']; `watch --count 1` lines from the line 'Inbox (2)' (found by that text, never by an index: the head and record lines of S-0201 stand above) are ['Inbox (2)', '  2026-12-01-flowgraph-a.md', '  2026-12-01-flowgraph-b.md', 'Backlog (1)']. Guards, no mark (they pass today and hold the rest): with no local/inbox the first line of status is 'backlog (1)'; with an empty local/inbox no line of status or of watch starts with 'inbox' or 'Inbox'; `status --format json` is the same bytes with the two notes as without them; a file '.hidden' written beside the two notes is on no line of status (it passes today, as nothing is listed: a guard that holds once the notes are). See each marked test fail under --runxfail. Existing tests: none changes. Out of bounds: every file under src/, every other test file, README.md, docs/."
+check = "uv run pytest tests/functional/test_inbox_above_backlog.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_inbox_above_backlog.py"
+expected_output = "created: tests/functional/test_inbox_above_backlog.py states that fgraph status and a frame of fgraph watch list inbox (2) and the two note names above the Backlog when local/inbox holds two notes, nothing when local/inbox is absent or empty, and that the JSON of status is the same bytes. Each red test carries a strict xfail naming S-0204"
+created = 2026-12-04 17:45:44+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open from the request of 2026-12-01: what is shown above the Backlog -- the count of notes, their file names, or each note's title line; status, watch or both; whether status --format json gains a key."

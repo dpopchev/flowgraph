@@ -26,6 +26,7 @@ from flowgraph.mcp.stdio import Serve
 from flowgraph.parser import REFUSED, build_command_line, help_asked
 from flowgraph.parser.command import command_said
 from flowgraph.parser.ids import ids_read
+from flowgraph.parser.init import init_record
 from flowgraph.parser.locked import takes_lock
 from flowgraph.parser.not_given import (
     no_check,
@@ -54,7 +55,7 @@ from flowgraph.record import (
     why_missing,
     why_no_record,
 )
-from flowgraph.record.init import MakeDir, RemoveDir, init_record
+from flowgraph.record.init import MakeDir, RemoveDir
 from flowgraph.record.lock import LockRecord
 from flowgraph.record.parse_memo import make_memo
 from flowgraph.record.store import OpenStore, Store, open_files

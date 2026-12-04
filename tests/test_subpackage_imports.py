@@ -21,7 +21,6 @@ PAIRS_LEFT: frozenset[tuple[str, str]] = frozenset(
     {
         ("development", "feature"),
         ("development", "item"),
-        ("development", "record"),
         ("feature", "item"),
         ("feature", "knowledge"),
         ("feature", "record"),

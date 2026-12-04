@@ -1,4 +1,4 @@
-"""The criterion of S-0212: fgraph knowledge --unreached lists the live standing lines no query reaches.
+"""The criterion of S-0212: fgraph knowledge --unreached lists the standing lines none reaches.
 
 Run end to end on a record in a temporary directory, through run() of the package, no git. The
 tests assert on the refs listed, never on the day of a line.
@@ -16,8 +16,6 @@ from flowgraph.cli import open_files, run
 from tests.functional.completed_story import ADD_FEATURE, ADD_STORY, STANDING_ALONE
 
 pytestmark = pytest.mark.functional
-
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0212: fgraph knowledge takes no --unreached")
 
 NONE_LINE = "no unreached live standing lines in the record\n"
 
@@ -91,52 +89,42 @@ def listed(tmp_path: Path, script: Sequence[Sequence[str]], *options: str) -> Ou
 
 
 class TestUnreachedOfARecordOfEveryCase:
-    @XFAIL
     def test_unreached_exits_with_zero(self, tmp_path: Path) -> None:
         assert listed(tmp_path, RECORD).status == 0
 
-    @XFAIL
     def test_unreached_lists_the_bare_line_and_its_successor_alone(self, tmp_path: Path) -> None:
         assert refs(listed(tmp_path, RECORD)) == ["S-0001#1", "S-0001#6"]
 
-    @XFAIL
     def test_unreached_leaves_out_a_line_of_a_work_item_in_backlog(self, tmp_path: Path) -> None:
         out = listed(tmp_path, RECORD)
         assert (out.status, "S-0002#1" in refs(out)) == (0, False)
 
-    @XFAIL
     def test_unreached_leaves_out_a_line_of_a_started_work_item(self, tmp_path: Path) -> None:
         out = listed(tmp_path, [*RECORD, ["start", "S-0002"]])
         assert (out.status, "S-0002#1" in refs(out)) == (0, False)
 
-    @XFAIL
     def test_unreached_leaves_out_a_line_of_a_feature_in_backlog(self, tmp_path: Path) -> None:
         out = listed(tmp_path, RECORD)
         assert (out.status, "F-0001#1" in refs(out)) == (0, False)
 
-    @XFAIL
     def test_unreached_leaves_out_a_line_that_governs_a_file(self, tmp_path: Path) -> None:
         out = listed(tmp_path, RECORD)
         assert (out.status, "S-0001#2" in refs(out)) == (0, False)
 
-    @XFAIL
     def test_unreached_leaves_out_a_line_about_a_term(self, tmp_path: Path) -> None:
         out = listed(tmp_path, RECORD)
         assert (out.status, "S-0001#3" in refs(out)) == (0, False)
 
-    @XFAIL
     def test_unreached_leaves_out_a_live_finding_with_no_mark(self, tmp_path: Path) -> None:
         out = listed(tmp_path, RECORD)
         assert (out.status, "S-0001#4" in refs(out)) == (0, False)
 
-    @XFAIL
     def test_unreached_leaves_out_a_line_a_later_line_supersedes(self, tmp_path: Path) -> None:
         out = listed(tmp_path, RECORD)
         assert (out.status, "S-0001#5" in refs(out)) == (0, False)
 
 
 class TestUnreachedInJson:
-    @XFAIL
     def test_json_lists_the_same_refs_under_lines(self, tmp_path: Path) -> None:
         record(tmp_path, RECORD)
         out = fgraph(["knowledge", "--unreached", "--format", "json"], tmp_path)
@@ -147,19 +135,16 @@ class TestUnreachedInJson:
 
 
 class TestUnreachedNarrowedToFindings:
-    @XFAIL
     def test_unreached_of_the_finding_kind_says_none(self, tmp_path: Path) -> None:
         out = listed(tmp_path, RECORD, "--kind", "finding")
         assert (out.status, out.out) == (0, NONE_LINE)
 
 
 class TestUnreachedOfARecordWithNoUnreachedLine:
-    @XFAIL
     def test_unreached_of_pending_lines_alone_says_none(self, tmp_path: Path) -> None:
         out = listed(tmp_path, PENDING_ONLY)
         assert (out.status, out.out) == (0, NONE_LINE)
 
-    @XFAIL
     def test_unreached_of_lines_on_a_file_and_a_term_says_none(self, tmp_path: Path) -> None:
         out = listed(tmp_path, [*STANDING_ALONE, ADD_TERM, *ON_COMPLETED[1:3]])
         assert (out.status, out.out) == (0, NONE_LINE)

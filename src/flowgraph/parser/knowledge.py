@@ -71,6 +71,12 @@ def knowledge_command(commands: Commands) -> argparse.ArgumentParser:
         help="list the live lines alone: those no later line supersedes",
     )
     knowledge.add_argument(
+        "--unreached",
+        action="store_true",
+        help="list the live standing lines of completed or removed items that govern no file "
+        "and are about no term",
+    )
+    knowledge.add_argument(
         "--format",
         default=TEXT,
         metavar="FORMAT",

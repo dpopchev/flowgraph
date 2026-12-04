@@ -1,0 +1,3 @@
+name = "configuration"
+meaning = "The keys of .fgraph/config.toml, read before any command, that set how a record works: its development, git, status and limits."
+added = 2026-12-04 18:55:03.961221+00:00

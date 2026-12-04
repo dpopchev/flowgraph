@@ -42,12 +42,13 @@ commit = "9d60aebdb14bbe6c442576f655f63691943c4857"
 
 [[tasks]]
 id = "T-1055"
-state = "backlog"
+state = "started"
 title = "Name src/flowgraph/held in README.md and its paths in docs/domain-model.md -> its row in the table of subpackages, the row of item reworded, the pairs left at 3, no path of a moved module left"
 description = "Drafted on 2026-12-04 by read-only subagent sonnet-u0064 on a scratch copy of U-0063's end state and agreed by the developer (agree u64); main's README.md says (U-0019): 6 on 2026-12-04, as the draft read it. If test -f src/flowgraph/held/task_file.py fails, the second Task is not completed: stop and say so. Docs only, last. Red first: the check fails at the grep of the old paths (exit 1, probed); keep that in a progress note. (1) docs/domain-model.md (5083): the two lines that name a moved path, found by grep -nE 'src/flowgraph/item/(file|file_refusal|held_time|task_file)\\.py' docs/domain-model.md, never by line number; only the path changes, item to held, each sentence as it is. (2) README.md (190, about 191 after): the row held/ in its sorted place between graph/ and item/, padded to the widths of the table; the row of item/ reworded so it no longer says an item's file, ids and says its ids and commands by id; the sentence (U-0019): 6 on 2026-12-04 reads 3 with the date of the Task, keeping its wrap after on. Stop if a third line of docs/domain-model.md or README.md names a moved path, or the table has no across/ row; say which. Out of bounds: every other passage of docs/ and README.md; the rows brief/ and goal/ the table lacks (B-0082); src/ and tests/."
 check = "env TMPDIR=/tmp uv run pytest tests/test_subpackage_imports.py -q -p no:cacheprovider && ! grep -rqE 'src/flowgraph/item/(file|file_refusal|held_time|task_file)\\.py' docs README.md src --include='*.md' --include='*.py' && grep -q '^| `held/`' README.md && grep -q '^| `item/` .*ids and commands by id' README.md && ! grep -q \"an item's file, ids\" README.md && grep -q '(U-0019): 3 on' README.md && make lines && uv run pyright"
 expected_output = "changed: README.md: the table of subpackages gains the row held/ (the shapes of an item file: its tables, the times it holds, its refusal) between graph/ and item/, the row of item/ reads its ids and commands by id, the sentence on the pairs left (U-0019) reads 3 on the day of the Task; docs/domain-model.md names src/flowgraph/held/file.py and src/flowgraph/held/file_refusal.py where it named their old paths under src/flowgraph/item/"
 created = 2026-12-04 13:35:55+00:00
+started = 2026-12-04 13:39:45+00:00
 
 [[progress]]
 text = "red: exit 2"

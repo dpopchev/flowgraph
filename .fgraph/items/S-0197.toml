@@ -46,6 +46,15 @@ check = "uv run pytest tests -q -p no:cacheprovider && ! grep -rq 'date().isofor
 expected_output = "changed: src/flowgraph/brief/text.py and src/flowgraph/across/term_item.py print utc_day; no date().isoformat() is left in src and no xfail mark in tests/functional/test_dates_utc.py; the whole suite is green"
 created = 2026-12-04 18:07:16+00:00
 
+[[tasks]]
+id = "T-1123"
+state = "backlog"
+title = "Say in docs/reference.md that every day fgraph prints in text is a day in UTC and says UTC"
+description = "Change docs/reference.md only; find the passage by grep -n 'in UTC' docs/reference.md (the watch frame paragraph), never by line number; add one or two sentences after it; plain ASCII; keep the words day in UTC whole on one line: the check greps them. If README.md or docs/domain-model.md show a printed day as a bare date in a code block (grep -n '20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]  ' README.md docs/*.md), stop and say which: they are a next Task. Out of bounds: every other file."
+check = "grep -q 'day in UTC' docs/reference.md"
+expected_output = "changed: docs/reference.md, in its passage on the time of a frame of watch (grep -n 'in UTC' docs/reference.md), says that the day printed by show, knowledge, about and brief is a day in UTC, as 2026-01-01 UTC, and that the JSON times hold +00:00 (S-0197)"
+created = 2026-12-04 18:07:17+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open from the request of 2026-12-01: which times mislead today -- a frame of watch already prints UTC with +00:00; the wish read as every time fgraph prints in UTC with its zone said; the other reading is the local time of the developer with its zone. Which times to cover (notes, status, show, watch) is open too."

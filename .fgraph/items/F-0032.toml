@@ -44,3 +44,8 @@ noted = 2026-12-04 09:48:59+00:00
 kind = "decision"
 text = "The developer said on 2026-12-04 (across): the subpackage of the family VIEW (U-0063) is named across, as its drafter opus-u0063 proposed: three of its eleven modules write and four hold the checks a command asks, so view, already the CQRS role, the pytest marker and the views.py modules, would misname it; across names what they share, each reads aggregates other than its own on the store. Its modules are named <package>_<module>.py. The six Tasks of U-0063 are agreed as drafted against the end state of U-0062; U-0064 and U-0065 are drafted against that name."
 noted = 2026-12-04 12:04:05+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer said on 2026-12-04 (agree u64): the three Tasks of U-0064 (T-1053 to T-1055) are agreed as drafted by sonnet-u0064; the subpackage of the family VALUE is named held, since the code already says held for what a file is read into (HeldTime, HeldTask, held_file); importers are rewritten, no re-export (a re-export cuts no pair, probed)."
+noted = 2026-12-04 13:36:01+00:00

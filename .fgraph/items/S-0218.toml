@@ -1,0 +1,17 @@
+id = "S-0218"
+state = "backlog"
+title = "Raise the layouts of fgraph status and of a frame of fgraph watch that show Backlog, In Progress and Completed side by side as columns from none to one, kept to the width of the terminal"
+description = "Filed on the word of the developer of 2026-12-04 (all) on the suggestions for the direction Agile Workflow Using Kanban; it gives the developer the board a Kanban method is read from, the three columns of the flow in one view, on the one renderer (a frame of watch is the text of status under its head); it is the first slice of the board: Features nested, marks and the Inbox are later slices."
+about = [
+    "backlog",
+    "in-progress",
+    "completed",
+    "bucket",
+]
+complexity = "medium"
+created = 2026-12-04 18:37:59+00:00
+
+[criterion]
+given = "main after F-0043 and the Story that adds src/flowgraph/status/headed.py (the headings read Backlog (n), In Progress (n), Completed (n)), a record with items in Backlog, In Progress, Completed and Removed, and a terminal 80 columns wide"
+when = "the developer runs fgraph status --board, or fgraph watch --board"
+then = "Backlog, In Progress and Completed are columns side by side, each headed as status heads its bucket and holding one line per item, its id and its title cut to the column, Removed left out, and a terminal narrower than the 66 columns the board needs gets the list as fgraph status prints it, under one line that says why"

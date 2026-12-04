@@ -1,7 +1,7 @@
 """The verify command by id: it keeps the answer of a closing on a completed work item.
 
 A no saves the work item alone; the Bug that amends it is added in the same write by `reacted`
-of flowgraph.item.react. It runs on the store of a
+of flowgraph.command.react. It runs on the store of a
 record, as the commands of a work item do (`flowgraph.item.commands`).
 """
 
@@ -68,7 +68,7 @@ def verify_item_no(item: str, text: str, store: Store, now: Now) -> Written:
     """Keep the answer no of the closing of the work item of that id; what the write says.
 
     The work item is saved alone, after the refusals of `verify_item`. The Bug the no files is
-    added by `reacted` of flowgraph.item.react in the same write, a failure there putting every
+    added by `reacted` of flowgraph.command.react in the same write, a failure there putting every
     file of the record back as it was.
     """
     item_id = _verified_id(item)

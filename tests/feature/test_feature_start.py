@@ -7,6 +7,7 @@ from typing import Never
 
 import pytest
 
+from flowgraph.command.react import reacted
 from flowgraph.criterion import NO_COMMIT, make_scenario
 from flowgraph.development import make_slug
 from flowgraph.development.driver import NoComplexityError
@@ -29,7 +30,6 @@ from flowgraph.feature.start import (
 )
 from flowgraph.item.commands import ToBranch, Written
 from flowgraph.item.happened import FeatureStarted
-from flowgraph.item.react import reacted
 from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
 from flowgraph.record import Config, make_config
 from flowgraph.record.queue import Queue, make_queue

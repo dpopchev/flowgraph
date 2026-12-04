@@ -9,6 +9,7 @@ from typing import Never
 
 import pytest
 
+from flowgraph.command.react import reacted
 from flowgraph.criterion import NO_COMMIT, EmptyPartError, make_scenario
 from flowgraph.development.scope import OutOfScopeError, Scope, within
 from flowgraph.feature import (
@@ -36,7 +37,6 @@ from flowgraph.feature.remove import remove_named
 from flowgraph.feature.start import check_start_under_feature
 from flowgraph.item.commands import Written
 from flowgraph.item.happened import FeatureRemoved
-from flowgraph.item.react import reacted
 from flowgraph.knowledge import FINDING, make_knowledge_line
 from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
 from flowgraph.record import make_config

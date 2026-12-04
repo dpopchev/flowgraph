@@ -31,7 +31,7 @@ def completed_with(done: CompletedWorkItem, store: Store) -> CompletedFeature | 
     of it is completed or removed, at the completed time and in the commit of the work item. A
     work item standing alone completes none, and neither does one under a Feature never
     started, whose bucket stays derived, or under one completed or removed already. reacted of
-    flowgraph.item.react runs it on each completion and saves the Feature it returns. Raises
+    flowgraph.command.react runs it on each completion and saves the Feature it returns. Raises
     FeatureNotFoundError when the record holds no Feature of the id the work item names.
     """
     match done.parent:

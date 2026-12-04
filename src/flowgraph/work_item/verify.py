@@ -2,7 +2,7 @@
 
 A no moves nothing backwards: the work item stays completed and is saved alone by
 `verify_work_item_no`; the Bug in Backlog that amends it, built as `fgraph add bug` builds one, is
-added by `add_bug_of_no`, which `reacted` of flowgraph.item.react runs in the same write.
+added by `add_bug_of_no`, which `reacted` of flowgraph.command.react runs in the same write.
 """
 
 from collections.abc import Callable

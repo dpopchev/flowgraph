@@ -109,7 +109,7 @@ def remove_named(
     item of it in Backlog, each for the same reason, as one write; one removed before stays as
     it was, and under a started or blocked Feature a completed one does too. The Feature is
     saved first and alone, so a save of it refused, as on the branch of a work item, leaves
-    nothing written; its work items in Backlog are removed by `reacted` of flowgraph.item.react
+    nothing written; its work items in Backlog are removed by `reacted` of flowgraph.command.react
     after it, in the same write, a refused save of one putting every file back.
     Raises ItemIdError naming every kind when the text is the id of none, TaskIdError or
     FeatureIdError for an id below 1, FeatureNotFoundError when the record holds no such

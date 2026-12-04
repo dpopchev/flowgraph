@@ -9,6 +9,8 @@ from functools import partial
 from pathlib import Path
 
 from flowgraph.command.land import land_item
+from flowgraph.command.react import reacted
+from flowgraph.command.verify import verify_item, verify_item_no
 from flowgraph.development import RunGate
 from flowgraph.development.commit import OpenGit, Said, commit_written
 from flowgraph.development.commit_task import commit_task
@@ -36,8 +38,6 @@ from flowgraph.item.commands import (
 from flowgraph.item.hand import hand_item
 from flowgraph.item.moves import complete_item, start_item
 from flowgraph.item.progress import note_progress
-from flowgraph.item.react import reacted
-from flowgraph.item.verify import verify_item, verify_item_no
 from flowgraph.knowledge import DECISION, DEVIATION, FINDING, make_mark
 from flowgraph.knowledge.governed import governs_asked
 from flowgraph.knowledge.supersede import supersedes_asked

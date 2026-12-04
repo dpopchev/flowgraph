@@ -64,3 +64,12 @@ mark = "open"
 supersedes = [
     "S-0202#2",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-04 (agree, open point 10): the categories are one line each -- the more, the can start and the next of a cut Backlog on three lines -- in fgraph status and in a frame of fgraph watch together, the more not counted by bucket or by kind; as its Tasks T-1112 to T-1114 are drafted."
+noted = 2026-12-04 20:01:31+00:00
+mark = "standing"
+supersedes = [
+    "S-0202#1",
+]

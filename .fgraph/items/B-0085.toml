@@ -13,3 +13,9 @@ amends = "S-0186"
 [criterion]
 observed = "The tool config_set runs fgraph config set with any key it is given: _config_set of src/flowgraph/mcp/record.py returns [config, set, --, KEY, VALUE] with no guard, and development.approver is a key fgraph config show lists. So under development.approver = developer an agent can call config_set with key development.approver and value agent, then land with no word of the developer, past the hold of F-0022 (the land tool takes no approval). Read on main at cfab9a2f on 2026-12-04; not run against that key."
 expected = "The tool config_set refuses the key development.approver, and any other key that holds a word of the developer, in one line naming the command the developer runs: refused: development.approver is the developer's to set; run `fgraph config set development.approver agent` yourself. Every other key is set as today: config_set with key development.parallel and value 3 answers set development.parallel = 3."
+
+[[knowledge]]
+kind = "finding"
+text = "Open, for the developer, from the inbox note 2026-12-01-claude-config-set-approver: which way -- the tool config_set refuses the keys that hold a word of the developer and serves the rest (leading, the expected of this item), or fgraph mcp serves no config_set at all and config_show alone. Not decided; decided when the item is ordered."
+noted = 2026-12-04 17:32:16+00:00
+mark = "open"

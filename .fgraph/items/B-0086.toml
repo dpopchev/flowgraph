@@ -30,6 +30,15 @@ check = "uv run pytest tests/knowledge tests/about tests/functional/test_about_f
 expected_output = "changed: src/flowgraph/across/knowledge_governed.py holds governed_live (pure: the entries, the names of a path -> the live entries that govern it, newest first) and live_governing (the shell over a store); file_links of src/flowgraph/about/file.py reads live_governing, is_governed still reads governing; tests/knowledge/test_governed_live.py states the pure function; test_about_without_through_lists_both_lines of tests/functional/test_about_file_through.py states the live line alone; no xfail mark is left in tests/functional/test_about_file_live.py"
 created = 2026-12-04 17:42:49+00:00
 
+[[tasks]]
+id = "T-1094"
+state = "backlog"
+title = "Update docs/reference.md and docs/domain-model.md to say fgraph about of a file lists the live lines it is governed by"
+description = "Change docs/reference.md and docs/domain-model.md only; plain ASCII; find each passage by grep, never by line number; no source or test change. docs/reference.md: grep -n 'lists every one' docs/reference.md finds, in the passage on fgraph brief, `Under Governed by a line a later line supersedes is left out; fgraph about of a file lists every one.`: make it: `fgraph about` of a file lists the live lines alone too, as fgraph brief does; keep the words `of a file lists the live lines` whole on one line (the check greps them). docs/domain-model.md: (a) grep -n 'fgraph. of a file lists, first' docs/domain-model.md finds the paragraph (`fgraph about` of a file lists, first, under Governed by, the lines that govern it, last noted first ...): make it the live lines that govern it, those no later line supersedes; (b) grep -n 'live_entries, the rule' docs/domain-model.md finds the Governed by bullet of the brief ending `where fgraph about of a file lists every one`: drop that clause, saying fgraph about of a file lists the live lines the same way; keep `of a file lists the live lines` whole on a line in each of the two files, and leave no `of a file lists every one` in either. Out of bounds: every file but these two."
+check = "! grep -q 'of a file lists every one' docs/reference.md && ! grep -Pzq 'of a file lists\\s+every one' docs/domain-model.md && grep -q 'of a file lists the live lines' docs/reference.md && grep -q 'of a file lists the live lines' docs/domain-model.md"
+expected_output = "changed: docs/reference.md and docs/domain-model.md no longer say fgraph about of a file lists every superseded line; each says it lists the live lines that govern the file, those no later line supersedes, as fgraph brief does"
+created = 2026-12-04 17:42:50+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open, for the developer: whether fgraph about PATH drops a superseded standing line from Governed by, as fgraph knowledge --live does, or lists it with the mark fgraph brief gives it (superseded by REF). The inbox note 2026-12-02-claude-knowledge-live-superseded-summary left the same choice open for its summary. Decided when the item is ordered."

@@ -70,3 +70,8 @@ mark = "open"
 supersedes = [
     "S-0211#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "On 2026-12-04, on the word of the developer (agree, open point 13), the coordinator left the note ~/.claude/local/inbox/2026-12-04-flowgraph-terms-json-keys.md for the session of ~/.claude that sent the request: the JSON of fgraph terms names is_a and part_of, not kinds and parts, and the tool terms gives JSON from the landing of S-0211. This settles the remark that the session had not been told. Not checked: whether a rule, skill or hook of ~/.claude already names kinds and parts."
+noted = 2026-12-04 20:02:03+00:00

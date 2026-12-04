@@ -1,5 +1,5 @@
 id = "U-0039"
-state = "blocked"
+state = "started"
 title = "Cut the reactions decided inside the start of a Feature, the removal of a Feature and a closing answered no from three to none"
 description = "Phase 3, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0032). Its Tasks are written before its Feature starts."
 parent = "F-0032"
@@ -7,9 +7,6 @@ realizes = 2
 complexity = "medium"
 created = 2026-11-25 08:57:25+00:00
 started = 2026-12-04 05:46:09+00:00
-since = 2026-12-04 05:46:36+00:00
-reason = "started by the landing of U-0038 on 2026-12-04; its first-pass Tasks of 2026-11-25 are written again for the answer of Q-0004 (its finding of 2026-12-03) by read-only subagent opus-u0039 against main at 0f34a6af, and the developer agrees them before its lane starts"
-waiting_on = "developer"
 depends_on = [
     "U-0038",
 ]

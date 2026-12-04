@@ -52,11 +52,11 @@ from flowgraph.work_item.model import (
     make_work_item,
     progressed_work_item,
 )
-from flowgraph.work_item.moves import completed_work_item, started_work_item
+from flowgraph.work_item.moves import completed_work_item, started_work_item, verified_work_item
 from flowgraph.work_item.progress_file import progress_held, progress_primitives
 from flowgraph.work_item.removal import removed_work_item, superseded_by_of
 from flowgraph.work_item.state import state_name
-from flowgraph.work_item.verification import NoVerification, Verification, make_verification
+from flowgraph.work_item.verification import NoVerification, Verification
 
 
 def _verified_primitives(item: CompletedWorkItem) -> dict[str, object]:
@@ -142,7 +142,7 @@ def item_primitives(item: WorkItemState) -> dict[str, object]:
 
 
 def _verified(done: CompletedWorkItem, held: CompletedItemFile) -> CompletedWorkItem:
-    """The completed work item with the answer its file holds, built through its constructor.
+    """The completed work item with the answer its file holds, built through verified_work_item.
 
     Raises CriterionError when a Spike holds one and EmptyPartError when its text is blank.
     """
@@ -151,7 +151,7 @@ def _verified(done: CompletedWorkItem, held: CompletedItemFile) -> CompletedWork
     if isinstance(done.criterion, Answer):
         raise CriterionError("a Spike holds no answer of a closing: fgraph verify takes none")
     answer = held.verified
-    return replace(done, verified=make_verification(answer.answer, answer.text, answer.on))
+    return verified_work_item(done, answer.text, answer.on, answer.answer)
 
 
 def _settled_as_held(criterion: Criterion, decision: Decision | None, named: str) -> Criterion:

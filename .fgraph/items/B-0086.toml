@@ -1,5 +1,5 @@
 id = "B-0086"
-state = "backlog"
+state = "removed"
 title = "Cut the superseded standing lines fgraph about lists under Governed by as in force from every one to none"
 description = "Found on 2026-12-04 by read-only subagent sonnet-inbox while reproducing the inbox note 2026-12-02-claude-knowledge-live-superseded-summary of the session of ~/.claude, and filed on the word of the developer (file). The note, on fgraph 0.21.0: after fgraph note F-0004 --decision TEXT --standing --governs copilot/session.prompt.md --about record --supersedes F-0004#5, a numbered standing summary of fgraph knowledge --live (a line L4) kept printing the superseded line with its old governs, which failed a check that greps that output for a governed path and blocked T-0120 of B-0037 there. That defect is not on main: fgraph knowledge --live and fgraph context print no numbered summary and drop the superseded line (the prediction of the run, CONFIRMS). What the run found beside it is this item. Also seen in the run, maybe by design: plain fgraph knowledge, without --live, lists the superseded line with no mark. Not checked: the JSON of fgraph about and the tool about of fgraph mcp. No Task yet: drafted when the item is ordered."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-04 17:32:09+00:00
+removed = 2026-12-04 17:55:19+00:00
+reason = "removed on the word of the developer of 2026-12-04 (remove): not a defect -- that fgraph about of a file lists every line that governs it, a superseded one too, is the choice docs/reference.md and docs/domain-model.md state and test_about_without_through_lists_both_lines of tests/functional/test_about_file_through.py holds (found by read-only drafter sonnet-b0085), and the choice is not reversed; fgraph knowledge --live, fgraph context and fgraph brief read the lines in force. Its first-draft Tasks T-1092 to T-1094 go with it. Refile if a session acts on a superseded line fgraph about lists"
 
 [criterion]
 observed = "In a throwaway record on fgraph of main at cfab9a2f on 2026-12-04: S-0001#1, a standing decision that governs rules/board.md and copilot/session.prompt.md, is superseded by S-0001#2, which governs copilot/session.prompt.md alone. fgraph about rules/board.md lists S-0001#1 under Governed by with no mark, so a path governed by a superseded line alone still reads as governed; fgraph about copilot/session.prompt.md lists both lines side by side, unmarked. In the same record fgraph knowledge --live and fgraph context drop the superseded line, and fgraph brief S-0001 marks it (superseded by S-0001#2)."

@@ -5,6 +5,8 @@ description = "From the inbox note 2026-12-01-claude-config-set-approver of the 
 about = [
     "development",
     "landing",
+    "configuration",
+    "agent",
 ]
 complexity = "low"
 created = 2026-12-04 17:32:08+00:00

@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 
 import pytest
 
-from flowgraph.knowledge.list import KnowledgeEntry, knowledge_text, live_entries
+from flowgraph.across.knowledge_list import KnowledgeEntry, knowledge_text, live_entries
 
 pytestmark = pytest.mark.view
 

@@ -17,7 +17,7 @@ from flowgraph.about.links import (
     TermLinks,
     Touching,
 )
-from flowgraph.knowledge.list import KnowledgeEntry
+from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.knowledge.model import KnowledgeRow, knowledge_fields
 from flowgraph.record.store import KINDS
 

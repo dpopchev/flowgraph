@@ -8,8 +8,8 @@ import json
 from dataclasses import dataclass
 
 from flowgraph.about.document import entry_part
-from flowgraph.knowledge.governed import governed_text
-from flowgraph.knowledge.list import KnowledgeEntry
+from flowgraph.across.knowledge_governed import governed_text
+from flowgraph.across.knowledge_list import KnowledgeEntry
 
 
 @dataclass(frozen=True)

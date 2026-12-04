@@ -14,8 +14,10 @@ from flowgraph.across.feature_item import (
     is_feature_id,
     parent_named,
 )
+from flowgraph.across.knowledge_governed import governs_asked
 from flowgraph.across.knowledge_supersede import supersedes_asked
 from flowgraph.across.relation_depends import amends_asked, depends_asked, filed_during_asked
+from flowgraph.across.term_about import about_asked
 from flowgraph.across.term_item import add_term_item, relate_term_item
 from flowgraph.command.amend import amend_named
 from flowgraph.command.block import block_named, unblock_named
@@ -42,7 +44,6 @@ from flowgraph.item.hand import hand_item
 from flowgraph.item.moves import complete_item, start_item
 from flowgraph.item.progress import note_progress
 from flowgraph.knowledge import DECISION, DEVIATION, FINDING, make_mark
-from flowgraph.knowledge.governed import governs_asked
 from flowgraph.parent import NO_CRITERION, parent_asked, realizes_asked
 from flowgraph.parser.checks import check_command
 from flowgraph.parser.start import start_named
@@ -55,7 +56,6 @@ from flowgraph.status import status_output, tops_asked, tops_of
 from flowgraph.status.next import start_limit, start_limit_of
 from flowgraph.status.terminal import Width
 from flowgraph.status.top import top_to_start
-from flowgraph.term.about import about_asked
 from flowgraph.work_item import (
     Amendment,
     Complexity,

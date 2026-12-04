@@ -12,6 +12,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import datetime
 
+from flowgraph.across.term_about import term_asked
 from flowgraph.criterion import said
 from flowgraph.feature import feature_detail
 from flowgraph.knowledge.model import (
@@ -27,7 +28,6 @@ from flowgraph.knowledge.model import (
 )
 from flowgraph.parent import parse_feature_id
 from flowgraph.record.store import KINDS, Store
-from flowgraph.term.about import term_asked
 from flowgraph.work_item import WorkItemDetail, parse_work_item_id
 
 # The kinds a list can be narrowed to, as the record writes them.

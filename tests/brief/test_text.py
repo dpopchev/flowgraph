@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
+from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.brief.model import Brief, FeatureBrief, Superseded, TermLine
 from flowgraph.brief.text import brief_text
-from flowgraph.knowledge.list import KnowledgeEntry
 from flowgraph.knowledge.model import KnowledgeRow
 from flowgraph.status.show import show_text
 from flowgraph.work_item.views import WorkItemDetail

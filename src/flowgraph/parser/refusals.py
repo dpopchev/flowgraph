@@ -3,6 +3,8 @@
 from flowgraph.about.document import AboutFormatError
 from flowgraph.about.through import AboutThroughError
 from flowgraph.across.feature_item import OpenWorkItemError
+from flowgraph.across.knowledge_document import KnowledgeFormatError
+from flowgraph.across.knowledge_list import KindListedError
 from flowgraph.across.knowledge_supersede import LineRefError
 from flowgraph.across.relation_depends import StartWaitsError
 from flowgraph.across.term_item import TermExistsError
@@ -46,8 +48,6 @@ from flowgraph.graph.read import RelationReadError
 from flowgraph.item import UnwritableTextError
 from flowgraph.item.commands import ItemIdError
 from flowgraph.item.progress import ProgressLineError
-from flowgraph.knowledge.document import KnowledgeFormatError
-from flowgraph.knowledge.list import KindListedError
 from flowgraph.parent import FeatureIdError, RealizesError
 from flowgraph.record import ConfigError
 from flowgraph.record.archive import ArchivedError

@@ -6,9 +6,9 @@ Data alone: `about/view.py` and `about/file.py` read them, `about/text.py` words
 from dataclasses import dataclass, field
 from datetime import datetime
 
+from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.brief.model import TermLine
 from flowgraph.knowledge import KnowledgeRow
-from flowgraph.knowledge.list import KnowledgeEntry
 
 
 @dataclass(frozen=True)

@@ -25,13 +25,13 @@ from flowgraph.about.links import (
     TermLinks,
 )
 from flowgraph.about.text import file_text, item_text, term_about_text
+from flowgraph.across.knowledge_list import collected, newest_first
 from flowgraph.across.relation_depends import bucketed, record_standing
 from flowgraph.across.term_item import items_about, term_head
 from flowgraph.brief.model import TermLine
 from flowgraph.development.commit import OpenGit
 from flowgraph.feature import FeatureDetail, feature_bucket, feature_detail
 from flowgraph.item.id import ItemIdError, parse_shown_id
-from flowgraph.knowledge.list import collected, newest_first
 from flowgraph.parent import FeatureId, feature_id_text, parse_feature_id
 from flowgraph.record.store import Store
 from flowgraph.relation import Standing, depended_on_by

@@ -1,7 +1,7 @@
 """The context of a session start, read from the record: the shell of the context."""
 
+from flowgraph.across.knowledge_list import knowledge_text, listed_knowledge
 from flowgraph.context.model import context_text, make_budget
-from flowgraph.knowledge.list import knowledge_text, listed_knowledge
 from flowgraph.record.store import Store
 from flowgraph.status import Tops, status_item
 from flowgraph.status.next import StartLimit

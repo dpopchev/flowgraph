@@ -1,8 +1,8 @@
-"""The knowledge of a record: the lines a work item or a Feature learned, listed and governing.
+"""The knowledge of a record: the lines a work item or a Feature learned.
 
 A knowledge line is named here. Its list and the files a line governs read the store of a record,
-whose work items hold their lines through this package, so each is imported from its own module:
-list and governed.
+whose work items hold their lines through this package, so they are flowgraph.across.knowledge_list
+and flowgraph.across.knowledge_governed.
 """
 
 from flowgraph.knowledge.model import (

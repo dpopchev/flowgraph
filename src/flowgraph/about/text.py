@@ -1,8 +1,8 @@
 """The text of the links fgraph about lists: pure, words what `about/links.py` holds (S-0156)."""
 
 from flowgraph.about.links import FileLinks, ItemLinks, TermLinks, Touching
+from flowgraph.across.knowledge_governed import governed_text
 from flowgraph.knowledge import about_text, governs_text
-from flowgraph.knowledge.governed import governed_text
 
 
 def item_text(links: ItemLinks) -> str:

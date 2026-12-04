@@ -5,8 +5,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
+from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.development.named_files import files_not_named
-from flowgraph.knowledge.list import KnowledgeEntry
 from flowgraph.knowledge.model import KnowledgeRow
 from flowgraph.task.model import TaskRow
 from flowgraph.work_item.views import WorkItemDetail

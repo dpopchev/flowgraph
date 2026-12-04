@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 import pytest
 
 from flowgraph.about.touched import LineTouched, StartedOn, line_touched
-from flowgraph.knowledge.list import KnowledgeEntry
+from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.task.model import TaskRow
 from flowgraph.work_item import WorkItemRow
 

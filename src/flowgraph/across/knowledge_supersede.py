@@ -7,8 +7,8 @@ read from the record.
 from collections.abc import Sequence
 from dataclasses import replace
 
+from flowgraph.across.knowledge_list import collected, superseded_by
 from flowgraph.item.id import id_spelled
-from flowgraph.knowledge.list import collected, superseded_by
 from flowgraph.knowledge.model import KnowledgeRow, line_ref
 from flowgraph.record.store import Store
 

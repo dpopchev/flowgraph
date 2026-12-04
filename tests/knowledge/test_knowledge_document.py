@@ -6,12 +6,12 @@ from typing import Any
 
 import pytest
 
-from flowgraph.knowledge.document import (
+from flowgraph.across.knowledge_document import (
     KnowledgeFormatError,
     chosen_knowledge_format,
     knowledge_json,
 )
-from flowgraph.knowledge.list import KnowledgeEntry
+from flowgraph.across.knowledge_list import KnowledgeEntry
 
 pytestmark = pytest.mark.view
 

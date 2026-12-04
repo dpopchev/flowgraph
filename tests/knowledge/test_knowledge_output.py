@@ -6,16 +6,16 @@ from typing import NoReturn
 
 import pytest
 
-from flowgraph.criterion import make_scenario
-from flowgraph.knowledge import DECISION, make_knowledge_line
-from flowgraph.knowledge.document import (
+from flowgraph.across.knowledge_document import (
     JSON,
     TEXT,
     KnowledgeFormatError,
     knowledge_json,
     knowledge_output,
 )
-from flowgraph.knowledge.list import listed_knowledge, show_knowledge
+from flowgraph.across.knowledge_list import listed_knowledge, show_knowledge
+from flowgraph.criterion import make_scenario
+from flowgraph.knowledge import DECISION, make_knowledge_line
 from flowgraph.record.queue import make_queue
 from flowgraph.record.store import FeatureStore, Store, TermStore
 from flowgraph.story import (

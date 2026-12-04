@@ -9,7 +9,7 @@ import json
 from collections.abc import Iterable
 from typing import Any
 
-from flowgraph.knowledge.list import KnowledgeEntry, listed_knowledge, show_knowledge
+from flowgraph.across.knowledge_list import KnowledgeEntry, listed_knowledge, show_knowledge
 from flowgraph.knowledge.model import knowledge_fields
 from flowgraph.record.store import Store
 

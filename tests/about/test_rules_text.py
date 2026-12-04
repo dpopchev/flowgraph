@@ -7,7 +7,7 @@ from typing import Any
 import pytest
 
 from flowgraph.about.rules import Rules, RuleTerm, rules_json, rules_text
-from flowgraph.knowledge.list import KnowledgeEntry
+from flowgraph.across.knowledge_list import KnowledgeEntry
 
 pytestmark = pytest.mark.view
 

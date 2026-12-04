@@ -43,13 +43,15 @@ commit = "76b37c1e54d6f8cd80f34feac4400cc891f98fb6"
 
 [[tasks]]
 id = "T-0821"
-state = "started"
+state = "completed"
 title = "Update docs/domain-model.md -> a completion says what happened and reacted completes its Feature or starts its next work item"
 description = "Agreed by the developer on 2026-12-03 (agree; U-0038, its decision of 2026-12-03), rewritten in place: its first pass added to a section of docs/domain-model.md, Reactions at one boundary, that was never written; the answer of Q-0004 lives in its progress note, and a Task of a work item in Backlog is not removed. Change docs/domain-model.md only; find the passage by grep -n 'A Feature is completed with its last work item' docs/domain-model.md, never by line number; plain ASCII; one sentence; no source or test change. README.md names none of complete_and_start_next, complete_with_feature or item/react (grep on 2026-12-03): it is not changed. Existing tests: none. Out of bounds: src/, tests/, every other passage."
 check = "grep -q 'src/flowgraph/item/react.py' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, in the passage A Feature is completed with its last work item, after its sentence on the one commit of the record: one sentence that the move saves the work item alone and says so in Written.happened, and reacted of src/flowgraph/item/react.py completes the Feature, starts the next work item and restores the files when the save of the Feature is refused, in the same write and the same commit"
 created = 2026-11-25 10:46:57+00:00
 started = 2026-12-04 05:26:38+00:00
+completed = 2026-12-04 05:44:40+00:00
+commit = "784db196faaab4440caccdaafea22b86052f7ec2"
 
 [[knowledge]]
 kind = "decision"

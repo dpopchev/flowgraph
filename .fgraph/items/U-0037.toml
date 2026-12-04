@@ -15,6 +15,11 @@ depends_on = [
     "U-0036",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on 2026-12-04 by read-only subagent haiku-u0037 on main at d2fa3c1e (the code of the landing 2a0a21db; the diff after it is .fgraph/items/F-0031.toml and U-0037.toml alone): env TMPDIR=/tmp make check printed '6925 passed in 609.09s (0:10:09)', '[DONE] tests passed', '[DONE] all checks passed'. The four states are refused where they are built, each stated by a test (test_a_work_item_built_with_an_answer_is_refused, tests/task/list/test_started_tasks.py, test_a_spike_file_holding_an_answer_of_a_closing_is_refused_naming_the_file, the settle of T-0762 held by the read tests), and the functional tests hold what every command prints. TMPDIR=/tmp set for the run because of B-0079."
+on = 2026-12-04 09:18:05+00:00
+
 [criterion]
 given = "main after the fields of a phase hold no None, where the types build a started work item with no Task, a work item with two started Tasks, a verified Spike and a decision kept before the completion, each refused by a move or at the read of its file"
 when = "make check runs"

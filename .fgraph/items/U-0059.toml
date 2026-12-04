@@ -34,3 +34,8 @@ kind = "finding"
 text = "Found by read-only drafter sonnet-u0065 on 2026-12-04: after U-0065, what U-0059 has left is to delete the name PAIRS_LEFT and test_each_pair_left_still_imports_both_ways from tests/test_subpackage_imports.py, make the test assert both_ways(imported(PACKAGE)) == set(), reword its docstring and comment (pairs left, a cut removes its pair), and reword README.md: the sentence on the pairs left (U-0019) and the sentence 'Each subpackage holds one aggregate, one command group or, in across/, the shells that read several', which store/ (the store of the aggregates) does not fit. U-0065 leaves PAIRS_LEFT = frozenset() and touches none of these."
 noted = 2026-12-04 14:08:27+00:00
 mark = "open"
+
+[[progress]]
+text = "red: exit 1 -- on the base the pytest part passes (4 passed) and the check fails at the grep of PAIRS_LEFT"
+noted = 2026-12-04 16:22:14+00:00
+task = "T-1059"

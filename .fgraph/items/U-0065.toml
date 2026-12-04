@@ -57,3 +57,8 @@ mark = "open"
 text = "red: exit 1 -- PAIRS_LEFT cut to record/work_item; tests/test_subpackage_imports.py 1 failed, 3 passed (feature/record and record/term still import both ways). 119 files import flowgraph.record.store, every one named by the brief."
 noted = 2026-12-04 15:25:51+00:00
 task = "T-1056"
+
+[[progress]]
+text = "red: exit 1 -- PAIRS_LEFT = frozenset(); tests/test_subpackage_imports.py 1 failed, 3 passed (record/work_item still imports both ways). 60 files name flowgraph.record.queue or queue_file, every one named by the brief."
+noted = 2026-12-04 15:28:54+00:00
+task = "T-1057"

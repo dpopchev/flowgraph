@@ -1,0 +1,15 @@
+id = "U-0062"
+state = "backlog"
+title = "Cut the pairs of subpackages of src/flowgraph that import each other from fifteen to fourteen: the commands that write a second aggregate sit above development"
+description = "The family COMMAND of the answer of Q-0006 (its decision and progress note of 2026-12-04), filed on the word of the developer of 2026-12-04 (agree-both). Moves the eleven modules named in the Given to a new subpackage, its name provisional (command); probed by Q-0006 to cut development/feature and add no pair. Its Tasks are written when it is ordered."
+parent = "F-0032"
+complexity = "high"
+created = 2026-12-04 09:48:32+00:00
+depends_on = [
+    "U-0058",
+]
+
+[criterion]
+given = "main after U-0058, where the commands that write a second aggregate (feature/amend, block, complete, next, note, remove, start; item/react, verify; development/land, start_branch) live beside the aggregates they change and development and feature import each other"
+when = "make check runs with the check of the imports taken per subpackage"
+then = "it still passes with the pair development and feature gone from PAIRS_LEFT, and every command of fgraph prints what it printed"

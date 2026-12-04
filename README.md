@@ -150,12 +150,14 @@ ruff would rewrite fails `make check` by name; `make format` rewrites it.
 | `build/`         | what a make target produces; removed by `make clean`         |
 | `local/`         | machine-local inputs, scratch and tool caches; never tracked |
 
-Each subpackage of `src/flowgraph/` holds one aggregate or one command group;
-`cli.py` is the one module beside them, the entrypoint.
+Each subpackage of `src/flowgraph/` holds one aggregate, one command group or,
+in `across/`, the shells that read several; `cli.py` is the one module beside
+them, the entrypoint.
 
 | Subpackage     | Holds                                                                                       |
 | -------------- | ------------------------------------------------------------------------------------------- |
 | `about/`       | the links of an item, a term or a file                                                      |
+| `across/`      | the shells of the aggregates that read others on the store: adds, views and checks by id    |
 | `bug/`         | the Bug kind and its ids                                                                    |
 | `command/`     | the commands that write a second aggregate, and the reactions run at one boundary           |
 | `context/`     | the status and the open questions under a budget                                            |
@@ -164,7 +166,7 @@ Each subpackage of `src/flowgraph/` holds one aggregate or one command group;
 | `feature/`     | the Feature, its states, moves and views                                                    |
 | `graph/`       | the nodes and edges of a record as one document, and the check of its relations at the read |
 | `item/`        | an item's file, ids and commands by id                                                      |
-| `knowledge/`   | the findings, decisions and deviations, listed                                              |
+| `knowledge/`   | the findings, decisions and deviations                                                      |
 | `mcp/`         | the tools of fgraph served over stdio                                                       |
 | `parent/`      | the Feature a work item is under, or none                                                   |
 | `parser/`      | the arguments of the command line and its refusals                                          |
@@ -174,13 +176,13 @@ Each subpackage of `src/flowgraph/` holds one aggregate or one command group;
 | `status/`      | the status text, the terminal and the watch                                                 |
 | `story/`       | the Story kind, its file and ids                                                            |
 | `task/`        | a Task and the Tasks of one work item                                                       |
-| `term/`        | a term of the project and its commands                                                      |
+| `term/`        | a term of the project                                                                       |
 | `upkeep/`      | the Upkeep kind, its file and ids                                                           |
 | `work_item/`   | the work item shared by every kind                                                          |
 
 The imports are acyclic per module (pyright, `reportImportCycles`), and
 `make check` refuses two subpackages that import each other beyond the pairs
-left to cut, named in `tests/test_subpackage_imports.py` (U-0019): 14 on
+left to cut, named in `tests/test_subpackage_imports.py` (U-0019): 6 on
 2026-12-04.
 
 ## License

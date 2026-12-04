@@ -28,6 +28,15 @@ check = "test -f tests/across/test_config_template.py && test -f tests/record/co
 expected_output = "created: src/flowgraph/across/config_template.py holds config_template() -> str built from KEYS and show_config of src/flowgraph/across/record_setting.py and one sentence of purpose per key; created: src/flowgraph/record/config_text.py holds write_config_text(record, text), written beside, read back through make_config, restored on refusal; changed: init_record writes the template in place of INITIAL; no xfail mark is left in tests/functional/test_init_config.py"
 created = 2026-12-04 17:42:01+00:00
 
+[[tasks]]
+id = "T-1084"
+state = "backlog"
+title = "Say in docs/reference.md that fgraph init writes every key commented out with what it is for, and that a config set drops the comments"
+description = "Change docs/reference.md only; find the passage by grep -n 'fgraph init' docs/reference.md (the one that begins 'fgraph init makes the record'), never by line number; one short paragraph; plain ASCII; keep the words each default commented out whole on one line: the check greps them. Say the config set caveat only as observed (tomli_w rewrites the file); if a later item keeps the comments, it amends this. README.md line 'fgraph init makes .fgraph/' needs no change. Out of bounds: every other file."
+check = "grep -q 'each default commented out' docs/reference.md"
+expected_output = "changed: docs/reference.md, in its passage on fgraph init (grep -n 'fgraph init. makes the record' docs/reference.md) says that config.toml of a new record holds every key of the configuration, each default commented out under a line saying what it is for, that an existing record is left as it is, and that fgraph config set rewrites the file without the comments (S-0203)"
+created = 2026-12-04 17:42:03+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open from the request of 2026-12-01: fgraph init alone, or a new fgraph config init that writes the file of an existing record too; what happens to a config.toml that already holds keys."

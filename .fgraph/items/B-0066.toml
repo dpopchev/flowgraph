@@ -20,13 +20,15 @@ expected = "no test compares the Backlog order of two records filed with the sam
 
 [[tasks]]
 id = "T-1124"
-state = "started"
+state = "completed"
 title = "Reword the comment of ITEMS in tests/functional/test_mcp_planning.py -> it names the seconds of created, not the directory listing, as why the plan is compared item by item"
 description = "Change tests/functional/test_mcp_planning.py only, and only the two comment lines above ITEMS (find them by grep -n 'directory listing' tests/functional/test_mcp_planning.py, never by line number; if it finds nothing, stop and say so). New words, two or three comment lines, plain ASCII, keep the words seconds of created whole on one line: the check greps them. Say: each item the plan files is shown one by one and compared, never the status of the whole record, because created is kept to the second, so two records filed with the same moves list their Backlog in an order that depends on where the seconds of created fall (B-0066); the order of one record is already kind then number within one second. No code, no assert, no test name changes: the test is a guard here, it passes before and after, and the check fails before only on the grep of the old words. README.md and docs promise no such order (docs/domain-model.md says the queue lists a work item added at one time by kind and number, which holds): they do not change. Out of bounds: every other line of the file, every other file."
 check = "! grep -q 'directory listing' tests/functional/test_mcp_planning.py && grep -q 'seconds of created' tests/functional/test_mcp_planning.py && uv run pytest tests/functional/test_mcp_planning.py -q -p no:cacheprovider"
 expected_output = "changed: tests/functional/test_mcp_planning.py, the comment above ITEMS, says that the plan of filed and twin is compared item by item because created is kept to the second, so the order of the Backlog of fgraph status of two records filed with the same moves depends on where the seconds fall (B-0066); the words directory listing are gone from the file; no assertion changes"
 created = 2026-12-04 18:07:29+00:00
 started = 2026-12-04 21:12:13+00:00
+completed = 2026-12-04 21:29:22+00:00
+commit = "d92b791004ef1ff035bfc6e895ad8150ecc52f2a"
 
 [[knowledge]]
 kind = "finding"

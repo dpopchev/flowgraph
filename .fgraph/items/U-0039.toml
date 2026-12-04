@@ -71,3 +71,8 @@ kind = "finding"
 text = "From the answer of Q-0004 (landed 2026-12-03 at f1451134, answer yes): the Tasks of U-0039 are written again before it starts, for (b) rows (3) the start of a Feature and (5) its removal save the Feature first, after every refusal, so FeatureStarted and FeatureRemoved must raise and never say not started as rows (1) and (2) do; rows (3) to (5) were not probed, by inference only, so its first Task probes them; (c) row (6), the unblock of a Feature starting its next work item, is filed as U-0055 and is no part of U-0039; (d) the shape moves none of the 19 pairs of subpackages importing each other, so the gate of U-0019 is held by U-0019 alone."
 noted = 2026-12-03 20:09:21+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer said on 2026-12-04 (agree u39): the review of the Tasks of U-0039 is agreed. T-0825, T-0826 and T-0829 are kept as rewritten on 2026-12-04 by read-only subagent opus-u0039 against main at 0f34a6af (main at 22c2e5b0 differs by a record commit alone); T-0830 is kept as written on 2026-11-25, its conditions holding: Q-0004 answered yes with the values of src/flowgraph/item/happened.py run by reacted, and row (6), the unblock of a Feature, is filed as U-0055. The open findings of 2026-11-25 and 2026-12-03 are answered by these Tasks: (1) and (b) by the raise-on-failure reading of Q-0004, (2) by the save order of T-0829, (3) and (c) by U-0055, (4) by one reaction per Task, the docs Task last. U-0039 is unblocked and its lane starts."
+noted = 2026-12-04 07:13:46+00:00

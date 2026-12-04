@@ -1,6 +1,6 @@
 """The file of a work item: its criterion table, and the write that reads itself back.
 
-Its Task tables are in flowgraph.item.task_file.
+Its Task tables are in flowgraph.held.task_file.
 """
 
 from collections.abc import Callable, Iterator, Mapping

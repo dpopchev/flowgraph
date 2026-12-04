@@ -6,8 +6,8 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
+from flowgraph.held import write_checked
 from flowgraph.held.file_refusal import file_refusal
-from flowgraph.item import write_checked
 from flowgraph.parent import FeatureIdError, parse_feature_id
 from flowgraph.record.parse_memo import Parse
 from flowgraph.record.queue import Placed, Queue, QueueError, make_queue, placed_text

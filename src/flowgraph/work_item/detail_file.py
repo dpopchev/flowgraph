@@ -6,7 +6,7 @@ Both read through the validated file of flowgraph.work_item.file and hold no mor
 import tomllib
 from pathlib import Path
 
-from flowgraph.item import task_row
+from flowgraph.held import task_row
 from flowgraph.knowledge import KnowledgeRow
 from flowgraph.record.parse_memo import Parse
 from flowgraph.work_item.file import files_of, held_path, read_named

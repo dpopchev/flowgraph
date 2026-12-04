@@ -110,3 +110,8 @@ task = "T-1050"
 text = "red: exit 1 -- the check fails at test -f src/flowgraph/across/record_setting.py before the move (its tests pass: 438 passed)."
 noted = 2026-12-04 12:15:03+00:00
 task = "T-1051"
+
+[[progress]]
+text = "red: exit 1 -- the check fails at the grep of the old paths: docs/domain-model.md names seven (term/reach, term/document, knowledge/list twice, knowledge/document, record/setting twice)."
+noted = 2026-12-04 12:16:22+00:00
+task = "T-1052"

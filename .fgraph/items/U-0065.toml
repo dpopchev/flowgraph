@@ -72,6 +72,14 @@ supersedes = [
     "S-0128#1",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Settled on 2026-12-04: the standing line S-0128#1, governing src/flowgraph/record/store.py, is superseded by U-0065#2, which names src/flowgraph/store/store.py where U-0065 moved the Store; U-0064 and U-0065 were drafted against the settled names across, held and store, and landed as drafted."
+noted = 2026-12-04 15:42:11+00:00
+supersedes = [
+    "U-0065#1",
+]
+
 [[progress]]
 text = "red: exit 1 -- PAIRS_LEFT cut to record/work_item; tests/test_subpackage_imports.py 1 failed, 3 passed (feature/record and record/term still import both ways). 119 files import flowgraph.record.store, every one named by the brief."
 noted = 2026-12-04 15:25:51+00:00

@@ -81,3 +81,8 @@ task = "T-1044"
 text = "red: exit 1 -- tests/test_subpackage_imports.py with (\"development\", \"feature\") removed from PAIRS_LEFT: assert {('development', 'feature')} == set() (1 failed, 3 passed)"
 noted = 2026-12-04 10:35:53+00:00
 task = "T-1045"
+
+[[progress]]
+text = "red: exit 1 -- the grep of the old paths finds five lines of docs/domain-model.md (2913, 3237, 3238, 3324, 3418); README.md has no command/ row"
+noted = 2026-12-04 10:37:55+00:00
+task = "T-1046"

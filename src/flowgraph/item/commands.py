@@ -13,6 +13,7 @@ from flowgraph.criterion import Criterion
 from flowgraph.development import Slug
 from flowgraph.feature.move import check_move
 from flowgraph.feature.realizes import check_realized
+from flowgraph.item.happened import Happened
 from flowgraph.item.id import (
     ItemId,
     ItemIdError,
@@ -61,13 +62,17 @@ class ToBranch:
 class Written:
     """What a write of the record says, and the message of the commit that holds it.
 
-    `branch` names the branch to check out at that commit: set by the start of a work item only.
-    `completes` names the Feature the write completes: set by the completion of the last work
-    item of a started Feature only, which a landing tags main at under `delivery.tag`.
-    `unbranches` names the started work item a write removes, whose branch and worktree go once
-    it is committed: set by the remove of a started or a blocked work item only.
+    `out` is set by every write and printed by its command; `message` is read by the commit.
+    `branch` names the branch to check out at that commit: set by the start of a work item only,
+    read by the commit and by a landing. `completes` names the Feature the write completes: set
+    by reacted of flowgraph.item.react when a completion completes its Feature, and read by no
+    module of src (a landing asks completed_with itself to tag main). `unbranches` names the
+    started work item a write removes, whose branch and worktree go once it is committed: set by
+    the remove of a started or a blocked work item only, read by the remove of a started one.
     `also` names the files of the record, relative to it, committed too when git lists them
-    uncommitted, though the write changed none: set by a set of the configuration only.
+    uncommitted, though the write changed none: set by a set of the configuration only, read by
+    the commit. `happened` is what the write did that another aggregate reacts to: set by a
+    move, run by reacted before the commit.
     """
 
     out: str
@@ -76,6 +81,7 @@ class Written:
     completes: FeatureId | None = None
     unbranches: WorkItemId | None = None
     also: tuple[str, ...] = ()
+    happened: tuple[Happened, ...] = ()
 
 
 def reorder_item(item: str, before: str, store: Store) -> Written:

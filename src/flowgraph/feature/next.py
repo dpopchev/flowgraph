@@ -5,13 +5,13 @@ completion of a work item under a started Feature starts the first of its work i
 in the order of the queue, beside those of it still started, in the same write, as `fgraph
 start` of that work item would. A next work item that cannot start leaves the completion as it
 is, and the completion says why: a blocked Feature starts none, and neither does a next work
-item with no complexity while an agent drives the development. It runs on the store of a
-record, as the commands of a work item do (`flowgraph.item.commands`).
+item with no complexity while an agent drives the development. reacted of flowgraph.item.react
+runs the start after the completion. It runs on the store of a record, as the commands of a
+work item do (`flowgraph.item.commands`).
 """
 
 from typing import assert_never
 
-from flowgraph.criterion import Decision
 from flowgraph.development import SlugError
 from flowgraph.development.driver import NoComplexityError, check_complexity
 from flowgraph.development.limits import LimitError, check_started_limit
@@ -25,13 +25,13 @@ from flowgraph.feature import (
     StartedFeature,
 )
 from flowgraph.feature.start import check_start_under_feature, first_in_backlog
-from flowgraph.item.commands import MESSAGE, Written, parse_item_id
-from flowgraph.item.moves import complete_item, start_item
+from flowgraph.item.commands import Written
+from flowgraph.item.moves import start_item
 from flowgraph.parent import FeatureId, Standalone
 from flowgraph.record import Config, Now
 from flowgraph.record.store import Store
 from flowgraph.relation.depends import StartWaitsError, check_start_waits
-from flowgraph.task import BlockedError, NoTaskError, TaskId
+from flowgraph.task import BlockedError, NoTaskError
 from flowgraph.work_item import WorkItemId, work_item_id_text
 
 # What leaves the next work item in Backlog: each refusal of its start, the completion standing.
@@ -47,7 +47,7 @@ NOT_STARTED = (
 )
 
 
-def _next_of(item_id: WorkItemId, store: Store) -> WorkItemId | None:
+def next_of(item_id: WorkItemId, store: Store) -> WorkItemId | None:
     """The work item the completion of that one starts; None when it starts none.
 
     It is the first work item in Backlog of the started Feature the work item is under: of a
@@ -86,37 +86,3 @@ def start_next(item_id: WorkItemId, store: Store, now: Now, config: Config) -> W
     check_started_limit(named, store.find_work_item_rows, config)
     check_complexity(named, store.load_work_item, config)
     return start_item(named, None, store, now)
-
-
-def complete_and_start_next(
-    item: str,
-    sha: str | None,
-    store: Store,
-    now: Now,
-    config: Config,
-    decision: Decision | None = None,
-) -> Written:
-    """Complete the item of that id, and start the next work item of its Feature with it.
-
-    The completion is that of `complete_item`, with its refusals. Under a started Feature it
-    starts the next work item, named on a line of its own after the completion and in the
-    message beside it, with the branch to check out at the commit of the write. A next work item
-    that cannot start is named on that line with why, and the completion stands as written. A
-    Task starts none, and neither does the last work item of a Feature, which completes it.
-    """
-    completed = complete_item(item, sha, store, now, config, decision)
-    match parse_item_id(item):
-        case TaskId():
-            return completed
-        case WorkItemId() as item_id:
-            following = _next_of(item_id, store)
-        case _ as unreachable:
-            assert_never(unreachable)
-    if following is None:
-        return completed
-    try:
-        started = start_next(following, store, now, config)
-    except NOT_STARTED as error:
-        return Written(f"{completed.out}not started: {error}\n", completed.message)
-    both = f"complete {work_item_id_text(item_id)} and start {work_item_id_text(following)}"
-    return Written(completed.out + started.out, MESSAGE.format(both), started.branch)

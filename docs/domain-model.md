@@ -3299,7 +3299,11 @@ and its merge tool.
   completed in, none with the development off (Evidence). `fgraph complete`
   names both, `completed S-0002 at 677f9b0` then `completed F-0001 at
   677f9b0`, and the one commit of the record holds the two files, worded
-  `chore: complete S-0002 and F-0001 in the record`. `fgraph land` completes
+  `chore: complete S-0002 and F-0001 in the record`. The move saves the work
+  item alone and says so in `Written.happened`, and `reacted` of
+  `src/flowgraph/item/react.py` completes the Feature, starts the next work
+  item and restores the files when the save of the Feature is refused, in the
+  same write and the same commit (U-0038). `fgraph land` completes
   the Feature the same way, in the commit of the record its complete makes,
   at the commit the landing leaves `main` on: `landed S-0002 at 677f9b0`,
   its run line, then `completed F-0001 at 677f9b0`.

@@ -6,8 +6,7 @@ from typing import Never
 
 import pytest
 
-from flowgraph.criterion import NO_COMMIT, Evidence, make_commit, make_scenario
-from flowgraph.development.scope import OutOfScopeError
+from flowgraph.criterion import NO_COMMIT, make_commit, make_scenario
 from flowgraph.feature import (
     FeatureNotFoundError,
     FeatureState,
@@ -15,12 +14,12 @@ from flowgraph.feature import (
     make_feature,
     started_feature,
 )
-from flowgraph.feature.complete import complete_with_feature
+from flowgraph.feature.complete import completed_with
 from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
 from flowgraph.record.queue import make_queue
 from flowgraph.record.store import NO_FEATURES, FeatureStore, Store
 from flowgraph.story import STORY, make_story_id
-from flowgraph.task import OpenTaskError, make_task, make_task_id
+from flowgraph.task import make_task, make_task_id
 from flowgraph.work_item import (
     WorkItem,
     WorkItemId,
@@ -85,11 +84,6 @@ def removed(number: int, parent: Parent = F1) -> WorkItemState:
     return removed_work_item(story(number, parent), "a reason", DAY[number + 1])
 
 
-def refuse_feature(feature: FeatureState) -> Never:
-    """The save of a Feature on the branch of a work item, which writes that work item alone."""
-    raise OutOfScopeError("F-0001 is not written here")
-
-
 def store(
     items: Sequence[WorkItemState],
     feature: FeatureState,
@@ -125,33 +119,16 @@ def complete(
     feature: FeatureState = STARTED,
     *,
     item: WorkItemId = S2,
-    commit: Evidence = COMMIT,
     features: FeatureStore | None = None,
-) -> tuple[FeatureId | None, Saved]:
-    """Complete the Story named on a record of those Stories; the Feature completed, the saves."""
-    saved: Saved = []
-    with_it = complete_with_feature(
-        item, commit, None, store(items, feature, saved, features), lambda: NOW
-    )
-    return with_it, saved
+) -> FeatureId | None:
+    """Complete the Story named on a record of those Stories; the Feature it completes, if any."""
+    done = completed_work_item({each.id: each for each in items}[item], NOW, COMMIT)
+    with_it = completed_with(done, store(items, feature, [], features))
+    return None if with_it is None else with_it.id
 
 
 def test_the_completion_of_the_last_work_item_of_a_started_feature_names_the_feature() -> None:
-    with_it, _ = complete([completed(1), ready(2)])
-    assert with_it == F1
-
-
-@pytest.mark.parametrize("commit", [COMMIT, NO_COMMIT], ids=["in-a-commit", "without-a-commit"])
-def test_the_feature_is_saved_completed_at_the_time_and_in_the_commit_of_its_last_work_item(
-    commit: Evidence,
-) -> None:
-    _, saved = complete([completed(1), ready(2)], commit=commit)
-    assert saved[0] == completed_feature(STARTED, NOW, commit)
-
-
-def test_the_last_work_item_is_saved_completed_after_its_feature_and_nothing_else() -> None:
-    _, saved = complete([completed(1), ready(2)])
-    assert saved[1:] == [completed_work_item(ready(2), NOW, COMMIT)]
+    assert complete([completed(1), ready(2)]) == F1
 
 
 @pytest.mark.parametrize(
@@ -174,8 +151,7 @@ def test_the_last_work_item_is_saved_completed_after_its_feature_and_nothing_els
 def test_a_started_feature_is_completed_once_each_other_work_item_of_it_is_completed_or_removed(
     items: list[WorkItemState],
 ) -> None:
-    with_it, _ = complete(items)
-    assert with_it == F1
+    assert complete(items) == F1
 
 
 LEFT_STARTED = [
@@ -198,35 +174,8 @@ LEFT = [
 def test_a_completion_that_completes_no_feature_names_none(
     items: list[WorkItemState], feature: FeatureState
 ) -> None:
-    with_it, _ = complete(items, feature)
-    assert with_it is None
-
-
-@pytest.mark.parametrize(("items", "feature"), LEFT_STARTED, ids=LEFT)
-def test_a_completion_that_completes_no_feature_saves_the_work_item_alone(
-    items: list[WorkItemState], feature: FeatureState
-) -> None:
-    _, saved = complete(items, feature)
-    assert saved == [completed_work_item(ready(2), NOW, COMMIT)]
+    assert complete(items, feature) is None
 
 
 def test_a_work_item_standing_alone_is_completed_without_a_read_of_a_feature() -> None:
-    _, saved = complete([ready(2, STANDALONE)], features=NO_FEATURES)
-    assert saved == [completed_work_item(ready(2, STANDALONE), NOW, COMMIT)]
-
-
-def test_a_completion_refused_saves_neither_the_work_item_nor_its_feature() -> None:
-    saved: Saved = []
-    with pytest.raises(OpenTaskError):
-        complete_with_feature(S2, COMMIT, None, store([started(2)], STARTED, saved), lambda: NOW)
-    assert saved == []
-
-
-def test_a_feature_whose_save_is_refused_leaves_its_last_work_item_unsaved() -> None:
-    saved: Saved = []
-    features = FeatureStore(lambda _: STARTED, refuse_feature, lambda: ["F-0001"])
-    with pytest.raises(OutOfScopeError):
-        complete_with_feature(
-            S2, COMMIT, None, store([ready(2)], STARTED, saved, features), lambda: NOW
-        )
-    assert saved == []
+    assert complete([ready(2, STANDALONE)], features=NO_FEATURES) is None

@@ -1,5 +1,5 @@
 id = "S-0212"
-state = "started"
+state = "completed"
 title = "Raise the live standing lines of completed or removed items that no query of fgraph reaches and fgraph knowledge --unreached lists from none to every one"
 description = "Filed on the word of the developer of 2026-12-04 (all) on the suggestions for the direction Graph Query Indexing of Invariants: the gap is visible and can be held at zero: today 23 of the 24 live standing lines of this record govern no file and name no term, so fgraph about FILE, fgraph about FILE --through and the brief cannot reach them."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-04 18:36:00+00:00
 started = 2026-12-04 20:16:58+00:00
+completed = 2026-12-04 21:11:28+00:00
 agent = "sonnet-s0212"
+commit = "946421fd"
 
 [criterion]
 given = "a record that holds live standing lines, some of which govern no file and are about no term"

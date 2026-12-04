@@ -13,3 +13,9 @@ depends_on = [
 given = "main after U-0064, where record/store, queue and queue_file build the aggregates they are imported by, and feature/record, record/term and record/work_item import each other"
 when = "make check runs with the check of the imports taken per subpackage"
 then = "it still passes with feature/record, record/term and record/work_item gone from PAIRS_LEFT, and every command of fgraph prints what it printed"
+
+[[knowledge]]
+kind = "finding"
+text = "From the draft of U-0063 by read-only subagent opus-u0063 of 2026-12-04: src/flowgraph/record/store.py is the one governed path of the record near the packages these Upkeeps move; once U-0065 moves it, the standing line that governs it names a moved path and is superseded by a line naming the new one. Q-0006 probed U-0064 and U-0065 with the name view for the VIEW subpackage; their drafts are checked again against the name settled for U-0063."
+noted = 2026-12-04 10:44:15+00:00
+mark = "open"

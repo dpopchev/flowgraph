@@ -28,3 +28,12 @@ kind = "finding"
 text = "Open, for the developer, after the decision of 2026-12-04 on F-0043: (1) which path the frame of S-0201 names -- the draft takes the record of main; (2) whether S-0204 lists the file names of the notes of local/inbox or their count alone -- the draft lists the names; (3) the order of the six Stories in the record -- the drafts build on S-0198, S-0200, S-0199, S-0202, S-0201, S-0204, the record lists S-0198, S-0199, S-0200, S-0201, S-0202, S-0204. Not checked: whether a hook or a check outside this repository parses the text of fgraph status, which the decision changes."
 noted = 2026-12-04 18:01:30+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-04 (agree, the open points 4 and 8 to 12): (1) the frame of S-0201 names the record of main, the .fgraph the run reads, as drafted; (2) S-0204 lists the file names of the notes of local/inbox under its heading, as drafted; (3) S-0202 writes more, can start and next on three lines, as drafted; (4) the heading words of S-0200 are changed in status and in a frame alike, its second Task of 80 files accepted as one rename by rule; (5) the six Stories are worked in the order S-0198, S-0200, S-0199, S-0202, S-0201, S-0204, and the record lists them so since today; (6) the title and the When of S-0198, S-0199 and S-0200 name fgraph status with the frame of fgraph watch, amended today, their Thens unchanged. Still not checked: nothing outside the repository was found to parse the text of fgraph status (read of ~/.claude/skills/fgraph and ~/.claude/rules by the drafter)."
+noted = 2026-12-04 20:01:29+00:00
+mark = "standing"
+supersedes = [
+    "F-0043#2",
+]

@@ -21,3 +21,9 @@ kind = "decision"
 text = "The developer decided on 2026-12-04 (go with recommendations): the text of fgraph status follows the frame of fgraph watch for S-0198, S-0199 and S-0200, as it does for S-0202 and S-0204 -- one renderer and no switch between status and frame, a frame staying the text of status under its head. The keys of fgraph status --format json and of the configuration are not changed. The first-draft Tasks of the six Stories are redrafted so. This answers the status-or-watch part of the open findings S-0198#1, S-0199#1, S-0200#1 and S-0202#1."
 noted = 2026-12-04 18:01:30+00:00
 mark = "standing"
+
+[[knowledge]]
+kind = "finding"
+text = "Open, for the developer, after the decision of 2026-12-04 on F-0043: (1) which path the frame of S-0201 names -- the draft takes the record of main; (2) whether S-0204 lists the file names of the notes of local/inbox or their count alone -- the draft lists the names; (3) the order of the six Stories in the record -- the drafts build on S-0198, S-0200, S-0199, S-0202, S-0201, S-0204, the record lists S-0198, S-0199, S-0200, S-0201, S-0202, S-0204. Not checked: whether a hook or a check outside this repository parses the text of fgraph status, which the decision changes."
+noted = 2026-12-04 18:01:30+00:00
+mark = "open"

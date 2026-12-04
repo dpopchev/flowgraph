@@ -1,5 +1,5 @@
 id = "B-0078"
-state = "started"
+state = "completed"
 title = "A test repository of the suite commits into a git repository that encloses its TMPDIR"
 description = "Filed on 2026-12-04 by the coordinator from the hand-back of opus-u0038, which ran the gate with TMPDIR=/var/tmp/U-0038-tmp instead (6892 passed). The repository at /home/dimitar is the developer's to remove; this Bug is about the suite alone. Its Tasks are written when it is ordered."
 about = [
@@ -9,8 +9,15 @@ about = [
 complexity = "medium"
 created = 2026-12-04 05:46:04+00:00
 started = 2026-12-04 20:07:07+00:00
+completed = 2026-12-04 20:33:13+00:00
 agent = "sonnet-b0078"
+commit = "0dcee1d2"
 filed_during = "U-0038"
+
+[verified]
+answer = "yes"
+text = "Run on main after 0dcee1d2 on 2026-12-04. A git repository enclosing TMPDIR no longer harms the suite: make check of B-0083 (branch holding 0dcee1d2) with TMPDIR=/home/dimitar/projects/flowgraph.worktrees/B-0083-tmp, under the git work tree /home/dimitar, printed 6927 passed, [DONE] all checks passed, exit 0; tests/test_conftest.py and tests/test_conftest_temporary.py with TMPDIR inside a bare git repository with no pyproject printed 14 passed (haiku and sonnet subagents of b0078). make check on main with TMPDIR inside the checkout itself printed 5 failed, 6921 passed, HEAD and git status unchanged (no commit written); the 5 (four of tests/test_conftest.py, one of tests/test_conftest_temporary.py) fail the same at 0dcee1d2^1, before the fix, because a pytester session under the checkout takes rootdir /home/dimitar/projects/flowgraph and configfile pyproject.toml and collects one extra conftest.py item -- not git, a defect of its own, filed separately."
+on = 2026-12-04 20:55:06+00:00
 
 [criterion]
 observed = "with TMPDIR=/home/dimitar/projects/flowgraph.worktrees/U-0038-tmp while /home/dimitar held a .git, make check had 31 tests failed and 60 errored (test_mcp_*, test_start_branch outside a git work tree, test_land_work_item, test_complete_commit_held, test_complete_named_files, test_brief_not_named, tests/development/git/test_git), the first error git has no identity to commit with, and the test repositories made commits in the enclosing repository /home/dimitar/.git (hand-back of opus-u0038, 2026-12-04)"
@@ -18,21 +25,27 @@ expected = "each test that needs no repository finds none above its tmp_path (fo
 
 [[tasks]]
 id = "T-1060"
-state = "backlog"
+state = "completed"
 title = "Add tests/test_conftest_ceiling.py, failing on the expected of B-0078: a test directory under a git repository finds none above its tmp_path"
 description = "One new file, no source change. Model: tests/test_conftest_temporary.py (its CONFTEST = (Path(__file__).parent / 'conftest.py').read_text(encoding='utf-8'), pytestmark = pytest.mark.edge, and run() which does pytester.makeconftest(CONFTEST), pytester.makepyfile(test_sample=SOURCE) and pytester.runpytest_inprocess(...)). Fixture `enclosing(tmp_path)`: make tmp_path / 'enclosing', run `git init --quiet` in it with subprocess.run(check=True) (no commit is made, so no identity is needed; no git config is read or written), return the path. Inner sources: FINDS_NONE = 'import subprocess\\n\\ndef test_it(tmp_path):\\n    done = subprocess.run([\"git\", \"rev-parse\", \"--show-toplevel\"], cwd=tmp_path, capture_output=True)\\n    assert done.returncode != 0\\n'; FINDS_OWN = the same, after subprocess.run([\"git\", \"init\", \"--quiet\"], cwd=tmp_path, check=True), asserting the printed toplevel (stdout.decode().strip()) == str(tmp_path.resolve()). Tests, one assert each, both driven as `pytester.makeconftest(CONFTEST); pytester.makepyfile(test_sample=SOURCE); result = pytester.runpytest_inprocess(f'--basetemp={enclosing / \"base\"}')` then `result.ret == 0`: (1) test_a_test_directory_under_a_repository_finds_none_above_its_tmp_path with FINDS_NONE, under XFAIL = pytest.mark.xfail(strict=True, reason='B-0078: a test directory under a git repository sees it'); (2) test_a_repository_made_inside_tmp_path_is_still_found with FINDS_OWN, a guard with no mark (it passes before the change, as git finds the repository made in tmp_path first). Do not set or clear GIT_CEILING_DIRECTORIES in this file: the conftest of the next Task owns it; the outer test session inherits whatever the outer conftest sets, which is above the enclosing repository, so the inner climb still reaches it before the change. Red first: under --runxfail test (1) fails with returncode 1 of the inner session (the inner test sees git rev-parse succeed and name the enclosing repository); before the file exists the check exits 1 (no such file). Existing tests: none changes. Out of bounds: tests/conftest.py, every file under src/, every other test, the docs."
 check = "uv run pytest tests/test_conftest_ceiling.py -q -p no:cacheprovider && grep -q xfail tests/test_conftest_ceiling.py"
 expected_output = "created: tests/test_conftest_ceiling.py states that, in a throwaway pytest session given the conftest of tests/ and a --basetemp inside a git repository, git rev-parse --show-toplevel run in tmp_path exits non-zero, and that a repository made inside tmp_path is still found there; the first test carries a strict xfail naming B-0078"
 created = 2026-12-04 17:40:09+00:00
+started = 2026-12-04 20:07:30+00:00
+completed = 2026-12-04 20:08:06+00:00
+commit = "45f10b2077fe0d2e8a8ce3b462dfb1b9b37d1be6"
 
 [[tasks]]
 id = "T-1061"
-state = "backlog"
+state = "completed"
 title = "Set GIT_CEILING_DIRECTORIES to the base of tmp_path for every test in tests/conftest.py -> a test repository commits nowhere outside its tmp_path"
-description = "Two files. (1) tests/conftest.py (about 165 lines; make lines holds 250; find the place by grep -n '_clear_dead_run_locks' tests/conftest.py): add, after that fixture, `@pytest.fixture(autouse=True)` `def _git_ceiling(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:` whose body is monkeypatch.setenv('GIT_CEILING_DIRECTORIES', str(tmp_path.parent)); its docstring: one sentence -- a test directory never finds a git repository above its tmp_path -- then the non-obvious intent: git ignores the ceiling directory itself and above, so tmp_path is inside the ceiling and a repository made in tmp_path or below is found as before, while a TMPDIR inside a stray enclosing repository no longer lets a test commit into it. Extend the module docstring of tests/conftest.py by one sentence naming the ceiling. Fixture names start with an underscore as _clear_dead_run_locks does; it returns None. (2) tests/test_conftest_ceiling.py: remove XFAIL and its mark (the file from the previous Task). Red first: remove the mark, run `uv run pytest tests/test_conftest_ceiling.py -q -p no:cacheprovider` and see test (1) fail on the inner session's returncode, then add the fixture and see it pass. DO NOT run the wide pytest line of the check (the --basetemp under local/ of the worktree, a folder git ignores) before the fixture exists: the worktree is itself a git repository and those tests would commit into its branch (the very defect); the check puts the grep guards and the three conftest test files first so it exits 1 before any such run. If a test outside the named ones fails after the change because it read git state above its tmp_path or set its own GIT_CEILING_DIRECTORIES (grep -rn CEILING tests src found none on 2026-12-04), stop and say which. Tests that pass an explicit env= to subprocess do not inherit the fixture; if one fails for that, stop and say which, never widen to its file. Do not run make check here (about 9 minutes); the check names the failing groups of the bug and the lane runs make check before its last commit. Out of bounds: every file under src/, mk/, Makefile, pyproject.toml, every other test file, the docs, and /home/dimitar (its .git is the developer's to remove)."
+description = "Two files. (1) tests/conftest.py (make lines holds 250; find the place by grep -n '_clear_dead_run_locks' tests/conftest.py): after that fixture, `@pytest.fixture(autouse=True, scope='session')` `def _git_ceiling(tmp_path_factory: pytest.TempPathFactory) -> Iterator[None]:` whose body is `with pytest.MonkeyPatch.context() as patch:` then `patch.setenv('GIT_CEILING_DIRECTORIES', str(tmp_path_factory.getbasetemp()))` and `yield`. Session scope is the point: a module- or session-scoped fixture (filed and twin of tests/functional/test_mcp_planning.py, and every tmp_path_factory.mktemp of 14 other files) runs before a function-scoped fixture, so a per-test ceiling comes too late for it; the uncommitted function-scoped _git_ceiling(tmp_path, monkeypatch) in the worktree is replaced, not kept beside. The expected output of this Task still says str(tmp_path.parent) through monkeypatch (fgraph amends the output in Backlog alone); this description governs. Its docstring: one sentence -- no test finds a git repository above the base temporary directory -- then the non-obvious intent: git never enters the ceiling directory itself or above, so every tmp_path and every mktemp directory (all children of the base) is inside it and a repository made there is found as before, while a TMPDIR inside a stray enclosing repository no longer lets a test commit into it; it is session-scoped so fixtures of wider scope are covered too. Keep the module docstring sentence, worded for the base temporary directory. (2) tests/test_conftest_ceiling.py: no xfail mark (already removed, uncommitted). Red first is already kept for this Task (progress line: mark removed, test (1) failed); rerun `uv run pytest tests/test_conftest_ceiling.py -q -p no:cacheprovider` and see it pass with the new fixture. The inner pytester session of test_conftest_ceiling.py runs the same conftest, so its session fixture sets the ceiling to the inner --basetemp, under the enclosing repository; if the inner MonkeyPatch.context leaks into the outer session or the two tests of that file fail, stop and say so. If the wide line of the check still prints 'nothing committed: ... is ignored by git' for any test, stop and say which: that falsifies the scope cause, and the developer decides on a --basetemp outside the repository. If a test outside the named ones fails because it read git state above its temporary directory, set its own GIT_CEILING_DIRECTORIES, or passes an explicit env= to subprocess, stop and say which, never widen to its file. Do not run make check here; the lane runs make check before its last commit. Out of bounds: every file under src/, mk/, Makefile, pyproject.toml, every other test file, the docs, and /home/dimitar (its .git is the developer's to remove)."
 check = "! grep -q xfail tests/test_conftest_ceiling.py && grep -q GIT_CEILING_DIRECTORIES tests/conftest.py && uv run pytest tests/test_conftest.py tests/test_conftest_temporary.py tests/test_conftest_ceiling.py -q -p no:cacheprovider && mkdir -p local/tmp && uv run pytest tests/functional/test_start_branch.py tests/functional/test_mcp_planning.py tests/functional/test_land_work_item.py tests/functional/test_complete_commit_held.py tests/functional/test_complete_named_files.py tests/functional/test_brief_not_named.py tests/development/git -q -p no:cacheprovider --basetemp=local/tmp/b0078 && make lines && uv run pyright"
 expected_output = "changed: tests/conftest.py holds an autouse fixture that sets GIT_CEILING_DIRECTORIES to str(tmp_path.parent) through monkeypatch, and its docstring says so; no xfail mark is left in tests/test_conftest_ceiling.py; the tests that failed with a TMPDIR inside a git repository (test_start_branch, test_mcp_planning, test_land_work_item, test_complete_commit_held, test_complete_named_files, test_brief_not_named, tests/development/git) pass with --basetemp under local/ of the worktree, which the repository of the worktree encloses"
 created = 2026-12-04 17:40:10+00:00
+started = 2026-12-04 20:08:06+00:00
+completed = 2026-12-04 20:32:54+00:00
+commit = "6804dd0b87b00892610a0d5de6b4476194480e0a"
 
 [[knowledge]]
 kind = "finding"
@@ -50,3 +63,23 @@ mark = "standing"
 kind = "decision"
 text = "The developer decided on 2026-12-04 (both): the first-draft Tasks T-1060 and T-1061 are reviewed and kept as written, with the three assumptions of the draft (the autouse GIT_CEILING_DIRECTORIES fixture at the base of tmp_path, the pytester proof under an enclosing repository, /home/dimitar/.git left to the developer) and the check of T-1061 as amended in agree group 3; its lane starts."
 noted = 2026-12-04 20:07:03+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-04 (session): T-1061 sets GIT_CEILING_DIRECTORIES once per session, at tmp_path_factory.getbasetemp(), through a session-scoped autouse fixture, in place of the per-test ceiling at tmp_path.parent, so fixtures of module and session scope are covered; the check of T-1061, with its --basetemp under local/ of the worktree, is kept. A --basetemp outside the repository is the answer only if the wide line still warns with the session ceiling."
+noted = 2026-12-04 20:11:49+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-04 (session): the ceiling moves from a function-scoped fixture at str(tmp_path.parent) to a session-scoped autouse fixture at str(tmp_path_factory.getbasetemp()). Lane sonnet-b0078 found 11 tests of tests/functional/test_mcp_planning.py failing on the wide line: their module-scoped fixtures filed and twin build records, and start fgraph mcp, before a function-scoped fixture sets the variable (cause inferred by the coordinator; the lane read it as filed0 lying outside the ceiling). The check is unchanged. The expected output still words the ceiling as str(tmp_path.parent) through monkeypatch, since fgraph amends the output of a Task in Backlog alone; the description governs the how."
+noted = 2026-12-04 20:12:03+00:00
+
+[[progress]]
+text = "red: exit 1 (file absent); under --runxfail test (1) fails on the inner session returncode"
+noted = 2026-12-04 20:07:47+00:00
+task = "T-1060"
+
+[[progress]]
+text = "red: exit 1 (mark removed, test (1) fails on the inner session returncode)"
+noted = 2026-12-04 20:08:21+00:00
+task = "T-1061"

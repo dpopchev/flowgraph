@@ -1,0 +1,14 @@
+id = "B-0088"
+state = "backlog"
+title = "Cut the tests of the conftest that fail when TMPDIR lies inside the checkout from five to none"
+description = "Filed on 2026-12-04 by the coordinator from the criterion run of B-0078 and the diagnosis of subagent sonnet-b0078 (three runs, E1 to E3). Low impact: make check runs with a TMPDIR outside the checkout by default; it bites a run that puts TMPDIR under local/. Its Tasks are written when it is ordered."
+about = [
+    "record",
+]
+complexity = "low"
+created = 2026-12-04 20:55:08+00:00
+filed_during = "B-0078"
+
+[criterion]
+observed = "on main on 2026-12-04, make check with TMPDIR=/home/dimitar/projects/flowgraph/local/tmp/verify-b0078 printed 5 failed, 6921 passed: tests/test_conftest.py::test_report_lists_the_slowest_first, test_row_names_the_module_and_the_test, test_test_in_a_class_is_named_with_its_class, test_a_run_overwrites_the_report and tests/test_conftest_temporary.py::test_another_oserror_fails_its_test_and_runs_the_next. The inner pytester session prints rootdir: /home/dimitar/projects/flowgraph, configfile: pyproject.toml, and collects one extra item, conftest.py::...conftest.table (first assertion: At index 2 diff: 'local.tmp.diag-e1...conftest.table' != 'test_fast'; and {'passed': 2} != {'passed': 1}). The same five fail at 0dcee1d2^1, before B-0078; with TMPDIR inside a git repository holding no pyproject they pass (14 passed). Why conftest.py is collected (python_files of pyproject.toml) is inferred, not read."
+expected = "a pytester session of the suite takes its own directory as rootdir and no configfile of the checkout, so the five pass wherever TMPDIR lies, inside the checkout too"

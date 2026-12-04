@@ -7,13 +7,16 @@ option. `make test` passes it; other runs leave the last report alone.
 The conftest also clears the lock that a run which ended without cleaning up left on its
 directory under the temporary root, so pytest keeps the last three runs as it means to. A lock
 whose process still runs stays, and a run given --basetemp keeps no numbered run to clear.
+
+It also sets GIT_CEILING_DIRECTORIES to the base temporary directory, so no git command of a test
+climbs above it into a repository that encloses the temporary root.
 """
 
 import errno
 import getpass
 import os
 import tempfile
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
@@ -104,6 +107,20 @@ def _clear_dead_run_locks(
     for lock in dead_locks(read_pids(root), process_runs):
         with suppress(OSError):
             lock.unlink()
+
+
+@pytest.fixture(autouse=True, scope="session")
+def _git_ceiling(tmp_path_factory: pytest.TempPathFactory) -> Iterator[None]:
+    """Keep every test from finding a git repository above the base temporary directory.
+
+    Git never enters the ceiling directory itself or above, so every tmp_path and every mktemp
+    directory (all children of the base) is inside it and a repository made there is found as
+    before, while a TMPDIR inside a stray enclosing repository no longer lets a test commit into
+    it; it is session-scoped so fixtures of wider scope are covered too.
+    """
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path_factory.getbasetemp()))
+        yield
 
 
 def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo[None]) -> None:

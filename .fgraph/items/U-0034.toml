@@ -1,5 +1,5 @@
 id = "U-0034"
-state = "started"
+state = "blocked"
 title = "Cut the near-literal copies of the start, the complete and the remove among the work item, the Feature and the Task from five pairs to none"
 description = "Phase 3, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0030). Its Tasks are written before its Feature starts."
 parent = "F-0030"
@@ -7,6 +7,9 @@ realizes = 3
 complexity = "medium"
 created = 2026-11-25 08:55:17+00:00
 started = 2026-12-03 23:05:31+00:00
+since = 2026-12-04 04:35:04+00:00
+reason = "runs before U-0037 on the word of the developer of 2026-12-04 (after-u0034); its first-pass Tasks of 2026-11-25 are reviewed against main at 8cc099f0 by read-only subagent sonnet-u0034, and the developer agrees the review before its lane starts"
+waiting_on = "developer"
 depends_on = [
     "U-0033",
 ]

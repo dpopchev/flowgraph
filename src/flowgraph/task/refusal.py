@@ -11,6 +11,7 @@ from flowgraph.task.model import (
     CompletedAlreadyError,
     NotBlockedError,
     NotStartedError,
+    StartedAlreadyError,
     StateName,
 )
 
@@ -31,7 +32,7 @@ def unblock_first(named: str) -> BlockedError:
 
 
 # A move the Task, the work item and the Feature refuse alike.
-type Move = Literal["block", "unblock"]
+type Move = Literal["start", "block", "unblock", "complete", "remove"]
 
 
 def refused(move: Move, state: StateName, named: str, gone: Exception) -> Exception:
@@ -42,15 +43,25 @@ def refused(move: Move, state: StateName, named: str, gone: Exception) -> Except
     match move, state:
         case "unblock", "backlog" | "started" | "completed" | "removed":
             return NotBlockedError(f"{named} is not blocked")
-        case "block", "removed":
+        case _, "removed":
             return gone
-        case "block", "completed":
+        case "start" | "block" | "complete" | "remove", "completed":
             return completed_already(named)
+        case "start", "started":
+            return StartedAlreadyError(f"{named} is started already")
+        case "start" | "complete", "blocked":
+            return unblock_first(named)
         case "block", "blocked":
             return BlockedError(f"{named} is blocked already")
-        case "block", "backlog":
+        case "block" | "complete", "backlog":
             return in_backlog(named)
-        case ("block", "started") | ("unblock", "blocked"):
+        case (
+            ("start", "backlog")
+            | ("block", "started")
+            | ("unblock", "blocked")
+            | ("complete", "started")
+            | ("remove", "backlog" | "started" | "blocked")
+        ):
             raise LookupError(f"{state} takes the move {move}: it is no refusal")
         case _ as unreachable:
             assert_never(unreachable)

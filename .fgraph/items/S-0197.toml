@@ -75,3 +75,12 @@ mark = "standing"
 supersedes = [
     "S-0197#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Tasks T-1079, T-1080, T-1081, T-1122, T-1123 redrafted on 2026-12-04 by read-only subagent sonnet-b0066 to the Decision of the developer of 2026-12-04 (go with recommendations), in place of the first drafts (T-1122, T-1123 added); not reviewed: reviewed before the lane of S-0197 starts. Complexity proposed by the redraft: medium. Still assumed, each for the developer to keep or change: (1) How a day 'says so' is decided (2026-01-01 UTC). Still undecided and taken: a day printed after a conversion with astimezone(UTC), so a stored time with another offset is shown as its UTC day. (2) fgraph context (src/flowgraph/context/read.py) prints knowledge_text lines cut to 150 characters: its lines gain 4 characters (' UTC') and may be cut one word sooner; no test of tests/context or tests/functional/test_context.py holds a day literal (grep), so none is expected to change, but part b runs them and stops if one fails. Stale in the item against main on 2026-12-04: (1) The first draft said about 40 tests; the grep of expected days that fgraph prints gives 29 existing test files in all (some touched by two or three parts), counted per part below. Remark of the coordinator: the coordinator read the titles, the outputs, the checks and the report of the drafter, not each description. The large Task is split in three by renderer, in the order worked: T-1080 show, T-1081 knowledge and about, then the brief and the term, then the docs; a Task cannot be reordered, so T-1081, which held the docs, now holds the second part and the docs Task is the last added. Each part names the tests it rewrites from a grep whose hits the drafter read, not from a run."
+noted = 2026-12-04 18:07:19+00:00
+mark = "open"
+supersedes = [
+    "S-0197#2",
+]

@@ -1,0 +1,10 @@
+id = "B-0080"
+state = "backlog"
+title = "Cut the work item files holding no Task that fgraph reads with a raw NoTaskError, not a refusal naming the file, from every one to none"
+complexity = "low"
+created = 2026-12-04 08:27:44+00:00
+filed_during = "U-0037"
+
+[criterion]
+observed = "a started, blocked or completed work item file holding no Task, read on main at 90178b12, raises NoTaskError 'S-0001 has no Task to start with', not WorkItemFileError naming the file: the except list of read_work_item (src/flowgraph/work_item/file.py:181-195) lacks NoTaskError, while a file with two started Tasks is refused naming the file (found by read-only subagent opus-u0037 on 2026-12-04)"
+expected = "the read refuses such a file with WorkItemFileError naming the file, as it refuses one with two started Tasks"

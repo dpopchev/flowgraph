@@ -1,0 +1,15 @@
+id = "U-0063"
+state = "backlog"
+title = "Cut the pairs of subpackages of src/flowgraph that import each other from fourteen to six: the views that read other aggregates sit above development"
+description = "The family VIEW of the answer of Q-0006 (its decision and progress note of 2026-12-04), filed on the word of the developer of 2026-12-04 (agree-both). Moves the thirteen modules named in the Given to a new subpackage, its name provisional (view). It may be broken down at its ordering: after U-0062, moving feature/item.py alone cuts three of its pairs and adds none (Q-0006). Its Tasks are written when it is ordered."
+parent = "F-0032"
+complexity = "high"
+created = 2026-12-04 09:48:41+00:00
+depends_on = [
+    "U-0062",
+]
+
+[criterion]
+given = "main after U-0062, where the views that read other aggregates (knowledge/list, supersede, governed, document; term/about, item, reach, document; relation/depends; feature/item; record/setting) live beside one aggregate and eight pairs remain between feature, item, knowledge, relation, status, term and work_item"
+when = "make check runs with the check of the imports taken per subpackage"
+then = "it still passes with feature/knowledge, feature/relation, feature/status, feature/term, item/knowledge, knowledge/term, knowledge/work_item and relation/work_item gone from PAIRS_LEFT, and every command of fgraph prints what it printed"

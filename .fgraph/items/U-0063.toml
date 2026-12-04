@@ -1,7 +1,7 @@
 id = "U-0063"
 state = "backlog"
 title = "Cut the pairs of subpackages of src/flowgraph that import each other from fourteen to six: the views that read other aggregates sit above development"
-description = "The family VIEW of the answer of Q-0006 (its decision and progress note of 2026-12-04), filed on the word of the developer of 2026-12-04 (agree-both). Moves the thirteen modules named in the Given to a new subpackage, its name provisional (view). It may be broken down at its ordering: after U-0062, moving feature/item.py alone cuts three of its pairs and adds none (Q-0006). Its Tasks are written when it is ordered."
+description = "The family VIEW of the answer of Q-0006 (its decision and progress note of 2026-12-04), filed on the word of the developer of 2026-12-04 (agree-both). Moves the eleven modules named in the Given to a new subpackage, its name provisional (view; the draft of opus-u0063 proposes across). It may be broken down at its ordering: after U-0062, moving feature/item.py alone cuts three of its pairs and adds none (Q-0006). Corrected on 2026-12-04 from thirteen modules to eleven, the count of its Given (found by drafter opus-u0063)."
 parent = "F-0032"
 complexity = "high"
 created = 2026-12-04 09:48:41+00:00

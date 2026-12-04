@@ -58,6 +58,11 @@ kind = "decision"
 text = "The developer decided on 2026-12-04 (both): the first-draft Tasks T-1060 and T-1061 are reviewed and kept as written, with the three assumptions of the draft (the autouse GIT_CEILING_DIRECTORIES fixture at the base of tmp_path, the pytester proof under an enclosing repository, /home/dimitar/.git left to the developer) and the check of T-1061 as amended in agree group 3; its lane starts."
 noted = 2026-12-04 20:07:03+00:00
 
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-04 (session): T-1061 sets GIT_CEILING_DIRECTORIES once per session, at tmp_path_factory.getbasetemp(), through a session-scoped autouse fixture, in place of the per-test ceiling at tmp_path.parent, so fixtures of module and session scope are covered; the check of T-1061, with its --basetemp under local/ of the worktree, is kept. A --basetemp outside the repository is the answer only if the wide line still warns with the session ceiling."
+noted = 2026-12-04 20:11:49+00:00
+
 [[progress]]
 text = "red: exit 1 (file absent); under --runxfail test (1) fails on the inner session returncode"
 noted = 2026-12-04 20:07:47+00:00

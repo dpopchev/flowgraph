@@ -4,6 +4,9 @@ title = "Cut the files a refused command leaves written from every one to none"
 description = "Filed on the word of the developer of 2026-12-03 (accept-all), from the open finding of B-0039 and its review by opus-f0033; outside the Then of B-0039. Its Tasks are written when it is ordered."
 parent = "F-0042"
 realizes = 1
+about = [
+    "record",
+]
 complexity = "medium"
 created = 2026-12-03 07:52:54+00:00
 filed_during = "B-0039"

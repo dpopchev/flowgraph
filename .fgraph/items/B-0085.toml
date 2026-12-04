@@ -20,30 +20,51 @@ expected = "The tool config_set refuses each key that holds a word of the develo
 
 [[tasks]]
 id = "T-1085"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_mcp_record_held.py -> config_set refuses development.approver, development.gate and delivery.push and serves development.parallel, failing on the criterion of B-0085"
 description = "One new file, no source change: tests/functional/test_mcp_record_held.py (new), pytestmark = pytest.mark.functional, one assert per test. Shape it on tests/functional/test_mcp_terms.py (a record in a plain temporary directory holding .fgraph, no git: fgraph config set works there, OBSERVED): copy its Outcome, environment, cli, Record, call, parsed, replies and result. Constants: HELD = ('development.approver', 'development.gate', 'delivery.push'); REFUSAL = \"refused: {key} is the developer's to set; run `fgraph config set {key} VALUE` yourself\" (the one line, used identically in source and docs). Record fixture (module scope): on the command line, each run asserted exit 0: config set development.approver developer; config set development.gate 'make check'; config set delivery.push true. Session: fgraph mcp as one process, its messages written whole on stdin and closed (timeout 60), every call with directory the record: id 0 initialize (protocolVersion 2025-11-25), the notification initialized, id 2 config_set {key: development.approver, value: agent}, id 3 config_set {key: development.gate, value: none}, id 4 config_set {key: delivery.push, value: false}, id 5 config_set {key: development.parallel, value: 3}, id 6 config_show. After the session, cli config show (assert exit 0 in the fixture). Tests: test_a_config_set_of_a_held_key_is_a_tool_error, parametrized on HELD with ids 2, 3, 4 (result isError is True, MARKED xfail strict reason 'B-0085: config_set refuses the held keys'); test_the_refusal_holds_its_one_line, parametrized the same (content == [{type: text, text: REFUSAL.format(key=key)}], MARKED); test_a_held_key_keeps_its_value_after_the_session, parametrized on the three pairs (the output of cli config show after the session holds the line `development.approver = \"developer\"`, `development.gate = \"make check\"`, `delivery.push = true`, copied from fgraph config show in the fixture, MARKED: today the tool overwrites each); test_a_config_set_of_another_key_answers_the_line_of_the_set (result 5 content == [{type: text, text: 'set development.parallel = 3\\n'}], UNMARKED guard that passes today); test_the_session_exits_with_zero (UNMARKED guard). A mark on a parametrized test is one pytest.mark.xfail(strict=True, reason=...) on the function. Red before green: run the file under --runxfail first and see the marked tests fail for the reason in their names (the tool answers set KEY = value); then with the marks the file passes. Out of bounds: no source file, no other test file (tests/functional/test_mcp_record.py stays as it is), no docs."
 check = "uv run pytest tests/functional/test_mcp_record_held.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_mcp_record_held.py"
 expected_output = "created: tests/functional/test_mcp_record_held.py states that fgraph mcp answers config_set of each of development.approver, development.gate and delivery.push with a tool error holding the one line `refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself` (KEY the key refused), that the three keys keep their values after the session, and that config_set of development.parallel 3 answers `set development.parallel = 3`. Each red test carries a strict xfail naming B-0085; the guards are unmarked"
 created = 2026-12-04 17:42:38+00:00
+started = 2026-12-04 20:17:18+00:00
+completed = 2026-12-04 20:18:08+00:00
+commit = "1ae5895628f7f166de0190a1dfdf1e5846668056"
 
 [[tasks]]
 id = "T-1086"
-state = "backlog"
+state = "completed"
 title = "Add HeldKey to src/flowgraph/mcp/record.py -> config_set refuses development.approver, development.gate and delivery.push in one line and sets every other key as today"
 description = "Three files. (1) tests/mcp/record/test_record_tools.py first, red: add, each marked pytest.mark.view like its neighbours, one assert each, using argv() and ToolArgumentsError already imported there: test_a_config_set_of_a_held_key_is_refused, parametrized on the three keys (pytest.raises(ToolArgumentsError, match=re.escape of \"refused: {key} is the developer's to set; run `fgraph config set {key} VALUE` yourself\") around argv('config_set', key=key, value='x')); test_a_config_set_of_development_parallel_runs_config_set (argv('config_set', key='development.parallel', value='3') == ['config', 'set', '--', 'development.parallel', '3']); test_the_held_keys_are_the_approver_the_gate_and_the_push ([key.value for key in HeldKey] == ['development.approver', 'development.gate', 'delivery.push']; HeldKey is a public name). The existing test_a_config_set_runs_config_set_of_the_key_and_value stays untouched. Seen failing for the reason in its name (ImportError of HeldKey, then no refusal). (2) src/flowgraph/mcp/record.py (find by grep: `def _config_set`, `class ConfigSetArguments`, `RECORD_TOOLS`): add `from enum import StrEnum`, `from flowgraph.record.config import DELIVERY_PUSH, DEVELOPMENT_APPROVER, DEVELOPMENT_GATE` (all three exist under those names: OBSERVED in src/flowgraph/record/config.py) and ToolArgumentsError from flowgraph.mcp.tools; add `class HeldKey(StrEnum)` with docstring: the keys of the configuration that hold a word of the developer, which no tool sets (the decision of F-0022 and of B-0085: the first two decide what reaches main, the third what leaves the machine); members APPROVER = DEVELOPMENT_APPROVER, GATE = DEVELOPMENT_GATE, PUSH = DELIVERY_PUSH; a fourth key is one more member. Add the constant HELD = \"refused: {key} is the developer's to set; run `fgraph config set {key} VALUE` yourself\". _config_set: if any(given.key == key for key in HeldKey): raise ToolArgumentsError(HELD.format(key=given.key)); else return the argv as today; pure, no I/O. Extend the description of config_set in RECORD_TOOLS: it refuses the keys HeldKey lists, which the developer sets with fgraph config set; extend the module docstring (it says No tool takes an approval): config_set refuses the keys of HeldKey. The module stays under 250 lines (make lines). Keep ConfigSetArguments, GoalArguments and RECORD_TOOLS in their places: S-0209 (after this item in the Backlog) changes GoalArguments and _goal of this file later. (3) tests/functional/test_mcp_record_held.py: remove the xfail marks (the pytest.mark.xfail lines only); it then passes unmarked. Red before green: unit tests first, seen failing, then the code, then the marks. Out of bounds: every other file; tests/functional/test_mcp_record.py; stdio.py; the tools of other modules; no change to fgraph config set itself."
 check = "uv run pytest tests/mcp tests/functional/test_mcp_record_held.py tests/functional/test_mcp_record.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_mcp_record_held.py && grep -q 'class HeldKey' src/flowgraph/mcp/record.py && make lines && uv run pyright"
 expected_output = "changed: src/flowgraph/mcp/record.py holds HeldKey (a StrEnum of three members: development.approver, development.gate and delivery.push, each taken from DEVELOPMENT_APPROVER, DEVELOPMENT_GATE and DELIVERY_PUSH of flowgraph.record.config) and _config_set raises ToolArgumentsError with `refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself` for a member of HeldKey, and returns the argv of config set for any other key; the description of config_set names the refusal; tests/mcp/record/test_record_tools.py states both; no xfail mark is left in tests/functional/test_mcp_record_held.py; every tool answers what it answered"
 created = 2026-12-04 17:42:39+00:00
+started = 2026-12-04 20:18:13+00:00
+completed = 2026-12-04 20:23:19+00:00
+commit = "cd44aedd2688de32c6d283c5860bf43774977548"
 
 [[tasks]]
 id = "T-1087"
-state = "backlog"
+state = "completed"
 title = "Update docs/reference.md, docs/domain-model.md and docs/agents.md to say config_set refuses development.approver, development.gate and delivery.push"
 description = "Change docs/reference.md, docs/domain-model.md and docs/agents.md only; plain ASCII; find each passage by grep, never by line number; no source or test change. Keep the words `config_set refuses development.approver, development.gate and delivery.push` whole on one line in docs/reference.md and in docs/domain-model.md, `HeldKey` whole on a line in docs/domain-model.md, and `refuses development.approver, development.gate and delivery.push` on the line of docs/agents.md: the check greps them. Read src/flowgraph/mcp/record.py first. docs/reference.md: grep -n 'config_show lists the' docs/reference.md finds the sentence of S-0186 (config_show lists the configuration and config_set sets one key, each called on main); after it add: config_set refuses development.approver, development.gate and delivery.push, the keys that hold a word of the developer, and answers `refused: KEY is the developer's to set; run fgraph config set KEY VALUE yourself`; the developer sets them with fgraph config set. docs/domain-model.md: grep -n 'S-0186 adds four tools' docs/domain-model.md finds the paragraph; after its sentence `No tool takes an approval.` add that config_set refuses development.approver, development.gate and delivery.push the same way, the keys of HeldKey of src/flowgraph/mcp/record.py, a fourth key being one more member, and its one line is a tool error. docs/agents.md: grep -n 'mcp__fgraph__config_set' docs/agents.md finds one line; make it: set one key of the configuration; it refuses development.approver, development.gate and delivery.push, the developer's to set. Out of bounds: README.md and every file but these three."
 check = "grep -q 'config_set refuses development.approver, development.gate and delivery.push' docs/reference.md && grep -q 'config_set refuses development.approver, development.gate and delivery.push' docs/domain-model.md && grep -q 'HeldKey' docs/domain-model.md && grep -q 'refuses development.approver, development.gate and delivery.push' docs/agents.md"
 expected_output = "changed: docs/reference.md and docs/domain-model.md, in the passages on the tools of an agent, say config_set refuses development.approver, development.gate and delivery.push, which the developer sets with fgraph config set, and give the one line of the refusal; docs/domain-model.md names HeldKey of src/flowgraph/mcp/record.py; docs/agents.md says it on the line of mcp__fgraph__config_set"
 created = 2026-12-04 17:42:40+00:00
+started = 2026-12-04 20:23:23+00:00
+completed = 2026-12-04 21:07:07+00:00
+commit = "49f29cf915a94a5ebdc284ee71002ab0e93ff4db"
+
+[[tasks]]
+id = "T-1149"
+state = "completed"
+title = "Wrap the three long lines of tests/functional/test_mcp_record_held.py -> make lint passes on it"
+description = "Filed by the coordinator on 2026-12-04 from the hand-back of haiku-b0085: make check of B-0085 found 3 E501 in tests/functional/test_mcp_record_held.py, the output of T-1085 (completed), so its fix is a Task of its own. One file: tests/functional/test_mcp_record_held.py. Red first: the uncommitted lint fix in the worktree is put back first (git -C WORKTREE checkout -- tests/functional/test_mcp_record_held.py), so the check is seen failing on E501; then wrap the three lines (the module docstring and the messages of call()) so ruff check and ruff format --check pass; nothing the tests assert changes. Out of bounds: every other file."
+check = "uv run ruff check tests/functional/test_mcp_record_held.py && uv run ruff format --check tests/functional/test_mcp_record_held.py && uv run pytest tests/functional/test_mcp_record_held.py -q -p no:cacheprovider"
+expected_output = "changed: tests/functional/test_mcp_record_held.py holds no line over the length ruff allows (the module docstring and the messages of call()), its tests unchanged in what they assert"
+created = 2026-12-04 21:06:30+00:00
+started = 2026-12-04 21:07:12+00:00
+completed = 2026-12-04 21:26:44+00:00
+commit = "8c4e2989638353835e1f2c223fd972953de48548"
 
 [[knowledge]]
 kind = "finding"
@@ -81,3 +102,18 @@ mark = "open"
 supersedes = [
     "B-0085#3",
 ]
+
+[[progress]]
+text = "red: exit 1 (pytest --runxfail: 9 failed, 2 passed; the check with the strict xfail marks exits 0, as the Task designs)"
+noted = 2026-12-04 20:17:56+00:00
+task = "T-1085"
+
+[[progress]]
+text = "red: exit 1 (tests/mcp/record/test_record_tools.py imports HeldKey, not yet in flowgraph.mcp.record: ImportError)"
+noted = 2026-12-04 20:18:29+00:00
+task = "T-1086"
+
+[[progress]]
+text = "red: exit 1 (ruff check: 3 E501 at lines 1, 112, 115)"
+noted = 2026-12-04 21:07:16+00:00
+task = "T-1149"

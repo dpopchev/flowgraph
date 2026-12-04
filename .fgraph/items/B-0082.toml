@@ -8,3 +8,12 @@ filed_during = "U-0062"
 [criterion]
 observed = "the subpackage table of README.md (lines 156-177 on main at 2f31e966) has no row for brief/ or goal/, both subpackages of src/flowgraph (found by read-only drafter opus-u0062 on 2026-12-04)"
 expected = "the table has one row per subpackage of src/flowgraph, brief/ and goal/ included"
+
+[[tasks]]
+id = "T-1063"
+state = "backlog"
+title = "Update README.md to list the subpackages brief/ and goal/ in its table of src/flowgraph/ subpackages"
+description = "Change README.md only; plain ASCII; no source or test change. Find the table with grep -n '^| Subpackage' README.md (never a line number); its rows are one per subpackage of src/flowgraph/, in alphabetical order, between '| `about/`' and '| `work_item/`'. Today it has no row for `brief/` or `goal/`. Add, keeping the pipes and the column width of the other rows (pad with spaces to the same width): after the row of `across/` and before the row of `bug/`: '| `brief/`       | the brief of a work item: the parts a coordinator hands an agent, read and printed          |' ; after the row of `feature/` and before the row of `graph/`: '| `goal/`        | the /goal line of a Feature, worded for a developer to paste                                |' . Source that shows it true: src/flowgraph/brief/__init__.py docstring 'The brief of a work item: the parts a coordinator hands an agent, read and printed.' and src/flowgraph/goal/__init__.py docstring 'The /goal line of a Feature: worded for a developer to paste, never set by fgraph.' Keep each row whole on a line starting with the pipe and the backticked name: the check greps '^| `brief/`' and '^| `goal/`'. No test reads README.md for this table. Out of bounds: every file under src/ and tests/, docs/, every other passage of README.md."
+check = "grep -q '^| `brief/`' README.md && grep -q '^| `goal/`' README.md"
+expected_output = "changed: README.md, in the table of subpackages of src/flowgraph/, has a row for `brief/` and a row for `goal/`, each saying what it holds"
+created = 2026-12-04 17:40:15+00:00

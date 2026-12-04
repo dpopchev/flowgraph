@@ -1,0 +1,14 @@
+id = "B-0087"
+state = "backlog"
+title = "Cut the refusals of fgraph start for a shared file that name a file the started work item does not name from every one to none"
+description = "Filed on 2026-12-04 by the coordinator from the refusal of the start of B-0083. Also an open question for the developer: whether a file a Task names only as a model to read (not to change) should serialize two work items at all. Its Tasks are written when it is ordered."
+about = [
+    "development",
+]
+complexity = "low"
+created = 2026-12-04 20:07:29+00:00
+filed_during = "B-0078"
+
+[criterion]
+observed = "on main on 2026-12-04, with B-0078 started, fgraph start B-0083 --agent haiku-b0083 refused 'B-0083 cannot start: its Tasks name tests/functional/test_brief_commit_agree.py, which the Tasks of B-0078, started, name too: land B-0078 first', while no Task of B-0078 names test_brief_commit_agree.py (fgraph brief B-0078 read by the coordinator); the file both name is likely tests/functional/test_brief_not_named.py (T-1061 runs it, T-1067 names it as a model), not traced"
+expected = "the refusal names a file that the Tasks of both work items name"

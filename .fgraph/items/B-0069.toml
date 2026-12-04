@@ -18,3 +18,9 @@ description = "One file: mk/wheel.mk. Find the line by grep -n 'rm -rf $(SMOKE)'
 check = "mkdir -p local/state/smoke && touch local/state/smoke/status.wheel local/state/smoke/status.source local/state/smoke/mcp.wheel local/state/smoke/mcp.source && ! make smoke SMOKE_FGRAPH=false >/dev/null 2>&1 && ! ls local/state/smoke/status.* local/state/smoke/mcp.* >/dev/null 2>&1"
 expected_output = "changed: the first recipe line of the target smoke in mk/wheel.mk removes $(SMOKE)/venv, $(SMOKE)/project, $(SMOKE)/status.* and $(SMOKE)/mcp.* before it makes the project; after a make smoke that fails, local/state/smoke/ holds no status.* or mcp.* file of an earlier run, and make smoke SMOKE_FGRAPH=false still exits non-zero"
 created = 2026-12-04 17:40:13+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "First-draft Tasks B-0069, drafted on 2026-12-04 by read-only subagent sonnet-b0078 on the word of the developer of 2026-12-04 (populate first draft tasks), filed as drafted and not reviewed: reviewed before the lane of B-0069 starts. Complexity proposed by the draft: low. Assumptions of the draft, each for the developer to keep or change: (1) The smoke recipe keeps removing only its own outputs (venv, project, status.*, mcp.*) rather than the whole $(SMOKE) directory, since T-0780 accepted a deviation that narrowed its first line to venv and project; the reason is not recorded in the item, so the explicit list is the thinnest change that cannot widen what the recipe deletes. (2) The check runs make smoke SMOKE_FGRAPH=false (fails at the init line, before any status file is written, builds the wheel and venv from the uv cache in about 7 s) after planting stale status.* and mcp.* files; local/state is untracked, so the planted files leave no diff. (3) No docs change: README.md describes make smoke as failing on the first step that fails and says nothing of leftovers (grep -n 'make smoke' README.md)."
+noted = 2026-12-04 17:40:14+00:00
+mark = "open"

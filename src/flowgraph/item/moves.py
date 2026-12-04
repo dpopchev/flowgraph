@@ -4,6 +4,7 @@ Each reads the id, runs the move of the work item or of the Task on the store an
 the write says with the message of its commit; each raises the refusal of the move.
 """
 
+from dataclasses import replace
 from typing import assert_never
 
 from flowgraph import work_item
@@ -18,10 +19,9 @@ from flowgraph.criterion import (
     make_commit,
 )
 from flowgraph.development import SlugError, make_slug, slug_of_title
-from flowgraph.feature.complete import complete_with_feature
 from flowgraph.item.commands import MESSAGE, ToBranch, Written
+from flowgraph.item.happened import WorkItemCompleted
 from flowgraph.item.id import parse_item_id
-from flowgraph.parent import FeatureId, feature_id_text
 from flowgraph.record import DEVELOPMENT_ENABLED, Config, Now
 from flowgraph.record.store import KINDS, Store
 from flowgraph.task import TaskId, task_id_text
@@ -168,18 +168,10 @@ def at_evidence(evidence: Evidence) -> str:
             assert_never(unreachable)
 
 
-def _completed(named: str, evidence: Evidence, feature: FeatureId | None = None) -> Written:
-    """What the complete of the item of that name says: the commit it is completed at, if any.
-
-    A Feature completed with it is named on a line of its own after it, at the same commit, and
-    in the message beside it.
-    """
+def _completed(named: str, evidence: Evidence) -> Written:
+    """What the complete of the item of that name says: the commit it is completed at, if any."""
     at = at_evidence(evidence)
-    if feature is None:
-        return Written(f"completed {named}{at}\n", MESSAGE.format(f"complete {named}"))
-    with_it = feature_id_text(feature)
-    out = f"completed {named}{at}\ncompleted {with_it}{at}\n"
-    return Written(out, MESSAGE.format(f"complete {named} and {with_it}"), completes=feature)
+    return Written(f"completed {named}{at}\n", MESSAGE.format(f"complete {named}"))
 
 
 def complete_item(
@@ -193,18 +185,22 @@ def complete_item(
     """Complete the work item or the Task of that id, in the commit given; what the write says.
 
     With the development on a commit is needed; with it off none is, and one given is kept. A
-    Spike is completed with the decision that answers its hypothesis. The last work item of a
-    started Feature completes the Feature with it, in the same write. Raises ItemIdError when
-    the text is no id, CommitError when the sha is no commit, CommitNeededError when the
-    development needs one, DecisionError when a Spike has no decision or no answer or another
-    item is given a decision, or the refusal of the complete; nothing is saved.
+    Spike is completed with the decision that answers its hypothesis. A work item is saved
+    alone and the write says in `happened` that it is completed: the last work item of a
+    started Feature says so in happened, and reacted completes the Feature in the same write.
+    Raises ItemIdError when the text is no id, CommitError when the sha is no commit,
+    CommitNeededError when the development needs one, DecisionError when a Spike has no
+    decision or no answer or another item is given a decision, or the refusal of the complete;
+    nothing is saved.
     """
     match parse_item_id(item):
         case WorkItemId() as item_id:
             text = work_item_id_text(item_id)
             evidence = _evidence_given(text, sha, config)
-            feature = complete_with_feature(item_id, evidence, decision, store, now)
-            return _completed(text, evidence, feature)
+            held = store.load_work_item(item_id)
+            done = work_item.completed_work_item(held, now(), evidence, decision)
+            store.save_work_item(done)
+            return replace(_completed(text, evidence), happened=(WorkItemCompleted(done),))
         case TaskId() as task_id:
             named = task_id_text(task_id)
             if decision is not None:

@@ -9,8 +9,6 @@ Backlog leaves it started. It runs on the store of a record, as the commands of 
 
 from typing import assert_never
 
-from flowgraph import work_item
-from flowgraph.criterion import Decision, Evidence
 from flowgraph.feature import (
     DONE,
     BlockedFeature,
@@ -21,10 +19,9 @@ from flowgraph.feature import (
     completed_feature,
 )
 from flowgraph.parent import FeatureId, Standalone
-from flowgraph.record import Now
 from flowgraph.record.store import Store
 from flowgraph.status import rows_under
-from flowgraph.work_item import CompletedWorkItem, WorkItemId
+from flowgraph.work_item import CompletedWorkItem
 
 
 def completed_with(done: CompletedWorkItem, store: Store) -> CompletedFeature | None:
@@ -33,7 +30,8 @@ def completed_with(done: CompletedWorkItem, store: Store) -> CompletedFeature | 
     It is the started Feature the work item is under, blocked or not, once each other work item
     of it is completed or removed, at the completed time and in the commit of the work item. A
     work item standing alone completes none, and neither does one under a Feature never
-    started, whose bucket stays derived, or under one completed or removed already. Raises
+    started, whose bucket stays derived, or under one completed or removed already. reacted of
+    flowgraph.item.react runs it on each completion and saves the Feature it returns. Raises
     FeatureNotFoundError when the record holds no Feature of the id the work item names.
     """
     match done.parent:
@@ -54,21 +52,3 @@ def completed_with(done: CompletedWorkItem, store: Store) -> CompletedFeature | 
             return None
         case _ as unreachable:
             assert_never(unreachable)
-
-
-def complete_with_feature(
-    item_id: WorkItemId, commit: Evidence, decision: Decision | None, store: Store, now: Now
-) -> FeatureId | None:
-    """Complete the work item of that id now, and its Feature with it when it is the last.
-
-    Returns the Feature completed, None when the completion completes none. The Feature is
-    saved first, so a save of it refused, as on the branch of the work item, which writes that
-    work item alone, leaves nothing written. Raises the refusal of the completion of the work
-    item, as `work_item.completed_work_item` does; nothing is saved.
-    """
-    done = work_item.completed_work_item(store.load_work_item(item_id), now(), commit, decision)
-    feature = completed_with(done, store)
-    if feature is not None:
-        store.features.save_feature(feature)
-    store.save_work_item(done)
-    return None if feature is None else feature.id

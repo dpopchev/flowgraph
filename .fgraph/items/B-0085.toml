@@ -110,3 +110,8 @@ task = "T-1085"
 text = "red: exit 1 (tests/mcp/record/test_record_tools.py imports HeldKey, not yet in flowgraph.mcp.record: ImportError)"
 noted = 2026-12-04 20:18:29+00:00
 task = "T-1086"
+
+[[progress]]
+text = "red: exit 1 (ruff check: 3 E501 at lines 1, 112, 115)"
+noted = 2026-12-04 21:07:16+00:00
+task = "T-1149"

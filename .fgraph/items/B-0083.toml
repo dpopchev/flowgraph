@@ -1,5 +1,5 @@
 id = "B-0083"
-state = "backlog"
+state = "completed"
 title = "Cut the files fgraph brief --not-named and fgraph commit judge apart, one counted as named and the other not, from those U-0062 met to none"
 about = [
     "brief",
@@ -8,6 +8,10 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-04 10:33:52+00:00
+started = 2026-12-04 20:33:29+00:00
+completed = 2026-12-04 20:54:21+00:00
+agent = "haiku-b0083"
+commit = "ca4ab8a0"
 filed_during = "U-0062"
 
 [criterion]
@@ -16,13 +20,16 @@ expected = "fgraph brief --not-named lists exactly the files fgraph commit refus
 
 [[tasks]]
 id = "T-1067"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_brief_commit_agree.py -> brief --not-named lists exactly the files fgraph commit refuses, short path words included"
 description = "Guard, no mark: the check passes on its first run because brief --not-named and fgraph commit both call files_not_named of src/flowgraph/development/named_files.py (grep -n files_not_named src/flowgraph/brief/not_named.py src/flowgraph/development/commit_task.py); the test pins that one rule so a later change to either caller that makes them differ fails. One new file, no source change. Model: tests/functional/test_commit_task.py for its Outcome, fgraph(), git(), started_task(tmp_path, output, description=...), changed(worktree, *names), the environment fixture (identity from the environment, no git config) and the refusal words of its existing refusal test (take the exact line from the test of TestTheCommitRefused that asserts the refusal), and tests/functional/test_brief_not_named.py for how the --not-named output is read (one file per line). pytestmark = pytest.mark.functional; copy those helpers, never import an underscore name. started_task builds S-0001 and T-0001 in the worktree project.worktrees/S-0001-raise-the-stories-fgraph; give it output 'changed: item/commands.py' and description 'One file src/flowgraph/item/named.py. Out of bounds: every file but those.' Then changed(worktree, 'src/flowgraph/item/commands.py', 'src/flowgraph/item/named.py', 'src/flowgraph/feature/other.py'). One test, one assert: listed = fgraph(['brief','S-0001','--not-named'], worktree).out.splitlines(); refused = the files after 'its brief does not name ' in the last line of fgraph commit T-0001 --message 'feat: x' split on ', ' (take the exact separator from NOT_NAMED of commit_task.py: grep -n NOT_NAMED src/flowgraph/development/commit_task.py); assert listed == refused. If the two differ when the test is first run, that is the defect of B-0083: stop and say which files differ, do not fix it. Existing tests: none changes. Out of bounds: every file under src/, every other test, the docs."
 check = "uv run pytest tests/functional/test_brief_commit_agree.py -q -p no:cacheprovider"
 guard = true
 expected_output = "created: tests/functional/test_brief_commit_agree.py states that, for a started Task whose description names item/commands.py (a short word) and src/flowgraph/item/named.py (a full path), with src/flowgraph/item/commands.py, src/flowgraph/item/named.py and src/flowgraph/feature/other.py changed and not committed in the worktree, the files fgraph brief S-0001 --not-named lists are the files the refusal of fgraph commit T-0001 names, in the same order"
 created = 2026-12-04 17:40:50+00:00
+started = 2026-12-04 20:33:47+00:00
+completed = 2026-12-04 20:54:01+00:00
+commit = "e34a9f56e767499a930dd5e1ffab2406d54ab7dd"
 
 [[knowledge]]
 kind = "finding"
@@ -34,3 +41,8 @@ mark = "open"
 kind = "decision"
 text = "The developer decided on 2026-12-04 (both): the first-draft Task T-1067 is reviewed and kept as written, a guard that pins brief --not-named and fgraph commit to one judgement of named files; the item is not closed as not reproduced. If the guard is red on its first run, that is the defect: the lane stops and says which files differ."
 noted = 2026-12-04 20:07:04+00:00
+
+[[progress]]
+text = "red: exit 0 (guard, passes on its first run as the Task states)"
+noted = 2026-12-04 20:34:19+00:00
+task = "T-1067"

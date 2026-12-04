@@ -30,3 +30,8 @@ supersedes = [
 kind = "decision"
 text = "The developer said on 2026-12-04: complete every work item in progress now -- U-0033, U-0019 and U-0037. U-0037, blocked on 2026-12-03 until F-0030 and F-0032 were done, is reviewed now and runs once agreed, beside any lane that shares no file with it."
 noted = 2026-12-03 22:37:41+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer said on 2026-12-04 (draft u58): the close of F-0031 is acknowledged, no tag. Kept: B-0080 and B-0081 in Backlog as filed, and the gap that dataclasses.replace is not checked by pyright, stated in docs/domain-model.md by T-0766."
+noted = 2026-12-04 09:19:36+00:00

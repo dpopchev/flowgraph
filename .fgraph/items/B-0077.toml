@@ -1,0 +1,11 @@
+id = "B-0077"
+state = "backlog"
+title = "docs/domain-model.md says the Feature is saved before its last work item, and a refused save is undone no more"
+description = "Filed on 2026-12-04 by the coordinator from the hand-back of opus-u0038. Find the passage by grep -n 'The Feature is saved before the work item' docs/domain-model.md, never by line number. Its Tasks are written when it is ordered."
+complexity = "low"
+created = 2026-12-04 05:46:03+00:00
+filed_during = "U-0038"
+
+[criterion]
+observed = "on main after U-0038 the passage of docs/domain-model.md that begins The Feature is saved before the work item, and on main says the Feature is saved first (found by opus-u0038 near line 3326 on 2026-12-04, out of the scope of T-0821), while complete_item saves the completed work item alone and reacted of src/flowgraph/item/react.py then saves its Feature, restoring the files by store.restore_files() when that save is refused"
+expected = "the passage says the work item is saved first, the Feature second by reacted, and a refused save of the Feature restores the files"

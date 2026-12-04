@@ -75,3 +75,8 @@ mark = "open"
 kind = "decision"
 text = "The developer said on 2026-12-04 (agree u39): the review of the Tasks of U-0039 is agreed. T-0825, T-0826 and T-0829 are kept as rewritten on 2026-12-04 by read-only subagent opus-u0039 against main at 0f34a6af (main at 22c2e5b0 differs by a record commit alone); T-0830 is kept as written on 2026-11-25, its conditions holding: Q-0004 answered yes with the values of src/flowgraph/item/happened.py run by reacted, and row (6), the unblock of a Feature, is filed as U-0055. The open findings of 2026-11-25 and 2026-12-03 are answered by these Tasks: (1) and (b) by the raise-on-failure reading of Q-0004, (2) by the save order of T-0829, (3) and (c) by U-0055, (4) by one reaction per Task, the docs Task last. U-0039 is unblocked and its lane starts."
 noted = 2026-12-04 07:13:46+00:00
+
+[[progress]]
+text = "red: exit 1 (probe test_a_refused_save_of_the_first_work_item_puts_every_file_back_once fails on restores == [])"
+noted = 2026-12-04 07:14:49+00:00
+task = "T-0825"

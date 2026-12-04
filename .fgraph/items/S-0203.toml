@@ -1,14 +1,14 @@
 id = "S-0203"
 state = "backlog"
-title = "Raise the keys of .fgraph/config.toml fgraph init writes from those set to every one, each default commented out with what it is for"
+title = "Raise the keys of .fgraph/config.toml fgraph writes from those set to every one, each unset key at its default commented out with what it is for"
 description = "From the developer's request of 2026-12-01 (inbox note, item 9): fgraph config init or just init always prints the whole .fgraph/config.toml with the default values commented out, with instructions on what they are for. Its Tasks are written when it is ordered."
 complexity = "medium"
 created = 2026-12-01 16:05:01+00:00
 
 [criterion]
 given = "a directory with no record"
-when = "the developer runs fgraph init"
-then = ".fgraph/config.toml holds every key of the configuration, each with its default commented out and a line saying what it is for"
+when = "the developer runs fgraph init, then sets a key with fgraph config set and unsets it with fgraph config unset"
+then = ".fgraph/config.toml holds every key of the configuration after init, after a set and after an unset: a key that is set, uncommented with its value, and every other, its default commented out under a line saying what it is for"
 
 [[tasks]]
 id = "T-1082"

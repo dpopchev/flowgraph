@@ -47,7 +47,7 @@ NOT_STARTED = (
 )
 
 
-def _next_of(item_id: WorkItemId, store: Store) -> WorkItemId | None:
+def next_of(item_id: WorkItemId, store: Store) -> WorkItemId | None:
     """The work item the completion of that one starts; None when it starts none.
 
     It is the first work item in Backlog of the started Feature the work item is under: of a
@@ -109,7 +109,7 @@ def complete_and_start_next(
         case TaskId():
             return completed
         case WorkItemId() as item_id:
-            following = _next_of(item_id, store)
+            following = next_of(item_id, store)
         case _ as unreachable:
             assert_never(unreachable)
     if following is None:

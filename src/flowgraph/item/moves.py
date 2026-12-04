@@ -157,19 +157,24 @@ def _evidence_given(named: str, sha: str | None, config: Config) -> Evidence:
     return NO_COMMIT
 
 
+def at_evidence(evidence: Evidence) -> str:
+    """The words a completion says its evidence with: ' at' and the sha of its commit, or none."""
+    match evidence:
+        case Commit():
+            return f" at {evidence.sha}"
+        case NoCommit():
+            return ""
+        case _ as unreachable:
+            assert_never(unreachable)
+
+
 def _completed(named: str, evidence: Evidence, feature: FeatureId | None = None) -> Written:
     """What the complete of the item of that name says: the commit it is completed at, if any.
 
     A Feature completed with it is named on a line of its own after it, at the same commit, and
     in the message beside it.
     """
-    match evidence:
-        case Commit():
-            at = f" at {evidence.sha}"
-        case NoCommit():
-            at = ""
-        case _ as unreachable:
-            assert_never(unreachable)
+    at = at_evidence(evidence)
     if feature is None:
         return Written(f"completed {named}{at}\n", MESSAGE.format(f"complete {named}"))
     with_it = feature_id_text(feature)

@@ -10,6 +10,8 @@ from typing import assert_never
 
 from flowgraph.across.knowledge_supersede import superseded_rows
 from flowgraph.across.relation_depends import bucketed
+from flowgraph.across.term_document import term_json
+from flowgraph.across.term_item import term_shown, term_text
 from flowgraph.criterion import (
     NO_COMMIT,
     CommitError,
@@ -61,8 +63,6 @@ from flowgraph.status.show_document import (
 from flowgraph.status.show_task import task_json, task_text
 from flowgraph.task import TaskId, completed_already, parse_task_id, task_id_text
 from flowgraph.term import is_term_name
-from flowgraph.term.document import term_json
-from flowgraph.term.item import term_shown, term_text
 from flowgraph.work_item import WorkItemId, WorkItemRow
 
 

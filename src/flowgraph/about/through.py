@@ -14,6 +14,7 @@ from flowgraph.about.rules import Rules, RuleTerm, rules_json, rules_text
 from flowgraph.about.touched import line_touched, touched_json, touched_text
 from flowgraph.about.waits import Waiting, Waits, waits_json, waits_text
 from flowgraph.across.relation_depends import record_standing
+from flowgraph.across.term_reach import terms_reached
 from flowgraph.development.commit import OpenGit
 from flowgraph.item.id import ItemIdError, id_spelled, parse_shown_id
 from flowgraph.knowledge.governed import placed
@@ -22,7 +23,6 @@ from flowgraph.record.store import KINDS, Store
 from flowgraph.relation import waits_through
 from flowgraph.status import rows_by_id
 from flowgraph.term import is_term_name
-from flowgraph.term.reach import terms_reached
 from flowgraph.work_item import WorkItemId
 
 

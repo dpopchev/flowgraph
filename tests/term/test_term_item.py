@@ -6,6 +6,13 @@ from typing import Never
 
 import pytest
 
+from flowgraph.across.term_item import (
+    TermExistsError,
+    add_term_item,
+    relate_term_item,
+    show_term,
+    terms_text,
+)
 from flowgraph.criterion import EmptyPartError
 from flowgraph.development.scope import OutOfScopeError, Scope, within
 from flowgraph.item.commands import Written
@@ -13,13 +20,6 @@ from flowgraph.record.queue import make_queue
 from flowgraph.record.store import Store, TermStore
 from flowgraph.story import make_story_id
 from flowgraph.term import Term, TermError, TermNotFoundError, make_term, relate
-from flowgraph.term.item import (
-    TermExistsError,
-    add_term_item,
-    relate_term_item,
-    show_term,
-    terms_text,
-)
 
 ADDED = datetime(2026, 1, 1, tzinfo=UTC)
 GATE = make_term("gate", "a check every deliverable passes", ADDED)

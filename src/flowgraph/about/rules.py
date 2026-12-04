@@ -16,7 +16,7 @@ from flowgraph.knowledge.list import KnowledgeEntry
 class RuleTerm:
     """A term a live line reaches: its meaning, the relation that reaches it, what from.
 
-    The relation and the source are those of TermReached of src/flowgraph/term/reach.py.
+    The relation and the source are those of TermReached of src/flowgraph/across/term_reach.py.
     """
 
     name: str

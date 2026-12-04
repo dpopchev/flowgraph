@@ -6,8 +6,8 @@ empty list, the keys sorted, an indent of two and a newline.
 
 import json
 
+from flowgraph.across.term_item import TermShown
 from flowgraph.knowledge import knowledge_fields
-from flowgraph.term.item import TermShown
 
 
 def term_json(shown: TermShown) -> str:

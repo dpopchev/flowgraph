@@ -6,6 +6,7 @@ from pathlib import Path
 from flowgraph.about import about_item
 from flowgraph.about.through import through_item
 from flowgraph.across.feature_item import show_any_item
+from flowgraph.across.term_item import terms_text
 from flowgraph.brief.path_scope import path_scope
 from flowgraph.brief.read import brief_output
 from flowgraph.context import context_output
@@ -21,7 +22,6 @@ from flowgraph.record.store import Store
 from flowgraph.status import tops_of
 from flowgraph.status.next import start_limit_of
 from flowgraph.task import TaskNotFoundError, parse_task_id
-from flowgraph.term.item import terms_text
 
 
 def holds_task(text: str, store: Store) -> bool:

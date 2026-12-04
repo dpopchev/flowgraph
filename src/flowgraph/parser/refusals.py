@@ -5,6 +5,7 @@ from flowgraph.about.through import AboutThroughError
 from flowgraph.across.feature_item import OpenWorkItemError
 from flowgraph.across.knowledge_supersede import LineRefError
 from flowgraph.across.relation_depends import StartWaitsError
+from flowgraph.across.term_item import TermExistsError
 from flowgraph.brief.document import BriefFormatError
 from flowgraph.brief.not_named import NotNamedError
 from flowgraph.brief.path_scope import PathScopeError
@@ -74,7 +75,6 @@ from flowgraph.task import (
     TaskRemovedError,
 )
 from flowgraph.term import TermError, TermFileError, TermMismatchError, TermNotFoundError
-from flowgraph.term.item import TermExistsError
 from flowgraph.work_item import (
     ComplexityError,
     DeviationError,

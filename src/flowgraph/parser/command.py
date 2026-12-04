@@ -16,6 +16,7 @@ from flowgraph.across.feature_item import (
 )
 from flowgraph.across.knowledge_supersede import supersedes_asked
 from flowgraph.across.relation_depends import amends_asked, depends_asked, filed_during_asked
+from flowgraph.across.term_item import add_term_item, relate_term_item
 from flowgraph.command.amend import amend_named
 from flowgraph.command.block import block_named, unblock_named
 from flowgraph.command.land import land_item
@@ -55,7 +56,6 @@ from flowgraph.status.next import start_limit, start_limit_of
 from flowgraph.status.terminal import Width
 from flowgraph.status.top import top_to_start
 from flowgraph.term.about import about_asked
-from flowgraph.term.item import add_term_item, relate_term_item
 from flowgraph.work_item import (
     Amendment,
     Complexity,

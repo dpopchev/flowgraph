@@ -1,10 +1,12 @@
 id = "U-0065"
-state = "backlog"
+state = "started"
 title = "Cut the pairs of subpackages of src/flowgraph that import each other from three to none: the Store and the queue leave record for a subpackage above the aggregates"
 description = "The family STORE of the answer of Q-0006 (its decision and progress note of 2026-12-04), filed on the word of the developer of 2026-12-04 (agree-both). Moves record/store.py, queue.py and queue_file.py to a new subpackage above the aggregates, its name provisional (store); about 181 import lines of src and tests change. It runs last of the four: run first it adds three pairs (feature/store, item/store, store/term). Its Tasks are written when it is ordered."
 parent = "F-0032"
 complexity = "high"
 created = 2026-12-04 09:48:52+00:00
+started = 2026-12-04 15:25:02+00:00
+agent = "opus-u0065"
 depends_on = [
     "U-0064",
 ]

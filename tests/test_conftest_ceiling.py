@@ -23,9 +23,6 @@ FINDS_OWN = (
     " cwd=tmp_path, capture_output=True)\n"
     "    assert done.stdout.decode().strip() == str(tmp_path.resolve())\n"
 )
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="B-0078: a test directory under a git repository sees it"
-)
 
 
 @pytest.fixture
@@ -37,7 +34,6 @@ def enclosing(tmp_path: Path) -> Path:
     return path
 
 
-@XFAIL
 def test_a_test_directory_under_a_repository_finds_none_above_its_tmp_path(
     pytester: pytest.Pytester, enclosing: Path
 ) -> None:

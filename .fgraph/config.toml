@@ -6,3 +6,6 @@ merge = "merge-commit"
 
 [status]
 backlog = 5
+
+[limits]
+started = 3

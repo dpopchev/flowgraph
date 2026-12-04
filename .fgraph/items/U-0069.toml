@@ -22,3 +22,9 @@ description = "git mv; no test content changes. Probed on main (read-only): the 
 check = "test -f tests/store/test_holds_record.py && test -f tests/store/test_queue_order.py && test -f tests/store/test_queue_file.py && ! test -e tests/record/store/test_holds_record.py && ! test -e tests/record/queue/test_queue_order.py && ! test -e tests/record/queue_file/test_queue_file.py && env TMPDIR=/tmp uv run pytest tests/store -q -p no:cacheprovider"
 expected_output = "moved: tests/record/store/test_holds_record.py, tests/record/store/test_settings_store.py, tests/record/queue/test_queue_order.py, tests/record/queue/test_reorder.py and tests/record/queue_file/test_queue_file.py to tests/store/ under the same names, content unchanged"
 created = 2026-12-04 17:41:25+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "First-draft Tasks U-0069, drafted on 2026-12-04 by read-only subagent sonnet-u0060 on the word of the developer of 2026-12-04 (populate first draft tasks), filed as drafted and not reviewed: reviewed before the lane of U-0069 starts. Complexity proposed by the draft: low. Assumptions of the draft, each for the developer to keep or change: (1) The target is flat, tests/store/test_<name>.py (the folder levels store, queue and queue_file under tests/record are dropped), as the item says 'in tests/store'. (2) tests/record/test_parse_memo.py imports open_files from flowgraph.store.store but tests record.parse_memo; it stays. (3) Many other tests import flowgraph.store.store or .queue as a fake or fixture of another subject (tests/item, feature, status, development, functional ...); they stay."
+noted = 2026-12-04 17:41:26+00:00
+mark = "open"

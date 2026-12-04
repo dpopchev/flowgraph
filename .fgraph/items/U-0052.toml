@@ -2,6 +2,9 @@ id = "U-0052"
 state = "backlog"
 title = "Cut the files a probe of the quickstart left at the root of the repository from one, hello.sh, to none"
 description = "Filed on the word of the developer of 2026-12-03 (accept-all), on the record drift found by opus-f0037: five commits of 2026-12-02 (2b0b8278..2144ff9b) wrote the example of the quickstart into the real record. History is kept forward-only: hello.sh is deleted by a new commit."
+about = [
+    "record",
+]
 complexity = "low"
 created = 2026-12-03 07:52:57+00:00
 

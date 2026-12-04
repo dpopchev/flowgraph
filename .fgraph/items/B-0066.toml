@@ -1,6 +1,6 @@
 id = "B-0066"
 state = "backlog"
-title = "Cut the pairs of records filed with the same moves whose Backlog fgraph status lists in two orders, as their seconds fall, from every one to none"
+title = "Cut the comparisons of the Backlog order of two records filed with the same moves, in tests and in their comments, from every one to none"
 description = "Found by the lane sonnet-s0185 on 2026-12-01 while working T-0889: its functional test compares fgraph show of six items in place of the status of the whole record for this reason. Its Tasks are written when it is ordered."
 complexity = "low"
 created = 2026-12-01 20:35:01+00:00
@@ -8,7 +8,7 @@ filed_during = "S-0185"
 
 [criterion]
 observed = "created is kept to the second, so two records filed with the same moves list their Backlog in an order that depends on where the seconds fall: the same five moves (add story, upkeep, feature, bug, story) listed S-0001, U-0001, B-0001, F-0001, S-0002 with no pause and S-0001, U-0001, F-0001, B-0001, S-0002 with 1.1 s between them (B-0066#1); items of one second are already one order, by kind and then number, never that of the listing of the directory"
-expected = "two records filed with the same moves list their Backlog in one order, so tests/functional/test_mcp_planning.py can compare fgraph status --format json of filed and twin again; the way, one of A, B or C of B-0066#1, is decided when it is ordered"
+expected = "no test compares the Backlog order of two records filed with the same moves, since the order fgraph status gives depends on where the seconds of created fall; tests/functional/test_mcp_planning.py compares the plan of filed and twin item by item and says that is why"
 
 [[knowledge]]
 kind = "finding"

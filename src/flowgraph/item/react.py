@@ -1,0 +1,80 @@
+"""The reactions to what a write of the record says happened, run at one boundary (F-0032).
+
+A move saves its own aggregate alone and says in `Written.happened` what it did; reacted runs
+what each of those values asks of another aggregate, in the same write and before its commit:
+the completion of a work item completes its Feature when it is the last of it, else starts the
+next work item of that Feature.
+"""
+
+from typing import assert_never
+
+from flowgraph.feature import CompletedFeature
+from flowgraph.feature.complete import completed_with
+from flowgraph.feature.next import NOT_STARTED, next_of, start_next
+from flowgraph.item.commands import MESSAGE, Written
+from flowgraph.item.happened import WorkItemCompleted
+from flowgraph.item.moves import at_evidence
+from flowgraph.parent import feature_id_text
+from flowgraph.record import Config, Now
+from flowgraph.record.store import Store
+from flowgraph.work_item import CompletedWorkItem, work_item_id_text
+
+
+def _feature_completed(
+    written: Written, done: CompletedWorkItem, feature: CompletedFeature, store: Store
+) -> Written:
+    """Save the Feature its last work item completes; what the write then says.
+
+    The Feature is named on a line of its own after the completion, at the same commit, and in
+    the message beside it. A save refused puts every file of the record back as it was, the
+    completed work item included, and the refusal is raised.
+    """
+    try:
+        store.features.save_feature(feature)
+    except Exception:
+        store.restore_files()
+        raise
+    named = work_item_id_text(done.id)
+    with_it = feature_id_text(feature.id)
+    out = f"{written.out}completed {with_it}{at_evidence(done.commit)}\n"
+    return Written(out, MESSAGE.format(f"complete {named} and {with_it}"), completes=feature.id)
+
+
+def _completion_reacted(
+    written: Written, done: CompletedWorkItem, store: Store, now: Now, config: Config
+) -> Written:
+    """React to the completion of that work item; what the write then says.
+
+    The last work item of a started Feature completes it. Else the next work item of its started
+    Feature starts, named on a line of its own after the completion and in the message beside
+    it, with the branch to check out at the commit of the write; one that cannot start is named
+    on that line with why, and the completion stands as written. A work item standing alone, or
+    under a Feature not started, starts none and leaves the write as it is.
+    """
+    feature = completed_with(done, store)
+    if feature is not None:
+        return _feature_completed(written, done, feature, store)
+    following = next_of(done.id, store)
+    if following is None:
+        return written
+    try:
+        started = start_next(following, store, now, config)
+    except NOT_STARTED as error:
+        return Written(f"{written.out}not started: {error}\n", written.message)
+    both = f"complete {work_item_id_text(done.id)} and start {work_item_id_text(following)}"
+    return Written(written.out + started.out, MESSAGE.format(both), started.branch)
+
+
+def reacted(written: Written, store: Store, now: Now, config: Config) -> Written:
+    """React to each value the write says happened, in order; what the write then says.
+
+    A write that says nothing happened is returned as it is. Raises the refusal of a save a
+    reaction makes, every file of the record put back first.
+    """
+    for happened in written.happened:
+        match happened:
+            case WorkItemCompleted(item=done):
+                written = _completion_reacted(written, done, store, now, config)
+            case _ as unreachable:
+                assert_never(unreachable)
+    return written

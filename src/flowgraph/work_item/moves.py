@@ -10,8 +10,6 @@ from flowgraph.task import (
     StartedAlreadyError,
     all_completed,
     completed_already,
-    in_backlog,
-    unblock_first,
 )
 from flowgraph.work_item.handed import agent_text
 from flowgraph.work_item.id import work_item_id_text
@@ -25,7 +23,7 @@ from flowgraph.work_item.model import (
     WorkItem,
     WorkItemState,
 )
-from flowgraph.work_item.state import state_name
+from flowgraph.work_item.state import state_name, work_item_refusal
 from flowgraph.work_item.verification import (
     TAKES,
     NotVerifiableError,
@@ -84,12 +82,8 @@ def started_work_item(item: WorkItemState, on: datetime) -> StartedWorkItem:
             name = agent_text(item)
             holder = f": {name} holds it" if name else ""
             raise StartedAlreadyError(f"{work_item_id_text(item.id)} is started already{holder}")
-        case BlockedWorkItem():
-            raise unblock_first(work_item_id_text(item.id))
-        case CompletedWorkItem():
-            raise completed_already(work_item_id_text(item.id))
-        case RemovedWorkItem():
-            raise RemovedAlreadyError(item.id)
+        case BlockedWorkItem() | CompletedWorkItem() | RemovedWorkItem():
+            raise work_item_refusal("start", item)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -106,8 +100,6 @@ def completed_work_item(
     BlockedError when it is blocked and CompletedAlreadyError when it is completed.
     """
     match item:
-        case WorkItem():
-            raise in_backlog(work_item_id_text(item.id))
         case StartedWorkItem():
             done = all_completed(item.tasks, work_item_id_text(item.id))
             return CompletedWorkItem(
@@ -129,12 +121,8 @@ def completed_work_item(
                 realizes=item.realizes,
                 progress=item.progress,
             )
-        case BlockedWorkItem():
-            raise unblock_first(work_item_id_text(item.id))
-        case CompletedWorkItem():
-            raise completed_already(work_item_id_text(item.id))
-        case RemovedWorkItem():
-            raise RemovedAlreadyError(item.id)
+        case WorkItem() | BlockedWorkItem() | CompletedWorkItem() | RemovedWorkItem():
+            raise work_item_refusal("complete", item)
         case _ as unreachable:
             assert_never(unreachable)
 

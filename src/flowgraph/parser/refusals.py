@@ -39,6 +39,7 @@ from flowgraph.feature.item import OpenWorkItemError
 from flowgraph.feature.start import FeatureNotStartedError, NoWorkItemError
 from flowgraph.goal.model import EmptyGoalError, GoalDriverError, GoalHoursError
 from flowgraph.graph import FormatError
+from flowgraph.graph.read import RelationReadError
 from flowgraph.item import UnwritableTextError
 from flowgraph.item.commands import ItemIdError
 from flowgraph.item.progress import ProgressLineError
@@ -54,7 +55,6 @@ from flowgraph.record.queue import NotInBacklogError, SameItemError, UnderFeatur
 from flowgraph.record.queue_file import QueueFileError, QueueMismatchError
 from flowgraph.relation import RelationError
 from flowgraph.relation.depends import StartWaitsError
-from flowgraph.relation.read import RelationReadError
 from flowgraph.status import PaceError, StatusFormatError
 from flowgraph.status.show_document import ShowFormatError
 from flowgraph.status.top import NothingToStartError

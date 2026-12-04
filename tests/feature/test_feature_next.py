@@ -11,8 +11,9 @@ from flowgraph.criterion import make_commit, make_scenario
 from flowgraph.development import make_slug
 from flowgraph.development.scope import OutOfScopeError
 from flowgraph.feature import FeatureState, completed_feature, make_feature, started_feature
-from flowgraph.feature.next import complete_and_start_next
 from flowgraph.item.commands import ToBranch, Written
+from flowgraph.item.moves import complete_item
+from flowgraph.item.react import reacted
 from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
 from flowgraph.record import Config, make_config
 from flowgraph.record.queue import Queue, make_queue
@@ -151,7 +152,8 @@ def complete(
     """Complete the item named on a record of those Stories; what it says and what it saved."""
     saved: list[WorkItemState] = []
     held = store(items, feature, queue, saved, out_of_scope)
-    written = complete_and_start_next(item, "abc1234", held, lambda: NOW, config)
+    completed = complete_item(item, "abc1234", held, lambda: NOW, config)
+    written = reacted(completed, held, lambda: NOW, config)
     return written, saved
 
 

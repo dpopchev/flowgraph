@@ -23,7 +23,6 @@ from flowgraph.feature.item import (
     is_feature_id,
     parent_named,
 )
-from flowgraph.feature.next import complete_and_start_next
 from flowgraph.feature.note import note_named
 from flowgraph.feature.remove import remove_named
 from flowgraph.feature.start import start_feature_item
@@ -35,8 +34,9 @@ from flowgraph.item.commands import (
     write_task,
 )
 from flowgraph.item.hand import hand_item
-from flowgraph.item.moves import start_item
+from flowgraph.item.moves import complete_item, start_item
 from flowgraph.item.progress import note_progress
+from flowgraph.item.react import reacted
 from flowgraph.item.verify import verify_item, verify_item_no
 from flowgraph.knowledge import DECISION, DEVIATION, FINDING, make_mark
 from flowgraph.knowledge.governed import governs_asked
@@ -146,7 +146,7 @@ def _written(
             return complete_feature_item(args.id, args.commit, store, now)
         case "complete":
             decision = decision_given(args)
-            return complete_and_start_next(args.id, args.commit, store, now, config, decision)
+            return complete_item(args.id, args.commit, store, now, config, decision)
         case "start" if is_feature_id(args.id):
             return start_feature_item(args.id, args.slug, store, now, config, args.agent)
         case "start":
@@ -218,6 +218,7 @@ def command_said(
     check_command(args, store, record, open_git, config, cwd, run_check)
     written = _written(args, store, now, config, cwd, open_git)
     if written is not None:
+        written = reacted(written, store, now, config)
         said = commit_written(written, store, record, open_git, config)
         return branch_removed(written, said, record, open_git, config)
     match args.command:

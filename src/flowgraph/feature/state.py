@@ -8,19 +8,20 @@ state (`flowgraph.feature.moves`). Removed stands apart from the flow.
 from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from datetime import datetime
-from typing import TypedDict, assert_never
+from typing import Final, TypedDict, assert_never
 
 from flowgraph.criterion import Evidence, evidence_text, said
 from flowgraph.knowledge import KnowledgeLine
 from flowgraph.parent import FeatureId, feature_id_text
+from flowgraph.task import StateName
 from flowgraph.work_item import RemovedAlreadyError
 
 # The states of a Feature as the record writes them; a file without the line reads as in Backlog.
-IN_BACKLOG = "backlog"
-STARTED = "started"
-BLOCKED = "blocked"
-COMPLETED = "completed"
-REMOVED = "removed"
+IN_BACKLOG: Final = "backlog"
+STARTED: Final = "started"
+BLOCKED: Final = "blocked"
+COMPLETED: Final = "completed"
+REMOVED: Final = "removed"
 
 
 @dataclass(frozen=True)
@@ -201,7 +202,7 @@ def removal_reason(feature: FeatureState) -> str:
             assert_never(unreachable)
 
 
-def state_name(feature: FeatureState) -> str:
+def state_name(feature: FeatureState) -> StateName:
     """The state of a Feature as the record writes it."""
     match feature:
         case Feature():

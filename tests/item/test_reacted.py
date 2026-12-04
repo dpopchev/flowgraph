@@ -1,0 +1,206 @@
+"""The reactions to a completion: its Feature completed, or its next work item started."""
+
+from collections.abc import Sequence
+from datetime import UTC, datetime
+from typing import Never
+
+import pytest
+
+from flowgraph.criterion import make_commit, make_scenario
+from flowgraph.development import make_slug
+from flowgraph.development.scope import OutOfScopeError
+from flowgraph.feature import FeatureState, completed_feature, make_feature, started_feature
+from flowgraph.item.commands import ToBranch, Written
+from flowgraph.item.happened import WorkItemCompleted
+from flowgraph.item.react import reacted
+from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
+from flowgraph.record import make_config
+from flowgraph.record.queue import make_queue
+from flowgraph.record.store import FeatureStore, Store
+from flowgraph.story import STORY, make_story_id
+from flowgraph.task import make_task, make_task_id
+from flowgraph.work_item import (
+    CompletedWorkItem,
+    WorkItem,
+    WorkItemState,
+    append_task,
+    completed_task,
+    completed_work_item,
+    make_work_item,
+    removed_work_item,
+    started_task,
+    started_work_item,
+    work_item_row,
+)
+
+pytestmark = pytest.mark.command
+
+DAY = {number: datetime(2026, 1, number, tzinfo=UTC) for number in range(1, 9)}
+NOW = datetime(2026, 2, 1, 9, 0, 0, tzinfo=UTC)
+COMMIT = make_commit("abc1234")
+F1 = make_feature_id(1)
+S3 = make_story_id(3)
+FEATURE = make_feature(F1, "a feature title", ["a criterion"], "", DAY[1])
+STARTED = started_feature(FEATURE, DAY[5])
+UNLIMITED = make_config("")
+COMPLETED_ALONE = "completed S-0002 at abc1234\n"
+COMPLETE_MESSAGE = "chore: complete S-0002 in the record"
+
+
+def never(*_: object) -> Never:
+    """A read or a write of the record that a reaction never asks for."""
+    raise AssertionError("a reaction reads the rows, the queue, the work items and the Feature")
+
+
+def story(number: int, parent: Parent = F1, *, tasks: int = 1) -> WorkItem:
+    """The Story of that number in Backlog, added on the day of its number, with that many Tasks."""
+    criterion = make_scenario("a state", "an action", "another")
+    item = make_work_item(
+        make_story_id(number), f"title {number}", criterion, "", DAY[number], parent
+    )
+    for _ in range(tasks):
+        task = make_task(make_task_id(number), "a task title", "an output", "", DAY[number])
+        item = append_task(item, task)
+    return item
+
+
+def done(number: int = 2, parent: Parent = F1) -> CompletedWorkItem:
+    """The Story of that number, its one Task completed, completed now in the commit."""
+    on = DAY[number + 1]
+    begun = started_task(started_work_item(story(number, parent), on), make_task_id(number), on)
+    ready = completed_task(begun, make_task_id(number), on, COMMIT)
+    return completed_work_item(ready, NOW, COMMIT)
+
+
+def removed(number: int) -> WorkItemState:
+    """The Story of that number, removed from the Backlog."""
+    return removed_work_item(story(number), "a reason", DAY[number + 1])
+
+
+def store(
+    items: Sequence[WorkItemState],
+    saved_features: list[FeatureState],
+    restores: list[None],
+    *,
+    refuse_feature: bool = False,
+) -> Store:
+    """The store of a record holding those Stories and the started Feature.
+
+    It reads back what it saved, notes the Features saved and each restore of its files; the
+    save of the Feature is refused when asked, as on the branch of a work item.
+    """
+    held = {item.id: item for item in items}
+    features: dict[FeatureId, FeatureState] = {F1: STARTED}
+
+    def save_work_item(item: WorkItemState) -> None:
+        held[item.id] = item
+
+    def save_feature(saved_feature: FeatureState) -> None:
+        if refuse_feature:
+            raise OutOfScopeError("F-0001 is not written here")
+        features[saved_feature.id] = saved_feature
+        saved_features.append(saved_feature)
+
+    return Store(
+        find_work_item_rows=lambda kind: (
+            [work_item_row(item) for item in held.values()] if kind == STORY else []
+        ),
+        load_work_item=held.__getitem__,
+        find_work_item_detail=never,
+        find_task_ids=never,
+        save_work_item=save_work_item,
+        load_queue=lambda: make_queue([]),
+        save_queue=never,
+        find_changed_files=never,
+        restore_files=lambda: restores.append(None),
+        features=FeatureStore(features.__getitem__, save_feature, lambda: ["F-0001"]),
+    )
+
+
+def completion(item: CompletedWorkItem) -> Written:
+    """What the completion of that work item says, as the move returns it."""
+    return Written(COMPLETED_ALONE, COMPLETE_MESSAGE, happened=(WorkItemCompleted(item),))
+
+
+def react(
+    items: Sequence[WorkItemState],
+    written: Written,
+    *,
+    saved_features: list[FeatureState] | None = None,
+    restores: list[None] | None = None,
+    refuse_feature: bool = False,
+) -> Written:
+    """React to the write on a record of those Stories; what the write then says."""
+    features = [] if saved_features is None else saved_features
+    restored = [] if restores is None else restores
+    held = store(items, features, restored, refuse_feature=refuse_feature)
+    return reacted(written, held, lambda: NOW, UNLIMITED)
+
+
+def test_the_last_work_item_of_a_feature_names_the_feature_completed_after_it() -> None:
+    written = react([done(), removed(1)], completion(done()))
+    assert written.out == f"{COMPLETED_ALONE}completed F-0001 at abc1234\n"
+
+
+def test_the_message_of_the_last_work_item_names_its_feature_beside_it() -> None:
+    written = react([done(), removed(1)], completion(done()))
+    assert written.message == "chore: complete S-0002 and F-0001 in the record"
+
+
+def test_the_last_work_item_of_a_feature_says_the_write_completes_it() -> None:
+    written = react([done(), removed(1)], completion(done()))
+    assert written.completes == F1
+
+
+def test_the_feature_is_saved_completed_at_the_time_and_in_the_commit_of_its_last_one() -> None:
+    saved_features: list[FeatureState] = []
+    react([done(), removed(1)], completion(done()), saved_features=saved_features)
+    assert saved_features == [completed_feature(STARTED, done().completed, done().commit)]
+
+
+def test_a_refused_save_of_the_feature_is_raised() -> None:
+    with pytest.raises(OutOfScopeError):
+        react([done(), removed(1)], completion(done()), refuse_feature=True)
+
+
+def test_a_refused_save_of_the_feature_puts_the_files_back_once() -> None:
+    restores: list[None] = []
+    with pytest.raises(OutOfScopeError):
+        react([done(), removed(1)], completion(done()), restores=restores, refuse_feature=True)
+    assert len(restores) == 1
+
+
+def test_a_next_work_item_in_backlog_is_named_started_after_the_completion() -> None:
+    written = react([done(), story(3)], completion(done()))
+    assert written.out == f"{COMPLETED_ALONE}started S-0003\n"
+
+
+def test_the_message_names_the_completion_and_the_start() -> None:
+    written = react([done(), story(3)], completion(done()))
+    assert written.message == "chore: complete S-0002 and start S-0003 in the record"
+
+
+def test_it_names_the_branch_of_the_next_work_item_by_the_slug_of_its_title() -> None:
+    written = react([done(), story(3)], completion(done()))
+    assert written.branch == ToBranch(S3, make_slug("title-3"))
+
+
+def test_a_next_work_item_without_a_task_is_named_not_started_with_why() -> None:
+    written = react([done(), story(3, tasks=0)], completion(done()))
+    assert written.out == f"{COMPLETED_ALONE}not started: S-0003 has no Task to start with\n"
+
+
+def test_a_next_work_item_not_started_leaves_the_message_of_the_completion() -> None:
+    written = react([done(), story(3, tasks=0)], completion(done()))
+    assert written.message == COMPLETE_MESSAGE
+
+
+def test_a_work_item_standing_alone_leaves_the_write_as_it_is() -> None:
+    alone = done(parent=STANDALONE)
+    written = completion(alone)
+    assert react([alone, story(3)], written) == written
+
+
+def test_a_write_with_nothing_happened_is_returned_as_it_is() -> None:
+    written = Written(COMPLETED_ALONE, COMPLETE_MESSAGE)
+    assert react([done(), story(3)], written) == written

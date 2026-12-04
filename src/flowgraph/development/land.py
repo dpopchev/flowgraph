@@ -45,8 +45,9 @@ from flowgraph.development.release import release_landing, tags_landing
 from flowgraph.development.way import Check, LandError, make_way, merged_by, removed_by
 from flowgraph.feature import CompletedFeature
 from flowgraph.feature.complete import completed_with
-from flowgraph.feature.next import complete_and_start_next
 from flowgraph.item.commands import ToBranch, parse_work_item_id_of_any_kind
+from flowgraph.item.moves import complete_item
+from flowgraph.item.react import reacted
 from flowgraph.parent import Standalone
 from flowgraph.record import (
     DEVELOPMENT_ENABLED,
@@ -218,7 +219,7 @@ def land_item(
     run = run_line(store.load_work_item(item_id).criterion)
     at_merge = delivery.pushed_at_merge(text, sha, work_tree) if config.delivery.push else ""
     at_merge += _tag_at_merge(item_id, sha, decision, landing, config)
-    written = complete_and_start_next(text, sha, store, now, config, decision)
+    written = reacted(complete_item(text, sha, store, now, config, decision), store, now, config)
     # The branch of the next work item is made last, once the landing is whole.
     unbranched = replace(written, branch=None)
     try:

@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from functools import partial
 
 from flowgraph import work_item
-from flowgraph.criterion import Criterion
+from flowgraph.criterion import OpenCriterion
 from flowgraph.development import Slug
 from flowgraph.feature.move import check_move
 from flowgraph.feature.realizes import check_realized
@@ -108,7 +108,7 @@ def reorder_item(item: str, before: str, store: Store) -> Written:
 def add_item(
     kind: Kind,
     title: str,
-    criterion: Criterion,
+    criterion: OpenCriterion,
     description: str,
     store: Store,
     now: Now,

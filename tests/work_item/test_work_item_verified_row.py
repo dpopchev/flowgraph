@@ -6,7 +6,7 @@ from typing import Literal
 
 import pytest
 
-from flowgraph.criterion import NO_COMMIT, Criterion, make_scenario
+from flowgraph.criterion import NO_COMMIT, OpenCriterion, make_scenario
 from flowgraph.task import make_task, make_task_id
 from flowgraph.work_item import (
     Kind,
@@ -32,7 +32,7 @@ TEXT = "make check: all checks passed"
 TASK = make_task(make_task_id(1), "a task title", "an output", "", CREATED)
 
 
-def completed(kind: Kind, criterion: Criterion) -> WorkItemState:
+def completed(kind: Kind, criterion: OpenCriterion) -> WorkItemState:
     """A work item of that kind with one Task, started and completed."""
     made = make_work_item(make_work_item_id(kind, 1), "a title", criterion, "", CREATED)
     item = append_task(made, TASK)

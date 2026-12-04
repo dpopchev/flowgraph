@@ -8,11 +8,11 @@ import pytest
 
 from flowgraph.criterion import (
     NO_COMMIT,
-    Criterion,
     Decision,
     Defect,
     EmptyPartError,
     Hypothesis,
+    OpenCriterion,
     make_defect,
     make_hypothesis,
     make_scenario,
@@ -24,6 +24,7 @@ from flowgraph.work_item import (
     Verification,
     VerifiedAlreadyError,
     VerifiedRow,
+    WorkItemFileError,
     WorkItemState,
     append_task,
     completed_task,
@@ -51,7 +52,9 @@ TEXT = "make check: all checks passed"
 TASK = make_task(make_task_id(1), "a task title", "an output", "", CREATED)
 
 
-def completed(kind: Kind, criterion: Criterion, decision: Decision | None = None) -> WorkItemState:
+def completed(
+    kind: Kind, criterion: OpenCriterion, decision: Decision | None = None
+) -> WorkItemState:
     """A work item of that kind with one Task, started and completed."""
     made = make_work_item(make_work_item_id(kind, 1), "a title", criterion, "", CREATED)
     item = append_task(made, TASK)
@@ -198,3 +201,19 @@ def test_the_detail_read_from_the_file_lists_the_answer(tmp_path: Path) -> None:
     write_work_item(tmp_path, verified_work_item(CHORE_DONE, TEXT, ON))
     detail = read_work_item_detail(tmp_path, make_work_item_id(CHORE, 1))
     assert detail.verified == VerifiedRow("yes", TEXT, ANSWER.on)
+
+
+@pytest.mark.edge
+def test_a_spike_file_holding_an_answer_of_a_closing_is_refused_naming_the_file(
+    tmp_path: Path,
+) -> None:
+    write_work_item(tmp_path, PROBE_DONE)
+    path = tmp_path / "items" / "PR-0001.toml"
+    answer = '[verified]\nanswer = "yes"\ntext = "it holds"\non = 2026-01-02T09:00:00Z\n'
+    path.write_text(path.read_text("utf-8") + answer, "utf-8")
+    with pytest.raises(
+        WorkItemFileError,
+        match=r"PR-0001\.toml holds no Probe: a Spike holds no answer of a closing: "
+        r"fgraph verify takes none$",
+    ):
+        read_work_item(tmp_path, make_work_item_id(PROBE, 1))

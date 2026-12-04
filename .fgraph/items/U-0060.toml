@@ -1,0 +1,15 @@
+id = "U-0060"
+state = "backlog"
+title = "Cut the modules that import the slug names through the re-export of flowgraph.development from three to none"
+description = "Found by read-only drafter sonnet-u0058 on 2026-12-04; an optional tidy kept out of U-0058. Its Tasks are written when it is ordered."
+complexity = "low"
+created = 2026-12-04 09:23:08+00:00
+depends_on = [
+    "U-0058",
+]
+filed_during = "U-0058"
+
+[criterion]
+given = "main after U-0058, where Slug, SlugError, make_slug and slug_of_title live in src/flowgraph/work_item/slug.py and src/flowgraph/development/__init__.py still re-exports them for feature/next.py, feature/start.py and parser/refusals.py"
+when = "make check runs"
+then = "it still passes with those three importing the names from flowgraph.work_item.slug and the re-export dropped, and every command of fgraph prints what it printed"

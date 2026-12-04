@@ -14,6 +14,7 @@ from flowgraph.task import (
     OpenTaskError,
     StartedAlreadyError,
     completed,
+    make_started_tasks,
     make_task,
     make_task_id,
     removed,
@@ -74,7 +75,7 @@ def test_a_work_item_with_a_task_starts_on_the_second_with_its_task_in_backlog()
         description="why",
         created=CREATED.replace(microsecond=0),
         started=ON.replace(microsecond=0),
-        tasks=(TASK,),
+        tasks=make_started_tasks((TASK,), "CH-0001"),
     )
 
 

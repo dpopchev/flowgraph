@@ -21,10 +21,12 @@ from flowgraph.task.id import (
     task_id_text,
 )
 from flowgraph.task.list import (
+    StartedTasks,
     all_completed,
     at_most_one_started,
     blocked_among,
     completed_among,
+    make_started_tasks,
     removed_among,
     started_among,
     task_of,
@@ -76,6 +78,7 @@ __all__ = [
     "RemovedTask",
     "StartedAlreadyError",
     "StartedTask",
+    "StartedTasks",
     "StateName",
     "Task",
     "TaskAmendment",
@@ -99,6 +102,7 @@ __all__ = [
     "in_backlog",
     "is_guard",
     "make_check",
+    "make_started_tasks",
     "make_task",
     "make_task_id",
     "next_task_id",

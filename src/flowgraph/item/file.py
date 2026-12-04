@@ -17,6 +17,7 @@ from flowgraph.criterion import (
     Decision,
     Evidence,
     NoCommit,
+    OpenCriterion,
     criterion_parts,
     make_defect,
     make_hypothesis,
@@ -128,7 +129,7 @@ def criterion_primitives(criterion: Criterion) -> dict[str, object]:
     return dict(criterion_parts(criterion))
 
 
-def criterion_held(held: AnyCriterionFile) -> Criterion:
+def criterion_held(held: AnyCriterionFile) -> OpenCriterion:
     """The criterion a validated table holds as its work item had it in Backlog.
 
     Built through its constructor; a hypothesis is held without the decision that answers it,

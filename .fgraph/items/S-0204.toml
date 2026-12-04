@@ -4,6 +4,10 @@ title = "Raise the notes of local/inbox that fgraph status and watch show above 
 description = "From the developer's request of 2026-12-01 (inbox note flowgraph-inbox-above-backlog): show above the backlog what is in the inbox, if local/inbox exists. Its Tasks are written when it is ordered."
 parent = "F-0043"
 realizes = 6
+about = [
+    "frame",
+    "backlog",
+]
 complexity = "low"
 created = 2026-12-01 19:18:57+00:00
 

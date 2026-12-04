@@ -8,10 +8,6 @@ complexity = "high"
 created = 2026-11-25 08:57:04+00:00
 started = 2026-12-04 05:06:01+00:00
 agent = "opus-u0038"
-progress = [
-    { text = "red: exit 2", noted = 2026-12-04 05:10:36+00:00, task = "T-0817" },
-    { text = "red: exit 1", noted = 2026-12-04 05:20:49+00:00, task = "T-0820" },
-]
 depends_on = [
     "Q-0004",
 ]
@@ -73,3 +69,18 @@ mark = "open"
 kind = "decision"
 text = "The developer agreed on 2026-12-03 (agree) the Tasks of U-0038 written again for the answer of Q-0004 by read-only subagent sonnet-u0038 against main at b5dba81d: T-0817 and T-0820 amended, T-0821 rewritten in place as one sentence of docs/domain-model.md naming src/flowgraph/item/react.py. Answers: (1) B-0076 is fixed by T-0817 (the docstring of Written) and completed when U-0038 lands; (2) reacted lives in src/flowgraph/item/react.py, parser/command.py ending at 249 of 250 -- the coordinator checks wc -l src/flowgraph/parser/command.py when U-0038 starts and, above 248, writes T-0820 again on src/flowgraph/parser/react.py; (3) tests/feature/test_feature_complete.py moves onto completed_with, its five tests of the order of the saves going to tests/item/test_reacted.py and tests/item/test_complete_item.py; (4) the docs Task is kept; (5) T-0820 is not split, since its halves would leave two paths of completion on main; (6) the findings of 2026-11-25 on U-0038 numbered 1, 2 and 5 are answered by Q-0004, 3 is held by B-0076 and 4 by U-0055. The coordinator re-checks the files of each Task against main when U-0038 starts, after U-0035 and U-0032 land."
 noted = 2026-12-03 20:27:03+00:00
+
+[[progress]]
+text = "red: exit 2"
+noted = 2026-12-04 05:10:36+00:00
+task = "T-0817"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-04 05:20:49+00:00
+task = "T-0820"
+
+[[progress]]
+text = "red tests/item/test_complete_item.py: 2 failed (saved alone, happened), 2 passed on the code before (a Task says nothing happened, a refused completion saves nothing)"
+noted = 2026-12-04 05:21:23+00:00
+task = "T-0820"

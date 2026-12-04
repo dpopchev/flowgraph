@@ -70,3 +70,9 @@ mark = "open"
 supersedes = [
     "S-0203#2",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-04 (agree, open points 6 and 7): (1) a key with no default is written commented with the word fgraph config show prints for it, as `# parallel = none`, its line of purpose saying it is set with fgraph config set, and no example value stands in for a default that does not exist; (2) a config.toml written by hand keeps its keys and values at the first write through the template and loses its own comments and its order, which the docs say. Both as its Tasks T-1082 to T-1084 are drafted."
+noted = 2026-12-04 20:01:35+00:00
+mark = "standing"

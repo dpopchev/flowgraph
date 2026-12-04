@@ -12,6 +12,15 @@ given = "a record whose Backlog holds more lines than its top shows, two of them
 when = "fgraph status or fgraph watch lists the Backlog"
 then = "how many more, how many can start and which is next are each said apart, the truncation and the next kept"
 
+[[tasks]]
+id = "T-1112"
+state = "backlog"
+title = "Add tests/functional/test_status_more_lines.py -> failing on the criterion of S-0202"
+description = "One new file, no source change: tests/functional/test_status_more_lines.py (new), pytestmark = pytest.mark.functional, one assert per test. Copy FIVE (five Stories added), STATUS, WATCH, fgraph, runs and Outcome of tests/functional/test_status_next_line.py. XFAIL = pytest.mark.xfail(strict=True, reason='S-0202: the line under a cut Backlog counts more, can start and next in one line'). apart(out) = the three lines from the line that starts with '  ... ' (found by that start, never by an index). Red tests under XFAIL, one each, for status and for watch (parametrize STATUS and WATCH): apart(out) == ['  ... 4 more', '  1 can start', '  next S-0001']; no line of the output holds '; ' . Guards, no mark: `status --format json` holds next_to_start == 'S-0001'; the first line of the output is its Backlog heading. See each marked test fail under --runxfail. Existing tests: none changes. Out of bounds: every file under src/, every other test file, README.md, docs/."
+check = "uv run pytest tests/functional/test_status_more_lines.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_status_more_lines.py"
+expected_output = "created: tests/functional/test_status_more_lines.py states that fgraph status and fgraph watch list how many more, how many can start and which is next on three lines of their own under a cut Backlog, and that the JSON keeps can_start and next_to_start. Each red test carries a strict xfail naming S-0202"
+created = 2026-12-04 17:45:36+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open from the request of 2026-12-01: the categories -- one line each for more, can start and next, or the more counted by bucket or by kind; whether watch and status change together."

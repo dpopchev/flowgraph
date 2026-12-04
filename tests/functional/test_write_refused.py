@@ -15,7 +15,7 @@ import pytest
 from flowgraph.cli import open_files, run
 from flowgraph.feature.file import FeatureMismatchError, feature_file
 from flowgraph.parent import make_feature_id
-from flowgraph.record.queue_file import QUEUE, QueueMismatchError
+from flowgraph.store.queue_file import QUEUE, QueueMismatchError
 from flowgraph.store.store import OpenStore, Store
 from flowgraph.story import make_story_id
 from flowgraph.term.model import TermMismatchError, term_file

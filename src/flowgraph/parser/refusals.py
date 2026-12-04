@@ -53,12 +53,12 @@ from flowgraph.record import ConfigError
 from flowgraph.record.archive import ArchivedError
 from flowgraph.record.init import NoDirectoryError, RecordHeldError
 from flowgraph.record.lock import LockedError
-from flowgraph.record.queue import NotInBacklogError, SameItemError, UnderFeatureError
-from flowgraph.record.queue_file import QueueFileError, QueueMismatchError
 from flowgraph.relation import RelationError
 from flowgraph.status import PaceError, StatusFormatError
 from flowgraph.status.show_document import ShowFormatError
 from flowgraph.status.top import NothingToStartError
+from flowgraph.store.queue import NotInBacklogError, SameItemError, UnderFeatureError
+from flowgraph.store.queue_file import QueueFileError, QueueMismatchError
 from flowgraph.task import (
     BlockedError,
     CompletedAlreadyError,

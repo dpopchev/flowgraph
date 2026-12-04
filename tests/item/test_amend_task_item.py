@@ -12,7 +12,7 @@ from flowgraph.item.amend import amend_task_item
 from flowgraph.item.commands import Written
 from flowgraph.knowledge import DEVIATION, make_knowledge_line
 from flowgraph.parent import STANDALONE
-from flowgraph.record.queue import make_queue
+from flowgraph.store.queue import make_queue
 from flowgraph.store.store import Store
 from flowgraph.story import STORY, make_story_id
 from flowgraph.task import (

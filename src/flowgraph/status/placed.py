@@ -16,10 +16,10 @@ from flowgraph.feature import (
     feature_row,
 )
 from flowgraph.parent import feature_id_text, parse_feature_id
-from flowgraph.record.queue import queued
 from flowgraph.status.buckets import BACKLOG_BUCKET
 from flowgraph.status.rows import COMPLETED, backlog_as_added
 from flowgraph.status.under import in_show_order
+from flowgraph.store.queue import queued
 from flowgraph.store.store import Store
 from flowgraph.work_item import IN_PROGRESS, WorkItemId, WorkItemRow
 

@@ -17,7 +17,7 @@ from flowgraph.development.commit import WorkTree
 from flowgraph.development.task_check import TaskCheckError
 from flowgraph.development.task_red import check_task_red, first_work_commit
 from flowgraph.record import Config, make_config
-from flowgraph.record.queue import make_queue
+from flowgraph.store.queue import make_queue
 from flowgraph.store.store import Store
 from flowgraph.story import STORY, make_story_id
 from flowgraph.task import Task, make_task, make_task_id

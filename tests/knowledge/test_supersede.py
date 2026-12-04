@@ -8,7 +8,7 @@ import pytest
 from flowgraph.across.knowledge_supersede import LineRefError, superseded_rows, supersedes_asked
 from flowgraph.criterion import make_scenario
 from flowgraph.knowledge import DECISION, KnowledgeRow, make_knowledge_line
-from flowgraph.record.queue import make_queue
+from flowgraph.store.queue import make_queue
 from flowgraph.store.store import Store
 from flowgraph.story import (
     StoryId,

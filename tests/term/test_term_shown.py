@@ -6,7 +6,7 @@ from typing import Never
 import pytest
 
 from flowgraph.across.term_item import show_term, term_shown, term_text
-from flowgraph.record.queue import make_queue
+from flowgraph.store.queue import make_queue
 from flowgraph.store.store import Store, TermStore
 from flowgraph.term import Term, TermNotFoundError, make_term, relate
 

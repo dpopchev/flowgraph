@@ -9,9 +9,9 @@ import pytest
 
 from flowgraph.feature import FeatureRow
 from flowgraph.item.commands import Store
-from flowgraph.record.queue import make_queue
 from flowgraph.status.next import NextOnly, NoLimit
 from flowgraph.status.top import EMPTY, NONE_CAN_START, NothingToStartError, top_of, top_to_start
+from flowgraph.store.queue import make_queue
 from flowgraph.story import STORY
 from flowgraph.task import TaskRow
 from flowgraph.work_item import WorkItemRow

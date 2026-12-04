@@ -15,7 +15,7 @@ from flowgraph.criterion import EmptyPartError, make_scenario
 from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import Said, WorkTree
 from flowgraph.development.commit_task import CommitTaskError, commit_task
-from flowgraph.record.queue import make_queue
+from flowgraph.store.queue import make_queue
 from flowgraph.store.store import Store
 from flowgraph.story import STORY, make_story_id
 from flowgraph.task import make_task, make_task_id

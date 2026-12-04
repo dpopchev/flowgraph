@@ -17,11 +17,7 @@ PACKAGE = Path(__file__).parents[1] / "src" / "flowgraph"
 
 # The pairs of subpackages that import each other, left to cut under criterion 3 of F-0032;
 # a cut removes its pair here.
-PAIRS_LEFT: frozenset[tuple[str, str]] = frozenset(
-    {
-        ("record", "work_item"),
-    }
-)
+PAIRS_LEFT: frozenset[tuple[str, str]] = frozenset()
 
 
 def _named(node: ast.AST, subpackages: Collection[str]) -> set[str]:

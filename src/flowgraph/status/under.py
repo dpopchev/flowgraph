@@ -5,7 +5,7 @@ Plain data read from the rows of the record, kept in one place for every view th
 
 from collections.abc import Mapping, Sequence
 
-from flowgraph.record.queue import Queue, queued
+from flowgraph.store.queue import Queue, queued
 from flowgraph.work_item import WorkItemId, WorkItemRow
 
 # The state of a row in Backlog, as the record writes it.

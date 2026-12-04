@@ -43,7 +43,6 @@ from flowgraph.parent import (
     parse_feature_id,
 )
 from flowgraph.record import Now
-from flowgraph.record.queue import Placed
 from flowgraph.status import (
     BACKLOG,
     backlog_as_added,
@@ -60,6 +59,7 @@ from flowgraph.status.show_document import (
     work_item_json,
 )
 from flowgraph.status.show_task import task_json, task_text
+from flowgraph.store.queue import Placed
 from flowgraph.store.store import Store
 from flowgraph.task import TaskId, completed_already, parse_task_id, task_id_text
 from flowgraph.term import is_term_name

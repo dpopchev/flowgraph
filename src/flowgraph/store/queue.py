@@ -4,7 +4,7 @@ The queue places work items and Features by id; one never placed follows the pla
 order it was added, so the Backlog has an order before anyone gives one. A work item under a
 Feature is ordered among the work items of its Feature alone: the order they start in. The queue
 is kept as one file of the record, `queue.toml`, apart from the files of the items it places
-(`flowgraph.record.queue_file`).
+(`flowgraph.store.queue_file`).
 """
 
 from collections.abc import Callable, Collection, Iterable, Sequence

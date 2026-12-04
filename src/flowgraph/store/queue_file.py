@@ -10,7 +10,7 @@ from flowgraph.held import write_checked
 from flowgraph.held.file_refusal import file_refusal
 from flowgraph.parent import FeatureIdError, parse_feature_id
 from flowgraph.record.parse_memo import Parse
-from flowgraph.record.queue import Placed, Queue, QueueError, make_queue, placed_text
+from flowgraph.store.queue import Placed, Queue, QueueError, make_queue, placed_text
 from flowgraph.work_item import Kind, WorkItemIdError, parse_work_item_id
 
 # The file of the queue inside a record.

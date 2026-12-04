@@ -9,8 +9,8 @@ from flowgraph.goal.model import (
 )
 from flowgraph.parent import parse_feature_id
 from flowgraph.record.layers import Development
-from flowgraph.record.queue import queued
 from flowgraph.status import backlog_as_added, rows_under
+from flowgraph.store.queue import queued
 from flowgraph.store.store import Store
 
 

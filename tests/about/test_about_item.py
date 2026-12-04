@@ -7,7 +7,7 @@ import pytest
 
 from flowgraph.about.document import AboutFormatError
 from flowgraph.about.view import about_item
-from flowgraph.record.queue import make_queue
+from flowgraph.store.queue import make_queue
 from flowgraph.store.store import FeatureStore, Store, TermStore
 
 pytestmark = pytest.mark.view

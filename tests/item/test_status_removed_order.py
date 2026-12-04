@@ -10,7 +10,7 @@ import pytest
 from flowgraph.feature import FeatureState, make_feature, removed_feature
 from flowgraph.item.commands import Store, status_item
 from flowgraph.parent import make_feature_id
-from flowgraph.record.queue import make_queue
+from flowgraph.store.queue import make_queue
 from flowgraph.store.store import FeatureStore
 from flowgraph.story import STORY
 from flowgraph.work_item import WorkItemRow

@@ -40,9 +40,9 @@ from flowgraph.item.happened import FeatureRemoved
 from flowgraph.knowledge import FINDING, make_knowledge_line
 from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
 from flowgraph.record import make_config
-from flowgraph.record.queue import make_queue
 from flowgraph.relation import RelationError
 from flowgraph.status import status_text
+from flowgraph.store.queue import make_queue
 from flowgraph.store.store import FeatureStore, Store
 from flowgraph.story import STORY, make_story_id
 from flowgraph.task import (

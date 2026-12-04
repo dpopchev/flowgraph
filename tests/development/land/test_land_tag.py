@@ -19,7 +19,7 @@ from flowgraph.development.commit import LandingSteps, ReleaseSteps, Said, WorkT
 from flowgraph.feature import FeatureState, make_feature, started_feature
 from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
 from flowgraph.record import Config, make_config
-from flowgraph.record.queue import make_queue
+from flowgraph.store.queue import make_queue
 from flowgraph.store.store import FeatureStore, Store
 from flowgraph.story import STORY as STORY_KIND
 from flowgraph.story import make_story, make_story_id

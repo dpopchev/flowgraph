@@ -31,8 +31,8 @@ from flowgraph.item.commands import MESSAGE, ItemIdError, ToBranch, Written, par
 from flowgraph.item.happened import FeatureStarted
 from flowgraph.parent import FeatureId, Standalone, feature_id_text, parse_feature_id
 from flowgraph.record import Config, Now
-from flowgraph.record.queue import queued
 from flowgraph.status import backlog_as_added, rows_under
+from flowgraph.store.queue import queued
 from flowgraph.store.store import Store
 from flowgraph.task import BlockedError, NoTaskError, TaskId, completed_already
 from flowgraph.work_item import (

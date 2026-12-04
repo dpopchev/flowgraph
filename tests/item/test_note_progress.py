@@ -10,7 +10,7 @@ import pytest
 from flowgraph.criterion import EmptyPartError, make_scenario
 from flowgraph.item.commands import ItemIdError, Written
 from flowgraph.item.progress import ProgressLineError, note_progress
-from flowgraph.record.queue import make_queue
+from flowgraph.store.queue import make_queue
 from flowgraph.store.store import Store
 from flowgraph.story import STORY, make_story_id
 from flowgraph.task import TaskNotFoundError, make_task, make_task_id

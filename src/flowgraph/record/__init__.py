@@ -1,10 +1,9 @@
 """The record of a project: where it lives, its configuration and the journal of its writes.
 
-Its location and its configuration are named here. The journal of its writes and the Backlog queue
-read and write the items of a record, which take their clock and their directory from this
-package, so each is imported from its own module: journal, queue and queue_file. The store is
-flowgraph.store.store, above this package. The settings command is
-flowgraph.across.record_setting.
+Its location and its configuration are named here. The journal of its writes reads and writes the
+items of a record, which take their clock and their directory from this package, so it is
+imported from its own module: journal. The store and the Backlog queue are flowgraph.store, above
+this package. The settings command is flowgraph.across.record_setting.
 """
 
 from flowgraph.record.config import (

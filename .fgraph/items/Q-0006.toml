@@ -1,10 +1,12 @@
 id = "Q-0006"
-state = "backlog"
+state = "started"
 title = "Settled: the order of the subpackages of src/flowgraph that leaves no two importing each other"
 description = "Filed on 2026-12-04 on the word of the developer (shrink; U-0019, its decision of 2026-12-04), from the review of read-only subagent sonnet-u0019 against main at 59d4129b, which tabled each of the 19 pairs with the import of each direction (the hand-back of sonnet-u0019 of 2026-12-03). Q-0004 says the shape of U-0038 and U-0039 moves none of these pairs. Its answer files one Upkeep per family under F-0032, each cutting named pairs from PAIRS_LEFT of tests/test_subpackage_imports.py, before the Upkeep that realizes criterion 3. Its one Task is written when it is ordered."
 parent = "F-0032"
 complexity = "high"
 created = 2026-12-04 04:39:26+00:00
+started = 2026-12-04 08:44:32+00:00
+agent = "opus-q0006"
 depends_on = [
     "U-0019",
 ]

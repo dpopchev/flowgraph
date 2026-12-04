@@ -13,6 +13,11 @@ depends_on = [
     "U-0058",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on 2026-12-04 by read-only subagent haiku-u0062 on main at fc8ea10f (the code of the landing f664d27e; the diff after it is .fgraph/items/U-0062.toml alone): grep -c '(\"development\", \"feature\")' tests/test_subpackage_imports.py printed 0; env TMPDIR=/tmp make check printed 'make exit=0', '6925 passed in 639.98s (0:10:39)', '[DONE] no module of src/ above 250 lines', '[DONE] pyright clean', '[DONE] all checks passed'. TMPDIR=/tmp set for the run because of B-0079."
+on = 2026-12-04 11:02:33+00:00
+
 [criterion]
 given = "main after U-0058, where the commands that write a second aggregate (feature/amend, block, complete, next, note, remove, start; item/react, verify; development/land, start_branch) live beside the aggregates they change and development and feature import each other"
 when = "make check runs with the check of the imports taken per subpackage"

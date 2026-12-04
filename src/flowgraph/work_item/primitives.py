@@ -6,11 +6,14 @@ from typing import assert_never
 
 from flowgraph.criterion import (
     Answer,
+    Criterion,
     CriterionError,
+    Decision,
     Hypothesis,
     NoReply,
     answered_before,
     evidence_written,
+    settled,
 )
 from flowgraph.item import (
     backlog_task,
@@ -151,6 +154,19 @@ def _verified(done: CompletedWorkItem, held: CompletedItemFile) -> CompletedWork
     return replace(done, verified=make_verification(answer.answer, answer.text, answer.on))
 
 
+def _settled_as_held(criterion: Criterion, decision: Decision | None, named: str) -> Criterion:
+    """The criterion the file of a completed item holds.
+
+    A hypothesis whose decision has no yes or no was answered before it was taken; any other is
+    left as settled leaves it.
+    """
+    match criterion, decision:
+        case Hypothesis(), Decision(answer=NoReply()):
+            return answered_before(criterion.question, decision.text)
+        case _:
+            return settled(criterion, decision, named)
+
+
 def item_held(held: HeldItemFile, kind: Kind, kinds: Sequence[Kind] = ()) -> WorkItemState:
     """The work item of that kind a validated file holds, built through its constructors.
 
@@ -205,16 +221,9 @@ def item_held(held: HeldItemFile, kind: Kind, kinds: Sequence[Kind] = ()) -> Wor
                     return blocked_work_item(begun, held.reason, held.waiting_on, held.since)
                 case CompletedItemFile():
                     commit = evidence_written(held.commit)
-                    question = begun.criterion
-                    if (
-                        decision
-                        and isinstance(decision.answer, NoReply)
-                        and isinstance(question, Hypothesis)
-                    ):
-                        earlier = answered_before(question.question, decision.text)
-                        begun = replace(begun, criterion=earlier)
-                        decision = None
-                    done = completed_work_item(begun, held.completed, commit, decision)
+                    done = completed_work_item(
+                        begun, held.completed, commit, decision, _settled_as_held
+                    )
                     return _verified(done, held)
                 case StartedItemFile():
                     return begun

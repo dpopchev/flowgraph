@@ -43,13 +43,15 @@ commit = "fdff35a"
 
 [[tasks]]
 id = "T-1127"
-state = "started"
+state = "completed"
 title = "Update docs/reference.md and docs/domain-model.md -> fgraph knowledge --unreached described"
 description = "Change docs/reference.md and docs/domain-model.md only; find each passage by grep, never by line number: in docs/reference.md grep -n 'fgraph knowledge --live' and put a paragraph and a sh block after the one that ends with the example of --search budget; in docs/domain-model.md grep -n 'knowledge --live' near 'the last noted first' (the passage on the list). Keep the five phrases the check greps each whole on a line: 'fgraph knowledge --unreached', 'govern no file and are about no term', 'no unreached live standing lines', 'still in Backlog or in progress' (reference.md). Plain ASCII; read src/flowgraph/across/knowledge_unreached.py first and write what it does. Say that a decision about a pending item is reached through its item (fgraph show, fgraph brief) and ends when the item lands, that a Feature is pending by its own bucket, and that to hold the gap at zero the developer notes a line again whole with --governs or --about and --supersedes REF, since a line is never amended. No change to docs/agents.md: no tool changes. Out of bounds: every other file."
 check = "grep -q 'fgraph knowledge --unreached' docs/reference.md && grep -q 'govern no file and are about no term' docs/reference.md && grep -q 'fgraph knowledge --unreached' docs/domain-model.md && grep -q 'no unreached live standing lines' docs/reference.md && grep -q 'still in Backlog or in progress' docs/reference.md"
 expected_output = "changed: docs/reference.md, in its passage on fgraph knowledge after --live, says that --unreached lists the live standing lines that govern no file and are about no term, leaving out a line whose item is still in Backlog or in progress, with the one line printed for none, with an example; docs/domain-model.md, in its passage on fgraph knowledge --live, names the option, that it keeps the standing lines of the live ones whose item is completed or removed, narrows with --kind and --search, and that fgraph context does not count them (S-0212)"
 created = 2026-12-04 18:36:03+00:00
 started = 2026-12-04 20:21:56+00:00
+completed = 2026-12-04 20:53:29+00:00
+commit = "1f49ecc"
 
 [[knowledge]]
 kind = "finding"

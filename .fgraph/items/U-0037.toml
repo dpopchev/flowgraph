@@ -1,5 +1,5 @@
 id = "U-0037"
-state = "started"
+state = "blocked"
 title = "Cut the states of a work item its types build and its moves refuse from four to none"
 description = "Phase 3, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0031). Its Tasks are written before its Feature starts."
 parent = "F-0031"
@@ -7,6 +7,9 @@ realizes = 3
 complexity = "high"
 created = 2026-11-25 08:56:09+00:00
 started = 2026-12-03 21:22:05+00:00
+since = 2026-12-04 08:16:56+00:00
+reason = "U-0038 landed and was verified (b8d99e78) and U-0039 landed (1ac2181a, verified); the worktree is synced with main at 7885ac9e. On the word of the developer of 2026-12-04 (review u37), its first-pass Tasks of 2026-11-25 (T-0762 to T-0766) are reviewed against main at 1579ed85 by read-only subagent opus-u0037, and the developer agrees the review before its lane starts."
+waiting_on = "developer"
 depends_on = [
     "U-0035",
     "U-0036",

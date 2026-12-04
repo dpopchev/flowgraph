@@ -7,6 +7,7 @@ about = [
     "in-progress",
     "completed",
     "bucket",
+    "frame",
 ]
 complexity = "medium"
 created = 2026-12-04 18:37:59+00:00

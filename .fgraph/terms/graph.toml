@@ -1,3 +1,6 @@
 name = "graph"
 meaning = "The nodes and typed edges of the record that fgraph graph prints, each relation of an item or a term one edge."
 added = 2026-12-04 18:55:03.019746+00:00
+part_of = [
+    "record",
+]

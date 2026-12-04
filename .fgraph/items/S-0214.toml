@@ -1,0 +1,15 @@
+id = "S-0214"
+state = "backlog"
+title = "Raise the live lines of the record that fgraph graph joins to the files they govern and the Tasks that name them from none to every one"
+description = "Filed on the word of the developer of 2026-12-04 (all) on the suggestions for the direction Graph Query Indexing of Invariants: the rules become part of the graph, so a tool reads rule -> file -> Task -> work item in one document instead of fgraph about per file and git."
+about = [
+    "knowledge-line",
+    "record",
+]
+complexity = "medium"
+created = 2026-12-04 18:36:11+00:00
+
+[criterion]
+given = "a record with a live standing line that governs src/gate.py and a Task whose expected output names src/gate.py"
+when = "the developer runs fgraph graph"
+then = "the graph holds a node of the line, a node of the file, an edge governs from the line to the file and an edge names from the Task to the file, so one read goes from the rule to the file, to the Task and through task of to its work item, and every key the document held is kept"

@@ -22,3 +22,9 @@ description = "git mv; no test content changes (every import of the files is abs
 check = "test -f tests/command/test_land.py && test -f tests/command/test_feature_start.py && test -f tests/command/test_verify_item_no.py && ! test -e tests/development/land/test_land.py && ! test -e tests/feature/test_feature_start.py && ! test -e tests/item/test_verify_item_no.py && env TMPDIR=/tmp uv run pytest tests/command -q -p no:cacheprovider"
 expected_output = "moved: the fourteen files of the description to tests/command/ under the same file names, content unchanged; tests/development/land and tests/development/start_branch hold no test file"
 created = 2026-12-04 17:41:19+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "First-draft Tasks U-0066, drafted on 2026-12-04 by read-only subagent sonnet-u0060 on the word of the developer of 2026-12-04 (populate first draft tasks), filed as drafted and not reviewed: reviewed before the lane of U-0066 starts. Complexity proposed by the draft: low. Assumptions of the draft, each for the developer to keep or change: (1) tests/feature/test_feature_remove.py also imports across.feature_item (U-0067's subpackage); it goes to tests/command because it tests remove_named, reacted, amended_feature and check_start_under_feature, and U-0067 leaves it where U-0066 puts it. (2) test_feature_about.py and test_feature_knowledge.py are moved too: they import only flowgraph.command.amend of the command subpackage, and the item counts fourteen files. (3) No test imports flowgraph.command.next (its only importer, per grep, is src); no file is created for it. (4) Runs after U-0060 (four of its files are edited there). Disjoint from U-0067 on files; both pull files out of tests/feature (nine here, two there), so run them serially or expect only a trivial merge of a folder, not of a file."
+noted = 2026-12-04 17:41:20+00:00
+mark = "open"

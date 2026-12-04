@@ -116,3 +116,8 @@ task = "T-0764"
 text = "red: exit 1 (the grep of verified=make_verification in primitives.py; the 64 named tests pass before the change)"
 noted = 2026-12-04 08:53:16+00:00
 task = "T-0765"
+
+[[progress]]
+text = "red: exit 1 (no grep of StartedTasks in docs/domain-model.md)"
+noted = 2026-12-04 08:54:47+00:00
+task = "T-0766"

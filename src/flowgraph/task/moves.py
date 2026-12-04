@@ -10,14 +10,13 @@ from flowgraph.task.model import (
     BlockedTask,
     CompletedTask,
     RemovedTask,
-    StartedAlreadyError,
     StartedTask,
     Task,
     TaskRemovedError,
     TaskState,
     task_state_name,
 )
-from flowgraph.task.refusal import Move, completed_already, in_backlog, refused, unblock_first
+from flowgraph.task.refusal import Move, refused
 
 
 def _refusal(move: Move, task: TaskState) -> Exception:
@@ -45,14 +44,8 @@ def started(task: TaskState, on: datetime) -> StartedTask:
                 on.replace(microsecond=0),
                 check=task.check,
             )
-        case StartedTask():
-            raise StartedAlreadyError(f"{task_id_text(task.id)} is started already")
-        case BlockedTask():
-            raise unblock_first(task_id_text(task.id))
-        case CompletedTask():
-            raise completed_already(task_id_text(task.id))
-        case RemovedTask():
-            raise TaskRemovedError(f"{task_id_text(task.id)} is removed already")
+        case StartedTask() | BlockedTask() | CompletedTask() | RemovedTask():
+            raise _refusal("start", task)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -125,10 +118,8 @@ def removed(task: TaskState, reason: str, on: datetime) -> RemovedTask:
                 said("reason", reason),
                 task.check,
             )
-        case CompletedTask():
-            raise completed_already(task_id_text(task.id))
-        case RemovedTask():
-            raise TaskRemovedError(f"{task_id_text(task.id)} is removed already")
+        case CompletedTask() | RemovedTask():
+            raise _refusal("remove", task)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -140,8 +131,6 @@ def completed(task: TaskState, on: datetime, commit: Evidence) -> CompletedTask:
     CompletedAlreadyError when it is completed and TaskRemovedError when it is removed.
     """
     match task:
-        case Task():
-            raise in_backlog(task_id_text(task.id))
         case StartedTask():
             return CompletedTask(
                 task.id,
@@ -154,11 +143,7 @@ def completed(task: TaskState, on: datetime, commit: Evidence) -> CompletedTask:
                 commit,
                 task.check,
             )
-        case BlockedTask():
-            raise unblock_first(task_id_text(task.id))
-        case CompletedTask():
-            raise completed_already(task_id_text(task.id))
-        case RemovedTask():
-            raise TaskRemovedError(f"{task_id_text(task.id)} is removed already")
+        case Task() | BlockedTask() | CompletedTask() | RemovedTask():
+            raise _refusal("complete", task)
         case _ as unreachable:
             assert_never(unreachable)

@@ -21,14 +21,7 @@ from flowgraph.feature.state import (
     state_name,
 )
 from flowgraph.parent import feature_id_text
-from flowgraph.task import (
-    Move,
-    StartedAlreadyError,
-    completed_already,
-    in_backlog,
-    refused,
-    unblock_first,
-)
+from flowgraph.task import Move, refused
 
 
 def _refusal(move: Move, feature: FeatureState) -> Exception:
@@ -47,14 +40,8 @@ def started_feature(feature: FeatureState, on: datetime) -> StartedFeature:
     match feature:
         case Feature():
             return StartedFeature(**parts_of(feature), started=on.replace(microsecond=0))
-        case StartedFeature():
-            raise StartedAlreadyError(f"{feature_id_text(feature.id)} is started already")
-        case BlockedFeature():
-            raise unblock_first(feature_id_text(feature.id))
-        case CompletedFeature():
-            raise completed_already(feature_id_text(feature.id))
-        case RemovedFeature():
-            raise FeatureRemovedError(feature.id)
+        case StartedFeature() | BlockedFeature() | CompletedFeature() | RemovedFeature():
+            raise _refusal("start", feature)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -105,8 +92,6 @@ def completed_feature(feature: FeatureState, on: datetime, commit: Evidence) -> 
     is completed and RemovedAlreadyError when it is removed.
     """
     match feature:
-        case Feature():
-            raise in_backlog(feature_id_text(feature.id))
         case StartedFeature() | BlockedFeature():
             return CompletedFeature(
                 **parts_of(feature),
@@ -114,10 +99,8 @@ def completed_feature(feature: FeatureState, on: datetime, commit: Evidence) -> 
                 completed=on.replace(microsecond=0),
                 commit=commit,
             )
-        case CompletedFeature():
-            raise completed_already(feature_id_text(feature.id))
-        case RemovedFeature():
-            raise FeatureRemovedError(feature.id)
+        case Feature() | CompletedFeature() | RemovedFeature():
+            raise _refusal("complete", feature)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -136,9 +119,7 @@ def removed_feature(feature: FeatureState, reason: str, on: datetime) -> Removed
                 removed=on.replace(microsecond=0),
                 reason=said("reason", reason),
             )
-        case CompletedFeature():
-            raise completed_already(feature_id_text(feature.id))
-        case RemovedFeature():
-            raise FeatureRemovedError(feature.id)
+        case CompletedFeature() | RemovedFeature():
+            raise _refusal("remove", feature)
         case _ as unreachable:
             assert_never(unreachable)

@@ -1,5 +1,5 @@
 id = "U-0037"
-state = "started"
+state = "blocked"
 title = "Cut the states of a work item its types build and its moves refuse from four to none"
 description = "Phase 3, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0031). Its Tasks are written before its Feature starts."
 parent = "F-0031"
@@ -7,6 +7,9 @@ realizes = 3
 complexity = "high"
 created = 2026-11-25 08:56:09+00:00
 started = 2026-12-03 21:22:05+00:00
+since = 2026-12-04 05:27:04+00:00
+reason = "U-0034 landed on 2026-12-04 (0f0efb2a); U-0038, running, changes src/flowgraph/item/commands.py and docs/domain-model.md, which U-0037 changes too; its first-pass Tasks are reviewed again against main once U-0038 lands, and the developer agrees the review before its lane starts"
+waiting_on = "U-0038"
 depends_on = [
     "U-0035",
     "U-0036",

@@ -18,3 +18,9 @@ description = "Change docs/domain-model.md only; find the passage by grep -n 'Th
 check = "grep -q 'The work item is saved before the Feature' docs/domain-model.md && ! grep -q 'The Feature is saved before the work item' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, in the bullet that begins 'The work item is saved before the Feature', says complete_item saves the work item alone, reacted of src/flowgraph/command/react.py then saves the Feature and, when that save is refused, puts the files back with store.restore_files(); and no longer says the Feature is saved before the work item"
 created = 2026-12-04 17:40:20+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "First-draft Tasks B-0077, drafted on 2026-12-04 by read-only subagent sonnet-b0082 on the word of the developer of 2026-12-04 (populate first draft tasks), filed as drafted and not reviewed: reviewed before the lane of B-0077 starts. Complexity proposed by the draft: low. Assumptions of the draft, each for the developer to keep or change: (1) only the one passage near line 3346 is stale: the sibling passage near line 3322-3330 (Written.happened, reacted of src/flowgraph/command/react.py restores the files) is already right, and the Task leaves it Stale in the item against main on 2026-12-04: (1) the item cites src/flowgraph/item/react.py: the file is src/flowgraph/command/react.py on main (reacted at line 138, restore_files at 47 and following); complete_item is in src/flowgraph/item/moves.py:177 (2) the passage reads only 'The Feature is saved before the work item, and on `main`' with no clause on a refused save; the true order is the opposite"
+noted = 2026-12-04 17:40:21+00:00
+mark = "open"

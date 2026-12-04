@@ -37,3 +37,8 @@ mark = "open"
 kind = "decision"
 text = "The developer decided on 2026-12-04 (both): the first-draft Task T-1067 is reviewed and kept as written, a guard that pins brief --not-named and fgraph commit to one judgement of named files; the item is not closed as not reproduced. If the guard is red on its first run, that is the defect: the lane stops and says which files differ."
 noted = 2026-12-04 20:07:04+00:00
+
+[[progress]]
+text = "red: exit 0 (guard, passes on its first run as the Task states)"
+noted = 2026-12-04 20:34:19+00:00
+task = "T-1067"

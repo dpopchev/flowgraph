@@ -10,8 +10,8 @@ import pytest
 
 from flowgraph.development.commit import Said, WorkTree
 from flowgraph.development.git import GitError
+from flowgraph.parser.init import init_record
 from flowgraph.record.config import Settings
-from flowgraph.record.init import init_record
 from flowgraph.record.location import FindNamed, no_name
 from flowgraph.record.store import Store
 

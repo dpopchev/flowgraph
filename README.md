@@ -153,29 +153,34 @@ ruff would rewrite fails `make check` by name; `make format` rewrites it.
 Each subpackage of `src/flowgraph/` holds one aggregate or one command group;
 `cli.py` is the one module beside them, the entrypoint.
 
-| Subpackage     | Holds                                              |
-| -------------- | -------------------------------------------------- |
-| `about/`       | the links of an item, a term or a file             |
-| `bug/`         | the Bug kind and its ids                           |
-| `context/`     | the status and the open questions under a budget   |
-| `criterion/`   | the criterion of a work item and its commit        |
-| `development/` | branch, commits, scope, gate and landing           |
-| `feature/`     | the Feature, its states, moves and commands        |
-| `graph/`       | the nodes and edges of a record as one document    |
-| `item/`        | an item's file, ids and commands by id             |
-| `knowledge/`   | the findings, decisions and deviations, listed     |
-| `mcp/`         | the tools of fgraph served over stdio              |
-| `parent/`      | the Feature a work item is under, or none          |
-| `parser/`      | the arguments of the command line and its refusals |
-| `record/`      | the location, configuration and store of a record  |
-| `relation/`    | the relations between work items and their check   |
-| `spike/`       | the Spike kind and its ids                         |
-| `status/`      | the status text, the terminal and the watch        |
-| `story/`       | the Story kind, its file and ids                   |
-| `task/`        | a Task and the Tasks of one work item              |
-| `term/`        | a term of the project and its commands             |
-| `upkeep/`      | the Upkeep kind, its file and ids                  |
-| `work_item/`   | the work item shared by every kind                 |
+| Subpackage     | Holds                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------- |
+| `about/`       | the links of an item, a term or a file                                                      |
+| `bug/`         | the Bug kind and its ids                                                                    |
+| `context/`     | the status and the open questions under a budget                                            |
+| `criterion/`   | the criterion of a work item and its commit                                                 |
+| `development/` | branch, commits, scope, gate and landing                                                    |
+| `feature/`     | the Feature, its states, moves and commands                                                 |
+| `graph/`       | the nodes and edges of a record as one document, and the check of its relations at the read |
+| `item/`        | an item's file, ids and commands by id                                                      |
+| `knowledge/`   | the findings, decisions and deviations, listed                                              |
+| `mcp/`         | the tools of fgraph served over stdio                                                       |
+| `parent/`      | the Feature a work item is under, or none                                                   |
+| `parser/`      | the arguments of the command line and its refusals                                          |
+| `record/`      | the location, configuration and store of a record                                           |
+| `relation/`    | the relations between work items                                                            |
+| `spike/`       | the Spike kind and its ids                                                                  |
+| `status/`      | the status text, the terminal and the watch                                                 |
+| `story/`       | the Story kind, its file and ids                                                            |
+| `task/`        | a Task and the Tasks of one work item                                                       |
+| `term/`        | a term of the project and its commands                                                      |
+| `upkeep/`      | the Upkeep kind, its file and ids                                                           |
+| `work_item/`   | the work item shared by every kind                                                          |
+
+The imports are acyclic per module (pyright, `reportImportCycles`), and
+`make check` refuses two subpackages that import each other beyond the pairs
+left to cut, named in `tests/test_subpackage_imports.py` (U-0019): 16 on
+2026-12-04.
 
 ## License
 

@@ -2,11 +2,13 @@
 
 from collections.abc import Iterable
 from datetime import datetime
+from typing import NewType
 
 from flowgraph.criterion import Evidence
 from flowgraph.task.id import TaskId, task_id_text
 from flowgraph.task.model import (
     CompletedTask,
+    NoTaskError,
     OpenTaskError,
     RemovedTask,
     StartedTask,
@@ -34,6 +36,22 @@ def at_most_one_started(tasks: tuple[TaskState, ...]) -> tuple[TaskState, ...]:
     if len(begun) > 1:
         raise TaskInProgressError(f"more than one Task is started: {', '.join(begun)}")
     return tasks
+
+
+# The Tasks of a started or blocked work item: at least one, at most one of them started; built
+# by make_started_tasks alone.
+StartedTasks = NewType("StartedTasks", tuple[TaskState, ...])
+
+
+def make_started_tasks(tasks: tuple[TaskState, ...], named: str) -> StartedTasks:
+    """The Tasks of the started work item of that name.
+
+    Raises NoTaskError when there is none and TaskInProgressError naming the started Tasks when
+    there are several.
+    """
+    if not tasks:
+        raise NoTaskError(f"{named} has no Task to start with")
+    return StartedTasks(at_most_one_started(tasks))
 
 
 def _none_started_beside(tasks: Iterable[TaskState], task_id: TaskId, move: str) -> None:

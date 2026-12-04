@@ -27,7 +27,7 @@ from flowgraph.item import (
     task_primitives,
 )
 from flowgraph.parent import parent_text, parent_written, realizes_number, realizes_written
-from flowgraph.task import at_most_one_started
+from flowgraph.task import make_started_tasks
 from flowgraph.work_item.agent import agent_written
 from flowgraph.work_item.block import blocked_work_item
 from flowgraph.work_item.depends import id_held, relations_held, relations_primitives
@@ -172,11 +172,12 @@ def item_held(held: HeldItemFile, kind: Kind, kinds: Sequence[Kind] = ()) -> Wor
 
     An item and its Tasks past Backlog are built by the moves that took them there, so a file
     holds no state those moves could not reach; a removed one is removed from Backlog, then
-    holds each Task as its own moves built it. Raises TaskInProgressError when it holds more
-    than one started Task, CriterionError when it holds the criterion of another kind or a
-    decision before it is completed, DecisionError when its completion lacks its decision,
-    WorkItemIdError when it depends on an id of none of the kinds, RelationError when on itself,
-    and TaskIdError or TaskNotFoundError when a progress line names no Task of it.
+    holds each Task as its own moves built it. Raises NoTaskError when a started, blocked or
+    completed file holds no Task, TaskInProgressError when it holds more than one started Task,
+    CriterionError when it holds the criterion of another kind or a decision before it is
+    completed, DecisionError when its completion lacks its decision, WorkItemIdError when it
+    depends on an id of none of the kinds, RelationError when on itself, and TaskIdError or
+    TaskNotFoundError when a progress line names no Task of it.
     """
     criterion = criterion_held(held.criterion)
     decision = decision_held(held.criterion)
@@ -213,7 +214,8 @@ def item_held(held: HeldItemFile, kind: Kind, kinds: Sequence[Kind] = ()) -> Wor
             gone = removed_work_item(item, held.reason, held.removed, superseded_by)
             return replace(gone, tasks=tuple(task_held(task) for task in held.tasks))
         case StartedItemFile() | BlockedItemFile() | CompletedItemFile():
-            tasks = at_most_one_started(tuple(task_held(task) for task in held.tasks))
+            held_tasks = tuple(task_held(task) for task in held.tasks)
+            tasks = make_started_tasks(held_tasks, work_item_id_text(item_id))
             begun = replace(started_work_item(item, held.started), tasks=tasks)
             begun = handed_work_item(begun, agent_written(held.agent))
             match held:

@@ -19,6 +19,7 @@ from flowgraph.task import (
     StartedAlreadyError,
     StartedTask,
     TaskNotFoundError,
+    make_started_tasks,
     make_task,
     make_task_id,
 )
@@ -41,7 +42,7 @@ def test_a_story_with_a_task_starts_on_the_second_with_its_task_in_backlog() -> 
         description="why",
         created=CREATED,
         started=ON.replace(microsecond=0),
-        tasks=(TASK,),
+        tasks=make_started_tasks((TASK,), "S-0001"),
     )
 
 

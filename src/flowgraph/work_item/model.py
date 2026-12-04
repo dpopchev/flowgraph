@@ -21,7 +21,7 @@ from flowgraph.criterion import (
 from flowgraph.knowledge import KnowledgeLine
 from flowgraph.parent import NO_CRITERION, STANDALONE, Parent, Realizes, realizes_under
 from flowgraph.relation import Relations, make_relations
-from flowgraph.task import CompletedTask, RemovedTask, Task, TaskState, task_of
+from flowgraph.task import CompletedTask, RemovedTask, StartedTasks, Task, task_of
 from flowgraph.work_item.agent import NO_AGENT, Handed
 from flowgraph.work_item.complexity import Complexity
 from flowgraph.work_item.errors import (
@@ -75,7 +75,7 @@ class StartedWorkItem:
     created: datetime
     started: datetime
     agent: Handed = field(default=NO_AGENT, kw_only=True)
-    tasks: tuple[TaskState, ...]
+    tasks: StartedTasks
     parent: Parent = STANDALONE
     realizes: Realizes = field(default=NO_CRITERION, kw_only=True)
     complexity: Complexity | None = None
@@ -99,7 +99,7 @@ class BlockedWorkItem:
     since: datetime
     waiting_on: str
     agent: Handed = field(default=NO_AGENT, kw_only=True)
-    tasks: tuple[TaskState, ...]
+    tasks: StartedTasks
     parent: Parent = STANDALONE
     realizes: Realizes = field(default=NO_CRITERION, kw_only=True)
     complexity: Complexity | None = None

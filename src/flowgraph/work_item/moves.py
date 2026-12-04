@@ -7,10 +7,10 @@ from typing import assert_never
 
 from flowgraph.criterion import Answer, Criterion, Decision, Evidence, settled
 from flowgraph.task import (
-    NoTaskError,
     StartedAlreadyError,
     all_completed,
     completed_already,
+    make_started_tasks,
 )
 from flowgraph.work_item.handed import agent_text
 from flowgraph.work_item.id import work_item_id_text
@@ -63,8 +63,6 @@ def started_work_item(item: WorkItemState, on: datetime) -> StartedWorkItem:
     when it is completed.
     """
     match item:
-        case WorkItem(tasks=()):
-            raise NoTaskError(f"{work_item_id_text(item.id)} has no Task to start with")
         case WorkItem():
             to_the_second = on.replace(microsecond=0)
             return StartedWorkItem(
@@ -74,7 +72,7 @@ def started_work_item(item: WorkItemState, on: datetime) -> StartedWorkItem:
                 item.description,
                 item.created,
                 to_the_second,
-                item.tasks,
+                make_started_tasks(item.tasks, work_item_id_text(item.id)),
                 item.parent,
                 item.complexity,
                 item.knowledge,

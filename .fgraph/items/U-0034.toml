@@ -8,9 +8,6 @@ complexity = "medium"
 created = 2026-11-25 08:55:17+00:00
 started = 2026-12-03 23:05:31+00:00
 agent = "sonnet-u0034"
-progress = [
-    { text = "red: exit 1", noted = 2026-12-04 04:41:43+00:00, task = "T-0798" },
-]
 depends_on = [
     "U-0033",
 ]
@@ -66,3 +63,13 @@ mark = "open"
 kind = "decision"
 text = "The developer agreed on 2026-12-04 (agree) the review of read-only subagent sonnet-u0034 against main at 8cc099f0, so its Tasks are reviewed: T-0798, T-0800 and T-0802 amended (line counts and import lists as main holds them; T-0802's grep of the state classes given --include='*.py'). A probe of the table of T-0798 type-checks exhaustive and gives the class and words of today in all 25 pairs of a move and a state. Move stays a Literal, widened; its StrEnum is U-0057. handed_over and still_open stay apart (open finding point 2: no). U-0034 runs before U-0037 (after-u0034)."
 noted = 2026-12-04 04:40:55+00:00
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-04 04:41:43+00:00
+task = "T-0798"
+
+[[progress]]
+text = "red: exit 1 (tests 857 passed; the grep of raise of the refusals fails)"
+noted = 2026-12-04 04:43:37+00:00
+task = "T-0800"

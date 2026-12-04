@@ -90,3 +90,8 @@ supersedes = [
 text = "red: exit 1 (pytest --runxfail: 9 failed, 2 passed; the check with the strict xfail marks exits 0, as the Task designs)"
 noted = 2026-12-04 20:17:56+00:00
 task = "T-1085"
+
+[[progress]]
+text = "red: exit 1 (tests/mcp/record/test_record_tools.py imports HeldKey, not yet in flowgraph.mcp.record: ImportError)"
+noted = 2026-12-04 20:18:29+00:00
+task = "T-1086"

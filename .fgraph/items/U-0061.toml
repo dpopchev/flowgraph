@@ -2,6 +2,9 @@ id = "U-0061"
 state = "backlog"
 title = "Cut the tests of make_slug and slug_of_title kept apart from the module that holds them from every one to none"
 description = "Found by read-only drafter sonnet-u0058 on 2026-12-04; an optional tidy kept out of U-0058. Its Tasks are written when it is ordered."
+about = [
+    "development",
+]
 complexity = "low"
 created = 2026-12-04 09:23:09+00:00
 depends_on = [

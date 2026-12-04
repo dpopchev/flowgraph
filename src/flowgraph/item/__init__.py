@@ -5,6 +5,7 @@ on the store of a record, which writes each item through this package, so each i
 its own module: id, commands and moves.
 """
 
+from flowgraph.held.held_time import HeldTime, NoOffsetError
 from flowgraph.item.file import (
     AnyCriterionFile,
     KnowledgeFile,
@@ -17,7 +18,6 @@ from flowgraph.item.file import (
     knowledge_primitives,
     write_checked,
 )
-from flowgraph.item.held_time import HeldTime, NoOffsetError
 from flowgraph.item.task_file import (
     CompletedTaskFile,
     DoneTask,

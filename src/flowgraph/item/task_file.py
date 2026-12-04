@@ -5,8 +5,8 @@ from typing import Annotated, Literal, assert_never
 from pydantic import BaseModel, ConfigDict, Field
 
 from flowgraph.criterion import evidence_written
+from flowgraph.held.held_time import HeldTime
 from flowgraph.item.file import evidence_primitives
-from flowgraph.item.held_time import HeldTime
 from flowgraph.task import (
     BlockedTask,
     CompletedTask,

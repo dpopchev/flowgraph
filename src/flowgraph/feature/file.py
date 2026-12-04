@@ -40,6 +40,7 @@ from flowgraph.feature.state import (
     make_feature,
     state_name,
 )
+from flowgraph.held.file_refusal import file_refusal
 from flowgraph.item import (
     NoOffsetError,
     evidence_primitives,
@@ -47,7 +48,6 @@ from flowgraph.item import (
     knowledge_primitives,
     write_checked,
 )
-from flowgraph.item.file_refusal import file_refusal
 from flowgraph.parent import FeatureId, FeatureIdError, feature_id_text, parse_feature_id
 from flowgraph.record import ITEMS
 from flowgraph.record.parse_memo import Parse

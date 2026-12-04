@@ -23,7 +23,7 @@ from flowgraph.criterion import (
     make_hypothesis,
     make_scenario,
 )
-from flowgraph.item.held_time import HeldTime
+from flowgraph.held.held_time import HeldTime
 from flowgraph.knowledge import (
     DECISION,
     DEVIATION,

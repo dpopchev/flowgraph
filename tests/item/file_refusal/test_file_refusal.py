@@ -6,7 +6,7 @@ from typing import Annotated, Any, Literal
 import pytest
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 
-from flowgraph.item.file_refusal import file_refusal
+from flowgraph.held.file_refusal import file_refusal
 
 pytestmark = pytest.mark.edge
 

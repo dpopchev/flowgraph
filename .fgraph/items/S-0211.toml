@@ -12,7 +12,7 @@ amends = "S-0187"
 [criterion]
 given = "a record holding the term invoice and the term credit note, credit note is-a invoice, and fgraph mcp served"
 when = "a session calls the tool terms, or runs fgraph terms --format json"
-then = "it reads one JSON list, each term with its name, its means, its kinds (is-a) and its parts (part-of), as [{\"name\": \"credit note\", \"means\": \"an invoice that refunds an earlier one\", \"kinds\": [\"invoice\"], \"parts\": []}, {\"name\": \"invoice\", \"means\": \"a bill issued to a customer for goods or services\", \"kinds\": [], \"parts\": []}], and [] for a record with no term"
+then = "it reads one JSON list, each term with its name, its means, its is_a (the terms it is a kind of) and its part_of (the terms it is part of), as [{\"name\": \"credit note\", \"means\": \"an invoice that refunds an earlier one\", \"is_a\": [\"invoice\"], \"part_of\": []}, {\"name\": \"invoice\", \"means\": \"a bill issued to a customer for goods or services\", \"is_a\": [], \"part_of\": []}], and [] for a record with no term"
 
 [[tasks]]
 id = "T-1088"

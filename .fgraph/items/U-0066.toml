@@ -2,6 +2,10 @@ id = "U-0066"
 state = "backlog"
 title = "Cut the tests of the eleven command modules kept apart from src/flowgraph/command from fourteen files to none"
 description = "Found by read-only drafter opus-u0062 on 2026-12-04; kept out of U-0062, as U-0061 is kept out of U-0058. Its Tasks are written when it is ordered."
+about = [
+    "work-item",
+    "feature",
+]
 complexity = "low"
 created = 2026-12-04 10:12:58+00:00
 depends_on = [

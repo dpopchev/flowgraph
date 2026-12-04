@@ -1,0 +1,3 @@
+name = "frame"
+meaning = "One redraw of fgraph watch: the progress of the record and its time, then the buckets it shows, cut to the terminal."
+added = 2026-12-04 18:54:52.450640+00:00

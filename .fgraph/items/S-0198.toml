@@ -1,6 +1,6 @@
 id = "S-0198"
 state = "backlog"
-title = "Raise the lines of the Backlog of fgraph watch that show a count in brackets from those of a work item to every one, a Feature as [n W]"
+title = "Raise the lines of the Backlog of fgraph status and of a frame of fgraph watch that show a count in brackets from those of a work item to every one, a Feature as [n W]"
 description = "From the developer's request of 2026-12-01 (inbox note, item 3): fgraph watch, the Backlog, just show [] and W/T, not 0/3 W. Its Tasks are written when it is ordered."
 parent = "F-0043"
 realizes = 1
@@ -13,7 +13,7 @@ created = 2026-12-01 16:04:25+00:00
 
 [criterion]
 given = "a record whose Backlog holds a Feature of four work items and a Story of three Tasks"
-when = "fgraph watch draws a frame"
+when = "the developer runs fgraph status, or fgraph watch draws a frame"
 then = "the Backlog lists the Feature with [4 W] and the Story with [3 T], no progress such as 0/4 W"
 
 [[tasks]]

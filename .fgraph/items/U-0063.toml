@@ -13,6 +13,11 @@ depends_on = [
     "U-0062",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on 2026-12-04 by read-only subagent haiku-u0063 on main at 5292eb70 (the code of the landing d1a105a9; the diff after it is .fgraph/items/U-0063.toml alone): the grep of the eight pairs feature/knowledge, feature/relation, feature/status, feature/term, item/knowledge, knowledge/term, knowledge/work_item, relation/work_item in tests/test_subpackage_imports.py printed 0; env TMPDIR=/tmp make check printed 'make exit=0', '6925 passed in 487.64s (0:08:07)', '[DONE] tests passed', '[DONE] all checks passed'. TMPDIR=/tmp set for the run because of B-0079."
+on = 2026-12-04 12:35:09+00:00
+
 [criterion]
 given = "main after U-0062, where the views that read other aggregates (knowledge/list, supersede, governed, document; term/about, item, reach, document; relation/depends; feature/item; record/setting) live beside one aggregate and eight pairs remain between feature, item, knowledge, relation, status, term and work_item"
 when = "make check runs with the check of the imports taken per subpackage"

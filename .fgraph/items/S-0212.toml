@@ -1,6 +1,6 @@
 id = "S-0212"
 state = "backlog"
-title = "Raise the live standing lines that no query of fgraph reaches and fgraph knowledge --unreached lists from none to every one"
+title = "Raise the live standing lines of completed or removed items that no query of fgraph reaches and fgraph knowledge --unreached lists from none to every one"
 description = "Filed on the word of the developer of 2026-12-04 (all) on the suggestions for the direction Graph Query Indexing of Invariants: the gap is visible and can be held at zero: today 23 of the 24 live standing lines of this record govern no file and name no term, so fgraph about FILE, fgraph about FILE --through and the brief cannot reach them."
 about = [
     "knowledge-line",
@@ -13,7 +13,7 @@ created = 2026-12-04 18:36:00+00:00
 [criterion]
 given = "a record that holds live standing lines, some of which govern no file and are about no term"
 when = "the developer runs fgraph knowledge --unreached, in text and with --format json"
-then = "it lists every live standing line that governs no file and is about no term, each under its ref, and no other line, and prints one line saying there is none when every live standing line governs a file or is about a term"
+then = "it lists every live standing line of a completed or removed work item or Feature that governs no file and is about no term, each under its ref, and no other line -- a line whose item is still in the Backlog or in progress is left out, as it is reached through its item and ends when the item lands -- and prints one line saying there is none when every such line governs a file or is about a term"
 
 [[tasks]]
 id = "T-1125"

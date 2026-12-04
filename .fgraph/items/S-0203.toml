@@ -10,6 +10,15 @@ given = "a directory with no record"
 when = "the developer runs fgraph init"
 then = ".fgraph/config.toml holds every key of the configuration, each with its default commented out and a line saying what it is for"
 
+[[tasks]]
+id = "T-1082"
+state = "backlog"
+title = "Add tests/functional/test_init_config.py, failing on the criterion of S-0203: init writes every key of the configuration commented out with what it is for"
+description = "One new file, no source change. Model: tests/functional/test_init_record.py (its Outcome, fgraph helper through run on real files in tmp_path, NOW); pytestmark = pytest.mark.functional; one assert per test. XFAIL = pytest.mark.xfail(strict=True, reason='S-0203: init writes the keys it sets, not every key'). Fixture: init in tmp_path, then config = (tmp_path / '.fgraph' / 'config.toml').read_text(), shown = the lines of fgraph config show. Red tests under XFAIL, parametrized over the keys of shown (id the key): the file holds the line '# <last part of the key> = <value as show prints it, none as none>' (the value of config show is the default of a record with no file); the line above it is a comment line '# ...' that holds no ' = ' (what it is for). Red, one each: no line of the file is a key that is not a comment (every non-blank line starts with # or [); tomllib.loads of the file == {'git': {}, ...} is NOT asserted -- assert read_config(tmp_path / '.fgraph') == read_config of a directory with no file (the defaults). Guard, no mark (passes on its first run: init refuses a held record today): after init, rerun fgraph init in the same tmp_path with the file text held: status 2 and the file text unchanged. See each marked test fail under --runxfail. Existing tests: none changes in this Task. Out of bounds: every file under src/, every other test file, README.md, docs/."
+check = "uv run pytest tests/functional/test_init_config.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_init_config.py"
+expected_output = "created: tests/functional/test_init_config.py states that the config.toml of a record made by fgraph init holds a commented default line for every key fgraph config show lists, each under a comment line saying what it is for, that the configuration it reads is the defaults, and that init on a directory that holds a record leaves its config.toml as it was; each red test carries a strict xfail naming S-0203"
+created = 2026-12-04 17:42:00+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open from the request of 2026-12-01: fgraph init alone, or a new fgraph config init that writes the file of an existing record too; what happens to a config.toml that already holds keys."

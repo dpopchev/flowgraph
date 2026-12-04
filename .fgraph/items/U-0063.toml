@@ -102,3 +102,8 @@ task = "T-1049"
 text = "red: exit 1 -- with feature/knowledge and knowledge/work_item removed from PAIRS_LEFT, test 1 fails naming both."
 noted = 2026-12-04 12:11:49+00:00
 task = "T-1050"
+
+[[progress]]
+text = "red: exit 1 -- the check fails at test -f src/flowgraph/across/record_setting.py before the move (its tests pass: 438 passed)."
+noted = 2026-12-04 12:15:03+00:00
+task = "T-1051"

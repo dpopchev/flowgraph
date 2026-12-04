@@ -5,13 +5,13 @@ from collections.abc import Callable
 
 from flowgraph.record import Config
 from flowgraph.record.location import Now
-from flowgraph.record.store import Store
 from flowgraph.status.buckets import shown_buckets
 from flowgraph.status.next import start_limit_of
 from flowgraph.status.terminal import Height, Width
 from flowgraph.status.tops import tops_asked, tops_of
 from flowgraph.status.view import watch_item
 from flowgraph.status.watch import Wait, framed, make_pace, watch
+from flowgraph.store.store import Store
 
 # Write text to a stream; what it returns is ignored, so a stream's write and a list's append fit.
 Write = Callable[[str], object]

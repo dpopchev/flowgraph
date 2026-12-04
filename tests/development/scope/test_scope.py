@@ -12,8 +12,8 @@ from flowgraph.development.commit import WorkTree
 from flowgraph.development.scope import OutOfScopeError, Scope, scope_in, scope_of, within
 from flowgraph.item.commands import Store
 from flowgraph.record import Settings
-from flowgraph.record.queue import Queue, make_queue
-from flowgraph.record.store import TermStore
+from flowgraph.store.queue import Queue, make_queue
+from flowgraph.store.store import TermStore
 from flowgraph.story import make_story, make_story_id
 from flowgraph.term import Term, make_term
 from flowgraph.upkeep import make_upkeep_id

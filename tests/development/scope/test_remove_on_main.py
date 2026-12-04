@@ -9,7 +9,7 @@ import pytest
 from flowgraph.development.commit import WorkTree
 from flowgraph.development.remove_started import check_remove_on_main
 from flowgraph.development.scope import NotOnMainError
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.story import STORY
 from flowgraph.work_item import WorkItemRow
 

@@ -19,7 +19,7 @@ from flowgraph.feature import (
 )
 from flowgraph.item.commands import Written
 from flowgraph.parent import STANDALONE, CriterionPlace, FeatureId, make_feature_id
-from flowgraph.record.store import FeatureStore, Store
+from flowgraph.store.store import FeatureStore, Store
 from flowgraph.task import CompletedAlreadyError
 from flowgraph.work_item import Amendment, DeviationError, NoPartError, NoSuchPartError
 

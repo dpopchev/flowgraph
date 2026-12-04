@@ -6,9 +6,9 @@ from pathlib import Path
 import pytest
 
 from flowgraph.parent import make_feature_id
-from flowgraph.record import queue_file as queue_file_module
-from flowgraph.record.queue import make_queue
-from flowgraph.record.queue_file import QueueFileError, QueueMismatchError, read_queue, write_queue
+from flowgraph.store import queue_file as queue_file_module
+from flowgraph.store.queue import make_queue
+from flowgraph.store.queue_file import QueueFileError, QueueMismatchError, read_queue, write_queue
 from flowgraph.work_item import make_kind, make_work_item_id
 
 pytestmark = pytest.mark.edge

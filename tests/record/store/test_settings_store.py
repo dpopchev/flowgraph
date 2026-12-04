@@ -6,7 +6,7 @@ from typing import Never
 import pytest
 
 from flowgraph.record import ConfigError
-from flowgraph.record.store import NoSettingsStoreError, Store, open_files
+from flowgraph.store.store import NoSettingsStoreError, Store, open_files
 
 pytestmark = pytest.mark.edge
 

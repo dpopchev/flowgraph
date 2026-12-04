@@ -18,8 +18,8 @@ from flowgraph.feature import FeatureNotFoundError, make_feature, started_featur
 from flowgraph.item.commands import Store
 from flowgraph.parent import FeatureId, make_feature_id
 from flowgraph.record import Config, make_config
-from flowgraph.record.queue import make_queue
-from flowgraph.record.store import FeatureStore
+from flowgraph.store.queue import make_queue
+from flowgraph.store.store import FeatureStore
 from flowgraph.story import STORY as STORY_KIND
 from flowgraph.story import make_story, make_story_id
 from flowgraph.task import BlockedError, OpenTaskError, make_task, make_task_id

@@ -42,7 +42,7 @@ from flowgraph.development.version import (
 )
 from flowgraph.record import Config
 from flowgraph.record.layers import TagAt
-from flowgraph.record.store import KINDS, Store
+from flowgraph.store.store import KINDS, Store
 from flowgraph.work_item import Kind, WorkItemRow
 
 # The tags a release reads and makes.

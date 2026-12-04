@@ -22,7 +22,7 @@ from flowgraph.feature import (
 from flowgraph.item.commands import ItemIdError, parse_item_id
 from flowgraph.parent import FeatureIdError, feature_id_text, parse_feature_id
 from flowgraph.record import Config, branched
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.task import TaskId
 from flowgraph.work_item import (
     BlockedWorkItem,

@@ -35,9 +35,9 @@ from flowgraph.record.config import (
 from flowgraph.record.journal import Change, changed_files, noted, restore
 from flowgraph.record.location import ITEMS
 from flowgraph.record.parse_memo import Parse
-from flowgraph.record.queue import LoadQueue, Queue, SaveQueue
-from flowgraph.record.queue_file import QUEUE, read_queue, write_queue
 from flowgraph.spike import SPIKE
+from flowgraph.store.queue import LoadQueue, Queue, SaveQueue
+from flowgraph.store.queue_file import QUEUE, read_queue, write_queue
 from flowgraph.story import STORY
 from flowgraph.term import (
     Term,

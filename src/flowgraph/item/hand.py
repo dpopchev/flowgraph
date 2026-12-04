@@ -2,7 +2,7 @@
 
 from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.id import parse_work_item_id_of_any_kind
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.work_item import work_item_id_text
 from flowgraph.work_item.agent import make_agent
 from flowgraph.work_item.handed import hand_work_item

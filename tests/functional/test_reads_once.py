@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from flowgraph.cli import open_files, run
-from flowgraph.record.store import FindKindRows, FindWorkItemDetail, OpenStore, Store
+from flowgraph.store.store import FindKindRows, FindWorkItemDetail, OpenStore, Store
 from flowgraph.work_item.id import Kind, WorkItemId
 from flowgraph.work_item.views import WorkItemDetail, WorkItemRow
 

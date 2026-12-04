@@ -24,7 +24,7 @@ from flowgraph.feature import (
 from flowgraph.item.commands import Written
 from flowgraph.knowledge import DEVIATION, FINDING, make_knowledge_line
 from flowgraph.parent import FeatureId, make_feature_id
-from flowgraph.record.store import FeatureStore, Store
+from flowgraph.store.store import FeatureStore, Store
 from flowgraph.task import CompletedAlreadyError
 from flowgraph.work_item import Amendment, DeviationError, NoPartError
 

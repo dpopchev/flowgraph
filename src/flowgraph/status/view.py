@@ -11,8 +11,6 @@ from datetime import datetime
 
 from flowgraph.feature import FeatureRow
 from flowgraph.parent import parse_feature_id
-from flowgraph.record.queue import Entry, Inside, Line, Placed, queued
-from flowgraph.record.store import Store
 from flowgraph.status.buckets import (
     BACKLOG_BUCKET,
     COMPLETED_BUCKET,
@@ -27,6 +25,8 @@ from flowgraph.status.rows import BACKLOG, COMPLETED, backlog_as_added, rows_by_
 from flowgraph.status.text import cut_lines, status_text
 from flowgraph.status.tops import WHOLE, Tops
 from flowgraph.status.waits import with_waits
+from flowgraph.store.queue import Entry, Inside, Line, Placed, queued
+from flowgraph.store.store import Store
 from flowgraph.work_item import IN_PROGRESS, STARTED, WorkItemId, WorkItemRow
 
 

@@ -11,7 +11,7 @@ from flowgraph.item.commands import Written
 from flowgraph.record.config import make_config
 from flowgraph.record.init import INITIAL, MakeDir, RemoveDir, place_record
 from flowgraph.record.location import FindNamed, IsDir, no_name
-from flowgraph.record.store import OpenStore
+from flowgraph.store.store import OpenStore
 
 
 def init_record(

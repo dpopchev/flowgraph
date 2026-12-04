@@ -171,10 +171,11 @@ them, the entrypoint.
 | `mcp/`         | the tools of fgraph served over stdio                                                       |
 | `parent/`      | the Feature a work item is under, or none                                                   |
 | `parser/`      | the arguments of the command line and its refusals                                          |
-| `record/`      | the location, configuration and store of a record                                           |
+| `record/`      | the location and configuration of a record, and the journal of its writes                   |
 | `relation/`    | the relations between work items                                                            |
 | `spike/`       | the Spike kind and its ids                                                                  |
 | `status/`      | the status text, the terminal and the watch                                                 |
+| `store/`       | the store of a record, its files read and written, and the Backlog queue                    |
 | `story/`       | the Story kind, its file and ids                                                            |
 | `task/`        | a Task and the Tasks of one work item                                                       |
 | `term/`        | a term of the project                                                                       |
@@ -183,7 +184,7 @@ them, the entrypoint.
 
 The imports are acyclic per module (pyright, `reportImportCycles`), and
 `make check` refuses two subpackages that import each other beyond the pairs
-left to cut, named in `tests/test_subpackage_imports.py` (U-0019): 3 on
+left to cut, named in `tests/test_subpackage_imports.py` (U-0019): 0 on
 2026-12-04.
 
 ## License

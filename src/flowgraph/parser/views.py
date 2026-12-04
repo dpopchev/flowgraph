@@ -18,9 +18,9 @@ from flowgraph.item.id import id_spelled, is_task_id
 from flowgraph.item.moves import load_holder
 from flowgraph.record import Config, branched
 from flowgraph.record.archive import check_archived
-from flowgraph.record.store import Store
 from flowgraph.status import tops_of
 from flowgraph.status.next import start_limit_of
+from flowgraph.store.store import Store
 from flowgraph.task import TaskNotFoundError, parse_task_id
 
 

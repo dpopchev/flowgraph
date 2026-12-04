@@ -12,8 +12,8 @@ from typing import Any
 
 from flowgraph.feature import FeatureDetail, criteria_rows
 from flowgraph.knowledge import KnowledgeRow, knowledge_fields
-from flowgraph.record.store import KINDS
 from flowgraph.status.buckets import BUCKETS
+from flowgraph.store.store import KINDS
 from flowgraph.task import TaskRow
 from flowgraph.work_item import ProgressRow, WorkItemDetail, WorkItemRow
 

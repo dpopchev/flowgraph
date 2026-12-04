@@ -10,7 +10,7 @@ import pytest
 from flowgraph.criterion import make_commit, make_scenario
 from flowgraph.development.commit import WorkTree
 from flowgraph.development.worktrees import across_worktrees
-from flowgraph.record.store import Store, open_files
+from flowgraph.store.store import Store, open_files
 from flowgraph.story import make_story_id
 from flowgraph.task import make_task, make_task_id
 from flowgraph.work_item import (

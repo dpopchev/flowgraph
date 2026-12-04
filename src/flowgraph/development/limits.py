@@ -14,7 +14,7 @@ from flowgraph.parent import FeatureId, feature_id_text
 from flowgraph.record import Config, Parallel
 from flowgraph.record.layers import Limit, Unlimited
 from flowgraph.record.limits import LIMITS_AGENT, LIMITS_STARTED
-from flowgraph.record.store import KINDS, FindKindRows
+from flowgraph.store.store import KINDS, FindKindRows
 from flowgraph.task import TaskId
 from flowgraph.work_item import IN_PROGRESS, STARTED, WorkItemId, WorkItemRow, work_item_id_text
 

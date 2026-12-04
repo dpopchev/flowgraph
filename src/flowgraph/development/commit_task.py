@@ -16,7 +16,7 @@ from flowgraph.development.checkout_dirty import dirty_checkout
 from flowgraph.development.commit import OpenGit, Said
 from flowgraph.development.named_files import files_not_named, outside_record
 from flowgraph.item.moves import load_holder
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.task import StartedTask, parse_task_id, task_id_text
 from flowgraph.work_item import BlockedWorkItem, work_item_id_text
 

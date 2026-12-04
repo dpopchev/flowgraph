@@ -10,8 +10,8 @@ import pytest
 from flowgraph.criterion import make_scenario
 from flowgraph.item.commands import Written, amend_item
 from flowgraph.knowledge import DEVIATION, make_knowledge_line
-from flowgraph.record.queue import make_queue
-from flowgraph.record.store import Store
+from flowgraph.store.queue import make_queue
+from flowgraph.store.store import Store
 from flowgraph.story import STORY, make_story_id
 from flowgraph.task import make_task, make_task_id
 from flowgraph.work_item import (

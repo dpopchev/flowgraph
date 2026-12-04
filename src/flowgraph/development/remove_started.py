@@ -20,7 +20,7 @@ from flowgraph.development.scope import check_on_main
 from flowgraph.item.commands import Written
 from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.record import Config
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.work_item import IN_PROGRESS, WorkItemIdError, work_item_id_text
 
 # The line of a branch left, and of a branch removed with its worktree and without one.

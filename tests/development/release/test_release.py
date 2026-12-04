@@ -14,7 +14,7 @@ from flowgraph.development.release import ReleaseError, UnverifiedError, release
 from flowgraph.development.scope import NotOnMainError
 from flowgraph.development.version import VersionError
 from flowgraph.record import Config, make_config
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.work_item import Kind, WorkItemRow
 
 pytestmark = pytest.mark.command

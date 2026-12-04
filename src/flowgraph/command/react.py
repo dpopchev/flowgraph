@@ -27,7 +27,7 @@ from flowgraph.item.happened import (
 from flowgraph.item.moves import at_evidence
 from flowgraph.parent import feature_id_text
 from flowgraph.record import Config, Now
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.work_item import CompletedWorkItem, work_item_id_text
 from flowgraph.work_item.handed import handed_work_item
 

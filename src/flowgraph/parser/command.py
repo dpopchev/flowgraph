@@ -51,11 +51,11 @@ from flowgraph.parser.start import start_named
 from flowgraph.parser.stated import criterion_added, decision_given, deviation_given
 from flowgraph.parser.views import view_said
 from flowgraph.record import Config, Now
-from flowgraph.record.store import Store
 from flowgraph.status import status_output, tops_asked, tops_of
 from flowgraph.status.next import start_limit, start_limit_of
 from flowgraph.status.terminal import Width
 from flowgraph.status.top import top_to_start
+from flowgraph.store.store import Store
 from flowgraph.work_item import (
     Amendment,
     Complexity,

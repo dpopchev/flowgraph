@@ -17,8 +17,8 @@ from flowgraph.development.commit import OpenGit, Said, kept_in
 from flowgraph.feature import feature_bucket, feature_detail
 from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.parent import parse_feature_id
-from flowgraph.record.store import Store
 from flowgraph.status import rows_under
+from flowgraph.store.store import Store
 from flowgraph.work_item import IN_PROGRESS, WorkItemId, work_item_id_text
 
 

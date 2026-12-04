@@ -5,10 +5,10 @@ from typing import Never
 
 import pytest
 
-from flowgraph.record.queue import make_queue
-from flowgraph.record.store import Store
 from flowgraph.status.next import Within, start_now_ids
 from flowgraph.status.view import status_rows
+from flowgraph.store.queue import make_queue
+from flowgraph.store.store import Store
 from flowgraph.story import STORY
 from flowgraph.task import TaskRow
 from flowgraph.work_item import WorkItemRow

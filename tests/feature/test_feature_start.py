@@ -32,8 +32,8 @@ from flowgraph.item.commands import ToBranch, Written
 from flowgraph.item.happened import FeatureStarted
 from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
 from flowgraph.record import Config, make_config
-from flowgraph.record.queue import Queue, make_queue
-from flowgraph.record.store import FeatureStore, Store
+from flowgraph.store.queue import Queue, make_queue
+from flowgraph.store.store import FeatureStore, Store
 from flowgraph.story import STORY, make_story_id
 from flowgraph.task import (
     CompletedAlreadyError,

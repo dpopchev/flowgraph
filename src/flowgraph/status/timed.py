@@ -3,7 +3,7 @@
 from dataclasses import replace
 
 from flowgraph.record import Now
-from flowgraph.record.store import FindKindRows, Store
+from flowgraph.store.store import FindKindRows, Store
 from flowgraph.work_item import Kind, WorkItemRow, flow_times
 
 

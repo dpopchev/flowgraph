@@ -6,11 +6,11 @@ The decision of the developer of 2026-11-23 (S-0121): the rule is the one status
 
 from collections.abc import Sequence
 
-from flowgraph.record.store import Store
 from flowgraph.status.buckets import BACKLOG_BUCKET
 from flowgraph.status.next import Line, StartLimit, start_now_ids
 from flowgraph.status.text import BUCKETS, is_listed_in
 from flowgraph.status.view import status_rows
+from flowgraph.store.store import Store
 
 # The message when no line is listed in the Backlog.
 EMPTY = "nothing to start: the Backlog is empty"

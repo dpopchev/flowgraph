@@ -22,7 +22,7 @@ from flowgraph.development.steps import NO_LANDING, NO_RELEASE, LandingSteps, Re
 from flowgraph.development.sync_git import behind_main
 from flowgraph.item.commands import ToBranch, Written
 from flowgraph.record import Config, branched
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.work_item import work_item_id_text
 
 # Where the branch of a start is checked out when the write of the record made no commit.

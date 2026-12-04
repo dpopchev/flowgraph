@@ -27,7 +27,7 @@ from flowgraph.knowledge.model import (
     mark_text,
 )
 from flowgraph.parent import parse_feature_id
-from flowgraph.record.store import KINDS, Store
+from flowgraph.store.store import KINDS, Store
 from flowgraph.work_item import WorkItemDetail, parse_work_item_id
 
 # The kinds a list can be narrowed to, as the record writes them.

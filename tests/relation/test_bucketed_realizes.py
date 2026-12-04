@@ -8,7 +8,7 @@ import pytest
 from flowgraph.across.relation_depends import bucketed
 from flowgraph.feature import FeatureNotFoundError, FeatureState, make_feature
 from flowgraph.parent import FeatureId, make_feature_id
-from flowgraph.record.store import FeatureStore, Store
+from flowgraph.store.store import FeatureStore, Store
 from flowgraph.work_item import WorkItemDetail
 
 pytestmark = pytest.mark.view

@@ -16,8 +16,8 @@ from flowgraph.across.knowledge_document import (
 from flowgraph.across.knowledge_list import listed_knowledge, show_knowledge
 from flowgraph.criterion import make_scenario
 from flowgraph.knowledge import DECISION, make_knowledge_line
-from flowgraph.record.queue import make_queue
-from flowgraph.record.store import FeatureStore, Store, TermStore
+from flowgraph.store.queue import make_queue
+from flowgraph.store.store import FeatureStore, Store, TermStore
 from flowgraph.story import (
     StoryId,
     StoryNotFoundError,

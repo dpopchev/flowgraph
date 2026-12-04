@@ -17,8 +17,8 @@ from flowgraph.feature import FeatureState
 from flowgraph.item.commands import ItemIdError, parse_item_id, parse_work_item_id_of_any_kind
 from flowgraph.parent import FeatureIdError, feature_id_text, parse_feature_id
 from flowgraph.record import Settings
-from flowgraph.record.queue import Queue
-from flowgraph.record.store import Store
+from flowgraph.store.queue import Queue
+from flowgraph.store.store import Store
 from flowgraph.task import TaskId
 from flowgraph.term import Term
 from flowgraph.work_item import (

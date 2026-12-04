@@ -33,9 +33,9 @@ from flowgraph.development.commit import OpenGit
 from flowgraph.feature import FeatureDetail, feature_bucket, feature_detail
 from flowgraph.item.id import ItemIdError, parse_shown_id
 from flowgraph.parent import FeatureId, feature_id_text, parse_feature_id
-from flowgraph.record.store import Store
 from flowgraph.relation import Standing, depended_on_by
 from flowgraph.status import rows_by_id, rows_under
+from flowgraph.store.store import Store
 from flowgraph.term import TermNotFoundError, is_term_name
 from flowgraph.work_item import WorkItemDetail, WorkItemId
 

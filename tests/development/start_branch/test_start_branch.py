@@ -25,8 +25,8 @@ from flowgraph.feature import (
 )
 from flowgraph.parent import FeatureId, make_feature_id
 from flowgraph.record import Config, make_config
-from flowgraph.record.queue import Queue, make_queue
-from flowgraph.record.store import FeatureStore, Store
+from flowgraph.store.queue import Queue, make_queue
+from flowgraph.store.store import FeatureStore, Store
 from flowgraph.story import STORY, make_story_id
 from flowgraph.task import make_task, make_task_id
 from flowgraph.work_item import (

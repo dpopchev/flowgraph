@@ -7,7 +7,7 @@ from flowgraph import work_item
 from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.moves import load_holder
 from flowgraph.knowledge import KnowledgeLine
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.task import TaskAmendment, parse_task_id, task_id_text
 from flowgraph.work_item import Amendment, NoSuchPartError, work_item_id_text
 

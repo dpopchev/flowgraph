@@ -7,12 +7,12 @@ from typing import Never
 import pytest
 
 from flowgraph.item.commands import Store, status_item
-from flowgraph.record.queue import make_queue
 from flowgraph.status.document import StatusFormatError
 from flowgraph.status.next import NextOnly
 from flowgraph.status.text import cut_lines
 from flowgraph.status.tops import WHOLE, same_top
 from flowgraph.status.view import status_output, watch_item
+from flowgraph.store.queue import make_queue
 from flowgraph.story import STORY
 from flowgraph.work_item import WorkItemRow
 

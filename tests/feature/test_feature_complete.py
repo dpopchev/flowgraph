@@ -16,8 +16,8 @@ from flowgraph.feature import (
     started_feature,
 )
 from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
-from flowgraph.record.queue import make_queue
-from flowgraph.record.store import NO_FEATURES, FeatureStore, Store
+from flowgraph.store.queue import make_queue
+from flowgraph.store.store import NO_FEATURES, FeatureStore, Store
 from flowgraph.story import STORY, make_story_id
 from flowgraph.task import make_task, make_task_id
 from flowgraph.work_item import (

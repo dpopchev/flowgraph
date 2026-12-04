@@ -39,3 +39,8 @@ mark = "open"
 text = "red: exit 1 -- on the base the pytest part passes (4 passed) and the check fails at the grep of PAIRS_LEFT"
 noted = 2026-12-04 16:22:14+00:00
 task = "T-1059"
+
+[[progress]]
+text = "refusal probe in a scratch copy (scratchpad/u0059-lane, removed after): with from flowgraph import spike appended to bug/model.py and from flowgraph import bug to spike/model.py, the edited test fails: AssertionError: assert {('bug', 'spike')} == set(), 1 failed, 2 passed (exit 1); with both lines removed: 3 passed (exit 0)"
+noted = 2026-12-04 16:22:44+00:00
+task = "T-1059"

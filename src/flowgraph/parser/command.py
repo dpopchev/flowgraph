@@ -16,6 +16,7 @@ from flowgraph.across.feature_item import (
 )
 from flowgraph.across.knowledge_governed import governs_asked
 from flowgraph.across.knowledge_supersede import supersedes_asked
+from flowgraph.across.record_setting import set_setting, show_config, unset_setting
 from flowgraph.across.relation_depends import amends_asked, depends_asked, filed_during_asked
 from flowgraph.across.term_about import about_asked
 from flowgraph.across.term_item import add_term_item, relate_term_item
@@ -50,7 +51,6 @@ from flowgraph.parser.start import start_named
 from flowgraph.parser.stated import criterion_added, decision_given, deviation_given
 from flowgraph.parser.views import view_said
 from flowgraph.record import Config, Now
-from flowgraph.record.setting import set_setting, show_config, unset_setting
 from flowgraph.record.store import Store
 from flowgraph.status import status_output, tops_asked, tops_of
 from flowgraph.status.next import start_limit, start_limit_of

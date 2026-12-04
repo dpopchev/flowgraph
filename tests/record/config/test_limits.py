@@ -2,9 +2,9 @@
 
 import pytest
 
+from flowgraph.across.record_setting import with_setting
 from flowgraph.record.config import ConfigError, make_config
 from flowgraph.record.layers import UNLIMITED, Parallel
-from flowgraph.record.setting import with_setting
 
 pytestmark = pytest.mark.edge
 

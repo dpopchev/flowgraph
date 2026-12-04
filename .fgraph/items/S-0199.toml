@@ -44,3 +44,9 @@ kind = "finding"
 text = "Open from the request of 2026-12-01: whether fgraph status prints the leading -- with watch."
 noted = 2026-12-01 16:05:30+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "First-draft Tasks S-0199, S-0199, S-0199, drafted on 2026-12-04 by read-only subagent sonnet-s0198 on the word of the developer of 2026-12-04 (populate first draft tasks), filed as drafted and not reviewed: reviewed before the lane of S-0199 starts. Complexity proposed by the draft: low. Assumptions of the draft, each for the developer to keep or change: (1) Open question 'whether fgraph status prints the leading -- with watch': drafted for fgraph watch alone; fgraph status keeps '  depends on S-0001' (an existing test, test_no_line_of_the_listing_holds_two_dashes_before_what_it_adds in tests/functional/test_status_added_below.py, holds a status listing to no '  -- '). (2) Only the line of what an item depends on gains the leading --: it reads '  -- depends on S-0001', two spaces then the dashes, a space, then the words as before; the lines of a block (waiting on), a reason and a supersession keep their words. A Feature that waits gets it too, as its line is written by the same waiting_line. Remark of the coordinator at the filing: the coordinator checked the titles, the checks and the report of the drafter, not each description."
+noted = 2026-12-04 17:45:35+00:00
+mark = "open"

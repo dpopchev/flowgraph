@@ -68,3 +68,8 @@ mark = "open"
 kind = "deviation"
 text = "The developer said on 2026-12-04 (shrink), on the review of read-only subagent sonnet-u0019 against main at 59d4129b: its four Tasks cut 3 of the 19 pairs of subpackages that import each other (development and record, graph and relation, relation and term) and the 16 left are a design of the order of the subpackages, so U-0019 cuts 19 to 16 and holds the 16 in tests/test_subpackage_imports.py; criterion 3 of F-0032 (no pair left) moves to a final Upkeep under F-0032, after an Upkeep moving Slug out of development and a Spike on the order."
 noted = 2026-12-04 04:39:11+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer said on 2026-12-04 (shrink), on the review of read-only subagent sonnet-u0019 against main at 59d4129b, so its Tasks are reviewed: T-0832 amended (the pairs read again, 19 as drafted); T-0835 amended (its counts, a grep with --include='*.py'); T-0836 amended (it cuts the pairs graph and relation and relation and term, its output and check saying so, its counts); T-0837 kept. U-0019 cuts 19 pairs to 16; criterion 3 of F-0032 moves to U-0059, after U-0058 (Slug out of development) and Q-0006 (the order of the subpackages), filed on main that day. init_record goes to parser/ (open finding point 4)."
+noted = 2026-12-04 04:39:41+00:00

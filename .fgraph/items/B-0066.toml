@@ -27,3 +27,12 @@ kind = "finding"
 text = "No Task drafted on 2026-12-04 by read-only subagent sonnet-b0066, asked for first-draft Tasks on the word of the developer of 2026-12-04: The way: A, B or C of B-0066#1; no option is called leading in the item. Evidence for the pick (INFERRED, read of main): A is a no-op, since backlog_as_added of src/flowgraph/status/rows.py sorts by created over rows_by_id, which is already ordered by kind then number, so the id tie-break within one second is the order already produced, and it cannot make two records equal across a second boundary (the finding says so too); only B (created kept below the second: Story, Upkeep, Bug, Spike and Task constructors in src/flowgraph/work_item/model.py and src/flowgraph/task/model.py truncate with replace(microsecond=0)) makes the title true, at the cost of every item file's created, and C makes the test pass and leaves the product as it is. So the answer needed is B or C (A only if the developer accepts the title is not met).. Stale in the item against main on 2026-12-04: (1) its Expected says tests/functional/test_mcp_planning.py compares fgraph status of filed and twin again: on main it compares fgraph show of the six ITEMS (test_the_plan_filed_by_the_session_is_the_plan_filed_on_the_command_line), with a comment that blames the order of the directory listing, which the first finding of the item already refutes. (2) the finding of 2026-12-02 says option A has three Tasks drafted: no Task text is in the knowledge lines of B-0066 (Tasks (0)), so none can be reused. Remark of the coordinator at the filing: the drafter reads way A (an id tie-break) as changing nothing, from the code and not from a run; if so the pick left is B or C. Not verified by the coordinator."
 noted = 2026-12-04 17:41:51+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-04 (go with recommendations): way C. A test that compares two records filed with the same moves compares what must be equal and never the order of their Backlog; fgraph keeps listing the Backlog as it does, the developer arranging its order; ways A (an id tie-break) and B (a created below the second) are dropped. The title and the expected of the item are amended at the redraft to what way C makes true."
+noted = 2026-12-04 18:01:29+00:00
+mark = "standing"
+supersedes = [
+    "B-0066#2",
+]

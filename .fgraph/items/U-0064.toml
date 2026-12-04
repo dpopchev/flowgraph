@@ -1,10 +1,12 @@
 id = "U-0064"
-state = "backlog"
+state = "started"
 title = "Cut the pairs of subpackages of src/flowgraph that import each other from six to three: the shapes of an item file sit below work_item"
 description = "The family VALUE of the answer of Q-0006 (its decision and progress note of 2026-12-04), filed on the word of the developer of 2026-12-04 (agree-both). Moves the item file shapes to a new subpackage below work_item, its name provisional (held); KnowledgeLine and FeatureRow stay where they are. Its Tasks are written when it is ordered."
 parent = "F-0032"
 complexity = "medium"
 created = 2026-12-04 09:48:42+00:00
+started = 2026-12-04 13:36:02+00:00
+agent = "sonnet-u0064"
 depends_on = [
     "U-0063",
 ]

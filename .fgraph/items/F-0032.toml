@@ -49,3 +49,8 @@ noted = 2026-12-04 12:04:05+00:00
 kind = "decision"
 text = "The developer said on 2026-12-04 (agree u64): the three Tasks of U-0064 (T-1053 to T-1055) are agreed as drafted by sonnet-u0064; the subpackage of the family VALUE is named held, since the code already says held for what a file is read into (HeldTime, HeldTask, held_file); importers are rewritten, no re-export (a re-export cuts no pair, probed)."
 noted = 2026-12-04 13:36:01+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer said on 2026-12-04 (agree-u65): the three Tasks of U-0065 (T-1056 to T-1058) are agreed as drafted by sonnet-u0065; record/store.py, queue.py and queue_file.py move to a new subpackage store, the word of the code (Store); importers are rewritten, no re-export (a re-export keeps record/store, probed); U-0065 empties PAIRS_LEFT, and U-0059 removes its name, its test and the wording of the pairs."
+noted = 2026-12-04 15:25:02+00:00

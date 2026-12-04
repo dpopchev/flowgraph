@@ -10,6 +10,7 @@ from typing import Any, Never
 
 import pytest
 
+from flowgraph.command.amend import FeatureAmendment, amend_named, amended_feature
 from flowgraph.criterion import EmptyPartError, make_commit
 from flowgraph.feature import (
     FeatureNotFoundError,
@@ -20,7 +21,6 @@ from flowgraph.feature import (
     noted_feature,
     started_feature,
 )
-from flowgraph.feature.amend import FeatureAmendment, amend_named, amended_feature
 from flowgraph.item.commands import Written
 from flowgraph.knowledge import DEVIATION, FINDING, make_knowledge_line
 from flowgraph.parent import FeatureId, make_feature_id

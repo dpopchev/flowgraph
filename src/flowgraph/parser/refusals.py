@@ -5,6 +5,7 @@ from flowgraph.about.through import AboutThroughError
 from flowgraph.brief.document import BriefFormatError
 from flowgraph.brief.not_named import NotNamedError
 from flowgraph.brief.path_scope import PathScopeError
+from flowgraph.command.start import FeatureNotStartedError, NoWorkItemError
 from flowgraph.command.start_branch import BranchExistsError
 from flowgraph.context import ContextBudgetError
 from flowgraph.criterion import (
@@ -36,7 +37,6 @@ from flowgraph.feature import (
     NoCriterionError,
 )
 from flowgraph.feature.item import OpenWorkItemError
-from flowgraph.feature.start import FeatureNotStartedError, NoWorkItemError
 from flowgraph.goal.model import EmptyGoalError, GoalDriverError, GoalHoursError
 from flowgraph.graph import FormatError
 from flowgraph.graph.read import RelationReadError

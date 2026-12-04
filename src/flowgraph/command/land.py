@@ -33,6 +33,7 @@ from functools import partial
 from pathlib import Path
 
 from flowgraph import work_item
+from flowgraph.command.complete import completed_with
 from flowgraph.command.react import reacted
 from flowgraph.criterion import Decision, make_commit, run_line
 from flowgraph.development import delivery
@@ -45,7 +46,6 @@ from flowgraph.development.land_clean import check_checkout_clean
 from flowgraph.development.release import release_landing, tags_landing
 from flowgraph.development.way import Check, LandError, make_way, merged_by, removed_by
 from flowgraph.feature import CompletedFeature
-from flowgraph.feature.complete import completed_with
 from flowgraph.item.commands import ToBranch, parse_work_item_id_of_any_kind
 from flowgraph.item.moves import complete_item
 from flowgraph.parent import Standalone

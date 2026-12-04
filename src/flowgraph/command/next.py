@@ -12,6 +12,7 @@ work item do (`flowgraph.item.commands`).
 
 from typing import assert_never
 
+from flowgraph.command.start import check_start_under_feature, first_in_backlog
 from flowgraph.development import SlugError
 from flowgraph.development.driver import NoComplexityError, check_complexity
 from flowgraph.development.limits import LimitError, check_started_limit
@@ -24,7 +25,6 @@ from flowgraph.feature import (
     RemovedFeature,
     StartedFeature,
 )
-from flowgraph.feature.start import check_start_under_feature, first_in_backlog
 from flowgraph.item.commands import Written
 from flowgraph.item.moves import start_item
 from flowgraph.parent import FeatureId, Standalone

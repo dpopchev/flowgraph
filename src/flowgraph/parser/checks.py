@@ -7,6 +7,7 @@ is made by the command only when every check of the command passed.
 import argparse
 from pathlib import Path
 
+from flowgraph.command.start import check_start_under_feature
 from flowgraph.command.start_branch import check_branch_free
 from flowgraph.development import RunGate, check_slug_branched
 from flowgraph.development.approval import check_approved
@@ -23,7 +24,6 @@ from flowgraph.development.task_check import check_task_amended, check_task_chec
 from flowgraph.development.task_red import check_task_red
 from flowgraph.development.task_run import check_task_run
 from flowgraph.development.task_scope import check_task_in_worktree
-from flowgraph.feature.start import check_start_under_feature
 from flowgraph.item.id import is_task_id
 from flowgraph.record import CONFIG, Config
 from flowgraph.record.store import Store

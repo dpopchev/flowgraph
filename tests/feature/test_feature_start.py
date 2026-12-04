@@ -8,6 +8,13 @@ from typing import Never
 import pytest
 
 from flowgraph.command.react import reacted
+from flowgraph.command.start import (
+    FeatureNotStartedError,
+    NoWorkItemError,
+    check_planned,
+    check_start_under_feature,
+    start_feature_item,
+)
 from flowgraph.criterion import NO_COMMIT, make_scenario
 from flowgraph.development import make_slug
 from flowgraph.development.driver import NoComplexityError
@@ -20,13 +27,6 @@ from flowgraph.feature import (
     completed_feature,
     make_feature,
     started_feature,
-)
-from flowgraph.feature.start import (
-    FeatureNotStartedError,
-    NoWorkItemError,
-    check_planned,
-    check_start_under_feature,
-    start_feature_item,
 )
 from flowgraph.item.commands import ToBranch, Written
 from flowgraph.item.happened import FeatureStarted

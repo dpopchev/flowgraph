@@ -9,7 +9,10 @@ from typing import Never
 
 import pytest
 
+from flowgraph.command.amend import FeatureAmendment, amended_feature
 from flowgraph.command.react import reacted
+from flowgraph.command.remove import remove_named
+from flowgraph.command.start import check_start_under_feature
 from flowgraph.criterion import NO_COMMIT, EmptyPartError, make_scenario
 from flowgraph.development.scope import OutOfScopeError, Scope, within
 from flowgraph.feature import (
@@ -30,11 +33,8 @@ from flowgraph.feature import (
     unblocked_feature,
     write_feature,
 )
-from flowgraph.feature.amend import FeatureAmendment, amended_feature
 from flowgraph.feature.item import parent_named, show_feature_item
 from flowgraph.feature.move import check_move
-from flowgraph.feature.remove import remove_named
-from flowgraph.feature.start import check_start_under_feature
 from flowgraph.item.commands import Written
 from flowgraph.item.happened import FeatureRemoved
 from flowgraph.knowledge import FINDING, make_knowledge_line

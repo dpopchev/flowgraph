@@ -1,9 +1,9 @@
 """A Feature: a bigger outcome that groups work items, kept in the record with its criteria.
 
 Its model, its states and their moves, its file, its views and the move of a work item under it
-are named here. Its commands run on the store of a record, which reads a Feature through this
-package, so each is imported from its own module: amend, block, complete, item, next, note,
-remove and start.
+are named here. Its add and its view by id are imported from their own module, item; its
+commands, which write its work items too, are in flowgraph.command (amend, block, complete, next,
+note, remove and start).
 """
 
 from flowgraph.feature.file import FeatureMismatchError

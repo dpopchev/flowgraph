@@ -1,6 +1,6 @@
 """The /goal line of a Feature, read from the record: the shell of the goal."""
 
-from flowgraph.feature.start import check_planned
+from flowgraph.command.start import check_planned
 from flowgraph.goal.model import (
     check_driven_by_agent,
     check_scope,

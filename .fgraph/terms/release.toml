@@ -1,3 +1,6 @@
 name = "release"
 meaning = "The v* tag fgraph release puts on the head of main, its version computed: the next minor when a behavior landed, else the next patch."
 added = 2026-12-04 18:54:59.436678+00:00
+part_of = [
+    "delivery",
+]

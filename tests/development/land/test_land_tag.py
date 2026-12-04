@@ -12,10 +12,10 @@ from typing import Never
 
 import pytest
 
+from flowgraph.command.land import land_item
 from flowgraph.criterion import make_commit, make_scenario
 from flowgraph.development import GitError
 from flowgraph.development.commit import LandingSteps, ReleaseSteps, Said, WorkTree
-from flowgraph.development.land import land_item
 from flowgraph.feature import FeatureState, make_feature, started_feature
 from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
 from flowgraph.record import Config, make_config

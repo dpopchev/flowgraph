@@ -8,10 +8,10 @@ import argparse
 from functools import partial
 from pathlib import Path
 
+from flowgraph.command.land import land_item
 from flowgraph.development import RunGate
 from flowgraph.development.commit import OpenGit, Said, commit_written
 from flowgraph.development.commit_task import commit_task
-from flowgraph.development.land import land_item
 from flowgraph.development.release import release_trunk
 from flowgraph.development.remove_started import branch_removed
 from flowgraph.development.sync import sync_branch

@@ -12,10 +12,10 @@ from typing import Never
 
 import pytest
 
+from flowgraph.command.start_branch import BranchExistsError, check_branch_free
 from flowgraph.criterion import NO_COMMIT, make_scenario
 from flowgraph.development import SlugError
 from flowgraph.development.commit import OpenGit, WorkTree
-from flowgraph.development.start_branch import BranchExistsError, check_branch_free
 from flowgraph.feature import (
     FeatureNotFoundError,
     FeatureState,

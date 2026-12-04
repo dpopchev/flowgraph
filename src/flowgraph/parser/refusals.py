@@ -5,6 +5,7 @@ from flowgraph.about.through import AboutThroughError
 from flowgraph.brief.document import BriefFormatError
 from flowgraph.brief.not_named import NotNamedError
 from flowgraph.brief.path_scope import PathScopeError
+from flowgraph.command.start_branch import BranchExistsError
 from flowgraph.context import ContextBudgetError
 from flowgraph.criterion import (
     CommitError,
@@ -24,7 +25,6 @@ from flowgraph.development.overlap import FilesHeldError
 from flowgraph.development.parallel import ParallelError
 from flowgraph.development.release import ReleaseError
 from flowgraph.development.scope import NotOnMainError, OutOfScopeError
-from flowgraph.development.start_branch import BranchExistsError
 from flowgraph.development.sync import SyncError
 from flowgraph.development.task_check import CheckError, TaskCheckError
 from flowgraph.development.version import VersionError

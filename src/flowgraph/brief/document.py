@@ -11,8 +11,8 @@ import json
 from collections.abc import Iterable
 from typing import Any
 
+from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.brief.model import Brief, FeatureBrief
-from flowgraph.knowledge.list import KnowledgeEntry
 from flowgraph.knowledge.model import KnowledgeRow
 from flowgraph.record.store import KINDS
 from flowgraph.status.buckets import BUCKETS

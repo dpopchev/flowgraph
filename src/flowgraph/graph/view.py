@@ -14,11 +14,11 @@ the same bytes.
 import json
 from collections.abc import Iterable, Mapping
 
+from flowgraph.across.knowledge_list import KnowledgeEntry, collected
+from flowgraph.across.relation_depends import record_standing
 from flowgraph.feature import feature_bucket
-from flowgraph.knowledge.list import KnowledgeEntry, collected
 from flowgraph.parent import feature_id_text, parse_feature_id
 from flowgraph.record.store import Store
-from flowgraph.relation.depends import record_standing
 from flowgraph.status import rows_by_id
 from flowgraph.status.buckets import BUCKETS
 from flowgraph.task import TaskRow

@@ -1,8 +1,8 @@
-"""A term of the project: a node of the record with no flow, its commands and the terms asked.
+"""A term of the project: a node of the record with no flow.
 
 A term and its file are named here. Its commands and the terms a command names run on the store
-of a record, which reads a term through this package, so each is imported from its own module:
-item and about.
+of a record, which reads a term through this package, so they are flowgraph.across.term_item and
+flowgraph.across.term_about.
 """
 
 from flowgraph.term.model import (

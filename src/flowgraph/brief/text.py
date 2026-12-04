@@ -1,7 +1,7 @@
 """The text of the brief of a work item: the text of fgraph show, then its sections."""
 
+from flowgraph.across.knowledge_governed import governed_text
 from flowgraph.brief.model import Brief, FeatureBrief, Superseded, TermLine
-from flowgraph.knowledge.governed import governed_text
 from flowgraph.knowledge.model import about_text, governs_text
 from flowgraph.status.show import show_text
 

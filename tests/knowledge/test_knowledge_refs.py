@@ -4,14 +4,14 @@ from datetime import UTC, datetime
 
 import pytest
 
-from flowgraph.knowledge import KnowledgeRow
-from flowgraph.knowledge.list import (
+from flowgraph.across.knowledge_list import (
     KnowledgeEntry,
     decision_entries,
     entries_of,
     knowledge_text,
     superseded_by,
 )
+from flowgraph.knowledge import KnowledgeRow
 from flowgraph.work_item import WorkItemDetail
 
 pytestmark = pytest.mark.view

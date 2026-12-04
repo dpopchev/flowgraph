@@ -17,8 +17,8 @@ from flowgraph.about.links import (
     TouchedTask,
     Touching,
 )
+from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.brief.model import TermLine
-from flowgraph.knowledge.list import KnowledgeEntry
 from flowgraph.knowledge.model import KnowledgeRow
 
 pytestmark = pytest.mark.view

@@ -8,7 +8,7 @@ name a term. Pure: it reads plain data and changes nothing.
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
-from flowgraph.knowledge.list import KnowledgeEntry
+from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.term.model import Term
 
 # The relation of a term to what reaches it, spelled as fgraph graph spells its edges.

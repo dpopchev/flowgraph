@@ -8,6 +8,18 @@ import argparse
 from functools import partial
 from pathlib import Path
 
+from flowgraph.across.feature_item import (
+    add_feature_item,
+    complete_feature_item,
+    is_feature_id,
+    parent_named,
+)
+from flowgraph.across.knowledge_governed import governs_asked
+from flowgraph.across.knowledge_supersede import supersedes_asked
+from flowgraph.across.record_setting import set_setting, show_config, unset_setting
+from flowgraph.across.relation_depends import amends_asked, depends_asked, filed_during_asked
+from flowgraph.across.term_about import about_asked
+from flowgraph.across.term_item import add_term_item, relate_term_item
 from flowgraph.command.amend import amend_named
 from flowgraph.command.block import block_named, unblock_named
 from flowgraph.command.land import land_item
@@ -22,12 +34,6 @@ from flowgraph.development.commit_task import commit_task
 from flowgraph.development.release import release_trunk
 from flowgraph.development.remove_started import branch_removed
 from flowgraph.development.sync import sync_branch
-from flowgraph.feature.item import (
-    add_feature_item,
-    complete_feature_item,
-    is_feature_id,
-    parent_named,
-)
 from flowgraph.item.commands import (
     Written,
     add_item,
@@ -39,23 +45,17 @@ from flowgraph.item.hand import hand_item
 from flowgraph.item.moves import complete_item, start_item
 from flowgraph.item.progress import note_progress
 from flowgraph.knowledge import DECISION, DEVIATION, FINDING, make_mark
-from flowgraph.knowledge.governed import governs_asked
-from flowgraph.knowledge.supersede import supersedes_asked
 from flowgraph.parent import NO_CRITERION, parent_asked, realizes_asked
 from flowgraph.parser.checks import check_command
 from flowgraph.parser.start import start_named
 from flowgraph.parser.stated import criterion_added, decision_given, deviation_given
 from flowgraph.parser.views import view_said
 from flowgraph.record import Config, Now
-from flowgraph.record.setting import set_setting, show_config, unset_setting
 from flowgraph.record.store import Store
-from flowgraph.relation.depends import amends_asked, depends_asked, filed_during_asked
 from flowgraph.status import status_output, tops_asked, tops_of
 from flowgraph.status.next import start_limit, start_limit_of
 from flowgraph.status.terminal import Width
 from flowgraph.status.top import top_to_start
-from flowgraph.term.about import about_asked
-from flowgraph.term.item import add_term_item, relate_term_item
 from flowgraph.work_item import (
     Amendment,
     Complexity,

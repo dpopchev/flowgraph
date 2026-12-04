@@ -4,8 +4,8 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
+from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.brief.model import Superseded, superseded_since
-from flowgraph.knowledge.list import KnowledgeEntry
 from flowgraph.task.model import TaskRow
 
 pytestmark = pytest.mark.view

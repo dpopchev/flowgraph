@@ -2,8 +2,8 @@
 
 import pytest
 
+from flowgraph.across.record_setting import without_setting
 from flowgraph.record import ConfigError
-from flowgraph.record.setting import without_setting
 
 pytestmark = pytest.mark.model
 

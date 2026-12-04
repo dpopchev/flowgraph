@@ -12,10 +12,10 @@ is broken too: an amends of a work item that is not completed. It reads and writ
 from collections.abc import Callable, Mapping
 from pathlib import Path
 
+from flowgraph.across.knowledge_list import collected
 from flowgraph.feature.file import feature_file
 from flowgraph.graph.view import Edge, nodes_and_edges
 from flowgraph.item.id import parse_work_item_id_of_any_kind
-from flowgraph.knowledge.list import collected
 from flowgraph.parent import parse_feature_id
 from flowgraph.record.store import Store
 from flowgraph.status.buckets import COMPLETED_BUCKET

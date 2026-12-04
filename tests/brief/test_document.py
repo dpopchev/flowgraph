@@ -8,9 +8,9 @@ from typing import Any
 
 import pytest
 
+from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.brief.document import BriefFormatError, brief_json, chosen_brief_format
 from flowgraph.brief.model import Brief, FeatureBrief, Superseded, TermLine
-from flowgraph.knowledge.list import KnowledgeEntry
 from flowgraph.knowledge.model import KnowledgeRow
 from flowgraph.task.model import TaskRow
 from flowgraph.work_item.views import DependsRow, WorkItemDetail

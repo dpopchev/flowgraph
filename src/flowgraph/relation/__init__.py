@@ -1,8 +1,8 @@
 """The relations a work item names to other work items.
 
 The relations are named here. What a command asks of them runs on the store of a record, whose
-work items hold their relations through this package, so it is imported from its own module:
-depends. The check of the relations as the record is read is flowgraph.graph.read.
+work items hold their relations through this package, so it is flowgraph.across.relation_depends.
+The check of the relations as the record is read is flowgraph.graph.read.
 """
 
 from flowgraph.relation.model import (

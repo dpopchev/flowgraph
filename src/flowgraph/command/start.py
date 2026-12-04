@@ -12,6 +12,7 @@ from collections.abc import Callable
 from typing import assert_never
 
 from flowgraph import work_item
+from flowgraph.across.relation_depends import check_first_waits
 from flowgraph.development import make_slug, slug_of_title
 from flowgraph.development.driver import NO_COMPLEXITY, NoComplexityError, asks_complexity
 from flowgraph.development.limits import check_agent_limit, check_feature_started_limit
@@ -32,7 +33,6 @@ from flowgraph.parent import FeatureId, Standalone, feature_id_text, parse_featu
 from flowgraph.record import Config, Now
 from flowgraph.record.queue import queued
 from flowgraph.record.store import Store
-from flowgraph.relation.depends import check_first_waits
 from flowgraph.status import backlog_as_added, rows_under
 from flowgraph.task import BlockedError, NoTaskError, TaskId, completed_already
 from flowgraph.work_item import (

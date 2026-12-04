@@ -2,6 +2,12 @@
 
 from flowgraph.about.document import AboutFormatError
 from flowgraph.about.through import AboutThroughError
+from flowgraph.across.feature_item import OpenWorkItemError
+from flowgraph.across.knowledge_document import KnowledgeFormatError
+from flowgraph.across.knowledge_list import KindListedError
+from flowgraph.across.knowledge_supersede import LineRefError
+from flowgraph.across.relation_depends import StartWaitsError
+from flowgraph.across.term_item import TermExistsError
 from flowgraph.brief.document import BriefFormatError
 from flowgraph.brief.not_named import NotNamedError
 from flowgraph.brief.path_scope import PathScopeError
@@ -36,16 +42,12 @@ from flowgraph.feature import (
     FeatureNotFoundError,
     NoCriterionError,
 )
-from flowgraph.feature.item import OpenWorkItemError
 from flowgraph.goal.model import EmptyGoalError, GoalDriverError, GoalHoursError
 from flowgraph.graph import FormatError
 from flowgraph.graph.read import RelationReadError
 from flowgraph.item import UnwritableTextError
 from flowgraph.item.commands import ItemIdError
 from flowgraph.item.progress import ProgressLineError
-from flowgraph.knowledge.document import KnowledgeFormatError
-from flowgraph.knowledge.list import KindListedError
-from flowgraph.knowledge.supersede import LineRefError
 from flowgraph.parent import FeatureIdError, RealizesError
 from flowgraph.record import ConfigError
 from flowgraph.record.archive import ArchivedError
@@ -54,7 +56,6 @@ from flowgraph.record.lock import LockedError
 from flowgraph.record.queue import NotInBacklogError, SameItemError, UnderFeatureError
 from flowgraph.record.queue_file import QueueFileError, QueueMismatchError
 from flowgraph.relation import RelationError
-from flowgraph.relation.depends import StartWaitsError
 from flowgraph.status import PaceError, StatusFormatError
 from flowgraph.status.show_document import ShowFormatError
 from flowgraph.status.top import NothingToStartError
@@ -74,7 +75,6 @@ from flowgraph.task import (
     TaskRemovedError,
 )
 from flowgraph.term import TermError, TermFileError, TermMismatchError, TermNotFoundError
-from flowgraph.term.item import TermExistsError
 from flowgraph.work_item import (
     ComplexityError,
     DeviationError,

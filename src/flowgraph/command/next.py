@@ -12,6 +12,7 @@ work item do (`flowgraph.item.commands`).
 
 from typing import assert_never
 
+from flowgraph.across.relation_depends import StartWaitsError, check_start_waits
 from flowgraph.command.start import check_start_under_feature, first_in_backlog
 from flowgraph.development import SlugError
 from flowgraph.development.driver import NoComplexityError, check_complexity
@@ -30,7 +31,6 @@ from flowgraph.item.moves import start_item
 from flowgraph.parent import FeatureId, Standalone
 from flowgraph.record import Config, Now
 from flowgraph.record.store import Store
-from flowgraph.relation.depends import StartWaitsError, check_start_waits
 from flowgraph.task import BlockedError, NoTaskError
 from flowgraph.work_item import WorkItemId, work_item_id_text
 

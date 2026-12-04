@@ -1,7 +1,7 @@
 """What a work item in Backlog waits for: the ids it depends on that are not completed.
 
 Plain data read from the rows of the record, kept in one place for every view that lists it, and
-for the refusal of a start, through _waited_for of flowgraph.relation.depends (U-0022).
+for the refusal of a start, through _waited_for of flowgraph.across.relation_depends (U-0022).
 """
 
 from collections.abc import Mapping

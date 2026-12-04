@@ -6,10 +6,10 @@ Each runs on the store of a record, as the commands of a work item do (`flowgrap
 from dataclasses import dataclass, replace
 from datetime import datetime
 
+from flowgraph.across.knowledge_list import KnowledgeEntry, collected, newest_first
 from flowgraph.feature import feature_detail
 from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.id import id_spelled
-from flowgraph.knowledge.list import KnowledgeEntry, collected, newest_first
 from flowgraph.parent import parse_feature_id
 from flowgraph.record import Now
 from flowgraph.record.store import KINDS, Store

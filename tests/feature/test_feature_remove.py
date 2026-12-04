@@ -9,6 +9,7 @@ from typing import Never
 
 import pytest
 
+from flowgraph.across.feature_item import parent_named, show_feature_item
 from flowgraph.command.amend import FeatureAmendment, amended_feature
 from flowgraph.command.react import reacted
 from flowgraph.command.remove import remove_named
@@ -33,7 +34,6 @@ from flowgraph.feature import (
     unblocked_feature,
     write_feature,
 )
-from flowgraph.feature.item import parent_named, show_feature_item
 from flowgraph.feature.move import check_move
 from flowgraph.item.commands import Written
 from flowgraph.item.happened import FeatureRemoved

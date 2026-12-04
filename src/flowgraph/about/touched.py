@@ -9,8 +9,8 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 
 from flowgraph.about.document import entry_part
+from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.brief.model import named_paths
-from flowgraph.knowledge.list import KnowledgeEntry
 from flowgraph.status import BUCKETS
 from flowgraph.work_item import IN_PROGRESS, WorkItemRow
 

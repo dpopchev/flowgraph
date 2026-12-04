@@ -6,9 +6,9 @@ from typing import Any
 
 import pytest
 
-from flowgraph.knowledge.list import KnowledgeEntry
-from flowgraph.term.document import term_json
-from flowgraph.term.item import TermShown
+from flowgraph.across.knowledge_list import KnowledgeEntry
+from flowgraph.across.term_document import term_json
+from flowgraph.across.term_item import TermShown
 
 pytestmark = pytest.mark.view
 

@@ -1035,7 +1035,7 @@ its count and each linked item is one line, its id, its bucket and its title.
   the one line above. A file is read from the disk or from the lines that govern it, never
   from git. `--format json` prints `governed_by` (the nine keys of a line), `kind`
   (`file`), `path` and `terms` (`from`, `meaning`, `name`, `relation`). It is read by
-  `terms_reached` of `src/flowgraph/term/reach.py`, worded by `src/flowgraph/about/rules.py`
+  `terms_reached` of `src/flowgraph/across/term_reach.py`, worded by `src/flowgraph/about/rules.py`
   and asked through `src/flowgraph/about/through.py`. The reading of path-to-invariant
   resolution of the first pass is the one its Feature's open finding keeps.
 - The bound of the three questions (U-0041) is measured by `make bench`
@@ -1343,7 +1343,7 @@ The contract is that of the brief: keys sorted, an indent of two, a newline, `nu
 key that holds nothing and `[]` for an empty list, so two runs print the same bytes. The
 documents are written by `work_item_json` and `feature_json` of
 `src/flowgraph/status/show_document.py` and by `term_json` of
-`src/flowgraph/term/document.py`. `noted`, `on` and `added` are the full ISO time. A write
+`src/flowgraph/across/term_document.py`. `noted`, `on` and `added` are the full ISO time. A write
 and a refusal stay one line, never JSON (the decision of F-0018).
 
 - Work item (27 keys): `about`, `agent`, `amended_by`, `amends`, `bucket`, `commit`,
@@ -2986,7 +2986,7 @@ and its merge tool.
   (`no knowledge lines holding 'zzz' in the record`, or with a kind or a term asked
   too, `no decision lines about gate holding 'zzz' in the record`); a blank text is
   refused, exit 2, `search is empty`. The search is one filter of the entries,
-  holding of `src/flowgraph/knowledge/list.py`, applied before the list is narrowed
+  holding of `src/flowgraph/across/knowledge_list.py`, applied before the list is narrowed
   and ordered (S-0146).
   `fgraph knowledge --live` lists the live lines alone, the last noted first, each as
   the list writes it, with its ref and its mark; the default stays every line. What is
@@ -3004,8 +3004,8 @@ and its merge tool.
   indent of two, a newline, the same bytes on two runs. Any other format is refused,
   exit 2, before the record is read, naming both:
   `--format 'xml' is not text or json, the two formats of knowledge`. Both formats read
-  one list, `listed_knowledge` of `src/flowgraph/knowledge/list.py`; the document is
-  `knowledge_json` of `src/flowgraph/knowledge/document.py`. fgraph cuts it to no
+  one list, `listed_knowledge` of `src/flowgraph/across/knowledge_list.py`; the document is
+  `knowledge_json` of `src/flowgraph/across/knowledge_document.py`. fgraph cuts it to no
   length. A SessionStart hook runs `fgraph context` (S-0183, the decision of 2026-11-30):
   it prints the text of `fgraph status`, then the open questions, the live lines marked
   open, newest first, each one line of at most 150 characters (a longer line is cut to its
@@ -3986,7 +3986,7 @@ development too.
   tree it is written, held to `main` no more than any write but the start of
   a work item. `fgraph config show` writes nothing and runs anywhere.
 - A key is taken back to its default by `fgraph config unset KEY`
-  (`unset_setting`, `src/flowgraph/record/setting.py`): it removes the key
+  (`unset_setting`, `src/flowgraph/across/record_setting.py`): it removes the key
   from `config.toml`, and a table left with no key with it, so the key reads
   as its default, and says `unset development.gate = none`, the key with the
   value it is back to. `development.parallel` and `development.gate` have no
@@ -4002,7 +4002,7 @@ development too.
   `src/flowgraph/record/config.py`): plain data by table, a key left out left out,
   apart from the configuration, which holds a value for every key. A set
   loads the settings whole, sets one key by a function that returns them and
-  saves them whole (`src/flowgraph/record/setting.py`), where each key is listed
+  saves them whole (`src/flowgraph/across/record_setting.py`), where each key is listed
   once with what it takes and the value a configuration holds under it.
 
 Who writes what with the development on, so that two branches never change

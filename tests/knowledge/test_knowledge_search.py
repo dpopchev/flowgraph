@@ -4,14 +4,14 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from flowgraph.criterion import EmptyPartError
-from flowgraph.knowledge.list import (
+from flowgraph.across.knowledge_list import (
     KnowledgeEntry,
     holding,
     knowledge_text,
     newest_first,
     sought,
 )
+from flowgraph.criterion import EmptyPartError
 
 pytestmark = pytest.mark.view
 

@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+from flowgraph.across.knowledge_list import collected, live_entries, newest_first
+from flowgraph.across.relation_depends import bucketed
 from flowgraph.brief.document import JSON, brief_json, chosen_brief_format
 from flowgraph.brief.model import Brief, FeatureBrief, TermLine, governing, superseded_since
 from flowgraph.brief.not_named import (
@@ -14,10 +16,8 @@ from flowgraph.brief.text import brief_text
 from flowgraph.development.commit import OpenGit, Said, kept_in
 from flowgraph.feature import feature_bucket, feature_detail
 from flowgraph.item.id import parse_work_item_id_of_any_kind
-from flowgraph.knowledge.list import collected, live_entries, newest_first
 from flowgraph.parent import parse_feature_id
 from flowgraph.record.store import Store
-from flowgraph.relation.depends import bucketed
 from flowgraph.status import rows_under
 from flowgraph.work_item import IN_PROGRESS, WorkItemId, work_item_id_text
 

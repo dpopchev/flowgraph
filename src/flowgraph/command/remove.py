@@ -10,6 +10,7 @@ record, as the commands of a work item do (`flowgraph.item.commands`).
 from datetime import datetime
 from typing import assert_never
 
+from flowgraph.across.relation_depends import superseded_by_asked
 from flowgraph.feature import Feature, removed_feature
 from flowgraph.item.commands import MESSAGE, Written, remove_item
 from flowgraph.item.happened import FeatureRemoved
@@ -19,7 +20,6 @@ from flowgraph.parent import FeatureId, feature_id_text
 from flowgraph.record import Now
 from flowgraph.record.store import Store
 from flowgraph.relation import RelationError
-from flowgraph.relation.depends import superseded_by_asked
 from flowgraph.status import rows_under
 from flowgraph.task import (
     BlockedError,

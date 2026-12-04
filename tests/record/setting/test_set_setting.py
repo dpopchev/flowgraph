@@ -2,10 +2,10 @@
 
 import pytest
 
+from flowgraph.across.record_setting import set_setting
 from flowgraph.item.commands import Written
 from flowgraph.record import ConfigError, Settings, make_config
 from flowgraph.record.config import CONFIG
-from flowgraph.record.setting import set_setting
 
 pytestmark = pytest.mark.command
 

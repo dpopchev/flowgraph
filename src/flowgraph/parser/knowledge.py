@@ -2,7 +2,7 @@
 
 import argparse
 
-from flowgraph.knowledge.document import JSON, TEXT
+from flowgraph.across.knowledge_document import JSON, TEXT
 from flowgraph.parser.base import Commands, new_command
 
 # The summary of note, the help of its ID and of its --progress, each too long for its call.

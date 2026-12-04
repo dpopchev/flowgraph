@@ -8,9 +8,9 @@ each work item a view lists, and refuses the start of a work item that still wai
 from collections.abc import Sequence
 from dataclasses import replace
 
+from flowgraph.across.knowledge_supersede import superseded_rows
 from flowgraph.feature.realizes import realized_text
 from flowgraph.item.id import ItemIdError, parse_item_id, parse_work_item_id_of_any_kind
-from flowgraph.knowledge.supersede import superseded_rows
 from flowgraph.parent import NONE
 from flowgraph.record.store import Store
 from flowgraph.relation.model import (

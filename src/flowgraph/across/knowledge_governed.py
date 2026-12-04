@@ -8,9 +8,9 @@ written.
 from collections.abc import Sequence
 from pathlib import Path
 
+from flowgraph.across.knowledge_list import KnowledgeEntry, collected, newest_first
 from flowgraph.criterion import said
 from flowgraph.development.commit import OpenGit, WorkTree
-from flowgraph.knowledge.list import KnowledgeEntry, collected, newest_first
 from flowgraph.record.store import Store
 
 

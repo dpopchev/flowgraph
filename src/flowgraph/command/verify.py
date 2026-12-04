@@ -8,8 +8,8 @@ record, as the commands of a work item do (`flowgraph.item.commands`).
 from typing import assert_never
 
 from flowgraph import work_item
+from flowgraph.across.feature_item import parent_named
 from flowgraph.feature import FeatureRemovedError
-from flowgraph.feature.item import parent_named
 from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.happened import ClosingAnsweredNo
 from flowgraph.item.id import parse_work_item_id_of_any_kind

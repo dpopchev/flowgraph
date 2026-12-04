@@ -4,9 +4,9 @@ from datetime import UTC, datetime
 
 import pytest
 
-from flowgraph.knowledge.list import KnowledgeEntry
+from flowgraph.across.knowledge_list import KnowledgeEntry
+from flowgraph.across.term_reach import TermReached, terms_reached
 from flowgraph.term import Term
-from flowgraph.term.reach import TermReached, terms_reached
 
 pytestmark = pytest.mark.view
 

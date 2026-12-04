@@ -10,7 +10,7 @@ from pathlib import Path
 from flowgraph.development.commit import OpenGit, Said, WorkTree
 from flowgraph.development.named_files import files_not_named
 from flowgraph.development.scope import scope_of
-from flowgraph.record.store import KINDS, Store
+from flowgraph.store.store import KINDS, Store
 from flowgraph.task import TaskRow
 from flowgraph.work_item import STARTED, work_item_id_text
 

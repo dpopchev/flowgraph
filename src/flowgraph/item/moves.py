@@ -22,7 +22,7 @@ from flowgraph.item.commands import MESSAGE, ToBranch, Written
 from flowgraph.item.happened import WorkItemCompleted
 from flowgraph.item.id import parse_item_id
 from flowgraph.record import DEVELOPMENT_ENABLED, Config, Now
-from flowgraph.record.store import KINDS, Store
+from flowgraph.store.store import KINDS, Store
 from flowgraph.task import TaskId, task_id_text
 from flowgraph.work_item import WorkItemId, parse_work_item_id, work_item_id_text
 from flowgraph.work_item.agent import NO_AGENT, AgentError, make_agent

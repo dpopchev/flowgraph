@@ -19,9 +19,9 @@ from flowgraph.across.relation_depends import record_standing
 from flowgraph.across.term_reach import terms_reached
 from flowgraph.development.commit import OpenGit
 from flowgraph.item.id import ItemIdError, id_spelled, parse_shown_id
-from flowgraph.record.store import KINDS, Store
 from flowgraph.relation import waits_through
 from flowgraph.status import rows_by_id
+from flowgraph.store.store import KINDS, Store
 from flowgraph.term import is_term_name
 from flowgraph.work_item import WorkItemId
 

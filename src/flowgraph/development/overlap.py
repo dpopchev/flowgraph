@@ -10,7 +10,7 @@ from collections.abc import Iterable
 
 from flowgraph.development.named_files import OUT_OF_BOUNDS, path_words
 from flowgraph.item.commands import BACKLOG, ItemIdError, parse_item_id
-from flowgraph.record.store import KINDS, Store
+from flowgraph.store.store import KINDS, Store
 from flowgraph.task import TaskId, TaskRow
 from flowgraph.work_item import IN_PROGRESS, WorkItemId, WorkItemRow, work_item_id_text
 

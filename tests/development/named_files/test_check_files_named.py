@@ -15,7 +15,7 @@ from flowgraph.development.commit import WorkTree
 from flowgraph.development.named_files import FilesNotNamedError, check_files_named
 from flowgraph.record import Config, make_config
 from flowgraph.record.queue import make_queue
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.story import STORY, make_story_id
 from flowgraph.task import make_task, make_task_id
 from flowgraph.work_item import (

@@ -12,8 +12,8 @@ from flowgraph.about.links import FileLinks, TouchedTask, Touching
 from flowgraph.across.knowledge_governed import governing, placed
 from flowgraph.development.commit import OpenGit
 from flowgraph.item.id import ItemIdError
-from flowgraph.record.store import Store
 from flowgraph.status import COMPLETED, rows_by_id
+from flowgraph.store.store import Store
 from flowgraph.work_item import WorkItemRow
 
 # Whether a commit changed the file asked about.

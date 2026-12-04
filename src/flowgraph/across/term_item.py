@@ -12,8 +12,8 @@ from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.id import id_spelled
 from flowgraph.parent import parse_feature_id
 from flowgraph.record import Now
-from flowgraph.record.store import KINDS, Store
 from flowgraph.relation import Standing, closes_cycle
+from flowgraph.store.store import KINDS, Store
 from flowgraph.term.model import TermError, make_term, named_by, relate
 from flowgraph.term.process import TermOf, term_of
 from flowgraph.work_item import parse_work_item_id

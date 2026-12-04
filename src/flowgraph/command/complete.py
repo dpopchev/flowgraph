@@ -19,8 +19,8 @@ from flowgraph.feature import (
     completed_feature,
 )
 from flowgraph.parent import FeatureId, Standalone
-from flowgraph.record.store import Store
 from flowgraph.status import rows_under
+from flowgraph.store.store import Store
 from flowgraph.work_item import CompletedWorkItem
 
 

@@ -8,7 +8,7 @@ import pytest
 from flowgraph.development.branch_age import aged, older_than
 from flowgraph.record import make_config
 from flowgraph.record.layers import NO_MAX, Development, MaxDays
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.story import STORY
 from flowgraph.work_item import WorkItemRow
 

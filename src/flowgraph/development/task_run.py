@@ -7,7 +7,7 @@ from flowgraph.development.gate import RunGate
 from flowgraph.development.scope import worktree_of_item
 from flowgraph.development.task_check import check_task_passes
 from flowgraph.item.moves import load_holder
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.task import (
     StartedTask,
     TaskIdError,

@@ -18,8 +18,8 @@ from flowgraph.item.id import parse_moved_id
 from flowgraph.item.moves import block_item, unblock_item
 from flowgraph.parent import FeatureId, feature_id_text
 from flowgraph.record import Config, Now
-from flowgraph.record.store import Store
 from flowgraph.status import rows_by_id
+from flowgraph.store.store import Store
 from flowgraph.task import TaskId
 from flowgraph.work_item import IN_PROGRESS, WorkItemId, work_item_id_text
 

@@ -20,7 +20,7 @@ from flowgraph.development.scope import worktree_of_item
 from flowgraph.development.task_check import TaskCheckError
 from flowgraph.item.moves import load_holder
 from flowgraph.record import Config
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.task import (
     Guard,
     NoCheck,

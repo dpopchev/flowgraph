@@ -10,7 +10,7 @@ from typing import assert_never
 
 from flowgraph.record import Now
 from flowgraph.record.layers import BranchMax, Development, MaxDays, NoMax, age_text, branched
-from flowgraph.record.store import FindKindRows, Store
+from flowgraph.store.store import FindKindRows, Store
 from flowgraph.work_item import IN_PROGRESS, Kind, WorkItemRow
 
 

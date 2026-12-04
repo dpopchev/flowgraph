@@ -57,7 +57,7 @@ from flowgraph.record import (
     Mode,
     Now,
 )
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.work_item import WorkItemId, work_item_id_text
 
 # A commit that stands for the merge commit while the complete is only checked.

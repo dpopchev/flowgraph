@@ -14,7 +14,7 @@ from flowgraph.item.moves import complete_item
 from flowgraph.parent import FeatureId, make_feature_id
 from flowgraph.record import make_config
 from flowgraph.record.queue import make_queue
-from flowgraph.record.store import FeatureStore, Store
+from flowgraph.store.store import FeatureStore, Store
 from flowgraph.story import STORY, make_story_id
 from flowgraph.task import OpenTaskError, make_task, make_task_id
 from flowgraph.work_item import (

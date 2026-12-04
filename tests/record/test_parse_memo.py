@@ -11,7 +11,7 @@ import pytest
 from flowgraph.cli import run
 from flowgraph.parent import parse_feature_id
 from flowgraph.record.parse_memo import Parse, make_memo
-from flowgraph.record.store import open_files
+from flowgraph.store.store import open_files
 from flowgraph.story import STORY
 from flowgraph.term import read_term
 from flowgraph.work_item import parse_work_item_id

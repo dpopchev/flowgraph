@@ -27,7 +27,7 @@ from flowgraph.development.task_run import check_task_run
 from flowgraph.development.task_scope import check_task_in_worktree
 from flowgraph.item.id import is_task_id
 from flowgraph.record import CONFIG, Config
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.work_item.agent import check_agent_taken
 
 

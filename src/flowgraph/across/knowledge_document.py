@@ -11,7 +11,7 @@ from typing import Any
 
 from flowgraph.across.knowledge_list import KnowledgeEntry, listed_knowledge, show_knowledge
 from flowgraph.knowledge.model import knowledge_fields
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 
 # The two formats of knowledge; the first is the default.
 TEXT = "text"

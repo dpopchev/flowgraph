@@ -59,11 +59,11 @@ from flowgraph.record import (
 from flowgraph.record.init import MakeDir, RemoveDir
 from flowgraph.record.lock import LockRecord
 from flowgraph.record.parse_memo import make_memo
-from flowgraph.record.store import OpenStore, Store, open_files
 from flowgraph.status.document import JSON
 from flowgraph.status.terminal import Height, Width, no_terminal
 from flowgraph.status.timed import timed
 from flowgraph.status.watch import Wait
+from flowgraph.store.store import OpenStore, Store, open_files
 from flowgraph.watch_shell import Write, watch_frames
 
 __all__ = ["Store", "open_files", "open_git", "read_config", "record_named", "run", "run_gate"]

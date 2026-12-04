@@ -2,9 +2,9 @@
 
 from flowgraph.across.knowledge_list import knowledge_text, listed_knowledge
 from flowgraph.context.model import context_text, make_budget
-from flowgraph.record.store import Store
 from flowgraph.status import Tops, status_item
 from flowgraph.status.next import StartLimit
+from flowgraph.store.store import Store
 
 # The characters a question is cut to, its three dots included.
 WIDTH = 150

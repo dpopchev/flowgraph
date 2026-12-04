@@ -20,7 +20,7 @@ import pytest
 
 from flowgraph.cli import open_files, run
 from flowgraph.record.lock import lock_files
-from flowgraph.record.store import OpenStore, Store
+from flowgraph.store.store import OpenStore, Store
 
 pytestmark = pytest.mark.functional
 

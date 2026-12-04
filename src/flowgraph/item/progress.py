@@ -8,7 +8,7 @@ from flowgraph.item.id import parse_moved_id
 from flowgraph.item.moves import load_holder
 from flowgraph.parent import FeatureId, feature_id_text
 from flowgraph.record import Now
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.task import TaskId, task_id_text
 from flowgraph.work_item import (
     WorkItemId,

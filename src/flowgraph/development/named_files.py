@@ -14,7 +14,7 @@ from flowgraph.criterion import CommitError, make_commit
 from flowgraph.development.commit import OpenGit
 from flowgraph.item.moves import load_holder
 from flowgraph.record import Config
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.task import StartedTask, TaskIdError, TaskNotFoundError, parse_task_id, task_id_text
 from flowgraph.work_item import BlockedWorkItem
 

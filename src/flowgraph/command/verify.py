@@ -15,7 +15,7 @@ from flowgraph.item.happened import ClosingAnsweredNo
 from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.parent import STANDALONE, FeatureId, Parent, Standalone, feature_id_text
 from flowgraph.record import Now
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.task import CompletedAlreadyError
 from flowgraph.work_item import NotVerifiableError, WorkItemId, WorkItemIdError, work_item_id_text
 from flowgraph.work_item.verification import TAKES

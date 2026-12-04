@@ -17,10 +17,10 @@ from flowgraph.feature import (
 )
 from flowgraph.parent import feature_id_text, parse_feature_id
 from flowgraph.record.queue import queued
-from flowgraph.record.store import Store
 from flowgraph.status.buckets import BACKLOG_BUCKET
 from flowgraph.status.rows import COMPLETED, backlog_as_added
 from flowgraph.status.under import in_show_order
+from flowgraph.store.store import Store
 from flowgraph.work_item import IN_PROGRESS, WorkItemId, WorkItemRow
 
 # The row of a Feature with the time that places it in its bucket.

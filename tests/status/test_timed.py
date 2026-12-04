@@ -5,8 +5,8 @@ from typing import Never
 
 import pytest
 
-from flowgraph.record.store import Store
 from flowgraph.status.timed import timed
+from flowgraph.store.store import Store
 from flowgraph.story import STORY
 from flowgraph.work_item import FlowTimes, WorkItemRow
 

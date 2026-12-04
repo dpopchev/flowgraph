@@ -26,8 +26,8 @@ from flowgraph.knowledge import KnowledgeLine
 from flowgraph.parent import NO_CRITERION, STANDALONE, FeatureId, Parent, Realizes
 from flowgraph.record import Now
 from flowgraph.record.queue import placed_text, reorder
-from flowgraph.record.store import Store
 from flowgraph.status import BACKLOG, COMPLETED, STARTED, find_backlog, status_item
+from flowgraph.store.store import Store
 from flowgraph.task import task_id_text
 from flowgraph.work_item import Complexity, Kind, WorkItemId, work_item_id_text
 from flowgraph.work_item.slug import Slug

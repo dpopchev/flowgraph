@@ -10,7 +10,7 @@ from pathlib import Path
 
 from flowgraph.criterion.model import Scenario
 from flowgraph.knowledge.model import DECISION, KnowledgeLine, make_knowledge_line
-from flowgraph.record.store import Store, open_files
+from flowgraph.store.store import Store, open_files
 from flowgraph.story import STORY
 from flowgraph.task.id import make_task_id
 from flowgraph.task.model import make_task

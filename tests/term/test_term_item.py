@@ -17,7 +17,7 @@ from flowgraph.criterion import EmptyPartError
 from flowgraph.development.scope import OutOfScopeError, Scope, within
 from flowgraph.item.commands import Written
 from flowgraph.record.queue import make_queue
-from flowgraph.record.store import Store, TermStore
+from flowgraph.store.store import Store, TermStore
 from flowgraph.story import make_story_id
 from flowgraph.term import Term, TermError, TermNotFoundError, make_term, relate
 

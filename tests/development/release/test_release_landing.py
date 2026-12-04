@@ -13,8 +13,8 @@ from flowgraph.development import GitError
 from flowgraph.development.commit import ReleaseSteps, WorkTree
 from flowgraph.development.release import release_landing
 from flowgraph.record import Config, make_config
-from flowgraph.record.store import Store
 from flowgraph.spike import SPIKE
+from flowgraph.store.store import Store
 from flowgraph.story import STORY
 from flowgraph.upkeep import UPKEEP
 from flowgraph.work_item import Kind, WorkItemRow

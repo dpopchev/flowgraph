@@ -6,7 +6,7 @@ The rows are read under their id by kind and then by number; the Backlog is in t
 from collections.abc import Mapping
 
 from flowgraph.parent import FeatureId, feature_id_text
-from flowgraph.record.store import KINDS, Store
+from flowgraph.store.store import KINDS, Store
 from flowgraph.work_item import WorkItemId, WorkItemRow, parse_work_item_id
 
 # The state of a row in Backlog, as the record writes it.

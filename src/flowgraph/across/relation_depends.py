@@ -12,7 +12,6 @@ from flowgraph.across.knowledge_supersede import superseded_rows
 from flowgraph.feature.realizes import realized_text
 from flowgraph.item.id import ItemIdError, parse_item_id, parse_work_item_id_of_any_kind
 from flowgraph.parent import NONE
-from flowgraph.record.store import Store
 from flowgraph.relation.model import (
     RelationError,
     Standing,
@@ -24,6 +23,7 @@ from flowgraph.relation.model import (
 )
 from flowgraph.status import APART, BUCKETS, COMPLETED, rows_by_id
 from flowgraph.status.waits import waits_for
+from flowgraph.store.store import Store
 from flowgraph.task import TaskId
 from flowgraph.work_item import (
     DependsRow,

@@ -7,7 +7,7 @@ import pytest
 
 from flowgraph.across.term_item import show_term, term_shown, term_text
 from flowgraph.record.queue import make_queue
-from flowgraph.record.store import Store, TermStore
+from flowgraph.store.store import Store, TermStore
 from flowgraph.term import Term, TermNotFoundError, make_term, relate
 
 pytestmark = pytest.mark.view

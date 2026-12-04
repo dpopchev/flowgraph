@@ -5,8 +5,8 @@ from typing import Never
 import pytest
 
 from flowgraph.across.feature_item import show_any_item
-from flowgraph.record.store import FeatureStore, Store, TermStore
 from flowgraph.status.show_document import ShowFormatError
+from flowgraph.store.store import FeatureStore, Store, TermStore
 
 pytestmark = pytest.mark.view
 

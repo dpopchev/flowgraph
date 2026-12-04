@@ -10,7 +10,7 @@ from typing import Never
 import pytest
 
 from flowgraph.development.overlap import FilesHeldError, check_files_free, shared_files
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.story import STORY
 from flowgraph.task import TaskRow
 from flowgraph.work_item import Kind, WorkItemRow

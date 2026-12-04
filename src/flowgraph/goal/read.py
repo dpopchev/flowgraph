@@ -10,8 +10,8 @@ from flowgraph.goal.model import (
 from flowgraph.parent import parse_feature_id
 from flowgraph.record.layers import Development
 from flowgraph.record.queue import queued
-from flowgraph.record.store import Store
 from flowgraph.status import backlog_as_added, rows_under
+from flowgraph.store.store import Store
 
 
 def goal_output(feature: str, hours: str, store: Store, development: Development) -> str:

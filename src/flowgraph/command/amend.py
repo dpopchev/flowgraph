@@ -30,7 +30,7 @@ from flowgraph.item.commands import MESSAGE, Written, amend_item
 from flowgraph.item.id import is_task_id, parse_amended_id
 from flowgraph.knowledge import KnowledgeLine
 from flowgraph.parent import feature_id_text, parse_feature_id
-from flowgraph.record.store import Store
+from flowgraph.store.store import Store
 from flowgraph.task import completed_already
 from flowgraph.work_item import (
     Amendment,

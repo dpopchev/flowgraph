@@ -19,7 +19,7 @@ from flowgraph.feature import (
 from flowgraph.item.commands import Written
 from flowgraph.parent import STANDALONE, FeatureId, FeatureIdError, make_feature_id
 from flowgraph.record.queue import Queue, make_queue
-from flowgraph.record.store import NO_FEATURES, FeatureStore, Store
+from flowgraph.store.store import NO_FEATURES, FeatureStore, Store
 from flowgraph.story import STORY, make_story_id
 from flowgraph.task import CompletedAlreadyError
 from flowgraph.upkeep import UPKEEP, make_upkeep_id

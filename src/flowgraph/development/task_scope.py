@@ -13,7 +13,7 @@ from flowgraph.development.scope import (
     scope_in,
     worktree_of_item,
 )
-from flowgraph.record.store import KINDS, Store
+from flowgraph.store.store import KINDS, Store
 from flowgraph.task import TaskIdError, parse_task_id, task_id_text
 from flowgraph.work_item import IN_PROGRESS, WorkItemId, parse_work_item_id, work_item_id_text
 

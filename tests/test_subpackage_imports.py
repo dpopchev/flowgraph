@@ -19,8 +19,6 @@ PACKAGE = Path(__file__).parents[1] / "src" / "flowgraph"
 # a cut removes its pair here.
 PAIRS_LEFT: frozenset[tuple[str, str]] = frozenset(
     {
-        ("feature", "record"),
-        ("record", "term"),
         ("record", "work_item"),
     }
 )

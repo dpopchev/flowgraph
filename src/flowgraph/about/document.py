@@ -19,7 +19,7 @@ from flowgraph.about.links import (
 )
 from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.knowledge.model import KnowledgeRow, knowledge_fields
-from flowgraph.record.store import KINDS
+from flowgraph.store.store import KINDS
 
 # The two formats of about; the first is the default.
 TEXT = "text"

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from flowgraph.record.store import open_files
+from flowgraph.store.store import open_files
 from flowgraph.story import STORY
 from flowgraph.work_item import WorkItemRow
 from tests.bench.synthetic import Questions, synthetic_record

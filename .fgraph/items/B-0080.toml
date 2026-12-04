@@ -8,3 +8,12 @@ filed_during = "U-0037"
 [criterion]
 observed = "a started, blocked or completed work item file holding no Task, read on main at 90178b12, raises NoTaskError 'S-0001 has no Task to start with', not WorkItemFileError naming the file: the except list of read_work_item (src/flowgraph/work_item/file.py:181-195) lacks NoTaskError, while a file with two started Tasks is refused naming the file (found by read-only subagent opus-u0037 on 2026-12-04)"
 expected = "the read refuses such a file with WorkItemFileError naming the file, as it refuses one with two started Tasks"
+
+[[tasks]]
+id = "T-1068"
+state = "backlog"
+title = "Add a test to tests/work_item/test_work_item_file.py for a started file holding no Task -> its refusal naming the file, under a strict xfail"
+description = "One file: tests/work_item/test_work_item_file.py (232 lines), no source change. Model: test_a_completed_file_that_holds_a_task_in_backlog_is_refused_naming_it (grep -n 'holds_a_task_in_backlog' tests/work_item/test_work_item_file.py): write_work_item(tmp_path, HALF), read the file with tomllib, set held['tasks'] = [], write it back with tomli_w. Test: with pytest.raises(WorkItemFileError, match=r'CH-0001\\.toml holds no Chore'): read_work_item(tmp_path, make_work_item_id(CHORE, 1)); one assert (the raises). XFAIL = pytest.mark.xfail(strict=True, reason='B-0080: a file holding no Task is read with a NoTaskError, not a refusal naming the file'), written as @XFAIL on that test; the module's pytestmark stays edge. Red first: before the change the check exits 1 on its grep; under --runxfail the test fails on NoTaskError raised, not WorkItemFileError (if it fails on another error, stop and say which). Existing tests: the others stay and pass. Out of bounds: every file under src/, every other test, the docs."
+check = "uv run pytest tests/work_item/test_work_item_file.py -q -p no:cacheprovider && grep -q xfail tests/work_item/test_work_item_file.py"
+expected_output = "changed: tests/work_item/test_work_item_file.py states that read_work_item of a file of a started Chore whose tasks were emptied raises WorkItemFileError matching CH-0001.toml holds no Chore; the test carries a strict xfail naming B-0080"
+created = 2026-12-04 17:40:53+00:00

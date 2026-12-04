@@ -49,3 +49,8 @@ kind = "finding"
 text = "From the draft of U-0063 by read-only subagent opus-u0063 of 2026-12-04: src/flowgraph/record/store.py is the one governed path of the record near the packages these Upkeeps move; once U-0065 moves it, the standing line that governs it names a moved path and is superseded by a line naming the new one. Q-0006 probed U-0064 and U-0065 with the name view for the VIEW subpackage; their drafts are checked again against the name settled for U-0063."
 noted = 2026-12-04 10:44:15+00:00
 mark = "open"
+
+[[progress]]
+text = "red: exit 1 -- PAIRS_LEFT cut to record/work_item; tests/test_subpackage_imports.py 1 failed, 3 passed (feature/record and record/term still import both ways). 119 files import flowgraph.record.store, every one named by the brief."
+noted = 2026-12-04 15:25:51+00:00
+task = "T-1056"

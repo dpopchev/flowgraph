@@ -1,9 +1,11 @@
 id = "B-0084"
-state = "backlog"
+state = "removed"
 title = "fgraph show of a Feature counts a criterion met while a work item realizing it is still in backlog"
 description = "Seen by the coordinator on 2026-12-04 in fgraph show F-0032. rules/planning.md: a broken-down criterion holds once every nested leaf is verified. Its Tasks are written when it is ordered."
 complexity = "low"
 created = 2026-12-04 15:36:30+00:00
+removed = 2026-12-04 17:53:54+00:00
+reason = "removed on the word of the developer of 2026-12-04 (agree group 1): not a defect -- that one completed work item is enough when several realize a criterion is the rule docs/domain-model.md and docs/reference.md state and tests/feature/test_feature_criteria.py and tests/functional/test_criteria_met.py hold (found by read-only drafter sonnet-b0083), and the rule is not reversed; its first-draft Tasks T-1070 to T-1072 go with it"
 filed_during = "U-0065"
 
 [criterion]

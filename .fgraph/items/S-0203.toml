@@ -2,6 +2,10 @@ id = "S-0203"
 state = "backlog"
 title = "Raise the keys of .fgraph/config.toml fgraph writes from those set to every one, each unset key at its default commented out with what it is for"
 description = "From the developer's request of 2026-12-01 (inbox note, item 9): fgraph config init or just init always prints the whole .fgraph/config.toml with the default values commented out, with instructions on what they are for. Its Tasks are written when it is ordered."
+about = [
+    "configuration",
+    "record",
+]
 complexity = "medium"
 created = 2026-12-01 16:05:01+00:00
 

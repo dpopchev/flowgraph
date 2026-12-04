@@ -1,5 +1,5 @@
 id = "U-0034"
-state = "blocked"
+state = "started"
 title = "Cut the near-literal copies of the start, the complete and the remove among the work item, the Feature and the Task from five pairs to none"
 description = "Phase 3, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0030). Its Tasks are written before its Feature starts."
 parent = "F-0030"
@@ -7,9 +7,6 @@ realizes = 3
 complexity = "medium"
 created = 2026-11-25 08:55:17+00:00
 started = 2026-12-03 23:05:31+00:00
-since = 2026-12-03 23:05:50+00:00
-reason = "started by the landing of U-0033 on 2026-12-04; the developer said that day to complete the work items in progress then (U-0033, U-0019, U-0037) first, and U-0037 changes src/flowgraph/work_item/moves.py, which U-0034 changes too; its first-pass Tasks are reviewed against main once U-0037 lands"
-waiting_on = "U-0037"
 depends_on = [
     "U-0033",
 ]

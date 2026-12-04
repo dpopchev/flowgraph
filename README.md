@@ -165,7 +165,8 @@ them, the entrypoint.
 | `development/` | branch, commits, scope, gate and the checks of a landing                                    |
 | `feature/`     | the Feature, its states, moves and views                                                    |
 | `graph/`       | the nodes and edges of a record as one document, and the check of its relations at the read |
-| `item/`        | an item's file, ids and commands by id                                                      |
+| `held/`        | the shapes of an item file: its tables, the times it holds, its refusal                     |
+| `item/`        | an item's ids and commands by id                                                            |
 | `knowledge/`   | the findings, decisions and deviations                                                      |
 | `mcp/`         | the tools of fgraph served over stdio                                                       |
 | `parent/`      | the Feature a work item is under, or none                                                   |
@@ -182,7 +183,7 @@ them, the entrypoint.
 
 The imports are acyclic per module (pyright, `reportImportCycles`), and
 `make check` refuses two subpackages that import each other beyond the pairs
-left to cut, named in `tests/test_subpackage_imports.py` (U-0019): 6 on
+left to cut, named in `tests/test_subpackage_imports.py` (U-0019): 3 on
 2026-12-04.
 
 ## License

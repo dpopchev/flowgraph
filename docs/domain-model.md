@@ -3586,7 +3586,7 @@ and its merge tool.
   which the command line decodes with surrogateescape -- is refused at the
   write, before any file is made: exit 2, `fgraph: error: <path>:
   'a t\udcfftle' cannot be written as UTF-8`, the file as it was and no `.tmp`
-  file beside it (B-0042, `UnwritableTextError` of `src/flowgraph/item/file.py`).
+  file beside it (B-0042, `UnwritableTextError` of `src/flowgraph/held/file.py`).
   Before it the command ended in a traceback and left `<id>.toml.tmp`.
 - A file of a work item, of a Feature or the queue that holds none of them
   -- no TOML, a commit that is no sha, two started Tasks, the criterion of
@@ -3613,7 +3613,7 @@ and its merge tool.
   validator, `title is 3 in the state backlog: Input should be a valid
   string`; never the lines of the validator nor its link to errors.pydantic.dev,
   as before 2026-11-24. The words are `file_refusal` of
-  `src/flowgraph/item/file_refusal.py`, the shape of the refusal of a
+  `src/flowgraph/held/file_refusal.py`, the shape of the refusal of a
   `config.toml`.
 - Each time of a file -- created, started, since, completed, removed, noted,
   the `on` of verified, the added of a term -- is read with its offset. A

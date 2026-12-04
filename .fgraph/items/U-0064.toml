@@ -5,6 +5,9 @@ description = "The family VALUE of the answer of Q-0006 (its decision and progre
 parent = "F-0032"
 complexity = "medium"
 created = 2026-12-04 09:48:42+00:00
+depends_on = [
+    "U-0063",
+]
 
 [criterion]
 given = "main after the views moved, where the shapes of an item file (item/file, file_refusal, held_time, task_file and the exports of item/__init__) live in item and item/work_item, feature/item and item/record import each other"

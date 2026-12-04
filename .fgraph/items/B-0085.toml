@@ -44,16 +44,13 @@ commit = "cd44aedd2688de32c6d283c5860bf43774977548"
 
 [[tasks]]
 id = "T-1087"
-state = "blocked"
+state = "started"
 title = "Update docs/reference.md, docs/domain-model.md and docs/agents.md to say config_set refuses development.approver, development.gate and delivery.push"
 description = "Change docs/reference.md, docs/domain-model.md and docs/agents.md only; plain ASCII; find each passage by grep, never by line number; no source or test change. Keep the words `config_set refuses development.approver, development.gate and delivery.push` whole on one line in docs/reference.md and in docs/domain-model.md, `HeldKey` whole on a line in docs/domain-model.md, and `refuses development.approver, development.gate and delivery.push` on the line of docs/agents.md: the check greps them. Read src/flowgraph/mcp/record.py first. docs/reference.md: grep -n 'config_show lists the' docs/reference.md finds the sentence of S-0186 (config_show lists the configuration and config_set sets one key, each called on main); after it add: config_set refuses development.approver, development.gate and delivery.push, the keys that hold a word of the developer, and answers `refused: KEY is the developer's to set; run fgraph config set KEY VALUE yourself`; the developer sets them with fgraph config set. docs/domain-model.md: grep -n 'S-0186 adds four tools' docs/domain-model.md finds the paragraph; after its sentence `No tool takes an approval.` add that config_set refuses development.approver, development.gate and delivery.push the same way, the keys of HeldKey of src/flowgraph/mcp/record.py, a fourth key being one more member, and its one line is a tool error. docs/agents.md: grep -n 'mcp__fgraph__config_set' docs/agents.md finds one line; make it: set one key of the configuration; it refuses development.approver, development.gate and delivery.push, the developer's to set. Out of bounds: README.md and every file but these three."
 check = "grep -q 'config_set refuses development.approver, development.gate and delivery.push' docs/reference.md && grep -q 'config_set refuses development.approver, development.gate and delivery.push' docs/domain-model.md && grep -q 'HeldKey' docs/domain-model.md && grep -q 'refuses development.approver, development.gate and delivery.push' docs/agents.md"
 expected_output = "changed: docs/reference.md and docs/domain-model.md, in the passages on the tools of an agent, say config_set refuses development.approver, development.gate and delivery.push, which the developer sets with fgraph config set, and give the one line of the refusal; docs/domain-model.md names HeldKey of src/flowgraph/mcp/record.py; docs/agents.md says it on the line of mcp__fgraph__config_set"
 created = 2026-12-04 17:42:40+00:00
 started = 2026-12-04 20:23:23+00:00
-since = 2026-12-04 21:05:26+00:00
-reason = "make check exits 2 in the lane: 9 failures outside the files of B-0085 (8 tests that need a directory outside any git work tree -- the suite TMPDIR beside the checkout lies under /home/dimitar, a git work tree -- and tests/functional/test_mcp_note.py::test_a_decision_governing_a_file_is_read_back_governing_it, refused on mark); and 3 E501 lint errors in tests/functional/test_mcp_record_held.py, fixed in the worktree and left uncommitted; the commit of T-1087 is made (49f29cf9)"
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1149"

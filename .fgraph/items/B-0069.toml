@@ -2,6 +2,9 @@ id = "B-0069"
 state = "backlog"
 title = "Cut the outputs of an earlier smoke run make smoke leaves beside a failing one from every one to none"
 description = "Found by the lane sonnet-s0179 at the hand-back of S-0179 on 2026-12-02. Its Tasks are written when it is ordered."
+about = [
+    "gate",
+]
 complexity = "low"
 created = 2026-12-02 12:08:31+00:00
 filed_during = "S-0179"

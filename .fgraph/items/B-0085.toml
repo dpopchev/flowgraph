@@ -56,13 +56,15 @@ commit = "49f29cf915a94a5ebdc284ee71002ab0e93ff4db"
 
 [[tasks]]
 id = "T-1149"
-state = "started"
+state = "completed"
 title = "Wrap the three long lines of tests/functional/test_mcp_record_held.py -> make lint passes on it"
 description = "Filed by the coordinator on 2026-12-04 from the hand-back of haiku-b0085: make check of B-0085 found 3 E501 in tests/functional/test_mcp_record_held.py, the output of T-1085 (completed), so its fix is a Task of its own. One file: tests/functional/test_mcp_record_held.py. Red first: the uncommitted lint fix in the worktree is put back first (git -C WORKTREE checkout -- tests/functional/test_mcp_record_held.py), so the check is seen failing on E501; then wrap the three lines (the module docstring and the messages of call()) so ruff check and ruff format --check pass; nothing the tests assert changes. Out of bounds: every other file."
 check = "uv run ruff check tests/functional/test_mcp_record_held.py && uv run ruff format --check tests/functional/test_mcp_record_held.py && uv run pytest tests/functional/test_mcp_record_held.py -q -p no:cacheprovider"
 expected_output = "changed: tests/functional/test_mcp_record_held.py holds no line over the length ruff allows (the module docstring and the messages of call()), its tests unchanged in what they assert"
 created = 2026-12-04 21:06:30+00:00
 started = 2026-12-04 21:07:12+00:00
+completed = 2026-12-04 21:26:44+00:00
+commit = "8c4e2989638353835e1f2c223fd972953de48548"
 
 [[knowledge]]
 kind = "finding"

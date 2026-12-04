@@ -9,7 +9,7 @@ refuses it: nothing is read unless the development is on and its mode is branch.
 from pathlib import Path
 from typing import assert_never
 
-from flowgraph.development.branch import branch_of, make_slug, slug_of_title
+from flowgraph.development.branch import branch_of
 from flowgraph.development.commit import OpenGit, WorkTree
 from flowgraph.feature import (
     BlockedFeature,
@@ -34,6 +34,7 @@ from flowgraph.work_item import (
     WorkItemState,
     work_item_id_text,
 )
+from flowgraph.work_item.slug import make_slug, slug_of_title
 
 # The refusal of a start whose branch is there, with what is named and the branch.
 BRANCH_THERE = (

@@ -8,15 +8,12 @@ commit, land, way, parallel, scope, worktrees and release.
 
 from flowgraph.development.branch import (
     MAIN,
-    Slug,
-    SlugError,
     branch_of,
     check_slug_branched,
-    make_slug,
-    slug_of_title,
 )
 from flowgraph.development.gate import GateError, RunGate, check_gate, run_gate
 from flowgraph.development.git import GitError
+from flowgraph.work_item.slug import Slug, SlugError, make_slug, slug_of_title
 
 __all__ = [
     "MAIN",

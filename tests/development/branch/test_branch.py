@@ -6,13 +6,11 @@ import pytest
 
 from flowgraph.development.branch import (
     Branch,
-    SlugError,
     branch_of,
     check_slug_branched,
-    make_slug,
-    slug_of_title,
 )
 from flowgraph.work_item import make_kind, make_work_item_id
+from flowgraph.work_item.slug import SlugError, make_slug, slug_of_title
 
 pytestmark = pytest.mark.model
 

@@ -20,7 +20,6 @@ PACKAGE = Path(__file__).parents[1] / "src" / "flowgraph"
 PAIRS_LEFT: frozenset[tuple[str, str]] = frozenset(
     {
         ("development", "feature"),
-        ("development", "item"),
         ("feature", "item"),
         ("feature", "knowledge"),
         ("feature", "record"),

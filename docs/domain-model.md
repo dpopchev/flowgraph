@@ -3155,7 +3155,7 @@ and its merge tool.
   completion turns into an `Answer`, the hypothesis with its decision and its
   yes or no. Each
   kind keeps only its kind, its id functions and those names; the kinds are
-  listed once, in `src/flowgraph/record/store.py`.
+  listed once, in `src/flowgraph/store/store.py`.
 - An amend rewrites the parts of the criterion the work item has: `--given`,
   `--when` and `--then`, `--observed` and `--expected`, or `--hypothesis`. A
   part of another form is refused.
@@ -3579,7 +3579,7 @@ and its merge tool.
   `NoFeatureStoreError`, `NoTermStoreError` and `NoSettingsStoreError` are
   contracts no record reaches: a kind is made once from constants at import
   (`src/flowgraph/work_item/id.py`), and `open_files` of
-  `src/flowgraph/record/store.py`, the store `main()` gives `run()`, keeps the
+  `src/flowgraph/store/store.py`, the store `main()` gives `run()`, keeps the
   Features, the terms and the settings of its record, so a store built
   without them is one a test builds.
 - A text UTF-8 cannot encode -- an argument holding a byte that is no UTF-8,

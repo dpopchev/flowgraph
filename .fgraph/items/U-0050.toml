@@ -22,3 +22,9 @@ description = "A step, no behavior change. Two files. (1) src/flowgraph/status/s
 check = "! grep -q '_canonical, _task' src/flowgraph/status/show_task.py && grep -q '^def task_part' src/flowgraph/status/show_document.py && grep -q '^def canonical_text' src/flowgraph/status/show_document.py && ! grep -rqE 'show_document import .*\\b_' --include='*.py' src tests && uv run pytest tests/status/test_show_task.py tests/status/test_show_document.py tests/feature/test_show_any_item.py tests/functional/test_show_task.py tests/functional/test_show_json.py tests/test_subpackage_imports.py -q -p no:cacheprovider && make lines && uv run pyright"
 expected_output = "changed: src/flowgraph/status/show_document.py defines task_part (was _task) and canonical_text (was _canonical), each used by work_item_json and feature_json there; src/flowgraph/status/show_task.py imports task_part and canonical_text; no module imports a name of show_document.py that starts with an underscore; fgraph show T-nnnn and fgraph show S-nnnn print the same text and JSON bytes"
 created = 2026-12-04 17:44:41+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "First-draft Tasks U-0050, drafted on 2026-12-04 by read-only subagent sonnet-u0050 on the word of the developer of 2026-12-04 (populate first draft tasks), filed as drafted and not reviewed: reviewed before the lane of U-0050 starts. Complexity proposed by the draft: low. Assumptions of the draft, each for the developer to keep or change: (1) The two private names become task_part and canonical_text (public, in the module that holds them); the item names no new words, and these say what each returns. (2) No new test: no test can fail for a rename, so pyright and the structural grep gate it, as the existing tests of fgraph show hold the printed bytes."
+noted = 2026-12-04 17:44:42+00:00
+mark = "open"

@@ -7,7 +7,7 @@ from datetime import UTC, datetime, timedelta, timezone
 import pytest
 from pydantic import BaseModel, ValidationError
 
-from flowgraph.item import HeldTime, NoOffsetError
+from flowgraph.held.held_time import HeldTime, NoOffsetError
 
 pytestmark = pytest.mark.edge
 

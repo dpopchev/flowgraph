@@ -45,7 +45,7 @@ from flowgraph.feature import (
 from flowgraph.goal.model import EmptyGoalError, GoalDriverError, GoalHoursError
 from flowgraph.graph import FormatError
 from flowgraph.graph.read import RelationReadError
-from flowgraph.item import UnwritableTextError
+from flowgraph.held import UnwritableTextError
 from flowgraph.item.commands import ItemIdError
 from flowgraph.item.progress import ProgressLineError
 from flowgraph.parent import FeatureIdError, RealizesError

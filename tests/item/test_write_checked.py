@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from flowgraph.item import UnwritableTextError, write_checked
+from flowgraph.held import UnwritableTextError, write_checked
 
 pytestmark = pytest.mark.edge
 

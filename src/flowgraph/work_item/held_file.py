@@ -9,7 +9,7 @@ from typing import Annotated, Literal, assert_never
 
 from pydantic import BaseModel, ConfigDict, Field, PositiveInt, TypeAdapter
 
-from flowgraph.item import (
+from flowgraph.held import (
     AnyCriterionFile,
     DoneTask,
     HeldTask,

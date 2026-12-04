@@ -5,7 +5,7 @@ A table holds the text and the time noted, and the id of its Task as written whe
 
 from pydantic import BaseModel, ConfigDict
 
-from flowgraph.item import HeldTime
+from flowgraph.held import HeldTime
 from flowgraph.task import parse_task_id, task_id_text
 from flowgraph.work_item.progress import ProgressLine, make_progress_line
 

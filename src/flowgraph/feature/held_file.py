@@ -4,7 +4,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
-from flowgraph.item import HeldTime, KnowledgeFile
+from flowgraph.held import HeldTime, KnowledgeFile
 
 
 class FeatureFile(BaseModel):

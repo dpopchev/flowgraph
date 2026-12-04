@@ -28,5 +28,18 @@ class FeatureStarted:
     agent: Handed
 
 
+@dataclass(frozen=True)
+class FeatureRemoved:
+    """A Feature the write removed for that reason at that time.
+
+    It is begun when it was started or blocked, so a completed work item of it stays.
+    """
+
+    feature: FeatureId
+    reason: str
+    on: datetime
+    begun: bool
+
+
 # What a write did that another aggregate reacts to.
-Happened = WorkItemCompleted | FeatureStarted
+Happened = WorkItemCompleted | FeatureStarted | FeatureRemoved

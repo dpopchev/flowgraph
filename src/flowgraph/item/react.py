@@ -3,7 +3,8 @@
 A move saves its own aggregate alone and says in `Written.happened` what it did; reacted runs
 what each of those values asks of another aggregate, in the same write and before its commit:
 the completion of a work item completes its Feature when it is the last of it, else starts the
-next work item of that Feature; the start of a Feature starts its first work item.
+next work item of that Feature; the start of a Feature starts its first work item and the
+removal of a Feature removes its work items in Backlog.
 """
 
 from typing import assert_never
@@ -12,8 +13,9 @@ from flowgraph import work_item
 from flowgraph.feature import CompletedFeature
 from flowgraph.feature.complete import completed_with
 from flowgraph.feature.next import NOT_STARTED, next_of, start_next
+from flowgraph.feature.remove import removed_under
 from flowgraph.item.commands import MESSAGE, Written
-from flowgraph.item.happened import FeatureStarted, WorkItemCompleted
+from flowgraph.item.happened import FeatureRemoved, FeatureStarted, WorkItemCompleted
 from flowgraph.item.moves import at_evidence
 from flowgraph.parent import feature_id_text
 from flowgraph.record import Config, Now
@@ -82,6 +84,22 @@ def _first_started(started: FeatureStarted, store: Store) -> None:
         raise
 
 
+def _removed_with_feature(removed: FeatureRemoved, store: Store) -> None:
+    """Save each work item in Backlog of the Feature removed with it.
+
+    A failure puts every file of the record back, the Feature the move saved included, and is
+    raised.
+    """
+    try:
+        for gone in removed_under(
+            removed.feature, removed.reason, removed.on, removed.begun, store
+        ):
+            store.save_work_item(gone)
+    except Exception:
+        store.restore_files()
+        raise
+
+
 def reacted(written: Written, store: Store, now: Now, config: Config) -> Written:
     """React to each value the write says happened, in order; what the write then says.
 
@@ -94,6 +112,8 @@ def reacted(written: Written, store: Store, now: Now, config: Config) -> Written
                 written = _completion_reacted(written, done, store, now, config)
             case FeatureStarted() as started:
                 _first_started(started, store)
+            case FeatureRemoved() as removed:
+                _removed_with_feature(removed, store)
             case _ as unreachable:
                 assert_never(unreachable)
     return written

@@ -1,6 +1,7 @@
 """The reactions to a write: a completion completes its Feature or starts its next work item.
 
-The start of a Feature starts its first work item.
+The start of a Feature starts its first work item; the removal of a Feature removes its work
+items in Backlog.
 """
 
 from collections.abc import Sequence
@@ -14,7 +15,7 @@ from flowgraph.development import make_slug
 from flowgraph.development.scope import OutOfScopeError
 from flowgraph.feature import FeatureState, completed_feature, make_feature, started_feature
 from flowgraph.item.commands import ToBranch, Written
-from flowgraph.item.happened import FeatureStarted, WorkItemCompleted
+from flowgraph.item.happened import FeatureRemoved, FeatureStarted, WorkItemCompleted
 from flowgraph.item.react import reacted
 from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
 from flowgraph.record import make_config
@@ -253,3 +254,31 @@ def test_the_first_work_item_is_handed_to_the_agent_the_start_names() -> None:
 
 def test_a_feature_started_leaves_the_write_as_it_is() -> None:
     assert react([story(3)], feature_start()) == feature_start()
+
+
+def feature_removal() -> Written:
+    """What the removal of F-0001 says, as the move returns it."""
+    return Written(
+        "removed F-0001\n",
+        "chore: remove F-0001 in the record",
+        happened=(FeatureRemoved(F1, "filed by mistake", DAY[7], False),),
+    )
+
+
+def test_a_feature_removed_saves_each_work_item_of_it_in_backlog_removed_with_it() -> None:
+    saved_items: list[WorkItemState] = []
+    react([story(1), story(3), story(4, STANDALONE)], feature_removal(), saved_items=saved_items)
+    assert saved_items == [
+        removed_work_item(story(1), "filed by mistake", DAY[7]),
+        removed_work_item(story(3), "filed by mistake", DAY[7]),
+    ]
+
+
+def test_a_work_item_of_a_removed_feature_removed_before_is_not_saved_again() -> None:
+    saved_items: list[WorkItemState] = []
+    react([removed(1), story(3)], feature_removal(), saved_items=saved_items)
+    assert saved_items == [removed_work_item(story(3), "filed by mistake", DAY[7])]
+
+
+def test_a_feature_removed_leaves_the_write_as_it_is() -> None:
+    assert react([story(1), story(3)], feature_removal()) == feature_removal()

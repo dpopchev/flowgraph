@@ -4,6 +4,10 @@ title = "Raise the headings of the buckets fgraph watch writes as words from non
 description = "From the developer's request of 2026-12-01 (inbox note, item 6). Its Tasks are written when it is ordered."
 parent = "F-0043"
 realizes = 3
+about = [
+    "frame",
+    "bucket",
+]
 complexity = "low"
 created = 2026-12-01 16:04:50+00:00
 

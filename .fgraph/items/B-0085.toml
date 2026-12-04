@@ -19,3 +19,9 @@ kind = "finding"
 text = "Open, for the developer, from the inbox note 2026-12-01-claude-config-set-approver: which way -- the tool config_set refuses the keys that hold a word of the developer and serves the rest (leading, the expected of this item), or fgraph mcp serves no config_set at all and config_show alone. Not decided; decided when the item is ordered."
 noted = 2026-12-04 17:32:16+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Open, from the inbox note 2026-12-01-claude-config-set-approver: whether any key besides development.approver guards a word of the developer, as delivery.push or delivery.tag. Not checked."
+noted = 2026-12-04 17:32:17+00:00
+mark = "open"

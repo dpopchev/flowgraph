@@ -22,3 +22,9 @@ description = "git mv; no test content changes. Probed on main (read-only): the 
 check = "test -f tests/held/test_file_refusal.py && test -f tests/held/test_held_time.py && test -f tests/held/test_write_checked.py && ! test -e tests/item/file_refusal/test_file_refusal.py && ! test -e tests/item/test_held_time.py && ! test -e tests/item/test_write_checked.py && env TMPDIR=/tmp uv run pytest tests/held -q -p no:cacheprovider"
 expected_output = "moved: tests/item/file_refusal/test_file_refusal.py, tests/item/test_held_time.py and tests/item/test_write_checked.py to tests/held/test_file_refusal.py, tests/held/test_held_time.py and tests/held/test_write_checked.py, content unchanged"
 created = 2026-12-04 17:41:23+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "First-draft Tasks U-0068, drafted on 2026-12-04 by read-only subagent sonnet-u0060 on the word of the developer of 2026-12-04 (populate first draft tasks), filed as drafted and not reviewed: reviewed before the lane of U-0068 starts. Complexity proposed by the draft: low. Assumptions of the draft, each for the developer to keep or change: (1) The target is flat, tests/held/test_<name>.py (the file_refusal folder level of tests/item/file_refusal is dropped), as the item says 'in tests/held'. (2) Only three test files import flowgraph.held (grep over tests), and no test of held/file.py or held/task_file.py other than test_write_checked.py exists; no further test is moved. Stale in the item against main on 2026-12-04: (1) src/flowgraph/held now also holds file.py and task_file.py (moved by U-0064, not only the shapes the item's title implies); the Given's three test places still hold the only tests importing flowgraph.held, so the item still reads true."
+noted = 2026-12-04 17:41:24+00:00
+mark = "open"

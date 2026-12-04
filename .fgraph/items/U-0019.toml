@@ -1,6 +1,6 @@
 id = "U-0019"
 state = "blocked"
-title = "Cut the import cycles between the subpackages of src/flowgraph from several to none"
+title = "Cut the pairs of subpackages of src/flowgraph that import each other from nineteen to sixteen, make check holding the pairs left"
 description = "Found during T-0322 of U-0010 on 2026-11-22, under the burn of the goal; filed at the end of the queue and not burned. The imports are acyclic per module and not per subpackage: record.store imports feature, term and work_item while their command modules import the store; item.commands imports development.branch while development.commit, land and scope import item.commands; term.item imports knowledge.list, which imports term.about. So the __init__.py of feature, development, record, knowledge, relation, term and item names their lower modules alone, and the modules that run on the store are imported by their module path. Naming feature.complete in feature/__init__.py makes pyright report the cycle. Its Tasks are written when it is ordered."
 parent = "F-0032"
 realizes = 3
@@ -15,7 +15,7 @@ filed_during = "U-0010"
 [criterion]
 given = "main, where pyright reports no import cycle between modules and the store of the record imports feature, term and work_item while their command modules import the store"
 when = "make check runs with a check of the imports taken per subpackage"
-then = "it still passes, with no subpackage importing one that imports it back, and every command of fgraph prints what it printed before"
+then = "it still passes, refusing two subpackages that import each other beyond the sixteen pairs left in tests/test_subpackage_imports.py, and every command of fgraph prints what it printed before"
 
 [[tasks]]
 id = "T-0832"
@@ -63,3 +63,8 @@ kind = "finding"
 text = "Open at the review of its first-pass Tasks, from their draft of 2026-11-25: (1) After these four Tasks 17 of the 19 pairs remain (development and record, graph and relation cut). The Then, no subpackage importing one that imports it back, needs either more Tasks or a break-down of the criterion 3 of F-0032 into interim work items, each a step that cuts named pairs and shortens PAIRS_LEFT; the coordinator asks the developer. (2) The pairs that remain are the hard ones: record/store.py builds the Store from bug, feature, spike, story, term, upkeep and work_item, which import the Store back (four pairs); work_item/ imports knowledge and relation from work_item/model.py; item/ and feature/ import each other through item/commands.py (feature.move, feature.realizes) and item/verify.py even after U-0038 drops the import of feature.complete by item/moves.py. Cutting the Store pairs is a design (the Store built in cli.py, or its kinds injected) that may want a Spike of its own. (3) The measurement of 2026-11-25 says 12 of 15 subpackages in one cycle; on main at 9509fe30 the drafter's read finds 22 subpackages (mcp/ added by S-0157), 14 in one strongly connected component (graph and status besides the twelve), 19 pairs. The first Task lists the pairs it finds on the day. (4) Where init_record goes: parser/ (the Task's reading, as the shell of the command line, imported by cli.py alone) or development/ (beside commit_written, which it calls). Both cut the pair; parser/ is in no pair today. (5) U-0019 held no complexity; high is given for the whole Then (19 pairs), the four Tasks being a medium first slice."
 noted = 2026-11-25 10:54:05+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "deviation"
+text = "The developer said on 2026-12-04 (shrink), on the review of read-only subagent sonnet-u0019 against main at 59d4129b: its four Tasks cut 3 of the 19 pairs of subpackages that import each other (development and record, graph and relation, relation and term) and the 16 left are a design of the order of the subpackages, so U-0019 cuts 19 to 16 and holds the 16 in tests/test_subpackage_imports.py; criterion 3 of F-0032 (no pair left) moves to a final Upkeep under F-0032, after an Upkeep moving Slug out of development and a Spike on the order."
+noted = 2026-12-04 04:39:11+00:00

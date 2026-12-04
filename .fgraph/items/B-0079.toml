@@ -1,8 +1,11 @@
 id = "B-0079"
-state = "backlog"
+state = "removed"
 title = "Cut the tests make check fails in the worktree of a started work item from 31 failed and 60 errors to none"
 complexity = "medium"
 created = 2026-12-04 07:32:27+00:00
+removed = 2026-12-04 17:53:52+00:00
+reason = "removed on the word of the developer of 2026-12-04 (agree group 1): a duplicate of B-0078 -- its own findings put the cause in the git repository at /home/dimitar that encloses the TMPDIR of the run, not in the worktree of a started work item (TMPDIR=/tmp make check passed in the same worktree, 6919 passed); the check of the second Task of B-0078 runs the tests it names, so nothing of it is left once B-0078 lands"
+superseded_by = "B-0078"
 filed_during = "U-0039"
 
 [criterion]

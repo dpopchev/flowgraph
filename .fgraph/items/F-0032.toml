@@ -34,3 +34,8 @@ noted = 2026-12-03 20:19:34+00:00
 kind = "decision"
 text = "The developer said on 2026-12-04: complete every work item in progress now -- U-0033, U-0019 and U-0037. U-0019 runs once its Tasks are reviewed and agreed and no lane changes a file it changes, no longer after U-0038 and U-0039 (superseding the order of the decision of 2026-12-03, small-first, for U-0019 alone); U-0038 and U-0039 are reviewed against main again when they start."
 noted = 2026-12-03 22:37:35+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer said on 2026-12-04 (agree-both): the answer of Q-0006 is taken. The pairs left after U-0058 are cut by four Upkeeps, one per family, in the order Q-0006 probed: U-0062 COMMAND (development/feature), U-0063 VIEW (eight pairs), U-0064 VALUE (three pairs), U-0065 STORE (three pairs), each depending on the one before, U-0062 on U-0058, and U-0059, which realizes criterion 3, now on U-0065. The names of the new subpackages (command, view, held, store) are provisional, settled when each is ordered. U-0058 runs first with its Task T-1042 as drafted by sonnet-u0058."
+noted = 2026-12-04 09:48:59+00:00

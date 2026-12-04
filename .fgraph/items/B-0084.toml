@@ -9,3 +9,12 @@ filed_during = "U-0065"
 [criterion]
 observed = "fgraph show F-0032 on 2026-12-04 prints criterion 3 as met (met 4 of 4) while it is realized by U-0019 (completed) and U-0059 (backlog)"
 expected = "a criterion realized by several work items is met only once every one of them is verified, so F-0032 shows criterion 3 open and met 3 of 4"
+
+[[tasks]]
+id = "T-1070"
+state = "backlog"
+title = "Flip the test of two stories on one criterion in tests/functional/test_criteria_met.py -> one completed and one in backlog is not met, under a strict xfail"
+description = "One file: tests/functional/test_criteria_met.py (196 lines), no source change. grep -n 'one_completed_meets_it' finds test_two_stories_on_one_criterion_are_both_listed_and_one_completed_meets_it: rename it test_two_stories_on_one_criterion_one_completed_and_one_in_backlog_do_not_meet_it, keep its arrangement (S-0001 completed by COMPLETIONS, S-0002 stays in backlog) and change its assert to criteria(tmp_path)[1] == '  1  not met  a first criterion  S-0001, S-0002'. XFAIL = pytest.mark.xfail(strict=True, reason='B-0084: one completed work item meets a criterion that others realize'), @XFAIL on it. Red first: under --runxfail the test fails on 'met' against 'not met'; before the change the check exits 1 on its grep. Existing tests: the others of the file stay and pass (test_a_criterion_realized_by_a_completed_story_is_met_in_show has one realizer). Out of bounds: every file under src/, tests/feature/, the docs."
+check = "uv run pytest tests/functional/test_criteria_met.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_criteria_met.py"
+expected_output = "changed: tests/functional/test_criteria_met.py states that fgraph show of a Feature whose criterion 1 is realized by S-0001, completed, and S-0002, in backlog, prints the line '  1  not met  a first criterion  S-0001, S-0002'; the test carries a strict xfail naming B-0084"
+created = 2026-12-04 17:40:57+00:00

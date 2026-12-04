@@ -10,6 +10,15 @@ given = "a developer whose machine runs in the zone Europe/Sofia"
 when = "they read a time fgraph prints: a frame of watch, a note, a status"
 then = "every time is in UTC and says so, so none reads as a local time"
 
+[[tasks]]
+id = "T-1079"
+state = "backlog"
+title = "Add tests/functional/test_dates_utc.py, failing on the criterion of S-0197: a day fgraph prints says UTC"
+description = "One new file, no source change. Model: tests/functional/test_note_finding.py (its Outcome, fgraph helper on a faked Store, NOW = datetime(2026, 1, 1, tzinfo=UTC), ADD_STORY and NOTE); pytestmark = pytest.mark.functional; one assert per test. XFAIL = pytest.mark.xfail(strict=True, reason='S-0197: a day fgraph prints says no zone'). Red tests under XFAIL: (1) show S-0001 after the note ends with 'Tasks (0)\\nKnowledge (1)\\n  finding  2026-01-01 UTC  the file holds it\\n'; (2) a second test with the clock NOW = datetime(2026, 1, 1, 23, 30, tzinfo=timezone(timedelta(hours=-2))) (a note made with a stored offset) lists 2026-01-02 UTC (the day is taken in UTC); (3) fgraph knowledge on that record lists the line with 2026-01-01 UTC (read tests/functional/test_knowledge_command.py for how knowledge is run on a faked or real record and copy its helper; if no faked Store serves it, use a real record in tmp_path as that file does). Guard, no mark: the frame of watch is unchanged (tests/status/test_frame.py already holds it: do not add). See each marked test fail under --runxfail on the missing UTC word. Existing tests: none changes in this Task. Out of bounds: every file under src/, every other test file, README.md, docs/."
+check = "uv run pytest tests/functional/test_dates_utc.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_dates_utc.py"
+expected_output = "created: tests/functional/test_dates_utc.py states that fgraph show of a work item with a finding noted lists the line as `finding  2026-01-01 UTC  <text>` and that fgraph knowledge lists its line with the day then UTC; each red test carries a strict xfail naming S-0197"
+created = 2026-12-04 17:41:53+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open from the request of 2026-12-01: which times mislead today -- a frame of watch already prints UTC with +00:00; the wish read as every time fgraph prints in UTC with its zone said; the other reading is the local time of the developer with its zone. Which times to cover (notes, status, show, watch) is open too."

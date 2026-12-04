@@ -1,4 +1,4 @@
-"""The criterion of B-0085: config_set of fgraph mcp refuses the keys that hold a word of the developer.
+"""The criterion of B-0085: config_set of fgraph mcp refuses keys holding a word of the developer.
 
 Run end to end as a real process, `fgraph mcp`, given on its stdin the messages of an agent session
 on a record whose held keys the developer set. The refusal is read back as a tool error and the
@@ -109,10 +109,16 @@ def messages(record: Path) -> str:
             },
         },
         {"jsonrpc": "2.0", "method": "notifications/initialized"},
-        call(2, "config_set", {"directory": directory, "key": "development.approver", "value": "agent"}),
+        call(
+            2,
+            "config_set",
+            {"directory": directory, "key": "development.approver", "value": "agent"},
+        ),
         call(3, "config_set", {"directory": directory, "key": "development.gate", "value": "none"}),
         call(4, "config_set", {"directory": directory, "key": "delivery.push", "value": "false"}),
-        call(5, "config_set", {"directory": directory, "key": "development.parallel", "value": "3"}),
+        call(
+            5, "config_set", {"directory": directory, "key": "development.parallel", "value": "3"}
+        ),
         call(6, "config_show", {"directory": directory}),
     )
     return "".join(json.dumps(message) + "\n" for message in sent)

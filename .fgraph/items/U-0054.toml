@@ -4,6 +4,7 @@ title = "Cut the statements of what a work item waits for that src/flowgraph/bri
 description = "Found at the review of the Tasks of U-0022 on 2026-12-03 (its open finding of 2026-11-25, point 2): a third statement of the rule, outside the two U-0022 makes one. It differs for a work item not in Backlog, so whether fgraph brief of a started work item keeps listing what it waits for is decided when it is ordered. Its Tasks are written when it is ordered."
 about = [
     "work-item",
+    "brief",
 ]
 complexity = "low"
 created = 2026-12-03 13:52:42+00:00

@@ -1,0 +1,15 @@
+id = "S-0211"
+state = "backlog"
+title = "Raise the terms a session reads with their relations in one JSON answer, of fgraph terms --format json and of the tool terms of fgraph mcp, from none to every one"
+description = "From the inbox note 2026-12-01-claude-mcp-terms of the session of ~/.claude, filed on 2026-12-04 on the word of the developer (file). The note asked for an open Finding on S-0187 when it was ordered; S-0187 was completed on 2026-12-02 (ea385f8d) with the thinnest reading -- the tool terms gives the text fgraph terms prints, and fgraph terms gained no --format json -- so it is filed as a Story that amends it. Seen on main at cfab9a2f on 2026-12-04: fgraph terms --format json exits 2, unrecognized arguments: --format json; the tool terms answers text, a term and its meaning a line, no relation. Why, from the note: a session of ~/.claude plans from the vocabulary through the MCP tools alone (rules/planning.md, The record) and proposes a missing domain word as a Spike; one call must give it the whole vocabulary with the relations, with no fgraph show TERM per term; the pick of the developer there of 2026-12-01 (mcp-terms) was to wait for this tool and not point the rule at the CLI. Broken there: the criterion run of B-0031 in ~/.claude, a session planning a story on overdue invoices that called knowledge, about and show, never the terms, and used late fee as plain wording. Constraints of the note: the tool is read-only, takes directory as every tool does, in the checkout of main or the worktree of a work item; nothing is asked about adding terms or relations -- add_term and relate stay as they are. Data of the note: about 1 to 100 terms per record, name unique, read at the start of every planning turn. Its unknown, whether terms might ship before S-0185, is moot: both are completed. No Task yet: drafted when the item is ordered."
+about = [
+    "term",
+]
+complexity = "medium"
+created = 2026-12-04 17:32:09+00:00
+amends = "S-0187"
+
+[criterion]
+given = "a record holding the term invoice and the term credit note, credit note is-a invoice, and fgraph mcp served"
+when = "a session calls the tool terms, or runs fgraph terms --format json"
+then = "it reads one JSON list, each term with its name, its means, its kinds (is-a) and its parts (part-of), as [{\"name\": \"credit note\", \"means\": \"an invoice that refunds an earlier one\", \"kinds\": [\"invoice\"], \"parts\": []}, {\"name\": \"invoice\", \"means\": \"a bill issued to a customer for goods or services\", \"kinds\": [], \"parts\": []}], and [] for a record with no term"

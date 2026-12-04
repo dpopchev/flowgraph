@@ -1,5 +1,5 @@
 id = "B-0083"
-state = "backlog"
+state = "started"
 title = "Cut the files fgraph brief --not-named and fgraph commit judge apart, one counted as named and the other not, from those U-0062 met to none"
 about = [
     "brief",
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-04 10:33:52+00:00
+started = 2026-12-04 20:33:29+00:00
+agent = "haiku-b0083"
 filed_during = "U-0062"
 
 [criterion]

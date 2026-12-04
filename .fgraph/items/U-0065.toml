@@ -42,13 +42,15 @@ commit = "166de3d2501565a33cfb0654b9e327cc07aa5888"
 
 [[tasks]]
 id = "T-1058"
-state = "started"
+state = "completed"
 title = "Name src/flowgraph/store in README.md and its paths in docs/domain-model.md -> its row in the table of subpackages, the row of record reworded, the pairs left at 0, no path of a moved module left"
 description = "Drafted on 2026-12-04 by read-only subagent sonnet-u0065 on the end state of the second Task and agreed by the developer (agree-u65); main's README.md after U-0064 says (U-0019): 3 on, wrapped before 2026-12-04., holds a held/ row, and its record/ row reads the location, configuration and store of a record. If test -f src/flowgraph/store/queue_file.py fails, the second Task is not completed: stop and say so. Docs only, last. Red first: the check fails at the grep of the old paths (exit 1, probed); keep that in a progress note. (1) docs/domain-model.md (5083): the lines that name src/flowgraph/record/store.py (two on the base), found by grep -nE 'src/flowgraph/record/(store|queue|queue_file)\\.py' docs/domain-model.md, never by line number; only the path changes, record to store, each sentence as it is. (2) README.md (about 191): the row store/ in its sorted place between status/ and story/, padded to the widths of the table; the row record/ reworded to the location and configuration of a record, and the journal of its writes; the sentence (U-0019): 3 on reads 0 on, keeping its wrap, with the date of the Task. Stop if: a third line of docs/domain-model.md or README.md names a moved path; the table has no held/ row; say which. Out of bounds: every other passage of docs/ and README.md; the sentence that each subpackage holds one aggregate, one command group or the shells of across (U-0059, its open finding); src/ and tests/."
 check = "env TMPDIR=/tmp uv run pytest tests/test_subpackage_imports.py -q -p no:cacheprovider && ! grep -rqE 'src/flowgraph/record/(store|queue|queue_file)\\.py' docs README.md src --include='*.md' --include='*.py' && grep -q '^| `store/`' README.md && grep -q '^| `record/` .*journal of its writes' README.md && ! grep -q 'configuration and store of a record' README.md && grep -q '(U-0019): 0 on' README.md && make lines && uv run pyright"
 expected_output = "changed: README.md: the table of subpackages gains the row store/ (the store of a record, its files read and written, and the Backlog queue) between status/ and story/, the row record/ reads the location and configuration of a record, and the journal of its writes, the sentence on the pairs left (U-0019) reads 0; docs/domain-model.md names src/flowgraph/store/store.py where it named src/flowgraph/record/store.py"
 created = 2026-12-04 15:24:57+00:00
 started = 2026-12-04 15:30:47+00:00
+completed = 2026-12-04 15:41:14+00:00
+commit = "82ba3f4bf120e6a815aabd2fde5100297aaba1e7"
 
 [[knowledge]]
 kind = "finding"

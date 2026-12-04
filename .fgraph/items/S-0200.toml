@@ -44,3 +44,9 @@ kind = "finding"
 text = "Open from the request of 2026-12-01: whether fgraph status heads its buckets the same, and whether the keys of status --format json stay backlog and in-progress (the brief keeps them unless a wish says otherwise)."
 noted = 2026-12-01 16:05:34+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "First-draft Tasks S-0200, S-0200, S-0200, drafted on 2026-12-04 by read-only subagent sonnet-s0198 on the word of the developer of 2026-12-04 (populate first draft tasks), filed as drafted and not reviewed: reviewed before the lane of S-0200 starts. Complexity proposed by the draft: medium. Assumptions of the draft, each for the developer to keep or change: (1) Open question 'whether fgraph status heads its buckets the same, and whether the keys of status --format json stay backlog and in-progress (the brief keeps them unless a wish says otherwise)': drafted for fgraph watch alone; fgraph status keeps backlog (n), in-progress (n), completed (n), removed (n) and the JSON names and the keys of the configuration (watch.buckets, status.in-progress) stay as they are. (2) The count in brackets stays after the word, as in Backlog (35), In Progress (0): the Then names the four words only. (3) 'In Progress' is written with a capital P and a space, as the Then spells it. Remark of the coordinator at the filing: the coordinator checked the titles, the checks and the report of the drafter, not each description. The second Task rewrites the expected frame of eleven existing test files, listed from a grep and not from a run."
+noted = 2026-12-04 17:45:29+00:00
+mark = "open"

@@ -1,0 +1,3 @@
+name = "brief"
+meaning = "What fgraph brief prints for a work item: its text, worktree, Feature, the lines that govern its files and its terms, the input a coordinator hands an agent."
+added = 2026-12-04 18:54:51.107762+00:00

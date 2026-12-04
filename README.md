@@ -150,9 +150,9 @@ ruff would rewrite fails `make check` by name; `make format` rewrites it.
 | `build/`         | what a make target produces; removed by `make clean`         |
 | `local/`         | machine-local inputs, scratch and tool caches; never tracked |
 
-Each subpackage of `src/flowgraph/` holds one aggregate, one command group or,
-in `across/`, the shells that read several; `cli.py` is the one module beside
-them, the entrypoint.
+Each subpackage of `src/flowgraph/` holds one aggregate or one family of
+modules that sit beside the aggregates (`command/`, `across/`, `held/`,
+`store/`); `cli.py` is the one module beside them, the entrypoint.
 
 | Subpackage     | Holds                                                                                       |
 | -------------- | ------------------------------------------------------------------------------------------- |
@@ -183,9 +183,8 @@ them, the entrypoint.
 | `work_item/`   | the work item shared by every kind                                                          |
 
 The imports are acyclic per module (pyright, `reportImportCycles`), and
-`make check` refuses two subpackages that import each other beyond the pairs
-left to cut, named in `tests/test_subpackage_imports.py` (U-0019): 0 on
-2026-12-04.
+`make check` refuses two subpackages that import each other, read from their
+source by `tests/test_subpackage_imports.py` (U-0019); none does.
 
 ## License
 

@@ -1,8 +1,7 @@
 """The subpackages of src/flowgraph that import each other, read from their source with ast.
 
 Pyright holds the modules acyclic (reportImportCycles); this file holds the subpackages: no two
-import each other but the pairs left to cut, and each pair left still imports both ways, so a cut
-shortens the list.
+import each other, so a new import that closes a pair fails here, naming the pair.
 """
 
 import ast
@@ -14,10 +13,6 @@ import pytest
 pytestmark = pytest.mark.edge  # each test reads the files of a package on the disk
 
 PACKAGE = Path(__file__).parents[1] / "src" / "flowgraph"
-
-# The pairs of subpackages that import each other, left to cut under criterion 3 of F-0032;
-# a cut removes its pair here.
-PAIRS_LEFT: frozenset[tuple[str, str]] = frozenset()
 
 
 def _named(node: ast.AST, subpackages: Collection[str]) -> set[str]:
@@ -69,12 +64,8 @@ def _write(package: Path, files: Mapping[str, str]) -> Path:
     return package
 
 
-def test_no_two_subpackages_import_each_other_beyond_the_pairs_left() -> None:
-    assert both_ways(imported(PACKAGE)) - PAIRS_LEFT == set()
-
-
-def test_each_pair_left_still_imports_both_ways() -> None:
-    assert PAIRS_LEFT - both_ways(imported(PACKAGE)) == set()
+def test_no_two_subpackages_import_each_other() -> None:
+    assert both_ways(imported(PACKAGE)) == set()
 
 
 def test_two_subpackages_importing_each_other_inside_a_function_are_one_pair(

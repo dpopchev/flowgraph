@@ -21,15 +21,28 @@ then = "it still passes, with no subpackage importing one that imports it back a
 
 [[tasks]]
 id = "T-1059"
-state = "backlog"
+state = "completed"
 title = "Delete PAIRS_LEFT and the test of the pairs left from tests/test_subpackage_imports.py and reword README.md -> make check asserts no two subpackages import each other, no allowance list, no pairs-left wording left"
 description = "Drafted on 2026-12-04 by read-only subagent sonnet-u0059 on a scratch copy of main after U-0065 (probed: the check fails before at its grep of PAIRS_LEFT and passes after, every part 0; the full suite 6924 passed, one test fewer) and agreed by the developer (agree u59). The last item of F-0032, it realizes criterion 3. If tests/test_subpackage_imports.py has no line PAIRS_LEFT: frozenset[tuple[str, str]] = frozenset(), or grep -rqE 'flowgraph\\.record\\.(store|queue)' src --include='*.py' finds anything, stop and say so. Files: tests/test_subpackage_imports.py (105, about 96 after) and README.md (192, about 191 after). Red first, in order: (1) run the check on the base: its pytest part exits 0 and the check fails at the grep of PAIRS_LEFT (exit 1, probed); keep that in a progress note. (2) Edit tests/test_subpackage_imports.py as the output says. The refusal is proved by a throwaway probe, never kept and never in the worktree's src: in a scratch copy of the worktree under the scratchpad /tmp/claude-1000/s/134815894672/scratchpad/u0059-lane, append from flowgraph import spike to src/flowgraph/bug/model.py and from flowgraph import bug to src/flowgraph/spike/model.py; env TMPDIR=/tmp pytest tests/test_subpackage_imports.py with PYTHONPATH at the copy's src fails naming ('bug', 'spike'), and passes once both lines are removed (probed: 1 failed, 2 passed, then 3 passed); keep both outputs in a progress note. (3) Edit README.md as the output says, then run the check. Existing tests that change: test_no_two_subpackages_import_each_other_beyond_the_pairs_left renamed and its assert reduced; test_each_pair_left_still_imports_both_ways deleted (with an empty PAIRS_LEFT it asserts set() - ... == set(), always true, so no behavior is lost). No new kept test: the two tmp_path tests already show a pair is found. Stop if: a file other than the two above names PAIRS_LEFT or the pairs left; a third passage of README.md names the pairs; make lines or pyright fails; the test file needs a change of pytest marker; say which. Out of bounds: the helpers imported, both_ways, _named and _write and the two tmp_path tests; src/; docs/ (no passage names the pairs left, probed); the table of subpackages; the Makefile and mk/; a cycle of three or more subpackages (Q-0007)."
 check = "env TMPDIR=/tmp uv run pytest tests/test_subpackage_imports.py -q -p no:cacheprovider && ! grep -q 'PAIRS_LEFT' tests/test_subpackage_imports.py && ! grep -q 'test_each_pair_left' tests/test_subpackage_imports.py && grep -q 'assert both_ways(imported(PACKAGE)) == set()' tests/test_subpackage_imports.py && ! grep -rqE 'PAIRS_LEFT|pairs left|pair left|beyond the pairs' src tests docs README.md mk Makefile --include='*.py' --include='*.md' --include='*.mk' --include=Makefile && ! grep -q 'one aggregate, one command group' README.md && ! grep -q 'left to cut' README.md && grep -q 'none does' README.md && make lines && uv run pyright"
 expected_output = "changed: tests/test_subpackage_imports.py: PAIRS_LEFT and its comment gone; test_each_pair_left_still_imports_both_ways gone; test_no_two_subpackages_import_each_other_beyond_the_pairs_left renamed test_no_two_subpackages_import_each_other, asserting both_ways(imported(PACKAGE)) == set(); the module docstring says no two import each other, so a new import that closes a pair fails here, naming the pair; the helpers and the two tmp_path tests byte for byte as before. README.md: the sentence on what a subpackage holds reads that each subpackage of src/flowgraph/ holds one aggregate or one family of modules that sit beside the aggregates (command/, across/, held/, store/), cli.py the one module beside them, the entrypoint; the sentence on the pairs reads that make check refuses two subpackages that import each other, read from their source by tests/test_subpackage_imports.py (U-0019); none does. No other file changes."
 created = 2026-12-04 16:21:43+00:00
+started = 2026-12-04 16:22:05+00:00
+completed = 2026-12-04 16:33:32+00:00
+commit = "b53ad4e86a2615b0c54f75a5f724ebc5bdc4e768"
 
 [[knowledge]]
 kind = "finding"
 text = "Found by read-only drafter sonnet-u0065 on 2026-12-04: after U-0065, what U-0059 has left is to delete the name PAIRS_LEFT and test_each_pair_left_still_imports_both_ways from tests/test_subpackage_imports.py, make the test assert both_ways(imported(PACKAGE)) == set(), reword its docstring and comment (pairs left, a cut removes its pair), and reword README.md: the sentence on the pairs left (U-0019) and the sentence 'Each subpackage holds one aggregate, one command group or, in across/, the shells that read several', which store/ (the store of the aggregates) does not fit. U-0065 leaves PAIRS_LEFT = frozenset() and touches none of these."
 noted = 2026-12-04 14:08:27+00:00
 mark = "open"
+
+[[progress]]
+text = "red: exit 1 -- on the base the pytest part passes (4 passed) and the check fails at the grep of PAIRS_LEFT"
+noted = 2026-12-04 16:22:14+00:00
+task = "T-1059"
+
+[[progress]]
+text = "refusal probe in a scratch copy (scratchpad/u0059-lane, removed after): with from flowgraph import spike appended to bug/model.py and from flowgraph import bug to spike/model.py, the edited test fails: AssertionError: assert {('bug', 'spike')} == set(), 1 failed, 2 passed (exit 1); with both lines removed: 3 passed (exit 0)"
+noted = 2026-12-04 16:22:44+00:00
+task = "T-1059"

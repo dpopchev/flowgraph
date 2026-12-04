@@ -13,6 +13,11 @@ depends_on = [
     "U-0064",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on 2026-12-04 by read-only subagent haiku-u0065 on main at d76d9ccb (the code of the landing c401b6d2; the diff after it is .fgraph/items/U-0065.toml alone): grep of tests/test_subpackage_imports.py printed '20:PAIRS_LEFT: frozenset[tuple[str, str]] = frozenset()'; the round trip of every work item file of .fgraph printed 0; env TMPDIR=/tmp make check printed 'make exit=0', '6925 passed in 426.43s (0:07:06)', '[DONE] tests passed', '[DONE] all checks passed'. TMPDIR=/tmp set for the run because of B-0079."
+on = 2026-12-04 15:49:37+00:00
+
 [criterion]
 given = "main after U-0064, where record/store, queue and queue_file build the aggregates they are imported by, and feature/record, record/term and record/work_item import each other"
 when = "make check runs with the check of the imports taken per subpackage"

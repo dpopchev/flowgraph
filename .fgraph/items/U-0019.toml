@@ -8,6 +8,9 @@ complexity = "high"
 created = 2026-11-22 21:33:58+00:00
 started = 2026-12-03 20:08:46+00:00
 agent = "opus-u0019"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-04 04:40:55+00:00, task = "T-0832" },
+]
 filed_during = "U-0010"
 
 [criterion]

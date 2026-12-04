@@ -5,13 +5,14 @@ completion of a work item under a started Feature starts the first of its work i
 in the order of the queue, beside those of it still started, in the same write, as `fgraph
 start` of that work item would. A next work item that cannot start leaves the completion as it
 is, and the completion says why: a blocked Feature starts none, and neither does a next work
-item with no complexity while an agent drives the development. reacted of flowgraph.item.react
+item with no complexity while an agent drives the development. reacted of flowgraph.command.react
 runs the start after the completion. It runs on the store of a record, as the commands of a
 work item do (`flowgraph.item.commands`).
 """
 
 from typing import assert_never
 
+from flowgraph.command.start import check_start_under_feature, first_in_backlog
 from flowgraph.development import SlugError
 from flowgraph.development.driver import NoComplexityError, check_complexity
 from flowgraph.development.limits import LimitError, check_started_limit
@@ -24,7 +25,6 @@ from flowgraph.feature import (
     RemovedFeature,
     StartedFeature,
 )
-from flowgraph.feature.start import check_start_under_feature, first_in_backlog
 from flowgraph.item.commands import Written
 from flowgraph.item.moves import start_item
 from flowgraph.parent import FeatureId, Standalone

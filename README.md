@@ -157,10 +157,11 @@ Each subpackage of `src/flowgraph/` holds one aggregate or one command group;
 | -------------- | ------------------------------------------------------------------------------------------- |
 | `about/`       | the links of an item, a term or a file                                                      |
 | `bug/`         | the Bug kind and its ids                                                                    |
+| `command/`     | the commands that write a second aggregate, and the reactions run at one boundary           |
 | `context/`     | the status and the open questions under a budget                                            |
 | `criterion/`   | the criterion of a work item and its commit                                                 |
-| `development/` | branch, commits, scope, gate and landing                                                    |
-| `feature/`     | the Feature, its states, moves and commands                                                 |
+| `development/` | branch, commits, scope, gate and the checks of a landing                                    |
+| `feature/`     | the Feature, its states, moves and views                                                    |
 | `graph/`       | the nodes and edges of a record as one document, and the check of its relations at the read |
 | `item/`        | an item's file, ids and commands by id                                                      |
 | `knowledge/`   | the findings, decisions and deviations, listed                                              |
@@ -179,7 +180,7 @@ Each subpackage of `src/flowgraph/` holds one aggregate or one command group;
 
 The imports are acyclic per module (pyright, `reportImportCycles`), and
 `make check` refuses two subpackages that import each other beyond the pairs
-left to cut, named in `tests/test_subpackage_imports.py` (U-0019): 16 on
+left to cut, named in `tests/test_subpackage_imports.py` (U-0019): 14 on
 2026-12-04.
 
 ## License

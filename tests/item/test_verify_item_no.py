@@ -6,12 +6,12 @@ from typing import Never
 import pytest
 
 from flowgraph.bug import BUG
+from flowgraph.command.react import reacted
+from flowgraph.command.verify import verify_item_no
 from flowgraph.criterion import NO_COMMIT, make_scenario
 from flowgraph.development.scope import OutOfScopeError
 from flowgraph.feature import FeatureState, completed_feature, make_feature, started_feature
 from flowgraph.item.commands import Written
-from flowgraph.item.react import reacted
-from flowgraph.item.verify import verify_item_no
 from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
 from flowgraph.record import make_config
 from flowgraph.record.store import FeatureStore, Store

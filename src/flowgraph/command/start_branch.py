@@ -9,6 +9,7 @@ refuses it: nothing is read unless the development is on and its mode is branch.
 from pathlib import Path
 from typing import assert_never
 
+from flowgraph.command.start import first_in_backlog
 from flowgraph.development.branch import branch_of
 from flowgraph.development.commit import OpenGit, WorkTree
 from flowgraph.feature import (
@@ -18,7 +19,6 @@ from flowgraph.feature import (
     RemovedFeature,
     StartedFeature,
 )
-from flowgraph.feature.start import first_in_backlog
 from flowgraph.item.commands import ItemIdError, parse_item_id
 from flowgraph.parent import FeatureIdError, feature_id_text, parse_feature_id
 from flowgraph.record import Config, branched

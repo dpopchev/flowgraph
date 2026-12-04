@@ -12,10 +12,11 @@ from typing import assert_never
 
 from flowgraph import work_item
 from flowgraph.bug import BUG
+from flowgraph.command.complete import completed_with
+from flowgraph.command.next import NOT_STARTED, next_of, start_next
+from flowgraph.command.remove import removed_under
+from flowgraph.command.verify import bug_parent
 from flowgraph.feature import CompletedFeature
-from flowgraph.feature.complete import completed_with
-from flowgraph.feature.next import NOT_STARTED, next_of, start_next
-from flowgraph.feature.remove import removed_under
 from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.happened import (
     ClosingAnsweredNo,
@@ -24,7 +25,6 @@ from flowgraph.item.happened import (
     WorkItemCompleted,
 )
 from flowgraph.item.moves import at_evidence
-from flowgraph.item.verify import bug_parent
 from flowgraph.parent import feature_id_text
 from flowgraph.record import Config, Now
 from flowgraph.record.store import Store

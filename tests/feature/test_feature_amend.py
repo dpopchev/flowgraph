@@ -6,6 +6,7 @@ from typing import Never
 
 import pytest
 
+from flowgraph.command.amend import FeatureAmendment, amend_named, amended_feature
 from flowgraph.criterion import EmptyPartError, make_commit
 from flowgraph.feature import (
     Feature,
@@ -16,7 +17,6 @@ from flowgraph.feature import (
     make_feature,
     started_feature,
 )
-from flowgraph.feature.amend import FeatureAmendment, amend_named, amended_feature
 from flowgraph.item.commands import Written
 from flowgraph.parent import STANDALONE, CriterionPlace, FeatureId, make_feature_id
 from flowgraph.record.store import FeatureStore, Store

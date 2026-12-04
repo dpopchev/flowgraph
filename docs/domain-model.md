@@ -2910,7 +2910,7 @@ and its merge tool.
   `chore: verify S-0001 in the record`, and says `verified S-0001`, on `main`
   as a note of a completed item is. With `--no TEXT` it writes the answer no and
   files a Bug in the same write, as Amends states: `verify_item_no` of
-  `src/flowgraph/item/verify.py` saves the work item first, alone, and returns
+  `src/flowgraph/command/verify.py` saves the work item first, alone, and returns
   `ClosingAnsweredNo`, and `reacted` adds the Bug after it, a failure putting
   every file back and raised (U-0039). It is refused, exit 2 and
   nothing written, for an item not completed, a Spike, a Feature, a Task, an id
@@ -3234,8 +3234,8 @@ and its merge tool.
   started as any other: with the development on, its branch is checked out in
   its worktree at the commit of the start, `--slug` naming the branch, and
   the start is held to `main`. The move `start_feature_item` of
-  `src/flowgraph/feature/start.py` saves the Feature alone and returns
-  `FeatureStarted`, and `reacted` of `src/flowgraph/item/react.py` starts and
+  `src/flowgraph/command/start.py` saves the Feature alone and returns
+  `FeatureStarted`, and `reacted` of `src/flowgraph/command/react.py` starts and
   saves its first work item in the same write, a failure putting every file
   back and raised (U-0039).
 - The start of a Feature is refused with exit 2 and nothing written: a
@@ -3321,7 +3321,7 @@ and its merge tool.
   677f9b0`, and the one commit of the record holds the two files, worded
   `chore: complete S-0002 and F-0001 in the record`. The move saves the work
   item alone and says so in `Written.happened`, and `reacted` of
-  `src/flowgraph/item/react.py` completes the Feature, starts the next work
+  `src/flowgraph/command/react.py` completes the Feature, starts the next work
   item and restores the files when the save of the Feature is refused, in the
   same write and the same commit (U-0038). `fgraph land` completes
   the Feature the same way, in the commit of the record its complete makes,
@@ -3415,7 +3415,7 @@ and its merge tool.
   `parent`. The alternative, that its work items are left standing alone, was
   open on the Story and not taken. The Feature and its work items are one
   write and one commit, `chore: remove F-0001 in the record`, the Feature
-  saved first (`_remove_feature` of `src/flowgraph/feature/remove.py` returns
+  saved first (`_remove_feature` of `src/flowgraph/command/remove.py` returns
   `FeatureRemoved`, and `reacted` removes its work items in Backlog after it, in
   the same write, a failure putting every file back and raised, U-0039), on `main` alone as every write of a Feature: on the branch of
   a work item it is refused, `F-0001 is not written here: the branch

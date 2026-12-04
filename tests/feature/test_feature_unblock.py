@@ -6,6 +6,7 @@ from typing import Never
 
 import pytest
 
+from flowgraph.command.block import unblock_named
 from flowgraph.criterion import make_scenario
 from flowgraph.feature import (
     FeatureNotFoundError,
@@ -14,7 +15,6 @@ from flowgraph.feature import (
     make_feature,
     started_feature,
 )
-from flowgraph.feature.block import unblock_named
 from flowgraph.item.commands import Written
 from flowgraph.parent import FeatureId, make_feature_id
 from flowgraph.record import make_config

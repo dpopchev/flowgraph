@@ -10,6 +10,7 @@ from typing import Never
 
 import pytest
 
+from flowgraph.command.react import reacted
 from flowgraph.criterion import make_commit, make_scenario
 from flowgraph.development import make_slug
 from flowgraph.development.scope import OutOfScopeError
@@ -21,7 +22,6 @@ from flowgraph.item.happened import (
     FeatureStarted,
     WorkItemCompleted,
 )
-from flowgraph.item.react import reacted
 from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
 from flowgraph.record import make_config
 from flowgraph.record.queue import make_queue

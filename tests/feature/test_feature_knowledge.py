@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from flowgraph.command.amend import FeatureAmendment, amended_feature
 from flowgraph.criterion import EmptyPartError, make_commit
 from flowgraph.feature import (
     FeatureState,
@@ -20,7 +21,6 @@ from flowgraph.feature import (
     unblocked_feature,
     write_feature,
 )
-from flowgraph.feature.amend import FeatureAmendment, amended_feature
 from flowgraph.knowledge import DECISION, FINDING, make_knowledge_line
 from flowgraph.parent import make_feature_id
 

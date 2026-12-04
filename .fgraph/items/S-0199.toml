@@ -30,6 +30,15 @@ check = "test -f tests/status/text/test_status_depends_dashes.py && uv run pytes
 expected_output = "changed: waiting_line of src/flowgraph/status/work_item_lines.py takes a face and writes '-- depends on ...' under FRAME; work_item_lines and feature_lines pass it; created: tests/status/text/test_status_depends_dashes.py states it; no xfail mark is left in tests/functional/test_watch_depends.py; fgraph status writes what it wrote"
 created = 2026-12-04 17:45:32+00:00
 
+[[tasks]]
+id = "T-1111"
+state = "backlog"
+title = "Change docs/reference.md and docs/domain-model.md to say a frame of fgraph watch opens the line of what an item depends on with --"
+description = "Two files, prose only, plain ASCII; keep what S-0198 and S-0200 added. In docs/reference.md find the sentence 'A frame heads its buckets Backlog, In Progress, Completed and Removed' (S-0200) by grep and add after it: 'A frame opens the line of what an item depends on with --, as -- depends on S-0001; fgraph status writes depends on S-0001 (S-0199).' Keep the phrase 'opens the line of what an item depends on with --' whole on one line. In docs/domain-model.md add a bullet after the one S-0200 added, saying the same. Out of bounds: every file but these two."
+check = "grep -qF 'opens the line of what an item depends on with --' docs/reference.md && grep -qF 'opens the line of what an item depends on with --' docs/domain-model.md"
+expected_output = "changed: docs/reference.md, after the sentences S-0200 added to the watch section, says a frame opens the line of what an item depends on with -- (-- depends on S-0001) while fgraph status writes depends on S-0001; changed: docs/domain-model.md gains a bullet with the same facts, naming S-0199"
+created = 2026-12-04 17:45:33+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open from the request of 2026-12-01: whether fgraph status prints the leading -- with watch."

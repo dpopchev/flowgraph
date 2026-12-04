@@ -4,6 +4,10 @@ title = "Raise the frames of fgraph watch that say where the record they read is
 description = "From the developer's request of 2026-12-01 (inbox note, item 7). Its Tasks are written when it is ordered."
 parent = "F-0043"
 realizes = 4
+about = [
+    "frame",
+    "record",
+]
 complexity = "low"
 created = 2026-12-01 16:04:54+00:00
 

@@ -1,0 +1,16 @@
+id = "S-0215"
+state = "backlog"
+title = "Raise the adds of a work item or a Feature that tell the developer it is about no term from none to every one, one warning line on stderr naming the amend that tags it"
+description = "filed on the word of the developer of 2026-12-04 (all) on the suggestions for the direction Per-Project Knowledge and Ontology; it is for the rule that every item is tagged with the terms it is about: 30 about edges across 416 items show it is not kept, and a warning at the add is the cheapest nudge. fgraph add task and fgraph add term never warn."
+about = [
+    "work-item",
+    "feature",
+    "term",
+]
+complexity = "low"
+created = 2026-12-04 18:36:16+00:00
+
+[criterion]
+given = "a record, and the method rule that every work item and Feature is tagged with the terms it is about"
+when = "the developer runs fgraph add story, upkeep, bug, spike or feature with no --about"
+then = "the add still succeeds and exits 0, prints its `added ID` line alone on stdout and writes one line on stderr, `fgraph: warning: ID is about no term: tag it with fgraph amend ID --about TERM`, naming the item and the command that tags it"

@@ -45,3 +45,13 @@ mark = "standing"
 supersedes = [
     "B-0066#2",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Tasks T-1124 redrafted on 2026-12-04 by read-only subagent sonnet-b0066 to the Decision of the developer of 2026-12-04 (go with recommendations), in place of the first drafts (T-1124 added); not reviewed: reviewed before the lane of B-0066 starts. Complexity proposed by the redraft: low. Parts of the item amended with it: expected, title. Still assumed, each for the developer to keep or change: (1) Way C leaves one comment to fix and no behavior: OBSERVED by grep of tests, tests/functional/test_mcp_planning.py is the only test that files the same moves into two real-clock records and compares them; its test already compares fgraph show of six items, so it passes whatever the seconds. If the developer wants a guard that the test does not compare status, that is a test that cannot be seen failing and is not drafted. Stale in the item against main on 2026-12-04: (1) The observed names the symptom rightly, but the item's old Expected (compare status --format json of filed and twin) is dropped by way C; the comment at ITEMS in tests/functional/test_mcp_planning.py still blames the order of the directory listing, which the finding B-0066#1 refutes (ls -f did not change fgraph status). (2) tests/item/test_status_order.py, test_status_in_progress_order.py and test_status_completed_order.py hold the word twin only as the name of a story ('a twin story') on fixed times: they compare no two records. Remark of the coordinator: under way C (Decision B-0066#4) the drafter found one thing left on main: the comment of tests/functional/test_mcp_planning.py that blames the directory listing; the test already compares item by item and the docs promise no order across records. The one Task changes a comment only. If that is too thin for an item, its removal is the word of the developer."
+noted = 2026-12-04 18:07:30+00:00
+mark = "open"
+supersedes = [
+    "B-0066#1",
+    "B-0066#3",
+]

@@ -61,3 +61,12 @@ kind = "decision"
 text = "The developer decided on 2026-12-04 (go with recommendations): the JSON of fgraph terms names the relations of a term is_a and part_of, as fgraph show and fgraph about of a term do, and never kinds and parts, which there mean the inverse -- one word keeps one meaning in every output. The Then of the Story and its first-draft Tasks T-1088 to T-1091 are amended; the session of ~/.claude that sent the inbox note is told."
 noted = 2026-12-04 18:01:27+00:00
 mark = "standing"
+
+[[knowledge]]
+kind = "finding"
+text = "Tasks T-1088, T-1089, T-1090, T-1091 redrafted on 2026-12-04 by read-only subagent sonnet-b0085 to the Decision of the developer of 2026-12-04 (go with recommendations), in place of the first drafts; not reviewed: reviewed before the lane of S-0211 starts. Complexity proposed by the redraft: medium. Parts of the item amended with it: then. Still assumed, each for the developer to keep or change: (1) ASSUMED: the formats are text (the default) and json; another word is refused in one line naming both, exit 2, as fgraph knowledge does. (2) ASSUMED: the process side of a term is not listed (the Story asks for four keys). Stale in the item against main on 2026-12-04: (1) T-1088 to T-1091 name the keys kinds and parts and carry the sentence on their two meanings; both are replaced here by is_a and part_of. README.md no longer holds the terms-and-relate passage (grep finds none), so it is not changed. Remark of the coordinator: read whole by the coordinator against the Decision S-0211#2: is_a and part_of in every Task and in the Then. The session of ~/.claude that sent the inbox note has not been told yet of the key names. The earlier finding named the item where the Task ids belong; this line names them."
+noted = 2026-12-04 18:04:08+00:00
+mark = "open"
+supersedes = [
+    "S-0211#1",
+]

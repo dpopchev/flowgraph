@@ -1,10 +1,12 @@
 id = "U-0058"
-state = "backlog"
+state = "started"
 title = "Cut the pairs of subpackages of src/flowgraph that import each other from sixteen to fifteen: item imports development no more"
 description = "Filed on 2026-12-04 on the word of the developer (shrink; U-0019, its decision of 2026-12-04), from the review of read-only subagent sonnet-u0019 against main at 59d4129b: Slug, SlugError, make_slug and slug_of_title, exported by flowgraph.development, are imported by item/ only from item/commands.py and item/moves.py; moving them to a module in no pair cuts development and item. feature imports development by other modules (driver, limits, parallel, overlap, scope), so the pair development and feature stays. Its Tasks are written when it is ordered, the module that takes Slug named then; a grep of a directory in a check carries --include='*.py'."
 parent = "F-0032"
 complexity = "medium"
 created = 2026-12-04 04:39:19+00:00
+started = 2026-12-04 09:48:17+00:00
+agent = "sonnet-u0058"
 depends_on = [
     "U-0019",
 ]

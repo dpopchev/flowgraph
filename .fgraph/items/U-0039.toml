@@ -104,3 +104,8 @@ task = "T-0826"
 text = "red: exit 1 (test_the_work_item_is_saved_before_its_bug fails: saved[0] is the Bug today)"
 noted = 2026-12-04 07:20:01+00:00
 task = "T-0829"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-04 07:39:53+00:00
+task = "T-0830"

@@ -18,13 +18,15 @@ expected = "each test that needs no repository finds none above its tmp_path (fo
 
 [[tasks]]
 id = "T-1060"
-state = "started"
+state = "completed"
 title = "Add tests/test_conftest_ceiling.py, failing on the expected of B-0078: a test directory under a git repository finds none above its tmp_path"
 description = "One new file, no source change. Model: tests/test_conftest_temporary.py (its CONFTEST = (Path(__file__).parent / 'conftest.py').read_text(encoding='utf-8'), pytestmark = pytest.mark.edge, and run() which does pytester.makeconftest(CONFTEST), pytester.makepyfile(test_sample=SOURCE) and pytester.runpytest_inprocess(...)). Fixture `enclosing(tmp_path)`: make tmp_path / 'enclosing', run `git init --quiet` in it with subprocess.run(check=True) (no commit is made, so no identity is needed; no git config is read or written), return the path. Inner sources: FINDS_NONE = 'import subprocess\\n\\ndef test_it(tmp_path):\\n    done = subprocess.run([\"git\", \"rev-parse\", \"--show-toplevel\"], cwd=tmp_path, capture_output=True)\\n    assert done.returncode != 0\\n'; FINDS_OWN = the same, after subprocess.run([\"git\", \"init\", \"--quiet\"], cwd=tmp_path, check=True), asserting the printed toplevel (stdout.decode().strip()) == str(tmp_path.resolve()). Tests, one assert each, both driven as `pytester.makeconftest(CONFTEST); pytester.makepyfile(test_sample=SOURCE); result = pytester.runpytest_inprocess(f'--basetemp={enclosing / \"base\"}')` then `result.ret == 0`: (1) test_a_test_directory_under_a_repository_finds_none_above_its_tmp_path with FINDS_NONE, under XFAIL = pytest.mark.xfail(strict=True, reason='B-0078: a test directory under a git repository sees it'); (2) test_a_repository_made_inside_tmp_path_is_still_found with FINDS_OWN, a guard with no mark (it passes before the change, as git finds the repository made in tmp_path first). Do not set or clear GIT_CEILING_DIRECTORIES in this file: the conftest of the next Task owns it; the outer test session inherits whatever the outer conftest sets, which is above the enclosing repository, so the inner climb still reaches it before the change. Red first: under --runxfail test (1) fails with returncode 1 of the inner session (the inner test sees git rev-parse succeed and name the enclosing repository); before the file exists the check exits 1 (no such file). Existing tests: none changes. Out of bounds: tests/conftest.py, every file under src/, every other test, the docs."
 check = "uv run pytest tests/test_conftest_ceiling.py -q -p no:cacheprovider && grep -q xfail tests/test_conftest_ceiling.py"
 expected_output = "created: tests/test_conftest_ceiling.py states that, in a throwaway pytest session given the conftest of tests/ and a --basetemp inside a git repository, git rev-parse --show-toplevel run in tmp_path exits non-zero, and that a repository made inside tmp_path is still found there; the first test carries a strict xfail naming B-0078"
 created = 2026-12-04 17:40:09+00:00
 started = 2026-12-04 20:07:30+00:00
+completed = 2026-12-04 20:08:06+00:00
+commit = "45f10b2077fe0d2e8a8ce3b462dfb1b9b37d1be6"
 
 [[tasks]]
 id = "T-1061"

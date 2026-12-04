@@ -1,0 +1,15 @@
+id = "B-0085"
+state = "backlog"
+title = "Cut the keys holding a word of the developer that the tool config_set of fgraph mcp sets for an agent from every one to none"
+description = "From the inbox note 2026-12-01-claude-config-set-approver of the session of ~/.claude (a read-only review there on 2026-12-01; the pick of the developer there, inbox, was to raise it before S-0186 starts), filed on 2026-12-04 on the word of the developer (file). The note asked for an open Finding on S-0186 before it started; S-0186 was completed on 2026-12-02 (1acdc9a6) with no guard, so it is filed as a Bug that amends it. Constraints of the note: the word of the developer on a landing stays out of every MCP tool, as F-0022 decided, and no tool may change who gives it; config show as a read tool is unaffected. Data of the note: the configuration of a record, about 20 keys, one row per dotted key and value, set rarely, read at every landing. Its two unknowns are kept as open Findings on this item. No Task yet: drafted when the item is ordered."
+about = [
+    "development",
+    "landing",
+]
+complexity = "low"
+created = 2026-12-04 17:32:08+00:00
+amends = "S-0186"
+
+[criterion]
+observed = "The tool config_set runs fgraph config set with any key it is given: _config_set of src/flowgraph/mcp/record.py returns [config, set, --, KEY, VALUE] with no guard, and development.approver is a key fgraph config show lists. So under development.approver = developer an agent can call config_set with key development.approver and value agent, then land with no word of the developer, past the hold of F-0022 (the land tool takes no approval). Read on main at cfab9a2f on 2026-12-04; not run against that key."
+expected = "The tool config_set refuses the key development.approver, and any other key that holds a word of the developer, in one line naming the command the developer runs: refused: development.approver is the developer's to set; run `fgraph config set development.approver agent` yourself. Every other key is set as today: config_set with key development.parallel and value 3 answers set development.parallel = 3."

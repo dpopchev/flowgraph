@@ -13,6 +13,11 @@ depends_on = [
     "U-0063",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on 2026-12-04 by read-only subagent haiku-u0064 on main at ed9d071e (the code of the landing 4e3315bc; the diff after it is .fgraph/items/U-0064.toml alone): the grep of feature/item, item/record and item/work_item in tests/test_subpackage_imports.py printed 0; the round trip of every work item file of .fgraph printed 0; env TMPDIR=/tmp make check printed 'make exit=0', '6925 passed in 691.34s (0:11:31)', '[DONE] tests passed', '[DONE] all checks passed'. TMPDIR=/tmp set for the run because of B-0079."
+on = 2026-12-04 14:06:48+00:00
+
 [criterion]
 given = "main after the views moved, where the shapes of an item file (item/file, file_refusal, held_time, task_file and the exports of item/__init__) live in item and item/work_item, feature/item and item/record import each other"
 when = "make check runs with the check of the imports taken per subpackage"

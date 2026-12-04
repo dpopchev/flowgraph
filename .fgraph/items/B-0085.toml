@@ -16,6 +16,11 @@ agent = "haiku-b0085"
 commit = "6e1e9525"
 amends = "S-0186"
 
+[verified]
+answer = "yes"
+text = "Run on main at 297073ad (after the landing 6e1e9525) on 2026-12-04 by subagent sonnet-b0085, in a throwaway record with development.approver developer, development.gate 'make check' and delivery.push true: one fgraph mcp session called config_set with development.approver/agent, development.gate/none, delivery.push/false -- each isError true with the one line \"refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself\", no value in it -- and development.parallel/3, answered 'set development.parallel = 3'. fgraph config show after: the three held keys as before, development.parallel = 3. make check on main: 6976 passed, [DONE] all checks passed, make-exit 0; git status of the checkout clean."
+on = 2026-12-04 21:41:23+00:00
+
 [criterion]
 observed = "The tool config_set runs fgraph config set with any key it is given: _config_set of src/flowgraph/mcp/record.py returns [config, set, --, KEY, VALUE] with no guard, and development.approver is a key fgraph config show lists. So under development.approver = developer an agent can call config_set with key development.approver and value agent, then land with no word of the developer, past the hold of F-0022 (the land tool takes no approval). Read on main at cfab9a2f on 2026-12-04; not run against that key."
 expected = "The tool config_set refuses each key that holds a word of the developer -- development.approver, development.gate and delivery.push -- in one line naming the command the developer runs, with no value in it: refused: development.approver is the developer's to set; run `fgraph config set development.approver VALUE` yourself (the key named is the one refused). Every other key is set as today: config_set with key development.parallel and value 3 answers set development.parallel = 3."

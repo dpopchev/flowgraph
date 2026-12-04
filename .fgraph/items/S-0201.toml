@@ -44,3 +44,9 @@ kind = "finding"
 text = "Open from the request of 2026-12-01: what the location is (the path of .fgraph/, of the checkout of main, or the worktree watch runs in) and where in the frame it stands."
 noted = 2026-12-01 16:05:37+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "First-draft Tasks S-0201, S-0201, S-0201, drafted on 2026-12-04 by read-only subagent sonnet-s0198 on the word of the developer of 2026-12-04 (populate first draft tasks), filed as drafted and not reviewed: reviewed before the lane of S-0201 starts. Complexity proposed by the draft: medium. Assumptions of the draft, each for the developer to keep or change: (1) Open question 'what the location is (the path of .fgraph/, of the checkout of main, or the worktree watch runs in) and where in the frame it stands': drafted as the path of the record directory the frame reads, the one cli.run holds as `path` after read_record (so in the worktree of a work item it is the record of main), written as 'record: <path>', the words bare fgraph already prints before its record path, on a line of its own right under the head line. (2) The path is written as the run holds it (absolute as given by locate, not resolved again); fgraph status and every JSON key stay as they are. (3) The line counts toward the height of a frame and is cut to the width as any other line. Remark of the coordinator at the filing: the coordinator checked the titles, the checks and the report of the drafter, not each description. Which path the frame names is a guess of the draft, the record of main; the second Task rewrites eight existing test files, listed from a grep and not from a run."
+noted = 2026-12-04 17:45:44+00:00
+mark = "open"

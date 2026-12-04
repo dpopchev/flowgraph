@@ -79,3 +79,8 @@ kind = "decision"
 text = "The developer decided on 2026-12-04 (agree, open points 6 and 7): (1) a key with no default is written commented with the word fgraph config show prints for it, as `# parallel = none`, its line of purpose saying it is set with fgraph config set, and no example value stands in for a default that does not exist; (2) a config.toml written by hand keeps its keys and values at the first write through the template and loses its own comments and its order, which the docs say. Both as its Tasks T-1082 to T-1084 are drafted."
 noted = 2026-12-04 20:01:35+00:00
 mark = "standing"
+
+[[progress]]
+text = "red: exit 2 (file missing before the Task); under --runxfail 40 marked tests fail. Deviation: tests (5) after_unset == text, (6) shown == defaults, (7) set differs in one line and (8) show after unset pass today, so they are unmarked guards (strict xfail would XPASS-fail)."
+noted = 2026-12-04 21:31:31+00:00
+task = "T-1082"

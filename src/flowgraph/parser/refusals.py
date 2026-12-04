@@ -3,6 +3,8 @@
 from flowgraph.about.document import AboutFormatError
 from flowgraph.about.through import AboutThroughError
 from flowgraph.across.feature_item import OpenWorkItemError
+from flowgraph.across.knowledge_supersede import LineRefError
+from flowgraph.across.relation_depends import StartWaitsError
 from flowgraph.brief.document import BriefFormatError
 from flowgraph.brief.not_named import NotNamedError
 from flowgraph.brief.path_scope import PathScopeError
@@ -45,7 +47,6 @@ from flowgraph.item.commands import ItemIdError
 from flowgraph.item.progress import ProgressLineError
 from flowgraph.knowledge.document import KnowledgeFormatError
 from flowgraph.knowledge.list import KindListedError
-from flowgraph.knowledge.supersede import LineRefError
 from flowgraph.parent import FeatureIdError, RealizesError
 from flowgraph.record import ConfigError
 from flowgraph.record.archive import ArchivedError
@@ -54,7 +55,6 @@ from flowgraph.record.lock import LockedError
 from flowgraph.record.queue import NotInBacklogError, SameItemError, UnderFeatureError
 from flowgraph.record.queue_file import QueueFileError, QueueMismatchError
 from flowgraph.relation import RelationError
-from flowgraph.relation.depends import StartWaitsError
 from flowgraph.status import PaceError, StatusFormatError
 from flowgraph.status.show_document import ShowFormatError
 from flowgraph.status.top import NothingToStartError

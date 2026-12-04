@@ -8,6 +8,8 @@ from collections.abc import Iterable
 from dataclasses import replace
 from typing import assert_never
 
+from flowgraph.across.knowledge_supersede import superseded_rows
+from flowgraph.across.relation_depends import bucketed
 from flowgraph.criterion import (
     NO_COMMIT,
     CommitError,
@@ -31,7 +33,6 @@ from flowgraph.feature import (
 from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.id import ItemIdError, id_spelled, is_task_id, parse_shown_id
 from flowgraph.item.moves import load_holder
-from flowgraph.knowledge.supersede import superseded_rows
 from flowgraph.parent import (
     STANDALONE,
     FeatureId,
@@ -42,7 +43,6 @@ from flowgraph.parent import (
 from flowgraph.record import Now
 from flowgraph.record.queue import Placed
 from flowgraph.record.store import Store
-from flowgraph.relation.depends import bucketed
 from flowgraph.status import (
     BACKLOG,
     backlog_as_added,

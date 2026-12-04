@@ -16,6 +16,11 @@ depends_on = [
 ]
 filed_during = "U-0019"
 
+[verified]
+answer = "yes"
+text = "Run on 2026-12-04 by read-only subagent haiku-u0059 on main at b086b71e (the code of the landing ddae0961; the diff after it is .fgraph/items/F-0032.toml and U-0059.toml alone): grep -c PAIRS_LEFT tests/test_subpackage_imports.py printed 0; the test asserts 'assert both_ways(imported(PACKAGE)) == set()'; in a scratch copy with from flowgraph import spike appended to bug/model.py and from flowgraph import bug to spike/model.py, the test printed 'AssertionError: assert {('bug', 'spike')} == set()', 1 failed, 2 passed, exit 1, and 3 passed, exit 0, once both lines were removed; env TMPDIR=/tmp make check printed 'make exit=0', '6924 passed in 495.91s (0:08:15)', '[DONE] tests passed', '[DONE] all checks passed'. TMPDIR=/tmp set for the run because of B-0079."
+on = 2026-12-04 16:43:23+00:00
+
 [criterion]
 given = "main after U-0019, U-0058, Q-0006 and the Upkeeps its answer files, where PAIRS_LEFT of tests/test_subpackage_imports.py names the pairs of subpackages still importing each other"
 when = "make check runs with the check of the imports taken per subpackage"

@@ -7,6 +7,7 @@ realizes = 3
 complexity = "high"
 created = 2026-11-22 21:33:58+00:00
 started = 2026-12-03 20:08:46+00:00
+agent = "opus-u0019"
 filed_during = "U-0010"
 
 [criterion]

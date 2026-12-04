@@ -108,3 +108,8 @@ task = "T-0763"
 text = "red: exit 1 (tests/task/list/test_started_tasks.py: 4 failed on NotImplementedError of the stub make_started_tasks)"
 noted = 2026-12-04 08:50:43+00:00
 task = "T-0764"
+
+[[progress]]
+text = "red: exit 1 (the grep of verified=make_verification in primitives.py; the 64 named tests pass before the change)"
+noted = 2026-12-04 08:53:16+00:00
+task = "T-0765"

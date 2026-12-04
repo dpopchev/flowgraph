@@ -8,6 +8,7 @@ import pytest
 
 from flowgraph.criterion import (
     Answer,
+    CriterionError,
     Decision,
     DecisionError,
     EmptyPartError,
@@ -99,6 +100,15 @@ def test_a_work_item_with_another_criterion_takes_no_decision() -> None:
         match=r"^CH-0001 takes no decision: only a Spike is completed with one$",
     ):
         completed_work_item(PLAIN_READY, ON, COMMIT, Decision("yes", "yes"))
+
+
+@pytest.mark.model
+def test_a_work_item_built_with_an_answer_is_refused() -> None:
+    answer = Answer("Can one file hold the record?", "yes, one file", "yes")
+    with pytest.raises(
+        CriterionError, match=r"^a Probe states a hypothesis, not a hypothesis and its decision$"
+    ):
+        make_work_item(ONE, "a title", answer, "", CREATED)  # pyright: ignore[reportArgumentType]
 
 
 @pytest.mark.model

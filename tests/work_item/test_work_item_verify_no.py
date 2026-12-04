@@ -8,10 +8,10 @@ import pytest
 
 from flowgraph.criterion import (
     NO_COMMIT,
-    Criterion,
     Decision,
     Defect,
     Hypothesis,
+    OpenCriterion,
     make_defect,
     make_hypothesis,
     make_scenario,
@@ -52,7 +52,9 @@ TEXT = "status listed no reason"
 TASK = make_task(make_task_id(1), "a task title", "an output", "", CREATED)
 
 
-def completed(kind: Kind, criterion: Criterion, decision: Decision | None = None) -> WorkItemState:
+def completed(
+    kind: Kind, criterion: OpenCriterion, decision: Decision | None = None
+) -> WorkItemState:
     """A work item of that kind with one Task, started and completed."""
     made = make_work_item(make_work_item_id(kind, 1), "a title", criterion, "", CREATED)
     begun = started_task(started_work_item(append_task(made, TASK), ON), make_task_id(1), ON)

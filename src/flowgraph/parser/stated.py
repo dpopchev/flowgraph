@@ -4,8 +4,8 @@ a complete or a land, and the deviation of an amend."""
 import argparse
 
 from flowgraph.criterion import (
-    Criterion,
     Decision,
+    OpenCriterion,
     make_decision,
     make_defect,
     make_hypothesis,
@@ -15,7 +15,7 @@ from flowgraph.knowledge import DEVIATION, KnowledgeLine, make_knowledge_line
 from flowgraph.record import Now
 
 
-def criterion_added(args: argparse.Namespace) -> Criterion:
+def criterion_added(args: argparse.Namespace) -> OpenCriterion:
     """The criterion the arguments of an add state, in the form the kind added takes.
 
     Raises EmptyPartError naming the first part that is blank.

@@ -15,6 +15,7 @@ from flowgraph.criterion import (
     Criterion,
     CriterionError,
     Evidence,
+    OpenCriterion,
     said,
 )
 from flowgraph.knowledge import KnowledgeLine
@@ -50,7 +51,7 @@ class WorkItem:
 
     id: WorkItemId
     title: str
-    criterion: Criterion
+    criterion: OpenCriterion
     description: str
     created: datetime
     tasks: tuple[Task, ...]
@@ -69,7 +70,7 @@ class StartedWorkItem:
 
     id: WorkItemId
     title: str
-    criterion: Criterion
+    criterion: OpenCriterion
     description: str
     created: datetime
     started: datetime
@@ -90,7 +91,7 @@ class BlockedWorkItem:
 
     id: WorkItemId
     title: str
-    criterion: Criterion
+    criterion: OpenCriterion
     description: str
     created: datetime
     started: datetime
@@ -145,7 +146,7 @@ class RemovedWorkItem:
 
     id: WorkItemId
     title: str
-    criterion: Criterion
+    criterion: OpenCriterion
     description: str
     created: datetime
     removed: datetime
@@ -183,7 +184,7 @@ SaveWorkItem = Callable[[WorkItemState], None]
 def make_work_item(
     item_id: WorkItemId,
     title: str,
-    criterion: Criterion,
+    criterion: OpenCriterion,
     description: str,
     created: datetime,
     parent: Parent = STANDALONE,

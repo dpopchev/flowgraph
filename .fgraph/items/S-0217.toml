@@ -1,0 +1,16 @@
+id = "S-0217"
+state = "backlog"
+title = "Raise the headings of In Progress that show the started work items against limits.started, and the started work items that show their age in days, from none to every one"
+description = "Filed on the word of the developer of 2026-12-04 (all) on the suggestions for the direction Agile Workflow Using Kanban; it lets the developer see at a glance how full the In Progress column is against its limit and which started work item has stood longest, the two things a Kanban board steers by; both are read from the record and the clock, nothing is written."
+about = [
+    "in-progress",
+    "bucket",
+    "work-item",
+]
+complexity = "medium"
+created = 2026-12-04 18:37:54+00:00
+
+[criterion]
+given = "main after F-0043 (the buckets are headed Backlog (n), In Progress (n), Completed (n), Removed (n)), a record with limits.started = 3 in its config.toml, S-0001 started three days and S-0002 started one day before the clock, both started"
+when = "the developer runs fgraph status, or reads a frame of fgraph watch"
+then = "In Progress is headed `In Progress (2/3)`, the work items started as limits.started counts them against the limit, and the line of each started work item shows the whole days since its start, `3d` and `1d`, `0d` on the day it started, between its Tasks count and its title; with limits.started unset it is headed `In Progress (2)` and no line shows an age"

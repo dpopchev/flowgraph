@@ -100,3 +100,8 @@ task = "T-0762"
 text = "red: exit 1 (the grep of OpenCriterion in criterion/model.py; the 1122 named tests pass before the change)"
 noted = 2026-12-04 08:47:17+00:00
 task = "T-0763"
+
+[[progress]]
+text = "red: exit 1 (tests/task/list/test_started_tasks.py: 4 failed on NotImplementedError of the stub make_started_tasks)"
+noted = 2026-12-04 08:50:43+00:00
+task = "T-0764"

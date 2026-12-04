@@ -4,6 +4,10 @@ title = "Raise the lines of the Backlog of fgraph watch that show a count in bra
 description = "From the developer's request of 2026-12-01 (inbox note, item 3): fgraph watch, the Backlog, just show [] and W/T, not 0/3 W. Its Tasks are written when it is ordered."
 parent = "F-0043"
 realizes = 1
+about = [
+    "frame",
+    "backlog",
+]
 complexity = "low"
 created = 2026-12-01 16:04:25+00:00
 

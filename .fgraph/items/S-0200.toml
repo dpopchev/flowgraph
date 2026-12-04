@@ -30,6 +30,15 @@ check = "test -f tests/status/text/test_status_headings.py && uv run pytest test
 expected_output = "changed: src/flowgraph/status/buckets.py holds HEADINGS, the four words, and heading(bucket, face); changed: status_text of src/flowgraph/status/text.py heads each bucket with heading(bucket, face), so a frame of watch reads 'Backlog (n)', 'In Progress (n)', 'Completed (n)', 'Removed (n)' and status reads as before; created: tests/status/text/test_status_headings.py states it; no xfail mark is left in tests/functional/test_watch_headings.py; every existing test that reads a frame of watch holds the capitalized headings"
 created = 2026-12-04 17:45:27+00:00
 
+[[tasks]]
+id = "T-1108"
+state = "backlog"
+title = "Change docs/reference.md and docs/domain-model.md to say a frame of fgraph watch heads its buckets Backlog, In Progress, Completed and Removed"
+description = "Two files, prose only, plain ASCII; keep what S-0198 added next to them. In docs/reference.md find the example that follows the line 'fgraph watch --count 1' (its first output line '# 12/40 W  2026-11-23 14:05:09+00:00') by grep and change its '# backlog (28)' to '# Backlog (28)'; after the sentence 'A frame shows the buckets' (and what S-0198 put after it) add: 'A frame heads its buckets Backlog, In Progress, Completed and Removed; fgraph status heads them backlog, in-progress, completed and removed, and its JSON names them so (S-0200).' In docs/domain-model.md add a bullet after the bullet S-0198 added (the one with 'a Feature as [n W]') saying the same. Out of bounds: every file but these two."
+check = "grep -qF '# Backlog (28)' docs/reference.md && grep -qF 'Backlog, In Progress, Completed and Removed' docs/reference.md && grep -qF 'Backlog, In Progress, Completed and Removed' docs/domain-model.md"
+expected_output = "changed: docs/reference.md, the example frame of `fgraph watch --count 1` shows '# Backlog (28)' and its sentences say a frame heads its buckets Backlog, In Progress, Completed and Removed while fgraph status keeps the lower-case words; changed: docs/domain-model.md, a bullet after the one the S-0198 bullet follows says the same, naming S-0200"
+created = 2026-12-04 17:45:28+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open from the request of 2026-12-01: whether fgraph status heads its buckets the same, and whether the keys of status --format json stay backlog and in-progress (the brief keeps them unless a wish says otherwise)."

@@ -1,4 +1,8 @@
-"""The reactions to a completion: its Feature completed, or its next work item started."""
+"""The reactions to a write: a completion completes its Feature or starts its next work item.
+
+The start of a Feature starts its first work item; the removal of a Feature removes its work
+items in Backlog; a closing answered no files its Bug.
+"""
 
 from collections.abc import Sequence
 from datetime import UTC, datetime
@@ -11,7 +15,12 @@ from flowgraph.development import make_slug
 from flowgraph.development.scope import OutOfScopeError
 from flowgraph.feature import FeatureState, completed_feature, make_feature, started_feature
 from flowgraph.item.commands import ToBranch, Written
-from flowgraph.item.happened import WorkItemCompleted
+from flowgraph.item.happened import (
+    ClosingAnsweredNo,
+    FeatureRemoved,
+    FeatureStarted,
+    WorkItemCompleted,
+)
 from flowgraph.item.react import reacted
 from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
 from flowgraph.record import make_config
@@ -30,8 +39,11 @@ from flowgraph.work_item import (
     removed_work_item,
     started_task,
     started_work_item,
+    verified_work_item,
     work_item_row,
 )
+from flowgraph.work_item.agent import NO_AGENT, Agent
+from flowgraph.work_item.handed import handed_work_item
 
 pytestmark = pytest.mark.command
 
@@ -83,6 +95,8 @@ def store(
     restores: list[None],
     *,
     refuse_feature: bool = False,
+    saved_items: list[WorkItemState] | None = None,
+    refuse_item: bool = False,
 ) -> Store:
     """The store of a record holding those Stories and the started Feature.
 
@@ -93,7 +107,11 @@ def store(
     features: dict[FeatureId, FeatureState] = {F1: STARTED}
 
     def save_work_item(item: WorkItemState) -> None:
+        if refuse_item:
+            raise OutOfScopeError("the work item is not written here")
         held[item.id] = item
+        if saved_items is not None:
+            saved_items.append(item)
 
     def save_feature(saved_feature: FeatureState) -> None:
         if refuse_feature:
@@ -129,11 +147,20 @@ def react(
     saved_features: list[FeatureState] | None = None,
     restores: list[None] | None = None,
     refuse_feature: bool = False,
+    saved_items: list[WorkItemState] | None = None,
+    refuse_item: bool = False,
 ) -> Written:
     """React to the write on a record of those Stories; what the write then says."""
     features = [] if saved_features is None else saved_features
     restored = [] if restores is None else restores
-    held = store(items, features, restored, refuse_feature=refuse_feature)
+    held = store(
+        items,
+        features,
+        restored,
+        refuse_feature=refuse_feature,
+        saved_items=saved_items,
+        refuse_item=refuse_item,
+    )
     return reacted(written, held, lambda: NOW, UNLIMITED)
 
 
@@ -204,3 +231,89 @@ def test_a_work_item_standing_alone_leaves_the_write_as_it_is() -> None:
 def test_a_write_with_nothing_happened_is_returned_as_it_is() -> None:
     written = Written(COMPLETED_ALONE, COMPLETE_MESSAGE)
     assert react([done(), story(3)], written) == written
+
+
+def feature_start(agent: Agent | None = None) -> Written:
+    """What the start of F-0001 with S-0003 says, as the move returns it, handed to that agent."""
+    handed = NO_AGENT if agent is None else agent
+    return Written(
+        "started F-0001 with S-0003\n",
+        "chore: start F-0001 in the record",
+        ToBranch(S3, make_slug("title-3")),
+        happened=(FeatureStarted(F1, S3, DAY[7], handed),),
+    )
+
+
+def test_a_feature_started_saves_its_first_work_item_started_at_its_time() -> None:
+    saved_items: list[WorkItemState] = []
+    react([story(3)], feature_start(), saved_items=saved_items)
+    assert saved_items == [started_work_item(story(3), DAY[7])]
+
+
+def test_the_first_work_item_is_handed_to_the_agent_the_start_names() -> None:
+    saved_items: list[WorkItemState] = []
+    react([story(3)], feature_start(Agent("sonnet-a1")), saved_items=saved_items)
+    assert saved_items == [
+        handed_work_item(started_work_item(story(3), DAY[7]), Agent("sonnet-a1"))
+    ]
+
+
+def test_a_feature_started_leaves_the_write_as_it_is() -> None:
+    assert react([story(3)], feature_start()) == feature_start()
+
+
+def feature_removal() -> Written:
+    """What the removal of F-0001 says, as the move returns it."""
+    return Written(
+        "removed F-0001\n",
+        "chore: remove F-0001 in the record",
+        happened=(FeatureRemoved(F1, "filed by mistake", DAY[7], False),),
+    )
+
+
+def test_a_feature_removed_saves_each_work_item_of_it_in_backlog_removed_with_it() -> None:
+    saved_items: list[WorkItemState] = []
+    react([story(1), story(3), story(4, STANDALONE)], feature_removal(), saved_items=saved_items)
+    assert saved_items == [
+        removed_work_item(story(1), "filed by mistake", DAY[7]),
+        removed_work_item(story(3), "filed by mistake", DAY[7]),
+    ]
+
+
+def test_a_work_item_of_a_removed_feature_removed_before_is_not_saved_again() -> None:
+    saved_items: list[WorkItemState] = []
+    react([removed(1), story(3)], feature_removal(), saved_items=saved_items)
+    assert saved_items == [removed_work_item(story(3), "filed by mistake", DAY[7])]
+
+
+def test_a_feature_removed_leaves_the_write_as_it_is() -> None:
+    assert react([story(1), story(3)], feature_removal()) == feature_removal()
+
+
+ANSWER = "status listed no reason"
+
+
+def answered_no() -> Written:
+    """What a no on S-0002 says, as the move returns it."""
+    answered = verified_work_item(done(parent=STANDALONE), ANSWER, DAY[7], "no")
+    return Written(
+        "verified S-0002 no\n",
+        "chore: verify S-0002 no in the record",
+        happened=(ClosingAnsweredNo(answered, ANSWER, DAY[7]),),
+    )
+
+
+def test_a_closing_answered_no_names_the_bug_it_adds_after_the_answer() -> None:
+    written = react([done(parent=STANDALONE)], answered_no())
+    assert written.out == "verified S-0002 no\nadded B-0001 amending S-0002\n"
+
+
+def test_the_message_names_the_answer_no_and_the_bug_added() -> None:
+    written = react([done(parent=STANDALONE)], answered_no())
+    assert written.message == "chore: verify S-0002 no and add B-0001 in the record"
+
+
+def test_the_bug_added_amends_the_work_item_answered_no() -> None:
+    saved_items: list[WorkItemState] = []
+    react([done(parent=STANDALONE)], answered_no(), saved_items=saved_items)
+    assert saved_items[0].relations.amends == done().id

@@ -12,6 +12,7 @@ from flowgraph.development import make_slug
 from flowgraph.development.driver import NoComplexityError
 from flowgraph.development.limits import LimitError
 from flowgraph.development.parallel import ParallelError
+from flowgraph.development.scope import OutOfScopeError
 from flowgraph.feature import (
     FeatureNotFoundError,
     FeatureState,
@@ -27,6 +28,8 @@ from flowgraph.feature.start import (
     start_feature_item,
 )
 from flowgraph.item.commands import ToBranch, Written
+from flowgraph.item.happened import FeatureStarted
+from flowgraph.item.react import reacted
 from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
 from flowgraph.record import Config, make_config
 from flowgraph.record.queue import Queue, make_queue
@@ -52,6 +55,7 @@ from flowgraph.work_item import (
     started_work_item,
     work_item_row,
 )
+from flowgraph.work_item.agent import NO_AGENT
 
 pytestmark = pytest.mark.command
 
@@ -126,10 +130,28 @@ def store(
     feature: FeatureState = FEATURE,
     queue: Queue = NO_QUEUE,
     saved: Saved | None = None,
+    *,
+    refuse_item: bool = False,
+    restores: list[None] | None = None,
 ) -> Store:
-    """The store of a record holding those Stories, that Feature and that queue."""
+    """The store of a record holding those Stories, that Feature and that queue.
+
+    The save of a work item is refused when asked; each restore of its files is noted in
+    `restores`, and one asked when it is None is a failure.
+    """
     kept = Saved() if saved is None else saved
     held = {item.id: item for item in items}
+
+    def save_work_item(item: WorkItemState) -> None:
+        if refuse_item:
+            raise OutOfScopeError("the work item is not written here")
+        kept.items.append(item)
+
+    def restore_files() -> None:
+        if restores is None:
+            never()
+        else:
+            restores.append(None)
 
     def load_feature(feature_id: FeatureId) -> FeatureState:
         if feature_id != feature.id:
@@ -143,11 +165,11 @@ def store(
         load_work_item=held.__getitem__,
         find_work_item_detail=never,
         find_task_ids=never,
-        save_work_item=kept.items.append,
+        save_work_item=save_work_item,
         load_queue=lambda: queue,
         save_queue=never,
         find_changed_files=never,
-        restore_files=never,
+        restore_files=restore_files,
         features=FeatureStore(load_feature, kept.features.append, lambda: ["F-0001"]),
     )
 
@@ -160,13 +182,17 @@ def start(
     slug: str | None = None,
     config: Config = UNLIMITED,
     named: str = "F-0001",
+    refuse_item: bool = False,
+    restores: list[None] | None = None,
 ) -> tuple[Written, Saved]:
-    """Start the Feature named on a record of those Stories; what it says and what it saved."""
+    """Start the Feature named on a record of those Stories; what it says and what it saved.
+
+    The write is the move and the reactions run on it, as a command runs them.
+    """
     saved = Saved()
-    written = start_feature_item(
-        named, slug, store(items, feature, queue, saved), lambda: NOW, config
-    )
-    return written, saved
+    held = store(items, feature, queue, saved, refuse_item=refuse_item, restores=restores)
+    moved = start_feature_item(named, slug, held, lambda: NOW, config)
+    return reacted(moved, held, lambda: NOW, config), saved
 
 
 def test_a_feature_started_says_its_first_work_item_and_names_the_branch_of_that_one() -> None:
@@ -175,7 +201,15 @@ def test_a_feature_started_says_its_first_work_item_and_names_the_branch_of_that
         "started F-0001 with S-0001\n",
         "chore: start F-0001 in the record",
         ToBranch(S1, make_slug("title-1")),
+        happened=(FeatureStarted(F1, S1, NOW, NO_AGENT),),
     )
+
+
+def test_a_refused_save_of_the_first_work_item_puts_every_file_back_once() -> None:
+    restores: list[None] = []
+    with pytest.raises(OutOfScopeError):
+        start([story(1), story(2)], refuse_item=True, restores=restores)
+    assert restores == [None]
 
 
 def test_a_feature_started_is_saved_started_now() -> None:

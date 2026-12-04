@@ -10,8 +10,10 @@ from flowgraph.criterion import NO_COMMIT, make_scenario
 from flowgraph.development.scope import OutOfScopeError
 from flowgraph.feature import FeatureState, completed_feature, make_feature, started_feature
 from flowgraph.item.commands import Written
+from flowgraph.item.react import reacted
 from flowgraph.item.verify import verify_item_no
 from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
+from flowgraph.record import make_config
 from flowgraph.record.store import FeatureStore, Store
 from flowgraph.story import make_story_id
 from flowgraph.task import make_task, make_task_id
@@ -51,19 +53,19 @@ def story(parent: Parent) -> WorkItemState:
 
 class Record:
     """A record of the Story S-0001 and the Feature F-0001: what it saved and how often it was
-    put back; with `refuse_story` the save of the Story is refused, as out of the scope of a
+    put back; with `refuse_bug` the save of a Bug is refused, as out of the scope of a
     branch."""
 
-    def __init__(self, item: WorkItemState, feature: FeatureState, refuse_story: bool = False):
+    def __init__(self, item: WorkItemState, feature: FeatureState, refuse_bug: bool = False):
         self.saved: list[WorkItemState] = []
         self.restored = 0
         self.held = {item.id: item}
         self.feature = feature
-        self.refuse_story = refuse_story
+        self.refuse_bug = refuse_bug
 
     def save_work_item(self, item: WorkItemState) -> None:
-        if self.refuse_story and item.id == make_story_id(1):
-            raise OutOfScopeError("S-0001 is not written here")
+        if self.refuse_bug and item.id.kind == BUG:
+            raise OutOfScopeError("the Bug is not written here")
         self.saved.append(item)
 
     def load_feature(self, feature_id: FeatureId) -> FeatureState:
@@ -89,8 +91,10 @@ class Record:
 
 
 def verify(record: Record) -> Written:
-    """A no on S-0001 of the record."""
-    return verify_item_no("S-0001", TEXT, record.store(), lambda: ON)
+    """A no on S-0001 of the record, the move and the reactions run on it as a command runs them."""
+    held = record.store()
+    moved = verify_item_no("S-0001", TEXT, held, lambda: ON)
+    return reacted(moved, held, lambda: ON, make_config(""))
 
 
 def test_a_no_names_the_work_item_and_the_bug_it_adds() -> None:
@@ -106,23 +110,29 @@ def test_the_message_of_its_commit_names_the_verify_and_the_add() -> None:
 def test_the_bug_of_a_work_item_under_a_feature_not_completed_joins_that_feature() -> None:
     record = Record(story(F1), STARTED)
     verify(record)
-    assert record.saved[0].parent == F1
+    assert record.saved[1].parent == F1
 
 
 def test_the_bug_of_a_work_item_under_a_completed_feature_stands_alone() -> None:
     record = Record(story(F1), COMPLETED)
     verify(record)
-    assert record.saved[0].parent == STANDALONE
+    assert record.saved[1].parent == STANDALONE
 
 
-def test_a_save_refused_after_the_bug_is_saved_puts_every_file_back() -> None:
-    record = Record(story(STANDALONE), STARTED, refuse_story=True)
+def test_a_refused_save_of_the_bug_puts_every_file_back_once() -> None:
+    record = Record(story(STANDALONE), STARTED, refuse_bug=True)
     with pytest.raises(OutOfScopeError):
         verify(record)
     assert record.restored == 1
 
 
+def test_the_work_item_is_saved_before_its_bug() -> None:
+    record = Record(story(STANDALONE), STARTED)
+    verify(record)
+    assert record.saved[0].id == make_story_id(1)
+
+
 def test_the_bug_is_of_the_kind_bug() -> None:
     record = Record(story(STANDALONE), STARTED)
     verify(record)
-    assert record.saved[0].id.kind == BUG
+    assert record.saved[1].id.kind == BUG

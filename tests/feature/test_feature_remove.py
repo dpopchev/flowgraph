@@ -35,8 +35,11 @@ from flowgraph.feature.move import check_move
 from flowgraph.feature.remove import remove_named
 from flowgraph.feature.start import check_start_under_feature
 from flowgraph.item.commands import Written
+from flowgraph.item.happened import FeatureRemoved
+from flowgraph.item.react import reacted
 from flowgraph.knowledge import FINDING, make_knowledge_line
 from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
+from flowgraph.record import make_config
 from flowgraph.record.queue import make_queue
 from flowgraph.record.store import FeatureStore, Store
 from flowgraph.relation import RelationError
@@ -135,10 +138,28 @@ def store(
     items: Sequence[WorkItemState] = (),
     feature: FeatureState = FEATURE,
     saved: Saved | None = None,
+    *,
+    refuse_item: bool = False,
+    restores: list[None] | None = None,
 ) -> Store:
-    """The store of a record holding those Stories and that Feature as F-0001."""
+    """The store of a record holding those Stories and that Feature as F-0001.
+
+    The save of a work item is refused when asked; each restore of its files is noted in
+    `restores`, and one asked when it is None is a failure.
+    """
     kept = Saved() if saved is None else saved
     held = {item.id: item for item in items}
+
+    def save_work_item(item: WorkItemState) -> None:
+        if refuse_item:
+            raise OutOfScopeError("the work item is not written here")
+        kept.items.append(item)
+
+    def restore_files() -> None:
+        if restores is None:
+            never()
+        else:
+            restores.append(None)
 
     def load_feature(feature_id: FeatureId) -> FeatureState:
         if feature_id != ONE:
@@ -152,19 +173,30 @@ def store(
         load_work_item=held.__getitem__,
         find_work_item_detail=never,
         find_task_ids=never,
-        save_work_item=kept.items.append,
+        save_work_item=save_work_item,
         load_queue=lambda: make_queue([]),
         save_queue=never,
         find_changed_files=never,
-        restore_files=never,
+        restore_files=restore_files,
         features=FeatureStore(load_feature, kept.features.append, lambda: ["F-0001"]),
     )
 
 
-def remove(items: Sequence[WorkItemState], feature: FeatureState = FEATURE) -> Saved:
-    """What the remove of F-0001 for the reason saved in a record holding those Stories."""
+def remove(
+    items: Sequence[WorkItemState],
+    feature: FeatureState = FEATURE,
+    *,
+    refuse_item: bool = False,
+    restores: list[None] | None = None,
+) -> Saved:
+    """What the remove of F-0001 for the reason saved in a record holding those Stories.
+
+    The write is the move and the reactions run on it, as a command runs them.
+    """
     saved = Saved()
-    remove_named("F-0001", REASON, store(items, feature, saved), lambda: ON)
+    held = store(items, feature, saved, refuse_item=refuse_item, restores=restores)
+    moved = remove_named("F-0001", REASON, held, lambda: ON)
+    reacted(moved, held, lambda: ON, make_config(""))
     return saved
 
 
@@ -333,7 +365,19 @@ def test_a_file_whose_state_line_and_the_removal_it_holds_disagree_is_refused_na
 @pytest.mark.command
 def test_a_feature_removed_says_its_id_and_the_message_of_its_commit() -> None:
     removed = remove_named("F-0001", REASON, store([story(1)]), lambda: ON)
-    assert removed == Written("removed F-0001\n", "chore: remove F-0001 in the record")
+    assert removed == Written(
+        "removed F-0001\n",
+        "chore: remove F-0001 in the record",
+        happened=(FeatureRemoved(ONE, REASON, ON, False),),
+    )
+
+
+@pytest.mark.command
+def test_a_refused_save_of_a_work_item_of_it_puts_every_file_back_once() -> None:
+    restores: list[None] = []
+    with pytest.raises(OutOfScopeError):
+        remove([story(1), story(2)], refuse_item=True, restores=restores)
+    assert restores == [None]
 
 
 @pytest.mark.command

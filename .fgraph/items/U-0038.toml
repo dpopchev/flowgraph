@@ -14,6 +14,11 @@ depends_on = [
     "Q-0004",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main at 0f34a6af (the merge b8d99e78 plus one record commit) by read-only subagent haiku-u0038 on 2026-12-04, TMPDIR unset: make check exit 0, 6907 passed in 373.07s, [DONE] all checks passed. The move returns what happened: complete_item of item/moves.py:203 returns happened=(WorkItemCompleted(done),), Written of item/commands.py:84 holds happened; the two reactions run at one boundary: reacted of item/react.py:68 (case WorkItemCompleted :76, completed_with :54, start_next :61, store.restore_files() :35) is run by command_said (parser/command.py:221) and land_item (development/land.py:222); complete_and_start_next and complete_with_feature are in no .py of src or tests; item/moves.py names no feature.complete; docs/domain-model.md:3304 names src/flowgraph/item/react.py. fgraph complete and fgraph land print and commit what they did: tests/functional/test_complete_feature.py, test_start_next.py, test_land_work_item.py, test_land_merge.py and test_release_feature_close.py, which hold their outputs, 78 passed. git status clean after the run."
+on = 2026-12-04 05:54:10+00:00
+
 [criterion]
 given = "main, where complete_item of src/flowgraph/item/moves.py and the landing of src/flowgraph/development/land.py call the completion of the Feature and the start of its next work item themselves (src/flowgraph/feature/complete.py, src/flowgraph/feature/next.py)"
 when = "make check runs"

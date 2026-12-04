@@ -27,6 +27,7 @@ from flowgraph.feature import (
     started_feature,
 )
 from flowgraph.item.commands import MESSAGE, ItemIdError, ToBranch, Written, parse_item_id
+from flowgraph.item.happened import FeatureStarted
 from flowgraph.parent import FeatureId, Standalone, feature_id_text, parse_feature_id
 from flowgraph.record import Config, Now
 from flowgraph.record.queue import queued
@@ -46,7 +47,6 @@ from flowgraph.work_item import (
     work_item_id_text,
 )
 from flowgraph.work_item.agent import NO_AGENT, make_agent
-from flowgraph.work_item.handed import handed_work_item
 
 
 class NoWorkItemError(ValueError):
@@ -133,6 +133,9 @@ def start_feature_item(
     the development on, when a work item of it in Backlog has none, the first in start order named,
     and NoComplexityError naming the Feature and the first one in start order that holds no
     complexity when an agent drives the development; nothing is saved.
+
+    Only the Feature is saved: `reacted` of flowgraph.item.react starts its first work item in
+    the same write, and puts every file back when that fails.
     """
     feature_id = parse_feature_id(feature)
     named = feature_id_text(feature_id)
@@ -152,13 +155,15 @@ def start_feature_item(
     branch = make_slug(slug) if slug is not None else slug_of_title(held.title)
     handed = NO_AGENT if agent is None else make_agent(agent)
     try:
-        begun = handed_work_item(work_item.started_work_item(held, on), handed)
+        work_item.started_work_item(held, on)
     except NoTaskError as error:
         raise NoTaskError(f"{named} cannot start: {error}") from error
     store.features.save_feature(started)
-    store.save_work_item(begun)
     out = f"started {named} with {work_item_id_text(first)}\n"
-    return Written(out, MESSAGE.format(f"start {named}"), ToBranch(first, branch))
+    happened = (FeatureStarted(feature_id, first, on, handed),)
+    return Written(
+        out, MESSAGE.format(f"start {named}"), ToBranch(first, branch), happened=happened
+    )
 
 
 def _awaited_feature(item: WorkItemState) -> FeatureId | None:

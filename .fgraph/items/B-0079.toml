@@ -1,0 +1,22 @@
+id = "B-0079"
+state = "backlog"
+title = "Cut the tests make check fails in the worktree of a started work item from 31 failed and 60 errors to none"
+complexity = "medium"
+created = 2026-12-04 07:32:27+00:00
+filed_during = "U-0039"
+
+[criterion]
+observed = "make check in the worktree of U-0039 (wi/U-0039-cut-the-reactions-decided, after T-0829 at fc93965d) printed 31 failed, 6828 passed, 60 errors in 537 s, as its lane sonnet-u0039 reported on 2026-12-04; among them tests/functional/test_mcp_planning.py and tests/functional/test_start_branch.py::TestAStoryStartedOutsideAGitWorkTree, the latter refused with 'S-0001 cannot start: the branch wi/S-0001-raise-the-stories-fgraph is there already', the same when run alone, while git branch --list 'wi/S-0001*' in the worktree lists none; main not yet run to compare"
+expected = "make check passes in the worktree of a started work item as it does on main: 0 failed, 0 errors"
+
+[[knowledge]]
+kind = "finding"
+text = "Probe of 2026-12-04 by read-only subagent sonnet-u0039: tests/functional/test_start_branch.py and tests/functional/test_mcp_planning.py pass on main (22c2e5b0) and in the worktree of U-0039 (cd95ccaf), 58 passed each, with pytest tmp_path under /tmp/pytest-of-dimitar; so the change of U-0039 is not their cause. Inferred, not run: /home/dimitar/.git is a stray repository holding wi/S-0001-raise-the-stories-fgraph and wi/S-0001-hello-prints-hello; check_branch_free (src/flowgraph/development/start_branch.py:106-140) finds the enclosing repository by walking up, so a test whose tmp_path sits under /home/dimitar (TestAStoryStartedOutsideAGitWorkTree, tests/functional/test_start_branch.py:172-178) sees that branch and is refused with the words of start_branch.py:40, as the lane saw. Next smallest experiment: run that test with --basetemp in a new empty directory under /home/dimitar, predicting the 'is there already' refusal. Open: whether the fix is the environment (the stray /home/dimitar/.git, the developer's) or the tests (tmp_path not under any git work tree, e.g. GIT_CEILING_DIRECTORIES)."
+noted = 2026-12-04 07:33:42+00:00
+mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Run of 2026-12-04 by read-only subagent haiku-u0039: env TMPDIR=/tmp make check in the worktree of U-0039 (after T-0830 at a028e87b) printed 6919 passed in 513.88s, [DONE] all checks passed, exit 0; the same tree in the run of its lane printed 33 failed, 60 errors. So every failure and every error of the lane's run depends on where the temp dir sits, the 60 errors included, and none on the code; consistent with the stray /home/dimitar/.git of the earlier finding, its cause still inferred."
+noted = 2026-12-04 08:00:07+00:00
+mark = "open"

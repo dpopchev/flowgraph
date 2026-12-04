@@ -30,6 +30,15 @@ check = "test -f tests/status/text/test_status_frame_count.py && uv run pytest t
 expected_output = "created: src/flowgraph/status/face.py holds Face(StrEnum) with STATUS and FRAME; changed: feature_lines of src/flowgraph/status/feature_lines.py takes a face and writes '[n W]' (or '[]' for none) in place of the progress of a Feature in Backlog under FRAME; status_text takes a face; watch_item passes FRAME; created: tests/status/text/test_status_frame_count.py states it; no xfail mark is left in tests/functional/test_watch_backlog_count.py; fgraph status writes what it wrote"
 created = 2026-12-04 17:45:20+00:00
 
+[[tasks]]
+id = "T-1105"
+state = "backlog"
+title = "Change docs/reference.md and docs/domain-model.md to say a frame of fgraph watch lists a Feature of the Backlog as [n W]"
+description = "Two files, prose only, plain ASCII. In docs/reference.md find the sentence 'A frame shows the buckets' by grep (never by a line number) and add after it: 'In its Backlog a frame lists a Feature as [n W], n the work items it holds, and a work item as [n T]; fgraph status lists a Feature as 0/n W as before (S-0198).' Keep the words 'a Feature as [n W]' whole on one line. In docs/domain-model.md find the bullet 'On a terminal a frame of watch replaces the one before it' by grep and add a bullet after it saying the same, with the developer's words of 2026-12-01: fgraph watch, the Backlog, just show [] and W/T, not 0/3 W. Out of bounds: every file but these two."
+check = "grep -qF 'a Feature as [n W]' docs/reference.md && grep -qF 'a Feature as [n W]' docs/domain-model.md"
+expected_output = "changed: docs/reference.md, after the sentence 'A frame shows the buckets `watch.buckets` names.' of the watch section, says that in its Backlog a frame lists a Feature as [n W], a work item as [n T], and that fgraph status keeps the progress of a Feature; changed: docs/domain-model.md, after the bullet that begins 'On a terminal a frame of watch replaces the one before it', gains a bullet with the same facts, naming S-0198"
+created = 2026-12-04 17:45:22+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open from the request of 2026-12-01: whether [n W] and [n T] replace the progress in the Backlog of fgraph status too, or of watch alone."

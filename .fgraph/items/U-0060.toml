@@ -10,7 +10,7 @@ depends_on = [
 filed_during = "U-0058"
 
 [criterion]
-given = "main after U-0058, where Slug, SlugError, make_slug and slug_of_title live in src/flowgraph/work_item/slug.py and src/flowgraph/development/__init__.py still re-exports them for feature/next.py, feature/start.py and parser/refusals.py"
+given = "main after U-0058 and U-0062, where Slug, SlugError, make_slug and slug_of_title live in src/flowgraph/work_item/slug.py and src/flowgraph/development/__init__.py still re-exports them for command/next.py, command/start.py and parser/refusals.py"
 when = "make check runs"
 then = "it still passes with those three importing the names from flowgraph.work_item.slug and the re-export dropped, and every command of fgraph prints what it printed"
 

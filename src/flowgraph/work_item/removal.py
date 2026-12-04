@@ -18,7 +18,6 @@ from flowgraph.task import (
     StartedTask,
     Task,
     TaskState,
-    completed_already,
     removed,
 )
 from flowgraph.work_item.id import (
@@ -32,12 +31,12 @@ from flowgraph.work_item.model import (
     BlockedWorkItem,
     CompletedWorkItem,
     OpenWorkItem,
-    RemovedAlreadyError,
     RemovedWorkItem,
     StartedWorkItem,
     WorkItem,
     WorkItemState,
 )
+from flowgraph.work_item.state import work_item_refusal
 
 
 def _reason_kept(reason: str, superseded_by: WorkItemId | None) -> str:
@@ -133,10 +132,8 @@ def removed_work_item(
     match item:
         case WorkItem() | StartedWorkItem() | BlockedWorkItem():
             return _gone(item, reason, on, superseded_by)
-        case CompletedWorkItem():
-            raise completed_already(work_item_id_text(item.id))
-        case RemovedWorkItem():
-            raise RemovedAlreadyError(item.id)
+        case CompletedWorkItem() | RemovedWorkItem():
+            raise work_item_refusal("remove", item)
         case _ as unreachable:
             assert_never(unreachable)
 

@@ -60,6 +60,18 @@ text = "From the draft of U-0063 by read-only subagent opus-u0063 of 2026-12-04:
 noted = 2026-12-04 10:44:15+00:00
 mark = "open"
 
+[[knowledge]]
+kind = "decision"
+text = "The decision of the developer of 2026-11-23 (S-0128#1), unchanged, now governing the path the Store moved to with U-0065 (src/flowgraph/record/store.py -> src/flowgraph/store/store.py, landed 2026-12-04 at c401b6d2): the items of a record stay in one directory, items/, one file per item with its state inside; a bucket is never a folder. Weighed that day against a folder per bucket: the bucket would be kept twice, in the folder and in the state, so a file could sit in the wrong one; every move would be a rename with an edit, which git often loses; a started item is written on its branch while main would move its file; and an id would be looked for in four places. One table of items with the state as a field is also the shape a store other than files would take. Left for S-0120 and F-0014: a single split of live items from an archive of the completed and removed ones, which are terminal."
+noted = 2026-12-04 15:42:02+00:00
+mark = "standing"
+governs = [
+    "src/flowgraph/store/store.py",
+]
+supersedes = [
+    "S-0128#1",
+]
+
 [[progress]]
 text = "red: exit 1 -- PAIRS_LEFT cut to record/work_item; tests/test_subpackage_imports.py 1 failed, 3 passed (feature/record and record/term still import both ways). 119 files import flowgraph.record.store, every one named by the brief."
 noted = 2026-12-04 15:25:51+00:00

@@ -65,3 +65,8 @@ task = "T-1056"
 text = "red: exit 1 -- PAIRS_LEFT = frozenset(); tests/test_subpackage_imports.py 1 failed, 3 passed (record/work_item still imports both ways). 60 files name flowgraph.record.queue or queue_file, every one named by the brief."
 noted = 2026-12-04 15:28:54+00:00
 task = "T-1057"
+
+[[progress]]
+text = "red: exit 1 -- the grep of the old paths finds docs/domain-model.md lines 3158 and 3582 (src/flowgraph/record/store.py); README.md has no store/ row and reads (U-0019): 3 on."
+noted = 2026-12-04 15:30:59+00:00
+task = "T-1058"

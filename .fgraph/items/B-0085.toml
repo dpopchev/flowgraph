@@ -1,5 +1,5 @@
 id = "B-0085"
-state = "started"
+state = "completed"
 title = "Cut the keys holding a word of the developer that the tool config_set of fgraph mcp sets for an agent from every one to none"
 description = "From the inbox note 2026-12-01-claude-config-set-approver of the session of ~/.claude (a read-only review there on 2026-12-01; the pick of the developer there, inbox, was to raise it before S-0186 starts), filed on 2026-12-04 on the word of the developer (file). The note asked for an open Finding on S-0186 before it started; S-0186 was completed on 2026-12-02 (1acdc9a6) with no guard, so it is filed as a Bug that amends it. Constraints of the note: the word of the developer on a landing stays out of every MCP tool, as F-0022 decided, and no tool may change who gives it; config show as a read tool is unaffected. Data of the note: the configuration of a record, about 20 keys, one row per dotted key and value, set rarely, read at every landing. Its two unknowns are kept as open Findings on this item. No Task yet: drafted when the item is ordered."
 about = [
@@ -11,7 +11,9 @@ about = [
 complexity = "low"
 created = 2026-12-04 17:32:08+00:00
 started = 2026-12-04 20:16:43+00:00
+completed = 2026-12-04 21:27:23+00:00
 agent = "haiku-b0085"
+commit = "6e1e9525"
 amends = "S-0186"
 
 [criterion]

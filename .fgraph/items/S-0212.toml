@@ -14,6 +14,11 @@ completed = 2026-12-04 21:11:28+00:00
 agent = "sonnet-s0212"
 commit = "946421fd"
 
+[verified]
+answer = "yes"
+text = "Run on main at 744ef4ff (after the landing 946421fd) on 2026-12-04 by subagent haiku-s0212: fgraph knowledge --unreached exited 0 and listed 7 decisions, S-0212#2, B-0078#2, U-0035#3, Q-0004#3, U-0036#3, U-0022#3, U-0012#3, each (standing); fgraph knowledge --unreached --format json exited 0 with the same 7 refs under lines, each with governs [] and about [] and mark standing; fgraph show gives each of the 7 items bucket completed; 33 live standing lines in all, so 26 left out. Not met on main by this run: the one line for none and a pending item's line left out -- both are held by tests/functional/test_knowledge_unreached.py, landed with it."
+on = 2026-12-04 21:12:38+00:00
+
 [criterion]
 given = "a record that holds live standing lines, some of which govern no file and are about no term"
 when = "the developer runs fgraph knowledge --unreached, in text and with --format json"

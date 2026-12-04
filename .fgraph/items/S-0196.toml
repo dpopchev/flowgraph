@@ -1,9 +1,11 @@
 id = "S-0196"
-state = "backlog"
+state = "removed"
 title = "Raise the commands that make the delivery of a repository complete from none to one, for fgraph its local install"
 description = "From the developer's request of 2026-12-01 (local/inbox note flowgraph-watch-show-init-wishes, item 1). Beside F-0036, which smoke-runs the built wheel installed alone. Its Tasks are written when it is ordered."
 complexity = "medium"
 created = 2026-12-01 16:04:17+00:00
+removed = 2026-12-04 17:53:54+00:00
+reason = "removed on the word of the developer of 2026-12-04 (agree group 1): the behavior it asks for runs today as make install of mk/wheel.mk (make -C CHECKOUT install), as its own Then says; the read-only drafter sonnet-b0066 found that any draft would add a name and no behavior, and no home, scope or name was given for more. Refile with those three if a command of fgraph for any repository is wanted"
 
 [criterion]
 given = "a repository of fgraph whose main holds landed work"

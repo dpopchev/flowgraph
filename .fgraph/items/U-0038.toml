@@ -1,5 +1,5 @@
 id = "U-0038"
-state = "started"
+state = "completed"
 title = "Cut the reactions decided inside the completion and the landing of a work item from two to none: the Feature it completes and the next work item it starts"
 description = "Phase 3, drafted on 2026-11-25 and filed on the word of the developer of that day (F-0032). It waits for the Spike of F-0032. Its Tasks are written before its Feature starts."
 parent = "F-0032"
@@ -7,7 +7,9 @@ realizes = 1
 complexity = "high"
 created = 2026-11-25 08:57:04+00:00
 started = 2026-12-04 05:06:01+00:00
+completed = 2026-12-04 05:46:09+00:00
 agent = "opus-u0038"
+commit = "b8d99e78"
 depends_on = [
     "Q-0004",
 ]

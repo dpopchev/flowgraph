@@ -87,3 +87,8 @@ task = "T-0820"
 text = "red tests/item/test_complete_item.py: 2 failed (saved alone, happened), 2 passed on the code before (a Task says nothing happened, a refused completion saves nothing)"
 noted = 2026-12-04 05:21:23+00:00
 task = "T-0820"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-04 05:26:41+00:00
+task = "T-0821"

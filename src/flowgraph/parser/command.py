@@ -8,6 +8,12 @@ import argparse
 from functools import partial
 from pathlib import Path
 
+from flowgraph.across.feature_item import (
+    add_feature_item,
+    complete_feature_item,
+    is_feature_id,
+    parent_named,
+)
 from flowgraph.command.amend import amend_named
 from flowgraph.command.block import block_named, unblock_named
 from flowgraph.command.land import land_item
@@ -22,12 +28,6 @@ from flowgraph.development.commit_task import commit_task
 from flowgraph.development.release import release_trunk
 from flowgraph.development.remove_started import branch_removed
 from flowgraph.development.sync import sync_branch
-from flowgraph.feature.item import (
-    add_feature_item,
-    complete_feature_item,
-    is_feature_id,
-    parent_named,
-)
 from flowgraph.item.commands import (
     Written,
     add_item,

@@ -5,11 +5,11 @@ from pathlib import Path
 
 from flowgraph.about import about_item
 from flowgraph.about.through import through_item
+from flowgraph.across.feature_item import show_any_item
 from flowgraph.brief.path_scope import path_scope
 from flowgraph.brief.read import brief_output
 from flowgraph.context import context_output
 from flowgraph.development.commit import OpenGit, Said
-from flowgraph.feature.item import show_any_item
 from flowgraph.goal.read import goal_output
 from flowgraph.graph import graph_text
 from flowgraph.item.id import id_spelled, is_task_id

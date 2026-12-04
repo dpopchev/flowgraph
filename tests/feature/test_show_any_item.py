@@ -4,7 +4,7 @@ from typing import Never
 
 import pytest
 
-from flowgraph.feature.item import show_any_item
+from flowgraph.across.feature_item import show_any_item
 from flowgraph.record.store import FeatureStore, Store, TermStore
 from flowgraph.status.show_document import ShowFormatError
 

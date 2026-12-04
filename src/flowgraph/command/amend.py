@@ -13,6 +13,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, fields, replace
 from typing import assert_never
 
+from flowgraph.across.feature_item import is_feature_id
 from flowgraph.feature import (
     BlockedFeature,
     CompletedFeature,
@@ -24,7 +25,6 @@ from flowgraph.feature import (
     make_feature,
     noted_feature,
 )
-from flowgraph.feature.item import is_feature_id
 from flowgraph.item.amend import amend_task_item
 from flowgraph.item.commands import MESSAGE, Written, amend_item
 from flowgraph.item.id import is_task_id, parse_amended_id

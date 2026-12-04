@@ -1,12 +1,14 @@
 id = "Q-0006"
-state = "started"
+state = "completed"
 title = "Settled: the order of the subpackages of src/flowgraph that leaves no two importing each other"
 description = "Filed on 2026-12-04 on the word of the developer (shrink; U-0019, its decision of 2026-12-04), from the review of read-only subagent sonnet-u0019 against main at 59d4129b, which tabled each of the 19 pairs with the import of each direction (the hand-back of sonnet-u0019 of 2026-12-03). Q-0004 says the shape of U-0038 and U-0039 moves none of these pairs. Its answer files one Upkeep per family under F-0032, each cutting named pairs from PAIRS_LEFT of tests/test_subpackage_imports.py, before the Upkeep that realizes criterion 3. Its one Task is written when it is ordered."
 parent = "F-0032"
 complexity = "high"
 created = 2026-12-04 04:39:26+00:00
 started = 2026-12-04 08:44:32+00:00
+completed = 2026-12-04 09:25:52+00:00
 agent = "opus-q0006"
+commit = "c6043fec"
 depends_on = [
     "U-0019",
 ]
@@ -14,6 +16,8 @@ filed_during = "U-0019"
 
 [criterion]
 hypothesis = "Do the fifteen pairs left after U-0019 and U-0058 fall in three families -- the Store (record/store.py and the aggregates it builds, which import it back), the views beside an aggregate that read others (knowledge/list.py, feature/item.py, status/), and the value types shared by the file readers (KnowledgeLine, FeatureRow, task_row) -- so that one acyclic order, views moved up, value types moved down and the Store built at the edge or its kinds injected, cuts every pair, as a probe of the pairs shows?"
+decision = "Three families do not cut every pair: development/feature is a fourth, COMMAND -- the commands that write a second aggregate (the reactions F-0032 is about). With four families one acyclic order cuts all fifteen pairs left after U-0058, probed in scratch copies to 0 pairs and no cycle (order COMMAND, VIEW, VALUE, STORE: 14, 6, 3, 0). Proposed: one Upkeep per family under F-0032, after U-0058, in the order COMMAND (cuts development/feature), VIEW (8 pairs), VALUE (3 pairs: the item file shapes move below work_item; KnowledgeLine and FeatureRow stay), STORE (3 pairs: record/store, queue and queue_file move above the aggregates), each filed on the word of the developer before U-0059; the pair table and the probes are its progress note of 2026-12-04."
+answer = "no"
 
 [[tasks]]
 id = "T-1041"

@@ -54,12 +54,13 @@ commit = "6a689a70d6c5c7fb7cd76f2ee30091d02d4bcb77"
 
 [[tasks]]
 id = "T-1046"
-state = "backlog"
+state = "started"
 title = "Update README.md and docs/domain-model.md to name src/flowgraph/command and the paths of the eleven modules moved there -> no doc names a moved path, the subpackage table holds command/ and the pairs left read 14"
 description = "Drafted on 2026-12-04 against main at 2f31e966 by read-only subagent opus-u0062 and agreed by the developer (agree u62). If test -f src/flowgraph/command/start.py fails, the third Task is not completed: stop and say so. Docs only. (1) docs/domain-model.md (5083): the five lines that name a moved path (item/verify.py, feature/start.py and item/react.py, item/react.py, feature/remove.py), found by grep -nE 'src/flowgraph/(item|feature|development)/(amend|block|complete|next|note|remove|start|react|verify|land|start_branch)\\.py' docs/domain-model.md, which finds exactly five on 2f31e966: the path only changes, each sentence otherwise as it is; no doc names a moved module by its dotted path. (2) README.md (187): the subpackage table gains the row command/ in its sorted place, before context/, padded to the widths of the table; the rows of feature/ and development/ are reworded as the output says; the sentence (U-0019): 16 on 2026-12-04 reads 14 with the date of the Task (16 was stale after U-0058). The pytest of the check proves the 14 the README states. Red first: the check fails on the grep of the old paths (probed exit 1 before, 0 after). Stop if a sixth line names a moved path; say which. Out of bounds: the rows the table lacks, brief/ and goal/ (B-0082); every other passage of docs/; src/ and tests/."
 check = "env TMPDIR=/tmp uv run pytest tests/test_subpackage_imports.py -q -p no:cacheprovider && ! grep -qE 'src/flowgraph/(item/(react|verify)|feature/(amend|block|complete|next|note|remove|start)|development/(land|start_branch))\\.py' docs/domain-model.md README.md && grep -q '^| `command/`' README.md && grep -q '(U-0019): 14 on' README.md && make lines && uv run pyright"
 expected_output = "changed: docs/domain-model.md names src/flowgraph/command/verify.py, start.py, react.py and remove.py where it named their old paths; the subpackage table of README.md gains the row command/ (the commands that write a second aggregate, and the reactions run at one boundary), the row of feature/ reads the Feature, its states, moves and views, the row of development/ reads branch, commits, scope, gate and the checks of a landing; the sentence on the pairs left reads 14 on the day of the Task"
 created = 2026-12-04 10:27:12+00:00
+started = 2026-12-04 10:37:49+00:00
 
 [[knowledge]]
 kind = "deviation"

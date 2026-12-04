@@ -4,6 +4,7 @@ title = "Cut the passages of README.md and docs/domain-model.md that say what fg
 description = "Found by the lane sonnet-s0205 at the hand-back of S-0205 on 2026-12-02; its T-1016 changed the passages around README.md line 832 and docs/domain-model.md line 397. Line numbers are of the branch before the landing; find the passages by grep. Its Tasks are written when it is ordered."
 about = [
     "backlog",
+    "planned",
 ]
 complexity = "low"
 created = 2026-12-02 14:14:21+00:00

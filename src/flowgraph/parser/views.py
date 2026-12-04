@@ -55,7 +55,15 @@ def view_said(
     match args.command:
         case "knowledge":
             return Said(
-                knowledge_output(args.format, args.kind, args.about, store, args.search, args.live)
+                knowledge_output(
+                    args.format,
+                    args.kind,
+                    args.about,
+                    store,
+                    args.search,
+                    args.live,
+                    args.unreached,
+                )
             )
         case "terms":
             return Said(terms_text(store))

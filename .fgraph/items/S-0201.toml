@@ -63,3 +63,12 @@ mark = "open"
 supersedes = [
     "S-0201#2",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-04 (agree, open point 8): the location a frame names is the record of main, the path of the .fgraph the run reads -- in the worktree of a work item that of main -- written as record: PATH on a line of its own under the head, as its Tasks T-1115 to T-1117 are drafted."
+noted = 2026-12-04 20:01:30+00:00
+mark = "standing"
+supersedes = [
+    "S-0201#1",
+]

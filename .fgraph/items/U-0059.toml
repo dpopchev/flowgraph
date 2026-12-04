@@ -1,5 +1,5 @@
 id = "U-0059"
-state = "started"
+state = "completed"
 title = "Cut the pairs of subpackages of src/flowgraph that import each other from those left to none"
 description = "Filed on 2026-12-04 on the word of the developer (shrink; U-0019, its decision of 2026-12-04): it carries the Then that U-0019 held until that day and realizes criterion 3 of F-0032 in its place; the interim Upkeeps filed by the answer of Q-0006 land before it, and it lands last. Its Tasks are written when it is ordered; a grep of a directory in a check carries --include='*.py'."
 parent = "F-0032"
@@ -7,7 +7,9 @@ realizes = 3
 complexity = "high"
 created = 2026-12-04 04:39:32+00:00
 started = 2026-12-04 16:21:46+00:00
+completed = 2026-12-04 16:33:46+00:00
 agent = "opus-u0059"
+commit = "ddae0961"
 depends_on = [
     "Q-0006",
     "U-0065",

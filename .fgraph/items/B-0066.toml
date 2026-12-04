@@ -2,6 +2,9 @@ id = "B-0066"
 state = "backlog"
 title = "Cut the comparisons of the Backlog order of two records filed with the same moves, in tests and in their comments, from every one to none"
 description = "Found by the lane sonnet-s0185 on 2026-12-01 while working T-0889: its functional test compares fgraph show of six items in place of the status of the whole record for this reason. Its Tasks are written when it is ordered."
+about = [
+    "backlog",
+]
 complexity = "low"
 created = 2026-12-01 20:35:01+00:00
 filed_during = "S-0185"

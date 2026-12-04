@@ -60,3 +60,8 @@ created = 2026-12-04 10:27:12+00:00
 text = "red: exit 2 -- pytest tests/development/land tests/development/start_branch, 3 collection errors, ModuleNotFoundError: No module named 'flowgraph.command', after the three test imports name flowgraph.command"
 noted = 2026-12-04 10:27:57+00:00
 task = "T-1043"
+
+[[progress]]
+text = "red: exit 2 -- pytest tests/item/test_reacted.py tests/item/test_verify_item_no.py, ModuleNotFoundError: No module named 'flowgraph.command.react', after the five test files import from flowgraph.command"
+noted = 2026-12-04 10:31:25+00:00
+task = "T-1044"

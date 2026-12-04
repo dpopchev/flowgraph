@@ -68,3 +68,12 @@ supersedes = [
     "B-0085#1",
     "B-0085#2",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Tasks T-1085, T-1086, T-1087 redrafted on 2026-12-04 by read-only subagent sonnet-b0085 to the Decision of the developer of 2026-12-04 (go with recommendations), in place of the first drafts; not reviewed: reviewed before the lane of B-0085 starts. Complexity proposed by the redraft: low. Parts of the item amended with it: expected. Still assumed, each for the developer to keep or change: (1) ASSUMED: the key is compared as given, exactly (set_setting in src/flowgraph/parser/command.py reads it as given); a spelling that differs is refused by fgraph config set itself as an unknown key. (2) ASSUMED: development.gate is refused whatever its value, a value of `none` included; the refusal does not read the configuration. Stale in the item against main on 2026-12-04: (1) Task texts T-1085 to T-1087 name development.approver alone and a value `agent` in the line; both are replaced here by the three keys and the line without a value. Remark of the coordinator: read whole by the coordinator against the Decision B-0085#4: the three keys and a line with no value are in every Task. The description of the docs Task words the line for docs/reference.md without the backticks the source and the tests give it; the lane keeps one wording. The earlier finding named the item where the Task ids belong; this line names them."
+noted = 2026-12-04 18:04:00+00:00
+mark = "open"
+supersedes = [
+    "B-0085#3",
+]

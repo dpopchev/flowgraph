@@ -19,7 +19,7 @@ import pytest
 pytestmark = pytest.mark.functional
 
 HELD = ("development.approver", "development.gate", "delivery.push")
-HELD_IDS = dict(zip(HELD, (2, 3, 4), strict=True))
+HELD_IDS: dict[str, int] = dict(zip(HELD, (2, 3, 4), strict=True))
 REFUSAL = "refused: {key} is the developer's to set; run `fgraph config set {key} VALUE` yourself"
 SET_PARALLEL = "set development.parallel = 3\n"
 HELD_LINES = (
@@ -152,13 +152,11 @@ def result(session: Outcome, id_: Any) -> dict[str, Any]:
 
 
 @pytest.mark.parametrize("key", HELD)
-@pytest.mark.xfail(strict=True, reason="B-0085: config_set refuses the held keys")
 def test_a_config_set_of_a_held_key_is_a_tool_error(session: Outcome, key: str) -> None:
     assert result(session, HELD_IDS[key]).get("isError") is True
 
 
 @pytest.mark.parametrize("key", HELD)
-@pytest.mark.xfail(strict=True, reason="B-0085: config_set refuses the held keys")
 def test_the_refusal_holds_its_one_line(session: Outcome, key: str) -> None:
     assert result(session, HELD_IDS[key]).get("content") == [
         {"type": "text", "text": REFUSAL.format(key=key)}
@@ -166,7 +164,6 @@ def test_the_refusal_holds_its_one_line(session: Outcome, key: str) -> None:
 
 
 @pytest.mark.parametrize("line", HELD_LINES)
-@pytest.mark.xfail(strict=True, reason="B-0085: config_set refuses the held keys")
 def test_a_held_key_keeps_its_value_after_the_session(
     session: Outcome, record: Record, line: str
 ) -> None:

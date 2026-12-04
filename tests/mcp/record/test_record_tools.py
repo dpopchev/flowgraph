@@ -1,10 +1,11 @@
 """The record tools of fgraph mcp: the argv each call runs, and the arguments refused."""
 
+import re
 from typing import Any
 
 import pytest
 
-from flowgraph.mcp.record import RECORD_TOOLS
+from flowgraph.mcp.record import RECORD_TOOLS, HeldKey
 from flowgraph.mcp.tools import Tool, ToolArgumentsError, command_of
 
 pytestmark = pytest.mark.view
@@ -59,6 +60,32 @@ def test_a_config_set_runs_config_set_of_the_key_and_value() -> None:
         "--",
         "status.backlog",
         "3",
+    ]
+
+
+@pytest.mark.parametrize("key", ["development.approver", "development.gate", "delivery.push"])
+def test_a_config_set_of_a_held_key_is_refused(key: str) -> None:
+    line = f"refused: {key} is the developer's to set; run `fgraph config set {key} VALUE` yourself"
+    message = "^" + re.escape(line) + "$"
+    with pytest.raises(ToolArgumentsError, match=message):
+        argv("config_set", key=key, value="x")
+
+
+def test_a_config_set_of_development_parallel_runs_config_set() -> None:
+    assert argv("config_set", key="development.parallel", value="3") == [
+        "config",
+        "set",
+        "--",
+        "development.parallel",
+        "3",
+    ]
+
+
+def test_the_held_keys_are_the_approver_the_gate_and_the_push() -> None:
+    assert [key.value for key in HeldKey] == [
+        "development.approver",
+        "development.gate",
+        "delivery.push",
     ]
 
 

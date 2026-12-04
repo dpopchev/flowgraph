@@ -7,9 +7,6 @@ complexity = "medium"
 created = 2026-12-04 09:48:42+00:00
 started = 2026-12-04 13:36:02+00:00
 agent = "sonnet-u0064"
-progress = [
-    { text = "red: exit 2", noted = 2026-12-04 13:36:54+00:00, task = "T-1053" },
-]
 depends_on = [
     "U-0063",
 ]
@@ -49,3 +46,13 @@ description = "Drafted on 2026-12-04 by read-only subagent sonnet-u0064 on a scr
 check = "env TMPDIR=/tmp uv run pytest tests/test_subpackage_imports.py -q -p no:cacheprovider && ! grep -rqE 'src/flowgraph/item/(file|file_refusal|held_time|task_file)\\.py' docs README.md src --include='*.md' --include='*.py' && grep -q '^| `held/`' README.md && grep -q '^| `item/` .*ids and commands by id' README.md && ! grep -q \"an item's file, ids\" README.md && grep -q '(U-0019): 3 on' README.md && make lines && uv run pyright"
 expected_output = "changed: README.md: the table of subpackages gains the row held/ (the shapes of an item file: its tables, the times it holds, its refusal) between graph/ and item/, the row of item/ reads its ids and commands by id, the sentence on the pairs left (U-0019) reads 3 on the day of the Task; docs/domain-model.md names src/flowgraph/held/file.py and src/flowgraph/held/file_refusal.py where it named their old paths under src/flowgraph/item/"
 created = 2026-12-04 13:35:55+00:00
+
+[[progress]]
+text = "red: exit 2"
+noted = 2026-12-04 13:36:54+00:00
+task = "T-1053"
+
+[[progress]]
+text = "red: exit 1 (1 failed, 3 passed)"
+noted = 2026-12-04 13:38:32+00:00
+task = "T-1054"

@@ -22,3 +22,9 @@ description = "Probed on main (read-only): the check fails today at test -f. tes
 check = "test -f tests/work_item/test_slug.py && ! grep -q 'def test_a_slug_of_letters_digits_and_hyphens' tests/development/branch/test_branch.py && ! grep -q 'slug_of_title' tests/development/branch/test_branch.py && env TMPDIR=/tmp uv run pytest tests/work_item/test_slug.py tests/development/branch -q -p no:cacheprovider && uv run pyright"
 expected_output = "moved: the tests test_a_slug_of_letters_digits_and_hyphens_is_kept_as_written, test_a_slug_holding_another_character_is_refused, test_the_slug_of_a_title_is_its_first_four_words_lower_cased, test_the_slug_of_a_title_drops_every_character_but_a_letter_or_a_digit, test_the_slug_of_a_title_skips_a_word_with_no_letter_or_digit and test_the_slug_of_a_title_with_no_letter_or_digit_is_refused from tests/development/branch/test_branch.py to tests/work_item/test_slug.py (new); tests/development/branch/test_branch.py keeps its other tests"
 created = 2026-12-04 17:41:16+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "First-draft Tasks U-0061, drafted on 2026-12-04 by read-only subagent sonnet-u0060 on the word of the developer of 2026-12-04 (populate first draft tasks), filed as drafted and not reviewed: reviewed before the lane of U-0061 starts. Complexity proposed by the draft: low. Assumptions of the draft, each for the developer to keep or change: (1) This is a split, not a git mv: tests/development/branch/test_branch.py also tests branch_of, Branch and check_slug_branched (they stay), so only the six slug test functions (13 collected: 1 + 8 parametrized + 4) are cut from it into the new tests/work_item/test_slug.py. (2) Independent of U-0060 (no common file); either order. U-0060 first only because it edits files U-0066 moves."
+noted = 2026-12-04 17:41:17+00:00
+mark = "open"

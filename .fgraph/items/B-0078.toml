@@ -2,6 +2,10 @@ id = "B-0078"
 state = "backlog"
 title = "A test repository of the suite commits into a git repository that encloses its TMPDIR"
 description = "Filed on 2026-12-04 by the coordinator from the hand-back of opus-u0038, which ran the gate with TMPDIR=/var/tmp/U-0038-tmp instead (6892 passed). The repository at /home/dimitar is the developer's to remove; this Bug is about the suite alone. Its Tasks are written when it is ordered."
+about = [
+    "record",
+    "development",
+]
 complexity = "medium"
 created = 2026-12-04 05:46:04+00:00
 filed_during = "U-0038"

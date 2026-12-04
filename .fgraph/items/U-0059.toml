@@ -1,0 +1,17 @@
+id = "U-0059"
+state = "backlog"
+title = "Cut the pairs of subpackages of src/flowgraph that import each other from those left to none"
+description = "Filed on 2026-12-04 on the word of the developer (shrink; U-0019, its decision of 2026-12-04): it carries the Then that U-0019 held until that day and realizes criterion 3 of F-0032 in its place; the interim Upkeeps filed by the answer of Q-0006 land before it, and it lands last. Its Tasks are written when it is ordered; a grep of a directory in a check carries --include='*.py'."
+parent = "F-0032"
+realizes = 3
+complexity = "high"
+created = 2026-12-04 04:39:32+00:00
+depends_on = [
+    "Q-0006",
+]
+filed_during = "U-0019"
+
+[criterion]
+given = "main after U-0019, U-0058, Q-0006 and the Upkeeps its answer files, where PAIRS_LEFT of tests/test_subpackage_imports.py names the pairs of subpackages still importing each other"
+when = "make check runs with the check of the imports taken per subpackage"
+then = "it still passes, with no subpackage importing one that imports it back and no PAIRS_LEFT in tests/test_subpackage_imports.py, and every command of fgraph prints what it printed before"

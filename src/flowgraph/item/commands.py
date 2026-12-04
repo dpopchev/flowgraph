@@ -10,7 +10,6 @@ from functools import partial
 
 from flowgraph import work_item
 from flowgraph.criterion import OpenCriterion
-from flowgraph.development import Slug
 from flowgraph.feature.move import check_move
 from flowgraph.feature.realizes import check_realized
 from flowgraph.item.happened import Happened
@@ -31,6 +30,7 @@ from flowgraph.record.store import Store
 from flowgraph.status import BACKLOG, COMPLETED, STARTED, find_backlog, status_item
 from flowgraph.task import task_id_text
 from flowgraph.work_item import Complexity, Kind, WorkItemId, work_item_id_text
+from flowgraph.work_item.slug import Slug
 
 # The ids of an item live in id.py and the listing of the status in flowgraph.status; both stay
 # importable from here.

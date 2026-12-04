@@ -12,6 +12,15 @@ given = "a record with items in every bucket"
 when = "fgraph watch draws a frame"
 then = "its buckets are headed Backlog, In Progress, Completed and Removed, capitalized words, not backlog and in-progress"
 
+[[tasks]]
+id = "T-1106"
+state = "backlog"
+title = "Add tests/functional/test_watch_headings.py -> failing on the criterion of S-0200"
+description = "One new file, no source change: tests/functional/test_watch_headings.py (new), pytestmark = pytest.mark.functional, one assert per test. Copy Outcome, fgraph, at, record and the list EVERY (one completed, one started, one in Backlog, one removed) with their helpers (completed, CRITERION, ADD_TASK) from tests/functional/test_watch_frame.py. XFAIL = pytest.mark.xfail(strict=True, reason='S-0200: a frame of watch heads its buckets in lower case'). headings(out) = the lines that match r'^[A-Za-z]+( [A-Za-z]+)? \\(\\d+\\)$' of `watch --count 1` (import re). Red tests under XFAIL, parametrized over the four words, one case each: the heading is among headings(out) for 'Backlog (1)', 'In Progress (1)', 'Completed (1)', 'Removed (1)'. Red: no heading of the frame is lower case (all(h == h[0].upper() + h[1:] ...) written as: [h for h in headings if h[0].islower()] == []). Guards, no mark: `status` still lists 'backlog (1)', 'in-progress (1)', 'completed (1)', 'removed (1)' among its lines; the buckets of `status --format json` are named backlog, in-progress, completed, removed in that order. See each marked test fail under --runxfail. Existing tests: none changes. Out of bounds: every file under src/, every other test file, README.md, docs/."
+check = "uv run pytest tests/functional/test_watch_headings.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_watch_headings.py"
+expected_output = "created: tests/functional/test_watch_headings.py states that a frame of fgraph watch heads its buckets Backlog (1), In Progress (1), Completed (1) and Removed (1) and no heading in lower case, and that fgraph status and its JSON keep their names. Each red test carries a strict xfail naming S-0200"
+created = 2026-12-04 17:45:25+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open from the request of 2026-12-01: whether fgraph status heads its buckets the same, and whether the keys of status --format json stay backlog and in-progress (the brief keeps them unless a wish says otherwise)."

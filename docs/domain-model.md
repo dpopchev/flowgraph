@@ -2728,7 +2728,13 @@ commit, a Task as a work item.
   the first is completed or blocked; an unblock makes a Task started, so it
   is refused the same way beside a started Task. The refusal names the
   started Task, and a file that holds two started Tasks is refused when it is
-  read, since no move reaches it.
+  read, since no move reaches it. The Tasks of a started or a blocked work
+  item are a `StartedTasks` (`src/flowgraph/task/list.py`), built by
+  `make_started_tasks` alone, which refuses none and two started
+  where the state is built (U-0037), so no type builds what the start and the
+  moves refuse. `dataclasses.replace` is not checked by pyright, so a move
+  that replaces the Tasks or the criterion of a work item keeps its own
+  refusal.
 - With the development on, a work item is completed only once it is on
   `main`, and names its commit there. With it off no commit proves it
   (Evidence).
@@ -3121,7 +3127,14 @@ and its merge tool.
   kept beside the hypothesis they answer, as `decision` and `answer` in the
   criterion table. A Spike is not completed without its decision or its
   answer, no other kind and no Task takes one, and a file that holds a
-  decision before the Spike is completed is refused. A file of a Spike
+  decision before the Spike is completed is refused. No state before
+  Completed holds an Answer: the criterion of a work item in Backlog, started,
+  blocked or removed is an `OpenCriterion`
+  (`src/flowgraph/criterion/model.py`); the file of a Spike completed before
+  its answer was taken is completed by the settle of its read, not through a
+  started item that holds the Answer; and the answer of a closing is set in
+  one place, `verified_work_item` of `src/flowgraph/work_item/moves.py`,
+  which refuses a Spike, a file read included. A file of a Spike
   completed before the answer was taken holds none and is read as before; a
   file that holds an answer other than yes or no is refused naming the file.
   `fgraph show` lists the answer under the decision, and `fgraph knowledge`

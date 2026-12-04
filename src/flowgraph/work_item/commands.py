@@ -6,7 +6,7 @@ of a work item in flowgraph.work_item.task_commands.
 
 from collections.abc import Iterable
 
-from flowgraph.criterion import Criterion
+from flowgraph.criterion import OpenCriterion
 from flowgraph.knowledge import UNMARKED, KnowledgeKind, KnowledgeLine, Mark, make_knowledge_line
 from flowgraph.parent import NO_CRITERION, STANDALONE, Parent, Realizes
 from flowgraph.record import Now
@@ -35,7 +35,7 @@ def add_work_item(
     *,
     kind: Kind,
     title: str,
-    criterion: Criterion,
+    criterion: OpenCriterion,
     description: str,
     find_work_item_rows: FindWorkItemRows,
     save_work_item: SaveWorkItem,

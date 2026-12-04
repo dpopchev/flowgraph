@@ -6,11 +6,14 @@ from typing import assert_never
 
 from flowgraph.criterion import (
     Answer,
+    Criterion,
     CriterionError,
+    Decision,
     Hypothesis,
     NoReply,
     answered_before,
     evidence_written,
+    settled,
 )
 from flowgraph.item import (
     backlog_task,
@@ -24,7 +27,7 @@ from flowgraph.item import (
     task_primitives,
 )
 from flowgraph.parent import parent_text, parent_written, realizes_number, realizes_written
-from flowgraph.task import at_most_one_started
+from flowgraph.task import make_started_tasks
 from flowgraph.work_item.agent import agent_written
 from flowgraph.work_item.block import blocked_work_item
 from flowgraph.work_item.depends import id_held, relations_held, relations_primitives
@@ -49,11 +52,11 @@ from flowgraph.work_item.model import (
     make_work_item,
     progressed_work_item,
 )
-from flowgraph.work_item.moves import completed_work_item, started_work_item
+from flowgraph.work_item.moves import completed_work_item, started_work_item, verified_work_item
 from flowgraph.work_item.progress_file import progress_held, progress_primitives
 from flowgraph.work_item.removal import removed_work_item, superseded_by_of
 from flowgraph.work_item.state import state_name
-from flowgraph.work_item.verification import NoVerification, Verification, make_verification
+from flowgraph.work_item.verification import NoVerification, Verification
 
 
 def _verified_primitives(item: CompletedWorkItem) -> dict[str, object]:
@@ -139,7 +142,7 @@ def item_primitives(item: WorkItemState) -> dict[str, object]:
 
 
 def _verified(done: CompletedWorkItem, held: CompletedItemFile) -> CompletedWorkItem:
-    """The completed work item with the answer its file holds, built through its constructor.
+    """The completed work item with the answer its file holds, built through verified_work_item.
 
     Raises CriterionError when a Spike holds one and EmptyPartError when its text is blank.
     """
@@ -148,7 +151,20 @@ def _verified(done: CompletedWorkItem, held: CompletedItemFile) -> CompletedWork
     if isinstance(done.criterion, Answer):
         raise CriterionError("a Spike holds no answer of a closing: fgraph verify takes none")
     answer = held.verified
-    return replace(done, verified=make_verification(answer.answer, answer.text, answer.on))
+    return verified_work_item(done, answer.text, answer.on, answer.answer)
+
+
+def _settled_as_held(criterion: Criterion, decision: Decision | None, named: str) -> Criterion:
+    """The criterion the file of a completed item holds.
+
+    A hypothesis whose decision has no yes or no was answered before it was taken; any other is
+    left as settled leaves it.
+    """
+    match criterion, decision:
+        case Hypothesis(), Decision(answer=NoReply()):
+            return answered_before(criterion.question, decision.text)
+        case _:
+            return settled(criterion, decision, named)
 
 
 def item_held(held: HeldItemFile, kind: Kind, kinds: Sequence[Kind] = ()) -> WorkItemState:
@@ -156,11 +172,12 @@ def item_held(held: HeldItemFile, kind: Kind, kinds: Sequence[Kind] = ()) -> Wor
 
     An item and its Tasks past Backlog are built by the moves that took them there, so a file
     holds no state those moves could not reach; a removed one is removed from Backlog, then
-    holds each Task as its own moves built it. Raises TaskInProgressError when it holds more
-    than one started Task, CriterionError when it holds the criterion of another kind or a
-    decision before it is completed, DecisionError when its completion lacks its decision,
-    WorkItemIdError when it depends on an id of none of the kinds, RelationError when on itself,
-    and TaskIdError or TaskNotFoundError when a progress line names no Task of it.
+    holds each Task as its own moves built it. Raises NoTaskError when a started, blocked or
+    completed file holds no Task, TaskInProgressError when it holds more than one started Task,
+    CriterionError when it holds the criterion of another kind or a decision before it is
+    completed, DecisionError when its completion lacks its decision, WorkItemIdError when it
+    depends on an id of none of the kinds, RelationError when on itself, and TaskIdError or
+    TaskNotFoundError when a progress line names no Task of it.
     """
     criterion = criterion_held(held.criterion)
     decision = decision_held(held.criterion)
@@ -197,7 +214,8 @@ def item_held(held: HeldItemFile, kind: Kind, kinds: Sequence[Kind] = ()) -> Wor
             gone = removed_work_item(item, held.reason, held.removed, superseded_by)
             return replace(gone, tasks=tuple(task_held(task) for task in held.tasks))
         case StartedItemFile() | BlockedItemFile() | CompletedItemFile():
-            tasks = at_most_one_started(tuple(task_held(task) for task in held.tasks))
+            held_tasks = tuple(task_held(task) for task in held.tasks)
+            tasks = make_started_tasks(held_tasks, work_item_id_text(item_id))
             begun = replace(started_work_item(item, held.started), tasks=tasks)
             begun = handed_work_item(begun, agent_written(held.agent))
             match held:
@@ -205,16 +223,9 @@ def item_held(held: HeldItemFile, kind: Kind, kinds: Sequence[Kind] = ()) -> Wor
                     return blocked_work_item(begun, held.reason, held.waiting_on, held.since)
                 case CompletedItemFile():
                     commit = evidence_written(held.commit)
-                    question = begun.criterion
-                    if (
-                        decision
-                        and isinstance(decision.answer, NoReply)
-                        and isinstance(question, Hypothesis)
-                    ):
-                        earlier = answered_before(question.question, decision.text)
-                        begun = replace(begun, criterion=earlier)
-                        decision = None
-                    done = completed_work_item(begun, held.completed, commit, decision)
+                    done = completed_work_item(
+                        begun, held.completed, commit, decision, _settled_as_held
+                    )
                     return _verified(done, held)
                 case StartedItemFile():
                     return begun

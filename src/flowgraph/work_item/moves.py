@@ -1,15 +1,16 @@
 """The moves of a work item between its states: started, then completed, while it takes Tasks."""
 
+from collections.abc import Callable
 from dataclasses import replace
 from datetime import datetime
 from typing import assert_never
 
-from flowgraph.criterion import Answer, Decision, Evidence, settled
+from flowgraph.criterion import Answer, Criterion, Decision, Evidence, settled
 from flowgraph.task import (
-    NoTaskError,
     StartedAlreadyError,
     all_completed,
     completed_already,
+    make_started_tasks,
 )
 from flowgraph.work_item.handed import agent_text
 from flowgraph.work_item.id import work_item_id_text
@@ -32,6 +33,10 @@ from flowgraph.work_item.verification import (
     VerifiedAlreadyError,
     make_verification,
 )
+
+# The criterion a completion leaves: from the criterion, the decision given and the name of the
+# item; raises the refusal of the decision.
+Settle = Callable[[Criterion, Decision | None, str], Criterion]
 
 
 def still_open(item: WorkItemState) -> OpenWorkItem:
@@ -58,8 +63,6 @@ def started_work_item(item: WorkItemState, on: datetime) -> StartedWorkItem:
     when it is completed.
     """
     match item:
-        case WorkItem(tasks=()):
-            raise NoTaskError(f"{work_item_id_text(item.id)} has no Task to start with")
         case WorkItem():
             to_the_second = on.replace(microsecond=0)
             return StartedWorkItem(
@@ -69,7 +72,7 @@ def started_work_item(item: WorkItemState, on: datetime) -> StartedWorkItem:
                 item.description,
                 item.created,
                 to_the_second,
-                item.tasks,
+                make_started_tasks(item.tasks, work_item_id_text(item.id)),
                 item.parent,
                 item.complexity,
                 item.knowledge,
@@ -89,15 +92,20 @@ def started_work_item(item: WorkItemState, on: datetime) -> StartedWorkItem:
 
 
 def completed_work_item(
-    item: WorkItemState, on: datetime, commit: Evidence, decision: Decision | None = None
+    item: WorkItemState,
+    on: datetime,
+    commit: Evidence,
+    decision: Decision | None = None,
+    settle: Settle = settled,
 ) -> CompletedWorkItem:
     """The work item completed on that time, kept to the second, in that commit or without one.
 
     It holds its Tasks completed and removed. A work item that states a hypothesis is completed
-    with the decision that answers it, and its yes or no. Raises NotStartedError when it is in
-    Backlog, OpenTaskError naming the Tasks neither completed nor removed, DecisionError when a
-    hypothesis has no decision or no answer or another criterion is given a decision,
-    BlockedError when it is blocked and CompletedAlreadyError when it is completed.
+    with the decision that answers it, and its yes or no; settle is the rule that leaves the
+    criterion, settled by default. Raises NotStartedError when it is in Backlog, OpenTaskError
+    naming the Tasks neither completed nor removed, DecisionError when a hypothesis has no
+    decision or no answer or another criterion is given a decision, BlockedError when it is
+    blocked and CompletedAlreadyError when it is completed.
     """
     match item:
         case StartedWorkItem():
@@ -105,7 +113,7 @@ def completed_work_item(
             return CompletedWorkItem(
                 item.id,
                 item.title,
-                settled(item.criterion, decision, work_item_id_text(item.id)),
+                settle(item.criterion, decision, work_item_id_text(item.id)),
                 item.description,
                 item.created,
                 item.started,

@@ -73,6 +73,9 @@ class Answer:
 # The criterion of a work item: the one its kind takes, a hypothesis answered once completed.
 Criterion = Scenario | Defect | Hypothesis | Answer
 
+# The criterion of a work item not completed: the one its kind takes, never yet answered.
+OpenCriterion = Scenario | Defect | Hypothesis
+
 # What a criterion of each form states, as a refusal words it.
 STATES: Mapping[type[Criterion], str] = {
     Scenario: "a Given / When / Then",

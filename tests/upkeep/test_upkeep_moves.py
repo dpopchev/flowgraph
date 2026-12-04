@@ -13,6 +13,7 @@ from flowgraph.task import (
     OpenTaskError,
     StartedAlreadyError,
     completed,
+    make_started_tasks,
     make_task,
     make_task_id,
     started,
@@ -45,7 +46,13 @@ HALF = completed_task(BEGUN, make_task_id(1), ON, COMMIT)
 
 def test_an_upkeep_with_a_task_starts_with_its_task_in_backlog() -> None:
     assert started_upkeep(UPKEEP, ON) == StartedUpkeep(
-        make_upkeep_id(1), "a title", SCENARIO, "", CREATED, ON, (TASK,)
+        make_upkeep_id(1),
+        "a title",
+        SCENARIO,
+        "",
+        CREATED,
+        ON,
+        make_started_tasks((TASK,), "U-0001"),
     )
 
 

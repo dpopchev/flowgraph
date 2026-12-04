@@ -44,3 +44,9 @@ kind = "finding"
 text = "Open from the request of 2026-12-01: the categories -- one line each for more, can start and next, or the more counted by bucket or by kind; whether watch and status change together."
 noted = 2026-12-01 16:05:40+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "First-draft Tasks S-0202, S-0202, S-0202, drafted on 2026-12-04 by read-only subagent sonnet-s0198 on the word of the developer of 2026-12-04 (populate first draft tasks), filed as drafted and not reviewed: reviewed before the lane of S-0202 starts. Complexity proposed by the draft: medium. Assumptions of the draft, each for the developer to keep or change: (1) Open question 'the categories -- one line each for more, can start and next, or the more counted by bucket or by kind; whether watch and status change together': drafted as one line each, the title's own words, and for fgraph status and fgraph watch together (the title and the Then both name both). (2) The three lines read '  ... N more', '  M can start' and '  next ID', each indented two spaces under the last item as the line was; with nothing able to start only '  ... N more' is written, as today the count and the next are left out. (3) Only the Backlog changes: the '  ... N more' line of the other buckets (one category) stays; the JSON keys can_start and next_to_start stay. Remark of the coordinator at the filing: the coordinator checked the titles, the checks and the report of the drafter, not each description. The second Task rewrites the expected lines of ten existing test files, listed from a grep and not from a run; it changes the text of fgraph status too, as the title names both."
+noted = 2026-12-04 17:45:39+00:00
+mark = "open"

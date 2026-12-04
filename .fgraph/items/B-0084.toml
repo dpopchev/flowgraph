@@ -1,0 +1,11 @@
+id = "B-0084"
+state = "backlog"
+title = "fgraph show of a Feature counts a criterion met while a work item realizing it is still in backlog"
+description = "Seen by the coordinator on 2026-12-04 in fgraph show F-0032. rules/planning.md: a broken-down criterion holds once every nested leaf is verified. Its Tasks are written when it is ordered."
+complexity = "low"
+created = 2026-12-04 15:36:30+00:00
+filed_during = "U-0065"
+
+[criterion]
+observed = "fgraph show F-0032 on 2026-12-04 prints criterion 3 as met (met 4 of 4) while it is realized by U-0019 (completed) and U-0059 (backlog)"
+expected = "a criterion realized by several work items is met only once every one of them is verified, so F-0032 shows criterion 3 open and met 3 of 4"

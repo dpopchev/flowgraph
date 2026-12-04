@@ -1,0 +1,16 @@
+id = "S-0219"
+state = "backlog"
+title = "Raise the numbers of the flow fgraph prints for the whole record from none to two, the work items completed per week and the cycle time of the last completed work items"
+description = "Filed on the word of the developer of 2026-12-04 (all) on the suggestions for the direction Agile Workflow Using Kanban; the two numbers Kanban steers by, throughput and cycle time, are not printed by any command: the flow of one work item exists (fgraph status --times, the flow key of the JSON), the flow of the record does not."
+about = [
+    "completed",
+    "work-item",
+    "in-progress",
+]
+complexity = "medium"
+created = 2026-12-04 18:38:04+00:00
+
+[criterion]
+given = "a record whose work items were completed over several weeks, each with the time it was started and the time it was completed, and a clock"
+when = "the developer runs fgraph flow"
+then = "it prints the work items completed in each of the last 4 weeks, this week first, and, of the last 10 completed work items, the median and the longest cycle time from start to completion with the id of the longest, `--weeks N` and `--last N` changing the two counts and `--format json` printing the same numbers as one document"

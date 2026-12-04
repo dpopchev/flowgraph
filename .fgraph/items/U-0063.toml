@@ -78,3 +78,8 @@ created = 2026-12-04 12:04:41+00:00
 text = "red: exit 1 -- PAIRS_LEFT held 14 pairs before the edit (4 passed); with feature/relation, feature/status and feature/term removed, test 1 fails naming the three. Line counts as drafted, but src/flowgraph/feature/__init__.py is 91 lines already (draft: 92)."
 noted = 2026-12-04 12:05:25+00:00
 task = "T-1047"
+
+[[progress]]
+text = "red: exit 1 -- with item/knowledge and relation/work_item removed from PAIRS_LEFT, test 1 fails naming both."
+noted = 2026-12-04 12:07:20+00:00
+task = "T-1048"

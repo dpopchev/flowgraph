@@ -2,6 +2,11 @@ id = "U-0056"
 state = "backlog"
 title = "Cut the refusals of a move still worded inline in src/flowgraph/task/amend.py, feature/remove.py, feature/move.py and work_item/tasks.py from every one to none"
 description = "Filed on 2026-12-04 on the word of the developer (agree; U-0033, its decision of 2026-12-04) from the review of U-0033 by sonnet-u0033: the sites on main at 8c670cb7 were work_item/tasks.py:173 (is not blocked), task/amend.py:82 (is blocked) and :87 (is removed already), feature/remove.py:61 and :63, feature/move.py:42 and :44; the moves of task/moves.py (:48, :130, :161) and work_item/moves.py:86 are U-0034's. Re-count after U-0034 lands. Its Tasks are written when it is ordered; a grep of a directory in a check carries --include='*.py'."
+about = [
+    "task",
+    "work-item",
+    "feature",
+]
 complexity = "low"
 created = 2026-12-03 22:19:15+00:00
 filed_during = "U-0033"

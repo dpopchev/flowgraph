@@ -4,19 +4,27 @@ A move saves its own aggregate alone and says in `Written.happened` what it did;
 what each of those values asks of another aggregate, in the same write and before its commit:
 the completion of a work item completes its Feature when it is the last of it, else starts the
 next work item of that Feature; the start of a Feature starts its first work item and the
-removal of a Feature removes its work items in Backlog.
+removal of a Feature removes its work items in Backlog; a closing answered no files its Bug.
 """
 
+from functools import partial
 from typing import assert_never
 
 from flowgraph import work_item
+from flowgraph.bug import BUG
 from flowgraph.feature import CompletedFeature
 from flowgraph.feature.complete import completed_with
 from flowgraph.feature.next import NOT_STARTED, next_of, start_next
 from flowgraph.feature.remove import removed_under
 from flowgraph.item.commands import MESSAGE, Written
-from flowgraph.item.happened import FeatureRemoved, FeatureStarted, WorkItemCompleted
+from flowgraph.item.happened import (
+    ClosingAnsweredNo,
+    FeatureRemoved,
+    FeatureStarted,
+    WorkItemCompleted,
+)
 from flowgraph.item.moves import at_evidence
+from flowgraph.item.verify import bug_parent
 from flowgraph.parent import feature_id_text
 from flowgraph.record import Config, Now
 from flowgraph.record.store import Store
@@ -100,6 +108,33 @@ def _removed_with_feature(removed: FeatureRemoved, store: Store) -> None:
         raise
 
 
+def _bug_filed(written: Written, answered: ClosingAnsweredNo, store: Store) -> Written:
+    """Add the Bug the closing answered no files; what the write then says.
+
+    The Bug is named on a line of its own after the answer and in the message beside it. A
+    failure puts every file of the record back, the work item the move saved included, and is
+    raised.
+    """
+    try:
+        added = work_item.add_bug_of_no(
+            item=answered.item,
+            text=answered.text,
+            on=answered.on,
+            bug=BUG,
+            find_bug_rows=partial(store.find_work_item_rows, BUG),
+            join=partial(bug_parent, store),
+            save_work_item=store.save_work_item,
+        )
+    except Exception:
+        store.restore_files()
+        raise
+    named, bug = work_item_id_text(answered.item.id), work_item_id_text(added)
+    return Written(
+        f"{written.out}added {bug} amending {named}\n",
+        MESSAGE.format(f"verify {named} no and add {bug}"),
+    )
+
+
 def reacted(written: Written, store: Store, now: Now, config: Config) -> Written:
     """React to each value the write says happened, in order; what the write then says.
 
@@ -114,6 +149,8 @@ def reacted(written: Written, store: Store, now: Now, config: Config) -> Written
                 _first_started(started, store)
             case FeatureRemoved() as removed:
                 _removed_with_feature(removed, store)
+            case ClosingAnsweredNo() as answered:
+                written = _bug_filed(written, answered, store)
             case _ as unreachable:
                 assert_never(unreachable)
     return written

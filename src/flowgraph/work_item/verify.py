@@ -1,10 +1,12 @@
 """The verify command of a work item: it loads the completed item, answers its closing, saves it.
 
-A no moves nothing backwards: the work item stays completed and the no adds, in the same write,
-a Bug in Backlog that amends it, built as `fgraph add bug` builds one.
+A no moves nothing backwards: the work item stays completed and is saved alone by
+`verify_work_item_no`; the Bug in Backlog that amends it, built as `fgraph add bug` builds one, is
+added by `add_bug_of_no`, which `reacted` of flowgraph.item.react runs in the same write.
 """
 
 from collections.abc import Callable
+from datetime import datetime
 from typing import assert_never
 
 from flowgraph.criterion import Answer, Defect, Hypothesis, Scenario, make_defect
@@ -63,35 +65,46 @@ def verify_work_item_no(
     *,
     item_id: WorkItemId,
     text: str,
-    bug: Kind,
-    find_bug_rows: FindWorkItemRows,
-    join: JoinParent,
     load_work_item: LoadWorkItem,
     save_work_item: SaveWorkItem,
     now: Now,
+) -> CompletedWorkItem:
+    """Keep the answer no of the closing of the work item of that id, save it whole and alone;
+    the work item as saved.
+
+    It stays completed. Raises the refusals of the answer yes, and NotVerifiableError for a Spike,
+    before anything is saved; the Bug the no files is added by `add_bug_of_no`.
+    """
+    verified = verified_work_item(load_work_item(item_id), text, now(), "no")
+    _expected_of(verified)
+    save_work_item(verified)
+    return verified
+
+
+def add_bug_of_no(
+    *,
+    item: CompletedWorkItem,
+    text: str,
+    on: datetime,
+    bug: Kind,
+    find_bug_rows: FindWorkItemRows,
+    join: JoinParent,
+    save_work_item: SaveWorkItem,
 ) -> WorkItemId:
-    """Keep the answer no of the closing of the work item of that id and add the Bug it files;
-    the id of that Bug.
+    """Add the Bug the answer no on that completed work item files; the id of that Bug.
 
     The Bug, of the kind given, takes the next id among the rows of its kind; it amends the work
-    item, observes the text and expects what the work item expected, under the parent join
-    gives. It is saved first, then the work item, which stays completed. Raises the refusals of
-    the answer yes before anything is saved.
+    item, observes the text and expects what the work item expected, under the parent join gives.
     """
-    item = load_work_item(item_id)
-    on = now()
-    verified = verified_work_item(item, text, on, "no")
-    named = work_item_id_text(item_id)
-    added = add_work_item(
+    named = work_item_id_text(item.id)
+    return add_work_item(
         kind=bug,
         title=f"No at the verify of {named}: {item.title}",
-        criterion=make_defect(text, _expected_of(verified)),
+        criterion=make_defect(text, _expected_of(item)),
         description="",
         find_work_item_rows=find_bug_rows,
         save_work_item=save_work_item,
         now=lambda: on,
-        parent=join(verified.parent),
-        amends=item_id,
+        parent=join(item.parent),
+        amends=item.id,
     )
-    save_work_item(verified)
-    return added

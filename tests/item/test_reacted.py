@@ -1,7 +1,7 @@
 """The reactions to a write: a completion completes its Feature or starts its next work item.
 
 The start of a Feature starts its first work item; the removal of a Feature removes its work
-items in Backlog.
+items in Backlog; a closing answered no files its Bug.
 """
 
 from collections.abc import Sequence
@@ -15,7 +15,12 @@ from flowgraph.development import make_slug
 from flowgraph.development.scope import OutOfScopeError
 from flowgraph.feature import FeatureState, completed_feature, make_feature, started_feature
 from flowgraph.item.commands import ToBranch, Written
-from flowgraph.item.happened import FeatureRemoved, FeatureStarted, WorkItemCompleted
+from flowgraph.item.happened import (
+    ClosingAnsweredNo,
+    FeatureRemoved,
+    FeatureStarted,
+    WorkItemCompleted,
+)
 from flowgraph.item.react import reacted
 from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
 from flowgraph.record import make_config
@@ -34,6 +39,7 @@ from flowgraph.work_item import (
     removed_work_item,
     started_task,
     started_work_item,
+    verified_work_item,
     work_item_row,
 )
 from flowgraph.work_item.agent import NO_AGENT, Agent
@@ -282,3 +288,32 @@ def test_a_work_item_of_a_removed_feature_removed_before_is_not_saved_again() ->
 
 def test_a_feature_removed_leaves_the_write_as_it_is() -> None:
     assert react([story(1), story(3)], feature_removal()) == feature_removal()
+
+
+ANSWER = "status listed no reason"
+
+
+def answered_no() -> Written:
+    """What a no on S-0002 says, as the move returns it."""
+    answered = verified_work_item(done(parent=STANDALONE), ANSWER, DAY[7], "no")
+    return Written(
+        "verified S-0002 no\n",
+        "chore: verify S-0002 no in the record",
+        happened=(ClosingAnsweredNo(answered, ANSWER, DAY[7]),),
+    )
+
+
+def test_a_closing_answered_no_names_the_bug_it_adds_after_the_answer() -> None:
+    written = react([done(parent=STANDALONE)], answered_no())
+    assert written.out == "verified S-0002 no\nadded B-0001 amending S-0002\n"
+
+
+def test_the_message_names_the_answer_no_and_the_bug_added() -> None:
+    written = react([done(parent=STANDALONE)], answered_no())
+    assert written.message == "chore: verify S-0002 no and add B-0001 in the record"
+
+
+def test_the_bug_added_amends_the_work_item_answered_no() -> None:
+    saved_items: list[WorkItemState] = []
+    react([done(parent=STANDALONE)], answered_no(), saved_items=saved_items)
+    assert saved_items[0].relations.amends == done().id

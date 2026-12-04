@@ -41,5 +41,17 @@ class FeatureRemoved:
     begun: bool
 
 
+@dataclass(frozen=True)
+class ClosingAnsweredNo:
+    """A completed work item the write kept the answer no on, as saved.
+
+    It holds the text the run printed and the time of the answer.
+    """
+
+    item: CompletedWorkItem
+    text: str
+    on: datetime
+
+
 # What a write did that another aggregate reacts to.
-Happened = WorkItemCompleted | FeatureStarted | FeatureRemoved
+Happened = WorkItemCompleted | FeatureStarted | FeatureRemoved | ClosingAnsweredNo

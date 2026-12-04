@@ -12,6 +12,15 @@ given = "a record of fgraph in a repository"
 when = "fgraph watch draws a frame"
 then = "the frame names the location of the record it reads"
 
+[[tasks]]
+id = "T-1115"
+state = "backlog"
+title = "Add tests/functional/test_watch_record.py -> failing on the criterion of S-0201"
+description = "One new file, no source change: tests/functional/test_watch_record.py (new), pytestmark = pytest.mark.functional, one assert per test. Two fixtures. (1) plain: copy CRITERION, Outcome, fgraph, at and record of tests/functional/test_watch_frame.py, a record with one Story in tmp_path. (2) worktree: copy IDENTITY, DEVELOPMENT_ON, FIRST, git, the autouse environment and the fixture checkout (with story and task) of tests/functional/test_watch_worktree.py, its fgraph helper (which takes the cwd). XFAIL = pytest.mark.xfail(strict=True, reason='S-0201: a frame of watch does not say where the record is'). Red tests under XFAIL, one each: `watch --count 1` in tmp_path: splitlines()[1] == f'record: {tmp_path / \".fgraph\"}'; `watch --count 2`: both frames hold that line second (the lines at 1 and at (number of lines of one frame) + 1, or the list of lines that start with 'record: ' == [that, that]); in the worktree FIRST of the second fixture, `watch --count 1`: splitlines()[1] == f'record: {checkout / \".fgraph\"}' (the record of main; if the run prints the same path in another form, write what it prints and say so). Guards, no mark: no line of `status` starts with 'record: '; the first line of the frame still ends with the time (+00:00). See each marked test fail under --runxfail. Existing tests: none changes. Out of bounds: every file under src/, every other test file, README.md, docs/."
+check = "uv run pytest tests/functional/test_watch_record.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_watch_record.py"
+expected_output = "created: tests/functional/test_watch_record.py states that each frame of fgraph watch has, right under its head line, the line 'record: <path of .fgraph>', in a worktree the path of the record of main, and that fgraph status prints no such line. Each red test carries a strict xfail naming S-0201"
+created = 2026-12-04 17:45:40+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open from the request of 2026-12-01: what the location is (the path of .fgraph/, of the checkout of main, or the worktree watch runs in) and where in the frame it stands."

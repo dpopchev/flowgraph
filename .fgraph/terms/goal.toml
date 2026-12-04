@@ -1,3 +1,6 @@
 name = "goal"
 meaning = "The one /goal line fgraph goal prints for a Feature, which the developer pastes to start the agent-driven development of its work items."
 added = 2026-12-04 18:54:53.506376+00:00
+part_of = [
+    "feature",
+]

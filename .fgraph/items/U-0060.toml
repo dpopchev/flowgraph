@@ -13,3 +13,9 @@ filed_during = "U-0058"
 given = "main after U-0058, where Slug, SlugError, make_slug and slug_of_title live in src/flowgraph/work_item/slug.py and src/flowgraph/development/__init__.py still re-exports them for feature/next.py, feature/start.py and parser/refusals.py"
 when = "make check runs"
 then = "it still passes with those three importing the names from flowgraph.work_item.slug and the re-export dropped, and every command of fgraph prints what it printed"
+
+[[knowledge]]
+kind = "finding"
+text = "From the draft of U-0062 by read-only subagent opus-u0062 of 2026-12-04: the Given of U-0060 names feature/next.py and feature/start.py, which U-0062 moves to src/flowgraph/command/next.py and start.py. Either amend its Given when it is ordered after U-0062, or run it before U-0062, which shifts the step 2 and the line numbers of the third Task of U-0062."
+noted = 2026-12-04 10:13:00+00:00
+mark = "open"

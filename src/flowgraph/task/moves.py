@@ -7,18 +7,25 @@ from typing import assert_never
 from flowgraph.criterion import Evidence, said
 from flowgraph.task.id import task_id_text
 from flowgraph.task.model import (
-    BlockedError,
     BlockedTask,
     CompletedTask,
-    NotBlockedError,
     RemovedTask,
     StartedAlreadyError,
     StartedTask,
     Task,
     TaskRemovedError,
     TaskState,
+    task_state_name,
 )
-from flowgraph.task.refusal import completed_already, in_backlog, unblock_first
+from flowgraph.task.refusal import Move, completed_already, in_backlog, refused, unblock_first
+
+
+def _refusal(move: Move, task: TaskState) -> Exception:
+    """The refusal of the move of the Task in its state, in the words every command prints."""
+    named = task_id_text(task.id)
+    return refused(
+        move, task_state_name(task), named, TaskRemovedError(f"{named} is removed already")
+    )
 
 
 def started(task: TaskState, on: datetime) -> StartedTask:
@@ -58,8 +65,6 @@ def blocked(task: TaskState, reason: str, waiting_on: str, on: datetime) -> Bloc
     EmptyPartError when the reason or what it waits on is blank.
     """
     match task:
-        case Task():
-            raise in_backlog(task_id_text(task.id))
         case StartedTask():
             return BlockedTask(
                 task.id,
@@ -73,12 +78,8 @@ def blocked(task: TaskState, reason: str, waiting_on: str, on: datetime) -> Bloc
                 said("waiting on", waiting_on),
                 task.check,
             )
-        case BlockedTask():
-            raise BlockedError(f"{task_id_text(task.id)} is blocked already")
-        case CompletedTask():
-            raise completed_already(task_id_text(task.id))
-        case RemovedTask():
-            raise TaskRemovedError(f"{task_id_text(task.id)} is removed already")
+        case Task() | BlockedTask() | CompletedTask() | RemovedTask():
+            raise _refusal("block", task)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -100,7 +101,7 @@ def unblocked(task: TaskState) -> StartedTask:
                 task.check,
             )
         case Task() | StartedTask() | CompletedTask() | RemovedTask():
-            raise NotBlockedError(f"{task_id_text(task.id)} is not blocked")
+            raise _refusal("unblock", task)
         case _ as unreachable:
             assert_never(unreachable)
 

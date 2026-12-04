@@ -1,0 +1,12 @@
+id = "U-0057"
+state = "backlog"
+title = "Cut the closed sets of words of src/flowgraph/task typed as a Literal, Move and StateName, from two to none, each a StrEnum"
+description = "Filed on 2026-12-04 by the coordinator from the hand-back of sonnet-u0033: rules/python.md (Modeling) says a closed set of words in the domain is an Enum, StrEnum where the member is also its word, never a Literal; the Tasks of U-0033 asked for these Literals and the lane followed them. The match of refused over (Move, StateName) stays exhaustive under assert_never with StrEnum members. Other Literals of the same kind on main (Reply of src/flowgraph/criterion/model.py) are counted when its Tasks are written. Its Tasks are written when it is ordered; a grep of a directory in a check carries --include='*.py'."
+complexity = "low"
+created = 2026-12-03 23:05:20+00:00
+filed_during = "U-0033"
+
+[criterion]
+given = "main after U-0033, where type Move = Literal['block', 'unblock'] of src/flowgraph/task/refusal.py and type StateName = Literal['backlog', 'started', 'blocked', 'completed', 'removed'] of src/flowgraph/task/model.py stand for closed sets of words, and tests/task/refusal/test_refused.py passes a move as a str under a type: ignore[arg-type]"
+when = "make check runs"
+then = "it still passes with Move and StateName each a StrEnum, no type: ignore in tests/task/refusal/test_refused.py, and every command of fgraph prints what it printed"

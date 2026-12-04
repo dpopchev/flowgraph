@@ -10,6 +10,7 @@ started = 2026-12-04 05:06:01+00:00
 agent = "opus-u0038"
 progress = [
     { text = "red: exit 2", noted = 2026-12-04 05:10:36+00:00, task = "T-0817" },
+    { text = "red: exit 1", noted = 2026-12-04 05:20:49+00:00, task = "T-0820" },
 ]
 depends_on = [
     "Q-0004",

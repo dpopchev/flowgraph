@@ -1,0 +1,15 @@
+id = "U-0067"
+state = "backlog"
+title = "Cut the tests of the eleven modules U-0063 moves kept apart from their new subpackage from the five folders they sit in to none"
+description = "Found by read-only drafter opus-u0063 on 2026-12-04; the counterpart of U-0066 for U-0062. Its Tasks are written when it is ordered."
+complexity = "low"
+created = 2026-12-04 10:44:14+00:00
+depends_on = [
+    "U-0063",
+]
+filed_during = "U-0063"
+
+[criterion]
+given = "main after U-0063, where the eleven modules it moves keep their tests under tests/knowledge, tests/term, tests/relation, tests/feature and tests/record/setting"
+when = "make check runs"
+then = "it still passes with those tests beside their modules under the folder of the new subpackage"

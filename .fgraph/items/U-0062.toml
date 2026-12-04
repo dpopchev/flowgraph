@@ -52,3 +52,8 @@ description = "Drafted on 2026-12-04 against main at 2f31e966 by read-only subag
 check = "env TMPDIR=/tmp uv run pytest tests/test_subpackage_imports.py -q -p no:cacheprovider && ! grep -qE 'src/flowgraph/(item/(react|verify)|feature/(amend|block|complete|next|note|remove|start)|development/(land|start_branch))\\.py' docs/domain-model.md README.md && grep -q '^| `command/`' README.md && grep -q '(U-0019): 14 on' README.md && make lines && uv run pyright"
 expected_output = "changed: docs/domain-model.md names src/flowgraph/command/verify.py, start.py, react.py and remove.py where it named their old paths; the subpackage table of README.md gains the row command/ (the commands that write a second aggregate, and the reactions run at one boundary), the row of feature/ reads the Feature, its states, moves and views, the row of development/ reads branch, commits, scope, gate and the checks of a landing; the sentence on the pairs left reads 14 on the day of the Task"
 created = 2026-12-04 10:27:12+00:00
+
+[[progress]]
+text = "red: exit 2 -- pytest tests/development/land tests/development/start_branch, 3 collection errors, ModuleNotFoundError: No module named 'flowgraph.command', after the three test imports name flowgraph.command"
+noted = 2026-12-04 10:27:57+00:00
+task = "T-1043"

@@ -39,3 +39,8 @@ mark = "open"
 kind = "decision"
 text = "The developer decided on 2026-12-05 (u61): T-1074 is reviewed and kept as drafted, its assumption (1) kept (a split of test_branch.py, not a git mv); U-0061 starts now, ahead of S-0217, which waits for S-0204 (shared src/flowgraph/status/text.py and view.py)."
 noted = 2026-12-05 19:08:45+00:00
+
+[[progress]]
+text = "red: exit 1 (test -f tests/work_item/test_slug.py fails, file absent)"
+noted = 2026-12-05 19:09:11+00:00
+task = "T-1074"

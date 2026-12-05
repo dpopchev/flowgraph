@@ -54,12 +54,13 @@ created = 2026-12-04 17:45:43+00:00
 
 [[tasks]]
 id = "T-1182"
-state = "backlog"
+state = "started"
 title = "Change the worktree test of tests/functional/test_watch_record.py to the record the run reads -> a frame in a worktree names that worktree's .fgraph"
 description = "Changes tests/functional/test_watch_record.py only, with Edit: rename test_in_a_worktree_the_frame_names_the_record_of_main to test_in_a_worktree_the_frame_names_the_record_it_reads and expect the line 'record: ' followed by the .fgraph of the worktree of FIRST (the path the run prints there, read from a run; the worktree folder is <checkout>.worktrees/<FIRST>-<slug>), not that of the checkout. Filed on the word of the developer of 2026-12-05 (go ahead, pick reads; standing decision on F-0043 superseding F-0043#3): a frame names the .fgraph the run reads, in a worktree its own. Worked before T-1116 is committed, since T-1116's check runs tests/functional whole. The XFAIL constant and marks of the same file, removed in the worktree for T-1116, go in this commit with it, the file being one. Out of bounds: every other file."
 check = "grep -q 'def test_in_a_worktree_the_frame_names_the_record_it_reads' tests/functional/test_watch_record.py && ! grep -q 'names_the_record_of_main' tests/functional/test_watch_record.py"
 expected_output = "changed: tests/functional/test_watch_record.py, test_in_a_worktree_the_frame_names_the_record_of_main renamed test_in_a_worktree_the_frame_names_the_record_it_reads, expecting splitlines()[1] == f'record: {the worktree of FIRST / \".fgraph\"}', the path the run prints there"
 created = 2026-12-05 17:45:53+00:00
+started = 2026-12-05 17:46:14+00:00
 
 [[knowledge]]
 kind = "finding"

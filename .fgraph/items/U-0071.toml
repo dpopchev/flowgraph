@@ -15,6 +15,11 @@ progress = [
     { text = "red: exit 1", noted = 2026-12-05 15:59:04+00:00, task = "T-1179" },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by haiku-u0071 on 2026-12-05 in the checkout of main at be7de853 (after the landing 79702ef1): uv run fgraph --version -> 'fgraph 0.27.1', exit 0; uv run fgraph status -> exit 0."
+on = 2026-12-05 16:19:53+00:00
+
 [criterion]
 given = "main tagged v0.27.0 and pushed, pyproject.toml writing version 0.24.0"
 when = "the developer runs uv run fgraph --version in the checkout of main"

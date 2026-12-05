@@ -1,5 +1,5 @@
 id = "U-0050"
-state = "backlog"
+state = "started"
 title = "Cut the private names of src/flowgraph/status/show_document.py another module imports from two to none"
 description = "Found by the lane haiku-b0061 at the hand-back of B-0061 on 2026-12-02, in src/flowgraph/status/show_task.py. Its Tasks are written when it is ordered."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-02 11:15:50+00:00
+started = 2026-12-05 15:17:51+00:00
+agent = "haiku-u0050"
 filed_during = "B-0061"
 
 [criterion]

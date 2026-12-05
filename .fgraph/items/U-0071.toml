@@ -1,0 +1,14 @@
+id = "U-0071"
+state = "backlog"
+title = "Raise the version pyproject.toml writes for fgraph from 0.24.0 to 0.27.1, the patch after the tag v0.27.0"
+description = "Filed on the word of the developer of 2026-12-05 (bump): pyproject.toml held 0.24.0 while main was tagged v0.25.0, v0.26.0 and v0.27.0 (pushed at 0f835516), so fgraph --version printed 0.24.0; a pushed tag is never moved, so the bump ships as v0.27.1. The drift at the next release is not settled here."
+about = [
+    "release",
+]
+complexity = "low"
+created = 2026-12-05 15:58:17+00:00
+
+[criterion]
+given = "main tagged v0.27.0 and pushed, pyproject.toml writing version 0.24.0"
+when = "the developer runs uv run fgraph --version in the checkout of main"
+then = "it prints fgraph 0.27.1, and every other command runs as before"

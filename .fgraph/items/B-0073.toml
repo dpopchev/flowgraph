@@ -59,3 +59,9 @@ kind = "finding"
 text = "Lane sonnet-b0073 found on 2026-12-05 that the reproduction of T-1027 is stale: remove F-0001 --reason r, with save_work_item (WorkItemMismatchError) or save_feature (FeatureMismatchError) replaced by a raiser, exits 2 and leaves every file of .fgraph unchanged; the drafted test XPASSes (strict). The decision of 2026-12-03 says the same run left items/F-0001.toml written on main then. The test file is left untracked in the worktree."
 noted = 2026-12-05 08:25:44+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Read-only investigation sonnet-b0073 on 2026-12-05 (FALSIFIES the hypothesis that no command leaves a file written): the refused remove F-0001 leaves nothing because _removed_with_feature of src/flowgraph/command/react.py calls store.restore_files() on any exception (since 1e8551ae, U-0039), as _feature_completed, _first_started and _bug_filed do; run() of src/flowgraph/cli.py still does not. One command still leaves a file written: complete S-0001 of a Feature with S-0002 next (S-0002 holding a Task), save_work_item raising from its 2nd call (the start of S-0002), exits 2 and leaves items/S-0001.toml written completed; _completion_reacted (react.py about 55-80) calls start_next with no restore. Probed clean: remove F-0001 (1 and 2 Stories), start F-0001, complete of the last work item, verify --no, note --supersedes. Probes in the session scratchpad b0073/."
+noted = 2026-12-05 08:27:48+00:00
+mark = "open"

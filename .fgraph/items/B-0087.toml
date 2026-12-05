@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "B-0078"
 
+[verified]
+answer = "yes"
+text = "Run by sonnet-b0087 on main at 94423936 (after the merge 66c22ee8), in a throwaway record with development.parallel 3: S-0001 started with T-0001 naming src/pkg/a.py. (A) start S-0002, whose one Task has 'src/pkg/' in its title and names README.md alone -> 'started S-0002', exit 0. (B) start S-0003, whose Task names src/pkg/a.py -> 'fgraph: error: S-0003 cannot start: its Tasks name src/pkg/a.py, which the Tasks of S-0001, started, name too: land S-0001 first', exit 2. In the checkout: env TMPDIR=/tmp uv run pytest tests/development/overlap tests/functional/test_start_overlap.py -> 24 passed. CONFIRMS."
+on = 2026-12-05 13:40:14+00:00
+
 [criterion]
 observed = "on main on 2026-12-04, with B-0078 started, fgraph start B-0083 --agent haiku-b0083 refused 'B-0083 cannot start: its Tasks name tests/functional/test_brief_commit_agree.py, which the Tasks of B-0078, started, name too: land B-0078 first', while no Task of B-0078 names test_brief_commit_agree.py (fgraph brief B-0078 read by the coordinator); the file both name is likely tests/functional/test_brief_not_named.py (T-1061 runs it, T-1067 names it as a model), not traced"
 expected = "the refusal names a file that the Tasks of both work items name"

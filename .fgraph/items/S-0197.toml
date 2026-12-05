@@ -90,3 +90,8 @@ mark = "open"
 supersedes = [
     "S-0197#2",
 ]
+
+[[progress]]
+text = "red: exit 4 (check fails before the file exists: pytest finds no file); 4 tests fail under --runxfail on the missing UTC word"
+noted = 2026-12-05 06:04:10+00:00
+task = "T-1079"

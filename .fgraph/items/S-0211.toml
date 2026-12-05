@@ -12,9 +12,9 @@ agent = "sonnet-s0211"
 amends = "S-0187"
 
 [criterion]
-given = "a record holding the term invoice and the term credit note, credit note is-a invoice, and fgraph mcp served"
+given = "a record holding the term invoice and the term credit-note, credit-note is-a invoice, and fgraph mcp served"
 when = "a session calls the tool terms, or runs fgraph terms --format json"
-then = "it reads one JSON list, each term with its name, its means, its is_a (the terms it is a kind of) and its part_of (the terms it is part of), as [{\"name\": \"credit note\", \"means\": \"an invoice that refunds an earlier one\", \"is_a\": [\"invoice\"], \"part_of\": []}, {\"name\": \"invoice\", \"means\": \"a bill issued to a customer for goods or services\", \"is_a\": [], \"part_of\": []}], and [] for a record with no term"
+then = "it reads one JSON list, each term with its name, its means, its is_a (the terms it is a kind of) and its part_of (the terms it is part of), as [{\"name\": \"credit-note\", \"means\": \"an invoice that refunds an earlier one\", \"is_a\": [\"invoice\"], \"part_of\": []}, {\"name\": \"invoice\", \"means\": \"a bill issued to a customer for goods or services\", \"is_a\": [], \"part_of\": []}], and [] for a record with no term"
 
 [[tasks]]
 id = "T-1088"
@@ -81,3 +81,8 @@ supersedes = [
 kind = "finding"
 text = "On 2026-12-04, on the word of the developer (agree, open point 13), the coordinator left the note ~/.claude/local/inbox/2026-12-04-flowgraph-terms-json-keys.md for the session of ~/.claude that sent the request: the JSON of fgraph terms names is_a and part_of, not kinds and parts, and the tool terms gives JSON from the landing of S-0211. This settles the remark that the session had not been told. Not checked: whether a rule, skill or hook of ~/.claude already names kinds and parts."
 noted = 2026-12-04 20:02:03+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-05 (all): the term of the example is credit-note, not credit note -- lane sonnet-s0211 found fgraph add term 'credit note' refused with exit 2 (\"'credit note' is no term name: lowercase words of letters and digits joined by -\"), so no record can hold it. The JSON asked for is unchanged; the Given, the Then and the Tasks T-1088 to T-1091 name credit-note. The expected output of T-1088, started, still says credit note, since fgraph amends a Task's output in Backlog alone; its description governs."
+noted = 2026-12-05 05:28:17+00:00

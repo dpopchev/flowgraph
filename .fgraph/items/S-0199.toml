@@ -1,5 +1,5 @@
 id = "S-0199"
-state = "started"
+state = "completed"
 title = "Raise the lines of what an item depends on that fgraph status and a frame of fgraph watch open with -- from none to every one"
 description = "From the developer's request of 2026-12-01 (inbox note, item 4). Its Tasks are written when it is ordered."
 parent = "F-0043"
@@ -11,7 +11,9 @@ about = [
 complexity = "low"
 created = 2026-12-01 16:04:28+00:00
 started = 2026-12-05 14:53:34+00:00
+completed = 2026-12-05 15:48:57+00:00
 agent = "haiku-s0199"
+commit = "d3b56921"
 
 [criterion]
 given = "a record whose Backlog holds a work item that depends on another"

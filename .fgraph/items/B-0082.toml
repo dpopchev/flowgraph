@@ -1,5 +1,5 @@
 id = "B-0082"
-state = "started"
+state = "completed"
 title = "Cut the subpackages of src/flowgraph the table of README.md leaves out from two, brief/ and goal/, to none"
 about = [
     "brief",
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-04 10:12:59+00:00
 started = 2026-12-05 12:57:12+00:00
+completed = 2026-12-05 13:18:13+00:00
 agent = "haiku-b0082"
+commit = "59219181"
 progress = [
     { text = "red: exit 1", noted = 2026-12-05 12:57:43+00:00, task = "T-1063" },
 ]

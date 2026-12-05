@@ -1,0 +1,15 @@
+id = "B-0091"
+state = "backlog"
+title = "Cut the summaries of fgraph remove in the menu of fgraph --help that leave out a term from one to none"
+description = "Filed by the coordinator on 2026-12-05 from the hand-back of S-0216. The summary lives in src/flowgraph/parser/item_commands.py; the change touches it and tests/functional/test_command_help.py together. Its Tasks are written when it is ordered."
+about = [
+    "term",
+]
+complexity = "low"
+created = 2026-12-05 06:48:59+00:00
+filed_during = "S-0216"
+amends = "S-0216"
+
+[criterion]
+observed = "after S-0216 landed (c1a0199b), fgraph remove takes a term, its ID argument help and its MCP tool description say so, but the menu summary of remove in fgraph --help still reads 'remove a work item, a Task or a Feature, kept with its reason', asserted by tests/functional/test_command_help.py:183 (found by lane sonnet-s0216)"
+expected = "the menu summary of remove in fgraph --help names a term beside a work item, a Task and a Feature"

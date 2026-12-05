@@ -53,7 +53,7 @@ smoke: export GIT_COMMITTER_EMAIL := smoke@example.invalid
 
 .PHONY: smoke
 smoke: wheel ## Install the built wheel alone and run fgraph and fgraph mcp there
-	@rm -rf $(SMOKE)/venv $(SMOKE)/project && mkdir -p $(SMOKE)/project
+	@rm -rf $(SMOKE)/venv $(SMOKE)/project $(SMOKE)/status.* $(SMOKE)/mcp.* && mkdir -p $(SMOKE)/project
 	@$(UV) venv --quiet --no-python-downloads --python $(PYTHON_VERSION) $(SMOKE)/venv
 	@$(UV) pip install --quiet --python $(SMOKE)/venv $$(ls $(DIST)/*.whl)
 	@cd $(SMOKE)/project && git init --quiet --initial-branch main && $(SMOKE_FGRAPH) init >/dev/null

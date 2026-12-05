@@ -53,3 +53,9 @@ kind = "decision"
 text = "The developer agreed on 2026-12-03 (agree-all) the Tasks of B-0073 drafted by read-only subagent sonnet-b0073 (reproduced on main: a refused remove F-0001 leaves items/F-0001.toml written; cli.py except REFUSED does not call restore_files): T-1027 the red test, T-1028 the fix, T-1029 a docs Task in docs/domain-model.md. Scope as filed: only a refused command restores; a traceback or another non-zero status is not in it."
 noted = 2026-12-03 16:22:32+00:00
 mark = "standing"
+
+[[knowledge]]
+kind = "finding"
+text = "Lane sonnet-b0073 found on 2026-12-05 that the reproduction of T-1027 is stale: remove F-0001 --reason r, with save_work_item (WorkItemMismatchError) or save_feature (FeatureMismatchError) replaced by a raiser, exits 2 and leaves every file of .fgraph unchanged; the drafted test XPASSes (strict). The decision of 2026-12-03 says the same run left items/F-0001.toml written on main then. The test file is left untracked in the worktree."
+noted = 2026-12-05 08:25:44+00:00
+mark = "open"

@@ -1,0 +1,15 @@
+id = "U-0073"
+state = "backlog"
+title = "Raise the version pyproject.toml writes for fgraph from 0.27.1 to 0.28.0, the minor S-0199 asks after v0.27.0"
+description = "Filed on the word of the developer of 2026-12-05 (bump): S-0199, a behavior, landed after v0.27.0 (d3b56921), so fgraph release computes v0.28.0 while U-0071 set 0.27.1; the bump lands before the tag v0.28.0. If main holds another version than 0.27.1 at the start, stop and say which."
+about = [
+    "release",
+]
+complexity = "low"
+created = 2026-12-05 17:43:49+00:00
+filed_during = "U-0071"
+
+[criterion]
+given = "main holding S-0199 after the tag v0.27.0, pyproject.toml writing version 0.27.1"
+when = "the developer runs uv run fgraph --version in the checkout of main"
+then = "it prints fgraph 0.28.0, and every other command runs as before"

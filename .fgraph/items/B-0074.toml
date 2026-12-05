@@ -1,5 +1,5 @@
 id = "B-0074"
-state = "backlog"
+state = "started"
 title = "Cut the supersedes of a knowledge line that name no line of the record, which fgraph lets pass, from every one to none"
 description = "Filed on the word of the developer of 2026-12-03 (accept-all), from point 1 of the open finding of S-0171: kept apart from S-0171, whose Then is the cycle. Its Tasks are written when it is ordered."
 parent = "F-0042"
@@ -9,6 +9,7 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-03 07:52:56+00:00
+started = 2026-12-05 09:26:36+00:00
 filed_during = "S-0171"
 
 [criterion]

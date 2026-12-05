@@ -15,6 +15,11 @@ agent = "sonnet-b0073"
 commit = "b523bae4"
 filed_during = "B-0039"
 
+[verified]
+answer = "yes"
+text = "Run on main at b523bae4 by haiku-b0073 on 2026-12-05: uv run pytest tests/functional/test_refused_restores.py tests/functional/test_write_refused.py -> 9 passed; grep -c xfail tests/functional/test_refused_restores.py -> 0; src/flowgraph/cli.py:183-184, the except REFUSED of run(), calls store.restore_files() first (read by the coordinator). complete S-0001 refused at the start of S-0002 leaves every file of the record as it was."
+on = 2026-12-05 09:06:29+00:00
+
 [criterion]
 observed = "run() of src/flowgraph/cli.py catches a REFUSED error without calling store.restore_files() (cli.py:180), so a command refused after one of its writes leaves that file written; open_files keeps a journal, so the restore is at hand (found by the review of B-0039 on 2026-12-03, its point 4)"
 expected = "a refused command leaves every file of the record as it was before it ran"

@@ -17,6 +17,11 @@ depends_on = [
 ]
 filed_during = "U-0058"
 
+[verified]
+answer = "yes"
+text = "Run on 2026-12-05 by subagent haiku-u0060 in a detached worktree of the landing 1a77043c (main at aca22641): grep -rnE 'from flowgraph\\.development import .*(Slug|make_slug|slug_of_title)' src tests printed nothing (exit 1); src/flowgraph/development/__init__.py holds no work_item.slug (exit 1); command/next.py:35 'from flowgraph.work_item.slug import SlugError', command/start.py:49 'from flowgraph.work_item.slug import make_slug, slug_of_title', parser/refusals.py:94 'from flowgraph.work_item.slug import SlugError'; make check ended '7193 passed in 1040.18s', '[DONE] all checks passed', make-exit 0. That every command prints what it printed rests on the functional tests of the suite; no per-command diff was taken."
+on = 2026-12-05 09:05:53+00:00
+
 [criterion]
 given = "main after U-0058 and U-0062, where Slug, SlugError, make_slug and slug_of_title live in src/flowgraph/work_item/slug.py and src/flowgraph/development/__init__.py still re-exports them for command/next.py, command/start.py and parser/refusals.py"
 when = "make check runs"

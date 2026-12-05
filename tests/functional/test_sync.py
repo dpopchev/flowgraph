@@ -283,17 +283,22 @@ class TestAnUncommittedChange:
             2,
             [
                 "fgraph: error: fgraph sync merges main into a work tree with nothing"
-                f" uncommitted: {worktree} holds work.txt -- commit it first"
+                f" uncommitted: {worktree} holds work.txt -- commit the Task's work,"
+                " or block the Task first (fgraph block T-nnnn --reason TEXT"
+                " --waiting-on TEXT), then sync"
             ],
         )
 
     def test_the_change_is_still_there(self, refused: Outcome, worktree: Path) -> None:
         text = (worktree / "work.txt").read_text(encoding="utf-8")
-        assert (refused.status, refused.err.endswith("commit it first\n"), text) == (
+        assert (refused.status, refused.err.endswith("then sync\n"), text) == (
             2,
             True,
             "changed\n",
         )
+
+    def test_a_refused_sync_leaves_the_stash_empty(self, refused: Outcome, worktree: Path) -> None:
+        assert git(worktree, "stash", "list") == ""
 
 
 def test_a_branch_that_holds_main_already_says_so(moved: Path, worktree: Path) -> None:

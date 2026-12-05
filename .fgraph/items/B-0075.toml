@@ -93,3 +93,8 @@ task = "T-1037"
 text = "red: exit 1"
 noted = 2026-12-05 09:18:19+00:00
 task = "T-1155"
+
+[[progress]]
+text = "red: exit 1 (test_add_finding_names_the_hand_back failed once the xfail mark was removed)"
+noted = 2026-12-05 09:53:42+00:00
+task = "T-1038"

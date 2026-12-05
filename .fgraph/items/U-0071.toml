@@ -31,3 +31,8 @@ created = 2026-12-05 15:58:29+00:00
 started = 2026-12-05 15:58:52+00:00
 completed = 2026-12-05 16:19:03+00:00
 commit = "d78ddb512d9e1fbc80f864b617425931419e991c"
+
+[[knowledge]]
+kind = "finding"
+text = "Found by lane haiku-u0071 on 2026-12-05: at its start pyproject.toml read 0.27.0, not the 0.24.0 its description says; the other coordinator session landed U-0070 (27ae723e, chore: bump the version to 0.27.0, T-1164) on main after v0.27.0 was tagged at 41c44b2a and before U-0071 started, so two sessions bumped the version on one day and the tag v0.27.0 holds 0.24.0. T-1179 moved 0.27.0 to 0.27.1. Also from the lane: the pytest of make check ran with its current directory at the checkout of main, though started in the worktree (suite passed, checkout clean after); cause not traced."
+noted = 2026-12-05 16:19:43+00:00

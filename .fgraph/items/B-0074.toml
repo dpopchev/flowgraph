@@ -63,6 +63,15 @@ started = 2026-12-05 09:33:28+00:00
 completed = 2026-12-05 09:36:41+00:00
 commit = "c9ea812a7bdfa9ab9da41e446dde12a81452e503"
 
+[[tasks]]
+id = "T-1157"
+state = "backlog"
+title = "Say in docs/domain-model.md that a supersedes naming no line of the record is refused -> beside the words of the refused cycle of S-0171"
+description = "Replaces T-1032 on the word of the developer of 2026-12-05 (docs-only): README.md holds no passage on the refused cycle, so it is left as it is. One file, docs only: docs/domain-model.md; find the passage by grep -n 'closes a cycle' (about lines 923-924), never by line number; plain ASCII; one sentence, inside its paragraph, quoting the error line as T-1156 wrote it (grep -n 'which no line of the record holds' src/flowgraph/graph/read.py). If grep -n 'closes a cycle' finds nothing in docs/domain-model.md, stop and say so. Out of bounds: README.md and every other file."
+check = "grep -q 'which no line of the record holds' docs/domain-model.md"
+expected_output = "changed: docs/domain-model.md, where the refusal of a supersedes that closes a cycle is worded (grep -n 'closes a cycle'), says that a supersedes naming no line of the record is refused the same way, with the words which no line of the record holds"
+created = 2026-12-05 10:16:00+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "The developer agreed on 2026-12-03 (agree-all) the Tasks of B-0074 drafted by read-only subagent sonnet-b0073, and reworded criterion 2 of F-0042 to: a record whose supersedes names no line of the record is refused by each command. fgraph note --supersedes already refuses a bad ref at write time; the defect is a file edited by hand or merged, which status, show, knowledge and brief read with exit 0 (probed on main). T-1030 the red test, T-1031 the check in check_relations of relation/read.py, T-1032 a docs Task in README.md and docs/domain-model.md."

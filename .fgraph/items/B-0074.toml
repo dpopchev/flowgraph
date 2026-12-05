@@ -89,6 +89,11 @@ kind = "decision"
 text = "The developer decided on 2026-12-05 (replace): T-1031 is removed, its check naming src/flowgraph/relation/read.py, which b337a524 (U-0019) moved to src/flowgraph/graph/read.py; T-1156 holds the same work at the moved path, tests/graph added to its check beside tests/relation; the grep in the description of T-1032 moves the same way."
 noted = 2026-12-05 09:33:00+00:00
 
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-05 (docs-only): T-1032 is removed, README.md holding no passage on the refused cycle; the replacement Task says it in docs/domain-model.md alone."
+noted = 2026-12-05 10:16:03+00:00
+
 [[progress]]
 text = "red: exit 1 (status, show, knowledge, brief, write: exit 0 against 2 under --runxfail)"
 noted = 2026-12-05 09:27:50+00:00

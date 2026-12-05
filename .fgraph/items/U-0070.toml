@@ -9,6 +9,9 @@ complexity = "low"
 created = 2026-12-05 15:13:48+00:00
 started = 2026-12-05 15:13:58+00:00
 agent = "haiku-u0070"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-05 15:14:18+00:00, task = "T-1164" },
+]
 
 [criterion]
 given = "main tagged v0.26.0 while pyproject.toml names 0.24.0 (v0.25.0 and v0.26.0 were tagged without the bump docs/reference.md asks for), S-0200 completed and verified since v0.26.0"
@@ -17,9 +20,17 @@ then = "fgraph release tags v0.27.0 and make dist builds the wheel of version 0.
 
 [[tasks]]
 id = "T-1164"
-state = "backlog"
+state = "completed"
 title = "Bump pyproject.toml and uv.lock -> the version 0.27.0"
 description = "Two files: pyproject.toml and uv.lock. In pyproject.toml change the line version = \"0.24.0\" (line 3, under [project]) to version = \"0.27.0\"; nothing else. Then run make sync, which refreshes uv.lock from pyproject.toml; look at the diff of uv.lock: it changes the version of the package flowgraph alone. Run make check before the commit. Out of bounds: every file but pyproject.toml and uv.lock, the record."
 check = "grep -qx 'version = \"0.27.0\"' pyproject.toml && uv lock --check"
 expected_output = "changed: pyproject.toml names version = \"0.27.0\"; uv.lock records the package flowgraph at 0.27.0, so uv lock --check passes"
 created = 2026-12-05 15:13:55+00:00
+started = 2026-12-05 15:14:13+00:00
+completed = 2026-12-05 15:33:12+00:00
+commit = "27ae723ec5eb78a460ba602ad584eca1c396027d"
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-05 (asis): v0.27.0 was tagged by another session at 41c44b2a (pyproject.toml 0.24.0) before this item landed. U-0070 lands with 0.27.0 as bumped and no release is made by it; its Then is checked as make dist building the wheel 0.27.0 on main, where v0.27.0 is the last tag reachable. The tag v0.27.0 itself stays unbuildable (B-0099)."
+noted = 2026-12-05 15:58:20+00:00

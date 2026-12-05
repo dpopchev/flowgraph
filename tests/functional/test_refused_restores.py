@@ -19,8 +19,6 @@ from .test_write_refused import fgraph
 
 pytestmark = pytest.mark.functional
 
-XFAIL = pytest.mark.xfail(strict=True, reason="B-0073: a refused command leaves the files it wrote")
-
 BUILT = (
     ["add", "feature", "f", "--criterion", "x", "--criterion", "y"],
     [
@@ -61,7 +59,6 @@ def open_refusing_second_save(record: Path) -> Store:
     return replace(store, save_work_item=save)
 
 
-@XFAIL
 def test_a_refused_command_leaves_every_file_as_it_was(record: Path) -> None:
     held = files_of(record / ".fgraph")
     outcome = fgraph(["complete", "S-0001"], record, open_refusing_second_save)

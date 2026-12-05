@@ -7,6 +7,7 @@ from flowgraph.across.knowledge_document import KnowledgeFormatError
 from flowgraph.across.knowledge_list import KindListedError
 from flowgraph.across.knowledge_supersede import LineRefError
 from flowgraph.across.relation_depends import StartWaitsError
+from flowgraph.across.term_document import TermsFormatError
 from flowgraph.across.term_item import TermExistsError
 from flowgraph.brief.document import BriefFormatError
 from flowgraph.brief.not_named import NotNamedError
@@ -183,6 +184,7 @@ REFUSED = (
     StatusFormatError,
     BriefFormatError,
     ShowFormatError,
+    TermsFormatError,
     NotNamedError,
     PathScopeError,
     GoalDriverError,

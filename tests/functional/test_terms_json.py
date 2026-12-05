@@ -16,7 +16,6 @@ import pytest
 
 pytestmark = pytest.mark.functional
 
-RED_COMMAND = pytest.mark.xfail(strict=True, reason="S-0211: fgraph terms --format json")
 RED_TOOL = pytest.mark.xfail(strict=True, reason="S-0211: the tool terms gives the JSON list")
 
 SCRIPT = (
@@ -168,22 +167,18 @@ def result(session: Outcome, id_: Any) -> dict[str, Any]:
     return replies(session).get(id_, {}).get("result", {})
 
 
-@RED_COMMAND
 def test_the_command_prints_the_list_of_terms(record: Record) -> None:
     assert parsed(record.cli("terms", "--format", "json").out) == LISTED
 
 
-@RED_COMMAND
 def test_the_command_exits_with_zero_for_json(record: Record) -> None:
     assert record.cli("terms", "--format", "json").status == 0
 
 
-@RED_COMMAND
 def test_a_record_with_no_term_prints_an_empty_list(empty: Record) -> None:
     assert parsed(empty.cli("terms", "--format", "json").out) == []
 
 
-@RED_COMMAND
 def test_another_format_is_refused_in_one_line(record: Record) -> None:
     refused = record.cli("terms", "--format", "xml")
     assert (refused.status, refused.err.splitlines()[-1:]) == (2, [REFUSAL])

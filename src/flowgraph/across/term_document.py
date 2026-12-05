@@ -1,13 +1,26 @@
-"""The JSON document of fgraph show of a term.
+"""The JSON documents of fgraph show of a term and of fgraph terms.
 
 A second formatter of TermShown beside term_text (S-0154); null for nothing, an empty list for an
 empty list, the keys sorted, an indent of two and a newline.
 """
 
 import json
+from enum import StrEnum
 
-from flowgraph.across.term_item import TermShown
+from flowgraph.across.term_item import TermShown, terms_text
 from flowgraph.knowledge import knowledge_fields
+from flowgraph.store.store import Store
+
+
+class TermsFormat(StrEnum):
+    """The two formats of fgraph terms."""
+
+    TEXT = "text"
+    JSON = "json"
+
+
+class TermsFormatError(ValueError):
+    """A format of terms that is none there is."""
 
 
 def term_json(shown: TermShown) -> str:
@@ -28,3 +41,34 @@ def term_json(shown: TermShown) -> str:
         "parts": list(shown.parts),
     }
     return json.dumps(document, indent=2, sort_keys=True) + "\n"
+
+
+def terms_json(store: Store) -> str:
+    """The terms of the record as a JSON list by name: name, means, is_a and part_of of each."""
+    terms = [store.terms.load_term(name) for name in sorted(store.terms.find_term_names())]
+    document = [
+        {
+            "is_a": list(term.is_a),
+            "means": term.meaning,
+            "name": term.name,
+            "part_of": list(term.part_of),
+        }
+        for term in terms
+    ]
+    return json.dumps(document, indent=2, sort_keys=True) + "\n"
+
+
+def terms_output(format_: str, store: Store) -> str:
+    """What fgraph terms prints in that format; the format is chosen before the record is read.
+
+    Raises TermsFormatError naming the word and the two formats when it is neither.
+    """
+    match format_:
+        case TermsFormat.TEXT:
+            return terms_text(store)
+        case TermsFormat.JSON:
+            return terms_json(store)
+    raise TermsFormatError(
+        f"--format {format_!r} is not {TermsFormat.TEXT} or {TermsFormat.JSON}, "
+        "the two formats of terms"
+    )

@@ -3,6 +3,7 @@
 import argparse
 
 from flowgraph.about import document as about_document
+from flowgraph.across.term_document import TermsFormat
 from flowgraph.graph import JSON
 from flowgraph.parser.amend import amend_command
 from flowgraph.parser.base import Commands, new_command
@@ -139,6 +140,12 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
     )
     knowledge = knowledge_command(commands)
     terms = new_command(commands, "terms", "list the terms of the record with their meanings")
+    terms.add_argument(
+        "--format",
+        default=TermsFormat.TEXT,
+        metavar="FORMAT",
+        help=f"the format it prints: {TermsFormat.TEXT}, the default, or {TermsFormat.JSON}",
+    )
     graph = new_command(commands, "graph", "print the nodes and typed edges of the record")
     graph.add_argument(
         "--format",

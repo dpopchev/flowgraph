@@ -19,6 +19,11 @@ progress = [
 ]
 filed_during = "U-0033"
 
+[verified]
+answer = "yes"
+text = "Run on 2026-12-05 by subagent haiku-u0056 in a detached worktree of the landing 0125533b (main at cc87b5cd): the grep of the inline words 'is (not) blocked', 'is started already', 'is removed already' in task/amend.py, task/moves.py, command/remove.py, feature/move.py and work_item/tasks.py printed nothing (exit 1); src/flowgraph/task/refusal.py defines not_blocked, started_already, is_blocked and task_removed beside completed_already, in_backlog and unblock_first, and the five files raise through them (as command/remove.py:64 raise started_already(named, f'{feature} cannot be removed: ')); make check ended '7193 passed in 1598.72s', '[DONE] all checks passed', make-exit 0. That every command prints what it printed is held by the functional tests of the suite, which assert the refusal texts; no output diff against an older commit was taken."
+on = 2026-12-05 08:09:20+00:00
+
 [criterion]
 given = "main after U-0033, where task/amend.py words is blocked and is removed already, feature/remove.py and feature/move.py word their refusals and work_item/tasks.py words is not blocked inline, apart from the functions of src/flowgraph/task/refusal.py"
 when = "make check runs"

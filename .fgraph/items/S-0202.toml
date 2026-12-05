@@ -12,6 +12,7 @@ about = [
 complexity = "low"
 created = 2026-12-01 16:04:57+00:00
 started = 2026-12-05 15:48:58+00:00
+agent = "haiku-s0202"
 
 [criterion]
 given = "a record whose Backlog holds more lines than its top shows, two of them able to start"

@@ -13,6 +13,7 @@ from flowgraph.task.model import (
     NotStartedError,
     StartedAlreadyError,
     StateName,
+    TaskRemovedError,
 )
 
 
@@ -31,6 +32,26 @@ def unblock_first(named: str) -> BlockedError:
     return BlockedError(f"{named} is blocked: unblock it first")
 
 
+def not_blocked(named: str, refused: str = "") -> NotBlockedError:
+    """The refusal of an unblock of an item that is not blocked."""
+    return NotBlockedError(f"{refused}{named} is not blocked")
+
+
+def started_already(named: str, refused: str = "") -> StartedAlreadyError:
+    """The refusal of a start of an item already started."""
+    return StartedAlreadyError(f"{refused}{named} is started already")
+
+
+def is_blocked(named: str, refused: str = "", rest: str = "") -> BlockedError:
+    """The refusal of a move of an item that is blocked already, with an optional rest."""
+    return BlockedError(f"{refused}{named} is blocked{rest}")
+
+
+def task_removed(named: str) -> TaskRemovedError:
+    """The refusal of a move of a Task already removed."""
+    return TaskRemovedError(f"{named} is removed already")
+
+
 # A move the Task, the work item and the Feature refuse alike.
 type Move = Literal["start", "block", "unblock", "complete", "remove"]
 
@@ -42,13 +63,13 @@ def refused(move: Move, state: StateName, named: str, gone: Exception) -> Except
     """
     match move, state:
         case "unblock", "backlog" | "started" | "completed" | "removed":
-            return NotBlockedError(f"{named} is not blocked")
+            return not_blocked(named)
         case _, "removed":
             return gone
         case "start" | "block" | "complete" | "remove", "completed":
             return completed_already(named)
         case "start", "started":
-            return StartedAlreadyError(f"{named} is started already")
+            return started_already(named)
         case "start" | "complete", "blocked":
             return unblock_first(named)
         case "block", "blocked":

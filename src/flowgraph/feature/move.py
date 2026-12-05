@@ -19,7 +19,7 @@ from flowgraph.feature.model import (
     StartedFeature,
 )
 from flowgraph.parent import FeatureId, Parent, Standalone, feature_id_text
-from flowgraph.task import BlockedError, StartedAlreadyError, completed_already
+from flowgraph.task import completed_already, is_blocked, started_already
 from flowgraph.work_item import WorkItemId, work_item_id_text
 
 
@@ -39,9 +39,9 @@ def _check_in_backlog(moved: str, parent: Parent, load_feature: LoadFeature) -> 
         case Feature():
             return
         case StartedFeature():
-            raise StartedAlreadyError(f"{moved} {named}: {named} is started already")
+            raise started_already(named, f"{moved} {named}: ")
         case BlockedFeature():
-            raise BlockedError(f"{moved} {named}: {named} is blocked")
+            raise is_blocked(named, f"{moved} {named}: ")
         case CompletedFeature():
             raise completed_already(named, f"{moved} {named}: ")
         case RemovedFeature():

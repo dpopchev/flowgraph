@@ -12,19 +12,16 @@ from flowgraph.task.model import (
     RemovedTask,
     StartedTask,
     Task,
-    TaskRemovedError,
     TaskState,
     task_state_name,
 )
-from flowgraph.task.refusal import Move, refused
+from flowgraph.task.refusal import Move, refused, task_removed
 
 
 def _refusal(move: Move, task: TaskState) -> Exception:
     """The refusal of the move of the Task in its state, in the words every command prints."""
     named = task_id_text(task.id)
-    return refused(
-        move, task_state_name(task), named, TaskRemovedError(f"{named} is removed already")
-    )
+    return refused(move, task_state_name(task), named, task_removed(named))
 
 
 def started(task: TaskState, on: datetime) -> StartedTask:

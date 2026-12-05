@@ -10,18 +10,16 @@ from typing import assert_never
 from flowgraph.task.check import check_command, is_guard
 from flowgraph.task.id import task_id_text
 from flowgraph.task.model import (
-    BlockedError,
     BlockedTask,
     CompletedTask,
     RemovedTask,
     StartedAlreadyError,
     StartedTask,
     Task,
-    TaskRemovedError,
     TaskState,
     make_task,
 )
-from flowgraph.task.refusal import completed_already
+from flowgraph.task.refusal import completed_already, is_blocked, task_removed
 
 ALONE = "its title, its output and its check are amended in Backlog alone"
 
@@ -79,11 +77,11 @@ def amended(task: TaskState, amendment: TaskAmendment) -> Task | StartedTask | B
             return replace(task, description=_description(amendment, task.description))
         case BlockedTask():
             if _backlog_alone(amendment):
-                raise BlockedError(f"{named} is blocked: {ALONE}")
+                raise is_blocked(named, rest=f": {ALONE}")
             return replace(task, description=_description(amendment, task.description))
         case CompletedTask():
             raise completed_already(named)
         case RemovedTask():
-            raise TaskRemovedError(f"{named} is removed already")
+            raise task_removed(named)
         case _ as unreachable:
             assert_never(unreachable)

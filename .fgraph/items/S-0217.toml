@@ -54,3 +54,8 @@ kind = "decision"
 text = "The developer decided on 2026-12-04 (agree, open point 3): the age in days of a started work item is shown only with limits.started set, as drafted, so the line of a started item in a record with no limit, and every existing test that prints one, stays as it is. Not counted: how many tests an age shown always would rewrite."
 noted = 2026-12-04 20:01:33+00:00
 mark = "standing"
+
+[[knowledge]]
+kind = "finding"
+text = "Review before the lane, by the coordinator on 2026-12-05: assumption (1) ORDER of the first-draft finding holds on main after F-0043 -- heading() is defined at src/flowgraph/status/buckets.py:46 with IN_PROGRESS_BUCKET worded \"In Progress\" (line 40), and status_text writes the heading as f\"{heading(bucket)} ({len(held)})\" (src/flowgraph/status/text.py:59). The Tasks T-1140 to T-1142 are started as drafted; the rest of the assumptions stand on the Decision of 2026-12-04."
+noted = 2026-12-05 20:04:21+00:00

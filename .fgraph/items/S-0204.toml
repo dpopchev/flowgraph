@@ -1,5 +1,5 @@
 id = "S-0204"
-state = "backlog"
+state = "started"
 title = "Raise the notes of local/inbox that fgraph status and watch show above the Backlog from none to every one"
 description = "From the developer's request of 2026-12-01 (inbox note flowgraph-inbox-above-backlog): show above the backlog what is in the inbox, if local/inbox exists. Its Tasks are written when it is ordered."
 parent = "F-0043"
@@ -10,6 +10,7 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-01 19:18:57+00:00
+started = 2026-12-05 18:40:45+00:00
 
 [criterion]
 given = "a repository whose local/inbox holds two notes waiting to be filed"

@@ -29,3 +29,8 @@ created = 2026-12-05 15:13:55+00:00
 started = 2026-12-05 15:14:13+00:00
 completed = 2026-12-05 15:33:12+00:00
 commit = "27ae723ec5eb78a460ba602ad584eca1c396027d"
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-05 (asis): v0.27.0 was tagged by another session at 41c44b2a (pyproject.toml 0.24.0) before this item landed. U-0070 lands with 0.27.0 as bumped and no release is made by it; its Then is checked as make dist building the wheel 0.27.0 on main, where v0.27.0 is the last tag reachable. The tag v0.27.0 itself stays unbuildable (B-0099)."
+noted = 2026-12-05 15:58:20+00:00

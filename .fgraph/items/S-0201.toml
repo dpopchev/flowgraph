@@ -96,3 +96,8 @@ supersedes = [
 text = "red: exit 0 under strict xfail (3 xfailed, 3 passed); under --runxfail the 3 marked tests fail with the frame's line 2 missing (Backlog (1) in place of record: ...)"
 noted = 2026-12-05 17:21:42+00:00
 task = "T-1115"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-05 17:46:20+00:00
+task = "T-1182"

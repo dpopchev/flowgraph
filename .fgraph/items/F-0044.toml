@@ -1,0 +1,16 @@
+id = "F-0044"
+state = "backlog"
+title = "Raise the steps of done that fgraph runs from the configuration from three, the gate, the push and the tag, to five, with the bump and the install, each shown in one checklist"
+description = "From the developer's request of 2026-12-05 (a configurable process of release and of what completed means, aligned with ~/.claude) and the pick of 2026-12-05 (slots). The seven steps the developer listed: merged in main, version bumped, no failing tests, record populated with commits, tagged, pushed to origin, new version installed. Three exist as keys (development.gate, delivery.tag, delivery.push); two are new command slots of the delivery table, delivery.bump (run with the version fgraph release computes, as {version}) and delivery.install; the order of the steps is fixed inside fgraph and each slot is off or one command of the repository, as a make target. Outside this Feature: setting development.gate and delivery.push in this repository is the developer's fgraph config set; the changes of ~/.claude (a bump target in the mk template, the bump and the install in skills/fgraph, Land and close) belong to the record of ~/.claude. Evidence at the filing: the bump filed by hand as U-0049, U-0051, U-0053 and U-0070; v0.24.0 deleted and retagged (F-0037#7, F-0037#8); v0.25.0, v0.26.0 and v0.27.0 tagged on 2026-12-05 while pyproject.toml names 0.24.0. Takes up the removed S-0196."
+about = [
+    "delivery",
+    "release",
+    "landing",
+    "configuration",
+]
+created = 2026-12-05 15:41:11+00:00
+criteria = [
+    "fgraph release with delivery.bump set leaves the tag vX.Y.Z on a commit whose project version is X.Y.Z, with no bump filed by hand",
+    "fgraph land and fgraph release with delivery.install set run that command last and print what was installed",
+    "fgraph show of a completed work item lists the steps of done -- merged, tests, record, tagged, pushed, installed -- each yes, no or off",
+]

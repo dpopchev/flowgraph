@@ -1,0 +1,18 @@
+id = "S-0220"
+state = "backlog"
+title = "Raise the releases of fgraph release that bump the version the project names, through the command of delivery.bump, from none to every one of a repository that sets it"
+description = "The first slot of F-0044. The order is fixed: refuse as today, compute the version, run delivery.bump with {version} at the top of the work tree of main, commit its changes, tag that commit, push under delivery.push. A command that fails leaves no commit and no tag. For a repository that sets delivery.bump this reverses the habit of S-0180#3 (2), bump by hand then tag; make dist and make tag-version (S-0180#3 (1), (5)) stay as they are."
+parent = "F-0044"
+realizes = 1
+about = [
+    "release",
+    "delivery",
+    "configuration",
+]
+complexity = "medium"
+created = 2026-12-05 15:41:22+00:00
+
+[criterion]
+given = "a repository of fgraph with delivery.bump set to a command that takes {version}, a Story completed and verified since its last v* tag, and a file of the project naming the version of that tag"
+when = "the developer runs fgraph release on main"
+then = "the command ran with the computed version, fgraph committed what it changed, and the tag vX.Y.Z sits on that commit, whose file names X.Y.Z; with delivery.bump unset the release tags as it does today"

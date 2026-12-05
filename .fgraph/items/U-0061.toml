@@ -16,6 +16,11 @@ depends_on = [
 ]
 filed_during = "U-0058"
 
+[verified]
+answer = "yes"
+text = "make check on main at cf2cfa25 (descends from the merge 7bbcd0f3), run by haiku-u0061: exit 0, '7277 passed in 756.99s', '[DONE] all checks passed'. uv run pytest tests/work_item/test_slug.py tests/development/branch: '18 passed' -- 13 collected in tests/work_item/test_slug.py, 5 in tests/development/branch."
+on = 2026-12-05 19:42:08+00:00
+
 [criterion]
 given = "main after U-0058, where make_slug and slug_of_title live in src/flowgraph/work_item/slug.py and their tests stay in tests/development/branch/test_branch.py"
 when = "make check runs"

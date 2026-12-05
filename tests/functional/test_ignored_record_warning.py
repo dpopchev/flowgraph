@@ -88,6 +88,13 @@ def warning(path: Path) -> str:
     )
 
 
+def untagged(item: str) -> str:
+    """The warning of an add of a Story given no term: it names the amend that tags it."""
+    return (
+        f"fgraph: warning: {item} is about no term: tag it with fgraph amend {item} --about TERM\n"
+    )
+
+
 @pytest.fixture(autouse=True)
 def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """The identity of every commit from the environment, and no git config of the machine."""
@@ -136,7 +143,7 @@ class TestAStoryAddedOnARecordGitIgnoresByAccident:
         return fgraph(ADD_STORY, accidental)
 
     def test_add_warns_that_nothing_was_committed(self, added: Outcome, accidental: Path) -> None:
-        assert (added.status, added.err) == (0, warning(accidental))
+        assert (added.status, added.err) == (0, warning(accidental) + untagged("S-0001"))
 
     def test_add_says_the_story_is_added_alone_on_the_output(self, added: Outcome) -> None:
         assert added.out == "added S-0001\n"
@@ -146,15 +153,17 @@ class TestAStoryAddedOnARecordGitIgnoresByAccident:
 
 
 class TestAStoryAddedOnARecordTheRuleNames:
-    def test_add_warns_of_nothing_when_the_gitignore_names_the_record(
+    def test_add_gives_no_nothing_committed_warning_when_the_gitignore_names_the_record(
         self, deliberate: Path
     ) -> None:
-        assert fgraph(ADD_STORY, deliberate).err == ""
+        assert fgraph(ADD_STORY, deliberate).err == untagged("S-0001")
 
-    def test_add_warns_of_nothing_when_the_exclude_names_the_record(self, excluded: Path) -> None:
-        assert fgraph(ADD_STORY, excluded).err == ""
+    def test_add_gives_no_nothing_committed_warning_when_the_exclude_names_the_record(
+        self, excluded: Path
+    ) -> None:
+        assert fgraph(ADD_STORY, excluded).err == untagged("S-0001")
 
 
-def test_add_warns_of_nothing_with_the_commits_off(accidental: Path) -> None:
+def test_add_gives_no_nothing_committed_warning_with_the_commits_off(accidental: Path) -> None:
     keep_record(accidental, "[git]\ncommit = false\n")
-    assert fgraph(ADD_STORY, accidental).err == ""
+    assert fgraph(ADD_STORY, accidental).err == untagged("S-0001")

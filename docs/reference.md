@@ -36,6 +36,12 @@ fgraph show lane            # lane, with the line: parts  gate
 `fgraph relate gate is-a check` shows `is a  check` under `gate` and `kinds  gate`
 under `check`. Like `fgraph add term`, it is written on `main` alone.
 
+An add of a Story, an Upkeep, a Bug, a Spike or a Feature given no `--about` still
+exits 0 and prints its `added ID` line alone on stdout. On stderr it writes one line,
+`fgraph: warning: ID is about no term: tag it with fgraph amend ID --about TERM`, naming
+the item and the amend that tags it (S-0215). `fgraph add task` and `fgraph add term`
+are never warned, as they take no `--about`.
+
 An item and a line of knowledge name the terms they are about, with `--about`
 once per term. `fgraph note`, `fgraph add` of a work item or a Feature and
 `fgraph amend` of one in Backlog take it; `fgraph amend S-0001 --about none` takes

@@ -18,7 +18,15 @@ pytestmark = pytest.mark.functional
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
-ADD_STORY = ["add", "story", "Raise the Stories fgraph lists from 0 to 1", *CRITERION]
+TERM = ["add", "term", "gate", "--means", "a check before a landing"]
+ADD_STORY = [
+    "add",
+    "story",
+    "Raise the Stories fgraph lists from 0 to 1",
+    *CRITERION,
+    "--about",
+    "gate",
+]
 ADD_TASK = [
     "add",
     "task",
@@ -117,6 +125,7 @@ def checkout(tmp_path: Path) -> Path:
     (path / ".fgraph" / "config.toml").write_text(
         "[development]\nenabled = true\n", encoding="utf-8"
     )
+    fgraph(TERM, path)
     return path
 
 

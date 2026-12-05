@@ -103,8 +103,8 @@ PLANNING_TOOLS = (
     ),
     Tool(
         "remove",
-        "Remove a work item, a Task or a Feature, kept with its reason; it answers with the line"
-        " fgraph remove prints",
+        "Remove a work item, a Task, a Feature or a term, kept with its reason; it answers with the"
+        " line fgraph remove prints",
         RemoveArguments,
         _remove,
     ),

@@ -1222,7 +1222,10 @@ matter and a bound, in a condition of at most 4,000 characters; the line is unde
 A term is a word of the project and what it means, the first node of its ontology.
 It is a node of the record of its own, not a tag on a line of knowledge, and it has
 no flow: it is in no bucket and no queue, and it has no state, no Tasks and no
-criterion. It is added and then it stands.
+criterion. Once added it stays until nothing names it: a term is removed by
+`fgraph remove NAME --reason TEXT`, its file deleted and git keeping the history, and
+refused for a term an item or a knowledge line is about, a term another term names and
+a term of the process (S-0216).
 
 - A term holds its name, its meaning and the time it was added. Its name is its id:
   lowercase words of letters and digits joined by `-`, as `gate` or `work-item`.

@@ -2,7 +2,8 @@
 
 A term is the name of a thing the project talks about and what it means. Its name is its id:
 lowercase words of letters and digits joined by `-`, never one that reads as the id of an item.
-It is in no bucket and no queue, since nothing is done to it: it is added and then it stands.
+It is in no bucket and no queue, since nothing is done to it: it is added, and removed when
+nothing names it.
 A term is related to others by a closed set of kinds, `is-a` and `part-of`; a relation is kept in
 the file of the term that names it, the first, and the other side is read from the record.
 """
@@ -190,3 +191,14 @@ def write_term(record: Path, term: Term) -> None:
         lambda beside: _read_file(beside, tomllib.loads) == term,
         TermMismatchError(f"{path}: the term written reads back different"),
     )
+
+
+def delete_term(record: Path, name: str) -> None:
+    """Adapter: remove the file of the term of that name from the record.
+
+    Raises TermNotFoundError when the record holds no such term.
+    """
+    path = term_file(record, name)
+    if not path.is_file():
+        raise TermNotFoundError(name)
+    path.unlink()

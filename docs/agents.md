@@ -58,7 +58,7 @@ Each tool runs the command of its name and gives back what it prints; the order 
 - `mcp__fgraph__add_task`: add a Task of a work item
 - `mcp__fgraph__add_term`: add a term
 - `mcp__fgraph__amend`: rewrite parts of a work item, a Feature or a Task
-- `mcp__fgraph__remove`: remove a work item, a Task or a Feature, with its reason
+- `mcp__fgraph__remove`: remove a work item, a Task, a Feature or a term (by its name), with its reason
 - `mcp__fgraph__reorder`: put a work item or a Feature of the Backlog before another
 - `mcp__fgraph__release`: tag the head of main with its next version
 - `mcp__fgraph__goal`: print the /goal line of a Feature

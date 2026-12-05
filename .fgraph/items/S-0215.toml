@@ -55,12 +55,13 @@ commit = "5103a43cb1cdb9edc4246cd23728d948416f343e"
 
 [[tasks]]
 id = "T-1150"
-state = "backlog"
+state = "started"
 title = "Tag the adds of four test files with a term -> the tests the warning of S-0215 broke guard what they guarded, their assertions unchanged"
 description = "Filed by the coordinator on 2026-12-05 on the word of the developer (all, Decision on S-0215). Worked last, after T-1135 and T-1136 are committed, so the check is seen failing first on the 8 tests the warning breaks: tests/functional/test_commit_off.py::TestAStoryAddedWithTheCommitsOff::test_add_says_the_story_is_added_and_warns_of_nothing, tests/functional/test_commit_writes.py::test_a_write_outside_a_git_work_tree_is_made_without_a_warning, tests/functional/test_ignored_record.py::TestAStoryAddedOnARecordGitIgnores::test_add_says_the_story_is_added_and_warns_of_nothing, and tests/functional/test_mcp_planning.py::test_the_call_gives_what_the_command_prints[add_story1, add_feature, add_upkeep, add_bug, add_spike]. Four files. In each, give the adds those tests compare a term: add a term to the record first where it holds none (as the existing MOVES of test_mcp_planning.py do with add_term gate before add_story0, which already carries about gate) and pass --about TERM on the CLI add and about [TERM] on the MCP call, in both records of test_mcp_planning.py (filed and twin) so they stay equal. Change setup and the argv or arguments of the adds only: no assertion, no test name, no expected text changes; if a test cannot be mended without changing an assertion, stop and say which. Find each place by grep (ADD_STORY, MOVES, add_story), never by line number. The comment above ITEMS of test_mcp_planning.py (B-0066) stays as it is. Out of bounds: every file of src/, every other test file, docs."
 check = "uv run pytest tests/functional/test_commit_off.py tests/functional/test_commit_writes.py tests/functional/test_ignored_record.py tests/functional/test_mcp_planning.py -q -p no:cacheprovider"
 expected_output = "changed: tests/functional/test_commit_off.py, tests/functional/test_commit_writes.py, tests/functional/test_ignored_record.py and tests/functional/test_mcp_planning.py give each add of a work item or Feature whose stderr or output they compare a term with --about (the term added first in the record), so the warning of S-0215 is not written there; no assertion of the four files changes; the eight tests the warning broke pass"
 created = 2026-12-05 05:29:08+00:00
+started = 2026-12-05 05:32:36+00:00
 
 [[knowledge]]
 kind = "finding"

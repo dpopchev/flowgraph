@@ -11,6 +11,7 @@ about = [
 complexity = "low"
 created = 2026-12-01 19:18:57+00:00
 started = 2026-12-05 18:40:45+00:00
+agent = "haiku-s0204"
 
 [criterion]
 given = "a repository whose local/inbox holds two notes waiting to be filed"

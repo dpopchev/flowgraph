@@ -3778,7 +3778,9 @@ development too.
   Tasks name src/a.py, which the Tasks of S-0001, started, name too: land S-0001
   first`. A word is a file by `path_words` of `named_files.py`, read up to the
   words `Out of bounds:` alone, kept when its first segment is `src` or `tests`;
-  a directory with a trailing slash holds the files under it. A shared README.md
+  a word ending in a slash names no file at start, so the start judge holds two
+  work items apart only by a file both name (B-0087); the commit scope gate still
+  reads such a word as the files under it. A shared README.md
   or docs/domain-model.md refuses nothing, the developer's decision of
   2026-11-30: every pair of work items names both, and each merged cleanly. A
   completed Task and a work item in Backlog hold none; a started or a blocked

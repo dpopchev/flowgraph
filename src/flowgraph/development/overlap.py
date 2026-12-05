@@ -3,7 +3,8 @@
 A start is refused when a Task of the work item names a path under src/ or tests/ that a Task not
 completed of another started or blocked work item names (S-0168); a shared README.md or
 docs/domain-model.md, like any other path, refuses nothing. A text is read as the brief of a Task
-is, up to its Out of bounds: alone, by the words path_words gives.
+is, up to its Out of bounds: alone, by the words path_words gives. A word ending in a slash names
+a folder, and a folder names no file at start (B-0087).
 """
 
 from collections.abc import Iterable
@@ -33,7 +34,7 @@ class FilesHeldError(Exception):
 
 
 def _files(tasks: Iterable[TaskRow]) -> frozenset[str]:
-    """The paths under src or tests that the brief of the Tasks not completed names."""
+    """The files under src or tests that the brief of the Tasks not completed names."""
     texts = (
         text.partition(OUT_OF_BOUNDS)[0]
         for task in tasks
@@ -41,22 +42,12 @@ def _files(tasks: Iterable[TaskRow]) -> frozenset[str]:
         for text in (task.title, task.expected_output, task.description)
     )
     words = frozenset().union(*(path_words(text) for text in texts))
-    return frozenset(word for word in words if word.startswith(_SOURCE))
+    return frozenset(word for word in words if word.startswith(_SOURCE) and not word.endswith("/"))
 
 
 def _meeting(mine: frozenset[str], theirs: Iterable[str]) -> list[str]:
-    """The files both name, a file under a directory the other names counting as named by both."""
-    held = tuple(theirs)
-    found = {
-        file
-        for file in mine
-        for other in held
-        if file == other or (other.endswith("/") and file.startswith(other))
-    }
-    found |= {
-        other for file in mine for other in held if file.endswith("/") and other.startswith(file)
-    }
-    return sorted(found)
+    """The files both name, sorted."""
+    return sorted(mine & frozenset(theirs))
 
 
 def shared_files(rows: Iterable[WorkItemRow], item: WorkItemRow) -> list[tuple[str, str]]:

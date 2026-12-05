@@ -14,6 +14,7 @@ from flowgraph.relation import RelationError
 from flowgraph.task import (
     BlockedTask,
     CompletedTask,
+    Move,
     RemovedTask,
     StartedTask,
     Task,
@@ -133,7 +134,7 @@ def removed_work_item(
         case WorkItem() | StartedWorkItem() | BlockedWorkItem():
             return _gone(item, reason, on, superseded_by)
         case CompletedWorkItem() | RemovedWorkItem():
-            raise work_item_refusal("remove", item)
+            raise work_item_refusal(Move.REMOVE, item)
         case _ as unreachable:
             assert_never(unreachable)
 

@@ -62,13 +62,14 @@ commit = "805c521a84648aa24b24a862f7a4597734fc258c"
 
 [[tasks]]
 id = "T-1024"
-state = "started"
+state = "removed"
 title = "Say the several ids in the goal passage of the docs -> README.md and docs/domain-model.md name fgraph goal ID [ID ...]"
 description = "Changes README.md and docs/domain-model.md."
 check = "grep -q 'fgraph goal ID \\[ID' README.md"
 expected_output = "README.md and docs/domain-model.md name the usage fgraph goal ID [ID ...]"
 created = 2026-12-03 07:20:33+00:00
-started = 2026-12-05 12:07:06+00:00
+removed = 2026-12-05 13:23:13+00:00
+reason = "on the word of the developer of 2026-12-05 (remove): its output -- README.md and docs/domain-model.md naming fgraph goal ID [ID ...] -- was committed in b6580263 of T-1158 by the defect B-0098 (fgraph commit took the changes of another Task of the work item), so it has no commit of its own and fgraph complete refuses b6580263 for the files of T-1158; its check grep -q 'fgraph goal ID \\[ID' README.md exits 0 on the branch"
 
 [[tasks]]
 id = "T-1158"

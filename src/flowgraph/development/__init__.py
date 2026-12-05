@@ -14,19 +14,14 @@ from flowgraph.development.branch import (
 )
 from flowgraph.development.gate import GateError, RunGate, check_gate, run_gate
 from flowgraph.development.git import GitError
-from flowgraph.work_item.slug import Slug, SlugError, make_slug, slug_of_title
 
 __all__ = [
     "MAIN",
     "GateError",
     "GitError",
     "RunGate",
-    "Slug",
-    "SlugError",
     "branch_of",
     "check_gate",
     "check_slug_branched",
-    "make_slug",
     "run_gate",
-    "slug_of_title",
 ]

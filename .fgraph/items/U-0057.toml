@@ -19,6 +19,11 @@ depends_on = [
 ]
 filed_during = "U-0033"
 
+[verified]
+answer = "yes"
+text = "Run on 2026-12-05 by subagent haiku-u0057 in a detached worktree of the landing 41ddd471 (main at 01f5c2e8): src/flowgraph/task/refusal.py:56 'class Move(StrEnum):' and src/flowgraph/task/model.py:90 'class StateName(StrEnum):'; grep of Literal over src/flowgraph/task printed nothing (exit 1) and grep of 'type: ignore' in tests/task/refusal/test_refused.py printed nothing (exit 1); make check ended '7193 passed in 1123.74s', '[DONE] all checks passed', make-exit 0. That every command prints what it printed is held by the functional tests of the suite; no per-command diff against an older commit was taken."
+on = 2026-12-05 08:31:23+00:00
+
 [criterion]
 given = "main after U-0033, where type Move = Literal['block', 'unblock'] of src/flowgraph/task/refusal.py and type StateName = Literal['backlog', 'started', 'blocked', 'completed', 'removed'] of src/flowgraph/task/model.py stand for closed sets of words, and tests/task/refusal/test_refused.py passes a move as a str under a type: ignore[arg-type]"
 when = "make check runs"

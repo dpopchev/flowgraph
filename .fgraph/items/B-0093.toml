@@ -1,0 +1,13 @@
+id = "B-0093"
+state = "backlog"
+title = "Cut the commits fgraph commit T-nnnn makes while the check of its Task fails from every one to none"
+description = "Filed during B-0073 from the hand-back of lane sonnet-b0073 on 2026-12-05. Its Tasks are written when it is ordered."
+about = [
+    "task",
+]
+created = 2026-12-05 09:05:13+00:00
+filed_during = "B-0073"
+
+[criterion]
+observed = "Lane sonnet-b0073 reported on 2026-12-05: fgraph commit T-1029 committed 97b897fc and printed committed while the check of T-1029 (grep -q 'as it was before the command (B-0073)' docs/domain-model.md) failed, the words wrapped over two lines; fixed by the next commit d6b91afa. Not reproduced by the coordinator."
+expected = "fgraph commit T-nnnn refuses to commit while the check of its Task fails, naming the check, as the skill commit-changes says the commit runs the Task's own check"

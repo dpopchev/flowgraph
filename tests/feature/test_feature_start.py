@@ -16,7 +16,6 @@ from flowgraph.command.start import (
     start_feature_item,
 )
 from flowgraph.criterion import NO_COMMIT, make_scenario
-from flowgraph.development import make_slug
 from flowgraph.development.driver import NoComplexityError
 from flowgraph.development.limits import LimitError
 from flowgraph.development.parallel import ParallelError
@@ -56,6 +55,7 @@ from flowgraph.work_item import (
     work_item_row,
 )
 from flowgraph.work_item.agent import NO_AGENT
+from flowgraph.work_item.slug import make_slug
 
 pytestmark = pytest.mark.command
 

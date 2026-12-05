@@ -215,7 +215,8 @@ def test_a_write_that_leaves_its_file_as_it_was_makes_no_commit(checkout: Path) 
 
 
 def test_a_write_outside_a_git_work_tree_is_made_without_a_warning(tmp_path: Path) -> None:
-    outcome = fgraph(ADD_STORY, tmp_path)
+    fgraph(["add", "term", "gate", "--means", "a check before a landing"], tmp_path)
+    outcome = fgraph([*ADD_STORY, "--about", "gate"], tmp_path)
     assert (outcome.status, outcome.out, outcome.err) == (0, "added S-0001\n", "")
 
 

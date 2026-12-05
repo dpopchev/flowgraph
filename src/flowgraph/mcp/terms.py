@@ -2,7 +2,7 @@
 
 Each is the command of its name run in the directory the call names (the decision of S-0187,
 2026-11-30). A term itself is written by the add of a term (src/flowgraph/mcp/adds.py, S-0185).
-fgraph terms has one format, text, so the tool gives the lines it prints; a relation is written on
+the tool terms gives the JSON list fgraph terms --format json prints; a relation is written on
 main alone, and fgraph refuses one on the branch of a work item, which the call gives back as a
 tool error.
 """
@@ -22,7 +22,7 @@ class RelateArguments(ToolArguments):
 
 
 def _terms(_: ToolArguments) -> list[str]:
-    return ["terms"]
+    return ["terms", "--format", "json"]
 
 
 def _relate(given: RelateArguments) -> list[str]:
@@ -32,7 +32,8 @@ def _relate(given: RelateArguments) -> list[str]:
 TERM_TOOLS = (
     Tool(
         "terms",
-        "List the terms of the record, as fgraph terms prints them",
+        "List the terms of the record as one JSON list, each with its name, means, is_a and "
+        "part_of, as fgraph terms --format json prints it",
         ToolArguments,
         _terms,
     ),

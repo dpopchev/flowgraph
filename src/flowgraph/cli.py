@@ -7,6 +7,7 @@ is run on the record by flowgraph.parser.command.
 import importlib
 from collections.abc import Callable, Sequence
 from contextlib import nullcontext
+from dataclasses import replace
 from functools import partial
 from pathlib import Path
 from typing import assert_never
@@ -40,6 +41,7 @@ from flowgraph.parser.not_given import (
     no_version,
     no_wait,
 )
+from flowgraph.parser.untagged import untagged_warning
 from flowgraph.record import (
     FindNamed,
     Found,
@@ -185,6 +187,12 @@ def run(
                 write(parser.format_help())
                 write(f"record: {path}\n")
                 return 0
+            if args.command == "add":
+                said = replace(
+                    said,
+                    warning=said.warning
+                    + untagged_warning(args.kind, getattr(args, "about", None), said.out),
+                )
             write(said.out)
             if said.warning:
                 write_error(said.warning)

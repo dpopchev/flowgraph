@@ -1045,6 +1045,10 @@ its count and each linked item is one line, its id, its bucket and its title.
   2261.9 ms (`rules`); `BENCH_MEDIAN_MAX_MS` is set to 3393, 1.5 times the slowest, by
   the rule of the developer. The run and the value are the notes of U-0041
   (`uv run fgraph show U-0041`). It is run by hand, not of `make check`.
+- Every work item and Feature is tagged with the terms it is about. An add of one given
+  no `--about` exits 0 and writes the line `fgraph: warning: ID is about no term: tag it
+  with fgraph amend ID --about TERM` on stderr (S-0215); a Task and a term are never
+  warned, as they take no `--about`.
 
 ## Brief
 
@@ -1237,7 +1241,8 @@ criterion. It is added and then it stands.
   holds already is refused. `fgraph terms` lists the terms in two groups,
   `project (N)` then `process (N)`, each term two columns in by name with its
   meaning, a group that holds none left out, or says in one line that the record
-  holds none, and `fgraph show NAME` prints the term with its meaning; a name
+  holds none; `fgraph terms --format json` lists them as one JSON list by name, each
+  with name, means, is_a and part_of, [] for none, and `fgraph show NAME` prints the term with its meaning; a name
   that is no term of the record is refused.
 - The terms of the process are the 22 names PROCESS of
   `src/flowgraph/term/process.py` holds, the ones the record of flowgraph words;
@@ -1537,8 +1542,9 @@ same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, a fourth key b
 member, and its one line is a tool error. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
 
 S-0187 adds the tools terms and relate: `terms` (`directory`) and `relate` (`directory`, `first`,
-`kind` -- is-a or part-of -- and `second`). `terms` is the one read that gives text, since
-`fgraph terms` has no JSON, so it is not of the five reads. `relate` is written on main alone and
+`kind` -- is-a or part-of -- and `second`). `terms` gives the JSON list of
+`fgraph terms --format json`; it is served beside `relate` in `TERM_TOOLS`, not among the five reads
+of `READ_TOOLS`. `relate` is written on main alone and
 is refused on the branch of a work item as the command is, its one line a tool error. The relation
 is read back with the tool `about` of either term (`is_a`, `part_of`, `kinds`, `parts`); the brief
 of a work item lists its terms with their meanings and no relation. The tools are `TERM_TOOLS` of

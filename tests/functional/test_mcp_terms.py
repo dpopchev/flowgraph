@@ -132,7 +132,14 @@ def messages(record: Path) -> str:
 
 
 @pytest.fixture(scope="module")
-def session(record: Record) -> Outcome:
+def listing(record: Record) -> str:
+    """What fgraph terms --format json prints before the session relates a term."""
+    return record.cli("terms", "--format", "json").out
+
+
+@pytest.fixture(scope="module")
+def session(record: Record, listing: str) -> Outcome:
+    assert listing
     done = subprocess.run(
         [sys.executable, "-m", "flowgraph.cli", "mcp"],
         cwd=record.path,
@@ -186,9 +193,8 @@ def test_the_tool_requires_its_arguments(session: Outcome, name: str) -> None:
     assert listed(session, name).get("inputSchema", {}).get("required") == REQUIRED[name]
 
 
-def test_terms_gives_what_fgraph_terms_prints(session: Outcome, record: Record) -> None:
-    text = record.cli("terms").out
-    assert result(session, 2).get("content") == [{"type": "text", "text": text}]
+def test_terms_gives_what_fgraph_terms_prints_in_json(session: Outcome, listing: str) -> None:
+    assert result(session, 2).get("content") == [{"type": "text", "text": listing}]
 
 
 def test_relate_answers_with_the_line_of_the_command(session: Outcome) -> None:

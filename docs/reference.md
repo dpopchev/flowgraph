@@ -17,6 +17,10 @@ fgraph terms                # for a record holding gate and one term of the proj
 fgraph show gate            # the term with its meaning and the day it was added
 ```
 
+`fgraph terms --format json` prints the same terms as one JSON list ordered by name, each with
+name, means, is_a (the terms it is a kind of) and part_of (the terms it is part of), [] for a
+record with no term.
+
 A term is of the process of fgraph when its name is one of the 22 fgraph holds
 (backlog, blocked, bucket, bug, completed, criterion, delivery, development,
 feature, gate, in-progress, knowledge-line, landing, planned, record, removed,
@@ -35,6 +39,12 @@ fgraph show lane            # lane, with the line: parts  gate
 
 `fgraph relate gate is-a check` shows `is a  check` under `gate` and `kinds  gate`
 under `check`. Like `fgraph add term`, it is written on `main` alone.
+
+An add of a Story, an Upkeep, a Bug, a Spike or a Feature given no `--about` still
+exits 0 and prints its `added ID` line alone on stdout. On stderr it writes one line,
+`fgraph: warning: ID is about no term: tag it with fgraph amend ID --about TERM`, naming
+the item and the amend that tags it (S-0215). `fgraph add task` and `fgraph add term`
+are never warned, as they take no `--about`.
 
 An item and a line of knowledge name the terms they are about, with `--about`
 once per term. `fgraph note`, `fgraph add` of a work item or a Feature and
@@ -457,7 +467,7 @@ version, or the one it is given, goal prints the /goal line of a Feature, config
 configuration and config_set sets one key, each called on main.
 config_set refuses development.approver, development.gate and delivery.push, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
 An agent reads and relates the terms of the record through the tools terms and relate: terms gives
-the lines fgraph terms prints, and relate writes that one term is-a or part-of another, on main
+the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, on main
 alone; a term itself is added with the tool add_term.
 
 ```sh

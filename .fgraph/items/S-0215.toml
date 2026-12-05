@@ -1,5 +1,5 @@
 id = "S-0215"
-state = "started"
+state = "completed"
 title = "Raise the adds of a work item or a Feature that tell the developer it is about no term from none to every one, one warning line on stderr naming the amend that tags it"
 description = "filed on the word of the developer of 2026-12-04 (all) on the suggestions for the direction Per-Project Knowledge and Ontology; it is for the rule that every item is tagged with the terms it is about: 30 about edges across 416 items show it is not kept, and a warning at the add is the cheapest nudge. fgraph add task and fgraph add term never warn."
 about = [
@@ -10,7 +10,14 @@ about = [
 complexity = "low"
 created = 2026-12-04 18:36:16+00:00
 started = 2026-12-04 20:55:11+00:00
+completed = 2026-12-05 06:02:31+00:00
 agent = "haiku-s0215"
+commit = "2896582b"
+
+[verified]
+answer = "yes"
+text = "Run on main at 37f9f69b (holding the landing 2896582b) on 2026-12-05 by subagent haiku-s0215 in a throwaway record with no git: fgraph add story, upkeep, bug, spike and feature, each given no --about, exited 0, printed added S-0001, U-0001, B-0001, Q-0001, F-0001 alone on stdout and one stderr line each, as 'fgraph: warning: S-0001 is about no term: tag it with fgraph amend S-0001 --about TERM'; add term gate, add story s2 --about gate and add task (no --check, the development off) exited 0 with stderr empty."
+on = 2026-12-05 06:03:54+00:00
 
 [criterion]
 given = "a record, and the method rule that every work item and Feature is tagged with the terms it is about"
@@ -19,33 +26,89 @@ then = "the add still succeeds and exits 0, prints its `added ID` line alone on 
 
 [[tasks]]
 id = "T-1134"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_add_untagged_warning.py, failing on the criterion of S-0215: an add of a work item or a Feature with no --about warns once on stderr and still exits 0"
 description = "One new file, no source change. Model: tests/functional/test_relate_terms.py (its fgraph helper through run on real files in tmp_path with err collected, NOW, open_git=lambda _: None). pytestmark = pytest.mark.functional; one assert per test; XFAIL = pytest.mark.xfail(strict=True, reason='S-0215: an add of an item given no --about does not warn'). Fixtures: a record in tmp_path with `add term gate --means ...` run first. Red tests under XFAIL, parametrized over the five kinds with their required options (story/upkeep: --given --when --then; bug: --observed --expected; spike: --hypothesis; feature: --criterion): (1) the add exits 0; (2) stderr equals the one line `fgraph: warning: S-0001 is about no term: tag it with fgraph amend S-0001 --about TERM\\n` with the id the stdout line names (read it from `added ID`); (3) stdout is exactly `added ID\\n`. Tests that pass on their first run, unmarked and named by this Task: the same five adds with --about gate leave stderr empty; fgraph add task and fgraph add term leave stderr empty. The red is seen first by running the file: only the xfail tests are xfailed, the file exits 0, and with the marks removed the warning tests fail on an empty stderr. Find the exact text by the criterion, never by line number. Out of bounds: every file but this one; tests/functional/test_ignored_record_warning.py is changed by the next Task."
 check = "uv run pytest tests/functional/test_add_untagged_warning.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_add_untagged_warning.py"
 expected_output = "created: tests/functional/test_add_untagged_warning.py states that fgraph add story, upkeep, bug, spike and feature, each given no --about, exit 0, print their `added ID` line alone on stdout and write on stderr exactly one line, `fgraph: warning: ID is about no term: tag it with fgraph amend ID --about TERM`; that the same adds given --about TERM, fgraph add task and fgraph add term write nothing on stderr; each red test carries a strict xfail naming S-0215"
 created = 2026-12-04 18:36:17+00:00
+started = 2026-12-04 20:55:33+00:00
+completed = 2026-12-04 20:56:39+00:00
+commit = "e0bb1b1a9279f656437fbbf18b2f31c89fdf2d25"
 
 [[tasks]]
 id = "T-1135"
-state = "backlog"
+state = "completed"
 title = "Add src/flowgraph/parser/untagged.py -- untagged_warning, the one line of an add given no term -- and write it beside the warning of the command in src/flowgraph/cli.py, removing the marks of tests/functional/test_add_untagged_warning.py"
 description = "Red first for the unit file: tests/parser/test_untagged.py (new; pytestmark = pytest.mark.model; one assert each) fails on the missing module, then a typed stub that raises, then the code: untagged_warning returns the line for each of the five kinds given about None or empty, an empty string for each given a term, for kind task or term, and for an out that holds no `added ` line. (1) src/flowgraph/parser/untagged.py (new, about 30 lines): a StrEnum of the five kinds taken (a closed set, never a Literal or a tuple of strings), the text as one module constant with two {} places, no I/O. (2) src/flowgraph/cli.py (201 lines now; adds about 5): in run(), after `said = command_said(...)` and before `write(said.out)`, for args.command == 'add' only, `said = replace(said, warning=said.warning + untagged_warning(args.kind, args.about, said.out))` (dataclasses.replace; Said is frozen); the rest of run is unchanged. The mcp add tools answer the same line for free: src/flowgraph/mcp/tools.py ran_result appends the stderr of a run that exits 0 as a second text of the result (tests/mcp/tools/test_ran_result.py holds it), so no file of src/flowgraph/mcp changes. (3) tests/functional/test_ignored_record_warning.py: four assertions compare the stderr of fgraph(ADD_STORY, ...) -- test_add_warns_that_nothing_was_committed (err == warning(accidental)) and the three `.err == ''` ones (deliberate, excluded, accidental with the commits off); the story there carries no --about, so they now expect the line after the warning of the ignored record (or alone): change those four expectations, say so in the commit message, and rename the three `warns_of_nothing` tests to say nothing was committed. Delete the XFAIL marks of tests/functional/test_add_untagged_warning.py. Run make test once before the commit (about 9 minutes) to meet any test that compares the stderr of an add that the grep missed. Out of bounds: src/flowgraph/parser/command.py (249 of 250 lines), src/flowgraph/development/commit.py (250 of 250), src/flowgraph/mcp/, every other file."
 check = "uv run pytest tests/parser/test_untagged.py tests/functional/test_add_untagged_warning.py tests/functional/test_ignored_record_warning.py tests/mcp tests/functional/test_add_story.py tests/functional/test_feature.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_add_untagged_warning.py && make lines && uv run pyright"
 expected_output = "created: src/flowgraph/parser/untagged.py holds untagged_warning(kind, about, out) -> str, pure: the line `fgraph: warning: ID is about no term: tag it with fgraph amend ID --about TERM` (newline-ended) for an add of kind story, upkeep, bug, spike or feature with no term, the ID read from the `added ID` line of out, else an empty string; changed: src/flowgraph/cli.py writes it after any warning the command already holds, for `add` only; the four tests of tests/functional/test_ignored_record_warning.py that compare the stderr of an add story expect the line; no xfail mark is left in tests/functional/test_add_untagged_warning.py; stdout of every add is as it was"
 created = 2026-12-04 18:36:18+00:00
+started = 2026-12-04 20:56:44+00:00
+completed = 2026-12-05 05:31:41+00:00
+commit = "9d9924699e23213c08294827547f11328868ce89"
 
 [[tasks]]
 id = "T-1136"
-state = "backlog"
+state = "completed"
 title = "Say in docs/reference.md, docs/domain-model.md and docs/agents.md that an add of a work item or a Feature with no --about warns -> the passages state the warning of S-0215"
 description = "Change docs/reference.md, docs/domain-model.md and docs/agents.md only; find each passage by grep (the add of a work item in reference.md, '## About' in domain-model.md, '## The tools' in agents.md), never by line number; one short paragraph each, plain ASCII, the phrase `is about no term` whole in each: the check greps it. Say that the add still succeeds with exit 0, that the line is on stderr so stdout stays `added ID`, and that fgraph add task and fgraph add term do not warn. Out of bounds: README.md, every other file."
 check = "grep -q 'is about no term' docs/reference.md && grep -q 'is about no term' docs/domain-model.md && grep -q 'is about no term' docs/agents.md"
 expected_output = "changed: docs/reference.md, in its passage on fgraph add (grep -n 'about TERM' docs/reference.md), says that an add of a Story, an Upkeep, a Bug, a Spike or a Feature given no --about exits 0 and writes on stderr `fgraph: warning: ID is about no term`, naming fgraph amend ID --about TERM, and that a Task and a term are never warned of; docs/domain-model.md, in its section About, says the same as the rule that every item is tagged with the terms it is about; docs/agents.md, in its list of the tools, says the add tools answer the line as a second text (S-0215)"
 created = 2026-12-04 18:36:20+00:00
+started = 2026-12-05 05:31:48+00:00
+completed = 2026-12-05 05:32:31+00:00
+commit = "5103a43cb1cdb9edc4246cd23728d948416f343e"
+
+[[tasks]]
+id = "T-1150"
+state = "completed"
+title = "Tag the adds of four test files with a term -> the tests the warning of S-0215 broke guard what they guarded, their assertions unchanged"
+description = "Filed by the coordinator on 2026-12-05 on the word of the developer (all, Decision on S-0215). Worked last, after T-1135 and T-1136 are committed, so the check is seen failing first on the 8 tests the warning breaks: tests/functional/test_commit_off.py::TestAStoryAddedWithTheCommitsOff::test_add_says_the_story_is_added_and_warns_of_nothing, tests/functional/test_commit_writes.py::test_a_write_outside_a_git_work_tree_is_made_without_a_warning, tests/functional/test_ignored_record.py::TestAStoryAddedOnARecordGitIgnores::test_add_says_the_story_is_added_and_warns_of_nothing, and tests/functional/test_mcp_planning.py::test_the_call_gives_what_the_command_prints[add_story1, add_feature, add_upkeep, add_bug, add_spike]. Four files. In each, give the adds those tests compare a term: add a term to the record first where it holds none (as the existing MOVES of test_mcp_planning.py do with add_term gate before add_story0, which already carries about gate) and pass --about TERM on the CLI add and about [TERM] on the MCP call, in both records of test_mcp_planning.py (filed and twin) so they stay equal. Change setup and the argv or arguments of the adds only: no assertion, no test name, no expected text changes; if a test cannot be mended without changing an assertion, stop and say which. Find each place by grep (ADD_STORY, MOVES, add_story), never by line number. The comment above ITEMS of test_mcp_planning.py (B-0066) stays as it is. Out of bounds: every file of src/, every other test file, docs."
+check = "uv run pytest tests/functional/test_commit_off.py tests/functional/test_commit_writes.py tests/functional/test_ignored_record.py tests/functional/test_mcp_planning.py -q -p no:cacheprovider"
+expected_output = "changed: tests/functional/test_commit_off.py, tests/functional/test_commit_writes.py, tests/functional/test_ignored_record.py and tests/functional/test_mcp_planning.py give each add of a work item or Feature whose stderr or output they compare a term with --about (the term added first in the record), so the warning of S-0215 is not written there; no assertion of the four files changes; the eight tests the warning broke pass"
+created = 2026-12-05 05:29:08+00:00
+started = 2026-12-05 05:32:36+00:00
+completed = 2026-12-05 06:02:06+00:00
+commit = "75505b0a21914b37ed7475e4ac4895429599f600"
 
 [[knowledge]]
 kind = "finding"
 text = "First-draft Tasks T-1134, T-1135, T-1136, drafted with the Story on 2026-12-04 by read-only subagent sonnet-s0213 on the word of the developer of 2026-12-04 (all), filed as drafted and not reviewed: reviewed before the lane of S-0215 starts. What the drafter found on main first (file): OBSERVED: src has no [WARN] line; a warning is the `warning` of Said (src/flowgraph/development/commit.py), written by src/flowgraph/cli.py run() with write_error after the output, as `fgraph: warning: nothing committed: ...` and `fgraph: warning: no branch made: ...` on stderr, exit 0. fgraph add story with no --about in a throwaway record printed `added S-0002` and exit 0 and nothing else. src/flowgraph/mcp/tools.py ran_result appends the stderr of a run that exits 0 as a second text, so the MCP add tools answer the same line with no change. fgraph add task and add term take no --about (src/flowgraph/parser/add.py gives it to story, upkeep, bug, spike, feature only), so they are never warned. Tests: grep of tests for an exact comparison of stderr (.err ==, != or not .err) in a file that adds a work item found 7 files; 4 assertions in 1 file, tests/functional/test_ignored_record_warning.py (lines of test_add_warns_that_nothing_was_committed and three `.err == ''` ones, each of fgraph(ADD_STORY ...), no --about), compare the stderr of an add with no --about; the others compare the stderr of a start, a commit or a brief. Tests that compare stdout of an add are not touched (the warning is on stderr). So the warning goes on stderr and 4 assertions change. Not run: the whole suite. Assumptions of the draft, each for the developer to keep or change: (1) The warning goes to stderr as `fgraph: warning: ...` like the two warnings fgraph already writes (Said.warning), not a [WARN] line on stdout: the grep of src finds no [WARN]; stdout stays `added ID`. (2) The wording is `fgraph: warning: ID is about no term: tag it with fgraph amend ID --about TERM`; the developer may reword it. (3) Placed in src/flowgraph/parser/untagged.py and wired in src/flowgraph/cli.py run(), because parser/command.py is at 249 of 250 lines and development/commit.py (where Said is built) is at 250: neither may grow. cli.py grows from 201 to about 206 lines. (4) Added to a Said that already holds a warning (an ignored record): the two lines follow each other, the ignored-record one first. (5) A Feature with --criterion counts as an item to tag; fgraph add term and add task are not warned, as they take no --about. (6) MCP: no change; the add tools answer the line as a second text content of an ok result (ran_result), tested already by tests/mcp/tools/test_ran_result.py; docs/agents.md says so. (7) Test count: 4 assertions in 1 file by grep of exact stderr comparisons; the lane runs make test once before the commit to meet any the grep missed (a helper that returns err in another form). (8) A work item or Feature added with --about of a term that does not exist is refused today by about_asked, unchanged. (9) Collisions with the Backlog: none for src; S-0211 touches parser/item_commands.py, views.py, refusals.py, across/term_document.py, mcp/terms.py -- not cli.py or the new module. The tests of U-0066 to U-0069 move other folders; tests/functional/test_ignored_record_warning.py is not among them. (10) It makes every later add in the Backlog flow warn until its item is tagged: the coordinator's own adds are warned too, and the tags (dir2-o1.json) are the way to quiet them. Remark of the coordinator at the filing: the coordinator read the Story, the assumptions, the titles and the checks, not each description. Once it lands every add with no --about warns, the adds of the coordinator too."
 noted = 2026-12-04 18:36:20+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-05 (all): the warning stays as agreed, on every add of a work item or Feature given no --about, through the CLI and the MCP tools alike; the 8 tests it breaks outside T-1135 (test_commit_off.py, test_commit_writes.py, test_ignored_record.py, and five cases of test_mcp_planning.py) are mended by a new Task that gives their adds a term with --about, their assertions unchanged, so each keeps guarding what it guards."
+noted = 2026-12-05 05:28:20+00:00
+
+[[progress]]
+text = "red: exit 4"
+noted = 2026-12-04 20:55:39+00:00
+task = "T-1134"
+
+[[progress]]
+text = "red as strict xfail: the five untagged adds fail under --runxfail (5 failed, 7 passed of the tagged and task/term guards); check exit 0 with the marks"
+noted = 2026-12-04 20:56:31+00:00
+task = "T-1134"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-05 05:31:54+00:00
+task = "T-1136"
+
+[[progress]]
+text = "green: exit 0 after the edits of docs/reference.md, docs/domain-model.md, docs/agents.md"
+noted = 2026-12-05 05:32:26+00:00
+task = "T-1136"
+
+[[progress]]
+text = "red: exit 1 (8 failed, 60 passed)"
+noted = 2026-12-05 05:33:07+00:00
+task = "T-1150"
+
+[[progress]]
+text = "green: exit 0 (68 passed); make check: 7006 passed, make-exit: 0"
+noted = 2026-12-05 06:01:27+00:00
+task = "T-1150"

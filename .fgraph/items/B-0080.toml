@@ -1,5 +1,5 @@
 id = "B-0080"
-state = "backlog"
+state = "started"
 title = "Cut the work item files holding no Task that fgraph reads with a raw NoTaskError, not a refusal naming the file, from every one to none"
 about = [
     "work-item",
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-04 08:27:44+00:00
+started = 2026-12-05 06:03:33+00:00
+agent = "haiku-b0080"
 filed_during = "U-0037"
 
 [criterion]

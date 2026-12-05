@@ -7,7 +7,7 @@ from flowgraph.about import about_item
 from flowgraph.about.through import through_item
 from flowgraph.across.feature_item import show_any_item
 from flowgraph.across.knowledge_document import knowledge_output
-from flowgraph.across.term_item import terms_text
+from flowgraph.across.term_document import terms_output
 from flowgraph.brief.path_scope import path_scope
 from flowgraph.brief.read import brief_output
 from flowgraph.context import context_output
@@ -66,7 +66,7 @@ def view_said(
                 )
             )
         case "terms":
-            return Said(terms_text(store))
+            return Said(terms_output(args.format, store))
         case "graph":
             return Said(graph_text(args.format, store))
         case "about":

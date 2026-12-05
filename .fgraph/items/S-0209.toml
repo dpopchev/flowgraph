@@ -61,12 +61,13 @@ commit = "805c521a84648aa24b24a862f7a4597734fc258c"
 
 [[tasks]]
 id = "T-1024"
-state = "backlog"
+state = "started"
 title = "Say the several ids in the goal passage of the docs -> README.md and docs/domain-model.md name fgraph goal ID [ID ...]"
 description = "Changes README.md and docs/domain-model.md."
 check = "grep -q 'fgraph goal ID \\[ID' README.md"
 expected_output = "README.md and docs/domain-model.md name the usage fgraph goal ID [ID ...]"
 created = 2026-12-03 07:20:33+00:00
+started = 2026-12-05 12:07:06+00:00
 
 [[knowledge]]
 kind = "finding"

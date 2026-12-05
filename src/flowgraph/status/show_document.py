@@ -55,7 +55,7 @@ def _progress(lines: Iterable[ProgressRow]) -> list[Part]:
     return [{"noted": line.noted.isoformat(), "text": line.text} for line in lines]
 
 
-def _task(task: TaskRow, progress: Iterable[ProgressRow]) -> Part:
+def task_part(task: TaskRow, progress: Iterable[ProgressRow]) -> Part:
     """A Task with its bucket and its own progress lines; an empty text is null."""
     return {
         "bucket": _bucket(task.state),
@@ -95,7 +95,7 @@ def _verified(detail: WorkItemDetail) -> Part | None:
     return {"answer": answer.answer, "on": answer.on.isoformat(), "text": answer.text}
 
 
-def _canonical(document: Part) -> str:
+def canonical_text(document: Part) -> str:
     """The document as text: sorted keys, an indent of two and a newline."""
     return json.dumps(document, indent=2, sort_keys=True) + "\n"
 
@@ -104,7 +104,7 @@ def work_item_json(detail: WorkItemDetail) -> str:
     """The work item as a JSON document: every part its text lists, each under a stable key."""
     kinds = {kind.prefix: kind.noun.lower() for kind in KINDS}
     own = [line for line in detail.progress if line.task == ""]
-    return _canonical(
+    return canonical_text(
         {
             "about": list(detail.about),
             "agent": detail.agent or None,
@@ -131,7 +131,7 @@ def work_item_json(detail: WorkItemDetail) -> str:
             "state": detail.state,
             "superseded_by": detail.superseded_by or None,
             "supersedes": list(detail.supersedes),
-            "tasks": [_task(task, detail.progress) for task in detail.tasks],
+            "tasks": [task_part(task, detail.progress) for task in detail.tasks],
             "title": detail.title,
             "verified": _verified(detail),
             "waiting_on": detail.waiting_on or None,
@@ -142,7 +142,7 @@ def work_item_json(detail: WorkItemDetail) -> str:
 def feature_json(detail: FeatureDetail, rows: Iterable[WorkItemRow], bucket: str) -> str:
     """The Feature as a JSON document: every part its text lists, each under a stable key."""
     listed = list(rows)
-    return _canonical(
+    return canonical_text(
         {
             "about": list(detail.about),
             "bucket": bucket,

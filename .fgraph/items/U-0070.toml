@@ -1,5 +1,5 @@
 id = "U-0070"
-state = "started"
+state = "completed"
 title = "Raise the version pyproject.toml names from 0.24.0 to 0.27.0, the version the next fgraph release tags"
 description = "Filed on the word of the developer of 2026-12-05 (bump). docs/reference.md (about l.1306-1310): fgraph release bumps no version file; bump the version in a commit, then let fgraph release tag it. If another session tags v0.27.0 first, this item is re-aimed at the next version before it lands."
 about = [
@@ -8,7 +8,17 @@ about = [
 complexity = "low"
 created = 2026-12-05 15:13:48+00:00
 started = 2026-12-05 15:13:58+00:00
+completed = 2026-12-05 15:58:24+00:00
 agent = "haiku-u0070"
+commit = "27e62453"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-05 15:14:18+00:00, task = "T-1164" },
+]
+
+[verified]
+answer = "yes"
+text = "Run by sonnet-u0070 on main at b8adbef9 (holds the merge 27e62453), as the Deviation of the developer (asis) checks it, no fgraph release run: git describe --tags --abbrev=0 -> v0.27.0; pyproject.toml l.3 -> version = \"0.27.0\"; make dist exit 0: 7262 passed, [DONE] all checks passed, Successfully built build/dist/flowgraph-0.27.0.tar.gz and build/dist/flowgraph-0.27.0-py3-none-any.whl, no refusal of the version; git status clean after. CONFIRMS. The tag v0.27.0 itself (41c44b2a, pyproject 0.24.0) stays unbuildable: B-0099."
+on = 2026-12-05 16:17:18+00:00
 
 [criterion]
 given = "main tagged v0.26.0 while pyproject.toml names 0.24.0 (v0.25.0 and v0.26.0 were tagged without the bump docs/reference.md asks for), S-0200 completed and verified since v0.26.0"
@@ -17,9 +27,17 @@ then = "fgraph release tags v0.27.0 and make dist builds the wheel of version 0.
 
 [[tasks]]
 id = "T-1164"
-state = "backlog"
+state = "completed"
 title = "Bump pyproject.toml and uv.lock -> the version 0.27.0"
 description = "Two files: pyproject.toml and uv.lock. In pyproject.toml change the line version = \"0.24.0\" (line 3, under [project]) to version = \"0.27.0\"; nothing else. Then run make sync, which refreshes uv.lock from pyproject.toml; look at the diff of uv.lock: it changes the version of the package flowgraph alone. Run make check before the commit. Out of bounds: every file but pyproject.toml and uv.lock, the record."
 check = "grep -qx 'version = \"0.27.0\"' pyproject.toml && uv lock --check"
 expected_output = "changed: pyproject.toml names version = \"0.27.0\"; uv.lock records the package flowgraph at 0.27.0, so uv lock --check passes"
 created = 2026-12-05 15:13:55+00:00
+started = 2026-12-05 15:14:13+00:00
+completed = 2026-12-05 15:33:12+00:00
+commit = "27ae723ec5eb78a460ba602ad584eca1c396027d"
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-05 (asis): v0.27.0 was tagged by another session at 41c44b2a (pyproject.toml 0.24.0) before this item landed. U-0070 lands with 0.27.0 as bumped and no release is made by it; its Then is checked as make dist building the wheel 0.27.0 on main, where v0.27.0 is the last tag reachable. The tag v0.27.0 itself stays unbuildable (B-0099)."
+noted = 2026-12-05 15:58:20+00:00

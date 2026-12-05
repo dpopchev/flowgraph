@@ -1,0 +1,43 @@
+id = "U-0071"
+state = "completed"
+title = "Raise the version pyproject.toml writes for fgraph from 0.24.0 to 0.27.1, the patch after the tag v0.27.0"
+description = "Filed on the word of the developer of 2026-12-05 (bump): pyproject.toml held 0.24.0 while main was tagged v0.25.0, v0.26.0 and v0.27.0 (pushed at 0f835516), so fgraph --version printed 0.24.0; a pushed tag is never moved, so the bump ships as v0.27.1. The drift at the next release is not settled here."
+about = [
+    "release",
+]
+complexity = "low"
+created = 2026-12-05 15:58:17+00:00
+started = 2026-12-05 15:58:34+00:00
+completed = 2026-12-05 16:19:31+00:00
+agent = "haiku-u0071"
+commit = "79702ef1"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-05 15:59:04+00:00, task = "T-1179" },
+]
+
+[verified]
+answer = "yes"
+text = "Run by haiku-u0071 on 2026-12-05 in the checkout of main at be7de853 (after the landing 79702ef1): uv run fgraph --version -> 'fgraph 0.27.1', exit 0; uv run fgraph status -> exit 0."
+on = 2026-12-05 16:19:53+00:00
+
+[criterion]
+given = "main tagged v0.27.0 and pushed, pyproject.toml writing version 0.24.0"
+when = "the developer runs uv run fgraph --version in the checkout of main"
+then = "it prints fgraph 0.27.1, and every other command runs as before"
+
+[[tasks]]
+id = "T-1179"
+state = "completed"
+title = "Set the version of pyproject.toml -> 0.27.1, the lock file agreeing"
+description = "Two files at most: pyproject.toml (line 3, version = \"0.24.0\" -> \"0.27.1\") and uv.lock (run uv lock after the edit; commit it only if it changed the flowgraph entry). Red first: the check exits 1 today (it prints fgraph 0.24.0). Existing tests: if a test pins the version 0.24.0, stop and say which. Gate: make check passes before the commit. Out of bounds: every other file."
+check = "test \"$(uv run fgraph --version)\" = \"fgraph 0.27.1\""
+expected_output = "changed: pyproject.toml line 3 reads version = \"0.27.1\"; uv.lock records flowgraph at 0.27.1 if it records the project's version; uv run fgraph --version prints fgraph 0.27.1"
+created = 2026-12-05 15:58:29+00:00
+started = 2026-12-05 15:58:52+00:00
+completed = 2026-12-05 16:19:03+00:00
+commit = "d78ddb512d9e1fbc80f864b617425931419e991c"
+
+[[knowledge]]
+kind = "finding"
+text = "Found by lane haiku-u0071 on 2026-12-05: at its start pyproject.toml read 0.27.0, not the 0.24.0 its description says; the other coordinator session landed U-0070 (27ae723e, chore: bump the version to 0.27.0, T-1164) on main after v0.27.0 was tagged at 41c44b2a and before U-0071 started, so two sessions bumped the version on one day and the tag v0.27.0 holds 0.24.0. T-1179 moved 0.27.0 to 0.27.1. Also from the lane: the pytest of make check ran with its current directory at the checkout of main, though started in the worktree (suite passed, checkout clean after); cause not traced."
+noted = 2026-12-05 16:19:43+00:00

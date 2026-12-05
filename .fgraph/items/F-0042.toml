@@ -46,3 +46,8 @@ noted = 2026-12-05 09:33:07+00:00
 kind = "deviation"
 text = "B-0074 on 2026-12-05, on the word of the developer (docs-only): T-1032 removed, README.md holding no passage on the refused cycle of supersedes; its replacement writes docs/domain-model.md alone."
 noted = 2026-12-05 10:16:10+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "B-0071 on 2026-12-05, on the word of the developer (widen): T-1034 widened to tests/brief/test_governing.py and tests/functional/test_out_of_bounds.py, which asserted a bare src/ naming its files, and to the docstring of files_not_named."
+noted = 2026-12-05 10:27:42+00:00

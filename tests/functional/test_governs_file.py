@@ -120,7 +120,7 @@ class TestAFileGovernedFromADirectoryBelowTheTop:
     def test_show_lists_the_line_with_the_path_from_the_top(
         self, noted: Outcome, checkout: Path
     ) -> None:
-        assert f"  decision  2026-01-01  {LINE}  (governs work.txt)\n" in (
+        assert f"  decision  2026-01-01 UTC  {LINE}  (governs work.txt)\n" in (
             fgraph(["show", "S-0001"], checkout).out
         )
 

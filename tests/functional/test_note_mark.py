@@ -64,7 +64,7 @@ def test_note_of_an_open_finding_exits_with_zero_and_says_noted(story: Path) -> 
 def test_show_of_a_work_item_lists_an_open_finding_with_its_mark(story: Path) -> None:
     fgraph(OPEN_NOTE, story)
     assert fgraph(["show", "S-0001"], story).out.endswith(
-        "Tasks (0)\nKnowledge (1)\n  finding  2026-01-01  the queue is one file  (open)\n"
+        "Tasks (0)\nKnowledge (1)\n  finding  2026-01-01 UTC  the queue is one file  (open)\n"
     )
 
 
@@ -78,7 +78,7 @@ def test_knowledge_lists_an_open_finding_with_its_mark(story: Path) -> None:
 def test_show_of_a_work_item_lists_a_standing_decision_with_its_mark(story: Path) -> None:
     fgraph(["note", "S-0001", "--decision", "keep one store", "--standing"], story)
     assert fgraph(["show", "S-0001"], story).out.endswith(
-        "  decision  2026-01-01  keep one store  (standing)\n"
+        "  decision  2026-01-01 UTC  keep one store  (standing)\n"
     )
 
 
@@ -91,7 +91,7 @@ def test_show_of_a_feature_lists_a_standing_decision_with_its_mark(tmp_path: Pat
     fgraph(ADD_FEATURE, tmp_path)
     fgraph(["note", "F-0001", "--decision", "the budget is agreed", "--standing"], tmp_path)
     assert fgraph(["show", "F-0001"], tmp_path).out.endswith(
-        "Knowledge (1)\n  decision  2026-01-01  the budget is agreed  (standing)\n"
+        "Knowledge (1)\n  decision  2026-01-01 UTC  the budget is agreed  (standing)\n"
     )
 
 
@@ -112,7 +112,7 @@ def test_the_file_of_the_work_item_holds_the_mark_of_the_line(story: Path) -> No
 def test_show_of_a_work_item_lists_a_line_with_no_mark_as_before(story: Path) -> None:
     fgraph(["note", "S-0001", "--finding", "the file holds it"], story)
     assert fgraph(["show", "S-0001"], story).out.endswith(
-        "  finding  2026-01-01  the file holds it\n"
+        "  finding  2026-01-01 UTC  the file holds it\n"
     )
 
 

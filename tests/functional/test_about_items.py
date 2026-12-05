@@ -120,7 +120,7 @@ class TestALineNotedAboutTerms:
     def test_show_of_the_item_lists_the_line_with_its_terms(
         self, noted: Outcome, terms: Path
     ) -> None:
-        assert "  finding  2026-01-01  a text  (about gate, lane)\n" in (
+        assert "  finding  2026-01-01 UTC  a text  (about gate, lane)\n" in (
             fgraph(["show", "S-0001"], terms).out
         )
 
@@ -128,7 +128,10 @@ class TestALineNotedAboutTerms:
 def test_a_line_noted_on_a_feature_about_a_term_is_shown_with_it(terms: Path) -> None:
     fgraph(ADD_FEATURE, terms)
     fgraph(["note", "F-0001", "--decision", "a text", *ABOUT_GATE], terms)
-    assert "  decision  2026-01-01  a text  (about gate)\n" in fgraph(["show", "F-0001"], terms).out
+    assert (
+        "  decision  2026-01-01 UTC  a text  (about gate)\n"
+        in fgraph(["show", "F-0001"], terms).out
+    )
 
 
 class TestTheShowOfATermWithItemsAndLinesAboutIt:

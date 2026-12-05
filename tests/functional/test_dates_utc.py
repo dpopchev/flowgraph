@@ -52,7 +52,6 @@ def fgraph(argv: Sequence[str], cwd: Path, now: datetime = NOW) -> Outcome:
     return Outcome(status, "".join(out), "".join(err))
 
 
-@XFAIL
 def test_show_lists_the_day_in_utc(tmp_path: Path) -> None:
     fgraph(ADD_STORY, tmp_path)
     fgraph(NOTE, tmp_path)
@@ -61,7 +60,6 @@ def test_show_lists_the_day_in_utc(tmp_path: Path) -> None:
     )
 
 
-@XFAIL
 def test_show_lists_the_utc_day_of_a_note_made_at_another_offset(tmp_path: Path) -> None:
     fgraph(ADD_STORY, tmp_path)
     fgraph(NOTE, tmp_path, LATE_AT_MINUS_TWO)

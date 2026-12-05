@@ -93,3 +93,8 @@ task = "T-1106"
 text = "red: exit 1 (collection error: heading not in flowgraph.status.buckets) of tests/status/text/test_status_headings.py; the source edit was made before this red run by mistake and reverted with git checkout before the test was run"
 noted = 2026-12-05 13:26:17+00:00
 task = "T-1107"
+
+[[progress]]
+text = "red: exit 1 (the file does not yet name In Progress and still lists the plain-text status in OUTPUTS)"
+noted = 2026-12-05 14:12:07+00:00
+task = "T-1161"

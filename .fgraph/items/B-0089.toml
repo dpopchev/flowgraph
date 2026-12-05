@@ -1,0 +1,14 @@
+id = "B-0089"
+state = "backlog"
+title = "Cut the started work item files holding no Task that fgraph show prints as valid from every one to none"
+description = "Filed on 2026-12-05 by the coordinator from the criterion run of B-0080. Open: whether every read of a work item file should refuse an illegal state, or show may print what the file holds. Its Tasks are written when it is ordered."
+about = [
+    "record",
+]
+complexity = "low"
+created = 2026-12-05 06:30:19+00:00
+filed_during = "B-0080"
+
+[criterion]
+observed = "on main at 25d472d4 on 2026-12-05, in a throwaway record (no git): a Story with one Task was started, then the [[tasks]] table was cut from .fgraph/items/S-0001.toml; fgraph show S-0001 exited 0 and printed the item with bucket in-progress and Tasks (0), with no refusal, while read_work_item of such a file raises WorkItemFileError naming it since B-0080 (criterion run of subagent haiku-b0080). Which read fgraph show uses is not traced."
+expected = "fgraph show of a started, blocked or completed work item whose file holds no Task is refused in one line naming the file, as read_work_item refuses it"

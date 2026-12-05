@@ -14,6 +14,11 @@ agent = "haiku-b0080"
 commit = "40a5809b"
 filed_during = "U-0037"
 
+[verified]
+answer = "yes"
+text = "Run on main at 25d472d4 (after the landing 40a5809b) on 2026-12-05 by subagent haiku-b0080: uv run pytest tests/work_item/test_work_item_file.py printed 28 passed, among them the test that read_work_item of a started file whose tasks were emptied raises WorkItemFileError naming CH-0001.toml, as the expected asks of the read. Seen beside it, not part of this expected: in a throwaway record, fgraph show S-0001 of a started Story whose [[tasks]] were cut from its file exited 0 and printed it with Tasks (0), with no refusal -- show reads the file by another path than read_work_item; filed apart as B-0089."
+on = 2026-12-05 06:30:16+00:00
+
 [criterion]
 observed = "a started, blocked or completed work item file holding no Task, read on main at 90178b12, raises NoTaskError 'S-0001 has no Task to start with', not WorkItemFileError naming the file: the except list of read_work_item (src/flowgraph/work_item/file.py:181-195) lacks NoTaskError, while a file with two started Tasks is refused naming the file (found by read-only subagent opus-u0037 on 2026-12-04)"
 expected = "the read refuses such a file with WorkItemFileError naming the file, as it refuses one with two started Tasks"

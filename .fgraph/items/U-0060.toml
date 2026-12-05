@@ -65,3 +65,8 @@ task = "T-1073"
 text = "green: exit 0 (606 passed, lines DONE, pyright 0 errors)"
 noted = 2026-12-05 07:31:06+00:00
 task = "T-1073"
+
+[[progress]]
+text = "gate: make check exit 2 -- 7185 passed, 1 error at setup of tests/functional/test_land_pull_request.py::TestALandingThroughAPullRequest::test_the_branch_and_its_worktree_stay (FileNotFoundError at test_land_pull_request.py:123 ready, path under the suite TMPDIR project.worktrees/S-0001-raise-the-stories-fgraph/work.txt)"
+noted = 2026-12-05 08:09:21+00:00
+task = "T-1073"

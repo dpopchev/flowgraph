@@ -27,7 +27,6 @@ BUILT = [
     ["note", "S-0002", "--finding", "a third line", "--supersedes", "S-0001#1"],
     ["note", "F-0001", "--finding", "a line of the feature"],
 ]
-XFAIL = pytest.mark.xfail(strict=True, reason="B-0074: a supersedes naming no line is let pass")
 
 
 def fgraph(argv: list[str], cwd: Path) -> tuple[int, str]:
@@ -82,10 +81,10 @@ DANGLING_ERROR = (
 @pytest.mark.parametrize(
     "argv",
     [
-        pytest.param(["status"], id="status", marks=XFAIL),
-        pytest.param(["show", "S-0001"], id="show", marks=XFAIL),
-        pytest.param(["knowledge"], id="knowledge", marks=XFAIL),
-        pytest.param(["brief", "S-0001"], id="brief", marks=XFAIL),
+        pytest.param(["status"], id="status"),
+        pytest.param(["show", "S-0001"], id="show"),
+        pytest.param(["knowledge"], id="knowledge"),
+        pytest.param(["brief", "S-0001"], id="brief"),
     ],
 )
 def test_each_read_of_a_supersedes_naming_no_line_exits_with_two_naming_the_file_and_the_ref(
@@ -99,7 +98,6 @@ def test_each_read_of_a_supersedes_naming_no_line_exits_with_two_naming_the_file
     )
 
 
-@XFAIL
 def test_a_write_of_a_record_with_a_supersedes_naming_no_line_leaves_every_file_as_it_was(
     record: Path,
 ) -> None:

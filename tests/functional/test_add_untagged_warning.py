@@ -15,9 +15,6 @@ pytestmark = pytest.mark.functional
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ["--given", "a state", "--when", "an action", "--then", "another"]
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="S-0215: an add of an item given no --about does not warn"
-)
 
 KINDS = [
     pytest.param(["add", "story", "a story title", *CRITERION], id="story"),
@@ -73,7 +70,6 @@ def with_about(argv: list[str]) -> list[str]:
     return [*argv, "--about", "gate"]
 
 
-@XFAIL
 @pytest.mark.parametrize("argv", KINDS)
 def test_an_untagged_add_exits_with_zero_and_warns_once_on_stderr(
     argv: list[str], gated: Path

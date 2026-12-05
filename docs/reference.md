@@ -27,6 +27,13 @@ feature, gate, in-progress, knowledge-line, landing, planned, record, removed,
 spike, story, task, term, upkeep, work-item), of the project otherwise; nothing
 in its file says which.
 
+A term nothing names is removed with `fgraph remove NAME --reason TEXT`, on main alone like
+the add; it prints `removed NAME`, its file is deleted and its commit is `chore: remove term
+NAME: REASON in the record`. It is refused, exit 2 and nothing written, for a term an item
+(whatever its bucket) or a knowledge line is about, a term another term names with `is-a` or
+`part-of`, a term of the process and a call with `--superseded-by`; a knowledge line is never
+removed, so a term a line is about stays.
+
 Two terms are related by one of two kinds, `is-a` or `part-of`, with `fgraph
 relate`; each side shows the relation:
 

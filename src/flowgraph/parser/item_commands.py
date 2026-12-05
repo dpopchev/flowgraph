@@ -109,7 +109,9 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
     remove = new_command(
         commands, "remove", "remove a work item, a Task or a Feature, kept with its reason"
     )
-    remove.add_argument("id", metavar="ID", help="the id of the work item, Task or Feature")
+    remove.add_argument(
+        "id", metavar="ID", help="the id of the work item, Task or Feature, or the name of a term"
+    )
     remove.add_argument("--reason", metavar="TEXT", help="why it is removed")
     remove.add_argument(
         "--superseded-by",

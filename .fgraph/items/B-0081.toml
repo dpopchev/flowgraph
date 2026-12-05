@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "U-0037"
 
+[verified]
+answer = "yes"
+text = "Run on main at 20b65d57 (after the landing 387fe3b4) on 2026-12-05 by subagent haiku-b0081: grep -n '^class ' src/flowgraph/work_item/model.py lists WorkItem (49), StartedWorkItem (68), BlockedWorkItem (89), CompletedWorkItem (113), RemovedWorkItem (140); the list at docs/domain-model.md:3163-3165 reads 'its state types (`WorkItem`, `StartedWorkItem`, `BlockedWorkItem`, `CompletedWorkItem`, `RemovedWorkItem`)', all five; grep of StartedWorkItem finds no other list of state types in the file (lines 339, 3048, 3050 are prose on one move)."
+on = 2026-12-05 06:37:06+00:00
+
 [criterion]
 observed = "docs/domain-model.md near line 3132 lists the states of a work item as (WorkItem, StartedWorkItem, CompletedWorkItem, RemovedWorkItem), leaving out BlockedWorkItem of src/flowgraph/work_item/model.py:88 (found by read-only subagent opus-u0037 on 2026-12-04)"
 expected = "the list names every state type of src/flowgraph/work_item/model.py, BlockedWorkItem included"

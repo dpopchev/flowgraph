@@ -16,6 +16,11 @@ completed = 2026-12-05 17:19:38+00:00
 agent = "haiku-s0202"
 commit = "d2069ae5"
 
+[verified]
+answer = "yes"
+text = "Run by haiku-s0202 on 2026-12-05 against main at 33f34e8f (d2069ae5, the merge of S-0202, its ancestor), in a throwaway record of six Stories, S-0002 depending on S-0006, status.backlog = 1. fgraph status printed under 'Backlog (6)' the line '  S-0001  []  one' then '  ... 5 more', '  1 can start', '  next S-0001', each on a line of its own; fgraph watch --count 1 printed the same under its head '0/6 W  2026-12-05 17:20:36+00:00'. No line holds '; ' or 'can start, next'. The count 1 is the items that can start within development.parallel, as _top_of_backlog of src/flowgraph/status/text.py documents, unchanged by S-0202."
+on = 2026-12-05 17:21:01+00:00
+
 [criterion]
 given = "a record whose Backlog holds more lines than its top shows, two of them able to start"
 when = "fgraph status or fgraph watch lists the Backlog"

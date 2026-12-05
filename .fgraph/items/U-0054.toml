@@ -1,5 +1,5 @@
 id = "U-0054"
-state = "backlog"
+state = "started"
 title = "Cut the statements of what a work item waits for that src/flowgraph/brief/document.py words apart from waits_for of src/flowgraph/status/waits.py from one to none"
 description = "Found at the review of the Tasks of U-0022 on 2026-12-03 (its open finding of 2026-11-25, point 2): a third statement of the rule, outside the two U-0022 makes one. It differs for a work item not in Backlog, so whether fgraph brief of a started work item keeps listing what it waits for is decided when it is ordered. Its Tasks are written when it is ordered."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-03 13:52:42+00:00
+started = 2026-12-05 18:31:38+00:00
+agent = "haiku-u0054"
 filed_during = "U-0022"
 
 [criterion]

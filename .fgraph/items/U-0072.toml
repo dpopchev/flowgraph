@@ -14,3 +14,12 @@ filed_during = "S-0202"
 given = "main after S-0202, whose guard test_the_first_line_is_the_heading_of_the_backlog checks only that the first line is not empty and not indented"
 when = "the developer runs uv run pytest tests/functional/test_status_more_lines.py"
 then = "the guard still passes and holds the first line of status and of a frame to start with 'Backlog (', so a heading that loses its word fails it"
+
+[[tasks]]
+id = "T-1180"
+state = "backlog"
+title = "Hold the first-line guard of tests/functional/test_status_more_lines.py to 'Backlog (' -> it reads the heading words"
+description = "Changes tests/functional/test_status_more_lines.py only, with Edit: in test_the_first_line_is_the_heading_of_the_backlog, assert out.splitlines()[0].startswith('Backlog (') in place of the not-empty and not-indented test, for status and for a frame alike. Out of bounds: every other file."
+check = "grep -qF \"startswith('Backlog (')\" tests/functional/test_status_more_lines.py && uv run pytest tests/functional/test_status_more_lines.py -q -p no:cacheprovider"
+expected_output = "changed: tests/functional/test_status_more_lines.py, test_the_first_line_is_the_heading_of_the_backlog asserts the first line of status and of a frame starts with 'Backlog ('"
+created = 2026-12-05 17:19:55+00:00

@@ -1,5 +1,5 @@
 id = "B-0069"
-state = "started"
+state = "completed"
 title = "Cut the outputs of an earlier smoke run make smoke leaves beside a failing one from every one to none"
 description = "Found by the lane sonnet-s0179 at the hand-back of S-0179 on 2026-12-02. Its Tasks are written when it is ordered."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-02 12:08:31+00:00
 started = 2026-12-05 08:11:15+00:00
+completed = 2026-12-05 08:12:40+00:00
 agent = "haiku-b0069"
+commit = "6384d839"
 progress = [
     { text = "red: exit 1", noted = 2026-12-05 08:11:42+00:00, task = "T-1062" },
     { text = "green: exit 0", noted = 2026-12-05 08:12:13+00:00, task = "T-1062" },

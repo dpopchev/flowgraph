@@ -20,12 +20,13 @@ then = "the Backlog lists the Feature with [4 W] and the Story with [3 T], no pr
 
 [[tasks]]
 id = "T-1103"
-state = "backlog"
+state = "started"
 title = "Add tests/functional/test_status_backlog_count.py -> failing on the criterion of S-0198, for fgraph status and fgraph watch"
 description = "One new file, no source change: tests/functional/test_status_backlog_count.py (new), pytestmark = pytest.mark.functional, one assert per test, no git. Copy CRITERION, Outcome, fgraph, at and record from tests/functional/test_watch_frame.py (run() through open_files, a clock that gives START plus one second per command). Fixture: record(tmp_path, [add feature 'a feature title' --criterion 'a criterion'; add story 'title 1' with CRITERION --parent F-0001; add story 'title 2' with CRITERION --parent F-0001; add story 'title 3' with CRITERION; three add task 'a task title' --parent S-0003 --output 'an output']): the Backlog holds F-0001 of two work items and S-0003 of three Tasks. XFAIL = pytest.mark.xfail(strict=True, reason='S-0198: the Backlog lists a Feature as 0/2 W'). A line is found by its id, next(line for line in out.splitlines() if 'F-0001' in line), never by an index (S-0200, S-0201 and S-0204 move the lines around it). Red tests under XFAIL, one each, parametrized over [['status', '--backlog'], ['watch', '--backlog', '--count', '1']]: the line of F-0001 == '  F-0001  [2 W]  a feature title'; no line of the output holds '0/2 W'. Guards, no mark: the line of S-0003 in `status --backlog` == '  S-0003  [3 T]  title 3'; in the document of `status --format json` the item F-0001 of the backlog bucket holds progress with completed 0 and total 2 (read the key as tests/functional/test_status_feature_progress.py reads it). See each marked test fail under --runxfail. Existing tests: none changes. Out of bounds: every file under src/, every other test file, README.md, docs/."
 check = "uv run pytest tests/functional/test_status_backlog_count.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_status_backlog_count.py"
 expected_output = "created: tests/functional/test_status_backlog_count.py states that fgraph status and a frame of fgraph watch list a Feature of the Backlog as [2 W] and no 0/2 W, keep a work item of three Tasks as [3 T], and that the JSON of status keeps the progress of the Feature. Each red test carries a strict xfail naming S-0198"
 created = 2026-12-04 17:45:19+00:00
+started = 2026-12-05 11:38:44+00:00
 
 [[tasks]]
 id = "T-1104"

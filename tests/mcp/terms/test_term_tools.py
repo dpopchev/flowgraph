@@ -26,8 +26,8 @@ def test_the_term_tools_are_terms_and_relate() -> None:
     assert [each.name for each in TERM_TOOLS] == ["terms", "relate"]
 
 
-def test_terms_runs_terms() -> None:
-    assert argv("terms") == ["terms"]
+def test_terms_runs_terms_in_json() -> None:
+    assert argv("terms") == ["terms", "--format", "json"]
 
 
 def test_terms_takes_the_directory_alone() -> None:

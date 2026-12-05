@@ -13,3 +13,12 @@ filed_during = "U-0071"
 given = "main holding S-0199 after the tag v0.27.0, pyproject.toml writing version 0.27.1"
 when = "the developer runs uv run fgraph --version in the checkout of main"
 then = "it prints fgraph 0.28.0, and every other command runs as before"
+
+[[tasks]]
+id = "T-1181"
+state = "backlog"
+title = "Set the version of pyproject.toml -> 0.28.0, the lock file agreeing"
+description = "Two files: pyproject.toml (line 3, version = \"0.27.1\" -> \"0.28.0\") and uv.lock (run uv lock after the edit; its flowgraph entry moves with it). If line 3 holds another version than 0.27.1, stop and say which. Red first: the check exits 1 today (it prints fgraph 0.27.1). Gate: make check passes before the commit. Out of bounds: every other file."
+check = "test \"$(uv run fgraph --version)\" = \"fgraph 0.28.0\""
+expected_output = "changed: pyproject.toml line 3 reads version = \"0.28.0\"; uv.lock records flowgraph at 0.28.0; uv run fgraph --version prints fgraph 0.28.0"
+created = 2026-12-05 17:43:59+00:00

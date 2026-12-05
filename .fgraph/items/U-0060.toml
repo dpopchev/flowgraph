@@ -22,12 +22,15 @@ then = "it still passes with those three importing the names from flowgraph.work
 
 [[tasks]]
 id = "T-1073"
-state = "backlog"
+state = "completed"
 title = "Change the imports of Slug, SlugError, make_slug and slug_of_title in three modules of src/flowgraph and eight test files from flowgraph.development to flowgraph.work_item.slug, and drop the re-export from src/flowgraph/development/__init__.py -> no file of src or tests imports the slug names through flowgraph.development"
 description = "A step, no behavior change; this Task adds no test. Slug, SlugError, make_slug and slug_of_title live in src/flowgraph/work_item/slug.py (U-0058); src/flowgraph/development/__init__.py re-exports them. Probed on main (read-only): the check fails today at its first grep (the re-export is imported by the files below). Files, one import line each (split a line that also imports other names, keeping those from flowgraph.development): (1) src/flowgraph/command/start.py: make_slug, slug_of_title; (2) src/flowgraph/command/next.py: SlugError; (3) src/flowgraph/parser/refusals.py: SlugError, keeping GateError and GitError from flowgraph.development; (4) src/flowgraph/development/__init__.py: delete the line from flowgraph.work_item.slug import Slug, SlugError, make_slug, slug_of_title and the four names from __all__ (branch.py keeps its own import of Slug and SlugError); (5) tests/story/test_story_id.py and tests/spike/test_spike.py: make_slug (branch_of stays from flowgraph.development); (6) tests/feature/test_feature_next.py, tests/feature/test_feature_start.py and tests/item/test_reacted.py: make_slug; (7) tests/development/commit/test_commit_warning.py and tests/development/commit/test_commit_written.py: make_slug (GitError stays); (8) tests/development/start_branch/test_start_branch.py: SlugError. Find any other importer with grep -rnE 'flowgraph\\.development import' src tests --include='*.py' | grep -E 'Slug|slug' (on main: exactly these 11 lines). Run uv run ruff check --fix --select I and uv run ruff format on the changed files. If a pyright or test_subpackage_imports failure shows a new pair of subpackages, stop and say which. Out of bounds: the module src/flowgraph/work_item/slug.py, src/flowgraph/development/branch.py, every move of a test file (U-0061, U-0066), the docs, the record."
 check = "! grep -rqE 'from flowgraph\\.development import .*(Slug|make_slug|slug_of_title)' src tests --include='*.py' && ! grep -q 'work_item.slug' src/flowgraph/development/__init__.py && env TMPDIR=/tmp uv run pytest tests/test_subpackage_imports.py tests/story tests/spike tests/parser tests/development/commit tests/development/start_branch tests/development/branch tests/feature/test_feature_next.py tests/feature/test_feature_start.py tests/item/test_reacted.py tests/functional/test_start_branch.py -q -p no:cacheprovider && make lines && uv run pyright"
 expected_output = "changed: src/flowgraph/command/start.py, src/flowgraph/command/next.py and src/flowgraph/parser/refusals.py import make_slug and slug_of_title, SlugError, and SlugError from flowgraph.work_item.slug; src/flowgraph/development/__init__.py has no import of flowgraph.work_item.slug and no Slug, SlugError, make_slug or slug_of_title in __all__; the eight test files named in the description import those names from flowgraph.work_item.slug; every command of fgraph prints what it printed"
 created = 2026-12-04 17:41:14+00:00
+started = 2026-12-05 07:26:52+00:00
+completed = 2026-12-05 08:31:22+00:00
+commit = "1db9b080e1c0f8b233f77f314415b9c178063857"
 
 [[knowledge]]
 kind = "finding"
@@ -49,3 +52,28 @@ mark = "standing"
 supersedes = [
     "U-0060#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Read by the coordinator on 2026-12-05 from the block of lane haiku-u0060: the locating grep of T-1073 (flowgraph.development import ... | grep -E 'Slug|slug') prints 12 lines on main, not 11; the twelfth is src/flowgraph/parser/checks.py:13 'from flowgraph.development import RunGate, check_slug_branched', a match on the word slug inside check_slug_branched, which is none of the four slug names. The check of T-1073 greps Slug|make_slug|slug_of_title and does not match that line, so checks.py is no importer of the re-export and is not changed; the scope of T-1073 stands as written."
+noted = 2026-12-05 07:28:16+00:00
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-05 07:28:31+00:00
+task = "T-1073"
+
+[[progress]]
+text = "green: exit 0 (606 passed, lines DONE, pyright 0 errors)"
+noted = 2026-12-05 07:31:06+00:00
+task = "T-1073"
+
+[[progress]]
+text = "gate: make check exit 2 -- 7185 passed, 1 error at setup of tests/functional/test_land_pull_request.py::TestALandingThroughAPullRequest::test_the_branch_and_its_worktree_stay (FileNotFoundError at test_land_pull_request.py:123 ready, path under the suite TMPDIR project.worktrees/S-0001-raise-the-stories-fgraph/work.txt)"
+noted = 2026-12-05 08:09:21+00:00
+task = "T-1073"
+
+[[progress]]
+text = "gate error: make check exit 2 -- 1 error at setup of tests/functional/test_land_pull_request.py::TestALandingThroughAPullRequest::test_the_branch_and_its_worktree_stay (FileNotFoundError under the suite TMPDIR). Reruns of that file alone with the same TMPDIR: 14 passed, 14 passed, 14 passed."
+noted = 2026-12-05 08:10:47+00:00
+task = "T-1073"

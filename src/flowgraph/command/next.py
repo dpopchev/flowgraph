@@ -14,7 +14,6 @@ from typing import assert_never
 
 from flowgraph.across.relation_depends import StartWaitsError, check_start_waits
 from flowgraph.command.start import check_start_under_feature, first_in_backlog
-from flowgraph.development import SlugError
 from flowgraph.development.driver import NoComplexityError, check_complexity
 from flowgraph.development.limits import LimitError, check_started_limit
 from flowgraph.development.parallel import ParallelError, check_parallel
@@ -33,6 +32,7 @@ from flowgraph.record import Config, Now
 from flowgraph.store.store import Store
 from flowgraph.task import BlockedError, NoTaskError
 from flowgraph.work_item import WorkItemId, work_item_id_text
+from flowgraph.work_item.slug import SlugError
 
 # What leaves the next work item in Backlog: each refusal of its start, the completion standing.
 NOT_STARTED = (

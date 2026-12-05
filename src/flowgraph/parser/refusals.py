@@ -23,7 +23,7 @@ from flowgraph.criterion import (
     DecisionError,
     EmptyPartError,
 )
-from flowgraph.development import GateError, GitError, SlugError
+from flowgraph.development import GateError, GitError
 from flowgraph.development.approval import ApprovalError
 from flowgraph.development.commit_held import CommitNotHeldError
 from flowgraph.development.commit_task import CommitTaskError
@@ -91,6 +91,7 @@ from flowgraph.work_item import (
     WorkItemNotFoundError,
 )
 from flowgraph.work_item.agent import AgentError
+from flowgraph.work_item.slug import SlugError
 
 # The refusals of a command, each written as a usage error; a git step refused among them, and
 # a file of the record that holds no work item, no Feature or no queue (B-0019), and a relation

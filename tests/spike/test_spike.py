@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from flowgraph.criterion import CriterionError, Hypothesis, make_hypothesis, make_scenario
-from flowgraph.development import branch_of, make_slug
+from flowgraph.development import branch_of
 from flowgraph.spike import (
     SPIKE,
     SpikeIdError,
@@ -17,6 +17,7 @@ from flowgraph.spike import (
     spike_id_text,
 )
 from flowgraph.store.store import KINDS
+from flowgraph.work_item.slug import make_slug
 
 pytestmark = pytest.mark.model
 

@@ -16,9 +16,6 @@ from flowgraph.cli import open_files, run
 pytestmark = pytest.mark.functional
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="S-0214: the graph holds no line, no file and no governs or names edge"
-)
 LIVE = "S-0001#2"
 STORY = ["add", "story", "the title", "--given", "a", "--when", "b", "--then", "c"]
 TASK = [
@@ -100,34 +97,27 @@ class TestARecordWithALiveLineThatGovernsAFileAndATaskThatNamesIt:
     def doc(self, tmp_path: Path) -> dict[str, Any]:
         return document(SETUP, tmp_path)
 
-    @XFAIL
     def test_the_live_line_is_a_node_of_kind_line(self, doc: dict[str, Any]) -> None:
         assert [node["id"] for node in doc["nodes"] if node["kind"] == "line"] == [LIVE]
 
-    @XFAIL
     def test_the_governed_path_is_a_node_of_kind_file(self, doc: dict[str, Any]) -> None:
         assert [node["id"] for node in doc["nodes"] if node["kind"] == "file"] == ["src/gate.py"]
 
-    @XFAIL
     def test_a_superseded_line_gives_no_node_of_it_or_its_path(self, doc: dict[str, Any]) -> None:
         held = {node["id"] for node in doc["nodes"] if node["kind"] in ("line", "file")}
         assert held == {LIVE, "src/gate.py"}
 
-    @XFAIL
     def test_the_line_governs_the_file(self, doc: dict[str, Any]) -> None:
         edges = [(edge["from"], edge["to"]) for edge in doc["edges"] if edge["kind"] == "governs"]
         assert edges == [(LIVE, "src/gate.py")]
 
-    @XFAIL
     def test_the_task_names_the_file(self, doc: dict[str, Any]) -> None:
         edges = [(edge["from"], edge["to"]) for edge in doc["edges"] if edge["kind"] == "names"]
         assert edges == [("T-0001", "src/gate.py")]
 
-    @XFAIL
     def test_the_edges_lead_from_the_line_to_its_work_item(self, doc: dict[str, Any]) -> None:
         assert "S-0001" in reached(doc, LIVE)
 
-    @XFAIL
     def test_every_knowledge_entry_holds_a_ref_and_the_live_one_its_own(
         self, doc: dict[str, Any]
     ) -> None:

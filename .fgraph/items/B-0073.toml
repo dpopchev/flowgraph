@@ -1,5 +1,5 @@
 id = "B-0073"
-state = "started"
+state = "completed"
 title = "Cut the files a refused command leaves written from every one to none"
 description = "Filed on the word of the developer of 2026-12-03 (accept-all), from the open finding of B-0039 and its review by opus-f0033; outside the Then of B-0039. Its Tasks are written when it is ordered."
 parent = "F-0042"
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-03 07:52:54+00:00
 started = 2026-12-05 08:23:29+00:00
+completed = 2026-12-05 09:05:30+00:00
 agent = "sonnet-b0073"
+commit = "b523bae4"
 filed_during = "B-0039"
 
 [criterion]

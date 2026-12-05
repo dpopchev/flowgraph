@@ -9,6 +9,9 @@ complexity = "low"
 created = 2026-12-05 15:13:48+00:00
 started = 2026-12-05 15:13:58+00:00
 agent = "haiku-u0070"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-05 15:14:18+00:00, task = "T-1164" },
+]
 
 [criterion]
 given = "main tagged v0.26.0 while pyproject.toml names 0.24.0 (v0.25.0 and v0.26.0 were tagged without the bump docs/reference.md asks for), S-0200 completed and verified since v0.26.0"

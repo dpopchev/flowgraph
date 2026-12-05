@@ -100,3 +100,8 @@ noted = 2026-12-05 05:29:09+00:00
 text = "red: exit 2 (file missing before the Task); under --runxfail 40 marked tests fail. Deviation: tests (5) after_unset == text, (6) shown == defaults, (7) set differs in one line and (8) show after unset pass today, so they are unmarked guards (strict xfail would XPASS-fail)."
 noted = 2026-12-04 21:31:31+00:00
 task = "T-1082"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-05 06:02:14+00:00
+task = "T-1084"

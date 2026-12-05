@@ -20,12 +20,13 @@ expected = "a lane brings main into a worktree that holds the uncommitted work o
 
 [[tasks]]
 id = "T-1035"
-state = "backlog"
+state = "started"
 title = "Name blocking the Task in the refusal of fgraph sync in src/flowgraph/development/sync.py -> the message tells to commit the Task's work or block the Task first"
 description = "Drafted on 2026-12-03 by read-only subagent sonnet-b0071 and agreed by the developer (agree-all). Its premise is narrower than filed: fgraph sync already refuses a worktree with uncommitted work and never stashes (grep -rn stash src finds only a docstring of land_clean.py; tests/functional/test_sync.py about lines 275-295 test the refusal); the stash came from the lane instructions. What is left of the decision of 2026-12-03 on B-0070 is the words of the refusal and a guard (the next Task). Two files. src/flowgraph/development/sync.py (59 lines; grep -n 'commit it first'): the end of the refusal becomes -- commit the Task's work, or block the Task first (fgraph block T-nnnn --reason TEXT --waiting-on TEXT), then sync. tests/functional/test_sync.py (322 lines; class TestAnUncommittedChange at about line 274): the expected strings of test_sync_is_refused_naming_the_file and of the endswith of test_the_change_is_still_there; this amends those two existing tests, say so in the commit. Red first: edit the two expected strings, see them fail against the old message, then change it. Nothing else changes: no stash, no carry across the merge. Existing tests: the other 18 of the file are untouched and pass. Out of bounds: src/flowgraph/development/sync_git.py, every other file, the docs."
 check = "uv run pytest tests/functional/test_sync.py -q -p no:cacheprovider -k UncommittedChange && grep -q 'block the Task first' src/flowgraph/development/sync.py"
 expected_output = "changed: the refusal of sync_branch in src/flowgraph/development/sync.py ends -- commit the Task's work, or block the Task first (fgraph block T-nnnn --reason TEXT --waiting-on TEXT), then sync; tests/functional/test_sync.py states that message in test_sync_is_refused_naming_the_file and in the endswith of test_the_change_is_still_there"
 created = 2026-12-03 16:22:01+00:00
+started = 2026-12-05 09:06:16+00:00
 
 [[tasks]]
 id = "T-1036"

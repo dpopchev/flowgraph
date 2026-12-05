@@ -11,6 +11,7 @@ about = [
 complexity = "low"
 created = 2026-12-01 16:04:54+00:00
 started = 2026-12-05 17:19:38+00:00
+agent = "haiku-s0201"
 
 [criterion]
 given = "a record of fgraph in a repository"

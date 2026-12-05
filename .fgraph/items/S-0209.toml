@@ -98,3 +98,8 @@ noted = 2026-12-05 11:36:41+00:00
 kind = "deviation"
 text = "Widened on the word of the developer of 2026-12-05 (list): T-1023 names src/flowgraph/mcp/record.py and tests/mcp/record/test_record_tools.py in place of src/flowgraph/mcp/tools.py, which holds no goal code (found by lane sonnet-s0209); the id of the MCP tool goal becomes list[str]; its check unchanged."
 noted = 2026-12-05 12:06:16+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "S-0209 gains T-1158 on 2026-12-05 on the word of the developer (task): the two goal tests of tests/functional/test_mcp_record.py move to a list id, and the format of src/flowgraph/goal/read.py and a raw match= string of tests/mcp/tools/test_goal_several.py are committed, since make check failed 2 tests after T-1023 made the id of the MCP tool goal a list[str]; the outputs of the completed T-1022 and T-1023 are fixed by this new Task, not reopened. Worked before the commit of T-1024."
+noted = 2026-12-05 12:55:22+00:00

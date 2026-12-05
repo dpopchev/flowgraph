@@ -160,9 +160,11 @@ def test_watch_lists_the_first_line_of_the_backlog_then_how_many_more(
     six_in_backlog: Path,
 ) -> None:
     watched = fgraph(["watch", "--count", "1"], six_in_backlog)
-    assert watched.out.splitlines()[2:4] == [
+    assert watched.out.splitlines()[2:6] == [
         "  S-0001  []  a title",
-        "  ... 5 more; 1 can start, next S-0001",
+        "  ... 5 more",
+        "  1 can start",
+        "  next S-0001",
     ]
 
 

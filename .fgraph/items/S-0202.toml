@@ -12,6 +12,7 @@ about = [
 complexity = "low"
 created = 2026-12-01 16:04:57+00:00
 started = 2026-12-05 15:48:58+00:00
+agent = "haiku-s0202"
 
 [criterion]
 given = "a record whose Backlog holds more lines than its top shows, two of them able to start"
@@ -20,30 +21,39 @@ then = "how many more, how many can start and which is next are each said apart,
 
 [[tasks]]
 id = "T-1112"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_status_more_lines.py -> failing on the criterion of S-0202"
 description = "One new file, no source change: tests/functional/test_status_more_lines.py (new), pytestmark = pytest.mark.functional, one assert per test. Copy FIVE (five Stories added), STATUS, WATCH, fgraph, runs and Outcome of tests/functional/test_status_next_line.py. XFAIL = pytest.mark.xfail(strict=True, reason='S-0202: the line under a cut Backlog counts more, can start and next in one line'). apart(out) = the three lines from the line that starts with '  ... ' (found by that start, never by an index). Red tests under XFAIL, one each, parametrized over STATUS and WATCH: apart(out) == ['  ... 4 more', '  1 can start', '  next S-0001']; no line of the output holds '; '. Guards, no mark: `status --format json` holds next_to_start == 'S-0001'; the first line of the output is the heading of the Backlog (find it, do not spell its words: S-0200 changes them). See each marked test fail under --runxfail. Existing tests: none changes. Out of bounds: every file under src/, every other test file, README.md, docs/."
 check = "uv run pytest tests/functional/test_status_more_lines.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_status_more_lines.py"
 expected_output = "created: tests/functional/test_status_more_lines.py states that fgraph status and fgraph watch list how many more, how many can start and which is next on three lines of their own under a cut Backlog, and that the JSON keeps next_to_start. Each red test carries a strict xfail naming S-0202"
 created = 2026-12-04 17:45:36+00:00
+started = 2026-12-05 15:49:27+00:00
+completed = 2026-12-05 15:50:12+00:00
+commit = "0fb815b5fbce6c5a0059bcab32d5e79fc13a3208"
 
 [[tasks]]
 id = "T-1113"
-state = "backlog"
+state = "completed"
 title = "Write the more, can start and next of a cut Backlog on three lines in _top_of_backlog of src/flowgraph/status/text.py"
 description = "Source: src/flowgraph/status/text.py, _top_of_backlog (find it by 'def _top_of_backlog'): after the shown items it returns f'  ... {n} more\\n'; when `able` is not empty also f'  {len(able)} can start\\n' and f'  next {able[0]}\\n'; the shown items, the top and the ids of `able` are as before. Update the docstrings of _top_of_backlog and status_text (the phrase 'the more-line, `... N more; M can start, next ID`' becomes the three lines). Keep the heading words S-0200 added and the Feature count S-0198 added. Existing tests rewritten, 10 files from a grep of 'can start, next|more;' in tests, whose hits were read, each only where the old string or an index after it fails: tests/functional/test_status_task_count.py (line ~99 and the index slices around it); tests/functional/test_status_backlog_top.py (the SHORT constant and the WAITING test); tests/status/text/test_status_next.py; tests/status/text/test_status_top.py; tests/status/text/test_status_start_now.py; tests/functional/test_status_next_line.py (its more_line helper returns the '  ... ' line: the tests about the next are read from the three lines); tests/functional/test_status_configured.py (the from_heading(...)[-1] comparisons become [-3:] of the three lines, status and watch); tests/functional/test_watch.py (test_watch_lists_the_first_line_of_the_backlog_then_how_many_more: the slice grows to the three lines); tests/functional/test_status_next.py (the index [3]); tests/functional/test_status_no_start_mark.py (the index [2]). fgraph context prints the same Backlog through status_item, and its tests compare to the status they run (OBSERVED: tests/functional/test_context.py takes status.out), so none changes. Run tests/status and tests/functional whole; a failure in a file not named here: stop and say which. Out of bounds: buckets.py, work_item_lines.py, feature_lines.py, frame.py, view.py, README.md, docs/."
 check = "uv run pytest tests/status tests/functional -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_status_more_lines.py && ! grep -rq 'can start, next' src/flowgraph/status tests && make lines && uv run pyright"
 expected_output = "changed: _top_of_backlog of src/flowgraph/status/text.py returns '  ... N more', then '  M can start' and '  next ID' when any line of the Backlog can start, else the first only, for status, a frame of watch and context; no xfail mark is left in tests/functional/test_status_more_lines.py; the 10 existing test files that read the more-line hold the lines"
 created = 2026-12-04 17:45:37+00:00
+started = 2026-12-05 15:50:16+00:00
+completed = 2026-12-05 17:06:18+00:00
+commit = "ff88ff8e0cbbd311b6b6beaaa406b528b547185f"
 
 [[tasks]]
 id = "T-1114"
-state = "backlog"
+state = "completed"
 title = "Change docs/reference.md and docs/domain-model.md to say the Backlog counts more, can start and next on three lines"
 description = "Two files, prose and the one example; keep what S-0198, S-0200 and S-0199 added. In docs/reference.md find by grep of 'can start, next': the sentence 'The more-line of the Backlog reads', the sentence 'with `... N more; M can start, next ID`, M the items of the whole Backlog' and the example '#   ... 4 more; 1 can start, next S-0001'; write them as '... N more', then 'M can start', then 'next ID', each on a line of its own indented as the more-line is, M and ID as before; the example shows three lines. In docs/domain-model.md find the three passages by the same grep (the lines 'M counts every item of the Backlog that can start', 'then one line `... N more; M can start, next ID`' and 'in the Backlog the more-line counts as M') and write them the same way, naming S-0202 (the developer's request of 2026-12-01: more, can start and next in different categories, the truncation and the next kept). Keep 'M can start' whole on a line of each file. Out of bounds: every file but these two."
 check = "! grep -q 'can start, next' docs/reference.md docs/domain-model.md && grep -qF 'M can start' docs/reference.md && grep -qF 'M can start' docs/domain-model.md"
 expected_output = "changed: docs/reference.md and docs/domain-model.md no longer hold the one-line '... N more; M can start, next ID'; each says the cut Backlog is followed by '... N more', 'M can start' and 'next ID' on lines of their own, in status and in a frame of watch, naming S-0202, and the example of fgraph status of a Backlog of five shows the three lines"
 created = 2026-12-04 17:45:38+00:00
+started = 2026-12-05 17:06:24+00:00
+completed = 2026-12-05 17:18:54+00:00
+commit = "7ca87b58e70500c1b6ff4f14bdb6275b51669567"
 
 [[knowledge]]
 kind = "finding"
@@ -74,3 +84,18 @@ mark = "standing"
 supersedes = [
     "S-0202#1",
 ]
+
+[[progress]]
+text = "red: exit 0 under xfail (check as printed); with --runxfail the 4 red tests FAIL (apart and no-'; ' tests, status and watch), the 3 guards pass"
+noted = 2026-12-05 15:49:59+00:00
+task = "T-1112"
+
+[[progress]]
+text = "red: not run before the first edit of text.py (breach of the order); the check fails on the old code (xfail grep in test_status_more_lines.py, 4 red tests fail under --runxfail, tests/status shows 5 failing more-line expectations); after the change tests/status passes (425)"
+noted = 2026-12-05 16:09:47+00:00
+task = "T-1113"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-05 17:06:28+00:00
+task = "T-1114"

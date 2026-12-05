@@ -192,7 +192,9 @@ class TestStatusLists:
             "Backlog (3)",
             "  S-0005  []  title 5",
             "  S-0006  []  title 6",
-            "  ... 1 more; 1 can start, next S-0005",
+            "  ... 1 more",
+            "  1 can start",
+            "  next S-0005",
         ]
 
     def test_completed_lists_three_lines_then_its_more_line(self, tmp_path: Path) -> None:
@@ -239,9 +241,11 @@ class TestStatusLists:
         self, tmp_path: Path
     ) -> None:
         framed = after(tmp_path, BUILT, STATUS_KEYS, ["watch", "--count", "1"])
-        assert from_heading(framed.out, "Backlog (3)", "In Progress (1)")[-1] == (
-            "  ... 1 more; 1 can start, next S-0005"
-        )
+        assert from_heading(framed.out, "Backlog (3)", "In Progress (1)")[-3:] == [
+            "  ... 1 more",
+            "  1 can start",
+            "  next S-0005",
+        ]
 
 
 class TestReadyForReview:
@@ -275,7 +279,9 @@ class TestNoConfiguration:
         assert from_heading(listed.out, "Backlog (3)", "In Progress (1)") == [
             "Backlog (3)",
             "  S-0005  []  title 5",
-            "  ... 2 more; 1 can start, next S-0005",
+            "  ... 2 more",
+            "  1 can start",
+            "  next S-0005",
         ]
 
     def test_status_lists_the_four_lines_of_completed(self, tmp_path: Path) -> None:

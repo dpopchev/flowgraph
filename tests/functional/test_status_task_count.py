@@ -94,9 +94,11 @@ def test_status_backlog_lists_the_count_of_tasks_in_brackets(tmp_path: Path) -> 
 
 def test_a_plain_status_lists_the_count_of_tasks_in_brackets(tmp_path: Path) -> None:
     listed = after(tmp_path, HELD, ["status"])
-    assert listed.out.splitlines()[1:3] == [
+    assert listed.out.splitlines()[1:5] == [
         "  S-0001  [3 T]  title 1",
-        "  ... 1 more; 1 can start, next S-0001",
+        "  ... 1 more",
+        "  1 can start",
+        "  next S-0001",
     ]
 
 

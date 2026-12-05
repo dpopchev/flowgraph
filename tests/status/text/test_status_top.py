@@ -61,9 +61,11 @@ def test_the_more_line_of_the_backlog_counts_a_marked_line_beyond_the_top_and_li
     None
 ):
     rows = [*THREE[:2], replace(THREE[2], next_to_start=True)]
-    assert status_text(rows, BACKLOG_ONLY).splitlines()[1:3] == [
+    assert status_text(rows, BACKLOG_ONLY).splitlines()[1:5] == [
         "  S-0001  []  title 1",
-        "  ... 2 more; 1 can start, next S-0003",
+        "  ... 2 more",
+        "  1 can start",
+        "  next S-0003",
     ]
 
 

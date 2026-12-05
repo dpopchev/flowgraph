@@ -33,7 +33,9 @@ def test_every_can_start_line_the_top_leaves_out_is_counted_and_not_listed() -> 
     assert status_text(rows, same_top(2)).splitlines()[1:-2] == [
         "  S-0001  []  a title",
         "  S-0002  []  a title",
-        "  ... 3 more; 2 can start, next S-0003",
+        "  ... 3 more",
+        "  2 can start",
+        "  next S-0003",
     ]
 
 
@@ -42,7 +44,9 @@ def test_a_can_start_line_inside_the_top_is_listed_and_one_beyond_it_is_counted(
     assert status_text(rows, same_top(2)).splitlines()[1:-2] == [
         "  S-0001  []  a title",
         "  S-0002  []  a title",
-        "  ... 1 more; 2 can start, next S-0001",
+        "  ... 1 more",
+        "  2 can start",
+        "  next S-0001",
     ]
 
 

@@ -405,7 +405,7 @@ of work item. The developer said so on 2026-11-21.
   item holds a complexity (S-0129), and with the driver a developer the Tasks
   alone decide; a line not planned reads `[]`. With the
   development off the Tasks are not read. The more-line of the Backlog reads
-  `... N more; M can start, next ID`: M counts every item of the Backlog that can start, shown
+  `... N more`, then `M can start` and `next ID` each on a line of its own: M counts every item of the Backlog that can start, shown
   or left out, and ID is the first of them, the next to start, shown or hidden; with nothing that
   can start it reads `... N more` with no count and no next. The JSON holds `can_start` and
   `next_to_start` as before (S-0195). What `fgraph status` and `fgraph watch` name as able to
@@ -480,7 +480,7 @@ of work item. The developer said so on 2026-11-21.
   worked below it. Completed and Removed keep the first five, in the order each
   is listed in, then one line `... N more` for the N it does not list. The
   Backlog lists its first line alone, the developer's decision of 2026-11-23
-  (S-0130), then one line `... N more; M can start, next ID`, N the lines
+  (S-0130), then the lines `... N more`, `M can start` and `next ID` (S-0202), N the lines
   it does not list, M the items of the whole Backlog that can start, shown or not, and ID the
   first of them, the next to start (S-0195). The count beside the heading stays that of
   all its items, and a heading with no more than its top has no such line.
@@ -542,7 +542,8 @@ of work item. The developer said so on 2026-11-21.
   no top, so the next sentence holds only where `status.in-progress` sets a
   top: a line that can start which the top leaves out is listed
   after it, apart from the count of those more, in InProgress; in the Backlog the more-line counts as M every line that can start,
-  shown or not, and names the first of them as next: `... N more; M can start, next ID`.
+  shown or not, and names the first of them as next on a line of its own: `... N more`, then
+  `M can start`, then `next ID` (S-0202: the request of 2026-12-01 asked for each in its own category).
 - Under a Feature of InProgress `fgraph status` lists each started work item
   of it, the developer's words of 2026-11-21 -- a Feature is to its work
   items what a work item is to its Tasks: the work item as one of InProgress

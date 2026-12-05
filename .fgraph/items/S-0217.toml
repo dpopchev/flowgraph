@@ -1,5 +1,5 @@
 id = "S-0217"
-state = "started"
+state = "completed"
 title = "Raise the headings of In Progress that show the started work items against limits.started, and the started work items that show their age in days, from none to every one"
 description = "Filed on the word of the developer of 2026-12-04 (all) on the suggestions for the direction Agile Workflow Using Kanban; it lets the developer see at a glance how full the In Progress column is against its limit and which started work item has stood longest, the two things a Kanban board steers by; both are read from the record and the clock, nothing is written."
 about = [
@@ -11,7 +11,9 @@ about = [
 complexity = "medium"
 created = 2026-12-04 18:37:54+00:00
 started = 2026-12-05 20:04:25+00:00
+completed = 2026-12-05 20:30:51+00:00
 agent = "sonnet-s0217"
+commit = "68d04d92"
 
 [criterion]
 given = "main after F-0043 (the buckets are headed Backlog (n), In Progress (n), Completed (n), Removed (n)), a record with limits.started = 3 in its config.toml, S-0001 started three days and S-0002 started one day before the clock, both started"

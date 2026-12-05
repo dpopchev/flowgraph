@@ -127,8 +127,8 @@ def repository(base: Path) -> Project:
 
 CALLS = (
     ("config_show", {}),
-    ("goal", {"id": "F-0001"}),
-    ("goal", {"id": "F-0001", "hours": "4"}),
+    ("goal", {"id": ["F-0001"]}),
+    ("goal", {"id": ["F-0001"], "hours": "4"}),
     ("config_set", {"key": "status.backlog", "value": "3"}),
     ("release", {}),
     ("config_set", {"key": "status.none", "value": "1"}),

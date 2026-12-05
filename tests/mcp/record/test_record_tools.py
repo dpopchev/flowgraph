@@ -36,11 +36,11 @@ def test_a_release_of_a_version_gives_it() -> None:
 
 
 def test_a_goal_runs_goal_of_the_id() -> None:
-    assert argv("goal", id="F-0001") == ["goal", "F-0001"]
+    assert argv("goal", id=["F-0001"]) == ["goal", "F-0001"]
 
 
 def test_a_goal_bound_to_hours_gives_them() -> None:
-    assert argv("goal", id="F-0001", hours="4") == ["goal", "F-0001", "--hours=4"]
+    assert argv("goal", id=["F-0001"], hours="4") == ["goal", "F-0001", "--hours=4"]
 
 
 def test_a_goal_with_no_id_is_refused() -> None:

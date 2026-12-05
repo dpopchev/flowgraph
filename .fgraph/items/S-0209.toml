@@ -12,6 +12,12 @@ complexity = "medium"
 created = 2026-12-03 07:20:18+00:00
 started = 2026-12-05 10:54:07+00:00
 agent = "sonnet-s0209"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-05 11:37:01+00:00, task = "T-1021" },
+    { text = "red: exit 1", noted = 2026-12-05 11:37:46+00:00, task = "T-1022" },
+    { text = "red: exit 1", noted = 2026-12-05 12:06:40+00:00, task = "T-1023" },
+    { text = "red: exit 1", noted = 2026-12-05 12:56:06+00:00, task = "T-1158" },
+]
 
 [criterion]
 given = "a record whose development is driven by an agent, with F-0033 and F-0037 each holding planned work items in Backlog"
@@ -20,42 +26,90 @@ then = "it prints one /goal line that names both Features, each with its own wor
 
 [[tasks]]
 id = "T-1021"
-state = "backlog"
+state = "completed"
 title = "Word one /goal line for several Features -> goal_line takes the Features in the order named, each with its work items"
-description = "Changes src/flowgraph/goal/model.py and the new tests/goal/test_goal_several.py."
+description = "Changes src/flowgraph/goal/model.py, the new tests/goal/test_goal_several.py and tests/goal/test_line.py, whose line() helper moves to the new signature of goal_line (one line: goal_line([(FEATURE, items(*ids))], limit, Hours(hours))), keeping what each of its tests proves."
 check = "uv run pytest tests/goal/test_goal_several.py"
 expected_output = "goal_line in src/flowgraph/goal/model.py words one line for several Features, each listed under its own fgraph show, and tests/goal/test_goal_several.py proves it"
 created = 2026-12-03 07:20:29+00:00
+started = 2026-12-05 10:54:26+00:00
+completed = 2026-12-05 11:37:22+00:00
+commit = "0ea532a1429214eaa63c3498531409831749e701"
 
 [[tasks]]
 id = "T-1022"
-state = "backlog"
+state = "completed"
 title = "Read several Feature ids at the shell -> fgraph goal ID [ID ...] prints the one line; a repeated id is refused"
-description = "Changes src/flowgraph/goal/read.py, src/flowgraph/cli.py and the new tests/functional/test_goal_several.py."
+description = "Changes src/flowgraph/goal/read.py (goal_output takes the list of Feature ids and calls the new goal_line), src/flowgraph/parser/goal.py (the argument id takes nargs='+'), src/flowgraph/parser/views.py (passes the list of ids to goal_output) and the new tests/functional/test_goal_several.py. src/flowgraph/cli.py holds no goal code and is not changed."
 check = "uv run pytest tests/functional/test_goal_several.py"
 expected_output = "fgraph goal F-a F-b prints one /goal line naming both Features; fgraph goal F-a F-a is refused; tests/functional/test_goal_several.py proves both"
 created = 2026-12-03 07:20:30+00:00
+started = 2026-12-05 11:37:23+00:00
+completed = 2026-12-05 11:38:23+00:00
+commit = "ce96c37ee442e8a9574eceb46cec00febba00b98"
 
 [[tasks]]
 id = "T-1023"
-state = "backlog"
+state = "completed"
 title = "Take a list of Feature ids in the MCP tool goal -> mcp__fgraph__goal prints the same line"
-description = "Changes src/flowgraph/mcp/tools.py and the new tests/mcp/tools/test_goal_several.py."
+description = "Changes src/flowgraph/mcp/record.py (GoalArguments.id becomes list[str], one Feature id or more; _goal passes every id to fgraph goal; the description of Tool goal says the Features), tests/mcp/record/test_record_tools.py (its goal tests, about lines 26-49, move to id=['F-0001'], keeping what each proves) and the new tests/mcp/tools/test_goal_several.py. src/flowgraph/mcp/tools.py holds no goal code and is not changed."
 check = "uv run pytest tests/mcp/tools/test_goal_several.py"
 expected_output = "the MCP tool goal takes several Feature ids and returns the one /goal line the CLI prints; tests/mcp/tools/test_goal_several.py proves it"
 created = 2026-12-03 07:20:32+00:00
+started = 2026-12-05 11:38:43+00:00
+completed = 2026-12-05 12:07:05+00:00
+commit = "805c521a84648aa24b24a862f7a4597734fc258c"
 
 [[tasks]]
 id = "T-1024"
-state = "backlog"
+state = "removed"
 title = "Say the several ids in the goal passage of the docs -> README.md and docs/domain-model.md name fgraph goal ID [ID ...]"
 description = "Changes README.md and docs/domain-model.md."
 check = "grep -q 'fgraph goal ID \\[ID' README.md"
 expected_output = "README.md and docs/domain-model.md name the usage fgraph goal ID [ID ...]"
 created = 2026-12-03 07:20:33+00:00
+removed = 2026-12-05 13:23:13+00:00
+reason = "on the word of the developer of 2026-12-05 (remove): its output -- README.md and docs/domain-model.md naming fgraph goal ID [ID ...] -- was committed in b6580263 of T-1158 by the defect B-0098 (fgraph commit took the changes of another Task of the work item), so it has no commit of its own and fgraph complete refuses b6580263 for the files of T-1158; its check grep -q 'fgraph goal ID \\[ID' README.md exits 0 on the branch"
+
+[[tasks]]
+id = "T-1158"
+state = "completed"
+title = "Move the goal tests of tests/functional/test_mcp_record.py to a list id and clear the lint of S-0209 -> make check passes"
+description = "Added on the word of the developer of 2026-12-05 (task), from the hand-back of lane sonnet-s0209: make check failed 2 tests of tests/functional/test_mcp_record.py, which still call the tool goal with id='F-0001' (a string) after T-1023 made id a list[str], and the lint and format of make check asked a format of src/flowgraph/goal/read.py (T-1022) and a raw match= string in tests/mcp/tools/test_goal_several.py (T-1023); both fixups are already uncommitted in the worktree. Three files: tests/functional/test_mcp_record.py, src/flowgraph/goal/read.py, tests/mcp/tools/test_goal_several.py. Worked and committed before T-1024, whose docs text (README.md, docs/domain-model.md) stays uncommitted until then. Out of bounds: README.md, docs/, every other file."
+check = "uv run pytest tests/functional/test_mcp_record.py -k goal -q -p no:cacheprovider && uv run ruff check src tests && uv run ruff format --check src tests"
+expected_output = "changed: the two goal tests of tests/functional/test_mcp_record.py (test_goal_gives_what_the_command_prints, test_goal_with_hours_gives_what_the_command_prints) call the tool goal with id=['F-0001'], keeping what each proves; src/flowgraph/goal/read.py is as ruff format writes it; the match= pattern of tests/mcp/tools/test_goal_several.py is a raw string (RUF043)"
+created = 2026-12-05 12:55:16+00:00
+started = 2026-12-05 12:56:03+00:00
+completed = 2026-12-05 12:57:26+00:00
+commit = "b6580263851b3f4d0c4f89f1189abc199a4ba794"
 
 [[knowledge]]
 kind = "finding"
 text = "Seen by the coordinator on 2026-12-05: fgraph start S-0209 --agent sonnet-s0209 was refused with 'its Tasks name src/flowgraph/cli.py, which the Tasks of B-0071, started, name too: land B-0071 first'. The item file of B-0071 (main and its worktree) holds no 'cli.py' (grep -c gave 0). Inferred, not confirmed: the description of T-1034 of B-0071 holds the prose example 'src/flowgraph/ yes', a two-segment directory word that names every file under src/flowgraph/, cli.py included. If so, an example in prose blocks a start as a file conflict. To be probed before deciding whether it is a Bug."
 noted = 2026-12-05 10:41:08+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "deviation"
+text = "Widened on the word of the developer of 2026-12-05 (widen): T-1021 also names tests/goal/test_line.py, which calls the old goal_line(FEATURE, items, limit, hours) and fails 7 tests under the new signature; its check unchanged."
+noted = 2026-12-05 11:36:30+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "Widened on the word of the developer of 2026-12-05 (widen): T-1022 names src/flowgraph/parser/goal.py and src/flowgraph/parser/views.py in place of src/flowgraph/cli.py, which holds no goal code (found by lane sonnet-s0209); its check unchanged. T-1021 widened to tests/goal/test_line.py, kept on T-1021."
+noted = 2026-12-05 11:36:41+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "Widened on the word of the developer of 2026-12-05 (list): T-1023 names src/flowgraph/mcp/record.py and tests/mcp/record/test_record_tools.py in place of src/flowgraph/mcp/tools.py, which holds no goal code (found by lane sonnet-s0209); the id of the MCP tool goal becomes list[str]; its check unchanged."
+noted = 2026-12-05 12:06:16+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "S-0209 gains T-1158 on 2026-12-05 on the word of the developer (task): the two goal tests of tests/functional/test_mcp_record.py move to a list id, and the format of src/flowgraph/goal/read.py and a raw match= string of tests/mcp/tools/test_goal_several.py are committed, since make check failed 2 tests after T-1023 made the id of the MCP tool goal a list[str]; the outputs of the completed T-1022 and T-1023 are fixed by this new Task, not reopened. Worked before the commit of T-1024."
+noted = 2026-12-05 12:55:22+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1024 removed on 2026-12-05 on the word of the developer (remove): its docs output (README.md, docs/domain-model.md) landed in b6580263 of T-1158 through the defect B-0098, filed during S-0209; T-1158 holds it."
+noted = 2026-12-05 13:23:19+00:00

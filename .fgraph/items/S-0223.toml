@@ -1,0 +1,15 @@
+id = "S-0223"
+state = "backlog"
+title = "Raise the releases whose fgraph --version agrees with their tag from those bumped by hand to every one, the version read from the git tag at build time"
+description = "Filed on the word of the developer of 2026-12-05 (bump): pyproject.toml drifted behind the tags three releases running (0.24.0 under v0.25.0 to v0.27.0), and two sessions bumped it on one day (U-0070, U-0071, U-0073). The build setup to take it from the tag (hatch-vcs, setuptools-scm or another) is to be chosen when it is ordered; its Tasks are written then."
+about = [
+    "release",
+]
+complexity = "medium"
+created = 2026-12-05 17:44:01+00:00
+filed_during = "U-0071"
+
+[criterion]
+given = "a release tagged v1.2.3 by fgraph release on main, with no version written by hand since"
+when = "the developer runs uv run fgraph --version at that tag"
+then = "it prints fgraph 1.2.3, and a build between two tags prints a version that names the last tag and says it is past it"

@@ -379,11 +379,11 @@ of work item. The developer said so on 2026-11-21.
   number, then a Feature by number.
 - A work item that leaves the Backlog leaves the queue with it, and so does a
   Feature: the other buckets are not listed by the queue.
-- `fgraph status` counts every work item that can start now, within
-  `[development] parallel` (S-0110, which takes over S-0108 and replaces the
-  reading of S-0086 that marked the next to start alone). The text marks no such
-  line: a line of the Backlog that can start carries none, `[N T]` telling a
-  planned line and `[]` one that is not, and which lines can start is read from
+- `fgraph status` counts every work item that can start now,
+  within `[development] parallel` and `limits.started` (S-0205; S-0110, which
+  takes over S-0108 and replaces the reading of S-0086 that marked the next to
+  start alone). The text marks no such line: a line of the Backlog that can
+  start carries none, `[N T]` telling a planned line and `[]` one that is not, and which lines can start is read from
   `can_start` of the JSON, from the more-line and from `fgraph start` with no id.
   The developer dropped the mark of a line that can start, the equals sign, on
   2026-11-24 (S-0152). The places are
@@ -3728,8 +3728,10 @@ development too.
   line, exit 2, nothing written: `S-0003 cannot start: limits.started = 2,
   started already: S-0001, S-0002` and `S-0002 cannot be handed to sonnet-a1:
   limits.agent = 1, held already: S-0001`. An unblock is not checked, and
-  `fgraph status` counts what can start by `development.parallel` alone. The
-  model is `Limits` of `src/flowgraph/record/limits.py` and the checks are
+  `fgraph status` and `fgraph watch` count what can start
+  by `development.parallel` and `limits.started`, a blocked work item not
+  counted, and never read `limits.agent` (S-0205). The model is `Limits` of
+  `src/flowgraph/record/limits.py` and the checks are
   `src/flowgraph/development/limits.py` (S-0191).
 - With the development on and `parallel` set, the start of a work item in
   Backlog is refused with exit 2, nothing written and no branch made, when

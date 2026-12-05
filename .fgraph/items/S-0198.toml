@@ -1,5 +1,5 @@
 id = "S-0198"
-state = "started"
+state = "completed"
 title = "Raise the lines of the Backlog of fgraph status and of a frame of fgraph watch that show a count in brackets from those of a work item to every one, a Feature as [n W]"
 description = "From the developer's request of 2026-12-01 (inbox note, item 3): fgraph watch, the Backlog, just show [] and W/T, not 0/3 W. Its Tasks are written when it is ordered."
 parent = "F-0043"
@@ -11,7 +11,9 @@ about = [
 complexity = "low"
 created = 2026-12-01 16:04:25+00:00
 started = 2026-12-05 11:38:28+00:00
+completed = 2026-12-05 13:23:40+00:00
 agent = "haiku-s0198"
+commit = "0d1aa4d2"
 
 [criterion]
 given = "a record whose Backlog holds a Feature of four work items and a Story of three Tasks"
@@ -20,30 +22,51 @@ then = "the Backlog lists the Feature with [4 W] and the Story with [3 T], no pr
 
 [[tasks]]
 id = "T-1103"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_status_backlog_count.py -> failing on the criterion of S-0198, for fgraph status and fgraph watch"
 description = "One new file, no source change: tests/functional/test_status_backlog_count.py (new), pytestmark = pytest.mark.functional, one assert per test, no git. Copy CRITERION, Outcome, fgraph, at and record from tests/functional/test_watch_frame.py (run() through open_files, a clock that gives START plus one second per command). Fixture: record(tmp_path, [add feature 'a feature title' --criterion 'a criterion'; add story 'title 1' with CRITERION --parent F-0001; add story 'title 2' with CRITERION --parent F-0001; add story 'title 3' with CRITERION; three add task 'a task title' --parent S-0003 --output 'an output']): the Backlog holds F-0001 of two work items and S-0003 of three Tasks. XFAIL = pytest.mark.xfail(strict=True, reason='S-0198: the Backlog lists a Feature as 0/2 W'). A line is found by its id, next(line for line in out.splitlines() if 'F-0001' in line), never by an index (S-0200, S-0201 and S-0204 move the lines around it). Red tests under XFAIL, one each, parametrized over [['status', '--backlog'], ['watch', '--backlog', '--count', '1']]: the line of F-0001 == '  F-0001  [2 W]  a feature title'; no line of the output holds '0/2 W'. Guards, no mark: the line of S-0003 in `status --backlog` == '  S-0003  [3 T]  title 3'; in the document of `status --format json` the item F-0001 of the backlog bucket holds progress with completed 0 and total 2 (read the key as tests/functional/test_status_feature_progress.py reads it). See each marked test fail under --runxfail. Existing tests: none changes. Out of bounds: every file under src/, every other test file, README.md, docs/."
 check = "uv run pytest tests/functional/test_status_backlog_count.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_status_backlog_count.py"
 expected_output = "created: tests/functional/test_status_backlog_count.py states that fgraph status and a frame of fgraph watch list a Feature of the Backlog as [2 W] and no 0/2 W, keep a work item of three Tasks as [3 T], and that the JSON of status keeps the progress of the Feature. Each red test carries a strict xfail naming S-0198"
 created = 2026-12-04 17:45:19+00:00
+started = 2026-12-05 11:38:44+00:00
+completed = 2026-12-05 11:39:22+00:00
+commit = "4b9a893572720a1eace6dfa5476f5597ef694d1d"
 
 [[tasks]]
 id = "T-1104"
-state = "backlog"
+state = "completed"
 title = "Change feature_lines of src/flowgraph/status/feature_lines.py to list a Feature of the Backlog as [n W] in status and in a frame"
-description = "One renderer, no switch between status and frame, no new enum. Source: src/flowgraph/status/feature_lines.py only. In feature_lines (find the `progress` computation by the string '/{feature.held} W') a Feature whose bucket is BACKLOG_BUCKET writes f'[{feature.held} W]  ', or '[]  ' when feature.held is 0; a Feature in progress keeps f'{completed}/{held} W  ', a completed one no count; update the docstring of feature_lines. The JSON of status, the configuration and the other renderers are untouched. The frame of watch and fgraph context print this same text (OBSERVED: watch_item and context/read.py call status_text / status_item). New test tests/status/text/test_status_feature_count.py (pytestmark = pytest.mark.view), RED first, on status_text: FeatureRow('F-0001', 'a feature', 'backlog', 0, 2) second line == '  F-0001  [2 W]  a feature'; held 0 gives '  F-0001  []  a feature'; FeatureRow('F-0001', 'a feature', 'in-progress', 0, 2) keeps '0/2 W' (guard); a work item in Backlog stays '  S-0001  []  title' (guard). Remove the XFAIL constant and marks of tests/functional/test_status_backlog_count.py, leaving its guards. Existing tests rewritten, each only where a Feature of the Backlog is listed (13 files, from a grep of 'F-[0-9]{4}  [0-9]+/[0-9]+ W' read for the heading above each hit): tests/item/test_status_features.py; tests/functional/test_status_task_count.py (test_a_feature_keeps_its_count_of_work_items_and_gains_no_brackets states the reverse of S-0198: rename it test_a_feature_of_the_backlog_lists_its_work_items_in_brackets and expect '  F-0001  [1 W]  a feature title'); tests/functional/test_status_completed_count.py (test_status_lists_the_feature_in_backlog_with_its_count); tests/functional/test_start_feature.py; tests/functional/test_amend_parent.py; tests/functional/test_amend_feature.py; tests/functional/test_reorder_feature.py; tests/functional/test_status_feature_bucket.py; tests/functional/test_status_features.py; tests/status/text/test_status_top.py; tests/status/text/test_status_features.py; tests/status/text/test_status_next.py; tests/status/text/test_status_waits.py. A Feature in progress, blocked or completed keeps its line in every file: change only a Feature listed under the Backlog heading. Run tests/status, tests/item and tests/functional whole; a failure in a file not named here: stop and say which. Out of bounds: every other file under src/, README.md, docs/."
+description = "One renderer, no switch between status and frame, no new enum. Source: src/flowgraph/status/feature_lines.py only. In feature_lines (find the `progress` computation by the string '/{feature.held} W') a Feature whose bucket is BACKLOG_BUCKET writes f'[{feature.held} W]  ', or '[]  ' when feature.held is 0; a Feature in progress keeps f'{completed}/{held} W  ', a completed one no count; update the docstring of feature_lines. The JSON of status, the configuration and the other renderers are untouched. The frame of watch and fgraph context print this same text (OBSERVED: watch_item and context/read.py call status_text / status_item). New test tests/status/text/test_status_feature_count.py (pytestmark = pytest.mark.view), RED first, on status_text: FeatureRow('F-0001', 'a feature', 'backlog', 0, 2) second line == '  F-0001  [2 W]  a feature'; held 0 gives '  F-0001  []  a feature'; FeatureRow('F-0001', 'a feature', 'in-progress', 0, 2) keeps '0/2 W' (guard); a work item in Backlog stays '  S-0001  []  title' (guard). Remove the XFAIL constant and marks of tests/functional/test_status_backlog_count.py, leaving its guards. Existing tests rewritten, each only where a Feature of the Backlog is listed (14 files, from a grep of 'F-[0-9]{4}  [0-9]+/[0-9]+ W' read for the heading above each hit): tests/item/test_status_features.py; tests/functional/test_status_task_count.py (test_a_feature_keeps_its_count_of_work_items_and_gains_no_brackets states the reverse of S-0198: rename it test_a_feature_of_the_backlog_lists_its_work_items_in_brackets and expect '  F-0001  [1 W]  a feature title'); tests/functional/test_status_completed_count.py (test_status_lists_the_feature_in_backlog_with_its_count); tests/functional/test_start_feature.py; tests/functional/test_amend_parent.py; tests/functional/test_amend_feature.py; tests/functional/test_reorder_feature.py; tests/functional/test_status_feature_bucket.py; tests/functional/test_status_features.py; tests/status/text/test_status_top.py; tests/status/text/test_status_features.py; tests/status/text/test_status_next.py; tests/status/text/test_status_waits.py; tests/status/text/test_status_completed_under.py (test_a_feature_in_backlog_lists_its_work_items_on_no_line expects   F-0001  [2 W]  a feature title, widened on the word of the developer of 2026-12-05). A Feature in progress, blocked or completed keeps its line in every file: change only a Feature listed under the Backlog heading. Run tests/status, tests/item and tests/functional whole; a failure in a file not named here: stop and say which. Out of bounds: every other file under src/, README.md, docs/."
 check = "test -f tests/status/text/test_status_feature_count.py && uv run pytest tests/status tests/item tests/functional -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_status_backlog_count.py && make lines && uv run pyright"
 expected_output = "changed: feature_lines of src/flowgraph/status/feature_lines.py writes '[n W]' (or '[]' for none) in place of the progress of a Feature whose bucket is backlog, for fgraph status, a frame of fgraph watch and fgraph context alike; created: tests/status/text/test_status_feature_count.py states it; no xfail mark is left in tests/functional/test_status_backlog_count.py; the 13 existing test files that read a Feature of the Backlog hold [n W]"
 created = 2026-12-04 17:45:20+00:00
+started = 2026-12-05 11:39:23+00:00
+completed = 2026-12-05 12:34:48+00:00
+commit = "c4475b8cdb70a24dbc390ac237151af93b025935"
 
 [[tasks]]
 id = "T-1105"
-state = "backlog"
+state = "completed"
 title = "Change docs/reference.md and docs/domain-model.md to say a Feature of the Backlog reads [n W] in status and in a frame"
 description = "Two files, prose and three examples, plain ASCII. In docs/reference.md find by grep 'F-0001  0/1 W  Raise the kinds' the example after `fgraph status --backlog` under 'backlog (2)' (the next example of a Feature under in-progress or `!` keeps 0/1 W) and write '#   F-0001  [1 W]  Raise the kinds ...'; in the reorder examples (grep 'fgraph reorder S-0002 --before F-0001' and 'fgraph reorder F-0001 --before S-0002') both '#   F-0001  0/2 W' lines under 'backlog (2)' become '#   F-0001  [2 W]'. In the paragraph that begins 'The progress, `0/1 W`' say: a Feature of the Backlog reads [n W], n the work items it holds, [] when it holds none, and a Feature in progress n/m W, the work items completed of all it holds. Keep 'a Feature of the Backlog reads [n W]' whole on one line in both files. In docs/domain-model.md add one sentence with it to the bullet that begins 'fgraph status lists a Feature inside its bucket' and to the bullet that begins 'The progress of a Feature is derived', naming S-0198 and the developer's request of 2026-12-01 (fgraph watch, the Backlog, just show [] and W/T, not 0/3 W), extended to fgraph status by the decision of 2026-12-04. Out of bounds: every file but these two."
 check = "grep -qF 'F-0001  [1 W]  Raise the kinds' docs/reference.md && grep -qF 'F-0001  [2 W]  Raise the kinds' docs/reference.md && grep -qF 'a Feature of the Backlog reads [n W]' docs/reference.md && grep -qF 'a Feature of the Backlog reads [n W]' docs/domain-model.md"
 expected_output = "changed: docs/reference.md, the three examples of a Feature in the Backlog read '#   F-0001  [1 W]' and '[2 W]' and the paragraph under the first says a Feature of the Backlog reads [n W], n the work items it holds, and one in progress n/m W; changed: docs/domain-model.md, the bullet 'fgraph status lists a Feature inside its bucket' and the bullet on the progress of a Feature say the same, naming S-0198"
 created = 2026-12-04 17:45:22+00:00
+started = 2026-12-05 12:34:53+00:00
+completed = 2026-12-05 13:03:44+00:00
+commit = "078f371b3942cceb345c6bb4d78600ee5c116acb"
+
+[[tasks]]
+id = "T-1159"
+state = "completed"
+title = "Wrap tests/functional/test_status_backlog_count.py to the line limit -> ruff check and ruff format pass on it"
+description = "Changes tests/functional/test_status_backlog_count.py only, formatting alone: wrap the def line of test_no_line_of_a_feature_of_the_backlog_shows_progress as ruff format writes it. Filed on the word of the developer of 2026-12-05 (task) in place of widening T-1105, so the output of T-1103, closed, is reopened by a Task of its own; the long line came in with T-1103 and was first linted by make check before the commit of T-1105 (found by lane haiku-s0198). Out of bounds: every other file."
+check = "uv run ruff check tests/functional/test_status_backlog_count.py && uv run ruff format --check tests/functional/test_status_backlog_count.py"
+expected_output = "changed: tests/functional/test_status_backlog_count.py, the signature of test_no_line_of_a_feature_of_the_backlog_shows_progress wrapped over three lines, so ruff check (E501, 101 > 100 on line 84) and ruff format --check pass on the file; no test text or assert changes"
+created = 2026-12-05 13:03:08+00:00
+started = 2026-12-05 13:03:46+00:00
+completed = 2026-12-05 13:23:07+00:00
+commit = "58f752d05edad365c030d337df65b93ab120e044"
 
 [[knowledge]]
 kind = "finding"
@@ -66,3 +89,18 @@ supersedes = [
     "S-0198#1",
     "S-0198#2",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "Widened on the word of the developer of 2026-12-05 (widen): T-1104 also changes tests/status/text/test_status_completed_under.py, whose test_a_feature_in_backlog_lists_its_work_items_on_no_line asserts the old '  F-0001  1/2 W' for a Feature of the Backlog and fails under the change (found by lane haiku-s0198); its expected line becomes '  F-0001  [2 W]  a feature title'. The check of T-1104 is unchanged."
+noted = 2026-12-05 12:07:01+00:00
+
+[[progress]]
+text = "red: exit 1 (pytest --runxfail: 4 failed on '  F-0001  [2 W]  a feature title' and '0/2 W' in the Feature line; 3 guards passed)"
+noted = 2026-12-05 11:39:17+00:00
+task = "T-1103"
+
+[[progress]]
+text = "red: exit 1 (ruff check: E501 101 > 100 on line 84 of the restored file)"
+noted = 2026-12-05 13:03:53+00:00
+task = "T-1159"

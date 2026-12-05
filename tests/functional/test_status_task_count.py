@@ -114,9 +114,9 @@ def test_a_line_that_waits_keeps_its_mark_and_its_words(tmp_path: Path) -> None:
     assert listed.out.splitlines()[2:4] == ["~ S-0002  []  title 2", "  depends on S-0001"]
 
 
-def test_a_feature_keeps_its_count_of_work_items_and_gains_no_brackets(tmp_path: Path) -> None:
+def test_a_feature_of_the_backlog_lists_its_work_items_in_brackets(tmp_path: Path) -> None:
     listed = after(tmp_path, UNDER, ["status"])
-    assert "  F-0001  0/1 W  a feature title" in listed.out.splitlines()
+    assert "  F-0001  [1 W]  a feature title" in listed.out.splitlines()
 
 
 def test_a_started_work_item_reads_as_before(tmp_path: Path) -> None:

@@ -71,3 +71,8 @@ task = "T-1137"
 text = "red: exit 2 (tests/term/test_term_delete.py and test_term_remove.py failed at collection on the missing delete_term and across.term_remove; the check fails on `! grep -q xfail`)"
 noted = 2026-12-05 06:29:09+00:00
 task = "T-1138"
+
+[[progress]]
+text = "red: exit 1 (no 'fgraph remove NAME --reason' in docs/reference.md)"
+noted = 2026-12-05 06:48:02+00:00
+task = "T-1139"

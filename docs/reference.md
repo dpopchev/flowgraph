@@ -2639,16 +2639,17 @@ is on no line of its own:
 ```sh
 fgraph status --backlog
 # backlog (2)
-#   F-0001  0/1 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#   F-0001  [1 W]  Raise the kinds of work a project tracks with fgraph from 1 to 5
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
 # in-progress (0)
 # completed (0)
 ```
 
-The progress, `0/1 W`, is the work items of the Feature completed of all it
-holds: one of three completed reads `1/3 W`, so two are still to be done. A
-removed work item is counted in neither number, and a Feature without a work
-item reads `0/0 W`. A Feature under Completed is listed with its commit and no
+The count of a Feature: a Feature of the Backlog reads [n W], n the work items
+it holds, [] when it holds none. A Feature in progress reads `n/m W`, the work
+items of the Feature completed of all it holds, so one of three completed reads
+`1/3 W`, and two are still to be done. A removed work item is counted in
+neither number. A Feature under Completed is listed with its commit and no
 count of its work items.
 
 A Feature holds a place of its own in the Backlog: it joins the end when it
@@ -3115,7 +3116,7 @@ fgraph reorder S-0002 --before F-0001
 fgraph status --backlog
 # backlog (2)
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-#   F-0001  0/2 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#   F-0001  [2 W]  Raise the kinds of work a project tracks with fgraph from 1 to 5
 # in-progress (0)
 # completed (0)
 
@@ -3124,7 +3125,7 @@ fgraph reorder F-0001 --before S-0002
 
 fgraph status --backlog
 # backlog (2)
-#   F-0001  0/2 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#   F-0001  [2 W]  Raise the kinds of work a project tracks with fgraph from 1 to 5
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
 # in-progress (0)
 # completed (0)

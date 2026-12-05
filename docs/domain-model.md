@@ -3162,8 +3162,8 @@ and its merge tool.
   question is not checked.
 - The Story, the Upkeep, the Bug and the Spike share one work item
   (`src/flowgraph/work_item/`): its state types (`WorkItem`,
-  `StartedWorkItem`, `CompletedWorkItem`, `RemovedWorkItem`), its moves, its
-  file and its commands. The kind -- its noun, the article before it, the
+  `StartedWorkItem`, `BlockedWorkItem`, `CompletedWorkItem`, `RemovedWorkItem`),
+  its moves, its file and its commands. The kind -- its noun, the article before it, the
   prefix of its ids and the form of criterion it takes -- is a value the id
   carries, so `Story` and `StartedUpkeep` are names of those types and a
   Story tells itself from an Upkeep by its id. A work item carries the

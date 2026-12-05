@@ -15,6 +15,11 @@ completed = 2026-12-05 15:48:57+00:00
 agent = "haiku-s0199"
 commit = "d3b56921"
 
+[verified]
+answer = "yes"
+text = "Run by haiku-s0199 on 2026-12-05 against main at a4e3ee66 (d3b56921, the merge of S-0199, its ancestor), in a throwaway record with S-0002 depending on S-0001 in the Backlog. fgraph status --backlog printed '~ S-0002  []  two' then '  -- depends on S-0001'; fgraph watch --backlog --count 1 printed the same lines under its head '0/2 W  2026-12-05 15:49:31+00:00'. No line reads '  depends on S-0001' without the dashes."
+on = 2026-12-05 15:49:42+00:00
+
 [criterion]
 given = "a record whose Backlog holds a work item that depends on another"
 when = "the developer runs fgraph status, or fgraph watch draws a frame"

@@ -31,3 +31,8 @@ noted = 2026-12-03 20:39:04+00:00
 kind = "decision"
 text = "The developer pasted the goal line on 2026-12-05 at 08:22Z: develop F-0042 until B-0073, B-0075, B-0070, B-0074 and B-0071 are completed, or stop after 8 hours; at most development.parallel = 3 lanes at once, U-0060 and S-0197 already holding two."
 noted = 2026-12-05 08:23:25+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "B-0075 gains T-1155 on 2026-12-05 on the word of the developer (extract, then agree): the move of the checks on main from src/flowgraph/development/scope.py to src/flowgraph/development/on_main.py, worked before T-1038, since scope.py is 249 lines and T-1038 needs about 10 more under the 250 of make lines."
+noted = 2026-12-05 09:17:45+00:00

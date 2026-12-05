@@ -36,3 +36,8 @@ noted = 2026-12-05 08:23:25+00:00
 kind = "deviation"
 text = "B-0075 gains T-1155 on 2026-12-05 on the word of the developer (extract, then agree): the move of the checks on main from src/flowgraph/development/scope.py to src/flowgraph/development/on_main.py, worked before T-1038, since scope.py is 249 lines and T-1038 needs about 10 more under the 250 of make lines."
 noted = 2026-12-05 09:17:45+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "B-0074 on 2026-12-05, on the word of the developer (replace): T-1031 removed, its check naming src/flowgraph/relation/read.py, moved to src/flowgraph/graph/read.py by b337a524 (U-0019); T-1156 added with the same work at the moved path; T-1032's description amended to the moved path."
+noted = 2026-12-05 09:33:07+00:00

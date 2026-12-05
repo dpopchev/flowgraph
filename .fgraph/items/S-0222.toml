@@ -1,0 +1,21 @@
+id = "S-0222"
+state = "backlog"
+title = "Raise the steps of done that fgraph show lists for a completed work item from none to six: merged, tests, record, tagged, pushed, installed"
+description = "The view of F-0044: one place that answers whether a work item is done, read from the record, git and the configuration, writing nothing. Waits for S-0221, whose install is the last step it lists."
+parent = "F-0044"
+realizes = 3
+about = [
+    "delivery",
+    "completed",
+    "closing",
+]
+complexity = "medium"
+created = 2026-12-05 15:41:39+00:00
+depends_on = [
+    "S-0221",
+]
+
+[criterion]
+given = "a completed work item of a repository of fgraph, landed on main"
+when = "the developer runs fgraph show of the work item"
+then = "it lists the six steps of done, each yes, no or off as the configuration and git say: merged with its commit, tests by the gate, record by its Tasks and its verify answer, tagged with the first v* tag that holds its commit, pushed, installed"

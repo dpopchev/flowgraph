@@ -58,3 +58,8 @@ mark = "open"
 text = "red: exit 1 (--runxfail: 7 failed, 5 passed)"
 noted = 2026-12-05 06:38:50+00:00
 task = "T-1131"
+
+[[progress]]
+text = "red: exit 1 (tests/graph/test_rule_parts.py: collection error, no flowgraph.graph.rules)"
+noted = 2026-12-05 06:39:36+00:00
+task = "T-1132"

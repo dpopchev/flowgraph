@@ -1,5 +1,5 @@
 id = "B-0080"
-state = "started"
+state = "completed"
 title = "Cut the work item files holding no Task that fgraph reads with a raw NoTaskError, not a refusal naming the file, from every one to none"
 about = [
     "work-item",
@@ -9,8 +9,15 @@ about = [
 complexity = "low"
 created = 2026-12-04 08:27:44+00:00
 started = 2026-12-05 06:03:33+00:00
+completed = 2026-12-05 06:29:06+00:00
 agent = "haiku-b0080"
+commit = "40a5809b"
 filed_during = "U-0037"
+
+[verified]
+answer = "yes"
+text = "Run on main at 25d472d4 (after the landing 40a5809b) on 2026-12-05 by subagent haiku-b0080: uv run pytest tests/work_item/test_work_item_file.py printed 28 passed, among them the test that read_work_item of a started file whose tasks were emptied raises WorkItemFileError naming CH-0001.toml, as the expected asks of the read. Seen beside it, not part of this expected: in a throwaway record, fgraph show S-0001 of a started Story whose [[tasks]] were cut from its file exited 0 and printed it with Tasks (0), with no refusal -- show reads the file by another path than read_work_item; filed apart as B-0089."
+on = 2026-12-05 06:30:16+00:00
 
 [criterion]
 observed = "a started, blocked or completed work item file holding no Task, read on main at 90178b12, raises NoTaskError 'S-0001 has no Task to start with', not WorkItemFileError naming the file: the except list of read_work_item (src/flowgraph/work_item/file.py:181-195) lacks NoTaskError, while a file with two started Tasks is refused naming the file (found by read-only subagent opus-u0037 on 2026-12-04)"
@@ -18,24 +25,45 @@ expected = "the read refuses such a file with WorkItemFileError naming the file,
 
 [[tasks]]
 id = "T-1068"
-state = "backlog"
+state = "completed"
 title = "Add a test to tests/work_item/test_work_item_file.py for a started file holding no Task -> its refusal naming the file, under a strict xfail"
 description = "One file: tests/work_item/test_work_item_file.py (232 lines), no source change. Model: test_a_completed_file_that_holds_a_task_in_backlog_is_refused_naming_it (grep -n 'holds_a_task_in_backlog' tests/work_item/test_work_item_file.py): write_work_item(tmp_path, HALF), read the file with tomllib, set held['tasks'] = [], write it back with tomli_w. Test: with pytest.raises(WorkItemFileError, match=r'CH-0001\\.toml holds no Chore'): read_work_item(tmp_path, make_work_item_id(CHORE, 1)); one assert (the raises). XFAIL = pytest.mark.xfail(strict=True, reason='B-0080: a file holding no Task is read with a NoTaskError, not a refusal naming the file'), written as @XFAIL on that test; the module's pytestmark stays edge. Red first: before the change the check exits 1 on its grep; under --runxfail the test fails on NoTaskError raised, not WorkItemFileError (if it fails on another error, stop and say which). Existing tests: the others stay and pass. Out of bounds: every file under src/, every other test, the docs."
 check = "uv run pytest tests/work_item/test_work_item_file.py -q -p no:cacheprovider && grep -q xfail tests/work_item/test_work_item_file.py"
 expected_output = "changed: tests/work_item/test_work_item_file.py states that read_work_item of a file of a started Chore whose tasks were emptied raises WorkItemFileError matching CH-0001.toml holds no Chore; the test carries a strict xfail naming B-0080"
 created = 2026-12-04 17:40:53+00:00
+started = 2026-12-05 06:03:52+00:00
+completed = 2026-12-05 06:04:36+00:00
+commit = "31449d2ed78fa3040756f429939f6bde086bee2e"
 
 [[tasks]]
 id = "T-1069"
-state = "backlog"
+state = "completed"
 title = "Add NoTaskError to the except list of read_work_item in src/flowgraph/work_item/file.py -> a file holding no Task is refused naming the file"
 description = "Two files. src/flowgraph/work_item/file.py (215 lines): import NoTaskError with the other names of its line from flowgraph.task (grep -n 'from flowgraph.task import' finds it; NoTaskError is exported by flowgraph/task/__init__.py), add NoTaskError to the except tuple of read_work_item (grep -n 'except (' src/flowgraph/work_item/file.py), and add 'a started, blocked or completed file that holds no Task' to the list of refusals in its docstring. tests/work_item/test_work_item_file.py: remove XFAIL and its mark. Red first: remove the mark, see the test fail on NoTaskError, then add the name. The message keeps the form of the neighbours, so no other test changes; if one fails, stop and say which. Out of bounds: src/flowgraph/work_item/primitives.py, src/flowgraph/task/, src/flowgraph/parser/refusals.py, every other file, the docs."
 check = "uv run pytest tests/work_item tests/functional/test_file_refused.py tests/functional/test_about_file_refused.py -q -p no:cacheprovider && ! grep -q xfail tests/work_item/test_work_item_file.py && grep -q NoTaskError src/flowgraph/work_item/file.py && make lines && uv run pyright"
 expected_output = "changed: read_work_item of src/flowgraph/work_item/file.py translates NoTaskError into WorkItemFileError '<path> holds no <noun>: <error>' as it does TaskInProgressError; its docstring lists a file holding no Task among the refusals; no xfail mark is left in tests/work_item/test_work_item_file.py"
 created = 2026-12-04 17:40:54+00:00
+started = 2026-12-05 06:04:41+00:00
+completed = 2026-12-05 06:28:49+00:00
+commit = "fe909c6d46ec19f6fe1dadb631614b1930614501"
 
 [[knowledge]]
 kind = "finding"
 text = "First-draft Tasks B-0080, B-0080, drafted on 2026-12-04 by read-only subagent sonnet-b0083 on the word of the developer of 2026-12-04 (populate first draft tasks), filed as drafted and not reviewed: reviewed before the lane of B-0080 starts. Complexity proposed by the draft: low. Assumptions of the draft, each for the developer to keep or change: (1) A started, blocked or completed file holding no Task can be written by editing a file made by write_work_item (held['tasks'] = []) and reaches item_held; if read_named (grep -n 'def read_named' src/flowgraph/work_item/) refuses such a file earlier in other words, the lane stops and says so. (2) The refusal wanted is WorkItemFileError with the same words as the neighbouring ones, '<path> holds no <noun>: <error>', the error being the NoTaskError text 'S-0001 has no Task to start with'. Stale in the item against main on 2026-12-04: (1) The item cites src/flowgraph/work_item/file.py:181-195; on main the except list of read_work_item is at file.py:180-197 (grep -n 'def read_work_item(' src/flowgraph/work_item/file.py) and still lacks NoTaskError (OBSERVED: it lists AgentError, TaskInProgressError, CriterionError, DecisionError, FeatureIdError, RealizesError, CommitError, WorkItemIdError, RelationError, EmptyPartError, GuardError, TaskIdError, TaskNotFoundError). The read is item_held of src/flowgraph/work_item/primitives.py:170, whose docstring says it raises NoTaskError (raised from make_started_tasks, src/flowgraph/task/list.py:53). (2) 'raw NoTaskError' is not a traceback: NoTaskError is in the REFUSED tuple of src/flowgraph/parser/refusals.py, so a command prints one fgraph: error: line, without the file; the defect is that the line does not name the file. (3) A second caller of item_held, write_work_item's read-back at src/flowgraph/work_item/file.py:213, compares and does not translate; it is not part of the item."
 noted = 2026-12-04 17:40:56+00:00
 mark = "open"
+
+[[progress]]
+text = "red: exit 1 -- under --runxfail the test fails on NoTaskError ('CH-0001 has no Task to start with', src/flowgraph/task/list.py:53), not WorkItemFileError"
+noted = 2026-12-05 06:04:14+00:00
+task = "T-1068"
+
+[[progress]]
+text = "red: exit 1 -- xfail mark removed; the test fails on NoTaskError ('CH-0001 has no Task to start with'), 1 failed, 690 passed in the work_item and refusal tests"
+noted = 2026-12-05 06:05:01+00:00
+task = "T-1069"
+
+[[progress]]
+text = "green: exit 0 -- 691 passed in the work_item and refusal tests; make lines OK; pyright 0 errors"
+noted = 2026-12-05 06:06:29+00:00
+task = "T-1069"

@@ -12,3 +12,8 @@ filed_during = "B-0078"
 [criterion]
 observed = "on main on 2026-12-04, with B-0078 started, fgraph start B-0083 --agent haiku-b0083 refused 'B-0083 cannot start: its Tasks name tests/functional/test_brief_commit_agree.py, which the Tasks of B-0078, started, name too: land B-0078 first', while no Task of B-0078 names test_brief_commit_agree.py (fgraph brief B-0078 read by the coordinator); the file both name is likely tests/functional/test_brief_not_named.py (T-1061 runs it, T-1067 names it as a model), not traced"
 expected = "the refusal names a file that the Tasks of both work items name"
+
+[[knowledge]]
+kind = "finding"
+text = "A second case, met by the coordinator on 2026-12-05: fgraph start B-0082 --agent haiku-b0082 was refused 'B-0082 cannot start: its Tasks name src/flowgraph/about/text.py, which the Tasks of S-0197, started, name too: land S-0197 first', while T-1063 of B-0082 changes README.md alone and names no file under src/ but in its Out of bounds sentence ('every file under src/ and tests/') and in the README rows it quotes ('| `about/`' as the anchor of the table). The judge of a shared file seems to read words of a Task beyond the files it changes, the Out of bounds part included; not traced."
+noted = 2026-12-05 06:29:43+00:00

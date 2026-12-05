@@ -379,11 +379,11 @@ of work item. The developer said so on 2026-11-21.
   number, then a Feature by number.
 - A work item that leaves the Backlog leaves the queue with it, and so does a
   Feature: the other buckets are not listed by the queue.
-- `fgraph status` counts every work item that can start now, within
-  `[development] parallel` (S-0110, which takes over S-0108 and replaces the
-  reading of S-0086 that marked the next to start alone). The text marks no such
-  line: a line of the Backlog that can start carries none, `[N T]` telling a
-  planned line and `[]` one that is not, and which lines can start is read from
+- `fgraph status` counts every work item that can start now,
+  within `[development] parallel` and `limits.started` (S-0205; S-0110, which
+  takes over S-0108 and replaces the reading of S-0086 that marked the next to
+  start alone). The text marks no such line: a line of the Backlog that can
+  start carries none, `[N T]` telling a planned line and `[]` one that is not, and which lines can start is read from
   `can_start` of the JSON, from the more-line and from `fgraph start` with no id.
   The developer dropped the mark of a line that can start, the equals sign, on
   2026-11-24 (S-0152). The places are
@@ -513,7 +513,8 @@ of work item. The developer said so on 2026-11-21.
   its own, so the line ends with its title, and the JSON does not change. Under a Feature the
   same two lines stand two columns further in. It is not
   marked `@`, whatever its Tasks, and it takes a place of
-  `development.parallel` in the places that can start, as a started one does.
+  `development.parallel` in the places that can start, as a started one does,
+  and is not counted against `limits.started`.
 - Under a work item of InProgress `fgraph status` lists each Task of it being
   worked, the developer's decision of 2026-11-21, after board 1's watch: the
   started Task as `    => T-0001  <title>`, and a blocked one as
@@ -3164,8 +3165,8 @@ and its merge tool.
   question is not checked.
 - The Story, the Upkeep, the Bug and the Spike share one work item
   (`src/flowgraph/work_item/`): its state types (`WorkItem`,
-  `StartedWorkItem`, `CompletedWorkItem`, `RemovedWorkItem`), its moves, its
-  file and its commands. The kind -- its noun, the article before it, the
+  `StartedWorkItem`, `BlockedWorkItem`, `CompletedWorkItem`, `RemovedWorkItem`),
+  its moves, its file and its commands. The kind -- its noun, the article before it, the
   prefix of its ids and the form of criterion it takes -- is a value the id
   carries, so `Story` and `StartedUpkeep` are names of those types and a
   Story tells itself from an Upkeep by its id. A work item carries the
@@ -3362,8 +3363,11 @@ and its merge tool.
   it before `main` moves. `fgraph remove F-0001` is the way out of a Feature
   whose criteria were not met, as `fgraph complete F-0001` is of one whose
   were (S-0125).
-- The Feature is saved before the work item, and on `main`: the file of a
-  Feature is no file of the branch of a work item (below). A work item
+- The work item is saved before the Feature, and on `main`: `complete_item`
+  saves the work item alone, `reacted` of `src/flowgraph/command/react.py` then
+  saves the Feature, and a refused save of the Feature puts every file of the
+  record back with `store.restore_files()` and raises; the file of a Feature is
+  no file of the branch of a work item (below). A work item
   completes on `main` alone, as it starts there (B-0014): `fgraph complete`
   of a work item run on its branch, or on any branch but `main`, is refused
   with exit 2 and nothing written, `S-0002 completes on main, in <checkout>:
@@ -3731,8 +3735,10 @@ development too.
   line, exit 2, nothing written: `S-0003 cannot start: limits.started = 2,
   started already: S-0001, S-0002` and `S-0002 cannot be handed to sonnet-a1:
   limits.agent = 1, held already: S-0001`. An unblock is not checked, and
-  `fgraph status` counts what can start by `development.parallel` alone. The
-  model is `Limits` of `src/flowgraph/record/limits.py` and the checks are
+  `fgraph status` and `fgraph watch` count what can start
+  by `development.parallel` and `limits.started`, a blocked work item not
+  counted, and never read `limits.agent` (S-0205). The model is `Limits` of
+  `src/flowgraph/record/limits.py` and the checks are
   `src/flowgraph/development/limits.py` (S-0191).
 - With the development on and `parallel` set, the start of a work item in
   Backlog is refused with exit 2, nothing written and no branch made, when
@@ -3763,7 +3769,7 @@ development too.
   test file a started work item names.
   The start of a Feature, which starts one work item, is refused the same
   way, naming the Feature (Persistence). `fgraph status` counts as able to
-  start now only as many work items as `parallel` leaves places for (Order).
+  start now only as many work items as `parallel` and `limits.started` leave places for (Order).
 - The start of a Task is neither counted nor limited by `parallel`: a work
   item has one started Task at a time whatever the key. A work item that is
   not in Backlog is left to the start, which refuses it for its own state.

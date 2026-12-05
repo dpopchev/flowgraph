@@ -22,3 +22,8 @@ noted = 2026-12-05 06:29:43+00:00
 kind = "finding"
 text = "A third case, met by the coordinator on 2026-12-05: fgraph start U-0061 --agent haiku-u0061 was refused 'U-0061 cannot start: its Tasks name tests/about/test_about_text.py, which the Tasks of S-0197, started, name too: land S-0197 first', while its one Task T-1074 names tests/development/branch/test_branch.py and tests/work_item/test_slug.py (and src/flowgraph/work_item/slug.py in its title) and no file under tests/about. A bare name in a Task of S-0197 (T-1081 lists test_about_text.py under tests/about/ as the first of a run of bare names) may be matched against a name in U-0061 by its basename, or the judge reads another text; not traced."
 noted = 2026-12-05 08:10:57+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "A fourth case and a likely cause, INFERRED by the coordinator on 2026-12-05 from the four refusals, not traced in the code: fgraph start Q-0007 was refused 'its Tasks name src/flowgraph/about/text.py, which the Tasks of S-0197, started, name too', while T-1102 changes no tracked file. Each refused Task names a folder before its Out of bounds part, and a file of S-0197 lies under it: T-1063 of B-0082 'subpackage of src/flowgraph/' (S-0197 names src/flowgraph/about/text.py), T-1102 of Q-0007 'src/flowgraph' (the same file), T-1074 of U-0061 'no __init__.py in tests/' (S-0197 names tests/about/test_about_text.py). The judge of a shared file seems to read a folder named in prose as naming every file under it (the folder rule of the brief), so a Task that only mentions src/flowgraph or tests/ cannot start beside any started item. Smallest experiment: amend a Backlog Task to drop the folder mention and start it again."
+noted = 2026-12-05 08:13:19+00:00

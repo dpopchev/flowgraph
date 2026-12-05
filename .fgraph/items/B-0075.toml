@@ -1,5 +1,5 @@
 id = "B-0075"
-state = "started"
+state = "completed"
 title = "Cut the findings a lane is told to file with fgraph add from its wi/ branch, which fgraph refuses there, from every one to none"
 description = "Filed by the coordinator from the hand-back of sonnet-s0181 on 2026-12-03. The lane instructions live outside this repository (the fgraph skill and agents/lane.md of ~/.claude); this Bug is the fgraph side. Its Tasks are written when it is ordered."
 parent = "F-0042"
@@ -11,7 +11,9 @@ about = [
 complexity = "low"
 created = 2026-12-03 10:09:49+00:00
 started = 2026-12-05 09:05:30+00:00
+completed = 2026-12-05 09:55:38+00:00
 agent = "sonnet-b0075"
+commit = "b13f2ee1"
 filed_during = "S-0181"
 
 [criterion]

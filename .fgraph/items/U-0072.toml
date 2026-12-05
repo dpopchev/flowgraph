@@ -1,0 +1,16 @@
+id = "U-0072"
+state = "backlog"
+title = "Raise the guard of tests/functional/test_status_more_lines.py that reads the words of the Backlog heading from none to one"
+description = "Found by lane haiku-s0202 on 2026-12-05: the draft of T-1112 said not to spell the heading words, since S-0200 was to change them; S-0200 landed first, so the words are known now."
+about = [
+    "backlog",
+    "frame",
+]
+complexity = "low"
+created = 2026-12-05 17:19:47+00:00
+filed_during = "S-0202"
+
+[criterion]
+given = "main after S-0202, whose guard test_the_first_line_is_the_heading_of_the_backlog checks only that the first line is not empty and not indented"
+when = "the developer runs uv run pytest tests/functional/test_status_more_lines.py"
+then = "the guard still passes and holds the first line of status and of a frame to start with 'Backlog (', so a heading that loses its word fails it"

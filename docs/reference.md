@@ -422,17 +422,33 @@ fgraph graph --format json
 #       "about": [
 #         "gate"
 #       ],
-#       "governs": []
+#       "governs": [],
+#       "ref": "S-0001#1"
 #     }
 #   ]
 # }
 ```
+
+The document also joins the rules to the files: a live line that governs is a node of
+kind `line` under its ref, each file it governs a node of kind `file`, with the edges
+`governs` (a line to a file) and `names` (a Task to a file it names, read as `fgraph
+brief` reads it); a superseded line gives none, and the terms the rules of a file reach
+are read with `fgraph about FILE --through` (S-0214).
 
 Another tool asks the document what the record does not list in one view. With
 `jq`, the work items about the term `gate`:
 
 ```sh
 fgraph graph | jq -r '.edges[] | select(.kind == "about" and .to == "gate") | .from'
+# S-0001
+```
+
+From a rule to the work items whose Tasks name the files it governs:
+
+```sh
+fgraph graph | jq -r '. as $g | $g.edges[] | select(.kind == "governs") | .to as $file
+  | $g.edges[] | select(.kind == "names" and .to == $file) | .from as $task
+  | $g.edges[] | select(.kind == "task of" and .from == $task) | .to'
 # S-0001
 ```
 

@@ -31,13 +31,15 @@ commit = "61e7f0573f5f8bf9cb72a049ffd74922306d5933"
 
 [[tasks]]
 id = "T-1132"
-state = "started"
+state = "completed"
 title = "Add src/flowgraph/graph/rules.py and wire it into the document of fgraph graph -> the live lines, the files they govern and the Tasks that name them joined in the graph"
 description = "Three files of source, one of test. Red first: the unit file fails on the missing module, then a typed stub, then the code. (1) src/flowgraph/graph/rules.py (new, about 70 lines): rule_parts(entries: Sequence[KnowledgeEntry], rows: Mapping[WorkItemId, WorkItemRow]) -> tuple[list[Node], list[Edge]], pure: for each entry with a ref and a governs, a node (ref, 'line', text, None) and per path an edge ('governs', ref, path); a node (path, 'file', path, None) once per distinct path; for each Task of each row, each path of the governed ones that named_paths of flowgraph.brief.model returns for [task] gives an edge ('names', task.id, path). rules.py does not import graph/view.py (view.py imports rules.py, so the other way would close a module cycle): it writes the node as dict[str, str | None] and the edge as tuple[str, str, str], the same shapes as Node and Edge. The live entries are live_entries(collected(store)) of across/knowledge_list.py, read once in graph_text; no second statement of live. (2) src/flowgraph/graph/view.py (174 lines): EDGES += ('governs', 'names'); _line adds 'ref': entry.ref or None as its last key; graph_text appends rule_parts to nodes and edges (rows from rows_by_id(store)); update the module docstring in one sentence. (3) tests/graph/test_rule_parts.py (new, pytestmark = pytest.mark.model, one assert each): the node, the file node once for two lines on one path, the governs edge, the names edge, no edge for a Task that names nothing, none for an entry with no governs, none for an entry with no ref. Say wc -l of view.py and rules.py after. Out of bounds: src/flowgraph/graph/read.py, nodes_and_edges, every other module and test."
 check = "test -f tests/graph/test_rule_parts.py && uv run pytest tests/graph tests/relation tests/functional/test_graph_rules.py tests/functional/test_graph_json.py tests/functional/test_graph_task_state.py tests/test_subpackage_imports.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_graph_rules.py && grep -q 'rule_parts' src/flowgraph/graph/view.py && make lines && uv run pyright"
 expected_output = "created: src/flowgraph/graph/rules.py holds rule_parts(entries, rows), the nodes of kind line and file and the edges governs and names of the live lines that govern, and tests/graph/test_rule_parts.py states it; changed: EDGES of src/flowgraph/graph/view.py lists governs and names after about, _line writes ref, and graph_text adds rule_parts of the live entries to the nodes and edges it prints, the nodes still sorted by id; nodes_and_edges is as it was; no xfail mark is left in tests/functional/test_graph_rules.py; every key of the document before is kept"
 created = 2026-12-04 18:36:13+00:00
 started = 2026-12-05 06:39:08+00:00
+completed = 2026-12-05 06:43:31+00:00
+commit = "dce03768b95a46e3e1a0f1bca00bea9f3b7d47f4"
 
 [[tasks]]
 id = "T-1133"

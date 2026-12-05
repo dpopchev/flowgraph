@@ -16,8 +16,6 @@ import pytest
 
 pytestmark = pytest.mark.functional
 
-RED_TOOL = pytest.mark.xfail(strict=True, reason="S-0211: the tool terms gives the JSON list")
-
 SCRIPT = (
     ("add", "term", "invoice", "--means", "a bill issued to a customer for goods or services"),
     ("add", "term", "credit-note", "--means", "an invoice that refunds an earlier one"),
@@ -184,7 +182,6 @@ def test_another_format_is_refused_in_one_line(record: Record) -> None:
     assert (refused.status, refused.err.splitlines()[-1:]) == (2, [REFUSAL])
 
 
-@RED_TOOL
 def test_the_tool_terms_gives_the_same_json(session: Outcome, record: Record) -> None:
     text = record.cli("terms", "--format", "json").out
     assert result(session, 1).get("content", [{}])[0].get("text") == text

@@ -114,8 +114,8 @@ def within(store: Store, find_scope: FindScope, find_worktree: FindItemWorktree)
     """The store that saves within the scope found when it saves; its reads are as they were.
 
     On the branch of a work item a save of another work item, of the queue, of a Feature, of a
-    term (refused as related when the record holds it, else as added) or of the settings raises
-    OutOfScopeError and writes nothing. On any other branch so
+    term (refused as related when the record holds it, else as added), a term removed or the
+    settings raises OutOfScopeError and writes nothing. On any other branch so
     does a Task write of a started work item that has a worktree: the save of a started work
     item that was started already. The scope and the worktree are asked for only at a save.
     """
@@ -152,6 +152,12 @@ def within(store: Store, find_scope: FindScope, find_worktree: FindItemWorktree)
             raise OutOfScopeError(f"{term.name} is not {what} here: {_alone(scope)}")
         store.terms.save_term(term)
 
+    def delete_term(name: str) -> None:
+        scope = find_scope()
+        if scope is not None:
+            raise OutOfScopeError(f"{name} is not removed here: {_alone(scope)}")
+        store.terms.delete_term(name)
+
     def save_settings(settings: Settings) -> None:
         scope = find_scope()
         if scope is not None:
@@ -159,7 +165,7 @@ def within(store: Store, find_scope: FindScope, find_worktree: FindItemWorktree)
         store.save_settings(settings)
 
     features = replace(store.features, save_feature=save_feature)
-    terms = replace(store.terms, save_term=save_term)
+    terms = replace(store.terms, save_term=save_term, delete_term=delete_term)
     return replace(
         store,
         save_work_item=save_work_item,

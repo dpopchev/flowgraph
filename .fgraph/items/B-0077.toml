@@ -18,6 +18,11 @@ progress = [
 ]
 filed_during = "U-0038"
 
+[verified]
+answer = "yes"
+text = "Run on main at ecfb68a6 (after the landing d88cf772) on 2026-12-05 by subagent haiku-b0077: grep -n 'saved before the' docs/domain-model.md finds one line, 3362 '- The work item is saved before the Feature, and on `main`: `complete_item`', and 'The Feature is saved before the work item' occurs nowhere; the bullet says complete_item saves the work item alone, reacted of src/flowgraph/command/react.py then saves the Feature, and a refused save of the Feature puts every file back with store.restore_files() and raises. The code agrees: src/flowgraph/item/moves.py:202 store.save_work_item(done) alone; react.py reacted -> _completion_reacted -> _feature_completed, which saves the Feature at line 45 and on an exception calls store.restore_files() (line 47) and re-raises."
+on = 2026-12-05 06:34:32+00:00
+
 [criterion]
 observed = "on main after U-0038 the passage of docs/domain-model.md that begins The Feature is saved before the work item, and on main says the Feature is saved first (found by opus-u0038 near line 3326 on 2026-12-04, out of the scope of T-0821), while complete_item saves the completed work item alone and reacted of src/flowgraph/item/react.py then saves its Feature, restoring the files by store.restore_files() when that save is refused"
 expected = "the passage says the work item is saved first, the Feature second by reacted, and a refused save of the Feature restores the files"

@@ -1,4 +1,6 @@
-"""The criterion of the names of the buckets: fgraph prints them in kebab case, in text and in JSON.
+"""The criterion of the names of the buckets: the headings of status are words.
+
+The JSON of status and the other outputs name the buckets in kebab case.
 
 Run end to end on a record in a temporary directory with an item in each bucket, through the
 file adapters of the package with no git, each command one second after the one before it.
@@ -20,6 +22,7 @@ pytestmark = pytest.mark.functional
 START = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 NAMES = ["backlog", "in-progress", "completed", "removed"]
+HEADINGS = ["Backlog", "In Progress", "Completed", "Removed"]
 OLD = re.compile(r"\b(Backlog|InProgress|Completed|Removed)\b")
 
 EACH = [
@@ -42,7 +45,6 @@ EACH = [
 ]
 
 OUTPUTS = [
-    ["status", "--all"],
     ["status", "--all", "--format", "json"],
     ["show", "S-0002"],
     ["show", "S-0003"],
@@ -99,9 +101,11 @@ class TestStatus:
     def test_the_headings_of_status_are_the_four_names(self, tmp_path: Path) -> None:
         text = printed(tmp_path, ["status", "--all"])
         headings = [
-            line.rsplit(" ", 1)[0] for line in text.splitlines() if re.match(r"^\S+ \(\d+\)$", line)
+            line.rsplit(" ", 1)[0]
+            for line in text.splitlines()
+            if re.match(r"^[A-Za-z]+( [A-Za-z]+)? \(\d+\)$", line)
         ]
-        assert headings == NAMES
+        assert headings == HEADINGS
 
     def test_the_json_of_status_names_the_four_buckets(self, tmp_path: Path) -> None:
         buckets = json.loads(printed(tmp_path, ["status", "--all", "--format", "json"]))["buckets"]

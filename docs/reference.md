@@ -3273,7 +3273,9 @@ do the keys of the configuration.
 
 `fgraph watch` follows the record live: a frame opens with one line of its
 own, the work items of the record completed of those it holds and
-the time of the frame, then lists what `fgraph status` lists, for the buckets
+the time of the frame, and a second, `record: <path>`, the record it reads:
+the `.fgraph` the run reads, the record of main on main and that worktree's own
+in a worktree of a work item. Then it lists what `fgraph status` lists, for the buckets
 `watch.buckets` names; the line is cut to the width and counts toward the
 height as any other. Watch writes a frame, waits 5 seconds and writes the
 next, each frame read anew from the record. On a terminal a frame replaces
@@ -3296,6 +3298,7 @@ fgraph watch --count 3  # three frames, then exit 0
 ```sh
 fgraph watch --count 1
 # 12/40 W  2026-11-23 14:05:09+00:00
+# record: /path/to/project/.fgraph
 # Backlog (28)
 #   S-0041  []  Raise the kinds of work item fgraph adds from 1 to 2
 # ...
@@ -3304,6 +3307,7 @@ fgraph watch --count 1
 The count is that of every work item, under a Feature or standing alone, a
 removed one not held; the time is the one the clock of the run gives, in UTC.
 `fgraph status` prints no such line and its JSON holds no such key.
+The `record:` line is cut to the width as any other line (S-0201).
 
 Every other time that fgraph prints in text is a day, and it is a
 day in UTC followed by UTC, as 2026-01-01 UTC: so it is in `show`,

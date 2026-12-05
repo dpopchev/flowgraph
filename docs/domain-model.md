@@ -615,7 +615,7 @@ of work item. The developer said so on 2026-11-21.
   line, `N/M W  <time>`, the work items of the record completed of those it
   holds, counted from the rows status lists so a Feature counts its own and
   a removed one is not held, then the time of the frame as the clock of the
-  run gives it; under it what `fgraph status` lists, read anew from the
+  run gives it, then `record: <path>`, the .fgraph the run reads (S-0201); under it what `fgraph status` lists, read anew from the
   record each time, for the buckets the configuration names (S-0136). The
   head is computed in `src/flowgraph/status/frame.py` from the rows and a
   time given to it, the clock an effect `run()` takes as a callable, as the
@@ -635,6 +635,11 @@ of work item. The developer said so on 2026-11-21.
   other, every line whole. The wait between two frames is an effect: `run()`
   takes it as a callable, one that returns at once by default, and `main()`
   binds it to `time.sleep`.
+- A frame of watch names the record it reads, the developer's request of
+  2026-12-01 (S-0201): its second line is `record: <path>`, the `.fgraph` the
+  run reads, the record of main on main and the worktree's own `.fgraph` in a
+  worktree of a work item. `fgraph status` and `fgraph context` print no such
+  line.
 
 ## Amendment
 

@@ -54,3 +54,8 @@ mark = "open"
 kind = "decision"
 text = "The developer decided on 2026-12-05 (s213): T-1128, T-1129 and T-1130 are reviewed and kept as drafted, with the draft's assumptions (1) to (7) kept: one rule governs_path in across/knowledge_governed.py read by about, about --through and the brief; one trailing slash ignored; a folder the disk does not hold kept and governing the paths under it; the commit's judgement (files_not_named) unchanged; the store and note keep a path as written. S-0213 starts now, ahead of S-0217, which waits for S-0204."
 noted = 2026-12-05 20:03:41+00:00
+
+[[progress]]
+text = "red: exit 1 (7 marked tests fail under --runxfail; 3 guards pass)"
+noted = 2026-12-05 20:04:48+00:00
+task = "T-1128"

@@ -3359,8 +3359,11 @@ and its merge tool.
   it before `main` moves. `fgraph remove F-0001` is the way out of a Feature
   whose criteria were not met, as `fgraph complete F-0001` is of one whose
   were (S-0125).
-- The Feature is saved before the work item, and on `main`: the file of a
-  Feature is no file of the branch of a work item (below). A work item
+- The work item is saved before the Feature, and on `main`: `complete_item`
+  saves the work item alone, `reacted` of `src/flowgraph/command/react.py` then
+  saves the Feature, and a refused save of the Feature puts every file of the
+  record back with `store.restore_files()` and raises; the file of a Feature is
+  no file of the branch of a work item (below). A work item
   completes on `main` alone, as it starts there (B-0014): `fgraph complete`
   of a work item run on its branch, or on any branch but `main`, is refused
   with exit 2 and nothing written, `S-0002 completes on main, in <checkout>:

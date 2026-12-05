@@ -59,7 +59,7 @@ WHOLE = (
     "Completed (0)\n"
 )
 SHORT = (
-    "Backlog (5)\n  S-0001  []  title 1\n  ... 4 more; 1 can start, next S-0001\n"
+    "Backlog (5)\n  S-0001  []  title 1\n  ... 4 more\n  1 can start\n  next S-0001\n"
     "In Progress (0)\nCompleted (0)\n"
 )
 # The head of the frame watch draws after FIVE: none of five completed, at START plus 5 s.
@@ -118,10 +118,12 @@ def test_status_counts_the_next_to_start_the_top_leaves_out_and_does_not_list_it
     tmp_path: Path,
 ) -> None:
     listed = after(tmp_path, WAITING, ["status"])
-    assert listed.out.splitlines()[1:4] == [
+    assert listed.out.splitlines()[1:6] == [
         "~ S-0001  []  title 1",
         "  -- depends on S-0002",
-        "  ... 4 more; 1 can start, next S-0002",
+        "  ... 4 more",
+        "  1 can start",
+        "  next S-0002",
     ]
 
 

@@ -224,7 +224,11 @@ class TestTheMarksThatStay:
 class TestTheMoreLineAndTheJson:
     def test_the_more_line_still_counts_what_can_start(self, tmp_path: Path) -> None:
         listed = after_on(tmp_path, THREE, ["status"])
-        assert listed.out.splitlines()[2] == "  ... 2 more; 3 can start, next S-0001"
+        assert listed.out.splitlines()[2:5] == [
+            "  ... 2 more",
+            "  3 can start",
+            "  next S-0001",
+        ]
 
     def test_can_start_of_the_json_names_the_ids_that_can_start(self, tmp_path: Path) -> None:
         listed = after(tmp_path, WITH_TASK, ["status", "--format", "json"])

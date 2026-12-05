@@ -34,7 +34,7 @@ def status_text(
     top, each heading having its own, it lists that many of its items, the first ones given,
     then how many more it holds; its count stays that of all of them. A line that can
     start that the top leaves out is listed after it in InProgress; in the Backlog it is counted
-    in the more-line, `... N more; M can start, next ID`, and not listed; M counts the items of
+    in the lines `... N more`, `M can start` and `next ID`, and not listed; M counts the items of
     the Backlog that can start within development.parallel less the work items started, every
     one when parallel is left out, and ID is the first of them. Only the buckets named in
     `buckets` are listed, heading and items; none lists every bucket.
@@ -88,14 +88,15 @@ def _top_of_backlog(items: Sequence[str], top: int | None, able: Sequence[str]) 
 
     The ids in able are the items of the Backlog that can start within development.parallel
     less the work items started, every one when parallel is left out, in their order; the first
-    of them is named; with none able to start, no count of them is written.
+    of them is named on a line of its own after the count of those that can start; with none
+    able to start, only the count of the more is written.
     """
     if top is None or len(items) <= top:
         return list(items)
-    more = f"  ... {len(items) - top} more"
+    more = f"  ... {len(items) - top} more\n"
     if not able:
-        return [*items[:top], f"{more}\n"]
-    return [*items[:top], f"{more}; {len(able)} can start, next {able[0]}\n"]
+        return [*items[:top], more]
+    return [*items[:top], more, f"  {len(able)} can start\n", f"  next {able[0]}\n"]
 
 
 def _top_of(items: Sequence[str], top: int | None, pinned: Collection[int] = ()) -> list[str]:

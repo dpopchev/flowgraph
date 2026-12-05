@@ -23,10 +23,6 @@ FIVE = [["add", "story", f"title {number}", *CRITERION] for number in range(1, 6
 STATUS = ["status"]
 WATCH = ["watch", "--count", "1"]
 JSON_STATUS = ["status", "--format", "json"]
-XFAIL = pytest.mark.xfail(
-    strict=True,
-    reason="S-0202: the line under a cut Backlog counts more, can start and next in one line",
-)
 
 
 @dataclass(frozen=True)
@@ -69,14 +65,12 @@ def apart(out: str) -> list[str]:
     return lines[start : start + 3]
 
 
-@XFAIL
 @pytest.mark.parametrize("argv", [STATUS, WATCH], ids=["status", "watch"])
 def test_the_lines_under_a_cut_backlog_are_apart(tmp_path: Path, argv: list[str]) -> None:
     out = runs(tmp_path, *FIVE, argv).out
     assert apart(out) == ["  ... 4 more", "  1 can start", "  next S-0001"]
 
 
-@XFAIL
 @pytest.mark.parametrize("argv", [STATUS, WATCH], ids=["status", "watch"])
 def test_no_line_under_a_cut_backlog_joins_the_counts(tmp_path: Path, argv: list[str]) -> None:
     out = runs(tmp_path, *FIVE, argv).out

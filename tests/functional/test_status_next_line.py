@@ -56,16 +56,18 @@ def runs(cwd: Path, *argvs: Sequence[str]) -> Outcome:
     return outcomes[-1]
 
 
-def more_line(out: str) -> str:
-    """The line of the output that counts the items the top leaves out, found by its start."""
-    return next(line for line in out.splitlines() if line.startswith("  ... "))
+def more_lines(out: str) -> list[str]:
+    """The three lines that count what the top leaves out, from the line starting '  ... '."""
+    lines = out.splitlines()
+    start = next(index for index, line in enumerate(lines) if line.startswith("  ... "))
+    return lines[start : start + 3]
 
 
-def test_status_names_the_next_to_start_in_the_more_line(tmp_path: Path) -> None:
+def test_status_names_the_next_to_start_in_the_more_lines(tmp_path: Path) -> None:
     out = runs(tmp_path, *FIVE, STATUS).out
-    assert more_line(out) == "  ... 4 more; 1 can start, next S-0001"
+    assert more_lines(out) == ["  ... 4 more", "  1 can start", "  next S-0001"]
 
 
-def test_watch_names_the_next_to_start_in_the_more_line(tmp_path: Path) -> None:
+def test_watch_names_the_next_to_start_in_the_more_lines(tmp_path: Path) -> None:
     out = runs(tmp_path, *FIVE, WATCH).out
-    assert more_line(out) == "  ... 4 more; 1 can start, next S-0001"
+    assert more_lines(out) == ["  ... 4 more", "  1 can start", "  next S-0001"]

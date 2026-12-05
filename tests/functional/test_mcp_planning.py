@@ -145,8 +145,9 @@ TOOLS = [
 FIRST_CALL = 2
 REMOVE_MISSING = ("remove", "S-0009", "--reason", "gone")
 STATUS = ("status", "--format", "json")
-# Each item the plan files, shown one by one: the queue of status places items added in one second
-# in the order of the directory listing, which differs between two records.
+# Each item the plan files is shown one by one and compared, never the status of the whole record,
+# because created is kept to the second: two records filed with the same moves list their
+# Backlog in an order that depends on where the seconds of created fall (B-0066).
 ITEMS = ("F-0001", "S-0001", "S-0002", "U-0001", "B-0001", "Q-0001")
 NO_GIVEN_ID = FIRST_CALL + len(MOVES) + 1
 REMOVE_MISSING_ID = FIRST_CALL + len(MOVES)

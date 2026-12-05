@@ -70,3 +70,8 @@ noted = 2026-12-05 20:04:21+00:00
 text = "red: exit 1 (10 tests fail without the marks, 7 pass)"
 noted = 2026-12-05 20:05:40+00:00
 task = "T-1140"
+
+[[progress]]
+text = "red: exit 1 (unit tests: ModuleNotFoundError flowgraph.status.headed; functional: 10 failing with marks off)"
+noted = 2026-12-05 20:10:21+00:00
+task = "T-1141"

@@ -68,3 +68,8 @@ mark = "open"
 kind = "deviation"
 text = "Widened on the word of the developer of 2026-12-05 (widen): T-1021 also names tests/goal/test_line.py, which calls the old goal_line(FEATURE, items, limit, hours) and fails 7 tests under the new signature; its check unchanged."
 noted = 2026-12-05 11:36:30+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "Widened on the word of the developer of 2026-12-05 (widen): T-1022 names src/flowgraph/parser/goal.py and src/flowgraph/parser/views.py in place of src/flowgraph/cli.py, which holds no goal code (found by lane sonnet-s0209); its check unchanged. T-1021 widened to tests/goal/test_line.py, kept on T-1021."
+noted = 2026-12-05 11:36:41+00:00

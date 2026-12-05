@@ -48,12 +48,13 @@ commit = "ce96c37ee442e8a9574eceb46cec00febba00b98"
 
 [[tasks]]
 id = "T-1023"
-state = "backlog"
+state = "started"
 title = "Take a list of Feature ids in the MCP tool goal -> mcp__fgraph__goal prints the same line"
 description = "Changes src/flowgraph/mcp/tools.py and the new tests/mcp/tools/test_goal_several.py."
 check = "uv run pytest tests/mcp/tools/test_goal_several.py"
 expected_output = "the MCP tool goal takes several Feature ids and returns the one /goal line the CLI prints; tests/mcp/tools/test_goal_several.py proves it"
 created = 2026-12-03 07:20:32+00:00
+started = 2026-12-05 11:38:43+00:00
 
 [[tasks]]
 id = "T-1024"

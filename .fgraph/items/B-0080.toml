@@ -30,12 +30,13 @@ commit = "31449d2ed78fa3040756f429939f6bde086bee2e"
 
 [[tasks]]
 id = "T-1069"
-state = "backlog"
+state = "started"
 title = "Add NoTaskError to the except list of read_work_item in src/flowgraph/work_item/file.py -> a file holding no Task is refused naming the file"
 description = "Two files. src/flowgraph/work_item/file.py (215 lines): import NoTaskError with the other names of its line from flowgraph.task (grep -n 'from flowgraph.task import' finds it; NoTaskError is exported by flowgraph/task/__init__.py), add NoTaskError to the except tuple of read_work_item (grep -n 'except (' src/flowgraph/work_item/file.py), and add 'a started, blocked or completed file that holds no Task' to the list of refusals in its docstring. tests/work_item/test_work_item_file.py: remove XFAIL and its mark. Red first: remove the mark, see the test fail on NoTaskError, then add the name. The message keeps the form of the neighbours, so no other test changes; if one fails, stop and say which. Out of bounds: src/flowgraph/work_item/primitives.py, src/flowgraph/task/, src/flowgraph/parser/refusals.py, every other file, the docs."
 check = "uv run pytest tests/work_item tests/functional/test_file_refused.py tests/functional/test_about_file_refused.py -q -p no:cacheprovider && ! grep -q xfail tests/work_item/test_work_item_file.py && grep -q NoTaskError src/flowgraph/work_item/file.py && make lines && uv run pyright"
 expected_output = "changed: read_work_item of src/flowgraph/work_item/file.py translates NoTaskError into WorkItemFileError '<path> holds no <noun>: <error>' as it does TaskInProgressError; its docstring lists a file holding no Task among the refusals; no xfail mark is left in tests/work_item/test_work_item_file.py"
 created = 2026-12-04 17:40:54+00:00
+started = 2026-12-05 06:04:41+00:00
 
 [[knowledge]]
 kind = "finding"

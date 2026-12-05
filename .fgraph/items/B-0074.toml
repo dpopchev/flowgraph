@@ -80,3 +80,8 @@ noted = 2026-12-05 09:33:00+00:00
 text = "red: exit 1 (status, show, knowledge, brief, write: exit 0 against 2 under --runxfail)"
 noted = 2026-12-05 09:27:50+00:00
 task = "T-1030"
+
+[[progress]]
+text = "red: exit 1 (5 failed: status, show, knowledge, brief, write; 81 passed in the same run)"
+noted = 2026-12-05 09:34:03+00:00
+task = "T-1156"

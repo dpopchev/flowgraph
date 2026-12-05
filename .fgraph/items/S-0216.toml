@@ -55,3 +55,8 @@ kind = "decision"
 text = "The developer decided on 2026-12-04 (agree, open point 2): the removal of a term stays as drafted -- refused while any item, whatever its bucket, or any knowledge line is about the term -- so no about is left naming a term the record does not hold. The term greeting therefore stays: the removed Story S-0208 and a line of S-0001 are about it, and a line is never removed."
 noted = 2026-12-04 20:01:33+00:00
 mark = "standing"
+
+[[progress]]
+text = "red: exit 4 (the file did not exist; unmarked, 13 tests fail on 'no Story, Upkeep, ... id')"
+noted = 2026-12-05 06:24:50+00:00
+task = "T-1137"

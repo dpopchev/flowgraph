@@ -1,0 +1,14 @@
+id = "U-0074"
+state = "backlog"
+title = "Raise the version pyproject.toml names from 0.27.1 to 0.28.0, the minor the next fgraph release tags after S-0199 and S-0202"
+description = "Filed on the word of the developer of 2026-12-05 (bump): the release rule asks a minor when a behavior landed, so the next tag is v0.28.0, not the v0.27.1 U-0071 bumped to; docs/reference.md (about l.1306-1310) asks the bump in a commit before fgraph release. The developer named this session to run the release (B-0099 open). If a tag v0.28.0 exists before it lands, it is re-aimed first."
+about = [
+    "release",
+]
+complexity = "low"
+created = 2026-12-05 17:53:58+00:00
+
+[criterion]
+given = "main tagged v0.27.0, pyproject.toml naming 0.27.1 (U-0071), and S-0199 and S-0202, two Stories, completed since v0.27.0"
+when = "the developer runs fgraph release on main after this lands, then make dist"
+then = "fgraph release tags v0.28.0 and make dist builds the wheel of version 0.28.0, with no refusal of the version"

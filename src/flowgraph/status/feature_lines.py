@@ -6,7 +6,7 @@ A block of the Feature, of a work item or of a Task comes first, as the line of 
 from collections.abc import Iterable
 
 from flowgraph.feature import FeatureRow
-from flowgraph.status.buckets import COMPLETED_BUCKET, IN_PROGRESS_BUCKET
+from flowgraph.status.buckets import BACKLOG_BUCKET, COMPLETED_BUCKET, IN_PROGRESS_BUCKET
 from flowgraph.status.rows import COMPLETED
 from flowgraph.status.work_item_lines import (
     added_below,
@@ -23,7 +23,8 @@ from flowgraph.work_item import BLOCKED
 def feature_lines(feature: FeatureRow) -> str:
     """One Feature: its id, its work items completed of all, then its title.
 
-    A completed one is listed whole, its id, its commit and its title, with no count of its work
+    A Feature of the Backlog reads [n W], n the work items it holds, [] when it holds none; a
+    completed one is listed whole, its id, its commit and its title, with no count of its work
     items. Under it each started work item of it, written as one of a bucket is with its Tasks
     being worked, two columns further in. A completed work item of a Feature in progress stays
     listed under it, after those started, with no descent to its Tasks. A blocked one is marked
@@ -36,9 +37,7 @@ def feature_lines(feature: FeatureRow) -> str:
     """
     if feature.reason:
         return f"{added_below(f'  {feature.id}  {feature.title}', feature.reason)}\n"
-    progress = (
-        "" if feature.bucket == COMPLETED_BUCKET else f"{feature.completed}/{feature.held} W  "
-    )
+    progress = _progress(feature)
     commit = f"{feature.commit}  " if feature.commit else ""
     startable = (row for row in feature.work_items if row.next_to_start)
     started = (
@@ -56,6 +55,15 @@ def feature_lines(feature: FeatureRow) -> str:
     block = own if feature.waiting_on else _waited_on(feature.started)
     head = blocked_line(line, block) if block[0] else waiting_line(line, feature.waits_for)
     return f"{head}\n{under}"
+
+
+def _progress(feature: FeatureRow) -> str:
+    """The count before the title: [n W] in the Backlog, n/m W in progress, none when completed."""
+    if feature.bucket == BACKLOG_BUCKET:
+        return f"[{feature.held} W]  " if feature.held else "[]  "
+    if feature.bucket == COMPLETED_BUCKET:
+        return ""
+    return f"{feature.completed}/{feature.held} W  "
 
 
 def _waited_on(rows: Iterable[StoryRow | UpkeepRow]) -> tuple[str, str]:

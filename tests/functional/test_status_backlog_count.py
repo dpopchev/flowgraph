@@ -18,7 +18,6 @@ pytestmark = pytest.mark.functional
 
 START = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0198: the Backlog lists a Feature as 0/2 W")
 RECORD = [
     ["add", "feature", "a feature title", "--criterion", "a criterion"],
     ["add", "story", "title 1", *CRITERION, "--parent", "F-0001"],
@@ -73,7 +72,6 @@ STATUS = ["status", "--backlog"]
 WATCH = ["watch", "--backlog", "--count", "1"]
 
 
-@XFAIL
 @pytest.mark.parametrize("argv", [STATUS, WATCH])
 def test_a_feature_of_the_backlog_is_listed_with_its_work_items_in_brackets(
     tmp_path: Path, argv: list[str]
@@ -82,7 +80,6 @@ def test_a_feature_of_the_backlog_is_listed_with_its_work_items_in_brackets(
     assert line_of(listed.out, "F-0001") == "  F-0001  [2 W]  a feature title"
 
 
-@XFAIL
 @pytest.mark.parametrize("argv", [STATUS, WATCH])
 def test_no_line_of_a_feature_of_the_backlog_shows_progress(tmp_path: Path, argv: list[str]) -> None:
     listed = after(tmp_path, RECORD, argv)

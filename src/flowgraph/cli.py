@@ -175,7 +175,7 @@ def run(
                         store = timed(store, now)
                     check_relations(path, store, held)
                     if args.command == "watch":
-                        watch_frames(args, store, write, wait, width, height, config, now)
+                        watch_frames(args, store, write, wait, width, height, config, now, path)
                         return 0
                     said = command_said(
                         args, store, now, path, open_git, width, config, run_gate, cwd, run_check

@@ -2,6 +2,7 @@
 
 import argparse
 from collections.abc import Callable
+from pathlib import Path
 
 from flowgraph.record import Config
 from flowgraph.record.location import Now
@@ -26,10 +27,12 @@ def watch_frames(
     height: Height,
     config: Config,
     now: Now,
+    record: Path,
 ) -> None:
     """Write the frames of watch on the record: each its head, then what status lists then.
 
-    A frame opens with the progress of the record and its time, the clock now gives.
+    A frame opens with the progress of the record, its time the clock now gives and the record
+    it reads, the directory of `.fgraph/` the run holds.
 
     A frame is cut to the width and the height the terminal has then and replaces the one
     before it; without a width it is whole and follows it. The configuration sets how many
@@ -42,6 +45,7 @@ def watch_frames(
     shown = shown_buckets(config.watch)
 
     def read_frame() -> str:
-        return framed(watch_item(store, tops, limit, shown, now()), width(), height())
+        frame = watch_item(store, tops, limit, shown, now(), record)
+        return framed(frame, width(), height())
 
     watch(read_frame, write, wait, pace)

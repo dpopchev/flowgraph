@@ -117,3 +117,8 @@ task = "T-1089"
 text = "red: exit 1 (2 failed: argv and the tool still on text; xfail mark and --format absent)"
 noted = 2026-12-05 05:34:49+00:00
 task = "T-1090"
+
+[[progress]]
+text = "red: exit 1 (first grep of the check on docs/reference.md at HEAD, before the edit)"
+noted = 2026-12-05 05:38:58+00:00
+task = "T-1091"

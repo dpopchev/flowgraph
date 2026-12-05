@@ -43,13 +43,15 @@ commit = "9d9924699e23213c08294827547f11328868ce89"
 
 [[tasks]]
 id = "T-1136"
-state = "started"
+state = "completed"
 title = "Say in docs/reference.md, docs/domain-model.md and docs/agents.md that an add of a work item or a Feature with no --about warns -> the passages state the warning of S-0215"
 description = "Change docs/reference.md, docs/domain-model.md and docs/agents.md only; find each passage by grep (the add of a work item in reference.md, '## About' in domain-model.md, '## The tools' in agents.md), never by line number; one short paragraph each, plain ASCII, the phrase `is about no term` whole in each: the check greps it. Say that the add still succeeds with exit 0, that the line is on stderr so stdout stays `added ID`, and that fgraph add task and fgraph add term do not warn. Out of bounds: README.md, every other file."
 check = "grep -q 'is about no term' docs/reference.md && grep -q 'is about no term' docs/domain-model.md && grep -q 'is about no term' docs/agents.md"
 expected_output = "changed: docs/reference.md, in its passage on fgraph add (grep -n 'about TERM' docs/reference.md), says that an add of a Story, an Upkeep, a Bug, a Spike or a Feature given no --about exits 0 and writes on stderr `fgraph: warning: ID is about no term`, naming fgraph amend ID --about TERM, and that a Task and a term are never warned of; docs/domain-model.md, in its section About, says the same as the rule that every item is tagged with the terms it is about; docs/agents.md, in its list of the tools, says the add tools answer the line as a second text (S-0215)"
 created = 2026-12-04 18:36:20+00:00
 started = 2026-12-05 05:31:48+00:00
+completed = 2026-12-05 05:32:31+00:00
+commit = "5103a43cb1cdb9edc4246cd23728d948416f343e"
 
 [[tasks]]
 id = "T-1150"

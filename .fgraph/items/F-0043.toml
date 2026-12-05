@@ -37,3 +37,8 @@ mark = "standing"
 supersedes = [
     "F-0043#2",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The developer pasted the /goal line of fgraph goal F-0043 (8 hours) on 2026-12-05, started at 2026-12-05T11:38:18Z: this session coordinates F-0043, one lane per work item, at most 3 at once per development.parallel."
+noted = 2026-12-05 11:38:23+00:00

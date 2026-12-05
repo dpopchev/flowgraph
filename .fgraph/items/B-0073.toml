@@ -19,13 +19,16 @@ expected = "a refused command leaves every file of the record as it was before i
 
 [[tasks]]
 id = "T-1027"
-state = "started"
+state = "blocked"
 title = "Add tests/functional/test_refused_restores.py, failing on the expected of B-0073: a refused command leaves a file written"
 description = "Drafted on 2026-12-03 by read-only subagent sonnet-b0073 and agreed by the developer (agree-all). One new file (about 80 lines), no source change. Model: tests/functional/test_write_refused.py (its fgraph() helper and replaced_work_item) and files_of of tests/functional/test_supersedes_cycle.py; pytestmark = pytest.mark.functional. Fixture in tmp_path: add feature (with --criterion), add story --parent F-0001 --realizes 1. Test: held = files_of(record); status = fgraph(['remove', 'F-0001', '--reason', 'r'], open_store=replaced_work_item(WorkItemMismatchError('x: the Story written reads back different'))); assert (status, files_of(record)) == (2, held). XFAIL = pytest.mark.xfail(strict=True, reason='B-0073: a refused command leaves the files it wrote'). remove of a Feature saves the Feature file first, then each Story, so the faked Story save is refused after a write (probed on main 2026-12-03: items/F-0001.toml left changed, exit 2); no real record reaches a mismatch, so the fake save is the red, as B-0039 did. Red first: under --runxfail the test fails on the files; before the change the check exits 1 (the file is missing). Existing tests: none changes; if one fails, stop and say which. Out of bounds: every file under src/, every other test, the docs."
 check = "uv run pytest tests/functional/test_refused_restores.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_refused_restores.py"
 expected_output = "created: tests/functional/test_refused_restores.py states that remove F-0001 --reason r on a record of a Feature and one Story, run on open_files with save_work_item replaced by a save raising WorkItemMismatchError, exits 2 with one line fgraph: error: ... and leaves every file of .fgraph (text by path) as it was before the command; the test carries a strict xfail naming B-0073"
 created = 2026-12-03 16:21:17+00:00
 started = 2026-12-05 08:23:54+00:00
+since = 2026-12-05 08:24:55+00:00
+reason = "red cannot be made: the drafted test (remove F-0001, save_work_item raising) already passes under --runxfail (XPASS strict) because the refusal comes before any write; the same with save_feature raising, files unchanged; premise \"Feature file saved first\" is stale on this tree"
+waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1028"

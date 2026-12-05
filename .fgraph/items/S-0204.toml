@@ -15,6 +15,11 @@ completed = 2026-12-05 19:38:17+00:00
 agent = "haiku-s0204"
 commit = "521720c0"
 
+[verified]
+answer = "yes"
+text = "Run by haiku-s0204 on 2026-12-05 against main at fcce60c3 (521720c0, the merge of S-0204, its ancestor), in a throwaway record at DIR/.fgraph with two notes in DIR/local/inbox. fgraph status printed 'Inbox (2)', '  2026-12-05-x-a.md', '  2026-12-05-x-b.md', then 'Backlog (1)'; fgraph watch --count 1 printed the same block under its head and 'record: DIR/.fgraph'. With local/inbox emptied, status printed no line starting with Inbox. tests/status and tests/functional/test_inbox_above_backlog.py on main: 441 passed."
+on = 2026-12-05 19:38:59+00:00
+
 [criterion]
 given = "a repository whose local/inbox holds two notes waiting to be filed"
 when = "the developer runs fgraph status or fgraph watch"

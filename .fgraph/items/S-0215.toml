@@ -1,5 +1,5 @@
 id = "S-0215"
-state = "started"
+state = "completed"
 title = "Raise the adds of a work item or a Feature that tell the developer it is about no term from none to every one, one warning line on stderr naming the amend that tags it"
 description = "filed on the word of the developer of 2026-12-04 (all) on the suggestions for the direction Per-Project Knowledge and Ontology; it is for the rule that every item is tagged with the terms it is about: 30 about edges across 416 items show it is not kept, and a warning at the add is the cheapest nudge. fgraph add task and fgraph add term never warn."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-04 18:36:16+00:00
 started = 2026-12-04 20:55:11+00:00
+completed = 2026-12-05 06:02:31+00:00
 agent = "haiku-s0215"
+commit = "2896582b"
 
 [criterion]
 given = "a record, and the method rule that every work item and Feature is tagged with the terms it is about"

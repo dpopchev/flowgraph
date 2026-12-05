@@ -84,3 +84,8 @@ mark = "standing"
 supersedes = [
     "S-0204#1",
 ]
+
+[[progress]]
+text = "red: exit 0 (3 strict xfail red tests fail under --runxfail; 8 guards pass)"
+noted = 2026-12-05 18:42:15+00:00
+task = "T-1118"

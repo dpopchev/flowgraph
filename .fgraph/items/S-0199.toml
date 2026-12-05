@@ -67,3 +67,8 @@ supersedes = [
     "S-0199#1",
     "S-0199#2",
 ]
+
+[[progress]]
+text = "red: exit 0 with the xfail marks (4 xfailed, 2 guards pass); under --runxfail the 4 marked tests fail on the missing dashes"
+noted = 2026-12-05 14:54:57+00:00
+task = "T-1109"

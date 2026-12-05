@@ -3617,6 +3617,10 @@ and its merge tool.
   `src/flowgraph/store/store.py`, the store `main()` gives `run()`, keeps the
   Features, the terms and the settings of its record, so a store built
   without them is one a test builds.
+  A command fgraph refuses leaves every file of the record as it was before
+  the command (B-0073): `run()` of `src/flowgraph/cli.py` restores the files
+  the command wrote before it says the refusal, so a refused completion
+  leaves no completed work item behind.
 - A text UTF-8 cannot encode -- an argument holding a byte that is no UTF-8,
   which the command line decodes with surrogateescape -- is refused at the
   write, before any file is made: exit 2, `fgraph: error: <path>:

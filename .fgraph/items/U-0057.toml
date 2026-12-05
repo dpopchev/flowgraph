@@ -1,5 +1,5 @@
 id = "U-0057"
-state = "started"
+state = "completed"
 title = "Cut the closed sets of words of src/flowgraph/task typed as a Literal, Move and StateName, from two to none, each a StrEnum"
 description = "Filed on 2026-12-04 by the coordinator from the hand-back of sonnet-u0033: rules/python.md (Modeling) says a closed set of words in the domain is an Enum, StrEnum where the member is also its word, never a Literal; the Tasks of U-0033 asked for these Literals and the lane followed them. The match of refused over (Move, StateName) stays exhaustive under assert_never with StrEnum members. Other Literals of the same kind on main (Reply of src/flowgraph/criterion/model.py) are counted when its Tasks are written. Its Tasks are written when it is ordered; a grep of a directory in a check carries --include='*.py'."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-03 23:05:20+00:00
 started = 2026-12-05 07:29:05+00:00
+completed = 2026-12-05 08:10:31+00:00
 agent = "haiku-u0057"
+commit = "41ddd471"
 progress = [
     { text = "red: exit 1", noted = 2026-12-05 07:29:33+00:00, task = "T-1099" },
 ]

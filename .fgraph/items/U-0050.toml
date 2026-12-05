@@ -14,6 +14,11 @@ agent = "haiku-u0050"
 commit = "28b291bb"
 filed_during = "B-0061"
 
+[verified]
+answer = "yes"
+text = "Run on main at d89d9e5f (src identical to the landing 28b291bb, which is its ancestor) by haiku-u0050: fgraph show T-1095 and fgraph show S-0199, as text and as --format json, are byte-identical with the code of 28b291bb^1 (b8adbef9) and of HEAD, cmp exit 0 for all four (2977, 3044, 11490, 13195 bytes); grep -rnE 'show_document import .*\\b_' over src and tests printed nothing, exit 1. CONFIRMS."
+on = 2026-12-05 16:00:11+00:00
+
 [criterion]
 given = "src/flowgraph/status/show_task.py imports _task and _canonical from src/flowgraph/status/show_document.py"
 when = "fgraph show T-nnnn and fgraph show S-nnnn run, as text and as JSON"

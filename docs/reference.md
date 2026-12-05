@@ -820,6 +820,15 @@ fgraph status --backlog   # parallel = 3, S-0001 started, S-0002 waits for S-000
 #   S-0001  0/1 T  a first title
 ```
 
+With `limits.started` set, `fgraph status` and `fgraph watch` head In Progress with the work items started against the limit, `In Progress (2/3)`, a blocked work item not counted, as the refusal of a start counts. Each work item of the bucket shows the whole days since its start, `3d`, `0d` on the day it started, after its Tasks count. With the limit unset nothing is shown: the heading is its count and no line holds an age. The JSON and the keys of the configuration are unchanged, and `fgraph context` shows neither (S-0217).
+
+```sh
+fgraph status   # limits.started = 3, S-0001 started three days ago, S-0002 one day ago
+# In Progress (2/3)
+#   S-0001  0/1 T  3d  a first title
+#   S-0002  0/1 T  1d  a second title
+```
+
 `fgraph start` with no id starts the first of them, the `next_to_start` of the
 JSON: the Backlog is a stack `fgraph reorder` reorders, and the start takes its
 top that can start (S-0121). It says and does what `fgraph start` of that id

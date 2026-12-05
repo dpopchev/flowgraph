@@ -48,3 +48,8 @@ noted = 2026-12-05 11:38:23+00:00
 kind = "deviation"
 text = "On the word of the developer of 2026-12-05 (task): S-0198 gains T-1159, a lint wrap of tests/functional/test_status_backlog_count.py (E501 on the def line of test_no_line_of_a_feature_of_the_backlog_shows_progress, from T-1103), as a Task of its own in place of widening T-1105, since T-1103 is closed. Earlier the same day T-1104 was widened by tests/status/text/test_status_completed_under.py (deviation on T-1104)."
 noted = 2026-12-05 13:03:15+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-05 (task): S-0200 gains T-1161, which changes the older criterion test tests/functional/test_bucket_names.py to the worded headings (Backlog, In Progress, Completed, Removed) and drops its plain-text status case from the ban on those words, its JSON and other outputs kept in kebab case; worked before T-1107, whose check runs tests/functional whole. Found by lane haiku-s0200 blocking T-1107. The heading regex of tests/functional/test_status_configured.py, a file T-1107 names, is changed inside T-1107 (its how, its check unchanged), a routine call of the coordinator."
+noted = 2026-12-05 14:11:41+00:00

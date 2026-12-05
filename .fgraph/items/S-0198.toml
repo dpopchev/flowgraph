@@ -15,6 +15,11 @@ completed = 2026-12-05 13:23:40+00:00
 agent = "haiku-s0198"
 commit = "0d1aa4d2"
 
+[verified]
+answer = "yes"
+text = "Run by haiku-s0198 on 2026-12-05 against main at c7266da6 (0d1aa4d2, the merge of S-0198, its ancestor), in a throwaway record: a Feature of four work items and a Story of three Tasks in Backlog. fgraph status --backlog printed 'backlog (2)', '  F-0001  [4 W]  a feature', '  S-0005  [3 T]  a standalone story'; fgraph watch --backlog --count 1 printed the same lines under its head '0/5 W  2026-12-05 13:24:41+00:00'. No line of the Feature holds 0/4 W (the 0/5 W of the frame head is the count of the whole record)."
+on = 2026-12-05 13:24:55+00:00
+
 [criterion]
 given = "a record whose Backlog holds a Feature of four work items and a Story of three Tasks"
 when = "the developer runs fgraph status, or fgraph watch draws a frame"

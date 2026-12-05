@@ -1185,13 +1185,14 @@ An out is exit 1 and one line on the error output, `fgraph: <path as given> is o
 
 ## Goal
 
-`fgraph goal F-ID [--hours N]` prints one line, the `/goal` a developer pastes into Claude Code
-to start the agent-driven development of a Feature. It reads the record and writes nothing;
-fgraph never sets the goal, it words it. The scope is the Feature alone: its work items in
-Backlog, named in the order they start. The output is text only, the line and its newline.
+`fgraph goal ID [ID ...] [--hours N]` prints one line, the `/goal` a developer pastes into Claude
+Code to start the agent-driven development of one Feature or of several. It reads the record and
+writes nothing; fgraph never sets the goal, it words it. The scope is the Features named, in the
+order named, each named once: its work items in Backlog, in the order they start. The output is
+text only, the line and its newline.
 
-The line holds, in this order: the Feature and its end state, `fgraph show F-ID lists` the ids
-as `a`, `a and b` or `a, b and c` `completed`; the bound, `or stop after N hours`; the
+The line holds, in this order: the Features and their end state, each with its own
+`fgraph show F-ID lists` the ids as `a`, `a and b` or `a, b and c` `completed`; the bound, `or stop after N hours`; the
 coordinator, one whole work item handed to one subagent, at most `development.parallel` at once,
 or as many as can start when `development.parallel` sets no limit; and the halt, the goal is met
 as well when the session prints `[HALT] <id>: <the decision needed>` on a change to a criterion,
@@ -3781,7 +3782,9 @@ development too.
   Tasks name src/a.py, which the Tasks of S-0001, started, name too: land S-0001
   first`. A word is a file by `path_words` of `named_files.py`, read up to the
   words `Out of bounds:` alone, kept when its first segment is `src` or `tests`;
-  a directory with a trailing slash holds the files under it. A shared README.md
+  a word ending in a slash names no file at start, so the start judge holds two
+  work items apart only by a file both name (B-0087); the commit scope gate still
+  reads such a word as the files under it. A shared README.md
   or docs/domain-model.md refuses nothing, the developer's decision of
   2026-11-30: every pair of work items names both, and each merged cleanly. A
   completed Task and a work item in Backlog hold none; a started or a blocked

@@ -75,11 +75,12 @@ def test_a_work_item_in_backlog_holds_none() -> None:
     assert shared(row("S-0001", "backlog", "changed: src/a.py"), MINE) == []
 
 
-def test_a_directory_of_src_named_with_a_slash_shares_the_file_under_it() -> None:
-    other = row("S-0001", "started", "changed: src/pkg/")
-    assert shared(other, row("S-0002", "backlog", "changed: src/pkg/a.py")) == [
-        ("src/pkg/a.py", "S-0001")
-    ]
+@pytest.mark.parametrize(
+    ("folder", "file"), [("src/pkg/", "src/pkg/a.py"), ("tests/", "tests/a/test_a.py")]
+)
+def test_a_directory_named_with_a_slash_shares_no_file_under_it(folder: str, file: str) -> None:
+    other = row("S-0001", "started", f"changed: {folder}")
+    assert shared(other, row("S-0002", "backlog", f"changed: {file}")) == []
 
 
 def test_a_file_of_tests_is_shared() -> None:

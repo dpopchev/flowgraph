@@ -15,7 +15,7 @@ def goal_command(commands: Commands) -> argparse.ArgumentParser:
         "goal",
         "print the /goal line a developer pastes for the work items of a Feature in Backlog",
     )
-    goal.add_argument("id", metavar="ID", help="the id of the Feature")
+    goal.add_argument("id", metavar="ID", nargs="+", help="the id of a Feature; each named once")
     goal.add_argument(
         "--hours",
         default=HOURS,

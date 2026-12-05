@@ -18,9 +18,6 @@ pytestmark = pytest.mark.functional
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="S-0204: status and watch show nothing of local/inbox"
-)
 COMMANDS = [["status"], ["watch", "--count", "1"], ["context"]]
 NOTES = ["2026-12-01-flowgraph-a.md", "2026-12-01-flowgraph-b.md"]
 
@@ -83,7 +80,6 @@ def two_notes(tmp_path: Path) -> Path:
     return record(tmp_path)
 
 
-@XFAIL
 @pytest.mark.parametrize("argv", COMMANDS)
 def test_the_two_notes_are_listed_under_their_heading_above_the_backlog(
     two_notes: Path, argv: list[str]

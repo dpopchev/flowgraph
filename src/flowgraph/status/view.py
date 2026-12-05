@@ -114,7 +114,7 @@ def status_item(store: Store, tops: Tops = WHOLE, limit: StartLimit = NEXT_ONLY)
     Under a top, each heading having its own, it lists that many, the first ones; the rows are
     those of `status_rows` under the limit.
     """
-    return status_text(status_rows(store, limit), tops)
+    return status_text(status_rows(store, limit), tops, inbox=store.find_inbox())
 
 
 def watch_item(
@@ -133,7 +133,8 @@ def watch_item(
     once.
     """
     rows = status_rows(store, limit)
-    return frame_head(record_progress(rows), at, record) + status_text(rows, tops, buckets)
+    text = status_text(rows, tops, buckets, inbox=store.find_inbox())
+    return frame_head(record_progress(rows), at, record) + text
 
 
 def status_output(

@@ -103,3 +103,8 @@ task = "T-1079"
 text = "red: exit 2 (ImportError: utc_day missing from flowgraph.knowledge)"
 noted = 2026-12-05 06:04:48+00:00
 task = "T-1080"
+
+[[progress]]
+text = "red: exit 1 (rewritten show expectations and unmarked tests (1),(2) fail on the missing UTC word)"
+noted = 2026-12-05 06:07:59+00:00
+task = "T-1080"

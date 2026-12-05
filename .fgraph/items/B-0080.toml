@@ -48,3 +48,8 @@ mark = "open"
 text = "red: exit 1 -- under --runxfail the test fails on NoTaskError ('CH-0001 has no Task to start with', src/flowgraph/task/list.py:53), not WorkItemFileError"
 noted = 2026-12-05 06:04:14+00:00
 task = "T-1068"
+
+[[progress]]
+text = "red: exit 1 -- xfail mark removed; the test fails on NoTaskError ('CH-0001 has no Task to start with'), 1 failed, 690 passed in the work_item and refusal tests"
+noted = 2026-12-05 06:05:01+00:00
+task = "T-1069"

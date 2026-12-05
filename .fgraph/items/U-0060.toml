@@ -1,5 +1,5 @@
 id = "U-0060"
-state = "started"
+state = "completed"
 title = "Cut the modules that import the slug names through the re-export of flowgraph.development from three to none"
 description = "Found by read-only drafter sonnet-u0058 on 2026-12-04; an optional tidy kept out of U-0058. Its Tasks are written when it is ordered."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-04 09:23:08+00:00
 started = 2026-12-05 07:26:21+00:00
+completed = 2026-12-05 08:31:44+00:00
 agent = "haiku-u0060"
+commit = "1a77043c"
 depends_on = [
     "U-0058",
 ]

@@ -13,7 +13,7 @@ from flowgraph.about.file import is_file_here, is_governed
 from flowgraph.about.rules import Rules, RuleTerm, rules_json, rules_text
 from flowgraph.about.touched import line_touched, touched_json, touched_text
 from flowgraph.about.waits import Waiting, Waits, waits_json, waits_text
-from flowgraph.across.knowledge_governed import placed
+from flowgraph.across.knowledge_governed import governed_by, placed
 from flowgraph.across.knowledge_list import collected, live_entries, newest_first
 from flowgraph.across.relation_depends import record_standing
 from flowgraph.across.term_reach import terms_reached
@@ -83,7 +83,7 @@ def _rules(text: str, store: Store, directory: Path, open_git: OpenGit, chosen: 
     governed = [
         entry
         for entry in newest_first(live_entries(collected(store)), None)
-        if named.intersection(entry.governs)
+        if governed_by(entry, named)
     ]
     held = {name: store.terms.load_term(name) for name in store.terms.find_term_names()}
     reached = tuple(

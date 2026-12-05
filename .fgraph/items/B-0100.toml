@@ -1,0 +1,14 @@
+id = "B-0100"
+state = "backlog"
+title = "Cut the answers of fgraph about that read a path no commit and no line knows as a wrong id from every one to none"
+description = "Found on 2026-12-05 by sonnet-s0213 in the criterion run of S-0213 (control path, throwaway repo), not fixed. It shows only for a path the repository does not hold yet; a governed folder's path the disk does not hold is listed (S-0213, assumption 2). To check first whether the id-or-path reading of about is meant to need the path in git. Its Tasks are written when it is ordered."
+about = [
+    "knowledge-line",
+]
+complexity = "low"
+created = 2026-12-05 20:25:58+00:00
+filed_during = "S-0213"
+
+[criterion]
+observed = "In a record with no line governing it and before any commit holds it, fgraph about src/pkgx/other.py exits 2 with \"'src/pkgx/other.py' is no Story, Upkeep, Bug, Spike or Feature id\"; once the file is committed it prints \"no commit of the record touched src/pkgx/other.py\""
+expected = "fgraph about of a path with a slash that no commit and no line knows answers as for a known file with no links (that no commit touched it and no line governs it), never as a wrong id"

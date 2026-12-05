@@ -18,30 +18,39 @@ then = "each lists the line under Governed by, as it lists a line that governs s
 
 [[tasks]]
 id = "T-1128"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_governs_folder.py -> failing on the criterion of S-0213"
 description = "One new file, no source change: tests/functional/test_governs_folder.py. Model it on tests/functional/test_about_file_through.py (run() through open_files, no git, the Outcome and fgraph helper, the RECORD of add term gate, add story, note --governs) and on tests/functional/test_brief_live.py for the brief (open_git=lambda _: None); pytestmark = pytest.mark.functional; one assert per test; XFAIL = pytest.mark.xfail(strict=True, reason='S-0213: a line that governs a folder governs no file under it'). Record: add term gate, a Story with a Task --output 'changed: src/pkg/module.py holds the gate', note S-0001 --decision 'the package holds no state' --standing --governs src/pkg --about gate. Red tests (each its own fixture-run): about FILE lists the line; about FILE --through lists the line; about FILE --through lists the term gate; about of a file two folders down lists it; brief S-0001 lists it under Governed by. Guards, unmarked, passing before: about src/pkgx/other.py and src/other.py are not governed (the prefix is a path, not letters); about src/pkg (the folder itself) lists the line. Trailing slash and a folder the disk does not hold: red tests on the same record with --governs src/pkg/ and --governs src/nothere. Red seen first with --runxfail before the change: 'no live line of the record governs src/pkg/module.py'. Out of bounds: every file but this one."
 check = "uv run pytest tests/functional/test_governs_folder.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_governs_folder.py"
 expected_output = "created: tests/functional/test_governs_folder.py states that a line noted --governs src/pkg is listed by fgraph about src/pkg/module.py and by fgraph about src/pkg/module.py --through (with the terms it is about), by fgraph about src/pkg/sub/deep.py, and by fgraph brief of a work item whose Task names src/pkg/module.py, under Governed by; that it is not listed for src/pkgx/other.py nor src/other.py; that a folder given with a trailing slash governs as one without; and that a line governing a folder the disk does not hold is kept and lists for a path under it; each red test carries a strict xfail naming S-0213"
 created = 2026-12-04 18:36:07+00:00
+started = 2026-12-05 20:04:04+00:00
+completed = 2026-12-05 20:05:04+00:00
+commit = "5134f0c7c7296ac807fb5dc23c70edcded3b4e83"
 
 [[tasks]]
 id = "T-1129"
-state = "backlog"
+state = "completed"
 title = "Add governs_path to src/flowgraph/across/knowledge_governed.py and read it in about, about --through and the brief -> a line that governs a folder governs every path under it"
 description = "Six files. Red first: the new unit file fails on the missing name (a typed stub raising NotImplementedError, then the code), and the new cases of tests/brief fail on the old code. (1) src/flowgraph/across/knowledge_governed.py (64 lines, about 80 after): governs_path(governed: str, path: str) -> bool: g = governed.rstrip('/'); true when path == g or path.startswith(g + '/'); governed_by(entry, names: Collection[str|None]) -> bool: any(governs_path(g, n) for g in entry.governs for n in names if n is not None); governing() keeps the entries governed_by {text, placed(...)}; its docstring says a folder governs every path under it. (2) src/flowgraph/about/through.py (_rules): replace the named.intersection(entry.governs) filter by governed_by of the same module; no other change. (3) src/flowgraph/brief/model.py (named_paths, governing): a governs path P is named by the texts when files_not_named([P], texts) names it (as today) or a word of path_words(text before Out of bounds:) from flowgraph.development.named_files equals P or starts with P.rstrip('/') + '/'; the one reading shared by both functions (governing calls named_paths) so it is stated once. (4) tests/knowledge/test_governs_path.py (new, pytestmark = pytest.mark.model, one assert each): equal, under, deeper, trailing slash on either side, prefix of letters not a path (src/pkgx), parent not governed by child, a path outside. (5) tests/brief/test_governing.py and tests/brief/test_named_paths.py: add a folder case each, red before the code. (6) tests/functional/test_governs_folder.py: remove every XFAIL mark (grep -n XFAIL). Say wc -l of each module changed. Out of bounds: src/flowgraph/development/named_files.py, src/flowgraph/parser/command.py, the store and note (a path is still stored as written), and every module not named."
 check = "test -f tests/knowledge/test_governs_path.py && uv run pytest tests/knowledge tests/brief tests/about tests/functional/test_governs_folder.py tests/functional/test_about_file_through.py tests/functional/test_governs_file.py tests/functional/test_brief_live.py tests/functional/test_about_line_touched.py tests/test_subpackage_imports.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_governs_folder.py && grep -q 'def governs_path' src/flowgraph/across/knowledge_governed.py && make lines && uv run pyright"
 expected_output = "created: tests/knowledge/test_governs_path.py states governs_path; changed: src/flowgraph/across/knowledge_governed.py holds governs_path(governed, path), true when the path is the governed path or lies under it, one trailing slash ignored, and governing() reads it; _rules of src/flowgraph/about/through.py reads it for the lines of a file; named_paths and governing of src/flowgraph/brief/model.py name a governed path when a word of a Task text is it or lies under it; tests/brief/test_governing.py and tests/brief/test_named_paths.py gain the folder cases; no xfail mark is left in tests/functional/test_governs_folder.py; the lines that governed a path exactly are listed as before"
 created = 2026-12-04 18:36:08+00:00
+started = 2026-12-05 20:05:05+00:00
+completed = 2026-12-05 20:07:46+00:00
+commit = "540bfdb87af17ff127ead5b99441ef2b05a87c53"
 
 [[tasks]]
 id = "T-1130"
-state = "backlog"
+state = "completed"
 title = "Update docs/reference.md and docs/domain-model.md -> a line that governs a folder governs every path under it, described"
 description = "Change docs/reference.md and docs/domain-model.md only; find each passage by grep, never by line number: in docs/reference.md grep -n -e '--governs' and the sentence on 'governs src/gate.py'; in docs/domain-model.md grep -n 'What governs a file is read from the lines of knowledge' and 'A line of knowledge names the files it governs'. Keep the three phrases the check greps whole on a line. Read src/flowgraph/across/knowledge_governed.py first and write what it holds. Say that the folder is written as src/pkg or src/pkg/ with the same effect and that the commit's judgement (files_not_named) reads the words of a Task, not a governs. Plain ASCII. Out of bounds: every other file."
 check = "grep -q 'governs every file under it' docs/reference.md && grep -q 'governs_path' docs/domain-model.md && grep -q 'a folder that the disk does not hold' docs/reference.md"
 expected_output = "changed: docs/reference.md, in its passage on --governs of fgraph note, says that a line that governs a folder governs every file under it in fgraph about, fgraph about --through and fgraph brief, a folder that does not exist being kept as a file is, with an example; docs/domain-model.md, in its passage on what governs a file, states governs_path and that the commit's judgement reads no governs (S-0213)"
 created = 2026-12-04 18:36:09+00:00
+started = 2026-12-05 20:07:48+00:00
+completed = 2026-12-05 20:24:32+00:00
+commit = "d2efdc4af392c5074e2937328e2f3eff06f59d74"
 
 [[knowledge]]
 kind = "finding"
@@ -53,3 +62,18 @@ mark = "open"
 kind = "decision"
 text = "The developer decided on 2026-12-05 (s213): T-1128, T-1129 and T-1130 are reviewed and kept as drafted, with the draft's assumptions (1) to (7) kept: one rule governs_path in across/knowledge_governed.py read by about, about --through and the brief; one trailing slash ignored; a folder the disk does not hold kept and governing the paths under it; the commit's judgement (files_not_named) unchanged; the store and note keep a path as written. S-0213 starts now, ahead of S-0217, which waits for S-0204."
 noted = 2026-12-05 20:03:41+00:00
+
+[[progress]]
+text = "red: exit 1 (7 marked tests fail under --runxfail; 3 guards pass)"
+noted = 2026-12-05 20:04:48+00:00
+task = "T-1128"
+
+[[progress]]
+text = "red: exit 1 (test_governs_path.py ImportError of governs_path; 3 new brief cases fail)"
+noted = 2026-12-05 20:05:41+00:00
+task = "T-1129"
+
+[[progress]]
+text = "red: exit 1 (the three phrases are missing)"
+noted = 2026-12-05 20:07:52+00:00
+task = "T-1130"

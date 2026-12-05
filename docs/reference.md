@@ -166,6 +166,21 @@ A path that no file on the disk and no id or term answers to is read as a path
 when a line governs it, so a file not yet written is answered. Outside a git work
 tree the lines that govern it are listed alone:
 
+A line that governs a folder governs every file under it: `--governs src/pkg` and
+`--governs src/pkg/` act alike, and `fgraph about src/pkg/module.py`, `fgraph about
+src/pkg/sub/deep.py`, `fgraph about src/pkg/module.py --through` and `fgraph brief` of a work
+item whose Task names a path under the folder list the line, `--through` with the terms
+it is about; `src/pkgx/other.py` is not under `src/pkg`. The line is kept for a folder that the disk does not hold
+as it is for a file, and governs the paths under it. The commit's judgement
+(`fgraph complete`) reads the words of a Task and never a `--governs`:
+
+```sh
+fgraph note S-0001 --decision "the package holds no state" --governs src/pkg
+fgraph about src/pkg/module.py
+# Governed by
+#   decision  2026-11-22  S-0001  the package holds no state
+```
+
 ```sh
 fgraph note S-0001 --decision "the gate holds no state" --governs src/gate.py
 fgraph about src/gate.py

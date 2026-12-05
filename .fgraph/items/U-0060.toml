@@ -10,9 +10,6 @@ complexity = "low"
 created = 2026-12-04 09:23:08+00:00
 started = 2026-12-05 07:26:21+00:00
 agent = "haiku-u0060"
-progress = [
-    { text = "red: exit 1", noted = 2026-12-05 07:28:31+00:00, task = "T-1073" },
-]
 depends_on = [
     "U-0058",
 ]
@@ -58,3 +55,13 @@ supersedes = [
 kind = "finding"
 text = "Read by the coordinator on 2026-12-05 from the block of lane haiku-u0060: the locating grep of T-1073 (flowgraph.development import ... | grep -E 'Slug|slug') prints 12 lines on main, not 11; the twelfth is src/flowgraph/parser/checks.py:13 'from flowgraph.development import RunGate, check_slug_branched', a match on the word slug inside check_slug_branched, which is none of the four slug names. The check of T-1073 greps Slug|make_slug|slug_of_title and does not match that line, so checks.py is no importer of the re-export and is not changed; the scope of T-1073 stands as written."
 noted = 2026-12-05 07:28:16+00:00
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-05 07:28:31+00:00
+task = "T-1073"
+
+[[progress]]
+text = "green: exit 0 (606 passed, lines DONE, pyright 0 errors)"
+noted = 2026-12-05 07:31:06+00:00
+task = "T-1073"

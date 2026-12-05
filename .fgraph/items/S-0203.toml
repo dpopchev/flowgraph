@@ -13,6 +13,11 @@ completed = 2026-12-05 06:23:05+00:00
 agent = "sonnet-s0203"
 commit = "fb5e1272"
 
+[verified]
+answer = "yes"
+text = "Run on main at eafe4acf (after the landing fb5e1272) on 2026-12-05 by subagent haiku-s0203 in a throwaway record: after fgraph init, .fgraph/config.toml held every one of the 19 keys fgraph config show lists as '# key = default' under a '# ' line of purpose, each table header commented, no key uncommented (as '# [development]', '# The most work items started at once; none until set with fgraph config set.', '# parallel = none'); fgraph config set status.backlog 3 printed 'set status.backlog = 3' and changed only '# [status]' -> '[status]' and '# backlog = 1' -> 'backlog = 3'; fgraph config unset status.backlog printed 'unset status.backlog = 1' and the file equals the init text (diff exit 0)."
+on = 2026-12-05 06:24:00+00:00
+
 [criterion]
 given = "a directory with no record"
 when = "the developer runs fgraph init, then sets a key with fgraph config set and unsets it with fgraph config unset"

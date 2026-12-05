@@ -54,13 +54,15 @@ commit = "e33f39431daaa63d3c672f89bd140b050344be1d"
 
 [[tasks]]
 id = "T-1091"
-state = "started"
+state = "completed"
 title = "Update docs/reference.md, docs/domain-model.md and docs/agents.md to say fgraph terms --format json and that the tool terms gives JSON"
 description = "Change docs/reference.md, docs/domain-model.md and docs/agents.md only; plain ASCII; find each passage by grep, never by line number; no source or test change. Keep `fgraph terms --format json` whole on a line in docs/reference.md and in docs/domain-model.md. docs/reference.md: (a) grep -n 'fgraph terms  ' docs/reference.md finds the sh example of fgraph terms; after the example paragraph add: `fgraph terms --format json` prints the same terms as one JSON list ordered by name, each with name, means, is_a (the terms it is a kind of) and part_of (the terms it is part of), [] for a record with no term; (b) grep -n 'terms gives' docs/reference.md finds `terms gives the lines fgraph terms prints`: make it `terms gives the JSON list fgraph terms --format json prints`. docs/domain-model.md: (a) grep -n 'fgraph terms' docs/domain-model.md finds the paragraph that says `fgraph terms` lists the terms in two groups: add the format option and the JSON list in one sentence; (b) grep -n 'one read that gives text' docs/domain-model.md finds the S-0187 sentence: replace `terms is the one read that gives text, since fgraph terms has no JSON, so it is not of the five reads` with: terms gives the JSON list of fgraph terms --format json; it is served beside relate in TERM_TOOLS, not among the five reads of READ_TOOLS. docs/agents.md: the line of mcp__fgraph__terms becomes: list the terms of the record as one JSON list with their relations. Out of bounds: README.md and every file but these three."
 check = "grep -q 'fgraph terms --format json' docs/reference.md && grep -q 'fgraph terms --format json' docs/domain-model.md && ! grep -q 'one read that gives text' docs/domain-model.md && ! grep -q 'terms gives the lines fgraph terms prints' docs/reference.md && grep -q 'JSON' docs/agents.md"
 expected_output = "changed: docs/reference.md and docs/domain-model.md name fgraph terms --format json with its one list of name, means, is_a and part_of, and say the tool terms gives it; the sentence that terms is the one read that gives text is gone from docs/domain-model.md; docs/agents.md says the line of mcp__fgraph__terms lists the terms as JSON"
 created = 2026-12-04 17:42:45+00:00
 started = 2026-12-05 05:38:35+00:00
+completed = 2026-12-05 06:02:08+00:00
+commit = "078aa6dda0bd7f15a60ce45ed790d62832867fc2"
 
 [[knowledge]]
 kind = "finding"

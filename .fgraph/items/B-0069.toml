@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "S-0179"
 
+[verified]
+answer = "yes"
+text = "Run on main at b811890c (after the landing 6384d839) on 2026-12-05 by subagent haiku-b0069: with local/state/smoke/status.wheel, status.source, mcp.wheel and mcp.source planted, make smoke SMOKE_FGRAPH=false printed '[DONE] wheel built' then 'make: *** [mk/wheel.mk:59: smoke] Error 1' and smoke-exit: 2, so the check of T-0780 holds; afterwards ls of local/state/smoke/status.* and mcp.* found nothing (both 'No such file or directory'); git status --short printed nothing. The grep of the subagent for the recipe line found nothing; the coordinator read mk/wheel.mk on main: line 56 of the target smoke reads '@rm -rf $(SMOKE)/venv $(SMOKE)/project $(SMOKE)/status.* $(SMOKE)/mcp.* && mkdir -p $(SMOKE)/project', the line that removed the planted files."
+on = 2026-12-05 08:13:31+00:00
+
 [criterion]
 observed = "make smoke of mk/wheel.mk removes only $(SMOKE)/venv and $(SMOKE)/project at its start (the deviation of T-0780 of S-0179, accepted on 2026-12-02), so status.wheel, status.source, mcp.wheel and mcp.source of an earlier run stay in local/state/smoke/ when a later run fails before writing them"
 expected = "after a make smoke that fails, local/state/smoke/ holds no status.* or mcp.* file of an earlier run, and the check of T-0780 (make smoke SMOKE_FGRAPH=false fails) still holds"

@@ -11,6 +11,7 @@ import pytest
 
 from flowgraph.cli import open_files
 from flowgraph.store.store import Store
+from flowgraph.work_item import WorkItemState
 from flowgraph.work_item.errors import WorkItemMismatchError
 
 from .test_supersedes_cycle import files_of
@@ -51,11 +52,11 @@ def open_refusing_second_save(record: Path) -> Store:
     store = open_files(record)
     calls: list[None] = []
 
-    def save(*args: object) -> None:
+    def save(item: WorkItemState) -> None:
         calls.append(None)
         if len(calls) > 1:
             raise WorkItemMismatchError("x: the Story written reads back different")
-        store.save_work_item(*args)  # pyright: ignore[reportCallIssue]
+        store.save_work_item(item)
 
     return replace(store, save_work_item=save)
 

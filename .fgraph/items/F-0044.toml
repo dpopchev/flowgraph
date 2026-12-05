@@ -14,3 +14,13 @@ criteria = [
     "fgraph land and fgraph release with delivery.install set run that command last and print what was installed",
     "fgraph show of a completed work item lists the steps of done -- merged, tests, record, tagged, pushed, installed -- each yes, no or off",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "On the word of the developer of 2026-12-05 (slots): the steps of done are named slots of the delivery table, a closed set in an order fgraph fixes, each off or one command of the repository; no free list of steps and no make-only chain. For a repository that sets delivery.bump, fgraph release runs the bump and commits it before the tag, which reverses part (2) of S-0180#3 (the habit bump by hand, then tag) there; parts (1) and (5) of S-0180#3 (make dist refuses a version other than that of the last v* tag; tag-version is the first prerequisite of make dist) stay. Flips to free step lists if a second repository on fgraph needs a step outside the set."
+noted = 2026-12-05 15:41:51+00:00
+about = [
+    "delivery",
+    "release",
+    "configuration",
+]

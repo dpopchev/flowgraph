@@ -49,3 +49,8 @@ kind = "decision"
 text = "The developer agreed on 2026-12-03 (agree-all) to keep B-0070 at its smaller size: the read-only drafter sonnet-b0071 found that fgraph sync already refuses a worktree with uncommitted work and never stashes (no use of the stash in src; tests/functional/test_sync.py tests the refusal); the stash came from the lane instructions. What is left: T-1035 the refusal also names blocking the Task, T-1036 a guard test that the stash stays empty. Complexity low."
 noted = 2026-12-03 16:22:44+00:00
 mark = "standing"
+
+[[progress]]
+text = "red: exit 1 (2 failed: test_sync_is_refused_naming_the_file, test_the_change_is_still_there, against the old message); after the change exit 0 (2 passed, 18 deselected)"
+noted = 2026-12-05 09:07:09+00:00
+task = "T-1035"

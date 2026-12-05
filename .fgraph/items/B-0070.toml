@@ -32,13 +32,14 @@ commit = "c1a60fbdff4188bb26c05f4169ab233551c0d39c"
 
 [[tasks]]
 id = "T-1036"
-state = "backlog"
+state = "started"
 title = "Add a test to tests/functional/test_sync.py that a refused sync leaves the stash empty -> sync never uses the stash every worktree shares"
 description = "Drafted on 2026-12-03 by read-only subagent sonnet-b0071 and agreed by the developer (agree-all). A guard: the behavior already holds on main (grep -rn stash src finds no use), so the test passes on its first run; it keeps the decision of 2026-12-03 on B-0070 that sync never uses the stash every worktree shares. One file: tests/functional/test_sync.py, no source change. Use the existing refused fixture of class TestAnUncommittedChange; one assert: git(worktree, 'stash', 'list') == '' (through the subprocess helper the file already uses). Before the test exists the check exits 5 (no test selected). Existing tests: none changes. Out of bounds: every file under src/, every other test, the docs."
 check = "uv run pytest tests/functional/test_sync.py -q -p no:cacheprovider -k stash"
 guard = true
 expected_output = "changed: tests/functional/test_sync.py holds, in class TestAnUncommittedChange, a test that after the refused sync git stash list in the worktree prints nothing"
 created = 2026-12-03 16:22:06+00:00
+started = 2026-12-05 09:07:27+00:00
 
 [[knowledge]]
 kind = "decision"

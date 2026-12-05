@@ -70,3 +70,8 @@ mark = "open"
 kind = "deviation"
 text = "T-1027 redrafted on 2026-12-05 on the word of the developer (redraft): its scenario moves from remove F-0001, which no longer leaves a file written, to complete S-0001 with S-0002 next, whose refused start leaves items/S-0001.toml written; set in its description, since fgraph keeps the output of a started Task; its check, T-1028 and T-1029 unchanged."
 noted = 2026-12-05 08:32:19+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-05 (redraft): T-1027 is redrafted on complete S-0001 with S-0002 next, its check unchanged, the scenario in its description (fgraph keeps the output of a started Task); the fix stays in run() of src/flowgraph/cli.py (T-1028), and T-1029 as agreed."
+noted = 2026-12-05 08:32:28+00:00

@@ -63,3 +63,8 @@ governs = [
 supersedes = [
     "B-0075#1",
 ]
+
+[[progress]]
+text = "red: exit 1 (--runxfail: test_add_finding_names_the_hand_back, AssertionError: refusal ends 'writes S-0001 alone' without the hand-back words)"
+noted = 2026-12-05 09:06:49+00:00
+task = "T-1037"

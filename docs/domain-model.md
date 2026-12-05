@@ -513,7 +513,8 @@ of work item. The developer said so on 2026-11-21.
   its own, so the line ends with its title, and the JSON does not change. Under a Feature the
   same two lines stand two columns further in. It is not
   marked `@`, whatever its Tasks, and it takes a place of
-  `development.parallel` in the places that can start, as a started one does.
+  `development.parallel` in the places that can start, as a started one does,
+  and is not counted against `limits.started`.
 - Under a work item of InProgress `fgraph status` lists each Task of it being
   worked, the developer's decision of 2026-11-21, after board 1's watch: the
   started Task as `    => T-0001  <title>`, and a blocked one as
@@ -3765,7 +3766,7 @@ development too.
   test file a started work item names.
   The start of a Feature, which starts one work item, is refused the same
   way, naming the Feature (Persistence). `fgraph status` counts as able to
-  start now only as many work items as `parallel` leaves places for (Order).
+  start now only as many work items as `parallel` and `limits.started` leave places for (Order).
 - The start of a Task is neither counted nor limited by `parallel`: a work
   item has one started Task at a time whatever the key. A work item that is
   not in Backlog is left to the start, which refuses it for its own state.

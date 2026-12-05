@@ -36,13 +36,15 @@ commit = "0ea532a1429214eaa63c3498531409831749e701"
 
 [[tasks]]
 id = "T-1022"
-state = "started"
+state = "completed"
 title = "Read several Feature ids at the shell -> fgraph goal ID [ID ...] prints the one line; a repeated id is refused"
 description = "Changes src/flowgraph/goal/read.py (goal_output takes the list of Feature ids and calls the new goal_line), src/flowgraph/parser/goal.py (the argument id takes nargs='+'), src/flowgraph/parser/views.py (passes the list of ids to goal_output) and the new tests/functional/test_goal_several.py. src/flowgraph/cli.py holds no goal code and is not changed."
 check = "uv run pytest tests/functional/test_goal_several.py"
 expected_output = "fgraph goal F-a F-b prints one /goal line naming both Features; fgraph goal F-a F-a is refused; tests/functional/test_goal_several.py proves both"
 created = 2026-12-03 07:20:30+00:00
 started = 2026-12-05 11:37:23+00:00
+completed = 2026-12-05 11:38:23+00:00
+commit = "ce96c37ee442e8a9574eceb46cec00febba00b98"
 
 [[tasks]]
 id = "T-1023"

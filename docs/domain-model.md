@@ -414,6 +414,11 @@ of work item. The developer said so on 2026-11-21.
   id never being refused for it (S-0205). It is a view of
   `fgraph status` and `fgraph watch`: no `next` command exists. The view holds
   it as data on the row, beside what the row waits for.
+- With `limits.started` set, `fgraph status` and `fgraph watch` head In Progress with the work
+  items started against it, `In Progress (2/3)`, a blocked one not counted, and show on each work
+  item of the bucket the whole days since its start, `3d`, `0d` on the day it started, after its
+  Tasks count, read from the record and the clock; with the limit unset nothing is shown. The
+  JSON and its keys are unchanged, and `fgraph context` shows neither (S-0217).
 - `fgraph start` given no id starts the first of them (S-0121, the decision of
   the developer of 2026-11-23: the first line of the Backlog that can start).
   The id is read from the rows of status before the checks

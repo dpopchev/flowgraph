@@ -165,13 +165,6 @@ def test_a_completed_file_that_holds_a_task_in_backlog_is_refused_naming_it(
         read_work_item_rows(tmp_path, CHORE)
 
 
-XFAIL = pytest.mark.xfail(
-    strict=True,
-    reason="B-0080: a file holding no Task is read with a NoTaskError, not a refusal naming the file",
-)
-
-
-@XFAIL
 def test_a_started_file_that_holds_no_task_is_refused_naming_it(tmp_path: Path) -> None:
     write_work_item(tmp_path, HALF)
     held = tomllib.loads((tmp_path / FILE).read_text("utf-8"))

@@ -20,7 +20,13 @@ from flowgraph.parent import FeatureIdError, RealizesError
 from flowgraph.record import ITEMS
 from flowgraph.record.parse_memo import Parse
 from flowgraph.relation import RelationError
-from flowgraph.task import GuardError, TaskIdError, TaskInProgressError, TaskNotFoundError
+from flowgraph.task import (
+    GuardError,
+    NoTaskError,
+    TaskIdError,
+    TaskInProgressError,
+    TaskNotFoundError,
+)
 from flowgraph.work_item.agent import AgentError
 from flowgraph.work_item.held_file import (
     HELD_ITEM,
@@ -170,7 +176,8 @@ def read_work_item(
 
     The ids it depends on are read as those of its own kind or of the kinds given. Raises
     WorkItemNotFoundError when the record holds no such item and WorkItemFileError when its file
-    does not hold one, as when it holds more than one started Task, the criterion of another
+    does not hold one, as when a started, blocked or completed file holds no Task, when it holds
+    more than one started Task, the criterion of another
     kind, a commit that is no sha, an agent that is none, an id it depends on that is of no kind,
     a progress line that names no Task of it, a blank title or reason, or an id that is not the
     name of its file.
@@ -181,6 +188,7 @@ def read_work_item(
         return item_held(held, item_id.kind, kinds)
     except (
         AgentError,
+        NoTaskError,
         TaskInProgressError,
         CriterionError,
         DecisionError,

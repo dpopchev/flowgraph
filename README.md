@@ -158,12 +158,14 @@ modules that sit beside the aggregates (`command/`, `across/`, `held/`,
 | -------------- | ------------------------------------------------------------------------------------------- |
 | `about/`       | the links of an item, a term or a file                                                      |
 | `across/`      | the shells of the aggregates that read others on the store: adds, views and checks by id    |
+| `brief/`       | the brief of a work item: the parts a coordinator hands an agent, read and printed          |
 | `bug/`         | the Bug kind and its ids                                                                    |
 | `command/`     | the commands that write a second aggregate, and the reactions run at one boundary           |
 | `context/`     | the status and the open questions under a budget                                            |
 | `criterion/`   | the criterion of a work item and its commit                                                 |
 | `development/` | branch, commits, scope, gate and the checks of a landing                                    |
 | `feature/`     | the Feature, its states, moves and views                                                    |
+| `goal/`        | the /goal line of a Feature, worded for a developer to paste                                |
 | `graph/`       | the nodes and edges of a record as one document, and the check of its relations at the read |
 | `held/`        | the shapes of an item file: its tables, the times it holds, its refusal                     |
 | `item/`        | an item's ids and commands by id                                                            |

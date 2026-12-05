@@ -1,5 +1,5 @@
 id = "F-0043"
-state = "backlog"
+state = "started"
 title = "Raise the parts of a frame of fgraph watch the developer asked for from none to six"
 description = "Grouped on 2026-12-03 on the word of the developer (agree) from the review of the Backlog by read-only subagent sonnet-groom: six Stories of the frame of fgraph watch, sharing src/flowgraph/status/frame.py and its line renderers, so one lane takes them in order. The wording questions of each Story (does fgraph status follow watch, which location, which categories, what an inbox note shows) are answered when the Feature is ordered."
 about = [
@@ -8,6 +8,7 @@ about = [
     "frame",
 ]
 created = 2026-12-03 16:09:38+00:00
+started = 2026-12-05 11:38:28+00:00
 criteria = [
     "each line of the Backlog shows a count in brackets, a Feature as [n W]",
     "each line of what an item depends on opens with --",
@@ -37,3 +38,13 @@ mark = "standing"
 supersedes = [
     "F-0043#2",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The developer pasted the /goal line of fgraph goal F-0043 (8 hours) on 2026-12-05, started at 2026-12-05T11:38:18Z: this session coordinates F-0043, one lane per work item, at most 3 at once per development.parallel."
+noted = 2026-12-05 11:38:23+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-05 (task): S-0198 gains T-1159, a lint wrap of tests/functional/test_status_backlog_count.py (E501 on the def line of test_no_line_of_a_feature_of_the_backlog_shows_progress, from T-1103), as a Task of its own in place of widening T-1105, since T-1103 is closed. Earlier the same day T-1104 was widened by tests/status/text/test_status_completed_under.py (deviation on T-1104)."
+noted = 2026-12-05 13:03:15+00:00

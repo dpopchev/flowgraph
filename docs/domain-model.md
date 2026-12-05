@@ -922,6 +922,7 @@ file that holds it:
 `fgraph: error: <path>: <relation> names <id>, which is not in the record`, or
 `fgraph: error: <path>: <relation> closes a cycle: S-0001 -> S-0002 -> S-0001`, or, for the supersedes,
 `fgraph: error: <path>: supersedes closes a cycle: S-0001#1 -> S-0001#2 -> S-0001#1`, the file of the first ref.
+A supersedes that names a ref no line of the record holds, as a hand edit or a merge can write it, is refused the same way, `fgraph: error: <path>: supersedes names S-0001#9, which no line of the record holds`, the file that holds it.
 An `amends` must name a completed work item at the read as at the write (B-0028): an amends of a
 work item in Backlog, started, blocked or removed, as a file edited by hand or merged can hold, is
 refused the same way, `fgraph: error: <path>: amends names S-0001, which is not completed`; the

@@ -77,12 +77,23 @@ def _at_once(limit: Limit) -> str:
             assert_never(limit)
 
 
-def goal_line(feature: FeatureId, items: Sequence[WorkItemId], limit: Limit, hours: Hours) -> str:
-    """The /goal line that develops the work items of the Feature in at most that many hours."""
-    named = feature_id_text(feature)
-    ids = _joined([work_item_id_text(each) for each in items])
+def goal_line(
+    features: Sequence[tuple[FeatureId, Sequence[WorkItemId]]], limit: Limit, hours: Hours
+) -> str:
+    """The /goal line that develops the work items of the Features in at most that many hours.
+
+    Each Feature is listed under its own fgraph show, in the order given.
+    """
+    named = _joined([feature_id_text(feature) for feature, _ in features])
+    lists = _joined(
+        [
+            f"fgraph show {feature_id_text(feature)} lists "
+            f"{_joined([work_item_id_text(each) for each in items])} completed"
+            for feature, items in features
+        ]
+    )
     return (
-        f"/goal Develop {named} until fgraph show {named} lists {ids} completed, "
+        f"/goal Develop {named} until {lists}, "
         f"or stop after {hours} hours. This session is the coordinator: it hands each whole "
         f"work item to one subagent, {_at_once(limit)}. The goal is met as well when this "
         "session prints [HALT] <id>: <the decision needed> on a change to a criterion, a Task "

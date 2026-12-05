@@ -28,7 +28,7 @@ THREE = Parallel(3)
 
 
 def line(*ids: str, limit: Limit = THREE, hours: int = 8) -> str:
-    return goal_line(FEATURE, items(*ids), limit, Hours(hours))
+    return goal_line([(FEATURE, items(*ids))], limit, Hours(hours))
 
 
 def test_the_line_of_three_work_items_with_parallel_3_and_8_hours_is_the_whole_line() -> None:

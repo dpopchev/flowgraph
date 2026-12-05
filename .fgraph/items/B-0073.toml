@@ -19,16 +19,13 @@ expected = "a refused command leaves every file of the record as it was before i
 
 [[tasks]]
 id = "T-1027"
-state = "blocked"
+state = "started"
 title = "Add tests/functional/test_refused_restores.py, failing on the expected of B-0073: a refused command leaves a file written"
 description = "Redrafted on 2026-12-05 on the word of the developer (redraft), from the probes of read-only subagent sonnet-b0073; this description replaces the scenario of the expected output, which fgraph keeps as written once started. The scenario of 2026-12-03 (remove F-0001) no longer fails, since _removed_with_feature of src/flowgraph/command/react.py restores the files itself (1e8551ae); _completion_reacted calls start_next with no restore, so complete S-0001 leaves items/S-0001.toml written completed. Scenario: complete S-0001, on a record of a Feature with two Stories each holding a Task (S-0001 started, its Task completed, S-0002 next), run on open_files with save_work_item delegating to the real save on its first call and raising WorkItemMismatchError from its second (the start of S-0002), exits 2 with one line fgraph: error: ... and leaves every file of .fgraph (text by path) as it was before the command; strict xfail naming B-0073. One new file (about 90 lines), no source change. Model: tests/functional/test_write_refused.py (its fgraph() helper and replaced_work_item) and files_of of tests/functional/test_supersedes_cycle.py; pytestmark = pytest.mark.functional. Fixture in tmp_path, development off (the default): add feature f --criterion x --criterion y; add story --given a --when b --then c --parent F-0001 --realizes 1 (S-0001); the same with --realizes 2 (S-0002); add task 't -> o' --parent S-0001 --output o; add task 't -> o' --parent S-0002 --output o (S-0002 needs a Task, else its start is skipped and the command exits 0); start F-0001; start T-0001; complete T-0001. Test: held = files_of(record); status = fgraph(['complete', 'S-0001'], open_store=<a store whose save_work_item calls the real save on call 1 and raises WorkItemMismatchError('x: the Story written reads back different') from call 2, a call counter in the wrapper>); assert (status, files_of(record)) == (2, held). XFAIL = pytest.mark.xfail(strict=True, reason='B-0073: a refused command leaves the files it wrote'). Red first: under --runxfail the test fails on items/S-0001.toml; before the change the check exits 1 (the file is missing). Existing tests: none changes; if one fails, stop and say which. Out of bounds: every file under src/, every other test, the docs."
 check = "uv run pytest tests/functional/test_refused_restores.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_refused_restores.py"
 expected_output = "created: tests/functional/test_refused_restores.py states that remove F-0001 --reason r on a record of a Feature and one Story, run on open_files with save_work_item replaced by a save raising WorkItemMismatchError, exits 2 with one line fgraph: error: ... and leaves every file of .fgraph (text by path) as it was before the command; the test carries a strict xfail naming B-0073"
 created = 2026-12-03 16:21:17+00:00
 started = 2026-12-05 08:23:54+00:00
-since = 2026-12-05 08:24:55+00:00
-reason = "red cannot be made: the drafted test (remove F-0001, save_work_item raising) already passes under --runxfail (XPASS strict) because the refusal comes before any write; the same with save_feature raising, files unchanged; premise \"Feature file saved first\" is stale on this tree"
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1028"

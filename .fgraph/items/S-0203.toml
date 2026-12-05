@@ -42,12 +42,13 @@ commit = "3f61dff3d01c21126e418d2e49321ad167b94085"
 
 [[tasks]]
 id = "T-1084"
-state = "backlog"
+state = "started"
 title = "Say in docs/reference.md that fgraph init, set and unset write every key of config.toml, the unset ones commented out with what they are for"
 description = "Change docs/reference.md only; find the passage by grep, never by line number; one short paragraph in it; plain ASCII; keep each default commented out and a key that is set is uncommented whole on one line each: the check greps them. Say too that a comment of the developer's own in the file is not kept by a set or an unset, since the file is written from its keys (one clause only). README.md says only that fgraph init makes .fgraph/: it does not change. Out of bounds: every other file."
 check = "grep -q 'each default commented out' docs/reference.md && grep -q 'a key that is set is uncommented' docs/reference.md"
 expected_output = "changed: docs/reference.md, in its passage on fgraph init (grep -n 'fgraph init' docs/reference.md, the one that begins 'fgraph init makes the record'), says that config.toml of a new record holds every key of the configuration, each default commented out under a line saying what it is for, that fgraph config set and fgraph config unset write the same file, a key that is set uncommented and every other as it was, and that an existing record is left as it is by init (S-0203)"
 created = 2026-12-04 17:42:03+00:00
+started = 2026-12-05 06:02:10+00:00
 
 [[knowledge]]
 kind = "finding"

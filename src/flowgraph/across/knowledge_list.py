@@ -15,6 +15,7 @@ from datetime import datetime
 from flowgraph.across.term_about import term_asked
 from flowgraph.criterion import said
 from flowgraph.feature import feature_detail
+from flowgraph.knowledge import utc_day
 from flowgraph.knowledge.model import (
     DECISION,
     DEVIATION,
@@ -163,7 +164,7 @@ def knowledge_text(
         only = "live " if live else ""
         return f"no {only}{kind or 'knowledge'} lines{about_it}{held} in the record\n"
     return "".join(
-        f"{entry.noted.date().isoformat()}  {entry.kind}  {entry.ref or entry.item}  {entry.text}"
+        f"{utc_day(entry.noted)}  {entry.kind}  {entry.ref or entry.item}  {entry.text}"
         f"{mark_text(entry.mark)}{about_text(entry.about)}{governs_text(entry.governs)}\n"
         for entry in entries
     )

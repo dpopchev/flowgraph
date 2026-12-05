@@ -50,7 +50,7 @@ RECORD = (
 )
 TEXT = (
     "Governed by\n"
-    "  decision  2026-01-01  S-0001  the gate holds no state\n"
+    "  decision  2026-01-01 UTC  S-0001  the gate holds no state\n"
     "Terms\n"
     "  gate  a check before a landing  (S-0001#2 about gate)\n"
     "  lane  a path of work at one time  (gate part of lane)\n"
@@ -153,6 +153,6 @@ def test_a_term_is_refused_in_one_line(record: Path) -> None:
 def test_about_without_through_lists_both_lines(record: Path) -> None:
     assert fgraph(["about", "src/gate.py"], record).out == (
         "Governed by\n"
-        "  decision  2026-01-01  S-0001  the gate holds no state\n"
-        "  decision  2026-01-01  S-0001  the gate holds a state\n"
+        "  decision  2026-01-01 UTC  S-0001  the gate holds no state\n"
+        "  decision  2026-01-01 UTC  S-0001  the gate holds a state\n"
     )

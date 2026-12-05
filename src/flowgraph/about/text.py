@@ -2,7 +2,7 @@
 
 from flowgraph.about.links import FileLinks, ItemLinks, TermLinks, Touching
 from flowgraph.across.knowledge_governed import governed_text
-from flowgraph.knowledge import about_text, governs_text
+from flowgraph.knowledge import about_text, governs_text, utc_day
 
 
 def item_text(links: ItemLinks) -> str:
@@ -16,7 +16,7 @@ def item_text(links: ItemLinks) -> str:
         (
             "knowledge",
             [
-                f"{row.kind}  {row.noted.date().isoformat()}  {row.text}"
+                f"{row.kind}  {utc_day(row.noted)}  {row.text}"
                 f"{about_text(row.about)}{governs_text(row.governs)}"
                 for row in links.knowledge
             ],
@@ -33,7 +33,7 @@ def term_about_text(links: TermLinks) -> str:
     """The items line and the knowledge lines of a term, each left out for none."""
     items = [f"{each.id}{_via(each.via)}" for each in links.items]
     knowledge = [
-        f"    {line.entry.item}  {line.entry.kind}  {line.entry.noted.date().isoformat()}"
+        f"    {line.entry.item}  {line.entry.kind}  {utc_day(line.entry.noted)}"
         f"  {line.entry.text}{_via(line.via)}\n"
         for line in links.knowledge
     ]

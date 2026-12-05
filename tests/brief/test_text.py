@@ -52,7 +52,7 @@ def test_the_feature_lists_its_id_bucket_title_description_and_knowledge() -> No
         "  F-0001  in-progress  a feature\n"
         "  description  what it holds\n"
         "  Knowledge (1)\n"
-        "    decision  2026-01-01  one gate  (about gate)  (governs src/gate.py)\n"
+        "    decision  2026-01-01 UTC  one gate  (about gate)  (governs src/gate.py)\n"
     )
 
 
@@ -68,7 +68,7 @@ def test_a_feature_with_no_description_and_no_knowledge_lists_its_line_alone() -
 def test_the_governing_lines_are_listed_under_governed_by() -> None:
     brief = Brief(DETAIL, None, None, None, (GOVERNING,), ())
     assert brief_text(brief).removeprefix(show_text(DETAIL)) == (
-        "Governed by\n  decision  2026-01-01  S-0001  no state\n"
+        "Governed by\n  decision  2026-01-01 UTC  S-0001  no state\n"
     )
 
 
@@ -82,8 +82,8 @@ def test_a_line_superseded_since_the_start_is_listed_right_after_governed_by() -
         DETAIL, None, None, None, (GOVERNING,), (), (Superseded("S-0001#1", "S-0001#2", NOW),)
     )
     assert brief_text(brief).removeprefix(show_text(DETAIL)) == (
-        "Governed by\n  decision  2026-01-01  S-0001  no state\n"
-        "Superseded since its start\n  S-0001#1 superseded by S-0001#2 on 2026-01-01\n"
+        "Governed by\n  decision  2026-01-01 UTC  S-0001  no state\n"
+        "Superseded since its start\n  S-0001#1 superseded by S-0001#2 on 2026-01-01 UTC\n"
     )
 
 

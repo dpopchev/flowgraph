@@ -80,7 +80,7 @@ def test_a_completed_bug_and_a_completed_upkeep_keep_the_answer(
 ) -> None:
     runs(tmp_path, *standing_alone(add, item))
     fgraph(["verify", item, "--yes", TEXT], tmp_path)
-    assert f"  verified     yes  2026-01-01  {TEXT}\n" in fgraph(["show", item], tmp_path).out
+    assert f"  verified     yes  2026-01-01 UTC  {TEXT}\n" in fgraph(["show", item], tmp_path).out
 
 
 @pytest.mark.parametrize(
@@ -153,7 +153,7 @@ def test_a_no_after_a_yes_is_refused_and_the_yes_stays(tmp_path: Path) -> None:
     runs(tmp_path, *STANDING_ALONE, ["verify", "S-0001", "--yes", TEXT])
     second = fgraph(["verify", "S-0001", "--no", "it fails"], tmp_path)
     shown = fgraph(["show", "S-0001"], tmp_path).out
-    assert (second.status, f"verified     yes  2026-01-01  {TEXT}" in shown) == (2, True)
+    assert (second.status, f"verified     yes  2026-01-01 UTC  {TEXT}" in shown) == (2, True)
 
 
 def test_a_no_refused_adds_no_bug(tmp_path: Path) -> None:

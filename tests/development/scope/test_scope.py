@@ -17,7 +17,7 @@ from flowgraph.store.store import TermStore
 from flowgraph.story import make_story, make_story_id
 from flowgraph.term import Term, make_term
 from flowgraph.upkeep import make_upkeep_id
-from flowgraph.work_item import WorkItemState
+from flowgraph.work_item import WorkItemId, WorkItemNotFoundError, WorkItemState
 
 pytestmark = pytest.mark.command
 
@@ -49,6 +49,11 @@ def store(saved: list[WorkItemState | Queue]) -> Store:
         find_changed_files=never,
         restore_files=never,
     )
+
+
+def not_held(item_id: WorkItemId) -> Never:
+    """A read of a work item the record does not hold."""
+    raise WorkItemNotFoundError(item_id)
 
 
 def work_tree(branch: str) -> WorkTree:
@@ -90,11 +95,16 @@ def test_the_work_item_the_branch_owns_is_saved() -> None:
 
 
 def test_another_work_item_is_refused_naming_the_owner_of_the_branch() -> None:
+    new = replace(store([]), load_work_item=not_held)
     with pytest.raises(
         OutOfScopeError,
-        match=rf"^S-0002 is not written here: the branch {BRANCH} writes S-0001 alone$",
+        match=(
+            rf"^S-0002 is not written here: the branch {BRANCH} writes S-0001 alone; put the "
+            r"finding in your hand-back and the coordinator files it on main "
+            r"with fgraph add --filed-during S-0001$"
+        ),
     ):
-        within(store([]), lambda: SCOPE, never).save_work_item(OTHER)
+        within(new, lambda: SCOPE, never).save_work_item(OTHER)
 
 
 def test_another_work_item_refused_is_not_saved() -> None:

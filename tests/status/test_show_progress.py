@@ -63,8 +63,8 @@ def test_the_lines_of_a_task_follow_its_description_in_the_order_noted() -> None
         "    bucket           in-progress",
         "    expected output  an output",
         "    description      how",
-        "    progress         2026-01-02  red: 1 failed",
-        "    progress         2026-01-03  green",
+        "    progress         2026-01-02 UTC  red: 1 failed",
+        "    progress         2026-01-03 UTC  green",
     ]
 
 
@@ -76,7 +76,7 @@ def test_a_task_with_no_line_is_shown_with_none() -> None:
 
 def test_the_lines_of_the_work_item_follow_under_progress() -> None:
     text = show_text(detail(progress=noted()))
-    assert text.endswith("Progress (1)\n  2026-01-02  the parser is read\n")
+    assert text.endswith("Progress (1)\n  2026-01-02 UTC  the parser is read\n")
 
 
 def test_no_progress_heading_is_shown_when_every_line_names_a_task() -> None:
@@ -89,8 +89,8 @@ def test_the_lines_of_the_work_item_follow_the_knowledge_lines() -> None:
     knowledge = [KnowledgeRow("finding", ON, "a fact")]
     text = show_text(detail(progress=noted(), knowledge=knowledge))
     assert text.endswith(
-        "Knowledge (1)\n  finding  2026-01-02  a fact\n"
-        "Progress (1)\n  2026-01-02  the parser is read\n"
+        "Knowledge (1)\n  finding  2026-01-02 UTC  a fact\n"
+        "Progress (1)\n  2026-01-02 UTC  the parser is read\n"
     )
 
 

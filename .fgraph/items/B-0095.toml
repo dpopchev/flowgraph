@@ -1,0 +1,13 @@
+id = "B-0095"
+state = "backlog"
+title = "Cut the checks fgraph complete T-nnnn runs on a tree other than the worktree of its work item from every one to none"
+description = "Filed during B-0071 from the hand-back of lane sonnet-b0071 on 2026-12-05. Its Tasks are written when it is ordered."
+about = [
+    "task",
+]
+created = 2026-12-05 10:50:12+00:00
+filed_during = "B-0071"
+
+[criterion]
+observed = "Lane sonnet-b0071 reported on 2026-12-05: fgraph complete T-1034 in the worktree of B-0071 printed XFAIL tests/functional/test_commit_task.py::TestTheCommitRefused::test_a_prose_word_of_a_bare_directory_names_no_file_under_it - B-0071 ... 92 passed, 1 xfailed, while the worktree file held no xfail mark (removed by b13189c8, the commit given) and passed alone (12 passed); the mark existed only at 20478a27 (T-1033). Not reproduced by the coordinator; the check passed either way."
+expected = "fgraph complete T-nnnn runs the check of its Task on the worktree of its work item at the commit given, so what it prints is what that tree holds"

@@ -120,7 +120,7 @@ class TestAFileGovernedFromADirectoryBelowTheTop:
     def test_show_lists_the_line_with_the_path_from_the_top(
         self, noted: Outcome, checkout: Path
     ) -> None:
-        assert f"  decision  2026-01-01  {LINE}  (governs work.txt)\n" in (
+        assert f"  decision  2026-01-01 UTC  {LINE}  (governs work.txt)\n" in (
             fgraph(["show", "S-0001"], checkout).out
         )
 
@@ -130,7 +130,7 @@ class TestAFileGovernedFromADirectoryBelowTheTop:
         task = git(checkout, "log", "--format=%H", "--grep", "the work of the Task")
         story = git(checkout, "log", "--format=%H", "--grep", "land the Story")
         assert fgraph(["about", "work.txt"], checkout).out == (
-            f"Governed by\n  decision  2026-01-01  S-0001  {LINE}\n"
+            f"Governed by\n  decision  2026-01-01 UTC  S-0001  {LINE}\n"
             f"S-0001  {story}  {TITLE}\n  T-0001  {task}  {TASK_TITLE}\n"
         )
 
@@ -145,7 +145,7 @@ class TestAFileNoDiskHoldsAndNoCommitTouched:
         assert about.status == 0
 
     def test_about_lists_the_line_alone(self, about: Outcome) -> None:
-        assert about.out == f"Governed by\n  decision  2026-01-01  S-0001  {LINE}\n"
+        assert about.out == f"Governed by\n  decision  2026-01-01 UTC  S-0001  {LINE}\n"
 
 
 class TestAFileNoLineGoverns:

@@ -33,19 +33,21 @@ def shown(*rows: KnowledgeRow) -> str:
 
 def test_a_line_marked_open_ends_with_its_mark() -> None:
     assert shown(KnowledgeRow("finding", NOW, "a text", mark="open")).endswith(
-        "Knowledge (1)\n  finding  2026-01-01  a text  (open)\n"
+        "Knowledge (1)\n  finding  2026-01-01 UTC  a text  (open)\n"
     )
 
 
 def test_the_mark_comes_before_the_terms_and_the_files_of_the_line() -> None:
     row = KnowledgeRow("finding", NOW, "a text", ["gate"], ["src/gate.py"], "open")
     assert shown(row).endswith(
-        "  finding  2026-01-01  a text  (open)  (about gate)  (governs src/gate.py)\n"
+        "  finding  2026-01-01 UTC  a text  (open)  (about gate)  (governs src/gate.py)\n"
     )
 
 
 def test_a_line_with_no_mark_ends_with_its_text() -> None:
-    assert shown(KnowledgeRow("finding", NOW, "a text")).endswith("  finding  2026-01-01  a text\n")
+    assert shown(KnowledgeRow("finding", NOW, "a text")).endswith(
+        "  finding  2026-01-01 UTC  a text\n"
+    )
 
 
 def test_a_decision_of_a_feature_marked_standing_ends_with_its_mark() -> None:
@@ -57,13 +59,13 @@ def test_a_decision_of_a_feature_marked_standing_ends_with_its_mark() -> None:
         knowledge=[KnowledgeRow("decision", NOW, "a text", mark="standing")],
     )
     assert feature_text(detail, [], "backlog").endswith(
-        "  decision  2026-01-01  a text  (standing)\n"
+        "  decision  2026-01-01 UTC  a text  (standing)\n"
     )
 
 
 def test_a_superseded_line_ends_with_the_ref_of_the_line_that_supersedes_it() -> None:
     row = KnowledgeRow("decision", NOW, "a text", superseded_by=["S-0001#2"])
-    assert shown(row).endswith("  decision  2026-01-01  a text  (superseded by S-0001#2)\n")
+    assert shown(row).endswith("  decision  2026-01-01 UTC  a text  (superseded by S-0001#2)\n")
 
 
 def test_the_refs_that_supersede_a_line_come_after_its_mark_terms_and_files() -> None:
@@ -71,7 +73,7 @@ def test_the_refs_that_supersede_a_line_come_after_its_mark_terms_and_files() ->
         "finding", NOW, "a text", ["gate"], ["src/gate.py"], "open", superseded_by=["S-0001#2"]
     )
     assert shown(row).endswith(
-        "  finding  2026-01-01  a text  (open)  (about gate)  (governs src/gate.py)"
+        "  finding  2026-01-01 UTC  a text  (open)  (about gate)  (governs src/gate.py)"
         "  (superseded by S-0001#2)\n"
     )
 
@@ -90,5 +92,5 @@ def test_a_superseded_line_of_a_feature_ends_with_the_refs_that_supersede_it() -
         knowledge=[KnowledgeRow("decision", NOW, "a text", superseded_by=["F-0001#2"])],
     )
     assert feature_text(detail, [], "backlog").endswith(
-        "  decision  2026-01-01  a text  (superseded by F-0001#2)\n"
+        "  decision  2026-01-01 UTC  a text  (superseded by F-0001#2)\n"
     )

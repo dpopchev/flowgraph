@@ -16,6 +16,11 @@ agent = "haiku-b0070"
 commit = "45b3ba77"
 filed_during = "S-0205"
 
+[verified]
+answer = "yes"
+text = "Run on main at 45b3ba77 by haiku-b0070 on 2026-12-05: pytest tests/functional/test_sync.py -k 'UncommittedChange or stash' -> 3 passed; in a throwaway repository a started Task's worktree with README.md modified and marker.txt untracked, main moved: fgraph sync exits 2 with fgraph: error: fgraph sync merges main into a work tree with nothing uncommitted: ... holds README.md -- commit the Task's work, or block the Task first (fgraph block T-nnnn --reason TEXT --waiting-on TEXT), then sync; git stash list empty before and after; git status --short after: M README.md, ?? marker.txt, the work intact."
+on = 2026-12-05 09:27:55+00:00
+
 [criterion]
 observed = "On 2026-12-02 fgraph sync refused the worktrees of B-0062 and S-0205, each holding the uncommitted work of a Task blocked on a red main (fgraph sync merges main into a work tree with nothing uncommitted); the lanes moved the work aside with git stash push / pop around the sync as the coordinator told them, and since refs/stash is one for every worktree of a repository, the pop of the S-0205 lane applied the stash of the B-0062 lane (a modify/delete conflict on tests/functional/test_commit_deletions.py); no work was lost"
 expected = "a lane brings main into a worktree that holds the uncommitted work of a started Task without touching refs/stash: fgraph sync carries that work across the merge, or refuses naming a way that keeps it in the worktree alone"

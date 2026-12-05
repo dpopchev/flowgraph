@@ -39,7 +39,7 @@ UNDER = [
 COMPLETED = [*STARTED, ["complete", "T-0001", "--commit", "abc1234"]]
 D = "the description names one more file"
 AMEND = ["amend", "T-0001", "--description", "a new how", "--deviation", D]
-KNOWLEDGE = f"Knowledge (1)\n  deviation  2026-01-01  {D}\n"
+KNOWLEDGE = f"Knowledge (1)\n  deviation  2026-01-01 UTC  {D}\n"
 
 
 @dataclass(frozen=True)

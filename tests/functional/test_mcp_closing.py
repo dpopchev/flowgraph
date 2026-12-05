@@ -249,7 +249,7 @@ def test_the_story_is_completed_at_the_merge_commit(agent: Run) -> None:
 def test_the_answer_and_its_text_are_kept(agent: Run) -> None:
     shown = cli(agent.project, "show", "S-0001").out
     kept = [
-        (words[1], words[3:])
+        (words[1], words[4:])
         for words in (line.split() for line in shown.splitlines())
         if words[:1] == ["verified"]
     ]

@@ -1590,6 +1590,15 @@ fgraph config set development.parallel 2
 # fgraph: error: the configuration is not set here: the branch wi/S-0001-raise-the-stories-fgraph writes S-0001 alone
 ```
 
+A work item the record does not hold is refused with the hand-back named: the
+finding goes in the hand-back of the lane and the coordinator files it on main
+with `fgraph add --filed-during`.
+
+```sh
+fgraph add bug "A defect found" --filed-during S-0001 ...
+# fgraph: error: B-0001 is not written here: the branch wi/S-0001-raise-the-stories-fgraph writes S-0001 alone; put the finding in your hand-back and the coordinator files it on main with fgraph add --filed-during S-0001
+```
+
 A key is taken back to its default by `fgraph config unset KEY`, which leaves
 it out of the file, or by setting that default, `fgraph config set
 development.merge merge-commit`, which writes it there. `parallel` and `gate`
@@ -3286,6 +3295,10 @@ fgraph watch --count 1
 The count is that of every work item, under a Feature or standing alone, a
 removed one not held; the time is the one the clock of the run gives, in UTC.
 `fgraph status` prints no such line and its JSON holds no such key.
+
+Every other time that fgraph prints in text is a day, and it is a
+day in UTC followed by UTC, as 2026-01-01 UTC: so it is in `show`,
+`knowledge`, `about` and `brief`. The times of the JSON hold +00:00 (S-0197).
 
 A frame shows the buckets `watch.buckets` names.
 

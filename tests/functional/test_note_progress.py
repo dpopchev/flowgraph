@@ -108,9 +108,9 @@ def test_show_lists_the_line_of_the_task_under_it_and_that_of_the_item_last(
         "  T-0001  a task title\n"
         "    bucket           in-progress\n"
         "    expected output  an output\n"
-        "    progress         2026-01-01  red: 1 failed\n"
+        "    progress         2026-01-01 UTC  red: 1 failed\n"
         "Progress (1)\n"
-        "  2026-01-01  the parser is read; next the show\n"
+        "  2026-01-01 UTC  the parser is read; next the show\n"
     )
 
 
@@ -118,7 +118,9 @@ def test_show_lists_the_lines_of_the_item_in_the_order_noted(record: Path) -> No
     first = ["note", "S-0001", "--progress", "the first"]
     second = ["note", "S-0001", "--progress", "the second"]
     outcome = runs(record, first, second, ["show", "S-0001"])
-    assert outcome.out.endswith("Progress (2)\n  2026-01-01  the first\n  2026-01-01  the second\n")
+    assert outcome.out.endswith(
+        "Progress (2)\n  2026-01-01 UTC  the first\n  2026-01-01 UTC  the second\n"
+    )
 
 
 def test_knowledge_lists_no_progress_line(record: Path) -> None:
@@ -199,4 +201,4 @@ def test_a_finding_on_a_task_stays_refused(record: Path) -> None:
 
 def test_a_finding_on_the_work_item_is_still_listed_under_knowledge(record: Path) -> None:
     outcome = runs(record, ["note", "S-0001", "--finding", "x"], ["show", "S-0001"])
-    assert outcome.out.endswith("Knowledge (1)\n  finding  2026-01-01  x\n")
+    assert outcome.out.endswith("Knowledge (1)\n  finding  2026-01-01 UTC  x\n")

@@ -17,10 +17,10 @@ from flowgraph.development.commit_held import check_commit_held
 from flowgraph.development.driver import check_complexity
 from flowgraph.development.limits import check_agent_limit, check_started_limit
 from flowgraph.development.named_files import check_files_named
+from flowgraph.development.on_main import check_complete_on_main, check_start_on_main
 from flowgraph.development.overlap import check_files_free
 from flowgraph.development.parallel import check_parallel
 from flowgraph.development.remove_started import check_remove_on_main
-from flowgraph.development.scope import check_complete_on_main, check_start_on_main
 from flowgraph.development.task_check import check_task_amended, check_task_checked
 from flowgraph.development.task_red import check_task_red
 from flowgraph.development.task_run import check_task_run

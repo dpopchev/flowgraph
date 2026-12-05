@@ -92,4 +92,4 @@ def test_a_progress_line_given_a_mark_leaves_the_file_of_the_work_item_as_it_was
 
 def test_a_finding_given_a_mark_is_kept_with_its_mark(record: Path) -> None:
     outcome = runs(record, ["note", "S-0001", "--finding", "x", "--standing"], ["show", "S-0001"])
-    assert "  finding  2026-01-01  x  (standing)\n" in outcome.out
+    assert "  finding  2026-01-01 UTC  x  (standing)\n" in outcome.out

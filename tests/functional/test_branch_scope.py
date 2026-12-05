@@ -159,7 +159,10 @@ def test_a_task_added_to_its_own_story_on_the_branch_is_written(branch: Path) ->
 def test_a_story_added_on_the_branch_is_refused(branch: Path) -> None:
     assert refusal(fgraph(ADD_STORY, branch)) == (
         2,
-        [f"fgraph: error: S-0004 is not written here: {ALONE}"],
+        [
+            f"fgraph: error: S-0004 is not written here: {ALONE}; put the finding in your"
+            " hand-back and the coordinator files it on main with fgraph add --filed-during S-0001"
+        ],
     )
 
 

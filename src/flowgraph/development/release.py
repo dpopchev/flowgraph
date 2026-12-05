@@ -29,7 +29,7 @@ from flowgraph.criterion import Hypothesis
 from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import OpenGit, ReleaseSteps, Said
 from flowgraph.development.git import GitError
-from flowgraph.development.scope import check_on_main
+from flowgraph.development.on_main import check_on_main
 from flowgraph.development.version import (
     Bump,
     Version,

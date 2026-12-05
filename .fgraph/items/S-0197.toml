@@ -12,6 +12,11 @@ completed = 2026-12-05 10:34:44+00:00
 agent = "sonnet-s0197"
 commit = "36bca5a6"
 
+[verified]
+answer = "yes"
+text = "Run on main at acedbc23 (after the landing 36bca5a6) on 2026-12-05 by subagent sonnet-s0197 in a throwaway record with TZ=Europe/Sofia: show S-0001 printed 'finding  2026-12-05 UTC  a finding' and 'decision  2026-12-05 UTC  a rule  (standing) ...'; knowledge '2026-12-05 UTC  decision  S-0001#2 ...'; about gate and show gate 'added  2026-12-05 UTC'; about src/a.py 'decision  2026-12-05 UTC  S-0001  a rule'; status prints no time; the JSON of show and knowledge held 'noted': '2026-12-05T10:35:15+00:00'; fgraph watch --count 1 printed the head '0/1 W  2026-12-05 10:35:36+00:00' while the local time was 12:35:36 EET. No bare day and no offset other than +00:00 was printed. The UTC and the Sofia day were the same at the run, so the day itself does not tell UTC from local here; the UTC word and the +00:00 of the frame do. The utc_day of a time at 23:30 -02:00 printed as the next UTC day is held by tests/functional/test_dates_utc.py."
+on = 2026-12-05 10:35:52+00:00
+
 [criterion]
 given = "a developer whose machine runs in the zone Europe/Sofia"
 when = "they read a time fgraph prints: a frame of watch, a note, a status"

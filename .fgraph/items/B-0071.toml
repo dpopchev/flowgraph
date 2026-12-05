@@ -21,12 +21,13 @@ expected = "fgraph commit T-nnnn commits the changes of the files its Task names
 
 [[tasks]]
 id = "T-1033"
-state = "backlog"
+state = "started"
 title = "Add a test to tests/functional/test_commit_task.py for a description that says src/: in prose -> its refusal of src/other.py, under a strict xfail"
 description = "Drafted on 2026-12-03 by read-only subagent sonnet-b0071 and agreed by the developer (agree-all). One file: tests/functional/test_commit_task.py (209 lines on 2026-12-03), no source change. Cause, probed on main 2026-12-03: path_words of src/flowgraph/development/named_files.py strips a trailing : and ., so the prose word src/: becomes the directory word src/, and a file under src/ passes as named; the description of T-1018 said 'uncommitted change of T-1015 under src/: do not touch it', which swept the src/ files of T-1015 into its commit. Add to class TestTheCommitRefused one test built on started_task(tmp_path, 'changed: tests/named.py', description='One file: tests/named.py. The change of T-1015 under src/: do not touch it. Out of bounds: every file but this one.') and changed(worktree, 'tests/named.py', 'src/other.py'); assert last(commit(worktree, *MESSAGE)) == (2, ['fgraph: error: T-0001 cannot commit: its brief does not name src/other.py -- nothing is committed; take each back or have the brief name it']) (take the exact words from the existing refusal test of the file). XFAIL = pytest.mark.xfail(strict=True, reason='B-0071: a prose word src/: names the directory src/'). Red first: before the change the check exits 1 on its grep; see the test fail under --runxfail on exit 0 against 2. Existing tests: the others of the file stay as they are and pass. Out of bounds: every file under src/, every other test, the docs."
 check = "uv run pytest tests/functional/test_commit_task.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_commit_task.py"
 expected_output = "changed: tests/functional/test_commit_task.py states that a Task whose description reads The change of T-1015 under src/: do not touch it. refuses fgraph commit when src/other.py changed beside the named tests/named.py, with the last line fgraph: error: T-0001 cannot commit: its brief does not name src/other.py -- nothing is committed; take each back or have the brief name it; the test carries a strict xfail naming B-0071"
 created = 2026-12-03 16:21:50+00:00
+started = 2026-12-05 09:56:22+00:00
 
 [[tasks]]
 id = "T-1034"

@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "S-0205"
 
+[verified]
+answer = "no"
+text = "Run on main at ca418007 (after the landing 538c3e89) on 2026-12-05 by subagent haiku-b0072, by grep and read of README.md and docs/domain-model.md: README.md holds no passage on what can start and no '0 can start' form exists (grep exit 1); the bullet at about line 382 now names limits.started (lines 411-414) and the paragraph at about 3731 says status and watch count what can start by development.parallel and limits.started. Two passages of docs/domain-model.md still name development.parallel alone for what status counts as able to start: about lines 515-516, a blocked work item 'takes a place of `development.parallel` in the places that can start', and about lines 3763-3765, '`fgraph status` counts as able to start now only as many work items as `parallel` leaves places for'. Find them by grep -n 'in the places that can start' and 'leaves places for' docs/domain-model.md."
+on = 2026-12-05 06:33:11+00:00
+
 [criterion]
 observed = "After S-0205 landed (eed20f99) the lane sonnet-s0205 saw, without reading them whole: README.md about line 3648 saying fgraph status counts what can start by development.parallel alone; README.md about line 3233 and docs/domain-model.md about lines 467 and 527 showing the more line of a top, not checked for the form '; 0 can start' S-0205 removed; README.md about lines 856 and 863 not read"
 expected = "README.md and docs/domain-model.md say, wherever they tell what fgraph status or fgraph watch names as able to start, that it is held to limits.started as well as development.parallel, and show the more line with no count when nothing can start (S-0205)"

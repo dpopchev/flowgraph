@@ -61,6 +61,12 @@ kind = "deviation"
 text = "Widened on 2026-12-05 on the word of the developer (widen): tests/brief/test_governing.py and tests/functional/test_out_of_bounds.py move their directory word from src/ to a two-segment directory, and the docstring of files_not_named says the new rule; its check unchanged."
 noted = 2026-12-05 10:27:29+00:00
 
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-05 (widen): one rule for fgraph commit, fgraph complete and the governing lines of fgraph brief -- a directory word names its files with two segments or more; T-1034 is widened to tests/brief/test_governing.py and tests/functional/test_out_of_bounds.py, their example moved from src/ to src/flowgraph/, and to the docstring of files_not_named. Whether README.md or docs/domain-model.md describe the old rule is not checked; a docs Task if they do."
+noted = 2026-12-05 10:27:33+00:00
+mark = "open"
+
 [[progress]]
 text = "red: --runxfail exit 1 (the test fails, 1 failed 11 passed); grep red seen before the edit not run separately"
 noted = 2026-12-05 09:57:09+00:00

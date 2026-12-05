@@ -96,5 +96,5 @@ def test_knowledge_text_of_no_entry_and_no_search_is_as_before() -> None:
 
 def test_knowledge_text_of_one_entry_with_a_search_is_the_line_of_that_entry_alone() -> None:
     assert knowledge_text([entry("keep one store")], None, None, "store") == (
-        "2026-01-01  finding  S-0001  keep one store\n"
+        "2026-01-01 UTC  finding  S-0001  keep one store\n"
     )

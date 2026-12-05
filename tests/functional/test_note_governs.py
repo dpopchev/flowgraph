@@ -87,5 +87,5 @@ def test_about_the_governed_path_lists_the_line_first_with_the_id_of_the_story()
     fgraph(ADD_STORY, saved)
     fgraph(NOTE, saved)
     assert fgraph(["about", "src/model.py"], saved).out == (
-        "Governed by\n  decision  2026-01-01  S-0001  keep it flat\n"
+        "Governed by\n  decision  2026-01-01 UTC  S-0001  keep it flat\n"
     )

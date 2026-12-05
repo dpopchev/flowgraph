@@ -3296,6 +3296,10 @@ The count is that of every work item, under a Feature or standing alone, a
 removed one not held; the time is the one the clock of the run gives, in UTC.
 `fgraph status` prints no such line and its JSON holds no such key.
 
+Every other time that fgraph prints in text is a day, and it is a
+day in UTC followed by UTC, as 2026-01-01 UTC: so it is in `show`,
+`knowledge`, `about` and `brief`. The times of the JSON hold +00:00 (S-0197).
+
 A frame shows the buckets `watch.buckets` names.
 
 So a Story started while `fgraph watch` runs is listed under InProgress in

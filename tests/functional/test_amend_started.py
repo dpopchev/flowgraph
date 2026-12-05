@@ -41,7 +41,7 @@ IN_BACKLOG = (
 BACKLOG_ALONE = (
     "{} is started: its complexity, its parent and what it depends on are amended in Backlog alone"
 )
-KNOWLEDGE = f"Knowledge (1)\n  deviation  2026-01-01  {D}\n"
+KNOWLEDGE = f"Knowledge (1)\n  deviation  2026-01-01 UTC  {D}\n"
 AMEND_STORY = ["amend", "S-0001"]
 AMEND_THEN = [*AMEND_STORY, "--then", "a new state"]
 AMEND_FEATURE = ["amend", "F-0001"]

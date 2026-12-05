@@ -27,8 +27,8 @@ REFUSAL = (
 )
 SHOWN_LATER = (
     "Tasks (0)\nKnowledge (2)\n"
-    "  decision  2026-01-01  keep one store  (superseded by S-0001#2)\n"
-    "  decision  2026-01-02  keep one file per item\n"
+    "  decision  2026-01-01 UTC  keep one store  (superseded by S-0001#2)\n"
+    "  decision  2026-01-02 UTC  keep one file per item\n"
 )
 
 
@@ -96,8 +96,8 @@ class TestALaterDecisionNotedAsSupersedingTheFirst:
 
     def test_knowledge_lists_each_line_under_its_ref(self, later: Outcome, story: Path) -> None:
         assert fgraph(["knowledge"], story).out == (
-            "2026-01-02  decision  S-0001#2  keep one file per item\n"
-            "2026-01-01  decision  S-0001#1  keep one store\n"
+            "2026-01-02 UTC  decision  S-0001#2  keep one file per item\n"
+            "2026-01-01 UTC  decision  S-0001#1  keep one store\n"
         )
 
     def test_the_later_table_alone_holds_the_refs_it_supersedes(
@@ -112,7 +112,7 @@ class TestALaterDecisionNotedAsSupersedingTheFirst:
     def test_brief_lists_the_first_as_superseded_by_the_later(
         self, later: Outcome, story: Path
     ) -> None:
-        assert "  decision  2026-01-01  keep one store  (superseded by S-0001#2)\n" in (
+        assert "  decision  2026-01-01 UTC  keep one store  (superseded by S-0001#2)\n" in (
             fgraph(["brief", "S-0001"], story).out
         )
 
@@ -136,7 +136,7 @@ class TestALineOfAnotherItemSupersedingTheFirst:
     def test_show_lists_the_first_as_superseded_by_the_line_of_the_other(
         self, other: Outcome, story: Path
     ) -> None:
-        assert "  decision  2026-01-01  keep one store  (superseded by S-0002#1)\n" in (
+        assert "  decision  2026-01-01 UTC  keep one store  (superseded by S-0002#1)\n" in (
             fgraph(["show", "S-0001"], story).out
         )
 
@@ -159,7 +159,7 @@ def test_a_ref_spelled_short_supersedes_the_same_line(story: Path) -> None:
 def test_a_third_line_naming_the_first_too_is_listed_after_the_second(story: Path) -> None:
     noted(story, LATER)
     fgraph(["note", "S-0001", "--decision", "keep it", "--supersedes", "S-0001#1"], story, 3)
-    assert "  decision  2026-01-01  keep one store  (superseded by S-0001#2, S-0001#3)\n" in (
+    assert "  decision  2026-01-01 UTC  keep one store  (superseded by S-0001#2, S-0001#3)\n" in (
         fgraph(["show", "S-0001"], story).out
     )
 
@@ -169,9 +169,9 @@ def test_a_line_naming_two_refs_supersedes_both(story: Path) -> None:
     both = ["--supersedes", "S-0001#1", "--supersedes", "S-0001#2"]
     fgraph(["note", "S-0001", "--decision", "keep none", *both], story, 3)
     assert fgraph(["show", "S-0001"], story).out.endswith(
-        "  decision  2026-01-01  keep one store  (superseded by S-0001#3)\n"
-        "  decision  2026-01-02  keep two stores  (superseded by S-0001#3)\n"
-        "  decision  2026-01-03  keep none\n"
+        "  decision  2026-01-01 UTC  keep one store  (superseded by S-0001#3)\n"
+        "  decision  2026-01-02 UTC  keep two stores  (superseded by S-0001#3)\n"
+        "  decision  2026-01-03 UTC  keep none\n"
     )
 
 
@@ -183,13 +183,13 @@ def test_a_ref_that_names_no_line_is_refused_and_writes_nothing(ref: str, story:
     assert (outcome.status, (outcome.err.splitlines() or [""])[-1], shown) == (
         2,
         REFUSAL.format(ref),
-        "  decision  2026-01-01  keep one store",
+        "  decision  2026-01-01 UTC  keep one store",
     )
 
 
 def test_show_of_a_first_decision_alone_lists_it_with_nothing_after(story: Path) -> None:
     shown = fgraph(["show", "S-0001"], story).out
-    assert shown.endswith("  decision  2026-01-01  keep one store\n")
+    assert shown.endswith("  decision  2026-01-01 UTC  keep one store\n")
 
 
 def test_brief_starts_with_the_show_of_the_item_once_the_later_is_run_or_refused(

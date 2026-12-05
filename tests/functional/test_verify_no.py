@@ -89,4 +89,4 @@ class TestACompletedStoryVerifiedNo:
         self, verified: Outcome, tmp_path: Path
     ) -> None:
         shown = fgraph(["show", "S-0001"], tmp_path).out
-        assert f"  verified     no  2026-01-01  {TEXT}\n" in shown
+        assert f"  verified     no  2026-01-01 UTC  {TEXT}\n" in shown

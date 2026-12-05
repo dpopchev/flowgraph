@@ -120,7 +120,7 @@ class TestALineNotedAboutTerms:
     def test_show_of_the_item_lists_the_line_with_its_terms(
         self, noted: Outcome, terms: Path
     ) -> None:
-        assert "  finding  2026-01-01  a text  (about gate, lane)\n" in (
+        assert "  finding  2026-01-01 UTC  a text  (about gate, lane)\n" in (
             fgraph(["show", "S-0001"], terms).out
         )
 
@@ -128,7 +128,10 @@ class TestALineNotedAboutTerms:
 def test_a_line_noted_on_a_feature_about_a_term_is_shown_with_it(terms: Path) -> None:
     fgraph(ADD_FEATURE, terms)
     fgraph(["note", "F-0001", "--decision", "a text", *ABOUT_GATE], terms)
-    assert "  decision  2026-01-01  a text  (about gate)\n" in fgraph(["show", "F-0001"], terms).out
+    assert (
+        "  decision  2026-01-01 UTC  a text  (about gate)\n"
+        in fgraph(["show", "F-0001"], terms).out
+    )
 
 
 class TestTheShowOfATermWithItemsAndLinesAboutIt:
@@ -142,15 +145,17 @@ class TestTheShowOfATermWithItemsAndLinesAboutIt:
         return fgraph(["show", "gate"], terms)
 
     def test_it_lists_the_items_about_it_after_its_relations(self, shown: Outcome) -> None:
-        assert "  added  2026-01-01\n  items  S-0001, F-0001\n" in shown.out
+        assert "  added  2026-01-01 UTC\n  items  S-0001, F-0001\n" in shown.out
 
     def test_it_lists_the_lines_about_it_each_with_the_id_of_its_item(self, shown: Outcome) -> None:
-        assert shown.out.endswith("  knowledge\n    S-0001  finding  2026-01-01  about the gate\n")
+        assert shown.out.endswith(
+            "  knowledge\n    S-0001  finding  2026-01-01 UTC  about the gate\n"
+        )
 
 
 def test_the_show_of_a_term_nothing_is_about_lists_no_items_and_no_lines(terms: Path) -> None:
     assert fgraph(["show", "gate"], terms).out == (
-        "gate\n  means  a check before a landing\n  added  2026-01-01\n"
+        "gate\n  means  a check before a landing\n  added  2026-01-01 UTC\n"
     )
 
 
@@ -167,7 +172,7 @@ class TestTheKnowledgeListNarrowedToATerm:
         assert listed.status == 0
 
     def test_it_lists_the_lines_about_the_term_alone(self, listed: Outcome) -> None:
-        assert listed.out == "2026-01-01  finding  S-0001#1  about the gate  (about gate)\n"
+        assert listed.out == "2026-01-01 UTC  finding  S-0001#1  about the gate  (about gate)\n"
 
 
 def test_the_knowledge_list_of_a_term_no_line_is_about_says_there_are_none(terms: Path) -> None:

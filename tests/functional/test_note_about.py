@@ -64,7 +64,7 @@ def test_show_of_the_term_lists_the_line_with_the_id_of_the_story(
     noted: Outcome, tmp_path: Path
 ) -> None:
     shown = fgraph(["show", "gate"], tmp_path).out
-    assert "    S-0001  decision  2026-01-01  a gate runs on main\n" in shown
+    assert "    S-0001  decision  2026-01-01 UTC  a gate runs on main\n" in shown
 
 
 def test_show_of_the_story_lists_the_term(noted: Outcome, tmp_path: Path) -> None:

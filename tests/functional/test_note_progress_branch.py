@@ -173,7 +173,7 @@ def test_show_on_main_lists_the_line_of_the_task_noted_in_the_worktree(
     task_noted: Outcome, checkout: Path
 ) -> None:
     shown = fgraph(["show", "S-0001"], checkout)
-    assert "    progress         2026-01-01  red: 1 failed\n" in shown.out
+    assert "    progress         2026-01-01 UTC  red: 1 failed\n" in shown.out
 
 
 def test_a_progress_line_noted_from_main_on_the_record_of_the_worktree_is_written(

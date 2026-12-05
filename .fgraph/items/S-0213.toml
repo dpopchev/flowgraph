@@ -42,13 +42,15 @@ commit = "540bfdb87af17ff127ead5b99441ef2b05a87c53"
 
 [[tasks]]
 id = "T-1130"
-state = "started"
+state = "completed"
 title = "Update docs/reference.md and docs/domain-model.md -> a line that governs a folder governs every path under it, described"
 description = "Change docs/reference.md and docs/domain-model.md only; find each passage by grep, never by line number: in docs/reference.md grep -n -e '--governs' and the sentence on 'governs src/gate.py'; in docs/domain-model.md grep -n 'What governs a file is read from the lines of knowledge' and 'A line of knowledge names the files it governs'. Keep the three phrases the check greps whole on a line. Read src/flowgraph/across/knowledge_governed.py first and write what it holds. Say that the folder is written as src/pkg or src/pkg/ with the same effect and that the commit's judgement (files_not_named) reads the words of a Task, not a governs. Plain ASCII. Out of bounds: every other file."
 check = "grep -q 'governs every file under it' docs/reference.md && grep -q 'governs_path' docs/domain-model.md && grep -q 'a folder that the disk does not hold' docs/reference.md"
 expected_output = "changed: docs/reference.md, in its passage on --governs of fgraph note, says that a line that governs a folder governs every file under it in fgraph about, fgraph about --through and fgraph brief, a folder that does not exist being kept as a file is, with an example; docs/domain-model.md, in its passage on what governs a file, states governs_path and that the commit's judgement reads no governs (S-0213)"
 created = 2026-12-04 18:36:09+00:00
 started = 2026-12-05 20:07:48+00:00
+completed = 2026-12-05 20:24:32+00:00
+commit = "d2efdc4af392c5074e2937328e2f3eff06f59d74"
 
 [[knowledge]]
 kind = "finding"

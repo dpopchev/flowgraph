@@ -87,7 +87,7 @@ def test_complete_of_the_story_without_a_commit_exits_with_zero(tmp_path: Path) 
 def test_status_lists_the_story_under_completed(tmp_path: Path) -> None:
     completed(tmp_path)
     assert fgraph(["status"], tmp_path).out == (
-        "backlog (0)\nin-progress (0)\ncompleted (1)\n  S-0001  a title\n"
+        "Backlog (0)\nIn Progress (0)\nCompleted (1)\n  S-0001  a title\n"
     )
 
 
@@ -156,9 +156,9 @@ def test_a_complete_without_a_commit_with_the_development_on_exits_with_two_nami
 def test_a_complete_refused_for_its_commit_leaves_the_task_started(developed: Path) -> None:
     runs(developed, TASK_DONE)
     assert fgraph(["status"], developed).out == (
-        "backlog (0)\n"
-        "in-progress (1)\n"
+        "Backlog (0)\n"
+        "In Progress (1)\n"
         "  S-0001  0/1 T  a title\n"
         "    => T-0001  a task title\n"
-        "completed (0)\n"
+        "Completed (0)\n"
     )

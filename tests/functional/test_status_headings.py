@@ -24,7 +24,6 @@ LATER = START + timedelta(hours=1, seconds=9)
 HEADING = re.compile(r"^[A-Za-z]+( [A-Za-z]+)? [(][0-9]+[)]$")
 COMMANDS = [["status"], ["watch", "--count", "1"], ["context"]]
 WORDS = ["Backlog (1)", "In Progress (1)", "Completed (1)", "Removed (1)"]
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0200: the buckets are headed in lower case")
 
 # One completed, one started, one in Backlog and one removed.
 EVERY = [
@@ -97,13 +96,11 @@ def headings(out: str) -> list[str]:
 
 @pytest.mark.parametrize("argv", COMMANDS, ids=lambda argv: argv[0])
 @pytest.mark.parametrize("word", WORDS)
-@XFAIL
 def test_each_bucket_is_headed_with_its_word(every: Path, argv: list[str], word: str) -> None:
     assert word in headings(fgraph(argv, every, lambda: LATER).out)
 
 
 @pytest.mark.parametrize("argv", COMMANDS, ids=lambda argv: argv[0])
-@XFAIL
 def test_no_heading_is_in_lower_case(every: Path, argv: list[str]) -> None:
     assert [h for h in headings(fgraph(argv, every, lambda: LATER).out) if h[0].islower()] == []
 

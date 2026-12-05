@@ -76,11 +76,11 @@ class TestAFeaturePutBeforeAStoryAddedBeforeIt:
         self, reordered: Outcome, tmp_path: Path
     ) -> None:
         assert fgraph(["status", "--backlog"], tmp_path, START + timedelta(minutes=1)).out == (
-            "backlog (2)\n"
+            "Backlog (2)\n"
             "  F-0001  []  a feature title\n"
             "  S-0001  []  a title that stands alone\n"
-            "in-progress (0)\n"
-            "completed (0)\n"
+            "In Progress (0)\n"
+            "Completed (0)\n"
         )
 
 

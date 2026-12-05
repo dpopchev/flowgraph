@@ -89,12 +89,12 @@ class TestAStartedTaskBlockedWithAReasonAndWhatItWaitsOn:
         self, blocked: Outcome, tmp_path: Path
     ) -> None:
         assert fgraph(["status"], tmp_path).out == (
-            "backlog (0)\n"
-            "in-progress (1)\n"
+            "Backlog (0)\n"
+            "In Progress (1)\n"
             "  S-0001  0/1 T  a title\n"
             "    !  T-0001  a task title\n"
             "       waiting on the reviewer: the review is not back\n"
-            "completed (0)\n"
+            "Completed (0)\n"
         )
 
 

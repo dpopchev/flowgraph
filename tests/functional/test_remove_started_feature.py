@@ -90,10 +90,10 @@ class TestABlockedFeatureTakenApartRemovedWithAReason:
         self, removed: Outcome, tmp_path: Path
     ) -> None:
         assert fgraph(["status"], tmp_path).out == (
-            "backlog (0)\n"
-            "in-progress (0)\n"
-            "completed (0)\n"
-            "removed (1)\n"
+            "Backlog (0)\n"
+            "In Progress (0)\n"
+            "Completed (0)\n"
+            "Removed (1)\n"
             "  F-0001  a feature title\n"
             "  pivoted\n"
         )

@@ -98,10 +98,10 @@ class TestAFeatureInBacklogWithAStoryUnderItRemovedWithAReason:
         self, removed: Outcome, tmp_path: Path
     ) -> None:
         assert fgraph(["status"], tmp_path).out == (
-            "backlog (0)\n"
-            "in-progress (0)\n"
-            "completed (0)\n"
-            "removed (1)\n"
+            "Backlog (0)\n"
+            "In Progress (0)\n"
+            "Completed (0)\n"
+            "Removed (1)\n"
             "  F-0001  a feature title\n"
             "  filed by mistake\n"
         )
@@ -135,7 +135,7 @@ def test_a_removed_feature_is_listed_after_the_removed_work_items_and_none_of_it
     add_under = ["add", "story", "another title", *CRITERION, "--parent", "F-0001"]
     listed = runs(tmp_path, ADD_ALONE, ADD_FEATURE, add_under, REMOVE_STORY, REMOVE, ["status"])
     assert listed.out.splitlines()[-5:] == [
-        "removed (2)",
+        "Removed (2)",
         "  S-0001  a title",
         "  superseded",
         "  F-0001  a feature title",

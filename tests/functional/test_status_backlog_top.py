@@ -49,18 +49,18 @@ BESIDE = [*SIX_COMPLETED, *(story(number) for number in range(7, 12))]
 ONE = [story(1)]
 
 WHOLE = (
-    "backlog (5)\n"
+    "Backlog (5)\n"
     "  S-0001  []  title 1\n"
     "  S-0002  []  title 2\n"
     "  S-0003  []  title 3\n"
     "  S-0004  []  title 4\n"
     "  S-0005  []  title 5\n"
-    "in-progress (0)\n"
-    "completed (0)\n"
+    "In Progress (0)\n"
+    "Completed (0)\n"
 )
 SHORT = (
-    "backlog (5)\n  S-0001  []  title 1\n  ... 4 more; 1 can start, next S-0001\n"
-    "in-progress (0)\ncompleted (0)\n"
+    "Backlog (5)\n  S-0001  []  title 1\n  ... 4 more; 1 can start, next S-0001\n"
+    "In Progress (0)\nCompleted (0)\n"
 )
 # The head of the frame watch draws after FIVE: none of five completed, at START plus 5 s.
 HEAD = "0/5 W  2026-01-01 00:00:05+00:00\n"
@@ -136,8 +136,8 @@ def test_watch_backlog_lists_the_whole_backlog(tmp_path: Path) -> None:
 def test_status_backlog_leaves_completed_at_its_top_five(tmp_path: Path) -> None:
     listed = after(tmp_path, BESIDE, ["status", "--backlog"])
     lines = listed.out.splitlines()
-    assert lines[lines.index("completed (6)") :] == [
-        "completed (6)",
+    assert lines[lines.index("Completed (6)") :] == [
+        "Completed (6)",
         "  S-0006  abc1236  title 6",
         "  S-0005  abc1235  title 5",
         "  S-0004  abc1234  title 4",
@@ -163,5 +163,5 @@ def test_status_json_lists_every_item_of_the_backlog(tmp_path: Path) -> None:
 
 def test_status_lists_a_backlog_of_one_line_with_no_more_line(tmp_path: Path) -> None:
     assert after(tmp_path, ONE, ["status"]).out == (
-        "backlog (1)\n  S-0001  []  title 1\nin-progress (0)\ncompleted (0)\n"
+        "Backlog (1)\n  S-0001  []  title 1\nIn Progress (0)\nCompleted (0)\n"
     )

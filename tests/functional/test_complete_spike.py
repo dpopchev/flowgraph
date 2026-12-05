@@ -92,7 +92,7 @@ class TestAStartedSpikeWhoseTaskIsCompletedCompletedWithACommitAndItsDecision:
         self, completed: Outcome, tmp_path: Path
     ) -> None:
         assert fgraph(["status"], tmp_path).out == (
-            "backlog (0)\nin-progress (0)\ncompleted (1)\n  Q-0001  def5678  a spike title\n"
+            "Backlog (0)\nIn Progress (0)\nCompleted (1)\n  Q-0001  def5678  a spike title\n"
         )
 
 

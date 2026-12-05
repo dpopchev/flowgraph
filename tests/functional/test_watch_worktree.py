@@ -33,14 +33,14 @@ FIRST = Path("project.worktrees") / "S-0001-title-1"
 SECOND = Path("project.worktrees") / "S-0002-title-2"
 WORKTREES = [FIRST, SECOND]
 FRAME = (
-    "backlog (1)\n"
+    "Backlog (1)\n"
     "  S-0003  [1 T]  title 3\n"
-    "in-progress (2)\n"
+    "In Progress (2)\n"
     "  S-0001  0/1 T  title 1\n"
     "    => T-0001  a task title\n"
     "  S-0002  0/1 T  title 2\n"
     "    => T-0002  a task title\n"
-    "completed (0)\n"
+    "Completed (0)\n"
 )
 # The head watch draws above FRAME: none of the three work items completed, at NOW.
 HEAD = "0/3 W  2026-01-01 00:00:00+00:00\n"

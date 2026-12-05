@@ -7,7 +7,7 @@ from collections.abc import Collection, Iterable, Sequence
 from typing import assert_never
 
 from flowgraph.feature import FeatureRow
-from flowgraph.status.buckets import APART, BACKLOG_BUCKET, BUCKETS, is_listed_in
+from flowgraph.status.buckets import APART, BACKLOG_BUCKET, BUCKETS, heading, is_listed_in
 from flowgraph.status.feature_lines import feature_lines
 from flowgraph.status.next import start_now_ids
 from flowgraph.status.review import review_ids
@@ -24,7 +24,9 @@ def status_text(
     tops: Tops = WHOLE,
     buckets: Collection[str] | None = None,
 ) -> str:
-    """The items by bucket, in the order of the flow: a heading with its count, then its items.
+    """The items by bucket, in the order of the flow: a heading word with its count, then its items.
+
+    The heading of a bucket is its word, Backlog, In Progress, Completed or Removed, see heading.
 
     A completed item is listed with its commit when it holds one, a removed one with its reason.
     Removed stands apart from the flow: its heading is listed only when an item is removed. A
@@ -49,7 +51,7 @@ def status_text(
         pinned = [
             at for at, row in enumerate(in_bucket) if start_now_ids([row]) or review_ids([row])
         ]
-        lines.append(f"{bucket} ({len(held)})\n")
+        lines.append(f"{heading(bucket)} ({len(held)})\n")
         top = top_of(tops, bucket)
         if bucket == BACKLOG_BUCKET:
             lines.extend(_top_of_backlog(held, top, start_now_ids(in_bucket)))

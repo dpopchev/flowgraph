@@ -31,8 +31,8 @@ def started(number: int, *tasks: TaskRow, agent: str = "") -> WorkItemRow:
 def progress(text: str) -> list[str]:
     """The lines of the text between the heading of InProgress and that of Completed."""
     lines = text.splitlines()
-    first = next(at for at, line in enumerate(lines) if line.startswith("in-progress"))
-    return lines[first + 1 : lines.index("completed (0)")]
+    first = next(at for at, line in enumerate(lines) if line.startswith("In Progress"))
+    return lines[first + 1 : lines.index("Completed (0)")]
 
 
 def test_a_started_work_item_with_every_task_completed_is_marked_with_an_at_sign() -> None:

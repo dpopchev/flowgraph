@@ -47,4 +47,4 @@ def line_after_head(process: subprocess.Popen[str]) -> str:
 def test_the_first_frame_of_watch_reaches_a_pipe_before_the_second_is_due(
     watching: subprocess.Popen[str],
 ) -> None:
-    assert line_after_head(watching) == "backlog (0)\n"
+    assert line_after_head(watching) == "Backlog (0)\n"

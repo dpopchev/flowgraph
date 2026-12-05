@@ -68,7 +68,7 @@ class TestAStoryInBacklogWithOneTaskStarted:
 
     def test_status_lists_it_under_in_progress(self, started: Outcome, tmp_path: Path) -> None:
         assert fgraph(["status"], tmp_path).out == (
-            "backlog (0)\nin-progress (1)\n  S-0001  0/1 T  a title\ncompleted (0)\n"
+            "Backlog (0)\nIn Progress (1)\n  S-0001  0/1 T  a title\nCompleted (0)\n"
         )
 
     def test_show_names_its_bucket(self, started: Outcome, tmp_path: Path) -> None:

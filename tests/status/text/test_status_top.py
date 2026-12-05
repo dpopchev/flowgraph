@@ -23,12 +23,12 @@ BACKLOG_ONLY = Tops(backlog=1, in_progress=None, completed=None, removed=None)
 
 def test_a_heading_lists_its_top_then_how_many_more() -> None:
     assert status_text(THREE, same_top(2)) == (
-        "backlog (3)\n"
+        "Backlog (3)\n"
         "  S-0001  []  title 1\n"
         "  S-0002  []  title 2\n"
         "  ... 1 more\n"
-        "in-progress (0)\n"
-        "completed (0)\n"
+        "In Progress (0)\n"
+        "Completed (0)\n"
     )
 
 
@@ -37,13 +37,13 @@ def test_a_heading_with_as_many_items_as_the_top_lists_no_more_line() -> None:
         "  S-0001  []  title 1",
         "  S-0002  []  title 2",
         "  S-0003  []  title 3",
-        "in-progress (0)",
+        "In Progress (0)",
     ]
 
 
 def test_a_feature_counts_once_toward_the_top_of_its_heading() -> None:
     assert status_text([THREE[0], FEATURE, *THREE[1:]], same_top(2)).splitlines()[:4] == [
-        "backlog (4)",
+        "Backlog (4)",
         "  S-0001  []  title 1",
         "  F-0001  []  a feature title",
         "  ... 2 more",
@@ -75,5 +75,5 @@ def test_a_backlog_of_two_under_a_top_of_two_has_no_more_line() -> None:
     assert status_text(THREE[:2], same_top(2)).splitlines()[1:4] == [
         "  S-0001  []  title 1",
         "  S-0002  []  title 2",
-        "in-progress (0)",
+        "In Progress (0)",
     ]

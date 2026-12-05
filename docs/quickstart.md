@@ -93,8 +93,8 @@ fgraph about hello.sh
 # S-0001  <sha>  Raise the greetings hello.sh prints from none to one
 #   T-0001  <sha>  Add hello.sh, which prints hello
 fgraph status
-# backlog (0)
-# in-progress (0)
-# completed (1)
+# Backlog (0)
+# In Progress (0)
+# Completed (1)
 #   S-0001  <sha>  Raise the greetings hello.sh prints from none to one
 ```

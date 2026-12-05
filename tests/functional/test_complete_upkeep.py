@@ -83,7 +83,7 @@ class TestAStartedUpkeepWhoseTaskIsCompletedCompleted:
         self, completed: list[Outcome], tmp_path: Path
     ) -> None:
         assert fgraph(["status"], tmp_path).out == (
-            "backlog (0)\nin-progress (0)\ncompleted (1)\n  U-0001  def5678  an upkeep title\n"
+            "Backlog (0)\nIn Progress (0)\nCompleted (1)\n  U-0001  def5678  an upkeep title\n"
         )
 
     def test_show_names_the_bucket_and_commit_of_each(
@@ -113,11 +113,11 @@ def test_a_task_id_counts_across_stories_and_upkeeps(tmp_path: Path) -> None:
 
 def test_an_upkeep_in_progress_is_listed_under_in_progress(tmp_path: Path) -> None:
     assert runs(tmp_path, *STARTED, ["status"]).out == (
-        "backlog (0)\n"
-        "in-progress (1)\n"
+        "Backlog (0)\n"
+        "In Progress (1)\n"
         "  U-0001  0/1 T  an upkeep title\n"
         "    => T-0001  a task title\n"
-        "completed (0)\n"
+        "Completed (0)\n"
     )
 
 

@@ -76,7 +76,7 @@ def test_a_completed_feature_lists_its_work_items_on_no_line() -> None:
         "F-0003", "a done feature", "completed", 2, 2, work_items=[DONE, OTHER_DONE]
     )
     assert status_text([feature]).splitlines()[-2:] == [
-        "completed (1)",
+        "Completed (1)",
         "  F-0003  a done feature",
     ]
 
@@ -85,7 +85,7 @@ def test_a_feature_in_backlog_lists_its_work_items_on_no_line() -> None:
     feature = FeatureRow("F-0001", "a feature title", "backlog", 1, 2, work_items=[DONE])
     assert status_text([feature]).splitlines()[1:3] == [
         "  F-0001  [2 W]  a feature title",
-        "in-progress (0)",
+        "In Progress (0)",
     ]
 
 
@@ -100,11 +100,11 @@ def test_a_removed_and_a_backlog_work_item_of_a_feature_are_on_no_line() -> None
 
 def test_a_feature_with_a_completed_work_item_counts_once_toward_the_top() -> None:
     assert status_text([BEGUN, ALONE], same_top(1)).splitlines()[1:] == [
-        "in-progress (2)",
+        "In Progress (2)",
         "  F-0002  1/2 W  a begun feature",
         "    S-0003  1/2 T  a worked title",
         "      => T-0005  a begun task",
         "    S-0001  2/2 T  a done title",
         "  ... 1 more",
-        "completed (0)",
+        "Completed (0)",
     ]

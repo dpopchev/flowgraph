@@ -33,13 +33,15 @@ commit = "00987c1af991864944c7e418b50f917fbb1fe7bb"
 
 [[tasks]]
 id = "T-1153"
-state = "started"
+state = "completed"
 title = "Say in docs/domain-model.md that the start judge reads named files only -> the passage matches the code of B-0087"
 description = "One file: docs/domain-model.md. Find the passage by grep -n 'a directory with a trailing slash holds the files under it' docs/domain-model.md (about l.3770, in the bullet of S-0168), never by line number; if it finds nothing, stop and say so. Replace only that clause by words saying that at fgraph start a word ending in '/' names no file, so two work items are held apart only by a file both name (B-0087), while the commit scope gate still reads such a word as the files under it. Read src/flowgraph/development/overlap.py first and write what it does. Plain ASCII. docs/reference.md says only 'a source or test file' there (grep -n 'trailing slash' docs/reference.md finds none): if it does find a line that the change makes false, stop and say which. Out of bounds: every other passage of docs/domain-model.md, docs/reference.md, README.md, every file under src and tests, the record."
 check = "grep -q 'B-0087' docs/domain-model.md && ! grep -q 'a directory with a trailing slash holds the files under it' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, in the passage on the files two work items share at fgraph start (S-0168), says a folder word names no file at start (B-0087) and the commit scope gate still reads a folder with a trailing slash as the files under it, in place of 'a directory with a trailing slash holds the files under it'"
 created = 2026-12-05 09:05:46+00:00
 started = 2026-12-05 13:21:10+00:00
+completed = 2026-12-05 13:38:50+00:00
+commit = "4184356342d7be7dab850c0db03594901bf941d0"
 
 [[knowledge]]
 kind = "finding"

@@ -31,3 +31,8 @@ kind = "finding"
 text = "First-draft Tasks U-0061, drafted on 2026-12-04 by read-only subagent sonnet-u0060 on the word of the developer of 2026-12-04 (populate first draft tasks), filed as drafted and not reviewed: reviewed before the lane of U-0061 starts. Complexity proposed by the draft: low. Assumptions of the draft, each for the developer to keep or change: (1) This is a split, not a git mv: tests/development/branch/test_branch.py also tests branch_of, Branch and check_slug_branched (they stay), so only the six slug test functions (13 collected: 1 + 8 parametrized + 4) are cut from it into the new tests/work_item/test_slug.py. (2) Independent of U-0060 (no common file); either order. U-0060 first only because it edits files U-0066 moves."
 noted = 2026-12-04 17:41:17+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-05 (u61): T-1074 is reviewed and kept as drafted, its assumption (1) kept (a split of test_branch.py, not a git mv); U-0061 starts now, ahead of S-0217, which waits for S-0204 (shared src/flowgraph/status/text.py and view.py)."
+noted = 2026-12-05 19:08:45+00:00

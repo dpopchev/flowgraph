@@ -1,5 +1,5 @@
 id = "S-0216"
-state = "backlog"
+state = "started"
 title = "Raise the terms of a record that fgraph can remove from none to every one nothing is about, by fgraph remove NAME --reason TEXT"
 description = "filed on the word of the developer of 2026-12-04 (all) on the suggestions for the direction Per-Project Knowledge and Ontology; it is for a term added by mistake, or the leftover of a probe, that a record cannot shed today: nothing removes a term, and a term the record names stays whatever the word became."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-04 18:36:22+00:00
+started = 2026-12-05 06:23:27+00:00
+agent = "sonnet-s0216"
 
 [criterion]
 given = "a record that holds the term widget, which no work item, Feature or knowledge line is about, which no other term names with is-a or part-of and which is no term of the process"

@@ -65,3 +65,8 @@ about = [
 supersedes = [
     "F-0043#3",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-05 (go ahead, pick reads): S-0201 gains T-1182, which changes the worktree test of tests/functional/test_watch_record.py (output of T-1115, closed) to expect the .fgraph of the worktree, the record the run reads there, per the standing decision that supersedes F-0043#3; worked before T-1116 is committed. Found by lane haiku-s0201 blocking T-1116."
+noted = 2026-12-05 17:45:58+00:00

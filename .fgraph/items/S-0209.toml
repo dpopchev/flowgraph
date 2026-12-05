@@ -1,5 +1,5 @@
 id = "S-0209"
-state = "started"
+state = "completed"
 title = "Raise the Features one /goal line of fgraph goal develops from one to every one the developer names"
 description = "Filed on the word of the developer of 2026-12-03 (agree), after fgraph goal f37 f33 was refused with unrecognized arguments: f33; goal_line and goal_output of src/flowgraph/goal take one FeatureId (S-0117, T-0408)."
 about = [
@@ -11,7 +11,9 @@ about = [
 complexity = "medium"
 created = 2026-12-03 07:20:18+00:00
 started = 2026-12-05 10:54:07+00:00
+completed = 2026-12-05 13:23:56+00:00
 agent = "sonnet-s0209"
+commit = "714690fe"
 progress = [
     { text = "red: exit 1", noted = 2026-12-05 11:37:01+00:00, task = "T-1021" },
     { text = "red: exit 1", noted = 2026-12-05 11:37:46+00:00, task = "T-1022" },

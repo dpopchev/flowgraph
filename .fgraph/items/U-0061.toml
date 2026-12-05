@@ -44,6 +44,11 @@ kind = "decision"
 text = "The developer decided on 2026-12-05 (u61): T-1074 is reviewed and kept as drafted, its assumption (1) kept (a split of test_branch.py, not a git mv); U-0061 starts now, ahead of S-0217, which waits for S-0204 (shared src/flowgraph/status/text.py and view.py)."
 noted = 2026-12-05 19:08:45+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Found by lane haiku-u0061 on 2026-12-05: the check of T-1074 runs pytest under env TMPDIR=/tmp, where the lane's rule keeps a suite run's TMPDIR outside /tmp; run as written, it passed (18 passed). It also printed PytestConfigWarning: Unknown config option: cache_dir, which the coordinator reads as caused by the check's own -p no:cacheprovider (the ini option belongs to the disabled plugin), not by the project (INFERRED, not tested). The closed check is not changed; a drafter of later checks drops env TMPDIR=/tmp."
+noted = 2026-12-05 19:28:22+00:00
+
 [[progress]]
 text = "red: exit 1 (test -f tests/work_item/test_slug.py fails, file absent)"
 noted = 2026-12-05 19:09:11+00:00

@@ -43,3 +43,8 @@ supersedes = [
 kind = "decision"
 text = "The developer pasted the /goal line of fgraph goal F-0043 (8 hours) on 2026-12-05, started at 2026-12-05T11:38:18Z: this session coordinates F-0043, one lane per work item, at most 3 at once per development.parallel."
 noted = 2026-12-05 11:38:23+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-05 (task): S-0198 gains T-1159, a lint wrap of tests/functional/test_status_backlog_count.py (E501 on the def line of test_no_line_of_a_feature_of_the_backlog_shows_progress, from T-1103), as a Task of its own in place of widening T-1105, since T-1103 is closed. Earlier the same day T-1104 was widened by tests/status/text/test_status_completed_under.py (deviation on T-1104)."
+noted = 2026-12-05 13:03:15+00:00

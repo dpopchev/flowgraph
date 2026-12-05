@@ -119,7 +119,8 @@ def check_relations(record: Path, store: Store, elsewhere: Elsewhere) -> None:
     item one holds is not a missing id. Raises RelationReadError with one line, the file that
     holds the relation first, for the first relation in the order of its kind and its ends that
     names an id or a term the record does not hold, or an amends of a work item not completed,
-    then for the first cycle; the cycle of supersedes is checked last (S-0171). Nothing is written.
+    then for the first cycle; the cycle of supersedes is checked after the others (S-0171), then
+    a supersedes naming a line the record does not hold. Nothing is written.
     """
     nodes, edges = nodes_and_edges(store)
     kinds = {str(node["id"]): str(node["kind"]) for node in nodes}
@@ -147,3 +148,10 @@ def check_relations(record: Path, store: Store, elsewhere: Elsewhere) -> None:
     if cycle is not None:
         path = _file_of(record, cycle[0].partition("#")[0], kinds)
         raise RelationReadError(f"{path}: supersedes closes a cycle: {' -> '.join(cycle)}")
+    held = {entry.ref for entry in entries if entry.ref}
+    for entry in entries:
+        for ref in entry.supersedes:
+            if ref not in held:
+                path = _file_of(record, entry.item, kinds)
+                message = f"{path}: supersedes names {ref}, which no line of the record holds"
+                raise RelationReadError(message)

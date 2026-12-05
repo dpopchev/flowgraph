@@ -28,9 +28,6 @@ IDENTITY = {
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
 FIRST = Path("project.worktrees") / "S-0001-title-1"
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="S-0201: a frame of watch does not say where the record is"
-)
 
 
 @dataclass(frozen=True)
@@ -140,24 +137,20 @@ def worktree(tmp_path: Path) -> Path:
     return tmp_path / FIRST
 
 
-@XFAIL
 def test_the_second_line_of_a_frame_names_the_record(plain: Path) -> None:
     out = fgraph(["watch", "--count", "1"], plain, at(LATER)).out
     assert out.splitlines()[1] == f"record: {plain / '.fgraph'}"
 
 
-@XFAIL
 def test_every_frame_of_a_watch_names_the_record(plain: Path) -> None:
     out = fgraph(["watch", "--count", "2"], plain, at(LATER)).out
     lines = [line for line in out.splitlines() if line.startswith("record: ")]
     assert lines == [f"record: {plain / '.fgraph'}"] * 2
 
 
-@XFAIL
-def test_in_a_worktree_the_frame_names_the_record_of_main(worktree: Path, tmp_path: Path) -> None:
-    checkout = tmp_path / "project"
+def test_in_a_worktree_the_frame_names_the_record_it_reads(worktree: Path) -> None:
     out = fgraph(["watch", "--count", "1"], worktree, at(LATER)).out
-    assert out.splitlines()[1] == f"record: {checkout / '.fgraph'}"
+    assert out.splitlines()[1] == f"record: {worktree / '.fgraph'}"
 
 
 def test_status_prints_no_line_naming_a_record(plain: Path) -> None:

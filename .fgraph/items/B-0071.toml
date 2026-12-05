@@ -17,6 +17,11 @@ agent = "sonnet-b0071"
 commit = "9cecbe8f"
 filed_during = "S-0205"
 
+[verified]
+answer = "yes"
+text = "Run on main at 9cecbe8f by sonnet-b0071 on 2026-12-05: pytest of tests/functional/test_commit_task.py, tests/development/named_files, tests/functional/test_complete_commit_held.py, tests/brief/test_governing.py, tests/functional/test_out_of_bounds.py -> 121 passed, no xfail mark; in a throwaway repository, T-0001's description naming src/flowgraph/a.py and saying 'under src/:' in prose, src/flowgraph/a.py and T-0002's src/other.py both changed: fgraph commit T-0001 exits 2 with fgraph: error: T-0001 cannot commit: its brief does not name src/other.py -- nothing is committed; take each back or have the brief name it; HEAD stays the record commit, both files still uncommitted."
+on = 2026-12-05 10:51:41+00:00
+
 [criterion]
 observed = "On 2026-12-02 in the worktree of S-0205, mcp__fgraph__commit T-1018 (its description naming tests/functional/test_status_limits_started.py alone) made commit 4a07a991 holding that file and the uncommitted changes of T-1015 too -- src/flowgraph/parser/command.py, parser/views.py, status/next.py, status/view.py and watch_shell.py -- since fgraph commit takes every change the brief of the work item names, not those its Task names; the one guard was a refusal of an untracked file no Task names"
 expected = "fgraph commit T-nnnn commits the changes of the files its Task names alone, or refuses naming the changed files of the work item its Task does not name, so the commit of one Task holds no change of another"

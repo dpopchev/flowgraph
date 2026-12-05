@@ -106,3 +106,8 @@ task = "T-1141"
 text = "red: exit 1 (grep -F 'In Progress (2/3)' docs/reference.md found 0 in HEAD)"
 noted = 2026-12-05 20:27:47+00:00
 task = "T-1142"
+
+[[progress]]
+text = "red: exit 1 (E501 101 > 100 on the committed headed.py, read from git show HEAD, no stash used)"
+noted = 2026-12-05 20:29:24+00:00
+task = "T-1184"

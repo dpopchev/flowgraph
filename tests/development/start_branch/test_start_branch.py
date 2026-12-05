@@ -14,7 +14,6 @@ import pytest
 
 from flowgraph.command.start_branch import BranchExistsError, check_branch_free
 from flowgraph.criterion import NO_COMMIT, make_scenario
-from flowgraph.development import SlugError
 from flowgraph.development.commit import OpenGit, WorkTree
 from flowgraph.feature import (
     FeatureNotFoundError,
@@ -40,6 +39,7 @@ from flowgraph.work_item import (
     started_work_item,
     work_item_row,
 )
+from flowgraph.work_item.slug import SlugError
 
 pytestmark = pytest.mark.command
 

@@ -64,3 +64,13 @@ description = "Files: new tests/functional/test_show_done.py (pytestmark functio
 check = "uv run pytest tests/functional/test_show_done.py -q -p no:cacheprovider && grep -q 'merged, tests, record, tagged, pushed, installed' docs/reference.md && grep -q 'merged, tests, record, tagged, pushed, installed' docs/domain-model.md && grep -q 'merged, tests, record, tagged, pushed, installed' README.md"
 expected_output = "created: tests/functional/test_show_done.py, which lands a Story on a throwaway repository with a bare remote, the gate, the push and the install set, releases it, and proves the Done block in text and in JSON; changed: docs/reference.md, docs/domain-model.md and README.md say what fgraph show lists for a completed work item, how each step is read and that the show writes nothing"
 created = 2026-12-05 15:50:52+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "First-draft Tasks T-1174 to T-1178, drafted on 2026-12-05 by read-only subagent sonnet-f0044 and filed by the coordinator, not yet read by the developer. Limits of the draft, open until the developer reads them: (1) tests is read from the gate the configuration holds now, since nothing stores that the gate ran at a landing: a gate set later answers yes for an older landing; the other way is a progress line written at the landing, a change of src/flowgraph/command/land.py outside this Story. (2) pushed is read from the ref main tracks, with no network call: it is the answer of the last fetch or push, and the push of a tag is not read. (3) The bump is not one of the six steps: the developer listed seven, and the code has no place to read whether a version was bumped. (4) merged, record and tagged are never off; tagged is not off under delivery.tag = none, since fgraph release tags whatever that key says. (5) The block is appended after Progress by the show alone, so fgraph brief does not change; a Feature and a Task show no block. (6) JSON: a key done, null until the work item is completed."
+noted = 2026-12-05 15:51:18+00:00
+mark = "open"
+about = [
+    "delivery",
+    "completed",
+]

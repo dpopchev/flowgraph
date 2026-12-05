@@ -103,6 +103,14 @@ supersedes = [
     "S-0201#1",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Settled at the close of F-0043 on 2026-12-05 (the developer: tag and release): the redrafted Tasks were worked, landed at 363b4f44 and verified; the frame names the .fgraph the run reads, in a worktree its own, per the standing decision on F-0043 that superseded F-0043#3 (T-1182 added on the developer's word)."
+noted = 2026-12-05 20:04:28+00:00
+supersedes = [
+    "S-0201#3",
+]
+
 [[progress]]
 text = "red: exit 0 under strict xfail (3 xfailed, 3 passed); under --runxfail the 3 marked tests fail with the frame's line 2 missing (Backlog (1) in place of record: ...)"
 noted = 2026-12-05 17:21:42+00:00

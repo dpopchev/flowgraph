@@ -87,5 +87,5 @@ def test_a_finding_noted_on_a_story_is_listed_under_knowledge_by_show() -> None:
     fgraph(ADD_STORY, saved)
     fgraph(NOTE, saved)
     assert fgraph(["show", "S-0001"], saved).out.endswith(
-        "Tasks (0)\nKnowledge (1)\n  finding  2026-01-01  the file holds it\n"
+        "Tasks (0)\nKnowledge (1)\n  finding  2026-01-01 UTC  the file holds it\n"
     )

@@ -3,7 +3,14 @@
 from collections.abc import Iterable, Sequence
 
 from flowgraph.feature import CriterionRow, FeatureDetail, criteria_rows
-from flowgraph.knowledge import KnowledgeRow, about_text, governs_text, mark_text, superseded_text
+from flowgraph.knowledge import (
+    KnowledgeRow,
+    about_text,
+    governs_text,
+    mark_text,
+    superseded_text,
+    utc_day,
+)
 from flowgraph.status.buckets import BUCKETS
 from flowgraph.status.show_task import task_rows
 from flowgraph.story import StoryDetail, StoryRow
@@ -24,7 +31,7 @@ def _knowledge_lines(knowledge: Sequence[KnowledgeRow]) -> list[str]:
     return [
         f"Knowledge ({len(knowledge)})\n",
         *(
-            f"  {line.kind}  {line.noted.date().isoformat()}  {line.text}{mark_text(line.mark)}"
+            f"  {line.kind}  {utc_day(line.noted)}  {line.text}{mark_text(line.mark)}"
             f"{about_text(line.about)}{governs_text(line.governs)}"
             f"{superseded_text(line.superseded_by)}\n"
             for line in knowledge
@@ -42,7 +49,7 @@ def _progress_lines(progress: Sequence[ProgressRow]) -> list[str]:
         return []
     return [
         f"Progress ({len(own)})\n",
-        *(f"  {line.noted.date().isoformat()}  {line.text}\n" for line in own),
+        *(f"  {utc_day(line.noted)}  {line.text}\n" for line in own),
     ]
 
 
@@ -135,7 +142,7 @@ def show_text(detail: StoryDetail | UpkeepDetail) -> str:
     handed = [f"  agent        {detail.agent}\n"] if detail.agent else []
     committed = [f"  commit       {detail.commit}\n"] if detail.commit else []
     answer = detail.verified
-    day = None if answer is None else answer.on.date().isoformat()
+    day = None if answer is None else utc_day(answer.on)
     verified = [] if answer is None else [f"  verified     {answer.answer}  {day}  {answer.text}\n"]
     removed = [f"  reason       {detail.reason}\n"] if detail.reason else []
     waited = [f"  waiting on   {detail.waiting_on}\n"] if detail.waiting_on else []

@@ -92,6 +92,6 @@ def test_a_decision_and_a_deviation_noted_on_a_story_are_listed_under_knowledge_
         fgraph(note, saved)
     assert fgraph(["show", "S-0001"], saved).out.endswith(
         "Tasks (0)\nKnowledge (2)\n"
-        "  decision  2026-01-01  keep one store\n"
-        "  deviation  2026-01-01  the second task was dropped\n"
+        "  decision  2026-01-01 UTC  keep one store\n"
+        "  deviation  2026-01-01 UTC  the second task was dropped\n"
     )

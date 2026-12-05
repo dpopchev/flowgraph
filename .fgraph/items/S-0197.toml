@@ -1,5 +1,5 @@
 id = "S-0197"
-state = "started"
+state = "completed"
 title = "Raise the times fgraph prints that say their zone from some to every one, each in UTC"
 description = "From the developer's request of 2026-12-01 (inbox note, item 2): fgraph should use UTC time; in Europe/Sofia the times are misleading. Its Tasks are written when it is ordered."
 about = [
@@ -8,7 +8,14 @@ about = [
 complexity = "low"
 created = 2026-12-01 16:04:21+00:00
 started = 2026-12-05 06:03:09+00:00
+completed = 2026-12-05 10:34:44+00:00
 agent = "sonnet-s0197"
+commit = "36bca5a6"
+
+[verified]
+answer = "yes"
+text = "Run on main at acedbc23 (after the landing 36bca5a6) on 2026-12-05 by subagent sonnet-s0197 in a throwaway record with TZ=Europe/Sofia: show S-0001 printed 'finding  2026-12-05 UTC  a finding' and 'decision  2026-12-05 UTC  a rule  (standing) ...'; knowledge '2026-12-05 UTC  decision  S-0001#2 ...'; about gate and show gate 'added  2026-12-05 UTC'; about src/a.py 'decision  2026-12-05 UTC  S-0001  a rule'; status prints no time; the JSON of show and knowledge held 'noted': '2026-12-05T10:35:15+00:00'; fgraph watch --count 1 printed the head '0/1 W  2026-12-05 10:35:36+00:00' while the local time was 12:35:36 EET. No bare day and no offset other than +00:00 was printed. The UTC and the Sofia day were the same at the run, so the day itself does not tell UTC from local here; the UTC word and the +00:00 of the frame do. The utc_day of a time at 23:30 -02:00 printed as the next UTC day is held by tests/functional/test_dates_utc.py."
+on = 2026-12-05 10:35:52+00:00
 
 [criterion]
 given = "a developer whose machine runs in the zone Europe/Sofia"
@@ -17,48 +24,74 @@ then = "every time is in UTC and says so, so none reads as a local time"
 
 [[tasks]]
 id = "T-1079"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_dates_utc.py, failing on the criterion of S-0197: a day fgraph prints in show, knowledge and a term says UTC"
 description = "One new file, no source change. Model: tests/functional/test_note_finding.py (its Outcome, fgraph helper on a faked Store, NOW = datetime(2026, 1, 1, tzinfo=UTC), ADD_STORY and NOTE); pytestmark = pytest.mark.functional; one assert per test; each test carries its own mark written as a line that begins with @XFAIL (the following Tasks count those lines), so that a later Task removes one at a time. XFAIL = pytest.mark.xfail(strict=True, reason='S-0197: a day fgraph prints says no zone'). Red tests under XFAIL, in this order: (1) test_show_lists_the_day_in_utc: show S-0001 after the note ends with 'Tasks (0)\\nKnowledge (1)\\n  finding  2026-01-01 UTC  the file holds it\\n'; (2) test_show_lists_the_utc_day_of_a_note_made_at_another_offset: the clock NOW = datetime(2026, 1, 1, 23, 30, tzinfo=timezone(timedelta(hours=-2))) gives '  finding  2026-01-02 UTC  the file holds it\\n' in the show; (3) test_knowledge_lists_the_day_in_utc: fgraph knowledge on that record lists the line starting '2026-01-01 UTC  finding  S-0001#1  the file holds it' (read tests/functional/test_knowledge_command.py for how knowledge runs and copy its helper; if the faked Store does not serve it, use a real record in tmp_path as that file does); (4) test_a_term_shows_the_day_added_in_utc: a term added and shown as tests/functional/test_about_items.py adds and about-shows it ends its head with '  added  2026-01-01 UTC\\n'. The marks come off in the Tasks that follow: (1) and (2) in the show part, (3) in the knowledge and about part, (4) in the brief and term part. See each marked test fail under --runxfail on the missing UTC word. Existing tests: none changes in this Task. Out of bounds: every file under src/, every other test file, README.md, docs/."
 check = "uv run pytest tests/functional/test_dates_utc.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_dates_utc.py"
 expected_output = "created: tests/functional/test_dates_utc.py states that fgraph show of a work item with a finding noted lists the line as `finding  2026-01-01 UTC  <text>`, that a note made at a time with another offset lists the UTC day, that fgraph knowledge lists its line with the day then UTC, and that a term shown says `added  2026-01-01 UTC`; each red test carries its own strict xfail naming S-0197"
 created = 2026-12-04 17:41:53+00:00
+started = 2026-12-05 06:03:36+00:00
+completed = 2026-12-05 06:04:26+00:00
+commit = "cf7e04dd4f70db93384cee3eeaee51d92089c96f"
 
 [[tasks]]
 id = "T-1080"
-state = "backlog"
+state = "completed"
 title = "Add src/flowgraph/knowledge/day.py -- utc_day -- and print the days of show and of the Task view as it, removing the marks of tests (1) and (2) of tests/functional/test_dates_utc.py"
-description = "Part a of three; it leaves the suite green by itself. Red first: tests/knowledge/test_knowledge_day.py (new; pytestmark = pytest.mark.model; one assert each: a UTC time gives 2026-01-01 UTC; a time at -02:00 at 23:30 on 2026-01-01 gives 2026-01-02 UTC) seen failing on the missing module, then a typed stub, then the code. Then remove the marks of tests (1) and (2) of tests/functional/test_dates_utc.py (the check counts the lines that begin with @XFAIL: 2 are left, those of (3) and (4)), see them fail, then change the renderers. Source, each imports utc_day from flowgraph.knowledge by name (if an import is a cycle, stop and say which): src/flowgraph/knowledge/day.py (new), src/flowgraph/knowledge/__init__.py (utc_day in its sorted place and __all__), src/flowgraph/status/show.py (three sites: the knowledge line, the progress line, `day = ... answer.on.date().isoformat()` of the verified line), src/flowgraph/status/show_task.py (the progress line) (find each passage by grep -n 'date().isoformat()' on its file, never by a line number). Existing tests whose expected day it rewrites to the day then ' UTC' (18 files; read each, edit only the expectation of the printed day): tests/status/test_show_knowledge.py (lines 36 to 93), tests/status/test_show_progress.py (66 to 93), and, in tests/functional, those that read show: test_note_finding.py (90), test_note_kinds.py (95, 96), test_note_feature.py (58), test_note_mark.py (67, 81, 94, 115 -- not 74 and 102, knowledge lines of part b), test_note_supersedes.py (30, 31, 115, 139, 162, 172 to 174, 186, 192 -- not 99, 100), test_note_supersedes_worktree.py (35), test_note_progress.py (111, 113, 121, 202), test_note_progress_branch.py (176), test_note_progress_mark.py (95), test_note_about_worktree.py (119), test_amend_started.py (44), test_amend_started_task.py (42), test_verify_kinds.py (83, 156), test_verify_no.py (92), test_verify_yes.py (71), test_about_items.py (123, 131 only), test_governs_file.py (123 only). A day inside a JSON, a datetime(...) call, a file's own time or the frame of watch is not rewritten. If a test fails for another reason, stop and say which. make lines holds a module to 250. Out of bounds: every other file of src/ (the knowledge, about, brief and term renderers are parts b and c), src/flowgraph/status/frame.py, README.md, docs/."
+description = "Part a of three; it leaves the suite green by itself. Red first: tests/knowledge/test_knowledge_day.py (new; pytestmark = pytest.mark.model; one assert each: a UTC time gives 2026-01-01 UTC; a time at -02:00 at 23:30 on 2026-01-01 gives 2026-01-02 UTC) seen failing on the missing module, then a typed stub, then the code. Then remove the marks of tests (1) and (2) of tests/functional/test_dates_utc.py (the check counts the lines that begin with @XFAIL: 2 are left, those of (3) and (4)), see them fail, then change the renderers. Source, each imports utc_day from flowgraph.knowledge by name (if an import is a cycle, stop and say which): src/flowgraph/knowledge/day.py (new), src/flowgraph/knowledge/__init__.py (utc_day in its sorted place and __all__), src/flowgraph/status/show.py (three sites: the knowledge line, the progress line, `day = ... answer.on.date().isoformat()` of the verified line), src/flowgraph/status/show_task.py (the progress line) (find each passage by grep -n 'date().isoformat()' on its file, never by a line number). Existing tests whose expected day it rewrites to the day then ' UTC' (18 files; read each, edit only the expectation of the printed day): tests/status/test_show_knowledge.py (lines 36 to 93), tests/status/test_show_progress.py (66 to 93), and, in tests/functional, those that read show: test_note_finding.py (90), test_note_kinds.py (95, 96), test_note_feature.py (58), test_note_mark.py (67, 81, 94, 115 -- not 74 and 102, knowledge lines of part b), test_note_supersedes.py (30, 31, 115, 139, 162, 172 to 174, 186, 192 -- not 99, 100), test_note_supersedes_worktree.py (35), test_note_progress.py (111, 113, 121, 202), test_note_progress_branch.py (176), test_note_progress_mark.py (95), test_note_about_worktree.py (119), test_amend_started.py (44), test_amend_started_task.py (42), test_verify_kinds.py (83, 156), test_verify_no.py (92), test_verify_yes.py (71), test_about_items.py (123, 131 only), test_governs_file.py (123 only). A day inside a JSON, a datetime(...) call, a file's own time or the frame of watch is not rewritten. If a test fails for another reason, stop and say which.\n\nWidened on the word of the developer of 2026-12-05 (s197 widen). Also changed: tests/functional/test_mcp_closing.py, test_the_answer_and_its_text_are_kept, which splits the verified line of show into words: words[3:] becomes words[4:], the day being two words now; no other line of it. The functional test files above by their whole path: tests/functional/test_note_finding.py, tests/functional/test_note_kinds.py, tests/functional/test_note_feature.py, tests/functional/test_note_mark.py, tests/functional/test_note_supersedes.py, tests/functional/test_note_supersedes_worktree.py, tests/functional/test_note_progress.py, tests/functional/test_note_progress_branch.py, tests/functional/test_note_progress_mark.py, tests/functional/test_note_about_worktree.py, tests/functional/test_amend_started.py, tests/functional/test_amend_started_task.py, tests/functional/test_verify_kinds.py, tests/functional/test_verify_no.py, tests/functional/test_verify_yes.py, tests/functional/test_about_items.py, tests/functional/test_governs_file.py.\n\nmake lines holds a module to 250. Out of bounds: every other file of src/ (the knowledge, about, brief and term renderers are parts b and c), src/flowgraph/status/frame.py, README.md, docs/."
 check = "test -f tests/knowledge/test_knowledge_day.py && uv run pytest tests -q -p no:cacheprovider && ! grep -q 'date().isoformat()' src/flowgraph/status/show.py src/flowgraph/status/show_task.py && grep -c '^@XFAIL' tests/functional/test_dates_utc.py | grep -qx 2 && make lines && uv run pyright"
 expected_output = "created: src/flowgraph/knowledge/day.py holds utc_day(at: datetime) -> str, the day of at in UTC then ' UTC' (2026-01-01 UTC), exported by name from src/flowgraph/knowledge/__init__.py; changed: src/flowgraph/status/show.py (the knowledge line, the progress line and the verified day) and src/flowgraph/status/show_task.py (the progress line) print utc_day; the xfail marks of tests (1) and (2) of tests/functional/test_dates_utc.py are gone, those of (3) and (4) stay; every other output is as it was and the whole suite is green"
 created = 2026-12-04 17:41:56+00:00
+started = 2026-12-05 06:04:29+00:00
+completed = 2026-12-05 08:09:17+00:00
+commit = "d5fe3a02a6c1a61ecf3df8719bb34215d780ed3e"
 
 [[tasks]]
 id = "T-1081"
-state = "backlog"
+state = "completed"
 title = "Print the days of fgraph knowledge, of fgraph about and of its governed lines as utc_day, removing the mark of test (3) of tests/functional/test_dates_utc.py"
-description = "Part b of three; utc_day exists from part a. Red first: rewrite the expectations of the tests below, remove the mark of test (3), see them fail on the missing UTC word, then change the renderers (import utc_day from flowgraph.knowledge by name). Source (find each passage by grep -n 'date().isoformat()' on its file, never by a line number). src/flowgraph/across/knowledge_list.py (knowledge_text, one site), src/flowgraph/across/knowledge_governed.py (governed_text, one site), src/flowgraph/about/text.py (two sites: item_text and term_about_text), src/flowgraph/about/touched.py (touched_text). Tests, each edited only in the expected printed day, read by the grep -rnE '20[0-9]{2}-[0-9]{2}-[0-9]{2}' tests (24 files by the grep of 2026-12-04): unit, tests/knowledge/test_knowledge_search.py (99), test_knowledge_text.py (18 to 46), test_knowledge_refs.py (49, 55), tests/about/test_about_text.py (62, 75, 85), test_rules_text.py (23), test_touched_text.py (39), tests/brief/test_text.py (71, 85 only: the Governed by lines; 55 and 86 are part c); functional, test_note_supersedes.py (99, 100 only), test_note_mark.py (74, 102 only), test_note_governs.py (90), test_knowledge_command.py (78 to 100), test_knowledge_search.py (38, 39, 121 to 160), test_knowledge_governs.py (99 to 138), test_knowledge_live.py (16 to 136), test_governs_file.py (133, 148 only), test_about_file_through.py (53, 156, 157), test_about_line_touched.py (68), test_about_term.py (67), test_about_item.py (75), test_about_items.py (148, 170 only), test_note_about.py (67), test_brief.py (153 only), test_brief_live.py (94), test_brief_superseded.py (120 only). Then run tests/context and tests/functional/test_context*.py: fgraph context cuts a line of knowledge_text to 150 characters and the day gains four; if one fails, stop and say which. In tests/functional/test_dates_utc.py remove the mark of test (3) (the check counts the lines that begin with @XFAIL: 1 is left, that of (4)). make lines holds a module to 250. Out of bounds: src/flowgraph/status/, src/flowgraph/brief/, src/flowgraph/across/term_item.py, src/flowgraph/context/, every JSON document module, README.md, docs/."
+description = "Part b of three; utc_day exists from part a. Red first: rewrite the expectations of the tests below, remove the mark of test (3), see them fail on the missing UTC word, then change the renderers (import utc_day from flowgraph.knowledge by name). Source (find each passage by grep -n 'date().isoformat()' on its file, never by a line number). src/flowgraph/across/knowledge_list.py (knowledge_text, one site), src/flowgraph/across/knowledge_governed.py (governed_text, one site), src/flowgraph/about/text.py (two sites: item_text and term_about_text), src/flowgraph/about/touched.py (touched_text). Tests, each edited only in the expected printed day, read by the grep -rnE '20[0-9]{2}-[0-9]{2}-[0-9]{2}' tests (24 files by the grep of 2026-12-04): unit, tests/knowledge/test_knowledge_search.py (99), test_knowledge_text.py (18 to 46), test_knowledge_refs.py (49, 55), tests/about/test_about_text.py (62, 75, 85), test_rules_text.py (23), test_touched_text.py (39), tests/brief/test_text.py (71, 85 only: the Governed by lines; 55 and 86 are part c); functional, test_note_supersedes.py (99, 100 only), test_note_mark.py (74, 102 only), test_note_governs.py (90), test_knowledge_command.py (78 to 100), test_knowledge_search.py (38, 39, 121 to 160), test_knowledge_governs.py (99 to 138), test_knowledge_live.py (16 to 136), test_governs_file.py (133, 148 only), test_about_file_through.py (53, 156, 157), test_about_line_touched.py (68), test_about_term.py (67), test_about_item.py (75), test_about_items.py (148, 170 only), test_note_about.py (67), test_brief.py (153 only), test_brief_live.py (94), test_brief_superseded.py (120 only). Then run tests/context and tests/functional/test_context*.py: fgraph context cuts a line of knowledge_text to 150 characters and the day gains four; if one fails, stop and say which. In tests/functional/test_dates_utc.py remove the mark of test (3) (the check counts the lines that begin with @XFAIL: 1 is left, that of (4)).\n\nThe test files above by their whole path (on the word of the developer of 2026-12-05, s197 widen; no file added): tests/knowledge/test_knowledge_text.py, tests/knowledge/test_knowledge_refs.py, tests/about/test_rules_text.py, tests/about/test_touched_text.py, tests/functional/test_note_supersedes.py, tests/functional/test_note_mark.py, tests/functional/test_note_governs.py, tests/functional/test_knowledge_command.py, tests/functional/test_knowledge_search.py, tests/functional/test_knowledge_governs.py, tests/functional/test_knowledge_live.py, tests/functional/test_governs_file.py, tests/functional/test_about_file_through.py, tests/functional/test_about_line_touched.py, tests/functional/test_about_term.py, tests/functional/test_about_item.py, tests/functional/test_about_items.py, tests/functional/test_note_about.py, tests/functional/test_brief.py, tests/functional/test_brief_live.py, tests/functional/test_brief_superseded.py. A test this list does not name that fails on the day (as tests/functional/test_mcp_closing.py did in part a) is not edited: block the Task waiting on coordinator and name it.\n\nmake lines holds a module to 250. Out of bounds: src/flowgraph/status/, src/flowgraph/brief/, src/flowgraph/across/term_item.py, src/flowgraph/context/, every JSON document module, README.md, docs/."
 check = "uv run pytest tests -q -p no:cacheprovider && ! grep -q 'date().isoformat()' src/flowgraph/across/knowledge_list.py src/flowgraph/across/knowledge_governed.py src/flowgraph/about/text.py src/flowgraph/about/touched.py && grep -c '^@XFAIL' tests/functional/test_dates_utc.py | grep -qx 1 && make lines && uv run pyright"
 expected_output = "changed: src/flowgraph/across/knowledge_list.py, src/flowgraph/across/knowledge_governed.py, src/flowgraph/about/text.py and src/flowgraph/about/touched.py print utc_day in place of date().isoformat(); the xfail mark of test (3) of tests/functional/test_dates_utc.py is gone; the whole suite is green"
 created = 2026-12-04 17:41:57+00:00
+started = 2026-12-05 08:10:19+00:00
+completed = 2026-12-05 09:05:39+00:00
+commit = "605485ddc6a968b77edbfaf4d83b17eb33f5bc16"
 
 [[tasks]]
 id = "T-1122"
-state = "backlog"
+state = "removed"
 title = "Print the days of fgraph brief and of the head of a term as utc_day, removing the last mark of tests/functional/test_dates_utc.py"
-description = "Part c of three; the last. Red first: rewrite the expectations below and remove the last mark (test (4)), see them fail, then change the renderers. Source (find each passage by grep -n 'date().isoformat()' on its file, never by a line number). src/flowgraph/brief/text.py (two sites: the knowledge line and 'superseded by ... on DAY'), src/flowgraph/across/term_item.py (_head_text, the day added). Tests (6 files): tests/brief/test_text.py (55 and 86 only), tests/term/test_term_item.py (149), tests/functional/test_brief.py (150 only), test_brief_superseded.py (115 only), test_about_items.py (145, 153 only), and tests/functional/test_dates_utc.py (remove the last XFAIL and its definition; the file keeps its tests). If grep -rn 'date().isoformat()' src still finds a site after the three parts, change it too and say which file. Out of bounds: src/flowgraph/status/, src/flowgraph/about/, src/flowgraph/across/knowledge_*.py, every JSON document module, the frame of watch, README.md, docs/."
+description = "Part c of three; the last. Red first: rewrite the expectations below and remove the last mark (test (4)), see them fail, then change the renderers. Source (find each passage by grep -n 'date().isoformat()' on its file, never by a line number). src/flowgraph/brief/text.py (two sites: the knowledge line and 'superseded by ... on DAY'), src/flowgraph/across/term_item.py (_head_text, the day added). Tests (6 files): tests/brief/test_text.py (55 and 86 only), tests/term/test_term_item.py (149), tests/functional/test_brief.py (150 only), test_brief_superseded.py (115 only), test_about_items.py (145, 153 only), and tests/functional/test_dates_utc.py (remove the last XFAIL and its definition; the file keeps its tests). If grep -rn 'date().isoformat()' src still finds a site after the three parts, change it too and say which file.\n\nThe test files above by their whole path (on the word of the developer of 2026-12-05, s197 widen; no file added): tests/functional/test_brief_superseded.py, tests/functional/test_about_items.py. A test this list does not name that fails on the day is not edited: block the Task waiting on coordinator and name it.\n\nOut of bounds: src/flowgraph/status/, src/flowgraph/about/, src/flowgraph/across/knowledge_*.py, every JSON document module, the frame of watch, README.md, docs/."
 check = "uv run pytest tests -q -p no:cacheprovider && ! grep -rq 'date().isoformat()' src && ! grep -q xfail tests/functional/test_dates_utc.py && make lines && uv run pyright"
 expected_output = "changed: src/flowgraph/brief/text.py and src/flowgraph/across/term_item.py print utc_day; no date().isoformat() is left in src and no xfail mark in tests/functional/test_dates_utc.py; the whole suite is green"
 created = 2026-12-04 18:07:16+00:00
+removed = 2026-12-05 09:14:14+00:00
+reason = "its check cannot pass as written -- it greps date().isoformat() over all of src, while utc_day of src/flowgraph/knowledge/day.py (T-1080, completed) is built on that call -- and a blocked Task's check is not amended; replaced on the word of the developer of 2026-12-05 (fix2, readd) by a Task whose check excludes day.py and which also names tests/functional/test_note_about.py (line 67); its uncommitted work carries over to that Task"
 
 [[tasks]]
 id = "T-1123"
-state = "backlog"
+state = "completed"
 title = "Say in docs/reference.md that every day fgraph prints in text is a day in UTC and says UTC"
 description = "Change docs/reference.md only; find the passage by grep -n 'in UTC' docs/reference.md (the watch frame paragraph), never by line number; add one or two sentences after it; plain ASCII; keep the words day in UTC whole on one line: the check greps them. If README.md or docs/domain-model.md show a printed day as a bare date in a code block (grep -n '20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]  ' README.md docs/*.md), stop and say which: they are a next Task. Out of bounds: every other file."
 check = "grep -q 'day in UTC' docs/reference.md"
 expected_output = "changed: docs/reference.md, in its passage on the time of a frame of watch (grep -n 'in UTC' docs/reference.md), says that the day printed by show, knowledge, about and brief is a day in UTC, as 2026-01-01 UTC, and that the JSON times hold +00:00 (S-0197)"
 created = 2026-12-04 18:07:17+00:00
+started = 2026-12-05 10:11:44+00:00
+completed = 2026-12-05 10:34:13+00:00
+commit = "f9bc5665369c4b03927ee46d36a77d00248438f5"
+
+[[tasks]]
+id = "T-1154"
+state = "completed"
+title = "Print the days of fgraph brief and of a term as utc_day, removing the last mark of tests/functional/test_dates_utc.py (in place of T-1122)"
+description = "Part c of three, the last; it takes the place of T-1122, removed on the word of the developer of 2026-12-05 (readd, fix2) because its check grepped date().isoformat() over all of src while utc_day of src/flowgraph/knowledge/day.py (T-1080, completed) is built on that call; this check excludes day.py alone. The work of T-1122, uncommitted in the worktree, is this Task's. Red first: rewrite the expectations below and remove the last mark (test (4)), see them fail, then change the renderers. Source (find each passage by grep -n 'date().isoformat()' on its file, never by a line number): src/flowgraph/brief/text.py (two sites: the knowledge line and 'superseded by ... on DAY'), src/flowgraph/across/term_item.py (_head_text, the day added, and the knowledge lines of term_text). Tests, each edited only in the expected printed day: tests/brief/test_text.py (55 and 86 only), tests/term/test_term_item.py (149), tests/functional/test_brief.py (150 only), tests/functional/test_brief_superseded.py (115 only), tests/functional/test_about_items.py (145, 148, 151, 153, 156: the term show lines part b left), tests/functional/test_note_about.py (67 only: the show of a term, through term_text), and tests/functional/test_dates_utc.py (remove the last XFAIL and its definition; the file keeps its tests). If grep -rn 'date().isoformat()' src finds a site other than src/flowgraph/knowledge/day.py, change it too and say which file. A test this list does not name that fails on the day is not edited: block the Task waiting on coordinator and name it. Out of bounds: src/flowgraph/knowledge/day.py, src/flowgraph/status/, src/flowgraph/about/, src/flowgraph/across/knowledge_*.py, every JSON document module, the frame of watch, README.md, docs/."
+check = "uv run pytest tests -q -p no:cacheprovider && ! grep -rq --exclude=day.py 'date().isoformat()' src && ! grep -q xfail tests/functional/test_dates_utc.py && make lines && uv run pyright"
+expected_output = "changed: src/flowgraph/brief/text.py and src/flowgraph/across/term_item.py print utc_day; no date().isoformat() is left in src outside utc_day of src/flowgraph/knowledge/day.py, and no xfail mark in tests/functional/test_dates_utc.py; the whole suite is green"
+created = 2026-12-05 09:14:12+00:00
+started = 2026-12-05 09:14:33+00:00
+completed = 2026-12-05 10:11:42+00:00
+commit = "ea41b1505918ab763b76456074b59eed0bb4ad56"
 
 [[knowledge]]
 kind = "finding"
@@ -89,3 +122,48 @@ mark = "open"
 supersedes = [
     "S-0197#2",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-05 (s197 widen): T-1080 also changes tests/functional/test_mcp_closing.py, whose test_the_answer_and_its_text_are_kept splits the verified line of show into words and skips one word for the day (words[3:] becomes words[4:], the day now being two words); and the test files the description named by a bare file name under tests/functional are named by their whole path, so fgraph brief --not-named and fgraph commit see them. The scope is otherwise unchanged; the one-off script the lane used to append ' UTC' at the listed lines, its diff read after each run, is kept."
+noted = 2026-12-05 07:25:41+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "Layout only, on the word of the developer of 2026-12-05 (s197 widen), unchanged in scope: the widened paragraph of T-1080 is moved before 'Out of bounds:', since fgraph reads the files a Task names only up to those words (B-0053), so its whole paths and tests/functional/test_mcp_closing.py are named."
+noted = 2026-12-05 07:53:34+00:00
+
+[[progress]]
+text = "red: exit 4 (check fails before the file exists: pytest finds no file); 4 tests fail under --runxfail on the missing UTC word"
+noted = 2026-12-05 06:04:10+00:00
+task = "T-1079"
+
+[[progress]]
+text = "red: exit 2 (ImportError: utc_day missing from flowgraph.knowledge)"
+noted = 2026-12-05 06:04:48+00:00
+task = "T-1080"
+
+[[progress]]
+text = "red: exit 1 (rewritten show expectations and unmarked tests (1),(2) fail on the missing UTC word)"
+noted = 2026-12-05 06:07:59+00:00
+task = "T-1080"
+
+[[progress]]
+text = "red: exit 1 (19 failed on the missing UTC word in tests/knowledge, tests/about, tests/brief and functional knowledge tests)"
+noted = 2026-12-05 08:14:45+00:00
+task = "T-1081"
+
+[[progress]]
+text = "red: exit 1 (9 failed on the missing UTC word in brief, term and about-items tests)"
+noted = 2026-12-05 09:07:32+00:00
+task = "T-1122"
+
+[[progress]]
+text = "red: exit 1 (seen under T-1122: 9 failed on the missing UTC word in brief, term and about-items tests; with the renderers changed, tests/functional/test_note_about.py::test_show_of_the_term_lists_the_line_with_the_id_of_the_story fails on the missing UTC word)"
+noted = 2026-12-05 09:14:35+00:00
+task = "T-1154"
+
+[[progress]]
+text = "red: exit 1 (grep -q 'day in UTC' docs/reference.md finds nothing)"
+noted = 2026-12-05 10:12:12+00:00
+task = "T-1123"

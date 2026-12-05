@@ -6,6 +6,7 @@ its state, then the same rows.
 
 from collections.abc import Iterable
 
+from flowgraph.knowledge import utc_day
 from flowgraph.status.buckets import BACKLOG_BUCKET, BUCKETS
 from flowgraph.status.show_document import _canonical, _task
 from flowgraph.task import TaskRow
@@ -36,7 +37,7 @@ def task_rows(task: TaskRow, progress: Iterable[ProgressRow]) -> list[tuple[str,
     if task.description:
         rows.append(("description", task.description))
     rows += [
-        ("progress", f"{line.noted.date().isoformat()}  {line.text}")
+        ("progress", f"{utc_day(line.noted)}  {line.text}")
         for line in progress
         if line.task == task.id
     ]

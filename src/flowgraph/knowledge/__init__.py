@@ -5,6 +5,7 @@ whose work items hold their lines through this package, so they are flowgraph.ac
 and flowgraph.across.knowledge_governed.
 """
 
+from flowgraph.knowledge.day import utc_day
 from flowgraph.knowledge.model import (
     DECISION,
     DEVIATION,
@@ -55,4 +56,5 @@ __all__ = [
     "mark_name",
     "mark_text",
     "superseded_text",
+    "utc_day",
 ]

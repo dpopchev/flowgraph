@@ -1,0 +1,13 @@
+id = "B-0096"
+state = "backlog"
+title = "Cut the passages of the docs that say any directory word with a trailing slash names its files, against the rule of two segments or more, from five to none"
+description = "Filed during B-0071 from the hand-back of lane sonnet-b0071 on 2026-12-05; the docs were out of bounds of T-1034. Its Tasks are written when it is ordered."
+about = [
+    "task",
+]
+created = 2026-12-05 10:50:15+00:00
+filed_during = "B-0071"
+
+[criterion]
+observed = "Lane sonnet-b0071 reported on 2026-12-05 (read-only grep in the worktree of B-0071): docs/reference.md:720, docs/domain-model.md:1088, 1178, 2698 and 3775 say a directory with a trailing slash names or holds its files, with no count of segments; since B-0071 (T-1034) a directory word names its files with two segments or more (src/flowgraph/ yes, src/ no)."
+expected = "each passage says a directory word of two segments or more names its files"

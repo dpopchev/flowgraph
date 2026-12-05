@@ -146,7 +146,7 @@ def test_a_record_with_no_term_says_so_in_one_line() -> None:
 @pytest.mark.view
 def test_a_term_is_shown_with_its_meaning_and_the_day_it_was_added() -> None:
     assert show_term("gate", store([GATE])) == (
-        "gate\n  means  a check every deliverable passes\n  added  2026-01-01\n"
+        "gate\n  means  a check every deliverable passes\n  added  2026-01-01 UTC\n"
     )
 
 

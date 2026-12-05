@@ -1,5 +1,5 @@
 id = "B-0081"
-state = "started"
+state = "completed"
 title = "Cut the state types of a work item docs/domain-model.md lists without BlockedWorkItem from one list to none"
 about = [
     "work-item",
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-04 08:27:45+00:00
 started = 2026-12-05 06:35:25+00:00
+completed = 2026-12-05 06:36:31+00:00
 agent = "haiku-b0081"
+commit = "387fe3b4"
 progress = [
     { text = "red: exit 1", noted = 2026-12-05 06:35:46+00:00, task = "T-1066" },
 ]

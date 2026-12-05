@@ -12,8 +12,8 @@ filed_during = "S-0209"
 amends = "B-0071"
 
 [criterion]
-observed = "On 2026-12-05 in the worktree of S-0209, mcp__fgraph__commit T-1158 (its description naming tests/functional/test_mcp_record.py, src/flowgraph/goal/read.py and tests/mcp/tools/test_goal_several.py alone) made commit b6580263 holding those three files and README.md and docs/domain-model.md, the uncommitted output of T-1024 of the same work item; fgraph complete T-1024 then refused that commit for files its brief does not name, so T-1024 had no commit of its own left. B-0071 (landed 9cecbe8f) fixed the directory word src/: alone; fgraph commit still takes every change the brief of the work item names"
-expected = "fgraph commit T-nnnn commits the changes of the files its Task names alone, or refuses naming the changed files of the work item its Task does not name, so the commit of one Task holds no change of another (the expected of B-0071)"
+observed = "On 2026-12-05 in the worktree of S-0209, mcp__fgraph__commit T-1158 made commit b6580263 holding its three files and README.md and docs/domain-model.md, the uncommitted output of T-1024 of the same work item, since the description of T-1158 named those two files in prose ('whose docs text (README.md, docs/domain-model.md) stays uncommitted until then') before its Out of bounds part; fgraph commit counts a file as named by any word of the Task's title, expected output or description (commit_task.py:63-72, files_not_named of named_files.py:48-57) and commits every changed file once none is unnamed, so a file another Task of the work item owns is swept in; fgraph complete T-1024 then refused b6580263 for files its brief does not name. Reproduced in a throwaway record by read-only drafter sonnet-b0098"
+expected = "fgraph commit T-nnnn leaves out of its commit a changed file that the title or expected output of another Task of its work item, neither completed nor removed, names and its own title and expected output do not, and commits the rest; with none left it refuses as nothing to commit"
 
 [[knowledge]]
 kind = "finding"

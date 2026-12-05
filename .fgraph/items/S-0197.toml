@@ -153,3 +153,8 @@ task = "T-1122"
 text = "red: exit 1 (seen under T-1122: 9 failed on the missing UTC word in brief, term and about-items tests; with the renderers changed, tests/functional/test_note_about.py::test_show_of_the_term_lists_the_line_with_the_id_of_the_story fails on the missing UTC word)"
 noted = 2026-12-05 09:14:35+00:00
 task = "T-1154"
+
+[[progress]]
+text = "red: exit 1 (grep -q 'day in UTC' docs/reference.md finds nothing)"
+noted = 2026-12-05 10:12:12+00:00
+task = "T-1123"

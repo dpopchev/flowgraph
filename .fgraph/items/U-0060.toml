@@ -53,3 +53,8 @@ mark = "standing"
 supersedes = [
     "U-0060#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Read by the coordinator on 2026-12-05 from the block of lane haiku-u0060: the locating grep of T-1073 (flowgraph.development import ... | grep -E 'Slug|slug') prints 12 lines on main, not 11; the twelfth is src/flowgraph/parser/checks.py:13 'from flowgraph.development import RunGate, check_slug_branched', a match on the word slug inside check_slug_branched, which is none of the four slug names. The check of T-1073 greps Slug|make_slug|slug_of_title and does not match that line, so checks.py is no importer of the re-export and is not changed; the scope of T-1073 stands as written."
+noted = 2026-12-05 07:28:16+00:00

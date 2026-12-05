@@ -19,13 +19,15 @@ then = "the graph holds a node of the line, a node of the file, an edge governs 
 
 [[tasks]]
 id = "T-1131"
-state = "started"
+state = "completed"
 title = "Add tests/functional/test_graph_rules.py -> failing on the criterion of S-0214"
 description = "One new file, no source change: tests/functional/test_graph_rules.py. Model it on tests/functional/test_graph_json.py (its Outcome, fgraph helper and NOW, run() through open_files on tmp_path, no git); pytestmark = pytest.mark.functional; one assert per test; XFAIL = pytest.mark.xfail(strict=True, reason='S-0214: the graph holds no line, no file and no governs or names edge'). Record: a Story, a Task of it with --output 'changed: src/gate.py holds the gate' , a standing decision --governs src/gate.py --about gate (after add term gate), a decision --governs src/old.py superseded by a later line that governs only src/gate.py. Red: (1) a node with kind line and the ref of the live line; (2) a node with kind file and id src/gate.py; (3) no node src/old.py; (4) the edge governs from the ref to src/gate.py; (5) the edge names from T-0001 to src/gate.py; (6) walking the edges of the document from the ref by governs, names and task of reaches S-0001; (7) every knowledge entry has the key ref and the line's is its ref. Guards, not marked, passing before and after: every node has the keys id, kind, title, bucket (and a Task also state), the knowledge entries keep their six keys, a record with no line that governs prints no node of kind line or file. Red is seen first with --runxfail before the source exists. Out of bounds: every file but this one."
 check = "uv run pytest tests/functional/test_graph_rules.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_graph_rules.py"
 expected_output = "created: tests/functional/test_graph_rules.py states that fgraph graph holds a node of kind line for the live line that governs src/gate.py, a node of kind file for src/gate.py, the edge governs from the ref to the path and the edge names from the Task to the path, that following governs, names and task of from the ref reaches the work item, that a line a later line supersedes gives no node, that each knowledge entry holds a ref, and that every node still holds its four keys and the two runs print the same bytes; each red test carries a strict xfail naming S-0214"
 created = 2026-12-04 18:36:12+00:00
 started = 2026-12-05 06:37:09+00:00
+completed = 2026-12-05 06:39:07+00:00
+commit = "61e7f0573f5f8bf9cb72a049ffd74922306d5933"
 
 [[tasks]]
 id = "T-1132"

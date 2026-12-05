@@ -17,3 +17,8 @@ expected = "the refusal names a file that the Tasks of both work items name"
 kind = "finding"
 text = "A second case, met by the coordinator on 2026-12-05: fgraph start B-0082 --agent haiku-b0082 was refused 'B-0082 cannot start: its Tasks name src/flowgraph/about/text.py, which the Tasks of S-0197, started, name too: land S-0197 first', while T-1063 of B-0082 changes README.md alone and names no file under src/ but in its Out of bounds sentence ('every file under src/ and tests/') and in the README rows it quotes ('| `about/`' as the anchor of the table). The judge of a shared file seems to read words of a Task beyond the files it changes, the Out of bounds part included; not traced."
 noted = 2026-12-05 06:29:43+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "A third case, met by the coordinator on 2026-12-05: fgraph start U-0061 --agent haiku-u0061 was refused 'U-0061 cannot start: its Tasks name tests/about/test_about_text.py, which the Tasks of S-0197, started, name too: land S-0197 first', while its one Task T-1074 names tests/development/branch/test_branch.py and tests/work_item/test_slug.py (and src/flowgraph/work_item/slug.py in its title) and no file under tests/about. A bare name in a Task of S-0197 (T-1081 lists test_about_text.py under tests/about/ as the first of a run of bare names) may be matched against a name in U-0061 by its basename, or the judge reads another text; not traced."
+noted = 2026-12-05 08:10:57+00:00

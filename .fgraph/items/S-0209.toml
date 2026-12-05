@@ -20,16 +20,13 @@ then = "it prints one /goal line that names both Features, each with its own wor
 
 [[tasks]]
 id = "T-1021"
-state = "blocked"
+state = "started"
 title = "Word one /goal line for several Features -> goal_line takes the Features in the order named, each with its work items"
 description = "Changes src/flowgraph/goal/model.py, the new tests/goal/test_goal_several.py and tests/goal/test_line.py, whose line() helper moves to the new signature of goal_line (one line: goal_line([(FEATURE, items(*ids))], limit, Hours(hours))), keeping what each of its tests proves."
 check = "uv run pytest tests/goal/test_goal_several.py"
 expected_output = "goal_line in src/flowgraph/goal/model.py words one line for several Features, each listed under its own fgraph show, and tests/goal/test_goal_several.py proves it"
 created = 2026-12-03 07:20:29+00:00
 started = 2026-12-05 10:54:26+00:00
-since = 2026-12-05 10:55:30+00:00
-reason = "goal_line now takes the Features (list of (FeatureId, items)); the check passes (3 passed) but tests/goal/test_line.py, not named by the brief, calls the old signature (7 failed) and its edit was denied. T-1022 also needs src/flowgraph/parser/goal.py (argparse nargs) and src/flowgraph/parser/views.py, which no Task names; cli.py holds no goal code. Coordinator: name tests/goal/test_line.py in T-1021 and parser/goal.py, parser/views.py in T-1022, or choose another shape."
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1022"

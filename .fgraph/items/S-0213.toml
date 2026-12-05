@@ -13,6 +13,11 @@ completed = 2026-12-05 20:24:54+00:00
 agent = "sonnet-s0213"
 commit = "8528cc16"
 
+[verified]
+answer = "yes"
+text = "Run by sonnet-s0213 with fgraph of main at 07fe0a86 (descends from the merge 8528cc16), in a throwaway repo holding src/pkg/module.py, a Task naming it and a standing line 'the package holds no state' --governs src/pkg --about gate, no line on the file itself. fgraph about src/pkg/module.py: 'Governed by / decision 2026-12-05 UTC S-0001 the package holds no state'. --through: the same line, then 'Terms / gate a rule (S-0001#1 about gate)'. fgraph brief S-0001: 'Governed by / decision 2026-12-05 UTC S-0001 the package holds no state', 'Terms (1) gate a rule'. Control src/pkgx/other.py (committed): 'no commit of the record touched src/pkgx/other.py' and --through 'no live line of the record governs src/pkgx/other.py'."
+on = 2026-12-05 20:25:56+00:00
+
 [criterion]
 given = "a record with a standing line noted --governs src/pkg, a Task that names src/pkg/module.py, and no line that governs src/pkg/module.py itself"
 when = "the developer runs fgraph about src/pkg/module.py, fgraph about src/pkg/module.py --through and fgraph brief of the work item of the Task"

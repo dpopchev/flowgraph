@@ -145,15 +145,17 @@ class TestTheShowOfATermWithItemsAndLinesAboutIt:
         return fgraph(["show", "gate"], terms)
 
     def test_it_lists_the_items_about_it_after_its_relations(self, shown: Outcome) -> None:
-        assert "  added  2026-01-01\n  items  S-0001, F-0001\n" in shown.out
+        assert "  added  2026-01-01 UTC\n  items  S-0001, F-0001\n" in shown.out
 
     def test_it_lists_the_lines_about_it_each_with_the_id_of_its_item(self, shown: Outcome) -> None:
-        assert shown.out.endswith("  knowledge\n    S-0001  finding  2026-01-01  about the gate\n")
+        assert shown.out.endswith(
+            "  knowledge\n    S-0001  finding  2026-01-01 UTC  about the gate\n"
+        )
 
 
 def test_the_show_of_a_term_nothing_is_about_lists_no_items_and_no_lines(terms: Path) -> None:
     assert fgraph(["show", "gate"], terms).out == (
-        "gate\n  means  a check before a landing\n  added  2026-01-01\n"
+        "gate\n  means  a check before a landing\n  added  2026-01-01 UTC\n"
     )
 
 

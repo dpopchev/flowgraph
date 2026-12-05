@@ -10,6 +10,7 @@ from flowgraph.across.knowledge_list import KnowledgeEntry, collected, newest_fi
 from flowgraph.feature import feature_detail
 from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.id import id_spelled
+from flowgraph.knowledge import utc_day
 from flowgraph.parent import parse_feature_id
 from flowgraph.record import Now
 from flowgraph.relation import Standing, closes_cycle
@@ -110,7 +111,7 @@ def _head_text(shown: TermShown) -> str:
         ("parts", ", ".join(shown.parts)),
     ]
     lines = "".join(f"  {label}  {named}\n" for label, named in relations if named)
-    added = shown.added.date().isoformat()
+    added = utc_day(shown.added)
     return f"{shown.name}\n  means  {shown.meaning}\n{lines}  added  {added}\n"
 
 
@@ -126,7 +127,7 @@ def term_text(shown: TermShown) -> str:
             f"  items  {items}\n" if items else "",
             heading,
             *(
-                f"    {line.item}  {line.kind}  {line.noted.date().isoformat()}  {line.text}\n"
+                f"    {line.item}  {line.kind}  {utc_day(line.noted)}  {line.text}\n"
                 for line in shown.knowledge
             ),
         ]

@@ -112,7 +112,9 @@ def test_the_brief_of_a_started_record_exits_0(tmp_path: Path) -> None:
 
 def test_the_brief_tells_the_line_superseded_since_the_start(tmp_path: Path) -> None:
     started(tmp_path)
-    assert f"{HEADING}\n  S-0001#1 superseded by S-0001#2 on 2026-01-03\n" in brief_out(tmp_path)
+    assert f"{HEADING}\n  S-0001#1 superseded by S-0001#2 on 2026-01-03 UTC\n" in brief_out(
+        tmp_path
+    )
 
 
 def test_the_section_comes_right_after_governed_by(tmp_path: Path) -> None:

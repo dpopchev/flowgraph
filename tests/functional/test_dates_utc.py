@@ -14,7 +14,6 @@ from flowgraph.cli import open_files, run
 
 pytestmark = pytest.mark.functional
 
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0197: a day fgraph prints says no zone")
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 LATE_AT_MINUS_TWO = datetime(2026, 1, 1, 23, 30, tzinfo=timezone(timedelta(hours=-2)))
 ADD_STORY = [
@@ -76,7 +75,6 @@ def test_knowledge_lists_the_day_in_utc(tmp_path: Path) -> None:
     )
 
 
-@XFAIL
 def test_a_term_shows_the_day_added_in_utc(tmp_path: Path) -> None:
     fgraph(ADD_TERM, tmp_path)
     assert fgraph(["show", "gate"], tmp_path).out.endswith("  added  2026-01-01 UTC\n")

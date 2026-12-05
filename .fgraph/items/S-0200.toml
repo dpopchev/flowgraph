@@ -44,13 +44,15 @@ commit = "ef841535f19d5e2d029774d49f54a8bc72c500e1"
 
 [[tasks]]
 id = "T-1108"
-state = "started"
+state = "completed"
 title = "Change docs/reference.md and docs/domain-model.md to say status, a frame of fgraph watch and fgraph context head the buckets Backlog, In Progress, Completed and Removed"
 description = "Two files; keep what S-0198 added. docs/reference.md holds 92 example lines of the form '# backlog (n)', '# in-progress (n)', '# completed (n)', '# removed (n)' (grep -nE '^# (backlog|in-progress|completed|removed) [(]'), each the output of status, of a frame of watch (the example after 'fgraph watch --count 1': '# backlog (28)') or of context (the example after 'fgraph context'); write each with the four words. Prose lines that name a heading in a past tense of the record, as the passage of docs/domain-model.md that says fgraph status printed completed (2), stay as written. Where the section of fgraph status says it lists the headings in the order above, add: the headings are the words Backlog, In Progress, Completed and Removed; the JSON names the buckets backlog, in-progress, completed and removed, and so do the keys of the configuration (S-0200). Keep 'Backlog, In Progress, Completed and Removed' whole on one line of each file. In docs/domain-model.md add a bullet after the one S-0198 changed saying the same, with the developer's request of 2026-12-01 and the decision of 2026-12-04, and that fgraph context prints the same headings. docs/quickstart.md was changed by the Task before and is not edited here. Out of bounds: every file but these two."
 check = "! grep -qE '^# (backlog|in-progress|completed|removed) [(]' docs/reference.md docs/quickstart.md && grep -qF '# Backlog (28)' docs/reference.md && grep -qF 'Backlog, In Progress, Completed and Removed' docs/reference.md && grep -qF 'Backlog, In Progress, Completed and Removed' docs/domain-model.md"
 expected_output = "changed: docs/reference.md, every example of a listing of status, of a frame and of fgraph context heads its buckets with the four words, and the sentences on the listing and on the frame say so while the JSON and the keys of the configuration keep backlog, in-progress, completed and removed; changed: docs/domain-model.md gains a bullet with the same facts, naming S-0200"
 created = 2026-12-04 17:45:28+00:00
 started = 2026-12-05 14:40:13+00:00
+completed = 2026-12-05 14:52:23+00:00
+commit = "753799880088524532c4a0073956c3002964b52f"
 
 [[tasks]]
 id = "T-1161"

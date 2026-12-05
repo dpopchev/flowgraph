@@ -15,6 +15,11 @@ agent = "haiku-b0074"
 commit = "c45a9503"
 filed_during = "S-0171"
 
+[verified]
+answer = "yes"
+text = "Run on main at c45a9503 by haiku-b0074 on 2026-12-05: pytest tests/functional/test_supersedes_dangling.py tests/functional/test_supersedes_cycle.py -> 14 passed, no xfail mark; src/flowgraph/graph/read.py:156 and docs/domain-model.md:925 hold the words; in a throwaway repository a finding of S-0001 edited by hand to supersedes = [\"S-0001#9\"]: fgraph status, show S-0001, knowledge and brief S-0001 each exit 2 with fgraph: error: <repo>/.fgraph/items/S-0001.toml: supersedes names S-0001#9, which no line of the record holds (status exit 0 before the edit)."
+on = 2026-12-05 10:56:17+00:00
+
 [criterion]
 observed = "a knowledge line whose supersedes names a ref no line holds (S-0001#9, written by hand into the file) leaves fgraph status, show, knowledge and brief at exit 0 (seen in a throwaway record on 2026-12-03 by the review of S-0171)"
 expected = "each command exits 2 with one line naming the file and the ref no line holds, as a cycle of supersedes is refused by S-0171"

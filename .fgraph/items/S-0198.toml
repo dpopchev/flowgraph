@@ -100,6 +100,14 @@ kind = "deviation"
 text = "Widened on the word of the developer of 2026-12-05 (widen): T-1104 also changes tests/status/text/test_status_completed_under.py, whose test_a_feature_in_backlog_lists_its_work_items_on_no_line asserts the old '  F-0001  1/2 W' for a Feature of the Backlog and fails under the change (found by lane haiku-s0198); its expected line becomes '  F-0001  [2 W]  a feature title'. The check of T-1104 is unchanged."
 noted = 2026-12-05 12:07:01+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Settled at the close of F-0043 on 2026-12-05 (the developer: tag and release): the redrafted Tasks were worked, landed at 0d1aa4d2 and verified; the assumptions of the draft hold as landed ([n W] is feature.held, a Feature of the Backlog alone changes). Two misses of the draft were widened or added on the developer's word (T-1104, T-1159)."
+noted = 2026-12-05 20:04:17+00:00
+supersedes = [
+    "S-0198#3",
+]
+
 [[progress]]
 text = "red: exit 1 (pytest --runxfail: 4 failed on '  F-0001  [2 W]  a feature title' and '0/2 W' in the Feature line; 3 guards passed)"
 noted = 2026-12-05 11:39:17+00:00

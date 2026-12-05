@@ -23,10 +23,10 @@ from flowgraph.relation import RelationError
 from flowgraph.status import rows_under
 from flowgraph.store.store import Store
 from flowgraph.task import (
-    BlockedError,
-    StartedAlreadyError,
     TaskId,
     completed_already,
+    is_blocked,
+    started_already,
     task_id_text,
 )
 from flowgraph.term import is_term_name
@@ -61,9 +61,9 @@ def _removed_with(
         case RemovedWorkItem():
             return None
         case StartedWorkItem():
-            raise StartedAlreadyError(f"{feature} cannot be removed: {named} is started already")
+            raise started_already(named, f"{feature} cannot be removed: ")
         case BlockedWorkItem():
-            raise BlockedError(f"{feature} cannot be removed: {named} is blocked")
+            raise is_blocked(named, f"{feature} cannot be removed: ")
         case CompletedWorkItem() if begun:
             return None
         case CompletedWorkItem():

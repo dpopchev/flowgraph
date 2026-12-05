@@ -15,7 +15,6 @@ from flowgraph.task import (
     BlockedError,
     BlockedTask,
     ItemInBacklogError,
-    NotBlockedError,
     StartedTask,
     Task,
     TaskAmendment,
@@ -26,6 +25,7 @@ from flowgraph.task import (
     completed_already,
     completed_among,
     in_backlog,
+    not_blocked,
     removed_among,
     started_among,
     task_id_text,
@@ -170,7 +170,7 @@ def unblocked_task(item: WorkItemState, task_id: TaskId) -> StartedWorkItem:
         case BlockedWorkItem():
             raise _held(task_id_text(task_id), "cannot be unblocked", item)
         case WorkItem() | CompletedWorkItem() | RemovedWorkItem():
-            raise NotBlockedError(f"{task_id_text(task_id)} is not blocked")
+            raise not_blocked(task_id_text(task_id))
         case _ as unreachable:
             assert_never(unreachable)
 

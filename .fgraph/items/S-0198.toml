@@ -56,13 +56,15 @@ commit = "078f371b3942cceb345c6bb4d78600ee5c116acb"
 
 [[tasks]]
 id = "T-1159"
-state = "started"
+state = "completed"
 title = "Wrap tests/functional/test_status_backlog_count.py to the line limit -> ruff check and ruff format pass on it"
 description = "Changes tests/functional/test_status_backlog_count.py only, formatting alone: wrap the def line of test_no_line_of_a_feature_of_the_backlog_shows_progress as ruff format writes it. Filed on the word of the developer of 2026-12-05 (task) in place of widening T-1105, so the output of T-1103, closed, is reopened by a Task of its own; the long line came in with T-1103 and was first linted by make check before the commit of T-1105 (found by lane haiku-s0198). Out of bounds: every other file."
 check = "uv run ruff check tests/functional/test_status_backlog_count.py && uv run ruff format --check tests/functional/test_status_backlog_count.py"
 expected_output = "changed: tests/functional/test_status_backlog_count.py, the signature of test_no_line_of_a_feature_of_the_backlog_shows_progress wrapped over three lines, so ruff check (E501, 101 > 100 on line 84) and ruff format --check pass on the file; no test text or assert changes"
 created = 2026-12-05 13:03:08+00:00
 started = 2026-12-05 13:03:46+00:00
+completed = 2026-12-05 13:23:07+00:00
+commit = "58f752d05edad365c030d337df65b93ab120e044"
 
 [[knowledge]]
 kind = "finding"

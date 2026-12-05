@@ -297,6 +297,9 @@ class TestAnUncommittedChange:
             "changed\n",
         )
 
+    def test_a_refused_sync_leaves_the_stash_empty(self, refused: Outcome, worktree: Path) -> None:
+        assert git(worktree, "stash", "list") == ""
+
 
 def test_a_branch_that_holds_main_already_says_so(moved: Path, worktree: Path) -> None:
     fgraph(["sync"], worktree)

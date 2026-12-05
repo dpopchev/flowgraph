@@ -34,3 +34,13 @@ about = [
     "delivery",
     "release",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Open: the agreed tree of 2026-12-05 changes what the term delivery means, to the steps after the merge of a landing and at a release that the delivery table sets: the bump, the tag, the push and the install. fgraph has no move that changes the meaning of a term (fgraph amend --help of 2026-12-05 takes a work item, a Feature or a Task; fgraph add term adds a new name), so the term keeps its meaning of 2026-11-23 until such a move exists or the developer names another way. Not filed as a work item: whether fgraph should amend a term is the developer's to order."
+noted = 2026-12-05 15:42:44+00:00
+mark = "open"
+about = [
+    "delivery",
+    "term",
+]

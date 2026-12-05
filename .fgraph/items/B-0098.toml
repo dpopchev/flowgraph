@@ -14,3 +14,8 @@ amends = "B-0071"
 [criterion]
 observed = "On 2026-12-05 in the worktree of S-0209, mcp__fgraph__commit T-1158 (its description naming tests/functional/test_mcp_record.py, src/flowgraph/goal/read.py and tests/mcp/tools/test_goal_several.py alone) made commit b6580263 holding those three files and README.md and docs/domain-model.md, the uncommitted output of T-1024 of the same work item; fgraph complete T-1024 then refused that commit for files its brief does not name, so T-1024 had no commit of its own left. B-0071 (landed 9cecbe8f) fixed the directory word src/: alone; fgraph commit still takes every change the brief of the work item names"
 expected = "fgraph commit T-nnnn commits the changes of the files its Task names alone, or refuses naming the changed files of the work item its Task does not name, so the commit of one Task holds no change of another (the expected of B-0071)"
+
+[[knowledge]]
+kind = "finding"
+text = "Found by read-only drafter sonnet-b0098 on 2026-12-05, contradicting the observed text of B-0098: fgraph commit reads the started Task's own title, expected output and description, not the brief of the work item (src/flowgraph/development/commit_task.py:63-72, files_not_named of named_files.py:48-57). b6580263 took README.md and docs/domain-model.md because the description of T-1158, written by the coordinator, named them in prose before its Out of bounds part ('whose docs text (README.md, docs/domain-model.md) stays uncommitted until then'). Reproduced in a throwaway record: a Task whose description names README.md in prose commits it beside its own file while README.md is the output of another Task of the item."
+noted = 2026-12-05 13:30:34+00:00

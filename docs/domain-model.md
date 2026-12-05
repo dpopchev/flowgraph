@@ -1185,13 +1185,14 @@ An out is exit 1 and one line on the error output, `fgraph: <path as given> is o
 
 ## Goal
 
-`fgraph goal F-ID [--hours N]` prints one line, the `/goal` a developer pastes into Claude Code
-to start the agent-driven development of a Feature. It reads the record and writes nothing;
-fgraph never sets the goal, it words it. The scope is the Feature alone: its work items in
-Backlog, named in the order they start. The output is text only, the line and its newline.
+`fgraph goal ID [ID ...] [--hours N]` prints one line, the `/goal` a developer pastes into Claude
+Code to start the agent-driven development of one Feature or of several. It reads the record and
+writes nothing; fgraph never sets the goal, it words it. The scope is the Features named, in the
+order named, each named once: its work items in Backlog, in the order they start. The output is
+text only, the line and its newline.
 
-The line holds, in this order: the Feature and its end state, `fgraph show F-ID lists` the ids
-as `a`, `a and b` or `a, b and c` `completed`; the bound, `or stop after N hours`; the
+The line holds, in this order: the Features and their end state, each with its own
+`fgraph show F-ID lists` the ids as `a`, `a and b` or `a, b and c` `completed`; the bound, `or stop after N hours`; the
 coordinator, one whole work item handed to one subagent, at most `development.parallel` at once,
 or as many as can start when `development.parallel` sets no limit; and the halt, the goal is met
 as well when the session prints `[HALT] <id>: <the decision needed>` on a change to a criterion,
@@ -3552,7 +3553,9 @@ and its merge tool.
   its work items, the developer's words of 2026-11-21: a Feature is an
   umbrella, part of the Backlog, that just holds a couple of work items. The
   line is its id, its progress and its title, `F-0001  1/3 W  <title>`, in
-  its bucket (above), placed there as Order says; under Completed the line
+  its bucket (above), placed there as Order says; a Feature of the Backlog
+  reads [n W] (S-0198, the developer's request of 2026-12-01 for fgraph watch,
+  extended to fgraph status by the decision of 2026-12-04); under Completed the line
   holds no progress, the Feature listed whole (S-0134). It is one
   item of that bucket: counted once beside the heading and once toward the
   top of it. Its work items in Backlog are listed on no line of their own; the completed ones
@@ -3586,7 +3589,9 @@ and its merge tool.
   removed work item is counted in neither number, a started or a Backlog one
   only in the second, and a Feature without a work item reads `0/0 W`. Every
   Feature is listed with it, in any bucket of the flow but Completed:
-  `F-0001  1/3 W  <title>`. A removed one alone is listed without it
+  `F-0001  1/3 W  <title>`; a Feature of the Backlog reads [n W] (S-0198, the
+  developer's request of 2026-12-01 for fgraph watch, extended to fgraph status
+  by the decision of 2026-12-04). A removed one alone is listed without it
   (above), and a completed one with no count, its progress kept in the JSON
   (S-0134).
 - A Feature takes every operation of a work item, each built: it is added

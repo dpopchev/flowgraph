@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "U-0062"
 
+[verified]
+answer = "yes"
+text = "Run by haiku-b0082 on main at 4175257e (after the merge 59219181): for each directory of src/flowgraph holding __init__.py, grep '^| `<name>/`' README.md printed 'row' for all 27 -- about, across, brief, bug, command, context, criterion, development, feature, goal, graph, held, item, knowledge, mcp, parent, parser, record, relation, spike, status, store, story, task, term, upkeep, work_item -- and no MISSING line. CONFIRMS."
+on = 2026-12-05 13:18:43+00:00
+
 [criterion]
 observed = "the subpackage table of README.md (lines 156-177 on main at 2f31e966) has no row for brief/ or goal/, both subpackages of src/flowgraph (found by read-only drafter opus-u0062 on 2026-12-04)"
 expected = "the table has one row per subpackage of src/flowgraph, brief/ and goal/ included"

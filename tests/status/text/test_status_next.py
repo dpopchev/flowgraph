@@ -25,7 +25,7 @@ def test_the_next_to_start_can_start() -> None:
 
 def test_a_feature_that_is_the_next_to_start_can_start() -> None:
     feature = FeatureRow("F-0001", "a feature", "backlog", 0, 2, next_to_start=True)
-    assert status_text([feature]).splitlines()[1] == "  F-0001  0/2 W  a feature"
+    assert status_text([feature]).splitlines()[1] == "  F-0001  [2 W]  a feature"
 
 
 def test_the_line_of_the_next_to_start_is_cut_to_the_width_of_the_terminal_as_any_other() -> None:

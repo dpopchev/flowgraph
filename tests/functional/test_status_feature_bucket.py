@@ -64,7 +64,7 @@ def test_status_lists_the_story_then_the_feature_with_its_progress_and_neither_s
     assert listed.out == (
         "backlog (2)\n"
         "  S-0001  []  a title that stands alone\n"
-        "  F-0001  0/2 W  a feature title\n"
+        "  F-0001  [2 W]  a feature title\n"
         "in-progress (0)\n"
         "completed (0)\n"
     )

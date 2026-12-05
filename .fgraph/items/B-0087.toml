@@ -1,5 +1,5 @@
 id = "B-0087"
-state = "backlog"
+state = "started"
 title = "Cut the refusals of fgraph start for a shared file that name a file the started work item does not name from every one to none"
 description = "Filed on 2026-12-04 by the coordinator from the refusal of the start of B-0083. Also an open question for the developer: whether a file a Task names only as a model to read (not to change) should serialize two work items at all. Its Tasks are written when it is ordered."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-04 20:07:29+00:00
+started = 2026-12-05 13:18:18+00:00
+agent = "haiku-b0087"
 filed_during = "B-0078"
 
 [criterion]

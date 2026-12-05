@@ -1,0 +1,16 @@
+id = "B-0098"
+state = "backlog"
+title = "Cut the changes of another Task of its work item that fgraph commit T-nnnn puts in the commit of one Task, when the brief names them, from every one to none"
+description = "Found by the coordinator from the hand-back of lane sonnet-s0209 on 2026-12-05 (git show --stat b6580263 in its worktree: README.md, docs/domain-model.md, src/flowgraph/goal/read.py, tests/functional/test_mcp_record.py, tests/mcp/tools/test_goal_several.py). Its Tasks are written when it is ordered."
+about = [
+    "task",
+    "development",
+]
+complexity = "medium"
+created = 2026-12-05 13:17:45+00:00
+filed_during = "S-0209"
+amends = "B-0071"
+
+[criterion]
+observed = "On 2026-12-05 in the worktree of S-0209, mcp__fgraph__commit T-1158 (its description naming tests/functional/test_mcp_record.py, src/flowgraph/goal/read.py and tests/mcp/tools/test_goal_several.py alone) made commit b6580263 holding those three files and README.md and docs/domain-model.md, the uncommitted output of T-1024 of the same work item; fgraph complete T-1024 then refused that commit for files its brief does not name, so T-1024 had no commit of its own left. B-0071 (landed 9cecbe8f) fixed the directory word src/: alone; fgraph commit still takes every change the brief of the work item names"
+expected = "fgraph commit T-nnnn commits the changes of the files its Task names alone, or refuses naming the changed files of the work item its Task does not name, so the commit of one Task holds no change of another (the expected of B-0071)"

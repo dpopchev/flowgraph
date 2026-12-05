@@ -10,9 +10,6 @@ complexity = "low"
 created = 2026-12-02 11:15:50+00:00
 started = 2026-12-05 15:17:51+00:00
 agent = "haiku-u0050"
-progress = [
-    { text = "red: exit 1", noted = 2026-12-05 15:18:19+00:00, task = "T-1095" },
-]
 filed_during = "B-0061"
 
 [criterion]
@@ -35,3 +32,13 @@ kind = "finding"
 text = "First-draft Tasks U-0050, drafted on 2026-12-04 by read-only subagent sonnet-u0050 on the word of the developer of 2026-12-04 (populate first draft tasks), filed as drafted and not reviewed: reviewed before the lane of U-0050 starts. Complexity proposed by the draft: low. Assumptions of the draft, each for the developer to keep or change: (1) The two private names become task_part and canonical_text (public, in the module that holds them); the item names no new words, and these say what each returns. (2) No new test: no test can fail for a rename, so pyright and the structural grep gate it, as the existing tests of fgraph show hold the printed bytes."
 noted = 2026-12-04 17:44:42+00:00
 mark = "open"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-05 15:18:19+00:00
+task = "T-1095"
+
+[[progress]]
+text = "green: exit 0 (120 passed, lines DONE, pyright 0 errors)"
+noted = 2026-12-05 15:19:42+00:00
+task = "T-1095"

@@ -170,6 +170,22 @@ class TestTheCommitRefused:
         )
         assert last(commit(worktree, *MESSAGE)) == (2, [said])
 
+    def test_a_prose_word_of_a_bare_directory_names_no_file_under_it(self, tmp_path: Path) -> None:
+        worktree = started_task(
+            tmp_path,
+            "changed: tests/named.py",
+            description=(
+                "One file: tests/named.py. The change of T-1015 under src/: do not touch it. "
+                "Out of bounds: every file but this one."
+            ),
+        )
+        changed(worktree, "tests/named.py", "src/other.py")
+        said = (
+            "fgraph: error: T-0001 cannot commit: its brief does not name src/other.py -- "
+            "nothing is committed; take each back or have the brief name it"
+        )
+        assert last(commit(worktree, *MESSAGE)) == (2, [said])
+
     def test_nothing_changed_refuses_the_commit(self, tmp_path: Path) -> None:
         worktree = started_task(tmp_path, NAMED)
         top = git(worktree, "rev-parse", "--show-toplevel")

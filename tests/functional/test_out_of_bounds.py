@@ -183,7 +183,7 @@ class TestAFileUnderADirectoryPutOutOfBounds:
 
 
 def test_a_directory_named_before_the_words_still_names_its_files(tmp_path: Path) -> None:
-    description = "Change every file under " + DIRECTORY + ". Out of bounds: docs/notes.md"
+    description = "Change every file under src/flowgraph/. Out of bounds: docs/notes.md"
     worktree = started_task(tmp_path, "an output", description=description)
-    sha = committed(worktree, "src/other.py")
+    sha = committed(worktree, "src/flowgraph/other.py")
     assert complete(worktree, sha).status == 0

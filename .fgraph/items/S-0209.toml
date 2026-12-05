@@ -108,3 +108,8 @@ noted = 2026-12-05 12:06:16+00:00
 kind = "deviation"
 text = "S-0209 gains T-1158 on 2026-12-05 on the word of the developer (task): the two goal tests of tests/functional/test_mcp_record.py move to a list id, and the format of src/flowgraph/goal/read.py and a raw match= string of tests/mcp/tools/test_goal_several.py are committed, since make check failed 2 tests after T-1023 made the id of the MCP tool goal a list[str]; the outputs of the completed T-1022 and T-1023 are fixed by this new Task, not reopened. Worked before the commit of T-1024."
 noted = 2026-12-05 12:55:22+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1024 removed on 2026-12-05 on the word of the developer (remove): its docs output (README.md, docs/domain-model.md) landed in b6580263 of T-1158 through the defect B-0098, filed during S-0209; T-1158 holds it."
+noted = 2026-12-05 13:23:19+00:00

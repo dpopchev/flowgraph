@@ -1,8 +1,10 @@
 id = "B-0090"
-state = "backlog"
+state = "started"
 title = "No at the verify of B-0072: Cut the passages of README.md and docs/domain-model.md that say what fgraph status counts as able to start as it was before S-0205 from those left to none"
 complexity = "low"
 created = 2026-12-05 06:33:11+00:00
+started = 2026-12-05 06:34:09+00:00
+agent = "haiku-b0090"
 amends = "B-0072"
 
 [criterion]

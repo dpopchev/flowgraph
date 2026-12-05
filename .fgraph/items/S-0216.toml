@@ -66,6 +66,11 @@ text = "The developer decided on 2026-12-04 (agree, open point 2): the removal o
 noted = 2026-12-04 20:01:33+00:00
 mark = "standing"
 
+[[knowledge]]
+kind = "deviation"
+text = "From the hand-back of lane sonnet-s0216 on 2026-12-05, kept by the coordinator at the landing c1a0199b: (1) the three tests of the scope wrapper delete_term sit in tests/term/test_term_remove.py, not in tests/development as T-1138 said, since tests/development/scope/test_scope.py is not named and fgraph commit refused it; they were written after the code, not seen red first. (2) TermStore.delete_term has a default that raises TermNotFoundError, so the positional TermStore(a, b, c) of existing tests stand. (3) The is-a refusal reads 'gadget cannot be removed: widget is-a it', worded by the lane after the part-of one. (4) The help of the ID argument of remove and the tool description of remove say a term; the menu summary of remove does not, since tests/functional/test_command_help.py:183 holds it and is not named (T-1138 named tests/parser/test_help.py and tests/mcp/planning, which hold no such text); filed apart as a Bug. (5) A blank --reason for a term is refused with EmptyPartError, as for a Task. Line counts after: scope.py 249, store.py 225, term_store.py 35, term_remove.py 45."
+noted = 2026-12-05 06:48:57+00:00
+
 [[progress]]
 text = "red: exit 4 (the file did not exist; unmarked, 13 tests fail on 'no Story, Upkeep, ... id')"
 noted = 2026-12-05 06:24:50+00:00

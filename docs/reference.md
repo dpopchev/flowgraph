@@ -1590,6 +1590,15 @@ fgraph config set development.parallel 2
 # fgraph: error: the configuration is not set here: the branch wi/S-0001-raise-the-stories-fgraph writes S-0001 alone
 ```
 
+A work item the record does not hold is refused with the hand-back named: the
+finding goes in the hand-back of the lane and the coordinator files it on main
+with `fgraph add --filed-during`.
+
+```sh
+fgraph add bug "A defect found" --filed-during S-0001 ...
+# fgraph: error: B-0001 is not written here: the branch wi/S-0001-raise-the-stories-fgraph writes S-0001 alone; put the finding in your hand-back and the coordinator files it on main with fgraph add --filed-during S-0001
+```
+
 A key is taken back to its default by `fgraph config unset KEY`, which leaves
 it out of the file, or by setting that default, `fgraph config set
 development.merge merge-commit`, which writes it there. `parallel` and `gate`

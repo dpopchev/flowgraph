@@ -10,6 +10,9 @@ complexity = "low"
 created = 2026-12-02 14:14:21+00:00
 started = 2026-12-05 06:29:41+00:00
 agent = "haiku-b0072"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-05 06:30:22+00:00, task = "T-1064" },
+]
 filed_during = "S-0205"
 
 [criterion]
@@ -18,12 +21,15 @@ expected = "README.md and docs/domain-model.md say, wherever they tell what fgra
 
 [[tasks]]
 id = "T-1064"
-state = "backlog"
+state = "completed"
 title = "Update docs/domain-model.md to say fgraph status holds what can start to limits.started as well as development.parallel"
 description = "Change docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Passage 1: grep -n 'by `development.parallel` alone' docs/domain-model.md finds one line (about 3715, in the paragraph on `[limits] started`, ending '... An unblock is not checked, and `fgraph status` counts what can start by `development.parallel` alone. The model is `Limits` ...'); the words are wrong since S-0205. Rewrite the clause to: '`fgraph status` and `fgraph watch` count what can start by `development.parallel` and `limits.started`, a blocked work item not counted, and never read `limits.agent` (S-0205)' keeping the words 'by `development.parallel` and `limits.started`' whole on one line. Passage 2: grep -n 'counts every work item that can start now, within$' docs/domain-model.md finds one line (about 382) that begins the bullet with 'within' at line end and '`[development] parallel` (S-0110, ...' on the next; reflow so the bullet says what can start is counted within `[development] parallel` and `limits.started` (S-0205), the line no longer ending in 'within'. The sentence already at the line beginning 'start is held to `limits.started`' and the more-line sentence '... N more' with no count are correct: leave them. Source that shows it true: src/flowgraph/status/next.py (start_limit(config.development, config.limits.started), its started_most field) and docs/reference.md 'What `fgraph status` and `fgraph watch` name as able to start is held to `limits.started`'. README.md has no such passage (grep finds none): do not change it. If a grep finds nothing, stop and say so. Out of bounds: every file under src/ and tests/, README.md, docs/reference.md and every other passage of docs/domain-model.md."
 check = "grep -q 'by `development.parallel` and `limits.started`' docs/domain-model.md && ! grep -q 'by `development.parallel` alone' docs/domain-model.md && ! grep -q 'counts every work item that can start now, within$' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, in the paragraph on limits (Limits) it says fgraph status and fgraph watch hold what can start to `development.parallel` and `limits.started`, not `development.parallel` alone, and in the first sentence of the paragraph on what fgraph status counts as able to start it names limits.started with development.parallel"
 created = 2026-12-04 17:40:18+00:00
+started = 2026-12-05 06:30:13+00:00
+completed = 2026-12-05 06:31:59+00:00
+commit = "3e09ca8fbfd2fb7890d800ca0c108db1083c87ee"
 
 [[knowledge]]
 kind = "finding"

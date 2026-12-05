@@ -1,0 +1,64 @@
+id = "S-0220"
+state = "backlog"
+title = "Raise the releases of fgraph release that bump the version the project names, through the command of delivery.bump, from none to every one of a repository that sets it"
+description = "The first slot of F-0044. The order is fixed: refuse as today, compute the version, run delivery.bump with {version} at the top of the work tree of main, commit its changes, tag that commit, push under delivery.push. A command that fails leaves no commit and no tag. For a repository that sets delivery.bump this reverses the habit of S-0180#3 (2), bump by hand then tag; make dist and make tag-version (S-0180#3 (1), (5)) stay as they are."
+parent = "F-0044"
+realizes = 1
+about = [
+    "release",
+    "delivery",
+    "configuration",
+]
+complexity = "medium"
+created = 2026-12-05 15:41:22+00:00
+
+[criterion]
+given = "a repository of fgraph with delivery.bump set to a command that takes {version}, a Story completed and verified since its last v* tag, and a file of the project naming the version of that tag"
+when = "the developer runs fgraph release on main"
+then = "the command ran with the computed version, fgraph committed what it changed, and the tag vX.Y.Z sits on that commit, whose file names X.Y.Z; with delivery.bump unset the release tags as it does today"
+
+[[tasks]]
+id = "T-1165"
+state = "backlog"
+title = "Read delivery.bump into the configuration -> make_config holds Delivery.bump as BumpedBy or NotBumped, config show lists it, config_set refuses it"
+description = "Files: src/flowgraph/record/layers.py (the two variants, modelled on Gated | Ungated, and the field); src/flowgraph/record/config_file.py (bump: str | None = Field(default=None, pattern=r\"\\{version\\}\") in _DeliveryTable); src/flowgraph/record/config.py (the constant DELIVERY_BUMP = \"delivery.bump\", Delivery(..., bump=...) in make_config, the docstring of the module); src/flowgraph/record/__init__.py (export DELIVERY_BUMP, BumpedBy, NotBumped); src/flowgraph/record/config_refusal.py (_TAKES_BY_KEY of delivery.bump: it takes a command line that holds {version}); src/flowgraph/record/config_text.py (a PURPOSE line of delivery.bump); src/flowgraph/across/record_setting.py (a Key after DELIVERY_TAG and a small helper modelled on _command); src/flowgraph/mcp/record.py (HeldKey.BUMP and its docstring); new tests/record/config/test_config_bump.py (marker edge: set, unset, no {version}, blank, wrong type); new tests/mcp/record/test_record_held_bump.py (marker view: config_set refuses delivery.bump as held). Existing expectations that list every key are edited only for the new line delivery.bump = none or the fourth held key: tests/record/setting/test_show_config.py, tests/functional/test_config_command.py, tests/mcp/record/test_record_tools.py (the parametrize near l.66 and the held-keys test near l.84-90), tests/functional/test_mcp_record_held.py; any other full listing found with grep -rn 'delivery.tag = ' tests is edited the same way and named in the hand-back. Design: delivery.bump holds a command run through the shell, as development.gate does, so it joins the keys the developer alone sets (B-0085#4). Red first: the check exits 4, the two new test files missing. Out of bounds: src/flowgraph/development/release.py, src/flowgraph/command/land.py, src/flowgraph/parser/, src/flowgraph/cli.py, README.md, docs/."
+check = "uv run pytest tests/record/config/test_config_bump.py tests/mcp/record/test_record_held_bump.py tests/record/setting/test_show_config.py tests/mcp/record/test_record_tools.py -q -p no:cacheprovider"
+expected_output = "changed: src/flowgraph/record/layers.py defines BumpedBy(command), NotBumped, NOT_BUMPED, the alias Bumping and the field Delivery.bump (keyword-only, default NOT_BUMPED); [delivery] bump is read by make_config, and a text without {version} or a blank one is refused naming delivery.bump; fgraph config show lists delivery.bump = none after delivery.tag; HeldKey of src/flowgraph/mcp/record.py holds delivery.bump; tests/record/config/test_config_bump.py and tests/mcp/record/test_record_held_bump.py prove it"
+created = 2026-12-05 15:49:19+00:00
+
+[[tasks]]
+id = "T-1166"
+state = "backlog"
+title = "Run the bump of a release in src/flowgraph/development/bump.py -> bump_release runs the command with the version, commits what it changed and refuses a dirty tree"
+description = "Files: new src/flowgraph/development/bump.py; new tests/development/bump/test_bump_release.py (marker command; a faked WorkTree built as tests/development/release/test_release.py builds one, and a fake run_step that records its command and directory). One assert per test: the command run for printf {version} > VERSION is printf 0.2.0 > VERSION; it runs at work_tree.path; the files it changed are committed alone with the message above; nothing is committed when it changed nothing; a failing command raises BumpError and commits nothing; a dirty tree raises BumpError before the command runs. Design: {version} is replaced with str.replace, never str.format, so the braces of a shell line are left alone. The files committed are work_tree.uncommitted_files() read after the command, from a tree read clean before it, so the commit holds exactly what the command changed (untracked files git does not ignore included); they are committed with work_tree.commit_files. The runner (the type RunGate of src/flowgraph/development/gate.py) and the steps of the tree are injected: nothing here runs subprocess or git. A failure leaves the files the command changed in place and says so; fgraph never reverts. Red first: the check exits 4, the test file missing. Out of bounds: src/flowgraph/development/release.py, src/flowgraph/parser/, src/flowgraph/record/, every file but the two named."
+check = "uv run pytest tests/development/bump/test_bump_release.py -q -p no:cacheprovider"
+expected_output = "created: src/flowgraph/development/bump.py holding no_step (a runner default that raises AssertionError), BumpError, bump_command(command, version) that puts X.Y.Z, without the v, in place of {version}, bump_message(version) that gives chore(release): bump the version to X.Y.Z, and bump_release(bump, work_tree, version, run_step) that returns the lines to say: nothing for NotBumped, bumped to X.Y.Z at SHA, or delivery.bump changed no file; it raises BumpError naming the key, the command and its status when the command fails, and naming the files when the tree is dirty before it runs; tests/development/bump/test_bump_release.py proves it"
+created = 2026-12-05 15:49:20+00:00
+
+[[tasks]]
+id = "T-1167"
+state = "backlog"
+title = "Bump in the release before the tag -> fgraph release with delivery.bump set tags the commit the bump made, and pushes main before that tag"
+description = "Files: src/flowgraph/development/release.py (release_trunk, a helper for the push of main, the docstrings of the module and of the function); src/flowgraph/parser/command.py (the release case passes run_step=run_gate; the docstring of command_said); new tests/development/release/test_release_bump.py (marker command, fakes as tests/development/release/test_release.py). One assert per test: the runner got the command with the computed version; the tag is made after the commit; a failing command makes no tag; the bump unset runs no command; main is pushed before the tag under the push; no push of main when the bump changed nothing. The tests of tests/development/release/test_release.py are not edited: the new parameter has a default. Design: the version is computed by the path that exists, so a version asked for with --version is bumped to as well. A bump that changed no file tags the head as today and says so, which makes the re-run after a tag that failed safe. Main is pushed first because a pushed tag whose commit is on no branch of the remote leaves the main of the remote behind the tag. A tag made by a landing (release_landing, delivery.tag) is not bumped and is not changed here. Red first: the check exits 4, the test file missing. Out of bounds: src/flowgraph/cli.py, src/flowgraph/entry.py (run_gate already reaches command_said), src/flowgraph/record/, src/flowgraph/command/land.py, src/flowgraph/development/bump.py, docs/."
+check = "uv run pytest tests/development/release/test_release_bump.py -q -p no:cacheprovider"
+expected_output = "changed: release_trunk of src/flowgraph/development/release.py takes run_step (keyword, last, default no_step) and, when config.delivery.bump is BumpedBy, calls bump_release after the version is computed and before steps.make_tag, so the tag is made on the head of main, the bump commit; the lines of the bump come first in what it says; with delivery.push on and a bump commit made, main is pushed before the tag is pushed; a BumpError is a refusal of the release, exit 2 and no tag; command_said of src/flowgraph/parser/command.py passes run_gate as run_step; tests/development/release/test_release_bump.py proves it"
+created = 2026-12-05 15:49:22+00:00
+
+[[tasks]]
+id = "T-1168"
+state = "backlog"
+title = "Prove fgraph release with delivery.bump on a real repository and document the key -> the tag vX.Y.Z sits on a commit whose VERSION file names X.Y.Z"
+description = "Files: new tests/functional/test_release_bump.py (pytestmark functional; modelled on tests/functional/test_release.py: its Outcome, its fgraph helper with run_gate=run_gate added, its land and tagged fixtures; the git identity from the environment of the run). One assert per test: the tag v0.2.0 exists; git show v0.2.0:VERSION prints 0.2.0; the commit under the tag has the subject chore(release): bump the version to 0.2.0; a bump command that exits 3 leaves no tag and no commit, exit 2, the line names the key; with the key unset the tag is on the head of main as in test_release.py. docs/reference.md: the release passage (about l.1243-1315: the key, {version}, the order, the commit subject, what a failure leaves), the sentences on the bump (about l.566 and l.1307-1310), the key listings (about l.1424-1442 and l.1498-1510) and the table (about l.1533-1534), a [delivery] example in the style of the passages of delivery.push and delivery.tag, and the held keys of config_set where the file names them. docs/domain-model.md: the delivery bullets (about l.3895-3915), the key list (about l.3983-3985), the release bullets (about l.4498-4505, where left open by S-0091 is replaced), the held keys (about l.1558). README.md: the held keys (about l.491) and the list of keys if it holds one. Plain ASCII. Say that a tag a landing makes (delivery.tag) is not bumped. Red first: the check exits 4, the test file missing. Out of bounds: src/, every other file."
+check = "uv run pytest tests/functional/test_release_bump.py -q -p no:cacheprovider && grep -q 'delivery.bump' docs/reference.md && grep -q 'delivery.bump' docs/domain-model.md && grep -q 'delivery.bump' README.md"
+expected_output = "created: tests/functional/test_release_bump.py, which runs fgraph release with the real runner on a throwaway git repository holding a VERSION file and [delivery] bump = \"printf '%s\\n' {version} > VERSION\" and proves the Then of S-0220; changed: docs/reference.md, docs/domain-model.md and README.md say what the release does with delivery.bump, and the passages that say the release bumps no version say it of a repository that leaves the key unset"
+created = 2026-12-05 15:49:23+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "First-draft Tasks T-1165 to T-1168, drafted on 2026-12-05 by read-only subagent sonnet-f0044 and filed by the coordinator, not yet read by the developer. Choices of the draft the criterion does not state, open until the developer reads them: (1) {version} is X.Y.Z without the v, put in by str.replace; a command without {version} is refused when the configuration is read. (2) The commit holds every file the command changed in a tree read clean before it, untracked files git does not ignore included, with the subject chore(release): bump the version to X.Y.Z; a command that changes nothing tags the head and says so. (3) With delivery.bump set, a release on a dirty tree is refused before the command runs, which the release does not check today; a record with git.commit = false leaves .fgraph dirty and would be refused, to check at the work. (4) After a failed command its files stay and the re-run is refused as dirty until the developer takes them back; fgraph reverts nothing. (5) Under delivery.push, main is pushed before the tag when the bump made a commit. (6) delivery.bump is a key config_set of the MCP server refuses, as development.gate (B-0085#4). (7) The runner is the one named run_gate; its rename is not filed."
+noted = 2026-12-05 15:51:14+00:00
+mark = "open"
+about = [
+    "release",
+    "delivery",
+]

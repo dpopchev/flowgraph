@@ -758,12 +758,13 @@ fgraph status --backlog
 # Backlog (2)
 #   S-0001  [1 T]  Add the show command
 # ~ S-0002  [1 T]  Raise the Stories fgraph lists under Backlog from 1 to 2
-#   depends on S-0001
+#   -- depends on S-0001
 ```
 
 `fgraph status` marks the line of a work item in Backlog that waits: it starts
-with `~`, and `depends on` and each id it depends on that is not
-completed stand on a line of its own below it, beginning under its id. The mark is gone once each is completed; a block, marked `!`, says
+with `~`, and the line of what it depends on, `-- depends on` and each id it depends on that is not
+completed, stands on a line of its own below it, beginning under its id; that line opens with --.
+The mark is gone once each is completed; a block, marked `!`, says
 `waiting on` a person. A Feature in Backlog carries it when its first work item
 waits.
 
@@ -796,7 +797,7 @@ alone of S-0086.
 fgraph status --backlog   # parallel = 3, S-0001 started, S-0002 waits for S-0004
 # Backlog (4)
 # ~ S-0002  []  a second title
-#   depends on S-0004
+#   -- depends on S-0004
 #   S-0003  []  a third title
 #   S-0004  []  a fourth title
 #   S-0005  []  a fifth title

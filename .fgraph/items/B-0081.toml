@@ -20,13 +20,15 @@ expected = "the list names every state type of src/flowgraph/work_item/model.py,
 
 [[tasks]]
 id = "T-1066"
-state = "started"
+state = "completed"
 title = "Update docs/domain-model.md to list BlockedWorkItem among the state types of a work item"
 description = "Change docs/domain-model.md only; find the passage by grep -n 'share one work item' docs/domain-model.md (never by line number; one line today, about 3146; if it finds nothing stop and say so); plain ASCII; no source or test change. Present words: 'its state types (`WorkItem`, `StartedWorkItem`, `CompletedWorkItem`, `RemovedWorkItem`), its moves, its' broken over two lines. Write: its state types (`WorkItem`, `StartedWorkItem`, `BlockedWorkItem`, `CompletedWorkItem`, `RemovedWorkItem`), reflowing the lines so that the words '`StartedWorkItem`, `BlockedWorkItem`, `CompletedWorkItem`, `RemovedWorkItem`' stand whole on one line: the check greps them. Source that shows it true: the dataclasses of src/flowgraph/work_item/model.py (WorkItem line 49, StartedWorkItem 68, BlockedWorkItem 89, CompletedWorkItem 113, RemovedWorkItem 140) and the passage of docs/domain-model.md on fgraph block that already names BlockedWorkItem. Out of bounds: every file under src/ and tests/, README.md, docs/reference.md and every other passage of docs/domain-model.md."
 check = "grep -q 'StartedWorkItem`, `BlockedWorkItem`, `CompletedWorkItem`, `RemovedWorkItem`' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, in the bullet that begins 'The Story, the Upkeep, the Bug and the Spike share one work item', lists the state types WorkItem, StartedWorkItem, BlockedWorkItem, CompletedWorkItem and RemovedWorkItem"
 created = 2026-12-04 17:40:22+00:00
 started = 2026-12-05 06:35:40+00:00
+completed = 2026-12-05 06:36:13+00:00
+commit = "20707b1da7a092972f7d0e7496f41ad88b95dbeb"
 
 [[knowledge]]
 kind = "finding"

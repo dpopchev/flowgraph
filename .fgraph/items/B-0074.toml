@@ -88,3 +88,8 @@ task = "T-1030"
 text = "red: exit 1 (5 failed: status, show, knowledge, brief, write; 81 passed in the same run)"
 noted = 2026-12-05 09:34:03+00:00
 task = "T-1156"
+
+[[progress]]
+text = "red: exit 1 (the check's first grep finds no line of README.md; the description's grep -n 'closes a cycle' finds no line in README.md, only docs/domain-model.md:923-924)"
+noted = 2026-12-05 09:36:56+00:00
+task = "T-1032"

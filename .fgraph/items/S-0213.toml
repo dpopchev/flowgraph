@@ -70,3 +70,8 @@ task = "T-1128"
 text = "red: exit 1 (test_governs_path.py ImportError of governs_path; 3 new brief cases fail)"
 noted = 2026-12-05 20:05:41+00:00
 task = "T-1129"
+
+[[progress]]
+text = "red: exit 1 (the three phrases are missing)"
+noted = 2026-12-05 20:07:52+00:00
+task = "T-1130"

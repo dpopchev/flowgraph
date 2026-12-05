@@ -1184,13 +1184,14 @@ An out is exit 1 and one line on the error output, `fgraph: <path as given> is o
 
 ## Goal
 
-`fgraph goal F-ID [--hours N]` prints one line, the `/goal` a developer pastes into Claude Code
-to start the agent-driven development of a Feature. It reads the record and writes nothing;
-fgraph never sets the goal, it words it. The scope is the Feature alone: its work items in
-Backlog, named in the order they start. The output is text only, the line and its newline.
+`fgraph goal ID [ID ...] [--hours N]` prints one line, the `/goal` a developer pastes into Claude
+Code to start the agent-driven development of one Feature or of several. It reads the record and
+writes nothing; fgraph never sets the goal, it words it. The scope is the Features named, in the
+order named, each named once: its work items in Backlog, in the order they start. The output is
+text only, the line and its newline.
 
-The line holds, in this order: the Feature and its end state, `fgraph show F-ID lists` the ids
-as `a`, `a and b` or `a, b and c` `completed`; the bound, `or stop after N hours`; the
+The line holds, in this order: the Features and their end state, each with its own
+`fgraph show F-ID lists` the ids as `a`, `a and b` or `a, b and c` `completed`; the bound, `or stop after N hours`; the
 coordinator, one whole work item handed to one subagent, at most `development.parallel` at once,
 or as many as can start when `development.parallel` sets no limit; and the halt, the goal is met
 as well when the session prints `[HALT] <id>: <the decision needed>` on a change to a criterion,

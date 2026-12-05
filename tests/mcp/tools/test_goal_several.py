@@ -25,5 +25,5 @@ def test_two_ids_bound_to_hours_give_them_after_the_ids() -> None:
 
 
 def test_no_id_in_the_list_is_refused() -> None:
-    with pytest.raises(ToolArgumentsError, match="^the arguments of goal are refused: id: "):
+    with pytest.raises(ToolArgumentsError, match=r"^the arguments of goal are refused: id: "):
         argv(id=[])

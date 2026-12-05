@@ -17,9 +17,7 @@ from flowgraph.store.store import Store
 from flowgraph.work_item import WorkItemId
 
 
-def goal_output(
-    features: Sequence[str], hours: str, store: Store, development: Development
-) -> str:
+def goal_output(features: Sequence[str], hours: str, store: Store, development: Development) -> str:
     """The /goal line of the Features for the work items each holds in Backlog, and its newline.
 
     The work items of a Feature are taken in the order it starts them, the Features in the order

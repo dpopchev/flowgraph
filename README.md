@@ -76,7 +76,7 @@ the typed edges of the whole record as JSON.
 | the brief of a work item        | `fgraph brief` prints it whole, as text or as JSON       |
 | the commit of a Task            | `fgraph commit` commits the files its brief names        |
 | the scope of a path             | `fgraph scope` exits 0 if the brief names a path, else 1 |
-| the /goal line of a Feature     | `fgraph goal` prints it, for a developer to paste        |
+| the /goal line of Features      | `fgraph goal ID [ID ...]` prints it, for a developer     |
 | the export of the record        | `fgraph graph` prints its nodes and edges as JSON        |
 | the tools of an agent session   | `fgraph mcp` serves them over stdio, no shell            |
 | the ontology                    | started: terms, related by is-a and part-of              |

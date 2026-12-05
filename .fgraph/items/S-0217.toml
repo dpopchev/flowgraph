@@ -57,12 +57,13 @@ waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1184"
-state = "backlog"
+state = "started"
 title = "Shorten the first docstring line of src/flowgraph/status/headed.py -> ruff check clean on it"
 description = "Filed by the coordinator on 2026-12-05 during S-0217: make check before the commit of T-1142 failed ruff E501 on the 101-character first docstring line of src/flowgraph/status/headed.py, the output of the closed Task T-1141, so the fix is a Task of its own (a closed Task's output is changed only by a new Task). One file: src/flowgraph/status/headed.py, its module docstring only. Out of bounds: every other file and every other line."
 check = "uv run ruff check src/flowgraph/status/headed.py"
 expected_output = "changed: the first line of the module docstring of src/flowgraph/status/headed.py (T-1141 output) fits the line length of ruff, so ruff check reports no E501 on the file and make check passes its lint"
 created = 2026-12-05 20:28:55+00:00
+started = 2026-12-05 20:29:16+00:00
 
 [[knowledge]]
 kind = "finding"

@@ -38,3 +38,8 @@ kind = "decision"
 text = "The developer decided on 2026-12-04 (agree group 3): fgraph brief of a started work item keeps listing what it waits for, and the brief reads it through waits_on of src/flowgraph/status/waits.py, a second public function that waits_for there reads too, since waits_for answers nothing for an item that is not in Backlog. The Then of the item is amended to name waits_on and the started item. This answers the question its description left for when it is ordered."
 noted = 2026-12-04 18:15:00+00:00
 mark = "standing"
+
+[[progress]]
+text = "red: exit 2 (collection error: waits_on not importable from flowgraph.status.waits)"
+noted = 2026-12-05 18:32:16+00:00
+task = "T-1096"

@@ -1,5 +1,5 @@
 id = "U-0070"
-state = "started"
+state = "completed"
 title = "Raise the version pyproject.toml names from 0.24.0 to 0.27.0, the version the next fgraph release tags"
 description = "Filed on the word of the developer of 2026-12-05 (bump). docs/reference.md (about l.1306-1310): fgraph release bumps no version file; bump the version in a commit, then let fgraph release tag it. If another session tags v0.27.0 first, this item is re-aimed at the next version before it lands."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-05 15:13:48+00:00
 started = 2026-12-05 15:13:58+00:00
+completed = 2026-12-05 15:58:24+00:00
 agent = "haiku-u0070"
+commit = "27e62453"
 progress = [
     { text = "red: exit 1", noted = 2026-12-05 15:14:18+00:00, task = "T-1164" },
 ]

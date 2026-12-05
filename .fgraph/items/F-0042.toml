@@ -1,5 +1,5 @@
 id = "F-0042"
-state = "backlog"
+state = "started"
 title = "Cut the commands that leave the record or its lanes needing repair by hand from five to none"
 description = "Grouped on 2026-12-03 on the word of the developer (agree) from the review of the Backlog by read-only subagent sonnet-groom: five bugs, each a command that leaves the record or a lane in a state the developer repairs by hand."
 about = [
@@ -8,6 +8,7 @@ about = [
     "development",
 ]
 created = 2026-12-03 16:09:33+00:00
+started = 2026-12-05 08:23:29+00:00
 criteria = [
     "a command fgraph refuses leaves no file of the record written",
     "a record whose supersedes names no line of the record is refused by each command",
@@ -25,3 +26,8 @@ noted = 2026-12-03 17:13:20+00:00
 kind = "decision"
 text = "The developer said on 2026-12-03: complete F-0032 and F-0030 first. F-0042 is not started until both are completed; development.parallel stays at 3."
 noted = 2026-12-03 20:39:04+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer pasted the goal line on 2026-12-05 at 08:22Z: develop F-0042 until B-0073, B-0075, B-0070, B-0074 and B-0071 are completed, or stop after 8 hours; at most development.parallel = 3 lanes at once, U-0060 and S-0197 already holding two."
+noted = 2026-12-05 08:23:25+00:00

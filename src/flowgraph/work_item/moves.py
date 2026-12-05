@@ -7,6 +7,7 @@ from typing import assert_never
 
 from flowgraph.criterion import Answer, Criterion, Decision, Evidence, settled
 from flowgraph.task import (
+    Move,
     StartedAlreadyError,
     all_completed,
     completed_already,
@@ -86,7 +87,7 @@ def started_work_item(item: WorkItemState, on: datetime) -> StartedWorkItem:
             holder = f": {name} holds it" if name else ""
             raise StartedAlreadyError(f"{work_item_id_text(item.id)} is started already{holder}")
         case BlockedWorkItem() | CompletedWorkItem() | RemovedWorkItem():
-            raise work_item_refusal("start", item)
+            raise work_item_refusal(Move.START, item)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -130,7 +131,7 @@ def completed_work_item(
                 progress=item.progress,
             )
         case WorkItem() | BlockedWorkItem() | CompletedWorkItem() | RemovedWorkItem():
-            raise work_item_refusal("complete", item)
+            raise work_item_refusal(Move.COMPLETE, item)
         case _ as unreachable:
             assert_never(unreachable)
 

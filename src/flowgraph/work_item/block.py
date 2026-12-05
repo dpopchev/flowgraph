@@ -9,6 +9,7 @@ from typing import assert_never
 
 from flowgraph.criterion import said
 from flowgraph.record import Now
+from flowgraph.task import Move
 from flowgraph.work_item.id import WorkItemId
 from flowgraph.work_item.model import (
     BlockedWorkItem,
@@ -55,7 +56,7 @@ def blocked_work_item(
                 progress=item.progress,
             )
         case WorkItem() | BlockedWorkItem() | CompletedWorkItem() | RemovedWorkItem():
-            raise work_item_refusal("block", item)
+            raise work_item_refusal(Move.BLOCK, item)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -86,7 +87,7 @@ def unblocked_work_item(item: WorkItemState) -> StartedWorkItem:
                 progress=item.progress,
             )
         case WorkItem() | StartedWorkItem() | CompletedWorkItem() | RemovedWorkItem():
-            raise work_item_refusal("unblock", item)
+            raise work_item_refusal(Move.UNBLOCK, item)
         case _ as unreachable:
             assert_never(unreachable)
 

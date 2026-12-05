@@ -5,7 +5,8 @@ The moves between its states are in flowgraph.task.moves.
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Literal, assert_never
+from enum import StrEnum
+from typing import assert_never
 
 from flowgraph.criterion import Evidence, evidence_text, said
 from flowgraph.task.check import NO_CHECK, TaskCheck, check_command, is_guard, make_check
@@ -85,8 +86,15 @@ class RemovedTask:
 # A Task in any of its states, as the file of its Story keeps it.
 TaskState = Task | StartedTask | BlockedTask | CompletedTask | RemovedTask
 
-# A state of a Task, a work item or a Feature, as the record writes it.
-type StateName = Literal["backlog", "started", "blocked", "completed", "removed"]
+
+class StateName(StrEnum):
+    """The state of an item as the record writes it."""
+
+    BACKLOG = "backlog"
+    STARTED = "started"
+    BLOCKED = "blocked"
+    COMPLETED = "completed"
+    REMOVED = "removed"
 
 
 @dataclass
@@ -180,15 +188,15 @@ def task_state_name(task: TaskState) -> StateName:
     """The state of the Task as the record writes it."""
     match task:
         case Task():
-            return "backlog"
+            return StateName.BACKLOG
         case StartedTask():
-            return "started"
+            return StateName.STARTED
         case BlockedTask():
-            return "blocked"
+            return StateName.BLOCKED
         case CompletedTask():
-            return "completed"
+            return StateName.COMPLETED
         case RemovedTask():
-            return "removed"
+            return StateName.REMOVED
         case _ as unreachable:
             assert_never(unreachable)
 

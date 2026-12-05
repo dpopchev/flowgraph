@@ -15,6 +15,11 @@ progress = [
     { text = "red: exit 1", noted = 2026-12-05 06:49:31+00:00, task = "T-1025" },
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main at 333a48a3 (after the landing b6041c35) on 2026-12-05 by subagent haiku-u0052: test ! -e hello.sh at the root printed absent-exit: 0 and git ls-files hello.sh printed nothing; make check (TMPDIR outside the checkout) ended '7186 passed in 1547.76s', '[DONE] all checks passed', make-exit: 0; git status --short printed nothing."
+on = 2026-12-05 07:53:47+00:00
+
 [criterion]
 given = "main, where hello.sh was committed at the root by a run of the draft quickstart in the real checkout on 2026-12-02 (a9abfdba)"
 when = "make check runs"

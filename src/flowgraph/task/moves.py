@@ -12,19 +12,16 @@ from flowgraph.task.model import (
     RemovedTask,
     StartedTask,
     Task,
-    TaskRemovedError,
     TaskState,
     task_state_name,
 )
-from flowgraph.task.refusal import Move, refused
+from flowgraph.task.refusal import Move, refused, task_removed
 
 
 def _refusal(move: Move, task: TaskState) -> Exception:
     """The refusal of the move of the Task in its state, in the words every command prints."""
     named = task_id_text(task.id)
-    return refused(
-        move, task_state_name(task), named, TaskRemovedError(f"{named} is removed already")
-    )
+    return refused(move, task_state_name(task), named, task_removed(named))
 
 
 def started(task: TaskState, on: datetime) -> StartedTask:
@@ -45,7 +42,7 @@ def started(task: TaskState, on: datetime) -> StartedTask:
                 check=task.check,
             )
         case StartedTask() | BlockedTask() | CompletedTask() | RemovedTask():
-            raise _refusal("start", task)
+            raise _refusal(Move.START, task)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -72,7 +69,7 @@ def blocked(task: TaskState, reason: str, waiting_on: str, on: datetime) -> Bloc
                 task.check,
             )
         case Task() | BlockedTask() | CompletedTask() | RemovedTask():
-            raise _refusal("block", task)
+            raise _refusal(Move.BLOCK, task)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -94,7 +91,7 @@ def unblocked(task: TaskState) -> StartedTask:
                 task.check,
             )
         case Task() | StartedTask() | CompletedTask() | RemovedTask():
-            raise _refusal("unblock", task)
+            raise _refusal(Move.UNBLOCK, task)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -119,7 +116,7 @@ def removed(task: TaskState, reason: str, on: datetime) -> RemovedTask:
                 task.check,
             )
         case CompletedTask() | RemovedTask():
-            raise _refusal("remove", task)
+            raise _refusal(Move.REMOVE, task)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -144,6 +141,6 @@ def completed(task: TaskState, on: datetime, commit: Evidence) -> CompletedTask:
                 task.check,
             )
         case Task() | BlockedTask() | CompletedTask() | RemovedTask():
-            raise _refusal("complete", task)
+            raise _refusal(Move.COMPLETE, task)
         case _ as unreachable:
             assert_never(unreachable)

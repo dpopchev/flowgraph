@@ -1,5 +1,5 @@
 id = "S-0197"
-state = "started"
+state = "completed"
 title = "Raise the times fgraph prints that say their zone from some to every one, each in UTC"
 description = "From the developer's request of 2026-12-01 (inbox note, item 2): fgraph should use UTC time; in Europe/Sofia the times are misleading. Its Tasks are written when it is ordered."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-01 16:04:21+00:00
 started = 2026-12-05 06:03:09+00:00
+completed = 2026-12-05 10:34:44+00:00
 agent = "sonnet-s0197"
+commit = "36bca5a6"
 
 [criterion]
 given = "a developer whose machine runs in the zone Europe/Sofia"

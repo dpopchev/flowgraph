@@ -9,6 +9,9 @@ complexity = "low"
 created = 2026-12-03 07:52:57+00:00
 started = 2026-12-05 06:49:09+00:00
 agent = "haiku-u0052"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-05 06:49:31+00:00, task = "T-1025" },
+]
 
 [criterion]
 given = "main, where hello.sh was committed at the root by a run of the draft quickstart in the real checkout on 2026-12-02 (a9abfdba)"

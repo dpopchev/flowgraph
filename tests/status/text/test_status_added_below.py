@@ -54,7 +54,7 @@ def test_a_line_with_nothing_to_add_is_the_line() -> None:
 def test_a_waiting_work_item_names_what_it_depends_on_on_a_line_below_it() -> None:
     assert status_text([WAITING]).splitlines()[1:3] == [
         "~ S-0002  []  a title",
-        "  depends on S-0003, S-0001",
+        "  -- depends on S-0003, S-0001",
     ]
 
 
@@ -101,7 +101,7 @@ def test_a_superseded_work_item_with_no_reason_reads_superseded_by_alone() -> No
 def test_the_two_lines_are_cut_to_the_width_apart() -> None:
     assert cut_lines(status_text([WAITING]), 20).splitlines()[1:3] == [
         "~ S-0002  []  a t...",
-        "  depends on S-00...",
+        "  -- depends on S...",
     ]
 
 

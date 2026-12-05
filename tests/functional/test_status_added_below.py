@@ -108,7 +108,7 @@ def test_a_work_item_of_the_backlog_gives_what_it_depends_on_on_a_line_below_it(
     tmp_path: Path,
 ) -> None:
     out = runs(tmp_path, ADD_FIRST, ADD_SECOND, DEPEND, STATUS).out
-    assert below(out, "S-0002") == ["~ S-0002  []  a second title", "  depends on S-0001"]
+    assert below(out, "S-0002") == ["~ S-0002  []  a second title", "  -- depends on S-0001"]
 
 
 def test_a_blocked_work_item_waits_on_a_line_below_it_and_above_its_task(tmp_path: Path) -> None:
@@ -137,9 +137,10 @@ def test_a_superseded_work_item_gives_what_supersedes_it_on_a_line_below_it(
     assert below(out, "S-0001") == ["  S-0001  a title", "  superseded by S-0002, folded in"]
 
 
-def test_no_line_of_the_listing_holds_two_dashes_before_what_it_adds(tmp_path: Path) -> None:
+def test_two_dashes_open_only_the_line_of_what_an_item_depends_on(tmp_path: Path) -> None:
     out = runs(tmp_path, ADD_FIRST, ADD_SECOND, DEPEND, SUPERSEDE, STATUS).out
-    assert [line for line in out.splitlines() if "  -- " in line] == []
+    dashed = [line for line in out.splitlines() if "  -- " in line]
+    assert [line for line in dashed if not line.startswith("  -- depends on ")] == []
 
 
 def test_watch_lists_a_blocked_feature_with_its_words_on_a_line_below_it(tmp_path: Path) -> None:

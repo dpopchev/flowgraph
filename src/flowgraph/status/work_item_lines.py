@@ -35,7 +35,8 @@ def work_item_lines(row: StoryRow | UpkeepRow) -> str:
     line of its own, in the order written. A completed one holds a commit or not: one it holds
     stands before the title, so a line cut to a width keeps it; a reason is on a line below it.
     One in Backlog is listed with the count of its Tasks in brackets, `[]` for none, between its id
-    and its title: the developer's frame of 2026-11-23. A row that holds the times of its flow
+    and its title: the developer's frame of 2026-11-23; the ids it depends on are on a line below
+    it, opening with `--`. A row that holds the times of its flow
     lists them on a line below its own, after the age of the branch and a block, before its
     Tasks; a row that holds none, as every row built by hand, is written as before.
     """
@@ -110,13 +111,13 @@ def _progress(row: StoryRow | UpkeepRow) -> tuple[int, int]:
 
 
 def waiting_line(line: str, waits_for: Sequence[str]) -> str:
-    """The line of an item of a bucket: marked `~`, with the ids it depends on below it, if any.
+    """The line of an item of a bucket: marked `~`, with `-- depends on` the ids below it, if any.
 
     The mark and the words differ from a block, `!` and `waiting on`: a block waits on a person.
     A line that waits for nothing is not marked, whether or not it can start.
     """
     if waits_for:
-        return added_below(f"~ {line}", f"depends on {', '.join(waits_for)}")
+        return added_below(f"~ {line}", f"-- depends on {', '.join(waits_for)}")
     return f"  {line}"
 
 

@@ -11,6 +11,7 @@ about = [
 complexity = "low"
 created = 2026-12-01 16:04:28+00:00
 started = 2026-12-05 14:53:34+00:00
+agent = "haiku-s0199"
 
 [criterion]
 given = "a record whose Backlog holds a work item that depends on another"
@@ -19,30 +20,39 @@ then = "the line under it that names what it depends on opens with a leading --"
 
 [[tasks]]
 id = "T-1109"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_status_depends_dashes.py -> failing on the criterion of S-0199, for status and a frame"
 description = "One new file, no source change: tests/functional/test_status_depends_dashes.py (new), pytestmark = pytest.mark.functional, one assert per test. Copy CRITERION, Outcome, fgraph, at and record from tests/functional/test_watch_frame.py. Fixture: record(tmp_path, [add story 'title 1' with CRITERION; add story 'title 2' with CRITERION; amend S-0002 --depends-on S-0001]). XFAIL = pytest.mark.xfail(strict=True, reason='S-0199: the line of what an item depends on opens with nothing'). below(out, id) = the two lines from the line that holds the id (found by 'S-0002 ' in line, never by an index). Red tests under XFAIL, parametrized over [['status', '--backlog'], ['watch', '--backlog', '--count', '1']]: below(out, 'S-0002') == ['~ S-0002  []  title 2', '  -- depends on S-0001']; no line of the output is '  depends on S-0001'. Guards, no mark: the line of S-0002 still starts with '~ '. See each marked test fail under --runxfail. Existing tests: none changes. Out of bounds: every file under src/, every other test file, README.md, docs/."
 check = "uv run pytest tests/functional/test_status_depends_dashes.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_status_depends_dashes.py"
 expected_output = "created: tests/functional/test_status_depends_dashes.py states that fgraph status and a frame of fgraph watch list the line under a work item of the Backlog that names what it depends on as '  -- depends on S-0001'. Each red test carries a strict xfail naming S-0199"
 created = 2026-12-04 17:45:31+00:00
+started = 2026-12-05 14:54:09+00:00
+completed = 2026-12-05 14:55:09+00:00
+commit = "9737a3c51c7cfdb9f8f98176d2e427fda6e97e7e"
 
 [[tasks]]
 id = "T-1110"
-state = "backlog"
+state = "completed"
 title = "Open the line of what an item depends on with -- in waiting_line of src/flowgraph/status/work_item_lines.py"
 description = "One renderer, no switch. Source: src/flowgraph/status/work_item_lines.py, waiting_line (find it by 'def waiting_line'): the added text becomes f'-- depends on {ids}'; update its docstring and that of work_item_lines. feature_lines.py already calls waiting_line, so a Feature that waits gets the line too; nothing else of src/ changes. Unit test tests/status/text/test_status_depends_dashes.py (new, pytestmark = pytest.mark.view), RED first: WorkItemRow('S-0002', 'a title', 'backlog', created=CREATED, waits_for=['S-0001']) listed by status_text has the line '  -- depends on S-0001' second; a FeatureRow('F-0001', 'a feature', 'backlog', 0, 1, waits_for=['S-0001']) the same; a blocked item's line is still 'waiting on ...' with no dashes (build the row as tests/status/text/test_status_blocked_item.py does). Remove the XFAIL marks of tests/functional/test_status_depends_dashes.py. THE TEST THAT HELD STATUS TO NO TWO DASHES: test_no_line_of_the_listing_holds_two_dashes_before_what_it_adds of tests/functional/test_status_added_below.py asserts [line for line in out.splitlines() if '  -- ' in line] == []. Its point (OBSERVED: commits 2b820d40, f378d0e1 and 06991ab3 of S-0135) is that what a line adds -- a block, a reason, a supersession, a dependency -- stands on a line of its own below it and is not appended to the item line after a '  -- ' separator; it was never about a leading '--' of that own line. Reword it, keeping the point: rename it test_two_dashes_open_only_the_line_of_what_an_item_depends_on and assert [line for line in out.splitlines() if '  -- ' in line and not line.startswith('  -- depends on ')] == [] on the same record. Other existing tests rewritten to '  -- depends on ...' (7 files from a grep of 'depends on S-' in tests, whose hits were read; tests/functional/test_bucket_names.py and test_depends_on_refused.py read fgraph show, not status, and stay): tests/functional/test_status_task_count.py (test_a_line_that_waits_keeps_its_mark_and_its_words), tests/functional/test_status_backlog_top.py (the WAITING test), tests/functional/test_status_waits.py (test_line_of_a_waiting_story_names_what_it_waits_for), tests/functional/test_status_added_below.py (the dependency test and the reworded test above), tests/status/text/test_status_task_count.py, tests/status/text/test_status_waits.py (three expectations), tests/status/text/test_status_added_below.py (line ~57 and the cut one at ~104, which becomes '  -- depends on S-0...' at its width: write what the cut prints), Run tests/status and tests/functional whole; a failure in a file not named here: stop and say which. Out of bounds: buckets.py, text.py, feature_lines.py, frame.py, view.py, README.md, docs/."
 check = "test -f tests/status/text/test_status_depends_dashes.py && uv run pytest tests/status tests/functional -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_status_depends_dashes.py && ! grep -rqE '\"  depends on S-' tests --include=*.py && make lines && uv run pyright"
 expected_output = "changed: waiting_line of src/flowgraph/status/work_item_lines.py writes '-- depends on ...' for a work item and a Feature of the Backlog, in status, in a frame and in context; created: tests/status/text/test_status_depends_dashes.py states it; no xfail mark is left in tests/functional/test_status_depends_dashes.py; the 7 existing test files that read the line, and the test that held status to no '  -- ', hold the new line"
 created = 2026-12-04 17:45:32+00:00
+started = 2026-12-05 14:55:13+00:00
+completed = 2026-12-05 15:32:42+00:00
+commit = "392668de23d686bb6c158d5a847e534c29d0b3e6"
 
 [[tasks]]
 id = "T-1111"
-state = "backlog"
+state = "completed"
 title = "Change docs/reference.md and docs/domain-model.md to say the line of what an item depends on opens with -- in status and in a frame"
 description = "Two files; keep what S-0198 and S-0200 added. In docs/reference.md find by grep '#   depends on S-' the two examples (the listing after 'Raise the Stories fgraph lists under Backlog' and the one with parallel = 3) and write '#   -- depends on S-0001' and '#   -- depends on S-0004'; the example '#   depends on   S-0001 (backlog)' is the output of fgraph show and stays. In the sentence that begins '`fgraph status` marks the line of a work item in Backlog that waits' say the line of what it depends on opens with --, as '-- depends on S-0001' (S-0199). In docs/domain-model.md find the bullet that begins '`fgraph status` marks what waits' by grep and write that `-- depends on S-0001` is on a line of its own below it; keep 'opens with --' whole on one line of each file. Out of bounds: every file but these two."
 check = "grep -qF '#   -- depends on S-0001' docs/reference.md && grep -qF '#   -- depends on S-0004' docs/reference.md && ! grep -qE '^#   depends on S-' docs/reference.md && grep -qF 'opens with --' docs/reference.md && grep -qF 'opens with --' docs/domain-model.md"
 expected_output = "changed: docs/reference.md, the examples '#   depends on S-0001' and '#   depends on S-0004' of the status listing read '#   -- depends on ...' and the sentence on the mark ~ says the line opens with --; changed: docs/domain-model.md, the bullet 'fgraph status marks what waits' says the same, naming S-0199"
 created = 2026-12-04 17:45:33+00:00
+started = 2026-12-05 15:32:48+00:00
+completed = 2026-12-05 15:33:38+00:00
+commit = "c69e2c8413b8fcff961353775eca774320fc1bfc"
 
 [[knowledge]]
 kind = "finding"
@@ -65,3 +75,13 @@ supersedes = [
     "S-0199#1",
     "S-0199#2",
 ]
+
+[[progress]]
+text = "red: exit 0 with the xfail marks (4 xfailed, 2 guards pass); under --runxfail the 4 marked tests fail on the missing dashes"
+noted = 2026-12-05 14:54:57+00:00
+task = "T-1109"
+
+[[progress]]
+text = "red: exit 1 (the check run on the HEAD version of docs/reference.md; the edit was made before the check was run in the worktree, so the red is read from HEAD)"
+noted = 2026-12-05 15:33:29+00:00
+task = "T-1111"

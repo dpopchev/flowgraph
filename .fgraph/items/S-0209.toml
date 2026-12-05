@@ -22,7 +22,7 @@ then = "it prints one /goal line that names both Features, each with its own wor
 id = "T-1021"
 state = "blocked"
 title = "Word one /goal line for several Features -> goal_line takes the Features in the order named, each with its work items"
-description = "Changes src/flowgraph/goal/model.py and the new tests/goal/test_goal_several.py."
+description = "Changes src/flowgraph/goal/model.py, the new tests/goal/test_goal_several.py and tests/goal/test_line.py, whose line() helper moves to the new signature of goal_line (one line: goal_line([(FEATURE, items(*ids))], limit, Hours(hours))), keeping what each of its tests proves."
 check = "uv run pytest tests/goal/test_goal_several.py"
 expected_output = "goal_line in src/flowgraph/goal/model.py words one line for several Features, each listed under its own fgraph show, and tests/goal/test_goal_several.py proves it"
 created = 2026-12-03 07:20:29+00:00
@@ -63,3 +63,8 @@ kind = "finding"
 text = "Seen by the coordinator on 2026-12-05: fgraph start S-0209 --agent sonnet-s0209 was refused with 'its Tasks name src/flowgraph/cli.py, which the Tasks of B-0071, started, name too: land B-0071 first'. The item file of B-0071 (main and its worktree) holds no 'cli.py' (grep -c gave 0). Inferred, not confirmed: the description of T-1034 of B-0071 holds the prose example 'src/flowgraph/ yes', a two-segment directory word that names every file under src/flowgraph/, cli.py included. If so, an example in prose blocks a start as a file conflict. To be probed before deciding whether it is a Bug."
 noted = 2026-12-05 10:41:08+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "deviation"
+text = "Widened on the word of the developer of 2026-12-05 (widen): T-1021 also names tests/goal/test_line.py, which calls the old goal_line(FEATURE, items, limit, hours) and fails 7 tests under the new signature; its check unchanged."
+noted = 2026-12-05 11:36:30+00:00

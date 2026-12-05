@@ -109,3 +109,8 @@ task = "T-1088"
 text = "red: exit 2 (ImportError TermsFormatError; the check fails)"
 noted = 2026-12-05 05:32:14+00:00
 task = "T-1089"
+
+[[progress]]
+text = "red: exit 1 (2 failed: argv and the tool still on text; xfail mark and --format absent)"
+noted = 2026-12-05 05:34:49+00:00
+task = "T-1090"

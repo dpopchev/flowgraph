@@ -72,7 +72,8 @@ def test_a_line_governs_when_the_title_of_a_task_names_its_path() -> None:
 
 
 def test_a_line_governs_when_the_output_names_its_directory_with_a_trailing_slash() -> None:
-    assert kept_for_output("changed: src/ holds the gate") == ["S-0001"]
+    entries = [line("S-0001", "src/flowgraph/gate.py")]
+    assert kept(entries, [task("changed: src/flowgraph/ holds the gate")]) == ["S-0001"]
 
 
 def test_a_line_governs_when_the_output_names_its_path_with_a_leading_dot_slash() -> None:

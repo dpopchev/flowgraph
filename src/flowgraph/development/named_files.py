@@ -48,12 +48,12 @@ def path_words(text: str) -> frozenset[str]:
 def files_not_named(changed: Iterable[str], brief: Iterable[str]) -> list[str]:
     """The files, in the order given, that no text of the brief names.
 
-    A file, as git writes it, is named when a word of a text equals it, or ends in / and starts it.
-    Each text is read up to its first OUT_OF_BOUNDS, alone; a text without it is read whole
-    (B-0053).
+    A file, as git writes it, is named when a word of a text equals it, or is a directory word
+    -- two segments or more, ending in /, src/flowgraph/ yes, src/ no -- and starts it. Each text
+    is read up to its first OUT_OF_BOUNDS, alone; a text without it is read whole (B-0053).
     """
     words = frozenset().union(*(path_words(text.partition(OUT_OF_BOUNDS)[0]) for text in brief))
-    directories = tuple(word for word in words if word.endswith("/"))
+    directories = tuple(word for word in words if word.endswith("/") and "/" in word[:-1])
     return [file for file in changed if file not in words and not file.startswith(directories)]
 
 

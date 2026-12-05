@@ -50,3 +50,8 @@ kind = "decision"
 text = "The developer agreed on 2026-12-03 (agree-all) the Tasks of B-0074 drafted by read-only subagent sonnet-b0073, and reworded criterion 2 of F-0042 to: a record whose supersedes names no line of the record is refused by each command. fgraph note --supersedes already refuses a bad ref at write time; the defect is a file edited by hand or merged, which status, show, knowledge and brief read with exit 0 (probed on main). T-1030 the red test, T-1031 the check in check_relations of relation/read.py, T-1032 a docs Task in README.md and docs/domain-model.md."
 noted = 2026-12-03 16:22:35+00:00
 mark = "standing"
+
+[[progress]]
+text = "red: exit 1 (status, show, knowledge, brief, write: exit 0 against 2 under --runxfail)"
+noted = 2026-12-05 09:27:50+00:00
+task = "T-1030"

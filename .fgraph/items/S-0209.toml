@@ -51,3 +51,9 @@ description = "Changes README.md and docs/domain-model.md."
 check = "grep -q 'fgraph goal ID \\[ID' README.md"
 expected_output = "README.md and docs/domain-model.md name the usage fgraph goal ID [ID ...]"
 created = 2026-12-03 07:20:33+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Seen by the coordinator on 2026-12-05: fgraph start S-0209 --agent sonnet-s0209 was refused with 'its Tasks name src/flowgraph/cli.py, which the Tasks of B-0071, started, name too: land B-0071 first'. The item file of B-0071 (main and its worktree) holds no 'cli.py' (grep -c gave 0). Inferred, not confirmed: the description of T-1034 of B-0071 holds the prose example 'src/flowgraph/ yes', a two-segment directory word that names every file under src/flowgraph/, cli.py included. If so, an example in prose blocks a start as a file conflict. To be probed before deciding whether it is a Bug."
+noted = 2026-12-05 10:41:08+00:00
+mark = "open"

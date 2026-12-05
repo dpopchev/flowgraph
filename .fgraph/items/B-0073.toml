@@ -43,13 +43,15 @@ commit = "a1a88ccc"
 
 [[tasks]]
 id = "T-1029"
-state = "started"
+state = "completed"
 title = "Say in docs/domain-model.md that a refused command leaves every file of the record as it was -> its passage on Persistence names B-0073"
 description = "Agreed by the developer on 2026-12-03 (agree-all: a docs Task, as B-0039 and S-0171 had). Change docs/domain-model.md only; find the passage by grep, never by line number; plain ASCII; one or two sentences inside its paragraph; keep the words as it was before the command (B-0073) on one line: the check greps them. If grep -n 'reads back different' docs/domain-model.md finds nothing, find the passage on how a write is journaled and restored (grep -n 'restore' docs/domain-model.md) and say which you used. README.md is not changed unless it says a refused command may leave files written (grep -n 'refused' README.md): if it does, stop and say so. Out of bounds: every other file."
 check = "grep -q 'as it was before the command (B-0073)' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, in its passage on Persistence (grep -n 'reads back different' docs/domain-model.md), says that a command fgraph refuses leaves every file of the record as it was before the command, the files it wrote restored (B-0073)"
 created = 2026-12-03 16:21:27+00:00
 started = 2026-12-05 08:38:38+00:00
+completed = 2026-12-05 09:04:47+00:00
+commit = "d6b91afa"
 
 [[knowledge]]
 kind = "decision"

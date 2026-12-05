@@ -19,12 +19,13 @@ expected = "each command exits 2 with one line naming the file and the ref no li
 
 [[tasks]]
 id = "T-1030"
-state = "backlog"
+state = "started"
 title = "Add tests/functional/test_supersedes_dangling.py, failing on the expected of B-0074: a supersedes naming no line of the record exits 0"
 description = "Drafted on 2026-12-03 by read-only subagent sonnet-b0073 and agreed by the developer (agree-all). One new file (about 90 lines), no source change. Copy the harness of tests/functional/test_supersedes_cycle.py (fgraph, replacing, broken, files_of, its BUILT fixture). The finding's line is an inline table: edit it with replacing('00:00:00+00:00 }', '00:00:00+00:00, supersedes = [\"S-0001#9\"] }') or the way WITH_FEATURE does (grep -n 'supersedes' tests/functional/test_supersedes_cycle.py). Parametrize over ['status'], ['show', 'S-0001'], ['knowledge'], ['brief', 'S-0001'], plus the write test. The exact error line is pinned here, so the next Task agrees with it. XFAIL = pytest.mark.xfail(strict=True, reason='B-0074: a supersedes naming no line is let pass'). fgraph note --supersedes already refuses a bad ref at write time (knowledge/supersede.py); what passes is a file edited by hand or merged (criterion 2 of F-0042 as reworded on 2026-12-03). Red first: under --runxfail the red tests fail on exit 0 against 2 (all four exit 0 in a probe on main 2026-12-03); before the change the check exits 1 (the file is missing). Existing tests: none changes. Out of bounds: every file under src/, every other test, the docs."
 check = "uv run pytest tests/functional/test_supersedes_dangling.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_supersedes_dangling.py"
 expected_output = "created: tests/functional/test_supersedes_dangling.py states that a record whose items/S-0001.toml holds a finding with supersedes = ['S-0001#9'] written by hand makes each of status, show S-0001, knowledge and brief S-0001 exit 2 with the last line fgraph: error: <record>/items/S-0001.toml: supersedes names S-0001#9, which no line of the record holds, and a write (add story) leaves every file as it was; each red test carries a strict xfail naming B-0074"
 created = 2026-12-03 16:21:32+00:00
+started = 2026-12-05 09:27:14+00:00
 
 [[tasks]]
 id = "T-1031"

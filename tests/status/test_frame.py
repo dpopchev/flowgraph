@@ -1,6 +1,7 @@
 """The head of a frame of watch: the progress of the rows status lists and the time of the frame."""
 
 from datetime import UTC, datetime
+from pathlib import Path
 
 import pytest
 
@@ -43,6 +44,7 @@ def test_a_removed_row_under_a_feature_adds_nothing() -> None:
     assert record_progress([FEATURE, UNDER_GONE]) == record_progress([FEATURE])
 
 
-def test_the_head_is_the_progress_then_the_time_of_the_frame() -> None:
+def test_the_head_is_the_progress_then_the_time_and_the_record_of_the_frame() -> None:
     at = datetime(2026, 1, 1, 12, 30, 5, tzinfo=UTC)
-    assert frame_head(Progress(1, 3), at) == "1/3 W  2026-01-01 12:30:05+00:00\n"
+    head = frame_head(Progress(1, 3), at, Path("/a/project/.fgraph"))
+    assert head == "1/3 W  2026-01-01 12:30:05+00:00\nrecord: /a/project/.fgraph\n"

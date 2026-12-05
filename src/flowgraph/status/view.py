@@ -8,6 +8,7 @@ items.
 
 from collections.abc import Collection, Iterable, Mapping
 from datetime import datetime
+from pathlib import Path
 
 from flowgraph.feature import FeatureRow
 from flowgraph.parent import parse_feature_id
@@ -117,16 +118,22 @@ def status_item(store: Store, tops: Tops = WHOLE, limit: StartLimit = NEXT_ONLY)
 
 
 def watch_item(
-    store: Store, tops: Tops, limit: StartLimit, buckets: Collection[str], at: datetime
+    store: Store,
+    tops: Tops,
+    limit: StartLimit,
+    buckets: Collection[str],
+    at: datetime,
+    record: Path,
 ) -> str:
-    """The text of a frame of watch: its head line, then the items of the buckets named.
+    """The text of a frame of watch: its head, then the items of the buckets named.
 
-    A frame is its own: the progress of the record and the time of the frame, then the buckets
-    the configuration names, which status does not (S-0105, S-0136). The progress counts the
-    whole record whatever the buckets shown; the rows are read once.
+    A frame is its own: the progress of the record, the time of the frame and the record it
+    reads, then the buckets the configuration names, which status does not (S-0105, S-0136,
+    S-0201). The progress counts the whole record whatever the buckets shown; the rows are read
+    once.
     """
     rows = status_rows(store, limit)
-    return frame_head(record_progress(rows), at) + status_text(rows, tops, buckets)
+    return frame_head(record_progress(rows), at, record) + status_text(rows, tops, buckets)
 
 
 def status_output(

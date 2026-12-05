@@ -69,6 +69,11 @@ def head(done: int, held: int, at: datetime) -> str:
     return f"{done}/{held} W  {at.isoformat(sep=' ', timespec='seconds')}"
 
 
+def record_line(cwd: Path) -> str:
+    """The line under the head of a frame: the record the run reads, the `.fgraph` of cwd."""
+    return f"record: {cwd / '.fgraph'}\n"
+
+
 @dataclass(frozen=True)
 class Outcome:
     """What one run of the command left: its exit status, its output and its error output."""
@@ -140,9 +145,9 @@ def test_the_first_line_of_a_frame_is_the_progress_and_the_time(every: Path) -> 
     assert watched(every).out.splitlines()[0] == head(1, 3, LATER)
 
 
-def test_a_frame_without_its_first_line_is_what_status_prints(every: Path) -> None:
+def test_a_frame_without_its_head_is_what_status_prints(every: Path) -> None:
     printed = fgraph(["status"], every, at(LATER)).out
-    assert watched(every).out.partition("\n")[2] == printed
+    assert "".join(watched(every).out.splitlines(keepends=True)[2:]) == printed
 
 
 def test_a_feature_counts_its_work_items_with_those_standing_alone(tmp_path: Path) -> None:
@@ -163,15 +168,15 @@ def test_each_frame_carries_the_time_the_clock_gives_for_it(every: Path) -> None
 
 
 def test_on_a_terminal_a_frame_starts_with_clear_then_the_head(every: Path) -> None:
-    out = fgraph(["watch", "--count", "1"], every, at(LATER), width=80).out
-    assert out.startswith(f"{CLEAR}{head(1, 3, LATER)}\n")
+    out = fgraph(["watch", "--count", "1"], every, at(LATER), width=200).out
+    assert out.startswith(f"{CLEAR}{head(1, 3, LATER)}\n{record_line(every)}")
 
 
 def test_on_a_terminal_the_head_counts_toward_the_height_of_the_frame(every: Path) -> None:
     printed = fgraph(["status"], every, at(LATER)).out.splitlines()
-    out = fgraph(["watch", "--count", "1"], every, at(LATER), width=80, height=4).out
-    left = len(printed) - 1
-    assert out == f"{CLEAR}{head(1, 3, LATER)}\n{printed[0]}\n... {left} more lines\n"
+    out = fgraph(["watch", "--count", "1"], every, at(LATER), width=200, height=4).out
+    head_lines = f"{head(1, 3, LATER)}\n{record_line(every)}"
+    assert out == f"{CLEAR}{head_lines}... {len(printed)} more lines\n"
 
 
 def test_the_first_line_of_status_is_the_heading_of_its_first_bucket(every: Path) -> None:

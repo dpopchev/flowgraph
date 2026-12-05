@@ -54,12 +54,13 @@ created = 2026-12-04 17:45:28+00:00
 
 [[tasks]]
 id = "T-1161"
-state = "backlog"
+state = "started"
 title = "Change tests/functional/test_bucket_names.py to the worded headings -> it expects Backlog, In Progress, Completed and Removed as the headings of status, and no longer bans them in its text"
 description = "Changes tests/functional/test_bucket_names.py only, with Edit. (1) Add HEADINGS = ['Backlog', 'In Progress', 'Completed', 'Removed'] beside NAMES; test_the_headings_of_status_are_the_four_names keeps the lines matching r'^[A-Za-z]+( [A-Za-z]+)? \\(\\d+\\)$', takes line.rsplit(' ', 1)[0] of each and asserts they equal HEADINGS. NAMES stays for the JSON, show, graph and brief tests. (2) Drop the plain-text entry [\"status\", \"--all\"] from OUTPUTS: S-0200 makes Backlog, Completed and Removed the headings of that text on purpose; [\"status\", \"--all\", \"--format\", \"json\"] stays, as does OLD. (3) The module docstring says the headings of status are words and the JSON and the other outputs name the buckets in kebab case. The file passes once T-1107 changes the headings in src; its own check reads its text and that it still collects. Filed on the word of the developer of 2026-12-05 (task) in place of widening T-1107: the older criterion test of the bucket names (kebab headings, the capitalized words banned in every output) contradicts the Then of S-0200 and was not named by the draft (found by lane haiku-s0200). Worked before T-1107 is unblocked. Out of bounds: every other file."
 check = "grep -qF '\"In Progress\"' tests/functional/test_bucket_names.py && ! grep -qF '[\"status\", \"--all\"],' tests/functional/test_bucket_names.py && uv run pytest tests/functional/test_bucket_names.py --collect-only -q -p no:cacheprovider"
 expected_output = "changed: tests/functional/test_bucket_names.py, test_the_headings_of_status_are_the_four_names expects the headings Backlog, In Progress, Completed and Removed (a two-word heading matched), the plain-text case [\"status\", \"--all\"] is dropped from OUTPUTS (its JSON case stays), and every other test of the file -- the kebab names of the JSON, show, graph and brief -- is unchanged"
 created = 2026-12-05 14:11:33+00:00
+started = 2026-12-05 14:12:03+00:00
 
 [[knowledge]]
 kind = "finding"

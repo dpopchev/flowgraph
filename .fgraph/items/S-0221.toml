@@ -47,3 +47,12 @@ description = "Files: src/flowgraph/command/land.py (the end of land_item, its d
 check = "uv run pytest tests/development/land/test_land_install.py -q -p no:cacheprovider"
 expected_output = "changed: land_item of src/flowgraph/command/land.py, once the work item is completed and its worktree removed, calls install_said(config.delivery.install, work_tree.path, run_gate, \"the landing stands\"); its line follows the lines of the landing, its warning and status are carried in the Said returned; on a pass the progress line installed: COMMAND is kept on the landed work item with note_progress and committed as chore: note the install of ID, before the last push of main, so that push carries it; tests/development/land/test_land_install.py proves it"
 created = 2026-12-05 15:50:03+00:00
+
+[[tasks]]
+id = "T-1172"
+state = "backlog"
+title = "Run the install last in a release -> fgraph release with delivery.install set ends with installed: COMMAND passed after the tag and its push"
+description = "Files: src/flowgraph/development/release.py (release_trunk and its docstring); new tests/development/release/test_release_install.py (marker command; fakes as tests/development/release/test_release.py). One assert per test: the install runs after the tag is made; its line is the last; it runs after the push of the tag under delivery.push; a failing install leaves the tag, with the status 2; the key unset runs nothing. Design: no write of the record, since a release holds many work items; only its output says the install ran. Red first: the check exits 4, the test file missing. Out of bounds: src/flowgraph/command/land.py, src/flowgraph/parser/, src/flowgraph/record/, src/flowgraph/development/install.py, src/flowgraph/development/bump.py."
+check = "uv run pytest tests/development/release/test_release_install.py -q -p no:cacheprovider"
+expected_output = "changed: release_trunk of src/flowgraph/development/release.py ends, after the tag, the lines of the bump and the push, by install_said(config.delivery.install, work_tree.path, run_step, \"the tag stands\"), its line last, its warning and the status 2 carried; tests/development/release/test_release_install.py proves it"
+created = 2026-12-05 15:50:05+00:00

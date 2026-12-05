@@ -12,6 +12,9 @@ complexity = "medium"
 created = 2026-12-03 07:20:18+00:00
 started = 2026-12-05 10:54:07+00:00
 agent = "sonnet-s0209"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-05 11:37:01+00:00, task = "T-1021" },
+]
 
 [criterion]
 given = "a record whose development is driven by an agent, with F-0033 and F-0037 each holding planned work items in Backlog"

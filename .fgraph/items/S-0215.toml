@@ -80,3 +80,8 @@ task = "T-1134"
 text = "red as strict xfail: the five untagged adds fail under --runxfail (5 failed, 7 passed of the tagged and task/term guards); check exit 0 with the marks"
 noted = 2026-12-04 20:56:31+00:00
 task = "T-1134"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-05 05:31:54+00:00
+task = "T-1136"

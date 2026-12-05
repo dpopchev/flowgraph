@@ -379,11 +379,11 @@ of work item. The developer said so on 2026-11-21.
   number, then a Feature by number.
 - A work item that leaves the Backlog leaves the queue with it, and so does a
   Feature: the other buckets are not listed by the queue.
-- `fgraph status` counts every work item that can start now, within
-  `[development] parallel` (S-0110, which takes over S-0108 and replaces the
-  reading of S-0086 that marked the next to start alone). The text marks no such
-  line: a line of the Backlog that can start carries none, `[N T]` telling a
-  planned line and `[]` one that is not, and which lines can start is read from
+- `fgraph status` counts every work item that can start now,
+  within `[development] parallel` and `limits.started` (S-0205; S-0110, which
+  takes over S-0108 and replaces the reading of S-0086 that marked the next to
+  start alone). The text marks no such line: a line of the Backlog that can
+  start carries none, `[N T]` telling a planned line and `[]` one that is not, and which lines can start is read from
   `can_start` of the JSON, from the more-line and from `fgraph start` with no id.
   The developer dropped the mark of a line that can start, the equals sign, on
   2026-11-24 (S-0152). The places are
@@ -513,7 +513,8 @@ of work item. The developer said so on 2026-11-21.
   its own, so the line ends with its title, and the JSON does not change. Under a Feature the
   same two lines stand two columns further in. It is not
   marked `@`, whatever its Tasks, and it takes a place of
-  `development.parallel` in the places that can start, as a started one does.
+  `development.parallel` in the places that can start, as a started one does,
+  and is not counted against `limits.started`.
 - Under a work item of InProgress `fgraph status` lists each Task of it being
   worked, the developer's decision of 2026-11-21, after board 1's watch: the
   started Task as `    => T-0001  <title>`, and a blocked one as
@@ -1221,7 +1222,10 @@ matter and a bound, in a condition of at most 4,000 characters; the line is unde
 A term is a word of the project and what it means, the first node of its ontology.
 It is a node of the record of its own, not a tag on a line of knowledge, and it has
 no flow: it is in no bucket and no queue, and it has no state, no Tasks and no
-criterion. It is added and then it stands.
+criterion. Once added it stays until nothing names it: a term is removed by
+`fgraph remove NAME --reason TEXT`, its file deleted and git keeping the history, and
+refused for a term an item or a knowledge line is about, a term another term names and
+a term of the process (S-0216).
 
 - A term holds its name, its meaning and the time it was added. Its name is its id:
   lowercase words of letters and digits joined by `-`, as `gate` or `work-item`.
@@ -1320,13 +1324,25 @@ three lists.
   backlog, in-progress for a started and a blocked one -- `state` tells them apart --
   completed, and removed for every Task of a removed work item, whose `state` is the one
   it kept. The node of a work item, of a Feature and of a term has the four keys alone.
+  A live line that governs at least one file is a node of kind line, its `id` the ref
+  of `fgraph knowledge` and its title the text, and each file such lines govern is a node of
+  kind file, its `id` and title the path as the line keeps it, once however many lines
+  govern it; the `bucket` of both is `null`. Only live lines give nodes: a line a later
+  line supersedes gives none, and no file only it governs (S-0214).
 - `edges`: each has `kind`, `from` and `to`. The kinds are `under` (a work item to its
   Feature), `task of` (a Task to its work item), `depends on`, `filed during`,
   `superseded by` and `amends` (a work item to another), `is a` and `part of` (a term
   to another) and `about` (a work item or a Feature to a term). An edge is written once,
-  on the side that names it, never as its other side.
+  on the side that names it, never as its other side. After `about` come
+  the edge kinds governs and names: `governs` goes from a live line to each file it governs, `names` from a
+  Task to a governed file it names, read by the rule of `fgraph brief` (a whole path in the
+  title, the expected output or the description of the Task). So one read goes from a
+  rule to its file, to the Tasks and, by `task of`, to their work items. The `about`
+  edges stay from work items and Features alone, none from a line, and the terms the
+  rules of a file reach are read with `fgraph about FILE --through`.
 - `knowledge`: the lines of every work item and Feature, each with its `item`, `kind`,
-  `noted`, `text`, `about` and `governs`.
+  `noted`, `text`, `about`, `governs` and `ref`, the ref of the line as `fgraph knowledge`
+  lists it, `null` for the decision of a Spike: the join of the list to the nodes.
 
 The order is fixed: the nodes by id, the edges by their kind in the order above and
 then by their two ends, the knowledge lines by item and time noted, and the keys of
@@ -3161,8 +3177,8 @@ and its merge tool.
   question is not checked.
 - The Story, the Upkeep, the Bug and the Spike share one work item
   (`src/flowgraph/work_item/`): its state types (`WorkItem`,
-  `StartedWorkItem`, `CompletedWorkItem`, `RemovedWorkItem`), its moves, its
-  file and its commands. The kind -- its noun, the article before it, the
+  `StartedWorkItem`, `BlockedWorkItem`, `CompletedWorkItem`, `RemovedWorkItem`),
+  its moves, its file and its commands. The kind -- its noun, the article before it, the
   prefix of its ids and the form of criterion it takes -- is a value the id
   carries, so `Story` and `StartedUpkeep` are names of those types and a
   Story tells itself from an Upkeep by its id. A work item carries the
@@ -3359,8 +3375,11 @@ and its merge tool.
   it before `main` moves. `fgraph remove F-0001` is the way out of a Feature
   whose criteria were not met, as `fgraph complete F-0001` is of one whose
   were (S-0125).
-- The Feature is saved before the work item, and on `main`: the file of a
-  Feature is no file of the branch of a work item (below). A work item
+- The work item is saved before the Feature, and on `main`: `complete_item`
+  saves the work item alone, `reacted` of `src/flowgraph/command/react.py` then
+  saves the Feature, and a refused save of the Feature puts every file of the
+  record back with `store.restore_files()` and raises; the file of a Feature is
+  no file of the branch of a work item (below). A work item
   completes on `main` alone, as it starts there (B-0014): `fgraph complete`
   of a work item run on its branch, or on any branch but `main`, is refused
   with exit 2 and nothing written, `S-0002 completes on main, in <checkout>:
@@ -3728,8 +3747,10 @@ development too.
   line, exit 2, nothing written: `S-0003 cannot start: limits.started = 2,
   started already: S-0001, S-0002` and `S-0002 cannot be handed to sonnet-a1:
   limits.agent = 1, held already: S-0001`. An unblock is not checked, and
-  `fgraph status` counts what can start by `development.parallel` alone. The
-  model is `Limits` of `src/flowgraph/record/limits.py` and the checks are
+  `fgraph status` and `fgraph watch` count what can start
+  by `development.parallel` and `limits.started`, a blocked work item not
+  counted, and never read `limits.agent` (S-0205). The model is `Limits` of
+  `src/flowgraph/record/limits.py` and the checks are
   `src/flowgraph/development/limits.py` (S-0191).
 - With the development on and `parallel` set, the start of a work item in
   Backlog is refused with exit 2, nothing written and no branch made, when
@@ -3760,7 +3781,7 @@ development too.
   test file a started work item names.
   The start of a Feature, which starts one work item, is refused the same
   way, naming the Feature (Persistence). `fgraph status` counts as able to
-  start now only as many work items as `parallel` leaves places for (Order).
+  start now only as many work items as `parallel` and `limits.started` leave places for (Order).
 - The start of a Task is neither counted nor limited by `parallel`: a work
   item has one started Task at a time whatever the key. A work item that is
   not in Backlog is left to the start, which refuses it for its own state.

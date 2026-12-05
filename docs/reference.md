@@ -27,6 +27,13 @@ feature, gate, in-progress, knowledge-line, landing, planned, record, removed,
 spike, story, task, term, upkeep, work-item), of the project otherwise; nothing
 in its file says which.
 
+A term nothing names is removed with `fgraph remove NAME --reason TEXT`, on main alone like
+the add; it prints `removed NAME`, its file is deleted and its commit is `chore: remove term
+NAME: REASON in the record`. It is refused, exit 2 and nothing written, for a term an item
+(whatever its bucket) or a knowledge line is about, a term another term names with `is-a` or
+`part-of`, a term of the process and a call with `--superseded-by`; a knowledge line is never
+removed, so a term a line is about stays.
+
 Two terms are related by one of two kinds, `is-a` or `part-of`, with `fgraph
 relate`; each side shows the relation:
 
@@ -422,17 +429,33 @@ fgraph graph --format json
 #       "about": [
 #         "gate"
 #       ],
-#       "governs": []
+#       "governs": [],
+#       "ref": "S-0001#1"
 #     }
 #   ]
 # }
 ```
+
+The document also joins the rules to the files: a live line that governs is a node of
+kind `line` under its ref, each file it governs a node of kind `file`, with the edges
+`governs` (a line to a file) and `names` (a Task to a file it names, read as `fgraph
+brief` reads it); a superseded line gives none, and the terms the rules of a file reach
+are read with `fgraph about FILE --through` (S-0214).
 
 Another tool asks the document what the record does not list in one view. With
 `jq`, the work items about the term `gate`:
 
 ```sh
 fgraph graph | jq -r '.edges[] | select(.kind == "about" and .to == "gate") | .from'
+# S-0001
+```
+
+From a rule to the work items whose Tasks name the files it governs:
+
+```sh
+fgraph graph | jq -r '. as $g | $g.edges[] | select(.kind == "governs") | .to as $file
+  | $g.edges[] | select(.kind == "names" and .to == $file) | .from as $task
+  | $g.edges[] | select(.kind == "task of" and .from == $task) | .to'
 # S-0001
 ```
 
@@ -557,10 +580,13 @@ makes the record at the path, as every other command reads `--dir`: it is refuse
 when the path is a directory already (`--dir PATH is a directory already: fgraph
 init makes the record at the path --dir names, so name one that is not there`),
 and when its parent is no directory (`--dir names PATH, but PARENT is no
-directory`). It prints the record it made. It writes a `config.toml` at the
-defaults, commits on and development off, and in a git work tree it commits that
-file as `chore: make the record`. A directory that holds `.fgraph/` or `fgraph/` is
-refused, exit 2, naming it, and nothing is written. It is the one command that runs
+directory`). It prints the record it made. It writes a `config.toml` that holds every key of the
+configuration, each default commented out under a line saying what it is for, and in a
+git work tree it commits that file as `chore: make the record`. `fgraph config set` and
+`fgraph config unset` write the same file: a key that is set is uncommented
+with its value and every other stays as it was, though a comment of your own in the file
+is not kept. A directory that holds `.fgraph/` or `fgraph/` is
+refused, exit 2, naming it, and nothing is written, so a record is left as it is. It is the one command that runs
 with no record:
 
 ```sh

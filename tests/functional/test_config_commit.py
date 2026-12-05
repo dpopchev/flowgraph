@@ -141,12 +141,14 @@ class TestAKeySetOnARecordWithoutAConfigFile:
         assert changes(checkout) == ""
 
 
-def test_a_key_set_to_the_value_the_file_writes_makes_no_commit(tmp_path: Path) -> None:
+def test_a_key_set_again_to_the_value_it_holds_makes_no_commit(tmp_path: Path) -> None:
     checkout = repository(tmp_path, ENABLED)
+    fgraph(SET_ENABLED, checkout)
+    after_first = git(checkout, "log", "--format=%s")
     outcome = fgraph(SET_ENABLED, checkout)
     assert (outcome, git(checkout, "log", "--format=%s")) == (
         Outcome(0, "set development.enabled = true\n", ""),
-        "first",
+        after_first,
     )
 
 

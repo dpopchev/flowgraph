@@ -11,10 +11,11 @@ from datetime import datetime
 from typing import assert_never
 
 from flowgraph.across.relation_depends import superseded_by_asked
+from flowgraph.across.term_remove import remove_term_item
 from flowgraph.feature import Feature, removed_feature
 from flowgraph.item.commands import MESSAGE, Written, remove_item
 from flowgraph.item.happened import FeatureRemoved
-from flowgraph.item.id import parse_moved_id
+from flowgraph.item.id import id_spelled, parse_moved_id
 from flowgraph.item.moves import load_holder
 from flowgraph.parent import FeatureId, feature_id_text
 from flowgraph.record import Now
@@ -22,12 +23,13 @@ from flowgraph.relation import RelationError
 from flowgraph.status import rows_under
 from flowgraph.store.store import Store
 from flowgraph.task import (
-    BlockedError,
-    StartedAlreadyError,
     TaskId,
     completed_already,
+    is_blocked,
+    started_already,
     task_id_text,
 )
+from flowgraph.term import is_term_name
 from flowgraph.work_item import (
     BlockedWorkItem,
     CompletedWorkItem,
@@ -59,9 +61,9 @@ def _removed_with(
         case RemovedWorkItem():
             return None
         case StartedWorkItem():
-            raise StartedAlreadyError(f"{feature} cannot be removed: {named} is started already")
+            raise started_already(named, f"{feature} cannot be removed: ")
         case BlockedWorkItem():
-            raise BlockedError(f"{feature} cannot be removed: {named} is blocked")
+            raise is_blocked(named, f"{feature} cannot be removed: ")
         case CompletedWorkItem() if begun:
             return None
         case CompletedWorkItem():
@@ -101,10 +103,11 @@ def _remove_task(task_id: TaskId, reason: str, store: Store, now: Now) -> Writte
 def remove_named(
     item: str, reason: str | None, store: Store, now: Now, superseded_by: str | None = None
 ) -> Written:
-    """Remove the Feature, the work item in Backlog or the Task of that id for the reason given.
+    """Remove the term of that name, or the Feature, work item or Task of that id, for the reason.
 
     Returns what the write says. A work item may name the one that supersedes it in place of the
-    reason or beside it; a Feature and a Task take the reason alone. A Task of a started work
+    reason or beside it; a Feature, a Task and a term, which is removed by `remove_term_item`,
+    take the reason alone. A Task of a started work
     item is removed from it, in Backlog, started or blocked. A Feature is removed with every work
     item of it in Backlog, each for the same reason, as one write; one removed before stays as
     it was, and under a started or blocked Feature a completed one does too. The Feature is
@@ -122,6 +125,10 @@ def remove_named(
     """
     if reason is None and superseded_by is None:
         raise RelationError("a remove takes --reason or --superseded-by, or both")
+    if is_term_name(item) and id_spelled(item) == item:
+        if superseded_by is not None:
+            raise RelationError(f"{item} is a term: it is removed with --reason alone")
+        return remove_term_item(item, reason or "", store)
     match parse_moved_id(item):
         case WorkItemId():
             superseding = superseded_by_asked(superseded_by, item, store)

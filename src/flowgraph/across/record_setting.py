@@ -35,8 +35,8 @@ from flowgraph.record.config import (
     SaveSettings,
     Settings,
     make_config,
-    settings_text,
 )
+from flowgraph.record.config_text import settings_text
 from flowgraph.record.layers import Gate, Gated, Limit, Parallel, Ungated, Unlimited, age_text
 from flowgraph.record.limits import LIMITS_AGENT, LIMITS_STARTED
 from flowgraph.record.listing import (

@@ -165,6 +165,15 @@ def test_a_completed_file_that_holds_a_task_in_backlog_is_refused_naming_it(
         read_work_item_rows(tmp_path, CHORE)
 
 
+def test_a_started_file_that_holds_no_task_is_refused_naming_it(tmp_path: Path) -> None:
+    write_work_item(tmp_path, HALF)
+    held = tomllib.loads((tmp_path / FILE).read_text("utf-8"))
+    held["tasks"] = []
+    (tmp_path / FILE).write_text(tomli_w.dumps(held), encoding="utf-8")
+    with pytest.raises(WorkItemFileError, match=r"CH-0001\.toml holds no Chore"):
+        read_work_item(tmp_path, make_work_item_id(CHORE, 1))
+
+
 def test_a_file_of_another_kind_is_left_alone(tmp_path: Path) -> None:
     write_work_item(tmp_path, BARE)
     (tmp_path / "items" / "ER-0001.toml").write_text("not a chore", encoding="utf-8")

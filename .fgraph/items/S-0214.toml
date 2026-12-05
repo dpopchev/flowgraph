@@ -1,5 +1,5 @@
 id = "S-0214"
-state = "backlog"
+state = "completed"
 title = "Raise the live lines of the record that fgraph graph joins to the files they govern and the Tasks that name them from none to every one"
 description = "Filed on the word of the developer of 2026-12-04 (all) on the suggestions for the direction Graph Query Indexing of Invariants: the rules become part of the graph, so a tool reads rule -> file -> Task -> work item in one document instead of fgraph about per file and git."
 about = [
@@ -9,6 +9,15 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-04 18:36:11+00:00
+started = 2026-12-05 06:36:50+00:00
+completed = 2026-12-05 07:02:43+00:00
+agent = "sonnet-s0214"
+commit = "5d869a9e"
+
+[verified]
+answer = "yes"
+text = "Run on main at 31e4e43f (after the landing 5d869a9e) on 2026-12-05 by subagent sonnet-s0214 in a throwaway record (a Story S-0001 about gate, its Task T-0001 with output 'changed: src/gate.py holds the gate', a standing decision S-0001#1 governing src/gate.py): fgraph graph exited 0 and held the node {id S-0001#1, kind line, title 'the gate runs first', bucket null}, the node {id src/gate.py, kind file}, the edges governs S-0001#1 -> src/gate.py, names T-0001 -> src/gate.py and task of T-0001 -> S-0001, so the walk S-0001#1 -governs-> src/gate.py <-names- T-0001 -task of-> S-0001 reaches the work item. Against fgraph graph of 5d869a9e^1 on the same record: top-level keys nodes, edges, knowledge in both; every node keeps id, kind, title, bucket (a Task its state); each knowledge entry keeps about, governs, item, kind, noted, text and gains ref."
+on = 2026-12-05 07:03:41+00:00
 
 [criterion]
 given = "a record with a live standing line that governs src/gate.py and a Task whose expected output names src/gate.py"
@@ -17,33 +26,57 @@ then = "the graph holds a node of the line, a node of the file, an edge governs 
 
 [[tasks]]
 id = "T-1131"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_graph_rules.py -> failing on the criterion of S-0214"
 description = "One new file, no source change: tests/functional/test_graph_rules.py. Model it on tests/functional/test_graph_json.py (its Outcome, fgraph helper and NOW, run() through open_files on tmp_path, no git); pytestmark = pytest.mark.functional; one assert per test; XFAIL = pytest.mark.xfail(strict=True, reason='S-0214: the graph holds no line, no file and no governs or names edge'). Record: a Story, a Task of it with --output 'changed: src/gate.py holds the gate' , a standing decision --governs src/gate.py --about gate (after add term gate), a decision --governs src/old.py superseded by a later line that governs only src/gate.py. Red: (1) a node with kind line and the ref of the live line; (2) a node with kind file and id src/gate.py; (3) no node src/old.py; (4) the edge governs from the ref to src/gate.py; (5) the edge names from T-0001 to src/gate.py; (6) walking the edges of the document from the ref by governs, names and task of reaches S-0001; (7) every knowledge entry has the key ref and the line's is its ref. Guards, not marked, passing before and after: every node has the keys id, kind, title, bucket (and a Task also state), the knowledge entries keep their six keys, a record with no line that governs prints no node of kind line or file. Red is seen first with --runxfail before the source exists. Out of bounds: every file but this one."
 check = "uv run pytest tests/functional/test_graph_rules.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_graph_rules.py"
 expected_output = "created: tests/functional/test_graph_rules.py states that fgraph graph holds a node of kind line for the live line that governs src/gate.py, a node of kind file for src/gate.py, the edge governs from the ref to the path and the edge names from the Task to the path, that following governs, names and task of from the ref reaches the work item, that a line a later line supersedes gives no node, that each knowledge entry holds a ref, and that every node still holds its four keys and the two runs print the same bytes; each red test carries a strict xfail naming S-0214"
 created = 2026-12-04 18:36:12+00:00
+started = 2026-12-05 06:37:09+00:00
+completed = 2026-12-05 06:39:07+00:00
+commit = "61e7f0573f5f8bf9cb72a049ffd74922306d5933"
 
 [[tasks]]
 id = "T-1132"
-state = "backlog"
+state = "completed"
 title = "Add src/flowgraph/graph/rules.py and wire it into the document of fgraph graph -> the live lines, the files they govern and the Tasks that name them joined in the graph"
 description = "Three files of source, one of test. Red first: the unit file fails on the missing module, then a typed stub, then the code. (1) src/flowgraph/graph/rules.py (new, about 70 lines): rule_parts(entries: Sequence[KnowledgeEntry], rows: Mapping[WorkItemId, WorkItemRow]) -> tuple[list[Node], list[Edge]], pure: for each entry with a ref and a governs, a node (ref, 'line', text, None) and per path an edge ('governs', ref, path); a node (path, 'file', path, None) once per distinct path; for each Task of each row, each path of the governed ones that named_paths of flowgraph.brief.model returns for [task] gives an edge ('names', task.id, path). rules.py does not import graph/view.py (view.py imports rules.py, so the other way would close a module cycle): it writes the node as dict[str, str | None] and the edge as tuple[str, str, str], the same shapes as Node and Edge. The live entries are live_entries(collected(store)) of across/knowledge_list.py, read once in graph_text; no second statement of live. (2) src/flowgraph/graph/view.py (174 lines): EDGES += ('governs', 'names'); _line adds 'ref': entry.ref or None as its last key; graph_text appends rule_parts to nodes and edges (rows from rows_by_id(store)); update the module docstring in one sentence. (3) tests/graph/test_rule_parts.py (new, pytestmark = pytest.mark.model, one assert each): the node, the file node once for two lines on one path, the governs edge, the names edge, no edge for a Task that names nothing, none for an entry with no governs, none for an entry with no ref. Say wc -l of view.py and rules.py after. Out of bounds: src/flowgraph/graph/read.py, nodes_and_edges, every other module and test."
 check = "test -f tests/graph/test_rule_parts.py && uv run pytest tests/graph tests/relation tests/functional/test_graph_rules.py tests/functional/test_graph_json.py tests/functional/test_graph_task_state.py tests/test_subpackage_imports.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_graph_rules.py && grep -q 'rule_parts' src/flowgraph/graph/view.py && make lines && uv run pyright"
 expected_output = "created: src/flowgraph/graph/rules.py holds rule_parts(entries, rows), the nodes of kind line and file and the edges governs and names of the live lines that govern, and tests/graph/test_rule_parts.py states it; changed: EDGES of src/flowgraph/graph/view.py lists governs and names after about, _line writes ref, and graph_text adds rule_parts of the live entries to the nodes and edges it prints, the nodes still sorted by id; nodes_and_edges is as it was; no xfail mark is left in tests/functional/test_graph_rules.py; every key of the document before is kept"
 created = 2026-12-04 18:36:13+00:00
+started = 2026-12-05 06:39:08+00:00
+completed = 2026-12-05 06:43:31+00:00
+commit = "dce03768b95a46e3e1a0f1bca00bea9f3b7d47f4"
 
 [[tasks]]
 id = "T-1133"
-state = "backlog"
+state = "completed"
 title = "Update docs/domain-model.md and docs/reference.md -> the lines, files, governs and names of fgraph graph described"
 description = "Change docs/domain-model.md and docs/reference.md only; find each passage by grep, never by line number: in docs/domain-model.md grep -n 'fgraph graph. is a view of the whole record' and edit its three lists (nodes, edges, knowledge); in docs/reference.md grep -n 'fgraph graph. exports the whole record' and the jq example 'select(.kind == \"about\"'. Keep the four phrases the check greps whole on a line. Read src/flowgraph/graph/rules.py and view.py first and write what they hold. State that only live lines give nodes and edges, that names is read by the rule of the brief, and that the existing about edges are still from items alone. Plain ASCII. Out of bounds: every other file."
 check = "grep -q 'the edge kinds governs and names' docs/domain-model.md && grep -q 'a node of kind line' docs/domain-model.md && grep -q 'fgraph about FILE --through' docs/domain-model.md && grep -q 'select(.kind == \"governs\")' docs/reference.md"
 expected_output = "changed: docs/domain-model.md, in its passage on fgraph graph, lists the node kinds line and file, the edge kinds governs and names, the key ref of a knowledge entry and says the terms a file's rules reach are read with fgraph about FILE --through; docs/reference.md, in its passage on fgraph graph, says the same with a jq line from a rule to its work item (S-0214)"
 created = 2026-12-04 18:36:14+00:00
+started = 2026-12-05 06:43:32+00:00
+completed = 2026-12-05 07:02:19+00:00
+commit = "d8c8f027a0a301dfd8ff2f49f504c00da6fcd84a"
 
 [[knowledge]]
 kind = "finding"
 text = "First-draft Tasks T-1131, T-1132, T-1133, drafted with the Story on 2026-12-04 by read-only subagent sonnet-s0212 on the word of the developer of 2026-12-04 (all), filed as drafted and not reviewed: reviewed before the lane of S-0214 starts. What the drafter found on main first (file): Read src/flowgraph/graph/view.py (174 lines: _node keeps four keys, EDGES lists nine kinds, _line writes six keys per knowledge entry, nodes_and_edges is shared with check_relations in graph/read.py) and graph/read.py (check_relations reads edges from nodes_and_edges and refuses an edge whose end is wrong or whose start has no file, so a new kind must not enter nodes_and_edges). Ran on main: fgraph graph has no file node and no edge to or from a knowledge line. about/through.py (_rules) computes the rule of a file, terms_reached of across/term_reach.py the terms through is a and part of. Assumptions of the draft, each for the developer to keep or change: (1) Shape, the thinnest that keeps every key: a node of kind line (id the ref, title the text, bucket null, four keys as every node) for each live line with a ref that governs at least one path; a node of kind file (id and title the path as the line keeps it, bucket null) for each distinct path those lines govern; edge kinds governs (line to path) and names (Task to path), appended after about in EDGES so the order of the old kinds is unchanged; each knowledge entry gains one key, ref (null for the decision of a Spike), the join between the list and the nodes. (2) Only live lines (live_entries) give nodes: a superseded line that governs src/old.py gives no node and no edge, as fgraph about --through lists the live lines alone; the knowledge list still holds every line. (3) names is read by the rule the brief already reads, named_paths of brief/model.py (a path stands whole in the title, expected output or description of a Task, up to Out of bounds:), over the Tasks of every work item, so the graph needs no git; it is the same rule fgraph about REF --through uses for started on. (4) Terms are not restated: the graph does not compute what a rule reaches. It adds no about edge from a line (the existing about edges stay from items only, so jq on kind about and to a term still lists items), and says that the terms a file's rules reach are what fgraph about FILE --through gives (terms_reached of across/term_reach.py, the rule of is a and part of); the entries of knowledge already hold about, so a reader joins a line to its terms by its ref. (5) The new kinds are added in the document of fgraph graph only: nodes_and_edges stays as it is, so check_relations (graph/read.py) neither sees nor checks them. (6) Depends on the Story of G4 for a folder: with G4 a line that governs src/pkg gets a file node src/pkg and a names edge from a Task that names src/pkg/module.py (named_paths reads the folder rule); without G4 only a path named exactly. Order G4 before G3 if both are taken. (7) graph/view.py is at 174 of 250 lines and about 185 after; the new module graph/rules.py about 70; graph imports brief (as about already does); brief does not import graph, so no cycle; tests/test_subpackage_imports.py is the check. (8) docs/domain-model.md and docs/reference.md are also edited by S-0197, S-0203, S-0211 (textual merge only). Remark of the coordinator at the filing: the coordinator read the Story, the assumptions, the titles and the checks, not each description. It reads a folder only after the Story of the folders lands (filed just above it in the Backlog); no depends_on is written, a relation being the word of the developer."
 noted = 2026-12-04 18:36:14+00:00
 mark = "open"
+
+[[progress]]
+text = "red: exit 1 (--runxfail: 7 failed, 5 passed)"
+noted = 2026-12-05 06:38:50+00:00
+task = "T-1131"
+
+[[progress]]
+text = "red: exit 1 (tests/graph/test_rule_parts.py: collection error, no flowgraph.graph.rules)"
+noted = 2026-12-05 06:39:36+00:00
+task = "T-1132"
+
+[[progress]]
+text = "red: exit 1 (check run on the HEAD docs before the edit: no 'the edge kinds governs and names')"
+noted = 2026-12-05 06:44:31+00:00
+task = "T-1133"

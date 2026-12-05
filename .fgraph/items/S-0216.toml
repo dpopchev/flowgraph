@@ -1,5 +1,5 @@
 id = "S-0216"
-state = "backlog"
+state = "completed"
 title = "Raise the terms of a record that fgraph can remove from none to every one nothing is about, by fgraph remove NAME --reason TEXT"
 description = "filed on the word of the developer of 2026-12-04 (all) on the suggestions for the direction Per-Project Knowledge and Ontology; it is for a term added by mistake, or the leftover of a probe, that a record cannot shed today: nothing removes a term, and a term the record names stays whatever the word became."
 about = [
@@ -8,6 +8,15 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-04 18:36:22+00:00
+started = 2026-12-05 06:23:27+00:00
+completed = 2026-12-05 06:48:37+00:00
+agent = "sonnet-s0216"
+commit = "c1a0199b"
+
+[verified]
+answer = "yes"
+text = "Run on main at 1ac15142 (after the landing c1a0199b) on 2026-12-05 by subagent sonnet-s0216 in a throwaway git repository (identity from the environment): with terms widget and gadget and a Story about gadget, fgraph remove widget --reason 'a word nothing uses' printed 'removed widget', exit 0; fgraph terms then listed 'project (1)' with gadget alone; fgraph show widget exited 2 with 'fgraph: error: no term 'widget' in the record'; git log -1 gave 'chore: remove term widget: a word nothing uses in the record' and git show --stat HEAD '.fgraph/terms/widget.toml | 3 ---', one file changed. Beside it: fgraph remove gadget --reason x exited 2 with 'fgraph: error: gadget cannot be removed: S-0001 is about it', the file kept, the tree clean."
+on = 2026-12-05 06:49:42+00:00
 
 [criterion]
 given = "a record that holds the term widget, which no work item, Feature or knowledge line is about, which no other term names with is-a or part-of and which is no term of the process"
@@ -16,30 +25,39 @@ then = "fgraph prints `removed widget`, fgraph terms no longer lists it, fgraph 
 
 [[tasks]]
 id = "T-1137"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_remove_term.py, failing on the criterion of S-0216: fgraph remove NAME --reason TEXT takes out a term nothing names and refuses one that is named"
 description = "One new file, no source change. Models: tests/functional/test_relate_terms.py (fgraph helper through run on real files in tmp_path, err collected) for the removal and its refusals, and tests/functional/test_term_commit.py (the real git repository helper and its identity from the environment) for the commit; copy how it sets git up. pytestmark = pytest.mark.functional; one assert per test; XFAIL = pytest.mark.xfail(strict=True, reason='S-0216: fgraph remove takes no term'). The refusal lines the tests expect (last line of stderr): `fgraph: error: widget cannot be removed: S-0001 is about it`; `fgraph: error: widget cannot be removed: a knowledge line of S-0001 is about it`; `fgraph: error: gadget cannot be removed: widget is part-of it` (and `is-a`); `fgraph: error: story cannot be removed: it is a term of the process`; `fgraph: error: widget is a term: it is removed with --reason alone` for --superseded-by; and the existing `a remove takes --reason or --superseded-by, or both` stays for no reason (its text is read, not changed; if it differs, write the line fgraph prints and say so). Fixtures: the item is a Story added with --about widget, the knowledge line a `fgraph note S-0001 --finding x --about widget`, the process term `add term story` (story is in PROCESS). The red is seen first by running the file: every test xfails with `no Story, Upkeep, Bug, Spike, Task or Feature id` and exits 0; with the marks removed they fail on that refusal. Out of bounds: every file but this one."
 check = "uv run pytest tests/functional/test_remove_term.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_remove_term.py"
 expected_output = "created: tests/functional/test_remove_term.py states that after `fgraph add term widget --means ...`, `fgraph remove widget --reason gone` exits 0 and prints `removed widget`, that fgraph terms no longer lists widget, that fgraph show widget exits 2 with `no term 'widget' in the record`, that .fgraph/terms/widget.toml is gone, and that its commit in a git repository is `chore: remove term widget: gone in the record`; and that it exits 2, writes nothing and keeps the file for a term an item is about, a term a knowledge line is about, a term another term names with is-a or part-of, a term of the process and a call with --superseded-by or with no --reason; each red test carries a strict xfail naming S-0216"
 created = 2026-12-04 18:36:23+00:00
+started = 2026-12-05 06:23:49+00:00
+completed = 2026-12-05 06:25:21+00:00
+commit = "41ce0ddf94a9e7ca689c54f99e768124970ce1ee"
 
 [[tasks]]
 id = "T-1138"
-state = "backlog"
+state = "completed"
 title = "Add src/flowgraph/across/term_remove.py -- remove_term_item -- and delete_term of the term store, so fgraph remove takes a term by its name, removing the marks of tests/functional/test_remove_term.py"
 description = "Red first for each unit file: seen failing on the missing module or name, then a typed stub, then the code. (1) src/flowgraph/term/model.py (192 lines, about +8): delete_term(record, name) adapter, unlinks term_file(record, name) and raises TermNotFoundError when it is not there; exported in src/flowgraph/term/__init__.py; test tests/term/test_term_delete.py (new, edge on tmp_path, pytestmark = pytest.mark.edge): the file is gone, the name is no longer in read_term_names, a missing term raises. (2) src/flowgraph/store/term_store.py (new): move TermStore, NoTermStoreError, _hold_no_term, _take_no_term and NO_TERMS out of src/flowgraph/store/store.py, re-imported there so store.py falls from 243 lines; add `delete_term: Callable[[str], None]` to TermStore (the NO_TERMS one raises TermNotFoundError); in open_files wire delete_term as: journal = noted(journal, term_file(record, name)); delete_term(record, name), as save_term does, so the commit holds the deletion and a refused commit restores the file (src/flowgraph/record/journal.py already restores a file whose content was noted). Check `wc -l` of store.py and term_store.py; both stay under 250. (3) src/flowgraph/development/scope.py (243 lines, adds about 7: tight, check wc -l; if over 250, move `_alone` and the save wrappers of terms to a new module): a delete_term wrapper beside save_term, refused when find_scope() names a work item: `NAME is not removed here: ...` through OutOfScopeError, wired with replace(store.terms, ...); a test in tests/development (grep the one that holds save_term of a term for its place). (4) src/flowgraph/across/term_remove.py (new, about 60 lines): remove_term_item(name, reason, store) loads the term (TermNotFoundError), refuses with ProcessTermError when term_of(name) is TermOf.PROCESS, builds term_shown(name, store) from flowgraph.across.term_item and refuses with TermNamedError, first cause only and in this order: an item in .items (`NAME cannot be removed: S-0001 is about it`), a knowledge line in .knowledge, a term in .kinds or .parts (`NAME cannot be removed: OTHER is part-of it` / is-a), then calls store.terms.delete_term(name) and returns Written(f'removed {name}\\n', MESSAGE.format(f'remove term {name}: {reason}')); tests/term/test_term_remove.py (new, pytestmark = pytest.mark.model-or-edge as the files of tests/term use; one assert each): removes a free term, refuses each of the four named causes with its text, saves nothing on a refusal (fake store whose delete_term records). (5) src/flowgraph/command/remove.py (152 lines, about +8): remove_named handles a term first: when is_term_name(item) and id_spelled(item) == item (the test add_term_item uses), `--superseded-by` raises RelationError(f'{item} is a term: it is removed with --reason alone'), and the reason is as for a Task, then remove_term_item; every other id is read as before. Its docstring names the term. (6) src/flowgraph/parser/refusals.py (197 lines, +2): TermNamedError and ProcessTermError in the REFUSED tuple, so the command line writes them as usage errors with exit 2. (7) src/flowgraph/parser/item_commands.py and src/flowgraph/mcp/planning.py: the help of remove and the description of the tool remove say `or a term`; tests/parser/test_help.py and tests/mcp/planning hold the old text, change them. Delete the XFAIL marks of tests/functional/test_remove_term.py. The docstring of src/flowgraph/term/model.py (`it is added and then it stands`) is updated. Out of bounds: src/flowgraph/parser/command.py (249 of 250 lines), src/flowgraph/parser/checks.py (check_remove_on_main already leaves a text that is no work item id to remove), src/flowgraph/across/term_document.py, mcp/terms.py, parser/views.py, every other file."
 check = "uv run pytest tests/term tests/functional/test_remove_term.py tests/functional/test_term_worktree.py tests/functional/test_term_commit.py tests/mcp/planning tests/parser/test_help.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_remove_term.py && make lines && uv run pyright"
 expected_output = "created: src/flowgraph/across/term_remove.py holds remove_term_item(name, reason, store) -> Written and the refusals TermNamedError and ProcessTermError; src/flowgraph/store/term_store.py holds TermStore (with delete_term), NO_TERMS and NoTermStoreError, moved out of store.py; changed: src/flowgraph/term/model.py (delete_term adapter), src/flowgraph/store/store.py, src/flowgraph/development/scope.py (a term is removed on main alone), src/flowgraph/command/remove.py (remove_named takes a term name), src/flowgraph/parser/refusals.py, src/flowgraph/parser/item_commands.py and src/flowgraph/mcp/planning.py (help and tool text); no xfail mark is left in tests/functional/test_remove_term.py"
 created = 2026-12-04 18:36:24+00:00
+started = 2026-12-05 06:25:23+00:00
+completed = 2026-12-05 06:31:54+00:00
+commit = "309774aa31be558ecc114fd71a31a89884862b64"
 
 [[tasks]]
 id = "T-1139"
-state = "backlog"
+state = "completed"
 title = "Say in docs/reference.md, docs/domain-model.md and docs/agents.md that fgraph remove takes a term -> the passages state the removal of S-0216"
 description = "Change docs/reference.md, docs/domain-model.md and docs/agents.md only; find each passage by grep ('fgraph add term gate' in reference.md, '## Terms' in domain-model.md, 'mcp__fgraph__remove' in agents.md), never by line number; one short paragraph or one line each, plain ASCII, the phrases of the check whole. Say the removal is a write on main alone like the add, that its commit is `chore: remove term NAME: REASON in the record`, and that a term nothing names is the only one removed (a knowledge line is never removed, so a term a line is about stays). Out of bounds: README.md, every other file."
 check = "grep -q 'fgraph remove NAME --reason' docs/reference.md && grep -q 'a term is removed' docs/domain-model.md && ! grep -q 'It is added and then it stands.' docs/domain-model.md && grep -q 'or a term' docs/agents.md"
 expected_output = "changed: docs/domain-model.md, in its section Terms, no longer says `It is added and then it stands` alone but that a term is removed by fgraph remove NAME --reason, its file deleted and git keeping the history, refused for a term an item or a knowledge line is about, a term another term names and a term of the process (S-0216); docs/reference.md, in its passage on fgraph add term and relate, gives the command with its refusals; docs/agents.md, in its line of the tool remove, says it takes a term name too"
 created = 2026-12-04 18:36:25+00:00
+started = 2026-12-05 06:31:57+00:00
+completed = 2026-12-05 06:48:12+00:00
+commit = "040614dc56c3d9dc11bdbc886e8437ffa35a0b4d"
 
 [[knowledge]]
 kind = "finding"
@@ -52,3 +70,23 @@ kind = "decision"
 text = "The developer decided on 2026-12-04 (agree, open point 2): the removal of a term stays as drafted -- refused while any item, whatever its bucket, or any knowledge line is about the term -- so no about is left naming a term the record does not hold. The term greeting therefore stays: the removed Story S-0208 and a line of S-0001 are about it, and a line is never removed."
 noted = 2026-12-04 20:01:33+00:00
 mark = "standing"
+
+[[knowledge]]
+kind = "deviation"
+text = "From the hand-back of lane sonnet-s0216 on 2026-12-05, kept by the coordinator at the landing c1a0199b: (1) the three tests of the scope wrapper delete_term sit in tests/term/test_term_remove.py, not in tests/development as T-1138 said, since tests/development/scope/test_scope.py is not named and fgraph commit refused it; they were written after the code, not seen red first. (2) TermStore.delete_term has a default that raises TermNotFoundError, so the positional TermStore(a, b, c) of existing tests stand. (3) The is-a refusal reads 'gadget cannot be removed: widget is-a it', worded by the lane after the part-of one. (4) The help of the ID argument of remove and the tool description of remove say a term; the menu summary of remove does not, since tests/functional/test_command_help.py:183 holds it and is not named (T-1138 named tests/parser/test_help.py and tests/mcp/planning, which hold no such text); filed apart as a Bug. (5) A blank --reason for a term is refused with EmptyPartError, as for a Task. Line counts after: scope.py 249, store.py 225, term_store.py 35, term_remove.py 45."
+noted = 2026-12-05 06:48:57+00:00
+
+[[progress]]
+text = "red: exit 4 (the file did not exist; unmarked, 13 tests fail on 'no Story, Upkeep, ... id')"
+noted = 2026-12-05 06:24:50+00:00
+task = "T-1137"
+
+[[progress]]
+text = "red: exit 2 (tests/term/test_term_delete.py and test_term_remove.py failed at collection on the missing delete_term and across.term_remove; the check fails on `! grep -q xfail`)"
+noted = 2026-12-05 06:29:09+00:00
+task = "T-1138"
+
+[[progress]]
+text = "red: exit 1 (no 'fgraph remove NAME --reason' in docs/reference.md)"
+noted = 2026-12-05 06:48:02+00:00
+task = "T-1139"

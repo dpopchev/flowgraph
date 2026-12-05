@@ -9,6 +9,7 @@ from flowgraph.across.knowledge_supersede import LineRefError
 from flowgraph.across.relation_depends import StartWaitsError
 from flowgraph.across.term_document import TermsFormatError
 from flowgraph.across.term_item import TermExistsError
+from flowgraph.across.term_remove import ProcessTermError, TermNamedError
 from flowgraph.brief.document import BriefFormatError
 from flowgraph.brief.not_named import NotNamedError
 from flowgraph.brief.path_scope import PathScopeError
@@ -196,4 +197,6 @@ REFUSED = (
     TermMismatchError,
     TermNotFoundError,
     TermExistsError,
+    TermNamedError,
+    ProcessTermError,
 )

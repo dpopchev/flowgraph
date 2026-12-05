@@ -57,7 +57,17 @@ from flowgraph.task.model import (
     task_state_name,
 )
 from flowgraph.task.moves import blocked, completed, removed, started, unblocked
-from flowgraph.task.refusal import Move, completed_already, in_backlog, refused, unblock_first
+from flowgraph.task.refusal import (
+    Move,
+    completed_already,
+    in_backlog,
+    is_blocked,
+    not_blocked,
+    refused,
+    started_already,
+    task_removed,
+    unblock_first,
+)
 
 __all__ = [
     "NO_CHECK",
@@ -100,21 +110,25 @@ __all__ = [
     "completed_already",
     "completed_among",
     "in_backlog",
+    "is_blocked",
     "is_guard",
     "make_check",
     "make_started_tasks",
     "make_task",
     "make_task_id",
     "next_task_id",
+    "not_blocked",
     "parse_task_id",
     "refused",
     "removed",
     "removed_among",
     "row_of",
     "started",
+    "started_already",
     "started_among",
     "task_id_text",
     "task_of",
+    "task_removed",
     "task_state_name",
     "unblock_first",
     "unblocked",

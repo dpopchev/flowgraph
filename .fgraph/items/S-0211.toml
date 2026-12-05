@@ -13,6 +13,11 @@ agent = "sonnet-s0211"
 commit = "84e8e422"
 amends = "S-0187"
 
+[verified]
+answer = "yes"
+text = "Run on main at 37f9f69b (after the landing of S-0211) on 2026-12-05 by subagent sonnet-s0211 in a throwaway record holding the terms invoice and credit-note (credit-note is-a invoice): fgraph terms --format json exited 0 and printed a JSON list, credit-note then invoice, each with name, means, is_a and part_of (credit-note: is_a [\"invoice\"], means 'an invoice that refunds an earlier one'; invoice: is_a [], means 'a bill issued to a customer for goods or services'); in an empty record it printed []; the MCP tool terms answered byte-identical text to the CLI (cmp EQUAL). make check on main (at 95aa259a by its end): 7023 passed in 1116.70s, [DONE] all checks passed, make-exit 0."
+on = 2026-12-05 06:33:53+00:00
+
 [criterion]
 given = "a record holding the term invoice and the term credit-note, credit-note is-a invoice, and fgraph mcp served"
 when = "a session calls the tool terms, or runs fgraph terms --format json"

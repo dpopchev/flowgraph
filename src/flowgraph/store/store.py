@@ -36,6 +36,7 @@ from flowgraph.record.journal import Change, changed_files, noted, restore
 from flowgraph.record.location import ITEMS
 from flowgraph.record.parse_memo import Parse
 from flowgraph.spike import SPIKE
+from flowgraph.store.inbox import FindInbox, read_inbox
 from flowgraph.store.queue import LoadQueue, Queue, SaveQueue
 from flowgraph.store.queue_file import QUEUE, read_queue, write_queue
 from flowgraph.store.term_store import NO_TERMS, TermStore
@@ -149,6 +150,7 @@ class Store:
     save_settings: SaveSettings = _take_no_settings
     load_written: LoadWorkItem | None = None
     holds_record: HoldsRecord = _holds_any
+    find_inbox: FindInbox = list
 
 
 # The store of the record in that directory.
@@ -222,4 +224,5 @@ def open_files(record: Path, parse: Parse = tomllib.loads) -> Store:
         load_settings=partial(read_settings, record),
         save_settings=save_settings,
         holds_record=partial(holds_files, record),
+        find_inbox=partial(read_inbox, record),
     )

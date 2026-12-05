@@ -1,0 +1,14 @@
+id = "B-0092"
+state = "backlog"
+title = "Cut the setup errors of tests/functional/test_land_pull_request.py under a loaded machine from one in a run to none"
+description = "Filed on 2026-12-05 by the coordinator from the hand-back of U-0060. Not traced: whether the fixture ready waits on a worktree a pull-request landing makes in the background, or a race between parallel runs. Its Tasks are written when it is ordered."
+about = [
+    "landing",
+]
+complexity = "low"
+created = 2026-12-05 08:31:46+00:00
+filed_during = "U-0060"
+
+[criterion]
+observed = "on 2026-12-05 the gate make check of U-0060 (three make check runs on the machine at once, 26 minutes) ended 7185 passed, 1 error: TestALandingThroughAPullRequest::test_the_branch_and_its_worktree_stay errored at setup with FileNotFoundError at tests/functional/test_land_pull_request.py:123 (ready) for .../project.worktrees/S-0001-raise-the-stories-fgraph/work.txt; the file alone then passed three times (14 passed each) and the gate passed on its rerun (7186 passed), with the same edits, which import no name that test reads (lane haiku-u0060)"
+expected = "the test passes on every run of make check, the machine loaded or not"

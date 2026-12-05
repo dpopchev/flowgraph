@@ -24,3 +24,13 @@ about = [
     "release",
     "configuration",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Open, not answered by the developer on 2026-12-05: (1) the developer's list tags at every completed work item, while rules/planning.md of ~/.claude releases main by a tag on the word of the developer, never by a merge; the plan keeps the word of the developer (S-0220's When is fgraph release) and delivery.tag = close stays the per-landing way. (2) Whether a tag made by a landing (delivery.tag feature-close or close) runs delivery.bump too: S-0123#2 says a tag made by a landing bumps no version, and S-0220 leaves that as it is. (3) The order of B-0093, B-0095 and B-0098 before this Feature, proposed because they weaken the record step, was not agreed; the Backlog is not reordered."
+noted = 2026-12-05 15:41:53+00:00
+mark = "open"
+about = [
+    "delivery",
+    "release",
+]

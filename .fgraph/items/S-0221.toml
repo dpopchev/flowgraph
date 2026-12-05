@@ -65,3 +65,13 @@ description = "Files: new tests/functional/test_install.py (pytestmark functiona
 check = "uv run pytest tests/functional/test_install.py -q -p no:cacheprovider && grep -q 'delivery.install' docs/reference.md && grep -q 'delivery.install' docs/domain-model.md && grep -q 'delivery.install' README.md"
 expected_output = "created: tests/functional/test_install.py, which proves the Then of S-0221 on a throwaway repository whose delivery.install is printf installed >> INSTALLED at the top of main; changed: docs/reference.md, docs/domain-model.md and README.md describe delivery.install: where it runs in a landing and in a release, the line printed, the loud failure that undoes nothing, the progress line, and that the key is held"
 created = 2026-12-05 15:50:07+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "First-draft Tasks T-1169 to T-1173, drafted on 2026-12-05 by read-only subagent sonnet-f0044 and filed by the coordinator, not yet read by the developer. Choices of the draft the criterion does not state, open until the developer reads them: (1) A landing keeps the progress line installed: COMMAND on the landed work item, in a commit chore: note the install of ID, because nothing else stores that the install ran and S-0222 reads it; a release keeps no line, since it holds many work items. (2) The coordinator moved the install of a landing before the last push of main, where the draft had it after: the Then says the command runs last, and the draft's order left the commit of the progress line local under delivery.push; so the install is the last step of done and the push after it carries the record alone. If the developer reads last as after every push, T-1171 changes before the Story starts. (3) A failing install exits 2 with the lines of the landing or of the release kept and a warning on the error output, and undoes nothing. (4) A landing through a pull request that only publishes its branch runs no install. (5) delivery.install is a key config_set of the MCP server refuses."
+noted = 2026-12-05 15:51:16+00:00
+mark = "open"
+about = [
+    "delivery",
+    "landing",
+]

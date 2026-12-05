@@ -81,7 +81,9 @@ def test_a_feature_of_the_backlog_is_listed_with_its_work_items_in_brackets(
 
 
 @pytest.mark.parametrize("argv", [STATUS, WATCH])
-def test_no_line_of_a_feature_of_the_backlog_shows_progress(tmp_path: Path, argv: list[str]) -> None:
+def test_no_line_of_a_feature_of_the_backlog_shows_progress(
+    tmp_path: Path, argv: list[str]
+) -> None:
     listed = after(tmp_path, RECORD, argv)
     assert "0/2 W" not in listed.out
 

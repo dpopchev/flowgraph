@@ -70,6 +70,11 @@ text = "Lane haiku-b0074 found on 2026-12-05 that T-1031 names src/flowgraph/rel
 noted = 2026-12-05 09:29:06+00:00
 mark = "open"
 
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-05 (replace): T-1031 is removed, its check naming src/flowgraph/relation/read.py, which b337a524 (U-0019) moved to src/flowgraph/graph/read.py; T-1156 holds the same work at the moved path, tests/graph added to its check beside tests/relation; the grep in the description of T-1032 moves the same way."
+noted = 2026-12-05 09:33:00+00:00
+
 [[progress]]
 text = "red: exit 1 (status, show, knowledge, brief, write: exit 0 against 2 under --runxfail)"
 noted = 2026-12-05 09:27:50+00:00

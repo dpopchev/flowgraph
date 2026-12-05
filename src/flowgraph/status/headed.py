@@ -1,4 +1,4 @@
-"""The heading of a bucket: its word and its count, and for In Progress under a limit the started."""
+"""The heading of a bucket: its word and count; In Progress under a limit, the started."""
 
 from collections.abc import Iterable
 from dataclasses import dataclass

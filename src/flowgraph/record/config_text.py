@@ -1,0 +1,68 @@
+"""The text of a config.toml: every key of the configuration, the unset ones commented out.
+
+The one template of the file: fgraph init, fgraph config set and fgraph config unset write the
+settings through it. A key that is set is written with its value under the line saying what it
+is for; every other is its default, commented out under that line, and `none` for a key with no
+default. A table header is a comment while no key of its table is set.
+"""
+
+from collections.abc import Mapping
+
+import tomli_w
+
+from flowgraph.record.config_file import ConfigFile
+
+# The words of a key with no default.
+_UNSET = "; none until set with fgraph config set"
+
+# What each key is for, by its dotted name; a key of the configuration with no line here is a gap.
+PURPOSE: Mapping[str, str] = {
+    "git.commit": "Commit each write of the record; the development needs it.",
+    "development.enabled": "Turn the development on: a branch and a worktree per work item.",
+    "development.parallel": f"The most work items started at once{_UNSET}.",
+    "development.merge": "How a landing merges: merge-commit, squash, fast-forward, pull-request.",
+    "development.gate": f"The command line a landing runs before main moves{_UNSET}.",
+    "development.driver": "Who drives the development: developer or agent.",
+    "development.mode": "Where a work item is developed: branch, or trunk (one started item).",
+    "development.branch_max": f"The age, as 1d, a branch passes before status says so{_UNSET}.",
+    "development.approver": "Who approves a landing: agent, or developer (fgraph land --approved).",
+    "delivery.push": "Push main once a landing is whole.",
+    "delivery.tag": "Tag main with its version at feature-close, close, or never (none).",
+    "limits.started": f"The most work items started{_UNSET}.",
+    "limits.agent": f"The most work items an agent holds{_UNSET}.",
+    "archive.board": f"The path of the .board/ of board 1 the record points at{_UNSET}.",
+    "status.backlog": "How many lines status lists of the backlog, or all.",
+    "status.in-progress": "How many lines status lists of the in-progress bucket, or all.",
+    "status.completed": "How many lines status lists of the completed bucket, or all.",
+    "status.removed": "How many lines status lists of the removed bucket, or all.",
+    "watch.buckets": "The buckets a frame of watch shows, separated by commas.",
+}
+
+
+def _line(key: str, value: object) -> str:
+    """The line `key = value` as TOML writes it, `none` for a value of none."""
+    return f"{key} = none" if value is None else tomli_w.dumps({key: value}).rstrip("\n")
+
+
+def _table(name: str, defaults: Mapping[str, object], held: Mapping[str, object]) -> str:
+    """The block of one table: its header, then each key under its purpose, set or commented."""
+    lines = [f"[{name}]" if held else f"# [{name}]"]
+    for key, default in defaults.items():
+        lines.append(f"# {PURPOSE[f'{name}.{key}']}")
+        lines.append(_line(key, held[key]) if key in held else f"# {_line(key, default)}")
+    lines.extend(_line(key, value) for key, value in held.items() if key not in defaults)
+    return "\n".join(lines) + "\n"
+
+
+def settings_text(settings: Mapping[str, Mapping[str, object]]) -> str:
+    """The text of the config.toml that writes the settings, every key of the configuration.
+
+    A key or table the configuration does not have is written after the known ones, uncommented
+    and with no line of purpose, so that reading the text back refuses it by name.
+    """
+    defaults = ConfigFile().model_dump(mode="json", by_alias=True)
+    blocks = [_table(name, keys, settings.get(name, {})) for name, keys in defaults.items()]
+    blocks.extend(
+        tomli_w.dumps({name: held}) for name, held in settings.items() if name not in defaults
+    )
+    return "\n".join(blocks)

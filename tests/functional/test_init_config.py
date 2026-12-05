@@ -22,9 +22,6 @@ CONFIG = Path(".fgraph") / "config.toml"
 SHOW = ["config", "show"]
 SET_BACKLOG = ["config", "set", "status.backlog", "3"]
 UNSET_BACKLOG = ["config", "unset", "status.backlog"]
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="S-0203: init, set and unset write the keys they set, not every key"
-)
 
 
 @dataclass(frozen=True)
@@ -127,12 +124,10 @@ def commented(key_line: str) -> str:
 
 
 class TestAfterInit:
-    @XFAIL
     @KEYS
     def test_holds_the_default_of_every_key_commented_out(self, text: str, key_line: str) -> None:
         assert commented(key_line) in text.splitlines()
 
-    @XFAIL
     @KEYS
     def test_says_what_each_key_is_for_on_the_line_above_its_default(
         self, text: str, key_line: str
@@ -141,7 +136,6 @@ class TestAfterInit:
         above = lines[lines.index(commented(key_line)) - 1]
         assert above.startswith("# ") and " = " not in above
 
-    @XFAIL
     def test_holds_no_line_that_is_not_a_comment(self, text: str) -> None:
         assert [line for line in text.splitlines() if line and not line.startswith("#")] == []
 
@@ -151,7 +145,6 @@ class TestAfterInit:
 
 
 class TestAfterSet:
-    @XFAIL
     def test_the_file_is_the_text_of_init_with_the_key_uncommented(
         self, text: str, after_set: tuple[str, list[str]]
     ) -> None:

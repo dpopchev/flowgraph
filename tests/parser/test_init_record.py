@@ -118,7 +118,7 @@ class TestInitOutsideAGitWorkTree:
         assert effects.made == [RECORD]
 
     def test_saves_a_config_at_the_defaults(self, effects: Effects) -> None:
-        assert effects.saved == [{"git": {"commit": True}, "development": {"enabled": False}}]
+        assert effects.saved == [{}]
 
     def test_commits_nothing(self, effects: Effects) -> None:
         assert effects.committed == []

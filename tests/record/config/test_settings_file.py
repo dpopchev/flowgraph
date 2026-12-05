@@ -1,5 +1,6 @@
 """The settings of a record: the keys its `config.toml` writes, read and written as that file."""
 
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -37,7 +38,9 @@ def test_the_settings_of_a_file_refused_name_its_path_and_the_key(tmp_path: Path
 
 def test_settings_are_written_as_a_table_per_layer(tmp_path: Path) -> None:
     write_settings(tmp_path, {"development": {"enabled": True}})
-    assert (tmp_path / FILE).read_text(encoding="utf-8") == ENABLED
+    assert tomllib.loads((tmp_path / FILE).read_text(encoding="utf-8")) == {
+        "development": {"enabled": True}
+    }
 
 
 def test_settings_read_back_whole(tmp_path: Path) -> None:

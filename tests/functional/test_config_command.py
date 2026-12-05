@@ -74,8 +74,11 @@ class TestTheDevelopmentEnabledSetOnARecordWithoutAConfigFile:
     def test_set_says_the_key_with_its_value_and_warns_of_nothing(self, enabled: Outcome) -> None:
         assert (enabled.out, enabled.err) == ("set development.enabled = true\n", "")
 
-    def test_the_config_file_holds_that_key_alone(self, enabled: Outcome, project: Path) -> None:
-        assert (project / CONFIG).read_text(encoding="utf-8") == "[development]\nenabled = true\n"
+    def test_the_config_file_holds_that_key_uncommented(
+        self, enabled: Outcome, project: Path
+    ) -> None:
+        held = tomllib.loads((project / CONFIG).read_text(encoding="utf-8"))
+        assert held == {"development": {"enabled": True}}
 
 
 def test_show_lists_every_key_at_its_default_on_a_record_without_a_config_file(

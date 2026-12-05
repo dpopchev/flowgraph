@@ -1,5 +1,5 @@
 id = "B-0066"
-state = "backlog"
+state = "completed"
 title = "Cut the comparisons of the Backlog order of two records filed with the same moves, in tests and in their comments, from every one to none"
 description = "Found by the lane sonnet-s0185 on 2026-12-01 while working T-0889: its functional test compares fgraph show of six items in place of the status of the whole record for this reason. Its Tasks are written when it is ordered."
 about = [
@@ -7,7 +7,19 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-01 20:35:01+00:00
+started = 2026-12-04 21:11:55+00:00
+completed = 2026-12-04 21:29:38+00:00
+agent = "haiku-b0066"
+commit = "c0ef4143"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-04 21:12:19+00:00, task = "T-1124" },
+]
 filed_during = "S-0185"
+
+[verified]
+answer = "yes"
+text = "Run on main at e8a4de0d (after the landing c0ef4143) on 2026-12-04 by subagent haiku-b0066: grep -n 'directory listing' tests/functional/test_mcp_planning.py found nothing (exit 1); the comment above ITEMS reads 'Each item the plan files is shown one by one and compared, never the status of the whole record, because created is kept to the second: two records filed with the same moves list their Backlog in an order that depends on where the seconds of created fall (B-0066).'; uv run pytest tests/functional/test_mcp_planning.py printed 39 passed."
+on = 2026-12-04 21:30:21+00:00
 
 [criterion]
 observed = "created is kept to the second, so two records filed with the same moves list their Backlog in an order that depends on where the seconds fall: the same five moves (add story, upkeep, feature, bug, story) listed S-0001, U-0001, B-0001, F-0001, S-0002 with no pause and S-0001, U-0001, F-0001, B-0001, S-0002 with 1.1 s between them (B-0066#1); items of one second are already one order, by kind and then number, never that of the listing of the directory"
@@ -15,12 +27,15 @@ expected = "no test compares the Backlog order of two records filed with the sam
 
 [[tasks]]
 id = "T-1124"
-state = "backlog"
+state = "completed"
 title = "Reword the comment of ITEMS in tests/functional/test_mcp_planning.py -> it names the seconds of created, not the directory listing, as why the plan is compared item by item"
 description = "Change tests/functional/test_mcp_planning.py only, and only the two comment lines above ITEMS (find them by grep -n 'directory listing' tests/functional/test_mcp_planning.py, never by line number; if it finds nothing, stop and say so). New words, two or three comment lines, plain ASCII, keep the words seconds of created whole on one line: the check greps them. Say: each item the plan files is shown one by one and compared, never the status of the whole record, because created is kept to the second, so two records filed with the same moves list their Backlog in an order that depends on where the seconds of created fall (B-0066); the order of one record is already kind then number within one second. No code, no assert, no test name changes: the test is a guard here, it passes before and after, and the check fails before only on the grep of the old words. README.md and docs promise no such order (docs/domain-model.md says the queue lists a work item added at one time by kind and number, which holds): they do not change. Out of bounds: every other line of the file, every other file."
 check = "! grep -q 'directory listing' tests/functional/test_mcp_planning.py && grep -q 'seconds of created' tests/functional/test_mcp_planning.py && uv run pytest tests/functional/test_mcp_planning.py -q -p no:cacheprovider"
 expected_output = "changed: tests/functional/test_mcp_planning.py, the comment above ITEMS, says that the plan of filed and twin is compared item by item because created is kept to the second, so the order of the Backlog of fgraph status of two records filed with the same moves depends on where the seconds fall (B-0066); the words directory listing are gone from the file; no assertion changes"
 created = 2026-12-04 18:07:29+00:00
+started = 2026-12-04 21:12:13+00:00
+completed = 2026-12-04 21:29:22+00:00
+commit = "d92b791004ef1ff035bfc6e895ad8150ecc52f2a"
 
 [[knowledge]]
 kind = "finding"

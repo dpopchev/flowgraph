@@ -5,11 +5,30 @@ of the configuration. goal and config show write nothing (READS of src/flowgraph
 The two actions of fgraph config a session needs are two tools, config_show and config_set, since
 the name of a tool is one word; fgraph config unset is not served (the criterion of S-0186 names
 four). No tool takes an approval: a release on the word of the developer is a rule of the session.
+config_set refuses the keys of HeldKey, which the developer sets with fgraph config set.
 """
+
+from enum import StrEnum
 
 from pydantic import Field
 
-from flowgraph.mcp.tools import Tool, ToolArguments
+from flowgraph.mcp.tools import Tool, ToolArguments, ToolArgumentsError
+from flowgraph.record.config import DELIVERY_PUSH, DEVELOPMENT_APPROVER, DEVELOPMENT_GATE
+
+
+class HeldKey(StrEnum):
+    """The keys of the configuration that hold a word of the developer, which no tool sets.
+
+    The first two decide what reaches main, the third what leaves the machine; a fourth key is one
+    more member.
+    """
+
+    APPROVER = DEVELOPMENT_APPROVER
+    GATE = DEVELOPMENT_GATE
+    PUSH = DELIVERY_PUSH
+
+
+HELD = "refused: {key} is the developer's to set; run `fgraph config set {key} VALUE` yourself"
 
 
 class ReleaseArguments(ToolArguments):
@@ -52,6 +71,8 @@ def _config_show(_: ToolArguments) -> list[str]:
 
 
 def _config_set(given: ConfigSetArguments) -> list[str]:
+    if any(given.key == key for key in HeldKey):
+        raise ToolArgumentsError(HELD.format(key=given.key))
     return ["config", "set", "--", given.key, given.value]
 
 
@@ -78,7 +99,7 @@ RECORD_TOOLS = (
     Tool(
         "config_set",
         "Set one key of the configuration, in its config.toml; it answers with the line "
-        "fgraph config set prints",
+        "fgraph config set prints; it refuses the keys the developer sets with fgraph config set",
         ConfigSetArguments,
         _config_set,
     ),

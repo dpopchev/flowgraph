@@ -1,5 +1,5 @@
 id = "S-0212"
-state = "started"
+state = "completed"
 title = "Raise the live standing lines of completed or removed items that no query of fgraph reaches and fgraph knowledge --unreached lists from none to every one"
 description = "Filed on the word of the developer of 2026-12-04 (all) on the suggestions for the direction Graph Query Indexing of Invariants: the gap is visible and can be held at zero: today 23 of the 24 live standing lines of this record govern no file and name no term, so fgraph about FILE, fgraph about FILE --through and the brief cannot reach them."
 about = [
@@ -10,7 +10,14 @@ about = [
 complexity = "medium"
 created = 2026-12-04 18:36:00+00:00
 started = 2026-12-04 20:16:58+00:00
+completed = 2026-12-04 21:11:28+00:00
 agent = "sonnet-s0212"
+commit = "946421fd"
+
+[verified]
+answer = "yes"
+text = "Run on main at 744ef4ff (after the landing 946421fd) on 2026-12-04 by subagent haiku-s0212: fgraph knowledge --unreached exited 0 and listed 7 decisions, S-0212#2, B-0078#2, U-0035#3, Q-0004#3, U-0036#3, U-0022#3, U-0012#3, each (standing); fgraph knowledge --unreached --format json exited 0 with the same 7 refs under lines, each with governs [] and about [] and mark standing; fgraph show gives each of the 7 items bucket completed; 33 live standing lines in all, so 26 left out. Not met on main by this run: the one line for none and a pending item's line left out -- both are held by tests/functional/test_knowledge_unreached.py, landed with it."
+on = 2026-12-04 21:12:38+00:00
 
 [criterion]
 given = "a record that holds live standing lines, some of which govern no file and are about no term"
@@ -19,30 +26,39 @@ then = "it lists every live standing line of a completed or removed work item or
 
 [[tasks]]
 id = "T-1125"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_knowledge_unreached.py -> failing on the criterion of S-0212"
 description = "One new file, no source change: tests/functional/test_knowledge_unreached.py. Model it on tests/functional/test_knowledge_live.py (grep -n 'def fgraph' there): the same Outcome, fgraph helper and (day, argv) pairs run through run() on the files of tmp_path, no git; pytestmark = pytest.mark.functional; one assert per test; XFAIL = pytest.mark.xfail(strict=True, reason='S-0212: fgraph knowledge takes no --unreached'). A completed item needs no landing with the development off: begin the record with STANDING_ALONE of tests/functional/completed_story.py (from tests.functional.completed_story import STANDING_ALONE, as tests/functional/test_about_through.py does), which adds the Story S-0001 with its Task, starts it and completes both at abc1234 and def5678; a removed item is not cheaper. Then: add term gate --means 'a check'; add a second Story S-0002 (ADD_STORY of that module) left in Backlog; a Feature F-0001 left in Backlog (ADD_FEATURE); notes: on S-0001 a bare standing decision (the one wanted), a standing decision --governs src/gate.py, a standing decision --about gate, a finding with no mark, a standing decision then superseded by a later bare standing decision --supersedes (the later is listed, the earlier not, as it is on S-0001 too); on S-0002 a bare standing decision (not listed: pending); on F-0001 a bare standing decision (not listed: Feature in Backlog). Do not rely on the day: assert on the refs listed (split the line, never match the day, so S-0197 does not break the file) and expect S-0001#1 for the one wanted by counting the notes in order. A knowledge line cannot be put on a Task (fgraph note T-0001 --finding is refused: not a Story, Upkeep, Bug or Spike id), so no case for it. Red is seen first: run the file with --runxfail before the source exists and see the option refused (argparse exit 2, unrecognized arguments: --unreached) in every red test; under the marks they xfail. Any test that passes before the change is a guard and goes without the mark. Out of bounds: every file but this one."
 check = "uv run pytest tests/functional/test_knowledge_unreached.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_knowledge_unreached.py"
 expected_output = "created: tests/functional/test_knowledge_unreached.py states that fgraph knowledge --unreached lists the live standing line that governs no file and is about no term on a completed work item, and none of: a standing line on a work item in Backlog or started, a standing line on a Feature in Backlog, a standing line that governs a file, one about a term, a live finding with no mark, a standing line a later line supersedes; that --format json lists the same ref under the key lines; that --kind finding narrows it to nothing and prints the one line saying so; and that a record whose every standing line is on a pending item, governs a file or is about a term prints the one line; each red test carries a strict xfail naming S-0212"
 created = 2026-12-04 18:36:01+00:00
+started = 2026-12-04 20:17:20+00:00
+completed = 2026-12-04 20:18:28+00:00
+commit = "4ac64b5"
 
 [[tasks]]
 id = "T-1126"
-state = "backlog"
+state = "completed"
 title = "Add the option --unreached to fgraph knowledge, read through a new src/flowgraph/across/knowledge_unreached.py -> the live standing lines of completed or removed items that govern no file and are about no term"
 description = "Six files. Red first for each unit file: seen failing on the missing module, then a typed stub, then the code. (1) src/flowgraph/across/knowledge_unreached.py (new, about 55 lines; make lines holds 250), imports only across, status, feature and store, none of graph (graph imports across, so across importing graph would close a subpackage cycle that tests/test_subpackage_imports.py refuses). pending_items(store) -> frozenset[str]: the work items from record_standing(store) of src/flowgraph/across/relation_depends.py whose bucket is 'backlog' or 'in-progress' (the one place a work item's bucket is derived, from BUCKETS; read here, never restated), and the Features of store.features.find_feature_ids() whose feature_bucket(load_feature(...), states of the rows whose parent is it) of src/flowgraph/feature/views.py is one of the two, the states from rows_by_id(store) as _feature_parts of src/flowgraph/graph/view.py reads them (that loop is the only copy of the Feature read; the bucket rule is feature_bucket's). A blocked item is in-progress, so pending. unreached_entries(entries, pending) -> list[KnowledgeEntry] keeps an entry whose mark is 'standing' (the word mark_name writes), whose item is not in pending and whose governs and about are both empty, in the order given; the decision of a Spike has no mark and is never kept. unreached_text(entries, kind, search) returns knowledge_text(entries, kind, None, search, True) when entries is not empty, else the one line. No second statement of 'live': it is listed_knowledge(..., live=True) that decides it. Cost: one more pass over the rows of the record (rows_by_id calls find_work_item_rows for the five kinds, the same rows collected(store) reads) and one load of each Feature; with the parse kept in memory for one command (U-0047) no file is parsed twice, without it the work item files are parsed a second time, once per command, only with --unreached. (2) tests/knowledge/test_knowledge_unreached.py (new, pytestmark = pytest.mark.model, one assert each, over a fake in-memory store as tests/knowledge/ do or over plain pending sets for unreached_entries): a standing entry on a completed item with neither is kept; on an item in pending not; with governs not; with about not; no mark not; order kept; the text of none is the one line; pending_items holds a backlog Story, a started Story, a blocked Story and a Feature in Backlog or started, and not a completed Story, a removed one or a completed Feature. (3) src/flowgraph/across/knowledge_document.py (66 lines, about 76 after): knowledge_output gets a last parameter unreached: bool = False; with it, the entries are unreached_entries(listed_knowledge(kind, about, store, search, True), pending_items(store)) and the output is knowledge_json of them or unreached_text of them by the format; the format is still chosen first. (4) src/flowgraph/parser/knowledge.py (79 lines, about 85 after): knowledge.add_argument('--unreached', action='store_true', help=...) saying it lists the live standing lines of completed or removed items that govern no file and are about no term. (5) src/flowgraph/parser/views.py (86 lines): pass args.unreached as the last argument of knowledge_output in the case 'knowledge' (S-0211 edits the case 'terms' of the same match). (6) tests/parser/test_knowledge_unreached.py (new): the parser holds --unreached true when given and false when not (model on tests/parser/test_knowledge_live.py). Check wc -l of every module changed stays under 250 and say the sizes. Out of bounds: src/flowgraph/across/knowledge_list.py, src/flowgraph/across/relation_depends.py, src/flowgraph/graph, src/flowgraph/feature, src/flowgraph/parser/command.py (at 249 lines), src/flowgraph/context, src/flowgraph/mcp and every test but those named."
 check = "test -f tests/knowledge/test_knowledge_unreached.py && test -f tests/parser/test_knowledge_unreached.py && uv run pytest tests/knowledge tests/parser tests/functional/test_knowledge_unreached.py tests/functional/test_knowledge_live.py tests/functional/test_knowledge_json.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_knowledge_unreached.py && grep -q -- '--unreached' src/flowgraph/parser/knowledge.py && make lines && uv run pyright"
 expected_output = "created: src/flowgraph/across/knowledge_unreached.py holds pending_items(store), the ids of the work items and Features in Backlog or in progress, unreached_entries(entries, pending), the standing lines of the entries given whose item is not in pending and that have no governs and no about, and unreached_text(entries, kind, search), which writes them as knowledge_text does or the one line 'no unreached live standing lines in the record'; tests/knowledge/test_knowledge_unreached.py and tests/parser/test_knowledge_unreached.py state them; changed: knowledge_output of src/flowgraph/across/knowledge_document.py takes unreached (default False) and, when true, reads listed_knowledge with live true and keeps unreached_entries of it over pending_items(store), in text and in JSON; src/flowgraph/parser/knowledge.py adds --unreached as a store_true option; src/flowgraph/parser/views.py passes args.unreached; no xfail mark is left in tests/functional/test_knowledge_unreached.py; every other output of fgraph knowledge is as it was"
 created = 2026-12-04 18:36:02+00:00
+started = 2026-12-04 20:18:31+00:00
+completed = 2026-12-04 20:21:54+00:00
+commit = "fdff35a"
 
 [[tasks]]
 id = "T-1127"
-state = "backlog"
+state = "completed"
 title = "Update docs/reference.md and docs/domain-model.md -> fgraph knowledge --unreached described"
 description = "Change docs/reference.md and docs/domain-model.md only; find each passage by grep, never by line number: in docs/reference.md grep -n 'fgraph knowledge --live' and put a paragraph and a sh block after the one that ends with the example of --search budget; in docs/domain-model.md grep -n 'knowledge --live' near 'the last noted first' (the passage on the list). Keep the five phrases the check greps each whole on a line: 'fgraph knowledge --unreached', 'govern no file and are about no term', 'no unreached live standing lines', 'still in Backlog or in progress' (reference.md). Plain ASCII; read src/flowgraph/across/knowledge_unreached.py first and write what it does. Say that a decision about a pending item is reached through its item (fgraph show, fgraph brief) and ends when the item lands, that a Feature is pending by its own bucket, and that to hold the gap at zero the developer notes a line again whole with --governs or --about and --supersedes REF, since a line is never amended. No change to docs/agents.md: no tool changes. Out of bounds: every other file."
 check = "grep -q 'fgraph knowledge --unreached' docs/reference.md && grep -q 'govern no file and are about no term' docs/reference.md && grep -q 'fgraph knowledge --unreached' docs/domain-model.md && grep -q 'no unreached live standing lines' docs/reference.md && grep -q 'still in Backlog or in progress' docs/reference.md"
 expected_output = "changed: docs/reference.md, in its passage on fgraph knowledge after --live, says that --unreached lists the live standing lines that govern no file and are about no term, leaving out a line whose item is still in Backlog or in progress, with the one line printed for none, with an example; docs/domain-model.md, in its passage on fgraph knowledge --live, names the option, that it keeps the standing lines of the live ones whose item is completed or removed, narrows with --kind and --search, and that fgraph context does not count them (S-0212)"
 created = 2026-12-04 18:36:03+00:00
+started = 2026-12-04 20:21:56+00:00
+completed = 2026-12-04 20:53:29+00:00
+commit = "1f49ecc"
 
 [[knowledge]]
 kind = "finding"
@@ -64,3 +80,13 @@ mark = "open"
 supersedes = [
     "S-0212#1",
 ]
+
+[[progress]]
+text = "red: exit 1 with --runxfail (13 failed, each argparse exit 2 unrecognized --unreached); under the marks 13 xfailed"
+noted = 2026-12-04 20:18:10+00:00
+task = "T-1125"
+
+[[progress]]
+text = "red: exit 2 (unit file collection error on the missing module knowledge_unreached; parser test fails on missing --unreached)"
+noted = 2026-12-04 20:19:27+00:00
+task = "T-1126"

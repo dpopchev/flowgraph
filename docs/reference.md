@@ -455,6 +455,7 @@ The tool add_task takes guard, true for a Task whose check is meant to pass on i
 A session closes and configures a record with no shell: release tags the head of main with its next
 version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the
 configuration and config_set sets one key, each called on main.
+config_set refuses development.approver, development.gate and delivery.push, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
 An agent reads and relates the terms of the record through the tools terms and relate: terms gives
 the lines fgraph terms prints, and relate writes that one term is-a or part-of another, on main
 alone; a term itself is added with the tool add_term.
@@ -1957,7 +1958,27 @@ not the title or the id of its item, its kind or the terms it is about. With
 no such line it prints one line and exits 0; a blank text exits 2. The decision
 of a completed Spike is listed among the decisions at the time the Spike was
 completed, under the id of the Spike with no ref, and stays kept on the Spike.
-A record with no line prints one line saying so:
+A record with no line prints one line saying so.
+
+`fgraph knowledge --unreached` lists the live standing lines of completed or removed work
+items and Features that govern no file and are about no term, the lines no query of
+`fgraph about` reaches, in the format of `--live`. A decision about a pending item is
+reached through its item (`fgraph show`, `fgraph brief`) and ends when the item lands,
+so a line whose item is still in Backlog or in progress is left out; a Feature is pending
+by its own bucket. `--kind` and `--search` narrow it. With no such line it prints one line
+and exits 0. To hold the list at zero, note a line again whole, with `--governs` or
+`--about` and `--supersedes REF`, since a line is never amended. `fgraph context` does
+not count them:
+
+```sh
+fgraph knowledge --unreached
+# 2026-11-24  decision  U-0035#3  the review found no rule  (standing)
+
+fgraph knowledge --unreached
+# no unreached live standing lines in the record
+```
+
+The other examples of the list:
 
 ```sh
 fgraph knowledge

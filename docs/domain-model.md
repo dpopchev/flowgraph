@@ -1532,7 +1532,9 @@ id, hours), `config_show` (directory) and `config_set` (directory, key, value). 
 `fgraph config` are two tools, the name of a tool being one word, and `fgraph config unset` is not
 served. A release is refused as on the command line -- nothing completed since the last tag, a work
 item with no answer of `fgraph verify`, a version tagged already -- its one line a tool error. No
-tool takes an approval. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
+tool takes an approval. config_set refuses development.approver, development.gate and delivery.push the
+same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, a fourth key being one more
+member, and its one line is a tool error. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
 
 S-0187 adds the tools terms and relate: `terms` (`directory`) and `relate` (`directory`, `first`,
 `kind` -- is-a or part-of -- and `second`). `terms` is the one read that gives text, since
@@ -2993,7 +2995,15 @@ and its merge tool.
   superseded is read over every line of the record, of every work item and Feature,
   before `--kind` and `--about` narrow the list, so a finding a decision supersedes is
   not listed by `--live --kind finding`. The decision of a completed Spike has no ref
-  and is always live. A list with no live line prints `no live knowledge lines in the
+  and is always live.
+  `fgraph knowledge --unreached` (S-0212) keeps, of the live lines, the standing ones whose
+  item is completed or removed and that govern no file and are about no term, in the order
+  of the list, narrowed by `--kind` and `--search`; a line whose item is a work item or a
+  Feature still in Backlog or in progress is left out, as it is reached through its item
+  and ends when the item lands. It is read by `src/flowgraph/across/knowledge_unreached.py`
+  over `listed_knowledge` with live on, in text and in json; with none it prints
+  `no unreached live standing lines in the record`, exit 0. `fgraph context` does not count
+  them. A list with no live line prints `no live knowledge lines in the
   record`, with the kind and the term when they are given, and exits 0; the list has
   two formats: text, the default, and json (S-0155). `--format json` prints the lines
   the text lists for the same `--kind`, `--about`, `--search` and `--live`, in its order,

@@ -14,6 +14,11 @@ agent = "haiku-b0083"
 commit = "ca4ab8a0"
 filed_during = "U-0062"
 
+[verified]
+answer = "yes"
+text = "Run on main at 8a09c359 (after the landing ca4ab8a0) on 2026-12-04 by subagent haiku-b0083: uv run pytest tests/functional/test_brief_commit_agree.py -v printed test_the_files_brief_not_named_lists_are_the_files_the_commit_refuses PASSED, 1 passed. The test starts a Task naming item/commands.py (a short word) and src/flowgraph/item/named.py, changes src/flowgraph/item/commands.py, src/flowgraph/item/named.py and src/flowgraph/feature/other.py, and asserts the lines of fgraph brief S-0001 --not-named equal the files of the refusal of fgraph commit T-0001, through the real CLI and git in tmp_path. The report of U-0062 is not reproduced; the guard holds the one rule."
+on = 2026-12-04 20:55:23+00:00
+
 [criterion]
 observed = "in the worktree of U-0062 on 2026-12-04, with the description of T-1044 naming six files by short paths after one full path (feature/next.py, item/commands.py and the like), fgraph commit T-1044 refused 'its brief does not name src/flowgraph/feature/next.py, src/flowgraph/feature/remove.py, src/flowgraph/feature/start.py, src/flowgraph/work_item/verify.py', while fgraph brief U-0062 --not-named did not list src/flowgraph/item/commands.py, written there only as item/commands.py (reported by lane opus-u0062; the cause not traced; files_not_named of src/flowgraph/development/named_files.py matches whole path words)"
 expected = "fgraph brief --not-named lists exactly the files fgraph commit refuses for not being named, so a lane sees every refusal before the commit"

@@ -86,6 +86,11 @@ kind = "deviation"
 text = "Deviation from T-1141 step (6), found by lane sonnet-s0217 on 2026-12-05: assumption (6) of the first draft was wrong -- fgraph context also calls status_item (src/flowgraph/context/read.py via parser/views.py with start_limit_of(config)), so passing limit.started_most inside status_item would have headed the In Progress of context with 2/3. status_item gains the keyword limited: bool = False (src/flowgraph/status/view.py); status_output passes True, watch_item passes started_most always, and context keeps the plain count, as the assumption intended. Also added: T-1184, the lint fix of the docstring of src/flowgraph/status/headed.py, after T-1142 blocked on it."
 noted = 2026-12-05 20:29:03+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Found by lane sonnet-s0217 on 2026-12-05: the fgraph helper of tests/functional/test_status_started_age.py (T-1140 output, commit b771af47) did not pass load_config=read_config to run, so config.toml and limits.started were never read; the red of T-1140 was red partly for the wrong reason (limit invisible) in the heading and age tests. Fixed by one keyword in the T-1141 commit 3f7a9df5, which named the file to remove its marks; 17 tests pass without marks. Of the 17, 7 carried no mark (Feature line, no-limit guards, JSON guards) and passed before the code."
+noted = 2026-12-05 20:29:04+00:00
+
 [[progress]]
 text = "red: exit 1 (10 tests fail without the marks, 7 pass)"
 noted = 2026-12-05 20:05:40+00:00

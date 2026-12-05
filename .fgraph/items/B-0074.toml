@@ -57,6 +57,12 @@ text = "The developer agreed on 2026-12-03 (agree-all) the Tasks of B-0074 draft
 noted = 2026-12-03 16:22:35+00:00
 mark = "standing"
 
+[[knowledge]]
+kind = "finding"
+text = "Lane haiku-b0074 found on 2026-12-05 that T-1031 names src/flowgraph/relation/read.py, moved to src/flowgraph/graph/read.py by b337a524 (U-0019, T-0836) after the Tasks were drafted on 2026-12-03; check_relations is at graph/read.py:114. The check of T-1031 greps the old path, so it cannot pass; fgraph amends a check in Backlog alone, and T-1031 is started and blocked. T-1032's description greps the same old path for the error line. T-1030 completed at f6566c13."
+noted = 2026-12-05 09:29:06+00:00
+mark = "open"
+
 [[progress]]
 text = "red: exit 1 (status, show, knowledge, brief, write: exit 0 against 2 under --runxfail)"
 noted = 2026-12-05 09:27:50+00:00

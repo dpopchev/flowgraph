@@ -53,13 +53,16 @@ commit = "605485ddc6a968b77edbfaf4d83b17eb33f5bc16"
 
 [[tasks]]
 id = "T-1122"
-state = "started"
+state = "blocked"
 title = "Print the days of fgraph brief and of the head of a term as utc_day, removing the last mark of tests/functional/test_dates_utc.py"
 description = "Part c of three; the last. Red first: rewrite the expectations below and remove the last mark (test (4)), see them fail, then change the renderers. Source (find each passage by grep -n 'date().isoformat()' on its file, never by a line number). src/flowgraph/brief/text.py (two sites: the knowledge line and 'superseded by ... on DAY'), src/flowgraph/across/term_item.py (_head_text, the day added). Tests (6 files): tests/brief/test_text.py (55 and 86 only), tests/term/test_term_item.py (149), tests/functional/test_brief.py (150 only), test_brief_superseded.py (115 only), test_about_items.py (145, 153 only), and tests/functional/test_dates_utc.py (remove the last XFAIL and its definition; the file keeps its tests). If grep -rn 'date().isoformat()' src still finds a site after the three parts, change it too and say which file.\n\nThe test files above by their whole path (on the word of the developer of 2026-12-05, s197 widen; no file added): tests/functional/test_brief_superseded.py, tests/functional/test_about_items.py. A test this list does not name that fails on the day is not edited: block the Task waiting on coordinator and name it.\n\nOut of bounds: src/flowgraph/status/, src/flowgraph/about/, src/flowgraph/across/knowledge_*.py, every JSON document module, the frame of watch, README.md, docs/."
 check = "uv run pytest tests -q -p no:cacheprovider && ! grep -rq 'date().isoformat()' src && ! grep -q xfail tests/functional/test_dates_utc.py && make lines && uv run pyright"
 expected_output = "changed: src/flowgraph/brief/text.py and src/flowgraph/across/term_item.py print utc_day; no date().isoformat() is left in src and no xfail mark in tests/functional/test_dates_utc.py; the whole suite is green"
 created = 2026-12-04 18:07:16+00:00
 started = 2026-12-05 09:05:48+00:00
+since = 2026-12-05 09:08:38+00:00
+reason = "a test the list does not name fails on the day: tests/functional/test_note_about.py::test_show_of_the_term_lists_the_line_with_the_id_of_the_story (line 67, \"    S-0001  decision  2026-01-01  a gate runs on main\\n\" needs \"2026-01-01 UTC\"); fgraph show of a term prints it through term_text in src/flowgraph/across/term_item.py (T-1122), though T-1081 named the file for part b. Not edited. Everything else of T-1122 is done and uncommitted (src brief/text.py and across/term_item.py, the 6 test files, xfail removed from test_dates_utc.py); 474 passed in the partial run besides this one."
+waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1123"

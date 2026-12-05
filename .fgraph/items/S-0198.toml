@@ -95,3 +95,8 @@ noted = 2026-12-05 12:07:01+00:00
 text = "red: exit 1 (pytest --runxfail: 4 failed on '  F-0001  [2 W]  a feature title' and '0/2 W' in the Feature line; 3 guards passed)"
 noted = 2026-12-05 11:39:17+00:00
 task = "T-1103"
+
+[[progress]]
+text = "red: exit 1 (ruff check: E501 101 > 100 on line 84 of the restored file)"
+noted = 2026-12-05 13:03:53+00:00
+task = "T-1159"

@@ -15,9 +15,6 @@ pytestmark = pytest.mark.functional
 
 START = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="S-0199: the line of what an item depends on opens with nothing"
-)
 ARGVS = [["status", "--backlog"], ["watch", "--backlog", "--count", "1"]]
 
 
@@ -74,7 +71,6 @@ def waiting(tmp_path: Path) -> Path:
 
 
 @pytest.mark.parametrize("argv", ARGVS)
-@XFAIL
 def test_the_line_of_what_an_item_depends_on_opens_with_two_dashes(
     waiting: Path, argv: list[str]
 ) -> None:
@@ -85,12 +81,11 @@ def test_the_line_of_what_an_item_depends_on_opens_with_two_dashes(
 
 
 @pytest.mark.parametrize("argv", ARGVS)
-@XFAIL
 def test_no_line_of_the_output_is_the_dependency_without_dashes(
     waiting: Path, argv: list[str]
 ) -> None:
     lines = fgraph(argv, waiting, later).splitlines()
-    assert "  depends on S-0001" not in lines
+    assert [line for line in lines if line.strip().startswith("depends on")] == []
 
 
 @pytest.mark.parametrize("argv", ARGVS)

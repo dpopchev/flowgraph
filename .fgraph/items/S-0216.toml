@@ -63,3 +63,8 @@ mark = "standing"
 text = "red: exit 4 (the file did not exist; unmarked, 13 tests fail on 'no Story, Upkeep, ... id')"
 noted = 2026-12-05 06:24:50+00:00
 task = "T-1137"
+
+[[progress]]
+text = "red: exit 2 (tests/term/test_term_delete.py and test_term_remove.py failed at collection on the missing delete_term and across.term_remove; the check fails on `! grep -q xfail`)"
+noted = 2026-12-05 06:29:09+00:00
+task = "T-1138"

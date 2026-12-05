@@ -69,6 +69,15 @@ expected_output = "README.md and docs/domain-model.md name the usage fgraph goal
 created = 2026-12-03 07:20:33+00:00
 started = 2026-12-05 12:07:06+00:00
 
+[[tasks]]
+id = "T-1158"
+state = "backlog"
+title = "Move the goal tests of tests/functional/test_mcp_record.py to a list id and clear the lint of S-0209 -> make check passes"
+description = "Added on the word of the developer of 2026-12-05 (task), from the hand-back of lane sonnet-s0209: make check failed 2 tests of tests/functional/test_mcp_record.py, which still call the tool goal with id='F-0001' (a string) after T-1023 made id a list[str], and the lint and format of make check asked a format of src/flowgraph/goal/read.py (T-1022) and a raw match= string in tests/mcp/tools/test_goal_several.py (T-1023); both fixups are already uncommitted in the worktree. Three files: tests/functional/test_mcp_record.py, src/flowgraph/goal/read.py, tests/mcp/tools/test_goal_several.py. Worked and committed before T-1024, whose docs text (README.md, docs/domain-model.md) stays uncommitted until then. Out of bounds: README.md, docs/, every other file."
+check = "uv run pytest tests/functional/test_mcp_record.py -k goal -q -p no:cacheprovider && uv run ruff check src tests && uv run ruff format --check src tests"
+expected_output = "changed: the two goal tests of tests/functional/test_mcp_record.py (test_goal_gives_what_the_command_prints, test_goal_with_hours_gives_what_the_command_prints) call the tool goal with id=['F-0001'], keeping what each proves; src/flowgraph/goal/read.py is as ruff format writes it; the match= pattern of tests/mcp/tools/test_goal_several.py is a raw string (RUF043)"
+created = 2026-12-05 12:55:16+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Seen by the coordinator on 2026-12-05: fgraph start S-0209 --agent sonnet-s0209 was refused with 'its Tasks name src/flowgraph/cli.py, which the Tasks of B-0071, started, name too: land B-0071 first'. The item file of B-0071 (main and its worktree) holds no 'cli.py' (grep -c gave 0). Inferred, not confirmed: the description of T-1034 of B-0071 holds the prose example 'src/flowgraph/ yes', a two-segment directory word that names every file under src/flowgraph/, cli.py included. If so, an example in prose blocks a start as a file conflict. To be probed before deciding whether it is a Bug."

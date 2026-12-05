@@ -1,5 +1,5 @@
 id = "B-0081"
-state = "backlog"
+state = "started"
 title = "Cut the state types of a work item docs/domain-model.md lists without BlockedWorkItem from one list to none"
 about = [
     "work-item",
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-04 08:27:45+00:00
+started = 2026-12-05 06:35:25+00:00
+agent = "haiku-b0081"
 filed_during = "U-0037"
 
 [criterion]

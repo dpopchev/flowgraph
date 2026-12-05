@@ -92,3 +92,8 @@ supersedes = [
 text = "red: exit 0 (3 strict xfail red tests fail under --runxfail; 8 guards pass)"
 noted = 2026-12-05 18:42:15+00:00
 task = "T-1118"
+
+[[progress]]
+text = "red: exit 2 (tests/record/store/test_inbox.py fails at collection: flowgraph.store.inbox does not exist)"
+noted = 2026-12-05 18:43:07+00:00
+task = "T-1119"

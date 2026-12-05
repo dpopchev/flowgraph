@@ -4,16 +4,24 @@ Plain data read from the rows of the record, kept in one place for every view th
 for the refusal of a start, through _waited_for of flowgraph.across.relation_depends (U-0022).
 """
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import replace
 
-from flowgraph.work_item import WorkItemRow
+from flowgraph.work_item import DependsRow, WorkItemRow
 
 # The state of a row in Backlog, as the record writes it.
 _BACKLOG = "backlog"
 
-# The state of a completed row, as the record writes it.
+# The state and the bucket of a completed row, as the record writes them alike.
 _COMPLETED = "completed"
+
+
+def waits_on(depends_on: Iterable[DependsRow]) -> list[str]:
+    """The ids of the dependencies not completed, in the order written.
+
+    A bucket other than completed waits.
+    """
+    return [each.id for each in depends_on if each.bucket != _COMPLETED]
 
 
 def waits_for(row: WorkItemRow, rows: Mapping[str, WorkItemRow]) -> list[str]:
@@ -24,7 +32,9 @@ def waits_for(row: WorkItemRow, rows: Mapping[str, WorkItemRow]) -> list[str]:
     """
     if row.state != _BACKLOG:
         return []
-    return [named for named in row.depends_on if named in rows and rows[named].state != _COMPLETED]
+    return waits_on(
+        DependsRow(named, rows[named].state) for named in row.depends_on if named in rows
+    )
 
 
 def with_waits[Key](rows: Mapping[Key, WorkItemRow]) -> dict[Key, WorkItemRow]:

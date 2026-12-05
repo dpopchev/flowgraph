@@ -15,6 +15,11 @@ completed = 2026-12-05 18:40:45+00:00
 agent = "haiku-s0201"
 commit = "363b4f44"
 
+[verified]
+answer = "yes"
+text = "Run by haiku-s0201 on 2026-12-05 against main at 359ff0e3 (363b4f44, the merge of S-0201, its ancestor), on a throwaway record made by fgraph -d DIR init (which printed 'record: DIR'). fgraph -d DIR watch --count 1 printed '0/1 W  2026-12-05 18:41:29+00:00', then 'record: /tmp/claude-1000/s/169804770191/scratchpad/s0201-run', the record directory the run read, then 'Backlog (1)' and the rest; fgraph -d DIR status printed no line starting with 'record: '."
+on = 2026-12-05 18:41:43+00:00
+
 [criterion]
 given = "a record of fgraph in a repository"
 when = "fgraph watch draws a frame"

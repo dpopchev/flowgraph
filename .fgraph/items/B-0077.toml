@@ -10,6 +10,10 @@ complexity = "low"
 created = 2026-12-04 05:46:03+00:00
 started = 2026-12-05 06:32:39+00:00
 agent = "haiku-b0077"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-05 06:33:02+00:00, task = "T-1065" },
+    { text = "green: exit 0", noted = 2026-12-05 06:33:28+00:00, task = "T-1065" },
+]
 filed_during = "U-0038"
 
 [criterion]
@@ -18,12 +22,15 @@ expected = "the passage says the work item is saved first, the Feature second by
 
 [[tasks]]
 id = "T-1065"
-state = "backlog"
+state = "completed"
 title = "Update docs/domain-model.md to say the work item is saved before its Feature, by complete_item then reacted, and a refused save of the Feature restores the files"
 description = "Change docs/domain-model.md only; find the passage by grep -n 'The Feature is saved before the work item' docs/domain-model.md (never by line number; one line today, about 3346, the first line of a bullet in the section on completing a Feature, if it finds nothing stop and say so); plain ASCII; no source or test change. Present words: 'The Feature is saved before the work item, and on `main`: the file of a Feature is no file of the branch of a work item (below).' Write: 'The work item is saved before the Feature, and on `main`: `complete_item` saves the work item alone, `reacted` of `src/flowgraph/command/react.py` then saves the Feature, and a refused save of the Feature puts every file of the record back with `store.restore_files()` and raises; the file of a Feature is no file of the branch of a work item (below).' Keep the words 'The work item is saved before the Feature' whole on one line: the check greps them. Keep the rest of the bullet (a work item completes on `main` alone ... `fgraph land` runs on `main`, where it saves both) as it is. Source that shows it true: src/flowgraph/item/moves.py complete_item (line 177), src/flowgraph/command/react.py (_completion_reacted: save_feature then store.restore_files() on refusal; reacted at line 138) and the already-correct paragraph a few lines above ('The move saves the work item alone ... and restores the files when the save of the Feature is refused (U-0038)'). Out of bounds: every file under src/ and tests/, README.md, docs/reference.md and every other passage of docs/domain-model.md."
 check = "grep -q 'The work item is saved before the Feature' docs/domain-model.md && ! grep -q 'The Feature is saved before the work item' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, in the bullet that begins 'The work item is saved before the Feature', says complete_item saves the work item alone, reacted of src/flowgraph/command/react.py then saves the Feature and, when that save is refused, puts the files back with store.restore_files(); and no longer says the Feature is saved before the work item"
 created = 2026-12-04 17:40:20+00:00
+started = 2026-12-05 06:32:58+00:00
+completed = 2026-12-05 06:33:37+00:00
+commit = "8d6225d96c413e5898388a70a129c351daf59fac"
 
 [[knowledge]]
 kind = "finding"

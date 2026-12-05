@@ -13,9 +13,10 @@ expected = "README.md and docs/domain-model.md say, wherever they tell what fgra
 
 [[tasks]]
 id = "T-1151"
-state = "backlog"
+state = "started"
 title = "Update the two passages of docs/domain-model.md that name development.parallel alone for what can start -> each names limits.started beside it"
 description = "Filed by the coordinator on 2026-12-05 from the criterion run of B-0072 answered no. Change docs/domain-model.md only; find each passage by grep, never by line number; plain ASCII; no source or test change. Passage 1: grep -n 'in the places that can start' docs/domain-model.md (about line 516: a blocked work item 'takes a place of `development.parallel` in the places that can start, as a started one does'): read the code first -- src/flowgraph/status/next.py (start_limit, started_most) and src/flowgraph/development/limits.py (_check_started_room counts row.state == STARTED, a blocked one not) -- and say what holds: a blocked work item takes a place of development.parallel as a started one does, and is not counted against limits.started; keep the words 'places that can start' and put 'limits.started' on that line or the next. Passage 2: grep -n 'leaves places for' docs/domain-model.md (about line 3764: '`fgraph status` counts as able to start now only as many work items as `parallel` leaves places for'): rewrite so it says as many as `parallel` and `limits.started` leave places for (S-0205), the words 'leave places for' kept and 'leaves places for' gone. If a grep finds nothing, or the code says otherwise than written here, stop and say so. Out of bounds: README.md, docs/reference.md, every other passage of docs/domain-model.md, every file under src/ and tests/."
 check = "! grep -q 'leaves places for' docs/domain-model.md && grep -q 'places that can start' docs/domain-model.md && grep -A1 'places that can start' docs/domain-model.md | grep -q 'limits.started' && grep -q 'leave places for' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, in the passage on a blocked work item taking a place in what can start and in the passage that says how many work items fgraph status counts as able to start, names limits.started beside development.parallel (S-0205), a blocked work item not counted against limits.started"
 created = 2026-12-05 06:33:27+00:00
+started = 2026-12-05 06:34:27+00:00

@@ -1,5 +1,5 @@
 id = "F-0042"
-state = "backlog"
+state = "started"
 title = "Cut the commands that leave the record or its lanes needing repair by hand from five to none"
 description = "Grouped on 2026-12-03 on the word of the developer (agree) from the review of the Backlog by read-only subagent sonnet-groom: five bugs, each a command that leaves the record or a lane in a state the developer repairs by hand."
 about = [
@@ -8,6 +8,7 @@ about = [
     "development",
 ]
 created = 2026-12-03 16:09:33+00:00
+started = 2026-12-05 08:23:29+00:00
 criteria = [
     "a command fgraph refuses leaves no file of the record written",
     "a record whose supersedes names no line of the record is refused by each command",
@@ -25,3 +26,28 @@ noted = 2026-12-03 17:13:20+00:00
 kind = "decision"
 text = "The developer said on 2026-12-03: complete F-0032 and F-0030 first. F-0042 is not started until both are completed; development.parallel stays at 3."
 noted = 2026-12-03 20:39:04+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer pasted the goal line on 2026-12-05 at 08:22Z: develop F-0042 until B-0073, B-0075, B-0070, B-0074 and B-0071 are completed, or stop after 8 hours; at most development.parallel = 3 lanes at once, U-0060 and S-0197 already holding two."
+noted = 2026-12-05 08:23:25+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "B-0075 gains T-1155 on 2026-12-05 on the word of the developer (extract, then agree): the move of the checks on main from src/flowgraph/development/scope.py to src/flowgraph/development/on_main.py, worked before T-1038, since scope.py is 249 lines and T-1038 needs about 10 more under the 250 of make lines."
+noted = 2026-12-05 09:17:45+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "B-0074 on 2026-12-05, on the word of the developer (replace): T-1031 removed, its check naming src/flowgraph/relation/read.py, moved to src/flowgraph/graph/read.py by b337a524 (U-0019); T-1156 added with the same work at the moved path; T-1032's description amended to the moved path."
+noted = 2026-12-05 09:33:07+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "B-0074 on 2026-12-05, on the word of the developer (docs-only): T-1032 removed, README.md holding no passage on the refused cycle of supersedes; its replacement writes docs/domain-model.md alone."
+noted = 2026-12-05 10:16:10+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "B-0071 on 2026-12-05, on the word of the developer (widen): T-1034 widened to tests/brief/test_governing.py and tests/functional/test_out_of_bounds.py, which asserted a bare src/ naming its files, and to the docstring of files_not_named."
+noted = 2026-12-05 10:27:42+00:00

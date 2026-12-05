@@ -13,7 +13,6 @@ from typing import assert_never
 
 from flowgraph import work_item
 from flowgraph.across.relation_depends import check_first_waits
-from flowgraph.development import make_slug, slug_of_title
 from flowgraph.development.driver import NO_COMPLEXITY, NoComplexityError, asks_complexity
 from flowgraph.development.limits import check_agent_limit, check_feature_started_limit
 from flowgraph.development.overlap import check_feature_files_free
@@ -47,6 +46,7 @@ from flowgraph.work_item import (
     work_item_id_text,
 )
 from flowgraph.work_item.agent import NO_AGENT, make_agent
+from flowgraph.work_item.slug import make_slug, slug_of_title
 
 
 class NoWorkItemError(ValueError):

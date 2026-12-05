@@ -1,5 +1,5 @@
 id = "B-0069"
-state = "backlog"
+state = "completed"
 title = "Cut the outputs of an earlier smoke run make smoke leaves beside a failing one from every one to none"
 description = "Found by the lane sonnet-s0179 at the hand-back of S-0179 on 2026-12-02. Its Tasks are written when it is ordered."
 about = [
@@ -7,7 +7,20 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-02 12:08:31+00:00
+started = 2026-12-05 08:11:15+00:00
+completed = 2026-12-05 08:12:40+00:00
+agent = "haiku-b0069"
+commit = "6384d839"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-05 08:11:42+00:00, task = "T-1062" },
+    { text = "green: exit 0", noted = 2026-12-05 08:12:13+00:00, task = "T-1062" },
+]
 filed_during = "S-0179"
+
+[verified]
+answer = "yes"
+text = "Run on main at b811890c (after the landing 6384d839) on 2026-12-05 by subagent haiku-b0069: with local/state/smoke/status.wheel, status.source, mcp.wheel and mcp.source planted, make smoke SMOKE_FGRAPH=false printed '[DONE] wheel built' then 'make: *** [mk/wheel.mk:59: smoke] Error 1' and smoke-exit: 2, so the check of T-0780 holds; afterwards ls of local/state/smoke/status.* and mcp.* found nothing (both 'No such file or directory'); git status --short printed nothing. The grep of the subagent for the recipe line found nothing; the coordinator read mk/wheel.mk on main: line 56 of the target smoke reads '@rm -rf $(SMOKE)/venv $(SMOKE)/project $(SMOKE)/status.* $(SMOKE)/mcp.* && mkdir -p $(SMOKE)/project', the line that removed the planted files."
+on = 2026-12-05 08:13:31+00:00
 
 [criterion]
 observed = "make smoke of mk/wheel.mk removes only $(SMOKE)/venv and $(SMOKE)/project at its start (the deviation of T-0780 of S-0179, accepted on 2026-12-02), so status.wheel, status.source, mcp.wheel and mcp.source of an earlier run stay in local/state/smoke/ when a later run fails before writing them"
@@ -15,12 +28,15 @@ expected = "after a make smoke that fails, local/state/smoke/ holds no status.* 
 
 [[tasks]]
 id = "T-1062"
-state = "backlog"
+state = "completed"
 title = "Remove the status.* and mcp.* outputs of an earlier run at the start of the smoke recipe of mk/wheel.mk -> a failing make smoke leaves none of them"
 description = "One file: mk/wheel.mk. Find the line by grep -n 'rm -rf $(SMOKE)' mk/wheel.mk (it reads `@rm -rf $(SMOKE)/venv $(SMOKE)/project && mkdir -p $(SMOKE)/project` in the target smoke); if grep finds none, stop and say so. Change it to `@rm -rf $(SMOKE)/venv $(SMOKE)/project $(SMOKE)/status.* $(SMOKE)/mcp.* && mkdir -p $(SMOKE)/project`, keeping the @, the && and the order of the other recipe lines; the four files are those the recipe writes (status.wheel, status.source, mcp.wheel, mcp.source), so the globs name no other file. Plain ASCII; no comment beyond one line above the target only if the neighbouring comment block is made stale by it (it is not: leave it). Red first: run the check before the change and see it exit 1 at the last ls, which finds the planted files (make smoke SMOKE_FGRAPH=false fails at the init line first, so the `!` before it holds); then change the line and see the check exit 0. The check of T-0780 stays true: its half `! make smoke SMOKE_FGRAPH=false 2>/dev/null` is part of this check; its other half (make smoke passes) is not rerun here, the lane runs make smoke once after the change and reports its last line. Out of bounds: every other file, the other targets of mk/wheel.mk (wheel, install, tag-version, dist), CHECKS and DELIVERABLES, README.md."
 check = "mkdir -p local/state/smoke && touch local/state/smoke/status.wheel local/state/smoke/status.source local/state/smoke/mcp.wheel local/state/smoke/mcp.source && ! make smoke SMOKE_FGRAPH=false >/dev/null 2>&1 && ! ls local/state/smoke/status.* local/state/smoke/mcp.* >/dev/null 2>&1"
 expected_output = "changed: the first recipe line of the target smoke in mk/wheel.mk removes $(SMOKE)/venv, $(SMOKE)/project, $(SMOKE)/status.* and $(SMOKE)/mcp.* before it makes the project; after a make smoke that fails, local/state/smoke/ holds no status.* or mcp.* file of an earlier run, and make smoke SMOKE_FGRAPH=false still exits non-zero"
 created = 2026-12-04 17:40:13+00:00
+started = 2026-12-05 08:11:32+00:00
+completed = 2026-12-05 08:12:23+00:00
+commit = "73fee227ff293a5612badeaa87f56492c2c89211"
 
 [[knowledge]]
 kind = "finding"

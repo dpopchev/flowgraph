@@ -46,7 +46,9 @@ def sync_branch(record: Path, open_git: OpenGit, config: Config) -> Said:
     if changed:
         raise SyncError(
             "fgraph sync merges main into a work tree with nothing uncommitted:"
-            f" {path} holds {', '.join(changed)} -- commit it first"
+            f" {path} holds {', '.join(changed)} -- commit the Task's work,"
+            " or block the Task first (fgraph block T-nnnn --reason TEXT"
+            " --waiting-on TEXT), then sync"
         )
     if holds(path, MAIN):
         return Said(f"{on} holds main already at {head_of(path)}\n")

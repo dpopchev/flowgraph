@@ -4,7 +4,8 @@ refused states the refusal of a move the three aggregates share, by the state it
 each aggregate keeps its own states and its own case of the state that takes the move (U-0033).
 """
 
-from typing import Literal, assert_never
+from enum import StrEnum
+from typing import assert_never
 
 from flowgraph.task.model import (
     BlockedError,
@@ -52,8 +53,14 @@ def task_removed(named: str) -> TaskRemovedError:
     return TaskRemovedError(f"{named} is removed already")
 
 
-# A move the Task, the work item and the Feature refuse alike.
-type Move = Literal["start", "block", "unblock", "complete", "remove"]
+class Move(StrEnum):
+    """A move the Task, the work item and the Feature refuse alike."""
+
+    START = "start"
+    BLOCK = "block"
+    UNBLOCK = "unblock"
+    COMPLETE = "complete"
+    REMOVE = "remove"
 
 
 def refused(move: Move, state: StateName, named: str, gone: Exception) -> Exception:
@@ -62,26 +69,29 @@ def refused(move: Move, state: StateName, named: str, gone: Exception) -> Except
     Raises LookupError when the state takes the move: the caller's own case takes it first.
     """
     match move, state:
-        case "unblock", "backlog" | "started" | "completed" | "removed":
+        case (
+            Move.UNBLOCK,
+            StateName.BACKLOG | StateName.STARTED | StateName.COMPLETED | StateName.REMOVED,
+        ):
             return not_blocked(named)
-        case _, "removed":
+        case _, StateName.REMOVED:
             return gone
-        case "start" | "block" | "complete" | "remove", "completed":
+        case Move.START | Move.BLOCK | Move.COMPLETE | Move.REMOVE, StateName.COMPLETED:
             return completed_already(named)
-        case "start", "started":
+        case Move.START, StateName.STARTED:
             return started_already(named)
-        case "start" | "complete", "blocked":
+        case Move.START | Move.COMPLETE, StateName.BLOCKED:
             return unblock_first(named)
-        case "block", "blocked":
+        case Move.BLOCK, StateName.BLOCKED:
             return BlockedError(f"{named} is blocked already")
-        case "block" | "complete", "backlog":
+        case Move.BLOCK | Move.COMPLETE, StateName.BACKLOG:
             return in_backlog(named)
         case (
-            ("start", "backlog")
-            | ("block", "started")
-            | ("unblock", "blocked")
-            | ("complete", "started")
-            | ("remove", "backlog" | "started" | "blocked")
+            (Move.START, StateName.BACKLOG)
+            | (Move.BLOCK, StateName.STARTED)
+            | (Move.UNBLOCK, StateName.BLOCKED)
+            | (Move.COMPLETE, StateName.STARTED)
+            | (Move.REMOVE, StateName.BACKLOG | StateName.STARTED | StateName.BLOCKED)
         ):
             raise LookupError(f"{state} takes the move {move}: it is no refusal")
         case _ as unreachable:

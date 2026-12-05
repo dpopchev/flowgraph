@@ -7,7 +7,8 @@ from typing import Never
 import pytest
 
 from flowgraph.development.commit import WorkTree
-from flowgraph.development.scope import NotOnMainError, check_complete_on_main, check_start_on_main
+from flowgraph.development.on_main import check_complete_on_main, check_start_on_main
+from flowgraph.development.scope import NotOnMainError
 
 pytestmark = pytest.mark.command
 

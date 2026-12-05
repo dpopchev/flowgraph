@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from flowgraph.development import branch_of, make_slug
+from flowgraph.development import branch_of
 from flowgraph.story import (
     StoryIdError,
     make_story_id,
@@ -12,6 +12,7 @@ from flowgraph.story import (
     parse_story_id,
     story_id_text,
 )
+from flowgraph.work_item.slug import make_slug
 
 pytestmark = pytest.mark.model
 

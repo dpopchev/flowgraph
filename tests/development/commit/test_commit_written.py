@@ -7,11 +7,12 @@ from typing import Never
 
 import pytest
 
-from flowgraph.development import GitError, make_slug
+from flowgraph.development import GitError
 from flowgraph.development.commit import Said, WorkTree, commit_written
 from flowgraph.item.commands import Store, ToBranch, Written
 from flowgraph.record import make_config
 from flowgraph.story import make_story_id
+from flowgraph.work_item.slug import make_slug
 
 pytestmark = pytest.mark.command
 

@@ -12,7 +12,6 @@ import pytest
 
 from flowgraph.command.react import reacted
 from flowgraph.criterion import make_commit, make_scenario
-from flowgraph.development import make_slug
 from flowgraph.development.scope import OutOfScopeError
 from flowgraph.feature import FeatureState, completed_feature, make_feature, started_feature
 from flowgraph.item.commands import ToBranch, Written
@@ -44,6 +43,7 @@ from flowgraph.work_item import (
 )
 from flowgraph.work_item.agent import NO_AGENT, Agent
 from flowgraph.work_item.handed import handed_work_item
+from flowgraph.work_item.slug import make_slug
 
 pytestmark = pytest.mark.command
 

@@ -16,7 +16,7 @@ from pathlib import Path
 from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import OpenGit, Said, WorkTree
 from flowgraph.development.git import GitError
-from flowgraph.development.scope import check_on_main
+from flowgraph.development.on_main import check_on_main
 from flowgraph.item.commands import Written
 from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.record import Config

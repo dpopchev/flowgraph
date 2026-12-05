@@ -26,10 +26,10 @@ from flowgraph.work_item.model import (
 )
 
 # The state of a started work item or Task, as the record writes it: its one name.
-STARTED: Final = "started"
+STARTED: Final = StateName.STARTED
 
 # The state of a blocked work item or Task, as the record writes it.
-BLOCKED: Final = "blocked"
+BLOCKED: Final = StateName.BLOCKED
 
 # The states listed under InProgress: a started work item and a blocked one.
 IN_PROGRESS = frozenset({STARTED, BLOCKED})
@@ -39,15 +39,15 @@ def state_name(item: WorkItemState | TaskState) -> StateName:
     """The state of a work item or a Task as the record writes it."""
     match item:
         case WorkItem() | Task():
-            return "backlog"
+            return StateName.BACKLOG
         case StartedWorkItem() | StartedTask():
-            return STARTED
+            return StateName.STARTED
         case BlockedWorkItem() | BlockedTask():
-            return BLOCKED
+            return StateName.BLOCKED
         case CompletedWorkItem() | CompletedTask():
-            return "completed"
+            return StateName.COMPLETED
         case RemovedWorkItem() | RemovedTask():
-            return "removed"
+            return StateName.REMOVED
         case _ as unreachable:
             assert_never(unreachable)
 

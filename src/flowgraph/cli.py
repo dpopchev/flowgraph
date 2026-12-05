@@ -181,6 +181,7 @@ def run(
                         args, store, now, path, open_git, width, config, run_gate, cwd, run_check
                     )
             except REFUSED as error:
+                store.restore_files()
                 write_error(f"{parser.format_usage()}fgraph: error: {error}\n")
                 return 2
             if said is None:

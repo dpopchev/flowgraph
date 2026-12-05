@@ -1,5 +1,5 @@
 id = "B-0075"
-state = "backlog"
+state = "completed"
 title = "Cut the findings a lane is told to file with fgraph add from its wi/ branch, which fgraph refuses there, from every one to none"
 description = "Filed by the coordinator from the hand-back of sonnet-s0181 on 2026-12-03. The lane instructions live outside this repository (the fgraph skill and agents/lane.md of ~/.claude); this Bug is the fgraph side. Its Tasks are written when it is ordered."
 parent = "F-0042"
@@ -10,7 +10,16 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-03 10:09:49+00:00
+started = 2026-12-05 09:05:30+00:00
+completed = 2026-12-05 09:55:38+00:00
+agent = "sonnet-b0075"
+commit = "b13f2ee1"
 filed_during = "S-0181"
+
+[verified]
+answer = "yes"
+text = "Run on main at b13f2ee1 by haiku-b0075 on 2026-12-05: pytest tests/functional/test_add_finding_branch.py tests/functional/test_branch_scope.py tests/development/scope -> 86 passed, no xfail mark left; in a throwaway repository, in the worktree of started S-0001, fgraph add story 'a finding' exits 2 with fgraph: error: S-0002 is not written here: the branch wi/S-0001-first-story writes S-0001 alone; put the finding in your hand-back and the coordinator files it on main with fgraph add --filed-during S-0001; git status of repo and worktree empty before and after, both at the same commit. The lane instructions agree: the skill fgraph, Deliver, says a finding is never fgraph add by the lane, the coordinator files it with --filed-during."
+on = 2026-12-05 09:57:00+00:00
 
 [criterion]
 observed = "On 2026-12-03 the lane of S-0181, told by its brief and the fgraph skill (Deliver) to file a finding with fgraph add --filed-during S-0181, ran it in its worktree and was refused: B-0075 is not written here: the branch wi/S-0181-raise-the-pages-that writes S-0181 alone; the finding reached the record only through the hand-back"
@@ -18,21 +27,39 @@ expected = "a lane has one way to file a finding that fgraph takes from its work
 
 [[tasks]]
 id = "T-1037"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_add_finding_branch.py -> fgraph add of a new work item in a wi/ worktree is refused naming the hand-back, failing under a strict xfail"
 description = "Drafted on 2026-12-03 by read-only subagent sonnet-b0075 and agreed by the developer (agree-all). One new file, no source change. Copy the fixtures of tests/functional/test_branch_scope.py (about lines 1-120: a real git repo, development on, ADD_STORY, ADD_TASK, start S-0001, the worktree; git identity from the environment of the run as that file sets it); pytestmark = pytest.mark.functional. Three tests, one assert each: (a) the exit status is 2; (b) the last line of stderr equals fgraph: error: <ID> is not written here: the branch wi/S-0001-<slug> writes S-0001 alone; put the finding in your hand-back and the coordinator files it on main with fgraph add --filed-during S-0001 (the ID and slug as the real run gives them: run it first); (c) nothing is written on the branch (git status --porcelain empty, the last commit still the start of S-0001). (a) and (c) hold on main today: they are guards this brief names and pass on their first run; only (b) is red and carries XFAIL = pytest.mark.xfail(strict=True, reason='B-0075: the refusal does not name the hand-back'). Today's words, probed on main 2026-12-03: B-0001 is not written here: the branch wi/S-0001-raise-the-pages-from writes S-0001 alone. The MCP add tools run the same run() of src/flowgraph/cli.py, so no MCP test (the decision of 2026-12-03 on B-0075). Red first: see (b) fail under --runxfail on its assertion; before the file exists the check exits 1. Existing tests: none changes. Out of bounds: every file under src/, every other test, the docs, ~/.claude (the lane instructions)."
 check = "uv run pytest tests/functional/test_add_finding_branch.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_add_finding_branch.py"
 expected_output = "created: tests/functional/test_add_finding_branch.py states that fgraph add bug --filed-during S-0001 run in the worktree of the started Story S-0001 exits 2, that its last line ends writes S-0001 alone; put the finding in your hand-back and the coordinator files it on main with fgraph add --filed-during S-0001, and that nothing is written on the branch; the test of the line carries a strict xfail naming B-0075"
 created = 2026-12-03 16:22:11+00:00
+started = 2026-12-05 09:06:14+00:00
+completed = 2026-12-05 09:07:03+00:00
+commit = "385b65cb7f1b39d51d716403ea2ed51c22d73c51"
 
 [[tasks]]
 id = "T-1038"
-state = "backlog"
+state = "completed"
 title = "Name the hand-back in the refusal of a new work item in src/flowgraph/development/scope.py -> the finding goes in the hand-back and the coordinator files it on main"
 description = "Drafted on 2026-12-03 by read-only subagent sonnet-b0075 and agreed by the developer (agree-all): the new words for a new work item alone, filed during the work item the branch writes. Files: src/flowgraph/development/scope.py (243 lines, about 250 after; make lines holds 250; grep -n 'def save_work_item' finds it, if nothing, stop): when store.load_work_item(item.id) raises WorkItemNotFoundError, the refusal gains ; put the finding in your hand-back and the coordinator files it on main with fgraph add --filed-during <OWNER>, the owner from scope.owner; any other refusal of save_work_item keeps its words; save_feature, save_term, save_queue and save_settings keep theirs. docs/reference.md: the scope passage (grep -n 'not written here' docs/reference.md, near the example of a Task for another Story): one sentence and the example of a new item. tests/functional/test_add_finding_branch.py: remove XFAIL. Two existing tests change, as they add a new item: test_a_story_added_on_the_branch_is_refused of tests/functional/test_branch_scope.py (its expected line gains the suffix) and test_another_work_item_is_refused_naming_the_owner_of_the_branch of tests/development/scope/test_scope.py (its pattern gains the suffix; if its fake store raises something other than WorkItemNotFoundError, run it first and say what). If scope.py goes past 250 lines, stop and say so. Red first: remove the mark, see (b) fail, then the change. Existing tests: those two are the only ones that change; every other test of OutOfScopeError stays as it is; if one fails, stop and say which. Out of bounds: src/flowgraph/mcp/, src/flowgraph/parser/add.py, README.md, docs/agents.md, docs/domain-model.md, ~/.claude, every other file."
 check = "uv run pytest tests/functional/test_add_finding_branch.py tests/functional/test_branch_scope.py tests/development/scope -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_add_finding_branch.py && grep -q 'hand-back' src/flowgraph/development/scope.py && grep -q 'hand-back' docs/reference.md && make lines && uv run pyright"
 expected_output = "changed: save_work_item of within in src/flowgraph/development/scope.py refuses a work item the record does not hold with <ID> is not written here: the branch ... writes <OWNER> alone; put the finding in your hand-back and the coordinator files it on main with fgraph add --filed-during <OWNER>; a held work item (a Task for another Story, an amend, a remove) keeps the words it had; docs/reference.md says it; no xfail mark is left in tests/functional/test_add_finding_branch.py"
 created = 2026-12-03 16:22:15+00:00
+started = 2026-12-05 09:07:05+00:00
+completed = 2026-12-05 09:55:04+00:00
+commit = "325835d2ee6f9320e53a92b453d3076d38cb4fab"
+
+[[tasks]]
+id = "T-1155"
+state = "completed"
+title = "Move the checks on main from src/flowgraph/development/scope.py -> src/flowgraph/development/on_main.py, behavior unchanged"
+description = "Drafted on 2026-12-05 by read-only subagent sonnet-b0075 and agreed by the developer (agree), from the decision extract of 2026-12-05: worked BEFORE T-1038, which stays blocked until this Task is completed. Files changed, and no other: (1) src/flowgraph/development/on_main.py, new: lines 179-249 of scope.py (grep -n 'def _started_on_main' finds the start; if nothing, stop) moved verbatim, with a one-line module docstring and imports: NotOnMainError from flowgraph.development.scope, MAIN from flowgraph.development.branch, OpenGit from flowgraph.development.commit, Path, assert_never, ItemIdError and parse_item_id from flowgraph.item.commands, FeatureIdError, feature_id_text and parse_feature_id from flowgraph.parent, TaskId from flowgraph.task, WorkItemId and work_item_id_text from flowgraph.work_item. (2) src/flowgraph/development/scope.py: delete the five definitions and the imports only they used: MAIN, ItemIdError, parse_item_id, FeatureIdError, parse_feature_id, TaskId (keep NotOnMainError and every other name; if ruff or pyright reports another unused import, drop it). (3) src/flowgraph/parser/checks.py (line 23): import check_complete_on_main and check_start_on_main from flowgraph.development.on_main. (4) src/flowgraph/development/remove_started.py (line 19): import check_on_main from flowgraph.development.on_main. (5) src/flowgraph/development/release.py (line 32): the same. (6) tests/development/scope/test_start_on_main.py (line 10): split the import: NotOnMainError from flowgraph.development.scope, check_complete_on_main and check_start_on_main from flowgraph.development.on_main. No behavior change, no test assertion change, no test added or moved, no xfail change; src/flowgraph/parser/refusals.py, tests/development/scope/test_remove_on_main.py and tests/development/release/test_release.py are untouched. Stop and say so if: a module other than the six listed imports a moved name (grep -rn for the five names in src and tests); a test fails or needs more than its import line changed; scope.py is still over 200 lines; an import cycle is reported. Out of bounds: the change of T-1038, docs/, src/flowgraph/mcp/, every other file."
+check = "test -f src/flowgraph/development/on_main.py && ! grep -q 'def check_on_main' src/flowgraph/development/scope.py && ! grep -q 'def check_start_on_main' src/flowgraph/development/scope.py && test \"$(wc -l < src/flowgraph/development/scope.py)\" -le 200 && uv run pytest tests/development/scope tests/development/release tests/development/remove_started tests/parser tests/functional/test_branch_scope.py -q -p no:cacheprovider && make lines && uv run pyright"
+expected_output = "created: src/flowgraph/development/on_main.py holds _started_on_main, check_start_on_main, check_complete_on_main, _check_on_main and check_on_main, moved as they are (docstrings included), importing NotOnMainError from flowgraph.development.scope; changed: scope.py no longer defines them nor imports the names only they used, and is at most 200 lines, leaving room for T-1038; its importers read them from flowgraph.development.on_main; every test passes with no assertion changed; make lines and pyright pass"
+created = 2026-12-05 09:17:34+00:00
+started = 2026-12-05 09:18:12+00:00
+completed = 2026-12-05 09:20:45+00:00
+commit = "33a45c8cc44e4d54f5ea0829039b437f78803c4b"
 
 [[knowledge]]
 kind = "decision"
@@ -60,3 +87,23 @@ governs = [
 supersedes = [
     "B-0075#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-05 (extract): src/flowgraph/development/scope.py is 249 lines and T-1038 needs about 10 more under the 250 of make lines, so a Task is added before T-1038 that moves the checks on main (check_start_on_main, check_complete_on_main, check_on_main and their helpers, lines 179-249) to a module of their own, behavior unchanged; its draft is shown to the developer before it is added; T-1038 runs as written."
+noted = 2026-12-05 09:10:21+00:00
+
+[[progress]]
+text = "red: exit 1 (--runxfail: test_add_finding_names_the_hand_back, AssertionError: refusal ends 'writes S-0001 alone' without the hand-back words)"
+noted = 2026-12-05 09:06:49+00:00
+task = "T-1037"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-05 09:18:19+00:00
+task = "T-1155"
+
+[[progress]]
+text = "red: exit 1 (test_add_finding_names_the_hand_back failed once the xfail mark was removed)"
+noted = 2026-12-05 09:53:42+00:00
+task = "T-1038"

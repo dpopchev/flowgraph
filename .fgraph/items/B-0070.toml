@@ -1,5 +1,5 @@
 id = "B-0070"
-state = "backlog"
+state = "completed"
 title = "Cut the syncs of a worktree with uncommitted work that need the stash every worktree shares from every one to none"
 description = "Found by the lane haiku-s0205 on 2026-12-02; the stash was the coordinator's instruction. Candidates: git merge --autostash keeps its stash in the per-worktree ref MERGE_AUTOSTASH, not refs/stash (to be probed); or a refusal that names committing the work first. Its Tasks are written when it is ordered."
 parent = "F-0042"
@@ -10,7 +10,16 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-02 12:28:19+00:00
+started = 2026-12-05 09:05:45+00:00
+completed = 2026-12-05 09:26:35+00:00
+agent = "haiku-b0070"
+commit = "45b3ba77"
 filed_during = "S-0205"
+
+[verified]
+answer = "yes"
+text = "Run on main at 45b3ba77 by haiku-b0070 on 2026-12-05: pytest tests/functional/test_sync.py -k 'UncommittedChange or stash' -> 3 passed; in a throwaway repository a started Task's worktree with README.md modified and marker.txt untracked, main moved: fgraph sync exits 2 with fgraph: error: fgraph sync merges main into a work tree with nothing uncommitted: ... holds README.md -- commit the Task's work, or block the Task first (fgraph block T-nnnn --reason TEXT --waiting-on TEXT), then sync; git stash list empty before and after; git status --short after: M README.md, ?? marker.txt, the work intact."
+on = 2026-12-05 09:27:55+00:00
 
 [criterion]
 observed = "On 2026-12-02 fgraph sync refused the worktrees of B-0062 and S-0205, each holding the uncommitted work of a Task blocked on a red main (fgraph sync merges main into a work tree with nothing uncommitted); the lanes moved the work aside with git stash push / pop around the sync as the coordinator told them, and since refs/stash is one for every worktree of a repository, the pop of the S-0205 lane applied the stash of the B-0062 lane (a modify/delete conflict on tests/functional/test_commit_deletions.py); no work was lost"
@@ -18,22 +27,28 @@ expected = "a lane brings main into a worktree that holds the uncommitted work o
 
 [[tasks]]
 id = "T-1035"
-state = "backlog"
+state = "completed"
 title = "Name blocking the Task in the refusal of fgraph sync in src/flowgraph/development/sync.py -> the message tells to commit the Task's work or block the Task first"
 description = "Drafted on 2026-12-03 by read-only subagent sonnet-b0071 and agreed by the developer (agree-all). Its premise is narrower than filed: fgraph sync already refuses a worktree with uncommitted work and never stashes (grep -rn stash src finds only a docstring of land_clean.py; tests/functional/test_sync.py about lines 275-295 test the refusal); the stash came from the lane instructions. What is left of the decision of 2026-12-03 on B-0070 is the words of the refusal and a guard (the next Task). Two files. src/flowgraph/development/sync.py (59 lines; grep -n 'commit it first'): the end of the refusal becomes -- commit the Task's work, or block the Task first (fgraph block T-nnnn --reason TEXT --waiting-on TEXT), then sync. tests/functional/test_sync.py (322 lines; class TestAnUncommittedChange at about line 274): the expected strings of test_sync_is_refused_naming_the_file and of the endswith of test_the_change_is_still_there; this amends those two existing tests, say so in the commit. Red first: edit the two expected strings, see them fail against the old message, then change it. Nothing else changes: no stash, no carry across the merge. Existing tests: the other 18 of the file are untouched and pass. Out of bounds: src/flowgraph/development/sync_git.py, every other file, the docs."
 check = "uv run pytest tests/functional/test_sync.py -q -p no:cacheprovider -k UncommittedChange && grep -q 'block the Task first' src/flowgraph/development/sync.py"
 expected_output = "changed: the refusal of sync_branch in src/flowgraph/development/sync.py ends -- commit the Task's work, or block the Task first (fgraph block T-nnnn --reason TEXT --waiting-on TEXT), then sync; tests/functional/test_sync.py states that message in test_sync_is_refused_naming_the_file and in the endswith of test_the_change_is_still_there"
 created = 2026-12-03 16:22:01+00:00
+started = 2026-12-05 09:06:16+00:00
+completed = 2026-12-05 09:07:23+00:00
+commit = "c1a60fbdff4188bb26c05f4169ab233551c0d39c"
 
 [[tasks]]
 id = "T-1036"
-state = "backlog"
+state = "completed"
 title = "Add a test to tests/functional/test_sync.py that a refused sync leaves the stash empty -> sync never uses the stash every worktree shares"
 description = "Drafted on 2026-12-03 by read-only subagent sonnet-b0071 and agreed by the developer (agree-all). A guard: the behavior already holds on main (grep -rn stash src finds no use), so the test passes on its first run; it keeps the decision of 2026-12-03 on B-0070 that sync never uses the stash every worktree shares. One file: tests/functional/test_sync.py, no source change. Use the existing refused fixture of class TestAnUncommittedChange; one assert: git(worktree, 'stash', 'list') == '' (through the subprocess helper the file already uses). Before the test exists the check exits 5 (no test selected). Existing tests: none changes. Out of bounds: every file under src/, every other test, the docs."
 check = "uv run pytest tests/functional/test_sync.py -q -p no:cacheprovider -k stash"
 guard = true
 expected_output = "changed: tests/functional/test_sync.py holds, in class TestAnUncommittedChange, a test that after the refused sync git stash list in the worktree prints nothing"
 created = 2026-12-03 16:22:06+00:00
+started = 2026-12-05 09:07:27+00:00
+completed = 2026-12-05 09:25:50+00:00
+commit = "84806c0e962641e0cf2d22bac65fb6321b621f1e"
 
 [[knowledge]]
 kind = "decision"
@@ -46,3 +61,8 @@ kind = "decision"
 text = "The developer agreed on 2026-12-03 (agree-all) to keep B-0070 at its smaller size: the read-only drafter sonnet-b0071 found that fgraph sync already refuses a worktree with uncommitted work and never stashes (no use of the stash in src; tests/functional/test_sync.py tests the refusal); the stash came from the lane instructions. What is left: T-1035 the refusal also names blocking the Task, T-1036 a guard test that the stash stays empty. Complexity low."
 noted = 2026-12-03 16:22:44+00:00
 mark = "standing"
+
+[[progress]]
+text = "red: exit 1 (2 failed: test_sync_is_refused_naming_the_file, test_the_change_is_still_there, against the old message); after the change exit 0 (2 passed, 18 deselected)"
+noted = 2026-12-05 09:07:09+00:00
+task = "T-1035"

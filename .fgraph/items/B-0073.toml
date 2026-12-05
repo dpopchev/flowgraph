@@ -19,33 +19,64 @@ expected = "a refused command leaves every file of the record as it was before i
 
 [[tasks]]
 id = "T-1027"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_refused_restores.py, failing on the expected of B-0073: a refused command leaves a file written"
-description = "Drafted on 2026-12-03 by read-only subagent sonnet-b0073 and agreed by the developer (agree-all). One new file (about 80 lines), no source change. Model: tests/functional/test_write_refused.py (its fgraph() helper and replaced_work_item) and files_of of tests/functional/test_supersedes_cycle.py; pytestmark = pytest.mark.functional. Fixture in tmp_path: add feature (with --criterion), add story --parent F-0001 --realizes 1. Test: held = files_of(record); status = fgraph(['remove', 'F-0001', '--reason', 'r'], open_store=replaced_work_item(WorkItemMismatchError('x: the Story written reads back different'))); assert (status, files_of(record)) == (2, held). XFAIL = pytest.mark.xfail(strict=True, reason='B-0073: a refused command leaves the files it wrote'). remove of a Feature saves the Feature file first, then each Story, so the faked Story save is refused after a write (probed on main 2026-12-03: items/F-0001.toml left changed, exit 2); no real record reaches a mismatch, so the fake save is the red, as B-0039 did. Red first: under --runxfail the test fails on the files; before the change the check exits 1 (the file is missing). Existing tests: none changes; if one fails, stop and say which. Out of bounds: every file under src/, every other test, the docs."
+description = "Redrafted on 2026-12-05 on the word of the developer (redraft), from the probes of read-only subagent sonnet-b0073; this description replaces the scenario of the expected output, which fgraph keeps as written once started. The scenario of 2026-12-03 (remove F-0001) no longer fails, since _removed_with_feature of src/flowgraph/command/react.py restores the files itself (1e8551ae); _completion_reacted calls start_next with no restore, so complete S-0001 leaves items/S-0001.toml written completed. Scenario: complete S-0001, on a record of a Feature with two Stories each holding a Task (S-0001 started, its Task completed, S-0002 next), run on open_files with save_work_item delegating to the real save on its first call and raising WorkItemMismatchError from its second (the start of S-0002), exits 2 with one line fgraph: error: ... and leaves every file of .fgraph (text by path) as it was before the command; strict xfail naming B-0073. One new file (about 90 lines), no source change. Model: tests/functional/test_write_refused.py (its fgraph() helper and replaced_work_item) and files_of of tests/functional/test_supersedes_cycle.py; pytestmark = pytest.mark.functional. Fixture in tmp_path, development off (the default): add feature f --criterion x --criterion y; add story --given a --when b --then c --parent F-0001 --realizes 1 (S-0001); the same with --realizes 2 (S-0002); add task 't -> o' --parent S-0001 --output o; add task 't -> o' --parent S-0002 --output o (S-0002 needs a Task, else its start is skipped and the command exits 0); start F-0001; start T-0001; complete T-0001. Test: held = files_of(record); status = fgraph(['complete', 'S-0001'], open_store=<a store whose save_work_item calls the real save on call 1 and raises WorkItemMismatchError('x: the Story written reads back different') from call 2, a call counter in the wrapper>); assert (status, files_of(record)) == (2, held). XFAIL = pytest.mark.xfail(strict=True, reason='B-0073: a refused command leaves the files it wrote'). Red first: under --runxfail the test fails on items/S-0001.toml; before the change the check exits 1 (the file is missing). Existing tests: none changes; if one fails, stop and say which. Out of bounds: every file under src/, every other test, the docs."
 check = "uv run pytest tests/functional/test_refused_restores.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_refused_restores.py"
 expected_output = "created: tests/functional/test_refused_restores.py states that remove F-0001 --reason r on a record of a Feature and one Story, run on open_files with save_work_item replaced by a save raising WorkItemMismatchError, exits 2 with one line fgraph: error: ... and leaves every file of .fgraph (text by path) as it was before the command; the test carries a strict xfail naming B-0073"
 created = 2026-12-03 16:21:17+00:00
+started = 2026-12-05 08:23:54+00:00
+completed = 2026-12-05 08:34:05+00:00
+commit = "baf5874e"
 
 [[tasks]]
 id = "T-1028"
-state = "backlog"
+state = "completed"
 title = "Restore the files a refused command wrote in run() of src/flowgraph/cli.py -> a command refused leaves every file as it was"
 description = "Drafted on 2026-12-03 by read-only subagent sonnet-b0073 and agreed by the developer (agree-all). Two files. src/flowgraph/cli.py (200 lines, about 201 after; make lines holds 250): in the except REFUSED as error: of run() (about line 180) add store.restore_files() as its first line; store is the wrapped store of the try (open_files journals each save, record/store.py about lines 195-237; within and across_worktrees keep restore_files), and its journal is empty when nothing was written, so a refusal before any save restores nothing. If pyright says store is unbound where the except reads it, stop and say so. tests/functional/test_refused_restores.py: remove XFAIL and its mark. Only the REFUSED path restores, as B-0073 is filed: a traceback or another non-zero status is not in it (the decision of 2026-12-03 on B-0073). Red first: remove the mark, see the test fail on the files, then add the call. Existing tests: none changes; if one fails, stop and say which (candidates: test_write_refused, test_supersedes_cycle, test_file_refused). Out of bounds: src/flowgraph/record/store.py, src/flowgraph/record/init.py, src/flowgraph/development/commit.py (its restore stays), every other file, the docs (the next Task)."
 check = "uv run pytest tests/functional/test_refused_restores.py tests/functional/test_write_refused.py tests/functional/test_supersedes_cycle.py tests/functional/test_file_refused.py tests/parser -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_refused_restores.py && grep -q 'restore_files' src/flowgraph/cli.py && make lines && uv run pyright"
 expected_output = "changed: the except REFUSED of run() in src/flowgraph/cli.py calls store.restore_files() before write_error and return 2, so a refused command leaves every file of the record as it was; fgraph says the same line and exits 2; no xfail mark is left in tests/functional/test_refused_restores.py"
 created = 2026-12-03 16:21:22+00:00
+started = 2026-12-05 08:34:08+00:00
+completed = 2026-12-05 08:38:35+00:00
+commit = "a1a88ccc"
 
 [[tasks]]
 id = "T-1029"
-state = "backlog"
+state = "completed"
 title = "Say in docs/domain-model.md that a refused command leaves every file of the record as it was -> its passage on Persistence names B-0073"
 description = "Agreed by the developer on 2026-12-03 (agree-all: a docs Task, as B-0039 and S-0171 had). Change docs/domain-model.md only; find the passage by grep, never by line number; plain ASCII; one or two sentences inside its paragraph; keep the words as it was before the command (B-0073) on one line: the check greps them. If grep -n 'reads back different' docs/domain-model.md finds nothing, find the passage on how a write is journaled and restored (grep -n 'restore' docs/domain-model.md) and say which you used. README.md is not changed unless it says a refused command may leave files written (grep -n 'refused' README.md): if it does, stop and say so. Out of bounds: every other file."
 check = "grep -q 'as it was before the command (B-0073)' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, in its passage on Persistence (grep -n 'reads back different' docs/domain-model.md), says that a command fgraph refuses leaves every file of the record as it was before the command, the files it wrote restored (B-0073)"
 created = 2026-12-03 16:21:27+00:00
+started = 2026-12-05 08:38:38+00:00
+completed = 2026-12-05 09:04:47+00:00
+commit = "d6b91afa"
 
 [[knowledge]]
 kind = "decision"
 text = "The developer agreed on 2026-12-03 (agree-all) the Tasks of B-0073 drafted by read-only subagent sonnet-b0073 (reproduced on main: a refused remove F-0001 leaves items/F-0001.toml written; cli.py except REFUSED does not call restore_files): T-1027 the red test, T-1028 the fix, T-1029 a docs Task in docs/domain-model.md. Scope as filed: only a refused command restores; a traceback or another non-zero status is not in it."
 noted = 2026-12-03 16:22:32+00:00
 mark = "standing"
+
+[[knowledge]]
+kind = "finding"
+text = "Lane sonnet-b0073 found on 2026-12-05 that the reproduction of T-1027 is stale: remove F-0001 --reason r, with save_work_item (WorkItemMismatchError) or save_feature (FeatureMismatchError) replaced by a raiser, exits 2 and leaves every file of .fgraph unchanged; the drafted test XPASSes (strict). The decision of 2026-12-03 says the same run left items/F-0001.toml written on main then. The test file is left untracked in the worktree."
+noted = 2026-12-05 08:25:44+00:00
+mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Read-only investigation sonnet-b0073 on 2026-12-05 (FALSIFIES the hypothesis that no command leaves a file written): the refused remove F-0001 leaves nothing because _removed_with_feature of src/flowgraph/command/react.py calls store.restore_files() on any exception (since 1e8551ae, U-0039), as _feature_completed, _first_started and _bug_filed do; run() of src/flowgraph/cli.py still does not. One command still leaves a file written: complete S-0001 of a Feature with S-0002 next (S-0002 holding a Task), save_work_item raising from its 2nd call (the start of S-0002), exits 2 and leaves items/S-0001.toml written completed; _completion_reacted (react.py about 55-80) calls start_next with no restore. Probed clean: remove F-0001 (1 and 2 Stories), start F-0001, complete of the last work item, verify --no, note --supersedes. Probes in the session scratchpad b0073/."
+noted = 2026-12-05 08:27:48+00:00
+mark = "open"
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1027 redrafted on 2026-12-05 on the word of the developer (redraft): its scenario moves from remove F-0001, which no longer leaves a file written, to complete S-0001 with S-0002 next, whose refused start leaves items/S-0001.toml written; set in its description, since fgraph keeps the output of a started Task; its check, T-1028 and T-1029 unchanged."
+noted = 2026-12-05 08:32:19+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-05 (redraft): T-1027 is redrafted on complete S-0001 with S-0002 next, its check unchanged, the scenario in its description (fgraph keeps the output of a started Task); the fix stays in run() of src/flowgraph/cli.py (T-1028), and T-1029 as agreed."
+noted = 2026-12-05 08:32:28+00:00

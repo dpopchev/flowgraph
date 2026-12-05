@@ -123,3 +123,23 @@ def test_a_line_governs_when_the_output_names_its_path_with_a_line_number() -> N
 
 def test_a_line_governs_when_the_output_names_its_path_with_a_test_name() -> None:
     assert kept_for_output("changed: src/gate.py::test_x holds the gate") == ["S-0001"]
+
+
+def test_a_line_governs_when_the_output_names_a_path_under_its_folder() -> None:
+    entries = [line("S-0001", "src/pkg")]
+    assert kept(entries, [task("changed: src/pkg/module.py holds the gate")]) == ["S-0001"]
+
+
+def test_a_line_governs_a_folder_given_with_a_trailing_slash() -> None:
+    entries = [line("S-0001", "src/pkg/")]
+    assert kept(entries, [task("changed: src/pkg/module.py holds the gate")]) == ["S-0001"]
+
+
+def test_a_line_does_not_govern_a_folder_whose_letters_only_start_the_path() -> None:
+    entries = [line("S-0001", "src/pkg")]
+    assert kept(entries, [task("changed: src/pkgx/module.py holds the gate")]) == []
+
+
+def test_a_line_does_not_govern_a_folder_a_path_after_out_of_bounds_lies_under() -> None:
+    entries = [line("S-0001", "src/pkg")]
+    assert kept(entries, [task("changed: src/a.py", "Out of bounds: src/pkg/module.py")]) == []

@@ -31,3 +31,11 @@ def test_a_path_inside_a_longer_path_is_not_named() -> None:
 def test_two_paths_named_come_in_the_order_given() -> None:
     tasks = [task("changed: src/lane.py and src/gate.py")]
     assert named_paths(["src/gate.py", "src/lane.py"], tasks) == ["src/gate.py", "src/lane.py"]
+
+
+def test_a_folder_with_a_path_under_it_named_is_given() -> None:
+    assert named_paths(["src/pkg"], [task("changed: src/pkg/module.py holds")]) == ["src/pkg"]
+
+
+def test_a_folder_whose_letters_only_start_a_named_path_is_not_given() -> None:
+    assert named_paths(["src/pkg"], [task("changed: src/pkgx/module.py holds")]) == []

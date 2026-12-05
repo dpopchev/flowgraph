@@ -2,10 +2,10 @@
 
 A path is kept from the top of the git work tree of the directory fgraph runs in, or as given
 outside one. It is never checked against the disk: a governed file may be renamed or not yet
-written.
+written. A line that governs a folder governs every path under it (governs_path).
 """
 
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from pathlib import Path
 
 from flowgraph.across.knowledge_list import KnowledgeEntry, collected, newest_first
@@ -44,12 +44,28 @@ def governs_asked(
     )
 
 
+def governs_path(governed: str, path: str) -> bool:
+    """True when the path is the governed path or lies under it, by whole segments.
+
+    One trailing slash on either is ignored, so src/pkg and src/pkg/ govern alike and src/pkgx
+    lies under neither.
+    """
+    folder = governed.rstrip("/")
+    return path.rstrip("/") == folder or path.startswith(folder + "/")
+
+
+def governed_by(entry: KnowledgeEntry, names: Collection[str | None]) -> bool:
+    """True when the entry governs one of the names; a folder it governs reaches each path under."""
+    return any(governs_path(each, name) for each in entry.governs for name in names if name)
+
+
 def governing(text: str, directory: Path, store: Store, open_git: OpenGit) -> list[KnowledgeEntry]:
-    """The lines that govern the file the text names, as given or from the top, newest first."""
+    """The lines that govern the path the text names, as given or from the top, newest first.
+
+    A line that governs a folder governs every path under it.
+    """
     named = {text, placed(text, directory, open_git(directory))}
-    return [
-        entry for entry in newest_first(collected(store), None) if named.intersection(entry.governs)
-    ]
+    return [entry for entry in newest_first(collected(store), None) if governed_by(entry, named)]
 
 
 def governed_text(entries: Sequence[KnowledgeEntry]) -> str:

@@ -53,3 +53,8 @@ task = "T-1068"
 text = "red: exit 1 -- xfail mark removed; the test fails on NoTaskError ('CH-0001 has no Task to start with'), 1 failed, 690 passed in the work_item and refusal tests"
 noted = 2026-12-05 06:05:01+00:00
 task = "T-1069"
+
+[[progress]]
+text = "green: exit 0 -- 691 passed in the work_item and refusal tests; make lines OK; pyright 0 errors"
+noted = 2026-12-05 06:06:29+00:00
+task = "T-1069"

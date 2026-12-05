@@ -1,5 +1,5 @@
 id = "B-0082"
-state = "backlog"
+state = "started"
 title = "Cut the subpackages of src/flowgraph the table of README.md leaves out from two, brief/ and goal/, to none"
 about = [
     "brief",
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-04 10:12:59+00:00
+started = 2026-12-05 12:57:12+00:00
+agent = "haiku-b0082"
 filed_during = "U-0062"
 
 [criterion]

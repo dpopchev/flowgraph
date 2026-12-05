@@ -121,3 +121,8 @@ task = "T-1080"
 text = "red: exit 1 (rewritten show expectations and unmarked tests (1),(2) fail on the missing UTC word)"
 noted = 2026-12-05 06:07:59+00:00
 task = "T-1080"
+
+[[progress]]
+text = "red: exit 1 (19 failed on the missing UTC word in tests/knowledge, tests/about, tests/brief and functional knowledge tests)"
+noted = 2026-12-05 08:14:45+00:00
+task = "T-1081"

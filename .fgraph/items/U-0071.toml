@@ -17,9 +17,10 @@ then = "it prints fgraph 0.27.1, and every other command runs as before"
 
 [[tasks]]
 id = "T-1179"
-state = "backlog"
+state = "started"
 title = "Set the version of pyproject.toml -> 0.27.1, the lock file agreeing"
 description = "Two files at most: pyproject.toml (line 3, version = \"0.24.0\" -> \"0.27.1\") and uv.lock (run uv lock after the edit; commit it only if it changed the flowgraph entry). Red first: the check exits 1 today (it prints fgraph 0.24.0). Existing tests: if a test pins the version 0.24.0, stop and say which. Gate: make check passes before the commit. Out of bounds: every other file."
 check = "test \"$(uv run fgraph --version)\" = \"fgraph 0.27.1\""
 expected_output = "changed: pyproject.toml line 3 reads version = \"0.27.1\"; uv.lock records flowgraph at 0.27.1 if it records the project's version; uv run fgraph --version prints fgraph 0.27.1"
 created = 2026-12-05 15:58:29+00:00
+started = 2026-12-05 15:58:52+00:00

@@ -11,3 +11,9 @@ filed_during = "B-0082"
 [criterion]
 observed = "On 2026-12-05 fgraph start B-0082 --agent haiku-b0082 was refused three times with 'its Tasks name src/flowgraph/status/feature_lines.py, which the Tasks of S-0198, started, name too: land S-0198 first'. T-1063, the one Task of B-0082, names README.md alone by path; the refusal held after its description and its output were reworded without the words src/ and src/flowgraph/ (they stay in the title of T-1063 and in the title and observed of B-0082). The same was seen on S-0209 (finding S-0209#1: cli.py against B-0071, whose item file holds no cli.py). Which field or word of an item fgraph reads as naming every file under a folder is not confirmed."
 expected = "fgraph start refuses a work item for a shared file only when a Task of each item names that file, or a folder that holds it, as a file it changes; a folder word in a title or in prose names no file; else it starts"
+
+[[knowledge]]
+kind = "finding"
+text = "Confirmed by the coordinator on 2026-12-05: fgraph start B-0082 was refused as sharing src/flowgraph/status/feature_lines.py with S-0198 while the title of T-1063 held 'its table of src/flowgraph/ subpackages', and started at once after that title alone was reworded without src/flowgraph/ (its description and output had already been reworded, the refusal holding). So the title of a Task is read as naming files, and a folder word in it names every file under the folder. Not checked: whether the description and the output are read the same way."
+noted = 2026-12-05 12:57:24+00:00
+mark = "standing"

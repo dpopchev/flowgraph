@@ -557,10 +557,13 @@ makes the record at the path, as every other command reads `--dir`: it is refuse
 when the path is a directory already (`--dir PATH is a directory already: fgraph
 init makes the record at the path --dir names, so name one that is not there`),
 and when its parent is no directory (`--dir names PATH, but PARENT is no
-directory`). It prints the record it made. It writes a `config.toml` at the
-defaults, commits on and development off, and in a git work tree it commits that
-file as `chore: make the record`. A directory that holds `.fgraph/` or `fgraph/` is
-refused, exit 2, naming it, and nothing is written. It is the one command that runs
+directory`). It prints the record it made. It writes a `config.toml` that holds every key of the
+configuration, each default commented out under a line saying what it is for, and in a
+git work tree it commits that file as `chore: make the record`. `fgraph config set` and
+`fgraph config unset` write the same file: a key that is set is uncommented
+with its value and every other stays as it was, though a comment of your own in the file
+is not kept. A directory that holds `.fgraph/` or `fgraph/` is
+refused, exit 2, naming it, and nothing is written, so a record is left as it is. It is the one command that runs
 with no record:
 
 ```sh

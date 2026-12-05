@@ -6,11 +6,7 @@ init_record of flowgraph.parser.init makes the record and commits it.
 from collections.abc import Callable
 from pathlib import Path
 
-from flowgraph.record.config import Settings
 from flowgraph.record.location import KEY, NAMES, IsDir
-
-# What the config.toml of a new record holds: the defaults.
-INITIAL: Settings = {"git": {"commit": True}, "development": {"enabled": False}}
 
 # Make the directory of the record; what it returns is ignored.
 MakeDir = Callable[[Path], object]

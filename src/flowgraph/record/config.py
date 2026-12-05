@@ -31,12 +31,12 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
-import tomli_w
 from pydantic import ValidationError
 
 from flowgraph.record.archive import Archive, make_archive
 from flowgraph.record.config_file import ConfigFile
 from flowgraph.record.config_refusal import refusal
+from flowgraph.record.config_text import settings_text
 from flowgraph.record.layers import (
     NO_MAX,
     UNGATED,
@@ -185,11 +185,6 @@ def make_settings(text: str) -> dict[str, dict[str, object]]:
     """
     make_config(text)
     return tomllib.loads(text)
-
-
-def settings_text(settings: Settings) -> str:
-    """The text of the config.toml that writes the settings."""
-    return tomli_w.dumps(settings)
 
 
 def _read[Held](record: Path, make: Callable[[str], Held]) -> Held:

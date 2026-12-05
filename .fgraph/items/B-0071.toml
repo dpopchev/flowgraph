@@ -49,3 +49,8 @@ kind = "decision"
 text = "The developer agreed on 2026-12-03 (agree-all) the Tasks of B-0071 drafted by read-only subagent sonnet-b0071, which answers its open finding B-0071#1: path_words of development/named_files.py strips a trailing colon, so the prose word src/: of T-1018 became the directory src/ and swept the src/ files of T-1015 into its commit (reproduced on main). The fix chosen: a directory word names its files only with two segments or more (src/flowgraph/ yes, src/ no), for commit and complete alike. T-1033 the red test, T-1034 the fix."
 noted = 2026-12-03 16:22:39+00:00
 mark = "standing"
+
+[[progress]]
+text = "red: --runxfail exit 1 (the test fails, 1 failed 11 passed); grep red seen before the edit not run separately"
+noted = 2026-12-05 09:57:09+00:00
+task = "T-1033"

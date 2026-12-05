@@ -110,7 +110,7 @@ def test_a_removed_feature_gives_its_reason_on_a_line_below_it() -> None:
         "F-0001", "a feature title", "removed", 0, 0, reason="dropped from the plan"
     )
     assert status_text([feature]).splitlines()[3:6] == [
-        "removed (1)",
+        "Removed (1)",
         "  F-0001  a feature title",
         "  dropped from the plan",
     ]

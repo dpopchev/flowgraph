@@ -34,6 +34,19 @@ NAMED = {
 # The bucket that stands apart from the flow: listed by status only when it holds an item.
 APART = REMOVED_BUCKET
 
+# The words that head each bucket in every listing; the names above stay in the JSON and the config.
+HEADINGS = {
+    BACKLOG_BUCKET: "Backlog",
+    IN_PROGRESS_BUCKET: "In Progress",
+    COMPLETED_BUCKET: "Completed",
+    REMOVED_BUCKET: "Removed",
+}
+
+
+def heading(bucket: str) -> str:
+    """The word that heads a bucket in a listing; a name that is no bucket raises KeyError."""
+    return HEADINGS[bucket]
+
 
 def is_listed_in(row: WorkItemRow | FeatureRow, bucket: str, states: Collection[str]) -> bool:
     """True when the bucket of those states lists the row: a Feature by the bucket of its row."""

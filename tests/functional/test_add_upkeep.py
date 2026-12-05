@@ -73,11 +73,11 @@ class TestAnUpkeepAddedToARecordWithOneStory:
         self, added: Outcome, tmp_path: Path
     ) -> None:
         assert fgraph(["status", "--backlog"], tmp_path).out == (
-            "backlog (2)\n"
+            "Backlog (2)\n"
             "  S-0001  []  a title\n"
             "  U-0001  []  an upkeep title\n"
-            "in-progress (0)\n"
-            "completed (0)\n"
+            "In Progress (0)\n"
+            "Completed (0)\n"
         )
 
     def test_show_lists_its_bucket_and_criterion(self, added: Outcome, tmp_path: Path) -> None:

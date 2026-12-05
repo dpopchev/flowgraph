@@ -36,7 +36,7 @@ def blocked(*tasks: TaskRow, agent: str = "", parent: str = "") -> WorkItemRow:
 
 def test_a_blocked_work_item_is_listed_under_inprogress_marked_with_what_it_waits_on() -> None:
     assert status_text([blocked(BEGUN)]).splitlines()[1:4] == [
-        "in-progress (1)",
+        "In Progress (1)",
         *MARKED.splitlines(),
     ]
 

@@ -139,7 +139,7 @@ def test_the_row_of_a_task_completed_without_a_commit_carries_none() -> None:
 @pytest.mark.view
 def test_status_lists_a_work_item_completed_without_a_commit_by_id_and_title_alone() -> None:
     assert status_text([work_item_row(WHOLE)]) == (
-        "backlog (0)\nin-progress (0)\ncompleted (1)\n  CH-0001  a title\n"
+        "Backlog (0)\nIn Progress (0)\nCompleted (1)\n  CH-0001  a title\n"
     )
 
 

@@ -123,7 +123,7 @@ class TestAStoryWithOneOfItsTwoTasksCompletedInItsWorktree:
         self, listed: Outcome
     ) -> None:
         assert listed.out == (
-            f"backlog (0)\nin-progress (1)\n  S-0001  1/2 T  {TITLE}\ncompleted (0)\n"
+            f"Backlog (0)\nIn Progress (1)\n  S-0001  1/2 T  {TITLE}\nCompleted (0)\n"
         )
 
 

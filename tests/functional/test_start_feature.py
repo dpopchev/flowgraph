@@ -102,11 +102,11 @@ class TestAFeatureInBacklogWithTwoStoriesEachWithATaskStarted:
         self, started: Outcome, tmp_path: Path
     ) -> None:
         assert fgraph(["status"], tmp_path, LATER).out == (
-            "backlog (0)\n"
-            "in-progress (1)\n"
+            "Backlog (0)\n"
+            "In Progress (1)\n"
             "  F-0001  0/2 W  a feature title\n"
             "    S-0001  0/1 T  a title\n"
-            "completed (0)\n"
+            "Completed (0)\n"
         )
 
     def test_show_of_the_feature_names_its_bucket_and_that_of_each_story(
@@ -150,12 +150,12 @@ class TestTheNextStoryOfAStartedFeatureGivenItsTaskOnceTheFirstIsCompletedStarte
         self, started: Outcome, tmp_path: Path
     ) -> None:
         assert fgraph(["status"], tmp_path, LATER).out == (
-            "backlog (0)\n"
-            "in-progress (1)\n"
+            "Backlog (0)\n"
+            "In Progress (1)\n"
             "  F-0001  1/2 W  a feature title\n"
             "    S-0002  0/1 T  another title\n"
             "    S-0001  1/1 T  a title\n"
-            "completed (0)\n"
+            "Completed (0)\n"
         )
 
 
@@ -165,11 +165,11 @@ def test_a_started_feature_whose_last_story_in_backlog_is_removed_stays_in_progr
     remove = ["remove", "S-0002", "--reason", "not needed"]
     runs(tmp_path, *SECOND_WITHOUT_A_TASK, START_FEATURE, *COMPLETE_FIRST, remove)
     assert fgraph(["status"], tmp_path, LATER).out.splitlines()[:5] == [
-        "backlog (0)",
-        "in-progress (1)",
+        "Backlog (0)",
+        "In Progress (1)",
         "  F-0001  1/1 W  a feature title",
         "    S-0001  1/1 T  a title",
-        "completed (0)",
+        "Completed (0)",
     ]
 
 
@@ -191,11 +191,11 @@ class TestAFeatureWrittenBeforeItHadAStateThatHoldsACompletedStory:
 
     def test_status_lists_it_in_its_derived_bucket(self, record: Path) -> None:
         assert fgraph(["status"], record, LATER).out == (
-            "backlog (0)\n"
-            "in-progress (1)\n"
+            "Backlog (0)\n"
+            "In Progress (1)\n"
             "  F-0001  1/3 W  a feature title\n"
             "    S-0001  1/1 T  a title\n"
-            "completed (0)\n"
+            "Completed (0)\n"
         )
 
     def test_a_story_of_it_is_not_started_before_it(self, record: Path) -> None:
@@ -216,12 +216,12 @@ class TestAFeatureWrittenBeforeItHadAStateThatHoldsACompletedStory:
     ) -> None:
         fgraph(START_FEATURE, record, LATER)
         assert fgraph(["status"], record, LATER).out == (
-            "backlog (0)\n"
-            "in-progress (1)\n"
+            "Backlog (0)\n"
+            "In Progress (1)\n"
             "  F-0001  1/3 W  a feature title\n"
             "    S-0003  0/1 T  a third title\n"
             "    S-0001  1/1 T  a title\n"
-            "completed (0)\n"
+            "Completed (0)\n"
         )
 
 
@@ -237,7 +237,7 @@ def test_the_tasks_and_the_completion_of_a_started_story_take_a_feature_never_st
 def test_a_feature_start_refused_leaves_the_feature_in_backlog(tmp_path: Path) -> None:
     runs(tmp_path, ADD_FEATURE, ADD_STORY, ADD_OTHER, TASK_FOR_OTHER, START_FEATURE)
     assert fgraph(["status"], tmp_path, LATER).out == (
-        "backlog (1)\n  F-0001  [2 W]  a feature title\nin-progress (0)\ncompleted (0)\n"
+        "Backlog (1)\n  F-0001  [2 W]  a feature title\nIn Progress (0)\nCompleted (0)\n"
     )
 
 

@@ -35,7 +35,7 @@ ROWS = [
 
 def test_a_feature_is_listed_in_its_bucket_as_one_line_with_its_progress() -> None:
     assert status_text(ROWS).splitlines()[:3] == [
-        "backlog (2)",
+        "Backlog (2)",
         "  S-0001  []  a title",
         "  F-0001  [2 W]  a feature title",
     ]
@@ -43,7 +43,7 @@ def test_a_feature_is_listed_in_its_bucket_as_one_line_with_its_progress() -> No
 
 def test_a_feature_is_listed_among_the_work_items_of_its_bucket_in_the_order_given() -> None:
     assert status_text(ROWS).splitlines()[-3:] == [
-        "completed (2)",
+        "Completed (2)",
         "  F-0003  a done feature",
         "  S-0006  abc1234  a done title",
     ]
@@ -60,14 +60,14 @@ def test_a_completed_feature_with_its_completed_work_items_is_one_line_with_its_
         "F-0004", "a landed feature", "completed", 1, 1, work_items=[done], commit="def5678"
     )
     assert status_text([landed]).splitlines()[-2:] == [
-        "completed (1)",
+        "Completed (1)",
         "  F-0004  def5678  a landed feature",
     ]
 
 
 def test_the_started_work_items_of_a_feature_are_listed_under_its_line_indented() -> None:
     assert status_text([BEGUN]).splitlines()[1:6] == [
-        "in-progress (1)",
+        "In Progress (1)",
         "  F-0002  1/4 W  a begun feature",
         "    S-0003  1/2 T  a worked title",
         "      => T-0002  a begun task",
@@ -79,14 +79,14 @@ def test_a_work_item_under_its_feature_counts_neither_beside_the_heading_nor_tow
     None
 ):
     assert status_text([BEGUN, ALONE, OTHER], same_top(2)).splitlines()[1:] == [
-        "in-progress (3)",
+        "In Progress (3)",
         "  F-0002  1/4 W  a begun feature",
         "    S-0003  1/2 T  a worked title",
         "      => T-0002  a begun task",
         "    S-0002  0/0 T  a begun title",
         "  S-0004  0/0 T  a title that stands alone",
         "  ... 1 more",
-        "completed (0)",
+        "Completed (0)",
     ]
 
 

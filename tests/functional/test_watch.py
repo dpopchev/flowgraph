@@ -23,9 +23,9 @@ ADD_TASK = ["add", "task", "a task title", "--parent", "S-0001", "--output", "an
 LONG = "a title that is much longer than a terminal of forty columns is wide"
 HEAD = "0/1 W  2026-01-01 00:00:00+00:00\n"
 HEAD_OF_SIX = "0/6 W  2026-01-01 00:00:00+00:00\n"
-IN_BACKLOG = "backlog (1)\n  S-0001  []  a title\nin-progress (0)\ncompleted (0)\n"
+IN_BACKLOG = "Backlog (1)\n  S-0001  []  a title\nIn Progress (0)\nCompleted (0)\n"
 HELD_IN_BACKLOG = IN_BACKLOG.replace("[]", "[1 T]")
-IN_PROGRESS = "backlog (0)\nin-progress (1)\n  S-0001  0/1 T  a title\ncompleted (0)\n"
+IN_PROGRESS = "Backlog (0)\nIn Progress (1)\n  S-0001  0/1 T  a title\nCompleted (0)\n"
 
 # What a terminal reads as: put the cursor home and clear the screen.
 CLEAR = "\x1b[H\x1b[2J"
@@ -145,7 +145,7 @@ def test_on_a_terminal_watch_cuts_a_frame_taller_than_it_and_names_the_lines_lef
 ) -> None:
     watched = fgraph(["watch", "--all", "--count", "1"], six_in_backlog, width=80, height=6)
     assert watched.out == (
-        f"{CLEAR}{HEAD_OF_SIX}backlog (6)\n  S-0001  []  a title\n  S-0002  []  a title\n"
+        f"{CLEAR}{HEAD_OF_SIX}Backlog (6)\n  S-0001  []  a title\n  S-0002  []  a title\n"
         "... 6 more lines\n"
     )
 

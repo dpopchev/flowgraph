@@ -85,7 +85,7 @@ class TestAStartedFeatureBlockedWithAReasonAndWhatItWaitsOn:
         self, blocked: Outcome, tmp_path: Path
     ) -> None:
         assert fgraph(["status"], tmp_path, LATER).out == (
-            f"backlog (0)\nin-progress (1)\n{MARKED}\n    S-0001  0/1 T  a title\ncompleted (0)\n"
+            f"Backlog (0)\nIn Progress (1)\n{MARKED}\n    S-0001  0/1 T  a title\nCompleted (0)\n"
         )
 
     def test_show_lists_it_in_inprogress_as_blocked_with_its_reason_and_what_it_waits_on(
@@ -154,12 +154,12 @@ class TestAStartedFeatureBlockedWhileItHoldsAStoryInBacklog:
     ) -> None:
         runs(tmp_path, *TASK_DONE, COMPLETE_STORY)
         assert fgraph(["status"], tmp_path, LATER).out == (
-            "backlog (0)\n"
-            "in-progress (1)\n"
+            "Backlog (0)\n"
+            "In Progress (1)\n"
             "! F-0001  1/2 W  a feature title\n"
             "  waiting on the sponsor: the budget is not agreed\n"
             "    S-0001  1/1 T  a title\n"
-            "completed (0)\n"
+            "Completed (0)\n"
         )
 
 

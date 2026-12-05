@@ -3549,6 +3549,10 @@ and its merge tool.
   criterion is met, without a word. This is the smallest reading of the
   Finding kept open on F-0013 (refused, warned or silent); the decision is the
   developer's.
+- `fgraph status`, a frame of `fgraph watch` and `fgraph context` head each bucket with a
+  word: Backlog, In Progress, Completed and Removed. The developer's request of 2026-12-01
+  and the decision of 2026-12-04 (S-0200) chose the words; the JSON of status keeps the
+  names backlog, in-progress, completed and removed, and so do the keys of the configuration.
 - `fgraph status` lists a Feature inside its bucket, as one line in place of
   its work items, the developer's words of 2026-11-21: a Feature is an
   umbrella, part of the Backlog, that just holds a couple of work items. The

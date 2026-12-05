@@ -176,7 +176,7 @@ def test_on_a_terminal_the_head_counts_toward_the_height_of_the_frame(every: Pat
 
 def test_the_first_line_of_status_is_the_heading_of_its_first_bucket(every: Path) -> None:
     printed = fgraph(["status"], every, at(LATER)).out
-    assert printed.splitlines()[0].startswith("backlog (")
+    assert printed.splitlines()[0].startswith("Backlog (")
 
 
 def test_watch_exits_with_zero(every: Path) -> None:

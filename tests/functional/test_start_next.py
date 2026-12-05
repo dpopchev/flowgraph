@@ -89,12 +89,12 @@ class TestTheFirstStoryOfAStartedFeatureCompletedWhileTheSecondIsInBacklog:
         self, completed: Outcome, tmp_path: Path
     ) -> None:
         assert fgraph(["status"], tmp_path, LATER).out == (
-            "backlog (0)\n"
-            "in-progress (1)\n"
+            "Backlog (0)\n"
+            "In Progress (1)\n"
             "  F-0001  1/2 W  a feature title\n"
             "    S-0002  0/1 T  another title\n"
             "    S-0001  1/1 T  a title\n"
-            "completed (0)\n"
+            "Completed (0)\n"
         )
 
     def test_the_second_story_takes_the_start_of_its_task(
@@ -128,9 +128,9 @@ class TestTheFirstStoryOfAStartedFeatureCompletedWhileTheSecondHasNoTask:
         self, completed: Outcome, tmp_path: Path
     ) -> None:
         assert fgraph(["status"], tmp_path, LATER).out == (
-            "backlog (0)\n"
-            "in-progress (1)\n"
+            "Backlog (0)\n"
+            "In Progress (1)\n"
             "  F-0001  1/2 W  a feature title\n"
             "    S-0001  1/1 T  a title\n"
-            "completed (0)\n"
+            "Completed (0)\n"
         )

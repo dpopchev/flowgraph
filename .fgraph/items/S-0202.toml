@@ -45,12 +45,13 @@ commit = "ff88ff8e0cbbd311b6b6beaaa406b528b547185f"
 
 [[tasks]]
 id = "T-1114"
-state = "backlog"
+state = "started"
 title = "Change docs/reference.md and docs/domain-model.md to say the Backlog counts more, can start and next on three lines"
 description = "Two files, prose and the one example; keep what S-0198, S-0200 and S-0199 added. In docs/reference.md find by grep of 'can start, next': the sentence 'The more-line of the Backlog reads', the sentence 'with `... N more; M can start, next ID`, M the items of the whole Backlog' and the example '#   ... 4 more; 1 can start, next S-0001'; write them as '... N more', then 'M can start', then 'next ID', each on a line of its own indented as the more-line is, M and ID as before; the example shows three lines. In docs/domain-model.md find the three passages by the same grep (the lines 'M counts every item of the Backlog that can start', 'then one line `... N more; M can start, next ID`' and 'in the Backlog the more-line counts as M') and write them the same way, naming S-0202 (the developer's request of 2026-12-01: more, can start and next in different categories, the truncation and the next kept). Keep 'M can start' whole on a line of each file. Out of bounds: every file but these two."
 check = "! grep -q 'can start, next' docs/reference.md docs/domain-model.md && grep -qF 'M can start' docs/reference.md && grep -qF 'M can start' docs/domain-model.md"
 expected_output = "changed: docs/reference.md and docs/domain-model.md no longer hold the one-line '... N more; M can start, next ID'; each says the cut Backlog is followed by '... N more', 'M can start' and 'next ID' on lines of their own, in status and in a frame of watch, naming S-0202, and the example of fgraph status of a Backlog of five shows the three lines"
 created = 2026-12-04 17:45:38+00:00
+started = 2026-12-05 17:06:24+00:00
 
 [[knowledge]]
 kind = "finding"

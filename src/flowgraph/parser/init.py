@@ -9,7 +9,7 @@ from flowgraph.development.commit import OpenGit, Said, commit_written
 from flowgraph.development.git import GitError
 from flowgraph.item.commands import Written
 from flowgraph.record.config import make_config
-from flowgraph.record.init import INITIAL, MakeDir, RemoveDir, place_record
+from flowgraph.record.init import MakeDir, RemoveDir, place_record
 from flowgraph.record.location import FindNamed, IsDir, no_name
 from flowgraph.store.store import OpenStore
 
@@ -36,7 +36,7 @@ def init_record(
     record = place_record(directory, given, is_dir, named)
     make_dir(record)
     store = open_store(record)
-    store.save_settings(INITIAL)
+    store.save_settings({})
     written = Written(f"record: {record}\n", "chore: make the record")
     try:
         return commit_written(written, store, record, open_git, make_config(""))

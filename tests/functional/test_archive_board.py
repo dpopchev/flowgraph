@@ -151,11 +151,7 @@ class TestThePointerToTheArchive:
 
     def test_config_toml_holds_the_pointer_in_its_table(self, record: Path) -> None:
         held = tomllib.loads((record / ".fgraph" / "config.toml").read_text(encoding="utf-8"))
-        assert held == {
-            "git": {"commit": True},
-            "development": {"enabled": False},
-            "archive": {"board": ".board"},
-        }
+        assert held == {"archive": {"board": ".board"}}
 
     def test_config_show_lists_no_pointer_as_none_at_the_defaults(self, beside: Path) -> None:
         fgraph(["init"], beside)

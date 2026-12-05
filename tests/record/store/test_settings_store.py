@@ -1,11 +1,13 @@
 """The settings of a store: read and written as the config.toml of its record, journaled."""
 
+import tomllib
 from pathlib import Path
 from typing import Never
 
 import pytest
 
 from flowgraph.record import ConfigError
+from flowgraph.record.config_text import settings_text
 from flowgraph.store.store import NoSettingsStoreError, Store, open_files
 
 pytestmark = pytest.mark.edge
@@ -45,7 +47,7 @@ def test_the_settings_of_a_store_are_those_of_the_config_file_of_its_record(
 
 def test_settings_saved_are_written_as_the_config_file_of_the_record(tmp_path: Path) -> None:
     open_files(tmp_path).save_settings(SETTINGS)
-    assert (tmp_path / FILE).read_text(encoding="utf-8") == ENABLED
+    assert tomllib.loads((tmp_path / FILE).read_text(encoding="utf-8")) == SETTINGS
 
 
 def test_settings_saved_change_the_config_file_alone(tmp_path: Path) -> None:
@@ -55,7 +57,7 @@ def test_settings_saved_change_the_config_file_alone(tmp_path: Path) -> None:
 
 
 def test_settings_saved_as_the_file_writes_them_change_no_file(tmp_path: Path) -> None:
-    (tmp_path / FILE).write_text(ENABLED, encoding="utf-8")
+    (tmp_path / FILE).write_text(settings_text(SETTINGS), encoding="utf-8")
     store = open_files(tmp_path)
     store.save_settings(SETTINGS)
     assert store.find_changed_files() == []

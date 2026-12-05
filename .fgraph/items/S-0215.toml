@@ -14,6 +14,11 @@ completed = 2026-12-05 06:02:31+00:00
 agent = "haiku-s0215"
 commit = "2896582b"
 
+[verified]
+answer = "yes"
+text = "Run on main at 37f9f69b (holding the landing 2896582b) on 2026-12-05 by subagent haiku-s0215 in a throwaway record with no git: fgraph add story, upkeep, bug, spike and feature, each given no --about, exited 0, printed added S-0001, U-0001, B-0001, Q-0001, F-0001 alone on stdout and one stderr line each, as 'fgraph: warning: S-0001 is about no term: tag it with fgraph amend S-0001 --about TERM'; add term gate, add story s2 --about gate and add task (no --check, the development off) exited 0 with stderr empty."
+on = 2026-12-05 06:03:54+00:00
+
 [criterion]
 given = "a record, and the method rule that every work item and Feature is tagged with the terms it is about"
 when = "the developer runs fgraph add story, upkeep, bug, spike or feature with no --about"

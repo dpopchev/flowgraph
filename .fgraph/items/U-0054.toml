@@ -14,6 +14,11 @@ agent = "haiku-u0054"
 commit = "a879c2c9"
 filed_during = "U-0022"
 
+[verified]
+answer = "yes"
+text = "Run on main at a879c2c9 by haiku-u0054, 2026-12-05: fgraph brief of U-0068 (Backlog, depends_on U-0064) and of U-0074 (started) printed the same bytes, text and --format json, with the code of a879c2c9 and of its first parent 3bbcfa7d (git archive), both read against the same record: all four diffs empty; waits_for [] in both. make check exit 0: 7277 passed in 873.13s, [DONE] all checks passed; git status clean. No item of the record has a depends_on still open, so a non-empty waits_for is held by the unit tests alone: tests/brief/test_document.py (a started item waits_for ['S-0004']) and the two waits_on tests of tests/status/test_waits.py, all in that make check."
+on = 2026-12-05 19:08:50+00:00
+
 [criterion]
 given = "main after U-0022, where brief/document.py words waits_for as the depends_on of the detail whose bucket is not Completed, without the Backlog condition of waits_for of status/waits.py"
 when = "fgraph brief runs on a work item in Backlog and on one started"

@@ -84,3 +84,8 @@ supersedes = [
 text = "red: exit 0 under xfail (check as printed); with --runxfail the 4 red tests FAIL (apart and no-'; ' tests, status and watch), the 3 guards pass"
 noted = 2026-12-05 15:49:59+00:00
 task = "T-1112"
+
+[[progress]]
+text = "red: not run before the first edit of text.py (breach of the order); the check fails on the old code (xfail grep in test_status_more_lines.py, 4 red tests fail under --runxfail, tests/status shows 5 failing more-line expectations); after the change tests/status passes (425)"
+noted = 2026-12-05 16:09:47+00:00
+task = "T-1113"

@@ -994,6 +994,12 @@ its count and each linked item is one line, its id, its bucket and its title.
   kind, its date, the id of its item and its text; then, as before, the completed
   work items and Tasks whose commits changed it. A governed file no commit touched
   lists the lines alone.
+  A line governs a path by `governs_path(governed, path)` of
+  `across/knowledge_governed.py` (S-0213): true when the path is the governed path or
+  lies under it by whole segments, one trailing slash ignored, so a line that governs
+  `src/pkg` governs `src/pkg/module.py` and not `src/pkgx/other.py`. `fgraph about`,
+  `fgraph about --through` and `fgraph brief` read it; the commit's judgement
+  (`files_not_named`) reads the words of a Task and no `governs`.
 - `--format json` prints the links as one JSON document (S-0156), a second formatter
   of the data the text words (`src/flowgraph/about/links.py`, worded by `about/text.py`,
   formatted by `about/document.py`). `text` is the default and prints what about printed

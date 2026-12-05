@@ -29,3 +29,12 @@ description = "The same files and the same shape as T-1165 of S-0220, for the ke
 check = "uv run pytest tests/record/config/test_config_install.py tests/mcp/record/test_record_held_install.py tests/record/setting/test_show_config.py tests/mcp/record/test_record_tools.py -q -p no:cacheprovider"
 expected_output = "changed: src/flowgraph/record/layers.py defines InstalledBy(command), NotInstalled, NOT_INSTALLED, the alias Installing and the field Delivery.install (keyword-only, default NOT_INSTALLED); [delivery] install is read by make_config, a blank one refused naming delivery.install; fgraph config show lists delivery.install = none after delivery.bump; HeldKey of src/flowgraph/mcp/record.py holds delivery.install; tests/record/config/test_config_install.py and tests/mcp/record/test_record_held_install.py prove it"
 created = 2026-12-05 15:50:00+00:00
+
+[[tasks]]
+id = "T-1170"
+state = "backlog"
+title = "Run the install after a delivery in src/flowgraph/development/install.py -> install_said runs the command and says that it passed, or fails loud with the delivery standing"
+description = "Files: new src/flowgraph/development/install.py; new tests/development/install/test_install_said.py (marker command; a fake runner that records its calls). One assert per test: the command runs at the top; the line on a pass; the warning and the status 2 on a failure; the line names stands (the landing stands, or the tag stands); nothing runs for NotInstalled. Design: the function returns a Said (src/flowgraph/development/commit.py) and raises nothing, so its caller cannot lose the output of the delivery it ends; a status other than 0 is the only failure, as for the gate. The runner is the type RunGate of src/flowgraph/development/gate.py, injected. Red first: the check exits 4, the test file missing. Out of bounds: every file but the two named."
+check = "uv run pytest tests/development/install/test_install_said.py -q -p no:cacheprovider"
+expected_output = "created: src/flowgraph/development/install.py holding install_said(install, top, run_step, stands) that returns a Said: for NotInstalled an empty one, nothing run; for InstalledBy the command run at top through run_step, then installed: COMMAND passed on status 0, else no output, the warning fgraph: error: delivery.install = \"COMMAND\" exited with status N -- STANDS and the status 2; tests/development/install/test_install_said.py proves it"
+created = 2026-12-05 15:50:02+00:00

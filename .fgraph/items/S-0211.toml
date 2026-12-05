@@ -93,3 +93,8 @@ noted = 2026-12-05 05:28:18+00:00
 kind = "deviation"
 text = "On the word of the developer of 2026-12-05 (all): the term of the record fixture is credit-note, as fgraph refuses a term name with a space; the expected output still says credit note (amended in Backlog alone) and this description governs."
 noted = 2026-12-05 05:29:05+00:00
+
+[[progress]]
+text = "red: exit 1 (--runxfail: 5 marked tests fail, unrecognized arguments: --format json; tool gives text)"
+noted = 2026-12-05 05:30:47+00:00
+task = "T-1088"

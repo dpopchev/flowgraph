@@ -108,13 +108,17 @@ def status_rows(store: Store, limit: StartLimit = NEXT_ONLY) -> list[WorkItemRow
     return with_start_now(listed, limit, taken, started_count)
 
 
-def status_item(store: Store, tops: Tops = WHOLE, limit: StartLimit = NEXT_ONLY) -> str:
+def status_item(
+    store: Store, tops: Tops = WHOLE, limit: StartLimit = NEXT_ONLY, limited: bool = False
+) -> str:
     """The text of the work items standing alone and of the Features of the record, by bucket.
 
     Under a top, each heading having its own, it lists that many, the first ones; the rows are
-    those of `status_rows` under the limit.
+    those of `status_rows` under the limit. With limited, In Progress is headed with the started
+    work items against limits.started: status and watch ask for it, context does not.
     """
-    return status_text(status_rows(store, limit), tops, inbox=store.find_inbox())
+    most = limit.started_most if limited else None
+    return status_text(status_rows(store, limit), tops, inbox=store.find_inbox(), started_most=most)
 
 
 def watch_item(
@@ -133,7 +137,9 @@ def watch_item(
     once.
     """
     rows = status_rows(store, limit)
-    text = status_text(rows, tops, buckets, inbox=store.find_inbox())
+    text = status_text(
+        rows, tops, buckets, inbox=store.find_inbox(), started_most=limit.started_most
+    )
     return frame_head(record_progress(rows), at, record) + text
 
 
@@ -154,4 +160,4 @@ def status_output(
     if chosen_format(format_) == JSON:
         rows = status_rows(store, limit)
         return status_short_json(rows, tops) if short else status_json(rows)
-    return cut_lines(status_item(store, tops, limit), width)
+    return cut_lines(status_item(store, tops, limit, limited=True), width)

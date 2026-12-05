@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from flowgraph.cli import open_files, read_config, run
 
 pytestmark = pytest.mark.functional
 
@@ -25,9 +25,6 @@ ADD_FEATURE = ["add", "feature", "a feature title", "--criterion", "a criterion"
 UNDER_FEATURE = ["--parent", "F-0001"]
 LIMIT = ["config", "set", "limits.started", "3"]
 BLOCK = ["block", "S-0002", "--reason", "no key", "--waiting-on", "developer"]
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="S-0217: In Progress is headed by its count only and no line shows an age"
-)
 COMMANDS = [["status"], ["watch", "--count", "1"]]
 AGE = re.compile(r"[0-9]+d  ")
 
@@ -54,6 +51,7 @@ def fgraph(argv: Sequence[str], cwd: Path, moment: datetime) -> Outcome:
         err.append,
         open_store=open_files,
         open_git=lambda _: None,
+        load_config=read_config,
         now=lambda: moment,
         wait=lambda _: None,
         width=lambda: None,
@@ -97,7 +95,6 @@ def lines_of(cwd: Path, command: Sequence[str], moment: datetime = READ) -> list
     return fgraph(command, cwd, moment).out.splitlines()
 
 
-@XFAIL
 @pytest.mark.parametrize("command", COMMANDS)
 def test_in_progress_is_headed_with_the_started_against_the_limit(
     tmp_path: Path, command: list[str]
@@ -105,32 +102,27 @@ def test_in_progress_is_headed_with_the_started_against_the_limit(
     assert "In Progress (2/3)" in lines_of(two_started(tmp_path), command)
 
 
-@XFAIL
 @pytest.mark.parametrize("command", COMMANDS)
 def test_a_work_item_started_three_days_ago_shows_3d(tmp_path: Path, command: list[str]) -> None:
     assert "  S-0001  0/1 T  3d  title 1" in lines_of(two_started(tmp_path), command)
 
 
-@XFAIL
 @pytest.mark.parametrize("command", COMMANDS)
 def test_a_work_item_started_one_day_ago_shows_1d(tmp_path: Path, command: list[str]) -> None:
     assert "  S-0002  0/1 T  1d  title 2" in lines_of(two_started(tmp_path), command)
 
 
-@XFAIL
 def test_a_work_item_started_at_the_clock_shows_0d(tmp_path: Path) -> None:
     moment = START + 2 * DAY
     assert "  S-0002  0/1 T  0d  title 2" in lines_of(two_started(tmp_path), ["status"], moment)
 
 
-@XFAIL
 def test_a_blocked_work_item_is_not_counted_in_the_heading(tmp_path: Path) -> None:
     two_started(tmp_path)
     fgraph(BLOCK, tmp_path, START + 2 * DAY)
     assert "In Progress (1/3)" in lines_of(tmp_path, ["status"])
 
 
-@XFAIL
 def test_a_blocked_work_item_still_shows_its_age_behind_its_mark(tmp_path: Path) -> None:
     two_started(tmp_path)
     fgraph(BLOCK, tmp_path, START + 2 * DAY)
@@ -147,7 +139,6 @@ UNDER = [
 ]
 
 
-@XFAIL
 def test_a_started_work_item_under_a_feature_shows_its_age(tmp_path: Path) -> None:
     out = lines_of(record(tmp_path, UNDER), ["status"], START + DAY)
     assert [line for line in out if "S-0001" in line and "1d  " in line] != []

@@ -76,6 +76,7 @@ class WorkItemRow:
     waits_for: list[str] = field(default_factory=list[str], kw_only=True)
     next_to_start: bool = field(default=False, kw_only=True)
     branch_older_than: str = field(default="", kw_only=True)
+    started_days: int | None = field(default=None, kw_only=True)
     flow: FlowTimes | None = field(default=None, kw_only=True)
     about: list[str] = field(default_factory=list[str], kw_only=True)
 

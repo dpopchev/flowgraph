@@ -1,11 +1,14 @@
 id = "B-0097"
-state = "backlog"
+state = "removed"
 title = "Cut the starts fgraph refuses as sharing a file that no Task of the work item names by its path from every one to none"
 about = [
     "task",
 ]
 complexity = "medium"
 created = 2026-12-05 12:08:05+00:00
+removed = 2026-12-05 13:11:12+00:00
+reason = "removed on the word of the developer of 2026-12-05 (dedupe): a duplicate of B-0087, which holds the same refusal of B-0082 (B-0087#1), its cause traced in src/flowgraph/development/overlap.py (B-0087#4) and the developer's files-only decision (B-0087#5). Read-only drafter sonnet-b0097 confirmed that title, description and output of a Task are read alike (overlap.py:41). The full path named as a model to read stays the open question of B-0087."
+superseded_by = "B-0087"
 filed_during = "B-0082"
 
 [criterion]

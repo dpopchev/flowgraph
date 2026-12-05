@@ -103,6 +103,14 @@ supersedes = [
     "S-0204#1",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Settled at the close of F-0043 on 2026-12-05 (the developer: tag and release): the redrafted Tasks were worked, landed at 521720c0 and verified; status, a frame and context list the file names of local/inbox beside the .fgraph the run reads, above the Backlog, and the JSON holds no inbox."
+noted = 2026-12-05 20:04:30+00:00
+supersedes = [
+    "S-0204#3",
+]
+
 [[progress]]
 text = "red: exit 0 (3 strict xfail red tests fail under --runxfail; 8 guards pass)"
 noted = 2026-12-05 18:42:15+00:00

@@ -21,6 +21,11 @@ progress = [
     { text = "red: exit 1", noted = 2026-12-05 12:56:06+00:00, task = "T-1158" },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by haiku-s0209 on 2026-12-05 at the code of 714690fe (git archive). The Given does not hold in the real record (F-0033 and F-0037 are completed: fgraph goal F-0033 F-0037 -> 'F-0033 holds no work item in Backlog', exit 2), so the run used a throwaway record holding F-0001 and F-0002, each with one planned Story, and an empty F-0003. goal F-0001 F-0002 -> exit 0, one line: '/goal Develop F-0001 and F-0002 until fgraph show F-0001 lists S-0001 completed and fgraph show F-0002 lists S-0002 completed, or stop after 8 hours. ...'. goal --hours 3 F-0001 F-0002 -> the same line, 'or stop after 3 hours', exit 0. goal F-0001 F-0001 -> 'fgraph: error: F-0001 is named twice: name each Feature once', exit 2. goal F-0001 F-0002 F-0003 -> 'fgraph: error: F-0003 holds no work item in Backlog', exit 2, as said today for one Feature."
+on = 2026-12-05 13:25:37+00:00
+
 [criterion]
 given = "a record whose development is driven by an agent, with F-0033 and F-0037 each holding planned work items in Backlog"
 when = "the developer runs fgraph goal F-0033 F-0037"

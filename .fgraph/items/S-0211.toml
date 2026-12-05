@@ -86,3 +86,8 @@ noted = 2026-12-04 20:02:03+00:00
 kind = "deviation"
 text = "On the word of the developer of 2026-12-05 (all): the term of the example is credit-note, not credit note -- lane sonnet-s0211 found fgraph add term 'credit note' refused with exit 2 (\"'credit note' is no term name: lowercase words of letters and digits joined by -\"), so no record can hold it. The JSON asked for is unchanged; the Given, the Then and the Tasks T-1088 to T-1091 name credit-note. The expected output of T-1088, started, still says credit note, since fgraph amends a Task's output in Backlog alone; its description governs."
 noted = 2026-12-05 05:28:17+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-05 (all): the term of the criterion is credit-note, a valid term name; term names keep the rule of lowercase words joined by -, and spaces in term names are not asked for here."
+noted = 2026-12-05 05:28:18+00:00

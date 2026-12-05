@@ -30,9 +30,10 @@ def watching(tmp_path: Path) -> Iterator[subprocess.Popen[str]]:
 
 
 def line_after_head(process: subprocess.Popen[str]) -> str:
-    """The line under the head of the first frame, read within PATIENCE seconds; empty without.
+    """The line under the head and the record line of the first frame; empty without.
 
-    The frame is written whole, so once its head is ready the line under it is too.
+    Read within PATIENCE seconds. The frame is written whole, so once its head is ready the
+    lines under it are too.
     """
     assert process.stdout is not None
     with selectors.DefaultSelector() as selector:
@@ -40,6 +41,7 @@ def line_after_head(process: subprocess.Popen[str]) -> str:
         ready = selector.select(PATIENCE)
     if not ready:
         return ""
+    process.stdout.readline()
     process.stdout.readline()
     return process.stdout.readline()
 

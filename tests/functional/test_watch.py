@@ -21,8 +21,6 @@ CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 ADD_STORY = ["add", "story", "a title", *CRITERION]
 ADD_TASK = ["add", "task", "a task title", "--parent", "S-0001", "--output", "an output"]
 LONG = "a title that is much longer than a terminal of forty columns is wide"
-HEAD = "0/1 W  2026-01-01 00:00:00+00:00\n"
-HEAD_OF_SIX = "0/6 W  2026-01-01 00:00:00+00:00\n"
 IN_BACKLOG = "Backlog (1)\n  S-0001  []  a title\nIn Progress (0)\nCompleted (0)\n"
 HELD_IN_BACKLOG = IN_BACKLOG.replace("[]", "[1 T]")
 IN_PROGRESS = "Backlog (0)\nIn Progress (1)\n  S-0001  0/1 T  a title\nCompleted (0)\n"
@@ -41,6 +39,11 @@ class Outcome:
     status: int
     out: str
     err: str
+
+
+def head(record: Path, held: int = 1) -> str:
+    """The head of a frame of a record with no work item completed: its progress, then its path."""
+    return f"0/{held} W  2026-01-01 00:00:00+00:00\nrecord: {record / '.fgraph'}\n"
 
 
 def no_wait(_: float) -> None:
@@ -104,11 +107,16 @@ class TestAStoryInBacklogStartedBetweenTwoFrames:
     def test_watch_exits_with_zero(self, watched: Outcome) -> None:
         assert watched.status == 0
 
-    def test_the_first_frame_lists_the_story_under_backlog(self, watched: Outcome) -> None:
-        assert watched.out.startswith(HEAD + HELD_IN_BACKLOG)
+    def test_the_first_frame_lists_the_story_under_backlog(
+        self, watched: Outcome, tmp_path: Path
+    ) -> None:
+        assert watched.out.startswith(head(tmp_path) + HELD_IN_BACKLOG)
 
-    def test_the_next_frame_lists_the_story_under_in_progress(self, watched: Outcome) -> None:
-        assert watched.out.removeprefix(HEAD + HELD_IN_BACKLOG) == HEAD + IN_PROGRESS
+    def test_the_next_frame_lists_the_story_under_in_progress(
+        self, watched: Outcome, tmp_path: Path
+    ) -> None:
+        after = watched.out.removeprefix(head(tmp_path) + HELD_IN_BACKLOG)
+        assert after == head(tmp_path) + IN_PROGRESS
 
 
 def test_watch_waits_five_seconds_between_two_frames(tmp_path: Path) -> None:
@@ -125,42 +133,43 @@ def test_watch_waits_the_seconds_given_with_n(tmp_path: Path) -> None:
 
 def test_ctrl_c_ends_watch_with_zero_after_the_frame_written(tmp_path: Path) -> None:
     fgraph(ADD_STORY, tmp_path)
-    assert fgraph(["watch"], tmp_path, wait=interrupt) == Outcome(0, HEAD + IN_BACKLOG, "")
+    watched = fgraph(["watch"], tmp_path, wait=interrupt)
+    assert watched == Outcome(0, head(tmp_path) + IN_BACKLOG, "")
 
 
 def test_on_a_terminal_a_frame_replaces_the_one_before_it(tmp_path: Path) -> None:
     fgraph(ADD_STORY, tmp_path)
-    watched = fgraph(["watch", "--count", "2"], tmp_path, width=80)
-    assert watched.out == f"{CLEAR}{HEAD}{IN_BACKLOG}{CLEAR}{HEAD}{IN_BACKLOG}"
+    watched = fgraph(["watch", "--count", "2"], tmp_path, width=200)
+    frame = head(tmp_path) + IN_BACKLOG
+    assert watched.out == f"{CLEAR}{frame}{CLEAR}{frame}"
 
 
 def test_on_a_terminal_watch_cuts_a_line_to_its_width(tmp_path: Path) -> None:
     fgraph(["add", "story", LONG, *CRITERION], tmp_path)
     watched = fgraph(["watch", "--count", "1"], tmp_path, width=40)
-    assert watched.out.splitlines()[2] == "  S-0001  []  a title that is much lo..."
+    assert watched.out.splitlines()[3] == "  S-0001  []  a title that is much lo..."
 
 
 def test_on_a_terminal_watch_cuts_a_frame_taller_than_it_and_names_the_lines_left_out(
     six_in_backlog: Path,
 ) -> None:
-    watched = fgraph(["watch", "--all", "--count", "1"], six_in_backlog, width=80, height=6)
+    watched = fgraph(["watch", "--all", "--count", "1"], six_in_backlog, width=200, height=6)
     assert watched.out == (
-        f"{CLEAR}{HEAD_OF_SIX}Backlog (6)\n  S-0001  []  a title\n  S-0002  []  a title\n"
-        "... 6 more lines\n"
+        f"{CLEAR}{head(six_in_backlog, 6)}Backlog (6)\n  S-0001  []  a title\n... 7 more lines\n"
     )
 
 
 def test_watch_written_to_no_terminal_lists_a_line_whole(tmp_path: Path) -> None:
     fgraph(["add", "story", LONG, *CRITERION], tmp_path)
     watched = fgraph(["watch", "--count", "1"], tmp_path)
-    assert watched.out.splitlines()[2] == f"  S-0001  []  {LONG}"
+    assert watched.out.splitlines()[3] == f"  S-0001  []  {LONG}"
 
 
 def test_watch_lists_the_first_line_of_the_backlog_then_how_many_more(
     six_in_backlog: Path,
 ) -> None:
     watched = fgraph(["watch", "--count", "1"], six_in_backlog)
-    assert watched.out.splitlines()[2:6] == [
+    assert watched.out.splitlines()[3:7] == [
         "  S-0001  []  a title",
         "  ... 5 more",
         "  1 can start",
@@ -170,7 +179,7 @@ def test_watch_lists_the_first_line_of_the_backlog_then_how_many_more(
 
 def test_watch_all_lists_every_item(six_in_backlog: Path) -> None:
     watched = fgraph(["watch", "--all", "--count", "1"], six_in_backlog)
-    assert watched.out.splitlines()[6:8] == ["  S-0005  []  a title", "  S-0006  []  a title"]
+    assert watched.out.splitlines()[7:9] == ["  S-0005  []  a title", "  S-0006  []  a title"]
 
 
 @pytest.mark.parametrize(

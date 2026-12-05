@@ -1,5 +1,5 @@
 id = "S-0201"
-state = "started"
+state = "completed"
 title = "Raise the frames of fgraph watch that say where the record they read is from none to every one"
 description = "From the developer's request of 2026-12-01 (inbox note, item 7). Its Tasks are written when it is ordered."
 parent = "F-0043"
@@ -11,6 +11,14 @@ about = [
 complexity = "low"
 created = 2026-12-01 16:04:54+00:00
 started = 2026-12-05 17:19:38+00:00
+completed = 2026-12-05 18:40:45+00:00
+agent = "haiku-s0201"
+commit = "363b4f44"
+
+[verified]
+answer = "yes"
+text = "Run by haiku-s0201 on 2026-12-05 against main at 359ff0e3 (363b4f44, the merge of S-0201, its ancestor), on a throwaway record made by fgraph -d DIR init (which printed 'record: DIR'). fgraph -d DIR watch --count 1 printed '0/1 W  2026-12-05 18:41:29+00:00', then 'record: /tmp/claude-1000/s/169804770191/scratchpad/s0201-run', the record directory the run read, then 'Backlog (1)' and the rest; fgraph -d DIR status printed no line starting with 'record: '."
+on = 2026-12-05 18:41:43+00:00
 
 [criterion]
 given = "a record of fgraph in a repository"
@@ -19,30 +27,51 @@ then = "the frame names the location of the record it reads"
 
 [[tasks]]
 id = "T-1115"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_watch_record.py -> failing on the criterion of S-0201"
 description = "One new file, no source change: tests/functional/test_watch_record.py (new), pytestmark = pytest.mark.functional, one assert per test. Two fixtures. (1) plain: copy CRITERION, Outcome, fgraph, at and record of tests/functional/test_watch_frame.py, a record with one Story in tmp_path. (2) worktree: copy IDENTITY, DEVELOPMENT_ON, FIRST, git, the autouse environment and the fixture checkout (with story and task) of tests/functional/test_watch_worktree.py, with its fgraph helper (which takes the cwd). XFAIL = pytest.mark.xfail(strict=True, reason='S-0201: a frame of watch does not say where the record is'). Red tests under XFAIL, one each: `watch --count 1` in tmp_path: splitlines()[1] == f'record: {tmp_path / \".fgraph\"}'; `watch --count 2`: the lines that start with 'record: ' == [that, that]; in the worktree FIRST of the second fixture, `watch --count 1`: splitlines()[1] == f'record: {checkout / \".fgraph\"}' (the record of main; if the run prints the same path in another form, write what it prints and say so). Guards, no mark: no line of `status` and of `context` starts with 'record: '; the first line of the frame still ends with the time (+00:00). See each marked test fail under --runxfail. Existing tests: none changes. Out of bounds: every file under src/, every other test file, README.md, docs/."
 check = "uv run pytest tests/functional/test_watch_record.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_watch_record.py"
 expected_output = "created: tests/functional/test_watch_record.py states that each frame of fgraph watch has, right under its head line, the line 'record: <path of .fgraph>', in a worktree the path of the record of main, and that fgraph status prints no such line. Each red test carries a strict xfail naming S-0201"
 created = 2026-12-04 17:45:40+00:00
+started = 2026-12-05 17:20:28+00:00
+completed = 2026-12-05 17:21:52+00:00
+commit = "c98b3af2359ccad2a798b6ff5c4b15fae277bed0"
 
 [[tasks]]
 id = "T-1116"
-state = "backlog"
+state = "completed"
 title = "Write the line 'record: <path>' under the head of a frame in frame_head of src/flowgraph/status/frame.py and pass the path of the record from src/flowgraph/cli.py"
 description = "Source: (1) src/flowgraph/status/frame.py (about 50 lines): frame_head(progress, at, record: Path) returns f'{done}/{held} W  {stamp}\\nrecord: {record}\\n'; docstrings say so; import Path. (2) src/flowgraph/status/view.py: watch_item(store, tops, limit, buckets, at, record) passes it to frame_head. (3) src/flowgraph/watch_shell.py: watch_frames(args, store, write, wait, width, height, config, now, record: Path) passes it in read_frame; docstring says a frame opens with the progress, the time and the record read. (4) src/flowgraph/cli.py: the call `watch_frames(args, store, write, wait, width, height, config, now)` gets the variable `path` the same case holds (the record read, that of main in a worktree); nothing else of cli.py changes. A frame stays the text of status under its head: only the head grows. Tests rewritten, 8 files from a grep of the tests that read a frame of watch by its head or an index, whose hits were read, each only where a frame is read: tests/status/test_frame.py (the head test takes a Path and expects the two lines); tests/status/test_output.py (the watch_item call gets a record); tests/functional/test_watch.py (HEAD and HEAD_OF_SIX are followed by the record line; the lines taken by an index, [2], [2:4], [6:8], and the height-6 frame count it); tests/functional/test_watch_frame.py (test_a_frame_without_its_first_line_is_what_status_prints keeps its meaning: it drops the two lines of the head, `''.join(out.splitlines(keepends=True)[2:])`, and equals status; the terminal-height test counts the record line); tests/functional/test_status_backlog_top.py (HEAD + SHORT / WHOLE of the three watch tests); tests/functional/test_watch_worktree.py (HEAD + FRAME: the path is that of the checkout); tests/functional/test_status_task_count.py (the watch slice [1:4] becomes [2:5]); tests/status/watch/test_pipe.py (line_after_head reads the line after the record line). Consumers read and left alone (OBSERVED): fgraph status and fgraph context print no head; Makefile smoke does not run watch. Run tests/status and tests/functional whole; a failure in a file not named here: stop and say which. Out of bounds: text.py, buckets.py, work_item_lines.py, feature_lines.py, README.md, docs/."
 check = "uv run pytest tests/status tests/functional -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_watch_record.py && grep -q 'record: ' src/flowgraph/status/frame.py && make lines && uv run pyright"
 expected_output = "changed: frame_head of src/flowgraph/status/frame.py takes the record path and returns the head line then 'record: <path>' on a line of its own; watch_item of src/flowgraph/status/view.py, watch_frames of src/flowgraph/watch_shell.py and the call in src/flowgraph/cli.py pass it; no xfail mark is left in tests/functional/test_watch_record.py; the 8 existing test files that read the head of a frame hold the line"
 created = 2026-12-04 17:45:41+00:00
+started = 2026-12-05 17:21:56+00:00
+completed = 2026-12-05 18:23:54+00:00
+commit = "4589bfaa60a2cc088564868366e7f01826bf95e2"
 
 [[tasks]]
 id = "T-1117"
-state = "backlog"
+state = "completed"
 title = "Change docs/reference.md and docs/domain-model.md to say a frame of fgraph watch names the record it reads under its head line"
 description = "Two files, prose and one example; keep what the earlier work items of F-0043 added. In docs/reference.md find by grep the sentence 'a frame opens with one line of its own' and say it opens with that line and a second, 'record: <path>', the record it reads (in the worktree of a work item, the record of main); in the example after 'fgraph watch --count 1' add '# record: /path/to/project/.fgraph' right under '# 12/40 W  2026-11-23 14:05:09+00:00'; `fgraph status` and `fgraph context` print no such line. In docs/domain-model.md find the bullet 'A frame is its own (S-0105' by grep and add a bullet after the one S-0202 changed: the head is followed by 'record: <path>', the record directory the run reads (src/flowgraph/cli.py holds it), the developer's request of 2026-12-01 (S-0201). Out of bounds: every file but these two."
 check = "grep -qF 'record: /path/to/project/.fgraph' docs/reference.md && grep -qF 'record: <path>' docs/domain-model.md"
 expected_output = "changed: docs/reference.md, the sentence on the head line of a frame and the example frame show a line 'record: /path/to/project/.fgraph' under '12/40 W  ...'; changed: docs/domain-model.md, the bullet on the head of a frame and a new bullet say the same, naming S-0201"
 created = 2026-12-04 17:45:43+00:00
+started = 2026-12-05 18:23:59+00:00
+completed = 2026-12-05 18:40:01+00:00
+commit = "b9569a8ed0410c610f1103d0c8b8726263b26e3d"
+
+[[tasks]]
+id = "T-1182"
+state = "completed"
+title = "Change the worktree test of tests/functional/test_watch_record.py to the record the run reads -> a frame in a worktree names that worktree's .fgraph"
+description = "Changes tests/functional/test_watch_record.py only, with Edit: rename test_in_a_worktree_the_frame_names_the_record_of_main to test_in_a_worktree_the_frame_names_the_record_it_reads and expect the line 'record: ' followed by the .fgraph of the worktree of FIRST (the path the run prints there, read from a run; the worktree folder is <checkout>.worktrees/<FIRST>-<slug>), not that of the checkout. Filed on the word of the developer of 2026-12-05 (go ahead, pick reads; standing decision on F-0043 superseding F-0043#3): a frame names the .fgraph the run reads, in a worktree its own. Worked before T-1116 is committed, since T-1116's check runs tests/functional whole. The XFAIL constant and marks of the same file, removed in the worktree for T-1116, go in this commit with it, the file being one. Out of bounds: every other file."
+check = "grep -q 'def test_in_a_worktree_the_frame_names_the_record_it_reads' tests/functional/test_watch_record.py && ! grep -q 'names_the_record_of_main' tests/functional/test_watch_record.py"
+expected_output = "changed: tests/functional/test_watch_record.py, test_in_a_worktree_the_frame_names_the_record_of_main renamed test_in_a_worktree_the_frame_names_the_record_it_reads, expecting splitlines()[1] == f'record: {the worktree of FIRST / \".fgraph\"}', the path the run prints there"
+created = 2026-12-05 17:45:53+00:00
+started = 2026-12-05 17:46:14+00:00
+completed = 2026-12-05 17:47:32+00:00
+commit = "74d22b0bcd77e4455dd8eeda4776b9fb4a7dabbe"
 
 [[knowledge]]
 kind = "finding"
@@ -73,3 +102,18 @@ mark = "standing"
 supersedes = [
     "S-0201#1",
 ]
+
+[[progress]]
+text = "red: exit 0 under strict xfail (3 xfailed, 3 passed); under --runxfail the 3 marked tests fail with the frame's line 2 missing (Backlog (1) in place of record: ...)"
+noted = 2026-12-05 17:21:42+00:00
+task = "T-1115"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-05 17:46:20+00:00
+task = "T-1182"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-05 18:24:03+00:00
+task = "T-1117"

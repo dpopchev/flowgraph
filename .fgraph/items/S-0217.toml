@@ -44,13 +44,16 @@ commit = "3f7a9df5e6ad59aa58ca04c70727318842d596e7"
 
 [[tasks]]
 id = "T-1142"
-state = "started"
+state = "blocked"
 title = "Say in docs/reference.md and docs/domain-model.md that In Progress is headed with the started work items against limits.started and each started work item shows its age -> both pages say it"
 description = "Two files; find the passages by grep, never by line number: docs/reference.md by `grep -n 'held to `limits.started`' docs/reference.md` (the paragraph of S-0205) and by the example sections of `fgraph status` (a ```sh block whose lines are written `# In Progress (n)` after F-0043); docs/domain-model.md by `grep -n 'limits.started' docs/domain-model.md` (the bullet that says a start is held to it). Say: with limits.started set, In Progress is headed with the work items started against the limit, `In Progress (2/3)`, a blocked work item not counted, as the refusal counts; each work item of the bucket shows the whole days since its start, `3d`, `0d` on the day it started, after its Tasks count; with the limit unset nothing is shown; the JSON and the keys of the configuration are unchanged; fgraph context shows neither. One example block with the heading and two lines, plain ASCII, whole phrases the check greps. Do not mark the new block with @@page-command unless the lane has run it. Out of bounds: every other file and every other passage of both pages."
 check = "grep -qF 'In Progress (2/3)' docs/reference.md && grep -qF 'the whole days since its start' docs/reference.md && grep -qF 'the whole days since its start' docs/domain-model.md && grep -qF 'S-0217' docs/domain-model.md"
 expected_output = "changed: docs/reference.md, next to the passage that says what fgraph status and fgraph watch name as able to start is held to limits.started, gains one paragraph and one example with `In Progress (2/3)` and `3d`, saying the number counts the work items started with a blocked one not counted, the age is the whole days since the start, 0d on the day, shown only with the limit set, and the JSON keys do not change (S-0217); changed: docs/domain-model.md gains a bullet with the same facts beside the one on limits.started"
 created = 2026-12-04 18:37:56+00:00
 started = 2026-12-05 20:11:23+00:00
+since = 2026-12-05 20:27:57+00:00
+reason = "make check failed lint (E501) on the first line of src/flowgraph/status/headed.py (T-1141 output, 101 chars); the fix is a shortened docstring, uncommitted in the worktree, and T-1142 cannot commit it (its brief names only the two docs). The gate passed with the fix (7327 passed). Docs edits are done and uncommitted too. Needs: the brief of T-1142 to name headed.py, or a new Task for the docstring, then commit."
+waiting_on = "coordinator"
 
 [[knowledge]]
 kind = "finding"

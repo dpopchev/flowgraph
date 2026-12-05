@@ -14,6 +14,11 @@ completed = 2026-12-05 07:02:43+00:00
 agent = "sonnet-s0214"
 commit = "5d869a9e"
 
+[verified]
+answer = "yes"
+text = "Run on main at 31e4e43f (after the landing 5d869a9e) on 2026-12-05 by subagent sonnet-s0214 in a throwaway record (a Story S-0001 about gate, its Task T-0001 with output 'changed: src/gate.py holds the gate', a standing decision S-0001#1 governing src/gate.py): fgraph graph exited 0 and held the node {id S-0001#1, kind line, title 'the gate runs first', bucket null}, the node {id src/gate.py, kind file}, the edges governs S-0001#1 -> src/gate.py, names T-0001 -> src/gate.py and task of T-0001 -> S-0001, so the walk S-0001#1 -governs-> src/gate.py <-names- T-0001 -task of-> S-0001 reaches the work item. Against fgraph graph of 5d869a9e^1 on the same record: top-level keys nodes, edges, knowledge in both; every node keeps id, kind, title, bucket (a Task its state); each knowledge entry keeps about, governs, item, kind, noted, text and gains ref."
+on = 2026-12-05 07:03:41+00:00
+
 [criterion]
 given = "a record with a live standing line that governs src/gate.py and a Task whose expected output names src/gate.py"
 when = "the developer runs fgraph graph"

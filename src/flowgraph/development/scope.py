@@ -27,6 +27,7 @@ from flowgraph.work_item import (
     WorkItem,
     WorkItemId,
     WorkItemIdError,
+    WorkItemNotFoundError,
     WorkItemState,
     work_item_id_text,
 )
@@ -36,6 +37,12 @@ OWNED = re.compile(r"wi/([A-Z]+-\d+)-.+")
 
 # The refusal of a Task's write off its worktree: the id of the work item, then the path of it.
 WRITTEN_IN_WORKTREE = "{} is started: its Tasks are written in its worktree, {}"
+
+# The words a refusal of a new work item adds: the finding goes to the coordinator.
+HAND_BACK = (
+    "; put the finding in your hand-back and the coordinator files it on main"
+    " with fgraph add --filed-during {}"
+)
 
 
 @dataclass(frozen=True)
@@ -108,6 +115,15 @@ def _is_started(item: WorkItemState) -> bool:
             assert_never(unreachable)
 
 
+def _is_new(store: Store, item_id: WorkItemId) -> bool:
+    """True when the record holds no work item of that id."""
+    try:
+        store.load_work_item(item_id)
+    except WorkItemNotFoundError:
+        return True
+    return False
+
+
 def within(store: Store, find_scope: FindScope, find_worktree: FindItemWorktree) -> Store:
     """The store that saves within the scope found when it saves; its reads are as they were.
 
@@ -122,7 +138,9 @@ def within(store: Store, find_scope: FindScope, find_worktree: FindItemWorktree)
         scope = find_scope()
         named = work_item_id_text(item.id)
         if scope is not None and item.id != scope.owner:
-            raise OutOfScopeError(f"{named} is not written here: {_alone(scope)}")
+            hand_back = HAND_BACK.format(work_item_id_text(scope.owner))
+            suffix = hand_back if _is_new(store, item.id) else ""
+            raise OutOfScopeError(f"{named} is not written here: {_alone(scope)}{suffix}")
         if scope is None and _is_started(item) and _is_started(store.load_work_item(item.id)):
             worktree = find_worktree(item.id)
             if worktree is not None:

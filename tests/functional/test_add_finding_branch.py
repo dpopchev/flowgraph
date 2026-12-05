@@ -16,7 +16,6 @@ from flowgraph.cli import open_files, open_git, read_config, run
 
 pytestmark = pytest.mark.functional
 
-XFAIL = pytest.mark.xfail(strict=True, reason="B-0075: the refusal does not name the hand-back")
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -139,7 +138,6 @@ def test_add_finding_exits_with_two(refused: Outcome) -> None:
     assert refused.status == 2
 
 
-@XFAIL
 def test_add_finding_names_the_hand_back(refused: Outcome) -> None:
     assert refused.err.splitlines()[-1:] == [
         f"fgraph: error: B-0001 is not written here: {ALONE}; {HAND_BACK}"

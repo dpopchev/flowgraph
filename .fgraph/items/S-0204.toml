@@ -100,3 +100,8 @@ task = "T-1118"
 text = "red: exit 2 (tests/record/store/test_inbox.py fails at collection: flowgraph.store.inbox does not exist)"
 noted = 2026-12-05 18:43:07+00:00
 task = "T-1119"
+
+[[progress]]
+text = "red: exit 1 (tests/status/text/test_status_inbox.py: 2 failed, the notes not yet in status_text; 1 passed, no-note guard)"
+noted = 2026-12-05 18:47:55+00:00
+task = "T-1120"

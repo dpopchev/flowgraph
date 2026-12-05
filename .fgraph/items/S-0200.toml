@@ -11,6 +11,7 @@ about = [
 complexity = "low"
 created = 2026-12-01 16:04:50+00:00
 started = 2026-12-05 13:23:41+00:00
+agent = "haiku-s0200"
 
 [criterion]
 given = "a record with items in every bucket"

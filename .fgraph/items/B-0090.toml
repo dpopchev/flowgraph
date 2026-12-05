@@ -12,6 +12,11 @@ progress = [
 ]
 amends = "B-0072"
 
+[verified]
+answer = "yes"
+text = "Run on main at 5afc39e4 (after the landing de2c64cf) on 2026-12-05 by subagent haiku-b0090; answered yes on the word of the developer of 2026-12-05 (b90 yes), who reads the criterion bullet by bullet: the two passages B-0090 changed now name limits.started -- about line 516 'takes a place of `development.parallel` in the places that can start, as a started one does, and is not counted against `limits.started`' and about 3768 'as many work items as `parallel` and `limits.started` leave places for'; 'leaves places for' is gone; '0 can start' occurs nowhere (exit 1); README.md holds no such passage; about 3735 says status and watch count by development.parallel and limits.started. The bullet at about line 382 holds two sentences that name parallel alone -- about 390 'The places are `parallel` less the work items started' and about 399 'With `parallel` left out every one that waits for nothing can start' -- and the same bullet says at about 412-414 that what can start is held to limits.started as well; read as one bullet, it states both limits."
+on = 2026-12-05 07:25:01+00:00
+
 [criterion]
 observed = "Run on main at ca418007 (after the landing 538c3e89) on 2026-12-05 by subagent haiku-b0072, by grep and read of README.md and docs/domain-model.md: README.md holds no passage on what can start and no '0 can start' form exists (grep exit 1); the bullet at about line 382 now names limits.started (lines 411-414) and the paragraph at about 3731 says status and watch count what can start by development.parallel and limits.started. Two passages of docs/domain-model.md still name development.parallel alone for what status counts as able to start: about lines 515-516, a blocked work item 'takes a place of `development.parallel` in the places that can start', and about lines 3763-3765, '`fgraph status` counts as able to start now only as many work items as `parallel` leaves places for'. Find them by grep -n 'in the places that can start' and 'leaves places for' docs/domain-model.md."
 expected = "README.md and docs/domain-model.md say, wherever they tell what fgraph status or fgraph watch names as able to start, that it is held to limits.started as well as development.parallel, and show the more line with no count when nothing can start (S-0205)"

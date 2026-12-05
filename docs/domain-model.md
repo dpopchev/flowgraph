@@ -1324,13 +1324,25 @@ three lists.
   backlog, in-progress for a started and a blocked one -- `state` tells them apart --
   completed, and removed for every Task of a removed work item, whose `state` is the one
   it kept. The node of a work item, of a Feature and of a term has the four keys alone.
+  A live line that governs at least one file is a node of kind line, its `id` the ref
+  of `fgraph knowledge` and its title the text, and each file such lines govern is a node of
+  kind file, its `id` and title the path as the line keeps it, once however many lines
+  govern it; the `bucket` of both is `null`. Only live lines give nodes: a line a later
+  line supersedes gives none, and no file only it governs (S-0214).
 - `edges`: each has `kind`, `from` and `to`. The kinds are `under` (a work item to its
   Feature), `task of` (a Task to its work item), `depends on`, `filed during`,
   `superseded by` and `amends` (a work item to another), `is a` and `part of` (a term
   to another) and `about` (a work item or a Feature to a term). An edge is written once,
-  on the side that names it, never as its other side.
+  on the side that names it, never as its other side. After `about` come
+  the edge kinds governs and names: `governs` goes from a live line to each file it governs, `names` from a
+  Task to a governed file it names, read by the rule of `fgraph brief` (a whole path in the
+  title, the expected output or the description of the Task). So one read goes from a
+  rule to its file, to the Tasks and, by `task of`, to their work items. The `about`
+  edges stay from work items and Features alone, none from a line, and the terms the
+  rules of a file reach are read with `fgraph about FILE --through`.
 - `knowledge`: the lines of every work item and Feature, each with its `item`, `kind`,
-  `noted`, `text`, `about` and `governs`.
+  `noted`, `text`, `about`, `governs` and `ref`, the ref of the line as `fgraph knowledge`
+  lists it, `null` for the decision of a Spike: the join of the list to the nodes.
 
 The order is fixed: the nodes by id, the edges by their kind in the order above and
 then by their two ends, the knowledge lines by item and time noted, and the keys of

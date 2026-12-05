@@ -13,6 +13,11 @@ completed = 2026-12-05 06:48:37+00:00
 agent = "sonnet-s0216"
 commit = "c1a0199b"
 
+[verified]
+answer = "yes"
+text = "Run on main at 1ac15142 (after the landing c1a0199b) on 2026-12-05 by subagent sonnet-s0216 in a throwaway git repository (identity from the environment): with terms widget and gadget and a Story about gadget, fgraph remove widget --reason 'a word nothing uses' printed 'removed widget', exit 0; fgraph terms then listed 'project (1)' with gadget alone; fgraph show widget exited 2 with 'fgraph: error: no term 'widget' in the record'; git log -1 gave 'chore: remove term widget: a word nothing uses in the record' and git show --stat HEAD '.fgraph/terms/widget.toml | 3 ---', one file changed. Beside it: fgraph remove gadget --reason x exited 2 with 'fgraph: error: gadget cannot be removed: S-0001 is about it', the file kept, the tree clean."
+on = 2026-12-05 06:49:42+00:00
+
 [criterion]
 given = "a record that holds the term widget, which no work item, Feature or knowledge line is about, which no other term names with is-a or part-of and which is no term of the process"
 when = "the developer runs fgraph remove widget --reason 'a word nothing uses'"

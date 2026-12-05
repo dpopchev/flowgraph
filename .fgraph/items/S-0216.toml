@@ -42,13 +42,15 @@ commit = "309774aa31be558ecc114fd71a31a89884862b64"
 
 [[tasks]]
 id = "T-1139"
-state = "started"
+state = "completed"
 title = "Say in docs/reference.md, docs/domain-model.md and docs/agents.md that fgraph remove takes a term -> the passages state the removal of S-0216"
 description = "Change docs/reference.md, docs/domain-model.md and docs/agents.md only; find each passage by grep ('fgraph add term gate' in reference.md, '## Terms' in domain-model.md, 'mcp__fgraph__remove' in agents.md), never by line number; one short paragraph or one line each, plain ASCII, the phrases of the check whole. Say the removal is a write on main alone like the add, that its commit is `chore: remove term NAME: REASON in the record`, and that a term nothing names is the only one removed (a knowledge line is never removed, so a term a line is about stays). Out of bounds: README.md, every other file."
 check = "grep -q 'fgraph remove NAME --reason' docs/reference.md && grep -q 'a term is removed' docs/domain-model.md && ! grep -q 'It is added and then it stands.' docs/domain-model.md && grep -q 'or a term' docs/agents.md"
 expected_output = "changed: docs/domain-model.md, in its section Terms, no longer says `It is added and then it stands` alone but that a term is removed by fgraph remove NAME --reason, its file deleted and git keeping the history, refused for a term an item or a knowledge line is about, a term another term names and a term of the process (S-0216); docs/reference.md, in its passage on fgraph add term and relate, gives the command with its refusals; docs/agents.md, in its line of the tool remove, says it takes a term name too"
 created = 2026-12-04 18:36:25+00:00
 started = 2026-12-05 06:31:57+00:00
+completed = 2026-12-05 06:48:12+00:00
+commit = "040614dc56c3d9dc11bdbc886e8437ffa35a0b4d"
 
 [[knowledge]]
 kind = "finding"

@@ -44,12 +44,13 @@ commit = "392668de23d686bb6c158d5a847e534c29d0b3e6"
 
 [[tasks]]
 id = "T-1111"
-state = "backlog"
+state = "started"
 title = "Change docs/reference.md and docs/domain-model.md to say the line of what an item depends on opens with -- in status and in a frame"
 description = "Two files; keep what S-0198 and S-0200 added. In docs/reference.md find by grep '#   depends on S-' the two examples (the listing after 'Raise the Stories fgraph lists under Backlog' and the one with parallel = 3) and write '#   -- depends on S-0001' and '#   -- depends on S-0004'; the example '#   depends on   S-0001 (backlog)' is the output of fgraph show and stays. In the sentence that begins '`fgraph status` marks the line of a work item in Backlog that waits' say the line of what it depends on opens with --, as '-- depends on S-0001' (S-0199). In docs/domain-model.md find the bullet that begins '`fgraph status` marks what waits' by grep and write that `-- depends on S-0001` is on a line of its own below it; keep 'opens with --' whole on one line of each file. Out of bounds: every file but these two."
 check = "grep -qF '#   -- depends on S-0001' docs/reference.md && grep -qF '#   -- depends on S-0004' docs/reference.md && ! grep -qE '^#   depends on S-' docs/reference.md && grep -qF 'opens with --' docs/reference.md && grep -qF 'opens with --' docs/domain-model.md"
 expected_output = "changed: docs/reference.md, the examples '#   depends on S-0001' and '#   depends on S-0004' of the status listing read '#   -- depends on ...' and the sentence on the mark ~ says the line opens with --; changed: docs/domain-model.md, the bullet 'fgraph status marks what waits' says the same, naming S-0199"
 created = 2026-12-04 17:45:33+00:00
+started = 2026-12-05 15:32:48+00:00
 
 [[knowledge]]
 kind = "finding"

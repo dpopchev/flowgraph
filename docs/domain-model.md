@@ -1045,6 +1045,10 @@ its count and each linked item is one line, its id, its bucket and its title.
   2261.9 ms (`rules`); `BENCH_MEDIAN_MAX_MS` is set to 3393, 1.5 times the slowest, by
   the rule of the developer. The run and the value are the notes of U-0041
   (`uv run fgraph show U-0041`). It is run by hand, not of `make check`.
+- Every work item and Feature is tagged with the terms it is about. An add of one given
+  no `--about` exits 0 and writes the line `fgraph: warning: ID is about no term: tag it
+  with fgraph amend ID --about TERM` on stderr (S-0215); a Task and a term are never
+  warned, as they take no `--about`.
 
 ## Brief
 

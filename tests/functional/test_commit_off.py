@@ -19,7 +19,15 @@ pytestmark = pytest.mark.functional
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
-ADD_STORY = ["add", "story", "Raise the Stories fgraph lists from 0 to 1", *CRITERION]
+TERM = ["add", "term", "gate", "--means", "a check before a landing"]
+ADD_STORY = [
+    "add",
+    "story",
+    "Raise the Stories fgraph lists from 0 to 1",
+    *CRITERION,
+    "--about",
+    "gate",
+]
 STORY_FILE = ".fgraph/items/S-0001.toml"
 IDENTITY = {
     "GIT_AUTHOR_NAME": "a developer",
@@ -76,17 +84,18 @@ def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 
 @pytest.fixture
 def checkout(tmp_path: Path) -> Path:
-    """A git repository on main with one commit, holding `README` and a record with no item yet.
+    """A git repository on main with one commit, holding `README` and a record with the term gate.
 
-    The commit holds the config.toml of the record, which turns its commits off.
+    The commit holds the config.toml of the record, which turns its commits off, and the term,
+    so the add of the story leaves no file of the term uncommitted.
     """
     path = tmp_path / "project"
     path.mkdir()
+    fgraph(TERM, path)
     git(path, "init", "--quiet", "--initial-branch", "main")
     (path / "README").write_text("a project\n", encoding="utf-8")
-    (path / ".fgraph").mkdir()
     (path / ".fgraph" / "config.toml").write_text("[git]\ncommit = false\n", encoding="utf-8")
-    git(path, "add", "README", ".fgraph/config.toml")
+    git(path, "add", "README", ".fgraph")
     git(path, "commit", "--quiet", "--message", "first")
     return path
 

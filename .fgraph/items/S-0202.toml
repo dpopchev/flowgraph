@@ -92,3 +92,8 @@ task = "T-1112"
 text = "red: not run before the first edit of text.py (breach of the order); the check fails on the old code (xfail grep in test_status_more_lines.py, 4 red tests fail under --runxfail, tests/status shows 5 failing more-line expectations); after the change tests/status passes (425)"
 noted = 2026-12-05 16:09:47+00:00
 task = "T-1113"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-05 17:06:28+00:00
+task = "T-1114"

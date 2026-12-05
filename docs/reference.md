@@ -630,10 +630,10 @@ fgraph add story "Raise the Stories fgraph lists under Backlog from 0 to 1" \
 # added S-0001
 
 fgraph status
-# backlog (1)
+# Backlog (1)
 #   S-0001  []  Raise the Stories fgraph lists under Backlog from 0 to 1
-# in-progress (0)
-# completed (0)
+# In Progress (0)
+# Completed (0)
 ```
 
 fgraph prints the four buckets in kebab case -- backlog, in-progress, completed, removed -- in
@@ -755,7 +755,7 @@ fgraph show S-0002
 #   ...
 
 fgraph status --backlog
-# backlog (2)
+# Backlog (2)
 #   S-0001  [1 T]  Add the show command
 # ~ S-0002  [1 T]  Raise the Stories fgraph lists under Backlog from 1 to 2
 #   depends on S-0001
@@ -794,13 +794,13 @@ alone of S-0086.
 
 ```sh
 fgraph status --backlog   # parallel = 3, S-0001 started, S-0002 waits for S-0004
-# backlog (4)
+# Backlog (4)
 # ~ S-0002  []  a second title
 #   depends on S-0004
 #   S-0003  []  a third title
 #   S-0004  []  a fourth title
 #   S-0005  []  a fifth title
-# in-progress (1)
+# In Progress (1)
 #   S-0001  0/1 T  a first title
 ```
 
@@ -859,11 +859,11 @@ the read writes nothing.
 
 ```sh
 fgraph status --times
-# backlog (0)
-# in-progress (1)
+# Backlog (0)
+# In Progress (1)
 #   S-0001  1/2 T  Raise the Stories fgraph lists
 #   lead 4d, cycle 3d, held 25%
-# completed (0)
+# Completed (0)
 ```
 
 ```sh
@@ -1620,11 +1620,11 @@ fgraph start T-0001
 # started T-0001 of S-0001
 
 fgraph status
-# backlog (0)
-# in-progress (1)
+# Backlog (0)
+# In Progress (1)
 #   S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
 #     => T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
-# completed (0)
+# Completed (0)
 ```
 
 A work item under InProgress is listed with its progress, `0/1 T`: its Tasks
@@ -1645,11 +1645,11 @@ Feature. The mark is read from the Tasks at each listing and kept in no file:
 
 ```sh
 fgraph status
-# backlog (0)
-# in-progress (2)
+# Backlog (0)
+# In Progress (2)
 # @ S-0001  1/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
 #   S-0002  1/2 T  Add the show command to src/flowgraph/cli.py
-# completed (0)
+# Completed (0)
 ```
 
 With the development on and `development.branch_max` set to an age such as
@@ -1659,11 +1659,11 @@ refusal: nothing is held back for an old branch.
 
 ```sh
 fgraph status
-# backlog (0)
-# in-progress (1)
+# Backlog (0)
+# In Progress (1)
 #   S-0001  1/2 T  Raise the Stories fgraph lists
 #   its branch is older than 1d
-# completed (0)
+# Completed (0)
 ```
 
 When the record is inside a git work tree, starting a Story commits its file
@@ -1790,11 +1790,11 @@ fgraph start T-0001
 
 cd /src/project
 fgraph status
-# backlog (0)
-# in-progress (1)
+# Backlog (0)
+# In Progress (1)
 #   S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
 #     => T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
-# completed (0)
+# Completed (0)
 
 fgraph show S-0001
 # ...
@@ -1835,9 +1835,9 @@ fgraph complete S-0001 --commit 677f9b0
 # completed S-0001 at 677f9b0
 
 fgraph status
-# backlog (0)
-# in-progress (0)
-# completed (1)
+# Backlog (0)
+# In Progress (0)
+# Completed (1)
 #   S-0001  677f9b0  Raise the Stories fgraph lists under Backlog from 0 to 1
 ```
 
@@ -1874,9 +1874,9 @@ fgraph complete S-0001
 # completed S-0001
 
 fgraph status
-# backlog (0)
-# in-progress (0)
-# completed (1)
+# Backlog (0)
+# In Progress (0)
+# Completed (1)
 #   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1
 
 fgraph show S-0001
@@ -2066,10 +2066,10 @@ line take, is refused in one line and exits 2. It writes nothing and takes no lo
 
 ```sh
 fgraph context
-# backlog (1)
+# Backlog (1)
 #   S-0001  []  a title
-# in-progress (0)
-# completed (0)
+# In Progress (0)
+# Completed (0)
 # 2026-11-30  finding  S-0001#1  is the queue one file too  (open)
 # ... 1 more: fgraph knowledge --live
 
@@ -2188,12 +2188,12 @@ below it, beginning under its id:
 
 ```sh
 fgraph status
-# backlog (0)
-# in-progress (1)
+# Backlog (0)
+# In Progress (1)
 #   S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
 #     !  T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
 #        waiting on the reviewer: the review is not back
-# completed (0)
+# Completed (0)
 ```
 
 A block exits 2 and names why when the Task is still in Backlog, blocked
@@ -2228,11 +2228,11 @@ fgraph block S-0001 --reason "no key" --waiting-on "developer"
 # blocked S-0001
 
 fgraph status
-# backlog (0)
-# in-progress (1)
+# Backlog (0)
+# In Progress (1)
 # ! S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
 #   waiting on developer: no key
-# completed (0)
+# Completed (0)
 
 fgraph show S-0001
 # S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1
@@ -2441,10 +2441,10 @@ fgraph add upkeep "Cut the lines of the largest module of src/flowgraph from 106
 # added U-0001
 
 fgraph status
-# backlog (1)
+# Backlog (1)
 #   U-0001  []  Cut the lines of the largest module of src/flowgraph from 1068 to 400
-# in-progress (0)
-# completed (0)
+# In Progress (0)
+# Completed (0)
 ```
 
 `fgraph show U-0001` shows it with its criterion and its Tasks. An Upkeep
@@ -2638,11 +2638,11 @@ is on no line of its own:
 
 ```sh
 fgraph status --backlog
-# backlog (2)
+# Backlog (2)
 #   F-0001  [1 W]  Raise the kinds of work a project tracks with fgraph from 1 to 5
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# in-progress (0)
-# completed (0)
+# In Progress (0)
+# Completed (0)
 ```
 
 The count of a Feature: a Feature of the Backlog reads [n W], n the work items
@@ -2693,13 +2693,13 @@ under its line, indented, with its progress and its Task being worked:
 
 ```sh
 fgraph status
-# backlog (1)
+# Backlog (1)
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# in-progress (1)
+# In Progress (1)
 #   F-0001  0/1 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
 #     S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
 #       => T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
-# completed (0)
+# Completed (0)
 ```
 
 The lines under a Feature belong to it: they count neither beside the heading
@@ -2715,15 +2715,15 @@ fgraph block T-0001 --reason "the review is not back" --waiting-on "the reviewer
 # blocked T-0001 of S-0001
 
 fgraph status
-# backlog (1)
+# Backlog (1)
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# in-progress (1)
+# In Progress (1)
 # ! F-0001  0/1 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
 #   waiting on the reviewer: the review is not back
 #     S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
 #       !  T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
 #          waiting on the reviewer: the review is not back
-# completed (0)
+# Completed (0)
 ```
 
 The mark is derived at each listing, from the Tasks of the started work item,
@@ -2751,13 +2751,13 @@ fgraph complete S-0001 --commit 677f9b0
 # started S-0003
 
 fgraph status
-# backlog (1)
+# Backlog (1)
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# in-progress (1)
+# In Progress (1)
 #   F-0001  1/2 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
 #     S-0003  0/1 T  Raise the Stories fgraph lists under Completed from 0 to 1
 #     S-0001  1/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
-# completed (0)
+# Completed (0)
 ```
 
 The start is named on a line of its own after the completion, and the two
@@ -2808,10 +2808,10 @@ fgraph complete S-0001 --commit 677f9b0
 # completed F-0001 at 677f9b0
 
 fgraph status
-# backlog (1)
+# Backlog (1)
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# in-progress (0)
-# completed (1)
+# In Progress (0)
+# Completed (1)
 #   F-0001  677f9b0  Raise the kinds of work a project tracks with fgraph from 1 to 5
 
 fgraph show F-0001
@@ -2901,13 +2901,13 @@ fgraph block F-0001 --reason "the budget is not agreed" --waiting-on "the sponso
 # blocked F-0001
 
 fgraph status
-# backlog (1)
+# Backlog (1)
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# in-progress (1)
+# In Progress (1)
 # ! F-0001  0/2 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
 #   waiting on the sponsor: the budget is not agreed
 #     S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
-# completed (0)
+# Completed (0)
 
 fgraph show F-0001
 # F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
@@ -3087,21 +3087,21 @@ another:
 
 ```sh
 fgraph status --backlog
-# backlog (2)
+# Backlog (2)
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
 #   U-0002  []  Cut the lines one kind of work item holds from 885 to 250
-# in-progress (0)
-# completed (0)
+# In Progress (0)
+# Completed (0)
 
 fgraph reorder U-0002 --before S-0002
 # moved U-0002 before S-0002
 
 fgraph status --backlog
-# backlog (2)
+# Backlog (2)
 #   U-0002  []  Cut the lines one kind of work item holds from 885 to 250
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# in-progress (0)
-# completed (0)
+# In Progress (0)
+# Completed (0)
 ```
 
 A Feature is placed in the queue as a work item is: `fgraph reorder` takes
@@ -3114,21 +3114,21 @@ fgraph reorder S-0002 --before F-0001
 # moved S-0002 before F-0001
 
 fgraph status --backlog
-# backlog (2)
+# Backlog (2)
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
 #   F-0001  [2 W]  Raise the kinds of work a project tracks with fgraph from 1 to 5
-# in-progress (0)
-# completed (0)
+# In Progress (0)
+# Completed (0)
 
 fgraph reorder F-0001 --before S-0002
 # moved F-0001 before S-0002
 
 fgraph status --backlog
-# backlog (2)
+# Backlog (2)
 #   F-0001  [2 W]  Raise the kinds of work a project tracks with fgraph from 1 to 5
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# in-progress (0)
-# completed (0)
+# In Progress (0)
+# Completed (0)
 ```
 
 A work item under a Feature is on no line of the Backlog, so it is reordered
@@ -3200,11 +3200,11 @@ Completed by the one completed last:
 
 ```sh
 fgraph status
-# backlog (0)
-# in-progress (2)
+# Backlog (0)
+# In Progress (2)
 #   B-0001  0/2 T  Cut the tracebacks fgraph --dir prints for a file from 1 to 0
 #   S-0003  1/3 T  Raise the kinds of work item fgraph adds from 2 to 3
-# completed (3)
+# Completed (3)
 #   U-0002  757fbaf  Cut the lines one kind of work item holds from 885 to 250
 #   F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
 #   S-0002  87c0307  Raise the kinds of work item fgraph adds from 1 to 2
@@ -3219,9 +3219,9 @@ item does. The count beside the heading stays that of all its items:
 
 ```sh
 fgraph status
-# backlog (0)
-# in-progress (0)
-# completed (7)
+# Backlog (0)
+# In Progress (0)
+# Completed (7)
 #   S-0007  e82af5a  Raise the kinds of work item fgraph takes to Completed from 3 to 4
 #   S-0006  c29f1b7  Raise the kinds of work item fgraph takes to Completed from 2 to 3
 #   S-0005  c399b40  Raise the kinds of work item fgraph takes to Completed from 1 to 2
@@ -3234,11 +3234,11 @@ A Backlog of five under a plain `fgraph status` lists its first line:
 
 ```sh
 fgraph status
-# backlog (5)
+# Backlog (5)
 #   S-0001  [1 T]  Add the show command
 #   ... 4 more; 1 can start, next S-0001
-# in-progress (0)
-# completed (0)
+# In Progress (0)
+# Completed (0)
 ```
 
 `fgraph status --backlog` lists the whole Backlog and leaves Completed and
@@ -3251,9 +3251,9 @@ keeps it:
 
 ```sh
 fgraph status        # on a terminal 60 columns wide
-# backlog (0)
-# in-progress (0)
-# completed (7)
+# Backlog (0)
+# In Progress (0)
+# Completed (7)
 #   S-0007  e82af5a  Raise the kinds of work item fgraph ta...
 #   S-0006  c29f1b7  Raise the kinds of work item fgraph ta...
 #   ...
@@ -3262,6 +3262,11 @@ fgraph status        # on a terminal 60 columns wide
 Written to a pipe or a file, `fgraph status | less` or `fgraph status > f`,
 every line is whole. Only status is cut, and the frames of `fgraph watch`
 with it; `fgraph show` writes as before.
+
+The headings of status, of a frame and of `fgraph context` are the words
+Backlog, In Progress, Completed and Removed (S-0200, the developer's request of 2026-12-01).
+The JSON of status names the buckets backlog, in-progress, completed and removed, and so
+do the keys of the configuration.
 
 `fgraph watch` follows the record live: a frame opens with one line of its
 own, the work items of the record completed of those it holds and
@@ -3288,7 +3293,7 @@ fgraph watch --count 3  # three frames, then exit 0
 ```sh
 fgraph watch --count 1
 # 12/40 W  2026-11-23 14:05:09+00:00
-# backlog (28)
+# Backlog (28)
 #   S-0041  []  Raise the kinds of work item fgraph adds from 1 to 2
 # ...
 ```
@@ -3491,10 +3496,10 @@ fgraph remove S-0002 --reason "superseded by S-0003"
 # removed S-0002
 
 fgraph status
-# backlog (0)
-# in-progress (0)
-# completed (0)
-# removed (1)
+# Backlog (0)
+# In Progress (0)
+# Completed (0)
+# Removed (1)
 #   S-0002  Raise the kinds of work item fgraph adds from 1 to 2
 #   superseded by S-0003
 ```
@@ -3516,7 +3521,7 @@ fgraph remove S-0002 --superseded-by S-0003 --reason "refiled as a smaller step"
 
 fgraph status
 # ...
-# removed (1)
+# Removed (1)
 #   S-0002  Raise the kinds of work item fgraph adds from 1 to 2
 #   superseded by S-0003, refiled as a smaller step
 
@@ -3554,7 +3559,7 @@ fgraph remove S-0001 --reason "pivoted"
 
 fgraph status
 # ...
-# removed (1)
+# Removed (1)
 #   S-0001  Raise the Stories fgraph lists from 0 to 1
 #   pivoted
 
@@ -3633,10 +3638,10 @@ fgraph remove F-0001 --reason "dropped from the plan"
 # removed F-0001
 
 fgraph status
-# backlog (0)
-# in-progress (0)
-# completed (0)
-# removed (2)
+# Backlog (0)
+# In Progress (0)
+# Completed (0)
+# Removed (2)
 #   F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
 #   dropped from the plan
 #   S-0002  Raise the kinds of work item fgraph adds from 1 to 2

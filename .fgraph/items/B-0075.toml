@@ -32,13 +32,15 @@ commit = "385b65cb7f1b39d51d716403ea2ed51c22d73c51"
 
 [[tasks]]
 id = "T-1038"
-state = "started"
+state = "completed"
 title = "Name the hand-back in the refusal of a new work item in src/flowgraph/development/scope.py -> the finding goes in the hand-back and the coordinator files it on main"
 description = "Drafted on 2026-12-03 by read-only subagent sonnet-b0075 and agreed by the developer (agree-all): the new words for a new work item alone, filed during the work item the branch writes. Files: src/flowgraph/development/scope.py (243 lines, about 250 after; make lines holds 250; grep -n 'def save_work_item' finds it, if nothing, stop): when store.load_work_item(item.id) raises WorkItemNotFoundError, the refusal gains ; put the finding in your hand-back and the coordinator files it on main with fgraph add --filed-during <OWNER>, the owner from scope.owner; any other refusal of save_work_item keeps its words; save_feature, save_term, save_queue and save_settings keep theirs. docs/reference.md: the scope passage (grep -n 'not written here' docs/reference.md, near the example of a Task for another Story): one sentence and the example of a new item. tests/functional/test_add_finding_branch.py: remove XFAIL. Two existing tests change, as they add a new item: test_a_story_added_on_the_branch_is_refused of tests/functional/test_branch_scope.py (its expected line gains the suffix) and test_another_work_item_is_refused_naming_the_owner_of_the_branch of tests/development/scope/test_scope.py (its pattern gains the suffix; if its fake store raises something other than WorkItemNotFoundError, run it first and say what). If scope.py goes past 250 lines, stop and say so. Red first: remove the mark, see (b) fail, then the change. Existing tests: those two are the only ones that change; every other test of OutOfScopeError stays as it is; if one fails, stop and say which. Out of bounds: src/flowgraph/mcp/, src/flowgraph/parser/add.py, README.md, docs/agents.md, docs/domain-model.md, ~/.claude, every other file."
 check = "uv run pytest tests/functional/test_add_finding_branch.py tests/functional/test_branch_scope.py tests/development/scope -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_add_finding_branch.py && grep -q 'hand-back' src/flowgraph/development/scope.py && grep -q 'hand-back' docs/reference.md && make lines && uv run pyright"
 expected_output = "changed: save_work_item of within in src/flowgraph/development/scope.py refuses a work item the record does not hold with <ID> is not written here: the branch ... writes <OWNER> alone; put the finding in your hand-back and the coordinator files it on main with fgraph add --filed-during <OWNER>; a held work item (a Task for another Story, an amend, a remove) keeps the words it had; docs/reference.md says it; no xfail mark is left in tests/functional/test_add_finding_branch.py"
 created = 2026-12-03 16:22:15+00:00
 started = 2026-12-05 09:07:05+00:00
+completed = 2026-12-05 09:55:04+00:00
+commit = "325835d2ee6f9320e53a92b453d3076d38cb4fab"
 
 [[tasks]]
 id = "T-1155"

@@ -1,5 +1,5 @@
 id = "U-0050"
-state = "started"
+state = "completed"
 title = "Cut the private names of src/flowgraph/status/show_document.py another module imports from two to none"
 description = "Found by the lane haiku-b0061 at the hand-back of B-0061 on 2026-12-02, in src/flowgraph/status/show_task.py. Its Tasks are written when it is ordered."
 about = [
@@ -9,8 +9,15 @@ about = [
 complexity = "low"
 created = 2026-12-02 11:15:50+00:00
 started = 2026-12-05 15:17:51+00:00
+completed = 2026-12-05 15:58:43+00:00
 agent = "haiku-u0050"
+commit = "28b291bb"
 filed_during = "B-0061"
+
+[verified]
+answer = "yes"
+text = "Run on main at d89d9e5f (src identical to the landing 28b291bb, which is its ancestor) by haiku-u0050: fgraph show T-1095 and fgraph show S-0199, as text and as --format json, are byte-identical with the code of 28b291bb^1 (b8adbef9) and of HEAD, cmp exit 0 for all four (2977, 3044, 11490, 13195 bytes); grep -rnE 'show_document import .*\\b_' over src and tests printed nothing, exit 1. CONFIRMS."
+on = 2026-12-05 16:00:11+00:00
 
 [criterion]
 given = "src/flowgraph/status/show_task.py imports _task and _canonical from src/flowgraph/status/show_document.py"
@@ -19,15 +26,28 @@ then = "they print what they print today, and no module imports a name of show_d
 
 [[tasks]]
 id = "T-1095"
-state = "backlog"
+state = "completed"
 title = "Rename _task and _canonical of src/flowgraph/status/show_document.py to task_part and canonical_text, imported by src/flowgraph/status/show_task.py"
 description = "A step, no behavior change. Two files. (1) src/flowgraph/status/show_document.py: grep -n '^def _task\\|^def _canonical' finds the two definitions (about lines 58 and 98); rename _task to task_part and _canonical to canonical_text, and each call inside the file (work_item_json builds its tasks with _task and ends in _canonical; feature_json ends in _canonical; grep -n '_task(\\|_canonical(' lists them all). Keep both docstrings, one summary sentence each; the file is 170 lines and stays under the 250 of make lines. (2) src/flowgraph/status/show_task.py: the import line 'from flowgraph.status.show_document import _canonical, _task' becomes 'import canonical_text, task_part', and task_json calls canonical_text({**task_part(task, work_item.progress), 'work_item': work_item.id}). No other module imports either name (checked by grep on main: show_task.py alone; the other importers of show_document import public names: JSON, TEXT, ShowFormatError, chosen_show_format, feature_json, work_item_json). No test names the two private names, so no test is red first: the rename is gated by pyright and the structural grep of the check, and the existing tests prove the printed text and JSON of fgraph show unchanged. Out of bounds: any other private name of show_document.py (_bucket, _line, _progress, _criterion, _verified stay), brief/document.py and status/document.py, which each keep their own private _task, and every test file."
 check = "! grep -q '_canonical, _task' src/flowgraph/status/show_task.py && grep -q '^def task_part' src/flowgraph/status/show_document.py && grep -q '^def canonical_text' src/flowgraph/status/show_document.py && ! grep -rqE 'show_document import .*\\b_' --include='*.py' src tests && uv run pytest tests/status/test_show_task.py tests/status/test_show_document.py tests/feature/test_show_any_item.py tests/functional/test_show_task.py tests/functional/test_show_json.py tests/test_subpackage_imports.py -q -p no:cacheprovider && make lines && uv run pyright"
 expected_output = "changed: src/flowgraph/status/show_document.py defines task_part (was _task) and canonical_text (was _canonical), each used by work_item_json and feature_json there; src/flowgraph/status/show_task.py imports task_part and canonical_text; no module imports a name of show_document.py that starts with an underscore; fgraph show T-nnnn and fgraph show S-nnnn print the same text and JSON bytes"
 created = 2026-12-04 17:44:41+00:00
+started = 2026-12-05 15:18:11+00:00
+completed = 2026-12-05 15:20:43+00:00
+commit = "4cf96c907c3b487d0b36d71d58cd6b8bbcd6eb0a"
 
 [[knowledge]]
 kind = "finding"
 text = "First-draft Tasks U-0050, drafted on 2026-12-04 by read-only subagent sonnet-u0050 on the word of the developer of 2026-12-04 (populate first draft tasks), filed as drafted and not reviewed: reviewed before the lane of U-0050 starts. Complexity proposed by the draft: low. Assumptions of the draft, each for the developer to keep or change: (1) The two private names become task_part and canonical_text (public, in the module that holds them); the item names no new words, and these say what each returns. (2) No new test: no test can fail for a rename, so pyright and the structural grep gate it, as the existing tests of fgraph show hold the printed bytes."
 noted = 2026-12-04 17:44:42+00:00
 mark = "open"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-05 15:18:19+00:00
+task = "T-1095"
+
+[[progress]]
+text = "green: exit 0 (120 passed, lines DONE, pyright 0 errors)"
+noted = 2026-12-05 15:19:42+00:00
+task = "T-1095"

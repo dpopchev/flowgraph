@@ -15,6 +15,11 @@ progress = [
     { text = "red: exit 1", noted = 2026-12-05 15:14:18+00:00, task = "T-1164" },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by sonnet-u0070 on main at b8adbef9 (holds the merge 27e62453), as the Deviation of the developer (asis) checks it, no fgraph release run: git describe --tags --abbrev=0 -> v0.27.0; pyproject.toml l.3 -> version = \"0.27.0\"; make dist exit 0: 7262 passed, [DONE] all checks passed, Successfully built build/dist/flowgraph-0.27.0.tar.gz and build/dist/flowgraph-0.27.0-py3-none-any.whl, no refusal of the version; git status clean after. CONFIRMS. The tag v0.27.0 itself (41c44b2a, pyproject 0.24.0) stays unbuildable: B-0099."
+on = 2026-12-05 16:17:18+00:00
+
 [criterion]
 given = "main tagged v0.26.0 while pyproject.toml names 0.24.0 (v0.25.0 and v0.26.0 were tagged without the bump docs/reference.md asks for), S-0200 completed and verified since v0.26.0"
 when = "the developer runs fgraph release on main after this lands, then make dist"

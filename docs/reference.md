@@ -2058,7 +2058,7 @@ fgraph knowledge --search budget --kind finding
 ```
 
 `fgraph context` is the one command a SessionStart hook runs. It prints what `fgraph
-status` prints, then the open questions of the record, the live lines marked open,
+status` prints, the notes of local/inbox above the Backlog among them (S-0204), then the open questions of the record, the live lines marked open,
 newest first, each on its line and cut to 150 characters, as many as fit, then a
 closing line `... N more: fgraph knowledge --live` that counts the live lines it did
 not print. The whole is at most `--budget` characters, 10000 where none is given. A
@@ -3230,6 +3230,8 @@ fgraph status
 #   S-0003  4f1ae12  Raise the buckets a Story can reach from 2 to 3
 #   ... 2 more
 ```
+
+Above the first heading it lists the notes of local/inbox above the Backlog: `Inbox (n)`, then the name of each note, one a line, sorted; nothing when there is none. The folder is the one beside the `.fgraph` the run reads: the record of main on main, that worktree's own in a worktree of a work item. A frame of `fgraph watch` and `fgraph context` list them the same; the JSON holds no such key (S-0204).
 
 A Backlog of five under a plain `fgraph status` lists its first line:
 

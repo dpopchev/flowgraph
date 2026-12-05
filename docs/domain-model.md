@@ -803,9 +803,9 @@ and `--depends-on none` alone takes them all away.
   depends on none. The file holds the ids as `depends_on = ["S-0001"]`, only
   when there is one, read back in every state; an id of no kind, or the work
   item itself, makes the file refused when it is read.
-- `fgraph status` marks what waits, the reading of S-0085: the line of a work
+- `fgraph status` marks what waits, the readings of S-0085 and S-0199: the line of a work
   item in Backlog that depends on one not completed starts with `~`, and
-  `depends on S-0001` is on a line of its own below it, under its id, with each id not
+  `-- depends on S-0001` is on a line of its own below it, under its id, which opens with --, with each id not
   completed in the order written; the
   mark is gone once each is completed. A Feature in Backlog carries it when its
   first work item, the one its start takes, waits, with the ids that one waits

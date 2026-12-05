@@ -1,0 +1,76 @@
+id = "S-0222"
+state = "backlog"
+title = "Raise the steps of done that fgraph show lists for a completed work item from none to six: merged, tests, record, tagged, pushed, installed"
+description = "The view of F-0044: one place that answers whether a work item is done, read from the record, git and the configuration, writing nothing. Waits for S-0221, whose install is the last step it lists."
+parent = "F-0044"
+realizes = 3
+about = [
+    "delivery",
+    "completed",
+    "closing",
+]
+complexity = "medium"
+created = 2026-12-05 15:41:39+00:00
+depends_on = [
+    "S-0221",
+]
+
+[criterion]
+given = "a completed work item of a repository of fgraph, landed on main"
+when = "the developer runs fgraph show of the work item"
+then = "it lists the six steps of done, each yes, no or off as the configuration and git say: merged with its commit, tests by the gate, record by its Tasks and its verify answer, tagged with the first v* tag that holds its commit, pushed, installed"
+
+[[tasks]]
+id = "T-1174"
+state = "backlog"
+title = "Model the steps of done in src/flowgraph/status/done.py -> done_steps maps the facts of a completed work item to six steps, each yes, no or off"
+description = "Files: new src/flowgraph/status/done.py; new tests/status/test_done_steps.py (marker view; input -> expected output, one assert per test, one per rule and per answer of each step, and the text of done_text). The rules: merged is yes with the commit when the commit of the item is held by main, else no, never off. tests is off when no gate is set; yes with the command when a gate is set and development.mode is branch; no in trunk mode. record is yes when every Task is completed or removed, at least one completed, and the answer of verify is yes (a Spike takes none); else no; never off; its detail counts the Tasks and names the answer. tagged is yes with the first v* tag that holds the commit, else no, never off. pushed is off when delivery.push is false; else yes when the commit is held by the ref main tracks, else no. installed is off when delivery.install is unset; else yes when the item holds a progress line that starts installed: , else no. The text: a line Done, then one line per step, two spaces, the name padded to one column, the answer, then the detail, as \"  merged     yes  3e9ae5c\" and \"  installed  off\". Pure: no I/O, no git, no clock. If the module passes 250 lines (make lines), the text moves to src/flowgraph/status/done_text.py, named in the hand-back. Red first: the check exits 4, the test file missing. Out of bounds: src/flowgraph/status/show.py, src/flowgraph/status/show_document.py, src/flowgraph/across/, src/flowgraph/parser/, src/flowgraph/development/, every other file."
+check = "uv run pytest tests/status/test_done_steps.py -q -p no:cacheprovider"
+expected_output = "created: src/flowgraph/status/done.py holding the Enums Step (merged, tests, record, tagged, pushed, installed) and Answer (yes, no, off), the frozen dataclass DoneFacts (commit, on_main, tasks_completed, tasks_open, verified, takes_answer, gate, branch_mode, tag, push_on, on_remote, install_on, install_noted), done_steps(facts) that returns the six steps in that fixed order, each with its answer and its detail, and done_text(steps) that returns the block headed Done; tests/status/test_done_steps.py proves each rule"
+created = 2026-12-05 15:50:45+00:00
+
+[[tasks]]
+id = "T-1175"
+state = "backlog"
+title = "Read where a commit is held in src/flowgraph/development/done_git.py -> ref_holds says whether a ref holds a commit, and tracking_ref names the ref main tracks"
+description = "Files: new src/flowgraph/development/done_git.py; src/flowgraph/development/commit.py (the two fields with their defaults and the wiring of open_git); new tests/development/git/test_done_git.py (marker edge; real git in tmp_path, the identity from the environment of the run, as tests/development/git/test_tag_git.py does). One assert per test: a commit of main is held by main; a commit of a branch is not; an unknown sha gives None; a remote-tracking ref made by git remote add and git fetch on a local bare repository holds the commit; a branch with no upstream gives None. Design: the pattern of holds_commit of src/flowgraph/development/tag_git.py; no network call, so pushed is the answer of the last fetch or push. Red first: the check exits 4, the test file missing. Out of bounds: src/flowgraph/development/tag_git.py, src/flowgraph/development/steps.py, src/flowgraph/status/, src/flowgraph/across/, src/flowgraph/parser/."
+check = "uv run pytest tests/development/git/test_done_git.py -q -p no:cacheprovider"
+expected_output = "created: src/flowgraph/development/done_git.py holding ref_holds(work_tree, ref, commit) that answers True when the commit is an ancestor of the ref and None when git does not know the sha, and tracking_ref(work_tree, branch) that answers the ref a branch tracks or None; changed: WorkTree of src/flowgraph/development/commit.py gains the callables holds_in and tracking_ref, bound by open_git, each with a default that answers None; tests/development/git/test_done_git.py proves them on a real repository"
+created = 2026-12-05 15:50:47+00:00
+
+[[tasks]]
+id = "T-1176"
+state = "backlog"
+title = "Show the steps of done in the text of a completed work item -> fgraph show of a completed work item ends with the Done block"
+description = "Files: src/flowgraph/across/feature_item.py (show_any_item); new src/flowgraph/across/done_item.py (keeps feature_item.py under 250 lines; it reads holds_in of refs/heads/main for merged, the first v* tag by find_tags and holds_commit for tagged, tracking_ref of main then holds_in for pushed, the gate, the mode, delivery.push and delivery.install from the configuration, and the progress lines of the item for installed); src/flowgraph/parser/views.py (the show case builds done_of from config, open_git and record, which it already holds); new tests/status/test_show_done.py (marker view). One assert per test: a completed work item ends with the Done block; an item of the Backlog shows no block; show_text of the same item is unchanged; the brief still prints the text it printed. Existing tests that compare the whole text fgraph show prints for a completed work item gain the Done block and nothing else: find them with grep -rln 'show' tests/functional tests/status, run the suite of those two folders, and name each file edited in the hand-back. Design: the block is appended by show_any_item and never by show_text of src/flowgraph/status/show.py, because fgraph brief embeds show_text (src/flowgraph/brief/text.py) and must not change. With no git work tree every step read from git is no or off and the block is still printed. A Feature and a Task show no block. Red first: the check exits 4, the test file missing. Out of bounds: src/flowgraph/status/show.py, src/flowgraph/status/show_document.py, src/flowgraph/brief/, docs/."
+check = "uv run pytest tests/status/test_show_done.py -q -p no:cacheprovider"
+expected_output = "changed: show_any_item of src/flowgraph/across/feature_item.py takes done_of (a callable from the detail of a work item to its steps or None, default none) and appends done_text after show_text for a completed work item; created: src/flowgraph/across/done_item.py, the shell that reads the facts of DoneFacts from the configuration, git and the tags and returns the steps; changed: the show case of src/flowgraph/parser/views.py passes done_of; tests/status/test_show_done.py proves the text with a fake done_of"
+created = 2026-12-05 15:50:48+00:00
+
+[[tasks]]
+id = "T-1177"
+state = "backlog"
+title = "Add the key done to the JSON of a completed work item -> fgraph show --format json lists done with its six steps, null before completion"
+description = "Files: src/flowgraph/status/show_document.py (the new parameter and a small helper for the key); src/flowgraph/across/feature_item.py (the call of work_item_json, about l.167-168); new tests/status/test_show_done_json.py (marker view). One assert per test: done is null for an item of the Backlog; a completed one holds the six keys; a step that is off has the answer off and the detail null. Existing tests that compare the whole JSON document of a work item (tests/status/test_show_document.py, tests/functional/test_show_json.py and any other the suite of tests/status and tests/functional shows failing) gain \"done\": null for an item not completed, or the key with its steps for a completed one, and nothing else; each file edited is named in the hand-back. Red first: the check exits 4, the test file missing. Out of bounds: src/flowgraph/status/show.py, the documents of a Task and of a Feature, docs/."
+check = "uv run pytest tests/status/test_show_done_json.py -q -p no:cacheprovider"
+expected_output = "changed: work_item_json of src/flowgraph/status/show_document.py takes the steps (default None) and writes the key done: null when none, else an object of the six steps, each with answer (yes, no or off) and detail (text or null); show_any_item of src/flowgraph/across/feature_item.py passes the steps to it; tests/status/test_show_done_json.py proves it"
+created = 2026-12-05 15:50:50+00:00
+
+[[tasks]]
+id = "T-1178"
+state = "backlog"
+title = "Prove the steps of done on a real repository and document them -> fgraph show of a landed, tagged, installed Story lists the six steps as git and the configuration say"
+description = "Files: new tests/functional/test_show_done.py (pytestmark functional; modelled on tests/functional/test_release.py and tests/functional/test_land_push.py, with run_gate=run_gate; the git identity from the environment of the run). One assert per test: after the landing, merged is yes and tagged is no; after the release, tagged is yes with its tag; with delivery.push on and the remote behind, pushed is no, then yes once pushed; with the install unset, installed is off; with it set and run, installed is yes; the show leaves git status clean and the record unchanged. docs/reference.md (the passage of fgraph show), docs/domain-model.md (the show and the delivery bullets) and README.md each name the six steps in the words merged, tests, record, tagged, pushed, installed, say how each is read, and say what the answers do not prove: tests is read from the gate of the configuration as it is now, pushed from the last fetch or push. Plain ASCII. Red first: the check exits 4, the test file missing. Out of bounds: src/, every other file."
+check = "uv run pytest tests/functional/test_show_done.py -q -p no:cacheprovider && grep -q 'merged, tests, record, tagged, pushed, installed' docs/reference.md && grep -q 'merged, tests, record, tagged, pushed, installed' docs/domain-model.md && grep -q 'merged, tests, record, tagged, pushed, installed' README.md"
+expected_output = "created: tests/functional/test_show_done.py, which lands a Story on a throwaway repository with a bare remote, the gate, the push and the install set, releases it, and proves the Done block in text and in JSON; changed: docs/reference.md, docs/domain-model.md and README.md say what fgraph show lists for a completed work item, how each step is read and that the show writes nothing"
+created = 2026-12-05 15:50:52+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "First-draft Tasks T-1174 to T-1178, drafted on 2026-12-05 by read-only subagent sonnet-f0044 and filed by the coordinator, not yet read by the developer. Limits of the draft, open until the developer reads them: (1) tests is read from the gate the configuration holds now, since nothing stores that the gate ran at a landing: a gate set later answers yes for an older landing; the other way is a progress line written at the landing, a change of src/flowgraph/command/land.py outside this Story. (2) pushed is read from the ref main tracks, with no network call: it is the answer of the last fetch or push, and the push of a tag is not read. (3) The bump is not one of the six steps: the developer listed seven, and the code has no place to read whether a version was bumped. (4) merged, record and tagged are never off; tagged is not off under delivery.tag = none, since fgraph release tags whatever that key says. (5) The block is appended after Progress by the show alone, so fgraph brief does not change; a Feature and a Task show no block. (6) JSON: a key done, null until the work item is completed."
+noted = 2026-12-05 15:51:18+00:00
+mark = "open"
+about = [
+    "delivery",
+    "completed",
+]

@@ -78,3 +78,8 @@ task = "T-1140"
 text = "red: exit 1 (unit tests: ModuleNotFoundError flowgraph.status.headed; functional: 10 failing with marks off)"
 noted = 2026-12-05 20:10:21+00:00
 task = "T-1141"
+
+[[progress]]
+text = "red: exit 1 (grep -F 'In Progress (2/3)' docs/reference.md found 0 in HEAD)"
+noted = 2026-12-05 20:27:47+00:00
+task = "T-1142"

@@ -42,9 +42,11 @@ class ReleaseArguments(ToolArguments):
 
 
 class GoalArguments(ToolArguments):
-    """The arguments of goal: the Feature and the hours its /goal line is bound to."""
+    """The arguments of goal: the Features and the hours their one /goal line is bound to."""
 
-    id: str = Field(description="the id of the Feature")
+    id: list[str] = Field(
+        min_length=1, description="the ids of the Features, one or more, each named once"
+    )
     hours: str | None = Field(
         default=None,
         description="the hours the goal is bound to, a whole number of 1 or more; 8 by default",
@@ -63,7 +65,7 @@ def _release(given: ReleaseArguments) -> list[str]:
 
 
 def _goal(given: GoalArguments) -> list[str]:
-    return ["goal", given.id, *([f"--hours={given.hours}"] if given.hours is not None else [])]
+    return ["goal", *given.id, *([f"--hours={given.hours}"] if given.hours is not None else [])]
 
 
 def _config_show(_: ToolArguments) -> list[str]:
@@ -86,7 +88,7 @@ RECORD_TOOLS = (
     ),
     Tool(
         "goal",
-        "Print the /goal line of a Feature, bound to the hours given; it writes nothing",
+        "Print the one /goal line of the Features, bound to the hours given; it writes nothing",
         GoalArguments,
         _goal,
     ),

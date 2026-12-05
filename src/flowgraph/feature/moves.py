@@ -41,7 +41,7 @@ def started_feature(feature: FeatureState, on: datetime) -> StartedFeature:
         case Feature():
             return StartedFeature(**parts_of(feature), started=on.replace(microsecond=0))
         case StartedFeature() | BlockedFeature() | CompletedFeature() | RemovedFeature():
-            raise _refusal("start", feature)
+            raise _refusal(Move.START, feature)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -65,7 +65,7 @@ def blocked_feature(
                 waiting_on=said("waiting on", waiting_on),
             )
         case Feature() | BlockedFeature() | CompletedFeature() | RemovedFeature():
-            raise _refusal("block", feature)
+            raise _refusal(Move.BLOCK, feature)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -79,7 +79,7 @@ def unblocked_feature(feature: FeatureState) -> StartedFeature:
         case BlockedFeature():
             return StartedFeature(**parts_of(feature), started=feature.started)
         case Feature() | StartedFeature() | CompletedFeature() | RemovedFeature():
-            raise _refusal("unblock", feature)
+            raise _refusal(Move.UNBLOCK, feature)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -100,7 +100,7 @@ def completed_feature(feature: FeatureState, on: datetime, commit: Evidence) -> 
                 commit=commit,
             )
         case Feature() | CompletedFeature() | RemovedFeature():
-            raise _refusal("complete", feature)
+            raise _refusal(Move.COMPLETE, feature)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -120,6 +120,6 @@ def removed_feature(feature: FeatureState, reason: str, on: datetime) -> Removed
                 reason=said("reason", reason),
             )
         case CompletedFeature() | RemovedFeature():
-            raise _refusal("remove", feature)
+            raise _refusal(Move.REMOVE, feature)
         case _ as unreachable:
             assert_never(unreachable)

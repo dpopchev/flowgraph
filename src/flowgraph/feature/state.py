@@ -17,11 +17,11 @@ from flowgraph.task import StateName
 from flowgraph.work_item import RemovedAlreadyError
 
 # The states of a Feature as the record writes them; a file without the line reads as in Backlog.
-IN_BACKLOG: Final = "backlog"
-STARTED: Final = "started"
-BLOCKED: Final = "blocked"
-COMPLETED: Final = "completed"
-REMOVED: Final = "removed"
+IN_BACKLOG: Final = StateName.BACKLOG
+STARTED: Final = StateName.STARTED
+BLOCKED: Final = StateName.BLOCKED
+COMPLETED: Final = StateName.COMPLETED
+REMOVED: Final = StateName.REMOVED
 
 
 @dataclass(frozen=True)

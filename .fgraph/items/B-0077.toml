@@ -1,5 +1,5 @@
 id = "B-0077"
-state = "started"
+state = "completed"
 title = "docs/domain-model.md says the Feature is saved before its last work item, and a refused save is undone no more"
 description = "Filed on 2026-12-04 by the coordinator from the hand-back of opus-u0038. Find the passage by grep -n 'The Feature is saved before the work item' docs/domain-model.md, never by line number. Its Tasks are written when it is ordered."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-04 05:46:03+00:00
 started = 2026-12-05 06:32:39+00:00
+completed = 2026-12-05 06:33:59+00:00
 agent = "haiku-b0077"
+commit = "d88cf772"
 progress = [
     { text = "red: exit 1", noted = 2026-12-05 06:33:02+00:00, task = "T-1065" },
     { text = "green: exit 0", noted = 2026-12-05 06:33:28+00:00, task = "T-1065" },

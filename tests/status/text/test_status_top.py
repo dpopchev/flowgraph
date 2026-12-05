@@ -45,7 +45,7 @@ def test_a_feature_counts_once_toward_the_top_of_its_heading() -> None:
     assert status_text([THREE[0], FEATURE, *THREE[1:]], same_top(2)).splitlines()[:4] == [
         "backlog (4)",
         "  S-0001  []  title 1",
-        "  F-0001  0/0 W  a feature title",
+        "  F-0001  []  a feature title",
         "  ... 2 more",
     ]
 

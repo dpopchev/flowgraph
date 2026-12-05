@@ -84,7 +84,7 @@ def test_a_completed_feature_lists_its_work_items_on_no_line() -> None:
 def test_a_feature_in_backlog_lists_its_work_items_on_no_line() -> None:
     feature = FeatureRow("F-0001", "a feature title", "backlog", 1, 2, work_items=[DONE])
     assert status_text([feature]).splitlines()[1:3] == [
-        "  F-0001  1/2 W  a feature title",
+        "  F-0001  [2 W]  a feature title",
         "in-progress (0)",
     ]
 

@@ -117,7 +117,7 @@ def test_a_feature_amended_keeps_the_place_the_queue_gave_it(tmp_path: Path) -> 
     ).out
     assert listed.splitlines()[:3] == [
         "backlog (2)",
-        "  F-0001  0/0 W  another title",
+        "  F-0001  []  another title",
         "  S-0001  []  a title",
     ]
 

@@ -3552,7 +3552,9 @@ and its merge tool.
   its work items, the developer's words of 2026-11-21: a Feature is an
   umbrella, part of the Backlog, that just holds a couple of work items. The
   line is its id, its progress and its title, `F-0001  1/3 W  <title>`, in
-  its bucket (above), placed there as Order says; under Completed the line
+  its bucket (above), placed there as Order says; a Feature of the Backlog
+  reads [n W] (S-0198, the developer's request of 2026-12-01 for fgraph watch,
+  extended to fgraph status by the decision of 2026-12-04); under Completed the line
   holds no progress, the Feature listed whole (S-0134). It is one
   item of that bucket: counted once beside the heading and once toward the
   top of it. Its work items in Backlog are listed on no line of their own; the completed ones
@@ -3586,7 +3588,9 @@ and its merge tool.
   removed work item is counted in neither number, a started or a Backlog one
   only in the second, and a Feature without a work item reads `0/0 W`. Every
   Feature is listed with it, in any bucket of the flow but Completed:
-  `F-0001  1/3 W  <title>`. A removed one alone is listed without it
+  `F-0001  1/3 W  <title>`; a Feature of the Backlog reads [n W] (S-0198, the
+  developer's request of 2026-12-01 for fgraph watch, extended to fgraph status
+  by the decision of 2026-12-04). A removed one alone is listed without it
   (above), and a completed one with no count, its progress kept in the JSON
   (S-0134).
 - A Feature takes every operation of a work item, each built: it is added

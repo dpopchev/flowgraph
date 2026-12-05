@@ -78,3 +78,8 @@ supersedes = [
 text = "red: exit 0 with the xfail marks (4 xfailed, 2 guards pass); under --runxfail the 4 marked tests fail on the missing dashes"
 noted = 2026-12-05 14:54:57+00:00
 task = "T-1109"
+
+[[progress]]
+text = "red: exit 1 (the check run on the HEAD version of docs/reference.md; the edit was made before the check was run in the worktree, so the red is read from HEAD)"
+noted = 2026-12-05 15:33:29+00:00
+task = "T-1111"

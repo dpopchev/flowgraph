@@ -15,6 +15,11 @@ completed = 2026-12-05 14:53:33+00:00
 agent = "haiku-s0200"
 commit = "aeb8aaf0"
 
+[verified]
+answer = "yes"
+text = "Run by haiku-s0200 on 2026-12-05 against main at 5c455582 (aeb8aaf0, the merge of S-0200, its ancestor), in a throwaway record with one item in each bucket. fgraph status --all printed the headings 'Backlog (1)', 'In Progress (1)', 'Completed (1)', 'Removed (1)', no lowercase heading; fgraph watch --all --count 1 printed the same under its head '1/3 W  2026-12-05 14:54:27+00:00'. The tests main gained from S-0209 and the overlap change, run on main with tests/functional/test_status_headings.py and test_bucket_names.py: 280 passed."
+on = 2026-12-05 14:55:03+00:00
+
 [criterion]
 given = "a record with items in every bucket"
 when = "the developer runs fgraph status, or fgraph watch draws a frame"

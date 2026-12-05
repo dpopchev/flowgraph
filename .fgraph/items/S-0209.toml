@@ -23,13 +23,15 @@ then = "it prints one /goal line that names both Features, each with its own wor
 
 [[tasks]]
 id = "T-1021"
-state = "started"
+state = "completed"
 title = "Word one /goal line for several Features -> goal_line takes the Features in the order named, each with its work items"
 description = "Changes src/flowgraph/goal/model.py, the new tests/goal/test_goal_several.py and tests/goal/test_line.py, whose line() helper moves to the new signature of goal_line (one line: goal_line([(FEATURE, items(*ids))], limit, Hours(hours))), keeping what each of its tests proves."
 check = "uv run pytest tests/goal/test_goal_several.py"
 expected_output = "goal_line in src/flowgraph/goal/model.py words one line for several Features, each listed under its own fgraph show, and tests/goal/test_goal_several.py proves it"
 created = 2026-12-03 07:20:29+00:00
 started = 2026-12-05 10:54:26+00:00
+completed = 2026-12-05 11:37:22+00:00
+commit = "0ea532a1429214eaa63c3498531409831749e701"
 
 [[tasks]]
 id = "T-1022"

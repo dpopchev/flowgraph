@@ -44,12 +44,13 @@ commit = "70ba8295a74e5bf8c03ea67194964bffdccb3d9f"
 
 [[tasks]]
 id = "T-1120"
-state = "backlog"
+state = "started"
 title = "List the notes of the inbox above the Backlog in status_text of src/flowgraph/status/text.py, read through the Store by status_item and watch_item of src/flowgraph/status/view.py"
 description = "One renderer, no switch. Source: (1) src/flowgraph/status/text.py: status_text(rows, tops=WHOLE, buckets=None, inbox: Sequence[str] = ()) (keep the headings, the Feature count and the more-lines the earlier work items added): when inbox is not empty the text opens with 'Inbox (n)\\n' and each name as '  name\\n', before the first bucket whatever `buckets` names; docstring says so. (2) src/flowgraph/status/view.py: status_item and watch_item pass inbox=store.find_inbox(); the head and record lines of S-0201 stay above it; status_rows, status_json and status_short_json are untouched, so the JSON holds no inbox. fgraph context calls status_item (OBSERVED: src/flowgraph/context/read.py), so it lists the block too, and so does the session start that runs it. text.py is about 125 lines: make lines holds 250. (3) tests/status/text/test_status_inbox.py (new, pytestmark = pytest.mark.view), RED first: status_text([], inbox=['a.md', 'b.md']).splitlines()[:3] == ['Inbox (2)', '  a.md', '  b.md']; with no inbox the first line is the heading of the first bucket; with buckets={'completed'} the inbox block is still the first lines. Remove the XFAIL marks of tests/functional/test_inbox_above_backlog.py (and the XFAIL constant), leaving its guards. Existing tests: none changes (no existing record holds a local/inbox: every test works in a temporary directory; the tests of context compare with the status they run); if one fails, stop and say which. Out of bounds: src/flowgraph/store/, cli.py, parser/, frame.py, README.md, docs/, every other test file."
 check = "test -f tests/status/text/test_status_inbox.py && uv run pytest tests/status tests/functional tests/context -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_inbox_above_backlog.py && make lines && uv run pyright"
 expected_output = "changed: status_text of src/flowgraph/status/text.py takes inbox, the names, and writes 'Inbox (n)' with each name two spaces in above the first bucket, nothing for none; status_item and watch_item of src/flowgraph/status/view.py pass store.find_inbox(); created: tests/status/text/test_status_inbox.py states it; no xfail mark is left in tests/functional/test_inbox_above_backlog.py; the JSON of status is unchanged"
 created = 2026-12-04 17:45:47+00:00
+started = 2026-12-05 18:47:40+00:00
 
 [[tasks]]
 id = "T-1121"

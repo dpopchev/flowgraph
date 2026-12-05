@@ -23,10 +23,12 @@ def status_text(
     rows: Iterable[WorkItemRow | FeatureRow],
     tops: Tops = WHOLE,
     buckets: Collection[str] | None = None,
+    inbox: Sequence[str] = (),
 ) -> str:
     """The items by bucket, in the order of the flow: a heading word with its count, then its items.
 
     The heading of a bucket is its word, Backlog, In Progress, Completed or Removed, see heading.
+    The notes of the inbox, when there are any, open the text under Inbox (n), one name a line.
 
     A completed item is listed with its commit when it holds one, a removed one with its reason.
     Removed stands apart from the flow: its heading is listed only when an item is removed. A
@@ -41,6 +43,9 @@ def status_text(
     """
     listed = list(rows)
     lines: list[str] = []
+    if inbox:
+        lines.append(f"Inbox ({len(inbox)})\n")
+        lines.extend(f"  {name}\n" for name in inbox)
     for bucket, states in BUCKETS:
         if buckets is not None and bucket not in buckets:
             continue

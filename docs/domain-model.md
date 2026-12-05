@@ -640,6 +640,12 @@ of work item. The developer said so on 2026-11-21.
   run reads, the record of main on main and the worktree's own `.fgraph` in a
   worktree of a work item. `fgraph status` and `fgraph context` print no such
   line.
+- The notes of local/inbox above the Backlog (S-0204, the developer's request of
+  2026-12-01): `fgraph status`, a frame of `fgraph watch` and `fgraph context` list
+  `Inbox (n)` and then the name of each note, sorted, above the first bucket; the
+  folder is the one beside the `.fgraph` the run reads (the record of main on main,
+  that worktree's own in a worktree of a work item). Nothing shows when it is absent
+  or empty, and the JSON of status holds no such key.
 
 ## Amendment
 

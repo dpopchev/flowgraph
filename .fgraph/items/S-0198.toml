@@ -1,5 +1,5 @@
 id = "S-0198"
-state = "started"
+state = "completed"
 title = "Raise the lines of the Backlog of fgraph status and of a frame of fgraph watch that show a count in brackets from those of a work item to every one, a Feature as [n W]"
 description = "From the developer's request of 2026-12-01 (inbox note, item 3): fgraph watch, the Backlog, just show [] and W/T, not 0/3 W. Its Tasks are written when it is ordered."
 parent = "F-0043"
@@ -11,7 +11,9 @@ about = [
 complexity = "low"
 created = 2026-12-01 16:04:25+00:00
 started = 2026-12-05 11:38:28+00:00
+completed = 2026-12-05 13:23:40+00:00
 agent = "haiku-s0198"
+commit = "0d1aa4d2"
 
 [criterion]
 given = "a record whose Backlog holds a Feature of four work items and a Story of three Tasks"

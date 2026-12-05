@@ -100,6 +100,14 @@ kind = "deviation"
 text = "Spelled out on 2026-12-05 by the coordinator, no file added or dropped: the description named the files of tests/item, tests/status/text and tests/work_item as bare names after the first of each group, which fgraph brief and fgraph commit do not read as paths, so the commit of T-1107 was refused on 13 files the description meant (found by lane haiku-s0200); each is now written as a full path. The check of T-1107 is unchanged."
 noted = 2026-12-05 14:29:47+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Settled at the close of F-0043 on 2026-12-05 (the developer: tag and release): the redrafted Tasks were worked, landed at aeb8aaf0 and verified; the headings read Backlog, In Progress, Completed, Removed, the count in brackets after the word. T-1161 was added on the developer's word for tests/functional/test_bucket_names.py, and T-1107 was spelled with full paths."
+noted = 2026-12-05 20:04:19+00:00
+supersedes = [
+    "S-0200#3",
+]
+
 [[progress]]
 text = "red: exit 0 with the 15 red tests under strict xfail; with --runxfail 15 failed, the 2 guards passed"
 noted = 2026-12-05 13:25:17+00:00

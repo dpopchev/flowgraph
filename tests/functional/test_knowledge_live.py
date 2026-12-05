@@ -13,9 +13,9 @@ from flowgraph.cli import open_files, run
 
 pytestmark = pytest.mark.functional
 
-OPEN_LINE = "2026-01-04  finding  S-0001#3  is the queue one file too  (open)\n"
-STANDING_LINE = "2026-01-03  decision  S-0001#2  keep one file per item  (standing)\n"
-BARE_LINE = "2026-01-02  finding  S-0001#1  the store is one file\n"
+OPEN_LINE = "2026-01-04 UTC  finding  S-0001#3  is the queue one file too  (open)\n"
+STANDING_LINE = "2026-01-03 UTC  decision  S-0001#2  keep one file per item  (standing)\n"
+BARE_LINE = "2026-01-02 UTC  finding  S-0001#1  the store is one file\n"
 
 # Each command with the day of January 2026 it is run on.
 STORY = (1, ["add", "story", "a title", "--given", "a", "--when", "b", "--then", "c"])
@@ -65,7 +65,7 @@ SPIKE = [
         ],
     ),
 ]
-SPIKE_DECIDED_LINE = "2026-01-05  decision  Q-0001  yes: one file per item (answer yes)\n"
+SPIKE_DECIDED_LINE = "2026-01-05 UTC  decision  Q-0001  yes: one file per item (answer yes)\n"
 
 
 @dataclass(frozen=True)
@@ -133,7 +133,7 @@ class TestALineOfAnotherItemSupersedingALiveLine:
     def test_live_lists_the_decision_that_supersedes_the_open_finding(self, tmp_path: Path) -> None:
         record(tmp_path, [*RECORD, FEATURE, FEATURE_SUPERSEDES])
         assert fgraph(["knowledge", "--live"], tmp_path).out == (
-            "2026-01-05  decision  F-0001#1  the queue is one file\n" + STANDING_LINE
+            "2026-01-05 UTC  decision  F-0001#1  the queue is one file\n" + STANDING_LINE
         )
 
 

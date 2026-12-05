@@ -117,7 +117,9 @@ def test_the_brief_tells_the_line_superseded_since_the_start(tmp_path: Path) -> 
 
 def test_the_section_comes_right_after_governed_by(tmp_path: Path) -> None:
     started(tmp_path)
-    assert f"Governed by\n  decision  2026-01-03  S-0001  {NEW}\n{HEADING}\n" in brief_out(tmp_path)
+    assert f"Governed by\n  decision  2026-01-03 UTC  S-0001  {NEW}\n{HEADING}\n" in brief_out(
+        tmp_path
+    )
 
 
 def test_the_json_brief_holds_the_superseded_line(tmp_path: Path) -> None:

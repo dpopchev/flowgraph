@@ -68,7 +68,6 @@ def test_show_lists_the_utc_day_of_a_note_made_at_another_offset(tmp_path: Path)
     )
 
 
-@XFAIL
 def test_knowledge_lists_the_day_in_utc(tmp_path: Path) -> None:
     fgraph(ADD_STORY, tmp_path)
     fgraph(NOTE, tmp_path)

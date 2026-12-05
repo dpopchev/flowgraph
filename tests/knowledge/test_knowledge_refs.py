@@ -46,13 +46,13 @@ def test_the_decision_of_a_completed_spike_has_no_ref() -> None:
 
 def test_knowledge_text_writes_the_ref_in_the_column_of_the_item() -> None:
     assert knowledge_text([naming("S-0001#2")], None, None) == (
-        "2026-01-01  decision  S-0001#2  a text\n"
+        "2026-01-01 UTC  decision  S-0001#2  a text\n"
     )
 
 
 def test_knowledge_text_writes_the_item_of_an_entry_with_no_ref() -> None:
     entry = KnowledgeEntry("Q-0001", "decision", NOW, "one file")
-    assert knowledge_text([entry], None, None) == "2026-01-01  decision  Q-0001  one file\n"
+    assert knowledge_text([entry], None, None) == "2026-01-01 UTC  decision  Q-0001  one file\n"
 
 
 def test_no_entry_supersedes_no_line() -> None:

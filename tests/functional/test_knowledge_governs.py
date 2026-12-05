@@ -96,10 +96,10 @@ def recorded(tmp_path: Path) -> Path:
 
 def test_knowledge_lists_the_files_a_line_governs_at_its_end(recorded: Path) -> None:
     assert listed(recorded).out == (
-        "2026-01-04  finding  S-0001#3  is the queue one file too  (open)  (about gate)"
+        "2026-01-04 UTC  finding  S-0001#3  is the queue one file too  (open)  (about gate)"
         "  (governs src/queue.py)\n"
-        "2026-01-03  decision  S-0001#2  keep one store  (governs src/store.py, src/files.py)\n"
-        "2026-01-02  finding  S-0001#1  the store is plain files  (about gate)\n"
+        "2026-01-03 UTC  decision  S-0001#2  keep one store  (governs src/store.py, src/files.py)\n"
+        "2026-01-02 UTC  finding  S-0001#1  the store is plain files  (about gate)\n"
     )
 
 
@@ -118,13 +118,13 @@ def test_knowledge_ends_a_line_as_show_ends_it(text: str, recorded: Path) -> Non
 
 def test_knowledge_of_a_kind_lists_the_files_of_its_decision(recorded: Path) -> None:
     assert listed(recorded, "--kind", "decision").out == (
-        "2026-01-03  decision  S-0001#2  keep one store  (governs src/store.py, src/files.py)\n"
+        "2026-01-03 UTC  decision  S-0001#2  keep one store  (governs src/store.py, src/files.py)\n"
     )
 
 
 def test_knowledge_about_a_term_lists_the_files_of_its_finding(recorded: Path) -> None:
     assert listed(recorded, "--about", "gate").out.splitlines()[0] == (
-        "2026-01-04  finding  S-0001#3  is the queue one file too  (open)  (about gate)"
+        "2026-01-04 UTC  finding  S-0001#3  is the queue one file too  (open)  (about gate)"
         "  (governs src/queue.py)"
     )
 
@@ -135,7 +135,7 @@ def test_knowledge_with_a_line_that_governs_files_exits_with_zero(recorded: Path
 
 def test_knowledge_lists_a_line_that_governs_no_file_as_before(recorded: Path) -> None:
     assert (
-        "2026-01-02  finding  S-0001#1  the store is plain files  (about gate)"
+        "2026-01-02 UTC  finding  S-0001#1  the store is plain files  (about gate)"
         in listed(recorded).out.splitlines()
     )
 

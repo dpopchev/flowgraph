@@ -96,8 +96,8 @@ class TestALaterDecisionNotedAsSupersedingTheFirst:
 
     def test_knowledge_lists_each_line_under_its_ref(self, later: Outcome, story: Path) -> None:
         assert fgraph(["knowledge"], story).out == (
-            "2026-01-02  decision  S-0001#2  keep one file per item\n"
-            "2026-01-01  decision  S-0001#1  keep one store\n"
+            "2026-01-02 UTC  decision  S-0001#2  keep one file per item\n"
+            "2026-01-01 UTC  decision  S-0001#1  keep one store\n"
         )
 
     def test_the_later_table_alone_holds_the_refs_it_supersedes(

@@ -36,7 +36,7 @@ def test_a_line_superseded_and_started_on_prints_each_part() -> None:
     assert touched_text(WHOLE) == (
         "S-0001#1  the gate holds a state\n"
         "  superseded by (1)\n"
-        "    S-0001#2  2026-01-01  the gate holds no state\n"
+        "    S-0001#2  2026-01-01 UTC  the gate holds no state\n"
         "  governs (2)\n"
         "    src/gate.py\n"
         "    src/lane.py\n"

@@ -11,6 +11,7 @@ from pathlib import Path
 from flowgraph.across.knowledge_list import KnowledgeEntry, collected, newest_first
 from flowgraph.criterion import said
 from flowgraph.development.commit import OpenGit, WorkTree
+from flowgraph.knowledge import utc_day
 from flowgraph.store.store import Store
 
 
@@ -59,6 +60,5 @@ def governed_text(entries: Sequence[KnowledgeEntry]) -> str:
     if not entries:
         return ""
     return "Governed by\n" + "".join(
-        f"  {entry.kind}  {entry.noted.date().isoformat()}  {entry.item}  {entry.text}\n"
-        for entry in entries
+        f"  {entry.kind}  {utc_day(entry.noted)}  {entry.item}  {entry.text}\n" for entry in entries
     )

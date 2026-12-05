@@ -150,7 +150,7 @@ class TestTheBriefAsText:
         assert f"  Knowledge (1)\n    decision  2026-01-01  {FEATURE_DECISION}\n" in printed.out
 
     def test_it_lists_the_lines_that_govern_a_file_a_task_names(self, printed: Outcome) -> None:
-        assert f"Governed by\n  decision  2026-01-01  S-0001  {GOVERNING}\n" in printed.out
+        assert f"Governed by\n  decision  2026-01-01 UTC  S-0001  {GOVERNING}\n" in printed.out
 
     def test_it_lists_the_terms_with_their_meaning(self, printed: Outcome) -> None:
         assert f"Terms (1)\n  gate  {MEANING}\n" in printed.out

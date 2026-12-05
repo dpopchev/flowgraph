@@ -59,7 +59,7 @@ def test_an_item_is_its_id_and_title_then_each_heading_that_holds_a_line() -> No
         "  terms (1)\n"
         "    gate  a check\n"
         "  knowledge (1)\n"
-        "    decision  2026-01-01  one gate  (about gate)  (governs src/gate.py)\n"
+        "    decision  2026-01-01 UTC  one gate  (about gate)  (governs src/gate.py)\n"
     )
 
 
@@ -72,7 +72,9 @@ def test_a_term_lists_its_items_with_the_term_each_was_reached_through() -> None
 
 
 def test_a_term_lists_its_knowledge_lines_with_the_term_they_were_reached_through() -> None:
-    assert term_about_text(TERM).endswith("    S-0002  finding  2026-01-01  a find  (via lane)\n")
+    assert term_about_text(TERM).endswith(
+        "    S-0002  finding  2026-01-01 UTC  a find  (via lane)\n"
+    )
 
 
 def test_a_term_with_neither_is_the_empty_text() -> None:
@@ -82,7 +84,7 @@ def test_a_term_with_neither_is_the_empty_text() -> None:
 def test_a_file_lists_the_lines_that_govern_it_then_the_items_that_touched_it() -> None:
     assert file_text(FILE) == (
         "Governed by\n"
-        "  decision  2026-01-01  S-0001  no state\n"
+        "  decision  2026-01-01 UTC  S-0001  no state\n"
         "S-0001  -  a title\n"
         "  T-0001  abc1234  a task\n"
     )

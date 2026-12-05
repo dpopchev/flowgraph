@@ -20,12 +20,13 @@ expected = "a lane has one way to file a finding that fgraph takes from its work
 
 [[tasks]]
 id = "T-1037"
-state = "backlog"
+state = "started"
 title = "Add tests/functional/test_add_finding_branch.py -> fgraph add of a new work item in a wi/ worktree is refused naming the hand-back, failing under a strict xfail"
 description = "Drafted on 2026-12-03 by read-only subagent sonnet-b0075 and agreed by the developer (agree-all). One new file, no source change. Copy the fixtures of tests/functional/test_branch_scope.py (about lines 1-120: a real git repo, development on, ADD_STORY, ADD_TASK, start S-0001, the worktree; git identity from the environment of the run as that file sets it); pytestmark = pytest.mark.functional. Three tests, one assert each: (a) the exit status is 2; (b) the last line of stderr equals fgraph: error: <ID> is not written here: the branch wi/S-0001-<slug> writes S-0001 alone; put the finding in your hand-back and the coordinator files it on main with fgraph add --filed-during S-0001 (the ID and slug as the real run gives them: run it first); (c) nothing is written on the branch (git status --porcelain empty, the last commit still the start of S-0001). (a) and (c) hold on main today: they are guards this brief names and pass on their first run; only (b) is red and carries XFAIL = pytest.mark.xfail(strict=True, reason='B-0075: the refusal does not name the hand-back'). Today's words, probed on main 2026-12-03: B-0001 is not written here: the branch wi/S-0001-raise-the-pages-from writes S-0001 alone. The MCP add tools run the same run() of src/flowgraph/cli.py, so no MCP test (the decision of 2026-12-03 on B-0075). Red first: see (b) fail under --runxfail on its assertion; before the file exists the check exits 1. Existing tests: none changes. Out of bounds: every file under src/, every other test, the docs, ~/.claude (the lane instructions)."
 check = "uv run pytest tests/functional/test_add_finding_branch.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_add_finding_branch.py"
 expected_output = "created: tests/functional/test_add_finding_branch.py states that fgraph add bug --filed-during S-0001 run in the worktree of the started Story S-0001 exits 2, that its last line ends writes S-0001 alone; put the finding in your hand-back and the coordinator files it on main with fgraph add --filed-during S-0001, and that nothing is written on the branch; the test of the line carries a strict xfail naming B-0075"
 created = 2026-12-03 16:22:11+00:00
+started = 2026-12-05 09:06:14+00:00
 
 [[tasks]]
 id = "T-1038"

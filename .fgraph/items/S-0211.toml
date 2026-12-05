@@ -42,13 +42,15 @@ commit = "cf351f11eaeff5dd6261adfa7b954a0f5b61a478"
 
 [[tasks]]
 id = "T-1090"
-state = "started"
+state = "completed"
 title = "Change _terms in src/flowgraph/mcp/terms.py -> the tool terms runs terms --format json and gives the JSON list"
 description = "Four files. (1) tests/mcp/terms/test_term_tools.py first, red: change test_terms_runs_terms to test_terms_runs_terms_in_json (assert argv('terms') == ['terms', '--format', 'json']); the other tests stay. Seen failing. (2) tests/functional/test_mcp_terms.py (closed output of S-0187, amended here by name): in test_terms_gives_what_fgraph_terms_prints change `record.cli('terms').out` to `record.cli('terms', '--format', 'json').out` and the name to test_terms_gives_what_fgraph_terms_prints_in_json; seen failing with the tool still on text. Nothing else in that file changes (test_terms_names_the_first_term and its siblings keep running the text command). (3) src/flowgraph/mcp/terms.py (find: def _terms): return ['terms', '--format', 'json']; the description of the tool becomes: List the terms of the record as one JSON list, each with its name, means, is_a and part_of, as fgraph terms --format json prints it; the module docstring sentence `fgraph terms has one format, text, so the tool gives the lines it prints` becomes: the tool gives the JSON list fgraph terms --format json prints. TERM_TOOLS keeps its place in SERVED; READ_TOOLS is not touched. (4) tests/functional/test_terms_json.py: remove the last xfail mark. Out of bounds: src/flowgraph/mcp/reads.py, stdio.py, tests/mcp/reads, docs, the tool relate."
 check = "uv run pytest tests/mcp tests/functional/test_mcp_terms.py tests/functional/test_terms_json.py -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_terms_json.py && grep -q -- '--format' src/flowgraph/mcp/terms.py && make lines && uv run pyright"
 expected_output = "changed: _terms of src/flowgraph/mcp/terms.py returns [terms, --format, json], the description of the tool names the JSON list and the module docstring says terms gives JSON; tests/mcp/terms/test_term_tools.py states the argv; tests/functional/test_mcp_terms.py compares the tool with fgraph terms --format json; no xfail mark is left in tests/functional/test_terms_json.py"
 created = 2026-12-04 17:42:44+00:00
 started = 2026-12-05 05:34:18+00:00
+completed = 2026-12-05 05:38:33+00:00
+commit = "e33f39431daaa63d3c672f89bd140b050344be1d"
 
 [[tasks]]
 id = "T-1091"

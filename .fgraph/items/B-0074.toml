@@ -51,13 +51,15 @@ created = 2026-12-03 16:21:44+00:00
 
 [[tasks]]
 id = "T-1156"
-state = "started"
+state = "completed"
 title = "Refuse a supersedes naming no line in check_relations of src/flowgraph/graph/read.py -> each command exits 2 naming the file and the ref"
 description = "Replaces T-1031 on the word of the developer of 2026-12-05 (replace): the same work, agreed on 2026-12-03 (agree-all) as drafted by read-only subagent sonnet-b0073, at the path b337a524 (U-0019) moved relation/read.py to. Two files. src/flowgraph/graph/read.py (check_relations at about line 114, its cycle refusals at about 142 and 149; make lines holds 250): in check_relations, after the cycle check of S-0171 (it already has entries = collected(store)), build held = {entry.ref for entry in entries if entry.ref}; for each entry, for each ref of entry.supersedes not in held, raise RelationReadError(f'{_file_of(record, entry.item, kinds)}: supersedes names {ref}, which no line of the record holds'); if entry.item is not the id of the file as the cycle code derives it (cycle[0].partition('#')[0]), use the cycle code's way and say so. The docstring of check_relations gains one clause. The real record of main holds no such ref (probed 2026-12-03), so fgraph keeps reading its own record. If a test of a record across worktrees fails on lines of another worktree, stop and say so. tests/functional/test_supersedes_dangling.py: remove XFAIL and its marks. Red first: remove the marks, see the read tests and the write test fail, then add the check. Existing tests: none changes; if one fails, stop and say which (candidates: test_note_supersedes, test_brief_superseded, test_supersedes_cycle, tests/relation, tests/graph). Out of bounds: src/flowgraph/knowledge/supersede.py (the write-time refusal stays), src/flowgraph/cli.py, every other file, the docs (the next Task)."
 check = "uv run pytest tests/functional/test_supersedes_dangling.py tests/functional/test_supersedes_cycle.py tests/functional/test_note_supersedes.py tests/functional/test_brief_superseded.py tests/relation tests/graph -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_supersedes_dangling.py && grep -q 'which no line of the record holds' src/flowgraph/graph/read.py && make lines && uv run pyright"
 expected_output = "changed: check_relations of src/flowgraph/graph/read.py raises RelationReadError <file>: supersedes names <ref>, which no line of the record holds, for the first such ref in the order of the entries, after the cycle check, so status, show, knowledge and brief exit 2 with one line and a write leaves every file as it was; no xfail mark is left in tests/functional/test_supersedes_dangling.py"
 created = 2026-12-05 09:32:45+00:00
 started = 2026-12-05 09:33:28+00:00
+completed = 2026-12-05 09:36:41+00:00
+commit = "c9ea812a7bdfa9ab9da41e446dde12a81452e503"
 
 [[knowledge]]
 kind = "decision"

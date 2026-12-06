@@ -35,3 +35,8 @@ kind = "finding"
 text = "First-draft Tasks U-0068, drafted on 2026-12-04 by read-only subagent sonnet-u0060 on the word of the developer of 2026-12-04 (populate first draft tasks), filed as drafted and not reviewed: reviewed before the lane of U-0068 starts. Complexity proposed by the draft: low. Assumptions of the draft, each for the developer to keep or change: (1) The target is flat, tests/held/test_<name>.py (the file_refusal folder level of tests/item/file_refusal is dropped), as the item says 'in tests/held'. (2) Only three test files import flowgraph.held (grep over tests), and no test of held/file.py or held/task_file.py other than test_write_checked.py exists; no further test is moved. Stale in the item against main on 2026-12-04: (1) src/flowgraph/held now also holds file.py and task_file.py (moved by U-0064, not only the shapes the item's title implies); the Given's three test places still hold the only tests importing flowgraph.held, so the item still reads true."
 noted = 2026-12-04 17:41:24+00:00
 mark = "open"
+
+[[progress]]
+text = "red: exit 1; 29 tests collected before the move in the three files"
+noted = 2026-12-06 09:56:58+00:00
+task = "T-1077"

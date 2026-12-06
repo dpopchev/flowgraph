@@ -7,6 +7,7 @@ from flowgraph.across.term_document import TermsFormat
 from flowgraph.graph import JSON
 from flowgraph.parser.amend import amend_command
 from flowgraph.parser.base import Commands, new_command
+from flowgraph.parser.board import add_board
 from flowgraph.parser.brief import brief_command
 from flowgraph.parser.knowledge import knowledge_command, note_command
 from flowgraph.parser.start import start_command
@@ -217,6 +218,7 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
         help="list every item of every heading, instead of the top of each",
     )
     watch.add_argument("--backlog", action="store_true", help="list the whole Backlog")
+    add_board(status, watch)
     return {
         "amend": amend,
         "show": show,

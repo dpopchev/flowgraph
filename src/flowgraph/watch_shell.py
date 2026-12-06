@@ -45,7 +45,8 @@ def watch_frames(
     shown = shown_buckets(config.watch)
 
     def read_frame() -> str:
-        frame = watch_item(store, tops, limit, shown, now(), record)
-        return framed(frame, width(), height())
+        columns = width()
+        frame = watch_item(store, tops, limit, shown, now(), record, args.board, columns)
+        return framed(frame, columns, height())
 
     watch(read_frame, write, wait, pace)

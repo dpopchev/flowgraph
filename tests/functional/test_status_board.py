@@ -195,8 +195,8 @@ def test_a_terminal_of_66_columns_keeps_the_board(every: Path) -> None:
 
 @XFAIL
 def test_a_frame_of_watch_board_opens_with_the_head(every: Path) -> None:
-    out = fgraph(["watch", "--board", "--count", "1"], every, at(LATER), 80)
-    assert out.lines[0] == "1/3 W  2026-01-01 01:00:09"
+    out = fgraph(["watch", "--board", "--count", "1"], every, at(LATER))
+    assert out.lines[0] == "1/3 W  2026-01-01 01:00:09+00:00"
 
 
 @XFAIL

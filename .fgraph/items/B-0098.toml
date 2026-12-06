@@ -31,12 +31,13 @@ commit = "0eae6f38966520af16221a790fce3c87b93050ce"
 
 [[tasks]]
 id = "T-1162"
-state = "backlog"
+state = "started"
 title = "Leave out of the commit the files another open Task owns in src/flowgraph/development/commit_task.py -> fgraph commit T-nnnn commits its Task's files alone"
 description = "Drafted on 2026-12-05 by read-only subagent sonnet-b0098 and agreed by the developer (agree). Two files. src/flowgraph/development/commit_task.py (74 lines): after line 68 (the NOT_NAMED refusal) split files into held (owned by a sibling: not files_not_named([f], sibling title+output) and files_not_named([f], own title+output)) and kept; if kept is empty raise CommitTaskError(NOTHING...); pass kept to commit_files at line 72; the module docstring (lines 1-9) says it; keep it under 90 lines and one-summary-sentence docstrings (extract a small function owned_elsewhere(task, holder.tasks, files) if needed). tests/development/commit_task/test_commit_sibling_task.py (new from the previous Task): remove both XFAIL marks and the constant. Existing tests: tests/development/commit_task/test_commit_task.py, tests/functional/test_commit_task.py and tests/functional/test_complete_commit_held.py stay as they are and pass (one-Task items, nothing owned elsewhere); if another fails, stop and say which. Gate: make check passes before the commit. Out of bounds: src/flowgraph/development/named_files.py (check_files_named at complete keeps its rule), README.md, docs/, every other file."
 check = "uv run pytest tests/development/commit_task tests/functional/test_commit_task.py tests/functional/test_complete_commit_held.py -q -p no:cacheprovider && ! grep -q xfail tests/development/commit_task/test_commit_sibling_task.py"
 expected_output = "changed: src/flowgraph/development/commit_task.py computes, after the files_not_named refusal, the files owned elsewhere -- changed files that files_not_named finds named by the title or expected output of another Task of holder.tasks that is not a CompletedTask or RemovedTask, and not by this Task's title or expected output -- commits the others, raises NOTHING when none is left; the xfail marks of the previous Task are removed"
 created = 2026-12-05 14:11:39+00:00
+started = 2026-12-06 07:44:30+00:00
 
 [[tasks]]
 id = "T-1163"

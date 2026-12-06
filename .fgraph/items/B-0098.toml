@@ -19,12 +19,13 @@ expected = "fgraph commit T-nnnn leaves out of its commit a changed file that th
 
 [[tasks]]
 id = "T-1160"
-state = "backlog"
+state = "started"
 title = "Add a test for a file another Task of the item owns -> commit_task leaves it out, under a strict xfail"
 description = "Drafted on 2026-12-05 by read-only subagent sonnet-b0098 and agreed by the developer (agree). One new file: tests/development/commit_task/test_commit_sibling_task.py (about 90 lines, under 250), no source change. Self-contained: copy from tests/development/commit_task/test_commit_task.py (238 lines, untouched) the pattern of task_texts (a Story with T-0001 started and T-0002 in Backlog added by append_task/make_task, T-0002 output 'changed: README.md'), holding (store with load_work_item) and work_tree (uncommitted_files, commit_files that records its argument). Test 1: T-0001 output 'changed: src/a.py', description 'One file: src/a.py. The text of README.md stays uncommitted until T-0002.', changed ['src/a.py','README.md'] -> commit_files received [Path('src/a.py')] (one assert). Test 2: changed ['README.md'] alone -> CommitTaskError 'T-0001 has nothing to commit: no file is changed in <top>'. XFAIL = pytest.mark.xfail(strict=True, reason='B-0098: a file the output of another Task owns is committed'). Red first: before the mark, the two tests fail under --runxfail (the commit takes README.md; test 2 raises nothing); the check then exits 0 with the mark. Existing tests: none change. Out of bounds: every file under src/, every other test, README.md, docs/."
 check = "uv run pytest tests/development/commit_task/test_commit_sibling_task.py -q -p no:cacheprovider && grep -q xfail tests/development/commit_task/test_commit_sibling_task.py"
 expected_output = "changed: tests/development/commit_task/test_commit_sibling_task.py (new) states, with fakes, that fgraph commit T-0001 passes commit_files src/a.py alone when README.md is also changed, named by T-0001 in prose and by the expected output of T-0002 (not completed); and that it refuses with 'T-0001 has nothing to commit' when every changed file is owned by T-0002; both carry a strict xfail naming B-0098"
 created = 2026-12-05 14:11:27+00:00
+started = 2026-12-06 07:43:42+00:00
 
 [[tasks]]
 id = "T-1162"

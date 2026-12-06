@@ -1,5 +1,5 @@
 id = "U-0075"
-state = "started"
+state = "completed"
 title = "Raise the version pyproject.toml names from 0.28.0 to 0.29.0, the minor the next fgraph release tags after S-0217 and S-0213"
 description = "Filed on the word of the developer of 2026-12-06 (land): U-0074 bumped to 0.28.0 after a tag v0.28.0 already stood on a tree naming 0.27.1 (U-0074 decision); the release rule asks a minor when a behavior landed, so the next tag is v0.29.0. If a tag v0.29.0 exists before it lands, it is re-aimed first."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-06 06:58:22+00:00
 started = 2026-12-06 06:59:22+00:00
+completed = 2026-12-06 07:21:11+00:00
 agent = "haiku-u0075"
+commit = "85500154"
 filed_during = "U-0074"
 
 [criterion]

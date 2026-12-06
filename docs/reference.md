@@ -334,7 +334,7 @@ Then `fgraph commit T-0001 --message TEXT` commits them: every file changed and 
 the work tree of the started Task, in one commit whose message is the text given with the ids of
 the work item and the Task at its end. It commits a named file removed with `git rm` and both
 paths of a named `git mv`, so the brief names both paths of a rename (B-0062). It says the sha, which `fgraph complete` takes, and does
-not complete the Task. A changed file the brief does not name refuses the whole commit, exit 2,
+not complete the Task. It leaves out a changed file that the title or expected output of another open Task of the work item names and its own do not, and commits the rest; the nothing-to-commit refusal covers none being left (B-0098). A changed file the brief does not name refuses the whole commit, exit 2,
 and nothing is committed:
 
 ```sh

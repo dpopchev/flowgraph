@@ -63,3 +63,8 @@ noted = 2026-12-06 07:44:32+00:00
 text = "red: exit 1 (test -f tests/across/test_supersede.py fails; tests/across absent)"
 noted = 2026-12-06 07:32:17+00:00
 task = "T-1076"
+
+[[progress]]
+text = "red: exit 1 (test -f tests/across/test_supersede.py fails; tests/across absent)"
+noted = 2026-12-06 07:44:53+00:00
+task = "T-1076"

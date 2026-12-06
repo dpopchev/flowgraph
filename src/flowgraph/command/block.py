@@ -4,8 +4,8 @@ A Feature is to its work items what a work item is to its Tasks: a started one t
 on is blocked, with its reason and what it waits on, and unblocked back to started. While it is
 blocked no further work item of it starts (`flowgraph.command.start`) and its started one goes
 on; its unblock says it happened and the reaction starts the next one when none is started, as
-for a completion (`flowgraph.command.react`). Each runs on the store of a record, as the commands of a work item
-do (`flowgraph.item.commands`).
+for a completion (`flowgraph.command.react`). Each runs on the store of a record, as the
+commands of a work item do (`flowgraph.item.commands`).
 """
 
 from typing import assert_never

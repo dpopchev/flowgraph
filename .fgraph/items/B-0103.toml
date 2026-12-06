@@ -1,0 +1,14 @@
+id = "B-0103"
+state = "backlog"
+title = "Cut the drafted Task checks that run pytest with TMPDIR=/tmp from every one to none"
+description = "Found by lane haiku-u0069 on 2026-12-06. The lane rule it cites is the lane's claim, checked when the Tasks are written. Both Tasks are completed and their checks passed; the fix is in how checks are drafted. Its Tasks are written when it is ordered."
+about = [
+    "check",
+]
+complexity = "low"
+created = 2026-12-06 10:19:26+00:00
+filed_during = "U-0069"
+
+[criterion]
+observed = "the frozen checks of T-1077 (U-0068) and T-1078 (U-0069) run env TMPDIR=/tmp uv run pytest; lane haiku-u0069 ran its check with its own TMPDIR instead and did not edit it"
+expected = "a drafted check runs pytest with a TMPDIR outside every work tree and outside /tmp, as the lane rule asks of a suite run"

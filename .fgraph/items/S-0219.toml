@@ -72,3 +72,8 @@ task = "T-1146"
 text = "red: exit 1 (test_span_text and test_flow_report failed on the missing names at collection; test_flow had 12 xfail)"
 noted = 2026-12-06 09:05:25+00:00
 task = "T-1147"
+
+[[progress]]
+text = "red: exit 1 (the check on HEAD docs, before the edit); make check exit 0, 7422 passed"
+noted = 2026-12-06 09:22:19+00:00
+task = "T-1148"

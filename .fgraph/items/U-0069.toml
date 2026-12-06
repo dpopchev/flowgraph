@@ -1,5 +1,5 @@
 id = "U-0069"
-state = "backlog"
+state = "started"
 title = "Cut the tests of the store kept apart from src/flowgraph/store from three directories to none"
 description = "Found by read-only drafter sonnet-u0065 on 2026-12-04; the counterpart of U-0066, U-0067 and U-0068 for U-0065. Its Tasks are written when it is ordered."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-04 14:08:21+00:00
+started = 2026-12-06 09:56:19+00:00
+agent = "haiku-u0069"
 depends_on = [
     "U-0065",
 ]

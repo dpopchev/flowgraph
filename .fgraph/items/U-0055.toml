@@ -31,12 +31,13 @@ reason = "replaced by T-1190 on the word of the developer of 2026-12-06 (replace
 
 [[tasks]]
 id = "T-1101"
-state = "backlog"
+state = "started"
 title = "Update docs/domain-model.md to say the unblock of a Feature returns FeatureUnblocked and reacted starts its next work item"
 description = "Change docs/domain-model.md only; no source or test change; plain ASCII. Find the passage by grep -n 'The unblock of a Feature starts its next work item only when none of it is' docs/domain-model.md (about line 3391; the bullet ends at 'its commit is that of the unblock alone.'). Read first the sentences U-0038 and U-0039 wrote beside the start of a Feature (grep -n 'FeatureStarted' docs/domain-model.md) and match their form. Add one sentence at the end of that bullet, inside it: 'unblock_named of src/flowgraph/command/block.py saves the Feature alone and returns FeatureUnblocked, and reacted of src/flowgraph/command/react.py starts its next work item in the same write (U-0055).' Keep every printed word of the bullet as it is. If the grep finds nothing, grep -n 'unblock of a Feature' docs/domain-model.md and pick the passage that tells what fgraph unblock F-0001 prints; if none, stop and say so. Out of bounds: every other passage and file."
 check = "grep -q 'FeatureUnblocked' docs/domain-model.md"
 expected_output = "changed: docs/domain-model.md, in the bullet that says the unblock of a Feature starts its next work item only when none of it is started, gains one sentence that unblock_named of src/flowgraph/command/block.py saves the Feature alone and returns FeatureUnblocked, and reacted of src/flowgraph/command/react.py starts the next work item in the same write (U-0055)"
 created = 2026-12-04 17:44:52+00:00
+started = 2026-12-06 10:06:52+00:00
 
 [[tasks]]
 id = "T-1190"

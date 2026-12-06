@@ -1,5 +1,5 @@
 id = "U-0055"
-state = "backlog"
+state = "started"
 title = "Cut the reactions decided inside the unblock of a Feature from one to none: the next work item it starts"
 description = "Filed on 2026-12-03 on the word of the developer (reshape) from the review of the Tasks of Q-0004 (its open finding of 2026-11-25, point 1): a sixth reaction, in neither U-0038 nor U-0039, filed of its own rather than widening U-0039, which already holds three. Standalone for now; whether it joins F-0032 as a criterion is decided when it is ordered, after the answer of Q-0004. Its Tasks are written when it is ordered."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-03 17:16:58+00:00
+started = 2026-12-06 09:56:23+00:00
+agent = "sonnet-u0055"
 filed_during = "Q-0004"
 
 [criterion]

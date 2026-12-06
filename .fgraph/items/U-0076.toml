@@ -45,3 +45,9 @@ kind = "decision"
 text = "The developer decided on 2026-12-06 (retag): fgraph release tagged v0.29.0 at 0428ca6f, a tree naming 0.30.0, because the local v0.29.0 U-0075 had made at 40b5684c was gone (never pushed: origin held v0.28.0 as its newest); the coordinator deleted that wrong local tag (annotated, object de135396) and tagged v0.29.0 again at 40b5684c, annotated 'release v0.29.0' as fgraph release writes it, where pyproject.toml names 0.29.0. No pushed tag moved. v0.30.0 is tagged with fgraph release --version v0.30.0 at the head of main once S-0219 is verified, so it holds S-0218, B-0098 and S-0219. The defect is B-0102."
 noted = 2026-12-06 09:23:31+00:00
 mark = "standing"
+
+[[knowledge]]
+kind = "finding"
+text = "The criterion's run after the tag, by haiku-u0076 on 2026-12-06: fgraph release --version v0.30.0 printed \"tagged v0.30.0 at dbeb0434\" (after the retag decision on U-0076); make dist on main at dbeb0434 (describe --exact-match v0.30.0, tree clean), TMPDIR off /tmp, exited 0 after make check (7422 passed in 713.26s) and built build/dist/flowgraph-0.30.0-py3-none-any.whl (367581 bytes) and flowgraph-0.30.0.tar.gz; the tree stayed clean. The Then holds in full. v0.30.0 holds S-0218, B-0098 and S-0219; no tag is pushed (origin's newest is v0.28.0)."
+noted = 2026-12-06 09:36:48+00:00
+mark = "standing"

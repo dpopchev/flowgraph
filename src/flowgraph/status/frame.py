@@ -8,6 +8,7 @@ and no clock.
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime
+from pathlib import Path
 from typing import assert_never
 
 from flowgraph.feature import FeatureRow
@@ -44,7 +45,7 @@ def record_progress(rows: Iterable[WorkItemRow | FeatureRow]) -> Progress:
     return Progress(completed, held)
 
 
-def frame_head(progress: Progress, at: datetime) -> str:
-    """The first line of a frame: the progress as `N/M W`, then the time of the frame."""
+def frame_head(progress: Progress, at: datetime, record: Path) -> str:
+    """The head of a frame: the progress as `N/M W` and the time, then the record it reads."""
     stamp = at.isoformat(sep=" ", timespec="seconds")
-    return f"{progress.completed}/{progress.held} W  {stamp}\n"
+    return f"{progress.completed}/{progress.held} W  {stamp}\nrecord: {record}\n"

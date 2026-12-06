@@ -42,8 +42,11 @@ FRAME = (
     "    => T-0002  a task title\n"
     "Completed (0)\n"
 )
-# The head watch draws above FRAME: none of the three work items completed, at NOW.
-HEAD = "0/3 W  2026-01-01 00:00:00+00:00\n"
+
+
+def head(checkout: Path) -> str:
+    """The head watch draws above FRAME: none of the three completed, at NOW, the record of main."""
+    return f"0/3 W  2026-01-01 00:00:00+00:00\nrecord: {checkout / '.fgraph'}\n"
 
 
 def story(number: int) -> list[str]:
@@ -146,7 +149,7 @@ def limited(checkout: Path) -> Path:
 
 class TestGuardsThatPassToday:
     def test_watch_on_main_draws_the_frame(self, checkout: Path) -> None:
-        assert fgraph(["watch", "--count", "1"], checkout).out == HEAD + FRAME
+        assert fgraph(["watch", "--count", "1"], checkout).out == head(checkout) + FRAME
 
     def test_status_on_main_prints_the_frame(self, checkout: Path) -> None:
         assert fgraph(["status"], checkout).out == FRAME
@@ -174,7 +177,7 @@ class TestWorktreesListTheRecordOfMain:
     def test_watch_in_a_worktree_draws_the_frame_main_draws(
         self, checkout: Path, tmp_path: Path, worktree: Path
     ) -> None:
-        assert fgraph(["watch", "--count", "1"], tmp_path / worktree).out == HEAD + FRAME
+        assert fgraph(["watch", "--count", "1"], tmp_path / worktree).out == head(checkout) + FRAME
 
     def test_status_in_a_worktree_prints_the_frame_main_prints(
         self, checkout: Path, tmp_path: Path, worktree: Path

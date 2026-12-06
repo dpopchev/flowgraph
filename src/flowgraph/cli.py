@@ -62,6 +62,7 @@ from flowgraph.record.init import MakeDir, RemoveDir
 from flowgraph.record.lock import LockRecord
 from flowgraph.record.parse_memo import make_memo
 from flowgraph.status.document import JSON
+from flowgraph.status.started_days import day_counted
 from flowgraph.status.terminal import Height, Width, no_terminal
 from flowgraph.status.timed import timed
 from flowgraph.status.watch import Wait
@@ -116,7 +117,8 @@ def run(
     through run_check, given to a run that completes one: the default runs none and refuses to, like
     the gate. The rows of a started work item say, through `aged`, that their branch is older than
     `development.branch_max`: said, never refused. The rows of status as JSON, and of status with
-    --times, hold the times of their flow through `timed`; the short document, watch and the rest
+    --times, hold the times of their flow through `timed`; the rows of status and watch hold the
+    days since their start through `day_counted`; the short document, watch and the rest
     do not. A write takes the lock of its record through lock_record before it reads, the default
     takes none, and a write not given it in time fails with 2. mcp and --version need no record:
     mcp serves the commands as tools through serve, --version answers through version, the
@@ -169,13 +171,15 @@ def run(
                 with holding if takes_lock(args) else nullcontext():
                     config = load_config(path)
                     store = aged(store, config.development, now)
+                    if args.command in ("status", "watch"):
+                        store = day_counted(store, config.limits.started, now)
                     if args.command == "status" and (
                         (args.format == JSON and not args.short) or args.times
                     ):
                         store = timed(store, now)
                     check_relations(path, store, held)
                     if args.command == "watch":
-                        watch_frames(args, store, write, wait, width, height, config, now)
+                        watch_frames(args, store, write, wait, width, height, config, now, path)
                         return 0
                     said = command_said(
                         args, store, now, path, open_git, width, config, run_gate, cwd, run_check

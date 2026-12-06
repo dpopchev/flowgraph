@@ -414,6 +414,11 @@ of work item. The developer said so on 2026-11-21.
   id never being refused for it (S-0205). It is a view of
   `fgraph status` and `fgraph watch`: no `next` command exists. The view holds
   it as data on the row, beside what the row waits for.
+- With `limits.started` set, `fgraph status` and `fgraph watch` head In Progress with the work
+  items started against it, `In Progress (2/3)`, a blocked one not counted, and show on each work
+  item of the bucket the whole days since its start, `3d`, `0d` on the day it started, after its
+  Tasks count, read from the record and the clock; with the limit unset nothing is shown. The
+  JSON and its keys are unchanged, and `fgraph context` shows neither (S-0217).
 - `fgraph start` given no id starts the first of them (S-0121, the decision of
   the developer of 2026-11-23: the first line of the Backlog that can start).
   The id is read from the rows of status before the checks
@@ -615,7 +620,7 @@ of work item. The developer said so on 2026-11-21.
   line, `N/M W  <time>`, the work items of the record completed of those it
   holds, counted from the rows status lists so a Feature counts its own and
   a removed one is not held, then the time of the frame as the clock of the
-  run gives it; under it what `fgraph status` lists, read anew from the
+  run gives it, then `record: <path>`, the .fgraph the run reads (S-0201); under it what `fgraph status` lists, read anew from the
   record each time, for the buckets the configuration names (S-0136). The
   head is computed in `src/flowgraph/status/frame.py` from the rows and a
   time given to it, the clock an effect `run()` takes as a callable, as the
@@ -635,6 +640,17 @@ of work item. The developer said so on 2026-11-21.
   other, every line whole. The wait between two frames is an effect: `run()`
   takes it as a callable, one that returns at once by default, and `main()`
   binds it to `time.sleep`.
+- A frame of watch names the record it reads, the developer's request of
+  2026-12-01 (S-0201): its second line is `record: <path>`, the `.fgraph` the
+  run reads, the record of main on main and the worktree's own `.fgraph` in a
+  worktree of a work item. `fgraph status` and `fgraph context` print no such
+  line.
+- The notes of local/inbox above the Backlog (S-0204, the developer's request of
+  2026-12-01): `fgraph status`, a frame of `fgraph watch` and `fgraph context` list
+  `Inbox (n)` and then the name of each note, sorted, above the first bucket; the
+  folder is the one beside the `.fgraph` the run reads (the record of main on main,
+  that worktree's own in a worktree of a work item). Nothing shows when it is absent
+  or empty, and the JSON of status holds no such key.
 
 ## Amendment
 
@@ -983,6 +999,12 @@ its count and each linked item is one line, its id, its bucket and its title.
   kind, its date, the id of its item and its text; then, as before, the completed
   work items and Tasks whose commits changed it. A governed file no commit touched
   lists the lines alone.
+  A line governs a path by `governs_path(governed, path)` of
+  `across/knowledge_governed.py` (S-0213): true when the path is the governed path or
+  lies under it by whole segments, one trailing slash ignored, so a line that governs
+  `src/pkg` governs `src/pkg/module.py` and not `src/pkgx/other.py`. `fgraph about`,
+  `fgraph about --through` and `fgraph brief` read it; the commit's judgement
+  (`files_not_named`) reads the words of a Task and no `governs`.
 - `--format json` prints the links as one JSON document (S-0156), a second formatter
   of the data the text words (`src/flowgraph/about/links.py`, worded by `about/text.py`,
   formatted by `about/document.py`). `text` is the default and prints what about printed

@@ -46,7 +46,8 @@ def work_item_lines(row: StoryRow | UpkeepRow) -> str:
         worked = "".join(_task_line(task) for task in row.tasks)
         handed = f"[{row.agent}]  " if row.agent else ""
         older = f"its branch is older than {row.branch_older_than}" if row.branch_older_than else ""
-        line = f"{row.id}  {done}/{total} T  {handed}{row.title}"
+        days = f"{row.started_days}d  " if row.started_days is not None else ""
+        line = f"{row.id}  {done}/{total} T  {days}{handed}{row.title}"
         if row.waiting_on:
             head = added_below(f"! {line}", older)
             blocked = added_below(head, block_text(row.waiting_on, row.block_reason))

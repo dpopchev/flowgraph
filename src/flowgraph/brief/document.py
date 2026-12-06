@@ -15,6 +15,7 @@ from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.brief.model import Brief, FeatureBrief
 from flowgraph.knowledge.model import KnowledgeRow
 from flowgraph.status.buckets import BUCKETS
+from flowgraph.status.waits import waits_on
 from flowgraph.store.store import KINDS
 from flowgraph.task.model import TaskRow
 from flowgraph.work_item.views import WorkItemDetail
@@ -22,9 +23,6 @@ from flowgraph.work_item.views import WorkItemDetail
 # The two formats of brief; the first is the default.
 TEXT = "text"
 JSON = "json"
-
-# The bucket a dependency is listed in once it is done.
-_COMPLETED = "completed"
 
 type Part = dict[str, Any]
 
@@ -119,7 +117,7 @@ def brief_json(brief: Brief) -> str:
         "description": detail.description or None,
         "criterion": _criterion(detail),
         "depends_on": [{"id": each.id, "bucket": each.bucket} for each in detail.depends_on],
-        "waits_for": [each.id for each in detail.depends_on if each.bucket != _COMPLETED],
+        "waits_for": waits_on(detail.depends_on),
         "tasks": [_task(task) for task in detail.tasks],
         "knowledge": [_line(line) for line in detail.knowledge],
         "branch": brief.branch,

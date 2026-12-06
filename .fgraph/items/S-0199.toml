@@ -83,6 +83,14 @@ supersedes = [
     "S-0199#2",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Settled at the close of F-0043 on 2026-12-05 (the developer: tag and release): the redrafted Tasks were worked, landed at d3b56921 and verified; the line reads '  -- depends on S-0001', a Feature that waits included, the other lines below an item unchanged."
+noted = 2026-12-05 20:04:23+00:00
+supersedes = [
+    "S-0199#3",
+]
+
 [[progress]]
 text = "red: exit 0 with the xfail marks (4 xfailed, 2 guards pass); under --runxfail the 4 marked tests fail on the missing dashes"
 noted = 2026-12-05 14:54:57+00:00

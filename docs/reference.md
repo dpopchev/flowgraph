@@ -166,6 +166,21 @@ A path that no file on the disk and no id or term answers to is read as a path
 when a line governs it, so a file not yet written is answered. Outside a git work
 tree the lines that govern it are listed alone:
 
+A line that governs a folder governs every file under it: `--governs src/pkg` and
+`--governs src/pkg/` act alike, and `fgraph about src/pkg/module.py`, `fgraph about
+src/pkg/sub/deep.py`, `fgraph about src/pkg/module.py --through` and `fgraph brief` of a work
+item whose Task names a path under the folder list the line, `--through` with the terms
+it is about; `src/pkgx/other.py` is not under `src/pkg`. The line is kept for a folder that the disk does not hold
+as it is for a file, and governs the paths under it. The commit's judgement
+(`fgraph complete`) reads the words of a Task and never a `--governs`:
+
+```sh
+fgraph note S-0001 --decision "the package holds no state" --governs src/pkg
+fgraph about src/pkg/module.py
+# Governed by
+#   decision  2026-11-22  S-0001  the package holds no state
+```
+
 ```sh
 fgraph note S-0001 --decision "the gate holds no state" --governs src/gate.py
 fgraph about src/gate.py
@@ -803,6 +818,15 @@ fgraph status --backlog   # parallel = 3, S-0001 started, S-0002 waits for S-000
 #   S-0005  []  a fifth title
 # In Progress (1)
 #   S-0001  0/1 T  a first title
+```
+
+With `limits.started` set, `fgraph status` and `fgraph watch` head In Progress with the work items started against the limit, `In Progress (2/3)`, a blocked work item not counted, as the refusal of a start counts. Each work item of the bucket shows the whole days since its start, `3d`, `0d` on the day it started, after its Tasks count. With the limit unset nothing is shown: the heading is its count and no line holds an age. The JSON and the keys of the configuration are unchanged, and `fgraph context` shows neither (S-0217).
+
+```sh
+fgraph status   # limits.started = 3, S-0001 started three days ago, S-0002 one day ago
+# In Progress (2/3)
+#   S-0001  0/1 T  3d  a first title
+#   S-0002  0/1 T  1d  a second title
 ```
 
 `fgraph start` with no id starts the first of them, the `next_to_start` of the
@@ -2058,7 +2082,7 @@ fgraph knowledge --search budget --kind finding
 ```
 
 `fgraph context` is the one command a SessionStart hook runs. It prints what `fgraph
-status` prints, then the open questions of the record, the live lines marked open,
+status` prints, the notes of local/inbox above the Backlog among them (S-0204), then the open questions of the record, the live lines marked open,
 newest first, each on its line and cut to 150 characters, as many as fit, then a
 closing line `... N more: fgraph knowledge --live` that counts the live lines it did
 not print. The whole is at most `--budget` characters, 10000 where none is given. A
@@ -3231,6 +3255,8 @@ fgraph status
 #   ... 2 more
 ```
 
+Above the first heading it lists the notes of local/inbox above the Backlog: `Inbox (n)`, then the name of each note, one a line, sorted; nothing when there is none. The folder is the one beside the `.fgraph` the run reads: the record of main on main, that worktree's own in a worktree of a work item. A frame of `fgraph watch` and `fgraph context` list them the same; the JSON holds no such key (S-0204).
+
 A Backlog of five under a plain `fgraph status` lists its first line:
 
 ```sh
@@ -3273,7 +3299,9 @@ do the keys of the configuration.
 
 `fgraph watch` follows the record live: a frame opens with one line of its
 own, the work items of the record completed of those it holds and
-the time of the frame, then lists what `fgraph status` lists, for the buckets
+the time of the frame, and a second, `record: <path>`, the record it reads:
+the `.fgraph` the run reads, the record of main on main and that worktree's own
+in a worktree of a work item. Then it lists what `fgraph status` lists, for the buckets
 `watch.buckets` names; the line is cut to the width and counts toward the
 height as any other. Watch writes a frame, waits 5 seconds and writes the
 next, each frame read anew from the record. On a terminal a frame replaces
@@ -3296,6 +3324,7 @@ fgraph watch --count 3  # three frames, then exit 0
 ```sh
 fgraph watch --count 1
 # 12/40 W  2026-11-23 14:05:09+00:00
+# record: /path/to/project/.fgraph
 # Backlog (28)
 #   S-0041  []  Raise the kinds of work item fgraph adds from 1 to 2
 # ...
@@ -3304,6 +3333,7 @@ fgraph watch --count 1
 The count is that of every work item, under a Feature or standing alone, a
 removed one not held; the time is the one the clock of the run gives, in UTC.
 `fgraph status` prints no such line and its JSON holds no such key.
+The `record:` line is cut to the width as any other line (S-0201).
 
 Every other time that fgraph prints in text is a day, and it is a
 day in UTC followed by UTC, as 2026-01-01 UTC: so it is in `show`,

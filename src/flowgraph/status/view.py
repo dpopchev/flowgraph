@@ -8,6 +8,7 @@ items.
 
 from collections.abc import Collection, Iterable, Mapping
 from datetime import datetime
+from pathlib import Path
 
 from flowgraph.feature import FeatureRow
 from flowgraph.parent import parse_feature_id
@@ -107,26 +108,39 @@ def status_rows(store: Store, limit: StartLimit = NEXT_ONLY) -> list[WorkItemRow
     return with_start_now(listed, limit, taken, started_count)
 
 
-def status_item(store: Store, tops: Tops = WHOLE, limit: StartLimit = NEXT_ONLY) -> str:
+def status_item(
+    store: Store, tops: Tops = WHOLE, limit: StartLimit = NEXT_ONLY, limited: bool = False
+) -> str:
     """The text of the work items standing alone and of the Features of the record, by bucket.
 
     Under a top, each heading having its own, it lists that many, the first ones; the rows are
-    those of `status_rows` under the limit.
+    those of `status_rows` under the limit. With limited, In Progress is headed with the started
+    work items against limits.started: status and watch ask for it, context does not.
     """
-    return status_text(status_rows(store, limit), tops)
+    most = limit.started_most if limited else None
+    return status_text(status_rows(store, limit), tops, inbox=store.find_inbox(), started_most=most)
 
 
 def watch_item(
-    store: Store, tops: Tops, limit: StartLimit, buckets: Collection[str], at: datetime
+    store: Store,
+    tops: Tops,
+    limit: StartLimit,
+    buckets: Collection[str],
+    at: datetime,
+    record: Path,
 ) -> str:
-    """The text of a frame of watch: its head line, then the items of the buckets named.
+    """The text of a frame of watch: its head, then the items of the buckets named.
 
-    A frame is its own: the progress of the record and the time of the frame, then the buckets
-    the configuration names, which status does not (S-0105, S-0136). The progress counts the
-    whole record whatever the buckets shown; the rows are read once.
+    A frame is its own: the progress of the record, the time of the frame and the record it
+    reads, then the buckets the configuration names, which status does not (S-0105, S-0136,
+    S-0201). The progress counts the whole record whatever the buckets shown; the rows are read
+    once.
     """
     rows = status_rows(store, limit)
-    return frame_head(record_progress(rows), at) + status_text(rows, tops, buckets)
+    text = status_text(
+        rows, tops, buckets, inbox=store.find_inbox(), started_most=limit.started_most
+    )
+    return frame_head(record_progress(rows), at, record) + text
 
 
 def status_output(
@@ -146,4 +160,4 @@ def status_output(
     if chosen_format(format_) == JSON:
         rows = status_rows(store, limit)
         return status_short_json(rows, tops) if short else status_json(rows)
-    return cut_lines(status_item(store, tops, limit), width)
+    return cut_lines(status_item(store, tops, limit, limited=True), width)

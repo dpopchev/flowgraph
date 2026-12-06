@@ -1,5 +1,5 @@
 id = "S-0204"
-state = "backlog"
+state = "completed"
 title = "Raise the notes of local/inbox that fgraph status and watch show above the Backlog from none to every one"
 description = "From the developer's request of 2026-12-01 (inbox note flowgraph-inbox-above-backlog): show above the backlog what is in the inbox, if local/inbox exists. Its Tasks are written when it is ordered."
 parent = "F-0043"
@@ -10,6 +10,15 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-01 19:18:57+00:00
+started = 2026-12-05 18:40:45+00:00
+completed = 2026-12-05 19:38:17+00:00
+agent = "haiku-s0204"
+commit = "521720c0"
+
+[verified]
+answer = "yes"
+text = "Run by haiku-s0204 on 2026-12-05 against main at fcce60c3 (521720c0, the merge of S-0204, its ancestor), in a throwaway record at DIR/.fgraph with two notes in DIR/local/inbox. fgraph status printed 'Inbox (2)', '  2026-12-05-x-a.md', '  2026-12-05-x-b.md', then 'Backlog (1)'; fgraph watch --count 1 printed the same block under its head and 'record: DIR/.fgraph'. With local/inbox emptied, status printed no line starting with Inbox. tests/status and tests/functional/test_inbox_above_backlog.py on main: 441 passed."
+on = 2026-12-05 19:38:59+00:00
 
 [criterion]
 given = "a repository whose local/inbox holds two notes waiting to be filed"
@@ -18,39 +27,51 @@ then = "above the Backlog it shows what local/inbox holds; with no local/inbox, 
 
 [[tasks]]
 id = "T-1118"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_inbox_above_backlog.py -> failing on the criterion of S-0204"
 description = "One new file, no source change: tests/functional/test_inbox_above_backlog.py (new), pytestmark = pytest.mark.functional, one assert per test. Copy CRITERION, Outcome, fgraph, at and record of tests/functional/test_watch_frame.py (the record lives in tmp_path/.fgraph, so the inbox is tmp_path/'local'/'inbox'). Fixture notes: record(tmp_path, [add story 'title 1' with CRITERION]); then (tmp_path / 'local' / 'inbox').mkdir(parents=True) and two files 2026-12-01-flowgraph-a.md and 2026-12-01-flowgraph-b.md written with 'a note'. XFAIL = pytest.mark.xfail(strict=True, reason='S-0204: status and watch show nothing of local/inbox'). block(out) = the four lines from the line that holds 'Inbox (2)' (found by that text, never by an index: the head and record lines of S-0201 stand above it in a frame). Red tests under XFAIL, one each, parametrized over [['status'], ['watch', '--count', '1'], ['context']]: block(out)[:3] == ['Inbox (2)', '  2026-12-01-flowgraph-a.md', '  2026-12-01-flowgraph-b.md'] and the line after them is the heading of the Backlog (the one that contains 'Backlog ('). Guards, no mark (they pass today and hold the rest): with no local/inbox no line of status starts with 'Inbox'; with an empty local/inbox no line of status, watch or context starts with 'Inbox'; `status --format json` is the same bytes with the two notes as without them; a file '.hidden' written beside the two notes is on no line of status (it holds once the notes are listed). See each marked test fail under --runxfail. Existing tests: none changes. Out of bounds: every file under src/, every other test file, README.md, docs/."
 check = "uv run pytest tests/functional/test_inbox_above_backlog.py -q -p no:cacheprovider && grep -q xfail tests/functional/test_inbox_above_backlog.py"
 expected_output = "created: tests/functional/test_inbox_above_backlog.py states that fgraph status, a frame of fgraph watch and fgraph context list Inbox (2) and the two note names above the Backlog when local/inbox holds two notes, nothing when local/inbox is absent or empty, and that the JSON of status is the same bytes. Each red test carries a strict xfail naming S-0204"
 created = 2026-12-04 17:45:44+00:00
+started = 2026-12-05 18:41:25+00:00
+completed = 2026-12-05 18:42:47+00:00
+commit = "f02d4dc0d96f2228aa5491df602295a73dba4167"
 
 [[tasks]]
 id = "T-1119"
-state = "backlog"
+state = "completed"
 title = "Add src/flowgraph/store/inbox.py -- the notes of local/inbox -- and bind it as find_inbox of the Store in src/flowgraph/store/store.py"
 description = "Three files. (1) src/flowgraph/store/inbox.py (new, about 25 lines), docstring: the notes waiting in local/inbox, read as file names, the adapter of the inbox that status, a frame and context list (S-0204). FindInbox = Callable[[], list[str]]; def read_inbox(record: Path) -> list[str]: the names, sorted, of the regular files of record.parent / 'local' / 'inbox' whose name does not start with '.'; [] when the folder is absent; it reads no file and raises nothing for a missing folder. (2) src/flowgraph/store/store.py is 243 lines and make lines holds 250: add only the import, the field `find_inbox: FindInbox = list` after holds_record (the default gives no note, as load_settings defaults to dict) and the binding find_inbox=partial(read_inbox, record) in open_files; if it would pass 250, move a line out of store.py into inbox.py and say so. Every wrapper store (within, across_worktrees, aged, timed) builds with dataclasses.replace, so it keeps the field (OBSERVED: the one Store( construction under src/flowgraph is in open_files). (3) tests/record/store/test_inbox.py (new, pytestmark = pytest.mark.edge), tmp_path, one assert each, RED first: the notes of a record whose local/inbox holds b.md and a.md are ['a.md', 'b.md']; no local/inbox gives []; an empty one gives []; '.keep' is not a note; a sub-directory is not a note; open_files(record).find_inbox() gives the same as read_inbox(record). tests/functional/test_inbox_above_backlog.py keeps its xfail marks. Existing tests: none changes; if one fails, stop and say which. Out of bounds: src/flowgraph/status/, src/flowgraph/cli.py, src/flowgraph/parser/, README.md, docs/, every other test file."
 check = "test -f tests/record/store/test_inbox.py && uv run pytest tests/record tests/status tests/mcp -q -p no:cacheprovider && grep -q find_inbox src/flowgraph/store/store.py && make lines && uv run pyright"
 expected_output = "created: src/flowgraph/store/inbox.py holds FindInbox and read_inbox(record), the sorted names of the files not starting with a dot in the local/inbox beside the record, empty when it is absent; created: tests/record/store/test_inbox.py states it; changed: Store of src/flowgraph/store/store.py gains find_inbox (default list, as load_settings defaults to dict) and open_files binds it to read_inbox of its record"
 created = 2026-12-04 17:45:46+00:00
+started = 2026-12-05 18:42:51+00:00
+completed = 2026-12-05 18:47:36+00:00
+commit = "70ba8295a74e5bf8c03ea67194964bffdccb3d9f"
 
 [[tasks]]
 id = "T-1120"
-state = "backlog"
+state = "completed"
 title = "List the notes of the inbox above the Backlog in status_text of src/flowgraph/status/text.py, read through the Store by status_item and watch_item of src/flowgraph/status/view.py"
 description = "One renderer, no switch. Source: (1) src/flowgraph/status/text.py: status_text(rows, tops=WHOLE, buckets=None, inbox: Sequence[str] = ()) (keep the headings, the Feature count and the more-lines the earlier work items added): when inbox is not empty the text opens with 'Inbox (n)\\n' and each name as '  name\\n', before the first bucket whatever `buckets` names; docstring says so. (2) src/flowgraph/status/view.py: status_item and watch_item pass inbox=store.find_inbox(); the head and record lines of S-0201 stay above it; status_rows, status_json and status_short_json are untouched, so the JSON holds no inbox. fgraph context calls status_item (OBSERVED: src/flowgraph/context/read.py), so it lists the block too, and so does the session start that runs it. text.py is about 125 lines: make lines holds 250. (3) tests/status/text/test_status_inbox.py (new, pytestmark = pytest.mark.view), RED first: status_text([], inbox=['a.md', 'b.md']).splitlines()[:3] == ['Inbox (2)', '  a.md', '  b.md']; with no inbox the first line is the heading of the first bucket; with buckets={'completed'} the inbox block is still the first lines. Remove the XFAIL marks of tests/functional/test_inbox_above_backlog.py (and the XFAIL constant), leaving its guards. Existing tests: none changes (no existing record holds a local/inbox: every test works in a temporary directory; the tests of context compare with the status they run); if one fails, stop and say which. Out of bounds: src/flowgraph/store/, cli.py, parser/, frame.py, README.md, docs/, every other test file."
 check = "test -f tests/status/text/test_status_inbox.py && uv run pytest tests/status tests/functional tests/context -q -p no:cacheprovider && ! grep -q xfail tests/functional/test_inbox_above_backlog.py && make lines && uv run pyright"
 expected_output = "changed: status_text of src/flowgraph/status/text.py takes inbox, the names, and writes 'Inbox (n)' with each name two spaces in above the first bucket, nothing for none; status_item and watch_item of src/flowgraph/status/view.py pass store.find_inbox(); created: tests/status/text/test_status_inbox.py states it; no xfail mark is left in tests/functional/test_inbox_above_backlog.py; the JSON of status is unchanged"
 created = 2026-12-04 17:45:47+00:00
+started = 2026-12-05 18:47:40+00:00
+completed = 2026-12-05 19:18:20+00:00
+commit = "1223c11eca6b45cd7d2f370c96917f61be104a07"
 
 [[tasks]]
 id = "T-1121"
-state = "backlog"
+state = "completed"
 title = "Change docs/reference.md and docs/domain-model.md to say status, a frame and context list the notes of local/inbox above the Backlog"
 description = "Two files, prose only, plain ASCII; keep what the earlier work items of F-0043 added. In docs/reference.md find by grep the sentence that begins '`fgraph status` lists the headings in the order above' and add after its paragraph: 'It lists the notes of local/inbox above the Backlog: Inbox (n), then the name of each note, nothing when there is none; a frame of fgraph watch and fgraph context list them the same; the JSON holds no such key (S-0204).' Keep 'notes of local/inbox above the Backlog' whole on one line. In the paragraph that begins '`fgraph context` is the one command a SessionStart hook runs' say the status it prints holds that block. In docs/domain-model.md add a bullet after the one S-0201 added (the one with 'record: <path>') saying the same, with the folder as the one beside the record directory (the record of main in a worktree). Out of bounds: every file but these two."
 check = "grep -qF 'notes of local/inbox above the Backlog' docs/reference.md && grep -qF 'notes of local/inbox above the Backlog' docs/domain-model.md"
 expected_output = "changed: docs/reference.md, the status section and the context section, says fgraph status, a frame of fgraph watch and fgraph context list Inbox (n) and the name of each note of local/inbox above the Backlog, nothing for none, the JSON unchanged; changed: docs/domain-model.md gains a bullet with the same facts, naming S-0204 and the developer's request of 2026-12-01"
 created = 2026-12-04 17:45:48+00:00
+started = 2026-12-05 19:18:26+00:00
+completed = 2026-12-05 19:37:43+00:00
+commit = "165fea567298c79dae9f3b257f86b7126f737020"
 
 [[knowledge]]
 kind = "finding"
@@ -81,3 +102,26 @@ mark = "standing"
 supersedes = [
     "S-0204#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled at the close of F-0043 on 2026-12-05 (the developer: tag and release): the redrafted Tasks were worked, landed at 521720c0 and verified; status, a frame and context list the file names of local/inbox beside the .fgraph the run reads, above the Backlog, and the JSON holds no inbox."
+noted = 2026-12-05 20:04:30+00:00
+supersedes = [
+    "S-0204#3",
+]
+
+[[progress]]
+text = "red: exit 0 (3 strict xfail red tests fail under --runxfail; 8 guards pass)"
+noted = 2026-12-05 18:42:15+00:00
+task = "T-1118"
+
+[[progress]]
+text = "red: exit 2 (tests/record/store/test_inbox.py fails at collection: flowgraph.store.inbox does not exist)"
+noted = 2026-12-05 18:43:07+00:00
+task = "T-1119"
+
+[[progress]]
+text = "red: exit 1 (tests/status/text/test_status_inbox.py: 2 failed, the notes not yet in status_text; 1 passed, no-note guard)"
+noted = 2026-12-05 18:47:55+00:00
+task = "T-1120"

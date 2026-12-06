@@ -7,8 +7,9 @@ from collections.abc import Collection, Iterable, Sequence
 from typing import assert_never
 
 from flowgraph.feature import FeatureRow
-from flowgraph.status.buckets import APART, BACKLOG_BUCKET, BUCKETS, heading, is_listed_in
+from flowgraph.status.buckets import APART, BACKLOG_BUCKET, BUCKETS, is_listed_in
 from flowgraph.status.feature_lines import feature_lines
+from flowgraph.status.headed import Limited, headed, started_count
 from flowgraph.status.next import start_now_ids
 from flowgraph.status.review import review_ids
 from flowgraph.status.tops import WHOLE, Tops, top_of
@@ -23,10 +24,13 @@ def status_text(
     rows: Iterable[WorkItemRow | FeatureRow],
     tops: Tops = WHOLE,
     buckets: Collection[str] | None = None,
+    inbox: Sequence[str] = (),
+    started_most: int | None = None,
 ) -> str:
     """The items by bucket, in the order of the flow: a heading word with its count, then its items.
 
     The heading of a bucket is its word, Backlog, In Progress, Completed or Removed, see heading.
+    The notes of the inbox, when there are any, open the text under Inbox (n), one name a line.
 
     A completed item is listed with its commit when it holds one, a removed one with its reason.
     Removed stands apart from the flow: its heading is listed only when an item is removed. A
@@ -37,10 +41,15 @@ def status_text(
     in the lines `... N more`, `M can start` and `next ID`, and not listed; M counts the items of
     the Backlog that can start within development.parallel less the work items started, every
     one when parallel is left out, and ID is the first of them. Only the buckets named in
-    `buckets` are listed, heading and items; none lists every bucket.
+    `buckets` are listed, heading and items; none lists every bucket. Under started_most, the
+    limit of limits.started, In Progress is headed with the started work items against it.
     """
     listed = list(rows)
+    limited = None if started_most is None else Limited(started_count(listed), started_most)
     lines: list[str] = []
+    if inbox:
+        lines.append(f"Inbox ({len(inbox)})\n")
+        lines.extend(f"  {name}\n" for name in inbox)
     for bucket, states in BUCKETS:
         if buckets is not None and bucket not in buckets:
             continue
@@ -51,7 +60,7 @@ def status_text(
         pinned = [
             at for at, row in enumerate(in_bucket) if start_now_ids([row]) or review_ids([row])
         ]
-        lines.append(f"{heading(bucket)} ({len(held)})\n")
+        lines.append(f"{headed(bucket, len(held), limited)}\n")
         top = top_of(tops, bucket)
         if bucket == BACKLOG_BUCKET:
             lines.extend(_top_of_backlog(held, top, start_now_ids(in_bucket)))

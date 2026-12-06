@@ -4,8 +4,8 @@ from datetime import UTC, datetime
 
 import pytest
 
-from flowgraph.status.waits import waits_for, with_waits
-from flowgraph.work_item import WorkItemRow
+from flowgraph.status.waits import waits_for, waits_on, with_waits
+from flowgraph.work_item import DependsRow, WorkItemRow
 
 pytestmark = pytest.mark.view
 
@@ -55,6 +55,19 @@ def test_a_started_work_item_waits_for_nothing() -> None:
 def test_a_work_item_waits_for_nothing_the_record_does_not_hold() -> None:
     held = record(row("S-0002", "backlog", ["S-0009"]))
     assert waits_for(held["S-0002"], held) == []
+
+
+def test_the_ids_not_completed_are_waited_on_in_the_order_written() -> None:
+    depends_on = [
+        DependsRow("S-0003", "removed"),
+        DependsRow("S-0002", "completed"),
+        DependsRow("S-0001", "in-progress"),
+    ]
+    assert waits_on(depends_on) == ["S-0003", "S-0001"]
+
+
+def test_a_work_item_whose_dependencies_are_all_completed_waits_on_none() -> None:
+    assert waits_on([DependsRow("S-0001", "completed")]) == []
 
 
 def test_every_row_is_given_back_under_its_key_with_what_it_waits_for() -> None:

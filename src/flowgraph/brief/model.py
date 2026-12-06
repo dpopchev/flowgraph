@@ -5,8 +5,9 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
+from flowgraph.across.knowledge_governed import governs_path
 from flowgraph.across.knowledge_list import KnowledgeEntry
-from flowgraph.development.named_files import files_not_named
+from flowgraph.development.named_files import OUT_OF_BOUNDS, files_not_named, path_words
 from flowgraph.knowledge.model import KnowledgeRow
 from flowgraph.task.model import TaskRow
 from flowgraph.work_item.views import WorkItemDetail
@@ -66,32 +67,27 @@ class Brief:
 
 
 def governing(entries: Iterable[KnowledgeEntry], tasks: Sequence[TaskRow]) -> list[KnowledgeEntry]:
-    """The entries that govern a path a Task names, in the order given.
-
-    A path is named by the rule fgraph complete holds a commit to (files_not_named): a word of
-    the title, the expected output or the description of a Task, read as the gate reads it.
-    """
-    texts = [
-        part for task in tasks for part in (task.title, task.expected_output, task.description)
-    ]
-    return [
-        entry
-        for entry in entries
-        if any(not files_not_named([path], texts) for path in entry.governs)
-    ]
+    """The entries that govern a path a Task names, in the order given (named_paths)."""
+    return [entry for entry in entries if named_paths(entry.governs, tasks)]
 
 
 def named_paths(paths: Sequence[str], tasks: Sequence[TaskRow]) -> list[str]:
-    """The paths a Task names, in the order given, by the rule of governing.
+    """The paths a Task names, in the order given: the one reading of governing.
 
-    A path stands as a whole path in the title, the expected output or the description of a
-    Task, read as governing reads them: the paths files_not_named does not return (B-0055).
+    A path is named by the rule fgraph complete holds a commit to (files_not_named) -- a word of
+    the title, the expected output or the description of a Task -- or, as a folder, by a word that
+    lies under it (S-0213), each text read up to Out of bounds:.
     """
     texts = [
         part for task in tasks for part in (task.title, task.expected_output, task.description)
     ]
     unnamed = set(files_not_named(paths, texts))
-    return [path for path in paths if path not in unnamed]
+    words = frozenset().union(*(path_words(text.partition(OUT_OF_BOUNDS)[0]) for text in texts))
+    return [
+        path
+        for path in paths
+        if path not in unnamed or any(governs_path(path, word) for word in words)
+    ]
 
 
 def superseded_since(

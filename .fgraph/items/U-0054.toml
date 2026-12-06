@@ -1,5 +1,5 @@
 id = "U-0054"
-state = "backlog"
+state = "completed"
 title = "Cut the statements of what a work item waits for that src/flowgraph/brief/document.py words apart from waits_for of src/flowgraph/status/waits.py from one to none"
 description = "Found at the review of the Tasks of U-0022 on 2026-12-03 (its open finding of 2026-11-25, point 2): a third statement of the rule, outside the two U-0022 makes one. It differs for a work item not in Backlog, so whether fgraph brief of a started work item keeps listing what it waits for is decided when it is ordered. Its Tasks are written when it is ordered."
 about = [
@@ -8,7 +8,16 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-03 13:52:42+00:00
+started = 2026-12-05 18:31:38+00:00
+completed = 2026-12-05 18:51:34+00:00
+agent = "haiku-u0054"
+commit = "a879c2c9"
 filed_during = "U-0022"
+
+[verified]
+answer = "yes"
+text = "Run on main at a879c2c9 by haiku-u0054, 2026-12-05: fgraph brief of U-0068 (Backlog, depends_on U-0064) and of U-0074 (started) printed the same bytes, text and --format json, with the code of a879c2c9 and of its first parent 3bbcfa7d (git archive), both read against the same record: all four diffs empty; waits_for [] in both. make check exit 0: 7277 passed in 873.13s, [DONE] all checks passed; git status clean. No item of the record has a depends_on still open, so a non-empty waits_for is held by the unit tests alone: tests/brief/test_document.py (a started item waits_for ['S-0004']) and the two waits_on tests of tests/status/test_waits.py, all in that make check."
+on = 2026-12-05 19:08:50+00:00
 
 [criterion]
 given = "main after U-0022, where brief/document.py words waits_for as the depends_on of the detail whose bucket is not Completed, without the Backlog condition of waits_for of status/waits.py"
@@ -17,12 +26,15 @@ then = "fgraph brief of a work item in Backlog and of one started says what it s
 
 [[tasks]]
 id = "T-1096"
-state = "backlog"
+state = "completed"
 title = "Add waits_on to src/flowgraph/status/waits.py, read by waits_for there and by brief_json in src/flowgraph/brief/document.py, with no _COMPLETED left in brief/document.py"
 description = "A step, no behavior change. Three files. RED FIRST: add two tests to tests/status/test_waits.py (pytestmark = pytest.mark.view as there), one assert each, importing waits_on from flowgraph.status.waits: (a) test_the_ids_not_completed_are_waited_on_in_the_order_written: waits_on([DependsRow('S-0003', 'removed'), DependsRow('S-0002', 'completed'), DependsRow('S-0001', 'in-progress')]) == ['S-0003', 'S-0001']; (b) test_a_work_item_whose_dependencies_are_all_completed_waits_on_none: waits_on([DependsRow('S-0001', 'completed')]) == []. Run them: they fail on the import (red), then write the code. (1) src/flowgraph/status/waits.py (36 lines): import DependsRow from flowgraph.work_item (it is in its __all__) and Iterable; add waits_on with the docstring 'The ids of the dependencies not completed, in the order written: a bucket other than completed waits.' returning [each.id for each in depends_on if each.bucket != _COMPLETED]; waits_for keeps its Backlog guard and its skip of an id the rows do not hold, and returns waits_on(DependsRow(named, rows[named].state) for named in row.depends_on if named in rows); say in its docstring that a state and a bucket name completed alike. (2) src/flowgraph/brief/document.py: delete the _COMPLETED constant and its comment (grep -n '_COMPLETED'), import waits_on from flowgraph.status.waits (brief already imports flowgraph.status.buckets, and status imports nothing of brief, so the subpackage graph stays acyclic), and the line '\"waits_for\": [each.id for each in detail.depends_on if each.bucket != _COMPLETED]' becomes '\"waits_for\": waits_on(detail.depends_on)'; the module docstring already says 'those it depends on that are not completed' and stays true. (3) tests/status/test_waits.py as above. Keep every test of tests/brief/test_document.py and tests/functional/test_brief.py as they are: they pin the started item (waits_for == ['S-0004']) and the Backlog item. Out of bounds: the text of the brief (src/flowgraph/brief/text.py), what the brief of a started item should list (not decided: this Task keeps it), status/work_item_lines.py and every other view of waits_for."
 check = "! grep -q '_COMPLETED' src/flowgraph/brief/document.py && grep -q '^def waits_on' src/flowgraph/status/waits.py && grep -q 'waits_on' src/flowgraph/brief/document.py && uv run pytest tests/status/test_waits.py tests/brief/test_document.py tests/functional/test_brief.py tests/functional/test_brief_one_rule.py tests/functional/test_status_waits.py tests/test_subpackage_imports.py -q -p no:cacheprovider && make lines && uv run pyright"
 expected_output = "changed: src/flowgraph/status/waits.py gains the public waits_on(depends_on: Iterable[DependsRow]) -> list[str], the ids whose bucket is not completed in the order written, and waits_for returns [] outside Backlog else waits_on of the rows it holds; src/flowgraph/brief/document.py words its waits_for key through waits_on and holds no _COMPLETED; tests/status/test_waits.py states waits_on; fgraph brief prints the same text and JSON bytes for a work item in Backlog and for a started one"
 created = 2026-12-04 17:44:44+00:00
+started = 2026-12-05 18:31:55+00:00
+completed = 2026-12-05 18:51:02+00:00
+commit = "f0ae758202d52279919f9ab6dbd5dd21ac36432f"
 
 [[knowledge]]
 kind = "finding"
@@ -35,3 +47,8 @@ kind = "decision"
 text = "The developer decided on 2026-12-04 (agree group 3): fgraph brief of a started work item keeps listing what it waits for, and the brief reads it through waits_on of src/flowgraph/status/waits.py, a second public function that waits_for there reads too, since waits_for answers nothing for an item that is not in Backlog. The Then of the item is amended to name waits_on and the started item. This answers the question its description left for when it is ordered."
 noted = 2026-12-04 18:15:00+00:00
 mark = "standing"
+
+[[progress]]
+text = "red: exit 2 (collection error: waits_on not importable from flowgraph.status.waits)"
+noted = 2026-12-05 18:32:16+00:00
+task = "T-1096"

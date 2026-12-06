@@ -19,6 +19,11 @@ depends_on = [
 ]
 filed_during = "U-0065"
 
+[verified]
+answer = "yes"
+text = "make check on main at 55531c5f (ede03745 plus the record commit), run by haiku-u0069: exit 0, \"7422 passed in 757.20s\", \"[DONE] all checks passed\"; ls tests/store: test_holds_record.py, test_queue_file.py, test_queue_order.py, test_reorder.py, test_settings_store.py"
+on = 2026-12-06 10:50:35+00:00
+
 [criterion]
 given = "main after U-0065, where the modules of src/flowgraph/store keep their tests in tests/record/store, tests/record/queue and tests/record/queue_file"
 when = "make check runs"

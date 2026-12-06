@@ -9,6 +9,9 @@ complexity = "low"
 created = 2026-12-04 14:08:21+00:00
 started = 2026-12-06 09:56:19+00:00
 agent = "haiku-u0069"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-06 09:56:56+00:00, task = "T-1078" },
+]
 depends_on = [
     "U-0065",
 ]
@@ -21,12 +24,15 @@ then = "it still passes with those tests in tests/store beside their modules"
 
 [[tasks]]
 id = "T-1078"
-state = "backlog"
+state = "completed"
 title = "Move the five test files of src/flowgraph/store from tests/record/store, tests/record/queue and tests/record/queue_file to tests/store -> the tests sit beside their modules, the same tests pass"
 description = "git mv; no test content changes. Probed on main (read-only): the check fails today at test -f. Table, file -> target (module): tests/record/store/test_holds_record.py (store.store; 3 tests) -> tests/store/test_holds_record.py; tests/record/store/test_settings_store.py (store.store; 9) -> tests/store/test_settings_store.py; tests/record/queue/test_queue_order.py (store.queue; 22 defined, 1 parametrized) -> tests/store/test_queue_order.py; tests/record/queue/test_reorder.py (store.queue; 3) -> tests/store/test_reorder.py; tests/record/queue_file/test_queue_file.py (store.queue_file and store.queue; 4 defined, 1 parametrized) -> tests/store/test_queue_file.py. Name clashes: none (tests/store does not exist; the five names are distinct). No conftest.py or __init__.py needed (importlib mode). The three old folders end empty (git drops them; a stray __pycache__ may stay). Names of the old paths elsewhere: none in Makefile, mk/, pyproject.toml, README.md or docs/ (docs/domain-model.md names only tests/record/test_parse_memo.py, which stays). Disjoint from U-0067, which takes tests/record/setting only: the two may run in parallel. The lane counts the collected tests of the five files by name before (uv run pytest --collect-only -q) and tests/store after and sees the same number. Out of bounds: src/, tests/record/test_parse_memo.py and the other folders of tests/record, the docs, the record."
 check = "test -f tests/store/test_holds_record.py && test -f tests/store/test_queue_order.py && test -f tests/store/test_queue_file.py && ! test -e tests/record/store/test_holds_record.py && ! test -e tests/record/queue/test_queue_order.py && ! test -e tests/record/queue_file/test_queue_file.py && env TMPDIR=/tmp uv run pytest tests/store -q -p no:cacheprovider"
 expected_output = "moved: tests/record/store/test_holds_record.py, tests/record/store/test_settings_store.py, tests/record/queue/test_queue_order.py, tests/record/queue/test_reorder.py and tests/record/queue_file/test_queue_file.py to tests/store/ under the same names, content unchanged"
 created = 2026-12-04 17:41:25+00:00
+started = 2026-12-06 09:56:47+00:00
+completed = 2026-12-06 10:18:17+00:00
+commit = "849fc08f91d26a53d4044990a5dba4423b97372a"
 
 [[knowledge]]
 kind = "finding"

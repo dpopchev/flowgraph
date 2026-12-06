@@ -1,0 +1,14 @@
+id = "B-0102"
+state = "backlog"
+title = "Cut the tags fgraph release makes whose version differs from the one pyproject.toml names at the tagged commit from every one to none"
+description = "Found by the coordinator at the release of v0.30.0 (git tag, git ls-remote --tags origin, git show 0428ca6f:pyproject.toml). Who removed the earlier local v0.29.0 at 40b5684c is not known. Open choice for the developer when ordered: refuse on a mismatch, or tag the version pyproject.toml names."
+about = [
+    "release",
+]
+complexity = "low"
+created = 2026-12-06 09:22:24+00:00
+filed_during = "U-0076"
+
+[criterion]
+observed = "On 2026-12-06, after U-0076 landed and was verified, fgraph release on main printed 'tagged v0.29.0 at 0428ca6f' while pyproject.toml at 0428ca6f names version = \"0.30.0\"; the last tag before it was v0.28.0 (the local tag v0.29.0 that U-0075 reports at 40b5684c was gone, never pushed: origin holds v0.28.0 at 99f2e879 and no v0.29.0), so the next minor computed from the tags was v0.29.0. make dist refuses a tree whose version differs from its tag (mk/wheel.mk tag-version), so this tag cannot build a wheel."
+expected = "fgraph release refuses, naming both versions, when the version it would tag differs from the one pyproject.toml names at the commit it tags, and tags nothing"

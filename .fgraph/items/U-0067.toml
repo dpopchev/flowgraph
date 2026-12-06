@@ -16,6 +16,11 @@ depends_on = [
 ]
 filed_during = "U-0063"
 
+[verified]
+answer = "yes"
+text = "Criterion run on main at d3860848 (after the landing de6f8e02) by read-only subagent haiku-b0098: make check with TMPDIR off /tmp, make's own exit 0, 7353 passed in 940.15s, [DONE] all checks passed; tests/across collects 288 tests. An earlier run by haiku-u0067 at 98861e91 (4257 passed, then stopped by the /tmp inode exhaustion, environmental) confirmed git ls-files tests/record/setting empty and flowgraph.across imported outside tests/across only by tests/about, tests/brief, tests/record/config/test_limits.py, tests/command/test_feature_remove.py and tests/graph/test_rule_parts.py. Cross-check by session flowgraph-fb at 885f65cc: exit 0, 7351 passed."
+on = 2026-12-06 09:03:46+00:00
+
 [criterion]
 given = "main after U-0063, U-0066 and S-0213, where the across modules keep their tests under tests/knowledge, tests/term, tests/relation, tests/feature and tests/record/setting (tests/knowledge/test_governs_path.py among them)"
 when = "make check runs"

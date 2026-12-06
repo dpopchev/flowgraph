@@ -67,6 +67,11 @@ kind = "deviation"
 text = "The description of T-1076 names each of its twenty moves by full old and new path, the same files as agreed (go23): fgraph commit refused three files of tests/record/setting written only after their folder."
 noted = 2026-12-06 07:45:50+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Found by lane haiku-u0067 on 2026-12-06: fgraph commit refused T-1076 with 'its brief does not name tests/record/setting/test_show_config.py, tests/record/setting/test_with_setting.py, tests/record/setting/test_without_setting.py'. The description wrote them as 'tests/record/setting/test_set_setting.py, test_show_config.py, ...', a folder then bare names, and only a full path names a file. A drafter writes every file of a move by its full old and new path; the description of T-1076 is amended so."
+noted = 2026-12-06 07:45:52+00:00
+
 [[progress]]
 text = "red: exit 1 (test -f tests/across/test_supersede.py fails; tests/across absent)"
 noted = 2026-12-06 07:32:17+00:00

@@ -13,6 +13,11 @@ agent = "haiku-u0075"
 commit = "85500154"
 filed_during = "U-0074"
 
+[verified]
+answer = "yes"
+text = "Yes on the word of the developer of 2026-12-06 (yes), on the evidence before the tag: on main at 4aad96d2 pyproject.toml names version = \"0.29.0\" (T-1187 at 1be49d14, landed at 85500154); make dist exits 2 only on the tag check \"make dist: refused -- pyproject.toml names 0.29.0, the last tag v0.28.0\" (mk/wheel.mk:74 tag-version), since fgraph release refuses before verify (open finding on U-0075). The wheel run after fgraph release is noted on U-0075."
+on = 2026-12-06 07:36:24+00:00
+
 [criterion]
 given = "main tagged v0.28.0 at 99f2e879 on a tree naming 0.27.1, pyproject.toml naming 0.28.0 (U-0074), and S-0217 and S-0213, two Stories, completed since v0.28.0"
 when = "the developer runs fgraph release on main after this lands, then make dist"

@@ -419,6 +419,13 @@ of work item. The developer said so on 2026-11-21.
   item of the bucket the whole days since its start, `3d`, `0d` on the day it started, after its
   Tasks count, read from the record and the clock; with the limit unset nothing is shown. The
   JSON and its keys are unchanged, and `fgraph context` shows neither (S-0217).
+- `fgraph status --board` prints Backlog, In Progress and Completed side by side, one line per item,
+  `id  title` cut to the column, headed as status heads each bucket, Removed and the Inbox left out,
+  the first lines of each by the `status.*` cuts and `... N more`; a column is `(width - 6) // 3`
+  wide, the board needs 66 columns and on a narrower terminal the list of status follows the line
+  `board needs 66 columns, this terminal has 50: listed as status lists`. `fgraph watch --board` is
+  the same text under the head line of a frame. No key of the JSON or of the configuration changes;
+  Features nested, marks and the Inbox are later slices (S-0218).
 - `fgraph start` given no id starts the first of them (S-0121, the decision of
   the developer of 2026-11-23: the first line of the Backlog that can start).
   The id is read from the rows of status before the checks

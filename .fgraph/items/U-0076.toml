@@ -18,6 +18,11 @@ progress = [
 ]
 filed_during = "S-0218"
 
+[verified]
+answer = "yes"
+text = "Yes on the word of the developer of 2026-12-06 (yes), on the evidence before the tag, as for U-0075: on main at d4f42aab pyproject.toml names version = \"0.30.0\" and uv.lock records flowgraph at 0.30.0 (T-1189 at da97285f, a 2-line change of the flowgraph entry alone; uv lock --check passes, Resolved 18 packages); the lane's make check exited 0 with 7378 passed. fgraph release refuses before this verify (open finding on U-0075); the wheel run after fgraph release is noted on U-0076."
+on = 2026-12-06 09:21:40+00:00
+
 [criterion]
 given = "main tagged v0.29.0 at 40b5684c, pyproject.toml naming 0.29.0, and S-0218 (a Story) and B-0098 (a Bug) completed since v0.29.0"
 when = "the developer runs fgraph release on main after this lands, then make dist"

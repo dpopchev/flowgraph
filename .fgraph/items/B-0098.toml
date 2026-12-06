@@ -60,6 +60,11 @@ kind = "decision"
 text = "The developer agreed on 2026-12-05 (agree) the Tasks of B-0098 drafted by read-only subagent sonnet-b0098, shape (a): fgraph commit leaves out a changed file that the title or expected output of another Task of its work item, neither completed nor removed, names and its own title and expected output do not, and commits the rest; the refusal of files no Task names stays. Ownership reads title and expected output only, never the description, since descriptions mention each other's files. T-1160 the red test, T-1162 the fix in commit_task.py, T-1163 the docs. Complexity medium. Its observed and expected reworded to the cause the drafter found."
 noted = 2026-12-05 14:11:47+00:00
 
+[[knowledge]]
+kind = "deviation"
+text = "T-1162 landed src/flowgraph/development/commit_task.py at 104 lines where its description asked under 90 (lane sonnet-b0098, relayed by session flowgraph-d4 at the coordinator handoff of 2026-12-06, wc -l re-read by the coordinator at 36cce0a7); the 250-line limit of make check passes. owned_elsewhere(task, tasks, files) takes TaskState, StartedTask not being a Task. B-0098 passes from session flowgraph-d4 to flowgraph-7e after T-1162, on the word of the developer of 2026-12-06."
+noted = 2026-12-06 08:23:34+00:00
+
 [[progress]]
 text = "red: exit 1 (both tests fail under --runxfail)"
 noted = 2026-12-06 07:44:06+00:00

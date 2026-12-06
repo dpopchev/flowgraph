@@ -21,10 +21,12 @@ then = "fgraph release tags v0.30.1 and make dist builds the wheel of version 0.
 
 [[tasks]]
 id = "T-1191"
-state = "started"
+state = "completed"
 title = "Bump pyproject.toml and uv.lock -> the version 0.30.1"
 description = "Two files: pyproject.toml and uv.lock. In pyproject.toml change the line version = \"0.30.0\" (under [project]) to version = \"0.30.1\"; nothing else. Then run make sync, which refreshes uv.lock from pyproject.toml; look at the diff of uv.lock: it changes the version of the package flowgraph alone. Run make check before the commit, with TMPDIR on a folder beside the worktree (not /tmp), removed after. Out of bounds: every file but pyproject.toml and uv.lock, the record."
 check = "grep -qx 'version = \"0.30.1\"' pyproject.toml && uv lock --check"
 expected_output = "changed: pyproject.toml names version = \"0.30.1\"; uv.lock records the package flowgraph at 0.30.1, so uv lock --check passes"
 created = 2026-12-06 13:34:47+00:00
 started = 2026-12-06 13:35:03+00:00
+completed = 2026-12-06 13:49:29+00:00
+commit = "bd105a4b863d34af5dff4fdccebf7c1d8850cc43"

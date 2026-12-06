@@ -17,6 +17,11 @@ depends_on = [
 ]
 filed_during = "U-0062"
 
+[verified]
+answer = "yes"
+text = "make check on main at b1fedb65 (descends from the merge e1552b74), run by haiku-u0066: exit 0, '7351 passed in 1156.42s', '[DONE] all checks passed'. uv run pytest --collect-only -q tests/command: '391 tests collected'. git ls-files tests/development/land tests/development/start_branch: no output."
+on = 2026-12-06 07:11:26+00:00
+
 [criterion]
 given = "main after U-0062, where the eleven modules of src/flowgraph/command keep their tests in tests/feature, tests/item, tests/development/land and tests/development/start_branch (19 import lines in 14 files)"
 when = "make check runs"

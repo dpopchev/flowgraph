@@ -67,12 +67,14 @@ commit = "229628b731a51e1d6746b8f566af00e72dee8df2"
 
 [[tasks]]
 id = "T-1186"
-state = "backlog"
+state = "removed"
 title = "Fix test_a_frame_of_watch_board_opens_with_the_head of tests/functional/test_status_board.py -> it reads the head of a frame without the clear sequence of a terminal"
 description = "Amends the closed output of T-1143, on the decision of the developer of 2026-12-06 (s0218-fix). Found by the lane of T-1144: the test runs watch through the helper fgraph of the file, which hands a terminal width, so the frame opens with the clear sequence and the head ends after it; the test expects the bare head. One file: tests/functional/test_status_board.py, the one function test_a_frame_of_watch_board_opens_with_the_head: run watch with no width (as the helper allows, width None), or strip the clear sequence before the assert -- whichever reads the head as watch prints it; one assert kept. Read the helper fgraph and test_watch_frame.py to choose. Out of bounds: every other test of the file, the xfail marks (T-1144's output), src/, docs/."
 check = "uv run pytest 'tests/functional/test_status_board.py::test_a_frame_of_watch_board_opens_with_the_head' -q -p no:cacheprovider --runxfail"
 expected_output = "changed: test_a_frame_of_watch_board_opens_with_the_head of tests/functional/test_status_board.py asserts that the first line of a frame of fgraph watch --board --count 1, read without the clear sequence a terminal width brings, is the head '1/3 W  2026-01-01 01:00:09+00:00'; it passes with the code of T-1144; no other test of the file changes"
 created = 2026-12-06 06:51:41+00:00
+removed = 2026-12-06 08:13:24+00:00
+reason = "removed on the word of the developer of 2026-12-06 (amend): a duplicate of T-1185, completed at 229628b7, which fixed the same test test_a_frame_of_watch_board_opens_with_the_head on the decision s0218-fix"
 
 [[knowledge]]
 kind = "finding"

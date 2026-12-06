@@ -154,7 +154,7 @@ def _written(
         case "block":
             return block_named(args.id, args.reason, args.waiting_on, store, now)
         case "unblock":
-            return unblock_named(args.id, store, now, config)
+            return unblock_named(args.id, store)
         case "hand":
             return hand_item(args.id, args.agent, store)
         case "remove":

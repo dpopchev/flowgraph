@@ -12,6 +12,7 @@ from typing import assert_never
 
 from flowgraph import work_item
 from flowgraph.bug import BUG
+from flowgraph.command.block import next_after_unblock
 from flowgraph.command.complete import completed_with
 from flowgraph.command.next import NOT_STARTED, next_of, start_next
 from flowgraph.command.remove import removed_under
@@ -22,13 +23,14 @@ from flowgraph.item.happened import (
     ClosingAnsweredNo,
     FeatureRemoved,
     FeatureStarted,
+    FeatureUnblocked,
     WorkItemCompleted,
 )
 from flowgraph.item.moves import at_evidence
 from flowgraph.parent import feature_id_text
 from flowgraph.record import Config, Now
 from flowgraph.store.store import Store
-from flowgraph.work_item import CompletedWorkItem, work_item_id_text
+from flowgraph.work_item import CompletedWorkItem, WorkItemId, work_item_id_text
 from flowgraph.work_item.handed import handed_work_item
 
 
@@ -52,6 +54,22 @@ def _feature_completed(
     return Written(out, MESSAGE.format(f"complete {named} and {with_it}"), completes=feature.id)
 
 
+def _started_after(
+    written: Written, following: WorkItemId, lead: str, store: Store, now: Now, config: Config
+) -> Written:
+    """Start that next work item after the write; what the write then says.
+
+    It is named on a line of its own and in the message beside the lead, with its branch; one
+    that cannot start is named with why and the write stands as it is.
+    """
+    try:
+        started = start_next(following, store, now, config)
+    except NOT_STARTED as error:
+        return Written(f"{written.out}not started: {error}\n", written.message)
+    both = f"{lead} and start {work_item_id_text(following)}"
+    return Written(written.out + started.out, MESSAGE.format(both), started.branch)
+
+
 def _completion_reacted(
     written: Written, done: CompletedWorkItem, store: Store, now: Now, config: Config
 ) -> Written:
@@ -69,12 +87,26 @@ def _completion_reacted(
     following = next_of(done.id, store)
     if following is None:
         return written
-    try:
-        started = start_next(following, store, now, config)
-    except NOT_STARTED as error:
-        return Written(f"{written.out}not started: {error}\n", written.message)
-    both = f"complete {work_item_id_text(done.id)} and start {work_item_id_text(following)}"
-    return Written(written.out + started.out, MESSAGE.format(both), started.branch)
+    return _started_after(
+        written, following, f"complete {work_item_id_text(done.id)}", store, now, config
+    )
+
+
+def _unblock_reacted(
+    written: Written, unblocked: FeatureUnblocked, store: Store, now: Now, config: Config
+) -> Written:
+    """React to the unblock of that Feature; what the write then says.
+
+    Its next work item starts when none of it is in progress, named on a line of its own after
+    the unblock and in the message beside it, with the branch to check out at the commit of the
+    write; one that cannot start is named on that line with why, and the unblock stands as
+    written.
+    """
+    following = next_after_unblock(unblocked.feature, store)
+    if following is None:
+        return written
+    lead = f"unblock {feature_id_text(unblocked.feature)}"
+    return _started_after(written, following, lead, store, now, config)
 
 
 def _first_started(started: FeatureStarted, store: Store) -> None:
@@ -149,6 +181,8 @@ def reacted(written: Written, store: Store, now: Now, config: Config) -> Written
                 _first_started(started, store)
             case FeatureRemoved() as removed:
                 _removed_with_feature(removed, store)
+            case FeatureUnblocked() as unblocked:
+                written = _unblock_reacted(written, unblocked, store, now, config)
             case ClosingAnsweredNo() as answered:
                 written = _bug_filed(written, answered, store)
             case _ as unreachable:

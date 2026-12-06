@@ -3474,6 +3474,10 @@ and its merge tool.
   `unblocked F-0001` alone. A next work item that cannot start is left in Backlog and
   the unblock stands: the line after it says `not started:` and the refusal
   of that start, and its commit is that of the unblock alone.
+  `unblock_named` of `src/flowgraph/command/block.py` saves the Feature alone
+  and returns `FeatureUnblocked`, and `reacted` of
+  `src/flowgraph/command/react.py` starts its next work item in the same
+  write (U-0055).
 - A completed Feature takes no start and no work item added under it: `fgraph
   start F-0001`, and an add with `--parent F-0001`, are refused with exit 2,
   `F-0001 is completed already`. Its completed work items stay within it:

@@ -47,6 +47,7 @@ COMMANDS = [
     ("knowledge",),
     ("terms",),
     ("graph",),
+    ("flow",),
     ("remove",),
     ("reorder",),
     ("status",),

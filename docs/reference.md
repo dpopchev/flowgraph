@@ -901,6 +901,48 @@ fgraph status --times
 # Completed (0)
 ```
 
+`fgraph flow` (S-0219) prints the flow of the whole record: for the last 4 weeks, `--weeks N`, the
+work items completed per week, this week first, a week being 7 x 24 hours ending at the clock; and
+the median and the longest cycle time of the last 10 completed work items, `--last N`, each from
+its start to its completion by its largest whole unit, `d`, `h` or `m`, with the id of the
+longest. A work item counts in the week its completion falls in; Features, Tasks and removed items
+are not counted, and a work item completed with no start is counted per week and left out of the
+cycle time. `--format json` prints the same numbers as one document with the sorted keys
+`throughput` and `cycle`; with no completed work item the median and the longest are `none` in the
+text and `null` in the document. It reads the clock, writes nothing and takes no lock; a count
+below 1 or a format other than `text` and `json` is refused with exit 2.
+
+```sh
+fgraph flow
+# throughput, completed per week, last 4 weeks
+#   this week  2
+#   1 week ago  1
+#   2 weeks ago  0
+#   3 weeks ago  0
+# cycle time, last 10 completed work items
+#   median 2h, longest 1d (S-0001)
+```
+
+```sh
+fgraph flow --weeks 2 --last 1 --format json
+# {
+#   "cycle": {
+#     "count": 1,
+#     "longest": {
+#       "id": "S-0002",
+#       "seconds": 7200
+#     },
+#     "median_seconds": 7200
+#   },
+#   "throughput": {
+#     "weeks": [
+#       2,
+#       1
+#     ]
+#   }
+# }
+```
+
 ```sh
 fgraph status --format json
 # {

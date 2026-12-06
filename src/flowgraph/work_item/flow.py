@@ -20,6 +20,15 @@ class FlowTimes:
     held_share: float
 
 
+def span_text(span: timedelta) -> str:
+    """A time by its largest whole unit: `4d`, `5h` or `12m`, `0m` under a minute."""
+    minutes = int(span.total_seconds()) // 60
+    for unit, size in (("d", 1440), ("h", 60)):
+        if minutes >= size:
+            return f"{minutes // size}{unit}"
+    return f"{minutes}m"
+
+
 def flow_times(
     created: datetime, started: datetime | None, completed: datetime | None, now: datetime
 ) -> FlowTimes | None:

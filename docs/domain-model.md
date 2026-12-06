@@ -1475,6 +1475,14 @@ that holds nothing is `null`, never an empty text; a list that holds nothing is 
   and the row of a completed work item keeps its started time for it. The record keeps of a
   block only the `since` of the one open now, so the held share is the wait before the start
   and never the time blocked. A Feature holds none of its own.
+- `fgraph flow` (S-0219) prints the flow of the whole record: the work items completed per week
+  of the last 4 weeks (`--weeks N`), this week first, a week being 7 x 24 hours ending at the
+  clock, and the median and the longest cycle time of the last 10 completed work items
+  (`--last N`) with the id of the longest; `--format json` holds the sorted keys `throughput`
+  and `cycle`. Features, Tasks and removed items are not counted; a count below 1 or another
+  format is refused with exit 2. `flow_output` of `src/flowgraph/status/flow_report.py` reads the
+  rows through `timed` at the clock it is given and writes nothing; `flow` is one of `READS`, so
+  it takes no lock, and no tool of `fgraph mcp` lists it.
 - Task: `id`; `title`; `state` (`backlog`, `started`, `blocked`, `completed`, `removed`);
   `commit`; `reason` and `waiting_on`, those of a block, `null` unless it is blocked; a
   removed Task holds the `reason` it was removed for and `waiting_on` `null` (S-0147).

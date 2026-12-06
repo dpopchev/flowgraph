@@ -5,14 +5,13 @@ rows at each listing.
 """
 
 from collections.abc import Sequence
-from datetime import timedelta
 
 from flowgraph.status.review import counted, ready_for_review
 from flowgraph.status.rows import BACKLOG
 from flowgraph.story import StoryRow
 from flowgraph.task import TaskRow
 from flowgraph.upkeep import UpkeepRow
-from flowgraph.work_item import BLOCKED, IN_PROGRESS, STARTED, FlowTimes
+from flowgraph.work_item import BLOCKED, IN_PROGRESS, STARTED, FlowTimes, span_text
 
 # The mark is not special at the start of a line pasted into Markdown nor in a search by a
 # regular expression: the set the developer chose on 2026-11-23 (S-0139), whose mark of a line
@@ -88,16 +87,7 @@ def flow_text(flow: FlowTimes | None) -> str:
     if flow is None:
         return ""
     held = round(flow.held_share * 100)
-    return f"lead {_span(flow.lead)}, cycle {_span(flow.cycle)}, held {held}%"
-
-
-def _span(span: timedelta) -> str:
-    """A time by its largest whole unit: `4d`, `5h` or `12m`, `0m` under a minute."""
-    minutes = int(span.total_seconds()) // 60
-    for unit, size in (("d", 1440), ("h", 60)):
-        if minutes >= size:
-            return f"{minutes // size}{unit}"
-    return f"{minutes}m"
+    return f"lead {span_text(flow.lead)}, cycle {span_text(flow.cycle)}, held {held}%"
 
 
 def _held(row: StoryRow | UpkeepRow) -> str:

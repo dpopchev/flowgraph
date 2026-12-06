@@ -37,7 +37,7 @@ from flowgraph.work_item.file import (
     work_item_path,
     write_work_item,
 )
-from flowgraph.work_item.flow import FlowTimes, flow_times
+from flowgraph.work_item.flow import FlowTimes, flow_times, span_text
 from flowgraph.work_item.id import (
     Kind,
     KindError,
@@ -202,6 +202,7 @@ __all__ = [
     "remove_work_item",
     "removed_task",
     "removed_work_item",
+    "span_text",
     "start_task",
     "start_work_item",
     "started_task",

@@ -16,6 +16,11 @@ progress = [
     { text = "red: exit 1", noted = 2026-12-06 13:35:11+00:00, task = "T-1191" },
 ]
 
+[verified]
+answer = "yes"
+text = "Yes on the word of the developer of 2026-12-06 (yes), on the evidence before the tag, as for U-0075: on main at 93fc0eb9 pyproject.toml names version = \"0.30.1\" (T-1191 at bd105a4b, landed at 93fc0eb9; uv.lock changes only flowgraph 0.30.0 -> 0.30.1; uv lock --check exit 0; lane make check 7428 passed). fgraph release refuses before verify (open finding on U-0075). The wheel run after fgraph release is noted on U-0078."
+on = 2026-12-06 13:50:45+00:00
+
 [criterion]
 given = "main tagged v0.30.0 at dbeb0434, pyproject.toml naming 0.30.0, and U-0055, U-0068 and U-0069 (Upkeeps, no behavior) completed since v0.30.0"
 when = "the developer runs fgraph release on main after this lands, then make dist"

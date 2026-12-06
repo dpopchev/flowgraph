@@ -27,6 +27,12 @@ started = 2026-12-05 17:54:42+00:00
 completed = 2026-12-06 06:52:12+00:00
 commit = "40705c68ab7a070fc4141c830e34f7684ad8eb7d"
 
+[[knowledge]]
+kind = "decision"
+text = "Landed as filed on the word of the developer of 2026-12-06 (land), though a tag v0.28.0 already stood at 99f2e879 (2026-12-05 22:04 +0200) on a tree whose pyproject.toml names 0.27.1, so the criterion's \"fgraph release tags v0.28.0\" cannot hold as written; the bump to the next minor 0.29.0 (S-0217 and S-0213 landed since v0.28.0) is filed as its own Upkeep."
+noted = 2026-12-06 06:58:02+00:00
+mark = "standing"
+
 [[progress]]
 text = "red: exit 1"
 noted = 2026-12-05 17:54:50+00:00

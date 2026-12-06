@@ -1,5 +1,5 @@
 id = "B-0098"
-state = "started"
+state = "completed"
 title = "Cut the changes of another Task of its work item that fgraph commit T-nnnn puts in the commit of one Task, when the brief names them, from every one to none"
 description = "Found by the coordinator from the hand-back of lane sonnet-s0209 on 2026-12-05 (git show --stat b6580263 in its worktree: README.md, docs/domain-model.md, src/flowgraph/goal/read.py, tests/functional/test_mcp_record.py, tests/mcp/tools/test_goal_several.py). Its Tasks are written when it is ordered."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-05 13:17:45+00:00
 started = 2026-12-06 07:43:22+00:00
+completed = 2026-12-06 08:43:52+00:00
 agent = "sonnet-b0098"
+commit = "df88602d"
 filed_during = "S-0209"
 amends = "B-0071"
 

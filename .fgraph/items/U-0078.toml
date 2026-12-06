@@ -37,3 +37,9 @@ created = 2026-12-06 13:34:47+00:00
 started = 2026-12-06 13:35:03+00:00
 completed = 2026-12-06 13:49:29+00:00
 commit = "bd105a4b863d34af5dff4fdccebf7c1d8850cc43"
+
+[[knowledge]]
+kind = "finding"
+text = "The criterion's run after the tag, by haiku-u0078 on 2026-12-06: fgraph release printed \"tagged v0.30.1 at 0ad833ba\"; make dist on main at 0ad833ba (describe --exact-match v0.30.1, tree clean), TMPDIR off /tmp, exited 0 after make check (7428 passed in 794.80s) and built build/dist/flowgraph-0.30.1-py3-none-any.whl (367681 bytes) and flowgraph-0.30.1.tar.gz (259705 bytes); the tree stayed clean. The Then holds in full. v0.30.1 holds U-0055, U-0068, U-0069 and U-0078; no tag is pushed."
+noted = 2026-12-06 14:05:16+00:00
+mark = "standing"

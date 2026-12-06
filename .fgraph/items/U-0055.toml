@@ -58,3 +58,8 @@ mark = "open"
 kind = "deviation"
 text = "T-1100 replaced by T-1190 on the word of the developer of 2026-12-06 (replace): same title and work, the test paths of its check, description and output pointed at tests/command (tests/command/test_reacted.py, test_feature_unblock.py, test_feature_next.py), where U-0062 moved them. fgraph refuses to amend the check of a started Task, so the Task was replaced. T-1190 is listed after T-1101 and is worked first. The corrected check was run once before the replacement: pytest 432 passed, red on `! grep -q start_next` of command/block.py."
 noted = 2026-12-06 10:02:44+00:00
+
+[[progress]]
+text = "red: exit 2 (import of FeatureUnblocked fails at collection)"
+noted = 2026-12-06 10:03:39+00:00
+task = "T-1190"

@@ -43,13 +43,15 @@ commit = "36cce0a74d9688a119421fabec8c6daca62df94d"
 
 [[tasks]]
 id = "T-1163"
-state = "started"
+state = "completed"
 title = "Describe the files fgraph commit leaves for another Task in docs/reference.md and docs/domain-model.md -> both say a file another open Task of the item owns stays uncommitted"
 description = "Drafted on 2026-12-05 by read-only subagent sonnet-b0098 and agreed by the developer (agree). Two files, one sentence each, plain ASCII. docs/reference.md (3801 lines): after the sentence ending 'and nothing is committed:' near lines 318-321, or in the refusal list near 331-337; find it by grep, never by line number. docs/domain-model.md (5130 lines): the paragraph at lines 1136-1148, after 'the files under the directory of the record left out'. README.md (193 lines, its row at :77 'commits the files its brief names') stays true and is not changed. Red first: the grep exits 1 today. Out of bounds: every file under src/ and tests/, README.md."
 check = "grep -q 'B-0098' docs/reference.md && grep -q 'B-0098' docs/domain-model.md"
 expected_output = "changed: docs/reference.md (about line 318) and docs/domain-model.md (about line 1136) each state in one sentence that fgraph commit leaves out a changed file the title or expected output of another open Task of the work item names and its own do not, and commits the rest (B-0098); the nothing-to-commit refusal covers the case that none is left"
 created = 2026-12-05 14:11:42+00:00
 started = 2026-12-06 08:23:56+00:00
+completed = 2026-12-06 08:42:58+00:00
+commit = "d506c6a599b192dc93c8b8f528675eaf4d775fbf"
 
 [[knowledge]]
 kind = "finding"

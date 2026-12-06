@@ -15,6 +15,11 @@ commit = "df88602d"
 filed_during = "S-0209"
 amends = "B-0071"
 
+[verified]
+answer = "yes"
+text = "Criterion run on main at d3860848 (after the landing df88602d, only the record of B-0098 since) by read-only subagent haiku-b0098: uv run pytest tests/development/commit_task tests/functional/test_commit_task.py tests/functional/test_complete_commit_held.py -> 44 passed, exit 0, among them the two tests of test_commit_sibling_task.py (fgraph commit T-0001 passes commit_files src/a.py alone when README.md, owned by the expected output of the open T-0002, is also changed; and refuses 'T-0001 has nothing to commit' when every changed file is owned elsewhere), 0 xfail marks left; make check with TMPDIR off /tmp: make's own exit 0, 7353 passed in 940.15s, [DONE] all checks passed."
+on = 2026-12-06 09:03:43+00:00
+
 [criterion]
 observed = "On 2026-12-05 in the worktree of S-0209, mcp__fgraph__commit T-1158 made commit b6580263 holding its three files and README.md and docs/domain-model.md, the uncommitted output of T-1024 of the same work item, since the description of T-1158 named those two files in prose ('whose docs text (README.md, docs/domain-model.md) stays uncommitted until then') before its Out of bounds part; fgraph commit counts a file as named by any word of the Task's title, expected output or description (commit_task.py:63-72, files_not_named of named_files.py:48-57) and commits every changed file once none is unnamed, so a file another Task of the work item owns is swept in; fgraph complete T-1024 then refused b6580263 for files its brief does not name. Reproduced in a throwaway record by read-only drafter sonnet-b0098"
 expected = "fgraph commit T-nnnn leaves out of its commit a changed file that the title or expected output of another Task of its work item, neither completed nor removed, names and its own title and expected output do not, and commits the rest; with none left it refuses as nothing to commit"

@@ -1,5 +1,5 @@
 id = "U-0076"
-state = "started"
+state = "completed"
 title = "Raise the version pyproject.toml names from 0.29.0 to 0.30.0, the minor the next fgraph release tags after S-0218 and B-0098"
 description = "Filed on the word of the developer of 2026-12-06 (release), after S-0218 landed and was verified; the release rule asks a minor when a behavior landed, so the next tag is v0.30.0. Same shape as U-0075: its criterion runs in full only after fgraph release, which refuses before every completed item is verified (open finding on U-0075, not yet decided)."
 about = [
@@ -8,8 +8,20 @@ about = [
 complexity = "low"
 created = 2026-12-06 08:54:53+00:00
 started = 2026-12-06 08:55:02+00:00
+completed = 2026-12-06 09:13:59+00:00
 agent = "haiku-u0076"
+commit = "d4f42aab"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-06 08:55:24+00:00, task = "T-1189" },
+    { text = "red: exit 1", noted = 2026-12-06 08:55:40+00:00, task = "T-1189" },
+    { text = "green: exit 0", noted = 2026-12-06 08:55:46+00:00, task = "T-1189" },
+]
 filed_during = "S-0218"
+
+[verified]
+answer = "yes"
+text = "Yes on the word of the developer of 2026-12-06 (yes), on the evidence before the tag, as for U-0075: on main at d4f42aab pyproject.toml names version = \"0.30.0\" and uv.lock records flowgraph at 0.30.0 (T-1189 at da97285f, a 2-line change of the flowgraph entry alone; uv lock --check passes, Resolved 18 packages); the lane's make check exited 0 with 7378 passed. fgraph release refuses before this verify (open finding on U-0075); the wheel run after fgraph release is noted on U-0076."
+on = 2026-12-06 09:21:40+00:00
 
 [criterion]
 given = "main tagged v0.29.0 at 40b5684c, pyproject.toml naming 0.29.0, and S-0218 (a Story) and B-0098 (a Bug) completed since v0.29.0"
@@ -18,9 +30,12 @@ then = "fgraph release tags v0.30.0 and make dist builds the wheel of version 0.
 
 [[tasks]]
 id = "T-1189"
-state = "backlog"
+state = "completed"
 title = "Bump pyproject.toml and uv.lock -> the version 0.30.0"
 description = "Two files: pyproject.toml and uv.lock. In pyproject.toml change the line version = \"0.29.0\" (under [project]) to version = \"0.30.0\"; nothing else. Then run make sync, which refreshes uv.lock from pyproject.toml; look at the diff of uv.lock: it changes the version of the package flowgraph alone. Run make check before the commit, with TMPDIR on a folder beside the worktree (not /tmp), removed after. Out of bounds: every file but pyproject.toml and uv.lock, the record."
 check = "grep -qx 'version = \"0.30.0\"' pyproject.toml && uv lock --check"
 expected_output = "changed: pyproject.toml names version = \"0.30.0\"; uv.lock records the package flowgraph at 0.30.0, so uv lock --check passes"
 created = 2026-12-06 08:54:59+00:00
+started = 2026-12-06 08:55:17+00:00
+completed = 2026-12-06 09:13:47+00:00
+commit = "da97285f5bbfb349c042c52ff3ca855ad1b0b766"

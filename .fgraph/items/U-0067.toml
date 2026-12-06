@@ -13,7 +13,7 @@ depends_on = [
 filed_during = "U-0063"
 
 [criterion]
-given = "main after U-0063, where the eleven modules it moves keep their tests under tests/knowledge, tests/term, tests/relation, tests/feature and tests/record/setting"
+given = "main after U-0063, U-0066 and S-0213, where the across modules keep their tests under tests/knowledge, tests/term, tests/relation, tests/feature and tests/record/setting (tests/knowledge/test_governs_path.py among them)"
 when = "make check runs"
 then = "it still passes with those tests beside their modules under the folder of the new subpackage"
 

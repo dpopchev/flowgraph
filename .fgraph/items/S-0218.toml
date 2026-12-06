@@ -16,6 +16,11 @@ completed = 2026-12-06 08:52:25+00:00
 agent = "sonnet-s0218"
 commit = "2823ee7a"
 
+[verified]
+answer = "yes"
+text = "Criterion run on main at 5d18adbd (after the landing 2823ee7a) by read-only subagent haiku-s0218. COLUMNS=80 fgraph status --board: first line 'Backlog (20)             | In Progress (0/3)        | Completed (221)', item lines 'S-0219  Raise the num... |                          | S-0218  Raise the lay...', columns end '... 15 more' and '... 216 more', longest line 78, no line holds Removed. watch --board --count 1: head '358/380 W  2026-12-06 08:52:57+00:00', 'record: ...', then the same board. Under a pty at 50 columns (script -qc 'stty cols 50 rows 40; uv run fgraph status --board'): first line 'board needs 66 columns, this terminal has 50: listed as status lists', then 'Backlog (20)' and the lines of plain fgraph status at 50 columns. A pipe reads as 80 columns by design (no terminal). pytest tests/functional/test_status_board.py tests/status/test_board.py: 25 passed."
+on = 2026-12-06 08:53:34+00:00
+
 [criterion]
 given = "main after F-0043 and the Story that adds src/flowgraph/status/headed.py (the headings read Backlog (n), In Progress (n), Completed (n)), a record with items in Backlog, In Progress, Completed and Removed, and a terminal 80 columns wide"
 when = "the developer runs fgraph status --board, or fgraph watch --board"

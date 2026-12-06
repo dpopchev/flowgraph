@@ -33,13 +33,15 @@ commit = "fffe2069cdea7b752cf330063bdd1c34d229da5c"
 
 [[tasks]]
 id = "T-1188"
-state = "started"
+state = "completed"
 title = "Move the three more test files of across modules from tests/knowledge and tests/term to tests/across -> every test of an across module sits in tests/across"
 description = "git mv, after T-1076; no content changes (imports are absolute). Filed on 2026-12-06 on the word of the developer (go23): the lane haiku-u0067 found three tests of across modules the draft of 2026-12-04 did not list. Table, test file -> target (the across module it tests): tests/knowledge/test_knowledge_unreached.py (knowledge_unreached, knowledge_list) -> tests/across/test_knowledge_unreached.py; tests/term/test_term_remove.py (term_remove) -> tests/across/test_term_remove.py; tests/term/test_terms_document.py (term_document, term_item) -> tests/across/test_terms_document.py. Stays: tests/graph/test_rule_parts.py (imports knowledge_list only; its subject is the graph). Before the move, open tests/graph/test_rule_parts.py: if its tests call a function of knowledge_list as their subject (not only build KnowledgeEntry values), stop and say so. Collected tests: count the three files by name with uv run pytest --collect-only -q before the move, and tests/across after (248 plus that count). After this Task, grep -rln flowgraph.across tests lists only tests/across, tests/about, tests/brief, tests/record/config/test_limits.py, tests/command/test_feature_remove.py and tests/graph/test_rule_parts.py. Run make check before its commit (the last Task of U-0067). Out of bounds: src/, every other test, the docs, the record."
 check = "test -f tests/across/test_knowledge_unreached.py && test -f tests/across/test_term_remove.py && test -f tests/across/test_terms_document.py && test -f tests/graph/test_rule_parts.py && ! test -e tests/knowledge/test_knowledge_unreached.py && ! test -e tests/term/test_term_remove.py && ! test -e tests/term/test_terms_document.py && uv run pytest tests/across tests/graph -q -p no:cacheprovider"
 expected_output = "moved: tests/knowledge/test_knowledge_unreached.py, tests/term/test_term_remove.py and tests/term/test_terms_document.py to tests/across/ under the same names, content unchanged; tests/graph/test_rule_parts.py stays"
 created = 2026-12-06 07:44:26+00:00
 started = 2026-12-06 07:46:23+00:00
+completed = 2026-12-06 08:02:57+00:00
+commit = "6b2c8228e06ab72b1e99f1420f0aef51b30d7986"
 
 [[knowledge]]
 kind = "finding"

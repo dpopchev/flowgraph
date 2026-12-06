@@ -15,6 +15,11 @@ agent = "sonnet-u0055"
 commit = "3e898517"
 filed_during = "Q-0004"
 
+[verified]
+answer = "yes"
+text = "Run by sonnet-u0055 against main at b51b5b07 (3e898517 plus the record commit), in a throwaway repository with development off, as tests/functional/test_unblock_feature.py runs: F-0001 with S-0001 and S-0002, F-0001 started and blocked, S-0001 completed (\"not started: S-0002 cannot start: F-0001 is blocked\"), so no work item of F-0001 started. fgraph unblock F-0001 printed \"unblocked F-0001\" then \"started S-0002\", exit 0; last commit \"chore: unblock F-0001 and start S-0002 in the record\" touching F-0001.toml and S-0002.toml. react.py:184 \"case FeatureUnblocked() as unblocked:\". With development on the branch line is not shown by this run."
+on = 2026-12-06 10:52:00+00:00
+
 [criterion]
 given = "main, where unblock_named of src/flowgraph/feature/block.py starts the next work item of an unblocked Feature through start_next, inside the command of the Feature"
 when = "fgraph unblock F-nnnn runs on a Feature none of whose work items is started"

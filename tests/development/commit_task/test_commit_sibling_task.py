@@ -29,10 +29,6 @@ from flowgraph.work_item import (
 
 pytestmark = pytest.mark.command
 
-XFAIL = pytest.mark.xfail(
-    strict=True, reason="B-0098: a file the output of another Task is committed"
-)
-
 HERE = Path("/src/project")
 RECORD = HERE / ".fgraph"
 SHA = "3e9ae5c"
@@ -88,7 +84,6 @@ def work_tree(changed: list[str], given: list[Sequence[Path]]) -> WorkTree:
     )
 
 
-@XFAIL
 def test_a_file_the_output_of_another_task_names_is_left_out() -> None:
     given: list[Sequence[Path]] = []
     tree = work_tree(["src/a.py", "README.md"], given)
@@ -96,7 +91,6 @@ def test_a_file_the_output_of_another_task_names_is_left_out() -> None:
     assert given == [[Path("src/a.py")]]
 
 
-@XFAIL
 def test_every_file_owned_by_another_task_leaves_nothing_to_commit() -> None:
     said = "T-0001 has nothing to commit: no file is changed in /src/project"
     tree = work_tree(["README.md"], [])

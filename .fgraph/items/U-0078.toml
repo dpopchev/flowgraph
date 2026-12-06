@@ -9,6 +9,9 @@ complexity = "low"
 created = 2026-12-06 13:34:41+00:00
 started = 2026-12-06 13:34:50+00:00
 agent = "haiku-u0078"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-06 13:35:10+00:00, task = "T-1191" },
+]
 
 [criterion]
 given = "main tagged v0.30.0 at dbeb0434, pyproject.toml naming 0.30.0, and U-0055, U-0068 and U-0069 (Upkeeps, no behavior) completed since v0.30.0"

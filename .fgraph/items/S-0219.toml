@@ -65,6 +65,11 @@ text = "Review before the lane, by the coordinator on 2026-12-06, against main a
 noted = 2026-12-06 08:59:20+00:00
 mark = "standing"
 
+[[knowledge]]
+kind = "deviation"
+text = "Deviations of lane sonnet-s0219 from the drafted descriptions, read by the coordinator at the hand-back of 2026-12-06: (T-1146) the Story left in Backlog is S-0004 and the removed one S-0005, ids following creation order; the windows are 2, 1, 0, 0 at NOW 2026-03-01; --last 1 asserts 'median 2h, longest 2h (S-0002)', not the drafted 'median 5m, longest 5m', since the newest completed is S-0002 (the draft was wrong); the two refusal tests assert status 2 and a non-empty error line, since a bare status assert would XPASS on argparse. (T-1147) the report holds a field last so the cycle heading names the count asked; flow_report has no Feature-row unit test, as it takes work item rows only and flow_output reads KINDS. item_commands.py ends at 245 lines, status/flow_report.py at 106."
+noted = 2026-12-06 09:22:54+00:00
+
 [[progress]]
 text = "red: exit 1 (10 failed under --runxfail before the marks; the file is new)"
 noted = 2026-12-06 09:00:47+00:00

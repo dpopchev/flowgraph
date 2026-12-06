@@ -64,3 +64,8 @@ mark = "standing"
 text = "red: exit 1 (10 failed under --runxfail before the marks; the file is new)"
 noted = 2026-12-06 09:00:47+00:00
 task = "T-1146"
+
+[[progress]]
+text = "red: exit 1 (test_span_text and test_flow_report failed on the missing names at collection; test_flow had 12 xfail)"
+noted = 2026-12-06 09:05:25+00:00
+task = "T-1147"

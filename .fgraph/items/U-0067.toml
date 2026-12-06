@@ -39,3 +39,8 @@ mark = "open"
 kind = "decision"
 text = "The developer decided on 2026-12-06 (go20): T-1076 is reviewed and amended before its start to move tests/knowledge/test_governs_path.py too (added by S-0213; it tests across.knowledge_governed), twenty files in all, its check asserting that file moved; the Given names U-0066 and S-0213. The draft's assumptions (1) to (4) are kept; (5) no longer holds for knowledge_governed. U-0067 starts beside S-0218 and U-0075, with which it shares no file."
 noted = 2026-12-06 07:31:52+00:00
+
+[[progress]]
+text = "red: exit 1 (test -f tests/across/test_supersede.py fails; tests/across absent)"
+noted = 2026-12-06 07:32:17+00:00
+task = "T-1076"

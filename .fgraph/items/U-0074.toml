@@ -9,9 +9,6 @@ complexity = "low"
 created = 2026-12-05 17:53:58+00:00
 started = 2026-12-05 17:54:10+00:00
 agent = "haiku-u0074"
-progress = [
-    { text = "red: exit 1", noted = 2026-12-05 17:54:50+00:00, task = "T-1183" },
-]
 
 [criterion]
 given = "main tagged v0.27.0, pyproject.toml naming 0.27.1 (U-0071), and S-0199 and S-0202, two Stories, completed since v0.27.0"
@@ -27,3 +24,13 @@ check = "grep -qx 'version = \"0.28.0\"' pyproject.toml && uv lock --check"
 expected_output = "changed: pyproject.toml names version = \"0.28.0\"; uv.lock records the package flowgraph at 0.28.0, so uv lock --check passes"
 created = 2026-12-05 17:54:05+00:00
 started = 2026-12-05 17:54:42+00:00
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-05 17:54:50+00:00
+task = "T-1183"
+
+[[progress]]
+text = "red: exit 1 (check run on HEAD's pyproject.toml and uv.lock)"
+noted = 2026-12-06 06:32:23+00:00
+task = "T-1183"

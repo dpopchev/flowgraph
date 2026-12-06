@@ -12,6 +12,7 @@ from pathlib import Path
 
 from flowgraph.feature import FeatureRow
 from flowgraph.parent import parse_feature_id
+from flowgraph.status.board import BOARD, board_text
 from flowgraph.status.buckets import (
     BACKLOG_BUCKET,
     COMPLETED_BUCKET,
@@ -128,17 +129,23 @@ def watch_item(
     buckets: Collection[str],
     at: datetime,
     record: Path,
+    board: bool = False,
+    width: int | None = None,
 ) -> str:
     """The text of a frame of watch: its head, then the items of the buckets named.
 
     A frame is its own: the progress of the record, the time of the frame and the record it
     reads, then the buckets the configuration names, which status does not (S-0105, S-0136,
     S-0201). The progress counts the whole record whatever the buckets shown; the rows are read
-    once.
+    once. With board the text is the columns of the board on that width, not the list; the
+    buckets named do not choose its columns.
     """
     rows = status_rows(store, limit)
-    text = status_text(
-        rows, tops, buckets, inbox=store.find_inbox(), started_most=limit.started_most
+    inbox = store.find_inbox()
+    text = (
+        board_text(rows, tops, width, limit.started_most, inbox)
+        if board
+        else status_text(rows, tops, buckets, inbox=inbox, started_most=limit.started_most)
     )
     return frame_head(record_progress(rows), at, record) + text
 
@@ -154,9 +161,14 @@ def status_output(
     """The status of the record in the format asked for: text cut to the width, or the document.
 
     The document lists every item, whatever the tops, and is never cut to the width; with short
-    it lists the top of each bucket and no Tasks, and the text is the same either way. Raises
-    StatusFormatError when the format is neither; the record is not read then.
+    it lists the top of each bucket and no Tasks, and the text is the same either way. The format
+    board is the text as columns (S-0218), cut to the width as it is built. Raises
+    StatusFormatError when the format is none of them; the record is not read then.
     """
+    if format_ == BOARD:
+        return board_text(
+            status_rows(store, limit), tops, width, limit.started_most, store.find_inbox()
+        )
     if chosen_format(format_) == JSON:
         rows = status_rows(store, limit)
         return status_short_json(rows, tops) if short else status_json(rows)

@@ -57,3 +57,8 @@ mark = "open"
 kind = "finding"
 text = "Review before the lane, by the coordinator on 2026-12-06, against main after S-0217 (68d04d92): assumption (1) ORDER holds -- src/flowgraph/status/headed.py is on main (S-0217). Line counts now: parser/command.py 249 (not edited, as drafted), parser/item_commands.py 241 (the draft read 232; about 10 more lines pass 250, so the fallback of T-1144 -- the two --board arguments in a new src/flowgraph/parser/board.py -- is the likely path), status/view.py 163, status/text.py 124, watch_shell.py 51. status_output(store, tops, format_, width, limit, short) is as drafted; read_frame calls watch_item(store, tops, limit, shown, now(), record) then framed(frame, width(), height()), so the frame reads width() once, as (9) asks. After S-0217's Deviation, status_item takes limited: bool (status passes True, context False) and watch_item passes started_most always: board_text heads In Progress with limit.started_most in both status and watch, so the board and the list head it alike. The Tasks T-1143 to T-1145 are started as drafted."
 noted = 2026-12-06 06:24:37+00:00
+
+[[progress]]
+text = "red: exit 1 (pytest --runxfail before the marks: 13 failed on 'unrecognized arguments: --board', 2 guards passed)"
+noted = 2026-12-06 06:25:59+00:00
+task = "T-1143"

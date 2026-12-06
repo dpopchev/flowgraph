@@ -12,6 +12,11 @@ completed = 2026-12-06 06:58:06+00:00
 agent = "haiku-u0074"
 commit = "4324c812"
 
+[verified]
+answer = "yes"
+text = "Yes on the word of the developer of 2026-12-06 (yes), on the evidence before the tag: U-0074 landed at 4324c812 with pyproject.toml naming version = \"0.28.0\" and uv lock --check passing (T-1183 at 40705c68). The tag part of the Then was overtaken: v0.28.0 already stood at 99f2e879 on a tree naming 0.27.1 (U-0074 decision); the next release is v0.29.0, carried by U-0075."
+on = 2026-12-06 07:36:22+00:00
+
 [criterion]
 given = "main tagged v0.27.0, pyproject.toml naming 0.27.1 (U-0071), and S-0199 and S-0202, two Stories, completed since v0.27.0"
 when = "the developer runs fgraph release on main after this lands, then make dist"

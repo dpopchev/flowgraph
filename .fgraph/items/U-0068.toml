@@ -22,12 +22,13 @@ then = "it still passes with those tests in tests/held beside their modules"
 
 [[tasks]]
 id = "T-1077"
-state = "backlog"
+state = "started"
 title = "Move tests/item/file_refusal/test_file_refusal.py, tests/item/test_held_time.py and tests/item/test_write_checked.py to tests/held -> the tests sit beside src/flowgraph/held, the same tests pass"
 description = "git mv; no test content changes. Probed on main (read-only): the check fails today at test -f. Table: tests/item/file_refusal/test_file_refusal.py (imports flowgraph.held.file_refusal; 6 tests defined, 3 parametrized) -> tests/held/test_file_refusal.py; tests/item/test_held_time.py (flowgraph.held.held_time; 7 defined, 2 parametrized) -> tests/held/test_held_time.py; tests/item/test_write_checked.py (flowgraph.held, write_checked and UnwritableTextError; 5 defined) -> tests/held/test_write_checked.py. Name clashes: none (tests/held does not exist). No conftest.py or __init__.py needed (importlib mode). The old folder tests/item/file_refusal ends empty (git drops it; a stray __pycache__ may stay and is ignored). Names of the old paths elsewhere: none in Makefile, mk/, pyproject.toml, README.md or docs/; no test imports a helper from these files. The same folder tests/item also loses files to U-0066 (test_reacted.py, test_verify_item_no.py): different files, no conflict between the two. The lane counts the collected tests of the three files by name before (uv run pytest --collect-only -q) and tests/held after and sees the same number. Out of bounds: src/, every other test of tests/item, the docs, the record."
 check = "test -f tests/held/test_file_refusal.py && test -f tests/held/test_held_time.py && test -f tests/held/test_write_checked.py && ! test -e tests/item/file_refusal/test_file_refusal.py && ! test -e tests/item/test_held_time.py && ! test -e tests/item/test_write_checked.py && env TMPDIR=/tmp uv run pytest tests/held -q -p no:cacheprovider"
 expected_output = "moved: tests/item/file_refusal/test_file_refusal.py, tests/item/test_held_time.py and tests/item/test_write_checked.py to tests/held/test_file_refusal.py, tests/held/test_held_time.py and tests/held/test_write_checked.py, content unchanged"
 created = 2026-12-04 17:41:23+00:00
+started = 2026-12-06 09:56:49+00:00
 
 [[knowledge]]
 kind = "finding"

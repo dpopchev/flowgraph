@@ -1,5 +1,5 @@
 id = "U-0067"
-state = "started"
+state = "completed"
 title = "Cut the tests of the eleven modules U-0063 moves kept apart from their new subpackage from the five folders they sit in to none"
 description = "Found by read-only drafter opus-u0063 on 2026-12-04; the counterpart of U-0066 for U-0062. Its Tasks are written when it is ordered."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-04 10:44:14+00:00
 started = 2026-12-06 07:31:54+00:00
+completed = 2026-12-06 08:03:13+00:00
 agent = "haiku-u0067"
+commit = "de6f8e02"
 depends_on = [
     "U-0063",
 ]

@@ -56,3 +56,8 @@ kind = "finding"
 text = "Review before the lane, by the coordinator on 2026-12-06, against main after S-0218 (2823ee7a) and B-0098 (df88602d): the line counts now are parser/item_commands.py 243 (the draft read 232; T-1147 adds an import and a dict entry, about 245, under 250; S-0218 put its --board arguments in parser/board.py), cli.py 214, parser/refusals.py 203, parser/locked.py 34, work_item/__init__.py 223, work_item/flow.py 36, status/work_item_lines.py 155 (def _span at :94), status/timed.py 26, parser/command.py 249 (not edited, as drafted); StatusFormatError is in REFUSED of refusals.py; src/flowgraph/parser/flow.py and src/flowgraph/status/flow_report.py do not exist yet; tests/parser/test_help.py, tests/functional/test_command_help.py, test_status_flow.py and test_watch_frame.py are in place after U-0066 and U-0067. The Tasks T-1146 to T-1148 are started as drafted, on the word of the developer of 2026-12-06 (pick up new work item)."
 noted = 2026-12-06 08:59:20+00:00
 mark = "standing"
+
+[[progress]]
+text = "red: exit 1 (10 failed under --runxfail before the marks; the file is new)"
+noted = 2026-12-06 09:00:47+00:00
+task = "T-1146"

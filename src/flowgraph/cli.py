@@ -62,6 +62,7 @@ from flowgraph.record.init import MakeDir, RemoveDir
 from flowgraph.record.lock import LockRecord
 from flowgraph.record.parse_memo import make_memo
 from flowgraph.status.document import JSON
+from flowgraph.status.flow_report import flow_output
 from flowgraph.status.started_days import day_counted
 from flowgraph.status.terminal import Height, Width, no_terminal
 from flowgraph.status.timed import timed
@@ -109,7 +110,9 @@ def run(
     whole. A command that answers by its exit status, scope, ends with it. Watch writes its frames
     as it goes, each cut to the terminal height too, and waits between two by wait, which by
     default returns at once; it exits with 0 once its count is written
-    or Ctrl-C ends it. The configuration of the record is read through load_config before any
+    or Ctrl-C ends it. Flow writes the work items completed per week and the cycle time of the
+    last completed ones, read at the clock, and a count below 1 or another format fails with 2. The
+    configuration of the record is read through load_config before any
     command runs, the defaults by default; one that is refused fails with 2, whatever the command,
     and so does a record whose relation names nothing or closes a cycle, checked as the worktrees
     compose it. A landing runs the gate of the configuration through run_gate, given to a run that
@@ -180,6 +183,9 @@ def run(
                     check_relations(path, store, held)
                     if args.command == "watch":
                         watch_frames(args, store, write, wait, width, height, config, now, path)
+                        return 0
+                    if args.command == "flow":
+                        write(flow_output(store, now(), args.weeks, args.last, args.format))
                         return 0
                     said = command_said(
                         args, store, now, path, open_git, width, config, run_gate, cwd, run_check

@@ -17,6 +17,7 @@ READS = (
     "knowledge",
     "terms",
     "graph",
+    "flow",
     "goal",
     "scope",
     "context",

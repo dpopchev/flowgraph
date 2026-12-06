@@ -20,7 +20,6 @@ from flowgraph.cli import open_files, read_config, run
 
 pytestmark = pytest.mark.functional
 
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0219: fgraph has no flow command")
 NOW = datetime(2026, 3, 1, tzinfo=UTC)
 DAY = timedelta(days=1)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -59,12 +58,10 @@ def fgraph(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
 
 
 def story(number: int, started: datetime, took: timedelta) -> list[tuple[datetime, list[str]]]:
-    """The commands that add the Story of that number with a Task, start it and complete both."""
+    """The commands that start the Story of that number and its Task, then complete both."""
     item, task = f"S-{number:04}", f"T-{number:04}"
     done = started + took
     return [
-        (NOW - 10 * DAY, ["add", "story", f"title {number}", *CRITERION]),
-        (NOW - 10 * DAY, [*ADD_TASK, "--parent", item]),
         (started, ["start", item]),
         (started, ["start", task]),
         (done, ["complete", task]),
@@ -74,13 +71,13 @@ def story(number: int, started: datetime, took: timedelta) -> list[tuple[datetim
 
 def build(cwd: Path) -> None:
     """Build the record: three Stories completed, one in Backlog, one removed."""
-    nine = NOW - 9 * DAY
-    steps = [
-        *story(3, nine, timedelta(minutes=5)),
+    created = NOW - 10 * DAY
+    steps = [(created, ["add", "story", f"title {number}", *CRITERION]) for number in range(1, 6)]
+    steps += [(created, [*ADD_TASK, "--parent", f"S-{number:04}"]) for number in range(1, 4)]
+    steps += [
+        *story(3, NOW - 9 * DAY, timedelta(minutes=5)),
         *story(1, NOW - 6 * DAY, DAY),
         *story(2, NOW - 4 * DAY, timedelta(hours=2)),
-        (NOW - 3 * DAY, ["add", "story", "title 4", *CRITERION]),
-        (NOW - 3 * DAY, ["add", "story", "title 5", *CRITERION]),
         (NOW - 2 * DAY, ["remove", "S-0005", "--reason", "not wanted"]),
     ]
     for at, argv in steps:
@@ -99,7 +96,6 @@ def flow(cwd: Path, *argv: str) -> Outcome:
     return fgraph(["flow", *argv], cwd, NOW)
 
 
-@XFAIL
 def test_the_text_lists_the_windows_of_four_weeks(cwd: Path) -> None:
     assert flow(cwd).out.splitlines()[:5] == [
         "throughput, completed per week, last 4 weeks",
@@ -110,7 +106,6 @@ def test_the_text_lists_the_windows_of_four_weeks(cwd: Path) -> None:
     ]
 
 
-@XFAIL
 def test_weeks_two_lists_two_windows(cwd: Path) -> None:
     assert flow(cwd, "--weeks", "2").out.splitlines()[:3] == [
         "throughput, completed per week, last 2 weeks",
@@ -119,7 +114,6 @@ def test_weeks_two_lists_two_windows(cwd: Path) -> None:
     ]
 
 
-@XFAIL
 def test_the_text_lists_the_median_and_the_longest_cycle(cwd: Path) -> None:
     assert flow(cwd).out.splitlines()[5:] == [
         "cycle time, last 10 completed work items",
@@ -127,12 +121,10 @@ def test_the_text_lists_the_median_and_the_longest_cycle(cwd: Path) -> None:
     ]
 
 
-@XFAIL
 def test_last_one_takes_the_newest_completed_alone(cwd: Path) -> None:
     assert flow(cwd, "--last", "1").out.splitlines()[-1] == "  median 2h, longest 2h (S-0002)"
 
 
-@XFAIL
 def test_the_document_holds_the_same_numbers(cwd: Path) -> None:
     assert json.loads(flow(cwd, "--format", "json").out) == {
         "cycle": {
@@ -144,41 +136,34 @@ def test_the_document_holds_the_same_numbers(cwd: Path) -> None:
     }
 
 
-@XFAIL
 def test_the_keys_of_the_document_are_sorted(cwd: Path) -> None:
     out = flow(cwd, "--format", "json").out
     assert out.index('"cycle"') < out.index('"throughput"')
 
 
-@XFAIL
 def test_an_empty_record_prints_no_median_and_no_longest(tmp_path: Path) -> None:
     assert flow(tmp_path).out.splitlines()[-1] == "  median none, longest none"
 
 
-@XFAIL
 def test_an_empty_record_holds_null_in_the_document(tmp_path: Path) -> None:
     cycle = json.loads(flow(tmp_path, "--format", "json").out)["cycle"]
     assert cycle == {"count": 0, "longest": None, "median_seconds": None}
 
 
-@XFAIL
 def test_weeks_zero_exits_two(cwd: Path) -> None:
     refused = flow(cwd, "--weeks", "0")
     assert (refused.status, bool(refused.err)) == (2, True)
 
 
-@XFAIL
 def test_weeks_zero_names_the_word(cwd: Path) -> None:
     assert "0" in flow(cwd, "--weeks", "0").err
 
 
-@XFAIL
 def test_format_xml_exits_two(cwd: Path) -> None:
     refused = flow(cwd, "--format", "xml")
     assert (refused.status, bool(refused.err)) == (2, True)
 
 
-@XFAIL
 def test_format_xml_names_the_word(cwd: Path) -> None:
     assert "xml" in flow(cwd, "--format", "xml").err
 

@@ -9,6 +9,7 @@ from flowgraph.parser.amend import amend_command
 from flowgraph.parser.base import Commands, new_command
 from flowgraph.parser.board import add_board
 from flowgraph.parser.brief import brief_command
+from flowgraph.parser.flow import flow_command
 from flowgraph.parser.knowledge import knowledge_command, note_command
 from flowgraph.parser.start import start_command
 from flowgraph.status import document, show_document
@@ -235,6 +236,7 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
         "release": release,
         "knowledge": knowledge,
         "terms": terms,
+        "flow": flow_command(commands),
         "graph": graph,
         "relate": relate,
         "reorder": reorder,

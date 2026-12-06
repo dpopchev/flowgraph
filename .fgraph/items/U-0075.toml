@@ -30,6 +30,12 @@ started = 2026-12-06 06:59:36+00:00
 completed = 2026-12-06 07:20:52+00:00
 commit = "1be49d1433c1f4d002aa38fdc2e1eeea8f476708"
 
+[[knowledge]]
+kind = "finding"
+text = "Open question found at the release of 2026-12-06: a version bump whose criterion's When is \"fgraph release, then make dist\" cannot be run before its verify, since fgraph release refuses while U-0074 and U-0075 are not verified (\"not verified since v0.28.0: no release -- run fgraph verify on each first\") and make dist refuses an untagged version (mk/wheel.mk:74 tag-version: \"pyproject.toml names 0.29.0, the last tag v0.28.0\"), run by haiku-u0075 on main at 4aad96d2, exit 2, no wheel, tree clean. Either the criterion of a bump names what runs before the tag (pyproject.toml and uv lock --check), or fgraph release exempts a bump; for the developer to decide."
+noted = 2026-12-06 07:32:06+00:00
+mark = "open"
+
 [[progress]]
 text = "red: exit 1"
 noted = 2026-12-06 06:59:43+00:00

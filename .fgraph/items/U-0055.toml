@@ -64,6 +64,11 @@ kind = "deviation"
 text = "T-1100 replaced by T-1190 on the word of the developer of 2026-12-06 (replace): same title and work, the test paths of its check, description and output pointed at tests/command (tests/command/test_reacted.py, test_feature_unblock.py, test_feature_next.py), where U-0062 moved them. fgraph refuses to amend the check of a started Task, so the Task was replaced. T-1190 is listed after T-1101 and is worked first. The corrected check was run once before the replacement: pytest 432 passed, red on `! grep -q start_next` of command/block.py."
 noted = 2026-12-06 10:02:44+00:00
 
+[[knowledge]]
+kind = "deviation"
+text = "The commit of T-1101 (23f83090), docs-only by its description, also carries a 2-line reflow of the module docstring of src/flowgraph/command/block.py (+2 -2): the docstring T-1190 wrote (73e1ce12) failed ruff E501 at the make check gate, and lane sonnet-u0055 put the wrap into the next commit. A file named by the brief of U-0055, out of T-1101's own bounds; kept as committed (forward-only history), no behavior change."
+noted = 2026-12-06 10:37:37+00:00
+
 [[progress]]
 text = "red: exit 2 (import of FeatureUnblocked fails at collection)"
 noted = 2026-12-06 10:03:39+00:00

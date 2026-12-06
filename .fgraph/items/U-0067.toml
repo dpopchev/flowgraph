@@ -57,6 +57,11 @@ kind = "deviation"
 text = "U-0067 widened from 20 to 23 files on the word of the developer of 2026-12-06 (go23): T-1076 keeps its frozen check at twenty; a new Task moves test_knowledge_unreached.py, test_term_remove.py and test_terms_document.py; tests/graph/test_rule_parts.py stays."
 noted = 2026-12-06 07:44:13+00:00
 
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-06 (go23): U-0067 moves 23 files. tests/knowledge/test_knowledge_unreached.py, tests/term/test_term_remove.py and tests/term/test_terms_document.py join the move; tests/graph/test_rule_parts.py stays, its subject being the graph. The check of the started T-1076 is frozen at twenty files (fgraph refuses to amend it once started), so T-1188 moves the three, after T-1076."
+noted = 2026-12-06 07:44:32+00:00
+
 [[progress]]
 text = "red: exit 1 (test -f tests/across/test_supersede.py fails; tests/across absent)"
 noted = 2026-12-06 07:32:17+00:00

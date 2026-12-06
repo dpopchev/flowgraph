@@ -19,6 +19,7 @@ from flowgraph.item.happened import (
     ClosingAnsweredNo,
     FeatureRemoved,
     FeatureStarted,
+    FeatureUnblocked,
     WorkItemCompleted,
 )
 from flowgraph.parent import STANDALONE, FeatureId, Parent, make_feature_id
@@ -32,6 +33,7 @@ from flowgraph.work_item import (
     WorkItem,
     WorkItemState,
     append_task,
+    blocked_work_item,
     completed_task,
     completed_work_item,
     make_work_item,
@@ -140,6 +142,15 @@ def completion(item: CompletedWorkItem) -> Written:
     return Written(COMPLETED_ALONE, COMPLETE_MESSAGE, happened=(WorkItemCompleted(item),))
 
 
+def unblocked() -> Written:
+    """What the unblock of F-0001 says, as the move returns it."""
+    return Written(
+        "unblocked F-0001\n",
+        "chore: unblock F-0001 in the record",
+        happened=(FeatureUnblocked(F1),),
+    )
+
+
 def react(
     items: Sequence[WorkItemState],
     written: Written,
@@ -226,6 +237,33 @@ def test_a_work_item_standing_alone_leaves_the_write_as_it_is() -> None:
     alone = done(parent=STANDALONE)
     written = completion(alone)
     assert react([alone, story(3)], written) == written
+
+
+def test_a_next_work_item_in_backlog_is_named_started_after_the_unblock() -> None:
+    written = react([story(2)], unblocked())
+    assert written.out == "unblocked F-0001\nstarted S-0002\n"
+
+
+def test_the_message_names_the_unblock_and_the_start() -> None:
+    written = react([story(2)], unblocked())
+    assert written.message == "chore: unblock F-0001 and start S-0002 in the record"
+
+
+def test_a_work_item_of_the_feature_in_progress_leaves_the_unblock_as_it_is() -> None:
+    begun = started_work_item(story(1), DAY[2])
+    blocked = blocked_work_item(begun, "no key", "developer", DAY[3])
+    written = unblocked()
+    assert react([blocked, story(2)], written) == written
+
+
+def test_a_next_work_item_without_a_task_is_named_not_started_after_the_unblock() -> None:
+    written = react([story(2, tasks=0)], unblocked())
+    assert written.out == "unblocked F-0001\nnot started: S-0002 has no Task to start with\n"
+
+
+def test_a_next_work_item_not_started_leaves_the_message_of_the_unblock() -> None:
+    written = react([story(2, tasks=0)], unblocked())
+    assert written.message == "chore: unblock F-0001 in the record"
 
 
 def test_a_write_with_nothing_happened_is_returned_as_it_is() -> None:

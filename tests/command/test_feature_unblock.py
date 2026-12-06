@@ -16,8 +16,8 @@ from flowgraph.feature import (
     started_feature,
 )
 from flowgraph.item.commands import Written
+from flowgraph.item.happened import FeatureUnblocked
 from flowgraph.parent import FeatureId, make_feature_id
-from flowgraph.record import make_config
 from flowgraph.store.queue import make_queue
 from flowgraph.store.store import FeatureStore, Store
 from flowgraph.story import STORY, make_story_id
@@ -26,9 +26,7 @@ from flowgraph.work_item import (
     WorkItem,
     WorkItemState,
     append_task,
-    blocked_work_item,
     make_work_item,
-    started_work_item,
     work_item_row,
 )
 
@@ -83,11 +81,16 @@ def store(items: Sequence[WorkItemState], saved: list[WorkItemState]) -> Store:
     )
 
 
-def test_the_unblock_of_a_feature_whose_work_item_in_progress_is_blocked_starts_none() -> None:
-    held = blocked_work_item(started_work_item(story(1), CREATED), "no key", "developer", CREATED)
-    saved: list[WorkItemState] = []
-    written = unblock_named("F-0001", store([held, story(2)], saved), lambda: NOW, make_config(""))
-    assert (written, saved) == (
-        Written("unblocked F-0001\n", "chore: unblock F-0001 in the record"),
-        [],
+def test_the_unblock_of_a_feature_says_it_happened_and_saves_no_work_item() -> None:
+    written = unblock_named("F-0001", store([story(1), story(2)], []))
+    assert written == Written(
+        "unblocked F-0001\n",
+        "chore: unblock F-0001 in the record",
+        happened=(FeatureUnblocked(F1),),
     )
+
+
+def test_the_unblock_of_a_feature_saves_no_work_item() -> None:
+    saved: list[WorkItemState] = []
+    unblock_named("F-0001", store([story(1), story(2)], saved))
+    assert saved == []

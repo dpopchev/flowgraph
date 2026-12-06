@@ -42,6 +42,13 @@ class FeatureRemoved:
 
 
 @dataclass(frozen=True)
+class FeatureUnblocked:
+    """A Feature the write unblocked, whose next work item the reaction starts."""
+
+    feature: FeatureId
+
+
+@dataclass(frozen=True)
 class ClosingAnsweredNo:
     """A completed work item the write kept the answer no on, as saved.
 
@@ -54,4 +61,6 @@ class ClosingAnsweredNo:
 
 
 # What a write did that another aggregate reacts to.
-Happened = WorkItemCompleted | FeatureStarted | FeatureRemoved | ClosingAnsweredNo
+Happened = (
+    WorkItemCompleted | FeatureStarted | FeatureRemoved | FeatureUnblocked | ClosingAnsweredNo
+)

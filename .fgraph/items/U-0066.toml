@@ -22,12 +22,15 @@ then = "it still passes with those tests in tests/command beside their modules"
 
 [[tasks]]
 id = "T-1075"
-state = "backlog"
+state = "completed"
 title = "Move the fourteen test files of the modules of src/flowgraph/command from tests/feature, tests/item, tests/development/land and tests/development/start_branch to tests/command -> the tests sit beside their modules, the same tests pass"
 description = "git mv; no test content changes (every import of the files is absolute, so none follows). Probed on main (read-only): the check fails today at test -f; 19 lines import flowgraph.command in these 14 files (the item's count holds). Table, test file -> target (the module it tests): tests/development/land/test_land.py -> tests/command/test_land.py (command.land, 88 tests defined); tests/development/land/test_land_tag.py -> tests/command/test_land_tag.py (land); tests/development/start_branch/test_start_branch.py -> tests/command/test_start_branch.py (start_branch); tests/feature/test_feature_about.py -> tests/command/test_feature_about.py (amend); tests/feature/test_feature_amend.py -> tests/command/test_feature_amend.py (amend); tests/feature/test_feature_amend_started.py -> tests/command/test_feature_amend_started.py (amend); tests/feature/test_feature_knowledge.py -> tests/command/test_feature_knowledge.py (amend); tests/feature/test_feature_complete.py -> tests/command/test_feature_complete.py (complete); tests/feature/test_feature_next.py -> tests/command/test_feature_next.py (react); tests/feature/test_feature_remove.py -> tests/command/test_feature_remove.py (remove, react, amend, start; also across.feature_item); tests/feature/test_feature_start.py -> tests/command/test_feature_start.py (react, start); tests/feature/test_feature_unblock.py -> tests/command/test_feature_unblock.py (block); tests/item/test_reacted.py -> tests/command/test_reacted.py (react); tests/item/test_verify_item_no.py -> tests/command/test_verify_item_no.py (react, verify). Name clashes: none (tests/command does not exist; the 14 names are distinct). No conftest.py or __init__.py needed (import-mode importlib; tests/ has the one tests/conftest.py, which applies below it). Names of the old paths elsewhere: none in Makefile, mk/, pyproject.toml (testpaths is tests and src), README.md or docs/; no test imports a helper from these files (the only 'from tests.' imports are of tests/bench and tests/functional). The lane collects the 14 files by name before the move (uv run pytest --collect-only -q) and tests/command after, and sees the same number. Old folders tests/development/land and tests/development/start_branch end empty (git drops them; a stray __pycache__ may stay and is ignored). Stop if any other test file imports flowgraph.command (grep -rln 'flowgraph\\.command' tests finds exactly the 14 and no more). Out of bounds: the tests of tests/functional, src/, every other file of tests/feature and tests/item, the docs, the record."
 check = "test -f tests/command/test_land.py && test -f tests/command/test_feature_start.py && test -f tests/command/test_verify_item_no.py && ! test -e tests/development/land/test_land.py && ! test -e tests/feature/test_feature_start.py && ! test -e tests/item/test_verify_item_no.py && env TMPDIR=/tmp uv run pytest tests/command -q -p no:cacheprovider"
 expected_output = "moved: the fourteen files of the description to tests/command/ under the same file names, content unchanged; tests/development/land and tests/development/start_branch hold no test file"
 created = 2026-12-04 17:41:19+00:00
+started = 2026-12-06 06:30:37+00:00
+completed = 2026-12-06 06:49:58+00:00
+commit = "17dc566637fb7973144c9ccdfa6eeceec82c5c4e"
 
 [[knowledge]]
 kind = "finding"
@@ -39,3 +42,8 @@ mark = "open"
 kind = "decision"
 text = "The developer decided on 2026-12-06 (go): T-1075 is reviewed and kept as drafted, with the draft's assumptions (1) to (4) kept: test_feature_remove.py, test_feature_about.py and test_feature_knowledge.py move to tests/command with the rest; no file for command.next; U-0060 is completed. U-0066 starts now beside S-0217, with which it shares no file."
 noted = 2026-12-06 06:30:16+00:00
+
+[[progress]]
+text = "red: exit 1 (test -f tests/command/test_land.py fails; grep flowgraph.command in tests lists exactly the 14 files)"
+noted = 2026-12-06 06:30:42+00:00
+task = "T-1075"

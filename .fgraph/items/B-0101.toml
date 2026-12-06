@@ -1,0 +1,14 @@
+id = "B-0101"
+state = "backlog"
+title = "Cut the reason lines of the narrow board that a frame of fgraph watch --board cuts with ... while fgraph status --board prints them whole from every one to none"
+description = "Found by lane sonnet-s0218 while working T-1144, relayed by session flowgraph-d4 at the coordinator handoff of 2026-12-06; not reproduced by the coordinator. Open choice for the developer when ordered: shorten the reason line to fit 50 columns, let status cut it as a frame does, or keep a frame's cut and accept the difference."
+about = [
+    "frame",
+]
+complexity = "low"
+created = 2026-12-06 08:07:59+00:00
+filed_during = "S-0218"
+
+[criterion]
+observed = "with the code of S-0218 T-1144 as left in its worktree, at a terminal 50 columns wide, fgraph status --board prints the 68-character line 'board needs 66 columns, this terminal has 50: listed as status lists' whole, while a frame of fgraph watch --board cuts it with '...' (framed() cuts every line of a frame to the width)"
+expected = "at the same width the reason line reads the same in a frame of fgraph watch --board as in fgraph status --board"

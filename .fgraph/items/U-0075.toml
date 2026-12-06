@@ -41,6 +41,12 @@ text = "Open question found at the release of 2026-12-06: a version bump whose c
 noted = 2026-12-06 07:32:06+00:00
 mark = "open"
 
+[[knowledge]]
+kind = "finding"
+text = "The criterion's run after the tag, by haiku-u0075 on 2026-12-06: fgraph release printed \"tagged v0.29.0 at 40b5684c\"; make dist on main at 40b5684c (describe --exact-match v0.29.0, tree clean) exited 0 after make check (7351 passed) and printed \"Successfully built build/dist/flowgraph-0.29.0-py3-none-any.whl\"; the tree stayed clean. The Then holds in full."
+noted = 2026-12-06 07:51:13+00:00
+mark = "standing"
+
 [[progress]]
 text = "red: exit 1"
 noted = 2026-12-06 06:59:43+00:00

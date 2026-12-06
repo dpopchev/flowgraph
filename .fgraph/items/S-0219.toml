@@ -14,6 +14,11 @@ completed = 2026-12-06 09:22:55+00:00
 agent = "sonnet-s0219"
 commit = "3798b93f"
 
+[verified]
+answer = "yes"
+text = "Criterion run on main at b746a1bb (after the landing 3798b93f) by read-only subagent haiku-s0219. fgraph flow printed 'throughput, completed per week, last 4 weeks', '  this week  145', '  1 week ago  130', '  2 weeks ago  85', '  3 weeks ago  0', 'cycle time, last 10 completed work items', '  median 24m, longest 13h (U-0074)'. --weeks 2: 'last 2 weeks' and two window lines. --last 3: 'cycle time, last 3 completed work items', '  median 23m, longest 2h (S-0218)'. --format json: {\"cycle\": {\"count\": 10, \"longest\": {\"id\": \"U-0074\", \"seconds\": 47036}, \"median_seconds\": 1499}, \"throughput\": {\"weeks\": [145, 130, 85, 0]}}, keys sorted, numbers equal to the text. --weeks 0: 'fgraph: error: --weeks 0 is below 1, the least it counts', exit 2. pytest tests/functional/test_flow.py tests/status/test_flow_report.py tests/work_item/test_span_text.py: 42 passed. The lane's make check before T-1148: 7422 passed."
+on = 2026-12-06 09:23:41+00:00
+
 [criterion]
 given = "a record whose work items were completed over several weeks, each with the time it was started and the time it was completed, and a clock"
 when = "the developer runs fgraph flow"

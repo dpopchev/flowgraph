@@ -62,12 +62,13 @@ commit = "fbda96fba2f5e271959ed9d7b31f46c41285747c"
 
 [[tasks]]
 id = "T-1168"
-state = "backlog"
+state = "started"
 title = "Prove fgraph release with delivery.bump on a real repository and document the key -> the tag vX.Y.Z sits on a commit whose VERSION file names X.Y.Z"
 description = "Files: new tests/functional/test_release_bump.py (pytestmark functional; modelled on tests/functional/test_release.py: its Outcome, its fgraph helper with run_gate=run_gate added, its land and tagged fixtures; the git identity from the environment of the run). One assert per test: the tag v0.2.0 exists; git show v0.2.0:VERSION prints 0.2.0; the commit under the tag has the subject chore(release): bump the version to 0.2.0; a bump command that exits 3 leaves no tag and no commit, exit 2, the line names the key; with the key unset the tag is on the head of main as in test_release.py. docs/reference.md: the release passage (about l.1243-1315: the key, {version}, the order, the commit subject, what a failure leaves), the sentences on the bump (about l.566 and l.1307-1310), the key listings (about l.1424-1442 and l.1498-1510) and the table (about l.1533-1534), a [delivery] example in the style of the passages of delivery.push and delivery.tag, and the held keys of config_set where the file names them. docs/domain-model.md: the delivery bullets (about l.3895-3915), the key list (about l.3983-3985), the release bullets (about l.4498-4505, where left open by S-0091 is replaced), the held keys (about l.1558). README.md: the held keys (about l.491) and the list of keys if it holds one. Plain ASCII. Say that a tag a landing makes (delivery.tag) is not bumped. Red first: the check exits 4, the test file missing. Out of bounds: src/, every other file."
 check = "uv run pytest tests/functional/test_release_bump.py -q -p no:cacheprovider && grep -q 'delivery.bump' docs/reference.md && grep -q 'delivery.bump' docs/domain-model.md && grep -q 'delivery.bump' README.md"
 expected_output = "created: tests/functional/test_release_bump.py, which runs fgraph release with the real runner on a throwaway git repository holding a VERSION file and [delivery] bump = \"printf '%s\\n' {version} > VERSION\" and proves the Then of S-0220; changed: docs/reference.md, docs/domain-model.md and README.md say what the release does with delivery.bump, and the passages that say the release bumps no version say it of a repository that leaves the key unset"
 created = 2026-12-05 15:49:23+00:00
+started = 2026-12-07 16:24:30+00:00
 
 [[tasks]]
 id = "T-1204"

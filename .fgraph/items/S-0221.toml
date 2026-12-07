@@ -37,13 +37,15 @@ commit = "10a61715eac4729cd6f63f2446077202edd0b592"
 
 [[tasks]]
 id = "T-1170"
-state = "started"
+state = "completed"
 title = "Run the install after a delivery in src/flowgraph/development/install.py -> install_said runs the command and says that it passed, or fails loud with the delivery standing"
 description = "Files: new src/flowgraph/development/install.py; new tests/development/install/test_install_said.py (marker command; a fake runner that records its calls). One assert per test: the command runs at the top; the line on a pass; the warning and the status 2 on a failure; the line names stands (the landing stands, or the tag stands); nothing runs for NotInstalled. Design: the function returns a Said (src/flowgraph/development/commit.py) and raises nothing, so its caller cannot lose the output of the delivery it ends; a status other than 0 is the only failure, as for the gate. The runner is the type RunGate of src/flowgraph/development/gate.py, injected. Red first: the check exits 4, the test file missing. Out of bounds: every file but the two named."
 check = "uv run pytest tests/development/install/test_install_said.py -q -p no:cacheprovider"
 expected_output = "created: src/flowgraph/development/install.py holding install_said(install, top, run_step, stands) that returns a Said: for NotInstalled an empty one, nothing run; for InstalledBy the command run at top through run_step, then installed: COMMAND passed on status 0, else no output, the warning fgraph: error: delivery.install = \"COMMAND\" exited with status N -- STANDS and the status 2; tests/development/install/test_install_said.py proves it"
 created = 2026-12-05 15:50:02+00:00
 started = 2026-12-07 18:28:36+00:00
+completed = 2026-12-07 18:30:05+00:00
+commit = "94ef57b7601891ab12f1133821e8b8c2c56d45bd"
 
 [[tasks]]
 id = "T-1171"

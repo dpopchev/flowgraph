@@ -10,6 +10,9 @@ complexity = "high"
 created = 2026-12-07 06:54:54+00:00
 started = 2026-12-07 07:02:06+00:00
 agent = "opus-u0079"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-07 07:03:57+00:00, task = "T-1192" },
+]
 
 [criterion]
 given = "main, where 276 of the 284 test files of tests/functional define fgraph, runs or the class Outcome, 107 of them running the command on the files of a record with no git, and tests/functional/command.py does not exist"

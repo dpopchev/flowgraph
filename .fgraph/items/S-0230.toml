@@ -12,3 +12,9 @@ created = 2026-12-07 19:44:27+00:00
 given = "a record that holds an item about no term, a term nothing is about, a live standing line that governs no file and is about no term, and one that governs a path that no longer exists"
 when = "the developer runs the read, as text or JSON, a command or a tool"
 then = "it lists each of them under its kind and writes nothing"
+
+[[knowledge]]
+kind = "finding"
+text = "Unknowns of the inbox note 2026-12-07-claude-audit-vocabulary-and-knowledge.md, as its sender wrote them:  - its form: one command, or options of `status` and `knowledge`. Not decided. - whether `fgraph goal` and `fgraph start` refuse or warn on an item about no term, as `fgraph goal` refuses one without Tasks: not tested by the probe with the development on, and not decided. - a term used in the text of an item and not tagged: wanted only if cheap. Not decided. - two lines on one file: a program cannot judge that they disagree; listing the pairs may be all. Not decided. - the terms of the process (backlog, story, ...) that no item is about: whether the read leaves them out. Not decided. "
+noted = 2026-12-07 19:44:31+00:00
+mark = "open"

@@ -7,13 +7,13 @@ a checkout of main. In a worktree the line names the record of main, the `.fgrap
 
 import subprocess
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
 from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -30,34 +30,16 @@ IDENTITY = {
 FIRST = Path("project.worktrees") / "S-0001-title-1"
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, now: Callable[[], datetime]) -> Outcome:
+def watching(argv: Sequence[str], cwd: Path, now: Callable[[], datetime]) -> Outcome:
     """Run the command in cwd on the files of `.fgraph/`, its clock the callable now."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
+    return fgraph(
         argv,
         cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
         now=now,
         wait=lambda _: None,
         width=lambda: None,
         height=lambda: None,
     )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def at(moment: datetime) -> Callable[[], datetime]:
@@ -68,7 +50,7 @@ def at(moment: datetime) -> Callable[[], datetime]:
 @pytest.fixture
 def plain(tmp_path: Path) -> Path:
     """A record in tmp_path with one Story in Backlog."""
-    fgraph(["add", "story", "title 1", *CRITERION], tmp_path, at(START))
+    watching(["add", "story", "title 1", *CRITERION], tmp_path, at(START))
     return tmp_path
 
 
@@ -138,31 +120,31 @@ def worktree(tmp_path: Path) -> Path:
 
 
 def test_the_second_line_of_a_frame_names_the_record(plain: Path) -> None:
-    out = fgraph(["watch", "--count", "1"], plain, at(LATER)).out
+    out = watching(["watch", "--count", "1"], plain, at(LATER)).out
     assert out.splitlines()[1] == f"record: {plain / '.fgraph'}"
 
 
 def test_every_frame_of_a_watch_names_the_record(plain: Path) -> None:
-    out = fgraph(["watch", "--count", "2"], plain, at(LATER)).out
+    out = watching(["watch", "--count", "2"], plain, at(LATER)).out
     lines = [line for line in out.splitlines() if line.startswith("record: ")]
     assert lines == [f"record: {plain / '.fgraph'}"] * 2
 
 
 def test_in_a_worktree_the_frame_names_the_record_it_reads(worktree: Path) -> None:
-    out = fgraph(["watch", "--count", "1"], worktree, at(LATER)).out
+    out = watching(["watch", "--count", "1"], worktree, at(LATER)).out
     assert out.splitlines()[1] == f"record: {worktree / '.fgraph'}"
 
 
 def test_status_prints_no_line_naming_a_record(plain: Path) -> None:
-    out = fgraph(["status"], plain, at(LATER)).out
+    out = watching(["status"], plain, at(LATER)).out
     assert not any(line.startswith("record: ") for line in out.splitlines())
 
 
 def test_context_prints_no_line_naming_a_record(plain: Path) -> None:
-    out = fgraph(["context"], plain, at(LATER)).out
+    out = watching(["context"], plain, at(LATER)).out
     assert not any(line.startswith("record: ") for line in out.splitlines())
 
 
 def test_the_first_line_of_a_frame_still_ends_with_the_time(plain: Path) -> None:
-    first = fgraph(["watch", "--count", "1"], plain, at(LATER)).out.splitlines()[0]
+    first = watching(["watch", "--count", "1"], plain, at(LATER)).out.splitlines()[0]
     assert first.endswith("+00:00")

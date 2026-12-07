@@ -9,15 +9,17 @@ and no git config is read.
 
 import subprocess
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -76,35 +78,6 @@ IDENTITY = {
 }
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
-
-
 def git(cwd: Path, *args: str) -> str:
     """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
     done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
@@ -126,13 +99,17 @@ def ready_to_land(tmp_path: Path, added: Sequence[Sequence[str]]) -> Path:
     git(checkout, "add", ".fgraph/config.toml")
     git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
     for argv in (*added, ["start", "F-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, **UNCHECKED)
     worktree = tmp_path / "project.worktrees" / LEAF
-    fgraph(["start", "T-0001"], worktree)
+    fgraph(["start", "T-0001"], worktree, **UNCHECKED)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
     git(worktree, "add", "work.txt")
     git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")], worktree)
+    fgraph(
+        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
+        worktree,
+        **UNCHECKED,
+    )
     return checkout
 
 
@@ -154,7 +131,7 @@ class TestAStoryOfAStartedFeatureLandedWhileTheNextIsInBacklog:
 
     @pytest.fixture
     def landed(self, checkout: Path) -> Outcome:
-        return fgraph(LAND, checkout)
+        return fgraph(LAND, checkout, **UNCHECKED)
 
     def test_land_names_the_next_story_started_then_its_branch_and_its_worktree(
         self, landed: Outcome, checkout: Path, tmp_path: Path
@@ -193,12 +170,14 @@ class TestAStoryOfAStartedFeatureLandedWhileTheNextIsInBacklog:
         self, landed: Outcome, tmp_path: Path
     ) -> None:
         worktree = tmp_path / "project.worktrees" / NEXT_LEAF
-        assert fgraph(["start", "T-0002"], worktree).out == "started T-0002 of S-0002\n"
+        assert (
+            fgraph(["start", "T-0002"], worktree, **UNCHECKED).out == "started T-0002 of S-0002\n"
+        )
 
     def test_status_lists_the_next_story_started_under_the_feature(
         self, landed: Outcome, checkout: Path
     ) -> None:
-        assert fgraph(["status"], checkout).out == (
+        assert fgraph(["status"], checkout, **UNCHECKED).out == (
             "Backlog (0)\n"
             "In Progress (1)\n"
             "  F-0001  1/2 W  a feature title\n"
@@ -215,12 +194,12 @@ class TestAStoryLandedWhileTheNextOfItsStartedFeatureHasNoTask:
     @pytest.fixture
     def checkout(self, tmp_path: Path) -> Path:
         path = ready_to_land(tmp_path, (ADD_FEATURE, ADD_STORY, ADD_TASK))
-        fgraph(ADD_OTHER, path)
+        fgraph(ADD_OTHER, path, **UNCHECKED)
         return path
 
     @pytest.fixture
     def landed(self, checkout: Path) -> Outcome:
-        return fgraph(LAND, checkout)
+        return fgraph(LAND, checkout, **UNCHECKED)
 
     def test_land_names_the_next_story_not_started_and_why(
         self, landed: Outcome, checkout: Path
@@ -251,13 +230,13 @@ class TestAStoryLandedWhileAsManyWorkItemsAreStartedAsParallelStarts:
     def checkout(self, tmp_path: Path) -> Path:
         path = ready_to_land(tmp_path, TWO_STORIES)
         for argv in (ADD_ALONE, TASK_FOR_ALONE, ["start", "S-0003"]):
-            fgraph(argv, path)
-        fgraph(["config", "set", "development.parallel", "1"], path)
+            fgraph(argv, path, **UNCHECKED)
+        fgraph(["config", "set", "development.parallel", "1"], path, **UNCHECKED)
         return path
 
     @pytest.fixture
     def landed(self, checkout: Path) -> Outcome:
-        return fgraph(LAND, checkout)
+        return fgraph(LAND, checkout, **UNCHECKED)
 
     def test_land_names_the_next_story_not_started_the_key_and_the_started_story(
         self, landed: Outcome, checkout: Path
@@ -272,7 +251,7 @@ class TestAStoryLandedWhileAsManyWorkItemsAreStartedAsParallelStarts:
     def test_status_lists_the_feature_in_progress_with_no_story_started_under_it(
         self, landed: Outcome, checkout: Path
     ) -> None:
-        listed = fgraph(["status"], checkout).out.splitlines()
+        listed = fgraph(["status"], checkout, **UNCHECKED).out.splitlines()
         assert [line for line in listed if "F-0001" in line or "S-0002" in line] == [
             "  F-0001  1/2 W  a feature title"
         ]
@@ -286,7 +265,7 @@ class TestAStoryOfAStartedFeatureCompletedOnItsBranchWhileTheNextIsInBacklog:
 
     @pytest.fixture
     def refused(self, worktree: Path) -> Outcome:
-        return fgraph(["complete", "S-0001", "--commit", "abc1234"], worktree)
+        return fgraph(["complete", "S-0001", "--commit", "abc1234"], worktree, **UNCHECKED)
 
     def test_complete_exits_with_two_naming_main_and_the_work_tree_on_it(
         self, refused: Outcome, tmp_path: Path, worktree: Path
@@ -307,7 +286,7 @@ class TestAStoryOfAStartedFeatureCompletedOnItsBranchWhileTheNextIsInBacklog:
         )
 
     def test_its_landing_then_lands_it(self, refused: Outcome, tmp_path: Path) -> None:
-        assert fgraph(LAND, tmp_path / "project").status == 0
+        assert fgraph(LAND, tmp_path / "project", **UNCHECKED).status == 0
 
 
 @pytest.fixture
@@ -330,13 +309,13 @@ def on_another_branch(tmp_path: Path) -> Path:
         ["complete", "T-0001", "--commit", "abc1234"],
     )
     for argv in (*TWO_STORIES, *worked, ["config", "set", "development.enabled", "true"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, **UNCHECKED)
     git(checkout, "checkout", "--quiet", "-b", "other")
     return checkout
 
 
 def test_a_completion_on_another_branch_exits_with_two_naming_main(on_another_branch: Path) -> None:
-    refused = fgraph(["complete", "S-0001", "--commit", "abc1234"], on_another_branch)
+    refused = fgraph(["complete", "S-0001", "--commit", "abc1234"], on_another_branch, **UNCHECKED)
     assert (refused.status, refused.err.splitlines()[-1]) == (
         2,
         f"fgraph: error: S-0001 completes on main: {on_another_branch} is on other",
@@ -346,5 +325,5 @@ def test_a_completion_on_another_branch_exits_with_two_naming_main(on_another_br
 def test_a_completion_on_another_branch_starts_no_next_work_item_there(
     on_another_branch: Path,
 ) -> None:
-    fgraph(["complete", "S-0001", "--commit", "abc1234"], on_another_branch)
+    fgraph(["complete", "S-0001", "--commit", "abc1234"], on_another_branch, **UNCHECKED)
     assert git(on_another_branch, *ALL_BRANCHES) == ""

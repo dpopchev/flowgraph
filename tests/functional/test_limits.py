@@ -7,16 +7,18 @@ identity of its commits comes from the environment and no git config is read.
 """
 
 import subprocess
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import runs_on_git as runs
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -29,44 +31,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    try:
-        status = run(
-            argv,
-            cwd,
-            Path.is_dir,
-            out.append,
-            err.append,
-            open_store=open_files,
-            now=lambda: NOW,
-            open_git=open_git,
-            load_config=read_config,
-            run_check=lambda command, directory: 0,
-        )
-    except SystemExit as refused:  # argparse refuses an option it does not know, before the run
-        status = int(str(refused.code))
-    return Outcome(status, "".join(out), "".join(err))
-
-
-def runs(cwd: Path, *argvs: Sequence[str]) -> Outcome:
-    """Run each command in cwd in turn; the outcome of the last."""
-    outcomes = [fgraph(argv, cwd) for argv in argvs]
-    return outcomes[-1]
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -88,9 +52,9 @@ def make_repository(path: Path, config: str, checked: bool) -> Path:
     git(path, "commit", "--quiet", "--message", "chore: set the limits")
     check = ["--check", "make test"] if checked else []
     for number, title in enumerate(TITLES, start=1):
-        fgraph(["add", "story", title, *CRITERION], path)
+        fgraph(["add", "story", title, *CRITERION], path, **UNCHECKED)
         task = ["add", "task", "a task title", "--parent", f"S-{number:04d}"]
-        fgraph([*task, "--output", f"T-{number:04d}.txt", *check], path)
+        fgraph([*task, "--output", f"T-{number:04d}.txt", *check], path, **UNCHECKED)
     return path
 
 
@@ -109,7 +73,7 @@ def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 def by_state(tmp_path: Path) -> Path:
     """The checkout under limits.started = 1, the development off, with S-0001 started."""
     path = make_repository(tmp_path / "project", STATE_LIMIT, checked=False)
-    fgraph(["start", "S-0001"], path)
+    fgraph(["start", "S-0001"], path, **UNCHECKED)
     return path
 
 
@@ -117,8 +81,8 @@ def by_state(tmp_path: Path) -> Path:
 def by_agent(tmp_path: Path) -> Path:
     """The checkout under limits.agent = 1: S-0001 held by sonnet-a1, S-0002 by haiku-b1."""
     path = make_repository(tmp_path / "project", AGENT_LIMIT, checked=True)
-    runs(path, ["start", "S-0001", "--agent", "sonnet-a1"])
-    runs(path, ["start", "S-0002", "--agent", "haiku-b1"])
+    runs(path, ["start", "S-0001", "--agent", "sonnet-a1"], **UNCHECKED)
+    runs(path, ["start", "S-0002", "--agent", "haiku-b1"], **UNCHECKED)
     return path
 
 
@@ -131,7 +95,7 @@ def second(tmp_path: Path, by_agent: Path) -> Path:
 class TestAStartPastLimitsStartedOne:
     @pytest.fixture
     def refused(self, by_state: Path) -> Outcome:
-        return fgraph(["start", "S-0002"], by_state)
+        return fgraph(["start", "S-0002"], by_state, **UNCHECKED)
 
     def test_a_start_past_the_limit_of_the_state_exits_with_two_naming_the_limit_and_its_work_item(
         self, refused: Outcome
@@ -152,12 +116,12 @@ class TestAStartAndAHandPastLimitsAgentOne:
     def test_a_start_to_an_agent_at_its_limit_exits_with_two_naming_the_limit_and_its_work_item(
         self, by_agent: Path
     ) -> None:
-        refused = fgraph(["start", "S-0003", "--agent", "sonnet-a1"], by_agent)
+        refused = fgraph(["start", "S-0003", "--agent", "sonnet-a1"], by_agent, **UNCHECKED)
         held = "S-0003 cannot be handed to sonnet-a1: limits.agent = 1, held already: S-0001"
         assert (refused.status, refused.err.splitlines()[-1:]) == (2, [f"fgraph: error: {held}"])
 
     def test_no_branch_is_made_by_the_start_refused(self, by_agent: Path) -> None:
-        fgraph(["start", "S-0003", "--agent", "sonnet-a1"], by_agent)
+        fgraph(["start", "S-0003", "--agent", "sonnet-a1"], by_agent, **UNCHECKED)
         branches = git(by_agent, "branch", "--list", "--format=%(refname:short)", "wi/*")
         assert branches.splitlines() == [
             "wi/S-0001-raise-the-stories-fgraph",
@@ -167,12 +131,12 @@ class TestAStartAndAHandPastLimitsAgentOne:
     def test_a_hand_to_an_agent_at_its_limit_exits_with_two_naming_the_limit_and_its_work_item(
         self, second: Path
     ) -> None:
-        refused = fgraph(["hand", "S-0002", "--agent", "sonnet-a1"], second)
+        refused = fgraph(["hand", "S-0002", "--agent", "sonnet-a1"], second, **UNCHECKED)
         held = "S-0002 cannot be handed to sonnet-a1: limits.agent = 1, held already: S-0001"
         assert (refused.status, refused.err.splitlines()[-1:]) == (2, [f"fgraph: error: {held}"])
 
     def test_nothing_is_written_by_the_hand_refused(self, second: Path) -> None:
-        fgraph(["hand", "S-0002", "--agent", "sonnet-a1"], second)
+        fgraph(["hand", "S-0002", "--agent", "sonnet-a1"], second, **UNCHECKED)
         assert (git(second, "status", "--porcelain"), git(second, "log", "-1", "--format=%s")) == (
             "",
             "chore: start S-0002 in the record",

@@ -6,16 +6,17 @@ never a faked git; the identity of its commits comes from the environment, no gi
 """
 
 import subprocess
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -40,38 +41,6 @@ def task(parent: str) -> list[str]:
         *("add", "task", "a task title", "--parent", parent),
         *("--output", "an output", "--check", "make test"),
     ]
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    try:
-        status = run(
-            argv,
-            cwd,
-            Path.is_dir,
-            out.append,
-            err.append,
-            open_store=open_files,
-            now=lambda: NOW,
-            open_git=open_git,
-            load_config=read_config,
-            run_check=lambda command, directory: 0,
-        )
-    except SystemExit as refused:  # argparse refuses an option it does not know, before the run
-        status = int(str(refused.code))
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -109,7 +78,7 @@ def checkout(tmp_path: Path) -> Path:
     turn_development_on(path)
     adds = (ADD_STORY, task("S-0001"), task("S-0001"), ADD_OTHER, task("S-0002"))
     for argv in (*adds, ["start", "S-0001"]):
-        fgraph(argv, path)
+        fgraph(argv, path, **UNCHECKED)
     return path
 
 
@@ -122,7 +91,7 @@ def worktree(checkout: Path, tmp_path: Path) -> Path:
 def test_the_amend_in_the_worktree_is_one_commit_of_its_branch_holding_its_file_alone(
     worktree: Path,
 ) -> None:
-    outcome = fgraph(AMEND_SECOND, worktree)
+    outcome = fgraph(AMEND_SECOND, worktree, **UNCHECKED)
     assert (
         outcome.status,
         outcome.out,
@@ -139,7 +108,7 @@ def test_the_amend_in_the_worktree_is_one_commit_of_its_branch_holding_its_file_
 class TestTheAmendOfATaskOfAStartedWorkItemOnMain:
     @pytest.fixture
     def refused(self, checkout: Path) -> Outcome:
-        return fgraph(AMEND_SECOND, checkout)
+        return fgraph(AMEND_SECOND, checkout, **UNCHECKED)
 
     def test_it_is_refused_naming_the_worktree(self, refused: Outcome, worktree: Path) -> None:
         assert (refused.status, refused.err.splitlines()[-1:]) == (
@@ -168,7 +137,7 @@ class TestTheAmendOfATaskOfAStartedWorkItemOnMain:
 
 
 def test_the_amend_on_main_of_a_task_of_a_work_item_in_backlog_is_written(checkout: Path) -> None:
-    outcome = fgraph(AMEND_THIRD, checkout)
+    outcome = fgraph(AMEND_THIRD, checkout, **UNCHECKED)
     assert (outcome.status, outcome.out, git(checkout, "log", "-1", "--format=%s")) == (
         0,
         "amended T-0003 of S-0002\n",
@@ -179,7 +148,7 @@ def test_the_amend_on_main_of_a_task_of_a_work_item_in_backlog_is_written(checko
 def test_the_amend_in_the_worktree_of_a_task_of_another_work_item_is_refused(
     worktree: Path,
 ) -> None:
-    outcome = fgraph(AMEND_THIRD, worktree)
+    outcome = fgraph(AMEND_THIRD, worktree, **UNCHECKED)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
         [f"fgraph: error: S-0002 is not written here: the branch {BRANCH} writes S-0001 alone"],

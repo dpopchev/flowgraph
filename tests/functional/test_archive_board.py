@@ -13,13 +13,13 @@ file of the archive is opened. Run end to end through `run` on the real files in
 import subprocess
 import tomllib
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from flowgraph.cli import read_config
+from tests.functional.command import Outcome, fgraph, fgraph_on_git
 
 pytestmark = pytest.mark.functional
 
@@ -57,32 +57,11 @@ LINE = (
 NO_ID = "fgraph: error: {!r} is no Story, Upkeep, Bug, Spike or Feature id nor the name of a term"
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, git: bool = False) -> Outcome:
+def on_board(argv: Sequence[str], cwd: Path, git: bool = False) -> Outcome:
     """Run the command in cwd on its files, on the real git when git is true, else on none."""
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=open_git if git else lambda _: None,
-        now=lambda: NOW,
-        load_config=read_config,
-        make_dir=Path.mkdir,
-    )
-    return Outcome(status, "".join(out), "".join(err))
+    if git:
+        return fgraph_on_git(argv, cwd, record=False, make_dir=Path.mkdir)
+    return fgraph(argv, cwd, record=False, load_config=read_config, make_dir=Path.mkdir)
 
 
 def run_git(cwd: Path, *args: str) -> str:
@@ -134,19 +113,19 @@ def beside(tmp_path: Path) -> Path:
 @pytest.fixture
 def record(beside: Path) -> Path:
     """The project after fgraph init and the pointer set, asserting nothing."""
-    fgraph(["init"], beside)
-    fgraph(SET, beside)
+    on_board(["init"], beside)
+    on_board(SET, beside)
     return beside
 
 
 class TestThePointerToTheArchive:
     def test_a_set_of_the_key_says_what_it_set(self, beside: Path) -> None:
-        fgraph(["init"], beside)
-        outcome = fgraph(SET, beside)
+        on_board(["init"], beside)
+        outcome = on_board(SET, beside)
         assert outcome == Outcome(0, 'set archive.board = ".board"\n', "")
 
     def test_config_show_lists_the_pointer_set(self, record: Path) -> None:
-        shown = fgraph(["config", "show"], record)
+        shown = on_board(["config", "show"], record)
         assert 'archive.board = ".board"' in shown.out.splitlines()
 
     def test_config_toml_holds_the_pointer_in_its_table(self, record: Path) -> None:
@@ -154,8 +133,8 @@ class TestThePointerToTheArchive:
         assert held == {"archive": {"board": ".board"}}
 
     def test_config_show_lists_no_pointer_as_none_at_the_defaults(self, beside: Path) -> None:
-        fgraph(["init"], beside)
-        shown = fgraph(["config", "show"], beside)
+        on_board(["init"], beside)
+        shown = on_board(["config", "show"], beside)
         assert "archive.board = none" in shown.out.splitlines()
 
 
@@ -174,37 +153,37 @@ class TestAnOldIdAskedOfARecordThatPointsAtTheArchive:
     def test_show_names_the_archive_and_the_item_file_that_holds_it(
         self, record: Path, asked: str, old: str
     ) -> None:
-        outcome = fgraph(["show", asked], record)
+        outcome = on_board(["show", asked], record)
         assert (outcome.status, outcome.out, last_line(outcome)) == (2, "", said(old, record))
 
     def test_show_of_a_task_number_shows_the_task_of_the_record_it_reads_as(
         self, record: Path
     ) -> None:
-        fgraph(ADD_STORY, record)
-        fgraph(ADD_TASK, record)
-        outcome = fgraph(["show", "T-1"], record)
+        on_board(ADD_STORY, record)
+        on_board(ADD_TASK, record)
+        outcome = on_board(["show", "T-1"], record)
         assert (outcome.status, "an output" in outcome.out) == (0, True)
 
 
 class TestWhatStaysAsItWas:
     def test_status_of_a_record_with_no_item_lists_three_empty_buckets(self, beside: Path) -> None:
-        fgraph(["init"], beside)
-        shown = fgraph(["status", "--all"], beside)
+        on_board(["init"], beside)
+        shown = on_board(["status", "--all"], beside)
         assert shown.out == "Backlog (0)\nIn Progress (0)\nCompleted (0)\n"
 
     def test_a_story_added_is_the_one_item_of_the_record(self, beside: Path) -> None:
-        fgraph(["init"], beside)
-        fgraph(ADD_STORY, beside)
+        on_board(["init"], beside)
+        on_board(ADD_STORY, beside)
         assert sorted(p.name for p in (beside / ".fgraph" / "items").iterdir()) == ["S-0001.toml"]
 
     def test_with_no_pointer_an_old_work_item_id_is_refused_as_no_id(self, beside: Path) -> None:
-        fgraph(["init"], beside)
-        outcome = fgraph(["show", "W-123"], beside)
+        on_board(["init"], beside)
+        outcome = on_board(["show", "W-123"], beside)
         assert (outcome.status, last_line(outcome)) == (2, NO_ID.format("W-123"))
 
     def test_with_no_pointer_an_old_task_id_is_refused_as_read(self, beside: Path) -> None:
-        fgraph(["init"], beside)
-        outcome = fgraph(["show", "T-456"], beside)
+        on_board(["init"], beside)
+        outcome = on_board(["show", "T-456"], beside)
         named = "fgraph: error: no Task T-0456 in the record"
         assert (outcome.status, last_line(outcome)) == (2, named)
 
@@ -212,35 +191,35 @@ class TestWhatStaysAsItWas:
     def test_an_id_that_board_1_never_held_is_refused_as_no_id(
         self, record: Path, asked: str
     ) -> None:
-        outcome = fgraph(["show", asked], record)
+        outcome = on_board(["show", asked], record)
         assert last_line(outcome) == NO_ID.format(asked)
 
     def test_show_of_an_id_of_fgraph_prints_the_item(self, record: Path) -> None:
-        fgraph(ADD_STORY, record)
-        shown = fgraph(["show", "S-0001"], record)
+        on_board(ADD_STORY, record)
+        shown = on_board(["show", "S-0001"], record)
         assert shown.out.startswith("S-0001")
 
     def test_with_the_pointer_unset_an_old_id_is_refused_as_no_id(self, record: Path) -> None:
-        fgraph(["config", "unset", "archive.board"], record)
-        outcome = fgraph(["show", "W-123"], record)
+        on_board(["config", "unset", "archive.board"], record)
+        outcome = on_board(["show", "W-123"], record)
         assert last_line(outcome) == NO_ID.format("W-123")
 
     def test_every_file_of_the_old_board_keeps_its_bytes(self, beside: Path) -> None:
         before = board_bytes(beside)
-        fgraph(["init"], beside)
-        fgraph(SET, beside)
-        fgraph(ADD_STORY, beside)
-        fgraph(["show", "W-123"], beside)
-        fgraph(ADD_TASK, beside)
+        on_board(["init"], beside)
+        on_board(SET, beside)
+        on_board(ADD_STORY, beside)
+        on_board(["show", "W-123"], beside)
+        on_board(ADD_TASK, beside)
         assert board_bytes(beside) == before
 
     def test_no_commit_of_fgraph_holds_a_file_of_the_old_board(self, beside: Path) -> None:
         run_git(beside, "init", "--quiet", "--initial-branch", "main")
         run_git(beside, "add", ".board")
         run_git(beside, "commit", "--quiet", "--message", "add the board")
-        fgraph(["init"], beside, git=True)
-        fgraph(SET, beside, git=True)
-        fgraph(ADD_STORY, beside, git=True)
+        on_board(["init"], beside, git=True)
+        on_board(SET, beside, git=True)
+        on_board(ADD_STORY, beside, git=True)
         assert (
             run_git(beside, "status", "--porcelain"),
             run_git(beside, "log", "--format=%s", "--", ".board"),

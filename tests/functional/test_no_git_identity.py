@@ -6,48 +6,20 @@ the config it is given, so the test is the same on every machine.
 """
 
 import subprocess
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
 
+MAKING: Effects = {"make_dir": Path.mkdir, "remove_dir": Path.rmdir}
+
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 LINE = "fgraph: error: git has no identity to commit with: set user.name and user.email"
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd on its files and the real git, making the record through make_dir."""
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=open_git,
-        now=lambda: NOW,
-        load_config=read_config,
-        make_dir=Path.mkdir,
-        remove_dir=Path.rmdir,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 @pytest.fixture(autouse=True)
@@ -84,7 +56,7 @@ def checkout(tmp_path: Path) -> Path:
 class TestAnInitWithoutIdentity:
     @pytest.fixture
     def refused(self, checkout: Path) -> Outcome:
-        return fgraph(["init"], checkout)
+        return fgraph(["init"], checkout, record=False, **MAKING)
 
     def test_exits_with_two(self, refused: Outcome) -> None:
         assert refused.status == 2
@@ -113,6 +85,8 @@ class TestAnAddWithoutIdentity:
                 "another",
             ],
             checkout,
+            record=False,
+            **MAKING,
         )
 
     def test_exits_with_two(self, refused: Outcome) -> None:

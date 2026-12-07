@@ -16,7 +16,8 @@ from typing import Any
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run, run_gate
+from flowgraph.cli import run_gate
+from tests.functional.command import Outcome, fgraph_on_git
 
 pytestmark = pytest.mark.functional
 
@@ -35,15 +36,6 @@ IDENTITY = {
 
 
 @dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-@dataclass(frozen=True)
 class Guarded:
     """What a guard Task left, step by step, from its add to its complete."""
 
@@ -57,34 +49,15 @@ class Guarded:
     after: dict[str, Any]
 
 
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git.
+def gated(argv: Sequence[str], cwd: Path) -> Outcome:
+    """Run the command in cwd on the real git, its gate and check run by the gate.
 
-    An argument argparse refuses exits the parser, kept here as the status it exits with; a
-    directory a failed step never made runs nothing, so the steps after it run to their end.
+    An argument argparse refuses exits the parser, kept as the status it exits with; a directory a
+    failed step never made runs nothing, so the steps after it run to their end.
     """
     if not cwd.is_dir():
         return Outcome(2, "", "")
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    try:
-        status = run(
-            argv,
-            cwd,
-            Path.is_dir,
-            out.append,
-            err.append,
-            open_store=open_files,
-            now=lambda: NOW,
-            open_git=open_git,
-            load_config=read_config,
-            run_gate=run_gate,
-            run_check=run_gate,
-        )
-    except SystemExit as refused:
-        status = refused.code if isinstance(refused.code, int) else 2
-    return Outcome(status, "".join(out), "".join(err))
+    return fgraph_on_git(argv, cwd, run_gate=run_gate, run_check=run_gate)
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -102,12 +75,12 @@ def started_task(tmp_path: Path, *extra: str) -> tuple[Path, Outcome]:
     (record / "config.toml").write_text(ON, encoding="utf-8")
     git(checkout, "add", ".fgraph/config.toml")
     git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
-    fgraph(ADD_STORY, checkout)
+    gated(ADD_STORY, checkout)
     add_task = ["add", "task", "a title", "--parent", "S-0001", "--output", "changed: work.txt"]
-    added = fgraph([*add_task, "--check", "true", *extra], checkout)
-    fgraph(["start", "S-0001"], checkout)
+    added = gated([*add_task, "--check", "true", *extra], checkout)
+    gated(["start", "S-0001"], checkout)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree)
+    gated(["start", "T-0001"], worktree)
     return worktree, added
 
 
@@ -119,7 +92,7 @@ def worked(worktree: Path) -> str:
     if not worktree.is_dir():
         return ""
     (worktree / "work.txt").write_text("work\n", encoding="utf-8")
-    fgraph(["commit", "T-0001", "--message", "feat: the work"], worktree)
+    gated(["commit", "T-0001", "--message", "feat: the work"], worktree)
     return git(worktree, "rev-parse", "HEAD")
 
 
@@ -142,9 +115,9 @@ def task_table(worktree: Path) -> dict[str, Any]:
 
 def listing(worktree: Path) -> tuple[str, dict[str, Any], dict[str, Any]]:
     """The text of show S-0001, its JSON and the JSON of the brief, read in the worktree."""
-    shown = fgraph(["show", "S-0001"], worktree).out
-    shown_json = read_json(fgraph(["show", "S-0001", "--format", "json"], worktree).out)
-    briefed = read_json(fgraph(["brief", "S-0001", "--format", "json"], worktree).out)
+    shown = gated(["show", "S-0001"], worktree).out
+    shown_json = read_json(gated(["show", "S-0001", "--format", "json"], worktree).out)
+    briefed = read_json(gated(["brief", "S-0001", "--format", "json"], worktree).out)
     return shown, shown_json, briefed
 
 
@@ -166,7 +139,7 @@ def guarded(tmp_path: Path) -> Guarded:
     shown, shown_json, briefed = listing(worktree)
     before = task_table(worktree)
     sha = worked(worktree)
-    completed = fgraph(["complete", "T-0001", "--commit", sha], worktree)
+    completed = gated(["complete", "T-0001", "--commit", sha], worktree)
     return Guarded(added, shown, shown_json, briefed, before, sha, completed, task_table(worktree))
 
 
@@ -205,9 +178,9 @@ class TestATaskAddedWithGuard:
 def test_a_guard_with_no_check_is_refused_by_name(tmp_path: Path) -> None:
     checkout = tmp_path / "plain"
     checkout.mkdir()
-    fgraph(ADD_STORY, checkout)
+    gated(ADD_STORY, checkout)
     argv = ["add", "task", "a title", "--parent", "S-0001", "--output", "an output", "--guard"]
-    refused = fgraph(argv, checkout)
+    refused = gated(argv, checkout)
     said = "fgraph: error: a guard needs its check: --guard is given with --check COMMAND"
     assert (refused.status, refused.err.splitlines()[-1:]) == (2, [said])
 

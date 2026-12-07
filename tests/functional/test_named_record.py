@@ -9,13 +9,13 @@ git configuration read is the key `fgraph.record` of the scratch repository.
 
 import subprocess
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, record_named, run
+from flowgraph.cli import record_named
+from tests.functional.command import Outcome, fgraph_on_git
 
 pytestmark = pytest.mark.functional
 
@@ -50,34 +50,16 @@ IDENTITY = {
 }
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd on its files and the real git."""
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
+def naming(argv: Sequence[str], cwd: Path) -> Outcome:
+    """Run the command in cwd on its files and the real git, the record named by record_named."""
+    return fgraph_on_git(
         argv,
         cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
+        record=False,
         run_check=lambda command, directory: 0,
         make_dir=Path.mkdir,
         find_named=record_named,
     )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -117,7 +99,7 @@ def named(repository: Path) -> Path:
     record = repository / NAMED
     record.mkdir()
     (record / "config.toml").write_text("[development]\nenabled = false\n", encoding="utf-8")
-    assert fgraph(["--dir", str(record), *ADD_STORY], repository).status == 0
+    assert naming(["--dir", str(record), *ADD_STORY], repository).status == 0
     git(repository, "config", "fgraph.record", NAMED)
     return repository
 
@@ -128,8 +110,8 @@ def developed(repository: Path) -> Path:
     record = repository / NAMED
     record.mkdir()
     (record / "config.toml").write_text(DEVELOPMENT_ON, encoding="utf-8")
-    fgraph(["--dir", str(record), *ADD_STORY], repository)
-    fgraph(["--dir", str(record), *ADD_TASK], repository)
+    naming(["--dir", str(record), *ADD_STORY], repository)
+    naming(["--dir", str(record), *ADD_TASK], repository)
     git(repository, "config", "fgraph.record", NAMED)
     return repository
 
@@ -145,8 +127,8 @@ def tracked(tmp_path: Path) -> Path:
     (record / "config.toml").write_text(DEVELOPMENT_ON, encoding="utf-8")
     git(path, "add", "README.md", "docs")
     git(path, "commit", "--quiet", "--message", "first")
-    fgraph(["--dir", str(record), *ADD_STORY], path)
-    fgraph(["--dir", str(record), *ADD_TASK], path)
+    naming(["--dir", str(record), *ADD_STORY], path)
+    naming(["--dir", str(record), *ADD_TASK], path)
     git(path, "config", "fgraph.record", "docs/record")
     return path
 
@@ -159,33 +141,33 @@ def worktree(tmp_path: Path) -> Path:
 
 class TestARecordInTheFolderTheKeyNames:
     def test_status_with_no_dir_prints_what_status_of_the_folder_prints(self, named: Path) -> None:
-        by_dir = fgraph(["--dir", str(named / NAMED), "status"], named)
-        outcome = fgraph(["status"], named)
+        by_dir = naming(["--dir", str(named / NAMED), "status"], named)
+        outcome = naming(["status"], named)
         assert (outcome.status, outcome.out) == (0, by_dir.out)
 
     def test_status_from_a_subdirectory_prints_the_same(self, named: Path) -> None:
         (named / "src").mkdir()
-        by_dir = fgraph(["--dir", str(named / NAMED), "status"], named)
-        outcome = fgraph(["status"], named / "src")
+        by_dir = naming(["--dir", str(named / NAMED), "status"], named)
+        outcome = naming(["status"], named / "src")
         assert (outcome.status, outcome.out) == (0, by_dir.out)
 
     def test_the_help_names_the_folder(self, named: Path) -> None:
-        assert fgraph([], named).out.endswith(f"record: {named / NAMED}\n")
+        assert naming([], named).out.endswith(f"record: {named / NAMED}\n")
 
     def test_the_help_names_the_folder_with_a_fgraph_folder_beside_it(self, named: Path) -> None:
         (named / ".fgraph").mkdir()
-        assert fgraph([], named).out.endswith(f"record: {named / NAMED}\n")
+        assert naming([], named).out.endswith(f"record: {named / NAMED}\n")
 
     def test_show_finds_the_story(self, named: Path) -> None:
-        outcome = fgraph(["show", "S-0001"], named)
+        outcome = naming(["show", "S-0001"], named)
         assert (outcome.status, outcome.out.splitlines()[0][:6]) == (0, "S-0001")
 
     def test_add_writes_the_item_in_the_folder(self, named: Path) -> None:
-        fgraph(ADD_OTHER, named)
+        naming(ADD_OTHER, named)
         assert (named / NAMED / "items" / "S-0002.toml").is_file()
 
     def test_add_leaves_no_commit(self, named: Path) -> None:
-        outcome = fgraph(ADD_OTHER, named)
+        outcome = naming(ADD_OTHER, named)
         assert (outcome.status, git(named, "rev-list", "--count", "HEAD")) == (0, "1")
 
     def test_the_write_made_through_dir_was_not_committed(self, named: Path) -> None:
@@ -196,7 +178,7 @@ class TestARecordInTheFolderTheKeyNames:
         (named / "other" / "config.toml").write_text(
             "[development]\nenabled = false\n", encoding="utf-8"
         )
-        outcome = fgraph(["--dir", str(named / "other")], named)
+        outcome = naming(["--dir", str(named / "other")], named)
         assert outcome.out.endswith(f"record: {named / 'other'}\n")
 
 
@@ -207,7 +189,7 @@ class TestAKeyThatNamesNoDirectory:
         return repository
 
     def test_status_exits_with_two_naming_the_key_and_the_path(self, missing: Path) -> None:
-        outcome = fgraph(["status"], missing)
+        outcome = naming(["status"], missing)
         assert (outcome.status, outcome.err.splitlines()[-1]) == (
             2,
             LINE.format(missing / "missing"),
@@ -215,7 +197,7 @@ class TestAKeyThatNamesNoDirectory:
 
     def test_status_exits_with_two_though_a_fgraph_folder_is_beside_it(self, missing: Path) -> None:
         (missing / ".fgraph").mkdir()
-        outcome = fgraph(["status"], missing)
+        outcome = naming(["status"], missing)
         assert (outcome.status, outcome.err.splitlines()[-1]) == (
             2,
             LINE.format(missing / "missing"),
@@ -229,18 +211,18 @@ class TestInitWithTheKeySet:
         return repository
 
     def test_init_names_the_folder_it_makes(self, keyed: Path) -> None:
-        outcome = fgraph(["init"], keyed)
+        outcome = naming(["init"], keyed)
         assert (outcome.status, outcome.out) == (0, f"record: {keyed / NAMED}\n")
 
     def test_init_makes_the_record_in_the_folder_and_no_fgraph_folder(self, keyed: Path) -> None:
-        fgraph(["init"], keyed)
+        naming(["init"], keyed)
         assert ((keyed / NAMED / "config.toml").is_file(), (keyed / ".fgraph").exists()) == (
             True,
             False,
         )
 
     def test_init_refuses_a_folder_that_is_there(self, named: Path) -> None:
-        outcome = fgraph(["init"], named)
+        outcome = naming(["init"], named)
         assert (outcome.status, outcome.err.splitlines()[-1]) == (
             2,
             f"fgraph: error: {named / NAMED} holds a record already",
@@ -249,7 +231,7 @@ class TestInitWithTheKeySet:
 
 class TestAStartOnARecordNamedAndIgnored:
     def test_start_makes_its_branch(self, developed: Path, tmp_path: Path) -> None:
-        outcome = fgraph(["start", "S-0001"], developed)
+        outcome = naming(["start", "S-0001"], developed)
         assert (outcome.status, outcome.out) == (
             0,
             f"started S-0001\nbranch {BRANCH} in {tmp_path / WORKTREE}\n",
@@ -258,8 +240,8 @@ class TestAStartOnARecordNamedAndIgnored:
     def test_status_in_the_worktree_exits_with_two_naming_the_folder_there(
         self, developed: Path, worktree: Path
     ) -> None:
-        fgraph(["start", "S-0001"], developed)
-        outcome = fgraph(["status"], worktree)
+        naming(["start", "S-0001"], developed)
+        outcome = naming(["status"], worktree)
         assert (outcome.status, outcome.err.splitlines()[-1]) == (
             2,
             LINE.format(worktree / NAMED),
@@ -269,26 +251,26 @@ class TestAStartOnARecordNamedAndIgnored:
 class TestAStartOnARecordNamedAndTracked:
     @pytest.fixture
     def started(self, tracked: Path) -> Outcome:
-        return fgraph(["start", "S-0001"], tracked)
+        return naming(["start", "S-0001"], tracked)
 
     def test_show_reads_its_own_copy_in_the_worktree(
         self, started: Outcome, worktree: Path
     ) -> None:
-        outcome = fgraph(["show", "S-0001"], worktree)
+        outcome = naming(["show", "S-0001"], worktree)
         assert (outcome.status, outcome.out.splitlines()[0][:6]) == (0, "S-0001")
 
     def test_a_task_is_started_in_the_worktree(self, started: Outcome, worktree: Path) -> None:
-        outcome = fgraph(["start", "T-0001"], worktree)
+        outcome = naming(["start", "T-0001"], worktree)
         assert (outcome.status, outcome.out) == (0, "started T-0001 of S-0001\n")
 
 
 class TestNoKeyChangesNothing:
     def test_the_help_names_the_fgraph_folder(self, repository: Path) -> None:
         (repository / ".fgraph").mkdir()
-        assert fgraph([], repository).out.endswith(f"record: {repository / '.fgraph'}\n")
+        assert naming([], repository).out.endswith(f"record: {repository / '.fgraph'}\n")
 
     def test_no_folder_is_found_when_none_is_there(self, repository: Path) -> None:
-        outcome = fgraph(["status"], repository)
+        outcome = naming(["status"], repository)
         assert (outcome.status, outcome.err.splitlines()[-1]) == (
             2,
             f"fgraph: error: no .fgraph/ or fgraph/ in {repository}"
@@ -298,4 +280,4 @@ class TestNoKeyChangesNothing:
     def test_the_help_names_the_fgraph_folder_outside_a_work_tree(self, tmp_path: Path) -> None:
         plain = tmp_path / "plain"
         (plain / ".fgraph").mkdir(parents=True)
-        assert fgraph([], plain).out.endswith(f"record: {plain / '.fgraph'}\n")
+        assert naming([], plain).out.endswith(f"record: {plain / '.fgraph'}\n")

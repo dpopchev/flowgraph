@@ -6,16 +6,17 @@ git; the identity of its commits comes from the environment and no git config is
 """
 
 import subprocess
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -39,35 +40,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -104,17 +76,17 @@ def checkout(tmp_path: Path) -> Path:
     git(path, "init", "--quiet", "--initial-branch", "main")
     turn_development_on(path)
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, path)
+        fgraph(argv, path, **UNCHECKED)
     return path
 
 
 class TestAStoryWithItsTaskCompletedInItsWorktree:
     @pytest.fixture
     def shown(self, checkout: Path, tmp_path: Path) -> Outcome:
-        fgraph(["start", "T-0001"], tmp_path / WORKTREE)
+        fgraph(["start", "T-0001"], tmp_path / WORKTREE, **UNCHECKED)
         sha = git(tmp_path / WORKTREE, "rev-parse", "--short", "HEAD")
-        fgraph(["complete", "T-0001", "--commit", sha], tmp_path / WORKTREE)
-        return fgraph(["show", "S-0001"], checkout)
+        fgraph(["complete", "T-0001", "--commit", sha], tmp_path / WORKTREE, **UNCHECKED)
+        return fgraph(["show", "S-0001"], checkout, **UNCHECKED)
 
     def test_show_on_main_exits_with_zero(self, shown: Outcome) -> None:
         assert shown.status == 0

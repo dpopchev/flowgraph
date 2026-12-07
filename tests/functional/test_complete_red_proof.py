@@ -8,16 +8,19 @@ commits and merges of main do not move it; a Task added with --guard is the way 
 """
 
 import subprocess
-from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run, run_gate
+from flowgraph.cli import run_gate
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+GATED: Effects = {"run_gate": run_gate, "run_check": run_gate}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -35,15 +38,6 @@ WAY_OUT = "if it is a guard, remove T-0001 and add it again with fgraph add task
 
 
 @dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-@dataclass(frozen=True)
 class Refused:
     """A complete of T-0001 at its first work commit: the worktree, that commit, HEAD and it."""
 
@@ -51,27 +45,6 @@ class Refused:
     first: str
     before: str
     refused: Outcome
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_gate=run_gate,
-        run_check=run_gate,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -92,23 +65,23 @@ def started_task(tmp_path: Path, check: str, *extra: str) -> Path:
     add_task = ["add", "task", "a title", "--parent", "S-0001"]
     add_task += ["--output", "changed: work.txt more.txt", "--check", check, *extra]
     for argv in (ADD_STORY, add_task, ["start", "S-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, **GATED)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree)
+    fgraph(["start", "T-0001"], worktree, **GATED)
     return worktree
 
 
 def worked(worktree: Path, name: str) -> str:
     """Write the file and commit it through fgraph, citing T-0001; the sha of that commit."""
     (worktree / name).write_text(f"{name}\n", encoding="utf-8")
-    committed = fgraph(["commit", "T-0001", "--message", f"feat: {name}"], worktree)
+    committed = fgraph(["commit", "T-0001", "--message", f"feat: {name}"], worktree, **GATED)
     assert committed.status == 0, committed.err
     return git(worktree, "rev-parse", "HEAD")
 
 
 def complete(worktree: Path, task: str, sha: str) -> Outcome:
     """Complete the Task in the worktree at the commit."""
-    return fgraph(["complete", task, "--commit", sha], worktree)
+    return fgraph(["complete", task, "--commit", sha], worktree, **GATED)
 
 
 def worktrees(cwd: Path) -> int:
@@ -146,7 +119,7 @@ class TestATaskWhoseCheckHeldBeforeItsFirstWorkCommit:
         assert (held.refused.status, held.refused.err.splitlines()[-1:]) == (2, [said])
 
     def test_the_task_stays_started(self, held: Refused) -> None:
-        assert f"  S-0001  0/1 T  {TITLE}\n" in fgraph(["status"], held.worktree).out
+        assert f"  S-0001  0/1 T  {TITLE}\n" in fgraph(["status"], held.worktree, **GATED).out
 
     def test_nothing_is_written(self, held: Refused) -> None:
         assert git(held.worktree, "rev-parse", "HEAD") == held.before
@@ -158,10 +131,10 @@ class TestATaskWhoseCheckHeldBeforeItsFirstWorkCommit:
 def test_the_way_out_completes(tmp_path: Path) -> None:
     worktree = started_task(tmp_path, "true")
     first = worked(worktree, "work.txt")
-    fgraph(["remove", "T-0001", "--reason", "its check cannot fail"], worktree)
+    fgraph(["remove", "T-0001", "--reason", "its check cannot fail"], worktree, **GATED)
     add_guard = ["add", "task", "a guard", "--parent", "S-0001", "--output", "changed: work.txt"]
-    fgraph([*add_guard, "--check", "true", "--guard"], worktree)
-    fgraph(["start", "T-0002"], worktree)
+    fgraph([*add_guard, "--check", "true", "--guard"], worktree, **GATED)
+    fgraph(["start", "T-0002"], worktree, **GATED)
     assert complete(worktree, "T-0002", first).status == 0
 
 
@@ -174,7 +147,7 @@ def test_a_guard_whose_check_held_completes(tmp_path: Path) -> None:
 def test_a_check_green_at_its_first_work_commit_completes_at_a_later_one(tmp_path: Path) -> None:
     worktree = started_task(tmp_path, "test -f work.txt")
     worked(worktree, "work.txt")
-    fgraph(["note", "T-0001", "--progress", "red: no work.txt"], worktree)
+    fgraph(["note", "T-0001", "--progress", "red: no work.txt"], worktree, **GATED)
     checkout = tmp_path / "project"
     (checkout / "main.txt").write_text("main\n", encoding="utf-8")
     git(checkout, "add", "main.txt")

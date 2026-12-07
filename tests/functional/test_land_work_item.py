@@ -5,16 +5,17 @@ git; the identity of its commits comes from the environment and no git config is
 """
 
 import subprocess
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -42,35 +43,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -110,9 +82,9 @@ def started(tmp_path: Path) -> Path:
     git(checkout, "add", ".fgraph/config.toml")
     git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, **UNCHECKED)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree)
+    fgraph(["start", "T-0001"], worktree, **UNCHECKED)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
     git(worktree, "add", "work.txt")
     git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
@@ -123,14 +95,18 @@ def started(tmp_path: Path) -> Path:
 def ready(started: Path, tmp_path: Path) -> Path:
     """The checkout of main, every Task of the started Story completed on its worktree branch."""
     worktree = tmp_path / WORKTREE
-    fgraph(["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")], worktree)
+    fgraph(
+        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
+        worktree,
+        **UNCHECKED,
+    )
     return started
 
 
 class TestAStoryLandedInTheCheckoutOfMain:
     @pytest.fixture
     def landed(self, ready: Path) -> Outcome:
-        return fgraph(LAND, ready)
+        return fgraph(LAND, ready, **UNCHECKED)
 
     def test_land_exits_with_zero(self, landed: Outcome) -> None:
         assert landed.status == 0
@@ -143,7 +119,7 @@ class TestAStoryLandedInTheCheckoutOfMain:
         self, landed: Outcome, ready: Path
     ) -> None:
         merge = git(ready, "rev-parse", "--short", "HEAD~1")
-        assert fgraph(["status"], ready).out == (
+        assert fgraph(["status"], ready, **UNCHECKED).out == (
             f"Backlog (0)\nIn Progress (0)\nCompleted (1)\n  S-0001  {merge}  {TITLE}\n"
         )
 
@@ -180,7 +156,7 @@ class TestALandWithATaskNotCompleted:
     @pytest.fixture
     def refused(self, started: Path) -> tuple[Outcome, str]:
         before = git(started, "rev-parse", "HEAD")
-        return fgraph(LAND, started), before
+        return fgraph(LAND, started, **UNCHECKED), before
 
     def test_land_exits_with_two(self, refused: tuple[Outcome, str]) -> None:
         assert refused[0].status == 2
@@ -203,7 +179,7 @@ class TestALandWithATaskNotCompleted:
 def test_a_land_in_a_checkout_that_is_not_on_main_exits_with_two_and_names_it(
     ready: Path, tmp_path: Path
 ) -> None:
-    outcome = fgraph(LAND, tmp_path / WORKTREE)
+    outcome = fgraph(LAND, tmp_path / WORKTREE, **UNCHECKED)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
         [f"fgraph: error: S-0001 lands on main: {tmp_path / WORKTREE} is on {BRANCH}"],
@@ -211,8 +187,8 @@ def test_a_land_in_a_checkout_that_is_not_on_main_exits_with_two_and_names_it(
 
 
 def test_a_land_of_a_story_without_a_branch_exits_with_two_and_names_it(ready: Path) -> None:
-    fgraph(ADD_OTHER, ready)
-    outcome = fgraph(["land", "S-0002", "--message", "feat: land another"], ready)
+    fgraph(ADD_OTHER, ready, **UNCHECKED)
+    outcome = fgraph(["land", "S-0002", "--message", "feat: land another"], ready, **UNCHECKED)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
         ["fgraph: error: S-0002 has no branch wi/S-0002-* to land"],
@@ -223,8 +199,8 @@ def test_a_land_outside_a_git_work_tree_exits_with_two_and_names_the_record(
     tmp_path: Path,
 ) -> None:
     enable_development(tmp_path)
-    fgraph(ADD_STORY, tmp_path)
-    outcome = fgraph(LAND, tmp_path)
+    fgraph(ADD_STORY, tmp_path, **UNCHECKED)
+    outcome = fgraph(LAND, tmp_path, **UNCHECKED)
     record = tmp_path / ".fgraph"
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
@@ -233,7 +209,7 @@ def test_a_land_outside_a_git_work_tree_exits_with_two_and_names_the_record(
 
 
 def test_a_land_of_a_task_exits_with_two(ready: Path) -> None:
-    outcome = fgraph(["land", "T-0001", "--message", "feat: land a Task"], ready)
+    outcome = fgraph(["land", "T-0001", "--message", "feat: land a Task"], ready, **UNCHECKED)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
         ["fgraph: error: 'T-0001' is no Story, Upkeep, Bug or Spike id"],

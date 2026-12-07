@@ -6,16 +6,17 @@ environment and no git config of the machine is read.
 """
 
 import subprocess
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -35,34 +36,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -107,13 +80,18 @@ def ready(tmp_path: Path, origin: Path, delivery: str, development: str) -> Path
     git(checkout, "remote", "add", "origin", str(origin))
     git(checkout, "push", "--quiet", "--set-upstream", "origin", "main")
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, record=False, **UNCHECKED)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree)
+    fgraph(["start", "T-0001"], worktree, record=False, **UNCHECKED)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
     git(worktree, "add", "work.txt")
     git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")], worktree)
+    fgraph(
+        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
+        worktree,
+        record=False,
+        **UNCHECKED,
+    )
     return checkout
 
 
@@ -122,9 +100,9 @@ def taken_up(tmp_path: Path, origin: Path) -> Outcome:
     """The squash landing refused at its push, then taken up once the origin is back, no sync."""
     checkout = ready(tmp_path, origin, PUSH, SQUASH)
     git(checkout, "remote", "set-url", "origin", str(tmp_path / "gone.git"))
-    fgraph(LAND, checkout)
+    fgraph(LAND, checkout, record=False, **UNCHECKED)
     git(checkout, "remote", "set-url", "origin", str(origin))
-    return fgraph(LAND, checkout)
+    return fgraph(LAND, checkout, record=False, **UNCHECKED)
 
 
 def test_a_squash_landing_taken_up_exits_with_zero(taken_up: Outcome) -> None:
@@ -134,7 +112,7 @@ def test_a_squash_landing_taken_up_exits_with_zero(taken_up: Outcome) -> None:
 def test_a_squash_landing_taken_up_shows_the_story_under_completed(
     tmp_path: Path, origin: Path, taken_up: Outcome
 ) -> None:
-    shown = fgraph(["show", "S-0001"], tmp_path / "project").out
+    shown = fgraph(["show", "S-0001"], tmp_path / "project", record=False, **UNCHECKED).out
     assert "bucket       completed" in shown
 
 
@@ -151,5 +129,5 @@ def test_a_squash_landing_is_refused_naming_sync_when_main_changed_another_file(
     (checkout / "notes.txt").write_text("main changed a file of its own\n", encoding="utf-8")
     git(checkout, "add", "notes.txt")
     git(checkout, "commit", "--quiet", "--message", "docs: change notes")
-    refused = fgraph(LAND, checkout)
+    refused = fgraph(LAND, checkout, record=False, **UNCHECKED)
     assert (refused.status, "fgraph sync" in refused.err) == (2, True)

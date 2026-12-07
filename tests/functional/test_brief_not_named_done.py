@@ -6,13 +6,12 @@ git; the identity of its commits comes from the environment and no git config is
 
 import subprocess
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Outcome, fgraph_on_git
 
 pytestmark = pytest.mark.functional
 
@@ -30,36 +29,9 @@ IDENTITY = {
 }
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    try:
-        status = run(
-            argv,
-            cwd,
-            Path.is_dir,
-            out.append,
-            err.append,
-            open_store=open_files,
-            now=lambda: NOW,
-            open_git=open_git,
-            load_config=read_config,
-            run_check=shell_check,
-        )
-    except SystemExit as refused:  # argparse refuses an option it does not know, before the run
-        status = int(str(refused.code))
-    return Outcome(status, "".join(out), "".join(err))
+def checking(argv: Sequence[str], cwd: Path) -> Outcome:
+    """Run the command in cwd on its files and the real git, the check run by shell_check."""
+    return fgraph_on_git(argv, cwd, run_check=shell_check)
 
 
 def shell_check(command: str, directory: Path) -> int:
@@ -89,25 +61,25 @@ def worktree_of(tmp_path: Path, outputs: Sequence[str]) -> Path:
     (record / "config.toml").write_text(ON, encoding="utf-8")
     git(checkout, "add", ".fgraph/config.toml")
     git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
-    fgraph(ADD_STORY, checkout)
+    checking(ADD_STORY, checkout)
     for output in outputs:
         task = ["add", "task", "a title", "--parent", "S-0001", "--output", output]
-        fgraph([*task, "--check", f"test -e {output.removeprefix('changed: ')}"], checkout)
-    fgraph(["start", "S-0001"], checkout)
+        checking([*task, "--check", f"test -e {output.removeprefix('changed: ')}"], checkout)
+    checking(["start", "S-0001"], checkout)
     return tmp_path / WORKTREE
 
 
 def completed(worktree: Path, task: str, *names: str) -> None:
     """Start the Task, write and commit its files through fgraph, complete it at that commit."""
-    fgraph(["start", task], worktree)
+    checking(["start", task], worktree)
     write(worktree, *names)
-    committed = fgraph(["commit", task, "--message", "feat: add the output"], worktree)
-    fgraph(["complete", task, "--commit", committed.out.split()[-1]], worktree)
+    committed = checking(["commit", task, "--message", "feat: add the output"], worktree)
+    checking(["complete", task, "--commit", committed.out.split()[-1]], worktree)
 
 
 def not_named(cwd: Path) -> Outcome:
     """The outcome of fgraph brief S-0001 --not-named, run in cwd."""
-    return fgraph(["brief", "S-0001", "--not-named"], cwd)
+    return checking(["brief", "S-0001", "--not-named"], cwd)
 
 
 @pytest.fixture(autouse=True)

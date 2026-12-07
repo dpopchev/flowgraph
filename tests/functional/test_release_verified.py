@@ -8,15 +8,17 @@ commits and its tags comes from the environment and no git config of the machine
 
 import subprocess
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -35,34 +37,6 @@ IDENTITY = {
 NOT_VERIFIED = "fgraph: error: {} not verified{}: no release -- run fgraph verify on each first"
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
-
-
 def git(cwd: Path, *args: str) -> str:
     """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
     done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
@@ -77,18 +51,29 @@ def succeeded(outcome: Outcome) -> Outcome:
 
 def land(checkout: Path, add: Sequence[str], *closing: str) -> None:
     """Add one work item and a Task, start, work and land it, and ask no answer of verify."""
-    item = succeeded(fgraph(add, checkout)).out.split()[1]
+    item = succeeded(fgraph(add, checkout, record=False, **UNCHECKED)).out.split()[1]
     add_task = ["add", "task", "a task title", "--parent", item, "--output", f"{item}.txt"]
-    task = succeeded(fgraph([*add_task, "--check", "make test"], checkout)).out.split()[1]
-    started = succeeded(fgraph(["start", item], checkout)).out.splitlines()[-1]
+    task = succeeded(
+        fgraph([*add_task, "--check", "make test"], checkout, record=False, **UNCHECKED)
+    ).out.split()[1]
+    started = succeeded(
+        fgraph(["start", item], checkout, record=False, **UNCHECKED)
+    ).out.splitlines()[-1]
     worktree = Path(started.split(" in ", 1)[1])
-    succeeded(fgraph(["start", task], worktree))
+    succeeded(fgraph(["start", task], worktree, record=False, **UNCHECKED))
     (worktree / f"{item}.txt").write_text(f"the work of {item}\n", encoding="utf-8")
     git(worktree, "add", f"{item}.txt")
     git(worktree, "commit", "--quiet", "--message", f"feat: do the work of {item}")
     commit = git(worktree, "rev-parse", "HEAD")
-    succeeded(fgraph(["complete", task, "--commit", commit], worktree))
-    succeeded(fgraph(["land", item, "--message", f"feat: land {item}", *closing], checkout))
+    succeeded(fgraph(["complete", task, "--commit", commit], worktree, record=False, **UNCHECKED))
+    succeeded(
+        fgraph(
+            ["land", item, "--message", f"feat: land {item}", *closing],
+            checkout,
+            record=False,
+            **UNCHECKED,
+        )
+    )
 
 
 def tags(checkout: Path) -> str:
@@ -132,7 +117,7 @@ class TestAReleaseWhileAStoryCompletedSinceTheLastTagIsNotVerified:
     @pytest.fixture
     def refused(self, tagged: Path) -> Outcome:
         land(tagged, ADD_STORY)
-        return fgraph(["release"], tagged)
+        return fgraph(["release"], tagged, record=False, **UNCHECKED)
 
     def test_the_release_exits_with_two_naming_the_story(self, refused: Outcome) -> None:
         last = refused.err.splitlines()[-1] if refused.err else ""
@@ -144,14 +129,16 @@ class TestAReleaseWhileAStoryCompletedSinceTheLastTagIsNotVerified:
     def test_the_release_run_again_after_the_answer_tags_the_next_minor(
         self, refused: Outcome, tagged: Path
     ) -> None:
-        succeeded(fgraph(["verify", "S-0001", "--yes", "it holds"], tagged))
-        again = fgraph(["release"], tagged)
+        succeeded(
+            fgraph(["verify", "S-0001", "--yes", "it holds"], tagged, record=False, **UNCHECKED)
+        )
+        again = fgraph(["release"], tagged, record=False, **UNCHECKED)
         assert (again.status, tags(tagged)) == (0, "v0.1.0\nv0.2.0")
 
 
 def test_a_bug_completed_since_the_last_tag_is_asked_as_a_story_is(tagged: Path) -> None:
     land(tagged, ADD_BUG)
-    refused = fgraph(["release"], tagged)
+    refused = fgraph(["release"], tagged, record=False, **UNCHECKED)
     last = refused.err.splitlines()[-1] if refused.err else ""
     assert (refused.status, last) == (2, NOT_VERIFIED.format("B-0001", " since v0.1.0"))
 
@@ -159,28 +146,28 @@ def test_a_bug_completed_since_the_last_tag_is_asked_as_a_story_is(tagged: Path)
 def test_a_story_and_an_upkeep_are_both_named_on_the_one_line(tagged: Path) -> None:
     land(tagged, ADD_STORY)
     land(tagged, ADD_UPKEEP)
-    refused = fgraph(["release"], tagged)
+    refused = fgraph(["release"], tagged, record=False, **UNCHECKED)
     last = refused.err.splitlines()[-1] if refused.err else ""
     assert (refused.status, last) == (2, NOT_VERIFIED.format("S-0001, U-0001", " since v0.1.0"))
 
 
 def test_with_no_tag_the_line_reads_without_since(untagged: Path) -> None:
     land(untagged, ADD_STORY)
-    refused = fgraph(["release"], untagged)
+    refused = fgraph(["release"], untagged, record=False, **UNCHECKED)
     last = refused.err.splitlines()[-1] if refused.err else ""
     assert (refused.status, last) == (2, NOT_VERIFIED.format("S-0001", ""))
 
 
 def test_a_no_is_an_answer_and_the_release_tags(tagged: Path) -> None:
     land(tagged, ADD_STORY)
-    succeeded(fgraph(["verify", "S-0001", "--no", "it fails"], tagged))
-    released = fgraph(["release"], tagged)
+    succeeded(fgraph(["verify", "S-0001", "--no", "it fails"], tagged, record=False, **UNCHECKED))
+    released = fgraph(["release"], tagged, record=False, **UNCHECKED)
     assert (released.status, tags(tagged)) == (0, "v0.1.0\nv0.2.0")
 
 
 def test_a_spike_closes_on_its_own_answer_and_the_release_tags(tagged: Path) -> None:
     land(tagged, ADD_SPIKE, *CLOSING_SPIKE)
-    released = fgraph(["release"], tagged)
+    released = fgraph(["release"], tagged, record=False, **UNCHECKED)
     assert (released.status, tags(tagged)) == (0, "v0.1.0\nv0.1.1")
 
 

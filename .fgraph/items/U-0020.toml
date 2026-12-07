@@ -24,6 +24,11 @@ depends_on = [
 ]
 filed_during = "U-0016"
 
+[verified]
+answer = "yes"
+text = "make check on main at bd6ae4c1 (the landing 69171a6b plus one commit of the record; main holds no change outside .fgraph since 69171a6b): exit 0, 7446 passed in 1557.21s. By the report of subagent haiku-u0020: pytest collects 2951 tests in tests/functional, the same count as before; 0 files tests/functional/test_*.py match def fgraph, def runs or class Outcome. One alias is left, fgraph = on_store at tests/functional/test_write_refused.py line 37, a wrapper over the fgraph of tests/functional/command.py; filed as U-0083."
+on = 2026-12-07 16:05:58+00:00
+
 [criterion]
 given = "main, where 29 test files of tests/functional define fgraph, runs or the class Outcome -- 14 that define only the class Outcome, 15 on a fake store, a process or an Outcome of another shape -- and tests/functional/command.py holds the run on the files of a record, at a time and on the real git"
 when = "make check runs"

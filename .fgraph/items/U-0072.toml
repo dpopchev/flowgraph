@@ -10,9 +10,6 @@ complexity = "low"
 created = 2026-12-05 17:19:47+00:00
 started = 2026-12-07 19:44:48+00:00
 agent = "haiku-u0072"
-progress = [
-    { text = "red: exit 1", noted = 2026-12-07 19:45:42+00:00, task = "T-1180" },
-]
 filed_during = "S-0202"
 
 [criterion]
@@ -39,3 +36,13 @@ noted = 2026-12-07 20:01:01+00:00
 kind = "deviation"
 text = "T-1180: the developer decided on 2026-12-07 (reword) that the first line of status and any one line of a frame start with 'Backlog (', in two tests; its description says so, its check does not change, and its output, which fgraph keeps as it was once started, is read with the same change"
 noted = 2026-12-07 20:01:16+00:00
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-07 19:45:42+00:00
+task = "T-1180"
+
+[[progress]]
+text = "red: exit 1 (before the reworded edit, check unchanged)"
+noted = 2026-12-07 20:01:46+00:00
+task = "T-1180"

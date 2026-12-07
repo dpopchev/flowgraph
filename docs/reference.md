@@ -503,7 +503,7 @@ The tool add_task takes guard, true for a Task whose check is meant to pass on i
 A session closes and configures a record with no shell: release tags the head of main with its next
 version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the
 configuration and config_set sets one key, each called on main.
-config_set refuses development.approver, development.gate, delivery.push and delivery.bump, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
+config_set refuses development.approver, development.gate, delivery.push, delivery.bump and delivery.install, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
 An agent reads and relates the terms of the record through the tools terms and relate: terms gives
 the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, on main
 alone; a term itself is added with the tool add_term.
@@ -1424,6 +1424,39 @@ fgraph release
 The tag a landing makes under `[delivery] tag` is not bumped: it bumps no
 version in a file of the project, whatever `bump` holds.
 
+`[delivery] install` is one command line, with no default: left out, a landing
+and a release end as they did before the key. When it is set, each ends by
+running the command through the shell at the top of the work tree of `main`,
+last: a landing once its work item is completed and its worktree removed, a
+release once its tag is made and, under `push = true`, pushed. On a pass the
+output ends with `installed: COMMAND passed`. A command that exits with another
+status than 0 is said loudly, on the error output, and undoes nothing: the
+landing or the tag stands, the output keeps its lines, and the command exits 2.
+A landing that passes keeps the line `installed: COMMAND` as a progress line of
+the landed work item, which `fgraph show` lists under Progress, and commits it
+as `chore: note the install of S-0001` before the last push of `main`, so that
+push carries it; a release keeps no line, since it holds many work items. A
+landing through a pull request that only publishes its branch runs no install.
+The key holds a command, so it is the developer's to set: `config_set` of the
+tools refuses it, as it refuses `delivery.bump`.
+
+```toml
+[delivery]
+install = "make install"
+```
+
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# landed S-0001 at 3becb1b2c8e4d0a7f1d9a3b5c7e9f1a2b4c6d8e0
+# installed: make install passed
+```
+
+```sh
+fgraph release
+# tagged v0.2.0 at 3becb1b
+# installed: make install passed
+```
+
 The delivery tags `main` at a landing when the record says so:
 
 ```toml
@@ -1544,6 +1577,7 @@ fgraph config show
 # delivery.push = false
 # delivery.tag = "none"
 # delivery.bump = none
+# delivery.install = none
 # limits.started = none
 # limits.agent = none
 # archive.board = none
@@ -1619,6 +1653,7 @@ fgraph config show
 # delivery.push = false
 # delivery.tag = "none"
 # delivery.bump = none
+# delivery.install = none
 # limits.started = none
 # limits.agent = none
 # archive.board = none
@@ -1646,6 +1681,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `delivery.push`        | `true` or `false`                                          | `fgraph config set delivery.push true`            |
 | `delivery.tag`         | `feature-close`, `close` or `none`                         | `fgraph config set delivery.tag close`            |
 | `delivery.bump`        | a command line that holds `{version}`                      | `fgraph config set delivery.bump "make bump V={version}"` |
+| `delivery.install`     | a command line                                             | `fgraph config set delivery.install "make install"` |
 | `limits.started`       | a whole number of 1 or more                                | `fgraph config set limits.started 2`              |
 | `limits.agent`         | a whole number of 1 or more                                | `fgraph config set limits.agent 1`                |
 | `archive.board`        | the path of the `.board/` of board 1                       | `fgraph config set archive.board .board`          |

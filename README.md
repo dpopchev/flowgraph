@@ -29,8 +29,12 @@ completing an item names the commit that holds its work, and `fgraph land`
 lands it. `fgraph release` tags `main` with its next `v*` version, from the
 work completed since the last one; with `delivery.bump` set to a command that
 takes `{version}`, it runs the command and commits what it changed first, so
-the tag sits on the commit that names the version. `fgraph config` shows the configuration
-and sets a key of it. A work item, and a Feature, keeps the findings,
+the tag sits on the commit that names the version. With `delivery.install` set
+to a command, a landing and a release each end by running it, and a failure
+undoes neither. `fgraph config` shows the configuration
+and sets a key of it. `config_set` of the tools refuses the held keys
+(`development.approver`, `development.gate`, `delivery.push`, `delivery.bump`
+and `delivery.install`). A work item, and a Feature, keeps the findings,
 decisions and deviations noted on it with `fgraph note`, in any state, and
 `fgraph show` lists them; a work item and a Task of it also take a progress
 line, where the work stands, which `fgraph show` lists too. `fgraph knowledge` lists the lines of the whole

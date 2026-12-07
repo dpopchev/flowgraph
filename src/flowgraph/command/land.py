@@ -13,6 +13,9 @@ is pushed, with nothing written; run again once main holds the branch, the landi
 
 `[development] gate` names one command a landing runs while that merge is held, once the work
 item is checked to complete: a gate that fails drops the merge, so main is where it was.
+`[delivery] install` ends a landing: its command is run once the work item is completed
+(`flowgraph.command.land_install`), before the last push of main, so that push carries the
+progress line a pass leaves on the work item. A failing install undoes nothing.
 
 `[delivery] push` pushes main to the branch it tracks twice: right after the merge, before
 anything of the record is written, and again as the last step of the landing, to carry the write
@@ -34,6 +37,7 @@ from pathlib import Path
 
 from flowgraph import work_item
 from flowgraph.command.complete import completed_with
+from flowgraph.command.land_install import installed_at_end
 from flowgraph.command.react import reacted
 from flowgraph.criterion import Decision, make_commit, run_line
 from flowgraph.development import delivery
@@ -183,6 +187,9 @@ def land_item(
     pull request, while main lacks the branch, the merge held is checked and dropped, the branch
     is pushed to the remote main tracks and the pull request to open is named, with nothing
     merged, written or removed. Run once main holds the branch, it lands as one taken up.
+    The install of the delivery, when it names one, is run through run_gate before the last push of
+    main, once the work item is completed and its worktree removed: its line ends the output, a
+    failure leaves the landing whole with the status 2 and a warning.
     """
     item_id = parse_work_item_id_of_any_kind(item)
     text = work_item_id_text(item_id)
@@ -237,6 +244,7 @@ def land_item(
     said = f"landed {text} at {sha}\n{run}{with_it}"
     if written.branch is not None:
         said += branch_started(written.branch, work_tree)
+    installed = installed_at_end(text, work_tree, run_gate, store, now, record, config)
     if config.delivery.push:
         delivery.pushed(text, sha, work_tree)
-    return Said(said + at_merge)
+    return replace(installed, out=said + at_merge + installed.out)

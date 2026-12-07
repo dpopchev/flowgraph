@@ -1,0 +1,43 @@
+"""The dotted names of the keys of the configuration, as a refusal and a listing name them.
+
+Split from `flowgraph.record.config`, which offers each under its name.
+"""
+
+# The key that turns the development on, as a refusal names it.
+DEVELOPMENT_ENABLED = "development.enabled"
+
+# The key that names the command a landing runs before main moves, as a refusal names it.
+DEVELOPMENT_GATE = "development.gate"
+
+# The key that says how a landing merges, as a refusal names it.
+DEVELOPMENT_MERGE = "development.merge"
+
+# The key that limits the work items started at once, as a refusal names it.
+DEVELOPMENT_PARALLEL = "development.parallel"
+
+# The key that names who drives the development, as a refusal names it.
+DEVELOPMENT_DRIVER = "development.driver"
+
+# The key that says where a work item is developed, as a refusal names it.
+DEVELOPMENT_MODE = "development.mode"
+
+# The key that sets the age a branch passes before status says so, as a refusal names it.
+DEVELOPMENT_BRANCH_MAX = "development.branch_max"
+
+# The key that names who approves a landing, as a refusal names it.
+DEVELOPMENT_APPROVER = "development.approver"
+
+# The key that turns the commits of the record off, as a refusal names it.
+GIT_COMMIT = "git.commit"
+
+# The key that pushes main once a landing is whole.
+DELIVERY_PUSH = "delivery.push"
+
+# The key that tags main at the close of a Feature or, under close, of a work item alone.
+DELIVERY_TAG = "delivery.tag"
+
+# The key of the command a release runs, with its version, before it tags main.
+DELIVERY_BUMP = "delivery.bump"
+
+# The key of the command a delivery runs last: a landing after its merge, a release after its tag.
+DELIVERY_INSTALL = "delivery.install"

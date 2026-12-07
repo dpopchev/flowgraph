@@ -109,6 +109,25 @@ Bumping = BumpedBy | NotBumped
 
 
 @dataclass(frozen=True)
+class InstalledBy:
+    """The install a delivery ends by: one command line, run through the shell."""
+
+    command: str
+
+
+@dataclass(frozen=True)
+class NotInstalled:
+    """No install after a delivery: a value of the install, not a missing one."""
+
+
+# The one value of no install.
+NOT_INSTALLED = NotInstalled()
+
+# What a landing and a release end by running: that command, or nothing.
+Installing = InstalledBy | NotInstalled
+
+
+@dataclass(frozen=True)
 class MaxDays:
     """The most days the branch of a work item lives before status says so: 1 or more."""
 
@@ -179,10 +198,13 @@ class Delivery:
 
     Main pushed, or not; and main tagged with its next version at the close its `tag` names: a
     Feature, a work item that stands alone too, or never. A step of a landing, so it says
-    nothing while the development is off. The `bump` is a step of a release, not of a landing.
+    nothing while the development is off. The `bump` is a step of a release, not of a landing;
+    the `install` ends both.
     """
 
     push: bool
     tag: TagAt
     # The command a release runs, with the version, before it tags; keyword-only, off by default.
     bump: Bumping = field(default=NOT_BUMPED, kw_only=True)
+    # The command a landing and a release end by running; keyword-only, off by default.
+    install: Installing = field(default=NOT_INSTALLED, kw_only=True)

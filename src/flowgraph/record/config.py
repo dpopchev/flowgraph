@@ -16,7 +16,8 @@ refused. `[development] branch_max` is an age in whole days, `1d`, with no defau
 age is said. `[development] approver` names who approves a landing: `agent` unless it names
 `developer`, whose landing waits for the developer (`fgraph land --approved`).
 `[delivery] bump` is the command line a release runs, with `{version}` put in place, before it
-tags; it has no default, so left out a release bumps nothing.
+tags; it has no default, so left out a release bumps nothing. `[delivery] install` is the command
+line a landing and a release end by running; it has no default either.
 `[delivery] push = true` pushes main once a landing is whole; it is false by
 default. `[delivery] tag` tags main with its version at `feature-close`, `close` (a work item
 alone too) or never, `none`, the default. `[archive] board` is the path of the `.board/` of
@@ -35,6 +36,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
+import flowgraph.record.config_key as config_key
 from flowgraph.record.archive import Archive, make_archive
 from flowgraph.record.config_file import ConfigFile
 from flowgraph.record.config_refusal import refusal
@@ -42,6 +44,7 @@ from flowgraph.record.config_text import settings_text
 from flowgraph.record.layers import (
     NO_MAX,
     NOT_BUMPED,
+    NOT_INSTALLED,
     UNGATED,
     UNLIMITED,
     BumpedBy,
@@ -49,6 +52,7 @@ from flowgraph.record.layers import (
     Development,
     Gated,
     Git,
+    InstalledBy,
     MaxDays,
     Mode,
     Parallel,
@@ -61,44 +65,23 @@ from flowgraph.record.listing import (
     make_watch_shows,
 )
 
+# The dotted names of the keys, offered here as the importers name them; defined in config_key.
+DELIVERY_BUMP = config_key.DELIVERY_BUMP
+DELIVERY_INSTALL = config_key.DELIVERY_INSTALL
+DELIVERY_PUSH = config_key.DELIVERY_PUSH
+DELIVERY_TAG = config_key.DELIVERY_TAG
+DEVELOPMENT_APPROVER = config_key.DEVELOPMENT_APPROVER
+DEVELOPMENT_BRANCH_MAX = config_key.DEVELOPMENT_BRANCH_MAX
+DEVELOPMENT_DRIVER = config_key.DEVELOPMENT_DRIVER
+DEVELOPMENT_ENABLED = config_key.DEVELOPMENT_ENABLED
+DEVELOPMENT_GATE = config_key.DEVELOPMENT_GATE
+DEVELOPMENT_MERGE = config_key.DEVELOPMENT_MERGE
+DEVELOPMENT_MODE = config_key.DEVELOPMENT_MODE
+DEVELOPMENT_PARALLEL = config_key.DEVELOPMENT_PARALLEL
+GIT_COMMIT = config_key.GIT_COMMIT
+
 # The file of the configuration inside a record.
 CONFIG = "config.toml"
-
-# The key that turns the development on, as a refusal names it.
-DEVELOPMENT_ENABLED = "development.enabled"
-
-# The key that names the command a landing runs before main moves, as a refusal names it.
-DEVELOPMENT_GATE = "development.gate"
-
-# The key that says how a landing merges, as a refusal names it.
-DEVELOPMENT_MERGE = "development.merge"
-
-# The key that limits the work items started at once, as a refusal names it.
-DEVELOPMENT_PARALLEL = "development.parallel"
-
-# The key that names who drives the development, as a refusal names it.
-DEVELOPMENT_DRIVER = "development.driver"
-
-# The key that says where a work item is developed, as a refusal names it.
-DEVELOPMENT_MODE = "development.mode"
-
-# The key that sets the age a branch passes before status says so, as a refusal names it.
-DEVELOPMENT_BRANCH_MAX = "development.branch_max"
-
-# The key that names who approves a landing, as a refusal names it.
-DEVELOPMENT_APPROVER = "development.approver"
-
-# The key that turns the commits of the record off, as a refusal names it.
-GIT_COMMIT = "git.commit"
-
-# The key that pushes main once a landing is whole.
-DELIVERY_PUSH = "delivery.push"
-
-# The key that tags main at the close of a Feature or, under close, of a work item alone.
-DELIVERY_TAG = "delivery.tag"
-
-# The key of the command a release runs, with its version, before it tags main.
-DELIVERY_BUMP = "delivery.bump"
 
 
 @dataclass(frozen=True)
@@ -137,10 +120,10 @@ def make_config(text: str) -> Config:
 
     Raises ConfigError naming the first table or key the configuration does not have, or whose
     value is of another type than the key takes, a count below 1, no way of merging, a blank
-    gate, a bump without {version}, a blank archive path, no word of a tag or no age in days, and
-    when the text is no TOML; naming both keys when it turns the development on with the commits
-    off, or the trunk with a parallel above 1; on the trunk the parallel left out is 1, with the
-    development off too.
+    gate, a bump without {version}, a blank install or archive path, no word of a tag or no age in
+    days, and when the text is no TOML; naming both keys when it turns the development on with the
+    commits off, or the trunk with a parallel above 1; on the trunk the parallel left out is 1, with
+    the development off too.
     """
     try:
         held = ConfigFile.model_validate(tomllib.loads(text))
@@ -174,10 +157,12 @@ def make_config(text: str) -> Config:
         approver=held.development.approver,
     )
     bump = held.delivery.bump
+    install = held.delivery.install
     delivery = Delivery(
         push=held.delivery.push,
         tag=held.delivery.tag,
         bump=NOT_BUMPED if bump is None else BumpedBy(bump),
+        install=NOT_INSTALLED if install is None else InstalledBy(install),
     )
     git = Git(commit=held.git.commit)
     return Config(

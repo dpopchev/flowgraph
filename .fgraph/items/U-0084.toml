@@ -36,3 +36,11 @@ created = 2026-12-07 14:01:15+00:00
 started = 2026-12-07 14:01:44+00:00
 completed = 2026-12-07 16:10:29+00:00
 commit = "95b72c5fe701e69e58f29f73b3287f1b5765192a"
+
+[[knowledge]]
+kind = "finding"
+text = "The release run on 2026-12-07: fgraph release --version v0.31.0 printed \"tagged v0.31.0 at 6b423843\"; make dist on main by subagent haiku-u0084 (HEAD 6b423843 before and d3abb461 after, no file outside .fgraph/ differing from the tag, tree clean), TMPDIR off /tmp, exited 0 after make check (7446 passed in 1567.42s) and built build/dist/flowgraph-0.31.0-py3-none-any.whl (367693 bytes) and flowgraph-0.31.0.tar.gz (259707 bytes). v0.31.0 holds B-0089, U-0080, U-0081, U-0020 (F-0045 completed) and U-0084; no tag is pushed."
+noted = 2026-12-07 16:39:26+00:00
+about = [
+    "release",
+]

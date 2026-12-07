@@ -1,5 +1,5 @@
 id = "S-0220"
-state = "started"
+state = "completed"
 title = "Raise the releases of fgraph release that bump the version the project names, through the command of delivery.bump, from none to every one of a repository that sets it"
 description = "The first slot of F-0044. The order is fixed: refuse as today, compute the version, run delivery.bump with {version} at the top of the work tree of main, commit its changes, tag that commit, push under delivery.push. A command that fails leaves no commit and no tag. For a repository that sets delivery.bump this reverses the habit of S-0180#3 (2), bump by hand then tag; make dist and make tag-version (S-0180#3 (1), (5)) stay as they are."
 parent = "F-0044"
@@ -12,7 +12,9 @@ about = [
 complexity = "medium"
 created = 2026-12-05 15:41:22+00:00
 started = 2026-12-07 15:49:21+00:00
+completed = 2026-12-07 18:20:54+00:00
 agent = "sonnet-s0220"
+commit = "195fc424"
 progress = [
     { text = "red: exit 4", noted = 2026-12-07 15:50:00+00:00, task = "T-1165" },
     { text = "red: exit 4", noted = 2026-12-07 16:17:03+00:00, task = "T-1204" },

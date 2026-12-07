@@ -13,6 +13,11 @@ agent = "haiku-b0088"
 commit = "fee06751"
 filed_during = "B-0078"
 
+[verified]
+answer = "yes"
+text = "Run on main at b4cdbdfb, which holds the landing fee06751, by subagent haiku-b0088 on 2026-12-07 with TMPDIR=/home/dimitar/projects/flowgraph/local/tmp/verify-b0088: make check exited 0, 7428 passed in 941.94s. tests/test_conftest.py and tests/test_conftest_temporary.py alone: 14 passed, 1 warning, the five among them; the inner sessions printed a rootdir under local/tmp/verify-b0088 and configfile: tox.ini, none the checkout."
+on = 2026-12-07 07:54:18+00:00
+
 [criterion]
 observed = "on main on 2026-12-04, make check with TMPDIR=/home/dimitar/projects/flowgraph/local/tmp/verify-b0078 printed 5 failed, 6921 passed: tests/test_conftest.py::test_report_lists_the_slowest_first, test_row_names_the_module_and_the_test, test_test_in_a_class_is_named_with_its_class, test_a_run_overwrites_the_report and tests/test_conftest_temporary.py::test_another_oserror_fails_its_test_and_runs_the_next. The inner pytester session prints rootdir: /home/dimitar/projects/flowgraph, configfile: pyproject.toml, and collects one extra item, conftest.py::...conftest.table (first assertion: At index 2 diff: 'local.tmp.diag-e1...conftest.table' != 'test_fast'; and {'passed': 2} != {'passed': 1}). The same five fail at 0dcee1d2^1, before B-0078; with TMPDIR inside a git repository holding no pyproject they pass (14 passed). Why conftest.py is collected (python_files of pyproject.toml) is inferred, not read."
 expected = "a pytester session of the suite takes its own directory as rootdir and no configfile of the checkout, so the five pass wherever TMPDIR lies, inside the checkout too"

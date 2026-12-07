@@ -73,12 +73,13 @@ commit = "daf8e04d"
 
 [[tasks]]
 id = "T-1173"
-state = "backlog"
+state = "started"
 title = "Prove the install on a real repository and document the key -> fgraph land and fgraph release each run it and a failure undoes neither"
 description = "Files: new tests/functional/test_install.py (pytestmark functional; modelled on tests/functional/test_land_gate.py and tests/functional/test_release.py, with run_gate=run_gate; the git identity from the environment of the run). One assert per test: after the landing, INSTALLED exists at the top of main; the output of the landing holds installed: ... passed; after the release, the same after the tag; a failing command leaves the Story landed and the tag made, exit 2, a warning on the error output; with the key unset both outputs are as today; fgraph show of the work item lists installed: COMMAND under Progress. docs/reference.md: the land passage (about l.1110-1186), the delivery passages, the key listings and the table, as T-1168 of S-0220 did for the bump. docs/domain-model.md: the delivery bullets (about l.3895-3915), the landing (about l.4376-4445), the release (about l.4459-4512), the key list, the held keys. README.md: the held keys and the list of keys if it holds one. Plain ASCII. Red first: the check exits 4, the test file missing. Out of bounds: src/, every other file."
 check = "uv run pytest tests/functional/test_install.py -q -p no:cacheprovider && grep -q 'delivery.install' docs/reference.md && grep -q 'delivery.install' docs/domain-model.md && grep -q 'delivery.install' README.md"
 expected_output = "created: tests/functional/test_install.py, which proves the Then of S-0221 on a throwaway repository whose delivery.install is printf installed >> INSTALLED at the top of main; changed: docs/reference.md, docs/domain-model.md and README.md describe delivery.install: where it runs in a landing and in a release, the line printed, the loud failure that undoes nothing, the progress line, and that the key is held"
 created = 2026-12-05 15:50:07+00:00
+started = 2026-12-07 18:36:44+00:00
 
 [[knowledge]]
 kind = "finding"

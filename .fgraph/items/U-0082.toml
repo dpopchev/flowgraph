@@ -1,0 +1,14 @@
+id = "U-0082"
+state = "backlog"
+title = "Raise the version pyproject.toml names from 0.30.1 to 0.30.2, the patch the next fgraph release tags after B-0088"
+description = "Filed on the word of the developer of 2026-12-07 (patch only), after B-0088 landed and was verified. fgraph computes v0.31.0, since it counts any Bug as a minor; the developer chose the patch, as B-0088 changes only tests, so the tag is made with fgraph release --version v0.30.2. Its criterion runs before the tag, unlike that of U-0075, U-0076 and U-0078 (the open finding on U-0075). If a tag v0.30.2 or higher exists before it lands, it is re-aimed first."
+about = [
+    "release",
+]
+complexity = "low"
+created = 2026-12-07 08:10:04+00:00
+
+[criterion]
+given = "main tagged v0.30.1, pyproject.toml naming 0.30.1 and B-0088 completed since"
+when = "the developer runs uv run fgraph --version in the checkout of main"
+then = "it prints fgraph 0.30.2, and every other command runs as before"

@@ -9,6 +9,9 @@ complexity = "low"
 created = 2026-12-07 13:57:42+00:00
 started = 2026-12-07 20:44:36+00:00
 agent = "haiku-u0083"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-07 20:45:09+00:00, task = "T-1202" },
+]
 filed_during = "U-0020"
 
 [criterion]

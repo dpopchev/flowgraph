@@ -22,7 +22,7 @@ driver = "agent"
 
 [delivery]
 # Push main once a landing is whole.
-# push = false
+push = true
 # Tag main with its version at feature-close, close, or never (none).
 # tag = "none"
 # The command line a release runs, with {version}, before it tags; none until set with fgraph config set.

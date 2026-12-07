@@ -55,3 +55,8 @@ noted = 2026-12-07 15:49:10+00:00
 kind = "decision"
 text = "On the word of the developer of 2026-12-07 (amend): the goal line of F-0044 was pasted again after the halt on T-1165, started at 2026-12-07T17:56+02:00 and bound to 8 hours (until 2026-12-08T01:56+02:00). The paste picked amend, as the halt offered it: in the checks and the descriptions of T-1165 and T-1169 the path tests/record/setting/test_show_config.py becomes tests/across/test_show_config.py, where fffe2069 (U-0067, T-1076) moved that test; nothing else changes."
 noted = 2026-12-07 15:56:39+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-07 (replace): T-1165 of S-0220 is removed and replaced by T-1204, the same Task whose check and description name tests/across/test_show_config.py in place of the moved tests/record/setting/test_show_config.py. The amend picked before it was refused by fgraph, which amends the check of a Task in Backlog alone; T-1169 of S-0221, in Backlog, was amended to the same path."
+noted = 2026-12-07 16:16:44+00:00

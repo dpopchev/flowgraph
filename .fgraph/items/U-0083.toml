@@ -34,10 +34,12 @@ commit = "2b99e298005601d5cb3f4038e871acb54de34add"
 
 [[tasks]]
 id = "T-1208"
-state = "started"
+state = "completed"
 title = "Format tests/functional/test_write_refused.py as T-1202 left it -> ruff format --check passes on it"
 description = "Changes tests/functional/test_write_refused.py only, the output of T-1202 at 2b99e298: the removal of the line fgraph = on_store left three blank lines before def refusing, which ruff format rejects, so make check stops at lint; the check of T-1202 runs ruff check and not ruff format --check, so it did not see it. Remove one blank line. Out of bounds: every other file."
 check = "uv run ruff format --check tests/functional/test_write_refused.py tests/functional/test_refused_restores.py && uv run pytest tests/functional/test_write_refused.py tests/functional/test_refused_restores.py -q -p no:cacheprovider"
 expected_output = "changed: tests/functional/test_write_refused.py holds two blank lines before def refusing, so ruff format --check passes on it"
 created = 2026-12-07 21:00:08+00:00
 started = 2026-12-07 21:00:16+00:00
+completed = 2026-12-07 21:00:50+00:00
+commit = "f12c5d523cf3e5dae1e115eb69ff502d380c06a4"

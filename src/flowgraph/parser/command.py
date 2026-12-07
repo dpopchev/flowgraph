@@ -211,8 +211,9 @@ def command_said(
     once, whether a landing is taken and the gate it runs through run_gate; the complete of a
     Task runs its check through run_check. A set of the
     configuration is committed by the configuration it leaves, so one that turns the commits
-    off is left uncommitted. A release tags main, and pushes the tag when the configuration
-    says so. Raises the refusal of the command, a git step refused among them.
+    off is left uncommitted. A release tags main, after the bump the configuration names, run
+    through run_gate, and pushes the tag when the configuration says so. Raises the refusal of
+    the command, a git step refused among them.
     """
     args = start_named(args, partial(top_to_start, store, start_limit(config.development)))
     check_command(args, store, record, open_git, config, cwd, run_check)
@@ -238,7 +239,7 @@ def command_said(
                 args.id, args.message, store, now, record, open_git, config, run_gate, decision
             )
         case "release":
-            return release_trunk(args.version, store, record, open_git, config)
+            return release_trunk(args.version, store, record, open_git, config, run_step=run_gate)
         case "sync":
             return sync_branch(record, open_git, config)
         case "status":

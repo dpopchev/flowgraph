@@ -110,3 +110,8 @@ task = "T-1171"
 text = "red: exit 1 (6 failed, 3 passed)"
 noted = 2026-12-07 18:35:13+00:00
 task = "T-1172"
+
+[[progress]]
+text = "red: exit 1 (test_install.py passes on the code of T-1169..T-1172; the grep of delivery.install in docs/reference.md fails)"
+noted = 2026-12-07 18:37:43+00:00
+task = "T-1173"

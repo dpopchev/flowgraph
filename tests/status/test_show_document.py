@@ -111,6 +111,7 @@ def test_the_top_level_keys_of_a_work_item_are_the_contract() -> None:
         "criterion",
         "depends_on",
         "description",
+        "done",
         "filed_during",
         "filed_here",
         "id",

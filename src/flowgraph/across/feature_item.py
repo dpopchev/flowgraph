@@ -169,9 +169,9 @@ def show_any_item(item: str, store: Store, format_: str = TEXT, done_of: DoneOf 
             return show_feature_item(item, store, chosen)
         case WorkItemId() as work_item:
             detail = bucketed(store.find_work_item_detail(work_item), store)
-            if chosen == JSON:
-                return work_item_json(detail)
             steps = done_of(detail) if detail.state == COMPLETED else None
+            if chosen == JSON:
+                return work_item_json(detail, steps)
             return show_text(detail) + ("" if steps is None else done_text(steps))
         case _ as unreachable:
             assert_never(unreachable)

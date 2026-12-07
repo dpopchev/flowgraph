@@ -1,5 +1,5 @@
 id = "U-0084"
-state = "started"
+state = "completed"
 title = "Raise the version pyproject.toml names from 0.30.2 to 0.31.0, the minor the next fgraph release tags after B-0089"
 description = "Filed on the word of the developer of 2026-12-07 (release: bump the version to 0.31.0, tag it and build the wheel), after B-0089 landed and was verified. The version is the minor fgraph release computes, since B-0089 is a Bug. Its criterion runs before the tag. If a tag v0.31.0 or higher exists before it lands, it is re-aimed first."
 about = [
@@ -8,7 +8,17 @@ about = [
 complexity = "low"
 created = 2026-12-07 14:01:08+00:00
 started = 2026-12-07 14:01:20+00:00
+completed = 2026-12-07 16:10:56+00:00
 agent = "haiku-u0084"
+commit = "51ba0921"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-07 14:01:50+00:00, task = "T-1203" },
+]
+
+[verified]
+answer = "yes"
+text = "Run by subagent haiku-u0084 on 2026-12-07 in the checkout of main at f2d568d6, which holds the landing 51ba0921: uv run fgraph --version printed fgraph 0.31.0; fgraph status, fgraph show U-0084 and uv lock --check exited 0; the tree stayed clean. Every other command as before rests on the lane's make check on the branch, exit 0, 7446 passed in 1538.42s, whose tree is that of the landing outside .fgraph/ (git diff 95b72c5f 51ba0921 is empty there); make check was not run again on main."
+on = 2026-12-07 16:11:31+00:00
 
 [criterion]
 given = "main tagged v0.30.2, pyproject.toml naming 0.30.2 and B-0089 completed since"
@@ -17,9 +27,20 @@ then = "it prints fgraph 0.31.0, and every other command runs as before"
 
 [[tasks]]
 id = "T-1203"
-state = "backlog"
+state = "completed"
 title = "Bump pyproject.toml and uv.lock -> the version 0.31.0"
 description = "Two files: pyproject.toml and uv.lock. In pyproject.toml change the line version = \"0.30.2\" (under [project]) to version = \"0.31.0\"; nothing else. Then run make sync, which refreshes uv.lock from pyproject.toml; look at the diff of uv.lock: it changes the version of the package flowgraph alone. Run make check before the commit, with TMPDIR on a folder beside the worktree (not /tmp), removed after. Out of bounds: every file but pyproject.toml and uv.lock, the record."
 check = "grep -qx 'version = \"0.31.0\"' pyproject.toml && uv lock --check"
 expected_output = "changed: pyproject.toml names version = \"0.31.0\"; uv.lock records the package flowgraph at 0.31.0, so uv lock --check passes"
 created = 2026-12-07 14:01:15+00:00
+started = 2026-12-07 14:01:44+00:00
+completed = 2026-12-07 16:10:29+00:00
+commit = "95b72c5fe701e69e58f29f73b3287f1b5765192a"
+
+[[knowledge]]
+kind = "finding"
+text = "The release run on 2026-12-07: fgraph release --version v0.31.0 printed \"tagged v0.31.0 at 6b423843\"; make dist on main by subagent haiku-u0084 (HEAD 6b423843 before and d3abb461 after, no file outside .fgraph/ differing from the tag, tree clean), TMPDIR off /tmp, exited 0 after make check (7446 passed in 1567.42s) and built build/dist/flowgraph-0.31.0-py3-none-any.whl (367693 bytes) and flowgraph-0.31.0.tar.gz (259707 bytes). v0.31.0 holds B-0089, U-0080, U-0081, U-0020 (F-0045 completed) and U-0084; no tag is pushed."
+noted = 2026-12-07 16:39:26+00:00
+about = [
+    "release",
+]

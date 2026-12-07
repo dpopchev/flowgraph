@@ -1,0 +1,17 @@
+id = "B-0107"
+state = "backlog"
+title = "Cut the lines of fgraph release that print the bump commit by its forty characters, beside the tag line that prints seven, from every one to none"
+description = "Reported by lane sonnet-s0220 on 2026-12-07: commit_files returns the full sha, and bump_release of src/flowgraph/development/bump.py says it as it is. tests/functional/test_release_bump.py asserts the full sha and changes with it."
+about = [
+    "release",
+]
+complexity = "low"
+created = 2026-12-07 17:01:32+00:00
+depends_on = [
+    "S-0220",
+]
+filed_during = "S-0220"
+
+[criterion]
+observed = "with delivery.bump set, fgraph release prints bumped to 0.2.0 at the sha of forty characters, then tagged v0.2.0 at a sha of seven"
+expected = "both lines print the sha in the one short form"

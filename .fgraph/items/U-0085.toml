@@ -1,0 +1,18 @@
+id = "U-0085"
+state = "backlog"
+title = "Cut the decisions of fgraph release read from the text of its bump line from one to none"
+description = "Reported by lane sonnet-s0220 on 2026-12-07: _bumped of src/flowgraph/development/release.py tests whether the line of the bump starts with bumped, because bump_release of src/flowgraph/development/bump.py returns text alone."
+about = [
+    "release",
+]
+complexity = "low"
+created = 2026-12-07 17:01:51+00:00
+depends_on = [
+    "S-0220",
+]
+filed_during = "S-0220"
+
+[criterion]
+given = "a repository of fgraph with delivery.bump and delivery.push set, whose release pushes main before the tag when the bump made a commit"
+when = "the developer runs fgraph release"
+then = "it bumps, tags and pushes as before, and whether the bump made a commit is read from a value bump_release returns, never from the first word of its line"

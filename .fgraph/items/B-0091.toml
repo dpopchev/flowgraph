@@ -1,5 +1,5 @@
 id = "B-0091"
-state = "backlog"
+state = "started"
 title = "Cut the summaries of fgraph remove in the menu of fgraph --help that leave out a term from one to none"
 description = "Filed by the coordinator on 2026-12-05 from the hand-back of S-0216. The summary lives in src/flowgraph/parser/item_commands.py; the change touches it and tests/functional/test_command_help.py together. Its Tasks are written when it is ordered."
 about = [
@@ -7,9 +7,20 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-05 06:48:59+00:00
+started = 2026-12-07 17:16:23+00:00
+agent = "haiku-b0091"
 filed_during = "S-0216"
 amends = "S-0216"
 
 [criterion]
 observed = "after S-0216 landed (c1a0199b), fgraph remove takes a term, its ID argument help and its MCP tool description say so, but the menu summary of remove in fgraph --help still reads 'remove a work item, a Task or a Feature, kept with its reason', asserted by tests/functional/test_command_help.py:183 (found by lane sonnet-s0216)"
 expected = "the menu summary of remove in fgraph --help names a term beside a work item, a Task and a Feature"
+
+[[tasks]]
+id = "T-1207"
+state = "backlog"
+title = "Name a term in the menu summary of remove in src/flowgraph/parser/item_commands.py -> fgraph --help says a remove takes a term too"
+description = "Files: tests/functional/test_command_help.py and src/flowgraph/parser/item_commands.py, no other. Red first: in tests/functional/test_command_help.py the test test_the_help_menu_says_a_remove_takes_a_work_item_a_task_or_a_feature is renamed to end in _a_feature_or_a_term and its assert takes the new summary; it is seen failing on the old one. Then the summary in src/flowgraph/parser/item_commands.py, its call of new_command split over lines as ruff format asks. Design: the term comes last, after 'kept with its reason', since the file of a removed term is deleted and not kept (S-0216). The list of files is from one whole run of the suite with the change made in a clone, by drafter haiku-b0091 on 2026-12-07: that test is the only one of the help text that failed."
+check = "uv run pytest tests/functional/test_command_help.py -q -p no:cacheprovider && grep -q 'kept with its reason, or a term' src/flowgraph/parser/item_commands.py"
+expected_output = "changed: the summary of remove in src/flowgraph/parser/item_commands.py reads 'remove a work item, a Task or a Feature, kept with its reason, or a term', and the test of the help menu in tests/functional/test_command_help.py asserts it"
+created = 2026-12-07 17:15:37+00:00

@@ -1,5 +1,5 @@
 id = "U-0072"
-state = "started"
+state = "completed"
 title = "Raise the guard of tests/functional/test_status_more_lines.py that reads the words of the Backlog heading from none to one"
 description = "Found by lane haiku-s0202 on 2026-12-05: the draft of T-1112 said not to spell the heading words, since S-0200 was to change them; S-0200 landed first, so the words are known now."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-05 17:19:47+00:00
 started = 2026-12-07 19:44:48+00:00
+completed = 2026-12-07 20:44:23+00:00
 agent = "haiku-u0072"
+commit = "26765601"
 filed_during = "S-0202"
 
 [criterion]

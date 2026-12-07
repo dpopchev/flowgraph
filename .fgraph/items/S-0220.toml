@@ -25,6 +25,11 @@ progress = [
     { text = "red: exit 2", noted = 2026-12-07 17:03:57+00:00, task = "T-1206" },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by subagent sonnet-s0220 on 2026-12-07 with the fgraph of the checkout of main, which holds the landing 195fc424, in two throwaway repositories (VERSION naming 0.1.0, tag v0.1.0, a Story landed and verified since). With delivery.bump = \"printf '%s\\n' {version} > VERSION\", fgraph release exited 0 and printed \"bumped to 0.2.0 at 781054ad7cd9f665834defa12aeda9e0d86bf0d3\" then \"tagged v0.2.0 at 781054a\"; v0.2.0 and main are both on 781054a, chore(release): bump the version to 0.2.0; git show v0.2.0:VERSION printed 0.2.0; git status was empty. With delivery.bump unset, fgraph release exited 0 and printed \"tagged v0.2.0 at 7427e9d\" alone, the tag on the head of main, VERSION still 0.1.0."
+on = 2026-12-07 18:23:03+00:00
+
 [criterion]
 given = "a repository of fgraph with delivery.bump set to a command that takes {version}, a Story completed and verified since its last v* tag, and a file of the project naming the version of that tag"
 when = "the developer runs fgraph release on main"

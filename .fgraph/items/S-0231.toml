@@ -12,3 +12,9 @@ created = 2026-12-07 19:44:35+00:00
 given = "a lane in the worktree of a started work item with a changed file its brief does not name"
 when = "it calls the tool brief for the files not named"
 then = "it is given the list fgraph brief ID --not-named prints, without the command line"
+
+[[knowledge]]
+kind = "finding"
+text = "Unknowns of the inbox note 2026-12-07-claude-mcp-parity-small-options.md, as its sender wrote them:  - `graph` and `scope PATH` as tools: no session of ~/.claude asks for them today. Not decided. - `start --slug`: wanted only if a coordinator is to name the branch. Not decided. "
+noted = 2026-12-07 19:44:40+00:00
+mark = "open"

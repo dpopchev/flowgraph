@@ -1,5 +1,5 @@
 id = "U-0083"
-state = "backlog"
+state = "started"
 title = "Take the fgraph of tests/functional/test_refused_restores.py from tests/functional/command.py, so tests/functional/test_write_refused.py binds no name fgraph"
 description = "Found by lane sonnet-u0020 during T-0876 of U-0020 on 2026-12-07 and read by the coordinator on main at 69171a6b: test_write_refused.py line 37 is 'fgraph = on_store  # test_refused_restores imports this name, and its callers are not changed here', an assignment the count of U-0020 (grep of def fgraph, def runs, class Outcome) does not see; test_refused_restores.py line 18 is 'from .test_write_refused import fgraph', called at lines 44 and 64. No Task of U-0020 named test_refused_restores.py, so the lane left it unchanged and kept the name. The sentence of T-0875 'a helper a file keeps is under a name that is not fgraph, runs or Outcome' is bent by that one line."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-07 13:57:42+00:00
+started = 2026-12-07 20:44:36+00:00
+agent = "haiku-u0083"
 filed_during = "U-0020"
 
 [criterion]

@@ -29,3 +29,8 @@ started = 2026-12-07 07:14:01+00:00
 text = "red: exit 1 -- 5 failed, 9 passed: test_conftest.py::test_report_lists_the_slowest_first, test_row_names_the_module_and_the_test, test_test_in_a_class_is_named_with_its_class, test_a_run_overwrites_the_report; test_conftest_temporary.py::test_another_oserror_fails_its_test_and_runs_the_next"
 noted = 2026-12-07 07:13:48+00:00
 task = "T-1198"
+
+[[progress]]
+text = "green: exit 0 -- 14 passed, 1 warning (Unknown config option: cache_dir, same before the edit); make check in progress with TMPDIR beside the worktree"
+noted = 2026-12-07 07:22:07+00:00
+task = "T-1198"

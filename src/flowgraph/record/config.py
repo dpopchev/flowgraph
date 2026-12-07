@@ -15,6 +15,8 @@ and holds one started work item, so its `parallel` is 1 left out and a number ab
 refused. `[development] branch_max` is an age in whole days, `1d`, with no default: left out no
 age is said. `[development] approver` names who approves a landing: `agent` unless it names
 `developer`, whose landing waits for the developer (`fgraph land --approved`).
+`[delivery] bump` is the command line a release runs, with `{version}` put in place, before it
+tags; it has no default, so left out a release bumps nothing.
 `[delivery] push = true` pushes main once a landing is whole; it is false by
 default. `[delivery] tag` tags main with its version at `feature-close`, `close` (a work item
 alone too) or never, `none`, the default. `[archive] board` is the path of the `.board/` of
@@ -39,8 +41,10 @@ from flowgraph.record.config_refusal import refusal
 from flowgraph.record.config_text import settings_text
 from flowgraph.record.layers import (
     NO_MAX,
+    NOT_BUMPED,
     UNGATED,
     UNLIMITED,
+    BumpedBy,
     Delivery,
     Development,
     Gated,
@@ -93,6 +97,9 @@ DELIVERY_PUSH = "delivery.push"
 # The key that tags main at the close of a Feature or, under close, of a work item alone.
 DELIVERY_TAG = "delivery.tag"
 
+# The key of the command a release runs, with its version, before it tags main.
+DELIVERY_BUMP = "delivery.bump"
+
 
 @dataclass(frozen=True)
 class Config:
@@ -130,7 +137,7 @@ def make_config(text: str) -> Config:
 
     Raises ConfigError naming the first table or key the configuration does not have, or whose
     value is of another type than the key takes, a count below 1, no way of merging, a blank
-    gate, a blank archive path, no word of a tag or no age in days, and when the text is no TOML;
+    gate, a bump without {version}, a blank archive path, no word of a tag or no age in days, and when the text is no TOML;
     naming both keys when it turns the development on with the commits off, or the trunk with a
     parallel above 1; on the trunk the parallel left out is 1, with the development off too.
     """
@@ -165,7 +172,12 @@ def make_config(text: str) -> Config:
         branch_max=NO_MAX if age is None else MaxDays(int(age.removesuffix("d"))),
         approver=held.development.approver,
     )
-    delivery = Delivery(push=held.delivery.push, tag=held.delivery.tag)
+    bump = held.delivery.bump
+    delivery = Delivery(
+        push=held.delivery.push,
+        tag=held.delivery.tag,
+        bump=NOT_BUMPED if bump is None else BumpedBy(bump),
+    )
     git = Git(commit=held.git.commit)
     return Config(
         git=git,

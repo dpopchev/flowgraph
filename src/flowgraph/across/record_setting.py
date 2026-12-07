@@ -18,6 +18,7 @@ from flowgraph.item.commands import Written
 from flowgraph.record.archive import ARCHIVE_BOARD, Archive, Archived, Unarchived
 from flowgraph.record.config import (
     CONFIG,
+    DELIVERY_BUMP,
     DELIVERY_PUSH,
     DELIVERY_TAG,
     DEVELOPMENT_APPROVER,
@@ -37,7 +38,18 @@ from flowgraph.record.config import (
     make_config,
 )
 from flowgraph.record.config_text import settings_text
-from flowgraph.record.layers import Gate, Gated, Limit, Parallel, Ungated, Unlimited, age_text
+from flowgraph.record.layers import (
+    Bumping,
+    BumpedBy,
+    Gate,
+    Gated,
+    Limit,
+    NotBumped,
+    Parallel,
+    Ungated,
+    Unlimited,
+    age_text,
+)
 from flowgraph.record.limits import LIMITS_AGENT, LIMITS_STARTED
 from flowgraph.record.listing import (
     STATUS_BACKLOG,
@@ -112,6 +124,17 @@ def _command(gate: Gate) -> str | None:
             assert_never(unreachable)
 
 
+def _bump(bump: Bumping) -> str | None:
+    """The command line the bump holds; None for no bump."""
+    match bump:
+        case BumpedBy(command):
+            return command
+        case NotBumped():
+            return None
+        case _ as unreachable:
+            assert_never(unreachable)
+
+
 def _board(archive: Archive) -> str | None:
     """The path the archive holds; None for no archive."""
     match archive:
@@ -136,6 +159,7 @@ KEYS = (
     Key(DEVELOPMENT_APPROVER, Takes.TEXT, lambda config: config.development.approver.value),
     Key(DELIVERY_PUSH, Takes.TRUTH, lambda config: config.delivery.push),
     Key(DELIVERY_TAG, Takes.TEXT, lambda config: config.delivery.tag.value),
+    Key(DELIVERY_BUMP, Takes.TEXT, lambda config: _bump(config.delivery.bump)),
     Key(LIMITS_STARTED, Takes.COUNT, lambda config: _most(config.limits.started)),
     Key(LIMITS_AGENT, Takes.COUNT, lambda config: _most(config.limits.agent)),
     Key(ARCHIVE_BOARD, Takes.TEXT, lambda config: _board(config.archive)),

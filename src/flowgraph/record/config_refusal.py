@@ -50,6 +50,7 @@ _PATH = "a path"
 _TAKES_BY_KEY = {
     "archive.board": _PATH,
     "development.branch_max": "a whole number of days of 1 or more, as 1d",
+    "delivery.bump": "a command line that holds {version}",
     **TAKES,
 }
 

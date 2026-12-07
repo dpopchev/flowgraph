@@ -12,3 +12,12 @@ filed_during = "B-0080"
 [criterion]
 observed = "on main at 25d472d4 on 2026-12-05, in a throwaway record (no git): a Story with one Task was started, then the [[tasks]] table was cut from .fgraph/items/S-0001.toml; fgraph show S-0001 exited 0 and printed the item with bucket in-progress and Tasks (0), with no refusal, while read_work_item of such a file raises WorkItemFileError naming it since B-0080 (criterion run of subagent haiku-b0080). Which read fgraph show uses is not traced."
 expected = "fgraph show of a started, blocked or completed work item whose file holds no Task is refused in one line naming the file, as read_work_item refuses it"
+
+[[tasks]]
+id = "T-1200"
+state = "backlog"
+title = "Require a Task in the started, blocked and completed file models -> every read refuses a file without one, naming it"
+description = "Two files: src/flowgraph/work_item/held_file.py and tests/work_item/test_work_item_file.py. The cause: StartedItemFile, BlockedItemFile and CompletedItemFile declare tasks as a list that is empty by default, so a file whose [[tasks]] was cut validates; read_work_item refuses it later (NoTaskError, since B-0080), while read_work_item_detail, read_work_item_rows and the read of the task ids build from the model and never do. The change: in those three models tasks has no default and holds at least one Task. A file in Backlog or removed stays legal with none. Red first: in the test file, beside the test of read_work_item of a started file with no Task, tests named test_every_read_refuses_*, one assert each, parametrized where that keeps them short: each of those reads, for a started, a blocked and a completed file with no Task, raises WorkItemFileError naming the file; see them fail, then change the models. No test is added, removed or renamed in tests/functional: the checks of F-0045 count them. If a test that passed fails after the change, stop and say which and why. Out of bounds: every other file."
+check = "uv run pytest tests/work_item -q -p no:cacheprovider -k every_read_refuses && uv run pytest tests/work_item tests/functional/test_file_refused.py -q -p no:cacheprovider && uv run pyright"
+expected_output = "changed: the models StartedItemFile, BlockedItemFile and CompletedItemFile of src/flowgraph/work_item/held_file.py refuse an empty or missing task list, so every read of such a file raises WorkItemFileError naming it; tests/work_item/test_work_item_file.py holds tests named test_every_read_refuses_* for the three states, seen failing first"
+created = 2026-12-07 11:32:27+00:00

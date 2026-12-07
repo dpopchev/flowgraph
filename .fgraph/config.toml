@@ -1,11 +1,55 @@
-[development]
-enabled = true
-parallel = 3
-driver = "agent"
-merge = "merge-commit"
+# [git]
+# Commit each write of the record; the development needs it.
+# commit = true
 
-[status]
-backlog = 5
+[development]
+# Turn the development on: a branch and a worktree per work item.
+enabled = true
+# The most work items started at once; none until set with fgraph config set.
+parallel = 3
+# How a landing merges: merge-commit, squash, fast-forward, pull-request.
+merge = "merge-commit"
+# The command line a landing runs before main moves; none until set with fgraph config set.
+gate = "make check"
+# Who drives the development: developer or agent.
+driver = "agent"
+# Where a work item is developed: branch, or trunk (one started item).
+# mode = "branch"
+# The age, as 1d, a branch passes before status says so; none until set with fgraph config set.
+# branch_max = none
+# Who approves a landing: agent, or developer (fgraph land --approved).
+# approver = "agent"
+
+# [delivery]
+# Push main once a landing is whole.
+# push = false
+# Tag main with its version at feature-close, close, or never (none).
+# tag = "none"
+# The command line a release runs, with {version}, before it tags; none until set with fgraph config set.
+# bump = none
+# The command line a landing and a release end by running; none until set with fgraph config set.
+# install = none
+
+# [archive]
+# The path of the .board/ of board 1 the record points at; none until set with fgraph config set.
+# board = none
 
 [limits]
+# The most work items started; none until set with fgraph config set.
 started = 3
+# The most work items an agent holds; none until set with fgraph config set.
+# agent = none
+
+[status]
+# How many lines status lists of the backlog, or all.
+backlog = 5
+# How many lines status lists of the in-progress bucket, or all.
+# in-progress = "all"
+# How many lines status lists of the completed bucket, or all.
+# completed = 5
+# How many lines status lists of the removed bucket, or all.
+# removed = 5
+
+# [watch]
+# The buckets a frame of watch shows, separated by commas.
+# buckets = "backlog, in-progress, completed, removed"

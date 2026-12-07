@@ -1,0 +1,53 @@
+id = "U-0082"
+state = "completed"
+title = "Raise the version pyproject.toml names from 0.30.1 to 0.30.2, the patch the next fgraph release tags after B-0088"
+description = "Filed on the word of the developer of 2026-12-07 (patch only), after B-0088 landed and was verified. fgraph computes v0.31.0, since it counts any Bug as a minor; the developer chose the patch, as B-0088 changes only tests, so the tag is made with fgraph release --version v0.30.2. Its criterion runs before the tag, unlike that of U-0075, U-0076 and U-0078 (the open finding on U-0075). If a tag v0.30.2 or higher exists before it lands, it is re-aimed first."
+about = [
+    "release",
+]
+complexity = "low"
+created = 2026-12-07 08:10:04+00:00
+started = 2026-12-07 08:10:23+00:00
+completed = 2026-12-07 08:32:14+00:00
+agent = "haiku-u0082"
+commit = "8dcd2fd8"
+
+[criterion]
+given = "main tagged v0.30.1, pyproject.toml naming 0.30.1 and B-0088 completed since"
+when = "the developer runs uv run fgraph --version in the checkout of main"
+then = "it prints fgraph 0.30.2, and every other command runs as before"
+
+[[tasks]]
+id = "T-1199"
+state = "completed"
+title = "Bump pyproject.toml and uv.lock -> the version 0.30.2"
+description = "Two files: pyproject.toml and uv.lock. In pyproject.toml change the line version = \"0.30.1\" (under [project]) to version = \"0.30.2\"; nothing else. Then run make sync, which refreshes uv.lock from pyproject.toml; look at the diff of uv.lock: it changes the version of the package flowgraph alone. Run make check before the commit, with TMPDIR on a folder beside the worktree (not /tmp), removed after. Out of bounds: every file but pyproject.toml and uv.lock, the record."
+check = "grep -qx 'version = \"0.30.2\"' pyproject.toml && uv lock --check"
+expected_output = "changed: pyproject.toml names version = \"0.30.2\"; uv.lock records the package flowgraph at 0.30.2, so uv lock --check passes"
+created = 2026-12-07 08:10:15+00:00
+started = 2026-12-07 08:10:42+00:00
+completed = 2026-12-07 08:31:51+00:00
+commit = "f245be0ed75d9377842906fd868f58cac0eea2dc"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-07 (patch only): the release after B-0088 is v0.30.2, tagged with fgraph release --version v0.30.2 in place of the v0.31.0 fgraph computes, since B-0088 changes only tests."
+noted = 2026-12-07 08:10:16+00:00
+about = [
+    "release",
+]
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-07 08:10:48+00:00
+task = "T-1199"
+
+[[progress]]
+text = "green: exit 0 after the edit and make sync"
+noted = 2026-12-07 08:11:01+00:00
+task = "T-1199"
+
+[[progress]]
+text = "make check started in WT with TMPDIR at /home/dimitar/projects/flowgraph.worktrees/U-0082-tmp; awaiting exit before commit"
+noted = 2026-12-07 08:11:10+00:00
+task = "T-1199"

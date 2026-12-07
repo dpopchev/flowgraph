@@ -48,6 +48,7 @@ class TestThing:
 
 
 def run(pytester: pytest.Pytester, source: str, *args: str) -> pytest.RunResult:
+    pytester.makeini("[pytest]\n")
     pytester.makeconftest(CONFTEST)
     pytester.makepyfile(test_sample=source)
     return pytester.runpytest(*args)

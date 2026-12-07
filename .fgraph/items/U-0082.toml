@@ -42,3 +42,8 @@ task = "T-1199"
 text = "green: exit 0 after the edit and make sync"
 noted = 2026-12-07 08:11:01+00:00
 task = "T-1199"
+
+[[progress]]
+text = "make check started in WT with TMPDIR at /home/dimitar/projects/flowgraph.worktrees/U-0082-tmp; awaiting exit before commit"
+noted = 2026-12-07 08:11:10+00:00
+task = "T-1199"

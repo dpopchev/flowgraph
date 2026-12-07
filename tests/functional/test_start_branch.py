@@ -6,14 +6,14 @@ git; the identity of its commits comes from the environment and no git config is
 
 import re
 import subprocess
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Outcome
+from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import runs_on_git as runs
 
 pytestmark = pytest.mark.functional
 
@@ -41,40 +41,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-    )
-    return Outcome(status, "".join(out), "".join(err))
-
-
-def runs(cwd: Path, *argvs: Sequence[str]) -> Outcome:
-    """Run each command in cwd in turn; the outcome of the last."""
-    outcomes = [fgraph(argv, cwd) for argv in argvs]
-    return outcomes[-1]
 
 
 def git(cwd: Path, *args: str) -> str:

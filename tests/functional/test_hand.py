@@ -5,16 +5,18 @@ git; the identity of its commits comes from the environment and no git config is
 """
 
 import subprocess
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import runs_on_git as runs
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 TITLE = "Raise the Stories fgraph lists from 0 to 1"
@@ -51,44 +53,6 @@ IDENTITY = {
 }
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    try:
-        status = run(
-            argv,
-            cwd,
-            Path.is_dir,
-            out.append,
-            err.append,
-            open_store=open_files,
-            now=lambda: NOW,
-            open_git=open_git,
-            load_config=read_config,
-            run_check=lambda command, directory: 0,
-        )
-    except SystemExit as refused:  # argparse refuses an option it does not know, before the run
-        status = int(str(refused.code))
-    return Outcome(status, "".join(out), "".join(err))
-
-
-def runs(cwd: Path, *argvs: Sequence[str]) -> Outcome:
-    """Run each command in cwd in turn; the outcome of the last."""
-    outcomes = [fgraph(argv, cwd) for argv in argvs]
-    return outcomes[-1]
-
-
 def git(cwd: Path, *args: str) -> str:
     """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
     done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
@@ -104,22 +68,24 @@ def enable_development(project: Path) -> None:
 
 def finish_task(worktree: Path, task: str) -> None:
     """Start the Task in its worktree, commit a file and complete the Task at that commit."""
-    fgraph(["start", task], worktree)
+    fgraph(["start", task], worktree, **UNCHECKED)
     (worktree / f"{task}.txt").write_text("the work of the Task\n", encoding="utf-8")
     git(worktree, "add", f"{task}.txt")
     git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(["complete", task, "--commit", git(worktree, "rev-parse", "HEAD")], worktree)
+    fgraph(
+        ["complete", task, "--commit", git(worktree, "rev-parse", "HEAD")], worktree, **UNCHECKED
+    )
 
 
 def listed(checkout: Path, item: str) -> str:
     """The line status prints for the item, from its id on."""
-    out = fgraph(["status"], checkout).out
+    out = fgraph(["status"], checkout, **UNCHECKED).out
     return next(line.strip() for line in out.splitlines() if line.strip().startswith(item))
 
 
 def shown(checkout: Path, *words: str) -> list[str]:
     """The lines of show S-0003 that start with one of the words after two spaces."""
-    lines = fgraph(["show", "S-0003"], checkout).out.splitlines()
+    lines = fgraph(["show", "S-0003"], checkout, **UNCHECKED).out.splitlines()
     return [line for line in lines if line.startswith(tuple(f"  {word}" for word in words))]
 
 
@@ -162,10 +128,10 @@ def started(repository: Path, tmp_path: Path) -> Path:
 
     S-0002 holds no agent: a landing starts it.
     """
-    runs(repository, *ADD_FEATURE_STORIES, ADD_THIRD, TASK_OF_THIRD)
-    runs(repository, ["start", "F-0001"], ["start", "S-0003", "--agent", "sonnet-a1"])
+    runs(repository, *ADD_FEATURE_STORIES, ADD_THIRD, TASK_OF_THIRD, **UNCHECKED)
+    runs(repository, ["start", "F-0001"], ["start", "S-0003", "--agent", "sonnet-a1"], **UNCHECKED)
     finish_task(tmp_path / "project.worktrees" / "S-0001-raise-the-stories-fgraph", "T-0001")
-    fgraph(LAND, repository)
+    fgraph(LAND, repository, **UNCHECKED)
     return repository
 
 
@@ -174,8 +140,10 @@ def handed(started: Path, worktrees: tuple[Path, Path]) -> tuple[Outcome, Outcom
     """The hand of S-0002 from main with --dir, and the hand of S-0003 in its worktree."""
     second, third = worktrees
     record = str(second / ".fgraph")
-    from_main = fgraph(["--dir", record, "hand", "S-0002", "--agent", "haiku-b1"], started)
-    in_worktree = fgraph(["hand", "S-0003", "--agent", "opus-b2"], third)
+    from_main = fgraph(
+        ["--dir", record, "hand", "S-0002", "--agent", "haiku-b1"], started, **UNCHECKED
+    )
+    in_worktree = fgraph(["hand", "S-0003", "--agent", "opus-b2"], third, **UNCHECKED)
     return from_main, in_worktree
 
 
@@ -220,7 +188,7 @@ class TestTwoStartedWorkItemsHanded:
     def test_the_hand_on_main_is_refused_naming_the_worktree(
         self, handed: tuple[Outcome, Outcome], started: Path, worktrees: tuple[Path, Path]
     ) -> None:
-        refused = fgraph(["hand", "S-0003", "--agent", "opus-b2"], started)
+        refused = fgraph(["hand", "S-0003", "--agent", "opus-b2"], started, **UNCHECKED)
         started_in = "fgraph: error: S-0003 is started: its Tasks are written in its worktree"
         expected = f"{started_in}, {worktrees[1]}"
         assert (refused.status, refused.err.splitlines()[-1]) == (2, expected)
@@ -232,8 +200,8 @@ class TestAThirdStoryHandedThenLanded:
         self, handed: tuple[Outcome, Outcome], started: Path, worktrees: tuple[Path, Path]
     ) -> Outcome:
         finish_task(worktrees[1], "T-0003")
-        fgraph(["sync"], worktrees[1])
-        return fgraph(LAND_THIRD, started)
+        fgraph(["sync"], worktrees[1], **UNCHECKED)
+        return fgraph(LAND_THIRD, started, **UNCHECKED)
 
     def test_it_is_completed_and_keeps_the_agent_it_was_handed_to(
         self, landed: Outcome, started: Path

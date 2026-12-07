@@ -6,17 +6,19 @@ git; the identity of its commits comes from the environment and no git config is
 
 import json
 import subprocess
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import runs_on_git as runs
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 TITLE = "Raise the Stories fgraph lists from 0 to 1"
@@ -51,44 +53,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    try:
-        status = run(
-            argv,
-            cwd,
-            Path.is_dir,
-            out.append,
-            err.append,
-            open_store=open_files,
-            now=lambda: NOW,
-            open_git=open_git,
-            load_config=read_config,
-            run_check=lambda command, directory: 0,
-        )
-    except SystemExit as refused:  # argparse refuses an option it does not know, before the run
-        status = int(str(refused.code))
-    return Outcome(status, "".join(out), "".join(err))
-
-
-def runs(cwd: Path, *argvs: Sequence[str]) -> Outcome:
-    """Run each command in cwd in turn; the outcome of the last."""
-    outcomes = [fgraph(argv, cwd) for argv in argvs]
-    return outcomes[-1]
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -133,19 +97,19 @@ def repository(tmp_path: Path) -> Path:
 @pytest.fixture
 def checkout(repository: Path) -> Path:
     """The repository on main whose commits hold a Story in Backlog with one Task."""
-    runs(repository, ADD_STORY, ADD_TASK)
+    runs(repository, ADD_STORY, ADD_TASK, **UNCHECKED)
     return repository
 
 
 def listed(checkout: Path) -> list[str]:
     """The lines status prints for S-0001, as printed."""
-    out = fgraph(["status"], checkout).out
+    out = fgraph(["status"], checkout, **UNCHECKED).out
     return [line for line in out.splitlines() if line.startswith("  S-0001")]
 
 
 def agent_of(checkout: Path) -> Any:
     """The agent of S-0001 in the JSON of status, indexed so that its absence raises."""
-    document = json.loads(fgraph(["status", "--format", "json"], checkout).out)
+    document = json.loads(fgraph(["status", "--format", "json"], checkout, **UNCHECKED).out)
     found = next(i for b in document["buckets"] for i in b["items"] if i["id"] == "S-0001")
     return found["agent"]
 
@@ -153,7 +117,7 @@ def agent_of(checkout: Path) -> Any:
 class TestAStoryStartedWithAnAgent:
     @pytest.fixture
     def started(self, checkout: Path) -> Outcome:
-        return fgraph(START, checkout)
+        return fgraph(START, checkout, **UNCHECKED)
 
     def test_start_exits_with_zero(self, started: Outcome) -> None:
         assert started.status == 0
@@ -164,7 +128,7 @@ class TestAStoryStartedWithAnAgent:
         assert listed(checkout) == [f"  S-0001  0/1 T  [sonnet-a1]  {TITLE}"]
 
     def test_show_lists_the_agent(self, started: Outcome, checkout: Path) -> None:
-        assert AGENT_LINE in fgraph(["show", "S-0001"], checkout).out
+        assert AGENT_LINE in fgraph(["show", "S-0001"], checkout, **UNCHECKED).out
 
     def test_the_json_of_status_holds_the_agent(self, started: Outcome, checkout: Path) -> None:
         assert agent_of(checkout) == "sonnet-a1"
@@ -173,33 +137,47 @@ class TestAStoryStartedWithAnAgent:
 class TestAFeatureStartedWithAnAgent:
     @pytest.fixture
     def started(self, repository: Path) -> Outcome:
-        return runs(repository, *ADD_FEATURE_STORIES, ["start", "F-0001", "--agent", "sonnet-a1"])
+        return runs(
+            repository,
+            *ADD_FEATURE_STORIES,
+            ["start", "F-0001", "--agent", "sonnet-a1"],
+            **UNCHECKED,
+        )
 
     def test_start_hands_its_first_work_item_to_the_agent(
         self, started: Outcome, repository: Path
     ) -> None:
-        assert AGENT_LINE in fgraph(["show", "S-0001"], repository).out
+        assert AGENT_LINE in fgraph(["show", "S-0001"], repository, **UNCHECKED).out
 
 
 class TestTheStartALandingMakesWhileTheFirstStoryHoldsAnAgent:
     @pytest.fixture
     def landed(self, repository: Path, tmp_path: Path) -> Outcome:
-        runs(repository, *ADD_FEATURE_STORIES, ["start", "F-0001", "--agent", "sonnet-a1"])
+        runs(
+            repository,
+            *ADD_FEATURE_STORIES,
+            ["start", "F-0001", "--agent", "sonnet-a1"],
+            **UNCHECKED,
+        )
         worktree = tmp_path / "project.worktrees" / LEAF
-        fgraph(["start", "T-0001"], worktree)
+        fgraph(["start", "T-0001"], worktree, **UNCHECKED)
         (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
         git(worktree, "add", "work.txt")
         git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-        fgraph(["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")], worktree)
-        return fgraph(LAND, repository)
+        fgraph(
+            ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
+            worktree,
+            **UNCHECKED,
+        )
+        return fgraph(LAND, repository, **UNCHECKED)
 
     def test_the_next_story_is_started_and_lists_no_agent(
         self, landed: Outcome, repository: Path
     ) -> None:
-        shown = fgraph(["show", "S-0002"], repository).out.splitlines()
+        shown = fgraph(["show", "S-0002"], repository, **UNCHECKED).out.splitlines()
         assert [line for line in shown if line.startswith(("  bucket", "  agent"))] == [
             "  bucket       in-progress"
         ]
 
     def test_the_completed_story_keeps_its_agent(self, landed: Outcome, repository: Path) -> None:
-        assert AGENT_LINE in fgraph(["show", "S-0001"], repository).out
+        assert AGENT_LINE in fgraph(["show", "S-0001"], repository, **UNCHECKED).out

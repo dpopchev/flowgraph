@@ -5,16 +5,17 @@ git; the identity of its commits comes from the environment and no git config is
 """
 
 import subprocess
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -37,35 +38,6 @@ def task(number: int) -> list[str]:
     return [*added, "--check", "true"]
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
-
-
 def git(cwd: Path, *args: str) -> str:
     """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
     done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
@@ -83,7 +55,9 @@ def turn_development_on(checkout: Path) -> None:
 
 def complete(task_id: str, worktree: Path) -> Outcome:
     """Complete the Task of that id in the worktree, in the commit its branch is at."""
-    return fgraph(["complete", task_id, "--commit", git(worktree, "rev-parse", "HEAD")], worktree)
+    return fgraph(
+        ["complete", task_id, "--commit", git(worktree, "rev-parse", "HEAD")], worktree, **UNCHECKED
+    )
 
 
 @pytest.fixture(autouse=True)
@@ -105,7 +79,7 @@ def checkout(tmp_path: Path) -> Path:
     git(path, "init", "--quiet", "--initial-branch", "main")
     turn_development_on(path)
     for argv in (ADD_STORY, task(1), task(2), task(3), ["start", "S-0001"]):
-        fgraph(argv, path)
+        fgraph(argv, path, **UNCHECKED)
     return path
 
 
@@ -113,12 +87,12 @@ def checkout(tmp_path: Path) -> Path:
 def worktree(checkout: Path, tmp_path: Path) -> Path:
     """The worktree of the started Story, its first Task started there."""
     path = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], path)
+    fgraph(["start", "T-0001"], path, **UNCHECKED)
     return path
 
 
 def test_a_task_removed_in_the_worktree_is_one_commit_of_its_branch(worktree: Path) -> None:
-    outcome = fgraph(DROP_WAITING, worktree)
+    outcome = fgraph(DROP_WAITING, worktree, **UNCHECKED)
     assert (
         outcome.status,
         outcome.out,
@@ -135,7 +109,7 @@ def test_a_task_removed_in_the_worktree_is_one_commit_of_its_branch(worktree: Pa
 def test_a_task_removed_on_main_is_refused_naming_the_worktree_and_writes_nothing(
     checkout: Path, worktree: Path
 ) -> None:
-    outcome = fgraph(DROP_WAITING, checkout)
+    outcome = fgraph(DROP_WAITING, checkout, **UNCHECKED)
     assert (
         outcome.status,
         outcome.err.splitlines()[-1:],
@@ -151,9 +125,9 @@ def test_a_task_removed_on_main_is_refused_naming_the_worktree_and_writes_nothin
 
 def test_a_story_whose_tasks_are_completed_or_removed_lands(checkout: Path, worktree: Path) -> None:
     for argv in (DROP_WAITING, DROP_STARTED, ["start", "T-0003"]):
-        fgraph(argv, worktree)
+        fgraph(argv, worktree, **UNCHECKED)
     complete("T-0003", worktree)
-    outcome = fgraph(LAND, checkout)
+    outcome = fgraph(LAND, checkout, **UNCHECKED)
     assert (outcome.status, outcome.out.startswith("landed S-0001 at")) == (0, True)
 
 
@@ -161,7 +135,7 @@ def test_a_story_with_tasks_in_backlog_is_refused_its_landing(
     checkout: Path, worktree: Path
 ) -> None:
     complete("T-0001", worktree)
-    outcome = fgraph(LAND, checkout)
+    outcome = fgraph(LAND, checkout, **UNCHECKED)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
         ["fgraph: error: S-0001 has Tasks to complete first: T-0002, T-0003"],

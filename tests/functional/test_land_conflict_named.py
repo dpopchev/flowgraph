@@ -6,16 +6,17 @@ is set so the landing reaches its merge: a branch that conflicts with main is be
 """
 
 import subprocess
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -36,35 +37,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -116,12 +88,16 @@ def conflicting(tmp_path: Path) -> Path:
     git(checkout, "add", ".fgraph/config.toml", "notes.txt")
     git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
     for argv in ([*ADD_STORY], [*ADD_TASK, *ADD_TASK_CHECK], ["start", "S-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, **UNCHECKED)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree)
+    fgraph(["start", "T-0001"], worktree, **UNCHECKED)
     (worktree / "notes.txt").write_text(WORK, encoding="utf-8")
-    fgraph(["commit", "T-0001", "--message", "feat: change the notes"], worktree)
-    fgraph(["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")], worktree)
+    fgraph(["commit", "T-0001", "--message", "feat: change the notes"], worktree, **UNCHECKED)
+    fgraph(
+        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
+        worktree,
+        **UNCHECKED,
+    )
     (checkout / "notes.txt").write_text(MAIN_CHANGE, encoding="utf-8")
     git(checkout, "add", "notes.txt")
     git(checkout, "commit", "--quiet", "--message", "chore: change the notes on main")
@@ -132,7 +108,7 @@ class TestALandOfABranchThatConflictsWithMain:
     @pytest.fixture
     def refused(self, conflicting: Path) -> tuple[Outcome, str]:
         before = git(conflicting, "rev-parse", "HEAD")
-        return fgraph(LAND, conflicting), before
+        return fgraph(LAND, conflicting, **UNCHECKED), before
 
     def test_land_exits_with_two(self, refused: tuple[Outcome, str]) -> None:
         assert refused[0].status == 2

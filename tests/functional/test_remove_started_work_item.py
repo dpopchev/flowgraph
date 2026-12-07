@@ -10,15 +10,17 @@ config is read.
 import json
 import subprocess
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -48,35 +50,6 @@ IDENTITY = {
 }
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
-
-
 def git(cwd: Path, *args: str) -> str:
     """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
     done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
@@ -100,7 +73,7 @@ def new_checkout(path: Path, *argvs: Sequence[str]) -> Path:
     git(path, "init", "--quiet", "--initial-branch", "main")
     turn_development_on(path)
     for argv in argvs:
-        fgraph(argv, path)
+        fgraph(argv, path, **UNCHECKED)
     return path
 
 
@@ -131,10 +104,10 @@ def worktree(checkout: Path, tmp_path: Path) -> Path:
 @pytest.fixture
 def worked(worktree: Path) -> str:
     """T-0001 completed at the head of the worktree and T-0002 started there: that commit."""
-    fgraph(["start", "T-0001"], worktree)
+    fgraph(["start", "T-0001"], worktree, **UNCHECKED)
     commit = git(worktree, "rev-parse", "HEAD")
-    fgraph(["complete", "T-0001", "--commit", commit], worktree)
-    fgraph(["start", "T-0002"], worktree)
+    fgraph(["complete", "T-0001", "--commit", commit], worktree, **UNCHECKED)
+    fgraph(["start", "T-0002"], worktree, **UNCHECKED)
     return commit
 
 
@@ -147,7 +120,7 @@ def task_facts(show: str) -> list[str]:
 class TestAStartedStoryRemovedOnMain:
     @pytest.fixture
     def removed(self, worked: str, checkout: Path) -> Outcome:
-        return fgraph(REMOVE, checkout)
+        return fgraph(REMOVE, checkout, **UNCHECKED)
 
     def test_remove_exits_with_zero(self, removed: Outcome) -> None:
         assert removed.status == 0
@@ -168,7 +141,7 @@ class TestAStartedStoryRemovedOnMain:
         ) == (0, f"+ {BRANCH}", True)
 
     def test_status_on_main_lists_it_under_removed(self, removed: Outcome, checkout: Path) -> None:
-        assert fgraph(["status"], checkout).out == (
+        assert fgraph(["status"], checkout, **UNCHECKED).out == (
             "Backlog (1)\n"
             "  S-0002  [1 T]  another title\n"
             "In Progress (0)\n"
@@ -179,7 +152,7 @@ class TestAStartedStoryRemovedOnMain:
         )
 
     def test_show_names_the_bucket_and_the_reason(self, removed: Outcome, checkout: Path) -> None:
-        assert fgraph(["show", "S-0001"], checkout).out.splitlines()[1:3] == [
+        assert fgraph(["show", "S-0001"], checkout, **UNCHECKED).out.splitlines()[1:3] == [
             "  bucket       removed",
             "  reason       pivoted",
         ]
@@ -187,7 +160,7 @@ class TestAStartedStoryRemovedOnMain:
     def test_show_keeps_the_completed_task_and_removes_the_others(
         self, removed: Outcome, worked: str, checkout: Path
     ) -> None:
-        show = fgraph(["show", "S-0001"], checkout).out
+        show = fgraph(["show", "S-0001"], checkout, **UNCHECKED).out
         assert task_facts(show) == ["completed", worked, "removed", "pivoted", "removed", "pivoted"]
 
     def test_the_remove_is_one_commit_of_main_holding_its_file_alone(
@@ -202,7 +175,7 @@ class TestAStartedStoryRemovedOnMain:
     def test_status_json_holds_it_removed_with_its_task_states(
         self, removed: Outcome, checkout: Path
     ) -> None:
-        document = json.loads(fgraph(["status", "--format", "json"], checkout).out)
+        document = json.loads(fgraph(["status", "--format", "json"], checkout, **UNCHECKED).out)
         items = [item for bucket in document["buckets"] for item in bucket["items"]]
         item = next(item for item in items if item["id"] == "S-0001")
         assert (item["state"], item["reason"], [task["state"] for task in item["tasks"]]) == (
@@ -212,19 +185,19 @@ class TestAStartedStoryRemovedOnMain:
         )
 
     def test_another_story_starts_after_it(self, removed: Outcome, checkout: Path) -> None:
-        outcome = fgraph(["start", "S-0002"], checkout)
+        outcome = fgraph(["start", "S-0002"], checkout, **UNCHECKED)
         assert (outcome.status, outcome.out.splitlines()[:1]) == (0, ["started S-0002"])
 
     def test_its_landing_is_refused_and_main_is_unmoved(
         self, removed: Outcome, checkout: Path
     ) -> None:
         head = git(checkout, "rev-parse", "HEAD")
-        outcome = fgraph(["land", "S-0001", "--message", "m"], checkout)
+        outcome = fgraph(["land", "S-0001", "--message", "m"], checkout, **UNCHECKED)
         assert (removed.status, outcome.status, git(checkout, "rev-parse", "HEAD")) == (0, 2, head)
 
 
 def test_a_start_beside_it_is_refused_under_development_parallel(checkout: Path) -> None:
-    outcome = fgraph(["start", "S-0002"], checkout)
+    outcome = fgraph(["start", "S-0002"], checkout, **UNCHECKED)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
         ["fgraph: error: S-0002 cannot start: development.parallel = 1, started already: S-0001"],
@@ -234,7 +207,7 @@ def test_a_start_beside_it_is_refused_under_development_parallel(checkout: Path)
 def test_a_story_removed_right_after_its_start_loses_its_branch_and_worktree(
     checkout: Path, worktree: Path
 ) -> None:
-    outcome = fgraph(REMOVE, checkout)
+    outcome = fgraph(REMOVE, checkout, **UNCHECKED)
     assert (
         outcome.out,
         git(checkout, "branch", "--list", BRANCH),
@@ -243,9 +216,13 @@ def test_a_story_removed_right_after_its_start_loses_its_branch_and_worktree(
 
 
 def test_a_blocked_story_is_removed(checkout: Path, worktree: Path) -> None:
-    fgraph(["block", "S-0001", "--reason", "no key", "--waiting-on", "developer"], worktree)
-    outcome = fgraph(REMOVE, checkout)
-    show = fgraph(["show", "S-0001"], checkout).out.splitlines()
+    fgraph(
+        ["block", "S-0001", "--reason", "no key", "--waiting-on", "developer"],
+        worktree,
+        **UNCHECKED,
+    )
+    outcome = fgraph(REMOVE, checkout, **UNCHECKED)
+    show = fgraph(["show", "S-0001"], checkout, **UNCHECKED).out.splitlines()
     assert (outcome.status, show[1:3], [line for line in show if "waiting on" in line]) == (
         0,
         ["  bucket       removed", "  reason       pivoted"],
@@ -256,10 +233,13 @@ def test_a_blocked_story_is_removed(checkout: Path, worktree: Path) -> None:
 def test_a_story_superseded_by_another_names_it_on_itself_and_its_tasks(
     worked: str, checkout: Path
 ) -> None:
-    fgraph(["remove", "S-0001", "--superseded-by", "S-0002"], checkout)
-    of_t2 = fgraph(["show", "S-0001"], checkout).out.split("T-0002")[1].split("T-0003")[0]
+    fgraph(["remove", "S-0001", "--superseded-by", "S-0002"], checkout, **UNCHECKED)
+    of_t2 = (
+        fgraph(["show", "S-0001"], checkout, **UNCHECKED).out.split("T-0002")[1].split("T-0003")[0]
+    )
     assert (
-        f"  S-0001  {TITLE}\n  superseded by S-0002\n" in fgraph(["status"], checkout).out,
+        f"  S-0001  {TITLE}\n  superseded by S-0002\n"
+        in fgraph(["status"], checkout, **UNCHECKED).out,
         "    reason           superseded by S-0002" in of_t2,
     ) == (True, True)
 
@@ -267,7 +247,7 @@ def test_a_story_superseded_by_another_names_it_on_itself_and_its_tasks(
 def test_a_remove_run_in_the_worktree_is_refused_naming_main(
     checkout: Path, worktree: Path
 ) -> None:
-    outcome = fgraph(REMOVE, worktree)
+    outcome = fgraph(REMOVE, worktree, **UNCHECKED)
     assert (outcome.status, outcome.err.splitlines()[-1]) == (
         2,
         f"fgraph: error: S-0001 is removed on main, in {checkout}: {worktree} is on {BRANCH}",
@@ -278,10 +258,10 @@ def test_under_a_started_feature_no_next_work_item_starts(tmp_path: Path) -> Non
     under = ("--parent", "F-0001")
     added = (ADD_FEATURE, [*ADD_STORY, *under], task("S-0001"), [*ADD_OTHER, *under])
     feature = new_checkout(tmp_path / "feature", *added, task("S-0002"), ["start", "F-0001"])
-    outcome = fgraph(REMOVE, feature)
+    outcome = fgraph(REMOVE, feature, **UNCHECKED)
     assert (
         outcome.out.splitlines()[:1],
         [line for line in outcome.out.splitlines() if line.startswith("started")],
-        fgraph(["show", "S-0002"], feature).out.splitlines()[1],
-        fgraph(["show", "F-0001"], feature).out.splitlines()[1],
+        fgraph(["show", "S-0002"], feature, **UNCHECKED).out.splitlines()[1],
+        fgraph(["show", "F-0001"], feature, **UNCHECKED).out.splitlines()[1],
     ) == (["removed S-0001"], [], "  bucket       backlog", "  bucket       in-progress")

@@ -14,8 +14,9 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import assert_never
 
+from flowgraph.across.held_value import board, bump, command, most
 from flowgraph.item.commands import Written
-from flowgraph.record.archive import ARCHIVE_BOARD, Archive, Archived, Unarchived
+from flowgraph.record.archive import ARCHIVE_BOARD
 from flowgraph.record.config import (
     CONFIG,
     DELIVERY_BUMP,
@@ -38,18 +39,7 @@ from flowgraph.record.config import (
     make_config,
 )
 from flowgraph.record.config_text import settings_text
-from flowgraph.record.layers import (
-    BumpedBy,
-    Bumping,
-    Gate,
-    Gated,
-    Limit,
-    NotBumped,
-    Parallel,
-    Ungated,
-    Unlimited,
-    age_text,
-)
+from flowgraph.record.layers import age_text
 from flowgraph.record.limits import LIMITS_AGENT, LIMITS_STARTED
 from flowgraph.record.listing import (
     STATUS_BACKLOG,
@@ -102,67 +92,23 @@ class SettingSet:
     config: Config
 
 
-def _most(limit: Limit) -> int | None:
-    """The count the limit holds; None for no limit."""
-    match limit:
-        case Parallel(most):
-            return most
-        case Unlimited():
-            return None
-        case _ as unreachable:
-            assert_never(unreachable)
-
-
-def _command(gate: Gate) -> str | None:
-    """The command line the gate holds; None for no gate."""
-    match gate:
-        case Gated(command):
-            return command
-        case Ungated():
-            return None
-        case _ as unreachable:
-            assert_never(unreachable)
-
-
-def _bump(bump: Bumping) -> str | None:
-    """The command line the bump holds; None for no bump."""
-    match bump:
-        case BumpedBy(command):
-            return command
-        case NotBumped():
-            return None
-        case _ as unreachable:
-            assert_never(unreachable)
-
-
-def _board(archive: Archive) -> str | None:
-    """The path the archive holds; None for no archive."""
-    match archive:
-        case Archived(board):
-            return board
-        case Unarchived():
-            return None
-        case _ as unreachable:
-            assert_never(unreachable)
-
-
 # Every key of the configuration, in the order it is listed.
 KEYS = (
     Key(GIT_COMMIT, Takes.TRUTH, lambda config: config.git.commit),
     Key(DEVELOPMENT_ENABLED, Takes.TRUTH, lambda config: config.development.enabled),
-    Key(DEVELOPMENT_PARALLEL, Takes.COUNT, lambda config: _most(config.development.parallel)),
+    Key(DEVELOPMENT_PARALLEL, Takes.COUNT, lambda config: most(config.development.parallel)),
     Key(DEVELOPMENT_MERGE, Takes.TEXT, lambda config: config.development.merge.value),
-    Key(DEVELOPMENT_GATE, Takes.TEXT, lambda config: _command(config.development.gate)),
+    Key(DEVELOPMENT_GATE, Takes.TEXT, lambda config: command(config.development.gate)),
     Key(DEVELOPMENT_DRIVER, Takes.TEXT, lambda config: config.development.driver.value),
     Key(DEVELOPMENT_MODE, Takes.TEXT, lambda config: config.development.mode.value),
     Key(DEVELOPMENT_BRANCH_MAX, Takes.TEXT, lambda c: age_text(c.development.branch_max)),
     Key(DEVELOPMENT_APPROVER, Takes.TEXT, lambda config: config.development.approver.value),
     Key(DELIVERY_PUSH, Takes.TRUTH, lambda config: config.delivery.push),
     Key(DELIVERY_TAG, Takes.TEXT, lambda config: config.delivery.tag.value),
-    Key(DELIVERY_BUMP, Takes.TEXT, lambda config: _bump(config.delivery.bump)),
-    Key(LIMITS_STARTED, Takes.COUNT, lambda config: _most(config.limits.started)),
-    Key(LIMITS_AGENT, Takes.COUNT, lambda config: _most(config.limits.agent)),
-    Key(ARCHIVE_BOARD, Takes.TEXT, lambda config: _board(config.archive)),
+    Key(DELIVERY_BUMP, Takes.TEXT, lambda config: bump(config.delivery.bump)),
+    Key(LIMITS_STARTED, Takes.COUNT, lambda config: most(config.limits.started)),
+    Key(LIMITS_AGENT, Takes.COUNT, lambda config: most(config.limits.agent)),
+    Key(ARCHIVE_BOARD, Takes.TEXT, lambda config: board(config.archive)),
     Key(STATUS_BACKLOG, Takes.COUNT, lambda config: listed_text(config.status.backlog)),
     Key(STATUS_IN_PROGRESS, Takes.COUNT, lambda config: listed_text(config.status.in_progress)),
     Key(STATUS_COMPLETED, Takes.COUNT, lambda config: listed_text(config.status.completed)),

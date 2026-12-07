@@ -12,3 +12,8 @@ filed_during = "S-0213"
 [criterion]
 observed = "In a record with no line governing it and before any commit holds it, fgraph about src/pkgx/other.py exits 2 with \"'src/pkgx/other.py' is no Story, Upkeep, Bug, Spike or Feature id\"; once the file is committed it prints \"no commit of the record touched src/pkgx/other.py\""
 expected = "fgraph about of a path with a slash that no commit and no line knows answers as for a known file with no links (that no commit touched it and no line governs it), never as a wrong id"
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-07 the developer decided (agree): fgraph about takes a path not yet in git as a file."
+noted = 2026-12-07 19:46:48+00:00

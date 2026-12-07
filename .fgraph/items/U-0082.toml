@@ -21,3 +21,11 @@ description = "Two files: pyproject.toml and uv.lock. In pyproject.toml change t
 check = "grep -qx 'version = \"0.30.2\"' pyproject.toml && uv lock --check"
 expected_output = "changed: pyproject.toml names version = \"0.30.2\"; uv.lock records the package flowgraph at 0.30.2, so uv lock --check passes"
 created = 2026-12-07 08:10:15+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-07 (patch only): the release after B-0088 is v0.30.2, tagged with fgraph release --version v0.30.2 in place of the v0.31.0 fgraph computes, since B-0088 changes only tests."
+noted = 2026-12-07 08:10:16+00:00
+about = [
+    "release",
+]

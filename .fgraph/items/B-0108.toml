@@ -1,0 +1,10 @@
+id = "B-0108"
+state = "backlog"
+title = "Cut the runs of the suite in which the tool show of test_the_call_gives_what_the_command_prints in tests/functional/test_mcp_reads.py differs from its command from one seen to none"
+description = "Filed by the coordinator from the hand-back of drafter haiku-b0091. Seen once and not rerun; its cause is not known, and that it has nothing to do with the help text is judged from the assert, not shown. The clone and its log are removed. The gate of the landing of B-0091 runs the same test again. Its Tasks are written when it is ordered."
+created = 2026-12-07 17:16:19+00:00
+filed_during = "B-0091"
+
+[criterion]
+observed = "on 2026-12-07, in one whole run of the suite by drafter haiku-b0091 in a clone of main whose only change was the menu summary of fgraph remove (2 failed, 7444 passed in 1674.51s), tests/functional/test_mcp_reads.py::test_the_call_gives_what_the_command_prints[show] failed: the one side held the JSON of S-0001, the other an empty text ([{'type': 'text', 'text': '...S-0001 JSON...'}] == [{'type': 'text', 'text': ''}])"
+expected = "the test passes in every run of the suite"

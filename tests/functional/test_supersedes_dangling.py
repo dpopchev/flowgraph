@@ -7,16 +7,14 @@ was. Run end to end on a record in a temporary directory, through the file adapt
 """
 
 from collections.abc import Callable
-from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import fgraph
 
 pytestmark = pytest.mark.functional
 
-NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a", "--when", "b", "--then", "c")
 BUILT = [
     ["add", "feature", "a feature", "--criterion", "a developer sees it"],
@@ -27,23 +25,6 @@ BUILT = [
     ["note", "S-0002", "--finding", "a third line", "--supersedes", "S-0001#1"],
     ["note", "F-0001", "--finding", "a line of the feature"],
 ]
-
-
-def fgraph(argv: list[str], cwd: Path) -> tuple[int, str]:
-    """Run the command in cwd, whose record is `.fgraph/`: its exit status and error output."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        lambda _: None,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: NOW,
-    )
-    return status, "".join(err)
 
 
 def replacing(old: str, new: str) -> Callable[[str], str]:
@@ -91,8 +72,8 @@ def test_each_read_of_a_supersedes_naming_no_line_exits_with_two_naming_the_file
     argv: list[str], record: Path
 ) -> None:
     path = broken(record, "items/S-0001.toml", DANGLING_EDIT)
-    status, err = fgraph(argv, record.parent)
-    assert (status, err.splitlines()[-1:]) == (
+    refused = fgraph(argv, record.parent)
+    assert (refused.status, refused.err.splitlines()[-1:]) == (
         2,
         [DANGLING_ERROR.format(path=path)],
     )
@@ -103,5 +84,5 @@ def test_a_write_of_a_record_with_a_supersedes_naming_no_line_leaves_every_file_
 ) -> None:
     broken(record, "items/S-0001.toml", DANGLING_EDIT)
     held = files_of(record)
-    status, _ = fgraph(["add", "story", "another title", *CRITERION], record.parent)
-    assert (status, files_of(record)) == (2, held)
+    refused = fgraph(["add", "story", "another title", *CRITERION], record.parent)
+    assert (refused.status, files_of(record)) == (2, held)

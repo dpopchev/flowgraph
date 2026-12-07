@@ -4,58 +4,18 @@ Run end to end through `run` on a record in a temporary directory, through the f
 the package; no git is opened.
 """
 
-from collections.abc import Sequence
-from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import fgraph
 
 pytestmark = pytest.mark.functional
 
-NOW = datetime(2026, 1, 1, tzinfo=UTC)
 ADD_STORY = ["add", "story", "a title", "--given", "a", "--when", "b", "--then", "c"]
 ADD_TASK = ["add", "task", "a task title", "--parent", "S-0001", "--output", "an output"]
 ADD_LINE = ["note", "S-0001", "--finding", "an earlier line"]
 RECORD = (ADD_STORY, ADD_TASK, ["start", "S-0001"], ["start", "T-0001"], ADD_LINE)
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on the files of that record."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    try:
-        status = run(
-            argv,
-            cwd,
-            Path.is_dir,
-            out.append,
-            err.append,
-            open_store=open_files,
-            now=lambda: NOW,
-            open_git=lambda _: None,
-        )
-    except SystemExit as refused:  # argparse refuses an option it does not know, before the run
-        status = int(str(refused.code))
-    return Outcome(status, "".join(out), "".join(err))
-
-
-def runs(cwd: Path, *argvs: Sequence[str]) -> Outcome:
-    """Run each command in cwd in turn; the outcome of the last."""
-    outcomes = [fgraph(argv, cwd) for argv in argvs]
-    return outcomes[-1]
 
 
 @pytest.fixture

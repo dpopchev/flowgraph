@@ -6,18 +6,15 @@ Run end to end through `run` on the real files of a directory in tmp_path, outsi
 tree.
 """
 
-from collections.abc import Sequence
-from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, read_config, run
+from flowgraph.cli import read_config
+from tests.functional.command import Effects, Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
-NOW = datetime(2026, 1, 1, tzinfo=UTC)
 ADD_STORY = [
     "add",
     "story",
@@ -30,39 +27,13 @@ ADD_STORY = [
     "another",
 ]
 
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd on its files, outside any git work tree."""
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: NOW,
-        load_config=read_config,
-        make_dir=Path.mkdir,
-    )
-    return Outcome(status, "".join(out), "".join(err))
+MAKING: Effects = {"load_config": read_config, "make_dir": Path.mkdir}
 
 
 class TestAPathGivenThatIsNotThere:
     @pytest.fixture
     def outcome(self, tmp_path: Path) -> Outcome:
-        return fgraph(["--dir", str(tmp_path / "record"), "init"], tmp_path)
+        return fgraph(["--dir", str(tmp_path / "record"), "init"], tmp_path, record=False, **MAKING)
 
     def test_exits_with_zero(self, outcome: Outcome) -> None:
         assert outcome.status == 0
@@ -81,21 +52,25 @@ class TestAStoryAddedAtThePathAfterInit:
     @pytest.fixture
     def added(self, tmp_path: Path) -> Outcome:
         record = str(tmp_path / "record")
-        fgraph(["--dir", record, "init"], tmp_path)
-        return fgraph(["--dir", record, *ADD_STORY], tmp_path)
+        fgraph(["--dir", record, "init"], tmp_path, record=False, **MAKING)
+        return fgraph(["--dir", record, *ADD_STORY], tmp_path, record=False, **MAKING)
 
     def test_is_added_with_zero(self, added: Outcome) -> None:
         assert added.status == 0
 
     def test_is_listed_under_backlog_by_status(self, added: Outcome, tmp_path: Path) -> None:
-        listed = fgraph(["--dir", str(tmp_path / "record"), "status"], tmp_path).out
+        listed = fgraph(
+            ["--dir", str(tmp_path / "record"), "status"], tmp_path, record=False, **MAKING
+        ).out
         assert "S-0001" in listed.split("backlog")[-1]
 
 
 class TestTheNameEveryCommandLooksFor:
     @pytest.fixture
     def outcome(self, tmp_path: Path) -> Outcome:
-        return fgraph(["--dir", str(tmp_path / ".fgraph"), "init"], tmp_path)
+        return fgraph(
+            ["--dir", str(tmp_path / ".fgraph"), "init"], tmp_path, record=False, **MAKING
+        )
 
     def test_exits_with_zero(self, outcome: Outcome) -> None:
         assert outcome.status == 0
@@ -109,7 +84,7 @@ class TestAPathThatIsADirectoryAlready:
 
     @pytest.fixture
     def outcome(self, held: Path) -> Outcome:
-        return fgraph(["--dir", str(held), "init"], held.parent)
+        return fgraph(["--dir", str(held), "init"], held.parent, record=False, **MAKING)
 
     def test_is_refused_by_name(self, outcome: Outcome, held: Path) -> None:
         lines = outcome.err.splitlines()
@@ -126,7 +101,12 @@ class TestAPathThatIsADirectoryAlready:
 class TestAPathWhoseParentIsNone:
     @pytest.fixture
     def outcome(self, tmp_path: Path) -> Outcome:
-        return fgraph(["--dir", str(tmp_path / "missing" / "record"), "init"], tmp_path)
+        return fgraph(
+            ["--dir", str(tmp_path / "missing" / "record"), "init"],
+            tmp_path,
+            record=False,
+            **MAKING,
+        )
 
     def test_is_refused_by_name(self, outcome: Outcome, tmp_path: Path) -> None:
         lines = outcome.err.splitlines()

@@ -6,13 +6,11 @@ tests assert on the refs listed, never on the day of a line.
 
 import json
 from collections.abc import Sequence
-from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph
 from tests.functional.completed_story import ADD_FEATURE, ADD_STORY, STANDING_ALONE
 
 pytestmark = pytest.mark.functional
@@ -39,36 +37,6 @@ ON_PENDING = (
 )
 RECORD = (*STANDING_ALONE, ADD_TERM, *ON_PENDING, *ON_COMPLETED)
 PENDING_ONLY = (*STANDING_ALONE, *ON_PENDING)
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on the files of that record."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    try:
-        status = run(
-            argv,
-            cwd,
-            Path.is_dir,
-            out.append,
-            err.append,
-            open_store=open_files,
-            open_git=lambda _: None,
-            now=lambda: datetime(2026, 1, 1, tzinfo=UTC),
-        )
-    except SystemExit as refused:  # argparse refuses an option it does not know, before the run
-        status = int(str(refused.code))
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def record(cwd: Path, script: Sequence[Sequence[str]]) -> None:

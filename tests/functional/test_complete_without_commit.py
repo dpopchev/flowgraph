@@ -6,18 +6,15 @@ one. Run end to end through `run` on a record in a temporary directory, through 
 adapters of the package.
 """
 
-from collections.abc import Sequence
-from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, read_config, run
+from flowgraph.cli import read_config
+from tests.functional.command import Effects, Outcome, fgraph, runs
 
 pytestmark = pytest.mark.functional
 
-NOW = datetime(2026, 1, 1, tzinfo=UTC)
 ADD_STORY = [
     *("add", "story", "a title"),
     *("--given", "a state", "--when", "an action", "--then", "another"),
@@ -39,45 +36,12 @@ STORY_DONE = ["complete", "S-0001"]
 TASK_DONE_IN_A_COMMIT = [*TASK_DONE, "--commit", "abc1234"]
 NEEDED = "is completed with --commit: the development is on, development.enabled = true"
 
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and its configuration."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: NOW,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
-
-
-def runs(cwd: Path, *argvs: Sequence[str]) -> Outcome:
-    """Run each command in cwd in turn; the outcome of the last."""
-    outcomes = [fgraph(argv, cwd) for argv in argvs]
-    return outcomes[-1]
+CONFIGURED: Effects = {"load_config": read_config, "run_check": lambda command, directory: 0}
 
 
 def completed(cwd: Path) -> Outcome:
     """The outcome of completing the Story, its Task completed before it, no commit named."""
-    return runs(cwd, *STARTED, TASK_DONE, STORY_DONE)
+    return runs(cwd, *STARTED, TASK_DONE, STORY_DONE, **CONFIGURED)
 
 
 def test_complete_of_the_story_without_a_commit_exits_with_zero(tmp_path: Path) -> None:
@@ -86,7 +50,7 @@ def test_complete_of_the_story_without_a_commit_exits_with_zero(tmp_path: Path) 
 
 def test_status_lists_the_story_under_completed(tmp_path: Path) -> None:
     completed(tmp_path)
-    assert fgraph(["status"], tmp_path).out == (
+    assert fgraph(["status"], tmp_path, **CONFIGURED).out == (
         "Backlog (0)\nIn Progress (0)\nCompleted (1)\n  S-0001  a title\n"
     )
 
@@ -94,7 +58,7 @@ def test_status_lists_the_story_under_completed(tmp_path: Path) -> None:
 def test_complete_of_the_task_without_a_commit_names_the_task_and_its_story_alone(
     tmp_path: Path,
 ) -> None:
-    assert runs(tmp_path, *STARTED, TASK_DONE).out == "completed T-0001 of S-0001\n"
+    assert runs(tmp_path, *STARTED, TASK_DONE, **CONFIGURED).out == "completed T-0001 of S-0001\n"
 
 
 def test_complete_of_the_story_without_a_commit_names_the_story_alone(tmp_path: Path) -> None:
@@ -103,7 +67,7 @@ def test_complete_of_the_story_without_a_commit_names_the_story_alone(tmp_path: 
 
 def test_show_lists_no_commit_of_the_story_nor_of_its_task(tmp_path: Path) -> None:
     completed(tmp_path)
-    assert fgraph(["show", "S-0001"], tmp_path).out == (
+    assert fgraph(["show", "S-0001"], tmp_path, **CONFIGURED).out == (
         "S-0001  a title\n"
         "  bucket       completed\n"
         "  given        a state\n"
@@ -119,8 +83,8 @@ def test_show_lists_no_commit_of_the_story_nor_of_its_task(tmp_path: Path) -> No
 def test_a_story_completed_without_a_commit_keeps_the_commit_given_for_its_task(
     tmp_path: Path,
 ) -> None:
-    runs(tmp_path, *STARTED, TASK_DONE_IN_A_COMMIT, STORY_DONE)
-    assert fgraph(["show", "S-0001"], tmp_path).out.splitlines()[-3:] == [
+    runs(tmp_path, *STARTED, TASK_DONE_IN_A_COMMIT, STORY_DONE, **CONFIGURED)
+    assert fgraph(["show", "S-0001"], tmp_path, **CONFIGURED).out.splitlines()[-3:] == [
         "    bucket           completed",
         "    commit           abc1234",
         "    expected output  an output",
@@ -134,7 +98,7 @@ def developed(tmp_path: Path) -> Path:
     (tmp_path / ".fgraph" / "config.toml").write_text(
         "[development]\nenabled = true\n", encoding="utf-8"
     )
-    runs(tmp_path, *STARTED_CHECKED)
+    runs(tmp_path, *STARTED_CHECKED, **CONFIGURED)
     return tmp_path
 
 
@@ -146,7 +110,7 @@ def developed(tmp_path: Path) -> Path:
 def test_a_complete_without_a_commit_with_the_development_on_exits_with_two_naming_the_key(
     argvs: list[list[str]], named: str, developed: Path
 ) -> None:
-    outcome = runs(developed, *argvs)
+    outcome = runs(developed, *argvs, **CONFIGURED)
     assert (outcome.status, outcome.err.splitlines()[-1]) == (
         2,
         f"fgraph: error: {named} {NEEDED}",
@@ -154,8 +118,8 @@ def test_a_complete_without_a_commit_with_the_development_on_exits_with_two_nami
 
 
 def test_a_complete_refused_for_its_commit_leaves_the_task_started(developed: Path) -> None:
-    runs(developed, TASK_DONE)
-    assert fgraph(["status"], developed).out == (
+    runs(developed, TASK_DONE, **CONFIGURED)
+    assert fgraph(["status"], developed, **CONFIGURED).out == (
         "Backlog (0)\n"
         "In Progress (1)\n"
         "  S-0001  0/1 T  a title\n"

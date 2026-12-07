@@ -12,17 +12,15 @@ import sys
 import tomllib
 from collections import Counter
 from collections.abc import Callable
-from datetime import UTC, datetime
 from pathlib import Path
 from types import ModuleType
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import fgraph
 
 pytestmark = pytest.mark.functional
 
-NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 STEPS = [
     ["add", "feature", "a feature title", "--criterion", "a developer sees it"],
@@ -45,23 +43,6 @@ def bound_reader(
 ) -> dict[str, object]:
     """A reader whose default parse is bound at its definition, as the readers of the record are."""
     return parse(text)
-
-
-def fgraph(argv: list[str], cwd: Path) -> tuple[int, str]:
-    """Run the command in cwd, whose record is `.fgraph/`, on the files of that record."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        lambda _: None,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: NOW,
-    )
-    return status, "".join(out)
 
 
 def modules_of_flowgraph() -> list[ModuleType]:
@@ -103,8 +84,7 @@ def counting(monkeypatch: pytest.MonkeyPatch) -> Counter[str]:
 def parses_of(argv: list[str], tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Counter[str]:
     """Run argv on the record and count each parse by the sha256 of its text."""
     for step in STEPS:
-        status, _ = fgraph(step, tmp_path)
-        assert status == 0, ERRORS
+        assert fgraph(step, tmp_path).status == 0, ERRORS
     counted = counting(monkeypatch)
     fgraph(argv, tmp_path)
     return counted

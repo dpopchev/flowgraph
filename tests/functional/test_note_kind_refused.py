@@ -4,48 +4,17 @@ It takes exactly one of --finding, --decision, --deviation and --progress. Run e
 record in a temporary directory, through the file adapters of the package.
 """
 
-from collections.abc import Sequence
-from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import fgraph
 
 pytestmark = pytest.mark.functional
 
-NOW = datetime(2026, 1, 1, tzinfo=UTC)
 ADD_STORY = ["add", "story", "a title", "--given", "a", "--when", "b", "--then", "c"]
 NONE_GIVEN = "one of the arguments --finding --decision --deviation --progress is required"
 ITEM = Path(".fgraph") / "items" / "S-0001.toml"
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on the files of that record."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=lambda _: None,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 @pytest.fixture
@@ -58,10 +27,9 @@ def record(tmp_path: Path) -> Path:
 def test_note_without_a_kind_exits_with_two_naming_the_four(
     record: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    with pytest.raises(SystemExit) as exited:
-        fgraph(["note", "S-0001"], record)
+    exited = fgraph(["note", "S-0001"], record)
     error = capsys.readouterr().err.splitlines()[-1]
-    assert (exited.value.code, error) == (2, f"fgraph note: error: {NONE_GIVEN}")
+    assert (exited.status, error) == (2, f"fgraph note: error: {NONE_GIVEN}")
 
 
 @pytest.mark.parametrize(
@@ -85,17 +53,15 @@ def test_note_without_a_kind_exits_with_two_naming_the_four(
 def test_note_with_two_kinds_exits_with_two_naming_the_second_and_the_first(
     record: Path, capsys: pytest.CaptureFixture[str], argv: list[str], message: str
 ) -> None:
-    with pytest.raises(SystemExit) as exited:
-        fgraph(argv, record)
+    exited = fgraph(argv, record)
     error = capsys.readouterr().err.splitlines()[-1]
-    assert (exited.value.code, error) == (2, f"fgraph note: error: {message}")
+    assert (exited.status, error) == (2, f"fgraph note: error: {message}")
 
 
 def test_a_note_with_two_kinds_writes_nothing(
     record: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     before = (record / ITEM).read_bytes()
-    with pytest.raises(SystemExit):
-        fgraph(["note", "S-0001", "--finding", "a", "--decision", "b"], record)
+    fgraph(["note", "S-0001", "--finding", "a", "--decision", "b"], record)
     capsys.readouterr()
     assert (record / ITEM).read_bytes() == before

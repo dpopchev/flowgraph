@@ -6,17 +6,14 @@ The wait between two frames is a fake that starts the Story, so no test sleeps.
 """
 
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
-NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 ADD_STORY = ["add", "story", "a title", *CRITERION]
 ADD_TASK = ["add", "task", "a task title", "--parent", "S-0001", "--output", "an output"]
@@ -30,15 +27,6 @@ CLEAR = "\x1b[H\x1b[2J"
 
 # Wait that many seconds before the next frame.
 Wait = Callable[[float], object]
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
 
 
 def head(record: Path, held: int = 1) -> str:
@@ -55,41 +43,25 @@ def interrupt(_: float) -> None:
     raise KeyboardInterrupt
 
 
-def fgraph(
+def watching(
     argv: Sequence[str],
     cwd: Path,
     wait: Wait = no_wait,
     width: int | None = None,
     height: int | None = None,
 ) -> Outcome:
-    """Run the command in cwd on the files of `.fgraph/`, waiting between two frames by wait.
+    """Run the command in cwd, waiting between two frames by wait, on a terminal of that size.
 
     Without a width the output is no terminal; without a height no frame is cut to one.
     """
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: NOW,
-        wait=wait,
-        width=lambda: width,
-        height=lambda: height,
-    )
-    return Outcome(status, "".join(out), "".join(err))
+    return fgraph(argv, cwd, wait=wait, width=lambda: width, height=lambda: height)
 
 
 @pytest.fixture
 def six_in_backlog(tmp_path: Path) -> Path:
     """The directory of a record with six Stories in Backlog, one above the top status lists."""
     for _ in range(6):
-        fgraph(ADD_STORY, tmp_path)
+        watching(ADD_STORY, tmp_path)
     return tmp_path
 
 
@@ -97,11 +69,11 @@ class TestAStoryInBacklogStartedBetweenTwoFrames:
     @pytest.fixture
     def watched(self, tmp_path: Path) -> Outcome:
         for argv in (ADD_STORY, ADD_TASK):
-            fgraph(argv, tmp_path)
-        return fgraph(
+            watching(argv, tmp_path)
+        return watching(
             ["watch", "--count", "2"],
             tmp_path,
-            wait=lambda _: fgraph(["start", "S-0001"], tmp_path),
+            wait=lambda _: watching(["start", "S-0001"], tmp_path),
         )
 
     def test_watch_exits_with_zero(self, watched: Outcome) -> None:
@@ -121,54 +93,54 @@ class TestAStoryInBacklogStartedBetweenTwoFrames:
 
 def test_watch_waits_five_seconds_between_two_frames(tmp_path: Path) -> None:
     waits: list[float] = []
-    fgraph(["watch", "--count", "3"], tmp_path, wait=waits.append)
+    watching(["watch", "--count", "3"], tmp_path, wait=waits.append)
     assert waits == [5, 5]
 
 
 def test_watch_waits_the_seconds_given_with_n(tmp_path: Path) -> None:
     waits: list[float] = []
-    fgraph(["watch", "-n", "0.5", "--count", "2"], tmp_path, wait=waits.append)
+    watching(["watch", "-n", "0.5", "--count", "2"], tmp_path, wait=waits.append)
     assert waits == [0.5]
 
 
 def test_ctrl_c_ends_watch_with_zero_after_the_frame_written(tmp_path: Path) -> None:
-    fgraph(ADD_STORY, tmp_path)
-    watched = fgraph(["watch"], tmp_path, wait=interrupt)
+    watching(ADD_STORY, tmp_path)
+    watched = watching(["watch"], tmp_path, wait=interrupt)
     assert watched == Outcome(0, head(tmp_path) + IN_BACKLOG, "")
 
 
 def test_on_a_terminal_a_frame_replaces_the_one_before_it(tmp_path: Path) -> None:
-    fgraph(ADD_STORY, tmp_path)
-    watched = fgraph(["watch", "--count", "2"], tmp_path, width=200)
+    watching(ADD_STORY, tmp_path)
+    watched = watching(["watch", "--count", "2"], tmp_path, width=200)
     frame = head(tmp_path) + IN_BACKLOG
     assert watched.out == f"{CLEAR}{frame}{CLEAR}{frame}"
 
 
 def test_on_a_terminal_watch_cuts_a_line_to_its_width(tmp_path: Path) -> None:
-    fgraph(["add", "story", LONG, *CRITERION], tmp_path)
-    watched = fgraph(["watch", "--count", "1"], tmp_path, width=40)
+    watching(["add", "story", LONG, *CRITERION], tmp_path)
+    watched = watching(["watch", "--count", "1"], tmp_path, width=40)
     assert watched.out.splitlines()[3] == "  S-0001  []  a title that is much lo..."
 
 
 def test_on_a_terminal_watch_cuts_a_frame_taller_than_it_and_names_the_lines_left_out(
     six_in_backlog: Path,
 ) -> None:
-    watched = fgraph(["watch", "--all", "--count", "1"], six_in_backlog, width=200, height=6)
+    watched = watching(["watch", "--all", "--count", "1"], six_in_backlog, width=200, height=6)
     assert watched.out == (
         f"{CLEAR}{head(six_in_backlog, 6)}Backlog (6)\n  S-0001  []  a title\n... 7 more lines\n"
     )
 
 
 def test_watch_written_to_no_terminal_lists_a_line_whole(tmp_path: Path) -> None:
-    fgraph(["add", "story", LONG, *CRITERION], tmp_path)
-    watched = fgraph(["watch", "--count", "1"], tmp_path)
+    watching(["add", "story", LONG, *CRITERION], tmp_path)
+    watched = watching(["watch", "--count", "1"], tmp_path)
     assert watched.out.splitlines()[3] == f"  S-0001  []  {LONG}"
 
 
 def test_watch_lists_the_first_line_of_the_backlog_then_how_many_more(
     six_in_backlog: Path,
 ) -> None:
-    watched = fgraph(["watch", "--count", "1"], six_in_backlog)
+    watched = watching(["watch", "--count", "1"], six_in_backlog)
     assert watched.out.splitlines()[3:7] == [
         "  S-0001  []  a title",
         "  ... 5 more",
@@ -178,7 +150,7 @@ def test_watch_lists_the_first_line_of_the_backlog_then_how_many_more(
 
 
 def test_watch_all_lists_every_item(six_in_backlog: Path) -> None:
-    watched = fgraph(["watch", "--all", "--count", "1"], six_in_backlog)
+    watched = watching(["watch", "--all", "--count", "1"], six_in_backlog)
     assert watched.out.splitlines()[7:9] == ["  S-0005  []  a title", "  S-0006  []  a title"]
 
 
@@ -195,7 +167,7 @@ def test_watch_all_lists_every_item(six_in_backlog: Path) -> None:
 def test_a_watch_refused_exits_with_two_and_names_why(
     argv: list[str], error: str, tmp_path: Path
 ) -> None:
-    outcome = fgraph(argv, tmp_path)
+    outcome = watching(argv, tmp_path)
     assert (outcome.status, outcome.out, outcome.err.splitlines()[-1:]) == (
         2,
         "",

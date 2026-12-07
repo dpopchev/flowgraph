@@ -5,13 +5,13 @@ each command one second after the one before it, on a terminal of a width given.
 """
 
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, read_config, run
+from flowgraph.cli import read_config
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -54,46 +54,23 @@ THREE = [
 ]
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-    @property
-    def lines(self) -> list[str]:
-        """The lines of the output."""
-        return self.out.splitlines()
-
-
-def fgraph(
+def on_terminal(
     argv: Sequence[str],
     cwd: Path,
     now: Callable[[], datetime],
     width: int | None = None,
     height: int | None = None,
 ) -> Outcome:
-    """Run the command in cwd on the files of `.fgraph/`, its clock the callable now."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
+    """Run the command in cwd at the clock now, on a terminal of that width and height, if any."""
+    return fgraph(
         argv,
         cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
         now=now,
         wait=lambda _: None,
         load_config=read_config,
         width=lambda: width,
         height=lambda: height,
     )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def at(moment: datetime) -> Callable[[], datetime]:
@@ -104,18 +81,18 @@ def at(moment: datetime) -> Callable[[], datetime]:
 def record(cwd: Path, argvs: Sequence[Sequence[str]]) -> Path:
     """Run each command in cwd a second after the one before; the directory."""
     for seconds, argv in enumerate(argvs):
-        fgraph(argv, cwd, at(START + timedelta(seconds=seconds)))
+        on_terminal(argv, cwd, at(START + timedelta(seconds=seconds)))
     return cwd
 
 
 def board(cwd: Path, width: int | None = 80) -> Outcome:
     """The outcome of `status --board` on that width."""
-    return fgraph(["status", "--board"], cwd, at(LATER), width)
+    return on_terminal(["status", "--board"], cwd, at(LATER), width)
 
 
 def listed(cwd: Path, width: int | None = 80) -> Outcome:
     """The outcome of `status` on that width."""
-    return fgraph(["status"], cwd, at(LATER), width)
+    return on_terminal(["status"], cwd, at(LATER), width)
 
 
 @pytest.fixture
@@ -135,12 +112,12 @@ def three(tmp_path: Path) -> Path:
 
 def test_the_first_line_is_the_heading_of_each_column(every: Path) -> None:
     heading = "Backlog (1)              | In Progress (1)          | Completed (1)"
-    assert board(every).lines[0] == heading
+    assert board(every).out.splitlines()[0] == heading
 
 
 def test_the_second_line_is_the_item_of_each_column(every: Path) -> None:
     item = "S-0003  title 3          | S-0002  title 2          | S-0001  title 1"
-    assert board(every).lines[1] == item
+    assert board(every).out.splitlines()[1] == item
 
 
 def test_the_board_holds_every_item_but_the_removed_one(every: Path) -> None:
@@ -158,42 +135,45 @@ def test_the_board_has_no_heading_of_removed(every: Path) -> None:
 
 
 def test_a_title_longer_than_the_column_ends_with_three_dots(longer: Path) -> None:
-    assert board(longer).lines[1].endswith("...")
+    assert board(longer).out.splitlines()[1].endswith("...")
 
 
 def test_no_line_is_wider_than_the_terminal(longer: Path) -> None:
-    assert max(len(line) for line in board(longer).lines) <= 80
+    assert max(len(line) for line in board(longer).out.splitlines()) <= 80
 
 
 def test_a_column_holding_more_than_its_cut_ends_with_how_many_more(three: Path) -> None:
-    assert board(three).lines[-1] == "... 2 more"
+    assert board(three).out.splitlines()[-1] == "... 2 more"
 
 
 def test_a_terminal_narrower_than_the_board_gets_one_line_that_says_why(every: Path) -> None:
-    assert board(every, 50).lines[0] == REASON
+    assert board(every, 50).out.splitlines()[0] == REASON
 
 
 def test_a_terminal_narrower_than_the_board_gets_the_list_under_that_line(every: Path) -> None:
-    assert board(every, 50).lines[1:] == listed(every, 50).lines
+    assert board(every, 50).out.splitlines()[1:] == listed(every, 50).out.splitlines()
 
 
 def test_a_terminal_of_66_columns_keeps_the_board(every: Path) -> None:
     columns = ("Backlog (1)", "In Progress (1)", "Completed (1)")
-    assert board(every, 66).lines[0] == " | ".join(name.ljust(20) for name in columns).rstrip()
+    assert (
+        board(every, 66).out.splitlines()[0]
+        == " | ".join(name.ljust(20) for name in columns).rstrip()
+    )
 
 
 def test_a_frame_of_watch_board_opens_with_the_head(every: Path) -> None:
-    out = fgraph(["watch", "--board", "--count", "1"], every, at(LATER))
-    assert out.lines[0] == "1/3 W  2026-01-01 01:00:09+00:00"
+    out = on_terminal(["watch", "--board", "--count", "1"], every, at(LATER))
+    assert out.out.splitlines()[0] == "1/3 W  2026-01-01 01:00:09+00:00"
 
 
 def test_a_frame_of_watch_board_is_the_board_under_its_head(every: Path) -> None:
-    out = fgraph(["watch", "--board", "--count", "1"], every, at(LATER), 80)
-    assert out.lines[2:] == board(every).lines
+    out = on_terminal(["watch", "--board", "--count", "1"], every, at(LATER), 80)
+    assert out.out.splitlines()[2:] == board(every).out.splitlines()
 
 
 def test_without_a_terminal_the_board_is_that_of_80_columns(every: Path) -> None:
-    assert board(every, None).lines == board(every, 80).lines
+    assert board(every, None).out.splitlines() == board(every, 80).out.splitlines()
 
 
 def test_status_without_board_prints_no_column_separator(every: Path) -> None:
@@ -201,4 +181,4 @@ def test_status_without_board_prints_no_column_separator(every: Path) -> None:
 
 
 def test_watch_without_board_prints_no_column_separator(every: Path) -> None:
-    assert " | " not in fgraph(["watch", "--count", "1"], every, at(LATER), 80).out
+    assert " | " not in on_terminal(["watch", "--count", "1"], every, at(LATER), 80).out

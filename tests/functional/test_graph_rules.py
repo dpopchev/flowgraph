@@ -4,18 +4,15 @@ Run end to end on a record in a temporary directory, through the file adapters o
 """
 
 import json
-from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import fgraph
 
 pytestmark = pytest.mark.functional
 
-NOW = datetime(2026, 1, 1, tzinfo=UTC)
 LIVE = "S-0001#2"
 STORY = ["add", "story", "the title", "--given", "a", "--when", "b", "--then", "c"]
 TASK = [
@@ -40,33 +37,6 @@ SETUP = [
 BARE = [["add", "term", "gate", "--means", "a check"], [*STORY, "--about", "gate"], TASK]
 KEYS = ["id", "kind", "title", "bucket"]
 ENTRY_KEYS = ["item", "kind", "noted", "text", "about", "governs"]
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: list[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on the files of that record."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: NOW,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def document(steps: list[list[str]], cwd: Path) -> dict[str, Any]:

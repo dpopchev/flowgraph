@@ -7,13 +7,13 @@ built, since a file that names a key the configuration lacks refuses every comma
 
 import re
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, read_config, run
+from flowgraph.cli import read_config
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -64,32 +64,9 @@ ONE_READY = [
 ]
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
-    """Run the command at that time in cwd, whose record is `.fgraph/`, on the files of it."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: at,
-        load_config=read_config,
-    )
-    return Outcome(status, "".join(out), "".join(err))
+def with_config(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
+    """Run the command at that time in cwd on a record whose config is read from its file."""
+    return fgraph(argv, cwd, at, load_config=read_config)
 
 
 def configured(cwd: Path, text: str) -> None:
@@ -102,10 +79,10 @@ def after(
 ) -> Outcome:
     """Run each command in cwd a second after the one before, write the text, then run the last."""
     for seconds, argv in enumerate(argvs):
-        fgraph(argv, cwd, START + timedelta(seconds=seconds))
+        with_config(argv, cwd, START + timedelta(seconds=seconds))
     if text is not None:
         configured(cwd, text)
-    return fgraph(last, cwd, START + timedelta(seconds=len(argvs)))
+    return with_config(last, cwd, START + timedelta(seconds=len(argvs)))
 
 
 def headings(out: str) -> list[str]:

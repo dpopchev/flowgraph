@@ -17,7 +17,8 @@ from typing import Any
 
 import pytest
 
-from flowgraph.cli import open_files, read_config, run
+from flowgraph.cli import read_config
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -26,35 +27,9 @@ AT = DAY + timedelta(days=4)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
-    """Run the command at that time in cwd, whose record is `.fgraph/`, on the files of it."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    try:
-        status = run(
-            argv,
-            cwd,
-            Path.is_dir,
-            out.append,
-            err.append,
-            open_store=open_files,
-            open_git=lambda _: None,
-            now=lambda: at,
-            load_config=read_config,
-        )
-    except SystemExit as refused:
-        status = int(str(refused.code))
-    return Outcome(status, "".join(out), "".join(err))
+def configured(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
+    """Run the command at that time in cwd on a record whose config is read from its file."""
+    return fgraph(argv, cwd, at, load_config=read_config)
 
 
 def kept(cwd: Path) -> dict[str, bytes]:
@@ -92,13 +67,13 @@ def built(cwd: Path) -> Reads:
         (DAY + 4 * day, ["complete", "S-0001"]),
     ]
     for at, argv in steps:
-        fgraph(argv, cwd, at)
+        configured(argv, cwd, at)
     before = kept(cwd)
-    text = fgraph(["status", "--times"], cwd, AT)
-    again_text = fgraph(["status", "--times"], cwd, AT)
-    plain = fgraph(["status"], cwd, AT)
-    document = fgraph(["status", "--format", "json"], cwd, AT)
-    again_document = fgraph(["status", "--format", "json"], cwd, AT)
+    text = configured(["status", "--times"], cwd, AT)
+    again_text = configured(["status", "--times"], cwd, AT)
+    plain = configured(["status"], cwd, AT)
+    document = configured(["status", "--format", "json"], cwd, AT)
+    again_document = configured(["status", "--format", "json"], cwd, AT)
     return Reads(before, text, again_text, plain, document, again_document, kept(cwd))
 
 

@@ -10,13 +10,13 @@ is removed. So the windows hold 2, 1, 0, 0 and the cycles are 5m, 2h and 1d, the
 
 import json
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, read_config, run
+from flowgraph.cli import read_config
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -26,35 +26,9 @@ CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 ADD_TASK = ["add", "task", "a task title", "--output", "an output"]
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
-    """Run the command at that time in cwd, whose record is `.fgraph/`, on the files of it."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    try:
-        status = run(
-            argv,
-            cwd,
-            Path.is_dir,
-            out.append,
-            err.append,
-            open_store=open_files,
-            open_git=lambda _: None,
-            now=lambda: at,
-            load_config=read_config,
-        )
-    except SystemExit as refused:
-        status = int(str(refused.code))
-    return Outcome(status, "".join(out), "".join(err))
+def configured(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
+    """Run the command at that time in cwd on a record whose config is read from its file."""
+    return fgraph(argv, cwd, at, load_config=read_config)
 
 
 def story(number: int, started: datetime, took: timedelta) -> list[tuple[datetime, list[str]]]:
@@ -81,7 +55,7 @@ def build(cwd: Path) -> None:
         (NOW - 2 * DAY, ["remove", "S-0005", "--reason", "not wanted"]),
     ]
     for at, argv in steps:
-        fgraph(argv, cwd, at)
+        configured(argv, cwd, at)
 
 
 @pytest.fixture(scope="module")
@@ -93,7 +67,7 @@ def cwd(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 def flow(cwd: Path, *argv: str) -> Outcome:
     """Run `fgraph flow` with the arguments at NOW in cwd."""
-    return fgraph(["flow", *argv], cwd, NOW)
+    return configured(["flow", *argv], cwd, NOW)
 
 
 def test_the_text_lists_the_windows_of_four_weeks(cwd: Path) -> None:
@@ -169,6 +143,6 @@ def test_format_xml_names_the_word(cwd: Path) -> None:
 
 
 def test_status_prints_the_same_before_and_after_a_flow_run(cwd: Path) -> None:
-    before = fgraph(["status"], cwd, NOW).out
+    before = configured(["status"], cwd, NOW).out
     flow(cwd)
-    assert fgraph(["status"], cwd, NOW).out == before
+    assert configured(["status"], cwd, NOW).out == before

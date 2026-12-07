@@ -6,13 +6,12 @@ Run end to end through `run` on the file adapters of a temporary record, with no
 """
 
 import json
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -31,39 +30,14 @@ SCRIPT = [
 ALL_REFS = ["S-0001#4", "S-0001#3", "S-0001#2", "S-0001#1"]
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: list[str], cwd: Path, day: int) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on the files of that record, no git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    try:
-        status = run(
-            argv,
-            cwd,
-            Path.is_dir,
-            out.append,
-            err.append,
-            open_store=open_files,
-            open_git=lambda _: None,
-            now=lambda: datetime(2026, 1, day, tzinfo=UTC),
-        )
-    except SystemExit as refused:  # argparse refuses an option it does not know, before the run
-        status = int(str(refused.code))
-    return Outcome(status, "".join(out), "".join(err))
+def on_day(argv: list[str], cwd: Path, day: int) -> Outcome:
+    """Run the command in cwd on the files of its record, on that day of January 2026."""
+    return fgraph(argv, cwd, datetime(2026, 1, day, tzinfo=UTC))
 
 
 def listed(recorded: Path, *options: str) -> Outcome:
     """The outcome of fgraph knowledge with the options, run on day 6 of the record."""
-    return fgraph(["knowledge", *options], recorded, 6)
+    return on_day(["knowledge", *options], recorded, 6)
 
 
 def document(recorded: Path, *options: str) -> dict[str, list[dict[str, object]]]:
@@ -79,7 +53,7 @@ def refs_of_text(out: str) -> list[str]:
 @pytest.fixture
 def recorded(tmp_path: Path) -> Path:
     for day, argv in SCRIPT:
-        assert fgraph(argv, tmp_path, day).status == 0, " ".join(argv)
+        assert on_day(argv, tmp_path, day).status == 0, " ".join(argv)
     return tmp_path
 
 

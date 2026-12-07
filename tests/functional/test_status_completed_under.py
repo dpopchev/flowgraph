@@ -6,13 +6,12 @@ each command one second after the one before it.
 
 import json
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -49,39 +48,16 @@ LISTED_UNDER = [
 ]
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
-    """Run the command at that time in cwd, whose record is `.fgraph/`, on the files of it."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: at,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
+def checked(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
+    """Run the command at that time in cwd, each check run exiting with zero."""
+    return fgraph(argv, cwd, at, run_check=lambda command, directory: 0)
 
 
 def status_after(cwd: Path, argvs: Sequence[Sequence[str]], last: Sequence[str]) -> Outcome:
     """Run each command in cwd a second after the one before, then the last; its outcome."""
     for seconds, argv in enumerate(argvs):
-        fgraph(argv, cwd, START + timedelta(seconds=seconds))
-    return fgraph(last, cwd, START + timedelta(seconds=len(argvs)))
+        checked(argv, cwd, START + timedelta(seconds=seconds))
+    return checked(last, cwd, START + timedelta(seconds=len(argvs)))
 
 
 def in_progress(lines: list[str]) -> list[str]:
@@ -107,7 +83,7 @@ class TestAFeatureInProgressWithItsFirstWorkItemCompleted:
     def test_watch_lists_under_the_feature_the_same_lines_as_status(
         self, tmp_path: Path, listed: list[str]
     ) -> None:
-        watched = fgraph(["watch", "--count", "1"], tmp_path, START + timedelta(seconds=99))
+        watched = checked(["watch", "--count", "1"], tmp_path, START + timedelta(seconds=99))
         assert in_progress(watched.out.splitlines()) == LISTED_UNDER
 
     def test_the_completed_work_item_is_on_no_line_of_completed(self, listed: list[str]) -> None:
@@ -115,7 +91,7 @@ class TestAFeatureInProgressWithItsFirstWorkItemCompleted:
 
     def test_status_as_json_lists_both_work_items_under_the_feature(self, tmp_path: Path) -> None:
         status_after(tmp_path, ONE_DONE, ["status"])
-        document = json.loads(fgraph(["status", "--format", "json"], tmp_path, START).out)
+        document = json.loads(checked(["status", "--format", "json"], tmp_path, START).out)
         feature = next(
             each for b in document["buckets"] for each in b["items"] if each["id"] == "F-0001"
         )

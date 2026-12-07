@@ -5,13 +5,12 @@ temporary record, with no git, so a --governs path is kept as given.
 """
 
 import json
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -50,36 +49,14 @@ SCRIPT = [
 ]
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: list[str], cwd: Path, day: int) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on the files of that record, no git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: datetime(2026, 1, day, tzinfo=UTC),
-    )
-    return Outcome(status, "".join(out), "".join(err))
+def on_day(argv: list[str], cwd: Path, day: int) -> Outcome:
+    """Run the command in cwd on the files of its record, on that day of January 2026."""
+    return fgraph(argv, cwd, datetime(2026, 1, day, tzinfo=UTC))
 
 
 def listed(recorded: Path, *options: str) -> Outcome:
     """The outcome of fgraph knowledge with the options, run on day 5 of the record."""
-    return fgraph(["knowledge", *options], recorded, 5)
+    return on_day(["knowledge", *options], recorded, 5)
 
 
 def tail(out: str, text: str) -> str:
@@ -90,7 +67,7 @@ def tail(out: str, text: str) -> str:
 @pytest.fixture
 def recorded(tmp_path: Path) -> Path:
     for day, argv in SCRIPT:
-        assert fgraph(argv, tmp_path, day).status == 0, " ".join(argv)
+        assert on_day(argv, tmp_path, day).status == 0, " ".join(argv)
     return tmp_path
 
 
@@ -112,7 +89,7 @@ def test_knowledge_lists_the_files_a_line_governs_at_its_end(recorded: Path) -> 
 )
 def test_knowledge_ends_a_line_as_show_ends_it(text: str, recorded: Path) -> None:
     assert tail(listed(recorded).out, text) == tail(
-        fgraph(["show", "S-0001"], recorded, 5).out, text
+        on_day(["show", "S-0001"], recorded, 5).out, text
     )
 
 

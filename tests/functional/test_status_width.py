@@ -5,13 +5,12 @@ each command one second after the one before it, on a terminal of a width given.
 """
 
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -30,42 +29,16 @@ COMPLETED = [
 ]
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, at: datetime, width: int | None = None) -> Outcome:
-    """Run the command at that time in cwd on the files of `.fgraph/`, on a terminal that wide.
-
-    Without a width the output is no terminal.
-    """
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: at,
-        width=lambda: width,
-    )
-    return Outcome(status, "".join(out), "".join(err))
+def at_width(argv: Sequence[str], cwd: Path, at: datetime, width: int | None = None) -> Outcome:
+    """Run the command at that time in cwd on a terminal that wide, no terminal without one."""
+    return fgraph(argv, cwd, at, width=lambda: width)
 
 
 def status_after(cwd: Path, argvs: Sequence[Sequence[str]], width: int | None) -> Outcome:
     """Run each command in cwd a second after the last, then `fgraph status` on that width."""
     for seconds, argv in enumerate(argvs):
-        fgraph(argv, cwd, START + timedelta(seconds=seconds))
-    return fgraph(["status"], cwd, START + timedelta(seconds=len(argvs)), width)
+        at_width(argv, cwd, START + timedelta(seconds=seconds))
+    return at_width(["status"], cwd, START + timedelta(seconds=len(argvs)), width)
 
 
 class TestAStoryWhoseLineIsLongerThanTheTerminal:

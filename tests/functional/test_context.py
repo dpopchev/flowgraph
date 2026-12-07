@@ -3,13 +3,12 @@
 Run end to end on a record in a temporary directory, through run() of the package.
 """
 
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -19,34 +18,9 @@ QUESTIONS = 12
 FIT = 5  # the questions a narrow budget holds
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: list[str], cwd: Path, day: int = 1) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on the files of that record."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    try:
-        status = run(
-            argv,
-            cwd,
-            Path.is_dir,
-            out.append,
-            err.append,
-            open_store=open_files,
-            open_git=lambda _: None,
-            now=lambda: datetime(2026, 1, day, tzinfo=UTC),
-        )
-    except SystemExit as refused:  # argparse refuses what it does not know, before the run
-        status = int(str(refused.code))
-    return Outcome(status, "".join(out), "".join(err))
+def on_day(argv: list[str], cwd: Path, day: int = 1) -> Outcome:
+    """Run the command in cwd on the files of its record, on that day of January 2026."""
+    return fgraph(argv, cwd, datetime(2026, 1, day, tzinfo=UTC))
 
 
 def record(cwd: Path) -> None:
@@ -71,7 +45,7 @@ def record(cwd: Path) -> None:
         text = f"question {number:02d} {FILLER}"
         script.append((3 + number, ["note", "S-0001", "--finding", text, "--open"]))
     for day, argv in script:
-        fgraph(argv, cwd, day)
+        on_day(argv, cwd, day)
 
 
 def closing(count: int) -> str:
@@ -95,12 +69,12 @@ def cwd(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 @pytest.fixture(scope="module")
 def status(cwd: Path) -> Outcome:
-    return fgraph(["status"], cwd)
+    return on_day(["status"], cwd)
 
 
 @pytest.fixture(scope="module")
 def live(cwd: Path) -> Outcome:
-    return fgraph(["knowledge", "--live"], cwd)
+    return on_day(["knowledge", "--live"], cwd)
 
 
 @pytest.fixture(scope="module")
@@ -115,13 +89,13 @@ def cut(questions: list[str]) -> list[str]:
 
 @pytest.fixture(scope="module")
 def printed(cwd: Path) -> Outcome:
-    return fgraph(["context"], cwd)
+    return on_day(["context"], cwd)
 
 
 @pytest.fixture(scope="module")
 def narrow(cwd: Path, status: Outcome) -> Outcome:
     budget = len(status.out) + FIT * (WIDTH + 1) + len(closing(QUESTIONS + 2 - FIT))
-    return fgraph(["context", "--budget", str(budget)], cwd)
+    return on_day(["context", "--budget", str(budget)], cwd)
 
 
 def body(out: str, status: Outcome) -> list[str]:
@@ -187,7 +161,7 @@ class TestTheContextUnderANarrowBudget:
 
 class TestABudgetThatIsRefused:
     def test_a_budget_of_zero_is_refused_in_one_line(self, cwd: Path) -> None:
-        refused = fgraph(["context", "--budget", "0"], cwd)
+        refused = on_day(["context", "--budget", "0"], cwd)
         assert refused.err.splitlines()[-1] == (
             "fgraph: error: the budget is '0': give a whole number of 1 or more"
         )
@@ -196,7 +170,7 @@ class TestABudgetThatIsRefused:
         self, cwd: Path, status: Outcome
     ) -> None:
         needed = len(status.out) + len(closing(QUESTIONS + 2))
-        refused = fgraph(["context", "--budget", "10"], cwd)
+        refused = on_day(["context", "--budget", "10"], cwd)
         assert refused.err.splitlines()[-1] == (
             f"fgraph: error: the budget of 10 characters is under the {needed} the status "
             f"and its closing line take: give --budget {needed} or more"

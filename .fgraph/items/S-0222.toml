@@ -53,13 +53,15 @@ commit = "aa787b9e8d57c10fe3d1ff87326768d110740d65"
 
 [[tasks]]
 id = "T-1176"
-state = "started"
+state = "completed"
 title = "Show the steps of done in the text of a completed work item -> fgraph show of a completed work item ends with the Done block"
 description = "Files: src/flowgraph/across/feature_item.py (show_any_item); new src/flowgraph/across/done_item.py (keeps feature_item.py under 250 lines; it reads holds_in of refs/heads/main for merged, the first v* tag by find_tags and holds_commit for tagged, tracking_ref of main then holds_in for pushed, the gate, the mode, delivery.push and delivery.install from the configuration, and the progress lines of the item for installed); src/flowgraph/parser/views.py (the show case builds done_of from config, open_git and record, which it already holds); new tests/status/test_show_done.py (marker view). One assert per test: a completed work item ends with the Done block; an item of the Backlog shows no block; show_text of the same item is unchanged; the brief still prints the text it printed. Existing tests that compare the whole text fgraph show prints for a completed work item gain the Done block and nothing else: tests/functional/test_complete_story.py, tests/functional/test_complete_upkeep.py and tests/functional/test_complete_without_commit.py, the list of the run of tests/status, tests/across, tests/mcp and tests/functional on 2026-12-07. tests/functional/test_verify_kinds.py (test_a_blank_text_is_refused_and_nothing_is_written) asserts that the text of the show lacks the word verified, which the record line of the Done block now holds: its assert is narrowed so that it still fails when the refused verify wrote an answer. Design: the block is appended by show_any_item and never by show_text of src/flowgraph/status/show.py, because fgraph brief embeds show_text (src/flowgraph/brief/text.py) and must not change. With no git work tree every step read from git is no or off and the block is still printed. A Feature and a Task show no block. Red first: the check exits 4, the test file missing. Out of bounds: src/flowgraph/status/show.py, src/flowgraph/status/show_document.py, src/flowgraph/brief/, docs/."
 check = "uv run pytest tests/status/test_show_done.py -q -p no:cacheprovider"
 expected_output = "changed: show_any_item of src/flowgraph/across/feature_item.py takes done_of (a callable from the detail of a work item to its steps or None, default none) and appends done_text after show_text for a completed work item; created: src/flowgraph/across/done_item.py, the shell that reads the facts of DoneFacts from the configuration, git and the tags and returns the steps; changed: the show case of src/flowgraph/parser/views.py passes done_of; tests/status/test_show_done.py proves the text with a fake done_of"
 created = 2026-12-05 15:50:48+00:00
 started = 2026-12-07 19:05:19+00:00
+completed = 2026-12-07 19:29:57+00:00
+commit = "9a72a353c23a88df85ffe01ebbf0e47f54d430e2"
 
 [[tasks]]
 id = "T-1177"

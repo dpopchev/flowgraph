@@ -13,6 +13,11 @@ agent = "haiku-b0089"
 commit = "894a6fa7"
 filed_during = "B-0080"
 
+[verified]
+answer = "yes"
+text = "Run by subagent haiku-b0089 on 2026-12-07 on main from b30a8e8f to b0e1fd01, both holding the landing 894a6fa7, nothing outside .fgraph changed between them. In throwaway records whose [[tasks]] was cut, fgraph show S-0001, its --format json and fgraph status each exited 2 for a started, a blocked and a completed Story, with the usage line every refusal prints and one error line: fgraph: error: <path>/.fgraph/items/S-0001.toml holds no Story: tasks is missing, which the state <state> takes. A Backlog Story with no Task still showed, exit 0. make check exited 0, 7446 passed in 1286.31s. The only other record found under ~/.claude and ~/projects, that of ~/.claude, reads with this code: fgraph status exit 0."
+on = 2026-12-07 13:02:21+00:00
+
 [criterion]
 observed = "on main at 25d472d4 on 2026-12-05, in a throwaway record (no git): a Story with one Task was started, then the [[tasks]] table was cut from .fgraph/items/S-0001.toml; fgraph show S-0001 exited 0 and printed the item with bucket in-progress and Tasks (0), with no refusal, while read_work_item of such a file raises WorkItemFileError naming it since B-0080 (criterion run of subagent haiku-b0080). Which read fgraph show uses is not traced."
 expected = "fgraph show of a started, blocked or completed work item whose file holds no Task is refused in one line naming the file, as read_work_item refuses it"

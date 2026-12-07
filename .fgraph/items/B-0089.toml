@@ -1,5 +1,5 @@
 id = "B-0089"
-state = "started"
+state = "completed"
 title = "Cut the started work item files holding no Task that fgraph show prints as valid from every one to none"
 description = "Filed on 2026-12-05 by the coordinator from the criterion run of B-0080. Open: whether every read of a work item file should refuse an illegal state, or show may print what the file holds. Its Tasks are written when it is ordered."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-05 06:30:19+00:00
 started = 2026-12-07 11:33:06+00:00
+completed = 2026-12-07 12:37:30+00:00
 agent = "haiku-b0089"
+commit = "894a6fa7"
 filed_during = "B-0080"
 
 [criterion]

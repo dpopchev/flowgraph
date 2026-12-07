@@ -11,3 +11,9 @@ created = 2026-12-07 19:44:20+00:00
 given = "a record whose term widget an item and a knowledge line are about"
 when = "the developer changes the meaning of widget on main"
 then = "fgraph terms lists widget with the new meaning, the item and the line are still about it, and git holds the old meaning"
+
+[[knowledge]]
+kind = "finding"
+text = "Unknowns of the inbox note 2026-12-07-claude-term-upkeep.md, as its sender wrote them:  - whether a changed meaning is kept as a Decision of the record or only in the git history. Not decided. - `fgraph add term gate` was accepted in a record that had no `gate`, though `gate` is a term of the process there (`fgraph remove gate` then answers `it is a term of the process`): whether that add should be refused, or told apart, is not decided, and the probe did not pursue it. - the removal of a term another term names: the documentation says it is refused; the probe removed only a term that names another, which succeeded. Not tested the other way. "
+noted = 2026-12-07 19:44:24+00:00
+mark = "open"

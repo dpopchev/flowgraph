@@ -13,3 +13,12 @@ filed_during = "U-0020"
 given = "main at 69171a6b, where tests/functional/test_refused_restores.py imports fgraph from tests/functional/test_write_refused.py and calls it with the store as third positional argument, and test_write_refused.py keeps the line fgraph = on_store for it"
 when = "make check runs"
 then = "it still passes with the same count of tests, test_refused_restores.py taking fgraph from tests/functional/command.py and test_write_refused.py binding no name fgraph, runs or Outcome"
+
+[[tasks]]
+id = "T-1202"
+state = "backlog"
+title = "Move tests/functional/test_refused_restores.py to the fgraph of tests/functional/command.py -> tests/functional/test_write_refused.py binds no name fgraph"
+description = "2 files changed: tests/functional/test_refused_restores.py, tests/functional/test_write_refused.py . In the first, import fgraph from tests.functional.command in place of .test_write_refused and pass the store by keyword (open_store=) where it is the third positional argument (line 64); in the second, remove the line fgraph = on_store. No file of src/ changes and no test is added, removed or renamed; the count of tests collected in tests/functional (2951 on 2026-12-07) is measured again if it moved before this is ordered. Out of bounds: every file under src/, tests/functional/command.py, every other file of tests/functional, the docs."
+check = "! grep -qE '^(fgraph|runs|Outcome) *=' tests/functional/test_write_refused.py && ! grep -q 'test_write_refused import' tests/functional/test_refused_restores.py && test \"$(uv run pytest tests/functional --collect-only -q -p no:cacheprovider | grep -c '::')\" -eq 2951 && uv run pytest tests/functional/test_write_refused.py tests/functional/test_refused_restores.py -q -p no:cacheprovider && uv run ruff check tests/functional && uv run pyright"
+expected_output = "changed: tests/functional/test_refused_restores.py imports fgraph from tests/functional/command.py and gives its store as the effect open_store; tests/functional/test_write_refused.py holds no line fgraph = on_store"
+created = 2026-12-07 13:57:55+00:00

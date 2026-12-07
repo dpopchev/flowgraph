@@ -22,6 +22,15 @@ check = "uv run pytest tests/work_item -q -p no:cacheprovider -k every_read_refu
 expected_output = "changed: the models StartedItemFile, BlockedItemFile and CompletedItemFile of src/flowgraph/work_item/held_file.py refuse an empty or missing task list, so every read of such a file raises WorkItemFileError naming it; tests/work_item/test_work_item_file.py holds tests named test_every_read_refuses_* for the three states, seen failing first"
 created = 2026-12-07 11:32:27+00:00
 
+[[tasks]]
+id = "T-1201"
+state = "backlog"
+title = "Update docs/reference.md -> it says a started, blocked or completed file with no Task is refused, with the line fgraph prints"
+description = "One file: docs/reference.md, the passage that lists the files refused when they are read, by every command (near line 1000 to 1035 on 2026-12-07; find it by its words). Add the rule and one example line, the line fgraph prints as seen by running the changed code on a throwaway record, not written from memory. Keep the words a started, blocked or completed file on one line: the check greps them. Plain ASCII. make check passes before the commit, the last of the work item. Out of bounds: every other file."
+check = "grep -q 'a started, blocked or completed file' docs/reference.md"
+expected_output = "changed: docs/reference.md says, beside the other refusals of a file read, that a started, blocked or completed file that holds no Task is refused by every command, with the line fgraph prints as its example"
+created = 2026-12-07 11:32:37+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "The developer decided on 2026-12-07 (every) the open question of this Bug: every read refuses a started, blocked or completed work item file that holds no Task, not fgraph show alone, as docs/reference.md says of an invalid file. Traced by read-only subagent sonnet-b0089 on 2026-12-07: no work item file of this record is in that state; the files of other records were not checked."

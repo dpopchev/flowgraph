@@ -17,6 +17,9 @@ of the work tree of main, with `{version}` put in place (flowgraph.development.b
 changes is committed, and the tag is made on that commit. A command that fails leaves no commit
 and no tag. A tag made by a landing is not bumped.
 
+`[delivery] install`, when set, is run last, after the tag and its push
+(flowgraph.development.install); a command that fails undoes nothing.
+
 `[delivery] push` pushes the tag to the remote main tracks once it is made: a push that fails
 leaves the tag as it is, since a tag is never deleted. When the bump made a commit, main is
 pushed before the tag, so the remote holds the commit the tag names.
@@ -28,6 +31,7 @@ It asks no answer of `fgraph verify`.
 """
 
 from collections.abc import Iterator
+from dataclasses import replace
 from pathlib import Path
 from typing import assert_never
 
@@ -37,6 +41,7 @@ from flowgraph.development.bump import BumpError, bump_release, no_step
 from flowgraph.development.commit import OpenGit, ReleaseSteps, Said, WorkTree
 from flowgraph.development.gate import RunGate
 from flowgraph.development.git import GitError
+from flowgraph.development.install import install_said
 from flowgraph.development.on_main import check_on_main
 from flowgraph.development.version import (
     Bump,
@@ -173,6 +178,8 @@ def release_trunk(
     With `delivery.bump` set, the command runs through run_step with the version computed, before
     the tag, and its changes are committed: the tag is made on that commit, and main is pushed
     before it under the push when the bump made one. A bump refused is a ReleaseError, no tag.
+    With `delivery.install` set, its command runs last, through run_step, after the tag and its
+    push: a failure leaves the tag, with the status 2 and a warning.
     """
     work_tree = open_git(record)
     if work_tree is None:
@@ -194,7 +201,9 @@ def release_trunk(
     tag = version_text(next_version(last, bump) if named is None else named)
     bumped = _bumped(work_tree, tag, config, run_step)
     sha = steps.make_tag(tag, f"release {tag}", MAIN)
-    return Said(f"{bumped}tagged {tag} at {sha}\n{_pushed_tag(steps, tag, sha, config)}")
+    lines = f"{bumped}tagged {tag} at {sha}\n{_pushed_tag(steps, tag, sha, config)}"
+    installed = install_said(config.delivery.install, work_tree.path, run_step, "the tag stands")
+    return replace(installed, out=lines + installed.out)
 
 
 def tags_landing(tag: TagAt, alone: bool, closes: bool) -> bool:

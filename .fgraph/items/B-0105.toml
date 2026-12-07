@@ -10,3 +10,9 @@ created = 2026-12-07 12:05:34+00:00
 [criterion]
 observed = "in a repository that is a bare git dir with a separate work tree, GIT_DIR and GIT_WORK_TREE exported, its record found through git config fgraph.record, in development.mode = trunk, with a started Task that names FILE: fgraph scope FILE exits 1 with 'is in no work tree of the repository'"
 expected = "fgraph scope FILE prints the scope of the file as in an ordinary checkout -- the line an ordinary checkout prints for a file its started Task names, exit 0; the answers for an ordinary checkout stay as they are"
+
+[[knowledge]]
+kind = "finding"
+text = "Unknowns of the inbox note 2026-12-07-claude-fgraph-bare-repo.md, as its sender wrote them, for B-0105 and B-0106 alike: (1) cause -- whether fgraph takes the work tree from git worktree list (which names the git dir for a bare repository) or from git rev-parse --show-toplevel; not checked in the source of fgraph. (2) other commands -- whether fgraph commit and fgraph land in trunk mode have the same limit; not tried. The two Bugs may share one cause: whether they are one fix or two is decided when they are ordered."
+noted = 2026-12-07 12:05:56+00:00
+mark = "open"

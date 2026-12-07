@@ -20,13 +20,13 @@ driver = "agent"
 # Who approves a landing: agent, or developer (fgraph land --approved).
 # approver = "agent"
 
-# [delivery]
+[delivery]
 # Push main once a landing is whole.
 # push = false
 # Tag main with its version at feature-close, close, or never (none).
 # tag = "none"
 # The command line a release runs, with {version}, before it tags; none until set with fgraph config set.
-# bump = none
+bump = "uv version {version}"
 # The command line a landing and a release end by running; none until set with fgraph config set.
 # install = none
 

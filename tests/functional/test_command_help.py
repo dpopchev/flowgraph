@@ -162,10 +162,10 @@ def test_the_help_menu_says_a_landing_runs_its_gate() -> None:
     )
 
 
-def test_the_help_menu_says_a_remove_takes_a_work_item_a_task_or_a_feature() -> None:
+def test_the_help_menu_says_a_remove_takes_a_work_item_a_task_or_a_feature_or_a_term() -> None:
     menu = " ".join(stored(["--help"]).out.split())
     summary = menu.split(" remove ", 1)[1].split(" note ", 1)[0]
-    assert summary == "remove a work item, a Task or a Feature, kept with its reason"
+    assert summary == "remove a work item, a Task or a Feature, kept with its reason, or a term"
 
 
 def test_the_help_of_reorder_names_the_feature_beside_the_work_item() -> None:

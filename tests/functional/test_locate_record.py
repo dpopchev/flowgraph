@@ -1,14 +1,14 @@
 """The criterion of the record lookup: `fgraph` names its record, or fails naming the flag."""
 
 from collections.abc import Collection, Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Never
 
 import pytest
 
-from flowgraph.cli import Store, run
+from flowgraph.cli import Store
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -21,26 +21,14 @@ def never_read(*_: object) -> Never:
     raise AssertionError("no Story is read one by one here")
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], *existing: str) -> Outcome:
+def stored(argv: Sequence[str], *existing: str) -> Outcome:
     """Run the command in CWD, where only the named entries are directories."""
     dirs: Collection[Path] = {CWD / name for name in existing}
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
+    return fgraph(
         argv,
         CWD,
-        lambda path: path in dirs,
-        out.append,
-        err.append,
+        record=False,
+        is_dir=lambda path: path in dirs,
         open_store=lambda _: Store(
             find_work_item_rows=lambda _: [],
             load_work_item=never_read,
@@ -52,16 +40,13 @@ def fgraph(argv: Sequence[str], *existing: str) -> Outcome:
             find_changed_files=lambda: [],
             restore_files=lambda: None,
         ),
-        open_git=lambda _: None,
-        now=lambda: NOW,
     )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 class TestWithTheDotDirectory:
     @pytest.fixture
     def outcome(self) -> Outcome:
-        return fgraph([], ".fgraph", "fgraph")
+        return stored([], ".fgraph", "fgraph")
 
     def test_exits_with_zero(self, outcome: Outcome) -> None:
         assert outcome.status == 0
@@ -75,12 +60,12 @@ class TestWithTheDotDirectory:
 
 class TestWithThePlainDirectory:
     def test_names_the_plain_directory(self) -> None:
-        assert fgraph([], "fgraph").out.endswith("record: /work/fgraph\n")
+        assert stored([], "fgraph").out.endswith("record: /work/fgraph\n")
 
 
 class TestWithTheDirectoryGiven:
     def test_names_the_directory_given(self) -> None:
-        assert fgraph(["--dir", "/work/other"], ".fgraph", "other").out.endswith(
+        assert stored(["--dir", "/work/other"], ".fgraph", "other").out.endswith(
             "record: /work/other\n"
         )
 
@@ -88,7 +73,7 @@ class TestWithTheDirectoryGiven:
 class TestWithoutARecord:
     @pytest.fixture
     def outcome(self) -> Outcome:
-        return fgraph([])
+        return stored([])
 
     def test_exits_with_two(self, outcome: Outcome) -> None:
         assert outcome.status == 2
@@ -106,7 +91,7 @@ class TestWithoutARecord:
 class TestWithAGivenPathThatIsNoDirectory:
     @pytest.fixture
     def outcome(self) -> Outcome:
-        return fgraph(["--dir", "/work/missing"], ".fgraph")
+        return stored(["--dir", "/work/missing"], ".fgraph")
 
     def test_exits_with_two(self, outcome: Outcome) -> None:
         assert outcome.status == 2

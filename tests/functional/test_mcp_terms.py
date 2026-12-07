@@ -16,6 +16,8 @@ from typing import Any
 
 import pytest
 
+from tests.functional.command import Outcome
+
 pytestmark = pytest.mark.functional
 
 SCRIPT: Sequence[Sequence[str]] = (
@@ -38,15 +40,6 @@ SCRIPT: Sequence[Sequence[str]] = (
 RELATED = "related gate part-of lane\n"
 REFUSED_ARGUMENTS = "the arguments of relate are refused: second: Field required"
 REQUIRED = {"terms": ["directory"], "relate": ["directory", "first", "kind", "second"]}
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
 
 
 def environment(base: Path) -> dict[str, str]:

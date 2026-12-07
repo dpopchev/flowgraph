@@ -14,6 +14,8 @@ from typing import Any
 
 import pytest
 
+from tests.functional.command import Outcome
+
 pytestmark = pytest.mark.functional
 
 SCRIPT = (
@@ -41,15 +43,6 @@ TEXT = (
     "  invoice  a bill issued to a customer for goods or services\n"
 )
 REFUSAL = "fgraph: error: --format 'xml' is not text or json, the two formats of terms"
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
 
 
 def environment(base: Path) -> dict[str, str]:

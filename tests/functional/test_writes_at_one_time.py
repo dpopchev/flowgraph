@@ -18,9 +18,10 @@ from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from flowgraph.cli import open_files
 from flowgraph.record.lock import lock_files
 from flowgraph.store.store import OpenStore, Store
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -35,32 +36,15 @@ IDENTITY = {
 FOUR = range(1, 5)
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, open_store: OpenStore = open_files) -> Outcome:
+def locked(argv: Sequence[str], cwd: Path, open_store: OpenStore = open_files) -> Outcome:
     """Run the command at START in cwd, whose record is `.fgraph/`, on the store given, locked."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
+    return fgraph(
         argv,
         cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
+        START,
         open_store=open_store,
-        open_git=lambda _: None,
-        now=lambda: START,
         lock_record=partial(lock_files, wait=lambda _: None),
     )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def racing(cwd: Path, inner: Sequence[str], kept: list[Outcome]) -> OpenStore:
@@ -69,7 +53,7 @@ def racing(cwd: Path, inner: Sequence[str], kept: list[Outcome]) -> OpenStore:
     def before[Saved](save: Callable[[Saved], None]) -> Callable[[Saved], None]:
         def saved(value: Saved) -> None:
             if not kept:
-                kept.append(fgraph(inner, cwd))
+                kept.append(locked(inner, cwd))
             save(value)
 
         return saved
@@ -107,9 +91,9 @@ PAIRS = {
 def listed(cwd: Path, kind: str) -> int:
     """How many items of that kind the record lists: in the buckets of status, or under S-0001."""
     if kind == "task":
-        shown = fgraph(["show", "S-0001"], cwd).out.splitlines()
+        shown = locked(["show", "S-0001"], cwd).out.splitlines()
         return sum(1 for line in shown if line.startswith("  T-"))
-    document = json.loads(fgraph(["status", "--format", "json"], cwd).out)
+    document = json.loads(locked(["status", "--format", "json"], cwd).out)
     return sum(len(bucket["items"]) for bucket in document["buckets"])
 
 
@@ -126,10 +110,10 @@ class Raced:
 def raced(request: pytest.FixtureRequest, tmp_path: Path) -> Raced:
     kind: str = request.param
     if kind == "task":
-        fgraph(story("the story"), tmp_path)
+        locked(story("the story"), tmp_path)
     first, second = PAIRS[kind]
     kept: list[Outcome] = []
-    outer = fgraph(first, tmp_path, racing(tmp_path, second, kept))
+    outer = locked(first, tmp_path, racing(tmp_path, second, kept))
     return Raced(outer, kept[0], listed(tmp_path, kind))
 
 
@@ -151,7 +135,7 @@ class TestTwoStoriesAtOneTime:
     def inner(self, tmp_path: Path) -> Outcome:
         first, second = PAIRS["story"]
         kept: list[Outcome] = []
-        fgraph(first, tmp_path, racing(tmp_path, second, kept))
+        locked(first, tmp_path, racing(tmp_path, second, kept))
         return kept[0]
 
     def test_the_second_exits_with_two(self, inner: Outcome) -> None:
@@ -173,16 +157,16 @@ class TestTwoStoriesAtOneTime:
     def test_the_story_kept_has_the_title_of_the_first(
         self, inner: Outcome, tmp_path: Path
     ) -> None:
-        assert fgraph(["show", "S-0001"], tmp_path).out.splitlines()[0] == "S-0001  the first"
+        assert locked(["show", "S-0001"], tmp_path).out.splitlines()[0] == "S-0001  the first"
 
     def test_an_add_run_after_the_pair_is_given_s_0002(
         self, inner: Outcome, tmp_path: Path
     ) -> None:
-        assert fgraph(story("the third"), tmp_path).out == "added S-0002\n"
+        assert locked(story("the third"), tmp_path).out == "added S-0002\n"
 
 
 def test_two_adds_one_after_the_other_print_two_ids(tmp_path: Path) -> None:
-    outputs = [fgraph(story(title), tmp_path).out for title in ("the first", "the second")]
+    outputs = [locked(story(title), tmp_path).out for title in ("the first", "the second")]
     assert outputs == ["added S-0001\n", "added S-0002\n"]
 
 
@@ -190,7 +174,7 @@ class TestStatusWhileAnAddIsMade:
     @pytest.fixture
     def kept(self, tmp_path: Path) -> tuple[Outcome, Outcome]:
         kept: list[Outcome] = []
-        outer = fgraph(story("the first"), tmp_path, racing(tmp_path, ["status"], kept))
+        outer = locked(story("the first"), tmp_path, racing(tmp_path, ["status"], kept))
         return outer, kept[0]
 
     def test_status_exits_with_zero(self, kept: tuple[Outcome, Outcome]) -> None:

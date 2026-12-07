@@ -16,6 +16,8 @@ from typing import Any
 
 import pytest
 
+from tests.functional.command import Outcome
+
 pytestmark = pytest.mark.functional
 
 HELD = ("development.approver", "development.gate", "delivery.push")
@@ -32,15 +34,6 @@ SCRIPT: Sequence[Sequence[str]] = (
     ("config", "set", "development.gate", "make check"),
     ("config", "set", "delivery.push", "true"),
 )
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
 
 
 def environment(base: Path) -> dict[str, str]:

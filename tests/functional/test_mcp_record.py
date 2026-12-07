@@ -16,6 +16,8 @@ from typing import Any
 
 import pytest
 
+from tests.functional.command import Outcome
+
 pytestmark = pytest.mark.functional
 
 IDENTITY = {
@@ -25,15 +27,6 @@ IDENTITY = {
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
 LEAF = "S-0001-raise-the-landings-of"
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
 
 
 @dataclass(frozen=True)

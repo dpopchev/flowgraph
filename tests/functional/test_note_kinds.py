@@ -1,13 +1,12 @@
 """The criterion of S-0063: a decision and a deviation noted are listed under Knowledge by show."""
 
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import Store, run
+from flowgraph.cli import Store
 from flowgraph.store.queue import make_queue
 from flowgraph.story import (
     StoryId,
@@ -18,6 +17,7 @@ from flowgraph.story import (
     story_row,
 )
 from flowgraph.task import task_id_text
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -33,16 +33,7 @@ NOTES = [
 ]
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], saved: dict[str, StoryState]) -> Outcome:
+def stored(argv: Sequence[str], saved: dict[str, StoryState]) -> Outcome:
     """Run the command in CWD on a record whose stories are the ones saved so far, by id."""
 
     def held(story_id: StoryId) -> StoryState:
@@ -50,14 +41,11 @@ def fgraph(argv: Sequence[str], saved: dict[str, StoryState]) -> Outcome:
             raise StoryNotFoundError(story_id)
         return saved[story_id_text(story_id)]
 
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
+    return fgraph(
         argv,
         CWD,
-        lambda path: path == CWD / ".fgraph",
-        out.append,
-        err.append,
+        record=False,
+        is_dir=lambda path: path == CWD / ".fgraph",
         open_store=lambda _: Store(
             find_work_item_rows=lambda kind: [
                 story_row(story) for story in saved.values() if story.id.kind == kind
@@ -73,24 +61,21 @@ def fgraph(argv: Sequence[str], saved: dict[str, StoryState]) -> Outcome:
             find_changed_files=lambda: [],
             restore_files=lambda: None,
         ),
-        open_git=lambda _: None,
-        now=lambda: NOW,
     )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def test_a_decision_and_a_deviation_noted_on_a_story_each_exit_with_zero() -> None:
     saved: dict[str, StoryState] = {}
-    fgraph(ADD_STORY, saved)
-    assert [fgraph(note, saved).status for note in NOTES] == [0, 0]
+    stored(ADD_STORY, saved)
+    assert [stored(note, saved).status for note in NOTES] == [0, 0]
 
 
 def test_a_decision_and_a_deviation_noted_on_a_story_are_listed_under_knowledge_by_show() -> None:
     saved: dict[str, StoryState] = {}
-    fgraph(ADD_STORY, saved)
+    stored(ADD_STORY, saved)
     for note in NOTES:
-        fgraph(note, saved)
-    assert fgraph(["show", "S-0001"], saved).out.endswith(
+        stored(note, saved)
+    assert stored(["show", "S-0001"], saved).out.endswith(
         "Tasks (0)\nKnowledge (2)\n"
         "  decision  2026-01-01 UTC  keep one store\n"
         "  deviation  2026-01-01 UTC  the second task was dropped\n"

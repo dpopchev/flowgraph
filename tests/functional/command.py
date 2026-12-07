@@ -10,7 +10,7 @@ from flowgraph.cli import open_files, open_git, read_config, run
 from flowgraph.development.commit import OpenGit
 from flowgraph.development.gate import RunGate
 from flowgraph.mcp.stdio import Serve
-from flowgraph.record import FindNamed, LoadConfig, Now
+from flowgraph.record import FindNamed, IsDir, LoadConfig, Now
 from flowgraph.record.init import MakeDir, RemoveDir
 from flowgraph.record.lock import LockRecord
 from flowgraph.status.terminal import Height, Width
@@ -55,12 +55,13 @@ def fgraph(
     at: datetime = NOW,
     *,
     record: bool = True,
+    is_dir: IsDir = Path.is_dir,
     **effects: Unpack[Effects],
 ) -> Outcome:
     """Run the command in cwd at a time on the files of its record, made unless record is false.
 
-    run() is given the files of the record, no git and the time at, each replaced by the effect
-    of that name when one is given; a SystemExit of run() is read as its status.
+    run() is given is_dir, the files of the record, no git and the time at, each effect replaced
+    by the one of that name when one is given; a SystemExit of run() is read as its status.
     """
     if record:
         (cwd / ".fgraph").mkdir(exist_ok=True)
@@ -69,7 +70,7 @@ def fgraph(
     given: Effects = {"open_store": open_files, "open_git": lambda _: None, "now": lambda: at}
     given.update(effects)
     try:
-        status = run(argv, cwd, Path.is_dir, out.append, err.append, **given)
+        status = run(argv, cwd, is_dir, out.append, err.append, **given)
     except SystemExit as refused:  # argparse refuses an option it does not know, before the run
         status = int(str(refused.code))
     return Outcome(status, "".join(out), "".join(err))

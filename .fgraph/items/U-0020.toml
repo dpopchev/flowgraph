@@ -10,6 +10,13 @@ about = [
 complexity = "medium"
 created = 2026-11-22 22:27:05+00:00
 started = 2026-12-07 12:04:15+00:00
+agent = "sonnet-u0020"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-07 12:05:29+00:00, task = "T-0873" },
+    { text = "red: exit 1", noted = 2026-12-07 12:38:22+00:00, task = "T-0874" },
+    { text = "red: exit 1", noted = 2026-12-07 13:00:44+00:00, task = "T-0875" },
+    { text = "red: exit 1", noted = 2026-12-07 13:20:11+00:00, task = "T-0876" },
+]
 depends_on = [
     "U-0081",
 ]
@@ -22,39 +29,51 @@ then = "it still passes with the same count of tests, each functional test takin
 
 [[tasks]]
 id = "T-0873"
-state = "backlog"
+state = "completed"
 title = "Move the 14 files that define only the class Outcome -> they import Outcome from tests/functional/command.py"
 description = "14 files changed: tests/functional/test_mcp_claim.py, tests/functional/test_mcp_closing.py, tests/functional/test_mcp_commit.py, tests/functional/test_mcp_moves.py, tests/functional/test_mcp_note.py, tests/functional/test_mcp_planning.py, tests/functional/test_mcp_reads.py, tests/functional/test_mcp_record.py, tests/functional/test_mcp_record_held.py, tests/functional/test_mcp_status.py, tests/functional/test_mcp_terms.py, tests/functional/test_quickstart.py, tests/functional/test_terms_json.py, tests/functional/test_version_option.py . Each holds no fgraph and no runs, only the class Outcome (status, out, err): remove the class and the imports it leaves unused, import Outcome from the module; its tests and what they assert stay. These files are on one shape, so one script may move them, a choice of the agent. No file of src/ changes and no test is added, removed or renamed. Count the tests pytest collects in tests/functional before the first edit and after the last (2951 on 2026-12-07): the two counts are equal. No test is seen red here: the behavior of fgraph does not change, the suite that passed passes. If a test fails after its file is moved, stop and say which. A helper a file keeps is under a name that is not fgraph, runs or Outcome. Out of bounds: every file under src/, tests/conftest.py, tests/functional/completed_story.py, tests/functional/page_commands.py, every file of tests/functional outside the list above and the module, every test outside tests/functional, the docs."
 check = "test \"$(grep -lE '^(def fgraph|def runs|class Outcome)\\b' tests/functional/test_*.py | wc -l)\" -le 15 && test \"$(uv run pytest tests/functional --collect-only -q -p no:cacheprovider | grep -c '::')\" -eq 2951 && uv run pytest tests/functional -q -p no:cacheprovider && uv run ruff check tests/functional && uv run pyright"
 expected_output = "changed: the 14 test files of tests/functional that define only the class Outcome, filled by a process they start or by a page they read, import it from tests/functional/command.py and define none; the files that define fgraph, runs or Outcome go from 29 to 15"
 created = 2026-11-30 08:36:27+00:00
+started = 2026-12-07 12:05:16+00:00
+completed = 2026-12-07 12:32:03+00:00
+commit = "480a513df02b2cb5e51fc590274d3ac7365d640c"
 
 [[tasks]]
 id = "T-0874"
-state = "backlog"
+state = "completed"
 title = "Give the fgraph of tests/functional/command.py the effects is_dir and open_store and move the 9 files on a fake store or with no record -> they take the run and the Outcome from it"
 description = "10 files changed: tests/functional/command.py, whose fgraph takes is_dir (Path.is_dir by default) and open_store as effects, and the 9 files that give run() an is_dir and an open_store of their own and make no .fgraph: tests/functional/test_add_story.py, tests/functional/test_add_task.py, tests/functional/test_add_task_check.py, tests/functional/test_note_finding.py, tests/functional/test_note_governs.py, tests/functional/test_note_kinds.py, tests/functional/test_locate_record.py, tests/functional/test_command_help.py, tests/functional/test_mcp_run.py . Each passes its is_dir and its open_store as effects with record=False, and the helper of the file keeps only the building of its own wiring. The bare names below are files of the list: test_add_task_check also gives load_config; test_command_help and test_mcp_run give a store and a git that are never opened, test_mcp_run passing further effects through. No file of src/ changes and no test is added, removed or renamed. Count the tests pytest collects in tests/functional before the first edit and after the last (2951 on 2026-12-07): the two counts are equal. No test is seen red here: the behavior of fgraph does not change, the suite that passed passes. If a test fails after its file is moved, stop and say which. A helper a file keeps is under a name that is not fgraph, runs or Outcome. Out of bounds: every file under src/, tests/conftest.py, tests/functional/completed_story.py, tests/functional/page_commands.py, every file of tests/functional outside the list above and the module, every test outside tests/functional, the docs."
 check = "test \"$(grep -lE '^(def fgraph|def runs|class Outcome)\\b' tests/functional/test_*.py | wc -l)\" -le 6 && test \"$(uv run pytest tests/functional --collect-only -q -p no:cacheprovider | grep -c '::')\" -eq 2951 && uv run pytest tests/functional -q -p no:cacheprovider && uv run ruff check tests/functional && uv run pyright"
 expected_output = "changed: fgraph of tests/functional/command.py takes is_dir and open_store as effects; the 9 test files of tests/functional that run on a fake Store or with no record take the run and the Outcome from the module, keeping only their own wiring; the files that define fgraph, runs or Outcome go from 15 to 6"
 created = 2026-11-30 08:36:59+00:00
+started = 2026-12-07 12:38:18+00:00
+completed = 2026-12-07 13:00:28+00:00
+commit = "0256783fda32f0cf03e6f062420edcb01fe1e1a0"
 
 [[tasks]]
 id = "T-0875"
-state = "backlog"
+state = "completed"
 title = "Move the 3 files that give run() an open_store of their own on a record -> they take the run and the Outcome from tests/functional/command.py"
 description = "3 files changed, and the module where a file needs it: tests/functional/test_write_refused.py, tests/functional/test_writes_at_one_time.py, tests/functional/test_reads_once.py . The bare names below are files of the list: test_write_refused gives its open_store; test_writes_at_one_time gives its open_store, its lock_record and the time START; test_reads_once gives its open_store, and its callers read the status of the Outcome where its fgraph returned an int. No file of src/ changes and no test is added, removed or renamed. Count the tests pytest collects in tests/functional before the first edit and after the last (2951 on 2026-12-07): the two counts are equal. No test is seen red here: the behavior of fgraph does not change, the suite that passed passes. If a test fails after its file is moved, stop and say which. A helper a file keeps is under a name that is not fgraph, runs or Outcome. Out of bounds: every file under src/, tests/conftest.py, tests/functional/completed_story.py, tests/functional/page_commands.py, every file of tests/functional outside the list above and the module, every test outside tests/functional, the docs."
 check = "test \"$(grep -lE '^(def fgraph|def runs|class Outcome)\\b' tests/functional/test_*.py | wc -l)\" -le 3 && test \"$(uv run pytest tests/functional --collect-only -q -p no:cacheprovider | grep -c '::')\" -eq 2951 && uv run pytest tests/functional -q -p no:cacheprovider && uv run ruff check tests/functional && uv run pyright"
 expected_output = "changed: test_write_refused.py, test_writes_at_one_time.py and test_reads_once.py of tests/functional take the run and the Outcome from tests/functional/command.py, each giving its open_store as an effect; the files that define fgraph, runs or Outcome go from 6 to 3"
 created = 2026-11-30 08:37:34+00:00
+started = 2026-12-07 13:00:34+00:00
+completed = 2026-12-07 13:19:54+00:00
+commit = "987ee428d5d80e4081b99c7eaa3ee43805e2ce4a"
 
 [[tasks]]
 id = "T-0876"
-state = "backlog"
+state = "completed"
 title = "Move the 3 files left on a shape of their own -> no test file of tests/functional defines fgraph, runs or Outcome"
 description = "3 files changed, and the module where a file needs it: tests/functional/test_mcp_add_guard.py, tests/functional/test_agents.py, tests/functional/test_help_menu.py . The bare names below are files of the list: test_mcp_add_guard holds a fgraph that runs python -m flowgraph.cli as a process and returns a CompletedProcess, no run() call: it keeps it under the name process. test_agents holds an Outcome of status and out alone and takes the shared one. test_help_menu writes both streams to one list and asserts on that text: the order of what was written is kept, its class under another name if the shared Outcome cannot hold it; if neither holds the order, stop and say so. A helper of another name that calls run() itself (refusal of test_about_item_refused and the like) is not of this count and stays. No file of src/ changes and no test is added, removed or renamed. Count the tests pytest collects in tests/functional before the first edit and after the last (2951 on 2026-12-07): the two counts are equal. No test is seen red here: the behavior of fgraph does not change, the suite that passed passes. If a test fails after its file is moved, stop and say which. A helper a file keeps is under a name that is not fgraph, runs or Outcome. Out of bounds: every file under src/, tests/conftest.py, tests/functional/completed_story.py, tests/functional/page_commands.py, every file of tests/functional outside the list above and the module, every test outside tests/functional, the docs."
 check = "test \"$(grep -lE '^(def fgraph|def runs|class Outcome)\\b' tests/functional/test_*.py | wc -l)\" = 0 && test \"$(uv run pytest tests/functional --collect-only -q -p no:cacheprovider | grep -c '::')\" -eq 2951 && uv run pytest tests/functional -q -p no:cacheprovider && uv run ruff check tests/functional && uv run pyright"
 expected_output = "changed: test_mcp_add_guard.py, test_agents.py and test_help_menu.py of tests/functional define no fgraph, runs or Outcome, taking the Outcome from tests/functional/command.py where it holds what they assert; no file tests/functional/test_*.py defines fgraph, runs or Outcome"
 created = 2026-11-30 08:38:11+00:00
+started = 2026-12-07 13:19:59+00:00
+completed = 2026-12-07 13:55:23+00:00
+commit = "701faa22b0a2b6017909e33ecfeb09fa14c0305e"
 
 [[knowledge]]
 kind = "finding"

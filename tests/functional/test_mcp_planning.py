@@ -17,6 +17,8 @@ from typing import Any
 
 import pytest
 
+from tests.functional.command import Outcome
+
 pytestmark = pytest.mark.functional
 
 # Each move: the tool, its arguments without the directory, and the argv of the same move.
@@ -188,15 +190,6 @@ STATUS = ("status", "--format", "json")
 ITEMS = ("F-0001", "S-0001", "S-0002", "U-0001", "B-0001", "Q-0001")
 NO_GIVEN_ID = FIRST_CALL + len(MOVES) + 1
 REMOVE_MISSING_ID = FIRST_CALL + len(MOVES)
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
 
 
 def environment(base: Path) -> dict[str, str]:

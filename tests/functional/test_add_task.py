@@ -1,13 +1,12 @@
 """The criterion of writing a Task: once added to a Story, `fgraph show` lists it inside it."""
 
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import Store, run
+from flowgraph.cli import Store
 from flowgraph.store.queue import make_queue
 from flowgraph.story import (
     StoryId,
@@ -18,6 +17,7 @@ from flowgraph.story import (
     story_row,
 )
 from flowgraph.task import task_id_text
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -30,16 +30,7 @@ ADD_STORY = [
 ADD_TASK = ["add", "task", "a task title", "--parent", "S-0001", "--output", "an output"]
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], saved: dict[str, StoryState]) -> Outcome:
+def stored(argv: Sequence[str], saved: dict[str, StoryState]) -> Outcome:
     """Run the command in CWD on a record whose stories are the ones saved so far, by id."""
 
     def held(story_id: StoryId) -> StoryState:
@@ -47,14 +38,11 @@ def fgraph(argv: Sequence[str], saved: dict[str, StoryState]) -> Outcome:
             raise StoryNotFoundError(story_id)
         return saved[story_id_text(story_id)]
 
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
+    return fgraph(
         argv,
         CWD,
-        lambda path: path == CWD / ".fgraph",
-        out.append,
-        err.append,
+        record=False,
+        is_dir=lambda path: path == CWD / ".fgraph",
         open_store=lambda _: Store(
             find_work_item_rows=lambda kind: [
                 story_row(story) for story in saved.values() if story.id.kind == kind
@@ -70,10 +58,7 @@ def fgraph(argv: Sequence[str], saved: dict[str, StoryState]) -> Outcome:
             find_changed_files=lambda: [],
             restore_files=lambda: None,
         ),
-        open_git=lambda _: None,
-        now=lambda: NOW,
     )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 class TestATaskAddedToAStoryInBacklog:
@@ -81,8 +66,8 @@ class TestATaskAddedToAStoryInBacklog:
     def added(self) -> tuple[Outcome, Outcome]:
         """The outcome of adding a Task to the one Story of a record, then of showing the Story."""
         saved: dict[str, StoryState] = {}
-        fgraph(ADD_STORY, saved)
-        return fgraph(ADD_TASK, saved), fgraph(["show", "S-0001"], saved)
+        stored(ADD_STORY, saved)
+        return stored(ADD_TASK, saved), stored(["show", "S-0001"], saved)
 
     def test_add_exits_with_zero(self, added: tuple[Outcome, Outcome]) -> None:
         assert added[0].status == 0
@@ -105,9 +90,9 @@ class TestATaskAddedToAStoryInBacklog:
 
 def test_show_lists_the_descriptions_of_a_story_and_its_task() -> None:
     saved: dict[str, StoryState] = {}
-    fgraph([*ADD_STORY, "--description", "why"], saved)
-    fgraph([*ADD_TASK, "--description", "how"], saved)
-    assert fgraph(["show", "S-0001"], saved).out == (
+    stored([*ADD_STORY, "--description", "why"], saved)
+    stored([*ADD_TASK, "--description", "how"], saved)
+    assert stored(["show", "S-0001"], saved).out == (
         "S-0001  a title\n"
         "  bucket       backlog\n"
         "  description  why\n"
@@ -130,8 +115,8 @@ class TestATaskAddedToAStoryTheRecordDoesNotHold:
     @pytest.fixture
     def outcome(self) -> Outcome:
         saved: dict[str, StoryState] = {}
-        fgraph(ADD_STORY, saved)
-        return fgraph(changed(ADD_TASK, "S-0001", "S-0002"), saved)
+        stored(ADD_STORY, saved)
+        return stored(changed(ADD_TASK, "S-0001", "S-0002"), saved)
 
     def test_exits_with_two(self, outcome: Outcome) -> None:
         assert outcome.status == 2
@@ -143,7 +128,7 @@ class TestATaskAddedToAStoryTheRecordDoesNotHold:
 class TestATaskAddedToAParentThatIsNoStory:
     @pytest.fixture
     def outcome(self) -> Outcome:
-        return fgraph(changed(ADD_TASK, "S-0001", "X-0001"), {})
+        return stored(changed(ADD_TASK, "S-0001", "X-0001"), {})
 
     def test_exits_with_two(self, outcome: Outcome) -> None:
         assert outcome.status == 2
@@ -158,8 +143,8 @@ class TestATaskAddedWithABlankOutput:
     @pytest.fixture
     def outcome(self) -> Outcome:
         saved: dict[str, StoryState] = {}
-        fgraph(ADD_STORY, saved)
-        return fgraph(changed(ADD_TASK, "an output", " "), saved)
+        stored(ADD_STORY, saved)
+        return stored(changed(ADD_TASK, "an output", " "), saved)
 
     def test_exits_with_two(self, outcome: Outcome) -> None:
         assert outcome.status == 2
@@ -171,7 +156,7 @@ class TestATaskAddedWithABlankOutput:
 class TestAStoryShownThatTheRecordDoesNotHold:
     @pytest.fixture
     def outcome(self) -> Outcome:
-        return fgraph(["show", "S-0002"], {})
+        return stored(["show", "S-0002"], {})
 
     def test_exits_with_two(self, outcome: Outcome) -> None:
         assert outcome.status == 2
@@ -183,7 +168,7 @@ class TestAStoryShownThatTheRecordDoesNotHold:
 class TestATaskShownThatTheRecordDoesNotHold:
     @pytest.fixture
     def outcome(self) -> Outcome:
-        return fgraph(["show", "T-0001"], {})
+        return stored(["show", "T-0001"], {})
 
     def test_exits_with_two(self, outcome: Outcome) -> None:
         assert outcome.status == 2

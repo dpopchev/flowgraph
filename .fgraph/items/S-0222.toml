@@ -66,13 +66,15 @@ commit = "9a72a353c23a88df85ffe01ebbf0e47f54d430e2"
 
 [[tasks]]
 id = "T-1177"
-state = "started"
+state = "completed"
 title = "Add the key done to the JSON of a completed work item -> fgraph show --format json lists done with its six steps, null before completion"
 description = "Files: src/flowgraph/status/show_document.py (the new parameter and a small helper for the key); src/flowgraph/across/feature_item.py (the call of work_item_json, about l.167-168); new tests/status/test_show_done_json.py (marker view). One assert per test: done is null for an item of the Backlog; a completed one holds the six keys; a step that is off has the answer off and the detail null. Existing tests that compare the whole JSON document of a work item (tests/status/test_show_document.py, tests/functional/test_show_json.py and any other the suite of tests/status and tests/functional shows failing) gain \"done\": null for an item not completed, or the key with its steps for a completed one, and nothing else; each file edited is named in the hand-back. Red first: the check exits 4, the test file missing. Out of bounds: src/flowgraph/status/show.py, the documents of a Task and of a Feature, docs/."
 check = "uv run pytest tests/status/test_show_done_json.py -q -p no:cacheprovider"
 expected_output = "changed: work_item_json of src/flowgraph/status/show_document.py takes the steps (default None) and writes the key done: null when none, else an object of the six steps, each with answer (yes, no or off) and detail (text or null); show_any_item of src/flowgraph/across/feature_item.py passes the steps to it; tests/status/test_show_done_json.py proves it"
 created = 2026-12-05 15:50:50+00:00
 started = 2026-12-07 19:29:59+00:00
+completed = 2026-12-07 19:37:14+00:00
+commit = "7bb5783c802d8a965aba34222c2393711fd62261"
 
 [[tasks]]
 id = "T-1178"

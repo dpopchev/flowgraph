@@ -12,3 +12,9 @@ created = 2026-12-07 19:44:05+00:00
 given = "a record where a standing line of S-0001 governs a file that a Task of S-0001 names"
 when = "a lane reads fgraph brief S-0001, fgraph show S-0001 or fgraph about S-0001, as text or as JSON"
 then = "the line is listed with its ref, as S-0001#1, and its mark"
+
+[[knowledge]]
+kind = "finding"
+text = "Unknowns of the inbox note 2026-12-07-claude-refs-in-every-knowledge-answer.md, as its sender wrote them:  - where the ref stands in the text lines of `brief` and `show`. Not decided. - which command reads a ref back: `show REF`, `about REF` without `--through`, or both. Not decided. "
+noted = 2026-12-07 19:44:08+00:00
+mark = "open"

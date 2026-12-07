@@ -50,3 +50,12 @@ noted = 2026-12-07 19:11:52+00:00
 about = [
     "release",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Flaky test, seen once, to watch for a second time: on 2026-12-07, in one whole run of the suite in a clone of main whose only change was the menu summary of fgraph remove, tests/functional/test_mcp_reads.py::test_the_call_gives_what_the_command_prints[show] failed, the one side the JSON of S-0001 and the other an empty text; the next whole run, make check at 95c852f4, passed. Cause not known. When it is seen again, do not only rerun: a lane keeps the error as printed, the date and what else ran on the machine in its hand-back, and the coordinator files a Bug from it that names this line. Kept on the word of the developer of 2026-12-07 (agree) in place of the removed B-0108."
+noted = 2026-12-07 19:45:42+00:00
+mark = "standing"
+governs = [
+    "tests/functional/test_mcp_reads.py",
+]

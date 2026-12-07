@@ -29,16 +29,13 @@ commit = "cc1a38dc98b72ab4c7836b29bdc65d0e3c8a50a3"
 
 [[tasks]]
 id = "T-1201"
-state = "blocked"
+state = "started"
 title = "Update docs/reference.md -> it says a started, blocked or completed file with no Task is refused, with the line fgraph prints"
 description = "One file: docs/reference.md, the passage that lists the files refused when they are read, by every command (near line 1000 to 1035 on 2026-12-07; find it by its words). Add the rule and one example line, the line fgraph prints as seen by running the changed code on a throwaway record, not written from memory. Keep the words a started, blocked or completed file on one line: the check greps them. Plain ASCII. make check passes before the commit, the last of the work item. Out of bounds: every other file."
 check = "grep -q 'a started, blocked or completed file' docs/reference.md"
 expected_output = "changed: docs/reference.md says, beside the other refusals of a file read, that a started, blocked or completed file that holds no Task is refused by every command, with the line fgraph prints as its example"
 created = 2026-12-07 11:32:37+00:00
 started = 2026-12-07 11:39:42+00:00
-since = 2026-12-07 11:40:29+00:00
-reason = "the write guard (scope.py, write lane) refuses an Edit of the throwaway record under /tmp/claude-1000/s/653715418517/scratchpad/b0089-lane/rec/items/S-0001.toml, a path outside the open wi/ worktrees, so the [[tasks]] table cannot be cut and fgraph show cannot be run on the cut file; the coordinator needs to cut it (or allow the write) before the example line can be taken"
-waiting_on = "coordinator"
 
 [[knowledge]]
 kind = "decision"

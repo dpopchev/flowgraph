@@ -16,6 +16,7 @@ from typing import Any
 
 import pytest
 
+from tests.functional.command import Outcome
 from tests.functional.page_commands import blocks, commands, script, split
 
 pytestmark = pytest.mark.functional
@@ -27,14 +28,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run left: its exit status and its output."""
-
-    status: int
-    out: str
 
 
 @dataclass(frozen=True)
@@ -69,7 +62,7 @@ def session(tmp_path_factory: pytest.TempPathFactory) -> Session:
         pytest.exit("no fgraph console script beside sys.executable: run uv sync", returncode=2)
     page = AGENTS.read_text() if AGENTS.is_file() else ""
     statuses: list[int] = []
-    served = Outcome(0, "")
+    served = Outcome(0, "", "")
     stdin = ""
     for block in blocks(page):
         if block.fence == "sh":
@@ -94,7 +87,7 @@ def session(tmp_path_factory: pytest.TempPathFactory) -> Session:
         text=True,
         timeout=60,
     )
-    served = Outcome(done.returncode, done.stdout)
+    served = Outcome(done.returncode, done.stdout, done.stderr)
     return Session(page, statuses, served)
 
 

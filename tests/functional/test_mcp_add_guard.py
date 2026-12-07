@@ -44,7 +44,7 @@ def git(cwd: Path, environ: dict[str, str], *args: str) -> None:
     subprocess.run(["git", *args], cwd=cwd, env=environ, check=True, capture_output=True)
 
 
-def fgraph(record: Path, environ: dict[str, str], *argv: str) -> subprocess.CompletedProcess[str]:
+def process(record: Path, environ: dict[str, str], *argv: str) -> subprocess.CompletedProcess[str]:
     """Run fgraph as a process in the record, with that environment."""
     return subprocess.run(
         [sys.executable, "-m", "flowgraph.cli", *argv],
@@ -95,7 +95,7 @@ def record(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
     (path / ".fgraph" / "config.toml").write_text("[development]\nenabled = true\n", "utf-8")
     git(path, environ, "add", ".fgraph/config.toml")
     git(path, environ, "commit", "--quiet", "--message", "chore: turn the development on")
-    assert fgraph(path, environ, *ADD_STORY).returncode == 0
+    assert process(path, environ, *ADD_STORY).returncode == 0
     directory = str(path)
     sent = (
         {
@@ -122,7 +122,7 @@ def record(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
         text=True,
         timeout=120,
     )
-    shown = fgraph(path, environ, *SHOW)
+    shown = process(path, environ, *SHOW)
     return {"session": session.stdout, "shown": shown.stdout}
 
 

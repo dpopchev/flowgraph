@@ -26,13 +26,15 @@ then = "it still passes with the same count of tests, each functional test takin
 
 [[tasks]]
 id = "T-0873"
-state = "started"
+state = "completed"
 title = "Move the 14 files that define only the class Outcome -> they import Outcome from tests/functional/command.py"
 description = "14 files changed: tests/functional/test_mcp_claim.py, tests/functional/test_mcp_closing.py, tests/functional/test_mcp_commit.py, tests/functional/test_mcp_moves.py, tests/functional/test_mcp_note.py, tests/functional/test_mcp_planning.py, tests/functional/test_mcp_reads.py, tests/functional/test_mcp_record.py, tests/functional/test_mcp_record_held.py, tests/functional/test_mcp_status.py, tests/functional/test_mcp_terms.py, tests/functional/test_quickstart.py, tests/functional/test_terms_json.py, tests/functional/test_version_option.py . Each holds no fgraph and no runs, only the class Outcome (status, out, err): remove the class and the imports it leaves unused, import Outcome from the module; its tests and what they assert stay. These files are on one shape, so one script may move them, a choice of the agent. No file of src/ changes and no test is added, removed or renamed. Count the tests pytest collects in tests/functional before the first edit and after the last (2951 on 2026-12-07): the two counts are equal. No test is seen red here: the behavior of fgraph does not change, the suite that passed passes. If a test fails after its file is moved, stop and say which. A helper a file keeps is under a name that is not fgraph, runs or Outcome. Out of bounds: every file under src/, tests/conftest.py, tests/functional/completed_story.py, tests/functional/page_commands.py, every file of tests/functional outside the list above and the module, every test outside tests/functional, the docs."
 check = "test \"$(grep -lE '^(def fgraph|def runs|class Outcome)\\b' tests/functional/test_*.py | wc -l)\" -le 15 && test \"$(uv run pytest tests/functional --collect-only -q -p no:cacheprovider | grep -c '::')\" -eq 2951 && uv run pytest tests/functional -q -p no:cacheprovider && uv run ruff check tests/functional && uv run pyright"
 expected_output = "changed: the 14 test files of tests/functional that define only the class Outcome, filled by a process they start or by a page they read, import it from tests/functional/command.py and define none; the files that define fgraph, runs or Outcome go from 29 to 15"
 created = 2026-11-30 08:36:27+00:00
 started = 2026-12-07 12:05:16+00:00
+completed = 2026-12-07 12:32:03+00:00
+commit = "480a513df02b2cb5e51fc590274d3ac7365d640c"
 
 [[tasks]]
 id = "T-0874"

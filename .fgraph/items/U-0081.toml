@@ -1,5 +1,5 @@
 id = "U-0081"
-state = "backlog"
+state = "started"
 title = "Cut the functional tests that each define their own fgraph, runs or Outcome from 130 to 29, the 101 that run on the real git taking them from tests/functional/command.py"
 description = "The third leaf of the breakdown of U-0020. The git family is what this prints, 101 files on 2026-12-07: grep -lE '^(def fgraph|def runs|class Outcome)\\b' tests/functional/test_*.py | xargs grep -l 'open_git=open_git' . The git, environment, checkout and other helpers and fixtures of each file stay (U-0020#1, point 4). Whether the call sites keep the name fgraph through the import or take the name of the run on git is the choice of the agent, one way for the whole family. Its thresholds and the count of tests collected were measured on 2026-12-07 on main at 86818826; every item landed before it may add test files, so they are measured again and its Tasks amended in Backlog before it starts, since a check is frozen once its Task is started. Out of bounds: every file under src/, tests/conftest.py, tests/functional/completed_story.py, tests/functional/page_commands.py, every file of the other three families, every test outside tests/functional, the docs."
 parent = "F-0045"
@@ -8,6 +8,7 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-07 06:55:03+00:00
+started = 2026-12-07 10:34:12+00:00
 depends_on = [
     "U-0080",
 ]

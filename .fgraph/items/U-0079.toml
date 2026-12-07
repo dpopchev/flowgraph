@@ -17,6 +17,11 @@ progress = [
     { text = "red: exit 1", noted = 2026-12-07 07:51:25+00:00, task = "T-1193" },
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main by read-only subagent haiku-u0079 on 2026-12-07, the checkout at f99d33f6 at its start and 95cecdf4 at its end; between the merge a782cee0 and 95cecdf4 only files of .fgraph/ changed (git log --stat, read by the coordinator), so the tree run is that of the merge. make check, TMPDIR outside every work tree: \"7428 passed in 1174.23s (0:19:34)\", \"[DONE] tests passed\", \"[DONE] all checks passed\", make check exit 0. uv run pytest tests/functional --collect-only -q -p no:cacheprovider | grep -c '::' printed 2951. grep -lE '^(def fgraph|def runs|class Outcome)\\b' tests/functional/test_*.py | wc -l printed 169. tests/functional/command.py present. Nothing tracked changed by the run."
+on = 2026-12-07 08:54:27+00:00
+
 [criterion]
 given = "main, where 276 of the 284 test files of tests/functional define fgraph, runs or the class Outcome, 107 of them running the command on the files of a record with no git, and tests/functional/command.py does not exist"
 when = "make check runs"

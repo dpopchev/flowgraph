@@ -1,5 +1,5 @@
 id = "B-0102"
-state = "backlog"
+state = "removed"
 title = "Cut the tags fgraph release makes whose version differs from the one pyproject.toml names at the tagged commit from every one to none"
 description = "Found by the coordinator at the release of v0.30.0 (git tag, git ls-remote --tags origin, git show 0428ca6f:pyproject.toml). Who removed the earlier local v0.29.0 at 40b5684c is not known. Open choice for the developer when ordered: refuse on a mismatch, or tag the version pyproject.toml names."
 about = [
@@ -7,6 +7,9 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-06 09:22:24+00:00
+removed = 2026-12-07 20:26:47+00:00
+reason = "removed on the word of the developer of 2026-12-07 (remove): the condition of their decision of that day is met, pyproject.toml at v0.32.0 names 0.32.0, the version bumped by fgraph release through delivery.bump, so the refusal is not built"
+superseded_by = "S-0220"
 filed_during = "U-0076"
 
 [criterion]

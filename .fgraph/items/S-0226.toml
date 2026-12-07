@@ -12,3 +12,9 @@ created = 2026-12-07 19:43:55+00:00
 given = "a record whose live standing lines govern several files and are about several terms"
 when = "a session asks in one read, a command or a tool, for several paths and several terms"
 then = "it is given each live standing line that governs any of the paths or is about any of the terms, once, with its ref, text, mark, governs and about, and the terms those lines reach with their meanings"
+
+[[knowledge]]
+kind = "finding"
+text = "Unknowns of the inbox note 2026-12-07-claude-plan-context-by-paths-and-terms.md, as its sender wrote them:  - its form: a new command, `about` taking several ids, or `knowledge` taking a path filter. Not decided; the maintainers choose. - a folder in the list: whether it matches the lines that govern files under it, as `about` does for a path today. Not decided. - a term in the list: whether the answer holds the lines about the terms below it (is-a, part-of), as `about TERM` walks them. Not decided. - open lines (findings not settled) about the terms: whether the read lists them beside the standing ones, marked, since a plan should not contradict an open question. Not decided. "
+noted = 2026-12-07 19:44:00+00:00
+mark = "open"

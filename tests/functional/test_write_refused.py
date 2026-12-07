@@ -34,7 +34,6 @@ def on_store(argv: list[str], cwd: Path, open_store: OpenStore = open_files) -> 
     return run_command(argv, cwd, open_store=open_store)
 
 
-
 def refusing(error: Exception) -> Callable[..., None]:
     """A save that raises the error."""
 

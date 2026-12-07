@@ -12,3 +12,11 @@ filed_during = "U-0076"
 [criterion]
 observed = "On 2026-12-06, after U-0076 landed and was verified, fgraph release on main printed 'tagged v0.29.0 at 0428ca6f' while pyproject.toml at 0428ca6f names version = \"0.30.0\"; the last tag before it was v0.28.0 (the local tag v0.29.0 that U-0075 reports at 40b5684c was gone, never pushed: origin holds v0.28.0 at 99f2e879 and no v0.29.0), so the next minor computed from the tags was v0.29.0. make dist refuses a tree whose version differs from its tag (mk/wheel.mk tag-version), so this tag cannot build a wheel."
 expected = "fgraph release refuses, naming both versions, when the version it would tag differs from the one pyproject.toml names at the commit it tags, and tags nothing"
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-07 the developer decided (agree): the fix of the tags that disagree with pyproject.toml is delivery.bump of F-0044 set in this repository, no new code. B-0099, B-0102 and S-0223 stand last in the Backlog until the next release: if pyproject.toml at its tag names the version of the tag, the three are removed; if it differs, the refusal of B-0102 is built."
+noted = 2026-12-07 19:46:29+00:00
+about = [
+    "release",
+]

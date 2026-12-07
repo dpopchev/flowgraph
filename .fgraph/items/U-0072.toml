@@ -50,3 +50,7 @@ task = "T-1180"
 text = "red: exit 1 (before the reworded edit, check unchanged)"
 noted = 2026-12-07 20:01:46+00:00
 task = "T-1180"
+
+[[progress]]
+text = "installed: make wheel install"
+noted = 2026-12-07 20:44:23+00:00

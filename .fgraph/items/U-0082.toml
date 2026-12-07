@@ -12,6 +12,11 @@ completed = 2026-12-07 08:32:14+00:00
 agent = "haiku-u0082"
 commit = "8dcd2fd8"
 
+[verified]
+answer = "yes"
+text = "Run by subagent haiku-u0082 on 2026-12-07 in the checkout of main at 6204564d, which holds the landing 8dcd2fd8: uv run fgraph --version printed fgraph 0.30.2; fgraph status, fgraph show U-0082 and uv lock --check exited 0; the tree stayed clean. Every other command as before rests on the lane's make check on the branch, exit 0, 7428 passed in 1179.95s; make check was not run again on main."
+on = 2026-12-07 08:32:56+00:00
+
 [criterion]
 given = "main tagged v0.30.1, pyproject.toml naming 0.30.1 and B-0088 completed since"
 when = "the developer runs uv run fgraph --version in the checkout of main"

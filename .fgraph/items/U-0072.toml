@@ -19,13 +19,15 @@ then = "the guard still passes and holds the first line of status, and a line of
 
 [[tasks]]
 id = "T-1180"
-state = "started"
+state = "completed"
 title = "Hold the first-line guard of tests/functional/test_status_more_lines.py to 'Backlog (' -> it reads the heading words"
 description = "Changes tests/functional/test_status_more_lines.py only, with Edit: test_the_first_line_is_the_heading_of_the_backlog runs status alone and asserts that its first line .startswith(\"Backlog (\"), in place of the not-empty and not-indented test; a new test, test_a_frame_holds_the_heading_of_the_backlog, runs WATCH and asserts that any line of the frame .startswith(\"Backlog (\"). One assert in each. Out of bounds: every other file."
 check = "grep -qF 'startswith(\"Backlog (\")' tests/functional/test_status_more_lines.py && uv run pytest tests/functional/test_status_more_lines.py -q -p no:cacheprovider"
 expected_output = "changed: tests/functional/test_status_more_lines.py, test_the_first_line_is_the_heading_of_the_backlog asserts the first line of status and of a frame starts with 'Backlog ('"
 created = 2026-12-05 17:19:55+00:00
 started = 2026-12-07 19:45:33+00:00
+completed = 2026-12-07 20:30:14+00:00
+commit = "fe0766b075c10417f4f6008aef55e23018a2ee4f"
 
 [[knowledge]]
 kind = "deviation"

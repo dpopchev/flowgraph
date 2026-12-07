@@ -65,3 +65,12 @@ noted = 2026-12-07 16:16:44+00:00
 kind = "deviation"
 text = "2026-12-07, by the coordinator: T-1205 (make lint passes) and T-1206 (make lines passes) are added to S-0220, since the output of the closed T-1204 fails make check with five ruff errors and src/flowgraph/across/record_setting.py at 267 lines against a limit of 250. The criterion of S-0220 does not change. T-1168 is no longer its last Task: the order is T-1168, T-1205, T-1206, with make check before the commit of T-1206."
 noted = 2026-12-07 17:02:05+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-07 the developer decided (yes, yes): once S-0222 is landed and verified, F-0044 is closed and main is tagged, the tag B-0091 was held for; and this repository uses the new release steps, the bump, the gate and the push among them, whose keys the developer sets with fgraph config set before that tag. The session that lands S-0222 waits with the release until the keys are set."
+noted = 2026-12-07 19:40:20+00:00
+about = [
+    "release",
+    "delivery",
+]

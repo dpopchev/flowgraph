@@ -42,3 +42,11 @@ commit = "95c852f4cc6b99c0327ba1ece504f5fb8cabb823"
 kind = "deviation"
 text = "From the hand-back of lane haiku-b0091 on 2026-12-07: the two files of T-1207 were edited before the Task was started; fgraph commit refused, the lane started the Task and then committed. Kept as it is: the red was seen first and the diff holds the two named files alone. At the landing the branch was synced with main (7686cf09) and the check of T-1207 rerun there, 55 passed; make check was run before that sync only."
 noted = 2026-12-07 18:29:15+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-07 the developer decided (hold), after B-0091 was verified: no tag of its own; main stays untagged until F-0044 closes."
+noted = 2026-12-07 19:11:52+00:00
+about = [
+    "release",
+]

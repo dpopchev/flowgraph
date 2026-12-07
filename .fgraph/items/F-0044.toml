@@ -74,3 +74,17 @@ about = [
     "release",
     "delivery",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-07 the developer decided (agree): (1) main is tagged on the word of the developer alone, not at every landing, so delivery.tag stays none here; (2) a tag made by a landing bumps no version, as S-0123#2 says; (3) fgraph is to change the meaning of a term, which S-0229 holds. The order of B-0093 and B-0095 before this Feature is moot, its work being nearly done."
+noted = 2026-12-07 19:46:22+00:00
+about = [
+    "delivery",
+    "release",
+    "term",
+]
+supersedes = [
+    "F-0044#2",
+    "F-0044#3",
+]

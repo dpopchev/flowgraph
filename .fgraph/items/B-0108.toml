@@ -8,3 +8,9 @@ filed_during = "B-0091"
 [criterion]
 observed = "on 2026-12-07, in one whole run of the suite by drafter haiku-b0091 in a clone of main whose only change was the menu summary of fgraph remove (2 failed, 7444 passed in 1674.51s), tests/functional/test_mcp_reads.py::test_the_call_gives_what_the_command_prints[show] failed: the one side held the JSON of S-0001, the other an empty text ([{'type': 'text', 'text': '...S-0001 JSON...'}] == [{'type': 'text', 'text': ''}])"
 expected = "the test passes in every run of the suite"
+
+[[knowledge]]
+kind = "finding"
+text = "Not seen again: make check by lane haiku-b0091 on 2026-12-07 in the worktree of B-0091, at 95c852f4 before its sync with main, exited 0 with 7446 passed in 1008.38s. The description of this Bug is wrong that the gate of the landing of B-0091 runs the test again: development.gate is none, so the landing ran no test. Its cause is still not known."
+noted = 2026-12-07 18:29:13+00:00
+mark = "open"

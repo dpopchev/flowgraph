@@ -1,5 +1,5 @@
 id = "B-0091"
-state = "started"
+state = "completed"
 title = "Cut the summaries of fgraph remove in the menu of fgraph --help that leave out a term from one to none"
 description = "Filed by the coordinator on 2026-12-05 from the hand-back of S-0216. The summary lives in src/flowgraph/parser/item_commands.py; the change touches it and tests/functional/test_command_help.py together. Its Tasks are written when it is ordered."
 about = [
@@ -8,9 +8,19 @@ about = [
 complexity = "low"
 created = 2026-12-05 06:48:59+00:00
 started = 2026-12-07 17:16:23+00:00
+completed = 2026-12-07 18:28:45+00:00
 agent = "haiku-b0091"
+commit = "0e1b2fb0"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-07 17:17:08+00:00, task = "T-1207" },
+]
 filed_during = "S-0216"
 amends = "S-0216"
+
+[verified]
+answer = "yes"
+text = "Run on main at b0624820 (after the landing 0e1b2fb0) on 2026-12-07 by subagent haiku-b0091: uv run fgraph --help exited 0 and its menu printed 'remove        remove a work item, a Task or a Feature, kept with its reason, or a term', wrapped after 'its'."
+on = 2026-12-07 18:29:11+00:00
 
 [criterion]
 observed = "after S-0216 landed (c1a0199b), fgraph remove takes a term, its ID argument help and its MCP tool description say so, but the menu summary of remove in fgraph --help still reads 'remove a work item, a Task or a Feature, kept with its reason', asserted by tests/functional/test_command_help.py:183 (found by lane sonnet-s0216)"
@@ -18,9 +28,17 @@ expected = "the menu summary of remove in fgraph --help names a term beside a wo
 
 [[tasks]]
 id = "T-1207"
-state = "backlog"
+state = "completed"
 title = "Name a term in the menu summary of remove in src/flowgraph/parser/item_commands.py -> fgraph --help says a remove takes a term too"
 description = "Files: tests/functional/test_command_help.py and src/flowgraph/parser/item_commands.py, no other. Red first: in tests/functional/test_command_help.py the test test_the_help_menu_says_a_remove_takes_a_work_item_a_task_or_a_feature is renamed to end in _a_feature_or_a_term and its assert takes the new summary; it is seen failing on the old one. Then the summary in src/flowgraph/parser/item_commands.py, its call of new_command split over lines as ruff format asks. Design: the term comes last, after 'kept with its reason', since the file of a removed term is deleted and not kept (S-0216). The list of files is from one whole run of the suite with the change made in a clone, by drafter haiku-b0091 on 2026-12-07: that test is the only one of the help text that failed."
 check = "uv run pytest tests/functional/test_command_help.py -q -p no:cacheprovider && grep -q 'kept with its reason, or a term' src/flowgraph/parser/item_commands.py"
 expected_output = "changed: the summary of remove in src/flowgraph/parser/item_commands.py reads 'remove a work item, a Task or a Feature, kept with its reason, or a term', and the test of the help menu in tests/functional/test_command_help.py asserts it"
 created = 2026-12-07 17:15:37+00:00
+started = 2026-12-07 17:17:38+00:00
+completed = 2026-12-07 17:17:57+00:00
+commit = "95c852f4cc6b99c0327ba1ece504f5fb8cabb823"
+
+[[knowledge]]
+kind = "deviation"
+text = "From the hand-back of lane haiku-b0091 on 2026-12-07: the two files of T-1207 were edited before the Task was started; fgraph commit refused, the lane started the Task and then committed. Kept as it is: the red was seen first and the diff holds the two named files alone. At the landing the branch was synced with main (7686cf09) and the check of T-1207 rerun there, 55 passed; make check was run before that sync only."
+noted = 2026-12-07 18:29:15+00:00

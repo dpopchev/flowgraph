@@ -5,16 +5,18 @@ git; the identity of its commits comes from the environment and no git config is
 """
 
 import subprocess
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run, run_gate
+from flowgraph.cli import run_gate
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+GATED: Effects = {"run_gate": run_gate, "run_check": run_gate}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -32,36 +34,6 @@ IDENTITY = {
 }
 UNKNOWN = "c6e0f15"
 NOT_HELD = "fgraph: error: {id} cannot complete: the repository holds no commit {sha}"
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_gate=run_gate,
-        run_check=run_gate,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -86,9 +58,9 @@ def started_task(tmp_path: Path, check: str) -> Path:
     git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
     add_task = [*ADD_TASK, "--check", check]
     for argv in (ADD_STORY, add_task, ["start", "S-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, **GATED)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree)
+    fgraph(["start", "T-0001"], worktree, **GATED)
     return worktree
 
 
@@ -101,7 +73,7 @@ def commit_file(cwd: Path, name: str) -> None:
 
 def complete_at(cwd: Path, sha: str, item: str = "T-0001") -> Outcome:
     """Complete the item in cwd at the commit given."""
-    return fgraph(["complete", item, "--commit", sha], cwd)
+    return fgraph(["complete", item, "--commit", sha], cwd, **GATED)
 
 
 @pytest.fixture(autouse=True)
@@ -137,7 +109,7 @@ class TestATaskCompletedAtACommitTheRepositoryDoesNotHold:
 
     def test_the_task_stays_started(self, worktree: Path) -> None:
         complete_at(worktree, UNKNOWN)
-        assert f"  S-0001  0/1 T  {TITLE}\n" in fgraph(["status"], worktree).out
+        assert f"  S-0001  0/1 T  {TITLE}\n" in fgraph(["status"], worktree, **GATED).out
 
 
 def test_the_sha_of_a_tree_is_refused(worktree: Path) -> None:
@@ -188,7 +160,7 @@ def test_a_task_of_a_record_git_ignores_is_refused_the_same(tmp_path: Path) -> N
     (checkout / ".fgraph" / "config.toml").write_text(ON, encoding="utf-8")
     add_task = [*ADD_TASK, "--check", "true"]
     for argv in (ADD_STORY, add_task, ["start", "S-0001"], ["start", "T-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, **GATED)
     refused = complete_at(checkout, UNKNOWN)
     assert (refused.status, refused.err.splitlines()[-1:]) == (2, [not_held("T-0001", UNKNOWN)])
 
@@ -217,7 +189,7 @@ def test_any_sha_is_taken_with_the_development_off(tmp_path: Path) -> None:
     git(checkout, "init", "--quiet", "--initial-branch", "main")
     git(checkout, "commit", "--quiet", "--allow-empty", "--message", "first")
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"], ["start", "T-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, **GATED)
     done = complete_at(checkout, UNKNOWN)
     assert (done.status, done.out) == (0, f"completed T-0001 of S-0001 at {UNKNOWN}\n")
 
@@ -228,7 +200,7 @@ def test_any_sha_is_taken_outside_a_git_work_tree(tmp_path: Path) -> None:
     (plain / ".fgraph" / "config.toml").write_text(ON, encoding="utf-8")
     add_task = [*ADD_TASK, "--check", "true"]
     for argv in (ADD_STORY, add_task, ["start", "S-0001"], ["start", "T-0001"]):
-        fgraph(argv, plain)
+        fgraph(argv, plain, **GATED)
     done = complete_at(plain, UNKNOWN)
     assert (done.status, done.out) == (0, f"completed T-0001 of S-0001 at {UNKNOWN}\n")
 

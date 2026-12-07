@@ -6,15 +6,17 @@ git; the identity of its commits comes from the environment and no git config is
 
 import subprocess
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -63,35 +65,6 @@ IDENTITY = {
 }
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
-
-
 def git(cwd: Path, *args: str) -> str:
     """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
     done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
@@ -125,14 +98,14 @@ def checkout(tmp_path: Path) -> Path:
     (path / ".fgraph" / "config.toml").write_text(
         "[development]\nenabled = true\n", encoding="utf-8"
     )
-    fgraph(TERM, path)
+    fgraph(TERM, path, **UNCHECKED)
     return path
 
 
 class TestAStoryAddedOnARecordGitIgnores:
     @pytest.fixture
     def added(self, checkout: Path) -> Outcome:
-        return fgraph(ADD_STORY, checkout)
+        return fgraph(ADD_STORY, checkout, **UNCHECKED)
 
     def test_add_exits_with_zero(self, added: Outcome) -> None:
         assert added.status == 0
@@ -150,7 +123,7 @@ class TestAStoryAddedOnARecordGitIgnores:
 def write(argv: Sequence[str], checkout: Path) -> Outcome:
     """Run the write in the checkout, its word HEAD replaced by the commit that is HEAD there."""
     head = git(checkout, "rev-parse", "HEAD")
-    return fgraph([head if word == "HEAD" else word for word in argv], checkout)
+    return fgraph([head if word == "HEAD" else word for word in argv], checkout, **UNCHECKED)
 
 
 def test_every_write_on_a_record_git_ignores_exits_with_zero(checkout: Path) -> None:

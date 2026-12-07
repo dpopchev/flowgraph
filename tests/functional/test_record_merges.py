@@ -18,9 +18,12 @@ from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -31,15 +34,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
 
 
 @dataclass(frozen=True)
@@ -72,28 +66,9 @@ class Pair:
     remaining: tuple[str, ...]
 
 
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
-
-
 def made(argv: Sequence[str], cwd: Path) -> None:
     """Run the command in cwd and fail the setup loudly when it exits non-zero."""
-    outcome = fgraph(argv, cwd)
+    outcome = fgraph(argv, cwd, record=False, **UNCHECKED)
     if outcome.status != 0:
         pytest.fail(f"fgraph {' '.join(argv)} in {cwd}: exit {outcome.status}: {outcome.err}")
 
@@ -227,10 +202,15 @@ def merge(pair: Pair, root: Path) -> Merge:
     repo = build(root)
     pair.in_worktree(repo)
     pair.on_main(repo)
-    synced = fgraph(["sync"], repo.first)
+    synced = fgraph(["sync"], repo.first, record=False, **UNCHECKED)
     for task_id in pair.remaining:
         work(task_id, repo.first)
-    landed = fgraph(["land", "S-0001", "--message", "feat: land the first Story"], repo.checkout)
+    landed = fgraph(
+        ["land", "S-0001", "--message", "feat: land the first Story"],
+        repo.checkout,
+        record=False,
+        **UNCHECKED,
+    )
     return Merge(synced, landed)
 
 

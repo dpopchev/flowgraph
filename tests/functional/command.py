@@ -1,4 +1,4 @@
-"""The run of the command a functional test drives: on the files of a record in cwd, no git."""
+"""The run of the command a functional test drives, on the files of a record."""
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -6,7 +6,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import TypedDict, Unpack
 
-from flowgraph.cli import open_files, run
+from flowgraph.cli import open_files, open_git, read_config, run
 from flowgraph.development.commit import OpenGit
 from flowgraph.development.gate import RunGate
 from flowgraph.mcp.stdio import Serve
@@ -75,9 +75,33 @@ def fgraph(
     return Outcome(status, "".join(out), "".join(err))
 
 
+def fgraph_on_git(
+    argv: Sequence[str],
+    cwd: Path,
+    at: datetime = NOW,
+    *,
+    record: bool = True,
+    **effects: Unpack[Effects],
+) -> Outcome:
+    """Run the command in cwd at a time on the files of its record and the real git.
+
+    As fgraph, given open_git=open_git and load_config=read_config, each replaced by the effect
+    of that name when one is given; the record is made unless record is false.
+    """
+    given: Effects = {"open_git": open_git, "load_config": read_config}
+    given.update(effects)
+    return fgraph(argv, cwd, at, record=record, **given)
+
+
 def runs(cwd: Path, *argvs: Sequence[str], **effects: Unpack[Effects]) -> Outcome:
     """Run each command in cwd in turn, each given the effects; the outcome of the last."""
     outcomes = [fgraph(argv, cwd, **effects) for argv in argvs]
+    return outcomes[-1]
+
+
+def runs_on_git(cwd: Path, *argvs: Sequence[str], **effects: Unpack[Effects]) -> Outcome:
+    """Run each command in cwd in turn on the real git; the outcome of the last."""
+    outcomes = [fgraph_on_git(argv, cwd, **effects) for argv in argvs]
     return outcomes[-1]
 
 

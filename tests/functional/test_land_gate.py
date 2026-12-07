@@ -13,9 +13,13 @@ from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run, run_gate
+from flowgraph.cli import run_gate
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+LANDING: Effects = {"run_check": lambda command, directory: 0, "run_gate": run_gate}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -56,42 +60,12 @@ IDENTITY = {
 
 
 @dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-@dataclass(frozen=True)
 class Landed:
     """A landing run: what it left, the commit main was on before it and the tip of the branch."""
 
     outcome: Outcome
     before: str
     tip: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_gate=run_gate,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -114,13 +88,15 @@ def ready_to_land(tmp_path: Path, config: str) -> Path:
     git(checkout, "add", ".fgraph/config.toml")
     git(checkout, "commit", "--quiet", "--message", "chore: gate the landings")
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, **LANDING)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree)
+    fgraph(["start", "T-0001"], worktree, **LANDING)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
     git(worktree, "add", "work.txt")
     git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")], worktree)
+    fgraph(
+        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")], worktree, **LANDING
+    )
     return checkout
 
 
@@ -128,7 +104,7 @@ def land(argv: Sequence[str], checkout: Path) -> Landed:
     """Run the landing in the checkout, noting where main and the branch were before it."""
     before = git(checkout, "rev-parse", "HEAD")
     tip = git(checkout, "rev-parse", BRANCH)
-    return Landed(fgraph(argv, checkout), before, tip)
+    return Landed(fgraph(argv, checkout, **LANDING), before, tip)
 
 
 @pytest.fixture(autouse=True)
@@ -176,7 +152,7 @@ class TestALandOfAStartedStoryUnderAGateThatFails:
     def test_status_lists_the_story_under_in_progress_still(
         self, refused: Landed, gated: Path
     ) -> None:
-        assert fgraph(["status"], gated).out == (
+        assert fgraph(["status"], gated, **LANDING).out == (
             f"Backlog (0)\nIn Progress (1)\n@ S-0001  1/1 T  {TITLE}\nCompleted (0)\n"
         )
 
@@ -200,14 +176,14 @@ def test_a_land_under_a_gate_that_passes_on_the_work_merged_exits_with_zero(
     config: str, argv: list[str], tmp_path: Path
 ) -> None:
     checkout = ready_to_land(tmp_path, f"{config}{SEES_THE_WORK}")
-    assert fgraph(argv, checkout).status == 0
+    assert fgraph(argv, checkout, **LANDING).status == 0
 
 
 def test_a_land_under_a_gate_that_passes_lists_the_story_under_completed(tmp_path: Path) -> None:
     checkout = ready_to_land(tmp_path, f"{WAYS[0][0]}{SEES_THE_WORK}")
-    fgraph(LAND, checkout)
+    fgraph(LAND, checkout, **LANDING)
     merge = git(checkout, "rev-parse", "--short", "HEAD~1")
-    assert fgraph(["status"], checkout).out == (
+    assert fgraph(["status"], checkout, **LANDING).out == (
         f"Backlog (0)\nIn Progress (0)\nCompleted (1)\n  S-0001  {merge}  {TITLE}\n"
     )
 
@@ -217,5 +193,5 @@ def test_the_output_of_the_gate_is_written_as_the_gate_wrote_it(
 ) -> None:
     checkout = ready_to_land(tmp_path, '[development]\nenabled = true\ngate = "echo checked"\n')
     capfd.readouterr()
-    fgraph(LAND, checkout)
+    fgraph(LAND, checkout, **LANDING)
     assert capfd.readouterr().out == "checked\n"

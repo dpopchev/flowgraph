@@ -7,16 +7,17 @@ identity of its commits comes from the environment and no git config is read.
 """
 
 import subprocess
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -44,35 +45,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -111,7 +83,7 @@ def checkout(tmp_path: Path) -> Path:
     git(path, "init", "--quiet", "--initial-branch", "main")
     turn_development_on(path)
     for argv in (ADD_STORY, task("S-0001"), ADD_OTHER, task("S-0002"), ["start", "S-0001"]):
-        fgraph(argv, path)
+        fgraph(argv, path, **UNCHECKED)
     return path
 
 
@@ -124,7 +96,7 @@ def worktree(checkout: Path, tmp_path: Path) -> Path:
 @pytest.fixture
 def blocked(worktree: Path) -> Outcome:
     """The block of S-0001 run in its worktree."""
-    return fgraph(BLOCK, worktree)
+    return fgraph(BLOCK, worktree, **UNCHECKED)
 
 
 def test_the_block_in_the_worktree_is_one_commit_of_its_branch_holding_its_file_alone(
@@ -139,14 +111,14 @@ def test_the_block_in_the_worktree_is_one_commit_of_its_branch_holding_its_file_
 
 def test_status_on_main_lists_it_blocked(blocked: Outcome, checkout: Path) -> None:
     assert f"! S-0001  0/1 T  {TITLE}\n  waiting on developer: no key\n" in (
-        fgraph(["status"], checkout).out
+        fgraph(["status"], checkout, **UNCHECKED).out
     )
 
 
 def test_the_block_on_main_is_refused_naming_the_worktree_and_writes_nothing(
     checkout: Path, worktree: Path
 ) -> None:
-    outcome = fgraph(BLOCK, checkout)
+    outcome = fgraph(BLOCK, checkout, **UNCHECKED)
     assert (
         outcome.status,
         outcome.err.splitlines()[-1:],
@@ -161,7 +133,7 @@ def test_the_block_on_main_is_refused_naming_the_worktree_and_writes_nothing(
 def test_a_start_beside_it_is_refused_under_development_parallel(
     blocked: Outcome, checkout: Path
 ) -> None:
-    outcome = fgraph(["start", "S-0002"], checkout)
+    outcome = fgraph(["start", "S-0002"], checkout, **UNCHECKED)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
         ["fgraph: error: S-0002 cannot start: development.parallel = 1, started already: S-0001"],
@@ -171,7 +143,7 @@ def test_a_start_beside_it_is_refused_under_development_parallel(
 def test_its_landing_is_refused_naming_the_block_and_merges_nothing(
     blocked: Outcome, checkout: Path
 ) -> None:
-    outcome = fgraph(LAND, checkout)
+    outcome = fgraph(LAND, checkout, **UNCHECKED)
     assert (
         outcome.status,
         outcome.err.splitlines()[-1:],
@@ -183,11 +155,15 @@ def test_its_landing_is_refused_naming_the_block_and_merges_nothing(
 def test_once_unblocked_in_its_worktree_with_its_task_completed_it_lands(
     blocked: Outcome, checkout: Path, worktree: Path
 ) -> None:
-    fgraph(LAND, checkout)
-    fgraph(["unblock", "S-0001"], worktree)
-    fgraph(["start", "T-0001"], worktree)
+    fgraph(LAND, checkout, **UNCHECKED)
+    fgraph(["unblock", "S-0001"], worktree, **UNCHECKED)
+    fgraph(["start", "T-0001"], worktree, **UNCHECKED)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
     git(worktree, "add", "work.txt")
     git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")], worktree)
-    assert fgraph(LAND, checkout).status == 0
+    fgraph(
+        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
+        worktree,
+        **UNCHECKED,
+    )
+    assert fgraph(LAND, checkout, **UNCHECKED).status == 0

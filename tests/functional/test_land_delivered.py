@@ -10,15 +10,18 @@ commits and its tags comes from the environment and no git config of the machine
 
 import subprocess
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run, run_gate
+from flowgraph.cli import run_gate
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+LANDING: Effects = {"run_check": lambda command, directory: 0, "run_gate": run_gate}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -59,35 +62,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_gate=run_gate,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -140,13 +114,18 @@ def ready(
     git(checkout, "remote", "add", "origin", str(origin))
     git(checkout, "push", "--quiet", "--set-upstream", "origin", "main")
     for argv in added:
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, record=False, **LANDING)
     (worktree,) = (tmp_path / "project.worktrees").iterdir()
-    fgraph(["start", "T-0001"], worktree)
+    fgraph(["start", "T-0001"], worktree, record=False, **LANDING)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
     git(worktree, "add", "work.txt")
     git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")], worktree)
+    fgraph(
+        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
+        worktree,
+        record=False,
+        **LANDING,
+    )
     config.write_text(f"{development}{delivery}", encoding="utf-8")
     git(checkout, "commit", "--quiet", "--message", "chore: set the delivery", "--", str(config))
     return checkout
@@ -164,7 +143,7 @@ class TestAStoryThatStandsAloneLanded:
 
     @pytest.fixture
     def landed(self, checkout: Path) -> Outcome:
-        return fgraph(LAND, checkout)
+        return fgraph(LAND, checkout, record=False, **LANDING)
 
     def test_land_exits_with_zero_and_says_the_four_lines(
         self, landed: Outcome, checkout: Path
@@ -177,7 +156,10 @@ class TestAStoryThatStandsAloneLanded:
         )
 
     def test_show_lists_it_completed(self, landed: Outcome, checkout: Path) -> None:
-        assert "bucket       completed" in fgraph(["show", "S-0001"], checkout).out
+        assert (
+            "bucket       completed"
+            in fgraph(["show", "S-0001"], checkout, record=False, **LANDING).out
+        )
 
     def test_main_of_the_origin_is_main_of_the_checkout(
         self, landed: Outcome, checkout: Path, origin: Path
@@ -213,7 +195,7 @@ def test_the_version_follows_the_kind_of_the_work_item(
 ) -> None:
     checkout = ready(tmp_path, origin, CLOSE, added)
     tag_by_hand(checkout)
-    fgraph(argv, checkout)
+    fgraph(argv, checkout, record=False, **LANDING)
     assert git(checkout, "tag", "--list", "--points-at", "main~1") == expected
 
 
@@ -221,13 +203,13 @@ def test_a_story_under_a_feature_that_is_not_its_last_tags_nothing(
     tmp_path: Path, origin: Path
 ) -> None:
     checkout = ready(tmp_path, origin, CLOSE, TWO_STORIES)
-    landed = fgraph(LAND, checkout)
+    landed = fgraph(LAND, checkout, record=False, **LANDING)
     assert (landed.status, git(checkout, "tag", "--list")) == (0, "")
 
 
 def test_the_last_story_of_a_feature_is_tagged_at_its_close(tmp_path: Path, origin: Path) -> None:
     checkout = ready(tmp_path, origin, CLOSE, ONE_STORY)
-    fgraph(LAND, checkout)
+    fgraph(LAND, checkout, record=False, **LANDING)
     assert git(checkout, "tag", "--list") == "v0.1.0"
 
 
@@ -240,7 +222,7 @@ class TestTheLastStoryOfAFeatureWhoseTagTheOriginRefuses:
 
     @pytest.fixture
     def refused(self, checkout: Path) -> Outcome:
-        return fgraph(LAND, checkout)
+        return fgraph(LAND, checkout, record=False, **LANDING)
 
     def test_land_exits_with_two_and_the_error_ends_naming_the_merge_and_the_way_back(
         self, refused: Outcome, checkout: Path
@@ -253,17 +235,23 @@ class TestTheLastStoryOfAFeatureWhoseTagTheOriginRefuses:
         assert (refused.status, refused.err.endswith(ending)) == (2, True)
 
     def test_show_lists_the_story_in_progress(self, refused: Outcome, checkout: Path) -> None:
-        assert "bucket       in-progress" in fgraph(["show", "S-0001"], checkout).out
+        assert (
+            "bucket       in-progress"
+            in fgraph(["show", "S-0001"], checkout, record=False, **LANDING).out
+        )
 
     def test_show_lists_the_feature_in_progress(self, refused: Outcome, checkout: Path) -> None:
-        assert "bucket       in-progress" in fgraph(["show", "F-0001"], checkout).out
+        assert (
+            "bucket       in-progress"
+            in fgraph(["show", "F-0001"], checkout, record=False, **LANDING).out
+        )
 
 
 def test_the_tag_at_the_close_of_a_feature_is_on_the_commit_of_the_landing(
     tmp_path: Path, origin: Path
 ) -> None:
     checkout = ready(tmp_path, origin, FEATURE_CLOSE, ONE_STORY)
-    fgraph(LAND, checkout)
+    fgraph(LAND, checkout, record=False, **LANDING)
     tagged = git(checkout, "for-each-ref", "--format=%(*objectname:short)", "refs/tags/v0.1.0")
     assert tagged == git(checkout, "rev-parse", "--short", "main~1")
 
@@ -279,13 +267,16 @@ class TestAStoryWhoseGateFails:
 
     @pytest.fixture
     def refused(self, checkout: Path, before: str) -> Outcome:
-        return fgraph(LAND, checkout)
+        return fgraph(LAND, checkout, record=False, **LANDING)
 
     def test_land_exits_with_two(self, refused: Outcome) -> None:
         assert refused.status == 2
 
     def test_show_lists_the_story_in_progress(self, refused: Outcome, checkout: Path) -> None:
-        assert "bucket       in-progress" in fgraph(["show", "S-0001"], checkout).out
+        assert (
+            "bucket       in-progress"
+            in fgraph(["show", "S-0001"], checkout, record=False, **LANDING).out
+        )
 
     def test_no_tag_is_made(self, refused: Outcome, checkout: Path) -> None:
         assert git(checkout, "tag", "--list") == ""

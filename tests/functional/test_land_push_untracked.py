@@ -13,9 +13,12 @@ from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -49,40 +52,12 @@ REFUSAL = (
 
 
 @dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-@dataclass(frozen=True)
 class Refused:
     """A land of a main that tracks no branch: its checkout, its land and main's sha before."""
 
     checkout: Path
     land: Outcome
     before: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -126,13 +101,18 @@ def started(tmp_path: Path, development: str = DEVELOPMENT, delivery: str = PUSH
     git(checkout, "add", ".fgraph/config.toml")
     git(checkout, "commit", "--quiet", "--message", "chore: set the configuration")
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, record=False, **UNCHECKED)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree)
+    fgraph(["start", "T-0001"], worktree, record=False, **UNCHECKED)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
     git(worktree, "add", "work.txt")
     git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")], worktree)
+    fgraph(
+        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
+        worktree,
+        record=False,
+        **UNCHECKED,
+    )
     return checkout
 
 
@@ -142,7 +122,7 @@ def land_untracked(
     """Land the started Story on a main that tracks no branch, with the sha main is on before it."""
     checkout = started(tmp_path, development)
     before = git(checkout, "rev-parse", "main")
-    return Refused(checkout, fgraph(argv, checkout), before)
+    return Refused(checkout, fgraph(argv, checkout, record=False, **UNCHECKED), before)
 
 
 class TestALandingWhoseMainTracksNoRemote:
@@ -156,7 +136,10 @@ class TestALandingWhoseMainTracksNoRemote:
         assert (refused.land.status, refused.land.err.splitlines()[-1:]) == (2, [REFUSAL])
 
     def test_show_lists_the_story_under_in_progress(self, refused: Refused) -> None:
-        assert "bucket       in-progress" in fgraph(["show", "S-0001"], refused.checkout).out
+        assert (
+            "bucket       in-progress"
+            in fgraph(["show", "S-0001"], refused.checkout, record=False, **UNCHECKED).out
+        )
 
     def test_the_branch_of_the_story_stands(self, refused: Refused) -> None:
         assert git(refused.checkout, "branch", "--list", BRANCHES) != ""
@@ -176,13 +159,13 @@ def test_main_is_where_it_was_by_each_way(
 def test_a_remote_main_does_not_track_is_refused_the_same(tmp_path: Path, origin: Path) -> None:
     checkout = started(tmp_path)
     git(checkout, "remote", "add", "origin", str(origin))
-    landed = fgraph(LAND, checkout)
+    landed = fgraph(LAND, checkout, record=False, **UNCHECKED)
     assert (landed.status, landed.err.splitlines()[-1:]) == (2, [REFUSAL])
 
 
 def test_the_same_repository_with_push_off_lands(tmp_path: Path) -> None:
     checkout = started(tmp_path, delivery="[delivery]\npush = false\n")
-    landed = fgraph(LAND, checkout)
+    landed = fgraph(LAND, checkout, record=False, **UNCHECKED)
     sha = git(checkout, "rev-parse", "--short", "main~1")
     out = f"landed S-0001 at {sha}\nrun: an action -> another\n"
     assert (landed.status, landed.out) == (0, out)
@@ -192,10 +175,10 @@ def test_the_land_run_again_once_main_tracks_origin_lands_and_pushes(
     tmp_path: Path, origin: Path
 ) -> None:
     checkout = started(tmp_path)
-    fgraph(LAND, checkout)
+    fgraph(LAND, checkout, record=False, **UNCHECKED)
     git(checkout, "remote", "add", "origin", str(origin))
     git(checkout, "push", "--quiet", "--set-upstream", "origin", "main")
-    again = fgraph(LAND, checkout)
+    again = fgraph(LAND, checkout, record=False, **UNCHECKED)
     sha = git(checkout, "rev-parse", "--short", "main~1")
     out = f"landed S-0001 at {sha}\nrun: an action -> another\npushed main to origin\n"
     assert (again.status, again.out) == (0, out)

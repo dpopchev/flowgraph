@@ -14,9 +14,12 @@ from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -51,41 +54,12 @@ IDENTITY = {
 
 
 @dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-@dataclass(frozen=True)
 class Landed:
     """A landing run: what it left, the commit main was on before it and the tip of the branch."""
 
     outcome: Outcome
     before: str
     tip: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -108,13 +82,17 @@ def ready_to_land(tmp_path: Path, config: str) -> Path:
     git(checkout, "add", ".fgraph/config.toml")
     git(checkout, "commit", "--quiet", "--message", "chore: say how a landing merges")
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, **UNCHECKED)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree)
+    fgraph(["start", "T-0001"], worktree, **UNCHECKED)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
     git(worktree, "add", "work.txt")
     git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")], worktree)
+    fgraph(
+        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
+        worktree,
+        **UNCHECKED,
+    )
     return checkout
 
 
@@ -122,7 +100,7 @@ def land(argv: Sequence[str], checkout: Path) -> Landed:
     """Run the landing in the checkout, noting where main and the branch were before it."""
     before = git(checkout, "rev-parse", "HEAD")
     tip = git(checkout, "rev-parse", BRANCH)
-    return Landed(fgraph(argv, checkout), before, tip)
+    return Landed(fgraph(argv, checkout, **UNCHECKED), before, tip)
 
 
 @pytest.fixture(autouse=True)
@@ -184,7 +162,7 @@ class TestAStoryLandedBySquash:
         self, landed: Landed, ready: Path
     ) -> None:
         commit = git(ready, "rev-parse", "--short", "HEAD~1")
-        assert fgraph(["status"], ready).out == (
+        assert fgraph(["status"], ready, **UNCHECKED).out == (
             f"Backlog (0)\nIn Progress (0)\nCompleted (1)\n  S-0001  {commit}  {TITLE}\n"
         )
 
@@ -228,7 +206,7 @@ class TestAStoryLandedByFastForward:
         self, landed: Landed, forward: Path
     ) -> None:
         tip = git(forward, "rev-parse", "--short", landed.tip)
-        assert fgraph(["status"], forward).out == (
+        assert fgraph(["status"], forward, **UNCHECKED).out == (
             f"Backlog (0)\nIn Progress (0)\nCompleted (1)\n  S-0001  {tip}  {TITLE}\n"
         )
 
@@ -278,7 +256,7 @@ class TestALandByFastForwardOntoAMainHoldingACommitTheBranchLacks:
 def test_a_land_that_makes_a_commit_exits_with_two_without_a_message_and_names_it(
     config: str, word: str, tmp_path: Path
 ) -> None:
-    outcome = fgraph(LAND_UNWORDED, ready_to_land(tmp_path, config))
+    outcome = fgraph(LAND_UNWORDED, ready_to_land(tmp_path, config), **UNCHECKED)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
         [
@@ -289,7 +267,7 @@ def test_a_land_that_makes_a_commit_exits_with_two_without_a_message_and_names_i
 
 
 def test_a_land_by_fast_forward_exits_with_two_with_a_message_and_names_it(forward: Path) -> None:
-    outcome = fgraph(LAND, forward)
+    outcome = fgraph(LAND, forward, **UNCHECKED)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
         [

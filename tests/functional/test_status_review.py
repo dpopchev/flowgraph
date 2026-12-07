@@ -10,17 +10,18 @@ the identity of its commits comes from the environment and no git config is read
 
 import json
 import subprocess
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -46,35 +47,6 @@ def task(parent: str, *, checked: bool = True) -> list[str]:
     return ["add", "task", "a task title", "--parent", parent, "--output", "work.txt", *check]
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
-
-
 def git(cwd: Path, *args: str) -> str:
     """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
     done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
@@ -88,11 +60,13 @@ def worktree_of(started: Outcome) -> Path:
 
 def complete_in(worktree: Path, task_id: str) -> None:
     """Start the Task in the worktree, commit a file there and complete the Task at that commit."""
-    fgraph(["start", task_id], worktree)
+    fgraph(["start", task_id], worktree, **UNCHECKED)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
     git(worktree, "add", "work.txt")
     git(worktree, "commit", "--quiet", "--message", f"feat: do {task_id}")
-    fgraph(["complete", task_id, "--commit", git(worktree, "rev-parse", "HEAD")], worktree)
+    fgraph(
+        ["complete", task_id, "--commit", git(worktree, "rev-parse", "HEAD")], worktree, **UNCHECKED
+    )
 
 
 @pytest.fixture(autouse=True)
@@ -125,9 +99,9 @@ def checkout(tmp_path: Path) -> Path:
     """The checkout of main under the development, S-0001 ready for review and S-0002 not."""
     path = init(tmp_path, DEVELOPMENT_ON)
     for argv in (story(1), story(2), task("S-0001"), task("S-0002"), task("S-0002")):
-        fgraph(argv, path)
-    first = fgraph(["start", "S-0001", "--slug", "first"], path)
-    second = fgraph(["start", "S-0002", "--slug", "second"], path)
+        fgraph(argv, path, **UNCHECKED)
+    first = fgraph(["start", "S-0001", "--slug", "first"], path, **UNCHECKED)
+    second = fgraph(["start", "S-0002", "--slug", "second"], path, **UNCHECKED)
     complete_in(worktree_of(first), "T-0001")
     complete_in(worktree_of(second), "T-0002")
     return path
@@ -138,15 +112,15 @@ def checkout_off(tmp_path: Path) -> Path:
     """The checkout of main without a config.toml, S-0001 started with its Task completed."""
     path = init(tmp_path, None)
     for argv in (story(1), task("S-0001", checked=False), ["start", "S-0001"], ["start", "T-0001"]):
-        fgraph(argv, path)
-    fgraph(["complete", "T-0001", "--commit", "abc1234"], path)
+        fgraph(argv, path, **UNCHECKED)
+    fgraph(["complete", "T-0001", "--commit", "abc1234"], path, **UNCHECKED)
     return path
 
 
 class TestStatusAsText:
     @pytest.fixture
     def printed(self, checkout: Path) -> Outcome:
-        return fgraph(["status"], checkout)
+        return fgraph(["status"], checkout, **UNCHECKED)
 
     def test_status_exits_with_zero(self, printed: Outcome) -> None:
         assert printed.status == 0
@@ -161,7 +135,7 @@ class TestStatusAsText:
 class TestStatusAsJson:
     @pytest.fixture
     def printed(self, checkout: Path) -> Outcome:
-        return fgraph(["status", "--format", "json"], checkout)
+        return fgraph(["status", "--format", "json"], checkout, **UNCHECKED)
 
     @pytest.fixture
     def document(self, printed: Outcome) -> dict[str, Any]:
@@ -184,7 +158,7 @@ class TestStatusAsJson:
 class TestWatchOneFrame:
     @pytest.fixture
     def watched(self, checkout: Path) -> Outcome:
-        return fgraph(["watch", "--count", "1"], checkout)
+        return fgraph(["watch", "--count", "1"], checkout, **UNCHECKED)
 
     def test_watch_exits_with_zero(self, watched: Outcome) -> None:
         assert watched.status == 0
@@ -196,7 +170,7 @@ class TestWatchOneFrame:
 class TestStatusWithTheDevelopmentOff:
     @pytest.fixture
     def printed(self, checkout_off: Path) -> Outcome:
-        return fgraph(["status"], checkout_off)
+        return fgraph(["status"], checkout_off, **UNCHECKED)
 
     def test_status_exits_with_zero(self, printed: Outcome) -> None:
         assert printed.status == 0

@@ -6,16 +6,17 @@ that names the record itself, and git.commit = false, stay without a warning.
 """
 
 import subprocess
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+MAKING_UNCHECKED: Effects = {"run_check": lambda command, directory: 0, "make_dir": Path.mkdir}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -26,35 +27,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd on its files and the real git, the record made by init."""
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-        make_dir=Path.mkdir,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -132,7 +104,7 @@ def excluded(tmp_path: Path) -> Path:
 
 class TestAnInitOnARecordGitIgnoresByAccident:
     def test_init_warns_that_nothing_was_committed(self, accidental: Path) -> None:
-        init = fgraph(["init"], accidental)
+        init = fgraph(["init"], accidental, record=False, **MAKING_UNCHECKED)
         assert (init.status, init.err) == (0, warning(accidental))
 
 
@@ -140,7 +112,7 @@ class TestAStoryAddedOnARecordGitIgnoresByAccident:
     @pytest.fixture
     def added(self, accidental: Path) -> Outcome:
         keep_record(accidental, "[development]\nenabled = false\n")
-        return fgraph(ADD_STORY, accidental)
+        return fgraph(ADD_STORY, accidental, record=False, **MAKING_UNCHECKED)
 
     def test_add_warns_that_nothing_was_committed(self, added: Outcome, accidental: Path) -> None:
         assert (added.status, added.err) == (0, warning(accidental) + untagged("S-0001"))
@@ -156,14 +128,18 @@ class TestAStoryAddedOnARecordTheRuleNames:
     def test_add_gives_no_nothing_committed_warning_when_the_gitignore_names_the_record(
         self, deliberate: Path
     ) -> None:
-        assert fgraph(ADD_STORY, deliberate).err == untagged("S-0001")
+        assert fgraph(ADD_STORY, deliberate, record=False, **MAKING_UNCHECKED).err == untagged(
+            "S-0001"
+        )
 
     def test_add_gives_no_nothing_committed_warning_when_the_exclude_names_the_record(
         self, excluded: Path
     ) -> None:
-        assert fgraph(ADD_STORY, excluded).err == untagged("S-0001")
+        assert fgraph(ADD_STORY, excluded, record=False, **MAKING_UNCHECKED).err == untagged(
+            "S-0001"
+        )
 
 
 def test_add_gives_no_nothing_committed_warning_with_the_commits_off(accidental: Path) -> None:
     keep_record(accidental, "[git]\ncommit = false\n")
-    assert fgraph(ADD_STORY, accidental).err == untagged("S-0001")
+    assert fgraph(ADD_STORY, accidental, record=False, **MAKING_UNCHECKED).err == untagged("S-0001")

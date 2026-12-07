@@ -7,16 +7,18 @@ output and the description of the Task do not name is refused (S-0142).
 """
 
 import subprocess
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run, run_gate
+from flowgraph.cli import run_gate
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+GATED: Effects = {"run_gate": run_gate, "run_check": run_gate}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -35,36 +37,6 @@ LINE = (
     "fgraph: error: T-0001 cannot complete: the commit {sha} changed what its brief does not "
     "name: {files}"
 )
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_gate=run_gate,
-        run_check=run_gate,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -99,9 +71,9 @@ def started_task(
     git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
     task = add_task(output, title, description, check)
     for argv in (ADD_STORY, task, ["start", "S-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, **GATED)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree)
+    fgraph(["start", "T-0001"], worktree, **GATED)
     return worktree
 
 
@@ -117,7 +89,7 @@ def committed(where: Path, *names: str) -> str:
 
 def complete(where: Path, sha: str, item: str = "T-0001") -> Outcome:
     """Complete the item in where at the commit given."""
-    return fgraph(["complete", item, "--commit", sha], where)
+    return fgraph(["complete", item, "--commit", sha], where, **GATED)
 
 
 def last_line(refused: Outcome) -> list[str]:
@@ -158,7 +130,7 @@ class TestATaskCompletedAtACommitThatChangedAFileItsBriefDoesNotName:
 
     def test_the_task_stays_started(self, worktree: Path, sha: str) -> None:
         complete(worktree, sha)
-        assert f"  S-0001  0/1 T  {TITLE}\n" in fgraph(["status"], worktree).out
+        assert f"  S-0001  0/1 T  {TITLE}\n" in fgraph(["status"], worktree, **GATED).out
 
 
 def test_every_file_the_brief_does_not_name_is_listed(tmp_path: Path) -> None:
@@ -193,7 +165,7 @@ def test_a_task_of_a_record_git_ignores_is_refused_the_same(tmp_path: Path) -> N
     (checkout / ".fgraph" / "config.toml").write_text(ON, encoding="utf-8")
     task = add_task("an output", "a title", "", "true")
     for argv in (ADD_STORY, task, ["start", "S-0001"], ["start", "T-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, **GATED)
     sha = git(checkout, "rev-parse", "HEAD")
     refused = complete(checkout, sha)
     assert (refused.status, last_line(refused)) == (
@@ -241,7 +213,7 @@ def test_a_task_is_completed_with_the_development_off(tmp_path: Path) -> None:
     committed(checkout, "first.txt")
     task = add_task("an output", "a title", "", "")
     for argv in (ADD_STORY, task, ["start", "S-0001"], ["start", "T-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, **GATED)
     sha = committed(checkout, "work.txt")
     assert complete(checkout, sha).status == 0
 
@@ -252,7 +224,7 @@ def test_a_task_is_completed_outside_a_git_work_tree(tmp_path: Path) -> None:
     (where / ".fgraph" / "config.toml").write_text(ON, encoding="utf-8")
     task = add_task("an output", "a title", "", "true")
     for argv in (ADD_STORY, task, ["start", "S-0001"], ["start", "T-0001"]):
-        fgraph(argv, where)
+        fgraph(argv, where, **GATED)
     assert complete(where, "c6e0f15").status == 0
 
 
@@ -269,5 +241,7 @@ def test_a_landing_is_not_asked(tmp_path: Path) -> None:
     worktree = started_task(tmp_path, "changed: work.txt")
     complete(worktree, committed(worktree, "work.txt"))
     committed(worktree, "other.txt")
-    landed = fgraph(["land", "S-0001", "--message", "feat: land S-0001"], tmp_path / "project")
+    landed = fgraph(
+        ["land", "S-0001", "--message", "feat: land S-0001"], tmp_path / "project", **GATED
+    )
     assert landed.status == 0

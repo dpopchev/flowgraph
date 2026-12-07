@@ -9,7 +9,6 @@ import json
 import os
 import subprocess
 import sys
-from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -17,9 +16,13 @@ from typing import Any
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import runs_on_git as runs
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 TITLE = "Raise the Stories fgraph lists from 0 to 1"
@@ -46,41 +49,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
-
-
-def runs(cwd: Path, *argvs: Sequence[str]) -> Outcome:
-    """Run each command in cwd in turn; the outcome of the last."""
-    outcomes = [fgraph(argv, cwd) for argv in argvs]
-    return outcomes[-1]
 
 
 def last_error(outcome: Outcome) -> str:
@@ -132,7 +100,7 @@ def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 def checkout(tmp_path: Path) -> Path:
     """The repository on main whose commits hold a Story in Backlog with one Task."""
     path = make_repository(tmp_path, git_environment(tmp_path))
-    runs(path, ADD_STORY, ADD_TASK)
+    runs(path, ADD_STORY, ADD_TASK, **UNCHECKED)
     return path
 
 
@@ -143,6 +111,7 @@ class TestASecondStartOfAWorkItemAnAgentHolds:
             checkout,
             ["start", "S-0001", "--agent", "sonnet-a1"],
             ["start", "S-0001", "--agent", "opus-b2"],
+            **UNCHECKED,
         )
 
     def test_is_refused_naming_the_agent_that_holds_it(self, second: Outcome) -> None:
@@ -152,11 +121,13 @@ class TestASecondStartOfAWorkItemAnAgentHolds:
         )
 
     def test_leaves_the_agent_that_holds_it(self, second: Outcome, checkout: Path) -> None:
-        assert AGENT_LINE in fgraph(["show", "S-0001"], checkout).out
+        assert AGENT_LINE in fgraph(["show", "S-0001"], checkout, **UNCHECKED).out
 
 
 def test_a_second_start_of_a_work_item_no_agent_holds_is_refused(checkout: Path) -> None:
-    second = runs(checkout, ["start", "S-0001"], ["start", "S-0001", "--agent", "opus-b2"])
+    second = runs(
+        checkout, ["start", "S-0001"], ["start", "S-0001", "--agent", "opus-b2"], **UNCHECKED
+    )
     assert (second.status, last_error(second)) == (2, REFUSED)
 
 

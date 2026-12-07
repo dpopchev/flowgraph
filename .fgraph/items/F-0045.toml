@@ -1,0 +1,11 @@
+id = "F-0045"
+state = "backlog"
+title = "Cut the copies of fgraph, runs and Outcome the functional tests hold from 276 files to none, all taken from tests/functional/command.py"
+description = "The breakdown of U-0020, decided by the developer on 2026-12-07 (break, then feature) on the counts of U-0020#3: 276 of the 284 test files of tests/functional define fgraph, runs or the class Outcome, in four families -- plain 107, timed 39, git 101, the rest 29. One Upkeep per family, serial since each edits tests/functional/command.py: plain, timed, git, then U-0020 for the rest, which realizes the criterion. Each has two Tasks: the files on the common copy of its family, then the files that differ. The thresholds and the count of tests collected (2951) were measured on 2026-12-07 on main at 86818826 and are measured again, and the Tasks amended in Backlog, before each leaf starts. Drafted by read-only subagent sonnet-u0020."
+about = [
+    "gate",
+]
+created = 2026-12-07 06:54:52+00:00
+criteria = [
+    "a developer runs make check and it passes with the same tests while no file tests/functional/test_*.py defines its own fgraph, runs or Outcome: each takes the run of the command and its outcome from tests/functional/command.py",
+]

@@ -13,6 +13,7 @@ about = [
 complexity = "medium"
 created = 2026-12-05 15:41:37+00:00
 started = 2026-12-07 18:20:55+00:00
+agent = "sonnet-s0221"
 depends_on = [
     "S-0220",
 ]

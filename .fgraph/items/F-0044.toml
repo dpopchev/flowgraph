@@ -60,3 +60,8 @@ noted = 2026-12-07 15:56:39+00:00
 kind = "deviation"
 text = "On the word of the developer of 2026-12-07 (replace): T-1165 of S-0220 is removed and replaced by T-1204, the same Task whose check and description name tests/across/test_show_config.py in place of the moved tests/record/setting/test_show_config.py. The amend picked before it was refused by fgraph, which amends the check of a Task in Backlog alone; T-1169 of S-0221, in Backlog, was amended to the same path."
 noted = 2026-12-07 16:16:44+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "2026-12-07, by the coordinator: T-1205 (make lint passes) and T-1206 (make lines passes) are added to S-0220, since the output of the closed T-1204 fails make check with five ruff errors and src/flowgraph/across/record_setting.py at 267 lines against a limit of 250. The criterion of S-0220 does not change. T-1168 is no longer its last Task: the order is T-1168, T-1205, T-1206, with make check before the commit of T-1206."
+noted = 2026-12-07 17:02:05+00:00

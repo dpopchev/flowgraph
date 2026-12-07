@@ -41,7 +41,11 @@ line, where the work stands, which `fgraph show` lists too. `fgraph knowledge` l
 record. The closing of a completed Story, Bug or
 Upkeep is answered with `fgraph verify`: yes or no, with what the run of its
 criterion printed, which `fgraph show` lists; a no files a Bug that amends it.
-A term of the project, a word with what it
+`fgraph show` of a completed work item ends with the six steps of done,
+merged, tests, record, tagged, pushed, installed, each yes, no or off as git and the
+configuration say, and its JSON holds them under `done`; the show writes nothing,
+reads tests from the gate of the configuration as it is now and pushed from the
+last fetch or push. A term of the project, a word with what it
 means, is added with `fgraph add term`, listed by `fgraph terms`, the terms of the project apart from those of the process, and shown by
 `fgraph show` of its name. `fgraph about` answers what an item is linked to: it
 lists the Feature, the work items, the terms and the knowledge lines of a work

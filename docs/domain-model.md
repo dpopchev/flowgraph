@@ -4576,6 +4576,19 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   undoes neither the landing nor the tag. A landing through a pull request that
   only publishes its branch runs no install. With the key unset both end as
   they did.
+- `fgraph show` of a completed work item ends its text with `Done` and its JSON
+  holds `done` (`null` before the completion): the six steps
+  merged, tests, record, tagged, pushed, installed, each `yes`, `no` or `off` with its
+  detail, read from the record, git and the configuration by `src/flowgraph/across/done_item.py` and
+  worded by `src/flowgraph/status/done.py`. Merged is the commit held by `main`;
+  tests is `off` with no gate, `yes` in the mode branch, `no` in the trunk; record
+  counts the Tasks and names the answer of `fgraph verify`; tagged names the first
+  `v*` tag that holds the commit; pushed is `off` under `delivery.push = false`, else
+  whether the ref `main` tracks holds the commit; installed is `off` with the
+  install unset, else whether the progress line `installed: COMMAND` is there. The
+  show writes nothing, a Feature and a Task list none, and `fgraph brief` is
+  unchanged. What the answers do not prove: tests is the gate of the configuration as
+  it is now, and pushed the answer of the last fetch or push.
 - `fgraph` makes the commits of the record; the commits of the development
   and their messages stay the developer's, the merge commit and the squash
   commit of a landing among them: `fgraph` makes it, the developer words it.

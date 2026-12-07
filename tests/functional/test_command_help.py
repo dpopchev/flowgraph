@@ -4,14 +4,12 @@ Run through `run` in a directory that holds no record: the help of a command nee
 """
 
 from collections.abc import Sequence
-from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Never
 
 import pytest
 
-from flowgraph.cli import run
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -63,36 +61,22 @@ def never(*_: object) -> Never:
     raise AssertionError("the help of a command opens no record")
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str]) -> Outcome:
+def stored(argv: Sequence[str]) -> Outcome:
     """Run the command in a directory that holds no record."""
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
+    return fgraph(
         argv,
         Path("/work"),
-        lambda _: False,
-        out.append,
-        err.append,
+        record=False,
+        is_dir=lambda _: False,
         open_store=never,
         open_git=never,
-        now=lambda: datetime(2026, 1, 1, tzinfo=UTC),
     )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 class TestTheHelpOfStartInAnyDirectory:
     @pytest.fixture
     def helped(self) -> Outcome:
-        return fgraph(["start", "--help"])
+        return stored(["start", "--help"])
 
     def test_exits_with_zero(self, helped: Outcome) -> None:
         assert helped.status == 0
@@ -131,7 +115,7 @@ class TestTheHelpOfStartInAnyDirectory:
 
 @pytest.mark.parametrize("command", COMMANDS, ids=[" ".join(command) for command in COMMANDS])
 def test_every_command_prints_its_own_usage_and_exits_with_zero(command: tuple[str, ...]) -> None:
-    outcome = fgraph([*command, "--help"])
+    outcome = stored([*command, "--help"])
     assert (outcome.status, outcome.out.split("[")[0]) == (
         0,
         f"usage: fgraph {' '.join(command)} ",
@@ -149,7 +133,7 @@ def test_every_command_prints_its_own_usage_and_exits_with_zero(command: tuple[s
     ids=["short", "after-its-argument", "after-an-option", "after-dir"],
 )
 def test_the_help_of_a_command_is_printed_wherever_the_option_stands(argv: list[str]) -> None:
-    outcome = fgraph(argv)
+    outcome = stored(argv)
     assert (outcome.status, outcome.out.splitlines()[:1]) == (
         0,
         ["usage: fgraph start [-h] [--slug TEXT] [--agent NAME] [ID]"],
@@ -157,7 +141,7 @@ def test_the_help_of_a_command_is_printed_wherever_the_option_stands(argv: list[
 
 
 def test_the_help_of_add_lists_the_kinds() -> None:
-    listed = fgraph(["add", "--help"]).out.splitlines()
+    listed = stored(["add", "--help"]).out.splitlines()
     kinds = [line for line in listed if line.startswith("    ") and line[4] != " "]
     assert [line.split()[0] for line in kinds] == [
         "story",
@@ -171,7 +155,7 @@ def test_the_help_of_add_lists_the_kinds() -> None:
 
 
 def test_the_help_menu_says_a_landing_runs_its_gate() -> None:
-    menu = " ".join(fgraph(["--help"]).out.split())
+    menu = " ".join(stored(["--help"]).out.split())
     summary = menu.split(" land ", 1)[1].split(" remove ", 1)[0]
     assert summary == (
         "land a started work item on main: merge its branch, run its gate and complete it"
@@ -179,13 +163,13 @@ def test_the_help_menu_says_a_landing_runs_its_gate() -> None:
 
 
 def test_the_help_menu_says_a_remove_takes_a_work_item_a_task_or_a_feature() -> None:
-    menu = " ".join(fgraph(["--help"]).out.split())
+    menu = " ".join(stored(["--help"]).out.split())
     summary = menu.split(" remove ", 1)[1].split(" note ", 1)[0]
     assert summary == "remove a work item, a Task or a Feature, kept with its reason"
 
 
 def test_the_help_of_reorder_names_the_feature_beside_the_work_item() -> None:
-    helped = fgraph(["reorder", "--help"]).out.splitlines()
+    helped = stored(["reorder", "--help"]).out.splitlines()
     assert [line for line in helped if line.startswith(("  ID ", "  --before"))] == [
         "  ID           the id of the work item or of the Feature to move",
         "  --before ID  the work item or the Feature it is listed right above",
@@ -193,7 +177,7 @@ def test_the_help_of_reorder_names_the_feature_beside_the_work_item() -> None:
 
 
 def test_the_help_of_release_names_the_version_it_may_be_given() -> None:
-    helped = fgraph(["release", "--help"]).out.splitlines()
+    helped = stored(["release", "--help"]).out.splitlines()
     assert [line.split()[0:2] for line in helped if line.startswith("  -")] == [
         ["-h,", "--help"],
         ["--version", "VERSION"],
@@ -201,6 +185,6 @@ def test_the_help_of_release_names_the_version_it_may_be_given() -> None:
 
 
 def test_the_help_menu_says_reorder_puts_a_work_item_or_a_feature_before_another() -> None:
-    menu = " ".join(fgraph(["--help"]).out.split())
+    menu = " ".join(stored(["--help"]).out.split())
     summary = menu.split(" reorder ", 1)[1].split(" status ", 1)[0]
     assert summary == "put a work item or a Feature of the Backlog before another"

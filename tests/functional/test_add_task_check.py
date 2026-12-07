@@ -5,13 +5,12 @@ configuration is the one the test hands it.
 """
 
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import Store, run
+from flowgraph.cli import Store
 from flowgraph.record import make_config
 from flowgraph.store.queue import make_queue
 from flowgraph.story import (
@@ -23,6 +22,7 @@ from flowgraph.story import (
     story_row,
 )
 from flowgraph.task import task_id_text
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -37,16 +37,7 @@ ADD_STORY = [
 ADD_TASK = ["add", "task", "a task title", "--parent", "S-0001", "--output", "an output"]
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], saved: dict[str, StoryState], config: str) -> Outcome:
+def stored(argv: Sequence[str], saved: dict[str, StoryState], config: str) -> Outcome:
     """Run the command in CWD on a record whose stories are the ones saved so far, by id."""
 
     def held(story_id: StoryId) -> StoryState:
@@ -54,14 +45,11 @@ def fgraph(argv: Sequence[str], saved: dict[str, StoryState], config: str) -> Ou
             raise StoryNotFoundError(story_id)
         return saved[story_id_text(story_id)]
 
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
+    return fgraph(
         argv,
         CWD,
-        lambda path: path == CWD / ".fgraph",
-        out.append,
-        err.append,
+        record=False,
+        is_dir=lambda path: path == CWD / ".fgraph",
         open_store=lambda _: Store(
             find_work_item_rows=lambda kind: [
                 story_row(story) for story in saved.values() if story.id.kind == kind
@@ -77,11 +65,8 @@ def fgraph(argv: Sequence[str], saved: dict[str, StoryState], config: str) -> Ou
             find_changed_files=lambda: [],
             restore_files=lambda: None,
         ),
-        open_git=lambda _: None,
-        now=lambda: NOW,
         load_config=lambda _: make_config(config),
     )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 class TestATaskAddedWithItsCheckWithTheDevelopmentOn:
@@ -89,10 +74,10 @@ class TestATaskAddedWithItsCheckWithTheDevelopmentOn:
     def added(self) -> tuple[Outcome, Outcome]:
         """The outcome of adding a Task with its check to a Story, then of showing the Story."""
         saved: dict[str, StoryState] = {}
-        fgraph(ADD_STORY, saved, ON)
+        stored(ADD_STORY, saved, ON)
         return (
-            fgraph([*ADD_TASK, "--check", "make test"], saved, ON),
-            fgraph(["show", "S-0001"], saved, ON),
+            stored([*ADD_TASK, "--check", "make test"], saved, ON),
+            stored(["show", "S-0001"], saved, ON),
         )
 
     def test_add_exits_with_zero(self, added: tuple[Outcome, Outcome]) -> None:
@@ -106,8 +91,8 @@ class TestATaskAddedWithoutItsCheckWithTheDevelopmentOn:
     @pytest.fixture
     def outcome(self) -> Outcome:
         saved: dict[str, StoryState] = {}
-        fgraph(ADD_STORY, saved, ON)
-        return fgraph(ADD_TASK, saved, ON)
+        stored(ADD_STORY, saved, ON)
+        return stored(ADD_TASK, saved, ON)
 
     def test_exits_with_two(self, outcome: Outcome) -> None:
         assert outcome.status == 2
@@ -120,8 +105,8 @@ class TestATaskAddedWithItsCheckWithTheDevelopmentOff:
     @pytest.fixture
     def outcome(self) -> Outcome:
         saved: dict[str, StoryState] = {}
-        fgraph(ADD_STORY, saved, OFF)
-        return fgraph([*ADD_TASK, "--check", "make test"], saved, OFF)
+        stored(ADD_STORY, saved, OFF)
+        return stored([*ADD_TASK, "--check", "make test"], saved, OFF)
 
     def test_exits_with_two(self, outcome: Outcome) -> None:
         assert outcome.status == 2

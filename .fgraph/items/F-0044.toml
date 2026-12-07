@@ -44,3 +44,8 @@ about = [
     "delivery",
     "term",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "On the word of the developer of 2026-12-07: the goal line of F-0044 was pasted, started at 2026-12-07T17:49+02:00 and bound to 8 hours (until 2026-12-08T01:49+02:00): develop F-0044 until fgraph show F-0044 lists S-0220, S-0221 and S-0222 completed. The main draft choices of S-0220, S-0221 and S-0222 were shown to the developer before the paste, with the line that pasting it accepts the draft Tasks."
+noted = 2026-12-07 15:49:10+00:00

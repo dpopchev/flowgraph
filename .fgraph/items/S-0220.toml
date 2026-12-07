@@ -100,12 +100,13 @@ commit = "7515b6c1ff8816cb94e8d966dea2f1e4a68f1006"
 
 [[tasks]]
 id = "T-1206"
-state = "backlog"
+state = "started"
 title = "Move the readers of a held value out of src/flowgraph/across/record_setting.py -> make lines passes"
 description = "T-1204 took src/flowgraph/across/record_setting.py from 243 to 267 lines, over the limit of 250. Worked last of the Tasks of S-0220. Files: new src/flowgraph/across/held_value.py (_most, _command, _bump and _board moved there with their imports, each under a public name, their bodies unchanged); src/flowgraph/across/record_setting.py (the four functions and the imports only they use taken out, the calls of KEYS renamed). A pure move: no behavior changes and no test changes. Red first: make lines fails on record_setting.py. Run make check before the commit. Out of bounds: every other file."
 check = "make lines && uv run pytest tests/across/test_show_config.py tests/functional/test_config_command.py -q -p no:cacheprovider"
 expected_output = "created: src/flowgraph/across/held_value.py holding the four functions that read a variant of the configuration to the value a key lists (the limit, the gate, the bump, the archive); changed: src/flowgraph/across/record_setting.py imports them and is under 250 lines, so make lines passes; fgraph config show and fgraph config set do as before"
 created = 2026-12-07 17:01:47+00:00
+started = 2026-12-07 17:03:45+00:00
 
 [[knowledge]]
 kind = "finding"

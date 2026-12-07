@@ -14,12 +14,13 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import assert_never
 
-from flowgraph.across.held_value import board, bump, command, most
+from flowgraph.across.held_value import board, bump, command, install, most
 from flowgraph.item.commands import Written
 from flowgraph.record.archive import ARCHIVE_BOARD
 from flowgraph.record.config import (
     CONFIG,
     DELIVERY_BUMP,
+    DELIVERY_INSTALL,
     DELIVERY_PUSH,
     DELIVERY_TAG,
     DEVELOPMENT_APPROVER,
@@ -106,6 +107,7 @@ KEYS = (
     Key(DELIVERY_PUSH, Takes.TRUTH, lambda config: config.delivery.push),
     Key(DELIVERY_TAG, Takes.TEXT, lambda config: config.delivery.tag.value),
     Key(DELIVERY_BUMP, Takes.TEXT, lambda config: bump(config.delivery.bump)),
+    Key(DELIVERY_INSTALL, Takes.TEXT, lambda config: install(config.delivery.install)),
     Key(LIMITS_STARTED, Takes.COUNT, lambda config: most(config.limits.started)),
     Key(LIMITS_AGENT, Takes.COUNT, lambda config: most(config.limits.agent)),
     Key(ARCHIVE_BOARD, Takes.TEXT, lambda config: board(config.archive)),

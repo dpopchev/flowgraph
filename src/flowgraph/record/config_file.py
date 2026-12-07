@@ -54,6 +54,8 @@ class _DeliveryTable(_Table):
     tag: TagAt = Field(default=TagAt.NONE, strict=False)
     # A command line that holds {version}: the release puts its version in its place.
     bump: str | None = Field(default=None, pattern=r"\{version\}")
+    # A command line, not blank: a landing and a release end by running it.
+    install: str | None = Field(default=None, pattern=r"\S")
 
 
 class ConfigFile(_Table):

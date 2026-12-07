@@ -35,6 +35,7 @@ def test_a_configuration_without_a_key_written_lists_every_key_at_its_default() 
         "delivery.push = false\n"
         'delivery.tag = "none"\n'
         "delivery.bump = none\n"
+        "delivery.install = none\n"
         "limits.started = none\n"
         "limits.agent = none\n"
         "archive.board = none\n"
@@ -60,6 +61,7 @@ def test_a_configuration_with_every_key_written_lists_each_as_the_file_writes_it
         "delivery.push = true\n"
         'delivery.tag = "feature-close"\n'
         "delivery.bump = none\n"
+        "delivery.install = none\n"
         "limits.started = 2\n"
         "limits.agent = 1\n"
         'archive.board = ".board"\n'

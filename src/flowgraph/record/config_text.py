@@ -28,6 +28,7 @@ PURPOSE: Mapping[str, str] = {
     "development.approver": "Who approves a landing: agent, or developer (fgraph land --approved).",
     "delivery.push": "Push main once a landing is whole.",
     "delivery.bump": f"The command line a release runs, with {{version}}, before it tags{_UNSET}.",
+    "delivery.install": f"The command line a landing and a release end by running{_UNSET}.",
     "delivery.tag": "Tag main with its version at feature-close, close, or never (none).",
     "limits.started": f"The most work items started{_UNSET}.",
     "limits.agent": f"The most work items an agent holds{_UNSET}.",

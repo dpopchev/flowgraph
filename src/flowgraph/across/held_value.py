@@ -1,7 +1,7 @@
 """The value a key lists: a variant of the configuration read to its text or count.
 
 Each reader answers None for the variant that holds no value -- no limit, no gate, no bump, no
-archive -- which the listing shows as `none`.
+install, no archive -- which the listing shows as `none`.
 """
 
 from typing import assert_never
@@ -12,8 +12,11 @@ from flowgraph.record.layers import (
     Bumping,
     Gate,
     Gated,
+    InstalledBy,
+    Installing,
     Limit,
     NotBumped,
+    NotInstalled,
     Parallel,
     Ungated,
     Unlimited,
@@ -48,6 +51,17 @@ def bump(bump: Bumping) -> str | None:
         case BumpedBy(command):
             return command
         case NotBumped():
+            return None
+        case _ as unreachable:
+            assert_never(unreachable)
+
+
+def install(install: Installing) -> str | None:
+    """The command line the install holds; None for no install."""
+    match install:
+        case InstalledBy(command):
+            return command
+        case NotInstalled():
             return None
         case _ as unreachable:
             assert_never(unreachable)

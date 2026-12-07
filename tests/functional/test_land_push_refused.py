@@ -13,9 +13,12 @@ from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -42,34 +45,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -115,13 +90,18 @@ def ready(tmp_path: Path, origin: Path, delivery: str, development: str = DEVELO
     git(checkout, "remote", "add", "origin", str(origin))
     git(checkout, "push", "--quiet", "--set-upstream", "origin", "main")
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, record=False, **UNCHECKED)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree)
+    fgraph(["start", "T-0001"], worktree, record=False, **UNCHECKED)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
     git(worktree, "add", "work.txt")
     git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")], worktree)
+    fgraph(
+        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
+        worktree,
+        record=False,
+        **UNCHECKED,
+    )
     return checkout
 
 
@@ -138,7 +118,7 @@ def refused_land(tmp_path: Path, origin: Path, development: str, argv: Sequence[
     """Land the Story while the url of origin names no repository."""
     checkout = ready(tmp_path, origin, PUSH, development)
     git(checkout, "remote", "set-url", "origin", str(tmp_path / "gone.git"))
-    landed = fgraph(argv, checkout)
+    landed = fgraph(argv, checkout, record=False, **UNCHECKED)
     return Refused(checkout, landed, git(checkout, "rev-parse", "--short", "main"))
 
 
@@ -146,7 +126,9 @@ def taken_up(tmp_path: Path, origin: Path, development: str, argv: Sequence[str]
     """The land run again once the url of origin is put back; the sha is that of the first."""
     refused = refused_land(tmp_path, origin, development, argv)
     git(refused.checkout, "remote", "set-url", "origin", str(origin))
-    return Refused(refused.checkout, fgraph(argv, refused.checkout), refused.sha)
+    return Refused(
+        refused.checkout, fgraph(argv, refused.checkout, record=False, **UNCHECKED), refused.sha
+    )
 
 
 class TestALandingWhosePushIsRefused:
@@ -155,7 +137,10 @@ class TestALandingWhosePushIsRefused:
         return refused_land(tmp_path, origin, DEVELOPMENT, LAND)
 
     def test_show_lists_the_story_under_in_progress(self, refused: Refused) -> None:
-        assert "bucket       in-progress" in fgraph(["show", "S-0001"], refused.checkout).out
+        assert (
+            "bucket       in-progress"
+            in fgraph(["show", "S-0001"], refused.checkout, record=False, **UNCHECKED).out
+        )
 
     def test_main_is_on_the_merge_with_no_commit_of_the_record_after_it(
         self, refused: Refused
@@ -180,7 +165,9 @@ class TestTheLandingTakenUpOnceTheOriginIsBack:
     def again(self, tmp_path: Path, origin: Path) -> Refused:
         refused = refused_land(tmp_path, origin, DEVELOPMENT, LAND)
         git(refused.checkout, "remote", "set-url", "origin", str(origin))
-        return Refused(refused.checkout, fgraph(LAND, refused.checkout), refused.sha)
+        return Refused(
+            refused.checkout, fgraph(LAND, refused.checkout, record=False, **UNCHECKED), refused.sha
+        )
 
     def test_land_exits_with_zero_saying_it_landed_and_pushed(self, again: Refused) -> None:
         assert (again.land.status, again.land.out) == (
@@ -191,7 +178,7 @@ class TestTheLandingTakenUpOnceTheOriginIsBack:
     def test_land_exits_with_zero_and_show_lists_the_story_under_completed(
         self, again: Refused
     ) -> None:
-        shown = fgraph(["show", "S-0001"], again.checkout).out
+        shown = fgraph(["show", "S-0001"], again.checkout, record=False, **UNCHECKED).out
         assert (again.land.status, "bucket       completed" in shown) == (0, True)
 
     def test_main_of_the_origin_is_main_of_the_checkout(self, again: Refused, origin: Path) -> None:
@@ -227,11 +214,14 @@ class TestAStoryWhoseBranchIsMergedByHand:
         branch = git(checkout, "branch", "--list", BRANCHES, "--format=%(refname:short)")
         git(checkout, "merge", "--no-ff", "--quiet", "--message", "feat: merge by hand", branch)
         sha = git(checkout, "rev-parse", "--short", "HEAD")
-        return Refused(checkout, fgraph(LAND, checkout), sha)
+        return Refused(checkout, fgraph(LAND, checkout, record=False, **UNCHECKED), sha)
 
     def test_land_exits_with_zero_at_the_commit_main_is_on(self, landed: Refused) -> None:
         out = f"landed S-0001 at {landed.sha}\nrun: an action -> another\n"
         assert (landed.land.status, landed.land.out) == (0, out)
 
     def test_show_lists_the_story_under_completed(self, landed: Refused) -> None:
-        assert "bucket       completed" in fgraph(["show", "S-0001"], landed.checkout).out
+        assert (
+            "bucket       completed"
+            in fgraph(["show", "S-0001"], landed.checkout, record=False, **UNCHECKED).out
+        )

@@ -6,16 +6,17 @@ environment and no git config of the machine is read.
 """
 
 import subprocess
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -38,34 +39,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -117,13 +90,18 @@ def ready(tmp_path: Path, origin: Path, delivery: str) -> Path:
     git(checkout, "remote", "add", "origin", str(origin))
     git(checkout, "push", "--quiet", "--set-upstream", "origin", "main")
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, record=False, **UNCHECKED)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree)
+    fgraph(["start", "T-0001"], worktree, record=False, **UNCHECKED)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
     git(worktree, "add", "work.txt")
     git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")], worktree)
+    fgraph(
+        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
+        worktree,
+        record=False,
+        **UNCHECKED,
+    )
     if delivery:
         config.write_text(f"{DEVELOPMENT}{delivery}", encoding="utf-8")
         git(
@@ -143,7 +121,7 @@ class TestALandingHeldForTheDeveloper:
 
     @pytest.fixture
     def held(self, checkout: Path) -> Outcome:
-        return fgraph(LAND, checkout)
+        return fgraph(LAND, checkout, record=False, **UNCHECKED)
 
     def test_land_exits_with_two(self, held: Outcome) -> None:
         assert (held.status, last_line(held.err)) == (2, HELD)
@@ -163,7 +141,7 @@ class TestALandingHeldForTheDeveloper:
     def test_the_branch_and_the_story_are_as_they_were(self, held: Outcome, checkout: Path) -> None:
         assert (
             git(checkout, "branch", "--list", "--format=%(refname:short)", BRANCH),
-            fgraph(["show", "S-0001"], checkout).out.splitlines()[1],
+            fgraph(["show", "S-0001"], checkout, record=False, **UNCHECKED).out.splitlines()[1],
         ) == (BRANCH, "  bucket       in-progress")
 
 
@@ -174,7 +152,7 @@ class TestALandingTheDeveloperApproved:
 
     @pytest.fixture
     def landed(self, checkout: Path) -> Outcome:
-        return fgraph([*LAND, "--approved"], checkout)
+        return fgraph([*LAND, "--approved"], checkout, record=False, **UNCHECKED)
 
     def test_land_with_approved_lands_it(self, landed: Outcome, checkout: Path) -> None:
         assert (landed.status, landed.out.splitlines()[0]) == (
@@ -192,12 +170,12 @@ class TestALandingTheDeveloperApproved:
 
 def test_with_approver_agent_the_landing_needs_no_flag(tmp_path: Path, origin: Path) -> None:
     checkout = ready(tmp_path, origin, 'approver = "agent"\n')
-    assert fgraph(LAND, checkout).status == 0
+    assert fgraph(LAND, checkout, record=False, **UNCHECKED).status == 0
 
 
 def test_with_approver_agent_the_flag_changes_nothing(tmp_path: Path, origin: Path) -> None:
     checkout = ready(tmp_path, origin, 'approver = "agent"\n')
-    assert fgraph([*LAND, "--approved"], checkout).status == 0
+    assert fgraph([*LAND, "--approved"], checkout, record=False, **UNCHECKED).status == 0
 
 
 def test_a_development_off_names_enabled_and_not_the_approver(tmp_path: Path, origin: Path) -> None:
@@ -206,29 +184,34 @@ def test_a_development_off_names_enabled_and_not_the_approver(tmp_path: Path, or
         '[development]\nenabled = false\napprover = "developer"\n',
         encoding="utf-8",
     )
-    error = last_line(fgraph(LAND, checkout).err)
+    error = last_line(fgraph(LAND, checkout, record=False, **UNCHECKED).err)
     assert ("development.enabled" in error, "approver" in error) == (True, False)
 
 
 class TestTheKeyOfTheConfiguration:
     def test_config_show_lists_the_developer(self, tmp_path: Path, origin: Path) -> None:
         checkout = ready(tmp_path, origin, 'approver = "developer"\n')
-        lines = fgraph(["config", "show"], checkout).out.splitlines()
+        lines = fgraph(["config", "show"], checkout, record=False, **UNCHECKED).out.splitlines()
         assert 'development.approver = "developer"' in lines
 
     def test_config_show_lists_the_agent_by_default(self, tmp_path: Path, origin: Path) -> None:
         checkout = ready(tmp_path, origin, "")
-        lines = fgraph(["config", "show"], checkout).out.splitlines()
+        lines = fgraph(["config", "show"], checkout, record=False, **UNCHECKED).out.splitlines()
         assert 'development.approver = "agent"' in lines
 
     def test_config_set_writes_the_developer(self, tmp_path: Path, origin: Path) -> None:
         checkout = ready(tmp_path, origin, "")
-        outcome = fgraph(["config", "set", "development.approver", "developer"], checkout)
+        outcome = fgraph(
+            ["config", "set", "development.approver", "developer"],
+            checkout,
+            record=False,
+            **UNCHECKED,
+        )
         assert outcome == Outcome(0, 'set development.approver = "developer"\n', "")
 
     def test_a_word_that_is_neither_is_refused(self, tmp_path: Path, origin: Path) -> None:
         checkout = ready(tmp_path, origin, 'approver = "team"\n')
-        outcome = fgraph(["status"], checkout)
+        outcome = fgraph(["status"], checkout, record=False, **UNCHECKED)
         assert (
             outcome.status,
             last_line(outcome.err).endswith(
@@ -239,4 +222,4 @@ class TestTheKeyOfTheConfiguration:
 
 def test_without_the_key_the_landing_exits_zero(tmp_path: Path, origin: Path) -> None:
     checkout = ready(tmp_path, origin, "")
-    assert fgraph(LAND, checkout).status == 0
+    assert fgraph(LAND, checkout, record=False, **UNCHECKED).status == 0

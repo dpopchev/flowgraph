@@ -6,16 +6,18 @@ Task is started and completed in the worktree of its Story, where its work is.
 """
 
 import subprocess
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run, run_gate
+from flowgraph.cli import run_gate
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+GATED: Effects = {"run_gate": run_gate, "run_check": run_gate}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -29,36 +31,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_gate=run_gate,
-        run_check=run_gate,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -78,15 +50,17 @@ def started_task(tmp_path: Path, check: str) -> Path:
     git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
     add_task = ["add", "task", "a title", "--parent", "S-0001", "--output", "an output"]
     for argv in (ADD_STORY, [*add_task, "--check", check], ["start", "S-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, **GATED)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree)
+    fgraph(["start", "T-0001"], worktree, **GATED)
     return worktree
 
 
 def complete(worktree: Path) -> Outcome:
     """Complete T-0001 in the worktree, at the commit its branch is on."""
-    return fgraph(["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")], worktree)
+    return fgraph(
+        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")], worktree, **GATED
+    )
 
 
 @pytest.fixture(autouse=True)
@@ -114,7 +88,7 @@ class TestACompleteOfATaskWhoseCheckFails:
 
     def test_the_task_stays_started(self, worktree: Path) -> None:
         complete(worktree)
-        assert f"  S-0001  0/1 T  {TITLE}\n" in fgraph(["status"], worktree).out
+        assert f"  S-0001  0/1 T  {TITLE}\n" in fgraph(["status"], worktree, **GATED).out
 
     def test_nothing_is_written(self, worktree: Path) -> None:
         before = git(worktree, "rev-parse", "HEAD")

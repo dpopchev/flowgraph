@@ -7,13 +7,13 @@ the files of a record in a temporary directory, and on a real git repository for
 
 import subprocess
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from flowgraph.cli import read_config
+from tests.functional.command import Outcome, fgraph, fgraph_on_git
 
 pytestmark = pytest.mark.functional
 
@@ -46,52 +46,14 @@ IDENTITY = {
 }
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
+def without_git(argv: Sequence[str], cwd: Path) -> Outcome:
     """Run the command in cwd, whose record is `.fgraph/`, on the files of that record."""
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: NOW,
-        load_config=read_config,
-    )
-    return Outcome(status, "".join(out), "".join(err))
+    return fgraph(argv, cwd, record=False, load_config=read_config)
 
 
-def fgraph_in_git(argv: Sequence[str], cwd: Path) -> Outcome:
+def in_git(argv: Sequence[str], cwd: Path) -> Outcome:
     """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    out: list[str] = []
-    err: list[str] = []
-    try:
-        status = run(
-            argv,
-            cwd,
-            Path.is_dir,
-            out.append,
-            err.append,
-            open_store=open_files,
-            now=lambda: NOW,
-            open_git=open_git,
-            load_config=read_config,
-        )
-    except SystemExit as refused:  # argparse refuses an option it does not know, before the run
-        status = int(str(refused.code))
-    return Outcome(status, "".join(out), "".join(err))
+    return fgraph_on_git(argv, cwd, record=False)
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -111,7 +73,7 @@ def project(tmp_path: Path) -> Path:
 class TestTheDriverSetToAnAgentOnARecordWithTheDevelopmentOn:
     @pytest.fixture
     def set_agent(self, project: Path) -> Outcome:
-        return fgraph(SET_AGENT, project)
+        return without_git(SET_AGENT, project)
 
     def test_set_exits_with_zero(self, set_agent: Outcome) -> None:
         assert set_agent.status == 0
@@ -119,12 +81,12 @@ class TestTheDriverSetToAnAgentOnARecordWithTheDevelopmentOn:
     def test_show_then_lists_the_driver_as_agent_in_quotes(
         self, set_agent: Outcome, project: Path
     ) -> None:
-        assert 'development.driver = "agent"' in fgraph(SHOW, project).out.splitlines()
+        assert 'development.driver = "agent"' in without_git(SHOW, project).out.splitlines()
 
 
 class TestTheDriverLeftOutOfARecordWithTheDevelopmentOn:
     def test_show_lists_the_driver_as_developer_in_quotes(self, project: Path) -> None:
-        assert 'development.driver = "developer"' in fgraph(SHOW, project).out.splitlines()
+        assert 'development.driver = "developer"' in without_git(SHOW, project).out.splitlines()
 
 
 @pytest.fixture
@@ -156,9 +118,9 @@ def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 
 class TestAStoryAddedAndStartedOnARecordLeavingTheDriverOut:
     def test_add_without_a_complexity_exits_with_zero(self, repository: Path) -> None:
-        assert fgraph_in_git(ADD_STORY, repository).status == 0
+        assert in_git(ADD_STORY, repository).status == 0
 
     def test_start_without_an_agent_exits_with_zero(self, repository: Path) -> None:
-        fgraph_in_git(ADD_STORY, repository)
-        fgraph_in_git(ADD_TASK, repository)
-        assert fgraph_in_git(START_PLAIN, repository).status == 0
+        in_git(ADD_STORY, repository)
+        in_git(ADD_TASK, repository)
+        assert in_git(START_PLAIN, repository).status == 0

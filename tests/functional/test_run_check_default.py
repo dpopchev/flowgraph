@@ -8,15 +8,14 @@ repository in a temporary directory, never a faked git; each test gives its own 
 import contextlib
 import subprocess
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
 from flowgraph.development import RunGate
+from tests.functional.command import Outcome, fgraph_on_git
 
 pytestmark = pytest.mark.functional
 
@@ -35,33 +34,10 @@ IDENTITY = {
 }
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, runner: RunGate | None = None) -> Outcome:
+def with_runner(argv: Sequence[str], cwd: Path, runner: RunGate | None = None) -> Outcome:
     """Run the command in cwd with the runner of the check, or with none when runner is None."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    call = run if runner is None else partial(run, run_check=runner)
-    status = call(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-    )
-    return Outcome(status, "".join(out), "".join(err))
+    call = fgraph_on_git if runner is None else partial(fgraph_on_git, run_check=runner)
+    return call(argv, cwd)
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -81,16 +57,16 @@ def started_task(tmp_path: Path, check: str) -> Path:
     git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
     add_task = ["add", "task", "a title", "--parent", "S-0001", "--output", "an output"]
     for argv in (ADD_STORY, [*add_task, "--check", check], ["start", "S-0001"]):
-        fgraph(argv, checkout)
+        with_runner(argv, checkout)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree)
+    with_runner(["start", "T-0001"], worktree)
     return worktree
 
 
 def complete(worktree: Path, runner: RunGate | None = None) -> Outcome:
     """Complete T-0001 in the worktree, at the commit its branch is on, given the runner."""
     head = git(worktree, "rev-parse", "HEAD")
-    return fgraph(["complete", "T-0001", "--commit", head], worktree, runner)
+    return with_runner(["complete", "T-0001", "--commit", head], worktree, runner)
 
 
 @pytest.fixture(autouse=True)
@@ -116,7 +92,7 @@ def test_a_refused_complete_leaves_the_task_started(tmp_path: Path) -> None:
     worktree = started_task(tmp_path, CHECK)
     with contextlib.suppress(AssertionError):
         complete(worktree)
-    assert f"  S-0001  0/1 T  {TITLE}\n" in fgraph(["status"], worktree).out
+    assert f"  S-0001  0/1 T  {TITLE}\n" in with_runner(["status"], worktree).out
 
 
 def test_a_refused_complete_writes_no_commit(tmp_path: Path) -> None:
@@ -147,9 +123,9 @@ def test_a_run_given_a_runner_asks_it_the_command_once(tmp_path: Path) -> None:
 def test_a_run_given_no_runner_completes_a_task_that_holds_no_check(tmp_path: Path) -> None:
     plain = tmp_path / "plain"
     plain.mkdir()
-    fgraph(ADD_STORY, plain)
-    fgraph(["add", "task", "a title", "--parent", "S-0001", "--output", "an output"], plain)
-    fgraph(["start", "S-0001"], plain)
-    fgraph(["start", "T-0001"], plain)
-    completed = fgraph(["complete", "T-0001", "--commit", "abc1234"], plain)
+    with_runner(ADD_STORY, plain)
+    with_runner(["add", "task", "a title", "--parent", "S-0001", "--output", "an output"], plain)
+    with_runner(["start", "S-0001"], plain)
+    with_runner(["start", "T-0001"], plain)
+    completed = with_runner(["complete", "T-0001", "--commit", "abc1234"], plain)
     assert completed.status == 0

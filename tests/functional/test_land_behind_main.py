@@ -8,16 +8,18 @@ config is read.
 """
 
 import subprocess
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run, run_gate
+from flowgraph.cli import run_gate
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+LANDING: Effects = {"run_check": lambda command, directory: 0, "run_gate": run_gate}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -63,36 +65,6 @@ IDENTITY = {
 }
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-        run_gate=run_gate,
-    )
-    return Outcome(status, "".join(out), "".join(err))
-
-
 def git(cwd: Path, *args: str) -> str:
     """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
     done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
@@ -126,28 +98,28 @@ def repository(tmp_path: Path, config: str) -> Path:
     git(checkout, "add", ".fgraph/config.toml")
     git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
     for argv in (ADD_FIRST, ADD_FIRST_TASK, ["start", "S-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, **LANDING)
     return checkout
 
 
 def finish(worktree: Path, task: str, name: str) -> None:
     """Start the Task in its worktree, commit its file there and complete it at that commit."""
-    fgraph(["start", task], worktree)
+    fgraph(["start", task], worktree, **LANDING)
     (worktree / name).write_text(f"the work of {task}\n", encoding="utf-8")
     git(worktree, "add", name)
     git(worktree, "commit", "--quiet", "--message", f"feat: do the work of {task}")
-    fgraph(["complete", task, "--commit", git(worktree, "rev-parse", "HEAD")], worktree)
+    fgraph(["complete", task, "--commit", git(worktree, "rev-parse", "HEAD")], worktree, **LANDING)
 
 
 def behind_main(tmp_path: Path, config: str = ENABLED) -> Path:
     """The checkout of main after S-0001 landed, S-0002 started before it on a branch behind it."""
     checkout = repository(tmp_path, config)
-    fgraph(ADD_SECOND, checkout)
-    fgraph(ADD_SECOND_TASK, checkout)
-    fgraph(["start", "S-0002"], checkout)
+    fgraph(ADD_SECOND, checkout, **LANDING)
+    fgraph(ADD_SECOND_TASK, checkout, **LANDING)
+    fgraph(["start", "S-0002"], checkout, **LANDING)
     finish(tmp_path / FIRST, "T-0001", "a.txt")
     finish(tmp_path / SECOND, "T-0002", "b.txt")
-    fgraph(LAND_FIRST, checkout)
+    fgraph(LAND_FIRST, checkout, **LANDING)
     return checkout
 
 
@@ -160,7 +132,7 @@ def behind(tmp_path: Path) -> Path:
 @pytest.fixture
 def refused(behind: Path) -> tuple[Outcome, str]:
     before = git(behind, "rev-parse", "HEAD")
-    return fgraph(LAND_SECOND, behind), before
+    return fgraph(LAND_SECOND, behind, **LANDING), before
 
 
 class TestABranchThatLacksWhatMainChanged:
@@ -178,16 +150,16 @@ class TestABranchThatLacksWhatMainChanged:
 
 class TestABranchBehindMainAfterASync:
     def test_land_exits_with_zero(self, behind: Path, tmp_path: Path) -> None:
-        fgraph(["sync"], tmp_path / SECOND)
-        assert fgraph(LAND_SECOND, behind).status == 0
+        fgraph(["sync"], tmp_path / SECOND, **LANDING)
+        assert fgraph(LAND_SECOND, behind, **LANDING).status == 0
 
 
 def test_a_branch_behind_main_by_the_record_alone_lands(tmp_path: Path) -> None:
     checkout = repository(tmp_path, ENABLED)
     finish(tmp_path / FIRST, "T-0001", "a.txt")
-    fgraph(ADD_SECOND, checkout)
-    assert fgraph(LAND_FIRST, checkout).status == 0
+    fgraph(ADD_SECOND, checkout, **LANDING)
+    assert fgraph(LAND_FIRST, checkout, **LANDING).status == 0
 
 
 def test_a_branch_behind_main_lands_with_a_gate_set(tmp_path: Path) -> None:
-    assert fgraph(LAND_SECOND, behind_main(tmp_path, GATED)).status == 0
+    assert fgraph(LAND_SECOND, behind_main(tmp_path, GATED), **LANDING).status == 0

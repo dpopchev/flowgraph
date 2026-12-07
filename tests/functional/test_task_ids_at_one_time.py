@@ -16,9 +16,10 @@ from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from flowgraph.cli import open_files
 from flowgraph.record.lock import lock_files
 from flowgraph.store.store import OpenStore, Store
+from tests.functional.command import Outcome, fgraph_on_git
 
 pytestmark = pytest.mark.functional
 
@@ -33,33 +34,15 @@ IDENTITY = {
 }
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, open_store: OpenStore = open_files) -> Outcome:
-    """Run the command at START in cwd, whose record is `.fgraph/`, on the store given, locked."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
+def locked(argv: Sequence[str], cwd: Path, open_store: OpenStore = open_files) -> Outcome:
+    """Run the command at START in cwd on the store given, the record locked without waiting."""
+    return fgraph_on_git(
         argv,
         cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
+        START,
         open_store=open_store,
-        open_git=open_git,
-        load_config=read_config,
-        now=lambda: START,
         lock_record=partial(lock_files, wait=lambda _: None),
     )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def racing(cwd: Path, inner: Sequence[str], kept: list[Outcome]) -> OpenStore:
@@ -68,7 +51,7 @@ def racing(cwd: Path, inner: Sequence[str], kept: list[Outcome]) -> OpenStore:
     def before[Saved](save: Callable[[Saved], None]) -> Callable[[Saved], None]:
         def saved(value: Saved) -> None:
             if not kept:
-                kept.append(fgraph(inner, cwd))
+                kept.append(locked(inner, cwd))
             save(value)
 
         return saved
@@ -122,10 +105,10 @@ def worktrees(tmp_path: Path) -> Worktrees:
     git(checkout, "add", ".fgraph/config.toml")
     git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
     for number, title in ((1, "story one"), (2, "story two")):
-        fgraph(["add", "story", title, *CRITERION], checkout)
-        fgraph(add_task(f"seed {number}", f"S-000{number}"), checkout)
+        locked(["add", "story", title, *CRITERION], checkout)
+        locked(add_task(f"seed {number}", f"S-000{number}"), checkout)
     for number in (1, 2):
-        fgraph(["start", f"S-000{number}"], checkout)
+        locked(["start", f"S-000{number}"], checkout)
     (first,) = (tmp_path / "project.worktrees").glob("S-0001-*")
     (second,) = (tmp_path / "project.worktrees").glob("S-0002-*")
     return Worktrees(first, second)
@@ -144,7 +127,7 @@ class Raced:
 def raced(worktrees: Worktrees) -> Raced:
     kept: list[Outcome] = []
     inner = add_task("the second", "S-0002")
-    outer = fgraph(
+    outer = locked(
         add_task("the first", "S-0001"), worktrees.first, racing(worktrees.second, inner, kept)
     )
     return Raced(outer, kept[0], worktrees)
@@ -158,7 +141,7 @@ def printed(outcome: Outcome) -> str:
 
 def listed(cwd: Path, story: str) -> list[str]:
     """The ids of the Tasks that fgraph show lists under the Story, run in cwd."""
-    shown = fgraph(["show", story], cwd).out.splitlines()
+    shown = locked(["show", story], cwd).out.splitlines()
     return [line.split()[0] for line in shown if line.startswith("  T-")]
 
 
@@ -198,7 +181,7 @@ class TestTwoAddsAtOneTime:
 
 def test_two_adds_one_after_the_other_print_two_ids(worktrees: Worktrees) -> None:
     outputs = [
-        fgraph(add_task("the first", "S-0001"), worktrees.first).out,
-        fgraph(add_task("the second", "S-0002"), worktrees.second).out,
+        locked(add_task("the first", "S-0001"), worktrees.first).out,
+        locked(add_task("the second", "S-0002"), worktrees.second).out,
     ]
     assert outputs == ["added T-0003 to S-0001\n", "added T-0004 to S-0002\n"]

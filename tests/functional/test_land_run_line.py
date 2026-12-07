@@ -7,15 +7,17 @@ read.
 
 import subprocess
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -43,34 +45,6 @@ IDENTITY = {
 }
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
-
-
 def git(cwd: Path, *args: str) -> str:
     """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
     done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
@@ -82,17 +56,29 @@ def landed(checkout: Path, add: Sequence[str], *closing: str) -> Outcome:
 
     The closing arguments go to fgraph land after its message: a Spike takes its decision.
     """
-    item = fgraph(add, checkout).out.split()[1]
+    item = fgraph(add, checkout, record=False, **UNCHECKED).out.split()[1]
     add_task = ["add", "task", "a task title", "--parent", item, "--output", f"{item}.txt"]
-    task = fgraph([*add_task, "--check", "make test"], checkout).out.split()[1]
-    started = fgraph(["start", item], checkout).out.splitlines()[-1]
+    task = fgraph(
+        [*add_task, "--check", "make test"], checkout, record=False, **UNCHECKED
+    ).out.split()[1]
+    started = fgraph(["start", item], checkout, record=False, **UNCHECKED).out.splitlines()[-1]
     worktree = Path(started.split(" in ", 1)[1])
-    fgraph(["start", task], worktree)
+    fgraph(["start", task], worktree, record=False, **UNCHECKED)
     (worktree / f"{item}.txt").write_text(f"the work of {item}\n", encoding="utf-8")
     git(worktree, "add", f"{item}.txt")
     git(worktree, "commit", "--quiet", "--message", f"feat: do the work of {item}")
-    fgraph(["complete", task, "--commit", git(worktree, "rev-parse", "HEAD")], worktree)
-    return fgraph(["land", item, "--message", f"feat: land {item}", *closing], checkout)
+    fgraph(
+        ["complete", task, "--commit", git(worktree, "rev-parse", "HEAD")],
+        worktree,
+        record=False,
+        **UNCHECKED,
+    )
+    return fgraph(
+        ["land", item, "--message", f"feat: land {item}", *closing],
+        checkout,
+        record=False,
+        **UNCHECKED,
+    )
 
 
 @pytest.fixture(autouse=True)
@@ -160,18 +146,18 @@ def test_a_spike_landed_with_its_decision_prints_no_run_line(project: Path) -> N
 
 
 def test_a_story_completed_on_main_prints_only_the_completed_line(project: Path) -> None:
-    fgraph(ADD_STORY, project)
+    fgraph(ADD_STORY, project, record=False, **UNCHECKED)
     add_task = ["add", "task", "a task title", "--parent", "S-0001", "--output", "work.txt"]
-    fgraph([*add_task, "--check", "make test"], project)
-    started = fgraph(["start", "S-0001"], project).out.splitlines()[-1]
+    fgraph([*add_task, "--check", "make test"], project, record=False, **UNCHECKED)
+    started = fgraph(["start", "S-0001"], project, record=False, **UNCHECKED).out.splitlines()[-1]
     worktree = Path(started.split(" in ", 1)[1])
-    fgraph(["start", "T-0001"], worktree)
+    fgraph(["start", "T-0001"], worktree, record=False, **UNCHECKED)
     (worktree / "work.txt").write_text("the work\n", encoding="utf-8")
     git(worktree, "add", "work.txt")
     git(worktree, "commit", "--quiet", "--message", "feat: do the work")
     work = git(worktree, "rev-parse", "HEAD")
-    fgraph(["complete", "T-0001", "--commit", work], worktree)
+    fgraph(["complete", "T-0001", "--commit", work], worktree, record=False, **UNCHECKED)
     git(project, "merge", "--quiet", "--ff-only", "wi/S-0001-raise-the-stories-fgraph")
     head = git(worktree, "rev-parse", "HEAD")
-    completed = fgraph(["complete", "S-0001", "--commit", head], project)
+    completed = fgraph(["complete", "S-0001", "--commit", head], project, record=False, **UNCHECKED)
     assert completed.out == f"completed S-0001 at {head}\n"

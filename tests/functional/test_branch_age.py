@@ -9,13 +9,12 @@ identity of its commits comes from the environment and no git config is read.
 
 import subprocess
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Outcome, fgraph_on_git
 
 pytestmark = pytest.mark.functional
 
@@ -49,33 +48,9 @@ def task(parent: str) -> list[str]:
     return ["add", "task", "a task title", "--parent", parent, *output]
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, at: datetime = STARTED) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files, the real git, at `at`."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: at,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
+def at_clock(argv: Sequence[str], cwd: Path, at: datetime = STARTED) -> Outcome:
+    """Run the command in cwd on its files and the real git, at `at`."""
+    return fgraph_on_git(argv, cwd, at, run_check=lambda command, directory: 0)
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -113,7 +88,7 @@ def started_under(tmp_path: Path, config: str | None) -> Path:
     """The repository of that config, S-0001 with its Task added and S-0001 started at STARTED."""
     path = init(tmp_path, config)
     for argv in (story(1), task("S-0001"), ["start", "S-0001"]):
-        fgraph(argv, path)
+        at_clock(argv, path)
     return path
 
 
@@ -128,27 +103,27 @@ class TestTwoDaysAfterTheStart:
         return started_under(tmp_path, AGED)
 
     def test_status_says_the_branch_is_older_than_the_age(self, checkout: Path) -> None:
-        assert OLD in lines_of(fgraph(["status"], checkout, TWO_DAYS))
+        assert OLD in lines_of(at_clock(["status"], checkout, TWO_DAYS))
 
     def test_watch_says_the_branch_is_older_than_the_age(self, checkout: Path) -> None:
-        assert OLD in lines_of(fgraph(["watch", "--count", "1"], checkout, TWO_DAYS))
+        assert OLD in lines_of(at_clock(["watch", "--count", "1"], checkout, TWO_DAYS))
 
     def test_starting_a_task_in_the_worktree_is_not_refused(self, checkout: Path) -> None:
         listed = git(checkout, "worktree", "list", "--porcelain").splitlines()
         worktree = Path(next(line[9:] for line in listed[1:] if line.startswith("worktree ")))
-        assert fgraph(["start", "T-0001"], worktree, TWO_DAYS).status == 0
+        assert at_clock(["start", "T-0001"], worktree, TWO_DAYS).status == 0
 
 
 class TestOneDayAfterTheStart:
     def test_status_says_nothing_at_the_age_exactly(self, tmp_path: Path) -> None:
-        assert PLAIN in lines_of(fgraph(["status"], started_under(tmp_path, AGED), ONE_DAY))
+        assert PLAIN in lines_of(at_clock(["status"], started_under(tmp_path, AGED), ONE_DAY))
 
 
 class TestAStoryLeftInBacklog:
     def test_its_line_says_nothing_of_an_age(self, tmp_path: Path) -> None:
         path = started_under(tmp_path, AGED)
-        fgraph(story(2), path)
-        assert "  S-0002  []  title 2" in lines_of(fgraph(["status"], path, TWO_DAYS))
+        at_clock(story(2), path)
+        assert "  S-0002  []  title 2" in lines_of(at_clock(["status"], path, TWO_DAYS))
 
 
 class TestAStoryUnderAFeature:
@@ -156,39 +131,41 @@ class TestAStoryUnderAFeature:
         path = init(tmp_path, AGED)
         add_feature = ["add", "feature", "a feature title", "--criterion", "a criterion"]
         for argv in (add_feature, story(1, "--parent", "F-0001"), task("S-0001")):
-            fgraph(argv, path)
-        fgraph(["start", "F-0001"], path)
-        assert "    its branch is older than 1d" in lines_of(fgraph(["status"], path, TWO_DAYS))
+            at_clock(argv, path)
+        at_clock(["start", "F-0001"], path)
+        assert "    its branch is older than 1d" in lines_of(at_clock(["status"], path, TWO_DAYS))
 
 
 class TestTheTrunk:
     def test_status_says_nothing_of_an_age(self, tmp_path: Path) -> None:
-        assert PLAIN in lines_of(fgraph(["status"], started_under(tmp_path, AGED_TRUNK), TWO_DAYS))
+        assert PLAIN in lines_of(
+            at_clock(["status"], started_under(tmp_path, AGED_TRUNK), TWO_DAYS)
+        )
 
 
 class TestWithoutTheKey:
     def test_status_says_nothing_of_an_age(self, tmp_path: Path) -> None:
         assert PLAIN in lines_of(
-            fgraph(["status"], started_under(tmp_path, DEVELOPMENT_ON), TWO_DAYS)
+            at_clock(["status"], started_under(tmp_path, DEVELOPMENT_ON), TWO_DAYS)
         )
 
 
 class TestTheKey:
     def test_config_show_lists_the_age(self, tmp_path: Path) -> None:
         path = init(tmp_path, AGED)
-        assert 'development.branch_max = "1d"' in lines_of(fgraph(["config", "show"], path))
+        assert 'development.branch_max = "1d"' in lines_of(at_clock(["config", "show"], path))
 
     def test_config_show_lists_none_by_default(self, tmp_path: Path) -> None:
         path = init(tmp_path, DEVELOPMENT_ON)
-        assert "development.branch_max = none" in lines_of(fgraph(["config", "show"], path))
+        assert "development.branch_max = none" in lines_of(at_clock(["config", "show"], path))
 
     def test_config_set_writes_the_age(self, tmp_path: Path) -> None:
         path = init(tmp_path, DEVELOPMENT_ON)
-        assert fgraph(["config", "set", "development.branch_max", "2d"], path) == Outcome(
+        assert at_clock(["config", "set", "development.branch_max", "2d"], path) == Outcome(
             0, 'set development.branch_max = "2d"\n', ""
         )
 
     def test_a_value_that_is_no_age_is_refused(self, tmp_path: Path) -> None:
         path = init(tmp_path, NO_AGE)
-        outcome = fgraph(["status"], path)
+        outcome = at_clock(["status"], path)
         assert (outcome.status, outcome.err.splitlines()[-1].endswith(WORDS)) == (2, True)

@@ -10,16 +10,18 @@ machine is read.
 """
 
 import subprocess
-from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
+from tests.functional.command import Effects, Outcome
+from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -44,34 +46,6 @@ REQUESTED = (
     "S-0001 is not completed: run fgraph land S-0001 again once main holds its pull request"
     " merged\n"
 )
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        now=lambda: NOW,
-        open_git=open_git,
-        load_config=read_config,
-        run_check=lambda command, directory: 0,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -117,13 +91,18 @@ def ready(tmp_path: Path, origin: Path, delivery: str) -> Path:
     git(checkout, "remote", "add", "origin", str(origin))
     git(checkout, "push", "--quiet", "--set-upstream", "origin", "main")
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, record=False, **UNCHECKED)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree)
+    fgraph(["start", "T-0001"], worktree, record=False, **UNCHECKED)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
     git(worktree, "add", "work.txt")
     git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")], worktree)
+    fgraph(
+        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
+        worktree,
+        record=False,
+        **UNCHECKED,
+    )
     config.write_text(f"{DEVELOPMENT}{delivery}", encoding="utf-8")
     git(checkout, "commit", "--quiet", "--message", "chore: set the delivery", "--", str(config))
     return checkout
@@ -149,7 +128,7 @@ class TestALandingThroughAPullRequest:
 
     @pytest.fixture
     def requested(self, checkout: Path, before: tuple[str, str]) -> Outcome:
-        return fgraph(LAND, checkout)
+        return fgraph(LAND, checkout, record=False, **UNCHECKED)
 
     def test_land_pushes_the_branch_and_names_the_pull_request_to_open(
         self, requested: Outcome
@@ -180,9 +159,9 @@ class TestALandingThroughAPullRequest:
         assert (requested.status, git(origin, "rev-parse", "main")) == (0, before[1])
 
     def test_the_story_stays_in_progress(self, requested: Outcome, checkout: Path) -> None:
-        assert fgraph(["show", "S-0001"], checkout).out.splitlines()[1] == (
-            "  bucket       in-progress"
-        )
+        assert fgraph(["show", "S-0001"], checkout, record=False, **UNCHECKED).out.splitlines()[
+            1
+        ] == ("  bucket       in-progress")
 
     def test_the_branch_and_its_worktree_stay(
         self, requested: Outcome, checkout: Path, tmp_path: Path
@@ -193,7 +172,7 @@ class TestALandingThroughAPullRequest:
     def test_land_run_again_before_the_merge_says_the_same(
         self, requested: Outcome, checkout: Path
     ) -> None:
-        assert fgraph(LAND, checkout) == Outcome(0, REQUESTED, "")
+        assert fgraph(LAND, checkout, record=False, **UNCHECKED) == Outcome(0, REQUESTED, "")
 
 
 @dataclass(frozen=True)
@@ -207,7 +186,7 @@ class Landed:
 class TestALandingRunAgainOnceThePullRequestIsMerged:
     @pytest.fixture
     def landed(self, checkout: Path, origin: Path, tmp_path: Path) -> Landed:
-        fgraph(LAND, checkout)
+        fgraph(LAND, checkout, record=False, **UNCHECKED)
         host = tmp_path / "host"
         git(tmp_path, "clone", "--quiet", str(origin), str(host))
         git(
@@ -222,7 +201,7 @@ class TestALandingRunAgainOnceThePullRequestIsMerged:
         git(host, "push", "--quiet", "origin", "main")
         git(checkout, "pull", "--quiet", "--ff-only", "origin", "main")
         at = git(checkout, "rev-parse", "--short", "HEAD")
-        return Landed(fgraph(LAND, checkout), at)
+        return Landed(fgraph(LAND, checkout, record=False, **UNCHECKED), at)
 
     def test_land_says_the_story_is_landed_at_the_commit_main_is_on(self, landed: Landed) -> None:
         assert landed.outcome == Outcome(
@@ -231,7 +210,7 @@ class TestALandingRunAgainOnceThePullRequestIsMerged:
 
     def test_the_story_is_completed_at_that_commit(self, landed: Landed, checkout: Path) -> None:
         line = f"  S-0001  {landed.at}  Raise the Stories fgraph lists from 0 to 1"
-        assert line in fgraph(["status"], checkout).out.splitlines()
+        assert line in fgraph(["status"], checkout, record=False, **UNCHECKED).out.splitlines()
 
     def test_main_holds_the_write_that_completes_the_story(
         self, landed: Landed, checkout: Path
@@ -252,7 +231,7 @@ class TestALandingRunAgainOnceThePullRequestIsMerged:
 def test_a_land_through_a_pull_request_with_a_message_exits_with_two_naming_the_key(
     checkout: Path,
 ) -> None:
-    outcome = fgraph([*LAND, "--message", "feat: land"], checkout)
+    outcome = fgraph([*LAND, "--message", "feat: land"], checkout, record=False, **UNCHECKED)
     assert (outcome.status, outcome.err.splitlines()[-1]) == (
         2,
         "fgraph: error: S-0001 cannot land with --message:"
@@ -261,6 +240,6 @@ def test_a_land_through_a_pull_request_with_a_message_exits_with_two_naming_the_
 
 
 def test_config_show_lists_the_merge_through_a_pull_request(checkout: Path) -> None:
-    assert 'development.merge = "pull-request"' in fgraph(["config", "show"], checkout).out.split(
-        "\n"
-    )
+    assert 'development.merge = "pull-request"' in fgraph(
+        ["config", "show"], checkout, record=False, **UNCHECKED
+    ).out.split("\n")

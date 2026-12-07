@@ -1,5 +1,5 @@
 id = "B-0088"
-state = "backlog"
+state = "started"
 title = "Cut the tests of the conftest that fail when TMPDIR lies inside the checkout from five to none"
 description = "Filed on 2026-12-04 by the coordinator from the criterion run of B-0078 and the diagnosis of subagent sonnet-b0078 (three runs, E1 to E3). Low impact: make check runs with a TMPDIR outside the checkout by default; it bites a run that puts TMPDIR under local/. Its Tasks are written when it is ordered."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-04 20:55:08+00:00
+started = 2026-12-07 07:13:20+00:00
+agent = "haiku-b0088"
 filed_during = "B-0078"
 
 [criterion]

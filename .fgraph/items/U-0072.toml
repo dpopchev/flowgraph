@@ -22,10 +22,13 @@ then = "the guard still passes and holds the first line of status and of a frame
 
 [[tasks]]
 id = "T-1180"
-state = "started"
+state = "blocked"
 title = "Hold the first-line guard of tests/functional/test_status_more_lines.py to 'Backlog (' -> it reads the heading words"
 description = "Changes tests/functional/test_status_more_lines.py only, with Edit: in test_the_first_line_is_the_heading_of_the_backlog, assert out.splitlines()[0].startswith(\"Backlog (\") in place of the not-empty and not-indented test, for status and for a frame alike. Out of bounds: every other file."
 check = "grep -qF 'startswith(\"Backlog (\")' tests/functional/test_status_more_lines.py && uv run pytest tests/functional/test_status_more_lines.py -q -p no:cacheprovider"
 expected_output = "changed: tests/functional/test_status_more_lines.py, test_the_first_line_is_the_heading_of_the_backlog asserts the first line of status and of a frame starts with 'Backlog ('"
 created = 2026-12-05 17:19:55+00:00
 started = 2026-12-07 19:45:33+00:00
+since = 2026-12-07 19:46:04+00:00
+reason = "The assumption fails for the watch frame: `fgraph watch --count 1` prints the progress line first, `0/5 W  2026-01-01 00:00:00+00:00`, so its first line does not start with \"Backlog (\". The status case passes. The assert was not weakened, src/ and the check were not changed. The edit was reverted. Needs a decision on whether the frame's Backlog heading is the line to guard instead (a check edit on the frozen check)."
+waiting_on = "coordinator"

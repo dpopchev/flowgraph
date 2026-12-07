@@ -17,21 +17,27 @@ expected = "fgraph show of a started, blocked or completed work item whose file 
 
 [[tasks]]
 id = "T-1200"
-state = "backlog"
+state = "completed"
 title = "Require a Task in the started, blocked and completed file models -> every read refuses a file without one, naming it"
 description = "Two files: src/flowgraph/work_item/held_file.py and tests/work_item/test_work_item_file.py. The cause: StartedItemFile, BlockedItemFile and CompletedItemFile declare tasks as a list that is empty by default, so a file whose [[tasks]] was cut validates; read_work_item refuses it later (NoTaskError, since B-0080), while read_work_item_detail, read_work_item_rows and the read of the task ids build from the model and never do. The change: in those three models tasks has no default and holds at least one Task. A file in Backlog or removed stays legal with none. Red first: in the test file, beside the test of read_work_item of a started file with no Task, tests named test_every_read_refuses_*, one assert each, parametrized where that keeps them short: each of those reads, for a started, a blocked and a completed file with no Task, raises WorkItemFileError naming the file; see them fail, then change the models. No functional test is added, removed or renamed: the checks of F-0045 count them. If a test that passed fails after the change, stop and say which and why. Out of bounds: every other file."
 check = "uv run pytest tests/work_item -q -p no:cacheprovider -k every_read_refuses && uv run pytest tests/work_item tests/functional/test_file_refused.py -q -p no:cacheprovider && uv run pyright"
 expected_output = "changed: the models StartedItemFile, BlockedItemFile and CompletedItemFile of src/flowgraph/work_item/held_file.py refuse an empty or missing task list, so every read of such a file raises WorkItemFileError naming it; tests/work_item/test_work_item_file.py holds tests named test_every_read_refuses_* for the three states, seen failing first"
 created = 2026-12-07 11:32:27+00:00
+started = 2026-12-07 11:33:29+00:00
+completed = 2026-12-07 11:36:33+00:00
+commit = "cc1a38dc98b72ab4c7836b29bdc65d0e3c8a50a3"
 
 [[tasks]]
 id = "T-1201"
-state = "backlog"
+state = "completed"
 title = "Update docs/reference.md -> it says a started, blocked or completed file with no Task is refused, with the line fgraph prints"
 description = "One file: docs/reference.md, the passage that lists the files refused when they are read, by every command (near line 1000 to 1035 on 2026-12-07; find it by its words). Add the rule and one example line, the line fgraph prints as seen by running the changed code on a throwaway record, not written from memory. Keep the words a started, blocked or completed file on one line: the check greps them. Plain ASCII. make check passes before the commit, the last of the work item. Out of bounds: every other file."
 check = "grep -q 'a started, blocked or completed file' docs/reference.md"
 expected_output = "changed: docs/reference.md says, beside the other refusals of a file read, that a started, blocked or completed file that holds no Task is refused by every command, with the line fgraph prints as its example"
 created = 2026-12-07 11:32:37+00:00
+started = 2026-12-07 11:39:42+00:00
+completed = 2026-12-07 12:36:42+00:00
+commit = "219a64dc18a2ce4cafe571439b9cdd04ab57fe49"
 
 [[knowledge]]
 kind = "decision"
@@ -40,3 +46,8 @@ noted = 2026-12-07 11:32:29+00:00
 about = [
     "record",
 ]
+
+[[progress]]
+text = "red: exit 1 (the check grep on the HEAD text of docs/reference.md, before the edit)"
+noted = 2026-12-07 11:42:18+00:00
+task = "T-1201"

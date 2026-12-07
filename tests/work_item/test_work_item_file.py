@@ -1,6 +1,7 @@
 """The file of a work item of any kind: named by its id, read back by its kind in every state."""
 
 import tomllib
+from collections.abc import Callable
 from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
@@ -172,6 +173,34 @@ def test_a_started_file_that_holds_no_task_is_refused_naming_it(tmp_path: Path) 
     (tmp_path / FILE).write_text(tomli_w.dumps(held), encoding="utf-8")
     with pytest.raises(WorkItemFileError, match=r"CH-0001\.toml holds no Chore"):
         read_work_item(tmp_path, make_work_item_id(CHORE, 1))
+
+
+def _held_without_tasks(record: Path, item: WorkItemState, shape: str) -> None:
+    write_work_item(record, item)
+    held = tomllib.loads((record / FILE).read_text("utf-8"))
+    if shape == "missing":
+        held.pop("tasks")
+    else:
+        held["tasks"] = []
+    (record / FILE).write_text(tomli_w.dumps(held), encoding="utf-8")
+
+
+READS: dict[str, Callable[[Path], object]] = {
+    "rows": lambda record: read_work_item_rows(record, CHORE),
+    "detail": lambda record: read_work_item_detail(record, make_work_item_id(CHORE, 1)),
+    "task_ids": lambda record: read_task_ids(record, CHORE),
+}
+
+
+@pytest.mark.parametrize("read", list(READS.values()), ids=list(READS))
+@pytest.mark.parametrize("shape", ["missing", "empty"])
+@pytest.mark.parametrize("item", [HALF, STUCK, WHOLE], ids=["started", "blocked", "completed"])
+def test_every_read_refuses_a_file_with_no_task_naming_it(
+    tmp_path: Path, item: WorkItemState, shape: str, read: Callable[[Path], object]
+) -> None:
+    _held_without_tasks(tmp_path, item, shape)
+    with pytest.raises(WorkItemFileError, match=r"CH-0001\.toml holds no Chore"):
+        read(tmp_path)
 
 
 def test_a_file_of_another_kind_is_left_alone(tmp_path: Path) -> None:

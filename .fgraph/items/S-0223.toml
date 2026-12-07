@@ -1,5 +1,5 @@
 id = "S-0223"
-state = "backlog"
+state = "removed"
 title = "Raise the releases whose fgraph --version agrees with their tag from those bumped by hand to every one, the version read from the git tag at build time"
 description = "Filed on the word of the developer of 2026-12-05 (bump): pyproject.toml drifted behind the tags three releases running (0.24.0 under v0.25.0 to v0.27.0), and two sessions bumped it on one day (U-0070, U-0071, U-0073). The build setup to take it from the tag (hatch-vcs, setuptools-scm or another) is to be chosen when it is ordered; its Tasks are written then."
 about = [
@@ -7,6 +7,9 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-05 17:44:01+00:00
+removed = 2026-12-07 20:26:50+00:00
+reason = "removed on the word of the developer of 2026-12-07 (remove): the condition of their decision of that day is met, pyproject.toml at v0.32.0 names 0.32.0, the version bumped by fgraph release through delivery.bump. Its second half, a build between two tags that says it is past the last one, is dropped with it"
+superseded_by = "S-0220"
 filed_during = "U-0071"
 
 [criterion]

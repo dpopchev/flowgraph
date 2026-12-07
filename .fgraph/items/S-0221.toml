@@ -49,12 +49,13 @@ commit = "94ef57b7601891ab12f1133821e8b8c2c56d45bd"
 
 [[tasks]]
 id = "T-1171"
-state = "backlog"
+state = "started"
 title = "Run the install at the end of a landing and keep it on the item -> fgraph land with delivery.install set says installed: COMMAND passed and leaves a progress line on the work item"
 description = "Files: src/flowgraph/command/land.py (the end of land_item, its docstring and that of the module); new src/flowgraph/command/land_install.py (the step itself: install_said, then on a pass the progress line and its commit; src/flowgraph/command/land.py is at 242 lines and make lines holds it to 250, so it only calls the step); new tests/development/land/test_land_install.py (marker command, fakes as the tests of land_item that stand build them). One assert per test: the install runs after the work item is completed; its line is the last line of the output; a failing install leaves the landing whole, with the status 2 and a warning; a pass keeps the progress line on the item; with delivery.push on, the last push of main comes after the commit of the progress line; nothing runs with the key unset; a landing through a pull request that only publishes its branch runs no install. Design: no new parameter of land_item, the runner run_gate that it already takes runs the install too (it is the one shell runner of run(); its rename is out of scope). The progress line is the one fact that says the install of this work item ran: S-0222 reads it. The install sits before the last push of main (delivery.pushed, about l.240-241) and not after it, so the commit of the progress line never stays local; if that order cannot hold, stop and report it in the hand-back. Red first: the check exits 4, the test file missing. Out of bounds: src/flowgraph/development/release.py, src/flowgraph/parser/, src/flowgraph/cli.py, src/flowgraph/record/, src/flowgraph/development/install.py, docs/."
 check = "uv run pytest tests/development/land/test_land_install.py -q -p no:cacheprovider"
 expected_output = "changed: land_item of src/flowgraph/command/land.py, once the work item is completed and its worktree removed, calls install_said(config.delivery.install, work_tree.path, run_gate, \"the landing stands\"); its line follows the lines of the landing, its warning and status are carried in the Said returned; on a pass the progress line installed: COMMAND is kept on the landed work item with note_progress and committed as chore: note the install of ID, before the last push of main, so that push carries it; tests/development/land/test_land_install.py proves it"
 created = 2026-12-05 15:50:03+00:00
+started = 2026-12-07 18:30:07+00:00
 
 [[tasks]]
 id = "T-1172"

@@ -3,7 +3,6 @@
 import contextlib
 import io
 import re
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Never
@@ -11,6 +10,7 @@ from typing import Never
 import pytest
 
 from flowgraph.cli import Store, run
+from tests.functional.command import Outcome
 
 pytestmark = pytest.mark.functional
 
@@ -18,15 +18,6 @@ pytestmark = pytest.mark.functional
 def never_read(*_: object) -> Never:
     """The read of one Story, which the version never asks for."""
     raise AssertionError("no Story is read one by one here")
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
 
 
 @pytest.fixture

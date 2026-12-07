@@ -19,6 +19,8 @@ from typing import Any
 
 import pytest
 
+from tests.functional.command import Outcome
+
 pytestmark = pytest.mark.functional
 
 PATIENCE = 60
@@ -36,15 +38,6 @@ ADD_TASK = [
     *("add", "task", "a task title", "--parent", "S-0001"),
     *("--output", "changed: work.txt", "--check", "true"),
 ]
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
 
 
 @dataclass(frozen=True)

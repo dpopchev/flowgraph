@@ -16,6 +16,7 @@ from typing import Any
 
 import pytest
 
+from tests.functional.command import Outcome
 from tests.functional.page_commands import Command, blocks, commands, script, shown, split
 
 pytestmark = pytest.mark.functional
@@ -28,15 +29,6 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of a command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
 
 
 @dataclass(frozen=True)

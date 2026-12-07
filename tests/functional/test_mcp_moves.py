@@ -18,6 +18,8 @@ from typing import Any
 
 import pytest
 
+from tests.functional.command import Outcome
+
 pytestmark = pytest.mark.functional
 
 PATIENCE = 60
@@ -45,15 +47,6 @@ LEAF = "S-0001-raise-the-moves-of"
 MOVES = ["block", "complete", "hand", "note", "start", "unblock"]
 ADD_SECOND = ["add", "story", "a second story", "--given", "a", "--when", "b", "--then", "c"]
 REFUSAL = 'fgraph: error: T-0002 cannot complete: its check "exit 3" exited with status 3'
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
 
 
 @dataclass(frozen=True)

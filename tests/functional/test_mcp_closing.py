@@ -17,6 +17,8 @@ from typing import Any
 
 import pytest
 
+from tests.functional.command import Outcome
+
 pytestmark = pytest.mark.functional
 
 IDENTITY = {
@@ -30,15 +32,6 @@ HELD = (
     "fgraph: error: S-0001 cannot land: development.approver = developer, the landing waits for "
     "the developer -- run fgraph land S-0001 --approved once the developer approves it"
 )
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
 
 
 @dataclass(frozen=True)

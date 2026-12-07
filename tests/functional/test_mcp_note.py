@@ -16,6 +16,8 @@ from typing import Any
 
 import pytest
 
+from tests.functional.command import Outcome
+
 pytestmark = pytest.mark.functional
 
 SCRIPT: Sequence[Sequence[str]] = (
@@ -34,15 +36,6 @@ SCRIPT: Sequence[Sequence[str]] = (
     ("note", "S-0001", "--decision", "keep one store"),
 )
 REFUSED = "the arguments of note are refused: mark: Input should be 'standing' or 'open'"
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
 
 
 def environment(base: Path) -> dict[str, str]:

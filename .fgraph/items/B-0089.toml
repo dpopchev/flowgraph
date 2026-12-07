@@ -21,3 +21,11 @@ description = "Two files: src/flowgraph/work_item/held_file.py and tests/work_it
 check = "uv run pytest tests/work_item -q -p no:cacheprovider -k every_read_refuses && uv run pytest tests/work_item tests/functional/test_file_refused.py -q -p no:cacheprovider && uv run pyright"
 expected_output = "changed: the models StartedItemFile, BlockedItemFile and CompletedItemFile of src/flowgraph/work_item/held_file.py refuse an empty or missing task list, so every read of such a file raises WorkItemFileError naming it; tests/work_item/test_work_item_file.py holds tests named test_every_read_refuses_* for the three states, seen failing first"
 created = 2026-12-07 11:32:27+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-07 (every) the open question of this Bug: every read refuses a started, blocked or completed work item file that holds no Task, not fgraph show alone, as docs/reference.md says of an invalid file. Traced by read-only subagent sonnet-b0089 on 2026-12-07: no work item file of this record is in that state; the files of other records were not checked."
+noted = 2026-12-07 11:32:29+00:00
+about = [
+    "record",
+]

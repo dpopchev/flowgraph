@@ -9,3 +9,8 @@ created = 2026-12-07 06:54:52+00:00
 criteria = [
     "a developer runs make check and it passes with the same tests while no file tests/functional/test_*.py defines its own fgraph, runs or Outcome: each takes the run of the command and its outcome from tests/functional/command.py",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-07 the developer agreed (feature) the tree of this Feature as the breakdown of U-0020: U-0079 plain (276 to 169, Tasks T-1192, T-1193), U-0080 timed (169 to 130, T-1194, T-1195), U-0081 git (130 to 29, T-1196, T-1197), then U-0020 the rest (29 to none), which realizes criterion 1; each waits on the one before, since all edit tests/functional/command.py. Agreed with it: the shared fgraph reads the SystemExit of run() as its status (55 copies wrap it today); each Task names its files by full path and not by the directory word, so the bound of its family is enforced; every check holds the count of tests collected (2951), measured again with the thresholds before each leaf starts. On U-0020: its Given amended to the 29 files left, its complexity high to medium, its Then unchanged. One change against the agreed tree, made by the coordinator at the filing: fgraph refused to remove T-0873 to T-0876 (T-0873 cannot be removed: U-0020 is in Backlog), so the four were amended in place instead of being replaced by two -- T-0873 the 14 files that define only the class Outcome (29 to 15), T-0874 the 9 on a fake store or with no record (15 to 6), T-0875 the 3 that give their own open_store (6 to 3), T-0876 the 3 on a shape of their own (3 to none); the same 29 files and the same end state."
+noted = 2026-12-07 06:56:26+00:00

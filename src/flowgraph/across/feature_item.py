@@ -8,6 +8,7 @@ from collections.abc import Iterable
 from dataclasses import replace
 from typing import assert_never
 
+from flowgraph.across.done_item import DoneOf, no_done
 from flowgraph.across.knowledge_supersede import superseded_rows
 from flowgraph.across.relation_depends import bucketed
 from flowgraph.across.term_document import term_json
@@ -45,12 +46,14 @@ from flowgraph.parent import (
 from flowgraph.record import Now
 from flowgraph.status import (
     BACKLOG,
+    COMPLETED,
     backlog_as_added,
     feature_text,
     in_show_order,
     rows_under,
     show_text,
 )
+from flowgraph.status.done import done_text
 from flowgraph.status.show_document import (
     JSON,
     TEXT,
@@ -144,14 +147,15 @@ def show_task_item(task_id: TaskId, store: Store, format_: str = TEXT) -> str:
     return task_json(work_item, task) if format_ == JSON else task_text(work_item, task)
 
 
-def show_any_item(item: str, store: Store, format_: str = TEXT) -> str:
+def show_any_item(item: str, store: Store, format_: str = TEXT, done_of: DoneOf = no_done) -> str:
     """What fgraph show gives of the term of that name, the Task or work item or Feature of that id.
 
     The format is text or json, chosen first, before anything is read. Raises ShowFormatError
     naming both when it is neither, TermNotFoundError for a term name the record holds none of,
     FeatureIdError for a Feature id below 1, ItemIdError for a text that is neither, the refusal
     of the record for an id it holds no item of, and TaskNotFoundError for a Task id it holds no
-    Task of. ItemIdError says the term too.
+    Task of. ItemIdError says the term too. A completed work item in text ends with the block of
+    its steps of done, which `done_of` gives; a Feature, a Task and the rest show none.
     """
     chosen = chosen_show_format(format_)
     if is_term_name(item):
@@ -165,7 +169,10 @@ def show_any_item(item: str, store: Store, format_: str = TEXT) -> str:
             return show_feature_item(item, store, chosen)
         case WorkItemId() as work_item:
             detail = bucketed(store.find_work_item_detail(work_item), store)
-            return work_item_json(detail) if chosen == JSON else show_text(detail)
+            steps = done_of(detail) if detail.state == COMPLETED else None
+            if chosen == JSON:
+                return work_item_json(detail, steps)
+            return show_text(detail) + ("" if steps is None else done_text(steps))
         case _ as unreachable:
             assert_never(unreachable)
 

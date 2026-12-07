@@ -74,6 +74,33 @@ fgraph knowledge --about gate
 # 2026-11-22  decision  S-0001#1  a gate runs on main  (about gate, lane)
 ```
 
+The steps of done of a completed work item end the text of `fgraph show` under
+`Done`, and its JSON holds them under `done`, `null` until the work item is
+completed: the six steps
+merged, tests, record, tagged, pushed, installed, each `yes`, `no` or `off`. Merged is `yes` with the commit when `main` holds it; tests is `off` with no
+`development.gate`, `yes` with the gate in the mode branch and `no` in the mode
+trunk; record is `yes` when every Task is completed or removed, one at least
+completed, and `fgraph verify` answered yes (a Spike takes no answer); tagged is
+`yes` with the first `v*` tag that holds the commit; pushed is `off` under
+`delivery.push = false`, else `yes` when the ref `main` tracks holds the commit;
+installed is `off` with `delivery.install` unset, else `yes` when the work item
+holds the progress line `installed: COMMAND`. The show writes nothing. What the
+answers do not prove: tests is read from the gate of the configuration as it is now,
+not from a run, and pushed from the last fetch or push, with no call to the
+network:
+
+```sh
+fgraph show S-0001
+# ...
+# Done
+#   merged     yes  3e9ae5c
+#   tests      yes  make check
+#   record     yes  1 completed, 0 open, verified yes
+#   tagged     no
+#   pushed     off
+#   installed  off
+```
+
 A Story, an Upkeep, a Bug and a Spike carry a complexity, `low`, `medium` or
 `high`, none when it is left out: `fgraph add` takes `--complexity`, and `fgraph
 amend` takes it in Backlog alone, in place of the one the item had. Every move

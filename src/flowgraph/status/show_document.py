@@ -7,12 +7,13 @@ a newline, so two runs on one record print the same bytes (S-0154).
 """
 
 import json
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from typing import Any
 
 from flowgraph.feature import FeatureDetail, criteria_rows
 from flowgraph.knowledge import KnowledgeRow, knowledge_fields
 from flowgraph.status.buckets import BUCKETS
+from flowgraph.status.done import DoneStep
 from flowgraph.store.store import KINDS
 from flowgraph.task import TaskRow
 from flowgraph.work_item import ProgressRow, WorkItemDetail, WorkItemRow
@@ -100,8 +101,18 @@ def canonical_text(document: Part) -> str:
     return json.dumps(document, indent=2, sort_keys=True) + "\n"
 
 
-def work_item_json(detail: WorkItemDetail) -> str:
-    """The work item as a JSON document: every part its text lists, each under a stable key."""
+def _done(steps: Sequence[DoneStep] | None) -> dict[str, dict[str, str | None]] | None:
+    """The steps of done under their names, each with its answer and its detail; None for none."""
+    if steps is None:
+        return None
+    return {each.step.value: {"answer": each.answer.value, "detail": each.detail} for each in steps}
+
+
+def work_item_json(detail: WorkItemDetail, steps: Sequence[DoneStep] | None = None) -> str:
+    """The work item as a JSON document: every part its text lists, each under a stable key.
+
+    The key done holds the steps of done of a completed work item, null for none given.
+    """
     kinds = {kind.prefix: kind.noun.lower() for kind in KINDS}
     own = [line for line in detail.progress if line.task == ""]
     return canonical_text(
@@ -118,6 +129,7 @@ def work_item_json(detail: WorkItemDetail) -> str:
                 {"bucket": each.bucket or None, "id": each.id} for each in detail.depends_on
             ],
             "description": detail.description or None,
+            "done": _done(steps),
             "filed_during": detail.filed_during or None,
             "filed_here": list(detail.filed_here),
             "id": detail.id,

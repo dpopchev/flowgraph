@@ -13,3 +13,11 @@ filed_during = "U-0071"
 given = "a release tagged v1.2.3 by fgraph release on main, with no version written by hand since"
 when = "the developer runs uv run fgraph --version at that tag"
 then = "it prints fgraph 1.2.3, and a build between two tags prints a version that names the last tag and says it is past it"
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-07 the developer decided (agree): the fix of the tags that disagree with pyproject.toml is delivery.bump of F-0044 set in this repository, no new code. B-0099, B-0102 and S-0223 stand last in the Backlog until the next release: if pyproject.toml at its tag names the version of the tag, the three are removed; if it differs, the refusal of B-0102 is built."
+noted = 2026-12-07 19:46:33+00:00
+about = [
+    "release",
+]

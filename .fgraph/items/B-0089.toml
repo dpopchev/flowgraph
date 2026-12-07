@@ -44,3 +44,8 @@ noted = 2026-12-07 11:32:29+00:00
 about = [
     "record",
 ]
+
+[[progress]]
+text = "red: exit 1 (the check grep on the HEAD text of docs/reference.md, before the edit)"
+noted = 2026-12-07 11:42:18+00:00
+task = "T-1201"

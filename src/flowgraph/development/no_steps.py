@@ -1,0 +1,56 @@
+"""The defaults of the git steps of a WorkTree built without them: each answers nothing.
+
+Each stands in for a step open_git of flowgraph.development.commit binds to git, so a WorkTree
+of a test is built with the steps it needs alone.
+"""
+
+from contextlib import AbstractContextManager
+from pathlib import Path
+
+from flowgraph.development.git import GitError
+from flowgraph.development.ignore_git import IgnoreRule
+
+
+def ignores_nothing(path: Path) -> bool:
+    """The `ignores` of a work tree built without it: git ignores no path there."""
+    return False
+
+
+def names_no_rule(path: Path) -> IgnoreRule | None:
+    """The `ignore_rule` of a work tree built without it: no rule is read for a path."""
+    return None
+
+
+def knows_no_commit(commit: str) -> None:
+    """The `changed_files` of a work tree built without it: it knows no commit."""
+    return None
+
+
+def touches_no_path(path: str) -> bool:
+    """The `touched_path` of a work tree built without it: no commit touched a path."""
+    return False
+
+
+def lists_no_change() -> list[str]:
+    """The `uncommitted_files` of a work tree built without it: it lists no file."""
+    return []
+
+
+def lists_no_subject(commit: str) -> list[tuple[str, str]]:
+    """The `first_parent_subjects` of a work tree built without it: it lists no commit."""
+    return []
+
+
+def checks_out_nothing(commit: str) -> AbstractContextManager[Path]:
+    """The `checked_out_at` of a work tree built without it: it checks no commit out."""
+    raise GitError("no work tree to check a commit out in")
+
+
+def holds_nowhere(ref: str, commit: str) -> bool | None:
+    """The `holds_in` of a work tree built without it: no ref holds a commit git knows."""
+    return None
+
+
+def tracks_nothing(branch: str) -> str | None:
+    """The `tracking_ref` of a work tree built without it: no branch tracks a ref."""
+    return None

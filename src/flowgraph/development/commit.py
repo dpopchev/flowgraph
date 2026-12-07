@@ -14,10 +14,29 @@ from dataclasses import dataclass
 from functools import partial
 from pathlib import Path
 
-from flowgraph.development import before_git, git, history_git, pull_git, tag_git, uncommitted_git
+from flowgraph.development import (
+    before_git,
+    done_git,
+    git,
+    history_git,
+    pull_git,
+    tag_git,
+    uncommitted_git,
+)
 from flowgraph.development.branch import MAIN, branch_of
 from flowgraph.development.git import GitError
 from flowgraph.development.ignore_git import IgnoreRule, ignore_rule, names_itself
+from flowgraph.development.no_steps import (
+    checks_out_nothing,
+    holds_nowhere,
+    ignores_nothing,
+    knows_no_commit,
+    lists_no_change,
+    lists_no_subject,
+    names_no_rule,
+    touches_no_path,
+    tracks_nothing,
+)
 from flowgraph.development.steps import NO_LANDING, NO_RELEASE, LandingSteps, ReleaseSteps
 from flowgraph.development.sync_git import behind_main
 from flowgraph.item.commands import ToBranch, Written
@@ -27,41 +46,6 @@ from flowgraph.work_item import work_item_id_text
 
 # Where the branch of a start is checked out when the write of the record made no commit.
 HEAD = "HEAD"
-
-
-def _ignores_nothing(path: Path) -> bool:
-    """The `ignores` of a work tree built without it: git ignores no path there."""
-    return False
-
-
-def _names_no_rule(path: Path) -> IgnoreRule | None:
-    """The `ignore_rule` of a work tree built without it: no rule is read for a path."""
-    return None
-
-
-def _knows_no_commit(commit: str) -> None:
-    """The `changed_files` of a work tree built without it: it knows no commit."""
-    return None
-
-
-def _touches_no_path(path: str) -> bool:
-    """The `touched_path` of a work tree built without it: no commit touched a path."""
-    return False
-
-
-def _lists_no_change() -> list[str]:
-    """The `uncommitted_files` of a work tree built without it: it lists no file."""
-    return []
-
-
-def _lists_no_subject(commit: str) -> list[tuple[str, str]]:
-    """The `first_parent_subjects` of a work tree built without it: it lists no commit."""
-    return []
-
-
-def _checks_out_nothing(commit: str) -> AbstractContextManager[Path]:
-    """The `checked_out_at` of a work tree built without it: it checks no commit out."""
-    raise GitError("no work tree to check a commit out in")
 
 
 @dataclass(frozen=True)
@@ -83,7 +67,9 @@ class WorkTree:
     the sha and subject of each commit of the first-parent history of a commit, oldest first;
     `checked_out_at` checks a commit out detached in a worktree of its own, removed after the
     with (B-0047). `landing` holds the steps only a landing takes, `release` those only a
-    release takes. Each step raises GitError when git refuses it.
+    release takes. `holds_in` is true when a ref holds a commit, None for a sha git does not
+    know; `tracking_ref` names the ref a branch tracks, None for none. Each step raises GitError
+    when git refuses it.
     """
 
     path: Path
@@ -93,16 +79,18 @@ class WorkTree:
     find_branches: Callable[[str], list[str]]
     find_worktree: Callable[[str], Path | None]
     find_worktrees: Callable[[], list[Path]]
-    ignores: Callable[[Path], bool] = _ignores_nothing
-    changed_files: Callable[[str], list[str] | None] = _knows_no_commit
-    uncommitted_files: Callable[[], list[str]] = _lists_no_change
-    branch_files: Callable[[], list[str]] = _lists_no_change
+    ignores: Callable[[Path], bool] = ignores_nothing
+    changed_files: Callable[[str], list[str] | None] = knows_no_commit
+    uncommitted_files: Callable[[], list[str]] = lists_no_change
+    branch_files: Callable[[], list[str]] = lists_no_change
     landing: LandingSteps = NO_LANDING
     release: ReleaseSteps = NO_RELEASE
-    touched_path: Callable[[str], bool] = _touches_no_path
-    first_parent_subjects: Callable[[str], list[tuple[str, str]]] = _lists_no_subject
-    checked_out_at: Callable[[str], AbstractContextManager[Path]] = _checks_out_nothing
-    ignore_rule: Callable[[Path], IgnoreRule | None] = _names_no_rule
+    touched_path: Callable[[str], bool] = touches_no_path
+    first_parent_subjects: Callable[[str], list[tuple[str, str]]] = lists_no_subject
+    checked_out_at: Callable[[str], AbstractContextManager[Path]] = checks_out_nothing
+    ignore_rule: Callable[[Path], IgnoreRule | None] = names_no_rule
+    holds_in: Callable[[str, str], bool | None] = holds_nowhere
+    tracking_ref: Callable[[str], str | None] = tracks_nothing
 
 
 # The git work tree the directory is inside, or None when it is inside none.
@@ -162,6 +150,8 @@ def open_git(directory: Path) -> WorkTree | None:
         first_parent_subjects=partial(before_git.first_parent_subjects, top),
         checked_out_at=partial(before_git.checked_out_at, top),
         ignore_rule=partial(ignore_rule, top),
+        holds_in=partial(done_git.ref_holds, top),
+        tracking_ref=partial(done_git.tracking_ref, top),
     )
 
 

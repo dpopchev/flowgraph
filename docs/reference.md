@@ -1005,7 +1005,8 @@ that the record does not hold, an amends of a work item that is not completed, a
 of dependencies or of one kind between terms, or of
 knowledge lines that supersede one another. So is a file whose time holds no offset, a day alone as
 `created = 2026-10-11`, and a file of `items/` whose id is not its name, as `S-0003.toml` copied by
-hand from `S-0001.toml`.
+hand from `S-0001.toml`. So is a started, blocked or completed file that holds no
+Task, its `[[tasks]]` cut: every command refuses it, with exit 2 and nothing written.
 
 ```sh
 fgraph status
@@ -1014,6 +1015,7 @@ fgraph status
 # fgraph: error: /src/project/.fgraph/items/S-0001.toml: supersedes closes a cycle: S-0001#1 -> S-0001#2 -> S-0001#1
 # fgraph: error: /src/project/.fgraph/items/S-0002.toml holds no Story: created = 2026-10-11 is a time with no offset: write it with one, as 2026-01-01 09:00:00+00:00
 # fgraph: error: /src/project/.fgraph/items/S-0003.toml holds no Story: its id is S-0001, not S-0003
+# fgraph: error: /src/project/.fgraph/items/S-0004.toml holds no Story: tasks is missing, which the state started takes
 ```
 
 A file that holds a key or a state fgraph does not keep is refused in one line that

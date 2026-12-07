@@ -1,5 +1,5 @@
 id = "B-0092"
-state = "backlog"
+state = "removed"
 title = "Cut the setup errors of tests/functional/test_land_pull_request.py under a loaded machine from one in a run to none"
 description = "Filed on 2026-12-05 by the coordinator from the hand-back of U-0060. Not traced: whether the fixture ready waits on a worktree a pull-request landing makes in the background, or a race between parallel runs. Its Tasks are written when it is ordered."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-05 08:31:46+00:00
+removed = 2026-12-07 13:03:01+00:00
+reason = "removed on the word of the developer of 2026-12-07 (remove both): not reproduced in seven runs of the test file at b30a8e8f by subagent sonnet-b0091, none under the load of the first error, and its cause is not known. Watched for a second occurrence by the standing finding U-0060#5, from which a new Bug is filed if it is seen again"
 filed_during = "U-0060"
 
 [criterion]

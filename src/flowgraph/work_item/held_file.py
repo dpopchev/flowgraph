@@ -60,7 +60,7 @@ class StartedItemFile(RelationsFile, ProgressTables, BaseModel):
     started: HeldTime
     agent: str = ""
     criterion: AnyCriterionFile
-    tasks: list[HeldTask] = []
+    tasks: list[HeldTask] = Field(min_length=1)
     knowledge: list[KnowledgeFile] = []
 
 
@@ -84,7 +84,7 @@ class BlockedItemFile(RelationsFile, ProgressTables, BaseModel):
     waiting_on: str
     agent: str = ""
     criterion: AnyCriterionFile
-    tasks: list[HeldTask] = []
+    tasks: list[HeldTask] = Field(min_length=1)
     knowledge: list[KnowledgeFile] = []
 
 
@@ -121,7 +121,7 @@ class CompletedItemFile(RelationsFile, ProgressTables, BaseModel):
     commit: str = ""
     verified: VerifiedFile | None = None
     criterion: AnyCriterionFile
-    tasks: list[DoneTask] = []
+    tasks: list[DoneTask] = Field(min_length=1)
     knowledge: list[KnowledgeFile] = []
 
 

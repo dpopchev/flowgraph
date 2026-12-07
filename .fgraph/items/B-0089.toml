@@ -1,5 +1,5 @@
 id = "B-0089"
-state = "started"
+state = "completed"
 title = "Cut the started work item files holding no Task that fgraph show prints as valid from every one to none"
 description = "Filed on 2026-12-05 by the coordinator from the criterion run of B-0080. Open: whether every read of a work item file should refuse an illegal state, or show may print what the file holds. Its Tasks are written when it is ordered."
 about = [
@@ -8,8 +8,15 @@ about = [
 complexity = "low"
 created = 2026-12-05 06:30:19+00:00
 started = 2026-12-07 11:33:06+00:00
+completed = 2026-12-07 12:37:30+00:00
 agent = "haiku-b0089"
+commit = "894a6fa7"
 filed_during = "B-0080"
+
+[verified]
+answer = "yes"
+text = "Run by subagent haiku-b0089 on 2026-12-07 on main from b30a8e8f to b0e1fd01, both holding the landing 894a6fa7, nothing outside .fgraph changed between them. In throwaway records whose [[tasks]] was cut, fgraph show S-0001, its --format json and fgraph status each exited 2 for a started, a blocked and a completed Story, with the usage line every refusal prints and one error line: fgraph: error: <path>/.fgraph/items/S-0001.toml holds no Story: tasks is missing, which the state <state> takes. A Backlog Story with no Task still showed, exit 0. make check exited 0, 7446 passed in 1286.31s. The only other record found under ~/.claude and ~/projects, that of ~/.claude, reads with this code: fgraph status exit 0."
+on = 2026-12-07 13:02:21+00:00
 
 [criterion]
 observed = "on main at 25d472d4 on 2026-12-05, in a throwaway record (no git): a Story with one Task was started, then the [[tasks]] table was cut from .fgraph/items/S-0001.toml; fgraph show S-0001 exited 0 and printed the item with bucket in-progress and Tasks (0), with no refusal, while read_work_item of such a file raises WorkItemFileError naming it since B-0080 (criterion run of subagent haiku-b0080). Which read fgraph show uses is not traced."
@@ -17,21 +24,27 @@ expected = "fgraph show of a started, blocked or completed work item whose file 
 
 [[tasks]]
 id = "T-1200"
-state = "backlog"
+state = "completed"
 title = "Require a Task in the started, blocked and completed file models -> every read refuses a file without one, naming it"
 description = "Two files: src/flowgraph/work_item/held_file.py and tests/work_item/test_work_item_file.py. The cause: StartedItemFile, BlockedItemFile and CompletedItemFile declare tasks as a list that is empty by default, so a file whose [[tasks]] was cut validates; read_work_item refuses it later (NoTaskError, since B-0080), while read_work_item_detail, read_work_item_rows and the read of the task ids build from the model and never do. The change: in those three models tasks has no default and holds at least one Task. A file in Backlog or removed stays legal with none. Red first: in the test file, beside the test of read_work_item of a started file with no Task, tests named test_every_read_refuses_*, one assert each, parametrized where that keeps them short: each of those reads, for a started, a blocked and a completed file with no Task, raises WorkItemFileError naming the file; see them fail, then change the models. No functional test is added, removed or renamed: the checks of F-0045 count them. If a test that passed fails after the change, stop and say which and why. Out of bounds: every other file."
 check = "uv run pytest tests/work_item -q -p no:cacheprovider -k every_read_refuses && uv run pytest tests/work_item tests/functional/test_file_refused.py -q -p no:cacheprovider && uv run pyright"
 expected_output = "changed: the models StartedItemFile, BlockedItemFile and CompletedItemFile of src/flowgraph/work_item/held_file.py refuse an empty or missing task list, so every read of such a file raises WorkItemFileError naming it; tests/work_item/test_work_item_file.py holds tests named test_every_read_refuses_* for the three states, seen failing first"
 created = 2026-12-07 11:32:27+00:00
+started = 2026-12-07 11:33:29+00:00
+completed = 2026-12-07 11:36:33+00:00
+commit = "cc1a38dc98b72ab4c7836b29bdc65d0e3c8a50a3"
 
 [[tasks]]
 id = "T-1201"
-state = "backlog"
+state = "completed"
 title = "Update docs/reference.md -> it says a started, blocked or completed file with no Task is refused, with the line fgraph prints"
 description = "One file: docs/reference.md, the passage that lists the files refused when they are read, by every command (near line 1000 to 1035 on 2026-12-07; find it by its words). Add the rule and one example line, the line fgraph prints as seen by running the changed code on a throwaway record, not written from memory. Keep the words a started, blocked or completed file on one line: the check greps them. Plain ASCII. make check passes before the commit, the last of the work item. Out of bounds: every other file."
 check = "grep -q 'a started, blocked or completed file' docs/reference.md"
 expected_output = "changed: docs/reference.md says, beside the other refusals of a file read, that a started, blocked or completed file that holds no Task is refused by every command, with the line fgraph prints as its example"
 created = 2026-12-07 11:32:37+00:00
+started = 2026-12-07 11:39:42+00:00
+completed = 2026-12-07 12:36:42+00:00
+commit = "219a64dc18a2ce4cafe571439b9cdd04ab57fe49"
 
 [[knowledge]]
 kind = "decision"
@@ -40,3 +53,8 @@ noted = 2026-12-07 11:32:29+00:00
 about = [
     "record",
 ]
+
+[[progress]]
+text = "red: exit 1 (the check grep on the HEAD text of docs/reference.md, before the edit)"
+noted = 2026-12-07 11:42:18+00:00
+task = "T-1201"

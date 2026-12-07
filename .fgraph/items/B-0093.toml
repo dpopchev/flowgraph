@@ -11,3 +11,8 @@ filed_during = "B-0073"
 [criterion]
 observed = "Lane sonnet-b0073 reported on 2026-12-05: fgraph commit T-1029 committed 97b897fc and printed committed while the check of T-1029 (grep -q 'as it was before the command (B-0073)' docs/domain-model.md) failed, the words wrapped over two lines; fixed by the next commit d6b91afa. Not reproduced by the coordinator."
 expected = "fgraph commit T-nnnn refuses to commit while the check of its Task fails, naming the check, as the skill commit-changes says the commit runs the Task's own check"
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-07 the developer decided (agree): B-0093, B-0095 and B-0104 are reproduced first, when ordered; one that does not reproduce is removed."
+noted = 2026-12-07 19:46:42+00:00

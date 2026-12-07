@@ -1,5 +1,5 @@
 id = "B-0091"
-state = "started"
+state = "completed"
 title = "Cut the summaries of fgraph remove in the menu of fgraph --help that leave out a term from one to none"
 description = "Filed by the coordinator on 2026-12-05 from the hand-back of S-0216. The summary lives in src/flowgraph/parser/item_commands.py; the change touches it and tests/functional/test_command_help.py together. Its Tasks are written when it is ordered."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-05 06:48:59+00:00
 started = 2026-12-07 17:16:23+00:00
+completed = 2026-12-07 18:28:45+00:00
 agent = "haiku-b0091"
+commit = "0e1b2fb0"
 progress = [
     { text = "red: exit 1", noted = 2026-12-07 17:17:08+00:00, task = "T-1207" },
 ]

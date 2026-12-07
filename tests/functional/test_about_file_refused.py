@@ -4,43 +4,20 @@ Run end to end through `run` on a record in a temporary directory.
 """
 
 import subprocess
-from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, run
+from flowgraph.cli import open_git
 from flowgraph.development.commit import OpenGit
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
-
-NOW = datetime(2026, 1, 1, tzinfo=UTC)
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status and its error output."""
-
-    status: int
-    err: str
 
 
 def about(text: str, cwd: Path, git: OpenGit) -> Outcome:
     """Run fgraph about the text in cwd, whose record is `.fgraph/`, inside the git given."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    err: list[str] = []
-    status = run(
-        ["about", text],
-        cwd,
-        Path.is_dir,
-        lambda _: None,
-        err.append,
-        open_store=open_files,
-        open_git=git,
-        now=lambda: NOW,
-    )
-    return Outcome(status, "".join(err))
+    return fgraph(["about", text], cwd, open_git=git)
 
 
 class TestAFileOutsideAGitWorkTree:

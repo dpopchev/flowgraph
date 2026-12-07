@@ -7,17 +7,15 @@ file adapters.
 """
 
 from collections.abc import Sequence
-from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, read_config, run
+from flowgraph.cli import read_config
+from tests.functional.command import Effects, Outcome, runs
 
 pytestmark = pytest.mark.functional
 
-NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 ADD_STORY = ["add", "story", "a title", *CRITERION]
 ADD_FIRST = ["add", "task", "a task title", "--parent", "S-0001", "--output", "an output"]
@@ -47,43 +45,7 @@ WITH_CHECKS = [
     [*ADD_SECOND, "--check", "make test"],
 ]
 
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`; argparse's exit is the status."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    try:
-        status = run(
-            argv,
-            cwd,
-            Path.is_dir,
-            out.append,
-            err.append,
-            open_store=open_files,
-            now=lambda: NOW,
-            open_git=lambda _: None,
-            load_config=read_config,
-            run_check=lambda command, directory: 0,
-        )
-    except SystemExit as refused:  # argparse refuses an option it does not know, before the run
-        status = int(str(refused.code))
-    return Outcome(status, "".join(out), "".join(err))
-
-
-def runs(cwd: Path, *argvs: Sequence[str]) -> Outcome:
-    """Run each command in cwd in turn; the outcome of the last."""
-    outcomes = [fgraph(argv, cwd) for argv in argvs]
-    return outcomes[-1]
+CONFIGURED: Effects = {"load_config": read_config, "run_check": lambda command, directory: 0}
 
 
 def development_on(cwd: Path) -> None:
@@ -99,13 +61,13 @@ def refusal(outcome: Outcome) -> tuple[int, list[str]]:
 
 def changed(cwd: Path, argvs: Sequence[Sequence[str]], amend: Sequence[str]) -> list[str]:
     """The lines of the show of S-0001 that differ before and after the amend, as now printed."""
-    before = runs(cwd, *argvs, SHOW).out.splitlines()
-    after = runs(cwd, amend, SHOW).out.splitlines()
+    before = runs(cwd, *argvs, SHOW, **CONFIGURED).out.splitlines()
+    after = runs(cwd, amend, SHOW, **CONFIGURED).out.splitlines()
     return [new for old, new in zip(before, after, strict=True) if old != new]
 
 
 def test_amend_names_the_task_and_its_work_item(tmp_path: Path) -> None:
-    outcome = runs(tmp_path, *STARTED, AMEND_SECOND)
+    outcome = runs(tmp_path, *STARTED, AMEND_SECOND, **CONFIGURED)
     assert (outcome.status, outcome.out) == (0, "amended T-0002 of S-0001\n")
 
 
@@ -131,7 +93,9 @@ def test_several_parts_are_rewritten_by_one_amend(tmp_path: Path) -> None:
 
 
 def test_a_blank_description_clears_it(tmp_path: Path) -> None:
-    shown = runs(tmp_path, *STARTED, ["amend", "T-0002", "--description", ""], SHOW).out
+    shown = runs(
+        tmp_path, *STARTED, ["amend", "T-0002", "--description", ""], SHOW, **CONFIGURED
+    ).out
     assert shown.count("description") == 1
 
 
@@ -149,7 +113,10 @@ def test_a_blank_description_clears_it(tmp_path: Path) -> None:
 def test_a_task_that_is_not_in_backlog_is_refused_naming_its_state(
     argvs: list[list[str]], state: str, tmp_path: Path
 ) -> None:
-    assert refusal(runs(tmp_path, *argvs, AMEND_FIRST)) == (2, [f"fgraph: error: {state}"])
+    assert refusal(runs(tmp_path, *argvs, AMEND_FIRST, **CONFIGURED)) == (
+        2,
+        [f"fgraph: error: {state}"],
+    )
 
 
 @pytest.mark.parametrize(
@@ -158,7 +125,7 @@ def test_a_task_that_is_not_in_backlog_is_refused_naming_its_state(
 def test_a_task_in_backlog_of_a_work_item_in_backlog_or_blocked_is_amended(
     argvs: list[list[str]], tmp_path: Path
 ) -> None:
-    assert runs(tmp_path, *argvs, AMEND_SECOND).status == 0
+    assert runs(tmp_path, *argvs, AMEND_SECOND, **CONFIGURED).status == 0
 
 
 @pytest.mark.parametrize(
@@ -200,19 +167,24 @@ def test_an_amend_refused_exits_with_two_and_names_why(
         ["add", "story", "another", *CRITERION],
         ["add", "feature", "a feature", "--criterion", "c"],
     ]
-    assert refusal(runs(tmp_path, *BACKLOG, *others, amend)) == (2, [f"fgraph: error: {error}"])
+    assert refusal(runs(tmp_path, *BACKLOG, *others, amend, **CONFIGURED)) == (
+        2,
+        [f"fgraph: error: {error}"],
+    )
 
 
 def test_an_amend_refused_leaves_the_work_item_as_it_was(tmp_path: Path) -> None:
-    before = runs(tmp_path, *STARTED, SHOW).out
-    assert runs(tmp_path, AMEND_FIRST, SHOW).out == before
+    before = runs(tmp_path, *STARTED, SHOW, **CONFIGURED).out
+    assert runs(tmp_path, AMEND_FIRST, SHOW, **CONFIGURED).out == before
 
 
 class TestTheCheckOfATask:
     @pytest.fixture
     def amended(self, tmp_path: Path) -> Outcome:
         development_on(tmp_path)
-        return runs(tmp_path, *WITH_CHECKS, ["amend", "T-0001", "--check", "make lint"], SHOW)
+        return runs(
+            tmp_path, *WITH_CHECKS, ["amend", "T-0001", "--check", "make lint"], SHOW, **CONFIGURED
+        )
 
     def test_show_lists_the_check_amended(self, amended: Outcome) -> None:
         assert "    check            make lint\n" in amended.out
@@ -223,11 +195,13 @@ class TestTheCheckOfATask:
 
     def test_a_blank_check_is_refused(self, tmp_path: Path) -> None:
         development_on(tmp_path)
-        outcome = runs(tmp_path, *WITH_CHECKS, ["amend", "T-0001", "--check", ""])
+        outcome = runs(tmp_path, *WITH_CHECKS, ["amend", "T-0001", "--check", ""], **CONFIGURED)
         assert refusal(outcome) == (2, ["fgraph: error: check is empty"])
 
     def test_a_check_with_the_development_off_is_refused(self, tmp_path: Path) -> None:
-        outcome = runs(tmp_path, *BACKLOG, ["amend", "T-0002", "--check", "make lint"])
+        outcome = runs(
+            tmp_path, *BACKLOG, ["amend", "T-0002", "--check", "make lint"], **CONFIGURED
+        )
         assert refusal(outcome) == (
             2,
             [

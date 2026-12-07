@@ -6,50 +6,21 @@ tmp_path, outside any git work tree.
 """
 
 import tempfile
-from collections.abc import Sequence
-from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, read_config, run
+from flowgraph.cli import read_config
+from tests.functional.command import Effects, fgraph
 
 pytestmark = pytest.mark.functional
 
-NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CONFIG = Path(".fgraph") / "config.toml"
 SHOW = ["config", "show"]
 SET_BACKLOG = ["config", "set", "status.backlog", "3"]
 UNSET_BACKLOG = ["config", "unset", "status.backlog"]
 
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd on its files, outside any git work tree."""
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: NOW,
-        load_config=read_config,
-        make_dir=Path.mkdir,
-    )
-    return Outcome(status, "".join(out), "".join(err))
+MAKING: Effects = {"load_config": read_config, "make_dir": Path.mkdir}
 
 
 def read(directory: Path) -> str:
@@ -59,7 +30,7 @@ def read(directory: Path) -> str:
 
 def show(directory: Path) -> list[str]:
     """The lines of fgraph config show in directory."""
-    return fgraph(SHOW, directory).out.splitlines()
+    return fgraph(SHOW, directory, record=False, **MAKING).out.splitlines()
 
 
 def key_lines(lines: list[str]) -> list[str]:
@@ -71,7 +42,7 @@ def key_lines(lines: list[str]) -> list[str]:
 def record(tmp_path_factory: pytest.TempPathFactory) -> Path:
     """A directory after fgraph init, read before anything is set."""
     directory = tmp_path_factory.mktemp("init")
-    fgraph(["init"], directory)
+    fgraph(["init"], directory, record=False, **MAKING)
     return directory
 
 
@@ -91,8 +62,8 @@ def text(record: Path) -> str:
 def after_set(tmp_path_factory: pytest.TempPathFactory) -> tuple[str, list[str]]:
     """The config.toml and config show after init, then config set status.backlog 3."""
     directory = tmp_path_factory.mktemp("set")
-    fgraph(["init"], directory)
-    fgraph(SET_BACKLOG, directory)
+    fgraph(["init"], directory, record=False, **MAKING)
+    fgraph(SET_BACKLOG, directory, record=False, **MAKING)
     return read(directory), show(directory)
 
 
@@ -100,9 +71,9 @@ def after_set(tmp_path_factory: pytest.TempPathFactory) -> tuple[str, list[str]]
 def after_unset(tmp_path_factory: pytest.TempPathFactory) -> tuple[str, list[str]]:
     """The config.toml and config show after init, set status.backlog 3, then its unset."""
     directory = tmp_path_factory.mktemp("unset")
-    fgraph(["init"], directory)
-    fgraph(SET_BACKLOG, directory)
-    fgraph(UNSET_BACKLOG, directory)
+    fgraph(["init"], directory, record=False, **MAKING)
+    fgraph(SET_BACKLOG, directory, record=False, **MAKING)
+    fgraph(UNSET_BACKLOG, directory, record=False, **MAKING)
     return read(directory), show(directory)
 
 
@@ -172,6 +143,9 @@ class TestAfterUnset:
 
 class TestInitOnAHeldRecord:
     def test_exits_with_two_and_leaves_the_file_as_it_was(self, tmp_path: Path) -> None:
-        fgraph(["init"], tmp_path)
+        fgraph(["init"], tmp_path, record=False, **MAKING)
         before = read(tmp_path)
-        assert (fgraph(["init"], tmp_path).status, read(tmp_path)) == (2, before)
+        assert (fgraph(["init"], tmp_path, record=False, **MAKING).status, read(tmp_path)) == (
+            2,
+            before,
+        )

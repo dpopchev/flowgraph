@@ -7,13 +7,12 @@ The buckets of the JSON of status and the keys of the configuration keep their n
 import json
 import re
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -42,34 +41,9 @@ EVERY = [
 ]
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, now: Callable[[], datetime]) -> Outcome:
-    """Run the command in cwd on the files of `.fgraph/`, its clock the callable now."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=now,
-        wait=lambda _: None,
-        width=lambda: None,
-        height=lambda: None,
-    )
-    return Outcome(status, "".join(out), "".join(err))
+def at_clock(argv: Sequence[str], cwd: Path, now: Callable[[], datetime]) -> Outcome:
+    """Run the command in cwd at the clock now, waiting for nothing, on no terminal."""
+    return fgraph(argv, cwd, now=now, wait=lambda _: None, width=lambda: None, height=lambda: None)
 
 
 def at(moment: datetime) -> Callable[[], datetime]:
@@ -80,7 +54,7 @@ def at(moment: datetime) -> Callable[[], datetime]:
 def record(cwd: Path) -> Path:
     """Run each command of EVERY in cwd a second after the one before; the directory."""
     for seconds, argv in enumerate(EVERY):
-        fgraph(argv, cwd, at(START + timedelta(seconds=seconds)))
+        at_clock(argv, cwd, at(START + timedelta(seconds=seconds)))
     return cwd
 
 
@@ -97,16 +71,16 @@ def headings(out: str) -> list[str]:
 @pytest.mark.parametrize("argv", COMMANDS, ids=lambda argv: argv[0])
 @pytest.mark.parametrize("word", WORDS)
 def test_each_bucket_is_headed_with_its_word(every: Path, argv: list[str], word: str) -> None:
-    assert word in headings(fgraph(argv, every, lambda: LATER).out)
+    assert word in headings(at_clock(argv, every, lambda: LATER).out)
 
 
 @pytest.mark.parametrize("argv", COMMANDS, ids=lambda argv: argv[0])
 def test_no_heading_is_in_lower_case(every: Path, argv: list[str]) -> None:
-    assert [h for h in headings(fgraph(argv, every, lambda: LATER).out) if h[0].islower()] == []
+    assert [h for h in headings(at_clock(argv, every, lambda: LATER).out) if h[0].islower()] == []
 
 
 def test_the_json_of_status_names_the_buckets_in_order(every: Path) -> None:
-    document = json.loads(fgraph(["status", "--format", "json"], every, lambda: LATER).out)
+    document = json.loads(at_clock(["status", "--format", "json"], every, lambda: LATER).out)
     assert [bucket["name"] for bucket in document["buckets"]] == [
         "backlog",
         "in-progress",
@@ -116,5 +90,5 @@ def test_the_json_of_status_names_the_buckets_in_order(every: Path) -> None:
 
 
 def test_config_show_lists_the_buckets_by_their_names(every: Path) -> None:
-    printed = fgraph(["config", "show"], every, lambda: LATER).out
+    printed = at_clock(["config", "show"], every, lambda: LATER).out
     assert 'watch.buckets = "backlog, in-progress, completed, removed"' in printed

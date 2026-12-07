@@ -8,18 +8,15 @@ the archive by its item file, with no command. Run end to end through `run` on t
 tmp_path.
 """
 
-from collections.abc import Sequence
-from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, read_config, run
+from flowgraph.cli import read_config
+from tests.functional.command import Effects, Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
-NOW = datetime(2026, 1, 1, tzinfo=UTC)
 TITLE = "a task title"
 OUTPUT = "an output"
 CHECK = "test -f done"
@@ -48,33 +45,7 @@ ARCHIVE_LINE = (
     "{where}/items/{old}.md"
 )
 
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd on its files, with no git."""
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: NOW,
-        load_config=read_config,
-        make_dir=Path.mkdir,
-    )
-    return Outcome(status, "".join(out), "".join(err))
+MAKING: Effects = {"load_config": read_config, "make_dir": Path.mkdir}
 
 
 def last_line(outcome: Outcome) -> str:
@@ -89,10 +60,10 @@ def archive_line(old: str, project: Path) -> str:
 
 def plain(project: Path) -> None:
     """A record with the development on, the Story S-0001 and its Task T-0001, and no archive."""
-    fgraph(["init"], project)
-    fgraph(SET_DEVELOPMENT, project)
-    fgraph(ADD_STORY, project)
-    fgraph(ADD_TASK, project)
+    fgraph(["init"], project, record=False, **MAKING)
+    fgraph(SET_DEVELOPMENT, project, record=False, **MAKING)
+    fgraph(ADD_STORY, project, record=False, **MAKING)
+    fgraph(ADD_TASK, project, record=False, **MAKING)
 
 
 def archived(project: Path) -> None:
@@ -102,76 +73,76 @@ def archived(project: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
     plain(project)
-    fgraph(SET_ARCHIVE, project)
+    fgraph(SET_ARCHIVE, project, record=False, **MAKING)
 
 
 class TestATaskOfARecordWithNoArchive:
     def test_show_of_a_task_id_exits_with_zero(self, tmp_path: Path) -> None:
         plain(tmp_path)
-        assert fgraph(["show", "T-0001"], tmp_path).status == 0
+        assert fgraph(["show", "T-0001"], tmp_path, record=False, **MAKING).status == 0
 
     def test_show_of_a_task_id_names_its_work_item(self, tmp_path: Path) -> None:
         plain(tmp_path)
-        assert "S-0001" in fgraph(["show", "T-0001"], tmp_path).out
+        assert "S-0001" in fgraph(["show", "T-0001"], tmp_path, record=False, **MAKING).out
 
     def test_show_of_a_task_id_prints_its_title(self, tmp_path: Path) -> None:
         plain(tmp_path)
-        assert TITLE in fgraph(["show", "T-0001"], tmp_path).out
+        assert TITLE in fgraph(["show", "T-0001"], tmp_path, record=False, **MAKING).out
 
     def test_show_of_a_task_id_prints_its_expected_output(self, tmp_path: Path) -> None:
         plain(tmp_path)
-        assert OUTPUT in fgraph(["show", "T-0001"], tmp_path).out
+        assert OUTPUT in fgraph(["show", "T-0001"], tmp_path, record=False, **MAKING).out
 
     def test_show_of_a_task_id_prints_its_check(self, tmp_path: Path) -> None:
         plain(tmp_path)
-        assert CHECK in fgraph(["show", "T-0001"], tmp_path).out
+        assert CHECK in fgraph(["show", "T-0001"], tmp_path, record=False, **MAKING).out
 
     def test_show_of_a_task_id_prints_its_state(self, tmp_path: Path) -> None:
         plain(tmp_path)
-        assert "backlog" in fgraph(["show", "T-0001"], tmp_path).out
+        assert "backlog" in fgraph(["show", "T-0001"], tmp_path, record=False, **MAKING).out
 
     def test_show_of_a_task_number_of_three_digits_exits_with_zero(self, tmp_path: Path) -> None:
         plain(tmp_path)
-        assert fgraph(["show", "T-001"], tmp_path).status == 0
+        assert fgraph(["show", "T-001"], tmp_path, record=False, **MAKING).status == 0
 
     def test_show_of_a_task_number_in_lower_case_exits_with_zero(self, tmp_path: Path) -> None:
         plain(tmp_path)
-        assert fgraph(["show", "t1"], tmp_path).status == 0
+        assert fgraph(["show", "t1"], tmp_path, record=False, **MAKING).status == 0
 
     def test_show_of_an_id_the_record_does_not_hold_exits_with_two(self, tmp_path: Path) -> None:
         plain(tmp_path)
-        assert fgraph(["show", "T-0099"], tmp_path).status == 2
+        assert fgraph(["show", "T-0099"], tmp_path, record=False, **MAKING).status == 2
 
 
 class TestATaskOfARecordWithTheArchiveSet:
     def test_show_of_a_held_task_id_exits_with_zero(self, tmp_path: Path) -> None:
         archived(tmp_path)
-        assert fgraph(["show", "T-0001"], tmp_path).status == 0
+        assert fgraph(["show", "T-0001"], tmp_path, record=False, **MAKING).status == 0
 
     def test_show_of_a_held_task_id_prints_its_title(self, tmp_path: Path) -> None:
         archived(tmp_path)
-        assert TITLE in fgraph(["show", "T-0001"], tmp_path).out
+        assert TITLE in fgraph(["show", "T-0001"], tmp_path, record=False, **MAKING).out
 
     def test_show_of_a_held_task_number_of_three_digits_exits_with_zero(
         self, tmp_path: Path
     ) -> None:
         archived(tmp_path)
-        assert fgraph(["show", "T-001"], tmp_path).status == 0
+        assert fgraph(["show", "T-001"], tmp_path, record=False, **MAKING).status == 0
 
     def test_show_of_an_old_work_item_id_names_its_item_file_and_no_command(
         self, tmp_path: Path
     ) -> None:
         archived(tmp_path)
-        outcome = fgraph(["show", "W-123"], tmp_path)
+        outcome = fgraph(["show", "W-123"], tmp_path, record=False, **MAKING)
         assert (outcome.status, last_line(outcome)) == (2, archive_line("W-123", tmp_path))
 
     def test_show_of_an_absent_task_id_names_its_item_file_of_three_digits(
         self, tmp_path: Path
     ) -> None:
         archived(tmp_path)
-        outcome = fgraph(["show", "T-0099"], tmp_path)
+        outcome = fgraph(["show", "T-0099"], tmp_path, record=False, **MAKING)
         assert (outcome.status, last_line(outcome)) == (2, archive_line("T-099", tmp_path))
 
     def test_show_of_the_story_of_the_record_still_prints_the_story(self, tmp_path: Path) -> None:
         archived(tmp_path)
-        assert fgraph(["show", "S-0001"], tmp_path).out.startswith("S-0001")
+        assert fgraph(["show", "S-0001"], tmp_path, record=False, **MAKING).out.startswith("S-0001")

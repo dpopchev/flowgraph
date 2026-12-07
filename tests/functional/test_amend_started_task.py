@@ -7,17 +7,15 @@ the file adapters of the package.
 
 import json
 from collections.abc import Sequence
-from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, read_config, run
+from flowgraph.cli import read_config
+from tests.functional.command import Effects, Outcome, runs
 
 pytestmark = pytest.mark.functional
 
-NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 ADD_STORY = ["add", "story", "a title", *CRITERION]
 ADD_FEATURE = ["add", "feature", "a feature title", "--criterion", "a criterion"]
@@ -41,43 +39,7 @@ D = "the description names one more file"
 AMEND = ["amend", "T-0001", "--description", "a new how", "--deviation", D]
 KNOWLEDGE = f"Knowledge (1)\n  deviation  2026-01-01 UTC  {D}\n"
 
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`; argparse's exit is the status."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    try:
-        status = run(
-            argv,
-            cwd,
-            Path.is_dir,
-            out.append,
-            err.append,
-            open_store=open_files,
-            now=lambda: NOW,
-            open_git=lambda _: None,
-            load_config=read_config,
-            run_check=lambda command, directory: 0,
-        )
-    except SystemExit as refused:  # argparse refuses an option it does not know, before the run
-        status = int(str(refused.code))
-    return Outcome(status, "".join(out), "".join(err))
-
-
-def runs(cwd: Path, *argvs: Sequence[str]) -> Outcome:
-    """Run each command in cwd in turn; the outcome of the last."""
-    outcomes = [fgraph(argv, cwd) for argv in argvs]
-    return outcomes[-1]
+CONFIGURED: Effects = {"load_config": read_config, "run_check": lambda command, directory: 0}
 
 
 def refusal(outcome: Outcome) -> tuple[int, list[str]]:
@@ -87,7 +49,7 @@ def refusal(outcome: Outcome) -> tuple[int, list[str]]:
 
 def shown(cwd: Path, argvs: Sequence[Sequence[str]], item: str) -> dict[str, object]:
     """The json of `show` of item after the commands, as a dict."""
-    return json.loads(runs(cwd, *argvs, ["show", item, "--format", "json"]).out)
+    return json.loads(runs(cwd, *argvs, ["show", item, "--format", "json"], **CONFIGURED).out)
 
 
 @pytest.mark.parametrize(
@@ -96,7 +58,7 @@ def shown(cwd: Path, argvs: Sequence[Sequence[str]], item: str) -> dict[str, obj
     ids=["started", "blocked", "of-a-blocked-work-item"],
 )
 def test_amend_names_the_task_and_its_work_item(argvs: list[list[str]], tmp_path: Path) -> None:
-    assert runs(tmp_path, *argvs, AMEND).out == "amended T-0001 of S-0001\n"
+    assert runs(tmp_path, *argvs, AMEND, **CONFIGURED).out == "amended T-0001 of S-0001\n"
 
 
 def test_the_description_of_the_task_is_rewritten(tmp_path: Path) -> None:
@@ -106,13 +68,13 @@ def test_the_description_of_the_task_is_rewritten(tmp_path: Path) -> None:
 
 
 def test_the_deviation_is_kept_as_the_knowledge_of_the_work_item(tmp_path: Path) -> None:
-    assert runs(tmp_path, *STARTED, AMEND, ["show", "S-0001"]).out.endswith(KNOWLEDGE)
+    assert runs(tmp_path, *STARTED, AMEND, ["show", "S-0001"], **CONFIGURED).out.endswith(KNOWLEDGE)
 
 
 def test_a_work_item_under_a_feature_is_amended_and_the_feature_keeps_none(
     tmp_path: Path,
 ) -> None:
-    outcome = runs(tmp_path, *UNDER, AMEND)
+    outcome = runs(tmp_path, *UNDER, AMEND, **CONFIGURED)
     feature: dict[str, list[object]] = shown(tmp_path, [], "F-0001")  # type: ignore[assignment]
     assert (outcome.status, feature["knowledge"]) == (0, [])
 
@@ -132,7 +94,7 @@ def test_a_title_or_an_output_is_refused_naming_the_three_parts(
     argvs: list[list[str]], state: str, option: list[str], tmp_path: Path
 ) -> None:
     amend = ["amend", "T-0001", *option, "--deviation", D]
-    assert refusal(runs(tmp_path, *argvs, amend)) == (
+    assert refusal(runs(tmp_path, *argvs, amend, **CONFIGURED)) == (
         2,
         [
             f"fgraph: error: T-0001 is {state}: its title, its output and its check"
@@ -143,7 +105,7 @@ def test_a_title_or_an_output_is_refused_naming_the_three_parts(
 
 def test_a_description_without_a_deviation_is_refused(tmp_path: Path) -> None:
     amend = ["amend", "T-0001", "--description", "a new how"]
-    assert refusal(runs(tmp_path, *STARTED, amend)) == (
+    assert refusal(runs(tmp_path, *STARTED, amend, **CONFIGURED)) == (
         2,
         [
             "fgraph: error: T-0001 is started: amend it with --deviation TEXT,"
@@ -154,7 +116,7 @@ def test_a_description_without_a_deviation_is_refused(tmp_path: Path) -> None:
 
 def test_a_task_in_backlog_given_a_deviation_is_refused(tmp_path: Path) -> None:
     amend = ["amend", "T-0002", "--description", "a new how", "--deviation", D]
-    assert refusal(runs(tmp_path, *STARTED, amend)) == (
+    assert refusal(runs(tmp_path, *STARTED, amend, **CONFIGURED)) == (
         2,
         [
             "fgraph: error: T-0002 is in Backlog: it has no agreed plan to deviate from"
@@ -165,13 +127,13 @@ def test_a_task_in_backlog_given_a_deviation_is_refused(tmp_path: Path) -> None:
 
 def test_a_completed_task_is_refused(tmp_path: Path) -> None:
     amend = ["amend", "T-0001", "--description", "a new how"]
-    assert refusal(runs(tmp_path, *COMPLETED, amend)) == (
+    assert refusal(runs(tmp_path, *COMPLETED, amend, **CONFIGURED)) == (
         2,
         ["fgraph: error: T-0001 is completed already"],
     )
 
 
 def test_a_refused_amend_leaves_the_work_item_as_it_was(tmp_path: Path) -> None:
-    before = runs(tmp_path, *STARTED, ["show", "S-0001"]).out
+    before = runs(tmp_path, *STARTED, ["show", "S-0001"], **CONFIGURED).out
     amend = ["amend", "T-0001", "--title", "x", "--deviation", D]
-    assert runs(tmp_path, amend, ["show", "S-0001"]).out == before
+    assert runs(tmp_path, amend, ["show", "S-0001"], **CONFIGURED).out == before

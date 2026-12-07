@@ -6,13 +6,12 @@ each command one second after the one before it. `fgraph status` prints no such 
 
 import json
 from collections.abc import Callable, Iterator, Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -74,40 +73,22 @@ def record_line(cwd: Path) -> str:
     return f"record: {cwd / '.fgraph'}\n"
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(
+def on_terminal(
     argv: Sequence[str],
     cwd: Path,
     now: Callable[[], datetime],
     width: int | None = None,
     height: int | None = None,
 ) -> Outcome:
-    """Run the command in cwd on the files of `.fgraph/`, its clock the callable now."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
+    """Run the command in cwd at the clock now, on a terminal of that width and height, if any."""
+    return fgraph(
         argv,
         cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
         now=now,
         wait=lambda _: None,
         width=lambda: width,
         height=lambda: height,
     )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def at(moment: datetime) -> Callable[[], datetime]:
@@ -124,7 +105,7 @@ def ticking(*moments: datetime) -> Callable[[], datetime]:
 def record(cwd: Path, argvs: Sequence[Sequence[str]]) -> Path:
     """Run each command in cwd a second after the one before; the directory."""
     for seconds, argv in enumerate(argvs):
-        fgraph(argv, cwd, at(START + timedelta(seconds=seconds)))
+        on_terminal(argv, cwd, at(START + timedelta(seconds=seconds)))
     return cwd
 
 
@@ -138,7 +119,7 @@ LATER = START + timedelta(hours=1, seconds=9)
 
 def watched(cwd: Path, now: Callable[[], datetime] | None = None, count: str = "1") -> Outcome:
     """The outcome of watch for that many frames, not on a terminal; by default at LATER."""
-    return fgraph(["watch", "--count", count], cwd, now or at(LATER))
+    return on_terminal(["watch", "--count", count], cwd, now or at(LATER))
 
 
 def test_the_first_line_of_a_frame_is_the_progress_and_the_time(every: Path) -> None:
@@ -146,7 +127,7 @@ def test_the_first_line_of_a_frame_is_the_progress_and_the_time(every: Path) -> 
 
 
 def test_a_frame_without_its_head_is_what_status_prints(every: Path) -> None:
-    printed = fgraph(["status"], every, at(LATER)).out
+    printed = on_terminal(["status"], every, at(LATER)).out
     assert "".join(watched(every).out.splitlines(keepends=True)[2:]) == printed
 
 
@@ -168,19 +149,19 @@ def test_each_frame_carries_the_time_the_clock_gives_for_it(every: Path) -> None
 
 
 def test_on_a_terminal_a_frame_starts_with_clear_then_the_head(every: Path) -> None:
-    out = fgraph(["watch", "--count", "1"], every, at(LATER), width=200).out
+    out = on_terminal(["watch", "--count", "1"], every, at(LATER), width=200).out
     assert out.startswith(f"{CLEAR}{head(1, 3, LATER)}\n{record_line(every)}")
 
 
 def test_on_a_terminal_the_head_counts_toward_the_height_of_the_frame(every: Path) -> None:
-    printed = fgraph(["status"], every, at(LATER)).out.splitlines()
-    out = fgraph(["watch", "--count", "1"], every, at(LATER), width=200, height=4).out
+    printed = on_terminal(["status"], every, at(LATER)).out.splitlines()
+    out = on_terminal(["watch", "--count", "1"], every, at(LATER), width=200, height=4).out
     head_lines = f"{head(1, 3, LATER)}\n{record_line(every)}"
     assert out == f"{CLEAR}{head_lines}... {len(printed)} more lines\n"
 
 
 def test_the_first_line_of_status_is_the_heading_of_its_first_bucket(every: Path) -> None:
-    printed = fgraph(["status"], every, at(LATER)).out
+    printed = on_terminal(["status"], every, at(LATER)).out
     assert printed.splitlines()[0].startswith("Backlog (")
 
 
@@ -189,5 +170,5 @@ def test_watch_exits_with_zero(every: Path) -> None:
 
 
 def test_status_as_json_holds_no_key_named_progress(every: Path) -> None:
-    printed = fgraph(["status", "--format", "json"], every, at(LATER)).out
+    printed = on_terminal(["status", "--format", "json"], every, at(LATER)).out
     assert "progress" not in json.loads(printed)

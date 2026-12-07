@@ -8,16 +8,14 @@ package.
 """
 
 from collections.abc import Callable
-from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import fgraph
 
 pytestmark = pytest.mark.functional
 
-NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 BUILT = [
     ["add", "term", "gate", "--means", "a check"],
@@ -34,23 +32,6 @@ BUILT = [
 FILED = ["add", "story", "the third title", *CRITERION, "--filed-during", "S-0001"]
 ABOUT = ["add", "story", "the fourth title", *CRITERION, "--about", "gate"]
 REMOVED = ["remove", "S-0004", "--reason", "a reason", "--superseded-by", "S-0001"]
-
-
-def fgraph(argv: list[str], cwd: Path) -> tuple[int, str]:
-    """Run the command in cwd, whose record is `.fgraph/`: its exit status and error output."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        lambda _: None,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: NOW,
-    )
-    return status, "".join(err)
 
 
 def replacing(old: str, new: str) -> Callable[[str], str]:
@@ -124,8 +105,11 @@ def test_status_of_a_relation_that_names_nothing_exits_with_two_naming_the_file_
     name: str, edit: Callable[[str], str], said: str, record: Path
 ) -> None:
     path = broken(record, name, edit)
-    status, err = fgraph(["status"], record.parent)
-    assert (status, err.splitlines()[-1:]) == (2, [f"fgraph: error: {path}: {said}"])
+    refused = fgraph(["status"], record.parent)
+    assert (refused.status, refused.err.splitlines()[-1:]) == (
+        2,
+        [f"fgraph: error: {path}: {said}"],
+    )
 
 
 CLOSES_CYCLE = [
@@ -157,8 +141,11 @@ def test_status_of_a_relation_that_closes_a_cycle_exits_with_two_naming_the_file
     name: str, edit: Callable[[str], str], said: str, named: str, record: Path
 ) -> None:
     broken(record, name, edit)
-    status, err = fgraph(["status"], record.parent)
-    assert (status, err.splitlines()[-1:]) == (2, [f"fgraph: error: {record / named}: {said}"])
+    refused = fgraph(["status"], record.parent)
+    assert (refused.status, refused.err.splitlines()[-1:]) == (
+        2,
+        [f"fgraph: error: {record / named}: {said}"],
+    )
 
 
 def test_a_write_of_a_record_with_a_relation_that_names_nothing_leaves_every_file_as_it_was(
@@ -173,4 +160,4 @@ def test_a_write_of_a_record_with_a_relation_that_names_nothing_leaves_every_fil
 def test_status_of_a_record_whose_relations_all_name_what_it_holds_exits_with_zero(
     record: Path,
 ) -> None:
-    assert fgraph(["status"], record.parent)[0] == 0
+    assert fgraph(["status"], record.parent).status == 0

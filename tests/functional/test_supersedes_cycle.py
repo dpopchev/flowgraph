@@ -7,16 +7,14 @@ a record in a temporary directory, through the file adapters of the package.
 """
 
 from collections.abc import Callable
-from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import fgraph
 
 pytestmark = pytest.mark.functional
 
-NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a", "--when", "b", "--then", "c")
 BUILT = [
     ["add", "feature", "a feature", "--criterion", "a developer sees it"],
@@ -27,23 +25,6 @@ BUILT = [
     ["note", "S-0002", "--finding", "a third line", "--supersedes", "S-0001#1"],
     ["note", "F-0001", "--finding", "a line of the feature"],
 ]
-
-
-def fgraph(argv: list[str], cwd: Path) -> tuple[int, str]:
-    """Run the command in cwd, whose record is `.fgraph/`: its exit status and error output."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        lambda _: None,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: NOW,
-    )
-    return status, "".join(err)
 
 
 def replacing(old: str, new: str) -> Callable[[str], str]:
@@ -124,8 +105,8 @@ def test_status_of_a_cycle_of_supersedes_exits_with_two_naming_the_file_and_the_
 ) -> None:
     for name, edit in edits:
         broken(record, name, edit)
-    status, err = fgraph(["status"], record.parent)
-    assert (status, err.splitlines()[-1:]) == (
+    refused = fgraph(["status"], record.parent)
+    assert (refused.status, refused.err.splitlines()[-1:]) == (
         2,
         [f"fgraph: error: {record / named}: supersedes closes a cycle: {cycle}"],
     )
@@ -143,8 +124,8 @@ def test_each_read_of_a_cycle_within_an_item_exits_with_two_naming_the_file_and_
     argv: list[str], record: Path
 ) -> None:
     broken(record, "items/S-0001.toml", WITHIN_EDIT)
-    status, err = fgraph(argv, record.parent)
-    assert (status, err.splitlines()[-1:]) == (
+    refused = fgraph(argv, record.parent)
+    assert (refused.status, refused.err.splitlines()[-1:]) == (
         2,
         [
             f"fgraph: error: {record / 'items/S-0001.toml'}: "
@@ -165,4 +146,4 @@ def test_a_write_of_a_record_with_a_cycle_within_an_item_leaves_every_file_as_it
 def test_status_of_a_record_whose_supersedes_form_a_chain_without_a_cycle_exits_with_zero(
     record: Path,
 ) -> None:
-    assert fgraph(["status"], record.parent)[0] == 0
+    assert fgraph(["status"], record.parent).status == 0

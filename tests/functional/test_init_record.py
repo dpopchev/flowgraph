@@ -4,18 +4,15 @@ Run end to end through `run` on the real files of a directory in tmp_path, outsi
 tree.
 """
 
-from collections.abc import Sequence
-from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, read_config, run
+from flowgraph.cli import read_config
+from tests.functional.command import Effects, Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
-NOW = datetime(2026, 1, 1, tzinfo=UTC)
 ADD_STORY = [
     "add",
     "story",
@@ -28,39 +25,13 @@ ADD_STORY = [
     "another",
 ]
 
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd on its files, outside any git work tree."""
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: NOW,
-        load_config=read_config,
-        make_dir=Path.mkdir,
-    )
-    return Outcome(status, "".join(out), "".join(err))
+MAKING: Effects = {"load_config": read_config, "make_dir": Path.mkdir}
 
 
 class TestInADirectoryWithNoRecord:
     @pytest.fixture
     def outcome(self, tmp_path: Path) -> Outcome:
-        return fgraph(["init"], tmp_path)
+        return fgraph(["init"], tmp_path, record=False, **MAKING)
 
     def test_exits_with_zero(self, outcome: Outcome) -> None:
         assert outcome.status == 0
@@ -75,27 +46,27 @@ class TestInADirectoryWithNoRecord:
 class TestAStoryAddedAfterInit:
     @pytest.fixture
     def added(self, tmp_path: Path) -> Outcome:
-        fgraph(["init"], tmp_path)
-        return fgraph(ADD_STORY, tmp_path)
+        fgraph(["init"], tmp_path, record=False, **MAKING)
+        return fgraph(ADD_STORY, tmp_path, record=False, **MAKING)
 
     def test_is_added_with_zero(self, added: Outcome) -> None:
         assert added.status == 0
 
     def test_is_listed_under_backlog_by_status(self, added: Outcome, tmp_path: Path) -> None:
-        listed = fgraph(["status"], tmp_path).out
+        listed = fgraph(["status"], tmp_path, record=False, **MAKING).out
         assert "S-0001" in listed.split("backlog")[-1]
 
 
 class TestInADirectoryThatHoldsARecord:
     @pytest.fixture
     def kept(self, tmp_path: Path) -> Path:
-        fgraph(["init"], tmp_path)
+        fgraph(["init"], tmp_path, record=False, **MAKING)
         (tmp_path / ".fgraph" / "config.toml").write_text("[git]\ncommit = false\n")
         return tmp_path
 
     @pytest.fixture
     def outcome(self, kept: Path) -> Outcome:
-        return fgraph(["init"], kept)
+        return fgraph(["init"], kept, record=False, **MAKING)
 
     def test_exits_with_two(self, outcome: Outcome) -> None:
         assert outcome.status == 2

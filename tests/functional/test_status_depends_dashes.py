@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -23,31 +23,16 @@ def later() -> datetime:
     return START + timedelta(hours=1)
 
 
-def fgraph(argv: Sequence[str], cwd: Path, now: Callable[[], datetime]) -> str:
-    """Run the command in cwd on the files of `.fgraph/`, its clock the callable now; its output."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        out.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=now,
-        wait=lambda _: None,
-        width=lambda: None,
-        height=lambda: None,
-    )
-    return "".join(out)
+def at_clock(argv: Sequence[str], cwd: Path, now: Callable[[], datetime]) -> Outcome:
+    """Run the command in cwd at the clock now, waiting for nothing, on no terminal."""
+    return fgraph(argv, cwd, now=now, wait=lambda _: None, width=lambda: None, height=lambda: None)
 
 
 def record(cwd: Path, argvs: Sequence[Sequence[str]]) -> Path:
     """Run each command in cwd a second after the one before; the directory."""
     for seconds, argv in enumerate(argvs):
         moment = START + timedelta(seconds=seconds)
-        fgraph(argv, cwd, lambda moment=moment: moment)
+        at_clock(argv, cwd, lambda moment=moment: moment)
     return cwd
 
 
@@ -74,7 +59,7 @@ def waiting(tmp_path: Path) -> Path:
 def test_the_line_of_what_an_item_depends_on_opens_with_two_dashes(
     waiting: Path, argv: list[str]
 ) -> None:
-    assert below(fgraph(argv, waiting, later), "S-0002") == [
+    assert below(at_clock(argv, waiting, later).out, "S-0002") == [
         "~ S-0002  []  title 2",
         "  -- depends on S-0001",
     ]
@@ -84,7 +69,7 @@ def test_the_line_of_what_an_item_depends_on_opens_with_two_dashes(
 def test_no_line_of_the_output_is_the_dependency_without_dashes(
     waiting: Path, argv: list[str]
 ) -> None:
-    lines = fgraph(argv, waiting, later).splitlines()
+    lines = at_clock(argv, waiting, later).out.splitlines()
     assert [line for line in lines if line.strip().startswith("depends on")] == []
 
 
@@ -92,4 +77,4 @@ def test_no_line_of_the_output_is_the_dependency_without_dashes(
 def test_the_line_of_a_waiting_item_still_starts_with_its_mark(
     waiting: Path, argv: list[str]
 ) -> None:
-    assert below(fgraph(argv, waiting, later), "S-0002")[0].startswith("~ ")
+    assert below(at_clock(argv, waiting, later).out, "S-0002")[0].startswith("~ ")

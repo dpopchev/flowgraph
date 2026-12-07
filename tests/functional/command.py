@@ -70,7 +70,7 @@ def fgraph(
     return Outcome(status, "".join(out), "".join(err))
 
 
-def runs(cwd: Path, *argvs: Sequence[str]) -> Outcome:
-    """Run each command in cwd in turn; the outcome of the last."""
-    outcomes = [fgraph(argv, cwd) for argv in argvs]
+def runs(cwd: Path, *argvs: Sequence[str], **effects: Unpack[Effects]) -> Outcome:
+    """Run each command in cwd in turn, each given the effects; the outcome of the last."""
+    outcomes = [fgraph(argv, cwd, **effects) for argv in argvs]
     return outcomes[-1]

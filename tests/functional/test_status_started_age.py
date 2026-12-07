@@ -7,13 +7,13 @@ each command at a clock of its own, development off.
 import json
 import re
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, read_config, run
+from flowgraph.cli import read_config
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -29,35 +29,17 @@ COMMANDS = [["status"], ["watch", "--count", "1"]]
 AGE = re.compile(r"[0-9]+d  ")
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, moment: datetime) -> Outcome:
-    """Run the command in cwd on the files of `.fgraph/`, its clock always that moment."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
+def at_moment(argv: Sequence[str], cwd: Path, moment: datetime) -> Outcome:
+    """Run the command in cwd at that moment, on the configuration of its record, no terminal."""
+    return fgraph(
         argv,
         cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
         load_config=read_config,
         now=lambda: moment,
         wait=lambda _: None,
         width=lambda: None,
         height=lambda: None,
     )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def story(number: int) -> list[list[str]]:
@@ -75,7 +57,7 @@ def record(
 ) -> Path:
     """Run each command in cwd at the clock of its position; the directory."""
     for position, argv in enumerate(argvs):
-        fgraph(argv, cwd, clock(position))
+        at_moment(argv, cwd, clock(position))
     return cwd
 
 
@@ -83,7 +65,7 @@ def two_started(cwd: Path, limited: bool = True) -> Path:
     """S-0001 started at START and S-0002 two days later, the limit set or not."""
     argvs = [*([LIMIT] if limited else []), *story(1), *story(2), ["start", "S-0001"]]
     record(cwd, argvs)
-    fgraph(["start", "S-0002"], cwd, START + 2 * DAY)
+    at_moment(["start", "S-0002"], cwd, START + 2 * DAY)
     return cwd
 
 
@@ -92,7 +74,7 @@ READ = START + 3 * DAY
 
 def lines_of(cwd: Path, command: Sequence[str], moment: datetime = READ) -> list[str]:
     """The lines the command prints at that moment."""
-    return fgraph(command, cwd, moment).out.splitlines()
+    return at_moment(command, cwd, moment).out.splitlines()
 
 
 @pytest.mark.parametrize("command", COMMANDS)
@@ -119,13 +101,13 @@ def test_a_work_item_started_at_the_clock_shows_0d(tmp_path: Path) -> None:
 
 def test_a_blocked_work_item_is_not_counted_in_the_heading(tmp_path: Path) -> None:
     two_started(tmp_path)
-    fgraph(BLOCK, tmp_path, START + 2 * DAY)
+    at_moment(BLOCK, tmp_path, START + 2 * DAY)
     assert "In Progress (1/3)" in lines_of(tmp_path, ["status"])
 
 
 def test_a_blocked_work_item_still_shows_its_age_behind_its_mark(tmp_path: Path) -> None:
     two_started(tmp_path)
-    fgraph(BLOCK, tmp_path, START + 2 * DAY)
+    at_moment(BLOCK, tmp_path, START + 2 * DAY)
     assert "! S-0002  0/1 T  1d  title 2" in lines_of(tmp_path, ["status"])
 
 
@@ -161,10 +143,10 @@ def test_with_no_limit_no_line_shows_an_age(tmp_path: Path, command: list[str]) 
 
 
 def test_the_json_of_status_holds_no_key_named_started_days(tmp_path: Path) -> None:
-    printed = fgraph(["status", "--format", "json"], two_started(tmp_path), READ).out
+    printed = at_moment(["status", "--format", "json"], two_started(tmp_path), READ).out
     assert "started_days" not in json.dumps(json.loads(printed))
 
 
 def test_the_json_of_status_holds_no_key_named_age(tmp_path: Path) -> None:
-    printed = fgraph(["status", "--format", "json"], two_started(tmp_path), READ).out
+    printed = at_moment(["status", "--format", "json"], two_started(tmp_path), READ).out
     assert '"age"' not in json.dumps(json.loads(printed))

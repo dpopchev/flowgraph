@@ -1,11 +1,14 @@
 id = "B-0099"
-state = "backlog"
+state = "removed"
 title = "Cut the v* tags fgraph release makes on a commit whose pyproject.toml names another version from three to none"
 about = [
     "release",
 ]
 complexity = "low"
 created = 2026-12-05 15:33:48+00:00
+removed = 2026-12-07 20:26:45+00:00
+reason = "removed on the word of the developer of 2026-12-07 (remove): the condition of their decision of that day is met, pyproject.toml at v0.32.0 names 0.32.0, the version bumped by fgraph release through delivery.bump"
+superseded_by = "S-0220"
 filed_during = "U-0070"
 
 [criterion]

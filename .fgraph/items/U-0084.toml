@@ -1,5 +1,5 @@
 id = "U-0084"
-state = "backlog"
+state = "started"
 title = "Raise the version pyproject.toml names from 0.30.2 to 0.31.0, the minor the next fgraph release tags after B-0089"
 description = "Filed on the word of the developer of 2026-12-07 (release: bump the version to 0.31.0, tag it and build the wheel), after B-0089 landed and was verified. The version is the minor fgraph release computes, since B-0089 is a Bug. Its criterion runs before the tag. If a tag v0.31.0 or higher exists before it lands, it is re-aimed first."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-07 14:01:08+00:00
+started = 2026-12-07 14:01:20+00:00
+agent = "haiku-u0084"
 
 [criterion]
 given = "main tagged v0.30.2, pyproject.toml naming 0.30.2 and B-0089 completed since"

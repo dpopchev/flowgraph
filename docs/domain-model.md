@@ -1593,8 +1593,8 @@ id, hours), `config_show` (directory) and `config_set` (directory, key, value). 
 `fgraph config` are two tools, the name of a tool being one word, and `fgraph config unset` is not
 served. A release is refused as on the command line -- nothing completed since the last tag, a work
 item with no answer of `fgraph verify`, a version tagged already -- its one line a tool error. No
-tool takes an approval. config_set refuses development.approver, development.gate and delivery.push and delivery.bump the
-same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, a fifth key being one more
+tool takes an approval. config_set refuses development.approver, development.gate and delivery.push, delivery.bump and delivery.install the
+same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, a sixth key being one more
 member, and its one line is a tool error. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
 
 S-0187 adds the tools terms and relate: `terms` (`directory`) and `relate` (`directory`, `first`,
@@ -4022,7 +4022,7 @@ development too.
   `git.commit`, `development.enabled`, `development.parallel`,
   `development.merge`, `development.gate`, `development.driver`,
   `development.mode`, `development.branch_max`, `development.approver`,
-  `delivery.push`, `delivery.tag`, `delivery.bump`, `archive.board`, `status.backlog`,
+  `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `archive.board`, `status.backlog`,
   `status.in-progress`, `status.completed`, `status.removed` and
   `watch.buckets`, each named dotted, its
   table and its key. The record of flowgraph holds
@@ -4559,6 +4559,23 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   command leaves its files in place, since `fgraph` reverts nothing. A command
   that changes no file commits nothing and says `delivery.bump changed no
   file`. The tag of a landing is not bumped.
+- `[delivery] install` is one command line, with no default (`InstalledBy` or
+  `NotInstalled`, `src/flowgraph/record/layers.py`), run through the shell, the
+  developer's to set as `delivery.bump` is: the delivery ends by running it, at
+  the top of the work tree of `main`, last (`src/flowgraph/development/install.py`,
+  `install_said`). A landing runs it once its work item is completed and its
+  worktree removed, before the last push of `main`
+  (`src/flowgraph/command/land_install.py`); a release runs it once its tag is
+  made and pushed. A pass says `installed: COMMAND passed` as the last line; a
+  landing that passes keeps `installed: COMMAND` as a progress line of the
+  landed work item, committed as `chore: note the install of ID`, so that push
+  carries it, and a release keeps no line, since it holds many work items. A
+  command that exits with another status than 0 is said on the error output as
+  `fgraph: error: delivery.install = "COMMAND" exited with status N -- the
+  landing stands` (`the tag stands` for a release) and the command exits 2; it
+  undoes neither the landing nor the tag. A landing through a pull request that
+  only publishes its branch runs no install. With the key unset both end as
+  they did.
 - `fgraph` makes the commits of the record; the commits of the development
   and their messages stay the developer's, the merge commit and the squash
   commit of a landing among them: `fgraph` makes it, the developer words it.

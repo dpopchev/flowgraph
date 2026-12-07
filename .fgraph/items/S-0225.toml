@@ -12,3 +12,9 @@ created = 2026-12-07 19:43:48+00:00
 given = "a record of many terms and a file that a standing line governs and many work items changed"
 when = "a session asks fgraph about for that file without its history, or fgraph terms for named terms alone"
 then = "it is given the governing lines with the terms they reach, or those terms alone, the same from the tool as from the command, and with no option asked the answers are as today"
+
+[[knowledge]]
+kind = "finding"
+text = "Unknowns of the inbox note 2026-12-07-claude-small-answers-for-terms-and-about.md, as its sender wrote them:  - how the smaller answer is asked for: a flag per part (`--no-history`, `--names`), a list of fields, or a budget in characters as `fgraph context --budget` has. Not decided. - whether the history of a file belongs to `about` at all once a plan read exists (the note `2026-12-07-claude-plan-context-by-paths-and-terms.md` asks for one with no history); the two may be one piece of work. Not decided. - whether an answer cut by a budget says what it left out and which command prints the rest, as `fgraph context` does. Not decided. "
+noted = 2026-12-07 19:43:51+00:00
+mark = "open"

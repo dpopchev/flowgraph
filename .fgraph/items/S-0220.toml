@@ -13,6 +13,9 @@ complexity = "medium"
 created = 2026-12-05 15:41:22+00:00
 started = 2026-12-07 15:49:21+00:00
 agent = "sonnet-s0220"
+progress = [
+    { text = "red: exit 4", noted = 2026-12-07 15:50:00+00:00, task = "T-1165" },
+]
 
 [criterion]
 given = "a repository of fgraph with delivery.bump set to a command that takes {version}, a Story completed and verified since its last v* tag, and a file of the project naming the version of that tag"

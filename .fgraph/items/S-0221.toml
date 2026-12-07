@@ -20,6 +20,11 @@ depends_on = [
     "S-0220",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by subagent sonnet-s0221 on 2026-12-07 with the fgraph of the checkout of main, which holds the landing 233f50a8, in three throwaway repositories whose install command wrote what it saw to a file outside them. Passing command: fgraph land exited 0 and ended with \"installed: COMMAND passed\", the command having seen the commit chore: complete S-0001 and the state completed; fgraph release exited 0 and printed \"tagged v0.2.0 at 20112ee\" then \"installed: COMMAND passed\", the command having seen the tag v0.2.0. Failing command (exit 3): fgraph land exited 2 with \"fgraph: error: delivery.install = \"COMMAND\" exited with status 3 -- the landing stands\" and S-0001 stayed completed; fgraph release exited 2 with the same line ending \"the tag stands\" and v0.2.0 stayed. Key unset: both exited 0 with no install line. git status was empty in each. Not run: a landing that starts a next work item."
+on = 2026-12-07 19:01:13+00:00
+
 [criterion]
 given = "a repository of fgraph with delivery.install set to a command, a started work item whose Tasks are completed, and later a Story completed and verified since its last v* tag"
 when = "the developer runs fgraph land of the work item, then fgraph release"

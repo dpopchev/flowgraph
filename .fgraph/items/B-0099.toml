@@ -11,3 +11,11 @@ filed_during = "U-0070"
 [criterion]
 observed = "On 2026-12-05 main holds v0.25.0, v0.26.0 (this session, at d1094e03) and v0.27.0 (another session, at 41c44b2a, made while U-0070 was bumping to 0.27.0), each on a commit whose pyproject.toml names version 0.24.0; fgraph release tagged each with exit 0, and make dist refuses a version of pyproject.toml other than that of the last v* tag (docs/reference.md about l.1306-1310), so no wheel can be built at any of the three tags. The bump is a step the docs ask of the developer before the release; neither fgraph release nor the release procedure of the coordinator holds it."
 expected = "a release of flowgraph tags only a commit whose pyproject.toml names the version of the tag: fgraph release refuses, naming both versions, or the procedure bumps the version first; which of the two is for the developer"
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-07 the developer decided (agree): the fix of the tags that disagree with pyproject.toml is delivery.bump of F-0044 set in this repository, no new code. B-0099, B-0102 and S-0223 stand last in the Backlog until the next release: if pyproject.toml at its tag names the version of the tag, the three are removed; if it differs, the refusal of B-0102 is built."
+noted = 2026-12-07 19:46:26+00:00
+about = [
+    "release",
+]

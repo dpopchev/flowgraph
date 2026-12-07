@@ -1,5 +1,5 @@
 id = "S-0222"
-state = "started"
+state = "completed"
 title = "Raise the steps of done that fgraph show lists for a completed work item from none to six: merged, tests, record, tagged, pushed, installed"
 description = "The view of F-0044: one place that answers whether a work item is done, read from the record, git and the configuration, writing nothing. Waits for S-0221, whose install is the last step it lists."
 parent = "F-0044"
@@ -12,7 +12,9 @@ about = [
 complexity = "medium"
 created = 2026-12-05 15:41:39+00:00
 started = 2026-12-07 18:59:35+00:00
+completed = 2026-12-07 20:08:04+00:00
 agent = "sonnet-s0222"
+commit = "ee6d588b"
 depends_on = [
     "S-0221",
 ]

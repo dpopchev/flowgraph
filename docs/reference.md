@@ -503,7 +503,7 @@ The tool add_task takes guard, true for a Task whose check is meant to pass on i
 A session closes and configures a record with no shell: release tags the head of main with its next
 version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the
 configuration and config_set sets one key, each called on main.
-config_set refuses development.approver, development.gate and delivery.push, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
+config_set refuses development.approver, development.gate, delivery.push and delivery.bump, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
 An agent reads and relates the terms of the record through the tools terms and relate: terms gives
 the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, on main
 alone; a term itself is added with the tool add_term.
@@ -578,7 +578,7 @@ fgraph start --help
 
 `fgraph --version` prints the version of the installed fgraph on one line, and
 exits 0; it needs no record either. It is the version of the wheel, the one
-`pyproject.toml` holds, which `fgraph release` does not bump (see below):
+`pyproject.toml` holds, which `fgraph release` bumps only where `delivery.bump` is set (see below):
 
 ```sh
 fgraph --version
@@ -1383,7 +1383,8 @@ fgraph release
 ```
 
 A version the project keeps in a file of its own, as `pyproject.toml`, is not
-bumped by `fgraph release`. In the checkout of flowgraph, `make dist` refuses a
+bumped by `fgraph release` unless `[delivery] bump` is set (below). In the
+checkout of flowgraph, `make dist` refuses a
 version of `pyproject.toml` other than that of the last `v*` tag reachable from
 HEAD, before it runs `make check`, so the wheel of a release carries the version
 of its tag: bump the version in a commit, then let `fgraph release` tag it.
@@ -1392,6 +1393,36 @@ of its tag: bump the version in a commit, then let `fgraph release` tag it.
 make dist
 # make dist: refused -- pyproject.toml names 0.19.0, the last tag v0.20.0: bump the version of pyproject.toml to 0.20.0
 ```
+
+`[delivery] bump` is one command line that holds `{version}`, with no default:
+left out, `fgraph release` bumps nothing, as above. When it is set, the release
+runs the command through the shell at the top of the work tree of `main` once
+the version is computed and before the tag, `{version}` put in place as X.Y.Z,
+without the `v`; commits what the command changed, alone, under the subject
+`chore(release): bump the version to X.Y.Z`; and tags that commit, so the file
+under the tag names the version. A release that sets it is refused, exit 2, with
+no commit and no tag, while the tree holds an uncommitted change, and when the
+command exits with another status than 0; the files a failed command changed
+stay as they are, for the developer to take back, since fgraph reverts nothing.
+A command that changes no file commits nothing and says so, and the tag is on
+the head of `main`. Under `push = true` `main` is pushed before the tag when the
+bump made a commit, on a line of its own. A key that holds a command is the
+developer's to set: `config_set` of the tools refuses it as it refuses
+`development.gate`.
+
+```toml
+[delivery]
+bump = "printf '%s\\n' {version} > VERSION"
+```
+
+```sh
+fgraph release
+# bumped to 0.2.0 at 3becb1b2c8e4d0a7f1d9a3b5c7e9f1a2b4c6d8e0
+# tagged v0.2.0 at 3becb1b
+```
+
+The tag a landing makes under `[delivery] tag` is not bumped: it bumps no
+version in a file of the project, whatever `bump` holds.
 
 The delivery tags `main` at a landing when the record says so:
 
@@ -1413,7 +1444,8 @@ or a Spike, counted with the work completed since the last `v*` tag, and
 after the first push of `main` and before the write that completes the work
 item, and pushed itself under `push = true`; so the record inside the tagged
 tree still lists the work item InProgress, the cost of completing after the
-tag. A tag made by a landing bumps no version in a file of the project:
+tag. A tag made by a landing bumps no version in a file of the project, whatever
+`delivery.bump` holds:
 
 ```sh
 fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
@@ -1511,6 +1543,7 @@ fgraph config show
 # development.approver = "agent"
 # delivery.push = false
 # delivery.tag = "none"
+# delivery.bump = none
 # limits.started = none
 # limits.agent = none
 # archive.board = none
@@ -1585,6 +1618,7 @@ fgraph config show
 # development.approver = "agent"
 # delivery.push = false
 # delivery.tag = "none"
+# delivery.bump = none
 # limits.started = none
 # limits.agent = none
 # archive.board = none
@@ -1611,6 +1645,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `development.approver` | `agent` or `developer`                                     | `fgraph config set development.approver developer` |
 | `delivery.push`        | `true` or `false`                                          | `fgraph config set delivery.push true`            |
 | `delivery.tag`         | `feature-close`, `close` or `none`                         | `fgraph config set delivery.tag close`            |
+| `delivery.bump`        | a command line that holds `{version}`                      | `fgraph config set delivery.bump "make bump V={version}"` |
 | `limits.started`       | a whole number of 1 or more                                | `fgraph config set limits.started 2`              |
 | `limits.agent`         | a whole number of 1 or more                                | `fgraph config set limits.agent 1`                |
 | `archive.board`        | the path of the `.board/` of board 1                       | `fgraph config set archive.board .board`          |

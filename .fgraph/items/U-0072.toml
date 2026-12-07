@@ -14,6 +14,11 @@ agent = "haiku-u0072"
 commit = "26765601"
 filed_during = "S-0202"
 
+[verified]
+answer = "yes"
+text = "Run by subagent haiku-u0072 on main at d972da85, which holds 26765601: uv run pytest tests/functional/test_status_more_lines.py printed 7 passed, exit 0. In a throwaway clone at the same commit whose heading word in src/flowgraph/status/buckets.py was changed from Backlog to Queue, the same file printed 2 failed, 5 passed, exit 1: test_the_first_line_is_the_heading_of_the_backlog and test_a_frame_holds_the_heading_of_the_backlog, each on its startswith(\"Backlog (\") assert."
+on = 2026-12-07 20:45:34+00:00
+
 [criterion]
 given = "main after S-0202, whose guard test_the_first_line_is_the_heading_of_the_backlog checks only that the first line is not empty and not indented"
 when = "the developer runs uv run pytest tests/functional/test_status_more_lines.py"

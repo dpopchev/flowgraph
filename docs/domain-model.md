@@ -1593,8 +1593,8 @@ id, hours), `config_show` (directory) and `config_set` (directory, key, value). 
 `fgraph config` are two tools, the name of a tool being one word, and `fgraph config unset` is not
 served. A release is refused as on the command line -- nothing completed since the last tag, a work
 item with no answer of `fgraph verify`, a version tagged already -- its one line a tool error. No
-tool takes an approval. config_set refuses development.approver, development.gate and delivery.push the
-same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, a fourth key being one more
+tool takes an approval. config_set refuses development.approver, development.gate and delivery.push and delivery.bump the
+same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, a fifth key being one more
 member, and its one line is a tool error. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
 
 S-0187 adds the tools terms and relate: `terms` (`directory`) and `relate` (`directory`, `first`,
@@ -4022,7 +4022,7 @@ development too.
   `git.commit`, `development.enabled`, `development.parallel`,
   `development.merge`, `development.gate`, `development.driver`,
   `development.mode`, `development.branch_max`, `development.approver`,
-  `delivery.push`, `delivery.tag`, `archive.board`, `status.backlog`,
+  `delivery.push`, `delivery.tag`, `delivery.bump`, `archive.board`, `status.backlog`,
   `status.in-progress`, `status.completed`, `status.removed` and
   `watch.buckets`, each named dotted, its
   table and its key. The record of flowgraph holds
@@ -4460,7 +4460,8 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   pushes that one. The landing says `tagged <version> at <sha>` and, under
   `[delivery] push = true`, `pushed <version> to <remote>`. A work item under
   a Feature that is not its last tags nothing. A tag made by a landing bumps
-  no version in a file of the project, `pyproject.toml` among them. A tag git
+  no version in a file of the project, `pyproject.toml` among them, whatever
+  `delivery.bump` holds. A tag git
   refuses, or its push, leaves the work item started and merged, as a first
   push does, and exits 2 naming the git command, then `-- main is not tagged
   <version>` or `-- <version> is tagged at <sha>, it is not pushed`, then `--
@@ -4544,7 +4545,20 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   tags are read, made and pushed by steps of the git adapter
   (`src/flowgraph/development/tag_git.py`), bound by `open_git`.
 - A version a project keeps in a file of its own, as `pyproject.toml`, is not
-  bumped by `fgraph release`: left open by S-0091.
+  bumped by `fgraph release` unless `[delivery] bump` is set. It is one command
+  line that holds `{version}`, with no default (`BumpedBy` or `NotBumped`,
+  `src/flowgraph/record/layers.py`), run through the shell, the developer's to
+  set as `development.gate` is. The release runs it at the top of the work tree
+  of `main` once the version is computed and before the tag, `{version}` put in
+  place as X.Y.Z without the `v` (`src/flowgraph/development/bump.py`), commits
+  the files it changed alone under `chore(release): bump the version to X.Y.Z`,
+  says `bumped to X.Y.Z at <sha>`, and tags that commit; under `push = true`
+  `main` is pushed before the tag when the bump made a commit. The tree is
+  read clean before the command: a dirty one, or a command that exits with
+  another status than 0, is refused with exit 2, no tag made, and a failed
+  command leaves its files in place, since `fgraph` reverts nothing. A command
+  that changes no file commits nothing and says `delivery.bump changed no
+  file`. The tag of a landing is not bumped.
 - `fgraph` makes the commits of the record; the commits of the development
   and their messages stay the developer's, the merge commit and the squash
   commit of a landing among them: `fgraph` makes it, the developer words it.

@@ -20,19 +20,21 @@ from tests.functional.command import Outcome
 
 pytestmark = pytest.mark.functional
 
-HELD = ("development.approver", "development.gate", "delivery.push")
-HELD_IDS: dict[str, int] = dict(zip(HELD, (2, 3, 4), strict=True))
+HELD = ("development.approver", "development.gate", "delivery.push", "delivery.bump")
+HELD_IDS: dict[str, int] = dict(zip(HELD, (2, 3, 4, 5), strict=True))
 REFUSAL = "refused: {key} is the developer's to set; run `fgraph config set {key} VALUE` yourself"
 SET_PARALLEL = "set development.parallel = 3\n"
 HELD_LINES = (
     'development.approver = "developer"',
     'development.gate = "make check"',
     "delivery.push = true",
+    'delivery.bump = "echo {version}"',
 )
 SCRIPT: Sequence[Sequence[str]] = (
     ("config", "set", "development.approver", "developer"),
     ("config", "set", "development.gate", "make check"),
     ("config", "set", "delivery.push", "true"),
+    ("config", "set", "delivery.bump", "echo {version}"),
 )
 
 
@@ -109,10 +111,11 @@ def messages(record: Path) -> str:
         ),
         call(3, "config_set", {"directory": directory, "key": "development.gate", "value": "none"}),
         call(4, "config_set", {"directory": directory, "key": "delivery.push", "value": "false"}),
+        call(5, "config_set", {"directory": directory, "key": "delivery.bump", "value": "none"}),
         call(
-            5, "config_set", {"directory": directory, "key": "development.parallel", "value": "3"}
+            6, "config_set", {"directory": directory, "key": "development.parallel", "value": "3"}
         ),
-        call(6, "config_show", {"directory": directory}),
+        call(7, "config_show", {"directory": directory}),
     )
     return "".join(json.dumps(message) + "\n" for message in sent)
 
@@ -170,7 +173,7 @@ def test_a_held_key_keeps_its_value_after_the_session(
 
 
 def test_a_config_set_of_another_key_answers_the_line_of_the_set(session: Outcome) -> None:
-    assert result(session, 5).get("content") == [{"type": "text", "text": SET_PARALLEL}]
+    assert result(session, 6).get("content") == [{"type": "text", "text": SET_PARALLEL}]
 
 
 def test_the_session_exits_with_zero(session: Outcome) -> None:

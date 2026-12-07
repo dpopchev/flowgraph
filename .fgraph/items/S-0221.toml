@@ -1,5 +1,5 @@
 id = "S-0221"
-state = "backlog"
+state = "started"
 title = "Raise the landings and the releases that end by running the command of delivery.install from none to every one of a repository that sets it"
 description = "The second slot of F-0044 and the refile of the removed S-0196 with its three answers (S-0196#2): the home is a key of the configuration naming a command of the repository, as make install; the scope is the install alone, run last by a landing and by a release; the name is delivery.install. Waits for S-0220 because both change the configuration model (src/flowgraph/record/config_file.py, config.py, layers.py, config_text.py)."
 parent = "F-0044"
@@ -12,6 +12,7 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-05 15:41:37+00:00
+started = 2026-12-07 18:20:55+00:00
 depends_on = [
     "S-0220",
 ]

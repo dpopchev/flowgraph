@@ -27,6 +27,7 @@ PURPOSE: Mapping[str, str] = {
     "development.branch_max": f"The age, as 1d, a branch passes before status says so{_UNSET}.",
     "development.approver": "Who approves a landing: agent, or developer (fgraph land --approved).",
     "delivery.push": "Push main once a landing is whole.",
+    "delivery.bump": f"The command line a release runs, with {{version}}, before it tags{_UNSET}.",
     "delivery.tag": "Tag main with its version at feature-close, close, or never (none).",
     "limits.started": f"The most work items started{_UNSET}.",
     "limits.agent": f"The most work items an agent holds{_UNSET}.",

@@ -52,6 +52,8 @@ class _DeliveryTable(_Table):
     push: bool = False
     # Not strict, so that the word of the file is read as the closes it names.
     tag: TagAt = Field(default=TagAt.NONE, strict=False)
+    # A command line that holds {version}: the release puts its version in its place.
+    bump: str | None = Field(default=None, pattern=r"\{version\}")
 
 
 class ConfigFile(_Table):

@@ -90,6 +90,25 @@ Gate = Gated | Ungated
 
 
 @dataclass(frozen=True)
+class BumpedBy:
+    """The bump of a release: one command line that holds `{version}`, run through the shell."""
+
+    command: str
+
+
+@dataclass(frozen=True)
+class NotBumped:
+    """No bump of a release: a value of the bump, not a missing one."""
+
+
+# The one value of no bump.
+NOT_BUMPED = NotBumped()
+
+# What a release runs before it tags: that command, or nothing.
+Bumping = BumpedBy | NotBumped
+
+
+@dataclass(frozen=True)
 class MaxDays:
     """The most days the branch of a work item lives before status says so: 1 or more."""
 
@@ -160,8 +179,10 @@ class Delivery:
 
     Main pushed, or not; and main tagged with its next version at the close its `tag` names: a
     Feature, a work item that stands alone too, or never. A step of a landing, so it says
-    nothing while the development is off.
+    nothing while the development is off. The `bump` is a step of a release, not of a landing.
     """
 
     push: bool
     tag: TagAt
+    # The command a release runs, with the version, before it tags; keyword-only, off by default.
+    bump: Bumping = field(default=NOT_BUMPED, kw_only=True)

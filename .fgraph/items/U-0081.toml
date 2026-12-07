@@ -37,3 +37,8 @@ description = "32 files changed, and the module where a file needs it: tests/fun
 check = "test \"$(grep -lE '^(def fgraph|def runs|class Outcome)\\b' tests/functional/test_*.py | wc -l)\" -le 29 && test \"$(uv run pytest tests/functional --collect-only -q -p no:cacheprovider | grep -c '::')\" -eq 2951 && uv run pytest tests/functional -q -p no:cacheprovider && uv run ruff check tests/functional && uv run pyright"
 expected_output = "changed: the 32 test files of the git family whose copy differs import the run on the real git, the plain fgraph or the Outcome from tests/functional/command.py and define none of their own, each giving run() what it gave before; the files that define fgraph, runs or Outcome go from 61 to 29"
 created = 2026-12-07 06:55:06+00:00
+
+[[progress]]
+text = "red: exit 1 (count of files defining fgraph, runs or Outcome was 130, above 61 at the start)"
+noted = 2026-12-07 10:52:31+00:00
+task = "T-1196"

@@ -87,12 +87,13 @@ commit = "0db09500a88e352977b96242bfb8d3c12c362ed2"
 
 [[tasks]]
 id = "T-1205"
-state = "backlog"
+state = "started"
 title = "Fix the lint of the files T-1204 left -> make lint passes"
 description = "Repairs the output of the closed T-1204 (0db09500). Worked after T-1168. Files: src/flowgraph/across/record_setting.py (I001, the import block sorted); src/flowgraph/record/__init__.py (RUF022, __all__ sorted; NotBumped imported and listed); src/flowgraph/record/config.py (E501, the docstring of make_config wrapped); tests/mcp/record/test_record_held_bump.py (E501, the arguments wrapped); tests/record/config/test_config_bump.py (E501, the docstring of the module shortened). No behavior changes. Red first: make lint fails on those five errors. Out of bounds: every other file."
 check = "make lint"
 expected_output = "changed: make lint passes, the five ruff errors of the output of T-1204 gone, and flowgraph.record exports NotBumped, which T-1204 left out"
 created = 2026-12-07 17:01:28+00:00
+started = 2026-12-07 17:03:06+00:00
 
 [[tasks]]
 id = "T-1206"

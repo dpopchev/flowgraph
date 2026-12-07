@@ -1,5 +1,5 @@
 id = "B-0106"
-state = "backlog"
+state = "removed"
 title = "Cut the changed files of the work tree of a bare repository that fgraph brief --not-named does not read from every one to none"
 description = "From the inbox note 2026-12-07-claude-fgraph-bare-repo.md, sent by the coordinator session of ~/.claude on 2026-12-07 from the drafting of its B-0096; reported by its drafter in a throwaway bare repository, not re-run by that coordinator nor by this one. The same system as the Bug on fgraph scope filed beside it: a dotfiles repository, the git dir beside the home folder and the home folder as the work tree, every fgraph command run with GIT_DIR and GIT_WORK_TREE exported. Output wanted: the changed files of the work tree that the brief does not name, read by a lane before its commit. Constraint: fgraph may read GIT_DIR and GIT_WORK_TREE; git worktree list --porcelain of a bare repository names the git dir, not the work tree. Data: none. Its Tasks are written when it is ordered."
 about = [
@@ -7,6 +7,8 @@ about = [
     "worktree",
 ]
 created = 2026-12-07 12:05:38+00:00
+removed = 2026-12-07 12:48:43+00:00
+reason = "removed on the word of the developer of 2026-12-07 (remove the bugs that cannot be reproduced with the current version): not reproduced on fgraph 0.30.2 at b30a8e8f by subagent sonnet-b0091 -- in a throwaway bare git dir with a separate work tree, GIT_DIR and GIT_WORK_TREE set, the record found through git config fgraph.record and development.mode = trunk, fgraph brief S-0001 --not-named listed the changed file the brief does not name, and nothing when every changed file was named. In the source the refusal (src/flowgraph/brief/not_named.py) comes only when git rev-parse --show-toplevel finds no work tree. The setup of the original reporter was not seen and may differ. B-0105, fgraph scope in the same setup, does reproduce and stays. Refile with the exact commands if it is seen again"
 
 [criterion]
 observed = "in a repository that is a bare git dir with a separate work tree, GIT_DIR and GIT_WORK_TREE exported, its record found through git config fgraph.record, in development.mode = trunk: after a file of the work tree is changed, fgraph brief ID --not-named prints 'no files changed to read'"

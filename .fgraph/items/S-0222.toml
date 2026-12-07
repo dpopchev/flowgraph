@@ -24,12 +24,13 @@ then = "it lists the six steps of done, each yes, no or off as the configuration
 
 [[tasks]]
 id = "T-1174"
-state = "backlog"
+state = "started"
 title = "Model the steps of done in src/flowgraph/status/done.py -> done_steps maps the facts of a completed work item to six steps, each yes, no or off"
 description = "Files: new src/flowgraph/status/done.py; new tests/status/test_done_steps.py (marker view; input -> expected output, one assert per test, one per rule and per answer of each step, and the text of done_text). The rules: merged is yes with the commit when the commit of the item is held by main, else no, never off. tests is off when no gate is set; yes with the command when a gate is set and development.mode is branch; no in trunk mode. record is yes when every Task is completed or removed, at least one completed, and the answer of verify is yes (a Spike takes none); else no; never off; its detail counts the Tasks and names the answer. tagged is yes with the first v* tag that holds the commit, else no, never off. pushed is off when delivery.push is false; else yes when the commit is held by the ref main tracks, else no. installed is off when delivery.install is unset; else yes when the item holds a progress line that starts installed: , else no. The text: a line Done, then one line per step, two spaces, the name padded to one column, the answer, then the detail, as \"  merged     yes  3e9ae5c\" and \"  installed  off\". Pure: no I/O, no git, no clock. If the module passes 250 lines (make lines), the text moves to src/flowgraph/status/done_text.py, named in the hand-back. Red first: the check exits 4, the test file missing. Out of bounds: src/flowgraph/status/show.py, src/flowgraph/status/show_document.py, src/flowgraph/across/, src/flowgraph/parser/, src/flowgraph/development/, every other file."
 check = "uv run pytest tests/status/test_done_steps.py -q -p no:cacheprovider"
 expected_output = "created: src/flowgraph/status/done.py holding the Enums Step (merged, tests, record, tagged, pushed, installed) and Answer (yes, no, off), the frozen dataclass DoneFacts (commit, on_main, tasks_completed, tasks_open, verified, takes_answer, gate, branch_mode, tag, push_on, on_remote, install_on, install_noted), done_steps(facts) that returns the six steps in that fixed order, each with its answer and its detail, and done_text(steps) that returns the block headed Done; tests/status/test_done_steps.py proves each rule"
 created = 2026-12-05 15:50:45+00:00
+started = 2026-12-07 19:00:32+00:00
 
 [[tasks]]
 id = "T-1175"

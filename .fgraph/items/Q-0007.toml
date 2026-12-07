@@ -1,5 +1,5 @@
 id = "Q-0007"
-state = "backlog"
+state = "started"
 title = "Settled: whether make check refuses a cycle of three or more subpackages, not only a pair"
 description = "Found by read-only drafter sonnet-u0059 on 2026-12-04: tests/test_subpackage_imports.py refuses a pair, two subpackages importing each other directly (both_ways); a cycle a -> b -> c -> a is not caught there, and pyright's reportImportCycles holds modules, not subpackages. Criterion 3 of F-0032 and the Then of U-0019 read as the pair (importing one that imports it back), so U-0059 does not wait on it. A yes would file an Upkeep that cuts the cycle and widens the test to strongly connected subpackages; its Task is written when it is ordered."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-04 16:08:25+00:00
+started = 2026-12-07 06:24:57+00:00
+agent = "haiku-q0007"
 filed_during = "U-0059"
 
 [criterion]

@@ -19,6 +19,11 @@ depends_on = [
     "S-0221",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by subagent sonnet-s0222 on 2026-12-07 with the fgraph of the checkout of main, which holds the landing ee6d588b. On this record fgraph show B-0089 ended with Done: merged yes 894a6fa, tests off, record yes \"2 completed, 0 open, verified yes\", tagged yes v0.31.0, pushed off, installed off; S-0221 the same with tagged no, S-0222 with record no \"verified no\"; each agreed with git merge-base, git tag --contains and fgraph config show. U-0072, not completed, showed no block, and done null in JSON. In a throwaway repository with the gate, the push and the install on: merged yes, tests yes, pushed yes and installed yes after the landing, record yes after the verify, tagged yes v0.2.0 after the release, and pushed no once the tracking ref of main was put before the landing. git status and HEAD were the same before and after every show. Not run: tests no and installed no."
+on = 2026-12-07 20:10:47+00:00
+
 [criterion]
 given = "a completed work item of a repository of fgraph, landed on main"
 when = "the developer runs fgraph show of the work item"

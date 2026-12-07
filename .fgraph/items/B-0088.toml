@@ -23,3 +23,8 @@ description = "Two files changed: tests/test_conftest.py (run) and tests/test_co
 check = "mkdir -p local/tmp/b0088 && TMPDIR=\"$PWD/local/tmp/b0088\" uv run pytest tests/test_conftest.py tests/test_conftest_temporary.py -q -p no:cacheprovider"
 expected_output = "changed: run of tests/test_conftest.py, run and full_run of tests/test_conftest_temporary.py each call pytester.makeini(\"[pytest]\\n\") before the inner session runs, so it takes its own directory as rootdir and no configfile of the checkout; every test of the two files passes with TMPDIR inside the checkout"
 created = 2026-12-07 07:13:17+00:00
+
+[[progress]]
+text = "red: exit 1 -- 5 failed, 9 passed: test_conftest.py::test_report_lists_the_slowest_first, test_row_names_the_module_and_the_test, test_test_in_a_class_is_named_with_its_class, test_a_run_overwrites_the_report; test_conftest_temporary.py::test_another_oserror_fails_its_test_and_runs_the_next"
+noted = 2026-12-07 07:13:48+00:00
+task = "T-1198"

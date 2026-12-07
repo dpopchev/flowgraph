@@ -95,6 +95,15 @@ check = "make lint"
 expected_output = "changed: make lint passes, the five ruff errors of the output of T-1204 gone, and flowgraph.record exports NotBumped, which T-1204 left out"
 created = 2026-12-07 17:01:28+00:00
 
+[[tasks]]
+id = "T-1206"
+state = "backlog"
+title = "Move the readers of a held value out of src/flowgraph/across/record_setting.py -> make lines passes"
+description = "T-1204 took src/flowgraph/across/record_setting.py from 243 to 267 lines, over the limit of 250. Worked last of the Tasks of S-0220. Files: new src/flowgraph/across/held_value.py (_most, _command, _bump and _board moved there with their imports, each under a public name, their bodies unchanged); src/flowgraph/across/record_setting.py (the four functions and the imports only they use taken out, the calls of KEYS renamed). A pure move: no behavior changes and no test changes. Red first: make lines fails on record_setting.py. Run make check before the commit. Out of bounds: every other file."
+check = "make lines && uv run pytest tests/across/test_show_config.py tests/functional/test_config_command.py -q -p no:cacheprovider"
+expected_output = "created: src/flowgraph/across/held_value.py holding the four functions that read a variant of the configuration to the value a key lists (the limit, the gate, the bump, the archive); changed: src/flowgraph/across/record_setting.py imports them and is under 250 lines, so make lines passes; fgraph config show and fgraph config set do as before"
+created = 2026-12-07 17:01:47+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "First-draft Tasks T-1165 to T-1168, drafted on 2026-12-05 by read-only subagent sonnet-f0044 and filed by the coordinator, not yet read by the developer. Choices of the draft the criterion does not state, open until the developer reads them: (1) {version} is X.Y.Z without the v, put in by str.replace; a command without {version} is refused when the configuration is read. (2) The commit holds every file the command changed in a tree read clean before it, untracked files git does not ignore included, with the subject chore(release): bump the version to X.Y.Z; a command that changes nothing tags the head and says so. (3) With delivery.bump set, a release on a dirty tree is refused before the command runs, which the release does not check today; a record with git.commit = false leaves .fgraph dirty and would be refused, to check at the work. (4) After a failed command its files stay and the re-run is refused as dirty until the developer takes them back; fgraph reverts nothing. (5) Under delivery.push, main is pushed before the tag when the bump made a commit. (6) delivery.bump is a key config_set of the MCP server refuses, as development.gate (B-0085#4). (7) The runner is the one named run_gate; its rename is not filed."

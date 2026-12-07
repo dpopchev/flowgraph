@@ -39,8 +39,8 @@ from flowgraph.record.config import (
 )
 from flowgraph.record.config_text import settings_text
 from flowgraph.record.layers import (
-    Bumping,
     BumpedBy,
+    Bumping,
     Gate,
     Gated,
     Limit,

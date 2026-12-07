@@ -16,6 +16,10 @@ def test_a_config_set_of_delivery_bump_is_refused_as_held() -> None:
         "refused: delivery.bump is the developer's to set;"
         " run `fgraph config set delivery.bump VALUE` yourself"
     )
-    arguments = {"directory": "/src/project", "key": "delivery.bump", "value": "make bump {version}"}
+    arguments = {
+        "directory": "/src/project",
+        "key": "delivery.bump",
+        "value": "make bump {version}",
+    }
     with pytest.raises(ToolArgumentsError, match="^" + re.escape(line) + "$"):
         command_of(tool, arguments)

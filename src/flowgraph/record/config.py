@@ -137,9 +137,10 @@ def make_config(text: str) -> Config:
 
     Raises ConfigError naming the first table or key the configuration does not have, or whose
     value is of another type than the key takes, a count below 1, no way of merging, a blank
-    gate, a bump without {version}, a blank archive path, no word of a tag or no age in days, and when the text is no TOML;
-    naming both keys when it turns the development on with the commits off, or the trunk with a
-    parallel above 1; on the trunk the parallel left out is 1, with the development off too.
+    gate, a bump without {version}, a blank archive path, no word of a tag or no age in days, and
+    when the text is no TOML; naming both keys when it turns the development on with the commits
+    off, or the trunk with a parallel above 1; on the trunk the parallel left out is 1, with the
+    development off too.
     """
     try:
         held = ConfigFile.model_validate(tomllib.loads(text))

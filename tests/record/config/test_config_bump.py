@@ -1,4 +1,4 @@
-"""The bump of a release in `config.toml`: `[delivery] bump`, a command line that holds {version}."""
+"""The bump of a release in `config.toml`: `[delivery] bump`, a command line with {version}."""
 
 import pytest
 

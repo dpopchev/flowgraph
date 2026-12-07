@@ -45,3 +45,8 @@ started = 2026-12-07 11:16:17+00:00
 text = "red: exit 1 (count of files defining fgraph, runs or Outcome was 130, above 61 at the start)"
 noted = 2026-12-07 10:52:31+00:00
 task = "T-1196"
+
+[[progress]]
+text = "red: exit 1 (files defining fgraph, runs or Outcome are 61, above 29)"
+noted = 2026-12-07 11:16:19+00:00
+task = "T-1197"

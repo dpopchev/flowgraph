@@ -9,6 +9,10 @@ complexity = "low"
 created = 2026-12-07 13:57:42+00:00
 started = 2026-12-07 20:44:36+00:00
 agent = "haiku-u0083"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-07 20:45:09+00:00, task = "T-1202" },
+    { text = "red: exit 1", noted = 2026-12-07 21:00:34+00:00, task = "T-1208" },
+]
 filed_during = "U-0020"
 
 [criterion]
@@ -18,9 +22,24 @@ then = "it still passes with the same count of tests, test_refused_restores.py t
 
 [[tasks]]
 id = "T-1202"
-state = "backlog"
+state = "completed"
 title = "Move tests/functional/test_refused_restores.py to the fgraph of tests/functional/command.py -> tests/functional/test_write_refused.py binds no name fgraph"
 description = "2 files changed: tests/functional/test_refused_restores.py, tests/functional/test_write_refused.py . In the first, import fgraph from tests.functional.command in place of .test_write_refused and pass the store by keyword (open_store=) where it is the third positional argument (line 64); in the second, remove the line fgraph = on_store. No file of src/ changes and no test is added, removed or renamed; the check counts the tests of these two files, 9 on 2026-12-07, and no longer those of the whole folder, which other work items change. Out of bounds: every file under src/, tests/functional/command.py, every other file of tests/functional, the docs."
 check = "! grep -qE '^(fgraph|runs|Outcome) *=' tests/functional/test_write_refused.py && ! grep -q 'test_write_refused import' tests/functional/test_refused_restores.py && test \"$(uv run pytest tests/functional/test_write_refused.py tests/functional/test_refused_restores.py --collect-only -q -p no:cacheprovider | grep -c '::')\" -eq 9 && uv run pytest tests/functional/test_write_refused.py tests/functional/test_refused_restores.py -q -p no:cacheprovider && uv run ruff check tests/functional && uv run pyright"
 expected_output = "changed: tests/functional/test_refused_restores.py imports fgraph from tests/functional/command.py and gives its store as the effect open_store; tests/functional/test_write_refused.py holds no line fgraph = on_store"
 created = 2026-12-07 13:57:55+00:00
+started = 2026-12-07 20:45:00+00:00
+completed = 2026-12-07 20:46:37+00:00
+commit = "2b99e298005601d5cb3f4038e871acb54de34add"
+
+[[tasks]]
+id = "T-1208"
+state = "completed"
+title = "Format tests/functional/test_write_refused.py as T-1202 left it -> ruff format --check passes on it"
+description = "Changes tests/functional/test_write_refused.py only, the output of T-1202 at 2b99e298: the removal of the line fgraph = on_store left three blank lines before def refusing, which ruff format rejects, so make check stops at lint; the check of T-1202 runs ruff check and not ruff format --check, so it did not see it. Remove one blank line. Out of bounds: every other file."
+check = "uv run ruff format --check tests/functional/test_write_refused.py tests/functional/test_refused_restores.py && uv run pytest tests/functional/test_write_refused.py tests/functional/test_refused_restores.py -q -p no:cacheprovider"
+expected_output = "changed: tests/functional/test_write_refused.py holds two blank lines before def refusing, so ruff format --check passes on it"
+created = 2026-12-07 21:00:08+00:00
+started = 2026-12-07 21:00:16+00:00
+completed = 2026-12-07 21:00:50+00:00
+commit = "f12c5d523cf3e5dae1e115eb69ff502d380c06a4"

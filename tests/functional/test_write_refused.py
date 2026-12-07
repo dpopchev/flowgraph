@@ -34,9 +34,6 @@ def on_store(argv: list[str], cwd: Path, open_store: OpenStore = open_files) -> 
     return run_command(argv, cwd, open_store=open_store)
 
 
-fgraph = on_store  # test_refused_restores imports this name, and its callers are not changed here
-
-
 def refusing(error: Exception) -> Callable[..., None]:
     """A save that raises the error."""
 

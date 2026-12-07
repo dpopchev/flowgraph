@@ -28,7 +28,7 @@ push = true
 # The command line a release runs, with {version}, before it tags; none until set with fgraph config set.
 bump = "uv version {version}"
 # The command line a landing and a release end by running; none until set with fgraph config set.
-# install = none
+install = "make wheel install"
 
 # [archive]
 # The path of the .board/ of board 1 the record points at; none until set with fgraph config set.

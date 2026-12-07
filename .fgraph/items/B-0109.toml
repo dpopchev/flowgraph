@@ -1,0 +1,15 @@
+id = "B-0109"
+state = "backlog"
+title = "Cut the work items of a release whose install passed that fgraph show lists as installed no from every one landed without an install to none"
+description = "Seen on 2026-12-07 at the release of v0.32.0. The step installed is read from the progress line installed: COMMAND, which only a landing keeps; S-0222 landed before delivery.install was set. It follows the draft choice (1) of S-0221#1, a release keeps no line since it holds many work items, so a fix needs another place to keep the install of a release: the developer's to decide when this is ordered."
+about = [
+    "delivery",
+    "release",
+]
+complexity = "medium"
+created = 2026-12-07 20:20:31+00:00
+amends = "S-0222"
+
+[criterion]
+observed = "after fgraph release tagged v0.32.0 and printed installed: make wheel install passed, fgraph show S-0222 lists tagged yes v0.32.0 and installed no"
+expected = "a work item held by a release whose install passed is listed as installed yes"

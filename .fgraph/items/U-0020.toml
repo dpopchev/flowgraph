@@ -52,13 +52,15 @@ commit = "0256783fda32f0cf03e6f062420edcb01fe1e1a0"
 
 [[tasks]]
 id = "T-0875"
-state = "started"
+state = "completed"
 title = "Move the 3 files that give run() an open_store of their own on a record -> they take the run and the Outcome from tests/functional/command.py"
 description = "3 files changed, and the module where a file needs it: tests/functional/test_write_refused.py, tests/functional/test_writes_at_one_time.py, tests/functional/test_reads_once.py . The bare names below are files of the list: test_write_refused gives its open_store; test_writes_at_one_time gives its open_store, its lock_record and the time START; test_reads_once gives its open_store, and its callers read the status of the Outcome where its fgraph returned an int. No file of src/ changes and no test is added, removed or renamed. Count the tests pytest collects in tests/functional before the first edit and after the last (2951 on 2026-12-07): the two counts are equal. No test is seen red here: the behavior of fgraph does not change, the suite that passed passes. If a test fails after its file is moved, stop and say which. A helper a file keeps is under a name that is not fgraph, runs or Outcome. Out of bounds: every file under src/, tests/conftest.py, tests/functional/completed_story.py, tests/functional/page_commands.py, every file of tests/functional outside the list above and the module, every test outside tests/functional, the docs."
 check = "test \"$(grep -lE '^(def fgraph|def runs|class Outcome)\\b' tests/functional/test_*.py | wc -l)\" -le 3 && test \"$(uv run pytest tests/functional --collect-only -q -p no:cacheprovider | grep -c '::')\" -eq 2951 && uv run pytest tests/functional -q -p no:cacheprovider && uv run ruff check tests/functional && uv run pyright"
 expected_output = "changed: test_write_refused.py, test_writes_at_one_time.py and test_reads_once.py of tests/functional take the run and the Outcome from tests/functional/command.py, each giving its open_store as an effect; the files that define fgraph, runs or Outcome go from 6 to 3"
 created = 2026-11-30 08:37:34+00:00
 started = 2026-12-07 13:00:34+00:00
+completed = 2026-12-07 13:19:54+00:00
+commit = "987ee428d5d80e4081b99c7eaa3ee43805e2ce4a"
 
 [[tasks]]
 id = "T-0876"

@@ -1,0 +1,13 @@
+id = "B-0106"
+state = "backlog"
+title = "Cut the changed files of the work tree of a bare repository that fgraph brief --not-named does not read from every one to none"
+description = "From the inbox note 2026-12-07-claude-fgraph-bare-repo.md, sent by the coordinator session of ~/.claude on 2026-12-07 from the drafting of its B-0096; reported by its drafter in a throwaway bare repository, not re-run by that coordinator nor by this one. The same system as the Bug on fgraph scope filed beside it: a dotfiles repository, the git dir beside the home folder and the home folder as the work tree, every fgraph command run with GIT_DIR and GIT_WORK_TREE exported. Output wanted: the changed files of the work tree that the brief does not name, read by a lane before its commit. Constraint: fgraph may read GIT_DIR and GIT_WORK_TREE; git worktree list --porcelain of a bare repository names the git dir, not the work tree. Data: none. Its Tasks are written when it is ordered."
+about = [
+    "brief",
+    "worktree",
+]
+created = 2026-12-07 12:05:38+00:00
+
+[criterion]
+observed = "in a repository that is a bare git dir with a separate work tree, GIT_DIR and GIT_WORK_TREE exported, its record found through git config fgraph.record, in development.mode = trunk: after a file of the work tree is changed, fgraph brief ID --not-named prints 'no files changed to read'"
+expected = "fgraph brief ID --not-named prints the changed files of the work tree that the brief does not name, or nothing when it names them all; the answers for an ordinary checkout stay as they are"

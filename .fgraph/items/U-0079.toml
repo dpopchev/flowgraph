@@ -1,5 +1,5 @@
 id = "U-0079"
-state = "started"
+state = "completed"
 title = "Cut the functional tests that each define their own fgraph, runs or Outcome from 276 to 169, the 107 that run on the files of a record with no git taking them from tests/functional/command.py"
 description = "The first leaf of the breakdown of U-0020: it designs the module the other three extend. The plain family is what this prints, 107 files on 2026-12-07: grep -lE '^(def fgraph|def runs|class Outcome)\\b' tests/functional/test_*.py | xargs grep -L 'open_git=open_git' | xargs grep -LE 'now=lambda: (at|datetime\\(2026, 1, day)' | xargs grep -l 'open_store=open_files' . Its thresholds and the count of tests collected were measured on 2026-12-07 on main at 86818826; every item landed before it may add test files, so they are measured again and its Tasks amended in Backlog before it starts, since a check is frozen once its Task is started. Out of bounds: every file under src/, tests/conftest.py, tests/functional/completed_story.py, tests/functional/page_commands.py, every file of the other three families, every test outside tests/functional, the docs."
 parent = "F-0045"
@@ -9,7 +9,9 @@ about = [
 complexity = "high"
 created = 2026-12-07 06:54:54+00:00
 started = 2026-12-07 07:02:06+00:00
+completed = 2026-12-07 08:32:38+00:00
 agent = "opus-u0079"
+commit = "a782cee0"
 progress = [
     { text = "red: exit 1", noted = 2026-12-07 07:03:57+00:00, task = "T-1192" },
     { text = "red: exit 1", noted = 2026-12-07 07:51:25+00:00, task = "T-1193" },

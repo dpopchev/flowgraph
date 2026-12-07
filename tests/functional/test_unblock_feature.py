@@ -6,14 +6,12 @@ end to end on a record in a temporary directory, through the file adapters of th
 command one second after the one before it.
 """
 
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph, runs_ticking
 from tests.functional.completed_story import COMPLETIONS as FIRST_DONE
 
 pytestmark = pytest.mark.functional
@@ -35,45 +33,10 @@ SECOND_WITHOUT_A_TASK = (*ADDED, ADD_OTHER, ["start", "F-0001"], BLOCK, *FIRST_D
 NONE_STARTED = (*ADDED, ADD_OTHER, TASK_FOR_OTHER, ["start", "F-0001"], BLOCK, *FIRST_DONE)
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
-    """Run the command at that time in cwd, whose record is `.fgraph/`, on the files of it."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: at,
-    )
-    return Outcome(status, "".join(out), "".join(err))
-
-
-def runs(cwd: Path, *argvs: Sequence[str]) -> Outcome:
-    """Run each command in cwd a second after the last; the outcome of the last."""
-    outcomes = [
-        fgraph(argv, cwd, START + timedelta(seconds=seconds)) for seconds, argv in enumerate(argvs)
-    ]
-    return outcomes[-1]
-
-
 class TestABlockedFeatureUnblockedWhileItsStoryIsStarted:
     @pytest.fixture
     def unblocked(self, tmp_path: Path) -> Outcome:
-        return runs(tmp_path, *BLOCKED, UNBLOCK)
+        return runs_ticking(tmp_path, *BLOCKED, UNBLOCK)
 
     def test_unblock_exits_with_zero_and_names_the_feature_alone(self, unblocked: Outcome) -> None:
         assert (unblocked.status, unblocked.out) == (0, "unblocked F-0001\n")
@@ -105,7 +68,7 @@ class TestABlockedFeatureUnblockedWhileItsStoryIsStarted:
 class TestABlockedFeatureUnblockedWhileNoStoryOfItIsStarted:
     @pytest.fixture
     def unblocked(self, tmp_path: Path) -> Outcome:
-        return runs(tmp_path, *NONE_STARTED, UNBLOCK)
+        return runs_ticking(tmp_path, *NONE_STARTED, UNBLOCK)
 
     def test_unblock_names_the_next_story_started_on_a_line_after_the_unblock(
         self, unblocked: Outcome
@@ -128,7 +91,7 @@ class TestABlockedFeatureUnblockedWhileNoStoryOfItIsStarted:
 class TestABlockedFeatureUnblockedWhileItsNextStoryHasNoTask:
     @pytest.fixture
     def unblocked(self, tmp_path: Path) -> Outcome:
-        return runs(tmp_path, *SECOND_WITHOUT_A_TASK, UNBLOCK)
+        return runs_ticking(tmp_path, *SECOND_WITHOUT_A_TASK, UNBLOCK)
 
     def test_unblock_names_the_next_story_not_started_and_why(self, unblocked: Outcome) -> None:
         assert (unblocked.status, unblocked.out) == (
@@ -166,5 +129,5 @@ class TestABlockedFeatureUnblockedWhileItsNextStoryHasNoTask:
 def test_an_unblock_refused_exits_with_two_and_names_why(
     argvs: list[list[str]], error: str, tmp_path: Path
 ) -> None:
-    outcome = runs(tmp_path, *argvs)
+    outcome = runs_ticking(tmp_path, *argvs)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (2, [f"fgraph: error: {error}"])

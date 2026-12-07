@@ -8,14 +8,13 @@ package, each command one second after the one before it.
 
 import tomllib
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 import tomli_w
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph, runs_ticking
 from tests.functional.completed_story import COMPLETIONS
 
 pytestmark = pytest.mark.functional
@@ -42,41 +41,6 @@ COMPLETED_ON = START + timedelta(seconds=len(SECOND_AWAITED))
 KEPT_BEFORE = ("id", "title", "created", "criteria")
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
-    """Run the command at that time in cwd, whose record is `.fgraph/`, on the files of it."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: at,
-    )
-    return Outcome(status, "".join(out), "".join(err))
-
-
-def runs(cwd: Path, *argvs: Sequence[str]) -> Outcome:
-    """Run each command in cwd a second after the last; the outcome of the last."""
-    outcomes = [
-        fgraph(argv, cwd, START + timedelta(seconds=seconds)) for seconds, argv in enumerate(argvs)
-    ]
-    return outcomes[-1]
-
-
 def feature_held(cwd: Path) -> dict[str, object]:
     """What the file of F-0001 in the record of cwd holds."""
     return tomllib.loads((cwd / ".fgraph" / "items" / "F-0001.toml").read_text("utf-8"))
@@ -95,7 +59,7 @@ def write_as_before(cwd: Path) -> None:
 class TestTheSecondStoryOfAStartedFeatureCompletedAfterTheFirst:
     @pytest.fixture
     def completed(self, tmp_path: Path) -> Outcome:
-        return runs(tmp_path, *SECOND_AWAITED, COMPLETE_SECOND)
+        return runs_ticking(tmp_path, *SECOND_AWAITED, COMPLETE_SECOND)
 
     def test_complete_exits_with_zero(self, completed: Outcome) -> None:
         assert completed.status == 0
@@ -152,7 +116,7 @@ class TestTheSecondStoryOfAStartedFeatureCompletedAfterTheFirst:
 class TestAStoryOfAStartedFeatureCompletedWhileAnotherIsInBacklog:
     @pytest.fixture
     def completed(self, tmp_path: Path) -> Outcome:
-        return runs(tmp_path, *TWO_STORIES, *FIRST_COMPLETED)
+        return runs_ticking(tmp_path, *TWO_STORIES, *FIRST_COMPLETED)
 
     def test_complete_names_no_feature_completed(self, completed: Outcome) -> None:
         assert "F-0001" not in completed.out
@@ -175,7 +139,7 @@ def test_a_feature_whose_other_stories_are_completed_or_removed_completes_with_t
     tmp_path: Path,
 ) -> None:
     remove = ["remove", "S-0003", "--reason", "not needed"]
-    runs(tmp_path, *SECOND_AWAITED, ADD_THIRD, remove, COMPLETE_SECOND)
+    runs_ticking(tmp_path, *SECOND_AWAITED, ADD_THIRD, remove, COMPLETE_SECOND)
     assert fgraph(["status"], tmp_path, LATER).out.splitlines()[2:4] == [
         "Completed (1)",
         "  F-0001  5678def  a feature title",
@@ -185,7 +149,7 @@ def test_a_feature_whose_other_stories_are_completed_or_removed_completes_with_t
 def test_a_feature_completed_without_a_commit_is_listed_and_shown_without_one(
     tmp_path: Path,
 ) -> None:
-    completed = runs(tmp_path, *SECOND_AWAITED, ["complete", "S-0002"])
+    completed = runs_ticking(tmp_path, *SECOND_AWAITED, ["complete", "S-0002"])
     assert (
         completed.out,
         fgraph(["status"], tmp_path, LATER).out.splitlines()[3],
@@ -202,7 +166,7 @@ class TestTheLastStoryOfAFeatureNeverStartedCompleted:
 
     @pytest.fixture
     def completed(self, tmp_path: Path) -> Outcome:
-        runs(tmp_path, *SECOND_AWAITED)
+        runs_ticking(tmp_path, *SECOND_AWAITED)
         write_as_before(tmp_path)
         return fgraph(COMPLETE_SECOND, tmp_path, COMPLETED_ON)
 
@@ -236,7 +200,7 @@ LEFT_DONE = (
 class TestAStartedFeatureLeftWithEveryStoryCompletedOrRemovedCompleted:
     @pytest.fixture
     def completed(self, tmp_path: Path) -> Outcome:
-        return runs(tmp_path, *LEFT_DONE, ["complete", "F-0001"])
+        return runs_ticking(tmp_path, *LEFT_DONE, ["complete", "F-0001"])
 
     def test_complete_names_the_feature_at_the_commit_of_its_last_completed_story(
         self, completed: Outcome
@@ -274,5 +238,5 @@ COMPLETE_FEATURE = ["complete", "F-0001"]
 def test_a_complete_of_a_feature_refused_exits_with_two_naming_why(
     argvs: tuple[Sequence[str], ...], why: str, tmp_path: Path
 ) -> None:
-    refused = runs(tmp_path, *argvs)
+    refused = runs_ticking(tmp_path, *argvs)
     assert (refused.status, refused.err.splitlines()[-1]) == (2, f"fgraph: error: {why}")

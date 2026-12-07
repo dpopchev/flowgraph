@@ -5,14 +5,12 @@ ends with what it waits on. Run end to end on a record in a temporary directory,
 file adapters of the package, each command one second after the one before it.
 """
 
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph, runs_ticking
 
 pytestmark = pytest.mark.functional
 
@@ -35,45 +33,10 @@ HELD = "F-0001 is blocked, waiting on the sponsor: unblock it first"
 MARKED = "! F-0001  0/1 W  a feature title\n  waiting on the sponsor: the budget is not agreed"
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
-    """Run the command at that time in cwd, whose record is `.fgraph/`, on the files of it."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: at,
-    )
-    return Outcome(status, "".join(out), "".join(err))
-
-
-def runs(cwd: Path, *argvs: Sequence[str]) -> Outcome:
-    """Run each command in cwd a second after the last; the outcome of the last."""
-    outcomes = [
-        fgraph(argv, cwd, START + timedelta(seconds=seconds)) for seconds, argv in enumerate(argvs)
-    ]
-    return outcomes[-1]
-
-
 class TestAStartedFeatureBlockedWithAReasonAndWhatItWaitsOn:
     @pytest.fixture
     def blocked(self, tmp_path: Path) -> Outcome:
-        return runs(tmp_path, *STARTED, BLOCK)
+        return runs_ticking(tmp_path, *STARTED, BLOCK)
 
     def test_block_exits_with_zero(self, blocked: Outcome) -> None:
         assert blocked.status == 0
@@ -110,7 +73,7 @@ class TestAStartedFeatureBlockedWithAReasonAndWhatItWaitsOn:
     def test_its_own_block_is_listed_before_that_of_a_task_of_its_story(
         self, blocked: Outcome, tmp_path: Path
     ) -> None:
-        runs(tmp_path, ["start", "T-0001"], BLOCK_TASK)
+        runs_ticking(tmp_path, ["start", "T-0001"], BLOCK_TASK)
         assert fgraph(["status"], tmp_path, LATER).out.splitlines()[2:7] == [
             *MARKED.splitlines(),
             "    S-0001  0/1 T  a title",
@@ -121,7 +84,7 @@ class TestAStartedFeatureBlockedWithAReasonAndWhatItWaitsOn:
     def test_the_completion_of_its_last_story_completes_it(
         self, blocked: Outcome, tmp_path: Path
     ) -> None:
-        assert runs(tmp_path, *TASK_DONE, COMPLETE_STORY).out == (
+        assert runs_ticking(tmp_path, *TASK_DONE, COMPLETE_STORY).out == (
             "completed S-0001 at def5678\ncompleted F-0001 at def5678\n"
         )
 
@@ -129,7 +92,7 @@ class TestAStartedFeatureBlockedWithAReasonAndWhatItWaitsOn:
 class TestAStartedFeatureBlockedWhileItHoldsAStoryInBacklog:
     @pytest.fixture
     def blocked(self, tmp_path: Path) -> Outcome:
-        return runs(tmp_path, *TWO_STORIES, BLOCK)
+        return runs_ticking(tmp_path, *TWO_STORIES, BLOCK)
 
     def test_the_start_of_the_story_in_backlog_is_refused_naming_the_block(
         self, blocked: Outcome, tmp_path: Path
@@ -143,7 +106,7 @@ class TestAStartedFeatureBlockedWhileItHoldsAStoryInBacklog:
     def test_the_completion_of_its_started_story_stands_and_names_the_next_not_started(
         self, blocked: Outcome, tmp_path: Path
     ) -> None:
-        completed = runs(tmp_path, *TASK_DONE, COMPLETE_STORY)
+        completed = runs_ticking(tmp_path, *TASK_DONE, COMPLETE_STORY)
         assert (completed.status, completed.out) == (
             0,
             f"completed S-0001 at def5678\nnot started: S-0002 cannot start: {HELD}\n",
@@ -152,7 +115,7 @@ class TestAStartedFeatureBlockedWhileItHoldsAStoryInBacklog:
     def test_status_lists_it_blocked_with_no_story_started_under_it_after_that_completion(
         self, blocked: Outcome, tmp_path: Path
     ) -> None:
-        runs(tmp_path, *TASK_DONE, COMPLETE_STORY)
+        runs_ticking(tmp_path, *TASK_DONE, COMPLETE_STORY)
         assert fgraph(["status"], tmp_path, LATER).out == (
             "Backlog (0)\n"
             "In Progress (1)\n"
@@ -208,5 +171,5 @@ class TestAStartedFeatureBlockedWhileItHoldsAStoryInBacklog:
 def test_a_block_refused_exits_with_two_and_names_why(
     argvs: list[list[str]], error: str, tmp_path: Path
 ) -> None:
-    outcome = runs(tmp_path, *argvs)
+    outcome = runs_ticking(tmp_path, *argvs)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (2, [f"fgraph: error: {error}"])

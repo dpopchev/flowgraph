@@ -7,15 +7,13 @@ before it.
 """
 
 import tomllib
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 import tomli_w
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph, runs_ticking
 from tests.functional.completed_story import COMPLETIONS as COMPLETE_FIRST
 
 pytestmark = pytest.mark.functional
@@ -34,41 +32,6 @@ SECOND_WITHOUT_A_TASK = (ADD_FEATURE, ADD_STORY, ADD_OTHER, ADD_TASK)
 TWO_STORIES = (*SECOND_WITHOUT_A_TASK, TASK_FOR_OTHER)
 START_FEATURE = ["start", "F-0001"]
 NOT_STARTED = "F-0001 is not started: fgraph start F-0001 starts it"
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
-    """Run the command at that time in cwd, whose record is `.fgraph/`, on the files of it."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: at,
-    )
-    return Outcome(status, "".join(out), "".join(err))
-
-
-def runs(cwd: Path, *argvs: Sequence[str]) -> Outcome:
-    """Run each command in cwd a second after the last; the outcome of the last."""
-    outcomes = [
-        fgraph(argv, cwd, START + timedelta(seconds=seconds)) for seconds, argv in enumerate(argvs)
-    ]
-    return outcomes[-1]
 
 
 def feature_file(cwd: Path) -> Path:
@@ -90,7 +53,7 @@ def write_as_before(cwd: Path) -> None:
 class TestAFeatureInBacklogWithTwoStoriesEachWithATaskStarted:
     @pytest.fixture
     def started(self, tmp_path: Path) -> Outcome:
-        return runs(tmp_path, *TWO_STORIES, START_FEATURE)
+        return runs_ticking(tmp_path, *TWO_STORIES, START_FEATURE)
 
     def test_start_exits_with_zero(self, started: Outcome) -> None:
         assert started.status == 0
@@ -130,7 +93,7 @@ def test_the_story_started_with_a_feature_is_the_first_in_the_order_of_the_queue
     tmp_path: Path,
 ) -> None:
     reorder = ["reorder", "S-0002", "--before", "S-0001"]
-    assert runs(tmp_path, *TWO_STORIES, reorder, START_FEATURE).out == (
+    assert runs_ticking(tmp_path, *TWO_STORIES, reorder, START_FEATURE).out == (
         "started F-0001 with S-0002\n"
     )
 
@@ -141,7 +104,7 @@ class TestTheNextStoryOfAStartedFeatureGivenItsTaskOnceTheFirstIsCompletedStarte
     @pytest.fixture
     def started(self, tmp_path: Path) -> Outcome:
         completed = (*SECOND_WITHOUT_A_TASK, START_FEATURE, *COMPLETE_FIRST)
-        return runs(tmp_path, *completed, TASK_FOR_OTHER, ["start", "S-0002"])
+        return runs_ticking(tmp_path, *completed, TASK_FOR_OTHER, ["start", "S-0002"])
 
     def test_start_names_the_story(self, started: Outcome) -> None:
         assert (started.status, started.out) == (0, "started S-0002\n")
@@ -163,7 +126,7 @@ def test_a_started_feature_whose_last_story_in_backlog_is_removed_stays_in_progr
     tmp_path: Path,
 ) -> None:
     remove = ["remove", "S-0002", "--reason", "not needed"]
-    runs(tmp_path, *SECOND_WITHOUT_A_TASK, START_FEATURE, *COMPLETE_FIRST, remove)
+    runs_ticking(tmp_path, *SECOND_WITHOUT_A_TASK, START_FEATURE, *COMPLETE_FIRST, remove)
     assert fgraph(["status"], tmp_path, LATER).out.splitlines()[:5] == [
         "Backlog (0)",
         "In Progress (1)",
@@ -184,7 +147,7 @@ class TestAFeatureWrittenBeforeItHadAStateThatHoldsACompletedStory:
         reorder = ["reorder", "S-0003", "--before", "S-0002"]
         added = (*TWO_STORIES, ADD_THIRD, TASK_FOR_THIRD, reorder)
         *task_completed, complete_story = COMPLETE_FIRST
-        runs(tmp_path, *added, START_FEATURE, *task_completed)
+        runs_ticking(tmp_path, *added, START_FEATURE, *task_completed)
         write_as_before(tmp_path)
         fgraph(complete_story, tmp_path, LATER)
         return tmp_path
@@ -228,14 +191,14 @@ class TestAFeatureWrittenBeforeItHadAStateThatHoldsACompletedStory:
 def test_the_tasks_and_the_completion_of_a_started_story_take_a_feature_never_started(
     tmp_path: Path,
 ) -> None:
-    runs(tmp_path, *TWO_STORIES, START_FEATURE)
+    runs_ticking(tmp_path, *TWO_STORIES, START_FEATURE)
     write_as_before(tmp_path)
     written = [fgraph(argv, tmp_path, LATER).status for argv in COMPLETE_FIRST]
     assert written == [0, 0, 0]
 
 
 def test_a_feature_start_refused_leaves_the_feature_in_backlog(tmp_path: Path) -> None:
-    runs(tmp_path, ADD_FEATURE, ADD_STORY, ADD_OTHER, TASK_FOR_OTHER, START_FEATURE)
+    runs_ticking(tmp_path, ADD_FEATURE, ADD_STORY, ADD_OTHER, TASK_FOR_OTHER, START_FEATURE)
     assert fgraph(["status"], tmp_path, LATER).out == (
         "Backlog (1)\n  F-0001  [2 W]  a feature title\nIn Progress (0)\nCompleted (0)\n"
     )
@@ -264,5 +227,5 @@ def test_a_feature_start_refused_leaves_the_feature_in_backlog(tmp_path: Path) -
 def test_a_start_refused_exits_with_two_and_names_why(
     argvs: list[list[str]], error: str, tmp_path: Path
 ) -> None:
-    outcome = runs(tmp_path, *argvs)
+    outcome = runs_ticking(tmp_path, *argvs)
     assert (outcome.status, outcome.err.splitlines()[-1]) == (2, f"fgraph: error: {error}")

@@ -12,3 +12,8 @@ filed_during = "S-0218"
 [criterion]
 observed = "with the code of S-0218 T-1144 as left in its worktree, at a terminal 50 columns wide, fgraph status --board prints the 68-character line 'board needs 66 columns, this terminal has 50: listed as status lists' whole, while a frame of fgraph watch --board cuts it with '...' (framed() cuts every line of a frame to the width)"
 expected = "at the same width the reason line reads the same in a frame of fgraph watch --board as in fgraph status --board"
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-07 the developer decided (agree): the reason line of the narrow board is shortened, so a frame 50 columns wide prints it whole."
+noted = 2026-12-07 19:46:52+00:00

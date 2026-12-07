@@ -42,6 +42,14 @@ about = [
     "release",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "The release run, by haiku-u0082 on 2026-12-07: fgraph release --version v0.30.2 printed \"tagged v0.30.2 at dbc2f04b\"; make dist on main at dbc2f04b (HEAD on the tag before and after, tree clean), TMPDIR off /tmp, exited 0 after make check (7428 passed in 1139.30s) and built build/dist/flowgraph-0.30.2-py3-none-any.whl (367679 bytes) and flowgraph-0.30.2.tar.gz (259680 bytes). v0.30.2 holds B-0088, U-0079 and U-0082, and the Spike Q-0007; no tag is pushed."
+noted = 2026-12-07 09:15:34+00:00
+about = [
+    "release",
+]
+
 [[progress]]
 text = "red: exit 1"
 noted = 2026-12-07 08:10:48+00:00

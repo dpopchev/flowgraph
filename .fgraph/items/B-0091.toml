@@ -17,6 +17,11 @@ progress = [
 filed_during = "S-0216"
 amends = "S-0216"
 
+[verified]
+answer = "yes"
+text = "Run on main at b0624820 (after the landing 0e1b2fb0) on 2026-12-07 by subagent haiku-b0091: uv run fgraph --help exited 0 and its menu printed 'remove        remove a work item, a Task or a Feature, kept with its reason, or a term', wrapped after 'its'."
+on = 2026-12-07 18:29:11+00:00
+
 [criterion]
 observed = "after S-0216 landed (c1a0199b), fgraph remove takes a term, its ID argument help and its MCP tool description say so, but the menu summary of remove in fgraph --help still reads 'remove a work item, a Task or a Feature, kept with its reason', asserted by tests/functional/test_command_help.py:183 (found by lane sonnet-s0216)"
 expected = "the menu summary of remove in fgraph --help names a term beside a work item, a Task and a Feature"

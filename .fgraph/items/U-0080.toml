@@ -20,6 +20,11 @@ depends_on = [
     "U-0079",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main by read-only subagent haiku-u0080 on 2026-12-07, the checkout at 717d51c7 at its start and 5520dcfe at its end; between the merge 986109a7 and 5520dcfe only files of .fgraph/ changed (git log --stat, read by the coordinator), so the tree run is that of the merge. make check, TMPDIR outside every work tree: \"7428 passed in 1671.83s (0:27:51)\", \"[DONE] tests passed\", \"[DONE] all checks passed\", make check exit 0. uv run pytest tests/functional --collect-only -q -p no:cacheprovider | grep -c '::' printed 2951. grep -lE '^(def fgraph|def runs|class Outcome)\\b' tests/functional/test_*.py | wc -l printed 130. Nothing tracked changed by the run."
+on = 2026-12-07 11:04:36+00:00
+
 [criterion]
 given = "main, where 169 test files of tests/functional define fgraph, runs or the class Outcome, 39 of them running the command on the files of a record with no git at a time of their own, and tests/functional/command.py holds the plain fgraph, runs and Outcome only"
 when = "make check runs"

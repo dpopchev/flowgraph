@@ -7,13 +7,12 @@ command one second after the one before it.
 """
 
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -27,33 +26,6 @@ BLOCK = ["block", "T-0001", "--reason", "the review is not back", "--waiting-on"
 ADDED = (ADD_FEATURE, ADD_STORY, ADD_TASK, ADD_OTHER)
 BLOCKED = (*ADDED, ["start", "F-0001"], ["start", "T-0001"], BLOCK)
 MARKED = "! F-0001  0/1 W  a feature title\n  waiting on the reviewer: the review is not back"
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
-    """Run the command at that time in cwd, whose record is `.fgraph/`, on the files of it."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: at,
-    )
-    return Outcome(status, "".join(out), "".join(err))
 
 
 def status_after(cwd: Path, *argvs: Sequence[str]) -> Outcome:

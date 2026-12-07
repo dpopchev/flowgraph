@@ -6,14 +6,12 @@ record in a temporary directory, through the file adapters of the package, each 
 second after the one before it.
 """
 
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph, runs_ticking
 
 pytestmark = pytest.mark.functional
 
@@ -37,45 +35,10 @@ FIRST_READY = (
 COMPLETE_FIRST = ["complete", "S-0001", "--commit", "def5678"]
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
-    """Run the command at that time in cwd, whose record is `.fgraph/`, on the files of it."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: at,
-    )
-    return Outcome(status, "".join(out), "".join(err))
-
-
-def runs(cwd: Path, *argvs: Sequence[str]) -> Outcome:
-    """Run each command in cwd a second after the last; the outcome of the last."""
-    outcomes = [
-        fgraph(argv, cwd, START + timedelta(seconds=seconds)) for seconds, argv in enumerate(argvs)
-    ]
-    return outcomes[-1]
-
-
 class TestTheFirstStoryOfAStartedFeatureCompletedWhileTheSecondIsInBacklog:
     @pytest.fixture
     def completed(self, tmp_path: Path) -> Outcome:
-        return runs(tmp_path, *TWO_STORIES, *FIRST_READY, COMPLETE_FIRST)
+        return runs_ticking(tmp_path, *TWO_STORIES, *FIRST_READY, COMPLETE_FIRST)
 
     def test_complete_names_the_second_story_started_on_a_line_after_the_completion(
         self, completed: Outcome
@@ -108,7 +71,7 @@ def test_the_story_a_completion_starts_is_the_first_in_backlog_in_the_order_of_t
 ) -> None:
     reorder = ["reorder", "S-0003", "--before", "S-0002"]
     added = (*TWO_STORIES, ADD_THIRD, TASK_FOR_THIRD, reorder)
-    assert runs(tmp_path, *added, *FIRST_READY, COMPLETE_FIRST).out == (
+    assert runs_ticking(tmp_path, *added, *FIRST_READY, COMPLETE_FIRST).out == (
         "completed S-0001 at def5678\nstarted S-0003\n"
     )
 
@@ -116,7 +79,7 @@ def test_the_story_a_completion_starts_is_the_first_in_backlog_in_the_order_of_t
 class TestTheFirstStoryOfAStartedFeatureCompletedWhileTheSecondHasNoTask:
     @pytest.fixture
     def completed(self, tmp_path: Path) -> Outcome:
-        return runs(tmp_path, *SECOND_WITHOUT_A_TASK, *FIRST_READY, COMPLETE_FIRST)
+        return runs_ticking(tmp_path, *SECOND_WITHOUT_A_TASK, *FIRST_READY, COMPLETE_FIRST)
 
     def test_complete_names_the_second_story_not_started_and_why(self, completed: Outcome) -> None:
         assert (completed.status, completed.out) == (

@@ -3,13 +3,12 @@
 Run end to end on a record in a temporary directory, through run() of the package.
 """
 
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -68,47 +67,22 @@ SPIKE = [
 SPIKE_DECIDED_LINE = "2026-01-05 UTC  decision  Q-0001  yes: one file per item (answer yes)\n"
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: list[str], cwd: Path, day: int = 1) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on the files of that record."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    try:
-        status = run(
-            argv,
-            cwd,
-            Path.is_dir,
-            out.append,
-            err.append,
-            open_store=open_files,
-            open_git=lambda _: None,
-            now=lambda: datetime(2026, 1, day, tzinfo=UTC),
-        )
-    except SystemExit as refused:  # argparse refuses an option it does not know, before the run
-        status = int(str(refused.code))
-    return Outcome(status, "".join(out), "".join(err))
+def on_day(argv: list[str], cwd: Path, day: int = 1) -> Outcome:
+    """Run the command in cwd on the files of its record, on that day of January 2026."""
+    return fgraph(argv, cwd, datetime(2026, 1, day, tzinfo=UTC))
 
 
 def record(cwd: Path, script: list[tuple[int, list[str]]]) -> None:
     """Run each command of the script on its day in cwd."""
     for day, argv in script:
-        fgraph(argv, cwd, day)
+        on_day(argv, cwd, day)
 
 
 class TestALiveListOfARecordWithAStandingOpenAndSupersededLine:
     @pytest.fixture
     def live(self, tmp_path: Path) -> Outcome:
         record(tmp_path, RECORD)
-        return fgraph(["knowledge", "--live"], tmp_path)
+        return on_day(["knowledge", "--live"], tmp_path)
 
     def test_live_exits_with_zero(self, live: Outcome) -> None:
         assert live.status == 0
@@ -120,19 +94,19 @@ class TestALiveListOfARecordWithAStandingOpenAndSupersededLine:
 class TestALineWithNoMarkIsLiveUntilALaterLineSupersedesIt:
     def test_live_lists_the_bare_line(self, tmp_path: Path) -> None:
         record(tmp_path, RECORD[:2])
-        assert fgraph(["knowledge", "--live"], tmp_path).out == BARE_LINE
+        assert on_day(["knowledge", "--live"], tmp_path).out == BARE_LINE
 
 
 class TestALiveListNarrowedToFindings:
     def test_live_of_the_finding_kind_lists_the_open_finding_alone(self, tmp_path: Path) -> None:
         record(tmp_path, RECORD)
-        assert fgraph(["knowledge", "--live", "--kind", "finding"], tmp_path).out == OPEN_LINE
+        assert on_day(["knowledge", "--live", "--kind", "finding"], tmp_path).out == OPEN_LINE
 
 
 class TestALineOfAnotherItemSupersedingALiveLine:
     def test_live_lists_the_decision_that_supersedes_the_open_finding(self, tmp_path: Path) -> None:
         record(tmp_path, [*RECORD, FEATURE, FEATURE_SUPERSEDES])
-        assert fgraph(["knowledge", "--live"], tmp_path).out == (
+        assert on_day(["knowledge", "--live"], tmp_path).out == (
             "2026-01-05 UTC  decision  F-0001#1  the queue is one file\n" + STANDING_LINE
         )
 
@@ -140,7 +114,7 @@ class TestALineOfAnotherItemSupersedingALiveLine:
 class TestASupersededLineStaysSupersededWhenItsSupersederIsSuperseded:
     def test_live_holds_neither_the_bare_nor_the_standing_line(self, tmp_path: Path) -> None:
         record(tmp_path, [*RECORD, SECOND_SUPERSEDE])
-        live = fgraph(["knowledge", "--live"], tmp_path)
+        live = on_day(["knowledge", "--live"], tmp_path)
         assert (BARE_LINE in live.out, STANDING_LINE in live.out, live.status) == (
             False,
             False,
@@ -153,29 +127,29 @@ class TestTheDecisionOfACompletedSpikeIsAlwaysLive:
         self, tmp_path: Path
     ) -> None:
         record(tmp_path, [*RECORD, *SPIKE])
-        live = fgraph(["knowledge", "--live", "--kind", "decision"], tmp_path)
+        live = on_day(["knowledge", "--live", "--kind", "decision"], tmp_path)
         assert live.out == SPIKE_DECIDED_LINE + STANDING_LINE
 
 
 class TestARecordWithNoLiveLineSaysSo:
     def test_live_of_a_record_of_the_story_alone_says_none(self, tmp_path: Path) -> None:
         record(tmp_path, [STORY])
-        live = fgraph(["knowledge", "--live"], tmp_path)
+        live = on_day(["knowledge", "--live"], tmp_path)
         assert (live.status, live.out) == (0, "no live knowledge lines in the record\n")
 
     def test_live_of_a_kind_with_no_live_line_says_so(self, tmp_path: Path) -> None:
         record(tmp_path, RECORD)
-        live = fgraph(["knowledge", "--live", "--kind", "deviation"], tmp_path)
+        live = on_day(["knowledge", "--live", "--kind", "deviation"], tmp_path)
         assert live.out == "no live deviation lines in the record\n"
 
 
 class TestTheListWithoutLiveStillListsEveryLine:
     def test_knowledge_lists_all_three_lines(self, tmp_path: Path) -> None:
         record(tmp_path, RECORD)
-        assert fgraph(["knowledge"], tmp_path).out == OPEN_LINE + STANDING_LINE + BARE_LINE
+        assert on_day(["knowledge"], tmp_path).out == OPEN_LINE + STANDING_LINE + BARE_LINE
 
     def test_knowledge_of_the_deviation_kind_says_none(self, tmp_path: Path) -> None:
         record(tmp_path, RECORD)
-        assert fgraph(["knowledge", "--kind", "deviation"], tmp_path).out == (
+        assert on_day(["knowledge", "--kind", "deviation"], tmp_path).out == (
             "no deviation lines in the record\n"
         )

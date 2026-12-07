@@ -2,7 +2,7 @@
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import TypedDict, Unpack
 
@@ -50,18 +50,23 @@ class Effects(TypedDict, total=False):
 
 
 def fgraph(
-    argv: Sequence[str], cwd: Path, *, record: bool = True, **effects: Unpack[Effects]
+    argv: Sequence[str],
+    cwd: Path,
+    at: datetime = NOW,
+    *,
+    record: bool = True,
+    **effects: Unpack[Effects],
 ) -> Outcome:
-    """Run the command in cwd on the files of its record `.fgraph/`, made unless record is false.
+    """Run the command in cwd at a time on the files of its record, made unless record is false.
 
-    run() is given the files of the record, no git and the time NOW, each replaced by the effect
+    run() is given the files of the record, no git and the time at, each replaced by the effect
     of that name when one is given; a SystemExit of run() is read as its status.
     """
     if record:
         (cwd / ".fgraph").mkdir(exist_ok=True)
     out: list[str] = []
     err: list[str] = []
-    given: Effects = {"open_store": open_files, "open_git": lambda _: None, "now": lambda: NOW}
+    given: Effects = {"open_store": open_files, "open_git": lambda _: None, "now": lambda: at}
     given.update(effects)
     try:
         status = run(argv, cwd, Path.is_dir, out.append, err.append, **given)
@@ -73,4 +78,13 @@ def fgraph(
 def runs(cwd: Path, *argvs: Sequence[str], **effects: Unpack[Effects]) -> Outcome:
     """Run each command in cwd in turn, each given the effects; the outcome of the last."""
     outcomes = [fgraph(argv, cwd, **effects) for argv in argvs]
+    return outcomes[-1]
+
+
+def runs_ticking(cwd: Path, *argvs: Sequence[str], **effects: Unpack[Effects]) -> Outcome:
+    """Run each command in cwd a second after the last, from NOW; the outcome of the last."""
+    outcomes = [
+        fgraph(argv, cwd, NOW + timedelta(seconds=seconds), **effects)
+        for seconds, argv in enumerate(argvs)
+    ]
     return outcomes[-1]

@@ -9,13 +9,12 @@ each command one second after the one before it.
 
 import json
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -69,39 +68,16 @@ def head(cwd: Path) -> str:
     return f"0/5 W  2026-01-01 00:00:05+00:00\nrecord: {cwd / '.fgraph'}\n"
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
-    """Run the command at that time in cwd, whose record is `.fgraph/`, on the files of it."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: at,
-        wait=lambda _: None,
-    )
-    return Outcome(status, "".join(out), "".join(err))
+def unwaiting(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
+    """Run the command at that time in cwd, a watch that never waits."""
+    return fgraph(argv, cwd, at, wait=lambda _: None)
 
 
 def after(cwd: Path, argvs: Sequence[Sequence[str]], last: Sequence[str]) -> Outcome:
     """Run each command in cwd a second after the one before, then the last; its outcome."""
     for seconds, argv in enumerate(argvs):
-        fgraph(argv, cwd, START + timedelta(seconds=seconds))
-    return fgraph(last, cwd, START + timedelta(seconds=len(argvs)))
+        unwaiting(argv, cwd, START + timedelta(seconds=seconds))
+    return unwaiting(last, cwd, START + timedelta(seconds=len(argvs)))
 
 
 def pair(listed: Outcome) -> tuple[int, str]:

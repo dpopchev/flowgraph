@@ -8,14 +8,13 @@ each command one second after the one before it.
 
 import json
 from collections.abc import Iterable, Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph, runs_ticking
 
 pytestmark = pytest.mark.functional
 
@@ -38,41 +37,6 @@ REMOVED = (*RECORD, DROP_WAITING, DROP_STARTED)
 LAST_DONE = (["start", "T-0003"], ["complete", "T-0003"])
 STORY_DONE = ["complete", "S-0001"]
 BLOCK_STORY = ["block", "S-0001", "--reason", "no key", "--waiting-on", "developer"]
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
-    """Run the command at that time in cwd, whose record is `.fgraph/`, on the files of it."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: at,
-    )
-    return Outcome(status, "".join(out), "".join(err))
-
-
-def runs(cwd: Path, *argvs: Sequence[str]) -> Outcome:
-    """Run each command in cwd a second after the last; the outcome of the last."""
-    outcomes = [
-        fgraph(argv, cwd, START + timedelta(seconds=seconds)) for seconds, argv in enumerate(argvs)
-    ]
-    return outcomes[-1]
 
 
 def item(cwd: Path, id_: str) -> dict[str, Any]:
@@ -112,19 +76,19 @@ HELD = [
 
 
 def test_the_remove_of_a_task_in_backlog_names_it_and_its_story(tmp_path: Path) -> None:
-    outcome = runs(tmp_path, *RECORD, DROP_WAITING)
+    outcome = runs_ticking(tmp_path, *RECORD, DROP_WAITING)
     assert (outcome.status, outcome.out) == (0, "removed T-0002 of S-0001\n")
 
 
 def test_the_remove_of_the_started_task_names_it_and_its_story(tmp_path: Path) -> None:
-    outcome = runs(tmp_path, *RECORD, DROP_WAITING, DROP_STARTED)
+    outcome = runs_ticking(tmp_path, *RECORD, DROP_WAITING, DROP_STARTED)
     assert (outcome.status, outcome.out) == (0, "removed T-0001 of S-0001\n")
 
 
 class TestATaskInBacklogAndTheStartedOneRemoved:
     @pytest.fixture
     def removed(self, tmp_path: Path) -> Outcome:
-        return runs(tmp_path, *REMOVED)
+        return runs_ticking(tmp_path, *REMOVED)
 
     def test_status_lists_the_story_at_none_of_one_task_and_no_task_under_it(
         self, removed: Outcome, tmp_path: Path
@@ -162,7 +126,7 @@ class TestATaskInBacklogAndTheStartedOneRemoved:
 class TestTheTaskLeftCompleted:
     @pytest.fixture
     def done(self, tmp_path: Path) -> Outcome:
-        return runs(tmp_path, *REMOVED, *LAST_DONE)
+        return runs_ticking(tmp_path, *REMOVED, *LAST_DONE)
 
     def test_status_lists_the_story_marked_for_review_at_one_of_one_task(
         self, done: Outcome, tmp_path: Path
@@ -171,13 +135,13 @@ class TestTheTaskLeftCompleted:
         assert "@ S-0001  1/1 T  a title" in lines
 
     def test_the_story_completes(self, done: Outcome, tmp_path: Path) -> None:
-        outcome = runs(tmp_path, STORY_DONE)
+        outcome = runs_ticking(tmp_path, STORY_DONE)
         assert (outcome.status, outcome.out) == (0, "completed S-0001\n")
 
     def test_show_lists_the_tasks_of_the_completed_story_removed_removed_and_completed(
         self, done: Outcome, tmp_path: Path
     ) -> None:
-        runs(tmp_path, STORY_DONE)
+        runs_ticking(tmp_path, STORY_DONE)
         lines = fgraph(["show", "S-0001"], tmp_path, LATER).out.splitlines()
         assert [line for line in lines if line.startswith("    bucket")] == [
             "    bucket           removed",
@@ -189,7 +153,7 @@ class TestTheTaskLeftCompleted:
 class TestEveryTaskRemoved:
     @pytest.fixture
     def emptied(self, tmp_path: Path) -> Outcome:
-        return runs(tmp_path, *REMOVED, DROP_LAST)
+        return runs_ticking(tmp_path, *REMOVED, DROP_LAST)
 
     def test_status_lists_the_story_at_none_of_none_unmarked(
         self, emptied: Outcome, tmp_path: Path
@@ -198,13 +162,13 @@ class TestEveryTaskRemoved:
         assert "  S-0001  0/0 T  a title" in lines
 
     def test_the_story_completes(self, emptied: Outcome, tmp_path: Path) -> None:
-        outcome = runs(tmp_path, STORY_DONE)
+        outcome = runs_ticking(tmp_path, STORY_DONE)
         assert (outcome.status, outcome.out) == (0, "completed S-0001\n")
 
 
 def test_a_blocked_task_is_removed_as_a_started_one(tmp_path: Path) -> None:
     block = ["block", "T-0001", "--reason", "no key", "--waiting-on", "developer"]
-    outcome = runs(tmp_path, *RECORD, block, ["remove", "T-0001", "--reason", "a reason"])
+    outcome = runs_ticking(tmp_path, *RECORD, block, ["remove", "T-0001", "--reason", "a reason"])
     assert (outcome.status, outcome.out) == (0, "removed T-0001 of S-0001\n")
 
 
@@ -268,7 +232,7 @@ def dropped(task_id: str) -> list[str]:
 def test_a_refusal_exits_with_two_and_names_why(
     argvs: list[list[str]], error: str, tmp_path: Path
 ) -> None:
-    outcome = runs(tmp_path, *argvs)
+    outcome = runs_ticking(tmp_path, *argvs)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (2, [f"fgraph: error: {error}"])
 
 
@@ -286,5 +250,5 @@ def test_a_refusal_exits_with_two_and_names_why(
 def test_a_guard_refused_today_exits_with_two_and_names_why(
     argvs: list[list[str]], error: str, tmp_path: Path
 ) -> None:
-    outcome = runs(tmp_path, *argvs)
+    outcome = runs_ticking(tmp_path, *argvs)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (2, [f"fgraph: error: {error}"])

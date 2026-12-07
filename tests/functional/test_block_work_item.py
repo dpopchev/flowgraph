@@ -7,15 +7,13 @@ the one before it.
 """
 
 import json
-from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from tests.functional.command import Outcome, fgraph, runs_ticking
 
 pytestmark = pytest.mark.functional
 
@@ -33,41 +31,6 @@ TASK_DONE = (START_TASK, ["complete", "T-0001", "--commit", "abc1234"])
 MARKED = "! S-0001  0/1 T  a title\n  waiting on developer: no key"
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
-    """Run the command at that time in cwd, whose record is `.fgraph/`, on the files of it."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_files,
-        open_git=lambda _: None,
-        now=lambda: at,
-    )
-    return Outcome(status, "".join(out), "".join(err))
-
-
-def runs(cwd: Path, *argvs: Sequence[str]) -> Outcome:
-    """Run each command in cwd a second after the last; the outcome of the last."""
-    outcomes = [
-        fgraph(argv, cwd, START + timedelta(seconds=seconds)) for seconds, argv in enumerate(argvs)
-    ]
-    return outcomes[-1]
-
-
 def item(cwd: Path, id_: str) -> dict[str, Any]:
     """The item of that id in the JSON of `fgraph status`, found in any bucket of it."""
     document = json.loads(fgraph(["status", "--format", "json"], cwd, LATER).out)
@@ -77,7 +40,7 @@ def item(cwd: Path, id_: str) -> dict[str, Any]:
 class TestAStartedStoryBlocked:
     @pytest.fixture
     def blocked(self, tmp_path: Path) -> Outcome:
-        return runs(tmp_path, *STARTED, BLOCK)
+        return runs_ticking(tmp_path, *STARTED, BLOCK)
 
     def test_block_exits_with_zero(self, blocked: Outcome) -> None:
         assert blocked.status == 0
@@ -118,7 +81,7 @@ class TestAStartedStoryBlocked:
         )
 
     def test_its_started_task_is_listed_right_under_it(self, tmp_path: Path) -> None:
-        runs(tmp_path, *STARTED, START_TASK, BLOCK)
+        runs_ticking(tmp_path, *STARTED, START_TASK, BLOCK)
         assert fgraph(["status"], tmp_path, LATER).out.splitlines()[2:5] == [
             *MARKED.splitlines(),
             "    => T-0001  a task title",
@@ -128,7 +91,7 @@ class TestAStartedStoryBlocked:
 class TestABlockedStoryUnblocked:
     @pytest.fixture
     def unblocked(self, tmp_path: Path) -> Outcome:
-        return runs(tmp_path, *STARTED, BLOCK, UNBLOCK)
+        return runs_ticking(tmp_path, *STARTED, BLOCK, UNBLOCK)
 
     def test_unblock_exits_with_zero(self, unblocked: Outcome) -> None:
         assert unblocked.status == 0
@@ -170,7 +133,7 @@ class TestABlockedStoryUnblocked:
 )
 def test_a_work_item_of_another_kind_is_blocked(added: list[str], id_: str, tmp_path: Path) -> None:
     task = ["add", "task", "a task title", "--parent", id_, "--output", "an output"]
-    blocked = runs(
+    blocked = runs_ticking(
         tmp_path,
         added,
         task,
@@ -181,7 +144,7 @@ def test_a_work_item_of_another_kind_is_blocked(added: list[str], id_: str, tmp_
 
 
 def test_a_feature_is_marked_by_its_blocked_story(tmp_path: Path) -> None:
-    runs(
+    runs_ticking(
         tmp_path,
         ["add", "feature", "a feature title", "--criterion", "a criterion"],
         [*ADD_STORY, "--parent", "F-0001"],
@@ -198,7 +161,7 @@ def test_a_feature_is_marked_by_its_blocked_story(tmp_path: Path) -> None:
 
 
 def test_the_block_of_a_started_task_still_names_its_work_item(tmp_path: Path) -> None:
-    blocked = runs(
+    blocked = runs_ticking(
         tmp_path,
         *STARTED,
         START_TASK,
@@ -272,5 +235,5 @@ def test_the_block_of_a_started_task_still_names_its_work_item(tmp_path: Path) -
 def test_a_block_or_an_unblock_refused_exits_with_two_and_names_why(
     argvs: list[list[str]], error: str, tmp_path: Path
 ) -> None:
-    outcome = runs(tmp_path, *argvs)
+    outcome = runs_ticking(tmp_path, *argvs)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (2, [f"fgraph: error: {error}"])

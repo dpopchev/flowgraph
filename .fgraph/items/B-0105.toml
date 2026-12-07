@@ -1,0 +1,12 @@
+id = "B-0105"
+state = "backlog"
+title = "Cut the files of the work tree of a bare repository that fgraph scope answers as in no work tree from every one to none"
+description = "From the inbox note 2026-12-07-claude-fgraph-bare-repo.md, sent by the coordinator session of ~/.claude on 2026-12-07 from the drafting of its B-0096 (the scope hook of ~/.claude on the same kind of repository); reported by its drafter in a throwaway bare repository, not re-run by that coordinator nor by this one. System: fgraph run by a lane in a dotfiles repository (the git dir beside the home folder, the home folder as the work tree), every fgraph command run with GIT_DIR and GIT_WORK_TREE exported; two commands of the lane loop do not read the work tree of such a repository -- this one and fgraph brief ID --not-named, filed beside it. Output wanted: the scope of a file under the work tree of a bare repository, read by a lane before a write. Constraint: fgraph may read GIT_DIR and GIT_WORK_TREE; git worktree list --porcelain of a bare repository names the git dir, not the work tree. Example: GIT_DIR=/home/me/.dotfiles.cfg GIT_WORK_TREE=/home/me, record /home/me/.records/.fgraph, development.mode = trunk, T-0001 of S-0001 started, its description names .tmux/scripts/a.sh, then fgraph scope /home/me/.tmux/scripts/a.sh. Data: none. Its Tasks are written when it is ordered."
+about = [
+    "worktree",
+]
+created = 2026-12-07 12:05:34+00:00
+
+[criterion]
+observed = "in a repository that is a bare git dir with a separate work tree, GIT_DIR and GIT_WORK_TREE exported, its record found through git config fgraph.record, in development.mode = trunk, with a started Task that names FILE: fgraph scope FILE exits 1 with 'is in no work tree of the repository'"
+expected = "fgraph scope FILE prints the scope of the file as in an ordinary checkout -- the line an ordinary checkout prints for a file its started Task names, exit 0; the answers for an ordinary checkout stay as they are"

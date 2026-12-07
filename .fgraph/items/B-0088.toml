@@ -17,13 +17,15 @@ expected = "a pytester session of the suite takes its own directory as rootdir a
 
 [[tasks]]
 id = "T-1198"
-state = "started"
+state = "completed"
 title = "Give each inner pytest session a config file of its own -> the five pass with TMPDIR inside the checkout"
 description = "Two files changed: tests/test_conftest.py (run) and tests/test_conftest_temporary.py (run, full_run). Each helper writes an ini file of its own, pytester.makeini(\"[pytest]\\n\"), before it runs the inner session; without one pytest climbs to the pyproject.toml of the checkout when TMPDIR lies inside it. No test is added, removed or renamed: the five tests B-0088 names are the red, seen failing by the check before the first edit. If one still fails with the ini file in place, stop and say which and what it printed: the cause is then another. Out of bounds: every other file."
 check = "mkdir -p local/tmp/b0088 && TMPDIR=\"$PWD/local/tmp/b0088\" uv run pytest tests/test_conftest.py tests/test_conftest_temporary.py -q -p no:cacheprovider"
 expected_output = "changed: run of tests/test_conftest.py, run and full_run of tests/test_conftest_temporary.py each call pytester.makeini(\"[pytest]\\n\") before the inner session runs, so it takes its own directory as rootdir and no configfile of the checkout; every test of the two files passes with TMPDIR inside the checkout"
 created = 2026-12-07 07:13:17+00:00
 started = 2026-12-07 07:14:01+00:00
+completed = 2026-12-07 07:35:05+00:00
+commit = "7a2eb193557522f8c1b27c0358d0886f1ee9c7f1"
 
 [[progress]]
 text = "red: exit 1 -- 5 failed, 9 passed: test_conftest.py::test_report_lists_the_slowest_first, test_row_names_the_module_and_the_test, test_test_in_a_class_is_named_with_its_class, test_a_run_overwrites_the_report; test_conftest_temporary.py::test_another_oserror_fails_its_test_and_runs_the_next"

@@ -52,6 +52,7 @@ def locks(root: Path) -> dict[str, bool]:
 
 
 def run(pytester: pytest.Pytester) -> pytest.RunResult:
+    pytester.makeini("[pytest]\n")
     pytester.makeconftest(CONFTEST)
     pytester.makepyfile(test_sample=TAKES_TMP_PATH)
     return pytester.runpytest_inprocess()  # runpytest would pass --basetemp, which keeps no run
@@ -108,6 +109,7 @@ def test_second():
 
 
 def full_run(pytester: pytest.Pytester, source: str) -> pytest.RunResult:
+    pytester.makeini("[pytest]\n")
     pytester.makeconftest(CONFTEST)
     pytester.makepyfile(test_sample=source)
     return pytester.runpytest_inprocess("-v")

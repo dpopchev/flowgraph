@@ -11,3 +11,8 @@ filed_during = "U-0079"
 [criterion]
 observed = "lane opus-u0079 reported on 2026-12-07 that mcp__fgraph__commit and mcp__fgraph__complete run the check of a Task with the environment of the MCP server, where the lane can set no TMPDIR; the checks of T-1192 and T-1193 run the functional suite, so it ran both moves through the CLI with TMPDIR set beside the worktree instead"
 expected = "a lane can give the check that commit and complete run through the MCP tools a TMPDIR outside every work tree and outside /tmp, as the lane rule asks of a suite run, or the tools say that the CLI is the way"
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-07 the developer decided (agree): B-0093, B-0095 and B-0104 are reproduced first, when ordered; one that does not reproduce is removed."
+noted = 2026-12-07 19:46:45+00:00

@@ -18,7 +18,7 @@ filed_during = "S-0202"
 [criterion]
 given = "main after S-0202, whose guard test_the_first_line_is_the_heading_of_the_backlog checks only that the first line is not empty and not indented"
 when = "the developer runs uv run pytest tests/functional/test_status_more_lines.py"
-then = "the guard still passes and holds the first line of status and of a frame to start with 'Backlog (', so a heading that loses its word fails it"
+then = "the guard still passes and holds the first line of status, and a line of a frame, to start with 'Backlog (', so a heading that loses its word fails it"
 
 [[tasks]]
 id = "T-1180"
@@ -32,3 +32,8 @@ started = 2026-12-07 19:45:33+00:00
 since = 2026-12-07 19:46:04+00:00
 reason = "The assumption fails for the watch frame: `fgraph watch --count 1` prints the progress line first, `0/5 W  2026-01-01 00:00:00+00:00`, so its first line does not start with \"Backlog (\". The status case passes. The assert was not weakened, src/ and the check were not changed. The edit was reverted. Needs a decision on whether the frame's Backlog heading is the line to guard instead (a check edit on the frozen check)."
 waiting_on = "coordinator"
+
+[[knowledge]]
+kind = "deviation"
+text = "The developer decided on 2026-12-07 (reword): the Then holds the first line of status and any one line of a frame to start with 'Backlog (', in place of the first line of both, since the first line of a frame is its progress and its time, as the red of T-1180 showed"
+noted = 2026-12-07 20:01:01+00:00

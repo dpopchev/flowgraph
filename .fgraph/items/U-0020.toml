@@ -1,5 +1,5 @@
 id = "U-0020"
-state = "started"
+state = "completed"
 title = "Cut the functional tests that each define their own fgraph, runs and Outcome from every one to none, taken from one shared module"
 description = "Found during T-0330 of U-0016 on 2026-11-23, under the burn of the goal; filed at the end of the queue and not burned. The suite had no way to share code between test files until tests/functional/completed_story.py: from tests.functional.completed_story import works under uv run pytest and make check, since pytest puts the rootdir on the path. Each functional test still copies the helper that runs the command on a record in tmp_path and the dataclass of what the run left. Beside it: about 20 files spell the steps of a completed work item apart, with an assertion, a block or another work item between them, and were left as they are by U-0016. Its Tasks are written when it is ordered."
 parent = "F-0045"
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-11-22 22:27:05+00:00
 started = 2026-12-07 12:04:15+00:00
+completed = 2026-12-07 13:56:58+00:00
 agent = "sonnet-u0020"
+commit = "69171a6b"
 progress = [
     { text = "red: exit 1", noted = 2026-12-07 12:05:29+00:00, task = "T-0873" },
     { text = "red: exit 1", noted = 2026-12-07 12:38:22+00:00, task = "T-0874" },

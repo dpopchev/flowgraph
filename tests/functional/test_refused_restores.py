@@ -13,9 +13,9 @@ from flowgraph.cli import open_files
 from flowgraph.store.store import Store
 from flowgraph.work_item import WorkItemState
 from flowgraph.work_item.errors import WorkItemMismatchError
+from tests.functional.command import fgraph
 
 from .test_supersedes_cycle import files_of
-from .test_write_refused import fgraph
 
 pytestmark = pytest.mark.functional
 
@@ -61,5 +61,5 @@ def open_refusing_second_save(record: Path) -> Store:
 
 def test_a_refused_command_leaves_every_file_as_it_was(record: Path) -> None:
     held = files_of(record / ".fgraph")
-    outcome = fgraph(["complete", "S-0001"], record, open_refusing_second_save)
+    outcome = fgraph(["complete", "S-0001"], record, open_store=open_refusing_second_save)
     assert (outcome.status, files_of(record / ".fgraph")) == (2, held)

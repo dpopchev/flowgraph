@@ -6,13 +6,13 @@ is replaced in the store run() takes, since no record makes a write read back di
 """
 
 from collections.abc import Callable
-from dataclasses import dataclass, replace
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from flowgraph.cli import open_files
 from flowgraph.feature.file import FeatureMismatchError, feature_file
 from flowgraph.parent import make_feature_id
 from flowgraph.store.queue_file import QUEUE, QueueMismatchError
@@ -21,37 +21,20 @@ from flowgraph.story import make_story_id
 from flowgraph.term.model import TermMismatchError, term_file
 from flowgraph.work_item.errors import WorkItemMismatchError
 from flowgraph.work_item.file import work_item_path
+from tests.functional.command import Outcome
+from tests.functional.command import fgraph as run_command
 
 pytestmark = pytest.mark.functional
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 
 
-@dataclass(frozen=True)
-class Outcome:
-    """What one run of the command left: its exit status, its output and its error output."""
-
-    status: int
-    out: str
-    err: str
-
-
-def fgraph(argv: list[str], cwd: Path, open_store: OpenStore = open_files) -> Outcome:
+def on_store(argv: list[str], cwd: Path, open_store: OpenStore = open_files) -> Outcome:
     """Run the command in cwd, whose record is `.fgraph/`, on the store open_store gives."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    out: list[str] = []
-    err: list[str] = []
-    status = run(
-        argv,
-        cwd,
-        Path.is_dir,
-        out.append,
-        err.append,
-        open_store=open_store,
-        open_git=lambda _: None,
-        now=lambda: NOW,
-    )
-    return Outcome(status, "".join(out), "".join(err))
+    return run_command(argv, cwd, open_store=open_store)
+
+
+fgraph = on_store  # test_refused_restores imports this name, and its callers are not changed here
 
 
 def refusing(error: Exception) -> Callable[..., None]:
@@ -102,7 +85,7 @@ def record(tmp_path: Path) -> Path:
         ["add", "story", "a title", "--given", "a", "--when", "b", "--then", "c"],
         ["add", "term", "gate", "--means", "a check"],
     ):
-        assert fgraph(argv, tmp_path).status == 0
+        assert on_store(argv, tmp_path).status == 0
     return tmp_path
 
 
@@ -147,11 +130,11 @@ IDS = ["work-item", "feature", "term", "queue"]
 @pytest.mark.parametrize("index", range(4), ids=IDS)
 def test_the_command_run_on_the_files_alone_exits_with_zero(index: int, record: Path) -> None:
     argv = cases(record)[index][0]
-    assert fgraph(argv, record).status == 0
+    assert on_store(argv, record).status == 0
 
 
 @pytest.mark.parametrize("index", range(4), ids=IDS)
 def test_a_write_read_back_different_exits_with_two_and_one_line(index: int, record: Path) -> None:
     argv, open_store, line = cases(record)[index]
-    outcome = fgraph(argv, record, open_store)
+    outcome = on_store(argv, record, open_store)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (2, [f"fgraph: error: {line}"])

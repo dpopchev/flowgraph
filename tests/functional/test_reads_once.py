@@ -10,30 +10,16 @@ from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_files, run
+from flowgraph.cli import open_files
 from flowgraph.store.store import FindKindRows, FindWorkItemDetail, OpenStore, Store
 from flowgraph.work_item.id import Kind, WorkItemId
 from flowgraph.work_item.views import WorkItemDetail, WorkItemRow
+from tests.functional.command import fgraph
 
 pytestmark = pytest.mark.functional
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
-
-
-def fgraph(argv: list[str], cwd: Path, open_store: OpenStore = open_files) -> int:
-    """Run the command in cwd, whose record is `.fgraph/`, and return its exit status."""
-    (cwd / ".fgraph").mkdir(exist_ok=True)
-    return run(
-        argv,
-        cwd,
-        Path.is_dir,
-        lambda _: None,
-        lambda _: None,
-        open_store=open_store,
-        open_git=lambda _: None,
-        now=lambda: NOW,
-    )
 
 
 def counted(counts: dict[str, int]) -> OpenStore:
@@ -72,7 +58,7 @@ def reads(cwd: Path, features: int) -> dict[str, int]:
     cwd.mkdir(parents=True, exist_ok=True)
     build(cwd, features)
     counts = {"rows": 0, "detail": 0}
-    fgraph(["status"], cwd, counted(counts))
+    fgraph(["status"], cwd, open_store=counted(counts))
     return counts
 
 
@@ -86,4 +72,4 @@ def test_status_reads_the_detail_of_a_work_item_once(tmp_path: Path) -> None:
 
 def test_status_exits_with_zero_on_a_record_of_three_features(tmp_path: Path) -> None:
     build(tmp_path, 3)
-    assert fgraph(["status"], tmp_path) == 0
+    assert fgraph(["status"], tmp_path).status == 0

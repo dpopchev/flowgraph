@@ -65,6 +65,18 @@ kind = "finding"
 text = "Read by the coordinator on 2026-12-05 from the block of lane haiku-u0060: the locating grep of T-1073 (flowgraph.development import ... | grep -E 'Slug|slug') prints 12 lines on main, not 11; the twelfth is src/flowgraph/parser/checks.py:13 'from flowgraph.development import RunGate, check_slug_branched', a match on the word slug inside check_slug_branched, which is none of the four slug names. The check of T-1073 greps Slug|make_slug|slug_of_title and does not match that line, so checks.py is no importer of the re-export and is not changed; the scope of T-1073 stands as written."
 noted = 2026-12-05 07:28:16+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Flaky test, seen once, to watch for a second time: on 2026-12-05, with three make check runs on the machine at once, TestALandingThroughAPullRequest::test_the_branch_and_its_worktree_stay errored at setup, in the fixture ready of tests/functional/test_land_pull_request.py, with FileNotFoundError for project.worktrees/S-0001-raise-the-stories-fgraph/work.txt; the file alone and the rerun of the gate passed, and on 2026-12-07 seven runs at b30a8e8f, four of them in parallel, all passed. Cause not known; suspected, not confirmed: ready ignores the outcome of fgraph start, so a start that fails under load leaves no worktree. When it is seen again, do not only rerun: a lane keeps the error as printed, the date and what else ran on the machine in its hand-back, and the coordinator files a Bug from it that names this line. Kept on the word of the developer of 2026-12-07 in place of the removed B-0092."
+noted = 2026-12-07 13:02:26+00:00
+mark = "standing"
+about = [
+    "landing",
+]
+governs = [
+    "tests/functional/test_land_pull_request.py",
+]
+
 [[progress]]
 text = "red: exit 1"
 noted = 2026-12-05 07:28:31+00:00

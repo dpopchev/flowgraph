@@ -27,7 +27,9 @@ turns the commits of the record off, and once it turns the development on,
 starting a work item also checks out its branch in a worktree of its own,
 completing an item names the commit that holds its work, and `fgraph land`
 lands it. `fgraph release` tags `main` with its next `v*` version, from the
-work completed since the last one. `fgraph config` shows the configuration
+work completed since the last one; with `delivery.bump` set to a command that
+takes `{version}`, it runs the command and commits what it changed first, so
+the tag sits on the commit that names the version. `fgraph config` shows the configuration
 and sets a key of it. A work item, and a Feature, keeps the findings,
 decisions and deviations noted on it with `fgraph note`, in any state, and
 `fgraph show` lists them; a work item and a Task of it also take a progress

@@ -13,19 +13,25 @@ from enum import StrEnum
 from pydantic import Field
 
 from flowgraph.mcp.tools import Tool, ToolArguments, ToolArgumentsError
-from flowgraph.record.config import DELIVERY_PUSH, DEVELOPMENT_APPROVER, DEVELOPMENT_GATE
+from flowgraph.record.config import (
+    DELIVERY_BUMP,
+    DELIVERY_PUSH,
+    DEVELOPMENT_APPROVER,
+    DEVELOPMENT_GATE,
+)
 
 
 class HeldKey(StrEnum):
     """The keys of the configuration that hold a word of the developer, which no tool sets.
 
-    The first two decide what reaches main, the third what leaves the machine; a fourth key is one
-    more member.
+    The first two decide what reaches main, the third what leaves the machine, the fourth a command
+    the release runs through the shell; a fifth key is one more member.
     """
 
     APPROVER = DEVELOPMENT_APPROVER
     GATE = DEVELOPMENT_GATE
     PUSH = DELIVERY_PUSH
+    BUMP = DELIVERY_BUMP
 
 
 HELD = "refused: {key} is the developer's to set; run `fgraph config set {key} VALUE` yourself"

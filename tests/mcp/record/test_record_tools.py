@@ -63,7 +63,9 @@ def test_a_config_set_runs_config_set_of_the_key_and_value() -> None:
     ]
 
 
-@pytest.mark.parametrize("key", ["development.approver", "development.gate", "delivery.push"])
+@pytest.mark.parametrize(
+    "key", ["development.approver", "development.gate", "delivery.push", "delivery.bump"]
+)
 def test_a_config_set_of_a_held_key_is_refused(key: str) -> None:
     line = f"refused: {key} is the developer's to set; run `fgraph config set {key} VALUE` yourself"
     message = "^" + re.escape(line) + "$"
@@ -81,11 +83,12 @@ def test_a_config_set_of_development_parallel_runs_config_set() -> None:
     ]
 
 
-def test_the_held_keys_are_the_approver_the_gate_and_the_push() -> None:
+def test_the_held_keys_are_the_approver_the_gate_the_push_and_the_bump() -> None:
     assert [key.value for key in HeldKey] == [
         "development.approver",
         "development.gate",
         "delivery.push",
+        "delivery.bump",
     ]
 
 

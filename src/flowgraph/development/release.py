@@ -12,8 +12,14 @@ which the tag holds when it is on that commit or after it, so a work item landed
 tag is held by it; a work item that names no commit, as one completed with the development off,
 or a commit git does not know, is held when it was completed by the time the tag was made.
 
+`[delivery] bump`, when set, is run after the version is computed and before the tag, at the top
+of the work tree of main, with `{version}` put in place (flowgraph.development.bump): what it
+changes is committed, and the tag is made on that commit. A command that fails leaves no commit
+and no tag. A tag made by a landing is not bumped.
+
 `[delivery] push` pushes the tag to the remote main tracks once it is made: a push that fails
-leaves the tag as it is, since a tag is never deleted.
+leaves the tag as it is, since a tag is never deleted. When the bump made a commit, main is
+pushed before the tag, so the remote holds the commit the tag names.
 
 A landing tags main too (`release_landing`), before the write that completes its work item: the
 version counts the kinds completed since the last tag and the kind landed, and a tag that holds
@@ -27,7 +33,9 @@ from typing import assert_never
 
 from flowgraph.criterion import Hypothesis
 from flowgraph.development.branch import MAIN
-from flowgraph.development.commit import OpenGit, ReleaseSteps, Said
+from flowgraph.development.bump import BumpError, bump_release, no_step
+from flowgraph.development.commit import OpenGit, ReleaseSteps, Said, WorkTree
+from flowgraph.development.gate import RunGate
 from flowgraph.development.git import GitError
 from flowgraph.development.on_main import check_on_main
 from flowgraph.development.version import (
@@ -124,8 +132,33 @@ def _pushed_tag(steps: ReleaseSteps, tag: str, sha: str, config: Config) -> str:
     return f"pushed {tag} to {remote}\n"
 
 
+def _bumped(work_tree: WorkTree, tag: str, config: Config, run_step: RunGate) -> str:
+    """Run the bump of the delivery and, when it made a commit, push main; the lines it says.
+
+    Raises ReleaseError for a bump refused, and GitError saying the version is bumped and main
+    is not pushed, no tag made, when git refuses the push.
+    """
+    try:
+        said = bump_release(config.delivery.bump, work_tree, tag, run_step)
+    except BumpError as error:
+        raise ReleaseError(str(error)) from error
+    if not (config.delivery.push and said.startswith("bumped")):
+        return said
+    try:
+        remote = work_tree.landing.push(MAIN)
+    except GitError as error:
+        raise GitError(f"{error} -- {MAIN} is not pushed, {tag} is not made") from error
+    return f"{said}pushed {MAIN} to {remote}\n"
+
+
 def release_trunk(
-    asked: str | None, store: Store, record: Path, open_git: OpenGit, config: Config
+    asked: str | None,
+    store: Store,
+    record: Path,
+    open_git: OpenGit,
+    config: Config,
+    *,
+    run_step: RunGate = no_step,
 ) -> Said:
     """Tag the head of main with its next version, annotated; what fgraph says of the release.
 
@@ -137,6 +170,9 @@ def release_trunk(
     NotOnMainError when the work tree of the record is not on main, as a start does; and
     GitError when git refuses a step. With the push of the delivery on, the tag is pushed to the
     remote main tracks once it is made: a push git refuses says the tag is made and not pushed.
+    With `delivery.bump` set, the command runs through run_step with the version computed, before
+    the tag, and its changes are committed: the tag is made on that commit, and main is pushed
+    before it under the push when the bump made one. A bump refused is a ReleaseError, no tag.
     """
     work_tree = open_git(record)
     if work_tree is None:
@@ -156,8 +192,9 @@ def release_trunk(
     if unverified := _unverified(since):
         raise UnverifiedError(_not_verified(unverified, last))
     tag = version_text(next_version(last, bump) if named is None else named)
+    bumped = _bumped(work_tree, tag, config, run_step)
     sha = steps.make_tag(tag, f"release {tag}", MAIN)
-    return Said(f"tagged {tag} at {sha}\n{_pushed_tag(steps, tag, sha, config)}")
+    return Said(f"{bumped}tagged {tag} at {sha}\n{_pushed_tag(steps, tag, sha, config)}")
 
 
 def tags_landing(tag: TagAt, alone: bool, closes: bool) -> bool:

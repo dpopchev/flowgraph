@@ -8,6 +8,7 @@ this package. The settings command is flowgraph.across.record_setting.
 
 from flowgraph.record.config import (
     CONFIG,
+    DELIVERY_BUMP,
     DELIVERY_PUSH,
     DEVELOPMENT_ENABLED,
     DEVELOPMENT_GATE,
@@ -23,10 +24,14 @@ from flowgraph.record.config import (
     read_config,
 )
 from flowgraph.record.layers import (
+    NOT_BUMPED,
+    BumpedBy,
+    Bumping,
     Gate,
     Gated,
     Merge,
     Mode,
+    NotBumped,
     Parallel,
     Ungated,
     Unlimited,
@@ -54,6 +59,7 @@ from flowgraph.record.location import (
 
 __all__ = [
     "CONFIG",
+    "DELIVERY_BUMP",
     "DELIVERY_PUSH",
     "DEVELOPMENT_ENABLED",
     "DEVELOPMENT_GATE",
@@ -64,6 +70,9 @@ __all__ = [
     "ITEMS",
     "KEY",
     "NAMES",
+    "NOT_BUMPED",
+    "BumpedBy",
+    "Bumping",
     "Config",
     "ConfigError",
     "FindNamed",
@@ -79,6 +88,7 @@ __all__ = [
     "Missing",
     "Mode",
     "NamedMissing",
+    "NotBumped",
     "NotFound",
     "Now",
     "Parallel",

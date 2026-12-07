@@ -45,7 +45,11 @@ def test_status_json_keeps_the_next_to_start(tmp_path: Path) -> None:
     assert json.loads(out)["next_to_start"] == "S-0001"
 
 
-@pytest.mark.parametrize("argv", [STATUS, WATCH], ids=["status", "watch"])
-def test_the_first_line_is_the_heading_of_the_backlog(tmp_path: Path, argv: list[str]) -> None:
-    lines = runs(tmp_path, *FIVE, argv).out.splitlines()
-    assert lines[0] != "" and not lines[0].startswith(" ")
+def test_the_first_line_is_the_heading_of_the_backlog(tmp_path: Path) -> None:
+    lines = runs(tmp_path, *FIVE, STATUS).out.splitlines()
+    assert lines[0].startswith("Backlog (")
+
+
+def test_a_frame_holds_the_heading_of_the_backlog(tmp_path: Path) -> None:
+    lines = runs(tmp_path, *FIVE, WATCH).out.splitlines()
+    assert any(line.startswith("Backlog (") for line in lines)

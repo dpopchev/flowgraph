@@ -20,3 +20,8 @@ noted = 2026-12-07 06:56:26+00:00
 kind = "decision"
 text = "On 2026-12-07 at 07:01 UTC the developer pasted the goal line of fgraph goal F-0045: develop F-0045 until U-0079, U-0080, U-0081 and U-0020 are completed, or stop after 8 hours (15:01 UTC); the coordinator starts the next work item that can start without the re-aim halt, and the developer reviews at the close of the Feature. A change to a criterion, a Task or the scope of a work item, or a removal, that the developer has not agreed stays a halt. Before the start of U-0079 the count was measured again on main: 276 files define fgraph, runs or Outcome and no file of tests or src changed since 86818826, so its Tasks stand as filed."
 noted = 2026-12-07 07:02:01+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "On 2026-12-07 the developer decided (status) the open finding of U-0079: the 9 tests of test_amends_refused.py, test_filed_during_refused.py, test_note_kind_refused.py and test_verify_kinds.py that expected a raised SystemExit assert the status of the Outcome instead, since the shared fgraph of tests/functional/command.py reads the SystemExit of run() as its status (F-0045#1). The description of the started Task T-1192 was amended with that exception and the Task unblocked; its check, its files and the count 202 are unchanged. The module keeps one way to run the command; no other file of the four families expects a raised SystemExit (counted over the eight path lists of the draft), so U-0080, U-0081 and U-0020 stand as filed."
+noted = 2026-12-07 07:13:56+00:00

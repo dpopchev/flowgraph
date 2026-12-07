@@ -24,7 +24,7 @@ then = "the guard still passes and holds the first line of status, and a line of
 id = "T-1180"
 state = "blocked"
 title = "Hold the first-line guard of tests/functional/test_status_more_lines.py to 'Backlog (' -> it reads the heading words"
-description = "Changes tests/functional/test_status_more_lines.py only, with Edit: in test_the_first_line_is_the_heading_of_the_backlog, assert out.splitlines()[0].startswith(\"Backlog (\") in place of the not-empty and not-indented test, for status and for a frame alike. Out of bounds: every other file."
+description = "Changes tests/functional/test_status_more_lines.py only, with Edit: test_the_first_line_is_the_heading_of_the_backlog runs status alone and asserts that its first line .startswith(\"Backlog (\"), in place of the not-empty and not-indented test; a new test, test_a_frame_holds_the_heading_of_the_backlog, runs WATCH and asserts that any line of the frame .startswith(\"Backlog (\"). One assert in each. Out of bounds: every other file."
 check = "grep -qF 'startswith(\"Backlog (\")' tests/functional/test_status_more_lines.py && uv run pytest tests/functional/test_status_more_lines.py -q -p no:cacheprovider"
 expected_output = "changed: tests/functional/test_status_more_lines.py, test_the_first_line_is_the_heading_of_the_backlog asserts the first line of status and of a frame starts with 'Backlog ('"
 created = 2026-12-05 17:19:55+00:00
@@ -37,3 +37,8 @@ waiting_on = "coordinator"
 kind = "deviation"
 text = "The developer decided on 2026-12-07 (reword): the Then holds the first line of status and any one line of a frame to start with 'Backlog (', in place of the first line of both, since the first line of a frame is its progress and its time, as the red of T-1180 showed"
 noted = 2026-12-07 20:01:01+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1180: the developer decided on 2026-12-07 (reword) that the first line of status and any one line of a frame start with 'Backlog (', in two tests; its description says so, its check does not change, and its output, which fgraph keeps as it was once started, is read with the same change"
+noted = 2026-12-07 20:01:16+00:00

@@ -17,6 +17,7 @@ progress = [
     { text = "red: exit 2", noted = 2026-12-07 19:01:17+00:00, task = "T-1174" },
     { text = "red: exit 2", noted = 2026-12-07 19:03:51+00:00, task = "T-1175" },
     { text = "red: exit 2", noted = 2026-12-07 19:06:29+00:00, task = "T-1176" },
+    { text = "red: exit 1", noted = 2026-12-07 19:30:17+00:00, task = "T-1177" },
 ]
 depends_on = [
     "S-0221",

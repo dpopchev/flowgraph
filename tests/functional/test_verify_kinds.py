@@ -127,4 +127,7 @@ def test_a_no_refused_adds_no_bug(tmp_path: Path) -> None:
 def test_a_blank_text_is_refused_and_nothing_is_written(tmp_path: Path) -> None:
     runs(tmp_path, *STANDING_ALONE)
     outcome = fgraph(["verify", "S-0001", "--yes", " "], tmp_path)
-    assert (outcome.status, "verified" in fgraph(["show", "S-0001"], tmp_path).out) == (2, False)
+    assert (outcome.status, "  verified     " in fgraph(["show", "S-0001"], tmp_path).out) == (
+        2,
+        False,
+    )

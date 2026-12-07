@@ -5,6 +5,7 @@ from pathlib import Path
 
 from flowgraph.about import about_item
 from flowgraph.about.through import through_item
+from flowgraph.across.done_item import done_of
 from flowgraph.across.feature_item import show_any_item
 from flowgraph.across.knowledge_document import knowledge_output
 from flowgraph.across.term_document import terms_output
@@ -89,6 +90,8 @@ def view_said(
         case "show":
             if not holds_task(args.id, store):
                 check_archived(args.id, config.archive, record)
-            return Said(show_any_item(args.id, store, args.format))
+            return Said(
+                show_any_item(args.id, store, args.format, done_of(config, open_git, record))
+            )
         case _:
             return None

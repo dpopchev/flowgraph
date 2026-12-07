@@ -62,6 +62,13 @@ class TestAStartedStoryWhoseTaskIsCompletedCompleted:
             "    bucket           completed\n"
             "    commit           abc1234\n"
             "    expected output  an output\n"
+            "Done\n"
+            "  merged     no\n"
+            "  tests      off\n"
+            "  record     no  1 completed, 0 open, verified no\n"
+            "  tagged     no\n"
+            "  pushed     off\n"
+            "  installed  off\n"
         )
 
 

@@ -77,6 +77,13 @@ def test_show_lists_no_commit_of_the_story_nor_of_its_task(tmp_path: Path) -> No
         "  T-0001  a task title\n"
         "    bucket           completed\n"
         "    expected output  an output\n"
+        "Done\n"
+        "  merged     no\n"
+        "  tests      off\n"
+        "  record     no  1 completed, 0 open, verified no\n"
+        "  tagged     no\n"
+        "  pushed     off\n"
+        "  installed  off\n"
     )
 
 
@@ -84,7 +91,7 @@ def test_a_story_completed_without_a_commit_keeps_the_commit_given_for_its_task(
     tmp_path: Path,
 ) -> None:
     runs(tmp_path, *STARTED, TASK_DONE_IN_A_COMMIT, STORY_DONE, **CONFIGURED)
-    assert fgraph(["show", "S-0001"], tmp_path, **CONFIGURED).out.splitlines()[-3:] == [
+    assert fgraph(["show", "S-0001"], tmp_path, **CONFIGURED).out.splitlines()[-10:-7] == [
         "    bucket           completed",
         "    commit           abc1234",
         "    expected output  an output",

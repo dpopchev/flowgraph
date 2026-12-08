@@ -22,13 +22,15 @@ then = "it bumps, tags and pushes as before, and whether the bump made a commit 
 
 [[tasks]]
 id = "T-1210"
-state = "started"
+state = "completed"
 title = "Return the outcome of the bump from bump_release -> the release pushes main by that value, its output unchanged"
 description = "Worked after B-0107, which edits the same lines. Files: src/flowgraph/development/bump.py (the frozen dataclasses Skipped, Unchanged and Committed, their union Bumped, bump_release returning it, and bump_said, an exhaustive match closed by assert_never); src/flowgraph/development/release.py (_bumped and its imports; the module stays at most 250 lines, 245 today); new tests/development/bump/test_bump_said.py (marker command; the line of bump_said for each of the three variants, one test and one assert each); tests/development/bump/test_bump_release.py (the tests that compare what bump_release returns to a text compare it to the value: test_the_commit_is_said_with_its_sha, test_the_commit_is_said_with_the_short_sha_the_tree_gives, test_a_command_that_changed_nothing_says_so, test_no_bump_says_nothing). Design: Committed holds the version without its v and the sha as B-0107 says it; the variants stand in place of a text and a flag. Red first: the check exits 4, tests/development/bump/test_bump_said.py missing. tests/development/release/test_release_bump.py is run by the check and not edited: it proves the push of main before the tag, and no push when the bump changed nothing. Tried in a clone by subagent sonnet-b0107 on 2026-12-07: with the source changed, only the tests of tests/development/bump/test_bump_release.py that compare to a text failed. Out of bounds: the text of every line, src/flowgraph/development/commit.py, docs/, every other file."
 check = "uv run pytest tests/development/bump/test_bump_said.py tests/development/bump/test_bump_release.py tests/development/release/test_release_bump.py -q -p no:cacheprovider"
 expected_output = "changed: bump_release of src/flowgraph/development/bump.py returns Skipped, Unchanged or Committed(version, sha), bump_said gives the line of each as today, and _bumped of src/flowgraph/development/release.py pushes main when the value is a Committed, never by the text of the line; tests/development/bump/test_bump_said.py, created, and tests/development/bump/test_bump_release.py prove it, and fgraph release prints and pushes as before"
 created = 2026-12-08 04:59:46+00:00
 started = 2026-12-08 06:58:32+00:00
+completed = 2026-12-08 07:24:41+00:00
+commit = "656781a81b713879f2d3e1751b05a90549bd5b17"
 
 [[progress]]
 text = "red: exit 2"

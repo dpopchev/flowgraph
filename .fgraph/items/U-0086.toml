@@ -16,6 +16,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-08 18:42:04+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "make check on main, begun at 8d78ea7b (bc6e250a is an ancestor; main moved to f022c6a5 by a record commit during the run): exit 0, \"created: 8/8 workers\", \"7757 passed in 603.43s (0:10:03)\", real 694 s, user 2335 s, sys 1954 s. The machine was loaded: load average 14 before, 24 at its peak, with test runs of the S-0227 and S-0228 drafts and of ~/.claude beside it."
+on = 2026-12-08 18:54:57+00:00
+
 [criterion]
 given = "the checkout of main"
 when = "make check runs"

@@ -1,0 +1,13 @@
+id = "Q-0008"
+state = "backlog"
+title = "Decide whether a lane can drop its own brief --not-named call and its red note, fgraph commit and fgraph complete guaranteeing both"
+description = "Filed on 2026-12-08 as its sender wrote it, the last of five parts of the inbox note 2026-12-08-claude-limits-met-by-subagents.md, sent by the session claude-a6 of ~/.claude; its hypothesis is drawn from the part by the coordinator. Its one Task is written when it is ordered. The part:\n\nan answer, read by the coordinator of ~/.claude before it changes its lane text: does `fgraph commit` refuse every changed file the started Task does not name, in every case, and does `fgraph complete` itself prove that the check failed before the first work commit? If both are guaranteed, the lane drops its own `brief --not-named` call and its \"red: exit N\" note, 2 to 3 calls per Task; the median lane made 22 calls (haiku) and 34 (sonnet) per work item.\n\nIts constraint: the record of ~/.claude is written by its own coordinator alone; the lane text (agents/lane.md) is its to change."
+about = [
+    "check",
+    "brief",
+    "task",
+]
+created = 2026-12-08 18:18:13+00:00
+
+[criterion]
+hypothesis = "if fgraph commit refuses every changed file the started Task does not name and fgraph complete proves that the check failed before the first work commit, then in every case tried, a commit of such a file and a complete of a check that already passed are each refused"

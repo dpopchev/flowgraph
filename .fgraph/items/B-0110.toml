@@ -1,0 +1,14 @@
+id = "B-0110"
+state = "backlog"
+title = "Cut the runs of a check whose output fgraph complete prints with no word of which tree it ran on from two to none"
+description = "Found by subagent sonnet-b0095 on 2026-12-08 while reproducing B-0095: src/flowgraph/parser/checks.py:61-64 calls check_task_run, then check_task_red, and src/flowgraph/development/gate.py:48 captures no output. Its Tasks are written when it is ordered."
+about = [
+    "check",
+]
+complexity = "low"
+created = 2026-12-08 06:10:59+00:00
+filed_during = "B-0095"
+
+[criterion]
+observed = "fgraph complete T-nnnn --commit SHA runs the check of a Task twice, on the worktree, then on the tree before its first work commit, where it must fail, and prints the output of both with no line that tells them apart; the last output before the line completed is that of the run that failed as it must. Lane haiku-u0083 read it so for T-1208 on 2026-12-07 (1 file would be reformatted, then completed) and could find no cause; B-0095 was filed from the same kind of output"
+expected = "a reader of the output of fgraph complete can tell the run on the worktree from the run before the work, which is meant to fail"

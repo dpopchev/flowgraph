@@ -16,3 +16,8 @@ expected = "fgraph complete T-nnnn runs the check of its Task on the worktree of
 kind = "decision"
 text = "On 2026-12-07 the developer decided (agree): B-0093, B-0095 and B-0104 are reproduced first, when ordered; one that does not reproduce is removed."
 noted = 2026-12-07 19:46:38+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Run by subagent sonnet-b0095 on 2026-12-08, five runs of fgraph complete in a throwaway repository, the pwd, HEAD and a marker file logged by the check. The title does not reproduce: the deciding run of the check (src/flowgraph/development/task_run.py:41) always ran in the worktree of the work item. The only other tree seen is the red run at the parent of the first work commit (src/flowgraph/development/task_red.py:115), meant by F-0040#6. The report of 2026-12-05 is most likely that red run (inferred, not re-run): the check of T-1034 ends in ! grep -q xfail, so at 099c3f59, the parent of b13189c8, its pytest half prints the XFAIL and its grep half fails. The words at the commit given of its Expected do reproduce: the deciding run reads what the worktree holds on disk. Two completes were accepted at a record commit while the change of the Task was not committed, with no red run since no commit cited the Task; a complete given an older commit was decided by the later head."
+noted = 2026-12-08 06:10:57+00:00

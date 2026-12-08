@@ -11,10 +11,12 @@ from pathlib import Path
 
 import pytest
 
-from tests.functional.command import Outcome
+from tests.functional.command import Effects, Outcome
 from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -103,5 +105,7 @@ def test_the_files_brief_not_named_lists_are_the_files_the_commit_refuses(
         "src/flowgraph/feature/other.py",
     )
     listed = fgraph(["brief", "S-0001", "--not-named"], worktree).out.splitlines()
-    refused = refused_files(fgraph(["commit", "T-0001", "--message", "feat: x"], worktree))
+    refused = refused_files(
+        fgraph(["commit", "T-0001", "--message", "feat: x"], worktree, **UNCHECKED)
+    )
     assert listed == refused

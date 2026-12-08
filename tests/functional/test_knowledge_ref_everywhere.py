@@ -42,7 +42,10 @@ SCRIPT: Sequence[Sequence[str]] = (
     ("note", "S-0001", "--finding", "one learned"),
     ("note", "S-0001", "--finding", "two learned"),
     ("note", "F-0001", "--finding", "the feature learned"),
-    ("note", "F-0001", "--decision", "keep one gate", "--standing", "--governs", "src/gate.py"),
+    (
+        *("note", "F-0001", "--decision", "keep one gate", "--mark", "standing"),
+        *("--governs", "src/gate.py"),
+    ),
 )
 IDS = {"brief": 1, "show": 2, "about": 3}
 COMMANDS = {name: (name, "S-0001", "--format", "json") for name in IDS}

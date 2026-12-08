@@ -66,17 +66,12 @@ def test_the_text_is_never_longer_than_the_budget() -> None:
 
 
 def test_a_budget_under_the_status_and_its_closing_lines_is_refused_naming_the_number() -> None:
-    needed = (
-        len(STATUS)
-        + len(closing_terms(3))
-        + len(closing_standing(3))
-        + len(closing_open(2))
-    )
+    needed = len(STATUS) + len(closing_terms(3)) + len(closing_standing(3)) + len(closing_open(2))
     with pytest.raises(
         ContextBudgetError,
         match=(
             rf"^the budget of 5 characters is under the {needed} the status and its closing "
-            rf"lines take: give --budget {needed} or more$"
+            rf"line take: give --budget {needed} or more$"
         ),
     ):
         session_text(STATUS, PROJECT, PROCESS, STANDING, QUESTIONS, 0, Budget(5))

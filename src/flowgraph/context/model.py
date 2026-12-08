@@ -120,7 +120,7 @@ def session_text(
     if needed > budget:
         raise ContextBudgetError(
             f"the budget of {budget} characters is under the {needed} the status and its "
-            f"closing lines take: give --budget {needed} or more"
+            f"closing line take: give --budget {needed} or more"
         )
     open_reserve = len(all_open)
     standing_reserve = len(all_standing)
@@ -143,9 +143,7 @@ def session_text(
         min(budget - open_reserve, used + half),
         lambda count: _more(STANDING_MORE, count),
     )
-    standing_out = "".join(standing[:n_standing]) + _more(
-        STANDING_MORE, len(standing) - n_standing
-    )
+    standing_out = "".join(standing[:n_standing]) + _more(STANDING_MORE, len(standing) - n_standing)
     used += len(standing_out)
     n_open = _fit(
         questions,

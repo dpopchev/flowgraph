@@ -31,6 +31,15 @@ since = 2026-12-08 06:08:10+00:00
 reason = "commit 05c91dfc658f2a3424c6aa372384e04da18f77ae holds the test edits and the source edit together; fgraph complete refuses it: the check exits 0 at the state before the first work commit, the old tests pass there (skills/fgraph/SKILL.md line 68 forbids a Task whose check already passes before its first work commit). Needs the coordinator to decide how a changed-test Task completes (split commits, or a Task shape fgraph accepts). Full gate passed in WT before the commit: make check exit 0, 7618 passed."
 waiting_on = "coordinator"
 
+[[tasks]]
+id = "T-1211"
+state = "backlog"
+title = "Declare the field short_sha of WorkTree once -> the bump and the tag of fgraph release print the same short sha"
+description = "Replaces T-1209, whose check passed before its first work commit, the tests it runs being edited in that commit, so fgraph complete refused it. The work of T-1209 stays on the branch at 05c91dfc. Files: src/flowgraph/development/commit.py (one of the two equal lines short_sha: Callable[[str], str] = keeps_sha of the class WorkTree taken out). Red first: the check fails, the field being declared twice. The failing run of the behavior itself was seen by lane haiku-b0107 before 05c91dfc: 1 failed, 26 passed, the bump line holding the full sha. Run make check before the commit. Out of bounds: every other file."
+check = "test \"$(grep -c '^    short_sha: Callable' src/flowgraph/development/commit.py)\" = 1 && uv run pytest tests/functional/test_release_bump.py tests/development/bump/test_bump_release.py -q -p no:cacheprovider"
+expected_output = "changed: the class WorkTree of src/flowgraph/development/commit.py declares short_sha once, in place of twice, and with delivery.bump set fgraph release prints bumped to 0.2.0 at SHORT, then tagged v0.2.0 at SHORT, as commit 05c91dfc made it do"
+created = 2026-12-08 06:12:15+00:00
+
 [[progress]]
 text = "red edit: functional test expects the short sha on both lines"
 noted = 2026-12-08 05:01:03+00:00

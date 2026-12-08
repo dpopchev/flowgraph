@@ -30,9 +30,10 @@ class ShowArguments(ToolArguments):
 class AboutArguments(ToolArguments):
     """The arguments of about: the id of a work item or of a Feature, a term or a file."""
 
-    id: str = Field(
+    id: str | list[str] = Field(
         description="the id of a work item or of a Feature, the name of a term, "
-        "or the path of a file from the directory"
+        "or the path of a file from the directory; a list of ids, with through true, gives the "
+        "lines of every path and term at once"
     )
     through: bool = Field(
         default=False,
@@ -91,7 +92,8 @@ def _knowledge(arguments: KnowledgeArguments) -> list[str]:
 
 
 def _about(arguments: AboutArguments) -> list[str]:
-    command = ["about", arguments.id, "--format", "json"]
+    ids = [arguments.id] if isinstance(arguments.id, str) else arguments.id
+    command = ["about", *ids, "--format", "json"]
     return [*command, "--through"] if arguments.through else command
 
 
@@ -133,7 +135,9 @@ ABOUT = Tool(
     "about",
     "List the links of a work item, a Feature, a term or a file, "
     "as fgraph about ID --format json prints them; with through true, the governing lines and "
-    "terms of a file with no touched_by, as fgraph about ID --format json --through prints them",
+    "terms of a file with no touched_by, as fgraph about ID --format json --through prints them; "
+    "id may be a list of ids, as fgraph about ID... --format json --through prints the "
+    "lines of several paths and terms",
     AboutArguments,
     _about,
 )

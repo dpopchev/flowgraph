@@ -9,7 +9,14 @@ about = [
 complexity = "medium"
 created = 2026-12-07 19:43:55+00:00
 started = 2026-12-08 16:02:40+00:00
-agent = "sonnet-s0226"
+agent = "opus-s0226"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-08 16:04:09+00:00, task = "T-1234" },
+    { text = "red: exit 1", noted = 2026-12-08 16:06:27+00:00, task = "T-1235" },
+    { text = "red: exit 1", noted = 2026-12-08 16:08:52+00:00, task = "T-1236" },
+    { text = "red: exit 4", noted = 2026-12-08 16:33:04+00:00, task = "T-1237" },
+    { text = "red: exit 4", noted = 2026-12-08 16:46:57+00:00, task = "T-1238" },
+]
 depends_on = [
     "S-0225",
 ]
@@ -21,30 +28,63 @@ then = "it is given each live standing line that governs any of the paths or is 
 
 [[tasks]]
 id = "T-1234"
-state = "backlog"
+state = "completed"
 title = "Add several ids to fgraph about --through -> paths and terms list their standing lines, each once"
 description = "Files: new src/flowgraph/about/several.py (several_about and several_json, reusing governed_by, terms_under and terms_reached); src/flowgraph/parser/item_commands.py (about takes one id or more; the module is near its 250 lines); src/flowgraph/parser/views.py (several ids go to the new module, one id where it goes today); new tests/functional/test_about_several.py (marker functional, one assert per test); tests/parser/test_ids_read.py (the one case that expects the id of about as a text now expects the list of that one id; nothing else). Design: an id that names a term is a term; one that names a file or a folder of the work tree, or that a line governs, is a path; any other that holds a slash or a dot is a path too, not in the repository; a bare word that is none of these is refused as no term, and so are a ref, the id of an item and a path outside the repository, with nothing on stdout. A path not in the work tree still takes the lines that govern a folder above it. The JSON has the keys of one file with --through, governed_by and terms, with ids and kind \"several\" in place of path, and missing, the list of the paths not in the work tree, empty when there is none; the text names them under Not in the repository, left out when there is none. With no line the text says no live line of the record governs or is about the ids, and the JSON lists are empty. Cases: a line matched twice listed once; a term under the one asked; an open line left out; a folder above; a new file named as missing while the lines of the other ids are given; a mistyped term refused; several ids without --through refused; a ref refused. Red first: the new test file is absent, so pytest fails. Tried in a clone by subagent sonnet-s0226 on 2026-12-08, before S-0225: the whole suite gave 1 failed, the case of tests/parser/test_ids_read.py, and 7696 passed. Not tried: the paths not in the repository, which that draft refused, and the limit of a path to standing lines, on which the near tests alone were rerun. Out of bounds: the tool about, the docs, every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_about_several.py && uv run pytest -q -p no:cacheprovider tests/parser tests/about tests/functional/test_about_file_through.py tests/functional/test_about_file_refused.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "changed: fgraph about ID... --through with several paths and terms prints, as text and as JSON, each live standing line that governs any of the paths or a folder above it, or is about any of the terms or a term under it, once, newest first, with no touched_by, then the terms those lines reach with their meanings, and names each path that is not in the repository; several ids without --through are refused with exit 2, naming it; with one id every answer is as it was; tests/functional/test_about_several.py, created, proves it"
 created = 2026-12-08 15:05:44+00:00
+started = 2026-12-08 16:02:55+00:00
+completed = 2026-12-08 16:06:10+00:00
+commit = "ccf8650495bb30f131aca756ee9013a8f86dd017"
 
 [[tasks]]
 id = "T-1235"
-state = "backlog"
+state = "completed"
 title = "Let the tool about of fgraph mcp take a list of ids -> it builds the one command with them"
 description = "Files: src/flowgraph/mcp/reads.py (the id of the arguments of about, the command it builds and the description of the tool; no other tool); new tests/mcp/reads/test_about_several_tool.py (marker view, one assert per test). Design: id stays required and is a text or a list of texts, so a call with one text is unchanged; the tool filters nothing itself, the command stays the one definition and the one that refuses. Red first: the test file is absent, so pytest fails; the draft saw the check exit 1 on the unchanged source and 0 on the change. Out of bounds: the functional tests of the MCP tools, which the check runs and the standing line B-0091#3 covers, and every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/reads/test_about_several_tool.py && uv run pytest -q -p no:cacheprovider tests/mcp tests/functional/test_mcp_reads.py tests/functional/test_mcp_about_through.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "changed: the tool about takes id as one text or a list of texts; a text builds the command as before; a list builds about with every id and --format json, and --through where through is true, and one without it gets the refusal of the command; the description of the tool says it; tests/mcp/reads/test_about_several_tool.py, created, proves it"
 created = 2026-12-08 15:05:55+00:00
+started = 2026-12-08 16:06:12+00:00
+completed = 2026-12-08 16:08:17+00:00
+commit = "bbcf46f30edaae5209d167446d31eaa7230ce3c4"
 
 [[tasks]]
 id = "T-1236"
-state = "backlog"
+state = "completed"
 title = "Prove several ids through the tool about on a real record and document them -> its answer is the JSON the command prints"
 description = "Files: new tests/functional/test_mcp_about_several.py (the real fgraph mcp over stdio, run as the other functional tests of its tools run it, on a record with standing lines that govern a file or are about a term, an open line and a file not in the repository among the ids; one assert per test: the answer is the JSON of the command, and it holds the refs expected, each once); docs/reference.md (one paragraph after the example of about FILE --through: several ids, what each kind of id gives, the paths named under Not in the repository, and that the tool about takes a list; with the words of the check, plain ASCII). Red first: the test file is absent, so pytest fails, and the first grep had no hit in the draft. Out of bounds: the source, every existing test, every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_about_several.py && grep -q 'fgraph about ID... --through' docs/reference.md && grep -q 'Not in the repository' docs/reference.md && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "created: tests/functional/test_mcp_about_several.py (marker functional, no xfail mark), which shows the real fgraph mcp asked for several paths and terms giving the JSON fgraph about ID... --through --format json prints for them; changed: docs/reference.md"
 created = 2026-12-08 15:06:05+00:00
+started = 2026-12-08 16:08:19+00:00
+completed = 2026-12-08 16:31:25+00:00
+commit = "b8de96758881f52928eeca915a5e74e1ece2896c"
+
+[[tasks]]
+id = "T-1237"
+state = "completed"
+title = "Leave the lines of no mark out of fgraph about ID... --through -> several ids list standing lines alone"
+description = "It corrects the output of T-1234, found by the coordinator in the review of the hand-back on 2026-12-08: several_rules keeps every line whose mark is not open, so lines of no mark are listed. On the branch at 10a4b9fc, fgraph about term mark --through listed S-0226#2, S-0225#2 and F-0044#9, each of no mark, beside the standing S-0237#1. The criterion says each live standing line and the Decision of 2026-12-08 says standing lines alone. Files: src/flowgraph/about/several.py (the filter of several_rules keeps the mark standing alone, for paths and terms; the word of the mark taken from where the package holds it, where it does; the docstrings that say lines that are not open); tests/functional/test_about_several.py (new test_a_line_of_no_mark_is_left_out, for a line about a term asked and one that governs a path asked; the lines of its record that its other tests expect are noted standing); tests/functional/test_mcp_about_several.py (the same of its record, where it needs it; nothing else); docs/reference.md (in the paragraph of several ids, It lists each live line that is not open once becomes It lists each live standing line once, those words on one line). Red first: the new test is absent, so pytest fails; written, it fails on the filter of today. Out of bounds: fgraph about with one id, whose --through lists a line of any mark (B-0115 holds that), and every other file."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_about_several.py::test_a_line_of_no_mark_is_left_out && uv run pytest -q -p no:cacheprovider tests/functional/test_about_several.py tests/functional/test_mcp_about_several.py tests/about tests/mcp/reads tests/functional/test_about_file_through.py && grep -q 'each live standing line once' docs/reference.md && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
+expected_output = "changed: fgraph about ID... --through with several ids lists the live lines of mark standing alone, for a path and for a term, as text and as JSON; a live line that is open or has no mark is left out, and so are the terms only such a line reaches; with one id every answer is as it was; test_a_line_of_no_mark_is_left_out of tests/functional/test_about_several.py proves it, and docs/reference.md says it"
+created = 2026-12-08 16:32:08+00:00
+started = 2026-12-08 16:32:27+00:00
+completed = 2026-12-08 16:45:51+00:00
+commit = "71c4d27f124dfd7d903469d372a02b824ed51b49"
+
+[[tasks]]
+id = "T-1238"
+state = "completed"
+title = "Print each line of fgraph about ID... --through as fgraph knowledge prints it -> the text holds its ref, mark, governs and about"
+description = "From the two findings of lane opus-s0226 on 2026-12-08: the Then of S-0226 names the ref, text, mark, governs and about of each line and its When a command or a tool, while the text of T-1234 holds the kind, the day, the item and the text alone; and where no standing line is found it says no live line, though lines of no mark may be live. Files: src/flowgraph/about/several.py (several_text: the lines worded by the function that words a line of fgraph knowledge, the headings Governed by, Terms and Not in the repository kept, and the one line for none); src/flowgraph/across/knowledge_list.py (only if that function is private to it: made public, with no other change, the module being at its 250 lines); tests/functional/test_about_several.py (the new test_the_text_of_a_line_is_the_one_knowledge_prints, which sets the lines under Governed by against those fgraph knowledge --live --mark standing prints on the same record; test_no_line_is_said_in_one_line becomes test_no_standing_line_is_said_in_one_line with the new words; the text its other tests expect); docs/reference.md (the example of several ids shows the line as printed, holding S-0001#2  the gate holds no state  (standing), and the paragraph says what a line holds). Red first: the two tests named are absent, so pytest fails. Out of bounds: governed_text and rules_text, which word the answers for one id, the JSON, the tool, every other file."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_about_several.py::test_the_text_of_a_line_is_the_one_knowledge_prints tests/functional/test_about_several.py::test_no_standing_line_is_said_in_one_line && uv run pytest -q -p no:cacheprovider tests/functional/test_about_several.py tests/functional/test_mcp_about_several.py tests/about tests/across tests/functional/test_about_file_through.py tests/functional/test_knowledge_live.py && grep -q 'S-0001#2  the gate holds no state  (standing)' docs/reference.md && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
+expected_output = "changed: the text of fgraph about ID... --through with several ids prints each line under Governed by as fgraph knowledge prints it, two columns in, with its day, kind, ref, text, mark, about and governs; where it finds none it says no live standing line of the record governs or is about the ids; the JSON, and every answer for one id, are as they were; test_the_text_of_a_line_is_the_one_knowledge_prints and test_no_standing_line_is_said_in_one_line of tests/functional/test_about_several.py prove it, and docs/reference.md shows it"
+created = 2026-12-08 16:46:38+00:00
+started = 2026-12-08 16:46:55+00:00
+completed = 2026-12-08 16:59:30+00:00
+commit = "eac40591ea84d4c9cbcb75d00df389d57f139543"
 
 [[knowledge]]
 kind = "finding"

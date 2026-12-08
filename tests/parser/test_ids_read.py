@@ -19,7 +19,7 @@ def read(argv: list[str]) -> dict[str, object]:
     ("argv", "expected"),
     [
         (["show", "f15"], {"id": "F-0015"}),
-        (["about", "s3"], {"id": "S-0003"}),
+        (["about", "s3"], {"id": ["S-0003"]}),
         (["start", "t381"], {"id": "T-0381"}),
         (["complete", "t-381", "--commit", "abc"], {"id": "T-0381"}),
         (["block", "f-15", "--reason", "why", "--waiting-on", "x"], {"id": "F-0015"}),

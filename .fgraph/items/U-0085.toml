@@ -43,3 +43,7 @@ task = "T-1210"
 text = "green: uv run pytest tests/development/bump/test_bump_said.py tests/development/bump/test_bump_release.py tests/development/release/test_release_bump.py -q -p no:cacheprovider -> 32 passed, exit 0"
 noted = 2026-12-08 07:09:04+00:00
 task = "T-1210"
+
+[[progress]]
+text = "installed: make wheel install"
+noted = 2026-12-08 07:42:35+00:00

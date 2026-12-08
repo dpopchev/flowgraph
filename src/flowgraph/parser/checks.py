@@ -49,8 +49,9 @@ def check_command(
     the line that names that run, and a RedFirst check that exits 0 there is refused (B-0047).
     A start checks, last, that the branch it would make is not there already.
     A block, an unblock or a commit of a Task is checked in the worktree of its work item before
-    the copy of main is read (B-0032). A remove of a started or a blocked work item is made on
-    main alone.
+    the copy of main is read (B-0032); a commit then runs the check of its Task, as the complete
+    does, and is refused while it fails (B-0093). A remove of a started or a blocked work item is
+    made on main alone.
     An amend of a Task that gives a check is refused with the development off (S-0144).
     A land is held for the developer under development.approver = developer before any git step
     (S-0099), ahead of the other refusals of a landing.
@@ -84,6 +85,8 @@ def check_command(
         check_agent_limit(args.id, args.agent, store.find_work_item_rows, config)
     if args.command in ("block", "unblock", "commit"):
         check_task_in_worktree(args.id, store, record, open_git)
+    if args.command == "commit":
+        check_task_run(args.id, store, record, open_git, cwd, run_check, "commit")
     if args.command == "remove":
         check_remove_on_main(args.id, store, record, open_git)
     if args.command == "land":

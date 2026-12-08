@@ -30,18 +30,20 @@ class TaskCheckError(Exception):
     """
 
 
-def check_task_passes(task: str, check: str | None, directory: Path, run_check: RunGate) -> None:
+def check_task_passes(
+    task: str, check: str | None, directory: Path, run_check: RunGate, verb: str = "complete"
+) -> None:
     """Run the check of the Task in the directory; a Task that holds none runs nothing.
 
-    Raises TaskCheckError naming the Task, the command and its status when it exits with another
-    status than 0.
+    Raises TaskCheckError naming the Task, the verb, the command and its status when it exits
+    with another status than 0.
     """
     if not check:
         return
     status = run_check(check, directory)
     if status != 0:
         said = f'its check "{check}" exited with status {status}'
-        raise TaskCheckError(f"{task} cannot complete: {said}")
+        raise TaskCheckError(f"{task} cannot {verb}: {said}")
 
 
 def _refuse_check_off(check: str | None, development_on: bool, config_file: Path) -> None:

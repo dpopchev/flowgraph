@@ -11,10 +11,12 @@ from pathlib import Path
 
 import pytest
 
-from tests.functional.command import Outcome
+from tests.functional.command import Effects, Outcome
 from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
+
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -87,7 +89,7 @@ NAMED = "changed: src/named.py"
 
 def commit(cwd: Path, *argv: str) -> Outcome:
     """The outcome of fgraph commit T-0001 with the arguments, run in cwd."""
-    return fgraph(["commit", "T-0001", *argv], cwd)
+    return fgraph(["commit", "T-0001", *argv], cwd, **UNCHECKED)
 
 
 def last(outcome: Outcome) -> tuple[int, list[str]]:

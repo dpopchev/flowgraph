@@ -1,5 +1,5 @@
 id = "B-0112"
-state = "backlog"
+state = "started"
 title = "Cut the lanes that read the line fgraph complete prints before its run at the parent of the first work commit as a fault from two of two to none"
 description = "Filed during S-0234 from the hand-backs of lanes haiku-s0235 and sonnet-s0234 on 2026-12-08; the same reading is kept as a finding on S-0235. Not reproduced by the coordinator beyond the two reports. Open for the developer when it is ordered: the words of the line change, or the lane prompt of ~/.claude says what the line means and the line stays. Its Tasks are written when it is ordered."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-08 10:09:51+00:00
+started = 2026-12-08 12:44:28+00:00
+agent = "haiku-b0112"
 filed_during = "S-0234"
 amends = "B-0110"
 

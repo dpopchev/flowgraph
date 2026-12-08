@@ -227,6 +227,15 @@ def test_a_knowledge_row_holds_its_mark() -> None:
     assert story()["knowledge"][0]["mark"] == "open"
 
 
+def test_a_knowledge_line_of_a_work_item_holds_its_ref() -> None:
+    assert [line["ref"] for line in story()["knowledge"]] == ["S-0002#1", "S-0002#2"]
+
+
+def test_a_knowledge_line_of_a_feature_holds_its_ref() -> None:
+    noted = replace(FEATURE, knowledge=[KnowledgeRow("finding", NOW, "learned")])
+    assert json.loads(feature_json(noted, ROWS, "in-progress"))["knowledge"][0]["ref"] == "F-0001#1"
+
+
 def test_a_knowledge_row_holds_the_refs_that_supersede_it() -> None:
     assert story()["knowledge"][0]["superseded_by"] == ["S-0002#2"]
 

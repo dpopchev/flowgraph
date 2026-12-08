@@ -17,8 +17,8 @@ from flowgraph.work_item import (
     work_item_id_text,
 )
 
-# The refusal of a progress line given a mark, the option named as the word of its mark.
-NO_MARK = "a progress line takes no --{mark}: it is no knowledge line"
+# The refusal of a progress line given a mark (B-0033).
+NO_MARK = "a progress line takes no --mark: it is no knowledge line"
 # The refusal of a progress line given the refs of lines it supersedes (B-0037).
 NO_SUPERSEDES = "a progress line takes no --supersedes: it is no knowledge line"
 
@@ -50,7 +50,7 @@ def note_progress(
             "a progress line takes no --about and no --governs: it is no knowledge line"
         )
     if mark is not None:
-        raise ProgressLineError(NO_MARK.format(mark=mark))
+        raise ProgressLineError(NO_MARK)
     if supersedes:
         raise ProgressLineError(NO_SUPERSEDES)
     match parse_moved_id(item):

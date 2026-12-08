@@ -16,7 +16,7 @@ pytestmark = pytest.mark.functional
 ADD_STORY = ["add", "story", "a title", "--given", "a", "--when", "b", "--then", "c"]
 ADD_FEATURE = ["add", "feature", "a feature title", "--criterion", "a developer lists the record"]
 ADD_TERM = ["add", "term", "gate", "--means", "a check a landing runs"]
-OPEN_NOTE = ["note", "S-0001", "--finding", "the queue is one file", "--open"]
+OPEN_NOTE = ["note", "S-0001", "--finding", "the queue is one file", "--mark", "open"]
 
 
 def on_day(argv: list[str], cwd: Path, day: int = 1) -> Outcome:
@@ -50,20 +50,20 @@ def test_knowledge_lists_an_open_finding_with_its_mark(story: Path) -> None:
 
 
 def test_show_of_a_work_item_lists_a_standing_decision_with_its_mark(story: Path) -> None:
-    on_day(["note", "S-0001", "--decision", "keep one store", "--standing"], story)
+    on_day(["note", "S-0001", "--decision", "keep one store", "--mark", "standing"], story)
     assert on_day(["show", "S-0001"], story).out.endswith(
         "  decision  2026-01-01 UTC  keep one store  (standing)\n"
     )
 
 
 def test_knowledge_of_a_kind_lists_an_open_deviation_with_its_mark(story: Path) -> None:
-    on_day(["note", "S-0001", "--deviation", "a task was dropped", "--open"], story)
+    on_day(["note", "S-0001", "--deviation", "a task was dropped", "--mark", "open"], story)
     assert on_day(["knowledge", "--kind", "deviation"], story).out.endswith("  (open)\n")
 
 
 def test_show_of_a_feature_lists_a_standing_decision_with_its_mark(tmp_path: Path) -> None:
     on_day(ADD_FEATURE, tmp_path)
-    on_day(["note", "F-0001", "--decision", "the budget is agreed", "--standing"], tmp_path)
+    on_day(["note", "F-0001", "--decision", "the budget is agreed", "--mark", "standing"], tmp_path)
     assert on_day(["show", "F-0001"], tmp_path).out.endswith(
         "Knowledge (1)\n  decision  2026-01-01 UTC  the budget is agreed  (standing)\n"
     )
@@ -94,9 +94,3 @@ def test_the_file_of_a_line_with_no_mark_holds_no_other_key_than_before(story: P
     on_day(["note", "S-0001", "--finding", "the file holds it"], story)
     held = tomllib.loads((story / ".fgraph" / "items" / "S-0001.toml").read_text())
     assert set(held["knowledge"][0]) == {"kind", "text", "noted"}
-
-
-def test_note_of_both_marks_is_refused_and_writes_nothing(story: Path) -> None:
-    outcome = on_day(["note", "S-0001", "--finding", "a text", "--standing", "--open"], story)
-    shown = on_day(["show", "S-0001"], story).out.splitlines()[-1]
-    assert (outcome.status, shown) == (2, "Tasks (0)")

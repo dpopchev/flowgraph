@@ -106,12 +106,13 @@ def test_a_text_that_starts_with_a_dash_is_kept_as_the_value() -> None:
 
 def test_a_note_standing_ends_with_standing() -> None:
     assert argv("note", id="S-0001", kind="decision", text="a text", mark="standing")[-1] == (
-        "--standing"
+        "--mark=standing"
     )
 
 
 def test_a_note_open_ends_with_open() -> None:
-    assert argv("note", id="S-0001", kind="finding", text="a text", mark="open")[-1] == "--open"
+    noted = argv("note", id="S-0001", kind="finding", text="a text", mark="open")
+    assert noted[-1] == "--mark=open"
 
 
 def test_a_note_about_two_terms_gives_each_in_order() -> None:
@@ -141,7 +142,7 @@ def test_a_note_with_every_option_gives_them_after_the_text_in_order() -> None:
         supersedes=["S-0001#1"],
     )
     assert noted[3:] == [
-        "--standing",
+        "--mark=standing",
         "--about=gate",
         "--governs=src/gate.py",
         "--supersedes=S-0001#1",

@@ -125,7 +125,7 @@ def test_a_progress_line_of_a_text_that_is_no_id_is_refused() -> None:
 
 @pytest.mark.parametrize("mark", ["standing", "open"])
 def test_a_progress_line_given_a_mark_is_refused_naming_its_option(mark: str) -> None:
-    line = f"a progress line takes no --{mark}: it is no knowledge line"
+    line = "a progress line takes no --mark: it is no knowledge line"
     with pytest.raises(ProgressLineError, match=f"^{re.escape(line)}$"):
         note_progress("S-0001", "a text", store([STARTED], []), lambda: ON, mark=mark)
 
@@ -138,7 +138,7 @@ def test_a_progress_line_given_a_mark_saves_nothing() -> None:
 
 
 def test_a_progress_line_of_a_task_given_a_mark_is_refused_naming_its_option() -> None:
-    line = "a progress line takes no --standing: it is no knowledge line"
+    line = "a progress line takes no --mark: it is no knowledge line"
     with pytest.raises(ProgressLineError, match=f"^{re.escape(line)}$"):
         note_progress("T-0001", "a text", store([STARTED], []), lambda: ON, mark="standing")
 

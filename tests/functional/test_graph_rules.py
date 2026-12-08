@@ -28,10 +28,19 @@ SETUP = [
     ["add", "term", "gate", "--means", "a check before a landing"],
     [*STORY, "--about", "gate"],
     TASK,
-    ["note", "S-0001", "--decision", "the old rule", "--governs", "src/old.py", "--standing"],
+    [
+        "note",
+        "S-0001",
+        "--decision",
+        "the old rule",
+        "--governs",
+        "src/old.py",
+        "--mark",
+        "standing",
+    ],
     [
         *("note", "S-0001", "--decision", "the gate rule", "--governs", "src/gate.py"),
-        *("--about", "gate", "--standing", "--supersedes", "S-0001#1"),
+        *("--about", "gate", "--mark", "standing", "--supersedes", "S-0001#1"),
     ],
 ]
 BARE = [["add", "term", "gate", "--means", "a check"], [*STORY, "--about", "gate"], TASK]

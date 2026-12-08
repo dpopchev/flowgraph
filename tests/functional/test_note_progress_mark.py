@@ -1,4 +1,4 @@
-"""The criterion of B-0033: a progress line given --standing or --open is refused, not marked.
+"""The criterion of B-0033: a progress line given --mark is refused, not marked.
 
 Run end to end through `run` on a record in a temporary directory, through the file adapters of
 the package; no git is opened.
@@ -27,17 +27,17 @@ def record(tmp_path: Path) -> Path:
 
 
 @pytest.mark.parametrize(
-    ("item", "option"),
-    [("S-0001", "--standing"), ("S-0001", "--open"), ("T-0001", "--standing")],
+    ("item", "mark"),
+    [("S-0001", "standing"), ("S-0001", "open"), ("T-0001", "standing")],
     ids=["item-standing", "item-open", "task-standing"],
 )
 def test_a_progress_line_given_a_mark_is_refused_naming_its_option(
-    record: Path, item: str, option: str
+    record: Path, item: str, mark: str
 ) -> None:
-    outcome = fgraph(["note", item, "--progress", "a text", option], record)
+    outcome = fgraph(["note", item, "--progress", "a text", "--mark", mark], record)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
-        [f"fgraph: error: a progress line takes no {option}: it is no knowledge line"],
+        ["fgraph: error: a progress line takes no --mark: it is no knowledge line"],
     )
 
 
@@ -46,10 +46,12 @@ def test_a_progress_line_given_a_mark_leaves_the_file_of_the_work_item_as_it_was
 ) -> None:
     path = record / ".fgraph" / "items" / "S-0001.toml"
     before = path.read_text()
-    fgraph(["note", "S-0001", "--progress", "a text", "--standing"], record)
+    fgraph(["note", "S-0001", "--progress", "a text", "--mark", "standing"], record)
     assert path.read_text() == before
 
 
 def test_a_finding_given_a_mark_is_kept_with_its_mark(record: Path) -> None:
-    outcome = runs(record, ["note", "S-0001", "--finding", "x", "--standing"], ["show", "S-0001"])
+    outcome = runs(
+        record, ["note", "S-0001", "--finding", "x", "--mark", "standing"], ["show", "S-0001"]
+    )
     assert "  finding  2026-01-01 UTC  x  (standing)\n" in outcome.out

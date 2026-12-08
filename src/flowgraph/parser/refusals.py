@@ -50,6 +50,7 @@ from flowgraph.graph.read import RelationReadError
 from flowgraph.held import UnwritableTextError
 from flowgraph.item.commands import ItemIdError
 from flowgraph.item.progress import ProgressLineError
+from flowgraph.knowledge import MarkError
 from flowgraph.parent import FeatureIdError, RealizesError
 from flowgraph.record import ConfigError
 from flowgraph.record.archive import ArchivedError
@@ -178,6 +179,7 @@ REFUSED = (
     NothingToStartError,
     PaceError,
     KindListedError,
+    MarkError,
     KnowledgeFormatError,
     LineRefError,
     ComplexityError,

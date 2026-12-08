@@ -117,7 +117,7 @@ def _note(given: NoteArguments) -> list[str]:
         "note",
         given.id,
         f"--{given.kind}={given.text}",
-        *([f"--{given.mark}"] if given.mark is not None else []),
+        *([f"--mark={given.mark}"] if given.mark is not None else []),
         *[f"--about={term}" for term in given.about],
         *[f"--governs={path}" for path in given.governs],
         *[f"--supersedes={ref}" for ref in given.supersedes],

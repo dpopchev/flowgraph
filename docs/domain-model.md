@@ -1554,10 +1554,10 @@ that starts with a dash is kept. `commit` runs `fgraph commit` in the directory 
 worktree of the work item, and answers with its line, `committed T-0001 of S-0001 at <sha>`, the sha
 the tool `complete` takes, so a Task is committed and completed with no shell (S-0164);
 `src/flowgraph/mcp/moves.py` holds it.
-Also, the tool note takes the options of fgraph note (B-0048): mark -- standing or open, one
-argument since the command takes one of the two -- and about, governs and supersedes, lists passed
-once per value as --about=TERM, --governs=PATH and --supersedes=REF after the text; a progress line
-given one is refused by fgraph in its own line.
+Also, the tool note takes the options of fgraph note (B-0048): mark -- standing or open, passed
+as --mark=standing or --mark=open -- and about, governs and supersedes, lists passed once per
+value as --about=TERM, --governs=PATH and --supersedes=REF after the text; a progress line given
+one is refused by fgraph in its own line.
 The id of the tool start is optional:
 with no id the tool start takes the first line of the Backlog that can start, as `fgraph start --agent NAME` does (S-0113, S-0121), and answers with the line that names it, so an agent claims its work with no shell (S-0165); `next_to_start` of the status tool is the line it would take.
 Each is written where that command run in the directory of the call writes it (Who writes what):
@@ -2924,9 +2924,9 @@ and its merge tool.
   one of the four are refused, exit 2, nothing written. The table holds the key
   `mark`, `standing` or `open`, only when the line has one, so a file without
   it, as every file written before, is read as no mark, and a file with another
-  word is refused when read, naming the file. `fgraph note` takes at most one of
-  `--standing` and `--open` beside its kind, both together refused by the
-  command line, exit 2, nothing written. `fgraph show` lists the
+  word is refused when read, naming the file. `fgraph note` takes `--mark standing`
+  or `--mark open` beside its kind, another word refused as `'done' is no mark:
+  standing or open`, exit 2, nothing written. `fgraph show` lists the
   lines under `Knowledge (n)` after the Tasks, each with its kind, its date and
   its text, and no heading when there is none; the mark follows the text as
   `(standing)` or `(open)`, as in the line
@@ -2960,8 +2960,8 @@ and its merge tool.
   other work item is noted on `main`. Refused, exit 2 and nothing written: a
   Feature (`F-0001 keeps no progress line: fgraph note --progress takes a work
   item or a Task of it`), `--about` or `--governs` (`a progress line takes no
-  --about and no --governs: it is no knowledge line`), `--standing` or `--open`
-  (`a progress line takes no --standing: it is no knowledge line`: a mark is for
+  --about and no --governs: it is no knowledge line`), `--mark`
+  (`a progress line takes no --mark: it is no knowledge line`: a mark is for
   a knowledge line, and a progress line keeps none), `--supersedes`
   (`a progress line takes no --supersedes: it is no knowledge line`: a progress
   line supersedes no line and none supersedes it, B-0037), a blank text (`text is

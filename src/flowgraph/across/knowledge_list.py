@@ -25,6 +25,8 @@ from flowgraph.knowledge.model import (
     governs_text,
     kind_name,
     line_ref,
+    make_mark,
+    mark_name,
     mark_text,
 )
 from flowgraph.parent import parse_feature_id
@@ -59,13 +61,15 @@ class KnowledgeEntry:
 
 
 def chosen_kind(kind: str | None) -> str | None:
-    """The kind the list is narrowed to; None for no narrowing.
-
-    Raises KindListedError naming the three kinds when it is any other word.
-    """
+    """The kind the list is narrowed to; None for none. Raises KindListedError for another word."""
     if kind is not None and kind not in KINDS_LISTED:
         raise KindListedError(f"--kind {kind!r} is none of {', '.join(KINDS_LISTED)}")
     return kind
+
+
+def chosen_mark(mark: str | None) -> str | None:
+    """The mark the list is narrowed to; None for none. Raises MarkError for any other word."""
+    return None if mark is None else mark_name(make_mark(mark))
 
 
 def sought(text: str | None) -> str | None:
@@ -119,17 +123,21 @@ def holding(entries: Iterable[KnowledgeEntry], text: str | None) -> list[Knowled
 
 
 def newest_first(
-    entries: Iterable[KnowledgeEntry], kind: str | None, about: str | None = None
+    entries: Iterable[KnowledgeEntry],
+    kind: str | None,
+    about: str | None = None,
+    mark: str | None = None,
 ) -> list[KnowledgeEntry]:
-    """The entries of that kind and about that term, every kind and term for none, last noted first.
+    """The entries of that kind, term and mark, every one for none, last noted first.
 
-    Of lines noted at one time the one collected last comes first, so an item's lines noted in
-    one second keep their order reversed too.
+    Of lines noted at one time the one collected last comes first.
     """
     kept = [
         entry
         for entry in entries
-        if (kind is None or entry.kind == kind) and (about is None or about in entry.about)
+        if (kind is None or entry.kind == kind)
+        and (about is None or about in entry.about)
+        and (mark is None or entry.mark == mark)
     ]
     return sorted(reversed(kept), key=lambda entry: entry.noted, reverse=True)
 
@@ -152,16 +160,16 @@ def knowledge_text(
     about: str | None,
     search: str | None = None,
     live: bool = False,
+    mark: str | None = None,
 ) -> str:
     """The entries as the lines fgraph knowledge writes, or one line saying there are none.
 
-    Each line is under its ref, or under the id of its item when it has none. A line ends with
-    its mark, its terms and the files it governs, as fgraph show ends it (S-0081).
+    Each is under its ref, or its item's id; it ends as fgraph show ends it (S-0081).
     """
     if not entries:
         about_it = "" if about is None else f" about {about}"
         held = "" if search is None else f" holding {search!r}"
-        only = "live " if live else ""
+        only = ("live " if live else "") + (f"{mark} " if mark else "")
         return f"no {only}{kind or 'knowledge'} lines{about_it}{held} in the record\n"
     return "".join(
         f"{utc_day(entry.noted)}  {entry.kind}  {entry.ref or entry.item}  {entry.text}"
@@ -202,22 +210,22 @@ def listed_knowledge(
     store: Store,
     search: str | None = None,
     live: bool = False,
+    mark: str | None = None,
 ) -> list[KnowledgeEntry]:
     """The entries fgraph knowledge lists for the options, newest first: both formats read them.
 
-    The lines about that term alone when one is named, and those whose text holds the search when
-    one is given. With live the live lines alone: the supersede is read over every line of the
-    record before the kind and the term narrow the list. Raises KindListedError when the kind is
-    none of the three, TermError when the record holds no term of that name and EmptyPartError
-    when the search is blank. Nothing is written.
+    With live the live lines alone: the supersede is read over every line of the record before
+    the kind, the term, the search and the mark narrow the list. Raises KindListedError, MarkError,
+    TermError for a term the record lacks and EmptyPartError for a blank search.
     """
     narrowed = chosen_kind(kind)
+    marked = chosen_mark(mark)
     term = None if about is None else term_asked(about, store)
     text = sought(search)
     lines = collected(store)
     if live:
         lines = live_entries(lines)
-    return newest_first(holding(lines, text), narrowed, term)
+    return newest_first(holding(lines, text), narrowed, term, marked)
 
 
 def show_knowledge(
@@ -226,11 +234,14 @@ def show_knowledge(
     store: Store,
     search: str | None = None,
     live: bool = False,
+    mark: str | None = None,
 ) -> str:
-    """The text fgraph knowledge gives: the lines of the record, of that kind when one is named.
-
-    It is the text of listed_knowledge for the same options; the refusals are listed_knowledge's.
-    """
+    """The text fgraph knowledge gives: the text of listed_knowledge for the same options."""
     return knowledge_text(
-        listed_knowledge(kind, about, store, search, live), kind, about, search, live
+        listed_knowledge(kind, about, store, search, live, mark),
+        kind,
+        about,
+        search,
+        live,
+        chosen_mark(mark),
     )

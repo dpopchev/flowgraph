@@ -56,6 +56,7 @@ def knowledge_output(
     search: str | None = None,
     live: bool = False,
     unreached: bool = False,
+    mark: str | None = None,
 ) -> str:
     """The output of fgraph knowledge in the format asked for: the same lines in either format.
 
@@ -66,9 +67,9 @@ def knowledge_output(
     chosen = chosen_knowledge_format(format_)
     if unreached:
         found = unreached_entries(
-            listed_knowledge(kind, about, store, search, True), pending_items(store)
+            listed_knowledge(kind, about, store, search, True, mark), pending_items(store)
         )
         return knowledge_json(found) if chosen == JSON else unreached_text(found, kind, search)
     if chosen == JSON:
-        return knowledge_json(listed_knowledge(kind, about, store, search, live))
-    return show_knowledge(kind, about, store, search, live)
+        return knowledge_json(listed_knowledge(kind, about, store, search, live, mark))
+    return show_knowledge(kind, about, store, search, live, mark)

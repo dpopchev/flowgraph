@@ -42,7 +42,10 @@ ALREADY = (
 )
 
 # The line before the run at the parent, so a reader tells that run from the one on the worktree.
-RED_RUN = "fgraph: {task} check run before its first work commit {sha}, where it must fail\n"
+RED_RUN = (
+    "fgraph: {task} routine red proof: check runs at the parent of {sha}, not at it; "
+    "failure next is expected\n"
+)
 
 
 def first_work_commit(history: Iterable[tuple[str, str]], cited: str) -> str | None:

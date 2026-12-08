@@ -50,7 +50,10 @@ REFUSED = (
     r"-- nothing is written; if it is a guard, remove T-0001 and add it again with fgraph add "
     r"task --guard$"
 )
-RED_LINE = "fgraph: T-0001 check run before its first work commit b2, where it must fail\n"
+RED_LINE = (
+    "fgraph: T-0001 routine red proof: check runs at the parent of b2, "
+    "not at it; failure next is expected\n"
+)
 
 
 def started_with(task: Task) -> WorkItemState:

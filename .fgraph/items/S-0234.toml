@@ -51,3 +51,12 @@ description = "Files: src/flowgraph/brief/document.py (the import of with_refs, 
 check = "uv run pytest -q -p no:cacheprovider tests/brief/test_document.py::test_a_knowledge_line_of_the_brief_holds_its_ref tests/brief/test_document.py::test_a_line_that_governs_holds_its_ref && uv run pytest -q -p no:cacheprovider tests/brief tests/functional/test_brief.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "changed: src/flowgraph/brief/document.py wraps the knowledge of the work item and of the Feature with with_refs and each id, and each governing line gains the key ref, null where it has none; tests/brief/test_document.py proves it"
 created = 2026-12-08 08:40:08+00:00
+
+[[tasks]]
+id = "T-1218"
+state = "backlog"
+title = "Prove the ref in every JSON answer on a real record and document it -> brief, show and about of an item, and their tools, list ref"
+description = "Files: new tests/functional/test_knowledge_ref_everywhere.py (the real fgraph and the real fgraph mcp on a record with one Story that holds two knowledge lines under a Feature, one assert per test: the command and the tool each list ref on the own lines of the brief, on its Feature lines, on its governing lines, on the lines of show and on the lines of about); docs/reference.md (one sentence in the passage on the reads of fgraph mcp, holding the exact phrase of the check, plain ASCII). The new test is modelled on the existing functional test of the reads of fgraph mcp, which the standing line B-0091#3 governs and which is not edited. Red first: the test file does not exist, so pytest fails before the work; the phrase had no hit in the docs on 2026-12-08. Out of bounds: src/ and every other test."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_knowledge_ref_everywhere.py && grep -q 'every knowledge line of the JSON of brief, show and about holds its ref' docs/reference.md"
+expected_output = "created: tests/functional/test_knowledge_ref_everywhere.py (pytestmark functional, no xfail mark); changed: docs/reference.md"
+created = 2026-12-08 08:40:17+00:00

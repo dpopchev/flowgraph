@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "U-0069"
 
+[verified]
+answer = "yes"
+text = "Run on 2026-12-08 by subagent haiku-u0077 in the checkout on main at 5e2883bc, which holds aa71aa2f: make check printed \"7666 passed in 1267.37s\", \"[DONE] all checks passed\", exit 0; main moved to be66ba8f during the run by record commits alone. tests/store/test_inbox.py is there; ls of tests/record/store: No such file or directory."
+on = 2026-12-08 12:04:25+00:00
+
 [criterion]
 given = "main after U-0069, where tests/record/store still holds test_inbox.py"
 when = "make check runs"

@@ -21,6 +21,11 @@ depends_on = [
 ]
 filed_during = "B-0073"
 
+[verified]
+answer = "yes"
+text = "Run on 2026-12-08 by subagent haiku-b0093 with the fgraph of main (a92ab344 an ancestor), in a throwaway record. With the check of T-0001 failing, fgraph commit T-0001 --message \"docs: say it (T-0001)\" printed: fgraph: error: T-0001 cannot commit: its check \"grep -q 'as it was before' doc.md\" exited with status 1; exit 2, HEAD e07de0da before and after, doc.md left modified. With doc.md changed so the check passes, the same command printed: committed T-0001 of S-0001 at a1c49eae; exit 0."
+on = 2026-12-08 09:10:34+00:00
+
 [criterion]
 observed = "Lane sonnet-b0073 reported on 2026-12-05: fgraph commit T-1029 committed 97b897fc and printed committed while the check of T-1029 (grep -q 'as it was before the command (B-0073)' docs/domain-model.md) failed, the words wrapped over two lines; fixed by the next commit d6b91afa. Not reproduced by the coordinator."
 expected = "fgraph commit T-nnnn refuses to commit while the check of its Task fails, naming the check, as the skill commit-changes says the commit runs the Task's own check"

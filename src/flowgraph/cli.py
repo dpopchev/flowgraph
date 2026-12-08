@@ -188,7 +188,17 @@ def run(
                         write(flow_output(store, now(), args.weeks, args.last, args.format))
                         return 0
                     said = command_said(
-                        args, store, now, path, open_git, width, config, run_gate, cwd, run_check
+                        args,
+                        store,
+                        now,
+                        path,
+                        open_git,
+                        width,
+                        config,
+                        run_gate,
+                        cwd,
+                        run_check,
+                        write_error,
                     )
             except REFUSED as error:
                 store.restore_files()

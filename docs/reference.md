@@ -737,8 +737,10 @@ naming the Task, the command and the status; nothing is written and the Task
 stays started. A check that passes completes the Task as before. The complete
 then runs the check once more, at the parent of the first commit on the branch
 whose subject cites the Task, as `fgraph commit` writes it (`feat: ...
-(S-0001, T-0001)`), in a worktree of its own that it removes after. Where the
-check exits 0 there, the check could not fail, so the complete is refused
+(S-0001, T-0001)`), in a worktree of its own that it removes after. Before that
+run it writes one line to stderr, `fgraph: T-0001 check run before its first work
+commit 8c1d2e4, where it must fail`, so a reader tells it from the run on the
+worktree; the line holds no check command. Where the check exits 0 there, the check could not fail, so the complete is refused
 with exit 2 and nothing is written, the line saying its check
 exits 0 before its first work commit and naming the way out: remove the Task
 and add it again with `fgraph add task --guard`. A Task added with `--guard`

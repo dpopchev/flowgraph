@@ -11,6 +11,10 @@ about = [
 complexity = "low"
 created = 2026-12-08 08:39:32+00:00
 started = 2026-12-08 10:09:16+00:00
+agent = "haiku-s0236"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-08 10:11:16+00:00, task = "T-1221" },
+]
 
 [criterion]
 given = "a lane in the worktree of a started work item with a changed file that its started Task does not name"
@@ -19,18 +23,33 @@ then = "it is given the JSON list of those files, the same fgraph brief ID --not
 
 [[tasks]]
 id = "T-1221"
-state = "backlog"
+state = "completed"
 title = "Add not_named to the tool brief in src/flowgraph/mcp/reads.py -> the call builds brief ID --format json --not-named when not_named is true, as before when false"
 description = "Files: src/flowgraph/mcp/reads.py (BriefArguments, the command of the tool brief and its description; no other class); new tests/mcp/reads/test_brief_not_named_tool.py (marker view, modelled on the existing test of the read tools beside it, one assert per test). The existing test of the read tools is not edited: the new tests live in their own file, so this Task stands alone whichever of S-0235 and S-0236 lands first; its parametrized test stays green since without not_named the command is as before. Red first: the three named tests do not exist, so pytest fails before the work. Out of bounds: AboutArguments and every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/reads/test_brief_not_named_tool.py::test_brief_with_not_named_ends_its_command_in_the_option tests/mcp/reads/test_brief_not_named_tool.py::test_brief_without_not_named_builds_the_command_as_before tests/mcp/reads/test_brief_not_named_tool.py::test_the_schema_of_brief_lists_not_named_as_optional && uv run pytest -q -p no:cacheprovider tests/mcp tests/functional/test_mcp_reads.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "changed: BriefArguments gains not_named, a boolean that is false by default, with its description; the command of the tool brief ends in --not-named when it is true; the description of the tool says it; tests/mcp/reads/test_brief_not_named_tool.py proves it"
 created = 2026-12-08 08:40:44+00:00
+started = 2026-12-08 10:10:54+00:00
+completed = 2026-12-08 10:15:13+00:00
+commit = "7a4120cfa8c20b605fe1fe01f1730f9c5c6eadfb"
 
 [[tasks]]
 id = "T-1222"
-state = "backlog"
+state = "completed"
 title = "Prove the tool brief with not_named on a real worktree and document it -> the call lists the files not named, and refuses with no started Task"
 description = "Files: new tests/functional/test_mcp_brief_not_named.py (a git repository, a started work item with a started Task and one changed file that its Task does not name, the real fgraph mcp; one assert per test: the call with not_named true lists that file as a JSON list, it equals what the command prints with --not-named, it is a tool error with no started Task, and the call without not_named is the whole brief); docs/reference.md (one sentence in the passage on the reads of fgraph mcp, holding the exact phrase of the check, plain ASCII). The new test is modelled on the existing functional tests of brief --not-named and of the reads of fgraph mcp, neither edited. Red first: the test file does not exist, so pytest fails before the work; not_named had no hit in the docs on 2026-12-08. Out of bounds: src/ and every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_brief_not_named.py && grep -q 'the tool brief takes not_named' docs/reference.md"
 expected_output = "created: tests/functional/test_mcp_brief_not_named.py (pytestmark functional, no xfail mark); changed: docs/reference.md"
 created = 2026-12-08 08:40:51+00:00
+started = 2026-12-08 10:15:19+00:00
+completed = 2026-12-08 10:46:24+00:00
+commit = "097dda31f807fdadd8a11835be6ac2cf4a4458d8"
+
+[[knowledge]]
+kind = "finding"
+text = "Reported by lane haiku-s0236 on 2026-12-08, not rerun by the coordinator: the sentence of the description \"With no started Task the command exits 2, which the tool gives as a tool error\" holds only where the work item has no worktree. With the Story started and its worktree held, fgraph brief ID --not-named with no started Task lists the files changed on the branch since main, over the texts of every Task, and exits 0 (not_named_of, B-0059). So the test of the refusal in tests/functional/test_mcp_brief_not_named.py, test_with_not_named_and_no_started_task_the_call_is_a_tool_error, uses a Story left in the Backlog; the check of T-1222 was not changed and passes. The criterion names no refusal and is not touched by this."
+noted = 2026-12-08 10:47:14+00:00
+about = [
+    "brief",
+    "task",
+]

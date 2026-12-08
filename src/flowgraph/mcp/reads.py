@@ -9,6 +9,11 @@ class BriefArguments(ToolArguments):
     """The arguments of brief: the id of a work item."""
 
     id: str = Field(description="the id of the work item, in any state, as S-0001")
+    not_named: bool = Field(
+        default=False,
+        description="true to list the files changed in the worktree that the started Task "
+        "does not name, as a JSON list, instead of the whole brief",
+    )
 
 
 class ShowArguments(ToolArguments):
@@ -39,7 +44,8 @@ def _status(_: ToolArguments) -> list[str]:
 
 
 def _brief(arguments: BriefArguments) -> list[str]:
-    return ["brief", arguments.id, "--format", "json"]
+    command = ["brief", arguments.id, "--format", "json"]
+    return [*command, "--not-named"] if arguments.not_named else command
 
 
 def _show(arguments: ShowArguments) -> list[str]:
@@ -66,7 +72,9 @@ STATUS = Tool(
 
 BRIEF = Tool(
     "brief",
-    "Print the brief of a work item, as fgraph brief ID --format json prints it",
+    "Print the brief of a work item, as fgraph brief ID --format json prints it; with not_named "
+    "true, the files changed in its worktree that its started Task does not name, as "
+    "fgraph brief ID --format json --not-named prints them",
     BriefArguments,
     _brief,
 )

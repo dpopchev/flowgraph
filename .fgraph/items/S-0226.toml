@@ -6,7 +6,11 @@ about = [
     "knowledge-line",
     "term",
 ]
+complexity = "medium"
 created = 2026-12-07 19:43:55+00:00
+depends_on = [
+    "S-0225",
+]
 
 [criterion]
 given = "a record whose live standing lines govern several files and are about several terms"

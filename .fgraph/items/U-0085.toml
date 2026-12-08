@@ -9,9 +9,6 @@ complexity = "low"
 created = 2026-12-07 17:01:51+00:00
 started = 2026-12-08 06:58:08+00:00
 agent = "haiku-u0085"
-progress = [
-    { text = "red: exit 2", noted = 2026-12-08 06:59:15+00:00, task = "T-1210" },
-]
 depends_on = [
     "S-0220",
     "B-0107",
@@ -32,3 +29,13 @@ check = "uv run pytest tests/development/bump/test_bump_said.py tests/developmen
 expected_output = "changed: bump_release of src/flowgraph/development/bump.py returns Skipped, Unchanged or Committed(version, sha), bump_said gives the line of each as today, and _bumped of src/flowgraph/development/release.py pushes main when the value is a Committed, never by the text of the line; tests/development/bump/test_bump_said.py, created, and tests/development/bump/test_bump_release.py prove it, and fgraph release prints and pushes as before"
 created = 2026-12-08 04:59:46+00:00
 started = 2026-12-08 06:58:32+00:00
+
+[[progress]]
+text = "red: exit 2"
+noted = 2026-12-08 06:59:15+00:00
+task = "T-1210"
+
+[[progress]]
+text = "green: uv run pytest tests/development/bump/test_bump_said.py tests/development/bump/test_bump_release.py tests/development/release/test_release_bump.py -q -p no:cacheprovider -> 32 passed, exit 0"
+noted = 2026-12-08 07:09:04+00:00
+task = "T-1210"

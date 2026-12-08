@@ -6,6 +6,7 @@ from flowgraph.context.model import (
     ContextBudgetError,
     context_text,
     make_budget,
+    session_text,
 )
 from flowgraph.context.read import context_output
 
@@ -16,4 +17,5 @@ __all__ = [
     "context_output",
     "context_text",
     "make_budget",
+    "session_text",
 ]

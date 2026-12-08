@@ -48,12 +48,13 @@ commit = "65b477ac231c096fb6b606e8bd068ef371cbe273"
 
 [[tasks]]
 id = "T-1216"
-state = "backlog"
+state = "started"
 title = "Add ref to the knowledge lines of the JSON of fgraph about of an item -> a work item and a Feature list each line with its ref"
 description = "Files: src/flowgraph/about/document.py (the import of with_refs and the knowledge key of the answer of an item); tests/about/test_about_document.py (the new test test_a_knowledge_row_of_an_item_holds_its_ref; the test test_a_knowledge_row_holds_seven_keys, which the clone run of the drafter at 0ff26fe8 showed failing, is edited to list eight keys, ref included, and renamed test_a_knowledge_row_holds_eight_keys). That is the only test of that file the clone run showed failing; the functional test of the JSON of about passed and is run by the check, not edited. Red first: the new test does not exist, so pytest fails before the work. Out of bounds: the answers of a term and of a file, which already hold ref, and every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/about/test_about_document.py::test_a_knowledge_row_of_an_item_holds_its_ref && uv run pytest -q -p no:cacheprovider tests/about/test_about_document.py tests/functional/test_about_json.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "changed: the answer of an item in src/flowgraph/about/document.py wraps its knowledge list with with_refs and the id of the item; tests/about/test_about_document.py proves it and its row test names eight keys"
 created = 2026-12-08 08:39:59+00:00
+started = 2026-12-08 09:16:46+00:00
 
 [[tasks]]
 id = "T-1217"

@@ -15,6 +15,15 @@ given = "a record with terms of the project and of the process and with live sta
 when = "a SessionStart hook runs fgraph context"
 then = "it prints beside what it prints today the term names, those of the project apart, and each live standing line with its ref, what it governs, its terms and its text cut short, all inside the budget"
 
+[[tasks]]
+id = "T-1240"
+state = "backlog"
+title = "Add session_text to src/flowgraph/context/model.py -> the status, the terms, the standing lines and the open lines share one budget"
+description = "Files: src/flowgraph/context/model.py (57 lines, cap 250), src/flowgraph/context/__init__.py (the export), new tests/context/test_session_text.py (one assert per test). The existing tests tests/context/test_context_text.py and tests/context/test_context_budget.py pass unedited: context_text is at most refactored onto a shared helper. The closing line of the standing lines names fgraph knowledge --live --mark standing; that of the open lines stays fgraph knowledge --live. The refusal of a budget under the status is B-0120 and is not changed here. Run also before the commit: uv run ruff check src tests, uv run pyright, make lines. Out of bounds: every other file."
+check = "uv run pytest -q tests/context/test_session_text.py"
+expected_output = "created: session_text, a pure function exported from src/flowgraph/context/__init__.py, and tests/context/test_session_text.py that proves it: the status whole, the term names whole or counted, the standing lines at most half of what remains, the open lines all the rest, each section that leaves lines out closed by a line that counts them and names the command printing the rest, a budget the status does not fit refused as today"
+created = 2026-12-08 19:12:42+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Unknowns of the inbox note 2026-12-07-claude-context-terms-and-standing-lines.md, as its sender wrote them:  - how the server gives it: a tool `context`, the instructions of `initialize`, a resource, or a prompt. Which of them each host shows its model is not known. Not decided. - how the budget is shared between the status, the open lines, the terms and the standing lines. Not decided. - whether the terms print with their meanings or as names alone, the meaning read with `fgraph about TERM`. Not decided. "

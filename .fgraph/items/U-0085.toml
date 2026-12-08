@@ -17,6 +17,11 @@ depends_on = [
 ]
 filed_during = "S-0220"
 
+[verified]
+answer = "yes"
+text = "Run by subagent haiku-u0085 on 2026-12-08 with the fgraph of main at b06ae6d1, in a throwaway repository with delivery.push set. With a bump that changes a file, fgraph release printed bumped to 0.2.0 at ecb7f59, pushed main to origin, tagged v0.2.0 at ecb7f59, pushed v0.2.0 to origin, exit 0, and main of origin was the commit of the bump. With a bump that changes nothing and one commit not yet pushed, it printed delivery.bump changed no file, tagged v0.3.0 at 1171992, pushed v0.3.0 to origin, exit 0, and main of origin did not move. _bumped of src/flowgraph/development/release.py pushes main on isinstance(bumped, Committed), and the file holds no startswith."
+on = 2026-12-08 07:44:14+00:00
+
 [criterion]
 given = "a repository of fgraph with delivery.bump and delivery.push set, whose release pushes main before the tag when the bump made a commit"
 when = "the developer runs fgraph release"

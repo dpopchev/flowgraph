@@ -27,7 +27,7 @@ def record(cwd: Path) -> None:
     """Fill cwd with a story, a settled question, a plain fact and twelve long open questions."""
     script: list[tuple[int, list[str]]] = [
         (1, ["add", "story", "a title", "--given", "a", "--when", "b", "--then", "c"]),
-        (2, ["note", "S-0001", "--finding", "an old question", "--open"]),
+        (2, ["note", "S-0001", "--finding", "an old question", "--mark", "open"]),
         (
             3,
             [
@@ -43,7 +43,7 @@ def record(cwd: Path) -> None:
     ]
     for number in range(1, QUESTIONS + 1):
         text = f"question {number:02d} {FILLER}"
-        script.append((3 + number, ["note", "S-0001", "--finding", text, "--open"]))
+        script.append((3 + number, ["note", "S-0001", "--finding", text, "--mark", "open"]))
     for day, argv in script:
         on_day(argv, cwd, day)
 

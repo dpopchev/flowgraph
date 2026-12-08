@@ -18,16 +18,34 @@ pytestmark = pytest.mark.functional
 NONE_LINE = "no unreached live standing lines in the record\n"
 
 ADD_TERM = ["add", "term", "gate", "--means", "a check"]
-BARE = ["--decision", "a bare rule", "--standing"]
+BARE = ["--decision", "a bare rule", "--mark", "standing"]
 # S-0001 is completed: its notes are #1 bare standing (wanted), #2 governs a file, #3 about a
 # term, #4 a finding with no mark, #5 a standing line, #6 the bare standing line that supersedes it.
 ON_COMPLETED = (
     ["note", "S-0001", *BARE],
-    ["note", "S-0001", "--decision", "a rule on a file", "--standing", "--governs", "src/gate.py"],
-    ["note", "S-0001", "--decision", "a rule on a term", "--standing", "--about", "gate"],
+    [
+        "note",
+        "S-0001",
+        "--decision",
+        "a rule on a file",
+        "--mark",
+        "standing",
+        "--governs",
+        "src/gate.py",
+    ],
+    ["note", "S-0001", "--decision", "a rule on a term", "--mark", "standing", "--about", "gate"],
     ["note", "S-0001", "--finding", "a finding with no mark"],
-    ["note", "S-0001", "--decision", "a rule to supersede", "--standing"],
-    ["note", "S-0001", "--decision", "its successor", "--standing", "--supersedes", "S-0001#5"],
+    ["note", "S-0001", "--decision", "a rule to supersede", "--mark", "standing"],
+    [
+        "note",
+        "S-0001",
+        "--decision",
+        "its successor",
+        "--mark",
+        "standing",
+        "--supersedes",
+        "S-0001#5",
+    ],
 )
 ON_PENDING = (
     ADD_STORY,

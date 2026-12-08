@@ -2082,9 +2082,10 @@ A work item keeps what the work learned as lines of knowledge. `fgraph note`
 appends a finding, a decision or a deviation to a work item in any state, Completed and Removed included,
 as one write and one commit of the record; `fgraph show` lists the lines after
 the Tasks, each with its kind, the date it was noted and its text, and no
-heading when there is none. A note takes at most one of `--standing` and
-`--open`, the mark of the line, listed after its text. A note takes exactly one of `--finding`,
-`--decision`, `--deviation` and `--progress`, with its text:
+heading when there is none. A note takes `--mark standing` or `--mark open`, the
+mark of the line, listed after its text; another word is refused. A note takes
+exactly one of `--finding`, `--decision`, `--deviation` and `--progress`, with
+its text:
 
 ```sh
 fgraph note S-0001 --finding "the file holds the lines in the order noted"
@@ -2128,8 +2129,8 @@ structure note, the red line of a Task. `fgraph note ID --progress TEXT` keeps
 one on a work item in any state, or on a Task of it, kept on its work item and
 naming the Task, as one write and one commit. A progress line is no knowledge:
 `fgraph knowledge` never lists it, and it takes no `--about`, no `--governs`,
-no `--standing`, no `--open` and no `--supersedes`, each refused naming the
-option, as `a progress line takes no --standing: it is no knowledge line` and
+no `--mark` and no `--supersedes`, each refused naming the option, as
+`a progress line takes no --mark: it is no knowledge line` and
 `a progress line takes no --supersedes: it is no knowledge line`; a Feature takes
 none. `fgraph show` lists the lines of a Task under it, and
 those of the work item under `Progress (n)` after the knowledge lines:
@@ -2152,15 +2153,16 @@ fgraph show S-0001
 #   2026-11-22  the parser is read; next the show
 ```
 
-A line of knowledge may be marked when it is noted: `--open` for a line not
-settled yet, `--standing` for one that holds until a later line supersedes it.
+A line of knowledge may be marked when it is noted: `--mark open` for a line not
+settled yet, `--mark standing` for one that holds until a later line
+supersedes it.
 `fgraph show` and `fgraph knowledge` list the mark right after the text:
 
 ```sh
-fgraph note S-0001 --finding "is the queue one file too" --open
+fgraph note S-0001 --finding "is the queue one file too" --mark open
 # noted S-0001
 
-fgraph note S-0001 --decision "keep one file per item" --standing
+fgraph note S-0001 --decision "keep one file per item" --mark standing
 # noted S-0001
 
 fgraph show S-0001

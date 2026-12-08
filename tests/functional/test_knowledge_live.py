@@ -26,12 +26,13 @@ STANDING = (
         "S-0001",
         "--decision",
         "keep one file per item",
-        "--standing",
+        "--mark",
+        "standing",
         "--supersedes",
         "S-0001#1",
     ],
 )
-OPEN = (4, ["note", "S-0001", "--finding", "is the queue one file too", "--open"])
+OPEN = (4, ["note", "S-0001", "--finding", "is the queue one file too", "--mark", "open"])
 RECORD = [STORY, FIRST_FINDING, STANDING, OPEN]
 
 FEATURE = (5, ["add", "feature", "a feature title", "--criterion", "a developer lists the record"])

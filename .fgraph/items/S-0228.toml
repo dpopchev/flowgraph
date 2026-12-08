@@ -20,3 +20,19 @@ kind = "finding"
 text = "Unknowns of the inbox note 2026-12-07-claude-context-terms-and-standing-lines.md, as its sender wrote them:  - how the server gives it: a tool `context`, the instructions of `initialize`, a resource, or a prompt. Which of them each host shows its model is not known. Not decided. - how the budget is shared between the status, the open lines, the terms and the standing lines. Not decided. - whether the terms print with their meanings or as names alone, the meaning read with `fgraph about TERM`. Not decided. "
 noted = 2026-12-07 19:44:15+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-08 the developer decided (newest), on the plan drafted by subagent sonnet-s0228: fgraph context spends its budget on the status first, then the term names without their meanings, those of the project apart, then the live standing lines, newest first, up to half of what remains, then the open lines, which take all that is left. A standing line prints its ref, the files it governs or \"no file\", its terms or \"no term\", and its text cut at 100 characters, the closing dots included. A section that leaves lines out ends in its own closing line, which counts them and names the command that prints the rest. The default budget stays 10000. Not taken: the standing lines that govern a file first. The same context by fgraph mcp is a Story of its own."
+noted = 2026-12-08 19:12:39+00:00
+mark = "standing"
+about = [
+    "context",
+]
+governs = [
+    "src/flowgraph/context/model.py",
+    "src/flowgraph/context/read.py",
+]
+supersedes = [
+    "S-0228#1",
+]

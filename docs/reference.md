@@ -511,7 +511,10 @@ the checkout of main or the worktree of a work item, and is given what the comma
 prints; a refusal comes back as its one line. The server writes nothing itself
 and ends when the session closes its input; the five reads of fgraph mcp are
 status, brief, show, knowledge and about, each given the JSON its command prints
-with `--format json`; the tool status gives the short document of
+with `--format json`; the tool knowledge takes, each as the option of the command,
+kind, about, search, live,
+unreached and mark (standing or open), so a session reads the live standing lines alone with
+live and mark; the tool status gives the short document of
 `fgraph status --format json --short`, so a big record is answered in the result itself, and
 a work item is read whole with the tool show; every knowledge line of the JSON of brief, show and about holds its ref, as S-0001#2, null where a line has none. Beside them, the moves of fgraph mcp
 are start, hand, block, unblock, note, commit (directory, id, message) and complete, each called in

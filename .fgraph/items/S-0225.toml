@@ -18,6 +18,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-08 16:02:16+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by subagent haiku-s0225 on 2026-12-08 in the checkout of main at 1c202d5e, with the installed fgraph 0.35.0 built at the landing 4bd45c68, on the record of flowgraph, which holds 37 terms. fgraph terms mark gate printed project (1) with mark and process (1) with gate, and no other term; fgraph terms --format json mark gate gave two objects, gate and mark. A fresh fgraph mcp over stdio, tools/call terms with names mark and gate, answered a text identical by cmp to that JSON, 481 bytes; with the directory alone it answered all 37 terms, identical to fgraph terms --format json, 8471 bytes. fgraph terms mark nope exited 2 with nothing on stdout and no term 'nope' in the record on stderr."
+on = 2026-12-08 16:03:16+00:00
+
 [criterion]
 given = "a record of many terms"
 when = "a session asks fgraph terms, or the tool terms of fgraph mcp, for two named terms"

@@ -1,5 +1,5 @@
 id = "U-0085"
-state = "backlog"
+state = "started"
 title = "Cut the decisions of fgraph release read from the text of its bump line from one to none"
 description = "Reported by lane sonnet-s0220 on 2026-12-07: _bumped of src/flowgraph/development/release.py tests whether the line of the bump starts with bumped, because bump_release of src/flowgraph/development/bump.py returns text alone."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-07 17:01:51+00:00
+started = 2026-12-08 06:58:08+00:00
+agent = "haiku-u0085"
 depends_on = [
     "S-0220",
     "B-0107",

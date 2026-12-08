@@ -16,6 +16,11 @@ depends_on = [
     "S-0237",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by subagent haiku-s0224 on 2026-12-08 on main at 5ef0919c, which holds ec6f953e, with the installed fgraph 0.35.0: a fresh fgraph mcp over stdio, tools/call knowledge with live true and mark standing. The record held 767 lines: live 43 standing, 125 open and 495 of no mark, and 104 superseded, 5 of them standing. The tool gave 43 lines, all standing, none missing, extra or twice against the set computed from the unfiltered JSON, the 5 superseded standing lines not among them; its text was byte-identical to fgraph knowledge --format json --live --mark standing, 35430 bytes each."
+on = 2026-12-08 18:16:26+00:00
+
 [criterion]
 given = "a record that holds live standing lines, live lines of no mark and superseded lines"
 when = "an agent calls the tool knowledge for the live standing lines alone"

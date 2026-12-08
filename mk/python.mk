@@ -87,13 +87,18 @@ LAST_RUN := $(CACHE)/pytest/last-run
 TEST_REPORTS := --cov --cov-report=term --cov-report=markdown:$(LAST_RUN)/coverage.md \
   --durations=10 --slowest-file=$(LAST_RUN)/slowest.md
 
+# make test runs the suite on eight processes: one process took 23 minutes on a
+# 14-core machine, eight about 5. More processes oversubscribe the machine; a
+# command line gives another count (make test TEST_JOBS=4), 0 runs one process.
+TEST_JOBS ?= 8
+
 $(LAST_RUN):
 	@mkdir -p $@
 	$(call log_warn,created $@/ -- the reports of the last make test$(comma) removed by make clean)
 
 .PHONY: test
 test: | $(LAST_RUN) ## Pytest with doctests, coverage and the 10 slowest
-	$(call _pytest,$(TEST_REPORTS))
+	$(call _pytest,$(TEST_REPORTS) -n $(TEST_JOBS) --dist worksteal)
 	$(call log_done,tests passed -- reports in $(LAST_RUN)/)
 
 .PHONY: test-quick

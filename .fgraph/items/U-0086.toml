@@ -20,10 +20,12 @@ then = "it exits 0 with every test passed on eight processes"
 
 [[tasks]]
 id = "T-1239"
-state = "started"
+state = "completed"
 title = "Add pytest-xdist to make test -> the tests run on TEST_JOBS processes"
 description = "Change pyproject.toml (pytest-xdist in the dev group, added with uv add --dev), uv.lock (written by uv) and mk/python.mk: a variable TEST_JOBS ?= 8, written once with a comment of one or two sentences saying why 8 (more processes oversubscribe the machine) and how to give another, and -n $(TEST_JOBS) --dist worksteal in the pytest call of the target test alone. test-quick is left as it is. No test file changes: a test that fails only in parallel is reported in the hand-back, never edited or rerun until it passes."
 check = "make -n test | grep -q -e '-n 8 --dist worksteal' && uv run pytest -n 2 -q tests/test_conftest.py"
 expected_output = "make test runs pytest with -n 8 --dist worksteal beside its reports; TEST_JOBS=N on the command line gives another number, 0 one process"
 created = 2026-12-08 18:14:51+00:00
 started = 2026-12-08 18:15:39+00:00
+completed = 2026-12-08 18:28:02+00:00
+commit = "235ff8570cd9ea4fde779d9bd12c6dc43bac309c"

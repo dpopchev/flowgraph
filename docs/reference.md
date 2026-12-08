@@ -21,6 +21,10 @@ fgraph show gate            # the term with its meaning and the day it was added
 name, means, is_a (the terms it is a kind of) and part_of (the terms it is part of), [] for a
 record with no term.
 
+`fgraph terms NAME...` lists only the terms named, in the same groups, order and JSON shape as the
+whole list; a name given twice is listed once, and a name that is no term is refused as `fgraph
+show` refuses it, with nothing on stdout.
+
 A term is of the process of fgraph when its name is one of the 22 fgraph holds
 (backlog, blocked, bucket, bug, completed, criterion, delivery, development,
 feature, gate, in-progress, knowledge-line, landing, planned, record, removed,

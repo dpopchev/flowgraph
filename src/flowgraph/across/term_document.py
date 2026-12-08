@@ -5,9 +5,10 @@ empty list, the keys sorted, an indent of two and a newline.
 """
 
 import json
+from collections.abc import Sequence
 from enum import StrEnum
 
-from flowgraph.across.term_item import TermShown, terms_text
+from flowgraph.across.term_item import TermShown, terms_held, terms_text
 from flowgraph.knowledge import knowledge_fields
 from flowgraph.store.store import Store
 
@@ -43,9 +44,12 @@ def term_json(shown: TermShown) -> str:
     return json.dumps(document, indent=2, sort_keys=True) + "\n"
 
 
-def terms_json(store: Store) -> str:
-    """The terms of the record as a JSON list by name: name, means, is_a and part_of of each."""
-    terms = [store.terms.load_term(name) for name in sorted(store.terms.find_term_names())]
+def terms_json(store: Store, names: Sequence[str] = ()) -> str:
+    """The terms of the record as a JSON list by name: name, means, is_a and part_of of each.
+
+    The names alone, when given; every term of the record for none.
+    """
+    terms = terms_held(store, names)
     document = [
         {
             "is_a": list(term.is_a),
@@ -58,16 +62,17 @@ def terms_json(store: Store) -> str:
     return json.dumps(document, indent=2, sort_keys=True) + "\n"
 
 
-def terms_output(format_: str, store: Store) -> str:
+def terms_output(format_: str, store: Store, names: Sequence[str] = ()) -> str:
     """What fgraph terms prints in that format; the format is chosen before the record is read.
 
-    Raises TermsFormatError naming the word and the two formats when it is neither.
+    The names alone, when given. Raises TermsFormatError naming the word and the two formats when
+    it is neither.
     """
     match format_:
         case TermsFormat.TEXT:
-            return terms_text(store)
+            return terms_text(store, names)
         case TermsFormat.JSON:
-            return terms_json(store)
+            return terms_json(store, names)
     raise TermsFormatError(
         f"--format {format_!r} is not {TermsFormat.TEXT} or {TermsFormat.JSON}, "
         "the two formats of terms"

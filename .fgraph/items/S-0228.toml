@@ -10,7 +10,7 @@ about = [
 complexity = "low"
 created = 2026-12-07 19:44:12+00:00
 started = 2026-12-08 19:12:49+00:00
-agent = "haiku-s0228"
+agent = "sonnet-s0228"
 
 [criterion]
 given = "a record with terms of the project and of the process and with live standing lines"

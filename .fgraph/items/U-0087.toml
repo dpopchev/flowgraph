@@ -1,0 +1,18 @@
+id = "U-0087"
+state = "backlog"
+title = "Cut the functions of src/flowgraph/context/model.py that only tests call from one to none"
+description = "Found by the coordinator at the hand-back of haiku-s0228 on 2026-12-08: src/flowgraph/context/model.py on the branch of S-0228 holds context_text beside session_text, which does its work and more. That no module of src/ calls context_text any more is inferred from the output of T-1241 and not searched: it is checked first. tests/context/test_context_text.py tests it; what of those tests session_text still needs is settled when it is planned."
+about = [
+    "context",
+]
+complexity = "low"
+created = 2026-12-08 19:20:51+00:00
+depends_on = [
+    "S-0228",
+]
+filed_during = "S-0228"
+
+[criterion]
+given = "S-0228 landed, so fgraph context calls session_text"
+when = "fgraph context runs on a record"
+then = "it prints what it printed before, with context_text gone from src/flowgraph/context/model.py"

@@ -1,0 +1,17 @@
+id = "S-0239"
+state = "backlog"
+title = "Raise the tools of fgraph mcp that give a session the context of its record from none to one"
+description = "The second output of the inbox note kept in S-0228, agreed by the developer on 2026-12-08 as a Story of the Backlog; its Tasks are drafted when it is ordered. Not decided, as the sender wrote it: a tool context, the instructions of initialize, a resource, or a prompt; which of them each host shows its model is not known. The tool is the smallest form the drafter sonnet-s0228 saw, and it reaches no session that calls no tool."
+about = [
+    "context",
+]
+created = 2026-12-08 19:12:45+00:00
+depends_on = [
+    "S-0228",
+]
+filed_during = "S-0228"
+
+[criterion]
+given = "a record with terms and live standing lines, and a session of a host that runs no SessionStart hook"
+when = "the session calls the tool context of fgraph mcp"
+then = "it answers the text fgraph context prints"

@@ -18,6 +18,7 @@ progress = [
     { text = "red: exit 1", noted = 2026-12-08 16:08:52+00:00, task = "T-1236" },
     { text = "red: exit 4", noted = 2026-12-08 16:33:04+00:00, task = "T-1237" },
     { text = "red: exit 4", noted = 2026-12-08 16:46:57+00:00, task = "T-1238" },
+    { text = "installed: make wheel install", noted = 2026-12-08 17:08:17+00:00 },
 ]
 depends_on = [
     "S-0225",

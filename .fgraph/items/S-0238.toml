@@ -11,3 +11,9 @@ created = 2026-12-08 18:18:09+00:00
 given = "a runner of a criterion whose When is a session, which needs a throwaway record with items landed and verified, open findings on named items and the development on or off"
 when = "it runs one command that names that state"
 then = "a throwaway record in that state is there"
+
+[[knowledge]]
+kind = "finding"
+text = "Terms of the inbox note 2026-12-08-claude-limits-met-by-subagents.md, as its sender wrote them, not added to the vocabulary: lane -- a subagent that works one work item in its worktree by absolute paths and hands back; runner -- a read-only subagent that runs the criterion of a landed work item on main for the coordinator and hands back what each run printed"
+noted = 2026-12-08 18:18:31+00:00
+mark = "open"

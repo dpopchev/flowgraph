@@ -20,9 +20,10 @@ expected = "both lines print the sha in the one short form"
 
 [[tasks]]
 id = "T-1209"
-state = "backlog"
+state = "started"
 title = "Shorten the sha of the bump line -> fgraph release prints the bump and the tag with the same short sha"
 description = "Files: src/flowgraph/development/bump.py (bump_release says work_tree.short_sha(sha)); src/flowgraph/development/commit.py (WorkTree gets the field short_sha: Callable[[str], str] = keeps_sha with its clause of the docstring; open_git gives partial(commit_git.short_sha, top); the module stays at most 250 lines); src/flowgraph/development/commit_git.py (new adapter short_sha(work_tree, sha), git rev-parse --short sha, the abbreviation make_tag uses); src/flowgraph/development/no_steps.py (the default keeps_sha, the sha as it is); tests/functional/test_release_bump.py (test_release_says_the_bump_then_the_tag expects git rev-parse --short main in both lines); tests/development/bump/test_bump_release.py (one new test: a faked tree whose short_sha gives another text has that text in the line); docs/reference.md (the sample of the bump line, about l.1447, shows the short sha). Design: the short form is git's own, 7 characters in a small repository and 8 in this one, so never a slice of the sha. commit_files keeps returning the full sha, since fgraph commit prints it. Red first: the edited functional test and the new test fail, the bump line holding the full sha. Tried in a clone by subagent sonnet-b0107 on 2026-12-07, with the change of U-0085 in it: no test file outside the two of the check failed in a run of the whole suite. Out of bounds: commit_files and its other callers, make_tag, src/flowgraph/development/release.py, docs/domain-model.md, every other file."
 check = "uv run pytest tests/functional/test_release_bump.py tests/development/bump/test_bump_release.py -q -p no:cacheprovider"
 expected_output = "changed: with delivery.bump set, fgraph release prints bumped to 0.2.0 at SHORT, then tagged v0.2.0 at SHORT, SHORT being the abbreviation git rev-parse --short gives of the commit of the bump; tests/functional/test_release_bump.py and tests/development/bump/test_bump_release.py prove it"
 created = 2026-12-08 04:59:37+00:00
+started = 2026-12-08 05:00:40+00:00

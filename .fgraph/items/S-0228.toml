@@ -43,16 +43,13 @@ commit = "14c3a2d05d90e50be6ca41262dd6b9519de034cd"
 
 [[tasks]]
 id = "T-1242"
-state = "blocked"
+state = "started"
 title = "Prove the terms and the standing lines of fgraph context on a real record and document them -> the criterion runs end to end"
 description = "Files: new tests/functional/test_context_vocabulary.py (the real fgraph on a throwaway record with a project term, a process term and live standing lines; one assert per test: the project names, the process names apart, a standing line with its ref, files, terms and cut text, the newest standing line first, the output within --budget N with the standing lines left out counted); src/flowgraph/parser/context.py (the help names the terms and the standing lines, and a test asserts it, so that the change is seen failing first); docs/reference.md (the passage and examples near lines 2291-2312 and the sentence near 2215; read also the mentions near 890, 2247, 3465 and 3502 and change those that are no longer true). Run make check before the commit. Out of bounds: every other file; an existing test that fails on the new help is reported, never edited."
 check = "uv run pytest -q tests/functional/test_context_vocabulary.py"
 expected_output = "created: tests/functional/test_context_vocabulary.py, no xfail mark; changed: the help of fgraph context in src/flowgraph/parser/context.py and the passages of docs/reference.md that say what fgraph context prints"
 created = 2026-12-08 19:12:44+00:00
 started = 2026-12-08 19:16:53+00:00
-since = 2026-12-08 19:19:46+00:00
-reason = "the gate fails in files outside this brief, committed by T-1240 and T-1241: (1) lint: ruff format would reformat src/flowgraph/context/model.py and tests/context/test_session_text.py (80cd693); (2) T-1241 (14c3a2d) made fgraph context call session_text, whose refusal says \"closing lines take\" where tests/functional/test_context.py::TestABudgetThatIsRefused expects \"closing line take\" as today, so that test fails at HEAD. The fix is one word in the message of session_text in model.py plus the format, both in T-1240's files. T-1242's own check passes (9 of 11 tests passed before the help text change, all 11 after); parser/context.py, the functional test and docs/reference.md are uncommitted in the worktree."
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1243"

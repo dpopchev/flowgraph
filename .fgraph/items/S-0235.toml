@@ -15,6 +15,11 @@ completed = 2026-12-08 10:09:15+00:00
 agent = "haiku-s0235"
 commit = "6d29c055"
 
+[verified]
+answer = "yes"
+text = "Run by subagent sonnet-s0235 on 2026-12-08 with the installed fgraph 0.34.0, built at the landing of S-0235 and holding its merge 6d29c055, in a throwaway repository (git identity from the environment): one standing line S-0001#1 governs src/a.py, about the term gate, and the completed S-0001 and S-0002 each changed src/a.py. The real fgraph mcp over stdio, tools/call about {\"id\": \"src/a.py\", \"through\": true}, answered a text with the keys governed_by, kind, path and terms and no touched_by, byte-identical to what fgraph about src/a.py --through --format json printed: governed_by the line S-0001#1, terms the one entry gate from S-0001#1. tools/call about {\"id\": \"src/a.py\"} with through absent answered the text of fgraph about src/a.py --format json, with touched_by listing S-0002 and S-0001. tools/list gave through as a boolean, default false, required: directory and id. The call was not refused and its stderr was empty."
+on = 2026-12-08 10:34:52+00:00
+
 [criterion]
 given = "a record where a standing line governs src/a.py and several completed work items changed it"
 when = "an agent calls the tool about with the id src/a.py and through true"

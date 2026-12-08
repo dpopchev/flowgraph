@@ -1,5 +1,5 @@
 id = "U-0077"
-state = "backlog"
+state = "started"
 title = "Cut the tests of src/flowgraph/store left in tests/record/store from one to none: test_inbox.py"
 description = "Found by lane haiku-u0069 on 2026-12-06: U-0069 moved the five files its brief named, but its title (three directories to none) and its description (the three old folders end empty) are not met while tests/record/store/test_inbox.py stays; the brief did not name it, so the lane left it. That test_inbox.py tests a module of src/flowgraph/store is the lane's claim, checked when the Tasks are written. Its Tasks are written when it is ordered."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-06 10:19:13+00:00
+started = 2026-12-08 10:35:27+00:00
+agent = "haiku-u0077"
 filed_during = "U-0069"
 
 [criterion]

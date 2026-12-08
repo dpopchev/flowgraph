@@ -1,0 +1,16 @@
+id = "B-0112"
+state = "backlog"
+title = "Cut the lanes that read the line fgraph complete prints before its run at the parent of the first work commit as a fault from two of two to none"
+description = "Filed during S-0234 from the hand-backs of lanes haiku-s0235 and sonnet-s0234 on 2026-12-08; the same reading is kept as a finding on S-0235. Not reproduced by the coordinator beyond the two reports. Open for the developer when it is ordered: the words of the line change, or the lane prompt of ~/.claude says what the line means and the line stays. Its Tasks are written when it is ordered."
+about = [
+    "check",
+    "task",
+]
+complexity = "low"
+created = 2026-12-08 10:09:51+00:00
+filed_during = "S-0234"
+amends = "B-0110"
+
+[criterion]
+observed = "On 2026-12-08 the two lanes of F-0046, haiku-s0235 (T-1219, T-1220) and sonnet-s0234 (T-1214 to T-1218), each reported in its hand-back the line \"fgraph: T-nnnn check run before its first work commit SHA, where it must fail\" of fgraph complete as a surprise worth a look, though each check had been seen red first and every Task was completed; haiku-s0235 added that the check was not red at the first commit, reading the commit named and not its parent as the tree of the run. The line is the one B-0110 added, verified yes."
+expected = "A lane that reads the output of a fgraph complete that succeeds takes the line of the run before the work as a routine step of the complete, on the tree before the commit it names, and reports no finding on it"

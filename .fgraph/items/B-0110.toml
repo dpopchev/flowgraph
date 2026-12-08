@@ -34,3 +34,8 @@ task = "T-1212"
 text = "red: exit 1 (the two new tests fail: check_task_red takes no say; no line in err)"
 noted = 2026-12-08 07:06:43+00:00
 task = "T-1212"
+
+[[progress]]
+text = "green: exit 0 (27 passed; format, lint and pyright clean)"
+noted = 2026-12-08 07:10:47+00:00
+task = "T-1212"

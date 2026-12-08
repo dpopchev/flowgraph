@@ -1,5 +1,5 @@
 id = "S-0235"
-state = "backlog"
+state = "started"
 title = "Raise the answers of the tool about of a file that leave out its history from none to the one asked with through"
 description = "The first slice of S-0225, and the output of S-0224 that asks the tool about for the answer of --through: session flowgraph-35, drafting S-0224 on 2026-12-08, leaves it out of that draft. The name: the tool argument `through`, a boolean, false by default, the same word as the option --through. The command already answers this at 0.34.0; only the tool lacks it. The unknown of the note of S-0225 on how the smaller answer is asked for is settled here by reusing --through. Out of this Story: the part of the vocabulary fgraph terms gives, and several paths in one read. It changes the module of the read tools of fgraph mcp, as the Story of not_named under this Feature does, so the two are never started at once. Drafted by read-only subagent sonnet-s0227 on 2026-12-08; no check was run by it."
 parent = "F-0046"
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-08 08:39:24+00:00
+started = 2026-12-08 09:09:30+00:00
+agent = "haiku-s0235"
 
 [criterion]
 given = "a record where a standing line governs src/a.py and several completed work items changed it"

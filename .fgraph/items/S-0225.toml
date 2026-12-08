@@ -31,6 +31,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/mcp/terms/test_terms_names_t
 expected_output = "changed: the tool terms takes names, a list of text that is empty by default, with its description; with names the command it builds is terms --format json -- NAME..., with none it is as before; the description of the tool says it; tests/mcp/terms/test_terms_names_tool.py, created, proves it"
 created = 2026-12-08 14:38:23+00:00
 
+[[tasks]]
+id = "T-1232"
+state = "backlog"
+title = "Prove the tool terms with names on a real record and document it -> its answer is the JSON the command prints for them"
+description = "Files: new tests/functional/test_mcp_terms_named.py (the real fgraph mcp over stdio, run as the other functional tests of its tools run it, on a record of three terms, one assert per test: the names lane and gate answer what fgraph terms --format json lane gate prints; no names answer what the command prints with none; the names gate and nope are a tool error that names nope); docs/reference.md (one sentence at the end of the paragraph on the tools terms and relate, with the exact words of the check on one line, plain ASCII). Red first: the test file is absent, so pytest fails, and the grep has no hit. Out of bounds: the source, every existing test, every other file."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_terms_named.py && grep -q 'The tool terms takes names' docs/reference.md && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
+expected_output = "created: tests/functional/test_mcp_terms_named.py (marker functional, no xfail mark), which shows the real fgraph mcp asked for two named terms giving the text fgraph terms --format json prints for them; changed: docs/reference.md"
+created = 2026-12-08 14:38:32+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Unknowns of the inbox note 2026-12-07-claude-small-answers-for-terms-and-about.md, as its sender wrote them:  - how the smaller answer is asked for: a flag per part (`--no-history`, `--names`), a list of fields, or a budget in characters as `fgraph context --budget` has. Not decided. - whether the history of a file belongs to `about` at all once a plan read exists (the note `2026-12-07-claude-plan-context-by-paths-and-terms.md` asks for one with no history); the two may be one piece of work. Not decided. - whether an answer cut by a budget says what it left out and which command prints the rest, as `fgraph context` does. Not decided. "

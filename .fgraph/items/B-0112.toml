@@ -44,3 +44,7 @@ about = [
 text = "red: exit 1 -- test_the_run_at_the_parent_is_announced_by_one_line_before_it and test_the_complete_says_which_run_is_the_one_before_the_work fail on the old line; pytest half otherwise 25 passed"
 noted = 2026-12-08 12:46:15+00:00
 task = "T-1228"
+
+[[progress]]
+text = "installed: make wheel install"
+noted = 2026-12-08 13:51:01+00:00

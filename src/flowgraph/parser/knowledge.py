@@ -68,6 +68,11 @@ def knowledge_command(commands: Commands) -> argparse.ArgumentParser:
         "and are about no term",
     )
     knowledge.add_argument(
+        "--mark",
+        metavar="MARK",
+        help="list the lines of one mark alone: standing or open",
+    )
+    knowledge.add_argument(
         "--format",
         default=TEXT,
         metavar="FORMAT",

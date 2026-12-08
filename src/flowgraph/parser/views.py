@@ -64,6 +64,7 @@ def view_said(
                     args.search,
                     args.live,
                     args.unreached,
+                    args.mark,
                 )
             )
         case "terms":

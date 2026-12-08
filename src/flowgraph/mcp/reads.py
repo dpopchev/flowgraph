@@ -1,5 +1,7 @@
 """The reads of fgraph mcp: the tools that print a view of the record as JSON and write nothing."""
 
+from typing import Literal
+
 from pydantic import Field
 
 from flowgraph.mcp.tools import Tool, ToolArguments
@@ -39,6 +41,29 @@ class AboutArguments(ToolArguments):
     )
 
 
+class KnowledgeArguments(ToolArguments):
+    """The arguments of knowledge: the options of fgraph knowledge, each one optional."""
+
+    kind: Literal["finding", "decision", "deviation"] | None = Field(
+        default=None, description="the lines of one kind alone"
+    )
+    about: str | None = Field(default=None, description="the lines about one term alone")
+    search: str | None = Field(
+        default=None, description="the lines whose text holds this text, in any case"
+    )
+    live: bool = Field(
+        default=False, description="true for the live lines alone: those no later line supersedes"
+    )
+    unreached: bool = Field(
+        default=False,
+        description="true for the live standing lines of finished items that govern no file "
+        "and are about no term",
+    )
+    mark: Literal["standing", "open"] | None = Field(
+        default=None, description="the lines of one mark alone: standing or open"
+    )
+
+
 def _status(_: ToolArguments) -> list[str]:
     return ["status", "--format", "json", "--short"]
 
@@ -52,8 +77,17 @@ def _show(arguments: ShowArguments) -> list[str]:
     return ["show", arguments.id, "--format", "json"]
 
 
-def _knowledge(_: ToolArguments) -> list[str]:
-    return ["knowledge", "--format", "json"]
+def _knowledge(arguments: KnowledgeArguments) -> list[str]:
+    texts = (("kind", arguments.kind), ("about", arguments.about), ("search", arguments.search))
+    return [
+        "knowledge",
+        "--format",
+        "json",
+        *[f"--{name}={text}" for name, text in texts if text is not None],
+        *(["--live"] if arguments.live else []),
+        *(["--unreached"] if arguments.unreached else []),
+        *([f"--mark={arguments.mark}"] if arguments.mark is not None else []),
+    ]
 
 
 def _about(arguments: AboutArguments) -> list[str]:
@@ -88,8 +122,10 @@ SHOW = Tool(
 
 KNOWLEDGE = Tool(
     "knowledge",
-    "List the knowledge lines of the record, as fgraph knowledge --format json prints them",
-    ToolArguments,
+    "List the knowledge lines of the record, as fgraph knowledge --format json prints them; "
+    "kind, about, search, live, unreached and mark are the options of the command of that name, "
+    "each one narrowing the list: live and mark standing give the live standing lines alone",
+    KnowledgeArguments,
     _knowledge,
 )
 

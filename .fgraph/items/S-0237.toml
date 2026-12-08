@@ -22,3 +22,15 @@ description = "Files: src/flowgraph/parser/knowledge.py (note_command: the exclu
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_note_mark_option.py tests/parser/test_note_mark.py tests/mcp/moves/test_move_tools.py tests/item/test_note_progress.py tests/functional/test_note_mark.py tests/functional/test_note_progress_mark.py tests/functional/test_context.py tests/functional/test_governs_folder.py tests/functional/test_graph_rules.py tests/functional/test_knowledge_governs.py tests/functional/test_knowledge_live.py tests/functional/test_knowledge_unreached.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines && ! grep -qE -e '--(standing|open)' docs/reference.md"
 expected_output = "changed: fgraph note takes --mark standing or --mark open; --standing and --open are refused as options it does not know, exit 2; a word that is no mark is refused with the line 'done' is no mark: standing or open, exit 2; a progress line given a mark is refused as before, its line saying a progress line takes no --mark: it is no knowledge line; the tool note takes the same arguments and passes --mark; tests/functional/test_note_mark_option.py, created, proves it, and docs/reference.md and docs/domain-model.md say it"
 created = 2026-12-08 11:13:30+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-08 the developer decided (agree): the mark of a knowledge line is spelled one way on the command line, --mark standing|open; fgraph note sets the mark with it and fgraph knowledge filters by it, with no flag of its own for each mark."
+noted = 2026-12-08 11:13:32+00:00
+mark = "standing"
+about = [
+    "mark",
+]
+governs = [
+    "src/flowgraph/parser/knowledge.py",
+]

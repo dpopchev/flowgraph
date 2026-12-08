@@ -56,12 +56,13 @@ waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1243"
-state = "backlog"
+state = "started"
 title = "Fix the refusal and the format of session_text of T-1240 -> the existing tests of fgraph context and ruff format pass"
 description = "Corrects the output of T-1240, found by lane haiku-s0228 at 14c3a2d0; worked before T-1242, which is blocked on it. Files: src/flowgraph/context/model.py, tests/context/test_session_text.py. The existing test tests/functional/test_context.py is run by the check and not edited. The least budget stays as T-1240 counts it, the status and the closing line of each section, since the standing decision S-0228#2 ends each section that leaves lines out in its own closing line; only the words of the refusal go back. Out of bounds: every other file."
 check = "uv run ruff format --check src/flowgraph/context tests/context && uv run pytest -q tests/context tests/functional/test_context.py"
 expected_output = "changed: src/flowgraph/context/model.py, the refusal of session_text reading \"the status and its closing line take\" as before S-0228, and formatted; tests/context/test_session_text.py formatted"
 created = 2026-12-08 19:20:34+00:00
+started = 2026-12-08 19:21:04+00:00
 
 [[knowledge]]
 kind = "finding"

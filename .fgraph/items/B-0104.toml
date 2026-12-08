@@ -11,6 +11,7 @@ started = 2026-12-08 13:27:02+00:00
 agent = "haiku-b0104"
 progress = [
     { text = "red: exit 1", noted = 2026-12-08 13:27:35+00:00, task = "T-1229" },
+    { text = "green: exit 0", noted = 2026-12-08 13:30:03+00:00, task = "T-1229" },
 ]
 filed_during = "U-0079"
 

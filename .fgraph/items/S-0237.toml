@@ -13,6 +13,11 @@ completed = 2026-12-08 12:21:37+00:00
 agent = "sonnet-s0237"
 commit = "2b2fcfe3"
 
+[verified]
+answer = "yes"
+text = "Run by subagent haiku-s0237 with the fgraph of main at 4cf8f466, which holds 2b2fcfe3, in a throwaway repository: fgraph note S-0001 --decision \"keep one store\" --mark standing printed noted S-0001, exit 0; fgraph knowledge then printed \"2026-12-08 UTC  decision  S-0001#1  keep one store  (standing)\" and fgraph show S-0001 --format json gave the line \"mark\": \"standing\". The same note with --standing was refused, exit 2: unrecognized arguments: --standing."
+on = 2026-12-08 12:22:38+00:00
+
 [criterion]
 given = "a work item in the record"
 when = "the developer runs fgraph note S-0001 --decision TEXT --mark standing"

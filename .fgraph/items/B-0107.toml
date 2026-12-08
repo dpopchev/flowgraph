@@ -43,3 +43,8 @@ started = 2026-12-08 06:12:59+00:00
 text = "red edit: functional test expects the short sha on both lines"
 noted = 2026-12-08 05:01:03+00:00
 task = "T-1209"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-08 06:13:07+00:00
+task = "T-1211"

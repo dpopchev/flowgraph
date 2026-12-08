@@ -11,3 +11,9 @@ created = 2026-12-08 08:04:13+00:00
 [criterion]
 observed = "the sender reports on 2026-12-08, in a throwaway record of fgraph 0.33.0: a Story with one Finding noted open; fgraph about S-0001 prints its knowledge line as kind, day and text, `finding  2026-12-08 UTC  waybill -- the document that travels with a shipment`, with no mark"
 expected = "each knowledge line of fgraph about ID shows its mark where it has one, open or standing, the form a suggestion: `finding  open  2026-12-08 UTC  waybill -- the document that travels with a shipment`; a line with no mark prints as it does now"
+
+[[knowledge]]
+kind = "finding"
+text = "Unknowns of the inbox note 2026-12-08-claude-about-item-shows-no-mark.md, as its sender wrote them:  - the JSON form and the tool: `mcp__fgraph__about` of a term returned `mark` on each line in the sender's record; whether about of an item does was not observed. - brief and show: whether their text forms omit the mark too was not observed. Beside them, reported on 2026-12-08 by read-only subagent sonnet-s0227 at main 1b90ad51 and not re-run by the coordinator: `fgraph about S-0222 --format json` lists each knowledge line with the keys about, governs, kind, mark, noted, supersedes, text, so the JSON of about of an item holds the mark; the knowledge lines of `fgraph brief S-0222 --format json` hold about, governs, kind, noted, text, no mark. The text forms were not read by it."
+noted = 2026-12-08 08:04:20+00:00
+mark = "open"

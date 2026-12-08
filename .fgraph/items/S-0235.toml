@@ -24,3 +24,12 @@ description = "Files: src/flowgraph/mcp/reads.py (AboutArguments, the command of
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/reads/test_about_through_tool.py::test_about_with_through_ends_its_command_in_the_option tests/mcp/reads/test_about_through_tool.py::test_about_without_through_builds_the_command_as_before tests/mcp/reads/test_about_through_tool.py::test_the_schema_of_about_lists_through_as_optional && uv run pytest -q -p no:cacheprovider tests/mcp tests/functional/test_mcp_reads.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "changed: AboutArguments gains through, a boolean that is false by default, with its description; the command of the tool about ends in --through when it is true; the description of the tool says it; tests/mcp/reads/test_about_through_tool.py proves it"
 created = 2026-12-08 08:40:27+00:00
+
+[[tasks]]
+id = "T-1220"
+state = "backlog"
+title = "Prove the tool about with through on a real record and document it -> the call gives governed_by and terms with no touched_by"
+description = "Files: new tests/functional/test_mcp_about_through.py (a git repository, a standing line that governs a file, a completed work item that changed it, the real fgraph mcp; one assert per test: the answer with through true holds governed_by and terms and no touched_by, it is the text the command prints with --through, and the answer without through still holds touched_by); docs/reference.md (one sentence in the passage on the reads of fgraph mcp, holding the exact phrase of the check, plain ASCII). Red first: the test file does not exist, so pytest fails before the work; the phrase had no hit in the docs on 2026-12-08. Out of bounds: src/, the existing functional test of the reads of fgraph mcp (standing line B-0091#3) and every other file."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_about_through.py && grep -q 'the tool about takes through' docs/reference.md"
+expected_output = "created: tests/functional/test_mcp_about_through.py (pytestmark functional, no xfail mark); changed: docs/reference.md"
+created = 2026-12-08 08:40:35+00:00

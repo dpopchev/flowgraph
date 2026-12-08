@@ -4,8 +4,13 @@ title = "Cut the commits fgraph commit T-nnnn makes while the check of its Task 
 description = "Filed during B-0073 from the hand-back of lane sonnet-b0073 on 2026-12-05. Its Tasks are written when it is ordered."
 about = [
     "task",
+    "check",
 ]
+complexity = "medium"
 created = 2026-12-05 09:05:13+00:00
+depends_on = [
+    "B-0110",
+]
 filed_during = "B-0073"
 
 [criterion]

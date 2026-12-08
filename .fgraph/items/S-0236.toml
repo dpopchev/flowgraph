@@ -11,6 +11,7 @@ about = [
 complexity = "low"
 created = 2026-12-08 08:39:32+00:00
 started = 2026-12-08 10:09:16+00:00
+agent = "haiku-s0236"
 
 [criterion]
 given = "a lane in the worktree of a started work item with a changed file that its started Task does not name"

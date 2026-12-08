@@ -1,11 +1,13 @@
 id = "B-0095"
-state = "backlog"
+state = "removed"
 title = "Cut the checks fgraph complete T-nnnn runs on a tree other than the worktree of its work item from every one to none"
 description = "Filed during B-0071 from the hand-back of lane sonnet-b0071 on 2026-12-05. Its Tasks are written when it is ordered."
 about = [
     "task",
 ]
 created = 2026-12-05 10:50:12+00:00
+removed = 2026-12-08 06:12:21+00:00
+reason = "removed on the word of the developer of 2026-12-08 (remove): its title does not reproduce, the check that decides fgraph complete ran in the worktree of the work item in every one of five runs. That the check reads the worktree and not the commit given, its one half that reproduces, is kept as the finding on it and is not worked"
 filed_during = "B-0071"
 
 [criterion]

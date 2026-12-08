@@ -14,3 +14,12 @@ amends = "B-0110"
 [criterion]
 observed = "On 2026-12-08 the two lanes of F-0046, haiku-s0235 (T-1219, T-1220) and sonnet-s0234 (T-1214 to T-1218), each reported in its hand-back the line \"fgraph: T-nnnn check run before its first work commit SHA, where it must fail\" of fgraph complete as a surprise worth a look, though each check had been seen red first and every Task was completed; haiku-s0235 added that the check was not red at the first commit, reading the commit named and not its parent as the tree of the run. The line is the one B-0110 added, verified yes."
 expected = "A lane that reads the output of a fgraph complete that succeeds takes the line of the run before the work as a routine step of the complete, on the tree before the commit it names, and reports no finding on it"
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-08 the developer decided in session flowgraph-3b (go, then do the steps on my behalf): the words of the line change, the lane prompt of ~/.claude is not what carries the meaning. The line becomes \"fgraph: T-nnnn routine red proof: check runs at the parent of SHA, not at it; failure next is expected\", the first of the two wordings drafted by read-only subagent sonnet-b0112, chosen over \"fgraph: T-nnnn red proof, routine: check on the tree before SHA; the failure next is expected\", whose \"before SHA\" can still be read as a time. Its one Task is filed and not started; a later session starts it. This settles the question the description left open."
+noted = 2026-12-08 12:30:31+00:00
+about = [
+    "check",
+    "task",
+]

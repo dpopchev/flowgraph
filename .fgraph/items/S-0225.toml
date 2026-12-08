@@ -9,6 +9,11 @@ complexity = "low"
 created = 2026-12-07 19:43:48+00:00
 started = 2026-12-08 14:38:35+00:00
 agent = "haiku-s0225"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-08 14:40:44+00:00, task = "T-1230" },
+    { text = "red: exit 1", noted = 2026-12-08 14:54:58+00:00, task = "T-1231" },
+    { text = "red: exit 1", noted = 2026-12-08 14:57:36+00:00, task = "T-1232" },
+]
 
 [criterion]
 given = "a record of many terms"
@@ -17,30 +22,39 @@ then = "it is given those two alone, the tool's answer the JSON the command prin
 
 [[tasks]]
 id = "T-1230"
-state = "backlog"
+state = "completed"
 title = "Add NAME... to fgraph terms -> it lists the named terms alone"
 description = "Files: src/flowgraph/across/term_item.py (new terms_held(store, names); terms_text takes the names); src/flowgraph/across/term_document.py (terms_json and terms_output take the names); src/flowgraph/parser/views.py (passes args.names); src/flowgraph/parser/item_commands.py (calls terms_command, drops the import of TermsFormat it no longer uses); new src/flowgraph/parser/terms.py (terms_command: the names and --format, moved there since item_commands would pass its 250 lines); docs/reference.md (one paragraph after the one on the JSON of terms, holding the words fgraph terms NAME...); new tests/parser/test_terms_named.py; new tests/across/test_terms_named.py (marker view); new tests/functional/test_terms_named.py (marker functional). One assert per test. Design: NAME is an optional repeated positional, nargs \"*\"; an unknown name raises the TermNotFoundError that show raises. Red first: the three test files are absent, so pytest fails; with them written and the source unchanged the draft saw 12 failed, 2 passed, and the grep no hit. Tried in a clone by subagent sonnet-s0225 on 2026-12-08, before S-0224 landed: the whole suite passed with all three Tasks done. Out of bounds: the tool terms, every existing test, every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/parser/test_terms_named.py tests/across/test_terms_named.py tests/functional/test_terms_named.py && uv run pytest -q -p no:cacheprovider tests/parser tests/across tests/functional/test_terms_apart.py tests/functional/test_terms_json.py tests/functional/test_command_help.py && grep -q 'fgraph terms NAME' docs/reference.md && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "changed: fgraph terms gate task and fgraph terms --format json gate list those terms alone, in the groups and the order of the whole list and the JSON of the same shape, a name given twice listed once; a name that is no term is refused as fgraph show refuses it, exit 2, nothing on stdout; with no name the output is as it was; tests/parser/test_terms_named.py, tests/across/test_terms_named.py and tests/functional/test_terms_named.py, created, prove it, and docs/reference.md says it"
 created = 2026-12-08 14:38:13+00:00
+started = 2026-12-08 14:39:01+00:00
+completed = 2026-12-08 14:51:06+00:00
+commit = "1645e9d8bc0ecc19edb865c10750c377897ebced"
 
 [[tasks]]
 id = "T-1231"
-state = "backlog"
+state = "completed"
 title = "Give the tool terms of fgraph mcp a names argument -> it builds the command with them"
 description = "Files: src/flowgraph/mcp/terms.py (new TermsArguments, _terms and the description of the tool; no other tool); new tests/mcp/terms/test_terms_names_tool.py (marker view, one assert per test); tests/mcp/terms/test_term_tools.py (test_terms_takes_the_directory_alone, which pins the fields to directory, becomes test_terms_takes_the_directory_and_the_names, which expects directory and names; no other test of it). Design: the tool filters nothing itself, so the command stays the one definition and the one that refuses; the -- keeps a name from being read as an option. Red first: the new test file is absent, so pytest fails; with both files written and the source unchanged the draft saw 3 failed, 7 passed. Out of bounds: the functional tests of the MCP tools, which the check runs and the standing line B-0091#3 covers, and every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/terms/test_terms_names_tool.py tests/mcp/terms/test_term_tools.py && uv run pytest -q -p no:cacheprovider tests/mcp tests/functional/test_mcp_terms.py tests/functional/test_mcp_reads.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "changed: the tool terms takes names, a list of text that is empty by default, with its description; with names the command it builds is terms --format json -- NAME..., with none it is as before; the description of the tool says it; tests/mcp/terms/test_terms_names_tool.py, created, proves it"
 created = 2026-12-08 14:38:23+00:00
+started = 2026-12-08 14:51:11+00:00
+completed = 2026-12-08 14:56:43+00:00
+commit = "5a237542b4b685d05fc74c2c213a0f3c441b6166"
 
 [[tasks]]
 id = "T-1232"
-state = "backlog"
+state = "completed"
 title = "Prove the tool terms with names on a real record and document it -> its answer is the JSON the command prints for them"
 description = "Files: new tests/functional/test_mcp_terms_named.py (the real fgraph mcp over stdio, run as the other functional tests of its tools run it, on a record of three terms, one assert per test: the names lane and gate answer what fgraph terms --format json lane gate prints; no names answer what the command prints with none; the names gate and nope are a tool error that names nope); docs/reference.md (one sentence at the end of the paragraph on the tools terms and relate, with the exact words of the check on one line, plain ASCII). Red first: the test file is absent, so pytest fails, and the grep has no hit. Out of bounds: the source, every existing test, every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_terms_named.py && grep -q 'The tool terms takes names' docs/reference.md && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "created: tests/functional/test_mcp_terms_named.py (marker functional, no xfail mark), which shows the real fgraph mcp asked for two named terms giving the text fgraph terms --format json prints for them; changed: docs/reference.md"
 created = 2026-12-08 14:38:32+00:00
+started = 2026-12-08 14:56:49+00:00
+completed = 2026-12-08 15:51:57+00:00
+commit = "f58a5fdab7e6ee4715065989b2ea5771022c569b"
 
 [[knowledge]]
 kind = "finding"

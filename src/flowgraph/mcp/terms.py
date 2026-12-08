@@ -21,8 +21,19 @@ class RelateArguments(ToolArguments):
     second: str = Field(description="the term it is a kind of or part of")
 
 
-def _terms(_: ToolArguments) -> list[str]:
-    return ["terms", "--format", "json"]
+class TermsArguments(ToolArguments):
+    """The arguments of terms: the names of the terms to list alone, every term for none."""
+
+    names: list[str] = Field(
+        default_factory=list,
+        description="the names of the terms to list alone, once each; every term for none",
+    )
+
+
+def _terms(given: TermsArguments) -> list[str]:
+    if not given.names:
+        return ["terms", "--format", "json"]
+    return ["terms", "--format", "json", "--", *given.names]
 
 
 def _relate(given: RelateArguments) -> list[str]:
@@ -33,8 +44,8 @@ TERM_TOOLS = (
     Tool(
         "terms",
         "List the terms of the record as one JSON list, each with its name, means, is_a and "
-        "part_of, as fgraph terms --format json prints it",
-        ToolArguments,
+        "part_of, as fgraph terms --format json prints it; with names, only those terms",
+        TermsArguments,
         _terms,
     ),
     Tool(

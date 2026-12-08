@@ -21,6 +21,10 @@ fgraph show gate            # the term with its meaning and the day it was added
 name, means, is_a (the terms it is a kind of) and part_of (the terms it is part of), [] for a
 record with no term.
 
+`fgraph terms NAME...` lists only the terms named, in the same groups, order and JSON shape as the
+whole list; a name given twice is listed once, and a name that is no term is refused as `fgraph
+show` refuses it, with nothing on stdout.
+
 A term is of the process of fgraph when its name is one of the 22 fgraph holds
 (backlog, blocked, bucket, bug, completed, criterion, delivery, development,
 feature, gate, in-progress, knowledge-line, landing, planned, record, removed,
@@ -540,7 +544,7 @@ configuration and config_set sets one key, each called on main.
 config_set refuses development.approver, development.gate, delivery.push, delivery.bump and delivery.install, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
 An agent reads and relates the terms of the record through the tools terms and relate: terms gives
 the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, on main
-alone; a term itself is added with the tool add_term.
+alone; a term itself is added with the tool add_term. The tool terms takes names, a list of text that is empty by default: with names it answers the JSON of only those terms, as fgraph terms --format json NAME... prints it, and a name that is no term is a tool error.
 
 ```sh
 claude mcp add fgraph -- fgraph mcp

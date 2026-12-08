@@ -68,7 +68,7 @@ def view_said(
                 )
             )
         case "terms":
-            return Said(terms_output(args.format, store))
+            return Said(terms_output(args.format, store, args.names))
         case "graph":
             return Said(graph_text(args.format, store))
         case "about":

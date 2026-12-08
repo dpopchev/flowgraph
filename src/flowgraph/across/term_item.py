@@ -3,6 +3,7 @@
 Each runs on the store of a record, as the commands of a work item do (`flowgraph.item.commands`).
 """
 
+from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from datetime import datetime
 
@@ -15,7 +16,7 @@ from flowgraph.parent import parse_feature_id
 from flowgraph.record import Now
 from flowgraph.relation import Standing, closes_cycle
 from flowgraph.store.store import KINDS, Store
-from flowgraph.term.model import TermError, make_term, named_by, relate
+from flowgraph.term.model import Term, TermError, make_term, named_by, relate
 from flowgraph.term.process import TermOf, term_of
 from flowgraph.work_item import parse_work_item_id
 
@@ -134,17 +135,26 @@ def term_text(shown: TermShown) -> str:
     )
 
 
-def terms_text(store: Store) -> str:
+def terms_held(store: Store, names: Sequence[str] = ()) -> list[Term]:
+    """The terms of the names given, by name once each; every term of the record for none.
+
+    Raises TermNotFoundError for a name the record holds no term of.
+    """
+    if not names:
+        return [store.terms.load_term(name) for name in sorted(store.terms.find_term_names())]
+    return [store.terms.load_term(name) for name in sorted(set(names))]
+
+
+def terms_text(store: Store, names: Sequence[str] = ()) -> str:
     """The lines fgraph terms writes: the terms of the project, then those of the process.
 
     Each group is under 'project (N)' or 'process (N)', each term two columns in by name with its
     meaning; a group with no term is left out, and one line says so for none. The side of a term
-    is term_of its name, read at each listing and kept nowhere.
+    is term_of its name, read at each listing and kept nowhere. The names alone, when given.
     """
-    names = sorted(store.terms.find_term_names())
-    if not names:
+    terms = terms_held(store, names)
+    if not terms:
         return "no terms in the record\n"
-    terms = [store.terms.load_term(name) for name in names]
     groups = (
         (side, [term for term in terms if term_of(term.name) is side])
         for side in (TermOf.PROJECT, TermOf.PROCESS)

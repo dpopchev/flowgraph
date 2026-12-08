@@ -62,13 +62,15 @@ commit = "aba624b58479103875f97db11cca313d238082c7"
 
 [[tasks]]
 id = "T-1217"
-state = "started"
+state = "completed"
 title = "Add ref to the knowledge lines of the JSON of fgraph brief -> the brief lists ref on its own, its Feature's and its governing lines"
 description = "Files: src/flowgraph/brief/document.py (the import of with_refs, the part of the Feature, the governing lines and the JSON of the brief); tests/brief/test_document.py (two new tests; the two tests the clone run of the drafter at 0ff26fe8 showed failing, test_the_feature_holds_its_parts_and_its_knowledge and test_a_line_that_governs_holds_its_item_kind_day_text_terms_and_files, are edited so their expected keys and lines gain ref). The clone run showed exactly these two failing; the functional test of the brief passed and is run by the check, not edited. Red first: the two named tests do not exist, so pytest fails before the work. Out of bounds: the keys mark and supersedes, the text form of the brief and every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/brief/test_document.py::test_a_knowledge_line_of_the_brief_holds_its_ref tests/brief/test_document.py::test_a_line_that_governs_holds_its_ref && uv run pytest -q -p no:cacheprovider tests/brief tests/functional/test_brief.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "changed: src/flowgraph/brief/document.py wraps the knowledge of the work item and of the Feature with with_refs and each id, and each governing line gains the key ref, null where it has none; tests/brief/test_document.py proves it"
 created = 2026-12-08 08:40:08+00:00
 started = 2026-12-08 09:19:48+00:00
+completed = 2026-12-08 09:23:14+00:00
+commit = "c476c607b001150ce5ad4f162ec356a5b6506e73"
 
 [[tasks]]
 id = "T-1218"

@@ -1,0 +1,15 @@
+id = "B-0113"
+state = "backlog"
+title = "Cut the lines of the warning of a dirty checkout of main that fgraph brief ID --not-named prints among the files not named from every one to none"
+description = "Filed during S-0236 from the hand-back of lane haiku-s0236 on 2026-12-08. To reproduce first, when ordered: one that does not reproduce is removed. Its Tasks are written when it is ordered."
+about = [
+    "brief",
+    "worktree",
+]
+complexity = "low"
+created = 2026-12-08 10:47:17+00:00
+filed_during = "S-0236"
+
+[criterion]
+observed = "Lane haiku-s0236 reported on 2026-12-08: fgraph brief S-0236 --not-named, run in the worktree of S-0236 while a merge of S-0234 was open in the checkout of main, printed the lines \"checkout of main: FILE\" of the warning of a dirty checkout in the same output as the files not named; the lane read them as stdout. The JSON the tool brief gives with not_named held no such line. Not reproduced by the coordinator; whether the lines go to stdout or to stderr, shown as one stream by the lane's shell, is not known."
+expected = "A lane that reads the standard output of fgraph brief ID --not-named reads the files its started Task does not name and nothing else; the warning of the checkout of main, where it is printed, goes to stderr"

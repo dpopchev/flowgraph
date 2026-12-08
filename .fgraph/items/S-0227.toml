@@ -18,3 +18,12 @@ kind = "finding"
 text = "Unknowns of the inbox note 2026-12-07-claude-refs-in-every-knowledge-answer.md, as its sender wrote them:  - where the ref stands in the text lines of `brief` and `show`. Not decided. - which command reads a ref back: `show REF`, `about REF` without `--through`, or both. Not decided. "
 noted = 2026-12-07 19:44:08+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Seen by subagent sonnet-s0234 on 2026-12-08 on fgraph 0.34.0, after its first slice S-0234 landed, in a throwaway record where F-0001#3 supersedes F-0001#2 and S-0001#3 supersedes S-0001#1: the JSON of fgraph brief S-0001 holds no key supersedes or superseded_by on its Feature lines and its governing lines, so F-0001#2 reads as live beside the line that replaced it; the JSON of fgraph about of an item holds supersedes and no superseded_by, while that of fgraph show holds both; about of a work item lists no governing line. Each line holds its ref. This is what S-0234 left out of its slice, the keys mark and supersedes on the lines of the brief, and what is left for this Story."
+noted = 2026-12-08 11:41:59+00:00
+about = [
+    "knowledge-line",
+    "brief",
+]

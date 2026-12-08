@@ -24,13 +24,15 @@ expected = "fgraph commit T-nnnn refuses to commit while the check of its Task f
 
 [[tasks]]
 id = "T-1213"
-state = "started"
+state = "completed"
 title = "Run the check of the Task in fgraph commit -> fgraph commit T-nnnn refuses, commits nothing, while that check fails"
 description = "Worked after B-0110, which edits src/flowgraph/parser/checks.py. Files: src/flowgraph/parser/checks.py (check_command: after the check_task_in_worktree of a block, an unblock and a commit, a commit calls check_task_run as the complete does, with the verb commit; its line of the docstring); src/flowgraph/development/task_run.py (check_task_run takes a last parameter verb: str = \"complete\" and gives it to check_task_passes); src/flowgraph/development/task_check.py (check_task_passes takes verb: str = \"complete\", and its refusal says cannot {verb}); new tests/functional/test_commit_check.py (on the pattern of the functional test of the check of a complete, test_complete_task_check: with the check exit 2 the commit exits 2 with the line of the output, HEAD is where it was, git status --porcelain lists the new file as untracked alone; with the check true it commits; four tests, one assert each); tests/functional/test_brief_commit_agree.py, tests/functional/test_commit_checkout_dirty.py, tests/functional/test_commit_deletions.py, tests/functional/test_commit_task.py (their calls of fgraph commit are given a run_check, the UNCHECKED of test_commit_writes; what they assert does not change); docs/reference.md (the section of fgraph commit, about l.360-368, says the check run and the refusal); docs/domain-model.md (the refusals of fgraph commit, about l.1166-1178, say it). Design: commit runs the same function as complete, so the check runs in the worktree of the work item, the files not committed included, and before the other refusals of a commit; a guard runs its check too; a Task with no check and the development off run none, as before. The MCP tool commit goes through the same checks and is not edited. Red first: the check exits 4, tests/functional/test_commit_check.py missing. Tried in a clone by subagent sonnet-b0093 on 2026-12-08: in a run of the whole suite the four test files named above were the only ones to fail, 20 failed and 5 errors, each for a run_check not given; the words of the docs and the lint were not tried. Out of bounds: the module task_red and what it refuses (F-0040#6), the module commit_task, the text of the menu of --help, the description of the MCP tool, every other file."
 check = "uv run pytest tests/functional/test_commit_check.py -q -p no:cacheprovider"
 expected_output = "changed: fgraph commit T-nnnn of a started Task whose check fails exits 2 with the line fgraph: error: T-0001 cannot commit: its check \"exit 2\" exited with status 2, HEAD, the index and the files left as they were; a check that passes commits as before, and the refusal of fgraph complete keeps its words; tests/functional/test_commit_check.py, created, proves it, and docs/reference.md and docs/domain-model.md say it"
 created = 2026-12-08 08:03:04+00:00
 started = 2026-12-08 08:03:34+00:00
+completed = 2026-12-08 08:45:43+00:00
+commit = "a36b5aed38f58f1628b8e6f6970b1c2d064d7f86"
 
 [[knowledge]]
 kind = "decision"

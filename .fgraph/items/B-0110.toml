@@ -9,9 +9,6 @@ complexity = "low"
 created = 2026-12-08 06:10:59+00:00
 started = 2026-12-08 07:04:45+00:00
 agent = "haiku-b0110"
-progress = [
-    { text = "red: exit 4", noted = 2026-12-08 07:05:36+00:00, task = "T-1212" },
-]
 filed_during = "B-0095"
 
 [criterion]
@@ -27,3 +24,13 @@ check = "uv run pytest -q -p no:cacheprovider tests/development/task_red/test_ta
 expected_output = "changed: with the development on, fgraph complete T-nnnn --commit SHA of a red-first Task writes to stderr, before its check runs at the parent of its first work commit, the one line \"fgraph: T-nnnn check run before its first work commit SHA, where it must fail\"; a complete that makes no such run writes no such line; when that run is made and what it refuses do not change; tests/development/task_red/test_task_red.py and tests/functional/test_complete_red_proof.py prove it"
 created = 2026-12-08 07:04:22+00:00
 started = 2026-12-08 07:05:05+00:00
+
+[[progress]]
+text = "red: exit 4"
+noted = 2026-12-08 07:05:36+00:00
+task = "T-1212"
+
+[[progress]]
+text = "red: exit 1 (the two new tests fail: check_task_red takes no say; no line in err)"
+noted = 2026-12-08 07:06:43+00:00
+task = "T-1212"

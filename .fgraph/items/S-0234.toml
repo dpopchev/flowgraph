@@ -85,6 +85,15 @@ started = 2026-12-08 09:23:17+00:00
 completed = 2026-12-08 10:03:53+00:00
 commit = "c51656feb40c4b7d08769a12b9e8a944ef767711"
 
+[[knowledge]]
+kind = "finding"
+text = "The two cases its verify left untried were run by subagent sonnet-s0234 on 2026-12-08, on the word of the developer (go), with the installed fgraph 0.34.0 in the throwaway repository of the first run: a standalone Upkeep U-0001 with a standing decision that governs src/a.py, a decision F-0001#3 that supersedes F-0001#2, and a finding S-0001#3 that supersedes S-0001#1. fgraph brief S-0001 --format json listed governed_by F-0001#3 and U-0001#1, feature.knowledge F-0001#1 to #3 and knowledge S-0001#1 to #3; show and about of S-0001 and of F-0001 listed each line of the item with its ref, the superseded ones included. Missing, null or wrong refs: 0 in each of the ten answers; each tool answered the JSON of its command. So the criterion holds for a governing line of an item other than the Feature and for a superseded line."
+noted = 2026-12-08 11:41:55+00:00
+about = [
+    "knowledge-line",
+    "brief",
+]
+
 [[progress]]
 text = "red: exit 2"
 noted = 2026-12-08 09:10:29+00:00

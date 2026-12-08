@@ -12,3 +12,8 @@ criteria = [
     "An agent that calls the tool about of a file with through is given the lines that govern it and the terms they reach, without the history of the file",
     "A lane that calls the tool brief with not_named is given the files its started Task does not name",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-08 the developer pasted the /goal line of F-0046 in session flowgraph-3b, bound to 8 hours, set at 10:50 EET (08:50 UTC): develop F-0046 until fgraph show F-0046 lists S-0234, S-0235 and S-0236 completed; the session is the coordinator and hands each whole work item to one subagent, at most 3 at once. The first start waited for the landing of B-0093 by session flowgraph-88, which ended at about 11:05 EET."
+noted = 2026-12-08 09:09:18+00:00

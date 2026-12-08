@@ -24,6 +24,11 @@ depends_on = [
     "S-0225",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by subagent sonnet-s0226 on 2026-12-08 in the checkout of main at ea946b1d, with the installed fgraph 0.35.0 built at the landing 6a63db53, on the record of flowgraph, which holds 43 live standing lines. One read, fgraph about src/flowgraph/development/task_red.py src/flowgraph/parser/knowledge.py tests/functional/test_mcp_reads.py src/flowgraph/not_made_yet.py task mark --through --format json, gave S-0237#1, B-0091#3 and F-0040#6, each once, the three a script that does not call fgraph about had found before it by filtering fgraph knowledge --live --mark standing; each with its ref, text, mark, governs and about; the six terms they reach, mark, task, knowledge-line, work-item, feature and record, each with its meaning; and missing src/flowgraph/not_made_yet.py. The text prints the same lines with their ref, mark, about where there is one and governs, and that path under Not in the repository. A fresh fgraph mcp over stdio, tools/call about with the list of ids and through true, answered a text identical by cmp to that JSON. The one read is 4231 bytes; fgraph about ID --format json of the five ids that exist sums to 21739."
+on = 2026-12-08 17:10:01+00:00
+
 [criterion]
 given = "a record whose live standing lines govern several files and are about several terms"
 when = "a session asks in one read, a command or a tool, for several paths and several terms"

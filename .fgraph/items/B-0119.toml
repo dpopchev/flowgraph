@@ -1,0 +1,13 @@
+id = "B-0119"
+state = "backlog"
+title = "Cut the refusals of fgraph commit of a Task whose output is a progress note that do not name the commit of that note from every one to none"
+description = "Filed on 2026-12-08 as its sender wrote it, the third of five parts of the inbox note 2026-12-08-claude-limits-met-by-subagents.md, sent by the session claude-a6 of ~/.claude. The claim is the sender's and is not verified by the coordinator: reproduced first when it is ordered. Its Tasks are written then. The part:\n\nBroken today: a Spike whose one Task has a progress note as its output; actual `fgraph commit T-nnnn` answers \"nothing to commit\", since fgraph commits each note itself, and the lane completes the Task at the commit of the note -- it works, at the price of one refused call the lane text does not foresee; expected the refusal names the commit of the note as the one to complete at; steps a Spike with one Task, `fgraph note Q-nnnn --progress TEXT` in its worktree, then `fgraph commit T-nnnn --message TEXT`."
+about = [
+    "spike",
+    "task",
+]
+created = 2026-12-08 18:18:02+00:00
+
+[criterion]
+observed = "the sender reports on 2026-12-08, on fgraph 0.35.0: of a Spike whose one Task has a progress note as its output, fgraph commit T-nnnn answers \"nothing to commit\", since fgraph commits each note itself, and the lane completes the Task at the commit of the note; it works, at the price of one refused call the lane text does not foresee"
+expected = "the refusal names the commit of the note as the one to complete at"

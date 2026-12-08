@@ -20,12 +20,13 @@ then = "every knowledge line of the answer, the item's own, the Feature's and th
 
 [[tasks]]
 id = "T-1214"
-state = "backlog"
+state = "started"
 title = "Add with_refs to src/flowgraph/knowledge/model.py -> with_refs(item, parts) returns the parts each with the key ref, the place counted from 1"
 description = "Files: src/flowgraph/knowledge/model.py (the function, about 5 lines; the file is 240 lines of the cap of 250 that make lines counts, so no other line is added); src/flowgraph/knowledge/__init__.py (the import and the __all__ entry, in sorted place); new tests/knowledge/test_knowledge_ref.py (marker view, one assert per test: the first part has the ref S-0001#1, the second S-0001#2, the parts keep their other keys, an empty list gives []). Red first: the two named tests do not exist, so pytest fails before the work. Out of bounds: every JSON builder and every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/knowledge/test_knowledge_ref.py::test_each_part_gets_the_ref_of_its_place tests/knowledge/test_knowledge_ref.py::test_no_part_gives_no_ref && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "created: with_refs(item: str, parts: Sequence[dict[str, Any]]) -> list[dict[str, Any]] in src/flowgraph/knowledge/model.py, using line_ref; exported from src/flowgraph/knowledge/__init__.py; tests/knowledge/test_knowledge_ref.py proves it"
 created = 2026-12-08 08:39:41+00:00
+started = 2026-12-08 09:10:06+00:00
 
 [[tasks]]
 id = "T-1215"

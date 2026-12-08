@@ -1,5 +1,5 @@
 id = "S-0237"
-state = "backlog"
+state = "started"
 title = "Cut the options of fgraph note that set the mark of a line from two, --standing and --open, to one, --mark"
 description = "Agreed by the developer on 2026-12-08, with the plan of S-0224: the mark of a knowledge line is spelled one way, --mark standing|open; fgraph note sets the mark with it and fgraph knowledge filters by it (S-0224). --standing and --open are removed from fgraph note, not kept beside it. Places of the repository ~/.claude that type the old flags, changed there by its own session: skills/fgraph/SKILL.md:269, skills/intake/SKILL.md:94 and 141, and the file.sh of skills/intake/assets/sample, sample-2 and sample-3."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-08 11:12:59+00:00
+started = 2026-12-08 11:13:34+00:00
+agent = "sonnet-s0237"
 
 [criterion]
 given = "a work item in the record"

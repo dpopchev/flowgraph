@@ -33,12 +33,13 @@ commit = "913cfc3ec4e2328893f5085eb123989089f9cfa2"
 
 [[tasks]]
 id = "T-1226"
-state = "backlog"
+state = "started"
 title = "Give the tool knowledge every option of fgraph knowledge -> it answers what the command prints for them"
 description = "Files: src/flowgraph/mcp/reads.py (KnowledgeArguments; _knowledge builds knowledge --format json and the option of each argument given, a text as --option=value; the description of the tool names the arguments); docs/reference.md (the sentence of the reads of fgraph mcp, wrapped, with the words unreached and mark (standing or open) on one line); new tests/mcp/reads/test_knowledge_tool.py; new tests/functional/test_mcp_knowledge_mark.py (the server run as tests of the MCP reads run it, on a record that holds live standing lines, a live open line, live lines of no mark and a superseded standing line). Design: the tool filters nothing itself, so the command stays the one definition and the one that refuses; mark is typed as in the tool note. Red first: both test files are absent, so pytest exits 4. Tried in a clone at ba1f419c by subagent sonnet-s0224 on 2026-12-08, before S-0236 changed the module of the reads. Out of bounds: the other tools, every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/reads/test_knowledge_tool.py tests/functional/test_mcp_knowledge_mark.py && uv run pytest -q -p no:cacheprovider tests/mcp tests/functional/test_mcp_reads.py && grep -q 'unreached and mark (standing or open)' docs/reference.md && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "changed: the tool knowledge of fgraph mcp takes kind, about, search, live, unreached and mark, each the option of the command, and answers the JSON the command prints for them; with none given it answers as before; tests/functional/test_mcp_knowledge_mark.py, created, shows the tool asked for the live standing lines alone giving the JSON of fgraph knowledge --format json --live --mark standing, and tests/mcp/reads/test_knowledge_tool.py, created, the arguments"
 created = 2026-12-08 11:13:42+00:00
+started = 2026-12-08 12:50:38+00:00
 
 [[knowledge]]
 kind = "finding"

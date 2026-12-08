@@ -513,7 +513,7 @@ and ends when the session closes its input; the five reads of fgraph mcp are
 status, brief, show, knowledge and about, each given the JSON its command prints
 with `--format json`; the tool status gives the short document of
 `fgraph status --format json --short`, so a big record is answered in the result itself, and
-a work item is read whole with the tool show. Beside them, the moves of fgraph mcp
+a work item is read whole with the tool show; every knowledge line of the JSON of brief, show and about holds its ref, as S-0001#2, null where a line has none. Beside them, the moves of fgraph mcp
 are start, hand, block, unblock, note, commit (directory, id, message) and complete, each called in
 the directory its command is run in, main for the start of a work item, its worktree for its Tasks.
 The commit runs `fgraph commit` in the worktree the call names and answers with its line, which ends

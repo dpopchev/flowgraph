@@ -10,6 +10,9 @@ complexity = "medium"
 created = 2026-12-05 09:05:13+00:00
 started = 2026-12-08 08:03:08+00:00
 agent = "sonnet-b0093"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-08 08:04:19+00:00, task = "T-1213" },
+]
 depends_on = [
     "B-0110",
 ]

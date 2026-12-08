@@ -11,3 +11,9 @@ created = 2026-12-08 08:03:41+00:00
 given = "a record with the term shipment and a link from it to src/freight/shipment.py, name Shipment"
 when = "a session reads fgraph about of the term shipment and of the file src/freight/shipment.py"
 then = "the term lists the file and the name that carry it, and the file lists the term it carries"
+
+[[knowledge]]
+kind = "finding"
+text = "Unknowns of the inbox note 2026-12-08-claude-term-carried-by.md, as its sender wrote them:  - declared or inferred: the link is written by hand, or read from the items about the term and the files their Tasks changed. The second needs no new write and is coarse: every file of a work item about two terms carries both. - a model name no term holds: the sender would like it listed and does not know a language-neutral way to find one; left out unless there is one. - one audit or two: S-0230 (audit-vocabulary-and-knowledge) asks for an audit of the terms as well. - who writes the link: the lane that writes the type, on its wi/ branch, or the coordinator on main. The 55 terms the note counts in the ~/.claude record are inferred by its sender, 53 measured on 2026-12-07 plus 2 added on 2026-12-08, not counted."
+noted = 2026-12-08 08:03:52+00:00
+mark = "open"

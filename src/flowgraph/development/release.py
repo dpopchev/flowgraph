@@ -37,7 +37,7 @@ from typing import assert_never
 
 from flowgraph.criterion import Hypothesis
 from flowgraph.development.branch import MAIN
-from flowgraph.development.bump import BumpError, bump_release, no_step
+from flowgraph.development.bump import BumpError, Committed, bump_release, bump_said, no_step
 from flowgraph.development.commit import OpenGit, ReleaseSteps, Said, WorkTree
 from flowgraph.development.gate import RunGate
 from flowgraph.development.git import GitError
@@ -144,10 +144,11 @@ def _bumped(work_tree: WorkTree, tag: str, config: Config, run_step: RunGate) ->
     is not pushed, no tag made, when git refuses the push.
     """
     try:
-        said = bump_release(config.delivery.bump, work_tree, tag, run_step)
+        bumped = bump_release(config.delivery.bump, work_tree, tag, run_step)
     except BumpError as error:
         raise ReleaseError(str(error)) from error
-    if not (config.delivery.push and said.startswith("bumped")):
+    said = bump_said(bumped)
+    if not (config.delivery.push and isinstance(bumped, Committed)):
         return said
     try:
         remote = work_tree.landing.push(MAIN)

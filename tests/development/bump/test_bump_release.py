@@ -8,7 +8,11 @@ from typing import Never
 import pytest
 
 from flowgraph.development.bump import (
+    Bumped,
     BumpError,
+    Committed,
+    Skipped,
+    Unchanged,
     bump_command,
     bump_message,
     bump_release,
@@ -68,7 +72,7 @@ class Fake:
             uncommitted_files=self.listed,
         )
 
-    def bumped(self, bump: object = BUMP) -> str:
+    def bumped(self, bump: object = BUMP) -> Bumped:
         return bump_release(bump, self.tree(), "v0.2.0", self.run)  # type: ignore[arg-type]
 
 
@@ -104,12 +108,12 @@ def test_the_files_it_changed_are_committed_alone_with_the_message() -> None:
     ]
 
 
-def test_the_commit_is_said_with_its_sha() -> None:
-    assert Fake().bumped() == f"bumped to 0.2.0 at {SHA}\n"
+def test_the_commit_is_returned_with_its_version_and_its_sha() -> None:
+    assert Fake().bumped() == Committed("0.2.0", SHA)
 
 
-def test_the_commit_is_said_with_the_short_sha_the_tree_gives() -> None:
-    assert Fake(shorten=lambda sha: sha[:4]).bumped() == "bumped to 0.2.0 at 9f8e\n"
+def test_the_commit_is_returned_with_the_short_sha_the_tree_gives() -> None:
+    assert Fake(shorten=lambda sha: sha[:4]).bumped() == Committed("0.2.0", "9f8e")
 
 
 def test_nothing_is_committed_when_the_command_changed_nothing() -> None:
@@ -118,8 +122,8 @@ def test_nothing_is_committed_when_the_command_changed_nothing() -> None:
     assert fake.commits == []
 
 
-def test_a_command_that_changed_nothing_says_so() -> None:
-    assert Fake(after=()).bumped() == "delivery.bump changed no file\n"
+def test_a_command_that_changed_nothing_is_returned_as_unchanged() -> None:
+    assert Fake(after=()).bumped() == Unchanged()
 
 
 def test_a_failing_command_raises_naming_the_key_the_command_and_its_status() -> None:
@@ -153,8 +157,8 @@ def test_a_dirty_tree_runs_no_command() -> None:
     assert fake.ran == []
 
 
-def test_no_bump_says_nothing() -> None:
-    assert Fake().bumped(NOT_BUMPED) == ""
+def test_no_bump_is_returned_as_skipped() -> None:
+    assert Fake().bumped(NOT_BUMPED) == Skipped()
 
 
 def test_no_bump_runs_no_command() -> None:

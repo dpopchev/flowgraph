@@ -8,6 +8,7 @@ its files in place: fgraph reverts nothing.
 
 import json
 from collections.abc import Sequence
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Never, assert_never
 
@@ -22,6 +23,27 @@ PLACEHOLDER = "{version}"
 
 class BumpError(Exception):
     """A bump refused: the tree is dirty before the command, or the command exits with a failure."""
+
+
+@dataclass(frozen=True)
+class Skipped:
+    """No bump is set: nothing is run and nothing is committed."""
+
+
+@dataclass(frozen=True)
+class Unchanged:
+    """The command ran and changed no file, so nothing is committed."""
+
+
+@dataclass(frozen=True)
+class Committed:
+    """A commit of the bump: the version without its v, and the short sha the tree gives."""
+
+    version: str
+    sha: str
+
+
+Bumped = Skipped | Unchanged | Committed
 
 
 def no_step(*_: object) -> Never:
@@ -47,16 +69,16 @@ def _paths(names: Sequence[str]) -> list[Path]:
     return [Path(name) for name in names]
 
 
-def bump_release(bump: Bumping, work_tree: WorkTree, version: str, run_step: RunGate) -> str:
-    """Run the bump at the top of the work tree and commit what it changed; the lines to say.
+def bump_release(bump: Bumping, work_tree: WorkTree, version: str, run_step: RunGate) -> Bumped:
+    """Run the bump at the top of the work tree and commit what it changed; what it did.
 
-    Nothing is said for no bump. Raises BumpError naming the files when the tree is dirty before
-    the command, and naming the key, the command and its status when the command fails, its
-    files left in place. A command that changes no file commits nothing and says so.
+    Raises BumpError naming the files when the tree is dirty before the command, and naming the
+    key, the command and its status when the command fails, its files left in place. A command
+    that changes no file commits nothing and is Unchanged.
     """
     match bump:
         case NotBumped():
-            return ""
+            return Skipped()
         case BumpedBy(command):
             dirty = work_tree.uncommitted_files()
             if dirty:
@@ -71,8 +93,21 @@ def bump_release(bump: Bumping, work_tree: WorkTree, version: str, run_step: Run
                 left = f"; the files it changed stay: {', '.join(changed)}" if changed else ""
                 raise BumpError(f"{written} exited with status {status}{left}")
             if not changed:
-                return f"{DELIVERY_BUMP} changed no file\n"
+                return Unchanged()
             sha = work_tree.commit_files(_paths(changed), bump_message(version))
-            return f"bumped to {version.removeprefix('v')} at {work_tree.short_sha(sha)}\n"
+            return Committed(version.removeprefix("v"), work_tree.short_sha(sha))
+        case _ as unreachable:
+            assert_never(unreachable)
+
+
+def bump_said(bumped: Bumped) -> str:
+    """The line a release says of its bump; nothing for no bump."""
+    match bumped:
+        case Skipped():
+            return ""
+        case Unchanged():
+            return f"{DELIVERY_BUMP} changed no file\n"
+        case Committed(version, sha):
+            return f"bumped to {version} at {sha}\n"
         case _ as unreachable:
             assert_never(unreachable)

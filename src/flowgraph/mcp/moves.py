@@ -137,6 +137,10 @@ def _complete(given: CompleteArguments) -> list[str]:
 
 
 ANSWERS = "; it answers with the line the command prints"
+CHECK_RUNS = (
+    "; its check runs with the environment of the server, which a call cannot set: a check that"
+    " needs a TMPDIR is run through the fgraph command instead"
+)
 
 MOVE_TOOLS = (
     Tool(
@@ -167,13 +171,16 @@ MOVE_TOOLS = (
         "Commit the work of a started Task, the files changed in its work tree that its brief "
         "names, as fgraph commit does"
         + ANSWERS
-        + ", which ends with the sha the tool complete takes",
+        + ", which ends with the sha the tool complete takes"
+        + CHECK_RUNS,
         CommitArguments,
         _commit,
     ),
     Tool(
         "complete",
-        "Complete a Task at the commit of its work, refused when its check fails" + ANSWERS,
+        "Complete a Task at the commit of its work, refused when its check fails"
+        + ANSWERS
+        + CHECK_RUNS,
         CompleteArguments,
         _complete,
     ),

@@ -1,6 +1,6 @@
 id = "B-0104"
 state = "started"
-title = "Cut the checks of a Task that the MCP tools commit and complete run without the TMPDIR its lane must give from every one to none"
+title = "Cut the tools commit and complete that do not say their check runs without the TMPDIR of its lane from two to none"
 description = "Found by lane opus-u0079 on 2026-12-07 while completing T-1192 and T-1193 of U-0079. The claim is the lane's and is not verified by the coordinator: checked when the Tasks are written. Beside B-0103 (a drafted check must not set TMPDIR=/tmp) and B-0095 (the tree a check runs on). Its Tasks are written when it is ordered."
 about = [
     "check",
@@ -9,6 +9,10 @@ complexity = "low"
 created = 2026-12-07 08:33:42+00:00
 started = 2026-12-08 13:27:02+00:00
 agent = "haiku-b0104"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-08 13:27:35+00:00, task = "T-1229" },
+    { text = "green: exit 0", noted = 2026-12-08 13:30:03+00:00, task = "T-1229" },
+]
 filed_during = "U-0079"
 
 [criterion]
@@ -17,12 +21,15 @@ expected = "a lane can give the check that commit and complete run through the M
 
 [[tasks]]
 id = "T-1229"
-state = "backlog"
+state = "completed"
 title = "Add the environment of the check to the descriptions of the tools commit and complete -> a lane reads there to use the CLI"
 description = "Files: src/flowgraph/mcp/moves.py (a constant CHECK_RUNS, \"; its check runs with the environment of the server, which a call cannot set: a check that needs a TMPDIR is run through the fgraph command instead\", as two adjacent literals inside parentheses, appended to the descriptions of commit and complete); tests/mcp/moves/test_move_tools.py (one new test parametrized on commit and complete, test_a_move_that_runs_a_check_says_it_takes_the_environment_of_the_server, asserting \"environment of the server\" is in tool(name).description). Red first: that test; today -k selects no test, so pytest exits 5. Tried in a clone by read-only subagent sonnet-b0104 on 2026-12-08: the new test 2 failed before the change, 32 passed in the file after it; the whole suite 7672 passed; ruff, pyright and make lines clean. Out of bounds: src/flowgraph/mcp/closing.py (the tool land), any environment passed to a check or to the gate, every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/moves/test_move_tools.py -k environment_of_the_server && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "changed: the descriptions of the tools commit and complete of fgraph mcp, as tools/list gives them, say that the check runs with the environment of the server, which a call cannot set, and that a check needing a TMPDIR is run through the fgraph command instead; tests/mcp/moves/test_move_tools.py proves it for both tools"
 created = 2026-12-08 13:26:39+00:00
+started = 2026-12-08 13:27:19+00:00
+completed = 2026-12-08 13:32:38+00:00
+commit = "b61eccdc6dc544c42cd984a73dfbfa46d2456bfa"
 
 [[knowledge]]
 kind = "decision"
@@ -33,6 +40,19 @@ noted = 2026-12-07 19:46:45+00:00
 kind = "finding"
 text = "Reproduced on fgraph 0.32.1 on 2026-12-08 by subagent sonnet-b0093 in a throwaway record: fgraph mcp started over stdio with a known TMPDIR, the check of T-0002 printenv TMPDIR to a file; after tools/call commit and tools/call complete the file held the TMPDIR of the server. tools/list gave commit the arguments directory, id and message and complete the arguments directory, id and commit, none for an environment. Read by the coordinator in src/flowgraph/development/gate.py:48: run_gate is subprocess.run(command, shell=True, cwd=directory, check=False) with no env, so a check takes the environment of the process that runs fgraph, the server under fgraph mcp. So it stays, by the decision of 2026-12-07. Not reached by the subagent: a completed through the tool, refused there by the red-first rule since its check passes before the first work commit, which is apart from TMPDIR. The description of B-0104 names B-0103 beside it, which was removed on 2026-12-07."
 noted = 2026-12-08 06:10:18+00:00
+about = [
+    "check",
+]
+
+[[knowledge]]
+kind = "deviation"
+text = "The developer chose describe on 2026-12-08 and agreed the new title with it: the tools say that their check runs without the TMPDIR of its lane, and no TMPDIR is passed to a check"
+noted = 2026-12-08 13:56:26+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-08 the developer decided in session flowgraph-c3 (describe): the descriptions of the tools commit and complete say that the check runs with the environment of the server and that a check needing a TMPDIR is run through the CLI; no argument for an environment is built. Its ground: read-only subagent sonnet-b0104 ran 4 functional test files in a clone with TMPDIR unset and set, 30 passed each way; a full /tmp was not tried. It flips if a check run through the tools fails, or fills /tmp, where the run through the CLI passes."
+noted = 2026-12-08 13:56:32+00:00
 about = [
     "check",
 ]

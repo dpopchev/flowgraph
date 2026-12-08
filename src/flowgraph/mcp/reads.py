@@ -27,6 +27,11 @@ class AboutArguments(ToolArguments):
         description="the id of a work item or of a Feature, the name of a term, "
         "or the path of a file from the directory"
     )
+    through: bool = Field(
+        default=False,
+        description="true to leave out the history of a file: its governing lines and terms, "
+        "with no touched_by",
+    )
 
 
 def _status(_: ToolArguments) -> list[str]:
@@ -46,7 +51,8 @@ def _knowledge(_: ToolArguments) -> list[str]:
 
 
 def _about(arguments: AboutArguments) -> list[str]:
-    return ["about", arguments.id, "--format", "json"]
+    command = ["about", arguments.id, "--format", "json"]
+    return [*command, "--through"] if arguments.through else command
 
 
 STATUS = Tool(
@@ -82,7 +88,8 @@ KNOWLEDGE = Tool(
 ABOUT = Tool(
     "about",
     "List the links of a work item, a Feature, a term or a file, "
-    "as fgraph about ID --format json prints them",
+    "as fgraph about ID --format json prints them; with through true, the governing lines and "
+    "terms of a file with no touched_by, as fgraph about ID --format json --through prints them",
     AboutArguments,
     _about,
 )

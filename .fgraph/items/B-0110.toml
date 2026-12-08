@@ -1,5 +1,5 @@
 id = "B-0110"
-state = "started"
+state = "completed"
 title = "Cut the runs of a check before the work that fgraph complete prints with no word of it from every one to none"
 description = "Found by subagent sonnet-b0095 on 2026-12-08 while reproducing B-0095: src/flowgraph/parser/checks.py:61-64 calls check_task_run, then check_task_red, and src/flowgraph/development/gate.py:48 captures no output. Its Tasks are written when it is ordered."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-08 06:10:59+00:00
 started = 2026-12-08 07:04:45+00:00
+completed = 2026-12-08 08:02:30+00:00
 agent = "haiku-b0110"
+commit = "8f04aa90"
 filed_during = "B-0095"
 
 [criterion]

@@ -95,7 +95,6 @@ class WorkTree:
     holds_in: Callable[[str, str], bool | None] = holds_nowhere
     tracking_ref: Callable[[str], str | None] = tracks_nothing
     short_sha: Callable[[str], str] = keeps_sha
-    short_sha: Callable[[str], str] = keeps_sha
 
 
 # The git work tree the directory is inside, or None when it is inside none.

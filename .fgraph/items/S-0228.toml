@@ -66,3 +66,8 @@ governs = [
 supersedes = [
     "S-0228#1",
 ]
+
+[[progress]]
+text = "red: exit 2 (ImportError: session_text not yet in flowgraph.context)"
+noted = 2026-12-08 19:15:05+00:00
+task = "T-1240"

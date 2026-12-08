@@ -32,12 +32,13 @@ commit = "1645e9d8bc0ecc19edb865c10750c377897ebced"
 
 [[tasks]]
 id = "T-1231"
-state = "backlog"
+state = "started"
 title = "Give the tool terms of fgraph mcp a names argument -> it builds the command with them"
 description = "Files: src/flowgraph/mcp/terms.py (new TermsArguments, _terms and the description of the tool; no other tool); new tests/mcp/terms/test_terms_names_tool.py (marker view, one assert per test); tests/mcp/terms/test_term_tools.py (test_terms_takes_the_directory_alone, which pins the fields to directory, becomes test_terms_takes_the_directory_and_the_names, which expects directory and names; no other test of it). Design: the tool filters nothing itself, so the command stays the one definition and the one that refuses; the -- keeps a name from being read as an option. Red first: the new test file is absent, so pytest fails; with both files written and the source unchanged the draft saw 3 failed, 7 passed. Out of bounds: the functional tests of the MCP tools, which the check runs and the standing line B-0091#3 covers, and every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/terms/test_terms_names_tool.py tests/mcp/terms/test_term_tools.py && uv run pytest -q -p no:cacheprovider tests/mcp tests/functional/test_mcp_terms.py tests/functional/test_mcp_reads.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "changed: the tool terms takes names, a list of text that is empty by default, with its description; with names the command it builds is terms --format json -- NAME..., with none it is as before; the description of the tool says it; tests/mcp/terms/test_terms_names_tool.py, created, proves it"
 created = 2026-12-08 14:38:23+00:00
+started = 2026-12-08 14:51:11+00:00
 
 [[tasks]]
 id = "T-1232"

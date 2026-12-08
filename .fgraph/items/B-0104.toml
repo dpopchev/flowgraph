@@ -21,13 +21,15 @@ expected = "a lane can give the check that commit and complete run through the M
 
 [[tasks]]
 id = "T-1229"
-state = "started"
+state = "completed"
 title = "Add the environment of the check to the descriptions of the tools commit and complete -> a lane reads there to use the CLI"
 description = "Files: src/flowgraph/mcp/moves.py (a constant CHECK_RUNS, \"; its check runs with the environment of the server, which a call cannot set: a check that needs a TMPDIR is run through the fgraph command instead\", as two adjacent literals inside parentheses, appended to the descriptions of commit and complete); tests/mcp/moves/test_move_tools.py (one new test parametrized on commit and complete, test_a_move_that_runs_a_check_says_it_takes_the_environment_of_the_server, asserting \"environment of the server\" is in tool(name).description). Red first: that test; today -k selects no test, so pytest exits 5. Tried in a clone by read-only subagent sonnet-b0104 on 2026-12-08: the new test 2 failed before the change, 32 passed in the file after it; the whole suite 7672 passed; ruff, pyright and make lines clean. Out of bounds: src/flowgraph/mcp/closing.py (the tool land), any environment passed to a check or to the gate, every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/moves/test_move_tools.py -k environment_of_the_server && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "changed: the descriptions of the tools commit and complete of fgraph mcp, as tools/list gives them, say that the check runs with the environment of the server, which a call cannot set, and that a check needing a TMPDIR is run through the fgraph command instead; tests/mcp/moves/test_move_tools.py proves it for both tools"
 created = 2026-12-08 13:26:39+00:00
 started = 2026-12-08 13:27:19+00:00
+completed = 2026-12-08 13:32:38+00:00
+commit = "b61eccdc6dc544c42cd984a73dfbfa46d2456bfa"
 
 [[knowledge]]
 kind = "decision"

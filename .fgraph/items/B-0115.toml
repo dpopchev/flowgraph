@@ -1,0 +1,14 @@
+id = "B-0115"
+state = "backlog"
+title = "Cut the open lines that fgraph about of a file lists with --through among the rules that govern it from every one to none"
+description = "Reported by the drafter of S-0226. Not reproduced: run first when it is ordered, in a throwaway record with one open and one standing line that govern the same file. Open for the developer then: whether an open line that governs a file is a rule, and whether fgraph about FILE with no --through and fgraph brief list it too."
+about = [
+    "knowledge-line",
+    "mark",
+]
+created = 2026-12-08 14:38:50+00:00
+filed_during = "S-0226"
+
+[criterion]
+observed = "Read in the code by subagent sonnet-s0226 on 2026-12-08, not run: live_entries keeps an open line as live, so fgraph about FILE --through lists under Governed by an open line that names the file in its governs, beside the standing ones"
+expected = "fgraph about FILE --through lists under Governed by the live standing lines that govern the file, and no line that is open"

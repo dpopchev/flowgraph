@@ -18,6 +18,11 @@ progress = [
 ]
 filed_during = "U-0079"
 
+[verified]
+answer = "yes"
+text = "Run by subagent haiku-b0104 on 2026-12-08 on main, which holds 523ea518: initialize and tools/list sent over stdio to a fresh \"uv run fgraph mcp\" and to the installed fgraph mcp, 30 tools each, the same text from both. The descriptions of commit and of complete both end with \"its check runs with the environment of the server, which a call cannot set: a check that needs a TMPDIR is run through the fgraph command instead\"; no other tool holds the words \"environment of the server\". So the tools say that the CLI is the way, the second of the two expected."
+on = 2026-12-08 14:40:58+00:00
+
 [criterion]
 observed = "lane opus-u0079 reported on 2026-12-07 that mcp__fgraph__commit and mcp__fgraph__complete run the check of a Task with the environment of the MCP server, where the lane can set no TMPDIR; the checks of T-1192 and T-1193 run the functional suite, so it ran both moves through the CLI with TMPDIR set beside the worktree instead"
 expected = "a lane can give the check that commit and complete run through the MCP tools a TMPDIR outside every work tree and outside /tmp, as the lane rule asks of a suite run, or the tools say that the CLI is the way"

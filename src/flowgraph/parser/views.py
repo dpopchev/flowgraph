@@ -4,7 +4,8 @@ import argparse
 from pathlib import Path
 
 from flowgraph.about import about_item
-from flowgraph.about.through import through_item
+from flowgraph.about.several import SEVERAL_THROUGH, several_about
+from flowgraph.about.through import AboutThroughError, through_item
 from flowgraph.across.done_item import done_of
 from flowgraph.across.feature_item import show_any_item
 from flowgraph.across.knowledge_document import knowledge_output
@@ -72,9 +73,13 @@ def view_said(
         case "graph":
             return Said(graph_text(args.format, store))
         case "about":
+            if len(args.id) > 1:
+                if not args.through:
+                    raise AboutThroughError(SEVERAL_THROUGH)
+                return Said(several_about(args.id, store, cwd, open_git, args.format))
             if args.through:
-                return Said(through_item(args.id, store, cwd, open_git, args.format))
-            return Said(about_item(args.id, store, cwd, open_git, args.format))
+                return Said(through_item(args.id[0], store, cwd, open_git, args.format))
+            return Said(about_item(args.id[0], store, cwd, open_git, args.format))
         case "brief":
             return brief_output(
                 args.id, args.format, store, record, open_git, not_named=args.not_named

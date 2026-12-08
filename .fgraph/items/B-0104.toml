@@ -1,6 +1,6 @@
 id = "B-0104"
 state = "started"
-title = "Cut the checks of a Task that the MCP tools commit and complete run without the TMPDIR its lane must give from every one to none"
+title = "Cut the tools commit and complete that do not say their check runs without the TMPDIR of its lane from two to none"
 description = "Found by lane opus-u0079 on 2026-12-07 while completing T-1192 and T-1193 of U-0079. The claim is the lane's and is not verified by the coordinator: checked when the Tasks are written. Beside B-0103 (a drafted check must not set TMPDIR=/tmp) and B-0095 (the tree a check runs on). Its Tasks are written when it is ordered."
 about = [
     "check",
@@ -43,3 +43,8 @@ noted = 2026-12-08 06:10:18+00:00
 about = [
     "check",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "The developer chose describe on 2026-12-08 and agreed the new title with it: the tools say that their check runs without the TMPDIR of its lane, and no TMPDIR is passed to a check"
+noted = 2026-12-08 13:56:26+00:00

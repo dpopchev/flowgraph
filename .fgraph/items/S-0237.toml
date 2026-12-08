@@ -30,13 +30,15 @@ commit = "0593a20e4f0dd15ec7c7fc831910762da7160d63"
 
 [[tasks]]
 id = "T-1227"
-state = "started"
+state = "completed"
 title = "Type --mark in tests/functional/test_knowledge_ref_everywhere.py -> no test types an option fgraph note lost"
 description = "Worked after T-1224. Changes tests/functional/test_knowledge_ref_everywhere.py only, about l.45: \"--standing\" becomes \"--mark\", \"standing\". The file came to main with S-0234 after the draft of T-1224 was tried, so T-1224 does not name it; make check on the change of T-1224 gave 7660 passed and 10 errors, all in this file. Red first: after T-1224 its fixture is refused, unrecognized arguments: --standing. Out of bounds: every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_knowledge_ref_everywhere.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "changed: tests/functional/test_knowledge_ref_everywhere.py notes its standing line with --mark standing, and its tests pass"
 created = 2026-12-08 11:45:17+00:00
 started = 2026-12-08 11:48:55+00:00
+completed = 2026-12-08 11:51:51+00:00
+commit = "4a7faa83d7de37c463c1c82af459c57bf67b3c7a"
 
 [[knowledge]]
 kind = "decision"

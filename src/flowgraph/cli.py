@@ -12,7 +12,7 @@ from functools import partial
 from pathlib import Path
 from typing import assert_never
 
-from flowgraph.development import RunGate, run_gate
+from flowgraph.development import RunGate, run_gate, run_quiet
 from flowgraph.development.branch_age import aged
 from flowgraph.development.commit import OpenGit, open_git
 from flowgraph.development.config_git import record_named
@@ -36,6 +36,7 @@ from flowgraph.parser.not_given import (
     no_dir,
     no_gate,
     no_lock,
+    no_red,
     no_removal,
     no_serve,
     no_version,
@@ -70,7 +71,16 @@ from flowgraph.status.watch import Wait
 from flowgraph.store.store import OpenStore, Store, open_files
 from flowgraph.watch_shell import Write, watch_frames
 
-__all__ = ["Store", "open_files", "open_git", "read_config", "record_named", "run", "run_gate"]
+__all__ = [
+    "Store",
+    "open_files",
+    "open_git",
+    "read_config",
+    "record_named",
+    "run",
+    "run_gate",
+    "run_quiet",
+]
 
 
 def run(
@@ -89,6 +99,7 @@ def run(
     load_config: LoadConfig = no_config,
     run_gate: RunGate = no_gate,
     run_check: RunGate = no_check,
+    run_red: RunGate = no_red,
     make_dir: MakeDir = no_dir,
     remove_dir: RemoveDir = no_removal,
     find_named: FindNamed = no_name,
@@ -118,14 +129,16 @@ def run(
     compose it. A landing runs the gate of the configuration through run_gate, given to a run that
     lands under one: the default runs none. The complete of a Task that holds a check runs it
     through run_check, given to a run that completes one: the default runs none and refuses to, like
-    the gate. The rows of a started work item say, through `aged`, that their branch is older than
-    `development.branch_max`: said, never refused. The rows of status as JSON, and of status with
-    --times, hold the times of their flow through `timed`; the rows of status and watch hold the
-    days since their start through `day_counted`; the short document, watch and the rest
-    do not. A write takes the lock of its record through lock_record before it reads, the default
-    takes none, and a write not given it in time fails with 2. mcp and --version need no record:
-    mcp serves the commands as tools through serve, --version answers through version, the
-    version of the wheel; each default serves or reads none. Handed
+    the gate; its red run at the parent of the first work commit goes through run_red, silent, and
+    refuses to run by default as well. The rows of a started work item say, through `aged`, that
+    their branch is older than `development.branch_max`: said, never refused. The rows of status
+    as JSON, and of status with --times, hold the times of their flow through `timed`; the rows
+    of status and watch hold the days since their start through `day_counted`; the short
+    document, watch and the rest do not. A write takes the lock of its record through lock_record
+    before it reads, the default takes none, and a write not given it in time fails with 2.
+    mcp and --version need no record: mcp serves the commands as tools through serve,
+    --version answers through version, the version of the wheel; each default serves or reads
+    none. Handed
     open_files itself (checked by identity), a call opens every store with one memo of make_memo,
     so a file is parsed once; the call of a tool of mcp is a run, with a memo of its own. Any
     other open_store, as a fake, is used as given.
@@ -198,7 +211,7 @@ def run(
                         run_gate,
                         cwd,
                         run_check,
-                        write_error,
+                        run_red,
                     )
             except REFUSED as error:
                 store.restore_files()

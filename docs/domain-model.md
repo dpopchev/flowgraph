@@ -3992,7 +3992,9 @@ development too.
   history is read first-parent from the commit given. No proof is run for a
   Guard or a NoCheck (S-0190), a complete with no commit or with a text that
   is no sha, the development off, or work no commit subject cites, as work
-  committed by hand. The effect is `first_parent_subjects` and
+  committed by hand. The run is silent: `check_task_red` runs the check through
+  `run_red`, which `run_quiet` of `src/flowgraph/development/gate.py` fills, its
+  input, output and error output all the null device. The effect is `first_parent_subjects` and
   `checked_out_at` of `src/flowgraph/development/before_git.py`, two steps of
   `WorkTree`; the decision is `check_task_red` of
   `src/flowgraph/development/task_red.py`, and the cited ids are `CITED` of

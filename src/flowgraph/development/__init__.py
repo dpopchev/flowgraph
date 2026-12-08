@@ -12,7 +12,7 @@ from flowgraph.development.branch import (
     branch_of,
     check_slug_branched,
 )
-from flowgraph.development.gate import GateError, RunGate, Say, check_gate, run_gate
+from flowgraph.development.gate import GateError, RunGate, check_gate, run_gate, run_quiet
 from flowgraph.development.git import GitError
 
 __all__ = [
@@ -20,9 +20,9 @@ __all__ = [
     "GateError",
     "GitError",
     "RunGate",
-    "Say",
     "branch_of",
     "check_gate",
     "check_slug_branched",
     "run_gate",
+    "run_quiet",
 ]

@@ -37,6 +37,11 @@ def no_check(command: str, directory: Path) -> Never:
     raise AssertionError(f"run() was given no run_check to run {command!r} in {directory}")
 
 
+def no_red(command: str, directory: Path) -> Never:
+    """The red runner of a run given none: a contract, such a run completes no red-first Task."""
+    raise AssertionError(f"run() was given no run_red to run {command!r} in {directory}")
+
+
 def no_dir(path: Path) -> Never:
     """The make_dir of a run given none: a contract, such a run makes no record."""
     raise AssertionError(f"run() was given no make_dir to make {path}")

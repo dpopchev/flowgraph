@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pytest
 
+from flowgraph.cli import run_quiet
 from tests.functional.command import Outcome, fgraph_on_git
 
 pytestmark = pytest.mark.functional
@@ -31,7 +32,7 @@ IDENTITY = {
 
 def checking(argv: Sequence[str], cwd: Path) -> Outcome:
     """Run the command in cwd on its files and the real git, the check run by shell_check."""
-    return fgraph_on_git(argv, cwd, run_check=shell_check)
+    return fgraph_on_git(argv, cwd, run_check=shell_check, run_red=run_quiet)
 
 
 def shell_check(command: str, directory: Path) -> int:

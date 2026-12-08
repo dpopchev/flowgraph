@@ -16,7 +16,10 @@ from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
 
-UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
+UNCHECKED: Effects = {
+    "run_check": lambda command, directory: 0,
+    "run_red": lambda command, directory: 0,
+}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")

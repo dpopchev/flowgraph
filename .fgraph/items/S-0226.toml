@@ -22,3 +22,12 @@ kind = "finding"
 text = "Unknowns of the inbox note 2026-12-07-claude-plan-context-by-paths-and-terms.md, as its sender wrote them:  - its form: a new command, `about` taking several ids, or `knowledge` taking a path filter. Not decided; the maintainers choose. - a folder in the list: whether it matches the lines that govern files under it, as `about` does for a path today. Not decided. - a term in the list: whether the answer holds the lines about the terms below it (is-a, part-of), as `about TERM` walks them. Not decided. - open lines (findings not settled) about the terms: whether the read lists them beside the standing ones, marked, since a plan should not contradict an open question. Not decided. "
 noted = 2026-12-07 19:44:00+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-08 the developer decided (newfiles), on the plan drafted by subagent sonnet-s0226: the one read is fgraph about ID... --through, with no new command, and the tool about takes a list of ids. A path that is not in the repository is accepted and named in the answer as not in the repository, since a plan names the files it will make; a mistyped term is still refused. The other unknowns of the note, as the plan settled them: a folder gives the lines that govern it or a folder above it, not those of files inside it; a term gives the lines about it and about the terms fgraph about TERM walks to; standing lines alone, the open ones being left to fgraph knowledge --mark open; a term asked for is listed only where a line found reaches it. With one id every answer stays as it was."
+noted = 2026-12-08 15:05:41+00:00
+about = [
+    "knowledge-line",
+    "term",
+]

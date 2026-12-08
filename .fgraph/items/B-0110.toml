@@ -13,6 +13,11 @@ agent = "haiku-b0110"
 commit = "8f04aa90"
 filed_during = "B-0095"
 
+[verified]
+answer = "yes"
+text = "Run by subagent haiku-b0110 with the fgraph of main at 2734354f, which holds 8f04aa90, in a throwaway repository, stdout and stderr in one pipe. fgraph complete of a Task whose check prints the file it reads printed, exit 0: \"check runs: new\", then \"fgraph: T-0001 check run before its first work commit 64898d3d8859112a7df803e9816728ce5be3c6f7, where it must fail\", then \"check runs: old\", then \"completed T-0001 of U-0001\". fgraph complete of a guard, which has one run, printed \"guard runs\" and \"completed T-0002 of U-0001\", with no such line, exit 0."
+on = 2026-12-08 08:03:56+00:00
+
 [criterion]
 observed = "fgraph complete T-nnnn --commit SHA runs the check of a Task twice, on the worktree, then on the tree before its first work commit, where it must fail, and prints the output of both with no line that tells them apart; the last output before the line completed is that of the run that failed as it must. Lane haiku-u0083 read it so for T-1208 on 2026-12-07 (1 file would be reformatted, then completed) and could find no cause; B-0095 was filed from the same kind of output"
 expected = "a reader of the output of fgraph complete can tell the run on the worktree from the run before the work, which is meant to fail"

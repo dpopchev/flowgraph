@@ -35,10 +35,12 @@ commit = "7a4120cfa8c20b605fe1fe01f1730f9c5c6eadfb"
 
 [[tasks]]
 id = "T-1222"
-state = "started"
+state = "completed"
 title = "Prove the tool brief with not_named on a real worktree and document it -> the call lists the files not named, and refuses with no started Task"
 description = "Files: new tests/functional/test_mcp_brief_not_named.py (a git repository, a started work item with a started Task and one changed file that its Task does not name, the real fgraph mcp; one assert per test: the call with not_named true lists that file as a JSON list, it equals what the command prints with --not-named, it is a tool error with no started Task, and the call without not_named is the whole brief); docs/reference.md (one sentence in the passage on the reads of fgraph mcp, holding the exact phrase of the check, plain ASCII). The new test is modelled on the existing functional tests of brief --not-named and of the reads of fgraph mcp, neither edited. Red first: the test file does not exist, so pytest fails before the work; not_named had no hit in the docs on 2026-12-08. Out of bounds: src/ and every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_brief_not_named.py && grep -q 'the tool brief takes not_named' docs/reference.md"
 expected_output = "created: tests/functional/test_mcp_brief_not_named.py (pytestmark functional, no xfail mark); changed: docs/reference.md"
 created = 2026-12-08 08:40:51+00:00
 started = 2026-12-08 10:15:19+00:00
+completed = 2026-12-08 10:46:24+00:00
+commit = "097dda31f807fdadd8a11835be6ac2cf4a4458d8"

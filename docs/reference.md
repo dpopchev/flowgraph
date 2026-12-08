@@ -294,6 +294,31 @@ fgraph about src/gate.py --through
 #   lane  a path of work at one time  (gate part of lane)
 ```
 
+`fgraph about ID... --through` takes several ids and answers once, so a plan of several
+files and terms reads the rules that bind it in one call. An id is a term of the record, or
+a path: a file or a folder of the work tree, a path a line governs, or any text with a slash
+or a dot. It lists each live line that is not open once, newest first: a path gives the lines
+that govern it or a folder above it, never those of the files inside a folder; a term gives
+the lines about it and about the terms under it, as `fgraph about TERM` walks them. Under
+`Terms` come the terms those lines reach, each with its meaning, then the paths asked that
+the work tree does not hold under `Not in the repository`, a path a plan will make; the open
+lines stay with `fgraph knowledge --mark open`. `--format json` prints the same under
+`governed_by`, `terms`, `ids`, `missing` and `kind` `several`, with no `touched_by`. A text
+that is no term and no path, a ref, the id of an item and a path outside the repository are
+refused, exit 2, with nothing printed, and so are several ids without `--through`. The tool
+`about` of `fgraph mcp` takes `id` as a list of ids and answers with this JSON:
+
+```sh
+fgraph about src/gate.py lane src/new.py --through
+# Governed by
+#   decision  2026-01-01  S-0001  the gate holds no state
+# Terms
+#   gate  a check before a landing  (S-0001#2 about gate)
+#   lane  a path of work at one time  (gate part of lane)
+# Not in the repository
+#   src/new.py
+```
+
 `fgraph brief` prints the whole brief of a work item in any state, the input a
 coordinator hands an agent: the text of `fgraph show`, then the branch and the
 worktree git holds for it under `Worktree`, its Feature with its knowledge, the

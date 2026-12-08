@@ -73,6 +73,6 @@ def bump_release(bump: Bumping, work_tree: WorkTree, version: str, run_step: Run
             if not changed:
                 return f"{DELIVERY_BUMP} changed no file\n"
             sha = work_tree.commit_files(_paths(changed), bump_message(version))
-            return f"bumped to {version.removeprefix('v')} at {sha}\n"
+            return f"bumped to {version.removeprefix('v')} at {work_tree.short_sha(sha)}\n"
         case _ as unreachable:
             assert_never(unreachable)

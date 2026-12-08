@@ -116,8 +116,8 @@ class TestAReleaseThatBumpsTheVersion:
         assert git(bumped, "rev-parse", "v0.2.0^{commit}") == git(bumped, "rev-parse", "main")
 
     def test_release_says_the_bump_then_the_tag(self, released: Outcome, bumped: Path) -> None:
-        full = git(bumped, "rev-parse", "main")
-        assert released.out == f"bumped to 0.2.0 at {full}\ntagged v0.2.0 at {full[:7]}\n"
+        short = git(bumped, "rev-parse", "--short", "main")
+        assert released.out == f"bumped to 0.2.0 at {short}\ntagged v0.2.0 at {short}\n"
 
 
 class TestAReleaseWhoseBumpCommandFails:

@@ -16,6 +16,7 @@ from pathlib import Path
 
 from flowgraph.development import (
     before_git,
+    commit_git,
     done_git,
     git,
     history_git,
@@ -30,6 +31,7 @@ from flowgraph.development.no_steps import (
     checks_out_nothing,
     holds_nowhere,
     ignores_nothing,
+    keeps_sha,
     knows_no_commit,
     lists_no_change,
     lists_no_subject,
@@ -53,7 +55,8 @@ class WorkTree:
     """The git work tree a record is inside: its top and its steps, each bound to it.
 
     `commit_files` commits the files, relative to the top, alone with a message and returns the
-    sha; `add_worktree` checks out a new branch at a commit in a new worktree at a path;
+    sha; `short_sha` gives the abbreviation git gives a sha, the sha as it is for none;
+    `add_worktree` checks out a new branch at a commit in a new worktree at a path;
     `ignores` is true when a rule git reads names a path, `ignore_rule` gives that rule or None.
     `current_branch` names the branch the
     work tree is on, empty on none; `find_branches` lists the branches matching a pattern;
@@ -91,6 +94,8 @@ class WorkTree:
     ignore_rule: Callable[[Path], IgnoreRule | None] = names_no_rule
     holds_in: Callable[[str, str], bool | None] = holds_nowhere
     tracking_ref: Callable[[str], str | None] = tracks_nothing
+    short_sha: Callable[[str], str] = keeps_sha
+    short_sha: Callable[[str], str] = keeps_sha
 
 
 # The git work tree the directory is inside, or None when it is inside none.
@@ -152,6 +157,7 @@ def open_git(directory: Path) -> WorkTree | None:
         ignore_rule=partial(ignore_rule, top),
         holds_in=partial(done_git.ref_holds, top),
         tracking_ref=partial(done_git.tracking_ref, top),
+        short_sha=partial(commit_git.short_sha, top),
     )
 
 

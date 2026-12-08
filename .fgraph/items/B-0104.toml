@@ -1,5 +1,5 @@
 id = "B-0104"
-state = "started"
+state = "completed"
 title = "Cut the tools commit and complete that do not say their check runs without the TMPDIR of its lane from two to none"
 description = "Found by lane opus-u0079 on 2026-12-07 while completing T-1192 and T-1193 of U-0079. The claim is the lane's and is not verified by the coordinator: checked when the Tasks are written. Beside B-0103 (a drafted check must not set TMPDIR=/tmp) and B-0095 (the tree a check runs on). Its Tasks are written when it is ordered."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-07 08:33:42+00:00
 started = 2026-12-08 13:27:02+00:00
+completed = 2026-12-08 14:37:40+00:00
 agent = "haiku-b0104"
+commit = "523ea518"
 progress = [
     { text = "red: exit 1", noted = 2026-12-08 13:27:35+00:00, task = "T-1229" },
     { text = "green: exit 0", noted = 2026-12-08 13:30:03+00:00, task = "T-1229" },

@@ -1,5 +1,5 @@
 id = "B-0107"
-state = "backlog"
+state = "started"
 title = "Cut the lines of fgraph release that print the bump commit by its forty characters, beside the tag line that prints seven, from every one to none"
 description = "Reported by lane sonnet-s0220 on 2026-12-07: commit_files returns the full sha, and bump_release of src/flowgraph/development/bump.py says it as it is. tests/functional/test_release_bump.py asserts the full sha and changes with it."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-07 17:01:32+00:00
+started = 2026-12-08 05:00:17+00:00
+agent = "haiku-b0107"
 depends_on = [
     "S-0220",
 ]

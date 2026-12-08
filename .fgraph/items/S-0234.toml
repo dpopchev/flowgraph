@@ -24,3 +24,12 @@ description = "Files: src/flowgraph/knowledge/model.py (the function, about 5 li
 check = "uv run pytest -q -p no:cacheprovider tests/knowledge/test_knowledge_ref.py::test_each_part_gets_the_ref_of_its_place tests/knowledge/test_knowledge_ref.py::test_no_part_gives_no_ref && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "created: with_refs(item: str, parts: Sequence[dict[str, Any]]) -> list[dict[str, Any]] in src/flowgraph/knowledge/model.py, using line_ref; exported from src/flowgraph/knowledge/__init__.py; tests/knowledge/test_knowledge_ref.py proves it"
 created = 2026-12-08 08:39:41+00:00
+
+[[tasks]]
+id = "T-1215"
+state = "backlog"
+title = "Add ref to the knowledge lines of the JSON of fgraph show -> a work item and a Feature list each line with its ref"
+description = "Files: src/flowgraph/status/show_document.py (the import of with_refs and the two knowledge keys, of the work item and of the Feature); tests/status/test_show_document.py (the two new tests, one assert each). The clone run of the drafter at 0ff26fe8 showed no existing test of that file failing, so none is edited. Red first: the two named tests do not exist, so pytest fails before the work. Out of bounds: the text form of show and every other file."
+check = "uv run pytest -q -p no:cacheprovider tests/status/test_show_document.py::test_a_knowledge_line_of_a_work_item_holds_its_ref tests/status/test_show_document.py::test_a_knowledge_line_of_a_feature_holds_its_ref && uv run pytest -q -p no:cacheprovider tests/status/test_show_document.py tests/status/test_show_knowledge.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
+expected_output = "changed: the JSON of a work item and of a Feature in src/flowgraph/status/show_document.py wrap their knowledge lists with with_refs and the id of the item; tests/status/test_show_document.py proves it"
+created = 2026-12-08 08:39:50+00:00

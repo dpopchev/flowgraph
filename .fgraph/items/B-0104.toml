@@ -48,3 +48,11 @@ about = [
 kind = "deviation"
 text = "The developer chose describe on 2026-12-08 and agreed the new title with it: the tools say that their check runs without the TMPDIR of its lane, and no TMPDIR is passed to a check"
 noted = 2026-12-08 13:56:26+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-08 the developer decided in session flowgraph-c3 (describe): the descriptions of the tools commit and complete say that the check runs with the environment of the server and that a check needing a TMPDIR is run through the CLI; no argument for an environment is built. Its ground: read-only subagent sonnet-b0104 ran 4 functional test files in a clone with TMPDIR unset and set, 30 passed each way; a full /tmp was not tried. It flips if a check run through the tools fails, or fills /tmp, where the run through the CLI passes."
+noted = 2026-12-08 13:56:32+00:00
+about = [
+    "check",
+]

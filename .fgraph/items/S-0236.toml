@@ -20,12 +20,13 @@ then = "it is given the JSON list of those files, the same fgraph brief ID --not
 
 [[tasks]]
 id = "T-1221"
-state = "backlog"
+state = "started"
 title = "Add not_named to the tool brief in src/flowgraph/mcp/reads.py -> the call builds brief ID --format json --not-named when not_named is true, as before when false"
 description = "Files: src/flowgraph/mcp/reads.py (BriefArguments, the command of the tool brief and its description; no other class); new tests/mcp/reads/test_brief_not_named_tool.py (marker view, modelled on the existing test of the read tools beside it, one assert per test). The existing test of the read tools is not edited: the new tests live in their own file, so this Task stands alone whichever of S-0235 and S-0236 lands first; its parametrized test stays green since without not_named the command is as before. Red first: the three named tests do not exist, so pytest fails before the work. Out of bounds: AboutArguments and every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/reads/test_brief_not_named_tool.py::test_brief_with_not_named_ends_its_command_in_the_option tests/mcp/reads/test_brief_not_named_tool.py::test_brief_without_not_named_builds_the_command_as_before tests/mcp/reads/test_brief_not_named_tool.py::test_the_schema_of_brief_lists_not_named_as_optional && uv run pytest -q -p no:cacheprovider tests/mcp tests/functional/test_mcp_reads.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "changed: BriefArguments gains not_named, a boolean that is false by default, with its description; the command of the tool brief ends in --not-named when it is true; the description of the tool says it; tests/mcp/reads/test_brief_not_named_tool.py proves it"
 created = 2026-12-08 08:40:44+00:00
+started = 2026-12-08 10:10:54+00:00
 
 [[tasks]]
 id = "T-1222"

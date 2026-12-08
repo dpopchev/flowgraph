@@ -68,13 +68,15 @@ commit = "c476c607b001150ce5ad4f162ec356a5b6506e73"
 
 [[tasks]]
 id = "T-1218"
-state = "started"
+state = "completed"
 title = "Prove the ref in every JSON answer on a real record and document it -> brief, show and about of an item, and their tools, list ref"
 description = "Files: new tests/functional/test_knowledge_ref_everywhere.py (the real fgraph and the real fgraph mcp on a record with one Story that holds two knowledge lines under a Feature, one assert per test: the command and the tool each list ref on the own lines of the brief, on its Feature lines, on its governing lines, on the lines of show and on the lines of about); docs/reference.md (one sentence in the passage on the reads of fgraph mcp, holding the exact phrase of the check, plain ASCII). The new test is modelled on the existing functional test of the reads of fgraph mcp, which the standing line B-0091#3 governs and which is not edited. Red first: the test file does not exist, so pytest fails before the work; the phrase had no hit in the docs on 2026-12-08. Out of bounds: src/ and every other test."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_knowledge_ref_everywhere.py && grep -q 'every knowledge line of the JSON of brief, show and about holds its ref' docs/reference.md"
 expected_output = "created: tests/functional/test_knowledge_ref_everywhere.py (pytestmark functional, no xfail mark); changed: docs/reference.md"
 created = 2026-12-08 08:40:17+00:00
 started = 2026-12-08 09:23:17+00:00
+completed = 2026-12-08 10:03:53+00:00
+commit = "c51656feb40c4b7d08769a12b9e8a944ef767711"
 
 [[progress]]
 text = "red: exit 2"

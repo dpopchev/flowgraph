@@ -11,7 +11,7 @@ from collections.abc import Iterable, Sequence
 from typing import Any
 
 from flowgraph.feature import FeatureDetail, criteria_rows
-from flowgraph.knowledge import KnowledgeRow, knowledge_fields
+from flowgraph.knowledge import KnowledgeRow, knowledge_fields, with_refs
 from flowgraph.status.buckets import BUCKETS
 from flowgraph.status.done import DoneStep
 from flowgraph.store.store import KINDS
@@ -134,7 +134,7 @@ def work_item_json(detail: WorkItemDetail, steps: Sequence[DoneStep] | None = No
             "filed_here": list(detail.filed_here),
             "id": detail.id,
             "kind": kinds[detail.id.partition("-")[0]],
-            "knowledge": [_line(line) for line in detail.knowledge],
+            "knowledge": with_refs(detail.id, [_line(line) for line in detail.knowledge]),
             "parent": detail.parent or None,
             "progress": _progress(own),
             "realized": detail.realized or None,
@@ -171,7 +171,7 @@ def feature_json(detail: FeatureDetail, rows: Iterable[WorkItemRow], bucket: str
             "description": detail.description or None,
             "id": detail.id,
             "kind": "feature",
-            "knowledge": [_line(line) for line in detail.knowledge],
+            "knowledge": with_refs(detail.id, [_line(line) for line in detail.knowledge]),
             "reason": detail.reason or None,
             "title": detail.title,
             "waiting_on": detail.waiting_on or None,

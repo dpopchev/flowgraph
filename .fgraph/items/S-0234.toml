@@ -20,45 +20,85 @@ then = "every knowledge line of the answer, the item's own, the Feature's and th
 
 [[tasks]]
 id = "T-1214"
-state = "backlog"
+state = "completed"
 title = "Add with_refs to src/flowgraph/knowledge/model.py -> with_refs(item, parts) returns the parts each with the key ref, the place counted from 1"
 description = "Files: src/flowgraph/knowledge/model.py (the function, about 5 lines; the file is 240 lines of the cap of 250 that make lines counts, so no other line is added); src/flowgraph/knowledge/__init__.py (the import and the __all__ entry, in sorted place); new tests/knowledge/test_knowledge_ref.py (marker view, one assert per test: the first part has the ref S-0001#1, the second S-0001#2, the parts keep their other keys, an empty list gives []). Red first: the two named tests do not exist, so pytest fails before the work. Out of bounds: every JSON builder and every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/knowledge/test_knowledge_ref.py::test_each_part_gets_the_ref_of_its_place tests/knowledge/test_knowledge_ref.py::test_no_part_gives_no_ref && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "created: with_refs(item: str, parts: Sequence[dict[str, Any]]) -> list[dict[str, Any]] in src/flowgraph/knowledge/model.py, using line_ref; exported from src/flowgraph/knowledge/__init__.py; tests/knowledge/test_knowledge_ref.py proves it"
 created = 2026-12-08 08:39:41+00:00
+started = 2026-12-08 09:10:06+00:00
+completed = 2026-12-08 09:13:05+00:00
+commit = "16a5b4a3832c06fc1c6bd482b18cfe0e5f5fba44"
 
 [[tasks]]
 id = "T-1215"
-state = "backlog"
+state = "completed"
 title = "Add ref to the knowledge lines of the JSON of fgraph show -> a work item and a Feature list each line with its ref"
 description = "Files: src/flowgraph/status/show_document.py (the import of with_refs and the two knowledge keys, of the work item and of the Feature); tests/status/test_show_document.py (the two new tests, one assert each). The clone run of the drafter at 0ff26fe8 showed no existing test of that file failing, so none is edited. Red first: the two named tests do not exist, so pytest fails before the work. Out of bounds: the text form of show and every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/status/test_show_document.py::test_a_knowledge_line_of_a_work_item_holds_its_ref tests/status/test_show_document.py::test_a_knowledge_line_of_a_feature_holds_its_ref && uv run pytest -q -p no:cacheprovider tests/status/test_show_document.py tests/status/test_show_knowledge.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "changed: the JSON of a work item and of a Feature in src/flowgraph/status/show_document.py wrap their knowledge lists with with_refs and the id of the item; tests/status/test_show_document.py proves it"
 created = 2026-12-08 08:39:50+00:00
+started = 2026-12-08 09:13:09+00:00
+completed = 2026-12-08 09:16:42+00:00
+commit = "65b477ac231c096fb6b606e8bd068ef371cbe273"
 
 [[tasks]]
 id = "T-1216"
-state = "backlog"
+state = "completed"
 title = "Add ref to the knowledge lines of the JSON of fgraph about of an item -> a work item and a Feature list each line with its ref"
 description = "Files: src/flowgraph/about/document.py (the import of with_refs and the knowledge key of the answer of an item); tests/about/test_about_document.py (the new test test_a_knowledge_row_of_an_item_holds_its_ref; the test test_a_knowledge_row_holds_seven_keys, which the clone run of the drafter at 0ff26fe8 showed failing, is edited to list eight keys, ref included, and renamed test_a_knowledge_row_holds_eight_keys). That is the only test of that file the clone run showed failing; the functional test of the JSON of about passed and is run by the check, not edited. Red first: the new test does not exist, so pytest fails before the work. Out of bounds: the answers of a term and of a file, which already hold ref, and every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/about/test_about_document.py::test_a_knowledge_row_of_an_item_holds_its_ref && uv run pytest -q -p no:cacheprovider tests/about/test_about_document.py tests/functional/test_about_json.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "changed: the answer of an item in src/flowgraph/about/document.py wraps its knowledge list with with_refs and the id of the item; tests/about/test_about_document.py proves it and its row test names eight keys"
 created = 2026-12-08 08:39:59+00:00
+started = 2026-12-08 09:16:46+00:00
+completed = 2026-12-08 09:19:46+00:00
+commit = "aba624b58479103875f97db11cca313d238082c7"
 
 [[tasks]]
 id = "T-1217"
-state = "backlog"
+state = "completed"
 title = "Add ref to the knowledge lines of the JSON of fgraph brief -> the brief lists ref on its own, its Feature's and its governing lines"
 description = "Files: src/flowgraph/brief/document.py (the import of with_refs, the part of the Feature, the governing lines and the JSON of the brief); tests/brief/test_document.py (two new tests; the two tests the clone run of the drafter at 0ff26fe8 showed failing, test_the_feature_holds_its_parts_and_its_knowledge and test_a_line_that_governs_holds_its_item_kind_day_text_terms_and_files, are edited so their expected keys and lines gain ref). The clone run showed exactly these two failing; the functional test of the brief passed and is run by the check, not edited. Red first: the two named tests do not exist, so pytest fails before the work. Out of bounds: the keys mark and supersedes, the text form of the brief and every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/brief/test_document.py::test_a_knowledge_line_of_the_brief_holds_its_ref tests/brief/test_document.py::test_a_line_that_governs_holds_its_ref && uv run pytest -q -p no:cacheprovider tests/brief tests/functional/test_brief.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "changed: src/flowgraph/brief/document.py wraps the knowledge of the work item and of the Feature with with_refs and each id, and each governing line gains the key ref, null where it has none; tests/brief/test_document.py proves it"
 created = 2026-12-08 08:40:08+00:00
+started = 2026-12-08 09:19:48+00:00
+completed = 2026-12-08 09:23:14+00:00
+commit = "c476c607b001150ce5ad4f162ec356a5b6506e73"
 
 [[tasks]]
 id = "T-1218"
-state = "backlog"
+state = "completed"
 title = "Prove the ref in every JSON answer on a real record and document it -> brief, show and about of an item, and their tools, list ref"
 description = "Files: new tests/functional/test_knowledge_ref_everywhere.py (the real fgraph and the real fgraph mcp on a record with one Story that holds two knowledge lines under a Feature, one assert per test: the command and the tool each list ref on the own lines of the brief, on its Feature lines, on its governing lines, on the lines of show and on the lines of about); docs/reference.md (one sentence in the passage on the reads of fgraph mcp, holding the exact phrase of the check, plain ASCII). The new test is modelled on the existing functional test of the reads of fgraph mcp, which the standing line B-0091#3 governs and which is not edited. Red first: the test file does not exist, so pytest fails before the work; the phrase had no hit in the docs on 2026-12-08. Out of bounds: src/ and every other test."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_knowledge_ref_everywhere.py && grep -q 'every knowledge line of the JSON of brief, show and about holds its ref' docs/reference.md"
 expected_output = "created: tests/functional/test_knowledge_ref_everywhere.py (pytestmark functional, no xfail mark); changed: docs/reference.md"
 created = 2026-12-08 08:40:17+00:00
+started = 2026-12-08 09:23:17+00:00
+completed = 2026-12-08 10:03:53+00:00
+commit = "c51656feb40c4b7d08769a12b9e8a944ef767711"
+
+[[progress]]
+text = "red: exit 2"
+noted = 2026-12-08 09:10:29+00:00
+task = "T-1214"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-08 09:14:33+00:00
+task = "T-1215"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-08 09:17:03+00:00
+task = "T-1216"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-08 09:20:08+00:00
+task = "T-1217"
+
+[[progress]]
+text = "red: exit 4 (test file absent before; phrase absent from docs)"
+noted = 2026-12-08 09:24:45+00:00
+task = "T-1218"

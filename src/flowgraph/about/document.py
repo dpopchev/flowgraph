@@ -18,7 +18,7 @@ from flowgraph.about.links import (
     Touching,
 )
 from flowgraph.across.knowledge_list import KnowledgeEntry
-from flowgraph.knowledge.model import KnowledgeRow, knowledge_fields
+from flowgraph.knowledge.model import KnowledgeRow, knowledge_fields, with_refs
 from flowgraph.store.store import KINDS
 
 # The two formats of about; the first is the default.
@@ -72,7 +72,7 @@ def _item(links: ItemLinks) -> Part:
             for heading, held in links.links.items()
         },
         "terms": [{"meaning": term.meaning, "name": term.name} for term in links.terms],
-        "knowledge": [_row(row) for row in links.knowledge],
+        "knowledge": with_refs(links.id, [_row(row) for row in links.knowledge]),
     }
 
 

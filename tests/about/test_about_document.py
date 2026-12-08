@@ -141,16 +141,21 @@ def test_a_term_line_is_its_name_and_its_meaning() -> None:
     assert document(ITEM)["terms"] == [{"meaning": "a check", "name": "gate"}]
 
 
-def test_a_knowledge_row_holds_seven_keys() -> None:
+def test_a_knowledge_row_holds_eight_keys() -> None:
     assert sorted(document(ITEM)["knowledge"][0]) == [
         "about",
         "governs",
         "kind",
         "mark",
         "noted",
+        "ref",
         "supersedes",
         "text",
     ]
+
+
+def test_a_knowledge_row_of_an_item_holds_its_ref() -> None:
+    assert document(ITEM)["knowledge"][0]["ref"] == "S-0002#1"
 
 
 def test_the_mark_of_a_knowledge_row_with_none_is_null() -> None:

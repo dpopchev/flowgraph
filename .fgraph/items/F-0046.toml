@@ -1,0 +1,14 @@
+id = "F-0046"
+state = "backlog"
+title = "Raise the reads of fgraph mcp that a plan and a lane need without the CLI from none to three: the ref of every knowledge line, about of a file without its history, and the files a Task does not name"
+description = "Wave 1 of three, agreed by the developer on 2026-12-08 (waves, then agree): the vocabulary and knowledge requests of the session of ~/.claude, filed as S-0224 to S-0231, are cut into thin slices, each usable the day it is released; the first slice of each is the JSON of the command and of the tool, one key or one argument. This Feature takes the first slice of S-0227 (the ref), of S-0225 (about of a file without its history) and of S-0231 (brief --not-named on the tool). Left out, not thin and waiting on decisions: one read for several paths and terms, which stays in S-0226. The source Stories stay in the Backlog with what these slices leave. Drafted by read-only subagent sonnet-s0227 on 2026-12-08; the change of the first Story was made in a clone at 0ff26fe8 and the suite run once there: 3 failed, 7625 passed."
+about = [
+    "knowledge-line",
+    "brief",
+]
+created = 2026-12-08 08:39:04+00:00
+criteria = [
+    "An agent that reads brief, show or about of a work item as JSON, by the command or by the tool, is given every knowledge line with its ref",
+    "An agent that calls the tool about of a file with through is given the lines that govern it and the terms they reach, without the history of the file",
+    "A lane that calls the tool brief with not_named is given the files its started Task does not name",
+]

@@ -16,3 +16,13 @@ expected = "fgraph commit T-nnnn refuses to commit while the check of its Task f
 kind = "decision"
 text = "On 2026-12-07 the developer decided (agree): B-0093, B-0095 and B-0104 are reproduced first, when ordered; one that does not reproduce is removed."
 noted = 2026-12-07 19:46:42+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Reproduced on fgraph 0.32.1 on 2026-12-08 by subagent sonnet-b0093 in a throwaway record (development.mode = branch, the work item in its wi/ worktree): with the check of T-0001 grep -q 'as it was before' doc.md failing on the changed file, fgraph commit T-0001 --message printed committed T-0001 of B-0001 and exited 0, and a new commit stood on the branch; fgraph complete T-0001 --commit of that sha was then refused, exit 2, naming the check and its status 1. Read by the coordinator in src/flowgraph/parser/checks.py: the checks of complete (lines 59-64) hold check_task_run and check_task_red, while commit (lines 84-85) has check_task_in_worktree alone, so fgraph commit runs the check of its Task under no flag and no mode. So it stays, by the decision of 2026-12-07. Open for the developer when it is ordered: fgraph commit runs the check and refuses, as the Bug expects, or the refusal stays at complete alone and the sentence of the skill commit-changes of ~/.claude that the commit runs the Task's own check is what changes."
+noted = 2026-12-08 06:10:16+00:00
+mark = "open"
+about = [
+    "task",
+    "check",
+]

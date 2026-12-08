@@ -17,12 +17,13 @@ then = "it is given those two alone, the tool's answer the JSON the command prin
 
 [[tasks]]
 id = "T-1230"
-state = "backlog"
+state = "started"
 title = "Add NAME... to fgraph terms -> it lists the named terms alone"
 description = "Files: src/flowgraph/across/term_item.py (new terms_held(store, names); terms_text takes the names); src/flowgraph/across/term_document.py (terms_json and terms_output take the names); src/flowgraph/parser/views.py (passes args.names); src/flowgraph/parser/item_commands.py (calls terms_command, drops the import of TermsFormat it no longer uses); new src/flowgraph/parser/terms.py (terms_command: the names and --format, moved there since item_commands would pass its 250 lines); docs/reference.md (one paragraph after the one on the JSON of terms, holding the words fgraph terms NAME...); new tests/parser/test_terms_named.py; new tests/across/test_terms_named.py (marker view); new tests/functional/test_terms_named.py (marker functional). One assert per test. Design: NAME is an optional repeated positional, nargs \"*\"; an unknown name raises the TermNotFoundError that show raises. Red first: the three test files are absent, so pytest fails; with them written and the source unchanged the draft saw 12 failed, 2 passed, and the grep no hit. Tried in a clone by subagent sonnet-s0225 on 2026-12-08, before S-0224 landed: the whole suite passed with all three Tasks done. Out of bounds: the tool terms, every existing test, every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/parser/test_terms_named.py tests/across/test_terms_named.py tests/functional/test_terms_named.py && uv run pytest -q -p no:cacheprovider tests/parser tests/across tests/functional/test_terms_apart.py tests/functional/test_terms_json.py tests/functional/test_command_help.py && grep -q 'fgraph terms NAME' docs/reference.md && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "changed: fgraph terms gate task and fgraph terms --format json gate list those terms alone, in the groups and the order of the whole list and the JSON of the same shape, a name given twice listed once; a name that is no term is refused as fgraph show refuses it, exit 2, nothing on stdout; with no name the output is as it was; tests/parser/test_terms_named.py, tests/across/test_terms_named.py and tests/functional/test_terms_named.py, created, prove it, and docs/reference.md says it"
 created = 2026-12-08 14:38:13+00:00
+started = 2026-12-08 14:39:01+00:00
 
 [[tasks]]
 id = "T-1231"

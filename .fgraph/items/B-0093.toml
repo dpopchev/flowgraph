@@ -26,3 +26,15 @@ about = [
     "task",
     "check",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-08 the developer decided (refuse): fgraph commit T-nnnn runs the check of its Task and refuses the commit while it fails, as the Bug expects; the refusal does not stay at fgraph complete alone. This settles the question the superseded finding left open."
+noted = 2026-12-08 07:14:16+00:00
+about = [
+    "task",
+    "check",
+]
+supersedes = [
+    "B-0093#2",
+]

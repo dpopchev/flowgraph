@@ -37,13 +37,15 @@ commit = "ccf8650495bb30f131aca756ee9013a8f86dd017"
 
 [[tasks]]
 id = "T-1235"
-state = "started"
+state = "completed"
 title = "Let the tool about of fgraph mcp take a list of ids -> it builds the one command with them"
 description = "Files: src/flowgraph/mcp/reads.py (the id of the arguments of about, the command it builds and the description of the tool; no other tool); new tests/mcp/reads/test_about_several_tool.py (marker view, one assert per test). Design: id stays required and is a text or a list of texts, so a call with one text is unchanged; the tool filters nothing itself, the command stays the one definition and the one that refuses. Red first: the test file is absent, so pytest fails; the draft saw the check exit 1 on the unchanged source and 0 on the change. Out of bounds: the functional tests of the MCP tools, which the check runs and the standing line B-0091#3 covers, and every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/reads/test_about_several_tool.py && uv run pytest -q -p no:cacheprovider tests/mcp tests/functional/test_mcp_reads.py tests/functional/test_mcp_about_through.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "changed: the tool about takes id as one text or a list of texts; a text builds the command as before; a list builds about with every id and --format json, and --through where through is true, and one without it gets the refusal of the command; the description of the tool says it; tests/mcp/reads/test_about_several_tool.py, created, proves it"
 created = 2026-12-08 15:05:55+00:00
 started = 2026-12-08 16:06:12+00:00
+completed = 2026-12-08 16:08:17+00:00
+commit = "bbcf46f30edaae5209d167446d31eaa7230ce3c4"
 
 [[tasks]]
 id = "T-1236"

@@ -49,12 +49,13 @@ commit = "bbcf46f30edaae5209d167446d31eaa7230ce3c4"
 
 [[tasks]]
 id = "T-1236"
-state = "backlog"
+state = "started"
 title = "Prove several ids through the tool about on a real record and document them -> its answer is the JSON the command prints"
 description = "Files: new tests/functional/test_mcp_about_several.py (the real fgraph mcp over stdio, run as the other functional tests of its tools run it, on a record with standing lines that govern a file or are about a term, an open line and a file not in the repository among the ids; one assert per test: the answer is the JSON of the command, and it holds the refs expected, each once); docs/reference.md (one paragraph after the example of about FILE --through: several ids, what each kind of id gives, the paths named under Not in the repository, and that the tool about takes a list; with the words of the check, plain ASCII). Red first: the test file is absent, so pytest fails, and the first grep had no hit in the draft. Out of bounds: the source, every existing test, every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_about_several.py && grep -q 'fgraph about ID... --through' docs/reference.md && grep -q 'Not in the repository' docs/reference.md && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "created: tests/functional/test_mcp_about_several.py (marker functional, no xfail mark), which shows the real fgraph mcp asked for several paths and terms giving the JSON fgraph about ID... --through --format json prints for them; changed: docs/reference.md"
 created = 2026-12-08 15:06:05+00:00
+started = 2026-12-08 16:08:19+00:00
 
 [[knowledge]]
 kind = "finding"

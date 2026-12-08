@@ -16,6 +16,11 @@ depends_on = [
 ]
 filed_during = "S-0220"
 
+[verified]
+answer = "yes"
+text = "Run by subagent haiku-b0107 on 2026-12-08 with the fgraph of the checkout of main at 22a56406, which holds the landing 2dd0c166, in a throwaway repository (VERSION naming 0.1.0, tag v0.1.0, a Story landed and verified since, delivery.bump = \"printf '%s\\n' {version} > VERSION\"): fgraph release exited 0 and printed \"bumped to 0.2.0 at 31938ea\", then \"tagged v0.2.0 at 31938ea\"; git rev-parse --short main printed 31938ea, and main and v0.2.0 are both on 31938eaef03b7c99a11b18ad87b13749733c9963."
+on = 2026-12-08 06:58:43+00:00
+
 [criterion]
 observed = "with delivery.bump set, fgraph release prints bumped to 0.2.0 at the sha of forty characters, then tagged v0.2.0 at a sha of seven"
 expected = "both lines print the sha in the one short form"

@@ -18,3 +18,11 @@ kind = "finding"
 text = "Unknowns of the inbox note 2026-12-07-claude-small-answers-for-terms-and-about.md, as its sender wrote them:  - how the smaller answer is asked for: a flag per part (`--no-history`, `--names`), a list of fields, or a budget in characters as `fgraph context --budget` has. Not decided. - whether the history of a file belongs to `about` at all once a plan read exists (the note `2026-12-07-claude-plan-context-by-paths-and-terms.md` asks for one with no history); the two may be one piece of work. Not decided. - whether an answer cut by a budget says what it left out and which command prints the rest, as `fgraph context` does. Not decided. "
 noted = 2026-12-07 19:43:51+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-08 the developer decided (terms, then agree): S-0225 is cut to fgraph terms NAME... and the tool terms, its half on fgraph about being delivered by --through and S-0235. The smaller answer is asked for by naming the terms, not by a flag per part, a list of fields or a budget; with no name the answers stay as they are, and a name that is no term is refused as fgraph show refuses it. Left out: the names alone, and the terms of the project apart from those of the process."
+noted = 2026-12-08 14:38:10+00:00
+about = [
+    "term",
+]

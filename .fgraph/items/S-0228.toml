@@ -24,6 +24,15 @@ check = "uv run pytest -q tests/context/test_session_text.py"
 expected_output = "created: session_text, a pure function exported from src/flowgraph/context/__init__.py, and tests/context/test_session_text.py that proves it: the status whole, the term names whole or counted, the standing lines at most half of what remains, the open lines all the rest, each section that leaves lines out closed by a line that counts them and names the command printing the rest, a budget the status does not fit refused as today"
 created = 2026-12-08 19:12:42+00:00
 
+[[tasks]]
+id = "T-1241"
+state = "backlog"
+title = "Add standing_line to src/flowgraph/context/read.py -> fgraph context prints the term names and the standing lines, newest first"
+description = "Files: src/flowgraph/context/read.py (35 lines, cap 250), new tests/context/test_standing_line.py (one assert per test). Reuse: term_of of src/flowgraph/term/process.py tells a project term from a process term, read and not changed; the order is that of the listing the open lines already use, newest first. The head of a line, its ref, files and terms, is kept whole; the text alone is cut. Run also before the commit: uv run ruff check src tests, uv run pyright, make lines, uv run pytest -q tests/context. Out of bounds: every other file; no existing test failed in the clone of the drafter."
+check = "uv run pytest -q tests/context/test_standing_line.py"
+expected_output = "changed: context_output in src/flowgraph/context/read.py passes the term names by side and the live standing lines, newest first, to session_text; created: standing_line and tests/context/test_standing_line.py that proves its ref, its files or \"no file\", its terms or \"no term\" and its text cut at 100 characters"
+created = 2026-12-08 19:12:43+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Unknowns of the inbox note 2026-12-07-claude-context-terms-and-standing-lines.md, as its sender wrote them:  - how the server gives it: a tool `context`, the instructions of `initialize`, a resource, or a prompt. Which of them each host shows its model is not known. Not decided. - how the budget is shared between the status, the open lines, the terms and the standing lines. Not decided. - whether the terms print with their meanings or as names alone, the meaning read with `fgraph about TERM`. Not decided. "

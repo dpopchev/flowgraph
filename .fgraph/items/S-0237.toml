@@ -54,3 +54,8 @@ governs = [
 text = "red: exit 1 (4 failed in test_note_mark_option.py; the full check printed exit 4 before the file existed)"
 noted = 2026-12-08 11:14:34+00:00
 task = "T-1224"
+
+[[progress]]
+text = "red: exit 1 (10 errors, unrecognized arguments: --standing)"
+noted = 2026-12-08 11:49:11+00:00
+task = "T-1227"

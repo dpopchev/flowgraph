@@ -1,5 +1,5 @@
 id = "B-0104"
-state = "backlog"
+state = "started"
 title = "Cut the checks of a Task that the MCP tools commit and complete run without the TMPDIR its lane must give from every one to none"
 description = "Found by lane opus-u0079 on 2026-12-07 while completing T-1192 and T-1193 of U-0079. The claim is the lane's and is not verified by the coordinator: checked when the Tasks are written. Beside B-0103 (a drafted check must not set TMPDIR=/tmp) and B-0095 (the tree a check runs on). Its Tasks are written when it is ordered."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-07 08:33:42+00:00
+started = 2026-12-08 13:27:02+00:00
+agent = "haiku-b0104"
 filed_during = "U-0079"
 
 [criterion]

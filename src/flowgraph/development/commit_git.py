@@ -6,6 +6,14 @@ from pathlib import Path
 from flowgraph.development.git_command import GitError, run_git
 
 
+def short_sha(work_tree: Path, commit: str) -> str:
+    """Adapter: the abbreviation git gives the commit, as `git rev-parse --short` does.
+
+    Raises GitError when git refuses the commit.
+    """
+    return run_git(work_tree, "rev-parse", "--short", commit)
+
+
 def commit_files(work_tree: Path, files: Sequence[Path], message: str) -> str:
     """Adapter: commit the files, relative to the work tree, alone with the message; its sha.
 

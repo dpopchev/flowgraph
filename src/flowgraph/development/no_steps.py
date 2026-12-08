@@ -21,6 +21,11 @@ def names_no_rule(path: Path) -> IgnoreRule | None:
     return None
 
 
+def keeps_sha(commit: str) -> str:
+    """The `short_sha` of a work tree built without it: the sha as it is, none abbreviated."""
+    return commit
+
+
 def knows_no_commit(commit: str) -> None:
     """The `changed_files` of a work tree built without it: it knows no commit."""
     return None

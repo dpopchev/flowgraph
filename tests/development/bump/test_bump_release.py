@@ -1,6 +1,6 @@
 """The bump of a release: its command with the version, its commit and its refusals, with fakes."""
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Never
@@ -15,6 +15,7 @@ from flowgraph.development.bump import (
     no_step,
 )
 from flowgraph.development.commit import WorkTree
+from flowgraph.development.no_steps import keeps_sha
 from flowgraph.record import NOT_BUMPED, BumpedBy
 
 pytestmark = pytest.mark.command
@@ -39,6 +40,7 @@ class Fake:
     before: Sequence[str] = ()
     after: Sequence[str] = ("VERSION",)
     status: int = 0
+    shorten: Callable[[str], str] = keeps_sha
     ran: list[tuple[str, Path]] = field(default_factory=list)
     commits: list[tuple[list[Path], str]] = field(default_factory=list)
 
@@ -57,6 +59,7 @@ class Fake:
         return WorkTree(
             path=TOP,
             commit_files=self.commit,
+            short_sha=self.shorten,
             add_worktree=never,
             current_branch=lambda: "main",
             find_branches=never,
@@ -103,6 +106,10 @@ def test_the_files_it_changed_are_committed_alone_with_the_message() -> None:
 
 def test_the_commit_is_said_with_its_sha() -> None:
     assert Fake().bumped() == f"bumped to 0.2.0 at {SHA}\n"
+
+
+def test_the_commit_is_said_with_the_short_sha_the_tree_gives() -> None:
+    assert Fake(shorten=lambda sha: sha[:4]).bumped() == "bumped to 0.2.0 at 9f8e\n"
 
 
 def test_nothing_is_committed_when_the_command_changed_nothing() -> None:

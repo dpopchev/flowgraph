@@ -1444,7 +1444,7 @@ bump = "printf '%s\\n' {version} > VERSION"
 
 ```sh
 fgraph release
-# bumped to 0.2.0 at 3becb1b2c8e4d0a7f1d9a3b5c7e9f1a2b4c6d8e0
+# bumped to 0.2.0 at 3becb1b
 # tagged v0.2.0 at 3becb1b
 ```
 

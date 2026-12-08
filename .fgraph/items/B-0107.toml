@@ -8,7 +8,7 @@ about = [
 complexity = "low"
 created = 2026-12-07 17:01:32+00:00
 started = 2026-12-08 05:00:17+00:00
-agent = "haiku-b0107"
+agent = "sonnet-b0107"
 depends_on = [
     "S-0220",
 ]
@@ -20,9 +20,33 @@ expected = "both lines print the sha in the one short form"
 
 [[tasks]]
 id = "T-1209"
-state = "backlog"
+state = "removed"
 title = "Shorten the sha of the bump line -> fgraph release prints the bump and the tag with the same short sha"
 description = "Files: src/flowgraph/development/bump.py (bump_release says work_tree.short_sha(sha)); src/flowgraph/development/commit.py (WorkTree gets the field short_sha: Callable[[str], str] = keeps_sha with its clause of the docstring; open_git gives partial(commit_git.short_sha, top); the module stays at most 250 lines); src/flowgraph/development/commit_git.py (new adapter short_sha(work_tree, sha), git rev-parse --short sha, the abbreviation make_tag uses); src/flowgraph/development/no_steps.py (the default keeps_sha, the sha as it is); tests/functional/test_release_bump.py (test_release_says_the_bump_then_the_tag expects git rev-parse --short main in both lines); tests/development/bump/test_bump_release.py (one new test: a faked tree whose short_sha gives another text has that text in the line); docs/reference.md (the sample of the bump line, about l.1447, shows the short sha). Design: the short form is git's own, 7 characters in a small repository and 8 in this one, so never a slice of the sha. commit_files keeps returning the full sha, since fgraph commit prints it. Red first: the edited functional test and the new test fail, the bump line holding the full sha. Tried in a clone by subagent sonnet-b0107 on 2026-12-07, with the change of U-0085 in it: no test file outside the two of the check failed in a run of the whole suite. Out of bounds: commit_files and its other callers, make_tag, src/flowgraph/development/release.py, docs/domain-model.md, every other file."
 check = "uv run pytest tests/functional/test_release_bump.py tests/development/bump/test_bump_release.py -q -p no:cacheprovider"
 expected_output = "changed: with delivery.bump set, fgraph release prints bumped to 0.2.0 at SHORT, then tagged v0.2.0 at SHORT, SHORT being the abbreviation git rev-parse --short gives of the commit of the bump; tests/functional/test_release_bump.py and tests/development/bump/test_bump_release.py prove it"
 created = 2026-12-08 04:59:37+00:00
+removed = 2026-12-08 06:12:21+00:00
+reason = "removed on the word of the developer of 2026-12-08 (replace): its check already passed before its first work commit 05c91dfc, since the tests it runs are edited in that commit, so fgraph complete refused it (F-0040#6), and fgraph amends a check in Backlog alone. Replaced by T-1211; its work stays on the branch at 05c91dfc"
+
+[[tasks]]
+id = "T-1211"
+state = "completed"
+title = "Declare the field short_sha of WorkTree once -> the bump and the tag of fgraph release print the same short sha"
+description = "Replaces T-1209, whose check passed before its first work commit, the tests it runs being edited in that commit, so fgraph complete refused it. The work of T-1209 stays on the branch at 05c91dfc. Files: src/flowgraph/development/commit.py (one of the two equal lines short_sha: Callable[[str], str] = keeps_sha of the class WorkTree taken out). Red first: the check fails, the field being declared twice. The failing run of the behavior itself was seen by lane haiku-b0107 before 05c91dfc: 1 failed, 26 passed, the bump line holding the full sha. Run make check before the commit. Out of bounds: every other file."
+check = "test \"$(grep -c '^    short_sha: Callable' src/flowgraph/development/commit.py)\" = 1 && uv run pytest tests/functional/test_release_bump.py tests/development/bump/test_bump_release.py -q -p no:cacheprovider"
+expected_output = "changed: the class WorkTree of src/flowgraph/development/commit.py declares short_sha once, in place of twice, and with delivery.bump set fgraph release prints bumped to 0.2.0 at SHORT, then tagged v0.2.0 at SHORT, as commit 05c91dfc made it do"
+created = 2026-12-08 06:12:15+00:00
+started = 2026-12-08 06:12:59+00:00
+completed = 2026-12-08 06:40:06+00:00
+commit = "99bd0510ac9fc228620662c46611cda4aad49ae6"
+
+[[progress]]
+text = "red edit: functional test expects the short sha on both lines"
+noted = 2026-12-08 05:01:03+00:00
+task = "T-1209"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-08 06:13:07+00:00
+task = "T-1211"

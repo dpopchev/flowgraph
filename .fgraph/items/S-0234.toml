@@ -12,12 +12,6 @@ complexity = "medium"
 created = 2026-12-08 08:39:14+00:00
 started = 2026-12-08 09:09:22+00:00
 agent = "sonnet-s0234"
-progress = [
-    { text = "red: exit 2", noted = 2026-12-08 09:10:29+00:00, task = "T-1214" },
-    { text = "red: exit 1", noted = 2026-12-08 09:14:33+00:00, task = "T-1215" },
-    { text = "red: exit 1", noted = 2026-12-08 09:17:03+00:00, task = "T-1216" },
-    { text = "red: exit 1", noted = 2026-12-08 09:20:08+00:00, task = "T-1217" },
-]
 
 [criterion]
 given = "a record where a Story S-0001 under a Feature holds two knowledge lines and a standing line governs a file a Task of it names"
@@ -81,3 +75,28 @@ check = "uv run pytest -q -p no:cacheprovider tests/functional/test_knowledge_re
 expected_output = "created: tests/functional/test_knowledge_ref_everywhere.py (pytestmark functional, no xfail mark); changed: docs/reference.md"
 created = 2026-12-08 08:40:17+00:00
 started = 2026-12-08 09:23:17+00:00
+
+[[progress]]
+text = "red: exit 2"
+noted = 2026-12-08 09:10:29+00:00
+task = "T-1214"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-08 09:14:33+00:00
+task = "T-1215"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-08 09:17:03+00:00
+task = "T-1216"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-08 09:20:08+00:00
+task = "T-1217"
+
+[[progress]]
+text = "red: exit 4 (test file absent before; phrase absent from docs)"
+noted = 2026-12-08 09:24:45+00:00
+task = "T-1218"

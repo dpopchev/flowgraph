@@ -191,6 +191,11 @@ def test_a_complete_with_no_commit_runs_complete_of_the_id() -> None:
     assert argv("complete", id="T-0001") == ["complete", "T-0001"]
 
 
+@pytest.mark.parametrize("name", ["commit", "complete"])
+def test_a_move_that_runs_a_check_says_it_takes_the_environment_of_the_server(name: str) -> None:
+    assert "environment of the server" in tool(name).description
+
+
 def test_no_move_takes_an_approval() -> None:
     schemas = [each.arguments.model_json_schema()["properties"] for each in MOVE_TOOLS]
     assert [schema for schema in schemas if "approved" in schema] == []

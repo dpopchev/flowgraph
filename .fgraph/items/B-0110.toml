@@ -1,6 +1,6 @@
 id = "B-0110"
 state = "backlog"
-title = "Cut the runs of a check whose output fgraph complete prints with no word of which tree it ran on from two to none"
+title = "Cut the runs of a check before the work that fgraph complete prints with no word of it from every one to none"
 description = "Found by subagent sonnet-b0095 on 2026-12-08 while reproducing B-0095: src/flowgraph/parser/checks.py:61-64 calls check_task_run, then check_task_red, and src/flowgraph/development/gate.py:48 captures no output. Its Tasks are written when it is ordered."
 about = [
     "check",

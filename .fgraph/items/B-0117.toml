@@ -1,0 +1,12 @@
+id = "B-0117"
+state = "backlog"
+title = "Cut the commits of fgraph commit whose subject holds the ids of its Task twice, where the message given already ends in them, from every one to none"
+description = "Filed on 2026-12-08 as its sender wrote it, the first of five parts of the inbox note 2026-12-08-claude-limits-met-by-subagents.md, sent by the session claude-a6 of ~/.claude. The claim is the sender's and is not verified by the coordinator: reproduced first when it is ordered. Its Tasks are written then. The part:\n\nBroken today: a lane gives `fgraph commit` a subject that already ends in the ids, as \"docs: x (B-0119 T-0336)\"; actual fgraph adds them again, \"(B-0119 T-0336) (B-0119, T-0336)\", on 4 commits of 2 haiku lanes; expected the commit refuses such a subject, or strips the ids it finds at its end; steps `fgraph commit T-nnnn --message \"docs: x (B-nnnn T-nnnn)\"` on a started Task. The lane text of ~/.claude was reworded (its B-0123), which instructs and does not enforce.\n\nIts constraint: history is forward-only on both sides: the four doubled subjects stay."
+about = [
+    "task",
+]
+created = 2026-12-08 18:17:47+00:00
+
+[criterion]
+observed = "the sender reports on 2026-12-08, on fgraph 0.35.0: a lane gives fgraph commit a subject that already ends in the ids, as \"docs: x (B-0119 T-0336)\"; fgraph adds them again, \"(B-0119 T-0336) (B-0119, T-0336)\", on 4 commits of 2 haiku lanes"
+expected = "the commit refuses such a subject, or strips the ids it finds at its end"

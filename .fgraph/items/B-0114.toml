@@ -33,3 +33,8 @@ about = [
     "check",
     "task",
 ]
+
+[[progress]]
+text = "red: exit 1 (ImportError run_quiet in test_run_quiet.py and test_complete_red_proof.py; collection interrupted, 2 errors)"
+noted = 2026-12-08 15:03:34+00:00
+task = "T-1233"

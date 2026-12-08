@@ -202,6 +202,11 @@ def line_ref(item: str, place: int) -> str:
     return f"{item}#{place}"
 
 
+def with_refs(item: str, parts: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The parts of the lines of the item, each with the key ref of its place counted from 1."""
+    return [{**part, "ref": line_ref(item, n)} for n, part in enumerate(parts, 1)]
+
+
 class KnowledgeFields(Protocol):
     """The parts every JSON knowledge line holds: a row of a view or an entry of a list."""
 

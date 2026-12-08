@@ -30,6 +30,7 @@ from flowgraph.knowledge.model import (
     mark_name,
     mark_text,
     superseded_text,
+    with_refs,
 )
 
 __all__ = [
@@ -57,4 +58,5 @@ __all__ = [
     "mark_text",
     "superseded_text",
     "utc_day",
+    "with_refs",
 ]

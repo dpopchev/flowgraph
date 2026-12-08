@@ -13,3 +13,12 @@ filed_during = "U-0069"
 given = "main after U-0069, where tests/record/store still holds test_inbox.py"
 when = "make check runs"
 then = "it still passes with test_inbox.py in tests/store and tests/record/store gone"
+
+[[tasks]]
+id = "T-1223"
+state = "backlog"
+title = "Move tests/record/store/test_inbox.py to tests/store/test_inbox.py -> tests/record/store is gone"
+description = "Files: tests/record/store/test_inbox.py (removed by the move), tests/store/test_inbox.py (new, byte for byte the same). The file imports flowgraph.store.inbox and flowgraph.store.store, read on 2026-12-08, so it tests src/flowgraph/store as the description of U-0077 claims. Red first: tests/record/store exists, so the check fails before the work. Out of bounds: every other file."
+check = "test ! -e tests/record/store && uv run pytest -q -p no:cacheprovider tests/store/test_inbox.py"
+expected_output = "moved: tests/store/test_inbox.py, the same tests passing with no line edited; the folder tests/record/store is gone"
+created = 2026-12-08 10:35:20+00:00

@@ -19,13 +19,15 @@ then = "it prints beside what it prints today the term names, those of the proje
 
 [[tasks]]
 id = "T-1240"
-state = "started"
+state = "completed"
 title = "Add session_text to src/flowgraph/context/model.py -> the status, the terms, the standing lines and the open lines share one budget"
 description = "Files: src/flowgraph/context/model.py (57 lines, cap 250), src/flowgraph/context/__init__.py (the export), new tests/context/test_session_text.py (one assert per test). The existing tests tests/context/test_context_text.py and tests/context/test_context_budget.py pass unedited: context_text is at most refactored onto a shared helper. The closing line of the standing lines names fgraph knowledge --live --mark standing; that of the open lines stays fgraph knowledge --live. The refusal of a budget under the status is B-0120 and is not changed here. Run also before the commit: uv run ruff check src tests, uv run pyright, make lines. Out of bounds: every other file."
 check = "uv run pytest -q tests/context/test_session_text.py"
 expected_output = "created: session_text, a pure function exported from src/flowgraph/context/__init__.py, and tests/context/test_session_text.py that proves it: the status whole, the term names whole or counted, the standing lines at most half of what remains, the open lines all the rest, each section that leaves lines out closed by a line that counts them and names the command printing the rest, a budget the status does not fit refused as today"
 created = 2026-12-08 19:12:42+00:00
 started = 2026-12-08 19:13:13+00:00
+completed = 2026-12-08 19:15:51+00:00
+commit = "80cd693e5e65c941883a4b982d66b58b75228a79"
 
 [[tasks]]
 id = "T-1241"

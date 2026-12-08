@@ -1,5 +1,5 @@
 id = "B-0113"
-state = "backlog"
+state = "removed"
 title = "Cut the lines of the warning of a dirty checkout of main that fgraph brief ID --not-named prints among the files not named from every one to none"
 description = "Filed during S-0236 from the hand-back of lane haiku-s0236 on 2026-12-08. To reproduce first, when ordered: one that does not reproduce is removed. Its Tasks are written when it is ordered."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-08 10:47:17+00:00
+removed = 2026-12-08 11:41:52+00:00
+reason = "removed on the word of the developer of 2026-12-08 (go: reproduce first, removed where the lines are on stderr): it does not reproduce. Run by subagent haiku-b0113 on fgraph 0.34.0 in the worktree of a throwaway repository, the two streams captured apart: with the checkout of main changed, not staged and staged, fgraph brief S-0001 --not-named wrote notes/b.txt alone to stdout, as a line and as the JSON list, and the lines \"checkout of main: FILE\" to stderr alone; with main clean and for the brief with no option no such line was printed. The lane read the two streams shown as one. It would be filed again if a reader of stdout alone met such a line."
 filed_during = "S-0236"
 
 [criterion]

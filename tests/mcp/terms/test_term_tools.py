@@ -30,8 +30,8 @@ def test_terms_runs_terms_in_json() -> None:
     assert argv("terms") == ["terms", "--format", "json"]
 
 
-def test_terms_takes_the_directory_alone() -> None:
-    assert list(tool("terms").arguments.model_fields) == ["directory"]
+def test_terms_takes_the_directory_and_the_names() -> None:
+    assert list(tool("terms").arguments.model_fields) == ["directory", "names"]
 
 
 def test_terms_given_an_id_is_refused() -> None:

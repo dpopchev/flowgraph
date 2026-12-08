@@ -44,3 +44,12 @@ created = 2026-12-08 08:40:51+00:00
 started = 2026-12-08 10:15:19+00:00
 completed = 2026-12-08 10:46:24+00:00
 commit = "097dda31f807fdadd8a11835be6ac2cf4a4458d8"
+
+[[knowledge]]
+kind = "finding"
+text = "Reported by lane haiku-s0236 on 2026-12-08, not rerun by the coordinator: the sentence of the description \"With no started Task the command exits 2, which the tool gives as a tool error\" holds only where the work item has no worktree. With the Story started and its worktree held, fgraph brief ID --not-named with no started Task lists the files changed on the branch since main, over the texts of every Task, and exits 0 (not_named_of, B-0059). So the test of the refusal in tests/functional/test_mcp_brief_not_named.py, test_with_not_named_and_no_started_task_the_call_is_a_tool_error, uses a Story left in the Backlog; the check of T-1222 was not changed and passes. The criterion names no refusal and is not touched by this."
+noted = 2026-12-08 10:47:14+00:00
+about = [
+    "brief",
+    "task",
+]

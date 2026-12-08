@@ -27,3 +27,8 @@ check = "uv run pytest tests/functional/test_release_bump.py tests/development/b
 expected_output = "changed: with delivery.bump set, fgraph release prints bumped to 0.2.0 at SHORT, then tagged v0.2.0 at SHORT, SHORT being the abbreviation git rev-parse --short gives of the commit of the bump; tests/functional/test_release_bump.py and tests/development/bump/test_bump_release.py prove it"
 created = 2026-12-08 04:59:37+00:00
 started = 2026-12-08 05:00:40+00:00
+
+[[progress]]
+text = "red edit: functional test expects the short sha on both lines"
+noted = 2026-12-08 05:01:03+00:00
+task = "T-1209"

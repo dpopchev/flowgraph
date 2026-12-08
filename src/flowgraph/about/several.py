@@ -10,14 +10,15 @@ as plain data and writes nothing.
 import json
 from dataclasses import dataclass
 from pathlib import Path
+from textwrap import indent
 
 from flowgraph.about.document import JSON, chosen_about_format, entry_part
 from flowgraph.about.file import is_governed
-from flowgraph.about.rules import Rules, RuleTerm, rules_text
+from flowgraph.about.rules import Rules, RuleTerm
 from flowgraph.about.through import AboutThroughError
 from flowgraph.about.view import terms_under
 from flowgraph.across.knowledge_governed import governed_by, placed
-from flowgraph.across.knowledge_list import collected, live_entries, newest_first
+from flowgraph.across.knowledge_list import collected, knowledge_text, live_entries, newest_first
 from flowgraph.across.term_reach import terms_reached
 from flowgraph.development.commit import OpenGit
 from flowgraph.item.id import ItemIdError, parse_shown_id
@@ -118,15 +119,25 @@ def several_about(
 
 
 def several_text(read: Asked, rules: Rules) -> str:
-    """The rules as text, then the paths not in the repository under their heading."""
-    body = (
-        rules_text(rules)
-        if rules.governed_by
-        else f"no live line of the record governs or is about {rules.path}\n"
+    """The rules as text, then the paths not in the repository under their heading.
+
+    Each line is worded as fgraph knowledge words it, so it can be cited by its ref.
+    """
+    if not rules.governed_by:
+        body = f"no live standing line of the record governs or is about {rules.path}\n"
+    else:
+        body = _section("Governed by", knowledge_text(list(rules.governed_by), None, None))
+    terms = "".join(
+        f"{each.name}  {each.meaning}  ({each.source} {each.relation} {each.name})\n"
+        for each in rules.terms
     )
-    if not read.missing:
-        return body
-    return body + "Not in the repository\n" + "".join(f"  {each}\n" for each in read.missing)
+    missing = "".join(f"{each}\n" for each in read.missing)
+    return body + _section("Terms", terms) + _section("Not in the repository", missing)
+
+
+def _section(heading: str, lines: str) -> str:
+    """The lines two columns in under their heading; empty for none."""
+    return f"{heading}\n{indent(lines, '  ')}" if lines else ""
 
 
 def several_json(ids: list[str], read: Asked, rules: Rules) -> str:

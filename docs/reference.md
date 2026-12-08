@@ -299,8 +299,10 @@ files and terms reads the rules that bind it in one call. An id is a term of the
 a path: a file or a folder of the work tree, a path a line governs, or any text with a slash
 or a dot. It lists each live standing line once, newest first: a path gives the lines
 that govern it or a folder above it, never those of the files inside a folder; a term gives
-the lines about it and about the terms under it, as `fgraph about TERM` walks them. Under
-`Terms` come the terms those lines reach, each with its meaning, then the paths asked that
+the lines about it and about the terms under it, as `fgraph about TERM` walks them. Each is
+printed under `Governed by` as `fgraph knowledge` prints it: its day, kind, ref and text, then
+its mark, the terms it is about and the paths it governs; where there is none, one line says
+so. Under `Terms` come the terms those lines reach, each with its meaning, then the paths asked that
 the work tree does not hold under `Not in the repository`, a path a plan will make; the open
 lines stay with `fgraph knowledge --mark open`. `--format json` prints the same under
 `governed_by`, `terms`, `ids`, `missing` and `kind` `several`, with no `touched_by`. A text
@@ -311,7 +313,7 @@ refused, exit 2, with nothing printed, and so are several ids without `--through
 ```sh
 fgraph about src/gate.py lane src/new.py --through
 # Governed by
-#   decision  2026-01-01  S-0001  the gate holds no state
+#   2026-01-01 UTC  decision  S-0001#2  the gate holds no state  (standing)  (about gate)  (governs src/gate.py)
 # Terms
 #   gate  a check before a landing  (S-0001#2 about gate)
 #   lane  a path of work at one time  (gate part of lane)

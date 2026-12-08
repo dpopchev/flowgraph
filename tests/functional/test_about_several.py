@@ -7,6 +7,7 @@ src/new.py does not.
 import json
 import subprocess
 from pathlib import Path
+from textwrap import indent
 from typing import Any
 
 import pytest
@@ -52,8 +53,9 @@ THROUGH = ["about", "--through"]
 IDS = ["src/gate.py", "lane", "src/new.py"]
 TEXT = (
     "Governed by\n"
-    "  decision  2026-01-01 UTC  S-0001  the gate holds no state\n"
-    "  decision  2026-01-01 UTC  S-0001  the sources hold no state\n"
+    "  2026-01-01 UTC  decision  S-0001#2  the gate holds no state"
+    "  (standing)  (about gate)  (governs src/gate.py)\n"
+    "  2026-01-01 UTC  decision  S-0001#1  the sources hold no state  (standing)  (governs src)\n"
     "Terms\n"
     "  gate  a check before a landing  (S-0001#2 about gate)\n"
     "  lane  a path of work at one time  (gate part of lane)\n"
@@ -99,6 +101,12 @@ def test_the_text_lists_the_lines_the_terms_and_the_path_not_in_the_repository(
     record: Path,
 ) -> None:
     assert fgraph([*THROUGH, *IDS], record).out == TEXT
+
+
+def test_the_text_of_a_line_is_the_one_knowledge_prints(record: Path) -> None:
+    known = fgraph(["knowledge", "--live", "--mark", "standing"], record).out
+    governed = fgraph([*THROUGH, "src/gate.py", "other"], record).out.partition("Terms\n")[0]
+    assert governed == "Governed by\n" + indent(known, "  ")
 
 
 def test_the_json_lists_each_line_once_newest_first(record: Path) -> None:
@@ -158,10 +166,10 @@ def test_a_term_is_listed_only_where_a_line_found_reaches_it(record: Path) -> No
     assert [part["name"] for part in as_json(record, "src", "other")["terms"]] == ["other"]
 
 
-def test_no_line_is_said_in_one_line(record: Path) -> None:
+def test_no_standing_line_is_said_in_one_line(record: Path) -> None:
     outcome = fgraph([*THROUGH, "lib/none.py", "tests/none.py"], record)
     assert outcome.out == (
-        "no live line of the record governs or is about lib/none.py, tests/none.py\n"
+        "no live standing line of the record governs or is about lib/none.py, tests/none.py\n"
         "Not in the repository\n  lib/none.py\n  tests/none.py\n"
     )
 

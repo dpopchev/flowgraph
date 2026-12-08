@@ -1,0 +1,17 @@
+id = "S-0234"
+state = "backlog"
+title = "Raise the knowledge lines of the JSON of fgraph brief, show and about of an item that hold their ref from none to every one"
+description = "The first slice of S-0227: the JSON alone. The name: the key `ref`, null where a line has none; no new option and no new tool argument, since each tool runs its command. Out of this Story: the text output, reading a ref back, and the keys mark and supersedes on the lines of the brief. Drafted by read-only subagent sonnet-s0227 on 2026-12-08, the change made in a clone at 0ff26fe8 through a helper with_refs and the suite run once there: 3 failed, 7625 passed; the three failing tests are named in the Tasks that change them. Not run in the clone: ruff, pyright and make lines."
+parent = "F-0046"
+realizes = 1
+about = [
+    "knowledge-line",
+    "brief",
+]
+complexity = "medium"
+created = 2026-12-08 08:39:14+00:00
+
+[criterion]
+given = "a record where a Story S-0001 under a Feature holds two knowledge lines and a standing line governs a file a Task of it names"
+when = "a lane runs fgraph brief S-0001 --format json, fgraph show S-0001 --format json or fgraph about S-0001 --format json, or calls the tools of those names"
+then = "every knowledge line of the answer, the item's own, the Feature's and the governing ones, holds the key ref, as S-0001#2"

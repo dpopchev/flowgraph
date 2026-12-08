@@ -9,6 +9,9 @@ complexity = "low"
 created = 2026-12-08 18:14:45+00:00
 started = 2026-12-08 18:14:57+00:00
 agent = "haiku-u0086"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-08 18:15:48+00:00, task = "T-1239" },
+]
 
 [criterion]
 given = "the checkout of main"

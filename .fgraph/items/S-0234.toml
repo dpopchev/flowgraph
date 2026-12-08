@@ -16,6 +16,7 @@ progress = [
     { text = "red: exit 2", noted = 2026-12-08 09:10:29+00:00, task = "T-1214" },
     { text = "red: exit 1", noted = 2026-12-08 09:14:33+00:00, task = "T-1215" },
     { text = "red: exit 1", noted = 2026-12-08 09:17:03+00:00, task = "T-1216" },
+    { text = "red: exit 1", noted = 2026-12-08 09:20:08+00:00, task = "T-1217" },
 ]
 
 [criterion]

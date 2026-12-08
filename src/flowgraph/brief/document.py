@@ -13,7 +13,7 @@ from typing import Any
 
 from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.brief.model import Brief, FeatureBrief
-from flowgraph.knowledge.model import KnowledgeRow
+from flowgraph.knowledge.model import KnowledgeRow, with_refs
 from flowgraph.status.buckets import BUCKETS
 from flowgraph.status.waits import waits_on
 from flowgraph.store.store import KINDS
@@ -93,13 +93,13 @@ def _feature(feature: FeatureBrief | None) -> Part | None:
         "title": feature.title,
         "bucket": feature.bucket,
         "description": feature.description or None,
-        "knowledge": [_line(line) for line in feature.knowledge],
+        "knowledge": with_refs(feature.id, [_line(line) for line in feature.knowledge]),
     }
 
 
 def _governing(entries: Iterable[KnowledgeEntry]) -> list[Part]:
     """The lines that govern, each with the id of the item that holds it."""
-    return [{"item": entry.item, **_line(entry)} for entry in entries]
+    return [{"item": entry.item, **_line(entry), "ref": entry.ref or None} for entry in entries]
 
 
 def brief_json(brief: Brief) -> str:
@@ -119,7 +119,7 @@ def brief_json(brief: Brief) -> str:
         "depends_on": [{"id": each.id, "bucket": each.bucket} for each in detail.depends_on],
         "waits_for": waits_on(detail.depends_on),
         "tasks": [_task(task) for task in detail.tasks],
-        "knowledge": [_line(line) for line in detail.knowledge],
+        "knowledge": with_refs(detail.id, [_line(line) for line in detail.knowledge]),
         "branch": brief.branch,
         "worktree": None if brief.worktree is None else str(brief.worktree),
         "feature": _feature(brief.feature),

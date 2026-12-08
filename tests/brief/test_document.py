@@ -208,6 +208,7 @@ def test_the_feature_holds_its_parts_and_its_knowledge() -> None:
                 "governs": [],
                 "kind": "decision",
                 "noted": "2026-01-01T12:30:00+00:00",
+                "ref": "F-0001#1",
                 "text": "one gate",
             }
         ],
@@ -223,9 +224,19 @@ def test_a_line_that_governs_holds_its_item_kind_day_text_terms_and_files() -> N
             "item": "S-0001",
             "kind": "decision",
             "noted": "2026-01-01T12:30:00+00:00",
+            "ref": None,
             "text": "no state",
         }
     ]
+
+
+def test_a_knowledge_line_of_the_brief_holds_its_ref() -> None:
+    assert [line["ref"] for line in parsed(STARTED)["knowledge"]] == ["S-0002#1"]
+
+
+def test_a_line_that_governs_holds_its_ref() -> None:
+    entry = replace(GOVERNING, ref="S-0001#2")
+    assert parsed(replace(STARTED, governed_by=(entry,)))["governed_by"][0]["ref"] == "S-0001#2"
 
 
 def test_the_knowledge_of_the_work_item_itself_is_listed() -> None:

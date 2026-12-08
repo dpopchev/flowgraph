@@ -16,3 +16,11 @@ expected = "a lane can give the check that commit and complete run through the M
 kind = "decision"
 text = "On 2026-12-07 the developer decided (agree): B-0093, B-0095 and B-0104 are reproduced first, when ordered; one that does not reproduce is removed."
 noted = 2026-12-07 19:46:45+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Reproduced on fgraph 0.32.1 on 2026-12-08 by subagent sonnet-b0093 in a throwaway record: fgraph mcp started over stdio with a known TMPDIR, the check of T-0002 printenv TMPDIR to a file; after tools/call commit and tools/call complete the file held the TMPDIR of the server. tools/list gave commit the arguments directory, id and message and complete the arguments directory, id and commit, none for an environment. Read by the coordinator in src/flowgraph/development/gate.py:48: run_gate is subprocess.run(command, shell=True, cwd=directory, check=False) with no env, so a check takes the environment of the process that runs fgraph, the server under fgraph mcp. So it stays, by the decision of 2026-12-07. Not reached by the subagent: a completed through the tool, refused there by the red-first rule since its check passes before the first work commit, which is apart from TMPDIR. The description of B-0104 names B-0103 beside it, which was removed on 2026-12-07."
+noted = 2026-12-08 06:10:18+00:00
+about = [
+    "check",
+]

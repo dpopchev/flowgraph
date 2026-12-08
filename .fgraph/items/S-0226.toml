@@ -62,12 +62,13 @@ commit = "b8de96758881f52928eeca915a5e74e1ece2896c"
 
 [[tasks]]
 id = "T-1237"
-state = "backlog"
+state = "started"
 title = "Leave the lines of no mark out of fgraph about ID... --through -> several ids list standing lines alone"
 description = "It corrects the output of T-1234, found by the coordinator in the review of the hand-back on 2026-12-08: several_rules keeps every line whose mark is not open, so lines of no mark are listed. On the branch at 10a4b9fc, fgraph about term mark --through listed S-0226#2, S-0225#2 and F-0044#9, each of no mark, beside the standing S-0237#1. The criterion says each live standing line and the Decision of 2026-12-08 says standing lines alone. Files: src/flowgraph/about/several.py (the filter of several_rules keeps the mark standing alone, for paths and terms; the word of the mark taken from where the package holds it, where it does; the docstrings that say lines that are not open); tests/functional/test_about_several.py (new test_a_line_of_no_mark_is_left_out, for a line about a term asked and one that governs a path asked; the lines of its record that its other tests expect are noted standing); tests/functional/test_mcp_about_several.py (the same of its record, where it needs it; nothing else); docs/reference.md (in the paragraph of several ids, It lists each live line that is not open once becomes It lists each live standing line once, those words on one line). Red first: the new test is absent, so pytest fails; written, it fails on the filter of today. Out of bounds: fgraph about with one id, whose --through lists a line of any mark (B-0115 holds that), and every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_about_several.py::test_a_line_of_no_mark_is_left_out && uv run pytest -q -p no:cacheprovider tests/functional/test_about_several.py tests/functional/test_mcp_about_several.py tests/about tests/mcp/reads tests/functional/test_about_file_through.py && grep -q 'each live standing line once' docs/reference.md && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
 expected_output = "changed: fgraph about ID... --through with several ids lists the live lines of mark standing alone, for a path and for a term, as text and as JSON; a live line that is open or has no mark is left out, and so are the terms only such a line reaches; with one id every answer is as it was; test_a_line_of_no_mark_is_left_out of tests/functional/test_about_several.py proves it, and docs/reference.md says it"
 created = 2026-12-08 16:32:08+00:00
+started = 2026-12-08 16:32:27+00:00
 
 [[knowledge]]
 kind = "finding"

@@ -22,6 +22,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/parser/test_terms_named.py t
 expected_output = "changed: fgraph terms gate task and fgraph terms --format json gate list those terms alone, in the groups and the order of the whole list and the JSON of the same shape, a name given twice listed once; a name that is no term is refused as fgraph show refuses it, exit 2, nothing on stdout; with no name the output is as it was; tests/parser/test_terms_named.py, tests/across/test_terms_named.py and tests/functional/test_terms_named.py, created, prove it, and docs/reference.md says it"
 created = 2026-12-08 14:38:13+00:00
 
+[[tasks]]
+id = "T-1231"
+state = "backlog"
+title = "Give the tool terms of fgraph mcp a names argument -> it builds the command with them"
+description = "Files: src/flowgraph/mcp/terms.py (new TermsArguments, _terms and the description of the tool; no other tool); new tests/mcp/terms/test_terms_names_tool.py (marker view, one assert per test); tests/mcp/terms/test_term_tools.py (test_terms_takes_the_directory_alone, which pins the fields to directory, becomes test_terms_takes_the_directory_and_the_names, which expects directory and names; no other test of it). Design: the tool filters nothing itself, so the command stays the one definition and the one that refuses; the -- keeps a name from being read as an option. Red first: the new test file is absent, so pytest fails; with both files written and the source unchanged the draft saw 3 failed, 7 passed. Out of bounds: the functional tests of the MCP tools, which the check runs and the standing line B-0091#3 covers, and every other file."
+check = "uv run pytest -q -p no:cacheprovider tests/mcp/terms/test_terms_names_tool.py tests/mcp/terms/test_term_tools.py && uv run pytest -q -p no:cacheprovider tests/mcp tests/functional/test_mcp_terms.py tests/functional/test_mcp_reads.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines"
+expected_output = "changed: the tool terms takes names, a list of text that is empty by default, with its description; with names the command it builds is terms --format json -- NAME..., with none it is as before; the description of the tool says it; tests/mcp/terms/test_terms_names_tool.py, created, proves it"
+created = 2026-12-08 14:38:23+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Unknowns of the inbox note 2026-12-07-claude-small-answers-for-terms-and-about.md, as its sender wrote them:  - how the smaller answer is asked for: a flag per part (`--no-history`, `--names`), a list of fields, or a budget in characters as `fgraph context --budget` has. Not decided. - whether the history of a file belongs to `about` at all once a plan read exists (the note `2026-12-07-claude-plan-context-by-paths-and-terms.md` asks for one with no history); the two may be one piece of work. Not decided. - whether an answer cut by a budget says what it left out and which command prints the rest, as `fgraph context` does. Not decided. "

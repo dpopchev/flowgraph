@@ -36,3 +36,8 @@ description = "Files: new tests/functional/test_mcp_about_through.py (a git repo
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_about_through.py && grep -q 'the tool about takes through' docs/reference.md"
 expected_output = "created: tests/functional/test_mcp_about_through.py (pytestmark functional, no xfail mark); changed: docs/reference.md"
 created = 2026-12-08 08:40:35+00:00
+
+[[progress]]
+text = "red: exit 1 (2 of 3 new tests fail; the test that the command without through is as before passes already, as a guard)"
+noted = 2026-12-08 09:10:26+00:00
+task = "T-1219"

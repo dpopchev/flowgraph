@@ -15,7 +15,7 @@ from typing import assert_never
 from flowgraph.criterion import CommitError, make_commit
 from flowgraph.development.commit import OpenGit
 from flowgraph.development.commit_task import CITED
-from flowgraph.development.gate import RunGate, Say
+from flowgraph.development.gate import RunGate
 from flowgraph.development.scope import worktree_of_item
 from flowgraph.development.task_check import TaskCheckError
 from flowgraph.item.moves import load_holder
@@ -39,12 +39,6 @@ ALREADY = (
     '{task} cannot complete: its check "{check}" exits 0 before its first work commit {sha} -- '
     "nothing is written; if it is a guard, remove {task} and add it again with fgraph add task "
     "--guard"
-)
-
-# The line before the run at the parent, so a reader tells that run from the one on the worktree.
-RED_RUN = (
-    "fgraph: {task} routine red proof: check runs at the parent of {sha}, not at it; "
-    "failure next is expected\n"
 )
 
 
@@ -87,14 +81,13 @@ def check_task_red(
     open_git: OpenGit,
     config: Config,
     cwd: Path,
-    run_check: RunGate,
-    say: Say,
+    run_red: RunGate,
 ) -> None:
     """Run the RedFirst check of the started Task at the parent of its first work commit.
 
     The history is read first-parent from the commit given, in the worktree of the work item,
-    else cwd; the parent is checked out apart and removed after. Before the run, say writes
-    the RED_RUN line naming the Task and that commit; the line holds no check command. Raises
+    else cwd; the parent is checked out apart and removed after. The run is silent, through run_red:
+    neither a line of fgraph nor the output of the check is shown. Raises
     TaskCheckError naming the Task, its check, that commit and the way out when the check exits
     0 there; a check that fails there for any reason counts as red. A text that is no sha is
     left to the complete, which refuses it in its own words. Raises GitError when git refuses
@@ -122,7 +115,6 @@ def check_task_red(
     if first is None:
         return
     with work_tree.checked_out_at(f"{first}^") as before:
-        say(RED_RUN.format(task=name, sha=first))
-        status = run_check(command, before)
+        status = run_red(command, before)
     if status == 0:
         raise TaskCheckError(ALREADY.format(task=name, check=command, sha=first))

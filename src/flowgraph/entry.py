@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
 
-from flowgraph.cli import open_files, open_git, read_config, record_named, run, run_gate
+from flowgraph.cli import open_files, open_git, read_config, record_named, run, run_gate, run_quiet
 from flowgraph.mcp.stdio import serve_stdio
 from flowgraph.record.lock import lock_files
 from flowgraph.status.terminal import terminal_height, terminal_width
@@ -29,6 +29,7 @@ def main() -> None:
         load_config=read_config,
         run_gate=run_gate,
         run_check=run_gate,
+        run_red=run_quiet,
         make_dir=Path.mkdir,
         remove_dir=Path.rmdir,
         find_named=record_named,

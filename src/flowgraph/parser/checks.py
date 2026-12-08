@@ -10,7 +10,7 @@ from pathlib import Path
 from flowgraph.across.relation_depends import check_start_waits
 from flowgraph.command.start import check_start_under_feature
 from flowgraph.command.start_branch import check_branch_free
-from flowgraph.development import RunGate, Say, check_slug_branched
+from flowgraph.development import RunGate, check_slug_branched
 from flowgraph.development.approval import check_approved
 from flowgraph.development.commit import OpenGit
 from flowgraph.development.commit_held import check_commit_held
@@ -39,14 +39,14 @@ def check_command(
     config: Config,
     cwd: Path,
     run_check: RunGate,
-    say: Say,
+    run_red: RunGate,
 ) -> None:
     """Raise the refusal of the command when one of the checks before its write fails.
 
     A complete refuses a commit the repository does not hold, then a commit of a Task that changed
     a file its brief does not name (S-0142), before the check of its Task runs; then the check
-    is run once more at the parent of the first work commit of the Task, after say has written
-    the line that names that run, and a RedFirst check that exits 0 there is refused (B-0047).
+    is run once more at the parent of the first work commit of the Task, silently through run_red,
+    and a RedFirst check that exits 0 there is refused (B-0047).
     A start checks, last, that the branch it would make is not there already.
     A block, an unblock or a commit of a Task is checked in the worktree of its work item before
     the copy of main is read (B-0032); a commit then runs the check of its Task, as the complete
@@ -63,7 +63,7 @@ def check_command(
         check_commit_held(args.id, args.commit, record, open_git, config)
         check_files_named(args.id, args.commit, store, record, open_git, config)
         check_task_run(args.id, store, record, open_git, cwd, run_check)
-        check_task_red(args.id, args.commit, store, record, open_git, config, cwd, run_check, say)
+        check_task_red(args.id, args.commit, store, record, open_git, config, cwd, run_red)
     if args.command == "start":
         check_slug_branched(args.id, args.slug, config.development.enabled, record / CONFIG)
         check_agent_taken(args.id, args.agent, config.development.enabled, record / CONFIG)

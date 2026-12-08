@@ -15,8 +15,6 @@ from flowgraph.record import DEVELOPMENT_GATE, Gate, Gated, Ungated
 
 # Run a command line through the shell in a directory; the status it exits with.
 RunGate = Callable[[str, Path], int]
-# Write one line of the program's error output, its newline included.
-Say = Callable[[str], object]
 
 
 class GateError(Exception):
@@ -48,3 +46,20 @@ def run_gate(command: str, directory: Path) -> int:
     them: nothing is captured.
     """
     return subprocess.run(command, shell=True, cwd=directory, check=False).returncode
+
+
+def run_quiet(command: str, directory: Path) -> int:
+    """Adapter: run the command line through the shell in the directory; its exit status.
+
+    Nothing of the process is shown and nothing is read: its input, its output and its error
+    output are all the null device, so a command that reads or writes a lot cannot hang.
+    """
+    return subprocess.run(
+        command,
+        shell=True,
+        cwd=directory,
+        check=False,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    ).returncode

@@ -41,6 +41,7 @@ class Effects(TypedDict, total=False):
     load_config: LoadConfig
     run_gate: RunGate
     run_check: RunGate
+    run_red: RunGate
     make_dir: MakeDir
     remove_dir: RemoveDir
     find_named: FindNamed

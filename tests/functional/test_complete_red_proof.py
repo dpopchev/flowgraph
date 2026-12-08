@@ -14,13 +14,13 @@ from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import run_gate
+from flowgraph.cli import run_gate, run_quiet
 from tests.functional.command import Effects, Outcome
 from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
 
-GATED: Effects = {"run_gate": run_gate, "run_check": run_gate}
+GATED: Effects = {"run_gate": run_gate, "run_check": run_gate, "run_red": run_quiet}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -166,11 +166,32 @@ def test_a_work_commit_citing_no_task_runs_no_red_proof(tmp_path: Path) -> None:
     assert complete(worktree, "T-0001", sha).status == 0
 
 
-def test_the_complete_says_which_run_is_the_one_before_the_work(tmp_path: Path) -> None:
-    worktree = started_task(tmp_path, "test -f work.txt")
+def test_a_red_run_that_fails_as_it_should_writes_nothing_of_itself_or_of_its_check(
+    tmp_path: Path, capfd: pytest.CaptureFixture[str]
+) -> None:
+    worktree = started_task(tmp_path, "echo noisy; echo loud >&2; test -f work.txt")
     first = worked(worktree, "work.txt")
-    line = (
-        f"fgraph: T-0001 routine red proof: check runs at the parent of {first}, "
-        "not at it; failure next is expected\n"
-    )
-    assert line in complete(worktree, "T-0001", first).err
+    capfd.readouterr()
+    done = complete(worktree, "T-0001", first)
+    seen = capfd.readouterr()
+    assert (done.err, seen.out.count("noisy"), seen.err) == ("", 1, "loud\n")
+
+
+def test_a_complete_that_succeeds_shows_only_the_run_on_the_worktree(
+    tmp_path: Path, capfd: pytest.CaptureFixture[str]
+) -> None:
+    worktree = started_task(tmp_path, "echo noisy; test -f work.txt")
+    first = worked(worktree, "work.txt")
+    capfd.readouterr()
+    complete(worktree, "T-0001", first)
+    assert capfd.readouterr().out == "noisy\n"
+
+
+def test_a_refused_complete_shows_the_run_on_the_worktree_and_its_refusal_alone(
+    tmp_path: Path, capfd: pytest.CaptureFixture[str]
+) -> None:
+    worktree = started_task(tmp_path, "echo noisy; true")
+    first = worked(worktree, "work.txt")
+    capfd.readouterr()
+    done = complete(worktree, "T-0001", first)
+    assert (done.status, capfd.readouterr().out, "routine" in done.err) == (2, "noisy\n", False)

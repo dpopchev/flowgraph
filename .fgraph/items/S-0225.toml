@@ -11,6 +11,7 @@ started = 2026-12-08 14:38:35+00:00
 agent = "haiku-s0225"
 progress = [
     { text = "red: exit 1", noted = 2026-12-08 14:40:44+00:00, task = "T-1230" },
+    { text = "red: exit 1", noted = 2026-12-08 14:54:58+00:00, task = "T-1231" },
 ]
 
 [criterion]

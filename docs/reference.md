@@ -521,7 +521,7 @@ with the sha the tool complete takes; the warning of a dirty checkout of main fo
 second text.
 Also, the tool note takes the options of fgraph note: mark, standing or open, and about, governs
 and supersedes, each a list (B-0048).
-Also, the tool about takes through, a boolean false by default: true leaves out the touched_by of a file, so its answer holds the lines that govern it and the terms they reach, as `fgraph about ID --format json --through` prints them.
+Also, the tool about takes through, a boolean false by default: true leaves out the touched_by of a file, so its answer holds the lines that govern it and the terms they reach, as `fgraph about ID --format json --through` prints them. Also, the tool brief takes not_named, a boolean false by default: true lists the files changed in the worktree that its started Task does not name, as `fgraph brief ID --format json --not-named` prints them.
 The id of the tool start is optional:
 with no id the tool start takes the first line of the Backlog that can start, as `fgraph start --agent NAME` does, and answers with the line that names it; the status tool holds `next_to_start`, the line it would take.
 A coordinator lands a work item and answers its closing with the tools land and verify, run

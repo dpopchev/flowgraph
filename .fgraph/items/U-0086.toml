@@ -1,5 +1,5 @@
 id = "U-0086"
-state = "backlog"
+state = "started"
 title = "Cut the time of make test by running it on eight processes"
 description = "Measured on 2026-12-08 at 5a53a40f on 14 cores under other load: make test on one process took 23m27s; with pytest-xdist borrowed for the run, -n 8 --dist worksteal took 4m19s and 5m29s, -n auto (14) --dist loadfile 7m46s; 7699 tests passed and the coverage total was 95% in each. Not measured: several lanes running make check at once."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-08 18:14:45+00:00
+started = 2026-12-08 18:14:57+00:00
+agent = "haiku-u0086"
 
 [criterion]
 given = "the checkout of main"

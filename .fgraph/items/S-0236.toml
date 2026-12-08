@@ -19,6 +19,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-08 11:12:47+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by subagent sonnet-s0236 on 2026-12-08 with the installed fgraph 0.34.0, built at the landing of S-0236 and holding its merge 0c686753, in a throwaway repository (git identity from the environment, development on in branch mode): S-0001 started in its worktree, its Task T-0001, which names src/a.py, started there, src/a.py changed and notes/b.txt created, neither committed. In that worktree the real fgraph mcp over stdio, tools/call brief {\"id\": \"S-0001\", \"not_named\": true}, answered [\"notes/b.txt\"], not an error, byte-identical to what fgraph brief S-0001 --not-named --format json printed, exit 0; tools/call brief {\"id\": \"S-0001\"} answered the whole brief, byte-identical to fgraph brief S-0001 --format json. tools/list gave not_named as a boolean, default false, required: directory and id. Beside the criterion, as the finding on S-0236 says: with a worktree and no started Task (S-0004) the command and the tool both listed [\"e.txt\"], exit 0 and no error; with no worktree (S-0003, in the Backlog) the command exited 2 and the tool was an error, both with \"S-0003 has no started Task: --not-named reads the brief of the Task started\"."
+on = 2026-12-08 11:14:54+00:00
+
 [criterion]
 given = "a lane in the worktree of a started work item with a changed file that its started Task does not name"
 when = "it calls the tool brief with the id and not_named true"

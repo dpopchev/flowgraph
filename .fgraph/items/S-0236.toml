@@ -1,5 +1,5 @@
 id = "S-0236"
-state = "started"
+state = "completed"
 title = "Raise the files not named that the tool brief lists from none to the one asked with not_named"
 description = "The first slice of S-0231: the one call a lane makes on every Task. The name: the tool argument `not_named`, a boolean, false by default, the snake case of the option --not-named; no earlier boolean tool argument exists to copy the spelling from. The command already answers this at 0.34.0; only the tool lacks it. With no started Task the command exits 2, which the tool gives as a tool error. Out of this Story: the whole status and sync on the tools. It changes the module of the read tools of fgraph mcp, as the Story of through under this Feature does, so the two are never started at once. Drafted by read-only subagent sonnet-s0227 on 2026-12-08; no check was run by it."
 parent = "F-0046"
@@ -11,7 +11,9 @@ about = [
 complexity = "low"
 created = 2026-12-08 08:39:32+00:00
 started = 2026-12-08 10:09:16+00:00
+completed = 2026-12-08 11:12:45+00:00
 agent = "haiku-s0236"
+commit = "0c686753"
 progress = [
     { text = "red: exit 1", noted = 2026-12-08 10:11:16+00:00, task = "T-1221" },
 ]

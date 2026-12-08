@@ -21,10 +21,9 @@ from flowgraph.across.knowledge_list import collected, live_entries, newest_firs
 from flowgraph.across.term_reach import terms_reached
 from flowgraph.development.commit import OpenGit
 from flowgraph.item.id import ItemIdError, parse_shown_id
+from flowgraph.knowledge import STANDING, mark_name
 from flowgraph.store.store import Store
 from flowgraph.term import is_term_name
-
-OPEN = "open"
 
 # The refusal of several ids without --through.
 SEVERAL_THROUGH = "several ids are answered with --through: fgraph about ID... --through"
@@ -87,15 +86,15 @@ def _is_path(text: str, directory: Path, store: Store, open_git: OpenGit) -> boo
 def several_rules(
     ids: list[str], store: Store, directory: Path, open_git: OpenGit
 ) -> tuple[Asked, Rules]:
-    """The ids as asked and the rules of them: the live lines that are not open, and their terms."""
+    """The ids as asked and the rules of them: the live standing lines, and their terms."""
     read = asked(ids, store, directory, open_git)
     held = {name: store.terms.load_term(name) for name in store.terms.find_term_names()}
     over = {name: (*each.is_a, *each.part_of) for name, each in held.items()}
     about = {name for term in read.terms for name in (term, *terms_under(term, over))}
     lines = [
         entry
-        for entry in newest_first(live_entries(collected(store)), None)
-        if entry.mark != OPEN and (governed_by(entry, read.places) or about & set(entry.about))
+        for entry in newest_first(live_entries(collected(store)), None, mark=mark_name(STANDING))
+        if governed_by(entry, read.places) or about & set(entry.about)
     ]
     reached = tuple(
         RuleTerm(each.name, held[each.name].meaning, each.relation, each.source)

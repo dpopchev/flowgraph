@@ -28,7 +28,7 @@ from flowgraph.command.react import reacted
 from flowgraph.command.remove import remove_named
 from flowgraph.command.start import start_feature_item
 from flowgraph.command.verify import verify_item, verify_item_no
-from flowgraph.development import RunGate
+from flowgraph.development import RunGate, Say
 from flowgraph.development.commit import OpenGit, Said, commit_written
 from flowgraph.development.commit_task import commit_task
 from flowgraph.development.release import release_trunk
@@ -198,6 +198,7 @@ def command_said(
     run_gate: RunGate,
     cwd: Path,
     run_check: RunGate,
+    say: Say,
 ) -> Said | None:
     """Run the command the arguments name on the record; None when they name none.
 
@@ -209,14 +210,13 @@ def command_said(
     A write is committed once it is made. The lines of status are cut to the width, when there
     is one. The configuration says whether a start branches, how many work items are started at
     once, whether a landing is taken and the gate it runs through run_gate; the complete of a
-    Task runs its check through run_check. A set of the
-    configuration is committed by the configuration it leaves, so one that turns the commits
-    off is left uncommitted. A release tags main, after the bump the configuration names, run
-    through run_gate, and pushes the tag when the configuration says so. Raises the refusal of
-    the command, a git step refused among them.
+    Task runs its check through run_check and says the line before it through say. A set of the
+    configuration is committed by the configuration it leaves, so one that turns the commits off
+    is left uncommitted. A release tags main, after the bump the configuration names, run through
+    run_gate, and pushes the tag when the configuration says so. Raises the refusal of the command.
     """
     args = start_named(args, partial(top_to_start, store, start_limit(config.development)))
-    check_command(args, store, record, open_git, config, cwd, run_check)
+    check_command(args, store, record, open_git, config, cwd, run_check, say)
     written = _written(args, store, now, config, cwd, open_git)
     if written is not None:
         written = reacted(written, store, now, config)

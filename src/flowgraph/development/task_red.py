@@ -15,7 +15,7 @@ from typing import assert_never
 from flowgraph.criterion import CommitError, make_commit
 from flowgraph.development.commit import OpenGit
 from flowgraph.development.commit_task import CITED
-from flowgraph.development.gate import RunGate
+from flowgraph.development.gate import RunGate, Say
 from flowgraph.development.scope import worktree_of_item
 from flowgraph.development.task_check import TaskCheckError
 from flowgraph.item.moves import load_holder
@@ -40,6 +40,9 @@ ALREADY = (
     "nothing is written; if it is a guard, remove {task} and add it again with fgraph add task "
     "--guard"
 )
+
+# The line before the run at the parent, so a reader tells that run from the one on the worktree.
+RED_RUN = "fgraph: {task} check run before its first work commit {sha}, where it must fail\n"
 
 
 def first_work_commit(history: Iterable[tuple[str, str]], cited: str) -> str | None:
@@ -82,14 +85,17 @@ def check_task_red(
     config: Config,
     cwd: Path,
     run_check: RunGate,
+    say: Say,
 ) -> None:
     """Run the RedFirst check of the started Task at the parent of its first work commit.
 
     The history is read first-parent from the commit given, in the worktree of the work item,
-    else cwd; the parent is checked out apart and removed after. Raises TaskCheckError naming
-    the Task, its check, that commit and the way out when the check exits 0 there; a check that
-    fails there for any reason counts as red. A text that is no sha is left to the complete,
-    which refuses it in its own words. Raises GitError when git refuses a step.
+    else cwd; the parent is checked out apart and removed after. Before the run, say writes
+    the RED_RUN line naming the Task and that commit; the line holds no check command. Raises
+    TaskCheckError naming the Task, its check, that commit and the way out when the check exits
+    0 there; a check that fails there for any reason counts as red. A text that is no sha is
+    left to the complete, which refuses it in its own words. Raises GitError when git refuses
+    a step.
     """
     if sha is None or not config.development.enabled:
         return
@@ -113,6 +119,7 @@ def check_task_red(
     if first is None:
         return
     with work_tree.checked_out_at(f"{first}^") as before:
+        say(RED_RUN.format(task=name, sha=first))
         status = run_check(command, before)
     if status == 0:
         raise TaskCheckError(ALREADY.format(task=name, check=command, sha=first))

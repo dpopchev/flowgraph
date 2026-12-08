@@ -164,3 +164,10 @@ def test_a_work_commit_citing_no_task_runs_no_red_proof(tmp_path: Path) -> None:
     git(worktree, "commit", "--quiet", "--message", "feat: by hand")
     sha = git(worktree, "rev-parse", "HEAD")
     assert complete(worktree, "T-0001", sha).status == 0
+
+
+def test_the_complete_says_which_run_is_the_one_before_the_work(tmp_path: Path) -> None:
+    worktree = started_task(tmp_path, "test -f work.txt")
+    first = worked(worktree, "work.txt")
+    line = f"fgraph: T-0001 check run before its first work commit {first}, where it must fail\n"
+    assert line in complete(worktree, "T-0001", first).err

@@ -15,6 +15,8 @@ from flowgraph.record import DEVELOPMENT_GATE, Gate, Gated, Ungated
 
 # Run a command line through the shell in a directory; the status it exits with.
 RunGate = Callable[[str, Path], int]
+# Write one line of the program's error output, its newline included.
+Say = Callable[[str], object]
 
 
 class GateError(Exception):

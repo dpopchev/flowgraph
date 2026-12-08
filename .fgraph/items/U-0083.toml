@@ -18,6 +18,11 @@ progress = [
 ]
 filed_during = "U-0020"
 
+[verified]
+answer = "yes"
+text = "Run by subagent haiku-u0083 on main at c5b7ad0e, which holds 9cf1091d: make check printed 7617 passed, all checks passed, exit 0. pytest --collect-only counts 7617 tests at 9cf1091d and at 9cf1091d^1. tests/functional/test_refused_restores.py line 16 imports fgraph from tests.functional.command; tests/functional/test_write_refused.py assigns and defines none of fgraph, runs and Outcome. Its line 24 imports Outcome from tests.functional.command, as it did before U-0083: the developer decided (yes) that the Then means a copy made in the file, so an import from the shared module holds it."
+on = 2026-12-08 04:59:00+00:00
+
 [criterion]
 given = "main at 69171a6b, where tests/functional/test_refused_restores.py imports fgraph from tests/functional/test_write_refused.py and calls it with the store as third positional argument, and test_write_refused.py keeps the line fgraph = on_store for it"
 when = "make check runs"

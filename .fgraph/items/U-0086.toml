@@ -13,6 +13,7 @@ agent = "haiku-u0086"
 commit = "bc6e250a"
 progress = [
     { text = "red: exit 1", noted = 2026-12-08 18:15:48+00:00, task = "T-1239" },
+    { text = "installed: make wheel install", noted = 2026-12-08 18:42:04+00:00 },
 ]
 
 [criterion]

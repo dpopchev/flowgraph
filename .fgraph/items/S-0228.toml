@@ -95,3 +95,8 @@ task = "T-1240"
 text = "red: exit 2 (ImportError: standing_line not yet in flowgraph.context.read)"
 noted = 2026-12-08 19:16:20+00:00
 task = "T-1241"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-08 19:21:08+00:00
+task = "T-1243"

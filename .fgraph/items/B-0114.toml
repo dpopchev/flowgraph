@@ -1,5 +1,5 @@
 id = "B-0114"
-state = "backlog"
+state = "started"
 title = "No at the verify of B-0112: Cut the lanes that read the line fgraph complete prints before its run at the parent of the first work commit as a fault from two of two to none"
 about = [
     "check",
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-08 14:11:46+00:00
+started = 2026-12-08 15:02:22+00:00
+agent = "sonnet-b0114"
 amends = "B-0112"
 
 [criterion]

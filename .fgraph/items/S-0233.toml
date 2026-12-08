@@ -17,3 +17,12 @@ kind = "finding"
 text = "Unknowns of the inbox note 2026-12-08-claude-term-carried-by.md, as its sender wrote them:  - declared or inferred: the link is written by hand, or read from the items about the term and the files their Tasks changed. The second needs no new write and is coarse: every file of a work item about two terms carries both. - a model name no term holds: the sender would like it listed and does not know a language-neutral way to find one; left out unless there is one. - one audit or two: S-0230 (audit-vocabulary-and-knowledge) asks for an audit of the terms as well. - who writes the link: the lane that writes the type, on its wi/ branch, or the coordinator on main. The 55 terms the note counts in the ~/.claude record are inferred by its sender, 53 measured on 2026-12-07 plus 2 added on 2026-12-08, not counted."
 noted = 2026-12-08 08:03:52+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "On 2026-12-08 its sender, the session of ~/.claude (claude-a6), wrote that the ask of S-0233 becomes thinner, on the same words of the developer it relays, noted on S-0232 and not said in the session of flowgraph. As the sender now writes it: the first unknown, declared or inferred, is answered -- inferred, never written by hand, since the plan introduces the term and what implements it is what the work items about it changed. The outputs become: about of a term lists the files the Tasks of the work items about it changed; about of a file lists the terms of the work items that changed it; an audit lists the terms no completed work item is about, introduced and not implemented yet. The fourth unknown, who writes the link, falls away: nobody does. Still open: whether this is one audit with S-0230, and a language-neutral way to find a code name no term holds. Not settled: the criterion of S-0233 still reads a link written to a file and a name; a change of it waits for the word of the developer in the session of flowgraph."
+noted = 2026-12-08 08:26:33+00:00
+mark = "open"
+about = [
+    "term",
+]

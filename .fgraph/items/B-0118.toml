@@ -143,6 +143,17 @@ about = [
     "mcp-server",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Settled on the word of the developer of 2026-12-09 (settle): a record an older server refuses answers through the same refusal path that said reconnect in the verify run of B-0118 (b9a24997), and T-1312 covers a refused record with an item file that is not valid TOML. The exact refusal of an item form an older fgraph does not know is not tested; it is not filed."
+noted = 2026-12-09 19:16:28+00:00
+about = [
+    "mcp-server",
+]
+supersedes = [
+    "B-0118#3",
+]
+
 [[progress]]
 text = "red: exit 5 (no test selected by -k reconnect)"
 noted = 2026-12-09 16:31:11+00:00

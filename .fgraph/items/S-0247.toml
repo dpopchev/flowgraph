@@ -127,3 +127,7 @@ task = "T-1292"
 text = "red: exit 1 (ruff on HEAD's versions of the three files: Found 5 errors)"
 noted = 2026-12-09 13:49:58+00:00
 task = "T-1300"
+
+[[progress]]
+text = "installed: make wheel install"
+noted = 2026-12-09 13:54:51+00:00

@@ -27,3 +27,14 @@ mark = "open"
 about = [
     "knowledge-line",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer decided (all), on S-0245#1: this kind is listed by the command of F-0048 (F-0048#2), for the items of every bucket, and fgraph knowledge --unreached is not widened. The criterion stands as written: its Given already names a line on an item of the Backlog, the case no read lists today. Kept from the run of that day: fgraph knowledge --unreached lists the same kind of line for completed and removed items, text and JSON, so its listing may serve the new command."
+noted = 2026-12-09 16:13:21+00:00
+about = [
+    "knowledge-line",
+]
+supersedes = [
+    "S-0245#1",
+]

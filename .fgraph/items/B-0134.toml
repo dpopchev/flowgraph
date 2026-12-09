@@ -5,6 +5,7 @@ about = [
     "task",
     "check",
 ]
+complexity = "medium"
 created = 2026-12-09 14:19:51+00:00
 filed_during = "Q-0008"
 

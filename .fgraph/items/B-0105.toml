@@ -11,6 +11,9 @@ started = 2026-12-09 23:13:33+00:00
 completed = 2026-12-09 23:21:34+00:00
 agent = "haiku-b0105"
 commit = "419e05f8"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-09 23:21:35+00:00 },
+]
 
 [criterion]
 observed = "in a repository that is a bare git dir with a separate work tree, GIT_DIR and GIT_WORK_TREE exported, its record found through git config fgraph.record, in development.mode = trunk, with a started Task that names FILE: fgraph scope FILE exits 1 with 'is in no work tree of the repository'"

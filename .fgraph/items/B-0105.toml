@@ -15,6 +15,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-09 23:21:35+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0105 on 2026-12-10 on main at 419e05f8 (installed fgraph rebuilt by the landing): steps 1-9 of B-0105 in a throwaway bare layout (GIT_DIR=$R/dotfiles.git, GIT_WORK_TREE=$R/home, record $R/home/.records/.fgraph, trunk mode, T-0001 started naming .tmux/scripts/a.sh), and the same in an ordinary checkout as control. fgraph scope of a.sh prints nothing and exits 0 in both layouts; fgraph scope of the unnamed b.sh exits 1 with \"is out of the brief: no started Task names it\" in both layouts. No \"is in no work tree of the repository\" in either; the bare and ordinary answers are equal for both files but for the root of the path."
+on = 2026-12-09 23:23:56+00:00
+
 [criterion]
 observed = "in a repository that is a bare git dir with a separate work tree, GIT_DIR and GIT_WORK_TREE exported, its record found through git config fgraph.record, in development.mode = trunk, with a started Task that names FILE: fgraph scope FILE exits 1 with 'is in no work tree of the repository'"
 expected = "fgraph scope FILE prints the scope of the file as in an ordinary checkout -- the line an ordinary checkout prints for a file its started Task names, exit 0; the answers for an ordinary checkout stay as they are"

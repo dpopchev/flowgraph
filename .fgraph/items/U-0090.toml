@@ -180,6 +180,14 @@ supersedes = [
     "U-0090#4",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Settled on the word of the developer of 2026-12-09 (settle-and-release): T-1280 (7ae46bc6, 09:07:09 UTC) was added by the coordinating session of F-0047 (flowgraph-ea) on the word of the developer (format-task), its deviation F-0047#9 noted at 09:07:17 UTC. T-1279 (8b239e02, 09:07:06 UTC) was added 3 s earlier by another session also coordinating F-0047, the commits naming no session; it was removed on the word of the developer (remove) before U-0090 landed at ac6e8177."
+noted = 2026-12-09 12:49:12+00:00
+supersedes = [
+    "U-0090#5",
+]
+
 [[progress]]
 text = "red: exit 1"
 noted = 2026-12-09 07:26:30+00:00

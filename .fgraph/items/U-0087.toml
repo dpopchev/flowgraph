@@ -21,21 +21,26 @@ then = "it prints what it printed before"
 
 [[tasks]]
 id = "T-1318"
-state = "backlog"
+state = "removed"
 title = "Add the open-line cases of context_text to session_text tests -> session_text pins the closing count and the stop at the first question that does not fit"
 description = "Changes tests/context/test_session_text.py only: appends the two test functions, one assert each. They move cases 2 (others counted in the closing line when all questions fit) and 4 (a question after one that does not fit is not taken, which also pins the zero-question output) of tests/context/test_context_text.py; the other five cases are dropped as covered by tests of session_text (drafter haiku-u0087, 2026-12-09). Adds tests only; no change to src."
 check = "uv run pytest -q -p no:cacheprovider tests/context/test_session_text.py::test_the_open_lines_all_fit_and_the_closing_line_counts_the_others tests/context/test_session_text.py::test_a_question_after_one_that_does_not_fit_is_not_taken"
 expected_output = "tests/context/test_session_text.py holds test_the_open_lines_all_fit_and_the_closing_line_counts_the_others and test_a_question_after_one_that_does_not_fit_is_not_taken, both passing against the unchanged session_text"
 created = 2026-12-09 20:03:43+00:00
+removed = 2026-12-09 20:06:27+00:00
+reason = "removed on the decision of the coordinator of 2026-12-09 on the word of the developer (make and record decision in sake of the progress), U-0087 decision line: a Task whose output is tests alone cannot show red (B-0134#3) and was added without --guard; its commit 67520513 stays and the check of T-1319 runs its two tests."
 
 [[tasks]]
 id = "T-1319"
-state = "backlog"
+state = "completed"
 title = "Remove context_text and its tests -> the context package holds session_text alone and fgraph context prints what it printed before"
-description = "Changes src/flowgraph/context/model.py (delete the def context_text block with its trailing blank lines), src/flowgraph/context/__init__.py (drop context_text from the import and from __all__), tests/context/test_context_text.py (delete). Follows the Task that moves its two needed cases to tests/context/test_session_text.py. The Then of U-0087 is proved by tests/functional/test_context.py, run unedited. Governed by S-0228#2."
+description = "Changes src/flowgraph/context/model.py (delete the def context_text block with its trailing blank lines), src/flowgraph/context/__init__.py (drop context_text from the import and from __all__), tests/context/test_context_text.py (delete). tests/context/test_session_text.py already holds, from commit 67520513 of the removed T-1318, the two cases moved from tests/context/test_context_text.py; this Task does not edit it, and its check runs them with tests/context. The Then of U-0087 is proved by tests/functional/test_context.py, run unedited. Governed by S-0228#2."
 check = "uv run python -c \"import flowgraph.context as c; import flowgraph.context.model as m; assert not hasattr(m, 'context_text') and not hasattr(c, 'context_text'); assert hasattr(c, 'session_text')\" && test ! -e tests/context/test_context_text.py && uv run pytest -q -p no:cacheprovider tests/functional/test_context.py tests/context"
 expected_output = "context_text is gone from src/flowgraph/context/model.py and from the import and __all__ of src/flowgraph/context/__init__.py; tests/context/test_context_text.py is deleted; tests/functional/test_context.py passes unedited"
 created = 2026-12-09 20:03:46+00:00
+started = 2026-12-09 20:07:01+00:00
+completed = 2026-12-09 20:07:30+00:00
+commit = "ed2f26bdcfa1c6d3ce780dbe024f8f9fc507ccab"
 
 [[knowledge]]
 kind = "finding"
@@ -65,3 +70,19 @@ about = [
 supersedes = [
     "U-0087#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Decided by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress), on the block of T-1318: its output is files under tests/ alone, so by B-0134#3 it cannot show red and should have been a guard; fgraph amend takes no --guard. T-1318 is removed; its commit 67520513 (the two cases moved into tests/context/test_session_text.py) stays on the branch and is checked by the check of T-1319, which runs tests/context. T-1319 is amended to name tests/context/test_session_text.py as already holding the two moved cases."
+noted = 2026-12-09 20:06:25+00:00
+mark = "standing"
+about = [
+    "context",
+    "task",
+    "check",
+]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1318 removed on 2026-12-09 (a Task of tests alone cannot show red, B-0134#3, and it was added without --guard); its commit 67520513 stays on the branch and T-1319 names it as the source of the two moved cases, checked by its run of tests/context. Decided by the coordinator on the word of the developer (make and record decision in sake of the progress)."
+noted = 2026-12-09 20:06:41+00:00

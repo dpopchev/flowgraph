@@ -35,31 +35,6 @@ def _closing(count: int) -> str:
     return MORE.format(count=count) if count else ""
 
 
-def context_text(status: str, questions: Sequence[str], others: int, budget: Budget) -> str:
-    """The status, then the first questions that fit the budget, then the closing line.
-
-    Each question is a whole line ending with its newline, in the order given and none passed
-    over: the first that does not fit ends the list. The closing line counts the questions left
-    out and others; it is missing when that count is 0. Raises ContextBudgetError when the status
-    and the closing line for every question left out pass the budget.
-    """
-    needed = len(status) + len(_closing(len(questions) + others))
-    if needed > budget:
-        raise ContextBudgetError(
-            f"the budget of {budget} characters is under the {needed} the status and its "
-            f"closing line take: give --budget {needed} or more"
-        )
-    taken: list[str] = []
-    used = len(status)
-    for question in questions:
-        left = len(questions) - len(taken) - 1 + others
-        if used + len(question) + len(_closing(left)) > budget:
-            break
-        taken.append(question)
-        used += len(question)
-    return status + "".join(taken) + _closing(len(questions) - len(taken) + others)
-
-
 def _more(template: str, count: int) -> str:
     """The closing line of a section for that many lines left out; none when count is 0."""
     return template.format(count=count) if count else ""

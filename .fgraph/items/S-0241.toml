@@ -21,12 +21,13 @@ then = "fgraph show widget no longer lists gadget as its kind, and both terms st
 
 [[tasks]]
 id = "T-1342"
-state = "backlog"
+state = "started"
 title = "Add the --remove flag of fgraph relate -> a relation taken back by fgraph relate A is-a|part-of B --remove"
 description = "Changes src/flowgraph/term/model.py (unrelate(term, kind, other) -> Term, TermError \"{name} is not {kind} {other}\" when not held, the no-kind refusal as relate), src/flowgraph/term/__init__.py (export unrelate), src/flowgraph/across/term_item.py (relate_term_item(..., remove: bool = False): saves unrelate, returns Written(\"unrelated A K B\\n\", MESSAGE.format(\"unrelate A\")), before the cycle check), src/flowgraph/parser/command.py (the one existing relate line passes args.remove; no line added), src/flowgraph/parser/item_commands.py (relate --remove, store_true, \"take the relation back; both terms stand\"; 245 lines after), tests/term/test_term.py (two cases of unrelate, its import), tests/across/test_term_item.py (two cases), tests/parser/test_help.py (--remove in the help of relate), tests/functional/test_relate_terms.py (TestARelationTakenBack on the terms fixture: exit 0 and the line, show without the relation and both terms standing, exit 2 when not held), tests/functional/test_term_worktree.py (a remove on a wi/ branch refused, exit 2, copied from the relate refusal there), docs/reference.md (the relate section near lines 41-52), docs/domain-model.md (the relate bullets near lines 1302-1321). Decided by S-0241#1; drafted by drafter sonnet-s0241 on 2026-12-09. Lands after S-0229: sync first if S-0229 landed after the start."
 check = "uv run pytest -q -p no:cacheprovider tests/term/test_term.py tests/across/test_term_item.py tests/parser/test_help.py tests/functional/test_relate_terms.py tests/functional/test_term_worktree.py"
 expected_output = "fgraph relate gate is-a lane --remove prints \"unrelated gate is-a lane\" and exits 0; fgraph show gate no longer lists it as a kind, fgraph show lane no longer lists gate among its kinds, both terms stand; when gate does not hold the relation it exits 2 \"gate is not is-a lane\" writing nothing; on a wi/ branch it is refused, exit 2, as relate is"
 created = 2026-12-09 21:51:29+00:00
+started = 2026-12-09 22:04:42+00:00
 
 [[tasks]]
 id = "T-1343"

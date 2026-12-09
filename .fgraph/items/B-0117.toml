@@ -27,3 +27,11 @@ about = [
 supersedes = [
     "B-0117#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Reproduced on 2026-12-09 by drafter sonnet-b0117 on fgraph 0.40.0, in a throwaway repository, for one of the two spellings: fgraph commit T-0001 --message \"docs: x (B-0001 T-0001)\" committed the subject \"docs: x (B-0001 T-0001) (B-0001, T-0001)\", doubled; --message \"docs: x (B-0001, T-0001)\" committed \"docs: x (B-0001, T-0001)\", once. Read by the coordinator at src/flowgraph/development/commit_task.py:109: the subject is kept only when the text ends in \" \" plus CITED, the comma spelling (B-0047). The CLI and the tool commit share this path (src/flowgraph/mcp/moves.py _commit builds the argv of fgraph commit)."
+noted = 2026-12-09 14:21:02+00:00
+about = [
+    "task",
+]

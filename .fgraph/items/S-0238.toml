@@ -18,3 +18,15 @@ kind = "finding"
 text = "Terms of the inbox note 2026-12-08-claude-limits-met-by-subagents.md, as its sender wrote them, not added to the vocabulary: lane -- a subagent that works one work item in its worktree by absolute paths and hands back; runner -- a read-only subagent that runs the criterion of a landed work item on main for the coordinator and hands back what each run printed"
 noted = 2026-12-08 18:18:31+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled on 2026-12-09 on the word of the developer (recommended), with no Spike: lane and runner are terms of the record, added with the meanings the developer agreed -- lane, a subagent that works one work item in its worktree and hands back; runner, a subagent that runs the criterion of a landed work item on main, read-only. S-0238 is about runner."
+noted = 2026-12-09 07:33:36+00:00
+about = [
+    "lane",
+    "runner",
+]
+supersedes = [
+    "S-0238#1",
+]

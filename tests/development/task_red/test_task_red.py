@@ -4,7 +4,7 @@ The first work commit is the first of the history whose subject cites the Task; 
 in that commit's parent, checked out apart, and a RedFirst check that exits 0 there is refused.
 """
 
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
@@ -85,12 +85,12 @@ def holding(item: WorkItemState) -> Store:
     )
 
 
-def work_tree(history: list[tuple[str, str]], checked: list[str]) -> WorkTree:
-    """A work tree whose history is given; each commit it checks out is kept in checked."""
+def work_tree(history: list[tuple[str, str]], checked: list[tuple[str, str]]) -> WorkTree:
+    """A work tree whose history is given; each (parent, commit) it checks out is kept."""
 
     @contextmanager
-    def checked_out_at(commit: str) -> Iterator[Path]:
-        checked.append(commit)
+    def checked_out_with_tests(parent: str, commit: str, paths: Sequence[str]) -> Iterator[Path]:
+        checked.append((parent, commit))
         yield BEFORE
 
     return WorkTree(
@@ -102,7 +102,7 @@ def work_tree(history: list[tuple[str, str]], checked: list[str]) -> WorkTree:
         find_worktree=never,
         find_worktrees=never,
         first_parent_subjects=lambda sha: history,
-        checked_out_at=checked_out_at,
+        checked_out_with_tests=checked_out_with_tests,
     )
 
 
@@ -112,10 +112,10 @@ def proved(
     sha: str | None = AT,
     config: Config = ON,
     history: list[tuple[str, str]] = HISTORY,
-) -> tuple[list[tuple[str, Path]], list[str]]:
+) -> tuple[list[tuple[str, Path]], list[tuple[str, str]]]:
     """The runs the proof asked for and the commits it checked out, every run exiting status."""
     runs: list[tuple[str, Path]] = []
-    checked: list[str] = []
+    checked: list[tuple[str, str]] = []
 
     def run(command: str, directory: Path) -> int:
         runs.append((command, directory))
@@ -156,9 +156,9 @@ def test_the_run_is_given_the_command_and_the_parent_checked_out() -> None:
     assert runs == [("make test", BEFORE)]
 
 
-def test_the_commit_checked_out_is_the_parent_of_the_first_work_commit() -> None:
+def test_the_checked_out_are_the_parent_of_the_first_work_commit_and_the_given_commit() -> None:
     _, checked = proved(1)
-    assert checked == ["b2^"]
+    assert checked == [("b2^", AT)]
 
 
 def test_a_guard_runs_nothing() -> None:

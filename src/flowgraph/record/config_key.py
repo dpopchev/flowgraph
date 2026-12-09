@@ -27,6 +27,9 @@ DEVELOPMENT_BRANCH_MAX = "development.branch_max"
 # The key that names who approves a landing, as a refusal names it.
 DEVELOPMENT_APPROVER = "development.approver"
 
+# The key that names the paths of the tests, as a refusal names it.
+DEVELOPMENT_TEST_PATHS = "development.test_paths"
+
 # The key that turns the commits of the record off, as a refusal names it.
 GIT_COMMIT = "git.commit"
 

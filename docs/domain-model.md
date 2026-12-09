@@ -3981,7 +3981,9 @@ development too.
   rule of the developer of 2026-11-27: at the parent of the first commit on
   the branch whose subject cites the Task, as `fgraph commit` writes it
   (`feat: ... (S-0001, T-0001)`), checked out detached in a worktree of its
-  own that it removes after, even when the check raises. Where the check
+  own that it removes after, even when the check raises; the files under
+  `development.test_paths` (`tests/` by default) are those of the commit given,
+  not of the parent (B-0122). Where the check
   exits 0 there the complete is refused with exit 2 and one line,
   `T-0001 cannot complete: its check "make test" exits 0 before its first
   work commit SHA -- nothing is written; if it is a guard, remove T-0001 and
@@ -4029,6 +4031,7 @@ development too.
   `git.commit`, `development.enabled`, `development.parallel`,
   `development.merge`, `development.gate`, `development.driver`,
   `development.mode`, `development.branch_max`, `development.approver`,
+  `development.test_paths`,
   `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `archive.board`, `status.backlog`,
   `status.in-progress`, `status.completed`, `status.removed` and
   `watch.buckets`, each named dotted, its

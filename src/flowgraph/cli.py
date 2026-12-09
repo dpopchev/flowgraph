@@ -129,13 +129,14 @@ def run(
     compose it. A landing runs the gate of the configuration through run_gate, given to a run that
     lands under one: the default runs none. The complete of a Task that holds a check runs it
     through run_check, given to a run that completes one: the default runs none and refuses to, like
-    the gate; its red run at the parent of the first work commit goes through run_red, silent, and
-    refuses to run by default as well. The rows of a started work item say, through `aged`, that
-    their branch is older than `development.branch_max`: said, never refused. The rows of status
-    as JSON, and of status with --times, hold the times of their flow through `timed`; the rows
-    of status and watch hold the days since their start through `day_counted`; the short
-    document, watch and the rest do not. A write takes the lock of its record through lock_record
-    before it reads, the default takes none, and a write not given it in time fails with 2.
+    the gate; its red run at the parent of the first work commit, the test files taken from the
+    commit, goes through run_red, silent, and refuses to run by default as well. The rows of a
+    started work item say, through `aged`, that their branch is older than
+    `development.branch_max`: said, never refused. The rows of status as JSON, and of status
+    with --times, hold the times of their flow through `timed`; the rows of status and watch
+    hold the days since their start through `day_counted`; the short document, watch and the
+    rest do not. A write takes the lock of its record through lock_record before it reads,
+    the default takes none, and a write not given it in time fails with 2.
     mcp and --version need no record: mcp serves the commands as tools through serve,
     --version answers through version, the version of the wheel; each default serves or reads
     none. Handed

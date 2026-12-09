@@ -9,6 +9,12 @@ complexity = "medium"
 created = 2026-12-09 05:34:27+00:00
 started = 2026-12-09 12:44:48+00:00
 agent = "sonnet-b0122"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-09 12:45:37+00:00, task = "T-1285" },
+    { text = "red: exit 2", noted = 2026-12-09 12:48:24+00:00, task = "T-1286" },
+    { text = "red: exit 1", noted = 2026-12-09 12:50:12+00:00, task = "T-1287" },
+    { text = "red: exit 1", noted = 2026-12-09 13:03:51+00:00, task = "T-1290" },
+]
 filed_during = "S-0227"
 
 [criterion]
@@ -17,30 +23,51 @@ expected = "a Task whose one commit edits the expected text of existing tests to
 
 [[tasks]]
 id = "T-1285"
-state = "backlog"
+state = "completed"
 title = "Add the key development.test_paths -> the configuration reads, shows, sets and writes it, default \"tests/\""
 description = "Files: src/flowgraph/record/config_file.py (test_paths: str = Field(default=\"tests/\", pattern=r\"\\S\") in _DevelopmentTable, a text of comma-separated paths as watch.buckets), src/flowgraph/record/config_key.py (DEVELOPMENT_TEST_PATHS), src/flowgraph/record/config.py (re-export, build the tuple), src/flowgraph/record/layers.py (field test_paths of Development, keyword-only default), src/flowgraph/record/config_text.py (its line in PURPOSE), src/flowgraph/across/record_setting.py (a Key after DEVELOPMENT_APPROVER, Takes.TEXT), tests/record/config/test_config_test_paths.py (new), tests/across/test_show_config.py and tests/functional/test_config_command.py (their lists of every key gain the new one: seen failing in the draft on test_a_configuration_without_a_key_written_lists_every_key_at_its_default, test_a_configuration_with_every_key_written_lists_each_as_the_file_writes_it, test_show_lists_every_key_at_its_default_on_a_record_without_a_config_file), docs/reference.md (the fgraph config show lists near lines 1635 and 1720, the key table near 1748), docs/domain-model.md (the key list near line 4031). Decision B-0122 of 2026-12-09 (config-key, go-commit)."
 check = "uv run pytest -q -p no:cacheprovider tests/record/config/test_config_test_paths.py"
 expected_output = "config.development.test_paths is (\"tests/\",) by default and the comma-split of the text written; fgraph config show lists development.test_paths = \"tests/\" after development.approver; fgraph config set takes it"
 created = 2026-12-09 12:44:22+00:00
+started = 2026-12-09 12:45:06+00:00
+completed = 2026-12-09 12:47:58+00:00
+commit = "b095c4a704617ea57f1c548d3bb33f1b5a13de07"
 
 [[tasks]]
 id = "T-1286"
-state = "backlog"
+state = "completed"
 title = "Add the step checked_out_with_tests to the work tree -> the parent checked out with the files under the paths taken from a commit"
 description = "Files: src/flowgraph/development/before_git.py (adapter checked_out_with_tests(work_tree, parent, commit, paths): checked_out_at(parent), then git rm -rq --ignore-unmatch -- paths, git ls-tree -r --name-only commit -- paths, git checkout commit -- those files when any), src/flowgraph/development/no_steps.py (default checks_out_no_tests raising GitError as checks_out_nothing, the Sequence import), src/flowgraph/development/work_tree.py (the field with that default, its docstring listing arguments, answer and refusal, the binding in open_git), tests/functional/fake_git.py (the same step on the fake, bound in its open_git), tests/development/git/test_before_git.py (an edge test on real git in tmp_path). Pass shas to the step: HEAD or HEAD^ resolve inside the detached checkout (seen in the draft). Seen in the draft on a throwaway repo: src/s.txt old, tests/t.txt new, tests/added.txt there, tests/gone.txt gone."
 check = "uv run pytest -q -p no:cacheprovider tests/development/git/test_before_git.py -k checked_out_with_tests"
 expected_output = "WorkTree.checked_out_with_tests(parent, commit, paths) is a context manager yielding a folder holding the files of parent, except every file under paths, which come from commit alone: a test file the commit deletes is gone, one it adds is there; the folder is removed after the block"
 created = 2026-12-09 12:44:29+00:00
+started = 2026-12-09 12:47:59+00:00
+completed = 2026-12-09 12:49:28+00:00
+commit = "874bfd93d106c06da07194aa1093df4e6782ed95"
 
 [[tasks]]
 id = "T-1287"
-state = "backlog"
+state = "completed"
 title = "Run the red proof of fgraph complete on the tests of the Task's commit -> a Task editing existing tests and their source completes with its red seen before the work"
 description = "Files: src/flowgraph/development/task_red.py (work_tree.checked_out_at(f\"{first}^\") replaced by the step of T-1286 with the parent of the first work commit, the commit given to complete and config.development.test_paths of T-1285; the docstrings of the module and of check_task_red), tests/development/task_red/test_task_red.py (its work_tree() helper offers checked_out_with_tests; the assertion on the commit checked out becomes the parent and the commit; seen failing in the draft: test_a_check_that_exits_0_at_the_parent_is_refused_naming_the_commit, test_a_check_that_fails_at_the_parent_is_taken, test_the_run_is_given_the_command_and_the_parent_checked_out, test_the_commit_checked_out_is_the_parent_of_the_first_work_commit), tests/functional/test_complete_red_edited_tests.py (new: green parent with tests/expected.txt and src/printed.txt both old, check test \"$(cat tests/expected.txt)\" = \"$(cat src/printed.txt)\", one commit editing both to new, complete exits 0 with nothing on stderr; the Task's output names both files or fgraph commit refuses), docs/reference.md (the red-proof text near lines 785-799), docs/domain-model.md (near lines 3986-3991), src/flowgraph/cli.py (docstring near line 132), src/flowgraph/parser/checks.py (docstring near line 48). The developer chose the commit given to complete, not the first work commit (go-commit, 2026-12-09). Last Task of B-0122."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_complete_red_edited_tests.py tests/development/task_red/test_task_red.py"
 expected_output = "check_task_red runs the check in checked_out_with_tests(parent of the first work commit, the commit given to fgraph complete, config.development.test_paths); a Task whose one commit edits the expected text of an existing test and the source it tests completes (the case of T-1245 of S-0227); the refusal text and every other case unchanged"
 created = 2026-12-09 12:44:37+00:00
+started = 2026-12-09 12:49:30+00:00
+completed = 2026-12-09 13:08:24+00:00
+commit = "0258932bd6b07f5d032a88c5cbbeb36d4f45af1a"
+
+[[tasks]]
+id = "T-1290"
+state = "completed"
+title = "Fix the lint of tests/record/config/test_config_test_paths.py -> ruff passes on it"
+description = "Files: tests/record/config/test_config_test_paths.py. The output of T-1285 (b095c4a7) fails ruff: E501 on its docstring (102 > 100) and RUF043 on match=\"development.test_paths\". Added on the word of the developer of 2026-12-09 (lint-task), filed as B-0131. Worked next, before T-1287: T-1287 stays blocked, its files set aside (git stash push -- docs/domain-model.md docs/reference.md src/flowgraph/cli.py src/flowgraph/development/task_red.py src/flowgraph/parser/checks.py tests/development/task_red/test_task_red.py tests/functional/test_complete_red_edited_tests.py, the untracked one with --include-untracked) while this Task commits tests/record/config/test_config_test_paths.py alone; then restored, T-1287 unblocked and committed. The fix is the one already in the worktree. Out of bounds: every other file."
+check = "uv run ruff check tests/record/config/test_config_test_paths.py && uv run ruff format --check tests/record/config/test_config_test_paths.py && uv run pytest -q -p no:cacheprovider tests/record/config/test_config_test_paths.py"
+expected_output = "committed: tests/record/config/test_config_test_paths.py passes ruff check and ruff format --check (its docstring line within 100, match=r\"development\\.test_paths\"); its tests still pass"
+created = 2026-12-09 13:03:07+00:00
+started = 2026-12-09 13:03:45+00:00
+completed = 2026-12-09 13:04:14+00:00
+commit = "9d98d69591dd94078ecf9c4ae09ff4fc1f3aa53d"
 
 [[knowledge]]
 kind = "finding"
@@ -101,3 +128,8 @@ about = [
     "task",
     "check",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "On 2026-12-09 the developer decided (lint-task): a Task is added to B-0122 that fixes the lint of tests/record/config/test_config_test_paths.py, the output of the closed T-1285 (E501, RUF043), worked before T-1287: T-1287's files set aside, the fix committed alone, restored, T-1287 unblocked and committed. Not taken: T-1287's brief naming the file, which would change a closed Task's output inside another Task. Seen by lane sonnet-b0122; filed as B-0131."
+noted = 2026-12-09 13:02:58+00:00

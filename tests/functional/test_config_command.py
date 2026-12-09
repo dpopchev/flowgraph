@@ -70,6 +70,7 @@ def test_show_lists_every_key_at_its_default_on_a_record_without_a_config_file(
         'development.mode = "branch"\n'
         "development.branch_max = none\n"
         'development.approver = "agent"\n'
+        'development.test_paths = "tests/"\n'
         "delivery.push = false\n"
         'delivery.tag = "none"\n'
         "delivery.bump = none\n"

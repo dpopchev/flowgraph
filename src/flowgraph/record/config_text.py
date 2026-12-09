@@ -26,6 +26,7 @@ PURPOSE: Mapping[str, str] = {
     "development.mode": "Where a work item is developed: branch, or trunk (one started item).",
     "development.branch_max": f"The age, as 1d, a branch passes before status says so{_UNSET}.",
     "development.approver": "Who approves a landing: agent, or developer (fgraph land --approved).",
+    "development.test_paths": "The paths of the tests, separated by commas, a Task's red takes.",
     "delivery.push": "Push main once a landing is whole.",
     "delivery.bump": f"The command line a release runs, with {{version}}, before it tags{_UNSET}.",
     "delivery.install": f"The command line a landing and a release end by running{_UNSET}.",

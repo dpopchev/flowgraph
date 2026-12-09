@@ -173,6 +173,7 @@ class Development:
     mode: Mode = field(default=Mode.BRANCH, kw_only=True)
     branch_max: BranchMax = field(default=NO_MAX, kw_only=True)
     approver: Approver = field(default=Approver.AGENT, kw_only=True)
+    test_paths: tuple[str, ...] = field(default=("tests/",), kw_only=True)
 
 
 def branched(development: Development) -> bool:

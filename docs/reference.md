@@ -780,7 +780,9 @@ whose subject cites the Task, as `fgraph commit` writes it (`feat: ...
 (S-0001, T-0001)`), in a worktree of its own that it removes after. That
 run is silent: neither a line of fgraph nor any output of the check
 reaches stdout or stderr, whatever its exit status, so a complete that succeeds
-shows only the run on the worktree. Where the check exits 0 there, the check could not fail, so the complete is refused
+shows only the run on the worktree. The files under `development.test_paths` (`tests/` by default) are those of the
+commit given, not of the parent, so a Task whose one commit edits a test and the
+source it tests is red there. Where the check exits 0 there, the check could not fail, so the complete is refused
 with exit 2 and nothing is written, the line saying its check
 exits 0 before its first work commit and naming the way out: remove the Task
 and add it again with `fgraph add task --guard`. A Task added with `--guard`
@@ -1643,6 +1645,7 @@ fgraph config show
 # development.mode = "branch"
 # development.branch_max = none
 # development.approver = "agent"
+# development.test_paths = "tests/"
 # delivery.push = false
 # delivery.tag = "none"
 # delivery.bump = none
@@ -1719,6 +1722,7 @@ fgraph config show
 # development.mode = "branch"
 # development.branch_max = none
 # development.approver = "agent"
+# development.test_paths = "tests/"
 # delivery.push = false
 # delivery.tag = "none"
 # delivery.bump = none
@@ -1747,6 +1751,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `development.mode`     | `branch` or `trunk`                                        | `fgraph config set development.mode trunk`        |
 | `development.branch_max` | a whole number of days as `1d`                           | `fgraph config set development.branch_max 1d`     |
 | `development.approver` | `agent` or `developer`                                     | `fgraph config set development.approver developer` |
+| `development.test_paths` | paths of the tests, separated by commas                  | `fgraph config set development.test_paths "tests/, spec/"` |
 | `delivery.push`        | `true` or `false`                                          | `fgraph config set delivery.push true`            |
 | `delivery.tag`         | `feature-close`, `close` or `none`                         | `fgraph config set delivery.tag close`            |
 | `delivery.bump`        | a command line that holds `{version}`                      | `fgraph config set delivery.bump "make bump V={version}"` |

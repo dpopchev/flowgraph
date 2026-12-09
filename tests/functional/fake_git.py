@@ -245,6 +245,24 @@ class FakeGit:
             write_tree(folder, {}, self.at(revision).tree)
             yield folder
 
+    @contextmanager
+    def checked_out_with_tests(
+        self, parent: str, commit: str, paths: Sequence[str]
+    ) -> Iterator[Path]:
+        """The files of the parent, those under the paths taken from the commit alone."""
+
+        def under(name: str) -> bool:
+            return any(name.startswith(path) for path in paths)
+
+        before, after = self.at(parent).tree, self.at(commit).tree
+        tree = {name: held for name, held in before.items() if not under(name)}
+        tree |= {name: held for name, held in after.items() if under(name)}
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary) / "before"
+            folder.mkdir()
+            write_tree(folder, {}, tree)
+            yield folder
+
     def add_worktree(self, top: Path, branch: str, path: Path, at: str) -> None:
         commit = self.head(top) if at == "HEAD" else self.at(at)
         self.heads[branch] = commit.sha
@@ -409,6 +427,7 @@ class FakeGit:
             ignores=lambda path: self.ignore_rule(top, path) is not None,
             ignore_rule=partial(self.ignore_rule, top),
             checked_out_at=self.checked_out_at,
+            checked_out_with_tests=self.checked_out_with_tests,
             changed_files=self.changed_files,
             uncommitted_files=lambda: self.uncommitted(top),
             branch_files=lambda: differs(

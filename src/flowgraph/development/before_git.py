@@ -6,7 +6,7 @@ own that is removed after. Both run git through run_git.
 """
 
 import tempfile
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -25,6 +25,24 @@ def first_parent_subjects(work_tree: Path, commit: str) -> list[tuple[str, str]]
     shown = run_git(work_tree, "log", "--first-parent", "--reverse", "--format=%H%x1f%s", commit)
     pairs = [line.split(UNIT, 1) for line in shown.splitlines()]
     return [(sha, subject) for sha, subject in pairs]
+
+
+@contextmanager
+def checked_out_with_tests(
+    work_tree: Path, parent: str, commit: str, paths: Sequence[str]
+) -> Iterator[Path]:
+    """Adapter: check the parent out, its files under the paths replaced by those of the commit.
+
+    A file under the paths that the commit deletes is gone, one it adds is there; yield the
+    path. The worktree is removed after, even when the body raises. Raises GitError naming the
+    git command when git refuses a step.
+    """
+    with checked_out_at(work_tree, parent) as path:
+        run_git(path, "rm", "-rq", "--ignore-unmatch", "--", *paths)
+        shown = run_git(path, "ls-tree", "-r", "--name-only", commit, "--", *paths)
+        if shown:
+            run_git(path, "checkout", commit, "--", *shown.splitlines())
+        yield path
 
 
 @contextmanager

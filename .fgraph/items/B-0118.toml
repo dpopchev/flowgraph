@@ -127,6 +127,15 @@ kind = "deviation"
 text = "On 2026-12-09 at 18:27, while the coordinator filed the agreed draft (T-1311, T-1312), a writer other than the coordinator amended B-0118 (complexity none -> medium), added T-1309 and T-1310 and started B-0118 for agent sonnet-b0118. The coordinator halted on the record drift; the developer picked keep-mine: T-1309 and T-1310 removed, the docs Task added in the worktree as T-1313, the complexity medium kept since a started item is not amended, and B-0118 handed to lane sonnet-b0118 at that complexity in place of the agreed low."
 noted = 2026-12-09 16:30:40+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Hand-back checked by the coordinator on 2026-12-09, as relayed by the session of the other writer (B-0118#6), whose lane sonnet-b0118 worked the Tasks: T-1311 at 6d9d335c, T-1312 at ea9471e7, T-1313 at f847de8e, each commit touching only the files its description names (git log --stat main..HEAD), the worktree clean. Gaps it reported: the red of T-1311 (exit 5) was seen under the removed T-1309 and the edit was made before T-1311 was started, so its red was not seen from a clean tree under its own Task; the refused-record case of B-0118#3 is covered only by an item file that is not valid TOML. make check was reported exit 0 (7936 passed) by the lane and not re-run by either session before the gate of the landing."
+noted = 2026-12-09 19:06:17+00:00
+mark = "open"
+about = [
+    "mcp-server",
+]
+
 [[progress]]
 text = "red: exit 5 (no test selected by -k reconnect)"
 noted = 2026-12-09 16:31:11+00:00

@@ -29,3 +29,12 @@ about = [
 supersedes = [
     "B-0118#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Seen a second time, on 2026-12-09 in the session of the coordinator, fgraph 0.41.0 installed (main at 762fbcae), the version of the running fgraph mcp not read: its tool amend offers no steps and no seen_on, which fgraph amend of 0.41.0 takes, so the server is inferred older than S-0248. After fgraph amend B-0129 --steps ... --seen-on ... through the CLI, the tool remove of that server, asked to remove B-0124, answered \"fgraph: error: .fgraph/items/B-0129.toml holds no Bug: criterion.CriterionFile.given is missing, which the state backlog takes\", while fgraph show B-0129 and fgraph remove B-0124 of the installed CLI read the same record and exit 0. So an older server does more than refuse a new argument: it refuses the whole record once an item holds a form it does not know, and no answer says the server is older."
+noted = 2026-12-09 15:53:56+00:00
+mark = "open"
+about = [
+    "mcp-server",
+]

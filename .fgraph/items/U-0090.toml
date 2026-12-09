@@ -165,6 +165,14 @@ supersedes = [
     "U-0090#4",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Settled on 2026-12-09: tests/functional/test_config_commit.py was formatted by T-1280 (dccbe37a), added on the word of the developer (format-task); make check passed before its commit (7846 passed). The duplicate T-1279 was removed on the word of the developer (remove)."
+noted = 2026-12-09 11:56:20+00:00
+supersedes = [
+    "U-0090#4",
+]
+
 [[progress]]
 text = "red: exit 1"
 noted = 2026-12-09 07:26:30+00:00

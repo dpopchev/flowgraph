@@ -21,6 +21,7 @@ from flowgraph.parser.goal import goal_command
 from flowgraph.parser.hand import hand_command
 from flowgraph.parser.item_commands import item_commands
 from flowgraph.parser.scope import scope_command
+from flowgraph.parser.seed import seed_command
 
 DESCRIPTION = "flowgraph keeps the record of a project's work."
 
@@ -100,6 +101,7 @@ def build_command_line() -> CommandLine:
     sync = new_command(
         commands, "sync", "merge main into the branch of a started work item, run in its worktree"
     )
+    seed = seed_command(commands)
     mcp = new_command(
         commands, "mcp", "serve the commands of fgraph as tools over stdio, to an agent session"
     )
@@ -120,6 +122,7 @@ def build_command_line() -> CommandLine:
             ("context",): context,
             ("sync",): sync,
             ("mcp",): mcp,
+            ("seed",): seed,
         },
     )
 

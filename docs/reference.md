@@ -747,6 +747,34 @@ fgraph --dir path/to/record init
 # record: path/to/record
 ```
 
+`fgraph seed DIR` builds a throwaway record for a session that needs one, in one command:
+a git repository on `main` at DIR, made with `fgraph init`, and the state its options name.
+DIR must not exist or be empty, and its parent must exist; otherwise it exits 2 and writes
+nothing. Each step is a run of fgraph itself with DIR as its working directory, and it prints one
+line per step, then the path of DIR. A step that fails ends the build with exit 2 naming it, and
+DIR stays as far as it got. Nothing is written outside DIR, and no git config is set: git commits
+under `GIT_AUTHOR_*` and `GIT_COMMITTER_*` of the environment when they are set, else under
+`fgraph seed <seed@fgraph.invalid>`, set for that run alone.
+
+- `--development on|off`: the value `development.enabled` has in the record at the end, `on` by
+  default.
+- `--landed N`: the Stories `S-0001` to `S-000N`, each with one Task, built in trunk mode: the
+  Story and its Task added and started, the file `seed-k.txt` written and committed with
+  `fgraph commit`, the Task and the Story completed at that commit, and the Story verified yes.
+  At the end `development.mode` is back at its default and `development.enabled` is as
+  `--development` names; none by default.
+- `--finding ID=TEXT`, once per finding: an open finding on the landed Story ID, noted after the
+  landings. The first `=` splits, so TEXT may hold one. An ID that is not one of the landed
+  Stories exits 2 and writes nothing.
+
+```sh
+fgraph seed /path/to/throwaway --development off
+# git init --initial-branch main
+# fgraph init
+# fgraph config set development.enabled false
+# /path/to/throwaway
+```
+
 A repository that holds a `.board/` of board 1 keeps it whole as an archive: it
 runs `fgraph init` beside it, points the record at it, and asks for an id of the
 old board, which `fgraph show` answers by naming the archive and the item file

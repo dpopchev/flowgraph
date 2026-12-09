@@ -9,6 +9,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Never
 
+from flowgraph.command.seed import Seeding
 from flowgraph.record import Config, make_config
 
 
@@ -50,6 +51,11 @@ def no_dir(path: Path) -> Never:
 def no_removal(path: Path) -> Never:
     """The remove_dir of a run given none: a contract, such a run removes no record."""
     raise AssertionError(f"run() was given no remove_dir to remove {path}")
+
+
+def no_seed(seeding: Seeding) -> Never:
+    """The seed of a run given none: a contract, such a run builds no record."""
+    raise AssertionError(f"run() was given no seed to build {seeding.directory}")
 
 
 def no_serve() -> Never:

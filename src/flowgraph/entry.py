@@ -1,6 +1,7 @@
 """The entry point of the `fgraph` command: it wires the real effects into flowgraph.cli.run."""
 
 import importlib.metadata
+import os
 import sys
 import time
 from datetime import UTC, datetime
@@ -8,6 +9,7 @@ from functools import partial
 from pathlib import Path
 
 from flowgraph.cli import open_files, open_git, read_config, record_named, run, run_gate, run_quiet
+from flowgraph.command.seed import Edges, init_repository, listed, seeded
 from flowgraph.mcp.stdio import serve_stdio
 from flowgraph.record.lock import lock_files
 from flowgraph.status.terminal import terminal_height, terminal_width
@@ -45,6 +47,7 @@ def main() -> None:
             width=terminal_width,
             height=terminal_height,
             serve=partial(serve_stdio, fgraph),
+            seed=partial(seeded, fgraph, Edges(listed, init_repository), os.environ),
         )
     )
 

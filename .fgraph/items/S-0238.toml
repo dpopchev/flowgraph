@@ -18,30 +18,39 @@ then = "fgraph status of that record lists the named items completed and verifie
 
 [[tasks]]
 id = "T-1354"
-state = "backlog"
+state = "completed"
 title = "Add the command fgraph seed with --development -> fgraph seed DIR builds a git repository and its record, the development as named"
 description = "Changes src/flowgraph/command/seed.py (new: the Fgraph protocol, Seeding, SeedError, identified, checked, seeded, build; each step a run of fgraph in process with cwd DIR), src/flowgraph/parser/seed.py (new: seed_command with DIR and --development, the Seed alias, seed_said), src/flowgraph/parser/not_given.py (no_seed), src/flowgraph/parser/arguments.py (builds the command; (\"seed\",): seed), src/flowgraph/cli.py (a seed parameter, defaulting to no_seed, and its branch beside init and mcp; 249 lines or fewer), src/flowgraph/entry.py (wires seed with the fgraph partial, as serve_stdio is), tests/parser/seed_run.py (new helper: fgraph runs entry.main in process on real files and git; no_identity; git), tests/parser/test_seed.py (new, marker edge), tests/parser/test_help.py ((\"seed\",) in the command list), docs/reference.md (a section fgraph seed after the section fgraph init). src/flowgraph/parser/command.py is not touched. Decided by S-0238#4; drafted by drafter sonnet-s0238 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider -n0 tests/parser/test_seed.py tests/parser/test_help.py"
 expected_output = "fgraph seed DIR [--development on|off] on a missing or empty DIR prints one line per step, then the path, and exits 0: DIR holds a git repository on main with a record, committed under the throwaway identity or under GIT_* when set, and fgraph config show there reads development.enabled as named, on by default; a DIR that is not empty, or whose parent is missing, exits 2 and is left as it was; nothing is written beside DIR"
 created = 2026-12-09 23:07:26+00:00
+started = 2026-12-09 23:10:07+00:00
+completed = 2026-12-09 23:13:59+00:00
+commit = "4675278fd3ea087c71b4c50004013a2675abf2c1"
 
 [[tasks]]
 id = "T-1355"
-state = "backlog"
+state = "completed"
 title = "Add --landed to fgraph seed -> N Stories completed and verified in the record it builds"
 description = "Changes src/flowgraph/command/seed.py (the steps of each Story in trunk mode as S-0238#4 says), src/flowgraph/parser/seed.py (--landed N, an int, default 0, into Seeding), tests/parser/test_seed_landed.py (new, marker edge), docs/reference.md (--landed in the section fgraph seed). Drafted by drafter sonnet-s0238 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider -n0 tests/parser/test_seed_landed.py"
 expected_output = "fgraph seed DIR --landed N leaves S-0001..S-000N, each with one Task worked and committed in the repository, completed and verified yes: fgraph status there lists Completed (N), fgraph show S-000k reads verified yes; development.mode ends unset and development.enabled as --development names; nothing is written beside DIR"
 created = 2026-12-09 23:07:28+00:00
+started = 2026-12-09 23:14:03+00:00
+completed = 2026-12-09 23:22:27+00:00
+commit = "cb1fc3edc1c2a09d35ee0df2415b1126c1b97645"
 
 [[tasks]]
 id = "T-1356"
-state = "backlog"
+state = "completed"
 title = "Add --finding to fgraph seed -> an open finding on each named item of the record it builds"
 description = "Changes src/flowgraph/command/seed.py (the note ID --finding TEXT --mark open steps after the landings; the refusal in checked), src/flowgraph/parser/seed.py (--finding ID=TEXT, action append), tests/parser/test_seed_finding.py (new, marker edge), docs/reference.md (--finding in the section fgraph seed). The last Task of S-0238; make check before its commit. Drafted by drafter sonnet-s0238 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider -n0 tests/parser/test_seed_finding.py"
 expected_output = "fgraph seed DIR --landed 2 --finding S-0001=TEXT --finding S-0002=TEXT makes fgraph knowledge in DIR list each finding, open, on its item, noted after the landings; TEXT may hold =, only the first splits; an ID that is not a landed Story exits 2 and writes nothing"
 created = 2026-12-09 23:07:31+00:00
+started = 2026-12-09 23:22:31+00:00
+completed = 2026-12-09 23:30:05+00:00
+commit = "bb2a853e15f3b5e20ce0f0b934c9b849e0fa807a"
 
 [[knowledge]]
 kind = "finding"

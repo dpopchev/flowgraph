@@ -10,12 +10,8 @@ import subprocess
 from pathlib import Path
 
 from flowgraph.development.commit_git import commit_files as commit_files
-from flowgraph.development.git_command import GitError, run_git
+from flowgraph.development.git_command import GitError, MergeConflictError, run_git
 from flowgraph.development.sync_git import conflicted_files
-
-
-class MergeConflictError(GitError):
-    """A merge a landing refused on a conflict: the message names the files in conflict."""
 
 
 def work_tree_of(directory: Path) -> Path | None:

@@ -14,6 +14,10 @@ class GitError(Exception):
     """A git command that exited non-zero; the message names the command and its error output."""
 
 
+class MergeConflictError(GitError):
+    """A merge a landing refused on a conflict: the message names the files in conflict."""
+
+
 # The one line a commit or a tag refused for no identity is, in place of the lines of git (B-0038).
 NO_IDENTITY = "git has no identity to commit with: set user.name and user.email"
 IDENTITY_COMMANDS = ("commit", "tag")

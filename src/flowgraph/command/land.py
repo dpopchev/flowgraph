@@ -44,7 +44,7 @@ from flowgraph.development import delivery
 from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import OpenGit, Said, WorkTree, branch_started, commit_written
 from flowgraph.development.gate import RunGate, check_gate
-from flowgraph.development.git import GitError, MergeConflictError
+from flowgraph.development.git_command import GitError, MergeConflictError
 from flowgraph.development.land_behind import check_holds_main
 from flowgraph.development.land_clean import check_checkout_clean
 from flowgraph.development.release import release_landing, tags_landing

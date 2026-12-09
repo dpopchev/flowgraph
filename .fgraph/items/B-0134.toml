@@ -60,6 +60,16 @@ check = "bash -c 'grep -q \"no commit cites the Task\" docs/reference.md && grep
 expected_output = "docs/reference.md (the red proof of fgraph complete, near line 779) and docs/domain-model.md (near line 3991) each hold the sentence that, when no commit on the branch cites the Task, before is the parent of the commit given to fgraph complete"
 created = 2026-12-09 15:05:05+00:00
 
+[[tasks]]
+id = "T-1308"
+state = "backlog"
+title = "Replace the functional test of a plain-git commit in tests/functional/test_complete_red_proof.py and lint tests/functional/command.py -> fgraph complete exits 2 at a commit not citing the Task whose check held, 0 where it failed, and the helper passes ruff"
+description = "Takes over the removed T-1306, as a guard: its output is test files alone, which the red proof takes from the commit given, so it cannot show red after T-1305. Changes tests/functional/test_complete_red_proof.py (already committed at 646016ce, subject citing T-1306) and tests/functional/command.py (the three E501 lines of T-1304 at 046df2fa: the red_fails docstring and the given dict of fgraph() and mcp_session(), split as ruff format does). Completed at the commit of the lint fix."
+check = "bash -c 'uv run pytest -q tests/functional/test_complete_red_proof.py -k plain_git && uv run ruff check tests/functional/command.py && uv run ruff format --check tests/functional/command.py'"
+guard = true
+expected_output = "tests/functional/test_complete_red_proof.py holds test_a_plain_git_commit_whose_check_held_is_refused (exit 2 and the refusal line) and test_a_plain_git_commit_whose_check_failed_completes (exit 0) in place of test_a_work_commit_citing_no_task_runs_no_red_proof, as committed at 646016ce; tests/functional/command.py passes ruff check and ruff format --check"
+created = 2026-12-09 16:01:01+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "From probe sonnet-b0134 of 2026-12-09 at 762fbcae: the failing default run_red that T-1304 puts in tests/functional/command.py weakens the no_red contract for functional tests alone: a functional test that wrongly reaches the red runner now gets 1 (the check failed, the complete proceeds) instead of the AssertionError of no_red. run() of src/flowgraph/cli.py keeps no_red. Open for the developer at the close of B-0134: keep, or file a Task that makes the helper default opt-in."

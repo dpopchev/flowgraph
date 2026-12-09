@@ -11,6 +11,9 @@ complexity = "low"
 created = 2026-12-08 18:18:13+00:00
 started = 2026-12-09 14:07:19+00:00
 agent = "haiku-q0008"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-09 14:07:51+00:00, task = "T-1301" },
+]
 
 [criterion]
 hypothesis = "if fgraph commit refuses every changed file the started Task does not name and fgraph complete proves that the check failed before the first work commit, then in every case tried, a commit of such a file and a complete of a check that already passed are each refused"

@@ -65,13 +65,15 @@ commit = "ea9471e762ee648359b5d48f8f9008ac61507fdf"
 
 [[tasks]]
 id = "T-1313"
-state = "started"
+state = "completed"
 title = "Say in docs/domain-model.md that a tool answer holds a text to reconnect -> the page states it"
 description = "Changes docs/domain-model.md alone, one sentence. Read lines 1515-1535 first and match the real wording: the drafter's edit did not match the page (B-0118#5). The serverInfo example near line 1654 is the reply to initialize, unchanged, and is not edited."
 check = "grep -q \"reconnect\" docs/domain-model.md"
 expected_output = "the paragraph on fgraph mcp in docs/domain-model.md, near line 1525 (after the tool error naming the first one), says that the answer of every call, an error of it included, ends with a text to reconnect when the installed fgraph is not the version the server started with"
 created = 2026-12-09 16:30:20+00:00
 started = 2026-12-09 16:32:52+00:00
+completed = 2026-12-09 16:35:22+00:00
+commit = "f847de8ee46493f4fb87b281f37d76aec74318b9"
 
 [[knowledge]]
 kind = "finding"

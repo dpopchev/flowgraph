@@ -40,3 +40,16 @@ about = [
     "record",
     "runner",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "In place of S-0238#3, decided by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-s0238: a landing in branch mode makes its worktree at DIR.worktrees, outside DIR, and trunk mode makes no branch to land, so --landed N builds each Story in trunk mode -- the Story and its one Task added, both started, its file written and committed with fgraph commit, the Task and the Story completed at that commit, the Story verified yes -- and at the end development.mode is unset and development.enabled set as --development names; no gate is set. The Then of S-0238 (completed and verified, the open findings, the development as named, nothing outside DIR) holds as written. fgraph seed DIR is dispatched in src/flowgraph/cli.py beside init and mcp, before any record is located, so src/flowgraph/parser/command.py is not touched; each step is a run of fgraph itself in process with cwd DIR, a step that exits non-zero ends the build with exit 2 naming it; a DIR that is not empty, a missing parent of DIR, or a --finding on an id that is not a landed Story is refused with exit 2 before anything is written; a build that fails midway leaves DIR as far as it got, said in the error line, not cleaned. The identity is the GIT_AUTHOR_* and GIT_COMMITTER_* of the environment when set, else \"fgraph seed\" / seed@fgraph.invalid set for its run alone. Complexity medium; three Tasks: seed with --development, then --landed, then --finding."
+noted = 2026-12-09 23:07:22+00:00
+mark = "standing"
+about = [
+    "record",
+    "runner",
+]
+supersedes = [
+    "S-0238#3",
+]

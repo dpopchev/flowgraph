@@ -147,6 +147,16 @@ about = [
     "gate",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Seen once on 2026-12-09 at the landing of S-0248: the tool land of fgraph mcp merged S-0248 at 353376ed, passed the gate and failed at the push, its answer ending \"and the repository exists. -- main is not pushed -- S-0248 is merged at 353376ed and not completed -- run fgraph land S-0248 again\", the start of the line cut by the client. Right after, from the shell of the same session, git ls-remote --heads origin main answered and fgraph land S-0248 through the CLI ran the gate again (7914 passed), pushed main and installed fgraph 0.40.0. Not checked: why the push of the server failed; the server had been reconnected by the developer earlier in the session (/mcp reconnect fgraph), so its environment may lack what the push needs. Filed as a Bug if it is seen a second time, with the whole line of the refusal."
+noted = 2026-12-09 14:43:57+00:00
+mark = "open"
+about = [
+    "landing",
+    "mcp-server",
+]
+
 [[progress]]
 text = "red: exit 2 (collection error, Reproduced absent)"
 noted = 2026-12-09 13:55:41+00:00

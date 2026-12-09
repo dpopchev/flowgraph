@@ -15,3 +15,12 @@ filed_during = "S-0228"
 given = "a record with terms and live standing lines, and a session of a host that runs no SessionStart hook"
 when = "the session calls the tool context of fgraph mcp"
 then = "it answers the text fgraph context prints"
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer decided (all): the context of a record reaches a session through a tool context of fgraph mcp, as the criterion reads; no resource and no prompt is made. One sentence of the instructions fgraph mcp gives at initialize names that tool, so that a session that would call no tool is told of it. Seen by the coordinator the same day: the first request of its session held the instructions of two other MCP servers and none of fgraph."
+noted = 2026-12-09 08:10:29+00:00
+about = [
+    "context",
+    "mcp-server",
+]

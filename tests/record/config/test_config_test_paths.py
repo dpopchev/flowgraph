@@ -1,4 +1,4 @@
-"""The key `development.test_paths`: the paths of the tests, `tests/` unless the file names others."""
+"""The key `development.test_paths`: the paths of the tests, `tests/` unless the file says."""
 
 import pytest
 
@@ -24,5 +24,5 @@ def test_the_test_paths_are_the_comma_split_of_the_text_written(
 
 
 def test_a_blank_test_paths_is_refused_naming_the_key() -> None:
-    with pytest.raises(ConfigError, match="development.test_paths"):
+    with pytest.raises(ConfigError, match=r"development\.test_paths"):
         make_config('[development]\ntest_paths = " "\n')

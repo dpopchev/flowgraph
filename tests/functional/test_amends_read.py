@@ -22,6 +22,10 @@ ADD_BUG = [
     "it fails",
     "--expected",
     "it works",
+    "--steps",
+    "fgraph init",
+    "--seen-on",
+    "fgraph 0.37.0",
     "--amends",
     "S-0001",
 ]

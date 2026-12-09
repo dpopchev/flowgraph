@@ -48,7 +48,22 @@ NO_REALIZES = (
 )
 KINDS = {
     "upkeep": ("U-0001", ["add", "upkeep", "a title", *CRITERION]),
-    "bug": ("B-0001", ["add", "bug", "a title", "--observed", "o", "--expected", "e"]),
+    "bug": (
+        "B-0001",
+        [
+            "add",
+            "bug",
+            "a title",
+            "--observed",
+            "o",
+            "--expected",
+            "e",
+            "--steps",
+            "fgraph init",
+            "--seen-on",
+            "fgraph 0.37.0",
+        ],
+    ),
     "spike": ("Q-0001", ["add", "spike", "a title", "--hypothesis", "is it so?"]),
 }
 

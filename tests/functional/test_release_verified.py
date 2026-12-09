@@ -24,7 +24,19 @@ NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 ADD_STORY = ["add", "story", "Raise the Stories fgraph lists from 0 to 1", *CRITERION]
 ADD_UPKEEP = ["add", "upkeep", "Keep the Stories fgraph lists", *CRITERION]
-ADD_BUG = ["add", "bug", "a bug title", "--observed", "it fails", "--expected", "it works"]
+ADD_BUG = [
+    "add",
+    "bug",
+    "a bug title",
+    "--observed",
+    "it fails",
+    "--expected",
+    "it works",
+    "--steps",
+    "fgraph init",
+    "--seen-on",
+    "fgraph 0.37.0",
+]
 ADD_SPIKE = ["add", "spike", "a spike title", "--hypothesis", "Can one file hold it?"]
 TAG_AT_CLOSE = '[development]\nenabled = true\n[delivery]\ntag = "close"\n'
 CLOSING_SPIKE = ("--decision", "a decision", "--answer", "yes")

@@ -7,8 +7,8 @@ from flowgraph.criterion import (
     Decision,
     OpenCriterion,
     make_decision,
-    make_defect,
     make_hypothesis,
+    make_reproduced,
     make_scenario,
 )
 from flowgraph.knowledge import DEVIATION, KnowledgeLine, make_knowledge_line
@@ -22,7 +22,7 @@ def criterion_added(args: argparse.Namespace) -> OpenCriterion:
     """
     match args.kind:
         case "bug":
-            return make_defect(args.observed, args.expected)
+            return make_reproduced(args.observed, args.expected, args.steps, args.seen_on)
         case "spike":
             return make_hypothesis(args.hypothesis)
         case _:

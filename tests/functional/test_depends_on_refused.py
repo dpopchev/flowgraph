@@ -59,7 +59,22 @@ def refused(outcome: Outcome) -> tuple[int, str]:
     [
         (["add", "story", "a title", *CRITERION], "S-0002"),
         (["add", "upkeep", "a title", *CRITERION], "U-0001"),
-        (["add", "bug", "a title", "--observed", "a", "--expected", "b"], "B-0001"),
+        (
+            [
+                "add",
+                "bug",
+                "a title",
+                "--observed",
+                "a",
+                "--expected",
+                "b",
+                "--steps",
+                "fgraph init",
+                "--seen-on",
+                "fgraph 0.37.0",
+            ],
+            "B-0001",
+        ),
         (["add", "spike", "a title", "--hypothesis", "is it so?"], "Q-0001"),
     ],
     ids=["story", "upkeep", "bug", "spike"],

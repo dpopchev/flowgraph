@@ -39,6 +39,10 @@ ADD_FINDING = [
     "something happens",
     "--expected",
     "something else happens",
+    "--steps",
+    "fgraph init",
+    "--seen-on",
+    "fgraph 0.37.0",
     "--filed-during",
     "S-0001",
 ]

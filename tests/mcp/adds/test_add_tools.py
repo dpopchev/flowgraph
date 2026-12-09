@@ -60,11 +60,20 @@ def test_an_upkeep_given_its_required_arguments_alone() -> None:
 
 
 def test_a_bug_given_its_required_arguments_alone() -> None:
-    assert argv("add_bug", title="a title", observed="it fails", expected="it holds") == [
+    assert argv(
+        "add_bug",
+        title="a title",
+        observed="it fails",
+        expected="it holds",
+        steps="fgraph init",
+        seen_on="fgraph 0.37.0",
+    ) == [
         "add",
         "bug",
         "--observed=it fails",
         "--expected=it holds",
+        "--steps=fgraph init",
+        "--seen-on=fgraph 0.37.0",
         "--",
         "a title",
     ]
@@ -133,7 +142,15 @@ def test_a_story_given_every_relation_passes_each_as_its_option() -> None:
 
 
 def test_depends_on_is_given_once_per_value_in_its_order() -> None:
-    given = argv("add_bug", title="t", observed="o", expected="e", depends_on=["S-0002", "S-0001"])
+    given = argv(
+        "add_bug",
+        title="t",
+        observed="o",
+        expected="e",
+        steps="s",
+        seen_on="v",
+        depends_on=["S-0002", "S-0001"],
+    )
     assert given[2:4] == ["--depends-on=S-0002", "--depends-on=S-0001"]
 
 

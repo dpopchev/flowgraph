@@ -16,7 +16,19 @@ pytestmark = pytest.mark.functional
 
 TEXT = "make check: all checks passed"
 TAKES = "fgraph verify takes a completed Story, Bug or Upkeep"
-ADD_BUG = ["add", "bug", "a bug title", "--observed", "it fails", "--expected", "it works"]
+ADD_BUG = [
+    "add",
+    "bug",
+    "a bug title",
+    "--observed",
+    "it fails",
+    "--expected",
+    "it works",
+    "--steps",
+    "fgraph init",
+    "--seen-on",
+    "fgraph 0.37.0",
+]
 ADD_UPKEEP = ["add", "upkeep", "an upkeep title", *CRITERION]
 ADD_SPIKE = ["add", "spike", "a spike title", "--hypothesis", "Can one file hold it?"]
 ADD_FEATURE = ["add", "feature", "a feature title", "--criterion", "a criterion"]

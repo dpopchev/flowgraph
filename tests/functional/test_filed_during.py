@@ -19,7 +19,19 @@ ADD_STORY = ["add", "story", "a title", *CRITERION]
 ADD_TASK = ["add", "task", "a task title", "--parent", "S-0001", "--output", "an output"]
 STARTED_STORY = (ADD_STORY, ADD_TASK, ["start", "S-0001"])
 ADD_BUG = [
-    *("add", "bug", "a bug title", "--observed", "it fails", "--expected", "it works"),
+    *(
+        "add",
+        "bug",
+        "a bug title",
+        "--observed",
+        "it fails",
+        "--expected",
+        "it works",
+        "--steps",
+        "fgraph init",
+        "--seen-on",
+        "fgraph 0.37.0",
+    ),
     *("--filed-during", "S-0001"),
 ]
 

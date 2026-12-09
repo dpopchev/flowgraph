@@ -36,3 +36,17 @@ about = [
     "bug",
     "criterion",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Settles S-0249#1 and the three questions S-0249#2 leaves open, decided by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress): the Bug a no at fgraph verify files is a Bug with steps and seen on (a Reproduced) when the item verified holds a commit: observed the text of the no, expected the Then of a Story or Upkeep (the expected of a Bug), steps its When (the steps of a Bug that has them), seen on the short sha it landed at as the record holds it, no git lookup. (a) An item with no commit (completed with the development off), or an older Bug with no steps of its own, files a Bug with neither, as today: a no is never refused for a missing commit. (b) A Bug verified with a no takes its seen on from the commit it landed at, since the fix is what failed. (c) The functional test of tests/functional/test_verify_no.py asserts the steps and seen on lines, in the same Task as the source."
+noted = 2026-12-09 23:41:59+00:00
+mark = "standing"
+about = [
+    "bug",
+    "criterion",
+]
+supersedes = [
+    "S-0249#1",
+    "S-0249#2",
+]

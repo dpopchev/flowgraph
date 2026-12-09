@@ -1,22 +1,18 @@
 """The criterion of S-0225 on the tool: an agent asks terms for two named terms and gets their JSON.
 
-Run end to end as a real process, `fgraph mcp`, given on its stdin the messages of an agent session
+Run end to end in process, `fgraph mcp`, given on its stdin the messages of an agent session
 on a record holding three terms. Each answer is set against what `fgraph terms --format json`
 prints on the same record.
 """
 
 import json
-import os
-import subprocess
-import sys
 from collections.abc import Sequence
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from tests.functional.command import Outcome
+from tests.functional.command import Outcome, fgraph, mcp_session
 
 pytestmark = pytest.mark.functional
 
@@ -28,45 +24,12 @@ SCRIPT: Sequence[Sequence[str]] = (
 NAMED = ["lane", "gate"]
 
 
-def environment(base: Path) -> dict[str, str]:
-    """The environment of every run: no git configuration of the developer is read."""
-    empty = base / "gitconfig"
-    empty.write_text("")
-    return {**os.environ, "GIT_CONFIG_GLOBAL": str(empty), "GIT_CONFIG_NOSYSTEM": "1"}
-
-
-def cli(record: Path, environ: dict[str, str], *argv: str) -> Outcome:
-    """Run fgraph as a process in the record, with that environment."""
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", *argv],
-        cwd=record,
-        env=environ,
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    return Outcome(done.returncode, done.stdout, done.stderr)
-
-
-@dataclass(frozen=True)
-class Record:
-    """A directory holding a record, and the environment fgraph is run with there."""
-
-    path: Path
-    environ: dict[str, str]
-
-    def cli(self, *argv: str) -> Outcome:
-        return cli(self.path, self.environ, *argv)
-
-
 @pytest.fixture(scope="module")
-def record(tmp_path_factory: pytest.TempPathFactory) -> Record:
+def record(tmp_path_factory: pytest.TempPathFactory) -> Path:
     path = tmp_path_factory.mktemp("project")
-    (path / ".fgraph").mkdir()
-    made = Record(path, environment(tmp_path_factory.mktemp("environment")))
     for argv in SCRIPT:
-        assert made.cli(*argv).status == 0
-    return made
+        assert fgraph([*argv], path).status == 0
+    return path
 
 
 def call(id_: int, arguments: dict[str, object]) -> dict[str, object]:
@@ -101,17 +64,8 @@ def messages(directory: str) -> str:
 
 
 @pytest.fixture(scope="module")
-def session(record: Record) -> Outcome:
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", "mcp"],
-        cwd=record.path,
-        env=record.environ,
-        input=messages(str(record.path)),
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    return Outcome(done.returncode, done.stdout, done.stderr)
+def session(record: Path) -> Outcome:
+    return mcp_session(messages(str(record)), record)
 
 
 def parsed(line: str) -> dict[str, Any]:
@@ -136,13 +90,13 @@ def text(session: Outcome, id_: int) -> str:
 
 
 def test_terms_with_names_answers_what_fgraph_terms_json_prints_for_them(
-    record: Record, session: Outcome
+    record: Path, session: Outcome
 ) -> None:
-    assert text(session, 2) == record.cli("terms", "--format", "json", *NAMED).out
+    assert text(session, 2) == fgraph(["terms", "--format", "json", *NAMED], record).out
 
 
-def test_terms_without_names_answers_the_whole_list(record: Record, session: Outcome) -> None:
-    assert text(session, 4) == record.cli("terms", "--format", "json").out
+def test_terms_without_names_answers_the_whole_list(record: Path, session: Outcome) -> None:
+    assert text(session, 4) == fgraph(["terms", "--format", "json"], record).out
 
 
 def test_a_name_that_is_no_term_is_a_tool_error_naming_it(session: Outcome) -> None:

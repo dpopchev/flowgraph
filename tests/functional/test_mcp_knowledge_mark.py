@@ -1,21 +1,18 @@
 """The criterion of S-0224: the tool knowledge, asked for the live standing lines alone, gives them.
 
-Run end to end as a real process, `fgraph mcp`, on a record that holds live standing lines, a live
+Run end to end in process, `fgraph mcp`, on a record that holds live standing lines, a live
 open line, live lines of no mark and a superseded standing line; the answer is what the command
 prints for the same options.
 """
 
 import json
-import os
-import subprocess
-import sys
 from collections.abc import Iterator, Sequence
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from tests.functional.command import fgraph
+from tests.functional.command import fgraph, mcp_session
 
 pytestmark = pytest.mark.functional
 
@@ -69,17 +66,9 @@ def session(record: Path) -> Iterator[dict[Any, dict[str, Any]]]:
         call(1, {"directory": directory, "live": True, "mark": "standing"}),
         call(2, {"directory": directory}),
     )
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", "mcp"],
-        cwd=record,
-        env=os.environ,
-        input="".join(json.dumps(message) + "\n" for message in sent),
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
+    done = mcp_session("".join(json.dumps(message) + "\n" for message in sent), record)
     replies: dict[Any, dict[str, Any]] = {}
-    for line in done.stdout.splitlines():
+    for line in done.out.splitlines():
         message = json.loads(line)
         replies[message.get("id")] = message
     yield replies

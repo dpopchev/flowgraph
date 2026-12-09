@@ -33,13 +33,15 @@ commit = "f0e743e1e0b9a4308d120422e9e4ccfbbe7442ce"
 
 [[tasks]]
 id = "T-1332"
-state = "started"
+state = "completed"
 title = "Add instructions to the initialize reply of fgraph mcp -> one sentence names the tool context"
 description = "Changes src/flowgraph/mcp/protocol.py (a constant INSTRUCTIONS and the key \"instructions\": INSTRUCTIONS in the initialize result of replied; the module docstring if it lists the keys), tests/mcp/protocol/test_replied.py (add test_the_initialize_result_holds_one_sentence_of_instructions_naming_the_tool_context: result(initialize())[\"instructions\"] holds \"tool context\", ends with \".\" and holds no \". \" inside), docs/reference.md (the initialize paragraph says instructions are given), docs/agents.md (one line that initialize names the tool context). The last Task of S-0239; make check before its commit. Drafted by drafter sonnet-s0239 on 2026-12-09."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/protocol/test_replied.py::test_the_initialize_result_holds_one_sentence_of_instructions_naming_the_tool_context tests/mcp/protocol/test_replied.py"
 expected_output = "The result of initialize of fgraph mcp holds instructions, one sentence that names the tool context, as \"Call the tool context at the start of a session: it answers the status, the terms and the standing lines of the record, as fgraph context prints them.\"; tests/mcp/protocol/test_replied.py pins it; docs/reference.md and docs/agents.md say initialize gives it"
 created = 2026-12-09 20:57:47+00:00
 started = 2026-12-09 21:18:32+00:00
+completed = 2026-12-09 21:23:00+00:00
+commit = "e95f348413381792db1e6f8a14735af03704a542"
 
 [[knowledge]]
 kind = "decision"

@@ -23,3 +23,12 @@ description = "Files: src/flowgraph/development/commit.py (WorkTree fields track
 check = "uv run pytest -q -p no:cacheprovider tests/development/sync/test_sync.py -k takes_every_git_step_from_the_work_tree && ! grep -q 'sync_git import' src/flowgraph/development/sync.py"
 expected_output = "sync_branch run with a fake WorkTree merges main and says \"merged main into BRANCH at SHA\"; the WorkTree gives tracked_changes, holds_branch and merge_branch, bound in open_git to sync_git, and short_sha(\"HEAD\") stands for head_of; src/flowgraph/development/sync.py imports no name of sync_git"
 created = 2026-12-09 05:31:43+00:00
+
+[[tasks]]
+id = "T-1253"
+state = "backlog"
+title = "Move MergeConflictError beside GitError -> neither error is defined in an adapter module"
+description = "Files: src/flowgraph/development/git_command.py (gains the class), src/flowgraph/development/git.py (loses it; imports it if it raises it), src/flowgraph/command/land.py (imports it from git_command). A move with no change of behavior: the suite, the land tests among them, stays green. Needed by the fake of U-0089 (tests/functional/fake_git.py), which must raise the error expectation 21 of the port names."
+check = "uv run python -c \"from flowgraph.development.git_command import MergeConflictError\" && ! grep -q '^class MergeConflictError' src/flowgraph/development/git.py"
+expected_output = "MergeConflictError is defined in src/flowgraph/development/git_command.py beside GitError; src/flowgraph/development/git.py and src/flowgraph/command/land.py import it from there; a fake of the port can raise both without importing an adapter"
+created = 2026-12-09 05:31:46+00:00

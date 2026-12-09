@@ -92,6 +92,22 @@ kind = "deviation"
 text = "On the word of the developer of 2026-12-09 (guard): T-1306 removed and taken over by the guard T-1308, which also names tests/functional/command.py to fix the three E501 lines and the format T-1304 left at 046df2fa. The coordinator had planned T-1306 red-first, though its output is test files alone that the red proof takes from the commit given; S-0250 filed for fgraph add to warn of such a Task."
 noted = 2026-12-09 16:01:06+00:00
 
+[[knowledge]]
+kind = "decision"
+text = "The developer ruled on 2026-11-27 (F-0040#6), on 2026-12-09 (B-0122#5, B-0122#6) and in B-0134, landed at a74cdcf3: fgraph complete refuses a Task whose check already exits 0 before its work; a Task marked a guard is the way out the refusal names. Before is the parent of the first commit on its branch whose subject cites the Task (record-only commits and merges of main do not move it); when no commit on the branch cites the Task, before is the parent of the commit given to fgraph complete. Every file under development.test_paths (default tests/) is taken from the commit given to fgraph complete, so a Task whose one commit edits existing tests and the source they test shows its red, and a Task whose output is files under development.test_paths alone cannot show red and is added as a guard."
+noted = 2026-12-09 16:06:49+00:00
+mark = "standing"
+about = [
+    "task",
+    "check",
+]
+governs = [
+    "src/flowgraph/development/task_red.py",
+]
+supersedes = [
+    "B-0122#8",
+]
+
 [[progress]]
 text = "red: exit 1"
 noted = 2026-12-09 15:16:59+00:00

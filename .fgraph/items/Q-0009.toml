@@ -11,3 +11,12 @@ filed_during = "Q-0008"
 
 [criterion]
 hypothesis = "if the tool descriptions of fgraph mcp are a small share of the first request of a subagent, then an agent given the tools of fgraph and Read holds under 3000 tokens more in its first request than one given Read alone"
+
+[[tasks]]
+id = "T-1337"
+state = "backlog"
+title = "Measure the tools/list answer of fgraph mcp -> a progress note on Q-0009 with its size and the proposed answer"
+description = "Changes no file of the repository: its output is a progress note on Q-0009 written in its worktree (mcp__fgraph__note, kind progress), and the Task is completed at the commit of that note. The threshold of 3000 tokens is kept as filed (Q-0009#1). Count the tools as main serves them at the start; S-0239, S-0231 and S-0243 add two tools and one argument, said as an estimate beside the figure."
+check = "uv run fgraph show Q-0009 --format json | python3 -c \"import json,sys; sys.exit(0 if json.load(sys.stdin)['progress'] else 1)\""
+expected_output = "a progress note on Q-0009 holding: the command run (initialize, then tools/list, over the stdio of fgraph mcp in a throwaway record), the number of tools, the characters of the JSON of the tools list, of their descriptions alone and of their input schemas alone, an estimate of the tokens (characters / 4, said as an estimate; a tokenizer count where one is at hand without a network key), the three longest tools, the proposed answer yes or no to the hypothesis (under 3000 tokens) and the decision it implies (shorten the descriptions, or not)"
+created = 2026-12-09 21:11:21+00:00

@@ -23,6 +23,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/criterion/test_reproduced.py
 expected_output = "created: tests/criterion/test_reproduced.py; make_reproduced(observed, expected, steps, seen_on) builds the frozen variant Reproduced, a blank steps or seen_on raising EmptyPartError naming it; criterion_parts lists its four keys; its run line is its expected; the Bug kind takes Defect and Reproduced; settled, _expected_of and the match of amend take it; Defect and make_defect are unchanged"
 created = 2026-12-09 13:28:56+00:00
 
+[[tasks]]
+id = "T-1295"
+state = "backlog"
+title = "Add ReproducedFile to src/flowgraph/held/file.py -> a Bug file holding steps and seen_on is written and read whole, and one filed before reads as it was"
+description = "Files: src/flowgraph/held/file.py (a fifth edge model ReproducedFile of the four keys, extra forbid, no defaults, joined to AnyCriterionFile; DefectFile unchanged, so a file of two keys reads as a Defect, one of four as a Reproduced and one of three as neither; a ReproducedFile case in criterion_held and in decision_held), tests/work_item/test_work_item_reproduced_file.py (new). Red in the drafter's clone before the work: exit 4, the new file absent; after it tests/work_item, tests/held and the new file gave 750 passed, the whole suite not run on this commit (S-0248#2, point 1). Out of bounds: every other file; a test that fails and is not named here is reported, never edited."
+check = "uv run pytest -q -p no:cacheprovider tests/work_item/test_work_item_reproduced_file.py && uv run pytest -q -p no:cacheprovider tests/held tests/work_item/test_work_item_criterion.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
+expected_output = "created: tests/work_item/test_work_item_reproduced_file.py; the criterion table of a Reproduced is its four keys and reads back equal; a Defect is written with its two keys and reads back equal; a file holding steps and no seen_on is refused at the read, naming the file"
+created = 2026-12-09 13:29:07+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "On 2026-12-09 the developer agreed (agree) the draft of the coordinator: a Bug holds, beside observed and expected, the steps that reproduce it and what it was seen on, the options --steps and --seen-on of fgraph add bug, free text, never blank, both required, with no default for seen on, since fgraph files the Bugs of any repository and often after the failure was seen. A Bug filed before reads as today and prints neither line; fgraph amend adds both. Not taken: the word --version, which fgraph release --version already uses for another thing. Why: three of the last five removed items, B-0113, B-0119 and B-0123, were Bugs removed as not reproduced. The files named in the draft are those of the report of subagent haiku-unfiled of 2026-12-09, of which the coordinator re-read src/flowgraph/criterion/model.py lines 18 to 23 and docs/domain-model.md line 4993 alone. Not in it: the rules of ~/.claude, which still say a Bug carries observed and expected; another repository, sent an inbox note after the landing."

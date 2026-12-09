@@ -3,12 +3,11 @@
 With the development on, a gate that passes and `[delivery]` set to push main and to tag, the
 landing of a work item tags main with its version on the commit of the landing, after main is
 pushed and before the write that completes; a tag the origin refuses leaves the work item merged
-and not completed. Run end to end through `run` on a real git repository in a temporary
-directory whose origin is a bare repository beside it, never a faked git; the identity of its
-commits and its tags comes from the environment and no git config of the machine is read.
+and not completed. Run end to end through `run` on the fake of the port of git,
+tests/functional/fake_git.py, whose origin holds branches and tags of its own; the gate runs as a
+shell command, and no git process is started (F-0047#1).
 """
 
-import subprocess
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
@@ -16,8 +15,8 @@ from pathlib import Path
 import pytest
 
 from flowgraph.cli import run_gate
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import TAGGED, FakeGit, Tag
 
 pytestmark = pytest.mark.functional
 
@@ -56,42 +55,22 @@ DEVELOPMENT = '[development]\nenabled = true\ngate = "test -f work.txt"\n'
 FAILING_GATE = '[development]\nenabled = true\ngate = "exit 3"\n'
 CLOSE = '[delivery]\npush = true\ntag = "close"\n'
 FEATURE_CLOSE = '[delivery]\npush = true\ntag = "feature-close"\n'
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit and tag from the environment, and no git config."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
+    """Run the command in cwd on the repository of the test, with no record made."""
+    return fgraph_on_fake(argv, cwd, repo, record=False, **LANDING)
 
 
 @pytest.fixture
-def origin(tmp_path: Path) -> Path:
-    """A bare repository on main, the origin of the project."""
-    path = tmp_path / "origin.git"
-    git(tmp_path, "init", "--quiet", "--bare", "--initial-branch", "main", str(path))
-    return path
+def origin(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at project; its origin comes with ready."""
+    return FakeGit(tmp_path / "project")
 
 
 def ready(
     tmp_path: Path,
-    origin: Path,
+    origin: FakeGit,
     delivery: str,
     added: Sequence[Sequence[str]],
     development: str = DEVELOPMENT,
@@ -103,82 +82,74 @@ def ready(
     and the commit that writes the delivery table into the configuration is made last, on main:
     the word of `delivery.tag` is read from it on.
     """
-    checkout = tmp_path / "project"
-    checkout.mkdir()
-    git(checkout, "init", "--quiet", "--initial-branch", "main")
+    repo = origin
+    checkout = repo.checkout
     config = checkout / ".fgraph" / "config.toml"
     config.parent.mkdir()
     config.write_text(development, encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
-    git(checkout, "remote", "add", "origin", str(origin))
-    git(checkout, "push", "--quiet", "--set-upstream", "origin", "main")
+    repo.commit_all(checkout, "chore: turn the development on")
+    repo.track("main")
     for argv in added:
-        fgraph(argv, checkout, record=False, **LANDING)
+        fgraph(argv, checkout, repo)
     (worktree,) = (tmp_path / "project.worktrees").iterdir()
-    fgraph(["start", "T-0001"], worktree, record=False, **LANDING)
+    fgraph(["start", "T-0001"], worktree, repo)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
-    git(worktree, "add", "work.txt")
-    git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(
-        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
-        worktree,
-        record=False,
-        **LANDING,
-    )
+    done = repo.commit_all(worktree, "feat: do the work of the Task", "work.txt")
+    fgraph(["complete", "T-0001", "--commit", done], worktree, repo)
     config.write_text(f"{development}{delivery}", encoding="utf-8")
-    git(checkout, "commit", "--quiet", "--message", "chore: set the delivery", "--", str(config))
+    repo.commit_all(checkout, "chore: set the delivery", ".fgraph/config.toml")
     return checkout
 
 
-def tag_by_hand(checkout: Path) -> None:
+def tag_by_hand(repo: FakeGit) -> None:
     """Tag main v0.1.0, annotated, as a release before the landing."""
-    git(checkout, "tag", "--annotate", "--message", "release v0.1.0", "v0.1.0", "main")
+    repo.tag("v0.1.0", "main", "release v0.1.0")
+
+
+def tags_at(repo: FakeGit, revision: str) -> list[str]:
+    """The tags of the repository on the commit of the revision, by name."""
+    return sorted(name for name, tag in repo.tags.items() if tag.sha == repo.at(revision).sha)
 
 
 class TestAStoryThatStandsAloneLanded:
     @pytest.fixture
-    def checkout(self, tmp_path: Path, origin: Path) -> Path:
+    def checkout(self, tmp_path: Path, origin: FakeGit) -> Path:
         return ready(tmp_path, origin, CLOSE, ALONE)
 
     @pytest.fixture
-    def landed(self, checkout: Path) -> Outcome:
-        return fgraph(LAND, checkout, record=False, **LANDING)
+    def landed(self, checkout: Path, origin: FakeGit) -> Outcome:
+        return fgraph(LAND, checkout, origin)
 
     def test_land_exits_with_zero_and_says_the_four_lines(
-        self, landed: Outcome, checkout: Path
+        self, landed: Outcome, checkout: Path, origin: FakeGit
     ) -> None:
-        sha = git(checkout, "rev-parse", "--short", "main~1")
+        sha = origin.at("main^").sha[:7]
         assert (landed.status, landed.out) == (
             0,
             f"landed S-0001 at {sha}\nrun: an action -> another\npushed main to origin\n"
             f"tagged v0.1.0 at {sha}\npushed v0.1.0 to origin\n",
         )
 
-    def test_show_lists_it_completed(self, landed: Outcome, checkout: Path) -> None:
-        assert (
-            "bucket       completed"
-            in fgraph(["show", "S-0001"], checkout, record=False, **LANDING).out
-        )
+    def test_show_lists_it_completed(
+        self, landed: Outcome, checkout: Path, origin: FakeGit
+    ) -> None:
+        assert "bucket       completed" in fgraph(["show", "S-0001"], checkout, origin).out
 
     def test_main_of_the_origin_is_main_of_the_checkout(
-        self, landed: Outcome, checkout: Path, origin: Path
+        self, landed: Outcome, checkout: Path, origin: FakeGit
     ) -> None:
-        assert git(origin, "rev-parse", "main") == git(checkout, "rev-parse", "main")
+        assert origin.remote().heads["main"] == origin.heads["main"]
 
-    def test_the_origin_holds_the_tag(self, landed: Outcome, origin: Path) -> None:
-        assert git(origin, "tag", "--list") == "v0.1.0"
+    def test_the_origin_holds_the_tag(self, landed: Outcome, origin: FakeGit) -> None:
+        assert list(origin.remote().tags) == ["v0.1.0"]
 
     def test_the_tag_of_the_origin_is_on_the_merge_of_the_story(
-        self, landed: Outcome, checkout: Path, origin: Path
+        self, landed: Outcome, checkout: Path, origin: FakeGit
     ) -> None:
-        tagged = git(origin, "for-each-ref", "--format=%(*objectname:short)", "refs/tags/v0.1.0")
-        assert tagged == git(checkout, "rev-parse", "--short", "main~1")
+        assert origin.remote().tags["v0.1.0"].sha == origin.at("main^").sha
 
-    def test_the_tag_is_annotated_release_v0_1_0(self, landed: Outcome, origin: Path) -> None:
-        assert git(origin, "tag", "--list", "--format=%(objecttype) %(contents)", "v0.1.0") == (
-            "tag release v0.1.0"
-        )
+    def test_the_tag_is_annotated_release_v0_1_0(self, landed: Outcome, origin: FakeGit) -> None:
+        assert origin.remote().tags["v0.1.0"].message == "release v0.1.0"
 
 
 @pytest.mark.parametrize(
@@ -191,97 +162,95 @@ def test_the_version_follows_the_kind_of_the_work_item(
     argv: Sequence[str],
     expected: str,
     tmp_path: Path,
-    origin: Path,
+    origin: FakeGit,
 ) -> None:
     checkout = ready(tmp_path, origin, CLOSE, added)
-    tag_by_hand(checkout)
-    fgraph(argv, checkout, record=False, **LANDING)
-    assert git(checkout, "tag", "--list", "--points-at", "main~1") == expected
+    tag_by_hand(origin)
+    fgraph(argv, checkout, origin)
+    assert tags_at(origin, "main^") == [expected]
 
 
 def test_a_story_under_a_feature_that_is_not_its_last_tags_nothing(
-    tmp_path: Path, origin: Path
+    tmp_path: Path, origin: FakeGit
 ) -> None:
     checkout = ready(tmp_path, origin, CLOSE, TWO_STORIES)
-    landed = fgraph(LAND, checkout, record=False, **LANDING)
-    assert (landed.status, git(checkout, "tag", "--list")) == (0, "")
+    landed = fgraph(LAND, checkout, origin)
+    assert (landed.status, list(origin.tags)) == (0, [])
 
 
-def test_the_last_story_of_a_feature_is_tagged_at_its_close(tmp_path: Path, origin: Path) -> None:
+def test_the_last_story_of_a_feature_is_tagged_at_its_close(
+    tmp_path: Path, origin: FakeGit
+) -> None:
     checkout = ready(tmp_path, origin, CLOSE, ONE_STORY)
-    fgraph(LAND, checkout, record=False, **LANDING)
-    assert git(checkout, "tag", "--list") == "v0.1.0"
+    fgraph(LAND, checkout, origin)
+    assert list(origin.tags) == ["v0.1.0"]
 
 
 class TestTheLastStoryOfAFeatureWhoseTagTheOriginRefuses:
     @pytest.fixture
-    def checkout(self, tmp_path: Path, origin: Path) -> Path:
+    def checkout(self, tmp_path: Path, origin: FakeGit) -> Path:
         checkout = ready(tmp_path, origin, FEATURE_CLOSE, ONE_STORY)
-        git(origin, "tag", "v0.1.0", "main")
+        origin.remote().tags["v0.1.0"] = Tag(origin.heads["main"], "", TAGGED)
         return checkout
 
     @pytest.fixture
-    def refused(self, checkout: Path) -> Outcome:
-        return fgraph(LAND, checkout, record=False, **LANDING)
+    def refused(self, checkout: Path, origin: FakeGit) -> Outcome:
+        return fgraph(LAND, checkout, origin)
 
     def test_land_exits_with_two_and_the_error_ends_naming_the_merge_and_the_way_back(
-        self, refused: Outcome, checkout: Path
+        self, refused: Outcome, checkout: Path, origin: FakeGit
     ) -> None:
-        sha = git(checkout, "rev-parse", "--short", "main")
+        sha = origin.at("main").sha[:7]
         ending = (
             f"-- v0.1.0 is tagged at {sha}, it is not pushed"
             f" -- S-0001 is merged at {sha} and not completed -- run fgraph land S-0001 again\n"
         )
         assert (refused.status, refused.err.endswith(ending)) == (2, True)
 
-    def test_show_lists_the_story_in_progress(self, refused: Outcome, checkout: Path) -> None:
-        assert (
-            "bucket       in-progress"
-            in fgraph(["show", "S-0001"], checkout, record=False, **LANDING).out
-        )
+    def test_show_lists_the_story_in_progress(
+        self, refused: Outcome, checkout: Path, origin: FakeGit
+    ) -> None:
+        assert "bucket       in-progress" in fgraph(["show", "S-0001"], checkout, origin).out
 
-    def test_show_lists_the_feature_in_progress(self, refused: Outcome, checkout: Path) -> None:
-        assert (
-            "bucket       in-progress"
-            in fgraph(["show", "F-0001"], checkout, record=False, **LANDING).out
-        )
+    def test_show_lists_the_feature_in_progress(
+        self, refused: Outcome, checkout: Path, origin: FakeGit
+    ) -> None:
+        assert "bucket       in-progress" in fgraph(["show", "F-0001"], checkout, origin).out
 
 
 def test_the_tag_at_the_close_of_a_feature_is_on_the_commit_of_the_landing(
-    tmp_path: Path, origin: Path
+    tmp_path: Path, origin: FakeGit
 ) -> None:
     checkout = ready(tmp_path, origin, FEATURE_CLOSE, ONE_STORY)
-    fgraph(LAND, checkout, record=False, **LANDING)
-    tagged = git(checkout, "for-each-ref", "--format=%(*objectname:short)", "refs/tags/v0.1.0")
-    assert tagged == git(checkout, "rev-parse", "--short", "main~1")
+    fgraph(LAND, checkout, origin)
+    assert origin.tags["v0.1.0"].sha == origin.at("main^").sha
 
 
 class TestAStoryWhoseGateFails:
     @pytest.fixture
-    def checkout(self, tmp_path: Path, origin: Path) -> Path:
+    def checkout(self, tmp_path: Path, origin: FakeGit) -> Path:
         return ready(tmp_path, origin, FEATURE_CLOSE, ONE_STORY, FAILING_GATE)
 
     @pytest.fixture
-    def before(self, checkout: Path, origin: Path) -> str:
-        return git(origin, "rev-parse", "main")
+    def before(self, checkout: Path, origin: FakeGit) -> str:
+        return origin.remote().heads["main"]
 
     @pytest.fixture
-    def refused(self, checkout: Path, before: str) -> Outcome:
-        return fgraph(LAND, checkout, record=False, **LANDING)
+    def refused(self, checkout: Path, before: str, origin: FakeGit) -> Outcome:
+        return fgraph(LAND, checkout, origin)
 
     def test_land_exits_with_two(self, refused: Outcome) -> None:
         assert refused.status == 2
 
-    def test_show_lists_the_story_in_progress(self, refused: Outcome, checkout: Path) -> None:
-        assert (
-            "bucket       in-progress"
-            in fgraph(["show", "S-0001"], checkout, record=False, **LANDING).out
-        )
+    def test_show_lists_the_story_in_progress(
+        self, refused: Outcome, checkout: Path, origin: FakeGit
+    ) -> None:
+        assert "bucket       in-progress" in fgraph(["show", "S-0001"], checkout, origin).out
 
-    def test_no_tag_is_made(self, refused: Outcome, checkout: Path) -> None:
-        assert git(checkout, "tag", "--list") == ""
+    def test_no_tag_is_made(self, refused: Outcome, checkout: Path, origin: FakeGit) -> None:
+        assert list(origin.tags) == []
 
     def test_main_of_the_origin_is_where_it_was(
-        self, refused: Outcome, before: str, origin: Path
+        self, refused: Outcome, before: str, origin: FakeGit
     ) -> None:
-        assert git(origin, "rev-parse", "main") == before
+        assert origin.remote().heads["main"] == before

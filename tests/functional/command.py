@@ -16,6 +16,7 @@ from flowgraph.record.lock import LockRecord
 from flowgraph.status.terminal import Height, Width
 from flowgraph.status.watch import Wait
 from flowgraph.store.store import OpenStore
+from tests.functional.fake_git import FakeGit
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 
@@ -93,6 +94,25 @@ def fgraph_on_git(
     given: Effects = {"open_git": open_git, "load_config": read_config}
     given.update(effects)
     return fgraph(argv, cwd, at, record=record, **given)
+
+
+def fgraph_on_fake(
+    argv: Sequence[str],
+    cwd: Path,
+    repo: FakeGit,
+    at: datetime = NOW,
+    *,
+    record: bool = True,
+    **effects: Unpack[Effects],
+) -> Outcome:
+    """Run the command in cwd at a time on the files of its record and the fake git of the test.
+
+    As fgraph_on_git, given open_git=repo.open_git, each replaced by the effect of that name
+    when one is given; no git process is started.
+    """
+    given: Effects = {"open_git": repo.open_git}
+    given.update(effects)
+    return fgraph_on_git(argv, cwd, at, record=record, **given)
 
 
 def runs(cwd: Path, *argvs: Sequence[str], **effects: Unpack[Effects]) -> Outcome:

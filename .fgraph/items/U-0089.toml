@@ -11,6 +11,12 @@ about = [
 complexity = "high"
 created = 2026-12-09 04:40:12+00:00
 started = 2026-12-09 06:30:50+00:00
+agent = "opus-u0089"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-09 06:32:53+00:00, task = "T-1255" },
+    { text = "red: exit 1", noted = 2026-12-09 06:38:11+00:00, task = "T-1256" },
+    { text = "red: exit 1", noted = 2026-12-09 06:43:31+00:00, task = "T-1257" },
+]
 depends_on = [
     "U-0088",
 ]
@@ -22,33 +28,47 @@ then = "every test passes and none starts a git process"
 
 [[tasks]]
 id = "T-1255"
-state = "backlog"
+state = "completed"
 title = "Convert tests/functional/test_land_merge.py from the real git to a fake of the port -> its 24 tests pass and start no git process"
 description = "Files: tests/functional/fake_git.py (new), tests/functional/command.py (adds fgraph_on_fake(argv, cwd, repo, at=NOW, *, record=True, **effects): fgraph_on_git with open_git=repo.open_git), tests/functional/test_land_merge.py (drops git(), IDENTITY and the environment fixture; keeps the test names test_the_one_parent_of_that_commit_is_the_commit_main_was_on and test_that_commit_holds_the_work_of_the_branch, asserting the parents and the tree of the fake's commit; its docstring says it runs on the fake, per F-0047#1). The fake imports GitError and MergeConflictError from src/flowgraph/development/git_command.py, never an adapter module. The draft of 2026-12-09 is /tmp/claude-1000/s/720943615259/scratchpad/u89/U-0089-sample.diff (fake of 412 lines): drop from it every rule no module of U-0089 reaches (conflicts by files, a push refused, checked_out_at with sha^); each comes back with the U-0090 module that needs it. Seen in the draft clone: before \"2 failed, 22 errors\", exit 1; after \"24 passed\", exit 0. No longer proved here: git's own squash, fast-forward and held merge, which tests/development/git/test_landing_git.py still proves."
 check = "d=$(mktemp -d) && printf \"#!/bin/sh\\ntouch %s/started\\nexit 1\\n\" \"$d\" > \"$d/git\" && chmod +x \"$d/git\" && PATH=\"$d:$PATH\" uv run pytest -q -p no:cacheprovider tests/functional/test_land_merge.py && test ! -e \"$d/started\""
 expected_output = "tests/functional/fake_git.py exists (FakeGit: commits holding whole trees and parents, worktrees as real folders, an optional in-memory origin, tags; open_git builds a WorkTree with its landing and release steps, kept to the docstrings of the port in src/flowgraph/development/commit.py and src/flowgraph/development/steps.py); tests/functional/command.py has fgraph_on_fake; tests/functional/test_land_merge.py imports neither subprocess nor fgraph_on_git, and its 24 tests pass with a git that fails on PATH and start none"
 created = 2026-12-09 05:32:12+00:00
+started = 2026-12-09 06:32:33+00:00
+completed = 2026-12-09 06:37:49+00:00
+commit = "f8d75ebc2598f326ce04644ac8dbd972e8e8b7d2"
 
 [[tasks]]
 id = "T-1256"
-state = "backlog"
+state = "completed"
 title = "Convert six test modules from the real git to the fake git -> their 91 tests pass and start no git process"
 description = "Files: tests/functional/test_watch_worktree.py, tests/functional/test_start_next_branch.py, tests/functional/test_remove_started_work_item.py, tests/functional/test_about_deleted_file.py, tests/functional/test_land_work_item.py, tests/functional/test_status_review.py, each with its docstring's \"never a faked git\" replaced per F-0047#1; tests/functional/fake_git.py only where one of them needs a step it lacks. After the Task that adds the fake. Seen in the draft: before \"1 failed, 1 passed, 89 errors\", exit 1; after \"91 passed\". Changes of meaning, per the draft: test_remove_started_work_item asserts the fake's find_worktree in place of git's \"+ BRANCH\" mark; test_about_deleted_file's refusals of a pattern and a directory hold by construction (proved by tests/development/commit/test_touched_path.py); test_land_work_item no longer proves work_tree_of under GIT_CEILING_DIRECTORIES."
 check = "d=$(mktemp -d) && printf \"#!/bin/sh\\ntouch %s/started\\nexit 1\\n\" \"$d\" > \"$d/git\" && chmod +x \"$d/git\" && PATH=\"$d:$PATH\" uv run pytest -q -p no:cacheprovider tests/functional/test_watch_worktree.py tests/functional/test_start_next_branch.py tests/functional/test_remove_started_work_item.py tests/functional/test_about_deleted_file.py tests/functional/test_land_work_item.py tests/functional/test_status_review.py && test ! -e \"$d/started\""
 expected_output = "tests/functional/test_watch_worktree.py, tests/functional/test_start_next_branch.py, tests/functional/test_remove_started_work_item.py, tests/functional/test_about_deleted_file.py, tests/functional/test_land_work_item.py and tests/functional/test_status_review.py import neither subprocess nor fgraph_on_git; their 91 tests pass with a git that fails on PATH and start none"
 created = 2026-12-09 05:32:15+00:00
+started = 2026-12-09 06:37:55+00:00
+completed = 2026-12-09 06:42:18+00:00
+commit = "66e20e214a6aecbaf4ac10de90e67408597bb52e"
 
 [[tasks]]
 id = "T-1257"
-state = "backlog"
+state = "completed"
 title = "Convert test_land_delivered, test_land_pull_request and test_hand to the fake git -> the ten modules pass and start no git process"
 description = "Files: tests/functional/test_land_delivered.py (the fake's track(\"main\") replaces the bare origin; run_gate stays the real shell, not git), tests/functional/test_land_pull_request.py (the fake's merge_on_origin and pull replace the host clone; governed by U-0060#5, whose watch can no longer be met on the fake: say so in the hand-back), tests/functional/test_hand.py, tests/functional/fake_git.py (gains the sync steps U-0088 injects -- tracked_changes, holds_branch, merge_branch -- kept to their docstrings). Needs U-0088 landed: before it, test_hand's sync test still starts git diff (draft: \"1 failed, 155 passed\"). Not proved here any more: an annotated tag object (tests/development/git/test_tag_git.py) and that push_beside sets no upstream (tests/development/git/test_pull_git.py)."
 check = "d=$(mktemp -d) && printf \"#!/bin/sh\\ntouch %s/started\\nexit 1\\n\" \"$d\" > \"$d/git\" && chmod +x \"$d/git\" && PATH=\"$d:$PATH\" uv run pytest -q -p no:cacheprovider tests/functional/test_land_merge.py tests/functional/test_watch_worktree.py tests/functional/test_start_next_branch.py tests/functional/test_remove_started_work_item.py tests/functional/test_about_deleted_file.py tests/functional/test_land_work_item.py tests/functional/test_status_review.py tests/functional/test_land_delivered.py tests/functional/test_land_pull_request.py tests/functional/test_hand.py && test ! -e \"$d/started\""
 expected_output = "tests/functional/test_land_delivered.py, tests/functional/test_land_pull_request.py and tests/functional/test_hand.py start no git; the fake serves the sync steps U-0088 injects; the ten modules of U-0089 pass, 156 tests, with a git that fails on PATH and start none"
 created = 2026-12-09 05:32:19+00:00
+started = 2026-12-09 06:42:28+00:00
+completed = 2026-12-09 07:04:55+00:00
+commit = "4db85589414bb8f48d6180dcd561af29da3c23c1"
 
 [[knowledge]]
 kind = "finding"
 text = "U-0060#5 governs tests/functional/test_land_pull_request.py and asks to watch for a FileNotFoundError at setup under load; on the fake git (T-1257) its fixture starts no git, so that watch can no longer be met there. Once U-0089 lands, the coordinator settles U-0060#5 with the developer: superseded by a line that says so, or kept for a test still on real git."
 noted = 2026-12-09 05:34:20+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "From the lane opus-u0089, 2026-12-09: tests/functional/fake_git.py keeps only the rules a test of the ten modules reaches, found by coverage of the draft over them; dropped: checked_out_at (and sha^), a push refused, upstream of a branch that tracks nothing, a tag already there, tagged_at refused, a merge already held, nothing to commit, a worktree or branch already there, fast_forward refused, remove_worktree on a change, delete_branch on a checked-out or unmerged branch, and merge_branch's conflict. Each comes back with the U-0090 or U-0091 module that needs it. The conflict of merge by files is kept, against T-1255's description: test_remove_started_work_item reaches it."
+noted = 2026-12-09 07:07:40+00:00

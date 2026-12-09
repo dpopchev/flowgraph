@@ -4,20 +4,20 @@ The record turns the development on and holds S-0001 started with its one Task c
 S-0002 started with one Task completed and one in Backlog, each Task completed in the worktree of
 its branch. Status and watch mark `@` the line of the first, not that of the second, and the JSON
 lists the first under `ready_for_review`. With the development off the same mark is shown. Run
-end to end through `run` on a real git repository in a temporary directory, never a faked git;
-the identity of its commits comes from the environment and no git config is read.
+end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
+process is started (F-0047#1).
 """
 
 import json
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -28,12 +28,11 @@ CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 DEVELOPMENT_ON = "[development]\nenabled = true\n"
 READY = "@ S-0001  1/1 T  title 1"
 NOT_READY = "  S-0002  1/2 T  title 2"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
+
+
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
+    """Run the command in cwd on the repository of the test, its checks unrun."""
+    return fgraph_on_fake(argv, cwd, repo, **UNCHECKED)
 
 
 def story(number: int) -> list[str]:
@@ -47,80 +46,63 @@ def task(parent: str, *, checked: bool = True) -> list[str]:
     return ["add", "task", "a task title", "--parent", parent, "--output", "work.txt", *check]
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
-
-
 def worktree_of(started: Outcome) -> Path:
     """The path of the worktree a start printed, on its last line after `in `."""
     return Path(started.out.splitlines()[-1].rpartition(" in ")[2])
 
 
-def complete_in(worktree: Path, task_id: str) -> None:
+def complete_in(repo: FakeGit, worktree: Path, task_id: str) -> None:
     """Start the Task in the worktree, commit a file there and complete the Task at that commit."""
-    fgraph(["start", task_id], worktree, **UNCHECKED)
+    fgraph(["start", task_id], worktree, repo)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
-    git(worktree, "add", "work.txt")
-    git(worktree, "commit", "--quiet", "--message", f"feat: do {task_id}")
-    fgraph(
-        ["complete", task_id, "--commit", git(worktree, "rev-parse", "HEAD")], worktree, **UNCHECKED
-    )
+    done = repo.commit_all(worktree, f"feat: do {task_id}", "work.txt")
+    fgraph(["complete", task_id, "--commit", done], worktree, repo)
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at project."""
+    return FakeGit(tmp_path / "project")
 
 
-def init(tmp_path: Path, config: str | None) -> Path:
-    """A git repository of main holding the config.toml given, none when config is None."""
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
+def init(repo: FakeGit, config: str | None) -> Path:
+    """The checkout of main holding the config.toml given, none when config is None."""
+    path = repo.checkout
     (path / ".fgraph").mkdir()
     (path / ".fgraph" / "keep").touch()
     if config is not None:
         (path / ".fgraph" / "config.toml").write_text(config, encoding="utf-8")
-    git(path, "add", ".fgraph")
-    git(path, "commit", "--quiet", "--message", "chore: start the record")
+    repo.commit_all(path, "chore: start the record")
     return path
 
 
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
+def checkout(repo: FakeGit) -> Path:
     """The checkout of main under the development, S-0001 ready for review and S-0002 not."""
-    path = init(tmp_path, DEVELOPMENT_ON)
+    path = init(repo, DEVELOPMENT_ON)
     for argv in (story(1), story(2), task("S-0001"), task("S-0002"), task("S-0002")):
-        fgraph(argv, path, **UNCHECKED)
-    first = fgraph(["start", "S-0001", "--slug", "first"], path, **UNCHECKED)
-    second = fgraph(["start", "S-0002", "--slug", "second"], path, **UNCHECKED)
-    complete_in(worktree_of(first), "T-0001")
-    complete_in(worktree_of(second), "T-0002")
+        fgraph(argv, path, repo)
+    first = fgraph(["start", "S-0001", "--slug", "first"], path, repo)
+    second = fgraph(["start", "S-0002", "--slug", "second"], path, repo)
+    complete_in(repo, worktree_of(first), "T-0001")
+    complete_in(repo, worktree_of(second), "T-0002")
     return path
 
 
 @pytest.fixture
-def checkout_off(tmp_path: Path) -> Path:
+def checkout_off(repo: FakeGit) -> Path:
     """The checkout of main without a config.toml, S-0001 started with its Task completed."""
-    path = init(tmp_path, None)
+    path = init(repo, None)
     for argv in (story(1), task("S-0001", checked=False), ["start", "S-0001"], ["start", "T-0001"]):
-        fgraph(argv, path, **UNCHECKED)
-    fgraph(["complete", "T-0001", "--commit", "abc1234"], path, **UNCHECKED)
+        fgraph(argv, path, repo)
+    fgraph(["complete", "T-0001", "--commit", "abc1234"], path, repo)
     return path
 
 
 class TestStatusAsText:
     @pytest.fixture
-    def printed(self, checkout: Path) -> Outcome:
-        return fgraph(["status"], checkout, **UNCHECKED)
+    def printed(self, checkout: Path, repo: FakeGit) -> Outcome:
+        return fgraph(["status"], checkout, repo)
 
     def test_status_exits_with_zero(self, printed: Outcome) -> None:
         assert printed.status == 0
@@ -134,8 +116,8 @@ class TestStatusAsText:
 
 class TestStatusAsJson:
     @pytest.fixture
-    def printed(self, checkout: Path) -> Outcome:
-        return fgraph(["status", "--format", "json"], checkout, **UNCHECKED)
+    def printed(self, checkout: Path, repo: FakeGit) -> Outcome:
+        return fgraph(["status", "--format", "json"], checkout, repo)
 
     @pytest.fixture
     def document(self, printed: Outcome) -> dict[str, Any]:
@@ -157,8 +139,8 @@ class TestStatusAsJson:
 
 class TestWatchOneFrame:
     @pytest.fixture
-    def watched(self, checkout: Path) -> Outcome:
-        return fgraph(["watch", "--count", "1"], checkout, **UNCHECKED)
+    def watched(self, checkout: Path, repo: FakeGit) -> Outcome:
+        return fgraph(["watch", "--count", "1"], checkout, repo)
 
     def test_watch_exits_with_zero(self, watched: Outcome) -> None:
         assert watched.status == 0
@@ -169,8 +151,8 @@ class TestWatchOneFrame:
 
 class TestStatusWithTheDevelopmentOff:
     @pytest.fixture
-    def printed(self, checkout_off: Path) -> Outcome:
-        return fgraph(["status"], checkout_off, **UNCHECKED)
+    def printed(self, checkout_off: Path, repo: FakeGit) -> Outcome:
+        return fgraph(["status"], checkout_off, repo)
 
     def test_status_exits_with_zero(self, printed: Outcome) -> None:
         assert printed.status == 0

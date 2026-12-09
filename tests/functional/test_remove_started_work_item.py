@@ -2,21 +2,19 @@
 
 With the development on, `fgraph remove` of a started Story, run on main, lists it under Removed
 with its reason, removes its Tasks that were not completed with it and counts it no more under
-development.parallel. Run end to end through `run` on a real git repository in a temporary
-directory, never a faked git; the identity of its commits comes from the environment and no git
-config is read.
+development.parallel. Run end to end through `run` on the fake of the port of git,
+tests/functional/fake_git.py; no git process is started (F-0047#1).
 """
 
 import json
-import subprocess
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -42,57 +40,38 @@ REMOVE = ["remove", "S-0001", "--reason", "pivoted"]
 BRANCH = "wi/S-0001-raise-the-stories-fgraph"
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 STORY_FILE = ".fgraph/items/S-0001.toml"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
+    """Run the command in cwd on the repository of the test, its checks unrun."""
+    return fgraph_on_fake(argv, cwd, repo, **UNCHECKED)
 
 
-def turn_development_on(checkout: Path) -> None:
-    """Commit the development on, one work item at once, as the config.toml of the record."""
-    record = checkout / ".fgraph"
-    record.mkdir()
-    (record / "config.toml").write_text(
+def new_checkout(path: Path, *argvs: Sequence[str]) -> FakeGit:
+    """A repository whose checkout of main at path has the development on, one work item at once,
+    as the config.toml of the record, each command run in it in turn."""
+    repo = FakeGit(path)
+    (path / ".fgraph").mkdir()
+    (path / ".fgraph" / "config.toml").write_text(
         "[development]\nenabled = true\nparallel = 1\n", encoding="utf-8"
     )
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
-
-
-def new_checkout(path: Path, *argvs: Sequence[str]) -> Path:
-    """A checkout of main at path with the development on, each command run in it in turn."""
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
-    turn_development_on(path)
+    repo.commit_all(path, "chore: turn the development on")
     for argv in argvs:
-        fgraph(argv, path, **UNCHECKED)
-    return path
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+        fgraph(argv, path, repo)
+    return repo
 
 
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
-    """The checkout of main: S-0001 with three Tasks started on its branch, S-0002 in Backlog."""
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository: S-0001 with three Tasks started on its branch, S-0002 in Backlog."""
     added = (ADD_STORY, *[task("S-0001")] * 3, ADD_OTHER, task("S-0002"), ["start", "S-0001"])
     return new_checkout(tmp_path / "project", *added)
+
+
+@pytest.fixture
+def checkout(repo: FakeGit) -> Path:
+    """The checkout of main of the repository."""
+    return repo.checkout
 
 
 @pytest.fixture
@@ -102,12 +81,12 @@ def worktree(checkout: Path, tmp_path: Path) -> Path:
 
 
 @pytest.fixture
-def worked(worktree: Path) -> str:
+def worked(worktree: Path, repo: FakeGit) -> str:
     """T-0001 completed at the head of the worktree and T-0002 started there: that commit."""
-    fgraph(["start", "T-0001"], worktree, **UNCHECKED)
-    commit = git(worktree, "rev-parse", "HEAD")
-    fgraph(["complete", "T-0001", "--commit", commit], worktree, **UNCHECKED)
-    fgraph(["start", "T-0002"], worktree, **UNCHECKED)
+    fgraph(["start", "T-0001"], worktree, repo)
+    commit = repo.head(worktree).sha
+    fgraph(["complete", "T-0001", "--commit", commit], worktree, repo)
+    fgraph(["start", "T-0002"], worktree, repo)
     return commit
 
 
@@ -119,8 +98,8 @@ def task_facts(show: str) -> list[str]:
 
 class TestAStartedStoryRemovedOnMain:
     @pytest.fixture
-    def removed(self, worked: str, checkout: Path) -> Outcome:
-        return fgraph(REMOVE, checkout, **UNCHECKED)
+    def removed(self, worked: str, checkout: Path, repo: FakeGit) -> Outcome:
+        return fgraph(REMOVE, checkout, repo)
 
     def test_remove_exits_with_zero(self, removed: Outcome) -> None:
         assert removed.status == 0
@@ -132,16 +111,18 @@ class TestAStartedStoryRemovedOnMain:
         )
 
     def test_the_branch_and_its_worktree_are_left(
-        self, removed: Outcome, checkout: Path, worktree: Path
+        self, removed: Outcome, checkout: Path, worktree: Path, repo: FakeGit
     ) -> None:
-        assert (
-            removed.status,
-            git(checkout, "branch", "--list", BRANCH),
-            worktree.is_dir(),
-        ) == (0, f"+ {BRANCH}", True)
+        assert (removed.status, repo.find_worktree(BRANCH), worktree.is_dir()) == (
+            0,
+            worktree,
+            True,
+        )
 
-    def test_status_on_main_lists_it_under_removed(self, removed: Outcome, checkout: Path) -> None:
-        assert fgraph(["status"], checkout, **UNCHECKED).out == (
+    def test_status_on_main_lists_it_under_removed(
+        self, removed: Outcome, checkout: Path, repo: FakeGit
+    ) -> None:
+        assert fgraph(["status"], checkout, repo).out == (
             "Backlog (1)\n"
             "  S-0002  [1 T]  another title\n"
             "In Progress (0)\n"
@@ -151,31 +132,33 @@ class TestAStartedStoryRemovedOnMain:
             "  pivoted\n"
         )
 
-    def test_show_names_the_bucket_and_the_reason(self, removed: Outcome, checkout: Path) -> None:
-        assert fgraph(["show", "S-0001"], checkout, **UNCHECKED).out.splitlines()[1:3] == [
+    def test_show_names_the_bucket_and_the_reason(
+        self, removed: Outcome, checkout: Path, repo: FakeGit
+    ) -> None:
+        assert fgraph(["show", "S-0001"], checkout, repo).out.splitlines()[1:3] == [
             "  bucket       removed",
             "  reason       pivoted",
         ]
 
     def test_show_keeps_the_completed_task_and_removes_the_others(
-        self, removed: Outcome, worked: str, checkout: Path
+        self, removed: Outcome, worked: str, checkout: Path, repo: FakeGit
     ) -> None:
-        show = fgraph(["show", "S-0001"], checkout, **UNCHECKED).out
+        show = fgraph(["show", "S-0001"], checkout, repo).out
         assert task_facts(show) == ["completed", worked, "removed", "pivoted", "removed", "pivoted"]
 
     def test_the_remove_is_one_commit_of_main_holding_its_file_alone(
-        self, removed: Outcome, checkout: Path
+        self, removed: Outcome, checkout: Path, repo: FakeGit
     ) -> None:
         assert (
-            git(checkout, "log", "-1", "--format=%s"),
-            git(checkout, "show", "--name-only", "--format=", "HEAD"),
-            git(checkout, "status", "--porcelain"),
-        ) == ("chore: remove S-0001 in the record", STORY_FILE, "")
+            repo.at("main").message,
+            repo.changed_files("main"),
+            repo.uncommitted(checkout),
+        ) == ("chore: remove S-0001 in the record", [STORY_FILE], [])
 
     def test_status_json_holds_it_removed_with_its_task_states(
-        self, removed: Outcome, checkout: Path
+        self, removed: Outcome, checkout: Path, repo: FakeGit
     ) -> None:
-        document = json.loads(fgraph(["status", "--format", "json"], checkout, **UNCHECKED).out)
+        document = json.loads(fgraph(["status", "--format", "json"], checkout, repo).out)
         items = [item for bucket in document["buckets"] for item in bucket["items"]]
         item = next(item for item in items if item["id"] == "S-0001")
         assert (item["state"], item["reason"], [task["state"] for task in item["tasks"]]) == (
@@ -184,20 +167,24 @@ class TestAStartedStoryRemovedOnMain:
             ["completed", "removed", "removed"],
         )
 
-    def test_another_story_starts_after_it(self, removed: Outcome, checkout: Path) -> None:
-        outcome = fgraph(["start", "S-0002"], checkout, **UNCHECKED)
+    def test_another_story_starts_after_it(
+        self, removed: Outcome, checkout: Path, repo: FakeGit
+    ) -> None:
+        outcome = fgraph(["start", "S-0002"], checkout, repo)
         assert (outcome.status, outcome.out.splitlines()[:1]) == (0, ["started S-0002"])
 
     def test_its_landing_is_refused_and_main_is_unmoved(
-        self, removed: Outcome, checkout: Path
+        self, removed: Outcome, checkout: Path, repo: FakeGit
     ) -> None:
-        head = git(checkout, "rev-parse", "HEAD")
-        outcome = fgraph(["land", "S-0001", "--message", "m"], checkout, **UNCHECKED)
-        assert (removed.status, outcome.status, git(checkout, "rev-parse", "HEAD")) == (0, 2, head)
+        head = repo.heads["main"]
+        outcome = fgraph(["land", "S-0001", "--message", "m"], checkout, repo)
+        assert (removed.status, outcome.status, repo.heads["main"]) == (0, 2, head)
 
 
-def test_a_start_beside_it_is_refused_under_development_parallel(checkout: Path) -> None:
-    outcome = fgraph(["start", "S-0002"], checkout, **UNCHECKED)
+def test_a_start_beside_it_is_refused_under_development_parallel(
+    checkout: Path, repo: FakeGit
+) -> None:
+    outcome = fgraph(["start", "S-0002"], checkout, repo)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
         ["fgraph: error: S-0002 cannot start: development.parallel = 1, started already: S-0001"],
@@ -205,24 +192,24 @@ def test_a_start_beside_it_is_refused_under_development_parallel(checkout: Path)
 
 
 def test_a_story_removed_right_after_its_start_loses_its_branch_and_worktree(
-    checkout: Path, worktree: Path
+    checkout: Path, worktree: Path, repo: FakeGit
 ) -> None:
-    outcome = fgraph(REMOVE, checkout, **UNCHECKED)
+    outcome = fgraph(REMOVE, checkout, repo)
     assert (
         outcome.out,
-        git(checkout, "branch", "--list", BRANCH),
+        BRANCH in repo.heads,
         worktree.is_dir(),
-    ) == (f"removed S-0001\nremoved branch {BRANCH} in {worktree}\n", "", False)
+    ) == (f"removed S-0001\nremoved branch {BRANCH} in {worktree}\n", False, False)
 
 
-def test_a_blocked_story_is_removed(checkout: Path, worktree: Path) -> None:
+def test_a_blocked_story_is_removed(checkout: Path, worktree: Path, repo: FakeGit) -> None:
     fgraph(
         ["block", "S-0001", "--reason", "no key", "--waiting-on", "developer"],
         worktree,
-        **UNCHECKED,
+        repo,
     )
-    outcome = fgraph(REMOVE, checkout, **UNCHECKED)
-    show = fgraph(["show", "S-0001"], checkout, **UNCHECKED).out.splitlines()
+    outcome = fgraph(REMOVE, checkout, repo)
+    show = fgraph(["show", "S-0001"], checkout, repo).out.splitlines()
     assert (outcome.status, show[1:3], [line for line in show if "waiting on" in line]) == (
         0,
         ["  bucket       removed", "  reason       pivoted"],
@@ -231,23 +218,20 @@ def test_a_blocked_story_is_removed(checkout: Path, worktree: Path) -> None:
 
 
 def test_a_story_superseded_by_another_names_it_on_itself_and_its_tasks(
-    worked: str, checkout: Path
+    worked: str, checkout: Path, repo: FakeGit
 ) -> None:
-    fgraph(["remove", "S-0001", "--superseded-by", "S-0002"], checkout, **UNCHECKED)
-    of_t2 = (
-        fgraph(["show", "S-0001"], checkout, **UNCHECKED).out.split("T-0002")[1].split("T-0003")[0]
-    )
+    fgraph(["remove", "S-0001", "--superseded-by", "S-0002"], checkout, repo)
+    of_t2 = fgraph(["show", "S-0001"], checkout, repo).out.split("T-0002")[1].split("T-0003")[0]
     assert (
-        f"  S-0001  {TITLE}\n  superseded by S-0002\n"
-        in fgraph(["status"], checkout, **UNCHECKED).out,
+        f"  S-0001  {TITLE}\n  superseded by S-0002\n" in fgraph(["status"], checkout, repo).out,
         "    reason           superseded by S-0002" in of_t2,
     ) == (True, True)
 
 
 def test_a_remove_run_in_the_worktree_is_refused_naming_main(
-    checkout: Path, worktree: Path
+    checkout: Path, worktree: Path, repo: FakeGit
 ) -> None:
-    outcome = fgraph(REMOVE, worktree, **UNCHECKED)
+    outcome = fgraph(REMOVE, worktree, repo)
     assert (outcome.status, outcome.err.splitlines()[-1]) == (
         2,
         f"fgraph: error: S-0001 is removed on main, in {checkout}: {worktree} is on {BRANCH}",
@@ -257,11 +241,12 @@ def test_a_remove_run_in_the_worktree_is_refused_naming_main(
 def test_under_a_started_feature_no_next_work_item_starts(tmp_path: Path) -> None:
     under = ("--parent", "F-0001")
     added = (ADD_FEATURE, [*ADD_STORY, *under], task("S-0001"), [*ADD_OTHER, *under])
-    feature = new_checkout(tmp_path / "feature", *added, task("S-0002"), ["start", "F-0001"])
-    outcome = fgraph(REMOVE, feature, **UNCHECKED)
+    other = new_checkout(tmp_path / "feature", *added, task("S-0002"), ["start", "F-0001"])
+    feature = other.checkout
+    outcome = fgraph(REMOVE, feature, other)
     assert (
         outcome.out.splitlines()[:1],
         [line for line in outcome.out.splitlines() if line.startswith("started")],
-        fgraph(["show", "S-0002"], feature, **UNCHECKED).out.splitlines()[1],
-        fgraph(["show", "F-0001"], feature, **UNCHECKED).out.splitlines()[1],
+        fgraph(["show", "S-0002"], feature, other).out.splitlines()[1],
+        fgraph(["show", "F-0001"], feature, other).out.splitlines()[1],
     ) == (["removed S-0001"], [], "  bucket       backlog", "  bucket       in-progress")

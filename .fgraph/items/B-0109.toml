@@ -43,3 +43,17 @@ about = [
     "delivery",
     "release",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Settles B-0109#3, decided by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-b0109: fgraph show reads tagged from git alone (_first_tag of src/flowgraph/across/done_item.py), and the record keeps nothing per release today. The install a release ran is kept in .fgraph/releases/TAG.toml (install = \"COMMAND\"), written on a pass alone and committed on main after the tag as \"fgraph: note the install of TAG\", pushed under delivery.push; one file per tag as terms/NAME.toml is per term. Not an annotated tag (made before the install, never moved) nor a git note (not pushed by default, outside the record). fgraph show reads installed yes when the item holds the progress line of a landing or the first v* tag holding its commit has its file. No back-fill: the releases made before keep no file, and their items stay installed no. done_of takes the new reader with a default of none found, so its present callers stand."
+noted = 2026-12-09 22:21:49+00:00
+mark = "standing"
+about = [
+    "delivery",
+    "release",
+    "record",
+]
+supersedes = [
+    "B-0109#3",
+]

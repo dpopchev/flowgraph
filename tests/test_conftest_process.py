@@ -16,17 +16,34 @@ STARTS_FGRAPH = (
 )
 
 
+AS_METHOD = (
+    "import subprocess, sys\n\n"
+    "class TestTwoStartsAtOneTimeAsProcesses:\n"
+    "    def test_it(self):\n"
+    '        done = subprocess.run([sys.executable, "-m", "flowgraph.cli", "--version"],'
+    " capture_output=True)\n"
+    "        assert done.returncode == 0\n"
+)
+QUICKSTART = "tests/functional/test_quickstart.py"
+RACE = "tests/functional/test_starts_at_one_time.py"
+
+
 def session(
-    pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch, guarded: bool
+    pytester: pytest.Pytester,
+    monkeypatch: pytest.MonkeyPatch,
+    guarded: bool,
+    module: str = "test_sample.py",
+    source: str = STARTS_FGRAPH,
 ) -> pytest.RunResult:
-    """Run the throwaway test that starts fgraph, with the guard on or off."""
+    """Run the throwaway test that starts fgraph, with the guard on or off, in the module given."""
     if guarded:
         monkeypatch.setenv("FGRAPH_NO_PROCESS", "1")
     else:
         monkeypatch.delenv("FGRAPH_NO_PROCESS", raising=False)
     pytester.makeini("[pytest]\n")
     pytester.makeconftest(CONFTEST)
-    pytester.makepyfile(test_sample=STARTS_FGRAPH)
+    (pytester.path / module).parent.mkdir(parents=True, exist_ok=True)
+    (pytester.path / module).write_text(source, encoding="utf-8")
     return pytester.runpytest_subprocess()
 
 
@@ -47,3 +64,21 @@ def test_the_same_test_passes_without_the_variable(
     pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     assert session(pytester, monkeypatch, guarded=False).ret == 0
+
+
+def test_a_listed_module_may_start_fgraph_under_the_variable(
+    pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    assert session(pytester, monkeypatch, guarded=True, module=QUICKSTART).ret == 0
+
+
+def test_a_listed_class_may_start_fgraph_under_the_variable(
+    pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    assert session(pytester, monkeypatch, guarded=True, module=RACE, source=AS_METHOD).ret == 0
+
+
+def test_a_test_beside_the_listed_class_may_not(
+    pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    assert session(pytester, monkeypatch, guarded=True, module=RACE).ret == 1

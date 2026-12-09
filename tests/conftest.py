@@ -149,11 +149,38 @@ def starts_fgraph(argv: object) -> bool:
     return False
 
 
+# The tests that may start fgraph as a process (U-0091#2), by module or by `module::Class`: the
+# pages of the docs, the race of two starts at one time on real git (B-0036), and the pipe of fgraph
+# watch. tests/mcp/stdio/test_protocol_streams.py starts `python -c`, not fgraph, so it is no entry.
+PROCESS_TESTS = (
+    "tests/functional/test_quickstart.py",
+    "tests/functional/test_agents.py",
+    "tests/functional/test_starts_at_one_time.py::TestTwoStartsAtOneTimeAsProcesses",
+    "tests/status/watch/test_pipe.py",
+)
+
+
+def may_start_fgraph(nodeid: str, listed: Iterable[str] = PROCESS_TESTS) -> bool:
+    """Whether the test of that node id is, or lies inside, an entry of the list.
+
+    >>> may_start_fgraph("tests/status/watch/test_pipe.py::test_it")
+    True
+    >>> may_start_fgraph("tests/functional/test_starts_at_one_time.py::test_other")
+    False
+    """
+    return any(nodeid == entry or nodeid.startswith(f"{entry}::") for entry in listed)
+
+
+def running_test() -> str:
+    """The node id of the test pytest is running, in setup, call or teardown; empty outside one."""
+    return os.environ.get("PYTEST_CURRENT_TEST", "").rpartition(" (")[0]
+
+
 @pytest.fixture(scope="session", autouse=True)
 def _no_fgraph_process() -> Iterator[None]:
     """With FGRAPH_NO_PROCESS set, fail a test that starts fgraph as a process, naming the command.
 
-    A test drives fgraph in process; the process tests U-0091#2 keeps are the only exceptions.
+    A test drives fgraph in process; the tests of PROCESS_TESTS (U-0091#2) are the only exceptions.
     """
     if not os.environ.get("FGRAPH_NO_PROCESS"):
         yield
@@ -161,7 +188,7 @@ def _no_fgraph_process() -> Iterator[None]:
     original = subprocess.Popen.__init__
 
     def guarded(self: subprocess.Popen[Any], args: Any, *rest: Any, **named: Any) -> None:
-        if starts_fgraph(args):
+        if starts_fgraph(args) and not may_start_fgraph(running_test()):
             raise AssertionError(f"a test started fgraph as a process: {args!r}")
         original(self, args, *rest, **named)
 

@@ -18,13 +18,15 @@ then = "fgraph about gadget lists what fgraph about widget listed, and widget is
 
 [[tasks]]
 id = "T-1347"
-state = "started"
+state = "completed"
 title = "Add the rename of a term, every item, line and relation following -> rename_term_item in src/flowgraph/across/term_rename.py"
 description = "Changes src/flowgraph/across/term_rename.py (new, about 110 lines; the started-item scan in src/flowgraph/across/term_rename_scan.py if it nears 250), tests/across/test_term_rename.py (new: each part of the output and each refusal with nothing saved), src/flowgraph/parser/refusals.py (TermAboutStartedError in the tuple of exit 2). The one commit comes from the journal of open_files in src/flowgraph/store/store.py, as src/flowgraph/across/term_remove.py does. Decided by S-0242#1, #2; drafted by drafter sonnet-s0242 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/across/test_term_rename.py"
 expected_output = "rename_term_item(old, new, beside, store) saves NEW with the meaning, day and relations of OLD, rewrites OLD to NEW in is_a and part_of of every other term and in the about of every work item, Feature and knowledge line in any state, deletes OLD, and returns Written(\"renamed OLD to NEW\\n\", \"fgraph: rename term OLD to NEW in the record\"); refused before the first save, nothing written: OLD missing (TermNotFoundError), OLD or NEW a term of the process (ProcessTermError), NEW held (TermExistsError), NEW ill-spelled (TermError), a started or blocked work item or Feature about OLD or with a knowledge line about it (TermAboutStartedError, exit 2 through src/flowgraph/parser/refusals.py)"
 created = 2026-12-09 22:20:30+00:00
 started = 2026-12-09 22:38:20+00:00
+completed = 2026-12-09 22:40:54+00:00
+commit = "82c065dc3f28194ba601bc8a670a4d88b96ba0bd"
 
 [[tasks]]
 id = "T-1348"

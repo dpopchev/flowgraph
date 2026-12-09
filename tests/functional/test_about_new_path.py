@@ -1,58 +1,40 @@
 """The criterion of B-0100: fgraph about of a path with a slash no commit knows answers as a file.
 
-Run end to end through `run` on a record in a real git repository in a temporary directory, never
-a faked git; the identity of its commits comes from the environment and no git config is read.
+Run end to end through `run` on a record in the fake of the port of git,
+tests/functional/fake_git.py; no git process is started (F-0047#1).
 """
 
 import json
-import subprocess
 from pathlib import Path
 
 import pytest
 
-from tests.functional.command import Outcome, fgraph_on_git
+from tests.functional.command import Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 NEW = "src/pkgx/other.py"
 
 
-def git(cwd: Path, *args: str) -> None:
-    """Run the git command in cwd; fails the test on a non-zero exit."""
-    subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
 
 
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
-    """A git repository with one commit of a file no record item knows, NEW not among them."""
-    git(tmp_path, "init", "--quiet", "--initial-branch", "main")
-    (tmp_path / "README.md").write_text("a readme\n", encoding="utf-8")
-    git(tmp_path, "add", "README.md")
-    git(tmp_path, "commit", "--quiet", "--message", "docs: a readme")
-    return tmp_path
+def checkout(repo: FakeGit) -> Path:
+    """A repository with one commit of a file no record item knows, NEW not among them."""
+    (repo.checkout / "README.md").write_text("a readme\n", encoding="utf-8")
+    repo.commit_all(repo.checkout, "docs: a readme", "README.md")
+    return repo.checkout
 
 
 class TestAPathWithASlashNoCommitKnows:
     @pytest.fixture
-    def about(self, checkout: Path) -> Outcome:
-        return fgraph_on_git(["about", NEW], checkout)
+    def about(self, checkout: Path, repo: FakeGit) -> Outcome:
+        return fgraph_on_fake(["about", NEW], checkout, repo)
 
     def test_about_exits_with_zero(self, about: Outcome) -> None:
         assert about.status == 0
@@ -63,8 +45,8 @@ class TestAPathWithASlashNoCommitKnows:
 
 class TestAPathWithASlashNoCommitKnowsAsJson:
     @pytest.fixture
-    def about(self, checkout: Path) -> Outcome:
-        return fgraph_on_git(["about", NEW, "--format", "json"], checkout)
+    def about(self, checkout: Path, repo: FakeGit) -> Outcome:
+        return fgraph_on_fake(["about", NEW, "--format", "json"], checkout, repo)
 
     def test_about_lists_no_commit_touching_it(self, about: Outcome) -> None:
         assert json.loads(about.out)["touched_by"] == []
@@ -72,9 +54,9 @@ class TestAPathWithASlashNoCommitKnowsAsJson:
 
 class TestADirectoryWithASlashRefused:
     @pytest.fixture
-    def about(self, checkout: Path) -> Outcome:
+    def about(self, checkout: Path, repo: FakeGit) -> Outcome:
         (checkout / "src" / "pkgx").mkdir(parents=True)
-        return fgraph_on_git(["about", "src/pkgx"], checkout)
+        return fgraph_on_fake(["about", "src/pkgx"], checkout, repo)
 
     def test_about_exits_with_two(self, about: Outcome) -> None:
         assert about.status == 2
@@ -82,8 +64,8 @@ class TestADirectoryWithASlashRefused:
 
 class TestAPatternWithASlashRefused:
     @pytest.fixture
-    def about(self, checkout: Path) -> Outcome:
-        return fgraph_on_git(["about", "src/*.py"], checkout)
+    def about(self, checkout: Path, repo: FakeGit) -> Outcome:
+        return fgraph_on_fake(["about", "src/*.py"], checkout, repo)
 
     def test_about_exits_with_two(self, about: Outcome) -> None:
         assert about.status == 2

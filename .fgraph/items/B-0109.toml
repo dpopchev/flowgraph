@@ -34,6 +34,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/development/release/test_rel
 expected_output = "after a passing install, fgraph release writes .fgraph/releases/TAG.toml and commits it as \"fgraph: note the install of TAG\", pushing main under delivery.push (a refused push raises GitError saying the note is committed and main is not pushed); a failing or unset install writes nothing; docs/reference.md and docs/domain-model.md say so"
 created = 2026-12-09 22:21:52+00:00
 
+[[tasks]]
+id = "T-1352"
+state = "backlog"
+title = "Change fgraph show -> installed reads yes for a work item whose first tag has an install kept"
+description = "Changes src/flowgraph/across/done_item.py (a FindInstall type; a releases parameter on _facts and done_of with a default that finds none; released = tag is not None and releases(tag) is not None), src/flowgraph/parser/views.py (passes store.releases.find_install, wrapped at 100 columns), tests/functional/test_show_release_install.py (new, after tests/functional/test_show_done.py: land with the install unset, set it, verify, release, show reads installed yes; an item landed after it stays no; unset stays off), docs/reference.md (near lines 97-105 and the Done example near 118), docs/domain-model.md (the show bullet near lines 4614-4615). The last Task of B-0109; make check before its commit. Drafted by drafter sonnet-b0109 on 2026-12-10."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_show_release_install.py tests/status/test_show_done.py"
+expected_output = "fgraph show lists installed yes when the item holds the progress line of a landing or the first v* tag holding its commit has .fgraph/releases/TAG.toml; installed stays off with delivery.install unset; the steps 1-11 of B-0109 end with installed  yes; an item landed after the release and not held by it stays installed no"
+created = 2026-12-09 22:21:53+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open for the developer when it is ordered, as its description leaves it: where a release keeps the install it ran, so that fgraph show reads installed yes for each work item the release holds."

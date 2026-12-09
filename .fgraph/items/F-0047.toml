@@ -59,3 +59,11 @@ noted = 2026-12-09 08:52:35+00:00
 kind = "deviation"
 text = "2026-12-09, by the coordinator on the developer's go to land U-0090: a Task formatting tests/functional/test_config_commit.py is added to U-0090 after T-1278, since make check before the commit of T-1278 failed at ruff format --check on that file, committed unformatted by T-1259. It is now the last Task: T-1278 is committed under its own check, then the new Task with make check. The criterion of U-0090 does not change. Cause filed as B-0127."
 noted = 2026-12-09 08:55:31+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "2026-12-09, by the coordinator: F-0047#7 is void -- no Task was added; the add was refused by the session's permission check, the developer having not picked between format-task and widen. T-1278 is unblocked and holds its five fixed files uncommitted; make check still fails at ruff format --check on tests/functional/test_config_commit.py, committed unformatted by T-1259. Waiting on the developer's pick."
+noted = 2026-12-09 08:55:47+00:00
+supersedes = [
+    "F-0047#7",
+]

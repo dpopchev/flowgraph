@@ -1,6 +1,6 @@
 id = "B-0121"
 state = "backlog"
-title = "fgraph brief and fgraph about mark a line of the Feature that a later line replaced as replaced, not as live"
+title = "Cut the knowledge lines of the Feature that fgraph brief lists, and of an item that fgraph about lists, as live after a later line replaced them from every one to none"
 about = [
     "knowledge-line",
     "brief",
@@ -12,5 +12,5 @@ depends_on = [
 filed_during = "S-0227"
 
 [criterion]
-observed = "fgraph brief lists the knowledge lines of the Feature of a work item, and fgraph about lists the lines of an item, with no word that a later line superseded one: a replaced line of the Feature reads as live (found by drafter sonnet-s0227 while drafting S-0227 on 2026-12-08; not reproduced on a record yet)"
+observed = "fgraph brief lists the knowledge lines of the Feature of a work item, and fgraph about lists the lines of an item, with no word that a later line superseded one: seen by subagent sonnet-s0234 on 2026-12-08 on fgraph 0.34.0 in a throwaway record where F-0001#3 supersedes F-0001#2 and S-0001#3 supersedes S-0001#1 (S-0227#2), the JSON of fgraph brief S-0001 holds no superseded_by on its Feature lines and its governing lines, and the JSON of fgraph about of an item holds supersedes and no superseded_by, so F-0001#2 reads as live beside the line that replaced it"
 expected = "a line that a later line superseded is listed with (superseded by REF) in the text, and its superseded_by in the JSON, as fgraph show lists it"

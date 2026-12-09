@@ -211,3 +211,8 @@ task = "T-1249"
 text = "red: exit 1 (test_a_term_lists_a_knowledge_line_with_its_ref_and_no_lead_item failed before the src change; absent at HEAD, exit 4)"
 noted = 2026-12-09 06:35:04+00:00
 task = "T-1250"
+
+[[progress]]
+text = "red: exit 4 (at HEAD tests/functional/test_knowledge_ref_mark_everywhere.py does not exist; the docs sentence is absent)"
+noted = 2026-12-09 06:37:57+00:00
+task = "T-1251"

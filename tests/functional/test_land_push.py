@@ -1,18 +1,19 @@
 """The criterion of a landing pushed: with `delivery.push` true `fgraph land` pushes main.
 
-Run end to end through `run` on a real git repository in a temporary directory whose origin is
-a bare repository beside it, never a faked git; the identity of its commits comes from the
-environment and no git config of the machine is read.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py, whose
+origin tracks main; no git process is started (F-0047#1). What the origin holds is what the fake
+was asked to push, the real push being proved by tests/development/git/test_push_git.py.
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -28,108 +29,72 @@ ADD_TASK = [
 LAND = ["land", "S-0001", "--message", "feat: land the first Story"]
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 DEVELOPMENT = "[development]\nenabled = true\n"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, every check passing."""
+    return fgraph_on_fake(argv, cwd, repo, record=False, **{**UNCHECKED, **effects})
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
-@pytest.fixture
-def origin(tmp_path: Path) -> Path:
-    """A bare repository on main, the origin of the project."""
-    path = tmp_path / "origin.git"
-    git(tmp_path, "init", "--quiet", "--bare", "--initial-branch", "main", str(path))
-    return path
-
-
-def ready(tmp_path: Path, origin: Path, delivery: str) -> Path:
-    """The checkout of main tracking the origin, a started Story ready to land, delivery set.
+def ready(tmp_path: Path, delivery: str) -> FakeGit:
+    """The repository whose main tracks the origin, a started Story ready to land, delivery set.
 
     The commit that turns the development on is pushed; the start of the Story, the work of its
     one Task, completed on its worktree branch, and the commit that writes the delivery table
     into the configuration are not.
     """
-    checkout = tmp_path / "project"
-    checkout.mkdir()
-    git(checkout, "init", "--quiet", "--initial-branch", "main")
+    repo = FakeGit(tmp_path / "project")
+    checkout = repo.checkout
     config = checkout / ".fgraph" / "config.toml"
     config.parent.mkdir()
     config.write_text(DEVELOPMENT, encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
-    git(checkout, "remote", "add", "origin", str(origin))
-    git(checkout, "push", "--quiet", "--set-upstream", "origin", "main")
+    repo.commit_all(checkout, "chore: turn the development on")
+    repo.track("main")
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, checkout, record=False, **UNCHECKED)
+        fgraph(argv, checkout, repo)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree, record=False, **UNCHECKED)
+    fgraph(["start", "T-0001"], worktree, repo)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
-    git(worktree, "add", "work.txt")
-    git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(
-        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
-        worktree,
-        record=False,
-        **UNCHECKED,
-    )
+    done = repo.commit_all(worktree, "feat: do the work of the Task")
+    fgraph(["complete", "T-0001", "--commit", done], worktree, repo)
     config.write_text(f"{DEVELOPMENT}{delivery}", encoding="utf-8")
-    git(checkout, "commit", "--quiet", "--message", "chore: set the delivery", "--", str(config))
-    return checkout
+    repo.commit_all(checkout, "chore: set the delivery", ".fgraph/config.toml")
+    return repo
 
 
 class TestALandingWithDeliveryPushTrue:
     @pytest.fixture
-    def checkout(self, tmp_path: Path, origin: Path) -> Path:
-        return ready(tmp_path, origin, "[delivery]\npush = true\n")
+    def repo(self, tmp_path: Path) -> FakeGit:
+        return ready(tmp_path, "[delivery]\npush = true\n")
 
     @pytest.fixture
-    def landed(self, checkout: Path) -> Outcome:
-        return fgraph(LAND, checkout, record=False, **UNCHECKED)
+    def landed(self, repo: FakeGit) -> Outcome:
+        return fgraph(LAND, repo.checkout, repo)
 
     def test_land_exits_with_zero(self, landed: Outcome) -> None:
         assert landed.status == 0
 
     def test_main_of_the_origin_is_at_main_of_the_checkout(
-        self, landed: Outcome, checkout: Path, origin: Path
+        self, landed: Outcome, repo: FakeGit
     ) -> None:
-        assert git(origin, "rev-parse", "main") == git(checkout, "rev-parse", "main")
+        assert repo.remote().heads["main"] == repo.heads["main"]
 
     def test_main_of_the_origin_holds_the_write_that_completes_the_story(
-        self, landed: Outcome, origin: Path
+        self, landed: Outcome, repo: FakeGit
     ) -> None:
-        assert git(origin, "log", "-1", "--format=%s", "main") == (
+        assert repo.commits[repo.remote().heads["main"]].message == (
             "chore: complete S-0001 in the record"
         )
 
     def test_main_of_the_origin_holds_the_merge_commit_of_the_landing(
-        self, landed: Outcome, origin: Path
+        self, landed: Outcome, repo: FakeGit
     ) -> None:
-        assert git(origin, "log", "-1", "--format=%s", "main~1") == "feat: land the first Story"
+        parent = repo.commits[repo.remote().heads["main"]].parents[0]
+        assert repo.commits[parent].message == "feat: land the first Story"
 
 
-def test_a_landing_with_delivery_push_false_leaves_the_origin_as_it_was(
-    tmp_path: Path, origin: Path
-) -> None:
-    checkout = ready(tmp_path, origin, "[delivery]\npush = false\n")
-    before = git(origin, "rev-parse", "main")
-    landed = fgraph(LAND, checkout, record=False, **UNCHECKED)
-    assert (landed.status, git(origin, "rev-parse", "main")) == (0, before)
+def test_a_landing_with_delivery_push_false_leaves_the_origin_as_it_was(tmp_path: Path) -> None:
+    repo = ready(tmp_path, "[delivery]\npush = false\n")
+    before = repo.remote().heads["main"]
+    landed = fgraph(LAND, repo.checkout, repo)
+    assert (landed.status, repo.remote().heads["main"]) == (0, before)

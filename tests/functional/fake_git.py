@@ -107,6 +107,7 @@ class FakeGit:
     tracked: set[str] = field(default_factory=set)
     held: tuple[Tree, Commit] | None = None
     rules: list[IgnoreRule] = field(default_factory=list)
+    refusing: bool = False
 
     def __post_init__(self) -> None:
         self.checkout.mkdir(parents=True, exist_ok=True)
@@ -269,12 +270,16 @@ class FakeGit:
         both = (one.after | {one.sha}) & (other.after | {other.sha})
         return max((self.commits[sha] for sha in both), key=lambda commit: len(commit.after))
 
+    def brought(self, ours: Commit, theirs: Commit) -> tuple[list[str], list[str]]:
+        """The files theirs brings since their base, and those among them both changed."""
+        base = self.base(ours, theirs).tree
+        brought = [n for n in differs(base, theirs.tree) if n in differs(ours.tree, theirs.tree)]
+        return brought, [name for name in brought if name in differs(base, ours.tree)]
+
     def merged_tree(self, ours: Commit, theirs: Commit, branch: str) -> dict[str, bytes]:
         """The tree of ours with what theirs brought since their base; MergeConflictError when
         both changed a file."""
-        base = self.base(ours, theirs).tree
-        brought = [n for n in differs(base, theirs.tree) if n in differs(ours.tree, theirs.tree)]
-        conflicts = [name for name in brought if name in differs(base, ours.tree)]
+        brought, conflicts = self.brought(ours, theirs)
         if conflicts:
             raise MergeConflictError(
                 f"main and {branch} conflict in {', '.join(conflicts)}"
@@ -288,6 +293,8 @@ class FakeGit:
         if self.holds(ours.sha, theirs.sha):
             return ours.sha[:7]
         tree = self.merged_tree(ours, theirs, branch)
+        if tree == ours.tree:  # a squash taken up earlier: the branch brings no change
+            return ours.sha[:7]
         self.held = (tree, theirs)
         write_tree(top, ours.tree, tree)
         return None
@@ -337,6 +344,9 @@ class FakeGit:
 
     def merge_branch(self, top: Path, branch: str, message: str) -> list[str]:
         ours, theirs = self.head(top), self.at(branch)
+        conflicts = self.brought(ours, theirs)[1]
+        if conflicts:
+            return conflicts
         tree = self.merged_tree(ours, theirs, branch)
         write_tree(top, ours.tree, tree)
         self.commit(top, message, tree, theirs)
@@ -346,12 +356,17 @@ class FakeGit:
         return (self.head(top) if revision == "HEAD" else self.at(revision)).sha[:7]
 
     def upstream(self, branch: str) -> tuple[str, str]:
+        if branch not in self.tracked:
+            raise GitError(f"{branch} tracks no branch of a remote to push to")
         return ORIGIN, f"refs/heads/{branch}"
 
     def tracking_ref(self, branch: str) -> str | None:
         return f"refs/remotes/{ORIGIN}/{branch}" if branch in self.tracked else None
 
     def push(self, branch: str, beside: str | None = None) -> str:
+        self.upstream(beside or branch)
+        if self.refusing:
+            raise GitError(f"git push {ORIGIN} {branch} failed: the remote refused it")
         self.remote().heads[branch] = self.heads[branch]
         return ORIGIN
 

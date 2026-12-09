@@ -1,11 +1,10 @@
 """The criterion of the gate: a landing is refused while the gate of the record fails.
 
 The record turns the development on with `[development] gate` set to a command that fails. Run
-end to end through `run` on a real git repository in a temporary directory, never a faked git;
-the identity of its commits comes from the environment and no git config is read.
+end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
+process is started (F-0047#1).
 """
 
-import subprocess
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -14,8 +13,8 @@ from pathlib import Path
 import pytest
 
 from flowgraph.cli import run_gate
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -51,12 +50,6 @@ WAYS = [
     ('[development]\nenabled = true\nmerge = "fast-forward"\n', LAND_UNWORDED),
 ]
 WAY_IDS = ["merge-commit", "squash", "fast-forward"]
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
 @dataclass(frozen=True)
@@ -68,65 +61,47 @@ class Landed:
     tip: str
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
+    """Run the command in cwd on the repository of the test, every check passing."""
+    return fgraph_on_fake(argv, cwd, repo, **LANDING)
 
 
-def ready_to_land(tmp_path: Path, config: str) -> Path:
-    """The checkout of main under that config.toml, holding a started Story ready to land.
+def ready_to_land(tmp_path: Path, config: str) -> FakeGit:
+    """The repository whose main holds that config.toml, holding a started Story ready to land.
 
     Its one Task is started in the worktree of its branch, the work of the Task is committed
     there and the Task is completed at that commit: the branch is three commits ahead of main.
     """
-    checkout = tmp_path / "project"
-    record = checkout / ".fgraph"
+    repo = FakeGit(tmp_path / "project")
+    record = repo.checkout / ".fgraph"
     record.mkdir(parents=True)
-    git(checkout, "init", "--quiet", "--initial-branch", "main")
     (record / "config.toml").write_text(config, encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: gate the landings")
+    repo.commit_all(repo.checkout, "chore: gate the landings")
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, checkout, **LANDING)
+        fgraph(argv, repo.checkout, repo)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree, **LANDING)
+    fgraph(["start", "T-0001"], worktree, repo)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
-    git(worktree, "add", "work.txt")
-    git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(
-        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")], worktree, **LANDING
-    )
-    return checkout
+    done = repo.commit_all(worktree, "feat: do the work of the Task")
+    fgraph(["complete", "T-0001", "--commit", done], worktree, repo)
+    return repo
 
 
-def land(argv: Sequence[str], checkout: Path) -> Landed:
+def land(argv: Sequence[str], repo: FakeGit) -> Landed:
     """Run the landing in the checkout, noting where main and the branch were before it."""
-    before = git(checkout, "rev-parse", "HEAD")
-    tip = git(checkout, "rev-parse", BRANCH)
-    return Landed(fgraph(argv, checkout, **LANDING), before, tip)
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    before, tip = repo.heads["main"], repo.heads[BRANCH]
+    return Landed(fgraph(argv, repo.checkout, repo), before, tip)
 
 
 @pytest.fixture
-def gated(tmp_path: Path) -> Path:
-    """The checkout of main under a gate that fails, holding a started Story ready to land."""
+def gated(tmp_path: Path) -> FakeGit:
+    """The repository whose main has a gate that fails, holding a started Story ready to land."""
     return ready_to_land(tmp_path, FAILING)
 
 
 class TestALandOfAStartedStoryUnderAGateThatFails:
     @pytest.fixture
-    def refused(self, gated: Path) -> Landed:
+    def refused(self, gated: FakeGit) -> Landed:
         return land(LAND, gated)
 
     def test_land_exits_with_two_and_names_the_command_and_its_status(
@@ -137,22 +112,19 @@ class TestALandOfAStartedStoryUnderAGateThatFails:
             [f"fgraph: error: {REFUSAL}"],
         )
 
-    def test_nothing_is_merged(self, refused: Landed, gated: Path) -> None:
-        assert (git(gated, "rev-parse", "HEAD"), git(gated, "status", "--porcelain")) == (
-            refused.before,
-            "",
-        )
+    def test_nothing_is_merged(self, refused: Landed, gated: FakeGit) -> None:
+        assert (gated.heads["main"], gated.uncommitted(gated.checkout)) == (refused.before, [])
 
-    def test_the_branch_stays_where_it_was(self, refused: Landed, gated: Path) -> None:
-        assert git(gated, "rev-parse", BRANCH) == refused.tip
+    def test_the_branch_stays_where_it_was(self, refused: Landed, gated: FakeGit) -> None:
+        assert gated.heads[BRANCH] == refused.tip
 
     def test_the_worktree_of_the_branch_stays(self, refused: Landed, tmp_path: Path) -> None:
         assert (tmp_path / WORKTREE / "work.txt").is_file()
 
     def test_status_lists_the_story_under_in_progress_still(
-        self, refused: Landed, gated: Path
+        self, refused: Landed, gated: FakeGit
     ) -> None:
-        assert fgraph(["status"], gated, **LANDING).out == (
+        assert fgraph(["status"], gated.checkout, gated).out == (
             f"Backlog (0)\nIn Progress (1)\n@ S-0001  1/1 T  {TITLE}\nCompleted (0)\n"
         )
 
@@ -161,29 +133,29 @@ class TestALandOfAStartedStoryUnderAGateThatFails:
 def test_a_land_under_a_gate_that_fails_on_the_work_merged_leaves_main_and_the_branch(
     config: str, argv: list[str], tmp_path: Path
 ) -> None:
-    checkout = ready_to_land(tmp_path, f"{config}{LACKS_THE_WORK}")
-    refused = land(argv, checkout)
+    repo = ready_to_land(tmp_path, f"{config}{LACKS_THE_WORK}")
+    refused = land(argv, repo)
     assert (
         refused.outcome.status,
-        git(checkout, "rev-parse", "HEAD"),
-        git(checkout, "status", "--porcelain"),
-        git(checkout, "rev-parse", BRANCH),
-    ) == (2, refused.before, "", refused.tip)
+        repo.heads["main"],
+        repo.uncommitted(repo.checkout),
+        repo.heads[BRANCH],
+    ) == (2, refused.before, [], refused.tip)
 
 
 @pytest.mark.parametrize(("config", "argv"), WAYS, ids=WAY_IDS)
 def test_a_land_under_a_gate_that_passes_on_the_work_merged_exits_with_zero(
     config: str, argv: list[str], tmp_path: Path
 ) -> None:
-    checkout = ready_to_land(tmp_path, f"{config}{SEES_THE_WORK}")
-    assert fgraph(argv, checkout, **LANDING).status == 0
+    repo = ready_to_land(tmp_path, f"{config}{SEES_THE_WORK}")
+    assert fgraph(argv, repo.checkout, repo).status == 0
 
 
 def test_a_land_under_a_gate_that_passes_lists_the_story_under_completed(tmp_path: Path) -> None:
-    checkout = ready_to_land(tmp_path, f"{WAYS[0][0]}{SEES_THE_WORK}")
-    fgraph(LAND, checkout, **LANDING)
-    merge = git(checkout, "rev-parse", "--short", "HEAD~1")
-    assert fgraph(["status"], checkout, **LANDING).out == (
+    repo = ready_to_land(tmp_path, f"{WAYS[0][0]}{SEES_THE_WORK}")
+    fgraph(LAND, repo.checkout, repo)
+    merge = repo.commits[repo.heads["main"]].parents[0][:7]
+    assert fgraph(["status"], repo.checkout, repo).out == (
         f"Backlog (0)\nIn Progress (0)\nCompleted (1)\n  S-0001  {merge}  {TITLE}\n"
     )
 
@@ -191,7 +163,7 @@ def test_a_land_under_a_gate_that_passes_lists_the_story_under_completed(tmp_pat
 def test_the_output_of_the_gate_is_written_as_the_gate_wrote_it(
     tmp_path: Path, capfd: pytest.CaptureFixture[str]
 ) -> None:
-    checkout = ready_to_land(tmp_path, '[development]\nenabled = true\ngate = "echo checked"\n')
+    repo = ready_to_land(tmp_path, '[development]\nenabled = true\ngate = "echo checked"\n')
     capfd.readouterr()
-    fgraph(LAND, checkout, **LANDING)
+    fgraph(LAND, repo.checkout, repo)
     assert capfd.readouterr().out == "checked\n"

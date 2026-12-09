@@ -1,12 +1,10 @@
 """The criterion of a landing beside a dirty checkout: it is refused, with nothing merged.
 
 A checkout of main is dirty when a tracked file is changed there and not committed, or a new file
-is there that git neither tracks nor ignores. Run end to end through `run` on a real git
-repository in a temporary directory, never a faked git; the identity of its commits comes from
-the environment and no git config is read.
+is there that git neither tracks nor ignores. Run end to end through `run` on the fake of the
+port of git, tests/functional/fake_git.py; no git process is started (F-0047#1).
 """
 
-import subprocess
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -14,8 +12,8 @@ from pathlib import Path
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -41,12 +39,6 @@ LAND = ["land", "S-0001", "--message", MESSAGE]
 BRANCH = "wi/S-0001-raise-the-stories-fgraph"
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 SQUASH = '[development]\nenabled = true\nmerge = "squash"\n'
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
 def refusal(files: str) -> str:
@@ -66,68 +58,47 @@ class Landed:
     tip: str
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
+    """Run the command in cwd on the repository of the test, every check passing."""
+    return fgraph_on_fake(argv, cwd, repo, **UNCHECKED)
 
 
-def ready_to_land(tmp_path: Path, config: str) -> Path:
-    """The checkout of main under that config.toml, holding a started Story ready to land."""
-    checkout = tmp_path / "project"
-    record = checkout / ".fgraph"
+def ready_to_land(tmp_path: Path, config: str) -> FakeGit:
+    """The repository whose main holds that config.toml, holding a started Story ready to land."""
+    repo = FakeGit(tmp_path / "project")
+    record = repo.checkout / ".fgraph"
     record.mkdir(parents=True)
-    git(checkout, "init", "--quiet", "--initial-branch", "main")
     (record / "config.toml").write_text(config, encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: say how a landing merges")
+    repo.commit_all(repo.checkout, "chore: say how a landing merges")
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, checkout, **UNCHECKED)
+        fgraph(argv, repo.checkout, repo)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree, **UNCHECKED)
+    fgraph(["start", "T-0001"], worktree, repo)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
-    git(worktree, "add", "work.txt")
-    git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(
-        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
-        worktree,
-        **UNCHECKED,
-    )
-    return checkout
+    done = repo.commit_all(worktree, "feat: do the work of the Task")
+    fgraph(["complete", "T-0001", "--commit", done], worktree, repo)
+    return repo
 
 
-def land(argv: Sequence[str], checkout: Path) -> Landed:
+def land(argv: Sequence[str], repo: FakeGit) -> Landed:
     """Run the landing in the checkout, noting where main and the branch were before it."""
-    before = git(checkout, "rev-parse", "HEAD")
-    tip = git(checkout, "rev-parse", BRANCH)
-    return Landed(fgraph(argv, checkout, **UNCHECKED), before, tip)
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    before, tip = repo.heads["main"], repo.heads[BRANCH]
+    return Landed(fgraph(argv, repo.checkout, repo), before, tip)
 
 
 @pytest.fixture
-def dirty(tmp_path: Path) -> Path:
-    """The checkout of main, ready to land, holding other.txt changed and not committed."""
-    checkout = ready_to_land(tmp_path, SQUASH)
-    (checkout / "other.txt").write_text("other work on main\n", encoding="utf-8")
-    git(checkout, "add", "other.txt")
-    git(checkout, "commit", "--quiet", "--message", "feat: do other work on main")
-    (checkout / "other.txt").write_text("other work, changed again\n", encoding="utf-8")
-    return checkout
+def dirty(tmp_path: Path) -> FakeGit:
+    """The repository ready to land, its checkout of main holding other.txt changed, uncommitted."""
+    repo = ready_to_land(tmp_path, SQUASH)
+    (repo.checkout / "other.txt").write_text("other work on main\n", encoding="utf-8")
+    repo.commit_all(repo.checkout, "feat: do other work on main")
+    (repo.checkout / "other.txt").write_text("other work, changed again\n", encoding="utf-8")
+    return repo
 
 
 class TestALandingBesideATrackedFileChanged:
     @pytest.fixture
-    def refused(self, dirty: Path) -> Landed:
+    def refused(self, dirty: FakeGit) -> Landed:
         return land(LAND, dirty)
 
     def test_land_exits_with_two_and_names_the_file(self, refused: Landed) -> None:
@@ -136,31 +107,32 @@ class TestALandingBesideATrackedFileChanged:
             [refusal("other.txt")],
         )
 
-    def test_main_stays_where_it_was(self, refused: Landed, dirty: Path) -> None:
-        assert git(dirty, "rev-parse", "HEAD") == refused.before
+    def test_main_stays_where_it_was(self, refused: Landed, dirty: FakeGit) -> None:
+        assert dirty.heads["main"] == refused.before
 
-    def test_the_branch_stays(self, refused: Landed, dirty: Path) -> None:
-        assert git(dirty, "branch", "--list", BRANCH, "--format=%(refname:short)") == BRANCH
+    def test_the_branch_stays(self, refused: Landed, dirty: FakeGit) -> None:
+        assert BRANCH in dirty.heads
 
 
 class TestALandingBesideANewFileGitDoesNotIgnore:
-    def test_land_names_the_new_file_beside_the_changed_one(self, dirty: Path) -> None:
-        (dirty / "new.txt").write_text("a new file\n", encoding="utf-8")
+    def test_land_names_the_new_file_beside_the_changed_one(self, dirty: FakeGit) -> None:
+        (dirty.checkout / "new.txt").write_text("a new file\n", encoding="utf-8")
         outcome = land(LAND, dirty).outcome
         assert outcome.err.splitlines()[-1:] == [refusal("new.txt, other.txt")]
 
 
-def test_the_file_changed_stays_as_it_was_changed(dirty: Path) -> None:
+def test_the_file_changed_stays_as_it_was_changed(dirty: FakeGit) -> None:
     land(LAND, dirty)
-    assert git(dirty, "status", "--porcelain") == "M other.txt"
+    assert dirty.uncommitted(dirty.checkout) == ["other.txt"]
 
 
 def test_a_path_git_ignores_does_not_refuse_the_landing(tmp_path: Path) -> None:
-    checkout = ready_to_land(tmp_path, SQUASH)
+    repo = ready_to_land(tmp_path, SQUASH)
+    checkout = repo.checkout
     (checkout / ".gitignore").write_text("local/\n", encoding="utf-8")
-    git(checkout, "add", ".gitignore")
-    git(checkout, "commit", "--quiet", "--message", "chore: ignore local")
+    repo.ignore("local/")
+    repo.commit_all(checkout, "chore: ignore local")
     (checkout / "local").mkdir()
     (checkout / "local" / "notes.txt").write_text("notes\n", encoding="utf-8")
-    fgraph(["sync"], tmp_path / WORKTREE, **UNCHECKED)
-    assert land(LAND, checkout).outcome.status == 0
+    fgraph(["sync"], tmp_path / WORKTREE, repo)
+    assert land(LAND, repo).outcome.status == 0

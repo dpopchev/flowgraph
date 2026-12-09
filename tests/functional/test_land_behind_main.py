@@ -2,20 +2,20 @@
 
 A branch that lacks a commit of main changing a file outside the record is refused before
 anything is merged, naming fgraph sync; a branch behind main by the record alone, and a landing
-with a gate set, go on. Run end to end through `run` on a real git repository in a temporary
-directory, never a faked git; the identity of its commits comes from the environment and no git
-config is read.
+with a gate set, go on. Run end to end through `run` on the fake of the port of git,
+tests/functional/fake_git.py; no git process is started (F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
 from flowgraph.cli import run_gate
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -57,18 +57,11 @@ REFUSAL = (
     "fgraph: error: S-0002 cannot land: its branch lacks what main changed"
     " since outside the record: run fgraph sync in {worktree} first"
 )
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
 
 
 def enable_development(project: Path, config: str) -> None:
@@ -78,61 +71,47 @@ def enable_development(project: Path, config: str) -> None:
     (record / "config.toml").write_text(config, encoding="utf-8")
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
-def repository(tmp_path: Path, config: str) -> Path:
-    """The checkout of main of a repository holding S-0001 with its Task, started on its branch."""
-    checkout = tmp_path / "project"
-    checkout.mkdir()
-    git(checkout, "init", "--quiet", "--initial-branch", "main")
-    enable_development(checkout, config)
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
+def repository(tmp_path: Path, config: str) -> FakeGit:
+    """The repository whose main holds S-0001 with its Task, started on its branch."""
+    repo = FakeGit(tmp_path / "project")
+    enable_development(repo.checkout, config)
+    repo.commit_all(repo.checkout, "chore: turn the development on")
     for argv in (ADD_FIRST, ADD_FIRST_TASK, ["start", "S-0001"]):
-        fgraph(argv, checkout, **LANDING)
-    return checkout
+        fgraph(argv, repo.checkout, repo, **LANDING)
+    return repo
 
 
-def finish(worktree: Path, task: str, name: str) -> None:
+def finish(repo: FakeGit, worktree: Path, task: str, name: str) -> None:
     """Start the Task in its worktree, commit its file there and complete it at that commit."""
-    fgraph(["start", task], worktree, **LANDING)
+    fgraph(["start", task], worktree, repo, **LANDING)
     (worktree / name).write_text(f"the work of {task}\n", encoding="utf-8")
-    git(worktree, "add", name)
-    git(worktree, "commit", "--quiet", "--message", f"feat: do the work of {task}")
-    fgraph(["complete", task, "--commit", git(worktree, "rev-parse", "HEAD")], worktree, **LANDING)
+    done = repo.commit_all(worktree, f"feat: do the work of {task}")
+    fgraph(["complete", task, "--commit", done], worktree, repo, **LANDING)
 
 
-def behind_main(tmp_path: Path, config: str = ENABLED) -> Path:
-    """The checkout of main after S-0001 landed, S-0002 started before it on a branch behind it."""
-    checkout = repository(tmp_path, config)
-    fgraph(ADD_SECOND, checkout, **LANDING)
-    fgraph(ADD_SECOND_TASK, checkout, **LANDING)
-    fgraph(["start", "S-0002"], checkout, **LANDING)
-    finish(tmp_path / FIRST, "T-0001", "a.txt")
-    finish(tmp_path / SECOND, "T-0002", "b.txt")
-    fgraph(LAND_FIRST, checkout, **LANDING)
-    return checkout
+def behind_main(tmp_path: Path, config: str = ENABLED) -> FakeGit:
+    """The repository whose main has S-0001 landed, S-0002 started before it on a branch behind."""
+    repo = repository(tmp_path, config)
+    checkout = repo.checkout
+    fgraph(ADD_SECOND, checkout, repo, **LANDING)
+    fgraph(ADD_SECOND_TASK, checkout, repo, **LANDING)
+    fgraph(["start", "S-0002"], checkout, repo, **LANDING)
+    finish(repo, tmp_path / FIRST, "T-0001", "a.txt")
+    finish(repo, tmp_path / SECOND, "T-0002", "b.txt")
+    fgraph(LAND_FIRST, checkout, repo, **LANDING)
+    return repo
 
 
 @pytest.fixture
-def behind(tmp_path: Path) -> Path:
-    """The checkout of main, which holds the work of S-0001 that the branch of S-0002 lacks."""
+def behind(tmp_path: Path) -> FakeGit:
+    """The repository whose main holds the work of S-0001 that the branch of S-0002 lacks."""
     return behind_main(tmp_path)
 
 
 @pytest.fixture
-def refused(behind: Path) -> tuple[Outcome, str]:
-    before = git(behind, "rev-parse", "HEAD")
-    return fgraph(LAND_SECOND, behind, **LANDING), before
+def refused(behind: FakeGit) -> tuple[Outcome, str]:
+    before = behind.heads["main"]
+    return fgraph(LAND_SECOND, behind.checkout, behind, **LANDING), before
 
 
 class TestABranchThatLacksWhatMainChanged:
@@ -144,22 +123,23 @@ class TestABranchThatLacksWhatMainChanged:
     ) -> None:
         assert refused[0].err.splitlines()[-1:] == [REFUSAL.format(worktree=tmp_path / SECOND)]
 
-    def test_main_is_left_where_it_was(self, refused: tuple[Outcome, str], behind: Path) -> None:
-        assert git(behind, "rev-parse", "HEAD") == refused[1]
+    def test_main_is_left_where_it_was(self, refused: tuple[Outcome, str], behind: FakeGit) -> None:
+        assert behind.heads["main"] == refused[1]
 
 
 class TestABranchBehindMainAfterASync:
-    def test_land_exits_with_zero(self, behind: Path, tmp_path: Path) -> None:
-        fgraph(["sync"], tmp_path / SECOND, **LANDING)
-        assert fgraph(LAND_SECOND, behind, **LANDING).status == 0
+    def test_land_exits_with_zero(self, behind: FakeGit, tmp_path: Path) -> None:
+        fgraph(["sync"], tmp_path / SECOND, behind, **LANDING)
+        assert fgraph(LAND_SECOND, behind.checkout, behind, **LANDING).status == 0
 
 
 def test_a_branch_behind_main_by_the_record_alone_lands(tmp_path: Path) -> None:
-    checkout = repository(tmp_path, ENABLED)
-    finish(tmp_path / FIRST, "T-0001", "a.txt")
-    fgraph(ADD_SECOND, checkout, **LANDING)
-    assert fgraph(LAND_FIRST, checkout, **LANDING).status == 0
+    repo = repository(tmp_path, ENABLED)
+    finish(repo, tmp_path / FIRST, "T-0001", "a.txt")
+    fgraph(ADD_SECOND, repo.checkout, repo, **LANDING)
+    assert fgraph(LAND_FIRST, repo.checkout, repo, **LANDING).status == 0
 
 
 def test_a_branch_behind_main_lands_with_a_gate_set(tmp_path: Path) -> None:
-    assert fgraph(LAND_SECOND, behind_main(tmp_path, GATED), **LANDING).status == 0
+    repo = behind_main(tmp_path, GATED)
+    assert fgraph(LAND_SECOND, repo.checkout, repo, **LANDING).status == 0

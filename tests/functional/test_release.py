@@ -1,19 +1,18 @@
 """The criterion of a release: `fgraph release` makes the next v* tag on the head of main.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits and its tags comes from the environment and no git config of
-the machine is read.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
+process is started (F-0047#1). A tag is annotated when it holds a message.
 """
 
-import subprocess
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -23,100 +22,77 @@ NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 ADD_STORY = ["add", "story", "Raise the Stories fgraph lists from 0 to 1", *CRITERION]
 ADD_UPKEEP = ["add", "upkeep", "Keep the Stories fgraph lists", *CRITERION]
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, every check passing."""
+    return fgraph_on_fake(argv, cwd, repo, record=False, **{**UNCHECKED, **effects})
 
 
-def land(checkout: Path, add: Sequence[str]) -> None:
+def land(repo: FakeGit, add: Sequence[str]) -> None:
     """Add one work item and a Task, start, work and land it, then keep the yes of its closing."""
-    item = fgraph(add, checkout, record=False, **UNCHECKED).out.split()[1]
+    checkout = repo.checkout
+    item = fgraph(add, checkout, repo).out.split()[1]
     add_task = ["add", "task", "a task title", "--parent", item, "--output", f"{item}.txt"]
-    task = fgraph(
-        [*add_task, "--check", "make test"], checkout, record=False, **UNCHECKED
-    ).out.split()[1]
-    started = fgraph(["start", item], checkout, record=False, **UNCHECKED).out.splitlines()[-1]
+    task = fgraph([*add_task, "--check", "make test"], checkout, repo).out.split()[1]
+    started = fgraph(["start", item], checkout, repo).out.splitlines()[-1]
     worktree = Path(started.split(" in ", 1)[1])
-    fgraph(["start", task], worktree, record=False, **UNCHECKED)
+    fgraph(["start", task], worktree, repo)
     (worktree / f"{item}.txt").write_text(f"the work of {item}\n", encoding="utf-8")
-    git(worktree, "add", f"{item}.txt")
-    git(worktree, "commit", "--quiet", "--message", f"feat: do the work of {item}")
-    fgraph(
-        ["complete", task, "--commit", git(worktree, "rev-parse", "HEAD")],
-        worktree,
-        record=False,
-        **UNCHECKED,
-    )
-    fgraph(["land", item, "--message", f"feat: land {item}"], checkout, record=False, **UNCHECKED)
-    fgraph(["verify", item, "--yes", "it holds"], checkout, record=False, **UNCHECKED)
+    done = repo.commit_all(worktree, f"feat: do the work of {item}")
+    fgraph(["complete", task, "--commit", done], worktree, repo)
+    fgraph(["land", item, "--message", f"feat: land {item}"], checkout, repo)
+    fgraph(["verify", item, "--yes", "it holds"], checkout, repo)
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit and tag from the environment, and no git config."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+def version_tags(repo: FakeGit) -> list[str]:
+    """The v* tags of the repository, by name."""
+    return sorted(name for name in repo.tags if name.startswith("v"))
 
 
 @pytest.fixture
-def tagged(tmp_path: Path) -> Path:
-    """The checkout of main, the development turned on and tagged v0.1.0, nothing completed."""
-    checkout = tmp_path / "project"
-    checkout.mkdir()
-    git(checkout, "init", "--quiet", "--initial-branch", "main")
-    config = checkout / ".fgraph" / "config.toml"
+def tagged(tmp_path: Path) -> FakeGit:
+    """The repository whose main has the development turned on and is tagged v0.1.0."""
+    repo = FakeGit(tmp_path / "project")
+    config = repo.checkout / ".fgraph" / "config.toml"
     config.parent.mkdir()
     config.write_text("[development]\nenabled = true\n", encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
-    git(checkout, "tag", "--annotate", "--message", "release v0.1.0", "v0.1.0")
-    return checkout
+    repo.commit_all(repo.checkout, "chore: turn the development on")
+    repo.tag("v0.1.0", "main", "release v0.1.0")
+    return repo
 
 
 class TestAReleaseWithAStoryCompletedSinceTheLastTag:
     @pytest.fixture
-    def released(self, tagged: Path) -> Outcome:
+    def released(self, tagged: FakeGit) -> Outcome:
         land(tagged, ADD_STORY)
-        return fgraph(["release"], tagged, record=False, **UNCHECKED)
+        return fgraph(["release"], tagged.checkout, tagged)
 
     def test_release_exits_with_zero(self, released: Outcome) -> None:
         assert released.status == 0
 
     def test_release_prints_the_next_minor_and_the_commit_it_tags(
-        self, released: Outcome, tagged: Path
+        self, released: Outcome, tagged: FakeGit
     ) -> None:
-        assert released.out == f"tagged v0.2.0 at {git(tagged, 'rev-parse', '--short', 'main')}\n"
+        assert released.out == f"tagged v0.2.0 at {tagged.heads['main'][:7]}\n"
 
-    def test_the_tag_is_annotated(self, released: Outcome, tagged: Path) -> None:
-        assert git(tagged, "cat-file", "-t", "v0.2.0") == "tag"
+    def test_the_tag_is_annotated(self, released: Outcome, tagged: FakeGit) -> None:
+        assert tagged.tags["v0.2.0"].message != ""
 
-    def test_the_tag_is_on_the_head_of_main(self, released: Outcome, tagged: Path) -> None:
-        assert git(tagged, "rev-parse", "v0.2.0^{commit}") == git(tagged, "rev-parse", "main")
+    def test_the_tag_is_on_the_head_of_main(self, released: Outcome, tagged: FakeGit) -> None:
+        assert tagged.tags["v0.2.0"].sha == tagged.heads["main"]
 
 
 def test_a_release_with_an_upkeep_alone_completed_since_tags_the_next_patch(
-    tagged: Path,
+    tagged: FakeGit,
 ) -> None:
     land(tagged, ADD_UPKEEP)
-    released = fgraph(["release"], tagged, record=False, **UNCHECKED)
-    assert (released.status, git(tagged, "tag", "--list", "v*")) == (0, "v0.1.0\nv0.1.1")
+    released = fgraph(["release"], tagged.checkout, tagged)
+    assert (released.status, version_tags(tagged)) == (0, ["v0.1.0", "v0.1.1"])
 
 
 def test_a_release_with_nothing_completed_since_exits_with_two_and_tags_nothing(
-    tagged: Path,
+    tagged: FakeGit,
 ) -> None:
-    refused = fgraph(["release"], tagged, record=False, **UNCHECKED)
-    assert (refused.status, git(tagged, "tag", "--list", "v*")) == (2, "v0.1.0")
+    refused = fgraph(["release"], tagged.checkout, tagged)
+    assert (refused.status, version_tags(tagged)) == (2, ["v0.1.0"])

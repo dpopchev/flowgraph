@@ -4,10 +4,12 @@ Every write shares this one step. With the development on and the mode branch, n
 the start of a work item also checks its branch out at that commit, in a worktree of its own.
 Outside a git work tree a write is left as its files, and so is the write of a record git
 ignores, whose start branches at HEAD, and every write of a record whose configuration turns
-the commits off. A record a broad rule ignores by accident, not one a rule names, is warned of
+the commits off. A commit whose files all sit under the record is typed fgraph, in place of the
+chore its message holds; the rule is by the files, never by the command. A record a broad rule ignores by accident, not one a rule names, is warned of
 after the write (B-0043). The steps of a landing and of a release are in development.steps.
 """
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -61,6 +63,16 @@ def _ignored_warning(work_tree: WorkTree, record: Path, top: Path) -> str:
     )
 
 
+def record_subject(message: str, files: Sequence[Path], folder: Path) -> str:
+    """The subject typed fgraph when it is a chore and every file sits under the record folder.
+
+    Any other subject, and a commit with a file outside the folder, is returned as given.
+    """
+    if message.startswith("chore: ") and all(file.is_relative_to(folder) for file in files):
+        return "fgraph: " + message.removeprefix("chore: ")
+    return message
+
+
 def commit_written(
     written: Written, store: Store, record: Path, open_git: OpenGit, config: Config
 ) -> Said:
@@ -99,7 +111,8 @@ def commit_written(
         if not files:
             return Said(written.out)
         try:
-            at = work_tree.commit_files(files, written.message)
+            folder = record.resolve().relative_to(top)
+            at = work_tree.commit_files(files, record_subject(written.message, files, folder))
         except GitError:
             store.restore_files()
             raise

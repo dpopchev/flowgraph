@@ -185,7 +185,7 @@ def test_a_landing_that_completes_a_feature_names_the_tag_after_the_feature() ->
 def test_a_landing_that_completes_a_feature_tags_main_before_the_record_is_committed() -> None:
     steps: list[object] = []
     land(work_tree(steps))
-    assert steps[-2:] == [TAG_MADE, ("commit", "chore: complete S-0001 and F-0001 in the record")]
+    assert steps[-2:] == [TAG_MADE, ("commit", "fgraph: complete S-0001 and F-0001 in the record")]
 
 
 def test_a_landing_that_completes_a_feature_with_the_push_pushes_main_and_the_tag_first() -> None:
@@ -195,7 +195,7 @@ def test_a_landing_that_completes_a_feature_with_the_push_pushes_main_and_the_ta
         ("push", "main"),
         TAG_MADE,
         ("push tag", "main", "v0.1.0"),
-        ("commit", "chore: complete S-0001 and F-0001 in the record"),
+        ("commit", "fgraph: complete S-0001 and F-0001 in the record"),
         ("push", "main"),
     ]
 

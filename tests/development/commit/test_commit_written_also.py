@@ -71,7 +71,7 @@ def test_a_named_file_git_lists_uncommitted_is_committed_though_no_file_changed(
     )
     assert (said, steps) == (
         Said("set git.commit = true\n"),
-        [([Path(".fgraph/config.toml")], "chore: set git.commit in the record")],
+        [([Path(".fgraph/config.toml")], "fgraph: set git.commit in the record")],
     )
 
 
@@ -86,7 +86,7 @@ def test_a_named_file_already_among_the_changed_files_is_committed_once() -> Non
     commit_written(
         SET, store([CONFIG_FILE]), RECORD, lambda _: work_tree(steps, [".fgraph/config.toml"]), ON
     )
-    assert steps == [([Path(".fgraph/config.toml")], "chore: set git.commit in the record")]
+    assert steps == [([Path(".fgraph/config.toml")], "fgraph: set git.commit in the record")]
 
 
 def test_a_write_naming_no_file_never_asks_git_for_its_uncommitted_files() -> None:

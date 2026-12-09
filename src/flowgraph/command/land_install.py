@@ -1,8 +1,8 @@
 """The install that ends a landing: the command of `[delivery] install`, its pass kept.
 
 Run once the work item is completed and its worktree removed. A pass is kept as the progress line
-`installed: COMMAND` on the landed work item, committed as `chore: note the install of ID`, since
-nothing else says the install of this work item ran. A failure keeps nothing and undoes nothing.
+`installed: COMMAND` on the landed work item, committed as `fgraph: note the install of ID`
+(commit_written types it so), since nothing else says the install of this work item ran. A failure keeps nothing and undoes nothing.
 """
 
 from dataclasses import replace

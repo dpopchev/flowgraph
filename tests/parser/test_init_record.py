@@ -138,7 +138,7 @@ class TestInitInsideAGitWorkTree:
         assert [files for files, _ in effects.committed] == [[Path(".fgraph/config.toml")]]
 
     def test_commits_it_as_a_write_of_the_record(self, effects: Effects) -> None:
-        assert [message for _, message in effects.committed] == ["chore: make the record"]
+        assert [message for _, message in effects.committed] == ["fgraph: make the record"]
 
     def test_removes_nothing(self, effects: Effects) -> None:
         assert effects.undone == []

@@ -44,3 +44,12 @@ description = "Files: tests/functional/test_mcp_about_several.py, tests/function
 check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_about_several.py tests/functional/test_mcp_about_through.py tests/functional/test_mcp_add_guard.py tests/functional/test_mcp_brief_not_named.py tests/functional/test_mcp_claim.py tests/functional/test_mcp_closing.py tests/functional/test_mcp_commit.py tests/functional/test_mcp_moves.py tests/functional/test_mcp_record.py"
 expected_output = "the nine modules pass under FGRAPH_NO_PROCESS on the fake git of tests/functional/fake_git.py, starting no fgraph process"
 created = 2026-12-09 05:33:59+00:00
+
+[[tasks]]
+id = "T-1267"
+state = "backlog"
+title = "Convert test_quickstart and test_agents to run the pages' commands in process -> they start no fgraph process"
+description = "Files: tests/functional/test_quickstart.py, tests/functional/test_agents.py, tests/functional/page_commands.py (new, if the interpreter of the pages' lines lives there). The pages mix fgraph lines with shell lines (cd, git init, echo > hello.sh) run in one sh today; in process they need an interpreter of the page: cd, fgraph through run(), git lines through the fake, file writes. Its design is open (the open finding on U-0091). docs/quickstart.md and docs/agents.md are read, not changed. No longer proved: that the pages' commands run as typed in a real shell on the installed script."
+check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_quickstart.py tests/functional/test_agents.py"
+expected_output = "tests/functional/test_quickstart.py and tests/functional/test_agents.py pass under FGRAPH_NO_PROCESS, the fgraph lines of docs/quickstart.md and docs/agents.md run through run() in process"
+created = 2026-12-09 05:34:01+00:00

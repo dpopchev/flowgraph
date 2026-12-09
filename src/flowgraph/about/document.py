@@ -50,8 +50,8 @@ def _linked(each: Linked) -> Part:
 
 
 def _row(row: KnowledgeRow) -> Part:
-    """A knowledge line of an item; an empty mark is null."""
-    return knowledge_fields(row)
+    """A knowledge line of an item with the refs that supersede it; an empty mark is null."""
+    return {**knowledge_fields(row), "superseded_by": list(row.superseded_by)}
 
 
 def entry_part(entry: KnowledgeEntry) -> Part:

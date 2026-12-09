@@ -141,7 +141,7 @@ def test_a_term_line_is_its_name_and_its_meaning() -> None:
     assert document(ITEM)["terms"] == [{"meaning": "a check", "name": "gate"}]
 
 
-def test_a_knowledge_row_holds_eight_keys() -> None:
+def test_a_knowledge_row_holds_nine_keys() -> None:
     assert sorted(document(ITEM)["knowledge"][0]) == [
         "about",
         "governs",
@@ -149,6 +149,7 @@ def test_a_knowledge_row_holds_eight_keys() -> None:
         "mark",
         "noted",
         "ref",
+        "superseded_by",
         "supersedes",
         "text",
     ]

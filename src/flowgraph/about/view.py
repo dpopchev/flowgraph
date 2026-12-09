@@ -26,6 +26,7 @@ from flowgraph.about.links import (
 )
 from flowgraph.about.text import file_text, item_text, term_about_text
 from flowgraph.across.knowledge_list import collected, newest_first
+from flowgraph.across.knowledge_supersede import superseded_rows
 from flowgraph.across.relation_depends import bucketed, record_standing
 from flowgraph.across.term_item import items_about, term_head
 from flowgraph.brief.model import TermLine
@@ -79,7 +80,8 @@ def _item_links(detail: WorkItemDetail, store: Store) -> ItemLinks:
         "amends": _listed(amends, titles, record),
         "amended by": _listed(detail.amended_by, titles, record),
     }
-    return ItemLinks(detail.id, detail.title, links, _terms(detail.about, store), detail.knowledge)
+    knowledge = superseded_rows(detail.id, detail.knowledge, store)
+    return ItemLinks(detail.id, detail.title, links, _terms(detail.about, store), knowledge)
 
 
 def _feature_links(detail: FeatureDetail, feature: FeatureId, store: Store) -> ItemLinks:
@@ -88,8 +90,9 @@ def _feature_links(detail: FeatureDetail, feature: FeatureId, store: Store) -> I
     held = rows_under(feature, store).values()
     titles = {row.id: row.title for row in held}
     links = {"work items": _listed([row.id for row in held], titles, record)}
+    knowledge = superseded_rows(feature_id_text(feature), detail.knowledge, store)
     return ItemLinks(
-        feature_id_text(feature), detail.title, links, _terms(detail.about, store), detail.knowledge
+        feature_id_text(feature), detail.title, links, _terms(detail.about, store), knowledge
     )
 
 

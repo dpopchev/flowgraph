@@ -227,12 +227,21 @@ def test_the_feature_holds_its_parts_and_its_knowledge() -> None:
                 "mark": None,
                 "noted": "2026-01-01T12:30:00+00:00",
                 "ref": "F-0001#1",
+                "superseded_by": [],
                 "supersedes": [],
                 "text": "one gate",
             }
         ],
         "title": "a feature",
     }
+
+
+def test_a_superseded_line_of_the_feature_holds_the_refs_that_supersede_it() -> None:
+    line = KnowledgeRow("finding", NOW, "old", superseded_by=["F-0001#2"])
+    feature = FeatureBrief("F-0001", "in-progress", "a feature", "", (line,))
+    assert parsed(replace(STARTED, feature=feature))["feature"]["knowledge"][0][
+        "superseded_by"
+    ] == ["F-0001#2"]
 
 
 def test_a_line_that_governs_holds_its_item_kind_day_text_terms_and_files() -> None:

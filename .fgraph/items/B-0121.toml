@@ -22,31 +22,52 @@ seen_on = "fgraph 0.41.0 (main at 762fbcae); seen again twice on 2026-12-09 by s
 
 [[tasks]]
 id = "T-1322"
-state = "backlog"
+state = "completed"
 title = "Add the functional test tests/functional/test_superseded_lines_listed.py -> brief and about of B-0121 fail under a strict mark of the criterion"
 description = "Changes tests/functional/test_superseded_lines_listed.py (new) only. A guard: its output is a file under tests/ alone (B-0134#3). Its check passes when the 6 cases run and fail against the unchanged source (exit 1 under --runxfail); exit 4 or 5 while the file is missing or empty. Drafted by drafter sonnet-b0121 on 2026-12-09: 6 failed without the source change, 6 passed with it, in a plain clone."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_superseded_lines_listed.py --runxfail; test $? -eq 1"
 guard = true
 expected_output = "tests/functional/test_superseded_lines_listed.py holds 6 cases under the module mark pytest.mark.xfail(strict=True, reason=\"B-0121\"), run through runs(...) of tests/functional/command.py on a record of: add feature feat --criterion c1; add story \"s one\" --parent F-0001 --realizes 1 --given a --when b --then c; for F-0001 then S-0001: note ID --finding OLDFIND, note ID --finding NEWFIND --supersedes ID#1. Cases: brief S-0001 text holds \"OLDFIND  (superseded by F-0001#2)\"; brief S-0001 --format json has feature.knowledge[0].superseded_by == [\"F-0001#2\"]; about S-0001 and about F-0001 text hold \"OLDFIND  (superseded by\"; about S-0001 and F-0001 --format json have knowledge[0].superseded_by == [\"ID#2\"]"
 created = 2026-12-09 20:25:54+00:00
+started = 2026-12-09 20:26:40+00:00
+completed = 2026-12-09 20:27:15+00:00
+commit = "c94171a774d5e07160f227925f5560d69bfff070"
 
 [[tasks]]
 id = "T-1323"
-state = "backlog"
+state = "completed"
 title = "List the superseded Feature lines of fgraph brief and the superseded lines of fgraph about of an item -> each with (superseded by REF) in the text and superseded_by in the JSON"
 description = "Changes src/flowgraph/brief/read.py (_feature_of reads the Feature lines through superseded_rows of flowgraph.across.knowledge_supersede), src/flowgraph/brief/text.py (_feature appends superseded_text of flowgraph.knowledge), src/flowgraph/brief/document.py (_line adds superseded_by; _governing unchanged; reread the docstring \"the seven keys\"), src/flowgraph/about/view.py (_feature_links passes superseded_rows), src/flowgraph/about/text.py (item_text appends superseded_text), src/flowgraph/about/document.py (_row adds superseded_by; entry_part unchanged), tests/brief/test_document.py (update test_the_feature_holds_its_parts_and_its_knowledge, add a case for a superseded Feature line), tests/brief/test_text.py (add a case for the text of a superseded Feature line), tests/about/test_about_document.py (test_a_knowledge_row_holds_eight_keys to nine keys, renamed), tests/about/test_about_text.py (add a case for a superseded line under knowledge), docs/reference.md (the about of an item near lines 262-271 that says no superseded by, the brief near line 351 and its JSON example near 1037). The item's own lines in the brief JSON gain superseded_by too, through _line. Out of scope: fgraph about of a file (B-0138). Drafted by drafter sonnet-b0121 on 2026-12-09."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_superseded_lines_listed.py --runxfail tests/brief tests/about"
 expected_output = "A superseded line of the Feature in fgraph brief and of an item or Feature in fgraph about ends with \"  (superseded by REF)\" in the text and holds superseded_by, a list of refs, in the JSON, as fgraph show lists it; the governing lines of the brief are unchanged; docs/reference.md says so"
 created = 2026-12-09 20:26:08+00:00
+started = 2026-12-09 20:27:17+00:00
+completed = 2026-12-09 20:28:24+00:00
+commit = "607c62426159fd3a3656eb2f4aaf7cb73cd35a97"
 
 [[tasks]]
 id = "T-1324"
-state = "backlog"
+state = "removed"
 title = "Take the strict mark of the criterion off tests/functional/test_superseded_lines_listed.py -> the criterion test runs plain and green"
 description = "Changes tests/functional/test_superseded_lines_listed.py only: the module mark of the criterion is removed, so the landing gate runs it plain. The last Task of B-0121; make check before its commit."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_superseded_lines_listed.py && ! grep -q xfail tests/functional/test_superseded_lines_listed.py"
 expected_output = "tests/functional/test_superseded_lines_listed.py holds pytestmark = pytest.mark.functional and no expected-failure mark; its 6 cases pass"
 created = 2026-12-09 20:26:09+00:00
+removed = 2026-12-09 20:34:17+00:00
+reason = "removed by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress): its output is a file under tests/ alone, so by B-0134#3 its check runs before with that file taken from the given commit and cannot show red; it should have been a guard. Re-added as a guard; its commit 3b4a00a3 stands."
+
+[[tasks]]
+id = "T-1325"
+state = "completed"
+title = "Take the strict mark of the criterion off tests/functional/test_superseded_lines_listed.py -> the criterion test runs plain and green"
+description = "Changes tests/functional/test_superseded_lines_listed.py only: the module mark of the criterion is removed, so the landing gate runs it plain. A guard (B-0134#3: its output is a file under tests/ alone), in place of the removed T-1324, whose commit 3b4a00a3 holds the change."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_superseded_lines_listed.py && ! grep -q xfail tests/functional/test_superseded_lines_listed.py"
+guard = true
+expected_output = "tests/functional/test_superseded_lines_listed.py holds pytestmark = pytest.mark.functional and no expected-failure mark; its 6 cases pass"
+created = 2026-12-09 20:34:21+00:00
+started = 2026-12-09 20:34:26+00:00
+completed = 2026-12-09 20:34:34+00:00
+commit = "3b4a00a3"
 
 [[knowledge]]
 kind = "finding"

@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from flowgraph.across.knowledge_list import collected, live_entries, newest_first
+from flowgraph.across.knowledge_supersede import superseded_rows
 from flowgraph.across.relation_depends import bucketed
 from flowgraph.brief.document import JSON, brief_json, chosen_brief_format
 from flowgraph.brief.model import Brief, FeatureBrief, TermLine, governing, superseded_since
@@ -55,7 +56,7 @@ def _feature_of(text: str, store: Store) -> tuple[FeatureBrief, list[str]]:
         feature_bucket(held, states),
         detail.title,
         detail.description,
-        tuple(detail.knowledge),
+        tuple(superseded_rows(detail.id, detail.knowledge, store)),
     )
     return brief, detail.about
 

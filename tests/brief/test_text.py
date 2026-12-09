@@ -84,6 +84,12 @@ def test_a_feature_line_lists_its_ref_and_mark() -> None:
     assert "    decision  2026-01-01 UTC  F-0001#1  one gate  (standing)" in brief_text(brief)
 
 
+def test_a_superseded_feature_line_ends_with_the_refs_that_supersede_it() -> None:
+    line = KnowledgeRow("finding", NOW, "old", superseded_by=["F-0001#2"])
+    brief = Brief(DETAIL, None, None, FeatureBrief("F-0001", "backlog", "f", "", (line,)), (), ())
+    assert "F-0001#1  old  (superseded by F-0001#2)\n" in brief_text(brief)
+
+
 def test_a_feature_with_no_description_and_no_knowledge_lists_its_line_alone() -> None:
     brief = Brief(
         DETAIL, None, None, FeatureBrief("F-0001", "backlog", "a feature", "", ()), (), ()

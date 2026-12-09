@@ -93,6 +93,12 @@ def test_a_term_lists_its_items_with_the_term_each_was_reached_through() -> None
     assert term_about_text(TERM).startswith("  items  S-0001, S-0002  (via lane)\n  knowledge\n")
 
 
+def test_a_superseded_line_ends_with_the_refs_that_supersede_it() -> None:
+    line = KnowledgeRow("finding", NOW, "old", superseded_by=["S-0002#2"])
+    links = ItemLinks("S-0002", "a title", {}, [], [line])
+    assert "S-0002#1  old  (superseded by S-0002#2)\n" in item_text(links)
+
+
 def test_a_term_lists_its_knowledge_lines_with_the_term_they_were_reached_through() -> None:
     assert term_about_text(TERM).endswith(
         "    finding  2026-01-01 UTC  S-0002#3  a find  (open)  (via lane)\n"

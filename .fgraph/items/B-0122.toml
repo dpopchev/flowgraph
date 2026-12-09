@@ -1,5 +1,5 @@
 id = "B-0122"
-state = "started"
+state = "completed"
 title = "Cut the Tasks that change existing tests and their source in one commit that fgraph complete refuses for a green parent from every one to none"
 about = [
     "task",
@@ -8,7 +8,9 @@ about = [
 complexity = "medium"
 created = 2026-12-09 05:34:27+00:00
 started = 2026-12-09 12:44:48+00:00
+completed = 2026-12-09 13:12:00+00:00
 agent = "sonnet-b0122"
+commit = "85e5ba18"
 progress = [
     { text = "red: exit 1", noted = 2026-12-09 12:45:37+00:00, task = "T-1285" },
     { text = "red: exit 2", noted = 2026-12-09 12:48:24+00:00, task = "T-1286" },

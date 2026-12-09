@@ -108,3 +108,8 @@ governs = [
     "src/flowgraph/about/file.py",
     "src/flowgraph/brief/read.py",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "On 2026-12-09 the coordinator, on the word of the developer (make and record decision in sake of the progress), added a Task before T-1330 that moves settled into src/flowgraph/across/knowledge_settled.py: T-1328 took src/flowgraph/across/knowledge_list.py to 257 lines, over the 250 of the lines step of make check. T-1330 then imports settled from the new module (its src/flowgraph/brief/read.py is named)."
+noted = 2026-12-09 21:07:26+00:00

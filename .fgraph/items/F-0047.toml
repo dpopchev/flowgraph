@@ -30,3 +30,8 @@ governs = [
 kind = "decision"
 text = "The developer pasted the goal line of F-0047 on 2026-12-09 (8 hours, development.parallel 3): this session coordinates U-0088 to U-0091 to completion without the re-aim halt after each landing; the halts of a change to a criterion, a Task or a scope, a removal, and the open choices of U-0091 stay with the developer. Started 2026-12-09 with U-0088 already handed to sonnet-u0088."
 noted = 2026-12-09 05:35:45+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-09 (split): U-0088 gains a Task that moves WorkTree, OpenGit and open_git from src/flowgraph/development/commit.py to a new module src/flowgraph/development/work_tree.py, re-exported by commit.py, and commits the part of T-1252 its commit 4aa121f9 left out (B-0125). Cause: with the docstrings of T-1254 commit.py grew to 280 lines, over MAX_LINES 250 of make lines, which the limit stays at. T-1254 waits on it."
+noted = 2026-12-09 06:00:15+00:00

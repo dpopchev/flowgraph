@@ -20,13 +20,15 @@ seen_on = "fgraph 0.41.0 (main at 762fbcae); seen again twice on 2026-12-09 by s
 
 [[tasks]]
 id = "T-1328"
-state = "started"
+state = "completed"
 title = "Cut the open lines of fgraph about FILE --through -> Governed by lists the live lines that are not open"
 description = "Changes src/flowgraph/across/knowledge_list.py (add settled: [e for e in live_entries(entries) if e.mark != \"open\"], with its docstring), src/flowgraph/about/through.py (_rules uses newest_first(settled(collected(store)), None)), src/flowgraph/parser/item_commands.py (the --through help near lines 55-65: the live lines that are not open), tests/functional/test_governed_by_standing.py (new: the fixture and test_about_file_through_lists_the_live_standing_lines_alone, Governed by then S-0001#4 NEWLINE (standing) and S-0001#2 STANDINGLINE (standing)), tests/functional/test_about_several.py (rename test_one_id_through_gives_the_answer_it_gave_open_line_included to test_one_id_through_lists_the_live_standing_lines_and_no_open_line, drop the open S-0001#3 line from its expected text, S-0001#3 about gate becomes S-0001#2 about gate). Decided by B-0115#4; drafted by drafter sonnet-b0115 on 2026-12-09, red 1 and green 0 in a plain clone."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_governed_by_standing.py::test_about_file_through_lists_the_live_standing_lines_alone tests/functional/test_about_several.py::test_one_id_through_lists_the_live_standing_lines_and_no_open_line"
 expected_output = "src/flowgraph/across/knowledge_list.py holds settled(entries), the live entries whose mark is not open; src/flowgraph/about/through.py reads its rules through settled; fgraph about FILE --through lists no open line under Governed by; tests/functional/test_governed_by_standing.py (new) holds the fixture (story S-0001, a Task naming src/a.py, an open finding, a standing STANDINGLINE, a standing OLDLINE, a standing NEWLINE superseding it, all governing src/a.py) and the through case; the --through help says no open line"
 created = 2026-12-09 20:51:37+00:00
 started = 2026-12-09 21:04:37+00:00
+completed = 2026-12-09 21:05:40+00:00
+commit = "f92702ff4587c18b61bcd45b5c275b37893cb3a4"
 
 [[tasks]]
 id = "T-1329"

@@ -14,6 +14,7 @@ agent = "sonnet-u0091"
 progress = [
     { text = "red: exit 4", noted = 2026-12-09 12:05:20+00:00, task = "T-1264" },
     { text = "red: exit 1", noted = 2026-12-09 12:06:48+00:00, task = "T-1265" },
+    { text = "red: exit 1", noted = 2026-12-09 12:14:08+00:00, task = "T-1281" },
 ]
 depends_on = [
     "U-0089",

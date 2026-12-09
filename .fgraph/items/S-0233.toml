@@ -17,12 +17,13 @@ then = "about of the term lists src/freight/shipment.py, and about of the file l
 
 [[tasks]]
 id = "T-1344"
-state = "backlog"
+state = "started"
 title = "Add the files carried by a term to fgraph about TERM -> text files (N) and JSON files, read from the completed work items about the term"
 description = "Changes src/flowgraph/about/carried.py (new: term_files, selecting the completed rows whose about holds the term and reading changed_files once per their commits, as file_links does), src/flowgraph/about/links.py (CarriedFile; files on TermLinks), src/flowgraph/about/view.py (the term branch of about_links sets files from term_files), src/flowgraph/about/text.py (term_about_text and a _carried helper), src/flowgraph/about/document.py (files in _term), tests/about/test_about_document.py (test_the_keys_of_a_term_are_its_head_and_what_is_about_it gains files), tests/about/test_carried.py (new: term_files on a fake git), tests/functional/test_about_term.py (a case of the text), docs/reference.md (the fgraph about gate block near line 143: files, the coarseness), docs/domain-model.md (the About term bullet near line 970 and the JSON contract near line 1030). Decided by S-0233#3, #5, #6; drafted by drafter sonnet-s0233 on 2026-12-10, red and green in a plain clone."
 check = "uv run fgraph about brief --format json | python3 -c \"import json,sys; sys.exit(0 if any(f['path']=='src/flowgraph/about/view.py' and 'B-0121' in f['items'] for f in json.load(sys.stdin)['files']) else 1)\""
 expected_output = "fgraph about brief lists src/flowgraph/about/view.py  (B-0121) under files; --format json holds files as a list of {path, items}, [] for none; outside a git work tree files is [] and about does not refuse"
 created = 2026-12-09 22:04:11+00:00
+started = 2026-12-09 22:15:57+00:00
 
 [[tasks]]
 id = "T-1345"

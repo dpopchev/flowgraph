@@ -11,9 +11,6 @@ complexity = "medium"
 created = 2026-12-09 04:40:18+00:00
 started = 2026-12-09 07:15:09+00:00
 agent = "sonnet-u0090"
-progress = [
-    { text = "red: exit 1", noted = 2026-12-09 07:26:30+00:00, task = "T-1258" },
-]
 depends_on = [
     "U-0089",
 ]
@@ -94,3 +91,13 @@ noted = 2026-12-09 07:07:43+00:00
 supersedes = [
     "U-0090#1",
 ]
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-09 07:26:30+00:00
+task = "T-1258"
+
+[[progress]]
+text = "red: exit 1 (the check on the committed text, the 15 changed files reverted by git apply -R, no stash: 40 failed, 79 errors with the git that fails on PATH)"
+noted = 2026-12-09 08:07:51+00:00
+task = "T-1259"

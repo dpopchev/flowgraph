@@ -29,12 +29,14 @@ reason = "removed on the word of the developer of 2026-12-09 (keep-mine): a seco
 
 [[tasks]]
 id = "T-1310"
-state = "backlog"
+state = "removed"
 title = "Add the functional test of the old server -> a session whose installed fgraph is newer says reconnect on status, on brief and on a refused record"
 description = "Files: tests/functional/test_mcp_older_server.py (new), using the installed override of mcp_session in tests/functional/command.py from the Task before. The refused-record case may use an item file with a missing criterion given, as in B-0118#3; if it cannot be reproduced in process, hand it back as a finding rather than drop it silently. This test is the one the criterion of B-0118 runs."
 check = "bash -c 'uv run pytest -q tests/functional/test_mcp_older_server.py'"
 expected_output = "tests/functional/test_mcp_older_server.py exists and passes: a session through mcp_session with running version 0.40.0 and an installed reader returning 0.41.0 calls status, brief with not_named, and a call on a record holding an item form the server refuses; each answer's text holds 0.40.0, 0.41.0 and reconnect; a session with equal versions holds none of it"
 created = 2026-12-09 16:27:13+00:00
+removed = 2026-12-09 16:30:15+00:00
+reason = "removed on the word of the developer of 2026-12-09 (keep-mine): a second draft of B-0118 written at 18:27 by a writer other than the coordinator, beside the agreed draft; T-1312 covers its functional test."
 
 [[tasks]]
 id = "T-1311"

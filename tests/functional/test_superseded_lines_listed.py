@@ -10,7 +10,7 @@ import pytest
 
 from tests.functional.command import Outcome, fgraph, runs
 
-pytestmark = [pytest.mark.functional, pytest.mark.xfail(strict=True, reason="B-0121")]
+pytestmark = pytest.mark.functional
 
 FEATURE = ["add", "feature", "feat", "--criterion", "c1"]
 STORY = [

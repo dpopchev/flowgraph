@@ -43,3 +43,13 @@ about = [
     "context",
     "mcp-server",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-s0239: two Tasks, the tool context in READ_TOOLS, then the instructions of initialize; complexity low. The tool takes directory alone and no budget: the text of fgraph context is bounded at 10000 characters by default, its closing lines name fgraph terms and fgraph knowledge --live for the rest, both served as tools, and a budget adds a refusal path; it can be added later. The criterion is proved in process through the mcp session of the tests and over a real stdio run of fgraph mcp at the verify; whether a host shows instructions to its model is not known and not claimed."
+noted = 2026-12-09 20:57:52+00:00
+mark = "standing"
+about = [
+    "context",
+    "mcp-server",
+]

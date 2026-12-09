@@ -1,0 +1,14 @@
+id = "B-0131"
+state = "backlog"
+title = "Cut the lint failures in a Task's files that make check finds only at the gate of a later Task of the work item from every one seen to none"
+about = [
+    "task",
+    "check",
+    "gate",
+]
+created = 2026-12-09 12:56:43+00:00
+filed_during = "B-0122"
+
+[criterion]
+observed = "T-1285 of B-0122 completed at b095c4a7 on its pytest check alone; its new file tests/record/config/test_config_test_paths.py fails ruff (E501 at 102 > 100, RUF043 on an unescaped match=). make check met it only before the commit of T-1287, the last Task, whose brief does not name the file, so fgraph commit refuses the fix and T-1287 was blocked (lane sonnet-b0122, 2026-12-09)"
+expected = "a lint failure in a file a Task names is seen before that Task completes, so a later Task never inherits it; how (the commit of each Task running ruff on its named files, or a drafter rule adding lint to each check) not decided"

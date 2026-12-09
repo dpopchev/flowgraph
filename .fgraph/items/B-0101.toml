@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "S-0218"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0101 on 2026-12-09 on main at 69da53d2 (fgraph installed from it), in a throwaway repository after git init -q, fgraph init and fgraph add story Hold --given a --when b --then c: script -qc 'stty cols 50 rows 40; fgraph status --board; fgraph watch --board --count 1'. fgraph status --board exit 0, first line \"board needs 66 columns, has 50: as a list\"; fgraph watch --board --count 1 exit 0, its frame prints the same line whole, no \"...\" on it. CONFIRMS. Not the reason line: the record line of the frame (\"record: /tmp/claude-1000/s/.../scratch...\") is still cut with \"...\" by framed(), as B-0101#1 leaves it."
+on = 2026-12-09 19:57:19+00:00
+
 [criterion]
 observed = "with the code of S-0218 T-1144 as left in its worktree, at a terminal 50 columns wide, fgraph status --board prints the 68-character line 'board needs 66 columns, this terminal has 50: listed as status lists' whole, while a frame of fgraph watch --board cuts it with '...' (framed() cuts every line of a frame to the width)"
 expected = "at 50 columns the reason line of the narrow board reads whole, the same, in a frame of fgraph watch --board and in fgraph status --board"

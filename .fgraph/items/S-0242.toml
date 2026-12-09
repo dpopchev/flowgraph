@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "S-0229"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0242 on 2026-12-10 on main at b2cec575 (installed fgraph rebuilt by the landing), in a throwaway git record: terms widget and thing, thing part-of widget, story S-0001 and finding S-0001#1 about widget. fgraph amend widget --name gadget exits 0 \"renamed widget to gadget\" in exactly one commit \"fgraph: rename term widget to gadget in the record\", git status clean; fgraph about gadget matches the saved fgraph about widget line for line (parts thing, items S-0001, finding S-0001#1); fgraph show thing prints \"part of gadget\"; fgraph show widget exits 2 \"no term 'widget' in the record\"; no about field or relation of the record names widget, only free text does. Refusals, each exit 2 with HEAD unchanged and git status clean: --name thing \"the record holds the term 'thing' already\"; --name gate \"gate cannot be renamed: it is a term of the process\"; with S-0001 started, --name other \"gadget cannot be renamed: S-0001 is started and names it\". A first try of the last refusal before the start renamed to other and was renamed back before it was run again."
+on = 2026-12-09 22:50:32+00:00
+
 [criterion]
 given = "a record whose term widget an item and a knowledge line are about"
 when = "the developer renames widget to gadget on main"

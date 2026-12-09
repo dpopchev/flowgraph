@@ -128,6 +128,12 @@ about = [
     "gate",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Found by lane sonnet-u0090 on 2026-12-09 at the make check of T-1278: make lint fails with \"1 file would be reformatted\" on tests/functional/test_config_commit.py:173 (ruff format joins the def of test_show_lists_the_configuration_on_the_branch onto one line), a T-1259 file (e4cf1c47) that T-1278 names out of bounds; B-0127 is the cause, as for the other five. T-1278 is blocked on it, its five files fixed and uncommitted in the worktree (ruff and pyright pass on them; 7846 tests pass). Open for the developer: add a Task for this file to U-0090, or widen T-1278."
+noted = 2026-12-09 08:57:31+00:00
+mark = "open"
+
 [[progress]]
 text = "red: exit 1"
 noted = 2026-12-09 07:26:30+00:00

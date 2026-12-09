@@ -60,13 +60,15 @@ waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1290"
-state = "started"
+state = "completed"
 title = "Fix the lint of tests/record/config/test_config_test_paths.py -> ruff passes on it"
 description = "Files: tests/record/config/test_config_test_paths.py. The output of T-1285 (b095c4a7) fails ruff: E501 on its docstring (102 > 100) and RUF043 on match=\"development.test_paths\". Added on the word of the developer of 2026-12-09 (lint-task), filed as B-0131. Worked next, before T-1287: T-1287 stays blocked, its files set aside (git stash push -- docs/domain-model.md docs/reference.md src/flowgraph/cli.py src/flowgraph/development/task_red.py src/flowgraph/parser/checks.py tests/development/task_red/test_task_red.py tests/functional/test_complete_red_edited_tests.py, the untracked one with --include-untracked) while this Task commits tests/record/config/test_config_test_paths.py alone; then restored, T-1287 unblocked and committed. The fix is the one already in the worktree. Out of bounds: every other file."
 check = "uv run ruff check tests/record/config/test_config_test_paths.py && uv run ruff format --check tests/record/config/test_config_test_paths.py && uv run pytest -q -p no:cacheprovider tests/record/config/test_config_test_paths.py"
 expected_output = "committed: tests/record/config/test_config_test_paths.py passes ruff check and ruff format --check (its docstring line within 100, match=r\"development\\.test_paths\"); its tests still pass"
 created = 2026-12-09 13:03:07+00:00
 started = 2026-12-09 13:03:45+00:00
+completed = 2026-12-09 13:04:14+00:00
+commit = "9d98d69591dd94078ecf9c4ae09ff4fc1f3aa53d"
 
 [[knowledge]]
 kind = "finding"

@@ -17,6 +17,15 @@ given = "a Story landed on main, its When W"
 when = "fgraph verify S-0001 --no \"what was seen\", then fgraph show of the Bug it files"
 then = "show prints steps with W and seen on with the commit S-0001 landed at"
 
+[[tasks]]
+id = "T-1364"
+state = "backlog"
+title = "File the Bug of a no as one with steps and seen on -> a no at fgraph verify holds the When and the commit of the item verified"
+description = "Changes src/flowgraph/work_item/verify.py (_bug_criterion(item, text) -> Defect | Reproduced in place of _expected_of, called by verify_work_item_no and add_bug_of_no; Commit, NoCommit, evidence_text, make_reproduced imported from flowgraph.criterion; the Spike refusal kept), tests/work_item/test_work_item_verify_no.py (FAULT takes Defect and Reproduced; a kind SLIP for the verified Bugs; completed() takes a commit, default NO_COMMIT; three tests: a Story with a commit, a Bug with steps and a commit, a Bug with no steps), tests/functional/test_verify_no.py (the show lines \"  steps        an action\" and \"  seen on      def5678\"), docs/reference.md (the sentence near lines 2860-2862 that names S-0249), docs/domain-model.md (the verify no paragraph near lines 911-914). The only Task of S-0249; make check before its commit. Decided by S-0249#3; drafted by drafter haiku-s0249 on 2026-12-10, the full suite passing on its sample (8165)."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/work_item/test_work_item_verify_no.py tests/functional/test_verify_no.py && ! grep -q \"S-0249\" docs/reference.md docs/domain-model.md'"
+expected_output = "fgraph verify ID --no TEXT of a completed Story or Upkeep holding a commit files a Bug whose show prints steps with its When and seen on with its commit; a Bug with steps verified no files its own steps and its commit as seen on; an item with no commit, or a Bug with no steps, still files a Bug with neither; docs/reference.md and docs/domain-model.md describe it and no longer name S-0249"
+created = 2026-12-09 23:51:50+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open from the draft agreed by the developer on 2026-12-09 (agree): what steps holds on the Bug a no at fgraph verify files when the item verified is an older Bug with no steps of its own; settled when its Tasks are drafted, else asked of the developer. Its Tasks are drafted once S-0248 has landed, not before: the drafter tries its edits in a clone of main, and the steps and seen on of a Bug are on main only then. From the report of subagent haiku-unfiled of 2026-12-09, not re-read by the coordinator: the Bug is built in src/flowgraph/work_item/verify.py (make_defect at line 103, its expected from _expected_of at lines 48 to 61) and written by _bug_filed of src/flowgraph/command/react.py lines 151 to 159; a completed item holds its commit (src/flowgraph/work_item/held_file.py lines 121 and 122)."

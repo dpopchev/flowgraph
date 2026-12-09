@@ -75,3 +75,17 @@ def test_a_budget_under_the_status_and_its_closing_lines_is_refused_naming_the_n
         ),
     ):
         session_text(STATUS, PROJECT, PROCESS, STANDING, QUESTIONS, 0, Budget(5))
+
+
+def test_the_open_lines_all_fit_and_the_closing_line_counts_the_others() -> None:
+    assert session_text(STATUS, [], [], [], QUESTIONS, 2, Budget(1000)) == (
+        STATUS + "".join(QUESTIONS) + closing_open(2)
+    )
+
+
+def test_a_question_after_one_that_does_not_fit_is_not_taken() -> None:
+    questions = ["a long first question\n", "q\n"]
+    budget = len(STATUS) + len("q\n") + len(closing_open(2))
+    assert session_text(STATUS, [], [], [], questions, 0, Budget(budget)) == (
+        STATUS + closing_open(2)
+    )

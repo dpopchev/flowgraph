@@ -5,15 +5,14 @@ src/new.py does not.
 """
 
 import json
-import subprocess
 from pathlib import Path
 from textwrap import indent
 from typing import Any
 
 import pytest
 
-from flowgraph.cli import open_git
-from tests.functional.command import Outcome, fgraph, fgraph_on_git
+from tests.functional.command import Outcome, fgraph, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -204,18 +203,16 @@ def test_the_id_of_an_item_is_refused(record: Path) -> None:
 
 
 def test_a_path_outside_the_repository_is_refused_with_nothing_on_stdout(tmp_path: Path) -> None:
-    project = tmp_path / "project"
-    project.mkdir()
-    subprocess.run(["git", "init", "--quiet"], cwd=project, check=True)
-    outcome = fgraph_on_git([*THROUGH, "../elsewhere.txt", "src/new.py"], project)
+    repo = FakeGit(tmp_path / "project")
+    outcome = fgraph_on_fake([*THROUGH, "../elsewhere.txt", "src/new.py"], repo.checkout, repo)
     assert (outcome.status, outcome.out) == (2, "")
 
 
 def test_a_path_outside_the_repository_is_named_in_the_refusal(tmp_path: Path) -> None:
-    project = tmp_path / "project"
-    project.mkdir()
-    subprocess.run(["git", "init", "--quiet"], cwd=project, check=True)
-    outcome = fgraph([*THROUGH, "../elsewhere.txt", "src/new.py"], project, open_git=open_git)
+    repo = FakeGit(tmp_path / "project")
+    outcome = fgraph(
+        [*THROUGH, "../elsewhere.txt", "src/new.py"], repo.checkout, open_git=repo.open_git
+    )
     assert "../elsewhere.txt" in last_error_line(outcome)
 
 

@@ -1,7 +1,7 @@
 """The criterion of B-0059: --not-named with no started Task lists the files no Task names.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
+process is started (F-0047#1). The check of a Task is run by a shell.
 """
 
 import subprocess
@@ -12,7 +12,8 @@ from pathlib import Path
 import pytest
 
 from flowgraph.cli import run_quiet
-from tests.functional.command import Outcome, fgraph_on_git
+from tests.functional.command import Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -22,28 +23,22 @@ TITLE = "Raise the Stories fgraph lists from 0 to 1"
 ADD_STORY = ["add", "story", TITLE, *CRITERION]
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 ON = "[development]\nenabled = true\n"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def checking(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd on its files and the real git, the check run by shell_check."""
-    return fgraph_on_git(argv, cwd, run_check=shell_check, run_red=run_quiet)
+def checking(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
+    """Run the command in cwd on its files and the fake git, the check run by shell_check."""
+    return fgraph_on_fake(argv, cwd, repo, run_check=shell_check, run_red=run_quiet)
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
 
 
 def shell_check(command: str, directory: Path) -> int:
     """The exit status of the check command run by a shell in directory."""
     return subprocess.run(command, shell=True, cwd=directory, check=False).returncode
-
-
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
 
 
 def write(where: Path, *names: str) -> None:
@@ -53,73 +48,60 @@ def write(where: Path, *names: str) -> None:
         (where / name).write_text("a change\n", encoding="utf-8")
 
 
-def worktree_of(tmp_path: Path, outputs: Sequence[str]) -> Path:
+def worktree_of(tmp_path: Path, outputs: Sequence[str], repo: FakeGit) -> Path:
     """The worktree of a started Story with one backlog Task per output, T-0001 the first."""
-    checkout = tmp_path / "project"
+    checkout = repo.checkout
     record = checkout / ".fgraph"
     record.mkdir(parents=True)
-    git(checkout, "init", "--quiet", "--initial-branch", "main")
     (record / "config.toml").write_text(ON, encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
-    checking(ADD_STORY, checkout)
+    repo.commit_all(checkout, "chore: turn the development on")
+    checking(ADD_STORY, checkout, repo)
     for output in outputs:
         task = ["add", "task", "a title", "--parent", "S-0001", "--output", output]
-        checking([*task, "--check", f"test -e {output.removeprefix('changed: ')}"], checkout)
-    checking(["start", "S-0001"], checkout)
+        checking([*task, "--check", f"test -e {output.removeprefix('changed: ')}"], checkout, repo)
+    checking(["start", "S-0001"], checkout, repo)
     return tmp_path / WORKTREE
 
 
-def completed(worktree: Path, task: str, *names: str) -> None:
+def completed(worktree: Path, repo: FakeGit, task: str, *names: str) -> None:
     """Start the Task, write and commit its files through fgraph, complete it at that commit."""
-    checking(["start", task], worktree)
+    checking(["start", task], worktree, repo)
     write(worktree, *names)
-    committed = checking(["commit", task, "--message", "feat: add the output"], worktree)
-    checking(["complete", task, "--commit", committed.out.split()[-1]], worktree)
+    committed = checking(["commit", task, "--message", "feat: add the output"], worktree, repo)
+    checking(["complete", task, "--commit", committed.out.split()[-1]], worktree, repo)
 
 
-def not_named(cwd: Path) -> Outcome:
+def not_named(cwd: Path, repo: FakeGit) -> Outcome:
     """The outcome of fgraph brief S-0001 --not-named, run in cwd."""
-    return checking(["brief", "S-0001", "--not-named"], cwd)
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    return checking(["brief", "S-0001", "--not-named"], cwd, repo)
 
 
 def test_every_task_completed_a_file_committed_that_no_task_names_is_listed(
     tmp_path: Path,
+    repo: FakeGit,
 ) -> None:
-    worktree = worktree_of(tmp_path, ["changed: src/named.py"])
-    completed(worktree, "T-0001", "src/named.py")
+    worktree = worktree_of(tmp_path, ["changed: src/named.py"], repo)
+    completed(worktree, repo, "T-0001", "src/named.py")
     write(worktree, "other.txt")
-    git(worktree, "add", "other.txt")
-    git(worktree, "commit", "--quiet", "--message", "chore: add a stray")
-    listed = not_named(worktree)
+    repo.commit_all(worktree, "chore: add a stray", "other.txt")
+    listed = not_named(worktree, repo)
     assert (listed.status, listed.out) == (0, "other.txt\n")
 
 
-def test_every_task_completed_every_file_named_lists_nothing(tmp_path: Path) -> None:
-    worktree = worktree_of(tmp_path, ["changed: src/named.py"])
-    completed(worktree, "T-0001", "src/named.py")
-    listed = not_named(worktree)
+def test_every_task_completed_every_file_named_lists_nothing(tmp_path: Path, repo: FakeGit) -> None:
+    worktree = worktree_of(tmp_path, ["changed: src/named.py"], repo)
+    completed(worktree, repo, "T-0001", "src/named.py")
+    listed = not_named(worktree, repo)
     assert (listed.status, listed.out) == (0, "")
 
 
 def test_between_two_tasks_a_file_committed_that_no_task_names_is_listed(
     tmp_path: Path,
+    repo: FakeGit,
 ) -> None:
-    worktree = worktree_of(tmp_path, ["changed: src/named.py", "changed: src/later.py"])
-    completed(worktree, "T-0001", "src/named.py")
+    worktree = worktree_of(tmp_path, ["changed: src/named.py", "changed: src/later.py"], repo)
+    completed(worktree, repo, "T-0001", "src/named.py")
     write(worktree, "other.txt")
-    git(worktree, "add", "other.txt")
-    git(worktree, "commit", "--quiet", "--message", "chore: add a stray")
-    listed = not_named(worktree)
+    repo.commit_all(worktree, "chore: add a stray", "other.txt")
+    listed = not_named(worktree, repo)
     assert (listed.status, listed.out) == (0, "other.txt\n")

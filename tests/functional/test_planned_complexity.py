@@ -1,21 +1,20 @@
 """The criterion of S-0129: driven by an agent, a work item is pulled only with a complexity.
 
-The development is on with `driver = "agent"` and no `parallel`, and the record holds S-0001
-with a Task and the complexity low and S-0002 with a Task and none, neither waiting. With the
-driver left out the Tasks alone decide. Run end to end through `run` on a real git repository
-in a temporary directory, never a faked git; the identity of its commits comes from the
-environment and no git config is read.
-"""
+The development is on with `driver = "agent"` and no `parallel`, and the record holds S-0001 with a
+Task and the complexity low and S-0002 with a Task and none, neither waiting. With the driver left
+out the Tasks alone decide. Run end to end through `run` on the fake of the port of git,
+tests/functional/fake_git.py; no git process is started (F-0047#1)."""
 
 import json
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Unpack
 
 import pytest
 
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -27,12 +26,17 @@ NO_COMPLEXITY = (
     "fgraph: error: S-0002 has no complexity to start with: "
     "set it with fgraph amend S-0002 --complexity low, medium or high"
 )
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
+
+
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
 
 
 def story(title: str, complexity: str | None = None) -> list[str]:
@@ -56,83 +60,70 @@ def task(parent: str) -> list[str]:
     ]
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
-def checkout_with(tmp_path: Path, config: str) -> Path:
+def checkout_with(config: str, repo: FakeGit) -> Path:
     """The checkout of main holding that config, S-0001 with low and S-0002 with no complexity."""
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
+    path = repo.checkout
     (path / ".fgraph").mkdir()
     (path / ".fgraph" / "config.toml").write_text(config, encoding="utf-8")
-    git(path, "add", ".fgraph/config.toml")
-    git(path, "commit", "--quiet", "--message", "chore: turn the development on")
+    repo.commit_all(path, "chore: turn the development on")
     for argv in (story("title 1", "low"), story("title 2"), task("S-0001"), task("S-0002")):
-        fgraph(argv, path)
+        fgraph(argv, path, repo)
     return path
 
 
 @pytest.fixture
-def agent_checkout(tmp_path: Path) -> Path:
+def agent_checkout(repo: FakeGit) -> Path:
     """The checkout with the development driven by an agent."""
-    return checkout_with(tmp_path, DRIVEN_BY_AN_AGENT)
+    return checkout_with(DRIVEN_BY_AN_AGENT, repo)
 
 
 @pytest.fixture
-def developer_checkout(tmp_path: Path) -> Path:
+def developer_checkout(repo: FakeGit) -> Path:
     """The checkout with the development on and the driver left out."""
-    return checkout_with(tmp_path, DEVELOPMENT_ON)
+    return checkout_with(DEVELOPMENT_ON, repo)
 
 
 class TestStatusAsJsonDrivenByAnAgent:
     def test_can_start_lists_the_work_item_with_a_complexity_alone(
-        self, agent_checkout: Path
+        self, agent_checkout: Path, repo: FakeGit
     ) -> None:
         document: dict[str, Any] = json.loads(
-            fgraph(["status", "--format", "json"], agent_checkout).out
+            fgraph(["status", "--format", "json"], agent_checkout, repo).out
         )
         assert document["can_start"] == ["S-0001"]
 
 
 class TestStatusAsJsonDrivenByADeveloper:
-    def test_can_start_lists_both_work_items(self, developer_checkout: Path) -> None:
+    def test_can_start_lists_both_work_items(self, developer_checkout: Path, repo: FakeGit) -> None:
         document: dict[str, Any] = json.loads(
-            fgraph(["status", "--format", "json"], developer_checkout).out
+            fgraph(["status", "--format", "json"], developer_checkout, repo).out
         )
         assert document["can_start"] == ["S-0001", "S-0002"]
 
 
 def test_a_start_with_no_complexity_is_refused_naming_it_and_the_amend(
     agent_checkout: Path,
+    repo: FakeGit,
 ) -> None:
-    refused = fgraph(["start", "S-0002"], agent_checkout)
+    refused = fgraph(["start", "S-0002"], agent_checkout, repo)
     assert (refused.status, refused.err.splitlines()[-1]) == (2, NO_COMPLEXITY)
 
 
-def test_a_start_of_the_one_with_a_complexity_exits_with_zero(agent_checkout: Path) -> None:
-    assert fgraph(["start", "S-0001"], agent_checkout).status == 0
+def test_a_start_of_the_one_with_a_complexity_exits_with_zero(
+    agent_checkout: Path, repo: FakeGit
+) -> None:
+    assert fgraph(["start", "S-0001"], agent_checkout, repo).status == 0
 
 
-def test_a_start_once_amended_with_a_complexity_exits_with_zero(agent_checkout: Path) -> None:
-    fgraph(["amend", "S-0002", "--complexity", "medium"], agent_checkout)
-    assert fgraph(["start", "S-0002"], agent_checkout).status == 0
+def test_a_start_once_amended_with_a_complexity_exits_with_zero(
+    agent_checkout: Path, repo: FakeGit
+) -> None:
+    fgraph(["amend", "S-0002", "--complexity", "medium"], agent_checkout, repo)
+    assert fgraph(["start", "S-0002"], agent_checkout, repo).status == 0
 
 
 @pytest.mark.parametrize("item", ["S-0001", "S-0002"])
-def test_a_start_driven_by_a_developer_exits_with_zero(developer_checkout: Path, item: str) -> None:
-    assert fgraph(["start", item], developer_checkout).status == 0
+def test_a_start_driven_by_a_developer_exits_with_zero(
+    developer_checkout: Path, item: str, repo: FakeGit
+) -> None:
+    assert fgraph(["start", item], developer_checkout, repo).status == 0

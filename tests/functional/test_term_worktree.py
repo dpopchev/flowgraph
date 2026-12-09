@@ -3,18 +3,19 @@
 The worktree of a started work item reads the terms of the record of main, as it reads the Task
 ids of every worktree; a term added or related on its branch is refused naming the work item the
 branch owns.
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
+process is started (F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -37,54 +38,40 @@ AFTER = ["add", "term", "lane", "--means", "one work item in its own worktree"]
 RELATE = ["relate", "gate", "part-of", "lane"]
 BRANCH = "wi/S-0001-raise-the-stories-fgraph"
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
 
 
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
+
+
+@pytest.fixture
+def checkout(repo: FakeGit) -> Path:
     """The checkout of main and the worktree of started S-0001, a term added before and after.
 
     The term added before the start is in the branch of the worktree too; the one added after it
     is on main alone.
     """
-    path = tmp_path / "project"
+    path = repo.checkout
     (path / ".fgraph").mkdir(parents=True)
-    git(path, "init", "--quiet", "--initial-branch", "main")
     config = path / ".fgraph" / "config.toml"
     config.write_text("[development]\nenabled = true\n", encoding="utf-8")
-    git(path, "add", ".fgraph/config.toml")
-    git(path, "commit", "--quiet", "--message", "chore: turn the development on")
+    repo.commit_all(path, "chore: turn the development on")
     for argv in (ADD_STORY, ADD_TASK, BEFORE, ["start", "S-0001"], AFTER):
-        fgraph(argv, path)
+        fgraph(argv, path, repo)
     return path
 
 
 class TestTermsReadInTheWorktreeOfAStartedWorkItem:
     @pytest.fixture
-    def listed(self, checkout: Path, tmp_path: Path) -> Outcome:
-        return fgraph(["terms"], tmp_path / WORKTREE)
+    def listed(self, checkout: Path, tmp_path: Path, repo: FakeGit) -> Outcome:
+        return fgraph(["terms"], tmp_path / WORKTREE, repo)
 
     def test_terms_exits_with_zero(self, listed: Outcome) -> None:
         assert listed.status == 0
@@ -96,16 +83,16 @@ class TestTermsReadInTheWorktreeOfAStartedWorkItem:
         )
 
     def test_show_of_a_term_added_on_main_after_the_start_prints_its_meaning(
-        self, checkout: Path, tmp_path: Path
+        self, checkout: Path, tmp_path: Path, repo: FakeGit
     ) -> None:
-        shown = fgraph(["show", "lane"], tmp_path / WORKTREE)
+        shown = fgraph(["show", "lane"], tmp_path / WORKTREE, repo)
         assert "one work item in its own worktree" in shown.out
 
 
 class TestATermAddedOnTheBranchOfAWorkItem:
     @pytest.fixture
-    def refused(self, checkout: Path, tmp_path: Path) -> Outcome:
-        return fgraph(["add", "term", "other", "--means", "a meaning"], tmp_path / WORKTREE)
+    def refused(self, checkout: Path, tmp_path: Path, repo: FakeGit) -> Outcome:
+        return fgraph(["add", "term", "other", "--means", "a meaning"], tmp_path / WORKTREE, repo)
 
     def test_exits_with_two(self, refused: Outcome) -> None:
         assert refused.status == 2
@@ -121,8 +108,8 @@ class TestATermAddedOnTheBranchOfAWorkItem:
 
 class TestATermRelatedOnTheBranchOfAWorkItem:
     @pytest.fixture
-    def refused(self, checkout: Path, tmp_path: Path) -> Outcome:
-        return fgraph(RELATE, tmp_path / WORKTREE)
+    def refused(self, checkout: Path, tmp_path: Path, repo: FakeGit) -> Outcome:
+        return fgraph(RELATE, tmp_path / WORKTREE, repo)
 
     def test_exits_with_two(self, refused: Outcome) -> None:
         assert refused.status == 2

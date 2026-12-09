@@ -46,50 +46,76 @@ from flowgraph.development.sync_git import behind_main, holds, merge_branch, unc
 class WorkTree:
     """The git work tree a record is inside: its top and its steps, each bound to it.
 
-    `commit_files` commits the files, relative to the top, alone with a message and returns the
-    sha; `short_sha` gives the abbreviation git gives a sha, the sha as it is for none;
-    `add_worktree` checks out a new branch at a commit in a new worktree at a path;
-    `ignores` is true when a rule git reads names a path, `ignore_rule` gives that rule or None.
-    `current_branch` names the branch the
-    work tree is on, empty on none; `find_branches` lists the branches matching a pattern;
-    `find_worktree` is the worktree of a branch, or None; `find_worktrees` lists every worktree
-    of the repository. `changed_files` lists the files a commit changed, as paths from the top, a
-    merge commit by what it brought to its first parent, and answers None for a sha git does not
-    know. `touched_path` is true when a commit of the history of HEAD changed the file at a path
-    from the top, a deleted file too. `uncommitted_files` lists the files changed in the work
-    tree and not committed, as paths from the top; `branch_files` the files changed on the branch
-    since it left main, committed, as paths from the top (B-0059). `first_parent_subjects` lists
-    the sha and subject of each commit of the first-parent history of a commit, oldest first;
-    `checked_out_at` checks a commit out detached in a worktree of its own, removed after the
-    with (B-0047). `landing` holds the steps only a landing takes, `release` those only a
-    release takes. `holds_in` is true when a ref holds a commit, None for a sha git does not
-    know; `tracking_ref` names the ref a branch tracks, None for none. Each step raises GitError
-    when git refuses it.
+    The docstring after each field is the expectation of the step: its arguments, its answer
+    and when it refuses. A refusal is GitError, `<the git command> failed: <its error output>`
+    unless a line says another; a commit or tag refused for want of an identity says "git has no
+    identity to commit with: set user.name and user.email". A step left out has its default, in
+    flowgraph.development.no_steps.
     """
 
     path: Path
+    """path -> the top of this work tree."""
     commit_files: Callable[[Sequence[Path], str], str]
+    """commit_files(files, message) -> the whole sha of a commit on this branch holding those
+    files alone, a file gone a deletion, else staged or changed stays | refuses (a hook, no
+    identity, nothing to commit): no commit, the files unstaged."""
     add_worktree: Callable[[str, Path, str], None]
+    """add_worktree(branch, path, commit) -> None: a new branch at the commit (a sha or "HEAD"),
+    its folder holding every file of the commit, no untracked one | refuses: the branch or the
+    folder is there; nothing made."""
     current_branch: Callable[[], str]
+    """current_branch() -> the name of the branch | "" on none (detached)."""
     find_branches: Callable[[str], list[str]]
+    """find_branches(pattern) -> the names of the branches matching the glob, by name | []."""
     find_worktree: Callable[[str], Path | None]
+    """find_worktree(branch) -> the folder the branch is checked out in | None: in none."""
     find_worktrees: Callable[[], list[Path]]
+    """find_worktrees() -> the folder of every worktree, the first checkout first."""
     ignores: Callable[[Path], bool] = ignores_nothing
+    """ignores(path) -> True when a rule git reads names the path, tracked or not | False |
+    refuses: a path outside the work tree."""
     changed_files: Callable[[str], list[str] | None] = knows_no_commit
+    """changed_files(commit) -> the paths from the top the commit changed, a merge by what it
+    brought to its first parent | None: git knows no commit of that sha."""
     uncommitted_files: Callable[[], list[str]] = lists_no_change
+    """uncommitted_files() -> the paths from the top, sorted, once each: tracked and differing
+    from HEAD, and untracked not ignored | refuses: a repository with no commit."""
     branch_files: Callable[[], list[str]] = lists_no_change
+    """branch_files() -> the paths the commits of this branch changed since it left main, sorted
+    | refuses: there is no branch main (B-0059)."""
     landing: LandingSteps = NO_LANDING
+    """landing: the steps only a landing takes."""
     release: ReleaseSteps = NO_RELEASE
+    """release: the steps only a release takes."""
     touched_path: Callable[[str], bool] = touches_no_path
+    """touched_path(path) -> True when a commit in the history of HEAD changed a file of exactly
+    that name, deleted or renamed since too | False: none did, or it is no file (S-0080)."""
     first_parent_subjects: Callable[[str], list[tuple[str, str]]] = lists_no_subject
+    """first_parent_subjects(commit) -> the (whole sha, subject) of each commit of its
+    first-parent history, oldest first | refuses: an unknown sha."""
     checked_out_at: Callable[[str], AbstractContextManager[Path]] = checks_out_nothing
+    """checked_out_at(revision) -> a context manager: the folder of that commit's files, gone
+    after the block, also when it raises | refuses on entry or exit (B-0047)."""
     ignore_rule: Callable[[Path], IgnoreRule | None] = names_no_rule
+    """ignore_rule(path) -> the IgnoreRule(source, line, pattern) of the last rule that matches
+    | None: no rule | refuses as ignores."""
     holds_in: Callable[[str, str], bool | None] = holds_nowhere
+    """holds_in(ref, commit) -> True: the ref is the commit or comes after it | False | None: git
+    knows no such commit | refuses: no such ref."""
     tracking_ref: Callable[[str], str | None] = tracks_nothing
+    """tracking_ref(branch) -> "refs/remotes/<remote>/<branch>" | None: it tracks none."""
     short_sha: Callable[[str], str] = keeps_sha
+    """short_sha(commit) -> git's abbreviation of it, "HEAD" the sha this work tree is on |
+    refuses: an unknown commit."""
     tracked_changes: Callable[[], list[str]] = lists_no_tracked_change
+    """tracked_changes() -> the tracked files changed since HEAD; an untracked one is none."""
     holds_branch: Callable[[str], bool] = holds_no_branch
+    """holds_branch(branch) -> True when HEAD holds every commit of it | False | refuses: no
+    such branch."""
     merge_branch: Callable[[str, str], list[str]] = merges_nothing
+    """merge_branch(branch, message) -> []: one merge commit, never a fast-forward | the files
+    in conflict: nothing merged | refuses with no file in conflict (an untracked file in the
+    way)."""
 
 
 # The git work tree the directory is inside, or None when it is inside none.

@@ -23,37 +23,58 @@ def _lists_none(*_: object) -> list[str]:
 
 @dataclass(frozen=True)
 class LandingSteps:
-    """The steps only a landing takes in a work tree, each bound to it.
+    """The steps only a landing takes in a work tree, each bound to it and asked on the checkout
+    of main.
 
-    `merge` merges a branch as a merge of its own, held uncommitted, and merges nothing when git
-    refuses; it answers None while a merge is held, and the short sha of the commit the work tree
-    is on when the branch brings no change; `abort_merge` drops a merge held; `commit_merge`
-    commits it under a message and returns its short sha; `commit_squash` commits it as one
-    commit of the branch of the work tree alone, and merges nothing when git refuses;
-    `can_fast_forward` is true when a branch holds every commit the work tree is on;
-    `fast_forward` moves the work tree to the tip of a branch with no commit and returns its
-    short sha; `remove_worktree` and `delete_branch` remove the worktree and the branch,
-    `delete_unmerged_branch` a branch whose commits the work tree does not hold; `push` pushes a
-    branch to the one it tracks and returns the name of the remote; `upstream` names the remote
-    a branch tracks and its ref there, refused for a branch that tracks none. `publish` pushes a
-    branch, under its own name, to the remote another branch tracks and returns the name of the
-    remote. `behind_main` lists the files outside the record, a directory under the top, that
-    main changed since a branch left it. Each step raises GitError when git refuses it.
+    The docstring after each field is the expectation of the step: its arguments, what it
+    answers and when it refuses. A refusal is GitError, as of WorkTree.
     """
 
     merge: Callable[[str], str | None]
+    """merge(branch) -> None: the merge is held, the files merged are in the folder, no commit
+    made | the short sha main is on: the branch brings nothing, nothing is held | raises
+    MergeConflictError("main and <branch> conflict in <files> -- nothing is merged; run fgraph
+    sync in its worktree") | refuses: a merge is held already, left as it is, or any other
+    cause; nothing is merged."""
     abort_merge: Callable[[], None]
+    """abort_merge() -> None: the files the merge brought are as HEAD has them, a change of a
+    gate to them dropped and any other change kept; nothing when none is held."""
     commit_merge: Callable[[str], str]
+    """commit_merge(message) -> the short sha of a commit with two parents | refuses: the merge
+    is still held."""
     commit_squash: Callable[[str], str]
+    """commit_squash(message) -> the short sha of a commit with one parent, of the merge held |
+    refuses: nothing is held, or the commit is refused; nothing is merged then and a change not
+    staged stays."""
     can_fast_forward: Callable[[str], bool]
+    """can_fast_forward(branch) -> True when the branch holds every commit this work tree is on
+    | False | refuses: no such branch."""
     fast_forward: Callable[[str], str]
+    """fast_forward(branch) -> the short sha of the tip, the folder has its files, no commit
+    made | refuses when can_fast_forward is False; nothing is merged."""
     remove_worktree: Callable[[Path], None]
+    """remove_worktree(path) -> None: the folder is gone | refuses: it holds a changed or an
+    untracked file, and stays."""
     delete_branch: Callable[[str], None]
+    """delete_branch(branch) -> None | refuses: not merged, or checked out in a worktree, so
+    remove_worktree comes first."""
     delete_unmerged_branch: Callable[[str], None]
+    """delete_unmerged_branch(branch) -> None, merged or not, the step of a branch landed by
+    squash | refuses: checked out."""
     push: Callable[[str], str]
+    """push(branch) -> the name of the remote, the branch pushed to the branch it tracks |
+    raises GitError("<branch> tracks no branch of a remote to push to") | refuses: the remote
+    cannot be reached or is ahead; main here stays as it is."""
     upstream: Callable[[str], tuple[str, str]]
+    """upstream(branch) -> (remote, its ref there) | raises GitError("<branch> tracks no branch
+    of a remote to push to")."""
     publish: Callable[[str, str], str] = _lands_nothing
+    """publish(branch, beside) -> the name of the remote `beside` tracks, the branch there under
+    its own name, no upstream set | raises as upstream, of `beside` | refuses as push."""
     behind_main: Callable[[str, Path], list[str]] = _lists_none
+    """behind_main(branch, inside) -> the files main changed since the branch left it, outside
+    the directory `inside` and whose content on main differs from the branch's, so its own
+    squash lists none | []."""
 
 
 # The steps of a landing in a work tree built without them: each one refuses, as no such work
@@ -70,18 +91,24 @@ def _releases_nothing(*_: object) -> Never:
 class ReleaseSteps:
     """The steps only a release takes in a work tree, each bound to it.
 
-    `find_tags` lists the tags matching a pattern; `holds_commit` is true when a tag holds a
-    commit and None for a sha git does not know; `tagged_at` is when a tag was made; `make_tag`
-    makes an annotated tag under a message on the head of a branch and returns the short sha of
-    that commit, refused for a tag that exists; `push_tag` pushes a tag to the remote a branch
-    tracks and returns the name of the remote. Each step raises GitError when git refuses it.
+    The docstring after each field is the expectation of the step: its arguments, what it
+    answers and when it refuses. A refusal is GitError, as of WorkTree.
     """
 
     find_tags: Callable[[str], list[str]]
+    """find_tags(pattern) -> the names of the tags matching the glob, by name | []."""
     holds_commit: Callable[[str, str], bool | None]
+    """holds_commit(tag, commit) -> True: the tag is the commit or comes after it | False |
+    None: git knows no such commit | refuses: no such tag."""
     tagged_at: Callable[[str], datetime]
+    """tagged_at(tag) -> when it was made, an aware datetime, that of its commit for a light tag
+    | raises GitError("<tag> is no tag of the repository")."""
     make_tag: Callable[[str, str, str], str]
+    """make_tag(tag, message, branch) -> the short sha of the head of the branch, annotated with
+    the tag | refuses: the tag is there and stays, or git has no identity."""
     push_tag: Callable[[str, str], str]
+    """push_tag(branch, tag) -> the name of the remote the branch tracks | raises GitError("<branch>
+    tracks no branch of a remote to push to") | refuses: the remote holds a tag of that name."""
 
 
 # The steps of a release in a work tree built without them: each one refuses.

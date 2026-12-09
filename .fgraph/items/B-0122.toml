@@ -1,5 +1,5 @@
 id = "B-0122"
-state = "backlog"
+state = "started"
 title = "Cut the Tasks that change existing tests and their source in one commit that fgraph complete refuses for a green parent from every one to none"
 about = [
     "task",
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-09 05:34:27+00:00
+started = 2026-12-09 12:44:48+00:00
+agent = "sonnet-b0122"
 filed_during = "S-0227"
 
 [criterion]

@@ -1,0 +1,13 @@
+id = "B-0123"
+state = "backlog"
+title = "fgraph brief ID --not-named in a worktree lists only the files changed in that worktree"
+about = [
+    "brief",
+    "worktree",
+]
+created = 2026-12-09 05:34:29+00:00
+filed_during = "S-0227"
+
+[criterion]
+observed = "in the worktree of S-0227, fgraph brief S-0227 --not-named and fgraph commit listed uncommitted files of the checkout of main (docs/reference.md, src/flowgraph/context/*, src/flowgraph/parser/context.py, tests/context/*, tests/functional/test_context_vocabulary.py), changed there by another session's landing of S-0228 (found by lane sonnet-s0227 on 2026-12-09; not reproduced yet)"
+expected = "--not-named and the warning of fgraph commit read the worktree they run in, and list none of the files of the checkout of main"

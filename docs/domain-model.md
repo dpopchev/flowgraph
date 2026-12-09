@@ -1530,7 +1530,10 @@ not hold is -32602 and a run that raised -32603; arguments a tool does not take 
 naming the first one. Here each call is a run of fgraph in the directory it names, `run()` of
 `src/flowgraph/cli.py` in process on the effects `main()` gives it, so one server writes main and
 the worktree of a work item; the result is what the command printed, a refusal its one line as a
-tool error (`isError`). `mcp` writes nothing itself and is of `READS`, so the server holds no lock
+tool error (`isError`). Each call of a tool reads the version of fgraph installed then; when it
+differs from the `serverInfo` version of the running server, the answer, a result, a tool error
+or the message of a -32603, ends with a text naming both versions and asking to reconnect the
+session (B-0118), whatever the record holds. `mcp` writes nothing itself and is of `READS`, so the server holds no lock
 while it serves and each write takes its own as the command line does; it needs no record; it
 exits 0 when stdin closes. The tool of S-0157 is `status`, its one argument `directory`, returning
 what `fgraph status --format json --short` prints there since S-0170, the short document of Status

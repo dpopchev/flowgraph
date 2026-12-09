@@ -3,7 +3,7 @@
 from flowgraph.about.links import FileLinks, ItemLinks, TermLinks, Touching
 from flowgraph.across.knowledge_governed import governed_text
 from flowgraph.across.knowledge_list import KnowledgeEntry
-from flowgraph.knowledge import KnowledgeRow, line_ref, line_text
+from flowgraph.knowledge import KnowledgeRow, line_ref, line_text, superseded_text
 
 
 def item_text(links: ItemLinks) -> str:
@@ -16,7 +16,10 @@ def item_text(links: ItemLinks) -> str:
         ("terms", [f"{term.name}  {term.meaning}" for term in links.terms]),
         (
             "knowledge",
-            [line_text(links.id, place, row) for place, row in enumerate(links.knowledge, 1)],
+            [
+                f"{line_text(links.id, place, row)}{superseded_text(row.superseded_by)}"
+                for place, row in enumerate(links.knowledge, 1)
+            ],
         ),
     ]
     return f"{links.id}  {links.title}\n" + "".join(

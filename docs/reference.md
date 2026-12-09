@@ -226,6 +226,10 @@ fgraph knowledge --search "holds no state"
 # 2026-11-22 UTC  decision  S-0001#1  the gate holds no state  (governs src/gate.py)
 ```
 
+`fgraph about` of a work item or a Feature lists each of its knowledge lines that a later
+line supersedes with `(superseded by REF)` at its end, and `superseded_by`, a list of refs
+(`[]` for a live line), in its JSON line.
+
 `fgraph about` of an item, a term or a file takes `--format json` too and prints its
 links as one JSON document, each relation under its key with `[]` for none, keys
 sorted and null for nothing, the same bytes on two runs; text stays the default;
@@ -331,7 +335,9 @@ and the terms it, its Feature or a line under `Governed by` is about under
 `Terms`. A section with nothing in it is left out. A Task names a path in its
 title, its output or its description by the rule the complete of a Task reads, below.
 Under `Governed by` a line a later line supersedes is left out;
-`fgraph about` of a file lists every one. A started work item is told under
+`fgraph about` of a file lists every one. A line of the Feature or of the work item that a
+later line supersedes is listed, ending with `(superseded by REF)` as `fgraph show` lists it,
+and holds `superseded_by`, a list of refs, in the JSON. A started work item is told under
 `Superseded since its start` each such line superseded since it started, with the refs of both. `--format json` prints the same as one
 JSON document, keys sorted and `null` for nothing, the same bytes on two runs. A
 Feature id, a Task id and an id the record does not hold are refused, exit 2:

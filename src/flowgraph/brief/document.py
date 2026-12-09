@@ -43,9 +43,9 @@ def chosen_brief_format(format_: str) -> str:
     return format_
 
 
-def _line(row: KnowledgeRow | KnowledgeEntry) -> Part:
-    """A knowledge line with the seven keys fgraph about lists; the mark is null for none."""
-    return knowledge_fields(row)
+def _line(row: KnowledgeRow) -> Part:
+    """A knowledge line with the eight keys fgraph about lists; the mark is null for none."""
+    return {**knowledge_fields(row), "superseded_by": list(row.superseded_by)}
 
 
 def _task(task: TaskRow) -> Part:
@@ -95,7 +95,10 @@ def _feature(feature: FeatureBrief | None) -> Part | None:
 
 def _governing(entries: Iterable[KnowledgeEntry]) -> list[Part]:
     """The lines that govern, each with the id of the item that holds it."""
-    return [{"item": entry.item, **_line(entry), "ref": entry.ref or None} for entry in entries]
+    return [
+        {"item": entry.item, **knowledge_fields(entry), "ref": entry.ref or None}
+        for entry in entries
+    ]
 
 
 def brief_json(brief: Brief) -> str:

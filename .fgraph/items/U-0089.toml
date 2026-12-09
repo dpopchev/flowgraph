@@ -1,5 +1,5 @@
 id = "U-0089"
-state = "started"
+state = "completed"
 title = "Cut the git processes the ten slowest test modules start from every landing they run to none, on a fake git"
 description = "The ten modules by serial seconds of 2026-12-08 (tests/functional/): test_land_merge 31 s, test_watch_worktree 29, test_mcp_planning 28.5 (child process: left to the fourth work item if it starts fgraph as a process), test_start_next_branch 28, test_remove_started_work_item 27, test_land_delivered 26, test_hand 25, test_land_pull_request 22 (governed by U-0060#5), test_quickstart 21.7 (child process: same), test_about_deleted_file 21. The fake keeps to the expectations the first work item lists; the trial fake (262 lines) and the trial diff of test_land_merge are in /tmp/claude-1000/s/720943615259/scratchpad/git-fake/. Hard points: add_worktree must leave the commit's files on disk, merge must leave the merged files before any commit, conflicts are by files not lines, checked_out_at is asked with sha^. Also here: build the argument parser of fgraph once per test run (6.4 ms a run; the trial module went 1.4 s -> 0.5 s), if the drafter finds it fits a Task of this item."
 parent = "F-0047"
@@ -11,7 +11,9 @@ about = [
 complexity = "high"
 created = 2026-12-09 04:40:12+00:00
 started = 2026-12-09 06:30:50+00:00
+completed = 2026-12-09 07:15:08+00:00
 agent = "opus-u0089"
+commit = "d9d7dc12"
 progress = [
     { text = "red: exit 1", noted = 2026-12-09 06:32:53+00:00, task = "T-1255" },
     { text = "red: exit 1", noted = 2026-12-09 06:38:11+00:00, task = "T-1256" },

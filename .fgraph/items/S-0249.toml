@@ -1,0 +1,18 @@
+id = "S-0249"
+state = "backlog"
+title = "Raise the Bugs a no at fgraph verify files that hold the steps and what they were seen on from none to every one"
+description = "The Bug fgraph verify ID --no files by itself takes its steps from the When of the item verified and its seen on from the commit that item landed at."
+about = [
+    "bug",
+    "criterion",
+]
+complexity = "low"
+created = 2026-12-09 12:47:01+00:00
+depends_on = [
+    "S-0248",
+]
+
+[criterion]
+given = "a Story landed on main, its When W"
+when = "fgraph verify S-0001 --no \"what was seen\", then fgraph show of the Bug it files"
+then = "show prints steps with W and seen on with the commit S-0001 landed at"

@@ -1,0 +1,15 @@
+id = "U-0093"
+state = "backlog"
+title = "Cut the in-process MCP Session classes the test modules each declare from three to one shared helper"
+description = "Found by lane sonnet-u0091 on 2026-12-09: duplication, not a defect. mcp_session of T-1264 takes the messages as one string; the three modules wrap it in the same Session class. Its Tasks are written when it is ordered."
+about = [
+    "gate",
+]
+complexity = "low"
+created = 2026-12-09 12:34:39+00:00
+filed_during = "U-0091"
+
+[criterion]
+given = "the checkout of main, where test_mcp_claim, test_mcp_commit and test_mcp_moves of tests/functional each declare the same in-process Session (served, send, request, call, close) over mcp_session"
+when = "make test runs"
+then = "every test passes, and the three modules use one Session the command helpers of tests/functional give"

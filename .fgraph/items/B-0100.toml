@@ -35,3 +35,12 @@ created = 2026-12-09 06:37:37+00:00
 kind = "decision"
 text = "On 2026-12-07 the developer decided (agree): fgraph about takes a path not yet in git as a file."
 noted = 2026-12-07 19:46:48+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Seen by drafter haiku-b0100 on 2026-12-09: fgraph about with several ids (src/flowgraph/about/several.py) reads any text with a slash or a dot as a path, while the single reading, after B-0100, takes a path git never knew as a file only when it has a slash; so `fgraph about nothere.txt` and `fgraph about S-0001 nothere.txt` disagree. Kept out of B-0100 on the word of the developer of 2026-12-09 (go: slash alone)."
+noted = 2026-12-09 06:37:40+00:00
+mark = "open"
+about = [
+    "knowledge-line",
+]

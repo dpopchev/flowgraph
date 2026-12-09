@@ -25,3 +25,15 @@ mark = "open"
 about = [
     "knowledge-line",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Settles B-0121#1, decided by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress): the read of fgraph about of a file does not join B-0121, whose steps and expected cover the brief and fgraph about of an item; it is filed as B-0138, since its expected differs (a file lists the live lines alone, as --through does, where an item marks a superseded line)."
+noted = 2026-12-09 20:10:07+00:00
+mark = "standing"
+about = [
+    "knowledge-line",
+]
+supersedes = [
+    "B-0121#1",
+]

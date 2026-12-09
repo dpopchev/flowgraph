@@ -13,7 +13,7 @@ from typing import Any
 
 from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.brief.model import Brief, FeatureBrief
-from flowgraph.knowledge.model import KnowledgeRow, with_refs
+from flowgraph.knowledge.model import KnowledgeRow, knowledge_fields, with_refs
 from flowgraph.status.buckets import BUCKETS
 from flowgraph.status.waits import waits_on
 from flowgraph.store.store import KINDS
@@ -44,14 +44,8 @@ def chosen_brief_format(format_: str) -> str:
 
 
 def _line(row: KnowledgeRow | KnowledgeEntry) -> Part:
-    """A knowledge line with its kind, its time, its text, the terms it is about and its files."""
-    return {
-        "kind": row.kind,
-        "noted": row.noted.isoformat(),
-        "text": row.text,
-        "about": list(row.about),
-        "governs": list(row.governs),
-    }
+    """A knowledge line with the seven keys fgraph about lists; the mark is null for none."""
+    return knowledge_fields(row)
 
 
 def _task(task: TaskRow) -> Part:

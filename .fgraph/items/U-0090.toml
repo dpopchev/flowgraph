@@ -82,16 +82,13 @@ commit = "a55ac9454ec6f7449bdc2fae2a8e1d9bb4429fa2"
 
 [[tasks]]
 id = "T-1263"
-state = "blocked"
+state = "started"
 title = "Convert the four test modules S-0227 changes from the real git to the fake git -> none starts a git process"
 description = "Files: tests/functional/test_governs_file.py, tests/functional/test_brief.py, tests/functional/test_note_about_worktree.py, tests/functional/test_note_supersedes_worktree.py. Started only after S-0227 has landed and the worktree is synced to main (fgraph sync): S-0227 changes these four (its session, 2026-12-09). Git is setup in test_brief and the note modules; test_governs_file reads touched_path from the fake's history."
 check = "d=$(mktemp -d) && printf \"#!/bin/sh\\ntouch %s/started\\nexit 1\\n\" \"$d\" > \"$d/git\" && chmod +x \"$d/git\" && PATH=\"$d:$PATH\" uv run pytest -q -p no:cacheprovider tests/functional/test_governs_file.py tests/functional/test_brief.py tests/functional/test_note_about_worktree.py tests/functional/test_note_supersedes_worktree.py && test ! -e \"$d/started\""
 expected_output = "the four modules pass on the fake, with a git that fails on PATH and none started, as S-0227 left them on main"
 created = 2026-12-09 05:33:22+00:00
 started = 2026-12-09 08:39:51+00:00
-since = 2026-12-09 08:45:08+00:00
-reason = "The gate (make check) fails on the committed output of T-1259, outside the four files this brief names: lint E501 at tests/functional/test_commit_off.py:3, test_config_set_uncommitted.py:4, test_out_of_bounds.py:4 and test_run_check_default.py:113 (a docstring or call over 100 columns), and pyright at tests/functional/test_commit_writes.py:196:91 (unable to match unpacked TypedDict argument). The 4 files of T-1263 are converted and pass their check (42 passed, red exit 1 seen); their work is uncommitted in the worktree. The suite itself passed (7846 passed). A new Task naming those five files, or leave to the coordinator to widen this one."
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1278"

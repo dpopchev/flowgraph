@@ -26,6 +26,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/context/test_session_text.py
 expected_output = "tests/context/test_session_text.py holds test_the_open_lines_all_fit_and_the_closing_line_counts_the_others and test_a_question_after_one_that_does_not_fit_is_not_taken, both passing against the unchanged session_text"
 created = 2026-12-09 20:03:43+00:00
 
+[[tasks]]
+id = "T-1319"
+state = "backlog"
+title = "Remove context_text and its tests -> the context package holds session_text alone and fgraph context prints what it printed before"
+description = "Changes src/flowgraph/context/model.py (delete the def context_text block with its trailing blank lines), src/flowgraph/context/__init__.py (drop context_text from the import and from __all__), tests/context/test_context_text.py (delete). Follows the Task that moves its two needed cases to tests/context/test_session_text.py. The Then of U-0087 is proved by tests/functional/test_context.py, run unedited. Governed by S-0228#2."
+check = "uv run python -c \"import flowgraph.context as c; import flowgraph.context.model as m; assert not hasattr(m, 'context_text') and not hasattr(c, 'context_text'); assert hasattr(c, 'session_text')\" && test ! -e tests/context/test_context_text.py && uv run pytest -q -p no:cacheprovider tests/functional/test_context.py tests/context"
+expected_output = "context_text is gone from src/flowgraph/context/model.py and from the import and __all__ of src/flowgraph/context/__init__.py; tests/context/test_context_text.py is deleted; tests/functional/test_context.py passes unedited"
+created = 2026-12-09 20:03:46+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Searched on 2026-12-09 by subagent sonnet-u0087 on fgraph 0.41.0 (main at be5b201d), what the description left inferred: no module of src/ calls context_text. grep -rn context_text src lists its definition at src/flowgraph/context/model.py:38 and its import and __all__ entry in src/flowgraph/context/__init__.py:7 and :18 alone; in tests/ only tests/context/test_context_text.py names it. So the step also takes the re-export out of src/flowgraph/context/__init__.py. Not read: that src/flowgraph/context/read.py calls session_text, which it imports at line 4."

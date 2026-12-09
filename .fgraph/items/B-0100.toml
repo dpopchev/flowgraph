@@ -13,6 +13,11 @@ agent = "haiku-b0100"
 commit = "9f387e65"
 filed_during = "S-0213"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0100 on 2026-12-09 on main at 9f387e65 (installed by make wheel install), in a throwaway repository with git init and fgraph init, no commit and no line on the path: fgraph about src/pkgx/other.py exited 0 and printed \"no commit of the record touched src/pkgx/other.py\"; fgraph about src/pkgx/other.py --format json exited 0 and printed {\"governed_by\": [], \"kind\": \"file\", \"path\": \"src/pkgx/other.py\", \"touched_by\": []}. No \"is no Story, Upkeep, Bug, Spike or Feature id\" line."
+on = 2026-12-09 08:05:20+00:00
+
 [criterion]
 observed = "In a record with no line governing it and before any commit holds it, fgraph about src/pkgx/other.py exits 2 with \"'src/pkgx/other.py' is no Story, Upkeep, Bug, Spike or Feature id\"; once the file is committed it prints \"no commit of the record touched src/pkgx/other.py\""
 expected = "fgraph about of a path with a slash that no commit and no line knows answers as for a known file with no links (that no commit touched it and no line governs it), never as a wrong id"

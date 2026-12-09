@@ -19,6 +19,7 @@ from flowgraph.across.knowledge_supersede import supersedes_asked
 from flowgraph.across.record_setting import set_setting, show_config, unset_setting
 from flowgraph.across.relation_depends import amends_asked, depends_asked, filed_during_asked
 from flowgraph.across.term_about import about_asked
+from flowgraph.across.term_amend import amend_term_item, is_term_id
 from flowgraph.across.term_item import add_term_item, relate_term_item
 from flowgraph.command.amend import amend_named
 from flowgraph.command.block import block_named, unblock_named
@@ -40,6 +41,7 @@ from flowgraph.item.moves import complete_item, start_item
 from flowgraph.item.progress import note_progress
 from flowgraph.knowledge import DECISION, DEVIATION, FINDING, make_mark
 from flowgraph.parent import NO_CRITERION, parent_asked, realizes_asked
+from flowgraph.parser.amend import means_beside
 from flowgraph.parser.checks import check_command
 from flowgraph.parser.start import start_named
 from flowgraph.parser.stated import criterion_added, decision_given, deviation_given
@@ -116,6 +118,8 @@ def _written(
                 _complexity_asked(args.complexity),
                 realizes_asked(args.realizes) or NO_CRITERION,
             )
+        case "amend" if is_term_id(args.id):
+            return amend_term_item(args.id, args.means, means_beside(args), store)
         case "amend":
             amended = None if is_feature_id(args.id) else args.id
             parts = Amendment(

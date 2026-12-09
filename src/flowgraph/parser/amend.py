@@ -4,6 +4,29 @@ import argparse
 
 from flowgraph.parser.base import Commands, new_command
 
+# The options of amend, by the name of their destination, that a term is not amended by.
+BESIDE_MEANS = (
+    "title",
+    "description",
+    "output",
+    "check",
+    "complexity",
+    "criterion",
+    "given",
+    "when",
+    "then",
+    "observed",
+    "expected",
+    "steps",
+    "seen_on",
+    "hypothesis",
+    "parent",
+    "realizes",
+    "depends_on",
+    "about",
+    "deviation",
+)
+
 
 def amend_command(commands: Commands) -> argparse.ArgumentParser:
     """The parser of amend, which rewrites parts of a work item, a Feature or a Task.
@@ -62,6 +85,7 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
         metavar="TERM",
         help="a term it is about, once per term, in place of its own; none takes them away",
     )
+    amend.add_argument("--means", metavar="TEXT", help="the new meaning, of a term, in place")
     amend.add_argument(
         "--deviation",
         metavar="TEXT",
@@ -69,3 +93,10 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
         " started, kept on it as a line",
     )
     return amend
+
+
+def means_beside(args: argparse.Namespace) -> tuple[str, ...]:
+    """The options of an amend given beside --means, spelled as on the command line."""
+    return tuple(
+        "--" + each.replace("_", "-") for each in BESIDE_MEANS if getattr(args, each) is not None
+    )

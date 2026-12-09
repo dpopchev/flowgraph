@@ -8,6 +8,7 @@ import argparse
 from pathlib import Path
 
 from flowgraph.across.relation_depends import check_start_waits
+from flowgraph.across.term_amend import is_term_id
 from flowgraph.command.start import check_start_under_feature
 from flowgraph.command.start_branch import check_branch_free
 from flowgraph.development import RunGate, check_slug_branched
@@ -28,6 +29,7 @@ from flowgraph.development.task_scope import check_task_in_worktree
 from flowgraph.item.id import is_task_id
 from flowgraph.record import CONFIG, Config
 from flowgraph.store.store import Store
+from flowgraph.work_item import NoSuchPartError
 from flowgraph.work_item.agent import check_agent_taken
 
 
@@ -81,6 +83,8 @@ def check_command(
         check_task_checked(args.check, config.development.enabled, record / CONFIG)
     if args.command == "amend" and is_task_id(args.id):
         check_task_amended(args.check, config.development.enabled, record / CONFIG)
+    if args.command == "amend" and args.means is not None and not is_term_id(args.id):
+        raise NoSuchPartError(f"{args.id} has no means: only a term is amended by it")
     if args.command == "hand":
         check_agent_taken(args.id, args.agent, config.development.enabled, record / CONFIG)
         check_agent_limit(args.id, args.agent, store.find_work_item_rows, config)

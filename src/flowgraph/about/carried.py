@@ -32,30 +32,43 @@ def file_terms(touched_by: Iterable[Touching], about: Mapping[str, list[str]]) -
 
 
 def term_files_here(
-    name: str, store: Store, directory: Path, open_git: OpenGit
+    name: str, store: Store, directory: Path, open_git: OpenGit, record: Path
 ) -> list[CarriedFile]:
     """The files of `term_files` for the record of the store, read from the git of the directory.
 
-    Empty outside a git work tree.
+    Empty outside a git work tree. The folder of the record is left out when it is inside the work
+    tree; a record outside it has no file to leave out.
     """
     work_tree = open_git(directory)
     if work_tree is None:
         return []
-    return term_files(name, rows_by_id(store).values(), work_tree.changed_files)
+    top = work_tree.path.resolve()
+    folder = record.resolve()
+    under = f"{folder.relative_to(top).as_posix()}/" if folder.is_relative_to(top) else None
+    return term_files(name, rows_by_id(store).values(), work_tree.changed_files, under)
 
 
-def term_files(name: str, rows: Iterable[WorkItemRow], changed: ChangedFiles) -> list[CarriedFile]:
+def term_files(
+    name: str, rows: Iterable[WorkItemRow], changed: ChangedFiles, record: str | None
+) -> list[CarriedFile]:
     """The files the completed work items about the term changed, each with those items.
 
     A file is listed once, in path order, with the ids of the items in the order of the rows. Git
-    is asked once for each commit of an item about the term.
+    is asked once for each commit of an item about the term. `record` is the folder of the record
+    from the top of the work tree with its trailing slash, or None; a file under it is left out.
     """
     items: dict[str, list[str]] = {}
     for row in rows:
         if row.state != COMPLETED or name not in row.about:
             continue
         commits = [row.commit, *(task.commit for task in row.tasks)]
-        paths = {path for commit in commits if commit for path in changed(commit) or []}
+        paths = {
+            path
+            for commit in commits
+            if commit
+            for path in changed(commit) or []
+            if record is None or not path.startswith(record)
+        }
         for path in paths:
             items.setdefault(path, []).append(row.id)
     return [CarriedFile(path, ids) for path, ids in sorted(items.items())]

@@ -111,7 +111,9 @@ def terms_under(name: str, over: Mapping[str, tuple[str, ...]]) -> list[str]:
     return reached[1:]
 
 
-def _term_links(name: str, store: Store, directory: Path, open_git: OpenGit) -> TermLinks:
+def _term_links(
+    name: str, store: Store, directory: Path, open_git: OpenGit, record: Path
+) -> TermLinks:
     """A term: its head, then the items and knowledge lines about it and under it, its files.
 
     The head is read as `term_head` reads it; the files are those of the completed items about
@@ -145,7 +147,7 @@ def _term_links(name: str, store: Store, directory: Path, open_git: OpenGit) -> 
         sorted(each for each, one in held.items() if name in one.part_of),
         items,
         knowledge,
-        term_files_here(name, store, directory, open_git),
+        term_files_here(name, store, directory, open_git, record),
     )
 
 
@@ -172,7 +174,7 @@ def _is_new_path(text: str, directory: Path) -> bool:
     )
 
 
-def about_links(item: str, store: Store, directory: Path, open_git: OpenGit) -> About:
+def about_links(item: str, store: Store, directory: Path, open_git: OpenGit, record: Path) -> About:
     """The links of what is named: a work item, a Feature, a term or a file.
 
     The text is read as an id, then as a term, then as the path of a file from the directory
@@ -184,7 +186,7 @@ def about_links(item: str, store: Store, directory: Path, open_git: OpenGit) -> 
     """
     if is_term_name(item):
         try:
-            return _term_links(item, store, directory, open_git)
+            return _term_links(item, store, directory, open_git, record)
         except TermNotFoundError as error:
             if _is_path(item, directory, store, open_git):
                 return file_links(item, directory, store, open_git)
@@ -209,7 +211,7 @@ def about_links(item: str, store: Store, directory: Path, open_git: OpenGit) -> 
 
 
 def about_item(
-    item: str, store: Store, directory: Path, open_git: OpenGit, format_: str = TEXT
+    item: str, store: Store, directory: Path, open_git: OpenGit, record: Path, format_: str = TEXT
 ) -> str:
     """What fgraph about gives of what is named: a work item, a Feature, a term or a file.
 
@@ -218,7 +220,7 @@ def about_item(
     for another, before anything is read. Raises what `about_links` raises.
     """
     chosen = chosen_about_format(format_)
-    links = about_links(item, store, directory, open_git)
+    links = about_links(item, store, directory, open_git, record)
     if chosen != TEXT:
         return about_json(links)
     match links:

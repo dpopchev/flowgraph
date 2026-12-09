@@ -38,4 +38,4 @@ def test_a_format_that_is_neither_is_refused_before_anything_is_read(item: str) 
     with pytest.raises(
         AboutFormatError, match="--format 'xml' is not text or json, the two formats of about"
     ):
-        about_item(item, STORE, Path("/w"), never, "xml")
+        about_item(item, STORE, Path("/w"), never, Path("/w/.fgraph"), "xml")

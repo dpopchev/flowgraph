@@ -46,7 +46,7 @@ def changed(commit: str) -> list[str] | None:
 
 
 def test_a_term_carries_the_files_of_its_completed_items_in_path_order() -> None:
-    assert [each.path for each in term_files("gate", ROWS, changed)] == [
+    assert [each.path for each in term_files("gate", ROWS, changed, None)] == [
         "src/a.py",
         "src/b.py",
         "src/c.py",
@@ -54,23 +54,35 @@ def test_a_term_carries_the_files_of_its_completed_items_in_path_order() -> None
 
 
 def test_a_file_lists_each_item_that_changed_it_by_its_commit_or_the_commit_of_a_task() -> None:
-    assert term_files("gate", ROWS, changed)[0] == CarriedFile("src/a.py", ["S-0001", "S-0002"])
+    assert term_files("gate", ROWS, changed, None)[0] == CarriedFile(
+        "src/a.py", ["S-0001", "S-0002"]
+    )
 
 
 def test_a_file_a_task_alone_changed_is_carried_through_its_item() -> None:
-    assert term_files("gate", ROWS, changed)[2] == CarriedFile("src/c.py", ["S-0001"])
+    assert term_files("gate", ROWS, changed, None)[2] == CarriedFile("src/c.py", ["S-0001"])
+
+
+def test_a_file_under_the_record_folder_is_carried_by_no_term() -> None:
+    commits = {"r1": [".fgraph/items/S-0001.toml", "src/a.py"]}
+    rows = [row("S-0001", "completed", "r1", ["gate"])]
+    assert term_files("gate", rows, commits.get, ".fgraph/") == [
+        CarriedFile("src/a.py", ["S-0001"])
+    ]
 
 
 def test_an_item_that_is_not_completed_carries_nothing() -> None:
-    assert "S-0004" not in [i for each in term_files("gate", ROWS, changed) for i in each.items]
+    assert "S-0004" not in [
+        i for each in term_files("gate", ROWS, changed, None) for i in each.items
+    ]
 
 
 def test_an_item_about_another_term_carries_nothing_to_the_term() -> None:
-    assert "src/z.py" not in [each.path for each in term_files("gate", ROWS, changed)]
+    assert "src/z.py" not in [each.path for each in term_files("gate", ROWS, changed, None)]
 
 
 def test_a_term_no_item_is_about_carries_no_file() -> None:
-    assert term_files("nothing", ROWS, changed) == []
+    assert term_files("nothing", ROWS, changed, None) == []
 
 
 TOUCHED = [Touching("S-0002", "c2", "a title", []), Touching("S-0001", "", "a title", [])]

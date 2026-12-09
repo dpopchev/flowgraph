@@ -79,7 +79,7 @@ def view_said(
                 return Said(several_about(args.id, store, cwd, open_git, args.format))
             if args.through:
                 return Said(through_item(args.id[0], store, cwd, open_git, args.format))
-            return Said(about_item(args.id[0], store, cwd, open_git, args.format))
+            return Said(about_item(args.id[0], store, cwd, open_git, record, args.format))
         case "brief":
             return brief_output(
                 args.id, args.format, store, record, open_git, not_named=args.not_named

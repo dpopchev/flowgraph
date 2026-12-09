@@ -26,6 +26,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/term/test_term.py tests/acro
 expected_output = "fgraph relate gate is-a lane --remove prints \"unrelated gate is-a lane\" and exits 0; fgraph show gate no longer lists it as a kind, fgraph show lane no longer lists gate among its kinds, both terms stand; when gate does not hold the relation it exits 2 \"gate is not is-a lane\" writing nothing; on a wi/ branch it is refused, exit 2, as relate is"
 created = 2026-12-09 21:51:29+00:00
 
+[[tasks]]
+id = "T-1343"
+state = "backlog"
+title = "Add the remove field of the tool relate of fgraph mcp -> a relation taken back through the tool"
+description = "Changes src/flowgraph/mcp/terms.py (remove: bool = Field(default=False, description=\"take the relation back; both terms stand\") on RelateArguments; _relate puts --remove before --; the module docstring and the tool description), tests/mcp/terms/test_term_tools.py (test_relate_with_remove_runs_relate_with_remove), docs/agents.md (line 70, mcp__fgraph__relate, or with remove take that relation back), docs/reference.md (near lines 583-584, the tools terms and relate), docs/domain-model.md (near lines 1610-1613, relate takes remove). The last Task of S-0241; make check before its commit. Drafted by drafter sonnet-s0241 on 2026-12-09."
+check = "uv run pytest -q -p no:cacheprovider tests/mcp/terms/test_term_tools.py"
+expected_output = "a call of the tool relate with remove true runs [\"relate\", \"--remove\", \"--\", A, KIND, B]; without remove the argv is unchanged; docs/agents.md, docs/reference.md and docs/domain-model.md say relate takes remove"
+created = 2026-12-09 21:51:31+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "Decided by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress): a relation is taken back by fgraph relate A is-a|part-of B --remove, and the tool relate of fgraph mcp takes remove (true or false); no new command, since src/flowgraph/parser/command.py stands at the 250 lines of make lines once S-0229 lands. Refused on a wi/ branch, as relate is; refused with exit 2 when A does not hold that relation to B; both terms stand after it. Lands after S-0229, which shares the parser and the scope of a term."

@@ -8,7 +8,8 @@ written. A line that governs a folder governs every path under it (governs_path)
 from collections.abc import Collection, Sequence
 from pathlib import Path
 
-from flowgraph.across.knowledge_list import KnowledgeEntry, collected, newest_first, settled
+from flowgraph.across.knowledge_list import KnowledgeEntry, collected, newest_first
+from flowgraph.across.knowledge_settled import settled
 from flowgraph.criterion import said
 from flowgraph.development.commit import OpenGit, WorkTree
 from flowgraph.knowledge import mark_text, utc_day

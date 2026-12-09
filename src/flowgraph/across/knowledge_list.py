@@ -20,7 +20,6 @@ from flowgraph.knowledge.model import (
     DECISION,
     DEVIATION,
     FINDING,
-    OPEN,
     KnowledgeRow,
     about_text,
     governs_text,
@@ -153,15 +152,6 @@ def live_entries(entries: Iterable[KnowledgeEntry]) -> list[KnowledgeEntry]:
     read = list(entries)
     named = superseded_by(read)
     return [entry for entry in read if not entry.ref or entry.ref not in named]
-
-
-def settled(entries: Iterable[KnowledgeEntry]) -> list[KnowledgeEntry]:
-    """The live entries whose mark is not open, in the order given.
-
-    A line that is open is a question, not a rule (B-0115#4): the reads of a file list the live
-    lines that are not open, so a line of no mark stays and an open one does not.
-    """
-    return [entry for entry in live_entries(entries) if entry.mark != mark_name(OPEN)]
 
 
 def knowledge_text(

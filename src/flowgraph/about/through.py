@@ -14,7 +14,8 @@ from flowgraph.about.rules import Rules, RuleTerm, rules_json, rules_text
 from flowgraph.about.touched import line_touched, touched_json, touched_text
 from flowgraph.about.waits import Waiting, Waits, waits_json, waits_text
 from flowgraph.across.knowledge_governed import governed_by, placed
-from flowgraph.across.knowledge_list import collected, newest_first, settled
+from flowgraph.across.knowledge_list import collected, newest_first
+from flowgraph.across.knowledge_settled import settled
 from flowgraph.across.relation_depends import record_standing
 from flowgraph.across.term_reach import terms_reached
 from flowgraph.development.commit import OpenGit

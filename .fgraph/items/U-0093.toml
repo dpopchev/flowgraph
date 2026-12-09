@@ -13,3 +13,12 @@ filed_during = "U-0091"
 given = "the checkout of main, where test_mcp_claim, test_mcp_commit and test_mcp_moves of tests/functional each declare the same in-process Session (served, send, request, call, close) over mcp_session"
 when = "make test runs"
 then = "every test passes, and the three modules use one Session the command helpers of tests/functional give"
+
+[[knowledge]]
+kind = "finding"
+text = "Read on 2026-12-09 by subagent sonnet-u0091 successor sonnet-u0087 on main at be5b201d: the three Session classes are not the same text, as the Given says. tests/functional/test_mcp_claim.py:69 takes a FakeGit and serves on self.project.checkout with open_git and load_config=read_config; tests/functional/test_mcp_commit.py:89 takes a Project and serves on self.project.path with **self.project.effects, as tests/functional/test_mcp_moves.py:98 does (moves not compared line by line). What repeats is the set of methods (served, send, request, call, close) and the bodies of send, request and call. A fourth class named Session, tests/functional/test_agents.py:34, is a frozen dataclass of another role and no MCP session. Open for the developer when it is ordered: the Given and the Then are reworded to one Session that takes how its project is served, or the claim module keeps its own."
+noted = 2026-12-09 16:08:07+00:00
+mark = "open"
+about = [
+    "gate",
+]

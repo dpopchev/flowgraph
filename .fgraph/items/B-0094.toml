@@ -20,12 +20,13 @@ seen_on = "the docs of main at 762fbcae (fgraph 0.41.0); read again twice on 202
 
 [[tasks]]
 id = "T-1314"
-state = "backlog"
+state = "started"
 title = "Add UTC to the printed days of docs/reference.md -> each day reads as fgraph prints it"
 description = "Edits docs/reference.md only. Appends \" UTC\" to the printed day on the lines of 3cda24ad 75 76 78 155 158 214 221 226 272 293 349 351 2148 2149 2150 2166 2193 2195 2213 2214 2245 2260 2270 2271 2272 2273 2274 2277 2278 2279 2282 2286 2287 2288 2289 2290 2293 2325 2365 2386 2416 3627 (42 lines; numbers move with the file, the check finds them). Drafted by drafter haiku-b0094 on 2026-12-09, tried in a plain clone: the check exits 1 on main, 0 after the edit."
 check = "bash -c '! grep -nE \"[ ]20[0-9]{2}-[0-9]{2}-[0-9]{2}  |superseded by [^ ]+ on 20[0-9]{2}-[0-9]{2}-[0-9]{2}|added  20[0-9]{2}-[0-9]{2}-[0-9]{2}\" docs/reference.md | grep -qv UTC'"
 expected_output = "docs/reference.md holds no printed day without UTC: each example of a day fgraph prints in text reads as the day then UTC (2026-11-22 UTC), before its two spaces or at line end; the +00:00 times of JSON (near line 505) and of the watch frame (near line 3565), the created = values quoted from an item file, and prose dates are unchanged"
 created = 2026-12-09 19:34:43+00:00
+started = 2026-12-09 19:35:05+00:00
 
 [[tasks]]
 id = "T-1315"

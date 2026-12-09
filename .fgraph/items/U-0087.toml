@@ -42,3 +42,12 @@ noted = 2026-12-09 16:08:06+00:00
 about = [
     "context",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The developer agreed on 2026-12-09 (agree) the plan drafted by drafter haiku-u0087: T-1318 moves cases 2 and 4 of tests/context/test_context_text.py into tests/context/test_session_text.py, the other five dropped as covered; T-1319 removes context_text, its re-export and tests/context/test_context_text.py. This replaces, for U-0087, the constraint of S-0228 that tests/context/test_context_text.py passes unedited; S-0228 stays completed as it was. The Then is proved by tests/functional/test_context.py run unedited, not by a byte-for-byte capture."
+noted = 2026-12-09 20:03:53+00:00
+mark = "standing"
+about = [
+    "context",
+]

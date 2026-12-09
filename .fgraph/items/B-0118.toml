@@ -112,3 +112,8 @@ about = [
 supersedes = [
     "B-0118#4",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "On 2026-12-09 at 18:27, while the coordinator filed the agreed draft (T-1311, T-1312), a writer other than the coordinator amended B-0118 (complexity none -> medium), added T-1309 and T-1310 and started B-0118 for agent sonnet-b0118. The coordinator halted on the record drift; the developer picked keep-mine: T-1309 and T-1310 removed, the docs Task added in the worktree as T-1313, the complexity medium kept since a started item is not amended, and B-0118 handed to lane sonnet-b0118 at that complexity in place of the agreed low."
+noted = 2026-12-09 16:30:40+00:00

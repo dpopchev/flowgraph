@@ -84,6 +84,10 @@ class CommitArguments(ItemArguments):
     )
 
 
+class SyncArguments(ToolArguments):
+    """The arguments of sync: none beyond the directory, the worktree it runs in."""
+
+
 class CompleteArguments(ItemArguments):
     """The arguments of complete: the commit that holds the work."""
 
@@ -136,6 +140,10 @@ def _complete(given: CompleteArguments) -> list[str]:
     ]
 
 
+def _sync(given: SyncArguments) -> list[str]:
+    return ["sync"]
+
+
 ANSWERS = "; it answers with the line the command prints"
 CHECK_RUNS = (
     "; its check runs with the environment of the server, which a call cannot set: a check that"
@@ -183,5 +191,11 @@ MOVE_TOOLS = (
         + CHECK_RUNS,
         CompleteArguments,
         _complete,
+    ),
+    Tool(
+        "sync",
+        "Merge main into the branch of a started work item, run in its worktree" + ANSWERS,
+        SyncArguments,
+        _sync,
     ),
 )

@@ -50,6 +50,7 @@ Each tool runs the command of its name and gives back what it prints; the order 
 - `mcp__fgraph__note`: note a finding, a decision, a deviation or progress, with the files it governs
 - `mcp__fgraph__commit`: commit the work of a started Task
 - `mcp__fgraph__complete`: complete a Task at its commit, refused when its check fails
+- `mcp__fgraph__sync`: merge main into the branch of a started work item, run in its worktree
 - `mcp__fgraph__land`: land a work item on main
 - `mcp__fgraph__verify`: keep the answer of the closing of a completed work item
 - `mcp__fgraph__add_feature`: add a Feature

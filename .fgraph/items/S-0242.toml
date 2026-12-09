@@ -32,6 +32,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/functional/test_term_rename.
 expected_output = "fgraph amend widget --name gadget on main prints \"renamed widget to gadget\"; fgraph about gadget lists what fgraph about widget listed; fgraph show widget exits 2; --name beside --means or any other option exits 2; --name on a work item, Feature or Task id exits 2; on a wi/ branch exit 2 and nothing written; the tool amend takes name on a term"
 created = 2026-12-09 22:20:31+00:00
 
+[[tasks]]
+id = "T-1349"
+state = "backlog"
+title = "Document the rename of a term -> docs/reference.md, docs/domain-model.md and docs/agents.md describe fgraph amend OLD --name NEW and the name of the tool amend"
+description = "Changes docs/reference.md (the amend of a term near lines 58-69, its refusal of another option beside naming --name, the tool amend near line 604), docs/domain-model.md (the term section near lines 1261-1300), docs/agents.md (the mcp__fgraph__amend entry near line 63, prose, no sh block). The last Task of S-0242; make check before its commit. Drafted by drafter sonnet-s0242 on 2026-12-10."
+check = "grep -q \"amend widget --name gadge[t]\" docs/reference.md && grep -q \"amend widget --name gadge[t]\" docs/domain-model.md && grep -q \"name of a ter[m]\" docs/agents.md"
+expected_output = "each of the three files states that OLD becomes NEW with every item, line and relation following in one commit and lists the refusals; docs/reference.md and docs/domain-model.md hold the line amend widget --name gadget; docs/agents.md says the tool amend takes the name of a term"
+created = 2026-12-09 22:20:34+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "Decided by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress): a term is renamed by fgraph amend OLD --name NEW, on the amend of a term S-0229 made, and the tool amend takes name on a term; every item, every knowledge line and every relation of another term that names OLD follows to NEW in one commit, and OLD is no longer a term. Refused with exit 2, writing nothing: on a wi/ branch; a term of the process (old or new name); a NEW the record holds already or not spelled as a term; and while a started work item is about OLD, since its item file on its wi/ branch would conflict at the landing. The git history keeps the old name, as S-0229#5 keeps an old meaning."

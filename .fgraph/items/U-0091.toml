@@ -88,16 +88,14 @@ created = 2026-12-09 05:34:06+00:00
 
 [[tasks]]
 id = "T-1281"
-state = "blocked"
+state = "removed"
 title = "Commit the no-fgraph-process guard of tests/conftest.py -> the branch holds it"
 description = "Files: tests/conftest.py. The guard is T-1264's output, written in the worktree but left out of its commit 02bdb32e by fgraph commit without a word (B-0125, second sighting); the commit of T-1265 was then refused for tests/conftest.py and T-1265 blocked (lane sonnet-u0091, 2026-12-09). Added on the word of the developer of 2026-12-09 (guard-task). Worked next: T-1265 stays blocked, its ten converted modules set aside (git stash push -- the ten files) while this Task commits tests/conftest.py alone, then restored, T-1265 unblocked and committed. The guard text is the one in the worktree, unchanged. Out of bounds: every other file."
 check = "git diff --quiet HEAD -- tests/conftest.py && FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/test_conftest_process.py && uv run ruff check tests/conftest.py && uv run ruff format --check tests/conftest.py && uv run pyright tests/conftest.py"
 expected_output = "committed: tests/conftest.py holds the session-scoped autouse fixture of T-1264 (active only under FGRAPH_NO_PROCESS, failing a test that starts fgraph as a process); the worktree holds no change of it; tests/test_conftest_process.py passes under FGRAPH_NO_PROCESS"
 created = 2026-12-09 12:13:41+00:00
-started = 2026-12-09 12:14:02+00:00
-since = 2026-12-09 12:14:21+00:00
-reason = "fgraph commit runs the Task check before committing, and the check starts with `git diff --quiet HEAD -- tests/conftest.py`, which exits 1 while conftest.py is uncommitted, so the commit is refused (\"exited with status 1\") and can never pass. The check is frozen; it needs the commit to exist first. Needs: the coordinator commits tests/conftest.py (or amends the check to drop the diff clause). The ten T-1265 modules are set aside in /tmp/claude-1000/s/487986181063/scratchpad/ten (copied, then git checkout of the ten files; no git stash, which the lane never runs)."
-waiting_on = "coordinator"
+removed = 2026-12-09 12:16:19+00:00
+reason = "removed on the word of the developer of 2026-12-09 (replace): its check opened with git diff --quiet HEAD -- tests/conftest.py, which passes only after the commit, while fgraph commit runs the check before it commits, so its commit refused itself; a started Task's check cannot be amended. The coordinator's error. Replaced by a Task with the clause dropped."
 
 [[knowledge]]
 kind = "finding"

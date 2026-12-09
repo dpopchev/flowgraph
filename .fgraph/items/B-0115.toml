@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "S-0226"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0115 on 2026-12-09 on main at 711d107b (installed fgraph 0.42.0, rebuilt by the landing), in a throwaway record of steps 1-5 of B-0115 plus the case of B-0138: S-0001#1 OPENLINE open, #2 STANDINGLINE standing, #3 OLDLINE standing, #4 NEWLINE standing superseding #3, all governing src/a.py. fgraph about src/a.py --through, fgraph about src/a.py and fgraph brief S-0001 each exit 0 and print under Governed by exactly \"decision 2026-12-09 UTC S-0001#4 NEWLINE rule (standing)\" and \"decision 2026-12-09 UTC S-0001#2 STANDINGLINE rule (standing)\"; neither OPENLINE nor OLDLINE is under Governed by in any of the three. The Knowledge of the brief still lists #1 and #3, the latter marked superseded by S-0001#4, as it should."
+on = 2026-12-09 21:16:43+00:00
+
 [criterion]
 observed = "Read in the code by subagent sonnet-s0226 on 2026-12-08, not run: live_entries keeps an open line as live, so fgraph about FILE --through lists under Governed by an open line that names the file in its governs, beside the standing ones"
 expected = "fgraph about FILE --through lists under Governed by the live standing lines that govern the file, and no line that is open"

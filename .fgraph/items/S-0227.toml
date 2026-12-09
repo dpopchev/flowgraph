@@ -6,6 +6,7 @@ about = [
     "knowledge-line",
     "brief",
 ]
+complexity = "medium"
 created = 2026-12-07 19:44:05+00:00
 
 [criterion]

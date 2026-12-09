@@ -24,22 +24,15 @@ AS_METHOD = (
     " capture_output=True)\n"
     "        assert done.returncode == 0\n"
 )
+SMOKE = "tests/functional/test_smoke_process.py"
 QUICKSTART = "tests/functional/test_quickstart.py"
 RACE = "tests/functional/test_starts_at_one_time.py"
 
 
 def session(
-    pytester: pytest.Pytester,
-    monkeypatch: pytest.MonkeyPatch,
-    guarded: bool,
-    module: str = "test_sample.py",
-    source: str = STARTS_FGRAPH,
+    pytester: pytest.Pytester, module: str = "test_sample.py", source: str = STARTS_FGRAPH
 ) -> pytest.RunResult:
-    """Run the throwaway test that starts fgraph, with the guard on or off, in the module given."""
-    if guarded:
-        monkeypatch.setenv("FGRAPH_NO_PROCESS", "1")
-    else:
-        monkeypatch.delenv("FGRAPH_NO_PROCESS", raising=False)
+    """Run the throwaway test that starts fgraph, in the module given, under the copied conftest."""
     pytester.makeini("[pytest]\n")
     pytester.makeconftest(CONFTEST)
     (pytester.path / module).parent.mkdir(parents=True, exist_ok=True)
@@ -47,38 +40,22 @@ def session(
     return pytester.runpytest_subprocess()
 
 
-def test_a_test_that_starts_fgraph_fails_under_the_variable(
-    pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    assert session(pytester, monkeypatch, guarded=True).ret == 1
+def test_a_test_that_starts_fgraph_fails(pytester: pytest.Pytester) -> None:
+    assert session(pytester).ret == 1
 
 
-def test_the_failure_names_the_command(
-    pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    result = session(pytester, monkeypatch, guarded=True)
-    result.stdout.fnmatch_lines(["*a test started fgraph as a process*flowgraph.cli*"])
+def test_the_failure_names_the_command(pytester: pytest.Pytester) -> None:
+    session(pytester).stdout.fnmatch_lines(["*a test started fgraph as a process*flowgraph.cli*"])
 
 
-def test_the_same_test_passes_without_the_variable(
-    pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    assert session(pytester, monkeypatch, guarded=False).ret == 0
+@pytest.mark.parametrize("module", [SMOKE, QUICKSTART])
+def test_a_listed_module_may_start_fgraph(pytester: pytest.Pytester, module: str) -> None:
+    assert session(pytester, module=module).ret == 0
 
 
-def test_a_listed_module_may_start_fgraph_under_the_variable(
-    pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    assert session(pytester, monkeypatch, guarded=True, module=QUICKSTART).ret == 0
+def test_a_listed_class_may_start_fgraph(pytester: pytest.Pytester) -> None:
+    assert session(pytester, module=RACE, source=AS_METHOD).ret == 0
 
 
-def test_a_listed_class_may_start_fgraph_under_the_variable(
-    pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    assert session(pytester, monkeypatch, guarded=True, module=RACE, source=AS_METHOD).ret == 0
-
-
-def test_a_test_beside_the_listed_class_may_not(
-    pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    assert session(pytester, monkeypatch, guarded=True, module=RACE).ret == 1
+def test_a_test_beside_the_listed_class_may_not(pytester: pytest.Pytester) -> None:
+    assert session(pytester, module=RACE).ret == 1

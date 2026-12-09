@@ -11,8 +11,8 @@ whose process still runs stays, and a run given --basetemp keeps no numbered run
 It also sets GIT_CEILING_DIRECTORIES to the base temporary directory, so no git command of a test
 climbs above it into a repository that encloses the temporary root.
 
-With FGRAPH_NO_PROCESS set, a test that starts fgraph as a process (its module, its script, or a
-shell line naming it) fails naming the command (F-0047, U-0091).
+A test that starts fgraph as a process (its module, its script, or a shell line naming it) fails
+naming the command, unless it is the smoke test or one of PROCESS_TESTS (F-0047, U-0091).
 """
 
 import errno
@@ -150,9 +150,11 @@ def starts_fgraph(argv: object) -> bool:
 
 
 # The tests that may start fgraph as a process (U-0091#2), by module or by `module::Class`: the
-# pages of the docs, the race of two starts at one time on real git (B-0036), and the pipe of fgraph
-# watch. tests/mcp/stdio/test_protocol_streams.py starts `python -c`, not fgraph, so it is no entry.
+# smoke test of the installed script, the pages of the docs, the race of two starts at one time on
+# real git (B-0036) and the pipe of fgraph watch. tests/mcp/stdio/test_protocol_streams.py starts
+# `python -c`, not fgraph, so it is no entry.
 PROCESS_TESTS = (
+    "tests/functional/test_smoke_process.py",
     "tests/functional/test_quickstart.py",
     "tests/functional/test_agents.py",
     "tests/functional/test_starts_at_one_time.py::TestTwoStartsAtOneTimeAsProcesses",
@@ -178,13 +180,10 @@ def running_test() -> str:
 
 @pytest.fixture(scope="session", autouse=True)
 def _no_fgraph_process() -> Iterator[None]:
-    """With FGRAPH_NO_PROCESS set, fail a test that starts fgraph as a process, naming the command.
+    """Fail a test that starts fgraph as a process, naming the command.
 
     A test drives fgraph in process; the tests of PROCESS_TESTS (U-0091#2) are the only exceptions.
     """
-    if not os.environ.get("FGRAPH_NO_PROCESS"):
-        yield
-        return
     original = subprocess.Popen.__init__
 
     def guarded(self: subprocess.Popen[Any], args: Any, *rest: Any, **named: Any) -> None:

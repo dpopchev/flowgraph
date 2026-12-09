@@ -21,3 +21,9 @@ kind = "finding"
 text = "Open for the developer when it is ordered: whether one of four fgraph add started together exiting 2 under load is a fault of fgraph, a write that should wait, or of the test, which then says the load it holds under; the expected holds both. The observed does not hold the error line of the add that exited 2, which would tell the two apart. T-1268 of U-0091, in Backlog, converts the two modules of starts and adds at one time to threads, so it is reproduced on main once U-0091 has landed."
 noted = 2026-12-09 07:18:15+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Seen by lane sonnet-u0091 on 2026-12-09 after T-1268 of U-0091 moved the four adds at one time to threads: tests/functional/test_writes_at_one_time.py passed 3 of 3 runs alone and 12 of 12 under six busy-loop processes. No proof B-0124 is gone: it was seen at process start under load, and the threads start no process."
+noted = 2026-12-09 12:34:24+00:00
+mark = "open"

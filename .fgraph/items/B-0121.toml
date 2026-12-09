@@ -58,7 +58,7 @@ reason = "removed by the coordinator on 2026-12-09 on the word of the developer 
 
 [[tasks]]
 id = "T-1325"
-state = "started"
+state = "completed"
 title = "Take the strict mark of the criterion off tests/functional/test_superseded_lines_listed.py -> the criterion test runs plain and green"
 description = "Changes tests/functional/test_superseded_lines_listed.py only: the module mark of the criterion is removed, so the landing gate runs it plain. A guard (B-0134#3: its output is a file under tests/ alone), in place of the removed T-1324, whose commit 3b4a00a3 holds the change."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_superseded_lines_listed.py && ! grep -q xfail tests/functional/test_superseded_lines_listed.py"
@@ -66,6 +66,8 @@ guard = true
 expected_output = "tests/functional/test_superseded_lines_listed.py holds pytestmark = pytest.mark.functional and no expected-failure mark; its 6 cases pass"
 created = 2026-12-09 20:34:21+00:00
 started = 2026-12-09 20:34:26+00:00
+completed = 2026-12-09 20:34:34+00:00
+commit = "3b4a00a3"
 
 [[knowledge]]
 kind = "finding"

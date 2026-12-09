@@ -1,0 +1,15 @@
+id = "U-0094"
+state = "backlog"
+title = "Cut the characters of the tools/list answer of fgraph mcp from 36769 to half or fewer"
+description = "Filed from the decision of Q-0009 on 2026-12-09: the input schemas are the larger share (30018 characters against 17365 of descriptions); the longest tools are amend, add_bug and add_upkeep. Measured by the script kept at /tmp/claude-1000/s/917999726438/scratchpad/q0009/measure/measure.py (scratch, not kept in the repository). How it is cut -- shorter descriptions, shared definitions of the schemas, fewer repeated argument texts -- is the drafter's, its Tasks drafted when it is ordered."
+about = [
+    "mcp-server",
+]
+complexity = "medium"
+created = 2026-12-09 21:50:21+00:00
+filed_during = "Q-0009"
+
+[criterion]
+given = "fgraph mcp serves its 32 tools, the JSON of its tools array 36769 characters compact (about 9192 tokens) on fgraph 0.42.0, Q-0009"
+when = "a session calls tools/list of fgraph mcp"
+then = "the compact JSON of the tools array is 18384 characters or fewer, and every tool keeps its name, its arguments and the answers its calls give"

@@ -14,6 +14,15 @@ given = "a record whose term widget an item and a knowledge line are about"
 when = "the developer renames widget to gadget on main"
 then = "fgraph about gadget lists what fgraph about widget listed, and widget is no longer a term"
 
+[[tasks]]
+id = "T-1347"
+state = "backlog"
+title = "Add the rename of a term, every item, line and relation following -> rename_term_item in src/flowgraph/across/term_rename.py"
+description = "Changes src/flowgraph/across/term_rename.py (new, about 110 lines; the started-item scan in src/flowgraph/across/term_rename_scan.py if it nears 250), tests/across/test_term_rename.py (new: each part of the output and each refusal with nothing saved), src/flowgraph/parser/refusals.py (TermAboutStartedError in the tuple of exit 2). The one commit comes from the journal of open_files in src/flowgraph/store/store.py, as src/flowgraph/across/term_remove.py does. Decided by S-0242#1, #2; drafted by drafter sonnet-s0242 on 2026-12-10."
+check = "uv run pytest -q -p no:cacheprovider tests/across/test_term_rename.py"
+expected_output = "rename_term_item(old, new, beside, store) saves NEW with the meaning, day and relations of OLD, rewrites OLD to NEW in is_a and part_of of every other term and in the about of every work item, Feature and knowledge line in any state, deletes OLD, and returns Written(\"renamed OLD to NEW\\n\", \"fgraph: rename term OLD to NEW in the record\"); refused before the first save, nothing written: OLD missing (TermNotFoundError), OLD or NEW a term of the process (ProcessTermError), NEW held (TermExistsError), NEW ill-spelled (TermError), a started or blocked work item or Feature about OLD or with a knowledge line about it (TermAboutStartedError, exit 2 through src/flowgraph/parser/refusals.py)"
+created = 2026-12-09 22:20:30+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "Decided by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress): a term is renamed by fgraph amend OLD --name NEW, on the amend of a term S-0229 made, and the tool amend takes name on a term; every item, every knowledge line and every relation of another term that names OLD follows to NEW in one commit, and OLD is no longer a term. Refused with exit 2, writing nothing: on a wi/ branch; a term of the process (old or new name); a NEW the record holds already or not spelled as a term; and while a started work item is about OLD, since its item file on its wi/ branch would conflict at the landing. The git history keeps the old name, as S-0229#5 keeps an old meaning."

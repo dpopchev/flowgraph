@@ -17,3 +17,11 @@ kind = "finding"
 text = "Unknowns of the inbox note 2026-12-08-claude-limits-met-by-subagents.md, as its sender wrote them: the weight of the tool descriptions of the fgraph server in the first request of a subagent: in the probe the whole tool list of a session was 15.6k tokens of a 32k first request (an agent with every tool against one with Read alone), and the share of the fgraph tools in it was not separated. ~/.claude gives its lane a tools list (its F-0018), so shorter descriptions in fgraph matter only if that share is large: not measured."
 noted = 2026-12-08 18:18:25+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Filed on 2026-12-09 on the word of the developer (recommended) as Q-0009: the weight of the tool descriptions of fgraph mcp in the first request of a subagent is its own question, not that of Q-0008, which closes on its own hypothesis."
+noted = 2026-12-09 07:35:33+00:00
+supersedes = [
+    "Q-0008#1",
+]

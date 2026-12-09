@@ -13,6 +13,8 @@ amends = "S-0222"
 [criterion]
 observed = "after fgraph release tagged v0.32.0 and printed installed: make wheel install passed, fgraph show S-0222 lists tagged yes v0.32.0 and installed no"
 expected = "a work item held by a release whose install passed is listed as installed yes"
+steps = "1. in an empty directory R/y: git init -q -b main; git commit -q --allow-empty -m init; fgraph init\n2. fgraph config set development.enabled true\n3. fgraph add story Probe --given a --when b --then c\n4. fgraph add task \"Add file a.txt\" --parent S-0001 --output \"changed: a.txt\" --check true --guard\n5. fgraph start S-0001; cd R/y.worktrees/S-0001-probe; fgraph start T-0001\n6. echo hi > a.txt; fgraph commit T-0001 --message \"feat: add a\"; fgraph complete T-0001 --commit $(git rev-parse HEAD)\n7. cd R/y; fgraph land S-0001 --message \"land S-0001\" (delivery.install not set yet)\n8. fgraph config set delivery.install \"echo installed-probe\"\n9. fgraph verify S-0001 --yes \"probe ok\" (fgraph release refuses a work item not verified)\n10. fgraph release\n11. fgraph show S-0001\nSeen: step 10 exits 0 and prints \"installed-probe\", \"tagged v0.1.0 at SHA\", \"installed: echo installed-probe passed\"; step 11 lists under Done \"tagged     yes  v0.1.0\" and \"installed  no\"."
+seen_on = "fgraph 0.41.0 (main at 762fbcae), a release with no remote and delivery.push off; seen again twice on 2026-12-09 by subagent sonnet-b0101; first seen on 2026-12-07 at the release of v0.32.0, filed at ca6f6665 on 0.32.0"
 
 [[knowledge]]
 kind = "finding"

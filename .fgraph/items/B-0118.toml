@@ -16,3 +16,14 @@ kind = "finding"
 text = "Open for the developer when it is ordered: whether every tool answer of a running fgraph mcp older than the installed fgraph says that the two versions differ and that the session should reconnect, or the answer of the tool status alone. The expected says \"a tool answer, status at the least\" and is worded once this is decided."
 noted = 2026-12-09 07:18:07+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer decided (all): every tool answer of a running fgraph mcp older than the installed fgraph says so, not the answer of the tool status alone. The observed failure was the tool brief refusing not_named in lanes, and a lane does not call status. The expected is worded to that the same day."
+noted = 2026-12-09 08:10:31+00:00
+about = [
+    "mcp-server",
+]
+supersedes = [
+    "B-0118#1",
+]

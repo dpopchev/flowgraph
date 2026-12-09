@@ -1,0 +1,16 @@
+id = "B-0130"
+state = "backlog"
+title = "Cut the refusals of fgraph config set development.test_paths with a blank value that say it takes a command line from every one to none"
+about = [
+    "configuration",
+]
+complexity = "low"
+created = 2026-12-09 12:56:34+00:00
+depends_on = [
+    "B-0122",
+]
+filed_during = "B-0122"
+
+[criterion]
+observed = "src/flowgraph/record/config_refusal.py has no entry for development.test_paths (added by T-1285 of B-0122 at b095c4a7) in _TAKES_BY_KEY, so a blank value is refused with \"it takes a command line\" (found by lane sonnet-b0122 on 2026-12-09, its edit reverted as unnamed by its brief)"
+expected = "the refusal of a blank development.test_paths says it takes paths separated by commas"

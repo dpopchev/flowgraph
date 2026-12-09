@@ -21,3 +21,12 @@ noted = 2026-12-09 05:36:26+00:00
 about = [
     "context",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Decided by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress), where the description left open where the status is cut: when the status and its closing line are longer than the budget, fgraph context keeps the header line of every bucket, keeps the item lines whole in the order fgraph status prints them until the budget is spent, and ends with one closing line that counts the item lines left out and names fgraph status as the command that prints them; exit 0. A line is never cut mid-way. A budget under the bucket headers and the closing line alone is still refused, exit 2, as tests/context/test_context_budget.py holds today."
+noted = 2026-12-09 20:27:08+00:00
+mark = "standing"
+about = [
+    "context",
+]

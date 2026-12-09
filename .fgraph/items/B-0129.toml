@@ -1,0 +1,15 @@
+id = "B-0129"
+state = "backlog"
+title = "Cut the files of a repository outside src/ and tests/ that the start-overlap check of two work items does not see from every one to none"
+about = [
+    "worktree",
+]
+created = 2026-12-09 12:44:44+00:00
+depends_on = [
+    "B-0122",
+]
+filed_during = "B-0122"
+
+[criterion]
+observed = "src/flowgraph/development/overlap.py line 29 hardcodes _SOURCE = (\"src/\", \"tests/\"), the Python layout of this repository: two work items whose briefs name the same file outside those prefixes are not seen as overlapping (found by drafter sonnet-b0122 on 2026-12-09)"
+expected = "the start-overlap check reads the source and test paths of the repository from its configuration (development.test_paths of B-0122, and a name for the source paths not decided), so a repository of any layout is served"

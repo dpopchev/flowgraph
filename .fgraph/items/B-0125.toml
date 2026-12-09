@@ -78,3 +78,9 @@ kind = "finding"
 text = "Not served by the Tasks drafted on 2026-12-09 (drafter sonnet-b0125): when every changed file the started Task names is held by another open Task, fgraph commit refuses with nothing to commit and its message does not name the held files, since an existing test matches that message with ^...$. Open for the developer: whether that refusal also names each held file and its owner (a change to CommitTaskError, a new Task)."
 noted = 2026-12-09 08:18:37+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Seen a second time on 2026-12-09 by lane sonnet-u0091: fgraph commit of T-1264 of U-0091 committed 3 of its 4 changed files (02bdb32e: tests/functional/command.py, tests/functional/test_mcp_status.py, tests/test_conftest_process.py) and left tests/conftest.py modified in the worktree without a word, though its description names it under Files as \"tests/conftest.py (a session-scoped autouse fixture, ...)\". fgraph brief U-0091 --not-named printed nothing before that commit. The next Task's commit (T-1265) was then refused for tests/conftest.py, blocking U-0091."
+noted = 2026-12-09 12:09:14+00:00
+mark = "open"

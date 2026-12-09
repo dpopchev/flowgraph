@@ -116,3 +116,8 @@ about = [
     "task",
     "check",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "On 2026-12-09 the developer decided (lint-task): a Task is added to B-0122 that fixes the lint of tests/record/config/test_config_test_paths.py, the output of the closed T-1285 (E501, RUF043), worked before T-1287: T-1287's files set aside, the fix committed alone, restored, T-1287 unblocked and committed. Not taken: T-1287's brief naming the file, which would change a closed Task's output inside another Task. Seen by lane sonnet-b0122; filed as B-0131."
+noted = 2026-12-09 13:02:58+00:00

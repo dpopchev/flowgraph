@@ -1,5 +1,5 @@
 id = "B-0126"
-state = "started"
+state = "completed"
 title = "Cut the texts that fgraph about answers one way alone and another way among several ids from every one to none"
 description = "From the open finding B-0100#2 (drafter haiku-b0100, 2026-12-09), filed on the word of the developer of 2026-12-09 (file). B-0100 kept to a slash alone on the word of the developer (go: slash alone). Which way the two readings meet is open for the developer when it is ordered. Its Tasks are written when it is ordered."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-09 08:07:10+00:00
 started = 2026-12-09 23:26:07+00:00
+completed = 2026-12-09 23:40:29+00:00
 agent = "haiku-b0126"
+commit = "ccd374ed"
 depends_on = [
     "U-0090",
 ]

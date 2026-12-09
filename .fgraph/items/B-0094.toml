@@ -17,6 +17,11 @@ progress = [
 filed_during = "S-0197"
 amends = "S-0197"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0094 on 2026-12-09 on the checkout of main (B-0094 landed at 9fb67ff5; HEAD at d4b0a63e at the run), one run: grep -n \"20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]  \" docs/reference.md docs/domain-model.md README.md | grep -v UTC printed nothing (exit 1, no line). In a throwaway record (fgraph init, add story, note --finding, fgraph knowledge) the day printed as \"2026-12-09 UTC  finding  S-0001#1  probe finding\". grep -c \"+00:00\" docs/reference.md is 4 now and 4 at 3cda24ad: the JSON and watch-frame times unchanged. class: CONFIRMS."
+on = 2026-12-09 19:59:19+00:00
+
 [criterion]
 observed = "after S-0197 (fgraph prints every day in text as 2026-01-01 UTC), the code-block examples of docs/reference.md and the inline example of docs/domain-model.md still show bare days: `grep -n '20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]  ' docs/reference.md docs/domain-model.md README.md | grep -v UTC` lists 41 lines on 2026-12-09, not every one a printed day, so the Task sorts them; found first by lane sonnet-s0197 with that grep, whose cited line numbers have since moved"
 expected = "every example of a day fgraph prints in text, in docs/reference.md and docs/domain-model.md, reads as fgraph prints it, the day then UTC; the times of JSON and of the frame of watch, which hold +00:00, stay as they are"

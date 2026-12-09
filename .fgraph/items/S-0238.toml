@@ -23,6 +23,15 @@ check = "uv run pytest -q -p no:cacheprovider -n0 tests/parser/test_seed.py test
 expected_output = "fgraph seed DIR [--development on|off] on a missing or empty DIR prints one line per step, then the path, and exits 0: DIR holds a git repository on main with a record, committed under the throwaway identity or under GIT_* when set, and fgraph config show there reads development.enabled as named, on by default; a DIR that is not empty, or whose parent is missing, exits 2 and is left as it was; nothing is written beside DIR"
 created = 2026-12-09 23:07:26+00:00
 
+[[tasks]]
+id = "T-1355"
+state = "backlog"
+title = "Add --landed to fgraph seed -> N Stories completed and verified in the record it builds"
+description = "Changes src/flowgraph/command/seed.py (the steps of each Story in trunk mode as S-0238#4 says), src/flowgraph/parser/seed.py (--landed N, an int, default 0, into Seeding), tests/parser/test_seed_landed.py (new, marker edge), docs/reference.md (--landed in the section fgraph seed). Drafted by drafter sonnet-s0238 on 2026-12-10."
+check = "uv run pytest -q -p no:cacheprovider -n0 tests/parser/test_seed_landed.py"
+expected_output = "fgraph seed DIR --landed N leaves S-0001..S-000N, each with one Task worked and committed in the repository, completed and verified yes: fgraph status there lists Completed (N), fgraph show S-000k reads verified yes; development.mode ends unset and development.enabled as --development names; nothing is written beside DIR"
+created = 2026-12-09 23:07:28+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Terms of the inbox note 2026-12-08-claude-limits-met-by-subagents.md, as its sender wrote them, not added to the vocabulary: lane -- a subagent that works one work item in its worktree by absolute paths and hands back; runner -- a read-only subagent that runs the criterion of a landed work item on main for the coordinator and hands back what each run printed"

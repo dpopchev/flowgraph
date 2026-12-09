@@ -77,3 +77,8 @@ task = "T-1273"
 text = "red: exit 1 (the check run on the HEAD text of both files, where grep finds the phrase; the red was read after the edit, not before it)"
 noted = 2026-12-09 06:47:54+00:00
 task = "T-1274"
+
+[[progress]]
+text = "red: exit 1 (committed text at 4a1a0de: ruff check E501 tests/functional/test_about_new_path.py:44:101, format --check not reached)"
+noted = 2026-12-09 07:31:45+00:00
+task = "T-1275"

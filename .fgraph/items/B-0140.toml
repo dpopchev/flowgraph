@@ -1,11 +1,13 @@
 id = "B-0140"
-state = "backlog"
+state = "started"
 title = "Cut the files of the record that fgraph about of a term lists among the files that carry it from every one to none"
 about = [
     "term",
 ]
 complexity = "low"
 created = 2026-12-09 22:31:19+00:00
+started = 2026-12-09 22:49:29+00:00
+agent = "haiku-b0140"
 filed_during = "S-0233"
 amends = "S-0233"
 

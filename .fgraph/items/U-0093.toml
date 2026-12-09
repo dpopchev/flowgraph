@@ -45,3 +45,15 @@ about = [
 supersedes = [
     "U-0093#2",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter haiku-u0093: one Task, a guard (its output is under tests/ alone, so the red-proof rule takes its tests from the commit). The shared Session sits in tests/functional/command.py beside mcp_session, taking the path and the effects mcp_session takes; tests/functional/test_mcp_claim.py, test_mcp_commit.py and test_mcp_moves.py use it. The drafter found a fourth copy of the same shape, tests/functional/test_mcp_sync.py:88, which the Given does not name: it is folded in by this line, since it is the same duplication and the Then (one shared Session) holds for it alike. tests/functional/test_agents.py's Session is another role and stays."
+noted = 2026-12-09 23:42:57+00:00
+mark = "standing"
+about = [
+    "gate",
+]
+governs = [
+    "tests/functional/command.py",
+]

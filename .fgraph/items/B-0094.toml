@@ -11,5 +11,5 @@ filed_during = "S-0197"
 amends = "S-0197"
 
 [criterion]
-observed = "after S-0197 (fgraph prints every day in text as 2026-01-01 UTC), the code-block examples of docs/reference.md still show bare days, as at about lines 71, 72, 74, 127, 173, 178, 224, 245, 274, 1913-1915, 1931, 1958, 1960, 1977, 1978, 2011-2064, 2105, 2126, 2156 and 3336, and docs/domain-model.md:2889 the inline example '  finding  2026-11-22  is the queue one file too  (open)' (found by lane sonnet-s0197 with grep -n '20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]  ' README.md docs/*.md; README.md holds none)"
+observed = "after S-0197 (fgraph prints every day in text as 2026-01-01 UTC), the code-block examples of docs/reference.md and the inline example of docs/domain-model.md still show bare days: `grep -n '20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]  ' docs/reference.md docs/domain-model.md README.md | grep -v UTC` lists 41 lines on 2026-12-09, not every one a printed day, so the Task sorts them; found first by lane sonnet-s0197 with that grep, whose cited line numbers have since moved"
 expected = "every example of a day fgraph prints in text, in docs/reference.md and docs/domain-model.md, reads as fgraph prints it, the day then UTC; the times of JSON and of the frame of watch, which hold +00:00, stay as they are"

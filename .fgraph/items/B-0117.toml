@@ -10,3 +10,9 @@ created = 2026-12-08 18:17:47+00:00
 [criterion]
 observed = "the sender reports on 2026-12-08, on fgraph 0.35.0: a lane gives fgraph commit a subject that already ends in the ids, as \"docs: x (B-0119 T-0336)\"; fgraph adds them again, \"(B-0119 T-0336) (B-0119, T-0336)\", on 4 commits of 2 haiku lanes"
 expected = "no commit of fgraph commit holds the ids of its Task twice in its subject"
+
+[[knowledge]]
+kind = "finding"
+text = "Open for the developer when it is ordered, the two ways its sender offered, taken out of the expected on 2026-12-09 on the word of the developer (all): fgraph commit refuses a message that already ends in the ids of its Task, naming them; or it strips the ids it finds at the end of the message and adds them once."
+noted = 2026-12-09 07:17:58+00:00
+mark = "open"

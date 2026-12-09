@@ -28,11 +28,12 @@ class BriefArguments(ToolArguments):
 
 
 class ShowArguments(ToolArguments):
-    """The arguments of show: the id of a work item or of a Feature, or the name of a term."""
+    """The arguments of show: the id of a work item or of a Feature, the name of a term or the ref
+    of a knowledge line."""
 
     id: str = Field(
         description="the id of a work item or of a Feature, as S-0001 or F-0001, "
-        "or the name of a term"
+        "the name of a term or the ref of a knowledge line, as S-0001#2"
     )
 
 
@@ -134,7 +135,8 @@ BRIEF = Tool(
 
 SHOW = Tool(
     "show",
-    "Print a work item, a Feature or a term, as fgraph show ID --format json prints it",
+    "Print a work item, a Feature, a term or one knowledge line by its ref, as fgraph show ID "
+    "--format json prints it",
     ShowArguments,
     _show,
 )

@@ -614,7 +614,7 @@ its reply to initialize gives one sentence of instructions that names the tool c
 read a session calls first. The server writes nothing itself
 and ends when the session closes its input; the six reads of fgraph mcp are
 status, brief, show, knowledge, about and context, the five given the JSON its command prints
-with `--format json`; the tool knowledge takes, each as the option of the command,
+with `--format json`; the tool show takes the ref of a knowledge line too, as `S-0001#2`; the tool knowledge takes, each as the option of the command,
 kind, about, search, live,
 unreached and mark (standing or open), so a session reads the live standing lines alone with
 live and mark; the tool status gives the short document of

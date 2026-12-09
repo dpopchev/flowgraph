@@ -5,6 +5,7 @@ description = "Found by the coordinator while planning S-0228. The SessionStart 
 about = [
     "context",
 ]
+complexity = "medium"
 created = 2026-12-08 18:51:35+00:00
 filed_during = "S-0228"
 

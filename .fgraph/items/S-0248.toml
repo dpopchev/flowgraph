@@ -30,13 +30,15 @@ commit = "d6496e448180b44f01194085c7a3a40e6a6b3970"
 
 [[tasks]]
 id = "T-1295"
-state = "started"
+state = "completed"
 title = "Add ReproducedFile to src/flowgraph/held/file.py -> a Bug file holding steps and seen_on is written and read whole, and one filed before reads as it was"
 description = "Files: src/flowgraph/held/file.py (a fifth edge model ReproducedFile of the four keys, extra forbid, no defaults, joined to AnyCriterionFile; DefectFile unchanged, so a file of two keys reads as a Defect, one of four as a Reproduced and one of three as neither; a ReproducedFile case in criterion_held and in decision_held), tests/work_item/test_work_item_reproduced_file.py (new). Red in the drafter's clone before the work: exit 4, the new file absent; after it tests/work_item, tests/held and the new file gave 750 passed, the whole suite not run on this commit (S-0248#2, point 1). Out of bounds: every other file; a test that fails and is not named here is reported, never edited."
 check = "uv run pytest -q -p no:cacheprovider tests/work_item/test_work_item_reproduced_file.py && uv run pytest -q -p no:cacheprovider tests/held tests/work_item/test_work_item_criterion.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "created: tests/work_item/test_work_item_reproduced_file.py; the criterion table of a Reproduced is its four keys and reads back equal; a Defect is written with its two keys and reads back equal; a file holding steps and no seen_on is refused at the read, naming the file"
 created = 2026-12-09 13:29:07+00:00
 started = 2026-12-09 13:58:04+00:00
+completed = 2026-12-09 14:00:17+00:00
+commit = "94f2c7b15f3ce9590e77a7464cf57e20c9fb8db4"
 
 [[tasks]]
 id = "T-1296"

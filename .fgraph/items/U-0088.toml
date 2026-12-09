@@ -43,16 +43,13 @@ commit = "153df1843a78c281e146138debd0752cbaab420d"
 
 [[tasks]]
 id = "T-1254"
-state = "blocked"
+state = "started"
 title = "Write the expectation of every step of the port as its docstring -> each field of WorkTree, LandingSteps and ReleaseSteps says step(arguments) -> answer | raises"
 description = "Files: src/flowgraph/development/work_tree.py (after T-1272 the WorkTree fields live here), src/flowgraph/development/commit.py, src/flowgraph/development/steps.py, tests/development/commit/test_port_expectations.py (new, written red first: it takes the field names from dataclasses.fields of the three classes, parses the files that define them with ast for the string literal after each field, and asserts the form and the argument count against typing.get_args of the field's Callable). Source of the text: /tmp/claude-1000/s/720943615259/scratchpad/git-fake/port-expectations.md, about 36 of its 44 entries; open_git and record_named are not fields (their own docstrings), run_gate and run_quiet are not git; entries 39-42 become the three fields of T-1252 plus short_sha(\"HEAD\"). The test proves no step lacks an entry, not that the text is right: the adapter tests prove that. Also check src/flowgraph/development/no_steps.py's module docstring and docs/reference.md for text that restates the steps. After T-1272."
 check = "uv run pytest -q -p no:cacheprovider tests/development/commit/test_port_expectations.py"
 expected_output = "every step field of WorkTree (src/flowgraph/development/commit.py), LandingSteps and ReleaseSteps (src/flowgraph/development/steps.py) has a docstring after it of the form name(args) -> answer, with as many arguments as its Callable takes and a raises or refuses clause where it raises; the class docstrings no longer restate them; tests/development/commit/test_port_expectations.py reads them with ast and passes"
 created = 2026-12-09 05:31:49+00:00
 started = 2026-12-09 05:38:48+00:00
-since = 2026-12-09 05:55:16+00:00
-reason = "make check fails at `lines` (MAX_LINES 250): src/flowgraph/development/commit.py is 280 lines, was 245 on main. T-1252 alone (3 fields, imports, bindings) already takes it to ~256, so even T-1252 broke the gate; its check never runs `lines`. The docstring of each of the 25 fields cannot fit in the 250 even at one line each (about 262). A fix needs a file the brief does not name: move WorkTree and OpenGit (or open_git) from commit.py into a new module, re-exported from commit.py. lint, pyright and the tests pass (7820 passed in 574 s). Work is uncommitted in the worktree (commit.py, steps.py, tests/development/commit/test_port_expectations.py, 38 passed); T-1252 commit 4aa121f9 and T-1253 are committed but the commit.py part of T-1252 was left out of its commit (diff kept in the scratchpad)."
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1272"

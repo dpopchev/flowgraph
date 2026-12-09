@@ -23,6 +23,15 @@ check = "bash -c 'uv run pytest -q tests/mcp/protocol/test_replied.py -k reconne
 expected_output = "replied(..., version, installed) returns, for a tools/call whose installed() differs from version, a result or error whose first text names both versions and says to reconnect the session -- for a run result, a tool error (isError true, as for a refused record) and an argument refusal alike; a call with equal versions answers unchanged; tests named *reconnect* in tests/mcp/protocol/test_replied.py prove it; docs/domain-model.md describes the reconnect text beside serverInfo and the replies of a tool call"
 created = 2026-12-09 16:27:11+00:00
 
+[[tasks]]
+id = "T-1310"
+state = "backlog"
+title = "Add the functional test of the old server -> a session whose installed fgraph is newer says reconnect on status, on brief and on a refused record"
+description = "Files: tests/functional/test_mcp_older_server.py (new), using the installed override of mcp_session in tests/functional/command.py from the Task before. The refused-record case may use an item file with a missing criterion given, as in B-0118#3; if it cannot be reproduced in process, hand it back as a finding rather than drop it silently. This test is the one the criterion of B-0118 runs."
+check = "bash -c 'uv run pytest -q tests/functional/test_mcp_older_server.py'"
+expected_output = "tests/functional/test_mcp_older_server.py exists and passes: a session through mcp_session with running version 0.40.0 and an installed reader returning 0.41.0 calls status, brief with not_named, and a call on a record holding an item form the server refuses; each answer's text holds 0.40.0, 0.41.0 and reconnect; a session with equal versions holds none of it"
+created = 2026-12-09 16:27:13+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open for the developer when it is ordered: whether every tool answer of a running fgraph mcp older than the installed fgraph says that the two versions differ and that the session should reconnect, or the answer of the tool status alone. The expected says \"a tool answer, status at the least\" and is worded once this is decided."

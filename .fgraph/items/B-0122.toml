@@ -16,6 +16,7 @@ progress = [
     { text = "red: exit 2", noted = 2026-12-09 12:48:24+00:00, task = "T-1286" },
     { text = "red: exit 1", noted = 2026-12-09 12:50:12+00:00, task = "T-1287" },
     { text = "red: exit 1", noted = 2026-12-09 13:03:51+00:00, task = "T-1290" },
+    { text = "installed: make wheel install", noted = 2026-12-09 13:12:01+00:00 },
 ]
 filed_during = "S-0227"
 

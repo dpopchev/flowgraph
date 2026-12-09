@@ -4617,7 +4617,10 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   made and pushed. A pass says `installed: COMMAND passed` as the last line; a
   landing that passes keeps `installed: COMMAND` as a progress line of the
   landed work item, committed as `fgraph: note the install of ID`, so that push
-  carries it, and a release keeps no line, since it holds many work items. A
+  carries it; a release that passes keeps the install once for its tag in
+  `.fgraph/releases/TAG.toml` (`src/flowgraph/development/release_install.py`),
+  committed as `fgraph: note the install of TAG` and pushed under `delivery.push`,
+  and writes no line on the work items it holds. A
   command that exits with another status than 0 is said on the error output as
   `fgraph: error: delivery.install = "COMMAND" exited with status N -- the
   landing stands` (`the tag stands` for a release) and the command exits 2; it

@@ -1574,7 +1574,10 @@ landing or the tag stands, the output keeps its lines, and the command exits 2.
 A landing that passes keeps the line `installed: COMMAND` as a progress line of
 the landed work item, which `fgraph show` lists under Progress, and commits it
 as `fgraph: note the install of S-0001` before the last push of `main`, so that
-push carries it; a release keeps no line, since it holds many work items. A
+push carries it. A release that passes keeps the install once for its tag, in
+`.fgraph/releases/TAG.toml` (`install = "COMMAND"`), commits it as `fgraph: note the
+install of v0.2.0` and, under `push = true`, pushes `main`; it writes no line on
+the work items it holds, and a failing or unset install writes nothing. A
 landing through a pull request that only publishes its branch runs no install.
 The key holds a command, so it is the developer's to set: `config_set` of the
 tools refuses it, as it refuses `delivery.bump`.

@@ -18,12 +18,13 @@ seen_on = "fgraph 0.41.0 (main at 762fbcae), git 2.56.1; seen again twice on 202
 
 [[tasks]]
 id = "T-1357"
-state = "backlog"
+state = "started"
 title = "Change fgraph scope -> a file under the work tree of a bare repository is judged by the started Task, not answered as in no work tree"
 description = "Changes src/flowgraph/brief/path_scope.py (_tree_of takes trees = [work_tree.path, *work_tree.find_worktrees()] and the tree holding the path from them), src/flowgraph/development/git.py (worktrees splits the porcelain output on blank lines and keeps the worktree line of each block with no bare line; 250 lines or fewer), tests/brief/test_path_scope.py (test_a_path_in_the_work_tree_of_a_bare_repository_is_judged_there), tests/development/git/test_bare_git.py (new: git init --bare in tmp_path, GIT_DIR and GIT_WORK_TREE by monkeypatch, worktrees(home) == [], identity by GIT_* env, never git config), docs/domain-model.md (near line 1218: the work tree of a bare repository, GIT_DIR with GIT_WORK_TREE, counts). The only Task of B-0105; make check before its commit. Decided by B-0105#3; drafted by drafter sonnet-b0105 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/brief/test_path_scope.py tests/development/git/test_bare_git.py"
 expected_output = "with GIT_DIR of a bare repository and GIT_WORK_TREE set, fgraph scope judges a path under the work tree by the started Task (a named file in, another out as no started Task names it); git.worktrees leaves out the block marked bare; an ordinary checkout answers as before; docs/domain-model.md says the work tree of a bare repository counts"
 created = 2026-12-09 23:13:30+00:00
+started = 2026-12-09 23:14:01+00:00
 
 [[knowledge]]
 kind = "finding"

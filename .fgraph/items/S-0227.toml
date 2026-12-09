@@ -106,13 +106,15 @@ reason = "On 2026-12-09 the developer picked replace: its check named its new te
 
 [[tasks]]
 id = "T-1271"
-state = "started"
+state = "completed"
 title = "Prove the ref of a superseded line in the text of fgraph show -> a new test asserts the line holds its ref, then its successor"
 description = "Replaces the removed T-1245 and T-1270, whose work is committed at 5d74381a (src/flowgraph/status/show.py and the expected text) and 45f107c6 (tests/status/test_show_knowledge.py::test_a_knowledge_line_lists_its_ref). Files: tests/status/test_show_knowledge.py (the new test, marker as its neighbours, one assert). The first work commit of this Task is the commit of the test; at its parent, 45f107c6, the test is absent and the first pytest command exits 4. Out of bounds: every other file; src/flowgraph/status/show.py stays as 5d74381a left it unless the new test shows it wrong, which is reported, not fixed."
 check = "uv run pytest -q -p no:cacheprovider tests/status/test_show_knowledge.py::test_a_superseded_line_lists_its_ref_then_its_successor && uv run pytest -q -p no:cacheprovider tests/status/test_show_knowledge.py tests/status/test_show_progress.py tests/functional/test_amend_started.py tests/functional/test_amend_started_task.py tests/functional/test_dates_utc.py tests/functional/test_note_about_worktree.py tests/functional/test_note_feature.py tests/functional/test_note_finding.py tests/functional/test_note_kinds.py tests/functional/test_note_mark.py tests/functional/test_note_progress.py tests/functional/test_note_progress_mark.py tests/functional/test_note_supersedes.py tests/functional/test_note_supersedes_worktree.py tests/functional/test_about_items.py \"tests/functional/test_governs_file.py::TestAFileGovernedFromADirectoryBelowTheTop::test_show_lists_the_line_with_the_path_from_the_top\" && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "created: the test tests/status/test_show_knowledge.py::test_a_superseded_line_lists_its_ref_then_its_successor (one assert: a line a later line superseded reads its ref after the day and ends in (superseded by REF)); the work of 5d74381a and the test of 45f107c6 pass the check unchanged"
 created = 2026-12-09 05:59:48+00:00
 started = 2026-12-09 06:00:00+00:00
+completed = 2026-12-09 06:03:56+00:00
+commit = "46655b133bba4b7f171e921290d432e77e61a7a1"
 
 [[knowledge]]
 kind = "finding"

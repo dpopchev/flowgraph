@@ -19,13 +19,15 @@ expected = "the refusal of a blank development.test_paths says it takes paths se
 
 [[tasks]]
 id = "T-1294"
-state = "started"
+state = "completed"
 title = "Name development.test_paths in _TAKES_BY_KEY of config_refusal.py -> a blank value is refused as taking paths separated by commas"
 description = "Files: src/flowgraph/record/config_refusal.py (a _PATHS = \"paths separated by commas\" constant beside _PATH, and \"development.test_paths\": _PATHS in _TAKES_BY_KEY), tests/record/config/test_config_test_paths.py (the one test of the check, one assert on the whole refusal line). Drafted by haiku-b0130 on 2026-12-09: red exit 1 (\"it takes a command line\"), green exit 0; the full suite under the edit not run (B-0130#1). No document quotes this refusal."
 check = "uv run pytest -q -p no:cacheprovider tests/record/config/test_config_test_paths.py::test_a_blank_test_paths_is_refused_saying_it_takes_paths_separated_by_commas"
 expected_output = "a blank development.test_paths (fgraph config set development.test_paths \"\", and make_config of a blank value) is refused with: development.test_paths is \"\": it takes paths separated by commas"
 created = 2026-12-09 13:28:58+00:00
 started = 2026-12-09 13:29:40+00:00
+completed = 2026-12-09 13:33:26+00:00
+commit = "5acef61d9fa82518b7534c0a46377016ea90cafe"
 
 [[knowledge]]
 kind = "finding"

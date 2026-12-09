@@ -59,3 +59,8 @@ task = "T-1283"
 text = "green: exit 0 (5 passed; no git started; the directory refusal about src/pkgx passes on the fake)"
 noted = 2026-12-09 12:30:06+00:00
 task = "T-1283"
+
+[[progress]]
+text = "red: exit 1 (2 failed, 24 passed: the two outside-repository tests with the git shim)"
+noted = 2026-12-09 12:31:01+00:00
+task = "T-1284"

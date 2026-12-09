@@ -18,3 +18,12 @@ depends_on = [
 given = "the checkout of main"
 when = "the ten slowest test modules run"
 then = "every test passes and none starts a git process"
+
+[[tasks]]
+id = "T-1255"
+state = "backlog"
+title = "Convert tests/functional/test_land_merge.py from the real git to a fake of the port -> its 24 tests pass and start no git process"
+description = "Files: tests/functional/fake_git.py (new), tests/functional/command.py (adds fgraph_on_fake(argv, cwd, repo, at=NOW, *, record=True, **effects): fgraph_on_git with open_git=repo.open_git), tests/functional/test_land_merge.py (drops git(), IDENTITY and the environment fixture; keeps the test names test_the_one_parent_of_that_commit_is_the_commit_main_was_on and test_that_commit_holds_the_work_of_the_branch, asserting the parents and the tree of the fake's commit; its docstring says it runs on the fake, per F-0047#1). The fake imports GitError and MergeConflictError from src/flowgraph/development/git_command.py, never an adapter module. The draft of 2026-12-09 is /tmp/claude-1000/s/720943615259/scratchpad/u89/U-0089-sample.diff (fake of 412 lines): drop from it every rule no module of U-0089 reaches (conflicts by files, a push refused, checked_out_at with sha^); each comes back with the U-0090 module that needs it. Seen in the draft clone: before \"2 failed, 22 errors\", exit 1; after \"24 passed\", exit 0. No longer proved here: git's own squash, fast-forward and held merge, which tests/development/git/test_landing_git.py still proves."
+check = "d=$(mktemp -d) && printf \"#!/bin/sh\\ntouch %s/started\\nexit 1\\n\" \"$d\" > \"$d/git\" && chmod +x \"$d/git\" && PATH=\"$d:$PATH\" uv run pytest -q -p no:cacheprovider tests/functional/test_land_merge.py && test ! -e \"$d/started\""
+expected_output = "tests/functional/fake_git.py exists (FakeGit: commits holding whole trees and parents, worktrees as real folders, an optional in-memory origin, tags; open_git builds a WorkTree with its landing and release steps, kept to the docstrings of the port in src/flowgraph/development/commit.py and src/flowgraph/development/steps.py); tests/functional/command.py has fgraph_on_fake; tests/functional/test_land_merge.py imports neither subprocess nor fgraph_on_git, and its 24 tests pass with a git that fails on PATH and start none"
+created = 2026-12-09 05:32:12+00:00

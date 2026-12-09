@@ -8,6 +8,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
+from flowgraph.about.carried import file_terms
 from flowgraph.about.links import FileLinks, TouchedTask, Touching
 from flowgraph.across.knowledge_governed import governing, placed
 from flowgraph.development.commit import OpenGit
@@ -74,7 +75,10 @@ def file_links(text: str, directory: Path, store: Store, open_git: OpenGit) -> F
 
     done = [row for row in rows_by_id(store).values() if row.state == COMPLETED]
     found = (_touching(row, touched) for row in sorted(done, key=_completed, reverse=True))
-    return FileLinks(text, governed, [each for each in found if each])
+    touching = [each for each in found if each]
+    return FileLinks(
+        text, governed, touching, file_terms(touching, {row.id: row.about for row in done})
+    )
 
 
 def _completed(row: WorkItemRow) -> datetime:

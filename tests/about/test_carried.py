@@ -4,8 +4,8 @@ from datetime import UTC, datetime
 
 import pytest
 
-from flowgraph.about.carried import term_files
-from flowgraph.about.links import CarriedFile
+from flowgraph.about.carried import file_terms, term_files
+from flowgraph.about.links import CarriedFile, CarriedTerm, Touching
 from flowgraph.task.model import TaskRow
 from flowgraph.work_item import WorkItemRow
 
@@ -71,3 +71,19 @@ def test_an_item_about_another_term_carries_nothing_to_the_term() -> None:
 
 def test_a_term_no_item_is_about_carries_no_file() -> None:
     assert term_files("nothing", ROWS, changed) == []
+
+
+TOUCHED = [Touching("S-0002", "c2", "a title", []), Touching("S-0001", "", "a title", [])]
+ABOUT = {"S-0001": ["gate"], "S-0002": ["gate", "lane"], "S-0003": ["lane"]}
+
+
+def test_a_file_carries_the_terms_of_the_items_that_touched_it_in_name_order() -> None:
+    assert [each.name for each in file_terms(TOUCHED, ABOUT)] == ["gate", "lane"]
+
+
+def test_a_term_lists_the_items_in_the_order_they_touched_the_file() -> None:
+    assert file_terms(TOUCHED, ABOUT)[0] == CarriedTerm("gate", ["S-0002", "S-0001"])
+
+
+def test_a_file_no_item_about_a_term_touched_carries_no_term() -> None:
+    assert file_terms(TOUCHED, {}) == []

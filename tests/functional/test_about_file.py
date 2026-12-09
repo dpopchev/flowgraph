@@ -103,3 +103,26 @@ class TestAFileNoCommitOfTheRecordTouched:
 
     def test_about_says_so_in_one_line(self, about: Outcome) -> None:
         assert about.out == "no commit of the record touched other.txt\n"
+
+
+class TestAFileACompletedStoryAboutATermChanged:
+    @pytest.fixture
+    def about(self, tmp_path: Path, repo: FakeGit) -> Outcome:
+        top = repo.checkout
+        for argv in [
+            ["add", "term", "shipment", "--means", "a parcel on its way"],
+            ["add", "story", TITLE, *CRITERION, "--about", "shipment"],
+            ["add", "task", TASK_TITLE, "--parent", "S-0001", "--output", "an output"],
+            ["start", "S-0001"],
+            ["start", "T-0001"],
+        ]:
+            fgraph(argv, top, repo)
+        story = commit(repo, "work.txt", "feat: land the Story")
+        fgraph(["complete", "T-0001", "--commit", story], top, repo)
+        fgraph(["complete", "S-0001", "--commit", story], top, repo)
+        return fgraph(["about", "work.txt"], top, repo)
+
+    def test_about_lists_the_term_with_the_story_that_touched_the_file(
+        self, about: Outcome
+    ) -> None:
+        assert about.out.endswith("terms (1)\n    shipment  (S-0001)\n")

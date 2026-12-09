@@ -66,6 +66,14 @@ class CarriedFile:
     items: list[str]
 
 
+@dataclass(frozen=True)
+class CarriedTerm:
+    """A term a file carries, with the ids of the completed work items about it that touched it."""
+
+    name: str
+    items: list[str]
+
+
 @dataclass
 class TermLinks:
     """A term with its head and what is about it and about every term under it."""
@@ -114,6 +122,7 @@ class FileLinks:
     path: str
     governed_by: list[KnowledgeEntry]
     touched_by: list[Touching]
+    terms: list[CarriedTerm] = field(default_factory=list[CarriedTerm])
 
 
 # What fgraph about reads: the links of an item, of a term or of a file.

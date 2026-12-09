@@ -114,6 +114,7 @@ def _file(links: FileLinks) -> Part:
         "kind": "file",
         "governed_by": [entry_part(entry) for entry in links.governed_by],
         "touched_by": [_touching(each) for each in links.touched_by],
+        "terms": [{"items": each.items, "name": each.name} for each in links.terms],
     }
 
 

@@ -199,7 +199,11 @@ whose commits changed it, newest first, each on a line of its id, its commit and
 its title, a Task under its work item. Nothing is stored for a file: the answer
 is read from git, by the commit each completed item names. The path is taken from
 the directory fgraph runs in. A work item that only a Task of it touched shows `-`
-for its commit. With two work items that touched `src/gate.py`:
+for its commit. After them it lists `terms (N)`, one line of a term name and, in
+parentheses, the work items about it that touched the file, read from those items
+and nothing else (S-0233); it is as coarse as the files of a term, and
+`--format json` holds `terms` as a list of `name` and `items`, `[]` for none.
+With two work items that touched `src/gate.py`:
 
 ```sh
 fgraph about src/gate.py

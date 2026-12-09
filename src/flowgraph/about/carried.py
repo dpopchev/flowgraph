@@ -1,14 +1,14 @@
-"""The files a term carries, inferred from the completed work items (S-0233).
+"""The files a term carries and the terms a file carries, inferred from the work items (S-0233).
 
 Nothing is written: a completed work item about a term carries the files its commit and those of
-its Tasks changed, so the term carries them. It is coarse: every file of an item about two terms
-is carried by both.
+its Tasks changed, so the term carries them and the file carries the term. It is coarse: every
+file of an item about two terms is carried by both.
 """
 
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
 
-from flowgraph.about.links import CarriedFile
+from flowgraph.about.links import CarriedFile, CarriedTerm, Touching
 from flowgraph.development.commit import OpenGit
 from flowgraph.status import COMPLETED, rows_by_id
 from flowgraph.store.store import Store
@@ -16,6 +16,19 @@ from flowgraph.work_item import WorkItemRow
 
 # The paths a commit changed, None for a commit git knows nothing of.
 ChangedFiles = Callable[[str], list[str] | None]
+
+
+def file_terms(touched_by: Iterable[Touching], about: Mapping[str, list[str]]) -> list[CarriedTerm]:
+    """The terms the items that touched a file are about, each with those items.
+
+    `about` gives the terms of each item by its id. A term is listed once, in name order, with
+    the ids in the order of `touched_by`; no git is read, the items are those already found.
+    """
+    items: dict[str, list[str]] = {}
+    for touching in touched_by:
+        for name in about.get(touching.id, []):
+            items.setdefault(name, []).append(touching.id)
+    return [CarriedTerm(name, ids) for name, ids in sorted(items.items())]
 
 
 def term_files_here(

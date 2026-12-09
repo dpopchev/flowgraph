@@ -1015,6 +1015,11 @@ its count and each linked item is one line, its id, its bucket and its title.
   kind, its date, the id of its item and its text; then, as before, the completed
   work items and Tasks whose commits changed it. A governed file no commit touched
   lists the lines alone.
+  After the items a file lists, under `terms (N)`, the terms it carries (S-0233): the terms
+  of the completed work items whose commits touched it (`file_terms` of
+  `src/flowgraph/about/carried.py`), each with the ids of those items, read from the items
+  already found, with no git read of its own. It is coarse as the files of a term are:
+  every file of a work item about two terms carries both.
   A line governs a path by `governs_path(governed, path)` of
   `across/knowledge_governed.py` (S-0213): true when the path is the governed path or
   lies under it by whole segments, one trailing slash ignored, so a line that governs
@@ -1038,9 +1043,9 @@ its count and each linked item is one line, its id, its bucket and its title.
   (`id` and `via`), `knowledge` (the keys of a line of `fgraph knowledge --format
   json`, and `via`), `via` null for what is about the term itself and the term under
   it otherwise, and `files` (`path` and `items`, a list of ids), `[]` for none. A file holds `path` as given, `kind` file, `governed_by` (the lines that
-  govern it, as `fgraph knowledge --format json` lists one) and `touched_by` (`id`,
+  govern it, as `fgraph knowledge --format json` lists one), `touched_by` (`id`,
   `commit` -- null when only a Task touched it -- `title` and `tasks` with `id`, `commit`
-  and `title`). `noted` and `added` are the full ISO time. A write and a refusal stay one
+  and `title`) and `terms` (`name` and `items`, a list of ids), `[]` for none. `noted` and `added` are the full ISO time. A write and a refusal stay one
   line, never JSON (the decision of F-0018).
 - `--through` (S-0176) lists in place of the links what is reached through several edges;
   of a work item, every work item it waits for through depends on, directly or through

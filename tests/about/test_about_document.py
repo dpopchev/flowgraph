@@ -9,6 +9,7 @@ import pytest
 from flowgraph.about.document import AboutFormatError, about_json, chosen_about_format
 from flowgraph.about.links import (
     CarriedFile,
+    CarriedTerm,
     FileLinks,
     ItemLinks,
     Linked,
@@ -72,6 +73,7 @@ FILE = FileLinks(
     "work.txt",
     [ENTRY],
     [Touching("S-0001", "", "a title", [TouchedTask("T-0001", "abc1234", "a task")])],
+    [CarriedTerm("gate", ["S-0001"])],
 )
 BARE_FILE = FileLinks("work.txt", [], [])
 DOCUMENTS = [ITEM, FEATURE, TERM, FILE]
@@ -209,7 +211,7 @@ def test_a_term_was_added_at_the_full_iso_time() -> None:
 
 
 def test_a_file_holds_what_governs_it_and_what_touched_it_alone() -> None:
-    assert sorted(document(FILE)) == ["governed_by", "kind", "path", "touched_by"]
+    assert sorted(document(FILE)) == ["governed_by", "kind", "path", "terms", "touched_by"]
 
 
 def test_a_file_is_of_the_kind_file() -> None:
@@ -227,8 +229,12 @@ def test_a_file_lists_the_item_that_touched_it_with_its_tasks() -> None:
     ]
 
 
-@pytest.mark.parametrize("key", ["governed_by", "touched_by"])
-def test_a_file_with_neither_holds_an_empty_list_for_each(key: str) -> None:
+def test_a_file_lists_the_terms_it_carries_with_their_items() -> None:
+    assert document(FILE)["terms"] == [{"items": ["S-0001"], "name": "gate"}]
+
+
+@pytest.mark.parametrize("key", ["governed_by", "touched_by", "terms"])
+def test_a_file_with_none_holds_an_empty_list_for_each(key: str) -> None:
     assert document(BARE_FILE)[key] == []
 
 

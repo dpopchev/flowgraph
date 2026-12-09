@@ -13,6 +13,11 @@ agent = "sonnet-b0134"
 commit = "a74cdcf3"
 filed_during = "Q-0008"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0134 on 2026-12-09 with the installed fgraph 0.41.0 built at main holding a74cdcf3, in a throwaway repository (development on, Upkeep U-0001). Case 1: T-0001, check grep -q z c.txt already passing, work committed with plain git as 52db1ecf (subject \"edit c file\", not citing the Task): fgraph complete T-0001 --commit 52db1ecf exited 2, printing: fgraph: error: T-0001 cannot complete: its check \"grep -q z c.txt\" exits 0 before its first work commit 52db1ecf4fc2f3ba0773a848c092cfac4688c527 -- nothing is written; if it is a guard, remove T-0001 and add it again with fgraph add task --guard. Case 2: T-0003, check test -f w3.txt failing before its work, committed with plain git as f3e73856 (subject \"add w3 file\"): fgraph complete T-0003 --commit f3e73856 exited 0, printing: completed T-0003 of U-0001 at f3e738564ce78bd0aeece3e505cd3706367c80d4. On fgraph 0.40.0 case 1 exited 0."
+on = 2026-12-09 16:08:34+00:00
+
 [criterion]
 observed = "On fgraph 0.40.0, in a throwaway repository, Task T-0003 had a check (grep -q z c.txt) that already passed before any work. Its work, committed with fgraph commit, was refused at fgraph complete (exit 2, \"its check ... exits 0 before its first work commit\"). The same work recommitted with plain git, the subject not citing the Task, as b0fcd98: fgraph complete T-0003 --commit b0fcd98 exited 0 with \"completed T-0003 of U-0001 at b0fcd98\". Seen by drafter sonnet-q0008 and by lane haiku-q0008 on 2026-12-09 (case b2 of Q-0008). From src/flowgraph/development/task_red.py, as the drafter read it: first_work_commit finds no commit citing the Task, and check_task_red returns without asking for red."
 expected = "fgraph complete refuses a Task whose check passes before the commit given (or before its first work commit, whichever comes first), exit 2, whether or not a commit cites the Task."

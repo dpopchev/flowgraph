@@ -41,7 +41,7 @@ def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 
 @pytest.fixture
 def checkout(tmp_path: Path) -> Path:
-    """A git repository with one commit of a file no record item knows; the path NEW is not in it."""
+    """A git repository with one commit of a file no record item knows, NEW not among them."""
     git(tmp_path, "init", "--quiet", "--initial-branch", "main")
     (tmp_path / "README.md").write_text("a readme\n", encoding="utf-8")
     git(tmp_path, "add", "README.md")

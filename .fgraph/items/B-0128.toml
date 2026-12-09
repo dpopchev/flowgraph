@@ -31,3 +31,15 @@ description = "Files: tests/functional/test_about_several.py. Red in the draft: 
 check = "d=$(mktemp -d) && printf \"#!/bin/sh\\necho started >> %s/log\\nexit 97\\n\" \"$d\" > \"$d/git\" && chmod +x \"$d/git\" && PATH=\"$d:$PATH\" uv run pytest -q -p no:cacheprovider tests/functional/test_about_several.py && test ! -e \"$d/log\" && uv run ruff check tests/functional/test_about_several.py && uv run ruff format --check tests/functional/test_about_several.py && uv run pyright tests/functional/test_about_several.py"
 expected_output = "the two tests test_a_path_outside_the_repository_is_refused_with_nothing_on_stdout and test_a_path_outside_the_repository_is_named_in_the_refusal of tests/functional/test_about_several.py run on the fake: the project is FakeGit(tmp_path / \"project\") with no git init, the first through fgraph_on_fake, the second with repo.open_git; the imports left unused go; the other 24 tests of the module unchanged; no git process started"
 created = 2026-12-09 12:28:11+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-09 (go, as recommended): tests/test_conftest_ceiling.py, with its fixture's git init and its inner pytester session test_sample.py, keeps the real git as a test a fake cannot serve: it proves how real git climbs from a directory under a repository and that GIT_CEILING_DIRECTORIES, set by tests/conftest.py, stops it, and asserts the toplevel git prints. It counts among the kept tests of the criterion of U-0090 and B-0128."
+noted = 2026-12-09 12:28:14+00:00
+mark = "standing"
+about = [
+    "gate",
+]
+governs = [
+    "tests/test_conftest_ceiling.py",
+]

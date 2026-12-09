@@ -1,0 +1,12 @@
+id = "B-0133"
+state = "backlog"
+title = "Cut the files a Task's description names that fgraph commit leaves out of its commit because a later Task's expected output mentions them, from every one to none"
+about = [
+    "task",
+]
+created = 2026-12-09 13:42:04+00:00
+filed_during = "S-0247"
+
+[criterion]
+observed = "Seen by lane sonnet-s0247 on 2026-12-09: the description of T-1289 of S-0247 names tests/functional/test_land_merge.py, and the expected output of T-1292, a later Task of the same work item, mentions it; fgraph commit T-1289 warned \"left uncommitted: T-1292 owns it\" and committed 1f4b6d31 without it; fgraph complete T-1289 then passed, the file still changed in the worktree; the same file blocked the commit of T-1291 until the lane reverted it by hand. Not reproduced by the coordinator: the record (T-1289 completed at 1f4b6d31) and git status of the worktree (M tests/functional/test_land_merge.py) agree with it."
+expected = "a file the description of the started Task names is committed with that Task, whatever a later Task's expected output mentions"

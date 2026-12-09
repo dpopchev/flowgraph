@@ -16,6 +16,15 @@ expected = "a work item held by a release whose install passed is listed as inst
 steps = "1. in an empty directory R/y: git init -q -b main; git commit -q --allow-empty -m init; fgraph init\n2. fgraph config set development.enabled true\n3. fgraph add story Probe --given a --when b --then c\n4. fgraph add task \"Add file a.txt\" --parent S-0001 --output \"changed: a.txt\" --check true --guard\n5. fgraph start S-0001; cd R/y.worktrees/S-0001-probe; fgraph start T-0001\n6. echo hi > a.txt; fgraph commit T-0001 --message \"feat: add a\"; fgraph complete T-0001 --commit $(git rev-parse HEAD)\n7. cd R/y; fgraph land S-0001 --message \"land S-0001\" (delivery.install not set yet)\n8. fgraph config set delivery.install \"echo installed-probe\"\n9. fgraph verify S-0001 --yes \"probe ok\" (fgraph release refuses a work item not verified)\n10. fgraph release\n11. fgraph show S-0001\nSeen: step 10 exits 0 and prints \"installed-probe\", \"tagged v0.1.0 at SHA\", \"installed: echo installed-probe passed\"; step 11 lists under Done \"tagged     yes  v0.1.0\" and \"installed  no\"."
 seen_on = "fgraph 0.41.0 (main at 762fbcae), a release with no remote and delivery.push off; seen again twice on 2026-12-09 by subagent sonnet-b0101; first seen on 2026-12-07 at the release of v0.32.0, filed at ca6f6665 on 0.32.0"
 
+[[tasks]]
+id = "T-1350"
+state = "backlog"
+title = "Add the release store -> the record reads and writes one install per tag in .fgraph/releases/TAG.toml"
+description = "Changes src/flowgraph/store/release_store.py (new: ReleaseStore, release_file, read_install, write_install, NO_RELEASES, NoReleaseStoreError), src/flowgraph/store/store.py (the releases field, a save_install closure that notes the journal, ReleaseStore(partial(read_install, record), save_install); 242 lines after), tests/store/test_release_store.py (new). Decided by B-0109#4; drafted by drafter sonnet-b0109 on 2026-12-10."
+check = "uv run pytest -q -p no:cacheprovider tests/store/test_release_store.py"
+expected_output = "ReleaseStore (find_install(tag) -> str | None, save_install(tag, command)) in src/flowgraph/store/release_store.py, wired into Store as releases; a missing file reads None; a write round-trips a command with quotes; the write is journaled, so find_changed_files names releases/TAG.toml and restore_files puts it back; a store built without releases finds none and refuses a save with NoReleaseStoreError"
+created = 2026-12-09 22:21:50+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open for the developer when it is ordered, as its description leaves it: where a release keeps the install it ran, so that fgraph show reads installed yes for each work item the release holds."

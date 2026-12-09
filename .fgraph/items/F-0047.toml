@@ -49,3 +49,8 @@ supersedes = [
 kind = "deviation"
 text = "On the word of the developer of 2026-12-09 (as recommended): criterion 4 keeps, beside the one smoke test, the process tests U-0091#2 names (the docs pages, one race of two starts, the pipe of watch, the server's streams), where it said one smoke test alone."
 noted = 2026-12-09 07:19:03+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "2026-12-09, by the coordinator on the word of the developer (lint-task): T-1278 is added to U-0090, since the output of the closed T-1259 fails make check (four lines over 100 columns and one pyright error in five test modules), which blocked T-1263. T-1278 is now the last Task of U-0090: T-1263 is committed first under its own check, then T-1278 with make check before its commit. The criterion of U-0090 does not change. Cause filed as B-0127."
+noted = 2026-12-09 08:52:35+00:00

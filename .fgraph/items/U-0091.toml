@@ -1,5 +1,5 @@
 id = "U-0091"
-state = "backlog"
+state = "started"
 title = "Cut the tests that start fgraph as a process from 242 to the smoke test and the exceptions U-0091#2 names"
 description = "242 tests in 23 modules (test_mcp_*, test_quickstart and others) start `sys.executable -m flowgraph.cli` or the MCP server as a child process: 216 s serial. They run run() or the serve loop in process instead, git faked as the other functional tests. tests/functional/test_mcp_reads.py is governed by B-0091#3. The smoke test that is kept starts the installed entry point once and checks its exit status."
 parent = "F-0047"
@@ -9,6 +9,7 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-09 04:40:23+00:00
+started = 2026-12-09 11:59:08+00:00
 depends_on = [
     "U-0089",
 ]

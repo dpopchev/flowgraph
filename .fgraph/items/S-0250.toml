@@ -1,0 +1,16 @@
+id = "S-0250"
+state = "backlog"
+title = "Raise the Tasks not marked a guard whose description names files under development.test_paths alone that fgraph add warns cannot show red from none to every one"
+description = "Seen on B-0134 on 2026-12-09 by lane sonnet-b0134: T-1306, a Task whose output is tests/functional/test_complete_red_proof.py alone, ordered after the fix of T-1305, was refused by fgraph complete at 646016ce: its check exits 0 at the parent, the test file being taken from the commit given (B-0122#8). The coordinator planned it as a red-first Task; nothing warned at fgraph add."
+about = [
+    "task",
+    "check",
+]
+complexity = "low"
+created = 2026-12-09 15:56:18+00:00
+filed_during = "B-0134"
+
+[criterion]
+given = "a repository of fgraph with the development on and development.test_paths at its default tests/"
+when = "fgraph add task is run without --guard, its description naming only files under tests/"
+then = "fgraph add adds the Task and prints on stderr a warning that its check cannot show red at fgraph complete, since the red proof takes every file under development.test_paths from the commit given, and names --guard"

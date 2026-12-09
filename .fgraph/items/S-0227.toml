@@ -101,12 +101,13 @@ commit = "117799f4a0d99ffc0801433e44965765610bbb12"
 
 [[tasks]]
 id = "T-1251"
-state = "backlog"
+state = "started"
 title = "Prove the ref and mark of every knowledge line on a real record and document them -> the criterion of S-0227 runs end to end"
 description = "Files: tests/functional/test_knowledge_ref_mark_everywhere.py (new, marker functional, one assert per test, modelled on tests/functional/test_knowledge_ref_everywhere.py), docs/reference.md (the line shape of show, about of an item, about of a term and Governed by; the brief's JSON keys, with the sentence \"and its mark, null where it has none\"; any passage giving the old term text `item  kind  day  text  (via ..)` gets the new shape), docs/domain-model.md (the brief's JSON keys, the Governed by line). Run make check before the commit. Guide: the Task 8 hunks of /tmp/claude-1000/s/775978727657/scratchpad/s0227-run/s0227.diff. Red in the drafter's clone: 11 failed. Out of bounds: every other file; an existing test that fails is reported, never edited."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_knowledge_ref_mark_everywhere.py && grep -q 'and its mark, null where it has none' docs/reference.md && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "created: tests/functional/test_knowledge_ref_mark_everywhere.py (the real fgraph; brief, show and about of S-0001 as text and JSON list a standing line of S-0001 that governs a file a Task names, with S-0001#1 and its mark); changed: docs/reference.md and docs/domain-model.md say the new line shape and the brief's JSON keys"
 created = 2026-12-09 05:11:54+00:00
+started = 2026-12-09 06:37:34+00:00
 
 [[tasks]]
 id = "T-1270"

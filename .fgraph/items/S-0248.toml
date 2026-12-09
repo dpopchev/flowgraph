@@ -106,3 +106,8 @@ noted = 2026-12-09 13:37:14+00:00
 about = [
     "development",
 ]
+
+[[progress]]
+text = "red: exit 2 (collection error, Reproduced absent)"
+noted = 2026-12-09 13:55:41+00:00
+task = "T-1293"

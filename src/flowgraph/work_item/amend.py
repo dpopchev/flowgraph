@@ -62,6 +62,8 @@ class Amendment:
     then: str | None = None
     observed: str | None = None
     expected: str | None = None
+    steps: str | None = None
+    seen_on: str | None = None
     hypothesis: str | None = None
     parent: Parent | None = None
     depends_on: tuple[WorkItemId, ...] | None = None
@@ -84,7 +86,7 @@ CheckRealizes = Callable[[Parent, Realizes], None]
 # The parts of an amendment that belong to each form of criterion a work item in Backlog states.
 PARTS: Mapping[tuple[type[Criterion], ...], tuple[str, ...]] = {
     (Scenario,): ("given", "when", "then"),
-    (Defect, Reproduced): ("observed", "expected"),
+    (Defect, Reproduced): ("observed", "expected", "steps", "seen_on"),
     (Hypothesis,): ("hypothesis",),
 }
 
@@ -130,15 +132,22 @@ def _amended_criterion(named: str, was: Criterion, amendment: Amendment) -> Crit
                 _kept(amendment.then, was.then),
             )
         case Defect():
-            return make_defect(
-                _kept(amendment.observed, was.observed), _kept(amendment.expected, was.expected)
-            )
+            observed = _kept(amendment.observed, was.observed)
+            expected = _kept(amendment.expected, was.expected)
+            if amendment.steps is None and amendment.seen_on is None:
+                return make_defect(observed, expected)
+            if amendment.steps is None or amendment.seen_on is None:
+                raise NoSuchPartError(
+                    f"{named} was filed without steps and seen on: "
+                    "amend --steps and --seen-on together"
+                )
+            return make_reproduced(observed, expected, amendment.steps, amendment.seen_on)
         case Reproduced():
             return make_reproduced(
                 _kept(amendment.observed, was.observed),
                 _kept(amendment.expected, was.expected),
-                was.steps,
-                was.seen_on,
+                _kept(amendment.steps, was.steps),
+                _kept(amendment.seen_on, was.seen_on),
             )
         case Hypothesis():
             return make_hypothesis(_kept(amendment.hypothesis, was.question))

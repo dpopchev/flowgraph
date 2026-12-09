@@ -37,6 +37,10 @@ class AmendArguments(ItemArguments):
     then: str | None = Field(default=None, description="the expected state")
     observed: str | None = Field(default=None, description="what happens, of a Bug")
     expected: str | None = Field(default=None, description="what we wish to see, of a Bug")
+    steps: str | None = Field(default=None, description="the steps that reproduce it, of a Bug")
+    seen_on: str | None = Field(
+        default=None, description="what it was seen on, of a Bug; with steps for one filed before"
+    )
     hypothesis: str | None = Field(default=None, description="the question, of a Spike")
     parent: str | None = Field(
         default=None, description="the Feature to put it under, or none to stand alone"

@@ -132,6 +132,8 @@ def _written(
                 args.then,
                 args.observed,
                 args.expected,
+                args.steps,
+                args.seen_on,
                 args.hypothesis,
                 None if args.parent is None else parent_asked(args.parent),
                 depends_asked(args.depends_on, amended, store),

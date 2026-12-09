@@ -126,7 +126,7 @@ def test_what_is_expected_of_a_bug_is_amended(tmp_path: Path) -> None:
         ),
         (
             [ADD_STORY, ["amend", "S-0001", "--observed", "a traceback"]],
-            "S-0001 has no observed or expected: it states a Given / When / Then",
+            "S-0001 has no observed, expected, steps or seen_on: it states a Given / When / Then",
         ),
     ],
     ids=["blank-observed", "blank-expected", "given-on-a-bug", "observed-on-a-story"],

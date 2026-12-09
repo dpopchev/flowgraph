@@ -103,7 +103,10 @@ def test_a_part_of_a_given_when_then_is_refused_on_a_defect() -> None:
 def test_a_part_of_a_defect_is_refused_on_a_given_when_then() -> None:
     with pytest.raises(
         NoSuchPartError,
-        match=r"^CH-0001 has no observed or expected: it states a Given / When / Then$",
+        match=(
+            r"^CH-0001 has no observed, expected, steps or seen_on: "
+            r"it states a Given / When / Then$"
+        ),
     ):
         amended_work_item(PLAIN, Amendment(observed="a traceback"))
 

@@ -72,10 +72,10 @@ about that term alone:
 fgraph add story "Hold the landing" --given a --when b --then c --about gate
 fgraph note S-0001 --decision "a gate runs on main" --about gate --about lane
 fgraph amend S-0001 --about lane
-fgraph show S-0001          # about  lane, and the line: decision  2026-11-22  a gate runs on main  (about gate, lane)
-fgraph show gate            # gate, with the lines: items  S-0001, knowledge  S-0001  decision  2026-11-22  a gate runs on main
+fgraph show S-0001          # about  lane, and the line: decision  2026-11-22 UTC  a gate runs on main  (about gate, lane)
+fgraph show gate            # gate, with the lines: items  S-0001, knowledge  S-0001  decision  2026-11-22 UTC  a gate runs on main
 fgraph knowledge --about gate
-# 2026-11-22  decision  S-0001#1  a gate runs on main  (about gate, lane)
+# 2026-11-22 UTC  decision  S-0001#1  a gate runs on main  (about gate, lane)
 ```
 
 The steps of done of a completed work item end the text of `fgraph show` under
@@ -152,10 +152,10 @@ fgraph about gate
 # gate
 #   means  a check every deliverable passes before it lands
 #   parts  lane
-#   added  2026-11-22
+#   added  2026-11-22 UTC
 #   items  S-0001  (via lane)
 #   knowledge
-#     decision  2026-11-22  S-0001#1  a lane holds one work item  (standing)  (via lane)
+#     decision  2026-11-22 UTC  S-0001#1  a lane holds one work item  (standing)  (via lane)
 ```
 
 `fgraph about` of the path of a file lists the completed work items and Tasks
@@ -211,19 +211,19 @@ as it is for a file, and governs the paths under it. The commit's judgement
 fgraph note S-0001 --decision "the package holds no state" --governs src/pkg
 fgraph about src/pkg/module.py
 # Governed by
-#   decision  2026-11-22  S-0001#1  the package holds no state  (standing)
+#   decision  2026-11-22 UTC  S-0001#1  the package holds no state  (standing)
 ```
 
 ```sh
 fgraph note S-0001 --decision "the gate holds no state" --governs src/gate.py
 fgraph about src/gate.py
 # Governed by
-#   decision  2026-11-22  S-0001#1  the gate holds no state
+#   decision  2026-11-22 UTC  S-0001#1  the gate holds no state
 # S-0002  4f2a9c1  Hold the landing
 #   T-0004  91be07d  Add the gate to the landing
 
 fgraph knowledge --search "holds no state"
-# 2026-11-22  decision  S-0001#1  the gate holds no state  (governs src/gate.py)
+# 2026-11-22 UTC  decision  S-0001#1  the gate holds no state  (governs src/gate.py)
 ```
 
 `fgraph about` of an item, a term or a file takes `--format json` too and prints its
@@ -269,7 +269,7 @@ answered the same, with no `superseded by`; `--format json` prints the same, kin
 fgraph about S-0001#1 --through
 # S-0001#1  the gate holds a state
 #   superseded by (1)
-#     S-0001#2  2026-01-01  the gate holds no state
+#     S-0001#2  2026-01-01 UTC  the gate holds no state
 #   governs (2)
 #     src/gate.py
 #     src/lane.py
@@ -290,7 +290,7 @@ the terms under it. A file no live line governs is said so in one line, exit 0;
 ```sh
 fgraph about src/gate.py --through
 # Governed by
-#   decision  2026-01-01  S-0001  the gate holds no state
+#   decision  2026-01-01 UTC  S-0001  the gate holds no state
 # Terms
 #   gate  a check before a landing  (S-0001#2 about gate)
 #   lane  a path of work at one time  (gate part of lane)
@@ -346,9 +346,9 @@ fgraph brief S-0002
 # Feature
 #   F-0001  in-progress  Land work safely
 # Governed by
-#   decision  2026-11-22  S-0001#1  the gate holds no state
+#   decision  2026-11-22 UTC  S-0001#1  the gate holds no state
 # Superseded since its start
-#   S-0001#1 superseded by S-0003#1 on 2026-11-23
+#   S-0001#1 superseded by S-0003#1 on 2026-11-23 UTC
 # Terms (1)
 #   gate  a check every deliverable passes before it lands
 fgraph brief S-0002 --format json
@@ -2145,9 +2145,9 @@ fgraph show S-0001
 #   T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
 #     expected output  changed: src/flowgraph/cli.py gains the show command
 # Knowledge (3)
-#   finding  2026-11-22  the file holds the lines in the order noted
-#   decision  2026-11-22  keep one store
-#   deviation  2026-11-22  the second Task was dropped
+#   finding  2026-11-22 UTC  the file holds the lines in the order noted
+#   decision  2026-11-22 UTC  keep one store
+#   deviation  2026-11-22 UTC  the second Task was dropped
 ```
 
 A Feature keeps knowledge lines as a work item does, in any state, and
@@ -2163,7 +2163,7 @@ fgraph show F-0001
 #   S-0001  Add the show command to src/flowgraph/cli.py  completed
 #   S-0002  Add the note command to src/flowgraph/cli.py  backlog
 # Knowledge (1)
-#   decision  2026-11-22  the budget is agreed
+#   decision  2026-11-22 UTC  the budget is agreed
 ```
 
 A work item also keeps progress lines, where the work stands: a hand-off, a
@@ -2190,9 +2190,9 @@ fgraph show S-0001
 #   T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
 #     bucket           in-progress
 #     expected output  changed: src/flowgraph/cli.py gains the show command
-#     progress         2026-11-22  red: 1 failed
+#     progress         2026-11-22 UTC  red: 1 failed
 # Progress (1)
-#   2026-11-22  the parser is read; next the show
+#   2026-11-22 UTC  the parser is read; next the show
 ```
 
 A line of knowledge may be marked when it is noted: `--mark open` for a line not
@@ -2210,8 +2210,8 @@ fgraph note S-0001 --decision "keep one file per item" --mark standing
 fgraph show S-0001
 # ...
 # Knowledge (2)
-#   finding  2026-11-22  is the queue one file too  (open)
-#   decision  2026-11-22  keep one file per item  (standing)
+#   finding  2026-11-22 UTC  is the queue one file too  (open)
+#   decision  2026-11-22 UTC  keep one file per item  (standing)
 ```
 
 `fgraph knowledge` lists the lines of every work item and every Feature of the
@@ -2242,7 +2242,7 @@ record`; `--unreached --mark open` lists none, its lines being standing.
 
 ```sh
 fgraph knowledge --live --mark standing
-# 2026-11-24  decision  S-0001#2  keep one file per item  (standing)
+# 2026-11-24 UTC  decision  S-0001#2  keep one file per item  (standing)
 ```
 
 `fgraph knowledge --unreached` lists the live standing lines of completed or removed work
@@ -2257,7 +2257,7 @@ them among its standing lines, as any live standing line:
 
 ```sh
 fgraph knowledge --unreached
-# 2026-11-24  decision  U-0035#3  the review found no rule  (standing)
+# 2026-11-24 UTC  decision  U-0035#3  the review found no rule  (standing)
 
 fgraph knowledge --unreached
 # no unreached live standing lines in the record
@@ -2267,30 +2267,30 @@ The other examples of the list:
 
 ```sh
 fgraph knowledge
-# 2026-11-24  deviation  S-0001#3  the second Task was dropped
-# 2026-11-23  decision  Q-0001  one file per work item (answer yes)
-# 2026-11-22  decision  F-0001#1  the budget is agreed
-# 2026-11-22  decision  S-0001#2  keep one store
-# 2026-11-22  finding  S-0001#1  the file holds the lines in the order noted
+# 2026-11-24 UTC  deviation  S-0001#3  the second Task was dropped
+# 2026-11-23 UTC  decision  Q-0001  one file per work item (answer yes)
+# 2026-11-22 UTC  decision  F-0001#1  the budget is agreed
+# 2026-11-22 UTC  decision  S-0001#2  keep one store
+# 2026-11-22 UTC  finding  S-0001#1  the file holds the lines in the order noted
 
 fgraph knowledge --kind decision
-# 2026-11-23  decision  Q-0001  one file per work item (answer yes)
-# 2026-11-22  decision  F-0001#1  the budget is agreed
-# 2026-11-22  decision  S-0001#2  keep one store
+# 2026-11-23 UTC  decision  Q-0001  one file per work item (answer yes)
+# 2026-11-22 UTC  decision  F-0001#1  the budget is agreed
+# 2026-11-22 UTC  decision  S-0001#2  keep one store
 
 fgraph knowledge --kind finding
-# 2026-11-22  finding  S-0001#1  the file holds the lines in the order noted
+# 2026-11-22 UTC  finding  S-0001#1  the file holds the lines in the order noted
 
 fgraph knowledge --live
 # after: fgraph note S-0001 --decision "keep one file per item" --supersedes S-0001#2
-# 2026-11-24  decision  S-0001#4  keep one file per item
-# 2026-11-24  deviation  S-0001#3  the second Task was dropped
-# 2026-11-23  decision  Q-0001  one file per work item (answer yes)
-# 2026-11-22  decision  F-0001#1  the budget is agreed
-# 2026-11-22  finding  S-0001#1  the file holds the lines in the order noted
+# 2026-11-24 UTC  decision  S-0001#4  keep one file per item
+# 2026-11-24 UTC  deviation  S-0001#3  the second Task was dropped
+# 2026-11-23 UTC  decision  Q-0001  one file per work item (answer yes)
+# 2026-11-22 UTC  decision  F-0001#1  the budget is agreed
+# 2026-11-22 UTC  finding  S-0001#1  the file holds the lines in the order noted
 
 fgraph knowledge --search STORE
-# 2026-11-22  decision  S-0001#2  keep one store
+# 2026-11-22 UTC  decision  S-0001#2  keep one store
 
 fgraph knowledge --search budget --kind finding
 # no finding lines holding 'budget' in the record
@@ -2322,7 +2322,7 @@ fgraph context
 # project: agent
 # process: backlog
 # S-0001#1  src/a.py  agent  keep one file per item
-# 2026-11-30  finding  S-0001#2  is the queue one file too  (open)
+# 2026-11-30 UTC  finding  S-0001#2  is the queue one file too  (open)
 
 fgraph context --budget 0
 # fgraph: error: the budget is '0': give a whole number of 1 or more
@@ -2362,7 +2362,7 @@ fgraph note S-0001 --decision "keep one file per item" --supersedes S-0001#2
 
 fgraph show S-0001
 # ...
-#   decision  2026-11-22  keep one store  (superseded by S-0001#4)
+#   decision  2026-11-22 UTC  keep one store  (superseded by S-0001#4)
 ```
 
 A completed Story, Bug or Upkeep is closed on a question: does its criterion
@@ -2383,7 +2383,7 @@ fgraph show S-0001
 # S-0001  Add the show command to src/flowgraph/cli.py
 #   bucket       completed
 #   commit       def5678
-#   verified     yes  2026-11-22  make check: all checks passed
+#   verified     yes  2026-11-22 UTC  make check: all checks passed
 # ...
 ```
 
@@ -2413,7 +2413,7 @@ fgraph show S-0001
 #   bucket       completed
 #   amended by   B-0001
 #   commit       def5678
-#   verified     no  2026-11-22  status listed no reason
+#   verified     no  2026-11-22 UTC  status listed no reason
 # ...
 ```
 
@@ -3624,7 +3624,7 @@ fgraph amend S-0002 --then "fgraph status lists both kinds and their count" --de
 fgraph show S-0002
 # ...
 # Knowledge (1)
-#   deviation  2026-11-24  the count was asked for
+#   deviation  2026-11-24 UTC  the count was asked for
 
 fgraph amend S-0002 --then "fgraph status lists both kinds"
 # fgraph: error: S-0002 is started: amend it with --deviation TEXT, what changes in what it was agreed to do

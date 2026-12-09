@@ -1107,7 +1107,7 @@ so the brief of a work item that has none of them is exactly the text of `show`:
   every one.
 - `Superseded since its start`: for a started or blocked work item, each line that governs a path
   one of its Tasks names and that a line noted after its start supersedes, one line each,
-  `S-0001#1 superseded by S-0001#2 on 2026-01-03`, in the order of the lines that supersede
+  `S-0001#1 superseded by S-0001#2 on 2026-01-03 UTC`, in the order of the lines that supersede
   them (S-0172), by `superseded_since` of `src/flowgraph/brief/model.py`; the start and the line
   are compared to the second, as both are kept, though the line prints the day; none for a work
   item in Backlog, completed or removed; `--format json` holds it as `superseded`, each
@@ -2936,7 +2936,7 @@ and its merge tool.
   lines under `Knowledge (n)` after the Tasks, each with its kind, its date and
   its text, and no heading when there is none; the mark follows the text as
   `(standing)` or `(open)`, as in the line
-  `  finding  2026-11-22  is the queue one file too  (open)`. The later line of
+  `  finding  2026-11-22 UTC  is the queue one file too  (open)`. The later line of
   a supersede holds the key `supersedes`, the list of the refs it names, only
   when it names some; `fgraph note` takes `--supersedes REF` once per line. The
   file written is that of the item the later line is noted on, saved whole as
@@ -5001,7 +5001,7 @@ the validator; a time with no offset is refused in the one line alone.
 
 | Case | Read | Line or what was shown |
 |---|---|---|
-| old times, `2026-10-11 09:00:00+00:00`, in created, started, completed, the `on` of verified, noted; a completed Task whose check fails today | read, exit 0 | `verified yes 2026-10-12`, `finding 2026-10-11`; a later `note` keeps them |
+| old times, `2026-10-11 09:00:00+00:00`, in created, started, completed, the `on` of verified, noted; a completed Task whose check fails today | read, exit 0 | `verified yes 2026-10-12 UTC`, `finding 2026-10-11 UTC`; a later `note` keeps them |
 | `created = 2026-10-11`, a day alone | as of the probe: read alone; `amend` rewrote it `2026-10-11 00:00:00`, no offset; since B-0026 it is refused at the read | as of the probe, beside a time with an offset, `status` and `knowledge` exit 1: `TypeError: can't compare offset-naive and offset-aware datetimes`; since B-0026 exit 2: `fgraph: error: <file> holds no Story: created = 2026-10-11 is a time with no offset: write it with one, as 2026-01-01 09:00:00+00:00` |
 | the old id, `W-187.toml` | `status` exit 0 and lists nothing | `fgraph: error: 'W-187' is no Story, Upkeep, Bug, Spike or Feature id` |
 | a completed work item with no Task | read | `Tasks (0)`, its commit |

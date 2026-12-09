@@ -12,6 +12,8 @@ filed_during = "S-0226"
 [criterion]
 observed = "Read in the code by subagent sonnet-s0226 on 2026-12-08, not run: live_entries keeps an open line as live, so fgraph about FILE --through lists under Governed by an open line that names the file in its governs, beside the standing ones"
 expected = "fgraph about FILE --through lists under Governed by the live standing lines that govern the file, and no line that is open"
+steps = "1. in an empty directory: git init -q .; fgraph init; mkdir src; echo x > src/a.py; git add -A; git commit -qm seed\n2. fgraph add story \"s one\" --given a --when b --then c\n3. fgraph add task \"edit a\" --parent S-0001 --output \"a.py changed\" --description \"changes src/a.py\"\n4. fgraph note S-0001 --finding \"OPENLINE rule?\" --mark open --governs src/a.py\n5. fgraph note S-0001 --decision \"STANDINGLINE rule\" --mark standing --governs src/a.py\n6. fgraph about src/a.py --through; fgraph about src/a.py; fgraph brief S-0001\nSeen: each of the three reads of step 6 exits 0 and prints under Governed by both \"decision ... S-0001#2  STANDINGLINE rule  (standing)\" and \"finding ... S-0001#1  OPENLINE rule?  (open)\". So all three reads of the decision B-0115#2 list the open line, not --through alone.\nNot run: fgraph about of several ids with --through, read in src/flowgraph/about/several.py as keeping the standing lines alone."
+seen_on = "fgraph 0.41.0 (main at 762fbcae); seen again twice on 2026-12-09 by subagent sonnet-b0121; first read in the code on 2026-12-08, never run before, filed at c2aa68e0 on 0.35.0"
 
 [[knowledge]]
 kind = "finding"

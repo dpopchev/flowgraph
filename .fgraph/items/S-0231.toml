@@ -1,17 +1,17 @@
 id = "S-0231"
 state = "backlog"
-title = "Raise the commands and options of the lane loop that fgraph mcp serves with brief --not-named, the whole status and sync from none of the three to every one"
+title = "Raise the Backlog items the tool status of fgraph mcp lists from the first few to every one, when asked"
 description = "Filed on 2026-12-07 as its sender wrote it, the inbox note 2026-12-07-claude-mcp-parity-small-options.md; a note that asks for several outputs is split when its Feature is planned. The note:\n\n# System brief\n\n## System in broad strokes\n\nThe sessions and the lanes of `~/.claude` are to move their work through the\ntools of `fgraph mcp` alone, the CLI kept for what no tool serves. A probe\nsubagent of a session of `~/.claude` compared every command and option with\nthe tools on 2026-12-07 (fgraph 0.31.0): the adds, amend, note, relate,\nremove, show, terms, reorder, release, goal and config set and show are\nserved with every option. What is left on the CLI alone is listed under\nData. The one a lane meets at every Task is `fgraph brief ID --not-named`,\nrun before each commit: the tool `brief` takes `directory` and `id` only.\nThe filters of `knowledge` and the `--through` of `about` are asked in the\nnote `2026-12-07-claude-mcp-knowledge-filters.md`, and a tool `context` in\n`2026-12-07-claude-context-terms-and-standing-lines.md`; they are not\nrepeated here.\nBroken today: none.\n\n## Data\n\n- name: commands and options of fgraph with no tool or argument in `fgraph mcp`\n  shape: one row per option: `brief --not-named`; `status --all`, `status --backlog`, `status --times` (the tool is always the short JSON); `config unset`; `start --slug`; `scope PATH`; `sync`; `graph`; `watch`; `init`\n  volume: 11 rows\n  sensitivity: internal\n  access: `fgraph --help`, `fgraph COMMAND --help`; tools/list of `fgraph mcp`\n  cadence: `brief --not-named` once per commit of a lane; `sync` once per work item started beside another; the rest seldom\n  keys: command and option\n\n## Outputs wanted\n\n- the tool `brief` answers `--not-named`: a lane lists the changed files its brief does not name before each commit, without the CLI\n- the tool `status` answers the whole Backlog, or every bucket whole, when asked: a coordinator reads past the first lines the configuration lists\n- a tool `sync`: a coordinator brings a `wi/` branch up to main before its lane starts, without the CLI\n\n## Constraints\n\n- each tool answers what its command prints for the same options\n- `init`, `watch` and `config unset` may stay on the CLI: they are the developer's or interactive\n\n## Unknowns\n\n- `graph` and `scope PATH` as tools: no session of ~/.claude asks for them today. Not decided.\n- `start --slug`: wanted only if a coordinator is to name the branch. Not decided.\n\n## Examples\n\nnone"
 about = [
-    "agent",
-    "brief",
+    "mcp-server",
+    "backlog",
 ]
 created = 2026-12-07 19:44:35+00:00
 
 [criterion]
-given = "a lane in the worktree of a started work item with a changed file its brief does not name"
-when = "it calls the tool brief for the files not named"
-then = "it is given the list fgraph brief ID --not-named prints, without the command line"
+given = "a record whose Backlog holds more items than the configuration lists"
+when = "a coordinator calls the tool status asking for the whole Backlog"
+then = "it is given every item of the Backlog, in its order, as fgraph status --backlog lists them"
 
 [[knowledge]]
 kind = "finding"

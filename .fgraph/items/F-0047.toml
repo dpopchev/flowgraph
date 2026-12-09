@@ -67,3 +67,11 @@ noted = 2026-12-09 08:55:47+00:00
 supersedes = [
     "F-0047#7",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "2026-12-09, by the coordinator on the word of the developer (format-task): T-1280 is added to U-0090, since make check before the commit of T-1278 failed at ruff format --check on tests/functional/test_config_commit.py, committed unformatted by T-1259. T-1280 is now the last Task: T-1278 is committed under its own check, then T-1280 with make check before its commit. The criterion of U-0090 does not change. Cause filed as B-0127."
+noted = 2026-12-09 09:07:17+00:00
+supersedes = [
+    "F-0047#8",
+]

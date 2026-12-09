@@ -21,3 +21,12 @@ mark = "standing"
 about = [
     "term",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-s0242: three Tasks, rename_term_item, the wiring of --name and the tool, the docs; complexity medium. Beside S-0242#1: a started or blocked Feature about OLD, or a started item whose knowledge lines are about OLD, refuses the rename too, for the same landing reason; the refusal on a wi/ branch keeps the wording of the scope check (exit 2 is the contract); the commit message is MESSAGE.format(\"rename term OLD to NEW\"), \"fgraph: rename term OLD to NEW in the record\", as the other writes of the record. The refusal order: OLD missing, a process term, NEW held, NEW ill-spelled, a started item."
+noted = 2026-12-09 22:20:26+00:00
+mark = "standing"
+about = [
+    "term",
+]

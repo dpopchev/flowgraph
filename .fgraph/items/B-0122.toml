@@ -32,12 +32,13 @@ commit = "b095c4a704617ea57f1c548d3bb33f1b5a13de07"
 
 [[tasks]]
 id = "T-1286"
-state = "backlog"
+state = "started"
 title = "Add the step checked_out_with_tests to the work tree -> the parent checked out with the files under the paths taken from a commit"
 description = "Files: src/flowgraph/development/before_git.py (adapter checked_out_with_tests(work_tree, parent, commit, paths): checked_out_at(parent), then git rm -rq --ignore-unmatch -- paths, git ls-tree -r --name-only commit -- paths, git checkout commit -- those files when any), src/flowgraph/development/no_steps.py (default checks_out_no_tests raising GitError as checks_out_nothing, the Sequence import), src/flowgraph/development/work_tree.py (the field with that default, its docstring listing arguments, answer and refusal, the binding in open_git), tests/functional/fake_git.py (the same step on the fake, bound in its open_git), tests/development/git/test_before_git.py (an edge test on real git in tmp_path). Pass shas to the step: HEAD or HEAD^ resolve inside the detached checkout (seen in the draft). Seen in the draft on a throwaway repo: src/s.txt old, tests/t.txt new, tests/added.txt there, tests/gone.txt gone."
 check = "uv run pytest -q -p no:cacheprovider tests/development/git/test_before_git.py -k checked_out_with_tests"
 expected_output = "WorkTree.checked_out_with_tests(parent, commit, paths) is a context manager yielding a folder holding the files of parent, except every file under paths, which come from commit alone: a test file the commit deletes is gone, one it adds is there; the folder is removed after the block"
 created = 2026-12-09 12:44:29+00:00
+started = 2026-12-09 12:47:59+00:00
 
 [[tasks]]
 id = "T-1287"

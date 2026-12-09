@@ -170,9 +170,7 @@ class TestAKeySetOnTheBranchOfAStartedStory:
             "chore: start S-0001 in the record",
         )
 
-    def test_show_lists_the_configuration_on_the_branch(
-        self, branch: Path, repo: FakeGit
-    ) -> None:
+    def test_show_lists_the_configuration_on_the_branch(self, branch: Path, repo: FakeGit) -> None:
         assert fgraph(["config", "show"], branch, repo).out.splitlines()[1] == (
             "development.enabled = true"
         )

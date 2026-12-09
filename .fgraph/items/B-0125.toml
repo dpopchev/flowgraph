@@ -19,6 +19,11 @@ progress = [
 ]
 filed_during = "U-0088"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0125 on 2026-12-09 on main at dd6712ee (fgraph installed by the landing), in a throwaway repository: S-0001 started, T-0001 started with the description \"edit src/a.py and README.md\" and an output naming neither, T-0002 in the Backlog with the output \"changed: README.md\", both files changed in the worktree. fgraph commit T-0001 --message \"feat: a (S-0001, A)\" exited 0; stdout \"committed T-0001 of S-0001 at 4bfb77d8\"; stderr \"fgraph: warning: README.md is named by T-0001 but left uncommitted: T-0002 owns it\"; git show --stat HEAD listed src/a.py alone; git status kept \" M README.md\". class: CONFIRMS."
+on = 2026-12-09 08:31:30+00:00
+
 [criterion]
 observed = "On 2026-12-09 in the worktree of U-0088, T-1252's description named src/flowgraph/development/commit.py, src/flowgraph/development/no_steps.py, src/flowgraph/development/sync.py and tests/development/sync/test_sync.py, all four changed; fgraph commit made 4aa121f9 holding the last three alone and said nothing of commit.py; fgraph brief U-0088 --not-named printed [] before and after; fgraph complete T-1252 passed, its check reading the worktree where commit.py was still changed. The lane saw it only when the commit of the next Task refused the file left in the tree."
 expected = "fgraph commit prints on stderr each changed file the started Task names that it leaves out of its commit, with the open Task that owns it (the hold of B-0098 kept)"

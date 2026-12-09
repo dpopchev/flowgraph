@@ -35,12 +35,13 @@ commit = "c94171a774d5e07160f227925f5560d69bfff070"
 
 [[tasks]]
 id = "T-1323"
-state = "backlog"
+state = "started"
 title = "List the superseded Feature lines of fgraph brief and the superseded lines of fgraph about of an item -> each with (superseded by REF) in the text and superseded_by in the JSON"
 description = "Changes src/flowgraph/brief/read.py (_feature_of reads the Feature lines through superseded_rows of flowgraph.across.knowledge_supersede), src/flowgraph/brief/text.py (_feature appends superseded_text of flowgraph.knowledge), src/flowgraph/brief/document.py (_line adds superseded_by; _governing unchanged; reread the docstring \"the seven keys\"), src/flowgraph/about/view.py (_feature_links passes superseded_rows), src/flowgraph/about/text.py (item_text appends superseded_text), src/flowgraph/about/document.py (_row adds superseded_by; entry_part unchanged), tests/brief/test_document.py (update test_the_feature_holds_its_parts_and_its_knowledge, add a case for a superseded Feature line), tests/brief/test_text.py (add a case for the text of a superseded Feature line), tests/about/test_about_document.py (test_a_knowledge_row_holds_eight_keys to nine keys, renamed), tests/about/test_about_text.py (add a case for a superseded line under knowledge), docs/reference.md (the about of an item near lines 262-271 that says no superseded by, the brief near line 351 and its JSON example near 1037). The item's own lines in the brief JSON gain superseded_by too, through _line. Out of scope: fgraph about of a file (B-0138). Drafted by drafter sonnet-b0121 on 2026-12-09."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_superseded_lines_listed.py --runxfail tests/brief tests/about"
 expected_output = "A superseded line of the Feature in fgraph brief and of an item or Feature in fgraph about ends with \"  (superseded by REF)\" in the text and holds superseded_by, a list of refs, in the JSON, as fgraph show lists it; the governing lines of the brief are unchanged; docs/reference.md says so"
 created = 2026-12-09 20:26:08+00:00
+started = 2026-12-09 20:27:17+00:00
 
 [[tasks]]
 id = "T-1324"

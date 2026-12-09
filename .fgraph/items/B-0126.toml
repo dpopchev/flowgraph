@@ -21,3 +21,15 @@ mark = "open"
 about = [
     "knowledge-line",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Open for the developer when it is ordered: which way the two readings meet -- (a) the reading of several ids takes a text as a path only when it holds a slash, as the single reading does after B-0100, so both refuse nothere.txt; or (b) the single reading also takes a dotted name with no slash as a file, so both answer nothere.txt as a file."
+noted = 2026-12-09 08:07:24+00:00
+mark = "open"
+about = [
+    "knowledge-line",
+]
+supersedes = [
+    "B-0126#1",
+]

@@ -45,7 +45,8 @@ def check_command(
 
     A complete refuses a commit the repository does not hold, then a commit of a Task that changed
     a file its brief does not name (S-0142), before the check of its Task runs; then the check
-    is run once more at the parent of the first work commit of the Task, silently through run_red,
+    is run once more at the parent of the first work commit of the Task, its test files taken from
+    the commit given, silently through run_red,
     and a RedFirst check that exits 0 there is refused (B-0047).
     A start checks, last, that the branch it would make is not there already.
     A block, an unblock or a commit of a Task is checked in the worktree of its work item before

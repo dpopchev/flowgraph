@@ -5,7 +5,11 @@ about = [
     "backlog",
     "development",
 ]
+complexity = "low"
 created = 2026-12-09 13:37:05+00:00
+depends_on = [
+    "B-0129",
+]
 filed_during = "S-0248"
 
 [criterion]

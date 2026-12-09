@@ -105,6 +105,15 @@ since = 2026-12-09 08:56:58+00:00
 reason = "make check still fails at lint on one file the Task puts out of bounds: tests/functional/test_config_commit.py:173 (ruff format would join the def of test_show_lists_the_configuration_on_the_branch onto one line). The five named files pass ruff check, ruff format --check and pyright; make -k check: tests 7846 passed. The edits to the five files are uncommitted in the worktree. Needs the file added to the Task (or a Task for it), then make check and the commit."
 waiting_on = "coordinator"
 
+[[tasks]]
+id = "T-1279"
+state = "backlog"
+title = "Reformat tests/functional/test_config_commit.py -> ruff format --check passes on it"
+description = "Files: tests/functional/test_config_commit.py. T-1259 committed it at e4cf1c47 with its check running pytest alone (B-0127 is the cause); make check of T-1278 failed on it at lint (finding of lane sonnet-u0090, 2026-12-09). Added on the word of the developer of 2026-12-09 (task). The last Task of U-0090: T-1278 is unblocked and committed first on its own check, then this Task, with make check before its commit. No assert of a test changes. Out of bounds: every other file."
+check = "uv run ruff check tests/functional/test_config_commit.py && uv run ruff format --check tests/functional/test_config_commit.py && uv run pyright tests/functional/test_config_commit.py"
+expected_output = "changed: tests/functional/test_config_commit.py, the def of test_show_lists_the_configuration_on_the_branch at line 173 formatted as ruff format writes it; ruff check, ruff format --check and pyright pass on the file"
+created = 2026-12-09 09:07:06+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "S-0227, started 2026-12-09 by session flowgraph-3b (lane sonnet-s0227), changes these test modules of tests/functional that U-0090 would convert: test_governs_file.py, test_brief.py, test_note_about_worktree.py, test_note_supersedes_worktree.py; it changes none of the ten of U-0089 and neither test_about_json.py nor test_about_file.py. Those four are converted only after S-0227 lands; the session flowgraph-3b says it will tell when."

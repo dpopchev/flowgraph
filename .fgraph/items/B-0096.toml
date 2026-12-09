@@ -1,5 +1,5 @@
 id = "B-0096"
-state = "backlog"
+state = "started"
 title = "Cut the passages of the docs that say any directory word with a trailing slash names its files, against the rule of two segments or more, from every one to none"
 description = "Filed during B-0071 from the hand-back of lane sonnet-b0071 on 2026-12-05; the docs were out of bounds of T-1034. Its Tasks are written when it is ordered."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-05 10:50:15+00:00
+started = 2026-12-09 20:14:08+00:00
+agent = "haiku-b0096"
 filed_during = "B-0071"
 
 [criterion]

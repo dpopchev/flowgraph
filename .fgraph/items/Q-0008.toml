@@ -17,13 +17,15 @@ hypothesis = "if fgraph commit refuses every changed file the started Task does 
 
 [[tasks]]
 id = "T-1301"
-state = "started"
+state = "completed"
 title = "Note the answer, decision and run of Q-0008 on fgraph 0.40.0 -> a progress note on Q-0008 with each case tried"
 description = "Files: none of the repository; the output is one progress note on Q-0008 (fgraph note Q-0008 --progress TEXT), written in the worktree of Q-0008. The run is made in a throwaway git repository under /tmp/claude-1000/s/567034830719/scratchpad/q8-lane (identity from GIT_AUTHOR_NAME, GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME, GIT_COMMITTER_EMAIL, never git config), on the installed fgraph, fgraph --version printing fgraph 0.40.0: git init with a.txt, b.txt and src/m.py committed; fgraph init; config development.enabled true, development.mode branch, development.gate true, delivery.push false; an Upkeep U-0001 with Tasks each naming one file, checks such as grep -q z a.txt; fgraph start U-0001, then each Task in the worktree. Cases, as drafted by drafter sonnet-q0008 on 2026-12-09: (a) fgraph commit with a changed file the Task does not name, and fgraph brief U-0001 --not-named beside it; (a1) a changed file under .fgraph/; (a2) a changed file git ignores; (b) fgraph complete of a Task whose check passed before its first work commit, committed by fgraph commit; (b2) the same work recommitted by plain git with no Task ids; (c) a file the Task names that fgraph commit leaves out, held by another open Task (B-0125); (d) a plain commit holding an unnamed file at fgraph complete; (e) fgraph complete --commit with an older sha holding none of the work. For each, the note says whether brief --not-named lists a file that fgraph commit lets through without a word. Decision proposed by the coordinator and agreed by the developer on 2026-12-09, to be confirmed or refuted by the run: the answer to the hypothesis is no, and the lane may still drop both calls when it commits only through fgraph commit, since its own calls catch no case fgraph misses; it keeps both if the run shows --not-named catching such a file. Out of bounds: every file of the repository."
 check = "bash -c \"uv run fgraph show Q-0008 | sed -n '/^Progress/,\\$p' | grep -q 'fgraph 0\\.40\\.0'\""
 expected_output = "a progress note on Q-0008 holding the version the run printed (fgraph 0.40.0), the answer to its hypothesis, the decision for the lane's own brief --not-named call and its red note, and the cases (a) to (e) each with its exit status and output"
 created = 2026-12-09 14:07:13+00:00
 started = 2026-12-09 14:07:41+00:00
+completed = 2026-12-09 14:10:38+00:00
+commit = "6f1d9767"
 
 [[knowledge]]
 kind = "finding"

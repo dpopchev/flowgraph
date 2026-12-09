@@ -3,14 +3,16 @@
 Run end to end through `run` on a record in a temporary directory, the development off and no git,
 each run given the lock of lock_files with a wait that does not wait. The second command runs
 inside the first, after the first has read the ids taken and before it writes: two writes at one
-time, the same on every run. Then four fgraph add run as real processes on a git repository.
+time, the same on every run. Then four fgraph add run as threads, each a run() that opens the lock
+of the record for itself, on the fake git of tests/functional/fake_git.py: flock holds per open file
+description, so threads contend as processes do.
 """
 
 import json
-import os
-import subprocess
-import sys
+import threading
+import time
 from collections.abc import Callable, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from functools import partial
@@ -21,18 +23,13 @@ import pytest
 from flowgraph.cli import open_files
 from flowgraph.record.lock import lock_files
 from flowgraph.store.store import OpenStore, Store
-from tests.functional.command import Outcome, fgraph
+from tests.functional.command import Outcome, fgraph, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
 START = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 FOUR = range(1, 5)
 
 
@@ -184,75 +181,52 @@ class TestStatusWhileAnAddIsMade:
         assert kept[0].out == "added S-0001\n"
 
 
-def git(repository: Path, environment: dict[str, str], *argv: str) -> str:
-    """Run git in the repository with that environment; what it printed."""
-    done = subprocess.run(
-        ["git", *argv], cwd=repository, env=environment, capture_output=True, text=True, check=True
-    )
-    return done.stdout
-
-
 @dataclass(frozen=True)
-class Processes:
-    """Four fgraph add run at one time as processes: the repository, the environment, the runs."""
+class Threads:
+    """Four fgraph add run at one time as threads: the repository and the runs."""
 
-    repository: Path
-    environment: dict[str, str]
+    repo: FakeGit
     outcomes: list[Outcome]
 
 
+def add_at_the_gate(repo: FakeGit, gate: threading.Barrier, number: int) -> Outcome:
+    """Run the add of the story of that number, once every thread is at the gate."""
+    gate.wait()
+    return fgraph_on_fake(
+        story(f"title {number}"),
+        repo.checkout,
+        repo,
+        lock_record=partial(lock_files, wait=time.sleep),
+    )
+
+
 @pytest.fixture(scope="module")
-def processes(tmp_path_factory: pytest.TempPathFactory) -> Processes:
-    """Four fgraph add story started together on a git repository with one commit, waited for."""
-    repository = tmp_path_factory.mktemp("project")
-    empty = repository.parent / "gitconfig"
-    empty.touch()
-    environment = {
-        **os.environ,
-        **IDENTITY,
-        "GIT_CONFIG_GLOBAL": str(empty),
-        "GIT_CONFIG_NOSYSTEM": "1",
-    }
-    git(repository, environment, "init", "--quiet", "--initial-branch", "main")
-    git(repository, environment, "commit", "--quiet", "--allow-empty", "--message", "chore: begin")
-    (repository / ".fgraph").mkdir()
-    started = [
-        subprocess.Popen(
-            [sys.executable, "-m", "flowgraph.cli", *story(f"title {number}")],
-            cwd=repository,
-            env=environment,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-        )
-        for number in FOUR
-    ]
-    return Processes(repository, environment, [finished(each) for each in started])
+def threads(tmp_path_factory: pytest.TempPathFactory) -> Threads:
+    """Four fgraph add story started together on a fake repository with one commit, joined."""
+    repo = FakeGit(tmp_path_factory.mktemp("project"))
+    repo.commit_all(repo.checkout, "chore: begin")
+    (repo.checkout / ".fgraph").mkdir()
+    gate = threading.Barrier(len(FOUR))
+    with ThreadPoolExecutor(max_workers=len(FOUR)) as pool:
+        started = [pool.submit(add_at_the_gate, repo, gate, number) for number in FOUR]
+        return Threads(repo, [each.result() for each in started])
 
 
-def finished(process: subprocess.Popen[str]) -> Outcome:
-    """What the process left once it has exited."""
-    out, err = process.communicate()
-    return Outcome(process.returncode, out, err)
-
-
-class TestFourAddsAsProcesses:
-    def test_the_four_are_given_four_ids(self, processes: Processes) -> None:
-        assert sorted(each.out for each in processes.outcomes) == [
+class TestFourAddsAsThreads:
+    def test_the_four_are_given_four_ids(self, threads: Threads) -> None:
+        assert sorted(each.out for each in threads.outcomes) == [
             f"added S-000{number}\n" for number in FOUR
         ]
 
-    def test_every_one_exits_with_zero(self, processes: Processes) -> None:
-        assert [each.status for each in processes.outcomes] == [0, 0, 0, 0]
+    def test_every_one_exits_with_zero(self, threads: Threads) -> None:
+        assert [each.status for each in threads.outcomes] == [0, 0, 0, 0]
 
-    def test_the_record_holds_four_files(self, processes: Processes) -> None:
-        assert len(list((processes.repository / ".fgraph" / "items").iterdir())) == 4
+    def test_the_record_holds_four_files(self, threads: Threads) -> None:
+        assert len(list((threads.repo.checkout / ".fgraph" / "items").iterdir())) == 4
 
-    def test_git_log_holds_the_four_commits(self, processes: Processes) -> None:
-        logged = git(processes.repository, processes.environment, "log", "--format=%s")
-        assert sorted(logged.splitlines()[:4]) == [
-            f"chore: add S-000{number} in the record" for number in FOUR
-        ]
+    def test_the_log_holds_the_four_commits(self, threads: Threads) -> None:
+        logged = [message for _, message in threads.repo.subjects("main")][::-1]
+        assert sorted(logged[:4]) == [f"chore: add S-000{number} in the record" for number in FOUR]
 
-    def test_git_status_is_empty(self, processes: Processes) -> None:
-        assert git(processes.repository, processes.environment, "status", "--porcelain") == ""
+    def test_nothing_is_left_uncommitted(self, threads: Threads) -> None:
+        assert threads.repo.uncommitted(threads.repo.checkout) == []

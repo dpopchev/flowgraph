@@ -1,22 +1,18 @@
 """The criterion of S-0158: an agent session lists the reads of fgraph as tools and calls them.
 
-Run end to end as a real process, `fgraph mcp`, given on its stdin the messages of an agent session
+Run end to end in process, `fgraph mcp`, given on its stdin the messages of an agent session
 shaped as those of tests/functional/test_mcp_status.py, on a record holding a started Story about a
 term with a Task and a knowledge line.
 """
 
 import json
-import os
-import subprocess
-import sys
 from collections.abc import Sequence
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from tests.functional.command import Outcome
+from tests.functional.command import Outcome, fgraph, mcp_session
 
 pytestmark = pytest.mark.functional
 
@@ -55,45 +51,12 @@ REQUIRED = {
 }
 
 
-def environment(base: Path) -> dict[str, str]:
-    """The environment of every run: no git configuration of the developer is read."""
-    empty = base / "gitconfig"
-    empty.write_text("")
-    return {**os.environ, "GIT_CONFIG_GLOBAL": str(empty), "GIT_CONFIG_NOSYSTEM": "1"}
-
-
-def cli(record: Path, environ: dict[str, str], *argv: str) -> Outcome:
-    """Run fgraph as a process in the record, with that environment."""
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", *argv],
-        cwd=record,
-        env=environ,
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    return Outcome(done.returncode, done.stdout, done.stderr)
-
-
-@dataclass(frozen=True)
-class Record:
-    """A directory holding a record, and the environment fgraph is run with there."""
-
-    path: Path
-    environ: dict[str, str]
-
-    def cli(self, *argv: str) -> Outcome:
-        return cli(self.path, self.environ, *argv)
-
-
 @pytest.fixture(scope="module")
-def record(tmp_path_factory: pytest.TempPathFactory) -> Record:
+def record(tmp_path_factory: pytest.TempPathFactory) -> Path:
     path = tmp_path_factory.mktemp("project")
-    (path / ".fgraph").mkdir()
-    made = Record(path, environment(tmp_path_factory.mktemp("environment")))
     for argv in SCRIPT:
-        assert made.cli(*argv).status == 0
-    return made
+        assert fgraph([*argv], path).status == 0
+    return path
 
 
 def call(id_: int, name: str, arguments: dict[str, object]) -> dict[str, object]:
@@ -133,17 +96,8 @@ def messages(record: Path) -> str:
 
 
 @pytest.fixture(scope="module")
-def session(record: Record) -> Outcome:
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", "mcp"],
-        cwd=record.path,
-        env=record.environ,
-        input=messages(record.path),
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    return Outcome(done.returncode, done.stdout, done.stderr)
+def session(record: Path) -> Outcome:
+    return mcp_session(messages(record), record)
 
 
 def parsed(line: str) -> dict[str, Any]:
@@ -189,10 +143,8 @@ def test_the_tool_requires_its_arguments(session: Outcome, name: str) -> None:
 
 
 @pytest.mark.parametrize("name", list(READS))
-def test_the_call_gives_what_the_command_prints(
-    session: Outcome, record: Record, name: str
-) -> None:
-    text = record.cli(*READS[name]).out
+def test_the_call_gives_what_the_command_prints(session: Outcome, record: Path, name: str) -> None:
+    text = fgraph([*READS[name]], record).out
     assert result(session, IDS[name]).get("content") == [{"type": "text", "text": text}]
 
 
@@ -206,18 +158,18 @@ def test_a_missing_id_is_a_tool_error(session: Outcome) -> None:
     assert result(session, 6).get("isError") is True
 
 
-def test_a_missing_id_gives_the_one_line_of_the_refusal(session: Outcome, record: Record) -> None:
-    refusal = record.cli(*SHOW_MISSING).err.splitlines()[-1]
+def test_a_missing_id_gives_the_one_line_of_the_refusal(session: Outcome, record: Path) -> None:
+    refusal = fgraph([*SHOW_MISSING], record).err.splitlines()[-1]
     assert result(session, 6).get("content") == [{"type": "text", "text": refusal}]
 
 
 @pytest.mark.parametrize("name", list(READS))
-def test_the_command_of_the_read_exits_with_zero(record: Record, name: str) -> None:
-    assert record.cli(*READS[name]).status == 0
+def test_the_command_of_the_read_exits_with_zero(record: Path, name: str) -> None:
+    assert fgraph([*READS[name]], record).status == 0
 
 
-def test_show_of_a_missing_id_exits_with_two(record: Record) -> None:
-    assert record.cli(*SHOW_MISSING).status == 2
+def test_show_of_a_missing_id_exits_with_two(record: Path) -> None:
+    assert fgraph([*SHOW_MISSING], record).status == 2
 
 
 def test_the_status_tool_still_answers_with_one_text(session: Outcome) -> None:

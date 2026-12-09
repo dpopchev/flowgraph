@@ -1,22 +1,18 @@
 """The criterion of S-0187: an agent session lists the terms as a tool and relates one to another.
 
-Run end to end as a real process, `fgraph mcp`, given on its stdin the messages of an agent session
+Run end to end in process, `fgraph mcp`, given on its stdin the messages of an agent session
 on a record holding two terms and a Story about one of them. The relation is read back through the
 tool about of both terms.
 """
 
 import json
-import os
-import subprocess
-import sys
 from collections.abc import Sequence
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from tests.functional.command import Outcome
+from tests.functional.command import Outcome, fgraph, mcp_session
 
 pytestmark = pytest.mark.functional
 
@@ -42,45 +38,12 @@ REFUSED_ARGUMENTS = "the arguments of relate are refused: second: Field required
 REQUIRED = {"terms": ["directory"], "relate": ["directory", "first", "kind", "second"]}
 
 
-def environment(base: Path) -> dict[str, str]:
-    """The environment of every run: no git configuration of the developer is read."""
-    empty = base / "gitconfig"
-    empty.write_text("")
-    return {**os.environ, "GIT_CONFIG_GLOBAL": str(empty), "GIT_CONFIG_NOSYSTEM": "1"}
-
-
-def cli(record: Path, environ: dict[str, str], *argv: str) -> Outcome:
-    """Run fgraph as a process in the record, with that environment."""
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", *argv],
-        cwd=record,
-        env=environ,
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    return Outcome(done.returncode, done.stdout, done.stderr)
-
-
-@dataclass(frozen=True)
-class Record:
-    """A directory holding a record, and the environment fgraph is run with there."""
-
-    path: Path
-    environ: dict[str, str]
-
-    def cli(self, *argv: str) -> Outcome:
-        return cli(self.path, self.environ, *argv)
-
-
 @pytest.fixture(scope="module")
-def record(tmp_path_factory: pytest.TempPathFactory) -> Record:
+def record(tmp_path_factory: pytest.TempPathFactory) -> Path:
     path = tmp_path_factory.mktemp("project")
-    (path / ".fgraph").mkdir()
-    made = Record(path, environment(tmp_path_factory.mktemp("environment")))
     for argv in SCRIPT:
-        assert made.cli(*argv).status == 0
-    return made
+        assert fgraph([*argv], path).status == 0
+    return path
 
 
 def call(id_: int, name: str, arguments: dict[str, object]) -> dict[str, object]:
@@ -125,24 +88,15 @@ def messages(record: Path) -> str:
 
 
 @pytest.fixture(scope="module")
-def listing(record: Record) -> str:
+def listing(record: Path) -> str:
     """What fgraph terms --format json prints before the session relates a term."""
-    return record.cli("terms", "--format", "json").out
+    return fgraph(["terms", "--format", "json"], record).out
 
 
 @pytest.fixture(scope="module")
-def session(record: Record, listing: str) -> Outcome:
+def session(record: Path, listing: str) -> Outcome:
     assert listing
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", "mcp"],
-        cwd=record.path,
-        env=record.environ,
-        input=messages(record.path),
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    return Outcome(done.returncode, done.stdout, done.stderr)
+    return mcp_session(messages(record), record)
 
 
 def parsed(line: str) -> dict[str, Any]:
@@ -207,9 +161,9 @@ def test_a_relation_fgraph_refuses_is_a_tool_error(session: Outcome) -> None:
 
 
 def test_a_refused_relation_gives_the_one_line_of_the_refusal(
-    session: Outcome, record: Record
+    session: Outcome, record: Path
 ) -> None:
-    refusal = record.cli("relate", "gate", "owns", "lane").err.splitlines()[-1]
+    refusal = fgraph(["relate", "gate", "owns", "lane"], record).err.splitlines()[-1]
     assert result(session, 6).get("content") == [{"type": "text", "text": refusal}]
 
 
@@ -217,20 +171,20 @@ def test_relate_without_its_second_term_is_refused_naming_it(session: Outcome) -
     assert result(session, 7).get("content") == [{"type": "text", "text": REFUSED_ARGUMENTS}]
 
 
-def test_terms_exits_with_zero(record: Record) -> None:
-    assert record.cli("terms").status == 0
+def test_terms_exits_with_zero(record: Path) -> None:
+    assert fgraph(["terms"], record).status == 0
 
 
-def test_terms_names_the_first_term(record: Record) -> None:
-    assert "gate" in record.cli("terms").out
+def test_terms_names_the_first_term(record: Path) -> None:
+    assert "gate" in fgraph(["terms"], record).out
 
 
-def test_terms_names_the_second_term(record: Record) -> None:
-    assert "lane" in record.cli("terms").out
+def test_terms_names_the_second_term(record: Path) -> None:
+    assert "lane" in fgraph(["terms"], record).out
 
 
-def test_a_refused_relation_exits_with_two(record: Record) -> None:
-    assert record.cli("relate", "gate", "owns", "lane").status == 2
+def test_a_refused_relation_exits_with_two(record: Path) -> None:
+    assert fgraph(["relate", "gate", "owns", "lane"], record).status == 2
 
 
 def test_the_session_exits_with_zero(session: Outcome) -> None:

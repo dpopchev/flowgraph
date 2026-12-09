@@ -1,23 +1,19 @@
 """The criterion of S-0234: every knowledge line of the JSON of brief, show and about holds its ref.
 
-Run end to end as real processes -- the command and `fgraph mcp` -- on a record holding a Story
+Run end to end in process -- the command and `fgraph mcp` -- on a record holding a Story
 under a Feature, each with knowledge lines, the Feature with a standing line that governs a file
 a Task of the Story names. The messages of the session are shaped as those of
 tests/functional/test_mcp_reads.py, which the standing line B-0091#3 governs.
 """
 
 import json
-import os
-import subprocess
-import sys
 from collections.abc import Sequence
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from tests.functional.command import Outcome
+from tests.functional.command import fgraph, mcp_session
 
 pytestmark = pytest.mark.functional
 
@@ -59,40 +55,15 @@ LINES = {
 }
 
 
-@dataclass(frozen=True)
-class Record:
-    """A directory holding a record, and the environment fgraph is run with there."""
-
-    path: Path
-    environ: dict[str, str]
-
-    def run(self, *argv: str, stdin: str = "") -> Outcome:
-        done = subprocess.run(
-            [sys.executable, "-m", "flowgraph.cli", *argv],
-            cwd=self.path,
-            env=self.environ,
-            input=stdin,
-            capture_output=True,
-            text=True,
-            timeout=60,
-        )
-        return Outcome(done.returncode, done.stdout, done.stderr)
-
-
 @pytest.fixture(scope="module")
-def record(tmp_path_factory: pytest.TempPathFactory) -> Record:
+def record(tmp_path_factory: pytest.TempPathFactory) -> Path:
     path = tmp_path_factory.mktemp("project")
-    (path / ".fgraph").mkdir()
-    empty = tmp_path_factory.mktemp("environment") / "gitconfig"
-    empty.write_text("")
-    environ = {**os.environ, "GIT_CONFIG_GLOBAL": str(empty), "GIT_CONFIG_NOSYSTEM": "1"}
-    made = Record(path, environ)
     for argv in SCRIPT:
-        assert made.run(*argv).status == 0
-    return made
+        assert fgraph([*argv], path).status == 0
+    return path
 
 
-def messages(record: Record) -> str:
+def messages(record: Path) -> str:
     """The messages of the session, one JSON a line: the handshake, then the three calls."""
     init = {
         "jsonrpc": "2.0",
@@ -114,7 +85,7 @@ def messages(record: Record) -> str:
                 "method": "tools/call",
                 "params": {
                     "name": name,
-                    "arguments": {"directory": str(record.path), "id": "S-0001"},
+                    "arguments": {"directory": str(record), "id": "S-0001"},
                 },
             }
             for name, id_ in IDS.items()
@@ -124,9 +95,9 @@ def messages(record: Record) -> str:
 
 
 @pytest.fixture(scope="module")
-def session(record: Record) -> dict[int, dict[str, Any]]:
+def session(record: Path) -> dict[int, dict[str, Any]]:
     """The replies of one session of the tools, by the id they answer."""
-    out = record.run("mcp", stdin=messages(record)).out
+    out = mcp_session(messages(record), record).out
     return {reply.get("id"): reply for reply in map(json.loads, out.splitlines())}
 
 
@@ -138,9 +109,9 @@ def at(document: Any, path: Sequence[str]) -> Any:
 
 
 @pytest.mark.parametrize("place", list(LINES))
-def test_the_command_lists_the_ref_of_each_line(record: Record, place: str) -> None:
+def test_the_command_lists_the_ref_of_each_line(record: Path, place: str) -> None:
     name, path, refs = LINES[place]
-    document = json.loads(record.run(*COMMANDS[name]).out)
+    document = json.loads(fgraph([*COMMANDS[name]], record).out)
     assert [line["ref"] for line in at(document, path)] == refs
 
 

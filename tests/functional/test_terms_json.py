@@ -5,16 +5,12 @@ on a record holding the terms invoice and credit-note, credit-note being a kind 
 """
 
 import json
-import os
-import subprocess
-import sys
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from tests.functional.command import Outcome
+from tests.functional.command import Outcome, fgraph, mcp_session
 
 pytestmark = pytest.mark.functional
 
@@ -45,54 +41,21 @@ TEXT = (
 REFUSAL = "fgraph: error: --format 'xml' is not text or json, the two formats of terms"
 
 
-def environment(base: Path) -> dict[str, str]:
-    """The environment of every run: no git configuration of the developer is read."""
-    empty = base / "gitconfig"
-    empty.write_text("")
-    return {**os.environ, "GIT_CONFIG_GLOBAL": str(empty), "GIT_CONFIG_NOSYSTEM": "1"}
-
-
-def cli(record: Path, environ: dict[str, str], *argv: str) -> Outcome:
-    """Run fgraph as a process in the record, with that environment."""
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", *argv],
-        cwd=record,
-        env=environ,
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    return Outcome(done.returncode, done.stdout, done.stderr)
-
-
-@dataclass(frozen=True)
-class Record:
-    """A directory holding a record, and the environment fgraph is run with there."""
-
-    path: Path
-    environ: dict[str, str]
-
-    def cli(self, *argv: str) -> Outcome:
-        return cli(self.path, self.environ, *argv)
-
-
-def made(tmp_path_factory: pytest.TempPathFactory, script: tuple[tuple[str, ...], ...]) -> Record:
+def made(tmp_path_factory: pytest.TempPathFactory, script: tuple[tuple[str, ...], ...]) -> Path:
     """A record in a plain temporary directory, each command of the script asserted to exit 0."""
     path = tmp_path_factory.mktemp("project")
-    (path / ".fgraph").mkdir()
-    record = Record(path, environment(tmp_path_factory.mktemp("environment")))
     for argv in script:
-        assert record.cli(*argv).status == 0
-    return record
+        assert fgraph([*argv], path).status == 0
+    return path
 
 
 @pytest.fixture(scope="module")
-def record(tmp_path_factory: pytest.TempPathFactory) -> Record:
+def record(tmp_path_factory: pytest.TempPathFactory) -> Path:
     return made(tmp_path_factory, SCRIPT)
 
 
 @pytest.fixture(scope="module")
-def empty(tmp_path_factory: pytest.TempPathFactory) -> Record:
+def empty(tmp_path_factory: pytest.TempPathFactory) -> Path:
     return made(tmp_path_factory, ())
 
 
@@ -126,17 +89,8 @@ def messages(record: Path) -> str:
 
 
 @pytest.fixture(scope="module")
-def session(record: Record) -> Outcome:
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", "mcp"],
-        cwd=record.path,
-        env=record.environ,
-        input=messages(record.path),
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    return Outcome(done.returncode, done.stdout, done.stderr)
+def session(record: Path) -> Outcome:
+    return mcp_session(messages(record), record)
 
 
 def parsed(line: str) -> Any:
@@ -158,30 +112,30 @@ def result(session: Outcome, id_: Any) -> dict[str, Any]:
     return replies(session).get(id_, {}).get("result", {})
 
 
-def test_the_command_prints_the_list_of_terms(record: Record) -> None:
-    assert parsed(record.cli("terms", "--format", "json").out) == LISTED
+def test_the_command_prints_the_list_of_terms(record: Path) -> None:
+    assert parsed(fgraph(["terms", "--format", "json"], record).out) == LISTED
 
 
-def test_the_command_exits_with_zero_for_json(record: Record) -> None:
-    assert record.cli("terms", "--format", "json").status == 0
+def test_the_command_exits_with_zero_for_json(record: Path) -> None:
+    assert fgraph(["terms", "--format", "json"], record).status == 0
 
 
-def test_a_record_with_no_term_prints_an_empty_list(empty: Record) -> None:
-    assert parsed(empty.cli("terms", "--format", "json").out) == []
+def test_a_record_with_no_term_prints_an_empty_list(empty: Path) -> None:
+    assert parsed(fgraph(["terms", "--format", "json"], empty).out) == []
 
 
-def test_another_format_is_refused_in_one_line(record: Record) -> None:
-    refused = record.cli("terms", "--format", "xml")
+def test_another_format_is_refused_in_one_line(record: Path) -> None:
+    refused = fgraph(["terms", "--format", "xml"], record)
     assert (refused.status, refused.err.splitlines()[-1:]) == (2, [REFUSAL])
 
 
-def test_the_tool_terms_gives_the_same_json(session: Outcome, record: Record) -> None:
-    text = record.cli("terms", "--format", "json").out
+def test_the_tool_terms_gives_the_same_json(session: Outcome, record: Path) -> None:
+    text = fgraph(["terms", "--format", "json"], record).out
     assert result(session, 1).get("content", [{}])[0].get("text") == text
 
 
-def test_the_text_of_fgraph_terms_is_unchanged(record: Record) -> None:
-    assert record.cli("terms").out == TEXT
+def test_the_text_of_fgraph_terms_is_unchanged(record: Path) -> None:
+    assert fgraph(["terms"], record).out == TEXT
 
 
 def test_the_session_exits_with_zero(session: Outcome) -> None:

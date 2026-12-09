@@ -1,30 +1,22 @@
 """The criterion of S-0226: the tool about takes several ids and answers as the command does.
 
-Run end to end as a real process, `fgraph mcp`, on a record in a real git repository in a
-temporary directory, where a standing line governs work.txt and is about gate, an open line is
-about gate and work.new.txt is not in the repository.
+Run end to end in process, `fgraph mcp`, on a record in the fake git of
+tests/functional/fake_git.py, where a standing line governs work.txt and is about gate, an open
+line is about gate and work.new.txt is not in the repository.
 """
 
 import json
-import os
-import subprocess
-import sys
-from collections.abc import Iterator, Sequence
-from pathlib import Path
+from collections.abc import Sequence
 from typing import Any
 
 import pytest
 
-from tests.functional.command import fgraph_on_git as fgraph
+from flowgraph.cli import read_config
+from tests.functional.command import fgraph_on_fake, mcp_session
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 IDS = ["work.txt", "lane", "work.new.txt"]
 RECORD = [
@@ -50,23 +42,14 @@ RECORD = [
 
 
 @pytest.fixture(scope="module")
-def checkout(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Path]:
-    """A git repository holding work.txt, with the record of a standing and an open line."""
-    base = tmp_path_factory.mktemp("mcp-about-several").resolve()
-    path = base / "project"
-    path.mkdir()
-    (base / "gitconfig").touch()
-    with pytest.MonkeyPatch.context() as environment:
-        for name, value in IDENTITY.items():
-            environment.setenv(name, value)
-        environment.setenv("GIT_CONFIG_GLOBAL", str(base / "gitconfig"))
-        environment.setenv("GIT_CONFIG_NOSYSTEM", "1")
-        subprocess.run(["git", "init", "--quiet", "--initial-branch", "main"], cwd=path, check=True)
-        (path / "work.txt").write_text("the work\n", encoding="utf-8")
-        for argv in RECORD:
-            outcome = fgraph(argv, path)
-            assert outcome.status == 0, f"{' '.join(argv)}: {outcome.err}"
-        yield path
+def repo(tmp_path_factory: pytest.TempPathFactory) -> FakeGit:
+    """A repository holding work.txt, with the record of a standing and an open line."""
+    repo = FakeGit(tmp_path_factory.mktemp("mcp-about-several").resolve() / "project")
+    (repo.checkout / "work.txt").write_text("the work\n", encoding="utf-8")
+    for argv in RECORD:
+        outcome = fgraph_on_fake(argv, repo.checkout, repo)
+        assert outcome.status == 0, f"{' '.join(argv)}: {outcome.err}"
+    return repo
 
 
 def message(id_: int, method: str, params: dict[str, Any]) -> dict[str, Any]:
@@ -75,9 +58,10 @@ def message(id_: int, method: str, params: dict[str, Any]) -> dict[str, Any]:
 
 
 @pytest.fixture(scope="module")
-def session(checkout: Path) -> dict[Any, dict[str, Any]]:
+def session(repo: FakeGit) -> dict[Any, dict[str, Any]]:
     """The replies of a session that calls about with the ids as a list, with through."""
-    arguments = {"directory": str(checkout), "id": IDS, "through": True}
+    checkout = repo.checkout
+    arguments = {"directory": str(repo.checkout), "id": IDS, "through": True}
     sent: Sequence[dict[str, Any]] = (
         message(
             0,
@@ -91,22 +75,14 @@ def session(checkout: Path) -> dict[Any, dict[str, Any]]:
         {"jsonrpc": "2.0", "method": "notifications/initialized"},
         message(1, "tools/call", {"name": "about", "arguments": arguments}),
     )
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", "mcp"],
-        cwd=checkout,
-        env={
-            **os.environ,
-            "GIT_CONFIG_GLOBAL": str(checkout.parent / "gitconfig"),
-            "GIT_CONFIG_NOSYSTEM": "1",
-            **IDENTITY,
-        },
-        input="".join(json.dumps(each) + "\n" for each in sent),
-        capture_output=True,
-        text=True,
-        timeout=60,
+    done = mcp_session(
+        "".join(json.dumps(each) + "\n" for each in sent),
+        checkout,
+        open_git=repo.open_git,
+        load_config=read_config,
     )
     replies: dict[Any, dict[str, Any]] = {}
-    for line in done.stdout.splitlines():
+    for line in done.out.splitlines():
         reply = json.loads(line)
         replies[reply.get("id")] = reply
     return replies
@@ -118,9 +94,11 @@ def document(session: dict[Any, dict[str, Any]]) -> Any:
 
 
 def test_the_answer_is_the_json_the_command_prints(
-    checkout: Path, session: dict[Any, dict[str, Any]]
+    repo: FakeGit, session: dict[Any, dict[str, Any]]
 ) -> None:
-    printed = fgraph(["about", *IDS, "--through", "--format", "json"], checkout).out
+    printed = fgraph_on_fake(
+        ["about", *IDS, "--through", "--format", "json"], repo.checkout, repo
+    ).out
     assert session[1]["result"]["content"] == [{"type": "text", "text": printed}]
 
 

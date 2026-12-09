@@ -1,22 +1,18 @@
 """The criterion of B-0048: the tool note of fgraph mcp takes the options of fgraph note.
 
-Run end to end as a real process, `fgraph mcp`, given on its stdin the messages of an agent session
+Run end to end in process, `fgraph mcp`, given on its stdin the messages of an agent session
 that notes a standing decision about a term, governing a file and superseding a line, and an open
 finding, on a record holding a story about a term.
 """
 
 import json
-import os
-import subprocess
-import sys
 from collections.abc import Sequence
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from tests.functional.command import Outcome
+from tests.functional.command import Outcome, fgraph, mcp_session
 
 pytestmark = pytest.mark.functional
 
@@ -38,45 +34,12 @@ SCRIPT: Sequence[Sequence[str]] = (
 REFUSED = "the arguments of note are refused: mark: Input should be 'standing' or 'open'"
 
 
-def environment(base: Path) -> dict[str, str]:
-    """The environment of every run: no git configuration of the developer is read."""
-    empty = base / "gitconfig"
-    empty.write_text("")
-    return {**os.environ, "GIT_CONFIG_GLOBAL": str(empty), "GIT_CONFIG_NOSYSTEM": "1"}
-
-
-def cli(record: Path, environ: dict[str, str], *argv: str) -> Outcome:
-    """Run fgraph as a process in the record, with that environment."""
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", *argv],
-        cwd=record,
-        env=environ,
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    return Outcome(done.returncode, done.stdout, done.stderr)
-
-
-@dataclass(frozen=True)
-class Record:
-    """A directory holding a record, and the environment fgraph is run with there."""
-
-    path: Path
-    environ: dict[str, str]
-
-    def cli(self, *argv: str) -> Outcome:
-        return cli(self.path, self.environ, *argv)
-
-
 @pytest.fixture(scope="module")
-def record(tmp_path_factory: pytest.TempPathFactory) -> Record:
+def record(tmp_path_factory: pytest.TempPathFactory) -> Path:
     path = tmp_path_factory.mktemp("project")
-    (path / ".fgraph").mkdir()
-    made = Record(path, environment(tmp_path_factory.mktemp("environment")))
     for argv in SCRIPT:
-        assert made.cli(*argv).status == 0
-    return made
+        assert fgraph([*argv], path).status == 0
+    return path
 
 
 def call(id_: int, name: str, arguments: dict[str, object]) -> dict[str, object]:
@@ -146,17 +109,8 @@ def messages(record: Path) -> str:
 
 
 @pytest.fixture(scope="module")
-def session(record: Record) -> Outcome:
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", "mcp"],
-        cwd=record.path,
-        env=record.environ,
-        input=messages(record.path),
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    return Outcome(done.returncode, done.stdout, done.stderr)
+def session(record: Path) -> Outcome:
+    return mcp_session(messages(record), record)
 
 
 def parsed(line: str) -> dict[str, Any]:
@@ -184,9 +138,9 @@ def listed(session: Outcome, name: str) -> dict[str, Any]:
     return next((tool for tool in tools if tool.get("name") == name), {})
 
 
-def line(record: Record, text: str) -> dict[str, Any]:
+def line(record: Path, text: str) -> dict[str, Any]:
     """The knowledge line of that text in fgraph knowledge --format json, or an empty one."""
-    lines = json.loads(record.cli("knowledge", "--format", "json").out)["lines"]
+    lines = json.loads(fgraph(["knowledge", "--format", "json"], record).out)["lines"]
     return next((entry for entry in lines if entry.get("text") == text), {})
 
 
@@ -204,29 +158,27 @@ def test_the_reply_of_a_standing_decision_is_what_the_command_prints(session: Ou
     assert result(session, 2).get("content") == [{"type": "text", "text": "noted S-0001\n"}]
 
 
-def test_a_decision_kept_standing_is_read_back_standing(session: Outcome, record: Record) -> None:
+def test_a_decision_kept_standing_is_read_back_standing(session: Outcome, record: Path) -> None:
     assert line(record, "keep one file per item").get("mark") == "standing"
 
 
-def test_a_decision_kept_about_a_term_is_read_back_about_it(
-    session: Outcome, record: Record
-) -> None:
+def test_a_decision_kept_about_a_term_is_read_back_about_it(session: Outcome, record: Path) -> None:
     assert line(record, "keep one file per item").get("about") == ["gate"]
 
 
 def test_a_decision_governing_a_file_is_read_back_governing_it(
-    session: Outcome, record: Record
+    session: Outcome, record: Path
 ) -> None:
     assert line(record, "keep one file per item").get("governs") == ["src/gate.py"]
 
 
 def test_a_decision_superseding_a_line_is_read_back_superseding_it(
-    session: Outcome, record: Record
+    session: Outcome, record: Path
 ) -> None:
     assert line(record, "keep one file per item").get("supersedes") == ["S-0001#1"]
 
 
-def test_a_finding_kept_open_is_read_back_open(session: Outcome, record: Record) -> None:
+def test_a_finding_kept_open_is_read_back_open(session: Outcome, record: Path) -> None:
     assert line(record, "is the queue one file too").get("mark") == "open"
 
 
@@ -238,5 +190,5 @@ def test_the_session_exits_with_zero(session: Outcome) -> None:
     assert session.status == 0
 
 
-def test_a_refused_call_keeps_no_line(session: Outcome, record: Record) -> None:
+def test_a_refused_call_keeps_no_line(session: Outcome, record: Path) -> None:
     assert line(record, "a text") == {}

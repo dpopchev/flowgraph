@@ -1,87 +1,66 @@
 """The criterion of S-0186: an agent closes a Feature and reads or sets the configuration, no shell.
 
-Run end to end as a real process, `fgraph mcp`, on a git repository with the development on and
-tagged v0.1.0, one Story landed and verified: the tools release, goal, config_show and config_set
-are called on main and give what their commands give. The identity of every commit and tag comes
-from the environment and no git config is read.
+Run end to end in process, `fgraph mcp`, on the fake git of tests/functional/fake_git.py with the
+development on and tagged v0.1.0, one Story landed and verified: the tools release, goal,
+config_show and config_set are called on main and give what their commands give.
 """
 
 import json
-import os
-import subprocess
-import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from tests.functional.command import Outcome
+from flowgraph.cli import read_config
+from tests.functional.command import Effects, Outcome, fgraph_on_fake, mcp_session
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 LEAF = "S-0001-raise-the-landings-of"
 
 
 @dataclass(frozen=True)
 class Project:
-    """A git repository on main holding a record, and its environment."""
+    """A fake git repository holding a record, and what every run on it is given."""
 
-    path: Path
-    environ: dict[str, str]
+    repo: FakeGit
+
+    @property
+    def path(self) -> Path:
+        """The checkout of main."""
+        return self.repo.checkout
 
     @property
     def worktree(self) -> Path:
         """The worktree of S-0001, beside the project."""
         return self.path.parent / f"{self.path.name}.worktrees" / LEAF
 
-
-def git(cwd: Path, environ: dict[str, str], *args: str, check: bool = True) -> str:
-    """The output of the git command run in cwd, stripped."""
-    done = subprocess.run(
-        ["git", *args], cwd=cwd, env=environ, check=check, capture_output=True, text=True
-    )
-    return done.stdout.strip()
+    @property
+    def effects(self) -> Effects:
+        """The configuration read, every gate and check passing, and the fake git."""
+        return {
+            "open_git": self.repo.open_git,
+            "load_config": read_config,
+            "run_gate": lambda command, directory: 0,
+            "run_check": lambda command, directory: 0,
+        }
 
 
 def cli(project: Project, *argv: str, cwd: Path | None = None) -> Outcome:
-    """Run fgraph as a process in the project, or in cwd, with its environment."""
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", *argv],
-        cwd=cwd or project.path,
-        env=project.environ,
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    return Outcome(done.returncode, done.stdout, done.stderr)
+    """Run fgraph in the project, or in cwd, on its fake git."""
+    return fgraph_on_fake(argv, cwd or project.path, project.repo, **project.effects)
 
 
 def repository(base: Path) -> Project:
     """A repository tagged v0.1.0 holding a landed and verified Story, a Feature and a Story."""
-    path = base / "project"
-    path.mkdir()
-    empty = base / "gitconfig"
-    empty.touch()
-    environ = {
-        **os.environ,
-        **IDENTITY,
-        "GIT_CONFIG_GLOBAL": str(empty),
-        "GIT_CONFIG_NOSYSTEM": "1",
-    }
-    git(path, environ, "init", "--quiet", "--initial-branch", "main")
+    made = Project(FakeGit(base / "project"))
+    path = made.path
     (path / ".fgraph").mkdir()
     (path / ".fgraph" / "config.toml").write_text("[development]\nenabled = true\n", "utf-8")
-    git(path, environ, "add", ".fgraph/config.toml")
-    git(path, environ, "commit", "--quiet", "--message", "chore: turn the development on")
-    git(path, environ, "tag", "--annotate", "--message", "release v0.1.0", "v0.1.0")
-    made = Project(path, environ)
+    made.repo.commit_all(path, "chore: turn the development on")
+    made.repo.tag("v0.1.0", "main", "release v0.1.0")
     story = ["add", "story", "Raise the landings of fgraph from 0 to 1"]
     story += ["--given", "a state", "--when", "an action", "--then", "another"]
     story += ["--complexity", "low"]
@@ -100,9 +79,7 @@ def repository(base: Path) -> Project:
         assert cli(made, *argv).status == 0
     assert cli(made, "start", "T-0001", cwd=made.worktree).status == 0
     (made.worktree / "work.txt").write_text("the work of T-0001\n", "utf-8")
-    git(made.worktree, environ, "add", "work.txt")
-    git(made.worktree, environ, "commit", "--quiet", "--message", "feat: the work of T-0001")
-    sha = git(made.worktree, environ, "rev-parse", "HEAD")
+    sha = made.repo.commit_all(made.worktree, "feat: the work of T-0001", "work.txt")
     assert cli(made, "complete", "T-0001", "--commit", sha, cwd=made.worktree).status == 0
     other = ["add", "task", "a task title", "--parent", "S-0002"]
     other += ["--output", "an output", "--check", "true"]
@@ -169,17 +146,8 @@ def run(tmp_path_factory: pytest.TempPathFactory) -> Run:
     shown = cli(made, "config", "show")
     goal = cli(made, "goal", "F-0001")
     goal4 = cli(made, "goal", "F-0001", "--hours", "4")
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", "mcp"],
-        cwd=made.path,
-        env=made.environ,
-        input=messages(made.path),
-        capture_output=True,
-        text=True,
-        timeout=120,
-    )
-    session = Outcome(done.returncode, done.stdout, done.stderr)
-    tag_kind = git(made.path, made.environ, "cat-file", "-t", "v0.2.0", check=False)
+    session = mcp_session(messages(made.path), made.path, **made.effects)
+    tag_kind = "tag" if made.repo.tags["v0.2.0"].message else "commit"
     return Run(
         made,
         shown,
@@ -276,7 +244,7 @@ def test_the_key_is_set(run: Run) -> None:
 
 
 def test_release_answers_the_tag_and_the_commit_it_tags(run: Run) -> None:
-    short = git(run.project.path, run.project.environ, "rev-parse", "--short", "main")
+    short = run.project.repo.at("main").sha[:7]
     assert text(run, 6) == f"tagged v0.2.0 at {short}\n"
 
 

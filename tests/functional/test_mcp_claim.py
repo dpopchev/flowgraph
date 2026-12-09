@@ -1,35 +1,22 @@
 """The criterion of S-0165: an agent claims the first Backlog line that can start over fgraph mcp.
 
-Run end to end as a real process, `fgraph mcp`, on a git repository with the development on and one
-planned Story in Backlog: the tool start is called on main with no id, and the claim is committed on
-main and handed to the agent; a second start with nothing left to start relays the one line that
-fgraph start --agent prints. The identity of every commit comes from the environment and no git
-config is read; every read of the server waits PATIENCE seconds at most.
+Run end to end in process, `fgraph mcp`, on the fake git of tests/functional/fake_git.py with the
+development on and one planned Story in Backlog: the tool start is called on main with no id, and
+the claim is committed on main and handed to the agent; a second start with nothing left to start
+relays the one line that fgraph start --agent prints.
 """
 
-import contextlib
 import json
-import os
-import selectors
-import subprocess
-import sys
-from dataclasses import dataclass
-from pathlib import Path
 from typing import Any
 
 import pytest
 
-from tests.functional.command import Outcome
+from flowgraph.cli import read_config
+from tests.functional.command import Outcome, fgraph_on_fake, mcp_session
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
-PATIENCE = 60
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 ADD_STORY = [
     *("add", "story", "Raise the claims of fgraph from 0 to 1"),
     *("--given", "a state", "--when", "an action", "--then", "another"),
@@ -40,33 +27,9 @@ ADD_TASK = [
 ]
 
 
-@dataclass(frozen=True)
-class Project:
-    """A git repository on main holding a record, and the environment every run is given there."""
-
-    path: Path
-    environ: dict[str, str]
-
-
-def git(cwd: Path, environ: dict[str, str], *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(
-        ["git", *args], cwd=cwd, env=environ, check=True, capture_output=True, text=True
-    )
-    return done.stdout.strip()
-
-
-def cli(project: Project, *argv: str) -> Outcome:
-    """Run fgraph as a process in the project, with its environment."""
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", *argv],
-        cwd=project.path,
-        env=project.environ,
-        capture_output=True,
-        text=True,
-        timeout=PATIENCE,
-    )
-    return Outcome(done.returncode, done.stdout, done.stderr)
+def cli(repo: FakeGit, *argv: str) -> Outcome:
+    """Run fgraph in the checkout of the repository, on its fake git."""
+    return fgraph_on_fake(argv, repo.checkout, repo)
 
 
 def last_line(outcome: Outcome) -> str:
@@ -75,26 +38,17 @@ def last_line(outcome: Outcome) -> str:
 
 
 @pytest.fixture(scope="module")
-def project(tmp_path_factory: pytest.TempPathFactory) -> Project:
+def project(tmp_path_factory: pytest.TempPathFactory) -> FakeGit:
     """A repository whose first commit turns the development on, a Story with one Task planned."""
-    path = tmp_path_factory.mktemp("project")
-    empty = path.parent / "gitconfig"
-    empty.touch()
-    environ = {
-        **os.environ,
-        **IDENTITY,
-        "GIT_CONFIG_GLOBAL": str(empty),
-        "GIT_CONFIG_NOSYSTEM": "1",
-    }
-    git(path, environ, "init", "--quiet", "--initial-branch", "main")
-    (path / ".fgraph").mkdir()
-    (path / ".fgraph" / "config.toml").write_text("[development]\nenabled = true\n", "utf-8")
-    git(path, environ, "add", ".fgraph/config.toml")
-    git(path, environ, "commit", "--quiet", "--message", "chore: turn the development on")
-    made = Project(path, environ)
+    repo = FakeGit(tmp_path_factory.mktemp("project") / "project")
+    (repo.checkout / ".fgraph").mkdir()
+    (repo.checkout / ".fgraph" / "config.toml").write_text(
+        "[development]\nenabled = true\n", "utf-8"
+    )
+    repo.commit_all(repo.checkout, "chore: turn the development on")
     for argv in (ADD_STORY, ADD_TASK):
-        assert cli(made, *argv).status == 0
-    return made
+        assert cli(repo, *argv).status == 0
+    return repo
 
 
 def parsed(line: str) -> dict[str, Any]:
@@ -113,81 +67,61 @@ def text(reply: dict[str, Any]) -> str:
 
 
 class Session:
-    """fgraph mcp run as a process in the project: each request one line written, one read."""
+    """fgraph mcp served in process on the repository: each request one line given, one read."""
 
-    def __init__(self, project: Project) -> None:
-        self.process = subprocess.Popen(
-            [sys.executable, "-m", "flowgraph.cli", "mcp"],
-            cwd=project.path,
-            env=project.environ,
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-        )
+    def __init__(self, project: FakeGit) -> None:
+        self.project = project
         self.lines: list[str] = []
         self.requests = 0
 
+    def served(self, message: dict[str, Any]) -> str:
+        """The lines the server writes to the one line of the message; empty for a notification."""
+        return mcp_session(
+            json.dumps(message) + "\n",
+            self.project.checkout,
+            open_git=self.project.open_git,
+            load_config=read_config,
+        ).out
+
     def send(self, message: dict[str, Any]) -> bool:
-        """Write the message as one line; False when the server has exited and refuses it."""
-        assert self.process.stdin is not None
-        try:
-            self.process.stdin.write(json.dumps(message) + "\n")
-            self.process.stdin.flush()
-        except BrokenPipeError:
-            return False
+        """Give the server the message as one line; its reply, if any, is kept."""
+        self.lines += self.served(message).splitlines(keepends=True)
         return True
 
     def request(self, method: str, params: dict[str, Any]) -> dict[str, Any]:
-        """Write a request with the next id; the reply read, or an empty one."""
+        """Give the server a request with the next id; the reply read, or an empty one."""
         message = {"jsonrpc": "2.0", "id": self.requests, "method": method, "params": params}
         self.requests += 1
-        return parsed(self.line()) if self.send(message) else {}
+        read = self.served(message)
+        if read:
+            self.lines.append(read)
+        return parsed(read)
 
     def call(self, name: str, **arguments: str) -> dict[str, Any]:
         """The reply to a call of the tool with those arguments."""
         return self.request("tools/call", {"name": name, "arguments": arguments})
 
-    def line(self) -> str:
-        """The next line the server writes within PATIENCE seconds, kept; empty without one."""
-        assert self.process.stdout is not None
-        with selectors.DefaultSelector() as selector:
-            selector.register(self.process.stdout, selectors.EVENT_READ)
-            ready = selector.select(PATIENCE)
-        read = self.process.stdout.readline() if ready else ""
-        if read:
-            self.lines.append(read)
-        return read
-
     def close(self) -> Outcome:
-        """Close the input of the server; its exit status and its error output once it exits."""
-        assert self.process.stdin is not None and self.process.stderr is not None
-        with contextlib.suppress(BrokenPipeError):
-            self.process.stdin.close()
-        status = self.process.wait(timeout=PATIENCE)
-        return Outcome(status, "", self.process.stderr.read())
+        """End the input of the server: its exit status."""
+        return mcp_session("", self.project.checkout)
 
 
 @pytest.fixture(scope="module")
-def claims(project: Project) -> dict[str, Any]:
+def claims(project: FakeGit) -> dict[str, Any]:
     """Each step of the session by its name: a reply, an outcome or a list, in the order run."""
     session = Session(project)
     step: dict[str, Any] = {}
-    try:
-        session.request("initialize", {"protocolVersion": "2025-11-25", "capabilities": {}})
-        session.send({"jsonrpc": "2.0", "method": "notifications/initialized"})
-        step["claimed"] = session.call("start", directory=str(project.path), agent="sonnet-a1")
-        step["subjects"] = git(project.path, project.environ, "log", "--format=%s").splitlines()
-        step["again"] = session.call("start", directory=str(project.path), agent="opus-b2")
-        step["direct"] = cli(project, "start", "--agent", "opus-b2")
-        step["shown"] = json.loads(cli(project, "show", "S-0001", "--format", "json").out)
-        tools = session.request("tools/list", {}).get("result", {}).get("tools", [])
-        step["listed"] = tools
-        step["ended"] = session.close()
-    finally:
-        if session.process.poll() is None:
-            session.process.kill()
-        session.process.wait()
+    session.request("initialize", {"protocolVersion": "2025-11-25", "capabilities": {}})
+    session.send({"jsonrpc": "2.0", "method": "notifications/initialized"})
+    path = str(project.checkout)
+    step["claimed"] = session.call("start", directory=path, agent="sonnet-a1")
+    step["subjects"] = [message for _, message in project.subjects("main")]
+    step["again"] = session.call("start", directory=path, agent="opus-b2")
+    step["direct"] = cli(project, "start", "--agent", "opus-b2")
+    step["shown"] = json.loads(cli(project, "show", "S-0001", "--format", "json").out)
+    tools = session.request("tools/list", {}).get("result", {}).get("tools", [])
+    step["listed"] = tools
+    step["ended"] = session.close()
     return {**step, "lines": session.lines, "requests": session.requests}
 
 

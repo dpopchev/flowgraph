@@ -10,6 +10,15 @@ about = [
 complexity = "medium"
 created = 2026-12-09 04:40:23+00:00
 started = 2026-12-09 11:59:08+00:00
+agent = "sonnet-u0091"
+progress = [
+    { text = "red: exit 4", noted = 2026-12-09 12:05:20+00:00, task = "T-1264" },
+    { text = "red: exit 1", noted = 2026-12-09 12:06:48+00:00, task = "T-1265" },
+    { text = "red: exit 1", noted = 2026-12-09 12:14:08+00:00, task = "T-1281" },
+    { text = "red: exit 1", noted = 2026-12-09 12:16:55+00:00, task = "T-1282" },
+    { text = "red: exit 1", noted = 2026-12-09 12:23:52+00:00, task = "T-1267" },
+    { text = "red: exit 1", noted = 2026-12-09 12:27:26+00:00, task = "T-1268" },
+]
 depends_on = [
     "U-0089",
 ]
@@ -21,57 +30,98 @@ then = "every test passes, and fgraph is started as a process only by the smoke 
 
 [[tasks]]
 id = "T-1264"
-state = "backlog"
+state = "completed"
 title = "Add the no-fgraph-process guard and mcp_session -> a test that starts fgraph as a process fails under FGRAPH_NO_PROCESS, and test_mcp_status runs in process"
 description = "Files: tests/conftest.py (a session-scoped autouse fixture, active only under FGRAPH_NO_PROCESS, patching subprocess.Popen.__init__ inside pytest.MonkeyPatch.context() to raise AssertionError(\"a test started fgraph as a process: ...\") when the joined argv matches flowgraph\\.(cli|entry)|(^|[\\s/])fgraph(\\s|$)), tests/functional/command.py (mcp_session: serve_lines of src/flowgraph/mcp/stdio.py with called(fgraph, command) over run() and the effects of fgraph()), tests/functional/test_mcp_status.py (its process helpers replaced by fgraph() and mcp_session()), tests/test_conftest_process.py (new, pytester: a throwaway test spawning [sys.executable, \"-m\", \"flowgraph.cli\", \"--version\"] fails under the variable and passes without it). Seen in the draft clone: the guard failed an unconverted module (exit 1) and passed the converted test_mcp_status (exit 0); test_mcp_status 18.1 s -> 0.74 s. No longer proved in this module: the server over real stdio exits 0 on stdin EOF (the smoke test of the last Task)."
 check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_status.py tests/test_conftest_process.py"
 expected_output = "with FGRAPH_NO_PROCESS set, a test that starts python -m flowgraph.cli, the fgraph script or sh -c 'fgraph ...' fails naming the command; tests/functional/command.py has mcp_session(messages, cwd, at=NOW, **effects) -> Outcome over serve_lines; tests/functional/test_mcp_status.py starts nothing"
 created = 2026-12-09 05:33:54+00:00
+started = 2026-12-09 12:04:42+00:00
+completed = 2026-12-09 12:06:32+00:00
+commit = "02bdb32e699987b9baf01683241ffacd1b785057"
 
 [[tasks]]
 id = "T-1265"
-state = "backlog"
+state = "completed"
 title = "Convert the ten modules of MCP and command reads without git -> they run fgraph in process"
 description = "Files: tests/functional/test_mcp_status_short.py, tests/functional/test_mcp_terms.py, tests/functional/test_mcp_terms_named.py, tests/functional/test_mcp_planning.py, tests/functional/test_mcp_reads.py, tests/functional/test_mcp_record_held.py, tests/functional/test_mcp_note.py, tests/functional/test_mcp_knowledge_mark.py, tests/functional/test_terms_json.py, tests/functional/test_knowledge_ref_everywhere.py; tests/functional/command.py only if a module needs the error output of mcp_session. tests/functional/test_mcp_reads.py is governed by B-0091#3: keep every test name, and say in the hand-back that a green run does not prove the cause of its flake gone. Seen failing in the draft on test_mcp_note.py alone (exit 1)."
 check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_status_short.py tests/functional/test_mcp_terms.py tests/functional/test_mcp_terms_named.py tests/functional/test_mcp_planning.py tests/functional/test_mcp_reads.py tests/functional/test_mcp_record_held.py tests/functional/test_mcp_note.py tests/functional/test_mcp_knowledge_mark.py tests/functional/test_terms_json.py tests/functional/test_knowledge_ref_everywhere.py"
 expected_output = "the ten modules pass under FGRAPH_NO_PROCESS, starting no fgraph process"
 created = 2026-12-09 05:33:56+00:00
+started = 2026-12-09 12:06:33+00:00
+completed = 2026-12-09 12:18:07+00:00
+commit = "14809a8956f8fa463b5d23ff5984c781fab7ea76"
 
 [[tasks]]
 id = "T-1266"
-state = "backlog"
+state = "completed"
 title = "Convert the nine MCP modules that use git to run fgraph in process on the fake git -> they start no fgraph process"
 description = "Files: tests/functional/test_mcp_about_several.py, tests/functional/test_mcp_about_through.py, tests/functional/test_mcp_add_guard.py, tests/functional/test_mcp_brief_not_named.py, tests/functional/test_mcp_claim.py, tests/functional/test_mcp_closing.py, tests/functional/test_mcp_commit.py, tests/functional/test_mcp_moves.py, tests/functional/test_mcp_record.py; tests/functional/command.py if mcp_session needs another effect key. Their git is the fake of U-0089 (open_git=repo.open_git). No longer proved: a real git commit and landing behind the MCP tools (U-0089 and U-0090 hold those on the fake, the adapter tests on real git)."
 check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_about_several.py tests/functional/test_mcp_about_through.py tests/functional/test_mcp_add_guard.py tests/functional/test_mcp_brief_not_named.py tests/functional/test_mcp_claim.py tests/functional/test_mcp_closing.py tests/functional/test_mcp_commit.py tests/functional/test_mcp_moves.py tests/functional/test_mcp_record.py"
 expected_output = "the nine modules pass under FGRAPH_NO_PROCESS on the fake git of tests/functional/fake_git.py, starting no fgraph process"
 created = 2026-12-09 05:33:59+00:00
+started = 2026-12-09 12:18:14+00:00
+completed = 2026-12-09 12:23:26+00:00
+commit = "419f03711e57b96537118358dfd6bcf336b6a87a"
 
 [[tasks]]
 id = "T-1267"
-state = "backlog"
+state = "completed"
 title = "Name the process tests U-0091#2 keeps as exceptions of the guard -> test_quickstart, test_agents and the race of two starts pass under FGRAPH_NO_PROCESS"
 description = "Files: tests/conftest.py (the list of exceptions beside the guard of T-1264), tests/test_conftest_process.py (a pytester test that a listed module may start fgraph under the variable and an unlisted one may not). tests/mcp/stdio/test_protocol_streams.py starts python -c, not fgraph, so the guard does not catch it; it is named in the list's comment only. tests/functional/test_quickstart.py, tests/functional/test_agents.py and tests/status/watch/test_pipe.py are read, not changed. Decision U-0091#2 of the developer, 2026-12-09."
 check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_quickstart.py tests/functional/test_agents.py tests/status/watch/test_pipe.py tests/test_conftest_process.py"
 expected_output = "tests/conftest.py holds the list of the tests that may start fgraph as a process, by module or class (U-0091#2): tests/functional/test_quickstart.py, tests/functional/test_agents.py, the class of processes of tests/functional/test_starts_at_one_time.py, tests/status/watch/test_pipe.py; with FGRAPH_NO_PROCESS set they pass, and any other test that starts fgraph still fails"
 created = 2026-12-09 05:34:01+00:00
+started = 2026-12-09 12:23:28+00:00
+completed = 2026-12-09 12:26:31+00:00
+commit = "dd74c5d0558790de2691ede258dae7e12453b0ed"
 
 [[tasks]]
 id = "T-1268"
-state = "backlog"
+state = "completed"
 title = "Convert the four adds at one time to threads and the in-process starts to the fake git -> only the race of two starts as processes starts fgraph"
 description = "Files: tests/functional/test_writes_at_one_time.py (threads: the lock is fcntl.flock on the record directory, per open file description, so threads that each open it contend as processes do), tests/functional/test_starts_at_one_time.py (its in-process tests on the fake git of tests/functional/fake_git.py; its class TestTwoStartsAtOneTimeAsProcesses unchanged, on real git). After T-1267, whose list lets that class start fgraph. test_writes_at_one_time failed under load in two clones (B-0124): say whether the threads still show it."
 check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_starts_at_one_time.py tests/functional/test_writes_at_one_time.py"
 expected_output = "tests/functional/test_writes_at_one_time.py runs its concurrent adds as threads calling run() with the real lock of the record; the in-process tests of tests/functional/test_starts_at_one_time.py run on the fake git; its class of two starts as processes on real git stays, the one race kept (U-0091#2); both modules pass under FGRAPH_NO_PROCESS"
 created = 2026-12-09 05:34:03+00:00
+started = 2026-12-09 12:26:34+00:00
+completed = 2026-12-09 12:28:57+00:00
+commit = "c1c2b1ef49f2e9a4d287e8f099c27087f7b53aa5"
 
 [[tasks]]
 id = "T-1269"
-state = "backlog"
+state = "completed"
 title = "Add the one smoke test and make the guard hold always -> make test starts fgraph as a process only in the smoke test and the listed exceptions"
 description = "Files: tests/functional/test_smoke_process.py (new: shutil.which(\"fgraph\", path=Path(sys.executable).parent), run as fgraph status in an empty record, asserts status 0), tests/conftest.py (the guard always on, FGRAPH_NO_PROCESS gone, the smoke file added to the list of exceptions), tests/test_conftest_process.py (follows the guard). tests/test_conftest_temporary.py runs python -c pass, not fgraph. Last Task of U-0091."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_smoke_process.py tests/test_conftest_process.py"
 expected_output = "tests/functional/test_smoke_process.py starts the installed fgraph script once and asserts exit status 0; the guard of tests/conftest.py holds without FGRAPH_NO_PROCESS, the smoke file and the list of T-1267 its only exceptions"
 created = 2026-12-09 05:34:06+00:00
+started = 2026-12-09 12:29:01+00:00
+completed = 2026-12-09 12:33:40+00:00
+commit = "4e512846407180aa3c808fc64fe0d8de1135dbc4"
+
+[[tasks]]
+id = "T-1281"
+state = "removed"
+title = "Commit the no-fgraph-process guard of tests/conftest.py -> the branch holds it"
+description = "Files: tests/conftest.py. The guard is T-1264's output, written in the worktree but left out of its commit 02bdb32e by fgraph commit without a word (B-0125, second sighting); the commit of T-1265 was then refused for tests/conftest.py and T-1265 blocked (lane sonnet-u0091, 2026-12-09). Added on the word of the developer of 2026-12-09 (guard-task). Worked next: T-1265 stays blocked, its ten converted modules set aside (git stash push -- the ten files) while this Task commits tests/conftest.py alone, then restored, T-1265 unblocked and committed. The guard text is the one in the worktree, unchanged. Out of bounds: every other file."
+check = "git diff --quiet HEAD -- tests/conftest.py && FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/test_conftest_process.py && uv run ruff check tests/conftest.py && uv run ruff format --check tests/conftest.py && uv run pyright tests/conftest.py"
+expected_output = "committed: tests/conftest.py holds the session-scoped autouse fixture of T-1264 (active only under FGRAPH_NO_PROCESS, failing a test that starts fgraph as a process); the worktree holds no change of it; tests/test_conftest_process.py passes under FGRAPH_NO_PROCESS"
+created = 2026-12-09 12:13:41+00:00
+removed = 2026-12-09 12:16:19+00:00
+reason = "removed on the word of the developer of 2026-12-09 (replace): its check opened with git diff --quiet HEAD -- tests/conftest.py, which passes only after the commit, while fgraph commit runs the check before it commits, so its commit refused itself; a started Task's check cannot be amended. The coordinator's error. Replaced by a Task with the clause dropped."
+
+[[tasks]]
+id = "T-1282"
+state = "completed"
+title = "Commit the no-fgraph-process guard of tests/conftest.py -> the branch holds it"
+description = "Files: tests/conftest.py. The guard is T-1264's output, written in the worktree but left out of its commit 02bdb32e by fgraph commit without a word (B-0125, second sighting); the commit of T-1265 was then refused for tests/conftest.py and T-1265 blocked (lane sonnet-u0091, 2026-12-09). Replaces T-1281, removed on the word of the developer of 2026-12-09 (replace), whose check could pass only after its commit. The red is that of the parent 02bdb32e, which lacks the guard. Worked next: T-1265 stays blocked, its ten converted modules set aside by copy (/tmp/claude-1000/s/487986181063/scratchpad/ten, no git stash) while this Task commits tests/conftest.py alone, then copied back, T-1265 unblocked and committed. The guard text is the one in the worktree, unchanged. Out of bounds: every other file."
+check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/test_conftest_process.py && uv run ruff check tests/conftest.py && uv run ruff format --check tests/conftest.py && uv run pyright tests/conftest.py"
+expected_output = "committed: tests/conftest.py holds the session-scoped autouse fixture of T-1264 (active only under FGRAPH_NO_PROCESS, failing a test that starts fgraph as a process); tests/test_conftest_process.py passes under FGRAPH_NO_PROCESS; ruff and pyright pass on tests/conftest.py"
+created = 2026-12-09 12:16:27+00:00
+started = 2026-12-09 12:16:40+00:00
+completed = 2026-12-09 12:17:19+00:00
+commit = "1e9d9bad82d2fd6dae22cef8d4f2037d74792dc4"
 
 [[knowledge]]
 kind = "finding"
@@ -92,4 +142,13 @@ governs = [
 ]
 supersedes = [
     "U-0091#1",
+]
+
+[[knowledge]]
+kind = "finding"
+text = "Facts the tests no longer prove after U-0091, as lane sonnet-u0091 handed back on 2026-12-09: test_mcp_status proves serve_lines ends with status 0, no longer that the server over real stdio exits 0 on stdin EOF (the smoke test and tests/mcp/stdio/test_protocol_streams.py keep the process level); the tests \"the gate printed on the stderr of the server\" (test_mcp_closing) and \"the output of the check reaches the stderr of the server\" (test_mcp_moves) are deleted, a real fd 2 not existing in process (the refusal of the check, exit 3, is still proved); the nine MCP modules of T-1266 no longer prove real git behind commit, land, release, start, add, about, brief and config_set (fake git; adapter tests hold real git), and test_mcp_record reads the annotated tag from the fake's tag message; the four adds at one time are threads on the fake git (flock per open file description, so they contend as processes do), the one race of two real starts as processes on real git kept; test_mcp_reads keeps every test name, and a green run does not prove the cause of its flake (B-0091#3) gone."
+noted = 2026-12-09 12:34:20+00:00
+mark = "standing"
+about = [
+    "gate",
 ]

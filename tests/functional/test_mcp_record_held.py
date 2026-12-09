@@ -1,22 +1,19 @@
 """The criterion of B-0085: config_set of fgraph mcp refuses keys holding a word of the developer.
 
-Run end to end as a real process, `fgraph mcp`, given on its stdin the messages of an agent session
+Run end to end in process, `fgraph mcp`, given on its stdin the messages of an agent session
 on a record whose held keys the developer set. The refusal is read back as a tool error and the
 values are read back through fgraph config show after the session.
 """
 
 import json
-import os
-import subprocess
-import sys
 from collections.abc import Sequence
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from tests.functional.command import Outcome
+from flowgraph.cli import read_config
+from tests.functional.command import Outcome, fgraph, mcp_session
 
 pytestmark = pytest.mark.functional
 
@@ -46,45 +43,12 @@ SCRIPT: Sequence[Sequence[str]] = (
 )
 
 
-def environment(base: Path) -> dict[str, str]:
-    """The environment of every run: no git configuration of the developer is read."""
-    empty = base / "gitconfig"
-    empty.write_text("")
-    return {**os.environ, "GIT_CONFIG_GLOBAL": str(empty), "GIT_CONFIG_NOSYSTEM": "1"}
-
-
-def cli(record: Path, environ: dict[str, str], *argv: str) -> Outcome:
-    """Run fgraph as a process in the record, with that environment."""
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", *argv],
-        cwd=record,
-        env=environ,
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    return Outcome(done.returncode, done.stdout, done.stderr)
-
-
-@dataclass(frozen=True)
-class Record:
-    """A directory holding a record, and the environment fgraph is run with there."""
-
-    path: Path
-    environ: dict[str, str]
-
-    def cli(self, *argv: str) -> Outcome:
-        return cli(self.path, self.environ, *argv)
-
-
 @pytest.fixture(scope="module")
-def record(tmp_path_factory: pytest.TempPathFactory) -> Record:
+def record(tmp_path_factory: pytest.TempPathFactory) -> Path:
     path = tmp_path_factory.mktemp("project")
-    (path / ".fgraph").mkdir()
-    made = Record(path, environment(tmp_path_factory.mktemp("environment")))
     for argv in SCRIPT:
-        assert made.cli(*argv).status == 0
-    return made
+        assert fgraph([*argv], path).status == 0
+    return path
 
 
 def call(id_: int, name: str, arguments: dict[str, object]) -> dict[str, object]:
@@ -130,17 +94,8 @@ def messages(record: Path) -> str:
 
 
 @pytest.fixture(scope="module")
-def session(record: Record) -> Outcome:
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", "mcp"],
-        cwd=record.path,
-        env=record.environ,
-        input=messages(record.path),
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    return Outcome(done.returncode, done.stdout, done.stderr)
+def session(record: Path) -> Outcome:
+    return mcp_session(messages(record), record)
 
 
 def parsed(line: str) -> dict[str, Any]:
@@ -176,9 +131,9 @@ def test_the_refusal_holds_its_one_line(session: Outcome, key: str) -> None:
 
 @pytest.mark.parametrize("line", HELD_LINES)
 def test_a_held_key_keeps_its_value_after_the_session(
-    session: Outcome, record: Record, line: str
+    session: Outcome, record: Path, line: str
 ) -> None:
-    assert line in record.cli("config", "show").out.splitlines()
+    assert line in fgraph(["config", "show"], record, load_config=read_config).out.splitlines()
 
 
 def test_a_config_set_of_another_key_answers_the_line_of_the_set(session: Outcome) -> None:

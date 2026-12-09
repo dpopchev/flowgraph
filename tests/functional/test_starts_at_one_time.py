@@ -1,24 +1,25 @@
 """The criterion of B-0036: of two starts of one work item at one time, one is refused.
 
-Run through `run` on a real git repository, one start after the other, the refusal of a second
-start naming the agent that holds the work item. Then two fgraph start as real processes at one
-time on a git repository with the development on, the lock of B-0035 holding the second back.
+Run through `run` on the fake git of tests/functional/fake_git.py, one start after the other, the
+refusal of a second start naming the agent that holds the work item. Then two fgraph start as real
+processes at one time on a real git repository with the development on, the lock of B-0035
+holding the second back: the one race of OS processes on real git kept (U-0091#2).
 """
 
 import json
 import os
 import subprocess
 import sys
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Unpack
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
-from tests.functional.command import runs_on_git as runs
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -89,24 +90,28 @@ def git_environment(root: Path) -> dict[str, str]:
     }
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in git_environment(tmp_path).items():
-        monkeypatch.setenv(name, value)
+def runs(repo: FakeGit, *argvs: Sequence[str], **effects: Unpack[Effects]) -> Outcome:
+    """Run each command in the checkout of the repository in turn; the outcome of the last."""
+    outcomes = [fgraph_on_fake(argv, repo.checkout, repo, **effects) for argv in argvs]
+    return outcomes[-1]
 
 
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
-    """The repository on main whose commits hold a Story in Backlog with one Task."""
-    path = make_repository(tmp_path, git_environment(tmp_path))
-    runs(path, ADD_STORY, ADD_TASK, **UNCHECKED)
-    return path
+def checkout(tmp_path: Path) -> FakeGit:
+    """The fake repository whose commits hold a Story in Backlog with one Task."""
+    repo = FakeGit(tmp_path / "project")
+    (repo.checkout / ".fgraph").mkdir()
+    (repo.checkout / ".fgraph" / "config.toml").write_text(
+        "[development]\nenabled = true\n", encoding="utf-8"
+    )
+    repo.commit_all(repo.checkout, "chore: turn the development on")
+    runs(repo, ADD_STORY, ADD_TASK, **UNCHECKED)
+    return repo
 
 
 class TestASecondStartOfAWorkItemAnAgentHolds:
     @pytest.fixture
-    def second(self, checkout: Path) -> Outcome:
+    def second(self, checkout: FakeGit) -> Outcome:
         return runs(
             checkout,
             ["start", "S-0001", "--agent", "sonnet-a1"],
@@ -120,11 +125,11 @@ class TestASecondStartOfAWorkItemAnAgentHolds:
             "fgraph: error: S-0001 is started already: sonnet-a1 holds it",
         )
 
-    def test_leaves_the_agent_that_holds_it(self, second: Outcome, checkout: Path) -> None:
-        assert AGENT_LINE in fgraph(["show", "S-0001"], checkout, **UNCHECKED).out
+    def test_leaves_the_agent_that_holds_it(self, second: Outcome, checkout: FakeGit) -> None:
+        assert AGENT_LINE in runs(checkout, ["show", "S-0001"], **UNCHECKED).out
 
 
-def test_a_second_start_of_a_work_item_no_agent_holds_is_refused(checkout: Path) -> None:
+def test_a_second_start_of_a_work_item_no_agent_holds_is_refused(checkout: FakeGit) -> None:
     second = runs(
         checkout, ["start", "S-0001"], ["start", "S-0001", "--agent", "opus-b2"], **UNCHECKED
     )

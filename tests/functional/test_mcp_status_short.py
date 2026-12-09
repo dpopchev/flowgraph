@@ -1,21 +1,18 @@
 """The criterion of S-0170: the tool status of fgraph mcp answers a big record in the result itself.
 
-Run end to end on a record whose fgraph status --format json prints more than 50,000 characters,
-the bound the suite asserts for a text result: the tool gives the short document -- each bucket
-with its whole count and its first items, no work item holding its Tasks -- while the command
-line still prints the whole document.
+Run end to end in process on a record whose fgraph status --format json prints more than 50,000
+characters, the bound the suite asserts for a text result: the tool gives the short document --
+each bucket with its whole count and its first items, no work item holding its Tasks -- while the
+command line still prints the whole document.
 """
 
 import json
-import os
-import subprocess
-import sys
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from tests.functional.command import Outcome, fgraph
+from tests.functional.command import Outcome, fgraph, mcp_session
 
 pytestmark = pytest.mark.functional
 
@@ -46,13 +43,6 @@ def script() -> list[list[str]]:
     commands += [["reorder", "F-0001", "--before", "S-0003"]]
     commands += [["start", f"S-{STORIES + 3:04d}"]]
     return commands
-
-
-def environment(base: Path) -> dict[str, str]:
-    """The environment of every run: no git configuration of the developer is read."""
-    empty = base / "gitconfig"
-    empty.write_text("")
-    return {**os.environ, "GIT_CONFIG_GLOBAL": str(empty), "GIT_CONFIG_NOSYSTEM": "1"}
 
 
 def messages(record: Path) -> str:
@@ -98,24 +88,14 @@ def short(record: Path) -> Outcome:
 
 
 @pytest.fixture(scope="module")
-def session(
-    record: Path, tmp_path_factory: pytest.TempPathFactory
-) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", "mcp"],
-        cwd=record,
-        env=environment(tmp_path_factory.mktemp("environment")),
-        input=messages(record),
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
+def session(record: Path) -> Outcome:
+    return mcp_session(messages(record), record)
 
 
 @pytest.fixture(scope="module")
-def called(session: subprocess.CompletedProcess[str]) -> dict[str, Any]:
+def called(session: Outcome) -> dict[str, Any]:
     """The result of the reply under id 1, or an empty one."""
-    for line in session.stdout.splitlines():
+    for line in session.out.splitlines():
         message = json.loads(line)
         if message.get("id") == 1:
             return message.get("result", {})
@@ -159,8 +139,8 @@ def test_the_call_is_no_tool_error(called: dict[str, Any]) -> None:
     assert called.get("isError", False) is False
 
 
-def test_the_session_exits_with_zero(session: subprocess.CompletedProcess[str]) -> None:
-    assert session.returncode == 0
+def test_the_session_exits_with_zero(session: Outcome) -> None:
+    assert session.status == 0
 
 
 def test_the_buckets_hold_the_counts_of_the_whole_document(

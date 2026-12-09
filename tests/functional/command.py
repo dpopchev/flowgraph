@@ -1,15 +1,17 @@
 """The run of the command a functional test drives, on the files of a record."""
 
+import importlib.metadata
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from functools import partial
 from pathlib import Path
 from typing import TypedDict, Unpack
 
 from flowgraph.cli import open_files, open_git, read_config, run
 from flowgraph.development.commit import OpenGit
 from flowgraph.development.gate import RunGate
-from flowgraph.mcp.stdio import Serve
+from flowgraph.mcp.stdio import SERVED, Serve, called, serve_lines
 from flowgraph.record import FindNamed, IsDir, LoadConfig, Now
 from flowgraph.record.init import MakeDir, RemoveDir
 from flowgraph.record.lock import LockRecord
@@ -76,6 +78,32 @@ def fgraph(
     except SystemExit as refused:  # argparse refuses an option it does not know, before the run
         status = int(str(refused.code))
     return Outcome(status, "".join(out), "".join(err))
+
+
+def mcp_session(
+    messages: str,
+    cwd: Path,
+    at: datetime = NOW,
+    **effects: Unpack[Effects],
+) -> Outcome:
+    """Serve the messages, one a line, to the tools of fgraph mcp as it serves them on stdin.
+
+    Each call of a tool is a run of fgraph in process, given the files of its record, no git and
+    the time at, each effect replaced by the one of that name when one is given; the lines end
+    as stdin does. The outcome holds status 0, the replies written, one a line, and no error.
+    """
+    given: Effects = {"open_store": open_files, "open_git": lambda _: None, "now": lambda: at}
+    given.update(effects)
+    fgraph = partial(run, is_dir=Path.is_dir, **given)
+    out: list[str] = []
+    status = serve_lines(
+        messages.splitlines(),
+        out.append,
+        SERVED,
+        partial(called, fgraph),
+        importlib.metadata.version("flowgraph"),
+    )
+    return Outcome(status, "".join(out), "")
 
 
 def fgraph_on_git(

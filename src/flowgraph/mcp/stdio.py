@@ -5,6 +5,7 @@ src/flowgraph/cli.py gives run(), so one server writes main and the worktree of 
 and a write takes the lock of its record as the command line does, the server holding none (F-0022).
 """
 
+import importlib
 import importlib.metadata
 import io
 import os
@@ -18,7 +19,7 @@ from flowgraph.mcp.adds import ADD_TOOLS
 from flowgraph.mcp.closing import CLOSING_TOOLS
 from flowgraph.mcp.moves import MOVE_TOOLS
 from flowgraph.mcp.planning import PLANNING_TOOLS
-from flowgraph.mcp.protocol import RunCommand, replied
+from flowgraph.mcp.protocol import InstalledVersion, RunCommand, replied
 from flowgraph.mcp.reads import READ_TOOLS
 from flowgraph.mcp.record import RECORD_TOOLS
 from flowgraph.mcp.terms import TERM_TOOLS
@@ -78,15 +79,22 @@ def serve_lines(
     tools: Sequence[Tool[Any]],
     run_command: RunCommand,
     version: str,
+    installed: InstalledVersion,
 ) -> int:
     """Write the reply of each line read; 0 once the lines end."""
     for line in lines:
         if not line.strip():
             continue
-        reply = replied(line, tools, run_command, version)
+        reply = replied(line, tools, run_command, version, installed)
         if reply is not None:
             write(reply + "\n")
     return 0
+
+
+def installed_version() -> str:
+    """Adapter: the version of fgraph installed now, read again at each call."""
+    importlib.invalidate_caches()
+    return importlib.metadata.version("flowgraph")
 
 
 def protocol_streams() -> tuple[TextIO, TextIO]:
@@ -122,4 +130,5 @@ def serve_stdio(fgraph: Fgraph) -> int:
         SERVED,
         partial(called, fgraph),
         importlib.metadata.version("flowgraph"),
+        installed_version,
     )

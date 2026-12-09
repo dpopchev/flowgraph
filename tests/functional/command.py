@@ -94,13 +94,15 @@ def mcp_session(
     messages: str,
     cwd: Path,
     at: datetime = NOW,
+    installed: str | None = None,
     **effects: Unpack[Effects],
 ) -> Outcome:
     """Serve the messages, one a line, to the tools of fgraph mcp as it serves them on stdin.
 
     Each call of a tool is a run of fgraph in process, given the files of its record, no git and
     the time at, each effect replaced by the one of that name when one is given; the lines end
-    as stdin does. The outcome holds status 0, the replies written, one a line, and no error.
+    as stdin does. The version installed now is installed, None for the one running. The outcome
+    holds status 0, the replies written, one a line, and no error.
     """
     given: Effects = {
         "open_store": open_files,
@@ -111,12 +113,14 @@ def mcp_session(
     given.update(effects)
     fgraph = partial(run, is_dir=Path.is_dir, **given)
     out: list[str] = []
+    running = importlib.metadata.version("flowgraph")
     status = serve_lines(
         messages.splitlines(),
         out.append,
         SERVED,
         partial(called, fgraph),
-        importlib.metadata.version("flowgraph"),
+        running,
+        lambda: installed or running,
     )
     return Outcome(status, "".join(out), "")
 

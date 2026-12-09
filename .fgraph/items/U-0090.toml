@@ -77,3 +77,11 @@ kind = "finding"
 text = "S-0227, started 2026-12-09 by session flowgraph-3b (lane sonnet-s0227), changes these test modules of tests/functional that U-0090 would convert: test_governs_file.py, test_brief.py, test_note_about_worktree.py, test_note_supersedes_worktree.py; it changes none of the ten of U-0089 and neither test_about_json.py nor test_about_file.py. Those four are converted only after S-0227 lands; the session flowgraph-3b says it will tell when."
 noted = 2026-12-09 05:13:16+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "S-0227 landed on main at 69714e95 on 2026-12-09 (its session flowgraph-3b): T-1263, the four modules it changed, can run once the worktree of U-0090 holds that commit."
+noted = 2026-12-09 07:07:43+00:00
+supersedes = [
+    "U-0090#1",
+]

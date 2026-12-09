@@ -113,3 +113,8 @@ about = [
     "knowledge-line",
     "brief",
 ]
+
+[[progress]]
+text = "red: exit 2 (ImportError at collection)"
+noted = 2026-12-09 05:14:11+00:00
+task = "T-1244"

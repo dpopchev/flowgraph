@@ -27,13 +27,14 @@ reason = "removed by the coordinator on 2026-12-09 on the word of the developer 
 
 [[tasks]]
 id = "T-1341"
-state = "backlog"
+state = "started"
 title = "Measure the tools/list answer of fgraph mcp -> a progress note on Q-0009 with its size and the proposed answer"
 description = "Changes no file of the repository: a guard, in place of the removed T-1337, whose progress note was written by lane haiku-q0009 at 52f7b6bb."
 check = "uv run fgraph show Q-0009 --format json | python3 -c \"import json,sys; sys.exit(0 if json.load(sys.stdin)['progress'] else 1)\""
 guard = true
 expected_output = "a progress note on Q-0009 holding the command run over the stdio of fgraph mcp, the number of tools, the characters of the tools array, of the descriptions and of the input schemas, the tokens estimated as characters / 4, the three longest tools, the proposed answer and the decision it implies"
 created = 2026-12-09 21:47:12+00:00
+started = 2026-12-09 21:47:15+00:00
 
 [[knowledge]]
 kind = "decision"

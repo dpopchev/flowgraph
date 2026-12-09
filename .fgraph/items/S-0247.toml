@@ -11,3 +11,12 @@ created = 2026-12-09 08:31:18+00:00
 given = "a repository on fgraph, where every commit fgraph makes of its own record is typed chore, as \"chore: start T-0369 of B-0129 in the record\""
 when = "a command of fgraph makes a commit that changes only files under .fgraph/, as fgraph start T-0369 in the worktree of a work item"
 then = "the subject of that commit is typed fgraph and is otherwise unchanged, \"fgraph: start T-0369 of B-0129 in the record\", while the commit of a Task through fgraph commit and the merge of fgraph land keep the type and the message their caller gives"
+
+[[knowledge]]
+kind = "finding"
+text = "Assumed by its sender, the session of ~/.claude, on the word of the developer of 2026-12-09 (an assumption to proceed on), not checked: a commit linter of a repository on fgraph is configured to allow the type fgraph, and fgraph does not work around one that refuses it. Checked when S-0247 is drafted, for this repository and for fgraph itself, both the coordinator's questions and not the sender's: whether the gate or a hook of a repository on fgraph holds a list of commit types, and whether a module, a test or a hook reads the word chore to tell a commit of the record from a commit of the work."
+noted = 2026-12-09 08:31:27+00:00
+mark = "open"
+about = [
+    "record",
+]

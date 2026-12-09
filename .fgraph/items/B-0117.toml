@@ -16,3 +16,14 @@ kind = "finding"
 text = "Open for the developer when it is ordered, the two ways its sender offered, taken out of the expected on 2026-12-09 on the word of the developer (all): fgraph commit refuses a message that already ends in the ids of its Task, naming them; or it strips the ids it finds at the end of the message and adds them once."
 noted = 2026-12-09 07:17:58+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer decided (all): fgraph commit strips the ids of its Task that it finds at the end of the message given, in either spelling seen, \"(B-nnnn T-nnnn)\" and \"(B-nnnn, T-nnnn)\", adds them once and prints one line that says it did. It does not refuse such a message: a refusal costs the lane one more call."
+noted = 2026-12-09 08:10:34+00:00
+about = [
+    "task",
+]
+supersedes = [
+    "B-0117#1",
+]

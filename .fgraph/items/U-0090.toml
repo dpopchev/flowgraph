@@ -107,6 +107,15 @@ supersedes = [
     "U-0090#1",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Facts the real git proved that the converted modules no longer prove and no adapter test of tests/development holds, as lane sonnet-u0090 handed back on 2026-12-09 (adapters confirmed to hold: test_ignore_rule.py the .gitignore rule git picks, test_commit_git.py the commit of the named file alone, test_git_command.py the no-identity refusal, test_touched_path.py the touched path with renames, test_push_git.py a real push). T-1259: git's own wording of a refused commit and a real pre-commit hook refusal; the index (staged vs unstaged) is not modelled. T-1260: git's wording of a refused push and of no upstream; the annotated tag object type (now Tag.message not empty); merges and conflicts decided by whole files, never by lines; stash (test_sync) and MERGE_HEAD (test_land_conflict_named) kept on the real git. T-1261: the negation line !.gitignore of test_ignored_record_warning no longer evaluated by git; the hook refusal wording of fgraph init; git config fgraph.record in the global or system config counting for nothing (dropped). T-1262: staged vs new file no longer told apart (test_brief_not_named); git's own merge-base walk behind merged yes (test_show_done); whether a path is outside the git work tree is the fake's worktree map (test_about_file_refused). T-1263: git log --grep ordering is the fake's first-parent subjects."
+noted = 2026-12-09 08:46:04+00:00
+mark = "standing"
+about = [
+    "gate",
+]
+
 [[progress]]
 text = "red: exit 1"
 noted = 2026-12-09 07:26:30+00:00

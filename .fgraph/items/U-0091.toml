@@ -71,3 +71,9 @@ description = "Files: tests/functional/test_smoke_process.py (new: shutil.which(
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_smoke_process.py tests/test_conftest_process.py"
 expected_output = "tests/functional/test_smoke_process.py starts the installed fgraph script once and asserts exit status 0; the guard of tests/conftest.py holds without FGRAPH_NO_PROCESS, the smoke file its one exemption"
 created = 2026-12-09 05:34:06+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Three choices for the developer before T-1267 to T-1269, from the draft of sonnet-u0091 (2026-12-09): (1) tests/status/watch/test_pipe.py and tests/mcp/stdio/test_protocol_streams.py need a real process (a pipe's flush; fd 0 and fd 1 replaced): named exemptions of the guard beside the one smoke test, or folded into the smoke; (2) the races of test_starts_at_one_time and test_writes_at_one_time moved to threads no longer prove that OS processes and real git contend: keep one real-process race test, or drop it; (3) test_quickstart and test_agents run the pages in one sh: an interpreter of the pages in process (its design open), or keep them as process tests exempt from the guard."
+noted = 2026-12-09 05:34:18+00:00
+mark = "open"

@@ -157,6 +157,16 @@ def _is_path(text: str, directory: Path, store: Store, open_git: OpenGit) -> boo
     )
 
 
+def _is_new_path(text: str, directory: Path) -> bool:
+    """True when the text is spelled as a path with a slash, no pattern mark and no directory.
+
+    Such a path may be one no commit or line knows yet, so it is answered as a file with no links.
+    """
+    return (
+        "/" in text and not any(mark in text for mark in "*?[") and not (directory / text).is_dir()
+    )
+
+
 def about_links(item: str, store: Store, directory: Path, open_git: OpenGit) -> About:
     """The links of what is named: a work item, a Feature, a term or a file.
 
@@ -180,7 +190,7 @@ def about_links(item: str, store: Store, directory: Path, open_git: OpenGit) -> 
     try:
         placed = parse_shown_id(item)
     except ItemIdError:
-        if _is_path(item, directory, store, open_git):
+        if _is_path(item, directory, store, open_git) or _is_new_path(item, directory):
             return file_links(item, directory, store, open_git)
         raise
     match placed:

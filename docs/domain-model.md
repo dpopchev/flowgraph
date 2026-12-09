@@ -983,9 +983,10 @@ its count and each linked item is one line, its id, its bucket and its title.
   literally, a file renamed since read under its old name (`touched_path` of
   `src/flowgraph/development/history_git.py`); it is then answered as a file on the
   disk, and a deleted file no commit of the record touched is said so in one line,
-  exit 0. A pattern, a directory, a path git never knew, a file only a branch HEAD does
-  not hold changed and a repository with no commit are not read as a file, so a
-  mistyped id or term is refused as before.
+  exit 0. A path with a slash that no commit and no line knows is answered the same, as
+  a file no commit touched, exit 0. A pattern, a directory, a dotted name with no slash,
+  a file only a branch HEAD does not hold changed and a repository with no commit are not
+  read as a file, so a mistyped id or term is refused as before.
   A file is a derived node of the record: nothing is stored for it. The answer is read
   from git, by the commit each completed work item and each completed Task names: the
   files that commit changed, as paths from the top of the work tree. A merge commit is

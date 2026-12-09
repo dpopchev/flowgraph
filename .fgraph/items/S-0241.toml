@@ -19,6 +19,11 @@ depends_on = [
 ]
 filed_during = "S-0229"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0241 on 2026-12-10 on main at c82bc193 (installed fgraph rebuilt by the landing), in a throwaway git record with terms widget, gadget and part, widget is-a gadget and widget part-of part. fgraph relate widget is-a gadget --remove exits 0 \"unrelated widget is-a gadget\"; fgraph relate widget part-of part --remove exits 0 \"unrelated widget part-of part\"; fgraph show widget prints its name, meaning and day with no kind and no whole; fgraph terms lists project (3): gadget, part, widget; a third fgraph relate widget is-a gadget --remove exits 2 \"fgraph: error: widget is not is-a gadget\"."
+on = 2026-12-09 22:16:04+00:00
+
 [criterion]
 given = "a record whose term widget is-a gadget"
 when = "the developer takes that relation back on main"

@@ -30,12 +30,13 @@ commit = "82c065dc3f28194ba601bc8a670a4d88b96ba0bd"
 
 [[tasks]]
 id = "T-1348"
-state = "backlog"
+state = "started"
 title = "Wire fgraph amend OLD --name NEW and the name of the tool amend -> the rename runs through the term amend path"
 description = "Changes src/flowgraph/parser/amend.py (--name; \"name\" in BESIDE_MEANS), src/flowgraph/parser/command.py (the one existing term amend line passes args.name; no line added, it stays at 250), src/flowgraph/parser/checks.py (--name on an id that is no term refused, as --means is near line 86), src/flowgraph/across/term_amend.py (new: str | None = None, delegating to rename_term_item; --means beside --name refused), src/flowgraph/mcp/planning.py (name on AmendArguments; the description gains \"or the name of a term\"), tests/functional/test_term_rename.py (new: the Given/When/Then, one commit holding every changed file with its message, the wi/ refusal, the process term old and new, NEW held, NEW ill-spelled, a started item about OLD, other options beside --name), tests/across/test_term_amend.py (the dispatch of new), tests/mcp/planning/test_planning_tools.py (the argv of name). Run the full suite once and name any existing test it changes. Drafted by drafter sonnet-s0242 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_term_rename.py tests/across/test_term_amend.py tests/mcp/planning/test_planning_tools.py"
 expected_output = "fgraph amend widget --name gadget on main prints \"renamed widget to gadget\"; fgraph about gadget lists what fgraph about widget listed; fgraph show widget exits 2; --name beside --means or any other option exits 2; --name on a work item, Feature or Task id exits 2; on a wi/ branch exit 2 and nothing written; the tool amend takes name on a term"
 created = 2026-12-09 22:20:31+00:00
+started = 2026-12-09 22:40:55+00:00
 
 [[tasks]]
 id = "T-1349"

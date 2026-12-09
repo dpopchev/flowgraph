@@ -154,6 +154,15 @@ text = "Found by lane sonnet-u0090 on 2026-12-09 at the make check of T-1278: ma
 noted = 2026-12-09 08:57:31+00:00
 mark = "open"
 
+[[knowledge]]
+kind = "finding"
+text = "U-0090#4 is settled by T-1280 at dccbe37a: tests/functional/test_config_commit.py is formatted, and the lane sonnet-u0090 ran make check at 28b76f2a with exit 0 (7846 passed). T-1279 (added by the coordinator at 8b239e02, 11:07:06) duplicates T-1280, which an actor this session did not spawn added at 7ae46bc6 (11:07:09) \"on the word of the developer (format-task)\". T-1279 stays in the backlog with a check that already passes, so U-0090 cannot land until it is removed. Open for the developer: remove T-1279, and say who added T-1280."
+noted = 2026-12-09 11:51:06+00:00
+mark = "open"
+supersedes = [
+    "U-0090#4",
+]
+
 [[progress]]
 text = "red: exit 1"
 noted = 2026-12-09 07:26:30+00:00

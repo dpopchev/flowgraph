@@ -60,7 +60,7 @@ Each tool runs the command of its name and gives back what it prints; the order 
 - `mcp__fgraph__add_spike`: add a Spike
 - `mcp__fgraph__add_task`: add a Task of a work item
 - `mcp__fgraph__add_term`: add a term
-- `mcp__fgraph__amend`: rewrite parts of a work item, a Feature or a Task, or, with means, the meaning of a term
+- `mcp__fgraph__amend`: rewrite parts of a work item, a Feature or a Task, or, with means, the meaning of a term, or, with name, the name of a term
 - `mcp__fgraph__remove`: remove a work item, a Task, a Feature or a term (by its name), with its reason
 - `mcp__fgraph__reorder`: put a work item or a Feature of the Backlog before another
 - `mcp__fgraph__release`: tag the head of main with its next version

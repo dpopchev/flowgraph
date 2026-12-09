@@ -85,6 +85,8 @@ def check_command(
         check_task_amended(args.check, config.development.enabled, record / CONFIG)
     if args.command == "amend" and args.means is not None and not is_term_id(args.id):
         raise NoSuchPartError(f"{args.id} has no means: only a term is amended by it")
+    if args.command == "amend" and args.name is not None and not is_term_id(args.id):
+        raise NoSuchPartError(f"{args.id} has no name: only a term is renamed by it")
     if args.command == "hand":
         check_agent_taken(args.id, args.agent, config.development.enabled, record / CONFIG)
         check_agent_limit(args.id, args.agent, store.find_work_item_rows, config)

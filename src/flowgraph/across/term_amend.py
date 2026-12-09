@@ -8,6 +8,7 @@ from collections.abc import Sequence
 from dataclasses import replace
 
 from flowgraph.across.term_remove import ProcessTermError
+from flowgraph.across.term_rename import rename_term_item
 from flowgraph.criterion import said
 from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.id import id_spelled
@@ -23,13 +24,22 @@ def is_term_id(text: str) -> bool:
     return is_term_name(text) and id_spelled(text) == text
 
 
-def amend_term_item(name: str, means: str | None, beside: Sequence[str], store: Store) -> Written:
-    """Change the meaning of the term of that name to means; what the write says.
+def amend_term_item(
+    name: str, means: str | None, beside: Sequence[str], store: Store, new: str | None = None
+) -> Written:
+    """Change the meaning of the term of that name to means, or rename it to new; what it says.
 
     The options given beside --means are named by beside. Raises NoSuchPartError for one of them,
     NoPartError when means is None, EmptyPartError when it is blank, TermNotFoundError when the
     record holds no such term and ProcessTermError for a term of the process; nothing is saved.
+    A new name renames the term (`rename_term_item`), and --means or any option beside it is
+    refused.
     """
+    if new is not None:
+        others = [each for each in beside if each != "--name"]
+        return rename_term_item(
+            name, new, [*others, *(["--means"] if means is not None else [])], store
+        )
     if beside:
         raise NoSuchPartError(f"{name} has no {listed(tuple(beside))}: only --means amends a term")
     if means is None:

@@ -68,6 +68,22 @@ says `amend term gate`, and no Decision line is written. It is written on `main`
 meaning, a term the record lacks, a blank meaning, no `--means`, another option beside it, and
 `--means` on the id of a work item, a Feature or a Task.
 
+A term is renamed with `fgraph amend` and `--name`:
+
+```sh
+fgraph amend widget --name gadget
+```
+
+It prints `renamed widget to gadget`. The term keeps its meaning, its day added and its relations
+under the new name, and every other term related to it, every work item and Feature about it, in
+any state, and every knowledge line about it follow to the new name, all in one commit,
+`rename term widget to gadget`; `fgraph about gadget` lists what `fgraph about widget` listed, and
+`widget` is no term. The old name is kept in git alone. It is written on `main` alone, and exits 2
+writing nothing for a term of the process, old or new, a term the record lacks, a new name the
+record holds already or that is no term name, a started or blocked work item or Feature about the
+term or holding a line about it (its file on its branch would conflict at the landing), another
+option beside `--name` and `--name` on the id of a work item, a Feature or a Task.
+
 An add of a Story, an Upkeep, a Bug, a Spike or a Feature given no `--about` still
 exits 0 and prints its `added ID` line alone on stdout. On stderr it writes one line,
 `fgraph: warning: ID is about no term: tag it with fgraph amend ID --about TERM`, naming
@@ -624,7 +640,7 @@ configuration and config_set sets one key, each called on main.
 config_set refuses development.approver, development.gate, delivery.push, delivery.bump and delivery.install, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
 An agent reads and relates the terms of the record through the tools terms and relate: terms gives
 the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, or with remove takes that relation back, on main
-alone; a term itself is added with the tool add_term, and its meaning is changed in place with the tool amend, which takes means on a term as fgraph amend TERM --means does. The tool terms takes names, a list of text that is empty by default: with names it answers the JSON of only those terms, as fgraph terms --format json NAME... prints it, and a name that is no term is a tool error.
+alone; a term itself is added with the tool add_term, and its meaning is changed in place with the tool amend, which takes means on a term as fgraph amend TERM --means does. It takes name on a term as fgraph amend TERM --name does: the name of a term is changed, everything about it following. The tool terms takes names, a list of text that is empty by default: with names it answers the JSON of only those terms, as fgraph terms --format json NAME... prints it, and a name that is no term is a tool error.
 
 ```sh
 claude mcp add fgraph -- fgraph mcp

@@ -37,7 +37,7 @@ def store(held: list[Term], saved: list[Term]) -> Store:
         raise TermNotFoundError(name)
 
     return Store(
-        find_work_item_rows=never,
+        find_work_item_rows=lambda _: [],
         load_work_item=never,
         find_work_item_detail=never,
         find_task_ids=never,
@@ -46,7 +46,7 @@ def store(held: list[Term], saved: list[Term]) -> Store:
         save_queue=never,
         find_changed_files=never,
         restore_files=never,
-        terms=TermStore(load, saved.append, lambda: [t.name for t in held], never),
+        terms=TermStore(load, saved.append, lambda: [t.name for t in held], lambda _: None),
     )
 
 
@@ -104,3 +104,16 @@ def test_a_refused_amend_saves_nothing() -> None:
 )
 def test_a_term_name_is_told_from_an_id(text: str, is_term: bool) -> None:
     assert is_term_id(text) is is_term
+
+
+def test_a_new_name_renames_the_term_instead_of_amending_its_meaning() -> None:
+    held = [WIDGET, make_term("thing", "a thing", ADDED)]
+    said = amend_term_item("widget", None, ("--name",), store(held, []), "gadget")
+    assert said == Written(
+        "renamed widget to gadget\n", "chore: rename term widget to gadget in the record"
+    )
+
+
+def test_a_meaning_beside_a_new_name_is_refused() -> None:
+    with pytest.raises(NoSuchPartError, match="--means"):
+        amend_term_item("widget", "new", ("--name",), store([WIDGET], []), "gadget")

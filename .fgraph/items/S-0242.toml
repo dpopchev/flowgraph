@@ -18,30 +18,39 @@ then = "fgraph about gadget lists what fgraph about widget listed, and widget is
 
 [[tasks]]
 id = "T-1347"
-state = "backlog"
+state = "completed"
 title = "Add the rename of a term, every item, line and relation following -> rename_term_item in src/flowgraph/across/term_rename.py"
 description = "Changes src/flowgraph/across/term_rename.py (new, about 110 lines; the started-item scan in src/flowgraph/across/term_rename_scan.py if it nears 250), tests/across/test_term_rename.py (new: each part of the output and each refusal with nothing saved), src/flowgraph/parser/refusals.py (TermAboutStartedError in the tuple of exit 2). The one commit comes from the journal of open_files in src/flowgraph/store/store.py, as src/flowgraph/across/term_remove.py does. Decided by S-0242#1, #2; drafted by drafter sonnet-s0242 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/across/test_term_rename.py"
 expected_output = "rename_term_item(old, new, beside, store) saves NEW with the meaning, day and relations of OLD, rewrites OLD to NEW in is_a and part_of of every other term and in the about of every work item, Feature and knowledge line in any state, deletes OLD, and returns Written(\"renamed OLD to NEW\\n\", \"fgraph: rename term OLD to NEW in the record\"); refused before the first save, nothing written: OLD missing (TermNotFoundError), OLD or NEW a term of the process (ProcessTermError), NEW held (TermExistsError), NEW ill-spelled (TermError), a started or blocked work item or Feature about OLD or with a knowledge line about it (TermAboutStartedError, exit 2 through src/flowgraph/parser/refusals.py)"
 created = 2026-12-09 22:20:30+00:00
+started = 2026-12-09 22:38:20+00:00
+completed = 2026-12-09 22:40:54+00:00
+commit = "82c065dc3f28194ba601bc8a670a4d88b96ba0bd"
 
 [[tasks]]
 id = "T-1348"
-state = "backlog"
+state = "completed"
 title = "Wire fgraph amend OLD --name NEW and the name of the tool amend -> the rename runs through the term amend path"
 description = "Changes src/flowgraph/parser/amend.py (--name; \"name\" in BESIDE_MEANS), src/flowgraph/parser/command.py (the one existing term amend line passes args.name; no line added, it stays at 250), src/flowgraph/parser/checks.py (--name on an id that is no term refused, as --means is near line 86), src/flowgraph/across/term_amend.py (new: str | None = None, delegating to rename_term_item; --means beside --name refused), src/flowgraph/mcp/planning.py (name on AmendArguments; the description gains \"or the name of a term\"), tests/functional/test_term_rename.py (new: the Given/When/Then, one commit holding every changed file with its message, the wi/ refusal, the process term old and new, NEW held, NEW ill-spelled, a started item about OLD, other options beside --name), tests/across/test_term_amend.py (the dispatch of new), tests/mcp/planning/test_planning_tools.py (the argv of name). Run the full suite once and name any existing test it changes. Drafted by drafter sonnet-s0242 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_term_rename.py tests/across/test_term_amend.py tests/mcp/planning/test_planning_tools.py"
 expected_output = "fgraph amend widget --name gadget on main prints \"renamed widget to gadget\"; fgraph about gadget lists what fgraph about widget listed; fgraph show widget exits 2; --name beside --means or any other option exits 2; --name on a work item, Feature or Task id exits 2; on a wi/ branch exit 2 and nothing written; the tool amend takes name on a term"
 created = 2026-12-09 22:20:31+00:00
+started = 2026-12-09 22:40:55+00:00
+completed = 2026-12-09 22:44:50+00:00
+commit = "5a3bcffeaa0b390202f913a2710eb8c2ec685476"
 
 [[tasks]]
 id = "T-1349"
-state = "backlog"
+state = "completed"
 title = "Document the rename of a term -> docs/reference.md, docs/domain-model.md and docs/agents.md describe fgraph amend OLD --name NEW and the name of the tool amend"
 description = "Changes docs/reference.md (the amend of a term near lines 58-69, its refusal of another option beside naming --name, the tool amend near line 604), docs/domain-model.md (the term section near lines 1261-1300), docs/agents.md (the mcp__fgraph__amend entry near line 63, prose, no sh block). The last Task of S-0242; make check before its commit. Drafted by drafter sonnet-s0242 on 2026-12-10."
 check = "grep -q \"amend widget --name gadge[t]\" docs/reference.md && grep -q \"amend widget --name gadge[t]\" docs/domain-model.md && grep -q \"name of a ter[m]\" docs/agents.md"
 expected_output = "each of the three files states that OLD becomes NEW with every item, line and relation following in one commit and lists the refusals; docs/reference.md and docs/domain-model.md hold the line amend widget --name gadget; docs/agents.md says the tool amend takes the name of a term"
 created = 2026-12-09 22:20:34+00:00
+started = 2026-12-09 22:44:52+00:00
+completed = 2026-12-09 22:47:15+00:00
+commit = "697de89d969b33a28b9c78eb3d08f62d9af14067"
 
 [[knowledge]]
 kind = "decision"

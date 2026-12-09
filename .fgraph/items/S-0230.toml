@@ -19,3 +19,15 @@ kind = "finding"
 text = "Unknowns of the inbox note 2026-12-07-claude-audit-vocabulary-and-knowledge.md, as its sender wrote them:  - its form: one command, or options of `status` and `knowledge`. Not decided. - whether `fgraph goal` and `fgraph start` refuse or warn on an item about no term, as `fgraph goal` refuses one without Tasks: not tested by the probe with the development on, and not decided. - a term used in the text of an item and not tagged: wanted only if cheap. Not decided. - two lines on one file: a program cannot judge that they disagree; listing the pairs may be all. Not decided. - the terms of the process (backlog, story, ...) that no item is about: whether the read leaves them out. Not decided. "
 noted = 2026-12-07 19:44:31+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "In place of S-0230#1 on 2026-12-09. Its first unknown, the form of the read, is decided: one command of its own (F-0048#2). Still open, as the sender of the inbox note 2026-12-07-claude-audit-vocabulary-and-knowledge.md wrote them: whether fgraph goal and fgraph start refuse or warn on an item about no term, as fgraph goal refuses one without Tasks -- not tested with the development on, not decided; a term used in the text of an item and not tagged -- wanted only if cheap, not decided; two lines on one file -- a program cannot judge that they disagree, listing the pairs may be all, not decided; the terms of the process no item is about -- whether the read leaves them out, not decided. Also open: the name of the command. Run on 2026-12-09 by subagent sonnet-s0229 on fgraph 0.41.0 (main at be5b201d): an item about no term is told once, by the warning of fgraph add, and no read lists it."
+noted = 2026-12-09 16:13:18+00:00
+mark = "open"
+about = [
+    "term",
+]
+supersedes = [
+    "S-0230#1",
+]

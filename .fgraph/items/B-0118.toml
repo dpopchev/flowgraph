@@ -12,6 +12,11 @@ completed = 2026-12-09 19:10:37+00:00
 agent = "sonnet-b0118"
 commit = "b9a24997"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0118 on 2026-12-09, one run, exit 0: a clone of main at b9a24997 installed into a venv, fgraph mcp started from it over stdio and kept alive by a client, a throwaway record with S-0001 and T-0001. initialize answered serverInfo {\"name\":\"fgraph\",\"version\":\"0.41.0\"}. Control: status before the reinstall answered one text, the status JSON, no reconnect text. The clone was raised with uv version 99.0.0 --offline and reinstalled into the same venv while the server ran (fgraph --version: flowgraph 0.41.0 => 99.0.0). Then status, brief id S-0001, and brief with not_named given a value it refuses each answered their own first text (the last \"the arguments of brief are refused: not_named: Input should be a valid boolean, unable to interpret input\", isError true) plus a second text \"fgraph mcp 0.41.0 is running, fgraph 99.0.0 is installed: reconnect the session (in Claude Code, /mcp) to run the installed version.\" The argument refusal was of a known argument with a bad value, not of an unknown one."
+on = 2026-12-09 19:11:47+00:00
+
 [criterion]
 observed = "the sender reports on 2026-12-08: fgraph is upgraded from 0.34.0 to 0.35.0 while a Claude Code session keeps its MCP server running; the server keeps the tool schemas it started with, the tool brief refuses the argument not_named, and no answer says the server is older than the installed fgraph; every lane fell back to the CLI, one refused call each, until the session reconnected the server"
 expected = "every tool answer of a running fgraph mcp older than the installed fgraph says that the two differ in version and that the session should reconnect"

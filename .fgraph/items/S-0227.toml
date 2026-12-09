@@ -136,6 +136,11 @@ kind = "deviation"
 text = "On 2026-12-09 the developer picked node: the checks of T-1246 to T-1250 also name one new test each (T-1246 tests/about/test_about_text.py::test_an_item_lists_a_line_with_its_ref_and_mark, T-1247 tests/brief/test_text.py::test_a_governing_line_lists_its_ref_and_mark, T-1248 tests/brief/test_text.py::test_a_feature_line_lists_its_ref_and_mark, T-1249 tests/brief/test_document.py::test_a_knowledge_line_of_the_brief_holds_its_mark and ::test_a_line_that_governs_holds_its_mark, T-1250 tests/about/test_about_text.py::test_a_term_lists_a_knowledge_line_with_its_ref_and_no_lead_item), absent before the work, so the red proof of fgraph complete sees each fail; the filed checks passed before any work (B-0122). T-1245 is blocked and its check cannot be amended (fgraph amends a check in Backlog alone)."
 noted = 2026-12-09 05:36:18+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "pytest drops an absent node id when its whole file, or other tests that pass, are on the same command line, and exits 0 (lane sonnet-s0227 at 45f107c6^: `pytest -q FILE::absent FILE` gave 8 passed, exit 0); run alone the absent id exits 4. So a check that shows a new test red before the work runs that test in its own pytest command first: `pytest NEW && pytest REST`. The checks of T-1246 to T-1250 were amended to that form on 2026-12-09; T-1270 had the dropped form and was refused."
+noted = 2026-12-09 05:52:19+00:00
+
 [[progress]]
 text = "red: exit 2 (ImportError at collection)"
 noted = 2026-12-09 05:14:11+00:00

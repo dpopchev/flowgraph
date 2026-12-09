@@ -48,3 +48,16 @@ mark = "open"
 supersedes = [
     "B-0122#3",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer decided (config-key), on B-0122#4: a new configuration key names the test paths of the repository (default tests/), and the red proof of fgraph complete runs the check with the files under those paths taken from the Task's commit, the rest from its parent, so B-0122#2 is kept, language-neutral. Not taken: a commit of the tests alone as the first work commit (a commit whose check fails stays on the branch); the hardcoded tests/ prefix (the Python layout alone)."
+noted = 2026-12-09 12:16:31+00:00
+mark = "standing"
+about = [
+    "task",
+    "check",
+]
+supersedes = [
+    "B-0122#4",
+]

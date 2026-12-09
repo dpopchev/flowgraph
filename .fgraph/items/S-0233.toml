@@ -47,3 +47,14 @@ mark = "open"
 about = [
     "term",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer decided (all), on the three points S-0233#4 left open: (1) a code name no term holds is left out for good, no language-neutral way to find one being known to its sender or here; (2) the listing of the terms no completed work item is about is not the listing of S-0244, the terms nothing is about, and is not added as a fifth kind of F-0048 now: it is filed if the lack is felt once S-0233 has landed; (3) the inferred link is coarse, every file of a work item about two terms carrying both, and that is accepted as a limit the documentation of the read states."
+noted = 2026-12-09 08:10:38+00:00
+about = [
+    "term",
+]
+supersedes = [
+    "S-0233#4",
+]

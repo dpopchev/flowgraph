@@ -55,7 +55,9 @@ class Step:
 STEPS = (
     Step(Path("project"), tuple(ADD_STORY), "fgraph: add S-0001 in the record", STORY_FILE),
     Step(Path("project"), tuple(ADD_OTHER), "fgraph: add S-0002 in the record", OTHER_FILE),
-    Step(Path("project"), tuple(ADD_TASK), "fgraph: add T-0001 of S-0001 in the record", STORY_FILE),
+    Step(
+        Path("project"), tuple(ADD_TASK), "fgraph: add T-0001 of S-0001 in the record", STORY_FILE
+    ),
     Step(
         Path("project"),
         ("amend", "S-0002", "--then", "one more"),

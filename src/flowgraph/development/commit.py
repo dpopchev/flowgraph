@@ -5,8 +5,9 @@ the start of a work item also checks its branch out at that commit, in a worktre
 Outside a git work tree a write is left as its files, and so is the write of a record git
 ignores, whose start branches at HEAD, and every write of a record whose configuration turns
 the commits off. A commit whose files all sit under the record is typed fgraph, in place of the
-chore its message holds; the rule is by the files, never by the command. A record a broad rule ignores by accident, not one a rule names, is warned of
-after the write (B-0043). The steps of a landing and of a release are in development.steps.
+chore its message holds; the rule is by the files, never by the command. A record a broad rule
+ignores by accident, not one a rule names, is warned of after the write (B-0043). The steps of a
+landing and of a release are in development.steps.
 """
 
 from collections.abc import Sequence

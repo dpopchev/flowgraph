@@ -2,7 +2,8 @@
 
 Run once the work item is completed and its worktree removed. A pass is kept as the progress line
 `installed: COMMAND` on the landed work item, committed as `fgraph: note the install of ID`
-(commit_written types it so), since nothing else says the install of this work item ran. A failure keeps nothing and undoes nothing.
+(commit_written types it so), since nothing else says the install of this work item ran. A
+failure keeps nothing and undoes nothing.
 """
 
 from dataclasses import replace

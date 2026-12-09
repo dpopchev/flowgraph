@@ -38,6 +38,18 @@ about = [
     "configuration",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "B-0130#1 settled on 2026-12-09 by lane haiku-b0130: make check in the worktree with T-1294 at 5acef61d, exit 0, 7873 passed in 118.82s, lint and typecheck clean; no test fails with the change. The coordinator read the diff of 5acef61d: two files, the _PATHS entry in src/flowgraph/record/config_refusal.py and one test in tests/record/config/test_config_test_paths.py."
+noted = 2026-12-09 13:33:55+00:00
+mark = "standing"
+about = [
+    "configuration",
+]
+supersedes = [
+    "B-0130#1",
+]
+
 [[progress]]
 text = "red: exit 1 (the check's test was absent from the file, so the first run before the test was added exited 4 with not found; with the test added, the refusal reads \"it takes a command line\")"
 noted = 2026-12-09 13:30:14+00:00

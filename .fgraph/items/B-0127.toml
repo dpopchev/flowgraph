@@ -32,13 +32,15 @@ commit = "964e0b9dcc26098e737b792b09a54fa6707628df"
 
 [[tasks]]
 id = "T-1362"
-state = "started"
+state = "completed"
 title = "Add the lint of a completion -> fgraph complete refuses a Task whose changed files fail development.lint"
 description = "Changes src/flowgraph/development/task_lint.py (new: RunLint, run_lint capturing its output, refusal, LAST_LINES, check_task_lint(item, sha, store, record, open_git, config, cwd, lint=run_lint), reusing outside_record and raising TaskCheckError), src/flowgraph/parser/checks.py (one call after check_task_red in the complete branch, a docstring sentence), tests/development/task_lint/test_refusal.py (new), tests/functional/test_complete_lint.py (new: the refusal and its status, the Task staying started, the files given as arguments, a pass, the key unset, a commit with no file), docs/reference.md (the fgraph complete paragraph near line 851), docs/domain-model.md (the complete paragraph near lines 4010-4040). src/flowgraph/parser/command.py, cli.py and entry.py are not touched. The last Task of B-0127; make check before its commit. Drafted by drafter sonnet-b0127 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/development/task_lint tests/functional/test_complete_lint.py"
 expected_output = "with development.enabled and development.lint set, fgraph complete runs the lint after the check passes, in the worktree, with the files the commit changed outside the record that still exist appended; a non-zero status exits 2 with \"T-NNNN cannot complete: development.lint = CMD exited with status N\" and its last 10 lines, the Task staying started; unset, or a commit with no such file, runs nothing; a pass is silent; docs say so"
 created = 2026-12-09 23:38:15+00:00
 started = 2026-12-09 23:42:15+00:00
+completed = 2026-12-09 23:48:06+00:00
+commit = "fad3842afb2a623e8a9d1126a4f6ffc4fb54ea5f"
 
 [[knowledge]]
 kind = "finding"

@@ -1,0 +1,12 @@
+id = "Q-0009"
+state = "backlog"
+title = "Decide whether the tool descriptions of fgraph mcp are shortened, by their share of the first request of a subagent"
+description = "Filed on 2026-12-09 on the word of the developer (recommended) from the open Finding Q-0008#1, which is not the question of Q-0008. As its sender wrote it, in the inbox note 2026-12-08-claude-limits-met-by-subagents.md: the weight of the tool descriptions of the fgraph server in the first request of a subagent: in the probe the whole tool list of a session was 15.6k tokens of a 32k first request (an agent with every tool against one with Read alone), and the share of the fgraph tools in it was not separated. ~/.claude gives its lane a tools list (its F-0018), so shorter descriptions in fgraph matter only if that share is large: not measured. The threshold of 3000 tokens is the coordinator's, not the sender's, and is the developer's to change before it is ordered. Its one Task is written when it is ordered."
+about = [
+    "mcp-server",
+]
+created = 2026-12-09 07:35:20+00:00
+filed_during = "Q-0008"
+
+[criterion]
+hypothesis = "if the tool descriptions of fgraph mcp are a small share of the first request of a subagent, then an agent given the tools of fgraph and Read holds under 3000 tokens more in its first request than one given Read alone"

@@ -1,0 +1,14 @@
+id = "S-0242"
+state = "backlog"
+title = "Raise the terms fgraph renames, every item and line about them following, from none to every one"
+description = "Split from S-0229 on 2026-12-09 on the word of the developer (recommended): the third output of the inbox note 2026-12-07-claude-term-upkeep.md, kept whole on S-0229, as its sender wrote it: \"a term is renamed, every item and line about it following: `fgraph about NEW` lists what `fgraph about OLD` listed\". Its constraints: refused on a `wi/` branch, as `add term` and `relate` are: the vocabulary is written on main alone; a term of the process keeps its name. Its Tasks are written when it is ordered."
+about = [
+    "term",
+]
+created = 2026-12-09 07:34:04+00:00
+filed_during = "S-0229"
+
+[criterion]
+given = "a record whose term widget an item and a knowledge line are about"
+when = "the developer renames widget to gadget on main"
+then = "fgraph about gadget lists what fgraph about widget listed, and widget is no longer a term"

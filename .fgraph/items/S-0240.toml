@@ -1,0 +1,14 @@
+id = "S-0240"
+state = "backlog"
+title = "A ref of a knowledge line, as S-0001#1, is read back by one command that prints that line whole"
+description = "Filed during S-0227 from its open finding S-0227#1, the second unknown of the inbox note 2026-12-07-claude-refs-in-every-knowledge-answer.md, as its sender wrote it: which command reads a ref back -- `show REF`, `about REF` without `--through`, or both. Not decided. Today `fgraph show S-0001#4` and `fgraph about S-0001#4` print `is no Story, Upkeep, Bug, Spike or Feature id`; only `fgraph about REF --through` takes one."
+about = [
+    "knowledge-line",
+]
+created = 2026-12-09 07:18:44+00:00
+filed_during = "S-0227"
+
+[criterion]
+given = "a record where S-0001#1 is a knowledge line of S-0001 that governs a file, is about a term and is superseded by S-0001#2"
+when = "a reader of a reply follows the cited ref S-0001#1 with one fgraph command"
+then = "it prints that one line with its item, kind, day, text, mark, what it governs, its terms and what supersedes it, as text and as JSON"

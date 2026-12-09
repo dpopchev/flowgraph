@@ -9,7 +9,7 @@ created = 2026-12-08 18:51:35+00:00
 filed_during = "S-0228"
 
 [criterion]
-observed = "on 2026-12-08 in the checkout of main, fgraph context --budget 4000 exits 2 and prints no line of the record: \"the budget of 4000 characters is under the 4347 the status and its closing line take: give --budget 4347 or more\""
+observed = "on 2026-12-09 in the checkout of main, fgraph context --budget 4000 exits 2 and prints no line of the record: \"the budget of 4000 characters is under the 5424 the status and its closing line take: give --budget 5424 or more\"; on 2026-12-08 the figure was 4347"
 expected = "it exits 0 and prints the status cut to the budget, what is left out counted in a closing line that names the command printing the rest"
 
 [[knowledge]]

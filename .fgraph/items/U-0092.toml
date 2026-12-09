@@ -11,4 +11,4 @@ filed_during = "U-0089"
 [criterion]
 given = "the checkout of main"
 when = "make test runs"
-then = "every test passes with the argument parser built once per process"
+then = "every test passes and fgraph prints and exits as before"

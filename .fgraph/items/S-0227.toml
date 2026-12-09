@@ -13,6 +13,11 @@ completed = 2026-12-09 07:06:56+00:00
 agent = "sonnet-s0227"
 commit = "69714e95"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0227 on 2026-12-09 with fgraph 0.36.0 installed from the landing at 69714e95, in a throwaway record (S-0001, Task T-0001 naming hello.sh, standing line S-0001#1 governing hello.sh). fgraph brief S-0001: exit 0, \"decision  2026-12-09 UTC  S-0001#1  hello.sh greets in English  (standing)  (governs hello.sh)\" and under Governed by \"decision  2026-12-09 UTC  S-0001#1  hello.sh greets in English  (standing)\"; brief --format json: exit 0, knowledge and governed_by entries hold \"ref\": \"S-0001#1\", \"mark\": \"standing\"; fgraph show S-0001: exit 0, the same line with S-0001#1 and (standing); show --format json: exit 0, \"ref\": \"S-0001#1\", \"mark\": \"standing\"; fgraph about S-0001: exit 0, the same line; about --format json: exit 0, \"ref\": \"S-0001#1\", \"mark\": \"standing\". Six of six PASS."
+on = 2026-12-09 07:15:48+00:00
+
 [criterion]
 given = "a record where a standing line of S-0001 governs a file that a Task of S-0001 names"
 when = "a lane reads fgraph brief S-0001, fgraph show S-0001 or fgraph about S-0001, as text or as JSON"
@@ -170,6 +175,14 @@ noted = 2026-12-09 05:36:18+00:00
 kind = "finding"
 text = "pytest drops an absent node id when its whole file, or other tests that pass, are on the same command line, and exits 0 (lane sonnet-s0227 at 45f107c6^: `pytest -q FILE::absent FILE` gave 8 passed, exit 0); run alone the absent id exits 4. So a check that shows a new test red before the work runs that test in its own pytest command first: `pytest NEW && pytest REST`. The checks of T-1246 to T-1250 were amended to that form on 2026-12-09; T-1270 had the dropped form and was refused."
 noted = 2026-12-09 05:52:19+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "At the close of S-0227 on 2026-12-09 the developer picked all: the first unknown of S-0227#1, where the ref stands in the text lines of brief and show, is settled by S-0227#3 (after the day: `kind  day  REF  text  (mark) ..`), landed at 69714e95 and verified; the second, which command reads a ref back, is filed as S-0240."
+noted = 2026-12-09 07:18:54+00:00
+supersedes = [
+    "S-0227#1",
+]
 
 [[progress]]
 text = "red: exit 2 (ImportError at collection)"

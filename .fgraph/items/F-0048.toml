@@ -1,0 +1,24 @@
+id = "F-0048"
+state = "backlog"
+title = "Raise the kinds of shortfall of a record against its vocabulary and its standing lines that one read of fgraph lists from none to four"
+description = "Made on 2026-12-09 on the word of the developer (recommended) from S-0230, whose criterion listed four kinds of shortfall in one Then: one leaf per kind, the items about no term first. The inbox note 2026-12-07-claude-audit-vocabulary-and-knowledge.md is kept whole on S-0230, with its unknowns as S-0230#1. Not taken as criteria, each still in the note: the pairs of live standing lines that govern one file, the warning at fgraph note --standing with no --governs and no --about, and the configuration key that turns the warning of an add with no term into a refusal."
+about = [
+    "term",
+    "knowledge-line",
+]
+created = 2026-12-09 07:34:32+00:00
+criteria = [
+    "The developer lists the items of a record about no term, by bucket, with one read that writes nothing.",
+    "The same read lists the terms nothing is about.",
+    "The same read lists the live standing lines that govern no file and are about no term, whatever the bucket of their item.",
+    "The same read lists the live standing lines whose governed path no longer exists.",
+]
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer decided (recommended): the read S-0230 asked for is a Feature with one leaf per kind of shortfall, the items about no term first. S-0230 realizes criterion 1 and makes the read; S-0244, S-0245 and S-0246 realize criteria 2, 3 and 4 and each waits for S-0230. The form of the read, one command or options of status and knowledge, stays open on S-0230#1 and is decided before S-0230 is drafted."
+noted = 2026-12-09 07:35:12+00:00
+about = [
+    "term",
+    "knowledge-line",
+]

@@ -12,3 +12,9 @@ filed_during = "S-0226"
 [criterion]
 observed = "Read in the code by subagent sonnet-s0226 on 2026-12-08, not run: live_entries keeps an open line as live, so fgraph about FILE --through lists under Governed by an open line that names the file in its governs, beside the standing ones"
 expected = "fgraph about FILE --through lists under Governed by the live standing lines that govern the file, and no line that is open"
+
+[[knowledge]]
+kind = "finding"
+text = "Open for the developer when it is ordered: whether an open line that names a file in its governs is a rule that fgraph about FILE --through lists under Governed by, and whether fgraph about FILE without --through and fgraph brief list it too. The expected as written takes the answer as no. Read in the code by subagent sonnet-backlog on 2026-12-09, not run and not checked by the coordinator: about/through.py and brief/read.py call live_entries with no filter of the mark, about/several.py passes the mark standing, so the three reads differ."
+noted = 2026-12-09 07:18:03+00:00
+mark = "open"

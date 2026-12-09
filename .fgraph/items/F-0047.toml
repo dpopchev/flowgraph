@@ -11,7 +11,7 @@ criteria = [
     "fgraph sync merges main into the branch of a work item as it does today, with every git step of fgraph injected and what each returns or raises listed beside it",
     "the ten slowest test modules pass on a fake git and start no git process",
     "make test passes with git started only by the tests of the git wrappers, the tests a fake cannot serve and the tests that start fgraph as a process",
-    "make test passes with fgraph started as a process by one smoke test alone",
+    "make test passes with fgraph started as a process only by one smoke test and the exceptions U-0091#2 names",
 ]
 
 [[knowledge]]
@@ -35,3 +35,17 @@ noted = 2026-12-09 05:35:45+00:00
 kind = "deviation"
 text = "On the word of the developer of 2026-12-09 (split): U-0088 gains a Task that moves WorkTree, OpenGit and open_git from src/flowgraph/development/commit.py to a new module src/flowgraph/development/work_tree.py, re-exported by commit.py, and commits the part of T-1252 its commit 4aa121f9 left out (B-0125). Cause: with the docstrings of T-1254 commit.py grew to 280 lines, over MAX_LINES 250 of make lines, which the limit stays at. T-1254 waits on it."
 noted = 2026-12-09 06:00:15+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-09 (as recommended): the watch of U-0060#5 is dropped. U-0089 moved tests/functional/test_land_pull_request.py onto the fake git (d9d7dc12): its fixture starts no git and no fgraph process, so the FileNotFoundError at setup under load it watched for cannot occur there; U-0089's open finding on it is settled by this line."
+noted = 2026-12-09 07:18:24+00:00
+supersedes = [
+    "U-0060#5",
+    "U-0089#1",
+]
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-09 (as recommended): criterion 4 keeps, beside the one smoke test, the process tests U-0091#2 names (the docs pages, one race of two starts, the pipe of watch, the server's streams), where it said one smoke test alone."
+noted = 2026-12-09 07:19:03+00:00

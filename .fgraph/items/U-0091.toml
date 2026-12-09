@@ -1,6 +1,6 @@
 id = "U-0091"
 state = "backlog"
-title = "Cut the tests that start fgraph as a process from 242 to one smoke test"
+title = "Cut the tests that start fgraph as a process from 242 to the smoke test and the exceptions U-0091#2 names"
 description = "242 tests in 23 modules (test_mcp_*, test_quickstart and others) start `sys.executable -m flowgraph.cli` or the MCP server as a child process: 216 s serial. They run run() or the serve loop in process instead, git faked as the other functional tests. tests/functional/test_mcp_reads.py is governed by B-0091#3. The smoke test that is kept starts the installed entry point once and checks its exit status."
 parent = "F-0047"
 realizes = 4
@@ -16,7 +16,7 @@ depends_on = [
 [criterion]
 given = "the checkout of main"
 when = "make test runs"
-then = "every test passes and one smoke test alone starts fgraph as a process"
+then = "every test passes, and fgraph is started as a process only by the smoke test and the exceptions U-0091#2 names"
 
 [[tasks]]
 id = "T-1264"
@@ -40,7 +40,7 @@ created = 2026-12-09 05:33:56+00:00
 id = "T-1266"
 state = "backlog"
 title = "Convert the nine MCP modules that use git to run fgraph in process on the fake git -> they start no fgraph process"
-description = "Files: tests/functional/test_mcp_about_several.py, tests/functional/test_mcp_about_through.py, tests/functional/test_mcp_add_guard.py, tests/functional/test_mcp_brief_not_named.py, tests/functional/test_mcp_claim.py, tests/functional/test_mcp_closing.py, tests/functional/test_mcp_commit.py, tests/functional/test_mcp_moves.py, tests/functional/test_mcp_record.py; tests/functional/command.py if mcp_session needs another effect key. Their git is the fake of U-0089 (open_git=repo.open_git). No longer proved: a real git commit and landing behind the MCP tools (U-0089 and U-0090 hold those on the fake, tests/development on real git)."
+description = "Files: tests/functional/test_mcp_about_several.py, tests/functional/test_mcp_about_through.py, tests/functional/test_mcp_add_guard.py, tests/functional/test_mcp_brief_not_named.py, tests/functional/test_mcp_claim.py, tests/functional/test_mcp_closing.py, tests/functional/test_mcp_commit.py, tests/functional/test_mcp_moves.py, tests/functional/test_mcp_record.py; tests/functional/command.py if mcp_session needs another effect key. Their git is the fake of U-0089 (open_git=repo.open_git). No longer proved: a real git commit and landing behind the MCP tools (U-0089 and U-0090 hold those on the fake, the adapter tests on real git)."
 check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_about_several.py tests/functional/test_mcp_about_through.py tests/functional/test_mcp_add_guard.py tests/functional/test_mcp_brief_not_named.py tests/functional/test_mcp_claim.py tests/functional/test_mcp_closing.py tests/functional/test_mcp_commit.py tests/functional/test_mcp_moves.py tests/functional/test_mcp_record.py"
 expected_output = "the nine modules pass under FGRAPH_NO_PROCESS on the fake git of tests/functional/fake_git.py, starting no fgraph process"
 created = 2026-12-09 05:33:59+00:00
@@ -48,28 +48,28 @@ created = 2026-12-09 05:33:59+00:00
 [[tasks]]
 id = "T-1267"
 state = "backlog"
-title = "Convert test_quickstart and test_agents to run the pages' commands in process -> they start no fgraph process"
-description = "Files: tests/functional/test_quickstart.py, tests/functional/test_agents.py, tests/functional/page_commands.py (new, if the interpreter of the pages' lines lives there). The pages mix fgraph lines with shell lines (cd, git init, echo > hello.sh) run in one sh today; in process they need an interpreter of the page: cd, fgraph through run(), git lines through the fake, file writes. Its design is open (the open finding on U-0091). docs/quickstart.md and docs/agents.md are read, not changed. No longer proved: that the pages' commands run as typed in a real shell on the installed script."
-check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_quickstart.py tests/functional/test_agents.py"
-expected_output = "tests/functional/test_quickstart.py and tests/functional/test_agents.py pass under FGRAPH_NO_PROCESS, the fgraph lines of docs/quickstart.md and docs/agents.md run through run() in process"
+title = "Name the process tests U-0091#2 keeps as exceptions of the guard -> test_quickstart, test_agents and the race of two starts pass under FGRAPH_NO_PROCESS"
+description = "Files: tests/conftest.py (the list of exceptions beside the guard of T-1264), tests/test_conftest_process.py (a pytester test that a listed module may start fgraph under the variable and an unlisted one may not). tests/mcp/stdio/test_protocol_streams.py starts python -c, not fgraph, so the guard does not catch it; it is named in the list's comment only. tests/functional/test_quickstart.py, tests/functional/test_agents.py and tests/status/watch/test_pipe.py are read, not changed. Decision U-0091#2 of the developer, 2026-12-09."
+check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_quickstart.py tests/functional/test_agents.py tests/status/watch/test_pipe.py tests/test_conftest_process.py"
+expected_output = "tests/conftest.py holds the list of the tests that may start fgraph as a process, by module or class (U-0091#2): tests/functional/test_quickstart.py, tests/functional/test_agents.py, the class of processes of tests/functional/test_starts_at_one_time.py, tests/status/watch/test_pipe.py; with FGRAPH_NO_PROCESS set they pass, and any other test that starts fgraph still fails"
 created = 2026-12-09 05:34:01+00:00
 
 [[tasks]]
 id = "T-1268"
 state = "backlog"
-title = "Convert the two modules of starts and adds at one time to threads -> they start no fgraph process"
-description = "Files: tests/functional/test_starts_at_one_time.py (the whole module, its in-process tests too; on the fake git), tests/functional/test_writes_at_one_time.py. The lock is fcntl.flock on the record directory, per open file description, so threads that each open it contend as processes do (not tried in the draft). Whether the race of two starts on real git stays as a test is open (the open finding on U-0091). test_writes_at_one_time failed under load in both draft clones (one of four adds exited 2, 2026-12-09)."
+title = "Convert the four adds at one time to threads and the in-process starts to the fake git -> only the race of two starts as processes starts fgraph"
+description = "Files: tests/functional/test_writes_at_one_time.py (threads: the lock is fcntl.flock on the record directory, per open file description, so threads that each open it contend as processes do), tests/functional/test_starts_at_one_time.py (its in-process tests on the fake git of tests/functional/fake_git.py; its class TestTwoStartsAtOneTimeAsProcesses unchanged, on real git). After T-1267, whose list lets that class start fgraph. test_writes_at_one_time failed under load in two clones (B-0124): say whether the threads still show it."
 check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_starts_at_one_time.py tests/functional/test_writes_at_one_time.py"
-expected_output = "tests/functional/test_starts_at_one_time.py and tests/functional/test_writes_at_one_time.py pass under FGRAPH_NO_PROCESS, each concurrent command a thread calling run() with the real lock of the record"
+expected_output = "tests/functional/test_writes_at_one_time.py runs its concurrent adds as threads calling run() with the real lock of the record; the in-process tests of tests/functional/test_starts_at_one_time.py run on the fake git; its class of two starts as processes on real git stays, the one race kept (U-0091#2); both modules pass under FGRAPH_NO_PROCESS"
 created = 2026-12-09 05:34:03+00:00
 
 [[tasks]]
 id = "T-1269"
 state = "backlog"
-title = "Add the one smoke test and make the guard hold always -> make test starts fgraph as a process once"
-description = "Files: tests/functional/test_smoke_process.py (new: shutil.which(\"fgraph\", path=Path(sys.executable).parent), run as fgraph status in an empty record, asserts status 0), tests/conftest.py (the guard always on, FGRAPH_NO_PROCESS gone, the smoke file exempt), tests/test_conftest_process.py (follows the guard). tests/status/watch/test_pipe.py and tests/mcp/stdio/test_protocol_streams.py start a process by nature (a pipe's flush; fd 0 and fd 1 replaced): whether they stay as named exemptions or the smoke covers them is open (the open finding on U-0091); tests/test_conftest_temporary.py runs python -c pass, not fgraph. Last Task of U-0091."
+title = "Add the one smoke test and make the guard hold always -> make test starts fgraph as a process only in the smoke test and the listed exceptions"
+description = "Files: tests/functional/test_smoke_process.py (new: shutil.which(\"fgraph\", path=Path(sys.executable).parent), run as fgraph status in an empty record, asserts status 0), tests/conftest.py (the guard always on, FGRAPH_NO_PROCESS gone, the smoke file added to the list of exceptions), tests/test_conftest_process.py (follows the guard). tests/test_conftest_temporary.py runs python -c pass, not fgraph. Last Task of U-0091."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_smoke_process.py tests/test_conftest_process.py"
-expected_output = "tests/functional/test_smoke_process.py starts the installed fgraph script once and asserts exit status 0; the guard of tests/conftest.py holds without FGRAPH_NO_PROCESS, the smoke file its one exemption"
+expected_output = "tests/functional/test_smoke_process.py starts the installed fgraph script once and asserts exit status 0; the guard of tests/conftest.py holds without FGRAPH_NO_PROCESS, the smoke file and the list of T-1267 its only exceptions"
 created = 2026-12-09 05:34:06+00:00
 
 [[knowledge]]
@@ -77,3 +77,18 @@ kind = "finding"
 text = "Three choices for the developer before T-1267 to T-1269, from the draft of sonnet-u0091 (2026-12-09): (1) tests/status/watch/test_pipe.py and tests/mcp/stdio/test_protocol_streams.py need a real process (a pipe's flush; fd 0 and fd 1 replaced): named exemptions of the guard beside the one smoke test, or folded into the smoke; (2) the races of test_starts_at_one_time and test_writes_at_one_time moved to threads no longer prove that OS processes and real git contend: keep one real-process race test, or drop it; (3) test_quickstart and test_agents run the pages in one sh: an interpreter of the pages in process (its design open), or keep them as process tests exempt from the guard."
 noted = 2026-12-09 05:34:18+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-09 (as recommended): beside the one smoke test, these tests keep starting a real process, each named in the guard of tests/conftest.py as an exception: the docs pages (tests/functional/test_quickstart.py, tests/functional/test_agents.py), which prove the pages' commands run as typed; one race of two starts at one time as processes on real git (tests/functional/test_starts_at_one_time.py, its class of processes), since two starts tearing main was a real bug (B-0036); the pipe of fgraph watch (tests/status/watch/test_pipe.py) and the streams of the server (tests/mcp/stdio/test_protocol_streams.py), which test fgraph's own flush and fd handling. Every other test starts no fgraph process; the four adds at one time move to threads."
+noted = 2026-12-09 07:18:39+00:00
+mark = "standing"
+about = [
+    "gate",
+]
+governs = [
+    "tests/conftest.py",
+]
+supersedes = [
+    "U-0091#1",
+]

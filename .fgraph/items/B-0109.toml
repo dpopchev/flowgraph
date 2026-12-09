@@ -13,3 +13,9 @@ amends = "S-0222"
 [criterion]
 observed = "after fgraph release tagged v0.32.0 and printed installed: make wheel install passed, fgraph show S-0222 lists tagged yes v0.32.0 and installed no"
 expected = "a work item held by a release whose install passed is listed as installed yes"
+
+[[knowledge]]
+kind = "finding"
+text = "Open for the developer when it is ordered, as its description leaves it: where a release keeps the install it ran, so that fgraph show reads installed yes for each work item the release holds."
+noted = 2026-12-09 07:18:18+00:00
+mark = "open"

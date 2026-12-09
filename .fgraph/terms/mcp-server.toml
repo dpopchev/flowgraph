@@ -1,0 +1,3 @@
+name = "mcp-server"
+meaning = "The process fgraph mcp runs, which serves the commands of fgraph as tools to a session."
+added = 2026-12-09 07:33:09.661163+00:00

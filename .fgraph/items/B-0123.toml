@@ -1,11 +1,13 @@
 id = "B-0123"
-state = "backlog"
+state = "removed"
 title = "fgraph brief ID --not-named in a worktree lists only the files changed in that worktree"
 about = [
     "brief",
     "worktree",
 ]
 created = 2026-12-09 05:34:29+00:00
+removed = 2026-12-09 07:18:28+00:00
+reason = "removed on the word of the developer of 2026-12-09 (all): covered and not reproduced. B-0051, completed and verified on 2026-12-01, has fgraph brief ID --not-named list the dirty paths of both trees, and the removed B-0113 showed on fgraph 0.34.0 that the lines of the checkout of main go to stderr alone, the lane having read the two streams as one. Its observed names the files another session's landing of S-0228 had left changed in the checkout of main and does not say which stream held them. It would be filed again if a reader of stdout alone met a file of the checkout of main."
 filed_during = "S-0227"
 
 [criterion]

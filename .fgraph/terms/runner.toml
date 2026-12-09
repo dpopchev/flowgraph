@@ -1,0 +1,3 @@
+name = "runner"
+meaning = "A subagent that runs the criterion of a landed work item on main, read-only."
+added = 2026-12-09 07:33:07.574280+00:00

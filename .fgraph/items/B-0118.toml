@@ -3,10 +3,16 @@ state = "backlog"
 title = "Cut the answers of a running fgraph mcp older than the installed fgraph that do not say so from every one to none"
 description = "Filed on 2026-12-08 as its sender wrote it, the second of five parts of the inbox note 2026-12-08-claude-limits-met-by-subagents.md, sent by the session claude-a6 of ~/.claude. The claim is the sender's and is not verified by the coordinator: reproduced first when it is ordered. Its Tasks are written then. The part:\n\nBroken today: fgraph is upgraded from 0.34.0 to 0.35.0 while a Claude Code session keeps its MCP server running; actual the server keeps the tool schemas it started with, the tool brief refuses the argument not_named, and no answer says the server is older than the installed fgraph -- every lane fell back to the CLI, one refused call each, until the session reconnected the server; expected a tool answer (status at the least) says that the running server and the installed fgraph differ in version and that the session should reconnect; steps start a session, upgrade fgraph, call the tool brief with not_named."
 about = [
-    "agent",
+    "mcp-server",
 ]
 created = 2026-12-08 18:17:56+00:00
 
 [criterion]
 observed = "the sender reports on 2026-12-08: fgraph is upgraded from 0.34.0 to 0.35.0 while a Claude Code session keeps its MCP server running; the server keeps the tool schemas it started with, the tool brief refuses the argument not_named, and no answer says the server is older than the installed fgraph; every lane fell back to the CLI, one refused call each, until the session reconnected the server"
 expected = "a tool answer, status at the least, says that the running server and the installed fgraph differ in version and that the session should reconnect"
+
+[[knowledge]]
+kind = "finding"
+text = "Open for the developer when it is ordered: whether every tool answer of a running fgraph mcp older than the installed fgraph says that the two versions differ and that the session should reconnect, or the answer of the tool status alone. The expected says \"a tool answer, status at the least\" and is worded once this is decided."
+noted = 2026-12-09 07:18:07+00:00
+mark = "open"

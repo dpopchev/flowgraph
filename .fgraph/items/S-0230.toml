@@ -1,17 +1,18 @@
 id = "S-0230"
 state = "backlog"
-title = "Raise the reads of fgraph that list where a record falls short of its vocabulary and its standing lines from none to one"
+title = "Raise the reads of fgraph that list the items of a record about no term, by bucket, from none to one"
 description = "Filed on 2026-12-07 as its sender wrote it, the inbox note 2026-12-07-claude-audit-vocabulary-and-knowledge.md; a note that asks for several outputs is split when its Feature is planned. The note:\n\n# System brief\n\n## System in broad strokes\n\nThe developer of `~/.claude` wants every work item tagged with the terms it\nis about and every standing line to govern a file or be about a term, and\nwants to see where the record falls short. Nothing lists it today. Run by a\nprobe subagent of a session of `~/.claude` on 2026-12-07 in a throwaway\nrecord (fgraph 0.31.0): `fgraph add story` with no `--about` exits 0 with\none warning on stderr (`is about no term: tag it with fgraph amend`), and\n`fgraph config show` lists no key that makes it a refusal; `fgraph start` of\nan item about no term started without a word; `fgraph note --decision\n--standing` with no `--governs` and no `--about` was accepted with no\nwarning; a `--governs` path that does not exist was accepted; two live\nstanding lines on one file that say opposite things were both accepted;\n`fgraph knowledge --unreached` printed none of these, since their item was\nin the Backlog. On the record of `~/.claude`, computed by a script over\n`fgraph graph`: 92 of 197 items have no `about` edge, and 19 of 50 terms\nhave no item about them.\nBroken today: none.\n\n## Data\n\n- name: record of work\n  shape: items (id, kind, bucket, about); terms (name, meaning, is_a, part_of); knowledge lines (ref, mark, about, governs)\n  volume: 197 items, 50 terms, 14 live standing lines in the record of ~/.claude\n  sensitivity: internal\n  access: `fgraph graph`, `fgraph knowledge --format json`, `fgraph terms`\n  cadence: wanted at a plan, at a landing and at the close of a session\n  keys: item id; term name; ref\n\n## Outputs wanted\n\n- one read of the record, as text and JSON, a command and a tool, that lists: the items about no term, by bucket; the terms nothing is about; the live standing lines that govern no file and are about no term, whatever the bucket of their item; the live standing lines whose governed path no longer exists; the pairs of live standing lines that govern one file. The developer or a session sees what to tag, what to supersede and what to remove.\n- the same warning the add gives, at `fgraph note --standing` with no `--governs` and no `--about`\n- a configuration key, set by the developer alone, that turns the warning of an add with no term into a refusal\n\n## Constraints\n\n- the read writes nothing\n- the key is the developer's, as `development.approver` is: an agent cannot set it\n\n## Unknowns\n\n- its form: one command, or options of `status` and `knowledge`. Not decided.\n- whether `fgraph goal` and `fgraph start` refuse or warn on an item about no term, as `fgraph goal` refuses one without Tasks: not tested by the probe with the development on, and not decided.\n- a term used in the text of an item and not tagged: wanted only if cheap. Not decided.\n- two lines on one file: a program cannot judge that they disagree; listing the pairs may be all. Not decided.\n- the terms of the process (backlog, story, ...) that no item is about: whether the read leaves them out. Not decided.\n\n## Examples\n\nnone"
+parent = "F-0048"
+realizes = 1
 about = [
     "term",
-    "knowledge-line",
 ]
 created = 2026-12-07 19:44:27+00:00
 
 [criterion]
-given = "a record that holds an item about no term, a term nothing is about, a live standing line that governs no file and is about no term, and one that governs a path that no longer exists"
+given = "a record that holds an item about no term in the Backlog and another that is completed"
 when = "the developer runs the read, as text or JSON, a command or a tool"
-then = "it lists each of them under its kind and writes nothing"
+then = "it lists each of the two under its bucket and writes nothing"
 
 [[knowledge]]
 kind = "finding"

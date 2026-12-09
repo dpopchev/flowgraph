@@ -1,0 +1,14 @@
+id = "S-0241"
+state = "backlog"
+title = "Raise the relations of a term that fgraph takes back from none to both, is-a and part-of"
+description = "Split from S-0229 on 2026-12-09 on the word of the developer (recommended): the second output of the inbox note 2026-12-07-claude-term-upkeep.md, kept whole on S-0229, as its sender wrote it: \"a relation is taken back (is-a, part-of): `fgraph show TERM` no longer lists it\". The probe of the note: `fgraph relate lane none gate` printed `'none' is no kind of relation`, and there is no command that takes a relation back. Its constraint: refused on a `wi/` branch, as `add term` and `relate` are: the vocabulary is written on main alone. Its Tasks are written when it is ordered."
+about = [
+    "term",
+]
+created = 2026-12-09 07:34:02+00:00
+filed_during = "S-0229"
+
+[criterion]
+given = "a record whose term widget is-a gadget"
+when = "the developer takes that relation back on main"
+then = "fgraph show widget no longer lists gadget as its kind, and both terms still stand"

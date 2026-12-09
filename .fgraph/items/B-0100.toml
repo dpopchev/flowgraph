@@ -1,5 +1,5 @@
 id = "B-0100"
-state = "started"
+state = "completed"
 title = "Cut the answers of fgraph about that read a path no commit and no line knows as a wrong id from every one to none"
 description = "Found on 2026-12-05 by sonnet-s0213 in the criterion run of S-0213 (control path, throwaway repo), not fixed. It shows only for a path the repository does not hold yet; a governed folder's path the disk does not hold is listed (S-0213, assumption 2). To check first whether the id-or-path reading of about is meant to need the path in git. Its Tasks are written when it is ordered."
 about = [
@@ -8,8 +8,15 @@ about = [
 complexity = "low"
 created = 2026-12-05 20:25:58+00:00
 started = 2026-12-09 06:43:18+00:00
+completed = 2026-12-09 08:04:43+00:00
 agent = "haiku-b0100"
+commit = "9f387e65"
 filed_during = "S-0213"
+
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0100 on 2026-12-09 on main at 9f387e65 (installed by make wheel install), in a throwaway repository with git init and fgraph init, no commit and no line on the path: fgraph about src/pkgx/other.py exited 0 and printed \"no commit of the record touched src/pkgx/other.py\"; fgraph about src/pkgx/other.py --format json exited 0 and printed {\"governed_by\": [], \"kind\": \"file\", \"path\": \"src/pkgx/other.py\", \"touched_by\": []}. No \"is no Story, Upkeep, Bug, Spike or Feature id\" line."
+on = 2026-12-09 08:05:20+00:00
 
 [criterion]
 observed = "In a record with no line governing it and before any commit holds it, fgraph about src/pkgx/other.py exits 2 with \"'src/pkgx/other.py' is no Story, Upkeep, Bug, Spike or Feature id\"; once the file is committed it prints \"no commit of the record touched src/pkgx/other.py\""
@@ -17,21 +24,39 @@ expected = "fgraph about of a path with a slash that no commit and no line knows
 
 [[tasks]]
 id = "T-1273"
-state = "backlog"
+state = "completed"
 title = "Answer fgraph about of a path with a slash no commit knows as a file -> a file with no links, never a wrong id"
 description = "Files: src/flowgraph/about/view.py (add _is_new_path(text, directory): true for a text with a \"/\", no mark of \"*?[\", and no directory on the disk; about_links reads a text the id parser refuses as a file when _is_path or _is_new_path holds, then file_links answers it), tests/functional/test_about_new_path.py (new; marker functional, one assert per test, run through fgraph_on_git on a real git repository: exits 0, the one-line answer, JSON touched_by [], the directory and the pattern refused). Cause: about_links falls back to a path only when is_file_here, is_touched or is_governed holds, else re-raises the id error. Decision B-0100#1. Scope: a path with a slash alone; a dotted name with no slash (nothere.txt) stays refused, as the functional test of about of a deleted file pins it; that test module is left out of this check on the word of the developer of 2026-12-09 (narrow), since U-0089 rewrites it, and make check runs it at the landing. Guide: /tmp/claude-1000/s/022326777787/scratchpad/b0100-sample.diff (drafter haiku-b0100; red: new file 3 failed, 4 passed; green: 7 + 141 passed, full suite 7788 passed). Out of bounds: src/flowgraph/about/text.py and every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_about_new_path.py && uv run pytest -q -p no:cacheprovider tests/about tests/functional/test_about_file.py tests/functional/test_about_file_refused.py tests/functional/test_about_item_refused.py tests/functional/test_show_wrong_id.py tests/functional/test_about_term.py tests/functional/test_id_spellings.py"
 expected_output = "fgraph about src/pkgx/other.py in a git repository where no commit and no line knows the path exits 0 and prints `no commit of the record touched src/pkgx/other.py`; --format json gives touched_by []; a directory with a slash (src/pkgx) and a pattern with a slash (src/*.py) stay refused with exit 2; tests/functional/test_about_new_path.py proves it"
 created = 2026-12-09 06:37:34+00:00
+started = 2026-12-09 06:43:47+00:00
+completed = 2026-12-09 06:47:20+00:00
+commit = "4a1a0deafee1eaee73f0d8916e6b5df54d80de30"
 
 [[tasks]]
 id = "T-1274"
-state = "backlog"
+state = "completed"
 title = "Say in the docs that about takes a slashed path git never knew as a file -> no passage says such a path is refused"
 description = "Files: docs/reference.md, docs/domain-model.md. After the Task \"Answer fgraph about of a path with a slash no commit knows as a file\". docs/reference.md is also changed by S-0227 (started); the coordinator runs git merge-tree before landing. Out of bounds: every other file."
 check = "! grep -q 'path git never knew' docs/reference.md && ! grep -q 'path git never knew' docs/domain-model.md"
 expected_output = "docs/reference.md (the paragraph after the deleted-file example, about line 175) and docs/domain-model.md (the about passage, about line 986) say that a path with a slash git never knew is answered as a file no commit touched, while a pattern, a directory and a dotted name with no slash are refused as before; neither holds the words \"path git never knew\""
 created = 2026-12-09 06:37:37+00:00
+started = 2026-12-09 06:47:27+00:00
+completed = 2026-12-09 07:31:34+00:00
+commit = "649993e0be866abb8a2d37841289d673772a472f"
+
+[[tasks]]
+id = "T-1275"
+state = "completed"
+title = "Shorten line 44 of tests/functional/test_about_new_path.py -> ruff passes on it"
+description = "Files: tests/functional/test_about_new_path.py. T-1273 committed it at 4a1a0de with line 44 at 101 columns (E501), its check running pytest alone; make check fails at lint there, which blocked T-1274. The one-line fix is already in the worktree, uncommitted. Worked before T-1274, on the word of the developer of 2026-12-09 (lint-task). Out of bounds: every other file."
+check = "uv run ruff check tests/functional/test_about_new_path.py && uv run ruff format --check tests/functional/test_about_new_path.py"
+expected_output = "changed: the docstring of the checkout fixture of tests/functional/test_about_new_path.py fits in 100 columns; ruff check and ruff format --check pass on the file"
+created = 2026-12-09 07:15:24+00:00
+started = 2026-12-09 07:31:39+00:00
+completed = 2026-12-09 07:32:18+00:00
+commit = "02e2feeff2616450b74b4a80bb2612a7d69e2ae0"
 
 [[knowledge]]
 kind = "decision"
@@ -46,3 +71,39 @@ mark = "open"
 about = [
     "knowledge-line",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Seen by lane haiku-b0100 on 2026-12-09: T-1273 was completed at 4a1a0de with its check green, yet make check fails at lint on that commit (E501, tests/functional/test_about_new_path.py:44, 101 columns), because its check ran pytest alone and no ruff; the checks of S-0227 end in ruff format --check, ruff check and pyright, the draft of B-0100 did not. A check that adds or changes Python files ends in the lint of those files, or the gate finds the slip only at the next commit. Fixed by T-1275."
+noted = 2026-12-09 07:15:44+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as B-0126 on the word of the developer of 2026-12-09 (file): fgraph about of one text and of the same text among several ids read it differently (a dotted name with no slash)."
+noted = 2026-12-09 08:07:17+00:00
+mark = "standing"
+about = [
+    "knowledge-line",
+]
+supersedes = [
+    "B-0100#2",
+]
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-09 06:44:22+00:00
+task = "T-1273"
+
+[[progress]]
+text = "red: exit 1 (the check run on the HEAD text of both files, where grep finds the phrase; the red was read after the edit, not before it)"
+noted = 2026-12-09 06:47:54+00:00
+task = "T-1274"
+
+[[progress]]
+text = "red: exit 1 (committed text at 4a1a0de: ruff check E501 tests/functional/test_about_new_path.py:44:101, format --check not reached)"
+noted = 2026-12-09 07:31:45+00:00
+task = "T-1275"
+
+[[progress]]
+text = "installed: make wheel install"
+noted = 2026-12-09 08:04:45+00:00

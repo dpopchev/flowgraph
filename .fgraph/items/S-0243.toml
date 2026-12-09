@@ -1,0 +1,15 @@
+id = "S-0243"
+state = "backlog"
+title = "Raise the tools of fgraph mcp that bring the branch of a started work item up to main from none to one"
+description = "Split from S-0231 on 2026-12-09 on the word of the developer (recommended): the third output of the inbox note 2026-12-07-claude-mcp-parity-small-options.md, kept whole on S-0231, as its sender wrote it: \"a tool `sync`: a coordinator brings a `wi/` branch up to main before its lane starts, without the CLI\". Its constraint: each tool answers what its command prints for the same options. Its Tasks are written when it is ordered."
+about = [
+    "mcp-server",
+    "worktree",
+]
+created = 2026-12-09 07:34:21+00:00
+filed_during = "S-0231"
+
+[criterion]
+given = "a started work item whose branch lacks a commit of main"
+when = "a coordinator calls the tool sync in its worktree"
+then = "the branch holds that commit, and the tool answers what fgraph sync prints"

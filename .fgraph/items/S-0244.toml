@@ -1,0 +1,19 @@
+id = "S-0244"
+state = "backlog"
+title = "Raise the kinds the read of F-0048 lists from the items about no term to the terms nothing is about too"
+description = "A leaf of F-0048, split from S-0230 on 2026-12-09 on the word of the developer (recommended): the second kind of the first output of the inbox note 2026-12-07-claude-audit-vocabulary-and-knowledge.md, kept whole on S-0230: \"the terms nothing is about\". Open on S-0230#1: whether the read leaves out the terms of the process (backlog, story, ...) that no item is about. Its Tasks are written when it is ordered."
+parent = "F-0048"
+realizes = 2
+about = [
+    "term",
+]
+created = 2026-12-09 07:34:51+00:00
+depends_on = [
+    "S-0230",
+]
+filed_during = "S-0230"
+
+[criterion]
+given = "a record that holds a term nothing is about, and the read of S-0230"
+when = "the developer runs the read, as text or JSON, a command or a tool"
+then = "it lists that term under its kind and writes nothing"

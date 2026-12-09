@@ -66,12 +66,13 @@ waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1300"
-state = "backlog"
+state = "started"
 title = "Re-wrap the long lines of T-1288 and T-1289 -> ruff passes on their files"
 description = "Files: src/flowgraph/development/commit.py, src/flowgraph/command/land_install.py, tests/functional/test_commit_writes.py. The E501 lines that make check caught at T-1292, the fixes already uncommitted in the worktree (lane sonnet-s0247, 2026-12-09). Added on the word of the developer (new-task, 2026-12-09) in place of widening T-1292, since a closed Task's output is changed by a new Task. Worked before T-1292, which stays blocked until this Task is completed."
 check = "uv run ruff check src/flowgraph/development/commit.py src/flowgraph/command/land_install.py tests/functional/test_commit_writes.py"
 expected_output = "the module docstring of src/flowgraph/development/commit.py and the docstring of src/flowgraph/command/land_install.py (T-1288), and line 58 of tests/functional/test_commit_writes.py (T-1289), are re-wrapped under the line length of ruff; no other change"
 created = 2026-12-09 13:49:23+00:00
+started = 2026-12-09 13:49:46+00:00
 
 [[knowledge]]
 kind = "finding"

@@ -34,6 +34,14 @@ def test_an_amend_of_a_title_runs_amend_with_the_title() -> None:
     ]
 
 
+def test_an_amend_of_a_term_gives_its_means() -> None:
+    assert argv("amend", id="widget", means="new") == ["amend", "widget", "--means=new"]
+
+
+def test_the_description_of_amend_for_means_names_the_meaning_of_a_term() -> None:
+    assert "the meaning of a term" in tool("amend").description
+
+
 def test_an_amend_of_the_criteria_of_a_feature_gives_each_in_order() -> None:
     given = argv("amend", id="F-0001", criterion=["one", "two"])
     assert given == ["amend", "F-0001", "--criterion=one", "--criterion=two"]

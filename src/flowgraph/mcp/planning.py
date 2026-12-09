@@ -50,6 +50,9 @@ class AmendArguments(ItemArguments):
         default_factory=list, description="a work item it waits for" + ONCE + NONE
     )
     about: list[str] = Field(default_factory=list, description="a term it is about" + ONCE + NONE)
+    means: str | None = Field(
+        default=None, description="the new meaning of a term, in place; the term alone"
+    )
     deviation: str | None = Field(
         default=None,
         description="the change to what a started item was agreed to do; needed to amend one"
@@ -101,7 +104,8 @@ PLANNING_TOOLS = (
     Tool(
         "amend",
         "Rewrite parts of a work item, a Feature or a Task: in Backlog, or started with its"
-        " deviation; it answers with the line fgraph amend prints",
+        " deviation; or the meaning of a term, in place; it answers with the line fgraph amend"
+        " prints",
         AmendArguments,
         _amend,
     ),

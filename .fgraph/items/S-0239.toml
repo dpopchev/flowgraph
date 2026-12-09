@@ -19,6 +19,11 @@ depends_on = [
 ]
 filed_during = "S-0228"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0239 on 2026-12-09 on main at 30a00f03 (installed fgraph rebuilt by the landing): a real stdio process of fgraph mcp, driven by JSON-RPC lines from a script, in a throwaway record holding the project term widget, story S-0001 and the standing line S-0001#1, with no SessionStart hook. initialize answers instructions \"Call the tool context at the start of a session: it answers the status, the terms and the standing lines of the record, as fgraph context prints them.\"; tools/list holds 31 tools, context among them; tools/call context answers one text content, isError not set, \"Backlog (1)\\n  S-0001  []  x works\\nIn Progress (0)\\nCompleted (0)\\nproject: widget\\nS-0001#1  no file  no term  Widgets stay small.\\n\", equal to the stdout of fgraph context run in that record. Whether a host shows the instructions to its model is not claimed (S-0239#2)."
+on = 2026-12-09 21:27:24+00:00
+
 [criterion]
 given = "a record with terms and live standing lines, and a session of a host that runs no SessionStart hook"
 when = "the session calls the tool context of fgraph mcp"

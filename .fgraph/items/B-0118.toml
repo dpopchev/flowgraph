@@ -38,3 +38,12 @@ mark = "open"
 about = [
     "mcp-server",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "From the draft of drafter sonnet-b0118 of 2026-12-09, PARTIAL and not yet agreed by the developer: two Tasks drafted (T1 an injected installed-version reader in replied/_called of src/flowgraph/mcp/protocol.py and serve_lines of src/flowgraph/mcp/stdio.py, adding a reconnect text to every tools/call answer whose installed version differs from the running one, including argument refusals and errors; T2 tests/functional/test_mcp_older_server.py). Not made in the clone: the change that makes the tests pass (only the signature sample was tried, 32 failed and 11 errors in tests/mcp/protocol, tests/mcp/stdio and tests/functional/test_mcp_status.py); the full suite did not finish in 120 s, so the list of failing tests is not confirmed (21 functional files call mcp_session by grep); the refused-record case of B-0118#3 was not tried in process. Limit: the fix speaks only in servers started from code that holds it; a running 0.41.0 server stays silent. docs/domain-model.md (serverInfo and tool-call replies, near lines 1525 and 1654) restates the answers and is named by no drafted Task."
+noted = 2026-12-09 16:16:56+00:00
+mark = "open"
+about = [
+    "mcp-server",
+]

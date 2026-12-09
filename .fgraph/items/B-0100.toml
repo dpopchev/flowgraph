@@ -29,13 +29,15 @@ commit = "4a1a0deafee1eaee73f0d8916e6b5df54d80de30"
 
 [[tasks]]
 id = "T-1274"
-state = "started"
+state = "completed"
 title = "Say in the docs that about takes a slashed path git never knew as a file -> no passage says such a path is refused"
 description = "Files: docs/reference.md, docs/domain-model.md. After the Task \"Answer fgraph about of a path with a slash no commit knows as a file\". docs/reference.md is also changed by S-0227 (started); the coordinator runs git merge-tree before landing. Out of bounds: every other file."
 check = "! grep -q 'path git never knew' docs/reference.md && ! grep -q 'path git never knew' docs/domain-model.md"
 expected_output = "docs/reference.md (the paragraph after the deleted-file example, about line 175) and docs/domain-model.md (the about passage, about line 986) say that a path with a slash git never knew is answered as a file no commit touched, while a pattern, a directory and a dotted name with no slash are refused as before; neither holds the words \"path git never knew\""
 created = 2026-12-09 06:37:37+00:00
 started = 2026-12-09 06:47:27+00:00
+completed = 2026-12-09 07:31:34+00:00
+commit = "649993e0be866abb8a2d37841289d673772a472f"
 
 [[tasks]]
 id = "T-1275"

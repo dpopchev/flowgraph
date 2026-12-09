@@ -40,13 +40,15 @@ commit = "02bdb32e699987b9baf01683241ffacd1b785057"
 
 [[tasks]]
 id = "T-1265"
-state = "started"
+state = "completed"
 title = "Convert the ten modules of MCP and command reads without git -> they run fgraph in process"
 description = "Files: tests/functional/test_mcp_status_short.py, tests/functional/test_mcp_terms.py, tests/functional/test_mcp_terms_named.py, tests/functional/test_mcp_planning.py, tests/functional/test_mcp_reads.py, tests/functional/test_mcp_record_held.py, tests/functional/test_mcp_note.py, tests/functional/test_mcp_knowledge_mark.py, tests/functional/test_terms_json.py, tests/functional/test_knowledge_ref_everywhere.py; tests/functional/command.py only if a module needs the error output of mcp_session. tests/functional/test_mcp_reads.py is governed by B-0091#3: keep every test name, and say in the hand-back that a green run does not prove the cause of its flake gone. Seen failing in the draft on test_mcp_note.py alone (exit 1)."
 check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_status_short.py tests/functional/test_mcp_terms.py tests/functional/test_mcp_terms_named.py tests/functional/test_mcp_planning.py tests/functional/test_mcp_reads.py tests/functional/test_mcp_record_held.py tests/functional/test_mcp_note.py tests/functional/test_mcp_knowledge_mark.py tests/functional/test_terms_json.py tests/functional/test_knowledge_ref_everywhere.py"
 expected_output = "the ten modules pass under FGRAPH_NO_PROCESS, starting no fgraph process"
 created = 2026-12-09 05:33:56+00:00
 started = 2026-12-09 12:06:33+00:00
+completed = 2026-12-09 12:18:07+00:00
+commit = "14809a8956f8fa463b5d23ff5984c781fab7ea76"
 
 [[tasks]]
 id = "T-1266"

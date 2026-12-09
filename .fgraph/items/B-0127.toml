@@ -1,0 +1,15 @@
+id = "B-0127"
+state = "backlog"
+title = "Cut the Tasks completed with a green check whose Python output fails the lint or the typecheck of make check from every one seen to none"
+description = "Found by lane sonnet-u0090 on 2026-12-09. Which way it is cut is open: fgraph complete or fgraph commit runs the lint of the files a Task commits, or the drafter (agents/drafter.md of ~/.claude, a request to that session) ends every check that adds or changes Python files in ruff and pyright of those files, as the checks of S-0227 did. Its Tasks are written when it is ordered."
+about = [
+    "gate",
+    "check",
+]
+complexity = "medium"
+created = 2026-12-09 08:46:05+00:00
+filed_during = "U-0090"
+
+[criterion]
+observed = "A Task whose check runs pytest alone is completed while the Python files it committed fail ruff or pyright; make check finds it only at the gate of a later Task, whose brief does not name those files, and that Task is blocked. Seen three times: T-1204 of S-0220 (F-0044#7), T-1273 of B-0100 (B-0100#3), T-1259 of U-0090 (E501 in tests/functional/test_commit_off.py, test_config_set_uncommitted.py, test_out_of_bounds.py, test_run_check_default.py; pyright in test_commit_writes.py:196, blocking T-1263 on 2026-12-09)"
+expected = "no Task is completed while a Python file it committed fails the lint or the typecheck that make check runs; the slip is caught at the Task that made it"

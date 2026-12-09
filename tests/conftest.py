@@ -10,16 +10,22 @@ whose process still runs stays, and a run given --basetemp keeps no numbered run
 
 It also sets GIT_CEILING_DIRECTORIES to the base temporary directory, so no git command of a test
 climbs above it into a repository that encloses the temporary root.
+
+With FGRAPH_NO_PROCESS set, a test that starts fgraph as a process (its module, its script, or a
+shell line naming it) fails naming the command (F-0047, U-0091).
 """
 
 import errno
 import getpass
 import os
+import re
+import subprocess
 import tempfile
-from collections.abc import Callable, Iterable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -120,6 +126,47 @@ def _git_ceiling(tmp_path_factory: pytest.TempPathFactory) -> Iterator[None]:
     """
     with pytest.MonkeyPatch.context() as patch:
         patch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path_factory.getbasetemp()))
+        yield
+
+
+PROCESS_OF_FGRAPH = re.compile(r"flowgraph\.(cli|entry)|(^|[\s/])fgraph(\s|$)")
+
+
+def starts_fgraph(argv: object) -> bool:
+    """Whether a command line starts fgraph: its module, or its script, alone or inside a shell.
+
+    >>> starts_fgraph(["python", "-m", "flowgraph.cli", "status"])
+    True
+    >>> starts_fgraph(["sh", "-c", "fgraph status"])
+    True
+    >>> starts_fgraph(["git", "status"])
+    False
+    """
+    if isinstance(argv, (str, os.PathLike)):
+        return PROCESS_OF_FGRAPH.search(os.fsdecode(argv)) is not None
+    if isinstance(argv, Sequence):
+        return PROCESS_OF_FGRAPH.search(" ".join(os.fsdecode(part) for part in argv)) is not None
+    return False
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _no_fgraph_process() -> Iterator[None]:
+    """With FGRAPH_NO_PROCESS set, fail a test that starts fgraph as a process, naming the command.
+
+    A test drives fgraph in process; the process tests U-0091#2 keeps are the only exceptions.
+    """
+    if not os.environ.get("FGRAPH_NO_PROCESS"):
+        yield
+        return
+    original = subprocess.Popen.__init__
+
+    def guarded(self: subprocess.Popen[Any], args: Any, *rest: Any, **named: Any) -> None:
+        if starts_fgraph(args):
+            raise AssertionError(f"a test started fgraph as a process: {args!r}")
+        original(self, args, *rest, **named)
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(subprocess.Popen, "__init__", guarded)
         yield
 
 

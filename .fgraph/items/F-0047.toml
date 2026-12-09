@@ -80,3 +80,8 @@ supersedes = [
 kind = "deviation"
 text = "2026-12-09, by the coordinator on the word of the developer (guard-task): a Task committing the guard of tests/conftest.py is added to U-0091 and worked before T-1265, since fgraph commit of T-1264 left that file out of 02bdb32e without a word (B-0125) and the commit of T-1265 was refused for it. The criterion of U-0091 does not change."
 noted = 2026-12-09 12:13:42+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "2026-12-09, by the coordinator on the word of the developer (replace): T-1281 of U-0091 is removed and replaced by T-1282, the same Task with its check freed of git diff --quiet HEAD -- tests/conftest.py, which could pass only after the commit that fgraph commit runs the check before. T-1282 is worked before T-1265. The criterion of U-0091 does not change."
+noted = 2026-12-09 12:16:34+00:00

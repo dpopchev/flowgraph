@@ -39,3 +39,12 @@ about = [
     "task",
     "check",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "B-0122#3 checked on 2026-12-09 by drafter sonnet-b0122, read from the code, no clone: it does not hold. fgraph cannot tell the test files of a commit from its source in a language-neutral way: no key of .fgraph/config.toml nor of src/flowgraph/record/config_file.py and config_key.py names test paths; src/flowgraph/development/task_red.py runs the check at the parent of the first work commit and classifies no file; the one split of test and source is the hardcoded _SOURCE = (\"src/\", \"tests/\") of src/flowgraph/development/overlap.py line 29 (re-read by the coordinator). No Task drafted. Open for the developer: (1) a new configuration key of the test paths, the decision B-0122#2 kept; (2) a commit of the tests alone as the first work commit, as B-0122#3 says; (3) the hardcoded tests/ prefix, as overlap.py already assumes."
+noted = 2026-12-09 12:15:01+00:00
+mark = "open"
+supersedes = [
+    "B-0122#3",
+]

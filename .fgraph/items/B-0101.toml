@@ -31,12 +31,13 @@ commit = "a3179dd0d5ff0f91c8910128e1696c0e4f5cb113"
 
 [[tasks]]
 id = "T-1317"
-state = "backlog"
+state = "started"
 title = "Write the reason line of the narrow board in the docs -> the new line"
 description = "Changes docs/reference.md (the example block near line 910) and docs/domain-model.md (near lines 426-427): the old line \"board needs 66 columns, this terminal has 50: listed as status lists\" becomes \"board needs 66 columns, has 50: as a list\". Drafted by drafter haiku-b0101."
 check = "grep -qF 'board needs 66 columns, has 50: as a list' docs/reference.md && grep -qF 'board needs 66 columns, has 50: as a list' docs/domain-model.md && ! grep -qF 'listed as status lists' docs/reference.md docs/domain-model.md"
 expected_output = "docs/reference.md and docs/domain-model.md quote the reason line \"board needs 66 columns, has 50: as a list\" where they quote the old line"
 created = 2026-12-09 19:35:29+00:00
+started = 2026-12-09 19:37:50+00:00
 
 [[knowledge]]
 kind = "decision"

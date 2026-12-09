@@ -19,12 +19,15 @@ seen_on = "fgraph 0.42.0, main at 1ca87878; seen once on 2026-12-10 by runner so
 
 [[tasks]]
 id = "T-1353"
-state = "backlog"
+state = "completed"
 title = "Cut the record folder from the files a term carries -> fgraph about of a term lists no file under the record"
 description = "Changes src/flowgraph/about/carried.py (term_files takes record: str | None, the folder relative to the work tree top with a trailing slash, and leaves out the paths under it; term_files_here takes record: Path and computes it, None outside the work tree), src/flowgraph/about/view.py (_term_links, about_links, about_item take record: Path and pass it on), src/flowgraph/parser/views.py (the about call passes record), tests/about/test_carried.py (the new argument; a file under the record folder is carried by no term), tests/about/test_about_item.py (about_item with the record), tests/functional/test_about_term.py (TestATermWhoseCommitAlsoChangedTheRecord: the fixture commits a line of .fgraph/items/S-0001.toml with shipment.py). The record folder is read, never the literal .fgraph (src/flowgraph/record/location.py). touched_by of fgraph about PATH is unchanged. The only Task of B-0140; make check before its commit. Drafted by drafter haiku-b0140 on 2026-12-10; its sample diff is at /tmp/claude-1000/s/917999726438/scratchpad/b0140-sample.diff; the full suite passed with it (8034)."
 check = "uv run pytest -q -p no:cacheprovider tests/about tests/functional/test_about_term.py"
 expected_output = "fgraph about TERM lists under files no path under the record folder; a term whose completed item's commit also changed the record lists its source files alone (files (1), shipment.py  (S-0001))"
 created = 2026-12-09 22:44:56+00:00
+started = 2026-12-09 22:49:45+00:00
+completed = 2026-12-09 22:53:54+00:00
+commit = "bf25b1baf887b9449938114f1dd1064cf9dd650c"
 
 [[knowledge]]
 kind = "decision"

@@ -1,5 +1,5 @@
 id = "B-0128"
-state = "started"
+state = "completed"
 title = "No at the verify of U-0090: Cut the test modules that run the real git outside its wrappers from 97 to the few a fake cannot serve"
 description = "Drafted by haiku-b0128 on 2026-12-09, agreed by the developer (go). The about test module of a new path (56 git starts, added by B-0100) and the two outside-repository tests of the about-several test module (18 starts) move to the fake git. The conftest ceiling test and its inner pytester session test_sample (5 starts) keep the real git, as a test a fake cannot serve (B-0128 decision). Files shared with U-0091: none. B-0126 changes the about-several test module after this lands. Risk: the directory refusal of T-1283 (about src/pkgx) rests on the fake's worktree map and the disk; if the fake cannot serve it, that test joins the kept ones, said in the hand-back."
 parent = "F-0047"
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-09 12:03:07+00:00
 started = 2026-12-09 12:28:59+00:00
+completed = 2026-12-09 12:43:47+00:00
 agent = "haiku-b0128"
+commit = "5b3d6a6d"
 amends = "U-0090"
 
 [criterion]

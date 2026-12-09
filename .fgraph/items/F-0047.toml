@@ -12,3 +12,15 @@ criteria = [
     "make test passes with git started only by the tests of the git wrappers, the tests a fake cannot serve and the tests that start fgraph as a process",
     "make test passes with fgraph started as a process by one smoke test alone",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-09 (keep): the tests drive the features of fgraph with every effect injected; git is a function fgraph wraps, and a test is given a fake of it that keeps to the listed expectations of each wrapped step (what it returns or raises), never the real git. Real git stays only in the tests of the git adapters themselves (tests/development, 183 tests, kept because they alone caught adapters broken on purpose), in the few tests a fake cannot serve, and in one smoke test that starts fgraph as a process. This overrides, for this repository, the subprocess row of ~/.claude/rules/python.md (W-249) and the \"never a faked git\" wording of the functional test modules."
+noted = 2026-12-09 04:39:40+00:00
+mark = "standing"
+about = [
+    "gate",
+]
+governs = [
+    "tests/functional/command.py",
+]

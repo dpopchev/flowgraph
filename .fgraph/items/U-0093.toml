@@ -14,6 +14,16 @@ given = "the checkout of main, where test_mcp_claim, test_mcp_commit and test_mc
 when = "make test runs"
 then = "every test passes, and the three modules use one Session the command helpers of tests/functional give, which takes how its project is served"
 
+[[tasks]]
+id = "T-1363"
+state = "backlog"
+title = "Move the in-process MCP Session to tests/functional/command.py -> the four test modules use the one shared Session"
+description = "Changes tests/functional/command.py (import json, Any; a _parsed helper and class Session after mcp_session), tests/functional/test_mcp_claim.py (Session(project.checkout, open_git=project.open_git, load_config=read_config)), tests/functional/test_mcp_commit.py and tests/functional/test_mcp_moves.py (Session(project.path, **project.effects)), tests/functional/test_mcp_sync.py (its own Session dropped, the shared one built as it serves); the mcp_session import dropped where unused. The only Task of U-0093; make check before its commit. Decided by U-0093#3 and U-0093#4; drafted by drafter haiku-u0093 on 2026-12-10."
+check = "bash -c '! grep -q \"^class Session\" tests/functional/test_mcp_claim.py tests/functional/test_mcp_commit.py tests/functional/test_mcp_moves.py tests/functional/test_mcp_sync.py && grep -q \"^class Session\" tests/functional/command.py && uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_claim.py tests/functional/test_mcp_commit.py tests/functional/test_mcp_moves.py tests/functional/test_mcp_sync.py'"
+guard = true
+expected_output = "tests/functional/command.py declares class Session (a path and the effects of mcp_session; served, send, request, call, close); test_mcp_claim.py, test_mcp_commit.py, test_mcp_moves.py and test_mcp_sync.py declare no class Session and build the shared one as their project is served; the four modules pass"
+created = 2026-12-09 23:42:59+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Read on 2026-12-09 by subagent sonnet-u0091 successor sonnet-u0087 on main at be5b201d: the three Session classes are not the same text, as the Given says. tests/functional/test_mcp_claim.py:69 takes a FakeGit and serves on self.project.checkout with open_git and load_config=read_config; tests/functional/test_mcp_commit.py:89 takes a Project and serves on self.project.path with **self.project.effects, as tests/functional/test_mcp_moves.py:98 does (moves not compared line by line). What repeats is the set of methods (served, send, request, call, close) and the bodies of send, request and call. A fourth class named Session, tests/functional/test_agents.py:34, is a frozen dataclass of another role and no MCP session. Open for the developer when it is ordered: the Given and the Then are reworded to one Session that takes how its project is served, or the claim module keeps its own."

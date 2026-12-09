@@ -1,0 +1,13 @@
+id = "B-0134"
+state = "backlog"
+title = "Cut the completes of a Task whose check already passed that fgraph complete accepts at a commit not citing the Task from every one to none"
+about = [
+    "task",
+    "check",
+]
+created = 2026-12-09 14:19:51+00:00
+filed_during = "Q-0008"
+
+[criterion]
+observed = "On fgraph 0.40.0, in a throwaway repository, Task T-0003 had a check (grep -q z c.txt) that already passed before any work. Its work, committed with fgraph commit, was refused at fgraph complete (exit 2, \"its check ... exits 0 before its first work commit\"). The same work recommitted with plain git, the subject not citing the Task, as b0fcd98: fgraph complete T-0003 --commit b0fcd98 exited 0 with \"completed T-0003 of U-0001 at b0fcd98\". Seen by drafter sonnet-q0008 and by lane haiku-q0008 on 2026-12-09 (case b2 of Q-0008). From src/flowgraph/development/task_red.py, as the drafter read it: first_work_commit finds no commit citing the Task, and check_task_red returns without asking for red."
+expected = "fgraph complete refuses a Task whose check passes before the commit given (or before its first work commit, whichever comes first), exit 2, whether or not a commit cites the Task."

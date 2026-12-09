@@ -11,3 +11,9 @@ filed_during = "S-0225"
 [criterion]
 observed = "Reported by lane haiku-s0225 on 2026-12-08: the first make check in the worktree of S-0225, with other suites running beside it, ended with 1 failed, 7718 passed, the failure tests/test_conftest.py:74, assert ['test_slow', ... 'test_middle'] == ['test_slow', ... 'test_fast']; the file alone then passed 8 of 8 and a second make check exited 0"
 expected = "the test of the slowest-first report passes whatever else the machine runs, so make check fails on no load alone"
+
+[[knowledge]]
+kind = "finding"
+text = "Open for the developer when it is ordered: whether it stays a Bug or is kept as a Finding to watch for a second time, as B-0091#3 and U-0060#5 each keep a flaky test seen once. The failure of test_report_lists_the_slowest_first was seen once, under load, on 2026-12-08."
+noted = 2026-12-09 07:18:11+00:00
+mark = "open"

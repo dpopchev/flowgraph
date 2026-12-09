@@ -80,7 +80,7 @@ work ends in.
 |---|---|---|
 | `Feature` | one or more | a statement of what the user experiences, free form |
 | `Story` | exactly one | Given (initial state), When (action), Then (expected state) |
-| `Bug` | exactly one | Observed (what happens) and Expected (what we wish to see) |
+| `Bug` | exactly one | Observed (what happens), Expected (what we wish to see), Steps (what reproduces it) and Seen on (what it was seen on, as a version); a Bug filed before holds the first two alone |
 | `Upkeep` | exactly one | Given / When / Then, where the When already runs and the Then says it still holds |
 | `Spike` | exactly one | a hypothesis, as a yes/no question |
 | `Task` | exactly one | Expected output: an artifact created, or a content change in a named artifact |
@@ -92,7 +92,8 @@ One example per kind:
 - Story: Given a record with one Story in Backlog, When `fgraph start` is run
   on it, Then it is a `StartedStory` shown in InProgress.
 - Bug: Observed: `fgraph --dir` given a file prints a traceback. Expected: it
-  exits 2 and names the path.
+  exits 2 and names the path. Steps: `fgraph --dir README.md status`. Seen on:
+  `fgraph 0.37.0`.
 - Upkeep: Given a directory holding `.fgraph/`, When `fgraph` runs there, Then
   it still uses `./.fgraph/` and exits 0.
 - Upkeep, the whole suite: Given `main`, When `make check` runs, Then it still
@@ -123,7 +124,7 @@ every type.
 |---|---|
 | `Feature` | id, outcome title, description, experience criteria, created |
 | `Story` | id, outcome title, description, parent, realizes, complexity, Given / When / Then, created |
-| `Bug` | id, outcome title, description, parent, realizes, complexity, observed, expected, created |
+| `Bug` | id, outcome title, description, parent, realizes, complexity, observed, expected, steps, seen on, created |
 | `Upkeep` | id, outcome title, description, parent, realizes, complexity, Given / When / Then, created |
 | `Spike` | id, outcome title, description, parent, realizes, complexity, hypothesis, created |
 | `Task` | id, output title, description, parent, expected output, check, created |
@@ -757,8 +758,8 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   completed already`. An
   amendment that names no part is refused, and so is a Feature the record
   does not hold. The parts of a work item are not those of a Feature:
-  `--given`, `--when`, `--then`, `--observed`, `--expected`, `--hypothesis`
-  and `--parent` given to one are refused naming them, `F-0001 has no given,
+  `--given`, `--when`, `--then`, `--observed`, `--expected`, `--steps`, `--seen-on`,
+  `--hypothesis` and `--parent` given to one are refused naming them, `F-0001 has no given,
   then: a Feature is amended by its title, its description, its criteria and its terms`,
   and `--criterion` given to a work item is refused the other way round,
   `S-0001 has no criteria: only a Feature states them`. Nothing is written
@@ -907,7 +908,8 @@ take none.
   completed Story, Bug or Upkeep keeps the answer no on it and adds, in the same
   write, a Bug in Backlog that amends it, as `fgraph add bug --amends ID` would:
   the next Bug id, its observed the text, its expected the Then of a Story or
-  an Upkeep or the expected of a Bug, its title `No at the verify of ID:` and
+  an Upkeep or the expected of a Bug, holding neither steps nor seen on until
+  S-0249 gives it both -- it is a Bug of the first form, a `Defect` --, its title `No at the verify of ID:` and
   the title of the work item. It joins the Feature of the work item while that
   Feature is not completed, by the rules of an add, else it stands alone.
 - No move goes backwards: the work item stays Completed with its answer, and
@@ -1126,7 +1128,7 @@ the gate`, and is not named in `tests/src/gate.py` or in `src/gate.pyi`.
 indent is two, the text ends with a newline, a key that holds nothing is `null` and a list that
 holds nothing is `[]`, so two runs on one record print the same bytes. The keys are `agent`,
 `branch`, `bucket`, `complexity`, `criterion` (`answer`, `decision`, `expected`, `given`,
-`hypothesis`, `observed`, `then`, `when`), `depends_on` (each with `id` and `bucket`),
+`hypothesis`, `observed`, `seen_on`, `steps`, `then`, `when`), `depends_on` (each with `id` and `bucket`),
 `description`, `feature` (`id`, `title`, `bucket`, `description`, `knowledge`, or `null`),
 `governed_by` (each with `item`, `kind`, `noted`, `text`, `about`, `governs`, `mark`, `ref`,
 `supersedes`), `id`, `kind`, `knowledge` (each line with the same keys but `item`), `state`, `tasks` (each with `id`, `title`, `state`, `expected_output`, `check`,
@@ -1408,8 +1410,8 @@ and a refusal stay one line, never JSON (the decision of F-0018).
   `complexity`, `criterion`, `depends_on`, `description`, `filed_during`, `filed_here`,
   `id`, `kind`, `knowledge`, `parent`, `progress`, `realized`, `realizes`, `reason`,
   `state`, `superseded_by`, `supersedes`, `tasks`, `title`, `verified`, `waiting_on`.
-  The `criterion` holds eight parts, `answer`, `decision`, `expected`, `given`,
-  `hypothesis`, `observed`, `then` and `when`, each `null` when its kind does not state
+  The `criterion` holds ten parts, `answer`, `decision`, `expected`, `given`,
+  `hypothesis`, `observed`, `seen_on`, `steps`, `then` and `when`, each `null` when its kind does not state
   it. `depends_on` holds objects of `bucket` and `id`. Each Task holds `bucket`, `check`,
   `commit`, `description`, `expected_output`, `id`, `progress` (its own lines, each
   `noted` and `text`), `reason`, `state`, `title` and `waiting_on`. Each knowledge line
@@ -3194,8 +3196,9 @@ and its merge tool.
   moves.
 - A Bug is kept as `items/B-0001.toml`, in the same shape but for its
   criterion table: `observed` and `expected` where a Story has `given`,
-  `when` and `then`. A file that holds the criterion of another kind is
-  refused when it is read.
+  `when` and `then`, and `steps` and `seen_on` beside them for a Bug filed with
+  them -- two keys read as a `Defect`, four as a `Reproduced`, three as neither.
+  A file that holds the criterion of another kind is refused when it is read.
 - A Spike is kept as `items/Q-0001.toml`, its criterion table holding its
   `hypothesis`. It is completed with the decision that answers it,
   `fgraph complete Q-0001 --commit SHA --decision TEXT --answer yes|no`, the
@@ -3228,14 +3231,20 @@ and its merge tool.
   carries, so `Story` and `StartedUpkeep` are names of those types and a
   Story tells itself from an Upkeep by its id. A work item carries the
   criterion its kind takes: a `Scenario`, its Given / When / Then; a
-  `Defect`, what is observed and expected; or a `Hypothesis`, which its
+  `Defect`, what is observed and expected, or a `Reproduced`, that with its steps and
+  what it was seen on -- the Bug kind takes both, `fgraph add bug` files a `Reproduced`
+  and a Bug filed before stays a `Defect`; or a `Hypothesis`, which its
   completion turns into an `Answer`, the hypothesis with its decision and its
   yes or no. Each
   kind keeps only its kind, its id functions and those names; the kinds are
   listed once, in `src/flowgraph/store/store.py`.
 - An amend rewrites the parts of the criterion the work item has: `--given`,
-  `--when` and `--then`, `--observed` and `--expected`, or `--hypothesis`. A
-  part of another form is refused.
+  `--when` and `--then`, `--observed`, `--expected`, `--steps` and `--seen-on`, or
+  `--hypothesis`. A part of another form is refused. A Bug filed before, a
+  `Defect`, is given `--steps` and `--seen-on` together, which make it a
+  `Reproduced`; one alone is refused, `B-0001 was filed without steps and seen
+  on: amend --steps and --seen-on together`, exit 2. A `Reproduced` takes any of
+  the four.
 - A Feature is kept as `items/F-0001.toml`: its id, its state line, its
   title, its description, its created time and its `criteria`, a list of one
   or more. It holds no Task. `fgraph add feature` adds one, on `main` as a

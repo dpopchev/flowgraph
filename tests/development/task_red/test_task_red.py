@@ -1,7 +1,8 @@
 """The red proof of a Task at its complete (B-0047): its check run at the parent of its first work.
 
-The first work commit is the first of the history whose subject cites the Task; the check runs
-in that commit's parent, checked out apart, and a RedFirst check that exits 0 there is refused.
+The first work commit is the first of the history whose subject cites the Task, else the commit
+given; the check runs in its parent, checked out apart, and a RedFirst check that exits 0 there
+is refused.
 """
 
 from collections.abc import Iterator, Sequence
@@ -50,6 +51,7 @@ REFUSED = (
     r"-- nothing is written; if it is a guard, remove T-0001 and add it again with fgraph add "
     r"task --guard$"
 )
+FELL_BACK = REFUSED.replace("b2", AT)
 
 
 def started_with(task: Task) -> WorkItemState:
@@ -177,5 +179,15 @@ def test_the_development_off_runs_nothing() -> None:
     assert proved(0, config=OFF) == ([], [])
 
 
-def test_a_history_that_cites_no_task_runs_nothing() -> None:
-    assert proved(0, history=HISTORY[:1]) == ([], [])
+def test_a_history_that_cites_no_task_falls_back_to_the_parent_of_the_commit_given() -> None:
+    with pytest.raises(TaskCheckError, match=FELL_BACK):
+        proved(0, history=HISTORY[:1])
+
+
+def test_the_falls_back_checks_out_the_parent_of_the_commit_given() -> None:
+    _, checked = proved(1, history=HISTORY[:1])
+    assert checked == [(f"{AT}^", AT)]
+
+
+def test_a_history_that_cites_no_task_falls_back_and_takes_a_check_that_fails() -> None:
+    assert proved(1, history=HISTORY[:1])[0] == [("make test", BEFORE)]

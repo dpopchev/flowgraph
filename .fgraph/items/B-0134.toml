@@ -17,40 +17,64 @@ expected = "fgraph complete refuses a Task whose check passes before the commit 
 
 [[tasks]]
 id = "T-1304"
-state = "backlog"
+state = "completed"
 title = "Give the functional helper of tests/functional/command.py a failing red runner by default -> every fgraph and mcp_session call of the functional tests is handed run_red"
 description = "Changes tests/functional/command.py only. A guard: its check passes on the current code (3100 passed at 762fbcae, probe sonnet-b0134 of 2026-12-09). It keeps tests/functional green once T2 asks red of a complete at a commit not citing the Task: the fix alone gave 84 failed and 273 errors, the fix with this default 1 failed (tests/functional/test_complete_red_proof.py::test_a_work_commit_citing_no_task_runs_no_red_proof, replaced by T3). run() of src/flowgraph/cli.py keeps no_red (src/flowgraph/parser/not_given.py) as its own default; the new default lives in the helper alone."
 check = "uv run pytest -q -n auto tests/functional"
 guard = true
 expected_output = "tests/functional/command.py defines red_fails (returns 1) and puts it as run_red in the given effects of fgraph() and mcp_session(); a test's own run_red still replaces it; tests/functional passes on the current check_task_red"
 created = 2026-12-09 15:04:58+00:00
+started = 2026-12-09 15:05:59+00:00
+completed = 2026-12-09 15:16:36+00:00
+commit = "046df2fa118121152c41d32d52d25d7a66a03662"
 
 [[tasks]]
 id = "T-1305"
-state = "backlog"
+state = "completed"
 title = "Fall back to the parent of the commit given when no commit cites the Task in check_task_red of src/flowgraph/development/task_red.py -> fgraph complete refuses a check that already exits 0 there"
 description = "Changes src/flowgraph/development/task_red.py (in check_task_red, `first = sha` in place of the return when first_work_commit finds no commit citing the Task; the module docstring and the check_task_red docstring that say work no commit subject cites runs nothing) and tests/development/task_red/test_task_red.py (test_a_history_that_cites_no_task_runs_nothing replaced by a test named with falls_back: history HISTORY[:1], check status 0, raises TaskCheckError, checked == [(\"<sha given>^\", AT)]; and a second falls_back test where the check fails, so the proof is taken and nothing is raised). The refusal text is kept as it is, naming the commit given as its first work commit. Failing under the sample edit: test_a_history_that_cites_no_task_runs_nothing (replaced here) and tests/functional/test_complete_red_proof.py::test_a_work_commit_citing_no_task_runs_no_red_proof (replaced by T3, the next Task)."
 check = "uv run pytest -q tests/development/task_red/test_task_red.py -k falls_back"
 expected_output = "check_task_red runs the red proof at the parent of the commit given when no commit on the branch cites the Task, the files under development.test_paths taken from the commit given, and raises TaskCheckError when the check exits 0 there; unit tests whose names hold falls_back show the refusal and the proof taken when the check fails"
 created = 2026-12-09 15:05:00+00:00
+started = 2026-12-09 15:16:47+00:00
+completed = 2026-12-09 15:17:41+00:00
+commit = "d8b7bd1bd8e9d3dc93b4cec3f07da1d2ec7ffb78"
 
 [[tasks]]
 id = "T-1306"
-state = "backlog"
+state = "removed"
 title = "Replace the functional test of a plain-git commit in tests/functional/test_complete_red_proof.py -> fgraph complete exits 2 at a commit not citing the Task whose check held, 0 where it failed"
 description = "Changes tests/functional/test_complete_red_proof.py only: test_a_work_commit_citing_no_task_runs_no_red_proof, which fails after T2, is replaced by the two plain_git tests of the same set-up, and the module docstring (\"Before is the parent of the first commit on the branch whose subject cites the Task\") gains the fallback."
 check = "uv run pytest -q tests/functional/test_complete_red_proof.py -k plain_git"
 expected_output = "tests/functional/test_complete_red_proof.py holds test_a_plain_git_commit_whose_check_held_is_refused (exit 2 and the refusal line) and test_a_plain_git_commit_whose_check_failed_completes (check test -f work.txt, exit 0) in place of test_a_work_commit_citing_no_task_runs_no_red_proof; its module docstring says before is the parent of the commit given when no commit cites the Task"
 created = 2026-12-09 15:05:02+00:00
+removed = 2026-12-09 16:00:54+00:00
+reason = "removed on the word of the developer of 2026-12-09 (guard): a Task whose output is test files alone, ordered after the fix of T-1305, cannot show red, the red proof taking every file under tests/ from the commit given (B-0122#8); fgraph complete refused it at 646016ce. Added again as a guard that also names tests/functional/command.py for the lint left by T-1304."
 
 [[tasks]]
 id = "T-1307"
-state = "backlog"
+state = "completed"
 title = "Say the fallback for a commit not citing the Task in docs/reference.md and docs/domain-model.md -> both say before is the parent of the commit given when no commit cites the Task"
 description = "Changes docs/reference.md and docs/domain-model.md only, beside the lines that say before is the parent of the first commit on the branch whose subject cites the Task."
 check = "bash -c 'grep -q \"no commit cites the Task\" docs/reference.md && grep -q \"no commit cites the Task\" docs/domain-model.md'"
 expected_output = "docs/reference.md (the red proof of fgraph complete, near line 779) and docs/domain-model.md (near line 3991) each hold the sentence that, when no commit on the branch cites the Task, before is the parent of the commit given to fgraph complete"
 created = 2026-12-09 15:05:05+00:00
+started = 2026-12-09 16:01:19+00:00
+completed = 2026-12-09 16:01:42+00:00
+commit = "ca99849d90cafd6ca4331d06b62b09db10853641"
+
+[[tasks]]
+id = "T-1308"
+state = "completed"
+title = "Replace the functional test of a plain-git commit in tests/functional/test_complete_red_proof.py and lint tests/functional/command.py -> fgraph complete exits 2 at a commit not citing the Task whose check held, 0 where it failed, and the helper passes ruff"
+description = "Takes over the removed T-1306, as a guard: its output is test files alone, which the red proof takes from the commit given, so it cannot show red after T-1305. Changes tests/functional/test_complete_red_proof.py (already committed at 646016ce, subject citing T-1306) and tests/functional/command.py (the three E501 lines of T-1304 at 046df2fa: the red_fails docstring and the given dict of fgraph() and mcp_session(), split as ruff format does). Completed at the commit of the lint fix."
+check = "bash -c 'uv run pytest -q tests/functional/test_complete_red_proof.py -k plain_git && uv run ruff check tests/functional/command.py && uv run ruff format --check tests/functional/command.py'"
+guard = true
+expected_output = "tests/functional/test_complete_red_proof.py holds test_a_plain_git_commit_whose_check_held_is_refused (exit 2 and the refusal line) and test_a_plain_git_commit_whose_check_failed_completes (exit 0) in place of test_a_work_commit_citing_no_task_runs_no_red_proof, as committed at 646016ce; tests/functional/command.py passes ruff check and ruff format --check"
+created = 2026-12-09 16:01:01+00:00
+started = 2026-12-09 16:01:43+00:00
+completed = 2026-12-09 16:04:07+00:00
+commit = "7e27b2c3d31fe12c8caffc728e0002c29a233de1"
 
 [[knowledge]]
 kind = "finding"
@@ -60,3 +84,23 @@ mark = "open"
 about = [
     "check",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-09 (guard): T-1306 removed and taken over by the guard T-1308, which also names tests/functional/command.py to fix the three E501 lines and the format T-1304 left at 046df2fa. The coordinator had planned T-1306 red-first, though its output is test files alone that the red proof takes from the commit given; S-0250 filed for fgraph add to warn of such a Task."
+noted = 2026-12-09 16:01:06+00:00
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-09 15:16:59+00:00
+task = "T-1305"
+
+[[progress]]
+text = "red: exit 5 (no test selected by -k plain_git before the edit; the unedited old test failed on T-1305's code)"
+noted = 2026-12-09 15:54:35+00:00
+task = "T-1306"
+
+[[progress]]
+text = "red: exit 1 (the docs held no such sentence before the edit)"
+noted = 2026-12-09 16:01:35+00:00
+task = "T-1307"

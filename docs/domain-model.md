@@ -3989,7 +3989,8 @@ development too.
   The complete then runs a RedFirst check once more, answering B-0047 by the
   rule of the developer of 2026-11-27: at the parent of the first commit on
   the branch whose subject cites the Task, as `fgraph commit` writes it
-  (`feat: ... (S-0001, T-0001)`), checked out detached in a worktree of its
+  (`feat: ... (S-0001, T-0001)`), or, when no commit cites the Task, at the parent
+  of the commit given, checked out detached in a worktree of its
   own that it removes after, even when the check raises; the files under
   `development.test_paths` (`tests/` by default) are those of the commit given,
   not of the parent (B-0122). Where the check

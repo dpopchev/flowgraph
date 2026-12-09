@@ -777,7 +777,7 @@ naming the Task, the command and the status; nothing is written and the Task
 stays started. A check that passes completes the Task as before. The complete
 then runs the check once more, at the parent of the first commit on the branch
 whose subject cites the Task, as `fgraph commit` writes it (`feat: ...
-(S-0001, T-0001)`), in a worktree of its own that it removes after. That
+(S-0001, T-0001)`), in a worktree of its own that it removes after. Where no commit cites the Task, before is the parent of the commit given to `fgraph complete` That
 run is silent: neither a line of fgraph nor any output of the check
 reaches stdout or stderr, whatever its exit status, so a complete that succeeds
 shows only the run on the worktree. The files under `development.test_paths` (`tests/` by default) are those of the

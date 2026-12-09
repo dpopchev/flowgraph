@@ -52,7 +52,7 @@ commit = "6d9d335cc7a522f9c939314760f67bdb6eafd7f6"
 
 [[tasks]]
 id = "T-1312"
-state = "started"
+state = "completed"
 title = "Add tests/functional/test_mcp_older_server.py -> a running mcp older than the installed fgraph says so in every answer, a refused record included"
 description = "Changes tests/functional/test_mcp_older_server.py, a new file marked functional, using fgraph and mcp_session(..., installed=\"99.0.0\") of tests/functional/command.py from the first Task; it comes after that Task. The first line of its docstring is kept under 100 characters for the lint. A guard: the behavior is made by the first Task, so its check passes on its first run; it is the criterion of B-0118#2 and fails if the reconnect text is taken away."
 check = "uv run pytest tests/functional/test_mcp_older_server.py -q"
@@ -60,6 +60,8 @@ guard = true
 expected_output = "tests/functional/test_mcp_older_server.py passes: the tool status with a differing installed version answers a reconnect text naming 99.0.0, the output of the run staying the first text; the same version gives one text and no reconnect; an argument refusal (tool brief with an unknown argument), a run refusal (start S-9999) and a record the server refuses (an item file that is not valid TOML, the case of B-0118#3) each say reconnect"
 created = 2026-12-09 16:27:16+00:00
 started = 2026-12-09 16:32:13+00:00
+completed = 2026-12-09 16:32:51+00:00
+commit = "ea9471e762ee648359b5d48f8f9008ac61507fdf"
 
 [[tasks]]
 id = "T-1313"

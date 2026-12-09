@@ -9,11 +9,6 @@ complexity = "medium"
 created = 2026-12-09 08:31:18+00:00
 started = 2026-12-09 13:03:37+00:00
 agent = "sonnet-s0247"
-progress = [
-    { text = "red: exit 2", noted = 2026-12-09 13:04:26+00:00, task = "T-1288" },
-    { text = "red: exit 1", noted = 2026-12-09 13:16:45+00:00, task = "T-1289" },
-    { text = "red: exit 1", noted = 2026-12-09 13:37:48+00:00, task = "T-1291" },
-]
 
 [criterion]
 given = "a repository on fgraph, where every commit fgraph makes of its own record is typed chore, as \"chore: start T-0369 of B-0129 in the record\""
@@ -86,3 +81,23 @@ about = [
 supersedes = [
     "S-0247#1",
 ]
+
+[[progress]]
+text = "red: exit 2"
+noted = 2026-12-09 13:04:26+00:00
+task = "T-1288"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-09 13:16:45+00:00
+task = "T-1289"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-09 13:37:48+00:00
+task = "T-1291"
+
+[[progress]]
+text = "red: exit 4 (the test file did not exist at the start of the Task; its behavior is T-1288's, so the new test passes at once)"
+noted = 2026-12-09 13:38:28+00:00
+task = "T-1292"

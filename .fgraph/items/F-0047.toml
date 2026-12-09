@@ -11,7 +11,7 @@ criteria = [
     "fgraph sync merges main into the branch of a work item as it does today, with every git step of fgraph injected and what each returns or raises listed beside it",
     "the ten slowest test modules pass on a fake git and start no git process",
     "make test passes with git started only by the tests of the git wrappers, the tests a fake cannot serve and the tests that start fgraph as a process",
-    "make test passes with fgraph started as a process by one smoke test alone",
+    "make test passes with fgraph started as a process only by one smoke test and the exceptions U-0091#2 names",
 ]
 
 [[knowledge]]
@@ -44,3 +44,8 @@ supersedes = [
     "U-0060#5",
     "U-0089#1",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-09 (as recommended): criterion 4 keeps, beside the one smoke test, the process tests U-0091#2 names (the docs pages, one race of two starts, the pipe of watch, the server's streams), where it said one smoke test alone."
+noted = 2026-12-09 07:19:03+00:00

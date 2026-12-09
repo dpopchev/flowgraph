@@ -42,3 +42,20 @@ about = [
     "knowledge-line",
     "mark",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Decided by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress), on the question of drafter sonnet-b0115: B-0115#2 (\"the live standing lines alone\") is read as the live lines that are not open. A line with no mark, as most lines of the record and of the documented flows are, stays listed under Governed by; an open line and a superseded line do not. Read literally, the mark standing alone drops every unmarked line and fails 25 tests (test_quickstart, test_agents, test_brief, test_governs_file among them); read as not open, 2 tests change, both pinning the open line B-0115#2 ruled out. One helper, settled, in src/flowgraph/across/knowledge_list.py serves the three reads; is_governed of src/flowgraph/about/file.py keeps every line, so a file named by an open line alone is still known as a file."
+noted = 2026-12-09 20:51:34+00:00
+mark = "standing"
+about = [
+    "knowledge-line",
+    "mark",
+]
+governs = [
+    "src/flowgraph/across/knowledge_list.py",
+    "src/flowgraph/about/through.py",
+    "src/flowgraph/across/knowledge_governed.py",
+    "src/flowgraph/about/file.py",
+    "src/flowgraph/brief/read.py",
+]

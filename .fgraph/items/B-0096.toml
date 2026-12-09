@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "B-0071"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0096 on 2026-12-09 on main at 17bc9c65: grep -n -i \"trailing slash\\|two segments\" docs/domain-model.md docs/reference.md, exit 0, each passage read. The four passages say two segments or more: docs/reference.md:806 \"by a directory of two segments or more with a trailing slash (src/flowgraph/ names its files, src/ names none)\"; docs/domain-model.md:1122-1123 \"a directory of two segments or more above the path written with a trailing slash (src/flowgraph/ yes, src/ no)\"; :1216-1217 \"a path under a directory of two segments or more named with a trailing slash is in\"; :2748 \"or is a directory of two segments or more above it written with a trailing slash\". The other three lines are other rules: governs_path at docs/domain-model.md:1014, the gitignore lines at docs/reference.md:4036 and docs/domain-model.md:4339."
+on = 2026-12-09 20:26:21+00:00
+
 [criterion]
 observed = "Lane sonnet-b0071 reported on 2026-12-05 (read-only grep in the worktree of B-0071) that docs/reference.md:720 and docs/domain-model.md:1088, 1178, 2698 and 3775 say a directory with a trailing slash names or holds its files, with no count of segments; since B-0071 (T-1034) a directory word names its files with two segments or more (src/flowgraph/ yes, src/ no). Read again on 2026-12-09 with grep -n -i 'trailing slash\\|two segments' docs/domain-model.md docs/reference.md: the cited lines have moved, passages on a directory with a trailing slash now stand at docs/reference.md:802 and docs/domain-model.md:1120, 1214 and 2742, and no line of either file says 'two segments'; the Task reads each passage."
 expected = "each passage says a directory word of two segments or more names its files"

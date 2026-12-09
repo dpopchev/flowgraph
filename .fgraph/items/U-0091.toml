@@ -143,3 +143,12 @@ governs = [
 supersedes = [
     "U-0091#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Facts the tests no longer prove after U-0091, as lane sonnet-u0091 handed back on 2026-12-09: test_mcp_status proves serve_lines ends with status 0, no longer that the server over real stdio exits 0 on stdin EOF (the smoke test and tests/mcp/stdio/test_protocol_streams.py keep the process level); the tests \"the gate printed on the stderr of the server\" (test_mcp_closing) and \"the output of the check reaches the stderr of the server\" (test_mcp_moves) are deleted, a real fd 2 not existing in process (the refusal of the check, exit 3, is still proved); the nine MCP modules of T-1266 no longer prove real git behind commit, land, release, start, add, about, brief and config_set (fake git; adapter tests hold real git), and test_mcp_record reads the annotated tag from the fake's tag message; the four adds at one time are threads on the fake git (flock per open file description, so they contend as processes do), the one race of two real starts as processes on real git kept; test_mcp_reads keeps every test name, and a green run does not prove the cause of its flake (B-0091#3) gone."
+noted = 2026-12-09 12:34:20+00:00
+mark = "standing"
+about = [
+    "gate",
+]

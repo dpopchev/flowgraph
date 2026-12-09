@@ -4,9 +4,10 @@ title = "Cut the files of a repository outside src/ and tests/ that the start-ov
 about = [
     "worktree",
 ]
+complexity = "medium"
 created = 2026-12-09 12:44:44+00:00
 depends_on = [
-    "B-0122",
+    "B-0127",
 ]
 filed_during = "B-0122"
 

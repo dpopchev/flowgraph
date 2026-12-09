@@ -28,3 +28,13 @@ about = [
     "knowledge-line",
     "brief",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer agreed (go) the plan drafted by subagent sonnet-s0227: every text listing of a knowledge line reads `kind  day  REF  text  (mark)  (about ..)  (governs ..)`, then `(superseded by ..)` where it has one; under Governed by `kind  day  REF  text  (mark)`, the item id where a line has no ref; one helper line_text of src/flowgraph/knowledge/line_text.py builds it for show, about of an item, about of a term, Governed by and the Feature lines of brief. The JSON of brief gives each line the seven keys of knowledge_fields; existing keys stay, only added. Not taken: superseded_by in brief and about (its own Bug), the governing lines in about of a work item, reading a ref back."
+noted = 2026-12-09 04:38:59+00:00
+mark = "standing"
+about = [
+    "knowledge-line",
+    "brief",
+]

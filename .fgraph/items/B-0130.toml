@@ -15,6 +15,11 @@ depends_on = [
 ]
 filed_during = "B-0122"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0130 on 2026-12-09 on main at 47071871 with the installed fgraph, in a throwaway repository made by fgraph init. fgraph config set development.test_paths \"\" -> exit 2, fgraph: error: development.test_paths is \"\": it takes paths separated by commas. fgraph config set development.test_paths \" \" -> exit 2, fgraph: error: development.test_paths is \" \": it takes paths separated by commas. Neither says it takes a command line."
+on = 2026-12-09 13:36:59+00:00
+
 [criterion]
 observed = "src/flowgraph/record/config_refusal.py has no entry for development.test_paths (added by T-1285 of B-0122 at b095c4a7) in _TAKES_BY_KEY, so a blank value is refused with \"it takes a command line\" (found by lane sonnet-b0122 on 2026-12-09, its edit reverted as unnamed by its brief)"
 expected = "the refusal of a blank development.test_paths says it takes paths separated by commas"

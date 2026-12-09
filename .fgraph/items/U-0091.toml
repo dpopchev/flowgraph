@@ -66,10 +66,10 @@ created = 2026-12-09 05:34:03+00:00
 [[tasks]]
 id = "T-1269"
 state = "backlog"
-title = "Add the one smoke test and make the guard hold always -> make test starts fgraph as a process once"
-description = "Files: tests/functional/test_smoke_process.py (new: shutil.which(\"fgraph\", path=Path(sys.executable).parent), run as fgraph status in an empty record, asserts status 0), tests/conftest.py (the guard always on, FGRAPH_NO_PROCESS gone, the smoke file exempt), tests/test_conftest_process.py (follows the guard). tests/status/watch/test_pipe.py and tests/mcp/stdio/test_protocol_streams.py start a process by nature (a pipe's flush; fd 0 and fd 1 replaced): whether they stay as named exemptions or the smoke covers them is open (the open finding on U-0091); tests/test_conftest_temporary.py runs python -c pass, not fgraph. Last Task of U-0091."
+title = "Add the one smoke test and make the guard hold always -> make test starts fgraph as a process only in the smoke test and the listed exceptions"
+description = "Files: tests/functional/test_smoke_process.py (new: shutil.which(\"fgraph\", path=Path(sys.executable).parent), run as fgraph status in an empty record, asserts status 0), tests/conftest.py (the guard always on, FGRAPH_NO_PROCESS gone, the smoke file added to the list of exceptions), tests/test_conftest_process.py (follows the guard). tests/test_conftest_temporary.py runs python -c pass, not fgraph. Last Task of U-0091."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_smoke_process.py tests/test_conftest_process.py"
-expected_output = "tests/functional/test_smoke_process.py starts the installed fgraph script once and asserts exit status 0; the guard of tests/conftest.py holds without FGRAPH_NO_PROCESS, the smoke file its one exemption"
+expected_output = "tests/functional/test_smoke_process.py starts the installed fgraph script once and asserts exit status 0; the guard of tests/conftest.py holds without FGRAPH_NO_PROCESS, the smoke file and the list of T-1267 its only exceptions"
 created = 2026-12-09 05:34:06+00:00
 
 [[knowledge]]

@@ -548,8 +548,10 @@ server of the Model Context Protocol: the session starts it, lists its tools
 and calls them; each call is a run of fgraph in the directory it names,
 the checkout of main or the worktree of a work item, and is given what the command
 prints; a refusal comes back as its one line. The server writes nothing itself
-and ends when the session closes its input; the five reads of fgraph mcp are
-status, brief, show, knowledge and about, each given the JSON its command prints
+its reply to initialize gives one sentence of instructions that names the tool context, the
+read a session calls first. The server writes nothing itself
+and ends when the session closes its input; the six reads of fgraph mcp are
+status, brief, show, knowledge, about and context, the five given the JSON its command prints
 with `--format json`; the tool knowledge takes, each as the option of the command,
 kind, about, search, live,
 unreached and mark (standing or open), so a session reads the live standing lines alone with
@@ -2302,7 +2304,8 @@ fgraph knowledge --search budget --kind finding
 # no finding lines holding 'budget' in the record
 ```
 
-`fgraph context` is the one command a SessionStart hook runs. It prints what `fgraph
+`fgraph context` is the one command a SessionStart hook runs, and the tool context of fgraph mcp
+gives the same text, taking directory alone, to a session that runs no such hook (S-0239). It prints what `fgraph
 status` prints, the notes of local/inbox above the Backlog among them (S-0204), then the
 term names of the record: `project:` names the terms of the project and `process:` those
 of the process, each name sorted, with no meaning (`fgraph about TERM` reads it). Then the

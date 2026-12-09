@@ -100,6 +100,11 @@ def test_the_server_is_named_fgraph_with_its_version() -> None:
     assert result(initialize())["serverInfo"] == {"name": "fgraph", "version": VERSION}
 
 
+def test_the_initialize_result_holds_one_sentence_of_instructions_naming_the_tool_context() -> None:
+    text = result(initialize())["instructions"]
+    assert ("tool context" in text, text.endswith("."), ". " not in text) == (True, True, True)
+
+
 @pytest.mark.parametrize(
     "message",
     [

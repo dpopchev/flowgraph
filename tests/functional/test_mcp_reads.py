@@ -125,12 +125,13 @@ def listed(session: Outcome, name: str) -> dict[str, Any]:
     return next((tool for tool in tools if tool.get("name") == name), {})
 
 
-def test_the_five_reads_are_listed_as_tools(session: Outcome) -> None:
+def test_the_six_reads_are_listed_as_tools(session: Outcome) -> None:
     names = [tool.get("name") for tool in result(session, 1).get("tools", [])]
-    reads = {"status", "brief", "show", "knowledge", "about"}
+    reads = {"status", "brief", "show", "knowledge", "about", "context"}
     assert sorted(name for name in names if name in reads) == [
         "about",
         "brief",
+        "context",
         "knowledge",
         "show",
         "status",

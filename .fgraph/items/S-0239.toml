@@ -21,21 +21,27 @@ then = "it answers the text fgraph context prints"
 
 [[tasks]]
 id = "T-1331"
-state = "backlog"
+state = "completed"
 title = "Add the tool context to READ_TOOLS of fgraph mcp -> a session calls context and is answered the text fgraph context prints"
 description = "Changes src/flowgraph/mcp/reads.py (_context(_: ToolArguments) -> [\"context\"]; CONTEXT = Tool(\"context\", a description saying it prints the status, the term names, the standing lines and the open questions of the record under 10000 characters, as fgraph context prints them, ToolArguments, _context); appended to READ_TOOLS), tests/mcp/reads/test_status_tool.py (test_the_reads_are_the_five_tools_in_order becomes six, \"context\" added), tests/functional/test_mcp_context.py (new: initialize, tools/list and a context call on a record with a project term and a live standing line; context listed, the content equals fgraph([\"context\"], record).out, the text holds the project term and the standing line), tests/functional/test_mcp_reads.py (its name and docstring that say five reads say six), docs/agents.md (The tools: mcp__fgraph__context after about), docs/reference.md (near line 546 the five reads of fgraph mcp become six with context, taking directory alone; near line 2305 the fgraph context section says it is also the tool context for a host with no SessionStart hook). No budget argument (S-0239#2). Drafted by drafter sonnet-s0239 on 2026-12-09, red at the parent and green with the sample."
 check = "uv run python -c \"from flowgraph.mcp.reads import READ_TOOLS; assert [t.name for t in READ_TOOLS][-1] == 'context'\" && uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_context.py tests/mcp/reads/test_status_tool.py tests/functional/test_mcp_reads.py"
 expected_output = "tools/list of fgraph mcp holds context as the sixth read, taking directory alone; a call answers one text content equal to the standard output of fgraph context in that directory; docs/agents.md and docs/reference.md list it"
 created = 2026-12-09 20:57:42+00:00
+started = 2026-12-09 21:16:31+00:00
+completed = 2026-12-09 21:18:27+00:00
+commit = "f0e743e1e0b9a4308d120422e9e4ccfbbe7442ce"
 
 [[tasks]]
 id = "T-1332"
-state = "backlog"
+state = "completed"
 title = "Add instructions to the initialize reply of fgraph mcp -> one sentence names the tool context"
 description = "Changes src/flowgraph/mcp/protocol.py (a constant INSTRUCTIONS and the key \"instructions\": INSTRUCTIONS in the initialize result of replied; the module docstring if it lists the keys), tests/mcp/protocol/test_replied.py (add test_the_initialize_result_holds_one_sentence_of_instructions_naming_the_tool_context: result(initialize())[\"instructions\"] holds \"tool context\", ends with \".\" and holds no \". \" inside), docs/reference.md (the initialize paragraph says instructions are given), docs/agents.md (one line that initialize names the tool context). The last Task of S-0239; make check before its commit. Drafted by drafter sonnet-s0239 on 2026-12-09."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/protocol/test_replied.py::test_the_initialize_result_holds_one_sentence_of_instructions_naming_the_tool_context tests/mcp/protocol/test_replied.py"
 expected_output = "The result of initialize of fgraph mcp holds instructions, one sentence that names the tool context, as \"Call the tool context at the start of a session: it answers the status, the terms and the standing lines of the record, as fgraph context prints them.\"; tests/mcp/protocol/test_replied.py pins it; docs/reference.md and docs/agents.md say initialize gives it"
 created = 2026-12-09 20:57:47+00:00
+started = 2026-12-09 21:18:32+00:00
+completed = 2026-12-09 21:23:00+00:00
+commit = "e95f348413381792db1e6f8a14735af03704a542"
 
 [[knowledge]]
 kind = "decision"

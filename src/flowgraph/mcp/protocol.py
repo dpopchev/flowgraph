@@ -26,6 +26,11 @@ from flowgraph.mcp.tools import (
 # The versions of the protocol answered, the newest first.
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 NAME = "fgraph"
+# The one sentence initialize gives a session, naming the tool context it calls first.
+INSTRUCTIONS = (
+    "Call the tool context at the start of a session: it answers the status, the terms and the "
+    "standing lines of the record, as fgraph context prints them."
+)
 PARSE_ERROR = -32700
 INVALID_REQUEST = -32600
 METHOD_NOT_FOUND = -32601
@@ -83,6 +88,7 @@ def replied(
                     "protocolVersion": chosen,
                     "capabilities": {"tools": {}},
                     "serverInfo": {"name": NAME, "version": version},
+                    "instructions": INSTRUCTIONS,
                 },
             )
         case "ping":

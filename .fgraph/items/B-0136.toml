@@ -14,3 +14,12 @@ observed = "in a record that holds no term gate, fgraph add term gate --means x 
 expected = "fgraph add term of a name of the process is refused, naming it a term of the process, or it is taken and says that the term is one of the process and cannot be removed; which of the two is open for the developer"
 steps = "1. in an empty directory: git init -q; fgraph init\n2. fgraph terms (no gate listed)\n3. fgraph add term gate --means x\n4. fgraph terms\n5. fgraph remove gate --reason x\nSeen: step 3 exits 0 with \"added gate\"; step 4 lists gate under process; step 5 exits 2 with \"fgraph: error: gate cannot be removed: it is a term of the process\".\nStep 2 was not run as written: the run was in a record that held three other terms and no gate."
 seen_on = "fgraph 0.41.0 (main at be5b201d), run once on 2026-12-09 by subagent sonnet-s0229, not a second time; first seen on 2026-12-07 on 0.31.0 by a probe of the session of ~/.claude, kept until now as an unknown of S-0229"
+
+[[knowledge]]
+kind = "finding"
+text = "Open for the developer when it is ordered: whether fgraph add term of a name of the process is refused, or taken and told apart as a term of the process that cannot be removed; the expected holds both. A record may be meant to adopt a term of the process by its name: then the add stands and only its answer changes. Also not read: what meaning the term holds after fgraph add term gate --means x, x or the meaning of the process."
+noted = 2026-12-09 16:13:34+00:00
+mark = "open"
+about = [
+    "term",
+]

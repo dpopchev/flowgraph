@@ -14,3 +14,12 @@ filed_during = "B-0122"
 [criterion]
 observed = "src/flowgraph/record/config_refusal.py has no entry for development.test_paths (added by T-1285 of B-0122 at b095c4a7) in _TAKES_BY_KEY, so a blank value is refused with \"it takes a command line\" (found by lane sonnet-b0122 on 2026-12-09, its edit reverted as unnamed by its brief)"
 expected = "the refusal of a blank development.test_paths says it takes paths separated by commas"
+
+[[knowledge]]
+kind = "finding"
+text = "Not proven by the draft of drafter haiku-b0130 on 2026-12-09: the full list of tests the sample edit makes fail. Its clone ran tests/record/config, tests/across and tests/functional/test_config_command.py (594 passed, exit 0) with the edit; the full suite was at about 16% after about 25 minutes, run beside the pytest of the worktree of S-0247, and was not finished. Its own new test was seen red (exit 1, \"it takes a command line\") and green (exit 0). The lane's make check before its last commit settles it."
+noted = 2026-12-09 13:28:09+00:00
+mark = "open"
+about = [
+    "configuration",
+]

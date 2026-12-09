@@ -56,6 +56,16 @@ created = 2026-12-09 20:26:09+00:00
 removed = 2026-12-09 20:34:17+00:00
 reason = "removed by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress): its output is a file under tests/ alone, so by B-0134#3 its check runs before with that file taken from the given commit and cannot show red; it should have been a guard. Re-added as a guard; its commit 3b4a00a3 stands."
 
+[[tasks]]
+id = "T-1325"
+state = "backlog"
+title = "Take the strict mark of the criterion off tests/functional/test_superseded_lines_listed.py -> the criterion test runs plain and green"
+description = "Changes tests/functional/test_superseded_lines_listed.py only: the module mark of the criterion is removed, so the landing gate runs it plain. A guard (B-0134#3: its output is a file under tests/ alone), in place of the removed T-1324, whose commit 3b4a00a3 holds the change."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_superseded_lines_listed.py && ! grep -q xfail tests/functional/test_superseded_lines_listed.py"
+guard = true
+expected_output = "tests/functional/test_superseded_lines_listed.py holds pytestmark = pytest.mark.functional and no expected-failure mark; its 6 cases pass"
+created = 2026-12-09 20:34:21+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Seen once on 2026-12-09 by subagent sonnet-s0229 on fgraph 0.41.0 (main at be5b201d), not run a second time: one more read lists a superseded line as live. In a throwaway record where S-0001#2, a standing line that governs src/freight/shipment.py, is superseded by S-0001#3, fgraph about src/freight/shipment.py with no --through prints S-0001#2 under Governed by, while fgraph about src/freight/shipment.py --through answers \"no live line of the record governs src/freight/shipment.py\". The steps of B-0121 cover the brief and fgraph about of an item, not fgraph about of a file. Open for the developer when B-0121 is ordered: whether this read joins it."

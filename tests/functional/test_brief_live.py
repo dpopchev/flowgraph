@@ -51,7 +51,7 @@ def governed_texts(cwd: Path) -> list[str]:
 def test_the_brief_lists_the_live_line_alone_under_governed_by(tmp_path: Path) -> None:
     out = runs(tmp_path, STORY, TASK, FIRST, SUPERSEDING, BRIEF).out
     governed = out.partition("Governed by\n")[2]
-    assert governed == f"  decision  2026-01-01 UTC  S-0001  {NEW}\n"
+    assert governed == f"  decision  2026-01-01 UTC  S-0001#2  {NEW}\n"
 
 
 def test_the_brief_as_json_holds_the_live_line_alone(tmp_path: Path) -> None:

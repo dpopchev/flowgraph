@@ -89,7 +89,7 @@ The file now says which line governs it, and the status shows the Story complete
 ```sh
 fgraph about hello.sh
 # Governed by
-#   decision  <date>  S-0001  hello.sh prints one line and nothing else
+#   decision  <date>  S-0001#1  hello.sh prints one line and nothing else
 # S-0001  <sha>  Raise the greetings hello.sh prints from none to one
 #   T-0001  <sha>  Add hello.sh, which prints hello
 fgraph status

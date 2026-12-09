@@ -14,7 +14,7 @@ from tests.functional.command import fgraph
 pytestmark = pytest.mark.functional
 
 TEXT = "the package holds no state"
-LINE = f"  decision  2026-01-01 UTC  S-0001  {TEXT}\n"
+LINE = f"  decision  2026-01-01 UTC  S-0001#1  {TEXT}  (standing)\n"
 GOVERNED = f"Governed by\n{LINE}"
 STORY = ["add", "story", "a title", "--given", "a", "--when", "b", "--then", "c"]
 TASK = [

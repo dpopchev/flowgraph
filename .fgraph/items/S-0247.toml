@@ -12,6 +12,11 @@ completed = 2026-12-09 13:54:50+00:00
 agent = "sonnet-s0247"
 commit = "1ea27192"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0247 on 2026-12-09, fgraph installed from main at 1ea27192, one run in a throwaway repository (scratchpad run-s0247): fgraph start S-0001, fgraph start T-0001 in its worktree, fgraph commit T-0001 --message \"feat: work\", fgraph complete T-0001 --commit cf30678d, fgraph land S-0001 --message \"feat: land it\". git log --format=%s of main after the land, newest first: \"fgraph: complete S-0001 in the record\", \"feat: land it\" (the merge), \"fgraph: complete T-0001 of S-0001 in the record\", \"feat: work (S-0001, T-0001)\", \"fgraph: start T-0001 of S-0001 in the record\", \"fgraph: start S-0001 in the record\", \"fgraph: add T-0001 of S-0001 in the record\", \"fgraph: add S-0001 in the record\", \"fgraph: set development.enabled in the record\", \"chore: base\" (a manual commit), \"fgraph: make the record\". Every record commit is typed fgraph:, the Task commit keeps feat:, the merge keeps the caller's message. CONFIRMS."
+on = 2026-12-09 13:56:26+00:00
+
 [criterion]
 given = "a repository on fgraph, where every commit fgraph makes of its own record is typed chore, as \"chore: start T-0369 of B-0129 in the record\""
 when = "a command of fgraph makes a commit that changes only files under .fgraph/, as fgraph start T-0369 in the worktree of a work item"

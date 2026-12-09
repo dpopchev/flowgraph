@@ -16,12 +16,27 @@ hypothesis = "if the tool descriptions of fgraph mcp are a small share of the fi
 
 [[tasks]]
 id = "T-1337"
-state = "backlog"
+state = "removed"
 title = "Measure the tools/list answer of fgraph mcp -> a progress note on Q-0009 with its size and the proposed answer"
 description = "Changes no file of the repository: its output is a progress note on Q-0009 written in its worktree (mcp__fgraph__note, kind progress), and the Task is completed at the commit of that note. The threshold of 3000 tokens is kept as filed (Q-0009#1). Count the tools as main serves them at the start; S-0239, S-0231 and S-0243 add two tools and one argument, said as an estimate beside the figure."
 check = "uv run fgraph show Q-0009 --format json | python3 -c \"import json,sys; sys.exit(0 if json.load(sys.stdin)['progress'] else 1)\""
 expected_output = "a progress note on Q-0009 holding: the command run (initialize, then tools/list, over the stdio of fgraph mcp in a throwaway record), the number of tools, the characters of the JSON of the tools list, of their descriptions alone and of their input schemas alone, an estimate of the tokens (characters / 4, said as an estimate; a tokenizer count where one is at hand without a network key), the three longest tools, the proposed answer yes or no to the hypothesis (under 3000 tokens) and the decision it implies (shorten the descriptions, or not)"
 created = 2026-12-09 21:11:21+00:00
+removed = 2026-12-09 21:47:10+00:00
+reason = "removed by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress): its output is a progress note on the record, so its check, a read of the record, cannot show red before the commit of that note; it should have been a guard. Re-added as a guard, completed at the note's commit 52f7b6bb."
+
+[[tasks]]
+id = "T-1341"
+state = "completed"
+title = "Measure the tools/list answer of fgraph mcp -> a progress note on Q-0009 with its size and the proposed answer"
+description = "Changes no file of the repository: a guard, in place of the removed T-1337, whose progress note was written by lane haiku-q0009 at 52f7b6bb."
+check = "uv run fgraph show Q-0009 --format json | python3 -c \"import json,sys; sys.exit(0 if json.load(sys.stdin)['progress'] else 1)\""
+guard = true
+expected_output = "a progress note on Q-0009 holding the command run over the stdio of fgraph mcp, the number of tools, the characters of the tools array, of the descriptions and of the input schemas, the tokens estimated as characters / 4, the three longest tools, the proposed answer and the decision it implies"
+created = 2026-12-09 21:47:12+00:00
+started = 2026-12-09 21:47:15+00:00
+completed = 2026-12-09 21:47:21+00:00
+commit = "52f7b6bb"
 
 [[knowledge]]
 kind = "decision"
@@ -31,3 +46,7 @@ mark = "standing"
 about = [
     "mcp-server",
 ]
+
+[[progress]]
+text = "T-1337 measurement of the tools/list answer of fgraph mcp (installed fgraph 0.42.0, the server on the PATH, not the worktree .venv). Command: in a throwaway record /tmp/claude-1000/s/917999726438/scratchpad/q0009 (fgraph init, test git identity from the environment), `python3 -I measure/measure.py`, which runs `fgraph mcp` over stdio with the JSON-RPC lines initialize (id 1, protocolVersion 2025-06-18), notifications/initialized, tools/list (id 2), and reads the tools of the answer. Figures: tools 32; chars of the JSON of the tools array 36769 compact (38832 with default separators, ensure_ascii off); chars of the descriptions alone (tool and argument descriptions) 17365; chars of the input schemas alone 30018. Estimated tokens (chars / 4, an estimate, no tokenizer): tools array 9192; descriptions alone 4341; input schemas alone 7504. Three longest tools (total chars, description chars, schema chars): amend 4559 (1240, 3319); add_bug 3007 (876, 2131); add_upkeep 2710 (774, 1936). Hypothesis of Q-0009#1 is the threshold of 3000 tokens: the tools array is about 9200 estimated tokens, above it, and even the descriptions alone (about 4300) are above it. Proposed answer: NO, the descriptions are not under 3000 tokens, so they are shortened. Decision it implies: file an Upkeep to shorten the descriptions and argument descriptions of fgraph mcp, the input schemas being the larger share; the developer orders it before it is filed. Caveats: the 3000 threshold is the coordinator's, as filed; the measured share is of the server answer, not of a whole subagent request; the chars/4 figure is an estimate."
+noted = 2026-12-09 21:46:17+00:00

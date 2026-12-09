@@ -17,6 +17,15 @@ given = "S-0228 landed, so fgraph context calls session_text"
 when = "fgraph context runs on a record"
 then = "it prints what it printed before"
 
+[[tasks]]
+id = "T-1318"
+state = "backlog"
+title = "Add the open-line cases of context_text to session_text tests -> session_text pins the closing count and the stop at the first question that does not fit"
+description = "Changes tests/context/test_session_text.py only: appends the two test functions, one assert each. They move cases 2 (others counted in the closing line when all questions fit) and 4 (a question after one that does not fit is not taken, which also pins the zero-question output) of tests/context/test_context_text.py; the other five cases are dropped as covered by tests of session_text (drafter haiku-u0087, 2026-12-09). Adds tests only; no change to src."
+check = "uv run pytest -q -p no:cacheprovider tests/context/test_session_text.py::test_the_open_lines_all_fit_and_the_closing_line_counts_the_others tests/context/test_session_text.py::test_a_question_after_one_that_does_not_fit_is_not_taken"
+expected_output = "tests/context/test_session_text.py holds test_the_open_lines_all_fit_and_the_closing_line_counts_the_others and test_a_question_after_one_that_does_not_fit_is_not_taken, both passing against the unchanged session_text"
+created = 2026-12-09 20:03:43+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Searched on 2026-12-09 by subagent sonnet-u0087 on fgraph 0.41.0 (main at be5b201d), what the description left inferred: no module of src/ calls context_text. grep -rn context_text src lists its definition at src/flowgraph/context/model.py:38 and its import and __all__ entry in src/flowgraph/context/__init__.py:7 and :18 alone; in tests/ only tests/context/test_context_text.py names it. So the step also takes the re-export out of src/flowgraph/context/__init__.py. Not read: that src/flowgraph/context/read.py calls session_text, which it imports at line 4."

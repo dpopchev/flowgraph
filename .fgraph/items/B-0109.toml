@@ -31,3 +31,13 @@ about = [
 supersedes = [
     "B-0109#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Assumed by the coordinator on 2026-12-09 and proceeded on by the word of the developer (all), not checked: the record can keep one entry per release, by its tag. Checked when B-0109 is drafted, by reading where fgraph show takes tagged yes v0.32.0 from; where the record has no such place, where the entry lives is asked again."
+noted = 2026-12-09 08:10:41+00:00
+mark = "open"
+about = [
+    "delivery",
+    "release",
+]

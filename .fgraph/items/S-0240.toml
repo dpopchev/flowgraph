@@ -28,3 +28,12 @@ noted = 2026-12-09 16:08:11+00:00
 about = [
     "knowledge-line",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-s0240: fgraph show REF (an id holding #) is answered by a new src/flowgraph/about/line.py from the readers of fgraph knowledge, before the archive check of the show branch of src/flowgraph/parser/views.py. Its text is the line as fgraph knowledge prints it -- day, kind, ref, text, (mark), (about TERMS), (governs FILES), (superseded by REF) -- the item read inside its ref, as fgraph knowledge reads it; its JSON is the line of fgraph knowledge --format json (item, noted, kind, ref, text, mark, about, governs, supersedes) with superseded_by, the day being the date of noted. An unknown ref exits 2 naming fgraph knowledge. The tool show of fgraph mcp takes a ref with no change of behavior; its description says so. Complexity low; two Tasks."
+noted = 2026-12-09 23:17:30+00:00
+mark = "standing"
+about = [
+    "knowledge-line",
+]

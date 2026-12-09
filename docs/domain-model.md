@@ -1287,6 +1287,12 @@ a term of the process (S-0216).
   as the id, never as the term.
 - A meaning says something: a blank one is refused naming the part, as the
   blank part of an item is.
+- A term is renamed by `fgraph amend OLD --name NEW`, as `fgraph amend widget --name gadget`: NEW
+  keeps the meaning, the day and the relations of OLD, and in one commit every other term
+  related to OLD, every work item and Feature about it in any state and every knowledge line
+  about it name NEW, and OLD is no term (S-0242). It is refused, exit 2 and nothing written, on
+  a `wi/` branch, for a term of the process old or new, for a NEW the record holds or that is no
+  term name, and while a started or blocked item is about OLD or holds a line about it.
 - One file per term, `terms/gate.toml` in the record, with `name`, `meaning` and
   `added`. It is written beside its path and read back whole before it replaces
   it, and a file that holds no term is refused when read, naming the file.

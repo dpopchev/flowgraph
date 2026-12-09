@@ -47,13 +47,16 @@ commit = "607c62426159fd3a3656eb2f4aaf7cb73cd35a97"
 
 [[tasks]]
 id = "T-1324"
-state = "started"
+state = "blocked"
 title = "Take the strict mark of the criterion off tests/functional/test_superseded_lines_listed.py -> the criterion test runs plain and green"
 description = "Changes tests/functional/test_superseded_lines_listed.py only: the module mark of the criterion is removed, so the landing gate runs it plain. The last Task of B-0121; make check before its commit."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_superseded_lines_listed.py && ! grep -q xfail tests/functional/test_superseded_lines_listed.py"
 expected_output = "tests/functional/test_superseded_lines_listed.py holds pytestmark = pytest.mark.functional and no expected-failure mark; its 6 cases pass"
 created = 2026-12-09 20:26:09+00:00
 started = 2026-12-09 20:28:27+00:00
+since = 2026-12-09 20:33:46+00:00
+reason = "complete refuses: check exits 0 before the first work commit 3b4a00a3; the parent commit 607c6242 still holds the strict xfail mark and the grep for xfail should fail there, so the red probe looks wrong (it may run in the worktree as it is now)"
+waiting_on = "coordinator"
 
 [[knowledge]]
 kind = "finding"

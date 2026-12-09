@@ -5,6 +5,7 @@ description = "Filed during S-0227 from its open finding S-0227#1, the second un
 about = [
     "knowledge-line",
 ]
+complexity = "low"
 created = 2026-12-09 07:18:44+00:00
 filed_during = "S-0227"
 

@@ -57,6 +57,15 @@ since = 2026-12-09 12:55:54+00:00
 reason = "make check lint fails on tests/record/config/test_config_test_paths.py (T-1285 output, closed): E501 on its docstring line 1 (102 > 100) and RUF043 on match=\"development.test_paths\" (needs r\"development\\.test_paths\"). The fix is made in the worktree and make check passes there (7872 passed), but T-1287 does not name that file so fgraph commit refuses it. Needs the brief of T-1287 to name tests/record/config/test_config_test_paths.py; all other T-1287 work is done and uncommitted, T-1287 check green (13 passed)."
 waiting_on = "coordinator"
 
+[[tasks]]
+id = "T-1290"
+state = "backlog"
+title = "Fix the lint of tests/record/config/test_config_test_paths.py -> ruff passes on it"
+description = "Files: tests/record/config/test_config_test_paths.py. The output of T-1285 (b095c4a7) fails ruff: E501 on its docstring (102 > 100) and RUF043 on match=\"development.test_paths\". Added on the word of the developer of 2026-12-09 (lint-task), filed as B-0131. Worked next, before T-1287: T-1287 stays blocked, its files set aside (git stash push -- docs/domain-model.md docs/reference.md src/flowgraph/cli.py src/flowgraph/development/task_red.py src/flowgraph/parser/checks.py tests/development/task_red/test_task_red.py tests/functional/test_complete_red_edited_tests.py, the untracked one with --include-untracked) while this Task commits tests/record/config/test_config_test_paths.py alone; then restored, T-1287 unblocked and committed. The fix is the one already in the worktree. Out of bounds: every other file."
+check = "uv run ruff check tests/record/config/test_config_test_paths.py && uv run ruff format --check tests/record/config/test_config_test_paths.py && uv run pytest -q -p no:cacheprovider tests/record/config/test_config_test_paths.py"
+expected_output = "committed: tests/record/config/test_config_test_paths.py passes ruff check and ruff format --check (its docstring line within 100, match=r\"development\\.test_paths\"); its tests still pass"
+created = 2026-12-09 13:03:07+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open for the developer when it is ordered, the three ways the lane left in its expected, taken out of it on 2026-12-09 on the word of the developer (all): the red proof runs the tests of the commit on the source of the parent; or a commit of the tests alone counts as the first work commit; or the Task names a new test node in its check."

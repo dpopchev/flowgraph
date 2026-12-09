@@ -15,7 +15,7 @@ class Kind:
     noun: str
     article: str
     prefix: str
-    takes: type[Criterion] = Scenario
+    takes: tuple[type[Criterion], ...] = (Scenario,)
 
 
 @dataclass(frozen=True)
@@ -51,17 +51,17 @@ class WorkItemIdError(ValueError):
     """A number or a text that is no id of the kind asked for."""
 
 
-def make_kind(noun: str, article: str, prefix: str, takes: type[Criterion] = Scenario) -> Kind:
+def make_kind(noun: str, article: str, prefix: str, *takes: type[Criterion]) -> Kind:
     """The kind of work item of that noun, written with that article and prefix.
 
-    It takes a Given / When / Then unless another form of criterion is named. Raises KindError
+    It takes a Given / When / Then unless the forms it takes are named. Raises KindError
     when the noun is blank or the prefix is not capital letters.
     """
     if not noun.strip():
         raise KindError("a kind names its noun")
     if re.fullmatch(r"[A-Z]+", prefix) is None:
         raise KindError(f"{prefix!r} is no prefix: it is capital letters")
-    return Kind(noun, article, prefix, takes)
+    return Kind(noun, article, prefix, takes or (Scenario,))
 
 
 def make_work_item_id(kind: Kind, number: int) -> WorkItemId:

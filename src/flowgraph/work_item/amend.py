@@ -15,9 +15,11 @@ from flowgraph.criterion import (
     Criterion,
     Defect,
     Hypothesis,
+    Reproduced,
     Scenario,
     make_defect,
     make_hypothesis,
+    make_reproduced,
     make_scenario,
     said,
 )
@@ -80,10 +82,10 @@ CheckRealizes = Callable[[Parent, Realizes], None]
 
 
 # The parts of an amendment that belong to each form of criterion a work item in Backlog states.
-PARTS: Mapping[type[Criterion], tuple[str, ...]] = {
-    Scenario: ("given", "when", "then"),
-    Defect: ("observed", "expected"),
-    Hypothesis: ("hypothesis",),
+PARTS: Mapping[tuple[type[Criterion], ...], tuple[str, ...]] = {
+    (Scenario,): ("given", "when", "then"),
+    (Defect, Reproduced): ("observed", "expected"),
+    (Hypothesis,): ("hypothesis",),
 }
 
 
@@ -130,6 +132,13 @@ def _amended_criterion(named: str, was: Criterion, amendment: Amendment) -> Crit
         case Defect():
             return make_defect(
                 _kept(amendment.observed, was.observed), _kept(amendment.expected, was.expected)
+            )
+        case Reproduced():
+            return make_reproduced(
+                _kept(amendment.observed, was.observed),
+                _kept(amendment.expected, was.expected),
+                was.steps,
+                was.seen_on,
             )
         case Hypothesis():
             return make_hypothesis(_kept(amendment.hypothesis, was.question))

@@ -24,6 +24,17 @@ class Defect:
 
 
 @dataclass(frozen=True)
+class Reproduced:
+    """The criterion of a Bug filed with its steps: observed, expected, the steps that reproduce
+    it and what it was seen on."""
+
+    observed: str
+    expected: str
+    steps: str
+    seen_on: str
+
+
+@dataclass(frozen=True)
 class Hypothesis:
     """The one criterion of a Spike: a question to answer."""
 
@@ -71,15 +82,16 @@ class Answer:
 
 
 # The criterion of a work item: the one its kind takes, a hypothesis answered once completed.
-Criterion = Scenario | Defect | Hypothesis | Answer
+Criterion = Scenario | Defect | Reproduced | Hypothesis | Answer
 
 # The criterion of a work item not completed: the one its kind takes, never yet answered.
-OpenCriterion = Scenario | Defect | Hypothesis
+OpenCriterion = Scenario | Defect | Reproduced | Hypothesis
 
 # What a criterion of each form states, as a refusal words it.
 STATES: Mapping[type[Criterion], str] = {
     Scenario: "a Given / When / Then",
     Defect: "what is observed and expected",
+    Reproduced: "what is observed and expected, its steps and what it was seen on",
     Hypothesis: "a hypothesis",
     Answer: "a hypothesis and its decision",
 }
@@ -151,6 +163,19 @@ def make_defect(observed: str, expected: str) -> Defect:
     return Defect(said("observed", observed), said("expected", expected))
 
 
+def make_reproduced(observed: str, expected: str, steps: str, seen_on: str) -> Reproduced:
+    """The criterion of a Bug filed with its steps.
+
+    Raises EmptyPartError naming the first part that is blank.
+    """
+    return Reproduced(
+        said("observed", observed),
+        said("expected", expected),
+        said("steps", steps),
+        said("seen_on", seen_on),
+    )
+
+
 def make_hypothesis(question: str) -> Hypothesis:
     """The criterion of a Spike; raises EmptyPartError when the question is blank."""
     return Hypothesis(said("hypothesis", question))
@@ -192,7 +217,7 @@ def settled(criterion: Criterion, decision: Decision | None, named: str) -> Crit
             if isinstance(decision.answer, NoReply):
                 raise DecisionError(f"{named} is completed with its answer: yes or no")
             return Answer(criterion.question, text, decision.answer)
-        case Scenario() | Defect() | Answer():
+        case Scenario() | Defect() | Reproduced() | Answer():
             if decision is not None:
                 raise DecisionError(
                     f"{named} takes no decision: only a Spike is completed with one"
@@ -209,6 +234,13 @@ def criterion_parts(criterion: Criterion) -> dict[str, str]:
             return {"given": criterion.given, "when": criterion.when, "then": criterion.then}
         case Defect():
             return {"observed": criterion.observed, "expected": criterion.expected}
+        case Reproduced():
+            return {
+                "observed": criterion.observed,
+                "expected": criterion.expected,
+                "steps": criterion.steps,
+                "seen_on": criterion.seen_on,
+            }
         case Hypothesis():
             return {"hypothesis": criterion.question}
         case Answer():

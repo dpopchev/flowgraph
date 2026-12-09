@@ -61,7 +61,7 @@ def test_a_defect_with_a_blank_part_is_refused_naming_it(
 
 @pytest.mark.model
 def test_a_kind_takes_a_given_when_then_unless_it_names_another_criterion() -> None:
-    assert (CHORE.takes, FAULT.takes) == (Scenario, Defect)
+    assert (CHORE.takes, FAULT.takes) == ((Scenario,), (Defect,))
 
 
 @pytest.mark.model

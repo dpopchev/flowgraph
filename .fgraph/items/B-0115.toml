@@ -18,3 +18,15 @@ kind = "finding"
 text = "Open for the developer when it is ordered: whether an open line that names a file in its governs is a rule that fgraph about FILE --through lists under Governed by, and whether fgraph about FILE without --through and fgraph brief list it too. The expected as written takes the answer as no. Read in the code by subagent sonnet-backlog on 2026-12-09, not run and not checked by the coordinator: about/through.py and brief/read.py call live_entries with no filter of the mark, about/several.py passes the mark standing, so the three reads differ."
 noted = 2026-12-09 07:18:03+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer decided (all): an open line that names a file in its governs is not a rule. fgraph about FILE --through, fgraph about FILE with no --through and fgraph brief each list under Governed by the live standing lines alone. The expected names --through alone and is not reworded here: whether the other two reads list an open line today is read in the code and not run (B-0115#1), and is seen at the reproduction."
+noted = 2026-12-09 08:10:32+00:00
+about = [
+    "knowledge-line",
+    "mark",
+]
+supersedes = [
+    "B-0115#1",
+]

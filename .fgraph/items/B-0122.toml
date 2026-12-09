@@ -62,3 +62,13 @@ about = [
 supersedes = [
     "B-0122#4",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer agreed the plan drafted by subagent sonnet-b0122 (go-commit): three Tasks (the key development.test_paths, default \"tests/\"; the step checked_out_with_tests of the work tree; the red proof on it), complexity medium. The red proof takes the files under development.test_paths from the commit given to fgraph complete (the Task's commit), every other file from the parent of the Task's first work commit; not taken: the tests of the first work commit. The functional test with test_paths = \"spec/\" is dropped: it fails on the old code too. When B-0122 lands, F-0040#6 is superseded by a standing line saying what the red proof checks out."
+noted = 2026-12-09 12:44:14+00:00
+mark = "standing"
+about = [
+    "task",
+    "check",
+]

@@ -157,9 +157,9 @@ def test_a_branch_no_work_item_owns_saves_the_settings() -> None:
     assert saved == [SETTINGS]
 
 
-def held_terms(names: list[str], saved: list[Term]) -> Store:
-    """A store whose record holds those term names and that notes the terms it saves."""
-    terms = TermStore(never, saved.append, lambda: names)
+def held_terms(names: list[str], saved: list[Term], held: Term = GATE) -> Store:
+    """A store whose record holds those term names, one of them held, and notes the saves."""
+    terms = TermStore(lambda _: held, saved.append, lambda: names)
     return replace(store([]), terms=terms)
 
 
@@ -169,6 +169,15 @@ def test_a_term_the_record_holds_is_refused_as_related_naming_the_owner_of_the_b
         match=rf"^gate is not related here: the branch {BRANCH} writes S-0001 alone$",
     ):
         within(held_terms(["gate"], []), lambda: SCOPE, never).terms.save_term(GATE)
+
+
+def test_a_term_the_record_holds_with_another_meaning_is_refused_as_amended() -> None:
+    held = make_term("gate", "another check", CREATED)
+    with pytest.raises(
+        OutOfScopeError,
+        match=rf"^gate is not amended here: the branch {BRANCH} writes S-0001 alone$",
+    ):
+        within(held_terms(["gate"], [], held), lambda: SCOPE, never).terms.save_term(GATE)
 
 
 def test_a_term_the_record_holds_none_of_is_refused_as_added_naming_the_owner_of_the_branch() -> (

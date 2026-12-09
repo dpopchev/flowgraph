@@ -47,3 +47,15 @@ mark = "open"
 about = [
     "mcp-server",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "In place of B-0118#4, from the draft of drafter sonnet-b0118 of 2026-12-09, three Tasks, not yet agreed by the developer. Tried in a clone: the sample edits of T1 and T2 passed make check to the end (7935 passed in 95 s); the earlier 120 s limit was the time limit alone. Not made: the one sentence of T3 in docs/domain-model.md near line 1525 (the drafter's edit did not match the page and was not retried), so no run covered an edited page. Not covered: the adapter installed_version() of src/flowgraph/mcp/stdio.py has no test of its own; the steps 1-6 of the Bug (a real upgrade under a running server) were not run; the refused-record case of B-0118#3 is tested with an item file that is not valid TOML, not with a form an older fgraph does not know. Limit: the fix speaks only in servers started from code that holds it; a running 0.41.0 server stays silent. Complexity proposed by the drafter: low."
+noted = 2026-12-09 16:25:47+00:00
+mark = "open"
+about = [
+    "mcp-server",
+]
+supersedes = [
+    "B-0118#4",
+]

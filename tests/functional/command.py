@@ -33,7 +33,7 @@ class Outcome:
 
 
 def red_fails(command: str, directory: Path) -> int:
-    """The red runner a functional test is given: the check failed there, so the complete goes on."""
+    """The red runner a functional test is given: its check failed, so the complete goes on."""
     return 1
 
 
@@ -76,7 +76,12 @@ def fgraph(
         (cwd / ".fgraph").mkdir(exist_ok=True)
     out: list[str] = []
     err: list[str] = []
-    given: Effects = {"open_store": open_files, "open_git": lambda _: None, "now": lambda: at, "run_red": red_fails}
+    given: Effects = {
+        "open_store": open_files,
+        "open_git": lambda _: None,
+        "now": lambda: at,
+        "run_red": red_fails,
+    }
     given.update(effects)
     try:
         status = run(argv, cwd, is_dir, out.append, err.append, **given)
@@ -97,7 +102,12 @@ def mcp_session(
     the time at, each effect replaced by the one of that name when one is given; the lines end
     as stdin does. The outcome holds status 0, the replies written, one a line, and no error.
     """
-    given: Effects = {"open_store": open_files, "open_git": lambda _: None, "now": lambda: at, "run_red": red_fails}
+    given: Effects = {
+        "open_store": open_files,
+        "open_git": lambda _: None,
+        "now": lambda: at,
+        "run_red": red_fails,
+    }
     given.update(effects)
     fgraph = partial(run, is_dir=Path.is_dir, **given)
     out: list[str] = []

@@ -32,3 +32,12 @@ description = "Changes docs/domain-model.md only, three passages at 8ad6cd86: li
 check = "! tr -s '\\n ' ' ' < docs/domain-model.md | grep -q -e 'directory above the path written with a trailing slash' -e 'directory named with a trailing slash is in' -e 'is a directory above it written with a trailing slash' && grep -q 'two segments' docs/domain-model.md"
 expected_output = "docs/domain-model.md says at each of the three passages (governed path near line 1123, brief scope near 1217, named file near 2748) that a directory of two segments or more with a trailing slash names its files; the three old phrasings are gone"
 created = 2026-12-09 20:09:26+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress): the four Tasks drafted by drafter haiku-b0096 are filed as two, one per file (docs/reference.md, docs/domain-model.md), each check the drafter's seen failing before and passing after; complexity low. Out of scope as other rules: governs_path at docs/domain-model.md near 1014 and the gitignore lines near docs/reference.md:4036 and docs/domain-model.md:4339. The criterion is proved by the step 1 read of the item and the rule run of its steps 2 and 3."
+noted = 2026-12-09 20:09:31+00:00
+mark = "standing"
+about = [
+    "task",
+]

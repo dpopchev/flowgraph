@@ -13,6 +13,11 @@ completed = 2026-12-09 14:43:30+00:00
 agent = "sonnet-s0248"
 commit = "353376ed"
 
+[verified]
+answer = "yes"
+text = "Yes on the word of the developer of 2026-12-09 (yes), the When run with the title positional: run by runner haiku-s0248 on 2026-12-09 with fgraph 0.40.0 installed from the landing at 353376ed, each run in a fresh throwaway record. Run 1, the When as written: fgraph add bug --title T --observed O --expected E --steps \"fgraph init; fgraph show X-1\" --seen-on \"fgraph 0.37.0\" exited 2, \"fgraph: error: unrecognized arguments: --title\"; fgraph add bug takes the title as a positional argument and has no --title, a slip of the coordinator in the criterion, so the When as written cannot be run. Run 2: fgraph add bug \"T\" --observed O --expected E --steps \"fgraph init; fgraph show X-1\" --seen-on \"fgraph 0.37.0\" exited 0, \"added B-0001\"; fgraph show B-0001 exited 0 and printed \"  observed     O\", \"  expected     E\", \"  steps        fgraph init; fgraph show X-1\", \"  seen on      fgraph 0.37.0\" (show.out re-read by the coordinator); fgraph show B-0001 --format json exited 0, its criterion holding \"steps\": \"fgraph init; fgraph show X-1\" and \"seen_on\": \"fgraph 0.37.0\". Beside them: the same add with --steps left out exited 2, \"fgraph add bug: error: the following arguments are required: --steps\"."
+on = 2026-12-09 14:47:41+00:00
+
 [criterion]
 given = "a record of fgraph with no Bug"
 when = "fgraph add bug --title T --observed O --expected E --steps \"fgraph init; fgraph show X-1\" --seen-on \"fgraph 0.37.0\", then fgraph show B-0001"

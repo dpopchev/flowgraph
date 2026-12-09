@@ -8,7 +8,7 @@ written. A line that governs a folder governs every path under it (governs_path)
 from collections.abc import Collection, Sequence
 from pathlib import Path
 
-from flowgraph.across.knowledge_list import KnowledgeEntry, collected, newest_first
+from flowgraph.across.knowledge_list import KnowledgeEntry, collected, newest_first, settled
 from flowgraph.criterion import said
 from flowgraph.development.commit import OpenGit, WorkTree
 from flowgraph.knowledge import mark_text, utc_day
@@ -59,13 +59,18 @@ def governed_by(entry: KnowledgeEntry, names: Collection[str | None]) -> bool:
     return any(governs_path(each, name) for each in entry.governs for name in names if name)
 
 
-def governing(text: str, directory: Path, store: Store, open_git: OpenGit) -> list[KnowledgeEntry]:
+def governing(
+    text: str, directory: Path, store: Store, open_git: OpenGit, *, settled_only: bool = False
+) -> list[KnowledgeEntry]:
     """The lines that govern the path the text names, as given or from the top, newest first.
 
-    A line that governs a folder governs every path under it.
+    A line that governs a folder governs every path under it. With settled_only the live lines
+    that are not open alone (B-0115#4); otherwise every line, so a file only an open line names
+    is still known as a file.
     """
     named = {text, placed(text, directory, open_git(directory))}
-    return [entry for entry in newest_first(collected(store), None) if governed_by(entry, named)]
+    lines = settled(collected(store)) if settled_only else collected(store)
+    return [entry for entry in newest_first(lines, None) if governed_by(entry, named)]
 
 
 def governed_text(entries: Sequence[KnowledgeEntry]) -> str:

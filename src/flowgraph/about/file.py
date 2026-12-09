@@ -54,7 +54,7 @@ def file_links(text: str, directory: Path, store: Store, open_git: OpenGit) -> F
     when no line governs it.
     """
     work_tree = open_git(directory)
-    governed = governing(text, directory, store, open_git)
+    governed = governing(text, directory, store, open_git, settled_only=True)
     file = placed(text, directory, work_tree)
     if work_tree is None or file is None:
         if governed:

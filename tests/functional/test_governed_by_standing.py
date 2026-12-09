@@ -48,3 +48,7 @@ def governed_by(out: str) -> str:
 
 def test_about_file_through_lists_the_live_standing_lines_alone(record: Path) -> None:
     assert governed_by(fgraph(["about", "src/a.py", "--through"], record).out) == LIVE
+
+
+def test_about_file_lists_the_live_standing_lines_alone(record: Path) -> None:
+    assert governed_by(fgraph(["about", "src/a.py"], record).out) == LIVE

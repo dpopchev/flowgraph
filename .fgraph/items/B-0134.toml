@@ -31,3 +31,12 @@ description = "Changes src/flowgraph/development/task_red.py (in check_task_red,
 check = "uv run pytest -q tests/development/task_red/test_task_red.py -k falls_back"
 expected_output = "check_task_red runs the red proof at the parent of the commit given when no commit on the branch cites the Task, the files under development.test_paths taken from the commit given, and raises TaskCheckError when the check exits 0 there; unit tests whose names hold falls_back show the refusal and the proof taken when the check fails"
 created = 2026-12-09 15:05:00+00:00
+
+[[tasks]]
+id = "T-1306"
+state = "backlog"
+title = "Replace the functional test of a plain-git commit in tests/functional/test_complete_red_proof.py -> fgraph complete exits 2 at a commit not citing the Task whose check held, 0 where it failed"
+description = "Changes tests/functional/test_complete_red_proof.py only: test_a_work_commit_citing_no_task_runs_no_red_proof, which fails after T2, is replaced by the two plain_git tests of the same set-up, and the module docstring (\"Before is the parent of the first commit on the branch whose subject cites the Task\") gains the fallback."
+check = "uv run pytest -q tests/functional/test_complete_red_proof.py -k plain_git"
+expected_output = "tests/functional/test_complete_red_proof.py holds test_a_plain_git_commit_whose_check_held_is_refused (exit 2 and the refusal line) and test_a_plain_git_commit_whose_check_failed_completes (check test -f work.txt, exit 0) in place of test_a_work_commit_citing_no_task_runs_no_red_proof; its module docstring says before is the parent of the commit given when no commit cites the Task"
+created = 2026-12-09 15:05:02+00:00

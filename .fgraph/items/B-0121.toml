@@ -1,0 +1,16 @@
+id = "B-0121"
+state = "backlog"
+title = "fgraph brief and fgraph about mark a line of the Feature that a later line replaced as replaced, not as live"
+about = [
+    "knowledge-line",
+    "brief",
+]
+created = 2026-12-09 04:39:02+00:00
+depends_on = [
+    "S-0227",
+]
+filed_during = "S-0227"
+
+[criterion]
+observed = "fgraph brief lists the knowledge lines of the Feature of a work item, and fgraph about lists the lines of an item, with no word that a later line superseded one: a replaced line of the Feature reads as live (found by drafter sonnet-s0227 while drafting S-0227 on 2026-12-08; not reproduced on a record yet)"
+expected = "a line that a later line superseded is listed with (superseded by REF) in the text, and its superseded_by in the JSON, as fgraph show lists it"

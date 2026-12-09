@@ -163,3 +163,8 @@ task = "T-1245"
 text = "red: exit 4 (at 5d74381a the test test_a_knowledge_line_lists_its_ref is absent, pytest finds no test)"
 noted = 2026-12-09 05:42:22+00:00
 task = "T-1270"
+
+[[progress]]
+text = "red: exit 4 (at 45f107c6 the test is absent, the first pytest command finds no test)"
+noted = 2026-12-09 06:00:19+00:00
+task = "T-1271"

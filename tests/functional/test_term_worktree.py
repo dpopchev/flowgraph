@@ -124,3 +124,23 @@ class TestATermRelatedOnTheBranchOfAWorkItem:
     def test_writes_no_relation(self, refused: Outcome, tmp_path: Path) -> None:
         gate = tmp_path / "project" / ".fgraph" / "terms" / "gate.toml"
         assert "lane" not in gate.read_text(encoding="utf-8")
+
+
+class TestARelationTakenBackOnTheBranchOfAWorkItem:
+    @pytest.fixture
+    def refused(self, checkout: Path, tmp_path: Path, repo: FakeGit) -> Outcome:
+        fgraph(RELATE, checkout, repo)
+        terms = Path(".fgraph") / "terms"
+        for name in ("gate", "lane"):
+            (tmp_path / WORKTREE / terms / f"{name}.toml").write_text(
+                (checkout / terms / f"{name}.toml").read_text(encoding="utf-8"), encoding="utf-8"
+            )
+        return fgraph([*RELATE, "--remove"], tmp_path / WORKTREE, repo)
+
+    def test_exits_with_two(self, refused: Outcome) -> None:
+        assert refused.status == 2
+
+    def test_names_the_work_item_the_branch_owns(self, refused: Outcome) -> None:
+        assert refused.err.endswith(
+            f"fgraph: error: gate is not related here: the branch {BRANCH} writes S-0001 alone\n"
+        )

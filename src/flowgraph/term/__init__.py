@@ -19,6 +19,7 @@ from flowgraph.term.model import (
     read_term_names,
     relate,
     term_file,
+    unrelate,
     write_term,
 )
 
@@ -36,5 +37,6 @@ __all__ = [
     "read_term_names",
     "relate",
     "term_file",
+    "unrelate",
     "write_term",
 ]

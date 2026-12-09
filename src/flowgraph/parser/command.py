@@ -91,7 +91,7 @@ def _written(
         case "add" if args.kind == "term":
             return add_term_item(args.name, args.means, store, now)
         case "relate":
-            return relate_term_item(args.first, args.kind, args.second, store)
+            return relate_term_item(args.first, args.kind, args.second, store, args.remove)
         case "add" if args.kind == "feature":
             about = about_asked(args.about, store) or ()
             return add_feature_item(args.title, args.criterion, args.description, store, now, about)

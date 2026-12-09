@@ -19,7 +19,7 @@ from flowgraph.item.commands import Written
 from flowgraph.store.queue import make_queue
 from flowgraph.store.store import Store, TermStore
 from flowgraph.story import make_story_id
-from flowgraph.term import Term, TermError, TermNotFoundError, make_term, relate
+from flowgraph.term import Term, TermError, TermNotFoundError, make_term, relate, unrelate
 
 ADDED = datetime(2026, 1, 1, tzinfo=UTC)
 GATE = make_term("gate", "a check every deliverable passes", ADDED)
@@ -260,3 +260,22 @@ def test_a_term_is_shown_with_its_kinds_and_its_parts_read_from_the_others() -> 
         "  kinds  work-item",
         "  parts  gate",
     ]
+
+
+@pytest.mark.command
+def test_a_relation_taken_back_says_it_and_saves_the_first_without_it() -> None:
+    saved: list[Term] = []
+    held = [relate(GATE, "part-of", "lane"), LANE]
+    said = relate_term_item("gate", "part-of", "lane", store(held, saved), remove=True)
+    assert (said, saved) == (
+        Written("unrelated gate part-of lane\n", "chore: unrelate gate in the record"),
+        [unrelate(relate(GATE, "part-of", "lane"), "part-of", "lane")],
+    )
+
+
+@pytest.mark.command
+def test_a_relation_not_held_taken_back_is_refused_and_saves_nothing() -> None:
+    saved: list[Term] = []
+    with pytest.raises(TermError, match=re.escape("gate is not part-of lane")):
+        relate_term_item("gate", "part-of", "lane", store([GATE, LANE], saved), remove=True)
+    assert saved == []

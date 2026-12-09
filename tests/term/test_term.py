@@ -6,7 +6,7 @@ from datetime import UTC, datetime
 import pytest
 
 from flowgraph.criterion import EmptyPartError
-from flowgraph.term import KINDS, Term, TermError, make_term, relate
+from flowgraph.term import KINDS, Term, TermError, make_term, relate, unrelate
 
 pytestmark = pytest.mark.model
 
@@ -95,3 +95,13 @@ def test_a_relation_kept_already_is_refused() -> None:
     gate = relate(make_term("gate", MEANING, ADDED), "part-of", "lane")
     with pytest.raises(TermError, match=re.escape("gate is part-of lane already")):
         relate(gate, "part-of", "lane")
+
+
+def test_a_relation_taken_back_leaves_the_term_without_it() -> None:
+    gate = relate(make_term("gate", MEANING, ADDED), "part-of", "lane")
+    assert unrelate(gate, "part-of", "lane") == make_term("gate", MEANING, ADDED)
+
+
+def test_a_relation_not_held_is_refused_when_taken_back() -> None:
+    with pytest.raises(TermError, match=re.escape("gate is not part-of lane")):
+        unrelate(make_term("gate", MEANING, ADDED), "part-of", "lane")

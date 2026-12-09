@@ -16,7 +16,7 @@ from flowgraph.parent import parse_feature_id
 from flowgraph.record import Now
 from flowgraph.relation import Standing, closes_cycle
 from flowgraph.store.store import KINDS, Store
-from flowgraph.term.model import Term, TermError, make_term, named_by, relate
+from flowgraph.term.model import Term, TermError, make_term, named_by, relate, unrelate
 from flowgraph.term.process import TermOf, term_of
 from flowgraph.work_item import parse_work_item_id
 
@@ -42,15 +42,20 @@ def add_term_item(name: str, meaning: str, store: Store, now: Now) -> Written:
     return Written(f"added {name}\n", MESSAGE.format(f"add term {name}"))
 
 
-def relate_term_item(first: str, kind: str, second: str, store: Store) -> Written:
-    """Relate the first term to the second by that kind; what the write says.
+def relate_term_item(
+    first: str, kind: str, second: str, store: Store, remove: bool = False
+) -> Written:
+    """Relate the first term to the second by that kind, or take that relation back; what it says.
 
     Raises TermNotFoundError for a term the record holds none of, TermError for a kind outside
-    the set, a term related to itself, a relation kept already and a relation that would close a
-    cycle of its kind; nothing is saved then.
+    the set, a term related to itself, a relation kept already, a relation to take back that is
+    not held and a relation that would close a cycle of its kind; nothing is saved then.
     """
     term = store.terms.load_term(first)
     store.terms.load_term(second)
+    if remove:
+        store.terms.save_term(unrelate(term, kind, second))
+        return Written(f"unrelated {first} {kind} {second}\n", MESSAGE.format(f"unrelate {first}"))
     related = relate(term, kind, second)
     names = store.terms.find_term_names()
     held = {name: store.terms.load_term(name) for name in names}

@@ -2,9 +2,9 @@
 
 Each is the command of its name run in the directory the call names (the decision of S-0187,
 2026-11-30). A term itself is written by the add of a term (src/flowgraph/mcp/adds.py, S-0185).
-the tool terms gives the JSON list fgraph terms --format json prints; a relation is written on
-main alone, and fgraph refuses one on the branch of a work item, which the call gives back as a
-tool error.
+the tool terms gives the JSON list fgraph terms --format json prints; a relation is written, or
+with remove taken back, on main alone, and fgraph refuses one on the branch of a work item, which
+the call gives back as a tool error.
 """
 
 from pydantic import Field
@@ -19,6 +19,7 @@ class RelateArguments(ToolArguments):
     first: str = Field(description="the term that is a kind or a part")
     kind: str = Field(description=f"the kind of relation: {' or '.join(KINDS)}")
     second: str = Field(description="the term it is a kind of or part of")
+    remove: bool = Field(default=False, description="take the relation back; both terms stand")
 
 
 class TermsArguments(ToolArguments):
@@ -37,7 +38,8 @@ def _terms(given: TermsArguments) -> list[str]:
 
 
 def _relate(given: RelateArguments) -> list[str]:
-    return ["relate", "--", given.first, given.kind, given.second]
+    flag = ["--remove"] if given.remove else []
+    return ["relate", *flag, "--", given.first, given.kind, given.second]
 
 
 TERM_TOOLS = (
@@ -50,7 +52,8 @@ TERM_TOOLS = (
     ),
     Tool(
         "relate",
-        "Relate a term to another: is-a or part-of; it answers with the line fgraph relate prints",
+        "Relate a term to another: is-a or part-of, or with remove take that relation back; "
+        "it answers with the line fgraph relate prints",
         RelateArguments,
         _relate,
     ),

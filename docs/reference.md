@@ -51,6 +51,10 @@ fgraph show lane            # lane, with the line: parts  gate
 `fgraph relate gate is-a check` shows `is a  check` under `gate` and `kinds  gate`
 under `check`. Like `fgraph add term`, it is written on `main` alone.
 
+A relation is taken back with `fgraph relate gate is-a check --remove`: it prints `unrelated gate
+is-a check`, `show` lists it no more and both terms stand. It is refused, exit 2 and nothing
+written, when `gate` holds no such relation (`gate is not is-a check`), and on a `wi/` branch.
+
 The meaning of a term is changed in place with `fgraph amend` and `--means`:
 
 ```sh
@@ -596,7 +600,7 @@ version, or the one it is given, goal prints the /goal line of a Feature, config
 configuration and config_set sets one key, each called on main.
 config_set refuses development.approver, development.gate, delivery.push, delivery.bump and delivery.install, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
 An agent reads and relates the terms of the record through the tools terms and relate: terms gives
-the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, on main
+the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, or with remove takes that relation back, on main
 alone; a term itself is added with the tool add_term, and its meaning is changed in place with the tool amend, which takes means on a term as fgraph amend TERM --means does. The tool terms takes names, a list of text that is empty by default: with names it answers the JSON of only those terms, as fgraph terms --format json NAME... prints it, and a name that is no term is a tool error.
 
 ```sh

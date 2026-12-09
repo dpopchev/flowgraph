@@ -158,6 +158,9 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
     relate.add_argument("first", metavar="TERM", help="the term that is a kind or a part")
     relate.add_argument("kind", metavar="KIND", help=f"the kind of relation: {' or '.join(KINDS)}")
     relate.add_argument("second", metavar="TERM", help="the term it is a kind of or part of")
+    relate.add_argument(
+        "--remove", action="store_true", help="take the relation back; both terms stand"
+    )
     reorder = new_command(
         commands, "reorder", "put a work item or a Feature of the Backlog before another"
     )

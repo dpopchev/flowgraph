@@ -75,3 +75,34 @@ def test_a_relation_that_closes_a_cycle_exits_with_two_and_writes_nothing(terms:
         2,
         False,
     )
+
+
+class TestARelationTakenBack:
+    @pytest.fixture
+    def taken(self, terms: Path) -> Outcome:
+        fgraph(["relate", "gate", "is-a", "lane"], terms)
+        return fgraph(["relate", "gate", "is-a", "lane", "--remove"], terms)
+
+    def test_exits_with_zero_and_says_it(self, taken: Outcome) -> None:
+        assert (taken.status, taken.out) == (0, "unrelated gate is-a lane\n")
+
+    def test_show_lists_the_relation_no_more_and_both_terms_stand(
+        self, taken: Outcome, terms: Path
+    ) -> None:
+        shown = (fgraph(["show", "gate"], terms), fgraph(["show", "lane"], terms))
+        assert (
+            "is a" in shown[0].out or "kinds" in shown[1].out,
+            shown[0].status,
+            shown[1].status,
+        ) == (False, 0, 0)
+
+
+def test_a_relation_not_held_taken_back_exits_with_two_and_writes_nothing(terms: Path) -> None:
+    kept = (terms / ".fgraph" / "terms" / "gate.toml").read_text(encoding="utf-8")
+    refused = fgraph(["relate", "gate", "is-a", "lane", "--remove"], terms)
+    now = (terms / ".fgraph" / "terms" / "gate.toml").read_text(encoding="utf-8")
+    assert (refused.status, refused.err.splitlines()[-1], now) == (
+        2,
+        "fgraph: error: gate is not is-a lane",
+        kept,
+    )

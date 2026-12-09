@@ -17,3 +17,15 @@ kind = "finding"
 text = "Open for the developer when it is ordered, the three ways the lane left in its expected, taken out of it on 2026-12-09 on the word of the developer (all): the red proof runs the tests of the commit on the source of the parent; or a commit of the tests alone counts as the first work commit; or the Task names a new test node in its check."
 noted = 2026-12-09 07:17:54+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer decided (all): the red proof of fgraph complete runs the check with the tests of the Task's commit on the source of its parent. Not taken: a commit of the tests alone as the first work commit, which leaves on the branch a commit whose check fails; and a new test node named in the check, which does not serve a Task that edits the expected text of existing tests, as T-1245 of S-0227 did."
+noted = 2026-12-09 08:10:35+00:00
+about = [
+    "task",
+    "check",
+]
+supersedes = [
+    "B-0122#1",
+]

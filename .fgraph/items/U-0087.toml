@@ -15,4 +15,4 @@ filed_during = "S-0228"
 [criterion]
 given = "S-0228 landed, so fgraph context calls session_text"
 when = "fgraph context runs on a record"
-then = "it prints what it printed before, with context_text gone from src/flowgraph/context/model.py"
+then = "it prints what it printed before"

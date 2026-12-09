@@ -1,6 +1,6 @@
 id = "B-0122"
 state = "backlog"
-title = "A red-first Task that changes the expected text of existing tests together with their source can complete with its red seen before the work"
+title = "Cut the Tasks that change existing tests and their source in one commit that fgraph complete refuses for a green parent from every one to none"
 about = [
     "task",
     "check",
@@ -10,4 +10,4 @@ filed_during = "S-0227"
 
 [criterion]
 observed = "fgraph complete runs the check at the parent of the Task's first work commit (src/flowgraph/development/task_red.py, F-0040#6); a Task whose one commit edits existing tests and the source they test has a green parent (old tests, old source), so it is refused: T-1245 of S-0227 at 5d74381a, check green at 148 passed, red seen before the work 42 failed, refused (found by lane sonnet-s0227 on 2026-12-09)"
-expected = "such a Task completes with its red seen before the work; options left open by the lane: the red proof runs the tests of the commit on the parent's source, or a commit of the tests alone counts as the first work commit, or the Task names a new test node in its check"
+expected = "a Task whose one commit edits the expected text of existing tests together with the source they test completes with its red seen before the work"

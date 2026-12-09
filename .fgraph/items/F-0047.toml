@@ -75,3 +75,8 @@ noted = 2026-12-09 09:07:17+00:00
 supersedes = [
     "F-0047#8",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "2026-12-09, by the coordinator on the word of the developer (guard-task): a Task committing the guard of tests/conftest.py is added to U-0091 and worked before T-1265, since fgraph commit of T-1264 left that file out of 02bdb32e without a word (B-0125) and the commit of T-1265 was refused for it. The criterion of U-0091 does not change."
+noted = 2026-12-09 12:13:42+00:00

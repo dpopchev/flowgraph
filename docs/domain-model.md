@@ -4029,6 +4029,7 @@ development too.
   `git.commit`, `development.enabled`, `development.parallel`,
   `development.merge`, `development.gate`, `development.driver`,
   `development.mode`, `development.branch_max`, `development.approver`,
+  `development.test_paths`,
   `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `archive.board`, `status.backlog`,
   `status.in-progress`, `status.completed`, `status.removed` and
   `watch.buckets`, each named dotted, its

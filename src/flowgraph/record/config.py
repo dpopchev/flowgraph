@@ -15,6 +15,8 @@ and holds one started work item, so its `parallel` is 1 left out and a number ab
 refused. `[development] branch_max` is an age in whole days, `1d`, with no default: left out no
 age is said. `[development] approver` names who approves a landing: `agent` unless it names
 `developer`, whose landing waits for the developer (`fgraph land --approved`).
+`[development] test_paths` names the paths of the tests, separated by commas: `tests/` unless it
+names others; the red proof of a Task takes the files under them from the Task's commit.
 `[delivery] bump` is the command line a release runs, with `{version}` put in place, before it
 tags; it has no default, so left out a release bumps nothing. `[delivery] install` is the command
 line a landing and a release end by running; it has no default either.
@@ -78,6 +80,7 @@ DEVELOPMENT_GATE = config_key.DEVELOPMENT_GATE
 DEVELOPMENT_MERGE = config_key.DEVELOPMENT_MERGE
 DEVELOPMENT_MODE = config_key.DEVELOPMENT_MODE
 DEVELOPMENT_PARALLEL = config_key.DEVELOPMENT_PARALLEL
+DEVELOPMENT_TEST_PATHS = config_key.DEVELOPMENT_TEST_PATHS
 GIT_COMMIT = config_key.GIT_COMMIT
 
 # The file of the configuration inside a record.
@@ -155,6 +158,7 @@ def make_config(text: str) -> Config:
         mode=mode,
         branch_max=NO_MAX if age is None else MaxDays(int(age.removesuffix("d"))),
         approver=held.development.approver,
+        test_paths=tuple(path.strip() for path in held.development.test_paths.split(",")),
     )
     bump = held.delivery.bump
     install = held.delivery.install

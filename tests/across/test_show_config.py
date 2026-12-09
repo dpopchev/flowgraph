@@ -11,6 +11,7 @@ EVERY_KEY = (
     "[git]\ncommit = true\n"
     '[development]\nenabled = true\nparallel = 2\nmerge = "squash"\ngate = "make check"\n'
     'driver = "agent"\nmode = "branch"\nbranch_max = "1d"\napprover = "developer"\n'
+    'test_paths = "tests/, spec/"\n'
     '[delivery]\npush = true\ntag = "feature-close"\n'
     '[archive]\nboard = ".board"\n'
     "[limits]\nstarted = 2\nagent = 1\n"
@@ -32,6 +33,7 @@ def test_a_configuration_without_a_key_written_lists_every_key_at_its_default() 
         'development.mode = "branch"\n'
         "development.branch_max = none\n"
         'development.approver = "agent"\n'
+        'development.test_paths = "tests/"\n'
         "delivery.push = false\n"
         'delivery.tag = "none"\n'
         "delivery.bump = none\n"
@@ -58,6 +60,7 @@ def test_a_configuration_with_every_key_written_lists_each_as_the_file_writes_it
         'development.mode = "branch"\n'
         'development.branch_max = "1d"\n'
         'development.approver = "developer"\n'
+        'development.test_paths = "tests/, spec/"\n'
         "delivery.push = true\n"
         'delivery.tag = "feature-close"\n'
         "delivery.bump = none\n"

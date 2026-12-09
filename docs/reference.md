@@ -1643,6 +1643,7 @@ fgraph config show
 # development.mode = "branch"
 # development.branch_max = none
 # development.approver = "agent"
+# development.test_paths = "tests/"
 # delivery.push = false
 # delivery.tag = "none"
 # delivery.bump = none
@@ -1719,6 +1720,7 @@ fgraph config show
 # development.mode = "branch"
 # development.branch_max = none
 # development.approver = "agent"
+# development.test_paths = "tests/"
 # delivery.push = false
 # delivery.tag = "none"
 # delivery.bump = none
@@ -1747,6 +1749,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `development.mode`     | `branch` or `trunk`                                        | `fgraph config set development.mode trunk`        |
 | `development.branch_max` | a whole number of days as `1d`                           | `fgraph config set development.branch_max 1d`     |
 | `development.approver` | `agent` or `developer`                                     | `fgraph config set development.approver developer` |
+| `development.test_paths` | paths of the tests, separated by commas                  | `fgraph config set development.test_paths "tests/, spec/"` |
 | `delivery.push`        | `true` or `false`                                          | `fgraph config set delivery.push true`            |
 | `delivery.tag`         | `feature-close`, `close` or `none`                         | `fgraph config set delivery.tag close`            |
 | `delivery.bump`        | a command line that holds `{version}`                      | `fgraph config set delivery.bump "make bump V={version}"` |

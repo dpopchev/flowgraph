@@ -44,6 +44,8 @@ class _DevelopmentTable(_Table):
     branch_max: str | None = Field(default=None, pattern=r"^[1-9][0-9]*d$")
     # Not strict, so that the word of the file is read as the approver it names.
     approver: Approver = Field(default=Approver.AGENT, strict=False)
+    # Paths separated by commas, not blank: the files under them are the tests of a Task's red.
+    test_paths: str = Field(default="tests/", pattern=r"\S")
 
 
 class _DeliveryTable(_Table):

@@ -54,13 +54,15 @@ commit = "04a77b7712c60191a3d529b71f56f279e8fc06fe"
 
 [[tasks]]
 id = "T-1297"
-state = "started"
+state = "completed"
 title = "Take --steps and --seen-on in fgraph amend and in the tool amend -> a Bug filed before takes both at once, one alone refused, exit 2; a Bug that holds them takes either"
 description = "Files: src/flowgraph/work_item/amend.py (the fields steps and seen_on of Amendment after expected; the names of PARTS grow to observed, expected, steps and seen_on; the case Defect(): neither option given make_defect, both given make_reproduced, one alone NoSuchPartError, \"B-0001 was filed without steps and seen on: amend --steps and --seen-on together\", an error already mapped to exit 2; the case Reproduced() rewrites any of the four), src/flowgraph/parser/amend.py (the two options beside --observed), src/flowgraph/parser/command.py (the positional Amendment(...) near line 127 takes the two new fields), src/flowgraph/mcp/planning.py (AmendArguments gets the two optional text fields after expected, forwarded by _amend), tests/work_item/test_work_item_amend_steps.py (new), tests/mcp/planning/test_planning_tools.py (the new test test_an_amend_of_the_steps_and_seen_on_of_a_bug_gives_both), tests/command/test_feature_amend.py (two rows and two ids: a Feature refuses both), tests/work_item/test_work_item_criterion.py and tests/functional/test_complete_bug.py (the refusal on a Story now reads \"has no observed, expected, steps or seen_on\"). Decided by the coordinator on 2026-12-09: one option alone on a Bug filed before is refused. Red in the drafter's clone before the work: exit 4, the new test absent; whole suite after it: 7876 passed. Out of bounds: the readers of fgraph show and fgraph brief (the next Task), every other file; a test that fails and is not named here is reported, never edited."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/planning/test_planning_tools.py::test_an_amend_of_the_steps_and_seen_on_of_a_bug_gives_both && uv run pytest -q -p no:cacheprovider tests/work_item/test_work_item_amend_steps.py && uv run pytest -q -p no:cacheprovider tests/work_item tests/command tests/mcp tests/functional/test_complete_bug.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "created: tests/work_item/test_work_item_amend_steps.py; a Bug filed before given both options becomes a Reproduced, given one alone it is refused, exit 2; a Reproduced given --seen-on alone keeps its steps, given --expected alone keeps both; a Feature and a Story refuse both options; the tool amend forwards --steps= and --seen-on="
 created = 2026-12-09 13:29:34+00:00
 started = 2026-12-09 14:05:40+00:00
+completed = 2026-12-09 14:08:47+00:00
+commit = "6c643e7bf8ff3f47633c42dcd0b41d37ee1fcc24"
 
 [[tasks]]
 id = "T-1298"

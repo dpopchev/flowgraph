@@ -44,16 +44,13 @@ commit = "d73b323167532bc4b0088613361ccfa7f649c6f2"
 
 [[tasks]]
 id = "T-1330"
-state = "blocked"
+state = "started"
 title = "Cut the open lines of fgraph brief -> Governed by lists the live lines that are not open"
 description = "Changes src/flowgraph/brief/read.py (brief_of uses settled in place of live_entries, its import to match), tests/functional/test_governed_by_standing.py (add test_brief_lists_the_live_standing_lines_alone: out.partition(\"Governed by\\n\")[2] is the two live lines), docs/reference.md (near line 284, \"the live lines that govern it, those no later line supersedes\" gains \"and no open line\"; lines 195-205 on fgraph about FILE and the brief read against B-0115#4). The last Task of B-0115; make check before its commit. Drafted by drafter sonnet-b0115 on 2026-12-09."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_governed_by_standing.py::test_brief_lists_the_live_standing_lines_alone"
 expected_output = "fgraph brief lists no open line under Governed by; src/flowgraph/brief/read.py reads the governing lines through settled; docs/reference.md says the three reads list the live lines that are not open"
 created = 2026-12-09 20:51:41+00:00
 started = 2026-12-09 21:06:20+00:00
-since = 2026-12-09 21:06:49+00:00
-reason = "make check fails at lines: src/flowgraph/across/knowledge_list.py is 257 lines (limit 250; 247 on main) after settled() of T-1328; fixing it edits T-1328's completed output, needs a new Task"
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1335"

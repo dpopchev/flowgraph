@@ -14,6 +14,11 @@ completed = 2026-12-09 06:30:48+00:00
 agent = "sonnet-u0088"
 commit = "b6eeec82"
 
+[verified]
+answer = "yes"
+text = "Run on main at a2784ee3 (src unchanged since b6eeec82) in a throwaway repository, a started S-0001 whose branch was behind main by one commit: fgraph sync in its worktree exited 0 and printed \"merged main into wi/S-0001-sync-works at b352337\", a merge with two parents (the branch tip and main's tip) holding main's file; a second sync exited 0, printed \"wi/S-0001-sync-works holds main already at b352337\" and left the tip. The fgraph of the v0.36.0 wheel printed the same lines and made the same graph apart from shas and paths. sync.py imports no name of sync_git (its one mention is a docstring); its git steps come from the WorkTree open_git gives."
+on = 2026-12-09 06:33:32+00:00
+
 [criterion]
 given = "a started work item whose branch is behind main"
 when = "fgraph sync runs in its worktree"

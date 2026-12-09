@@ -43,6 +43,15 @@ since = 2026-12-09 20:58:35+00:00
 reason = "The commit of T-1326 (55e8b222) left make check red (tests/functional/test_context_vocabulary.py: a budget of exactly status + closings was refused, because the minimum counted the cut status even where the whole status is shorter than the status closing line). Fix is in the worktree, uncommitted, make check green (7949 passed): src/flowgraph/context/model.py (_least_status returns min(len(status), cut); _cut_status used start from headers), tests/context/test_session_text.py (long item in the refusal case), docs/reference.md (example figure 198 kept), plus tests/functional/test_context.py of T-1327. T-1327 cannot commit: its brief names only tests/functional/test_context.py. Need: the brief of T-1327 to name those three files (or a reopened T-1326) so one commit can carry them."
 waiting_on = "coordinator"
 
+[[tasks]]
+id = "T-1333"
+state = "backlog"
+title = "Fix the minimum of session_text where the whole status is shorter than its cut -> a budget of the whole status and its closings is taken"
+description = "Changes src/flowgraph/context/model.py, tests/context/test_session_text.py, docs/reference.md: the fix of the output of T-1326 (commit 55e8b222), which refused a budget of exactly the whole status plus the closings where the whole status is shorter than its headers and closing, and so failed tests/functional/test_context_vocabulary.py::TestTheContextUnderANarrowBudget::test_the_names_and_the_standing_lines_left_out_are_counted at make check (1 failed, 7948 passed). Found by lane sonnet-b0120 on 2026-12-09; a new Task by scope rule 4, T-1326 stays closed."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_context_vocabulary.py tests/context"
+expected_output = "_least_status of src/flowgraph/context/model.py returns min(len(status), the cut status), and _cut_status counts used from the header lengths; tests/functional/test_context_vocabulary.py::TestTheContextUnderANarrowBudget passes unedited; the refusal case of tests/context/test_session_text.py uses a long item line; the example figure of docs/reference.md is 198 again"
+created = 2026-12-09 20:59:03+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "On 2026-12-09 the hook side was filed by the session of ~/.claude (claude-a6) as its U-0025, on a note of this session: the SessionStart hook is to make one call of fgraph context with its default budget of 10000 and no cap of 4000, so a session of flowgraph gets its status while the status stays under 10000. The refusal of this Bug stands in fgraph for any budget under the status."

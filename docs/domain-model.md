@@ -4636,7 +4636,8 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   counts the Tasks and names the answer of `fgraph verify`; tagged names the first
   `v*` tag that holds the commit; pushed is `off` under `delivery.push = false`, else
   whether the ref `main` tracks holds the commit; installed is `off` with the
-  install unset, else whether the progress line `installed: COMMAND` is there. The
+  install unset, else whether the progress line `installed: COMMAND` is there or the
+  first `v*` tag that holds the commit has `.fgraph/releases/TAG.toml`. The
   show writes nothing, a Feature and a Task list none, and `fgraph brief` is
   unchanged. What the answers do not prove: tests is the gate of the configuration as
   it is now, and pushed the answer of the last fetch or push.

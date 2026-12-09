@@ -121,7 +121,8 @@ completed, and `fgraph verify` answered yes (a Spike takes no answer); tagged is
 `yes` with the first `v*` tag that holds the commit; pushed is `off` under
 `delivery.push = false`, else `yes` when the ref `main` tracks holds the commit;
 installed is `off` with `delivery.install` unset, else `yes` when the work item
-holds the progress line `installed: COMMAND`. The show writes nothing. What the
+holds the progress line `installed: COMMAND`, or the first `v*` tag that holds its
+commit has `.fgraph/releases/TAG.toml`. The show writes nothing. What the
 answers do not prove: tests is read from the gate of the configuration as it is now,
 not from a run, and pushed from the last fetch or push, with no call to the
 network:

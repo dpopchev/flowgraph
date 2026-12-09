@@ -5,6 +5,7 @@ about = [
     "knowledge-line",
     "brief",
 ]
+complexity = "medium"
 created = 2026-12-09 04:39:02+00:00
 depends_on = [
     "S-0227",

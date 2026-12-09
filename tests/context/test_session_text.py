@@ -19,6 +19,10 @@ def closing_open(count: int) -> str:
     return f"... {count} more: fgraph knowledge --live\n"
 
 
+def closing_status(count: int) -> str:
+    return f"... {count} more status lines: fgraph status\n"
+
+
 def closing_standing(count: int) -> str:
     return f"... {count} more standing lines: fgraph knowledge --live --mark standing\n"
 
@@ -66,7 +70,9 @@ def test_the_text_is_never_longer_than_the_budget() -> None:
 
 
 def test_a_budget_under_the_status_and_its_closing_lines_is_refused_naming_the_number() -> None:
-    needed = len(STATUS) + len(closing_terms(3)) + len(closing_standing(3)) + len(closing_open(2))
+    status = "Backlog (1)\n  S-0001  [] " + "a title " * 10 + "\n"
+    others = len(closing_terms(3)) + len(closing_standing(3)) + len(closing_open(2))
+    needed = len("Backlog (1)\n") + len(closing_status(1)) + others
     with pytest.raises(
         ContextBudgetError,
         match=(
@@ -74,7 +80,7 @@ def test_a_budget_under_the_status_and_its_closing_lines_is_refused_naming_the_n
             rf"line take: give --budget {needed} or more$"
         ),
     ):
-        session_text(STATUS, PROJECT, PROCESS, STANDING, QUESTIONS, 0, Budget(5))
+        session_text(status, PROJECT, PROCESS, STANDING, QUESTIONS, 0, Budget(5))
 
 
 def test_the_open_lines_all_fit_and_the_closing_line_counts_the_others() -> None:

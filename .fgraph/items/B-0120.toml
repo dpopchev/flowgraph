@@ -19,22 +19,40 @@ seen_on = "fgraph 0.41.0 (main at 762fbcae), Python 3.14.10; seen again twice on
 
 [[tasks]]
 id = "T-1326"
-state = "backlog"
+state = "completed"
 title = "Cut the refusal of session_text where the status is over the budget -> the status cut to its headers and the item lines that fit, with one closing line naming fgraph status"
 description = "Changes src/flowgraph/context/model.py, tests/context/test_status_cut.py (new), tests/context/test_session_text.py (the expected figure of test_a_budget_under_the_status_and_its_closing_lines_is_refused_naming_the_number becomes the new minimum: headers plus status closing plus the other closings), src/flowgraph/context/read.py (the docstring of context_output, wording only), docs/reference.md (the passage on fgraph context --budget and its refusal, if it says the whole status). The status budget is the budget less the three closings that exist (terms, standing, open); _fit, _more and _closing are reused. Decided by B-0120#2; drafted by drafter sonnet-b0120 on 2026-12-09: 3 of 4 cases failed at the parent with src stashed, all pass after; on the real record fgraph context --budget 4000 exited 0 with 3945 characters."
 check = "uv run pytest -q -p no:cacheprovider tests/context/test_status_cut.py tests/context"
 expected_output = "src/flowgraph/context/model.py holds STATUS_MORE (\"... {count} more status lines: fgraph status\"), _cut_status and _least_status; session_text keeps every unindented bucket header and the indented item lines whole in order while they fit with the closing line, and refuses (exit 2, same wording) only under the headers plus the status closing plus the other closings, naming that figure; tests/context/test_status_cut.py holds 4 cases (items cut with the count, headers and closing with no item, one under the minimum refused naming it, a status that fits given whole)"
 created = 2026-12-09 20:38:37+00:00
+started = 2026-12-09 20:39:09+00:00
+completed = 2026-12-09 20:41:10+00:00
+commit = "55e8b222df84f5f759e38145a339d6f785c5328e"
 
 [[tasks]]
 id = "T-1327"
-state = "backlog"
+state = "completed"
 title = "Add the criterion test of B-0120 to tests/functional/test_context.py -> a status over the budget printed cut, exit 0"
 description = "Changes tests/functional/test_context.py only (import re at its top). A guard: its output is a file under tests/ alone (B-0134#3); its cases fail with the source of the first Task absent (4 failures seen by drafter sonnet-b0120), and pass after it. No expected-failure mark is used, since the source lands in the first Task."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_context.py"
 guard = true
 expected_output = "tests/functional/test_context.py holds the class TestAStatusLongerThanTheBudget (8 stories, fgraph context --budget len(status) - 20): exit 0, output non-empty and at most the budget, unindented lines exactly Backlog (8), In Progress (0), Completed (0), last line matching \"... N more status lines: fgraph status\"; the expected figure of TestABudgetThatIsRefused::test_a_budget_under_the_status_is_refused_naming_both_numbers is the new minimum, not the whole status"
 created = 2026-12-09 20:38:39+00:00
+started = 2026-12-09 20:41:16+00:00
+completed = 2026-12-09 20:59:53+00:00
+commit = "92be60fcda3a0eb7748f1b164f76514edfb65d70"
+
+[[tasks]]
+id = "T-1333"
+state = "completed"
+title = "Fix the minimum of session_text where the whole status is shorter than its cut -> a budget of the whole status and its closings is taken"
+description = "Changes src/flowgraph/context/model.py, tests/context/test_session_text.py, docs/reference.md: the fix of the output of T-1326 (commit 55e8b222), which refused a budget of exactly the whole status plus the closings where the whole status is shorter than its headers and closing, and so failed tests/functional/test_context_vocabulary.py::TestTheContextUnderANarrowBudget::test_the_names_and_the_standing_lines_left_out_are_counted at make check (1 failed, 7948 passed). Found by lane sonnet-b0120 on 2026-12-09; a new Task by scope rule 4, T-1326 stays closed."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_context_vocabulary.py tests/context"
+expected_output = "_least_status of src/flowgraph/context/model.py returns min(len(status), the cut status), and _cut_status counts used from the header lengths; tests/functional/test_context_vocabulary.py::TestTheContextUnderANarrowBudget passes unedited; the refusal case of tests/context/test_session_text.py uses a long item line; the example figure of docs/reference.md is 198 again"
+created = 2026-12-09 20:59:03+00:00
+started = 2026-12-09 20:59:13+00:00
+completed = 2026-12-09 20:59:38+00:00
+commit = "b577642c84df83fea52d88cf530bbc35a9430054"
 
 [[knowledge]]
 kind = "finding"
@@ -61,3 +79,8 @@ mark = "standing"
 about = [
     "context",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "On 2026-12-09 the coordinator, on the word of the developer (make and record decision in sake of the progress), added a Task to fix the output of T-1326 (commit 55e8b222): its minimum refused a budget of the whole status plus the closings where the whole status is shorter than the cut, failing tests/functional/test_context_vocabulary.py at make check. T-1326 stays closed; the fix is its own Task, worked before T-1327 is unblocked."
+noted = 2026-12-09 20:59:05+00:00

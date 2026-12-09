@@ -44,8 +44,8 @@ def context_output(budget: str, store: Store, tops: Tops, limit: StartLimit) -> 
 
     The term names are sorted by name, the project ones apart from the process ones; the standing
     lines and the open questions are newest first. Raises ContextBudgetError for a budget that is
-    no whole number of 1 or more, or under what the status and the closing lines take; nothing
-    is written.
+    no whole number of 1 or more, or under the status headers and the closing lines; a status
+    longer than the budget is cut to its headers and the item lines that fit; nothing is written.
     """
     bound = make_budget(budget)
     live = listed_knowledge(None, None, store, None, True)

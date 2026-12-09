@@ -32,3 +32,13 @@ about = [
 supersedes = [
     "B-0115#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Decided by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress): B-0138 is folded in. Beside the open line of its steps, B-0115 carries the case of B-0121#1: a standing line that governs a file, superseded by a later one, is not listed under Governed by of fgraph about FILE without --through. Its Tasks prove the three reads of B-0115#2 (about FILE --through, about FILE, brief) list the live standing lines alone. B-0115 lands after B-0121, which shares src/flowgraph/brief and src/flowgraph/about."
+noted = 2026-12-09 20:26:46+00:00
+mark = "standing"
+about = [
+    "knowledge-line",
+    "mark",
+]

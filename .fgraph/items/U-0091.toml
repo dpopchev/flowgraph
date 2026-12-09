@@ -26,6 +26,11 @@ depends_on = [
     "U-0089",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-u0091 on 2026-12-09 in the checkout of main at 517c18d9 (run 2; run 1 was inconclusive, its argv-side logger blind). A sitecustomize on PYTHONPATH wrapped subprocess.Popen.__init__ beneath the guard and logged $PYTEST_CURRENT_TEST with the argv; proved not blind first on tests/functional/test_smoke_process.py (1 passed, one line for .venv/bin/fgraph status). make test exited 0, 7855 passed in 142.92s, \"[DONE] tests passed\". Starts of fgraph (argv[0] basename fgraph, or flowgraph.cli / flowgraph.entry in argv) came only from: tests/functional/test_smoke_process.py (2), tests/functional/test_quickstart.py (5), tests/functional/test_agents.py (1), tests/functional/test_starts_at_one_time.py::TestTwoStartsAtOneTimeAsProcesses (6), tests/status/watch/test_pipe.py (1) -- exactly the five entries of PROCESS_TESTS in tests/conftest.py, no other module. Kept: /tmp/claude-1000/s/487986181063/scratchpad/run-u0091/log."
+on = 2026-12-09 12:44:55+00:00
+
 [criterion]
 given = "the checkout of main"
 when = "make test runs"

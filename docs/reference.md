@@ -15,6 +15,7 @@ fgraph terms                # for a record holding gate and one term of the proj
                             # process (1)
                             #   gate  a check every deliverable passes before it lands
 fgraph show gate            # the term with its meaning and the day it was added
+fgraph show S-0001#1        # the knowledge line of that ref, whole, with what supersedes it
 ```
 
 `fgraph terms --format json` prints the same terms as one JSON list ordered by name, each with
@@ -107,6 +108,7 @@ fgraph note S-0001 --decision "a gate runs on main" --about gate --about lane
 fgraph amend S-0001 --about lane
 fgraph show S-0001          # about  lane, and the line: decision  2026-11-22 UTC  a gate runs on main  (about gate, lane)
 fgraph show gate            # gate, with the lines: items  S-0001, knowledge  S-0001  decision  2026-11-22 UTC  a gate runs on main
+fgraph show S-0001#1        # that line whole: its day, kind, ref, text, mark, terms, files, superseded by
 fgraph knowledge --about gate
 # 2026-11-22 UTC  decision  S-0001#1  a gate runs on main  (about gate, lane)
 ```
@@ -420,6 +422,9 @@ fgraph brief S-0002 --format json
 `fgraph show` of a work item, a Feature or a term takes `--format json` too, and prints
 what its text lists as one JSON document, keys sorted and `null` for nothing, the same
 bytes on two runs; `text` stays the default; another word is refused naming both, exit 2.
+A ref of a knowledge line, as `S-0001#1` (any spelling of its id), takes `--format json` too:
+the keys of a line of `fgraph knowledge --format json` with `superseded_by`, the refs that
+supersede it. `fgraph about REF` without `--through` is not changed and still exits 2.
 Every key is listed in `docs/domain-model.md`, section Show as JSON:
 
 ```sh

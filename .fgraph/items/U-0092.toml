@@ -13,3 +13,12 @@ filed_during = "U-0089"
 given = "the checkout of main"
 when = "make test runs"
 then = "every test passes and fgraph prints and exits as before"
+
+[[tasks]]
+id = "T-1346"
+state = "backlog"
+title = "Cache build_command_line in src/flowgraph/parser/arguments.py -> one parser built per process, shared by every run and unchanged by parsing"
+description = "Changes src/flowgraph/parser/arguments.py (from functools import cache; @cache on build_command_line; its docstring: built on the first call, the same object after, since every run parses with it and none changes it) and tests/parser/test_command_line_shared.py (new, pytestmark view: the same object twice; after a warm-up run of --version, a second run constructs no ArgumentParser, counted by a monkeypatch of argparse.ArgumentParser.__init__; a fingerprint of every parser -- format_help, the default command, each action's dest, option_strings, default, nargs, required, type -- equal before and after parses of add story, status, config set and --version; --about appended twice gives [\"x\"] each time and None without it). src/flowgraph/cli.py is unchanged. Type-check with pyright, the checker of make check. Drafted by drafter sonnet-u0092 on 2026-12-10: red 2 failed of 4 at the parent, green 4 passed; the full suite passed with it (8009); three modules went from about 2.9 s to 1.4 s."
+check = "uv run pytest -q -p no:cacheprovider tests/parser/test_command_line_shared.py"
+expected_output = "build_command_line() returns the same CommandLine on every call; a run after the first constructs no argparse.ArgumentParser; parsing and running leave the help and the actions of every parser as built; an append option given in one parse is not kept for the next"
+created = 2026-12-09 22:08:49+00:00

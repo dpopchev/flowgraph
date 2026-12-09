@@ -112,3 +112,7 @@ task = "T-1259"
 text = "red: exit 1 (the check on the committed text, the 17 changed files reverted by git apply -R, no stash: 19 failed, 135 errors with the git that fails on PATH)"
 noted = 2026-12-09 08:16:50+00:00
 task = "T-1260"
+
+[[progress]]
+text = "running list of facts git proved that no adapter test holds (sonnet-u0090). T-1259: git's own wording of a refused commit (hook text, the command line in the error) now a fake GitError pass-through; staged-vs-unstaged state of the other changed files after a commit is only seen as uncommitted names; HEAD unchanged after a refused complete is kept via fake heads. T-1260: real remote holds main and tags (test_land_push, test_land_squash_taken_up, test_release_feature_close) now the fake origin dict, real push proved only by tests/development/git/test_push_git.py; git wording of a refused push and of no upstream is the fake's GitError; annotated tag object type (cat-file -t) and its contents are only Tag.message non-empty/equal; the bumped VERSION under the tag is read from the fake commit tree; a squash taken up is decided in the fake by the branch bringing main no tree change, git's own no-op squash is not proven; git's stash (test_sync) and MERGE_HEAD (test_land_conflict_named) kept on real git. Fake changes in T-1260: upstream and push raise when the branch is not tracked, refusing flag, merge_branch returns files in conflict."
+noted = 2026-12-09 08:25:40+00:00

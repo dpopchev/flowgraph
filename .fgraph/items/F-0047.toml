@@ -1,11 +1,12 @@
 id = "F-0047"
-state = "backlog"
+state = "started"
 title = "Cut the tests that run the real git from 1254 to about 200, those of its wrappers and those a fake cannot serve"
 description = "Planned 2026-12-09 from the measurements of 2026-12-08: of 7757 tests, 1254 run the real git; 957 of them (76%) assert what a fake of the port can answer. Converting tests/functional/test_land_merge.py to a fake of 262 lines made it 8-9x faster on a quiet machine (12 s -> 1.4 s), 5-7x under load. Serial suite estimated 1371 s -> about 400 s. The 183 tests of the git adapters (tests/development, 14 s) are kept: with three adapters broken on purpose, the fake suite failed on none, the adapter tests on all three. Notes of the trial: /tmp/claude-1000/s/720943615259/scratchpad/git-fake/ (port-expectations.md, fake_git.py, git-fake-trial.diff)."
 about = [
     "gate",
 ]
 created = 2026-12-09 04:39:30+00:00
+started = 2026-12-09 05:34:51+00:00
 criteria = [
     "fgraph sync merges main into the branch of a work item as it does today, with every git step of fgraph injected and what each returns or raises listed beside it",
     "the ten slowest test modules pass on a fake git and start no git process",

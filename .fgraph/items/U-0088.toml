@@ -1,5 +1,5 @@
 id = "U-0088"
-state = "backlog"
+state = "started"
 title = "Cut the git steps of fgraph that are not injected from four to none, and list what each injected step returns or raises"
 description = "src/flowgraph/development/sync.py:13 imports uncommitted, holds, merge_branch and head_of from sync_git by name; every other git step is bound in commit.py open_git. The list of expectations, one line per step (arguments -> return | raises), is drafted in /tmp/claude-1000/s/720943615259/scratchpad/git-fake/port-expectations.md (41 steps); it becomes the docstrings of the port, the one home of the list. Meets S-0231 (sync over MCP) and B-0105 (bare repository) in sync.py and commit.py."
 parent = "F-0047"
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-09 04:40:05+00:00
+started = 2026-12-09 05:34:51+00:00
+agent = "sonnet-u0088"
 
 [criterion]
 given = "a started work item whose branch is behind main"

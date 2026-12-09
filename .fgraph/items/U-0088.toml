@@ -19,12 +19,13 @@ then = "it merges main into the branch as it does today, with sync's git steps t
 
 [[tasks]]
 id = "T-1252"
-state = "backlog"
+state = "started"
 title = "Inject the four git steps of sync -> sync_branch asks them of the WorkTree"
 description = "Files: src/flowgraph/development/commit.py (WorkTree fields tracked_changes: Callable[[], list[str]], holds_branch: Callable[[str], bool], merge_branch: Callable[[str, str], list[str]], bound in open_git to partial(sync_git.uncommitted, top), partial(sync_git.holds, top), partial(sync_git.merge_branch, top); the import list kept sorted for ruff), src/flowgraph/development/no_steps.py (defaults lists_no_tracked_change, holds_no_branch, merges_nothing), src/flowgraph/development/sync.py (asks the work tree; its module docstring reworded), tests/development/sync/test_sync.py (new test test_sync_takes_every_git_step_from_the_work_tree, with a short_sha fake that answers \"HEAD\" alone). tracked_changes is not uncommitted_files: it lists tracked files alone, as tests/functional/test_sync.py test_an_untracked_file_does_not_stop_the_merge needs. The merge itself stays proved on real git by tests/development/git/test_sync_git.py and tests/functional/test_sync.py; this check proves the steps are injected, not the merge. Seen in the draft clone: exit 1 before (TypeError, no tracked_changes), exit 0 after; the suite passed but four load flakes of tests/functional/test_writes_at_one_time.py."
 check = "uv run pytest -q -p no:cacheprovider tests/development/sync/test_sync.py -k takes_every_git_step_from_the_work_tree && ! grep -q 'sync_git import' src/flowgraph/development/sync.py"
 expected_output = "sync_branch run with a fake WorkTree merges main and says \"merged main into BRANCH at SHA\"; the WorkTree gives tracked_changes, holds_branch and merge_branch, bound in open_git to sync_git, and short_sha(\"HEAD\") stands for head_of; src/flowgraph/development/sync.py imports no name of sync_git"
 created = 2026-12-09 05:31:43+00:00
+started = 2026-12-09 05:35:20+00:00
 
 [[tasks]]
 id = "T-1253"

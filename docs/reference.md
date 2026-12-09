@@ -763,6 +763,9 @@ under `GIT_AUTHOR_*` and `GIT_COMMITTER_*` of the environment when they are set,
   `fgraph commit`, the Task and the Story completed at that commit, and the Story verified yes.
   At the end `development.mode` is back at its default and `development.enabled` is as
   `--development` names; none by default.
+- `--finding ID=TEXT`, once per finding: an open finding on the landed Story ID, noted after the
+  landings. The first `=` splits, so TEXT may hold one. An ID that is not one of the landed
+  Stories exits 2 and writes nothing.
 
 ```sh
 fgraph seed /path/to/throwaway --development off

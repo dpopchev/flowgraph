@@ -15,10 +15,9 @@ from flowgraph.development.git_command import GitError, run_git
 
 # The identity a commit is made under when the environment gives none: set for the run alone.
 THROWAWAY = {
-    "GIT_AUTHOR_NAME": "fgraph seed",
-    "GIT_AUTHOR_EMAIL": "seed@fgraph.invalid",
-    "GIT_COMMITTER_NAME": "fgraph seed",
-    "GIT_COMMITTER_EMAIL": "seed@fgraph.invalid",
+    f"GIT_{who}_{key}": value
+    for who in ("AUTHOR", "COMMITTER")
+    for key, value in (("NAME", "fgraph seed"), ("EMAIL", "seed@fgraph.invalid"))
 }
 
 # The argument of a step that stands for the sha of the commit the last commit step made.
@@ -46,6 +45,7 @@ class Seeding:
     directory: Path
     development: bool = True
     landed: int = 0
+    findings: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -119,6 +119,10 @@ def checked(seeding: Seeding, entries: Entries) -> None:
         raise SeedError(f"{directory.parent} is missing: seed makes {directory}, not its parents")
     if entries(directory):
         raise SeedError(f"{directory} is not empty: seed builds a record in a new directory")
+    stories = {f"S-{number:04d}" for number in range(1, seeding.landed + 1)}
+    for item in (finding.partition("=")[0] for finding in seeding.findings):
+        if item not in stories:
+            raise SeedError(f"{item} is not a landed Story: --finding takes ID=TEXT of --landed")
 
 
 @contextmanager
@@ -174,8 +178,10 @@ def build(seeding: Seeding) -> list[Step]:
     landed = [step for number in range(1, seeding.landed + 1) for step in landing(number)]
     before = [_set("development.enabled", "true"), _set("development.mode", "trunk")]
     after = [Run(("config", "unset", "development.mode"))] if landed else []
+    found = (finding.partition("=") for finding in seeding.findings)
+    notes = [Run(("note", item, "--finding", text, "--mark", "open")) for item, _, text in found]
     named = _set("development.enabled", "true" if seeding.development else "false")
-    return [GitInit(), Run(("init",)), *(before if landed else []), *landed, *after, named]
+    return [GitInit(), Run(("init",)), *(before if landed else []), *landed, *after, *notes, named]
 
 
 def said(step: Step) -> str:
@@ -216,9 +222,8 @@ def seeded(
 ) -> list[str]:
     """Build the state and answer one line per step, then the path of the directory.
 
-    The directory is checked before anything is written; git runs under the identity of the
-    environ, else the throwaway one, set for the run alone. Raises SeedError when the check
-    refuses or a step fails.
+    The directory is checked first; git runs under the identity of the environ, else the
+    throwaway one, set for the run alone. Raises SeedError when it refuses or a step fails.
     """
     checked(seeding, edges.entries)
     directory = seeding.directory

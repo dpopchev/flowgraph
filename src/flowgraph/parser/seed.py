@@ -42,6 +42,14 @@ def seed_command(commands: Commands) -> argparse.ArgumentParser:
         help="N Stories S-0001 to S-000N, each with one Task worked and committed in the "
         "repository, completed and verified yes; none by default",
     )
+    seed.add_argument(
+        "--finding",
+        action="append",
+        default=[],
+        metavar="ID=TEXT",
+        help="an open finding on the landed Story ID, noted after the landings; the first = "
+        "splits, so TEXT may hold one; once per finding",
+    )
     return seed
 
 
@@ -55,7 +63,10 @@ def seed_said(
 ) -> int:
     """Build the state the arguments name and write its lines; 2 and the refusal when it fails."""
     seeding = Seeding(
-        cwd / args.seed_dir, development=args.development == DEVELOPMENT_ON, landed=args.landed
+        cwd / args.seed_dir,
+        development=args.development == DEVELOPMENT_ON,
+        landed=args.landed,
+        findings=tuple(args.finding),
     )
     try:
         lines = seed(seeding)

@@ -1,11 +1,13 @@
 id = "B-0116"
-state = "backlog"
+state = "removed"
 title = "Cut the runs of the gate that test_report_lists_the_slowest_first fails on the load of the machine alone from one seen to none"
 description = "Not reproduced by the coordinator. The lane reads it as sleeps whose order changes under load; run first when it is ordered."
 about = [
     "gate",
 ]
 created = 2026-12-08 15:52:27+00:00
+removed = 2026-12-09 08:10:52+00:00
+reason = "removed on the word of the developer of 2026-12-09 (all): the failure of test_report_lists_the_slowest_first was seen once, under load, on 2026-12-08 and is not reproduced. It is kept as the standing Finding S-0225#3, which governs tests/test_conftest.py, to watch for a second time, as B-0091#3 and U-0060#5 each keep a flaky test seen once. It would be filed again when the failure is seen a second time."
 filed_during = "S-0225"
 
 [criterion]

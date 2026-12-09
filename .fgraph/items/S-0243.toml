@@ -14,3 +14,12 @@ filed_during = "S-0231"
 given = "a started work item whose branch lacks a commit of main"
 when = "a coordinator calls the tool sync in its worktree"
 then = "the branch holds that commit, and the tool answers what fgraph sync prints"
+
+[[tasks]]
+id = "T-1336"
+state = "backlog"
+title = "Add the tool sync to the moves of fgraph mcp -> a call of sync in a worktree answers what fgraph sync prints"
+description = "Changes src/flowgraph/mcp/moves.py (_sync, argv [\"sync\"]; Tool(\"sync\", \"Merge main into the branch of a started work item, run in its worktree\" + ANSWERS, ToolArguments, _sync) last in MOVE_TOOLS; the module docstring if it counts the moves), tests/mcp/moves/test_move_tools.py (test_the_moves_are_the_seven_commands_in_order becomes eight with \"sync\" last; argv(\"sync\") == [\"sync\"]; argv(\"sync\", id=\"S-0001\") raises ToolArgumentsError \"the arguments of sync are refused: id: Extra inputs are not permitted\"), tests/functional/test_mcp_sync.py (new, in the style of tests/functional/test_mcp_commit.py on FakeGit through mcp_session: a started Story with a commit on main after the start, sync merges it; a branch holding main answers its line; a call on the checkout of main is a tool error with the line of the command), docs/agents.md (mcp__fgraph__sync after mcp__fgraph__complete; tests/functional/test_agents.py reads it), docs/reference.md (near line 559, the moves of fgraph mcp gain sync, directory alone, run in the worktree). docs/domain-model.md is not changed. ruff format the new files. The only Task of S-0243; make check before its commit. Drafted by drafter sonnet-s0243 on 2026-12-09, red and green in a plain clone."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_sync.py tests/mcp/moves/test_move_tools.py tests/functional/test_agents.py"
+expected_output = "tools/list of fgraph mcp holds sync, taking directory alone; a call in the worktree of a started work item merges main into its branch and answers \"merged main into BRANCH at SHA\" or the line that the branch holds main already; a refusal of fgraph sync is a tool error with its one line; docs/agents.md and docs/reference.md list it"
+created = 2026-12-09 21:10:47+00:00

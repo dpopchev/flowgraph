@@ -45,7 +45,7 @@ commit = "153df1843a78c281e146138debd0752cbaab420d"
 id = "T-1254"
 state = "blocked"
 title = "Write the expectation of every step of the port as its docstring -> each field of WorkTree, LandingSteps and ReleaseSteps says step(arguments) -> answer | raises"
-description = "Files: src/flowgraph/development/commit.py, src/flowgraph/development/steps.py, tests/development/commit/test_port_expectations.py (new, written red first: it takes the field names from dataclasses.fields of the three classes, parses the two files with ast for the string literal after each field, and asserts the form and the argument count against typing.get_args of the field's Callable). Source of the text: /tmp/claude-1000/s/720943615259/scratchpad/git-fake/port-expectations.md, about 36 of its 44 entries; open_git and record_named are not fields (their own docstrings), run_gate and run_quiet are not git; entries 39-42 become the three fields of the first Task plus short_sha(\"HEAD\"). The test proves no step lacks an entry, not that the text is right: the adapter tests prove that. Also check src/flowgraph/development/no_steps.py's module docstring and docs/reference.md for text that restates the steps. After the first Task of U-0088."
+description = "Files: src/flowgraph/development/work_tree.py (after T-1272 the WorkTree fields live here), src/flowgraph/development/commit.py, src/flowgraph/development/steps.py, tests/development/commit/test_port_expectations.py (new, written red first: it takes the field names from dataclasses.fields of the three classes, parses the files that define them with ast for the string literal after each field, and asserts the form and the argument count against typing.get_args of the field's Callable). Source of the text: /tmp/claude-1000/s/720943615259/scratchpad/git-fake/port-expectations.md, about 36 of its 44 entries; open_git and record_named are not fields (their own docstrings), run_gate and run_quiet are not git; entries 39-42 become the three fields of T-1252 plus short_sha(\"HEAD\"). The test proves no step lacks an entry, not that the text is right: the adapter tests prove that. Also check src/flowgraph/development/no_steps.py's module docstring and docs/reference.md for text that restates the steps. After T-1272."
 check = "uv run pytest -q -p no:cacheprovider tests/development/commit/test_port_expectations.py"
 expected_output = "every step field of WorkTree (src/flowgraph/development/commit.py), LandingSteps and ReleaseSteps (src/flowgraph/development/steps.py) has a docstring after it of the form name(args) -> answer, with as many arguments as its Callable takes and a raises or refuses clause where it raises; the class docstrings no longer restate them; tests/development/commit/test_port_expectations.py reads them with ast and passes"
 created = 2026-12-09 05:31:49+00:00
@@ -62,6 +62,11 @@ description = "Files: src/flowgraph/development/work_tree.py (new), src/flowgrap
 check = "uv run python -c \"from flowgraph.development.work_tree import OpenGit, WorkTree, open_git; from flowgraph.development import commit; assert commit.WorkTree is WorkTree and commit.open_git is open_git\" && make lines"
 expected_output = "src/flowgraph/development/work_tree.py holds WorkTree, OpenGit and open_git, with the three sync fields of T-1252 and their bindings; src/flowgraph/development/commit.py imports and re-exports them, so every importer stays as it is; make lines passes"
 created = 2026-12-09 06:00:17+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-09 (split): the fields of WorkTree move to src/flowgraph/development/work_tree.py by T-1272, so T-1254 names that file and reads the docstrings where the fields are defined; its check is unchanged."
+noted = 2026-12-09 06:00:28+00:00
 
 [[progress]]
 text = "red: exit 1"

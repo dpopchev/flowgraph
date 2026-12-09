@@ -8,7 +8,11 @@ from pathlib import Path
 
 import pytest
 
-from flowgraph.development.before_git import checked_out_at, first_parent_subjects
+from flowgraph.development.before_git import (
+    checked_out_at,
+    checked_out_with_tests,
+    first_parent_subjects,
+)
 from flowgraph.development.git_command import GitError
 
 pytestmark = pytest.mark.edge
@@ -137,3 +141,67 @@ def test_an_uncommitted_file_of_the_checkout_stays(checkout: Path, two: tuple[st
     with checked_out_at(checkout, f"{two[1]}^"):
         pass
     assert "?? draft.txt" in git(checkout, "status", "--porcelain")
+
+
+@pytest.fixture
+def edited(checkout: Path) -> tuple[str, str]:
+    """The shas of a commit of old source and tests, then of one that edits both and moves tests.
+
+    The second edits src/s.txt and tests/t.txt, adds tests/added.txt and deletes tests/gone.txt.
+    """
+    (checkout / "src").mkdir()
+    (checkout / "tests").mkdir()
+    for name, text in {
+        "src/s.txt": "old",
+        "tests/t.txt": "old",
+        "tests/gone.txt": "old",
+    }.items():
+        (checkout / name).write_text(text, encoding="utf-8")
+    git(checkout, "add", ".")
+    git(checkout, "commit", "--quiet", "--message", "old")
+    parent = git(checkout, "rev-parse", "HEAD")
+    (checkout / "src/s.txt").write_text("new", encoding="utf-8")
+    (checkout / "tests/t.txt").write_text("new", encoding="utf-8")
+    (checkout / "tests/added.txt").write_text("new", encoding="utf-8")
+    git(checkout, "rm", "--quiet", "tests/gone.txt")
+    git(checkout, "add", ".")
+    git(checkout, "commit", "--quiet", "--message", "new")
+    return parent, git(checkout, "rev-parse", "HEAD")
+
+
+def held(checkout: Path, edited: tuple[str, str], name: str) -> str | None:
+    """The text of the file in checked_out_with_tests of the two commits, None when it is gone."""
+    with checked_out_with_tests(checkout, edited[0], edited[1], ("tests/",)) as path:
+        file = path / name
+        return file.read_text(encoding="utf-8") if file.is_file() else None
+
+
+def test_checked_out_with_tests_holds_the_source_of_the_parent(
+    checkout: Path, edited: tuple[str, str]
+) -> None:
+    assert held(checkout, edited, "src/s.txt") == "old"
+
+
+def test_checked_out_with_tests_holds_the_test_file_of_the_commit(
+    checkout: Path, edited: tuple[str, str]
+) -> None:
+    assert held(checkout, edited, "tests/t.txt") == "new"
+
+
+def test_checked_out_with_tests_holds_a_test_file_the_commit_adds(
+    checkout: Path, edited: tuple[str, str]
+) -> None:
+    assert held(checkout, edited, "tests/added.txt") == "new"
+
+
+def test_checked_out_with_tests_holds_no_test_file_the_commit_deletes(
+    checkout: Path, edited: tuple[str, str]
+) -> None:
+    assert held(checkout, edited, "tests/gone.txt") is None
+
+
+def test_checked_out_with_tests_leaves_no_worktree_after_the_block(
+    checkout: Path, edited: tuple[str, str]
+) -> None:
+    held(checkout, edited, "src/s.txt")
+    assert worktrees(checkout) == 1

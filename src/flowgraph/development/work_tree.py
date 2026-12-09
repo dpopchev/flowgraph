@@ -24,6 +24,7 @@ from flowgraph.development import (
 from flowgraph.development.branch import MAIN
 from flowgraph.development.ignore_git import IgnoreRule, ignore_rule
 from flowgraph.development.no_steps import (
+    checks_out_no_tests,
     checks_out_nothing,
     holds_no_branch,
     holds_nowhere,
@@ -96,6 +97,12 @@ class WorkTree:
     checked_out_at: Callable[[str], AbstractContextManager[Path]] = checks_out_nothing
     """checked_out_at(revision) -> a context manager: the folder of that commit's files, gone
     after the block, also when it raises | refuses on entry or exit (B-0047)."""
+    checked_out_with_tests: Callable[[str, str, Sequence[str]], AbstractContextManager[Path]] = (
+        checks_out_no_tests
+    )
+    """checked_out_with_tests(parent, commit, paths) -> a context manager: the folder of the
+    parent's files, those under the paths taken from the commit alone (one it deletes gone, one
+    it adds there), gone after the block, also when it raises | refuses on entry or exit."""
     ignore_rule: Callable[[Path], IgnoreRule | None] = names_no_rule
     """ignore_rule(path) -> the IgnoreRule(source, line, pattern) of the last rule that matches
     | None: no rule | refuses as ignores."""
@@ -164,6 +171,7 @@ def open_git(directory: Path) -> WorkTree | None:
         touched_path=partial(history_git.touched_path, top),
         first_parent_subjects=partial(before_git.first_parent_subjects, top),
         checked_out_at=partial(before_git.checked_out_at, top),
+        checked_out_with_tests=partial(before_git.checked_out_with_tests, top),
         ignore_rule=partial(ignore_rule, top),
         holds_in=partial(done_git.ref_holds, top),
         tracking_ref=partial(done_git.tracking_ref, top),

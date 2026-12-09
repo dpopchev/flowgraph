@@ -4,6 +4,7 @@ Each stands in for a step open_git of flowgraph.development.commit binds to git,
 of a test is built with the steps it needs alone.
 """
 
+from collections.abc import Sequence
 from contextlib import AbstractContextManager
 from pathlib import Path
 
@@ -48,6 +49,13 @@ def lists_no_subject(commit: str) -> list[tuple[str, str]]:
 
 def checks_out_nothing(commit: str) -> AbstractContextManager[Path]:
     """The `checked_out_at` of a work tree built without it: it checks no commit out."""
+    raise GitError("no work tree to check a commit out in")
+
+
+def checks_out_no_tests(
+    parent: str, commit: str, paths: Sequence[str]
+) -> AbstractContextManager[Path]:
+    """The `checked_out_with_tests` of a work tree built without it: it checks no commit out."""
     raise GitError("no work tree to check a commit out in")
 
 

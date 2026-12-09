@@ -77,3 +77,8 @@ mark = "standing"
 about = [
     "context",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "On 2026-12-09 the coordinator, on the word of the developer (make and record decision in sake of the progress), added a Task to fix the output of T-1326 (commit 55e8b222): its minimum refused a budget of the whole status plus the closings where the whole status is shorter than the cut, failing tests/functional/test_context_vocabulary.py at make check. T-1326 stays closed; the fix is its own Task, worked before T-1327 is unblocked."
+noted = 2026-12-09 20:59:05+00:00

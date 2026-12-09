@@ -1,5 +1,5 @@
 id = "B-0100"
-state = "started"
+state = "completed"
 title = "Cut the answers of fgraph about that read a path no commit and no line knows as a wrong id from every one to none"
 description = "Found on 2026-12-05 by sonnet-s0213 in the criterion run of S-0213 (control path, throwaway repo), not fixed. It shows only for a path the repository does not hold yet; a governed folder's path the disk does not hold is listed (S-0213, assumption 2). To check first whether the id-or-path reading of about is meant to need the path in git. Its Tasks are written when it is ordered."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-05 20:25:58+00:00
 started = 2026-12-09 06:43:18+00:00
+completed = 2026-12-09 08:04:43+00:00
 agent = "haiku-b0100"
+commit = "9f387e65"
 filed_during = "S-0213"
 
 [criterion]

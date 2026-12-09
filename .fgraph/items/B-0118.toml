@@ -165,6 +165,17 @@ supersedes = [
     "B-0118#5",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Settled on the word of the developer of 2026-12-09 (settle): the red of T-1311 seen under the removed T-1309 before T-1311 was started is a slip of the hand-over of B-0118#6, past and not repeated; the refused-record gap is settled with B-0118#3."
+noted = 2026-12-09 19:16:32+00:00
+about = [
+    "mcp-server",
+]
+supersedes = [
+    "B-0118#7",
+]
+
 [[progress]]
 text = "red: exit 5 (no test selected by -k reconnect)"
 noted = 2026-12-09 16:31:11+00:00

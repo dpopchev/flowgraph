@@ -1,12 +1,13 @@
 """The run of the command a functional test drives, on the files of a record."""
 
 import importlib.metadata
+import json
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from functools import partial
 from pathlib import Path
-from typing import TypedDict, Unpack
+from typing import Any, TypedDict, Unpack
 
 from flowgraph.cli import open_files, open_git, read_config, run
 from flowgraph.development.commit import OpenGit
@@ -123,6 +124,51 @@ def mcp_session(
         lambda: installed or running,
     )
     return Outcome(status, "".join(out), "")
+
+
+def _parsed(line: str) -> dict[str, Any]:
+    """The JSON object of the line, or an empty one when it is none."""
+    try:
+        message = json.loads(line)
+    except json.JSONDecodeError:
+        return {}
+    return message if isinstance(message, dict) else {}
+
+
+class Session:
+    """fgraph mcp served in process at a path, with its effects: each request one line, one read."""
+
+    def __init__(self, cwd: Path, **effects: Unpack[Effects]) -> None:
+        self.cwd = cwd
+        self.effects: Effects = effects
+        self.lines: list[str] = []
+        self.requests = 0
+
+    def served(self, message: dict[str, Any]) -> str:
+        """The lines the server writes to the one line of the message; empty for a notification."""
+        return mcp_session(json.dumps(message) + "\n", self.cwd, **self.effects).out
+
+    def send(self, message: dict[str, Any]) -> bool:
+        """Give the server the message as one line; its reply, if any, is kept."""
+        self.lines += self.served(message).splitlines(keepends=True)
+        return True
+
+    def request(self, method: str, params: dict[str, Any]) -> dict[str, Any]:
+        """Give the server a request with the next id; the reply read, or an empty one."""
+        message = {"jsonrpc": "2.0", "id": self.requests, "method": method, "params": params}
+        self.requests += 1
+        read = self.served(message)
+        if read:
+            self.lines.append(read)
+        return _parsed(read)
+
+    def call(self, name: str, **arguments: str) -> dict[str, Any]:
+        """The reply to a call of the tool with those arguments."""
+        return self.request("tools/call", {"name": name, "arguments": arguments})
+
+    def close(self) -> Outcome:
+        """End the input of the server: its exit status."""
+        return mcp_session("", self.cwd, **self.effects)
 
 
 def fgraph_on_git(

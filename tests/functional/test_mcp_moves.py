@@ -13,7 +13,7 @@ from typing import Any
 import pytest
 
 from flowgraph.cli import read_config
-from tests.functional.command import Effects, Outcome, fgraph_on_fake, mcp_session
+from tests.functional.command import Effects, Outcome, Session, fgraph_on_fake
 from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
@@ -95,43 +95,6 @@ def parsed(line: str) -> dict[str, Any]:
     return message if isinstance(message, dict) else {}
 
 
-class Session:
-    """fgraph mcp served in process on the repository: each request one line given, one read."""
-
-    def __init__(self, project: Project) -> None:
-        self.project = project
-        self.lines: list[str] = []
-        self.requests = 0
-
-    def served(self, message: dict[str, Any]) -> str:
-        """The lines the server writes to the one line of the message; empty for a notification."""
-        return mcp_session(
-            json.dumps(message) + "\n", self.project.path, **self.project.effects
-        ).out
-
-    def send(self, message: dict[str, Any]) -> bool:
-        """Give the server the message as one line; its reply, if any, is kept."""
-        self.lines += self.served(message).splitlines(keepends=True)
-        return True
-
-    def request(self, method: str, params: dict[str, Any]) -> dict[str, Any]:
-        """Give the server a request with the next id; the reply read, or an empty one."""
-        message = {"jsonrpc": "2.0", "id": self.requests, "method": method, "params": params}
-        self.requests += 1
-        read = self.served(message)
-        if read:
-            self.lines.append(read)
-        return parsed(read)
-
-    def call(self, name: str, **arguments: str) -> dict[str, Any]:
-        """The reply to a call of the tool with those arguments."""
-        return self.request("tools/call", {"name": name, "arguments": arguments})
-
-    def close(self) -> Outcome:
-        """End the input of the server: its exit status."""
-        return mcp_session("", self.project.path, **self.project.effects)
-
-
 def committed(project: Project, name: str, task: str) -> str:
     """Commit a file of that name in the worktree of S-0001; its sha, or no commit without one."""
     if not project.worktree.is_dir():
@@ -150,7 +113,7 @@ def head(project: Project) -> str:
 @pytest.fixture(scope="module")
 def moves(project: Project) -> dict[str, Any]:
     """Each step of the session by its name: a reply, an outcome or a sha, in the order run."""
-    session = Session(project)
+    session = Session(project.path, **project.effects)
     tree = str(project.worktree)
     step: dict[str, Any] = {}
     session.request("initialize", {"protocolVersion": "2025-11-25", "capabilities": {}})

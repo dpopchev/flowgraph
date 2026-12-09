@@ -1,5 +1,5 @@
 id = "B-0115"
-state = "backlog"
+state = "started"
 title = "Cut the open lines that fgraph about of a file lists with --through among the rules that govern it from every one to none"
 description = "Reported by the drafter of S-0226. Not reproduced: run first when it is ordered, in a throwaway record with one open and one standing line that govern the same file. Open for the developer then: whether an open line that governs a file is a rule, and whether fgraph about FILE with no --through and fgraph brief list it too."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-08 14:38:50+00:00
+started = 2026-12-09 21:04:20+00:00
+agent = "sonnet-b0115"
 filed_during = "S-0226"
 
 [criterion]

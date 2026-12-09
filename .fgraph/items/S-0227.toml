@@ -77,13 +77,15 @@ commit = "92030cc25e4f52d47a240313254cc55937223ba5"
 
 [[tasks]]
 id = "T-1249"
-state = "started"
+state = "completed"
 title = "Add mark and supersedes to the lines of the JSON of fgraph brief -> each own, Feature and governing line holds the seven keys of knowledge_fields"
 description = "Files: src/flowgraph/brief/document.py (_line returns knowledge_fields(row)), tests/brief/test_document.py (edit test_the_feature_holds_its_parts_and_its_knowledge and test_a_line_that_governs_holds_its_item_kind_day_text_terms_and_files; add test_a_knowledge_line_of_the_brief_holds_its_mark and test_a_line_that_governs_holds_its_mark, one assert each). Existing JSON keys stay; keys are only added. Guide: the Task 6 hunks of /tmp/claude-1000/s/775978727657/scratchpad/s0227-run/s0227.diff. Red in the drafter's clone: 4 failed, 29 passed. Out of bounds: superseded_by (B-0121), the text, every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/brief/test_document.py::test_a_knowledge_line_of_the_brief_holds_its_mark tests/brief/test_document.py::test_a_line_that_governs_holds_its_mark && uv run pytest -q -p no:cacheprovider tests/brief/test_document.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "changed: _line of src/flowgraph/brief/document.py returns knowledge_fields(row); tests/brief/test_document.py proves the mark of an own line and of a governing line, existing keys kept"
 created = 2026-12-09 05:10:31+00:00
 started = 2026-12-09 06:32:18+00:00
+completed = 2026-12-09 06:34:50+00:00
+commit = "5a31bf052adf2473b5389c75de62d3f007131201"
 
 [[tasks]]
 id = "T-1250"

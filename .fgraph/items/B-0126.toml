@@ -33,3 +33,19 @@ about = [
 supersedes = [
     "B-0126#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-09 (a): fgraph about reads a text no commit, no line and no file on disk knows as a path only when it holds a slash, alone and among several ids alike; a dotted name with no slash (nothere.txt) is refused as a wrong id both ways. The reading of several ids changes to match the single reading of B-0100 (B-0100#1). Worked after U-0090 lands, since both change the about test modules."
+noted = 2026-12-09 08:10:45+00:00
+mark = "standing"
+about = [
+    "knowledge-line",
+]
+governs = [
+    "src/flowgraph/about/several.py",
+    "src/flowgraph/about/view.py",
+]
+supersedes = [
+    "B-0126#2",
+]

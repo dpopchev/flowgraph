@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "S-0228"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0120 on 2026-12-09 on main at a21f6295 (installed fgraph rebuilt by the landing), in a throwaway record of steps 1-2 of B-0120: --budget 100, the step 3 that exited 2 before, now exits 0 and prints 81 characters \"Backlog (3)\", \"In Progress (0)\", \"Completed (0)\", \"... 2 more status lines: fgraph status\". The minimum is 81 (the headers and the closing line): --budget 80 exits 2 naming it, --budget 81 exits 0 with the same four lines. --budget 131 exits 0 with the whole status, 124 characters, no closing line, since it fits (its \"  ... 2 more\" is a line fgraph status prints itself, read by the coordinator). In the checkout of main, fgraph context --budget 4000 exits 0 with 3987 characters, headers Backlog (25), In Progress (1), Completed (270), Removed (43), closing \"... 6 more status lines: fgraph status\", then the terms and lines. No run went over its budget. Correction of B-0120#3: it said the budget of 100 of step 3 stays refused; the minimum of that record is 81, so it is taken, as the expected of the Bug asks."
+on = 2026-12-09 21:05:20+00:00
+
 [criterion]
 observed = "on 2026-12-09 in the checkout of main, fgraph context --budget 4000 exits 2 and prints no line of the record: \"the budget of 4000 characters is under the 5424 the status and its closing line take: give --budget 5424 or more\"; on 2026-12-08 the figure was 4347"
 expected = "it exits 0 and prints the status cut to the budget, what is left out counted in a closing line that names the command printing the rest"

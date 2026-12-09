@@ -19,12 +19,13 @@ seen_on = "fgraph 0.41.0 (main at 762fbcae), Python 3.14.10; seen again twice on
 
 [[tasks]]
 id = "T-1326"
-state = "backlog"
+state = "started"
 title = "Cut the refusal of session_text where the status is over the budget -> the status cut to its headers and the item lines that fit, with one closing line naming fgraph status"
 description = "Changes src/flowgraph/context/model.py, tests/context/test_status_cut.py (new), tests/context/test_session_text.py (the expected figure of test_a_budget_under_the_status_and_its_closing_lines_is_refused_naming_the_number becomes the new minimum: headers plus status closing plus the other closings), src/flowgraph/context/read.py (the docstring of context_output, wording only), docs/reference.md (the passage on fgraph context --budget and its refusal, if it says the whole status). The status budget is the budget less the three closings that exist (terms, standing, open); _fit, _more and _closing are reused. Decided by B-0120#2; drafted by drafter sonnet-b0120 on 2026-12-09: 3 of 4 cases failed at the parent with src stashed, all pass after; on the real record fgraph context --budget 4000 exited 0 with 3945 characters."
 check = "uv run pytest -q -p no:cacheprovider tests/context/test_status_cut.py tests/context"
 expected_output = "src/flowgraph/context/model.py holds STATUS_MORE (\"... {count} more status lines: fgraph status\"), _cut_status and _least_status; session_text keeps every unindented bucket header and the indented item lines whole in order while they fit with the closing line, and refuses (exit 2, same wording) only under the headers plus the status closing plus the other closings, naming that figure; tests/context/test_status_cut.py holds 4 cases (items cut with the count, headers and closing with no item, one under the minimum refused naming it, a status that fits given whole)"
 created = 2026-12-09 20:38:37+00:00
+started = 2026-12-09 20:39:09+00:00
 
 [[tasks]]
 id = "T-1327"

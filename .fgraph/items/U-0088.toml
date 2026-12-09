@@ -11,10 +11,6 @@ complexity = "medium"
 created = 2026-12-09 04:40:05+00:00
 started = 2026-12-09 05:34:51+00:00
 agent = "sonnet-u0088"
-progress = [
-    { text = "red: exit 1", noted = 2026-12-09 05:35:43+00:00, task = "T-1252" },
-    { text = "red: exit 1", noted = 2026-12-09 05:36:54+00:00, task = "T-1253" },
-]
 
 [criterion]
 given = "a started work item whose branch is behind main"
@@ -54,3 +50,18 @@ check = "uv run pytest -q -p no:cacheprovider tests/development/commit/test_port
 expected_output = "every step field of WorkTree (src/flowgraph/development/commit.py), LandingSteps and ReleaseSteps (src/flowgraph/development/steps.py) has a docstring after it of the form name(args) -> answer, with as many arguments as its Callable takes and a raises or refuses clause where it raises; the class docstrings no longer restate them; tests/development/commit/test_port_expectations.py reads them with ast and passes"
 created = 2026-12-09 05:31:49+00:00
 started = 2026-12-09 05:38:48+00:00
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-09 05:35:43+00:00
+task = "T-1252"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-09 05:36:54+00:00
+task = "T-1253"
+
+[[progress]]
+text = "red: exit 1 (38 failed, one per step)"
+noted = 2026-12-09 05:39:11+00:00
+task = "T-1254"

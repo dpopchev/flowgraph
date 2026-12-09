@@ -64,3 +64,8 @@ task = "T-1283"
 text = "red: exit 1 (2 failed, 24 passed: the two outside-repository tests with the git shim)"
 noted = 2026-12-09 12:31:01+00:00
 task = "T-1284"
+
+[[progress]]
+text = "green: exit 0 (26 passed; no git started)"
+noted = 2026-12-09 12:31:44+00:00
+task = "T-1284"

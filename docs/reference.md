@@ -2336,7 +2336,7 @@ fgraph context --budget 0
 # fgraph: error: the budget is '0': give a whole number of 1 or more
 
 fgraph context --budget 10
-# fgraph: error: the budget of 10 characters is under the 216 the status and its closing line take: give --budget 216 or more
+# fgraph: error: the budget of 10 characters is under the 198 the status and its closing line take: give --budget 198 or more
 ```
 
 `fgraph knowledge --format json` prints the same lines as one JSON document another tool reads, each with its ref, its kind, its time, its item, its text, its mark, its terms, the files it governs and the refs it supersedes, keys sorted and null for nothing, the same bytes on two runs; the filters narrow it as they narrow the text; text stays the default; another word is refused naming both, exit 2:

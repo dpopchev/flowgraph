@@ -70,8 +70,9 @@ def test_the_text_is_never_longer_than_the_budget() -> None:
 
 
 def test_a_budget_under_the_status_and_its_closing_lines_is_refused_naming_the_number() -> None:
-    status = "Backlog (1)\n  S-0001  [] a title\n"
-    needed = len("Backlog (1)\n") + len(closing_status(1)) + len(closing_terms(3)) + len(closing_standing(3)) + len(closing_open(2))
+    status = "Backlog (1)\n  S-0001  [] " + "a title " * 10 + "\n"
+    others = len(closing_terms(3)) + len(closing_standing(3)) + len(closing_open(2))
+    needed = len("Backlog (1)\n") + len(closing_status(1)) + others
     with pytest.raises(
         ContextBudgetError,
         match=(

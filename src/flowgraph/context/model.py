@@ -68,12 +68,13 @@ def _fit(
 
 
 def _least_status(status: str) -> int:
-    """The least the status takes cut: every unindented line and the closing of all item lines."""
+    """The least the status takes: itself, or cut to its headers and the closing of all items."""
     lines = status.splitlines(keepends=True)
     items = sum(line[:1].isspace() for line in lines)
-    return sum(len(line) for line in lines if not line[:1].isspace()) + len(
+    cut = sum(len(line) for line in lines if not line[:1].isspace()) + len(
         _more(STATUS_MORE, items)
     )
+    return min(len(status), cut)
 
 
 def _cut_status(status: str, limit: int) -> str:
@@ -87,7 +88,7 @@ def _cut_status(status: str, limit: int) -> str:
     lines = status.splitlines(keepends=True)
     is_item = [line[:1].isspace() for line in lines]
     left = sum(is_item)
-    used = _least_status(status) - len(_more(STATUS_MORE, left))
+    used = sum(len(line) for line, item in zip(lines, is_item, strict=True) if not item)
     kept: list[str] = []
     open_ = True
     for line, item in zip(lines, is_item, strict=True):

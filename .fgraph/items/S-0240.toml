@@ -1,5 +1,5 @@
 id = "S-0240"
-state = "started"
+state = "completed"
 title = "Raise the commands of fgraph that read a ref of a knowledge line back, printing that line whole, from none to one"
 description = "Filed during S-0227 from its open finding S-0227#1, the second unknown of the inbox note 2026-12-07-claude-refs-in-every-knowledge-answer.md, as its sender wrote it: which command reads a ref back -- `show REF`, `about REF` without `--through`, or both. Not decided. Today `fgraph show S-0001#4` and `fgraph about S-0001#4` print `is no Story, Upkeep, Bug, Spike or Feature id`; only `fgraph about REF --through` takes one."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-09 07:18:44+00:00
 started = 2026-12-09 23:17:57+00:00
+completed = 2026-12-09 23:37:35+00:00
 agent = "haiku-s0240"
+commit = "104cf313"
 filed_during = "S-0227"
 
 [criterion]

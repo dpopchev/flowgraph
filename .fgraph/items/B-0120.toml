@@ -11,6 +11,8 @@ filed_during = "S-0228"
 [criterion]
 observed = "on 2026-12-09 in the checkout of main, fgraph context --budget 4000 exits 2 and prints no line of the record: \"the budget of 4000 characters is under the 5424 the status and its closing line take: give --budget 5424 or more\"; on 2026-12-08 the figure was 4347"
 expected = "it exits 0 and prints the status cut to the budget, what is left out counted in a closing line that names the command printing the rest"
+steps = "1. in an empty directory: git init -q; fgraph init\n2. three times, N from 1 to 3: fgraph add feature \"Feature number N with a long enough title to take room\" --criterion \"The user runs the thing N and sees result N\" --description \"<the words long description, 30 times>\"\n3. fgraph context --budget 100\nSeen: step 3 prints nothing on the standard output and exits 2 with \"fgraph: error: the budget of 100 characters is under the 124 the status and its closing line take: give --budget 124 or more\".\nControl: in a record with no item, fgraph context --budget 100 exits 0 and prints Backlog (0), In Progress (0), Completed (0).\nAlso in the checkout of flowgraph, read-only: fgraph context --budget 4000 exits 2 the same way, its figure 4760 on 2026-12-09 at 762fbcae (5424 and 4347 earlier, as the status grew and shrank)."
+seen_on = "fgraph 0.41.0 (main at 762fbcae), Python 3.14.10; seen again twice on 2026-12-09 by subagent sonnet-b0118; first seen on 2026-12-08, filed at f022c6a5 on 0.36.0"
 
 [[knowledge]]
 kind = "finding"

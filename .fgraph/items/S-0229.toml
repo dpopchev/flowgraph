@@ -49,3 +49,15 @@ about = [
 supersedes = [
     "S-0229#3",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Settles S-0229#4, decided by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress): a changed meaning is kept in the git history alone, as the criterion reads (git holds the old meaning); no Decision line is written for it, and the commit fgraph makes names the term. The form: fgraph amend TERM --means TEXT, and the tool amend of fgraph mcp takes means on a term; refused on a wi/ branch as add term and relate are; a term of the process keeps its meaning and is refused. The other two unknowns are settled in S-0229#4 (B-0136; the removal answered)."
+noted = 2026-12-09 21:11:50+00:00
+mark = "standing"
+about = [
+    "term",
+]
+supersedes = [
+    "S-0229#4",
+]

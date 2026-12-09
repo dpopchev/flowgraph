@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "U-0089"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-u0092 on 2026-12-10 on an export of main at 56b174e0 (git archive; the checkout untouched): make test with TMPDIR under the run directory exits 0, \"8039 passed in 90.97s\", \"[DONE] tests passed\" (the drafter saw three modules take about 2.9 s before and 1.4 s after; the lane timed test_land_merge.py and test_help.py at 3.15 s / 2.93 s before and 1.50 s / 1.52 s after). In a throwaway record after fgraph init: fgraph --version \"fgraph 0.42.0\" exit 0; status Backlog (0), In Progress (0), Completed (0) exit 0; add story \"added S-0001\" exit 0; status lists S-0001 exit 0; fgraph nosuch prints the usage line and \"argument COMMAND: invalid choice: 'nosuch'\", exit 2, as before."
+on = 2026-12-09 22:40:17+00:00
+
 [criterion]
 given = "the checkout of main"
 when = "make test runs"

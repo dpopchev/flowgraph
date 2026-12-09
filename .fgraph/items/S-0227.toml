@@ -89,13 +89,15 @@ commit = "5a31bf052adf2473b5389c75de62d3f007131201"
 
 [[tasks]]
 id = "T-1250"
-state = "started"
+state = "completed"
 title = "Add the ref and mark to the text of fgraph about of a term -> each knowledge line is printed by line_text, then its via"
 description = "Files: src/flowgraph/about/text.py (term_about_text builds each line with a private helper from the entry's ref through line_text), tests/about/test_about_text.py (the TERM fixture's ReachedLine gets mark open and ref S-0002#3; a SPIKE_TERM fixture with a Spike decision and no ref; the expected text of test_a_term_lists_its_knowledge_lines_with_the_term_they_were_reached_through; new tests test_a_term_lists_a_knowledge_line_with_its_ref_and_no_lead_item, test_a_term_lists_a_knowledge_line_with_its_mark_before_its_via, test_a_term_lists_the_item_of_a_spike_decision_that_has_no_ref, one assert each), tests/functional/test_about_term.py (test_about_lists_the_line_about_the_whole_unmarked and test_about_lists_the_line_about_the_part_marked_with_the_part). Guide: /tmp/claude-1000/s/775978727657/scratchpad/s0227-run/task7.diff (drafted after the Tasks 1-6 hunks). Red in the drafter's clone: 6 failed, 12 passed. Out of bounds: line_text, item_text, file_text, governed_text, the JSON of fgraph about, docs/* (Task 8), every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/about/test_about_text.py::test_a_term_lists_a_knowledge_line_with_its_ref_and_no_lead_item && uv run pytest -q -p no:cacheprovider tests/about/test_about_text.py tests/functional/test_about_term.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "changed: term_about_text of src/flowgraph/about/text.py prints each line as `    kind  day  REF  text  (mark)  (about ..)  (governs ..)` then `  (via X)`, with no item id leading it, the item id in the ref slot where a line has no ref; tests/about/test_about_text.py and tests/functional/test_about_term.py expect it"
 created = 2026-12-09 05:11:29+00:00
 started = 2026-12-09 06:34:51+00:00
+completed = 2026-12-09 06:37:32+00:00
+commit = "117799f4a0d99ffc0801433e44965765610bbb12"
 
 [[tasks]]
 id = "T-1251"

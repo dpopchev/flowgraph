@@ -20,7 +20,7 @@ START = datetime(2026, 1, 1, tzinfo=UTC)
 LATER = START + timedelta(hours=1, seconds=9)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 ADD_TASK = ["add", "task", "a task title", "--output", "an output"]
-REASON = "board needs 66 columns, this terminal has 50: listed as status lists"
+REASON = "board needs 66 columns, has 50: as a list"
 LONG = "a title of forty characters, no less!!"
 
 
@@ -148,6 +148,11 @@ def test_a_column_holding_more_than_its_cut_ends_with_how_many_more(three: Path)
 
 def test_a_terminal_narrower_than_the_board_gets_one_line_that_says_why(every: Path) -> None:
     assert board(every, 50).out.splitlines()[0] == REASON
+
+
+def test_a_frame_of_watch_board_at_50_columns_keeps_the_reason_whole(every: Path) -> None:
+    out = on_terminal(["watch", "--board", "--count", "1"], every, at(LATER), 50)
+    assert out.out.splitlines()[2] == REASON
 
 
 def test_a_terminal_narrower_than_the_board_gets_the_list_under_that_line(every: Path) -> None:

@@ -907,7 +907,7 @@ fgraph status --board   # 80 columns
 # Backlog (1)              | In Progress (1)          | Completed (1)
 # S-0003  title 3          | S-0002  title 2          | S-0001  title 1
 fgraph status --board   # 50 columns
-# board needs 66 columns, this terminal has 50: listed as status lists
+# board needs 66 columns, has 50: as a list
 ```
 
 `fgraph start` with no id starts the first of them, the `next_to_start` of the

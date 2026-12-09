@@ -1,9 +1,9 @@
 """The criterion of B-0053: a file under a directory a Task puts out of bounds is not named by it.
 
 Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
-process is started (F-0047#1). A text of a Task is read up to the words `Out of bounds:`, so a directory named after them names no
-file, while the same directory named before them still names every file under it.
-"""
+process is started (F-0047#1). A text of a Task is read up to the words `Out of bounds:`, so a
+directory named after them names no file, while the same directory named before them still names
+every file under it."""
 
 from collections.abc import Sequence
 from datetime import UTC, datetime

@@ -193,7 +193,11 @@ class TestAnAddWhoseCommitGitRefuses:
             raise GitError("git commit failed: refused by the hook")
 
         return fgraph(
-            ADD_STORY, checkout, repo, open_git=repo.open_git_but(commit_files=refuse), **UNCHECKED
+            ADD_STORY,
+            checkout,
+            repo,
+            open_git=repo.open_git_but(commit_files=refuse),
+            run_check=lambda command, directory: 0,
         )
 
     def test_add_exits_with_two(self, refused: Outcome) -> None:

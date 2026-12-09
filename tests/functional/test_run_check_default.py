@@ -110,7 +110,9 @@ def test_a_run_given_no_runner_completes_a_task_that_holds_no_check(
     plain = tmp_path / "plain"
     plain.mkdir()
     with_runner(ADD_STORY, plain, repo)
-    with_runner(["add", "task", "a title", "--parent", "S-0001", "--output", "an output"], plain, repo)
+    with_runner(
+        ["add", "task", "a title", "--parent", "S-0001", "--output", "an output"], plain, repo
+    )
     with_runner(["start", "S-0001"], plain, repo)
     with_runner(["start", "T-0001"], plain, repo)
     completed = with_runner(["complete", "T-0001", "--commit", "abc1234"], plain, repo)

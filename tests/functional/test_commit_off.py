@@ -1,7 +1,7 @@
 """The criterion of the commits turned off: `fgraph add story` writes the Story, uncommitted.
 
-The record holds a `config.toml` with `[git] commit = false`. Run end to end through `run` on the fake
-of the port of git, tests/functional/fake_git.py; no git process is started (F-0047#1).
+The record holds a `config.toml` with `[git] commit = false`. Run end to end through `run` on the
+fake of the port of git, tests/functional/fake_git.py; no git process is started (F-0047#1).
 """
 
 from collections.abc import Sequence

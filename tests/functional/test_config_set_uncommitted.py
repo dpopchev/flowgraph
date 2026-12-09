@@ -1,8 +1,8 @@
 """The commit of a set over a hand-edited config file: a set commits the file whenever it differs.
 
 The file is edited by hand and left uncommitted; a set of the value it already holds leaves its
-bytes as they are, and the file must still be committed alone. Run end to end through `run` on the fake
-of the port of git, tests/functional/fake_git.py; no git process is started (F-0047#1).
+bytes as they are, and the file must still be committed alone. Run end to end through `run` on the
+fake of the port of git, tests/functional/fake_git.py; no git process is started (F-0047#1).
 """
 
 from datetime import UTC, datetime

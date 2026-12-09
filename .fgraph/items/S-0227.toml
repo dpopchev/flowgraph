@@ -65,13 +65,15 @@ commit = "7bd567a8c2c32fbf31ef2a27d340ea2cdc7895b7"
 
 [[tasks]]
 id = "T-1248"
-state = "started"
+state = "completed"
 title = "Add the ref and mark to the Feature lines of the text of fgraph brief -> each knowledge line of the Feature is printed by line_text"
 description = "Files: src/flowgraph/brief/text.py, tests/brief/test_text.py (the FEATURE row gets mark standing; the expected text of test_the_feature_lists_its_id_bucket_title_description_and_knowledge), tests/functional/test_brief.py (test_it_lists_the_knowledge_of_the_feature). Guide: the Task 5 hunks of /tmp/claude-1000/s/775978727657/scratchpad/s0227-run/s0227.diff. Red in the drafter's clone: 2 failed. Out of bounds: superseded_by of a Feature line (B-0121), every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/brief/test_text.py::test_a_feature_line_lists_its_ref_and_mark && uv run pytest -q -p no:cacheprovider tests/brief/test_text.py::test_the_feature_lists_its_id_bucket_title_description_and_knowledge tests/functional/test_brief.py::TestTheBriefAsText::test_it_lists_the_knowledge_of_the_feature && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "changed: src/flowgraph/brief/text.py prints the Feature's knowledge lines with line_text; tests/brief/test_text.py and tests/functional/test_brief.py expect the ref and the mark"
 created = 2026-12-09 05:09:52+00:00
 started = 2026-12-09 06:20:39+00:00
+completed = 2026-12-09 06:32:14+00:00
+commit = "92030cc25e4f52d47a240313254cc55937223ba5"
 
 [[tasks]]
 id = "T-1249"

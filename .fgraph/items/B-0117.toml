@@ -16,12 +16,15 @@ expected = "no commit of fgraph commit holds the ids of its Task twice in its su
 
 [[tasks]]
 id = "T-1303"
-state = "backlog"
+state = "completed"
 title = "Strip the ids of the Task found at the end of the message in commit_task of src/flowgraph/development/commit_task.py -> fgraph commit cites them once, in either spelling, and says on the error output that it did"
 description = "Files changed: src/flowgraph/development/commit_task.py, near line 109: strip a trailing \" ({work item} {task})\" or \" ({work item}, {task})\" built from the ids of the holder and the Task, then append CITED once; when something was stripped, put the line first in the warning (near line 111), before the HELD and DIRTY lines. tests/development/commit_task/test_commit_cited_once.py (new), in the style of test_a_message_ending_with_its_citation_is_cited_once in tests/development/commit_task/test_commit_task.py near line 160. docs/reference.md near line 393 and docs/domain-model.md near line 1170: the sentence that says the message has the ids at its end gains one sentence on the strip and the warning line. Not changed: src/flowgraph/parser/commit.py (its --message help stays true), src/flowgraph/mcp/moves.py (the tool commit shares the path). Decided by B-0117#2; reproduced in B-0117#3 for the spelling without the comma alone. Drafted by drafter sonnet-b0117 on 2026-12-09; its sample edit left the whole suite green."
 check = "uv run pytest -q -p no:cacheprovider tests/development/commit_task/test_commit_cited_once.py && uv run pytest -q -p no:cacheprovider tests/development/commit_task tests/mcp/moves tests/functional/test_complete_red_proof.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "created tests/development/commit_task/test_commit_cited_once.py; a message ending in \" (S-0001 T-0001)\" or \" (S-0001, T-0001)\" is committed as \"fix: a change (S-0001, T-0001)\"; the warning of the Said holds one line \"fgraph: warning: T-0001: the ids at the end of the message are put once\" for both spellings; a message without the ids is cited as before with no such line; ids of another item or Task at the end are not stripped; test_a_message_ending_with_its_citation_is_cited_once still passes"
 created = 2026-12-09 14:26:48+00:00
+started = 2026-12-09 14:27:30+00:00
+completed = 2026-12-09 14:35:58+00:00
+commit = "b7cb20ffb3fa97579db8187cd88eae5bc4e7875f"
 
 [[knowledge]]
 kind = "finding"
@@ -47,3 +50,8 @@ noted = 2026-12-09 14:21:02+00:00
 about = [
     "task",
 ]
+
+[[progress]]
+text = "red: exit 1 (3 of 6 failing: space spelling doubled, no warning line for either spelling; the comma spelling, no-ids and other-ids cases pass as guards)"
+noted = 2026-12-09 14:28:39+00:00
+task = "T-1303"

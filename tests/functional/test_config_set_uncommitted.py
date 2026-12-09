@@ -1,86 +1,50 @@
 """The commit of a set over a hand-edited config file: a set commits the file whenever it differs.
 
 The file is edited by hand and left uncommitted; a set of the value it already holds leaves its
-bytes as they are, and the file must still be committed alone. Run end to end through `run` on a
-real git repository in a temporary directory, never a faked git; the identity of its commits
-comes from the environment and no git config is read.
+bytes as they are, and the file must still be committed alone. Run end to end through `run` on the fake
+of the port of git, tests/functional/fake_git.py; no git process is started (F-0047#1).
 """
 
-import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CONFIG = ".fgraph/config.toml"
 SET_BACKLOG = ["config", "set", "status.backlog", "10"]
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 REASON = "B-0056: a set that leaves a hand-edited file as it is makes no commit"
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
-
-
-def changes(cwd: Path) -> str:
-    """What git status lists in cwd, untracked files one by one; its first line is not stripped."""
-    done = subprocess.run(
-        ["git", "status", "--porcelain", "--untracked-files=all"],
-        cwd=cwd,
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    return done.stdout.rstrip()
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
+def repo(tmp_path: Path) -> FakeGit:
     """A main with a committed config file of backlog 5, then edited by hand to 10, uncommitted."""
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
+    repo = FakeGit(tmp_path / "project")
+    path = repo.checkout
     (path / "README").write_text("a project\n", encoding="utf-8")
-    git(path, "add", "README")
     (path / ".fgraph").mkdir()
     (path / CONFIG).write_text("[status]\nbacklog = 5\n", encoding="utf-8")
-    git(path, "add", CONFIG)
-    git(path, "commit", "--quiet", "--message", "first")
+    repo.commit_all(path, "first")
     (path / CONFIG).write_text("[status]\nbacklog = 10\n", encoding="utf-8")
-    fgraph(SET_BACKLOG, path)
-    return path
+    fgraph_on_fake(SET_BACKLOG, path, repo)
+    return repo
 
 
-def test_git_log_holds_the_set_commit_over_first(checkout: Path) -> None:
-    assert git(checkout, "log", "--format=%s") == ("chore: set status.backlog in the record\nfirst")
+def test_the_history_holds_the_set_commit_over_first(repo: FakeGit) -> None:
+    assert [message for _, message in reversed(repo.subjects("main"))] == [
+        "chore: set status.backlog in the record",
+        "first",
+    ]
 
 
-def test_git_status_is_empty_after_the_set(checkout: Path) -> None:
-    assert changes(checkout) == ""
+def test_nothing_is_left_uncommitted_after_the_set(repo: FakeGit) -> None:
+    assert repo.uncommitted(repo.checkout) == []
 
 
-def test_the_commit_holds_the_config_file_alone(checkout: Path) -> None:
-    assert git(checkout, "show", "--name-only", "--format=") == CONFIG
+def test_the_commit_holds_the_config_file_alone(repo: FakeGit) -> None:
+    assert repo.changed_files(repo.head(repo.checkout).sha) == [CONFIG]

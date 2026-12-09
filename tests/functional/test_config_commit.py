@@ -1,19 +1,19 @@
 """The commit of a set of the configuration: `fgraph config set` is a write as any other.
 
 It is committed alone, left uncommitted when the configuration it leaves turns the commits off,
-and refused on the branch of a work item. Run end to end through `run` on a real git repository
-in a temporary directory, never a faked git; the identity of its commits comes from the
-environment and no git config is read.
+and refused on the branch of a work item. Run end to end through `run` on the fake of the
+port of git, tests/functional/fake_git.py; no git process is started (F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -38,86 +38,56 @@ ENABLED = "[development]\nenabled = true\n"
 UNCOMMITTED = "[git]\ncommit = false\n"
 BRANCH = "wi/S-0001-raise-the-stories-fgraph"
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
 
 
-def changes(cwd: Path) -> str:
-    """What git status lists in cwd, untracked files one by one; its first line is not stripped."""
-    done = subprocess.run(
-        ["git", "status", "--porcelain", "--untracked-files=all"],
-        cwd=cwd,
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    return done.stdout.rstrip()
+def log(repo: FakeGit) -> list[str]:
+    """The subjects of the history of main, the last first."""
+    return [message for _, message in reversed(repo.subjects("main"))]
 
 
-def repository(tmp_path: Path, config: str | None) -> Path:
-    """A git repository on main with one commit, `first`, that holds `README`.
+def repository(tmp_path: Path, config: str | None) -> FakeGit:
+    """A repository on main with one commit, `first`, that holds `README`.
 
     The commit holds that config.toml of the record too, unless there is none.
     """
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
+    repo = FakeGit(tmp_path / "project")
+    path = repo.checkout
     (path / "README").write_text("a project\n", encoding="utf-8")
-    git(path, "add", "README")
     if config is not None:
         (path / ".fgraph").mkdir()
         (path / CONFIG).write_text(config, encoding="utf-8")
-        git(path, "add", CONFIG)
-    git(path, "commit", "--quiet", "--message", "first")
-    return path
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    repo.commit_all(path, "first")
+    return repo
 
 
 class TestAKeySetOnARecordWithoutAConfigFile:
     @pytest.fixture
-    def checkout(self, tmp_path: Path) -> Path:
-        path = repository(tmp_path, None)
-        fgraph(SET_ENABLED, path)
-        return path
+    def repo(self, tmp_path: Path) -> FakeGit:
+        repo = repository(tmp_path, None)
+        fgraph(SET_ENABLED, repo.checkout, repo)
+        return repo
 
-    def test_the_set_is_committed_under_the_key(self, checkout: Path) -> None:
-        assert git(checkout, "log", "--format=%s") == (
-            "chore: set development.enabled in the record\nfirst"
-        )
+    def test_the_set_is_committed_under_the_key(self, repo: FakeGit) -> None:
+        assert log(repo) == ["chore: set development.enabled in the record", "first"]
 
-    def test_the_commit_holds_the_config_file_alone(self, checkout: Path) -> None:
-        assert git(checkout, "show", "--name-only", "--format=") == CONFIG
+    def test_the_commit_holds_the_config_file_alone(self, repo: FakeGit) -> None:
+        assert repo.changed_files(repo.head(repo.checkout).sha) == [CONFIG]
 
-    def test_nothing_is_left_uncommitted(self, checkout: Path) -> None:
-        assert changes(checkout) == ""
+    def test_nothing_is_left_uncommitted(self, repo: FakeGit) -> None:
+        assert repo.uncommitted(repo.checkout) == []
 
 
 def test_a_key_set_again_to_the_value_it_holds_makes_no_commit(tmp_path: Path) -> None:
-    checkout = repository(tmp_path, ENABLED)
-    fgraph(SET_ENABLED, checkout)
-    after_first = git(checkout, "log", "--format=%s")
-    outcome = fgraph(SET_ENABLED, checkout)
-    assert (outcome, git(checkout, "log", "--format=%s")) == (
+    repo = repository(tmp_path, ENABLED)
+    fgraph(SET_ENABLED, repo.checkout, repo)
+    after_first = log(repo)
+    outcome = fgraph(SET_ENABLED, repo.checkout, repo)
+    assert (outcome, log(repo)) == (
         Outcome(0, "set development.enabled = true\n", ""),
         after_first,
     )
@@ -125,58 +95,63 @@ def test_a_key_set_again_to_the_value_it_holds_makes_no_commit(tmp_path: Path) -
 
 class TestAKeySetWithTheCommitsOff:
     @pytest.fixture
-    def checkout(self, tmp_path: Path) -> Path:
-        path = repository(tmp_path, UNCOMMITTED)
-        fgraph(["config", "set", "development.merge", "squash"], path)
-        return path
+    def repo(self, tmp_path: Path) -> FakeGit:
+        repo = repository(tmp_path, UNCOMMITTED)
+        fgraph(["config", "set", "development.merge", "squash"], repo.checkout, repo)
+        return repo
 
-    def test_git_log_holds_no_new_commit(self, checkout: Path) -> None:
-        assert git(checkout, "log", "--format=%s") == "first"
+    def test_the_history_holds_no_new_commit(self, repo: FakeGit) -> None:
+        assert log(repo) == ["first"]
 
-    def test_the_config_file_is_left_changed(self, checkout: Path) -> None:
-        assert changes(checkout) == f" M {CONFIG}"
+    def test_the_config_file_is_left_changed(self, repo: FakeGit) -> None:
+        assert repo.uncommitted(repo.checkout) == [CONFIG]
 
 
 class TestTheCommitsTurnedOffByASet:
     @pytest.fixture
-    def checkout(self, tmp_path: Path) -> Path:
-        path = repository(tmp_path, None)
-        fgraph(["config", "set", "git.commit", "false"], path)
-        return path
+    def repo(self, tmp_path: Path) -> FakeGit:
+        repo = repository(tmp_path, None)
+        fgraph(["config", "set", "git.commit", "false"], repo.checkout, repo)
+        return repo
 
-    def test_git_log_holds_no_new_commit(self, checkout: Path) -> None:
-        assert git(checkout, "log", "--format=%s") == "first"
+    def test_the_history_holds_no_new_commit(self, repo: FakeGit) -> None:
+        assert log(repo) == ["first"]
 
-    def test_the_config_file_is_left_uncommitted(self, checkout: Path) -> None:
-        assert changes(checkout) == f"?? {CONFIG}"
+    def test_the_config_file_is_left_uncommitted(self, repo: FakeGit) -> None:
+        assert repo.uncommitted(repo.checkout) == [CONFIG]
 
 
 class TestTheCommitsTurnedOnByASet:
     @pytest.fixture
-    def checkout(self, tmp_path: Path) -> Path:
-        path = repository(tmp_path, UNCOMMITTED)
-        fgraph(["config", "set", "git.commit", "true"], path)
-        return path
+    def repo(self, tmp_path: Path) -> FakeGit:
+        repo = repository(tmp_path, UNCOMMITTED)
+        fgraph(["config", "set", "git.commit", "true"], repo.checkout, repo)
+        return repo
 
-    def test_the_set_is_committed_under_the_key(self, checkout: Path) -> None:
-        assert git(checkout, "log", "--format=%s") == "chore: set git.commit in the record\nfirst"
+    def test_the_set_is_committed_under_the_key(self, repo: FakeGit) -> None:
+        assert log(repo) == ["chore: set git.commit in the record", "first"]
 
-    def test_nothing_is_left_uncommitted(self, checkout: Path) -> None:
-        assert changes(checkout) == ""
+    def test_nothing_is_left_uncommitted(self, repo: FakeGit) -> None:
+        assert repo.uncommitted(repo.checkout) == []
 
 
 class TestAKeySetOnTheBranchOfAStartedStory:
     @pytest.fixture
-    def branch(self, tmp_path: Path) -> Path:
-        """The worktree of the branch of a started Story, the development on."""
-        checkout = repository(tmp_path, ENABLED)
+    def repo(self, tmp_path: Path) -> FakeGit:
+        """The repository whose Story is started, the development on."""
+        repo = repository(tmp_path, ENABLED)
         for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-            fgraph(argv, checkout)
-        return tmp_path / WORKTREE
+            fgraph(argv, repo.checkout, repo)
+        return repo
 
     @pytest.fixture
-    def refused(self, branch: Path) -> Outcome:
-        return fgraph(SET_PARALLEL, branch)
+    def branch(self, repo: FakeGit) -> Path:
+        """The worktree of the branch of the started Story."""
+        return repo.checkout.parent / WORKTREE
+
+    @pytest.fixture
+    def refused(self, branch: Path, repo: FakeGit) -> Outcome:
+        return fgraph(SET_PARALLEL, branch, repo)
 
     def test_set_exits_with_two_naming_the_story_the_branch_owns(self, refused: Outcome) -> None:
         assert (refused.status, refused.err.splitlines()[-1:]) == (
@@ -187,13 +162,17 @@ class TestAKeySetOnTheBranchOfAStartedStory:
             ],
         )
 
-    def test_nothing_is_written_on_the_branch(self, refused: Outcome, branch: Path) -> None:
-        assert (changes(branch), git(branch, "log", "-1", "--format=%s")) == (
-            "",
+    def test_nothing_is_written_on_the_branch(
+        self, refused: Outcome, branch: Path, repo: FakeGit
+    ) -> None:
+        assert (repo.uncommitted(branch), repo.head(branch).message) == (
+            [],
             "chore: start S-0001 in the record",
         )
 
-    def test_show_lists_the_configuration_on_the_branch(self, branch: Path) -> None:
-        assert fgraph(["config", "show"], branch).out.splitlines()[1] == (
+    def test_show_lists_the_configuration_on_the_branch(
+        self, branch: Path, repo: FakeGit
+    ) -> None:
+        assert fgraph(["config", "show"], branch, repo).out.splitlines()[1] == (
             "development.enabled = true"
         )

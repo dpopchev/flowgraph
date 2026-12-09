@@ -12,7 +12,9 @@ branches and tags of its own.
 
 import hashlib
 import shutil
-from collections.abc import Callable, Mapping, Sequence
+import tempfile
+from collections.abc import Callable, Iterator, Mapping, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from fnmatch import fnmatch
@@ -22,6 +24,7 @@ from typing import Any, NoReturn
 
 from flowgraph.development.commit import OpenGit
 from flowgraph.development.git_command import GitError, MergeConflictError
+from flowgraph.development.ignore_git import IgnoreRule
 from flowgraph.development.steps import LandingSteps, ReleaseSteps
 from flowgraph.development.work_tree import WorkTree
 
@@ -103,6 +106,7 @@ class FakeGit:
     origin: Origin | None = None
     tracked: set[str] = field(default_factory=set)
     held: tuple[Tree, Commit] | None = None
+    rules: list[IgnoreRule] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         self.checkout.mkdir(parents=True, exist_ok=True)
@@ -176,6 +180,10 @@ class FakeGit:
             self.tracked.add(branch)
         return self.origin
 
+    def ignore(self, pattern: str, source: str = ".gitignore", line: int = 1) -> None:
+        """Add a rule that ignores each path whose name, or whose path from the top, matches."""
+        self.rules.append(IgnoreRule(source, line, pattern))
+
     def remote(self) -> Origin:
         """The origin of the repository; GitError when it has none."""
         if self.origin is None:
@@ -205,6 +213,26 @@ class FakeGit:
         kept = {name: held for name, held in self.head(top).tree.items() if name not in named}
         return self.commit(top, message, kept | {n: on_disk[n] for n in named if n in on_disk})
 
+    def ignore_rule(self, top: Path, path: Path) -> IgnoreRule | None:
+        found = None
+        if not path.resolve().is_relative_to(top):
+            raise GitError(f"git check-ignore failed: {path} is outside the repository")
+        relative = path.resolve().relative_to(top)
+        for rule in self.rules:
+            bare = rule.pattern.strip("/")
+            if relative.as_posix() == bare or any(fnmatch(part, bare) for part in relative.parts):
+                found = rule
+        return found
+
+    @contextmanager
+    def checked_out_at(self, revision: str) -> Iterator[Path]:
+        """The files of the commit in a folder of their own, gone after the block."""
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary) / "before"
+            folder.mkdir()
+            write_tree(folder, {}, self.at(revision).tree)
+            yield folder
+
     def add_worktree(self, top: Path, branch: str, path: Path, at: str) -> None:
         commit = self.head(top) if at == "HEAD" else self.at(at)
         self.heads[branch] = commit.sha
@@ -216,7 +244,12 @@ class FakeGit:
         return next((path for path, on in self.worktrees.items() if on == branch), None)
 
     def uncommitted(self, top: Path) -> list[str]:
-        return differs(self.head(top).tree, read_tree(top))
+        held = self.head(top).tree
+        return [
+            name
+            for name in differs(held, read_tree(top))
+            if name in held or self.ignore_rule(top, top / name) is None
+        ]
 
     def changed_files(self, sha: str) -> list[str] | None:
         try:
@@ -347,6 +380,9 @@ class FakeGit:
             find_branches=lambda like: sorted(name for name in self.heads if fnmatch(name, like)),
             find_worktree=self.find_worktree,
             find_worktrees=lambda: list(self.worktrees),
+            ignores=lambda path: self.ignore_rule(top, path) is not None,
+            ignore_rule=partial(self.ignore_rule, top),
+            checked_out_at=self.checked_out_at,
             changed_files=self.changed_files,
             uncommitted_files=lambda: self.uncommitted(top),
             branch_files=lambda: differs(

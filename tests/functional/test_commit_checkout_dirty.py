@@ -1,19 +1,19 @@
 """The criterion of B-0049: fgraph commit names a dirty path of the checkout of main by a warning.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read. The
-Task is started in the worktree of its Story, where its work is; the checkout of main holds the
-changes that are not committed.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
+process is started (F-0047#1). The Task is started in the worktree of its Story, where its work is;
+the checkout of main holds the changes that are not committed.
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -26,12 +26,6 @@ ADD_STORY = ["add", "story", TITLE, *CRITERION]
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 MESSAGE = ("--message", "feat: name the files")
 ON = "[development]\nenabled = true\n"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 NAMED = "changed: src/named.py"
 WARNING = (
     "fgraph: warning: the checkout of main holds changes not committed: {files} "
@@ -39,14 +33,19 @@ WARNING = (
 )
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
 
 
 def started_task(
-    tmp_path: Path,
+    repo: FakeGit,
     output: str,
     *,
     title: str = "a title",
@@ -54,21 +53,19 @@ def started_task(
     start_task: bool = True,
 ) -> Path:
     """The worktree of a started Story whose T-0001 has the three texts, started when asked."""
-    checkout = tmp_path / "project"
+    checkout = repo.checkout
     record = checkout / ".fgraph"
     record.mkdir(parents=True)
-    git(checkout, "init", "--quiet", "--initial-branch", "main")
     (record / "config.toml").write_text(ON, encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
+    repo.commit_all(checkout, "chore: turn the development on")
     add_task = ["add", "task", title, "--parent", "S-0001", "--output", output, "--check", "true"]
     if description.strip():
         add_task += ["--description", description]
     for argv in (ADD_STORY, add_task, ["start", "S-0001"]):
-        fgraph(argv, checkout)
-    worktree = tmp_path / WORKTREE
+        fgraph(argv, checkout, repo)
+    worktree = repo.checkout.parent / WORKTREE
     if start_task:
-        fgraph(["start", "T-0001"], worktree)
+        fgraph(["start", "T-0001"], worktree, repo)
     return worktree
 
 
@@ -79,72 +76,61 @@ def changed(where: Path, *names: str) -> None:
         (where / name).write_text("a change\n", encoding="utf-8")
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
-def commit(cwd: Path, *argv: str) -> Outcome:
+def commit(cwd: Path, repo: FakeGit, *argv: str) -> Outcome:
     """The outcome of fgraph commit T-0001 with the arguments, run in cwd."""
-    return fgraph(["commit", "T-0001", *argv], cwd, **UNCHECKED)
+    return fgraph(["commit", "T-0001", *argv], cwd, repo, **UNCHECKED)
 
 
 @pytest.fixture
-def worktree(tmp_path: Path) -> Path:
+def worktree(repo: FakeGit) -> Path:
     """The Task names src/named.py; other.txt is tracked on main and changed there, uncommitted."""
-    worktree = started_task(tmp_path, NAMED)
-    checkout = tmp_path / "project"
+    worktree = started_task(repo, NAMED)
+    checkout = repo.checkout
     (checkout / "other.txt").write_text("committed\n", encoding="utf-8")
-    git(checkout, "add", "other.txt")
-    git(checkout, "commit", "--quiet", "--message", "chore: add other")
+    repo.commit_all(checkout, "chore: add other", "other.txt")
     changed(checkout, "other.txt")
     changed(worktree, "src/named.py")
     return worktree
 
 
 class TestTheDirtyCheckoutOfMain:
-    def test_a_tracked_file_changed_there_is_named_by_one_warning(self, worktree: Path) -> None:
-        outcome = commit(worktree, *MESSAGE)
+    def test_a_tracked_file_changed_there_is_named_by_one_warning(
+        self, worktree: Path, repo: FakeGit
+    ) -> None:
+        outcome = commit(worktree, repo, *MESSAGE)
         assert (outcome.status, outcome.err) == (0, WARNING.format(files="other.txt"))
 
     def test_untracked_and_tracked_files_are_named_in_order(
-        self, worktree: Path, tmp_path: Path
+        self, worktree: Path, repo: FakeGit
     ) -> None:
-        changed(tmp_path / "project", "new.txt")
-        outcome = commit(worktree, *MESSAGE)
+        changed(repo.checkout, "new.txt")
+        outcome = commit(worktree, repo, *MESSAGE)
         assert (outcome.status, outcome.err) == (0, WARNING.format(files="new.txt, other.txt"))
 
-    def test_it_exits_0_and_says_the_sha_of_the_commit(self, worktree: Path) -> None:
-        outcome = commit(worktree, *MESSAGE)
-        sha = git(worktree, "rev-parse", "HEAD")
+    def test_it_exits_0_and_says_the_sha_of_the_commit(self, worktree: Path, repo: FakeGit) -> None:
+        outcome = commit(worktree, repo, *MESSAGE)
+        sha = repo.head(worktree).sha
         assert (outcome.status, outcome.out) == (0, f"committed T-0001 of S-0001 at {sha}\n")
 
-    def test_the_commit_holds_the_named_file_alone(self, worktree: Path) -> None:
-        commit(worktree, *MESSAGE)
-        files = git(worktree, "show", "--name-only", "--format=", "HEAD").splitlines()
-        assert files == ["src/named.py"]
+    def test_the_commit_holds_the_named_file_alone(self, worktree: Path, repo: FakeGit) -> None:
+        commit(worktree, repo, *MESSAGE)
+        assert repo.changed_files(repo.head(worktree).sha) == ["src/named.py"]
 
-    def test_other_txt_stays_as_it_was_changed(self, worktree: Path, tmp_path: Path) -> None:
-        commit(worktree, *MESSAGE)
-        assert git(tmp_path / "project", "status", "--porcelain") == "M other.txt"
+    def test_other_txt_stays_as_it_was_changed(self, worktree: Path, repo: FakeGit) -> None:
+        commit(worktree, repo, *MESSAGE)
+        assert repo.uncommitted(repo.checkout) == ["other.txt"]
 
-    def test_a_clean_checkout_says_nothing(self, tmp_path: Path) -> None:
-        worktree = started_task(tmp_path, NAMED)
+    def test_a_clean_checkout_says_nothing(self, repo: FakeGit) -> None:
+        worktree = started_task(repo, NAMED)
         changed(worktree, "src/named.py")
-        assert commit(worktree, *MESSAGE).err == ""
+        assert commit(worktree, repo, *MESSAGE).err == ""
 
-    def test_a_path_git_ignores_there_says_nothing(self, tmp_path: Path) -> None:
-        worktree = started_task(tmp_path, NAMED)
-        checkout = tmp_path / "project"
+    def test_a_path_git_ignores_there_says_nothing(self, repo: FakeGit) -> None:
+        worktree = started_task(repo, NAMED)
+        checkout = repo.checkout
         (checkout / ".gitignore").write_text("local/\n", encoding="utf-8")
-        git(checkout, "add", ".gitignore")
-        git(checkout, "commit", "--quiet", "--message", "chore: ignore local")
+        repo.ignore("local/")
+        repo.commit_all(checkout, "chore: ignore local", ".gitignore")
         changed(checkout, "local/notes.txt")
         changed(worktree, "src/named.py")
-        assert commit(worktree, *MESSAGE).err == ""
+        assert commit(worktree, repo, *MESSAGE).err == ""

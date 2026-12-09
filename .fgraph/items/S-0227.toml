@@ -95,13 +95,16 @@ created = 2026-12-09 05:11:54+00:00
 
 [[tasks]]
 id = "T-1270"
-state = "started"
+state = "blocked"
 title = "Prove the ref of the knowledge lines of the text of fgraph show -> a new test asserts a line of show holds its ref, beside the work of 5d74381a"
 description = "Replaces the removed T-1245, whose work is committed at 5d74381a (src/flowgraph/status/show.py and the expected text of the tests the check runs). Files: tests/status/test_show_knowledge.py (the new test, marker as its neighbours, one assert). The first work commit of this Task is the commit of the test, so its parent, 5d74381a, lacks the test and the check fails there. Out of bounds: every other file; src/flowgraph/status/show.py stays as 5d74381a left it unless the new test shows it wrong, which is reported, not fixed."
 check = "uv run pytest -q -p no:cacheprovider tests/status/test_show_knowledge.py::test_a_knowledge_line_lists_its_ref tests/status/test_show_knowledge.py tests/status/test_show_progress.py tests/functional/test_amend_started.py tests/functional/test_amend_started_task.py tests/functional/test_dates_utc.py tests/functional/test_note_about_worktree.py tests/functional/test_note_feature.py tests/functional/test_note_finding.py tests/functional/test_note_kinds.py tests/functional/test_note_mark.py tests/functional/test_note_progress.py tests/functional/test_note_progress_mark.py tests/functional/test_note_supersedes.py tests/functional/test_note_supersedes_worktree.py tests/functional/test_about_items.py \"tests/functional/test_governs_file.py::TestAFileGovernedFromADirectoryBelowTheTop::test_show_lists_the_line_with_the_path_from_the_top\" && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "created: the test tests/status/test_show_knowledge.py::test_a_knowledge_line_lists_its_ref (one assert: a knowledge line of the text of fgraph show holds its ref after the day); the change of src/flowgraph/status/show.py and of the expected text, committed at 5d74381a for the removed T-1245, passes the check unchanged"
 created = 2026-12-09 05:38:35+00:00
 started = 2026-12-09 05:38:53+00:00
+since = 2026-12-09 05:50:40+00:00
+reason = "complete refused (exit 0 at 45f107c6^): the check names the absent test id beside the whole file tests/status/test_show_knowledge.py, and pytest does not fail on a missing node id when its file is also given -- reproduced at 45f107c6^: `8 passed, exit 0`. So a check of the form `file::new_test file ...` is green before the work. The same shape holds in the amended checks of T-1246 to T-1250 (each names the new test beside its whole file or beside tests that pass), so they are refused alike unless the check puts the new test where it alone runs red, or the new test comes without its file listed. Test commit 45f107c6 is green (149 passed, ruff, pyright)."
+waiting_on = "coordinator"
 
 [[knowledge]]
 kind = "finding"

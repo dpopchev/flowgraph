@@ -52,3 +52,9 @@ supersedes = [
     "B-0125#1",
     "B-0125#2",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Not served by the Tasks drafted on 2026-12-09 (drafter sonnet-b0125): when every changed file the started Task names is held by another open Task, fgraph commit refuses with nothing to commit and its message does not name the held files, since an existing test matches that message with ^...$. Open for the developer: whether that refusal also names each held file and its owner (a change to CommitTaskError, a new Task)."
+noted = 2026-12-09 08:18:37+00:00
+mark = "open"

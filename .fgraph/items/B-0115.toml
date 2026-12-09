@@ -6,6 +6,7 @@ about = [
     "knowledge-line",
     "mark",
 ]
+complexity = "medium"
 created = 2026-12-08 14:38:50+00:00
 filed_during = "S-0226"
 

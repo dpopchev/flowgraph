@@ -94,3 +94,8 @@ task = "T-1305"
 text = "red: exit 5 (no test selected by -k plain_git before the edit; the unedited old test failed on T-1305's code)"
 noted = 2026-12-09 15:54:35+00:00
 task = "T-1306"
+
+[[progress]]
+text = "red: exit 1 (the docs held no such sentence before the edit)"
+noted = 2026-12-09 16:01:35+00:00
+task = "T-1307"

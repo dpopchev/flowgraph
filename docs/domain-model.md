@@ -1210,7 +1210,9 @@ tree on main; it is asked only off main (B-0049).
 a hook asks it before a write. It is `path_scope` of `src/flowgraph/brief/path_scope.py`, a view:
 it reads and writes nothing. The path is read from the directory it is run in when relative and
 need not exist. The tree of the path is the worktree of the repository it is under; the work item
-is the owner of the branch `wi/<id>-*` of that tree, wherever fgraph runs. Said holds the status
+is the owner of the branch `wi/<id>-*` of that tree, wherever fgraph runs. The work tree of a bare
+repository (its git dir with GIT_WORK_TREE, which git lists as no checkout) counts as a tree of it.
+Said holds the status
 `run` returns, 0 by default. The cases, in order:
 
 - a record outside a git work tree is refused, exit 2: `<path> cannot be answered: the record is

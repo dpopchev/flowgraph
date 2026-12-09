@@ -180,9 +180,16 @@ def worktree_of_branch(work_tree: Path, branch: str) -> Path | None:
 
 
 def worktrees(work_tree: Path) -> list[Path]:
-    """Adapter: every worktree of the repository of the work tree, its first checkout first."""
-    listed = run_git(work_tree, "worktree", "list", "--porcelain").splitlines()
-    return [Path(line.removeprefix("worktree ")) for line in listed if line.startswith("worktree ")]
+    """Adapter: every worktree of the repository of the work tree, its first checkout first.
+
+    A bare git dir is listed as a block marked bare, with no checkout, so it is left out.
+    """
+    blocks = run_git(work_tree, "worktree", "list", "--porcelain").split("\n\n")
+    return [
+        Path(block[0].removeprefix("worktree "))
+        for block in (lines.splitlines() for lines in blocks)
+        if block and block[0].startswith("worktree ") and "bare" not in block
+    ]
 
 
 def remove_worktree(work_tree: Path, path: Path) -> None:

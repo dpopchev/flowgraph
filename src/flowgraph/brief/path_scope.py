@@ -33,8 +33,12 @@ def _out(path: str, why: str) -> Said:
 
 
 def _tree_of(path: Path, work_tree: WorkTree, open_git: OpenGit) -> WorkTree | None:
-    """The work tree, of the repository of the record, the path is under; the deepest, or None."""
-    held = [tree for tree in work_tree.find_worktrees() if path.is_relative_to(tree.resolve())]
+    """The work tree, of the repository of the record, the path is under; the deepest, or None.
+
+    The work tree of the record counts too: a bare git dir lists no checkout of its own.
+    """
+    trees = [work_tree.path, *work_tree.find_worktrees()]
+    held = [tree for tree in trees if path.is_relative_to(tree.resolve())]
     deepest = max(held, key=lambda tree: len(tree.resolve().parts), default=None)
     return None if deepest is None else open_git(deepest)
 

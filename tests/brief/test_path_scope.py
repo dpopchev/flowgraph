@@ -166,3 +166,13 @@ def test_a_path_of_the_record_is_answered_as_any_other() -> None:
 def test_a_record_outside_a_git_work_tree_is_refused() -> None:
     with pytest.raises(PathScopeError, match="the record is not inside a git work tree"):
         path_scope("a.txt", HOME, store(), RECORD, lambda _: None, True)
+
+
+def test_a_path_in_the_work_tree_of_a_bare_repository_is_judged_there() -> None:
+    bare = tree(HOME, "wi/S-0001-a-slug")
+    places = {RECORD: bare, HOME: bare}
+    rows = store(item(NAMING))
+    named = path_scope(f"{HOME}/src/named.py", HOME, rows, RECORD, places.__getitem__, True)
+    other = path_scope(f"{HOME}/other.txt", HOME, rows, RECORD, places.__getitem__, True)
+    assert named == IN
+    assert other == out(f"{HOME}/other.txt", "T-0001 of S-0001 does not name it")

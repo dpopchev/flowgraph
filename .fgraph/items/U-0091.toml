@@ -53,3 +53,12 @@ description = "Files: tests/functional/test_quickstart.py, tests/functional/test
 check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_quickstart.py tests/functional/test_agents.py"
 expected_output = "tests/functional/test_quickstart.py and tests/functional/test_agents.py pass under FGRAPH_NO_PROCESS, the fgraph lines of docs/quickstart.md and docs/agents.md run through run() in process"
 created = 2026-12-09 05:34:01+00:00
+
+[[tasks]]
+id = "T-1268"
+state = "backlog"
+title = "Convert the two modules of starts and adds at one time to threads -> they start no fgraph process"
+description = "Files: tests/functional/test_starts_at_one_time.py (the whole module, its in-process tests too; on the fake git), tests/functional/test_writes_at_one_time.py. The lock is fcntl.flock on the record directory, per open file description, so threads that each open it contend as processes do (not tried in the draft). Whether the race of two starts on real git stays as a test is open (the open finding on U-0091). test_writes_at_one_time failed under load in both draft clones (one of four adds exited 2, 2026-12-09)."
+check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_starts_at_one_time.py tests/functional/test_writes_at_one_time.py"
+expected_output = "tests/functional/test_starts_at_one_time.py and tests/functional/test_writes_at_one_time.py pass under FGRAPH_NO_PROCESS, each concurrent command a thread calling run() with the real lock of the record"
+created = 2026-12-09 05:34:03+00:00

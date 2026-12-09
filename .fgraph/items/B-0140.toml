@@ -23,3 +23,16 @@ description = "Changes src/flowgraph/about/carried.py (term_files takes record: 
 check = "uv run pytest -q -p no:cacheprovider tests/about tests/functional/test_about_term.py"
 expected_output = "fgraph about TERM lists under files no path under the record folder; a term whose completed item's commit also changed the record lists its source files alone (files (1), shipment.py  (S-0001))"
 created = 2026-12-09 22:44:56+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "Decided by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter haiku-b0140: the files a term carries leave out every path under the record folder, read from the record's own path (.fgraph/, fgraph/, or what fgraph.record or --dir names), never a literal; the expected of B-0140 is amended to say so. touched_by of fgraph about PATH stays as it is: a record file asked about lists the commits that touched it, which is accurate. One Task, complexity low."
+noted = 2026-12-09 22:44:57+00:00
+mark = "standing"
+about = [
+    "term",
+    "record",
+]
+governs = [
+    "src/flowgraph/about/carried.py",
+]

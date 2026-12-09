@@ -33,13 +33,15 @@ commit = "aca452ae096c36d9d7c3b687e8d2c0e7724420e1"
 
 [[tasks]]
 id = "T-1343"
-state = "started"
+state = "completed"
 title = "Add the remove field of the tool relate of fgraph mcp -> a relation taken back through the tool"
 description = "Changes src/flowgraph/mcp/terms.py (remove: bool = Field(default=False, description=\"take the relation back; both terms stand\") on RelateArguments; _relate puts --remove before --; the module docstring and the tool description), tests/mcp/terms/test_term_tools.py (test_relate_with_remove_runs_relate_with_remove), docs/agents.md (line 70, mcp__fgraph__relate, or with remove take that relation back), docs/reference.md (near lines 583-584, the tools terms and relate), docs/domain-model.md (near lines 1610-1613, relate takes remove). The last Task of S-0241; make check before its commit. Drafted by drafter sonnet-s0241 on 2026-12-09."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/terms/test_term_tools.py"
 expected_output = "a call of the tool relate with remove true runs [\"relate\", \"--remove\", \"--\", A, KIND, B]; without remove the argv is unchanged; docs/agents.md, docs/reference.md and docs/domain-model.md say relate takes remove"
 created = 2026-12-09 21:51:31+00:00
 started = 2026-12-09 22:07:25+00:00
+completed = 2026-12-09 22:11:47+00:00
+commit = "4105fe4a23f56c3e86d87ed102949a2a97eff260"
 
 [[knowledge]]
 kind = "decision"

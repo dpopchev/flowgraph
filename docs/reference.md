@@ -174,8 +174,10 @@ fgraph about src/gate.py
 
 A file a later commit deleted is answered the same: the text is read as a path when a
 commit of the history of HEAD changed a file at that path from the top of the work tree,
-so the items whose commits touched it are listed after it is gone; a pattern, a
-directory and a path git never knew are not, and a mistyped id is refused as before.
+so the items whose commits touched it are listed after it is gone. A path with a slash
+that no commit and no line knows is answered as a file no commit touched, exit 0; a
+pattern, a directory and a dotted name with no slash are refused as before, and so is
+a mistyped id.
 
 ```sh
 git rm --quiet src/gate.py

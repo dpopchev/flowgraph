@@ -40,16 +40,13 @@ commit = "02bdb32e699987b9baf01683241ffacd1b785057"
 
 [[tasks]]
 id = "T-1265"
-state = "blocked"
+state = "started"
 title = "Convert the ten modules of MCP and command reads without git -> they run fgraph in process"
 description = "Files: tests/functional/test_mcp_status_short.py, tests/functional/test_mcp_terms.py, tests/functional/test_mcp_terms_named.py, tests/functional/test_mcp_planning.py, tests/functional/test_mcp_reads.py, tests/functional/test_mcp_record_held.py, tests/functional/test_mcp_note.py, tests/functional/test_mcp_knowledge_mark.py, tests/functional/test_terms_json.py, tests/functional/test_knowledge_ref_everywhere.py; tests/functional/command.py only if a module needs the error output of mcp_session. tests/functional/test_mcp_reads.py is governed by B-0091#3: keep every test name, and say in the hand-back that a green run does not prove the cause of its flake gone. Seen failing in the draft on test_mcp_note.py alone (exit 1)."
 check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_status_short.py tests/functional/test_mcp_terms.py tests/functional/test_mcp_terms_named.py tests/functional/test_mcp_planning.py tests/functional/test_mcp_reads.py tests/functional/test_mcp_record_held.py tests/functional/test_mcp_note.py tests/functional/test_mcp_knowledge_mark.py tests/functional/test_terms_json.py tests/functional/test_knowledge_ref_everywhere.py"
 expected_output = "the ten modules pass under FGRAPH_NO_PROCESS, starting no fgraph process"
 created = 2026-12-09 05:33:56+00:00
 started = 2026-12-09 12:06:33+00:00
-since = 2026-12-09 12:08:46+00:00
-reason = "commit 02bdb32e of T-1264 left tests/conftest.py out (3 files committed: command.py, test_mcp_status.py, test_conftest_process.py), so the guard fixture of T-1264 is uncommitted in the worktree and T-1265's commit is refused: its brief does not name tests/conftest.py. T-1265's ten modules are converted and pass under FGRAPH_NO_PROCESS (139 passed, ruff and pyright clean), uncommitted. Needs: the coordinator commits tests/conftest.py (T-1264's output) or has the brief of T-1265 name it."
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1266"

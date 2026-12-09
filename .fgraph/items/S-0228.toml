@@ -14,6 +14,11 @@ completed = 2026-12-09 05:31:16+00:00
 agent = "sonnet-s0228"
 commit = "0fa5d432"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0228 on 2026-12-09 with the installed fgraph 0.36.0, built at the landing of S-0228 (0fa5d432). In a throwaway repository with the project term waybill, the process term story and three live standing decisions of S-0001 (one governing src/dispatch.py about waybill, one of over 150 characters, one plain), fgraph context with the default budget exited 0 in 439 of 10000 characters and printed after the status `project: waybill`, `process: story` and the three standing lines newest first, as `S-0001#1  src/dispatch.py  waybill  Every shipment keeps its waybill number on the dispatch record.` and `S-0001#2  no file  no term  Long standing decision text ... issued once when the ...`, the long text cut at exactly 100 characters, the dots included. With --budget 438 it exited 0 in 277 characters: the two term lines, one standing line and `... 2 more standing lines: fgraph knowledge --live --mark standing`. On the record of flowgraph, fgraph context exited 0 in 9850 of 10000 characters: the project and process lines, 17 standing lines each with its ref, files, terms and cut text, then `... 29 more standing lines: fgraph knowledge --live --mark standing` and `... 606 more: fgraph knowledge --live`. Of 46 live standing lines 17 are printed and 29 counted, as the decision S-0228#2 shares the budget."
+on = 2026-12-09 05:33:41+00:00
+
 [criterion]
 given = "a record with terms of the project and of the process and with live standing lines"
 when = "a SessionStart hook runs fgraph context"

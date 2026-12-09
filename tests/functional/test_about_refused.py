@@ -36,7 +36,20 @@ def items(tmp_path: Path) -> Path:
 
 COMMANDS = [
     ["add", "story", "another", *CRITERION, *ABOUT],
-    ["add", "bug", "another", "--observed", "a", "--expected", "b", *ABOUT],
+    [
+        "add",
+        "bug",
+        "another",
+        "--observed",
+        "a",
+        "--expected",
+        "b",
+        "--steps",
+        "fgraph init",
+        "--seen-on",
+        "fgraph 0.37.0",
+        *ABOUT,
+    ],
     ["add", "feature", "another", "--criterion", "a developer sees it", *ABOUT],
     ["amend", "S-0001", *ABOUT],
     ["amend", "F-0001", *ABOUT],

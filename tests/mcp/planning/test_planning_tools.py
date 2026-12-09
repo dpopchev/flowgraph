@@ -52,6 +52,11 @@ def test_an_amend_of_a_task_gives_its_output_and_its_check() -> None:
     assert given == ["amend", "T-0001", "--output=changed: a.py", "--check=make test"]
 
 
+def test_an_amend_of_the_steps_and_seen_on_of_a_bug_gives_both() -> None:
+    given = argv("amend", id="B-0001", steps="run it", seen_on="fgraph 0.37.0")
+    assert given == ["amend", "B-0001", "--steps=run it", "--seen-on=fgraph 0.37.0"]
+
+
 def test_an_amend_with_its_deviation_gives_it() -> None:
     given = argv("amend", id="S-0001", title="t", deviation="why it changed")
     assert given[-1] == "--deviation=why it changed"

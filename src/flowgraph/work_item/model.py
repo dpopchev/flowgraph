@@ -207,7 +207,7 @@ def make_work_item(
     """
     kind = item_id.kind
     if not isinstance(criterion, kind.takes):
-        stated = f"{STATES[kind.takes]}, not {STATES[type(criterion)]}"
+        stated = f"{STATES[kind.takes[0]]}, not {STATES[type(criterion)]}"
         raise CriterionError(f"{kind.article} {kind.noun} states {stated}")
     to_the_second = created.replace(microsecond=0)
     titled = said("title", title)

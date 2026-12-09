@@ -108,7 +108,7 @@ def _kinds_since(store: Store, last: Version | None, steps: ReleaseSteps) -> lis
 
 def _unverified(since: list[tuple[Kind, WorkItemRow]]) -> list[str]:
     """The ids of the work items that take an answer of their closing and hold none, as read."""
-    return [row.id for kind, row in since if kind.takes is not Hypothesis and not row.verified]
+    return [row.id for kind, row in since if Hypothesis not in kind.takes and not row.verified]
 
 
 def _nothing_since(last: Version | None) -> str:

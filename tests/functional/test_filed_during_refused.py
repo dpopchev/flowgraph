@@ -14,7 +14,19 @@ pytestmark = pytest.mark.functional
 
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 ADD_STORY = ["add", "story", "a title", *CRITERION]
-ADD_BUG = ["add", "bug", "a bug title", "--observed", "it fails", "--expected", "it works"]
+ADD_BUG = [
+    "add",
+    "bug",
+    "a bug title",
+    "--observed",
+    "it fails",
+    "--expected",
+    "it works",
+    "--steps",
+    "fgraph init",
+    "--seen-on",
+    "fgraph 0.37.0",
+]
 DURING = ["--filed-during", "S-0001"]
 FILED = (ADD_STORY, [*ADD_BUG, *DURING])
 TASK_FOR_BUG = ["add", "task", "a task title", "--parent", "B-0001", "--output", "an output"]

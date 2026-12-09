@@ -10,7 +10,19 @@ CRITERION = ["--given", "g", "--when", "w", "--then", "t"]
 ADDS = {
     "story": ["add", "story", "a title", *CRITERION],
     "upkeep": ["add", "upkeep", "a title", *CRITERION],
-    "bug": ["add", "bug", "a title", "--observed", "o", "--expected", "e"],
+    "bug": [
+        "add",
+        "bug",
+        "a title",
+        "--observed",
+        "o",
+        "--expected",
+        "e",
+        "--steps",
+        "fgraph init",
+        "--seen-on",
+        "fgraph 0.37.0",
+    ],
     "spike": ["add", "spike", "a title", "--hypothesis", "is it so?"],
 }
 

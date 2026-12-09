@@ -33,6 +33,26 @@ def test_a_brief_with_nothing_beside_its_work_item_is_exactly_the_text_of_show()
     assert brief_text(BARE) == show_text(DETAIL)
 
 
+def test_the_brief_of_a_bug_lists_its_steps_and_what_it_was_seen_on() -> None:
+    detail = WorkItemDetail(
+        "B-0001",
+        "a title",
+        "started",
+        "",
+        [],
+        observed="it fails",
+        expected="it holds",
+        steps="run it",
+        seen_on="fgraph 0.37.0",
+    )
+    shown = brief_text(Brief(detail, None, None, None, (), ()))
+    assert shown.splitlines()[3:6] == [
+        "  expected     it holds",
+        "  steps        run it",
+        "  seen on      fgraph 0.37.0",
+    ]
+
+
 def test_the_worktree_lists_the_branch_and_the_path() -> None:
     brief = Brief(DETAIL, "wi/S-0002-a", Path("/w/S-0002-a"), None, (), ())
     assert brief_text(brief).removeprefix(show_text(DETAIL)) == (

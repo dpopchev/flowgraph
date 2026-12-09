@@ -69,10 +69,12 @@ class UpkeepArguments(_Scenario):
 
 
 class BugArguments(_Piece):
-    """The arguments of add_bug: what is observed and what is expected."""
+    """The arguments of add_bug: observed and expected, its steps and what it was seen on."""
 
     observed: str = Field(description="what happens")
     expected: str = Field(description="what we wish to see")
+    steps: str = Field(description="the steps that reproduce it")
+    seen_on: str = Field(description="what it was seen on, as a version")
 
 
 class SpikeArguments(_Piece):

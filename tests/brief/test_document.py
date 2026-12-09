@@ -152,6 +152,8 @@ def test_the_criterion_of_a_story_holds_its_given_when_then_and_null_for_the_res
         "given": "a",
         "hypothesis": None,
         "observed": None,
+        "seen_on": None,
+        "steps": None,
         "then": "c",
         "when": "b",
     }
@@ -164,6 +166,21 @@ def test_the_criterion_of_a_bug_holds_what_is_observed_and_expected() -> None:
         "it holds",
         None,
     )
+
+
+def test_the_criterion_of_a_bug_holds_its_steps_and_what_it_was_seen_on() -> None:
+    bug = Brief(
+        WorkItemDetail(
+            "B-0001", "a bug", "backlog", "", [], steps="run it", seen_on="fgraph 0.37.0"
+        ),
+        None,
+        None,
+        None,
+        (),
+        (),
+    )
+    criterion = parsed(bug)["criterion"]
+    assert (criterion["steps"], criterion["seen_on"]) == ("run it", "fgraph 0.37.0")
 
 
 def test_the_criterion_of_a_spike_holds_its_hypothesis_decision_and_answer() -> None:

@@ -18,57 +18,87 @@ then = "show prints the lines steps and seen on, with the texts given, beside ob
 
 [[tasks]]
 id = "T-1293"
-state = "backlog"
+state = "completed"
 title = "Add Reproduced and make_reproduced to src/flowgraph/criterion/model.py -> a Bug takes a criterion holding its steps and what it was seen on, and every match on a Defect takes both forms"
 description = "Files: src/flowgraph/criterion/model.py (Reproduced, its own frozen dataclass of observed, expected, steps and seen_on with no base class, built only by make_reproduced through said(); the unions Criterion and OpenCriterion gain it; its entry in STATES; `| Reproduced()` in settled; a case Reproduced() of four keys in criterion_parts), src/flowgraph/criterion/__init__.py (the exports), src/flowgraph/criterion/run.py (case Defect() | Reproduced() near line 24), src/flowgraph/work_item/id.py (Kind.takes becomes a tuple of forms; make_kind(noun, article, prefix, *takes), (Scenario,) when none is given), src/flowgraph/work_item/model.py (the isinstance near line 209 on the tuple, the refusal worded from STATES[kind.takes[0]] so the line of a Bug is unchanged), src/flowgraph/bug/model.py (BUG = make_kind(\"Bug\", \"a\", \"B\", Defect, Reproduced)), src/flowgraph/development/release.py (near line 111, Hypothesis not in kind.takes), src/flowgraph/work_item/verify.py (case Defect() | Reproduced() in _expected_of near line 56; line 103 keeps make_defect, which is S-0249), src/flowgraph/work_item/amend.py (PARTS keyed by a tuple of forms, (Defect, Reproduced), and a case Reproduced() that rewrites observed and expected; the fields of Amendment wait for the Task of amend), tests/criterion/test_reproduced.py (new), tests/work_item/test_work_item_criterion.py (the assertion near line 64 on takes becomes tuples, ((Scenario,), (Defect,)) in the drafter's clone). No subclass of a variant: S-0248#2, point 4. Red in the drafter's clone before the work: exit 4, the new file absent; whole suite after it: 7861 passed. Out of bounds: every other file; a test that fails and is not named here is reported, never edited."
 check = "uv run pytest -q -p no:cacheprovider tests/criterion/test_reproduced.py && uv run pytest -q -p no:cacheprovider tests/criterion tests/bug tests/work_item tests/development && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "created: tests/criterion/test_reproduced.py; make_reproduced(observed, expected, steps, seen_on) builds the frozen variant Reproduced, a blank steps or seen_on raising EmptyPartError naming it; criterion_parts lists its four keys; its run line is its expected; the Bug kind takes Defect and Reproduced; settled, _expected_of and the match of amend take it; Defect and make_defect are unchanged"
 created = 2026-12-09 13:28:56+00:00
+started = 2026-12-09 13:55:20+00:00
+completed = 2026-12-09 13:58:03+00:00
+commit = "d6496e448180b44f01194085c7a3a40e6a6b3970"
 
 [[tasks]]
 id = "T-1295"
-state = "backlog"
+state = "completed"
 title = "Add ReproducedFile to src/flowgraph/held/file.py -> a Bug file holding steps and seen_on is written and read whole, and one filed before reads as it was"
 description = "Files: src/flowgraph/held/file.py (a fifth edge model ReproducedFile of the four keys, extra forbid, no defaults, joined to AnyCriterionFile; DefectFile unchanged, so a file of two keys reads as a Defect, one of four as a Reproduced and one of three as neither; a ReproducedFile case in criterion_held and in decision_held), tests/work_item/test_work_item_reproduced_file.py (new). Red in the drafter's clone before the work: exit 4, the new file absent; after it tests/work_item, tests/held and the new file gave 750 passed, the whole suite not run on this commit (S-0248#2, point 1). Out of bounds: every other file; a test that fails and is not named here is reported, never edited."
 check = "uv run pytest -q -p no:cacheprovider tests/work_item/test_work_item_reproduced_file.py && uv run pytest -q -p no:cacheprovider tests/held tests/work_item/test_work_item_criterion.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "created: tests/work_item/test_work_item_reproduced_file.py; the criterion table of a Reproduced is its four keys and reads back equal; a Defect is written with its two keys and reads back equal; a file holding steps and no seen_on is refused at the read, naming the file"
 created = 2026-12-09 13:29:07+00:00
+started = 2026-12-09 13:58:04+00:00
+completed = 2026-12-09 14:00:17+00:00
+commit = "94f2c7b15f3ce9590e77a7464cf57e20c9fb8db4"
 
 [[tasks]]
 id = "T-1296"
-state = "backlog"
+state = "completed"
 title = "Require --steps and --seen-on of fgraph add bug and of the tool add_bug -> an add with either left out is refused, exit 2, and the Bug is filed with both"
 description = "Files: src/flowgraph/parser/add.py (the options --steps and --seen-on of add bug after --expected, each required, metavar TEXT, with its help), src/flowgraph/parser/stated.py (criterion_added builds make_reproduced from observed, expected, steps and seen_on), src/flowgraph/mcp/adds.py (BugArguments gets the two required text fields steps and seen_on, forwarded as --steps= and --seen-on=), src/flowgraph/work_item/views.py (WorkItemDetail gets steps and seen_on after expected, empty by default: without them every show of a Bug filed with steps raised TypeError in the drafter's clone), tests/parser/test_add_bug_reproduced.py (new). The Bug add of each of these gains --steps and --seen-on (59 entries failed in the drafter's sample without them): tests/functional/test_about_refused.py, tests/functional/test_add_finding_branch.py, tests/functional/test_add_untagged_warning.py, tests/functional/test_amends_read.py (the ADD_BUG list near line 19), tests/functional/test_amends_refused.py, tests/functional/test_block_work_item.py, tests/functional/test_complete_bug.py (the Bug list near line 19, the blank-part adds near line 86, and the refusal of --given on a Bug, which now names its steps and what it was seen on), tests/functional/test_depends_on_refused.py, tests/functional/test_feature.py, tests/functional/test_filed_during.py, tests/functional/test_filed_during_refused.py, tests/functional/test_land_run_line.py, tests/functional/test_mcp_planning.py (the add_bug call near line 96 and its argv), tests/functional/test_realizes.py, tests/functional/test_release_verified.py, tests/functional/test_verify_kinds.py, tests/parser/test_complexity.py (the bug row near line 13), tests/parser/test_realizes.py (the bug row near line 13), tests/mcp/adds/test_add_tools.py (the two add_bug tests near lines 63 and 136). The functional harness is said to give the message of an argparse refusal in neither stream, so the functional test asserts exit 2 and tests/parser/test_add_bug_reproduced.py asserts the name of the option (S-0248#2, point 2). Red in the drafter's clone before the work: exit 4, the new file absent; after it tests/functional, tests/parser and tests/mcp passed, the whole suite not rerun on this commit (S-0248#2, point 1). Out of bounds: fgraph amend and the tool amend (the next Task), src/flowgraph/work_item/verify.py, every other file; a test that fails and is not named here is reported, never edited."
 check = "uv run pytest -q -p no:cacheprovider tests/parser/test_add_bug_reproduced.py && uv run pytest -q -p no:cacheprovider tests/functional/test_about_refused.py tests/functional/test_add_finding_branch.py tests/functional/test_add_untagged_warning.py tests/functional/test_amends_read.py tests/functional/test_amends_refused.py tests/functional/test_block_work_item.py tests/functional/test_complete_bug.py tests/functional/test_depends_on_refused.py tests/functional/test_feature.py tests/functional/test_filed_during.py tests/functional/test_filed_during_refused.py tests/functional/test_land_run_line.py tests/functional/test_mcp_planning.py tests/functional/test_realizes.py tests/functional/test_release_verified.py tests/functional/test_verify_kinds.py tests/parser/test_complexity.py tests/parser/test_realizes.py tests/mcp/adds && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "created: tests/parser/test_add_bug_reproduced.py; the parser of fgraph add bug takes --steps and --seen-on and exits 2 naming the one left out; the add files a Reproduced, a blank text refused naming steps or seen_on; BugArguments requires both fields and forwards --steps= and --seen-on=; WorkItemDetail holds steps and seen_on; every Bug add of the test suite carries both"
 created = 2026-12-09 13:29:22+00:00
+started = 2026-12-09 14:00:19+00:00
+completed = 2026-12-09 14:05:38+00:00
+commit = "04a77b7712c60191a3d529b71f56f279e8fc06fe"
 
 [[tasks]]
 id = "T-1297"
-state = "backlog"
+state = "completed"
 title = "Take --steps and --seen-on in fgraph amend and in the tool amend -> a Bug filed before takes both at once, one alone refused, exit 2; a Bug that holds them takes either"
 description = "Files: src/flowgraph/work_item/amend.py (the fields steps and seen_on of Amendment after expected; the names of PARTS grow to observed, expected, steps and seen_on; the case Defect(): neither option given make_defect, both given make_reproduced, one alone NoSuchPartError, \"B-0001 was filed without steps and seen on: amend --steps and --seen-on together\", an error already mapped to exit 2; the case Reproduced() rewrites any of the four), src/flowgraph/parser/amend.py (the two options beside --observed), src/flowgraph/parser/command.py (the positional Amendment(...) near line 127 takes the two new fields), src/flowgraph/mcp/planning.py (AmendArguments gets the two optional text fields after expected, forwarded by _amend), tests/work_item/test_work_item_amend_steps.py (new), tests/mcp/planning/test_planning_tools.py (the new test test_an_amend_of_the_steps_and_seen_on_of_a_bug_gives_both), tests/command/test_feature_amend.py (two rows and two ids: a Feature refuses both), tests/work_item/test_work_item_criterion.py and tests/functional/test_complete_bug.py (the refusal on a Story now reads \"has no observed, expected, steps or seen_on\"). Decided by the coordinator on 2026-12-09: one option alone on a Bug filed before is refused. Red in the drafter's clone before the work: exit 4, the new test absent; whole suite after it: 7876 passed. Out of bounds: the readers of fgraph show and fgraph brief (the next Task), every other file; a test that fails and is not named here is reported, never edited."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/planning/test_planning_tools.py::test_an_amend_of_the_steps_and_seen_on_of_a_bug_gives_both && uv run pytest -q -p no:cacheprovider tests/work_item/test_work_item_amend_steps.py && uv run pytest -q -p no:cacheprovider tests/work_item tests/command tests/mcp tests/functional/test_complete_bug.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "created: tests/work_item/test_work_item_amend_steps.py; a Bug filed before given both options becomes a Reproduced, given one alone it is refused, exit 2; a Reproduced given --seen-on alone keeps its steps, given --expected alone keeps both; a Feature and a Story refuse both options; the tool amend forwards --steps= and --seen-on="
 created = 2026-12-09 13:29:34+00:00
+started = 2026-12-09 14:05:40+00:00
+completed = 2026-12-09 14:08:47+00:00
+commit = "6c643e7bf8ff3f47633c42dcd0b41d37ee1fcc24"
 
 [[tasks]]
 id = "T-1298"
-state = "backlog"
+state = "completed"
 title = "Show steps and seen on in fgraph show and fgraph brief, and steps and seen_on in their JSON -> a Bug filed with them prints both lines, one filed before prints neither"
 description = "Files: src/flowgraph/status/show.py (the stated dict of show_text gains \"steps\" and \"seen on\" right after \"expected\"; the label column is 13 wide; a part that is empty prints no line), src/flowgraph/status/show_document.py (the _criterion dict gains steps and seen_on), src/flowgraph/brief/document.py (the _criterion dict gains steps and seen_on), tests/functional/test_bug_reproduced_shown.py (new: fgraph add bug --title T --observed O --expected E --steps \"fgraph init; fgraph show X-1\" --seen-on \"fgraph 0.37.0\", then fgraph show B-0001 prints the lines steps and seen on with the texts given, beside observed and expected), tests/brief/test_text.py (the new test test_the_brief_of_a_bug_lists_its_steps_and_what_it_was_seen_on), tests/status/test_show_document.py (the new test test_the_criterion_of_a_bug_holds_its_steps_and_what_it_was_seen_on and the key dict near line 172), tests/brief/test_document.py (the new test of the same name and the key dict near line 154), tests/functional/test_show_json.py (the key dict near line 84), tests/functional/test_complete_bug.py (the text of show gains the two lines). The text of fgraph brief needs no file of its own: brief_text of src/flowgraph/brief/text.py begins with show_text. Red in the drafter's clone before the work: exit 4, the new file absent; after it the whole suite gave one failure, in the drafter's own new test, fixed there and not rerun whole (S-0248#2, point 1). Out of bounds: docs/reference.md and docs/domain-model.md (the next Task), every other file; a test that fails and is not named here is reported, never edited."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_bug_reproduced_shown.py && uv run pytest -q -p no:cacheprovider tests/brief/test_text.py::test_the_brief_of_a_bug_lists_its_steps_and_what_it_was_seen_on tests/status/test_show_document.py::test_the_criterion_of_a_bug_holds_its_steps_and_what_it_was_seen_on tests/brief/test_document.py::test_the_criterion_of_a_bug_holds_its_steps_and_what_it_was_seen_on && uv run pytest -q -p no:cacheprovider tests/status tests/brief tests/functional/test_complete_bug.py tests/functional/test_show_json.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "created: tests/functional/test_bug_reproduced_shown.py, the Given / When / Then of S-0248 run end to end; the text of fgraph show prints observed, expected, steps, seen on in that order, and the text of fgraph brief the same, since it begins with show_text; the JSON criterion of show and of brief holds steps and seen_on, ten parts, null for a Bug filed before"
 created = 2026-12-09 13:29:46+00:00
+started = 2026-12-09 14:08:49+00:00
+completed = 2026-12-09 14:12:34+00:00
+commit = "501854668a883355c905c80c9c0e745045553e71"
 
 [[tasks]]
 id = "T-1299"
-state = "backlog"
+state = "completed"
 title = "Say --steps, --seen-on and the Bug filed before in docs/domain-model.md and docs/reference.md -> both documents describe a Bug that holds its steps and what it was seen on"
 description = "Files: docs/domain-model.md (near lines 83 and 126, what a Bug carries and its fields; 760, the options a Feature refuses; 909, the Bug of a no at verify; 1129 and 1412, the JSON criterion of eight parts becomes ten; 3195, the file of a Bug with its two keys more; 3231 and 3237, the forms Defect and Reproduced and the parts of amend; 4993, the row of a Bug with input, steps, technical drops steps from the refused keys), docs/reference.md (near line 1119, the example of add bug, which needs both options; 2718 to 2737, the section of a Bug: the examples of add and show, amend, the Bug filed before, the Bug of a no at verify; 3699, the options a Feature refuses). Run make check before the commit. Red on main before the work: grep exit 1; whole suite in the drafter's clone after it: 7881 passed. Last Task of S-0248. Out of bounds: every other file."
 check = "grep -q -e '--seen-on' docs/reference.md && grep -q -e '--seen-on' docs/domain-model.md && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "changed: docs/domain-model.md and docs/reference.md name the two options, the two keys of the file of a Bug, the forms Defect and Reproduced, the two lines of fgraph show, the ten parts of the JSON criterion, the rule of fgraph amend, and that the Bug a no at fgraph verify files holds neither until S-0249"
 created = 2026-12-09 13:29:54+00:00
+started = 2026-12-09 14:12:40+00:00
+completed = 2026-12-09 14:30:32+00:00
+commit = "023c12f8e34c30b2ce32360476eba2ae32ce47cc"
+
+[[tasks]]
+id = "T-1302"
+state = "completed"
+title = "Split src/flowgraph/criterion/model.py, src/flowgraph/work_item/amend.py and src/flowgraph/parser/command.py -> each at or under the 250 lines of make lines, no behavior changed"
+description = "Files: src/flowgraph/criterion/model.py (keeps the forms of a criterion and their constructors), src/flowgraph/criterion/evidence.py (new: Commit, NoCommit, NO_COMMIT, Evidence, make_commit, evidence_text, evidence_written, CommitError and CommitNeededError, about 45 lines, as lane sonnet-s0248 proposed on 2026-12-09; it imports nothing from the criterion module that would make a cycle), src/flowgraph/criterion/__init__.py (the same names exported, now from the new module), src/flowgraph/work_item/amend.py (keeps Amendment and the command), src/flowgraph/work_item/amend_criterion.py (new: PARTS and the function that rewrites the criterion, about 45 lines), src/flowgraph/parser/command.py (two lines over: shortened with no change of behavior). Where a module or a test imports a moved name from its old module, its import line alone changes, in a file under src/flowgraph/criterion/, src/flowgraph/work_item/, src/flowgraph/parser/, tests/criterion/ or tests/work_item/; an importer anywhere else is handed back, not edited. A refactoring: no test is added and none changes what it expects. Red before the work: make lines exits 2 on the three modules (seen by the lane in make -k check, Error 1 at mk/python.mk line 52). Added on 2026-12-09 by the coordinator after the lane blocked T-1299 on the gate: the draft of the six Tasks ran pytest, ruff and pyright and not make lines. Out of bounds: docs/reference.md and docs/domain-model.md, the uncommitted work of the blocked T-1299, set aside while this Task is committed; every other file."
+check = "make lines && uv run pytest -q -p no:cacheprovider tests/criterion tests/work_item tests/parser tests/command tests/functional/test_complete_bug.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
+expected_output = "changed: src/flowgraph/criterion/model.py (281 lines), src/flowgraph/work_item/amend.py (259) and src/flowgraph/parser/command.py (252) are each at or under 250 lines and make lines exits 0; created: src/flowgraph/criterion/evidence.py, holding the commit and evidence half of the criterion module, and src/flowgraph/work_item/amend_criterion.py, holding the parts of a criterion an amend may rewrite and the rewrite itself; every public name stays exported from where the other modules import it today, and no test changes what it expects"
+created = 2026-12-09 14:20:31+00:00
+started = 2026-12-09 14:21:04+00:00
+completed = 2026-12-09 14:25:21+00:00
+commit = "0fe9552262432e59aa81ceb413b4f244ade9df85"
 
 [[knowledge]]
 kind = "decision"
@@ -105,3 +135,42 @@ noted = 2026-12-09 13:37:14+00:00
 about = [
     "development",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "On 2026-12-09 the coordinator added a seventh Task, T-1302, to the six the developer agreed (S-0248#3), not asked of the developer first and said to them in the reply of that turn: lane sonnet-s0248 completed T-1293 to T-1298 and blocked T-1299 because make check fails its lines target, three modules being over the 250 lines of mk/python.mk after the agreed work (src/flowgraph/criterion/model.py 281, src/flowgraph/work_item/amend.py 259, src/flowgraph/parser/command.py 252, counted again by the coordinator). T-1302 splits them into two new modules, src/flowgraph/criterion/evidence.py and src/flowgraph/work_item/amend_criterion.py, with no change of behavior, as the lane proposed; the split was tried by no drafter. Not taken: raising MAX_LINES, which is the developer's. T-1299 is unblocked and completed after T-1302. From the same hand-back, kept and not acted on: the tool commit of fgraph mcp answered \"Connection closed\" once, right after the lane edited src/flowgraph/mcp/adds.py in the worktree, the commit not made and done again through the CLI, seen once; the migration tables of docs/domain-model.md still say the steps of a Bug of board 1 are lost, which stays true; point 2 of S-0248#2 was not seen by the lane, which did not probe the harness. fgraph about --through of 34 paths at once answered no governing line while that of tests/functional/test_verify_kinds.py alone answers U-0021#6, a line with no mark: the difference B-0126 is filed for."
+noted = 2026-12-09 14:20:49+00:00
+about = [
+    "development",
+    "gate",
+]
+
+[[progress]]
+text = "red: exit 2 (collection error, Reproduced absent)"
+noted = 2026-12-09 13:55:41+00:00
+task = "T-1293"
+
+[[progress]]
+text = "red: exit 1 (3 failed, 1 passed)"
+noted = 2026-12-09 13:58:27+00:00
+task = "T-1295"
+
+[[progress]]
+text = "red: exit 1 (6 failed)"
+noted = 2026-12-09 14:00:48+00:00
+task = "T-1296"
+
+[[progress]]
+text = "red: exit 1 (the new planning test fails)"
+noted = 2026-12-09 14:06:15+00:00
+task = "T-1297"
+
+[[progress]]
+text = "red: exit 1 (the new functional test fails)"
+noted = 2026-12-09 14:09:19+00:00
+task = "T-1298"
+
+[[progress]]
+text = "red: exit 2 (make lines: three modules over 250)"
+noted = 2026-12-09 14:21:11+00:00
+task = "T-1302"

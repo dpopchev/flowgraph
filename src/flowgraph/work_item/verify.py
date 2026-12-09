@@ -9,7 +9,14 @@ from collections.abc import Callable
 from datetime import datetime
 from typing import assert_never
 
-from flowgraph.criterion import Answer, Defect, Hypothesis, Scenario, make_defect
+from flowgraph.criterion import (
+    Answer,
+    Defect,
+    Hypothesis,
+    Reproduced,
+    Scenario,
+    make_defect,
+)
 from flowgraph.parent import Parent
 from flowgraph.record import Now
 from flowgraph.work_item.commands import add_work_item
@@ -53,7 +60,7 @@ def _expected_of(item: CompletedWorkItem) -> str:
     match item.criterion:
         case Scenario():
             return item.criterion.then
-        case Defect():
+        case Defect() | Reproduced():
             return item.criterion.expected
         case Hypothesis() | Answer():
             raise NotVerifiableError(f"{work_item_id_text(item.id)} is a Spike: {TAKES}")

@@ -21,6 +21,7 @@ from flowgraph.criterion import (
     criterion_parts,
     make_defect,
     make_hypothesis,
+    make_reproduced,
     make_scenario,
 )
 from flowgraph.held.held_time import HeldTime
@@ -55,6 +56,18 @@ class DefectFile(BaseModel):
     expected: str
 
 
+class ReproducedFile(BaseModel):
+    """The criterion table of the file of a Bug filed with its steps: what is observed and
+    expected, its steps and what it was seen on."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    observed: str
+    expected: str
+    steps: str
+    seen_on: str
+
+
 class HypothesisFile(BaseModel):
     """The criterion table of the file of a Spike not yet completed: its hypothesis."""
 
@@ -77,7 +90,7 @@ class AnswerFile(BaseModel):
 
 
 # The criterion table of a work item file, in the form its kind takes.
-AnyCriterionFile = CriterionFile | DefectFile | HypothesisFile | AnswerFile
+AnyCriterionFile = CriterionFile | DefectFile | ReproducedFile | HypothesisFile | AnswerFile
 
 
 class KnowledgeFile(BaseModel):
@@ -140,6 +153,8 @@ def criterion_held(held: AnyCriterionFile) -> OpenCriterion:
             return make_scenario(held.given, held.when, held.then)
         case DefectFile():
             return make_defect(held.observed, held.expected)
+        case ReproducedFile():
+            return make_reproduced(held.observed, held.expected, held.steps, held.seen_on)
         case HypothesisFile() | AnswerFile():
             return make_hypothesis(held.hypothesis)
         case _ as unreachable:
@@ -154,7 +169,7 @@ def decision_held(held: AnyCriterionFile) -> Decision | None:
     match held:
         case AnswerFile():
             return Decision(held.decision, NO_REPLY if held.answer is None else held.answer)
-        case CriterionFile() | DefectFile() | HypothesisFile():
+        case CriterionFile() | DefectFile() | ReproducedFile() | HypothesisFile():
             return None
         case _ as unreachable:
             assert_never(unreachable)

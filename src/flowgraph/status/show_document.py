@@ -83,6 +83,8 @@ def _criterion(detail: WorkItemDetail) -> Part:
         "given": detail.given or None,
         "hypothesis": detail.hypothesis or None,
         "observed": detail.observed or None,
+        "seen_on": detail.seen_on or None,
+        "steps": detail.steps or None,
         "then": detail.then or None,
         "when": detail.when or None,
     }

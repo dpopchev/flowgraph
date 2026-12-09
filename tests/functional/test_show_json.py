@@ -82,6 +82,8 @@ class TestTheStoryAsJson:
             "given": "a state",
             "hypothesis": None,
             "observed": None,
+            "seen_on": None,
+            "steps": None,
             "then": "another",
             "when": "an action",
         }

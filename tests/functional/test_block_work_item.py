@@ -120,7 +120,19 @@ class TestABlockedStoryUnblocked:
     [
         pytest.param(["add", "upkeep", "an upkeep title", *CRITERION], "U-0001", id="upkeep"),
         pytest.param(
-            ["add", "bug", "a bug title", "--observed", "a traceback", "--expected", "exit 2"],
+            [
+                "add",
+                "bug",
+                "a bug title",
+                "--observed",
+                "a traceback",
+                "--expected",
+                "exit 2",
+                "--steps",
+                "fgraph init",
+                "--seen-on",
+                "fgraph 0.37.0",
+            ],
             "B-0001",
             id="bug",
         ),

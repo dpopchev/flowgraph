@@ -42,6 +42,10 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
     bug.add_argument("title", metavar="TITLE", help="what is true once the Bug is completed")
     bug.add_argument("--observed", required=True, metavar="TEXT", help="what happens")
     bug.add_argument("--expected", required=True, metavar="TEXT", help="what we wish to see")
+    bug.add_argument("--steps", required=True, metavar="TEXT", help="the steps that reproduce it")
+    bug.add_argument(
+        "--seen-on", required=True, metavar="TEXT", help="what it was seen on, as a version"
+    )
     spike = new_command(kinds, "spike", "a question to answer, with its hypothesis")
     spike.add_argument("title", metavar="TITLE", help="what is settled once it is completed")
     spike.add_argument("--hypothesis", required=True, metavar="TEXT", help="a yes/no question")

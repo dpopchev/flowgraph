@@ -150,6 +150,8 @@ def show_text(detail: StoryDetail | UpkeepDetail) -> str:
         "then": detail.then,
         "observed": detail.observed,
         "expected": detail.expected,
+        "steps": detail.steps,
+        "seen on": detail.seen_on,
         "hypothesis": detail.hypothesis,
         "decision": detail.decision,
         "answer": detail.answer,

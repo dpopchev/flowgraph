@@ -20,7 +20,19 @@ ADD_FEATURE = [
 ADD_STORY = ["add", "story", "a title", *CRITERION, "--parent", "F-0001"]
 ADD_ALONE = ["add", "story", "a title that stands alone", *CRITERION]
 ADD_BUG = [
-    *("add", "bug", "a bug title", "--observed", "a traceback", "--expected", "exit 2"),
+    *(
+        "add",
+        "bug",
+        "a bug title",
+        "--observed",
+        "a traceback",
+        "--expected",
+        "exit 2",
+        "--steps",
+        "fgraph init",
+        "--seen-on",
+        "fgraph 0.37.0",
+    ),
     *("--parent", "F-0001"),
 ]
 ADD_TASK = ["add", "task", "a task title", "--parent", "S-0001", "--output", "an output"]

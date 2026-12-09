@@ -14,7 +14,19 @@ from tests.functional.completed_story import STANDING_ALONE as COMPLETED_STORY
 
 pytestmark = pytest.mark.functional
 
-ADD_BUG = ["add", "bug", "a bug title", "--observed", "it fails", "--expected", "it works"]
+ADD_BUG = [
+    "add",
+    "bug",
+    "a bug title",
+    "--observed",
+    "it fails",
+    "--expected",
+    "it works",
+    "--steps",
+    "fgraph init",
+    "--seen-on",
+    "fgraph 0.37.0",
+]
 AMENDS = ["--amends", "S-0001"]
 AMENDING = (*COMPLETED_STORY, [*ADD_BUG, *AMENDS])
 TASK_FOR_BUG = ["add", "task", "a task title", "--parent", "B-0001", "--output", "an output"]

@@ -18,6 +18,7 @@ ADD_STORY = [
 ADD_BUG = [
     *("add", "bug", "a bug title"),
     *("--observed", "it prints a traceback", "--expected", "it exits 2 and names the path"),
+    *("--steps", "fgraph init", "--seen-on", "fgraph 0.37.0"),
 ]
 ADD_TASK = ["add", "task", "a task title", "--parent", "B-0001", "--output", "an output"]
 STARTED = [ADD_BUG, ADD_TASK, ["start", "B-0001"], ["start", "T-0001"]]
@@ -56,6 +57,8 @@ def test_a_bug_is_shown_with_what_is_observed_and_expected(tmp_path: Path) -> No
         "  bucket       backlog\n"
         "  observed     it prints a traceback\n"
         "  expected     it exits 2 and names the path\n"
+        "  steps        fgraph init\n"
+        "  seen on      fgraph 0.37.0\n"
         "Tasks (1)\n"
         "  T-0001  a task title\n"
         "    expected output  an output\n"
@@ -83,20 +86,49 @@ def test_what_is_expected_of_a_bug_is_amended(tmp_path: Path) -> None:
     ("argvs", "error"),
     [
         (
-            [["add", "bug", "a bug title", "--observed", " ", "--expected", "it exits 2"]],
+            [
+                [
+                    "add",
+                    "bug",
+                    "a bug title",
+                    "--observed",
+                    " ",
+                    "--expected",
+                    "it exits 2",
+                    "--steps",
+                    "fgraph init",
+                    "--seen-on",
+                    "fgraph 0.37.0",
+                ]
+            ],
             "observed is empty",
         ),
         (
-            [["add", "bug", "a bug title", "--observed", "a traceback", "--expected", ""]],
+            [
+                [
+                    "add",
+                    "bug",
+                    "a bug title",
+                    "--observed",
+                    "a traceback",
+                    "--expected",
+                    "",
+                    "--steps",
+                    "fgraph init",
+                    "--seen-on",
+                    "fgraph 0.37.0",
+                ]
+            ],
             "expected is empty",
         ),
         (
             [ADD_BUG, ["amend", "B-0001", "--given", "a state"]],
-            "B-0001 has no given, when or then: it states what is observed and expected",
+            "B-0001 has no given, when or then: it states what is observed and expected, "
+            "its steps and what it was seen on",
         ),
         (
             [ADD_STORY, ["amend", "S-0001", "--observed", "a traceback"]],
-            "S-0001 has no observed or expected: it states a Given / When / Then",
+            "S-0001 has no observed, expected, steps or seen_on: it states a Given / When / Then",
         ),
     ],
     ids=["blank-observed", "blank-expected", "given-on-a-bug", "observed-on-a-story"],

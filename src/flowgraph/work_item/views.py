@@ -102,6 +102,8 @@ class WorkItemDetail:
     then: str = ""
     observed: str = ""
     expected: str = ""
+    steps: str = ""
+    seen_on: str = ""
     hypothesis: str = ""
     decision: str = ""
     answer: str = ""

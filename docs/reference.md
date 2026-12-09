@@ -1120,6 +1120,7 @@ record:
 ```sh
 fgraph add bug "Cut the traceback fgraph prints on a blank title from 1 to 0" \
   --observed "it prints a traceback" --expected "it exits 2 and names the title" \
+  --steps "fgraph add story '' --given g --when w --then t" --seen-on "fgraph 0.37.0" \
   --filed-during S-0001
 # added B-0001
 
@@ -2721,12 +2722,15 @@ fgraph complete U-0001 --commit 6db7fac
 An Upkeep is kept as `items/U-0001.toml`, its Tasks inside it.
 
 A Bug is a behavior that fails. Its criterion is what is observed and what is
-expected instead, and its id counts on its own, `B-0001`:
+expected instead, the steps that reproduce it and what it was seen on, and its id
+counts on its own, `B-0001`. `--steps` and `--seen-on` are free text, never blank, and
+an add without either exits 2 naming it; fgraph gives seen on no default:
 
 ```sh
 fgraph add bug "Cut the tracebacks fgraph --dir prints for a file from 1 to 0" \
   --observed "fgraph --dir given a file prints a traceback" \
-  --expected "it exits 2 and names the path"
+  --expected "it exits 2 and names the path" \
+  --steps "fgraph --dir README.md status" --seen-on "fgraph 0.37.0"
 # added B-0001
 
 fgraph show B-0001
@@ -2734,13 +2738,23 @@ fgraph show B-0001
 #   bucket       backlog
 #   observed     fgraph --dir given a file prints a traceback
 #   expected     it exits 2 and names the path
+#   steps        fgraph --dir README.md status
+#   seen on      fgraph 0.37.0
 # Tasks (0)
 ```
 
 A Bug takes Tasks and moves as a Story does, by the same commands, and joins
 the queue of the Backlog. `fgraph amend B-0001 --expected "..."` rewrites its
-criterion; `--given` on a Bug, or `--observed` on a Story, exits 2. A Bug is
-kept as `items/B-0001.toml`.
+criterion, and `--steps` and `--seen-on` rewrite its steps and what it was seen on,
+either alone; `--given` on a Bug, or `--observed`, `--expected`, `--steps` or
+`--seen-on` on a Story, exits 2. A Bug filed before the two options was kept
+without them: it shows neither line, and `fgraph amend` gives it both together,
+`--steps` and `--seen-on`, one alone exiting 2 (`B-0001 was filed without steps and
+seen on: amend --steps and --seen-on together`). The Bug that a no at `fgraph verify`
+files holds neither until S-0249. A Bug is kept as `items/B-0001.toml`, its criterion
+table of `observed` and `expected`, and `steps` and `seen_on` where it was filed with
+them; `fgraph show --format json` and `fgraph brief --format json` hold `steps` and
+`seen_on` in the criterion, `null` for a Bug filed before.
 
 A Spike is a question to answer. Its criterion is a hypothesis, a yes/no
 question, and it is completed with the decision that answers it and the yes
@@ -3701,7 +3715,7 @@ writes nothing and names why:
 - when it names no part;
 - when the title or a criterion is blank;
 - when it is given an option of a work item: `--given`, `--when`, `--then`,
-  `--observed`, `--expected`, `--hypothesis` or `--parent`;
+  `--observed`, `--expected`, `--steps`, `--seen-on`, `--hypothesis` or `--parent`;
 - when the Feature is completed or removed;
 - when the Feature is started or blocked and given no `--deviation`, taken as
   for a work item;

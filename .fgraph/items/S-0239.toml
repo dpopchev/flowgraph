@@ -5,6 +5,7 @@ description = "The second output of the inbox note kept in S-0228, agreed by the
 about = [
     "context",
 ]
+complexity = "low"
 created = 2026-12-08 19:12:45+00:00
 depends_on = [
     "S-0228",

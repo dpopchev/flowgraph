@@ -17,6 +17,11 @@ progress = [
 ]
 amends = "S-0222"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0109 on 2026-12-10 on main at 20601d28 (installed fgraph rebuilt by the landing), in a throwaway git record with no remote, development enabled and its gate true: S-0001 worked and landed with delivery.install unset, then delivery.install true and S-0001 verified. fgraph release exits 0, \"tagged v0.1.0 at 7fe9f79\", \"installed: true passed\", and HEAD is e6e6794 \"fgraph: note the install of v0.1.0\" adding .fgraph/releases/v0.1.0.toml with install = \"true\". fgraph show S-0001 Done: merged yes c1a29ff, tagged yes v0.1.0, pushed off, installed yes. S-0002 landed after the release at 3fb6a66 with delivery.install \"false\" (the install exited 1, the landing stands): fgraph show S-0002 Done: merged yes, tagged no, pushed off, installed no."
+on = 2026-12-09 23:08:44+00:00
+
 [criterion]
 observed = "after fgraph release tagged v0.32.0 and printed installed: make wheel install passed, fgraph show S-0222 lists tagged yes v0.32.0 and installed no"
 expected = "a work item held by a release whose install passed is listed as installed yes"

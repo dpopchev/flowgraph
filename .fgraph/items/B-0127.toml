@@ -1,5 +1,5 @@
 id = "B-0127"
-state = "started"
+state = "completed"
 title = "Cut the Tasks completed with a green check whose Python output fails the lint or the typecheck of make check from every one seen to none"
 description = "Found by lane sonnet-u0090 on 2026-12-09. Which way it is cut is open: fgraph complete or fgraph commit runs the lint of the files a Task commits, or the drafter (agents/drafter.md of ~/.claude, a request to that session) ends every check that adds or changes Python files in ruff and pyright of those files, as the checks of S-0227 did. Its Tasks are written when it is ordered."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-09 08:46:05+00:00
 started = 2026-12-09 23:38:17+00:00
+completed = 2026-12-09 23:51:46+00:00
 agent = "sonnet-b0127"
+commit = "5a706b42"
 filed_during = "U-0090"
 
 [criterion]

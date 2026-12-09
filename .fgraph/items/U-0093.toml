@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "U-0091"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-u0093 on 2026-12-10 on an export of main at c146b863 (git archive; the checkout untouched): make test with TMPDIR under the run directory exits 0, \"8187 passed in 105.37s\", \"[DONE] tests passed\". grep -n \"^class Session\" tests/functional/*.py names tests/functional/command.py:138 and tests/functional/test_agents.py:34 (another role) alone; test_mcp_claim.py, test_mcp_commit.py, test_mcp_moves.py and test_mcp_sync.py declare none, and since their tests use Session and pass, they take the shared one (the import lines themselves not read by the runner)."
+on = 2026-12-09 23:56:50+00:00
+
 [criterion]
 given = "the checkout of main, where test_mcp_claim, test_mcp_commit and test_mcp_moves of tests/functional each declare an in-process Session with the same methods (served, send, request, call, close) over mcp_session, the claim module serving a FakeGit on its checkout and the other two a Project with its effects"
 when = "make test runs"

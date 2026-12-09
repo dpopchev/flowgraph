@@ -556,7 +556,8 @@ with `--format json`; the tool knowledge takes, each as the option of the comman
 kind, about, search, live,
 unreached and mark (standing or open), so a session reads the live standing lines alone with
 live and mark; the tool status gives the short document of
-`fgraph status --format json --short`, so a big record is answered in the result itself, and
+`fgraph status --format json --short`, so a big record is answered in the result itself, with
+backlog true the whole Backlog in its order (`fgraph status --backlog --format json --short`), and
 a work item is read whole with the tool show; every knowledge line of the JSON of brief, show and about holds its ref, as S-0001#2, null where a line has none, and its mark, null where it has none; the text of brief, show and about lists each line with its ref and, after its text, its mark. Beside them, the moves of fgraph mcp
 are start, hand, block, unblock, note, commit (directory, id, message) and complete, each called in
 the directory its command is run in, main for the start of a work item, its worktree for its Tasks.

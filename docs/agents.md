@@ -37,7 +37,7 @@ tool context, `mcp__fgraph__context`, as the one to call at the start of a sessi
 Each tool runs the command of its name and gives back what it prints; the order is that of
 `tools/list`. No tool takes the approval of a landing (S-0160).
 
-- `mcp__fgraph__status`: the items of the record by bucket
+- `mcp__fgraph__status`: the items of the record by bucket; backlog true lists the whole Backlog
 - `mcp__fgraph__brief`: the brief of a work item
 - `mcp__fgraph__show`: a work item, a Feature or a term
 - `mcp__fgraph__knowledge`: the knowledge lines of the record

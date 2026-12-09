@@ -31,6 +31,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/development/git/test_before_
 expected_output = "WorkTree.checked_out_with_tests(parent, commit, paths) is a context manager yielding a folder holding the files of parent, except every file under paths, which come from commit alone: a test file the commit deletes is gone, one it adds is there; the folder is removed after the block"
 created = 2026-12-09 12:44:29+00:00
 
+[[tasks]]
+id = "T-1287"
+state = "backlog"
+title = "Run the red proof of fgraph complete on the tests of the Task's commit -> a Task editing existing tests and their source completes with its red seen before the work"
+description = "Files: src/flowgraph/development/task_red.py (work_tree.checked_out_at(f\"{first}^\") replaced by the step of T-1286 with the parent of the first work commit, the commit given to complete and config.development.test_paths of T-1285; the docstrings of the module and of check_task_red), tests/development/task_red/test_task_red.py (its work_tree() helper offers checked_out_with_tests; the assertion on the commit checked out becomes the parent and the commit; seen failing in the draft: test_a_check_that_exits_0_at_the_parent_is_refused_naming_the_commit, test_a_check_that_fails_at_the_parent_is_taken, test_the_run_is_given_the_command_and_the_parent_checked_out, test_the_commit_checked_out_is_the_parent_of_the_first_work_commit), tests/functional/test_complete_red_edited_tests.py (new: green parent with tests/expected.txt and src/printed.txt both old, check test \"$(cat tests/expected.txt)\" = \"$(cat src/printed.txt)\", one commit editing both to new, complete exits 0 with nothing on stderr; the Task's output names both files or fgraph commit refuses), docs/reference.md (the red-proof text near lines 785-799), docs/domain-model.md (near lines 3986-3991), src/flowgraph/cli.py (docstring near line 132), src/flowgraph/parser/checks.py (docstring near line 48). The developer chose the commit given to complete, not the first work commit (go-commit, 2026-12-09). Last Task of B-0122."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_complete_red_edited_tests.py tests/development/task_red/test_task_red.py"
+expected_output = "check_task_red runs the check in checked_out_with_tests(parent of the first work commit, the commit given to fgraph complete, config.development.test_paths); a Task whose one commit edits the expected text of an existing test and the source it tests completes (the case of T-1245 of S-0227); the refusal text and every other case unchanged"
+created = 2026-12-09 12:44:37+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open for the developer when it is ordered, the three ways the lane left in its expected, taken out of it on 2026-12-09 on the word of the developer (all): the red proof runs the tests of the commit on the source of the parent; or a commit of the tests alone counts as the first work commit; or the Task names a new test node in its check."

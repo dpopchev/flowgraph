@@ -28,7 +28,7 @@ ITEM = ItemLinks(
     "a title",
     {"feature": [Linked("F-0001", "in-progress", "a feature")], "depends on": []},
     [TermLine("gate", "a check")],
-    [KnowledgeRow("decision", NOW, "one gate", ["gate"], ["src/gate.py"])],
+    [KnowledgeRow("decision", NOW, "one gate", ["gate"], ["src/gate.py"], "standing")],
 )
 BARE_ITEM = ItemLinks("S-0002", "a title", {"feature": [], "depends on": []}, [], [])
 TERM = TermLinks(
@@ -59,8 +59,13 @@ def test_an_item_is_its_id_and_title_then_each_heading_that_holds_a_line() -> No
         "  terms (1)\n"
         "    gate  a check\n"
         "  knowledge (1)\n"
-        "    decision  2026-01-01 UTC  one gate  (about gate)  (governs src/gate.py)\n"
+        "    decision  2026-01-01 UTC  S-0002#1  one gate"
+        "  (standing)  (about gate)  (governs src/gate.py)\n"
     )
+
+
+def test_an_item_lists_a_line_with_its_ref_and_mark() -> None:
+    assert "    decision  2026-01-01 UTC  S-0002#1  one gate  (standing)" in item_text(ITEM)
 
 
 def test_an_item_with_no_line_is_its_id_and_title() -> None:

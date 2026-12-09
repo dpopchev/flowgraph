@@ -2,7 +2,7 @@
 
 from flowgraph.about.links import FileLinks, ItemLinks, TermLinks, Touching
 from flowgraph.across.knowledge_governed import governed_text
-from flowgraph.knowledge import about_text, governs_text, utc_day
+from flowgraph.knowledge import line_text, utc_day
 
 
 def item_text(links: ItemLinks) -> str:
@@ -15,11 +15,7 @@ def item_text(links: ItemLinks) -> str:
         ("terms", [f"{term.name}  {term.meaning}" for term in links.terms]),
         (
             "knowledge",
-            [
-                f"{row.kind}  {utc_day(row.noted)}  {row.text}"
-                f"{about_text(row.about)}{governs_text(row.governs)}"
-                for row in links.knowledge
-            ],
+            [line_text(links.id, place, row) for place, row in enumerate(links.knowledge, 1)],
         ),
     ]
     return f"{links.id}  {links.title}\n" + "".join(

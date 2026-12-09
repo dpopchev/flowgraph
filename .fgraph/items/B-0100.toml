@@ -22,6 +22,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/functional/test_about_new_pa
 expected_output = "fgraph about src/pkgx/other.py in a git repository where no commit and no line knows the path exits 0 and prints `no commit of the record touched src/pkgx/other.py`; --format json gives touched_by []; a directory with a slash (src/pkgx) and a pattern with a slash (src/*.py) stay refused with exit 2; tests/functional/test_about_new_path.py proves it"
 created = 2026-12-09 06:37:34+00:00
 
+[[tasks]]
+id = "T-1274"
+state = "backlog"
+title = "Say in the docs that about takes a slashed path git never knew as a file -> no passage says such a path is refused"
+description = "Files: docs/reference.md, docs/domain-model.md. After the Task \"Answer fgraph about of a path with a slash no commit knows as a file\". docs/reference.md is also changed by S-0227 (started); the coordinator runs git merge-tree before landing. Out of bounds: every other file."
+check = "! grep -q 'path git never knew' docs/reference.md && ! grep -q 'path git never knew' docs/domain-model.md"
+expected_output = "docs/reference.md (the paragraph after the deleted-file example, about line 175) and docs/domain-model.md (the about passage, about line 986) say that a path with a slash git never knew is answered as a file no commit touched, while a pattern, a directory and a dotted name with no slash are refused as before; neither holds the words \"path git never knew\""
+created = 2026-12-09 06:37:37+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "On 2026-12-07 the developer decided (agree): fgraph about takes a path not yet in git as a file."

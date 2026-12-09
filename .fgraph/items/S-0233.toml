@@ -22,6 +22,15 @@ check = "uv run fgraph about brief --format json | python3 -c \"import json,sys;
 expected_output = "fgraph about brief lists src/flowgraph/about/view.py  (B-0121) under files; --format json holds files as a list of {path, items}, [] for none; outside a git work tree files is [] and about does not refuse"
 created = 2026-12-09 22:04:11+00:00
 
+[[tasks]]
+id = "T-1345"
+state = "backlog"
+title = "Add the terms carried by a file to fgraph about PATH -> text terms (N) and JSON terms, read from the work items that touched it"
+description = "Changes src/flowgraph/about/carried.py (file_terms, from the about of the items already in touched_by, no git read of its own), src/flowgraph/about/links.py (CarriedTerm; terms on FileLinks), src/flowgraph/about/file.py (file_links returns the terms), src/flowgraph/about/text.py (file_text appends them), src/flowgraph/about/document.py (terms in _file), tests/about/test_about_document.py (test_a_file_holds_what_governs_it_and_what_touched_it_alone gains terms), tests/about/test_carried.py (file_terms), tests/functional/test_about_file.py (a case of the text), docs/reference.md (the file block near line 161), docs/domain-model.md (the file bullets and the JSON contract). Its check takes about 2 minutes (B-0139). The last Task of S-0233; make check before its commit. Drafted by drafter sonnet-s0233 on 2026-12-10."
+check = "uv run fgraph about src/flowgraph/about/view.py --format json | python3 -c \"import json,sys; sys.exit(0 if any(t['name']=='brief' and 'B-0121' in t['items'] for t in json.load(sys.stdin)['terms']) else 1)\""
+expected_output = "fgraph about src/flowgraph/about/view.py lists brief  (B-0121, ...) under terms; --format json holds terms as a list of {name, items}, [] for none"
+created = 2026-12-09 22:04:13+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Unknowns of the inbox note 2026-12-08-claude-term-carried-by.md, as its sender wrote them:  - declared or inferred: the link is written by hand, or read from the items about the term and the files their Tasks changed. The second needs no new write and is coarse: every file of a work item about two terms carries both. - a model name no term holds: the sender would like it listed and does not know a language-neutral way to find one; left out unless there is one. - one audit or two: S-0230 (audit-vocabulary-and-knowledge) asks for an audit of the terms as well. - who writes the link: the lane that writes the type, on its wi/ branch, or the coordinator on main. The 55 terms the note counts in the ~/.claude record are inferred by its sender, 53 measured on 2026-12-07 plus 2 added on 2026-12-08, not counted."

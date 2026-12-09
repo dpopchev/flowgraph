@@ -161,8 +161,8 @@ def age_text(branch_max: BranchMax) -> str | None:
 class Development:
     """The development beside the source code: turned on, or off, and its keys as written.
 
-    The limit, the merge, the gate, the driver, the mode, the age of a branch and the approver are
-    keys of the development: none says anything while it is off.
+    The limit, the merge, the gate, the driver, the mode, the age of a branch, the approver and the
+    lint are keys of the development: none says anything while it is off.
     """
 
     enabled: bool
@@ -174,6 +174,7 @@ class Development:
     branch_max: BranchMax = field(default=NO_MAX, kw_only=True)
     approver: Approver = field(default=Approver.AGENT, kw_only=True)
     test_paths: tuple[str, ...] = field(default=("tests/",), kw_only=True)
+    lint: str | None = field(default=None, kw_only=True)
 
 
 def branched(development: Development) -> bool:

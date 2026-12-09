@@ -643,7 +643,7 @@ The tool add_task takes guard, true for a Task whose check is meant to pass on i
 A session closes and configures a record with no shell: release tags the head of main with its next
 version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the
 configuration and config_set sets one key, each called on main.
-config_set refuses development.approver, development.gate, delivery.push, delivery.bump and delivery.install, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
+config_set refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install and development.lint, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
 An agent reads and relates the terms of the record through the tools terms and relate: terms gives
 the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, or with remove takes that relation back, on main
 alone; a term itself is added with the tool add_term, and its meaning is changed in place with the tool amend, which takes means on a term as fgraph amend TERM --means does. It takes name on a term as fgraph amend TERM --name does: the name of a term is changed, everything about it following. The tool terms takes names, a list of text that is empty by default: with names it answers the JSON of only those terms, as fgraph terms --format json NAME... prints it, and a name that is no term is a tool error.
@@ -888,7 +888,12 @@ with exit 2 and nothing is written, the line saying its check
 exits 0 before its first work commit and naming the way out: remove the Task
 and add it again with `fgraph add task --guard`. A Task added with `--guard`
 asks no such proof, and neither does a Task with no check, a complete with no
-commit or work that no commit subject cites. Only the
+commit or work that no commit subject cites. Last, where `development.lint` is set, the complete runs it
+through the shell in the top of the work tree, with the files the commit changed outside the record, and that
+still exist, appended; a non-zero status refuses the complete with exit 2 and nothing written, the line
+`T-0001 cannot complete: development.lint = "CMD" exited with status N` followed by the last 10 lines the
+command said, and the Task stays started. A pass is silent; the key unset, the development off and a commit with no such file
+run nothing. Only the
 complete of a Task runs a check: the complete of a work item and `fgraph land`
 run none.
 
@@ -1751,6 +1756,7 @@ fgraph config show
 # development.branch_max = none
 # development.approver = "agent"
 # development.test_paths = "tests/"
+# development.lint = none
 # delivery.push = false
 # delivery.tag = "none"
 # delivery.bump = none
@@ -1828,6 +1834,7 @@ fgraph config show
 # development.branch_max = none
 # development.approver = "agent"
 # development.test_paths = "tests/"
+# development.lint = none
 # delivery.push = false
 # delivery.tag = "none"
 # delivery.bump = none
@@ -1857,6 +1864,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `development.branch_max` | a whole number of days as `1d`                           | `fgraph config set development.branch_max 1d`     |
 | `development.approver` | `agent` or `developer`                                     | `fgraph config set development.approver developer` |
 | `development.test_paths` | paths of the tests, separated by commas                  | `fgraph config set development.test_paths "tests/, spec/"` |
+| `development.lint`     | a command line, run by a completion with the files of the Task appended | `fgraph config set development.lint "ruff check"` |
 | `delivery.push`        | `true` or `false`                                          | `fgraph config set delivery.push true`            |
 | `delivery.tag`         | `feature-close`, `close` or `none`                         | `fgraph config set delivery.tag close`            |
 | `delivery.bump`        | a command line that holds `{version}`                      | `fgraph config set delivery.bump "make bump V={version}"` |

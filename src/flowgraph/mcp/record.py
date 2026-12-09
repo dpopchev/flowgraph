@@ -19,6 +19,7 @@ from flowgraph.record.config import (
     DELIVERY_PUSH,
     DEVELOPMENT_APPROVER,
     DEVELOPMENT_GATE,
+    DEVELOPMENT_LINT,
 )
 
 
@@ -26,7 +27,8 @@ class HeldKey(StrEnum):
     """The keys of the configuration that hold a word of the developer, which no tool sets.
 
     The first two decide what reaches main, the third what leaves the machine, the fourth and the
-    fifth a command a delivery runs through the shell; a sixth key is one more member.
+    fifth a command a delivery runs through the shell, the sixth a command a completion runs; a
+    seventh key is one more member.
     """
 
     APPROVER = DEVELOPMENT_APPROVER
@@ -34,6 +36,7 @@ class HeldKey(StrEnum):
     PUSH = DELIVERY_PUSH
     BUMP = DELIVERY_BUMP
     INSTALL = DELIVERY_INSTALL
+    LINT = DEVELOPMENT_LINT
 
 
 HELD = "refused: {key} is the developer's to set; run `fgraph config set {key} VALUE` yourself"

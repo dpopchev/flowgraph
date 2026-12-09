@@ -5,6 +5,7 @@ description = "Filed during B-0071 from the hand-back of lane sonnet-b0071 on 20
 about = [
     "task",
 ]
+complexity = "low"
 created = 2026-12-05 10:50:15+00:00
 filed_during = "B-0071"
 

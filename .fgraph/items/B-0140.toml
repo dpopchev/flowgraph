@@ -11,6 +11,6 @@ amends = "S-0233"
 
 [criterion]
 observed = "fgraph about shipment lists under files \".fgraph/items/S-0001.toml (S-0001)\" beside src/freight/shipment.py, since the landing commit of S-0001 touched the record's own item file"
-expected = "fgraph about of a term lists under files no path under .fgraph/, only the files of the repository the work items changed"
+expected = "fgraph about of a term lists under files no path under the record folder (.fgraph/, fgraph/ or the one fgraph.record or --dir names), only the files of the repository the work items changed"
 steps = "1. a throwaway git record with development enabled: the term shipment, a story about it whose Task changes src/freight/shipment.py, worked and landed\n2. fgraph about shipment; fgraph about shipment --format json"
 seen_on = "fgraph 0.42.0, main at 1ca87878; seen once on 2026-12-10 by runner sonnet-s0233 at the verify of S-0233"

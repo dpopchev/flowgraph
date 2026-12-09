@@ -39,3 +39,16 @@ about = [
 supersedes = [
     "S-0231#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "In place of S-0231#3, decided by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress), on the figures of drafter sonnet-s0231: the tool status gains one argument backlog (boolean, false by default); with it true it answers what fgraph status --backlog --format json --short prints, the whole Backlog in its order with no Tasks under an item, 26,606 characters on this record against 12,550 today; without --short the answer holds every Task and is 895,422 characters, too long for a tool answer. --all and --times are not added. graph, scope PATH and start --slug stay on the CLI, as S-0231#3 said. Whether a host returns 26.6k characters is not tried; it is seen at the verify."
+noted = 2026-12-09 20:59:55+00:00
+mark = "standing"
+about = [
+    "mcp-server",
+    "backlog",
+]
+supersedes = [
+    "S-0231#3",
+]

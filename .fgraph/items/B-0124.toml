@@ -7,6 +7,9 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-09 05:34:42+00:00
+depends_on = [
+    "U-0091",
+]
 filed_during = "U-0088"
 
 [criterion]

@@ -7,7 +7,8 @@ writes no file of the record and does not complete the Task (S-0161). In a workt
 item it also names the files changed and not committed in the checkout of main, by one warning
 on the error output (B-0049); on main the checkout is the tree of the commit and nothing is said.
 A changed file that the title or expected output of another open Task of the work item names, and
-its own do not, is left uncommitted; when none is left the commit is refused as nothing (B-0098).
+its own do not, is left uncommitted and named on the error output with its owner (B-0125); when
+none is left the commit is refused as nothing (B-0098).
 """
 
 from collections.abc import Iterable
@@ -48,26 +49,33 @@ DIRTY = (
     "fgraph: warning: the checkout of main holds changes not committed: {files} "
     "-- the commit of {task} leaves them where they are\n"
 )
+# The warning of a file the Task names that its commit leaves out for another open Task (B-0125).
+HELD = "fgraph: warning: {file} is named by {task} but left uncommitted: {owner} owns it\n"
 
 
 class CommitTaskError(ValueError):
     """A commit refused: a Task not started, no work tree, nothing changed or a file not named."""
 
 
-def owned_elsewhere(task: TaskState, tasks: Iterable[TaskState], files: list[str]) -> list[str]:
-    """The files that another open Task names by title or output and this Task does not (B-0098)."""
+def owned_elsewhere(
+    task: TaskState, tasks: Iterable[TaskState], files: list[str]
+) -> dict[str, str]:
+    """Each file that another open Task names by title or output and this Task does not, with it.
+
+    The value is the id of the first such Task (B-0098, B-0125).
+    """
     others = [
-        (other.title, other.expected_output)
+        (task_id_text(other.id), (other.title, other.expected_output))
         for other in tasks
         if other.id != task.id and not isinstance(other, CompletedTask | RemovedTask)
     ]
     mine = (task.title, task.expected_output)
-    return [
-        file
+    owners = {
+        file: next((name for name, texts in others if not files_not_named([file], texts)), "")
         for file in files
         if files_not_named([file], mine)
-        and any(not files_not_named([file], texts) for texts in others)
-    ]
+    }
+    return {file: owner for file, owner in owners.items() if owner}
 
 
 def commit_task(item: str, message: str, store: Store, record: Path, open_git: OpenGit) -> Said:
@@ -100,5 +108,6 @@ def commit_task(item: str, message: str, store: Store, record: Path, open_git: O
     ids = CITED.format(item=work_item_id_text(holder.id), task=name)
     subject = text if text.endswith(f" {ids}") else f"{text} {ids}"
     sha = work_tree.commit_files([Path(file) for file in files], subject)
-    warning = DIRTY.format(files=", ".join(dirty), task=name) if dirty else ""
+    left = "".join(HELD.format(file=file, task=name, owner=owner) for file, owner in held.items())
+    warning = left + (DIRTY.format(files=", ".join(dirty), task=name) if dirty else "")
     return Said(f"committed {name} of {work_item_id_text(holder.id)} at {sha}\n", warning)

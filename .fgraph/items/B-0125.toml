@@ -10,6 +10,10 @@ complexity = "medium"
 created = 2026-12-09 05:56:09+00:00
 started = 2026-12-09 08:18:40+00:00
 agent = "sonnet-b0125"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-09 08:19:25+00:00, task = "T-1276" },
+    { text = "red: exit 1", noted = 2026-12-09 08:20:05+00:00, task = "T-1277" },
+]
 filed_during = "U-0088"
 
 [criterion]
@@ -18,21 +22,27 @@ expected = "fgraph commit prints on stderr each changed file the started Task na
 
 [[tasks]]
 id = "T-1276"
-state = "backlog"
+state = "completed"
 title = "Warn of each file fgraph commit leaves for another open Task -> commit_task says on the warning line the file and the Task that owns it"
 description = "Files: tests/development/commit_task/test_commit_held_warning.py (new), src/flowgraph/development/commit_task.py. Draft of sonnet-b0125 (2026-12-09), tried in a clone: the new test fails on main's source and passes after the edit; tests/development, tests/mcp and the functional commit modules gave 1076 passed. Copy into the new file from tests/development/commit_task/test_commit_sibling_task.py the helpers two_tasks, never, holding, work_tree with their imports (without import re); keep it under 250 lines. In src/flowgraph/development/commit_task.py: owned_elsewhere (about :57-70) returns dict[str, str], file to the id of the first other open Task whose title or output names it; add HELD beside DIRTY; the commit returns Said(committed line, held lines + warning); the module docstring (about :9-10) says each file left out is named on the error output with its owner (B-0125). No edge change: commit_task already returns Said(out, warning) (src/flowgraph/development/commit.py:33-39), which the CLI prints on stderr and the MCP tool commit serves through the same parser. tests/development/commit_task/test_commit_sibling_task.py stays as it is. The refusal when every changed file is held keeps its exact message (an existing test matches it with ^...$). Run make lint: the clone showed 2 ruff errors not read."
 check = "uv run pytest -q -p no:cacheprovider tests/development/commit_task/test_commit_held_warning.py tests/development/commit_task"
 expected_output = "changed: tests/development/commit_task/test_commit_held_warning.py (new) holds a test with fakes where T-0001 is started with the description \"Files: src/a.py (a field f: Callable[[], list[str]], g: int), README.md (the text).\", T-0002 is in the Backlog with the expected output \"changed: README.md\", src/a.py and README.md both changed; it asserts said.warning == \"fgraph: warning: README.md is named by T-0001 but left uncommitted: T-0002 owns it\\n\" and that the commit holds src/a.py alone. src/flowgraph/development/commit_task.py makes it pass: owned_elsewhere returns each held file with its owner's id, a constant HELD, the Said of a commit ending with the HELD lines before the DIRTY warning."
 created = 2026-12-09 08:18:28+00:00
+started = 2026-12-09 08:18:58+00:00
+completed = 2026-12-09 08:19:55+00:00
+commit = "ee3dde4fd6e51f3270b40a849de36e3e99155952"
 
 [[tasks]]
 id = "T-1277"
-state = "backlog"
+state = "completed"
 title = "Add the warning to the B-0098 sentence of the docs -> docs/reference.md and docs/domain-model.md say each file left out is named on the error output with the Task that owns it"
 description = "Files: docs/reference.md (the sentence \"It leaves out a changed file that the title or expected output of another open Task...\" ending \"(B-0098)\"), docs/domain-model.md (the clause ending \"(B-0098)\"). Find each by grep, never by line number; one sentence each, plain ASCII. After T-1276. The last Task: make check runs before its commit."
 check = "grep -q \"B-0125\" docs/reference.md && grep -q \"B-0125\" docs/domain-model.md"
 expected_output = "changed: docs/reference.md and docs/domain-model.md each add to their sentence of B-0098 that fgraph commit names, one line on the error output per file left out, the file and the open Task that owns it, citing B-0125"
 created = 2026-12-09 08:18:35+00:00
+started = 2026-12-09 08:19:57+00:00
+completed = 2026-12-09 08:25:34+00:00
+commit = "6564910e090db5a047d6df60e514661abe5ffdd2"
 
 [[knowledge]]
 kind = "finding"

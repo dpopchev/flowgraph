@@ -51,3 +51,15 @@ mark = "standing"
 about = [
     "context",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settles U-0087#1 on 2026-12-09, read by drafter haiku-u0087: src/flowgraph/context/read.py imports session_text at line 4 and calls it at line 58; context_text is the only function of src/flowgraph/context/model.py with no caller in src/ (make_budget and session_text are called from read.py, _closing, _more and _fit from session_text)."
+noted = 2026-12-09 20:03:55+00:00
+mark = "standing"
+about = [
+    "context",
+]
+supersedes = [
+    "U-0087#1",
+]

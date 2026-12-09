@@ -1,10 +1,13 @@
 id = "B-0138"
-state = "backlog"
+state = "removed"
 title = "Cut the standing lines that fgraph about of a file without --through lists under Governed by after a later line superseded them from every one seen to none"
 about = [
     "knowledge-line",
 ]
 created = 2026-12-09 20:09:56+00:00
+removed = 2026-12-09 20:26:44+00:00
+reason = "folded into B-0115 by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress): B-0115#2 rules that fgraph about FILE, with or without --through, and fgraph brief list under Governed by the live standing lines alone, which drops the superseded line B-0138 saw (B-0121#1); B-0115 carries its case."
+superseded_by = "B-0115"
 filed_during = "B-0121"
 
 [criterion]

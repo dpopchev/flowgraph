@@ -5,28 +5,23 @@ It is not a move: the state of the work item stays, and so do its id, its Tasks 
 Its parent is a part too: the Feature it is under, or standing alone.
 """
 
-from collections.abc import Callable, Mapping
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from typing import assert_never
 
 from flowgraph.criterion import (
-    STATES,
-    Answer,
-    Criterion,
-    Defect,
-    Hypothesis,
-    Reproduced,
-    Scenario,
-    make_defect,
-    make_hypothesis,
-    make_reproduced,
-    make_scenario,
     said,
 )
 from flowgraph.knowledge import KnowledgeLine
 from flowgraph.parent import NO_CRITERION, Parent, Realizes, realizes_under
 from flowgraph.relation import with_depends_on
 from flowgraph.task import StartedAlreadyError, completed_already
+from flowgraph.work_item.amend_criterion import (
+    NoSuchPartError,
+    amended_criterion,
+    kept,
+    listed,
+)
 from flowgraph.work_item.complexity import Complexity
 from flowgraph.work_item.id import WorkItemId, work_item_id_text
 from flowgraph.work_item.model import (
@@ -83,78 +78,12 @@ CheckMove = Callable[[WorkItemId, Parent, Parent], None]
 CheckRealizes = Callable[[Parent, Realizes], None]
 
 
-# The parts of an amendment that belong to each form of criterion a work item in Backlog states.
-PARTS: Mapping[tuple[type[Criterion], ...], tuple[str, ...]] = {
-    (Scenario,): ("given", "when", "then"),
-    (Defect, Reproduced): ("observed", "expected", "steps", "seen_on"),
-    (Hypothesis,): ("hypothesis",),
-}
-
-
 # The parts of an amendment that only a Task states.
 TASK_PARTS = ("output", "check")
 
 
 class NoPartError(ValueError):
     """An amendment that names no part of the work item to rewrite."""
-
-
-class NoSuchPartError(ValueError):
-    """An amendment that names a part the criterion of the work item does not have."""
-
-
-def _kept[Part](new: Part | None, was: Part) -> Part:
-    """The new value of a part, or the one it had when the amendment does not name it."""
-    return was if new is None else new
-
-
-def _listed(parts: tuple[str, ...]) -> str:
-    """The parts as a refusal lists them: `given, when or then`."""
-    *first, last = parts
-    return f"{', '.join(first)} or {last}" if first else last
-
-
-def _amended_criterion(named: str, was: Criterion, amendment: Amendment) -> Criterion:
-    """The criterion with the parts the amendment names rewritten.
-
-    Raises NoSuchPartError when it names a part of another form of criterion and EmptyPartError
-    when a part is blank.
-    """
-    for form, parts in PARTS.items():
-        foreign = not isinstance(was, form)
-        if foreign and any(getattr(amendment, part) is not None for part in parts):
-            raise NoSuchPartError(f"{named} has no {_listed(parts)}: it states {STATES[type(was)]}")
-    match was:
-        case Scenario():
-            return make_scenario(
-                _kept(amendment.given, was.given),
-                _kept(amendment.when, was.when),
-                _kept(amendment.then, was.then),
-            )
-        case Defect():
-            observed = _kept(amendment.observed, was.observed)
-            expected = _kept(amendment.expected, was.expected)
-            if amendment.steps is None and amendment.seen_on is None:
-                return make_defect(observed, expected)
-            if amendment.steps is None or amendment.seen_on is None:
-                raise NoSuchPartError(
-                    f"{named} was filed without steps and seen on: "
-                    "amend --steps and --seen-on together"
-                )
-            return make_reproduced(observed, expected, amendment.steps, amendment.seen_on)
-        case Reproduced():
-            return make_reproduced(
-                _kept(amendment.observed, was.observed),
-                _kept(amendment.expected, was.expected),
-                _kept(amendment.steps, was.steps),
-                _kept(amendment.seen_on, was.seen_on),
-            )
-        case Hypothesis():
-            return make_hypothesis(_kept(amendment.hypothesis, was.question))
-        case Answer():
-            raise NoSuchPartError(f"{named} is answered: its hypothesis is not amended")
-        case _ as unreachable:
-            assert_never(unreachable)
 
 
 class DeviationError(ValueError):
@@ -175,7 +104,7 @@ def _check_task_parts(named: str, amendment: Amendment) -> None:
     """Raise NoSuchPartError when the amendment names a part that only a Task states."""
     given = tuple(part for part in TASK_PARTS if getattr(amendment, part) is not None)
     if given:
-        raise NoSuchPartError(f"{named} has no {_listed(given)}: only a Task states them")
+        raise NoSuchPartError(f"{named} has no {listed(given)}: only a Task states them")
 
 
 def _amended_started(
@@ -197,10 +126,10 @@ def _amended_started(
         raise NoPartError(f"amend rewrites no part of {named}: name one")
     amended = replace(
         item,
-        title=said("title", _kept(amendment.title, item.title)),
-        criterion=_amended_criterion(named, item.criterion, amendment),
-        description=_kept(amendment.description, item.description),
-        about=_kept(amendment.about, item.about),
+        title=said("title", kept(amendment.title, item.title)),
+        criterion=amended_criterion(named, item.criterion, amendment),
+        description=kept(amendment.description, item.description),
+        about=kept(amendment.about, item.about),
     )
     return noted_work_item(amended, deviation)
 
@@ -227,14 +156,14 @@ def amended_work_item(
             _check_task_parts(named, amendment)
             if amendment == Amendment():
                 raise NoPartError(f"amend rewrites no part of {named}: name one")
-            criterion = _amended_criterion(named, item.criterion, amendment)
-            title = said("title", _kept(amendment.title, item.title))
-            description = _kept(amendment.description, item.description)
-            parent = _kept(amendment.parent, item.parent)
+            criterion = amended_criterion(named, item.criterion, amendment)
+            title = said("title", kept(amendment.title, item.title))
+            description = kept(amendment.description, item.description)
+            parent = kept(amendment.parent, item.parent)
             held = item.realizes if parent == item.parent else NO_CRITERION
-            realizes = realizes_under(_kept(amendment.realizes, held), parent)
-            about = _kept(amendment.about, item.about)
-            complexity = _kept(amendment.complexity, item.complexity)
+            realizes = realizes_under(kept(amendment.realizes, held), parent)
+            about = kept(amendment.about, item.about)
+            complexity = kept(amendment.complexity, item.complexity)
             relations = item.relations
             if amendment.depends_on is not None:
                 relations = with_depends_on(relations, item.id, amendment.depends_on)

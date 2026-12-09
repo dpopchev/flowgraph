@@ -34,13 +34,7 @@ from flowgraph.development.commit_task import commit_task
 from flowgraph.development.release import release_trunk
 from flowgraph.development.remove_started import branch_removed
 from flowgraph.development.sync import sync_branch
-from flowgraph.item.commands import (
-    Written,
-    add_item,
-    kind_named,
-    reorder_item,
-    write_task,
-)
+from flowgraph.item.commands import Written, add_item, kind_named, reorder_item, write_task
 from flowgraph.item.hand import hand_item
 from flowgraph.item.moves import complete_item, start_item
 from flowgraph.item.progress import note_progress

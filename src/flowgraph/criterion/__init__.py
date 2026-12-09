@@ -1,22 +1,27 @@
 """What a work item states and proves: the criterion its kind takes, and its commit or none."""
 
-from flowgraph.criterion.model import (
+from flowgraph.criterion.evidence import (
     NO_COMMIT,
-    NO_REPLY,
-    STATES,
-    Answer,
     Commit,
     CommitError,
     CommitNeededError,
+    Evidence,
+    NoCommit,
+    evidence_text,
+    evidence_written,
+    make_commit,
+)
+from flowgraph.criterion.model import (
+    NO_REPLY,
+    STATES,
+    Answer,
     Criterion,
     CriterionError,
     Decision,
     DecisionError,
     Defect,
     EmptyPartError,
-    Evidence,
     Hypothesis,
-    NoCommit,
     NoReply,
     OpenCriterion,
     Replied,
@@ -25,9 +30,6 @@ from flowgraph.criterion.model import (
     Scenario,
     answered_before,
     criterion_parts,
-    evidence_text,
-    evidence_written,
-    make_commit,
     make_decision,
     make_defect,
     make_hypothesis,

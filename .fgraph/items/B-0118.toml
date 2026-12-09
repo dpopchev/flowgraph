@@ -40,13 +40,15 @@ reason = "removed on the word of the developer of 2026-12-09 (keep-mine): a seco
 
 [[tasks]]
 id = "T-1311"
-state = "started"
+state = "completed"
 title = "Add an injected installed-version reader to the mcp server -> every tools/call answer of a server older than the installed fgraph ends with a text to reconnect"
 description = "Changes src/flowgraph/mcp/protocol.py, src/flowgraph/mcp/stdio.py, tests/functional/command.py, tests/mcp/protocol/test_replied.py, tests/mcp/stdio/test_serve_lines.py. Design tried by drafter sonnet-b0118 (B-0118#5), make check green in a clone: in src/flowgraph/mcp/protocol.py a type InstalledVersion = Callable[[], str] and a RECONNECT text naming both versions and saying to reconnect (in Claude Code, /mcp); replied(line, tools, run_command, version, installed) takes installed as a required fifth argument; _called passes version and installed on; a new _noted(result, running, installed) appends one more {\"type\": \"text\"} to content when installed() differs from running, for the result of a run, a run that exits non-zero and an argument refusal (refused_result), the output of the run staying the first text; the -32603 error of a run that raised has no content, so _reconnecting(message, running, installed) appends the text to its message; an unknown tool (-32602) is left as it was. In src/flowgraph/mcp/stdio.py serve_lines(..., version, installed) passes installed on; a new adapter installed_version() calls importlib.invalidate_caches() then importlib.metadata.version(\"flowgraph\") at every call; serve_stdio passes it. In tests/functional/command.py mcp_session gains installed: str | None = None (the version installed now; None means the one running), with its docstring line. In tests/mcp/protocol/test_replied.py the 2 replied( call sites pass lambda: VERSION, plus new tests named with reconnect (a differing version says reconnect, names both versions, the same version adds nothing, an argument refusal says it, a raise keeps -32603 and says reconnect in its message). In tests/mcp/stdio/test_serve_lines.py the 1 serve_lines( call passes lambda: \"0.19.0\"."
 check = "uv run pytest tests/mcp/protocol/test_replied.py -q -k reconnect"
 expected_output = "tests in tests/mcp/protocol/test_replied.py, selected by -k reconnect, pass: with the installed version different from the running one, the result of a run, a run that exits non-zero, an argument refusal and the message of a -32603 error each hold the word reconnect and both versions; with the same version the answers are unchanged"
 created = 2026-12-09 16:27:15+00:00
 started = 2026-12-09 16:31:40+00:00
+completed = 2026-12-09 16:32:12+00:00
+commit = "6d9d335cc7a522f9c939314760f67bdb6eafd7f6"
 
 [[tasks]]
 id = "T-1312"

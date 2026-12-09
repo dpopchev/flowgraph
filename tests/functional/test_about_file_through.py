@@ -116,9 +116,7 @@ def test_a_term_is_refused_in_one_line(record: Path) -> None:
     )
 
 
-def test_about_without_through_lists_both_lines(record: Path) -> None:
+def test_about_without_through_lists_the_live_line_alone(record: Path) -> None:
     assert fgraph(["about", "src/gate.py"], record).out == (
-        "Governed by\n"
-        "  decision  2026-01-01 UTC  S-0001#2  the gate holds no state\n"
-        "  decision  2026-01-01 UTC  S-0001#1  the gate holds a state\n"
+        "Governed by\n  decision  2026-01-01 UTC  S-0001#2  the gate holds no state\n"
     )

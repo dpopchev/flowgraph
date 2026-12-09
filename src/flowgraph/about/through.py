@@ -14,7 +14,8 @@ from flowgraph.about.rules import Rules, RuleTerm, rules_json, rules_text
 from flowgraph.about.touched import line_touched, touched_json, touched_text
 from flowgraph.about.waits import Waiting, Waits, waits_json, waits_text
 from flowgraph.across.knowledge_governed import governed_by, placed
-from flowgraph.across.knowledge_list import collected, live_entries, newest_first
+from flowgraph.across.knowledge_list import collected, newest_first
+from flowgraph.across.knowledge_settled import settled
 from flowgraph.across.relation_depends import record_standing
 from flowgraph.across.term_reach import terms_reached
 from flowgraph.development.commit import OpenGit
@@ -78,11 +79,14 @@ def _is_file(text: str, store: Store, directory: Path, open_git: OpenGit) -> boo
 
 
 def _rules(text: str, store: Store, directory: Path, open_git: OpenGit, chosen: str) -> str:
-    """The live lines that govern the file and the terms they reach, as text or as JSON."""
+    """The live lines that are not open and govern the file, and the terms they reach.
+
+    The answer is text or JSON.
+    """
     named = {text, placed(text, directory, open_git(directory))}
     governed = [
         entry
-        for entry in newest_first(live_entries(collected(store)), None)
+        for entry in newest_first(settled(collected(store)), None)
         if governed_by(entry, named)
     ]
     held = {name: store.terms.load_term(name) for name in store.terms.find_term_names()}

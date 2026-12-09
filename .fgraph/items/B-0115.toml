@@ -20,30 +20,51 @@ seen_on = "fgraph 0.41.0 (main at 762fbcae); seen again twice on 2026-12-09 by s
 
 [[tasks]]
 id = "T-1328"
-state = "backlog"
+state = "completed"
 title = "Cut the open lines of fgraph about FILE --through -> Governed by lists the live lines that are not open"
 description = "Changes src/flowgraph/across/knowledge_list.py (add settled: [e for e in live_entries(entries) if e.mark != \"open\"], with its docstring), src/flowgraph/about/through.py (_rules uses newest_first(settled(collected(store)), None)), src/flowgraph/parser/item_commands.py (the --through help near lines 55-65: the live lines that are not open), tests/functional/test_governed_by_standing.py (new: the fixture and test_about_file_through_lists_the_live_standing_lines_alone, Governed by then S-0001#4 NEWLINE (standing) and S-0001#2 STANDINGLINE (standing)), tests/functional/test_about_several.py (rename test_one_id_through_gives_the_answer_it_gave_open_line_included to test_one_id_through_lists_the_live_standing_lines_and_no_open_line, drop the open S-0001#3 line from its expected text, S-0001#3 about gate becomes S-0001#2 about gate). Decided by B-0115#4; drafted by drafter sonnet-b0115 on 2026-12-09, red 1 and green 0 in a plain clone."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_governed_by_standing.py::test_about_file_through_lists_the_live_standing_lines_alone tests/functional/test_about_several.py::test_one_id_through_lists_the_live_standing_lines_and_no_open_line"
 expected_output = "src/flowgraph/across/knowledge_list.py holds settled(entries), the live entries whose mark is not open; src/flowgraph/about/through.py reads its rules through settled; fgraph about FILE --through lists no open line under Governed by; tests/functional/test_governed_by_standing.py (new) holds the fixture (story S-0001, a Task naming src/a.py, an open finding, a standing STANDINGLINE, a standing OLDLINE, a standing NEWLINE superseding it, all governing src/a.py) and the through case; the --through help says no open line"
 created = 2026-12-09 20:51:37+00:00
+started = 2026-12-09 21:04:37+00:00
+completed = 2026-12-09 21:05:40+00:00
+commit = "f92702ff4587c18b61bcd45b5c275b37893cb3a4"
 
 [[tasks]]
 id = "T-1329"
-state = "backlog"
+state = "completed"
 title = "Cut the open and superseded lines of fgraph about FILE -> Governed by lists the live lines that are not open"
 description = "Changes src/flowgraph/across/knowledge_governed.py (governing(..., *, settled_only: bool = False) reads settled(collected(store)) when set; imports settled; its docstring), src/flowgraph/about/file.py (file_links passes settled_only=True; is_governed left as is), tests/functional/test_governed_by_standing.py (add test_about_file_lists_the_live_standing_lines_alone), tests/functional/test_about_file_through.py (rename test_about_without_through_lists_both_lines to test_about_without_through_lists_the_live_line_alone and drop its S-0001#1 line). Carries the case of B-0138, folded in (B-0115#3). Drafted by drafter sonnet-b0115 on 2026-12-09."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_governed_by_standing.py::test_about_file_lists_the_live_standing_lines_alone tests/functional/test_about_file_through.py::test_about_without_through_lists_the_live_line_alone"
 expected_output = "fgraph about FILE with no --through lists no open and no superseded line under Governed by; governing of src/flowgraph/across/knowledge_governed.py takes settled_only, which file_links of src/flowgraph/about/file.py passes; is_governed is unchanged"
 created = 2026-12-09 20:51:39+00:00
+started = 2026-12-09 21:05:42+00:00
+completed = 2026-12-09 21:06:18+00:00
+commit = "d73b323167532bc4b0088613361ccfa7f649c6f2"
 
 [[tasks]]
 id = "T-1330"
-state = "backlog"
+state = "completed"
 title = "Cut the open lines of fgraph brief -> Governed by lists the live lines that are not open"
 description = "Changes src/flowgraph/brief/read.py (brief_of uses settled in place of live_entries, its import to match), tests/functional/test_governed_by_standing.py (add test_brief_lists_the_live_standing_lines_alone: out.partition(\"Governed by\\n\")[2] is the two live lines), docs/reference.md (near line 284, \"the live lines that govern it, those no later line supersedes\" gains \"and no open line\"; lines 195-205 on fgraph about FILE and the brief read against B-0115#4). The last Task of B-0115; make check before its commit. Drafted by drafter sonnet-b0115 on 2026-12-09."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_governed_by_standing.py::test_brief_lists_the_live_standing_lines_alone"
 expected_output = "fgraph brief lists no open line under Governed by; src/flowgraph/brief/read.py reads the governing lines through settled; docs/reference.md says the three reads list the live lines that are not open"
 created = 2026-12-09 20:51:41+00:00
+started = 2026-12-09 21:06:20+00:00
+completed = 2026-12-09 21:12:13+00:00
+commit = "94edd680f1f929e52719eacccedb7cc625f832ee"
+
+[[tasks]]
+id = "T-1335"
+state = "completed"
+title = "Move settled out of src/flowgraph/across/knowledge_list.py -> the module back under the 250-line limit of make check"
+description = "Changes src/flowgraph/across/knowledge_list.py (settled taken out: 257 lines after T-1328, over the lines step of make check, \"above 250 lines -- split the module\"), src/flowgraph/across/knowledge_settled.py (new: settled, importing live_entries), src/flowgraph/about/through.py and src/flowgraph/across/knowledge_governed.py (import settled from the new module). The fix of the output of T-1328 (commit f92702ff), a new Task by scope rule 4; found by lane sonnet-b0115 on 2026-12-09. Worked before T-1330, whose src/flowgraph/brief/read.py then imports settled from the new module."
+check = "test \"$(wc -l < src/flowgraph/across/knowledge_list.py)\" -le 250 && ! grep -q 'def settled' src/flowgraph/across/knowledge_list.py && uv run pytest -q -p no:cacheprovider tests/functional/test_governed_by_standing.py::test_about_file_through_lists_the_live_standing_lines_alone tests/functional/test_governed_by_standing.py::test_about_file_lists_the_live_standing_lines_alone tests/functional/test_about_several.py tests/functional/test_about_file_through.py"
+expected_output = "settled lives in src/flowgraph/across/knowledge_settled.py (new); src/flowgraph/across/knowledge_list.py holds 250 lines or fewer and no settled; src/flowgraph/about/through.py and src/flowgraph/across/knowledge_governed.py import it from the new module; the about reads behave as after T-1329"
+created = 2026-12-09 21:07:24+00:00
+started = 2026-12-09 21:07:45+00:00
+completed = 2026-12-09 21:08:40+00:00
+commit = "5b13ca83c2bf9285f64642f5bb15876d64f2bf8c"
 
 [[knowledge]]
 kind = "finding"
@@ -88,4 +109,22 @@ governs = [
     "src/flowgraph/across/knowledge_governed.py",
     "src/flowgraph/about/file.py",
     "src/flowgraph/brief/read.py",
+]
+
+[[knowledge]]
+kind = "deviation"
+text = "On 2026-12-09 the coordinator, on the word of the developer (make and record decision in sake of the progress), added a Task before T-1330 that moves settled into src/flowgraph/across/knowledge_settled.py: T-1328 took src/flowgraph/across/knowledge_list.py to 257 lines, over the 250 of the lines step of make check. T-1330 then imports settled from the new module (its src/flowgraph/brief/read.py is named)."
+noted = 2026-12-09 21:07:26+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "Decided by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress), on a finding of lane sonnet-b0115 read from the code and not run: fgraph about FILE of a file governed by open or superseded lines alone answers that no line governs it (outside a git work tree, the refusal of file_links), or an empty Governed by inside one, while is_governed still knows it as a file. That is wanted, by B-0115#4: an open line is not a rule."
+noted = 2026-12-09 21:07:28+00:00
+mark = "standing"
+about = [
+    "knowledge-line",
+    "mark",
+]
+governs = [
+    "src/flowgraph/about/file.py",
 ]

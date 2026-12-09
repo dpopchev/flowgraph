@@ -15,6 +15,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-09 22:04:05+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0229 on 2026-12-10 on main at 339fbe9b (installed fgraph rebuilt by the landing), in a throwaway git record with the term widget (\"old meaning\"), the story S-0001 about it and the finding S-0001#1 about it. fgraph amend widget --means \"new meaning\" on main exits 0 \"amended widget\"; fgraph terms lists \"widget  new meaning\"; fgraph show widget and fgraph about widget still list S-0001 and S-0001#1; the commit \"fgraph: amend term widget in the record\" changes one line of .fgraph/terms/widget.toml, and git show HEAD~1:.fgraph/terms/widget.toml holds meaning = \"old meaning\"; fgraph knowledge lists S-0001#1 alone, no Decision line added. In the wi/ worktree of S-0001 the same amend exits 2 \"widget is not amended here: the branch wi/S-0001-a-widget-story writes S-0001 alone\", nothing written."
+on = 2026-12-09 22:05:19+00:00
+
 [criterion]
 given = "a record whose term widget an item and a knowledge line are about"
 when = "the developer changes the meaning of widget on main"

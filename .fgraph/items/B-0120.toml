@@ -1,5 +1,5 @@
 id = "B-0120"
-state = "backlog"
+state = "started"
 title = "Cut the runs of fgraph context that print nothing of the record where its status is longer than the budget from every one to none"
 description = "Found by the coordinator while planning S-0228. The SessionStart hook of ~/.claude, skills/fgraph/hooks/session-context, runs fgraph context --budget 4000, so a session of this repository starts with no status: the start of the session of 2026-12-08 showed its header, the term names and the standing lines alone. The five removed items the status lists print their whole reasons, the longest lines of it, so the length of a status has no bound and a larger budget may be passed too. The refusal is meant today, tests/context/test_context_budget.py; where the status is cut is not decided."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-08 18:51:35+00:00
+started = 2026-12-09 20:38:49+00:00
+agent = "sonnet-b0120"
 filed_during = "S-0228"
 
 [criterion]

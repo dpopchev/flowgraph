@@ -15,6 +15,15 @@ expected = "at 50 columns the reason line of the narrow board reads whole, the s
 steps = "1. in an empty directory: git init -q; fgraph init\n2. fgraph add story Hold --given a --when b --then c\n3. in a terminal 50 columns wide: fgraph status --board\n4. in the same terminal: fgraph watch --board --count 1\nSeen: step 3 prints the 68 characters \"board needs 66 columns, this terminal has 50: listed as status lists\" whole, wrapped by the terminal onto a second line; the frame of step 4 prints \"board needs 66 columns, this terminal has 50: l...\" on one line, cut to 50 characters.\nThe decision B-0101#1, the line shortened so 50 columns hold it whole, is not on main. Through a pipe fgraph status --board prints no such line: it needs a terminal."
 seen_on = "fgraph 0.41.0 (main at 762fbcae), a tmux window 50 columns wide; seen again on 2026-12-09 by subagent sonnet-b0101, the frame of watch twice, the line of status on a terminal once; first seen on 2026-12-06 on the code of T-1144 of S-0218 before it landed, filed at 98861e91 on 0.29.0"
 
+[[tasks]]
+id = "T-1316"
+state = "backlog"
+title = "Shorten the reason line of the narrow board -> a frame of 50 columns keeps it whole"
+description = "Changes src/flowgraph/status/board.py (narrow() returns the line \"board needs {least} columns, has {width}: as a list\", decided by the developer on 2026-12-09), tests/functional/test_status_board.py (the new test test_a_frame_of_watch_board_at_50_columns_keeps_the_reason_whole, written red first; the constant REASON to the new line) and tests/status/test_board.py (test_a_terminal_of_65_columns_gets_the_list_under_its_reason, its reason text to \"board needs 66 columns, has 65: as a list\"). framed() of src/flowgraph/status/watch.py is not changed (B-0101#1). Drafted by drafter haiku-b0101."
+check = "uv run pytest tests/functional/test_status_board.py -q -k frame_of_watch_board_at_50"
+expected_output = "tests/functional/test_status_board.py holds test_a_frame_of_watch_board_at_50_columns_keeps_the_reason_whole, one assert that the reason line of a frame of fgraph watch --board --count 1 at 50 columns equals the first line of fgraph status --board at 50 columns; narrow() of src/flowgraph/status/board.py returns \"board needs {least} columns, has {width}: as a list\", at 50 columns 42 characters"
+created = 2026-12-09 19:35:25+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "On 2026-12-07 the developer decided (agree): the reason line of the narrow board is shortened, so a frame 50 columns wide prints it whole."

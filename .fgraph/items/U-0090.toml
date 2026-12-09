@@ -82,12 +82,13 @@ commit = "a55ac9454ec6f7449bdc2fae2a8e1d9bb4429fa2"
 
 [[tasks]]
 id = "T-1263"
-state = "backlog"
+state = "started"
 title = "Convert the four test modules S-0227 changes from the real git to the fake git -> none starts a git process"
 description = "Files: tests/functional/test_governs_file.py, tests/functional/test_brief.py, tests/functional/test_note_about_worktree.py, tests/functional/test_note_supersedes_worktree.py. Started only after S-0227 has landed and the worktree is synced to main (fgraph sync): S-0227 changes these four (its session, 2026-12-09). Git is setup in test_brief and the note modules; test_governs_file reads touched_path from the fake's history."
 check = "d=$(mktemp -d) && printf \"#!/bin/sh\\ntouch %s/started\\nexit 1\\n\" \"$d\" > \"$d/git\" && chmod +x \"$d/git\" && PATH=\"$d:$PATH\" uv run pytest -q -p no:cacheprovider tests/functional/test_governs_file.py tests/functional/test_brief.py tests/functional/test_note_about_worktree.py tests/functional/test_note_supersedes_worktree.py && test ! -e \"$d/started\""
 expected_output = "the four modules pass on the fake, with a git that fails on PATH and none started, as S-0227 left them on main"
 created = 2026-12-09 05:33:22+00:00
+started = 2026-12-09 08:39:51+00:00
 
 [[knowledge]]
 kind = "finding"

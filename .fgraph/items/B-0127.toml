@@ -25,6 +25,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/record/config/test_config_li
 expected_output = "fgraph config show lists development.lint = none after development.test_paths; a file that writes lint = \"ruff check\" reads Config.development.lint == \"ruff check\"; a blank value is refused, it takes a command line; the tool config_set of fgraph mcp refuses the key as held"
 created = 2026-12-09 23:38:14+00:00
 
+[[tasks]]
+id = "T-1362"
+state = "backlog"
+title = "Add the lint of a completion -> fgraph complete refuses a Task whose changed files fail development.lint"
+description = "Changes src/flowgraph/development/task_lint.py (new: RunLint, run_lint capturing its output, refusal, LAST_LINES, check_task_lint(item, sha, store, record, open_git, config, cwd, lint=run_lint), reusing outside_record and raising TaskCheckError), src/flowgraph/parser/checks.py (one call after check_task_red in the complete branch, a docstring sentence), tests/development/task_lint/test_refusal.py (new), tests/functional/test_complete_lint.py (new: the refusal and its status, the Task staying started, the files given as arguments, a pass, the key unset, a commit with no file), docs/reference.md (the fgraph complete paragraph near line 851), docs/domain-model.md (the complete paragraph near lines 4010-4040). src/flowgraph/parser/command.py, cli.py and entry.py are not touched. The last Task of B-0127; make check before its commit. Drafted by drafter sonnet-b0127 on 2026-12-10."
+check = "uv run pytest -q -p no:cacheprovider tests/development/task_lint tests/functional/test_complete_lint.py"
+expected_output = "with development.enabled and development.lint set, fgraph complete runs the lint after the check passes, in the worktree, with the files the commit changed outside the record that still exist appended; a non-zero status exits 2 with \"T-NNNN cannot complete: development.lint = CMD exited with status N\" and its last 10 lines, the Task staying started; unset, or a commit with no such file, runs nothing; a pass is silent; docs say so"
+created = 2026-12-09 23:38:15+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Seen a fourth time, kept here from B-0131, removed on 2026-12-09 as superseded by B-0127 on the word of the developer: T-1285 of B-0122 completed at b095c4a7 on its pytest check alone while its new file tests/record/config/test_config_test_paths.py failed ruff (E501 at 102 > 100, RUF043 on an unescaped match=); make check met it only before the commit of T-1287, the last Task, whose brief does not name the file, so fgraph commit refused the fix and T-1287 was blocked (lane sonnet-b0122, 2026-12-09). The expected of B-0131 named two ways, not decided: the commit of each Task running ruff on its named files, or a drafter rule adding the lint to each check."

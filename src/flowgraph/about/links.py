@@ -58,6 +58,22 @@ class ReachedLine:
     via: str
 
 
+@dataclass(frozen=True)
+class CarriedFile:
+    """A file a term carries, with the ids of the completed work items about it that changed it."""
+
+    path: str
+    items: list[str]
+
+
+@dataclass(frozen=True)
+class CarriedTerm:
+    """A term a file carries, with the ids of the completed work items about it that touched it."""
+
+    name: str
+    items: list[str]
+
+
 @dataclass
 class TermLinks:
     """A term with its head and what is about it and about every term under it."""
@@ -71,6 +87,7 @@ class TermLinks:
     parts: list[str]
     items: list[Reached] = field(default_factory=list[Reached])
     knowledge: list[ReachedLine] = field(default_factory=list[ReachedLine])
+    files: list[CarriedFile] = field(default_factory=list[CarriedFile])
 
 
 @dataclass(frozen=True)
@@ -105,6 +122,7 @@ class FileLinks:
     path: str
     governed_by: list[KnowledgeEntry]
     touched_by: list[Touching]
+    terms: list[CarriedTerm] = field(default_factory=list[CarriedTerm])
 
 
 # What fgraph about reads: the links of an item, of a term or of a file.

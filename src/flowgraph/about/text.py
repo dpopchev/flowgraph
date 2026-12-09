@@ -37,13 +37,36 @@ def term_about_text(links: TermLinks) -> str:
         (f"  items  {', '.join(items)}\n" if items else "")
         + ("  knowledge\n" if knowledge else "")
         + "".join(knowledge)
+        + _carried(links)
+    )
+
+
+def _carried(links: TermLinks) -> str:
+    """The files a term carries, `files (N)` and a line of each with its items; empty for none."""
+    if not links.files:
+        return ""
+    return f"  files ({len(links.files)})\n" + "".join(
+        f"    {each.path}  ({', '.join(each.items)})\n" for each in links.files
     )
 
 
 def file_text(links: FileLinks) -> str:
     """The lines that govern the file, then the items that touched it, or one line for none."""
-    lines = governed_text(links.governed_by) + "".join(_touching(each) for each in links.touched_by)
+    lines = (
+        governed_text(links.governed_by)
+        + "".join(_touching(each) for each in links.touched_by)
+        + _carried_terms(links)
+    )
     return lines or f"no commit of the record touched {links.path}\n"
+
+
+def _carried_terms(links: FileLinks) -> str:
+    """The terms a file carries, `terms (N)` and a line of each with its items; empty for none."""
+    if not links.terms:
+        return ""
+    return f"terms ({len(links.terms)})\n" + "".join(
+        f"    {each.name}  ({', '.join(each.items)})\n" for each in links.terms
+    )
 
 
 def _entry_text(entry: KnowledgeEntry) -> str:

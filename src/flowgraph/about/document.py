@@ -91,6 +91,7 @@ def _term(links: TermLinks) -> Part:
         "knowledge": [
             {**entry_part(line.entry), "via": line.via or None} for line in links.knowledge
         ],
+        "files": [{"path": each.path, "items": each.items} for each in links.files],
     }
 
 
@@ -113,6 +114,7 @@ def _file(links: FileLinks) -> Part:
         "kind": "file",
         "governed_by": [entry_part(entry) for entry in links.governed_by],
         "touched_by": [_touching(each) for each in links.touched_by],
+        "terms": [{"items": each.items, "name": each.name} for each in links.terms],
     }
 
 

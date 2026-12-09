@@ -175,12 +175,35 @@ fgraph about gate
 #     decision  2026-11-22 UTC  S-0001#1  a lane holds one work item  (standing)  (via lane)
 ```
 
+`fgraph about` of a term ends with the files it carries, `files (N)`, one line
+of a path and, in parentheses, the completed work items about the term that
+changed it. Nothing is written for it: the answer is inferred from git, the
+files the commit of each completed work item about the term, and those of its
+Tasks, changed. Only the items directly about the term count, not those about
+the terms under it. It is coarse: every file of a work item about two terms is
+carried by both. Outside a git work tree the term carries no file and `about`
+does not refuse; `--format json` holds `files` as a list of `path` and `items`,
+`[]` for none.
+
+```sh
+fgraph about shipment
+# shipment
+#   means  a parcel on its way
+#   items  S-0001
+#   files (1)
+#     src/freight/shipment.py  (S-0001)
+```
+
 `fgraph about` of the path of a file lists the completed work items and Tasks
 whose commits changed it, newest first, each on a line of its id, its commit and
 its title, a Task under its work item. Nothing is stored for a file: the answer
 is read from git, by the commit each completed item names. The path is taken from
 the directory fgraph runs in. A work item that only a Task of it touched shows `-`
-for its commit. With two work items that touched `src/gate.py`:
+for its commit. After them it lists `terms (N)`, one line of a term name and, in
+parentheses, the work items about it that touched the file, read from those items
+and nothing else (S-0233); it is as coarse as the files of a term, and
+`--format json` holds `terms` as a list of `name` and `items`, `[]` for none.
+With two work items that touched `src/gate.py`:
 
 ```sh
 fgraph about src/gate.py

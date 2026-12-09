@@ -7,7 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from tests.functional.command import Outcome, fgraph
+from tests.functional.command import Outcome, fgraph, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -66,3 +67,29 @@ class TestAWordThatIsNoIdAndNoTerm:
         said = "'nope' is no Story, Upkeep, Bug, Spike or Feature id, no term in the record"
         said += " and no file\n"
         assert about.err.endswith(said)
+
+
+class TestATermAboutWhichACompletedStoryChangedAFile:
+    @pytest.fixture
+    def about(self, tmp_path: Path) -> Outcome:
+        repo = FakeGit(tmp_path / "project")
+        top = repo.checkout
+        for argv in [
+            ["add", "term", "shipment", "--means", "a parcel on its way"],
+            [*STORY, "--about", "shipment"],
+            ["add", "task", "a task", "--parent", "S-0001", "--output", "an output"],
+            ["start", "S-0001"],
+            ["start", "T-0001"],
+        ]:
+            fgraph_on_fake(argv, top, repo)
+        (top / "shipment.py").write_text("class Shipment: ...\n", encoding="utf-8")
+        task = repo.commit_all(top, "feat: add the shipment", "shipment.py")
+        fgraph_on_fake(["complete", "T-0001", "--commit", task], top, repo)
+        fgraph_on_fake(["complete", "S-0001", "--commit", task], top, repo)
+        return fgraph_on_fake(["about", "shipment"], top, repo)
+
+    def test_about_exits_with_zero(self, about: Outcome) -> None:
+        assert about.status == 0
+
+    def test_about_lists_the_file_with_the_story_that_changed_it(self, about: Outcome) -> None:
+        assert "  files (1)\n    shipment.py  (S-0001)\n" in about.out

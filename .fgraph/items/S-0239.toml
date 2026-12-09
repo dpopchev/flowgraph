@@ -66,3 +66,11 @@ about = [
     "context",
     "mcp-server",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Reported by lane haiku-s0239 on 2026-12-09: tests/mcp/protocol/test_replied.py was 251 lines before S-0239 and 256 after T-1332. make check passed on it (7960 passed, all checks passed), so the 250-line step of the gate does not reach that file; inferred, not read in the Makefile, that it covers src/ alone. Not filed as work: no rule of the repository is broken. It would be filed if a limit on test modules is decided."
+noted = 2026-12-09 21:26:53+00:00
+about = [
+    "gate",
+]

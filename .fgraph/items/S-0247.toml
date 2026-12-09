@@ -57,3 +57,15 @@ mark = "open"
 about = [
     "record",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "S-0247#1 checked on 2026-12-09 by drafter sonnet-s0247, from the code and a clone: nothing refuses the type fgraph and nothing reads chore. This repository holds no commit linter and no list of commit types (Makefile, mk/*.mk, pyproject.toml; .git/hooks holds samples alone, core.hooksPath unset, no pre-commit or commitlint config). No module of fgraph reads the type of a subject: the red proof (src/flowgraph/development/task_red.py:45-47) finds the first work commit by a subject ending in the ids of its Task, a record commit ending in \"in the record\"; fgraph release computes the version from the kinds of the work items completed (src/flowgraph/development/version.py:86), not from commit types. Every record commit reaches git at one place, commit_written (src/flowgraph/development/commit.py:102); the bump (chore(release), src/flowgraph/development/bump.py:64) and the merge of main (src/flowgraph/development/sync.py:55) take another path and keep chore. On the word of the developer (go-4), S-0247 is planned in 4 Tasks, T-1288, T-1289, T-1291 and the functional criterion last, complexity medium."
+noted = 2026-12-09 13:03:30+00:00
+mark = "standing"
+about = [
+    "record",
+]
+supersedes = [
+    "S-0247#1",
+]

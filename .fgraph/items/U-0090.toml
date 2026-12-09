@@ -115,13 +115,15 @@ created = 2026-12-09 09:07:06+00:00
 
 [[tasks]]
 id = "T-1280"
-state = "started"
+state = "completed"
 title = "Format tests/functional/test_config_commit.py -> ruff format --check passes on it"
 description = "Files: tests/functional/test_config_commit.py. T-1259 committed it at e4cf1c47 unformatted; make check before the commit of T-1278 failed at ruff format --check on it (lane sonnet-u0090, 2026-12-09). Added on the word of the developer of 2026-12-09 (format-task). The last Task of U-0090: T-1278 is committed first under its own check, then this Task, with make check before its commit. No assert of a test changes. Out of bounds: every other file."
 check = "uv run ruff format --check tests/functional/test_config_commit.py && uv run ruff check tests/functional/test_config_commit.py"
 expected_output = "changed: the signature of test_show_lists_the_configuration_on_the_branch in tests/functional/test_config_commit.py (about line 173) is as ruff format writes it; ruff format --check and ruff check pass on the file"
 created = 2026-12-09 09:07:09+00:00
 started = 2026-12-09 09:07:36+00:00
+completed = 2026-12-09 11:50:18+00:00
+commit = "dccbe37a9620500b1d69839d43da3ce23e27720b"
 
 [[knowledge]]
 kind = "finding"

@@ -30,12 +30,13 @@ commit = "046df2fa118121152c41d32d52d25d7a66a03662"
 
 [[tasks]]
 id = "T-1305"
-state = "backlog"
+state = "started"
 title = "Fall back to the parent of the commit given when no commit cites the Task in check_task_red of src/flowgraph/development/task_red.py -> fgraph complete refuses a check that already exits 0 there"
 description = "Changes src/flowgraph/development/task_red.py (in check_task_red, `first = sha` in place of the return when first_work_commit finds no commit citing the Task; the module docstring and the check_task_red docstring that say work no commit subject cites runs nothing) and tests/development/task_red/test_task_red.py (test_a_history_that_cites_no_task_runs_nothing replaced by a test named with falls_back: history HISTORY[:1], check status 0, raises TaskCheckError, checked == [(\"<sha given>^\", AT)]; and a second falls_back test where the check fails, so the proof is taken and nothing is raised). The refusal text is kept as it is, naming the commit given as its first work commit. Failing under the sample edit: test_a_history_that_cites_no_task_runs_nothing (replaced here) and tests/functional/test_complete_red_proof.py::test_a_work_commit_citing_no_task_runs_no_red_proof (replaced by T3, the next Task)."
 check = "uv run pytest -q tests/development/task_red/test_task_red.py -k falls_back"
 expected_output = "check_task_red runs the red proof at the parent of the commit given when no commit on the branch cites the Task, the files under development.test_paths taken from the commit given, and raises TaskCheckError when the check exits 0 there; unit tests whose names hold falls_back show the refusal and the proof taken when the check fails"
 created = 2026-12-09 15:05:00+00:00
+started = 2026-12-09 15:16:47+00:00
 
 [[tasks]]
 id = "T-1306"

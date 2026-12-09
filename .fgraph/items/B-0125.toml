@@ -12,7 +12,7 @@ filed_during = "U-0088"
 
 [criterion]
 observed = "On 2026-12-09 in the worktree of U-0088, T-1252's description named src/flowgraph/development/commit.py, src/flowgraph/development/no_steps.py, src/flowgraph/development/sync.py and tests/development/sync/test_sync.py, all four changed; fgraph commit made 4aa121f9 holding the last three alone and said nothing of commit.py; fgraph brief U-0088 --not-named printed [] before and after; fgraph complete T-1252 passed, its check reading the worktree where commit.py was still changed. The lane saw it only when the commit of the next Task refused the file left in the tree."
-expected = "fgraph commit puts in its commit every changed file the started Task names"
+expected = "fgraph commit prints on stderr each changed file the started Task names that it leaves out of its commit, with the open Task that owns it (the hold of B-0098 kept)"
 
 [[knowledge]]
 kind = "finding"

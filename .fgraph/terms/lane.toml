@@ -1,0 +1,3 @@
+name = "lane"
+meaning = "A subagent that works one work item in its worktree and hands back."
+added = 2026-12-09 07:33:04.852442+00:00

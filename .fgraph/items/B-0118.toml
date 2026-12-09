@@ -154,6 +154,17 @@ supersedes = [
     "B-0118#3",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Settled on the word of the developer of 2026-12-09 (settle): the draft was agreed and landed at b9a24997; the verify run of B-0118 upgraded fgraph to 99.0.0 under a live fgraph mcp of 0.41.0, so the steps of the Bug were run for real and installed_version() of src/flowgraph/mcp/stdio.py was exercised on a real reinstall. It has no unit test of its own; that is not filed. The limit stays: a server started from code older than b9a24997 says nothing."
+noted = 2026-12-09 19:16:30+00:00
+about = [
+    "mcp-server",
+]
+supersedes = [
+    "B-0118#5",
+]
+
 [[progress]]
 text = "red: exit 5 (no test selected by -k reconnect)"
 noted = 2026-12-09 16:31:11+00:00

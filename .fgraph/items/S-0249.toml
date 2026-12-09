@@ -1,5 +1,5 @@
 id = "S-0249"
-state = "backlog"
+state = "started"
 title = "Raise the Bugs a no at fgraph verify files that hold the steps and what they were seen on from none to every one"
 description = "The Bug fgraph verify ID --no files by itself takes its steps from the When of the item verified and its seen on from the commit that item landed at."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-09 12:47:01+00:00
+started = 2026-12-09 23:51:55+00:00
+agent = "haiku-s0249"
 depends_on = [
     "S-0248",
 ]

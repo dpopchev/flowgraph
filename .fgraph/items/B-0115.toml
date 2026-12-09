@@ -113,3 +113,16 @@ governs = [
 kind = "deviation"
 text = "On 2026-12-09 the coordinator, on the word of the developer (make and record decision in sake of the progress), added a Task before T-1330 that moves settled into src/flowgraph/across/knowledge_settled.py: T-1328 took src/flowgraph/across/knowledge_list.py to 257 lines, over the 250 of the lines step of make check. T-1330 then imports settled from the new module (its src/flowgraph/brief/read.py is named)."
 noted = 2026-12-09 21:07:26+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "Decided by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress), on a finding of lane sonnet-b0115 read from the code and not run: fgraph about FILE of a file governed by open or superseded lines alone answers that no line governs it (outside a git work tree, the refusal of file_links), or an empty Governed by inside one, while is_governed still knows it as a file. That is wanted, by B-0115#4: an open line is not a rule."
+noted = 2026-12-09 21:07:28+00:00
+mark = "standing"
+about = [
+    "knowledge-line",
+    "mark",
+]
+governs = [
+    "src/flowgraph/about/file.py",
+]

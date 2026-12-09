@@ -44,6 +44,9 @@ NOT_NAMED = (
 )
 # The ids a commit of the work of a Task ends with, which the red proof finds it by (B-0047).
 CITED = "({item}, {task})"
+# The warning of a message whose trailing ids of the Task are stripped, so that CITED puts them once
+# (B-0117); both spellings give the same line.
+CITED_ONCE = "fgraph: warning: {task}: the ids at the end of the message are put once\n"
 # The warning of a commit made off main while the checkout of main holds files not committed.
 DIRTY = (
     "fgraph: warning: the checkout of main holds changes not committed: {files} "
@@ -51,6 +54,14 @@ DIRTY = (
 )
 # The warning of a file the Task names that its commit leaves out for another open Task (B-0125).
 HELD = "fgraph: warning: {file} is named by {task} but left uncommitted: {owner} owns it\n"
+
+
+def strip_citation(text: str, item: str, task: str) -> tuple[str, bool]:
+    """The message without its trailing ids of the work item and the Task, in either spelling."""
+    for ids in (f" ({item} {task})", f" ({item}, {task})"):
+        if text.endswith(ids):
+            return text[: -len(ids)], True
+    return text, False
 
 
 class CommitTaskError(ValueError):
@@ -105,9 +116,11 @@ def commit_task(item: str, message: str, store: Store, record: Path, open_git: O
     if not files:
         raise CommitTaskError(NOTHING.format(task=name, top=work_tree.path))
     dirty = dirty_checkout(record, open_git) if work_tree.current_branch() != MAIN else []
-    ids = CITED.format(item=work_item_id_text(holder.id), task=name)
-    subject = text if text.endswith(f" {ids}") else f"{text} {ids}"
+    item = work_item_id_text(holder.id)
+    body, stripped = strip_citation(text, item, name)
+    subject = f"{body} {CITED.format(item=item, task=name)}"
     sha = work_tree.commit_files([Path(file) for file in files], subject)
     left = "".join(HELD.format(file=file, task=name, owner=owner) for file, owner in held.items())
-    warning = left + (DIRTY.format(files=", ".join(dirty), task=name) if dirty else "")
+    once = CITED_ONCE.format(task=name) if stripped else ""
+    warning = once + left + (DIRTY.format(files=", ".join(dirty), task=name) if dirty else "")
     return Said(f"committed {name} of {work_item_id_text(holder.id)} at {sha}\n", warning)

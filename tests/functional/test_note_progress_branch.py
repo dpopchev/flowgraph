@@ -1,17 +1,18 @@
 """Where a progress line is written with the development on: a started work item in its worktree.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
+process is started (F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -30,51 +31,36 @@ ADD_TASK = [
     "make test",
 ]
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 NOTE_ITEM = ["note", "S-0001", "--progress", "the parser is read"]
 NOTE_TASK = ["note", "T-0001", "--progress", "red: 1 failed"]
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
-
-
-def turn_development_on(checkout: Path) -> None:
-    """Commit `[development] enabled = true` as the config.toml of the record of the checkout."""
-    record = checkout / ".fgraph"
-    record.mkdir()
-    (record / "config.toml").write_text("[development]\nenabled = true\n", encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
 
 
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
+
+
+def turn_development_on(repo: FakeGit) -> None:
+    """Commit `[development] enabled = true` as the config.toml of the record of the checkout."""
+    record = repo.checkout / ".fgraph"
+    record.mkdir()
+    (record / "config.toml").write_text("[development]\nenabled = true\n", encoding="utf-8")
+    repo.commit_all(repo.checkout, "chore: turn the development on")
+
+
+@pytest.fixture
+def checkout(repo: FakeGit) -> Path:
     """The checkout of main: S-0001 with one Task, started on its worktree branch."""
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
-    turn_development_on(path)
+    path = repo.checkout
+    turn_development_on(repo)
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, path)
+        fgraph(argv, path, repo)
     return path
 
 
@@ -85,22 +71,22 @@ def worktree(checkout: Path, tmp_path: Path) -> Path:
 
 
 @pytest.fixture
-def task_noted(worktree: Path) -> Outcome:
+def task_noted(worktree: Path, repo: FakeGit) -> Outcome:
     """The progress line of T-0001 noted in the worktree, once the Task is started there."""
-    fgraph(["start", "T-0001"], worktree)
-    return fgraph(NOTE_TASK, worktree)
+    fgraph(["start", "T-0001"], worktree, repo)
+    return fgraph(NOTE_TASK, worktree, repo)
 
 
 @pytest.mark.parametrize("argv", [NOTE_ITEM, NOTE_TASK], ids=["a-work-item", "a-task"])
 def test_a_progress_line_noted_on_main_is_refused_naming_the_worktree(
-    checkout: Path, worktree: Path, argv: list[str]
+    checkout: Path, worktree: Path, argv: list[str], repo: FakeGit
 ) -> None:
-    outcome = fgraph(argv, checkout)
+    outcome = fgraph(argv, checkout, repo)
     assert (
         outcome.status,
         outcome.err.splitlines()[-1:],
-        git(checkout, "status", "--porcelain"),
-        git(checkout, "log", "-1", "--format=%s"),
+        "\n".join(repo.uncommitted(checkout)),
+        repo.head(checkout).message,
     ) == (
         2,
         [f"fgraph: error: S-0001 is started: its Tasks are written in its worktree, {worktree}"],
@@ -111,9 +97,10 @@ def test_a_progress_line_noted_on_main_is_refused_naming_the_worktree(
 
 def test_a_progress_line_of_the_work_item_is_noted_and_committed_in_its_worktree(
     worktree: Path,
+    repo: FakeGit,
 ) -> None:
-    outcome = fgraph(NOTE_ITEM, worktree)
-    assert (outcome.status, outcome.out, git(worktree, "log", "-1", "--format=%s")) == (
+    outcome = fgraph(NOTE_ITEM, worktree, repo)
+    assert (outcome.status, outcome.out, repo.head(worktree).message) == (
         0,
         "noted S-0001\n",
         "chore: note S-0001 in the record",
@@ -121,9 +108,9 @@ def test_a_progress_line_of_the_work_item_is_noted_and_committed_in_its_worktree
 
 
 def test_a_progress_line_of_a_task_is_noted_and_committed_in_the_worktree(
-    task_noted: Outcome, worktree: Path
+    task_noted: Outcome, worktree: Path, repo: FakeGit
 ) -> None:
-    assert (task_noted.status, task_noted.out, git(worktree, "log", "-1", "--format=%s")) == (
+    assert (task_noted.status, task_noted.out, repo.head(worktree).message) == (
         0,
         "noted T-0001 of S-0001\n",
         "chore: note T-0001 of S-0001 in the record",
@@ -131,27 +118,29 @@ def test_a_progress_line_of_a_task_is_noted_and_committed_in_the_worktree(
 
 
 def test_the_commit_of_a_progress_line_holds_the_file_of_the_work_item_alone(
-    task_noted: Outcome, worktree: Path
+    task_noted: Outcome, worktree: Path, repo: FakeGit
 ) -> None:
-    shown = git(worktree, "show", "--name-only", "--format=", "HEAD")
+    shown = "\n".join(repo.changed_files(repo.head(worktree).sha) or [])
     assert (task_noted.status, shown) == (0, ".fgraph/items/S-0001.toml")
 
 
 def test_show_on_main_lists_the_line_of_the_task_noted_in_the_worktree(
-    task_noted: Outcome, checkout: Path
+    task_noted: Outcome, checkout: Path, repo: FakeGit
 ) -> None:
-    shown = fgraph(["show", "S-0001"], checkout)
+    shown = fgraph(["show", "S-0001"], checkout, repo)
     assert "    progress         2026-01-01 UTC  red: 1 failed\n" in shown.out
 
 
 def test_a_progress_line_noted_from_main_on_the_record_of_the_worktree_is_written(
-    checkout: Path, worktree: Path
+    checkout: Path, worktree: Path, repo: FakeGit
 ) -> None:
-    outcome = fgraph(["--dir", str(worktree / ".fgraph"), *NOTE_ITEM], checkout)
+    outcome = fgraph(["--dir", str(worktree / ".fgraph"), *NOTE_ITEM], checkout, repo)
     assert (outcome.status, outcome.out) == (0, "noted S-0001\n")
 
 
-def test_a_progress_line_of_a_work_item_in_backlog_is_noted_on_main(checkout: Path) -> None:
-    fgraph(["add", "story", "another title", *CRITERION], checkout)
-    outcome = fgraph(["note", "S-0002", "--progress", "a text"], checkout)
+def test_a_progress_line_of_a_work_item_in_backlog_is_noted_on_main(
+    checkout: Path, repo: FakeGit
+) -> None:
+    fgraph(["add", "story", "another title", *CRITERION], checkout, repo)
+    outcome = fgraph(["note", "S-0002", "--progress", "a text"], checkout, repo)
     assert (outcome.status, outcome.out) == (0, "noted S-0002\n")

@@ -1,17 +1,18 @@
 """A finding filed from the branch of a started Story: refused, and the refusal names the hand-back.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
+process is started (F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -48,49 +49,34 @@ HAND_BACK = (
     "put the finding in your hand-back and the coordinator files it on main "
     "with fgraph add --filed-during S-0001"
 )
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
-
-
-def turn_development_on(checkout: Path) -> None:
-    """Commit `[development] enabled = true` as the config.toml of the record of the checkout."""
-    record = checkout / ".fgraph"
-    record.mkdir()
-    (record / "config.toml").write_text("[development]\nenabled = true\n", encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
 
 
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
+
+
+def turn_development_on(repo: FakeGit) -> None:
+    """Commit `[development] enabled = true` as the config.toml of the record of the checkout."""
+    record = repo.checkout / ".fgraph"
+    record.mkdir()
+    (record / "config.toml").write_text("[development]\nenabled = true\n", encoding="utf-8")
+    repo.commit_all(repo.checkout, "chore: turn the development on")
+
+
+@pytest.fixture
+def checkout(repo: FakeGit) -> Path:
     """The checkout of main: S-0001 started on its worktree branch."""
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
-    turn_development_on(path)
+    path = repo.checkout
+    turn_development_on(repo)
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, path)
+        fgraph(argv, path, repo)
     return path
 
 
@@ -101,8 +87,8 @@ def branch(checkout: Path, tmp_path: Path) -> Path:
 
 
 @pytest.fixture
-def refused(branch: Path) -> Outcome:
-    return fgraph(ADD_FINDING, branch)
+def refused(branch: Path, repo: FakeGit) -> Outcome:
+    return fgraph(ADD_FINDING, branch, repo)
 
 
 def test_add_finding_exits_with_two(refused: Outcome) -> None:
@@ -115,8 +101,8 @@ def test_add_finding_names_the_hand_back(refused: Outcome) -> None:
     ]
 
 
-def test_nothing_is_written_on_the_branch(refused: Outcome, branch: Path) -> None:
-    assert (git(branch, "status", "--porcelain"), git(branch, "log", "-1", "--format=%s")) == (
+def test_nothing_is_written_on_the_branch(refused: Outcome, branch: Path, repo: FakeGit) -> None:
+    assert ("\n".join(repo.uncommitted(branch)), repo.head(branch).message) == (
         "",
         "chore: start S-0001 in the record",
     )

@@ -1,12 +1,11 @@
 """The criterion of S-0156: fgraph about prints the links of an item, a term and a file as JSON.
 
-Run end to end through `run` on a record in a real git repository in a temporary directory, never
-a faked git; the identity of its commits comes from the environment and no git config is read.
+Run end to end through `run` on a record in the fake of the port of git,
+tests/functional/fake_git.py; no git process is started (F-0047#1).
 """
 
 import json
-import subprocess
-from collections.abc import Iterator, Sequence
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -14,8 +13,8 @@ from typing import Any
 
 import pytest
 
-from tests.functional.command import Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -25,12 +24,6 @@ STORY_TITLE = "Raise the Stories fgraph lists from 0 to 1"
 SECOND_TITLE = "Raise the Spikes fgraph lists from 0 to 1"
 MEANING = "a check before a landing"
 DECISION = "the work holds no state"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 RECORD = [
     ["add", "term", "gate", "--means", MEANING],
     ["add", "story", STORY_TITLE, *CRITERION, "--about", "gate"],
@@ -54,66 +47,53 @@ RELATIONS = [
 class Checkout:
     """A repository and the shas of the commits of the Task and of the Story."""
 
-    path: Path
+    repo: FakeGit
     task: str
     story: str
 
+    @property
+    def path(self) -> Path:
+        """The checkout of main."""
+        return self.repo.checkout
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
 
-
-def commit(cwd: Path, name: str, message: str, *more: str) -> str:
+def commit(repo: FakeGit, name: str, message: str, *more: str) -> str:
     """Write the file of that name, commit it and the files named after it under the message.
 
     The sha of the commit.
     """
-    (cwd / name).write_text(f"{message}\n", encoding="utf-8")
-    git(cwd, "add", name, *more)
-    git(cwd, "commit", "--quiet", "--message", message)
-    return git(cwd, "rev-parse", "HEAD")
+    (repo.checkout / name).write_text(f"{message}\n", encoding="utf-8")
+    return repo.commit_all(repo.checkout, message, name, *more)
 
 
-def made(argv: Sequence[str], cwd: Path) -> None:
+def made(argv: Sequence[str], repo: FakeGit) -> None:
     """Run the command and fail the arrangement when it does not exit with zero."""
-    outcome = fgraph(argv, cwd)
+    outcome = fgraph_on_fake(argv, repo.checkout, repo)
     assert outcome.status == 0, f"{' '.join(argv)}: {outcome.err}"
 
 
 @pytest.fixture(scope="module")
-def checkout(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Checkout]:
+def checkout(tmp_path_factory: pytest.TempPathFactory) -> Checkout:
     """A repository whose completed S-0001 is about the term gate and S-0002 depends on it."""
-    base = tmp_path_factory.mktemp("about-json").resolve()
-    path = base / "project"
-    path.mkdir()
-    empty = base / "gitconfig"
-    empty.touch()
-    with pytest.MonkeyPatch.context() as environment:
-        for name, value in IDENTITY.items():
-            environment.setenv(name, value)
-        environment.setenv("GIT_CONFIG_GLOBAL", str(empty))
-        environment.setenv("GIT_CONFIG_NOSYSTEM", "1")
-        git(path, "init", "--quiet", "--initial-branch", "main")
-        for argv in RECORD:
-            made(argv, path)
-        task = commit(path, "work.txt", "feat: do the work of the Task")
-        made(["complete", "T-0001", "--commit", task], path)
-        (path / "story.txt").write_text("the Story\n", encoding="utf-8")
-        story = commit(path, "work.txt", "feat: land the Story", "story.txt")
-        made(["complete", "S-0001", "--commit", story], path)
-        made(
-            ["note", "S-0001", "--decision", DECISION, "--about", "gate", "--governs", "work.txt"],
-            path,
-        )
-        made(["add", "story", SECOND_TITLE, *CRITERION, "--depends-on", "S-0001"], path)
-        yield Checkout(path, task, story)
+    repo = FakeGit(tmp_path_factory.mktemp("about-json").resolve() / "project")
+    for argv in RECORD:
+        made(argv, repo)
+    task = commit(repo, "work.txt", "feat: do the work of the Task")
+    made(["complete", "T-0001", "--commit", task], repo)
+    (repo.checkout / "story.txt").write_text("the Story\n", encoding="utf-8")
+    story = commit(repo, "work.txt", "feat: land the Story", "story.txt")
+    made(["complete", "S-0001", "--commit", story], repo)
+    made(
+        ["note", "S-0001", "--decision", DECISION, "--about", "gate", "--governs", "work.txt"],
+        repo,
+    )
+    made(["add", "story", SECOND_TITLE, *CRITERION, "--depends-on", "S-0001"], repo)
+    return Checkout(repo, task, story)
 
 
 def about(checkout: Checkout, item: str, *more: str) -> Outcome:
     """The outcome of fgraph about the item with the arguments, run in the checkout."""
-    return fgraph(["about", item, *more], checkout.path)
+    return fgraph_on_fake(["about", item, *more], checkout.path, checkout.repo)
 
 
 def document(checkout: Checkout, item: str) -> Any:

@@ -1,17 +1,18 @@
 """The remove of a Task with the development on: written in the worktree of its work item.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
+process is started (F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -24,12 +25,17 @@ WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 DROP_WAITING = ["remove", "T-0002", "--reason", "not needed"]
 DROP_STARTED = ["remove", "T-0001", "--reason", "folded into T-0003"]
 LAND = ["land", "S-0001", "--message", "feat: land it"]
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
+
+
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
 
 
 def task(number: int) -> list[str]:
@@ -38,66 +44,48 @@ def task(number: int) -> list[str]:
     return [*added, "--check", "true"]
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
-
-
-def turn_development_on(checkout: Path) -> None:
+def turn_development_on(repo: FakeGit) -> None:
     """Commit `[development] enabled = true` as the config.toml of the record of the checkout."""
-    record = checkout / ".fgraph"
+    record = repo.checkout / ".fgraph"
     record.mkdir()
     (record / "config.toml").write_text("[development]\nenabled = true\n", encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
+    repo.commit_all(repo.checkout, "chore: turn the development on")
 
 
-def complete(task_id: str, worktree: Path) -> Outcome:
+def complete(task_id: str, worktree: Path, repo: FakeGit) -> Outcome:
     """Complete the Task of that id in the worktree, in the commit its branch is at."""
     return fgraph(
-        ["complete", task_id, "--commit", git(worktree, "rev-parse", "HEAD")], worktree, **UNCHECKED
+        ["complete", task_id, "--commit", repo.head(worktree).sha], worktree, repo, **UNCHECKED
     )
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
+def checkout(repo: FakeGit) -> Path:
     """The checkout of main: S-0001 with three Tasks, started on its worktree branch."""
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
-    turn_development_on(path)
+    path = repo.checkout
+    turn_development_on(repo)
     for argv in (ADD_STORY, task(1), task(2), task(3), ["start", "S-0001"]):
-        fgraph(argv, path, **UNCHECKED)
+        fgraph(argv, path, repo, **UNCHECKED)
     return path
 
 
 @pytest.fixture
-def worktree(checkout: Path, tmp_path: Path) -> Path:
+def worktree(checkout: Path, tmp_path: Path, repo: FakeGit) -> Path:
     """The worktree of the started Story, its first Task started there."""
     path = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], path, **UNCHECKED)
+    fgraph(["start", "T-0001"], path, repo, **UNCHECKED)
     return path
 
 
-def test_a_task_removed_in_the_worktree_is_one_commit_of_its_branch(worktree: Path) -> None:
-    outcome = fgraph(DROP_WAITING, worktree, **UNCHECKED)
+def test_a_task_removed_in_the_worktree_is_one_commit_of_its_branch(
+    worktree: Path, repo: FakeGit
+) -> None:
+    outcome = fgraph(DROP_WAITING, worktree, repo, **UNCHECKED)
     assert (
         outcome.status,
         outcome.out,
-        git(worktree, "log", "-1", "--format=%s"),
-        git(worktree, "show", "--name-only", "--format=", "HEAD"),
+        repo.head(worktree).message,
+        "\n".join(repo.changed_files(repo.head(worktree).sha) or []),
     ) == (
         0,
         "removed T-0002 of S-0001\n",
@@ -107,14 +95,14 @@ def test_a_task_removed_in_the_worktree_is_one_commit_of_its_branch(worktree: Pa
 
 
 def test_a_task_removed_on_main_is_refused_naming_the_worktree_and_writes_nothing(
-    checkout: Path, worktree: Path
+    checkout: Path, worktree: Path, repo: FakeGit
 ) -> None:
-    outcome = fgraph(DROP_WAITING, checkout, **UNCHECKED)
+    outcome = fgraph(DROP_WAITING, checkout, repo, **UNCHECKED)
     assert (
         outcome.status,
         outcome.err.splitlines()[-1:],
-        git(checkout, "status", "--porcelain"),
-        git(checkout, "log", "-1", "--format=%s"),
+        "\n".join(repo.uncommitted(checkout)),
+        repo.head(checkout).message,
     ) == (
         2,
         [f"fgraph: error: S-0001 is started: its Tasks are written in its worktree, {worktree}"],
@@ -123,19 +111,21 @@ def test_a_task_removed_on_main_is_refused_naming_the_worktree_and_writes_nothin
     )
 
 
-def test_a_story_whose_tasks_are_completed_or_removed_lands(checkout: Path, worktree: Path) -> None:
+def test_a_story_whose_tasks_are_completed_or_removed_lands(
+    checkout: Path, worktree: Path, repo: FakeGit
+) -> None:
     for argv in (DROP_WAITING, DROP_STARTED, ["start", "T-0003"]):
-        fgraph(argv, worktree, **UNCHECKED)
-    complete("T-0003", worktree)
-    outcome = fgraph(LAND, checkout, **UNCHECKED)
+        fgraph(argv, worktree, repo, **UNCHECKED)
+    complete("T-0003", worktree, repo)
+    outcome = fgraph(LAND, checkout, repo, **UNCHECKED)
     assert (outcome.status, outcome.out.startswith("landed S-0001 at")) == (0, True)
 
 
 def test_a_story_with_tasks_in_backlog_is_refused_its_landing(
-    checkout: Path, worktree: Path
+    checkout: Path, worktree: Path, repo: FakeGit
 ) -> None:
-    complete("T-0001", worktree)
-    outcome = fgraph(LAND, checkout, **UNCHECKED)
+    complete("T-0001", worktree, repo)
+    outcome = fgraph(LAND, checkout, repo, **UNCHECKED)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
         ["fgraph: error: S-0001 has Tasks to complete first: T-0002, T-0003"],

@@ -1,17 +1,17 @@
 """The criterion of the scope of a branch: on the branch of a Story fgraph writes that Story alone.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no
+git process is started (F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from tests.functional.command import Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -45,27 +45,25 @@ TASK_FOR_OTHER = [
 BRANCH = "wi/S-0001-raise-the-stories-fgraph"
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 ALONE = f"the branch {BRANCH} writes S-0001 alone"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
+    """Run the command in cwd on the repository of the test."""
+    return fgraph_on_fake(argv, cwd, repo)
 
 
-def turn_development_on(checkout: Path) -> None:
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
+
+
+def turn_development_on(repo: FakeGit) -> None:
     """Commit `[development] enabled = true` as the config.toml of the record of the checkout."""
-    record = checkout / ".fgraph"
+    record = repo.checkout / ".fgraph"
     record.mkdir()
     (record / "config.toml").write_text("[development]\nenabled = true\n", encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
+    repo.commit_all(repo.checkout, "chore: turn the development on")
 
 
 def refusal(outcome: Outcome) -> tuple[int, list[str]]:
@@ -73,26 +71,13 @@ def refusal(outcome: Outcome) -> tuple[int, list[str]]:
     return outcome.status, outcome.err.splitlines()[-1:]
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
+def checkout(repo: FakeGit) -> Path:
     """The checkout of main: S-0001 started on its worktree branch, two Stories in Backlog."""
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
-    turn_development_on(path)
+    path = repo.checkout
+    turn_development_on(repo)
     for argv in (ADD_STORY, ADD_OTHER, ADD_THIRD, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, path)
+        fgraph(argv, path, repo)
     return path
 
 
@@ -104,8 +89,8 @@ def branch(checkout: Path, tmp_path: Path) -> Path:
 
 class TestATaskAddedToAnotherStoryOnTheBranchOfAStartedStory:
     @pytest.fixture
-    def refused(self, branch: Path) -> Outcome:
-        return fgraph(TASK_FOR_OTHER, branch)
+    def refused(self, branch: Path, repo: FakeGit) -> Outcome:
+        return fgraph(TASK_FOR_OTHER, branch, repo)
 
     def test_add_task_exits_with_two(self, refused: Outcome) -> None:
         assert refused.status == 2
@@ -115,20 +100,24 @@ class TestATaskAddedToAnotherStoryOnTheBranchOfAStartedStory:
             f"fgraph: error: S-0002 is not written here: {ALONE}"
         ]
 
-    def test_nothing_is_written_on_the_branch(self, refused: Outcome, branch: Path) -> None:
-        assert (git(branch, "status", "--porcelain"), git(branch, "log", "-1", "--format=%s")) == (
-            "",
+    def test_nothing_is_written_on_the_branch(
+        self, refused: Outcome, branch: Path, repo: FakeGit
+    ) -> None:
+        assert (repo.uncommitted(branch), repo.head(branch).message) == (
+            [],
             "chore: start S-0001 in the record",
         )
 
 
-def test_a_task_added_to_its_own_story_on_the_branch_is_written(branch: Path) -> None:
-    outcome = fgraph(ADD_TASK, branch)
+def test_a_task_added_to_its_own_story_on_the_branch_is_written(
+    branch: Path, repo: FakeGit
+) -> None:
+    outcome = fgraph(ADD_TASK, branch, repo)
     assert (outcome.status, outcome.out) == (0, "added T-0002 to S-0001\n")
 
 
-def test_a_story_added_on_the_branch_is_refused(branch: Path) -> None:
-    assert refusal(fgraph(ADD_STORY, branch)) == (
+def test_a_story_added_on_the_branch_is_refused(branch: Path, repo: FakeGit) -> None:
+    assert refusal(fgraph(ADD_STORY, branch, repo)) == (
         2,
         [
             f"fgraph: error: S-0004 is not written here: {ALONE}; put the finding in your"
@@ -137,13 +126,15 @@ def test_a_story_added_on_the_branch_is_refused(branch: Path) -> None:
     )
 
 
-def test_a_reorder_on_the_branch_is_refused(branch: Path) -> None:
-    assert refusal(fgraph(["reorder", "S-0003", "--before", "S-0002"], branch)) == (
+def test_a_reorder_on_the_branch_is_refused(branch: Path, repo: FakeGit) -> None:
+    assert refusal(fgraph(["reorder", "S-0003", "--before", "S-0002"], branch, repo)) == (
         2,
         [f"fgraph: error: the Backlog is not reordered here: {ALONE}"],
     )
 
 
-def test_a_task_added_to_another_story_in_the_checkout_of_main_is_written(checkout: Path) -> None:
-    outcome = fgraph(TASK_FOR_OTHER, checkout)
+def test_a_task_added_to_another_story_in_the_checkout_of_main_is_written(
+    checkout: Path, repo: FakeGit
+) -> None:
+    outcome = fgraph(TASK_FOR_OTHER, checkout, repo)
     assert (outcome.status, outcome.out) == (0, "added T-0002 to S-0002\n")

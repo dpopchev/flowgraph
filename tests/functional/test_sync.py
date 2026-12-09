@@ -1,17 +1,22 @@
 """The criterion of S-0150: one command merges main into the branch of a started work item.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
+process is started (F-0047#1).
+
+One test is kept on the real git, since a fake holds no stash:
+test_a_refused_sync_leaves_the_stash_empty runs `fgraph sync` in a real repository whose
+identity comes from the environment.
 """
 
 import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from tests.functional.command import Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Outcome, fgraph_on_fake, fgraph_on_git
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -45,25 +50,28 @@ CONFLICT = (
 
 
 def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
+    """The output of the real git command run in cwd, stripped; for the one kept test."""
     done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
     return done.stdout.strip()
 
 
-def commit(cwd: Path, name: str, text: str) -> None:
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
+    """Run the command in cwd on the repository of the test."""
+    return fgraph_on_fake(argv, cwd, repo)
+
+
+def commit(repo: FakeGit, cwd: Path, name: str, text: str) -> None:
     """Commit the file of that name holding the text in cwd."""
     (cwd / name).write_text(text, encoding="utf-8")
-    git(cwd, "add", name)
-    git(cwd, "commit", "--quiet", "--message", f"write {name}")
+    repo.commit_all(cwd, f"write {name}", name)
 
 
-def turn_development_on(checkout: Path) -> None:
+def turn_development_on(repo: FakeGit) -> None:
     """Commit `[development] enabled = true` as the config.toml of the record of the checkout."""
-    record = checkout / ".fgraph"
+    record = repo.checkout / ".fgraph"
     record.mkdir()
     (record / "config.toml").write_text("[development]\nenabled = true\n", encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
+    repo.commit_all(repo.checkout, "chore: turn the development on")
 
 
 def last_error(outcome: Outcome) -> tuple[int, list[str]]:
@@ -71,122 +79,109 @@ def last_error(outcome: Outcome) -> tuple[int, list[str]]:
     return outcome.status, outcome.err.splitlines()[-1:]
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
 @pytest.fixture
-def lane(tmp_path: Path) -> tuple[Path, Path]:
-    """The checkout of main and the worktree of S-0001, started and one commit ahead of main."""
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
-    turn_development_on(path)
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository whose S-0001 is started, its branch one commit ahead of main."""
+    repo = FakeGit(tmp_path / "project")
+    turn_development_on(repo)
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, path)
+        fgraph(argv, repo.checkout, repo)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree)
-    commit(worktree, "work.txt", "the work\n")
-    return path, worktree
+    fgraph(["start", "T-0001"], worktree, repo)
+    commit(repo, worktree, "work.txt", "the work\n")
+    return repo
 
 
 @pytest.fixture
-def checkout(lane: tuple[Path, Path]) -> Path:
+def checkout(repo: FakeGit) -> Path:
     """The checkout of main."""
-    return lane[0]
+    return repo.checkout
 
 
 @pytest.fixture
-def worktree(lane: tuple[Path, Path]) -> Path:
+def worktree(repo: FakeGit, tmp_path: Path) -> Path:
     """The worktree of the branch of S-0001."""
-    return lane[1]
+    return tmp_path / WORKTREE
 
 
 @pytest.fixture
-def moved(checkout: Path) -> Path:
+def moved(repo: FakeGit) -> Path:
     """The checkout after main moved: a write of the record and a commit of its own."""
-    fgraph(ADD_OTHER, checkout)
-    commit(checkout, "main.txt", "main\n")
-    return checkout
+    fgraph(ADD_OTHER, repo.checkout, repo)
+    commit(repo, repo.checkout, "main.txt", "main\n")
+    return repo.checkout
 
 
 class TestMainMergedIntoTheBranchOfAStartedStory:
     @pytest.fixture
-    def before(self, moved: Path, worktree: Path) -> str:
-        return git(worktree, "rev-parse", "HEAD")
+    def before(self, moved: Path, repo: FakeGit, worktree: Path) -> str:
+        return repo.head(worktree).sha
 
     @pytest.fixture
-    def synced(self, before: str, worktree: Path) -> Outcome:
-        return fgraph(["sync"], worktree)
+    def synced(self, before: str, repo: FakeGit, worktree: Path) -> Outcome:
+        return fgraph(["sync"], worktree, repo)
 
     def test_sync_prints_the_merge_at_the_short_sha_of_the_head(
-        self, synced: Outcome, worktree: Path
+        self, synced: Outcome, repo: FakeGit, worktree: Path
     ) -> None:
-        head = git(worktree, "rev-parse", "--short", "HEAD")
+        head = repo.head(worktree).sha[:7]
         assert (synced.status, synced.out) == (0, f"merged main into {BRANCH} at {head}\n")
 
     def test_the_merge_commit_is_worded_after_the_branch(
-        self, synced: Outcome, worktree: Path
+        self, synced: Outcome, repo: FakeGit, worktree: Path
     ) -> None:
-        assert (synced.status, git(worktree, "log", "-1", "--format=%s")) == (
+        assert (synced.status, repo.head(worktree).message) == (
             0,
             f"chore: merge main into {BRANCH}",
         )
 
     def test_the_merge_commit_has_the_branch_and_main_as_its_parents(
-        self, synced: Outcome, before: str, worktree: Path
+        self, synced: Outcome, before: str, repo: FakeGit, worktree: Path
     ) -> None:
-        parents = git(worktree, "log", "-1", "--format=%P").split()
-        assert (synced.status, parents) == (0, [before, git(worktree, "rev-parse", "main")])
+        parents = list(repo.head(worktree).parents)
+        assert (synced.status, parents) == (0, [before, repo.heads["main"]])
 
     def test_the_branch_is_one_merge_commit_ahead(
-        self, synced: Outcome, before: str, worktree: Path
+        self, synced: Outcome, before: str, repo: FakeGit, worktree: Path
     ) -> None:
-        ahead = git(worktree, "rev-list", "--count", "--first-parent", f"{before}..HEAD")
-        assert (synced.status, ahead) == (0, "1")
+        ahead = repo.head(worktree).parents[0] == before
+        assert (synced.status, ahead) == (0, True)
 
-    def test_the_branch_holds_main(self, synced: Outcome, worktree: Path) -> None:
-        assert (synced.status, git(worktree, "rev-list", "--count", "HEAD..main")) == (0, "0")
+    def test_the_branch_holds_main(self, synced: Outcome, repo: FakeGit) -> None:
+        assert (synced.status, repo.holds(BRANCH, repo.heads["main"])) == (0, True)
 
     def test_the_record_of_main_is_in_the_worktree_and_nothing_is_left_uncommitted(
-        self, synced: Outcome, worktree: Path
+        self, synced: Outcome, repo: FakeGit, worktree: Path
     ) -> None:
         brought = (worktree / ".fgraph" / "items" / "S-0002.toml").is_file()
-        assert (synced.status, brought, git(worktree, "status", "--porcelain")) == (0, True, "")
+        assert (synced.status, brought, repo.uncommitted(worktree)) == (0, True, [])
 
-    def test_main_is_where_it_was(self, moved: Path, worktree: Path) -> None:
-        main = git(moved, "rev-parse", "main")
-        assert (fgraph(["sync"], worktree).status, git(moved, "rev-parse", "main")) == (0, main)
+    def test_main_is_where_it_was(self, moved: Path, repo: FakeGit, worktree: Path) -> None:
+        main = repo.heads["main"]
+        assert (fgraph(["sync"], worktree, repo).status, repo.heads["main"]) == (0, main)
 
 
 class TestMainThatConflictsWithTheBranch:
     @pytest.fixture
-    def before(self, checkout: Path, worktree: Path) -> str:
-        commit(checkout, "shared.txt", "main\n")
-        commit(worktree, "shared.txt", "branch\n")
-        return git(worktree, "rev-parse", "HEAD")
+    def before(self, repo: FakeGit, worktree: Path) -> str:
+        commit(repo, repo.checkout, "shared.txt", "main\n")
+        commit(repo, worktree, "shared.txt", "branch\n")
+        return repo.head(worktree).sha
 
     @pytest.fixture
-    def refused(self, before: str, worktree: Path) -> Outcome:
-        return fgraph(["sync"], worktree)
+    def refused(self, before: str, repo: FakeGit, worktree: Path) -> Outcome:
+        return fgraph(["sync"], worktree, repo)
 
     def test_sync_exits_with_two_naming_the_file_in_conflict(self, refused: Outcome) -> None:
         line = CONFLICT.format(branch=BRANCH, files="shared.txt")
         assert last_error(refused) == (2, [line])
 
     def test_the_head_and_the_work_tree_are_as_they_were(
-        self, refused: Outcome, before: str, worktree: Path
+        self, refused: Outcome, before: str, repo: FakeGit, worktree: Path
     ) -> None:
-        state = (git(worktree, "rev-parse", "HEAD"), git(worktree, "status", "--porcelain"))
+        state = (repo.head(worktree).sha, repo.uncommitted(worktree))
         line = CONFLICT.format(branch=BRANCH, files="shared.txt")
-        assert (last_error(refused), state) == ((2, [line]), (before, ""))
+        assert (last_error(refused), state) == ((2, [line]), (before, []))
 
     def test_the_file_in_conflict_reads_as_the_branch_wrote_it(
         self, refused: Outcome, worktree: Path
@@ -196,16 +191,18 @@ class TestMainThatConflictsWithTheBranch:
         assert (last_error(refused), text) == ((2, [line]), "branch\n")
 
 
-def test_a_second_file_in_conflict_is_named_too(checkout: Path, worktree: Path) -> None:
+def test_a_second_file_in_conflict_is_named_too(
+    repo: FakeGit, checkout: Path, worktree: Path
+) -> None:
     for name in ("shared.txt", "a.txt"):
-        commit(checkout, name, "main\n")
-        commit(worktree, name, "branch\n")
+        commit(repo, checkout, name, "main\n")
+        commit(repo, worktree, name, "branch\n")
     line = CONFLICT.format(branch=BRANCH, files="a.txt, shared.txt")
-    assert last_error(fgraph(["sync"], worktree)) == (2, [line])
+    assert last_error(fgraph(["sync"], worktree, repo)) == (2, [line])
 
 
-def test_sync_on_main_is_refused(checkout: Path) -> None:
-    assert last_error(fgraph(["sync"], checkout)) == (
+def test_sync_on_main_is_refused(repo: FakeGit, checkout: Path) -> None:
+    assert last_error(fgraph(["sync"], checkout, repo)) == (
         2,
         [
             "fgraph: error: fgraph sync runs on the branch of a work item, wi/<id>-<slug>:"
@@ -214,9 +211,9 @@ def test_sync_on_main_is_refused(checkout: Path) -> None:
     )
 
 
-def test_sync_on_a_branch_no_work_item_owns_is_refused(checkout: Path) -> None:
-    git(checkout, "switch", "--quiet", "-c", "topic")
-    assert last_error(fgraph(["sync"], checkout)) == (
+def test_sync_on_a_branch_no_work_item_owns_is_refused(repo: FakeGit, checkout: Path) -> None:
+    repo.switch(checkout, "topic")
+    assert last_error(fgraph(["sync"], checkout, repo)) == (
         2,
         [
             "fgraph: error: fgraph sync runs on the branch of a work item, wi/<id>-<slug>:"
@@ -226,12 +223,10 @@ def test_sync_on_a_branch_no_work_item_owns_is_refused(checkout: Path) -> None:
 
 
 def test_sync_with_the_development_off_is_refused(tmp_path: Path) -> None:
-    path = tmp_path / "plain"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
-    commit(path, "README", "a project\n")
-    git(path, "switch", "--quiet", "-c", "wi/S-0001-a-slug")
-    assert last_error(fgraph(["sync"], path)) == (
+    plain = FakeGit(tmp_path / "plain")
+    commit(plain, plain.checkout, "README", "a project\n")
+    plain.switch(plain.checkout, "wi/S-0001-a-slug")
+    assert last_error(fgraph(["sync"], plain.checkout, plain)) == (
         2,
         [
             "fgraph: error: fgraph sync merges main into the branch of a work item:"
@@ -242,9 +237,9 @@ def test_sync_with_the_development_off_is_refused(tmp_path: Path) -> None:
 
 class TestAnUncommittedChange:
     @pytest.fixture
-    def refused(self, moved: Path, worktree: Path) -> Outcome:
+    def refused(self, moved: Path, repo: FakeGit, worktree: Path) -> Outcome:
         (worktree / "work.txt").write_text("changed\n", encoding="utf-8")
-        return fgraph(["sync"], worktree)
+        return fgraph(["sync"], worktree, repo)
 
     def test_sync_is_refused_naming_the_file(self, refused: Outcome, worktree: Path) -> None:
         assert last_error(refused) == (
@@ -265,31 +260,66 @@ class TestAnUncommittedChange:
             "changed\n",
         )
 
-    def test_a_refused_sync_leaves_the_stash_empty(self, refused: Outcome, worktree: Path) -> None:
+    def test_a_refused_sync_leaves_the_stash_empty(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        for name, value in IDENTITY.items():
+            monkeypatch.setenv(name, value)
+        empty = tmp_path / "gitconfig"
+        empty.touch()
+        monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
+        monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+        path = tmp_path / "project"
+        path.mkdir()
+        git(path, "init", "--quiet", "--initial-branch", "main")
+        record = path / ".fgraph"
+        record.mkdir()
+        (record / "config.toml").write_text("[development]\nenabled = true\n", encoding="utf-8")
+        git(path, "add", ".fgraph/config.toml")
+        git(path, "commit", "--quiet", "--message", "chore: turn the development on")
+        for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
+            fgraph_on_git(argv, path)
+        worktree = tmp_path / WORKTREE
+        fgraph_on_git(["start", "T-0001"], worktree)
+        (worktree / "work.txt").write_text("the work\n", encoding="utf-8")
+        git(worktree, "add", "work.txt")
+        git(worktree, "commit", "--quiet", "--message", "write work.txt")
+        fgraph_on_git(ADD_OTHER, path)
+        (path / "main.txt").write_text("main\n", encoding="utf-8")
+        git(path, "add", "main.txt")
+        git(path, "commit", "--quiet", "--message", "write main.txt")
+        (worktree / "work.txt").write_text("changed\n", encoding="utf-8")
+        fgraph_on_git(["sync"], worktree)
         assert git(worktree, "stash", "list") == ""
 
 
-def test_a_branch_that_holds_main_already_says_so(moved: Path, worktree: Path) -> None:
-    fgraph(["sync"], worktree)
-    again = fgraph(["sync"], worktree)
-    head = git(worktree, "rev-parse", "--short", "HEAD")
+def test_a_branch_that_holds_main_already_says_so(
+    moved: Path, repo: FakeGit, worktree: Path
+) -> None:
+    fgraph(["sync"], worktree, repo)
+    again = fgraph(["sync"], worktree, repo)
+    head = repo.head(worktree).sha[:7]
     assert (again.status, again.out) == (0, f"{BRANCH} holds main already at {head}\n")
 
 
-def test_a_branch_that_holds_main_already_makes_no_commit(moved: Path, worktree: Path) -> None:
-    fgraph(["sync"], worktree)
-    head = git(worktree, "rev-parse", "HEAD")
-    again = fgraph(["sync"], worktree)
-    assert (again.status, git(worktree, "rev-parse", "HEAD")) == (0, head)
+def test_a_branch_that_holds_main_already_makes_no_commit(
+    moved: Path, repo: FakeGit, worktree: Path
+) -> None:
+    fgraph(["sync"], worktree, repo)
+    head = repo.head(worktree).sha
+    again = fgraph(["sync"], worktree, repo)
+    assert (again.status, repo.head(worktree).sha) == (0, head)
 
 
-def test_an_untracked_file_does_not_stop_the_merge(moved: Path, worktree: Path) -> None:
+def test_an_untracked_file_does_not_stop_the_merge(
+    moved: Path, repo: FakeGit, worktree: Path
+) -> None:
     (worktree / "notes.txt").write_text("notes\n", encoding="utf-8")
-    assert fgraph(["sync"], worktree).status == 0
+    assert fgraph(["sync"], worktree, repo).status == 0
 
 
-def test_an_untracked_file_stays_where_it_was(moved: Path, worktree: Path) -> None:
+def test_an_untracked_file_stays_where_it_was(moved: Path, repo: FakeGit, worktree: Path) -> None:
     (worktree / "notes.txt").write_text("notes\n", encoding="utf-8")
-    synced = fgraph(["sync"], worktree)
+    synced = fgraph(["sync"], worktree, repo)
     text = (worktree / "notes.txt").read_text(encoding="utf-8")
     assert (synced.status, text) == (0, "notes\n")

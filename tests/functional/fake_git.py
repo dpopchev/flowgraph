@@ -12,14 +12,19 @@ branches and tags of its own.
 
 import hashlib
 import shutil
-from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, field
+import tempfile
+from collections.abc import Callable, Iterator, Mapping, Sequence
+from contextlib import contextmanager
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from fnmatch import fnmatch
 from functools import partial
 from pathlib import Path
+from typing import Any, NoReturn
 
+from flowgraph.development.commit import OpenGit
 from flowgraph.development.git_command import GitError, MergeConflictError
+from flowgraph.development.ignore_git import IgnoreRule
 from flowgraph.development.steps import LandingSteps, ReleaseSteps
 from flowgraph.development.work_tree import WorkTree
 
@@ -77,6 +82,15 @@ def write_tree(top: Path, before: Tree, now: Tree) -> None:
         (top / name).write_bytes(now[name])
 
 
+def refuses(error: str) -> Callable[..., NoReturn]:
+    """A step that refuses whatever it is given, as GitError with that text."""
+
+    def refuse(*args: Any, **kwargs: Any) -> NoReturn:
+        raise GitError(error)
+
+    return refuse
+
+
 ROOT = Commit("", "", {}, (), frozenset())
 
 
@@ -92,6 +106,10 @@ class FakeGit:
     origin: Origin | None = None
     tracked: set[str] = field(default_factory=set)
     held: tuple[Tree, Commit] | None = None
+    rules: list[IgnoreRule] = field(default_factory=list)
+    refusing: bool = False
+    refusing_commits: str = ""
+    config: dict[str, str] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         self.checkout.mkdir(parents=True, exist_ok=True)
@@ -165,6 +183,17 @@ class FakeGit:
             self.tracked.add(branch)
         return self.origin
 
+    def find_named(self, directory: Path) -> Path | None:
+        """The folder the key fgraph.record names under the top of the work tree the directory is
+        inside; None outside a work tree, with no key and for an empty value."""
+        inside = [path for path in (directory, *directory.parents) if path in self.worktrees]
+        value = self.config.get("fgraph.record", "")
+        return inside[0] / value if inside and value else None
+
+    def ignore(self, pattern: str, source: str = ".gitignore", line: int = 1) -> None:
+        """Add a rule that ignores each path whose name, or whose path from the top, matches."""
+        self.rules.append(IgnoreRule(source, line, pattern))
+
     def remote(self) -> Origin:
         """The origin of the repository; GitError when it has none."""
         if self.origin is None:
@@ -189,10 +218,32 @@ class FakeGit:
     # -- the steps of the port ---------------------------------------------------------------
 
     def commit_files(self, top: Path, files: Sequence[Path], message: str) -> str:
+        if self.refusing_commits:
+            raise GitError(self.refusing_commits)
         on_disk = read_tree(top)
         named = {file.as_posix() for file in files}
         kept = {name: held for name, held in self.head(top).tree.items() if name not in named}
         return self.commit(top, message, kept | {n: on_disk[n] for n in named if n in on_disk})
+
+    def ignore_rule(self, top: Path, path: Path) -> IgnoreRule | None:
+        found = None
+        if not path.resolve().is_relative_to(top):
+            raise GitError(f"git check-ignore failed: {path} is outside the repository")
+        relative = path.resolve().relative_to(top)
+        for rule in self.rules:
+            bare = rule.pattern.strip("/")
+            if relative.as_posix() == bare or any(fnmatch(part, bare) for part in relative.parts):
+                found = rule
+        return found
+
+    @contextmanager
+    def checked_out_at(self, revision: str) -> Iterator[Path]:
+        """The files of the commit in a folder of their own, gone after the block."""
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary) / "before"
+            folder.mkdir()
+            write_tree(folder, {}, self.at(revision).tree)
+            yield folder
 
     def add_worktree(self, top: Path, branch: str, path: Path, at: str) -> None:
         commit = self.head(top) if at == "HEAD" else self.at(at)
@@ -205,7 +256,12 @@ class FakeGit:
         return next((path for path, on in self.worktrees.items() if on == branch), None)
 
     def uncommitted(self, top: Path) -> list[str]:
-        return differs(self.head(top).tree, read_tree(top))
+        held = self.head(top).tree
+        return [
+            name
+            for name in differs(held, read_tree(top))
+            if name in held or self.ignore_rule(top, top / name) is None
+        ]
 
     def changed_files(self, sha: str) -> list[str] | None:
         try:
@@ -225,12 +281,16 @@ class FakeGit:
         both = (one.after | {one.sha}) & (other.after | {other.sha})
         return max((self.commits[sha] for sha in both), key=lambda commit: len(commit.after))
 
+    def brought(self, ours: Commit, theirs: Commit) -> tuple[list[str], list[str]]:
+        """The files theirs brings since their base, and those among them both changed."""
+        base = self.base(ours, theirs).tree
+        brought = [n for n in differs(base, theirs.tree) if n in differs(ours.tree, theirs.tree)]
+        return brought, [name for name in brought if name in differs(base, ours.tree)]
+
     def merged_tree(self, ours: Commit, theirs: Commit, branch: str) -> dict[str, bytes]:
         """The tree of ours with what theirs brought since their base; MergeConflictError when
         both changed a file."""
-        base = self.base(ours, theirs).tree
-        brought = [n for n in differs(base, theirs.tree) if n in differs(ours.tree, theirs.tree)]
-        conflicts = [name for name in brought if name in differs(base, ours.tree)]
+        brought, conflicts = self.brought(ours, theirs)
         if conflicts:
             raise MergeConflictError(
                 f"main and {branch} conflict in {', '.join(conflicts)}"
@@ -244,6 +304,8 @@ class FakeGit:
         if self.holds(ours.sha, theirs.sha):
             return ours.sha[:7]
         tree = self.merged_tree(ours, theirs, branch)
+        if tree == ours.tree:  # a squash taken up earlier: the branch brings no change
+            return ours.sha[:7]
         self.held = (tree, theirs)
         write_tree(top, ours.tree, tree)
         return None
@@ -293,6 +355,9 @@ class FakeGit:
 
     def merge_branch(self, top: Path, branch: str, message: str) -> list[str]:
         ours, theirs = self.head(top), self.at(branch)
+        conflicts = self.brought(ours, theirs)[1]
+        if conflicts:
+            return conflicts
         tree = self.merged_tree(ours, theirs, branch)
         write_tree(top, ours.tree, tree)
         self.commit(top, message, tree, theirs)
@@ -302,12 +367,17 @@ class FakeGit:
         return (self.head(top) if revision == "HEAD" else self.at(revision)).sha[:7]
 
     def upstream(self, branch: str) -> tuple[str, str]:
+        if branch not in self.tracked:
+            raise GitError(f"{branch} tracks no branch of a remote to push to")
         return ORIGIN, f"refs/heads/{branch}"
 
     def tracking_ref(self, branch: str) -> str | None:
         return f"refs/remotes/{ORIGIN}/{branch}" if branch in self.tracked else None
 
     def push(self, branch: str, beside: str | None = None) -> str:
+        self.upstream(beside or branch)
+        if self.refusing:
+            raise GitError(f"git push {ORIGIN} {branch} failed: the remote refused it")
         self.remote().heads[branch] = self.heads[branch]
         return ORIGIN
 
@@ -336,6 +406,9 @@ class FakeGit:
             find_branches=lambda like: sorted(name for name in self.heads if fnmatch(name, like)),
             find_worktree=self.find_worktree,
             find_worktrees=lambda: list(self.worktrees),
+            ignores=lambda path: self.ignore_rule(top, path) is not None,
+            ignore_rule=partial(self.ignore_rule, top),
+            checked_out_at=self.checked_out_at,
             changed_files=self.changed_files,
             uncommitted_files=lambda: self.uncommitted(top),
             branch_files=lambda: differs(
@@ -372,3 +445,12 @@ class FakeGit:
             holds_branch=lambda branch: self.holds(self.worktrees[top], self.at(branch).sha),
             merge_branch=partial(self.merge_branch, top),
         )
+
+    def open_git_but(self, **steps: Callable[..., Any]) -> OpenGit:
+        """The open_git of the repository with the steps given in place of its own, by field."""
+
+        def open_git(directory: Path) -> WorkTree | None:
+            work_tree = self.open_git(directory)
+            return None if work_tree is None else replace(work_tree, **steps)
+
+        return open_git

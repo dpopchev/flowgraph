@@ -1,17 +1,17 @@
 """The start of a Feature with the development on: one commit, and the branch of its first Story.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no
+git process is started (F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from tests.functional.command import Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -48,56 +48,42 @@ BRANCH = f"wi/{LEAF}"
 DEVELOPMENT_ON = "[development]\nenabled = true\n"
 ONE_AT_ONCE = "[development]\nenabled = true\nparallel = 1\n"
 REFUSAL = "F-0001 cannot start: development.parallel = 1, started already: S-0001"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
+    """Run the command in cwd on the repository of the test."""
+    return fgraph_on_fake(argv, cwd, repo)
 
 
-def checkout_under(path: Path, config: str) -> Path:
-    """A git repository on main at the path under that config.toml, its commits holding ADDED.
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
+
+
+def checkout_under(repo: FakeGit, config: str) -> Path:
+    """The checkout of main under that config.toml, its commits holding ADDED.
 
     S-0001 stands alone and F-0001 holds S-0002, each Story in Backlog with one Task.
     """
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
+    path = repo.checkout
     record = path / ".fgraph"
     record.mkdir()
     (record / "config.toml").write_text(config, encoding="utf-8")
-    git(path, "add", ".fgraph/config.toml")
-    git(path, "commit", "--quiet", "--message", "chore: turn the development on")
+    repo.commit_all(path, "chore: turn the development on")
     for argv in ADDED:
-        fgraph(argv, path)
+        fgraph(argv, path, repo)
     return path
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
 
 
 class TestAFeatureStartedOnMain:
     @pytest.fixture
-    def checkout(self, tmp_path: Path) -> Path:
-        return checkout_under(tmp_path / "project", DEVELOPMENT_ON)
+    def checkout(self, repo: FakeGit) -> Path:
+        return checkout_under(repo, DEVELOPMENT_ON)
 
     @pytest.fixture
-    def started(self, checkout: Path) -> Outcome:
-        return fgraph(["start", "F-0001"], checkout)
+    def started(self, checkout: Path, repo: FakeGit) -> Outcome:
+        return fgraph(["start", "F-0001"], checkout, repo)
 
     def test_start_names_the_branch_of_its_first_story_and_its_worktree(
         self, started: Outcome, tmp_path: Path
@@ -108,75 +94,73 @@ class TestAFeatureStartedOnMain:
             f"started F-0001 with S-0002\nbranch {BRANCH} in {worktree}\n",
         )
 
-    def test_the_start_is_one_commit_on_main(self, started: Outcome, checkout: Path) -> None:
-        assert git(checkout, "log", "-2", "--format=%s", "main").splitlines() == [
-            "chore: start F-0001 in the record",
+    def test_the_start_is_one_commit_on_main(self, started: Outcome, repo: FakeGit) -> None:
+        assert [message for _, message in repo.subjects("main")[-2:]] == [
             "chore: add T-0002 of S-0002 in the record",
+            "chore: start F-0001 in the record",
         ]
 
     def test_the_commit_holds_the_file_of_the_feature_and_that_of_its_first_story(
-        self, started: Outcome, checkout: Path
+        self, started: Outcome, repo: FakeGit
     ) -> None:
-        assert git(checkout, "show", "--name-only", "--format=", "main").splitlines() == [
+        assert repo.changed_files("main") == [
             ".fgraph/items/F-0001.toml",
             ".fgraph/items/S-0002.toml",
         ]
 
     def test_the_branch_of_its_first_story_is_at_the_commit_of_the_start(
-        self, started: Outcome, checkout: Path
+        self, started: Outcome, repo: FakeGit
     ) -> None:
-        assert git(checkout, "rev-parse", BRANCH) == git(checkout, "rev-parse", "main")
+        assert repo.at(BRANCH).sha == repo.at("main").sha
 
     def test_the_branch_is_checked_out_in_its_worktree(
-        self, started: Outcome, tmp_path: Path
+        self, started: Outcome, repo: FakeGit, tmp_path: Path
     ) -> None:
         worktree = tmp_path / "project.worktrees" / LEAF
-        assert git(worktree, "branch", "--show-current") == BRANCH
+        assert repo.worktrees[worktree] == BRANCH
 
     def test_a_feature_is_not_started_in_the_worktree_of_its_story(
-        self, started: Outcome, checkout: Path, tmp_path: Path
+        self, started: Outcome, checkout: Path, tmp_path: Path, repo: FakeGit
     ) -> None:
         worktree = tmp_path / "project.worktrees" / LEAF
-        refused = fgraph(["start", "F-0001"], worktree)
+        refused = fgraph(["start", "F-0001"], worktree, repo)
         assert (refused.status, refused.err.splitlines()[-1]) == (
             2,
             f"fgraph: error: F-0001 starts on main, in {checkout}: {worktree} is on {BRANCH}",
         )
 
 
-def test_a_slug_given_names_the_branch_of_the_first_story(tmp_path: Path) -> None:
-    checkout = checkout_under(tmp_path / "project", DEVELOPMENT_ON)
-    fgraph(["start", "F-0001", "--slug", "a-slug"], checkout)
-    assert git(checkout, "branch", "--list", "--format=%(refname:short)", "wi/*") == (
-        "wi/S-0002-a-slug"
-    )
+def test_a_slug_given_names_the_branch_of_the_first_story(repo: FakeGit) -> None:
+    checkout = checkout_under(repo, DEVELOPMENT_ON)
+    fgraph(["start", "F-0001", "--slug", "a-slug"], checkout, repo)
+    assert [name for name in repo.heads if name.startswith("wi/")] == ["wi/S-0002-a-slug"]
 
 
 class TestAFeatureStartedBesideAStartedStoryUnderParallelOne:
     @pytest.fixture
-    def checkout(self, tmp_path: Path) -> Path:
-        path = checkout_under(tmp_path / "project", ONE_AT_ONCE)
-        fgraph(["start", "S-0001"], path)
+    def checkout(self, repo: FakeGit) -> Path:
+        path = checkout_under(repo, ONE_AT_ONCE)
+        fgraph(["start", "S-0001"], path, repo)
         return path
 
     @pytest.fixture
-    def refused(self, checkout: Path) -> Outcome:
-        return fgraph(["start", "F-0001"], checkout)
+    def refused(self, checkout: Path, repo: FakeGit) -> Outcome:
+        return fgraph(["start", "F-0001"], checkout, repo)
 
     def test_start_exits_with_two_naming_the_started_story(self, refused: Outcome) -> None:
         assert (refused.status, refused.err.splitlines()[-1:]) == (2, [f"fgraph: error: {REFUSAL}"])
 
     def test_nothing_is_written_after_the_start_of_the_story_standing_alone(
-        self, refused: Outcome, checkout: Path
+        self, refused: Outcome, checkout: Path, repo: FakeGit
     ) -> None:
-        assert (
-            git(checkout, "status", "--porcelain"),
-            git(checkout, "log", "-1", "--format=%s", "main"),
-        ) == ("", "chore: start S-0001 in the record")
+        assert (repo.uncommitted(checkout), repo.at("main").message) == (
+            [],
+            "chore: start S-0001 in the record",
+        )
 
     def test_no_branch_is_made_for_the_first_story_of_the_feature(
-        self, refused: Outcome, checkout: Path
+        self, refused: Outcome, repo: FakeGit
     ) -> None:
-        assert git(checkout, "branch", "--list", "--format=%(refname:short)", "wi/*") == (
+        assert [name for name in repo.heads if name.startswith("wi/")] == [
             "wi/S-0001-a-title-that-stands"
-        )
+        ]

@@ -1,18 +1,18 @@
 """The criterion of S-0207: a start of a Feature is refused for a file a started work item names.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no
+git process is started (F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
-from tests.functional.command import runs_on_git as runs
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -22,12 +22,17 @@ NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 ADD_FEATURE = ["add", "feature", "a feature title", "--criterion", "a criterion"]
 CHECK = ("--check", "true")
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
+
+
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
+
+
+def runs(cwd: Path, repo: FakeGit, *argvs: Sequence[str], **effects: Unpack[Effects]) -> Outcome:
+    """Run each command in cwd in turn on the repository of the test; the outcome of the last."""
+    outcomes = [fgraph(argv, cwd, repo, **effects) for argv in argvs]
+    return outcomes[-1]
 
 
 def story(title: str, parent: str | None = None) -> list[str]:
@@ -53,49 +58,35 @@ RECORD = (
 )
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
 
 
 @pytest.fixture
-def repository(tmp_path: Path) -> Path:
-    """A git repository on main, the development on, holding two Features and their Stories."""
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
+def repository(repo: FakeGit) -> Path:
+    """The checkout of main, the development on, holding two Features and their Stories."""
+    path = repo.checkout
     record = path / ".fgraph"
     record.mkdir()
     (record / "config.toml").write_text("[development]\nenabled = true\n", encoding="utf-8")
-    git(path, "add", ".fgraph/config.toml")
-    git(path, "commit", "--quiet", "--message", "chore: turn the development on")
-    runs(path, *RECORD, **UNCHECKED)
+    repo.commit_all(path, "chore: turn the development on")
+    runs(path, repo, *RECORD, **UNCHECKED)
     return path
 
 
 @pytest.fixture
-def first_started(repository: Path) -> Path:
+def first_started(repository: Path, repo: FakeGit) -> Path:
     """The repository with S-0001, a Story standing alone, started."""
-    fgraph(["start", "S-0001"], repository, **UNCHECKED)
+    fgraph(["start", "S-0001"], repository, repo, **UNCHECKED)
     return repository
 
 
 class TestAStartOfAFeatureWhoseFirstWorkItemNamesTheSourceFileOfAStartedStory:
     @pytest.fixture
-    def refused(self, first_started: Path) -> Outcome:
-        return fgraph(["start", "F-0001"], first_started, **UNCHECKED)
+    def refused(self, first_started: Path, repo: FakeGit) -> Outcome:
+        return fgraph(["start", "F-0001"], first_started, repo, **UNCHECKED)
 
     def test_start_exits_with_two(self, refused: Outcome) -> None:
         assert refused.status == 2
@@ -111,5 +102,5 @@ class TestAStartOfAFeatureWhoseFirstWorkItemNamesTheSourceFileOfAStartedStory:
 
 
 class TestAStartOfAFeatureWhoseFirstWorkItemNamesAnotherFile:
-    def test_start_exits_with_zero(self, first_started: Path) -> None:
-        assert fgraph(["start", "F-0002"], first_started, **UNCHECKED).status == 0
+    def test_start_exits_with_zero(self, first_started: Path, repo: FakeGit) -> None:
+        assert fgraph(["start", "F-0002"], first_started, repo, **UNCHECKED).status == 0

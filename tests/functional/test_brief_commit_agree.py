@@ -1,18 +1,19 @@
 """The criterion of B-0083: fgraph brief --not-named lists exactly the files fgraph commit refuses.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read. The
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
+process is started (F-0047#1). The
 Task is started in the worktree of its Story, where its work is.
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -25,23 +26,23 @@ ADD_STORY = ["add", "story", TITLE, *CRITERION]
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 ON = "[development]\nenabled = true\n"
 NAMES = "its brief does not name "
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
 
 
 def started_task(
     tmp_path: Path,
     output: str,
+    repo: FakeGit,
     *,
     title: str = "a title",
     description: str = "",
@@ -50,17 +51,15 @@ def started_task(
     checkout = tmp_path / "project"
     record = checkout / ".fgraph"
     record.mkdir(parents=True)
-    git(checkout, "init", "--quiet", "--initial-branch", "main")
     (record / "config.toml").write_text(ON, encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
+    repo.commit_all(checkout, "chore: turn the development on")
     add_task = ["add", "task", title, "--parent", "S-0001", "--output", output, "--check", "true"]
     if description.strip():
         add_task += ["--description", description]
     for argv in (ADD_STORY, add_task, ["start", "S-0001"]):
-        fgraph(argv, checkout)
+        fgraph(argv, checkout, repo)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree)
+    fgraph(["start", "T-0001"], worktree, repo)
     return worktree
 
 
@@ -79,23 +78,14 @@ def refused_files(outcome: Outcome) -> list[str]:
     return line[start:end].split(", ")
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
 def test_the_files_brief_not_named_lists_are_the_files_the_commit_refuses(
     tmp_path: Path,
+    repo: FakeGit,
 ) -> None:
     worktree = started_task(
         tmp_path,
         "changed: item/commands.py",
+        repo,
         description="One file src/flowgraph/item/named.py. Out of bounds: every file but those.",
     )
     changed(
@@ -104,8 +94,8 @@ def test_the_files_brief_not_named_lists_are_the_files_the_commit_refuses(
         "src/flowgraph/item/named.py",
         "src/flowgraph/feature/other.py",
     )
-    listed = fgraph(["brief", "S-0001", "--not-named"], worktree).out.splitlines()
+    listed = fgraph(["brief", "S-0001", "--not-named"], worktree, repo).out.splitlines()
     refused = refused_files(
-        fgraph(["commit", "T-0001", "--message", "feat: x"], worktree, **UNCHECKED)
+        fgraph(["commit", "T-0001", "--message", "feat: x"], worktree, repo, **UNCHECKED)
     )
     assert listed == refused

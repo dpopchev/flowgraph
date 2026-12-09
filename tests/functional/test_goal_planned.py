@@ -2,31 +2,25 @@
 
 A work item with no Task, or with no complexity while the development is driven by an agent, is
 refused in the words of the start of the Feature, the first such work item in start order named.
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read. The red
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
+process is started (F-0047#1). The red
 tests were seen failing before the goal was wired; the guards pass before and after.
 """
 
-import subprocess
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 DRIVEN_BY_AN_AGENT = '[development]\nenabled = true\ndriver = "agent"\n'
 DEVELOPMENT_ON = "[development]\nenabled = true\n"
 FEATURE = ["add", "feature", "a feature title", "--criterion", "a developer sees it"]
@@ -37,6 +31,17 @@ NO_COMPLEXITY_LINE = (
     "set it with fgraph amend S-0002 --complexity low, medium or high"
 )
 GOAL_START = "/goal Develop F-0001 until fgraph show F-0001 lists S-0001 and S-0002 completed,"
+
+
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
 
 
 def story(title: str, complexity: str | None = None) -> list[str]:
@@ -78,108 +83,96 @@ MIXED = [story("title 1"), story("title 2", "low"), task("S-0001")]
 PLANNED = [story("title 1", "low"), story("title 2", "medium"), task("S-0001"), task("S-0002")]
 
 
-def goal(path: Path, *argv: str) -> Outcome:
+def goal(path: Path, repo: FakeGit, *argv: str) -> Outcome:
     """The outcome of fgraph goal with the arguments, run in the checkout."""
-    return fgraph(["goal", *argv], path)
+    return fgraph(["goal", *argv], path, repo)
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
-def checkout_with(tmp_path: Path, config: str, commands: Sequence[Sequence[str]]) -> Path:
+def checkout_with(config: str, commands: Sequence[Sequence[str]], repo: FakeGit) -> Path:
     """A checkout of main holding that config, F-0001 and then each command, all of them exit 0."""
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
+    path = repo.checkout
     (path / ".fgraph").mkdir()
     (path / ".fgraph" / "config.toml").write_text(config, encoding="utf-8")
-    git(path, "add", ".fgraph/config.toml")
-    git(path, "commit", "--quiet", "--message", "chore: turn the development on")
+    repo.commit_all(path, "chore: turn the development on")
     for argv in [FEATURE, *commands]:
-        made = fgraph(argv, path)
+        made = fgraph(argv, path, repo)
         assert made.status == 0, f"{' '.join(argv)}: {made.err}"
     return path
 
 
 @pytest.fixture
-def no_task(tmp_path: Path) -> Path:
+def no_task(repo: FakeGit) -> Path:
     """Driven by an agent: S-0002 and S-0003 hold no Task."""
-    return checkout_with(tmp_path, DRIVEN_BY_AN_AGENT, NO_TASK)
+    return checkout_with(DRIVEN_BY_AN_AGENT, NO_TASK, repo)
 
 
 @pytest.fixture
-def no_complexity(tmp_path: Path) -> Path:
+def no_complexity(repo: FakeGit) -> Path:
     """Driven by an agent: S-0002 and S-0003 hold a Task and no complexity."""
-    return checkout_with(tmp_path, DRIVEN_BY_AN_AGENT, NO_COMPLEXITY)
+    return checkout_with(DRIVEN_BY_AN_AGENT, NO_COMPLEXITY, repo)
 
 
 @pytest.fixture
-def mixed(tmp_path: Path) -> Path:
+def mixed(repo: FakeGit) -> Path:
     """Driven by an agent: S-0001 lacks a complexity and S-0002 a Task."""
-    return checkout_with(tmp_path, DRIVEN_BY_AN_AGENT, MIXED)
+    return checkout_with(DRIVEN_BY_AN_AGENT, MIXED, repo)
 
 
 @pytest.fixture
-def planned(tmp_path: Path) -> Path:
+def planned(repo: FakeGit) -> Path:
     """Driven by an agent: every work item in Backlog holds a Task and a complexity."""
-    return checkout_with(tmp_path, DRIVEN_BY_AN_AGENT, PLANNED)
+    return checkout_with(DRIVEN_BY_AN_AGENT, PLANNED, repo)
 
 
 @pytest.fixture
-def developer_no_task(tmp_path: Path) -> Path:
+def developer_no_task(repo: FakeGit) -> Path:
     """Developer-driven: the driver is left out and S-0002 holds no Task."""
-    return checkout_with(tmp_path, DEVELOPMENT_ON, NO_TASK)
+    return checkout_with(DEVELOPMENT_ON, NO_TASK, repo)
 
 
 class TestGoalOfAPlannedFeature:
-    def test_a_planned_feature_exits_with_zero(self, planned: Path) -> None:
-        assert goal(planned, "F-0001").status == 0
+    def test_a_planned_feature_exits_with_zero(self, planned: Path, repo: FakeGit) -> None:
+        assert goal(planned, repo, "F-0001").status == 0
 
-    def test_a_planned_feature_is_worded_as_before(self, planned: Path) -> None:
-        assert goal(planned, "F-0001").out.startswith(GOAL_START)
+    def test_a_planned_feature_is_worded_as_before(self, planned: Path, repo: FakeGit) -> None:
+        assert goal(planned, repo, "F-0001").out.startswith(GOAL_START)
 
 
 class TestGoalOfAFeatureNotPlanned:
-    def test_no_task_exits_with_two(self, no_task: Path) -> None:
-        refused = goal(no_task, "F-0001")
+    def test_no_task_exits_with_two(self, no_task: Path, repo: FakeGit) -> None:
+        refused = goal(no_task, repo, "F-0001")
         assert (refused.status, refused.err.splitlines()[-1]) == (2, NO_TASK_LINE)
 
-    def test_no_task_prints_nothing(self, no_task: Path) -> None:
-        assert goal(no_task, "F-0001").out == ""
+    def test_no_task_prints_nothing(self, no_task: Path, repo: FakeGit) -> None:
+        assert goal(no_task, repo, "F-0001").out == ""
 
-    def test_no_complexity_exits_with_two(self, no_complexity: Path) -> None:
-        refused = goal(no_complexity, "F-0001")
+    def test_no_complexity_exits_with_two(self, no_complexity: Path, repo: FakeGit) -> None:
+        refused = goal(no_complexity, repo, "F-0001")
         assert (refused.status, refused.err.splitlines()[-1]) == (2, NO_COMPLEXITY_LINE)
 
-    def test_a_missing_task_is_named_before_a_missing_complexity(self, mixed: Path) -> None:
-        refused = goal(mixed, "F-0001")
+    def test_a_missing_task_is_named_before_a_missing_complexity(
+        self, mixed: Path, repo: FakeGit
+    ) -> None:
+        refused = goal(mixed, repo, "F-0001")
         assert (refused.status, refused.err.splitlines()[-1]) == (2, NO_TASK_LINE)
 
-    def test_the_first_missing_task_in_the_queue_order_is_named(self, no_task: Path) -> None:
-        fgraph(["reorder", "S-0003", "--before", "S-0002"], no_task)
-        refused = goal(no_task, "F-0001")
+    def test_the_first_missing_task_in_the_queue_order_is_named(
+        self, no_task: Path, repo: FakeGit
+    ) -> None:
+        fgraph(["reorder", "S-0003", "--before", "S-0002"], no_task, repo)
+        refused = goal(no_task, repo, "F-0001")
         assert (refused.status, refused.err.splitlines()[-1]) == (2, NO_TASK_OF_S0003)
 
-    def test_the_last_error_line_is_the_one_of_the_start(self, no_complexity: Path) -> None:
-        started = fgraph(["start", "F-0001"], no_complexity)
-        refused = goal(no_complexity, "F-0001")
+    def test_the_last_error_line_is_the_one_of_the_start(
+        self, no_complexity: Path, repo: FakeGit
+    ) -> None:
+        started = fgraph(["start", "F-0001"], no_complexity, repo)
+        refused = goal(no_complexity, repo, "F-0001")
         assert refused.err.splitlines()[-1:] == started.err.splitlines()[-1:]
 
 
 class TestGoalRefusedBeforeThePlan:
-    def test_a_driver_left_out_is_named_before_the_plan(self, developer_no_task: Path) -> None:
-        assert "development.driver" in goal(developer_no_task, "F-0001").err.splitlines()[-1]
+    def test_a_driver_left_out_is_named_before_the_plan(
+        self, developer_no_task: Path, repo: FakeGit
+    ) -> None:
+        assert "development.driver" in goal(developer_no_task, repo, "F-0001").err.splitlines()[-1]

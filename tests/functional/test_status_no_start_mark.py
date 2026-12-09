@@ -4,11 +4,11 @@ A line of the Backlog that can start begins with two spaces, like any unmarked l
 or `[]` tells a planned line from one that is not. The marks `@`, `~`, `!` and `=>` stay, the
 more-line keeps its count and `can_start` of the JSON its ids. Run end to end on a record in a
 temporary directory, through the file adapters of the package; the development off with no git,
-or on with a real git repository whose identity comes from the environment.
+or on with the fake of the port of git, tests/functional/fake_git.py; no git process is started
+(F-0047#1).
 """
 
 import json
-import subprocess
 from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -16,8 +16,8 @@ from typing import Any
 
 import pytest
 
-from flowgraph.cli import open_files, open_git, read_config, run
-from tests.functional.command import Outcome, fgraph
+from tests.functional.command import Outcome, fgraph, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -25,12 +25,6 @@ START = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 BLOCK = ["block", "S-0004", "--reason", "no key", "--waiting-on", "developer"]
 THREE_AT_ONCE = "[development]\nenabled = true\nparallel = 3\n"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
 def story(number: int) -> list[str]:
@@ -84,46 +78,22 @@ def after(cwd: Path, argvs: Sequence[Sequence[str]], last: Sequence[str]) -> Out
     return fgraph(last, cwd, START + timedelta(seconds=len(argvs)))
 
 
-def git(cwd: Path, *args: str) -> None:
-    """Run the git command in cwd; fails the test on a non-zero exit."""
-    subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-
-
-def after_on(cwd: Path, argvs: Sequence[Sequence[str]], last: Sequence[str]) -> Outcome:
-    """Like `after`, on a real git repository in cwd with the development on, parallel 3."""
-    git(cwd, "init", "--quiet", "--initial-branch", "main")
+def after_on(repo: FakeGit, argvs: Sequence[Sequence[str]], last: Sequence[str]) -> Outcome:
+    """Like `after`, on the fake git repository with the development on, parallel 3."""
+    cwd = repo.checkout
     (cwd / ".fgraph").mkdir()
     (cwd / ".fgraph" / "config.toml").write_text(THREE_AT_ONCE, encoding="utf-8")
-    git(cwd, "add", ".fgraph/config.toml")
-    git(cwd, "commit", "--quiet", "--message", "chore: start three work items at once")
+    repo.commit_all(cwd, "chore: start three work items at once")
     outcome = Outcome(0, "", "")
     for argv in [*argvs, last]:
-        out: list[str] = []
-        err: list[str] = []
-        status = run(
-            argv,
-            cwd,
-            Path.is_dir,
-            out.append,
-            err.append,
-            open_store=open_files,
-            now=lambda: START,
-            open_git=open_git,
-            load_config=read_config,
-        )
-        outcome = Outcome(status, "".join(out), "".join(err))
+        outcome = fgraph_on_fake(argv, cwd, repo, START)
     return outcome
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
 
 
 def line_of(out: str, item: str) -> str:
@@ -133,8 +103,8 @@ def line_of(out: str, item: str) -> str:
 
 class TestAStoryThatCanStartWithTheDevelopmentOn:
     @pytest.fixture
-    def listed(self, tmp_path: Path) -> Outcome:
-        return after_on(tmp_path, WITH_CHECKED_TASK, ["status", "--backlog"])
+    def listed(self, repo: FakeGit) -> Outcome:
+        return after_on(repo, WITH_CHECKED_TASK, ["status", "--backlog"])
 
     def test_its_line_begins_with_two_spaces_and_its_id(self, listed: Outcome) -> None:
         assert line_of(listed.out, "S-0001").startswith("  S-0001")
@@ -160,8 +130,8 @@ class TestAFeatureInBacklog:
 
 class TestAWorkItemInBacklogUnderAStartedFeature:
     @pytest.fixture
-    def listed(self, tmp_path: Path) -> Outcome:
-        return after_on(tmp_path, STARTED_FEATURE, ["status"])
+    def listed(self, repo: FakeGit) -> Outcome:
+        return after_on(repo, STARTED_FEATURE, ["status"])
 
     def test_its_line_is_two_columns_in_and_begins_with_two_spaces(self, listed: Outcome) -> None:
         assert line_of(listed.out, "S-0002").startswith("    S-0002")
@@ -195,8 +165,8 @@ class TestTheMarksThatStay:
 
 
 class TestTheMoreLineAndTheJson:
-    def test_the_more_line_still_counts_what_can_start(self, tmp_path: Path) -> None:
-        listed = after_on(tmp_path, THREE, ["status"])
+    def test_the_more_line_still_counts_what_can_start(self, repo: FakeGit) -> None:
+        listed = after_on(repo, THREE, ["status"])
         assert listed.out.splitlines()[2:5] == [
             "  ... 2 more",
             "  3 can start",

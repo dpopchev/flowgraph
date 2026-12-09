@@ -1,17 +1,17 @@
 """The criterion of the scope of main: a Task of a started Story is written in its worktree.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no
+git process is started (F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from tests.functional.command import Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -30,49 +30,34 @@ ADD_TASK = [
     "make test",
 ]
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
-
-
-def turn_development_on(checkout: Path) -> None:
-    """Commit `[development] enabled = true` as the config.toml of the record of the checkout."""
-    record = checkout / ".fgraph"
-    record.mkdir()
-    (record / "config.toml").write_text("[development]\nenabled = true\n", encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
+    """Run the command in cwd on the repository of the test."""
+    return fgraph_on_fake(argv, cwd, repo)
 
 
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
+
+
+def turn_development_on(repo: FakeGit) -> None:
+    """Commit `[development] enabled = true` as the config.toml of the record of the checkout."""
+    record = repo.checkout / ".fgraph"
+    record.mkdir()
+    (record / "config.toml").write_text("[development]\nenabled = true\n", encoding="utf-8")
+    repo.commit_all(repo.checkout, "chore: turn the development on")
+
+
+@pytest.fixture
+def checkout(repo: FakeGit) -> Path:
     """The checkout of main: S-0001 with one Task, started on its worktree branch."""
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
-    turn_development_on(path)
+    path = repo.checkout
+    turn_development_on(repo)
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, path)
+        fgraph(argv, path, repo)
     return path
 
 
@@ -84,8 +69,8 @@ def worktree(checkout: Path, tmp_path: Path) -> Path:
 
 class TestATaskAddedToAStartedStoryInTheCheckoutOfMain:
     @pytest.fixture
-    def refused(self, checkout: Path) -> Outcome:
-        return fgraph(ADD_TASK, checkout)
+    def refused(self, checkout: Path, repo: FakeGit) -> Outcome:
+        return fgraph(ADD_TASK, checkout, repo)
 
     def test_add_task_exits_with_two(self, refused: Outcome) -> None:
         assert refused.status == 2
@@ -97,31 +82,35 @@ class TestATaskAddedToAStartedStoryInTheCheckoutOfMain:
             f"fgraph: error: S-0001 is started: its Tasks are written in its worktree, {worktree}"
         ]
 
-    def test_nothing_is_written_on_main(self, refused: Outcome, checkout: Path) -> None:
-        assert (
-            git(checkout, "status", "--porcelain"),
-            git(checkout, "log", "-1", "--format=%s"),
-        ) == ("", "chore: start S-0001 in the record")
+    def test_nothing_is_written_on_main(
+        self, refused: Outcome, checkout: Path, repo: FakeGit
+    ) -> None:
+        assert (repo.uncommitted(checkout), repo.head(checkout).message) == (
+            [],
+            "chore: start S-0001 in the record",
+        )
 
 
 def test_a_task_of_a_started_story_started_in_the_checkout_of_main_is_refused(
-    checkout: Path, worktree: Path
+    checkout: Path, worktree: Path, repo: FakeGit
 ) -> None:
-    outcome = fgraph(["start", "T-0001"], checkout)
+    outcome = fgraph(["start", "T-0001"], checkout, repo)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
         [f"fgraph: error: S-0001 is started: its Tasks are written in its worktree, {worktree}"],
     )
 
 
-def test_a_task_added_to_a_started_story_in_its_worktree_is_written(worktree: Path) -> None:
-    outcome = fgraph(ADD_TASK, worktree)
+def test_a_task_added_to_a_started_story_in_its_worktree_is_written(
+    worktree: Path, repo: FakeGit
+) -> None:
+    outcome = fgraph(ADD_TASK, worktree, repo)
     assert (outcome.status, outcome.out) == (0, "added T-0002 to S-0001\n")
 
 
 def test_a_task_added_on_main_to_a_started_story_without_a_worktree_is_written(
-    checkout: Path, worktree: Path
+    checkout: Path, worktree: Path, repo: FakeGit
 ) -> None:
-    git(checkout, "worktree", "remove", str(worktree))
-    outcome = fgraph(ADD_TASK, checkout)
+    repo.remove_worktree(worktree)
+    outcome = fgraph(ADD_TASK, checkout, repo)
     assert (outcome.status, outcome.out) == (0, "added T-0002 to S-0001\n")

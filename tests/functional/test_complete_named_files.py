@@ -1,20 +1,21 @@
 """The criterion of the named files: a Task is completed only at a commit its brief names.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read. With the
-development on, `fgraph complete` of a Task at a commit that changed a file the title, the
-output and the description of the Task do not name is refused (S-0142).
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
+process is started (F-0047#1). With the development on, `fgraph complete` of a Task at a commit
+that changed a file the title, the output and the description of the Task do not name is refused
+(S-0142).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
 from flowgraph.cli import run_gate
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -27,22 +28,21 @@ ADD_STORY = ["add", "story", TITLE, *CRITERION]
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 BRANCH = "wi/S-0001-raise-the-stories-fgraph"
 ON = "[development]\nenabled = true\n"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 LINE = (
     "fgraph: error: T-0001 cannot complete: the commit {sha} changed what its brief does not "
     "name: {files}"
 )
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
 
 
 def add_task(output: str, title: str, description: str, check: str) -> list[str]:
@@ -54,7 +54,7 @@ def add_task(output: str, title: str, description: str, check: str) -> list[str]
 
 
 def started_task(
-    tmp_path: Path,
+    repo: FakeGit,
     output: str,
     *,
     title: str = "a title",
@@ -62,34 +62,30 @@ def started_task(
     check: str = "true",
 ) -> Path:
     """The worktree of a started Story that holds T-0001, started, with the texts given."""
-    checkout = tmp_path / "project"
+    checkout = repo.checkout
     record = checkout / ".fgraph"
     record.mkdir(parents=True)
-    git(checkout, "init", "--quiet", "--initial-branch", "main")
     (record / "config.toml").write_text(ON, encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
+    repo.commit_all(checkout, "chore: turn the development on")
     task = add_task(output, title, description, check)
     for argv in (ADD_STORY, task, ["start", "S-0001"]):
-        fgraph(argv, checkout, **GATED)
-    worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree, **GATED)
+        fgraph(argv, checkout, repo, **GATED)
+    worktree = checkout.parent / WORKTREE
+    fgraph(["start", "T-0001"], worktree, repo, **GATED)
     return worktree
 
 
-def committed(where: Path, *names: str) -> str:
+def committed(where: Path, repo: FakeGit, *names: str) -> str:
     """Write each file in where, commit them together and give the sha of that commit."""
     for name in names:
         (where / name).parent.mkdir(parents=True, exist_ok=True)
         (where / name).write_text("text\n", encoding="utf-8")
-        git(where, "add", name)
-    git(where, "commit", "--quiet", "--message", "feat: change the files")
-    return git(where, "rev-parse", "HEAD")
+    return repo.commit_all(where, "feat: change the files", *names)
 
 
-def complete(where: Path, sha: str, item: str = "T-0001") -> Outcome:
+def complete(where: Path, repo: FakeGit, sha: str, item: str = "T-0001") -> Outcome:
     """Complete the item in where at the commit given."""
-    return fgraph(["complete", item, "--commit", sha], where, **GATED)
+    return fgraph(["complete", item, "--commit", sha], where, repo, **GATED)
 
 
 def last_line(refused: Outcome) -> list[str]:
@@ -97,77 +93,66 @@ def last_line(refused: Outcome) -> list[str]:
     return refused.err.splitlines()[-1:]
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
 class TestATaskCompletedAtACommitThatChangedAFileItsBriefDoesNotName:
     @pytest.fixture
-    def worktree(self, tmp_path: Path) -> Path:
-        return started_task(tmp_path, "changed: src/named.py")
+    def worktree(self, repo: FakeGit) -> Path:
+        return started_task(repo, "changed: src/named.py")
 
     @pytest.fixture
-    def sha(self, worktree: Path) -> str:
-        return committed(worktree, "src/named.py", "other.txt")
+    def sha(self, worktree: Path, repo: FakeGit) -> str:
+        return committed(worktree, repo, "src/named.py", "other.txt")
 
     def test_complete_exits_with_two_and_names_the_task_the_commit_and_the_file(
-        self, worktree: Path, sha: str
+        self, worktree: Path, sha: str, repo: FakeGit
     ) -> None:
-        refused = complete(worktree, sha)
+        refused = complete(worktree, repo, sha)
         said = LINE.format(sha=sha, files="other.txt")
         assert (refused.status, last_line(refused)) == (2, [said])
 
-    def test_the_branch_stays_on_the_commit_it_was_on(self, worktree: Path, sha: str) -> None:
-        complete(worktree, sha)
-        assert git(worktree, "rev-parse", "HEAD") == sha
+    def test_the_branch_stays_on_the_commit_it_was_on(
+        self, worktree: Path, sha: str, repo: FakeGit
+    ) -> None:
+        complete(worktree, repo, sha)
+        assert repo.head(worktree).sha == sha
 
-    def test_the_task_stays_started(self, worktree: Path, sha: str) -> None:
-        complete(worktree, sha)
-        assert f"  S-0001  0/1 T  {TITLE}\n" in fgraph(["status"], worktree, **GATED).out
+    def test_the_task_stays_started(self, worktree: Path, sha: str, repo: FakeGit) -> None:
+        complete(worktree, repo, sha)
+        assert f"  S-0001  0/1 T  {TITLE}\n" in fgraph(["status"], worktree, repo, **GATED).out
 
 
-def test_every_file_the_brief_does_not_name_is_listed(tmp_path: Path) -> None:
-    worktree = started_task(tmp_path, "changed: src/named.py")
-    sha = committed(worktree, "src/named.py", "other.txt", "docs/more.md")
-    refused = complete(worktree, sha)
+def test_every_file_the_brief_does_not_name_is_listed(repo: FakeGit) -> None:
+    worktree = started_task(repo, "changed: src/named.py")
+    sha = committed(worktree, repo, "src/named.py", "other.txt", "docs/more.md")
+    refused = complete(worktree, repo, sha)
     assert last_line(refused) == [LINE.format(sha=sha, files="docs/more.md, other.txt")]
 
 
-def test_the_check_of_the_task_is_not_run_for_a_commit_out_of_its_brief(tmp_path: Path) -> None:
-    worktree = started_task(tmp_path, "changed: src/named.py", check="exit 3")
-    sha = committed(worktree, "src/named.py", "other.txt")
-    refused = complete(worktree, sha)
+def test_the_check_of_the_task_is_not_run_for_a_commit_out_of_its_brief(repo: FakeGit) -> None:
+    worktree = started_task(repo, "changed: src/named.py", check="exit 3")
+    sha = committed(worktree, repo, "src/named.py", "other.txt")
+    refused = complete(worktree, repo, sha)
     assert last_line(refused) == [LINE.format(sha=sha, files="other.txt")]
 
 
-def test_a_brief_that_names_no_file_is_refused_for_the_file_changed(tmp_path: Path) -> None:
-    worktree = started_task(tmp_path, "an output")
-    sha = committed(worktree, "work.txt")
-    refused = complete(worktree, sha)
+def test_a_brief_that_names_no_file_is_refused_for_the_file_changed(repo: FakeGit) -> None:
+    worktree = started_task(repo, "an output")
+    sha = committed(worktree, repo, "work.txt")
+    refused = complete(worktree, repo, sha)
     assert last_line(refused) == [LINE.format(sha=sha, files="work.txt")]
 
 
-def test_a_task_of_a_record_git_ignores_is_refused_the_same(tmp_path: Path) -> None:
-    checkout = tmp_path / "project"
-    checkout.mkdir()
-    git(checkout, "init", "--quiet", "--initial-branch", "main")
+def test_a_task_of_a_record_git_ignores_is_refused_the_same(repo: FakeGit) -> None:
+    checkout = repo.checkout
     (checkout / ".gitignore").write_text(".fgraph/\n", encoding="utf-8")
-    git(checkout, "add", ".gitignore")
-    git(checkout, "commit", "--quiet", "--message", "first")
+    repo.ignore(".fgraph/")
+    repo.commit_all(checkout, "first", ".gitignore")
     (checkout / ".fgraph").mkdir()
     (checkout / ".fgraph" / "config.toml").write_text(ON, encoding="utf-8")
     task = add_task("an output", "a title", "", "true")
     for argv in (ADD_STORY, task, ["start", "S-0001"], ["start", "T-0001"]):
-        fgraph(argv, checkout, **GATED)
-    sha = git(checkout, "rev-parse", "HEAD")
-    refused = complete(checkout, sha)
+        fgraph(argv, checkout, repo, **GATED)
+    sha = repo.head(checkout).sha
+    refused = complete(checkout, repo, sha)
     assert (refused.status, last_line(refused)) == (
         2,
         [LINE.format(sha=sha, files=".gitignore")],
@@ -184,64 +169,62 @@ def test_a_task_of_a_record_git_ignores_is_refused_the_same(tmp_path: Path) -> N
     ids=["title", "output", "description"],
 )
 def test_a_commit_of_the_files_the_brief_names_is_completed(
-    tmp_path: Path, title: str, output: str, description: str
+    repo: FakeGit, title: str, output: str, description: str
 ) -> None:
-    worktree = started_task(tmp_path, output, title=title, description=description)
-    sha = committed(worktree, "src/named.py")
-    done = complete(worktree, sha)
+    worktree = started_task(repo, output, title=title, description=description)
+    sha = committed(worktree, repo, "src/named.py")
+    done = complete(worktree, repo, sha)
     assert (done.status, done.out) == (0, f"completed T-0001 of S-0001 at {sha}\n")
 
 
 def test_a_file_under_a_directory_named_with_a_trailing_slash_is_completed(
-    tmp_path: Path,
+    repo: FakeGit,
 ) -> None:
-    worktree = started_task(tmp_path, "created: the tests under tests/unit/")
-    sha = committed(worktree, "tests/unit/a/test_x.py")
-    assert complete(worktree, sha).status == 0
+    worktree = started_task(repo, "created: the tests under tests/unit/")
+    sha = committed(worktree, repo, "tests/unit/a/test_x.py")
+    assert complete(worktree, repo, sha).status == 0
 
 
-def test_a_commit_of_the_record_alone_is_completed(tmp_path: Path) -> None:
-    worktree = started_task(tmp_path, "an output")
-    sha = git(worktree, "rev-parse", "HEAD")
-    assert complete(worktree, sha).status == 0
+def test_a_commit_of_the_record_alone_is_completed(repo: FakeGit) -> None:
+    worktree = started_task(repo, "an output")
+    sha = repo.head(worktree).sha
+    assert complete(worktree, repo, sha).status == 0
 
 
-def test_a_task_is_completed_with_the_development_off(tmp_path: Path) -> None:
-    checkout = tmp_path / "project"
-    checkout.mkdir()
-    git(checkout, "init", "--quiet", "--initial-branch", "main")
-    committed(checkout, "first.txt")
+def test_a_task_is_completed_with_the_development_off(repo: FakeGit) -> None:
+    checkout = repo.checkout
+    committed(checkout, repo, "first.txt")
     task = add_task("an output", "a title", "", "")
     for argv in (ADD_STORY, task, ["start", "S-0001"], ["start", "T-0001"]):
-        fgraph(argv, checkout, **GATED)
-    sha = committed(checkout, "work.txt")
-    assert complete(checkout, sha).status == 0
+        fgraph(argv, checkout, repo, **GATED)
+    sha = committed(checkout, repo, "work.txt")
+    assert complete(checkout, repo, sha).status == 0
 
 
-def test_a_task_is_completed_outside_a_git_work_tree(tmp_path: Path) -> None:
-    where = tmp_path / "project"
+def test_a_task_is_completed_outside_a_git_work_tree(repo: FakeGit) -> None:
+    where = repo.checkout.parent / "plain"
     (where / ".fgraph").mkdir(parents=True)
     (where / ".fgraph" / "config.toml").write_text(ON, encoding="utf-8")
     task = add_task("an output", "a title", "", "true")
     for argv in (ADD_STORY, task, ["start", "S-0001"], ["start", "T-0001"]):
-        fgraph(argv, where, **GATED)
-    assert complete(where, "c6e0f15").status == 0
+        fgraph(argv, where, repo, **GATED)
+    assert complete(where, repo, "c6e0f15").status == 0
 
 
-def test_a_work_item_completed_by_hand_is_not_asked(tmp_path: Path) -> None:
-    worktree = started_task(tmp_path, "changed: work.txt")
-    complete(worktree, committed(worktree, "work.txt"))
-    committed(worktree, "other.txt")
-    checkout = tmp_path / "project"
-    git(checkout, "merge", "--quiet", "--no-ff", "--message", "feat: land S-0001", BRANCH)
-    assert complete(checkout, git(checkout, "rev-parse", "HEAD"), "S-0001").status == 0
+def test_a_work_item_completed_by_hand_is_not_asked(repo: FakeGit) -> None:
+    worktree = started_task(repo, "changed: work.txt")
+    complete(worktree, repo, committed(worktree, repo, "work.txt"))
+    committed(worktree, repo, "other.txt")
+    checkout = repo.checkout
+    repo.merge_branch(checkout, BRANCH, "feat: land S-0001")
+    assert complete(checkout, repo, repo.head(checkout).sha, "S-0001").status == 0
 
 
-def test_a_landing_is_not_asked(tmp_path: Path) -> None:
-    worktree = started_task(tmp_path, "changed: work.txt")
-    complete(worktree, committed(worktree, "work.txt"))
-    committed(worktree, "other.txt")
+def test_a_landing_is_not_asked(repo: FakeGit) -> None:
+    worktree = started_task(repo, "changed: work.txt")
+    complete(worktree, repo, committed(worktree, repo, "work.txt"))
+    committed(worktree, repo, "other.txt")
     landed = fgraph(
-        ["land", "S-0001", "--message", "feat: land S-0001"], tmp_path / "project", **GATED
+        ["land", "S-0001", "--message", "feat: land S-0001"], repo.checkout, repo, **GATED
     )
     assert landed.status == 0

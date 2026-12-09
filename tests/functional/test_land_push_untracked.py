@@ -1,20 +1,21 @@
 """The expected of B-0023: a landing refused before main moves while main tracks no remote.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config of the machine is
-read. The red tests fail until B-0023 lands; the guards pass today and after.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
+process is started (F-0047#1). The red tests fail until B-0023 lands; the guards pass today and
+after.
 """
 
-import subprocess
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from fnmatch import fnmatch
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit, Origin
 
 pytestmark = pytest.mark.functional
 
@@ -39,12 +40,6 @@ WAYS = [
     ('[development]\nenabled = true\nmerge = "fast-forward"\n', LAND_UNWORDED),
 ]
 WAY_IDS = ["merge-commit", "squash", "fast-forward"]
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 REFUSAL = (
     "fgraph: error: S-0001 cannot land: main tracks no branch of a remote to push to -- "
     "run git push --set-upstream <remote> main, or fgraph config set delivery.push false"
@@ -53,76 +48,53 @@ REFUSAL = (
 
 @dataclass(frozen=True)
 class Refused:
-    """A land of a main that tracks no branch: its checkout, its land and main's sha before."""
+    """A land of a main that tracks no branch: its repository, its land and main's sha before."""
 
-    checkout: Path
+    repo: FakeGit
     land: Outcome
     before: str
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, every check passing."""
+    return fgraph_on_fake(argv, cwd, repo, record=False, **{**UNCHECKED, **effects})
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+def branches(repo: FakeGit) -> list[str]:
+    """The branches of the Story S-0001 the repository holds."""
+    return sorted(name for name in repo.heads if fnmatch(name, BRANCHES))
 
 
-@pytest.fixture
-def origin(tmp_path: Path) -> Path:
-    """A bare repository on main, the origin of the project."""
-    path = tmp_path / "origin.git"
-    git(tmp_path, "init", "--quiet", "--bare", "--initial-branch", "main", str(path))
-    return path
-
-
-def started(tmp_path: Path, development: str = DEVELOPMENT, delivery: str = PUSH) -> Path:
-    """The checkout of main with no remote, a started Story ready to land.
+def started(tmp_path: Path, development: str = DEVELOPMENT, delivery: str = PUSH) -> FakeGit:
+    """The repository whose main has no remote, a started Story ready to land.
 
     The configuration is committed before the Story starts, so main holds no commit its branch
     lacks and a fast-forward lands. The work of its one Task is committed on the worktree branch
     and the Task completed there.
     """
-    checkout = tmp_path / "project"
-    checkout.mkdir()
-    git(checkout, "init", "--quiet", "--initial-branch", "main")
+    repo = FakeGit(tmp_path / "project")
+    checkout = repo.checkout
     config = checkout / ".fgraph" / "config.toml"
     config.parent.mkdir()
     config.write_text(f"{development}{delivery}", encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: set the configuration")
+    repo.commit_all(checkout, "chore: set the configuration")
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, checkout, record=False, **UNCHECKED)
+        fgraph(argv, checkout, repo)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree, record=False, **UNCHECKED)
+    fgraph(["start", "T-0001"], worktree, repo)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
-    git(worktree, "add", "work.txt")
-    git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(
-        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
-        worktree,
-        record=False,
-        **UNCHECKED,
-    )
-    return checkout
+    done = repo.commit_all(worktree, "feat: do the work of the Task")
+    fgraph(["complete", "T-0001", "--commit", done], worktree, repo)
+    return repo
 
 
 def land_untracked(
     tmp_path: Path, development: str = DEVELOPMENT, argv: Sequence[str] = LAND
 ) -> Refused:
     """Land the started Story on a main that tracks no branch, with the sha main is on before it."""
-    checkout = started(tmp_path, development)
-    before = git(checkout, "rev-parse", "main")
-    return Refused(checkout, fgraph(argv, checkout, record=False, **UNCHECKED), before)
+    repo = started(tmp_path, development)
+    before = repo.heads["main"]
+    return Refused(repo, fgraph(argv, repo.checkout, repo), before)
 
 
 class TestALandingWhoseMainTracksNoRemote:
@@ -136,13 +108,11 @@ class TestALandingWhoseMainTracksNoRemote:
         assert (refused.land.status, refused.land.err.splitlines()[-1:]) == (2, [REFUSAL])
 
     def test_show_lists_the_story_under_in_progress(self, refused: Refused) -> None:
-        assert (
-            "bucket       in-progress"
-            in fgraph(["show", "S-0001"], refused.checkout, record=False, **UNCHECKED).out
-        )
+        shown = fgraph(["show", "S-0001"], refused.repo.checkout, refused.repo).out
+        assert "bucket       in-progress" in shown
 
     def test_the_branch_of_the_story_stands(self, refused: Refused) -> None:
-        assert git(refused.checkout, "branch", "--list", BRANCHES) != ""
+        assert branches(refused.repo) != []
 
     def test_the_worktree_of_the_story_stands(self, tmp_path: Path, refused: Refused) -> None:
         assert (tmp_path / WORKTREE).is_dir()
@@ -153,32 +123,29 @@ def test_main_is_where_it_was_by_each_way(
     development: str, argv: list[str], tmp_path: Path
 ) -> None:
     refused = land_untracked(tmp_path, development, argv)
-    assert (refused.land.status, git(refused.checkout, "rev-parse", "main")) == (2, refused.before)
+    assert (refused.land.status, refused.repo.heads["main"]) == (2, refused.before)
 
 
-def test_a_remote_main_does_not_track_is_refused_the_same(tmp_path: Path, origin: Path) -> None:
-    checkout = started(tmp_path)
-    git(checkout, "remote", "add", "origin", str(origin))
-    landed = fgraph(LAND, checkout, record=False, **UNCHECKED)
+def test_a_remote_main_does_not_track_is_refused_the_same(tmp_path: Path) -> None:
+    repo = started(tmp_path)
+    repo.origin = Origin()
+    landed = fgraph(LAND, repo.checkout, repo)
     assert (landed.status, landed.err.splitlines()[-1:]) == (2, [REFUSAL])
 
 
 def test_the_same_repository_with_push_off_lands(tmp_path: Path) -> None:
-    checkout = started(tmp_path, delivery="[delivery]\npush = false\n")
-    landed = fgraph(LAND, checkout, record=False, **UNCHECKED)
-    sha = git(checkout, "rev-parse", "--short", "main~1")
+    repo = started(tmp_path, delivery="[delivery]\npush = false\n")
+    landed = fgraph(LAND, repo.checkout, repo)
+    sha = repo.commits[repo.heads["main"]].parents[0][:7]
     out = f"landed S-0001 at {sha}\nrun: an action -> another\n"
     assert (landed.status, landed.out) == (0, out)
 
 
-def test_the_land_run_again_once_main_tracks_origin_lands_and_pushes(
-    tmp_path: Path, origin: Path
-) -> None:
-    checkout = started(tmp_path)
-    fgraph(LAND, checkout, record=False, **UNCHECKED)
-    git(checkout, "remote", "add", "origin", str(origin))
-    git(checkout, "push", "--quiet", "--set-upstream", "origin", "main")
-    again = fgraph(LAND, checkout, record=False, **UNCHECKED)
-    sha = git(checkout, "rev-parse", "--short", "main~1")
+def test_the_land_run_again_once_main_tracks_origin_lands_and_pushes(tmp_path: Path) -> None:
+    repo = started(tmp_path)
+    fgraph(LAND, repo.checkout, repo)
+    repo.track("main")
+    again = fgraph(LAND, repo.checkout, repo)
+    sha = repo.commits[repo.heads["main"]].parents[0][:7]
     out = f"landed S-0001 at {sha}\nrun: an action -> another\npushed main to origin\n"
     assert (again.status, again.out) == (0, out)

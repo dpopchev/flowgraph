@@ -1,29 +1,23 @@
 """The criterion of S-0117: one command prints the /goal line of a Feature for a developer to paste.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
+process is started (F-0047#1).
 """
 
-import subprocess
-from collections.abc import Iterator
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 RECORD = [
     ["add", "feature", "the first feature", "--criterion", "a criterion"],
     ["add", "story", "the first story", *CRITERION, "--parent", "F-0001", "--complexity", "low"],
@@ -46,64 +40,53 @@ LINE = (
 )
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
 
 
-@pytest.fixture(scope="module")
-def environment(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Path]:
-    """A directory to make the repositories in, the identity of git set from the environment."""
-    base = tmp_path_factory.mktemp("goal").resolve()
-    empty = base / "gitconfig"
-    empty.touch()
-    with pytest.MonkeyPatch.context() as variables:
-        for name, value in IDENTITY.items():
-            variables.setenv(name, value)
-        variables.setenv("GIT_CONFIG_GLOBAL", str(empty))
-        variables.setenv("GIT_CONFIG_NOSYSTEM", "1")
-        yield base
-
-
-def checkout(base: Path, name: str, *settings: list[str]) -> Path:
+def checkout(base: Path, name: str, *settings: list[str]) -> FakeGit:
     """A repository on main: F-0001 with three planned Stories, an empty F-0002."""
-    path = base / name
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
-    git(path, "commit", "--quiet", "--allow-empty", "--message", "chore: start the project")
+    repo = FakeGit(base / name)
+    repo.commit_all(repo.checkout, "chore: start the project")
     for argv in [*RECORD, *settings]:
-        made = fgraph(argv, path)
+        made = fgraph(argv, repo.checkout, repo)
         assert made.status == 0, f"{' '.join(argv)}: {made.err}"
-    return path
+    return repo
 
 
 @pytest.fixture(scope="module")
-def driven_by_agent(environment: Path) -> Path:
+def environment(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """A directory to make the repositories in."""
+    return tmp_path_factory.mktemp("goal").resolve()
+
+
+@pytest.fixture(scope="module")
+def driven_by_agent(environment: Path) -> FakeGit:
     """A record with the development on, development.parallel 3 and the driver an agent."""
     return checkout(environment, "agent", ENABLED, PARALLEL, DRIVER)
 
 
 @pytest.fixture(scope="module")
-def driven_by_developer(environment: Path) -> Path:
+def driven_by_developer(environment: Path) -> FakeGit:
     """A record with the development on and the driver left out, so a developer drives."""
     return checkout(environment, "developer", ENABLED, PARALLEL)
 
 
 @pytest.fixture(scope="module")
-def development_off(environment: Path) -> Path:
+def development_off(environment: Path) -> FakeGit:
     """A record with the development off."""
     return checkout(environment, "off")
 
 
-def goal(path: Path, *argv: str) -> Outcome:
+def goal(repo: FakeGit, *argv: str) -> Outcome:
     """The outcome of fgraph goal with the arguments, run in the checkout."""
-    return fgraph(["goal", *argv], path)
+    return fgraph(["goal", *argv], repo.checkout, repo)
 
 
 class TestTheGoalOfAFeature:
     @pytest.fixture
-    def printed(self, driven_by_agent: Path) -> Outcome:
+    def printed(self, driven_by_agent: FakeGit) -> Outcome:
         return goal(driven_by_agent, "F-0001")
 
     def test_it_exits_with_zero(self, printed: Outcome) -> None:
@@ -121,27 +104,27 @@ class TestTheGoalOfAFeature:
     def test_the_line_is_under_4000_characters(self, printed: Outcome) -> None:
         assert 0 < len(printed.out) < 4000
 
-    def test_it_bounds_the_goal_by_the_hours_asked(self, driven_by_agent: Path) -> None:
+    def test_it_bounds_the_goal_by_the_hours_asked(self, driven_by_agent: FakeGit) -> None:
         assert goal(driven_by_agent, "F-0001", "--hours", "4").out == LINE.replace("8", "4", 1)
 
 
 class TestTheGoalRefused:
     def test_a_driver_left_out_is_refused_naming_development_driver(
-        self, driven_by_developer: Path
+        self, driven_by_developer: FakeGit
     ) -> None:
         assert "development.driver" in goal(driven_by_developer, "F-0001").err
 
     def test_a_development_off_is_refused_naming_development_enabled(
-        self, development_off: Path
+        self, development_off: FakeGit
     ) -> None:
         assert "development.enabled" in goal(development_off, "F-0001").err
 
     def test_a_feature_with_no_work_item_is_refused_saying_it_holds_none_in_backlog(
-        self, driven_by_agent: Path
+        self, driven_by_agent: FakeGit
     ) -> None:
         assert "F-0002 holds no work item in Backlog" in goal(driven_by_agent, "F-0002").err
 
     def test_hours_of_0_are_refused_saying_a_whole_number_of_1_or_more(
-        self, driven_by_agent: Path
+        self, driven_by_agent: FakeGit
     ) -> None:
         assert "a whole number of 1 or more" in goal(driven_by_agent, "F-0001", "--hours", "0").err

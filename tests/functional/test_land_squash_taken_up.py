@@ -1,18 +1,19 @@
 """A landing taken up under squash completes with no sync; a file main changed still refuses.
 
-Run end to end through `run` on a real git repository in a temporary directory whose origin is
-a bare repository beside it, never a faked git; the identity of its commits comes from the
-environment and no git config of the machine is read.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py, whose
+origin tracks main and refuses a push while `refusing` is set; no git process is started
+(F-0047#1). The fake takes a squash up when the branch brings main no change.
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -30,79 +31,50 @@ BRANCHES = "wi/S-0001-*"
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 PUSH = "[delivery]\npush = true\n"
 SQUASH = '[development]\nenabled = true\nmerge = "squash"\n'
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, every check passing."""
+    return fgraph_on_fake(argv, cwd, repo, record=False, **{**UNCHECKED, **effects})
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
-@pytest.fixture
-def origin(tmp_path: Path) -> Path:
-    """A bare repository on main, the origin of the project."""
-    path = tmp_path / "origin.git"
-    git(tmp_path, "init", "--quiet", "--bare", "--initial-branch", "main", str(path))
-    return path
-
-
-def ready(tmp_path: Path, origin: Path, delivery: str, development: str) -> Path:
-    """The checkout of main tracking the origin, a started Story ready to land.
+def ready(tmp_path: Path, delivery: str, development: str) -> FakeGit:
+    """The repository whose main tracks the origin, a started Story ready to land.
 
     The configuration is committed and pushed before the Story starts, so main holds no commit
     its branch lacks. The work of its one Task is committed on the worktree branch and completed.
     """
-    checkout = tmp_path / "project"
-    checkout.mkdir()
-    git(checkout, "init", "--quiet", "--initial-branch", "main")
+    repo = FakeGit(tmp_path / "project")
+    checkout = repo.checkout
     config = checkout / ".fgraph" / "config.toml"
     config.parent.mkdir()
     config.write_text(f"{development}{delivery}", encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: set the configuration")
-    git(checkout, "remote", "add", "origin", str(origin))
-    git(checkout, "push", "--quiet", "--set-upstream", "origin", "main")
+    repo.commit_all(checkout, "chore: set the configuration")
+    repo.track("main")
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, checkout, record=False, **UNCHECKED)
+        fgraph(argv, checkout, repo)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree, record=False, **UNCHECKED)
+    fgraph(["start", "T-0001"], worktree, repo)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
-    git(worktree, "add", "work.txt")
-    git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(
-        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
-        worktree,
-        record=False,
-        **UNCHECKED,
-    )
-    return checkout
+    done = repo.commit_all(worktree, "feat: do the work of the Task")
+    fgraph(["complete", "T-0001", "--commit", done], worktree, repo)
+    return repo
 
 
 @pytest.fixture
-def taken_up(tmp_path: Path, origin: Path) -> Outcome:
-    """The squash landing refused at its push, then taken up once the origin is back, no sync."""
-    checkout = ready(tmp_path, origin, PUSH, SQUASH)
-    git(checkout, "remote", "set-url", "origin", str(tmp_path / "gone.git"))
-    fgraph(LAND, checkout, record=False, **UNCHECKED)
-    git(checkout, "remote", "set-url", "origin", str(origin))
-    return fgraph(LAND, checkout, record=False, **UNCHECKED)
+def repo(tmp_path: Path) -> FakeGit:
+    """The squash landing refused at its push, ready to be taken up."""
+    repo = ready(tmp_path, PUSH, SQUASH)
+    repo.refusing = True
+    fgraph(LAND, repo.checkout, repo)
+    repo.refusing = False
+    return repo
+
+
+@pytest.fixture
+def taken_up(repo: FakeGit) -> Outcome:
+    """The squash landing taken up once the origin is back, no sync."""
+    return fgraph(LAND, repo.checkout, repo)
 
 
 def test_a_squash_landing_taken_up_exits_with_zero(taken_up: Outcome) -> None:
@@ -110,24 +82,23 @@ def test_a_squash_landing_taken_up_exits_with_zero(taken_up: Outcome) -> None:
 
 
 def test_a_squash_landing_taken_up_shows_the_story_under_completed(
-    tmp_path: Path, origin: Path, taken_up: Outcome
+    repo: FakeGit, taken_up: Outcome
 ) -> None:
-    shown = fgraph(["show", "S-0001"], tmp_path / "project", record=False, **UNCHECKED).out
+    shown = fgraph(["show", "S-0001"], repo.checkout, repo).out
     assert "bucket       completed" in shown
 
 
 def test_a_squash_landing_taken_up_pushes_main_to_the_origin(
-    tmp_path: Path, origin: Path, taken_up: Outcome
+    repo: FakeGit, taken_up: Outcome
 ) -> None:
-    assert git(origin, "rev-parse", "main") == git(tmp_path / "project", "rev-parse", "main")
+    assert repo.remote().heads["main"] == repo.heads["main"]
 
 
 def test_a_squash_landing_is_refused_naming_sync_when_main_changed_another_file(
-    tmp_path: Path, origin: Path
+    tmp_path: Path,
 ) -> None:
-    checkout = ready(tmp_path, origin, "", SQUASH)
-    (checkout / "notes.txt").write_text("main changed a file of its own\n", encoding="utf-8")
-    git(checkout, "add", "notes.txt")
-    git(checkout, "commit", "--quiet", "--message", "docs: change notes")
-    refused = fgraph(LAND, checkout, record=False, **UNCHECKED)
+    repo = ready(tmp_path, "", SQUASH)
+    (repo.checkout / "notes.txt").write_text("main changed a file of its own\n", encoding="utf-8")
+    repo.commit_all(repo.checkout, "docs: change notes", "notes.txt")
+    refused = fgraph(LAND, repo.checkout, repo)
     assert (refused.status, "fgraph sync" in refused.err) == (2, True)

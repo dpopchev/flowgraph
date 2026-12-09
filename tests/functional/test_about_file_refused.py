@@ -1,16 +1,16 @@
 """A path fgraph about cannot answer for is refused, naming why, and nothing is written.
 
-Run end to end through `run` on a record in a temporary directory.
+Run end to end through `run` on a record in a temporary directory, the second case on the fake of
+the port of git, tests/functional/fake_git.py; no git process is started (F-0047#1).
 """
 
-import subprocess
 from pathlib import Path
 
 import pytest
 
-from flowgraph.cli import open_git
 from flowgraph.development.commit import OpenGit
 from tests.functional.command import Outcome, fgraph
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -37,10 +37,8 @@ class TestAFileOutsideTheWorkTreeOfTheDirectory:
     @pytest.fixture
     def refused(self, tmp_path: Path) -> Outcome:
         (tmp_path / "elsewhere.txt").write_text("a file\n", encoding="utf-8")
-        project = tmp_path / "project"
-        project.mkdir()
-        subprocess.run(["git", "init", "--quiet"], cwd=project, check=True)
-        return about("../elsewhere.txt", project, open_git)
+        repo = FakeGit(tmp_path / "project")
+        return about("../elsewhere.txt", repo.checkout, repo.open_git)
 
     def test_about_exits_with_two(self, refused: Outcome) -> None:
         assert refused.status == 2

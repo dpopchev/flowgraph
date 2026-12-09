@@ -1,20 +1,20 @@
 """The criterion of S-0191: a start or a hand past `[limits]` is refused, naming the limit.
 
-Under `limits.started` a start past as many started work items is refused, and under
-`limits.agent` a start with --agent or a hand to an agent that holds as many is refused. Run end
-to end through `run` on a real git repository in a temporary directory, never a faked git; the
-identity of its commits comes from the environment and no git config is read.
+Under `limits.started` a start past as many started work items is refused, and under `limits.agent`
+a start with --agent or a hand to an agent that holds as many is refused. Run end to end through
+`run` on the fake of the port of git, tests/functional/fake_git.py; no git process is started
+(F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
-from tests.functional.command import runs_on_git as runs
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -25,64 +25,56 @@ CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 TITLES = ("Raise the Stories fgraph lists from 0 to 1", "another title", "a third title")
 STATE_LIMIT = "[limits]\nstarted = 1\n"
 AGENT_LIMIT = "[development]\nenabled = true\n[limits]\nagent = 1\n"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
 
 
-def make_repository(path: Path, config: str, checked: bool) -> Path:
-    """A git repository on main whose first commit holds the config, three Stories, a Task each.
+def runs(cwd: Path, repo: FakeGit, *argvs: Sequence[str], **effects: Unpack[Effects]) -> Outcome:
+    """Run each command in cwd in turn on the repository of the test; the outcome of the last."""
+    outcomes = [fgraph(argv, cwd, repo, **effects) for argv in argvs]
+    return outcomes[-1]
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
+
+
+def make_repository(repo: FakeGit, config: str, checked: bool) -> Path:
+    """The checkout of main whose first commit holds the config, three Stories, a Task each.
 
     A Task is added with a check when the development is on, with none when it is off.
     """
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
+    path = repo.checkout
     (path / ".fgraph").mkdir()
     (path / ".fgraph" / "config.toml").write_text(config, encoding="utf-8")
-    git(path, "add", ".fgraph/config.toml")
-    git(path, "commit", "--quiet", "--message", "chore: set the limits")
+    repo.commit_all(path, "chore: set the limits")
     check = ["--check", "make test"] if checked else []
     for number, title in enumerate(TITLES, start=1):
-        fgraph(["add", "story", title, *CRITERION], path, **UNCHECKED)
+        fgraph(["add", "story", title, *CRITERION], path, repo, **UNCHECKED)
         task = ["add", "task", "a task title", "--parent", f"S-{number:04d}"]
-        fgraph([*task, "--output", f"T-{number:04d}.txt", *check], path, **UNCHECKED)
+        fgraph([*task, "--output", f"T-{number:04d}.txt", *check], path, repo, **UNCHECKED)
     return path
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
 @pytest.fixture
-def by_state(tmp_path: Path) -> Path:
+def by_state(repo: FakeGit) -> Path:
     """The checkout under limits.started = 1, the development off, with S-0001 started."""
-    path = make_repository(tmp_path / "project", STATE_LIMIT, checked=False)
-    fgraph(["start", "S-0001"], path, **UNCHECKED)
+    path = make_repository(repo, STATE_LIMIT, checked=False)
+    fgraph(["start", "S-0001"], path, repo, **UNCHECKED)
     return path
 
 
 @pytest.fixture
-def by_agent(tmp_path: Path) -> Path:
+def by_agent(repo: FakeGit) -> Path:
     """The checkout under limits.agent = 1: S-0001 held by sonnet-a1, S-0002 by haiku-b1."""
-    path = make_repository(tmp_path / "project", AGENT_LIMIT, checked=True)
-    runs(path, ["start", "S-0001", "--agent", "sonnet-a1"], **UNCHECKED)
-    runs(path, ["start", "S-0002", "--agent", "haiku-b1"], **UNCHECKED)
+    path = make_repository(repo, AGENT_LIMIT, checked=True)
+    runs(path, repo, ["start", "S-0001", "--agent", "sonnet-a1"], **UNCHECKED)
+    runs(path, repo, ["start", "S-0002", "--agent", "haiku-b1"], **UNCHECKED)
     return path
 
 
@@ -94,8 +86,8 @@ def second(tmp_path: Path, by_agent: Path) -> Path:
 
 class TestAStartPastLimitsStartedOne:
     @pytest.fixture
-    def refused(self, by_state: Path) -> Outcome:
-        return fgraph(["start", "S-0002"], by_state, **UNCHECKED)
+    def refused(self, by_state: Path, repo: FakeGit) -> Outcome:
+        return fgraph(["start", "S-0002"], by_state, repo, **UNCHECKED)
 
     def test_a_start_past_the_limit_of_the_state_exits_with_two_naming_the_limit_and_its_work_item(
         self, refused: Outcome
@@ -104,40 +96,40 @@ class TestAStartPastLimitsStartedOne:
         assert (refused.status, refused.err.splitlines()[-1:]) == (2, [expected])
 
     def test_nothing_is_written_by_the_start_refused(
-        self, refused: Outcome, by_state: Path
+        self, refused: Outcome, by_state: Path, repo: FakeGit
     ) -> None:
-        assert (
-            git(by_state, "status", "--porcelain"),
-            git(by_state, "log", "-1", "--format=%s", "main"),
-        ) == ("", "chore: start S-0001 in the record")
+        assert (repo.uncommitted(by_state), repo.at("main").message) == (
+            [],
+            "chore: start S-0001 in the record",
+        )
 
 
 class TestAStartAndAHandPastLimitsAgentOne:
     def test_a_start_to_an_agent_at_its_limit_exits_with_two_naming_the_limit_and_its_work_item(
-        self, by_agent: Path
+        self, by_agent: Path, repo: FakeGit
     ) -> None:
-        refused = fgraph(["start", "S-0003", "--agent", "sonnet-a1"], by_agent, **UNCHECKED)
+        refused = fgraph(["start", "S-0003", "--agent", "sonnet-a1"], by_agent, repo, **UNCHECKED)
         held = "S-0003 cannot be handed to sonnet-a1: limits.agent = 1, held already: S-0001"
         assert (refused.status, refused.err.splitlines()[-1:]) == (2, [f"fgraph: error: {held}"])
 
-    def test_no_branch_is_made_by_the_start_refused(self, by_agent: Path) -> None:
-        fgraph(["start", "S-0003", "--agent", "sonnet-a1"], by_agent, **UNCHECKED)
-        branches = git(by_agent, "branch", "--list", "--format=%(refname:short)", "wi/*")
-        assert branches.splitlines() == [
+    def test_no_branch_is_made_by_the_start_refused(self, by_agent: Path, repo: FakeGit) -> None:
+        fgraph(["start", "S-0003", "--agent", "sonnet-a1"], by_agent, repo, **UNCHECKED)
+        branches = [name for name in repo.heads if name.startswith("wi/")]
+        assert branches == [
             "wi/S-0001-raise-the-stories-fgraph",
             "wi/S-0002-another-title",
         ]
 
     def test_a_hand_to_an_agent_at_its_limit_exits_with_two_naming_the_limit_and_its_work_item(
-        self, second: Path
+        self, second: Path, repo: FakeGit
     ) -> None:
-        refused = fgraph(["hand", "S-0002", "--agent", "sonnet-a1"], second, **UNCHECKED)
+        refused = fgraph(["hand", "S-0002", "--agent", "sonnet-a1"], second, repo, **UNCHECKED)
         held = "S-0002 cannot be handed to sonnet-a1: limits.agent = 1, held already: S-0001"
         assert (refused.status, refused.err.splitlines()[-1:]) == (2, [f"fgraph: error: {held}"])
 
-    def test_nothing_is_written_by_the_hand_refused(self, second: Path) -> None:
-        fgraph(["hand", "S-0002", "--agent", "sonnet-a1"], second, **UNCHECKED)
-        assert (git(second, "status", "--porcelain"), git(second, "log", "-1", "--format=%s")) == (
-            "",
+    def test_nothing_is_written_by_the_hand_refused(self, second: Path, repo: FakeGit) -> None:
+        fgraph(["hand", "S-0002", "--agent", "sonnet-a1"], second, repo, **UNCHECKED)
+        assert (repo.uncommitted(second), repo.head(second).message) == (
+            [],
             "chore: start S-0002 in the record",
         )

@@ -13,3 +13,12 @@ created = 2026-12-09 12:46:47+00:00
 given = "a record of fgraph with no Bug"
 when = "fgraph add bug --title T --observed O --expected E --steps \"fgraph init; fgraph show X-1\" --seen-on \"fgraph 0.37.0\", then fgraph show B-0001"
 then = "show prints the lines steps and seen on, with the texts given, beside observed and expected"
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer agreed (agree) the draft of the coordinator: a Bug holds, beside observed and expected, the steps that reproduce it and what it was seen on, the options --steps and --seen-on of fgraph add bug, free text, never blank, both required, with no default for seen on, since fgraph files the Bugs of any repository and often after the failure was seen. A Bug filed before reads as today and prints neither line; fgraph amend adds both. Not taken: the word --version, which fgraph release --version already uses for another thing. Why: three of the last five removed items, B-0113, B-0119 and B-0123, were Bugs removed as not reproduced. The files named in the draft are those of the report of subagent haiku-unfiled of 2026-12-09, of which the coordinator re-read src/flowgraph/criterion/model.py lines 18 to 23 and docs/domain-model.md line 4993 alone. Not in it: the rules of ~/.claude, which still say a Bug carries observed and expected; another repository, sent an inbox note after the landing."
+noted = 2026-12-09 12:47:05+00:00
+about = [
+    "bug",
+    "criterion",
+]

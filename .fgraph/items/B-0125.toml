@@ -18,12 +18,13 @@ expected = "fgraph commit prints on stderr each changed file the started Task na
 
 [[tasks]]
 id = "T-1276"
-state = "backlog"
+state = "started"
 title = "Warn of each file fgraph commit leaves for another open Task -> commit_task says on the warning line the file and the Task that owns it"
 description = "Files: tests/development/commit_task/test_commit_held_warning.py (new), src/flowgraph/development/commit_task.py. Draft of sonnet-b0125 (2026-12-09), tried in a clone: the new test fails on main's source and passes after the edit; tests/development, tests/mcp and the functional commit modules gave 1076 passed. Copy into the new file from tests/development/commit_task/test_commit_sibling_task.py the helpers two_tasks, never, holding, work_tree with their imports (without import re); keep it under 250 lines. In src/flowgraph/development/commit_task.py: owned_elsewhere (about :57-70) returns dict[str, str], file to the id of the first other open Task whose title or output names it; add HELD beside DIRTY; the commit returns Said(committed line, held lines + warning); the module docstring (about :9-10) says each file left out is named on the error output with its owner (B-0125). No edge change: commit_task already returns Said(out, warning) (src/flowgraph/development/commit.py:33-39), which the CLI prints on stderr and the MCP tool commit serves through the same parser. tests/development/commit_task/test_commit_sibling_task.py stays as it is. The refusal when every changed file is held keeps its exact message (an existing test matches it with ^...$). Run make lint: the clone showed 2 ruff errors not read."
 check = "uv run pytest -q -p no:cacheprovider tests/development/commit_task/test_commit_held_warning.py tests/development/commit_task"
 expected_output = "changed: tests/development/commit_task/test_commit_held_warning.py (new) holds a test with fakes where T-0001 is started with the description \"Files: src/a.py (a field f: Callable[[], list[str]], g: int), README.md (the text).\", T-0002 is in the Backlog with the expected output \"changed: README.md\", src/a.py and README.md both changed; it asserts said.warning == \"fgraph: warning: README.md is named by T-0001 but left uncommitted: T-0002 owns it\\n\" and that the commit holds src/a.py alone. src/flowgraph/development/commit_task.py makes it pass: owned_elsewhere returns each held file with its owner's id, a constant HELD, the Said of a commit ending with the HELD lines before the DIRTY warning."
 created = 2026-12-09 08:18:28+00:00
+started = 2026-12-09 08:18:58+00:00
 
 [[tasks]]
 id = "T-1277"

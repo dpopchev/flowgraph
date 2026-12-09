@@ -37,6 +37,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/functional/test_superseded_l
 expected_output = "A superseded line of the Feature in fgraph brief and of an item or Feature in fgraph about ends with \"  (superseded by REF)\" in the text and holds superseded_by, a list of refs, in the JSON, as fgraph show lists it; the governing lines of the brief are unchanged; docs/reference.md says so"
 created = 2026-12-09 20:26:08+00:00
 
+[[tasks]]
+id = "T-1324"
+state = "backlog"
+title = "Take the strict mark of the criterion off tests/functional/test_superseded_lines_listed.py -> the criterion test runs plain and green"
+description = "Changes tests/functional/test_superseded_lines_listed.py only: the module mark of the criterion is removed, so the landing gate runs it plain. The last Task of B-0121; make check before its commit."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_superseded_lines_listed.py && ! grep -q xfail tests/functional/test_superseded_lines_listed.py"
+expected_output = "tests/functional/test_superseded_lines_listed.py holds pytestmark = pytest.mark.functional and no expected-failure mark; its 6 cases pass"
+created = 2026-12-09 20:26:09+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Seen once on 2026-12-09 by subagent sonnet-s0229 on fgraph 0.41.0 (main at be5b201d), not run a second time: one more read lists a superseded line as live. In a throwaway record where S-0001#2, a standing line that governs src/freight/shipment.py, is superseded by S-0001#3, fgraph about src/freight/shipment.py with no --through prints S-0001#2 under Governed by, while fgraph about src/freight/shipment.py --through answers \"no live line of the record governs src/freight/shipment.py\". The steps of B-0121 cover the brief and fgraph about of an item, not fgraph about of a file. Open for the developer when B-0121 is ordered: whether this read joins it."

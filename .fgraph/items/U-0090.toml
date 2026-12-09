@@ -37,12 +37,13 @@ commit = "20b07d9fe8b5fbe56c7a438887ac46c24eb7100e"
 
 [[tasks]]
 id = "T-1259"
-state = "backlog"
+state = "started"
 title = "Convert the 14 complete-and-commit test modules from the real git to the fake git -> none starts a git process"
 description = "Files: tests/functional/test_complete_named_files.py, tests/functional/test_complete_red_proof.py, tests/functional/test_complete_commit_held.py, tests/functional/test_complete_feature_branch.py, tests/functional/test_complete_task_check.py, tests/functional/test_commit_task.py, tests/functional/test_commit_checkout_dirty.py, tests/functional/test_commit_writes.py, tests/functional/test_commit_check.py, tests/functional/test_commit_off.py, tests/functional/test_out_of_bounds.py, tests/functional/test_run_check_default.py, tests/functional/test_config_commit.py, tests/functional/test_config_set_uncommitted.py, and tests/functional/fake_git.py (needs uncommitted_files with untracked files, checked_out_at with sha^ making the parent's folder, commit_files leaving other changed files unstaged). About 121 tests, 81 s serial. Facts git proved (draft): HEAD unchanged after a refusal; the commit's real file list and subject; the commit holds only the named file while another stays modified (index behavior, proved by tests/development/git/test_commit_git.py); the red run at the parent's real files. Name in the hand-back each fact no adapter test holds."
 check = "d=$(mktemp -d) && printf \"#!/bin/sh\\ntouch %s/started\\nexit 1\\n\" \"$d\" > \"$d/git\" && chmod +x \"$d/git\" && PATH=\"$d:$PATH\" uv run pytest -q -p no:cacheprovider tests/functional/test_complete_named_files.py tests/functional/test_complete_red_proof.py tests/functional/test_complete_commit_held.py tests/functional/test_complete_feature_branch.py tests/functional/test_complete_task_check.py tests/functional/test_commit_task.py tests/functional/test_commit_checkout_dirty.py tests/functional/test_commit_writes.py tests/functional/test_commit_check.py tests/functional/test_commit_off.py tests/functional/test_out_of_bounds.py tests/functional/test_run_check_default.py tests/functional/test_config_commit.py tests/functional/test_config_set_uncommitted.py && test ! -e \"$d/started\""
 expected_output = "the 14 modules pass on the fake, with a git that fails on PATH and none started"
 created = 2026-12-09 05:33:11+00:00
+started = 2026-12-09 07:28:52+00:00
 
 [[tasks]]
 id = "T-1260"

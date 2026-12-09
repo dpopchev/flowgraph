@@ -27,3 +27,18 @@ mark = "open"
 supersedes = [
     "B-0105#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Settles B-0105#2, decided by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-b0105, who ran the steps of B-0105 in a throwaway bare layout: (1) the cause is confirmed -- git worktree list --porcelain of a bare repository prints only the git dir marked bare, and _tree_of of src/flowgraph/brief/path_scope.py looks only at find_worktrees, while git rev-parse --show-toplevel names the work tree. fgraph scope judges a path against the tree of the record's own work tree as well as the listed worktrees, and git.worktrees leaves out a block marked bare. (2) answered no: in the bare layout fgraph commit, fgraph complete T-0001 (red at the parent first) and fgraph complete S-0001 of trunk mode exit 0; fgraph land was not run. One Task, complexity low."
+noted = 2026-12-09 23:13:25+00:00
+mark = "standing"
+about = [
+    "worktree",
+]
+governs = [
+    "src/flowgraph/brief/path_scope.py",
+]
+supersedes = [
+    "B-0105#2",
+]

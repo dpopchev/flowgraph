@@ -52,13 +52,15 @@ commit = "14809a8956f8fa463b5d23ff5984c781fab7ea76"
 
 [[tasks]]
 id = "T-1266"
-state = "started"
+state = "completed"
 title = "Convert the nine MCP modules that use git to run fgraph in process on the fake git -> they start no fgraph process"
 description = "Files: tests/functional/test_mcp_about_several.py, tests/functional/test_mcp_about_through.py, tests/functional/test_mcp_add_guard.py, tests/functional/test_mcp_brief_not_named.py, tests/functional/test_mcp_claim.py, tests/functional/test_mcp_closing.py, tests/functional/test_mcp_commit.py, tests/functional/test_mcp_moves.py, tests/functional/test_mcp_record.py; tests/functional/command.py if mcp_session needs another effect key. Their git is the fake of U-0089 (open_git=repo.open_git). No longer proved: a real git commit and landing behind the MCP tools (U-0089 and U-0090 hold those on the fake, the adapter tests on real git)."
 check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_about_several.py tests/functional/test_mcp_about_through.py tests/functional/test_mcp_add_guard.py tests/functional/test_mcp_brief_not_named.py tests/functional/test_mcp_claim.py tests/functional/test_mcp_closing.py tests/functional/test_mcp_commit.py tests/functional/test_mcp_moves.py tests/functional/test_mcp_record.py"
 expected_output = "the nine modules pass under FGRAPH_NO_PROCESS on the fake git of tests/functional/fake_git.py, starting no fgraph process"
 created = 2026-12-09 05:33:59+00:00
 started = 2026-12-09 12:18:14+00:00
+completed = 2026-12-09 12:23:26+00:00
+commit = "419f03711e57b96537118358dfd6bcf336b6a87a"
 
 [[tasks]]
 id = "T-1267"

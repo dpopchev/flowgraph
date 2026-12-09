@@ -7,6 +7,15 @@ from pydantic import Field
 from flowgraph.mcp.tools import Tool, ToolArguments
 
 
+class StatusArguments(ToolArguments):
+    """The arguments of status: whether to list the whole Backlog."""
+
+    backlog: bool = Field(
+        default=False,
+        description="true to list every item of the Backlog, in its order, not the first few",
+    )
+
+
 class BriefArguments(ToolArguments):
     """The arguments of brief: the id of a work item."""
 
@@ -65,7 +74,9 @@ class KnowledgeArguments(ToolArguments):
     )
 
 
-def _status(_: ToolArguments) -> list[str]:
+def _status(arguments: StatusArguments) -> list[str]:
+    if arguments.backlog:
+        return ["status", "--backlog", "--format", "json", "--short"]
     return ["status", "--format", "json", "--short"]
 
 
@@ -104,9 +115,11 @@ def _context(_: ToolArguments) -> list[str]:
 STATUS = Tool(
     "status",
     "List the items of the record by bucket, as fgraph status --format json --short prints them: "
-    "each bucket with its count and the first items the configuration lists, no Tasks; read a "
-    "work item whole with the tool show; run in the worktree of a work item, the record of main",
-    ToolArguments,
+    "each bucket with its count and the first items the configuration lists, no Tasks; with "
+    "backlog true, every item of the Backlog, as fgraph status --backlog --format json --short "
+    "prints them; read a work item whole with the tool show; run in the worktree of a work item, "
+    "the record of main",
+    StatusArguments,
     _status,
 )
 

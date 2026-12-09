@@ -18,12 +18,15 @@ then = "it is given every item of the Backlog, in its order, as fgraph status --
 
 [[tasks]]
 id = "T-1334"
-state = "backlog"
+state = "completed"
 title = "Add the argument backlog to the tool status of src/flowgraph/mcp/reads.py -> the whole Backlog listed when true"
 description = "Changes src/flowgraph/mcp/reads.py (class StatusArguments(ToolArguments) with backlog: bool = Field(default=False, description=\"true to list every item of the Backlog, in its order, not the first few\"); _status takes StatusArguments and adds --backlog when true; STATUS built with StatusArguments, its description gaining \"with backlog true, every item of the Backlog, as fgraph status --backlog --format json --short prints them\"; READ_TOOLS untouched), tests/mcp/reads/test_status_backlog_tool.py (new, marked pytest.mark.view as tests/mcp/reads/test_about_through_tool.py: the argv with backlog true, unchanged with it false or absent, the schema listing backlog as optional), docs/reference.md (near line 556, the tool status with backlog true lists the whole Backlog), docs/agents.md (line 39, mcp__fgraph__status gains \"; backlog true lists the whole Backlog\"). Decided by S-0231#4; drafted by drafter sonnet-s0231 on 2026-12-09, red (Extra inputs are not permitted) and green in a plain clone. The only Task of S-0231; make check before its commit."
 check = "uv run python -c \"import sys; from flowgraph.mcp.reads import STATUS; from flowgraph.mcp.tools import command_of; c = command_of(STATUS, {'directory': '/x', 'backlog': True}); sys.exit(0 if c.argv == ['status', '--backlog', '--format', 'json', '--short'] else 1)\" && uv run pytest -q -p no:cacheprovider tests/mcp/reads/test_status_backlog_tool.py tests/mcp tests/functional/test_mcp_status.py tests/functional/test_mcp_status_short.py"
 expected_output = "command_of(STATUS, {\"directory\": \"/x\", \"backlog\": True}) gives the argv [\"status\", \"--backlog\", \"--format\", \"json\", \"--short\"]; without backlog or with it false the argv stays [\"status\", \"--format\", \"json\", \"--short\"]; the schema of status lists backlog as optional, a boolean, false by default; docs/reference.md and docs/agents.md say so"
 created = 2026-12-09 20:59:59+00:00
+started = 2026-12-09 21:27:12+00:00
+completed = 2026-12-09 21:31:48+00:00
+commit = "5c335c55a3eca8c90fbd51a579163cd83a912848"
 
 [[knowledge]]
 kind = "finding"

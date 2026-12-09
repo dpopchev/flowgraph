@@ -10,6 +10,7 @@ flowgraph.parser.scope, commit in flowgraph.parser.commit and hand in flowgraph.
 import argparse
 from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 
 from flowgraph.parser.add import add_kinds
@@ -56,8 +57,12 @@ def _config_actions(actions: Commands) -> dict[str, argparse.ArgumentParser]:
     return {"show": show, "set": set_key, "unset": unset_key}
 
 
+@cache
 def build_command_line() -> CommandLine:
-    """The parser of the command line with its help text, and the parser of every command."""
+    """The parser of the command line with its help text, and the parser of every command.
+
+    Built on the first call, the same object after: every run parses with it and none changes it.
+    """
     parser = argparse.ArgumentParser(
         prog="fgraph", description=DESCRIPTION, add_help=False, color=False
     )

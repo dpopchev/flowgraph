@@ -5,6 +5,7 @@ description = "Filed on 2026-12-08 as its sender wrote it, the first of five par
 about = [
     "task",
 ]
+complexity = "low"
 created = 2026-12-08 18:17:47+00:00
 
 [criterion]

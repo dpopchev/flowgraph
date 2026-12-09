@@ -77,3 +77,18 @@ noted = 2026-12-08 14:38:10+00:00
 about = [
     "term",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Flaky test, seen once, to watch for a second time: on 2026-12-08 the first make check of lane haiku-s0225 in the worktree of S-0225, other suites running beside it, ended with 1 failed, 7718 passed, the failure tests/test_conftest.py:74 in test_report_lists_the_slowest_first, assert ['test_slow', ... 'test_middle'] == ['test_slow', ... 'test_fast']; the file alone then passed 8 of 8 and a second make check exited 0. Not reproduced by the coordinator; the lane reads it as sleeps whose order changes under load. When it is seen again, do not only rerun: a lane keeps the error as printed, the date and what else ran on the machine in its hand-back, and the coordinator files a Bug from it that names this line. Kept on the word of the developer of 2026-12-09 (all) in place of the removed B-0116."
+noted = 2026-12-09 08:10:43+00:00
+mark = "standing"
+about = [
+    "gate",
+]
+governs = [
+    "tests/test_conftest.py",
+]
+supersedes = [
+    "B-0116#1",
+]

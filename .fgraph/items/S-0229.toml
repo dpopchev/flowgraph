@@ -41,12 +41,13 @@ commit = "9e979dc6c46d35208fd6ea2d2844477dbf9559ae"
 
 [[tasks]]
 id = "T-1340"
-state = "backlog"
+state = "started"
 title = "Document the amend of a term's meaning -> docs/reference.md and docs/agents.md state fgraph amend TERM --means and the means of the tool amend"
 description = "Changes docs/reference.md and docs/agents.md only. tests/functional/test_agents.py runs the sh blocks of docs/agents.md: the new text there is prose, no sh block. The last Task of S-0229; make check before its commit. Drafted by drafter sonnet-s0229 on 2026-12-09."
 check = "grep -q \"fgraph amend gate --mean[s]\" docs/reference.md && grep -q \"amend.*means.*term\" docs/agents.md"
 expected_output = "docs/reference.md, in the terms section beside relate, holds a sh line fgraph amend gate --means \"...\" and says the meaning changes in place, items and lines kept, the old meaning in git alone, no Decision line, on main alone, a term of the process refused; its tools paragraph near line 580 says the tool amend takes means on a term; docs/agents.md, the entry mcp__fgraph__amend, gains \"or the meaning of a term\""
 created = 2026-12-09 21:31:56+00:00
+started = 2026-12-09 21:54:53+00:00
 
 [[knowledge]]
 kind = "finding"

@@ -1,5 +1,5 @@
 id = "S-0227"
-state = "started"
+state = "completed"
 title = "Raise the listings of a knowledge line that hold its ref and its mark from those of fgraph knowledge and fgraph about of a file or a term to every one"
 description = "Filed on 2026-12-07 as its sender wrote it, the inbox note 2026-12-07-claude-refs-in-every-knowledge-answer.md; a note that asks for several outputs is split when its Feature is planned. The note:\n\n# System brief\n\n## System in broad strokes\n\nA session of `~/.claude`, and a lane working from `fgraph brief`, is to cite\nthe ref of the knowledge line a claim or a change rests on, as `S-0001#4`.\nSeveral reads print the line without its ref. Run by a probe subagent of\nthat session on 2026-12-07 (fgraph 0.31.0): `fgraph brief ID --format json`\ngives each `governed_by` entry the keys about, governs, item, kind, noted and\ntext -- no ref and no mark; the text of `fgraph brief` prints under\n`Governed by` the kind, the date, the item id and the text, no ref;\n`fgraph about ITEM --format json` gives each `knowledge` entry about,\ngoverns, kind, mark, noted, supersedes and text, no ref; `fgraph show ITEM`\nprints its knowledge lines with no ref. `fgraph knowledge`, `fgraph about\nPATH` and `fgraph about TERM` do give the ref. A ref cannot be read back:\n`fgraph show S-0001#4` and `fgraph about S-0001#4` print `is no Story,\nUpkeep, Bug, Spike or Feature id`; only `fgraph about REF --through` takes\none. So a lane handed a brief cannot name the line it was governed by, and a\nsession looks the ref up in the whole of `fgraph knowledge`.\nBroken today: none.\n\n## Data\n\n- name: knowledge line of a record\n  shape: ref (ITEM#n), item, kind, mark, about, governs, supersedes, noted, text\n  volume: about 170 live lines in the record of ~/.claude\n  sensitivity: internal\n  access: `fgraph brief`, `fgraph about`, `fgraph show`, and their tools of `fgraph mcp`\n  cadence: read at every brief and every plan\n  keys: ref, unique per line\n\n## Outputs wanted\n\n- every listing of a knowledge line, as text and as JSON, holds its ref and its mark: a lane cites the ref from the brief it was handed\n- a ref given to `show` (or `about`) prints that one line, with its item, its mark, what it governs and what supersedes it: a reader of a reply follows a cited ref with one command\n\n## Constraints\n\n- the existing keys and their order stay; keys are added, never removed\n\n## Unknowns\n\n- where the ref stands in the text lines of `brief` and `show`. Not decided.\n- which command reads a ref back: `show REF`, `about REF` without `--through`, or both. Not decided.\n\n## Examples\n\nnone"
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-07 19:44:05+00:00
 started = 2026-12-09 05:12:14+00:00
+completed = 2026-12-09 07:06:56+00:00
 agent = "sonnet-s0227"
+commit = "69714e95"
 
 [criterion]
 given = "a record where a standing line of S-0001 governs a file that a Task of S-0001 names"

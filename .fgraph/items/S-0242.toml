@@ -42,13 +42,15 @@ commit = "5a3bcffeaa0b390202f913a2710eb8c2ec685476"
 
 [[tasks]]
 id = "T-1349"
-state = "started"
+state = "completed"
 title = "Document the rename of a term -> docs/reference.md, docs/domain-model.md and docs/agents.md describe fgraph amend OLD --name NEW and the name of the tool amend"
 description = "Changes docs/reference.md (the amend of a term near lines 58-69, its refusal of another option beside naming --name, the tool amend near line 604), docs/domain-model.md (the term section near lines 1261-1300), docs/agents.md (the mcp__fgraph__amend entry near line 63, prose, no sh block). The last Task of S-0242; make check before its commit. Drafted by drafter sonnet-s0242 on 2026-12-10."
 check = "grep -q \"amend widget --name gadge[t]\" docs/reference.md && grep -q \"amend widget --name gadge[t]\" docs/domain-model.md && grep -q \"name of a ter[m]\" docs/agents.md"
 expected_output = "each of the three files states that OLD becomes NEW with every item, line and relation following in one commit and lists the refusals; docs/reference.md and docs/domain-model.md hold the line amend widget --name gadget; docs/agents.md says the tool amend takes the name of a term"
 created = 2026-12-09 22:20:34+00:00
 started = 2026-12-09 22:44:52+00:00
+completed = 2026-12-09 22:47:15+00:00
+commit = "697de89d969b33a28b9c78eb3d08f62d9af14067"
 
 [[knowledge]]
 kind = "decision"

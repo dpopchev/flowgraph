@@ -71,7 +71,7 @@ def test_a_terminal_of_66_columns_keeps_the_board() -> None:
 
 
 def test_a_terminal_of_65_columns_gets_the_list_under_its_reason() -> None:
-    reason = "board needs 66 columns, this terminal has 65: listed as status lists"
+    reason = "board needs 66 columns, has 65: as a list"
     assert lines(list(EVERY), 65)[0] == reason
 
 

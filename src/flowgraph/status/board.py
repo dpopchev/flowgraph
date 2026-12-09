@@ -40,7 +40,7 @@ class Column:
 
 def narrow(width: int) -> str:
     """The line that says why a terminal of that width gets the list."""
-    return f"board needs {_least()} columns, this terminal has {width}: listed as status lists"
+    return f"board needs {_least()} columns, has {width}: as a list"
 
 
 def _least() -> int:

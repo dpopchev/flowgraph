@@ -24,6 +24,11 @@ depends_on = [
     "U-0088",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main at 6c3ffc4a (d9d7dc12 an ancestor) with a git that marks its start and exits 1 first on PATH: the ten modules (test_land_merge, test_watch_worktree, test_start_next_branch, test_remove_started_work_item, test_about_deleted_file, test_land_work_item, test_status_review, test_land_delivered, test_land_pull_request, test_hand) printed \"156 passed, 1 warning in 35.03s\", pytest exit 0, and the start mark was absent: no git started. The same ten modules took about 249 s on real git on 2026-12-08, quiet machine."
+on = 2026-12-09 07:17:18+00:00
+
 [criterion]
 given = "the checkout of main"
 when = "the ten slowest test modules run"

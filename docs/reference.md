@@ -2244,8 +2244,8 @@ reached through its item (`fgraph show`, `fgraph brief`) and ends when the item 
 so a line whose item is still in Backlog or in progress is left out; a Feature is pending
 by its own bucket. `--kind` and `--search` narrow it. With no such line it prints one line
 and exits 0. To hold the list at zero, note a line again whole, with `--governs` or
-`--about` and `--supersedes REF`, since a line is never amended. `fgraph context` does
-not count them:
+`--about` and `--supersedes REF`, since a line is never amended. `fgraph context` lists
+them among its standing lines, as any live standing line:
 
 ```sh
 fgraph knowledge --unreached
@@ -2289,12 +2289,21 @@ fgraph knowledge --search budget --kind finding
 ```
 
 `fgraph context` is the one command a SessionStart hook runs. It prints what `fgraph
-status` prints, the notes of local/inbox above the Backlog among them (S-0204), then the open questions of the record, the live lines marked open,
-newest first, each on its line and cut to 150 characters, as many as fit, then a
-closing line `... N more: fgraph knowledge --live` that counts the live lines it did
-not print. The whole is at most `--budget` characters, 10000 where none is given. A
-budget that is no whole number of 1 or more, or under what the status and the closing
-line take, is refused in one line and exits 2. It writes nothing and takes no lock.
+status` prints, the notes of local/inbox above the Backlog among them (S-0204), then the
+term names of the record: `project:` names the terms of the project and `process:` those
+of the process, each name sorted, with no meaning (`fgraph about TERM` reads it). Then the
+live standing lines, newest first, each on its line as its ref, the files it governs or
+`no file`, the terms it is about or `no term`, and its text on one line cut to 100
+characters, its three dots included, at most half of what the budget has left. Then the
+open questions of the record, the live lines marked open, newest first, each on its line
+and cut to 150 characters, as many as fit. The open questions take all that is left. A
+section that leaves lines out ends in its own closing line: `... N more terms: fgraph
+terms` for names, `... N more standing lines: fgraph knowledge --live --mark standing`
+for standing lines, and `... N more: fgraph knowledge --live` for the live lines it did
+not print, the open questions left out and the live lines neither open nor standing. The
+whole is at most `--budget` characters, 10000 where none is given. A budget that is no
+whole number of 1 or more, or under what the status and the closing lines take, is
+refused in one line and exits 2. It writes nothing and takes no lock.
 
 ```sh
 fgraph context
@@ -2302,14 +2311,16 @@ fgraph context
 #   S-0001  []  a title
 # In Progress (0)
 # Completed (0)
-# 2026-11-30  finding  S-0001#1  is the queue one file too  (open)
-# ... 1 more: fgraph knowledge --live
+# project: agent
+# process: backlog
+# S-0001#1  src/a.py  agent  keep one file per item
+# 2026-11-30  finding  S-0001#2  is the queue one file too  (open)
 
 fgraph context --budget 0
 # fgraph: error: the budget is '0': give a whole number of 1 or more
 
 fgraph context --budget 10
-# fgraph: error: the budget of 10 characters is under the 100 the status and its closing line take: give --budget 100 or more
+# fgraph: error: the budget of 10 characters is under the 198 the status and its closing line take: give --budget 198 or more
 ```
 
 `fgraph knowledge --format json` prints the same lines as one JSON document another tool reads, each with its ref, its kind, its time, its item, its text, its mark, its terms, the files it governs and the refs it supersedes, keys sorted and null for nothing, the same bytes on two runs; the filters narrow it as they narrow the text; text stays the default; another word is refused naming both, exit 2:

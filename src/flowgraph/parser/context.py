@@ -13,13 +13,16 @@ def context_command(commands: Commands) -> argparse.ArgumentParser:
     context = new_command(
         commands,
         "context",
-        "print the status and the open questions of the record under a budget of characters, "
-        "for the start of a session",
+        "print the status, the term names, the standing lines and the open questions of the record "
+        "under a budget of characters, for the start of a session",
     )
     context.add_argument(
         "--budget",
         default=BUDGET,
         metavar="N",
-        help=f"the characters it prints at most, a whole number of 1 or more; {BUDGET} by default",
+        help=(
+            "the characters it prints at most, of the status, the term names, the standing "
+            f"lines and the open questions; a whole number of 1 or more; {BUDGET} by default"
+        ),
     )
     return context

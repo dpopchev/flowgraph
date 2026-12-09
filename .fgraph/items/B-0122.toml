@@ -136,3 +136,19 @@ about = [
 kind = "deviation"
 text = "On 2026-12-09 the developer decided (lint-task): a Task is added to B-0122 that fixes the lint of tests/record/config/test_config_test_paths.py, the output of the closed T-1285 (E501, RUF043), worked before T-1287: T-1287's files set aside, the fix committed alone, restored, T-1287 unblocked and committed. Not taken: T-1287's brief naming the file, which would change a closed Task's output inside another Task. Seen by lane sonnet-b0122; filed as B-0131."
 noted = 2026-12-09 13:02:58+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The developer ruled on 2026-11-27 (F-0040#6) and on 2026-12-09 (B-0122#5, B-0122#6), landed by B-0122 at 85e5ba18: fgraph complete refuses a Task whose check already exits 0 before its work; a Task marked a guard is the way out the refusal names. Before is the parent of the first commit on its branch whose subject cites the Task (record-only commits and merges of main do not move it), with every file under development.test_paths (default tests/) taken from the commit given to fgraph complete, so a Task whose one commit edits existing tests and the source they test shows its red."
+noted = 2026-12-09 13:12:24+00:00
+mark = "standing"
+about = [
+    "task",
+    "check",
+]
+governs = [
+    "src/flowgraph/development/task_red.py",
+]
+supersedes = [
+    "F-0040#6",
+]

@@ -1,0 +1,16 @@
+id = "B-0136"
+state = "backlog"
+title = "Cut the terms of the process that fgraph add term adds to a record under a meaning of its own and fgraph remove then refuses to take back from every one to none"
+description = "Filed on 2026-12-09 on the word of the developer (all) from the second unknown of the inbox note 2026-12-07-claude-term-upkeep.md, kept whole on S-0229: it is no part of changing the meaning of a term. Not read: what meaning the term holds after the add, x or the one of the process. Its Tasks are written when it is ordered."
+about = [
+    "term",
+]
+complexity = "low"
+created = 2026-12-09 16:13:23+00:00
+filed_during = "S-0229"
+
+[criterion]
+observed = "in a record that holds no term gate, fgraph add term gate --means x exits 0 with \"added gate\"; fgraph terms then lists gate under process; fgraph remove gate --reason x exits 2 with \"fgraph: error: gate cannot be removed: it is a term of the process\". The add is taken with no word that gate is a term of the process, and cannot be undone"
+expected = "fgraph add term of a name of the process is refused, naming it a term of the process, or it is taken and says that the term is one of the process and cannot be removed; which of the two is open for the developer"
+steps = "1. in an empty directory: git init -q; fgraph init\n2. fgraph terms (no gate listed)\n3. fgraph add term gate --means x\n4. fgraph terms\n5. fgraph remove gate --reason x\nSeen: step 3 exits 0 with \"added gate\"; step 4 lists gate under process; step 5 exits 2 with \"fgraph: error: gate cannot be removed: it is a term of the process\".\nStep 2 was not run as written: the run was in a record that held three other terms and no gate."
+seen_on = "fgraph 0.41.0 (main at be5b201d), run once on 2026-12-09 by subagent sonnet-s0229, not a second time; first seen on 2026-12-07 on 0.31.0 by a probe of the session of ~/.claude, kept until now as an unknown of S-0229"

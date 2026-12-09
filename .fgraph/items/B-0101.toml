@@ -1,5 +1,5 @@
 id = "B-0101"
-state = "started"
+state = "completed"
 title = "Cut the reason lines of the narrow board that a frame of fgraph watch --board cuts with ... while fgraph status --board prints them whole from every one to none"
 description = "Found by lane sonnet-s0218 while working T-1144, relayed by session flowgraph-d4 at the coordinator handoff of 2026-12-06; not reproduced by the coordinator. Decided on 2026-12-07 (B-0101#1): the reason line of the narrow board is shortened, so a frame 50 columns wide prints it whole."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-06 08:07:59+00:00
 started = 2026-12-09 19:35:39+00:00
+completed = 2026-12-09 19:56:41+00:00
 agent = "haiku-b0101"
+commit = "69da53d2"
 filed_during = "S-0218"
 
 [criterion]

@@ -29,3 +29,13 @@ about = [
 supersedes = [
     "B-0122#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Assumed by the coordinator on 2026-12-09 and proceeded on by the word of the developer (all), not checked: fgraph can tell the test files of a commit from its source in a language-neutral way, as by a key of the configuration. Checked when B-0122 is drafted; if it cannot, the answer of the decision of 2026-12-09 on this item falls to the commit of the tests alone as the first work commit, and the developer is asked."
+noted = 2026-12-09 08:10:36+00:00
+mark = "open"
+about = [
+    "task",
+    "check",
+]

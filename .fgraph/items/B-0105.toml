@@ -5,6 +5,7 @@ description = "From the inbox note 2026-12-07-claude-fgraph-bare-repo.md, sent b
 about = [
     "worktree",
 ]
+complexity = "low"
 created = 2026-12-07 12:05:34+00:00
 
 [criterion]

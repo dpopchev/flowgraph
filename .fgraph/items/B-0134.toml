@@ -53,12 +53,13 @@ reason = "removed on the word of the developer of 2026-12-09 (guard): a Task who
 
 [[tasks]]
 id = "T-1307"
-state = "backlog"
+state = "started"
 title = "Say the fallback for a commit not citing the Task in docs/reference.md and docs/domain-model.md -> both say before is the parent of the commit given when no commit cites the Task"
 description = "Changes docs/reference.md and docs/domain-model.md only, beside the lines that say before is the parent of the first commit on the branch whose subject cites the Task."
 check = "bash -c 'grep -q \"no commit cites the Task\" docs/reference.md && grep -q \"no commit cites the Task\" docs/domain-model.md'"
 expected_output = "docs/reference.md (the red proof of fgraph complete, near line 779) and docs/domain-model.md (near line 3991) each hold the sentence that, when no commit on the branch cites the Task, before is the parent of the commit given to fgraph complete"
 created = 2026-12-09 15:05:05+00:00
+started = 2026-12-09 16:01:19+00:00
 
 [[tasks]]
 id = "T-1308"

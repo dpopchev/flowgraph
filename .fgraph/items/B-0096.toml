@@ -19,13 +19,15 @@ seen_on = "the docs of main at 762fbcae, the rule run on fgraph 0.41.0; read and
 
 [[tasks]]
 id = "T-1320"
-state = "started"
+state = "completed"
 title = "Rewrite the trailing-slash passage of docs/reference.md -> a directory of two segments or more names its files"
 description = "Changes docs/reference.md only: the sentence of the complete of a Task, near line 806 at 8ad6cd86 (\"or by a directory with a trailing slash, a line\"), is rewritten to \"or by a directory of two segments or more with a trailing slash (src/flowgraph/ names its files, src/ names none), a line\". The gitignore line near docs/reference.md:4036 is another rule and is not changed. Drafted by drafter haiku-b0096 on 2026-12-09, check seen failing before and passing after in a plain clone."
 check = "! tr -s '\\n ' ' ' < docs/reference.md | grep -q 'by a directory with a trailing slash' && grep -q 'two segments' docs/reference.md"
 expected_output = "docs/reference.md (near line 806, the complete of a Task) says a directory word of two segments or more with a trailing slash names its files, src/flowgraph/ yes and src/ no; the words \"by a directory with a trailing slash\" are gone"
 created = 2026-12-09 20:09:21+00:00
 started = 2026-12-09 20:14:26+00:00
+completed = 2026-12-09 20:14:46+00:00
+commit = "b0c6faebf613d6e53957a8a702eb26105fa0f2d0"
 
 [[tasks]]
 id = "T-1321"

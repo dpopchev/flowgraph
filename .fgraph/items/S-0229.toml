@@ -89,3 +89,12 @@ about = [
 supersedes = [
     "S-0229#4",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-s0229: three Tasks, the command, the means of the tool amend, the docs; complexity medium. src/flowgraph/parser/command.py stands at the 250 lines of make lines after the first Task: any later growth there is moved out first. The part of the Then that git holds the old meaning is seen at the verify with git show on a real record, since the fake git of the tests pins the commit message alone."
+noted = 2026-12-09 21:31:57+00:00
+mark = "standing"
+about = [
+    "term",
+]

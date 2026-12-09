@@ -67,3 +67,8 @@ kind = "finding"
 text = "U-0060#5 governs tests/functional/test_land_pull_request.py and asks to watch for a FileNotFoundError at setup under load; on the fake git (T-1257) its fixture starts no git, so that watch can no longer be met there. Once U-0089 lands, the coordinator settles U-0060#5 with the developer: superseded by a line that says so, or kept for a test still on real git."
 noted = 2026-12-09 05:34:20+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "From the lane opus-u0089, 2026-12-09: tests/functional/fake_git.py keeps only the rules a test of the ten modules reaches, found by coverage of the draft over them; dropped: checked_out_at (and sha^), a push refused, upstream of a branch that tracks nothing, a tag already there, tagged_at refused, a merge already held, nothing to commit, a worktree or branch already there, fast_forward refused, remove_worktree on a change, delete_branch on a checked-out or unmerged branch, and merge_branch's conflict. Each comes back with the U-0090 or U-0091 module that needs it. The conflict of merge by files is kept, against T-1255's description: test_remove_started_work_item reaches it."
+noted = 2026-12-09 07:07:40+00:00

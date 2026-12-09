@@ -8,6 +8,7 @@ import pytest
 
 from flowgraph.about.document import AboutFormatError, about_json, chosen_about_format
 from flowgraph.about.links import (
+    CarriedFile,
     FileLinks,
     ItemLinks,
     Linked,
@@ -65,6 +66,7 @@ TERM = TermLinks(
     ["part"],
     [Reached("S-0001", ""), Reached("S-0002", "lane")],
     [ReachedLine(KnowledgeEntry("S-0002", "finding", NOW, "a find", ref="k1"), "lane")],
+    [CarriedFile("src/gate.py", ["S-0001", "S-0002"])],
 )
 FILE = FileLinks(
     "work.txt",
@@ -166,6 +168,7 @@ def test_the_mark_of_a_knowledge_row_with_none_is_null() -> None:
 def test_the_keys_of_a_term_are_its_head_and_what_is_about_it() -> None:
     assert list(document(TERM)) == [
         "added",
+        "files",
         "is_a",
         "items",
         "kind",
@@ -183,6 +186,14 @@ def test_the_items_of_a_term_hold_the_term_each_was_reached_through() -> None:
         {"id": "S-0001", "via": None},
         {"id": "S-0002", "via": "lane"},
     ]
+
+
+def test_the_files_of_a_term_hold_the_path_and_the_items_that_changed_it() -> None:
+    assert document(TERM)["files"] == [{"items": ["S-0001", "S-0002"], "path": "src/gate.py"}]
+
+
+def test_a_term_that_carries_no_file_holds_an_empty_list() -> None:
+    assert document(TermLinks("gate", "a check", NOW, (), (), [], []))["files"] == []
 
 
 def test_a_line_of_a_term_holds_the_term_it_was_reached_through() -> None:

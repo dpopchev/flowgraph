@@ -977,6 +977,12 @@ its count and each linked item is one line, its id, its bucket and its title.
   itself is never marked. A word that is no id, no term of the record and no file is refused,
   exit 2, naming the three. This is what a term as a node answers and a tag could not: a
   tag is matched by its own name, a relation to the whole is not followed.
+  A term also lists, under `files (N)`, the files it carries (S-0233): inferred, never
+  written, from the completed work items directly about it -- not those about the terms
+  under it -- as the files their commit and the commits of their Tasks changed in git
+  (`term_files` of `src/flowgraph/about/carried.py`), each with the ids of those items.
+  The link is coarse: every file of a work item about two terms is carried by both. Outside
+  a git work tree the files are an empty list and about does not refuse.
 - A text that is no id and no term name, or a term name the record holds no term of,
   is read as the path of a file when it is a file from the directory fgraph runs in.
   A file a later commit deleted is answered the same (S-0080): a text is read as the
@@ -1029,9 +1035,9 @@ its count and each linked item is one line, its id, its bucket and its title.
   (`about`, `governs`, `kind`, `mark`, `noted`, `supersedes`, `text`). A Feature holds
   `id`, `kind` feature, `title`, `work_items`, `terms` and `knowledge`. A term holds
   `name`, `kind` term, `meaning`, `added`, `is_a`, `part_of`, `kinds`, `parts`, `items`
-  (`id` and `via`) and `knowledge` (the keys of a line of `fgraph knowledge --format
+  (`id` and `via`), `knowledge` (the keys of a line of `fgraph knowledge --format
   json`, and `via`), `via` null for what is about the term itself and the term under
-  it otherwise. A file holds `path` as given, `kind` file, `governed_by` (the lines that
+  it otherwise, and `files` (`path` and `items`, a list of ids), `[]` for none. A file holds `path` as given, `kind` file, `governed_by` (the lines that
   govern it, as `fgraph knowledge --format json` lists one) and `touched_by` (`id`,
   `commit` -- null when only a Task touched it -- `title` and `tasks` with `id`, `commit`
   and `title`). `noted` and `added` are the full ISO time. A write and a refusal stay one

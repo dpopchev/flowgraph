@@ -13,6 +13,7 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import assert_never
 
+from flowgraph.about.carried import term_files_here
 from flowgraph.about.document import TEXT, about_json, chosen_about_format
 from flowgraph.about.file import file_links, is_file_here, is_governed, is_touched
 from flowgraph.about.links import (
@@ -110,11 +111,11 @@ def terms_under(name: str, over: Mapping[str, tuple[str, ...]]) -> list[str]:
     return reached[1:]
 
 
-def _term_links(name: str, store: Store) -> TermLinks:
-    """A term: its head, then the items and knowledge lines about it and under it.
+def _term_links(name: str, store: Store, directory: Path, open_git: OpenGit) -> TermLinks:
+    """A term: its head, then the items and knowledge lines about it and under it, its files.
 
-    The head is read as `term_head` reads it. Raises TermNotFoundError for a term the record
-    holds none of.
+    The head is read as `term_head` reads it; the files are those of the completed items about
+    the term itself (S-0233). Raises TermNotFoundError for a term the record holds none of.
     """
     term = store.terms.load_term(name)
     held = {each: store.terms.load_term(each) for each in store.terms.find_term_names()}
@@ -144,6 +145,7 @@ def _term_links(name: str, store: Store) -> TermLinks:
         sorted(each for each, one in held.items() if name in one.part_of),
         items,
         knowledge,
+        term_files_here(name, store, directory, open_git),
     )
 
 
@@ -182,7 +184,7 @@ def about_links(item: str, store: Store, directory: Path, open_git: OpenGit) -> 
     """
     if is_term_name(item):
         try:
-            return _term_links(item, store)
+            return _term_links(item, store, directory, open_git)
         except TermNotFoundError as error:
             if _is_path(item, directory, store, open_git):
                 return file_links(item, directory, store, open_git)

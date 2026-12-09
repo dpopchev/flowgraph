@@ -91,6 +91,7 @@ def _term(links: TermLinks) -> Part:
         "knowledge": [
             {**entry_part(line.entry), "via": line.via or None} for line in links.knowledge
         ],
+        "files": [{"path": each.path, "items": each.items} for each in links.files],
     }
 
 

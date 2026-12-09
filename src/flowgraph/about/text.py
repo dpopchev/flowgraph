@@ -37,6 +37,16 @@ def term_about_text(links: TermLinks) -> str:
         (f"  items  {', '.join(items)}\n" if items else "")
         + ("  knowledge\n" if knowledge else "")
         + "".join(knowledge)
+        + _carried(links)
+    )
+
+
+def _carried(links: TermLinks) -> str:
+    """The files a term carries, `files (N)` and a line of each with its items; empty for none."""
+    if not links.files:
+        return ""
+    return f"  files ({len(links.files)})\n" + "".join(
+        f"    {each.path}  ({', '.join(each.items)})\n" for each in links.files
     )
 
 

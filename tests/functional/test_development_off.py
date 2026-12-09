@@ -1,19 +1,17 @@
 """The criterion of the development off: a start is committed on main and makes no branch.
 
-A record that holds no `config.toml` has the development off. Run end to end through `run` on a
-real git repository in a temporary directory, never a faked git; the identity of its commits
-comes from the environment and no git config is read.
+A record that holds no `config.toml` has the development off. Run end to end through `run` on the
+fake of the port of git, tests/functional/fake_git.py; no git process is started (F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from tests.functional.command import Outcome
-from tests.functional.command import fgraph_on_git as fgraph
-from tests.functional.command import runs_on_git as runs
+from tests.functional.command import Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -22,61 +20,50 @@ TITLE = "Raise the Stories fgraph lists from 0 to 1"
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 ADD_STORY = ["add", "story", TITLE, *CRITERION]
 ADD_TASK = ["add", "task", "a task title", "--parent", "S-0001", "--output", "an output"]
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
+    """Run the command in cwd on the repository of the test."""
+    return fgraph_on_fake(argv, cwd, repo)
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+def runs(cwd: Path, repo: FakeGit, *argvs: Sequence[str]) -> Outcome:
+    """Run each command in cwd in turn on the repository of the test; the outcome of the last."""
+    outcomes = [fgraph(argv, cwd, repo) for argv in argvs]
+    return outcomes[-1]
 
 
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
-    """A git repository on main whose record holds no config.toml, and a Story with one Task."""
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
-    runs(path, ADD_STORY, ADD_TASK)
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
+
+
+@pytest.fixture
+def checkout(repo: FakeGit) -> Path:
+    """The checkout of main whose record holds no config.toml, and a Story with one Task."""
+    path = repo.checkout
+    runs(path, repo, ADD_STORY, ADD_TASK)
     return path
 
 
 class TestAStoryStartedInARecordWithNoConfig:
     @pytest.fixture
-    def started(self, checkout: Path) -> Outcome:
-        return fgraph(["start", "S-0001"], checkout)
+    def started(self, checkout: Path, repo: FakeGit) -> Outcome:
+        return fgraph(["start", "S-0001"], checkout, repo)
 
     def test_start_names_the_story_alone_and_writes_no_error(self, started: Outcome) -> None:
         assert started == Outcome(0, "started S-0001\n", "")
 
     def test_the_start_is_the_commit_of_main_the_one_branch(
-        self, started: Outcome, checkout: Path
+        self, started: Outcome, repo: FakeGit
     ) -> None:
-        assert git(checkout, "branch", "--format=%(refname:short) %(subject)") == (
-            "main chore: start S-0001 in the record"
-        )
+        assert [(name, repo.at(name).message) for name in repo.heads] == [
+            ("main", "chore: start S-0001 in the record")
+        ]
 
-    def test_git_lists_no_branch_of_a_work_item(self, started: Outcome, checkout: Path) -> None:
-        assert git(checkout, "branch", "--list", "--format=%(refname:short)", "wi/*") == ""
-
-    def test_git_lists_no_new_worktree(self, started: Outcome, checkout: Path) -> None:
-        assert git(checkout, "worktree", "list", "--porcelain").count("worktree ") == 1
+    def test_git_lists_no_new_worktree(self, started: Outcome, repo: FakeGit) -> None:
+        assert len(repo.worktrees) == 1
 
 
 @pytest.mark.parametrize(
@@ -96,9 +83,9 @@ class TestAStoryStartedInARecordWithNoConfig:
     ids=["work-item", "feature"],
 )
 def test_a_start_given_a_slug_exits_with_two_and_names_the_key_that_turns_the_development_on(
-    argvs: list[list[str]], item: str, checkout: Path
+    argvs: list[list[str]], item: str, checkout: Path, repo: FakeGit
 ) -> None:
-    refused = runs(checkout, *argvs)
+    refused = runs(checkout, repo, *argvs)
     assert (refused.status, refused.err.splitlines()[-1]) == (
         2,
         f"fgraph: error: {item} takes no --slug: the development is off, so its start makes no"
@@ -106,15 +93,16 @@ def test_a_start_given_a_slug_exits_with_two_and_names_the_key_that_turns_the_de
     )
 
 
-def test_a_start_outside_a_git_work_tree_warns_of_nothing(tmp_path: Path) -> None:
-    assert runs(tmp_path, ADD_STORY, ADD_TASK, ["start", "S-0001"]).err == ""
+def test_a_start_outside_a_git_work_tree_warns_of_nothing(tmp_path: Path, repo: FakeGit) -> None:
+    assert runs(tmp_path, repo, ADD_STORY, ADD_TASK, ["start", "S-0001"]).err == ""
 
 
 class TestAStoryLandedInARecordWithNoConfig:
     @pytest.fixture
-    def refused(self, checkout: Path) -> Outcome:
+    def refused(self, checkout: Path, repo: FakeGit) -> Outcome:
         return runs(
             checkout,
+            repo,
             ["start", "S-0001"],
             ["start", "T-0001"],
             ["complete", "T-0001", "--commit", "abc1234"],

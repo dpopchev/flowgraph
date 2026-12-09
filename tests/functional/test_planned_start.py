@@ -1,33 +1,38 @@
 """The criterion of S-0127: an item of the Backlog is marked and started only once planned.
 
-The development is on with no `parallel`, and the record holds S-0001 alone with no Task,
-S-0002 alone with a Task, F-0001 with no work item, F-0002 with S-0003 planned and S-0004
-without a Task, and F-0003 with S-0005 and S-0006 each planned. Run end to end through `run`
-on a real git repository in a temporary directory, never a faked git; the identity of its
-commits comes from the environment and no git config is read.
+The development is on with no `parallel`, and the record holds S-0001 alone with no Task, S-0002
+alone with a Task, F-0001 with no work item, F-0002 with S-0003 planned and S-0004 without a Task,
+and F-0003 with S-0005 and S-0006 each planned. Run end to end through `run` on the fake of the
+port of git, tests/functional/fake_git.py; no git process is started (F-0047#1).
 """
 
 import json
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 DEVELOPMENT_ON = "[development]\nenabled = true\n"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
+
+
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
+    """Run the command in cwd on the repository of the test."""
+    return fgraph_on_fake(argv, cwd, repo)
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
 
 
 def story(title: str, parent: str | None = None) -> list[str]:
@@ -73,42 +78,22 @@ RECORD = [
 ]
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
+def checkout(repo: FakeGit) -> Path:
     """The checkout of main with the development on, parallel left out, holding RECORD."""
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
+    path = repo.checkout
     (path / ".fgraph").mkdir()
     (path / ".fgraph" / "config.toml").write_text(DEVELOPMENT_ON, encoding="utf-8")
-    git(path, "add", ".fgraph/config.toml")
-    git(path, "commit", "--quiet", "--message", "chore: turn the development on")
+    repo.commit_all(path, "chore: turn the development on")
     for argv in RECORD:
-        fgraph(argv, path)
+        fgraph(argv, path, repo)
     return path
 
 
 class TestStatusAsJson:
     @pytest.fixture
-    def document(self, checkout: Path) -> dict[str, Any]:
-        return json.loads(fgraph(["status", "--format", "json"], checkout).out)
+    def document(self, checkout: Path, repo: FakeGit) -> dict[str, Any]:
+        return json.loads(fgraph(["status", "--format", "json"], checkout, repo).out)
 
     def test_can_start_lists_the_planned_work_item_and_the_planned_feature(
         self, document: dict[str, Any]
@@ -128,12 +113,14 @@ class TestStatusAsJson:
     ],
 )
 def test_a_start_refused_exits_with_two_and_names_what_it_lacks(
-    checkout: Path, item: str, message: str
+    checkout: Path, item: str, message: str, repo: FakeGit
 ) -> None:
-    refused = fgraph(["start", item], checkout)
+    refused = fgraph(["start", item], checkout, repo)
     assert (refused.status, refused.err.splitlines()[-1]) == (2, message)
 
 
 @pytest.mark.parametrize("item", ["S-0002", "F-0003"])
-def test_a_start_of_one_planned_whole_exits_with_zero(checkout: Path, item: str) -> None:
-    assert fgraph(["start", item], checkout).status == 0
+def test_a_start_of_one_planned_whole_exits_with_zero(
+    checkout: Path, item: str, repo: FakeGit
+) -> None:
+    assert fgraph(["start", item], checkout, repo).status == 0

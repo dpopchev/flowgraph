@@ -1,19 +1,18 @@
 """The criterion of S-0111: the Stories of a started Feature start side by side, up to parallel.
 
-The record turns the development on with `parallel = 3` and holds a Feature started with the
-first of its four Stories, each with a Task. Run end to end through `run` on a real git
-repository in a temporary directory, never a faked git; the identity of its commits comes from
-the environment and no git config is read.
+The record turns the development on with `parallel = 3` and holds a Feature started with the first
+of its four Stories, each with a Task. Run end to end through `run` on the fake of the port of git,
+tests/functional/fake_git.py; no git process is started (F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from tests.functional.command import Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -28,18 +27,17 @@ BRANCHES = {
     "S-0003": "wi/S-0003-gamma-story",
 }
 REFUSAL = "S-0004 cannot start: development.parallel = 3, started already: S-0001, S-0002, S-0003"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
+    """Run the command in cwd on the repository of the test."""
+    return fgraph_on_fake(argv, cwd, repo)
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
 
 
 def story_with_task(number: int) -> list[list[str]]:
@@ -59,46 +57,32 @@ def story_with_task(number: int) -> list[list[str]]:
     return [story, task]
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
+def checkout(repo: FakeGit) -> Path:
     """The checkout of main under parallel = 3: F-0001 started with S-0001, three in Backlog."""
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
+    path = repo.checkout
     record = path / ".fgraph"
     record.mkdir()
     (record / "config.toml").write_text(THREE_AT_ONCE, encoding="utf-8")
-    git(path, "add", ".fgraph/config.toml")
-    git(path, "commit", "--quiet", "--message", "chore: start three work items at once")
+    repo.commit_all(path, "chore: start three work items at once")
     stories = [argv for number in range(1, 5) for argv in story_with_task(number)]
     for argv in (ADD_FEATURE, *stories, ["start", "F-0001"]):
-        fgraph(argv, path)
+        fgraph(argv, path, repo)
     return path
 
 
 class TestTheStoriesOfAStartedFeatureStartedSideBySideUnderParallelThree:
     @pytest.fixture
-    def second(self, checkout: Path) -> Outcome:
-        return fgraph(["start", "S-0002"], checkout)
+    def second(self, checkout: Path, repo: FakeGit) -> Outcome:
+        return fgraph(["start", "S-0002"], checkout, repo)
 
     @pytest.fixture
-    def third(self, checkout: Path, second: Outcome) -> Outcome:
-        return fgraph(["start", "S-0003"], checkout)
+    def third(self, checkout: Path, second: Outcome, repo: FakeGit) -> Outcome:
+        return fgraph(["start", "S-0003"], checkout, repo)
 
     @pytest.fixture
-    def fourth(self, checkout: Path, third: Outcome) -> Outcome:
-        return fgraph(["start", "S-0004"], checkout)
+    def fourth(self, checkout: Path, third: Outcome, repo: FakeGit) -> Outcome:
+        return fgraph(["start", "S-0004"], checkout, repo)
 
     def test_start_of_the_second_exits_with_zero_naming_its_branch(self, second: Outcome) -> None:
         assert (second.status, second.out.splitlines()[0]) == (0, "started S-0002")
@@ -112,18 +96,15 @@ class TestTheStoriesOfAStartedFeatureStartedSideBySideUnderParallelThree:
     def test_the_branch_of_the_third_is_named_in_its_output(self, third: Outcome) -> None:
         assert third.out.splitlines()[1].startswith(f"branch {BRANCHES['S-0003']} in ")
 
-    def test_each_branch_is_at_the_commit_of_its_start(
-        self, checkout: Path, third: Outcome
-    ) -> None:
-        assert git(checkout, "rev-parse", BRANCHES["S-0003"]) == git(checkout, "rev-parse", "main")
+    def test_each_branch_is_at_the_commit_of_its_start(self, repo: FakeGit, third: Outcome) -> None:
+        assert repo.at(BRANCHES["S-0003"]).sha == repo.at("main").sha
 
     def test_each_worktree_has_its_branch_checked_out(
-        self, checkout: Path, tmp_path: Path, third: Outcome
+        self, repo: FakeGit, tmp_path: Path, third: Outcome
     ) -> None:
         worktrees = tmp_path / "project.worktrees"
         assert [
-            git(worktrees / branch.removeprefix("wi/"), "branch", "--show-current")
-            for branch in BRANCHES.values()
+            repo.worktrees[worktrees / branch.removeprefix("wi/")] for branch in BRANCHES.values()
         ] == list(BRANCHES.values())
 
     def test_start_of_the_fourth_exits_with_two_naming_development_parallel_and_the_three_started(

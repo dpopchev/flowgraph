@@ -1,19 +1,19 @@
 """The criterion of the trunk: a work item is developed on main, with no branch and no worktree.
 
-A record whose `config.toml` holds `[development] enabled = true` and `mode = "trunk"`. Run end
-to end through `run` on a real git repository in a temporary directory, never a faked git; the
-identity of its commits comes from the environment and no git config is read.
+A record whose `config.toml` holds `[development] enabled = true` and `mode = "trunk"`. Run end to
+end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git process is
+started (F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
-from tests.functional.command import runs_on_git as runs
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -30,12 +30,6 @@ ADD_SECOND_TASK = [
     *("add", "task", "another task title", "--parent", "S-0002"),
     *("--output", "work.txt", "--check", "make test"),
 ]
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 DEVELOPMENT = "[development]\nenabled = true\n"
 TRUNK = '[development]\nenabled = true\nmode = "trunk"\n'
 LAND_REFUSED = (
@@ -44,31 +38,38 @@ LAND_REFUSED = (
 )
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
 
 
-def repository(tmp_path: Path, config: str) -> Path:
-    """A git repository on main whose record holds that config.toml, committed."""
-    path = tmp_path / "project"
+def runs(cwd: Path, repo: FakeGit, *argvs: Sequence[str], **effects: Unpack[Effects]) -> Outcome:
+    """Run each command in cwd in turn on the repository of the test; the outcome of the last."""
+    outcomes = [fgraph(argv, cwd, repo, **effects) for argv in argvs]
+    return outcomes[-1]
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
+
+
+def repository(repo: FakeGit, config: str) -> Path:
+    """The checkout of main whose record holds that config.toml, committed."""
+    path = repo.checkout
     (path / ".fgraph").mkdir(parents=True)
-    git(path, "init", "--quiet", "--initial-branch", "main")
     (path / ".fgraph" / "config.toml").write_text(config, encoding="utf-8")
-    git(path, "add", ".fgraph/config.toml")
-    git(path, "commit", "--quiet", "--message", "chore: configure the record")
+    repo.commit_all(path, "chore: configure the record")
     return path
 
 
-def worked(checkout: Path) -> str:
+def worked(checkout: Path, repo: FakeGit) -> str:
     """Start the Story and its Task, commit work on main, complete the Task; the commit."""
-    runs(checkout, ["start", "S-0001"], ["start", "T-0001"], **UNCHECKED)
+    runs(checkout, repo, ["start", "S-0001"], ["start", "T-0001"], **UNCHECKED)
     (checkout / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
-    git(checkout, "add", "work.txt")
-    git(checkout, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    sha = git(checkout, "rev-parse", "HEAD")
-    fgraph(["complete", "T-0001", "--commit", sha], checkout, **UNCHECKED)
+    sha = repo.commit_all(checkout, "feat: do the work of the Task", "work.txt")
+    fgraph(["complete", "T-0001", "--commit", sha], checkout, repo, **UNCHECKED)
     return sha
 
 
@@ -77,48 +78,34 @@ def last_error(outcome: Outcome) -> str:
     return outcome.err.splitlines()[-1]
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
+def checkout(repo: FakeGit) -> Path:
     """A git repository on main, the trunk, and a Story with one Task."""
-    path = repository(tmp_path, TRUNK)
-    runs(path, ADD_STORY, ADD_TASK, **UNCHECKED)
+    path = repository(repo, TRUNK)
+    runs(path, repo, ADD_STORY, ADD_TASK, **UNCHECKED)
     return path
 
 
 class TestAStoryStartedOnTheTrunk:
     @pytest.fixture
-    def started(self, checkout: Path) -> Outcome:
-        return fgraph(["start", "S-0001"], checkout, **UNCHECKED)
+    def started(self, checkout: Path, repo: FakeGit) -> Outcome:
+        return fgraph(["start", "S-0001"], checkout, repo, **UNCHECKED)
 
     def test_start_names_the_story_alone_and_writes_no_error(self, started: Outcome) -> None:
         assert started == Outcome(0, "started S-0001\n", "")
 
-    def test_git_lists_main_as_the_one_branch(self, started: Outcome, checkout: Path) -> None:
-        assert (started.status, git(checkout, "branch", "--format=%(refname:short)")) == (0, "main")
+    def test_git_lists_main_as_the_one_branch(self, started: Outcome, repo: FakeGit) -> None:
+        assert (started.status, list(repo.heads)) == (0, ["main"])
 
-    def test_git_lists_one_work_tree(self, started: Outcome, checkout: Path) -> None:
-        assert (
-            started.status,
-            git(checkout, "worktree", "list", "--porcelain").count("worktree "),
-        ) == (0, 1)
+    def test_git_lists_one_work_tree(self, started: Outcome, repo: FakeGit) -> None:
+        assert (started.status, len(repo.worktrees)) == (0, 1)
 
 
 class TestAStoryWorkedAndCompletedOnTheTrunk:
     @pytest.fixture
-    def done(self, checkout: Path) -> tuple[Outcome, str]:
-        sha = worked(checkout)
-        return fgraph(["complete", "S-0001", "--commit", sha], checkout, **UNCHECKED), sha
+    def done(self, checkout: Path, repo: FakeGit) -> tuple[Outcome, str]:
+        sha = worked(checkout, repo)
+        return fgraph(["complete", "S-0001", "--commit", sha], checkout, repo, **UNCHECKED), sha
 
     def test_complete_names_the_story_and_the_commit_of_main(
         self, done: tuple[Outcome, str]
@@ -127,47 +114,44 @@ class TestAStoryWorkedAndCompletedOnTheTrunk:
         assert outcome == Outcome(0, f"completed S-0001 at {sha}\n", "")
 
     def test_status_lists_the_story_completed_at_that_commit(
-        self, done: tuple[Outcome, str], checkout: Path
+        self, done: tuple[Outcome, str], checkout: Path, repo: FakeGit
     ) -> None:
         _, sha = done
         assert (
             f"  S-0001  {sha}  {TITLE}"
-            in fgraph(["status"], checkout, **UNCHECKED).out.splitlines()
+            in fgraph(["status"], checkout, repo, **UNCHECKED).out.splitlines()
         )
 
     def test_the_completion_is_the_commit_of_main(
-        self, done: tuple[Outcome, str], checkout: Path
+        self, done: tuple[Outcome, str], repo: FakeGit
     ) -> None:
-        assert git(checkout, "log", "-1", "--format=%s", "main") == (
-            "chore: complete S-0001 in the record"
-        )
+        assert repo.at("main").message == "chore: complete S-0001 in the record"
 
     def test_git_lists_main_as_the_one_branch_and_one_work_tree(
-        self, done: tuple[Outcome, str], checkout: Path
+        self, done: tuple[Outcome, str], repo: FakeGit
     ) -> None:
-        assert (
-            done[0].status,
-            git(checkout, "branch", "--format=%(refname:short)"),
-            git(checkout, "worktree", "list", "--porcelain").count("worktree "),
-        ) == (0, "main", 1)
+        assert (done[0].status, list(repo.heads), len(repo.worktrees)) == (0, ["main"], 1)
 
 
-def test_land_exits_with_two_naming_the_key(checkout: Path) -> None:
-    worked(checkout)
-    refused = fgraph(["land", "S-0001", "--message", "feat: land"], checkout, **UNCHECKED)
+def test_land_exits_with_two_naming_the_key(checkout: Path, repo: FakeGit) -> None:
+    worked(checkout, repo)
+    refused = fgraph(["land", "S-0001", "--message", "feat: land"], checkout, repo, **UNCHECKED)
     assert (refused.status, last_error(refused)) == (2, LAND_REFUSED)
 
 
-def test_land_moves_nothing_on_main(checkout: Path) -> None:
-    worked(checkout)
-    before = git(checkout, "rev-parse", "main")
-    refused = fgraph(["land", "S-0001", "--message", "feat: land"], checkout, **UNCHECKED)
-    assert (last_error(refused), git(checkout, "rev-parse", "main")) == (LAND_REFUSED, before)
+def test_land_moves_nothing_on_main(checkout: Path, repo: FakeGit) -> None:
+    worked(checkout, repo)
+    before = repo.at("main").sha
+    refused = fgraph(["land", "S-0001", "--message", "feat: land"], checkout, repo, **UNCHECKED)
+    assert (last_error(refused), repo.at("main").sha) == (LAND_REFUSED, before)
 
 
-def test_a_feature_started_on_the_trunk_names_its_first_story(checkout: Path) -> None:
+def test_a_feature_started_on_the_trunk_names_its_first_story(
+    checkout: Path, repo: FakeGit
+) -> None:
     started = runs(
         checkout,
+        repo,
         ["add", "feature", "a feature title", "--criterion", "a criterion"],
         ["add", "story", "another title", *CRITERION, "--parent", "F-0001"],
         [*("add", "task", "a task title", "--parent", "S-0002"), *CHECKED],
@@ -177,14 +161,19 @@ def test_a_feature_started_on_the_trunk_names_its_first_story(checkout: Path) ->
     assert started == Outcome(0, "started F-0001 with S-0002\n", "")
 
 
-def test_a_branch_of_the_story_that_is_there_does_not_refuse_the_start(checkout: Path) -> None:
-    git(checkout, "branch", "wi/S-0001-raise-the-stories-fgraph")
-    assert fgraph(["start", "S-0001"], checkout, **UNCHECKED) == Outcome(0, "started S-0001\n", "")
+def test_a_branch_of_the_story_that_is_there_does_not_refuse_the_start(
+    checkout: Path, repo: FakeGit
+) -> None:
+    repo.heads["wi/S-0001-raise-the-stories-fgraph"] = repo.at("main").sha
+    assert fgraph(["start", "S-0001"], checkout, repo, **UNCHECKED) == Outcome(
+        0, "started S-0001\n", ""
+    )
 
 
-def test_a_second_story_is_not_started_beside_the_first(checkout: Path) -> None:
+def test_a_second_story_is_not_started_beside_the_first(checkout: Path, repo: FakeGit) -> None:
     refused = runs(
         checkout,
+        repo,
         ADD_SECOND_STORY,
         ADD_SECOND_TASK,
         ["start", "S-0001"],
@@ -197,8 +186,8 @@ def test_a_second_story_is_not_started_beside_the_first(checkout: Path) -> None:
     )
 
 
-def test_config_show_lists_the_mode_after_the_parallel_limit(checkout: Path) -> None:
-    lines = fgraph(["config", "show"], checkout, **UNCHECKED).out.splitlines()
+def test_config_show_lists_the_mode_after_the_parallel_limit(checkout: Path, repo: FakeGit) -> None:
+    lines = fgraph(["config", "show"], checkout, repo, **UNCHECKED).out.splitlines()
     keys = ("development.parallel", "development.mode")
     assert [line for line in lines if line.startswith(keys)] == [
         "development.parallel = 1",
@@ -206,16 +195,16 @@ def test_config_show_lists_the_mode_after_the_parallel_limit(checkout: Path) -> 
     ]
 
 
-def test_config_set_writes_the_mode(tmp_path: Path) -> None:
-    path = repository(tmp_path, DEVELOPMENT)
-    assert fgraph(["config", "set", "development.mode", "trunk"], path, **UNCHECKED) == Outcome(
-        0, 'set development.mode = "trunk"\n', ""
-    )
+def test_config_set_writes_the_mode(repo: FakeGit) -> None:
+    path = repository(repo, DEVELOPMENT)
+    assert fgraph(
+        ["config", "set", "development.mode", "trunk"], path, repo, **UNCHECKED
+    ) == Outcome(0, 'set development.mode = "trunk"\n', "")
 
 
-def test_a_parallel_limit_above_one_beside_the_trunk_is_refused(tmp_path: Path) -> None:
-    path = repository(tmp_path, f"{TRUNK}parallel = 2\n")
-    refused = fgraph(["status"], path, **UNCHECKED)
+def test_a_parallel_limit_above_one_beside_the_trunk_is_refused(repo: FakeGit) -> None:
+    path = repository(repo, f"{TRUNK}parallel = 2\n")
+    refused = fgraph(["status"], path, repo, **UNCHECKED)
     ending = (
         "development.parallel is 2 while development.mode is trunk:"
         " the trunk holds one started work item at a time"
@@ -223,7 +212,7 @@ def test_a_parallel_limit_above_one_beside_the_trunk_is_refused(tmp_path: Path) 
     assert (refused.status, last_error(refused).endswith(ending)) == (2, True)
 
 
-def test_a_start_with_the_mode_left_out_makes_its_branch(tmp_path: Path) -> None:
-    path = repository(tmp_path, DEVELOPMENT)
-    started = runs(path, ADD_STORY, ADD_TASK, ["start", "S-0001"], **UNCHECKED)
+def test_a_start_with_the_mode_left_out_makes_its_branch(repo: FakeGit) -> None:
+    path = repository(repo, DEVELOPMENT)
+    started = runs(path, repo, ADD_STORY, ADD_TASK, ["start", "S-0001"], **UNCHECKED)
     assert started.out.splitlines()[1].startswith("branch wi/S-0001-")

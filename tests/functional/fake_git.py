@@ -12,13 +12,15 @@ branches and tags of its own.
 
 import hashlib
 import shutil
-from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, field
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from fnmatch import fnmatch
 from functools import partial
 from pathlib import Path
+from typing import Any, NoReturn
 
+from flowgraph.development.commit import OpenGit
 from flowgraph.development.git_command import GitError, MergeConflictError
 from flowgraph.development.steps import LandingSteps, ReleaseSteps
 from flowgraph.development.work_tree import WorkTree
@@ -75,6 +77,15 @@ def write_tree(top: Path, before: Tree, now: Tree) -> None:
             continue
         (top / name).parent.mkdir(parents=True, exist_ok=True)
         (top / name).write_bytes(now[name])
+
+
+def refuses(error: str) -> Callable[..., NoReturn]:
+    """A step that refuses whatever it is given, as GitError with that text."""
+
+    def refuse(*args: Any, **kwargs: Any) -> NoReturn:
+        raise GitError(error)
+
+    return refuse
 
 
 ROOT = Commit("", "", {}, (), frozenset())
@@ -372,3 +383,12 @@ class FakeGit:
             holds_branch=lambda branch: self.holds(self.worktrees[top], self.at(branch).sha),
             merge_branch=partial(self.merge_branch, top),
         )
+
+    def open_git_but(self, **steps: Callable[..., Any]) -> OpenGit:
+        """The open_git of the repository with the steps given in place of its own, by field."""
+
+        def open_git(directory: Path) -> WorkTree | None:
+            work_tree = self.open_git(directory)
+            return None if work_tree is None else replace(work_tree, **steps)
+
+        return open_git

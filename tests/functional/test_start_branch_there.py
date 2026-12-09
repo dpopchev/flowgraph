@@ -1,18 +1,18 @@
 """The start of a work item while its branch is there: refused before anything is written.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read. The start
-takes over no branch that is there: the developer deletes it or gives another slug.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no
+git process is started (F-0047#1). The start takes over no branch that is there: the developer
+deletes it or gives another slug.
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from tests.functional.command import Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -45,12 +45,6 @@ ADD_TASK = [
 ]
 ADDED = (ADD_ALONE, TASK_FOR_ALONE, ADD_FEATURE, ADD_STORY, ADD_TASK)
 DEVELOPMENT_ON = "[development]\nenabled = true\n"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 STORY_BRANCH = "wi/S-0001-a-title-that-stands"
 FIRST_BRANCH = "wi/S-0002-raise-the-stories-fgraph"
 LAST_ADD = "chore: add T-0002 of S-0002 in the record"
@@ -61,38 +55,25 @@ THERE = (
 BACKLOG_LINE = "  bucket       backlog"
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
+    """Run the command in cwd on the repository of the test."""
+    return fgraph_on_fake(argv, cwd, repo)
 
 
-def checkout_under(path: Path, config: str) -> Path:
-    """A git repository on main at the path under that config.toml, its commits holding ADDED.
+def checkout_under(path: Path, config: str) -> FakeGit:
+    """A repository on main whose checkout is at the path under that config.toml, its commits
+    holding ADDED.
 
     S-0001 stands alone and F-0001 holds S-0002, each Story in Backlog with one Task.
     """
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
+    repo = FakeGit(path)
     record = path / ".fgraph"
     record.mkdir()
     (record / "config.toml").write_text(config, encoding="utf-8")
-    git(path, "add", ".fgraph/config.toml")
-    git(path, "commit", "--quiet", "--message", "chore: turn the development on")
+    repo.commit_all(path, "chore: turn the development on")
     for argv in ADDED:
-        fgraph(argv, path)
-    return path
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+        fgraph(argv, path, repo)
+    return repo
 
 
 def refusal(outcome: Outcome) -> tuple[int, str]:
@@ -102,34 +83,31 @@ def refusal(outcome: Outcome) -> tuple[int, str]:
 
 class TestAStoryStartedWhileItsBranchIsThere:
     @pytest.fixture
-    def checkout(self, tmp_path: Path) -> Path:
-        path = checkout_under(tmp_path / "project", DEVELOPMENT_ON)
-        git(path, "branch", STORY_BRANCH)
-        return path
+    def repo(self, tmp_path: Path) -> FakeGit:
+        repo = checkout_under(tmp_path / "project", DEVELOPMENT_ON)
+        repo.heads[STORY_BRANCH] = repo.at("main").sha
+        return repo
 
     @pytest.fixture
-    def refused(self, checkout: Path) -> Outcome:
-        return fgraph(["start", "S-0001"], checkout)
+    def refused(self, repo: FakeGit) -> Outcome:
+        return fgraph(["start", "S-0001"], repo.checkout, repo)
 
     def test_start_exits_with_two_naming_the_branch(self, refused: Outcome) -> None:
         assert refusal(refused) == (2, THERE.format("S-0001", STORY_BRANCH))
 
     def test_nothing_is_written_and_no_commit_is_made(
-        self, refused: Outcome, checkout: Path
+        self, refused: Outcome, repo: FakeGit
     ) -> None:
-        assert (
-            git(checkout, "status", "--porcelain"),
-            git(checkout, "log", "-1", "--format=%s", "main"),
-        ) == ("", LAST_ADD)
+        assert (repo.uncommitted(repo.checkout), repo.at("main").message) == ([], LAST_ADD)
 
-    def test_the_story_stays_in_backlog(self, refused: Outcome, checkout: Path) -> None:
-        assert fgraph(["show", "S-0001"], checkout).out.splitlines()[1] == BACKLOG_LINE
+    def test_the_story_stays_in_backlog(self, refused: Outcome, repo: FakeGit) -> None:
+        assert fgraph(["show", "S-0001"], repo.checkout, repo).out.splitlines()[1] == BACKLOG_LINE
 
     def test_the_story_starts_once_the_branch_is_deleted(
-        self, refused: Outcome, checkout: Path, tmp_path: Path
+        self, refused: Outcome, repo: FakeGit, tmp_path: Path
     ) -> None:
-        git(checkout, "branch", "-D", STORY_BRANCH)
-        started = fgraph(["start", "S-0001"], checkout)
+        del repo.heads[STORY_BRANCH]
+        started = fgraph(["start", "S-0001"], repo.checkout, repo)
         worktree = tmp_path / "project.worktrees" / "S-0001-a-title-that-stands"
         assert (started.status, started.out) == (
             0,
@@ -137,9 +115,9 @@ class TestAStoryStartedWhileItsBranchIsThere:
         )
 
     def test_the_story_starts_under_another_slug(
-        self, refused: Outcome, checkout: Path, tmp_path: Path
+        self, refused: Outcome, repo: FakeGit, tmp_path: Path
     ) -> None:
-        started = fgraph(["start", "S-0001", "--slug", "another"], checkout)
+        started = fgraph(["start", "S-0001", "--slug", "another"], repo.checkout, repo)
         worktree = tmp_path / "project.worktrees" / "S-0001-another"
         assert (started.status, started.out) == (
             0,
@@ -150,49 +128,46 @@ class TestAStoryStartedWhileItsBranchIsThere:
 def test_a_story_started_under_a_slug_whose_branch_is_there_is_refused_naming_it(
     tmp_path: Path,
 ) -> None:
-    checkout = checkout_under(tmp_path / "project", DEVELOPMENT_ON)
-    git(checkout, "branch", "wi/S-0001-a-slug")
-    refused = fgraph(["start", "S-0001", "--slug", "a-slug"], checkout)
+    repo = checkout_under(tmp_path / "project", DEVELOPMENT_ON)
+    repo.heads["wi/S-0001-a-slug"] = repo.at("main").sha
+    refused = fgraph(["start", "S-0001", "--slug", "a-slug"], repo.checkout, repo)
     assert refusal(refused) == (2, THERE.format("S-0001", "wi/S-0001-a-slug"))
 
 
 def test_a_story_started_twice_is_refused_in_its_own_words(tmp_path: Path) -> None:
-    checkout = checkout_under(tmp_path / "project", DEVELOPMENT_ON)
-    fgraph(["start", "S-0001"], checkout)
-    again = fgraph(["start", "S-0001"], checkout)
+    repo = checkout_under(tmp_path / "project", DEVELOPMENT_ON)
+    fgraph(["start", "S-0001"], repo.checkout, repo)
+    again = fgraph(["start", "S-0001"], repo.checkout, repo)
     assert refusal(again) == (2, "fgraph: error: S-0001 is started already")
 
 
 class TestAFeatureStartedWhileTheBranchItWouldMakeIsThere:
     @pytest.fixture
-    def checkout(self, tmp_path: Path) -> Path:
-        path = checkout_under(tmp_path / "project", DEVELOPMENT_ON)
-        git(path, "branch", FIRST_BRANCH)
-        return path
+    def repo(self, tmp_path: Path) -> FakeGit:
+        repo = checkout_under(tmp_path / "project", DEVELOPMENT_ON)
+        repo.heads[FIRST_BRANCH] = repo.at("main").sha
+        return repo
 
     @pytest.fixture
-    def refused(self, checkout: Path) -> Outcome:
-        return fgraph(["start", "F-0001"], checkout)
+    def refused(self, repo: FakeGit) -> Outcome:
+        return fgraph(["start", "F-0001"], repo.checkout, repo)
 
     def test_start_exits_with_two_naming_the_branch(self, refused: Outcome) -> None:
         assert refusal(refused) == (2, THERE.format("F-0001", FIRST_BRANCH))
 
     def test_nothing_is_written_and_no_commit_is_made(
-        self, refused: Outcome, checkout: Path
+        self, refused: Outcome, repo: FakeGit
     ) -> None:
-        assert (
-            git(checkout, "status", "--porcelain"),
-            git(checkout, "log", "-1", "--format=%s", "main"),
-        ) == ("", LAST_ADD)
+        assert (repo.uncommitted(repo.checkout), repo.at("main").message) == ([], LAST_ADD)
 
-    def test_the_feature_stays_in_backlog(self, refused: Outcome, checkout: Path) -> None:
-        assert fgraph(["show", "F-0001"], checkout).out.splitlines()[1] == BACKLOG_LINE
+    def test_the_feature_stays_in_backlog(self, refused: Outcome, repo: FakeGit) -> None:
+        assert fgraph(["show", "F-0001"], repo.checkout, repo).out.splitlines()[1] == BACKLOG_LINE
 
     def test_the_feature_starts_once_the_branch_is_deleted(
-        self, refused: Outcome, checkout: Path, tmp_path: Path
+        self, refused: Outcome, repo: FakeGit, tmp_path: Path
     ) -> None:
-        git(checkout, "branch", "-D", FIRST_BRANCH)
-        started = fgraph(["start", "F-0001"], checkout)
+        del repo.heads[FIRST_BRANCH]
+        started = fgraph(["start", "F-0001"], repo.checkout, repo)
         worktree = tmp_path / "project.worktrees" / "S-0002-raise-the-stories-fgraph"
         assert (started.status, started.out) == (
             0,
@@ -203,7 +178,7 @@ class TestAFeatureStartedWhileTheBranchItWouldMakeIsThere:
 def test_a_feature_started_under_a_slug_whose_branch_is_there_is_refused_naming_it(
     tmp_path: Path,
 ) -> None:
-    checkout = checkout_under(tmp_path / "project", DEVELOPMENT_ON)
-    git(checkout, "branch", "wi/S-0002-a-slug")
-    refused = fgraph(["start", "F-0001", "--slug", "a-slug"], checkout)
+    repo = checkout_under(tmp_path / "project", DEVELOPMENT_ON)
+    repo.heads["wi/S-0002-a-slug"] = repo.at("main").sha
+    refused = fgraph(["start", "F-0001", "--slug", "a-slug"], repo.checkout, repo)
     assert refusal(refused) == (2, THERE.format("F-0001", "wi/S-0002-a-slug"))

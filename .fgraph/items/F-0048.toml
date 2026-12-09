@@ -13,3 +13,12 @@ criteria = [
     "The same read lists the live standing lines that govern no file and are about no term, whatever the bucket of their item.",
     "The same read lists the live standing lines whose governed path no longer exists.",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer decided (recommended): the read S-0230 asked for is a Feature with one leaf per kind of shortfall, the items about no term first. S-0230 realizes criterion 1 and makes the read; S-0244, S-0245 and S-0246 realize criteria 2, 3 and 4 and each waits for S-0230. The form of the read, one command or options of status and knowledge, stays open on S-0230#1 and is decided before S-0230 is drafted."
+noted = 2026-12-09 07:35:12+00:00
+about = [
+    "term",
+    "knowledge-line",
+]

@@ -1,6 +1,7 @@
 """The release with delivery.install set: the install runs last, after the tag and its push."""
 
-from dataclasses import dataclass, field
+from collections.abc import Sequence
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Never
@@ -11,6 +12,7 @@ from flowgraph.development.commit import ReleaseSteps, Said, WorkTree
 from flowgraph.development.release import release_trunk
 from flowgraph.development.steps import NO_LANDING
 from flowgraph.record import Config, make_config
+from flowgraph.store.release_store import ReleaseStore
 from flowgraph.store.store import Store
 from flowgraph.work_item import WorkItemRow
 
@@ -25,6 +27,7 @@ CREATED = datetime(2026, 1, 1, tzinfo=UTC)
 TAGGED = datetime(2026, 1, 5, tzinfo=UTC)
 AFTER = datetime(2026, 1, 6, tzinfo=UTC)
 HEAD = "4c2e1d0"
+NOTE = RECORD / "releases" / "v0.2.0.toml"
 
 
 def never(*_: object) -> Never:
@@ -45,8 +48,8 @@ def story() -> WorkItemRow:
     )
 
 
-def store() -> Store:
-    """The store of a record holding the one Story."""
+def store(releases: ReleaseStore) -> Store:
+    """The store of a record holding the one Story, and the releases it is given."""
     return Store(
         find_work_item_rows=lambda kind: [story()] if kind.prefix == "S" else [],
         load_work_item=never,
@@ -55,8 +58,9 @@ def store() -> Store:
         save_work_item=never,
         load_queue=never,
         save_queue=never,
-        find_changed_files=never,
+        find_changed_files=lambda: [NOTE],
         restore_files=never,
+        releases=releases,
     )
 
 
@@ -79,16 +83,27 @@ class World:
         self.steps.append(("push-tag", tag))
         return "origin"
 
+    def save_install(self, tag: str, command: str) -> None:
+        self.steps.append(("save-install", tag, command))
+
+    def commit(self, files: Sequence[Path], message: str) -> str:
+        self.steps.append(("commit", message))
+        return HEAD
+
+    def push_main(self, branch: str) -> str:
+        self.steps.append(("push-main", branch))
+        return "origin"
+
     def tree(self) -> WorkTree:
         return WorkTree(
             path=TOP,
-            commit_files=never,
+            commit_files=self.commit,
             add_worktree=never,
             current_branch=lambda: "main",
             find_branches=never,
             find_worktree=never,
             find_worktrees=never,
-            landing=NO_LANDING,
+            landing=replace(NO_LANDING, push=self.push_main),
             release=ReleaseSteps(
                 find_tags=lambda _: ["v0.1.0"],
                 holds_commit=lambda *_: False,
@@ -100,7 +115,14 @@ class World:
 
     def released(self, config: Config) -> Said:
         tree = self.tree()
-        return release_trunk(None, store(), RECORD, lambda _: tree, config, run_step=self.run)
+        return release_trunk(
+            None,
+            store(ReleaseStore(never, self.save_install)),
+            RECORD,
+            lambda _: tree,
+            config,
+            run_step=self.run,
+        )
 
     def kinds(self) -> list[str]:
         return [step[0] for step in self.steps]
@@ -109,13 +131,13 @@ class World:
 def test_the_install_runs_after_the_tag_is_made() -> None:
     world = World()
     world.released(INSTALLED)
-    assert world.kinds() == ["tag", "install"]
+    assert world.kinds() == ["tag", "install", "save-install", "commit"]
 
 
 def test_the_install_runs_at_the_top_with_its_command() -> None:
     world = World()
     world.released(INSTALLED)
-    assert world.steps[-1] == ("install", "make install", str(TOP))
+    assert world.steps[1] == ("install", "make install", str(TOP))
 
 
 def test_the_line_of_the_install_is_the_last() -> None:
@@ -127,7 +149,14 @@ def test_the_line_of_the_install_is_the_last() -> None:
 def test_the_install_runs_after_the_push_of_the_tag_under_the_push() -> None:
     world = World()
     world.released(INSTALLED_PUSHED)
-    assert world.kinds() == ["tag", "push-tag", "install"]
+    assert world.kinds() == [
+        "tag",
+        "push-tag",
+        "install",
+        "save-install",
+        "commit",
+        "push-main",
+    ]
 
 
 def test_a_failing_install_leaves_the_tag_and_its_lines() -> None:

@@ -20,30 +20,39 @@ seen_on = "fgraph 0.41.0 (main at 762fbcae), a release with no remote and delive
 
 [[tasks]]
 id = "T-1350"
-state = "backlog"
+state = "completed"
 title = "Add the release store -> the record reads and writes one install per tag in .fgraph/releases/TAG.toml"
 description = "Changes src/flowgraph/store/release_store.py (new: ReleaseStore, release_file, read_install, write_install, NO_RELEASES, NoReleaseStoreError), src/flowgraph/store/store.py (the releases field, a save_install closure that notes the journal, ReleaseStore(partial(read_install, record), save_install); 242 lines after), tests/store/test_release_store.py (new). Decided by B-0109#4; drafted by drafter sonnet-b0109 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/store/test_release_store.py"
 expected_output = "ReleaseStore (find_install(tag) -> str | None, save_install(tag, command)) in src/flowgraph/store/release_store.py, wired into Store as releases; a missing file reads None; a write round-trips a command with quotes; the write is journaled, so find_changed_files names releases/TAG.toml and restore_files puts it back; a store built without releases finds none and refuses a save with NoReleaseStoreError"
 created = 2026-12-09 22:21:50+00:00
+started = 2026-12-09 22:56:41+00:00
+completed = 2026-12-09 22:57:30+00:00
+commit = "640b0934d075ea25dc064455830c163747f8ccfc"
 
 [[tasks]]
 id = "T-1351"
-state = "backlog"
+state = "completed"
 title = "Change fgraph release -> a passed install is kept for its tag in .fgraph/releases/TAG.toml and committed"
 description = "Changes src/flowgraph/development/release_install.py (new: installed_at_release(tag, work_tree, run_step, store, record, config): install_said, then store.releases.save_install, then commit_written with MESSAGE \"note the install of TAG\", then the push under delivery.push), src/flowgraph/development/release.py (installed_at_release in place of install_said; its docstring: a release keeps the install once for its tag; 246 lines after), tests/development/release/test_release_install.py (the fake store gains releases and the fake work tree commit_files; test_the_install_runs_after_the_tag_is_made, test_the_install_runs_at_the_top_with_its_command, test_the_line_of_the_install_is_the_last and test_the_install_runs_after_the_push_of_the_tag_under_the_push keep their meaning, their step lists gaining the note's commit and push), tests/development/release/test_release_note.py (new: pass writes and commits, failure and unset write nothing, a refused push raises GitError), docs/reference.md (the [delivery] install paragraph near line 1531 and its example near 1547), docs/domain-model.md (the install bullet near lines 4596-4598). src/flowgraph/parser/command.py is not touched. Drafted by drafter sonnet-b0109 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/development/release/test_release_note.py tests/development/release/test_release_install.py"
 expected_output = "after a passing install, fgraph release writes .fgraph/releases/TAG.toml and commits it as \"fgraph: note the install of TAG\", pushing main under delivery.push (a refused push raises GitError saying the note is committed and main is not pushed); a failing or unset install writes nothing; docs/reference.md and docs/domain-model.md say so"
 created = 2026-12-09 22:21:52+00:00
+started = 2026-12-09 22:57:32+00:00
+completed = 2026-12-09 22:59:01+00:00
+commit = "7326b0d0688c9d3636f6a6579a16977af1b9a63f"
 
 [[tasks]]
 id = "T-1352"
-state = "backlog"
+state = "completed"
 title = "Change fgraph show -> installed reads yes for a work item whose first tag has an install kept"
 description = "Changes src/flowgraph/across/done_item.py (a FindInstall type; a releases parameter on _facts and done_of with a default that finds none; released = tag is not None and releases(tag) is not None), src/flowgraph/parser/views.py (passes store.releases.find_install, wrapped at 100 columns), tests/functional/test_show_release_install.py (new, after tests/functional/test_show_done.py: land with the install unset, set it, verify, release, show reads installed yes; an item landed after it stays no; unset stays off), docs/reference.md (near lines 97-105 and the Done example near 118), docs/domain-model.md (the show bullet near lines 4614-4615). The last Task of B-0109; make check before its commit. Drafted by drafter sonnet-b0109 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_show_release_install.py tests/status/test_show_done.py"
 expected_output = "fgraph show lists installed yes when the item holds the progress line of a landing or the first v* tag holding its commit has .fgraph/releases/TAG.toml; installed stays off with delivery.install unset; the steps 1-11 of B-0109 end with installed  yes; an item landed after the release and not held by it stays installed no"
 created = 2026-12-09 22:21:53+00:00
+started = 2026-12-09 22:59:03+00:00
+completed = 2026-12-09 23:04:20+00:00
+commit = "66806675f5ae349987c7b8baf8c1fda4f7d62dd1"
 
 [[knowledge]]
 kind = "finding"

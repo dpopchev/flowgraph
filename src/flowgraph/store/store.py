@@ -39,6 +39,13 @@ from flowgraph.spike import SPIKE
 from flowgraph.store.inbox import FindInbox, read_inbox
 from flowgraph.store.queue import LoadQueue, Queue, SaveQueue
 from flowgraph.store.queue_file import QUEUE, read_queue, write_queue
+from flowgraph.store.release_store import (
+    NO_RELEASES,
+    ReleaseStore,
+    read_install,
+    release_file,
+    write_install,
+)
 from flowgraph.store.term_store import NO_TERMS, TermStore
 from flowgraph.story import STORY
 from flowgraph.term import (
@@ -146,6 +153,7 @@ class Store:
     restore_files: RestoreFiles
     features: FeatureStore = NO_FEATURES
     terms: TermStore = NO_TERMS
+    releases: ReleaseStore = NO_RELEASES
     load_settings: LoadSettings = dict
     save_settings: SaveSettings = _take_no_settings
     load_written: LoadWorkItem | None = None
@@ -195,6 +203,11 @@ def open_files(record: Path, parse: Parse = tomllib.loads) -> Store:
         journal = noted(journal, term_file(record, name))
         delete_term(record, name)
 
+    def save_install(tag: str, command: str) -> None:
+        nonlocal journal
+        journal = noted(journal, release_file(record, tag))
+        write_install(record, tag, command)
+
     def save_settings(settings: Settings) -> None:
         nonlocal journal
         journal = noted(journal, record / CONFIG)
@@ -221,6 +234,7 @@ def open_files(record: Path, parse: Parse = tomllib.loads) -> Store:
         restore_files=lambda: restore(journal),
         features=features,
         terms=terms,
+        releases=ReleaseStore(partial(read_install, record, parse=parse), save_install),
         load_settings=partial(read_settings, record),
         save_settings=save_settings,
         holds_record=partial(holds_files, record),

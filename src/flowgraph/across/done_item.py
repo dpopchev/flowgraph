@@ -20,6 +20,9 @@ from flowgraph.work_item import WorkItemDetail
 # The steps of done of a work item, or None where it shows none.
 DoneOf = Callable[[WorkItemDetail], list[DoneStep] | None]
 
+# The install a release ran, by its tag; None when it kept none.
+FindInstall = Callable[[str], str | None]
+
 INSTALLED = "installed: "
 SPIKE = "Q-"
 CLOSED = ("completed", "removed")
@@ -67,10 +70,16 @@ def _from_git(work_tree: WorkTree | None, commit: str) -> tuple[bool, str | None
     return on_main, _first_tag(work_tree, commit), _on_remote(work_tree, commit)
 
 
-def _facts(detail: WorkItemDetail, config: Config, work_tree: WorkTree | None) -> DoneFacts:
-    """The facts of the work item: the record's, the configuration's, then what git says."""
+def _facts(
+    detail: WorkItemDetail, config: Config, work_tree: WorkTree | None, releases: FindInstall
+) -> DoneFacts:
+    """The facts of the work item: the record's, the configuration's, then what git says.
+
+    The install is noted by the progress line of a landing, or by the file of the first tag that
+    holds the commit.
+    """
     gate = config.development.gate
-    installed = any(line.task == "" and line.text.startswith(INSTALLED) for line in detail.progress)
+    noted = any(line.task == "" and line.text.startswith(INSTALLED) for line in detail.progress)
     on_main, tag, on_remote = _from_git(work_tree, detail.commit)
     return DoneFacts(
         commit=detail.commit,
@@ -85,14 +94,24 @@ def _facts(detail: WorkItemDetail, config: Config, work_tree: WorkTree | None) -
         push_on=config.delivery.push,
         on_remote=on_remote,
         install_on=isinstance(config.delivery.install, InstalledBy),
-        install_noted=installed,
+        install_noted=noted or (tag is not None and releases(tag) is not None),
     )
 
 
-def done_of(config: Config, open_git: OpenGit, record: Path) -> DoneOf:
-    """The steps of done of a work item read from the configuration, git and its own record."""
+def _finds_no_install(tag: str) -> None:
+    """The releases of a done_of built without them: no release kept an install."""
+    return None
+
+
+def done_of(
+    config: Config, open_git: OpenGit, record: Path, releases: FindInstall = _finds_no_install
+) -> DoneOf:
+    """The steps of done of a work item read from the configuration, git and its own record.
+
+    `releases` finds the install a release kept, by its tag; the default finds none.
+    """
 
     def of(detail: WorkItemDetail) -> list[DoneStep]:
-        return done_steps(_facts(detail, config, open_git(record)))
+        return done_steps(_facts(detail, config, open_git(record), releases))
 
     return of

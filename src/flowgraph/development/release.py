@@ -18,7 +18,9 @@ changes is committed, and the tag is made on that commit. A command that fails l
 and no tag. A tag made by a landing is not bumped.
 
 `[delivery] install`, when set, is run last, after the tag and its push
-(flowgraph.development.install); a command that fails undoes nothing.
+(flowgraph.development.install); a command that fails undoes nothing. A pass is kept once for
+the tag, as releases/TAG.toml, committed on main and pushed under the push
+(flowgraph.development.release_install).
 
 `[delivery] push` pushes the tag to the remote main tracks once it is made: a push that fails
 leaves the tag as it is, since a tag is never deleted. When the bump made a commit, main is
@@ -41,8 +43,8 @@ from flowgraph.development.bump import BumpError, Committed, bump_release, bump_
 from flowgraph.development.commit import OpenGit, ReleaseSteps, Said, WorkTree
 from flowgraph.development.gate import RunGate
 from flowgraph.development.git import GitError
-from flowgraph.development.install import install_said
 from flowgraph.development.on_main import check_on_main
+from flowgraph.development.release_install import installed_at_release
 from flowgraph.development.version import (
     Bump,
     Version,
@@ -180,7 +182,7 @@ def release_trunk(
     the tag, and its changes are committed: the tag is made on that commit, and main is pushed
     before it under the push when the bump made one. A bump refused is a ReleaseError, no tag.
     With `delivery.install` set, its command runs last, through run_step, after the tag and its
-    push: a failure leaves the tag, with the status 2 and a warning.
+    push: a failure leaves the tag, with the status 2 and a warning; a pass is kept for the tag.
     """
     work_tree = open_git(record)
     if work_tree is None:
@@ -203,7 +205,7 @@ def release_trunk(
     bumped = _bumped(work_tree, tag, config, run_step)
     sha = steps.make_tag(tag, f"release {tag}", MAIN)
     lines = f"{bumped}tagged {tag} at {sha}\n{_pushed_tag(steps, tag, sha, config)}"
-    installed = install_said(config.delivery.install, work_tree.path, run_step, "the tag stands")
+    installed = installed_at_release(tag, work_tree, run_step, store, record, config)
     return replace(installed, out=lines + installed.out)
 
 

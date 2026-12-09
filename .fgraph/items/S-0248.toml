@@ -1,0 +1,15 @@
+id = "S-0248"
+state = "backlog"
+title = "Raise the Bugs fgraph add files that hold the steps to reproduce them and what they were seen on from none to every one"
+description = "An add with either of --steps and --seen-on left out is refused, exit 2, naming the option; both are free text, never blank, and fgraph gives seen on no default. fgraph amend takes both; the tools add_bug and amend of fgraph mcp take both; the JSON of fgraph show and of fgraph brief hold both. A Bug filed before reads as today and prints neither line. docs/domain-model.md and docs/reference.md say it. Not in it: the Bug a no at fgraph verify files by itself, which is the Story that depends on this one."
+about = [
+    "bug",
+    "criterion",
+]
+complexity = "medium"
+created = 2026-12-09 12:46:47+00:00
+
+[criterion]
+given = "a record of fgraph with no Bug"
+when = "fgraph add bug --title T --observed O --expected E --steps \"fgraph init; fgraph show X-1\" --seen-on \"fgraph 0.37.0\", then fgraph show B-0001"
+then = "show prints the lines steps and seen on, with the texts given, beside observed and expected"

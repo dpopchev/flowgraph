@@ -20,13 +20,15 @@ seen_on = "fgraph 0.41.0 (main at 762fbcae), ruff of the flowgraph project; seen
 
 [[tasks]]
 id = "T-1361"
-state = "started"
+state = "completed"
 title = "Add the key development.lint -> read, listed and set by fgraph config, held from the tool config_set"
 description = "Changes src/flowgraph/record/config_file.py (lint: str | None = Field(default=None, pattern=r\"\\S\") after test_paths), src/flowgraph/record/config_key.py (DEVELOPMENT_LINT), src/flowgraph/record/config.py (re-export, build lint, a docstring sentence), src/flowgraph/record/__init__.py (export DEVELOPMENT_LINT), src/flowgraph/record/layers.py (Development.lint, kw_only, default None), src/flowgraph/record/config_text.py (its PURPOSE line), src/flowgraph/across/record_setting.py (its Key after test_paths), src/flowgraph/mcp/record.py (LINT in HeldKey and its docstring), tests/record/config/test_config_lint.py (new), tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/mcp/record/test_record_tools.py (the held keys), docs/reference.md (the two config show listings near lines 1715 and 1792, the key table near 1821, the held keys near 641), docs/domain-model.md (the key list near line 4068, the held keys near 1629), docs/agents.md (the held keys near line 69). Decided by B-0127#2 and B-0127#3; drafted by drafter sonnet-b0127 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/record/config/test_config_lint.py tests/across/test_show_config.py tests/functional/test_config_command.py tests/mcp/record/test_record_tools.py"
 expected_output = "fgraph config show lists development.lint = none after development.test_paths; a file that writes lint = \"ruff check\" reads Config.development.lint == \"ruff check\"; a blank value is refused, it takes a command line; the tool config_set of fgraph mcp refuses the key as held"
 created = 2026-12-09 23:38:14+00:00
 started = 2026-12-09 23:40:43+00:00
+completed = 2026-12-09 23:42:13+00:00
+commit = "964e0b9dcc26098e737b792b09a54fa6707628df"
 
 [[tasks]]
 id = "T-1362"

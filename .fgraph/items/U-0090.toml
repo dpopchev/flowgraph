@@ -70,12 +70,13 @@ commit = "c19bdd2db38eeec2b8ae092a87a9a259e210348b"
 
 [[tasks]]
 id = "T-1262"
-state = "backlog"
+state = "started"
 title = "Convert the 19 read-side test modules from the real git to the fake git -> none starts a git process"
 description = "Files: tests/functional/test_status_start_now.py, tests/functional/test_status_limits_started.py, tests/functional/test_status_no_start_mark.py, tests/functional/test_status_worktree.py, tests/functional/test_show_done.py, tests/functional/test_show_worktree.py, tests/functional/test_brief_not_named.py, tests/functional/test_brief_not_named_checkout.py, tests/functional/test_brief_not_named_done.py, tests/functional/test_brief_commit_agree.py, tests/functional/test_scope_path.py, tests/functional/test_term_worktree.py, tests/functional/test_goal.py, tests/functional/test_goal_planned.py, tests/functional/test_goal_several.py, tests/functional/test_planned_complexity.py, tests/functional/test_about_file_refused.py, tests/functional/test_about_json.py, tests/functional/test_about_file.py, and tests/functional/fake_git.py (holds_in by the fake's ancestry, tracking_ref, branch_files, touched_path scripted). About 149 tests, 103 s serial; git is setup in most. Facts that leave (draft): real ancestry behind \"merged yes\" (test_show_done), which commit git says touched a file, renames included (test_about_json, test_about_file: proved by tests/development/commit/test_touched_path.py). S-0227 changes neither test_about_json.py nor test_about_file.py (its session, 2026-12-09)."
 check = "d=$(mktemp -d) && printf \"#!/bin/sh\\ntouch %s/started\\nexit 1\\n\" \"$d\" > \"$d/git\" && chmod +x \"$d/git\" && PATH=\"$d:$PATH\" uv run pytest -q -p no:cacheprovider tests/functional/test_status_start_now.py tests/functional/test_status_limits_started.py tests/functional/test_status_no_start_mark.py tests/functional/test_status_worktree.py tests/functional/test_show_done.py tests/functional/test_show_worktree.py tests/functional/test_brief_not_named.py tests/functional/test_brief_not_named_checkout.py tests/functional/test_brief_not_named_done.py tests/functional/test_brief_commit_agree.py tests/functional/test_scope_path.py tests/functional/test_term_worktree.py tests/functional/test_goal.py tests/functional/test_goal_planned.py tests/functional/test_goal_several.py tests/functional/test_planned_complexity.py tests/functional/test_about_file_refused.py tests/functional/test_about_json.py tests/functional/test_about_file.py && test ! -e \"$d/started\""
 expected_output = "the 19 modules pass on the fake, with a git that fails on PATH and none started"
 created = 2026-12-09 05:33:19+00:00
+started = 2026-12-09 08:31:36+00:00
 
 [[tasks]]
 id = "T-1263"

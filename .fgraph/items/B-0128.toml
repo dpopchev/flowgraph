@@ -14,6 +14,11 @@ agent = "haiku-b0128"
 commit = "5b3d6a6d"
 amends = "U-0090"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0128 on 2026-12-09 in the checkout of main at 5b3d6a6d: a git shim first on PATH logging $PYTEST_CURRENT_TEST per start, proved not blind on tests/functional/test_commit_deletions.py (7 passed, 7 git calls logged). make test exited 0, 7855 passed in 131.20s, 6370 git starts. Modules starting git: 17 adapter modules of tests/development; the kept tests of test_record_merges, test_commit_deletions, test_sync (the stash test), test_land_conflict_named (the MERGE_HEAD test) and tests/test_conftest_ceiling.py with its inner test_sample.py (B-0128 decision); the five PROCESS_TESTS of tests/conftest.py. Outside the list: none. tests/functional/test_about_new_path.py and tests/functional/test_about_several.py: 0 starts. Kept: /tmp/claude-1000/s/487986181063/scratchpad/run-b0128/git.log."
+on = 2026-12-09 12:48:12+00:00
+
 [criterion]
 observed = "Run by runner sonnet-u0090 on 2026-12-09 in the checkout of main at ac6e8177: make test with a git shim first on PATH logging $PYTEST_CURRENT_TEST per start. make test exited 0, 7848 passed; 13542 git starts from 50 test files. Allowed and seen: the adapter tests/development/git/test_sync_git.py; the kept tests of test_commit_deletions (7), test_record_merges (8), test_sync::test_a_refused_sync_leaves_the_stash_empty and test_land_conflict_named::test_main_holds_no_merge_held; the modules that start fgraph as a process, left to U-0091 (test_mcp_* and six others, tests/status/watch/test_pipe.py). Not allowed by the Then and still starting git: tests/functional/test_about_new_path.py (56 starts, fgraph_on_git on the real git; new in B-0100, landed after U-0090 was drafted) and tests/functional/test_about_several.py (18 starts, fgraph_on_git), neither among the modules U-0090 converted; also tests/test_conftest_ceiling.py (2, git as a subprocess on purpose) and a test_sample.py outside tests/ (3), not classed. None of the 99 converted modules starts git. Kept: /tmp/claude-1000/s/487986181063/scratchpad/run-u0090/git.log."
 expected = "every test passes, and git is started only by the tests of the git adapters, the tests a fake cannot serve and the tests that start fgraph as a process"

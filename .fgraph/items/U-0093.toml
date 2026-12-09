@@ -10,9 +10,9 @@ created = 2026-12-09 12:34:39+00:00
 filed_during = "U-0091"
 
 [criterion]
-given = "the checkout of main, where test_mcp_claim, test_mcp_commit and test_mcp_moves of tests/functional each declare the same in-process Session (served, send, request, call, close) over mcp_session"
+given = "the checkout of main, where test_mcp_claim, test_mcp_commit and test_mcp_moves of tests/functional each declare an in-process Session with the same methods (served, send, request, call, close) over mcp_session, the claim module serving a FakeGit on its checkout and the other two a Project with its effects"
 when = "make test runs"
-then = "every test passes, and the three modules use one Session the command helpers of tests/functional give"
+then = "every test passes, and the three modules use one Session the command helpers of tests/functional give, which takes how its project is served"
 
 [[knowledge]]
 kind = "finding"

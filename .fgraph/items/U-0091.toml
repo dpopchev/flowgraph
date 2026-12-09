@@ -78,13 +78,15 @@ commit = "dd74c5d0558790de2691ede258dae7e12453b0ed"
 
 [[tasks]]
 id = "T-1268"
-state = "started"
+state = "completed"
 title = "Convert the four adds at one time to threads and the in-process starts to the fake git -> only the race of two starts as processes starts fgraph"
 description = "Files: tests/functional/test_writes_at_one_time.py (threads: the lock is fcntl.flock on the record directory, per open file description, so threads that each open it contend as processes do), tests/functional/test_starts_at_one_time.py (its in-process tests on the fake git of tests/functional/fake_git.py; its class TestTwoStartsAtOneTimeAsProcesses unchanged, on real git). After T-1267, whose list lets that class start fgraph. test_writes_at_one_time failed under load in two clones (B-0124): say whether the threads still show it."
 check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_starts_at_one_time.py tests/functional/test_writes_at_one_time.py"
 expected_output = "tests/functional/test_writes_at_one_time.py runs its concurrent adds as threads calling run() with the real lock of the record; the in-process tests of tests/functional/test_starts_at_one_time.py run on the fake git; its class of two starts as processes on real git stays, the one race kept (U-0091#2); both modules pass under FGRAPH_NO_PROCESS"
 created = 2026-12-09 05:34:03+00:00
 started = 2026-12-09 12:26:34+00:00
+completed = 2026-12-09 12:28:57+00:00
+commit = "c1c2b1ef49f2e9a4d287e8f099c27087f7b53aa5"
 
 [[tasks]]
 id = "T-1269"

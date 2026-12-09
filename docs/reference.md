@@ -191,8 +191,8 @@ fgraph about src/gate.py
 A line of knowledge names the files it governs, with `--governs PATH` once per
 file, on `fgraph note`. The path is kept as written from the top of the git work
 tree, or as given outside one, and is not checked against the disk: a governed
-file may be renamed or not yet written. `fgraph about` of the path lists the lines
-that govern it first, under `Governed by`, newest first, each with its kind, its
+file may be renamed or not yet written. `fgraph about` of the path lists the live
+lines that are not open and govern it first, under `Governed by`, newest first, each with its kind, its
 date, its ref, its text and its mark, then the items whose commits touched it.
 `fgraph knowledge` and `fgraph show` list such a line as any other, and each line ends with the files it governs, as `(governs src/gate.py)`.
 A path that no file on the disk and no id or term answers to is read as a path
@@ -282,8 +282,8 @@ fgraph about S-0001#1 --through
 ```
 
 Of the path of a file, `fgraph about FILE --through` lists the rules that hold for a file:
-under `Governed by` the live lines that govern it, those no later line supersedes,
-newest first, as `fgraph brief` lists them, and under `Terms` every term those lines
+under `Governed by` the live lines that govern it, those no later line supersedes
+and no open line (a line of no mark stays), newest first, as `fgraph brief` lists them, and under `Terms` every term those lines
 are about, then every term those are a kind of or part of, to any depth, nearest
 first, each with its meaning and its edge, `(S-0001#2 about gate)` or
 `(gate part of lane)`. The walk goes up, where `fgraph about` of a term walks down to

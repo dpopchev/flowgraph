@@ -16,7 +16,7 @@ CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 GOVERNS = ("--governs", "src/a.py")
 RECORD = (
     ["add", "story", "s one", *CRITERION],
-    ["add", "task", "edit a", "--parent", "S-0001", "--output", "a.py changed"],
+    ["add", "task", "edit a", "--parent", "S-0001", "--output", "changed: src/a.py"],
     ["note", "S-0001", "--finding", "OPENLINE rule?", "--mark", "open", *GOVERNS],
     ["note", "S-0001", "--decision", "STANDINGLINE rule", "--mark", "standing", *GOVERNS],
     ["note", "S-0001", "--decision", "OLDLINE rule", "--mark", "standing", *GOVERNS],
@@ -52,3 +52,7 @@ def test_about_file_through_lists_the_live_standing_lines_alone(record: Path) ->
 
 def test_about_file_lists_the_live_standing_lines_alone(record: Path) -> None:
     assert governed_by(fgraph(["about", "src/a.py"], record).out) == LIVE
+
+
+def test_brief_lists_the_live_standing_lines_alone(record: Path) -> None:
+    assert fgraph(["brief", "S-0001"], record).out.partition("Governed by\n")[2] == LIVE

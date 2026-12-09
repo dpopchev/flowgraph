@@ -2,7 +2,8 @@
 
 from pathlib import Path
 
-from flowgraph.across.knowledge_list import collected, live_entries, newest_first
+from flowgraph.across.knowledge_list import collected, newest_first
+from flowgraph.across.knowledge_settled import settled
 from flowgraph.across.knowledge_supersede import superseded_rows
 from flowgraph.across.relation_depends import bucketed
 from flowgraph.brief.document import JSON, brief_json, chosen_brief_format
@@ -71,7 +72,7 @@ def brief_of(item: str, store: Store, record: Path, open_git: OpenGit) -> Brief:
     item_id = parse_work_item_id_of_any_kind(item)
     detail = bucketed(store.find_work_item_detail(item_id), store)
     feature, feature_about = _feature_of(detail.parent, store) if detail.parent else (None, [])
-    governed = tuple(governing(newest_first(live_entries(collected(store)), None), detail.tasks))
+    governed = tuple(governing(newest_first(settled(collected(store)), None), detail.tasks))
     names = dict.fromkeys(
         [*detail.about, *feature_about, *(name for entry in governed for name in entry.about)]
     )

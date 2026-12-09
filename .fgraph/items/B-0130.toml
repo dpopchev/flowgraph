@@ -1,5 +1,5 @@
 id = "B-0130"
-state = "started"
+state = "completed"
 title = "Cut the refusals of fgraph config set development.test_paths with a blank value that say it takes a command line from every one to none"
 about = [
     "configuration",
@@ -7,7 +7,9 @@ about = [
 complexity = "low"
 created = 2026-12-09 12:56:34+00:00
 started = 2026-12-09 13:29:03+00:00
+completed = 2026-12-09 13:36:29+00:00
 agent = "haiku-b0130"
+commit = "47071871"
 depends_on = [
     "B-0122",
 ]

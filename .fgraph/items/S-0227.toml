@@ -50,6 +50,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/about/test_about_text.py::te
 expected_output = "changed: governed_text of src/flowgraph/across/knowledge_governed.py prints `kind  day  REF  text  (mark)`, the item id where a line has no ref; the docs examples and the tests below expect it"
 created = 2026-12-09 05:09:05+00:00
 
+[[tasks]]
+id = "T-1248"
+state = "backlog"
+title = "Add the ref and mark to the Feature lines of the text of fgraph brief -> each knowledge line of the Feature is printed by line_text"
+description = "Files: src/flowgraph/brief/text.py, tests/brief/test_text.py (the FEATURE row gets mark standing; the expected text of test_the_feature_lists_its_id_bucket_title_description_and_knowledge), tests/functional/test_brief.py (test_it_lists_the_knowledge_of_the_feature). Guide: the Task 5 hunks of /tmp/claude-1000/s/775978727657/scratchpad/s0227-run/s0227.diff. Red in the drafter's clone: 2 failed. Out of bounds: superseded_by of a Feature line (B-0121), every other file."
+check = "uv run pytest -q -p no:cacheprovider tests/brief/test_text.py::test_the_feature_lists_its_id_bucket_title_description_and_knowledge tests/functional/test_brief.py::TestTheBriefAsText::test_it_lists_the_knowledge_of_the_feature && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
+expected_output = "changed: src/flowgraph/brief/text.py prints the Feature's knowledge lines with line_text; tests/brief/test_text.py and tests/functional/test_brief.py expect the ref and the mark"
+created = 2026-12-09 05:09:52+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Unknowns of the inbox note 2026-12-07-claude-refs-in-every-knowledge-answer.md, as its sender wrote them:  - where the ref stands in the text lines of `brief` and `show`. Not decided. - which command reads a ref back: `show REF`, `about REF` without `--through`, or both. Not decided. "

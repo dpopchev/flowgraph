@@ -53,16 +53,13 @@ commit = "dd4382ff5d8d82f7a65ef214e052db422d257029"
 
 [[tasks]]
 id = "T-1292"
-state = "blocked"
+state = "started"
 title = "Add the functional criterion -> fgraph start T-nnnn commits fgraph: start, fgraph commit keeps the type its caller gives"
 description = "Files: tests/functional/test_record_commit_type.py (new), driven as tests/functional/test_commit_writes.py does, on tests/functional/fake_git.py (F-0047#1: every effect injected, never the real git). Last Task of S-0247."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_record_commit_type.py"
 expected_output = "a functional test of the criterion on the fake git: in the worktree of a started work item, fgraph start T-0001 makes a commit whose subject is \"fgraph: start T-0001 of S-0001 in the record\"; fgraph commit T-0001 --message \"feat: work\" keeps the subject \"feat: work\" with the ids of its Task; the merge of fgraph land is covered by tests/functional/test_land_merge.py (T-1289)"
 created = 2026-12-09 13:03:26+00:00
 started = 2026-12-09 13:38:03+00:00
-since = 2026-12-09 13:41:28+00:00
-reason = "make check exits 0 only with 2 docstring re-wraps (E501 introduced by T-1288 in src/flowgraph/development/commit.py module docstring and src/flowgraph/command/land_install.py docstring) that the brief of T-1292 does not name; fgraph commit refuses them. Also uncommitted and left in place: tests/functional/test_commit_writes.py (E501 line 58, from T-1289's sed), tests/functional/test_land_merge.py (T-1289's expected subject, owned by T-1292 for fgraph), tests/functional/test_record_commit_type.py (new, passes). Needs the brief of T-1292 to name the two src files."
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1300"

@@ -22,13 +22,14 @@ seen_on = "fgraph 0.41.0 (main at 762fbcae); seen again twice on 2026-12-09 by s
 
 [[tasks]]
 id = "T-1322"
-state = "backlog"
+state = "started"
 title = "Add the functional test tests/functional/test_superseded_lines_listed.py -> brief and about of B-0121 fail under a strict mark of the criterion"
 description = "Changes tests/functional/test_superseded_lines_listed.py (new) only. A guard: its output is a file under tests/ alone (B-0134#3). Its check passes when the 6 cases run and fail against the unchanged source (exit 1 under --runxfail); exit 4 or 5 while the file is missing or empty. Drafted by drafter sonnet-b0121 on 2026-12-09: 6 failed without the source change, 6 passed with it, in a plain clone."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_superseded_lines_listed.py --runxfail; test $? -eq 1"
 guard = true
 expected_output = "tests/functional/test_superseded_lines_listed.py holds 6 cases under the module mark pytest.mark.xfail(strict=True, reason=\"B-0121\"), run through runs(...) of tests/functional/command.py on a record of: add feature feat --criterion c1; add story \"s one\" --parent F-0001 --realizes 1 --given a --when b --then c; for F-0001 then S-0001: note ID --finding OLDFIND, note ID --finding NEWFIND --supersedes ID#1. Cases: brief S-0001 text holds \"OLDFIND  (superseded by F-0001#2)\"; brief S-0001 --format json has feature.knowledge[0].superseded_by == [\"F-0001#2\"]; about S-0001 and about F-0001 text hold \"OLDFIND  (superseded by\"; about S-0001 and F-0001 --format json have knowledge[0].superseded_by == [\"ID#2\"]"
 created = 2026-12-09 20:25:54+00:00
+started = 2026-12-09 20:26:40+00:00
 
 [[tasks]]
 id = "T-1323"

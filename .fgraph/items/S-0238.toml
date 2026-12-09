@@ -10,7 +10,7 @@ created = 2026-12-08 18:18:09+00:00
 [criterion]
 given = "a runner of a criterion whose When is a session, which needs a throwaway record with items landed and verified, open findings on named items and the development on or off"
 when = "it runs one command that names that state"
-then = "a throwaway record in that state is there"
+then = "fgraph status of that record lists the named items completed and verified, fgraph knowledge lists the named open findings, and fgraph config show reads the development as named, with nothing written outside that record"
 
 [[knowledge]]
 kind = "finding"

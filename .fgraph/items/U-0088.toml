@@ -54,6 +54,15 @@ since = 2026-12-09 05:55:16+00:00
 reason = "make check fails at `lines` (MAX_LINES 250): src/flowgraph/development/commit.py is 280 lines, was 245 on main. T-1252 alone (3 fields, imports, bindings) already takes it to ~256, so even T-1252 broke the gate; its check never runs `lines`. The docstring of each of the 25 fields cannot fit in the 250 even at one line each (about 262). A fix needs a file the brief does not name: move WorkTree and OpenGit (or open_git) from commit.py into a new module, re-exported from commit.py. lint, pyright and the tests pass (7820 passed in 574 s). Work is uncommitted in the worktree (commit.py, steps.py, tests/development/commit/test_port_expectations.py, 38 passed); T-1252 commit 4aa121f9 and T-1253 are committed but the commit.py part of T-1252 was left out of its commit (diff kept in the scratchpad)."
 waiting_on = "coordinator"
 
+[[tasks]]
+id = "T-1272"
+state = "backlog"
+title = "Move WorkTree, OpenGit and open_git to src/flowgraph/development/work_tree.py -> every module of src is at most 250 lines and commit.py re-exports them"
+description = "Files: src/flowgraph/development/work_tree.py (new), src/flowgraph/development/commit.py (loses the three, re-exports them; keeps Said, kept_in, commit_written and the rest). It commits the part of T-1252 its commit 4aa121f9 left out (B-0125): the WorkTree fields tracked_changes, holds_branch, merge_branch and their open_git bindings, diff in /tmp/claude-1000/s/720943615259/scratchpad/commit-t1252.diff; without them the branch does not run alone. A move with no change of behavior: lint, pyright and the suite stay green. The docstrings of T-1254 move with the fields, but are committed by T-1254. Before T-1254, which waits on it. If tests/development/commit/test_port_expectations.py (T-1254) parses commit.py by path, T-1254 points it at work_tree.py."
+check = "uv run python -c \"from flowgraph.development.work_tree import OpenGit, WorkTree, open_git; from flowgraph.development import commit; assert commit.WorkTree is WorkTree and commit.open_git is open_git\" && make lines"
+expected_output = "src/flowgraph/development/work_tree.py holds WorkTree, OpenGit and open_git, with the three sync fields of T-1252 and their bindings; src/flowgraph/development/commit.py imports and re-exports them, so every importer stays as it is; make lines passes"
+created = 2026-12-09 06:00:17+00:00
+
 [[progress]]
 text = "red: exit 1"
 noted = 2026-12-09 05:35:43+00:00

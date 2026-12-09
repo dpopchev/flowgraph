@@ -1,0 +1,14 @@
+id = "B-0139"
+state = "backlog"
+title = "Cut the time fgraph about PATH takes on the record of flowgraph from over 100 seconds to under 10"
+about = [
+    "record",
+]
+created = 2026-12-09 22:04:14+00:00
+filed_during = "S-0233"
+
+[criterion]
+observed = "fgraph about of a file of src/ takes over 100 seconds on the record of flowgraph (270 completed work items): file_links of src/flowgraph/about/file.py runs one git read, changed_files, for each commit of each completed work item and Task"
+expected = "fgraph about PATH answers in under 10 seconds on that record, listing the same touched_by"
+steps = "1. in the checkout of flowgraph: time uv run fgraph about src/flowgraph/about/view.py"
+seen_on = "fgraph 0.42.0, main near d136bd72; read and timed by drafter sonnet-s0233 on 2026-12-10, once, not reproduced by the coordinator"

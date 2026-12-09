@@ -30,16 +30,14 @@ commit = "c350a54beec36b924b1394b4ab7a4c7c1b7cc11c"
 
 [[tasks]]
 id = "T-1245"
-state = "blocked"
+state = "removed"
 title = "Add the ref to the knowledge lines of the text of fgraph show -> each line reads kind, day, ref, text, then mark, about, governs and superseded by"
 description = "Files: src/flowgraph/status/show.py (_knowledge_lines(item, knowledge) uses line_text then superseded_text; the docstring of show_text); the expected text (the ref inserted after the day) of tests/status/test_show_knowledge.py, tests/status/test_show_progress.py, tests/functional/test_amend_started.py (the KNOWLEDGE constant becomes a template filled with S-0001#1 and F-0001#1), tests/functional/test_amend_started_task.py, tests/functional/test_dates_utc.py, tests/functional/test_note_about_worktree.py, tests/functional/test_note_feature.py, tests/functional/test_note_finding.py, tests/functional/test_note_kinds.py, tests/functional/test_note_mark.py, tests/functional/test_note_progress.py, tests/functional/test_note_progress_mark.py, tests/functional/test_note_supersedes.py (the constant FIRST_SUPERSEDED), tests/functional/test_note_supersedes_worktree.py, tests/functional/test_about_items.py, tests/functional/test_governs_file.py (the show test alone). The brief's own lines follow, through show_text. Guide: the Task 2 hunks of /tmp/claude-1000/s/775978727657/scratchpad/s0227-run/s0227.diff. Red on main: 41 failed, 107 passed. Out of bounds: every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/status/test_show_knowledge.py tests/status/test_show_progress.py tests/functional/test_amend_started.py tests/functional/test_amend_started_task.py tests/functional/test_dates_utc.py tests/functional/test_note_about_worktree.py tests/functional/test_note_feature.py tests/functional/test_note_finding.py tests/functional/test_note_kinds.py tests/functional/test_note_mark.py tests/functional/test_note_progress.py tests/functional/test_note_progress_mark.py tests/functional/test_note_supersedes.py tests/functional/test_note_supersedes_worktree.py tests/functional/test_about_items.py \"tests/functional/test_governs_file.py::TestAFileGovernedFromADirectoryBelowTheTop::test_show_lists_the_line_with_the_path_from_the_top\" && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "changed: src/flowgraph/status/show.py builds each knowledge line with line_text then superseded_text, and the expected text of the tests below holds the ref after the day"
 created = 2026-12-09 05:07:39+00:00
-started = 2026-12-09 05:22:57+00:00
-since = 2026-12-09 05:33:41+00:00
-reason = "complete refused: the check exits 0 at the parent (5d74381a^) of its first work commit 5d74381a, because the Task edits the expected text of existing tests and the src in one commit, so the parent holds old tests with old src and is green. Work is done and green at 5d74381a (148 passed, ruff, pyright). Tasks 1246-1250 edit existing tests the same way and would be refused alike. Coordinator: decide (a guard, a tests-only uncited commit before the src commit, or complete past the proof)."
-waiting_on = "coordinator"
+removed = 2026-12-09 05:38:25+00:00
+reason = "On 2026-12-09 the developer picked replace: its check passed before any work, so fgraph complete refused it (B-0122), and a blocked Task's check cannot be amended; its work stays at 5d74381a and a replacement Task names a new test in its check."
 
 [[tasks]]
 id = "T-1246"

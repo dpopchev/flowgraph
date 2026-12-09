@@ -78,12 +78,13 @@ commit = "501854668a883355c905c80c9c0e745045553e71"
 
 [[tasks]]
 id = "T-1299"
-state = "backlog"
+state = "started"
 title = "Say --steps, --seen-on and the Bug filed before in docs/domain-model.md and docs/reference.md -> both documents describe a Bug that holds its steps and what it was seen on"
 description = "Files: docs/domain-model.md (near lines 83 and 126, what a Bug carries and its fields; 760, the options a Feature refuses; 909, the Bug of a no at verify; 1129 and 1412, the JSON criterion of eight parts becomes ten; 3195, the file of a Bug with its two keys more; 3231 and 3237, the forms Defect and Reproduced and the parts of amend; 4993, the row of a Bug with input, steps, technical drops steps from the refused keys), docs/reference.md (near line 1119, the example of add bug, which needs both options; 2718 to 2737, the section of a Bug: the examples of add and show, amend, the Bug filed before, the Bug of a no at verify; 3699, the options a Feature refuses). Run make check before the commit. Red on main before the work: grep exit 1; whole suite in the drafter's clone after it: 7881 passed. Last Task of S-0248. Out of bounds: every other file."
 check = "grep -q -e '--seen-on' docs/reference.md && grep -q -e '--seen-on' docs/domain-model.md && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "changed: docs/domain-model.md and docs/reference.md name the two options, the two keys of the file of a Bug, the forms Defect and Reproduced, the two lines of fgraph show, the ten parts of the JSON criterion, the rule of fgraph amend, and that the Bug a no at fgraph verify files holds neither until S-0249"
 created = 2026-12-09 13:29:54+00:00
+started = 2026-12-09 14:12:40+00:00
 
 [[knowledge]]
 kind = "decision"

@@ -1,21 +1,17 @@
 """The criterion of S-0157: an agent session lists the tool status of fgraph and calls it.
 
-Run end to end as a real process, `fgraph mcp`, given on its stdin the messages Claude Code 2.1.331
-sent on 2026-11-25, in that order and shapes, and then closed.
+Run end to end in process through `serve_lines`, as `fgraph mcp` serves it, given on its stdin the
+messages Claude Code 2.1.331 sent on 2026-11-25, in that order and shapes, and then closed.
 """
 
 import json
-import os
-import subprocess
-import sys
 from collections.abc import Sequence
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from tests.functional.command import Outcome
+from tests.functional.command import Outcome, fgraph, mcp_session
 
 pytestmark = pytest.mark.functional
 
@@ -26,44 +22,11 @@ ADD_STORY = [
 ]
 
 
-def environment(base: Path) -> dict[str, str]:
-    """The environment of every run: no git configuration of the developer is read."""
-    empty = base / "gitconfig"
-    empty.write_text("")
-    return {**os.environ, "GIT_CONFIG_GLOBAL": str(empty), "GIT_CONFIG_NOSYSTEM": "1"}
-
-
-def cli(record: Path, environ: dict[str, str], *argv: str) -> Outcome:
-    """Run fgraph as a process in the record, with that environment."""
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", *argv],
-        cwd=record,
-        env=environ,
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    return Outcome(done.returncode, done.stdout, done.stderr)
-
-
-@dataclass(frozen=True)
-class Record:
-    """A directory holding a record, and the environment fgraph is run with there."""
-
-    path: Path
-    environ: dict[str, str]
-
-    def cli(self, *argv: str) -> Outcome:
-        return cli(self.path, self.environ, *argv)
-
-
 @pytest.fixture(scope="module")
-def record(tmp_path_factory: pytest.TempPathFactory) -> Record:
+def record(tmp_path_factory: pytest.TempPathFactory) -> Path:
     path = tmp_path_factory.mktemp("project")
-    (path / ".fgraph").mkdir()
-    made = Record(path, environment(tmp_path_factory.mktemp("environment")))
-    assert made.cli(*ADD_STORY).status == 0
-    return made
+    assert fgraph(ADD_STORY, path).status == 0
+    return path
 
 
 def messages(record: Path) -> str:
@@ -93,17 +56,8 @@ def messages(record: Path) -> str:
 
 
 @pytest.fixture(scope="module")
-def session(record: Record) -> Outcome:
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", "mcp"],
-        cwd=record.path,
-        env=record.environ,
-        input=messages(record.path),
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    return Outcome(done.returncode, done.stdout, done.stderr)
+def session(record: Path) -> Outcome:
+    return mcp_session(messages(record), record)
 
 
 def parsed(line: str) -> dict[str, Any]:
@@ -130,12 +84,12 @@ def status_tool(session: Outcome) -> dict[str, Any]:
     return next(tool for tool in result(session, 1).get("tools", []) if tool["name"] == "status")
 
 
-def test_the_status_of_the_record_exits_with_zero(record: Record) -> None:
-    assert record.cli("status", "--format", "json").status == 0
+def test_the_status_of_the_record_exits_with_zero(record: Path) -> None:
+    assert fgraph(["status", "--format", "json"], record).status == 0
 
 
-def test_the_status_of_the_record_holds_buckets(record: Record) -> None:
-    assert "buckets" in json.loads(record.cli("status", "--format", "json").out)
+def test_the_status_of_the_record_holds_buckets(record: Path) -> None:
+    assert "buckets" in json.loads(fgraph(["status", "--format", "json"], record).out)
 
 
 def test_server_discover_is_answered_not_found(session: Outcome) -> None:
@@ -169,8 +123,8 @@ def test_the_tool_status_requires_directory(session: Outcome) -> None:
     assert status_tool(session)["inputSchema"]["required"] == ["directory"]
 
 
-def test_the_call_gives_what_status_prints(session: Outcome, record: Record) -> None:
-    text = record.cli("status", "--format", "json", "--short").out
+def test_the_call_gives_what_status_prints(session: Outcome, record: Path) -> None:
+    text = fgraph(["status", "--format", "json", "--short"], record).out
     assert result(session, 2).get("content") == [{"type": "text", "text": text}]
 
 

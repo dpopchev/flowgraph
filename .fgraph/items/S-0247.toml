@@ -12,6 +12,15 @@ given = "a repository on fgraph, where every commit fgraph makes of its own reco
 when = "a command of fgraph makes a commit that changes only files under .fgraph/, as fgraph start T-0369 in the worktree of a work item"
 then = "the subject of that commit is typed fgraph and is otherwise unchanged, \"fgraph: start T-0369 of B-0129 in the record\", while the commit of a Task through fgraph commit and the merge of fgraph land keep the type and the message their caller gives"
 
+[[tasks]]
+id = "T-1288"
+state = "backlog"
+title = "Type the record commit in commit_written -> fgraph: when every file it commits is under the record folder"
+description = "Files: src/flowgraph/development/commit.py (the rewrite before work_tree.commit_files at line 102 in commit_written, a pure function of the message, the files and the record folder; its module docstring), src/flowgraph/command/land_install.py (docstring at line 4), tests/development/commit/test_record_subject.py (new: the pure function and commit_written on a fake WorkTree, a record-only commit typed fgraph, one with a file outside the record typed chore), tests/development/commit/test_commit_written.py, tests/development/commit/test_commit_written_also.py, tests/development/land/test_land_install.py, tests/command/test_land.py, tests/command/test_land_tag.py, tests/parser/test_init_record.py (their expected subjects, seen failing in the draft of sonnet-s0247). The builders of the subject (MESSAGE of src/flowgraph/item/commands.py:50, src/flowgraph/parser/init.py:40, src/flowgraph/across/record_setting.py:184 and 214, src/flowgraph/command/land_install.py:40) stay chore: the rule is by the files, never a list of subcommands. The functional tests fail after this Task until T2 rewrites them (the plan of 4 Tasks agreed by the developer, go-4, 2026-12-09)."
+check = "uv run pytest -q -p no:cacheprovider tests/development/commit/test_record_subject.py"
+expected_output = "a commit made through commit_written whose files are all under the record folder (record.resolve().relative_to(top), not a hardcoded .fgraph/) has its subject \"chore: X\" written \"fgraph: X\"; any other subject, and a commit with a file outside the record, is left as given; bump_message (src/flowgraph/development/bump.py) and the merge of sync (src/flowgraph/development/sync.py) are unchanged and keep chore"
+created = 2026-12-09 13:02:55+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Assumed by its sender, the session of ~/.claude, on the word of the developer of 2026-12-09 (an assumption to proceed on), not checked: a commit linter of a repository on fgraph is configured to allow the type fgraph, and fgraph does not work around one that refuses it. Checked when S-0247 is drafted, for this repository and for fgraph itself, both the coordinator's questions and not the sender's: whether the gate or a hook of a repository on fgraph holds a list of commit types, and whether a module, a test or a hook reads the word chore to tell a commit of the record from a commit of the work."

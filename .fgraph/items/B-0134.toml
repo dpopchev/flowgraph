@@ -42,16 +42,14 @@ commit = "d8b7bd1bd8e9d3dc93b4cec3f07da1d2ec7ffb78"
 
 [[tasks]]
 id = "T-1306"
-state = "blocked"
+state = "removed"
 title = "Replace the functional test of a plain-git commit in tests/functional/test_complete_red_proof.py -> fgraph complete exits 2 at a commit not citing the Task whose check held, 0 where it failed"
 description = "Changes tests/functional/test_complete_red_proof.py only: test_a_work_commit_citing_no_task_runs_no_red_proof, which fails after T2, is replaced by the two plain_git tests of the same set-up, and the module docstring (\"Before is the parent of the first commit on the branch whose subject cites the Task\") gains the fallback."
 check = "uv run pytest -q tests/functional/test_complete_red_proof.py -k plain_git"
 expected_output = "tests/functional/test_complete_red_proof.py holds test_a_plain_git_commit_whose_check_held_is_refused (exit 2 and the refusal line) and test_a_plain_git_commit_whose_check_failed_completes (check test -f work.txt, exit 0) in place of test_a_work_commit_citing_no_task_runs_no_red_proof; its module docstring says before is the parent of the commit given when no commit cites the Task"
 created = 2026-12-09 15:05:02+00:00
-started = 2026-12-09 15:54:21+00:00
-since = 2026-12-09 15:55:21+00:00
-reason = "Committed at 646016ce but fgraph complete refuses: its check (-k plain_git) exits 0 at the parent of the commit because T-1305's fix is already in and the test files are taken from the commit given. It needs --guard (remove and re-add) or a reordered Task. Also: command.py of T-1304 fails ruff E501 x3 and ruff format (fix in /tmp/claude-1000/s/204969433068/scratchpad/command-lint.patch), so make check fails until a Task names tests/functional/command.py."
-waiting_on = "coordinator"
+removed = 2026-12-09 16:00:54+00:00
+reason = "removed on the word of the developer of 2026-12-09 (guard): a Task whose output is test files alone, ordered after the fix of T-1305, cannot show red, the red proof taking every file under tests/ from the commit given (B-0122#8); fgraph complete refused it at 646016ce. Added again as a guard that also names tests/functional/command.py for the lint left by T-1304."
 
 [[tasks]]
 id = "T-1307"

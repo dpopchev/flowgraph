@@ -1,5 +1,5 @@
 id = "B-0125"
-state = "started"
+state = "completed"
 title = "Cut the changed files a Task names that fgraph commit leaves out of its commit without a word from one seen to none"
 description = "Reproduce first: a description where the path is followed by \" (WorkTree fields tracked_changes: Callable[[], list[str]], ...\" -- the parenthesis holding brackets and commas may be how the name is lost; the other three paths were followed by \" (\" too. The record shows T-1252 completed at 4aa121f9; git show --stat 4aa121f9 lists no commit.py."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-09 05:56:09+00:00
 started = 2026-12-09 08:18:40+00:00
+completed = 2026-12-09 08:30:29+00:00
 agent = "sonnet-b0125"
+commit = "dd6712ee"
 progress = [
     { text = "red: exit 1", noted = 2026-12-09 08:19:25+00:00, task = "T-1276" },
     { text = "red: exit 1", noted = 2026-12-09 08:20:05+00:00, task = "T-1277" },

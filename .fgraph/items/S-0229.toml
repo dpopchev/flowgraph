@@ -25,3 +25,15 @@ noted = 2026-12-09 07:34:16+00:00
 about = [
     "term",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Run on 2026-12-09 by subagent sonnet-s0229 on fgraph 0.41.0 (main at be5b201d) in a throwaway record, in place of the unknowns of S-0229#1. The lack stands as the note of 0.31.0 wrote it: fgraph amend widget --means x exits 2 \"unrecognized arguments: --means x\"; fgraph amend widget --description x exits 2 \"is no Story, Upkeep, Bug, Spike or Feature id\"; fgraph add term widget a second time exits 2 \"the record holds the term widget already\"; fgraph remove widget exits 2 \"widget cannot be removed: S-0001 is about it\". Answered, the third unknown: fgraph remove gadget with widget is-a gadget exits 2 \"gadget cannot be removed: widget is-a it\", and fgraph remove widget, the term that names it, exits 0; the documentation holds both ways. Seen again and still not decided, the second: fgraph add term gate --means x in a record with no gate exits 0 \"added gate\", fgraph terms then lists gate under process, and fgraph remove gate exits 2 \"it is a term of the process\" -- whether that add is refused or told apart. Still open, the first: whether a changed meaning is kept as a Decision of the record or in the git history alone."
+noted = 2026-12-09 16:08:09+00:00
+mark = "open"
+about = [
+    "term",
+]
+supersedes = [
+    "S-0229#1",
+]

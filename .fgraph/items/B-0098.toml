@@ -75,6 +75,11 @@ kind = "deviation"
 text = "T-1162 landed src/flowgraph/development/commit_task.py at 104 lines where its description asked under 90 (lane sonnet-b0098, relayed by session flowgraph-d4 at the coordinator handoff of 2026-12-06, wc -l re-read by the coordinator at 36cce0a7); the 250-line limit of make check passes. owned_elsewhere(task, tasks, files) takes TaskState, StartedTask not being a Task. B-0098 passes from session flowgraph-d4 to flowgraph-7e after T-1162, on the word of the developer of 2026-12-06."
 noted = 2026-12-06 08:23:34+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Seen again by lane sonnet-s0227 on 2026-12-09 in S-0227: at T-1247 fgraph commit left docs/reference.md and tests/about/test_about_text.py (named in its description) and tests/brief/test_text.py and tests/functional/test_brief.py uncommitted, as later open Tasks named them in their title or output; T-1247 still completed, since its check runs on the worktree, not the commit. The lane moved the hunks into T-1248, T-1250 and T-1251, so the history between 7bd567a8 and 117799f4 holds a test that expects the old text; the tip is green (make check exit 0)."
+noted = 2026-12-09 06:53:27+00:00
+
 [[progress]]
 text = "red: exit 1 (both tests fail under --runxfail)"
 noted = 2026-12-06 07:44:06+00:00

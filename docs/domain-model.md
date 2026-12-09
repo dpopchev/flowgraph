@@ -1119,8 +1119,8 @@ A governed path is named by a Task by the rule the complete of a Task holds its 
 (`files_not_named`, the decision of 2026-11-30 on U-0029, carried to B-0055): a word of the
 title, the expected output or the description that is the path from the top of the repository,
 once the brackets, quotes and punctuation around it and one leading dot-slash are dropped, a
-line number or a test name after a colon cut, or a directory above the path written with a
-trailing slash. A path joined to other text with no space -- after an equals sign, inside
+line number or a test name after a colon cut, or a directory of two segments or more above the path written with a
+trailing slash (src/flowgraph/ yes, src/ no). A path joined to other text with no space -- after an equals sign, inside
 markup, before a comma -- is not named. `src/gate.py` is named in `changed: src/gate.py holds
 the gate`, and is not named in `tests/src/gate.py` or in `src/gate.pyi`.
 
@@ -1213,7 +1213,7 @@ is the owner of the branch `wi/<id>-*` of that tree, wherever fgraph runs. Said 
   every work item are asked;
 - the path from the top of its tree is in when `files_not_named` of
   `src/flowgraph/development/named_files.py` over the title, the expected output and the
-  description of the Task leaves it out of its answer, so a path under a directory named with a
+  description of the Task leaves it out of its answer, so a path under a directory of two segments or more named with a
   trailing slash is in; else out, `<task> of <item> does not name it`, or `no started Task names
   it` without an owner.
 
@@ -2745,7 +2745,7 @@ commit, a Task as a work item.
   expected output and its description (S-0142, the scope rule 1 of board 1). A
   file is named when a word of those texts, cleaned of the punctuation around it
   and of a line number or a test name after a colon, is its path from the top of
-  the repository, or is a directory above it written with a trailing slash, so
+  the repository, or is a directory of two segments or more above it written with a trailing slash, so
   `src/a.py:12` and `src/a.py::test_x` name `src/a.py`, as `fgraph brief` reads a
   governed path (the decision of 2026-11-24 on S-0142, and of 2026-11-30 on U-0029 for the
   whole rule, title included). A bare file name names a

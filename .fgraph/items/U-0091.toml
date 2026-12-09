@@ -90,13 +90,15 @@ commit = "c1c2b1ef49f2e9a4d287e8f099c27087f7b53aa5"
 
 [[tasks]]
 id = "T-1269"
-state = "started"
+state = "completed"
 title = "Add the one smoke test and make the guard hold always -> make test starts fgraph as a process only in the smoke test and the listed exceptions"
 description = "Files: tests/functional/test_smoke_process.py (new: shutil.which(\"fgraph\", path=Path(sys.executable).parent), run as fgraph status in an empty record, asserts status 0), tests/conftest.py (the guard always on, FGRAPH_NO_PROCESS gone, the smoke file added to the list of exceptions), tests/test_conftest_process.py (follows the guard). tests/test_conftest_temporary.py runs python -c pass, not fgraph. Last Task of U-0091."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_smoke_process.py tests/test_conftest_process.py"
 expected_output = "tests/functional/test_smoke_process.py starts the installed fgraph script once and asserts exit status 0; the guard of tests/conftest.py holds without FGRAPH_NO_PROCESS, the smoke file and the list of T-1267 its only exceptions"
 created = 2026-12-09 05:34:06+00:00
 started = 2026-12-09 12:29:01+00:00
+completed = 2026-12-09 12:33:40+00:00
+commit = "4e512846407180aa3c808fc64fe0d8de1135dbc4"
 
 [[tasks]]
 id = "T-1281"

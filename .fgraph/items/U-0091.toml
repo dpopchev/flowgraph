@@ -9,6 +9,9 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-09 04:40:23+00:00
+depends_on = [
+    "U-0089",
+]
 
 [criterion]
 given = "the checkout of main"

@@ -22,6 +22,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/functional/test_term_amend.p
 expected_output = "fgraph amend widget --means new exits 0 printing \"amended widget\"; fgraph terms and fgraph show widget list the new meaning, its relations and the items and lines about it kept; the commit message is \"amend term widget\"; no Decision line is written. Exit 2 writing nothing: on a wi/ branch (\"widget is not amended here: ...\"), a term of the process (\"gate cannot be amended: it is a term of the process\"), another option beside --means, no --means, a blank meaning, a term the record lacks, --means on a work item, Feature or Task id"
 created = 2026-12-09 21:31:53+00:00
 
+[[tasks]]
+id = "T-1339"
+state = "backlog"
+title = "Add means to the tool amend of fgraph mcp -> the tool runs fgraph amend TERM --means=TEXT"
+description = "Changes src/flowgraph/mcp/planning.py (a field means on AmendArguments, the meaning of a term; the tool description names it), tests/mcp/planning/test_planning_tools.py (a test with means in its name: the argv above). Drafted by drafter sonnet-s0229 on 2026-12-09."
+check = "uv run pytest -q -p no:cacheprovider tests/mcp/planning/test_planning_tools.py -k means"
+expected_output = "command_of of the tool amend with id \"widget\" and means \"new\" gives the argv [\"amend\", \"widget\", \"--means=new\"]; the description of the tool names the meaning of a term"
+created = 2026-12-09 21:31:54+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Unknowns of the inbox note 2026-12-07-claude-term-upkeep.md, as its sender wrote them:  - whether a changed meaning is kept as a Decision of the record or only in the git history. Not decided. - `fgraph add term gate` was accepted in a record that had no `gate`, though `gate` is a term of the process there (`fgraph remove gate` then answers `it is a term of the process`): whether that add should be refused, or told apart, is not decided, and the probe did not pursue it. - the removal of a term another term names: the documentation says it is refused; the probe removed only a term that names another, which succeeded. Not tested the other way. "

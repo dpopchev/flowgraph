@@ -1319,6 +1319,10 @@ a term of the process (S-0216).
   word: `gate is not related here: the branch wi/S-0001-a-slug writes S-0001 alone`,
   the refusal of `add term` being `... is not added here: ...`. A term the record
   holds is refused as related, a new one as added.
+- A relation is taken back by `fgraph relate TERM KIND TERM --remove`, one write of the file of
+  the first term and one commit, `fgraph: unrelate gate in the record`, saying `unrelated gate
+  part-of lane`; both terms stand. A relation the first term does not hold is refused, exit 2,
+  `gate is not part-of lane`, with nothing written; it is refused on a `wi/` branch as relate is.
 - A work item, a Feature and a line of knowledge name the terms they are about,
   each by its name. The item or the line stores them, as `about`, a list of names
   in the order given, each once, in its file: at the top of the file of the item
@@ -1608,7 +1612,7 @@ same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, a sixth key be
 member, and its one line is a tool error. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
 
 S-0187 adds the tools terms and relate: `terms` (`directory`) and `relate` (`directory`, `first`,
-`kind` -- is-a or part-of -- and `second`). `terms` gives the JSON list of
+`kind` -- is-a or part-of -- `second` and `remove`, true to take the relation back, false by default). `terms` gives the JSON list of
 `fgraph terms --format json`; it is served beside `relate` in `TERM_TOOLS`, not among the five reads
 of `READ_TOOLS`. `relate` is written on main alone and
 is refused on the branch of a work item as the command is, its one line a tool error. The relation

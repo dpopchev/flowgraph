@@ -50,6 +50,17 @@ def test_relate_runs_relate_of_the_two_terms_and_the_kind() -> None:
     ]
 
 
+def test_relate_with_remove_runs_relate_with_remove() -> None:
+    assert argv("relate", first="gate", kind="part-of", second="lane", remove=True) == [
+        "relate",
+        "--remove",
+        "--",
+        "gate",
+        "part-of",
+        "lane",
+    ]
+
+
 def test_relate_with_no_second_term_is_refused() -> None:
     message = "^the arguments of relate are refused: second: Field required$"
     with pytest.raises(ToolArgumentsError, match=message):

@@ -68,7 +68,7 @@ Each tool runs the command of its name and gives back what it prints; the order 
 - `mcp__fgraph__config_show`: list every key of the configuration
 - `mcp__fgraph__config_set`: set one key of the configuration; it refuses development.approver, development.gate and delivery.push, the developer's to set
 - `mcp__fgraph__terms`: list the terms of the record as one JSON list with their relations
-- `mcp__fgraph__relate`: relate a term to another, is-a or part-of
+- `mcp__fgraph__relate`: relate a term to another, is-a or part-of, or with remove take that relation back
 
 The add tools of a work item and a Feature answer, for an add given no term, the line
 `fgraph: warning: ID is about no term: tag it with fgraph amend ID --about TERM` as a

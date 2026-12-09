@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "U-0090"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0127 on 2026-12-10 on main at 5a706b42 (installed fgraph rebuilt by the landing), the steps 1-9 of B-0127 in a throwaway repository with development.lint set to \"uv run --project <the checkout> ruff check --config R/repo/pyproject.toml\". fgraph commit T-0001 of mod.py (a line of 126 columns) exits 0; fgraph complete T-0001 exits 2: \"T-0001 cannot complete: development.lint = \"uv run ... ruff check --config .../pyproject.toml\" exited with status 1\", its last lines ruff's \"E501 Line too long (126 > 100) --> mod.py:1:101\" and \"Found 1 error.\"; fgraph show S-0001 lists T-0001 still in progress. After mod.py is fixed and committed again, fgraph complete T-0001 exits 0, \"completed T-0001 of S-0001 at fe048092...\". The slip is caught at the Task that made it."
+on = 2026-12-09 23:54:31+00:00
+
 [criterion]
 observed = "A Task whose check runs pytest alone is completed while the Python files it committed fail ruff or pyright; make check finds it only at the gate of a later Task, whose brief does not name those files, and that Task is blocked. Seen three times: T-1204 of S-0220 (F-0044#7), T-1273 of B-0100 (B-0100#3), T-1259 of U-0090 (E501 in tests/functional/test_commit_off.py, test_config_set_uncommitted.py, test_out_of_bounds.py, test_run_check_default.py; pyright in test_commit_writes.py:196, blocking T-1263 on 2026-12-09)"
 expected = "no Task is completed while a Python file it committed fails the lint or the typecheck that make check runs; the slip is caught at the Task that made it"

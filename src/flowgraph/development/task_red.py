@@ -2,12 +2,12 @@
 
 The rule of the developer of 2026-11-27: before is the parent of the first commit, in the
 first-parent history of the commit the complete is given, whose subject cites the Task as
-fgraph commit writes it. A record commit, whose subject ends in the record, and a merge of main
+fgraph commit writes it; when no commit cites the Task, the commit given is that first commit
+(B-0134). A record commit, whose subject ends in the record, and a merge of main
 cite none, so neither moves it. The check runs on that parent with the files under
 `development.test_paths` taken from the commit given (B-0122), so a Task whose one commit edits a
 test and its source is red there. A RedFirst check that exits 0 there is refused; a Guard and a
-NoCheck ask no proof, and neither does a complete with no commit, the development off or work
-no commit subject cites.
+NoCheck ask no proof, and neither does a complete with no commit or the development off.
 """
 
 from collections.abc import Iterable
@@ -88,8 +88,9 @@ def check_task_red(
     """Run the RedFirst check of the started Task at the parent of its first work commit.
 
     The history is read first-parent from the commit given, in the worktree of the work item,
-    else cwd; the parent is checked out apart, its files under `development.test_paths` taken
-    from the commit given, and removed after. The run is silent, through run_red:
+    else cwd; where no commit cites the Task the commit given is the first work commit. The
+    parent is checked out apart, its files under `development.test_paths` taken from the
+    commit given, and removed after. The run is silent, through run_red:
     neither a line of fgraph nor the output of the check is shown. Raises
     TaskCheckError naming the Task, its check, that commit and the way out when the check exits
     0 there; a check that fails there for any reason counts as red. A text that is no sha is
@@ -114,9 +115,7 @@ def check_task_red(
         return
     name = task_id_text(task.id)
     cited = CITED.format(item=work_item_id_text(holder_id), task=name)
-    first = first_work_commit(work_tree.first_parent_subjects(sha), cited)
-    if first is None:
-        return
+    first = first_work_commit(work_tree.first_parent_subjects(sha), cited) or sha
     paths = config.development.test_paths
     with work_tree.checked_out_with_tests(f"{first}^", sha, paths) as before:
         status = run_red(command, before)

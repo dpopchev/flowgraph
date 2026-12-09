@@ -16,3 +16,13 @@ depends_on = [
 given = "a Story landed on main, its When W"
 when = "fgraph verify S-0001 --no \"what was seen\", then fgraph show of the Bug it files"
 then = "show prints steps with W and seen on with the commit S-0001 landed at"
+
+[[knowledge]]
+kind = "finding"
+text = "Open from the draft agreed by the developer on 2026-12-09 (agree): what steps holds on the Bug a no at fgraph verify files when the item verified is an older Bug with no steps of its own; settled when its Tasks are drafted, else asked of the developer. Its Tasks are drafted once S-0248 has landed, not before: the drafter tries its edits in a clone of main, and the steps and seen on of a Bug are on main only then. From the report of subagent haiku-unfiled of 2026-12-09, not re-read by the coordinator: the Bug is built in src/flowgraph/work_item/verify.py (make_defect at line 103, its expected from _expected_of at lines 48 to 61) and written by _bug_filed of src/flowgraph/command/react.py lines 151 to 159; a completed item holds its commit (src/flowgraph/work_item/held_file.py lines 121 and 122)."
+noted = 2026-12-09 12:47:33+00:00
+mark = "open"
+about = [
+    "bug",
+    "criterion",
+]

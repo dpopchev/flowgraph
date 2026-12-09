@@ -29,7 +29,8 @@ claude mcp add fgraph -- fgraph mcp
 ```
 
 This is the local scope, kept for you alone; `--scope project` writes a `.mcp.json` the repository
-tracks. The session then lists the tools as `mcp__fgraph__<name>`.
+tracks. The session then lists the tools as `mcp__fgraph__<name>`; its initialize reply names the
+tool context, `mcp__fgraph__context`, as the one to call at the start of a session.
 
 ## The tools
 

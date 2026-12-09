@@ -548,6 +548,8 @@ server of the Model Context Protocol: the session starts it, lists its tools
 and calls them; each call is a run of fgraph in the directory it names,
 the checkout of main or the worktree of a work item, and is given what the command
 prints; a refusal comes back as its one line. The server writes nothing itself
+its reply to initialize gives one sentence of instructions that names the tool context, the
+read a session calls first. The server writes nothing itself
 and ends when the session closes its input; the six reads of fgraph mcp are
 status, brief, show, knowledge, about and context, the five given the JSON its command prints
 with `--format json`; the tool knowledge takes, each as the option of the command,

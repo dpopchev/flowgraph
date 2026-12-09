@@ -12,6 +12,9 @@ started = 2026-12-09 21:26:55+00:00
 completed = 2026-12-09 21:34:45+00:00
 agent = "haiku-s0231"
 commit = "823679d2"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-09 21:34:45+00:00 },
+]
 
 [criterion]
 given = "a record whose Backlog holds more items than the configuration lists"

@@ -31,13 +31,14 @@ commit = "55e8b222df84f5f759e38145a339d6f785c5328e"
 
 [[tasks]]
 id = "T-1327"
-state = "backlog"
+state = "started"
 title = "Add the criterion test of B-0120 to tests/functional/test_context.py -> a status over the budget printed cut, exit 0"
 description = "Changes tests/functional/test_context.py only (import re at its top). A guard: its output is a file under tests/ alone (B-0134#3); its cases fail with the source of the first Task absent (4 failures seen by drafter sonnet-b0120), and pass after it. No expected-failure mark is used, since the source lands in the first Task."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_context.py"
 guard = true
 expected_output = "tests/functional/test_context.py holds the class TestAStatusLongerThanTheBudget (8 stories, fgraph context --budget len(status) - 20): exit 0, output non-empty and at most the budget, unindented lines exactly Backlog (8), In Progress (0), Completed (0), last line matching \"... N more status lines: fgraph status\"; the expected figure of TestABudgetThatIsRefused::test_a_budget_under_the_status_is_refused_naming_both_numbers is the new minimum, not the whole status"
 created = 2026-12-09 20:38:39+00:00
+started = 2026-12-09 20:41:16+00:00
 
 [[knowledge]]
 kind = "finding"

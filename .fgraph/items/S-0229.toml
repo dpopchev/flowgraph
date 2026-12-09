@@ -37,3 +37,15 @@ about = [
 supersedes = [
     "S-0229#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "In place of S-0229#3 on 2026-12-09. Of the three unknowns of the inbox note 2026-12-07-claude-term-upkeep.md: the second, fgraph add term of a name of the process taken and then not removable, is filed as B-0136 on the word of the developer (all) and leaves this item; the third is answered by the run of that day on fgraph 0.41.0 -- fgraph remove of a term another term names is refused (\"gadget cannot be removed: widget is-a it\"), and of the term that names it exits 0, as the documentation says. Still open, the first: whether a changed meaning is kept as a Decision of the record or in the git history alone. The lack of S-0229 itself stands on 0.41.0: fgraph amend TERM --means is \"unrecognized arguments\", fgraph amend TERM --description is \"is no Story, Upkeep, Bug, Spike or Feature id\", and remove then add is refused while an item is about the term."
+noted = 2026-12-09 16:13:37+00:00
+mark = "open"
+about = [
+    "term",
+]
+supersedes = [
+    "S-0229#3",
+]

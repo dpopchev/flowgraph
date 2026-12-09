@@ -24,6 +24,15 @@ check = "uv run pytest tests/functional/test_status_board.py -q -k frame_of_watc
 expected_output = "tests/functional/test_status_board.py holds test_a_frame_of_watch_board_at_50_columns_keeps_the_reason_whole, one assert that the reason line of a frame of fgraph watch --board --count 1 at 50 columns equals the first line of fgraph status --board at 50 columns; narrow() of src/flowgraph/status/board.py returns \"board needs {least} columns, has {width}: as a list\", at 50 columns 42 characters"
 created = 2026-12-09 19:35:25+00:00
 
+[[tasks]]
+id = "T-1317"
+state = "backlog"
+title = "Write the reason line of the narrow board in the docs -> the new line"
+description = "Changes docs/reference.md (the example block near line 910) and docs/domain-model.md (near lines 426-427): the old line \"board needs 66 columns, this terminal has 50: listed as status lists\" becomes \"board needs 66 columns, has 50: as a list\". Drafted by drafter haiku-b0101."
+check = "grep -qF 'board needs 66 columns, has 50: as a list' docs/reference.md && grep -qF 'board needs 66 columns, has 50: as a list' docs/domain-model.md && ! grep -qF 'listed as status lists' docs/reference.md docs/domain-model.md"
+expected_output = "docs/reference.md and docs/domain-model.md quote the reason line \"board needs 66 columns, has 50: as a list\" where they quote the old line"
+created = 2026-12-09 19:35:29+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "On 2026-12-07 the developer decided (agree): the reason line of the narrow board is shortened, so a frame 50 columns wide prints it whole."

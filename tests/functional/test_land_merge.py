@@ -1,12 +1,10 @@
 """The criterion of a landing by squash: main gains one commit holding the work of the branch.
 
 The record turns the development on with `[development] merge = "squash"`; beside it, a landing
-by `fast-forward` and the message each way of merging takes. Run end to end through `run` on a
-real git repository in a temporary directory, never a faked git; the identity of its commits
-comes from the environment and no git config is read.
+by `fast-forward` and the message each way of merging takes. Run end to end through `run` on the
+fake of the port of git, tests/functional/fake_git.py, never the real git (F-0047#1).
 """
 
-import subprocess
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -14,12 +12,10 @@ from pathlib import Path
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
-
-UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
@@ -45,12 +41,6 @@ RECORD_COMMIT = "chore: complete S-0001 in the record"
 MERGE_COMMIT = '[development]\nenabled = true\nmerge = "merge-commit"\n'
 SQUASH = '[development]\nenabled = true\nmerge = "squash"\n'
 FAST_FORWARD = '[development]\nenabled = true\nmerge = "fast-forward"\n'
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
 @dataclass(frozen=True)
@@ -62,170 +52,146 @@ class Landed:
     tip: str
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
+    """Run the command in cwd on the repository of the test, every check passing."""
+    return fgraph_on_fake(argv, cwd, repo, run_check=lambda command, directory: 0)
 
 
-def ready_to_land(tmp_path: Path, config: str) -> Path:
-    """The checkout of main under that config.toml, holding a started Story ready to land.
+def ready_to_land(tmp_path: Path, config: str) -> FakeGit:
+    """The repository whose main holds that config.toml and a started Story ready to land.
 
     Its one Task is started in the worktree of its branch, the work of the Task is committed
     there and the Task is completed at that commit: the branch is three commits ahead of main.
     """
-    checkout = tmp_path / "project"
-    record = checkout / ".fgraph"
+    repo = FakeGit(tmp_path / "project")
+    record = repo.checkout / ".fgraph"
     record.mkdir(parents=True)
-    git(checkout, "init", "--quiet", "--initial-branch", "main")
     (record / "config.toml").write_text(config, encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: say how a landing merges")
+    repo.commit_all(repo.checkout, "chore: say how a landing merges")
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, checkout, **UNCHECKED)
+        fgraph(argv, repo.checkout, repo)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree, **UNCHECKED)
+    fgraph(["start", "T-0001"], worktree, repo)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
-    git(worktree, "add", "work.txt")
-    git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(
-        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
-        worktree,
-        **UNCHECKED,
-    )
-    return checkout
+    done = repo.commit_all(worktree, "feat: do the work of the Task")
+    fgraph(["complete", "T-0001", "--commit", done], worktree, repo)
+    return repo
 
 
-def land(argv: Sequence[str], checkout: Path) -> Landed:
+def land(argv: Sequence[str], repo: FakeGit) -> Landed:
     """Run the landing in the checkout, noting where main and the branch were before it."""
-    before = git(checkout, "rev-parse", "HEAD")
-    tip = git(checkout, "rev-parse", BRANCH)
-    return Landed(fgraph(argv, checkout, **UNCHECKED), before, tip)
+    before, tip = repo.heads["main"], repo.heads[BRANCH]
+    return Landed(fgraph(argv, repo.checkout, repo), before, tip)
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+def since(sha: str, repo: FakeGit) -> list[str]:
+    """The messages of the commits main gained since that one, the last first."""
+    listed = repo.subjects("main")
+    return [message for _, message in listed[[each for each, _ in listed].index(sha) + 1 :]][::-1]
 
 
 @pytest.fixture
-def ready(tmp_path: Path) -> Path:
-    """The checkout of main under merge = squash, holding a started Story ready to land."""
+def ready(tmp_path: Path) -> FakeGit:
+    """The repository under merge = squash, holding a started Story ready to land."""
     return ready_to_land(tmp_path, SQUASH)
 
 
 @pytest.fixture
-def forward(tmp_path: Path) -> Path:
-    """The checkout of main under merge = fast-forward, holding a started Story ready to land."""
+def forward(tmp_path: Path) -> FakeGit:
+    """The repository under merge = fast-forward, holding a started Story ready to land."""
     return ready_to_land(tmp_path, FAST_FORWARD)
 
 
 class TestAStoryLandedBySquash:
     @pytest.fixture
-    def landed(self, ready: Path) -> Landed:
+    def landed(self, ready: FakeGit) -> Landed:
         return land(LAND, ready)
 
     def test_land_exits_with_zero(self, landed: Landed) -> None:
         assert landed.outcome.status == 0
 
     def test_main_gains_one_commit_worded_by_the_developer_before_that_of_the_record(
-        self, landed: Landed, ready: Path
+        self, landed: Landed, ready: FakeGit
     ) -> None:
-        assert git(ready, "log", "--format=%s", f"{landed.before}..HEAD").splitlines() == [
-            RECORD_COMMIT,
-            MESSAGE,
-        ]
+        assert since(landed.before, ready) == [RECORD_COMMIT, MESSAGE]
 
     def test_the_one_parent_of_that_commit_is_the_commit_main_was_on(
-        self, landed: Landed, ready: Path
+        self, landed: Landed, ready: FakeGit
     ) -> None:
-        assert git(ready, "rev-list", "--parents", "-n", "1", "HEAD~1").split()[1:] == [
-            landed.before
-        ]
+        assert ready.at("main^").parents == (landed.before,)
 
-    def test_that_commit_holds_the_work_of_the_branch(self, landed: Landed, ready: Path) -> None:
-        assert git(ready, "rev-parse", "HEAD~1^{tree}") == git(
-            ready, "rev-parse", f"{landed.tip}^{{tree}}"
-        )
+    def test_that_commit_holds_the_work_of_the_branch(self, landed: Landed, ready: FakeGit) -> None:
+        assert ready.at("main^").tree == ready.at(landed.tip).tree
 
-    def test_land_names_the_story_and_that_commit(self, landed: Landed, ready: Path) -> None:
-        commit = git(ready, "rev-parse", "--short", "HEAD~1")
+    def test_land_names_the_story_and_that_commit(self, landed: Landed, ready: FakeGit) -> None:
+        commit = ready.at("main^").sha[:7]
         assert landed.outcome.out == f"landed S-0001 at {commit}\nrun: an action -> another\n"
 
     def test_status_lists_it_under_completed_with_that_commit(
-        self, landed: Landed, ready: Path
+        self, landed: Landed, ready: FakeGit
     ) -> None:
-        commit = git(ready, "rev-parse", "--short", "HEAD~1")
-        assert fgraph(["status"], ready, **UNCHECKED).out == (
+        commit = ready.at("main^").sha[:7]
+        assert fgraph(["status"], ready.checkout, ready).out == (
             f"Backlog (0)\nIn Progress (0)\nCompleted (1)\n  S-0001  {commit}  {TITLE}\n"
         )
 
     def test_the_worktree_of_the_branch_is_removed(self, landed: Landed, tmp_path: Path) -> None:
         assert not (tmp_path / WORKTREE).exists()
 
-    def test_the_branch_is_removed(self, landed: Landed, ready: Path) -> None:
-        assert git(ready, "branch", "--list", "wi/*") == ""
+    def test_the_branch_is_removed(self, landed: Landed, ready: FakeGit) -> None:
+        assert list(ready.heads) == ["main"]
 
-    def test_nothing_is_left_to_commit(self, landed: Landed, ready: Path) -> None:
-        assert git(ready, "status", "--porcelain") == ""
+    def test_nothing_is_left_to_commit(self, landed: Landed, ready: FakeGit) -> None:
+        assert ready.uncommitted(ready.checkout) == []
 
 
 class TestAStoryLandedByFastForward:
     @pytest.fixture
-    def landed(self, forward: Path) -> Landed:
+    def landed(self, forward: FakeGit) -> Landed:
         return land(LAND_UNWORDED, forward)
 
     def test_land_exits_with_zero(self, landed: Landed) -> None:
         assert landed.outcome.status == 0
 
     def test_main_moves_to_the_tip_of_the_branch_before_the_commit_of_the_record(
-        self, landed: Landed, forward: Path
+        self, landed: Landed, forward: FakeGit
     ) -> None:
-        assert git(forward, "rev-parse", "HEAD~1") == landed.tip
+        assert forward.at("main^").sha == landed.tip
 
     def test_main_gains_no_commit_but_that_of_the_record(
-        self, landed: Landed, forward: Path
+        self, landed: Landed, forward: FakeGit
     ) -> None:
-        assert git(forward, "log", "--format=%s", f"{landed.tip}..HEAD").splitlines() == [
-            RECORD_COMMIT
-        ]
+        assert since(landed.tip, forward) == [RECORD_COMMIT]
 
     def test_land_names_the_story_and_the_tip_of_the_branch(
-        self, landed: Landed, forward: Path
+        self, landed: Landed, forward: FakeGit
     ) -> None:
-        tip = git(forward, "rev-parse", "--short", landed.tip)
+        tip = landed.tip[:7]
         assert landed.outcome.out == f"landed S-0001 at {tip}\nrun: an action -> another\n"
 
     def test_status_lists_it_under_completed_with_the_tip_of_the_branch(
-        self, landed: Landed, forward: Path
+        self, landed: Landed, forward: FakeGit
     ) -> None:
-        tip = git(forward, "rev-parse", "--short", landed.tip)
-        assert fgraph(["status"], forward, **UNCHECKED).out == (
+        tip = landed.tip[:7]
+        assert fgraph(["status"], forward.checkout, forward).out == (
             f"Backlog (0)\nIn Progress (0)\nCompleted (1)\n  S-0001  {tip}  {TITLE}\n"
         )
 
     def test_the_worktree_of_the_branch_is_removed(self, landed: Landed, tmp_path: Path) -> None:
         assert not (tmp_path / WORKTREE).exists()
 
-    def test_the_branch_is_removed(self, landed: Landed, forward: Path) -> None:
-        assert git(forward, "branch", "--list", "wi/*") == ""
+    def test_the_branch_is_removed(self, landed: Landed, forward: FakeGit) -> None:
+        assert list(forward.heads) == ["main"]
 
-    def test_nothing_is_left_to_commit(self, landed: Landed, forward: Path) -> None:
-        assert git(forward, "status", "--porcelain") == ""
+    def test_nothing_is_left_to_commit(self, landed: Landed, forward: FakeGit) -> None:
+        assert forward.uncommitted(forward.checkout) == []
 
 
 class TestALandByFastForwardOntoAMainHoldingACommitTheBranchLacks:
     @pytest.fixture
-    def refused(self, forward: Path) -> Landed:
-        (forward / "other.txt").write_text("other work on main\n", encoding="utf-8")
-        git(forward, "add", "other.txt")
-        git(forward, "commit", "--quiet", "--message", "feat: do other work on main")
+    def refused(self, forward: FakeGit) -> Landed:
+        (forward.checkout / "other.txt").write_text("other work on main\n", encoding="utf-8")
+        forward.commit_all(forward.checkout, "feat: do other work on main")
         return land(LAND_UNWORDED, forward)
 
     def test_land_exits_with_two_and_names_the_commit_of_main(self, refused: Landed) -> None:
@@ -238,14 +204,14 @@ class TestALandByFastForwardOntoAMainHoldingACommitTheBranchLacks:
             ],
         )
 
-    def test_nothing_is_merged(self, refused: Landed, forward: Path) -> None:
-        assert (git(forward, "rev-parse", "HEAD"), git(forward, "status", "--porcelain")) == (
+    def test_nothing_is_merged(self, refused: Landed, forward: FakeGit) -> None:
+        assert (forward.heads["main"], forward.uncommitted(forward.checkout)) == (
             refused.before,
-            "",
+            [],
         )
 
-    def test_the_branch_stays_where_it_was(self, refused: Landed, forward: Path) -> None:
-        assert git(forward, "rev-parse", BRANCH) == refused.tip
+    def test_the_branch_stays_where_it_was(self, refused: Landed, forward: FakeGit) -> None:
+        assert forward.heads[BRANCH] == refused.tip
 
 
 @pytest.mark.parametrize(
@@ -256,7 +222,8 @@ class TestALandByFastForwardOntoAMainHoldingACommitTheBranchLacks:
 def test_a_land_that_makes_a_commit_exits_with_two_without_a_message_and_names_it(
     config: str, word: str, tmp_path: Path
 ) -> None:
-    outcome = fgraph(LAND_UNWORDED, ready_to_land(tmp_path, config), **UNCHECKED)
+    repo = ready_to_land(tmp_path, config)
+    outcome = fgraph(LAND_UNWORDED, repo.checkout, repo)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
         [
@@ -266,8 +233,10 @@ def test_a_land_that_makes_a_commit_exits_with_two_without_a_message_and_names_i
     )
 
 
-def test_a_land_by_fast_forward_exits_with_two_with_a_message_and_names_it(forward: Path) -> None:
-    outcome = fgraph(LAND, forward, **UNCHECKED)
+def test_a_land_by_fast_forward_exits_with_two_with_a_message_and_names_it(
+    forward: FakeGit,
+) -> None:
+    outcome = fgraph(LAND, forward.checkout, forward)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
         [
@@ -277,9 +246,6 @@ def test_a_land_by_fast_forward_exits_with_two_with_a_message_and_names_it(forwa
     )
 
 
-def test_a_land_by_fast_forward_refused_with_a_message_merges_nothing(forward: Path) -> None:
+def test_a_land_by_fast_forward_refused_with_a_message_merges_nothing(forward: FakeGit) -> None:
     refused = land(LAND, forward)
-    assert (git(forward, "rev-parse", "HEAD"), git(forward, "rev-parse", BRANCH)) == (
-        refused.before,
-        refused.tip,
-    )
+    assert (forward.heads["main"], forward.heads[BRANCH]) == (refused.before, refused.tip)

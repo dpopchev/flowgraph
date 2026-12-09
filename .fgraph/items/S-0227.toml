@@ -14,6 +14,15 @@ given = "a record where a standing line of S-0001 governs a file that a Task of 
 when = "a lane reads fgraph brief S-0001, fgraph show S-0001 or fgraph about S-0001, as text or as JSON"
 then = "the line is listed with its ref, as S-0001#1, and its mark"
 
+[[tasks]]
+id = "T-1244"
+state = "backlog"
+title = "Add line_text to src/flowgraph/knowledge/line_text.py -> line_text(item, place, row) returns kind, day, ref and text, then mark, about and governs"
+description = "Files: src/flowgraph/knowledge/line_text.py (new), src/flowgraph/knowledge/__init__.py (the import and its place in __all__, sorted), tests/knowledge/test_line_text.py (new; marker view, one assert per test). Reuse utc_day, line_ref, mark_text, about_text and governs_text; no end-of-line. The drafted diff of every Task of S-0227 is /tmp/claude-1000/s/775978727657/scratchpad/s0227-run/s0227.diff (Tasks 1-6 and 8) and /tmp/claude-1000/s/775978727657/scratchpad/s0227-run/task7.diff (Task 7): a guide, not a patch to apply blind. Red in the drafter's clone: ImportError, 2 failed. Out of bounds: src/flowgraph/knowledge/model.py (245 of 250 lines) and every other file."
+check = "uv run pytest -q -p no:cacheprovider tests/knowledge/test_line_text.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
+expected_output = "created: src/flowgraph/knowledge/line_text.py with line_text(item, place, row) returning `kind  day  REF  text  (mark)  (about ..)  (governs ..)` with no end-of-line, exported from src/flowgraph/knowledge/__init__.py; tests/knowledge/test_line_text.py proves it"
+created = 2026-12-09 05:06:47+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Unknowns of the inbox note 2026-12-07-claude-refs-in-every-knowledge-answer.md, as its sender wrote them:  - where the ref stands in the text lines of `brief` and `show`. Not decided. - which command reads a ref back: `show REF`, `about REF` without `--through`, or both. Not decided. "

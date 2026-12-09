@@ -3,6 +3,7 @@
 Run end to end on a record in a temporary directory, through run() of the package.
 """
 
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -51,6 +52,11 @@ def record(cwd: Path) -> None:
 def closing(count: int) -> str:
     """The closing line that counts the live lines left out."""
     return f"... {count} more: fgraph knowledge --live\n"
+
+
+def status_closing(count: int) -> str:
+    """The closing line that counts the status lines left out."""
+    return f"... {count} more status lines: fgraph status\n"
 
 
 def cut_line(line: str) -> str:
@@ -169,9 +175,47 @@ class TestABudgetThatIsRefused:
     def test_a_budget_under_the_status_is_refused_naming_both_numbers(
         self, cwd: Path, status: Outcome
     ) -> None:
-        needed = len(status.out) + len(closing(QUESTIONS + 2))
+        headers = "".join(line for line in status.out.splitlines(True) if not line[:1].isspace())
+        least = min(len(status.out), len(headers) + len(status_closing(1)))
+        needed = least + len(closing(QUESTIONS + 2))
         refused = on_day(["context", "--budget", "10"], cwd)
         assert refused.err.splitlines()[-1] == (
             f"fgraph: error: the budget of 10 characters is under the {needed} the status "
             f"and its closing line take: give --budget {needed} or more"
         )
+
+
+STORIES = 8
+
+
+@pytest.fixture(scope="module")
+def long_status(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Outcome]:
+    path = tmp_path_factory.mktemp("long")
+    for number in range(1, STORIES + 1):
+        argv = ["add", "story", f"story number {number}", "--given", "a", "--when", "b"]
+        on_day([*argv, "--then", "c"], path)
+    return path, on_day(["status"], path)
+
+
+@pytest.fixture(scope="module")
+def over(long_status: tuple[Path, Outcome]) -> Outcome:
+    path, status = long_status
+    return on_day(["context", "--budget", str(len(status.out) - 20)], path)
+
+
+class TestAStatusLongerThanTheBudget:
+    def test_context_exits_with_zero(self, over: Outcome) -> None:
+        assert over.status == 0
+
+    def test_context_is_at_most_the_budget(
+        self, over: Outcome, long_status: tuple[Path, Outcome]
+    ) -> None:
+        assert 0 < len(over.out) <= len(long_status[1].out) - 20
+
+    def test_context_keeps_the_header_of_every_bucket(self, over: Outcome) -> None:
+        headers = [line for line in over.out.splitlines() if not line[:1].isspace()]
+        assert headers[:3] == ["Backlog (8)", "In Progress (0)", "Completed (0)"]
+
+    def test_context_ends_with_the_count_of_the_status_lines_left_out(self, over: Outcome) -> None:
+        last = over.out.splitlines()[-1]
+        assert re.fullmatch(r"\.\.\. \d+ more status lines: fgraph status", last)

@@ -26,3 +26,16 @@ noted = 2026-12-09 07:34:30+00:00
 about = [
     "mcp-server",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Settles S-0231#1, decided by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress): graph, scope PATH and start --slug stay on the CLI and get no tool, since no session asks for them; each is filed when one does. S-0231 adds one argument, backlog (true or false, false by default), to the tool status, answering what fgraph status --backlog --format json prints; --all and --times are not added. The length of a whole Backlog answer is checked by the drafter before the Tasks are filed."
+noted = 2026-12-09 20:58:30+00:00
+mark = "standing"
+about = [
+    "mcp-server",
+    "backlog",
+]
+supersedes = [
+    "S-0231#1",
+]

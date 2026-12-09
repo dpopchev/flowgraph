@@ -34,3 +34,13 @@ about = [
     "gate",
     "check",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-b0127: two Tasks, complexity medium. development.lint is a key that holds a shell command, so it is held from the tool config_set of fgraph mcp, as gate, bump and install are, and set by the developer with fgraph config set. fgraph complete runs it after the check and its red, in the worktree, with the files the commit changed outside the record that still exist appended by shlex.join; a non-zero status refuses with \"T-NNNN cannot complete: development.lint = CMD exited with status N\" and its last 10 lines, the Task staying started. The value this repository takes after the landing, set by the developer: ruff check, ruff format --check and pyright on the .py files given alone, nothing run when none is given."
+noted = 2026-12-09 23:38:12+00:00
+mark = "standing"
+about = [
+    "gate",
+    "check",
+]

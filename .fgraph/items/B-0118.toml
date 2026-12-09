@@ -57,6 +57,15 @@ guard = true
 expected_output = "tests/functional/test_mcp_older_server.py passes: the tool status with a differing installed version answers a reconnect text naming 99.0.0, the output of the run staying the first text; the same version gives one text and no reconnect; an argument refusal (tool brief with an unknown argument), a run refusal (start S-9999) and a record the server refuses (an item file that is not valid TOML, the case of B-0118#3) each say reconnect"
 created = 2026-12-09 16:27:16+00:00
 
+[[tasks]]
+id = "T-1313"
+state = "backlog"
+title = "Say in docs/domain-model.md that a tool answer holds a text to reconnect -> the page states it"
+description = "Changes docs/domain-model.md alone, one sentence. Read lines 1515-1535 first and match the real wording: the drafter's edit did not match the page (B-0118#5). The serverInfo example near line 1654 is the reply to initialize, unchanged, and is not edited."
+check = "grep -q \"reconnect\" docs/domain-model.md"
+expected_output = "the paragraph on fgraph mcp in docs/domain-model.md, near line 1525 (after the tool error naming the first one), says that the answer of every call, an error of it included, ends with a text to reconnect when the installed fgraph is not the version the server started with"
+created = 2026-12-09 16:30:20+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open for the developer when it is ordered: whether every tool answer of a running fgraph mcp older than the installed fgraph says that the two versions differ and that the session should reconnect, or the answer of the tool status alone. The expected says \"a tool answer, status at the least\" and is worded once this is decided."

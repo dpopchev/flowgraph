@@ -2,10 +2,10 @@
 
 The record of a development with the key left out or set to an agent works as before: a Story
 is added without a complexity and started without an agent. Run end to end through `run` on
-the files of a record in a temporary directory, and on a real git repository for the guards.
+the files of a record in a temporary directory, and on the fake of the port of git,
+tests/functional/fake_git.py, for the guards; no git process is started (F-0047#1).
 """
 
-import subprocess
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
@@ -13,7 +13,8 @@ from pathlib import Path
 import pytest
 
 from flowgraph.cli import read_config
-from tests.functional.command import Outcome, fgraph, fgraph_on_git
+from tests.functional.command import Outcome, fgraph, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -38,12 +39,6 @@ ADD_TASK = [
     "make test",
 ]
 START_PLAIN = ["start", "S-0001"]
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
 def without_git(argv: Sequence[str], cwd: Path) -> Outcome:
@@ -51,15 +46,9 @@ def without_git(argv: Sequence[str], cwd: Path) -> Outcome:
     return fgraph(argv, cwd, record=False, load_config=read_config)
 
 
-def in_git(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd, whose record is `.fgraph/`, on its files and the real git."""
-    return fgraph_on_git(argv, cwd, record=False)
-
-
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def in_git(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
+    """Run the command in cwd, whose record is `.fgraph/`, on its files and the fake git."""
+    return fgraph_on_fake(argv, cwd, repo, record=False)
 
 
 @pytest.fixture
@@ -90,37 +79,23 @@ class TestTheDriverLeftOutOfARecordWithTheDevelopmentOn:
 
 
 @pytest.fixture
-def repository(tmp_path: Path) -> Path:
-    """A git repository on main whose first commit holds the config.toml of the record.
+def repo(tmp_path: Path) -> FakeGit:
+    """A repository on main whose first commit holds the config.toml of the record.
 
     The config turns the development on and leaves the driver out.
     """
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
-    (path / ".fgraph").mkdir()
-    (path / CONFIG).write_text(ENABLED, encoding="utf-8")
-    git(path, "add", ".fgraph/config.toml")
-    git(path, "commit", "--quiet", "--message", "chore: turn the development on")
-    return path
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    repo = FakeGit(tmp_path / "project")
+    (repo.checkout / ".fgraph").mkdir()
+    (repo.checkout / CONFIG).write_text(ENABLED, encoding="utf-8")
+    repo.commit_all(repo.checkout, "chore: turn the development on")
+    return repo
 
 
 class TestAStoryAddedAndStartedOnARecordLeavingTheDriverOut:
-    def test_add_without_a_complexity_exits_with_zero(self, repository: Path) -> None:
-        assert in_git(ADD_STORY, repository).status == 0
+    def test_add_without_a_complexity_exits_with_zero(self, repo: FakeGit) -> None:
+        assert in_git(ADD_STORY, repo.checkout, repo).status == 0
 
-    def test_start_without_an_agent_exits_with_zero(self, repository: Path) -> None:
-        in_git(ADD_STORY, repository)
-        in_git(ADD_TASK, repository)
-        assert in_git(START_PLAIN, repository).status == 0
+    def test_start_without_an_agent_exits_with_zero(self, repo: FakeGit) -> None:
+        in_git(ADD_STORY, repo.checkout, repo)
+        in_git(ADD_TASK, repo.checkout, repo)
+        assert in_git(START_PLAIN, repo.checkout, repo).status == 0

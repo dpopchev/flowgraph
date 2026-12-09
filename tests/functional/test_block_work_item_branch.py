@@ -2,18 +2,19 @@
 
 The block is one commit of the branch of the work item; main lists it blocked, refuses the block
 written there, counts it against development.parallel and refuses its landing. Run end to end
-through `run` on a real git repository in a temporary directory, never a faked git; the
-identity of its commits comes from the environment and no git config is read.
+through `run` on the fake of the port of git, tests/functional/fake_git.py; no git process is
+started (F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -24,6 +25,17 @@ CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 TITLE = "Raise the Stories fgraph lists from 0 to 1"
 ADD_STORY = ["add", "story", TITLE, *CRITERION]
 ADD_OTHER = ["add", "story", "another title", *CRITERION]
+
+
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
 
 
 def task(parent: str) -> list[str]:
@@ -39,52 +51,25 @@ LAND = ["land", "S-0001", "--message", "feat: land the first Story"]
 BRANCH = "wi/S-0001-raise-the-stories-fgraph"
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 STORY_FILE = ".fgraph/items/S-0001.toml"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
-
-
-def turn_development_on(checkout: Path) -> None:
+def turn_development_on(repo: FakeGit) -> None:
     """Commit the development on, one work item at once, as the config.toml of the record."""
-    record = checkout / ".fgraph"
+    record = repo.checkout / ".fgraph"
     record.mkdir()
     (record / "config.toml").write_text(
         "[development]\nenabled = true\nparallel = 1\n", encoding="utf-8"
     )
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    repo.commit_all(repo.checkout, "chore: turn the development on")
 
 
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
+def checkout(repo: FakeGit) -> Path:
     """The checkout of main: S-0001 started on its worktree branch, S-0002 in Backlog."""
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
-    turn_development_on(path)
+    turn_development_on(repo)
     for argv in (ADD_STORY, task("S-0001"), ADD_OTHER, task("S-0002"), ["start", "S-0001"]):
-        fgraph(argv, path, **UNCHECKED)
-    return path
+        fgraph(argv, repo.checkout, repo, **UNCHECKED)
+    return repo.checkout
 
 
 @pytest.fixture
@@ -94,46 +79,47 @@ def worktree(checkout: Path, tmp_path: Path) -> Path:
 
 
 @pytest.fixture
-def blocked(worktree: Path) -> Outcome:
+def blocked(worktree: Path, repo: FakeGit) -> Outcome:
     """The block of S-0001 run in its worktree."""
-    return fgraph(BLOCK, worktree, **UNCHECKED)
+    return fgraph(BLOCK, worktree, repo, **UNCHECKED)
 
 
 def test_the_block_in_the_worktree_is_one_commit_of_its_branch_holding_its_file_alone(
-    blocked: Outcome, worktree: Path
+    blocked: Outcome, worktree: Path, repo: FakeGit
 ) -> None:
-    assert (
-        blocked.status,
-        git(worktree, "log", "-1", "--format=%s"),
-        git(worktree, "show", "--name-only", "--format=", "HEAD"),
-    ) == (0, "chore: block S-0001 in the record", STORY_FILE)
+    head = repo.head(worktree)
+    assert (blocked.status, head.message, repo.changed_files(head.sha)) == (
+        0,
+        "chore: block S-0001 in the record",
+        [STORY_FILE],
+    )
 
 
-def test_status_on_main_lists_it_blocked(blocked: Outcome, checkout: Path) -> None:
+def test_status_on_main_lists_it_blocked(blocked: Outcome, checkout: Path, repo: FakeGit) -> None:
     assert f"! S-0001  0/1 T  {TITLE}\n  waiting on developer: no key\n" in (
-        fgraph(["status"], checkout, **UNCHECKED).out
+        fgraph(["status"], checkout, repo, **UNCHECKED).out
     )
 
 
 def test_the_block_on_main_is_refused_naming_the_worktree_and_writes_nothing(
-    checkout: Path, worktree: Path
+    checkout: Path, worktree: Path, repo: FakeGit
 ) -> None:
-    outcome = fgraph(BLOCK, checkout, **UNCHECKED)
+    outcome = fgraph(BLOCK, checkout, repo, **UNCHECKED)
     assert (
         outcome.status,
         outcome.err.splitlines()[-1:],
-        git(checkout, "status", "--porcelain"),
+        repo.uncommitted(checkout),
     ) == (
         2,
         [f"fgraph: error: S-0001 is started: its Tasks are written in its worktree, {worktree}"],
-        "",
+        [],
     )
 
 
 def test_a_start_beside_it_is_refused_under_development_parallel(
-    blocked: Outcome, checkout: Path
+    blocked: Outcome, checkout: Path, repo: FakeGit
 ) -> None:
-    outcome = fgraph(["start", "S-0002"], checkout, **UNCHECKED)
+    outcome = fgraph(["start", "S-0002"], checkout, repo, **UNCHECKED)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
         ["fgraph: error: S-0002 cannot start: development.parallel = 1, started already: S-0001"],
@@ -141,29 +127,24 @@ def test_a_start_beside_it_is_refused_under_development_parallel(
 
 
 def test_its_landing_is_refused_naming_the_block_and_merges_nothing(
-    blocked: Outcome, checkout: Path
+    blocked: Outcome, checkout: Path, repo: FakeGit
 ) -> None:
-    outcome = fgraph(LAND, checkout, **UNCHECKED)
+    outcome = fgraph(LAND, checkout, repo, **UNCHECKED)
     assert (
         outcome.status,
         outcome.err.splitlines()[-1:],
-        git(checkout, "status", "--porcelain"),
-        git(checkout, "branch", "--list", BRANCH),
-    ) == (2, ["fgraph: error: S-0001 is blocked: unblock it first"], "", f"+ {BRANCH}")
+        repo.uncommitted(checkout),
+        BRANCH in repo.heads,
+    ) == (2, ["fgraph: error: S-0001 is blocked: unblock it first"], [], True)
 
 
 def test_once_unblocked_in_its_worktree_with_its_task_completed_it_lands(
-    blocked: Outcome, checkout: Path, worktree: Path
+    blocked: Outcome, checkout: Path, worktree: Path, repo: FakeGit
 ) -> None:
-    fgraph(LAND, checkout, **UNCHECKED)
-    fgraph(["unblock", "S-0001"], worktree, **UNCHECKED)
-    fgraph(["start", "T-0001"], worktree, **UNCHECKED)
+    fgraph(LAND, checkout, repo, **UNCHECKED)
+    fgraph(["unblock", "S-0001"], worktree, repo, **UNCHECKED)
+    fgraph(["start", "T-0001"], worktree, repo, **UNCHECKED)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
-    git(worktree, "add", "work.txt")
-    git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(
-        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
-        worktree,
-        **UNCHECKED,
-    )
-    assert fgraph(LAND, checkout, **UNCHECKED).status == 0
+    done = repo.commit_all(worktree, "feat: do the work of the Task")
+    fgraph(["complete", "T-0001", "--commit", done], worktree, repo, **UNCHECKED)
+    assert fgraph(LAND, checkout, repo, **UNCHECKED).status == 0

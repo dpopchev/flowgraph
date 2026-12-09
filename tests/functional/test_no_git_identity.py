@@ -1,62 +1,59 @@
 """The expected of B-0038: no git identity gives one line of fgraph and writes nothing.
 
-Run end to end through `run` on the real git in a temporary directory, never a faked git. The
-environment holds no identity and no git config of the machine is read: git is told to use only
-the config it is given, so the test is the same on every machine.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py, which
+refuses a commit with the GitError of no identity; no git process is started (F-0047#1). That
+git itself refuses a commit with no identity is proved by tests/development/git/test_git_command.py.
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from flowgraph.development.git_command import NO_IDENTITY
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
 MAKING: Effects = {"make_dir": Path.mkdir, "remove_dir": Path.rmdir}
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
-LINE = "fgraph: error: git has no identity to commit with: set user.name and user.email"
+LINE = f"fgraph: error: {NO_IDENTITY}"
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """No identity in the environment, and a git config that gives none and guesses none."""
-    for name in (
-        "GIT_AUTHOR_NAME",
-        "GIT_AUTHOR_EMAIL",
-        "GIT_COMMITTER_NAME",
-        "GIT_COMMITTER_EMAIL",
-        "EMAIL",
-    ):
-        monkeypatch.delenv(name, raising=False)
-    config = tmp_path / "gitconfig"
-    config.write_text("[user]\n\tuseConfigOnly = true\n", encoding="utf-8")
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(config))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+def fgraph(
+    argv: Sequence[str],
+    cwd: Path,
+    repo: FakeGit,
+    *,
+    record: bool = True,
+    **effects: Unpack[Effects],
+) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, record=record, **effects)
 
 
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
-    """A git repository on main with no commit, since no commit can be made without an identity."""
-    path = tmp_path / "project"
-    path.mkdir()
-    subprocess.run(
-        ["git", "init", "--quiet", "--initial-branch", "main"],
-        cwd=path,
-        check=True,
-        capture_output=True,
-    )
-    return path
+def repo(tmp_path: Path) -> FakeGit:
+    """A repository on main with no commit, whose commits are refused for want of an identity."""
+    repo = FakeGit(tmp_path / "project")
+    repo.refusing_commits = NO_IDENTITY
+    return repo
+
+
+@pytest.fixture
+def checkout(repo: FakeGit) -> Path:
+    """The checkout of the repository."""
+    return repo.checkout
 
 
 class TestAnInitWithoutIdentity:
     @pytest.fixture
-    def refused(self, checkout: Path) -> Outcome:
-        return fgraph(["init"], checkout, record=False, **MAKING)
+    def refused(self, checkout: Path, repo: FakeGit) -> Outcome:
+        return fgraph(["init"], checkout, repo, record=False, **MAKING)
 
     def test_exits_with_two(self, refused: Outcome) -> None:
         assert refused.status == 2
@@ -70,7 +67,7 @@ class TestAnInitWithoutIdentity:
 
 class TestAnAddWithoutIdentity:
     @pytest.fixture
-    def refused(self, checkout: Path) -> Outcome:
+    def refused(self, checkout: Path, repo: FakeGit) -> Outcome:
         (checkout / ".fgraph").mkdir()
         return fgraph(
             [
@@ -85,6 +82,7 @@ class TestAnAddWithoutIdentity:
                 "another",
             ],
             checkout,
+            repo,
             record=False,
             **MAKING,
         )

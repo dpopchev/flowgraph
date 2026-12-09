@@ -1,17 +1,18 @@
 """The criterion of a branch on an ignored record: `fgraph start` makes the branch of the Story.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
+process is started (F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -34,18 +35,17 @@ ADD_TASK = [
 BRANCH = "wi/S-0001-raise-the-stories-fgraph"
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 MESSAGE = "feat: land the first Story"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
 
 
 def enable_development(project: Path) -> None:
@@ -55,32 +55,19 @@ def enable_development(project: Path) -> None:
     (record / "config.toml").write_text("[development]\nenabled = true\n", encoding="utf-8")
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
+def checkout(repo: FakeGit) -> Path:
     """A git repository on main whose `.gitignore` names the record, holding a Story with a Task.
 
     The config.toml of the record turns the development on, ignored as the rest of it.
     """
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
+    path = repo.checkout
     (path / ".gitignore").write_text(".fgraph/\n", encoding="utf-8")
-    git(path, "add", ".gitignore")
-    git(path, "commit", "--quiet", "--message", "first")
+    repo.commit_all(path, "first")
+    repo.ignore(".fgraph/")
     enable_development(path)
-    fgraph(ADD_STORY, path, **UNCHECKED)
-    fgraph(ADD_TASK, path, **UNCHECKED)
+    fgraph(ADD_STORY, path, repo, **UNCHECKED)
+    fgraph(ADD_TASK, path, repo, **UNCHECKED)
     return path
 
 
@@ -92,8 +79,8 @@ def worktree(tmp_path: Path) -> Path:
 
 class TestAStoryStartedOnMainOnARecordGitIgnores:
     @pytest.fixture
-    def started(self, checkout: Path) -> Outcome:
-        return fgraph(["start", "S-0001"], checkout, **UNCHECKED)
+    def started(self, checkout: Path, repo: FakeGit) -> Outcome:
+        return fgraph(["start", "S-0001"], checkout, repo, **UNCHECKED)
 
     def test_start_exits_with_zero(self, started: Outcome) -> None:
         assert started.status == 0
@@ -107,74 +94,75 @@ class TestAStoryStartedOnMainOnARecordGitIgnores:
         assert started.err == ""
 
     def test_the_branch_is_checked_out_in_its_worktree(
-        self, started: Outcome, worktree: Path
+        self, started: Outcome, worktree: Path, repo: FakeGit
     ) -> None:
-        assert git(worktree, "branch", "--show-current") == BRANCH
+        assert repo.worktrees[worktree] == BRANCH
 
     def test_the_branch_is_at_the_head_of_main(
-        self, started: Outcome, checkout: Path, worktree: Path
+        self, started: Outcome, checkout: Path, worktree: Path, repo: FakeGit
     ) -> None:
-        assert git(worktree, "rev-parse", "HEAD") == git(checkout, "rev-parse", "HEAD")
+        assert repo.head(worktree).sha == repo.head(checkout).sha
 
-    def test_no_commit_is_made(self, started: Outcome, checkout: Path) -> None:
-        assert git(checkout, "rev-list", "--count", "HEAD") == "1"
+    def test_no_commit_is_made(self, started: Outcome, checkout: Path, repo: FakeGit) -> None:
+        assert len(repo.subjects("main")) == 1
 
     def test_a_task_of_the_story_is_started_in_the_checkout_of_main(
-        self, started: Outcome, checkout: Path
+        self, started: Outcome, checkout: Path, repo: FakeGit
     ) -> None:
-        outcome = fgraph(["start", "T-0001"], checkout, **UNCHECKED)
+        outcome = fgraph(["start", "T-0001"], checkout, repo, **UNCHECKED)
         assert (outcome.status, outcome.out) == (0, "started T-0001 of S-0001\n")
 
 
 class TestAStoryLandedOnARecordGitIgnores:
     @pytest.fixture
-    def landed(self, checkout: Path, worktree: Path) -> Outcome:
-        fgraph(["start", "S-0001"], checkout, **UNCHECKED)
-        fgraph(["start", "T-0001"], checkout, **UNCHECKED)
+    def landed(self, checkout: Path, worktree: Path, repo: FakeGit) -> Outcome:
+        fgraph(["start", "S-0001"], checkout, repo, **UNCHECKED)
+        fgraph(["start", "T-0001"], checkout, repo, **UNCHECKED)
         (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
-        git(worktree, "add", "work.txt")
-        git(worktree, "commit", "--quiet", "--message", "feat: do the work")
-        fgraph(
-            ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
-            checkout,
-            **UNCHECKED,
-        )
-        return fgraph(["land", "S-0001", "--message", MESSAGE], checkout, **UNCHECKED)
+        done = repo.commit_all(worktree, "feat: do the work")
+        fgraph(["complete", "T-0001", "--commit", done], checkout, repo, **UNCHECKED)
+        return fgraph(["land", "S-0001", "--message", MESSAGE], checkout, repo, **UNCHECKED)
 
     def test_land_exits_with_zero(self, landed: Outcome) -> None:
         assert landed.status == 0
 
-    def test_land_names_the_merge_commit(self, landed: Outcome, checkout: Path) -> None:
-        head = git(checkout, "rev-parse", "--short", "HEAD")
+    def test_land_names_the_merge_commit(
+        self, landed: Outcome, checkout: Path, repo: FakeGit
+    ) -> None:
+        head = repo.head(checkout).sha[:7]
         assert landed.out == f"landed S-0001 at {head}\nrun: an action -> another\n"
 
     def test_the_merge_commit_is_the_last_of_main_under_the_message(
-        self, landed: Outcome, checkout: Path
+        self, landed: Outcome, checkout: Path, repo: FakeGit
     ) -> None:
-        assert git(checkout, "log", "-1", "--format=%s") == MESSAGE
+        assert repo.head(checkout).message == MESSAGE
 
-    def test_the_record_is_not_committed(self, landed: Outcome, checkout: Path) -> None:
-        assert git(checkout, "rev-list", "--count", "HEAD") == "3"
+    def test_the_record_is_not_committed(
+        self, landed: Outcome, checkout: Path, repo: FakeGit
+    ) -> None:
+        assert len([sha for sha in repo.head(checkout).after if sha]) + 1 == 3
 
     def test_status_lists_the_story_under_completed_with_the_merge_commit(
-        self, landed: Outcome, checkout: Path
+        self, landed: Outcome, checkout: Path, repo: FakeGit
     ) -> None:
-        sha = git(checkout, "rev-parse", "--short", "HEAD")
-        assert fgraph(["status"], checkout, **UNCHECKED).out.splitlines()[-2:] == [
+        sha = repo.head(checkout).sha[:7]
+        assert fgraph(["status"], checkout, repo, **UNCHECKED).out.splitlines()[-2:] == [
             "Completed (1)",
             f"  S-0001  {sha}  Raise the Stories fgraph lists from 0 to 1",
         ]
 
-    def test_the_branch_is_removed(self, landed: Outcome, checkout: Path) -> None:
-        assert git(checkout, "branch", "--list", "wi/*") == ""
+    def test_the_branch_is_removed(self, landed: Outcome, checkout: Path, repo: FakeGit) -> None:
+        assert [name for name in repo.heads if name.startswith("wi/")] == []
 
     def test_the_worktree_is_removed(self, landed: Outcome, worktree: Path) -> None:
         assert not worktree.exists()
 
 
-def test_a_story_started_off_main_on_a_record_git_ignores_names_main(checkout: Path) -> None:
-    git(checkout, "switch", "--quiet", "--create", "a-feature")
-    outcome = fgraph(["start", "S-0001"], checkout, **UNCHECKED)
+def test_a_story_started_off_main_on_a_record_git_ignores_names_main(
+    checkout: Path, repo: FakeGit
+) -> None:
+    repo.switch(checkout, "a-feature")
+    outcome = fgraph(["start", "S-0001"], checkout, repo, **UNCHECKED)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
         [f"fgraph: error: S-0001 starts on main: {checkout} is on a-feature"],

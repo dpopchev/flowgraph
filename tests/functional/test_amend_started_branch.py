@@ -1,20 +1,19 @@
 """The amend of a started item with the development on: where the write is made, as one commit.
 
-A started work item is amended in its worktree, one commit of its branch, and refused on main
-naming that worktree; a started Feature is amended on main. Run end to end through `run` on a real
-git repository in a temporary directory, never a faked git; the identity of its commits comes from
-the environment and no git config is read.
+A started work item is amended in its worktree, one commit of its branch, and refused on main naming
+that worktree; a started Feature is amended on main. Run end to end through `run` on the fake of the
+port of git, tests/functional/fake_git.py; no git process is started (F-0047#1).
 """
 
-import subprocess
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -44,18 +43,17 @@ NEEDED = (
 )
 LEAF = "S-0001-raise-the-stories-fgraph"
 WORKTREE = Path("project.worktrees") / LEAF
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
 
 
 def refusal(outcome: Outcome) -> tuple[int, list[str]]:
@@ -63,44 +61,28 @@ def refusal(outcome: Outcome) -> tuple[int, list[str]]:
     return outcome.status, outcome.err.splitlines()[-1:]
 
 
-def last_commit(cwd: Path) -> tuple[str, str]:
+def last_commit(cwd: Path, repo: FakeGit) -> tuple[str, list[str]]:
     """The subject of the last commit of cwd and the files it changed."""
-    return (
-        git(cwd, "log", "-1", "--format=%s"),
-        git(cwd, "show", "--name-only", "--format=", "HEAD"),
-    )
+    head = repo.head(cwd)
+    return head.message, repo.changed_files(head.sha) or []
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
-def started(tmp_path: Path, *argvs: Sequence[str]) -> Path:
+def started(repo: FakeGit, *argvs: Sequence[str]) -> Path:
     """The checkout of main with the development on, each command run in it in turn."""
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
+    path = repo.checkout
     record = path / ".fgraph"
     record.mkdir()
     (record / "config.toml").write_text("[development]\nenabled = true\n", encoding="utf-8")
-    git(path, "add", ".fgraph/config.toml")
-    git(path, "commit", "--quiet", "--message", "chore: turn the development on")
+    repo.commit_all(path, "chore: turn the development on")
     for argv in argvs:
-        fgraph(argv, path)
+        fgraph(argv, path, repo)
     return path
 
 
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
+def checkout(tmp_path: Path, repo: FakeGit) -> Path:
     """The checkout of main: S-0001 with one Task, started on its worktree branch."""
-    return started(tmp_path, ADD_STORY, ADD_TASK, ["start", "S-0001"])
+    return started(repo, ADD_STORY, ADD_TASK, ["start", "S-0001"])
 
 
 @pytest.fixture
@@ -111,69 +93,75 @@ def worktree(checkout: Path, tmp_path: Path) -> Path:
 
 class TestAStartedStoryAmendedInItsWorktree:
     @pytest.fixture
-    def commits(self, worktree: Path) -> str:
-        return git(worktree, "rev-list", "--count", "HEAD")
+    def commits(self, worktree: Path, repo: FakeGit) -> int:
+        return len(repo.subjects(repo.head(worktree).sha))
 
     @pytest.fixture
-    def amended(self, commits: str, worktree: Path) -> Outcome:
-        return fgraph(AMEND_STORY, worktree)
+    def amended(self, commits: int, worktree: Path, repo: FakeGit) -> Outcome:
+        return fgraph(AMEND_STORY, worktree, repo)
 
     def test_amend_exits_with_zero_and_names_the_story(self, amended: Outcome) -> None:
         assert (amended.status, amended.out) == (0, "amended S-0001\n")
 
     def test_the_commit_is_the_amend_with_the_file_of_the_story_alone(
-        self, amended: Outcome, worktree: Path
+        self, amended: Outcome, worktree: Path, repo: FakeGit
     ) -> None:
-        assert last_commit(worktree) == (
+        assert last_commit(worktree, repo) == (
             "chore: amend S-0001 in the record",
-            ".fgraph/items/S-0001.toml",
+            [".fgraph/items/S-0001.toml"],
         )
 
     def test_the_branch_holds_one_commit_more(
-        self, amended: Outcome, commits: str, worktree: Path
+        self, amended: Outcome, commits: int, worktree: Path, repo: FakeGit
     ) -> None:
-        assert git(worktree, "rev-list", "--count", "HEAD") == str(int(commits) + 1)
+        assert len(repo.subjects(repo.head(worktree).sha)) == commits + 1
 
 
 class TestAStartedStoryAmendedInTheCheckoutOfMain:
     @pytest.fixture
-    def refused(self, checkout: Path) -> Outcome:
-        return fgraph(AMEND_STORY, checkout)
+    def refused(self, checkout: Path, repo: FakeGit) -> Outcome:
+        return fgraph(AMEND_STORY, checkout, repo)
 
     def test_amend_names_the_worktree_of_the_story(self, refused: Outcome, worktree: Path) -> None:
         where = f"its Tasks are written in its worktree, {worktree}"
         assert refusal(refused) == (2, [f"fgraph: error: S-0001 is started: {where}"])
 
-    def test_nothing_is_written_on_main(self, refused: Outcome, checkout: Path) -> None:
-        assert (
-            git(checkout, "status", "--porcelain"),
-            git(checkout, "log", "-1", "--format=%s"),
-        ) == ("", "chore: start S-0001 in the record")
+    def test_nothing_is_written_on_main(
+        self, refused: Outcome, checkout: Path, repo: FakeGit
+    ) -> None:
+        assert (repo.uncommitted(checkout), repo.head(checkout).message) == (
+            [],
+            "chore: start S-0001 in the record",
+        )
 
 
-def test_an_amend_without_a_deviation_of_a_story_on_main_is_refused(checkout: Path) -> None:
-    assert refusal(fgraph(AMEND_THEN, checkout)) == (2, [f"fgraph: error: {NEEDED}"])
+def test_an_amend_without_a_deviation_of_a_story_on_main_is_refused(
+    checkout: Path, repo: FakeGit
+) -> None:
+    assert refusal(fgraph(AMEND_THEN, checkout, repo)) == (2, [f"fgraph: error: {NEEDED}"])
 
 
 def test_the_story_amended_in_its_worktree_is_listed_on_main_with_its_deviation(
-    checkout: Path, worktree: Path
+    checkout: Path, worktree: Path, repo: FakeGit
 ) -> None:
-    fgraph(AMEND_STORY, worktree)
-    shown = fgraph(["show", "S-0001"], checkout).out
+    fgraph(AMEND_STORY, worktree, repo)
+    shown = fgraph(["show", "S-0001"], checkout, repo).out
     assert ("  then         a new state\n" in shown, D in shown) == (True, True)
 
 
-def test_the_amend_of_a_feature_on_main_is_one_commit_with_its_file_alone(tmp_path: Path) -> None:
-    path = started(tmp_path, ADD_FEATURE, ADD_UNDER, ADD_TASK, ["start", "F-0001"])
-    outcome = fgraph(AMEND_FEATURE, path)
-    assert (outcome.status, last_commit(path)) == (
+def test_the_amend_of_a_feature_on_main_is_one_commit_with_its_file_alone(repo: FakeGit) -> None:
+    path = started(repo, ADD_FEATURE, ADD_UNDER, ADD_TASK, ["start", "F-0001"])
+    outcome = fgraph(AMEND_FEATURE, path, repo)
+    assert (outcome.status, last_commit(path, repo)) == (
         0,
-        ("chore: amend F-0001 in the record", ".fgraph/items/F-0001.toml"),
+        ("chore: amend F-0001 in the record", [".fgraph/items/F-0001.toml"]),
     )
 
 
-def test_the_amend_of_a_feature_on_the_branch_of_its_work_item_is_refused(tmp_path: Path) -> None:
-    started(tmp_path, ADD_FEATURE, ADD_UNDER, ADD_TASK, ["start", "F-0001"])
-    refused = fgraph(AMEND_FEATURE, tmp_path / WORKTREE)
+def test_the_amend_of_a_feature_on_the_branch_of_its_work_item_is_refused(
+    tmp_path: Path, repo: FakeGit
+) -> None:
+    started(repo, ADD_FEATURE, ADD_UNDER, ADD_TASK, ["start", "F-0001"])
+    refused = fgraph(AMEND_FEATURE, tmp_path / WORKTREE, repo)
     alone = f"the branch wi/{LEAF} writes S-0001 alone"
     assert refusal(refused) == (2, [f"fgraph: error: F-0001 is not written here: {alone}"])

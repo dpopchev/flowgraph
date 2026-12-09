@@ -108,6 +108,8 @@ class FakeGit:
     held: tuple[Tree, Commit] | None = None
     rules: list[IgnoreRule] = field(default_factory=list)
     refusing: bool = False
+    refusing_commits: str = ""
+    config: dict[str, str] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         self.checkout.mkdir(parents=True, exist_ok=True)
@@ -181,6 +183,13 @@ class FakeGit:
             self.tracked.add(branch)
         return self.origin
 
+    def find_named(self, directory: Path) -> Path | None:
+        """The folder the key fgraph.record names under the top of the work tree the directory is
+        inside; None outside a work tree, with no key and for an empty value."""
+        inside = [path for path in (directory, *directory.parents) if path in self.worktrees]
+        value = self.config.get("fgraph.record", "")
+        return inside[0] / value if inside and value else None
+
     def ignore(self, pattern: str, source: str = ".gitignore", line: int = 1) -> None:
         """Add a rule that ignores each path whose name, or whose path from the top, matches."""
         self.rules.append(IgnoreRule(source, line, pattern))
@@ -209,6 +218,8 @@ class FakeGit:
     # -- the steps of the port ---------------------------------------------------------------
 
     def commit_files(self, top: Path, files: Sequence[Path], message: str) -> str:
+        if self.refusing_commits:
+            raise GitError(self.refusing_commits)
         on_disk = read_tree(top)
         named = {file.as_posix() for file in files}
         kept = {name: held for name, held in self.head(top).tree.items() if name not in named}

@@ -7,10 +7,11 @@ the id it held.
 
 The Decision of S-0120: a pointer, never a read of board 1. `archive.board` names the `.board/`;
 `fgraph show` of an id of board 1 says where it is archived and the item file that holds it, and no
-file of the archive is opened. Run end to end through `run` on the real files in tmp_path.
+file of the archive is opened. Run end to end through `run` on the real files in tmp_path, and,
+for the commits, on the fake of the port of git, tests/functional/fake_git.py; no git process is
+started (F-0047#1).
 """
 
-import subprocess
 import tomllib
 from collections.abc import Sequence
 from datetime import UTC, datetime
@@ -19,7 +20,8 @@ from pathlib import Path
 import pytest
 
 from flowgraph.cli import read_config
-from tests.functional.command import Outcome, fgraph, fgraph_on_git
+from tests.functional.command import Outcome, fgraph, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -37,12 +39,6 @@ ADD_STORY = [
 ]
 ADD_TASK = ["add", "task", "a task title", "--parent", "S-0001", "--output", "an output"]
 SET = ["config", "set", "archive.board", ".board"]
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 BOARD = {
     "board.toml": "a binding of board 1\n",
     "items/E-007.md": "a closed Epic\n",
@@ -57,17 +53,11 @@ LINE = (
 NO_ID = "fgraph: error: {!r} is no Story, Upkeep, Bug, Spike or Feature id nor the name of a term"
 
 
-def on_board(argv: Sequence[str], cwd: Path, git: bool = False) -> Outcome:
-    """Run the command in cwd on its files, on the real git when git is true, else on none."""
-    if git:
-        return fgraph_on_git(argv, cwd, record=False, make_dir=Path.mkdir)
+def on_board(argv: Sequence[str], cwd: Path, repo: FakeGit | None = None) -> Outcome:
+    """Run the command in cwd on its files, on the fake git of the repository, else on none."""
+    if repo is not None:
+        return fgraph_on_fake(argv, cwd, repo, record=False, make_dir=Path.mkdir)
     return fgraph(argv, cwd, record=False, load_config=read_config, make_dir=Path.mkdir)
-
-
-def run_git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
 
 
 def last_line(outcome: Outcome) -> str:
@@ -86,17 +76,6 @@ def board_bytes(project: Path) -> dict[str, bytes]:
     return {
         str(p.relative_to(root)): p.read_bytes() for p in sorted(root.rglob("*")) if p.is_file()
     }
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
 
 
 @pytest.fixture
@@ -214,13 +193,14 @@ class TestWhatStaysAsItWas:
         assert board_bytes(beside) == before
 
     def test_no_commit_of_fgraph_holds_a_file_of_the_old_board(self, beside: Path) -> None:
-        run_git(beside, "init", "--quiet", "--initial-branch", "main")
-        run_git(beside, "add", ".board")
-        run_git(beside, "commit", "--quiet", "--message", "add the board")
-        on_board(["init"], beside, git=True)
-        on_board(SET, beside, git=True)
-        on_board(ADD_STORY, beside, git=True)
-        assert (
-            run_git(beside, "status", "--porcelain"),
-            run_git(beside, "log", "--format=%s", "--", ".board"),
-        ) == ("", "add the board")
+        repo = FakeGit(beside)
+        repo.commit_all(beside, "add the board")
+        on_board(["init"], beside, repo)
+        on_board(SET, beside, repo)
+        on_board(ADD_STORY, beside, repo)
+        touching = [
+            message
+            for sha, message in repo.subjects("main")
+            if any(name.startswith(".board/") for name in repo.changed_files(sha) or [])
+        ]
+        assert (repo.uncommitted(beside), touching) == ([], ["add the board"])

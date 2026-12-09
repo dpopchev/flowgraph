@@ -1,12 +1,11 @@
 """The criterion of a guard: a Task added with --guard is completed and named a guard.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read. The
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
+process is started (F-0047#1). The
 Task is started and completed in the worktree of its Story, where its work is.
 """
 
 import json
-import subprocess
 import tomllib
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -17,7 +16,8 @@ from typing import Any
 import pytest
 
 from flowgraph.cli import run_gate
-from tests.functional.command import Outcome, fgraph_on_git
+from tests.functional.command import Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -27,12 +27,12 @@ TITLE = "Raise the Stories fgraph lists from 0 to 1"
 ADD_STORY = ["add", "story", TITLE, *CRITERION]
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 ON = "[development]\nenabled = true\n"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
 
 
 @dataclass(frozen=True)
@@ -49,42 +49,34 @@ class Guarded:
     after: dict[str, Any]
 
 
-def gated(argv: Sequence[str], cwd: Path) -> Outcome:
-    """Run the command in cwd on the real git, its gate and check run by the gate.
+def gated(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
+    """Run the command in cwd on the fake git, its gate and check run by the gate.
 
     An argument argparse refuses exits the parser, kept as the status it exits with; a directory a
     failed step never made runs nothing, so the steps after it run to their end.
     """
     if not cwd.is_dir():
         return Outcome(2, "", "")
-    return fgraph_on_git(argv, cwd, run_gate=run_gate, run_check=run_gate)
+    return fgraph_on_fake(argv, cwd, repo, run_gate=run_gate, run_check=run_gate)
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
-
-
-def started_task(tmp_path: Path, *extra: str) -> tuple[Path, Outcome]:
+def started_task(repo: FakeGit, *extra: str) -> tuple[Path, Outcome]:
     """The worktree of a started Story that holds T-0001, started; with the outcome of its add."""
-    checkout = tmp_path / "project"
+    checkout = repo.checkout
     record = checkout / ".fgraph"
     record.mkdir(parents=True)
-    git(checkout, "init", "--quiet", "--initial-branch", "main")
     (record / "config.toml").write_text(ON, encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
-    gated(ADD_STORY, checkout)
+    repo.commit_all(checkout, "chore: turn the development on")
+    gated(ADD_STORY, checkout, repo)
     add_task = ["add", "task", "a title", "--parent", "S-0001", "--output", "changed: work.txt"]
-    added = gated([*add_task, "--check", "true", *extra], checkout)
-    gated(["start", "S-0001"], checkout)
-    worktree = tmp_path / WORKTREE
-    gated(["start", "T-0001"], worktree)
+    added = gated([*add_task, "--check", "true", *extra], checkout, repo)
+    gated(["start", "S-0001"], checkout, repo)
+    worktree = checkout.parent / WORKTREE
+    gated(["start", "T-0001"], worktree, repo)
     return worktree, added
 
 
-def worked(worktree: Path) -> str:
+def worked(worktree: Path, repo: FakeGit) -> str:
     """Commit a work file through fgraph, whose subject cites T-0001; the sha of that commit.
 
     A worktree a failed step never made holds none, and its sha is empty.
@@ -92,8 +84,8 @@ def worked(worktree: Path) -> str:
     if not worktree.is_dir():
         return ""
     (worktree / "work.txt").write_text("work\n", encoding="utf-8")
-    gated(["commit", "T-0001", "--message", "feat: the work"], worktree)
-    return git(worktree, "rev-parse", "HEAD")
+    gated(["commit", "T-0001", "--message", "feat: the work"], worktree, repo)
+    return repo.head(worktree).sha
 
 
 def first_task(document: dict[str, Any]) -> dict[str, Any]:
@@ -113,41 +105,30 @@ def task_table(worktree: Path) -> dict[str, Any]:
     return first_task(tomllib.loads(path.read_text(encoding="utf-8")) if path.is_file() else {})
 
 
-def listing(worktree: Path) -> tuple[str, dict[str, Any], dict[str, Any]]:
+def listing(worktree: Path, repo: FakeGit) -> tuple[str, dict[str, Any], dict[str, Any]]:
     """The text of show S-0001, its JSON and the JSON of the brief, read in the worktree."""
-    shown = gated(["show", "S-0001"], worktree).out
-    shown_json = read_json(gated(["show", "S-0001", "--format", "json"], worktree).out)
-    briefed = read_json(gated(["brief", "S-0001", "--format", "json"], worktree).out)
+    shown = gated(["show", "S-0001"], worktree, repo).out
+    shown_json = read_json(gated(["show", "S-0001", "--format", "json"], worktree, repo).out)
+    briefed = read_json(gated(["brief", "S-0001", "--format", "json"], worktree, repo).out)
     return shown, shown_json, briefed
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
 @pytest.fixture
-def guarded(tmp_path: Path) -> Guarded:
+def guarded(repo: FakeGit) -> Guarded:
     """T-0001 added with --guard, shown, read, worked on, completed and read again."""
-    worktree, added = started_task(tmp_path, "--guard")
-    shown, shown_json, briefed = listing(worktree)
+    worktree, added = started_task(repo, "--guard")
+    shown, shown_json, briefed = listing(worktree, repo)
     before = task_table(worktree)
-    sha = worked(worktree)
-    completed = gated(["complete", "T-0001", "--commit", sha], worktree)
+    sha = worked(worktree, repo)
+    completed = gated(["complete", "T-0001", "--commit", sha], worktree, repo)
     return Guarded(added, shown, shown_json, briefed, before, sha, completed, task_table(worktree))
 
 
 @pytest.fixture
-def plain(tmp_path: Path) -> tuple[Path, str, dict[str, Any]]:
+def plain(repo: FakeGit) -> tuple[Path, str, dict[str, Any]]:
     """T-0001 added without --guard: its worktree, the text of show and the table of the file."""
-    worktree, _ = started_task(tmp_path)
-    shown, _, _ = listing(worktree)
+    worktree, _ = started_task(repo)
+    shown, _, _ = listing(worktree, repo)
     return worktree, shown, task_table(worktree)
 
 
@@ -175,12 +156,12 @@ class TestATaskAddedWithGuard:
         assert guarded.after.get("guard") is True
 
 
-def test_a_guard_with_no_check_is_refused_by_name(tmp_path: Path) -> None:
+def test_a_guard_with_no_check_is_refused_by_name(tmp_path: Path, repo: FakeGit) -> None:
     checkout = tmp_path / "plain"
     checkout.mkdir()
-    gated(ADD_STORY, checkout)
+    gated(ADD_STORY, checkout, repo)
     argv = ["add", "task", "a title", "--parent", "S-0001", "--output", "an output", "--guard"]
-    refused = gated(argv, checkout)
+    refused = gated(argv, checkout, repo)
     said = "fgraph: error: a guard needs its check: --guard is given with --check COMMAND"
     assert (refused.status, refused.err.splitlines()[-1:]) == (2, [said])
 

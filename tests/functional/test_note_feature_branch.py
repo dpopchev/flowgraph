@@ -1,16 +1,18 @@
 """The note of a Feature with the development on: written on main alone, as one commit.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
+process is started (F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -32,59 +34,46 @@ ADD_TASK = [
 NOTE = ["note", "F-0001", "--finding", "the budget is not agreed"]
 LEAF = "S-0001-raise-the-stories-fgraph"
 FEATURE_FILE = ".fgraph/items/F-0001.toml"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
 
 
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
+
+
+@pytest.fixture
+def checkout(repo: FakeGit) -> Path:
     """The checkout of main of a repository with the development on, S-0001 of F-0001 started."""
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
+    path = repo.checkout
     record = path / ".fgraph"
     record.mkdir()
     (record / "config.toml").write_text("[development]\nenabled = true\n", encoding="utf-8")
-    git(path, "add", ".fgraph/config.toml")
-    git(path, "commit", "--quiet", "--message", "chore: turn the development on")
+    repo.commit_all(path, "chore: turn the development on")
     for argv in (ADD_FEATURE, ADD_STORY, ADD_TASK, ["start", "F-0001"]):
-        fgraph(argv, path)
+        fgraph(argv, path, repo)
     return path
 
 
-def test_the_note_of_a_feature_on_main_is_one_commit_with_its_file_alone(checkout: Path) -> None:
-    fgraph(NOTE, checkout)
+def test_the_note_of_a_feature_on_main_is_one_commit_with_its_file_alone(
+    checkout: Path, repo: FakeGit
+) -> None:
+    fgraph(NOTE, checkout, repo)
     assert (
-        git(checkout, "log", "-1", "--format=%s"),
-        git(checkout, "show", "--name-only", "--format=", "HEAD"),
+        repo.head(checkout).message,
+        "\n".join(repo.changed_files(repo.head(checkout).sha) or []),
     ) == ("chore: note F-0001 in the record", FEATURE_FILE)
 
 
 def test_the_note_of_a_feature_on_the_branch_of_its_story_is_refused(
-    checkout: Path, tmp_path: Path
+    checkout: Path, tmp_path: Path, repo: FakeGit
 ) -> None:
-    refused = fgraph(NOTE, tmp_path / "project.worktrees" / LEAF)
+    refused = fgraph(NOTE, tmp_path / "project.worktrees" / LEAF, repo)
     alone = f"the branch wi/{LEAF} writes S-0001 alone"
     assert (refused.status, refused.err.splitlines()[-1:]) == (
         2,

@@ -1,38 +1,39 @@
 """The criterion of S-0216: fgraph remove NAME --reason TEXT takes out a term nothing names.
 
-Run end to end through `run` on real files in a temporary directory; its commit is read from a
-real git repository, whose identity comes from the environment and no git config is read.
+Run end to end through `run` on real files in a temporary directory and the fake of the port of
+git, tests/functional/fake_git.py, from which its commit is read; no git process is started
+(F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 WIDGET = ["add", "term", "widget", "--means", "a word nothing uses"]
 GADGET = ["add", "term", "gadget", "--means", "a word another names"]
 STORY_ABOUT_WIDGET = ["add", "story", "the title", *CRITERION, "--about", "widget"]
 LINE_ABOUT_WIDGET = ["note", "S-0001", "--finding", "x", "--about", "widget"]
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
 
 
 def term_file(cwd: Path, name: str) -> Path:
@@ -40,34 +41,21 @@ def term_file(cwd: Path, name: str) -> Path:
     return cwd / ".fgraph" / "terms" / f"{name}.toml"
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
-    """A git repository on main with one commit, whose record is tracked."""
-    path = tmp_path / "project"
+def checkout(repo: FakeGit) -> Path:
+    """The checkout of main with one commit, whose record is tracked."""
+    path = repo.checkout
     (path / ".fgraph").mkdir(parents=True)
-    git(path, "init", "--quiet", "--initial-branch", "main")
     (path / ".fgraph" / "config.toml").write_text("[git]\ncommit = true\n", encoding="utf-8")
-    git(path, "add", ".fgraph/config.toml")
-    git(path, "commit", "--quiet", "--message", "first")
+    repo.commit_all(path, "first")
     return path
 
 
 class TestATermNothingNamesRemoved:
     @pytest.fixture
-    def removed(self, checkout: Path) -> Outcome:
-        fgraph(WIDGET, checkout)
-        return fgraph(["remove", "widget", "--reason", "gone"], checkout)
+    def removed(self, checkout: Path, repo: FakeGit) -> Outcome:
+        fgraph(WIDGET, checkout, repo)
+        return fgraph(["remove", "widget", "--reason", "gone"], checkout, repo)
 
     def test_exits_with_zero(self, removed: Outcome) -> None:
         assert removed.status == 0
@@ -75,13 +63,15 @@ class TestATermNothingNamesRemoved:
     def test_says_the_term_is_removed(self, removed: Outcome) -> None:
         assert removed.out == "removed widget\n"
 
-    def test_terms_no_longer_lists_it(self, removed: Outcome, checkout: Path) -> None:
-        assert "widget" not in fgraph(["terms"], checkout).out
+    def test_terms_no_longer_lists_it(
+        self, removed: Outcome, checkout: Path, repo: FakeGit
+    ) -> None:
+        assert "widget" not in fgraph(["terms"], checkout, repo).out
 
     def test_show_is_refused_as_no_term_of_the_record(
-        self, removed: Outcome, checkout: Path
+        self, removed: Outcome, checkout: Path, repo: FakeGit
     ) -> None:
-        shown = fgraph(["show", "widget"], checkout)
+        shown = fgraph(["show", "widget"], checkout, repo)
         assert (shown.status, shown.err.splitlines()[-1]) == (
             2,
             "fgraph: error: no term 'widget' in the record",
@@ -90,47 +80,47 @@ class TestATermNothingNamesRemoved:
     def test_its_file_is_gone(self, removed: Outcome, checkout: Path) -> None:
         assert not term_file(checkout, "widget").exists()
 
-    def test_the_commit_says_what_was_removed(self, removed: Outcome, checkout: Path) -> None:
-        assert (
-            git(checkout, "log", "-1", "--format=%s", "main")
-            == "chore: remove term widget: gone in the record"
-        )
+    def test_the_commit_says_what_was_removed(
+        self, removed: Outcome, checkout: Path, repo: FakeGit
+    ) -> None:
+        assert repo.head(checkout).message == "chore: remove term widget: gone in the record"
 
     def test_the_commit_holds_only_the_deletion_of_the_file_of_the_term(
-        self, removed: Outcome, checkout: Path
+        self, removed: Outcome, checkout: Path, repo: FakeGit
     ) -> None:
-        assert (
-            git(checkout, "show", "--name-status", "--format=", "main")
-            == "D\t.fgraph/terms/widget.toml"
+        files = repo.changed_files(repo.head(checkout).sha)
+        assert (files, ".fgraph/terms/widget.toml" in repo.head(checkout).tree) == (
+            [".fgraph/terms/widget.toml"],
+            False,
         )
 
 
-def named_by_an_item(cwd: Path) -> None:
-    fgraph(WIDGET, cwd)
-    fgraph(STORY_ABOUT_WIDGET, cwd)
+def named_by_an_item(cwd: Path, repo: FakeGit) -> None:
+    fgraph(WIDGET, cwd, repo)
+    fgraph(STORY_ABOUT_WIDGET, cwd, repo)
 
 
-def named_by_a_line(cwd: Path) -> None:
-    fgraph(WIDGET, cwd)
-    fgraph(GADGET, cwd)
-    fgraph(["add", "story", "the title", *CRITERION, "--about", "gadget"], cwd)
-    fgraph(LINE_ABOUT_WIDGET, cwd)
+def named_by_a_line(cwd: Path, repo: FakeGit) -> None:
+    fgraph(WIDGET, cwd, repo)
+    fgraph(GADGET, cwd, repo)
+    fgraph(["add", "story", "the title", *CRITERION, "--about", "gadget"], cwd, repo)
+    fgraph(LINE_ABOUT_WIDGET, cwd, repo)
 
 
-def named_by_a_part(cwd: Path) -> None:
-    fgraph(WIDGET, cwd)
-    fgraph(GADGET, cwd)
-    fgraph(["relate", "widget", "part-of", "gadget"], cwd)
+def named_by_a_part(cwd: Path, repo: FakeGit) -> None:
+    fgraph(WIDGET, cwd, repo)
+    fgraph(GADGET, cwd, repo)
+    fgraph(["relate", "widget", "part-of", "gadget"], cwd, repo)
 
 
-def named_by_a_kind(cwd: Path) -> None:
-    fgraph(WIDGET, cwd)
-    fgraph(GADGET, cwd)
-    fgraph(["relate", "widget", "is-a", "gadget"], cwd)
+def named_by_a_kind(cwd: Path, repo: FakeGit) -> None:
+    fgraph(WIDGET, cwd, repo)
+    fgraph(GADGET, cwd, repo)
+    fgraph(["relate", "widget", "is-a", "gadget"], cwd, repo)
 
 
-def of_the_process(cwd: Path) -> None:
-    fgraph(["add", "term", "story", "--means", "a work item"], cwd)
+def of_the_process(cwd: Path, repo: FakeGit) -> None:
+    fgraph(["add", "term", "story", "--means", "a work item"], cwd, repo)
 
 
 @pytest.mark.parametrize(
@@ -182,11 +172,11 @@ def of_the_process(cwd: Path) -> None:
     ids=["item", "line", "part-of", "is-a", "process", "superseded-by", "no-reason"],
 )
 def test_a_term_refused_exits_with_two_says_why_and_keeps_its_file(
-    setup: object, argv: list[str], name: str, said: str, tmp_path: Path
+    setup: object, argv: list[str], name: str, said: str, tmp_path: Path, repo: FakeGit
 ) -> None:
     assert callable(setup)
-    setup(tmp_path)
-    refused = fgraph(argv, tmp_path)
+    setup(tmp_path, repo)
+    refused = fgraph(argv, tmp_path, repo)
     assert (
         refused.status,
         refused.err.splitlines()[-1],

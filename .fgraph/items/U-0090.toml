@@ -185,3 +185,8 @@ task = "T-1262"
 text = "red: exit 1 (the check on the committed text, the 4 modules reverted by git apply -R, no stash: 42 errors with the git that fails on PATH). Facts git proved that no adapter test holds, named dropped: the touched path of a commit for a file, renames included, is changed_files of the fake commit (git's own is proved by tests/development/commit/test_touched_path.py); the order of git log by --grep is the fake's first-parent subjects; the file written by a worktree commit being the only one (git show --name-only) is changed_files of the fake commit."
 noted = 2026-12-09 08:41:20+00:00
 task = "T-1263"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-09 09:07:47+00:00
+task = "T-1280"

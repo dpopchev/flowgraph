@@ -6,6 +6,7 @@ and flowgraph.across.knowledge_governed.
 """
 
 from flowgraph.knowledge.day import utc_day
+from flowgraph.knowledge.line_text import line_text
 from flowgraph.knowledge.model import (
     DECISION,
     DEVIATION,
@@ -52,6 +53,7 @@ __all__ = [
     "knowledge_fields",
     "knowledge_row",
     "line_ref",
+    "line_text",
     "make_knowledge_line",
     "make_mark",
     "mark_name",

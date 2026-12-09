@@ -1,0 +1,14 @@
+id = "B-0126"
+state = "backlog"
+title = "Cut the texts that fgraph about answers one way alone and another way among several ids from every one to none"
+description = "From the open finding B-0100#2 (drafter haiku-b0100, 2026-12-09), filed on the word of the developer of 2026-12-09 (file). B-0100 kept to a slash alone on the word of the developer (go: slash alone). Which way the two readings meet is open for the developer when it is ordered. Its Tasks are written when it is ordered."
+about = [
+    "knowledge-line",
+]
+complexity = "low"
+created = 2026-12-09 08:07:10+00:00
+filed_during = "B-0100"
+
+[criterion]
+observed = "In a git repository where no commit and no line knows nothere.txt, fgraph about nothere.txt exits 2 and refuses it as a wrong id, since the single reading (src/flowgraph/about/view.py, after B-0100) takes a path git never knew as a file only when it holds a slash; fgraph about S-0001 nothere.txt reads it as a path, since the reading of several ids (src/flowgraph/about/several.py) takes any text with a slash or a dot as a path"
+expected = "fgraph about of one text and fgraph about of the same text among several ids read it the same way: both as a file, or both refused as a wrong id"

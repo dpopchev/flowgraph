@@ -66,3 +66,13 @@ about = [
 supersedes = [
     "B-0121#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-b0121: three Tasks, T-1322 a guard (its output is a test file alone, B-0134#3), T-1323 the change, T-1324 the mark off; complexity medium. Decided beside the draft: the governing lines of the brief stay as they are (already live alone); the item's own lines in the brief JSON gain superseded_by through the shared _line, the same gap; docs/reference.md is named in T-1323, since its about of an item says no superseded by. The criterion is proved by the steps of B-0121 run on main."
+noted = 2026-12-09 20:26:11+00:00
+mark = "standing"
+about = [
+    "knowledge-line",
+    "brief",
+]

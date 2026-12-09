@@ -95,3 +95,11 @@ about = [
     "bug",
     "criterion",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "On 2026-12-09 the developer said to start S-0248 at once (great; start doing it now), over point 5 of S-0248#2. fgraph start S-0248 --agent sonnet-s0248 was refused: \"S-0248 cannot start: its Tasks name tests/functional, which the Tasks of S-0247, started, name too: land S-0247 first\". The refusal is kept, no Task reworded to pass it: S-0248 is started by the coordinator with lane sonnet-s0248 once S-0247 has landed. The three refusals before it, \".fgraph is being written by another fgraph\", were the landing of B-0130 at 47071871 by another session. That fgraph status listed S-0248 under can_start meanwhile is filed as B-0132."
+noted = 2026-12-09 13:37:14+00:00
+about = [
+    "development",
+]

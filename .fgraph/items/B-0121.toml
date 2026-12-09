@@ -1,5 +1,5 @@
 id = "B-0121"
-state = "backlog"
+state = "started"
 title = "Cut the knowledge lines of the Feature that fgraph brief lists, and of an item that fgraph about lists, as live after a later line replaced them from every one to none"
 about = [
     "knowledge-line",
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-09 04:39:02+00:00
+started = 2026-12-09 20:26:23+00:00
+agent = "sonnet-b0121"
 depends_on = [
     "S-0227",
 ]

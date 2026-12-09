@@ -87,7 +87,7 @@ class TestAStoryStartedOnMain:
         assert started.out == f"started S-0001\nbranch {BRANCH} in {worktree}\n"
 
     def test_the_start_is_committed_on_main(self, started: Outcome, repo: FakeGit) -> None:
-        assert repo.at("main").message == "chore: start S-0001 in the record"
+        assert repo.at("main").message == "fgraph: start S-0001 in the record"
 
     def test_the_commit_holds_only_the_file_of_the_story(
         self, started: Outcome, repo: FakeGit
@@ -176,7 +176,7 @@ class TestAStartWhoseWorktreeGitRefuses:
         )
 
     def test_the_start_stays_committed_on_main(self, refused: Outcome, repo: FakeGit) -> None:
-        assert repo.at("main").message == "chore: start S-0001 in the record"
+        assert repo.at("main").message == "fgraph: start S-0001 in the record"
 
 
 @pytest.mark.parametrize(

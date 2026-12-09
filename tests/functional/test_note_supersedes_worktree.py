@@ -89,7 +89,7 @@ class TestASupersedeNotedInTheWorktreeOfAStartedWorkItem:
         assert (
             repo.head(worktree).message,
             "\n".join(repo.changed_files(repo.head(worktree).sha) or []),
-        ) == ("chore: note S-0002 in the record", ".fgraph/items/S-0002.toml")
+        ) == ("fgraph: note S-0002 in the record", ".fgraph/items/S-0002.toml")
 
     def test_main_is_left_clean_and_the_file_of_the_first_as_written(
         self, noted: Outcome, before: str, checkout: Path, repo: FakeGit

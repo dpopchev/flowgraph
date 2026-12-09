@@ -53,27 +53,27 @@ class Step:
 
 # The writes of one Story from its add to its start, then the moves of its Task in its worktree.
 STEPS = (
-    Step(Path("project"), tuple(ADD_STORY), "chore: add S-0001 in the record", STORY_FILE),
-    Step(Path("project"), tuple(ADD_OTHER), "chore: add S-0002 in the record", OTHER_FILE),
-    Step(Path("project"), tuple(ADD_TASK), "chore: add T-0001 of S-0001 in the record", STORY_FILE),
+    Step(Path("project"), tuple(ADD_STORY), "fgraph: add S-0001 in the record", STORY_FILE),
+    Step(Path("project"), tuple(ADD_OTHER), "fgraph: add S-0002 in the record", OTHER_FILE),
+    Step(Path("project"), tuple(ADD_TASK), "fgraph: add T-0001 of S-0001 in the record", STORY_FILE),
     Step(
         Path("project"),
         ("amend", "S-0002", "--then", "one more"),
-        "chore: amend S-0002 in the record",
+        "fgraph: amend S-0002 in the record",
         OTHER_FILE,
     ),
     Step(
         Path("project"),
         ("reorder", "S-0002", "--before", "S-0001"),
-        "chore: reorder S-0002 before S-0001 in the record",
+        "fgraph: reorder S-0002 before S-0001 in the record",
         ".fgraph/queue.toml",
     ),
-    Step(Path("project"), ("start", "S-0001"), "chore: start S-0001 in the record", STORY_FILE),
-    Step(WORKTREE, ("start", "T-0001"), "chore: start T-0001 of S-0001 in the record", STORY_FILE),
+    Step(Path("project"), ("start", "S-0001"), "fgraph: start S-0001 in the record", STORY_FILE),
+    Step(WORKTREE, ("start", "T-0001"), "fgraph: start T-0001 of S-0001 in the record", STORY_FILE),
     Step(
         WORKTREE,
         ("complete", "T-0001", "--commit", "HEAD"),
-        "chore: complete T-0001 of S-0001 in the record",
+        "fgraph: complete T-0001 of S-0001 in the record",
         STORY_FILE,
     ),
 )
@@ -127,7 +127,7 @@ class TestAStoryAddedInsideAGitRepository:
         assert len(repo.subjects("main")) == 2
 
     def test_the_commit_is_worded_by_fgraph(self, added: Outcome, repo: FakeGit) -> None:
-        assert repo.head(repo.checkout).message == "chore: add S-0001 in the record"
+        assert repo.head(repo.checkout).message == "fgraph: add S-0001 in the record"
 
     def test_the_commit_holds_only_the_file_of_the_story(
         self, added: Outcome, repo: FakeGit
@@ -157,7 +157,7 @@ def test_a_story_completed_on_main_leaves_its_commit(
         run_step(step, tmp_path, repo)
     repo.merge_branch(checkout, BRANCH, "feat: land S-0001")
     fgraph(["complete", "S-0001", "--commit", repo.head(checkout).sha], checkout, repo, **UNCHECKED)
-    assert last_commit(repo, checkout) == ("chore: complete S-0001 in the record", [STORY_FILE])
+    assert last_commit(repo, checkout) == ("fgraph: complete S-0001 in the record", [STORY_FILE])
 
 
 def test_a_change_beside_the_record_stays_out_of_the_commit(checkout: Path, repo: FakeGit) -> None:
@@ -174,7 +174,7 @@ def test_a_write_that_leaves_its_file_as_it_was_makes_no_commit(
 ) -> None:
     fgraph(ADD_STORY, checkout, repo, **UNCHECKED)
     fgraph(["amend", "S-0001", "--then", "another"], checkout, repo, **UNCHECKED)
-    assert repo.head(checkout).message == "chore: add S-0001 in the record"
+    assert repo.head(checkout).message == "fgraph: add S-0001 in the record"
 
 
 def test_a_write_outside_a_git_work_tree_is_made_without_a_warning(

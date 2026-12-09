@@ -59,7 +59,7 @@ class TestAStoryStartedInARecordWithNoConfig:
         self, started: Outcome, repo: FakeGit
     ) -> None:
         assert [(name, repo.at(name).message) for name in repo.heads] == [
-            ("main", "chore: start S-0001 in the record")
+            ("main", "fgraph: start S-0001 in the record")
         ]
 
     def test_git_lists_no_new_worktree(self, started: Outcome, repo: FakeGit) -> None:

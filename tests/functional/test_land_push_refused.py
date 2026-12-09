@@ -149,7 +149,7 @@ class TestTheLandingTakenUpOnceTheOriginIsBack:
         self, again: Refused
     ) -> None:
         assert again.repo.commits[again.repo.remote().heads["main"]].message == (
-            "chore: complete S-0001 in the record"
+            "fgraph: complete S-0001 in the record"
         )
 
     def test_land_exits_with_zero_and_no_branch_of_the_story_is_left(self, again: Refused) -> None:

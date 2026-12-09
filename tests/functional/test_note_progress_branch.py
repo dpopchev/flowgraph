@@ -91,7 +91,7 @@ def test_a_progress_line_noted_on_main_is_refused_naming_the_worktree(
         2,
         [f"fgraph: error: S-0001 is started: its Tasks are written in its worktree, {worktree}"],
         "",
-        "chore: start S-0001 in the record",
+        "fgraph: start S-0001 in the record",
     )
 
 
@@ -103,7 +103,7 @@ def test_a_progress_line_of_the_work_item_is_noted_and_committed_in_its_worktree
     assert (outcome.status, outcome.out, repo.head(worktree).message) == (
         0,
         "noted S-0001\n",
-        "chore: note S-0001 in the record",
+        "fgraph: note S-0001 in the record",
     )
 
 
@@ -113,7 +113,7 @@ def test_a_progress_line_of_a_task_is_noted_and_committed_in_the_worktree(
     assert (task_noted.status, task_noted.out, repo.head(worktree).message) == (
         0,
         "noted T-0001 of S-0001\n",
-        "chore: note T-0001 of S-0001 in the record",
+        "fgraph: note T-0001 of S-0001 in the record",
     )
 
 

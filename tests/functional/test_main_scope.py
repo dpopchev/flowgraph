@@ -87,7 +87,7 @@ class TestATaskAddedToAStartedStoryInTheCheckoutOfMain:
     ) -> None:
         assert (repo.uncommitted(checkout), repo.head(checkout).message) == (
             [],
-            "chore: start S-0001 in the record",
+            "fgraph: start S-0001 in the record",
         )
 
 

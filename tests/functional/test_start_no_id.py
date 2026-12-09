@@ -257,5 +257,5 @@ def test_a_refused_start_with_no_id_writes_nothing(tmp_path: Path) -> None:
     fgraph(["start"], path, repo)
     assert (repo.uncommitted(path), repo.at("main").message) == (
         [],
-        "chore: amend S-0002 in the record",
+        "fgraph: amend S-0002 in the record",
     )

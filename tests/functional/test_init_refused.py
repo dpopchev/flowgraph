@@ -92,7 +92,7 @@ class TestAnInitAfterOneGitRefused:
     def test_commits_the_record_alone(self, second: Outcome, repo: FakeGit) -> None:
         head = repo.head(repo.checkout)
         assert (head.message, repo.changed_files(head.sha)) == (
-            "chore: make the record",
+            "fgraph: make the record",
             [".fgraph/config.toml"],
         )
 

@@ -102,7 +102,7 @@ class TestTheLastStoryOfAStartedFeatureLanded:
         self, landed: Outcome, repo: FakeGit
     ) -> None:
         assert (repo.at("main").message, repo.changed_files("main")) == (
-            "chore: complete S-0001 and F-0001 in the record",
+            "fgraph: complete S-0001 and F-0001 in the record",
             [FEATURE_FILE, STORY_FILE],
         )
 

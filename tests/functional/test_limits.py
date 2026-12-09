@@ -100,7 +100,7 @@ class TestAStartPastLimitsStartedOne:
     ) -> None:
         assert (repo.uncommitted(by_state), repo.at("main").message) == (
             [],
-            "chore: start S-0001 in the record",
+            "fgraph: start S-0001 in the record",
         )
 
 
@@ -131,5 +131,5 @@ class TestAStartAndAHandPastLimitsAgentOne:
         fgraph(["hand", "S-0002", "--agent", "sonnet-a1"], second, repo, **UNCHECKED)
         assert (repo.uncommitted(second), repo.head(second).message) == (
             [],
-            "chore: start S-0002 in the record",
+            "fgraph: start S-0002 in the record",
         )

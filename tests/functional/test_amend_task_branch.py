@@ -83,7 +83,7 @@ def test_the_amend_in_the_worktree_is_one_commit_of_its_branch_holding_its_file_
     assert (outcome.status, outcome.out, head.message, repo.changed_files(head.sha)) == (
         0,
         "amended T-0002 of S-0001\n",
-        "chore: amend T-0002 of S-0001 in the record",
+        "fgraph: amend T-0002 of S-0001 in the record",
         [STORY_FILE],
     )
 
@@ -115,7 +115,7 @@ class TestTheAmendOfATaskOfAStartedWorkItemOnMain:
                 f" {worktree}"
             ],
             [],
-            "chore: start S-0001 in the record",
+            "fgraph: start S-0001 in the record",
         )
 
 
@@ -126,7 +126,7 @@ def test_the_amend_on_main_of_a_task_of_a_work_item_in_backlog_is_written(
     assert (outcome.status, outcome.out, repo.head(checkout).message) == (
         0,
         "amended T-0003 of S-0002\n",
-        "chore: amend T-0003 of S-0002 in the record",
+        "fgraph: amend T-0003 of S-0002 in the record",
     )
 
 

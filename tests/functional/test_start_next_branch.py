@@ -132,7 +132,7 @@ class TestAStoryOfAStartedFeatureLandedWhileTheNextIsInBacklog:
         assert (
             repo.at("main").message,
             repo.changed_files("main"),
-        ) == ("chore: complete S-0001 and start S-0002 in the record", [STORY_FILE, NEXT_FILE])
+        ) == ("fgraph: complete S-0001 and start S-0002 in the record", [STORY_FILE, NEXT_FILE])
 
     def test_the_branch_of_the_next_story_is_at_that_commit_of_the_record(
         self, landed: Outcome, checkout: Path, repo: FakeGit
@@ -199,7 +199,7 @@ class TestAStoryLandedWhileTheNextOfItsStartedFeatureHasNoTask:
         assert (
             repo.at("main").message,
             repo.changed_files("main"),
-        ) == ("chore: complete S-0001 in the record", [STORY_FILE])
+        ) == ("fgraph: complete S-0001 in the record", [STORY_FILE])
 
     def test_no_branch_is_left(self, landed: Outcome, checkout: Path, repo: FakeGit) -> None:
         assert branches(repo) == []
@@ -266,7 +266,7 @@ class TestAStoryOfAStartedFeatureCompletedOnItsBranchWhileTheNextIsInBacklog:
             repo.head(worktree).message,
         ) == (
             [],
-            "chore: complete T-0001 of S-0001 in the record",
+            "fgraph: complete T-0001 of S-0001 in the record",
         )
 
     def test_its_landing_then_lands_it(

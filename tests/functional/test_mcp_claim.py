@@ -138,7 +138,7 @@ def test_the_start_with_no_id_answers_started_s_0001(claims: dict[str, Any]) -> 
 
 
 def test_the_claim_is_committed_on_main_before_the_direct_start(claims: dict[str, Any]) -> None:
-    assert "chore: start S-0001 in the record" in claims["subjects"]
+    assert "fgraph: start S-0001 in the record" in claims["subjects"]
 
 
 def test_the_claim_hands_the_story_to_sonnet_a1(claims: dict[str, Any]) -> None:

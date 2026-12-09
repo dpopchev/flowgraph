@@ -89,7 +89,7 @@ class TestASecondStoryStartedBesideAStartedOneUnderParallelOne:
     ) -> None:
         assert (repo.uncommitted(checkout), repo.at("main").message) == (
             [],
-            "chore: start S-0001 in the record",
+            "fgraph: start S-0001 in the record",
         )
 
     def test_the_branch_of_the_first_story_is_the_one_branch_of_a_work_item(

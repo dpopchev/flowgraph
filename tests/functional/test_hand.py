@@ -165,7 +165,7 @@ class TestTwoStartedWorkItemsHanded:
     def test_the_branch_of_the_third_story_holds_the_commit_of_the_hand(
         self, handed: tuple[Outcome, Outcome], worktrees: tuple[Path, Path], repo: FakeGit
     ) -> None:
-        assert repo.head(worktrees[1]).message == "chore: hand S-0003 to opus-b2 in the record"
+        assert repo.head(worktrees[1]).message == "fgraph: hand S-0003 to opus-b2 in the record"
 
     def test_the_hand_on_main_is_refused_naming_the_worktree(
         self,

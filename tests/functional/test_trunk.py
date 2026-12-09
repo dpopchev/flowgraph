@@ -125,7 +125,7 @@ class TestAStoryWorkedAndCompletedOnTheTrunk:
     def test_the_completion_is_the_commit_of_main(
         self, done: tuple[Outcome, str], repo: FakeGit
     ) -> None:
-        assert repo.at("main").message == "chore: complete S-0001 in the record"
+        assert repo.at("main").message == "fgraph: complete S-0001 in the record"
 
     def test_git_lists_main_as_the_one_branch_and_one_work_tree(
         self, done: tuple[Outcome, str], repo: FakeGit

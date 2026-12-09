@@ -37,7 +37,7 @@ def repo(tmp_path: Path) -> FakeGit:
 
 def test_the_history_holds_the_set_commit_over_first(repo: FakeGit) -> None:
     assert [message for _, message in reversed(repo.subjects("main"))] == [
-        "chore: set status.backlog in the record",
+        "fgraph: set status.backlog in the record",
         "first",
     ]
 

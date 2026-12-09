@@ -104,5 +104,5 @@ def test_add_finding_names_the_hand_back(refused: Outcome) -> None:
 def test_nothing_is_written_on_the_branch(refused: Outcome, branch: Path, repo: FakeGit) -> None:
     assert ("\n".join(repo.uncommitted(branch)), repo.head(branch).message) == (
         "",
-        "chore: start S-0001 in the record",
+        "fgraph: start S-0001 in the record",
     )

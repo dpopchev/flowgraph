@@ -223,4 +223,4 @@ class TestTwoStartsAtOneTimeAsProcesses:
 
     def test_git_log_holds_one_commit_of_the_start(self, processes: Processes) -> None:
         logged = git(processes.repository, processes.environment, "log", "--format=%s")
-        assert logged.splitlines().count("chore: start S-0001 in the record") == 1
+        assert logged.splitlines().count("fgraph: start S-0001 in the record") == 1

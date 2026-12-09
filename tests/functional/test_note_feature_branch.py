@@ -67,7 +67,7 @@ def test_the_note_of_a_feature_on_main_is_one_commit_with_its_file_alone(
     assert (
         repo.head(checkout).message,
         "\n".join(repo.changed_files(repo.head(checkout).sha) or []),
-    ) == ("chore: note F-0001 in the record", FEATURE_FILE)
+    ) == ("fgraph: note F-0001 in the record", FEATURE_FILE)
 
 
 def test_the_note_of_a_feature_on_the_branch_of_its_story_is_refused(

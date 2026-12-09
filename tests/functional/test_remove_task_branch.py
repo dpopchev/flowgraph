@@ -89,7 +89,7 @@ def test_a_task_removed_in_the_worktree_is_one_commit_of_its_branch(
     ) == (
         0,
         "removed T-0002 of S-0001\n",
-        "chore: remove T-0002 of S-0001 in the record",
+        "fgraph: remove T-0002 of S-0001 in the record",
         ".fgraph/items/S-0001.toml",
     )
 
@@ -107,7 +107,7 @@ def test_a_task_removed_on_main_is_refused_naming_the_worktree_and_writes_nothin
         2,
         [f"fgraph: error: S-0001 is started: its Tasks are written in its worktree, {worktree}"],
         "",
-        "chore: start S-0001 in the record",
+        "fgraph: start S-0001 in the record",
     )
 
 

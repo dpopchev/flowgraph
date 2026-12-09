@@ -60,6 +60,11 @@ about = [
     "knowledge-line",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Seen by lane haiku-b0100 on 2026-12-09: T-1273 was completed at 4a1a0de with its check green, yet make check fails at lint on that commit (E501, tests/functional/test_about_new_path.py:44, 101 columns), because its check ran pytest alone and no ruff; the checks of S-0227 end in ruff format --check, ruff check and pyright, the draft of B-0100 did not. A check that adds or changes Python files ends in the lint of those files, or the gate finds the slip only at the next commit. Fixed by T-1275."
+noted = 2026-12-09 07:15:44+00:00
+
 [[progress]]
 text = "red: exit 1"
 noted = 2026-12-09 06:44:22+00:00

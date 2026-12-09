@@ -16,6 +16,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-09 23:34:20+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0238 on 2026-12-10 on main at 36141803 (installed fgraph rebuilt by the landing), in an empty run directory: fgraph seed RUN/rec --landed 2 --finding \"S-0001=a finding on one\" --finding \"S-0002=x=y\" --development off exits 0, prints its steps and ends with the path. In rec: fgraph status Completed (2) S-0002 and S-0001, Backlog 0, In Progress 0; fgraph show S-0001 completed, verified yes, the finding S-0001#1 \"a finding on one\" (open); fgraph knowledge lists S-0002#1 \"x=y\" (open) and S-0001#1 (open); fgraph config show development.enabled = false; git status clean on main, 23 commits. The run directory held only rec after it. A second fgraph seed of rec exits 2 \"rec is not empty: seed builds a record in a new directory\", rec unchanged (checksum of ls -laR equal before and after)."
+on = 2026-12-09 23:37:42+00:00
+
 [criterion]
 given = "a runner of a criterion whose When is a session, which needs a throwaway record with items landed and verified, open findings on named items and the development on or off"
 when = "it runs one command that names that state"

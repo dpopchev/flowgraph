@@ -19,6 +19,11 @@ depends_on = [
 ]
 filed_during = "S-0227"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0121 on 2026-12-09 on main at 0a0c6c05 (installed fgraph 0.42.0, rebuilt by the landing), steps 1-6 of B-0121 in a throwaway record, all six reads exit 0. Text: brief S-0001 marks S-0001#1 \"(superseded by S-0001#2)\", S-0001#3 \"(superseded by S-0001#4)\", and in the Feature knowledge F-0001#1 \"(superseded by F-0001#2)\", F-0001#3 \"(superseded by F-0001#4)\"; Governed by lists S-0001#4 and F-0001#4 alone; about S-0001 and about F-0001 mark #1 and #3 the same, #2 and #4 unmarked. JSON: brief feature.knowledge and knowledge, and about of S-0001 and F-0001, hold superseded_by [\"ID#2\"] on #1, [\"ID#4\"] on #3 and [] on #2 and #4. Only warnings on stderr: S-0001 and F-0001 are about no term."
+on = 2026-12-09 20:39:12+00:00
+
 [criterion]
 observed = "fgraph brief lists the knowledge lines of the Feature of a work item, and fgraph about lists the lines of an item, with no word that a later line superseded one: seen by subagent sonnet-s0234 on 2026-12-08 on fgraph 0.34.0 in a throwaway record where F-0001#3 supersedes F-0001#2 and S-0001#3 supersedes S-0001#1 (S-0227#2), the JSON of fgraph brief S-0001 holds no superseded_by on its Feature lines and its governing lines, and the JSON of fgraph about of an item holds supersedes and no superseded_by, so F-0001#2 reads as live beside the line that replaced it"
 expected = "a line that a later line superseded is listed with (superseded by REF) in the text, and its superseded_by in the JSON, as fgraph show lists it"

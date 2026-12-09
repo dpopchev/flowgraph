@@ -1,5 +1,5 @@
 id = "B-0124"
-state = "backlog"
+state = "removed"
 title = "Cut the suite runs under load where the four simultaneous adds of test_writes_at_one_time do not all exit 0 from seen twice to none"
 description = "Seen by the drafters sonnet-u0088 and opus-u0089 (logs /tmp/claude-1000/s/720943615259/scratchpad/u89/suite.log). Beside B-0116 (a test that fails on load alone). U-0091 T-1268 moves this module to threads, which may change or hide it: reproduce first on main."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-09 05:34:42+00:00
+removed = 2026-12-09 15:17:47+00:00
+reason = "removed on the word of the developer of 2026-12-09 (those that cannot be reproduced clearly can be removed): it does not reproduce. Run by subagent sonnet-b0105 on fgraph 0.41.0 (main at 762fbcae, 14 cores, git 2.56.1) in a throwaway record: 60 rounds of four fgraph add story processes started together with subprocess.Popen, under 14 busy-loop processes and the load of another session, load average 31 to 37; 60 of 60 rounds ended with four exits of 0 and four ids of their own, no process of the 240 exited non-zero, and after them the record held 240 item files, no id twice, fgraph status exit 0 and git status clean. The test it names is gone: since T-1268 of U-0091, tests/functional/test_writes_at_one_time.py holds TestFourAddsAsThreads on the fake git and no class that starts processes (read, not run). Not reached: the load of the two sightings, 45 to 49, and the error line of the add that exited 2 was never kept (B-0124#1), so a fault of fgraph and a fault of the test were never told apart. It would be filed again when one of several fgraph add started together exits non-zero, with its error line kept."
 depends_on = [
     "U-0091",
 ]

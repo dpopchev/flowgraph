@@ -888,7 +888,12 @@ with exit 2 and nothing is written, the line saying its check
 exits 0 before its first work commit and naming the way out: remove the Task
 and add it again with `fgraph add task --guard`. A Task added with `--guard`
 asks no such proof, and neither does a Task with no check, a complete with no
-commit or work that no commit subject cites. Only the
+commit or work that no commit subject cites. Last, where `development.lint` is set, the complete runs it
+through the shell in the top of the work tree, with the files the commit changed outside the record, and that
+still exist, appended; a non-zero status refuses the complete with exit 2 and nothing written, the line
+`T-0001 cannot complete: development.lint = "CMD" exited with status N` followed by the last 10 lines the
+command said, and the Task stays started. A pass is silent; the key unset, the development off and a commit with no such file
+run nothing. Only the
 complete of a Task runs a check: the complete of a work item and `fgraph land`
 run none.
 

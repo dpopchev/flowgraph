@@ -4042,6 +4042,13 @@ development too.
   `WorkTree`; the decision is `check_task_red` of
   `src/flowgraph/development/task_red.py`, and the cited ids are `CITED` of
   `src/flowgraph/development/commit_task.py`.
+  Last, `check_task_lint` of `src/flowgraph/development/task_lint.py` (B-0127) runs
+  `development.lint`, when set with the development on, through the shell in the top of the work tree with
+  the files the commit changed outside the record, and that still exist, appended by `shlex.join`; a
+  non-zero status refuses the complete with exit 2 and the line `T-0001 cannot complete:
+  development.lint = "CMD" exited with status N`, then the last 10 lines of its output, the Task staying
+  started. The run is `run_lint`, which captures the output and error output; a key unset or a commit with
+  no such file runs nothing.
 - `[git] commit` turns the commits of the record off. It is on by default,
   the reading of S-0040, off until set shown and not taken: inside a git work
   tree that does not ignore the record `fgraph` commits every write of it, as

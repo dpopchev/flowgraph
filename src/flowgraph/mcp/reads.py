@@ -97,6 +97,10 @@ def _about(arguments: AboutArguments) -> list[str]:
     return [*command, "--through"] if arguments.through else command
 
 
+def _context(_: ToolArguments) -> list[str]:
+    return ["context"]
+
+
 STATUS = Tool(
     "status",
     "List the items of the record by bucket, as fgraph status --format json --short prints them: "
@@ -142,4 +146,13 @@ ABOUT = Tool(
     _about,
 )
 
-READ_TOOLS = (STATUS, BRIEF, SHOW, KNOWLEDGE, ABOUT)
+CONTEXT = Tool(
+    "context",
+    "Print the context of the record for the start of a session, as fgraph context prints it: "
+    "the status, the term names, the standing lines and the open questions of the record, under "
+    "10000 characters; the rest is read with the tools knowledge and terms",
+    ToolArguments,
+    _context,
+)
+
+READ_TOOLS = (STATUS, BRIEF, SHOW, KNOWLEDGE, ABOUT, CONTEXT)

@@ -41,6 +41,7 @@ Each tool runs the command of its name and gives back what it prints; the order 
 - `mcp__fgraph__show`: a work item, a Feature or a term
 - `mcp__fgraph__knowledge`: the knowledge lines of the record
 - `mcp__fgraph__about`: the links of a work item, a Feature, a term or a file
+- `mcp__fgraph__context`: the context of the record for the start of a session, as `fgraph context` prints it
 - `mcp__fgraph__start`: start a work item or a Task
 - `mcp__fgraph__hand`: hand a started work item to an agent
 - `mcp__fgraph__block`: block a work item or a Task with its reason

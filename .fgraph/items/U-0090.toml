@@ -27,6 +27,15 @@ check = "d=$(mktemp -d) && printf \"#!/bin/sh\\ntouch %s/started\\nexit 1\\n\" \
 expected_output = "the 17 modules pass with every git step given by the fake of tests/functional/fake_git.py, with a git that fails on PATH and none started"
 created = 2026-12-09 05:33:08+00:00
 
+[[tasks]]
+id = "T-1259"
+state = "backlog"
+title = "Convert the 14 complete-and-commit test modules from the real git to the fake git -> none starts a git process"
+description = "Files: tests/functional/test_complete_named_files.py, tests/functional/test_complete_red_proof.py, tests/functional/test_complete_commit_held.py, tests/functional/test_complete_feature_branch.py, tests/functional/test_complete_task_check.py, tests/functional/test_commit_task.py, tests/functional/test_commit_checkout_dirty.py, tests/functional/test_commit_writes.py, tests/functional/test_commit_check.py, tests/functional/test_commit_off.py, tests/functional/test_out_of_bounds.py, tests/functional/test_run_check_default.py, tests/functional/test_config_commit.py, tests/functional/test_config_set_uncommitted.py, and tests/functional/fake_git.py (needs uncommitted_files with untracked files, checked_out_at with sha^ making the parent's folder, commit_files leaving other changed files unstaged). About 121 tests, 81 s serial. Facts git proved (draft): HEAD unchanged after a refusal; the commit's real file list and subject; the commit holds only the named file while another stays modified (index behavior, proved by tests/development/git/test_commit_git.py); the red run at the parent's real files. Name in the hand-back each fact no adapter test holds."
+check = "d=$(mktemp -d) && printf \"#!/bin/sh\\ntouch %s/started\\nexit 1\\n\" \"$d\" > \"$d/git\" && chmod +x \"$d/git\" && PATH=\"$d:$PATH\" uv run pytest -q -p no:cacheprovider tests/functional/test_complete_named_files.py tests/functional/test_complete_red_proof.py tests/functional/test_complete_commit_held.py tests/functional/test_complete_feature_branch.py tests/functional/test_complete_task_check.py tests/functional/test_commit_task.py tests/functional/test_commit_checkout_dirty.py tests/functional/test_commit_writes.py tests/functional/test_commit_check.py tests/functional/test_commit_off.py tests/functional/test_out_of_bounds.py tests/functional/test_run_check_default.py tests/functional/test_config_commit.py tests/functional/test_config_set_uncommitted.py && test ! -e \"$d/started\""
+expected_output = "the 14 modules pass on the fake, with a git that fails on PATH and none started"
+created = 2026-12-09 05:33:11+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "S-0227, started 2026-12-09 by session flowgraph-3b (lane sonnet-s0227), changes these test modules of tests/functional that U-0090 would convert: test_governs_file.py, test_brief.py, test_note_about_worktree.py, test_note_supersedes_worktree.py; it changes none of the ten of U-0089 and neither test_about_json.py nor test_about_file.py. Those four are converted only after S-0227 lands; the session flowgraph-3b says it will tell when."

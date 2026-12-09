@@ -18,13 +18,15 @@ expected = "every test passes, and git is started only by the tests of the git a
 
 [[tasks]]
 id = "T-1283"
-state = "started"
+state = "completed"
 title = "Convert the about tests of a new path to the fake git -> test_about_new_path starts no git process"
 description = "Files: tests/functional/test_about_new_path.py. Pattern: the FakeGit fixture and repo.commit_all of the about-file test module. Red in the draft: 5 errors, each a git init refused by the shim. The five tests: TestAPathWithASlashNoCommitKnows (2), TestAPathWithASlashNoCommitKnowsAsJson (1), TestADirectoryWithASlashRefused (1), TestAPatternWithASlashRefused (1). If the fake cannot answer the directory refusal (about src/pkgx), block waiting on coordinator and say so. Out of bounds: every other file, the fake git and the command helpers included."
 check = "d=$(mktemp -d) && printf \"#!/bin/sh\\necho started >> %s/log\\nexit 97\\n\" \"$d\" > \"$d/git\" && chmod +x \"$d/git\" && PATH=\"$d:$PATH\" uv run pytest -q -p no:cacheprovider tests/functional/test_about_new_path.py && test ! -e \"$d/log\" && uv run ruff check tests/functional/test_about_new_path.py && uv run ruff format --check tests/functional/test_about_new_path.py && uv run pyright tests/functional/test_about_new_path.py"
 expected_output = "tests/functional/test_about_new_path.py runs its five tests on tests/functional/fake_git.py through fgraph_on_fake of tests/functional/command.py, no git process started; its git() helper, IDENTITY, environment fixture and real git init and commit go; the checkout fixture is FakeGit(tmp_path / \"project\") with repo.commit_all of README.md; the module docstring names the fake (F-0047#1), its Given/When/Then unchanged"
 created = 2026-12-09 12:28:08+00:00
 started = 2026-12-09 12:29:30+00:00
+completed = 2026-12-09 12:30:38+00:00
+commit = "1baffe0070e6c39b577a41f14bee8487d1685aca"
 
 [[tasks]]
 id = "T-1284"

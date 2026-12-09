@@ -25,6 +25,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/functional/test_governed_by_
 expected_output = "src/flowgraph/across/knowledge_list.py holds settled(entries), the live entries whose mark is not open; src/flowgraph/about/through.py reads its rules through settled; fgraph about FILE --through lists no open line under Governed by; tests/functional/test_governed_by_standing.py (new) holds the fixture (story S-0001, a Task naming src/a.py, an open finding, a standing STANDINGLINE, a standing OLDLINE, a standing NEWLINE superseding it, all governing src/a.py) and the through case; the --through help says no open line"
 created = 2026-12-09 20:51:37+00:00
 
+[[tasks]]
+id = "T-1329"
+state = "backlog"
+title = "Cut the open and superseded lines of fgraph about FILE -> Governed by lists the live lines that are not open"
+description = "Changes src/flowgraph/across/knowledge_governed.py (governing(..., *, settled_only: bool = False) reads settled(collected(store)) when set; imports settled; its docstring), src/flowgraph/about/file.py (file_links passes settled_only=True; is_governed left as is), tests/functional/test_governed_by_standing.py (add test_about_file_lists_the_live_standing_lines_alone), tests/functional/test_about_file_through.py (rename test_about_without_through_lists_both_lines to test_about_without_through_lists_the_live_line_alone and drop its S-0001#1 line). Carries the case of B-0138, folded in (B-0115#3). Drafted by drafter sonnet-b0115 on 2026-12-09."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_governed_by_standing.py::test_about_file_lists_the_live_standing_lines_alone tests/functional/test_about_file_through.py::test_about_without_through_lists_the_live_line_alone"
+expected_output = "fgraph about FILE with no --through lists no open and no superseded line under Governed by; governing of src/flowgraph/across/knowledge_governed.py takes settled_only, which file_links of src/flowgraph/about/file.py passes; is_governed is unchanged"
+created = 2026-12-09 20:51:39+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open for the developer when it is ordered: whether an open line that names a file in its governs is a rule that fgraph about FILE --through lists under Governed by, and whether fgraph about FILE without --through and fgraph brief list it too. The expected as written takes the answer as no. Read in the code by subagent sonnet-backlog on 2026-12-09, not run and not checked by the coordinator: about/through.py and brief/read.py call live_entries with no filter of the mark, about/several.py passes the mark standing, so the three reads differ."

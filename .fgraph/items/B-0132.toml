@@ -1,0 +1,9 @@
+id = "B-0132"
+state = "backlog"
+title = "Cut the work items fgraph status lists under can_start that fgraph start refuses for a path shared with a started item from one seen to none"
+created = 2026-12-09 13:37:05+00:00
+filed_during = "S-0248"
+
+[criterion]
+observed = "On 2026-12-09 on main, S-0247 started and S-0248 first in the Backlog with six Tasks: the tool status of fgraph mcp, and fgraph status --short --format json, answered \"can_start\": [\"S-0248\"] and \"next_to_start\": \"S-0248\", while fgraph start S-0248 --agent sonnet-s0248 through the tool start, run right after, was refused: \"S-0248 cannot start: its Tasks name tests/functional, which the Tasks of S-0247, started, name too: land S-0247 first\". To see it again: a record with the development on, a started work item whose Task names tests/functional, a second work item in the Backlog whose Task names a file under tests/functional; read fgraph status --format json, then run fgraph start of the second. Seen on the fgraph installed on that day, 0.37.0 by pyproject.toml, the version of the running fgraph mcp not read."
+expected = "can_start and next_to_start of fgraph status list only the work items fgraph start would take, so an item refused for a path it shares with a started item is not among them"

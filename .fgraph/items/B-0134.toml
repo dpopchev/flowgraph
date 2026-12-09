@@ -1,5 +1,5 @@
 id = "B-0134"
-state = "backlog"
+state = "started"
 title = "Cut the completes of a Task whose check already passed that fgraph complete accepts at a commit not citing the Task from every one to none"
 about = [
     "task",
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-09 14:19:51+00:00
+started = 2026-12-09 15:05:16+00:00
+agent = "sonnet-b0134"
 filed_during = "Q-0008"
 
 [criterion]

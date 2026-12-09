@@ -1,5 +1,5 @@
 id = "B-0131"
-state = "backlog"
+state = "removed"
 title = "Cut the lint failures in a Task's files that make check finds only at the gate of a later Task of the work item from every one seen to none"
 about = [
     "task",
@@ -7,6 +7,9 @@ about = [
     "gate",
 ]
 created = 2026-12-09 12:56:43+00:00
+removed = 2026-12-09 15:59:33+00:00
+reason = "removed on the word of the developer of 2026-12-09 (remove B-0131 as superseded by B-0127): it is one behavior with B-0127, seen again twice on fgraph 0.41.0 (main at 762fbcae) by subagent sonnet-b0133 on one run -- fgraph commit and fgraph complete of a Task exit 0 while a Python file it committed fails ruff, and the gate meets it first at the landing. B-0127 covers the lint and the typecheck both; B-0131 held one more sighting, T-1285 of B-0122 completed at b095c4a7 with tests/record/config/test_config_test_paths.py failing ruff (E501, RUF043), which blocked T-1287, and no observed of its own. That sighting is kept on B-0127."
+superseded_by = "B-0127"
 filed_during = "B-0122"
 
 [criterion]

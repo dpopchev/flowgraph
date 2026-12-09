@@ -2,6 +2,9 @@ id = "B-0124"
 state = "backlog"
 title = "Cut the suite runs under load where the four simultaneous adds of test_writes_at_one_time do not all exit 0 from seen twice to none"
 description = "Seen by the drafters sonnet-u0088 and opus-u0089 (logs /tmp/claude-1000/s/720943615259/scratchpad/u89/suite.log). Beside B-0116 (a test that fails on load alone). U-0091 T-1268 moves this module to threads, which may change or hide it: reproduce first on main."
+about = [
+    "gate",
+]
 complexity = "medium"
 created = 2026-12-09 05:34:42+00:00
 filed_during = "U-0088"

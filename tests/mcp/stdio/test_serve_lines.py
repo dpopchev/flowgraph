@@ -24,7 +24,7 @@ def served(lines: list[str]) -> tuple[list[str], int]:
     """What the lines were answered with, and the status once they end."""
     written: list[str] = []
     run: RunCommand = run_command
-    status = serve_lines(lines, written.append, (STATUS,), run, "0.19.0")
+    status = serve_lines(lines, written.append, (STATUS,), run, "0.19.0", lambda: "0.19.0")
     return written, status
 
 

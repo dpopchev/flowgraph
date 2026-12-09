@@ -37,8 +37,9 @@ def reply(
     message: object,
     ran: Ran | Exception = EMPTY,
     run: list[Command] | None = None,
+    installed: str = VERSION,
 ) -> str | None:
-    """The reply to the message, the commands run appended to `run`."""
+    """The reply to the message, the commands run appended to `run`, `installed` being installed."""
     kept = [] if run is None else run
 
     def run_command(command: Command) -> Ran:
@@ -47,7 +48,7 @@ def reply(
             raise ran
         return ran
 
-    return replied(json.dumps(message), (STATUS,), run_command, VERSION)
+    return replied(json.dumps(message), (STATUS,), run_command, VERSION, lambda: installed)
 
 
 def answer(
@@ -181,7 +182,7 @@ def test_server_discover_is_not_found_under_its_string_id() -> None:
 
 
 def test_a_line_that_is_no_json_is_a_parse_error_with_no_id() -> None:
-    assert json.loads(replied("{not json", (STATUS,), never, VERSION) or "") == {
+    assert json.loads(replied("{not json", (STATUS,), never, VERSION, lambda: VERSION) or "") == {
         "jsonrpc": "2.0",
         "id": None,
         "error": {"code": -32700, "message": "Parse error"},
@@ -204,3 +205,47 @@ def test_a_line_that_is_no_message_is_an_invalid_request_with_no_id(message: obj
 
 def test_the_reply_of_a_text_with_a_newline_is_one_line() -> None:
     assert "\n" not in (reply(request("tools/call", CALL), ran=Ran(0, "a\nb\n", "")) or "")
+
+
+NEWER = "0.20.0"
+
+
+def called_text(
+    ran: Ran | Exception = EMPTY, message: object = None, installed: str = NEWER
+) -> list[str]:
+    """The texts of the result of a call of status while `installed` is installed."""
+    call = request("tools/call", CALL) if message is None else message
+    content = json.loads(reply(call, ran, installed=installed) or "null")["result"]["content"]
+    return [each["text"] for each in content]
+
+
+def test_a_run_while_a_newer_fgraph_is_installed_ends_with_a_text_to_reconnect() -> None:
+    assert "reconnect" in called_text()[-1]
+
+
+def test_the_text_to_reconnect_names_both_versions() -> None:
+    assert [VERSION in called_text()[-1], NEWER in called_text()[-1]] == [True, True]
+
+
+def test_the_output_of_the_run_stays_the_first_text() -> None:
+    assert called_text()[0] == EMPTY.out
+
+
+def test_a_run_that_exits_non_zero_says_reconnect() -> None:
+    assert "reconnect" in called_text(Ran(2, "", "fgraph: error: no\n"))[-1]
+
+
+def test_an_argument_refusal_says_reconnect() -> None:
+    refused = request("tools/call", {"name": "status", "arguments": {"unknown": 1}})
+    assert "reconnect" in called_text(message=refused)[-1]
+
+
+def test_a_raise_keeps_its_code_and_says_reconnect_in_its_message() -> None:
+    error = json.loads(reply(request("tools/call", CALL), OSError("boom"), installed=NEWER) or "")[
+        "error"
+    ]
+    assert (error["code"], "reconnect" in error["message"]) == (-32603, True)
+
+
+def test_the_same_version_adds_no_text_to_reconnect() -> None:
+    assert called_text(installed=VERSION) == [EMPTY.out]

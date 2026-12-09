@@ -18,40 +18,62 @@ seen_on = "fgraph 0.41.0 installed (main at 762fbcae) beside a running fgraph mc
 
 [[tasks]]
 id = "T-1309"
-state = "backlog"
+state = "removed"
 title = "Add the version check to replied and serve_lines -> every tool call of a server whose running version differs from the installed one answers with a reconnect text"
 description = "The installed version is read again at each tools/call through an injected callable installed: Callable[[], str] (importlib.metadata.version(\"flowgraph\") at the entrypoint, a fake in tests), compared in _called around its four exits (refused_result, ran_result, the internal error, the unknown tool), so the text does not depend on the record (B-0118#3). Files: src/flowgraph/mcp/protocol.py (replied and _called take installed and add the text), src/flowgraph/mcp/stdio.py (serve_lines takes installed; serve_stdio passes the live reader), tests/functional/command.py (mcp_session passes the live reader and takes an optional installed override for the next Task), tests/mcp/protocol/test_replied.py (new *reconnect* tests; existing calls get the argument), tests/mcp/stdio/test_serve_lines.py (existing calls get the argument), docs/domain-model.md (the reconnect text in the initialize/serverInfo and tool-call replies passages). Run the whole suite once at this Task: the drafter confirmed only 32 failed and 11 errors in tests/mcp/protocol, tests/mcp/stdio and tests/functional/test_mcp_status.py under the signature change; 20 more files under tests/functional call mcp_session (by grep, not run)."
 check = "bash -c 'uv run pytest -q tests/mcp/protocol/test_replied.py -k reconnect'"
 expected_output = "replied(..., version, installed) returns, for a tools/call whose installed() differs from version, a result or error whose first text names both versions and says to reconnect the session -- for a run result, a tool error (isError true, as for a refused record) and an argument refusal alike; a call with equal versions answers unchanged; tests named *reconnect* in tests/mcp/protocol/test_replied.py prove it; docs/domain-model.md describes the reconnect text beside serverInfo and the replies of a tool call"
 created = 2026-12-09 16:27:11+00:00
+removed = 2026-12-09 16:30:11+00:00
+reason = "removed on the word of the developer of 2026-12-09 (keep-mine): a second draft of B-0118 written at 18:27 by a writer other than the coordinator, beside the agreed draft T-1311, T-1312 and the docs Task; T-1311 covers its code and tests, the docs Task its sentence."
 
 [[tasks]]
 id = "T-1310"
-state = "backlog"
+state = "removed"
 title = "Add the functional test of the old server -> a session whose installed fgraph is newer says reconnect on status, on brief and on a refused record"
 description = "Files: tests/functional/test_mcp_older_server.py (new), using the installed override of mcp_session in tests/functional/command.py from the Task before. The refused-record case may use an item file with a missing criterion given, as in B-0118#3; if it cannot be reproduced in process, hand it back as a finding rather than drop it silently. This test is the one the criterion of B-0118 runs."
 check = "bash -c 'uv run pytest -q tests/functional/test_mcp_older_server.py'"
 expected_output = "tests/functional/test_mcp_older_server.py exists and passes: a session through mcp_session with running version 0.40.0 and an installed reader returning 0.41.0 calls status, brief with not_named, and a call on a record holding an item form the server refuses; each answer's text holds 0.40.0, 0.41.0 and reconnect; a session with equal versions holds none of it"
 created = 2026-12-09 16:27:13+00:00
+removed = 2026-12-09 16:30:15+00:00
+reason = "removed on the word of the developer of 2026-12-09 (keep-mine): a second draft of B-0118 written at 18:27 by a writer other than the coordinator, beside the agreed draft; T-1312 covers its functional test."
 
 [[tasks]]
 id = "T-1311"
-state = "backlog"
+state = "completed"
 title = "Add an injected installed-version reader to the mcp server -> every tools/call answer of a server older than the installed fgraph ends with a text to reconnect"
 description = "Changes src/flowgraph/mcp/protocol.py, src/flowgraph/mcp/stdio.py, tests/functional/command.py, tests/mcp/protocol/test_replied.py, tests/mcp/stdio/test_serve_lines.py. Design tried by drafter sonnet-b0118 (B-0118#5), make check green in a clone: in src/flowgraph/mcp/protocol.py a type InstalledVersion = Callable[[], str] and a RECONNECT text naming both versions and saying to reconnect (in Claude Code, /mcp); replied(line, tools, run_command, version, installed) takes installed as a required fifth argument; _called passes version and installed on; a new _noted(result, running, installed) appends one more {\"type\": \"text\"} to content when installed() differs from running, for the result of a run, a run that exits non-zero and an argument refusal (refused_result), the output of the run staying the first text; the -32603 error of a run that raised has no content, so _reconnecting(message, running, installed) appends the text to its message; an unknown tool (-32602) is left as it was. In src/flowgraph/mcp/stdio.py serve_lines(..., version, installed) passes installed on; a new adapter installed_version() calls importlib.invalidate_caches() then importlib.metadata.version(\"flowgraph\") at every call; serve_stdio passes it. In tests/functional/command.py mcp_session gains installed: str | None = None (the version installed now; None means the one running), with its docstring line. In tests/mcp/protocol/test_replied.py the 2 replied( call sites pass lambda: VERSION, plus new tests named with reconnect (a differing version says reconnect, names both versions, the same version adds nothing, an argument refusal says it, a raise keeps -32603 and says reconnect in its message). In tests/mcp/stdio/test_serve_lines.py the 1 serve_lines( call passes lambda: \"0.19.0\"."
 check = "uv run pytest tests/mcp/protocol/test_replied.py -q -k reconnect"
 expected_output = "tests in tests/mcp/protocol/test_replied.py, selected by -k reconnect, pass: with the installed version different from the running one, the result of a run, a run that exits non-zero, an argument refusal and the message of a -32603 error each hold the word reconnect and both versions; with the same version the answers are unchanged"
 created = 2026-12-09 16:27:15+00:00
+started = 2026-12-09 16:31:40+00:00
+completed = 2026-12-09 16:32:12+00:00
+commit = "6d9d335cc7a522f9c939314760f67bdb6eafd7f6"
 
 [[tasks]]
 id = "T-1312"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_mcp_older_server.py -> a running mcp older than the installed fgraph says so in every answer, a refused record included"
 description = "Changes tests/functional/test_mcp_older_server.py, a new file marked functional, using fgraph and mcp_session(..., installed=\"99.0.0\") of tests/functional/command.py from the first Task; it comes after that Task. The first line of its docstring is kept under 100 characters for the lint. A guard: the behavior is made by the first Task, so its check passes on its first run; it is the criterion of B-0118#2 and fails if the reconnect text is taken away."
 check = "uv run pytest tests/functional/test_mcp_older_server.py -q"
 guard = true
 expected_output = "tests/functional/test_mcp_older_server.py passes: the tool status with a differing installed version answers a reconnect text naming 99.0.0, the output of the run staying the first text; the same version gives one text and no reconnect; an argument refusal (tool brief with an unknown argument), a run refusal (start S-9999) and a record the server refuses (an item file that is not valid TOML, the case of B-0118#3) each say reconnect"
 created = 2026-12-09 16:27:16+00:00
+started = 2026-12-09 16:32:13+00:00
+completed = 2026-12-09 16:32:51+00:00
+commit = "ea9471e762ee648359b5d48f8f9008ac61507fdf"
+
+[[tasks]]
+id = "T-1313"
+state = "completed"
+title = "Say in docs/domain-model.md that a tool answer holds a text to reconnect -> the page states it"
+description = "Changes docs/domain-model.md alone, one sentence. Read lines 1515-1535 first and match the real wording: the drafter's edit did not match the page (B-0118#5). The serverInfo example near line 1654 is the reply to initialize, unchanged, and is not edited."
+check = "grep -q \"reconnect\" docs/domain-model.md"
+expected_output = "the paragraph on fgraph mcp in docs/domain-model.md, near line 1525 (after the tool error naming the first one), says that the answer of every call, an error of it included, ends with a text to reconnect when the installed fgraph is not the version the server started with"
+created = 2026-12-09 16:30:20+00:00
+started = 2026-12-09 16:32:52+00:00
+completed = 2026-12-09 16:35:22+00:00
+commit = "f847de8ee46493f4fb87b281f37d76aec74318b9"
 
 [[knowledge]]
 kind = "finding"
@@ -99,3 +121,32 @@ about = [
 supersedes = [
     "B-0118#4",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "On 2026-12-09 at 18:27, while the coordinator filed the agreed draft (T-1311, T-1312), a writer other than the coordinator amended B-0118 (complexity none -> medium), added T-1309 and T-1310 and started B-0118 for agent sonnet-b0118. The coordinator halted on the record drift; the developer picked keep-mine: T-1309 and T-1310 removed, the docs Task added in the worktree as T-1313, the complexity medium kept since a started item is not amended, and B-0118 handed to lane sonnet-b0118 at that complexity in place of the agreed low."
+noted = 2026-12-09 16:30:40+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Hand-back checked by the coordinator on 2026-12-09, as relayed by the session of the other writer (B-0118#6), whose lane sonnet-b0118 worked the Tasks: T-1311 at 6d9d335c, T-1312 at ea9471e7, T-1313 at f847de8e, each commit touching only the files its description names (git log --stat main..HEAD), the worktree clean. Gaps it reported: the red of T-1311 (exit 5) was seen under the removed T-1309 and the edit was made before T-1311 was started, so its red was not seen from a clean tree under its own Task; the refused-record case of B-0118#3 is covered only by an item file that is not valid TOML. make check was reported exit 0 (7936 passed) by the lane and not re-run by either session before the gate of the landing."
+noted = 2026-12-09 19:06:17+00:00
+mark = "open"
+about = [
+    "mcp-server",
+]
+
+[[progress]]
+text = "red: exit 5 (no test selected by -k reconnect)"
+noted = 2026-12-09 16:31:11+00:00
+task = "T-1309"
+
+[[progress]]
+text = "red: exit 5 (no test selected by -k reconnect), seen before the edit under the Task T-1309 that was removed; the edit was made before this Task was started"
+noted = 2026-12-09 16:31:46+00:00
+task = "T-1311"
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-09 16:33:00+00:00
+task = "T-1313"

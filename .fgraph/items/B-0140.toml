@@ -16,6 +16,11 @@ progress = [
 filed_during = "S-0233"
 amends = "S-0233"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0140 on 2026-12-10 on main at 92e0851a (installed fgraph rebuilt by the landing), in a throwaway git record with the term shipment and the story S-0001 about it whose Task changed src/freight/shipment.py, worked and landed (its landing touched .fgraph/items/S-0001.toml). fgraph about shipment exits 0 and lists \"files (1)\" with \"src/freight/shipment.py  (S-0001)\" alone; fgraph about shipment --format json exits 0, files holds one entry {\"items\": [\"S-0001\"], \"path\": \"src/freight/shipment.py\"}; no path under .fgraph/ in either."
+on = 2026-12-09 22:58:15+00:00
+
 [criterion]
 observed = "fgraph about shipment lists under files \".fgraph/items/S-0001.toml (S-0001)\" beside src/freight/shipment.py, since the landing commit of S-0001 touched the record's own item file"
 expected = "fgraph about of a term lists under files no path under the record folder (.fgraph/, fgraph/ or the one fgraph.record or --dir names), only the files of the repository the work items changed"

@@ -29,12 +29,13 @@ commit = "afbbb39a92619dde91c87db792d5f14eaad743dc"
 
 [[tasks]]
 id = "T-1345"
-state = "backlog"
+state = "started"
 title = "Add the terms carried by a file to fgraph about PATH -> text terms (N) and JSON terms, read from the work items that touched it"
 description = "Changes src/flowgraph/about/carried.py (file_terms, from the about of the items already in touched_by, no git read of its own), src/flowgraph/about/links.py (CarriedTerm; terms on FileLinks), src/flowgraph/about/file.py (file_links returns the terms), src/flowgraph/about/text.py (file_text appends them), src/flowgraph/about/document.py (terms in _file), tests/about/test_about_document.py (test_a_file_holds_what_governs_it_and_what_touched_it_alone gains terms), tests/about/test_carried.py (file_terms), tests/functional/test_about_file.py (a case of the text), docs/reference.md (the file block near line 161), docs/domain-model.md (the file bullets and the JSON contract). Its check takes about 2 minutes (B-0139). The last Task of S-0233; make check before its commit. Drafted by drafter sonnet-s0233 on 2026-12-10."
 check = "uv run fgraph about src/flowgraph/about/view.py --format json | python3 -c \"import json,sys; sys.exit(0 if any(t['name']=='brief' and 'B-0121' in t['items'] for t in json.load(sys.stdin)['terms']) else 1)\""
 expected_output = "fgraph about src/flowgraph/about/view.py lists brief  (B-0121, ...) under terms; --format json holds terms as a list of {name, items}, [] for none"
 created = 2026-12-09 22:04:13+00:00
+started = 2026-12-09 22:20:17+00:00
 
 [[knowledge]]
 kind = "finding"

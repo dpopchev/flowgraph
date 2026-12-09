@@ -22,3 +22,12 @@ about = [
     "term",
     "knowledge-line",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer decided (all), on the form F-0048#1 left open on S-0230#1: the read of F-0048 is one command of its own, with its tool, that lists the four kinds of shortfall; it is not options of fgraph status and fgraph knowledge. The criteria 2, 3 and 4 each say the same read, and two of the four kinds are items and terms, which a listing of knowledge lines does not hold. fgraph knowledge --unreached stays as it is, the lines of completed and removed items. The name of the command is not decided: it is proposed when S-0230 is drafted."
+noted = 2026-12-09 16:13:16+00:00
+about = [
+    "term",
+    "knowledge-line",
+]

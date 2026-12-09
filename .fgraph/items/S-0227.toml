@@ -41,13 +41,15 @@ reason = "On 2026-12-09 the developer picked replace: its check passed before an
 
 [[tasks]]
 id = "T-1246"
-state = "started"
+state = "completed"
 title = "Add the ref and mark to the text of fgraph about of an item -> each line under its heading is printed by line_text"
 description = "Files: src/flowgraph/about/text.py (item_text uses line_text with links.id), tests/about/test_about_text.py (the ITEM fixture gets mark standing; the expected text of test_an_item_is_its_id_and_title_then_each_heading_that_holds_a_line), tests/functional/test_about_item.py. Guide: the Task 3 hunks of /tmp/claude-1000/s/775978727657/scratchpad/s0227-run/s0227.diff. Red in the drafter's clone: 2 failed, 4 passed. Out of bounds: the term text and the file text of src/flowgraph/about/text.py (later Tasks), every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/about/test_about_text.py::test_an_item_lists_a_line_with_its_ref_and_mark && uv run pytest -q -p no:cacheprovider tests/about/test_about_text.py::test_an_item_is_its_id_and_title_then_each_heading_that_holds_a_line tests/functional/test_about_item.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "changed: item_text of src/flowgraph/about/text.py prints each line with line_text and the item's id; tests/about/test_about_text.py and tests/functional/test_about_item.py expect the ref and the mark (fixes B-0111)"
 created = 2026-12-09 05:08:15+00:00
 started = 2026-12-09 06:04:03+00:00
+completed = 2026-12-09 06:08:08+00:00
+commit = "b2b156e6fa9f56d89558c4e1662f0585d7f13e9a"
 
 [[tasks]]
 id = "T-1247"

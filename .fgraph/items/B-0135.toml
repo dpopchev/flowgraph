@@ -1,0 +1,13 @@
+id = "B-0135"
+state = "backlog"
+title = "Cut the completes fgraph complete accepts at a sha that holds none of the work of the Task from every one to none"
+about = [
+    "task",
+    "check",
+]
+created = 2026-12-09 14:19:53+00:00
+filed_during = "Q-0008"
+
+[criterion]
+observed = "On fgraph 0.40.0, in a throwaway repository: drafter sonnet-q0008 ran fgraph complete T-0007 --commit with HEAD~2, an older sha holding none of the Task's work, while the check passed on the worktree, and it exited 0 (case e of Q-0008). Lane haiku-q0008 ran the same case with the initial commit and was refused (exit 2), but only because files the brief does not name had changed since that sha: \"the commit 9b1f441 changed what its brief does not name: a.txt, b.txt, c.txt, d.txt, e.txt\". So the sha is not tied to the work; when no unnamed file changed since the sha, it is accepted."
+expected = "fgraph complete T --commit SHA refuses, exit 2, a sha that holds no change to a file the Task names, naming the sha and the Task."

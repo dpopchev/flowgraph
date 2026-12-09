@@ -106,6 +106,12 @@ kind = "deviation"
 text = "On the word of the developer of 2026-12-06 (amend): the description of T-1144 names src/flowgraph/parser/board.py as a created file in its part (3), in place of the fallback its Out of bounds sentence allowed, which the scope read as not named and so refused the commit; inline the two --board arguments take item_commands.py from 233 to past 250 lines (lane sonnet-s0218 counted 243 with the import). Title, output and check are unchanged (a blocked Task's output is amended in Backlog alone); T-1186 is removed as a duplicate of T-1185."
 noted = 2026-12-06 08:13:38+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "The Then and the expected output of S-0218 quote the reason line \"board needs 66 columns, this terminal has 50: listed as status lists\"; B-0101, agreed by the developer on 2026-12-09, shortens it to \"board needs 66 columns, has 50: as a list\" (B-0101#1), so the criterion no longer holds word for word once B-0101 lands. Found by drafter haiku-b0101; the criterion is not rewritten, a change to it being the developer's."
+noted = 2026-12-09 19:35:33+00:00
+mark = "open"
+
 [[progress]]
 text = "red: exit 1 (pytest --runxfail before the marks: 13 failed on 'unrecognized arguments: --board', 2 guards passed)"
 noted = 2026-12-06 06:25:59+00:00

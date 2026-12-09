@@ -563,7 +563,9 @@ are start, hand, block, unblock, note, commit (directory, id, message) and compl
 the directory its command is run in, main for the start of a work item, its worktree for its Tasks.
 The commit runs `fgraph commit` in the worktree the call names and answers with its line, which ends
 with the sha the tool complete takes; the warning of a dirty checkout of main follows the line as a
-second text.
+second text. The tool sync, with directory alone, runs `fgraph sync` in the worktree the call names
+and answers with its line: the merge of main into its branch, or the line that the branch holds
+main already.
 Also, the tool note takes the options of fgraph note: mark, standing or open, and about, governs
 and supersedes, each a list (B-0048).
 Also, the tool about takes through, a boolean false by default: true leaves out the touched_by of a file, so its answer holds the lines that govern it and the terms they reach, as `fgraph about ID --format json --through` prints them. Also, the tool brief takes not_named, a boolean false by default: true lists the files changed in the worktree that its started Task does not name, as `fgraph brief ID --format json --not-named` prints them.

@@ -23,7 +23,7 @@ def argv(name: str, **arguments: Any) -> list[str]:
     return command_of(tool(name), {"directory": DIRECTORY, **arguments}).argv
 
 
-def test_the_moves_are_the_seven_commands_in_order() -> None:
+def test_the_moves_are_the_eight_commands_in_order() -> None:
     assert [each.name for each in MOVE_TOOLS] == [
         "start",
         "hand",
@@ -32,6 +32,7 @@ def test_the_moves_are_the_seven_commands_in_order() -> None:
         "note",
         "commit",
         "complete",
+        "sync",
     ]
 
 
@@ -194,6 +195,16 @@ def test_a_complete_with_no_commit_runs_complete_of_the_id() -> None:
 @pytest.mark.parametrize("name", ["commit", "complete"])
 def test_a_move_that_runs_a_check_says_it_takes_the_environment_of_the_server(name: str) -> None:
     assert "environment of the server" in tool(name).description
+
+
+def test_a_sync_runs_sync_with_no_argument() -> None:
+    assert argv("sync") == ["sync"]
+
+
+def test_a_sync_given_an_id_is_refused() -> None:
+    message = "^the arguments of sync are refused: id: Extra inputs are not permitted$"
+    with pytest.raises(ToolArgumentsError, match=message):
+        argv("sync", id="S-0001")
 
 
 def test_no_move_takes_an_approval() -> None:

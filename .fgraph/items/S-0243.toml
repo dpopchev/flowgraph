@@ -23,3 +23,13 @@ description = "Changes src/flowgraph/mcp/moves.py (_sync, argv [\"sync\"]; Tool(
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_sync.py tests/mcp/moves/test_move_tools.py tests/functional/test_agents.py"
 expected_output = "tools/list of fgraph mcp holds sync, taking directory alone; a call in the worktree of a started work item merges main into its branch and answers \"merged main into BRANCH at SHA\" or the line that the branch holds main already; a refusal of fgraph sync is a tool error with its one line; docs/agents.md and docs/reference.md list it"
 created = 2026-12-09 21:10:47+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-s0243: one Task, the tool sync last in MOVE_TOOLS of src/flowgraph/mcp/moves.py, taking directory alone since fgraph sync takes no option; complexity low. docs/domain-model.md, whose list of moves is the history of S-0159, is not changed. The criterion is proved on the fake git by the tests and at the verify by a real stdio run of fgraph mcp in a throwaway record with a real git."
+noted = 2026-12-09 21:10:51+00:00
+mark = "standing"
+about = [
+    "mcp-server",
+    "worktree",
+]

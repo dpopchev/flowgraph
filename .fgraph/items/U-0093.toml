@@ -18,13 +18,14 @@ then = "every test passes, and the three modules use one Session the command hel
 
 [[tasks]]
 id = "T-1363"
-state = "backlog"
+state = "started"
 title = "Move the in-process MCP Session to tests/functional/command.py -> the four test modules use the one shared Session"
 description = "Changes tests/functional/command.py (import json, Any; a _parsed helper and class Session after mcp_session), tests/functional/test_mcp_claim.py (Session(project.checkout, open_git=project.open_git, load_config=read_config)), tests/functional/test_mcp_commit.py and tests/functional/test_mcp_moves.py (Session(project.path, **project.effects)), tests/functional/test_mcp_sync.py (its own Session dropped, the shared one built as it serves); the mcp_session import dropped where unused. The only Task of U-0093; make check before its commit. Decided by U-0093#3 and U-0093#4; drafted by drafter haiku-u0093 on 2026-12-10."
 check = "bash -c '! grep -q \"^class Session\" tests/functional/test_mcp_claim.py tests/functional/test_mcp_commit.py tests/functional/test_mcp_moves.py tests/functional/test_mcp_sync.py && grep -q \"^class Session\" tests/functional/command.py && uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_claim.py tests/functional/test_mcp_commit.py tests/functional/test_mcp_moves.py tests/functional/test_mcp_sync.py'"
 guard = true
 expected_output = "tests/functional/command.py declares class Session (a path and the effects of mcp_session; served, send, request, call, close); test_mcp_claim.py, test_mcp_commit.py, test_mcp_moves.py and test_mcp_sync.py declare no class Session and build the shared one as their project is served; the four modules pass"
 created = 2026-12-09 23:42:59+00:00
+started = 2026-12-09 23:43:16+00:00
 
 [[knowledge]]
 kind = "finding"

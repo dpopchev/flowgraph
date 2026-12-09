@@ -19,3 +19,15 @@ kind = "finding"
 text = "Open for the developer when it is ordered, as its description leaves it: where a release keeps the install it ran, so that fgraph show reads installed yes for each work item the release holds."
 noted = 2026-12-09 07:18:18+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer decided (all): the install a release ran is kept once for the release, by its tag, and fgraph show reads it as installed yes for every work item that tag holds; no line is written on each work item."
+noted = 2026-12-09 08:10:39+00:00
+about = [
+    "delivery",
+    "release",
+]
+supersedes = [
+    "B-0109#1",
+]

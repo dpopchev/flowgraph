@@ -58,3 +58,12 @@ about = [
 supersedes = [
     "S-0233#4",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-s0233: two Tasks, the term side then the file side, both read from the completed work items and the files their commits changed in git (the read touched_by makes), no new write; complexity medium. Decided beside the draft: a term lists the files of the work items directly about it, not those of its sub-terms; outside a git work tree its files are an empty list and about does not refuse; text \"files (N)\" with \"    PATH  (ID, ...)\" for a term and \"terms (N)\" with \"    NAME  (ID, ...)\" for a file, JSON files [{path, items}] and terms [{name, items}]; the coarseness of S-0233#5 is stated in docs/reference.md and docs/domain-model.md."
+noted = 2026-12-09 22:04:09+00:00
+mark = "standing"
+about = [
+    "term",
+]

@@ -39,6 +39,15 @@ check = "bash -c '! grep -nE \"chore:( (add|amend|start|note|complete|verify|blo
 expected_output = "docs/reference.md and docs/domain-model.md word every record commit \"fgraph: ...\", and state the rule: a commit that changes only files of the record is typed fgraph, a fixed type with no key of the configuration, and commits already made keep chore; the manual commits (docs/reference.md near line 184, docs/domain-model.md near 2596), the bump (near 1471 and 4561) and the merge of main (near 2516 and 4347) keep chore"
 created = 2026-12-09 13:03:14+00:00
 
+[[tasks]]
+id = "T-1292"
+state = "backlog"
+title = "Add the functional criterion -> fgraph start T-nnnn commits fgraph: start, fgraph commit keeps the type its caller gives"
+description = "Files: tests/functional/test_record_commit_type.py (new), driven as tests/functional/test_commit_writes.py does, on tests/functional/fake_git.py (F-0047#1: every effect injected, never the real git). Last Task of S-0247."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_record_commit_type.py"
+expected_output = "a functional test of the criterion on the fake git: in the worktree of a started work item, fgraph start T-0001 makes a commit whose subject is \"fgraph: start T-0001 of S-0001 in the record\"; fgraph commit T-0001 --message \"feat: work\" keeps the subject \"feat: work\" with the ids of its Task; the merge of fgraph land is covered by tests/functional/test_land_merge.py (T-1289)"
+created = 2026-12-09 13:03:26+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Assumed by its sender, the session of ~/.claude, on the word of the developer of 2026-12-09 (an assumption to proceed on), not checked: a commit linter of a repository on fgraph is configured to allow the type fgraph, and fgraph does not work around one that refuses it. Checked when S-0247 is drafted, for this repository and for fgraph itself, both the coordinator's questions and not the sender's: whether the gate or a hook of a repository on fgraph holds a list of commit types, and whether a module, a test or a hook reads the word chore to tell a commit of the record from a commit of the work."

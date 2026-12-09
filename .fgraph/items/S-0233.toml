@@ -38,3 +38,12 @@ supersedes = [
     "S-0233#1",
     "S-0233#2",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Still open after the decision of 2026-12-09, from the unknowns of the inbox note 2026-12-08-claude-term-carried-by.md and its sender's later words: a language-neutral way to find a code name no term holds, left out unless there is one; whether the audit its sender asks for, the terms no completed work item is about, is the same listing as the terms nothing is about of S-0244 or one more kind of F-0048; and that the inferred link is coarse, every file of a work item about two terms carrying both."
+noted = 2026-12-09 07:35:18+00:00
+mark = "open"
+about = [
+    "term",
+]

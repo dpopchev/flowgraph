@@ -30,13 +30,15 @@ commit = "2d3bce1a33dade10da82abe5e93ec32bcdf1c2c5"
 
 [[tasks]]
 id = "T-1359"
-state = "started"
+state = "completed"
 title = "Reword the tool show of fgraph mcp -> it says it takes the ref of a knowledge line"
 description = "Changes src/flowgraph/mcp/reads.py (the description of SHOW, the docstring of ShowArguments and the description of its id), tests/mcp/reads/test_read_tools.py (test_the_command_of_show_of_a_line_takes_its_ref, test_show_says_it_takes_the_ref_of_a_knowledge_line), docs/agents.md (near line 42, mcp__fgraph__show), docs/reference.md (the paragraph of fgraph mcp near lines 611-618). The last Task of S-0240; make check before its commit. Drafted by drafter sonnet-s0240 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider -n0 tests/mcp/reads/test_read_tools.py"
 expected_output = "the description of the tool show says it reads a work item, a Feature, a term or one knowledge line by its ref; its id argument says the ref of a knowledge line, as S-0001#2; the command built for id S-0001#2 is show S-0001#2 --format json"
 created = 2026-12-09 23:17:51+00:00
 started = 2026-12-09 23:22:29+00:00
+completed = 2026-12-09 23:30:16+00:00
+commit = "c55f5d06c80c7beec588fff6a43429b952b65f65"
 
 [[knowledge]]
 kind = "decision"

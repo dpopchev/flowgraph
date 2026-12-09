@@ -40,3 +40,12 @@ description = "Changes tests/functional/test_complete_red_proof.py only: test_a_
 check = "uv run pytest -q tests/functional/test_complete_red_proof.py -k plain_git"
 expected_output = "tests/functional/test_complete_red_proof.py holds test_a_plain_git_commit_whose_check_held_is_refused (exit 2 and the refusal line) and test_a_plain_git_commit_whose_check_failed_completes (check test -f work.txt, exit 0) in place of test_a_work_commit_citing_no_task_runs_no_red_proof; its module docstring says before is the parent of the commit given when no commit cites the Task"
 created = 2026-12-09 15:05:02+00:00
+
+[[tasks]]
+id = "T-1307"
+state = "backlog"
+title = "Say the fallback for a commit not citing the Task in docs/reference.md and docs/domain-model.md -> both say before is the parent of the commit given when no commit cites the Task"
+description = "Changes docs/reference.md and docs/domain-model.md only, beside the lines that say before is the parent of the first commit on the branch whose subject cites the Task."
+check = "bash -c 'grep -q \"no commit cites the Task\" docs/reference.md && grep -q \"no commit cites the Task\" docs/domain-model.md'"
+expected_output = "docs/reference.md (the red proof of fgraph complete, near line 779) and docs/domain-model.md (near line 3991) each hold the sentence that, when no commit on the branch cites the Task, before is the parent of the commit given to fgraph complete"
+created = 2026-12-09 15:05:05+00:00

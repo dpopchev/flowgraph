@@ -13,6 +13,11 @@ completed = 2026-12-09 07:06:56+00:00
 agent = "sonnet-s0227"
 commit = "69714e95"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0227 on 2026-12-09 with fgraph 0.36.0 installed from the landing at 69714e95, in a throwaway record (S-0001, Task T-0001 naming hello.sh, standing line S-0001#1 governing hello.sh). fgraph brief S-0001: exit 0, \"decision  2026-12-09 UTC  S-0001#1  hello.sh greets in English  (standing)  (governs hello.sh)\" and under Governed by \"decision  2026-12-09 UTC  S-0001#1  hello.sh greets in English  (standing)\"; brief --format json: exit 0, knowledge and governed_by entries hold \"ref\": \"S-0001#1\", \"mark\": \"standing\"; fgraph show S-0001: exit 0, the same line with S-0001#1 and (standing); show --format json: exit 0, \"ref\": \"S-0001#1\", \"mark\": \"standing\"; fgraph about S-0001: exit 0, the same line; about --format json: exit 0, \"ref\": \"S-0001#1\", \"mark\": \"standing\". Six of six PASS."
+on = 2026-12-09 07:15:48+00:00
+
 [criterion]
 given = "a record where a standing line of S-0001 governs a file that a Task of S-0001 names"
 when = "a lane reads fgraph brief S-0001, fgraph show S-0001 or fgraph about S-0001, as text or as JSON"

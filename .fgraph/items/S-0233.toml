@@ -15,6 +15,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-09 22:29:52+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0233 on 2026-12-10 on main at 1ca87878 (installed fgraph rebuilt by the landing), in a throwaway git record: the term shipment, the story S-0001 about it whose Task T-0001 changed src/freight/shipment.py, worked and landed at 167ea3e. fgraph about shipment exits 0 and lists under files (2) \".fgraph/items/S-0001.toml (S-0001)\" and \"src/freight/shipment.py (S-0001)\"; its JSON files is [{\"items\":[\"S-0001\"],\"path\":\".fgraph/items/S-0001.toml\"},{\"items\":[\"S-0001\"],\"path\":\"src/freight/shipment.py\"}]. fgraph about src/freight/shipment.py exits 0 and lists after its touched_by \"terms (1)\" with \"shipment (S-0001)\"; its JSON terms is [{\"items\":[\"S-0001\"],\"name\":\"shipment\"}]. The Then holds; the record's own file listed among the files of the term is filed apart as B-0140."
+on = 2026-12-09 22:31:17+00:00
+
 [criterion]
 given = "a record with the term shipment and a completed work item about shipment whose Task changed src/freight/shipment.py"
 when = "a session reads fgraph about of the term shipment and of the file src/freight/shipment.py"

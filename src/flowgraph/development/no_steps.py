@@ -59,3 +59,18 @@ def holds_nowhere(ref: str, commit: str) -> bool | None:
 def tracks_nothing(branch: str) -> str | None:
     """The `tracking_ref` of a work tree built without it: no branch tracks a ref."""
     return None
+
+
+def lists_no_tracked_change() -> list[str]:
+    """The `tracked_changes` of a work tree built without it: no tracked file differs."""
+    return []
+
+
+def holds_no_branch(branch: str) -> bool:
+    """The `holds_branch` of a work tree built without it: HEAD holds no branch."""
+    return False
+
+
+def merges_nothing(branch: str, message: str) -> list[str]:
+    """The `merge_branch` of a work tree built without it: nothing merges, no file conflicts."""
+    return []

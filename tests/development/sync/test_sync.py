@@ -67,3 +67,26 @@ def test_a_branch_no_work_item_owns_is_refused_naming_the_path_and_the_branch(
 def test_a_work_tree_on_no_branch_is_refused_as_on_no_branch() -> None:
     with pytest.raises(SyncError, match=rf"{HERE} is on no branch$"):
         sync_branch(RECORD, lambda _: work_tree(""), ON)
+
+
+def test_sync_takes_every_git_step_from_the_work_tree() -> None:
+    merged: list[tuple[str, str]] = []
+
+    def merge(branch: str, message: str) -> list[str]:
+        merged.append((branch, message))
+        return []
+
+    steps = replace(
+        work_tree("wi/S-0001-a-slug"),
+        tracked_changes=lambda: [],
+        holds_branch=lambda branch: False,
+        merge_branch=merge,
+        short_sha=lambda commit: "HEAD" if commit == "HEAD" else "unexpected",
+    )
+
+    said = sync_branch(RECORD, lambda _: steps, ON)
+
+    assert (said.out, merged) == (
+        "merged main into wi/S-0001-a-slug at HEAD\n",
+        [("main", "chore: merge main into wi/S-0001-a-slug")],
+    )

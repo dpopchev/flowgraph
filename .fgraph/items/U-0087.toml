@@ -78,3 +78,8 @@ about = [
     "task",
     "check",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1318 removed on 2026-12-09 (a Task of tests alone cannot show red, B-0134#3, and it was added without --guard); its commit 67520513 stays on the branch and T-1319 names it as the source of the two moved cases, checked by its run of tests/context. Decided by the coordinator on the word of the developer (make and record decision in sake of the progress)."
+noted = 2026-12-09 20:06:41+00:00

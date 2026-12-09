@@ -64,6 +64,15 @@ since = 2026-12-09 13:41:28+00:00
 reason = "make check exits 0 only with 2 docstring re-wraps (E501 introduced by T-1288 in src/flowgraph/development/commit.py module docstring and src/flowgraph/command/land_install.py docstring) that the brief of T-1292 does not name; fgraph commit refuses them. Also uncommitted and left in place: tests/functional/test_commit_writes.py (E501 line 58, from T-1289's sed), tests/functional/test_land_merge.py (T-1289's expected subject, owned by T-1292 for fgraph), tests/functional/test_record_commit_type.py (new, passes). Needs the brief of T-1292 to name the two src files."
 waiting_on = "coordinator"
 
+[[tasks]]
+id = "T-1300"
+state = "backlog"
+title = "Re-wrap the long lines of T-1288 and T-1289 -> ruff passes on their files"
+description = "Files: src/flowgraph/development/commit.py, src/flowgraph/command/land_install.py, tests/functional/test_commit_writes.py. The E501 lines that make check caught at T-1292, the fixes already uncommitted in the worktree (lane sonnet-s0247, 2026-12-09). Added on the word of the developer (new-task, 2026-12-09) in place of widening T-1292, since a closed Task's output is changed by a new Task. Worked before T-1292, which stays blocked until this Task is completed."
+check = "uv run ruff check src/flowgraph/development/commit.py src/flowgraph/command/land_install.py tests/functional/test_commit_writes.py"
+expected_output = "the module docstring of src/flowgraph/development/commit.py and the docstring of src/flowgraph/command/land_install.py (T-1288), and line 58 of tests/functional/test_commit_writes.py (T-1289), are re-wrapped under the line length of ruff; no other change"
+created = 2026-12-09 13:49:23+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Assumed by its sender, the session of ~/.claude, on the word of the developer of 2026-12-09 (an assumption to proceed on), not checked: a commit linter of a repository on fgraph is configured to allow the type fgraph, and fgraph does not work around one that refuses it. Checked when S-0247 is drafted, for this repository and for fgraph itself, both the coordinator's questions and not the sender's: whether the gate or a hook of a repository on fgraph holds a list of commit types, and whether a module, a test or a hook reads the word chore to tell a commit of the record from a commit of the work."

@@ -96,3 +96,9 @@ def test_a_superseded_line_of_a_feature_ends_with_the_refs_that_supersede_it() -
     assert feature_text(detail, [], "backlog").endswith(
         "  decision  2026-01-01 UTC  F-0001#1  a text  (superseded by F-0001#2)\n"
     )
+
+
+def test_a_knowledge_line_lists_its_ref() -> None:
+    assert "  finding  2026-01-01 UTC  S-0001#1  a text\n" in shown(
+        KnowledgeRow("finding", NOW, "a text")
+    )

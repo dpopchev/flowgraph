@@ -34,3 +34,14 @@ about = [
 supersedes = [
     "U-0093#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer decided (all), on U-0093#2: the Given and the Then are reworded to one shared Session that takes how its project is served, used by the three modules, the claim module included; they no longer say the three classes are the same text. The title stays, from three to one. Amended the same day."
+noted = 2026-12-09 16:13:14+00:00
+about = [
+    "gate",
+]
+supersedes = [
+    "U-0093#2",
+]

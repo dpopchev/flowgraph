@@ -22,12 +22,13 @@ then = "every test passes, and fgraph is started as a process only by the smoke 
 
 [[tasks]]
 id = "T-1264"
-state = "backlog"
+state = "started"
 title = "Add the no-fgraph-process guard and mcp_session -> a test that starts fgraph as a process fails under FGRAPH_NO_PROCESS, and test_mcp_status runs in process"
 description = "Files: tests/conftest.py (a session-scoped autouse fixture, active only under FGRAPH_NO_PROCESS, patching subprocess.Popen.__init__ inside pytest.MonkeyPatch.context() to raise AssertionError(\"a test started fgraph as a process: ...\") when the joined argv matches flowgraph\\.(cli|entry)|(^|[\\s/])fgraph(\\s|$)), tests/functional/command.py (mcp_session: serve_lines of src/flowgraph/mcp/stdio.py with called(fgraph, command) over run() and the effects of fgraph()), tests/functional/test_mcp_status.py (its process helpers replaced by fgraph() and mcp_session()), tests/test_conftest_process.py (new, pytester: a throwaway test spawning [sys.executable, \"-m\", \"flowgraph.cli\", \"--version\"] fails under the variable and passes without it). Seen in the draft clone: the guard failed an unconverted module (exit 1) and passed the converted test_mcp_status (exit 0); test_mcp_status 18.1 s -> 0.74 s. No longer proved in this module: the server over real stdio exits 0 on stdin EOF (the smoke test of the last Task)."
 check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_status.py tests/test_conftest_process.py"
 expected_output = "with FGRAPH_NO_PROCESS set, a test that starts python -m flowgraph.cli, the fgraph script or sh -c 'fgraph ...' fails naming the command; tests/functional/command.py has mcp_session(messages, cwd, at=NOW, **effects) -> Outcome over serve_lines; tests/functional/test_mcp_status.py starts nothing"
 created = 2026-12-09 05:33:54+00:00
+started = 2026-12-09 12:04:42+00:00
 
 [[tasks]]
 id = "T-1265"

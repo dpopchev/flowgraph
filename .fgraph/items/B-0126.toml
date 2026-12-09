@@ -22,13 +22,15 @@ seen_on = "fgraph 0.41.0 (main at 762fbcae); seen again twice on 2026-12-09 by s
 
 [[tasks]]
 id = "T-1360"
-state = "started"
+state = "completed"
 title = "Change the path test of several ids -> a dotted name no commit, line or file knows is refused among several ids as it is alone"
 description = "Changes src/flowgraph/about/several.py (_is_path: the disk, is_touched or is_governed make a path, else a slash alone; is_touched imported from flowgraph.about.file; the docstring of asked drops \"or a dot\"), tests/functional/test_about_several_dotted.py (new: the refusal of nothere.txt among several ids, its message and empty stdout, alike alone and among several, README.md on disk read, a file a commit deleted read, through tests/functional/fake_git.py), tests/functional/test_mcp_about_several.py (work.new.txt becomes src/work.new.txt in its docstring, IDS and the assertion of the missing path), docs/reference.md (the sentence \"An id is a term of the record, or a path\" of fgraph about --through, near lines 362-363). The only Task of B-0126; make check before its commit. Decided by B-0126#3 and B-0126#4; drafted by drafter haiku-b0126 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_about_several_dotted.py tests/functional/test_mcp_about_several.py"
 expected_output = "fgraph about nothere.txt also.txt --through exits 2 with nothing on stdout and \"fgraph: error: nothere.txt is no term of the record, and no path\"; README.md on disk and a file a commit deleted are still read as files among several ids; docs/reference.md names a path among several ids as a file or folder of the work tree, a file a commit changed, a path a line governs, or any text with a slash, the words \"or a dot\" gone"
 created = 2026-12-09 23:25:55+00:00
 started = 2026-12-09 23:26:30+00:00
+completed = 2026-12-09 23:37:51+00:00
+commit = "d02dce276608c76792a5545eeb5b4f7e119ac449"
 
 [[knowledge]]
 kind = "finding"

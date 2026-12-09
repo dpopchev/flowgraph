@@ -1,0 +1,16 @@
+id = "U-0090"
+state = "backlog"
+title = "Cut the test modules that run the real git outside its wrappers from 97 to the few a fake cannot serve"
+description = "The other 97 modules of the 107 whose tests assert printed text, status, record files or git's state (classes 1 and 2 of the analysis of 2026-12-08). Kept on real git: test_record_merges (16), test_commit_deletions (7), one test each of test_sync and test_land_conflict_named, unless the drafter finds a fake serves them. About 90 tests keep their assert but lose a fact that was git's (e.g. test_about_deleted_file, test_ignored_record_warning, test_no_git_identity, test_named_record): each such fact either moves to a test of the adapter or is named as dropped. S-0227 (knowledge listings) likely touches test_about_json, test_about_file, test_governs_file and test_brief: convert those after it lands. The 2057 lines of copied git helpers (git(), the environment fixture, IDENTITY) in 126 files fall away."
+parent = "F-0047"
+realizes = 3
+about = [
+    "gate",
+]
+complexity = "medium"
+created = 2026-12-09 04:40:18+00:00
+
+[criterion]
+given = "the checkout of main"
+when = "make test runs"
+then = "every test passes, and git is started only by the tests of the git adapters, the tests a fake cannot serve and the tests that start fgraph as a process"

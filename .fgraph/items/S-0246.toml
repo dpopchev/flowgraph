@@ -1,0 +1,20 @@
+id = "S-0246"
+state = "backlog"
+title = "Raise the kinds the read of F-0048 lists to the live standing lines whose governed path no longer exists too"
+description = "A leaf of F-0048, split from S-0230 on 2026-12-09 on the word of the developer (recommended): the fourth kind of the first output of the inbox note 2026-12-07-claude-audit-vocabulary-and-knowledge.md, kept whole on S-0230: \"the live standing lines whose governed path no longer exists\". The probe of the note: a --governs path that does not exist was accepted. Its Tasks are written when it is ordered."
+parent = "F-0048"
+realizes = 4
+about = [
+    "knowledge-line",
+    "mark",
+]
+created = 2026-12-09 07:34:55+00:00
+depends_on = [
+    "S-0230",
+]
+filed_during = "S-0230"
+
+[criterion]
+given = "a record that holds a live standing line that governs a path no longer in the repository, and the read of S-0230"
+when = "the developer runs the read, as text or JSON, a command or a tool"
+then = "it lists that line under its kind, by its ref, with the path that is gone, and writes nothing"

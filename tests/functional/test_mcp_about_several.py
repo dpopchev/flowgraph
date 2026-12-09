@@ -2,7 +2,7 @@
 
 Run end to end in process, `fgraph mcp`, on a record in the fake git of
 tests/functional/fake_git.py, where a standing line governs work.txt and is about gate, an open
-line is about gate and work.new.txt is not in the repository.
+line is about gate and src/work.new.txt is not in the repository.
 """
 
 import json
@@ -18,7 +18,7 @@ from tests.functional.fake_git import FakeGit
 pytestmark = pytest.mark.functional
 
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
-IDS = ["work.txt", "lane", "work.new.txt"]
+IDS = ["work.txt", "lane", "src/work.new.txt"]
 RECORD = [
     ["add", "term", "gate", "--means", "a check before a landing"],
     ["add", "term", "lane", "--means", "a path of work at one time"],
@@ -113,4 +113,4 @@ def test_the_answer_holds_the_terms_the_line_reaches(session: dict[Any, dict[str
 def test_the_answer_names_the_path_not_in_the_repository(
     session: dict[Any, dict[str, Any]],
 ) -> None:
-    assert document(session)["missing"] == ["work.new.txt"]
+    assert document(session)["missing"] == ["src/work.new.txt"]

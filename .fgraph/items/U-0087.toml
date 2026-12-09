@@ -32,13 +32,15 @@ reason = "removed on the decision of the coordinator of 2026-12-09 on the word o
 
 [[tasks]]
 id = "T-1319"
-state = "started"
+state = "completed"
 title = "Remove context_text and its tests -> the context package holds session_text alone and fgraph context prints what it printed before"
 description = "Changes src/flowgraph/context/model.py (delete the def context_text block with its trailing blank lines), src/flowgraph/context/__init__.py (drop context_text from the import and from __all__), tests/context/test_context_text.py (delete). tests/context/test_session_text.py already holds, from commit 67520513 of the removed T-1318, the two cases moved from tests/context/test_context_text.py; this Task does not edit it, and its check runs them with tests/context. The Then of U-0087 is proved by tests/functional/test_context.py, run unedited. Governed by S-0228#2."
 check = "uv run python -c \"import flowgraph.context as c; import flowgraph.context.model as m; assert not hasattr(m, 'context_text') and not hasattr(c, 'context_text'); assert hasattr(c, 'session_text')\" && test ! -e tests/context/test_context_text.py && uv run pytest -q -p no:cacheprovider tests/functional/test_context.py tests/context"
 expected_output = "context_text is gone from src/flowgraph/context/model.py and from the import and __all__ of src/flowgraph/context/__init__.py; tests/context/test_context_text.py is deleted; tests/functional/test_context.py passes unedited"
 created = 2026-12-09 20:03:46+00:00
 started = 2026-12-09 20:07:01+00:00
+completed = 2026-12-09 20:07:30+00:00
+commit = "ed2f26bdcfa1c6d3ce780dbe024f8f9fc507ccab"
 
 [[knowledge]]
 kind = "finding"

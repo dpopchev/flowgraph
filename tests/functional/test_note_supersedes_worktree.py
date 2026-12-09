@@ -1,19 +1,19 @@
 """A supersede noted in the worktree of a started work item writes the file of that item alone.
 
 The line superseded is on main and only read; fgraph show on main lists it as superseded, read
-across the worktrees. Run end to end through `run` on a real git repository in a temporary
-directory, never a faked git; the identity of its commits comes from the environment and no git
-config is read.
+across the worktrees. Run end to end through `run` on the fake of the port of git,
+tests/functional/fake_git.py; no git process is started (F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -33,18 +33,17 @@ ADD_TASK = [
 WORKTREE = Path("project.worktrees") / "S-0002-raise-the-stories-fgraph"
 SUPERSEDE = ["note", "S-0002", "--decision", "keep one file per item", "--supersedes", "S-0001#1"]
 SUPERSEDED = "  decision  2026-01-01 UTC  S-0001#1  keep one store  (superseded by S-0002#1)\n"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
+    """Run the command in cwd on the repository of the test, given those effects."""
+    return fgraph_on_fake(argv, cwd, repo, **effects)
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
 
 
 def held(checkout: Path) -> str:
@@ -52,27 +51,14 @@ def held(checkout: Path) -> str:
     return (checkout / ".fgraph" / "items" / "S-0001.toml").read_text(encoding="utf-8")
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
 @pytest.fixture
-def checkout(tmp_path: Path) -> Path:
+def checkout(repo: FakeGit) -> Path:
     """The checkout of main, S-0001 with a decision noted on main, and S-0002 started."""
-    path = tmp_path / "project"
+    path = repo.checkout
     (path / ".fgraph").mkdir(parents=True)
-    git(path, "init", "--quiet", "--initial-branch", "main")
     config = path / ".fgraph" / "config.toml"
     config.write_text("[development]\nenabled = true\n", encoding="utf-8")
-    git(path, "add", ".fgraph/config.toml")
-    git(path, "commit", "--quiet", "--message", "chore: turn the development on")
+    repo.commit_all(path, "chore: turn the development on")
     for argv in (
         ["add", "story", "a title that stands", *CRITERION],
         ["add", "story", "Raise the Stories fgraph lists from 0 to 1", *CRITERION],
@@ -80,7 +66,7 @@ def checkout(tmp_path: Path) -> Path:
         ["note", "S-0001", "--decision", "keep one store"],
         ["start", "S-0002"],
     ):
-        fgraph(argv, path)
+        fgraph(argv, path, repo)
     return path
 
 
@@ -90,36 +76,36 @@ class TestASupersedeNotedInTheWorktreeOfAStartedWorkItem:
         return held(checkout)
 
     @pytest.fixture
-    def noted(self, before: str, tmp_path: Path) -> Outcome:
-        return fgraph(SUPERSEDE, tmp_path / WORKTREE)
+    def noted(self, before: str, tmp_path: Path, repo: FakeGit) -> Outcome:
+        return fgraph(SUPERSEDE, tmp_path / WORKTREE, repo)
 
     def test_note_exits_with_zero_and_says_noted(self, noted: Outcome) -> None:
         assert (noted.status, noted.out) == (0, "noted S-0002\n")
 
     def test_the_worktree_commits_the_file_of_the_work_item_alone(
-        self, noted: Outcome, tmp_path: Path
+        self, noted: Outcome, tmp_path: Path, repo: FakeGit
     ) -> None:
         worktree = tmp_path / WORKTREE
         assert (
-            git(worktree, "log", "-1", "--format=%s"),
-            git(worktree, "show", "--name-only", "--format=", "HEAD"),
+            repo.head(worktree).message,
+            "\n".join(repo.changed_files(repo.head(worktree).sha) or []),
         ) == ("chore: note S-0002 in the record", ".fgraph/items/S-0002.toml")
 
     def test_main_is_left_clean_and_the_file_of_the_first_as_written(
-        self, noted: Outcome, before: str, checkout: Path
+        self, noted: Outcome, before: str, checkout: Path, repo: FakeGit
     ) -> None:
-        assert (noted.status, git(checkout, "status", "--porcelain"), held(checkout) == before) == (
+        assert (noted.status, "\n".join(repo.uncommitted(checkout)), held(checkout) == before) == (
             0,
             "",
             True,
         )
 
     def test_show_on_main_lists_the_first_as_superseded(
-        self, noted: Outcome, checkout: Path
+        self, noted: Outcome, checkout: Path, repo: FakeGit
     ) -> None:
-        assert SUPERSEDED in fgraph(["show", "S-0001"], checkout).out
+        assert SUPERSEDED in fgraph(["show", "S-0001"], checkout, repo).out
 
     def test_show_in_the_worktree_lists_the_first_as_superseded(
-        self, noted: Outcome, tmp_path: Path
+        self, noted: Outcome, tmp_path: Path, repo: FakeGit
     ) -> None:
-        assert SUPERSEDED in fgraph(["show", "S-0001"], tmp_path / WORKTREE).out
+        assert SUPERSEDED in fgraph(["show", "S-0001"], tmp_path / WORKTREE, repo).out

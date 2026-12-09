@@ -13,6 +13,15 @@ filed_during = "S-0213"
 observed = "In a record with no line governing it and before any commit holds it, fgraph about src/pkgx/other.py exits 2 with \"'src/pkgx/other.py' is no Story, Upkeep, Bug, Spike or Feature id\"; once the file is committed it prints \"no commit of the record touched src/pkgx/other.py\""
 expected = "fgraph about of a path with a slash that no commit and no line knows answers as for a known file with no links (that no commit touched it and no line governs it), never as a wrong id"
 
+[[tasks]]
+id = "T-1273"
+state = "backlog"
+title = "Answer fgraph about of a path with a slash no commit knows as a file -> a file with no links, never a wrong id"
+description = "Files: src/flowgraph/about/view.py (add _is_new_path(text, directory): true for a text with a \"/\", no mark of \"*?[\", and no directory on the disk; about_links reads a text the id parser refuses as a file when _is_path or _is_new_path holds, then file_links answers it), tests/functional/test_about_new_path.py (new; marker functional, one assert per test, run through fgraph_on_git on a real git repository: exits 0, the one-line answer, JSON touched_by [], the directory and the pattern refused). Cause: about_links falls back to a path only when is_file_here, is_touched or is_governed holds, else re-raises the id error. Decision B-0100#1. Scope: a path with a slash alone; a dotted name with no slash (nothere.txt) stays refused, as tests/functional/test_about_deleted_file.py pins it. Guide: /tmp/claude-1000/s/022326777787/scratchpad/b0100-sample.diff (drafter haiku-b0100; red: new file 3 failed, 4 passed; green: 7 + 141 passed, full suite 7788 passed). Out of bounds: src/flowgraph/about/text.py and every other file."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_about_new_path.py && uv run pytest -q -p no:cacheprovider tests/about tests/functional/test_about_deleted_file.py tests/functional/test_about_file.py tests/functional/test_about_file_refused.py tests/functional/test_about_item_refused.py tests/functional/test_show_wrong_id.py tests/functional/test_about_term.py tests/functional/test_id_spellings.py"
+expected_output = "fgraph about src/pkgx/other.py in a git repository where no commit and no line knows the path exits 0 and prints `no commit of the record touched src/pkgx/other.py`; --format json gives touched_by []; a directory with a slash (src/pkgx) and a pattern with a slash (src/*.py) stay refused with exit 2; tests/functional/test_about_new_path.py proves it"
+created = 2026-12-09 06:37:34+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "On 2026-12-07 the developer decided (agree): fgraph about takes a path not yet in git as a file."

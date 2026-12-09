@@ -168,3 +168,8 @@ task = "T-1297"
 text = "red: exit 1 (the new functional test fails)"
 noted = 2026-12-09 14:09:19+00:00
 task = "T-1298"
+
+[[progress]]
+text = "red: exit 2 (make lines: three modules over 250)"
+noted = 2026-12-09 14:21:11+00:00
+task = "T-1302"

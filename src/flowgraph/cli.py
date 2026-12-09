@@ -38,10 +38,12 @@ from flowgraph.parser.not_given import (
     no_lock,
     no_red,
     no_removal,
+    no_seed,
     no_serve,
     no_version,
     no_wait,
 )
+from flowgraph.parser.seed import Seed, seed_said
 from flowgraph.parser.untagged import untagged_warning
 from flowgraph.record import (
     FindNamed,
@@ -104,6 +106,7 @@ def run(
     remove_dir: RemoveDir = no_removal,
     find_named: FindNamed = no_name,
     lock_record: LockRecord = no_lock,
+    seed: Seed = no_seed,
     serve: Serve = no_serve,
     version: Callable[[], str] = no_version,
 ) -> int:
@@ -137,9 +140,9 @@ def run(
     hold the days since their start through `day_counted`; the short document, watch and the
     rest do not. A write takes the lock of its record through lock_record before it reads,
     the default takes none, and a write not given it in time fails with 2.
-    mcp and --version need no record: mcp serves the commands as tools through serve,
-    --version answers through version, the version of the wheel; each default serves or reads
-    none. Handed
+    mcp, seed and --version need no record: mcp serves the commands as tools through serve, seed
+    builds a throwaway one through seed, --version answers through version, the version of the
+    wheel; each default serves, builds or reads none. Handed
     open_files itself (checked by identity), a call opens every store with one memo of make_memo,
     so a file is parsed once; the call of a tool of mcp is a run, with a memo of its own. Any
     other open_store, as a fake, is used as given.
@@ -168,6 +171,8 @@ def run(
         if made.warning:
             write_error(made.warning)
         return 0
+    if args.command == "seed":
+        return seed_said(args, cwd, seed, write, write_error, parser.format_usage())
     if args.command == "mcp":
         return serve()
     match locate(cwd, args.dir, is_dir, find_named):

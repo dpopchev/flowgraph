@@ -16,6 +16,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-09 21:34:45+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0231 on 2026-12-09 on main at 823679d2 (installed fgraph rebuilt by the landing): fgraph mcp over stdio, JSON-RPC lines from a file, in a throwaway record of 8 stories. tools/call status with backlog true: no error, the Backlog bucket counts 8 and lists S-0001 to S-0008 in order, its JSON equal to the stdout of fgraph status --backlog --format json --short. With no backlog: no error, the Backlog lists 1 item of 8, equal to fgraph status --format json --short, as before. The runner classed its run FALSIFIES on its brief alone, which said status.backlog is 5 by default; it is 1 on this install (docs/reference.md), the coordinator's error, not the item's: the Then holds."
+on = 2026-12-09 21:36:11+00:00
+
 [criterion]
 given = "a record whose Backlog holds more items than the configuration lists"
 when = "a coordinator calls the tool status asking for the whole Backlog"

@@ -57,13 +57,15 @@ waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1335"
-state = "started"
+state = "completed"
 title = "Move settled out of src/flowgraph/across/knowledge_list.py -> the module back under the 250-line limit of make check"
 description = "Changes src/flowgraph/across/knowledge_list.py (settled taken out: 257 lines after T-1328, over the lines step of make check, \"above 250 lines -- split the module\"), src/flowgraph/across/knowledge_settled.py (new: settled, importing live_entries), src/flowgraph/about/through.py and src/flowgraph/across/knowledge_governed.py (import settled from the new module). The fix of the output of T-1328 (commit f92702ff), a new Task by scope rule 4; found by lane sonnet-b0115 on 2026-12-09. Worked before T-1330, whose src/flowgraph/brief/read.py then imports settled from the new module."
 check = "test \"$(wc -l < src/flowgraph/across/knowledge_list.py)\" -le 250 && ! grep -q 'def settled' src/flowgraph/across/knowledge_list.py && uv run pytest -q -p no:cacheprovider tests/functional/test_governed_by_standing.py::test_about_file_through_lists_the_live_standing_lines_alone tests/functional/test_governed_by_standing.py::test_about_file_lists_the_live_standing_lines_alone tests/functional/test_about_several.py tests/functional/test_about_file_through.py"
 expected_output = "settled lives in src/flowgraph/across/knowledge_settled.py (new); src/flowgraph/across/knowledge_list.py holds 250 lines or fewer and no settled; src/flowgraph/about/through.py and src/flowgraph/across/knowledge_governed.py import it from the new module; the about reads behave as after T-1329"
 created = 2026-12-09 21:07:24+00:00
 started = 2026-12-09 21:07:45+00:00
+completed = 2026-12-09 21:08:40+00:00
+commit = "5b13ca83c2bf9285f64642f5bb15876d64f2bf8c"
 
 [[knowledge]]
 kind = "finding"

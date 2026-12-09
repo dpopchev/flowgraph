@@ -13,6 +13,15 @@ given = "a record with the term shipment and a completed work item about shipmen
 when = "a session reads fgraph about of the term shipment and of the file src/freight/shipment.py"
 then = "about of the term lists src/freight/shipment.py, and about of the file lists shipment"
 
+[[tasks]]
+id = "T-1344"
+state = "backlog"
+title = "Add the files carried by a term to fgraph about TERM -> text files (N) and JSON files, read from the completed work items about the term"
+description = "Changes src/flowgraph/about/carried.py (new: term_files, selecting the completed rows whose about holds the term and reading changed_files once per their commits, as file_links does), src/flowgraph/about/links.py (CarriedFile; files on TermLinks), src/flowgraph/about/view.py (the term branch of about_links sets files from term_files), src/flowgraph/about/text.py (term_about_text and a _carried helper), src/flowgraph/about/document.py (files in _term), tests/about/test_about_document.py (test_the_keys_of_a_term_are_its_head_and_what_is_about_it gains files), tests/about/test_carried.py (new: term_files on a fake git), tests/functional/test_about_term.py (a case of the text), docs/reference.md (the fgraph about gate block near line 143: files, the coarseness), docs/domain-model.md (the About term bullet near line 970 and the JSON contract near line 1030). Decided by S-0233#3, #5, #6; drafted by drafter sonnet-s0233 on 2026-12-10, red and green in a plain clone."
+check = "uv run fgraph about brief --format json | python3 -c \"import json,sys; sys.exit(0 if any(f['path']=='src/flowgraph/about/view.py' and 'B-0121' in f['items'] for f in json.load(sys.stdin)['files']) else 1)\""
+expected_output = "fgraph about brief lists src/flowgraph/about/view.py  (B-0121) under files; --format json holds files as a list of {path, items}, [] for none; outside a git work tree files is [] and about does not refuse"
+created = 2026-12-09 22:04:11+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Unknowns of the inbox note 2026-12-08-claude-term-carried-by.md, as its sender wrote them:  - declared or inferred: the link is written by hand, or read from the items about the term and the files their Tasks changed. The second needs no new write and is coarse: every file of a work item about two terms carries both. - a model name no term holds: the sender would like it listed and does not know a language-neutral way to find one; left out unless there is one. - one audit or two: S-0230 (audit-vocabulary-and-knowledge) asks for an audit of the terms as well. - who writes the link: the lane that writes the type, on its wi/ branch, or the coordinator on main. The 55 terms the note counts in the ~/.claude record are inferred by its sender, 53 measured on 2026-12-07 plus 2 added on 2026-12-08, not counted."

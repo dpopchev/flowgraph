@@ -91,13 +91,15 @@ waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1302"
-state = "started"
+state = "completed"
 title = "Split src/flowgraph/criterion/model.py, src/flowgraph/work_item/amend.py and src/flowgraph/parser/command.py -> each at or under the 250 lines of make lines, no behavior changed"
 description = "Files: src/flowgraph/criterion/model.py (keeps the forms of a criterion and their constructors), src/flowgraph/criterion/evidence.py (new: Commit, NoCommit, NO_COMMIT, Evidence, make_commit, evidence_text, evidence_written, CommitError and CommitNeededError, about 45 lines, as lane sonnet-s0248 proposed on 2026-12-09; it imports nothing from the criterion module that would make a cycle), src/flowgraph/criterion/__init__.py (the same names exported, now from the new module), src/flowgraph/work_item/amend.py (keeps Amendment and the command), src/flowgraph/work_item/amend_criterion.py (new: PARTS and the function that rewrites the criterion, about 45 lines), src/flowgraph/parser/command.py (two lines over: shortened with no change of behavior). Where a module or a test imports a moved name from its old module, its import line alone changes, in a file under src/flowgraph/criterion/, src/flowgraph/work_item/, src/flowgraph/parser/, tests/criterion/ or tests/work_item/; an importer anywhere else is handed back, not edited. A refactoring: no test is added and none changes what it expects. Red before the work: make lines exits 2 on the three modules (seen by the lane in make -k check, Error 1 at mk/python.mk line 52). Added on 2026-12-09 by the coordinator after the lane blocked T-1299 on the gate: the draft of the six Tasks ran pytest, ruff and pyright and not make lines. Out of bounds: docs/reference.md and docs/domain-model.md, the uncommitted work of the blocked T-1299, set aside while this Task is committed; every other file."
 check = "make lines && uv run pytest -q -p no:cacheprovider tests/criterion tests/work_item tests/parser tests/command tests/functional/test_complete_bug.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "changed: src/flowgraph/criterion/model.py (281 lines), src/flowgraph/work_item/amend.py (259) and src/flowgraph/parser/command.py (252) are each at or under 250 lines and make lines exits 0; created: src/flowgraph/criterion/evidence.py, holding the commit and evidence half of the criterion module, and src/flowgraph/work_item/amend_criterion.py, holding the parts of a criterion an amend may rewrite and the rewrite itself; every public name stays exported from where the other modules import it today, and no test changes what it expects"
 created = 2026-12-09 14:20:31+00:00
 started = 2026-12-09 14:21:04+00:00
+completed = 2026-12-09 14:25:21+00:00
+commit = "0fe9552262432e59aa81ceb413b4f244ade9df85"
 
 [[knowledge]]
 kind = "decision"

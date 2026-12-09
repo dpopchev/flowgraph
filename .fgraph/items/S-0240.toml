@@ -20,3 +20,11 @@ noted = 2026-12-09 08:10:27+00:00
 about = [
     "knowledge-line",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Run on 2026-12-09 by subagent sonnet-s0229 on fgraph 0.41.0 (main at be5b201d): the lack stands. fgraph show S-0001#2 exits 2, its message now \"is no Story, Upkeep, Bug, Spike or Feature id nor the name of a term\" (the description quotes it without the last five words); fgraph about S-0001#2 exits 2 as the description says. What the read that answers today prints of the Then, fgraph about REF --through: the text of the line, what it governs and what supersedes it, its item only inside the ref; it prints no kind (its JSON kind is the word line), no day, no mark and no term. fgraph knowledge --format json --search TEXT holds all of them for a line and takes no ref."
+noted = 2026-12-09 16:08:11+00:00
+about = [
+    "knowledge-line",
+]

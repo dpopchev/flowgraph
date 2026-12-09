@@ -45,13 +45,15 @@ waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1333"
-state = "started"
+state = "completed"
 title = "Fix the minimum of session_text where the whole status is shorter than its cut -> a budget of the whole status and its closings is taken"
 description = "Changes src/flowgraph/context/model.py, tests/context/test_session_text.py, docs/reference.md: the fix of the output of T-1326 (commit 55e8b222), which refused a budget of exactly the whole status plus the closings where the whole status is shorter than its headers and closing, and so failed tests/functional/test_context_vocabulary.py::TestTheContextUnderANarrowBudget::test_the_names_and_the_standing_lines_left_out_are_counted at make check (1 failed, 7948 passed). Found by lane sonnet-b0120 on 2026-12-09; a new Task by scope rule 4, T-1326 stays closed."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_context_vocabulary.py tests/context"
 expected_output = "_least_status of src/flowgraph/context/model.py returns min(len(status), the cut status), and _cut_status counts used from the header lengths; tests/functional/test_context_vocabulary.py::TestTheContextUnderANarrowBudget passes unedited; the refusal case of tests/context/test_session_text.py uses a long item line; the example figure of docs/reference.md is 198 again"
 created = 2026-12-09 20:59:03+00:00
 started = 2026-12-09 20:59:13+00:00
+completed = 2026-12-09 20:59:38+00:00
+commit = "b577642c84df83fea52d88cf530bbc35a9430054"
 
 [[knowledge]]
 kind = "finding"

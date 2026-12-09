@@ -9,9 +9,6 @@ complexity = "low"
 created = 2026-12-05 20:25:58+00:00
 started = 2026-12-09 06:43:18+00:00
 agent = "haiku-b0100"
-progress = [
-    { text = "red: exit 1", noted = 2026-12-09 06:44:22+00:00, task = "T-1273" },
-]
 filed_during = "S-0213"
 
 [criterion]
@@ -53,3 +50,13 @@ mark = "open"
 about = [
     "knowledge-line",
 ]
+
+[[progress]]
+text = "red: exit 1"
+noted = 2026-12-09 06:44:22+00:00
+task = "T-1273"
+
+[[progress]]
+text = "red: exit 1 (the check run on the HEAD text of both files, where grep finds the phrase; the red was read after the edit, not before it)"
+noted = 2026-12-09 06:47:54+00:00
+task = "T-1274"

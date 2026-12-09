@@ -5,6 +5,7 @@ description = "Filed on 2026-12-08 as its sender wrote it, the second of five pa
 about = [
     "mcp-server",
 ]
+complexity = "medium"
 created = 2026-12-08 18:17:56+00:00
 
 [criterion]

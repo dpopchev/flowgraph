@@ -50,3 +50,12 @@ mark = "standing"
 about = [
     "context",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-b0120: two Tasks, the change with its unit tests, then a guard with the functional criterion test; complexity medium. Beside the draft: the two refusal tests that name the whole status as the figure are rewritten to the new minimum (unit in the first Task, functional in the guard), and docs/reference.md is named for the budget passage. The verify runs the steps of B-0120 with a budget at or above the minimum of that record (headers and closings), since under B-0120#2 the budget of 100 of step 3 stays refused, and fgraph context --budget 4000 in the checkout of main."
+noted = 2026-12-09 20:38:40+00:00
+mark = "standing"
+about = [
+    "context",
+]

@@ -34,6 +34,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/functional/test_governed_by_
 expected_output = "fgraph about FILE with no --through lists no open and no superseded line under Governed by; governing of src/flowgraph/across/knowledge_governed.py takes settled_only, which file_links of src/flowgraph/about/file.py passes; is_governed is unchanged"
 created = 2026-12-09 20:51:39+00:00
 
+[[tasks]]
+id = "T-1330"
+state = "backlog"
+title = "Cut the open lines of fgraph brief -> Governed by lists the live lines that are not open"
+description = "Changes src/flowgraph/brief/read.py (brief_of uses settled in place of live_entries, its import to match), tests/functional/test_governed_by_standing.py (add test_brief_lists_the_live_standing_lines_alone: out.partition(\"Governed by\\n\")[2] is the two live lines), docs/reference.md (near line 284, \"the live lines that govern it, those no later line supersedes\" gains \"and no open line\"; lines 195-205 on fgraph about FILE and the brief read against B-0115#4). The last Task of B-0115; make check before its commit. Drafted by drafter sonnet-b0115 on 2026-12-09."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_governed_by_standing.py::test_brief_lists_the_live_standing_lines_alone"
+expected_output = "fgraph brief lists no open line under Governed by; src/flowgraph/brief/read.py reads the governing lines through settled; docs/reference.md says the three reads list the live lines that are not open"
+created = 2026-12-09 20:51:41+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Open for the developer when it is ordered: whether an open line that names a file in its governs is a rule that fgraph about FILE --through lists under Governed by, and whether fgraph about FILE without --through and fgraph brief list it too. The expected as written takes the answer as no. Read in the code by subagent sonnet-backlog on 2026-12-09, not run and not checked by the coordinator: about/through.py and brief/read.py call live_entries with no filter of the mark, about/several.py passes the mark standing, so the three reads differ."

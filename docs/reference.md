@@ -359,8 +359,8 @@ fgraph about src/gate.py --through
 
 `fgraph about ID... --through` takes several ids and answers once, so a plan of several
 files and terms reads the rules that bind it in one call. An id is a term of the record, or
-a path: a file or a folder of the work tree, a path a line governs, or any text with a slash
-or a dot. It lists each live standing line once, newest first: a path gives the lines
+a path: a file or a folder of the work tree, a path a line governs, or any text with a slash.
+It lists each live standing line once, newest first: a path gives the lines
 that govern it or a folder above it, never those of the files inside a folder; a term gives
 the lines about it and about the terms under it, as `fgraph about TERM` walks them. Each is
 printed under `Governed by` as `fgraph knowledge` prints it: its day, kind, ref and text, then

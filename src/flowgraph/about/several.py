@@ -13,7 +13,7 @@ from pathlib import Path
 from textwrap import indent
 
 from flowgraph.about.document import JSON, chosen_about_format, entry_part
-from flowgraph.about.file import is_governed
+from flowgraph.about.file import is_governed, is_touched
 from flowgraph.about.rules import Rules, RuleTerm
 from flowgraph.about.through import AboutThroughError
 from flowgraph.about.view import terms_under
@@ -44,8 +44,8 @@ def asked(ids: list[str], store: Store, directory: Path, open_git: OpenGit) -> A
     """Each id read as a term or as a path; raises AboutThroughError for one that is neither.
 
     A term is a name the record holds. A path is a file or a folder of the work tree, a path a line
-    governs, or any text with a slash or a dot, which then is not in the repository. A ref, the id
-    of an item, a bare word that is no term and a path outside the work tree are refused.
+    governs, or any text with a slash, which then is not in the repository. A ref, the id of an
+    item, a bare word that is no term and a path outside the work tree are refused.
     """
     held = set(store.terms.find_term_names())
     work_tree = open_git(directory)
@@ -72,15 +72,19 @@ def asked(ids: list[str], store: Store, directory: Path, open_git: OpenGit) -> A
 
 
 def _is_path(text: str, directory: Path, store: Store, open_git: OpenGit) -> bool:
-    """True when the text is a path: on the disk, governed by a line, or spelled with / or a dot."""
+    """True when the text is a path: on the disk, in a commit, under a line, or with a slash."""
     if "#" in text:
         return False
-    if (directory / text).exists() or is_governed(text, directory, store, open_git):
+    if (
+        (directory / text).exists()
+        or is_touched(text, directory, open_git)
+        or is_governed(text, directory, store, open_git)
+    ):
         return True
     try:
         parse_shown_id(text)
     except ItemIdError:
-        return "/" in text or "." in text
+        return "/" in text
     return False
 
 

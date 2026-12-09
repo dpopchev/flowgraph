@@ -19,6 +19,11 @@ depends_on = [
 ]
 filed_during = "S-0228"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-u0087 on 2026-12-09 on main at fe9f426d (git archive export; src and tests identical to HEAD 3a8fd45f): uv run pytest -q -p no:cacheprovider tests/functional/test_context.py printed \"16 passed, 1 warning in 2.24s\", exit 0, run unedited as U-0087#2 says; no context_text under src or tests. In a throwaway record, fgraph init, fgraph add story, fgraph context exit 0 and print \"Backlog (1)\", \"  S-0001  []  a throwaway story\", \"In Progress (0)\", \"Completed (0)\", stderr empty, on the installed fgraph 0.42.0 that the landing's make wheel install put in place."
+on = 2026-12-09 20:14:54+00:00
+
 [criterion]
 given = "S-0228 landed, so fgraph context calls session_text"
 when = "fgraph context runs on a record"

@@ -3,8 +3,8 @@
 Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
 process is started (F-0047#1). The Task is started, worked on through fgraph commit and completed
 in the worktree of its Story. Before is the parent of the first commit on the branch whose subject
-cites the Task, so record commits and merges of main do not move it; a Task added with --guard is
-the way out.
+cites the Task, so record commits and merges of main do not move it; where no commit cites the
+Task, before is the parent of the commit given. A Task added with --guard is the way out.
 """
 
 from collections.abc import Sequence
@@ -139,8 +139,20 @@ def test_a_check_green_at_its_first_work_commit_completes_at_a_later_one(repo: F
     assert complete(worktree, repo, "T-0001", second).status == 0
 
 
-def test_a_work_commit_citing_no_task_runs_no_red_proof(repo: FakeGit) -> None:
+def test_a_plain_git_commit_whose_check_held_is_refused(repo: FakeGit) -> None:
     worktree = started_task(repo, "true")
+    (worktree / "work.txt").write_text("work\n", encoding="utf-8")
+    sha = repo.commit_all(worktree, "feat: by hand", "work.txt")
+    said = (
+        f'fgraph: error: T-0001 cannot complete: its check "true" exits 0 before its first '
+        f"work commit {sha} -- nothing is written; {WAY_OUT}"
+    )
+    done = complete(worktree, repo, "T-0001", sha)
+    assert (done.status, done.err.splitlines()[-1:]) == (2, [said])
+
+
+def test_a_plain_git_commit_whose_check_failed_completes(repo: FakeGit) -> None:
+    worktree = started_task(repo, "test -f work.txt")
     (worktree / "work.txt").write_text("work\n", encoding="utf-8")
     sha = repo.commit_all(worktree, "feat: by hand", "work.txt")
     assert complete(worktree, repo, "T-0001", sha).status == 0

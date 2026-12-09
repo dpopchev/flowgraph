@@ -12,6 +12,9 @@ complexity = "high"
 created = 2026-12-09 04:40:12+00:00
 started = 2026-12-09 06:30:50+00:00
 agent = "opus-u0089"
+progress = [
+    { text = "red: exit 1", noted = 2026-12-09 06:32:53+00:00, task = "T-1255" },
+]
 depends_on = [
     "U-0088",
 ]

@@ -16,3 +16,11 @@ filed_during = "S-0228"
 given = "S-0228 landed, so fgraph context calls session_text"
 when = "fgraph context runs on a record"
 then = "it prints what it printed before"
+
+[[knowledge]]
+kind = "finding"
+text = "Searched on 2026-12-09 by subagent sonnet-u0087 on fgraph 0.41.0 (main at be5b201d), what the description left inferred: no module of src/ calls context_text. grep -rn context_text src lists its definition at src/flowgraph/context/model.py:38 and its import and __all__ entry in src/flowgraph/context/__init__.py:7 and :18 alone; in tests/ only tests/context/test_context_text.py names it. So the step also takes the re-export out of src/flowgraph/context/__init__.py. Not read: that src/flowgraph/context/read.py calls session_text, which it imports at line 4."
+noted = 2026-12-09 16:08:06+00:00
+about = [
+    "context",
+]

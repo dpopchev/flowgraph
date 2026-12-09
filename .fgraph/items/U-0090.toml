@@ -94,13 +94,15 @@ commit = "34de0457995274af9fe3fc7bb111ce26a5ed0126"
 
 [[tasks]]
 id = "T-1278"
-state = "started"
+state = "completed"
 title = "Fix the lint and type errors of five T-1259 test modules -> ruff and pyright pass on them"
 description = "Files: tests/functional/test_commit_off.py (docstring line 3), tests/functional/test_config_set_uncommitted.py (docstring line 4), tests/functional/test_out_of_bounds.py (docstring line 4), tests/functional/test_run_check_default.py (a call at line 113), tests/functional/test_commit_writes.py (pyright \"Unable to match unpacked TypedDict argument to parameters\" at 196:91). T-1259 committed them at e4cf1c47 with its check running pytest alone; make check, run before the commit of T-1263, failed on them and blocked T-1263 (lane sonnet-u0090, 2026-12-09). Added on the word of the developer of 2026-12-09 (lint-task); B-0127 is the cause. The last Task of U-0090: T-1263 is unblocked and committed first, then this Task, with make check before its commit. No assert of a test changes. Out of bounds: every other file, tests/functional/test_config_commit.py included."
 check = "uv run ruff check tests/functional/test_commit_off.py tests/functional/test_config_set_uncommitted.py tests/functional/test_out_of_bounds.py tests/functional/test_run_check_default.py tests/functional/test_commit_writes.py && uv run ruff format --check tests/functional/test_commit_off.py tests/functional/test_config_set_uncommitted.py tests/functional/test_out_of_bounds.py tests/functional/test_run_check_default.py tests/functional/test_commit_writes.py && uv run pyright tests/functional/test_commit_off.py tests/functional/test_config_set_uncommitted.py tests/functional/test_out_of_bounds.py tests/functional/test_run_check_default.py tests/functional/test_commit_writes.py"
 expected_output = "changed: tests/functional/test_commit_off.py, tests/functional/test_config_set_uncommitted.py, tests/functional/test_out_of_bounds.py and tests/functional/test_run_check_default.py hold no line over 100 columns, and tests/functional/test_commit_writes.py has no pyright error at the unpacked TypedDict call (line 196); ruff check, ruff format --check and pyright pass on the five files"
 created = 2026-12-09 08:52:30+00:00
 started = 2026-12-09 08:53:12+00:00
+completed = 2026-12-09 09:07:35+00:00
+commit = "fd9415316bfe408b865b099860b2b191ae4c870f"
 
 [[tasks]]
 id = "T-1279"

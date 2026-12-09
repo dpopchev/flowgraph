@@ -21,16 +21,14 @@ then = "it prints what it printed before"
 
 [[tasks]]
 id = "T-1318"
-state = "blocked"
+state = "removed"
 title = "Add the open-line cases of context_text to session_text tests -> session_text pins the closing count and the stop at the first question that does not fit"
 description = "Changes tests/context/test_session_text.py only: appends the two test functions, one assert each. They move cases 2 (others counted in the closing line when all questions fit) and 4 (a question after one that does not fit is not taken, which also pins the zero-question output) of tests/context/test_context_text.py; the other five cases are dropped as covered by tests of session_text (drafter haiku-u0087, 2026-12-09). Adds tests only; no change to src."
 check = "uv run pytest -q -p no:cacheprovider tests/context/test_session_text.py::test_the_open_lines_all_fit_and_the_closing_line_counts_the_others tests/context/test_session_text.py::test_a_question_after_one_that_does_not_fit_is_not_taken"
 expected_output = "tests/context/test_session_text.py holds test_the_open_lines_all_fit_and_the_closing_line_counts_the_others and test_a_question_after_one_that_does_not_fit_is_not_taken, both passing against the unchanged session_text"
 created = 2026-12-09 20:03:43+00:00
-started = 2026-12-09 20:04:31+00:00
-since = 2026-12-09 20:05:33+00:00
-reason = "complete refused: the red proof (src/flowgraph/development/task_red.py) runs the check at the parent of the first work commit 67520513 with the test files of that commit, so the two moved tests pass against the unchanged session_text and the complete exits 0 before its work: the Task is a guard by its expected output ('both passing against the unchanged session_text'), added without --guard. Commit 67520513 stands, its check passes, nothing else is changed; T-1319 waits on this Task."
-waiting_on = "coordinator"
+removed = 2026-12-09 20:06:27+00:00
+reason = "removed on the decision of the coordinator of 2026-12-09 on the word of the developer (make and record decision in sake of the progress), U-0087 decision line: a Task whose output is tests alone cannot show red (B-0134#3) and was added without --guard; its commit 67520513 stays and the check of T-1319 runs its two tests."
 
 [[tasks]]
 id = "T-1319"

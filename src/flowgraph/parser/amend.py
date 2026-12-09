@@ -25,6 +25,7 @@ BESIDE_MEANS = (
     "depends_on",
     "about",
     "deviation",
+    "name",
 )
 
 
@@ -86,6 +87,9 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
         help="a term it is about, once per term, in place of its own; none takes them away",
     )
     amend.add_argument("--means", metavar="TEXT", help="the new meaning, of a term, in place")
+    amend.add_argument(
+        "--name", metavar="TERM", help="the new name of a term, everything about it following"
+    )
     amend.add_argument(
         "--deviation",
         metavar="TEXT",

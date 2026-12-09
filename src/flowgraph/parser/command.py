@@ -119,7 +119,7 @@ def _written(
                 realizes_asked(args.realizes) or NO_CRITERION,
             )
         case "amend" if is_term_id(args.id):
-            return amend_term_item(args.id, args.means, means_beside(args), store)
+            return amend_term_item(args.id, args.means, means_beside(args), store, args.name)
         case "amend":
             amended = None if is_feature_id(args.id) else args.id
             parts = Amendment(

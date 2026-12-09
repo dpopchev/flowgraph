@@ -22,3 +22,15 @@ mark = "open"
 about = [
     "gate",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "In place of U-0093#1, which named its reader wrongly. Read on 2026-12-09 by subagent sonnet-u0087 on main at be5b201d: the three Session classes are not the same text, as the Given says. tests/functional/test_mcp_claim.py:69 takes a FakeGit and serves on self.project.checkout with open_git and load_config=read_config; tests/functional/test_mcp_commit.py:89 takes a Project and serves on self.project.path with **self.project.effects, as tests/functional/test_mcp_moves.py:98 does (moves not compared line by line). What repeats is the set of methods (served, send, request, call, close) and the bodies of send, request and call. A fourth class named Session, tests/functional/test_agents.py:34, is a frozen dataclass of another role and no MCP session. Open for the developer when it is ordered: the Given and the Then are reworded to one Session that takes how its project is served, or the claim module keeps its own."
+noted = 2026-12-09 16:08:23+00:00
+mark = "open"
+about = [
+    "gate",
+]
+supersedes = [
+    "U-0093#1",
+]

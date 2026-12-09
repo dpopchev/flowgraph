@@ -9,7 +9,7 @@ created = 2026-12-08 18:17:56+00:00
 
 [criterion]
 observed = "the sender reports on 2026-12-08: fgraph is upgraded from 0.34.0 to 0.35.0 while a Claude Code session keeps its MCP server running; the server keeps the tool schemas it started with, the tool brief refuses the argument not_named, and no answer says the server is older than the installed fgraph; every lane fell back to the CLI, one refused call each, until the session reconnected the server"
-expected = "a tool answer, status at the least, says that the running server and the installed fgraph differ in version and that the session should reconnect"
+expected = "every tool answer of a running fgraph mcp older than the installed fgraph says that the two differ in version and that the session should reconnect"
 
 [[knowledge]]
 kind = "finding"

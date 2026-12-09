@@ -186,7 +186,8 @@ do: `fgraph amend` of a started item keeps one with the part it rewrites, and
 mark, a sum of three with no mark: standing, the line holds until a later line
 supersedes it, and open, the line is not settled yet; a line of any kind takes
 one. The mark is given when the line is noted and, as the line, never amended;
-no command reads it, `fgraph show` and `fgraph knowledge` list it. A line is live
+no command reads it, `fgraph show` (of an item or of its ref, `fgraph show S-0001#1`) and
+`fgraph knowledge` list it. A line is live
 until a later line supersedes it, whatever its mark: a line with no mark, a standing
 one and an open one alike, the decision of the developer of 2026-11-23 (S-0104); a
 superseded line stays superseded when the line that supersedes it is superseded in
@@ -1413,7 +1414,10 @@ each object in the order given here, so two runs on one record print the same by
 ## Show as JSON
 
 `fgraph show ID --format json` prints the item as one JSON document, a second formatter
-of the data the text words, with no fact read back from the text (S-0154). `text` is the
+of the data the text words, with no fact read back from the text (S-0154). A ref of a
+knowledge line (`fgraph show S-0001#1 --format json`) prints that line alone: the keys of a
+line of `fgraph knowledge --format json` with `superseded_by`, the refs that supersede it.
+`text` is the
 default and prints what show printed before; a format that is neither is refused naming
 both, exit 2, before the item is read, and an id of board 1 is answered by its archive
 first:

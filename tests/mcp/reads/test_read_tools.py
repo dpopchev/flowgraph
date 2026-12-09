@@ -36,6 +36,19 @@ def test_brief_given_no_id_is_refused() -> None:
         command_of(BRIEF, {"directory": str(DIRECTORY)})
 
 
+def test_the_command_of_show_of_a_line_takes_its_ref() -> None:
+    assert command_of(SHOW, {"directory": str(DIRECTORY), "id": "S-0001#2"}).argv == [
+        "show",
+        "S-0001#2",
+        "--format",
+        "json",
+    ]
+
+
+def test_show_says_it_takes_the_ref_of_a_knowledge_line() -> None:
+    assert "knowledge line" in SHOW.description
+
+
 def test_the_command_of_show_of_a_term_takes_its_name() -> None:
     assert command_of(SHOW, {"directory": str(DIRECTORY), "id": "gate"}).argv == [
         "show",

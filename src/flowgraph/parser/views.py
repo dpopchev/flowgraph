@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from flowgraph.about import about_item
+from flowgraph.about.line import line_shown
 from flowgraph.about.several import SEVERAL_THROUGH, several_about
 from flowgraph.about.through import AboutThroughError, through_item
 from flowgraph.across.done_item import done_of
@@ -94,6 +95,8 @@ def view_said(
                 context_output(args.budget, store, tops_of(config.status), start_limit_of(config))
             )
         case "show":
+            if "#" in args.id:
+                return Said(line_shown(args.id, store, args.format))
             if not holds_task(args.id, store):
                 check_archived(args.id, config.archive, record)
             done = done_of(config, open_git, record, store.releases.find_install)

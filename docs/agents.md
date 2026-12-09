@@ -39,7 +39,7 @@ Each tool runs the command of its name and gives back what it prints; the order 
 
 - `mcp__fgraph__status`: the items of the record by bucket; backlog true lists the whole Backlog
 - `mcp__fgraph__brief`: the brief of a work item
-- `mcp__fgraph__show`: a work item, a Feature or a term
+- `mcp__fgraph__show`: a work item, a Feature, a term or one knowledge line by its ref (`S-0001#2`)
 - `mcp__fgraph__knowledge`: the knowledge lines of the record
 - `mcp__fgraph__about`: the links of a work item, a Feature, a term or a file
 - `mcp__fgraph__context`: the context of the record for the start of a session, as `fgraph context` prints it

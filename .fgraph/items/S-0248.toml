@@ -130,3 +130,8 @@ task = "T-1295"
 text = "red: exit 1 (6 failed)"
 noted = 2026-12-09 14:00:48+00:00
 task = "T-1296"
+
+[[progress]]
+text = "red: exit 1 (the new planning test fails)"
+noted = 2026-12-09 14:06:15+00:00
+task = "T-1297"

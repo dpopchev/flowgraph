@@ -1,16 +1,16 @@
 """fgraph sync: merge main into the branch of a started work item, run in its worktree.
 
 The work item is the one the branch names, whatever its state: the record is not read and
-nothing of it is written. The git steps are those of flowgraph.development.sync_git, called by
-name on the work tree and proved against the real git.
+nothing of it is written. Every git step is asked of the WorkTree: tracked_changes,
+holds_branch, merge_branch and short_sha("HEAD"); flowgraph.development.sync_git proves them
+against the real git.
 """
 
 from pathlib import Path
 
 from flowgraph.development.branch import MAIN
-from flowgraph.development.commit import OpenGit, Said
+from flowgraph.development.commit import HEAD, OpenGit, Said
 from flowgraph.development.scope import scope_of
-from flowgraph.development.sync_git import head_of, holds, merge_branch, uncommitted
 from flowgraph.record import DEVELOPMENT_ENABLED, Config
 
 
@@ -42,7 +42,7 @@ def sync_branch(record: Path, open_git: OpenGit, config: Config) -> Said:
             f" {work_tree.path} is on {on or 'no branch'}"
         )
     path = work_tree.path
-    changed = uncommitted(path)
+    changed = work_tree.tracked_changes()
     if changed:
         raise SyncError(
             "fgraph sync merges main into a work tree with nothing uncommitted:"
@@ -50,12 +50,12 @@ def sync_branch(record: Path, open_git: OpenGit, config: Config) -> Said:
             " or block the Task first (fgraph block T-nnnn --reason TEXT"
             " --waiting-on TEXT), then sync"
         )
-    if holds(path, MAIN):
-        return Said(f"{on} holds main already at {head_of(path)}\n")
-    conflicts = merge_branch(path, MAIN, f"chore: merge main into {on}")
+    if work_tree.holds_branch(MAIN):
+        return Said(f"{on} holds main already at {work_tree.short_sha(HEAD)}\n")
+    conflicts = work_tree.merge_branch(MAIN, f"chore: merge main into {on}")
     if conflicts:
         raise SyncError(
             f"main does not merge into {on}: conflict in {', '.join(conflicts)}"
             " -- nothing is merged, the branch is as it was"
         )
-    return Said(f"merged main into {on} at {head_of(path)}\n")
+    return Said(f"merged main into {on} at {work_tree.short_sha(HEAD)}\n")

@@ -32,13 +32,15 @@ commit = "f92702ff4587c18b61bcd45b5c275b37893cb3a4"
 
 [[tasks]]
 id = "T-1329"
-state = "started"
+state = "completed"
 title = "Cut the open and superseded lines of fgraph about FILE -> Governed by lists the live lines that are not open"
 description = "Changes src/flowgraph/across/knowledge_governed.py (governing(..., *, settled_only: bool = False) reads settled(collected(store)) when set; imports settled; its docstring), src/flowgraph/about/file.py (file_links passes settled_only=True; is_governed left as is), tests/functional/test_governed_by_standing.py (add test_about_file_lists_the_live_standing_lines_alone), tests/functional/test_about_file_through.py (rename test_about_without_through_lists_both_lines to test_about_without_through_lists_the_live_line_alone and drop its S-0001#1 line). Carries the case of B-0138, folded in (B-0115#3). Drafted by drafter sonnet-b0115 on 2026-12-09."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_governed_by_standing.py::test_about_file_lists_the_live_standing_lines_alone tests/functional/test_about_file_through.py::test_about_without_through_lists_the_live_line_alone"
 expected_output = "fgraph about FILE with no --through lists no open and no superseded line under Governed by; governing of src/flowgraph/across/knowledge_governed.py takes settled_only, which file_links of src/flowgraph/about/file.py passes; is_governed is unchanged"
 created = 2026-12-09 20:51:39+00:00
 started = 2026-12-09 21:05:42+00:00
+completed = 2026-12-09 21:06:18+00:00
+commit = "d73b323167532bc4b0088613361ccfa7f649c6f2"
 
 [[tasks]]
 id = "T-1330"

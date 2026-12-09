@@ -1,5 +1,5 @@
 id = "S-0238"
-state = "started"
+state = "completed"
 title = "Raise the commands of fgraph that build a throwaway record in a named state from none to one"
 description = "Filed on 2026-12-08 as its sender wrote it, the fourth of five parts of the inbox note 2026-12-08-claude-limits-met-by-subagents.md, sent by the session claude-a6 of ~/.claude; its Given / When / Then is drawn from the part by the coordinator. Its Tasks are written when it is ordered. The part:\n\na command that builds a throwaway record in a named state: items landed and verified, open findings on named items, the development on or off. Read by the runner of a criterion whose When is a session. Evidence: the sonnet runners of the day took a median of 292 s; each of three session criteria rebuilt its repository from `--help`, and one built and deleted a probe repository while debugging its setup script.\n\nHow the sender works, from the same note: The coordinator session of ~/.claude hands every work item to one lane subagent and every criterion run to one runner subagent; each works through fgraph 0.35.0, its MCP server and its CLI. On 2026-12-08 the 38 subagents of one session were profiled from their transcripts, and one Spike (its Q-0014) probed what a spawn loads. What fgraph already does well: `fgraph brief` gives a lane all it needs in one call -- the median lane made 1 call and took 7 s before its first useful step. The limits below are where calls or minutes were lost."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-08 18:18:09+00:00
 started = 2026-12-09 23:07:48+00:00
+completed = 2026-12-09 23:34:19+00:00
 agent = "sonnet-s0238"
+commit = "36141803"
 
 [criterion]
 given = "a runner of a criterion whose When is a session, which needs a throwaway record with items landed and verified, open findings on named items and the development on or off"

@@ -46,13 +46,15 @@ commit = "1f4b6d3179a7381e67267e6d6f46ed604ab52232"
 
 [[tasks]]
 id = "T-1291"
-state = "started"
+state = "completed"
 title = "Word the record commits as fgraph: -> docs/reference.md and docs/domain-model.md"
 description = "Files: docs/reference.md (about 40 sites, as lines 35, 667, 1506, 1785, 1794, 1889, 1944, 2365, 2389, 2490, 2503, 2557, 2926, 3009, 3026, 3082, 3112, 3169, 3207, 3211, 3918, 3968-3992), docs/domain-model.md (about 60 sites, as lines 686, 751, 791, 915, 1280, 1306, 1812-1818, 1885, 2866, 2917, 2955-2979, 3017, 3029, 3117, 3158, 3307, 3367-3501, 3991, 4098, 4278-4295 where the table needs the rule in prose too, 4366, 4578). The sentence of the rule must not itself hold chore: followed by the words of the check. No test reads these docs."
 check = "bash -c '! grep -nE \"chore:( (add|amend|start|note|complete|verify|block|unblock|hand|remove|reorder|set|unset|relate|make)|\\.\\.\\.|$)\" docs/reference.md docs/domain-model.md'"
 expected_output = "docs/reference.md and docs/domain-model.md word every record commit \"fgraph: ...\", and state the rule: a commit that changes only files of the record is typed fgraph, a fixed type with no key of the configuration, and commits already made keep chore; the manual commits (docs/reference.md near line 184, docs/domain-model.md near 2596), the bump (near 1471 and 4561) and the merge of main (near 2516 and 4347) keep chore"
 created = 2026-12-09 13:03:14+00:00
 started = 2026-12-09 13:37:25+00:00
+completed = 2026-12-09 13:38:01+00:00
+commit = "dd4382ff5d8d82f7a65ef214e052db422d257029"
 
 [[tasks]]
 id = "T-1292"

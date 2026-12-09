@@ -12,6 +12,11 @@ completed = 2026-12-09 14:47:17+00:00
 agent = "haiku-b0117"
 commit = "afe45601"
 
+[verified]
+answer = "yes"
+text = "Run on 2026-12-09 by runner haiku-b0117 on main at afe45601, fgraph installed by make wheel install (fgraph --version: fgraph 0.40.0), in a throwaway repository with B-0001 and T-0001 started in its wi/ worktree. fgraph commit T-0001 --message \"docs: x (B-0001 T-0001)\": exit 0, subject \"docs: x (B-0001, T-0001)\", stderr \"fgraph: warning: T-0001: the ids at the end of the message are put once\". fgraph commit T-0001 --message \"docs: x (B-0001, T-0001)\": exit 0, subject \"docs: x (B-0001, T-0001)\", the same stderr line. No subject holds the ids twice."
+on = 2026-12-09 14:48:40+00:00
+
 [criterion]
 observed = "the sender reports on 2026-12-08, on fgraph 0.35.0: a lane gives fgraph commit a subject that already ends in the ids, as \"docs: x (B-0119 T-0336)\"; fgraph adds them again, \"(B-0119 T-0336) (B-0119, T-0336)\", on 4 commits of 2 haiku lanes"
 expected = "no commit of fgraph commit holds the ids of its Task twice in its subject"

@@ -57,6 +57,8 @@ def test_a_bug_is_shown_with_what_is_observed_and_expected(tmp_path: Path) -> No
         "  bucket       backlog\n"
         "  observed     it prints a traceback\n"
         "  expected     it exits 2 and names the path\n"
+        "  steps        fgraph init\n"
+        "  seen on      fgraph 0.37.0\n"
         "Tasks (1)\n"
         "  T-0001  a task title\n"
         "    expected output  an output\n"

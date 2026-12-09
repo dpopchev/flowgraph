@@ -170,6 +170,8 @@ def test_the_criterion_of_a_story_holds_its_three_parts_and_null_for_the_others(
         "given": "a",
         "hypothesis": None,
         "observed": None,
+        "seen_on": None,
+        "steps": None,
         "then": "c",
         "when": "b",
     }
@@ -178,6 +180,14 @@ def test_the_criterion_of_a_story_holds_its_three_parts_and_null_for_the_others(
 def test_the_criterion_of_a_bug_holds_what_is_observed_and_expected() -> None:
     criterion = json.loads(work_item_json(BUG))["criterion"]
     assert (criterion["observed"], criterion["expected"]) == ("it fails", "it holds")
+
+
+def test_the_criterion_of_a_bug_holds_its_steps_and_what_it_was_seen_on() -> None:
+    bug = WorkItemDetail(
+        "B-0001", "a bug", "backlog", "", [], steps="run it", seen_on="fgraph 0.37.0"
+    )
+    criterion = json.loads(work_item_json(bug))["criterion"]
+    assert (criterion["steps"], criterion["seen_on"]) == ("run it", "fgraph 0.37.0")
 
 
 def test_a_spike_holds_its_hypothesis_its_decision_and_its_answer() -> None:

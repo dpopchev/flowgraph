@@ -54,3 +54,12 @@ governs = [
 supersedes = [
     "B-0126#2",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter haiku-b0126: one Task, its docs line folded in. _is_path of src/flowgraph/about/several.py takes a text as a path when the disk, a commit or a line knows it, else only when it holds a slash, as the single reading of B-0100; fgraph about nothere.txt also.txt --through exits 2 with \"nothere.txt is no term of the record, and no path\". The two refusals keep their own words: the criterion asks that both refuse, and the words of each name what that reading takes (an id alone, a term or path among several)."
+noted = 2026-12-09 23:25:45+00:00
+mark = "standing"
+about = [
+    "knowledge-line",
+]

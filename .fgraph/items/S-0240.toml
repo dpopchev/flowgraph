@@ -12,3 +12,11 @@ filed_during = "S-0227"
 given = "a record where S-0001#1 is a knowledge line of S-0001 that governs a file, is about a term and is superseded by S-0001#2"
 when = "a reader of a reply follows the cited ref S-0001#1 with one fgraph command"
 then = "it prints that one line with its item, kind, day, text, mark, what it governs, its terms and what supersedes it, as text and as JSON"
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer decided (all): a ref of a knowledge line is read back by fgraph show REF alone. show is the read of one thing by its id, an item, a Feature or a term, and takes a ref beside them; fgraph about REF --through stays the read of what a line reaches, and fgraph about REF with no --through is not changed. The title is reworded to the measured form the same day."
+noted = 2026-12-09 08:10:27+00:00
+about = [
+    "knowledge-line",
+]

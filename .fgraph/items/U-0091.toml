@@ -48,10 +48,10 @@ created = 2026-12-09 05:33:59+00:00
 [[tasks]]
 id = "T-1267"
 state = "backlog"
-title = "Convert test_quickstart and test_agents to run the pages' commands in process -> they start no fgraph process"
-description = "Files: tests/functional/test_quickstart.py, tests/functional/test_agents.py, tests/functional/page_commands.py (new, if the interpreter of the pages' lines lives there). The pages mix fgraph lines with shell lines (cd, git init, echo > hello.sh) run in one sh today; in process they need an interpreter of the page: cd, fgraph through run(), git lines through the fake, file writes. Its design is open (the open finding on U-0091). docs/quickstart.md and docs/agents.md are read, not changed. No longer proved: that the pages' commands run as typed in a real shell on the installed script."
-check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_quickstart.py tests/functional/test_agents.py"
-expected_output = "tests/functional/test_quickstart.py and tests/functional/test_agents.py pass under FGRAPH_NO_PROCESS, the fgraph lines of docs/quickstart.md and docs/agents.md run through run() in process"
+title = "Name the process tests U-0091#2 keeps as exceptions of the guard -> test_quickstart, test_agents and the race of two starts pass under FGRAPH_NO_PROCESS"
+description = "Files: tests/conftest.py (the list of exceptions beside the guard of T-1264), tests/test_conftest_process.py (a pytester test that a listed module may start fgraph under the variable and an unlisted one may not). tests/mcp/stdio/test_protocol_streams.py starts python -c, not fgraph, so the guard does not catch it; it is named in the list's comment only. tests/functional/test_quickstart.py, tests/functional/test_agents.py and tests/status/watch/test_pipe.py are read, not changed. Decision U-0091#2 of the developer, 2026-12-09."
+check = "FGRAPH_NO_PROCESS=1 uv run pytest -q -p no:cacheprovider tests/functional/test_quickstart.py tests/functional/test_agents.py tests/status/watch/test_pipe.py tests/test_conftest_process.py"
+expected_output = "tests/conftest.py holds the list of the tests that may start fgraph as a process, by module or class (U-0091#2): tests/functional/test_quickstart.py, tests/functional/test_agents.py, the class of processes of tests/functional/test_starts_at_one_time.py, tests/status/watch/test_pipe.py; with FGRAPH_NO_PROCESS set they pass, and any other test that starts fgraph still fails"
 created = 2026-12-09 05:34:01+00:00
 
 [[tasks]]

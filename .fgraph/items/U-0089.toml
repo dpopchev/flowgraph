@@ -10,6 +10,9 @@ about = [
 ]
 complexity = "high"
 created = 2026-12-09 04:40:12+00:00
+depends_on = [
+    "U-0088",
+]
 
 [criterion]
 given = "the checkout of main"

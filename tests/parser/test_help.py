@@ -74,6 +74,10 @@ def test_relate_names_its_two_terms_and_the_two_kinds_in_its_help() -> None:
     )
 
 
+def test_relate_names_its_remove_flag_in_its_help() -> None:
+    assert "--remove" in COMMAND_LINE.commands["relate",].format_help()
+
+
 def test_the_menu_lists_about_as_the_links_of_a_work_item_a_feature_a_term_or_a_file() -> None:
     menu = " ".join(COMMAND_LINE.parser.format_help().split())
     assert "list the links of a work item, a Feature, a term or a file, by relation" in menu

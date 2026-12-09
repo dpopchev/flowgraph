@@ -106,6 +106,19 @@ def relate(term: Term, kind: str, other: str) -> Term:
     return replace(term, **{kind.replace("-", "_"): (*held, other)})
 
 
+def unrelate(term: Term, kind: str, other: str) -> Term:
+    """The term with its relation of that kind to the other taken back, the rest as it was.
+
+    Raises TermError when the kind is outside the set and when the term is not related so.
+    """
+    if kind not in KINDS:
+        raise TermError(f"{kind!r} is no kind of relation: {' or '.join(KINDS)}")
+    held = named_by(term, kind)
+    if other not in held:
+        raise TermError(f"{term.name} is not {kind} {other}")
+    return replace(term, **{kind.replace("-", "_"): tuple(each for each in held if each != other)})
+
+
 def is_term_name(text: str) -> bool:
     """True when the text is written as a term name: a term is shown by it, an item by its id."""
     return NAME.fullmatch(text) is not None and ITEM_ID.fullmatch(text) is None

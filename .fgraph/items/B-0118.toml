@@ -123,3 +123,8 @@ noted = 2026-12-09 16:30:40+00:00
 text = "red: exit 5 (no test selected by -k reconnect)"
 noted = 2026-12-09 16:31:11+00:00
 task = "T-1309"
+
+[[progress]]
+text = "red: exit 5 (no test selected by -k reconnect), seen before the edit under the Task T-1309 that was removed; the edit was made before this Task was started"
+noted = 2026-12-09 16:31:46+00:00
+task = "T-1311"

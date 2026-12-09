@@ -26,3 +26,15 @@ mark = "open"
 about = [
     "term",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer decided (recommended), in the session of flowgraph: S-0233 takes the thinner ask its sender wrote on 2026-12-08. The link of a term to a file is inferred from the files the Tasks of the work items about the term changed, never written by hand, and no code name is kept; so who writes the link falls away. Its criterion is amended to that. The audit leaves this item: the listing of the terms nothing is about is criterion 2 of F-0048 (S-0244)."
+noted = 2026-12-09 07:35:16+00:00
+about = [
+    "term",
+]
+supersedes = [
+    "S-0233#1",
+    "S-0233#2",
+]

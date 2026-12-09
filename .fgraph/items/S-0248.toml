@@ -134,6 +134,15 @@ about = [
     "development",
 ]
 
+[[knowledge]]
+kind = "deviation"
+text = "On 2026-12-09 the coordinator added a seventh Task, T-1302, to the six the developer agreed (S-0248#3), not asked of the developer first and said to them in the reply of that turn: lane sonnet-s0248 completed T-1293 to T-1298 and blocked T-1299 because make check fails its lines target, three modules being over the 250 lines of mk/python.mk after the agreed work (src/flowgraph/criterion/model.py 281, src/flowgraph/work_item/amend.py 259, src/flowgraph/parser/command.py 252, counted again by the coordinator). T-1302 splits them into two new modules, src/flowgraph/criterion/evidence.py and src/flowgraph/work_item/amend_criterion.py, with no change of behavior, as the lane proposed; the split was tried by no drafter. Not taken: raising MAX_LINES, which is the developer's. T-1299 is unblocked and completed after T-1302. From the same hand-back, kept and not acted on: the tool commit of fgraph mcp answered \"Connection closed\" once, right after the lane edited src/flowgraph/mcp/adds.py in the worktree, the commit not made and done again through the CLI, seen once; the migration tables of docs/domain-model.md still say the steps of a Bug of board 1 are lost, which stays true; point 2 of S-0248#2 was not seen by the lane, which did not probe the harness. fgraph about --through of 34 paths at once answered no governing line while that of tests/functional/test_verify_kinds.py alone answers U-0021#6, a line with no mark: the difference B-0126 is filed for."
+noted = 2026-12-09 14:20:49+00:00
+about = [
+    "development",
+    "gate",
+]
+
 [[progress]]
 text = "red: exit 2 (collection error, Reproduced absent)"
 noted = 2026-12-09 13:55:41+00:00

@@ -1,0 +1,14 @@
+id = "B-0138"
+state = "backlog"
+title = "Cut the standing lines that fgraph about of a file without --through lists under Governed by after a later line superseded them from every one seen to none"
+about = [
+    "knowledge-line",
+]
+created = 2026-12-09 20:09:56+00:00
+filed_during = "B-0121"
+
+[criterion]
+observed = "In a throwaway record where S-0001#2, a standing line that governs src/freight/shipment.py, is superseded by S-0001#3, fgraph about src/freight/shipment.py with no --through prints S-0001#2 under Governed by, while fgraph about src/freight/shipment.py --through answers \"no live line of the record governs src/freight/shipment.py\""
+expected = "fgraph about of a file lists under Governed by the live lines alone, as --through does"
+steps = "1. in a throwaway record with src/freight/shipment.py and a Story S-0001: fgraph note S-0001 --finding x; fgraph note S-0001 --decision OLD --mark standing --governs src/freight/shipment.py; fgraph note S-0001 --decision NEW --mark standing --governs src/freight/shipment.py --supersedes S-0001#2\n2. fgraph about src/freight/shipment.py; fgraph about src/freight/shipment.py --through"
+seen_on = "fgraph 0.41.0 (main at be5b201d), seen once on 2026-12-09 by subagent sonnet-s0229, kept as B-0121#1; not run a second time"

@@ -4,6 +4,7 @@ title = "Cut the files a Task's description names that fgraph commit leaves out 
 about = [
     "task",
 ]
+complexity = "low"
 created = 2026-12-09 13:42:04+00:00
 filed_during = "S-0247"
 

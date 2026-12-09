@@ -18,13 +18,14 @@ seen_on = "fgraph 0.41.0 installed (main at 762fbcae) beside a running fgraph mc
 
 [[tasks]]
 id = "T-1309"
-state = "started"
+state = "removed"
 title = "Add the version check to replied and serve_lines -> every tool call of a server whose running version differs from the installed one answers with a reconnect text"
 description = "The installed version is read again at each tools/call through an injected callable installed: Callable[[], str] (importlib.metadata.version(\"flowgraph\") at the entrypoint, a fake in tests), compared in _called around its four exits (refused_result, ran_result, the internal error, the unknown tool), so the text does not depend on the record (B-0118#3). Files: src/flowgraph/mcp/protocol.py (replied and _called take installed and add the text), src/flowgraph/mcp/stdio.py (serve_lines takes installed; serve_stdio passes the live reader), tests/functional/command.py (mcp_session passes the live reader and takes an optional installed override for the next Task), tests/mcp/protocol/test_replied.py (new *reconnect* tests; existing calls get the argument), tests/mcp/stdio/test_serve_lines.py (existing calls get the argument), docs/domain-model.md (the reconnect text in the initialize/serverInfo and tool-call replies passages). Run the whole suite once at this Task: the drafter confirmed only 32 failed and 11 errors in tests/mcp/protocol, tests/mcp/stdio and tests/functional/test_mcp_status.py under the signature change; 20 more files under tests/functional call mcp_session (by grep, not run)."
 check = "bash -c 'uv run pytest -q tests/mcp/protocol/test_replied.py -k reconnect'"
 expected_output = "replied(..., version, installed) returns, for a tools/call whose installed() differs from version, a result or error whose first text names both versions and says to reconnect the session -- for a run result, a tool error (isError true, as for a refused record) and an argument refusal alike; a call with equal versions answers unchanged; tests named *reconnect* in tests/mcp/protocol/test_replied.py prove it; docs/domain-model.md describes the reconnect text beside serverInfo and the replies of a tool call"
 created = 2026-12-09 16:27:11+00:00
-started = 2026-12-09 16:27:41+00:00
+removed = 2026-12-09 16:30:11+00:00
+reason = "removed on the word of the developer of 2026-12-09 (keep-mine): a second draft of B-0118 written at 18:27 by a writer other than the coordinator, beside the agreed draft T-1311, T-1312 and the docs Task; T-1311 covers its code and tests, the docs Task its sentence."
 
 [[tasks]]
 id = "T-1310"

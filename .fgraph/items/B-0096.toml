@@ -23,3 +23,12 @@ description = "Changes docs/reference.md only: the sentence of the complete of a
 check = "! tr -s '\\n ' ' ' < docs/reference.md | grep -q 'by a directory with a trailing slash' && grep -q 'two segments' docs/reference.md"
 expected_output = "docs/reference.md (near line 806, the complete of a Task) says a directory word of two segments or more with a trailing slash names its files, src/flowgraph/ yes and src/ no; the words \"by a directory with a trailing slash\" are gone"
 created = 2026-12-09 20:09:21+00:00
+
+[[tasks]]
+id = "T-1321"
+state = "backlog"
+title = "Rewrite the three trailing-slash passages of docs/domain-model.md -> a directory of two segments or more names its files"
+description = "Changes docs/domain-model.md only, three passages at 8ad6cd86: lines 1122-1123 (\"or a directory above the path written with a trailing slash\") to name a directory of two segments or more, src/flowgraph/ yes and src/ no; lines 1216-1217 (\"so a path under a directory named with a trailing slash is in\") to \"so a path under a directory of two segments or more named with a trailing slash is in\"; line 2748 (\"or is a directory above it written with a trailing slash, so\") to \"or is a directory of two segments or more above it written with a trailing slash, so\". governs_path near line 1014 and the gitignore line near 4339 are other rules and are not changed. Drafted by drafter haiku-b0096 on 2026-12-09."
+check = "! tr -s '\\n ' ' ' < docs/domain-model.md | grep -q -e 'directory above the path written with a trailing slash' -e 'directory named with a trailing slash is in' -e 'is a directory above it written with a trailing slash' && grep -q 'two segments' docs/domain-model.md"
+expected_output = "docs/domain-model.md says at each of the three passages (governed path near line 1123, brief scope near 1217, named file near 2748) that a directory of two segments or more with a trailing slash names its files; the three old phrasings are gone"
+created = 2026-12-09 20:09:26+00:00

@@ -56,3 +56,7 @@ supersedes = [
 text = "red: exit 1 (the check's test was absent from the file, so the first run before the test was added exited 4 with not found; with the test added, the refusal reads \"it takes a command line\")"
 noted = 2026-12-09 13:30:14+00:00
 task = "T-1294"
+
+[[progress]]
+text = "installed: make wheel install"
+noted = 2026-12-09 13:36:30+00:00

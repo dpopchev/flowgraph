@@ -119,3 +119,8 @@ task = "T-1291"
 text = "red: exit 4 (the test file did not exist at the start of the Task; its behavior is T-1288's, so the new test passes at once)"
 noted = 2026-12-09 13:38:28+00:00
 task = "T-1292"
+
+[[progress]]
+text = "red: exit 1 (ruff on HEAD's versions of the three files: Found 5 errors)"
+noted = 2026-12-09 13:49:58+00:00
+task = "T-1300"

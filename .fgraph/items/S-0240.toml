@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "S-0227"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0240 on 2026-12-10 on main at 104cf313 (installed fgraph rebuilt by the landing), in a throwaway record built by fgraph seed, with the term gate, a committed src/gate.py, the line S-0001#1 (decision, standing, about gate, governs src/gate.py) and S-0001#2 superseding it. fgraph show S-0001#1 exits 0: \"2026-12-09 UTC  decision  S-0001#1  gate first version  (standing)  (about gate)  (governs src/gate.py)  (superseded by S-0001#2)\"; with --format json it exits 0 with item S-0001, kind decision, noted 2026-12-09T23:38:27+00:00, ref, text, mark standing, about [gate], governs [src/gate.py], supersedes [], superseded_by [S-0001#2]. fgraph show S-0001#9 exits 2: \"S-0001#9 is no knowledge line of the record: fgraph knowledge lists each line with its ref\". The item is read inside the ref in the text, as S-0240#3 decided."
+on = 2026-12-09 23:40:37+00:00
+
 [criterion]
 given = "a record where S-0001#1 is a knowledge line of S-0001 that governs a file, is about a term and is superseded by S-0001#2"
 when = "a reader of a reply follows the cited ref S-0001#1 with one fgraph command"

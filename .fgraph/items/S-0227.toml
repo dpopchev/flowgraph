@@ -176,6 +176,14 @@ kind = "finding"
 text = "pytest drops an absent node id when its whole file, or other tests that pass, are on the same command line, and exits 0 (lane sonnet-s0227 at 45f107c6^: `pytest -q FILE::absent FILE` gave 8 passed, exit 0); run alone the absent id exits 4. So a check that shows a new test red before the work runs that test in its own pytest command first: `pytest NEW && pytest REST`. The checks of T-1246 to T-1250 were amended to that form on 2026-12-09; T-1270 had the dropped form and was refused."
 noted = 2026-12-09 05:52:19+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "At the close of S-0227 on 2026-12-09 the developer picked all: the first unknown of S-0227#1, where the ref stands in the text lines of brief and show, is settled by S-0227#3 (after the day: `kind  day  REF  text  (mark) ..`), landed at 69714e95 and verified; the second, which command reads a ref back, is filed as S-0240."
+noted = 2026-12-09 07:18:54+00:00
+supersedes = [
+    "S-0227#1",
+]
+
 [[progress]]
 text = "red: exit 2 (ImportError at collection)"
 noted = 2026-12-09 05:14:11+00:00

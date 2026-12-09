@@ -79,6 +79,11 @@ about = [
     "check",
 ]
 
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-09 (guard): T-1306 removed and taken over by the guard T-1308, which also names tests/functional/command.py to fix the three E501 lines and the format T-1304 left at 046df2fa. The coordinator had planned T-1306 red-first, though its output is test files alone that the red proof takes from the commit given; S-0250 filed for fgraph add to warn of such a Task."
+noted = 2026-12-09 16:01:06+00:00
+
 [[progress]]
 text = "red: exit 1"
 noted = 2026-12-09 15:16:59+00:00

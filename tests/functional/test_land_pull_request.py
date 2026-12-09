@@ -174,7 +174,7 @@ class TestALandingRunAgainOnceThePullRequestIsMerged:
     def test_main_holds_the_write_that_completes_the_story(
         self, landed: Landed, checkout: Path, origin: FakeGit
     ) -> None:
-        assert origin.at("main").message == "chore: complete S-0001 in the record"
+        assert origin.at("main").message == "fgraph: complete S-0001 in the record"
 
     def test_the_branch_and_its_worktree_are_removed(
         self, landed: Landed, checkout: Path, tmp_path: Path, origin: FakeGit

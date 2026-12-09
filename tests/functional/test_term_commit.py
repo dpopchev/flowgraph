@@ -60,7 +60,7 @@ class TestATermAddedOnMain:
     def test_the_commit_says_what_was_added(
         self, added: Outcome, checkout: Path, repo: FakeGit
     ) -> None:
-        assert repo.head(checkout).message == "chore: add term gate in the record"
+        assert repo.head(checkout).message == "fgraph: add term gate in the record"
 
     def test_the_commit_holds_only_the_file_of_the_term(
         self, added: Outcome, checkout: Path, repo: FakeGit
@@ -104,7 +104,7 @@ class TestTwoTermsRelatedOnMain:
     def test_the_commit_says_what_was_related(
         self, related: Outcome, checkout: Path, repo: FakeGit
     ) -> None:
-        assert repo.head(checkout).message == "chore: relate gate in the record"
+        assert repo.head(checkout).message == "fgraph: relate gate in the record"
 
     def test_the_commit_holds_only_the_file_of_the_first_term(
         self, related: Outcome, checkout: Path, repo: FakeGit

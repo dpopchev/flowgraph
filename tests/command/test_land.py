@@ -49,7 +49,7 @@ GATED_FAST_FORWARD = make_config(f'[development]\nenabled = true\nmerge = "fast-
 PUSH = "[delivery]\npush = true\n"
 PUSHED = make_config(f"[development]\nenabled = true\n{PUSH}")
 WAYS = ["merge-commit", "squash", "fast-forward"]
-RECORD_COMMIT = ("commit", [".fgraph/items/S-0001.toml"], "chore: complete S-0001 in the record")
+RECORD_COMMIT = ("commit", [".fgraph/items/S-0001.toml"], "fgraph: complete S-0001 in the record")
 TOP = Path("/src/project")
 RECORD = TOP / ".fgraph"
 FILE = RECORD / "items" / "S-0001.toml"
@@ -226,7 +226,7 @@ def test_a_landing_takes_its_git_steps_in_order() -> None:
     assert steps == [
         ("merge", BRANCH),
         ("commit merge", MESSAGE),
-        ("commit", [".fgraph/items/S-0001.toml"], "chore: complete S-0001 in the record"),
+        ("commit", [".fgraph/items/S-0001.toml"], "fgraph: complete S-0001 in the record"),
         ("remove worktree", WORKTREE),
         ("delete branch", BRANCH),
     ]
@@ -272,7 +272,7 @@ def test_a_landing_that_completes_the_feature_commits_the_record_once_naming_bot
     assert steps[2] == (
         "commit",
         [".fgraph/items/S-0001.toml"],
-        "chore: complete S-0001 and F-0001 in the record",
+        "fgraph: complete S-0001 and F-0001 in the record",
     )
 
 
@@ -351,7 +351,7 @@ def test_a_landing_branches_the_next_work_item_at_the_commit_of_the_record_once_
         (
             "commit",
             [".fgraph/items/S-0001.toml"],
-            "chore: complete S-0001 and start S-0002 in the record",
+            "fgraph: complete S-0001 and start S-0002 in the record",
         ),
         ("remove worktree", WORKTREE),
         ("delete branch", BRANCH),
@@ -381,7 +381,7 @@ def test_a_branch_without_a_worktree_is_deleted_alone() -> None:
     steps: list[object] = []
     land(READY, replace(work_tree(steps), find_worktree=lambda _: None))
     assert steps[-2:] == [
-        ("commit", [".fgraph/items/S-0001.toml"], "chore: complete S-0001 in the record"),
+        ("commit", [".fgraph/items/S-0001.toml"], "fgraph: complete S-0001 in the record"),
         ("delete branch", BRANCH),
     ]
 

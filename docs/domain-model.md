@@ -683,7 +683,7 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   what it was agreed to do (S-0145). The line is one knowledge line of kind
   deviation, built by the constructor `fgraph note --deviation` goes through,
   about no term and governing no file, and saved with the item whole: one
-  commit, `chore: amend S-0001 in the record`, and the amend still says
+  commit, `fgraph: amend S-0001 in the record`, and the amend still says
   `amended S-0001`.
 - The parts taken once started are the title, the description, the parts of
   the criterion and the terms; the complexity, the parent and what it depends
@@ -748,7 +748,7 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
 - It is no move of the Feature: its state stays, and so do its id, its
   created time, its work items and its place in the queue, which the amend
   never writes. It is one write of the file of the Feature, committed as
-  `chore: amend F-0001 in the record`, made where a Feature is written: on
+  `fgraph: amend F-0001 in the record`, made where a Feature is written: on
   the branch of a work item it is refused, as every write of a Feature is.
 - A Feature is amended by its own state as a work item is: a started or
   blocked one with its deviation, the same change, refused without it with
@@ -788,7 +788,7 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   a check given is kept; and none is asked of an amend that names none, since
   an amend keeps the parts not given; an amend that gives a check with a bare
   `->` is refused the same way, while an amend of another part keeps the check
-  the Task had. It is committed as `chore: amend T-0001
+  the Task had. It is committed as `fgraph: amend T-0001
   of S-0001 in the record`. With the development on a Task in Backlog of a
   started work item is amended in the worktree of that work item and refused
   on `main` naming it, as every write of its Tasks is.
@@ -912,7 +912,7 @@ take none.
   Feature is not completed, by the rules of an add, else it stands alone.
 - No move goes backwards: the work item stays Completed with its answer, and
   the Bug carries the work that remains. The Bug is saved first, then the work
-  item; both are one commit, `chore: verify S-0001 no and add B-0001 in the
+  item; both are one commit, `fgraph: verify S-0001 no and add B-0001 in the
   record`, and a failure after the first save puts every file back as it was.
 
 ## Relations
@@ -1277,7 +1277,7 @@ a term of the process (S-0216).
 - One file per term, `terms/gate.toml` in the record, with `name`, `meaning` and
   `added`. It is written beside its path and read back whole before it replaces
   it, and a file that holds no term is refused when read, naming the file.
-- `fgraph add term NAME --means TEXT` adds it as one write and one commit, `chore:
+- `fgraph add term NAME --means TEXT` adds it as one write and one commit, `fgraph:
   add term gate in the record`, and says `added gate`. The name of a term the record
   holds already is refused. `fgraph terms` lists the terms in two groups,
   `project (N)` then `process (N)`, each term two columns in by name with its
@@ -1303,7 +1303,7 @@ a term of the process (S-0216).
   term alone, as `is_a` or `part_of`, a list of the names of the terms it names, so
   a relation is one write of one file; the other side is read from the record, as
   the work items that name one as their parent are. `fgraph relate TERM KIND TERM`
-  keeps it as one write and one commit, `chore: relate gate in the record`, and says
+  keeps it as one write and one commit, `fgraph: relate gate in the record`, and says
   `related gate part-of lane`.
 - `fgraph show` of a term lists `is a` and `part of` with the terms it names, and
   `kinds` and `parts` with the terms that name it by `is-a` and by `part-of`.
@@ -1809,13 +1809,13 @@ rows are those of the table Who writes what of Persistence):
 
 | Call, its directory | Commit left | Row of Who writes what |
 |---|---|---|
-| `start S-0001`, main | `chore: start S-0001 in the record` on main; the branch `wi/S-0001-a-thing-works` and its worktree made at that commit | start a work item: `main` |
-| `start T-0001`, the worktree | `chore: start T-0001 of S-0001 in the record` on the branch | start ... its Tasks: its branch |
-| `note T-0001 --progress`, the worktree | `chore: note T-0001 of S-0001 in the record` on the branch | note a progress line ...: its branch |
+| `start S-0001`, main | `fgraph: start S-0001 in the record` on main; the branch `wi/S-0001-a-thing-works` and its worktree made at that commit | start a work item: `main` |
+| `start T-0001`, the worktree | `fgraph: start T-0001 of S-0001 in the record` on the branch | start ... its Tasks: its branch |
+| `note T-0001 --progress`, the worktree | `fgraph: note T-0001 of S-0001 in the record` on the branch | note a progress line ...: its branch |
 | (git add and commit of `work.txt` in the worktree, between two calls) | `feat: work` on the branch | -- |
-| `complete T-0001 --commit <sha>`, the worktree | `chore: complete T-0001 of S-0001 in the record` on the branch, after `feat: work` | complete ... its Tasks: its branch |
+| `complete T-0001 --commit <sha>`, the worktree | `fgraph: complete T-0001 of S-0001 in the record` on the branch, after `feat: work` | complete ... its Tasks: its branch |
 | `status`, the worktree | none (a read) | `status` lists the record of main (`LISTS_MAIN`) |
-| `land S-0001 --message`, main | `feat: land S-0001` then `chore: complete S-0001 in the record` on main | land the work item: `main` |
+| `land S-0001 --message`, main | `feat: land S-0001` then `fgraph: complete S-0001 in the record` on main | land the work item: `main` |
 
 Each commit was where the row says; `main` held no commit of the Tasks until the landing
 merged the branch. Three more facts, OBSERVED on the same runs:
@@ -1882,7 +1882,7 @@ check fd0=/dev/null fd1=<the file that stderr of the server is>
 
 While the server was open, `fgraph add story` run on main by the command line (a second
 process, `uv run fgraph add story ...`) exited 0 and printed `added S-0002`, and the commit
-`chore: add S-0002 in the record` is on main. The lock of B-0035 is taken by each write of
+`fgraph: add S-0002 in the record` is on main. The lock of B-0035 is taken by each write of
 `run()` at its start and given back at its commit (`lock_files` of `src/flowgraph/record/lock.py`,
 `takes_lock` of `src/flowgraph/parser/locked.py`), so a server in process holds none between
 two calls: a write of the command line made while the server runs is not refused. A call of the
@@ -2863,7 +2863,7 @@ and its merge tool.
   committed or not by the rule of any record. Inside it writes `config.toml` alone,
   at the defaults (`[git] commit = true`, `[development] enabled = false`),
   since git commits no empty directory; `items/` comes with the first write. In
-  a git work tree it commits that file as one write of the record, `chore: make
+  a git work tree it commits that file as one write of the record, `fgraph: make
   the record`, unless git ignores the record. A directory that holds `.fgraph/`
   or `fgraph/` is refused, exit 2, naming it, and nothing is written; init is
   the one command that runs with no record located.
@@ -2914,7 +2914,7 @@ and its merge tool.
 - A line of knowledge is one `[[knowledge]]` table inside the file of its work
   item, in the order noted, with its `kind`, its `text` and its `noted` time. A
   file without the table keeps none, and the table is read back whole in every
-  state. `fgraph note` writes it as one write and one commit, `chore: note
+  state. `fgraph note` writes it as one write and one commit, `fgraph: note
   S-0001 in the record`, and says `noted S-0001`. With the development on, a
   started work item is noted in its worktree, where its Tasks are written, and
   every other one on `main`. `fgraph note` takes exactly one of `--finding`,
@@ -2952,9 +2952,9 @@ and its merge tool.
   in the order noted, apart from `[[knowledge]]`, with its `text`, its `noted`
   time and, for a line of a Task, `task = "T-0001"`; a file without the table
   keeps none. `fgraph note S-0001 --progress TEXT` writes it as one write and
-  one commit, `chore: note S-0001 in the record`, and says `noted S-0001`; of a
+  one commit, `fgraph: note S-0001 in the record`, and says `noted S-0001`; of a
   Task, `fgraph note T-0001 --progress TEXT` says `noted T-0001 of S-0001` and
-  commits `chore: note T-0001 of S-0001 in the record`. With the development on,
+  commits `fgraph: note T-0001 of S-0001 in the record`. With the development on,
   a started work item that has a worktree is noted there, its Tasks too, or from
   `main` with `--dir` on the record of that worktree; `main` refuses it with
   `S-0001 is started: its Tasks are written in its worktree, <path>`, and every
@@ -2976,7 +2976,7 @@ and its merge tool.
   written before, is read as before, and a Spike's file holding it is refused
   when read.
   `fgraph verify ID --yes TEXT` writes it as one write and one commit,
-  `chore: verify S-0001 in the record`, and says `verified S-0001`, on `main`
+  `fgraph: verify S-0001 in the record`, and says `verified S-0001`, on `main`
   as a note of a completed item is. With `--no TEXT` it writes the answer no and
   files a Bug in the same write, as Amends states: `verify_item_no` of
   `src/flowgraph/command/verify.py` saves the work item first, alone, and returns
@@ -3014,7 +3014,7 @@ and its merge tool.
 - `fgraph hand S-0001 --agent opus-b2` hands a started work item of any kind to
   the agent named, in place of the one it held or of none, the reading of S-0126:
   `--agent` is required, a command of its own, not a second `fgraph start`. It
-  says `handed S-0001 to opus-b2` and commits `chore: hand S-0001 to opus-b2 in
+  says `handed S-0001 to opus-b2` and commits `fgraph: hand S-0001 to opus-b2 in
   the record`. With the development on it is written where the Tasks of the work
   item are written: in its worktree, or from `main` with `--dir` on the record of
   that worktree; run on `main` without it, the scope of `main` refuses it and
@@ -3026,7 +3026,7 @@ and its merge tool.
   of the hands hold it.
 - The file of a Feature holds its lines of knowledge as a work item's does, the
   same `[[knowledge]]` tables, read back whole in every state. `fgraph note` of a
-  Feature is one write and one commit, `chore: note F-0001 in the record`, and
+  Feature is one write and one commit, `fgraph: note F-0001 in the record`, and
   says `noted F-0001`; `fgraph show` lists the lines under `Knowledge (n)` after
   its work items. It is written on `main` alone: on the branch of a work item,
   which writes that work item alone, the note of a Feature is refused naming it,
@@ -3114,7 +3114,7 @@ and its merge tool.
   when it has one, `since`, `reason` and `waiting_on`, read back through its
   start and its block; the unblock takes the three keys out of the file, and
   a blocked file with a blank reason is refused naming the file. Each is one
-  write and one commit, `chore: block S-0001 in the record` and `chore:
+  write and one commit, `fgraph: block S-0001 in the record` and `fgraph:
   unblock S-0001 in the record`. Only a started work item is blocked: the
   block of one in Backlog is refused, `S-0001 is in Backlog: start it first`;
   of a blocked one, `S-0001 is blocked already`; of a completed or removed
@@ -3155,7 +3155,7 @@ and its merge tool.
   main, in <path>: <work tree> is on <branch>`. With the development on, the
   whole work item is read from the worktree of its branch, as `fgraph show`
   reads its detail there, and the one file `.fgraph/items/S-0001.toml` is
-  saved and committed on main, `chore: remove S-0001 in the record`; the copy
+  saved and committed on main, `fgraph: remove S-0001 in the record`; the copy
   of the worktree is left as it is, stale, as after a landing. Its completed
   Tasks are kept with their commits and each other Task is removed for its
   reason, or `superseded by S-0002` when the reason is blank and
@@ -3304,7 +3304,7 @@ and its merge tool.
   and the start of a Feature still starts one work item. The passages below
   that say one at a time are the history of that decision.
 - `fgraph start F-0001` starts the Feature and its first work item with it,
-  in one write and one commit, `chore: start F-0001 in the record`, and says
+  in one write and one commit, `fgraph: start F-0001 in the record`, and says
   `started F-0001 with S-0001`. The first work item is the first of its work
   items in Backlog in the order they start in (Order), so a Feature that
   holds completed work items starts with the next one. That work item is
@@ -3364,7 +3364,7 @@ and its merge tool.
   coordinator starts each work item is a Story of its own, later.
 - The completion names the start on a line of its own after its own,
   `completed S-0001 at 677f9b0` then `started S-0002`, and the one commit of
-  the record holds the two files, worded `chore: complete S-0001 and start
+  the record holds the two files, worded `fgraph: complete S-0001 and start
   S-0002 in the record`. With the development on the branch of the next work
   item is checked out in its worktree at that commit of the record, and named
   on a third line, `branch wi/S-0002-<slug> in <path>`. `fgraph land` says
@@ -3374,7 +3374,7 @@ and its merge tool.
   and says `S-0002 is started, its branch is not`.
 - A next work item that cannot start is left in Backlog, and the completion
   stands: it is never refused or put back for it. It exits 0, its commit is
-  that of a completion alone, `chore: complete S-0001 in the record`, and the
+  that of a completion alone, `fgraph: complete S-0001 in the record`, and the
   line after it says `not started:` and the refusal of that start. One
   without a Task: `not started: S-0002 has no Task to start with`. One with
   no complexity, `development.driver` agent: `not started: S-0002 has no
@@ -3396,7 +3396,7 @@ and its merge tool.
   completed in, none with the development off (Evidence). `fgraph complete`
   names both, `completed S-0002 at 677f9b0` then `completed F-0001 at
   677f9b0`, and the one commit of the record holds the two files, worded
-  `chore: complete S-0002 and F-0001 in the record`. The move saves the work
+  `fgraph: complete S-0002 and F-0001 in the record`. The move saves the work
   item alone and says so in `Written.happened`, and `reacted` of
   `src/flowgraph/command/react.py` completes the Feature, starts the next work
   item and restores the files when the save of the Feature is refused, in the
@@ -3438,7 +3438,7 @@ and its merge tool.
   `BlockedFeature` and says `blocked F-0001`; `fgraph unblock F-0001` takes
   it back to a `StartedFeature`, with the started time it had, and says
   `unblocked F-0001`. Each is one write of the file of the Feature and one
-  commit, `chore: block F-0001 in the record` and `chore: unblock F-0001 in
+  commit, `fgraph: block F-0001 in the record` and `fgraph: unblock F-0001 in
   the record`, made on `main` alone as every write of a Feature: on the
   branch of a work item it is refused, `F-0001 is not written here: the
   branch wi/S-0001-<slug> writes S-0001 alone`. Only a started Feature is
@@ -3472,7 +3472,7 @@ and its merge tool.
   started: the first of its work items in Backlog in the order they start
   in, by the same rules as the start the completion of one makes (above). It says
   `unblocked F-0001` then `started S-0002`, the one commit holds the two
-  files, worded `chore: unblock F-0001 and start S-0002 in the record`, and
+  files, worded `fgraph: unblock F-0001 and start S-0002 in the record`, and
   with the development on the branch of that work item is checked out in
   its worktree at that commit and named on a third line. While a work item
   of the Feature is started or blocked the unblock starts none and says
@@ -3498,7 +3498,7 @@ and its merge tool.
   Nothing is deleted: each work item keeps its file, its Tasks and its
   `parent`. The alternative, that its work items are left standing alone, was
   open on the Story and not taken. The Feature and its work items are one
-  write and one commit, `chore: remove F-0001 in the record`, the Feature
+  write and one commit, `fgraph: remove F-0001 in the record`, the Feature
   saved first (`_remove_feature` of `src/flowgraph/command/remove.py` returns
   `FeatureRemoved`, and `reacted` removes its work items in Backlog after it, in
   the same write, a failure putting every file back and raised, U-0039), on `main` alone as every write of a Feature: on the branch of
@@ -3990,7 +3990,7 @@ development too.
   add it again with fgraph add task --guard`, naming the way out; nothing is
   written and the Task stays started. Its check exits 0 before its first work commit
   is the one case refused: a check that fails at the parent for any reason
-  counts as red. Before is that parent, so a record commit (`chore: ... in
+  counts as red. Before is that parent, so a record commit (`fgraph: ... in
   the record`) and a merge of main, which cite no Task, do not move it; the
   history is read first-parent from the commit given. No proof is run for a
   Guard or a NoCheck (S-0190), a complete with no commit or with a text that
@@ -4098,7 +4098,7 @@ development too.
   default to set: unset they are `none` again, which no set writes. A key the
   configuration does not have is refused with exit 2 naming it, nothing
   written. An unset is a write of the record as a set is, committed under
-  `chore: unset development.gate in the record`. Setting the default of a key
+  `fgraph: unset development.gate in the record`. Setting the default of a key
   that has one takes it back too, and writes the key into the file.
 - A set writes the file whole from its keys, so a comment written in it is
   not kept. A `config.toml` that is refused is refused by `fgraph config`
@@ -4278,24 +4278,28 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   `remove`, `reorder`, `start`, `hand`, `block`, `unblock`, `complete` and
   `config set`. The commit holds the files of the record the write changed, alone;
   whatever else is staged or changed stays as it was and out of the commit.
-- The commit is worded by `fgraph`, `chore: <write> <id> in the record`, a
-  set of the configuration under its key:
+- The commit is worded by `fgraph`, `fgraph: <write> <id> in the record`, a
+  set of the configuration under its key. A commit that changes only files of the
+  record is typed `fgraph`, a fixed type with no key of the configuration, in
+  place of the `chore` its message is built with; the commit of a Task, the merge
+  of main and the bump keep the type they are given, and commits already made
+  keep `chore`:
 
   | Write | Message |
   |---|---|
-  | add a work item | `chore: add S-0001 in the record` |
-  | add a Feature | `chore: add F-0001 in the record` |
-  | add a Task | `chore: add T-0001 of S-0001 in the record` |
-  | amend | `chore: amend S-0001 in the record`, `chore: amend F-0001 in the record` for a Feature, `chore: amend T-0001 of S-0001 in the record` for a Task |
-  | reorder | `chore: reorder S-0002 before S-0001 in the record`, `chore: reorder F-0001 before S-0001 in the record` |
-  | start | `chore: start S-0001 in the record`, `chore: start T-0001 of S-0001 in the record`, `chore: start F-0001 in the record` for a Feature and its first work item |
-  | hand | `chore: hand S-0001 to opus-b2 in the record` |
-  | block | `chore: block S-0001 in the record` for a work item, `chore: block T-0001 of S-0001 in the record`, `chore: block F-0001 in the record` for a Feature |
-  | unblock | `chore: unblock S-0001 in the record` for a work item, `chore: unblock T-0001 of S-0001 in the record`, `chore: unblock F-0001 in the record` for a Feature, `chore: unblock F-0001 and start S-0002 in the record` for a Feature and the next work item its unblock starts |
-  | remove | `chore: remove S-0001 in the record`, `chore: remove T-0001 of S-0001 in the record` for a Task, `chore: remove F-0001 in the record` for a Feature and its work items |
-  | complete | `chore: complete S-0001 in the record`, `chore: complete T-0001 of S-0001 in the record`, `chore: complete S-0002 and F-0001 in the record` for a work item and the Feature it completes, `chore: complete S-0001 and start S-0002 in the record` for a work item and the next one of its Feature, `chore: complete F-0001 in the record` for a Feature left with every work item completed or removed |
-  | set a key of the configuration | `chore: set development.enabled in the record` |
-  | unset a key of the configuration | `chore: unset development.gate in the record` |
+  | add a work item | `fgraph: add S-0001 in the record` |
+  | add a Feature | `fgraph: add F-0001 in the record` |
+  | add a Task | `fgraph: add T-0001 of S-0001 in the record` |
+  | amend | `fgraph: amend S-0001 in the record`, `fgraph: amend F-0001 in the record` for a Feature, `fgraph: amend T-0001 of S-0001 in the record` for a Task |
+  | reorder | `fgraph: reorder S-0002 before S-0001 in the record`, `fgraph: reorder F-0001 before S-0001 in the record` |
+  | start | `fgraph: start S-0001 in the record`, `fgraph: start T-0001 of S-0001 in the record`, `fgraph: start F-0001 in the record` for a Feature and its first work item |
+  | hand | `fgraph: hand S-0001 to opus-b2 in the record` |
+  | block | `fgraph: block S-0001 in the record` for a work item, `fgraph: block T-0001 of S-0001 in the record`, `fgraph: block F-0001 in the record` for a Feature |
+  | unblock | `fgraph: unblock S-0001 in the record` for a work item, `fgraph: unblock T-0001 of S-0001 in the record`, `fgraph: unblock F-0001 in the record` for a Feature, `fgraph: unblock F-0001 and start S-0002 in the record` for a Feature and the next work item its unblock starts |
+  | remove | `fgraph: remove S-0001 in the record`, `fgraph: remove T-0001 of S-0001 in the record` for a Task, `fgraph: remove F-0001 in the record` for a Feature and its work items |
+  | complete | `fgraph: complete S-0001 in the record`, `fgraph: complete T-0001 of S-0001 in the record`, `fgraph: complete S-0002 and F-0001 in the record` for a work item and the Feature it completes, `fgraph: complete S-0001 and start S-0002 in the record` for a work item and the next one of its Feature, `fgraph: complete F-0001 in the record` for a Feature left with every work item completed or removed |
+  | set a key of the configuration | `fgraph: set development.enabled in the record` |
+  | unset a key of the configuration | `fgraph: unset development.gate in the record` |
 
 - A write that leaves its file as it was makes no commit. With the
   development on, completing a Task names the commit of its work, so the
@@ -4366,7 +4370,7 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   the checkout of `main`. It merges the branch `wi/<id>-*` into `main` as a
   merge of its own, held uncommitted; commits it under the message the
   developer gives with `--message`; completes the work item at the short sha
-  of that commit, with the commit of the record, `chore: complete <id> in the
+  of that commit, with the commit of the record, `fgraph: complete <id> in the
   record`; then removes the worktree of the branch and the branch. It says
   `landed <id> at <sha>`, then `run: <when> -> <then>` for a Story or an Upkeep,
   `run: <expected>` for a Bug and nothing for a Spike, worded by `run_line` of
@@ -4578,7 +4582,7 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   (`src/flowgraph/command/land_install.py`); a release runs it once its tag is
   made and pushed. A pass says `installed: COMMAND passed` as the last line; a
   landing that passes keeps `installed: COMMAND` as a progress line of the
-  landed work item, committed as `chore: note the install of ID`, so that push
+  landed work item, committed as `fgraph: note the install of ID`, so that push
   carries it, and a release keeps no line, since it holds many work items. A
   command that exits with another status than 0 is said on the error output as
   `fgraph: error: delivery.install = "COMMAND" exited with status N -- the

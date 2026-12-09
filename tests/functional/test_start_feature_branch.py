@@ -96,8 +96,8 @@ class TestAFeatureStartedOnMain:
 
     def test_the_start_is_one_commit_on_main(self, started: Outcome, repo: FakeGit) -> None:
         assert [message for _, message in repo.subjects("main")[-2:]] == [
-            "chore: add T-0002 of S-0002 in the record",
-            "chore: start F-0001 in the record",
+            "fgraph: add T-0002 of S-0002 in the record",
+            "fgraph: start F-0001 in the record",
         ]
 
     def test_the_commit_holds_the_file_of_the_feature_and_that_of_its_first_story(
@@ -155,7 +155,7 @@ class TestAFeatureStartedBesideAStartedStoryUnderParallelOne:
     ) -> None:
         assert (repo.uncommitted(checkout), repo.at("main").message) == (
             [],
-            "chore: start S-0001 in the record",
+            "fgraph: start S-0001 in the record",
         )
 
     def test_no_branch_is_made_for_the_first_story_of_the_feature(

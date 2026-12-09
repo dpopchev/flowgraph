@@ -203,19 +203,19 @@ def test_the_complete_answers_its_line_at_the_commit(moves: dict[str, Any]) -> N
 
 
 def test_the_start_is_committed_on_main(moves: dict[str, Any], project: Project) -> None:
-    assert "chore: start S-0001 in the record" in subjects(project, "main")
+    assert "fgraph: start S-0001 in the record" in subjects(project, "main")
 
 
 def test_the_moves_of_the_tasks_are_committed_on_the_branch(
     moves: dict[str, Any], project: Project
 ) -> None:
     branch = project.repo.worktrees[project.worktree]
-    chores = [subject for subject in subjects(project, branch) if subject.startswith("chore:")]
-    assert chores[:4] == [
-        "chore: start T-0002 of S-0001 in the record",
-        "chore: complete T-0001 of S-0001 in the record",
-        "chore: note S-0001 in the record",
-        "chore: start T-0001 of S-0001 in the record",
+    records = [subject for subject in subjects(project, branch) if subject.startswith("fgraph:")]
+    assert records[:4] == [
+        "fgraph: start T-0002 of S-0001 in the record",
+        "fgraph: complete T-0001 of S-0001 in the record",
+        "fgraph: note S-0001 in the record",
+        "fgraph: start T-0001 of S-0001 in the record",
     ]
 
 
@@ -254,4 +254,4 @@ def test_a_write_on_main_while_the_server_runs_is_not_refused(moves: dict[str, A
 
 
 def test_main_holds_no_commit_of_a_move_of_a_task(moves: dict[str, Any], project: Project) -> None:
-    assert "chore: start T-0001 of S-0001 in the record" not in subjects(project, "main")
+    assert "fgraph: start T-0001 of S-0001 in the record" not in subjects(project, "main")

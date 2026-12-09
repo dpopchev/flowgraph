@@ -100,7 +100,7 @@ class TestAnotherStoryStartedInTheWorktreeOfAStartedStory:
     ) -> None:
         assert (repo.uncommitted(worktree), repo.head(worktree).message) == (
             [],
-            "chore: start S-0001 in the record",
+            "fgraph: start S-0001 in the record",
         )
 
     def test_no_branch_is_made(self, refused: Outcome, repo: FakeGit) -> None:

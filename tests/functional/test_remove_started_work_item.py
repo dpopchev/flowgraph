@@ -153,7 +153,7 @@ class TestAStartedStoryRemovedOnMain:
             repo.at("main").message,
             repo.changed_files("main"),
             repo.uncommitted(checkout),
-        ) == ("chore: remove S-0001 in the record", [STORY_FILE], [])
+        ) == ("fgraph: remove S-0001 in the record", [STORY_FILE], [])
 
     def test_status_json_holds_it_removed_with_its_task_states(
         self, removed: Outcome, checkout: Path, repo: FakeGit

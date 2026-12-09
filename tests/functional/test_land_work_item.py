@@ -124,7 +124,7 @@ class TestAStoryLandedInTheCheckoutOfMain:
         assert (
             repo.at("main").message,
             repo.changed_files("main"),
-        ) == ("chore: complete S-0001 in the record", [STORY_FILE])
+        ) == ("fgraph: complete S-0001 in the record", [STORY_FILE])
 
     def test_the_worktree_of_the_branch_is_removed(self, landed: Outcome, tmp_path: Path) -> None:
         assert not (tmp_path / WORKTREE).exists()

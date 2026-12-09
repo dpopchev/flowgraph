@@ -107,7 +107,7 @@ def test_a_start_with_the_development_off_outside_a_work_tree_warns_of_nothing()
 def test_a_start_with_the_development_off_is_committed_as_any_write() -> None:
     steps: list[object] = []
     commit_written(STARTED, store([FILE]), RECORD, lambda _: work_tree(steps), OFF)
-    assert steps == [([Path(".fgraph/items/S-0001.toml")], "chore: start S-0001 in the record")]
+    assert steps == [([Path(".fgraph/items/S-0001.toml")], "fgraph: start S-0001 in the record")]
 
 
 def test_a_start_with_the_development_off_names_no_branch() -> None:
@@ -123,7 +123,7 @@ def test_a_start_on_the_trunk_takes_the_commit_alone_and_adds_no_worktree() -> N
         return "3e9ae5c0000"
 
     commit_written(STARTED, store([FILE]), RECORD, lambda _: tree(commit_files, never), TRUNK)
-    assert steps == [([Path(".fgraph/items/S-0001.toml")], "chore: start S-0001 in the record")]
+    assert steps == [([Path(".fgraph/items/S-0001.toml")], "fgraph: start S-0001 in the record")]
 
 
 def test_a_start_on_the_trunk_names_no_branch() -> None:
@@ -199,7 +199,7 @@ def test_a_worktree_refused_on_a_record_git_ignores_says_the_start_stays_written
 def test_the_changed_files_are_committed_relative_to_the_top_under_the_message() -> None:
     steps: list[object] = []
     commit_written(ADDED, store([FILE]), RECORD, lambda _: work_tree(steps), ON)
-    assert steps == [([Path(".fgraph/items/S-0001.toml")], "chore: add S-0001 in the record")]
+    assert steps == [([Path(".fgraph/items/S-0001.toml")], "fgraph: add S-0001 in the record")]
 
 
 def test_a_committed_write_says_its_line() -> None:

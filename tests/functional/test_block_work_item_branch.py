@@ -90,7 +90,7 @@ def test_the_block_in_the_worktree_is_one_commit_of_its_branch_holding_its_file_
     head = repo.head(worktree)
     assert (blocked.status, head.message, repo.changed_files(head.sha)) == (
         0,
-        "chore: block S-0001 in the record",
+        "fgraph: block S-0001 in the record",
         [STORY_FILE],
     )
 

@@ -73,7 +73,7 @@ class TestAKeySetOnARecordWithoutAConfigFile:
         return repo
 
     def test_the_set_is_committed_under_the_key(self, repo: FakeGit) -> None:
-        assert log(repo) == ["chore: set development.enabled in the record", "first"]
+        assert log(repo) == ["fgraph: set development.enabled in the record", "first"]
 
     def test_the_commit_holds_the_config_file_alone(self, repo: FakeGit) -> None:
         assert repo.changed_files(repo.head(repo.checkout).sha) == [CONFIG]
@@ -129,7 +129,7 @@ class TestTheCommitsTurnedOnByASet:
         return repo
 
     def test_the_set_is_committed_under_the_key(self, repo: FakeGit) -> None:
-        assert log(repo) == ["chore: set git.commit in the record", "first"]
+        assert log(repo) == ["fgraph: set git.commit in the record", "first"]
 
     def test_nothing_is_left_uncommitted(self, repo: FakeGit) -> None:
         assert repo.uncommitted(repo.checkout) == []
@@ -167,7 +167,7 @@ class TestAKeySetOnTheBranchOfAStartedStory:
     ) -> None:
         assert (repo.uncommitted(branch), repo.head(branch).message) == (
             [],
-            "chore: start S-0001 in the record",
+            "fgraph: start S-0001 in the record",
         )
 
     def test_show_lists_the_configuration_on_the_branch(self, branch: Path, repo: FakeGit) -> None:

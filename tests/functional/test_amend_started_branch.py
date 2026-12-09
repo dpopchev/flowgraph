@@ -107,7 +107,7 @@ class TestAStartedStoryAmendedInItsWorktree:
         self, amended: Outcome, worktree: Path, repo: FakeGit
     ) -> None:
         assert last_commit(worktree, repo) == (
-            "chore: amend S-0001 in the record",
+            "fgraph: amend S-0001 in the record",
             [".fgraph/items/S-0001.toml"],
         )
 
@@ -131,7 +131,7 @@ class TestAStartedStoryAmendedInTheCheckoutOfMain:
     ) -> None:
         assert (repo.uncommitted(checkout), repo.head(checkout).message) == (
             [],
-            "chore: start S-0001 in the record",
+            "fgraph: start S-0001 in the record",
         )
 
 
@@ -154,7 +154,7 @@ def test_the_amend_of_a_feature_on_main_is_one_commit_with_its_file_alone(repo: 
     outcome = fgraph(AMEND_FEATURE, path, repo)
     assert (outcome.status, last_commit(path, repo)) == (
         0,
-        ("chore: amend F-0001 in the record", [".fgraph/items/F-0001.toml"]),
+        ("fgraph: amend F-0001 in the record", [".fgraph/items/F-0001.toml"]),
     )
 
 

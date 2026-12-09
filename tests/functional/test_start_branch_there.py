@@ -47,7 +47,7 @@ ADDED = (ADD_ALONE, TASK_FOR_ALONE, ADD_FEATURE, ADD_STORY, ADD_TASK)
 DEVELOPMENT_ON = "[development]\nenabled = true\n"
 STORY_BRANCH = "wi/S-0001-a-title-that-stands"
 FIRST_BRANCH = "wi/S-0002-raise-the-stories-fgraph"
-LAST_ADD = "chore: add T-0002 of S-0002 in the record"
+LAST_ADD = "fgraph: add T-0002 of S-0002 in the record"
 THERE = (
     "fgraph: error: {} cannot start: the branch {} is there already"
     " -- delete it or give another --slug"

@@ -83,7 +83,7 @@ class TestALandingWithDeliveryPushTrue:
         self, landed: Outcome, repo: FakeGit
     ) -> None:
         assert repo.commits[repo.remote().heads["main"]].message == (
-            "chore: complete S-0001 in the record"
+            "fgraph: complete S-0001 in the record"
         )
 
     def test_main_of_the_origin_holds_the_merge_commit_of_the_landing(

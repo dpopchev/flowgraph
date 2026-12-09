@@ -123,7 +123,7 @@ class TestALandingTheDeveloperApproved:
     def test_main_holds_the_write_that_completes_the_story(
         self, landed: Outcome, repo: FakeGit
     ) -> None:
-        assert repo.head(repo.checkout).message == "chore: complete S-0001 in the record"
+        assert repo.head(repo.checkout).message == "fgraph: complete S-0001 in the record"
 
 
 def test_with_approver_agent_the_landing_needs_no_flag(tmp_path: Path) -> None:

@@ -42,8 +42,8 @@ TASK = make_task(make_task_id(1), "a task", "an output", "", CREATED)
 STORY = make_story(make_story_id(1), "a title", make_scenario("a", "b", "c"), "", CREATED)
 OPEN = started_task(started_work_item(append_task(STORY, TASK), NOW), make_task_id(1), NOW)
 READY = completed_task(OPEN, make_task_id(1), NOW, make_commit("abc1234"))
-COMPLETE = ("commit", "chore: complete S-0001 in the record")
-NOTE = ("commit", "chore: note the install of S-0001")
+COMPLETE = ("commit", "fgraph: complete S-0001 in the record")
+NOTE = ("commit", "fgraph: note the install of S-0001")
 RUN = ("install", "make install", TOP)
 LANDED = "landed S-0001 at 3e9ae5c\nrun: b -> c\n"
 

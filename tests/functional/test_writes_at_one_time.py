@@ -226,7 +226,7 @@ class TestFourAddsAsThreads:
 
     def test_the_log_holds_the_four_commits(self, threads: Threads) -> None:
         logged = [message for _, message in threads.repo.subjects("main")][::-1]
-        assert sorted(logged[:4]) == [f"chore: add S-000{number} in the record" for number in FOUR]
+        assert sorted(logged[:4]) == [f"fgraph: add S-000{number} in the record" for number in FOUR]
 
     def test_nothing_is_left_uncommitted(self, threads: Threads) -> None:
         assert threads.repo.uncommitted(threads.repo.checkout) == []

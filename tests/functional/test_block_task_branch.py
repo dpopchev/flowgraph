@@ -104,7 +104,7 @@ def test_a_block_or_an_unblock_of_a_task_on_main_is_refused_naming_the_worktree_
         2,
         [f"fgraph: error: S-0001 is started: its Tasks are written in its worktree, {worktree}"],
         [],
-        "chore: start S-0001 in the record",
+        "fgraph: start S-0001 in the record",
     )
 
 
@@ -121,7 +121,7 @@ def test_a_block_in_its_worktree_is_committed_there(
 ) -> None:
     fgraph(START_TASK, worktree, repo)
     fgraph(BLOCK, worktree, repo)
-    assert repo.head(worktree).message == "chore: block T-0001 of S-0001 in the record"
+    assert repo.head(worktree).message == "fgraph: block T-0001 of S-0001 in the record"
 
 
 def test_an_unblock_of_a_task_blocked_in_its_worktree_is_written(
@@ -139,7 +139,7 @@ def test_an_unblock_in_its_worktree_is_committed_there(
     fgraph(START_TASK, worktree, repo)
     fgraph(BLOCK, worktree, repo)
     fgraph(UNBLOCK, worktree, repo)
-    assert repo.head(worktree).message == ("chore: unblock T-0001 of S-0001 in the record")
+    assert repo.head(worktree).message == ("fgraph: unblock T-0001 of S-0001 in the record")
 
 
 def test_a_block_with_the_dir_of_the_worktree_record_is_written(

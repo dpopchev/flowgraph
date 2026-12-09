@@ -83,7 +83,7 @@ class TestATermNothingNamesRemoved:
     def test_the_commit_says_what_was_removed(
         self, removed: Outcome, checkout: Path, repo: FakeGit
     ) -> None:
-        assert repo.head(checkout).message == "chore: remove term widget: gone in the record"
+        assert repo.head(checkout).message == "fgraph: remove term widget: gone in the record"
 
     def test_the_commit_holds_only_the_deletion_of_the_file_of_the_term(
         self, removed: Outcome, checkout: Path, repo: FakeGit

@@ -14,6 +14,15 @@ given = "a runner of a criterion whose When is a session, which needs a throwawa
 when = "it runs one command that names that state"
 then = "fgraph status of that record lists the named items completed and verified, fgraph knowledge lists the named open findings, and fgraph config show reads the development as named, with nothing written outside that record"
 
+[[tasks]]
+id = "T-1354"
+state = "backlog"
+title = "Add the command fgraph seed with --development -> fgraph seed DIR builds a git repository and its record, the development as named"
+description = "Changes src/flowgraph/command/seed.py (new: the Fgraph protocol, Seeding, SeedError, identified, checked, seeded, build; each step a run of fgraph in process with cwd DIR), src/flowgraph/parser/seed.py (new: seed_command with DIR and --development, the Seed alias, seed_said), src/flowgraph/parser/not_given.py (no_seed), src/flowgraph/parser/arguments.py (builds the command; (\"seed\",): seed), src/flowgraph/cli.py (a seed parameter, defaulting to no_seed, and its branch beside init and mcp; 249 lines or fewer), src/flowgraph/entry.py (wires seed with the fgraph partial, as serve_stdio is), tests/parser/seed_run.py (new helper: fgraph runs entry.main in process on real files and git; no_identity; git), tests/parser/test_seed.py (new, marker edge), tests/parser/test_help.py ((\"seed\",) in the command list), docs/reference.md (a section fgraph seed after the section fgraph init). src/flowgraph/parser/command.py is not touched. Decided by S-0238#4; drafted by drafter sonnet-s0238 on 2026-12-10."
+check = "uv run pytest -q -p no:cacheprovider -n0 tests/parser/test_seed.py tests/parser/test_help.py"
+expected_output = "fgraph seed DIR [--development on|off] on a missing or empty DIR prints one line per step, then the path, and exits 0: DIR holds a git repository on main with a record, committed under the throwaway identity or under GIT_* when set, and fgraph config show there reads development.enabled as named, on by default; a DIR that is not empty, or whose parent is missing, exits 2 and is left as it was; nothing is written beside DIR"
+created = 2026-12-09 23:07:26+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Terms of the inbox note 2026-12-08-claude-limits-met-by-subagents.md, as its sender wrote them, not added to the vocabulary: lane -- a subagent that works one work item in its worktree by absolute paths and hands back; runner -- a read-only subagent that runs the criterion of a landed work item on main for the coordinator and hands back what each run printed"

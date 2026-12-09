@@ -1,0 +1,15 @@
+id = "B-0125"
+state = "backlog"
+title = "Cut the changed files a Task names that fgraph commit leaves out of its commit without a word from one seen to none"
+description = "Reproduce first: a description where the path is followed by \" (WorkTree fields tracked_changes: Callable[[], list[str]], ...\" -- the parenthesis holding brackets and commas may be how the name is lost; the other three paths were followed by \" (\" too. The record shows T-1252 completed at 4aa121f9; git show --stat 4aa121f9 lists no commit.py."
+about = [
+    "task",
+    "check",
+]
+complexity = "medium"
+created = 2026-12-09 05:56:09+00:00
+filed_during = "U-0088"
+
+[criterion]
+observed = "On 2026-12-09 in the worktree of U-0088, T-1252's description named src/flowgraph/development/commit.py, src/flowgraph/development/no_steps.py, src/flowgraph/development/sync.py and tests/development/sync/test_sync.py, all four changed; fgraph commit made 4aa121f9 holding the last three alone and said nothing of commit.py; fgraph brief U-0088 --not-named printed [] before and after; fgraph complete T-1252 passed, its check reading the worktree where commit.py was still changed. The lane saw it only when the commit of the next Task refused the file left in the tree."
+expected = "fgraph commit puts in its commit every changed file the started Task names, or refuses naming the one it leaves out"

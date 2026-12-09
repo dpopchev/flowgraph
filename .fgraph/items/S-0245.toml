@@ -18,3 +18,12 @@ filed_during = "S-0230"
 given = "a record that holds a live standing line that governs no file and is about no term, on an item of the Backlog, and the read of S-0230"
 when = "the developer runs the read, as text or JSON, a command or a tool"
 then = "it lists that line under its kind, by its ref, and writes nothing"
+
+[[knowledge]]
+kind = "finding"
+text = "Run on 2026-12-09 by subagent sonnet-s0229 on fgraph 0.41.0 (main at be5b201d): partly met today. fgraph knowledge --unreached, text and JSON, lists the live standing line that governs no file and is about no term on a completed item (S-0003#1 of the throwaway record) and not the same kind of line on a Backlog item (S-0001#4): its help says the lines of completed or removed items. So what S-0245 still lacks is the lines of items in Backlog and in progress, and the place of this kind in the one read of F-0048. fgraph context lists such a line of a Backlog item by its ref, under its budget and among every standing line, with no JSON. Open for the developer when the form of the read is decided (S-0230#1): whether the read of F-0048 is fgraph knowledge --unreached widened to every bucket, which this kind already half lives in."
+noted = 2026-12-09 16:08:13+00:00
+mark = "open"
+about = [
+    "knowledge-line",
+]

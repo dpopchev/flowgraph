@@ -1,5 +1,5 @@
 id = "S-0248"
-state = "started"
+state = "completed"
 title = "Raise the Bugs fgraph add files that hold the steps to reproduce them and what they were seen on from none to every one"
 description = "An add with either of --steps and --seen-on left out is refused, exit 2, naming the option; both are free text, never blank, and fgraph gives seen on no default. fgraph amend takes both; the tools add_bug and amend of fgraph mcp take both; the JSON of fgraph show and of fgraph brief hold both. A Bug filed before reads as today and prints neither line. docs/domain-model.md and docs/reference.md say it. Not in it: the Bug a no at fgraph verify files by itself, which is the Story that depends on this one."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-09 12:46:47+00:00
 started = 2026-12-09 13:54:55+00:00
+completed = 2026-12-09 14:43:30+00:00
 agent = "sonnet-s0248"
+commit = "353376ed"
 
 [criterion]
 given = "a record of fgraph with no Bug"

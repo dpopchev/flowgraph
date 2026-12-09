@@ -102,3 +102,8 @@ def test_a_knowledge_line_lists_its_ref() -> None:
     assert "  finding  2026-01-01 UTC  S-0001#1  a text\n" in shown(
         KnowledgeRow("finding", NOW, "a text")
     )
+
+
+def test_a_superseded_line_lists_its_ref_then_its_successor() -> None:
+    row = KnowledgeRow("finding", NOW, "a text", superseded_by=["S-0001#2"])
+    assert "  finding  2026-01-01 UTC  S-0001#1  a text  (superseded by S-0001#2)\n" in shown(row)

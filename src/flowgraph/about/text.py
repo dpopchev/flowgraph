@@ -2,7 +2,8 @@
 
 from flowgraph.about.links import FileLinks, ItemLinks, TermLinks, Touching
 from flowgraph.across.knowledge_governed import governed_text
-from flowgraph.knowledge import line_text, utc_day
+from flowgraph.across.knowledge_list import KnowledgeEntry
+from flowgraph.knowledge import KnowledgeRow, line_ref, line_text
 
 
 def item_text(links: ItemLinks) -> str:
@@ -28,11 +29,7 @@ def item_text(links: ItemLinks) -> str:
 def term_about_text(links: TermLinks) -> str:
     """The items line and the knowledge lines of a term, each left out for none."""
     items = [f"{each.id}{_via(each.via)}" for each in links.items]
-    knowledge = [
-        f"    {line.entry.item}  {line.entry.kind}  {utc_day(line.entry.noted)}"
-        f"  {line.entry.text}{_via(line.via)}\n"
-        for line in links.knowledge
-    ]
+    knowledge = [f"    {_entry_text(line.entry)}{_via(line.via)}\n" for line in links.knowledge]
     return (
         (f"  items  {', '.join(items)}\n" if items else "")
         + ("  knowledge\n" if knowledge else "")
@@ -44,6 +41,23 @@ def file_text(links: FileLinks) -> str:
     """The lines that govern the file, then the items that touched it, or one line for none."""
     lines = governed_text(links.governed_by) + "".join(_touching(each) for each in links.touched_by)
     return lines or f"no commit of the record touched {links.path}\n"
+
+
+def _entry_text(entry: KnowledgeEntry) -> str:
+    """The line of an entry as line_text words it; a Spike decision, with no ref, lists its item."""
+    row = KnowledgeRow(
+        entry.kind,
+        entry.noted,
+        entry.text,
+        entry.about,
+        entry.governs,
+        entry.mark,
+        entry.supersedes,
+    )
+    item, _, place = entry.ref.partition("#")
+    if place:
+        return line_text(item, int(place), row)
+    return line_text(entry.item, 1, row).replace(line_ref(entry.item, 1), entry.item, 1)
 
 
 def _via(via: str) -> str:

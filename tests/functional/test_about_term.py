@@ -34,10 +34,13 @@ class TestATermWithAPartAboutWhichALineWasNoted:
         assert about.status == 0
 
     def test_about_lists_the_line_about_the_whole_unmarked(self, about: Outcome) -> None:
-        assert "S-0001  finding  2026-01-01 UTC  a thing learned about the whole\n" in about.out
+        assert (
+            "    finding  2026-01-01 UTC  S-0001#1  a thing learned about the whole  (about gate)\n"
+            in about.out
+        )
 
     def test_about_lists_the_line_about_the_part_marked_with_the_part(self, about: Outcome) -> None:
-        assert "a thing learned about the part  (via lane)\n" in about.out
+        assert "S-0001#2  a thing learned about the part  (about lane)  (via lane)\n" in about.out
 
     def test_about_lists_the_story_about_the_part_marked_with_the_part(
         self, about: Outcome

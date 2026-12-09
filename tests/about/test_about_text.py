@@ -22,7 +22,9 @@ from flowgraph.knowledge.model import KnowledgeRow
 pytestmark = pytest.mark.view
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
-ENTRY = KnowledgeEntry("S-0001", "decision", NOW, "no state", governs=["src/gate.py"])
+ENTRY = KnowledgeEntry(
+    "S-0001", "decision", NOW, "no state", governs=["src/gate.py"], mark="standing", ref="S-0001#4"
+)
 ITEM = ItemLinks(
     "S-0002",
     "a title",
@@ -40,7 +42,22 @@ TERM = TermLinks(
     [],
     [],
     [Reached("S-0001", ""), Reached("S-0002", "lane")],
-    [ReachedLine(KnowledgeEntry("S-0002", "finding", NOW, "a find"), "lane")],
+    [
+        ReachedLine(
+            KnowledgeEntry("S-0002", "finding", NOW, "a find", mark="open", ref="S-0002#3"), "lane"
+        )
+    ],
+)
+SPIKE_TERM = TermLinks(
+    "gate",
+    "a check",
+    NOW,
+    (),
+    (),
+    [],
+    [],
+    [],
+    [ReachedLine(KnowledgeEntry("S-0009", "decision", NOW, "a choice", mark="standing"), "")],
 )
 BARE_TERM = TermLinks("gate", "a check", NOW, (), (), [], [])
 FILE = FileLinks(
@@ -78,7 +95,21 @@ def test_a_term_lists_its_items_with_the_term_each_was_reached_through() -> None
 
 def test_a_term_lists_its_knowledge_lines_with_the_term_they_were_reached_through() -> None:
     assert term_about_text(TERM).endswith(
-        "    S-0002  finding  2026-01-01 UTC  a find  (via lane)\n"
+        "    finding  2026-01-01 UTC  S-0002#3  a find  (open)  (via lane)\n"
+    )
+
+
+def test_a_term_lists_a_knowledge_line_with_its_ref_and_no_lead_item() -> None:
+    assert "    finding  2026-01-01 UTC  S-0002#3  a find" in term_about_text(TERM)
+
+
+def test_a_term_lists_a_knowledge_line_with_its_mark_before_its_via() -> None:
+    assert "a find  (open)  (via lane)\n" in term_about_text(TERM)
+
+
+def test_a_term_lists_the_item_of_a_spike_decision_that_has_no_ref() -> None:
+    assert term_about_text(SPIKE_TERM) == (
+        "  knowledge\n    decision  2026-01-01 UTC  S-0009  a choice  (standing)\n"
     )
 
 
@@ -89,7 +120,7 @@ def test_a_term_with_neither_is_the_empty_text() -> None:
 def test_a_file_lists_the_lines_that_govern_it_then_the_items_that_touched_it() -> None:
     assert file_text(FILE) == (
         "Governed by\n"
-        "  decision  2026-01-01 UTC  S-0001  no state\n"
+        "  decision  2026-01-01 UTC  S-0001#4  no state  (standing)\n"
         "S-0001  -  a title\n"
         "  T-0001  abc1234  a task\n"
     )

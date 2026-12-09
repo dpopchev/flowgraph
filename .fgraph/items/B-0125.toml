@@ -25,3 +25,12 @@ kind = "finding"
 text = "Cause found by drafter sonnet-b0125 on 2026-12-09; the guess in the description is falsified. On T-1252's real description and its four changed files, files_not_named (src/flowgraph/development/named_files.py:48-57) returns [], so the text after \" (\" loses no file name. The file is held back by owned_elsewhere (src/flowgraph/development/commit_task.py:57-70, applied at :95-96). It drops, without printing anything, a changed file that another open Task's title or expected output names and that the started Task's own title and expected output do not; only T-1252's description named commit.py, while T-1272's expected output named it too. That is the rule of B-0098 (completed, verified), so the expected of B-0125 as written reverses part of B-0098. Open for the developer: remove the rule (the expected as written) or keep it and print each held file with the Task that owns it (amends the expected). In a sample clone, removing the rule failed only the 2 tests of tests/development/commit_task/test_commit_sibling_task.py; 61 passed."
 noted = 2026-12-09 08:16:08+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "The developer decided on 2026-12-09 (warn): the hold of B-0098 stays (owned_elsewhere in src/flowgraph/development/commit_task.py), and fgraph commit prints on stderr each changed file the started Task names that it leaves out, with the open Task that owns it; the expected is amended to say so. Not taken: removing the hold, which reopens B-0098 (a description that mentions another Task's file sweeps it in); a Files: list read alone from a description, a new format larger than a Bug. Tasks: one with the test and the change, one for the docs."
+noted = 2026-12-09 08:16:43+00:00
+supersedes = [
+    "B-0125#1",
+    "B-0125#2",
+]

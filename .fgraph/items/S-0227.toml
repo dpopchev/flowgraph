@@ -41,6 +41,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/about/test_about_text.py::te
 expected_output = "changed: item_text of src/flowgraph/about/text.py prints each line with line_text and the item's id; tests/about/test_about_text.py and tests/functional/test_about_item.py expect the ref and the mark (fixes B-0111)"
 created = 2026-12-09 05:08:15+00:00
 
+[[tasks]]
+id = "T-1247"
+state = "backlog"
+title = "Add the ref and mark to the Governed by text -> fgraph brief and fgraph about of a file, with and without --through, list each governing line as kind, day, ref, text and mark"
+description = "Files: src/flowgraph/across/knowledge_governed.py (governed_text), docs/quickstart.md (the `fgraph about hello.sh` example, run by tests/functional/test_quickstart.py), docs/reference.md (the three Governed by examples and the sentence on about of a file), tests/about/test_about_text.py (ENTRY gets a ref and a mark), tests/about/test_rules_text.py, tests/brief/test_text.py (GOVERNING), tests/functional/test_about_file_through.py, tests/functional/test_about_several.py (the one-id test), tests/functional/test_brief.py, tests/functional/test_brief_live.py, tests/functional/test_brief_superseded.py, tests/functional/test_governs_file.py, tests/functional/test_governs_folder.py (the LINE constant), tests/functional/test_note_governs.py. Guide: the Task 4 hunks of /tmp/claude-1000/s/775978727657/scratchpad/s0227-run/s0227.diff. Red in the drafter's clone: 21 failed, 62 passed. Out of bounds: the several-ids text (it already uses knowledge_text), the term text, every other file."
+check = "uv run pytest -q -p no:cacheprovider tests/about/test_about_text.py::test_a_file_lists_the_lines_that_govern_it_then_the_items_that_touched_it tests/about/test_rules_text.py tests/brief/test_text.py::test_the_governing_lines_are_listed_under_governed_by tests/brief/test_text.py::test_a_line_superseded_since_the_start_is_listed_right_after_governed_by tests/functional/test_about_file_through.py tests/functional/test_about_several.py tests/functional/test_brief.py::TestTheBriefAsText::test_it_lists_the_lines_that_govern_a_file_a_task_names tests/functional/test_brief_live.py tests/functional/test_brief_superseded.py tests/functional/test_governs_file.py tests/functional/test_governs_folder.py tests/functional/test_note_governs.py tests/functional/test_quickstart.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
+expected_output = "changed: governed_text of src/flowgraph/across/knowledge_governed.py prints `kind  day  REF  text  (mark)`, the item id where a line has no ref; the docs examples and the tests below expect it"
+created = 2026-12-09 05:09:05+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Unknowns of the inbox note 2026-12-07-claude-refs-in-every-knowledge-answer.md, as its sender wrote them:  - where the ref stands in the text lines of `brief` and `show`. Not decided. - which command reads a ref back: `show REF`, `about REF` without `--through`, or both. Not decided. "

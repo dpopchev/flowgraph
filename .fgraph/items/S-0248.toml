@@ -86,3 +86,12 @@ about = [
     "bug",
     "criterion",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer agreed (agree; start it with priority to qualify bugs) the six Tasks of S-0248 drafted by drafter sonnet-s0248, T-1293, T-1295, T-1296, T-1297, T-1298 and T-1299, complexity medium: the Bug with steps is its own variant Reproduced beside Defect, the Bug kind taking both; a Bug filed before stays a Defect and prints neither line; fgraph amend of one given one option alone is refused; the two refusal wordings of S-0248#2, point 3, change as drafted. S-0248 goes first in the Backlog and is started before the other items, once S-0247 has landed (S-0248#2, point 5). Points 1 and 2 of S-0248#2 stay open."
+noted = 2026-12-09 13:30:01+00:00
+about = [
+    "bug",
+    "criterion",
+]

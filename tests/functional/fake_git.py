@@ -288,6 +288,19 @@ class FakeGit:
         changed = [name for name in differs(base, self.at("main").tree) if name in differ]
         return [name for name in changed if not name.startswith(f"{inside.as_posix()}/")]
 
+    def tracked_changes(self, top: Path) -> list[str]:
+        return [name for name in self.uncommitted(top) if name in self.head(top).tree]
+
+    def merge_branch(self, top: Path, branch: str, message: str) -> list[str]:
+        ours, theirs = self.head(top), self.at(branch)
+        tree = self.merged_tree(ours, theirs, branch)
+        write_tree(top, ours.tree, tree)
+        self.commit(top, message, tree, theirs)
+        return []
+
+    def short_sha(self, top: Path, revision: str) -> str:
+        return (self.head(top) if revision == "HEAD" else self.at(revision)).sha[:7]
+
     def upstream(self, branch: str) -> tuple[str, str]:
         return ORIGIN, f"refs/heads/{branch}"
 
@@ -354,5 +367,8 @@ class FakeGit:
             first_parent_subjects=self.subjects,
             holds_in=self.holds_in,
             tracking_ref=self.tracking_ref,
-            short_sha=lambda sha: self.at(sha).sha[:7],
+            short_sha=partial(self.short_sha, top),
+            tracked_changes=partial(self.tracked_changes, top),
+            holds_branch=lambda branch: self.holds(self.worktrees[top], self.at(branch).sha),
+            merge_branch=partial(self.merge_branch, top),
         )

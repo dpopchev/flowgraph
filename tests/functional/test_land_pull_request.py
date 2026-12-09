@@ -3,21 +3,20 @@
 With `[development] merge = "pull-request"` the first `fgraph land` pushes the branch of the work
 item to the origin and names the command that opens its pull request, completing nothing; run
 again once main holds the pull request merged, it completes the work item at the commit main is
-on. Run end to end through `run` on a real git repository in a temporary directory whose origin
-is a bare repository beside it, the host played by a second clone; never a faked git, never a
-real remote. The identity of its commits comes from the environment and no git config of the
-machine is read.
+on. Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py,
+whose origin holds branches of its own and plays the host that merges the pull request; no git
+process is started (F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -32,12 +31,6 @@ ADD_TASK = [
 ]
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 DEVELOPMENT = "[development]\nenabled = true\n"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 BRANCH = "wi/S-0001-raise-the-stories-fgraph"
 LAND = ["land", "S-0001"]
 REQUESTED = (
@@ -48,87 +41,64 @@ REQUESTED = (
 )
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
-
-
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
+    """Run the command in cwd on the repository of the test, with no record made."""
+    return fgraph_on_fake(argv, cwd, repo, record=False, **UNCHECKED)
 
 
 @pytest.fixture
-def origin(tmp_path: Path) -> Path:
-    """A bare repository on main, the origin of the project."""
-    path = tmp_path / "origin.git"
-    git(tmp_path, "init", "--quiet", "--bare", "--initial-branch", "main", str(path))
-    return path
+def origin(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at project; its origin comes with ready."""
+    return FakeGit(tmp_path / "project")
 
 
-def ready(tmp_path: Path, origin: Path, delivery: str) -> Path:
+def ready(tmp_path: Path, origin: FakeGit, delivery: str) -> Path:
     """The checkout of main tracking the origin, a started Story ready to land, delivery set.
 
     The commit that turns the development on is pushed; the start of the Story, the work of its
     one Task, completed on its worktree branch, and the commit that writes the delivery table
     into the configuration are not.
     """
-    checkout = tmp_path / "project"
-    checkout.mkdir()
-    git(checkout, "init", "--quiet", "--initial-branch", "main")
+    repo = origin
+    checkout = repo.checkout
     config = checkout / ".fgraph" / "config.toml"
     config.parent.mkdir()
     config.write_text(DEVELOPMENT, encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
-    git(checkout, "remote", "add", "origin", str(origin))
-    git(checkout, "push", "--quiet", "--set-upstream", "origin", "main")
+    repo.commit_all(checkout, "chore: turn the development on")
+    repo.track("main")
     for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, checkout, record=False, **UNCHECKED)
+        fgraph(argv, checkout, repo)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree, record=False, **UNCHECKED)
+    fgraph(["start", "T-0001"], worktree, repo)
     (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
-    git(worktree, "add", "work.txt")
-    git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(
-        ["complete", "T-0001", "--commit", git(worktree, "rev-parse", "HEAD")],
-        worktree,
-        record=False,
-        **UNCHECKED,
-    )
+    done = repo.commit_all(worktree, "feat: do the work of the Task", "work.txt")
+    fgraph(["complete", "T-0001", "--commit", done], worktree, repo)
     config.write_text(f"{DEVELOPMENT}{delivery}", encoding="utf-8")
-    git(checkout, "commit", "--quiet", "--message", "chore: set the delivery", "--", str(config))
+    repo.commit_all(checkout, "chore: set the delivery", ".fgraph/config.toml")
     return checkout
 
 
 @pytest.fixture
-def checkout(tmp_path: Path, origin: Path) -> Path:
+def checkout(tmp_path: Path, origin: FakeGit) -> Path:
     """The checkout ready to land through a pull request, its main pushed to the origin."""
     path = ready(tmp_path, origin, 'merge = "pull-request"\n')
-    git(path, "push", "--quiet", "origin", "main")
+    origin.track("main")
     return path
 
 
-def branch_listed(checkout: Path) -> str:
+def branch_listed(repo: FakeGit) -> str:
     """The name of the branch of the work item as the checkout lists it, empty when it has none."""
-    return git(checkout, "branch", "--list", "--format=%(refname:short)", BRANCH)
+    return BRANCH if BRANCH in repo.heads else ""
 
 
 class TestALandingThroughAPullRequest:
     @pytest.fixture
-    def before(self, checkout: Path, origin: Path) -> tuple[str, str]:
-        return git(checkout, "rev-parse", "main"), git(origin, "rev-parse", "main")
+    def before(self, checkout: Path, origin: FakeGit) -> tuple[str, str]:
+        return origin.heads["main"], origin.remote().heads["main"]
 
     @pytest.fixture
-    def requested(self, checkout: Path, before: tuple[str, str]) -> Outcome:
-        return fgraph(LAND, checkout, record=False, **UNCHECKED)
+    def requested(self, checkout: Path, before: tuple[str, str], origin: FakeGit) -> Outcome:
+        return fgraph(LAND, checkout, origin)
 
     def test_land_pushes_the_branch_and_names_the_pull_request_to_open(
         self, requested: Outcome
@@ -136,43 +106,41 @@ class TestALandingThroughAPullRequest:
         assert requested == Outcome(0, REQUESTED, "")
 
     def test_the_origin_holds_the_branch_at_the_commit_of_the_worktree(
-        self, requested: Outcome, origin: Path, tmp_path: Path
+        self, requested: Outcome, origin: FakeGit, tmp_path: Path
     ) -> None:
-        assert git(origin, "rev-parse", BRANCH) == git(tmp_path / WORKTREE, "rev-parse", "HEAD")
+        assert origin.remote().heads[BRANCH] == origin.head(tmp_path / WORKTREE).sha
 
     # The facts of what stays where it was carry the exit status too, as those of
     # tests/functional/test_land_push.py do: a landing refused leaves them as well.
 
     def test_main_of_the_checkout_is_where_it_was_with_nothing_to_commit(
-        self, requested: Outcome, checkout: Path, before: tuple[str, str]
+        self, requested: Outcome, checkout: Path, before: tuple[str, str], origin: FakeGit
     ) -> None:
-        main = git(checkout, "rev-parse", "main")
-        assert (requested.status, main, git(checkout, "status", "--porcelain")) == (
-            0,
-            before[0],
-            "",
-        )
+        main = origin.heads["main"]
+        assert (requested.status, main, origin.uncommitted(checkout)) == (0, before[0], [])
 
     def test_main_of_the_origin_is_where_it_was(
-        self, requested: Outcome, origin: Path, before: tuple[str, str]
+        self, requested: Outcome, origin: FakeGit, before: tuple[str, str]
     ) -> None:
-        assert (requested.status, git(origin, "rev-parse", "main")) == (0, before[1])
+        assert (requested.status, origin.remote().heads["main"]) == (0, before[1])
 
-    def test_the_story_stays_in_progress(self, requested: Outcome, checkout: Path) -> None:
-        assert fgraph(["show", "S-0001"], checkout, record=False, **UNCHECKED).out.splitlines()[
-            1
-        ] == ("  bucket       in-progress")
+    def test_the_story_stays_in_progress(
+        self, requested: Outcome, checkout: Path, origin: FakeGit
+    ) -> None:
+        assert fgraph(["show", "S-0001"], checkout, origin).out.splitlines()[1] == (
+            "  bucket       in-progress"
+        )
 
     def test_the_branch_and_its_worktree_stay(
-        self, requested: Outcome, checkout: Path, tmp_path: Path
+        self, requested: Outcome, checkout: Path, tmp_path: Path, origin: FakeGit
     ) -> None:
-        stays = (branch_listed(checkout), (tmp_path / WORKTREE).is_dir())
+        stays = (branch_listed(origin), (tmp_path / WORKTREE).is_dir())
         assert (requested.status, *stays) == (0, BRANCH, True)
 
     def test_land_run_again_before_the_merge_says_the_same(
-        self, requested: Outcome, checkout: Path
+        self, requested: Outcome, checkout: Path, origin: FakeGit
     ) -> None:
-        assert fgraph(LAND, checkout, record=False, **UNCHECKED) == Outcome(0, REQUESTED, "")
+        assert fgraph(LAND, checkout, origin) == Outcome(0, REQUESTED, "")
 
 
 @dataclass(frozen=True)
@@ -185,53 +153,46 @@ class Landed:
 
 class TestALandingRunAgainOnceThePullRequestIsMerged:
     @pytest.fixture
-    def landed(self, checkout: Path, origin: Path, tmp_path: Path) -> Landed:
-        fgraph(LAND, checkout, record=False, **UNCHECKED)
-        host = tmp_path / "host"
-        git(tmp_path, "clone", "--quiet", str(origin), str(host))
-        git(
-            host,
-            "merge",
-            "--quiet",
-            "--no-ff",
-            "--message",
-            "Merge pull request",
-            f"origin/{BRANCH}",
-        )
-        git(host, "push", "--quiet", "origin", "main")
-        git(checkout, "pull", "--quiet", "--ff-only", "origin", "main")
-        at = git(checkout, "rev-parse", "--short", "HEAD")
-        return Landed(fgraph(LAND, checkout, record=False, **UNCHECKED), at)
+    def landed(self, checkout: Path, origin: FakeGit, tmp_path: Path) -> Landed:
+        fgraph(LAND, checkout, origin)
+        origin.merge_on_origin(BRANCH, "Merge pull request")
+        origin.pull(checkout)
+        at = origin.at("main").sha[:7]
+        return Landed(fgraph(LAND, checkout, origin), at)
 
     def test_land_says_the_story_is_landed_at_the_commit_main_is_on(self, landed: Landed) -> None:
         assert landed.outcome == Outcome(
             0, f"landed S-0001 at {landed.at}\nrun: an action -> another\n", ""
         )
 
-    def test_the_story_is_completed_at_that_commit(self, landed: Landed, checkout: Path) -> None:
+    def test_the_story_is_completed_at_that_commit(
+        self, landed: Landed, checkout: Path, origin: FakeGit
+    ) -> None:
         line = f"  S-0001  {landed.at}  Raise the Stories fgraph lists from 0 to 1"
-        assert line in fgraph(["status"], checkout, record=False, **UNCHECKED).out.splitlines()
+        assert line in fgraph(["status"], checkout, origin).out.splitlines()
 
     def test_main_holds_the_write_that_completes_the_story(
-        self, landed: Landed, checkout: Path
+        self, landed: Landed, checkout: Path, origin: FakeGit
     ) -> None:
-        assert git(checkout, "log", "-1", "--format=%s", "main") == (
-            "chore: complete S-0001 in the record"
-        )
+        assert origin.at("main").message == "chore: complete S-0001 in the record"
 
     def test_the_branch_and_its_worktree_are_removed(
-        self, landed: Landed, checkout: Path, tmp_path: Path
+        self, landed: Landed, checkout: Path, tmp_path: Path, origin: FakeGit
     ) -> None:
-        assert (branch_listed(checkout), (tmp_path / WORKTREE).exists()) == ("", False)
+        assert (branch_listed(origin), (tmp_path / WORKTREE).exists()) == ("", False)
 
-    def test_fgraph_made_no_merge_of_its_own(self, landed: Landed, checkout: Path) -> None:
-        assert git(checkout, "log", "--merges", "--format=%s", "main") == "Merge pull request"
+    def test_fgraph_made_no_merge_of_its_own(
+        self, landed: Landed, checkout: Path, origin: FakeGit
+    ) -> None:
+        assert [m for _, m in origin.subjects("main") if len(origin.at(_).parents) == 2] == [
+            "Merge pull request"
+        ]
 
 
 def test_a_land_through_a_pull_request_with_a_message_exits_with_two_naming_the_key(
-    checkout: Path,
+    checkout: Path, origin: FakeGit
 ) -> None:
-    outcome = fgraph([*LAND, "--message", "feat: land"], checkout, record=False, **UNCHECKED)
+    outcome = fgraph([*LAND, "--message", "feat: land"], checkout, origin)
     assert (outcome.status, outcome.err.splitlines()[-1]) == (
         2,
         "fgraph: error: S-0001 cannot land with --message:"
@@ -239,7 +200,9 @@ def test_a_land_through_a_pull_request_with_a_message_exits_with_two_naming_the_
     )
 
 
-def test_config_show_lists_the_merge_through_a_pull_request(checkout: Path) -> None:
+def test_config_show_lists_the_merge_through_a_pull_request(
+    checkout: Path, origin: FakeGit
+) -> None:
     assert 'development.merge = "pull-request"' in fgraph(
-        ["config", "show"], checkout, record=False, **UNCHECKED
+        ["config", "show"], checkout, origin
     ).out.split("\n")

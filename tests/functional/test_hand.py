@@ -1,18 +1,17 @@
 """The criterion of S-0126: a started work item is handed to an agent where its Tasks are written.
 
-Run end to end through `run` on a real git repository in a temporary directory, never a faked
-git; the identity of its commits comes from the environment and no git config is read.
+Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py; no git
+process is started (F-0047#1).
 """
 
-import subprocess
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from tests.functional.command import Effects, Outcome
-from tests.functional.command import fgraph_on_git as fgraph
-from tests.functional.command import runs_on_git as runs
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -45,18 +44,17 @@ ADD_THIRD = ["add", "story", "a third title", *CRITERION]
 TASK_OF_THIRD = [*ADD_TASK[:4], "S-0003", "--output", "T-0003.txt", *ADD_TASK[7:]]
 LAND = ["land", "S-0001", "--message", "feat: land the first Story"]
 LAND_THIRD = ["land", "S-0003", "--message", "feat: land the third Story"]
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
+def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
+    """Run the command in cwd on the repository of the test, its checks unrun."""
+    return fgraph_on_fake(argv, cwd, repo, **UNCHECKED)
+
+
+def runs(repo: FakeGit, cwd: Path, *argvs: Sequence[str]) -> None:
+    """Run each command in cwd in turn on the repository of the test."""
+    for argv in argvs:
+        fgraph(argv, cwd, repo)
 
 
 def enable_development(project: Path) -> None:
@@ -66,53 +64,41 @@ def enable_development(project: Path) -> None:
     (record / "config.toml").write_text("[development]\nenabled = true\n", encoding="utf-8")
 
 
-def finish_task(worktree: Path, task: str) -> None:
+def finish_task(repo: FakeGit, worktree: Path, task: str) -> None:
     """Start the Task in its worktree, commit a file and complete the Task at that commit."""
-    fgraph(["start", task], worktree, **UNCHECKED)
+    fgraph(["start", task], worktree, repo)
     (worktree / f"{task}.txt").write_text("the work of the Task\n", encoding="utf-8")
-    git(worktree, "add", f"{task}.txt")
-    git(worktree, "commit", "--quiet", "--message", "feat: do the work of the Task")
-    fgraph(
-        ["complete", task, "--commit", git(worktree, "rev-parse", "HEAD")], worktree, **UNCHECKED
-    )
+    done = repo.commit_all(worktree, "feat: do the work of the Task", f"{task}.txt")
+    fgraph(["complete", task, "--commit", done], worktree, repo)
 
 
-def listed(checkout: Path, item: str) -> str:
+def listed(repo: FakeGit, checkout: Path, item: str) -> str:
     """The line status prints for the item, from its id on."""
-    out = fgraph(["status"], checkout, **UNCHECKED).out
+    out = fgraph(["status"], checkout, repo).out
     return next(line.strip() for line in out.splitlines() if line.strip().startswith(item))
 
 
-def shown(checkout: Path, *words: str) -> list[str]:
+def shown(repo: FakeGit, checkout: Path, *words: str) -> list[str]:
     """The lines of show S-0003 that start with one of the words after two spaces."""
-    lines = fgraph(["show", "S-0003"], checkout, **UNCHECKED).out.splitlines()
+    lines = fgraph(["show", "S-0003"], checkout, repo).out.splitlines()
     return [line for line in lines if line.startswith(tuple(f"  {word}" for word in words))]
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at project."""
+    return FakeGit(tmp_path / "project")
 
 
 @pytest.fixture
-def repository(tmp_path: Path) -> Path:
-    """A git repository on main whose first commit holds the config.toml of the record.
+def repository(repo: FakeGit) -> Path:
+    """The checkout of main whose first commit holds the config.toml of the record.
 
     The config turns the development on.
     """
-    path = tmp_path / "project"
-    path.mkdir()
-    git(path, "init", "--quiet", "--initial-branch", "main")
-    enable_development(path)
-    git(path, "add", ".fgraph/config.toml")
-    git(path, "commit", "--quiet", "--message", "chore: turn the development on")
-    return path
+    enable_development(repo.checkout)
+    repo.commit_all(repo.checkout, "chore: turn the development on")
+    return repo.checkout
 
 
 @pytest.fixture
@@ -123,27 +109,25 @@ def worktrees(tmp_path: Path) -> tuple[Path, Path]:
 
 
 @pytest.fixture
-def started(repository: Path, tmp_path: Path) -> Path:
+def started(repository: Path, repo: FakeGit, tmp_path: Path) -> Path:
     """S-0001 started with no agent, S-0003 with sonnet-a1, S-0002 started by the landing of S-0001.
 
     S-0002 holds no agent: a landing starts it.
     """
-    runs(repository, *ADD_FEATURE_STORIES, ADD_THIRD, TASK_OF_THIRD, **UNCHECKED)
-    runs(repository, ["start", "F-0001"], ["start", "S-0003", "--agent", "sonnet-a1"], **UNCHECKED)
-    finish_task(tmp_path / "project.worktrees" / "S-0001-raise-the-stories-fgraph", "T-0001")
-    fgraph(LAND, repository, **UNCHECKED)
+    runs(repo, repository, *ADD_FEATURE_STORIES, ADD_THIRD, TASK_OF_THIRD)
+    runs(repo, repository, ["start", "F-0001"], ["start", "S-0003", "--agent", "sonnet-a1"])
+    finish_task(repo, tmp_path / "project.worktrees" / "S-0001-raise-the-stories-fgraph", "T-0001")
+    fgraph(LAND, repository, repo)
     return repository
 
 
 @pytest.fixture
-def handed(started: Path, worktrees: tuple[Path, Path]) -> tuple[Outcome, Outcome]:
+def handed(started: Path, worktrees: tuple[Path, Path], repo: FakeGit) -> tuple[Outcome, Outcome]:
     """The hand of S-0002 from main with --dir, and the hand of S-0003 in its worktree."""
     second, third = worktrees
     record = str(second / ".fgraph")
-    from_main = fgraph(
-        ["--dir", record, "hand", "S-0002", "--agent", "haiku-b1"], started, **UNCHECKED
-    )
-    in_worktree = fgraph(["hand", "S-0003", "--agent", "opus-b2"], third, **UNCHECKED)
+    from_main = fgraph(["--dir", record, "hand", "S-0002", "--agent", "haiku-b1"], started, repo)
+    in_worktree = fgraph(["hand", "S-0003", "--agent", "opus-b2"], third, repo)
     return from_main, in_worktree
 
 
@@ -164,31 +148,33 @@ class TestTwoStartedWorkItemsHanded:
         assert handed[1].out == "handed S-0003 to opus-b2\n"
 
     def test_status_lists_the_new_agent_beside_the_second_story(
-        self, handed: tuple[Outcome, Outcome], started: Path
+        self, handed: tuple[Outcome, Outcome], started: Path, repo: FakeGit
     ) -> None:
-        assert listed(started, "S-0002") == "S-0002  0/1 T  [haiku-b1]  another title"
+        assert listed(repo, started, "S-0002") == "S-0002  0/1 T  [haiku-b1]  another title"
 
     def test_status_lists_the_new_agent_beside_the_third_story(
-        self, handed: tuple[Outcome, Outcome], started: Path
+        self, handed: tuple[Outcome, Outcome], started: Path, repo: FakeGit
     ) -> None:
-        assert listed(started, "S-0003") == "S-0003  0/1 T  [opus-b2]  a third title"
+        assert listed(repo, started, "S-0003") == "S-0003  0/1 T  [opus-b2]  a third title"
 
     def test_show_lists_the_agent_the_third_story_holds_now_alone(
-        self, handed: tuple[Outcome, Outcome], started: Path
+        self, handed: tuple[Outcome, Outcome], started: Path, repo: FakeGit
     ) -> None:
-        assert shown(started, "agent") == ["  agent        opus-b2"]
+        assert shown(repo, started, "agent") == ["  agent        opus-b2"]
 
     def test_the_branch_of_the_third_story_holds_the_commit_of_the_hand(
-        self, handed: tuple[Outcome, Outcome], worktrees: tuple[Path, Path]
+        self, handed: tuple[Outcome, Outcome], worktrees: tuple[Path, Path], repo: FakeGit
     ) -> None:
-        assert git(worktrees[1], "log", "-1", "--format=%s") == (
-            "chore: hand S-0003 to opus-b2 in the record"
-        )
+        assert repo.head(worktrees[1]).message == "chore: hand S-0003 to opus-b2 in the record"
 
     def test_the_hand_on_main_is_refused_naming_the_worktree(
-        self, handed: tuple[Outcome, Outcome], started: Path, worktrees: tuple[Path, Path]
+        self,
+        handed: tuple[Outcome, Outcome],
+        started: Path,
+        worktrees: tuple[Path, Path],
+        repo: FakeGit,
     ) -> None:
-        refused = fgraph(["hand", "S-0003", "--agent", "opus-b2"], started, **UNCHECKED)
+        refused = fgraph(["hand", "S-0003", "--agent", "opus-b2"], started, repo)
         started_in = "fgraph: error: S-0003 is started: its Tasks are written in its worktree"
         expected = f"{started_in}, {worktrees[1]}"
         assert (refused.status, refused.err.splitlines()[-1]) == (2, expected)
@@ -197,16 +183,20 @@ class TestTwoStartedWorkItemsHanded:
 class TestAThirdStoryHandedThenLanded:
     @pytest.fixture
     def landed(
-        self, handed: tuple[Outcome, Outcome], started: Path, worktrees: tuple[Path, Path]
+        self,
+        handed: tuple[Outcome, Outcome],
+        started: Path,
+        worktrees: tuple[Path, Path],
+        repo: FakeGit,
     ) -> Outcome:
-        finish_task(worktrees[1], "T-0003")
-        fgraph(["sync"], worktrees[1], **UNCHECKED)
-        return fgraph(LAND_THIRD, started, **UNCHECKED)
+        finish_task(repo, worktrees[1], "T-0003")
+        fgraph(["sync"], worktrees[1], repo)
+        return fgraph(LAND_THIRD, started, repo)
 
     def test_it_is_completed_and_keeps_the_agent_it_was_handed_to(
-        self, landed: Outcome, started: Path
+        self, landed: Outcome, started: Path, repo: FakeGit
     ) -> None:
-        assert shown(started, "bucket", "agent") == [
+        assert shown(repo, started, "bucket", "agent") == [
             "  bucket       completed",
             "  agent        opus-b2",
         ]

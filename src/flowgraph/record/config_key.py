@@ -30,6 +30,9 @@ DEVELOPMENT_APPROVER = "development.approver"
 # The key that names the paths of the tests, as a refusal names it.
 DEVELOPMENT_TEST_PATHS = "development.test_paths"
 
+# The key of the command a completion runs on the files of its Task, as a refusal names it.
+DEVELOPMENT_LINT = "development.lint"
+
 # The key that turns the commits of the record off, as a refusal names it.
 GIT_COMMIT = "git.commit"
 

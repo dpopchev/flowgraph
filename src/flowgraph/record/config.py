@@ -17,6 +17,8 @@ age is said. `[development] approver` names who approves a landing: `agent` unle
 `developer`, whose landing waits for the developer (`fgraph land --approved`).
 `[development] test_paths` names the paths of the tests, separated by commas: `tests/` unless it
 names others; the red proof of a Task takes the files under them from the Task's commit.
+`[development] lint` is the command line a completion runs with the files of the Task appended;
+it has no default, so left out a completion runs none.
 `[delivery] bump` is the command line a release runs, with `{version}` put in place, before it
 tags; it has no default, so left out a release bumps nothing. `[delivery] install` is the command
 line a landing and a release end by running; it has no default either.
@@ -77,6 +79,7 @@ DEVELOPMENT_BRANCH_MAX = config_key.DEVELOPMENT_BRANCH_MAX
 DEVELOPMENT_DRIVER = config_key.DEVELOPMENT_DRIVER
 DEVELOPMENT_ENABLED = config_key.DEVELOPMENT_ENABLED
 DEVELOPMENT_GATE = config_key.DEVELOPMENT_GATE
+DEVELOPMENT_LINT = config_key.DEVELOPMENT_LINT
 DEVELOPMENT_MERGE = config_key.DEVELOPMENT_MERGE
 DEVELOPMENT_MODE = config_key.DEVELOPMENT_MODE
 DEVELOPMENT_PARALLEL = config_key.DEVELOPMENT_PARALLEL
@@ -159,6 +162,7 @@ def make_config(text: str) -> Config:
         branch_max=NO_MAX if age is None else MaxDays(int(age.removesuffix("d"))),
         approver=held.development.approver,
         test_paths=tuple(path.strip() for path in held.development.test_paths.split(",")),
+        lint=held.development.lint,
     )
     bump = held.delivery.bump
     install = held.delivery.install

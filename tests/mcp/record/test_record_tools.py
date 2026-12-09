@@ -71,6 +71,7 @@ def test_a_config_set_runs_config_set_of_the_key_and_value() -> None:
         "delivery.push",
         "delivery.bump",
         "delivery.install",
+        "development.lint",
     ],
 )
 def test_a_config_set_of_a_held_key_is_refused(key: str) -> None:
@@ -90,13 +91,16 @@ def test_a_config_set_of_development_parallel_runs_config_set() -> None:
     ]
 
 
-def test_the_held_keys_are_the_approver_the_gate_the_push_the_bump_and_the_install() -> None:
+def test_the_held_keys_are_the_approver_the_gate_the_push_the_bump_the_install_and_the_lint() -> (
+    None
+):
     assert [key.value for key in HeldKey] == [
         "development.approver",
         "development.gate",
         "delivery.push",
         "delivery.bump",
         "delivery.install",
+        "development.lint",
     ]
 
 

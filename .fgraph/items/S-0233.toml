@@ -5,6 +5,7 @@ description = "Filed on 2026-12-08 as its sender wrote it, the inbox note 2026-1
 about = [
     "term",
 ]
+complexity = "medium"
 created = 2026-12-08 08:03:41+00:00
 
 [criterion]

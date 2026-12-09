@@ -758,6 +758,11 @@ under `GIT_AUTHOR_*` and `GIT_COMMITTER_*` of the environment when they are set,
 
 - `--development on|off`: the value `development.enabled` has in the record at the end, `on` by
   default.
+- `--landed N`: the Stories `S-0001` to `S-000N`, each with one Task, built in trunk mode: the
+  Story and its Task added and started, the file `seed-k.txt` written and committed with
+  `fgraph commit`, the Task and the Story completed at that commit, and the Story verified yes.
+  At the end `development.mode` is back at its default and `development.enabled` is as
+  `--development` names; none by default.
 
 ```sh
 fgraph seed /path/to/throwaway --development off

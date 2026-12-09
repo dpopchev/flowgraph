@@ -1,8 +1,7 @@
 """The throwaway record fgraph seed builds: a git repository and its record, in the state named.
 
-Each step is a run of fgraph itself in process, with the directory as its cwd (S-0238#4). The
-build is refused before anything is written, and a build that fails midway leaves the directory as
-far as it got.
+Each step is a run of fgraph in process with the directory as its cwd (S-0238#4); a build is
+refused before anything is written, and one that fails midway leaves the directory as it got.
 """
 
 import io
@@ -22,6 +21,13 @@ THROWAWAY = {
     "GIT_COMMITTER_EMAIL": "seed@fgraph.invalid",
 }
 
+# The argument of a step that stands for the sha of the commit the last commit step made.
+LAST_COMMIT = "<last commit>"
+
+
+# Write text to a stream; what it returns is ignored.
+Out = Callable[[str], object]
+
 
 class SeedError(Exception):
     """A build refused or stopped: the message is the one line that says why."""
@@ -30,14 +36,7 @@ class SeedError(Exception):
 class Fgraph(Protocol):
     """run() of fgraph with every effect bound but its two streams."""
 
-    def __call__(
-        self,
-        argv: Sequence[str],
-        cwd: Path,
-        *,
-        write: Callable[[str], object],
-        write_error: Callable[[str], object],
-    ) -> int: ...
+    def __call__(self, argv: Sequence[str], cwd: Path, *, write: Out, write_error: Out) -> int: ...
 
 
 @dataclass(frozen=True)
@@ -46,6 +45,7 @@ class Seeding:
 
     directory: Path
     development: bool = True
+    landed: int = 0
 
 
 @dataclass(frozen=True)
@@ -60,7 +60,15 @@ class Run:
     argv: tuple[str, ...]
 
 
-Step = GitInit | Run
+@dataclass(frozen=True)
+class Write:
+    """The step that writes a file of the directory, the work of a Task."""
+
+    name: str
+    text: str
+
+
+Step = GitInit | Run | Write
 
 # What a directory holds, by name; None where there is no such directory. A file holds its name.
 Entries = Callable[[Path], list[str] | None]
@@ -68,13 +76,37 @@ Entries = Callable[[Path], list[str] | None]
 # Make the git repository on main at the directory; raises GitError when git refuses.
 InitGit = Callable[[Path], None]
 
+# Write the text to the file, the directory of it made already.
+WriteText = Callable[[Path, str], None]
+
+
+def listed(path: Path) -> list[str] | None:
+    """Adapter: the names a directory holds, None when there is none; a file holds its name."""
+    if not path.exists():
+        return None
+    return [child.name for child in path.iterdir()] if path.is_dir() else [path.name]
+
+
+def init_repository(directory: Path) -> None:
+    """Adapter: make the git repository on main at the directory, a new one.
+
+    Raises GitError naming the command when git refuses.
+    """
+    run_git(directory.parent, "init", "--quiet", "--initial-branch", "main", str(directory))
+
+
+def write_file(path: Path, text: str) -> None:
+    """Adapter: write the text to the file, as UTF-8."""
+    path.write_text(text, encoding="utf-8")
+
 
 @dataclass(frozen=True)
 class Edges:
-    """The effects of a build besides fgraph: the read of a directory and the git repository."""
+    """The effects of a build besides fgraph: the read of a directory, git and the work files."""
 
     entries: Entries
     init_git: InitGit
+    write_text: WriteText = write_file
 
 
 def checked(seeding: Seeding, entries: Entries) -> None:
@@ -101,13 +133,49 @@ def identified(environ: MutableMapping[str, str]) -> Iterator[None]:
             del environ[name]
 
 
-def build(seeding: Seeding) -> list[Step]:
-    """The steps that make the state, in order."""
+def _set(key: str, value: str) -> Run:
+    """The step that sets a key of the configuration."""
+    return Run(("config", "set", key, value))
+
+
+def landing(number: int) -> list[Step]:
+    """The steps of one Story in trunk mode: filed, worked, committed, completed, verified yes."""
+    story, task, name = f"S-{number:04d}", f"T-{number:04d}", f"seed-{number}.txt"
     return [
-        GitInit(),
-        Run(("init",)),
-        Run(("config", "set", "development.enabled", "true" if seeding.development else "false")),
+        Run(
+            (
+                *("add", "story", f"Seeded story {number}"),
+                *("--given", "a seeded record", "--when", "it is read"),
+                *("--then", "the story is landed"),
+            )
+        ),
+        Run(
+            (
+                *("add", "task", f"Write {name} -> committed", "--parent", story),
+                *("--output", name, "--check", f"test -f {name}"),
+            )
+        ),
+        Run(("start", story)),
+        Run(("start", task)),
+        Write(name, f"seeded {number}\n"),
+        Run(("commit", task, "--message", f"feat: write {name}")),
+        Run(("complete", task, "--commit", LAST_COMMIT)),
+        Run(("complete", story, "--commit", LAST_COMMIT)),
+        Run(("verify", story, "--yes", "seeded")),
     ]
+
+
+def build(seeding: Seeding) -> list[Step]:
+    """The steps that make the state, in order.
+
+    A landing runs in trunk mode with the development on, so the mode is put back and the
+    development set as named after the last one.
+    """
+    landed = [step for number in range(1, seeding.landed + 1) for step in landing(number)]
+    before = [_set("development.enabled", "true"), _set("development.mode", "trunk")]
+    after = [Run(("config", "unset", "development.mode"))] if landed else []
+    named = _set("development.enabled", "true" if seeding.development else "false")
+    return [GitInit(), Run(("init",)), *(before if landed else []), *landed, *after, named]
 
 
 def said(step: Step) -> str:
@@ -117,6 +185,8 @@ def said(step: Step) -> str:
             return "git init --initial-branch main"
         case Run(argv):
             return " ".join(("fgraph", *argv))
+        case Write(name):
+            return f"write {name}"
         case _:
             assert_never(step)
 
@@ -151,35 +221,25 @@ def seeded(
     refuses or a step fails.
     """
     checked(seeding, edges.entries)
+    directory = seeding.directory
     lines: list[str] = []
+    sha = ""
     with identified(environ):
         for step in build(seeding):
             lines.append(said(step))
             match step:
                 case GitInit():
                     try:
-                        edges.init_git(seeding.directory)
+                        edges.init_git(directory)
                     except GitError as error:
-                        raise SeedError(
-                            _stopped(said(step), str(error), seeding.directory)
-                        ) from error
+                        raise SeedError(_stopped(said(step), str(error), directory)) from error
                 case Run(argv):
-                    _ran(fgraph, argv, seeding.directory)
+                    out = _ran(
+                        fgraph, [sha if word == LAST_COMMIT else word for word in argv], directory
+                    )
+                    sha = out.split()[-1] if argv[0] == "commit" else sha
+                case Write(name, text):
+                    edges.write_text(directory / name, text)
                 case _:
                     assert_never(step)
-    return [*lines, str(seeding.directory)]
-
-
-def listed(path: Path) -> list[str] | None:
-    """Adapter: the names a directory holds, None when there is none; a file holds its name."""
-    if not path.exists():
-        return None
-    return [child.name for child in path.iterdir()] if path.is_dir() else [path.name]
-
-
-def init_repository(directory: Path) -> None:
-    """Adapter: make the git repository on main at the directory, a new one.
-
-    Raises GitError naming the command when git refuses.
-    """
-    run_git(directory.parent, "init", "--quiet", "--initial-branch", "main", str(directory))
+    return [*lines, str(directory)]

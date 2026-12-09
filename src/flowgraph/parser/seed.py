@@ -34,6 +34,14 @@ def seed_command(commands: Commands) -> argparse.ArgumentParser:
         metavar="on|off",
         help="the value development.enabled has in the record at the end; on by default",
     )
+    seed.add_argument(
+        "--landed",
+        type=int,
+        default=0,
+        metavar="N",
+        help="N Stories S-0001 to S-000N, each with one Task worked and committed in the "
+        "repository, completed and verified yes; none by default",
+    )
     return seed
 
 
@@ -46,7 +54,9 @@ def seed_said(
     usage: str,
 ) -> int:
     """Build the state the arguments name and write its lines; 2 and the refusal when it fails."""
-    seeding = Seeding(cwd / args.seed_dir, development=args.development == DEVELOPMENT_ON)
+    seeding = Seeding(
+        cwd / args.seed_dir, development=args.development == DEVELOPMENT_ON, landed=args.landed
+    )
     try:
         lines = seed(seeding)
     except SeedError as error:

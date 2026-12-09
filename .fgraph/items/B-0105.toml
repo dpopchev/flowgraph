@@ -16,3 +16,12 @@ kind = "finding"
 text = "Unknowns of the inbox note 2026-12-07-claude-fgraph-bare-repo.md, as its sender wrote them, for B-0105 and B-0106 alike: (1) cause -- whether fgraph takes the work tree from git worktree list (which names the git dir for a bare repository) or from git rev-parse --show-toplevel; not checked in the source of fgraph. (2) other commands -- whether fgraph commit and fgraph land in trunk mode have the same limit; not tried. The two Bugs may share one cause: whether they are one fix or two is decided when they are ordered."
 noted = 2026-12-07 12:05:56+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "On 2026-12-09, in place of the unknowns of the inbox note 2026-12-07-claude-fgraph-bare-repo.md: B-0106 was removed on 2026-12-07, not reproduced, so one fix or two is no longer asked and B-0105 stands alone. (1) The cause, read in the code by subagent sonnet-backlog on 2026-12-09, not run and not checked by the coordinator: fgraph scope takes the work trees from git worktree list (find_worktrees, read in src/flowgraph/brief/path_scope.py), which names the git dir of a bare repository, while fgraph brief --not-named reads git rev-parse --show-toplevel (src/flowgraph/development/git.py). Still open: (2) whether fgraph commit and fgraph land in trunk mode have the same limit; not tried."
+noted = 2026-12-09 07:33:48+00:00
+mark = "open"
+supersedes = [
+    "B-0105#1",
+]

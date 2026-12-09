@@ -29,12 +29,13 @@ commit = "93e4e30816288f1aa423aef60774b3329151207c"
 
 [[tasks]]
 id = "T-1339"
-state = "backlog"
+state = "started"
 title = "Add means to the tool amend of fgraph mcp -> the tool runs fgraph amend TERM --means=TEXT"
 description = "Changes src/flowgraph/mcp/planning.py (a field means on AmendArguments, the meaning of a term; the tool description names it), tests/mcp/planning/test_planning_tools.py (a test with means in its name: the argv above). Drafted by drafter sonnet-s0229 on 2026-12-09."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/planning/test_planning_tools.py -k means"
 expected_output = "command_of of the tool amend with id \"widget\" and means \"new\" gives the argv [\"amend\", \"widget\", \"--means=new\"]; the description of the tool names the meaning of a term"
 created = 2026-12-09 21:31:54+00:00
+started = 2026-12-09 21:53:16+00:00
 
 [[tasks]]
 id = "T-1340"

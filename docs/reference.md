@@ -2314,9 +2314,11 @@ and cut to 150 characters, as many as fit. The open questions take all that is l
 section that leaves lines out ends in its own closing line: `... N more terms: fgraph
 terms` for names, `... N more standing lines: fgraph knowledge --live --mark standing`
 for standing lines, and `... N more: fgraph knowledge --live` for the live lines it did
-not print, the open questions left out and the live lines neither open nor standing. The
+not print, the open questions left out and the live lines neither open nor standing. A
+status longer than the budget keeps every bucket header and the item lines that fit, whole and
+in order, and ends in `... N more status lines: fgraph status`. The
 whole is at most `--budget` characters, 10000 where none is given. A budget that is no
-whole number of 1 or more, or under what the status and the closing lines take, is
+whole number of 1 or more, or under the headers of the status and the closing lines, is
 refused in one line and exits 2. It writes nothing and takes no lock.
 
 ```sh
@@ -2334,7 +2336,7 @@ fgraph context --budget 0
 # fgraph: error: the budget is '0': give a whole number of 1 or more
 
 fgraph context --budget 10
-# fgraph: error: the budget of 10 characters is under the 198 the status and its closing line take: give --budget 198 or more
+# fgraph: error: the budget of 10 characters is under the 216 the status and its closing line take: give --budget 216 or more
 ```
 
 `fgraph knowledge --format json` prints the same lines as one JSON document another tool reads, each with its ref, its kind, its time, its item, its text, its mark, its terms, the files it governs and the refs it supersedes, keys sorted and null for nothing, the same bytes on two runs; the filters narrow it as they narrow the text; text stays the default; another word is refused naming both, exit 2:

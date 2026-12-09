@@ -14,6 +14,8 @@ MORE = "... {count} more: fgraph knowledge --live\n"
 # The closing lines of the term names and of the standing lines left out, and their commands.
 TERMS_MORE = "... {count} more terms: fgraph terms\n"
 STANDING_MORE = "... {count} more standing lines: fgraph knowledge --live --mark standing\n"
+# The closing line of the status: how many item lines are left out, and the command that lists them.
+STATUS_MORE = "... {count} more status lines: fgraph status\n"
 
 
 class ContextBudgetError(ValueError):
@@ -65,6 +67,41 @@ def _fit(
     return taken
 
 
+def _least_status(status: str) -> int:
+    """The least the status takes cut: every unindented line and the closing of all item lines."""
+    lines = status.splitlines(keepends=True)
+    items = sum(line[:1].isspace() for line in lines)
+    return sum(len(line) for line in lines if not line[:1].isspace()) + len(
+        _more(STATUS_MORE, items)
+    )
+
+
+def _cut_status(status: str, limit: int) -> str:
+    """The status whole where it fits the limit, else its headers and the item lines that fit.
+
+    An unindented line is a header and stays; an indented line is an item, kept whole in order
+    until one does not fit with the closing line of those left out, which ends the cut.
+    """
+    if len(status) <= limit:
+        return status
+    lines = status.splitlines(keepends=True)
+    is_item = [line[:1].isspace() for line in lines]
+    left = sum(is_item)
+    used = _least_status(status) - len(_more(STATUS_MORE, left))
+    kept: list[str] = []
+    open_ = True
+    for line, item in zip(lines, is_item, strict=True):
+        if not item:
+            kept.append(line)
+        elif open_ and used + len(line) + len(_more(STATUS_MORE, left - 1)) <= limit:
+            used += len(line)
+            left -= 1
+            kept.append(line)
+        else:
+            open_ = False
+    return "".join(kept) + _more(STATUS_MORE, left)
+
+
 def session_text(
     status: str,
     project: Sequence[str],
@@ -79,7 +116,8 @@ def session_text(
     The term names take the first room, the standing lines at most half of what then remains,
     the open lines all the rest. Each section that leaves lines out ends in its own closing line;
     the open lines' closing counts the others too. Raises ContextBudgetError when the status and
-    every closing line for all lines left out pass the budget.
+    the headers of the status and every closing line for all lines left out pass the budget.
+    A status over the budget is cut to its headers and the item lines that fit.
     """
     kinds = [
         (f"{label}: {', '.join(names)}\n", len(names))
@@ -91,12 +129,14 @@ def session_text(
     all_terms = _more(TERMS_MORE, sum(weights))
     all_standing = _more(STANDING_MORE, len(standing))
     all_open = _closing(len(questions) + others)
-    needed = len(status) + len(all_terms) + len(all_standing) + len(all_open)
+    others_out = len(all_terms) + len(all_standing) + len(all_open)
+    needed = _least_status(status) + others_out
     if needed > budget:
         raise ContextBudgetError(
             f"the budget of {budget} characters is under the {needed} the status and its "
             f"closing line take: give --budget {needed} or more"
         )
+    status = _cut_status(status, budget - others_out)
     open_reserve = len(all_open)
     standing_reserve = len(all_standing)
     n_terms = _fit(

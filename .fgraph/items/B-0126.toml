@@ -15,6 +15,8 @@ filed_during = "B-0100"
 [criterion]
 observed = "In a git repository where no commit and no line knows nothere.txt, fgraph about nothere.txt exits 2 and refuses it as a wrong id, since the single reading (src/flowgraph/about/view.py, after B-0100) takes a path git never knew as a file only when it holds a slash; fgraph about S-0001 nothere.txt reads it as a path, since the reading of several ids (src/flowgraph/about/several.py) takes any text with a slash or a dot as a path"
 expected = "fgraph about of one text and fgraph about of the same text among several ids read it the same way: both as a file, or both refused as a wrong id"
+steps = "1. in an empty directory: git init -q .; fgraph init; fgraph add story \"s one\" --given a --when b --then c\n2. fgraph about nothere.txt\n3. fgraph about nothere.txt also.txt --through\nSeen: step 2 exits 2 with \"fgraph: error: 'nothere.txt' is no Story, Upkeep, Bug, Spike or Feature id\"; step 3 exits 0 and prints \"no live standing line of the record governs or is about nothere.txt, also.txt\", then \"Not in the repository\" with nothere.txt and also.txt under it: the reading of several ids takes the dotted name as a path. By the decision B-0126#3 step 3 is the one to change.\nThe command the observed names does not show it: fgraph about S-0001 nothere.txt exits 2 with \"several ids are answered with --through: fgraph about ID... --through\", and with --through with \"S-0001 is no term of the record, and no path\", since several ids are terms and paths alone, never the id of an item."
+seen_on = "fgraph 0.41.0 (main at 762fbcae); seen again twice on 2026-12-09 by subagent sonnet-b0121; first read on 2026-12-09, filed at 0ce9f20d on 0.37.0"
 
 [[knowledge]]
 kind = "finding"

@@ -25,3 +25,13 @@ noted = 2026-12-09 07:35:33+00:00
 supersedes = [
     "Q-0008#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Evidence for its hypothesis, from B-0125 (landed on 2026-12-09 at dd6712ee), noted on the word of the developer of 2026-12-09 (all): on 2026-12-09 in the worktree of U-0088, fgraph commit of T-1252 left out a changed file the Task named (src/flowgraph/development/commit.py, held for another open Task by the rule of B-0098) and said nothing, fgraph brief U-0088 --not-named printed [] before and after, and fgraph complete T-1252 passed, its check reading the worktree where the file was still changed. Since B-0125, fgraph commit names each such file on stderr with the Task that owns it, and does not refuse. So fgraph commit and fgraph complete do not guarantee that the commit of a Task holds every changed file it names; the lane's own --not-named call did not catch this case either. The Task of Q-0008 tries this case beside the two its hypothesis names."
+noted = 2026-12-09 08:37:28+00:00
+about = [
+    "check",
+    "brief",
+    "task",
+]

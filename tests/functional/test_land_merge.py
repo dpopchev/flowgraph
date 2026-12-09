@@ -37,7 +37,7 @@ LAND = ["land", "S-0001", "--message", MESSAGE]
 LAND_UNWORDED = ["land", "S-0001"]
 BRANCH = "wi/S-0001-raise-the-stories-fgraph"
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
-RECORD_COMMIT = "chore: complete S-0001 in the record"
+RECORD_COMMIT = "fgraph: complete S-0001 in the record"
 MERGE_COMMIT = '[development]\nenabled = true\nmerge = "merge-commit"\n'
 SQUASH = '[development]\nenabled = true\nmerge = "squash"\n'
 FAST_FORWARD = '[development]\nenabled = true\nmerge = "fast-forward"\n'

@@ -17,12 +17,13 @@ expected = "a Task whose one commit edits the expected text of existing tests to
 
 [[tasks]]
 id = "T-1285"
-state = "backlog"
+state = "started"
 title = "Add the key development.test_paths -> the configuration reads, shows, sets and writes it, default \"tests/\""
 description = "Files: src/flowgraph/record/config_file.py (test_paths: str = Field(default=\"tests/\", pattern=r\"\\S\") in _DevelopmentTable, a text of comma-separated paths as watch.buckets), src/flowgraph/record/config_key.py (DEVELOPMENT_TEST_PATHS), src/flowgraph/record/config.py (re-export, build the tuple), src/flowgraph/record/layers.py (field test_paths of Development, keyword-only default), src/flowgraph/record/config_text.py (its line in PURPOSE), src/flowgraph/across/record_setting.py (a Key after DEVELOPMENT_APPROVER, Takes.TEXT), tests/record/config/test_config_test_paths.py (new), tests/across/test_show_config.py and tests/functional/test_config_command.py (their lists of every key gain the new one: seen failing in the draft on test_a_configuration_without_a_key_written_lists_every_key_at_its_default, test_a_configuration_with_every_key_written_lists_each_as_the_file_writes_it, test_show_lists_every_key_at_its_default_on_a_record_without_a_config_file), docs/reference.md (the fgraph config show lists near lines 1635 and 1720, the key table near 1748), docs/domain-model.md (the key list near line 4031). Decision B-0122 of 2026-12-09 (config-key, go-commit)."
 check = "uv run pytest -q -p no:cacheprovider tests/record/config/test_config_test_paths.py"
 expected_output = "config.development.test_paths is (\"tests/\",) by default and the comma-split of the text written; fgraph config show lists development.test_paths = \"tests/\" after development.approver; fgraph config set takes it"
 created = 2026-12-09 12:44:22+00:00
+started = 2026-12-09 12:45:06+00:00
 
 [[tasks]]
 id = "T-1286"

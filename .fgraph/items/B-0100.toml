@@ -41,12 +41,13 @@ commit = "649993e0be866abb8a2d37841289d673772a472f"
 
 [[tasks]]
 id = "T-1275"
-state = "backlog"
+state = "started"
 title = "Shorten line 44 of tests/functional/test_about_new_path.py -> ruff passes on it"
 description = "Files: tests/functional/test_about_new_path.py. T-1273 committed it at 4a1a0de with line 44 at 101 columns (E501), its check running pytest alone; make check fails at lint there, which blocked T-1274. The one-line fix is already in the worktree, uncommitted. Worked before T-1274, on the word of the developer of 2026-12-09 (lint-task). Out of bounds: every other file."
 check = "uv run ruff check tests/functional/test_about_new_path.py && uv run ruff format --check tests/functional/test_about_new_path.py"
 expected_output = "changed: the docstring of the checkout fixture of tests/functional/test_about_new_path.py fits in 100 columns; ruff check and ruff format --check pass on the file"
 created = 2026-12-09 07:15:24+00:00
+started = 2026-12-09 07:31:39+00:00
 
 [[knowledge]]
 kind = "decision"

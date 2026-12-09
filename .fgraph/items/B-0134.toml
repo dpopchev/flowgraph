@@ -106,3 +106,7 @@ task = "T-1306"
 text = "red: exit 1 (the docs held no such sentence before the edit)"
 noted = 2026-12-09 16:01:35+00:00
 task = "T-1307"
+
+[[progress]]
+text = "installed: make wheel install"
+noted = 2026-12-09 16:06:36+00:00

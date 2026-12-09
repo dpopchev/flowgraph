@@ -45,3 +45,13 @@ about = [
     "brief",
     "task",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "On 2026-12-09 the developer agreed (agree) the one Task of Q-0008 drafted by drafter sonnet-q0008 and retitled by the coordinator without its answer, complexity low, run on fgraph 0.40.0 (the developer: try on fgraph 0.40). The decision proposed by the coordinator, to be confirmed by the run of the lane: the hypothesis is false, (c) not refused and (b2) and (e) accepted, yet the lane's own brief --not-named call and red note caught no case fgraph commit and fgraph complete missed in the draft run, so a lane committing only through fgraph commit may drop both. Not taken: the drafter's decision to keep both. At the landing (b2), a commit that does not cite the Task skipping the red proof, and (e), fgraph complete accepting a sha that holds none of the work, are filed as Bugs filed during Q-0008; (a1), (a2) and (c) are not, the record folder being written by fgraph, an ignored file being no change, and (c) being decided by B-0125."
+noted = 2026-12-09 14:07:15+00:00
+about = [
+    "check",
+    "brief",
+    "task",
+]

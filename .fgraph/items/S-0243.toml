@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "S-0231"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0243 on 2026-12-09 on main at bdbb8a50 (installed fgraph 0.42.0, rebuilt by the landing): a real git repository with a started Story S-0001 and a commit a694e237 made on main after the start, fgraph mcp over stdio driven by a script, the git identity from GIT_* variables. tools/call sync in the wi/ worktree answered \"merged main into wi/S-0001-thing-works at 4865827\", no isError; git merge-base --is-ancestor a694e237 wi/S-0001-thing-works exits 0. A second call answered \"wi/S-0001-thing-works holds main already at 4865827\", the same line fgraph sync of the CLI printed there afterwards. A call on the checkout of main is isError true with \"fgraph: error: fgraph sync runs on the branch of a work item, wi/<id>-<slug>: ... is on main\", the refusal of the CLI. A first attempt without the identity failed in git (\"Committer identity unknown\") and was re-run with it."
+on = 2026-12-09 21:46:19+00:00
+
 [criterion]
 given = "a started work item whose branch lacks a commit of main"
 when = "a coordinator calls the tool sync in its worktree"

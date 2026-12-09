@@ -1,0 +1,18 @@
+id = "B-0137"
+state = "backlog"
+title = "Cut the writes of fgraph mcp refused as being written by another fgraph after a tool land moved to the background has completed from seen once to none"
+description = "Filed by the coordinator on 2026-12-09 at the verify of B-0094. Seen once; the reconnect before the shell retry means the cause is not isolated. Its Tasks are written when it is ordered."
+about = [
+    "record",
+    "mcp-server",
+    "landing",
+]
+complexity = "medium"
+created = 2026-12-09 19:59:33+00:00
+filed_during = "B-0094"
+
+[criterion]
+observed = "the tool land of fgraph mcp for B-0094 ran past 120s, was moved to the background by the client, and completed (landed at 9fb67ff5, pushed, installed; its last commit d4b0a63e). About two minutes later two calls of the tool verify on the checkout of main each answered \"fgraph: error: /home/dimitar/projects/flowgraph/.fgraph is being written by another fgraph: run the command again\"; git log of main showed no commit after d4b0a63e, so no other writer was seen. After the developer ran /mcp reconnect fgraph, uv run fgraph verify B-0094 --yes from the shell passed at once."
+expected = "once a tool land has completed and printed its result, the next write of the record through fgraph mcp is taken without the refusal, or the refusal names the process that holds the record"
+steps = "1. in a record with development on and a gate that runs over 120 s, land a completed work item with the tool land of fgraph mcp so the client moves it to the background\n2. wait for its result (landed, pushed, installed)\n3. call the tool verify on the same item\nSeen: step 3 refused twice with \"is being written by another fgraph\"; not run again before the reconnect, so whether the lock was held by the fgraph mcp process or was a short overlap is not told apart."
+seen_on = "fgraph 0.41.x installed by the landing of B-0094 on 2026-12-09, main at d4b0a63e; seen once"

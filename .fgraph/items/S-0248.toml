@@ -22,3 +22,13 @@ about = [
     "bug",
     "criterion",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "From the draft of drafter sonnet-s0248 of 2026-12-09, six Tasks tried in a plain clone, not yet agreed by the developer: (1) not proven on every commit of the clone: the whole suite was run on the commits of its Tasks 1, 4 and 6 (7861, 7876 and 7881 passed) and on parts alone for its Tasks 2, 3 and 5, so a lane may meet a test the draft does not name. (2) The drafter says the functional harness gives the message of an argparse refusal in neither out nor err, so the functional test of an add with an option left out asserts exit 2 alone and the name of the option is asserted in tests/parser alone; not checked by the coordinator, and filed as a Bug if it is seen again. (3) A wording changes that the criterion does not ask: the refusal of --given on a Bug filed with steps reads \"it states what is observed and expected, its steps and what it was seen on\", and the refusal of --observed on a Story lists observed, expected, steps or seen_on. (4) Refused by the coordinator in the first draft, on rules/python.md of ~/.claude, Modeling: the Bug with steps as a subclass of Defect; it is its own variant, the Bug kind taking both, no subclass of a variant being found in the source by the drafter. (5) S-0248 shares tests/functional/test_add_finding_branch.py with T-1289 of S-0247, in progress on 2026-12-09, so it starts once S-0247 has landed; docs/reference.md and docs/domain-model.md are shared too, as documents."
+noted = 2026-12-09 13:27:31+00:00
+mark = "open"
+about = [
+    "bug",
+    "criterion",
+]

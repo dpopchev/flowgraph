@@ -72,5 +72,5 @@ def test_about_the_governed_path_lists_the_line_first_with_the_id_of_the_story()
     stored(ADD_STORY, saved)
     stored(NOTE, saved)
     assert stored(["about", "src/model.py"], saved).out == (
-        "Governed by\n  decision  2026-01-01 UTC  S-0001  keep it flat\n"
+        "Governed by\n  decision  2026-01-01 UTC  S-0001#1  keep it flat\n"
     )

@@ -89,7 +89,7 @@ def test_the_lines_of_the_work_item_follow_the_knowledge_lines() -> None:
     knowledge = [KnowledgeRow("finding", ON, "a fact")]
     text = show_text(detail(progress=noted(), knowledge=knowledge))
     assert text.endswith(
-        "Knowledge (1)\n  finding  2026-01-02 UTC  a fact\n"
+        "Knowledge (1)\n  finding  2026-01-02 UTC  S-0001#1  a fact\n"
         "Progress (1)\n  2026-01-02 UTC  the parser is read\n"
     )
 

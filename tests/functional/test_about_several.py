@@ -222,9 +222,9 @@ def test_a_path_outside_the_repository_is_named_in_the_refusal(tmp_path: Path) -
 def test_one_id_through_gives_the_answer_it_gave_open_line_included(record: Path) -> None:
     assert fgraph([*THROUGH, "src/gate.py"], record).out == (
         "Governed by\n"
-        "  finding  2026-01-01 UTC  S-0001  the gate may hold a lock\n"
-        "  decision  2026-01-01 UTC  S-0001  the gate holds no state\n"
-        "  decision  2026-01-01 UTC  S-0001  the sources hold no state\n"
+        "  finding  2026-01-01 UTC  S-0001#3  the gate may hold a lock  (open)\n"
+        "  decision  2026-01-01 UTC  S-0001#2  the gate holds no state  (standing)\n"
+        "  decision  2026-01-01 UTC  S-0001#1  the sources hold no state  (standing)\n"
         "Terms\n"
         "  gate  a check before a landing  (S-0001#3 about gate)\n"
         "  lane  a path of work at one time  (gate part of lane)\n"

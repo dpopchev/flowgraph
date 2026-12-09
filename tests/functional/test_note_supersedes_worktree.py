@@ -32,7 +32,7 @@ ADD_TASK = [
 ]
 WORKTREE = Path("project.worktrees") / "S-0002-raise-the-stories-fgraph"
 SUPERSEDE = ["note", "S-0002", "--decision", "keep one file per item", "--supersedes", "S-0001#1"]
-SUPERSEDED = "  decision  2026-01-01 UTC  keep one store  (superseded by S-0002#1)\n"
+SUPERSEDED = "  decision  2026-01-01 UTC  S-0001#1  keep one store  (superseded by S-0002#1)\n"
 IDENTITY = {
     "GIT_AUTHOR_NAME": "a developer",
     "GIT_AUTHOR_EMAIL": "developer@example.com",

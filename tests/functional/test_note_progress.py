@@ -162,4 +162,4 @@ def test_a_finding_on_a_task_stays_refused(record: Path) -> None:
 
 def test_a_finding_on_the_work_item_is_still_listed_under_knowledge(record: Path) -> None:
     outcome = runs(record, ["note", "S-0001", "--finding", "x"], ["show", "S-0001"])
-    assert outcome.out.endswith("Knowledge (1)\n  finding  2026-01-01 UTC  x\n")
+    assert outcome.out.endswith("Knowledge (1)\n  finding  2026-01-01 UTC  S-0001#1  x\n")

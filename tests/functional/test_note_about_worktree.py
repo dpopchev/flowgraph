@@ -88,7 +88,9 @@ class TestALineNotedOnTheBranchAboutATermAddedOnMainAfterIt:
         self, noted: Outcome, tmp_path: Path
     ) -> None:
         shown = fgraph(["show", "S-0001"], tmp_path / WORKTREE)
-        assert "  finding  2026-01-01 UTC  a lane is one item  (about lane)\n" in shown.out
+        assert (
+            "  finding  2026-01-01 UTC  S-0001#1  a lane is one item  (about lane)\n" in shown.out
+        )
 
 
 def test_a_term_that_main_holds_none_of_is_refused_on_the_branch(

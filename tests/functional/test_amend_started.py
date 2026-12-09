@@ -37,7 +37,7 @@ IN_BACKLOG = (
 BACKLOG_ALONE = (
     "{} is started: its complexity, its parent and what it depends on are amended in Backlog alone"
 )
-KNOWLEDGE = f"Knowledge (1)\n  deviation  2026-01-01 UTC  {D}\n"
+KNOWLEDGE = "Knowledge (1)\n  deviation  2026-01-01 UTC  {}  " + D + "\n"
 AMEND_STORY = ["amend", "S-0001"]
 AMEND_THEN = [*AMEND_STORY, "--then", "a new state"]
 AMEND_FEATURE = ["amend", "F-0001"]
@@ -70,7 +70,7 @@ class TestAStartedStoryAmendedWithItsDeviation:
         ]
 
     def test_show_ends_with_the_deviation(self, amended: Outcome, tmp_path: Path) -> None:
-        assert fgraph(["show", "S-0001"], tmp_path).out.endswith(KNOWLEDGE)
+        assert fgraph(["show", "S-0001"], tmp_path).out.endswith(KNOWLEDGE.format("S-0001#1"))
 
 
 @pytest.mark.parametrize(
@@ -156,7 +156,7 @@ class TestAStartedFeatureAmendedWithItsDeviation:
         assert shown[:2] == ["F-0001  another title", "  bucket       in-progress"]
 
     def test_show_ends_with_the_deviation(self, amended: Outcome, tmp_path: Path) -> None:
-        assert fgraph(["show", "F-0001"], tmp_path).out.endswith(KNOWLEDGE)
+        assert fgraph(["show", "F-0001"], tmp_path).out.endswith(KNOWLEDGE.format("F-0001#1"))
 
 
 def test_the_criteria_given_replace_those_of_a_started_feature(tmp_path: Path) -> None:

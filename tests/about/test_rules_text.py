@@ -20,7 +20,7 @@ LANE = RuleTerm("lane", "a path of work at one time", "part of", "gate")
 FULL = Rules("src/gate.py", (LINE,), (GATE, LANE))
 TEXT = (
     "Governed by\n"
-    "  decision  2026-01-01 UTC  S-0001  the gate holds no state\n"
+    "  decision  2026-01-01 UTC  S-0001#2  the gate holds no state\n"
     "Terms\n"
     "  gate  a check before a landing  (S-0001#2 about gate)\n"
     "  lane  a path of work at one time  (gate part of lane)\n"

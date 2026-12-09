@@ -1098,7 +1098,7 @@ so the brief of a work item that has none of them is exactly the text of `show`:
   branch with a worktree, else the first branch alone; none for a record outside a git work tree
   or one git ignores.
 - `Feature`: its id, its bucket, its title, its description and its knowledge lines.
-- `Governed by`: every live knowledge line of the record that governs a path one of the Tasks
+- `Governed by`: (each line printed as `kind  day  ref  text`, then its mark; a Spike decision has no ref and prints its item) every live knowledge line of the record that governs a path one of the Tasks
   of the work item names, last noted first; a line a later line supersedes is left out (S-0162),
   by `live_entries`, the rule of `fgraph knowledge --live`, where `fgraph about` of a file lists
   every one.
@@ -1127,8 +1127,8 @@ holds nothing is `[]`, so two runs on one record print the same bytes. The keys 
 `branch`, `bucket`, `complexity`, `criterion` (`answer`, `decision`, `expected`, `given`,
 `hypothesis`, `observed`, `then`, `when`), `depends_on` (each with `id` and `bucket`),
 `description`, `feature` (`id`, `title`, `bucket`, `description`, `knowledge`, or `null`),
-`governed_by` (each with `item`, `kind`, `noted`, `text`, `about`, `governs`), `id`, `kind`,
-`knowledge`, `state`, `tasks` (each with `id`, `title`, `state`, `expected_output`, `check`,
+`governed_by` (each with `item`, `kind`, `noted`, `text`, `about`, `governs`, `mark`, `ref`,
+`supersedes`), `id`, `kind`, `knowledge` (each line with the same keys but `item`), `state`, `tasks` (each with `id`, `title`, `state`, `expected_output`, `check`,
 `description`, `commit`, `reason`, `waiting_on`), `terms` (each with `name` and `meaning`),
 `title`, `waits_for` -- the ids of `depends_on` whose bucket is not Completed -- and
 `worktree`. `noted` is the full ISO time. A format that is neither `text` nor `json` is refused

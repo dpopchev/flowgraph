@@ -3,14 +3,7 @@
 from collections.abc import Iterable, Sequence
 
 from flowgraph.feature import CriterionRow, FeatureDetail, criteria_rows
-from flowgraph.knowledge import (
-    KnowledgeRow,
-    about_text,
-    governs_text,
-    mark_text,
-    superseded_text,
-    utc_day,
-)
+from flowgraph.knowledge import KnowledgeRow, line_text, superseded_text, utc_day
 from flowgraph.status.buckets import BUCKETS
 from flowgraph.status.show_task import task_rows
 from flowgraph.story import StoryDetail, StoryRow
@@ -18,8 +11,8 @@ from flowgraph.upkeep import UpkeepDetail, UpkeepRow
 from flowgraph.work_item import ProgressRow
 
 
-def _knowledge_lines(knowledge: Sequence[KnowledgeRow]) -> list[str]:
-    """The knowledge lines under their heading, each with its kind, its date and its text.
+def _knowledge_lines(item: str, knowledge: Sequence[KnowledgeRow]) -> list[str]:
+    """The knowledge lines of the item under their heading, each with its kind, date, ref, text.
 
     A line lists its mark, when it has one, before its terms; a superseded line ends with the
     refs of the lines that supersede it.
@@ -31,10 +24,8 @@ def _knowledge_lines(knowledge: Sequence[KnowledgeRow]) -> list[str]:
     return [
         f"Knowledge ({len(knowledge)})\n",
         *(
-            f"  {line.kind}  {utc_day(line.noted)}  {line.text}{mark_text(line.mark)}"
-            f"{about_text(line.about)}{governs_text(line.governs)}"
-            f"{superseded_text(line.superseded_by)}\n"
-            for line in knowledge
+            f"  {line_text(item, place, line)}{superseded_text(line.superseded_by)}\n"
+            for place, line in enumerate(knowledge, 1)
         ),
     ]
 
@@ -99,7 +90,7 @@ def feature_text(detail: FeatureDetail, rows: Iterable[StoryRow | UpkeepRow], bu
     for row in listed:
         held_in = next(name for name, states in BUCKETS if row.state in states)
         lines.append(f"  {row.id}  {row.title}  {held_in}\n")
-    return "".join([*lines, *_knowledge_lines(detail.knowledge)])
+    return "".join([*lines, *_knowledge_lines(detail.id, detail.knowledge)])
 
 
 def show_text(detail: StoryDetail | UpkeepDetail) -> str:
@@ -117,8 +108,9 @@ def show_text(detail: StoryDetail | UpkeepDetail) -> str:
     Task only once it has left Backlog. A blocked work item or Task is listed in InProgress as
     blocked, with its reason and what it waits on; a removed Task in Removed with its reason.
     The knowledge lines follow, in the order
-    noted, each with its kind, its date and its text, then the terms it is about; a superseded
-    line ends with the refs of the lines that supersede it; there is no heading without one.
+    noted, each with its kind, its date, its ref and its text, then its mark and the terms it is
+    about; a superseded line ends with the refs of the lines that supersede it; there is no
+    heading without one.
     The progress lines of a Task follow its description, those of the work item follow the
     knowledge lines under Progress (n), each with its day and its text, in the order noted;
     there is no heading without one.
@@ -190,4 +182,6 @@ def show_text(detail: StoryDetail | UpkeepDetail) -> str:
         lines.extend(
             f"    {label:<17}{value}\n" for label, value in task_rows(task, detail.progress)
         )
-    return "".join([*lines, *_knowledge_lines(detail.knowledge), *_progress_lines(detail.progress)])
+    return "".join(
+        [*lines, *_knowledge_lines(detail.id, detail.knowledge), *_progress_lines(detail.progress)]
+    )

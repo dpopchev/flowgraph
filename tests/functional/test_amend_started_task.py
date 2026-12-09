@@ -37,7 +37,7 @@ UNDER = [
 COMPLETED = [*STARTED, ["complete", "T-0001", "--commit", "abc1234"]]
 D = "the description names one more file"
 AMEND = ["amend", "T-0001", "--description", "a new how", "--deviation", D]
-KNOWLEDGE = f"Knowledge (1)\n  deviation  2026-01-01 UTC  {D}\n"
+KNOWLEDGE = f"Knowledge (1)\n  deviation  2026-01-01 UTC  S-0001#1  {D}\n"
 
 CONFIGURED: Effects = {"load_config": read_config, "run_check": lambda command, directory: 0}
 

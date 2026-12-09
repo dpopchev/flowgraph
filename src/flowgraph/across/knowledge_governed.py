@@ -11,7 +11,7 @@ from pathlib import Path
 from flowgraph.across.knowledge_list import KnowledgeEntry, collected, newest_first
 from flowgraph.criterion import said
 from flowgraph.development.commit import OpenGit, WorkTree
-from flowgraph.knowledge import utc_day
+from flowgraph.knowledge import mark_text, utc_day
 from flowgraph.store.store import Store
 
 
@@ -69,12 +69,14 @@ def governing(text: str, directory: Path, store: Store, open_git: OpenGit) -> li
 
 
 def governed_text(entries: Sequence[KnowledgeEntry]) -> str:
-    """The lines under their heading, Governed by, each with its kind, day, item and text.
+    """The lines under their heading, Governed by, each with its kind, day, ref and text, then mark.
 
-    Empty for none.
+    A line with no ref, the decision of a Spike, lists its item. Empty for none.
     """
     if not entries:
         return ""
     return "Governed by\n" + "".join(
-        f"  {entry.kind}  {utc_day(entry.noted)}  {entry.item}  {entry.text}\n" for entry in entries
+        f"  {entry.kind}  {utc_day(entry.noted)}  {entry.ref or entry.item}  {entry.text}"
+        f"{mark_text(entry.mark)}\n"
+        for entry in entries
     )

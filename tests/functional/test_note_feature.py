@@ -24,5 +24,5 @@ def test_a_decision_noted_on_a_feature_is_listed_under_knowledge_by_show(tmp_pat
     fgraph(ADD_FEATURE, tmp_path)
     fgraph(NOTE, tmp_path)
     assert fgraph(["show", "F-0001"], tmp_path).out.endswith(
-        "Work items (0)\nKnowledge (1)\n  decision  2026-01-01 UTC  keep one store\n"
+        "Work items (0)\nKnowledge (1)\n  decision  2026-01-01 UTC  F-0001#1  keep one store\n"
     )

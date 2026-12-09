@@ -18,75 +18,121 @@ then = "the line is listed with its ref, as S-0001#1, and its mark"
 
 [[tasks]]
 id = "T-1244"
-state = "backlog"
+state = "completed"
 title = "Add line_text to src/flowgraph/knowledge/line_text.py -> line_text(item, place, row) returns kind, day, ref and text, then mark, about and governs"
 description = "Files: src/flowgraph/knowledge/line_text.py (new), src/flowgraph/knowledge/__init__.py (the import and its place in __all__, sorted), tests/knowledge/test_line_text.py (new; marker view, one assert per test). Reuse utc_day, line_ref, mark_text, about_text and governs_text; no end-of-line. The drafted diff of every Task of S-0227 is /tmp/claude-1000/s/775978727657/scratchpad/s0227-run/s0227.diff (Tasks 1-6 and 8) and /tmp/claude-1000/s/775978727657/scratchpad/s0227-run/task7.diff (Task 7): a guide, not a patch to apply blind. Red in the drafter's clone: ImportError, 2 failed. Out of bounds: src/flowgraph/knowledge/model.py (245 of 250 lines) and every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/knowledge/test_line_text.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "created: src/flowgraph/knowledge/line_text.py with line_text(item, place, row) returning `kind  day  REF  text  (mark)  (about ..)  (governs ..)` with no end-of-line, exported from src/flowgraph/knowledge/__init__.py; tests/knowledge/test_line_text.py proves it"
 created = 2026-12-09 05:06:47+00:00
+started = 2026-12-09 05:13:38+00:00
+completed = 2026-12-09 05:22:41+00:00
+commit = "c350a54beec36b924b1394b4ab7a4c7c1b7cc11c"
 
 [[tasks]]
 id = "T-1245"
-state = "backlog"
+state = "removed"
 title = "Add the ref to the knowledge lines of the text of fgraph show -> each line reads kind, day, ref, text, then mark, about, governs and superseded by"
 description = "Files: src/flowgraph/status/show.py (_knowledge_lines(item, knowledge) uses line_text then superseded_text; the docstring of show_text); the expected text (the ref inserted after the day) of tests/status/test_show_knowledge.py, tests/status/test_show_progress.py, tests/functional/test_amend_started.py (the KNOWLEDGE constant becomes a template filled with S-0001#1 and F-0001#1), tests/functional/test_amend_started_task.py, tests/functional/test_dates_utc.py, tests/functional/test_note_about_worktree.py, tests/functional/test_note_feature.py, tests/functional/test_note_finding.py, tests/functional/test_note_kinds.py, tests/functional/test_note_mark.py, tests/functional/test_note_progress.py, tests/functional/test_note_progress_mark.py, tests/functional/test_note_supersedes.py (the constant FIRST_SUPERSEDED), tests/functional/test_note_supersedes_worktree.py, tests/functional/test_about_items.py, tests/functional/test_governs_file.py (the show test alone). The brief's own lines follow, through show_text. Guide: the Task 2 hunks of /tmp/claude-1000/s/775978727657/scratchpad/s0227-run/s0227.diff. Red on main: 41 failed, 107 passed. Out of bounds: every other file."
 check = "uv run pytest -q -p no:cacheprovider tests/status/test_show_knowledge.py tests/status/test_show_progress.py tests/functional/test_amend_started.py tests/functional/test_amend_started_task.py tests/functional/test_dates_utc.py tests/functional/test_note_about_worktree.py tests/functional/test_note_feature.py tests/functional/test_note_finding.py tests/functional/test_note_kinds.py tests/functional/test_note_mark.py tests/functional/test_note_progress.py tests/functional/test_note_progress_mark.py tests/functional/test_note_supersedes.py tests/functional/test_note_supersedes_worktree.py tests/functional/test_about_items.py \"tests/functional/test_governs_file.py::TestAFileGovernedFromADirectoryBelowTheTop::test_show_lists_the_line_with_the_path_from_the_top\" && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "changed: src/flowgraph/status/show.py builds each knowledge line with line_text then superseded_text, and the expected text of the tests below holds the ref after the day"
 created = 2026-12-09 05:07:39+00:00
+removed = 2026-12-09 05:38:25+00:00
+reason = "On 2026-12-09 the developer picked replace: its check passed before any work, so fgraph complete refused it (B-0122), and a blocked Task's check cannot be amended; its work stays at 5d74381a and a replacement Task names a new test in its check."
 
 [[tasks]]
 id = "T-1246"
-state = "backlog"
+state = "completed"
 title = "Add the ref and mark to the text of fgraph about of an item -> each line under its heading is printed by line_text"
 description = "Files: src/flowgraph/about/text.py (item_text uses line_text with links.id), tests/about/test_about_text.py (the ITEM fixture gets mark standing; the expected text of test_an_item_is_its_id_and_title_then_each_heading_that_holds_a_line), tests/functional/test_about_item.py. Guide: the Task 3 hunks of /tmp/claude-1000/s/775978727657/scratchpad/s0227-run/s0227.diff. Red in the drafter's clone: 2 failed, 4 passed. Out of bounds: the term text and the file text of src/flowgraph/about/text.py (later Tasks), every other file."
-check = "uv run pytest -q -p no:cacheprovider tests/about/test_about_text.py::test_an_item_is_its_id_and_title_then_each_heading_that_holds_a_line tests/functional/test_about_item.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
+check = "uv run pytest -q -p no:cacheprovider tests/about/test_about_text.py::test_an_item_lists_a_line_with_its_ref_and_mark && uv run pytest -q -p no:cacheprovider tests/about/test_about_text.py::test_an_item_is_its_id_and_title_then_each_heading_that_holds_a_line tests/functional/test_about_item.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "changed: item_text of src/flowgraph/about/text.py prints each line with line_text and the item's id; tests/about/test_about_text.py and tests/functional/test_about_item.py expect the ref and the mark (fixes B-0111)"
 created = 2026-12-09 05:08:15+00:00
+started = 2026-12-09 06:04:03+00:00
+completed = 2026-12-09 06:08:08+00:00
+commit = "b2b156e6fa9f56d89558c4e1662f0585d7f13e9a"
 
 [[tasks]]
 id = "T-1247"
-state = "backlog"
+state = "completed"
 title = "Add the ref and mark to the Governed by text -> fgraph brief and fgraph about of a file, with and without --through, list each governing line as kind, day, ref, text and mark"
 description = "Files: src/flowgraph/across/knowledge_governed.py (governed_text), docs/quickstart.md (the `fgraph about hello.sh` example, run by tests/functional/test_quickstart.py), docs/reference.md (the three Governed by examples and the sentence on about of a file), tests/about/test_about_text.py (ENTRY gets a ref and a mark), tests/about/test_rules_text.py, tests/brief/test_text.py (GOVERNING), tests/functional/test_about_file_through.py, tests/functional/test_about_several.py (the one-id test), tests/functional/test_brief.py, tests/functional/test_brief_live.py, tests/functional/test_brief_superseded.py, tests/functional/test_governs_file.py, tests/functional/test_governs_folder.py (the LINE constant), tests/functional/test_note_governs.py. Guide: the Task 4 hunks of /tmp/claude-1000/s/775978727657/scratchpad/s0227-run/s0227.diff. Red in the drafter's clone: 21 failed, 62 passed. Out of bounds: the several-ids text (it already uses knowledge_text), the term text, every other file."
-check = "uv run pytest -q -p no:cacheprovider tests/about/test_about_text.py::test_a_file_lists_the_lines_that_govern_it_then_the_items_that_touched_it tests/about/test_rules_text.py tests/brief/test_text.py::test_the_governing_lines_are_listed_under_governed_by tests/brief/test_text.py::test_a_line_superseded_since_the_start_is_listed_right_after_governed_by tests/functional/test_about_file_through.py tests/functional/test_about_several.py tests/functional/test_brief.py::TestTheBriefAsText::test_it_lists_the_lines_that_govern_a_file_a_task_names tests/functional/test_brief_live.py tests/functional/test_brief_superseded.py tests/functional/test_governs_file.py tests/functional/test_governs_folder.py tests/functional/test_note_governs.py tests/functional/test_quickstart.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
+check = "uv run pytest -q -p no:cacheprovider tests/brief/test_text.py::test_a_governing_line_lists_its_ref_and_mark && uv run pytest -q -p no:cacheprovider tests/about/test_about_text.py::test_a_file_lists_the_lines_that_govern_it_then_the_items_that_touched_it tests/about/test_rules_text.py tests/brief/test_text.py::test_the_governing_lines_are_listed_under_governed_by tests/brief/test_text.py::test_a_line_superseded_since_the_start_is_listed_right_after_governed_by tests/functional/test_about_file_through.py tests/functional/test_about_several.py tests/functional/test_brief.py::TestTheBriefAsText::test_it_lists_the_lines_that_govern_a_file_a_task_names tests/functional/test_brief_live.py tests/functional/test_brief_superseded.py tests/functional/test_governs_file.py tests/functional/test_governs_folder.py tests/functional/test_note_governs.py tests/functional/test_quickstart.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "changed: governed_text of src/flowgraph/across/knowledge_governed.py prints `kind  day  REF  text  (mark)`, the item id where a line has no ref; the docs examples and the tests below expect it"
 created = 2026-12-09 05:09:05+00:00
+started = 2026-12-09 06:08:20+00:00
+completed = 2026-12-09 06:20:29+00:00
+commit = "7bd567a8c2c32fbf31ef2a27d340ea2cdc7895b7"
 
 [[tasks]]
 id = "T-1248"
-state = "backlog"
+state = "completed"
 title = "Add the ref and mark to the Feature lines of the text of fgraph brief -> each knowledge line of the Feature is printed by line_text"
 description = "Files: src/flowgraph/brief/text.py, tests/brief/test_text.py (the FEATURE row gets mark standing; the expected text of test_the_feature_lists_its_id_bucket_title_description_and_knowledge), tests/functional/test_brief.py (test_it_lists_the_knowledge_of_the_feature). Guide: the Task 5 hunks of /tmp/claude-1000/s/775978727657/scratchpad/s0227-run/s0227.diff. Red in the drafter's clone: 2 failed. Out of bounds: superseded_by of a Feature line (B-0121), every other file."
-check = "uv run pytest -q -p no:cacheprovider tests/brief/test_text.py::test_the_feature_lists_its_id_bucket_title_description_and_knowledge tests/functional/test_brief.py::TestTheBriefAsText::test_it_lists_the_knowledge_of_the_feature && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
+check = "uv run pytest -q -p no:cacheprovider tests/brief/test_text.py::test_a_feature_line_lists_its_ref_and_mark && uv run pytest -q -p no:cacheprovider tests/brief/test_text.py::test_the_feature_lists_its_id_bucket_title_description_and_knowledge tests/functional/test_brief.py::TestTheBriefAsText::test_it_lists_the_knowledge_of_the_feature && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "changed: src/flowgraph/brief/text.py prints the Feature's knowledge lines with line_text; tests/brief/test_text.py and tests/functional/test_brief.py expect the ref and the mark"
 created = 2026-12-09 05:09:52+00:00
+started = 2026-12-09 06:20:39+00:00
+completed = 2026-12-09 06:32:14+00:00
+commit = "92030cc25e4f52d47a240313254cc55937223ba5"
 
 [[tasks]]
 id = "T-1249"
-state = "backlog"
+state = "completed"
 title = "Add mark and supersedes to the lines of the JSON of fgraph brief -> each own, Feature and governing line holds the seven keys of knowledge_fields"
 description = "Files: src/flowgraph/brief/document.py (_line returns knowledge_fields(row)), tests/brief/test_document.py (edit test_the_feature_holds_its_parts_and_its_knowledge and test_a_line_that_governs_holds_its_item_kind_day_text_terms_and_files; add test_a_knowledge_line_of_the_brief_holds_its_mark and test_a_line_that_governs_holds_its_mark, one assert each). Existing JSON keys stay; keys are only added. Guide: the Task 6 hunks of /tmp/claude-1000/s/775978727657/scratchpad/s0227-run/s0227.diff. Red in the drafter's clone: 4 failed, 29 passed. Out of bounds: superseded_by (B-0121), the text, every other file."
-check = "uv run pytest -q -p no:cacheprovider tests/brief/test_document.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
+check = "uv run pytest -q -p no:cacheprovider tests/brief/test_document.py::test_a_knowledge_line_of_the_brief_holds_its_mark tests/brief/test_document.py::test_a_line_that_governs_holds_its_mark && uv run pytest -q -p no:cacheprovider tests/brief/test_document.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "changed: _line of src/flowgraph/brief/document.py returns knowledge_fields(row); tests/brief/test_document.py proves the mark of an own line and of a governing line, existing keys kept"
 created = 2026-12-09 05:10:31+00:00
+started = 2026-12-09 06:32:18+00:00
+completed = 2026-12-09 06:34:50+00:00
+commit = "5a31bf052adf2473b5389c75de62d3f007131201"
 
 [[tasks]]
 id = "T-1250"
-state = "backlog"
+state = "completed"
 title = "Add the ref and mark to the text of fgraph about of a term -> each knowledge line is printed by line_text, then its via"
 description = "Files: src/flowgraph/about/text.py (term_about_text builds each line with a private helper from the entry's ref through line_text), tests/about/test_about_text.py (the TERM fixture's ReachedLine gets mark open and ref S-0002#3; a SPIKE_TERM fixture with a Spike decision and no ref; the expected text of test_a_term_lists_its_knowledge_lines_with_the_term_they_were_reached_through; new tests test_a_term_lists_a_knowledge_line_with_its_ref_and_no_lead_item, test_a_term_lists_a_knowledge_line_with_its_mark_before_its_via, test_a_term_lists_the_item_of_a_spike_decision_that_has_no_ref, one assert each), tests/functional/test_about_term.py (test_about_lists_the_line_about_the_whole_unmarked and test_about_lists_the_line_about_the_part_marked_with_the_part). Guide: /tmp/claude-1000/s/775978727657/scratchpad/s0227-run/task7.diff (drafted after the Tasks 1-6 hunks). Red in the drafter's clone: 6 failed, 12 passed. Out of bounds: line_text, item_text, file_text, governed_text, the JSON of fgraph about, docs/* (Task 8), every other file."
-check = "uv run pytest -q -p no:cacheprovider tests/about/test_about_text.py tests/functional/test_about_term.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
+check = "uv run pytest -q -p no:cacheprovider tests/about/test_about_text.py::test_a_term_lists_a_knowledge_line_with_its_ref_and_no_lead_item && uv run pytest -q -p no:cacheprovider tests/about/test_about_text.py tests/functional/test_about_term.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "changed: term_about_text of src/flowgraph/about/text.py prints each line as `    kind  day  REF  text  (mark)  (about ..)  (governs ..)` then `  (via X)`, with no item id leading it, the item id in the ref slot where a line has no ref; tests/about/test_about_text.py and tests/functional/test_about_term.py expect it"
 created = 2026-12-09 05:11:29+00:00
+started = 2026-12-09 06:34:51+00:00
+completed = 2026-12-09 06:37:32+00:00
+commit = "117799f4a0d99ffc0801433e44965765610bbb12"
 
 [[tasks]]
 id = "T-1251"
-state = "backlog"
+state = "completed"
 title = "Prove the ref and mark of every knowledge line on a real record and document them -> the criterion of S-0227 runs end to end"
 description = "Files: tests/functional/test_knowledge_ref_mark_everywhere.py (new, marker functional, one assert per test, modelled on tests/functional/test_knowledge_ref_everywhere.py), docs/reference.md (the line shape of show, about of an item, about of a term and Governed by; the brief's JSON keys, with the sentence \"and its mark, null where it has none\"; any passage giving the old term text `item  kind  day  text  (via ..)` gets the new shape), docs/domain-model.md (the brief's JSON keys, the Governed by line). Run make check before the commit. Guide: the Task 8 hunks of /tmp/claude-1000/s/775978727657/scratchpad/s0227-run/s0227.diff. Red in the drafter's clone: 11 failed. Out of bounds: every other file; an existing test that fails is reported, never edited."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_knowledge_ref_mark_everywhere.py && grep -q 'and its mark, null where it has none' docs/reference.md && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
 expected_output = "created: tests/functional/test_knowledge_ref_mark_everywhere.py (the real fgraph; brief, show and about of S-0001 as text and JSON list a standing line of S-0001 that governs a file a Task names, with S-0001#1 and its mark); changed: docs/reference.md and docs/domain-model.md say the new line shape and the brief's JSON keys"
 created = 2026-12-09 05:11:54+00:00
+started = 2026-12-09 06:37:34+00:00
+completed = 2026-12-09 06:52:32+00:00
+commit = "ae2d781840155eada9d763228adff7b249439c7f"
+
+[[tasks]]
+id = "T-1270"
+state = "removed"
+title = "Prove the ref of the knowledge lines of the text of fgraph show -> a new test asserts a line of show holds its ref, beside the work of 5d74381a"
+description = "Replaces the removed T-1245, whose work is committed at 5d74381a (src/flowgraph/status/show.py and the expected text of the tests the check runs). Files: tests/status/test_show_knowledge.py (the new test, marker as its neighbours, one assert). The first work commit of this Task is the commit of the test, so its parent, 5d74381a, lacks the test and the check fails there. Out of bounds: every other file; src/flowgraph/status/show.py stays as 5d74381a left it unless the new test shows it wrong, which is reported, not fixed."
+check = "uv run pytest -q -p no:cacheprovider tests/status/test_show_knowledge.py::test_a_knowledge_line_lists_its_ref tests/status/test_show_knowledge.py tests/status/test_show_progress.py tests/functional/test_amend_started.py tests/functional/test_amend_started_task.py tests/functional/test_dates_utc.py tests/functional/test_note_about_worktree.py tests/functional/test_note_feature.py tests/functional/test_note_finding.py tests/functional/test_note_kinds.py tests/functional/test_note_mark.py tests/functional/test_note_progress.py tests/functional/test_note_progress_mark.py tests/functional/test_note_supersedes.py tests/functional/test_note_supersedes_worktree.py tests/functional/test_about_items.py \"tests/functional/test_governs_file.py::TestAFileGovernedFromADirectoryBelowTheTop::test_show_lists_the_line_with_the_path_from_the_top\" && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
+expected_output = "created: the test tests/status/test_show_knowledge.py::test_a_knowledge_line_lists_its_ref (one assert: a knowledge line of the text of fgraph show holds its ref after the day); the change of src/flowgraph/status/show.py and of the expected text, committed at 5d74381a for the removed T-1245, passes the check unchanged"
+created = 2026-12-09 05:38:35+00:00
+removed = 2026-12-09 05:59:39+00:00
+reason = "On 2026-12-09 the developer picked replace: its check named its new test beside the whole file, so pytest dropped the absent test and the check passed before the work (S-0227 finding); a blocked Task's check cannot be amended. Its test stays at 45f107c6."
+
+[[tasks]]
+id = "T-1271"
+state = "completed"
+title = "Prove the ref of a superseded line in the text of fgraph show -> a new test asserts the line holds its ref, then its successor"
+description = "Replaces the removed T-1245 and T-1270, whose work is committed at 5d74381a (src/flowgraph/status/show.py and the expected text) and 45f107c6 (tests/status/test_show_knowledge.py::test_a_knowledge_line_lists_its_ref). Files: tests/status/test_show_knowledge.py (the new test, marker as its neighbours, one assert). The first work commit of this Task is the commit of the test; at its parent, 45f107c6, the test is absent and the first pytest command exits 4. Out of bounds: every other file; src/flowgraph/status/show.py stays as 5d74381a left it unless the new test shows it wrong, which is reported, not fixed."
+check = "uv run pytest -q -p no:cacheprovider tests/status/test_show_knowledge.py::test_a_superseded_line_lists_its_ref_then_its_successor && uv run pytest -q -p no:cacheprovider tests/status/test_show_knowledge.py tests/status/test_show_progress.py tests/functional/test_amend_started.py tests/functional/test_amend_started_task.py tests/functional/test_dates_utc.py tests/functional/test_note_about_worktree.py tests/functional/test_note_feature.py tests/functional/test_note_finding.py tests/functional/test_note_kinds.py tests/functional/test_note_mark.py tests/functional/test_note_progress.py tests/functional/test_note_progress_mark.py tests/functional/test_note_supersedes.py tests/functional/test_note_supersedes_worktree.py tests/functional/test_about_items.py \"tests/functional/test_governs_file.py::TestAFileGovernedFromADirectoryBelowTheTop::test_show_lists_the_line_with_the_path_from_the_top\" && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright"
+expected_output = "created: the test tests/status/test_show_knowledge.py::test_a_superseded_line_lists_its_ref_then_its_successor (one assert: a line a later line superseded reads its ref after the day and ends in (superseded by REF)); the work of 5d74381a and the test of 45f107c6 pass the check unchanged"
+created = 2026-12-09 05:59:48+00:00
+started = 2026-12-09 06:00:00+00:00
+completed = 2026-12-09 06:03:56+00:00
+commit = "46655b133bba4b7f171e921290d432e77e61a7a1"
 
 [[knowledge]]
 kind = "finding"
@@ -112,3 +158,63 @@ about = [
     "knowledge-line",
     "brief",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "On 2026-12-09 the developer picked node: the checks of T-1246 to T-1250 also name one new test each (T-1246 tests/about/test_about_text.py::test_an_item_lists_a_line_with_its_ref_and_mark, T-1247 tests/brief/test_text.py::test_a_governing_line_lists_its_ref_and_mark, T-1248 tests/brief/test_text.py::test_a_feature_line_lists_its_ref_and_mark, T-1249 tests/brief/test_document.py::test_a_knowledge_line_of_the_brief_holds_its_mark and ::test_a_line_that_governs_holds_its_mark, T-1250 tests/about/test_about_text.py::test_a_term_lists_a_knowledge_line_with_its_ref_and_no_lead_item), absent before the work, so the red proof of fgraph complete sees each fail; the filed checks passed before any work (B-0122). T-1245 is blocked and its check cannot be amended (fgraph amends a check in Backlog alone)."
+noted = 2026-12-09 05:36:18+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "pytest drops an absent node id when its whole file, or other tests that pass, are on the same command line, and exits 0 (lane sonnet-s0227 at 45f107c6^: `pytest -q FILE::absent FILE` gave 8 passed, exit 0); run alone the absent id exits 4. So a check that shows a new test red before the work runs that test in its own pytest command first: `pytest NEW && pytest REST`. The checks of T-1246 to T-1250 were amended to that form on 2026-12-09; T-1270 had the dropped form and was refused."
+noted = 2026-12-09 05:52:19+00:00
+
+[[progress]]
+text = "red: exit 2 (ImportError at collection)"
+noted = 2026-12-09 05:14:11+00:00
+task = "T-1244"
+
+[[progress]]
+text = "red: exit 1 (42 failed, 106 passed)"
+noted = 2026-12-09 05:24:14+00:00
+task = "T-1245"
+
+[[progress]]
+text = "red: exit 4 (at 5d74381a the test test_a_knowledge_line_lists_its_ref is absent, pytest finds no test)"
+noted = 2026-12-09 05:42:22+00:00
+task = "T-1270"
+
+[[progress]]
+text = "red: exit 4 (at 45f107c6 the test is absent, the first pytest command finds no test)"
+noted = 2026-12-09 06:00:19+00:00
+task = "T-1271"
+
+[[progress]]
+text = "red: exit 1 (test_an_item_lists_a_line_with_its_ref_and_mark failed before the src change; absent, exit 4, at HEAD)"
+noted = 2026-12-09 06:04:25+00:00
+task = "T-1246"
+
+[[progress]]
+text = "red: exit 1 (test_a_governing_line_lists_its_ref_and_mark failed before the src change; absent at HEAD, exit 4)"
+noted = 2026-12-09 06:09:09+00:00
+task = "T-1247"
+
+[[progress]]
+text = "red: exit 1 (test_a_feature_line_lists_its_ref_and_mark failed before the src change; absent at HEAD, exit 4)"
+noted = 2026-12-09 06:21:25+00:00
+task = "T-1248"
+
+[[progress]]
+text = "red: exit 1 (2 failed: the two new mark tests, before the src change; absent at HEAD, exit 4)"
+noted = 2026-12-09 06:32:34+00:00
+task = "T-1249"
+
+[[progress]]
+text = "red: exit 1 (test_a_term_lists_a_knowledge_line_with_its_ref_and_no_lead_item failed before the src change; absent at HEAD, exit 4)"
+noted = 2026-12-09 06:35:04+00:00
+task = "T-1250"
+
+[[progress]]
+text = "red: exit 4 (at HEAD tests/functional/test_knowledge_ref_mark_everywhere.py does not exist; the docs sentence is absent)"
+noted = 2026-12-09 06:37:57+00:00
+task = "T-1251"

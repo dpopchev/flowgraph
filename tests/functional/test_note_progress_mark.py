@@ -54,4 +54,4 @@ def test_a_finding_given_a_mark_is_kept_with_its_mark(record: Path) -> None:
     outcome = runs(
         record, ["note", "S-0001", "--finding", "x", "--mark", "standing"], ["show", "S-0001"]
     )
-    assert "  finding  2026-01-01 UTC  x  (standing)\n" in outcome.out
+    assert "  finding  2026-01-01 UTC  S-0001#1  x  (standing)\n" in outcome.out

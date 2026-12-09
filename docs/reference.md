@@ -143,7 +143,7 @@ fgraph about S-0002
 `fgraph about` of a term walks the terms under it, each that is part of it or is a
 kind of it, and those under them. It lists the term with its meaning and relations,
 then the items and the lines about it and about every term under it; one reached
-through another term is marked `(via TERM)`, and each is listed once, under
+through another term is marked `(via TERM)`, a line reads `kind  day  ref  text`, then its mark, its terms and its files, and each is listed once, under
 the nearest term. With `lane` part of `gate`, a line about `lane` shows in the about
 of `gate`:
 
@@ -155,7 +155,7 @@ fgraph about gate
 #   added  2026-11-22
 #   items  S-0001  (via lane)
 #   knowledge
-#     S-0001  decision  2026-11-22  a lane holds one work item  (via lane)
+#     decision  2026-11-22  S-0001#1  a lane holds one work item  (standing)  (via lane)
 ```
 
 `fgraph about` of the path of a file lists the completed work items and Tasks
@@ -191,7 +191,7 @@ file, on `fgraph note`. The path is kept as written from the top of the git work
 tree, or as given outside one, and is not checked against the disk: a governed
 file may be renamed or not yet written. `fgraph about` of the path lists the lines
 that govern it first, under `Governed by`, newest first, each with its kind, its
-date, the id of its item and its text, then the items whose commits touched it.
+date, its ref, its text and its mark, then the items whose commits touched it.
 `fgraph knowledge` and `fgraph show` list such a line as any other, and each line ends with the files it governs, as `(governs src/gate.py)`.
 A path that no file on the disk and no id or term answers to is read as a path
 when a line governs it, so a file not yet written is answered. Outside a git work
@@ -209,14 +209,14 @@ as it is for a file, and governs the paths under it. The commit's judgement
 fgraph note S-0001 --decision "the package holds no state" --governs src/pkg
 fgraph about src/pkg/module.py
 # Governed by
-#   decision  2026-11-22  S-0001  the package holds no state
+#   decision  2026-11-22  S-0001#1  the package holds no state  (standing)
 ```
 
 ```sh
 fgraph note S-0001 --decision "the gate holds no state" --governs src/gate.py
 fgraph about src/gate.py
 # Governed by
-#   decision  2026-11-22  S-0001  the gate holds no state
+#   decision  2026-11-22  S-0001#1  the gate holds no state
 # S-0002  4f2a9c1  Hold the landing
 #   T-0004  91be07d  Add the gate to the landing
 
@@ -344,7 +344,7 @@ fgraph brief S-0002
 # Feature
 #   F-0001  in-progress  Land work safely
 # Governed by
-#   decision  2026-11-22  S-0001  the gate holds no state
+#   decision  2026-11-22  S-0001#1  the gate holds no state
 # Superseded since its start
 #   S-0001#1 superseded by S-0003#1 on 2026-11-23
 # Terms (1)
@@ -547,7 +547,7 @@ kind, about, search, live,
 unreached and mark (standing or open), so a session reads the live standing lines alone with
 live and mark; the tool status gives the short document of
 `fgraph status --format json --short`, so a big record is answered in the result itself, and
-a work item is read whole with the tool show; every knowledge line of the JSON of brief, show and about holds its ref, as S-0001#2, null where a line has none. Beside them, the moves of fgraph mcp
+a work item is read whole with the tool show; every knowledge line of the JSON of brief, show and about holds its ref, as S-0001#2, null where a line has none, and its mark, null where it has none; the text of brief, show and about lists each line with its ref and, after its text, its mark. Beside them, the moves of fgraph mcp
 are start, hand, block, unblock, note, commit (directory, id, message) and complete, each called in
 the directory its command is run in, main for the start of a work item, its worktree for its Tasks.
 The commit runs `fgraph commit` in the worktree the call names and answers with its line, which ends

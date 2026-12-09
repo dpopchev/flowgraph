@@ -42,4 +42,6 @@ class TestAStoryWithAFeatureADependencyATermAndAKnowledgeLine:
         assert "terms (1)\n    gate  a check before a landing\n" in about.out
 
     def test_about_lists_its_knowledge_line(self, about: Outcome) -> None:
-        assert "knowledge (1)\n    finding  2026-01-01 UTC  a thing learned\n" in about.out
+        assert (
+            "knowledge (1)\n    finding  2026-01-01 UTC  S-0002#1  a thing learned\n" in about.out
+        )

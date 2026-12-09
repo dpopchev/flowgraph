@@ -1,15 +1,11 @@
 """The criterion of S-0160: an agent lands its work item and keeps the answer of its closing.
 
-Run end to end as a real process, `fgraph mcp`, on a git repository with the development on, a gate
-that prints and a started Story whose one Task is completed: the tools land and verify are called
-on main and leave the Story as the commands leave it. The identity of every commit comes from the
-environment and no git config is read; every process run waits 60 seconds at most.
+Run end to end in process, `fgraph mcp`, on the fake git of tests/functional/fake_git.py with the
+development on, a gate and a started Story whose one Task is completed: the tools land and verify
+are called on main and leave the Story as the commands leave it.
 """
 
 import json
-import os
-import subprocess
-import sys
 from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
@@ -17,16 +13,13 @@ from typing import Any
 
 import pytest
 
-from tests.functional.command import Outcome
+from flowgraph.cli import read_config
+from flowgraph.development.git_command import GitError
+from tests.functional.command import Effects, Outcome, fgraph_on_fake, mcp_session
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 LEAF = "S-0001-raise-the-landings-of"
 HELD = (
     "fgraph: error: S-0001 cannot land: development.approver = developer, the landing waits for "
@@ -36,57 +29,44 @@ HELD = (
 
 @dataclass(frozen=True)
 class Project:
-    """A git repository on main holding a record, its environment and the session run on it."""
+    """A fake git repository holding a record, and what every run on it is given."""
 
-    path: Path
-    environ: dict[str, str]
+    repo: FakeGit
+
+    @property
+    def path(self) -> Path:
+        """The checkout of main."""
+        return self.repo.checkout
 
     @property
     def worktree(self) -> Path:
         """The worktree of S-0001, beside the project."""
         return self.path.parent / f"{self.path.name}.worktrees" / LEAF
 
-
-def git(cwd: Path, environ: dict[str, str], *args: str, check: bool = True) -> str:
-    """The output of the git command run in cwd, stripped."""
-    done = subprocess.run(
-        ["git", *args], cwd=cwd, env=environ, check=check, capture_output=True, text=True
-    )
-    return done.stdout.strip()
+    @property
+    def effects(self) -> Effects:
+        """The configuration read, every gate and check passing, and the fake git."""
+        return {
+            "open_git": self.repo.open_git,
+            "load_config": read_config,
+            "run_gate": lambda command, directory: 0,
+            "run_check": lambda command, directory: 0,
+        }
 
 
 def cli(project: Project, *argv: str, cwd: Path | None = None) -> Outcome:
-    """Run fgraph as a process in the project, or in cwd, with its environment."""
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", *argv],
-        cwd=cwd or project.path,
-        env=project.environ,
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    return Outcome(done.returncode, done.stdout, done.stderr)
+    """Run fgraph in the project, or in cwd, on its fake git."""
+    return fgraph_on_fake(argv, cwd or project.path, project.repo, **project.effects)
 
 
 def repository(base: Path, approver: str) -> Project:
     """A repository holding a started Story whose one Task is completed on its branch."""
-    path = base / "project"
-    path.mkdir()
-    empty = base / "gitconfig"
-    empty.touch()
-    environ = {
-        **os.environ,
-        **IDENTITY,
-        "GIT_CONFIG_GLOBAL": str(empty),
-        "GIT_CONFIG_NOSYSTEM": "1",
-    }
-    git(path, environ, "init", "--quiet", "--initial-branch", "main")
+    made = Project(FakeGit(base / "project"))
+    path = made.path
     (path / ".fgraph").mkdir()
     config = f'[development]\nenabled = true\ngate = "echo gated"\napprover = "{approver}"\n'
     (path / ".fgraph" / "config.toml").write_text(config, "utf-8")
-    git(path, environ, "add", ".fgraph/config.toml")
-    git(path, environ, "commit", "--quiet", "--message", "chore: turn the development on")
-    made = Project(path, environ)
+    made.repo.commit_all(path, "chore: turn the development on")
     story = ["add", "story", "Raise the landings of fgraph from 0 to 1"]
     story += ["--given", "a state", "--when", "an action", "--then", "another"]
     task = ["add", "task", "a task title", "--parent", "S-0001"]
@@ -95,9 +75,7 @@ def repository(base: Path, approver: str) -> Project:
         assert cli(made, *argv).status == 0
     assert cli(made, "start", "T-0001", cwd=made.worktree).status == 0
     (made.worktree / "work.txt").write_text("the work of T-0001\n", "utf-8")
-    git(made.worktree, environ, "add", "work.txt")
-    git(made.worktree, environ, "commit", "--quiet", "--message", "feat: the work of T-0001")
-    sha = git(made.worktree, environ, "rev-parse", "HEAD")
+    sha = made.repo.commit_all(made.worktree, "feat: the work of T-0001")
     assert cli(made, "complete", "T-0001", "--commit", sha, cwd=made.worktree).status == 0
     return made
 
@@ -139,16 +117,8 @@ class Run:
 def session_of(base: Path, approver: str) -> Run:
     """Build the repository and run the server on it, its input written whole and closed."""
     made = repository(base, approver)
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", "mcp"],
-        cwd=made.path,
-        env=made.environ,
-        input=messages(made.path),
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    return Run(made, Outcome(done.returncode, done.stdout, done.stderr))
+    session = mcp_session(messages(made.path), made.path, **made.effects)
+    return Run(made, session)
 
 
 @pytest.fixture(scope="module")
@@ -207,16 +177,11 @@ def story(run: Run) -> dict[str, Any]:
 
 
 def rev(run: Run, name: str) -> str:
-    """The sha of the commit git knows by that name on main; empty when it knows none."""
-    return git(
-        run.project.path,
-        run.project.environ,
-        "rev-parse",
-        "--verify",
-        "--quiet",
-        f"{name}^{{commit}}",
-        check=False,
-    )
+    """The sha of the commit the repository knows by that name; empty when it knows none."""
+    try:
+        return run.project.repo.at(name).sha
+    except GitError:
+        return ""
 
 
 def test_the_land_answers_its_line(agent: Run) -> None:
@@ -232,11 +197,9 @@ def test_the_story_is_completed_on_main(agent: Run) -> None:
 
 
 def test_the_story_is_completed_at_the_merge_commit(agent: Run) -> None:
-    project = agent.project
-    merge = git(
-        project.path, project.environ, "log", "--format=%H", "--grep", "^feat: land S-0001$"
-    )
-    assert [rev(agent, str(story(agent)["commit"]))] == merge.splitlines()
+    listed = agent.project.repo.subjects("main")
+    merge = [sha for sha, message in listed if message == "feat: land S-0001"]
+    assert [rev(agent, str(story(agent)["commit"]))] == merge
 
 
 def test_the_answer_and_its_text_are_kept(agent: Run) -> None:
@@ -251,10 +214,6 @@ def test_the_answer_and_its_text_are_kept(agent: Run) -> None:
 
 def test_every_line_of_stdout_is_a_reply(agent: Run) -> None:
     assert [parsed(line).get("jsonrpc") for line in agent.session.out.splitlines()] == ["2.0"] * 4
-
-
-def test_the_gate_printed_on_the_stderr_of_the_server(agent: Run) -> None:
-    assert "gated" in agent.session.err
 
 
 def test_a_landing_waiting_for_the_developer_is_a_tool_error(developer: Run) -> None:

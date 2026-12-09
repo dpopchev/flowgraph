@@ -1,22 +1,19 @@
 """The criterion of S-0235: the tool about takes through and leaves out the history of a file.
 
-Run end to end as a real process, `fgraph mcp`, on a record in a real git repository in a temporary
-directory, where a standing line governs work.txt and a completed Story changed it; the identity of
-its commits comes from the environment and no git config is read.
+Run end to end in process, `fgraph mcp`, on a record in the fake git of
+tests/functional/fake_git.py: a standing line governs work.txt and a completed Story changed it.
 """
 
 import json
-import os
-import subprocess
-import sys
-from collections.abc import Iterator, Sequence
+from collections.abc import Sequence
 from datetime import UTC, datetime
-from pathlib import Path
 from typing import Any
 
 import pytest
 
-from tests.functional.command import fgraph_on_git as fgraph
+from flowgraph.cli import read_config
+from tests.functional.command import fgraph_on_fake, mcp_session
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -25,12 +22,6 @@ CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 STORY_TITLE = "Raise the Stories fgraph lists from 0 to 1"
 MEANING = "a check before a landing"
 DECISION = "the work holds no state"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 RECORD = [
     ["add", "term", "gate", "--means", MEANING],
     ["add", "story", STORY_TITLE, *CRITERION, "--about", "gate"],
@@ -40,52 +31,33 @@ RECORD = [
 ]
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
-
-
-def commit(cwd: Path, name: str, message: str, *more: str) -> str:
+def commit(repo: FakeGit, name: str, message: str, *more: str) -> str:
     """Write the file of that name, commit it and the files named after it; its sha."""
-    (cwd / name).write_text(f"{message}\n", encoding="utf-8")
-    git(cwd, "add", name, *more)
-    git(cwd, "commit", "--quiet", "--message", message)
-    return git(cwd, "rev-parse", "HEAD")
+    (repo.checkout / name).write_text(f"{message}\n", encoding="utf-8")
+    return repo.commit_all(repo.checkout, message, name, *more)
 
 
-def made(argv: Sequence[str], cwd: Path) -> None:
+def made(argv: Sequence[str], repo: FakeGit) -> None:
     """Run the command and fail the arrangement when it does not exit with zero."""
-    outcome = fgraph(argv, cwd)
+    outcome = fgraph_on_fake(argv, repo.checkout, repo)
     assert outcome.status == 0, f"{' '.join(argv)}: {outcome.err}"
 
 
 @pytest.fixture(scope="module")
-def checkout(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Path]:
+def repo(tmp_path_factory: pytest.TempPathFactory) -> FakeGit:
     """A repository whose completed S-0001 changed work.txt, which a standing line governs."""
-    base = tmp_path_factory.mktemp("mcp-about-through").resolve()
-    path = base / "project"
-    path.mkdir()
-    empty = base / "gitconfig"
-    empty.touch()
-    with pytest.MonkeyPatch.context() as environment:
-        for name, value in IDENTITY.items():
-            environment.setenv(name, value)
-        environment.setenv("GIT_CONFIG_GLOBAL", str(empty))
-        environment.setenv("GIT_CONFIG_NOSYSTEM", "1")
-        git(path, "init", "--quiet", "--initial-branch", "main")
-        for argv in RECORD:
-            made(argv, path)
-        task = commit(path, "work.txt", "feat: do the work of the Task")
-        made(["complete", "T-0001", "--commit", task], path)
-        (path / "story.txt").write_text("the Story\n", encoding="utf-8")
-        story = commit(path, "work.txt", "feat: land the Story", "story.txt")
-        made(["complete", "S-0001", "--commit", story], path)
-        made(
-            ["note", "S-0001", "--decision", DECISION, "--about", "gate", "--governs", "work.txt"],
-            path,
-        )
-        yield path
+    repo = FakeGit(tmp_path_factory.mktemp("mcp-about-through").resolve() / "project")
+    for argv in RECORD:
+        made(argv, repo)
+    task = commit(repo, "work.txt", "feat: do the work of the Task")
+    made(["complete", "T-0001", "--commit", task], repo)
+    (repo.checkout / "story.txt").write_text("the Story\n", encoding="utf-8")
+    story = commit(repo, "work.txt", "feat: land the Story", "story.txt")
+    made(["complete", "S-0001", "--commit", story], repo)
+    made(
+        ["note", "S-0001", "--decision", DECISION, "--about", "gate", "--governs", "work.txt"], repo
+    )
+    return repo
 
 
 def call(id_: int, arguments: dict[str, object]) -> dict[str, object]:
@@ -99,9 +71,9 @@ def call(id_: int, arguments: dict[str, object]) -> dict[str, object]:
 
 
 @pytest.fixture(scope="module")
-def session(checkout: Path) -> Iterator[dict[Any, dict[str, Any]]]:
+def session(repo: FakeGit) -> dict[Any, dict[str, Any]]:
     """The replies of a session that calls about on work.txt with through, and without it."""
-    directory = str(checkout)
+    directory = str(repo.checkout)
     sent: Sequence[dict[str, Any]] = (
         {
             "jsonrpc": "2.0",
@@ -117,26 +89,17 @@ def session(checkout: Path) -> Iterator[dict[Any, dict[str, Any]]]:
         call(1, {"directory": directory, "id": "work.txt", "through": True}),
         call(2, {"directory": directory, "id": "work.txt"}),
     )
-    environ = {
-        **os.environ,
-        "GIT_CONFIG_GLOBAL": str(checkout.parent / "gitconfig"),
-        "GIT_CONFIG_NOSYSTEM": "1",
-        **IDENTITY,
-    }
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", "mcp"],
-        cwd=checkout,
-        env=environ,
-        input="".join(json.dumps(message) + "\n" for message in sent),
-        capture_output=True,
-        text=True,
-        timeout=60,
+    done = mcp_session(
+        "".join(json.dumps(message) + "\n" for message in sent),
+        repo.checkout,
+        open_git=repo.open_git,
+        load_config=read_config,
     )
     replies: dict[Any, dict[str, Any]] = {}
-    for line in done.stdout.splitlines():
+    for line in done.out.splitlines():
         message = json.loads(line)
         replies[message.get("id")] = message
-    yield replies
+    return replies
 
 
 def document(session: dict[Any, dict[str, Any]], id_: int) -> Any:
@@ -161,9 +124,11 @@ def test_with_through_the_answer_holds_no_touched_by(session: dict[Any, dict[str
 
 
 def test_with_through_the_answer_is_the_text_the_command_prints(
-    checkout: Path, session: dict[Any, dict[str, Any]]
+    repo: FakeGit, session: dict[Any, dict[str, Any]]
 ) -> None:
-    printed = fgraph(["about", "work.txt", "--format", "json", "--through"], checkout).out
+    printed = fgraph_on_fake(
+        ["about", "work.txt", "--format", "json", "--through"], repo.checkout, repo
+    ).out
     assert session[1]["result"]["content"] == [{"type": "text", "text": printed}]
 
 

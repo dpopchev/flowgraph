@@ -1,28 +1,21 @@
 """The criterion of S-0206: a session on fgraph mcp adds a guard Task through the tool add_task.
 
-Run end to end as a real process, `fgraph mcp`, on a git repository with the development on and
-one Story, S-0001. The Tasks the session adds are read back by fgraph show S-0001 --format json.
-The identity of every commit comes from the environment and no git config is read. The tests of the
-tool taking guard run with no mark.
+Run end to end in process, `fgraph mcp`, on the fake git of tests/functional/fake_git.py with the
+development on and one Story, S-0001. The Tasks the session adds are read back by fgraph show
+S-0001 --format json. The tests of the tool taking guard run with no mark.
 """
 
 import json
-import os
-import subprocess
-import sys
-from pathlib import Path
 from typing import Any
 
 import pytest
 
+from flowgraph.cli import read_config
+from tests.functional.command import fgraph_on_fake, mcp_session
+from tests.functional.fake_git import FakeGit
+
 pytestmark = pytest.mark.functional
 
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a-name",
-    "GIT_AUTHOR_EMAIL": "a-name@example.invalid",
-    "GIT_COMMITTER_NAME": "a-name",
-    "GIT_COMMITTER_EMAIL": "a-name@example.invalid",
-}
 ADD_STORY = (
     "add",
     "story",
@@ -37,23 +30,6 @@ ADD_STORY = (
 SHOW = ("show", "S-0001", "--format", "json")
 GUARDED = "a guarded task"
 PLAIN = "a plain task"
-
-
-def git(cwd: Path, environ: dict[str, str], *args: str) -> None:
-    """Run git in cwd with that environment; fails the test on a non-zero exit."""
-    subprocess.run(["git", *args], cwd=cwd, env=environ, check=True, capture_output=True)
-
-
-def process(record: Path, environ: dict[str, str], *argv: str) -> subprocess.CompletedProcess[str]:
-    """Run fgraph as a process in the record, with that environment."""
-    return subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", *argv],
-        cwd=record,
-        env=environ,
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
 
 
 def call(id_: int, name: str, arguments: dict[str, object]) -> dict[str, object]:
@@ -80,22 +56,13 @@ def task_arguments(directory: str, title: str, **extra: object) -> dict[str, obj
 
 @pytest.fixture(scope="module")
 def record(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
-    """A repository on main with the development on and S-0001; the session and the listing."""
-    path = tmp_path_factory.mktemp("record")
-    empty = path.parent / "gitconfig-guard"
-    empty.write_text("")
-    environ = {
-        **os.environ,
-        **IDENTITY,
-        "GIT_CONFIG_GLOBAL": str(empty),
-        "GIT_CONFIG_NOSYSTEM": "1",
-    }
-    git(path, environ, "init", "--quiet", "--initial-branch", "main")
+    """A fake repository with the development on and S-0001; the session and the listing."""
+    repo = FakeGit(tmp_path_factory.mktemp("record") / "project")
+    path = repo.checkout
     (path / ".fgraph").mkdir()
     (path / ".fgraph" / "config.toml").write_text("[development]\nenabled = true\n", "utf-8")
-    git(path, environ, "add", ".fgraph/config.toml")
-    git(path, environ, "commit", "--quiet", "--message", "chore: turn the development on")
-    assert process(path, environ, *ADD_STORY).returncode == 0
+    repo.commit_all(path, "chore: turn the development on")
+    assert fgraph_on_fake(ADD_STORY, path, repo).status == 0
     directory = str(path)
     sent = (
         {
@@ -113,17 +80,9 @@ def record(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
         call(2, "add_task", task_arguments(directory, PLAIN)),
     )
     messages = "".join(json.dumps(message) + "\n" for message in sent)
-    session = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", "mcp"],
-        cwd=path,
-        env=environ,
-        input=messages,
-        capture_output=True,
-        text=True,
-        timeout=120,
-    )
-    shown = process(path, environ, *SHOW)
-    return {"session": session.stdout, "shown": shown.stdout}
+    session = mcp_session(messages, path, open_git=repo.open_git, load_config=read_config)
+    shown = fgraph_on_fake(SHOW, path, repo)
+    return {"session": session.out, "shown": shown.out}
 
 
 def replies(output: str) -> dict[Any, dict[str, Any]]:

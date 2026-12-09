@@ -1,21 +1,20 @@
 """The criterion of S-0236: the tool brief takes not_named and lists the files a Task does not name.
 
-Run end to end as a real process, `fgraph mcp`, on a record in a real git repository in a
-temporary directory, where a started Task of S-0001 names src/named.py and another file is
-changed; the identity of its commits comes from the environment and no git config is read.
+Run end to end in process, `fgraph mcp`, on a record in the fake git of
+tests/functional/fake_git.py, where a started Task of S-0001 names src/named.py and another file is
+changed.
 """
 
 import json
-import os
-import subprocess
-import sys
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from tests.functional.command import fgraph_on_git as fgraph
+from flowgraph.cli import read_config
+from tests.functional.command import fgraph_on_fake, mcp_session
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -23,31 +22,19 @@ CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 STORY_TITLE = "Raise the Stories fgraph lists from 0 to 1"
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 ON = "[development]\nenabled = true\n"
-IDENTITY = {
-    "GIT_AUTHOR_NAME": "a developer",
-    "GIT_AUTHOR_EMAIL": "developer@example.com",
-    "GIT_COMMITTER_NAME": "a developer",
-    "GIT_COMMITTER_EMAIL": "developer@example.com",
-}
 
 
-def git(cwd: Path, *args: str) -> str:
-    """The output of the git command run in cwd, stripped; fails the test on a non-zero exit."""
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
-    return done.stdout.strip()
-
-
-def started_task(tmp_path: Path, *, start_task: bool = True) -> Path:
-    """The worktree of a started Story whose T-0001 names src/named.py, or the checkout of a Story
-    left in the Backlog when start_task is false: no worktree and no started Task.
+def started_task(tmp_path: Path, *, start_task: bool = True) -> tuple[FakeGit, Path]:
+    """The fake repository and the worktree of a started Story whose T-0001 names src/named.py, or
+    its checkout with a Story left in the Backlog when start_task is false: no worktree and no
+    started Task.
     """
-    checkout = tmp_path / "project"
+    repo = FakeGit(tmp_path / "project")
+    checkout = repo.checkout
     record = checkout / ".fgraph"
     record.mkdir(parents=True)
-    git(checkout, "init", "--quiet", "--initial-branch", "main")
     (record / "config.toml").write_text(ON, encoding="utf-8")
-    git(checkout, "add", ".fgraph/config.toml")
-    git(checkout, "commit", "--quiet", "--message", "chore: turn the development on")
+    repo.commit_all(checkout, "chore: turn the development on")
     add_task = [
         "add",
         "task",
@@ -60,13 +47,13 @@ def started_task(tmp_path: Path, *, start_task: bool = True) -> Path:
         "true",
     ]
     for argv in (["add", "story", STORY_TITLE, *CRITERION], add_task):
-        fgraph(argv, checkout)
+        fgraph_on_fake(argv, checkout, repo)
     if not start_task:
-        return checkout
-    fgraph(["start", "S-0001"], checkout)
+        return repo, checkout
+    fgraph_on_fake(["start", "S-0001"], checkout, repo)
     worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree)
-    return worktree
+    fgraph_on_fake(["start", "T-0001"], worktree, repo)
+    return repo, worktree
 
 
 def changed(where: Path, *names: str) -> None:
@@ -86,7 +73,9 @@ def call(id_: int, arguments: dict[str, object]) -> dict[str, object]:
     }
 
 
-def session(directory: Path, *arguments: dict[str, object]) -> dict[Any, dict[str, Any]]:
+def session(
+    repo: FakeGit, directory: Path, *arguments: dict[str, object]
+) -> dict[Any, dict[str, Any]]:
     """The replies of a session that calls brief once per arguments given, each id from 1."""
     sent: Sequence[dict[str, Any]] = (
         {
@@ -105,39 +94,26 @@ def session(directory: Path, *arguments: dict[str, object]) -> dict[Any, dict[st
             for id_, each in enumerate(arguments, 1)
         ),
     )
-    done = subprocess.run(
-        [sys.executable, "-m", "flowgraph.cli", "mcp"],
-        cwd=directory,
-        env={**os.environ, **IDENTITY},
-        input="".join(json.dumps(message) + "\n" for message in sent),
-        capture_output=True,
-        text=True,
-        timeout=60,
+    done = mcp_session(
+        "".join(json.dumps(message) + "\n" for message in sent),
+        directory,
+        open_git=repo.open_git,
+        load_config=read_config,
     )
     replies: dict[Any, dict[str, Any]] = {}
-    for line in done.stdout.splitlines():
+    for line in done.out.splitlines():
         message = json.loads(line)
         replies[message.get("id")] = message
     return replies
 
 
-@pytest.fixture(autouse=True)
-def environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """The identity of every commit from the environment, and no git config of the machine."""
-    for name, value in IDENTITY.items():
-        monkeypatch.setenv(name, value)
-    empty = tmp_path / "gitconfig"
-    empty.touch()
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-
 @pytest.fixture
-def worktree(tmp_path: Path) -> Path:
-    """The worktree of a started Task, where src/named.py and other.txt are changed."""
-    worktree = started_task(tmp_path)
+def started(tmp_path: Path) -> tuple[FakeGit, Path]:
+    """The fake repository and the worktree of a started Task, where src/named.py and other.txt
+    are changed."""
+    repo, worktree = started_task(tmp_path)
     changed(worktree, "src/named.py", "other.txt")
-    return worktree
+    return repo, worktree
 
 
 def text_of(reply: dict[str, Any]) -> str:
@@ -145,29 +121,39 @@ def text_of(reply: dict[str, Any]) -> str:
     return reply["result"]["content"][0]["text"]
 
 
-def test_with_not_named_the_answer_lists_the_file_the_task_does_not_name(worktree: Path) -> None:
-    reply = session(worktree, {"id": "S-0001", "not_named": True})[1]
+def test_with_not_named_the_answer_lists_the_file_the_task_does_not_name(
+    started: tuple[FakeGit, Path],
+) -> None:
+    repo, worktree = started
+    reply = session(repo, worktree, {"id": "S-0001", "not_named": True})[1]
     assert json.loads(text_of(reply)) == ["other.txt"]
 
 
-def test_with_not_named_the_call_is_no_error(worktree: Path) -> None:
-    reply = session(worktree, {"id": "S-0001", "not_named": True})[1]
+def test_with_not_named_the_call_is_no_error(started: tuple[FakeGit, Path]) -> None:
+    repo, worktree = started
+    reply = session(repo, worktree, {"id": "S-0001", "not_named": True})[1]
     assert reply["result"].get("isError", False) is False
 
 
-def test_with_not_named_the_answer_is_the_text_the_command_prints(worktree: Path) -> None:
-    reply = session(worktree, {"id": "S-0001", "not_named": True})[1]
-    printed = fgraph(["brief", "S-0001", "--format", "json", "--not-named"], worktree).out
+def test_with_not_named_the_answer_is_the_text_the_command_prints(
+    started: tuple[FakeGit, Path],
+) -> None:
+    repo, worktree = started
+    reply = session(repo, worktree, {"id": "S-0001", "not_named": True})[1]
+    printed = fgraph_on_fake(
+        ["brief", "S-0001", "--format", "json", "--not-named"], worktree, repo
+    ).out
     assert text_of(reply) == printed
 
 
-def test_without_not_named_the_answer_is_the_whole_brief(worktree: Path) -> None:
-    reply = session(worktree, {"id": "S-0001"})[1]
-    printed = fgraph(["brief", "S-0001", "--format", "json"], worktree).out
+def test_without_not_named_the_answer_is_the_whole_brief(started: tuple[FakeGit, Path]) -> None:
+    repo, worktree = started
+    reply = session(repo, worktree, {"id": "S-0001"})[1]
+    printed = fgraph_on_fake(["brief", "S-0001", "--format", "json"], worktree, repo).out
     assert text_of(reply) == printed
 
 
 def test_with_not_named_and_no_started_task_the_call_is_a_tool_error(tmp_path: Path) -> None:
-    checkout = started_task(tmp_path, start_task=False)
-    reply = session(checkout, {"id": "S-0001", "not_named": True})[1]
+    repo, checkout = started_task(tmp_path, start_task=False)
+    reply = session(repo, checkout, {"id": "S-0001", "not_named": True})[1]
     assert reply["result"].get("isError") is True

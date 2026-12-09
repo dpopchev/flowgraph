@@ -203,3 +203,8 @@ task = "T-1248"
 text = "red: exit 1 (2 failed: the two new mark tests, before the src change; absent at HEAD, exit 4)"
 noted = 2026-12-09 06:32:34+00:00
 task = "T-1249"
+
+[[progress]]
+text = "red: exit 1 (test_a_term_lists_a_knowledge_line_with_its_ref_and_no_lead_item failed before the src change; absent at HEAD, exit 4)"
+noted = 2026-12-09 06:35:04+00:00
+task = "T-1250"

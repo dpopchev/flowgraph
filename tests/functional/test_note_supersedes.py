@@ -24,10 +24,11 @@ REFUSAL = (
     "fgraph: error: --supersedes names {}, which is no knowledge line of the record: "
     "fgraph knowledge lists each line with its ref"
 )
+FIRST_SUPERSEDED = "  decision  2026-01-01 UTC  S-0001#1  keep one store  (superseded by {})\n"
 SHOWN_LATER = (
     "Tasks (0)\nKnowledge (2)\n"
-    "  decision  2026-01-01 UTC  keep one store  (superseded by S-0001#2)\n"
-    "  decision  2026-01-02 UTC  keep one file per item\n"
+    "  decision  2026-01-01 UTC  S-0001#1  keep one store  (superseded by S-0001#2)\n"
+    "  decision  2026-01-02 UTC  S-0001#2  keep one file per item\n"
 )
 
 
@@ -86,9 +87,7 @@ class TestALaterDecisionNotedAsSupersedingTheFirst:
     def test_brief_lists_the_first_as_superseded_by_the_later(
         self, later: Outcome, story: Path
     ) -> None:
-        assert "  decision  2026-01-01 UTC  keep one store  (superseded by S-0001#2)\n" in (
-            on_day(["brief", "S-0001"], story).out
-        )
+        assert FIRST_SUPERSEDED.format("S-0001#2") in on_day(["brief", "S-0001"], story).out
 
 
 class TestALineOfAnotherItemSupersedingTheFirst:
@@ -110,16 +109,14 @@ class TestALineOfAnotherItemSupersedingTheFirst:
     def test_show_lists_the_first_as_superseded_by_the_line_of_the_other(
         self, other: Outcome, story: Path
     ) -> None:
-        assert "  decision  2026-01-01 UTC  keep one store  (superseded by S-0002#1)\n" in (
-            on_day(["show", "S-0001"], story).out
-        )
+        assert FIRST_SUPERSEDED.format("S-0002#1") in on_day(["show", "S-0001"], story).out
 
 
 def test_show_of_a_feature_lists_its_first_decision_as_superseded(tmp_path: Path) -> None:
     on_day(ADD_FEATURE, tmp_path)
     on_day(["note", "F-0001", "--decision", "ship in two steps"], tmp_path)
     on_day(["note", "F-0001", "--decision", "ship in one", "--supersedes", "F-0001#1"], tmp_path)
-    assert "ship in two steps  (superseded by F-0001#2)\n" in (
+    assert "F-0001#1  ship in two steps  (superseded by F-0001#2)\n" in (
         on_day(["show", "F-0001"], tmp_path).out
     )
 
@@ -133,9 +130,7 @@ def test_a_ref_spelled_short_supersedes_the_same_line(story: Path) -> None:
 def test_a_third_line_naming_the_first_too_is_listed_after_the_second(story: Path) -> None:
     noted(story, LATER)
     on_day(["note", "S-0001", "--decision", "keep it", "--supersedes", "S-0001#1"], story, 3)
-    assert "  decision  2026-01-01 UTC  keep one store  (superseded by S-0001#2, S-0001#3)\n" in (
-        on_day(["show", "S-0001"], story).out
-    )
+    assert FIRST_SUPERSEDED.format("S-0001#2, S-0001#3") in on_day(["show", "S-0001"], story).out
 
 
 def test_a_line_naming_two_refs_supersedes_both(story: Path) -> None:
@@ -143,9 +138,9 @@ def test_a_line_naming_two_refs_supersedes_both(story: Path) -> None:
     both = ["--supersedes", "S-0001#1", "--supersedes", "S-0001#2"]
     on_day(["note", "S-0001", "--decision", "keep none", *both], story, 3)
     assert on_day(["show", "S-0001"], story).out.endswith(
-        "  decision  2026-01-01 UTC  keep one store  (superseded by S-0001#3)\n"
-        "  decision  2026-01-02 UTC  keep two stores  (superseded by S-0001#3)\n"
-        "  decision  2026-01-03 UTC  keep none\n"
+        "  decision  2026-01-01 UTC  S-0001#1  keep one store  (superseded by S-0001#3)\n"
+        "  decision  2026-01-02 UTC  S-0001#2  keep two stores  (superseded by S-0001#3)\n"
+        "  decision  2026-01-03 UTC  S-0001#3  keep none\n"
     )
 
 
@@ -157,13 +152,13 @@ def test_a_ref_that_names_no_line_is_refused_and_writes_nothing(ref: str, story:
     assert (outcome.status, (outcome.err.splitlines() or [""])[-1], shown) == (
         2,
         REFUSAL.format(ref),
-        "  decision  2026-01-01 UTC  keep one store",
+        "  decision  2026-01-01 UTC  S-0001#1  keep one store",
     )
 
 
 def test_show_of_a_first_decision_alone_lists_it_with_nothing_after(story: Path) -> None:
     shown = on_day(["show", "S-0001"], story).out
-    assert shown.endswith("  decision  2026-01-01 UTC  keep one store\n")
+    assert shown.endswith("  decision  2026-01-01 UTC  S-0001#1  keep one store\n")
 
 
 def test_brief_starts_with_the_show_of_the_item_once_the_later_is_run_or_refused(

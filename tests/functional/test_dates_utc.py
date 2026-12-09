@@ -25,7 +25,7 @@ def test_show_lists_the_day_in_utc(tmp_path: Path) -> None:
     fgraph(ADD_STORY, tmp_path)
     fgraph(NOTE, tmp_path)
     assert fgraph(["show", "S-0001"], tmp_path).out.endswith(
-        "Tasks (0)\nKnowledge (1)\n  finding  2026-01-01 UTC  the file holds it\n"
+        "Tasks (0)\nKnowledge (1)\n  finding  2026-01-01 UTC  S-0001#1  the file holds it\n"
     )
 
 
@@ -33,7 +33,7 @@ def test_show_lists_the_utc_day_of_a_note_made_at_another_offset(tmp_path: Path)
     fgraph(ADD_STORY, tmp_path)
     fgraph(NOTE, tmp_path, now=lambda: LATE_AT_MINUS_TWO)
     assert fgraph(["show", "S-0001"], tmp_path).out.endswith(
-        "  finding  2026-01-02 UTC  the file holds it\n"
+        "  finding  2026-01-02 UTC  S-0001#1  the file holds it\n"
     )
 
 

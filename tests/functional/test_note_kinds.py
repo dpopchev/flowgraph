@@ -77,6 +77,6 @@ def test_a_decision_and_a_deviation_noted_on_a_story_are_listed_under_knowledge_
         stored(note, saved)
     assert stored(["show", "S-0001"], saved).out.endswith(
         "Tasks (0)\nKnowledge (2)\n"
-        "  decision  2026-01-01 UTC  keep one store\n"
-        "  deviation  2026-01-01 UTC  the second task was dropped\n"
+        "  decision  2026-01-01 UTC  S-0001#1  keep one store\n"
+        "  deviation  2026-01-01 UTC  S-0001#2  the second task was dropped\n"
     )

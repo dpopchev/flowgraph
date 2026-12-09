@@ -26,3 +26,9 @@ def test_the_test_paths_are_the_comma_split_of_the_text_written(
 def test_a_blank_test_paths_is_refused_naming_the_key() -> None:
     with pytest.raises(ConfigError, match=r"development\.test_paths"):
         make_config('[development]\ntest_paths = " "\n')
+
+
+def test_a_blank_test_paths_is_refused_saying_it_takes_paths_separated_by_commas() -> None:
+    with pytest.raises(ConfigError) as refused:
+        make_config('[development]\ntest_paths = ""\n')
+    assert str(refused.value) == 'development.test_paths is "": it takes paths separated by commas'

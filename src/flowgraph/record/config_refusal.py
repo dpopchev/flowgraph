@@ -46,9 +46,13 @@ _WORDS = {
 # What the archive board takes, whether its value is no text or a blank one.
 _PATH = "a path"
 
+# What the test paths take, whether its value is no text or a blank one.
+_PATHS = "paths separated by commas"
+
 # What a key takes whatever the type of its error, by the dotted key; it wins over _TAKES.
 _TAKES_BY_KEY = {
     "archive.board": _PATH,
+    "development.test_paths": _PATHS,
     "development.branch_max": "a whole number of days of 1 or more, as 1d",
     "delivery.bump": "a command line that holds {version}",
     **TAKES,

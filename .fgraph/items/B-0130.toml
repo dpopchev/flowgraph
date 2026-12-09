@@ -19,12 +19,15 @@ expected = "the refusal of a blank development.test_paths says it takes paths se
 
 [[tasks]]
 id = "T-1294"
-state = "backlog"
+state = "completed"
 title = "Name development.test_paths in _TAKES_BY_KEY of config_refusal.py -> a blank value is refused as taking paths separated by commas"
 description = "Files: src/flowgraph/record/config_refusal.py (a _PATHS = \"paths separated by commas\" constant beside _PATH, and \"development.test_paths\": _PATHS in _TAKES_BY_KEY), tests/record/config/test_config_test_paths.py (the one test of the check, one assert on the whole refusal line). Drafted by haiku-b0130 on 2026-12-09: red exit 1 (\"it takes a command line\"), green exit 0; the full suite under the edit not run (B-0130#1). No document quotes this refusal."
 check = "uv run pytest -q -p no:cacheprovider tests/record/config/test_config_test_paths.py::test_a_blank_test_paths_is_refused_saying_it_takes_paths_separated_by_commas"
 expected_output = "a blank development.test_paths (fgraph config set development.test_paths \"\", and make_config of a blank value) is refused with: development.test_paths is \"\": it takes paths separated by commas"
 created = 2026-12-09 13:28:58+00:00
+started = 2026-12-09 13:29:40+00:00
+completed = 2026-12-09 13:33:26+00:00
+commit = "5acef61d9fa82518b7534c0a46377016ea90cafe"
 
 [[knowledge]]
 kind = "finding"
@@ -34,3 +37,20 @@ mark = "open"
 about = [
     "configuration",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "B-0130#1 settled on 2026-12-09 by lane haiku-b0130: make check in the worktree with T-1294 at 5acef61d, exit 0, 7873 passed in 118.82s, lint and typecheck clean; no test fails with the change. The coordinator read the diff of 5acef61d: two files, the _PATHS entry in src/flowgraph/record/config_refusal.py and one test in tests/record/config/test_config_test_paths.py."
+noted = 2026-12-09 13:33:55+00:00
+mark = "standing"
+about = [
+    "configuration",
+]
+supersedes = [
+    "B-0130#1",
+]
+
+[[progress]]
+text = "red: exit 1 (the check's test was absent from the file, so the first run before the test was added exited 4 with not found; with the test added, the refusal reads \"it takes a command line\")"
+noted = 2026-12-09 13:30:14+00:00
+task = "T-1294"

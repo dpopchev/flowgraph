@@ -1,5 +1,5 @@
 id = "B-0094"
-state = "backlog"
+state = "started"
 title = "Cut the examples of docs/reference.md and docs/domain-model.md that show a printed day without UTC from every one to none"
 description = "Filed on 2026-12-05 by the coordinator from the hand-back of S-0197 (the stop condition of T-1123 named them a next Task). Docs only. Its Tasks are written when it is ordered."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-05 10:34:47+00:00
+started = 2026-12-09 19:34:48+00:00
+agent = "haiku-b0094"
 filed_during = "S-0197"
 amends = "S-0197"
 

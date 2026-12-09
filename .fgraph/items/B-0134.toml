@@ -17,7 +17,7 @@ expected = "fgraph complete refuses a Task whose check passes before the commit 
 
 [[tasks]]
 id = "T-1304"
-state = "started"
+state = "completed"
 title = "Give the functional helper of tests/functional/command.py a failing red runner by default -> every fgraph and mcp_session call of the functional tests is handed run_red"
 description = "Changes tests/functional/command.py only. A guard: its check passes on the current code (3100 passed at 762fbcae, probe sonnet-b0134 of 2026-12-09). It keeps tests/functional green once T2 asks red of a complete at a commit not citing the Task: the fix alone gave 84 failed and 273 errors, the fix with this default 1 failed (tests/functional/test_complete_red_proof.py::test_a_work_commit_citing_no_task_runs_no_red_proof, replaced by T3). run() of src/flowgraph/cli.py keeps no_red (src/flowgraph/parser/not_given.py) as its own default; the new default lives in the helper alone."
 check = "uv run pytest -q -n auto tests/functional"
@@ -25,6 +25,8 @@ guard = true
 expected_output = "tests/functional/command.py defines red_fails (returns 1) and puts it as run_red in the given effects of fgraph() and mcp_session(); a test's own run_red still replaces it; tests/functional passes on the current check_task_red"
 created = 2026-12-09 15:04:58+00:00
 started = 2026-12-09 15:05:59+00:00
+completed = 2026-12-09 15:16:36+00:00
+commit = "046df2fa118121152c41d32d52d25d7a66a03662"
 
 [[tasks]]
 id = "T-1305"

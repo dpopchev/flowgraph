@@ -128,3 +128,14 @@ mark = "open"
 about = [
     "knowledge-line",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The two directions in which fgraph about reads the lines of a term are filed as Spike Q-0011, which settles the one meaning. Filed on the word of the developer of 2026-12-10 (close) at the close of F-0050."
+noted = 2026-12-10 12:43:27+00:00
+about = [
+    "term",
+]
+supersedes = [
+    "S-0266#1",
+]

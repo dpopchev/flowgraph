@@ -409,8 +409,9 @@ of work item. The developer said so on 2026-11-21.
   that waits for nothing can start; with the development off the next to start
   alone, the first such line of the queue, as before. With the development on
   a line can start only once planned (S-0127): a work item holds a Task, a
-  Feature's work items in Backlog each hold one, under a started Feature as in
-  the Backlog; with `development.driver` agent planned also means each work
+  Feature needs Tasks on its first work item alone, the first in start order of
+  its Backlog (a later one is refused at its own start), under a started Feature
+  as in the Backlog; with `development.driver` agent planned also means each work
   item holds a complexity (S-0129), and with the driver a developer the Tasks
   alone decide; a line not planned reads `[]`. With the
   development off the Tasks are not read. The more-line of the Backlog reads
@@ -3402,8 +3403,9 @@ and its merge tool.
   `F-0001 is removed already`; one with no work item in Backlog,
   `F-0001 has no work item in Backlog to start with`; one whose first work
   item has no Task, `F-0001 cannot start: S-0001 has no Task to start with`;
-  with the development on, one whose work item in Backlog has no Task, the
-  first in start order named, `F-0001 cannot start: S-0002 has no Task to start with`;
+  with the development on, one whose first work item in start order has no Task
+  (a Feature needs Tasks on its first work item alone), `F-0001 cannot start:
+  S-0001 has no Task to start with`;
   with the development on and `development.driver` agent, one whose work item
   in Backlog has no complexity, the first in start order named, `F-0001 cannot
   start: S-0002 has no complexity to start with: set it with fgraph amend

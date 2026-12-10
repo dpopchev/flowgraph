@@ -64,3 +64,13 @@ description = "It changes src/flowgraph/work_item/views.py (rules: list[str] aft
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_story_rules_shown.py && uv run pytest -q -p no:cacheprovider tests/status tests/brief tests/work_item tests/functional/test_show_json.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines'"
 expected_output = "fgraph show of a Story stated in rules prints given, when, then one line \"rule N  TEXT\" per rule, a rule of several lines under column 15 (B-0143#2), and fgraph brief prints the same through show_text; the JSON of fgraph show and fgraph brief holds criterion.rules as a list of strings, null for every form that states no rules"
 created = 2026-12-10 16:15:47+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The list of tests the last Task of S-0251 (T-1441) breaks is not complete: the sample of drafter opus-s0251 of 2026-12-10 at f63ac400 left out the brief JSON change, the verify and land warnings, the RulesError of src/flowgraph/work_item/file.py and the split of src/flowgraph/held/knowledge_file.py, so tests/brief/test_document.py likely fails too. Also from that draft, taken by the coordinator as a routine call: amend reads a Story stated in rules with no warning (--then turns it back into one state), which takes half of S-0257 and differs from T-1434 of S-0252, which plans an amend warning for cases; S-0252 is re-read after S-0251 lands (S-0252#1)."
+noted = 2026-12-10 16:15:54+00:00
+mark = "open"
+about = [
+    "criterion",
+    "form",
+]

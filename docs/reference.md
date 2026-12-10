@@ -38,7 +38,9 @@ ref (`S-0001#2`) and its text, with no bucket (S-0245). The fourth kind,
 `standing-line-path-gone`, lists each live standing line, whatever the bucket of its item, whose
 governed path is gone: no file or folder of that name, a trailing `/` ignored, from the top of the
 git work tree of the record; one finding per path, by its ref and the path, with no bucket
-(S-0246). It writes nothing and takes no lock (S-0230, S-0244). `--format json`
+(S-0246). The fifth kind, `doc-no-standing-line`, lists each doc that no live standing line
+governs, the docs being `README.md` and every `docs/**/*.md`, by its path and its first heading,
+with no bucket (S-0267). It writes nothing and takes no lock (S-0230, S-0244). `--format json`
 prints the same findings as one JSON document, `{"kinds": [{"kind": "item-about-no-term",
 "found": [{"bucket": ..., "subject": ID, "title": ...}]}, {"kind": "term-nothing-is-about",
 "found": [{"bucket": null, "subject": NAME, "title": MEANING}]}]}`, keys sorted, every kind present

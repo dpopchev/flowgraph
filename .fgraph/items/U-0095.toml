@@ -1,5 +1,5 @@
 id = "U-0095"
-state = "backlog"
+state = "started"
 title = "Cut the format errors of fgraph shortfall that reach the usage refusal only through a subclass of the FormatError of flowgraph.graph from one to none"
 description = "Found by lane sonnet-s0230 on 2026-12-10 at T-1378: the refusal of --format xml exits 2 only because ShortfallFormatError subclasses the FormatError of the graph; a plain ValueError subclass would print a traceback, since REFUSALS in src/flowgraph/parser/refusals.py (not named by the brief of S-0230) lists errors one by one. Its Tasks are written when it is ordered."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-10 05:12:36+00:00
+started = 2026-12-10 06:51:47+00:00
+agent = "haiku-u0095"
 filed_during = "S-0230"
 
 [criterion]

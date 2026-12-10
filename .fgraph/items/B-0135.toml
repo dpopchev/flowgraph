@@ -1,5 +1,5 @@
 id = "B-0135"
-state = "backlog"
+state = "started"
 title = "Cut the completes fgraph complete accepts at a sha that holds none of the work of the Task from every one to none"
 about = [
     "task",
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-09 14:19:53+00:00
+started = 2026-12-10 00:19:21+00:00
+agent = "haiku-b0135"
 depends_on = [
     "B-0129",
 ]

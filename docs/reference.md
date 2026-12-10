@@ -897,6 +897,33 @@ fgraph status
 # Completed (0)
 ```
 
+A Story may state its Then as rules instead, each a `--rule` that holds after
+the When, given once per rule, two or more (S-0251). Exactly one of `--then` and
+`--rule` is given:
+
+```sh
+fgraph add story "Raise the forms of a Then from one to two" \
+  --given "a record with no items" \
+  --when "a Story is added with its rules" \
+  --rule "fgraph show prints each rule on a line of its own" \
+  --rule "the JSON holds the rules as a list"
+# added S-0002
+
+fgraph add story "a title" --given G --when W --then T --rule R
+# fgraph add story: error: argument --rule: not allowed with argument --then
+
+fgraph add story "a title" --given G --when W
+# fgraph add story: error: one of the arguments --then --rule is required
+
+fgraph add story "a title" --given G --when W --rule R
+# fgraph: error: a Then stated in rules takes 2 rules or more, not 1
+
+fgraph add story "a title" --given G --when W --rule R --rule " "
+# fgraph: error: rule 2 is empty
+```
+
+Each exits 2 and adds nothing. An Upkeep takes `--then` alone.
+
 fgraph prints the four buckets in kebab case -- backlog, in-progress, completed, removed -- in
 every text and every JSON document, the developer's decision of 2026-11-23 (S-0137); this
 README names them in its prose as before.

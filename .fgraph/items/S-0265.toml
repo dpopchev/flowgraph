@@ -35,7 +35,7 @@ commit = "56404e90c29b31daaf7f2769d6a57ee63cb00637"
 id = "T-1397"
 state = "blocked"
 title = "Raise the criteria of a Feature fgraph graph holds from none to every one a work item realizes -> each a node with a realizes edge from its work item"
-description = "It changes src/flowgraph/graph/view.py (_feature_parts adds the criterion nodes, _item_parts the realizes edges, EDGES gets \"realizes\" after \"under\", a helper for the criterion id FEATURE:N, a colon since FEATURE#N is the ref of a line) and tests/functional/test_graph_criterion.py (new). The text of a criterion is read with criterion_at of src/flowgraph/feature/realizes.py, which it does not change. After T-1396, since both change EDGES. From the draft of drafter sonnet-s0265 of 2026-12-10: no existing test builds a --realizes record, so no existing test fails; the check exited 4 on main."
+description = "It changes src/flowgraph/graph/view.py (_feature_parts adds the criterion nodes, _item_parts the realizes edges, EDGES gets \"realizes\" after \"under\", a helper for the criterion id FEATURE:N, a colon since FEATURE#N is the ref of a line), tests/functional/test_graph_criterion.py (new) and tests/functional/test_bucket_names.py (test_the_graph_names_the_bucket_of_each_node: its record holds a Story with --realizes 1, so its dict gains \"F-0001:1\": None). The text of a criterion is read with criterion_at of src/flowgraph/feature/realizes.py, which it does not change. After T-1396, since both change EDGES. From the draft of drafter sonnet-s0265 of 2026-12-10: the draft saw no test that builds a --realizes record; lane sonnet-s0265 found tests/functional/test_bucket_names.py, which does. The check exited 4 on main."
 check = "bash -c 'uv run pytest -q tests/functional/test_graph_criterion.py'"
 expected_output = "fgraph graph on a Feature F-0001 with two criteria and a Story under it added with --realizes 1 holds a node F-0001:1 of kind criterion, titled with the text of the criterion, bucket null, and no node F-0001:2; an edge (\"realizes\", the Story, F-0001:1); a Story that realizes none, or stands alone, gives no such node or edge. EDGES of src/flowgraph/graph/view.py holds \"realizes\" right after \"under\""
 created = 2026-12-10 08:54:23+00:00
@@ -62,3 +62,8 @@ description = "It changes docs/reference.md, docs/domain-model.md, README.md and
 check = "bash -c \"grep -q 'noted on' docs/reference.md && grep -q 'criterion' docs/reference.md\""
 expected_output = "The fgraph graph section of docs/reference.md (from line 555, with its jq examples at 631 and 638) lists the kinds of edge as EDGES holds them, nodes of kind line (live and superseded) and of kind criterion; docs/domain-model.md no longer says at line 942 that realizes is not read by fgraph graph and its section on fgraph graph (from line 1392) says the same as reference.md; README.md line 52 and its row at line 90 agree; the --help of fgraph graph in src/flowgraph/parser/views.py agrees where it lists kinds"
 created = 2026-12-10 08:54:29+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1397 names tests/functional/test_bucket_names.py too, added by the coordinator on 2026-12-10 under F-0050#4 after lane sonnet-s0265 blocked it: the test pins the bucket of every node of a record that holds a Story with --realizes 1, and the new criterion node F-0001:1 (bucket null) is one more entry. The check and the expected output are unchanged."
+noted = 2026-12-10 09:32:23+00:00

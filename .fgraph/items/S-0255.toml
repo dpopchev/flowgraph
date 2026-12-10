@@ -1,0 +1,21 @@
+id = "S-0255"
+state = "backlog"
+title = "Raise the forms of a Then that the run: lines of fgraph land print from one state to rules and cases too"
+description = "The line is built by run_line of src/flowgraph/criterion/run.py:16-28, which gives run: WHEN -> THEN for a Scenario (read by sonnet-criterionforms). The wording of a line for a rule and for a case is settled at the draft."
+parent = "F-0049"
+realizes = 5
+about = [
+    "criterion",
+    "form",
+    "landing",
+]
+complexity = "low"
+created = 2026-12-10 07:52:46+00:00
+depends_on = [
+    "S-0252",
+]
+
+[criterion]
+given = "A record with the development on that holds a started Story stated in rules, every Task of it completed, where fgraph land prints [WARN] not implemented yet in place of its run: line"
+when = "fgraph land ID --message TEXT is run on the Story, and on one stated in cases"
+then = "After the line landed ID at SHA, fgraph land prints one run: line per rule or per case, each holding the When, and no warning"

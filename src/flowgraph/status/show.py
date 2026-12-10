@@ -5,19 +5,11 @@ from collections.abc import Iterable, Sequence
 from flowgraph.feature import CriterionRow, FeatureDetail, criteria_rows
 from flowgraph.knowledge import KnowledgeRow, line_text, superseded_text, utc_day
 from flowgraph.status.buckets import BUCKETS
+from flowgraph.status.field import field_line
 from flowgraph.status.show_task import task_rows
 from flowgraph.story import StoryDetail, StoryRow
 from flowgraph.upkeep import UpkeepDetail, UpkeepRow
 from flowgraph.work_item import ProgressRow
-
-
-def field_line(label: str, text: str, width: int = 13) -> str:
-    """The line of a field: its label padded to width, its text, each later line under the first.
-
-    A field of one line is the label and the text alone.
-    """
-    under = "\n" + " " * (2 + width)
-    return f"  {label:<{width}}{text.replace(chr(10), under)}\n"
 
 
 def _knowledge_lines(item: str, knowledge: Sequence[KnowledgeRow]) -> list[str]:
@@ -191,7 +183,8 @@ def show_text(detail: StoryDetail | UpkeepDetail) -> str:
     for task in detail.tasks:
         lines.append(f"  {task.id}  {task.title}\n")
         lines.extend(
-            f"    {label:<17}{value}\n" for label, value in task_rows(task, detail.progress)
+            field_line(label, value, width=17, indent=4)
+            for label, value in task_rows(task, detail.progress)
         )
     return "".join(
         [*lines, *_knowledge_lines(detail.id, detail.knowledge), *_progress_lines(detail.progress)]

@@ -8,6 +8,7 @@ from collections.abc import Iterable
 
 from flowgraph.knowledge import utc_day
 from flowgraph.status.buckets import BACKLOG_BUCKET, BUCKETS
+from flowgraph.status.field import field_line
 from flowgraph.status.show_document import canonical_text, task_part
 from flowgraph.task import TaskRow
 from flowgraph.work_item import BLOCKED, ProgressRow, WorkItemDetail
@@ -54,7 +55,7 @@ def task_text(work_item: WorkItemDetail, task: TaskRow) -> str:
     return "".join(
         [
             f"{task.id}  {task.title}\n",
-            *(f"  {label:<17}{value}\n" for label, value in rows),
+            *(field_line(label, value, width=17) for label, value in rows),
         ]
     )
 

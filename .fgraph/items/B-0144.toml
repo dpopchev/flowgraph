@@ -18,30 +18,51 @@ seen_on = "fgraph 0.45.0"
 
 [[tasks]]
 id = "T-1392"
-state = "backlog"
+state = "completed"
 title = "Align the later lines of a Task row of fgraph show -> under the column of the first value"
 description = "Adds src/flowgraph/status/field.py: field_line moved from src/flowgraph/status/show.py, with a keyword indent=2 so the later lines start at indent + width; the callers of B-0143 print as before. Changes src/flowgraph/status/show.py: imports field_line from src/flowgraph/status/field.py; the Task rows become field_line(label, value, width=17, indent=4). Adds tests/status/test_show_task_rows.py (pytestmark view): the later lines of a Task description sit at column 21; a row of one line is shown as before."
 check = "uv run pytest -q tests/status/test_show_task_rows.py"
 expected_output = "fgraph show of a work item with a Task whose description holds three lines prints lines 2 and 3 at 21 spaces (4 + 17), under the first value; a row of one line prints as before; tests/status/test_show_task_rows.py passes"
 created = 2026-12-10 08:04:41+00:00
+started = 2026-12-10 08:05:33+00:00
+completed = 2026-12-10 08:07:07+00:00
+commit = "1b0134d522e81add10e9a7a105cab95bdf1182d0"
 
 [[tasks]]
 id = "T-1393"
-state = "backlog"
+state = "completed"
 title = "Align the later lines of the Task of fgraph show T-nnnn -> under the column of the first value"
 description = "Changes src/flowgraph/status/show_task.py: the rows of task_text become field_line(label, value, width=17), imported from src/flowgraph/status/field.py, in place of the f-string of each row. Adds tests/status/test_show_task_text.py (pytestmark view): the later lines of a Task description in fgraph show T sit at column 19; the first line is unchanged."
 check = "uv run pytest -q tests/status/test_show_task_text.py"
 expected_output = "fgraph show T-0001 of a Task whose description holds three lines prints lines 2 and 3 at 19 spaces (2 + 17); its other rows and --format json are unchanged; tests/status/test_show_task_text.py passes"
 created = 2026-12-10 08:04:54+00:00
+started = 2026-12-10 08:07:11+00:00
+completed = 2026-12-10 08:08:14+00:00
+commit = "83b7c25da9afc3acc1224cb62adc997017734600"
 
 [[tasks]]
 id = "T-1394"
-state = "backlog"
+state = "completed"
 title = "Align the later lines of the description of a Feature in fgraph brief -> under the column of the first value"
 description = "Changes src/flowgraph/brief/text.py: in _feature the description is field_line(\"description\", feature.description), imported from src/flowgraph/status/field.py, in place of the f-string, when there is one. Adds tests/brief/test_feature_description.py (pytestmark view): the later lines of a Feature description sit at column 15 in the brief; a description of one line is shown as before. tests/brief/test_text.py still passes."
 check = "uv run pytest -q tests/brief/test_feature_description.py"
 expected_output = "fgraph brief of a Story under a Feature whose description is \"d1\\nd2\" prints \"  description  d1\" then \"d2\" at 15 spaces; a description of one line prints as before; tests/brief/test_feature_description.py passes"
 created = 2026-12-10 08:05:03+00:00
+started = 2026-12-10 08:08:17+00:00
+completed = 2026-12-10 08:09:12+00:00
+commit = "a96e926af75c12f1782d3b87477def75e2324f4f"
+
+[[tasks]]
+id = "T-1395"
+state = "completed"
+title = "Shorten the docstring lines over 100 columns in the files of T-1392 to T-1394 -> ruff passes on them"
+description = "Changes the docstrings only, shortened to 100 columns (E501): src/flowgraph/status/field.py, tests/status/test_show_task_rows.py, tests/status/test_show_task_text.py, tests/brief/test_feature_description.py. The fix sits uncommitted in the worktree from lane haiku-b0144; the output of T-1392 to T-1394 is closed, so this Task carries it (B-0127#5)."
+check = "uv run ruff check src/flowgraph/status/field.py tests/status/test_show_task_rows.py tests/status/test_show_task_text.py tests/brief/test_feature_description.py"
+expected_output = "uv run ruff check on src/flowgraph/status/field.py, tests/status/test_show_task_rows.py, tests/status/test_show_task_text.py and tests/brief/test_feature_description.py exits 0; make check passes; no behavior changes"
+created = 2026-12-10 08:17:22+00:00
+started = 2026-12-10 08:18:05+00:00
+completed = 2026-12-10 08:22:38+00:00
+commit = "0f30b5a18bd76183cc88fac3a6a01c7f6fbc0c11"
 
 [[knowledge]]
 kind = "decision"

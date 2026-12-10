@@ -17,6 +17,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-10 05:22:51+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0230 on 2026-12-10 on main at e81b626a (installed fgraph 0.43.0 rebuilt by the landing), in a throwaway record holding term alpha, S-0001 (Backlog, about alpha), S-0002 (Backlog, about no term) and S-0003 (completed, about no term). fgraph shortfall exits 0: \"item-about-no-term (2)\", \"backlog (1) S-0002 untagged backlog\", \"completed (1) S-0003 untagged done\". fgraph shortfall --format json exits 0: {\"kinds\":[{\"kind\":\"item-about-no-term\",\"found\":[{\"bucket\":\"backlog\",\"subject\":\"S-0002\",...},{\"bucket\":\"completed\",\"subject\":\"S-0003\",...}]}]}. The tool shortfall through fgraph mcp tools/call answers the same JSON. S-0001 is listed by none. git log, git status and the md5 of every file under .fgraph are the same before and after each of the three runs: it writes nothing."
+on = 2026-12-10 05:24:18+00:00
+
 [criterion]
 given = "a record that holds an item about no term in the Backlog and another that is completed"
 when = "the developer runs the read, as text or JSON, a command or a tool"

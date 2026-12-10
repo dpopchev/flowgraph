@@ -1,5 +1,5 @@
 id = "S-0244"
-state = "started"
+state = "completed"
 title = "Raise the kinds the read of F-0048 lists from the items about no term to the terms nothing is about too"
 description = "A leaf of F-0048, split from S-0230 on 2026-12-09 on the word of the developer (recommended): the second kind of the first output of the inbox note 2026-12-07-claude-audit-vocabulary-and-knowledge.md, kept whole on S-0230: \"the terms nothing is about\". Open on S-0230#1: whether the read leaves out the terms of the process (backlog, story, ...) that no item is about. Its Tasks are written when it is ordered."
 parent = "F-0048"
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-09 07:34:51+00:00
 started = 2026-12-10 05:22:49+00:00
+completed = 2026-12-10 05:50:27+00:00
 agent = "haiku-s0244"
+commit = "28831cdf"
 depends_on = [
     "S-0230",
 ]

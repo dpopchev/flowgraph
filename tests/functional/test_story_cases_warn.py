@@ -1,8 +1,8 @@
-"""The warnings of a Story stated in cases, until S-0255 and S-0256 build what they stand for.
+"""The warning of a Story stated in cases, until S-0256 builds the Bug it stands for.
 
 On a completed Story stated in cases, `fgraph verify S-0001 --no TEXT` exits 0, prints the answer
-then the warning of the Bug, keeps the answer no and files no Bug; `fgraph land` prints the
-warning of the run line in place of its run line and exits 0. Run end to end in a temporary
+then the warning of the Bug, keeps the answer no and files no Bug; `fgraph land` prints one run
+line per case and exits 0. Run end to end in a temporary
 directory, the landing on the fake of the port of git (F-0047#1).
 """
 
@@ -28,7 +28,6 @@ STANDING_ALONE: tuple[Argv, ...] = (ADD_STORY, ADD_TASK, ["start", "S-0001"], *C
 BUG_WARNING = (
     "[WARN] not implemented yet: the Bug a no at fgraph verify files for a Then stated in cases\n"
 )
-RUN_WARNING = "[WARN] not implemented yet: the run line of a Then stated in cases\n"
 
 
 class TestACompletedStoryStatedInCasesVerifiedNo:
@@ -55,7 +54,7 @@ class TestACompletedStoryStatedInCasesVerifiedNo:
         assert fgraph(["show", "B-0001"], tmp_path).status == 2
 
 
-def test_a_story_of_cases_landed_prints_the_warning_in_place_of_its_run_line(
+def test_a_story_of_cases_landed_prints_one_run_line_per_case(
     tmp_path: Path,
 ) -> None:
     repo = FakeGit(tmp_path / "project")
@@ -78,4 +77,10 @@ def test_a_story_of_cases_landed_prints_the_warning_in_place_of_its_run_line(
     done = repo.commit_all(worktree, "feat: do the work")
     run(["complete", "T-0001", "--commit", done], worktree)
     landing = run(["land", "S-0001", "--message", "feat: land S-0001"], checkout)
-    assert (landing.status, landing.out.splitlines()[1] + "\n") == (0, RUN_WARNING)
+    assert (landing.status, landing.out.splitlines()[1:]) == (
+        0,
+        [
+            "run: an action with one input -> one output",
+            "run: an action with an input -> an output",
+        ],
+    )

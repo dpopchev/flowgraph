@@ -2885,16 +2885,14 @@ fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 # run: a Story is added -> fgraph status lists it under Backlog
 ```
 
-The second line names the When and the Then of the criterion of the Story, to
-run on `main` at the commit named above it; `fgraph verify S-0001 --yes` or
+The lines after the first name the criterion of the Story, to run on `main` at
+the commit named above it: a Story stated as one Then prints its When and its
+Then, as `run: <when> -> <then>`; a Story stated in rules prints one line per
+rule, `run: <when> -> <rule>`, and a Story stated in cases one line per case,
+`run: <when> with <input> -> <output>`. `fgraph verify S-0001 --yes` or
 `fgraph verify S-0001 --no` keeps the answer. A Bug prints its expected alone,
 as `run: <expected>`; a Spike lands with its answer and prints no such line; a
-part written over several lines is printed on one. A Story stated in rules
-prints, until S-0256, the warning
-`[WARN] not implemented yet: the run line of a Then stated in rules` in place
-of its run line, and the land exits 0.
-A Story stated in cases prints the warning
-`[WARN] not implemented yet: the run line of a Then stated in cases` in the same place.
+part written over several lines is printed on one.
 
 It merges the branch `wi/S-0001-*` into `main` as one merge commit under
 that message, completes the Story at that commit, commits the record as

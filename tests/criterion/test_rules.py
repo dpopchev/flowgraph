@@ -78,10 +78,8 @@ def test_every_other_form_has_no_rules(criterion: Criterion) -> None:
     assert criterion_rules(criterion) == []
 
 
-def test_the_run_line_of_rules_is_the_warning_line() -> None:
-    assert run_line(RULES) == (
-        "[WARN] not implemented yet: the run line of a Then stated in rules\n"
-    )
+def test_the_run_line_of_rules_is_one_line_per_rule() -> None:
+    assert run_line(RULES) == "run: an action -> one rule\nrun: an action -> another rule\n"
 
 
 def test_an_amended_given_keeps_the_rules() -> None:

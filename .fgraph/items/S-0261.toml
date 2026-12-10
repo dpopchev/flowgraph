@@ -1,7 +1,7 @@
 id = "S-0261"
 state = "backlog"
-title = "Raise the knowledge lines that fgraph context and fgraph knowledge list by their summary from none to every line noted with one"
-description = "A line noted without a summary is listed as today. A summary is optional, one line, at most 160 characters; one longer is refused the same way. The JSON of a line gains the key summary, the existing keys kept. Governed by S-0227#3 (the text of a listed line: kind, day, ref, text, mark, about, governs) and S-0240#3 (the text and the JSON of fgraph show REF). Seen on 2026-12-10: each of the 14 standing lines the context printed at the start of a session was cut before its rule, 7 of them at the same words (Plan agreed by the coordinator on). Settled at the draft: where the summary prints in a line of S-0227#3, the argument of the tool note of fgraph mcp, and whether the Governed by of the brief prints it. Its Tasks are drafted by the drafter and agreed before it starts."
+title = "Raise the standing lines that fgraph context lists by their first sentence from none to every one"
+description = "Amended on 2026-12-10 on the word of the developer (agree, the second iteration): no summary is stored beside a line, since it would repeat its text; the summary of a line is its first sentence, read where lines are listed. fgraph note is not changed. fgraph knowledge prints the text of a line whole (src/flowgraph/across/knowledge_list.py:174-178, read by the coordinator) and is not changed; the cut is that of fgraph context, under its budget of characters. Seen on 2026-12-10: each of the 14 standing lines the context printed at the start of a session was cut before its rule, 7 of them at the same words (Plan agreed by the coordinator on). The lines already noted open with who decided, so this Story shows the rule of a line only once lines are written with the rule first, the wording rule sent to ~/.claude. Settled at the draft: what ends a first sentence (a ref such as S-0001#2 and a path hold a full stop), what prints of a first sentence longer than the budget, and whether the hook of a session start and the Governed by of the brief take the same cut. Governed by S-0227#3 (the text of a listed line). Its Tasks are drafted by the drafter and agreed before it starts."
 parent = "F-0050"
 realizes = 1
 about = [
@@ -13,6 +13,6 @@ complexity = "medium"
 created = 2026-12-10 08:12:24+00:00
 
 [criterion]
-given = "A record that holds a work item, where fgraph note takes no summary and fgraph context cuts the text of a standing line to its first characters"
-when = "fgraph note ID --decision TEXT --mark standing --summary SENTENCE is run, then fgraph context and fgraph knowledge, then fgraph note with a summary of two lines"
-then = "fgraph context and fgraph knowledge print the summary of the line in place of its cut text, fgraph show of its ref prints the summary and the whole text, and the note with a summary of two lines is refused with a line that says a summary is one line"
+given = "A record that holds a standing line whose text is of several sentences, longer than fgraph context prints of a line, so that the context cuts it after its first characters"
+when = "fgraph context is run"
+then = "The context prints the first sentence of the line whole in place of its cut text, and a line of one short sentence prints as before"

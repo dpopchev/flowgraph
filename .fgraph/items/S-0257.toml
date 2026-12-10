@@ -35,7 +35,7 @@ commit = "3dafdf1338bbb96cddc8f5f4dcee450e17406c12"
 
 [[tasks]]
 id = "T-1466"
-state = "started"
+state = "completed"
 title = "Pin the amend of a started Story between forms with its deviation -> a functional test of the shared rewrite on started work"
 description = "A guard: it changes tests/functional/test_amend_started_forms.py alone (new); _amended_started and amended_work_item both call amended_criterion, so the first Task already serves started work and this Task pins it. Worked after the first Task."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_amend_started_forms.py'"
@@ -43,6 +43,8 @@ guard = true
 expected_output = "tests/functional/test_amend_started_forms.py amends a started Story between one state, rules and cases with --deviation: the deviation line is kept, --rule or --case without one is refused as any started amend is, and the Given, the When and the Tasks stay; one assert per test, marked functional"
 created = 2026-12-10 20:41:10+00:00
 started = 2026-12-10 21:07:59+00:00
+completed = 2026-12-10 21:09:27+00:00
+commit = "130a7afbcd2da2ae67b8ece357af5c257d572572"
 
 [[tasks]]
 id = "T-1467"

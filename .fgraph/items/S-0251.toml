@@ -91,3 +91,13 @@ about = [
     "criterion",
     "form",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "rule -- one text of a Then stated in rules, a statement that holds after the When; a Story stated in rules holds two rules or more. Proposed as a term by lane opus-s0251 in its hand-back of 2026-12-10; a Spike on its meaning is filed beside this line."
+noted = 2026-12-10 19:35:10+00:00
+mark = "open"
+about = [
+    "criterion",
+    "form",
+]

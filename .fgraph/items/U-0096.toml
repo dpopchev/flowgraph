@@ -43,13 +43,15 @@ commit = "38fc9996d194a13f3f7e208da44a632a71fd7acb"
 
 [[tasks]]
 id = "T-1391"
-state = "started"
+state = "completed"
 title = "Read the parts of a criterion in fgraph show from criterion_stated -> src/flowgraph/status/show.py spells no part name"
 description = "It changes src/flowgraph/status/show.py alone: the dict of the stated parts and one import. Governed by B-0143#2: the print through field_line is not changed, so each later line of a field of several lines stays under the column of its first value. The text of fgraph brief is the text of fgraph show (U-0096#1), so it takes this change with no edit of its own. The check was seen failing on main by sonnet-u0096 on 2026-12-10 (exit 1). The commit of this Task, the last, runs make check, which the draft did not run."
 check = "bash -c \"! grep -q '\\\"hypothesis\\\"' src/flowgraph/status/show.py\""
 expected_output = "In src/flowgraph/status/show.py the parts fgraph show prints are read from criterion_stated, each named as today with a space in place of the underscore (seen on), in the order they print today; the line that prints each part that says something stays as it is"
 created = 2026-12-10 08:00:11+00:00
 started = 2026-12-10 08:36:50+00:00
+completed = 2026-12-10 08:43:24+00:00
+commit = "5d9d07bfb3673a2852c0d4d4f4645c6c6d5e998b"
 
 [[knowledge]]
 kind = "decision"

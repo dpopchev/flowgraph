@@ -25,3 +25,12 @@ description = "It changes src/flowgraph/about/term.py (new: term_rules, the walk
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_about_term_through.py'"
 expected_output = "In the Given of S-0266, fgraph about TERM --through exits 0 in text and in json and lists the settled live lines (not open, not superseded) about the term and about each term it is a kind of or part of, to any depth, each term once, nearest first, each line with its governs; the json holds the keys governed_by, items (empty until the next Task), kind \"term\", name and terms (the upper terms reached, nearest first, as RuleTerm of the file read). A word that is no term, no id and no file is still refused, exit 2"
 created = 2026-12-10 09:08:27+00:00
+
+[[tasks]]
+id = "T-1401"
+state = "backlog"
+title = "Raise the work items fgraph about TERM --through lists from none to the ones not completed that the term reaches -> each with its bucket and why"
+description = "It changes src/flowgraph/about/term.py (term_items, the section and the json key), src/flowgraph/about/touched.py (_bucket_of made public, if reused), tests/about/test_term_through.py and tests/functional/test_about_term_through_items.py (new). It reuses named_paths of src/flowgraph/brief/model.py, as S-0177 does for a ref. Decided by the coordinator on 2026-12-10 from the draft of sonnet-s0266: a work item about an upper term only is not listed. The check exited 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_about_term_through_items.py'"
+expected_output = "The answer of fgraph about TERM --through also lists, in text under Work items and in json under items, each work item not completed and not removed (backlog, started, blocked) that is tagged about the term asked (not its upper terms) or whose Tasks name a file the listed lines govern, each once, as {id, bucket, title, via} with via \"about TERM\" or \"names PATH\"; in the Given of S-0266 that is the Backlog Story about the first term and the started work item whose Task names the governed file; a Feature, a completed and a removed item are not listed"
+created = 2026-12-10 09:08:35+00:00

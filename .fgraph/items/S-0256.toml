@@ -22,6 +22,11 @@ depends_on = [
     "S-0252",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0256 on main after the landing of S-0256 in a throwaway record (development on, gate true, push off): S-0001 (--rule R1 --rule R2) and S-0002 (--case 'a=>b' --case 'c=>d'), When \"an action\", landed at bde2658 and c68a0c3. fgraph verify S-0001 --no \"it printed nothing1\" exit 0 printed \"verified S-0001 no\" and \"added B-0001 amending S-0001\"; the same on S-0002 printed \"verified S-0002 no\" and \"added B-0002 amending S-0002\"; no [WARN]. fgraph show B-0001: amends S-0001, observed \"it printed nothing1\", expected R1 and R2 on two lines, steps \"an action\", seen on bde2658; B-0002: observed \"it printed nothing2\", expected \"a => b\" and \"c => d\", steps \"an action\", seen on c68a0c3. Class CONFIRMS."
+on = 2026-12-10 21:04:17+00:00
+
 [criterion]
 given = "A record with the development on that holds a completed Story stated in rules, landed at a commit, where fgraph verify --no prints [WARN] not implemented yet"
 when = "fgraph verify ID --no TEXT is run on the Story, and on one stated in cases, then fgraph show of the Bug each files"

@@ -1,0 +1,15 @@
+id = "U-0096"
+state = "backlog"
+title = "Cut the lists of the parts of a criterion that fgraph show and fgraph brief each spell out from four to one"
+description = "A step done first so that each form of the Feature of the criterion forms is one new case and not four. From the hand-back of sonnet-criterionforms on 2026-12-10, read on main, not run: the key list is at src/flowgraph/status/show.py:155-166, src/flowgraph/status/show_document.py:79-90, src/flowgraph/brief/document.py:67-80 and src/flowgraph/work_item/views.py:100-110; two paths fill the view, src/flowgraph/work_item/projection.py:133 through criterion_parts and src/flowgraph/work_item/detail_file.py:69 through the model_dump of the file model. Governed by B-0143#2 (src/flowgraph/status/show.py: a field of several lines prints under the column of its first value). Its Tasks are drafted by the drafter and agreed by the developer before it starts."
+about = [
+    "criterion",
+    "brief",
+]
+complexity = "medium"
+created = 2026-12-10 07:51:54+00:00
+
+[criterion]
+given = "A record that holds a Story, a Bug filed with its steps and a completed Spike, and the ten parts of a criterion (given, when, then, observed, expected, steps, seen_on, hypothesis, decision, answer) spelled out in four places beside criterion_parts: src/flowgraph/status/show.py, src/flowgraph/status/show_document.py, src/flowgraph/brief/document.py and src/flowgraph/work_item/views.py"
+when = "fgraph show ID, fgraph show ID --format json and fgraph brief ID --format json are run on each of the three items"
+then = "Each prints what it printed before the change, and the parts of a criterion are listed in one place that the four read"

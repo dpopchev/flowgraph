@@ -1136,7 +1136,10 @@ once the brackets, quotes and punctuation around it and one leading dot-slash ar
 line number or a test name after a colon cut, or a directory of two segments or more above the path written with a
 trailing slash (src/flowgraph/ yes, src/ no). A path joined to other text with no space -- after an equals sign, inside
 markup, before a comma -- is not named. `src/gate.py` is named in `changed: src/gate.py holds
-the gate`, and is not named in `tests/src/gate.py` or in `src/gate.pyi`.
+the gate`, and is not named in `tests/src/gate.py` or in `src/gate.pyi`. A complete whose brief
+names such a path is also refused at a sha that changes none of the files its brief names
+(`check_sha_names_task` of `src/flowgraph/development/named_sha.py`, B-0135); a brief that names
+no path is not judged.
 
 `--format json` prints the same as one JSON document, a contract: the keys are sorted, the
 indent is two, the text ends with a newline, a key that holds nothing is `null` and a list that

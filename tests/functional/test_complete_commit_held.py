@@ -149,6 +149,7 @@ def test_a_task_of_a_record_git_ignores_is_refused_the_same(repo: FakeGit) -> No
 def test_a_task_completed_at_the_commit_its_branch_is_on_is_completed(
     worktree: Path, repo: FakeGit, length: int
 ) -> None:
+    commit_file(worktree, repo, "work.txt")
     sha = repo.head(worktree).sha[:length]
     done = complete_at(worktree, repo, sha)
     assert (done.status, done.out) == (0, f"completed T-0001 of S-0001 at {sha}\n")

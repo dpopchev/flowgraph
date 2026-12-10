@@ -41,7 +41,7 @@ def repo(tmp_path: Path) -> FakeGit:
     return FakeGit(tmp_path / "project")
 
 
-def started_task(repo: FakeGit, config: str) -> Path:
+def started_task(repo: FakeGit, config: str, output: str = "changed: a.py and docs/n.md") -> Path:
     """The worktree of a started Story that holds T-0001, started, under that configuration."""
     checkout = repo.checkout
     record = checkout / ".fgraph"
@@ -55,7 +55,7 @@ def started_task(repo: FakeGit, config: str) -> Path:
         "--parent",
         "S-0001",
         "--output",
-        "changed: a.py and docs/n.md",
+        output,
     ]
     for argv in (
         ["add", "story", TITLE, *CRITERION],
@@ -124,6 +124,6 @@ def test_a_record_with_no_lint_completes_a_task_without_running_one(repo: FakeGi
 
 
 def test_a_commit_of_the_record_alone_runs_no_lint(repo: FakeGit) -> None:
-    worktree = started_task(repo, ON)
+    worktree = started_task(repo, ON, "an output")
     sha = repo.head(worktree).sha
     assert complete(worktree, repo, sha).status == 0

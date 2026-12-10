@@ -36,9 +36,10 @@ commit = "18ada4b5821d202ebac9f99f1e6a4cda4e646bef"
 
 [[tasks]]
 id = "T-1461"
-state = "backlog"
+state = "started"
 title = "Say the forms of the Then of an Upkeep in the docs -> docs/reference.md and docs/domain-model.md name rules and cases beside the one state"
 description = "It changes docs/reference.md (the sentence near line 925 that says an Upkeep takes --then alone, and the criterion paragraph of the Upkeep near line 3020) and docs/domain-model.md (the Upkeep row of the table near line 84). Worked after the first Task. From the draft of haiku-s0253; the check exits 1 on main."
 check = "bash -c 'grep -q -F \"takes the forms of a Story\" docs/reference.md && grep -q -F \"as rules or as cases, says it still holds\" docs/reference.md && grep -q -F \"as rules or as cases, says it still holds\" docs/domain-model.md'"
 expected_output = "docs/reference.md says, after the add of a Story, that an Upkeep takes the forms of a Story, one of --then, --rule or --case, and its criterion paragraph says its Then, one state or as rules or as cases, says it still holds; docs/domain-model.md gives the Upkeep row of its table the same words"
 created = 2026-12-10 20:37:36+00:00
+started = 2026-12-10 20:41:13+00:00

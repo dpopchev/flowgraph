@@ -55,3 +55,12 @@ description = "It changes src/flowgraph/parser/add.py (--case, append, metavar I
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/parser/test_add_story_cases.py tests/functional/test_story_cases_added.py && uv run pytest -q -p no:cacheprovider tests/parser tests/functional/test_show_json.py tests/functional/test_complete_bug.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright'"
 expected_output = "fgraph add story --given G --when W --case 'I=>O' --case 'I=>O' exits 0 and prints added S-0001, and fgraph show of it prints the case lines; a case split at its first => with no =>, a blank side or a newline, fewer cases than the least, and any two of --then, --rule and --case are each refused with exit 2 naming the option"
 created = 2026-12-10 15:58:39+00:00
+
+[[tasks]]
+id = "T-1434"
+state = "backlog"
+title = "Warn from brief, land, verify and amend on a Story of cases -> each prints [WARN] not implemented yet: WHAT and exits 0, nothing written"
+description = "It changes src/flowgraph/brief/document.py, src/flowgraph/criterion/run.py, src/flowgraph/work_item/verify.py, src/flowgraph/work_item/amend.py, src/flowgraph/work_item/amend_criterion.py and tests/functional/test_story_cases_warn.py (new), with a Cases case beside the rules case S-0251 adds, through the warn helper S-0251 leaves; the names are an estimate, set from the diff of S-0251 (S-0252#1). The first command exited 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_story_cases_warn.py && uv run pytest -q -p no:cacheprovider tests/functional tests/work_item tests/criterion tests/brief && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright'"
+expected_output = "On a Story of cases, fgraph brief, fgraph land, fgraph verify --no and fgraph amend each exit 0, print the WARN line naming the command, and change no file of the record"
+created = 2026-12-10 15:58:48+00:00

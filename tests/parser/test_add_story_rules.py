@@ -87,7 +87,7 @@ def test_a_rule_beside_a_then_exits_2_naming_both(capsys: pytest.CaptureFixture[
 def test_neither_then_nor_rule_exits_2_naming_both(capsys: pytest.CaptureFixture[str]) -> None:
     assert refused(BASE, capsys) == (
         2,
-        "fgraph add story: error: one of the arguments --then --rule is required",
+        "fgraph add story: error: one of the arguments --then --rule --case is required",
     )
 
 

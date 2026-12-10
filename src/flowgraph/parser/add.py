@@ -4,12 +4,13 @@ a Feature and a term."""
 import argparse
 
 from flowgraph.parser.base import Commands, new_command
+from flowgraph.parser.case import case_split
 
 
 def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
     """The parser of each kind of item `fgraph add` takes, under its name."""
     story = new_command(
-        kinds, "story", "new behavior, with its Given / When and its Then or its rules"
+        kinds, "story", "new behavior, with its Given / When and its Then, its rules or its cases"
     )
     story.add_argument("title", metavar="TITLE", help="what is true once the Story is completed")
     story.add_argument("--given", required=True, metavar="STATE", help="the initial state")
@@ -21,6 +22,13 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
         action="append",
         metavar="RULE",
         help="a rule that holds after the action, in place of --then; once per rule, 2 or more",
+    )
+    then.add_argument(
+        "--case",
+        action="append",
+        type=case_split,
+        metavar="INPUT=>OUTPUT",
+        help="a case, an input and its output, in place of --then; once per case, 2 or more",
     )
     task = new_command(kinds, "task", "a deliverable of a work item, with its output")
     task.add_argument("title", metavar="TITLE", help="a verb, the artifact and its target state")

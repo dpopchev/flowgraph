@@ -126,3 +126,22 @@ class WorkItemDetail:
     about: list[str] = field(default_factory=list[str])
     verified: VerifiedRow | None = None
     progress: list[ProgressRow] = field(default_factory=list[ProgressRow])
+
+
+CRITERION_PARTS = (
+    "given",
+    "when",
+    "then",
+    "observed",
+    "expected",
+    "steps",
+    "seen_on",
+    "hypothesis",
+    "decision",
+    "answer",
+)
+
+
+def criterion_stated(detail: WorkItemDetail) -> dict[str, str]:
+    """The parts of the criterion of a work item by name, in order; an unstated part is empty."""
+    return {part: getattr(detail, part) for part in CRITERION_PARTS}

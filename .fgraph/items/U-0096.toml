@@ -18,31 +18,40 @@ then = "Each prints what it printed before the change, and the parts of a criter
 
 [[tasks]]
 id = "T-1389"
-state = "backlog"
+state = "completed"
 title = "Add the characterization test of the criterion in show and brief -> the three outputs of a Story, a Bug filed with its steps and a completed Spike pinned"
 description = "A guard: it passes on its first run and pins what the two Tasks after it must not change, since nothing else of U-0096 observes that show and brief print what they printed before. It changes tests/status/test_criterion_unchanged.py alone. The tests that already mention the parts are read first and the guard is kept to what they do not pin. The case of several lines pins B-0143#2. From the draft of sonnet-u0096 of 2026-12-10, which did not write or run it."
 check = "uv run pytest tests/status/test_criterion_unchanged.py -q"
 guard = true
 expected_output = "tests/status/test_criterion_unchanged.py: for a Story with its Given, When and Then, a Bug with its observed, expected, steps and seen on, and a completed Spike with its hypothesis, decision and answer, it builds the view of the item and compares the text of fgraph show, the JSON of fgraph show and the JSON of the brief against literals written from what main prints today; the steps of the Bug are of several lines, each later line under the column of its first value"
 created = 2026-12-10 07:59:26+00:00
+started = 2026-12-10 08:34:57+00:00
+completed = 2026-12-10 08:35:50+00:00
+commit = "08463d1edc9e7f83b55cac55945a279f018797ea"
 
 [[tasks]]
 id = "T-1390"
-state = "backlog"
+state = "completed"
 title = "Move the list of the ten parts of a criterion into src/flowgraph/work_item/views.py -> criterion_stated read by src/flowgraph/status/show_document.py and src/flowgraph/brief/document.py"
 description = "It changes src/flowgraph/work_item/views.py (the tuple and the function, after the dataclass of the view), src/flowgraph/status/show_document.py (its _criterion and one import) and src/flowgraph/brief/document.py (its _criterion and its import). The ten fields of the view stay as they are: about 15 test files build the view by keyword. Each document keeps a part that says nothing as null. The check was seen failing on main by sonnet-u0096 on 2026-12-10 (exit 1); its sample edit of this Task and the next passed the suite in a plain clone, 8368 passed, with make check not run on it."
 check = "bash -c \"grep -q 'def criterion_stated' src/flowgraph/work_item/views.py && ! grep -q '\\\"hypothesis\\\"' src/flowgraph/status/show_document.py src/flowgraph/brief/document.py\""
 expected_output = "src/flowgraph/work_item/views.py holds the tuple CRITERION_PARTS and the function criterion_stated, which returns the ten parts of the view of a work item by name, in the order given, when, then, observed, expected, steps, seen_on, hypothesis, decision, answer; the _criterion of src/flowgraph/status/show_document.py and of src/flowgraph/brief/document.py are built over criterion_stated, and neither file spells a part name"
 created = 2026-12-10 07:59:45+00:00
+started = 2026-12-10 08:35:54+00:00
+completed = 2026-12-10 08:36:46+00:00
+commit = "38fc9996d194a13f3f7e208da44a632a71fd7acb"
 
 [[tasks]]
 id = "T-1391"
-state = "backlog"
+state = "completed"
 title = "Read the parts of a criterion in fgraph show from criterion_stated -> src/flowgraph/status/show.py spells no part name"
 description = "It changes src/flowgraph/status/show.py alone: the dict of the stated parts and one import. Governed by B-0143#2: the print through field_line is not changed, so each later line of a field of several lines stays under the column of its first value. The text of fgraph brief is the text of fgraph show (U-0096#1), so it takes this change with no edit of its own. The check was seen failing on main by sonnet-u0096 on 2026-12-10 (exit 1). The commit of this Task, the last, runs make check, which the draft did not run."
 check = "bash -c \"! grep -q '\\\"hypothesis\\\"' src/flowgraph/status/show.py\""
 expected_output = "In src/flowgraph/status/show.py the parts fgraph show prints are read from criterion_stated, each named as today with a space in place of the underscore (seen on), in the order they print today; the line that prints each part that says something stays as it is"
 created = 2026-12-10 08:00:11+00:00
+started = 2026-12-10 08:36:50+00:00
+completed = 2026-12-10 08:43:24+00:00
+commit = "5d9d07bfb3673a2852c0d4d4f4645c6c6d5e998b"
 
 [[knowledge]]
 kind = "decision"

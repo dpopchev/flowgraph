@@ -10,6 +10,7 @@ from flowgraph.status.show_task import task_rows
 from flowgraph.story import StoryDetail, StoryRow
 from flowgraph.upkeep import UpkeepDetail, UpkeepRow
 from flowgraph.work_item import ProgressRow
+from flowgraph.work_item.views import criterion_stated
 
 
 def _knowledge_lines(item: str, knowledge: Sequence[KnowledgeRow]) -> list[str]:
@@ -145,18 +146,7 @@ def show_text(detail: StoryDetail | UpkeepDetail) -> str:
     described = [field_line("description", detail.description)] if detail.description else []
     about = [f"  about        {', '.join(detail.about)}\n"] if detail.about else []
     rated = [f"  complexity   {detail.complexity}\n"] if detail.complexity else []
-    stated = {
-        "given": detail.given,
-        "when": detail.when,
-        "then": detail.then,
-        "observed": detail.observed,
-        "expected": detail.expected,
-        "steps": detail.steps,
-        "seen on": detail.seen_on,
-        "hypothesis": detail.hypothesis,
-        "decision": detail.decision,
-        "answer": detail.answer,
-    }
+    stated = {part.replace("_", " "): text for part, text in criterion_stated(detail).items()}
     lines = [
         f"{detail.id}  {detail.title}\n",
         f"  bucket       {bucket}{', blocked' if detail.waiting_on else ''}\n",

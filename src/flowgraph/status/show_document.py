@@ -17,6 +17,7 @@ from flowgraph.status.done import DoneStep
 from flowgraph.store.store import KINDS
 from flowgraph.task import TaskRow
 from flowgraph.work_item import ProgressRow, WorkItemDetail, WorkItemRow
+from flowgraph.work_item.views import criterion_stated
 
 # The two formats of show; the first is the default.
 TEXT = "text"
@@ -76,18 +77,7 @@ def task_part(task: TaskRow, progress: Iterable[ProgressRow]) -> Part:
 
 def _criterion(detail: WorkItemDetail) -> Part:
     """The parts of the criterion of every kind; those its kind does not state are null."""
-    return {
-        "answer": detail.answer or None,
-        "decision": detail.decision or None,
-        "expected": detail.expected or None,
-        "given": detail.given or None,
-        "hypothesis": detail.hypothesis or None,
-        "observed": detail.observed or None,
-        "seen_on": detail.seen_on or None,
-        "steps": detail.steps or None,
-        "then": detail.then or None,
-        "when": detail.when or None,
-    }
+    return {part: text or None for part, text in criterion_stated(detail).items()}
 
 
 def _verified(detail: WorkItemDetail) -> Part | None:

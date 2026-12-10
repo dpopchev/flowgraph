@@ -18,12 +18,13 @@ then = "the compact JSON of the tools array is 18384 characters or fewer, and ev
 
 [[tasks]]
 id = "T-1373"
-state = "backlog"
+state = "started"
 title = "Lean the schemas of tools/list -> no title, default, model docstring or null branch, the tools array pinned at 28400 characters"
 description = "Changes src/flowgraph/mcp/tools.py (a _lean helper used by tool_listed; 250 lines or fewer), tests/mcp/tools/test_listed_size.py (new: CEILING = 28400, the length of json.dumps([tool_listed(t) for t in SERVED], separators=(\",\", \":\")) at most CEILING, SERVED from flowgraph.mcp.stdio, marker view). Decided by U-0094#1; drafted by drafter sonnet-u0094 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_size.py tests/mcp/tools/test_tool_listed.py"
 expected_output = "tool_listed of src/flowgraph/mcp/tools.py lists each input schema without title or default keys and without the model docstring as its description, anyOf [X, null] listed as X; names, types, required and additionalProperties false stay; tests/mcp/tools/test_listed_size.py asserts the compact JSON of the tools array is at most 28400 characters"
 created = 2026-12-10 00:43:42+00:00
+started = 2026-12-10 00:47:33+00:00
 
 [[tasks]]
 id = "T-1374"

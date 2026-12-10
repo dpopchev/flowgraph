@@ -28,3 +28,12 @@ description = "It changes src/flowgraph/criterion/blank.py (new: said and EmptyP
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/criterion/test_cases.py && uv run pytest -q -p no:cacheprovider tests/criterion tests/work_item tests/story && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright'"
 expected_output = "src/flowgraph/criterion/cases.py holds frozen Case(input, output) and Cases(given, when, cases), built only by make_cases, which refuses a blank given, when, input or output (EmptyPartError naming the part), a newline in an input or output, and fewer cases than the least S-0251 settles for rules (2 proposed); criterion_parts lists given, when and cases; the Story kind takes Cases beside its other forms; every match on a criterion handles Cases without a crash (run line empty, verify no refused, amend refuses its parts) until the warn Task"
 created = 2026-12-10 15:58:21+00:00
+
+[[tasks]]
+id = "T-1431"
+state = "backlog"
+title = "Add CasesFile to src/flowgraph/held/file.py -> a Story file holding cases is written and read whole, beside the other forms"
+description = "It changes src/flowgraph/held/file.py (CasesFile and CaseFile joined to AnyCriterionFile; cases in criterion_held, decision_held and criterion_primitives), src/flowgraph/held/__init__.py (export) and tests/held/test_cases_file.py (new). From the draft of sonnet-s0252; the first command exited 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/held/test_cases_file.py && uv run pytest -q -p no:cacheprovider tests/held tests/work_item tests/store && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright'"
+expected_output = "A Story file holds given, when and [[criterion.cases]] tables of input and output and reads back equal; a file with cases and a then, or a case missing its output, is refused at the read naming the file; a file of three keys reads as before"
+created = 2026-12-10 15:58:26+00:00

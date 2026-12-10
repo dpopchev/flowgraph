@@ -1,5 +1,5 @@
 id = "S-0246"
-state = "started"
+state = "completed"
 title = "Raise the kinds the read of F-0048 lists to the live standing lines whose governed path no longer exists too"
 description = "A leaf of F-0048, split from S-0230 on 2026-12-09 on the word of the developer (recommended): the fourth kind of the first output of the inbox note 2026-12-07-claude-audit-vocabulary-and-knowledge.md, kept whole on S-0230: \"the live standing lines whose governed path no longer exists\". The probe of the note: a --governs path that does not exist was accepted. Its Tasks are written when it is ordered."
 parent = "F-0048"
@@ -11,7 +11,9 @@ about = [
 complexity = "low"
 created = 2026-12-09 07:34:55+00:00
 started = 2026-12-10 06:03:18+00:00
+completed = 2026-12-10 06:14:36+00:00
 agent = "haiku-s0246"
+commit = "8d968eb6"
 depends_on = [
     "S-0230",
 ]

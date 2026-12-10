@@ -1,5 +1,5 @@
 id = "F-0048"
-state = "started"
+state = "completed"
 title = "Raise the kinds of shortfall of a record against its vocabulary and its standing lines that one read of fgraph lists from none to four"
 description = "Made on 2026-12-09 on the word of the developer (recommended) from S-0230, whose criterion listed four kinds of shortfall in one Then: one leaf per kind, the items about no term first. The inbox note 2026-12-07-claude-audit-vocabulary-and-knowledge.md is kept whole on S-0230, with its unknowns as S-0230#1. Not taken as criteria, each still in the note: the pairs of live standing lines that govern one file, the warning at fgraph note --standing with no --governs and no --about, and the configuration key that turns the warning of an add with no term into a refusal."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 created = 2026-12-09 07:34:32+00:00
 started = 2026-12-10 05:03:52+00:00
+completed = 2026-12-10 06:14:36+00:00
+commit = "8d968eb6"
 criteria = [
     "The developer lists the items of a record about no term, by bucket, with one read that writes nothing.",
     "The same read lists the terms nothing is about.",

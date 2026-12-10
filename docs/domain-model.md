@@ -3469,7 +3469,7 @@ and its merge tool.
   S-0002 in the record`. With the development on the branch of the next work
   item is checked out in its worktree at that commit of the record, and named
   on a third line, `branch wi/S-0002-<slug> in <path>`. `fgraph land` says
-  `landed S-0001 at 677f9b0`, its run line, `started S-0002` and that line: it commits the
+  `landed S-0001 at 677f9b0`, its run lines, `started S-0002` and that line: it commits the
   record, removes the worktree and the branch it landed, and makes the branch
   of the next one last, so a worktree git refuses leaves the landing whole
   and says `S-0002 is started, its branch is not`.
@@ -4484,7 +4484,9 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   of that commit, with the commit of the record, `fgraph: complete <id> in the
   record`; then removes the worktree of the branch and the branch. It says
   `landed <id> at <sha>`, then `run: <when> -> <then>` for a Story or an Upkeep,
-  `run: <expected>` for a Bug and nothing for a Spike, worded by `run_line` of
+  one `run: <when> -> <rule>` per rule or `run: <when> with <input> -> <output>`
+  per case for one stated in rules or cases, `run: <expected>` for a Bug and
+  nothing for a Spike, worded by `run_line` of
   `src/flowgraph/criterion/run.py` and printed before every other line of the
   landing; it takes the place of the `run:` line of `board land` of board 1
   (S-0151). These are the steps of a landing by `merge-commit`. The landing of the last work item

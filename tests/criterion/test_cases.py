@@ -103,9 +103,10 @@ def test_every_other_form_has_no_cases(criterion: Criterion) -> None:
     assert not isinstance(criterion, Cases)
 
 
-def test_the_run_line_of_cases_is_the_warning_line() -> None:
+def test_the_run_line_of_cases_is_one_line_per_case() -> None:
     assert run_line(CASES) == (
-        "[WARN] not implemented yet: the run line of a Then stated in cases\n"
+        "run: an action with one input -> one output\n"
+        "run: an action with another input -> another output\n"
     )
 
 

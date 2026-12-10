@@ -19,6 +19,7 @@ from flowgraph.criterion import (
     CriterionError,
     DecisionError,
     EmptyPartError,
+    FailingTestError,
     RulesError,
 )
 from flowgraph.held import NoOffsetError, task_row, write_checked
@@ -207,6 +208,7 @@ def read_work_item(
         WorkItemIdError,
         RelationError,
         EmptyPartError,
+        FailingTestError,
         GuardError,
         TaskIdError,
         TaskNotFoundError,

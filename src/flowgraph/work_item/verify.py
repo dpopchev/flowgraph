@@ -14,12 +14,14 @@ from flowgraph.criterion import (
     Cases,
     Commit,
     Defect,
+    Failing,
     Hypothesis,
     Reproduced,
     Rules,
     Scenario,
     evidence_text,
     make_defect,
+    make_failing,
     make_reproduced,
 )
 from flowgraph.parent import Parent
@@ -70,7 +72,7 @@ def _expected_of(item: CompletedWorkItem) -> str:
             return "\n".join(item.criterion.rules)
         case Cases():
             return "\n".join(f"{each.input} => {each.output}" for each in item.criterion.cases)
-        case Defect() | Reproduced():
+        case Defect() | Reproduced() | Failing():
             return item.criterion.expected
         case Hypothesis() | Answer():
             raise NotVerifiableError(f"{work_item_id_text(item.id)} is a Spike: {TAKES}")
@@ -78,10 +80,11 @@ def _expected_of(item: CompletedWorkItem) -> str:
             assert_never(unreachable)
 
 
-def _bug_criterion(item: CompletedWorkItem, text: str) -> Defect | Reproduced:
+def _bug_criterion(item: CompletedWorkItem, text: str) -> Defect | Reproduced | Failing:
     """The criterion of the Bug a no on the item files: what the no observed, with its steps and
     what it was seen on when the item holds a commit, its steps the When of a Story or Upkeep, of a
-    Story stated in rules or cases, the steps of a Bug, seen on its commit; else what it expected
+    Story stated in rules or cases, the steps of a Bug, seen on its commit, a Bug with a test keeps
+    its test; else what it expected
     alone, a Defect.
 
     Raises NotVerifiableError for a Spike, which takes no answer of a closing.
@@ -93,6 +96,8 @@ def _bug_criterion(item: CompletedWorkItem, text: str) -> Defect | Reproduced:
             return make_reproduced(text, _expected_of(item), criterion.when, evidence_text(commit))
         case Reproduced() as criterion, Commit() as commit:
             return make_reproduced(text, criterion.expected, criterion.steps, evidence_text(commit))
+        case Failing() as criterion, Commit() as commit:
+            return make_failing(text, criterion.expected, criterion.test, evidence_text(commit))
         case _:
             return make_defect(text, _expected_of(item))
 

@@ -6,10 +6,9 @@ flowgraph.held.knowledge_file.
 
 from collections.abc import Callable, Iterator, Mapping
 from pathlib import Path
-from typing import Literal, assert_never
+from typing import assert_never
 
 import tomli_w
-from pydantic import BaseModel, ConfigDict
 
 from flowgraph.criterion import (
     NO_REPLY,
@@ -24,105 +23,22 @@ from flowgraph.criterion import (
     criterion_rules,
     make_cases,
     make_defect,
+    make_failing,
     make_hypothesis,
     make_reproduced,
     make_rules,
     make_scenario,
 )
-
-
-class CriterionFile(BaseModel):
-    """The criterion table of a work item file: its Given / When / Then."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    given: str
-    when: str
-    then: str
-
-
-class RulesFile(BaseModel):
-    """The criterion table of the file of a Story whose Then is stated as rules: its Given, its
-    When and its rules, a key no other table holds."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    given: str
-    when: str
-    rules: list[str]
-
-
-class CaseFile(BaseModel):
-    """One table of the cases of a Story: an input and its output."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    input: str
-    output: str
-
-
-class CasesFile(BaseModel):
-    """The criterion table of the file of a Story whose Then is stated as cases: its Given, its
-    When and its cases, a key no other table holds."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    given: str
-    when: str
-    cases: list[CaseFile]
-
-
-class DefectFile(BaseModel):
-    """The criterion table of the file of a Bug: what is observed and what is expected."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    observed: str
-    expected: str
-
-
-class ReproducedFile(BaseModel):
-    """The criterion table of the file of a Bug filed with its steps: what is observed and
-    expected, its steps and what it was seen on."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    observed: str
-    expected: str
-    steps: str
-    seen_on: str
-
-
-class HypothesisFile(BaseModel):
-    """The criterion table of the file of a Spike not yet completed: its hypothesis."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    hypothesis: str
-
-
-class AnswerFile(BaseModel):
-    """The criterion table of the file of a completed Spike: its hypothesis, decision and answer.
-
-    A file of a Spike completed before the answer was taken holds none.
-    """
-
-    model_config = ConfigDict(extra="forbid")
-
-    hypothesis: str
-    decision: str
-    answer: Literal["yes", "no"] | None = None
-
-
-# The criterion table of a work item file, in the form its kind takes.
-AnyCriterionFile = (
-    CriterionFile
-    | RulesFile
-    | CasesFile
-    | DefectFile
-    | ReproducedFile
-    | HypothesisFile
-    | AnswerFile
+from flowgraph.held.criterion_file import (
+    AnswerFile,
+    AnyCriterionFile,
+    CasesFile,
+    CriterionFile,
+    DefectFile,
+    FailingFile,
+    HypothesisFile,
+    ReproducedFile,
+    RulesFile,
 )
 
 
@@ -156,6 +72,8 @@ def criterion_held(held: AnyCriterionFile) -> OpenCriterion:
             return make_defect(held.observed, held.expected)
         case ReproducedFile():
             return make_reproduced(held.observed, held.expected, held.steps, held.seen_on)
+        case FailingFile():
+            return make_failing(held.observed, held.expected, held.test, held.seen_on)
         case HypothesisFile() | AnswerFile():
             return make_hypothesis(held.hypothesis)
         case _ as unreachable:
@@ -176,6 +94,7 @@ def decision_held(held: AnyCriterionFile) -> Decision | None:
             | CasesFile()
             | DefectFile()
             | ReproducedFile()
+            | FailingFile()
             | HypothesisFile()
         ):
             return None

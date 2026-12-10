@@ -62,6 +62,7 @@ class Amendment:
     steps: str | None = None
     seen_on: str | None = None
     hypothesis: str | None = None
+    test: str | None = None
     parent: Parent | None = None
     depends_on: tuple[WorkItemId, ...] | None = None
     about: tuple[str, ...] | None = None

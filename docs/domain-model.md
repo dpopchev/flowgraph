@@ -1168,7 +1168,7 @@ no path is not judged.
 indent is two, the text ends with a newline, a key that holds nothing is `null` and a list that
 holds nothing is `[]`, so two runs on one record print the same bytes. The keys are `agent`,
 `branch`, `bucket`, `complexity`, `criterion` (`answer`, `decision`, `expected`, `given`,
-`cases`, `hypothesis`, `observed`, `rules`, `seen_on`, `steps`, `then`, `when`; `rules` a list
+`cases`, `hypothesis`, `observed`, `rules`, `seen_on`, `steps`, `test`, `then`, `when`; `rules` a list
 of texts for a Story stated in rules, S-0251, `cases` a list of `input` and `output` for a Story
 stated in cases, S-0252), `depends_on` (each with `id` and `bucket`),
 `description`, `feature` (`id`, `title`, `bucket`, `description`, `knowledge`, or `null`),
@@ -1474,8 +1474,8 @@ and a refusal stay one line, never JSON (the decision of F-0018).
   `complexity`, `criterion`, `depends_on`, `description`, `filed_during`, `filed_here`,
   `id`, `kind`, `knowledge`, `parent`, `progress`, `realized`, `realizes`, `reason`,
   `state`, `superseded_by`, `supersedes`, `tasks`, `title`, `verified`, `waiting_on`.
-  The `criterion` holds ten parts, `answer`, `decision`, `expected`, `given`,
-  `hypothesis`, `observed`, `seen_on`, `steps`, `then` and `when`, each `null` when its kind does not state
+  The `criterion` holds eleven parts, `answer`, `decision`, `expected`, `given`,
+  `hypothesis`, `observed`, `seen_on`, `steps`, `test`, `then` and `when`, each `null` when its kind does not state
   it, and `rules`, the list of the rules of a Story stated in rules, `null` for every other
   form (S-0251), and `cases`, the list of the cases of a Story stated in cases, each an `input`
   and an `output`, `null` for every other form (S-0252). `depends_on` holds objects of `bucket` and `id`. Each Task holds `bucket`, `check`,

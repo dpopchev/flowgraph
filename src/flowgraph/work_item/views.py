@@ -114,6 +114,7 @@ class WorkItemDetail:
     observed: str = ""
     expected: str = ""
     steps: str = ""
+    test: str = ""
     seen_on: str = ""
     hypothesis: str = ""
     decision: str = ""
@@ -146,6 +147,7 @@ CRITERION_PARTS = (
     "observed",
     "expected",
     "steps",
+    "test",
     "seen_on",
     "hypothesis",
     "decision",

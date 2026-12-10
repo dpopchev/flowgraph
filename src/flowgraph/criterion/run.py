@@ -3,6 +3,7 @@
 from typing import assert_never
 
 from flowgraph.criterion.cases import Cases
+from flowgraph.criterion.failing import Failing
 from flowgraph.criterion.model import Answer, Criterion, Defect, Hypothesis, Reproduced, Scenario
 from flowgraph.criterion.rules import Rules
 
@@ -36,7 +37,7 @@ def run_line(criterion: Criterion) -> str:
                 f" -> {_on_one_line(case.output)}\n"
                 for case in criterion.cases
             )
-        case Defect() | Reproduced():
+        case Defect() | Reproduced() | Failing():
             return f"{RUN}{_on_one_line(criterion.expected)}\n"
         case Hypothesis() | Answer():
             return ""

@@ -37,6 +37,7 @@ NONE: dict[str, str | None] = dict.fromkeys(
         "expected",
         "steps",
         "seen_on",
+        "test",
         "hypothesis",
         "decision",
         "answer",

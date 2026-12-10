@@ -45,3 +45,13 @@ description = "It changes docs/reference.md and docs/domain-model.md, which othe
 check = "bash -c \"grep -q 'is kept as a decision line of its own' docs/reference.md\""
 expected_output = "The remove section of docs/reference.md (near lines 3945-3978, after the --superseded-by text) says that a work item removed with --reason and --about or --governs keeps the reason as a decision line of its own with a ref and no mark, that a Feature, a Task and a term are refused the options, and that a removal before this holds no line; docs/domain-model.md says the same in its Knowledge text (near line 199) and for RemovedStory (near line 256)"
 created = 2026-12-10 09:27:04+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The same point as the open finding of S-0262 on two copies of a decision, from the draft of drafter sonnet-s0264 of 2026-12-10: once T-1417 lands, fgraph show of a work item removed with --about or --governs prints its reason under reason and the same text under Knowledge, two copies against F-0050#2. Open for the developer with that finding. Also from the draft: T-1409 of S-0262 names no file of src/flowgraph/mcp, so the tools complete and land take no about or governs (S-0269 holds the tool land)."
+noted = 2026-12-10 09:27:12+00:00
+mark = "open"
+about = [
+    "knowledge-line",
+    "removed",
+]

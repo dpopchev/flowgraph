@@ -74,3 +74,15 @@ about = [
     "task",
     "check",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Seen once on 2026-12-10 by lane haiku-b0135 under the load of four agents: make check failed tests/test_conftest.py::test_report_counts_setup_and_teardown (\"assert 'test_slow_body' == 'test_slow_setup'\", a ranking of durations under parallel load); it passed alone and on the rerun of the gate. A sibling of the flake S-0225#3 keeps (test_report_lists_the_slowest_first of the same file): kept here to watch, filed as a Bug when seen a second time."
+noted = 2026-12-10 00:44:07+00:00
+mark = "standing"
+about = [
+    "gate",
+]
+governs = [
+    "tests/test_conftest.py",
+]

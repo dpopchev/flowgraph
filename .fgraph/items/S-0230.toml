@@ -43,13 +43,16 @@ commit = "baddfda87081621e7bf29a325d617fbd9b01cdfc"
 
 [[tasks]]
 id = "T-1379"
-state = "started"
+state = "blocked"
 title = "Add the tool shortfall to fgraph mcp -> tools/list names it and its call answers what fgraph shortfall --format json prints"
 description = "Changes src/flowgraph/mcp/reads.py (the tool SHORTFALL appended to READ_TOOLS, a short description in the style of U-0094), tests/mcp/reads/test_shortfall_tool.py (new), tests/mcp/reads/test_status_tool.py (the read tools seven, in order), tests/mcp/tools/test_listed_size.py (CEILING raised by the measured size of the shortfall entry, the number said in the commit body), docs/agents.md (mcp__fgraph__shortfall in the list of the tools, in the order of tools/list), docs/reference.md (the tool named where the tools are listed). The last Task of S-0230; make check before its commit. Drafted by drafter sonnet-s0230 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/reads/test_shortfall_tool.py tests/mcp/reads/test_status_tool.py tests/mcp/tools/test_listed_size.py tests/functional/test_agents.py"
 expected_output = "tools/list of fgraph mcp holds the tool shortfall, last of the read tools, taking only the directory; its call answers the text fgraph shortfall --format json prints there; the ceiling of the tools array is raised by the size of its own entry alone (S-0230#3)"
 created = 2026-12-10 01:14:54+00:00
 started = 2026-12-10 05:06:41+00:00
+since = 2026-12-10 05:11:22+00:00
+reason = "make check passes (8305 passed) only with ruff fixes in 3 files of closed T-1378 that the brief of T-1379 does not name: src/flowgraph/parser/shortfall.py (import order, long help line), src/flowgraph/shortfall/document.py (import/blank-line format), tests/functional/test_shortfall_json.py (long line). commit refuses them; taking them back fails lint. Work left uncommitted in the worktree; the brief needs to name these three files (or a Task for the lint fix) so T-1379 can commit. Planned ceiling 18649 (18384 + 265: entry 264 + comma; array 18351 -> 18616)."
+waiting_on = "coordinator"
 
 [[knowledge]]
 kind = "finding"

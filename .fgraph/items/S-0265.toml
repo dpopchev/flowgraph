@@ -71,13 +71,15 @@ waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1424"
-state = "started"
+state = "completed"
 title = "Cut the pyright errors in src/flowgraph/graph/view.py left by T-1397 from one to none -> the realized places of _feature_parts typed int"
 description = "It changes src/flowgraph/graph/view.py alone. Filed by the coordinator on 2026-12-10 under F-0050#4: T-1397 was completed at c8900520 on its pytest check while sorted({row.realizes ...} - {None}) is typed set[int | None], which make check fails on pyright; a closed Task's output is changed by a new Task, so the fix lane sonnet-s0265 wrote, uncommitted in the worktree, is committed here and not under T-1399. Another sighting of B-0127#4. Worked before T-1399 is unblocked."
 check = "bash -c 'uv run pyright src/flowgraph/graph/view.py'"
 expected_output = "In src/flowgraph/graph/view.py, _feature_parts builds the places of the realized criteria as a set of int (the rows whose realizes is set), sorted, so pyright reports no error on the file; the graph prints the same bytes as at c8900520"
 created = 2026-12-10 09:55:42+00:00
 started = 2026-12-10 09:55:56+00:00
+completed = 2026-12-10 09:56:36+00:00
+commit = "08c544fd8c86618c311b47829cf5396ca6284300"
 
 [[knowledge]]
 kind = "deviation"

@@ -80,12 +80,13 @@ created = 2026-12-10 09:08:55+00:00
 
 [[tasks]]
 id = "T-1425"
-state = "backlog"
+state = "started"
 title = "Read a word that is the name of a term as that term in fgraph about --through before any id -> fgraph about t01 --through answers the term t01"
 description = "It changes src/flowgraph/about/through.py (through_item tests whether the word is the exact name of a term of the store before parse_shown_id, which reads t01 case-insensitively as the Task id T-0001) and tests/functional/test_about_term_named_like_id.py (new: a term t01 answered as a term; a term s1 likewise; the word T-0001 with no such term still refused as today). Filed by the coordinator on 2026-12-10 under F-0050#4 after lane sonnet-s0266 blocked T-1403: the bench terms are t01..t20 and the term branch of T-1400 runs only when the id parse fails. A closed Task's output is changed by a new Task. Worked before T-1403 is unblocked."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_about_term_named_like_id.py'"
 expected_output = "On a record with a term t01 (and no work item whose id the word could name), fgraph about t01 --through exits 0 and prints the answer of the term t01 as T-1400 and T-1401 give it, where today it exits 2 with \"T-0001 is none of them\"; a word that is no term name is parsed as an id, a ref or a file as today"
 created = 2026-12-10 10:14:13+00:00
+started = 2026-12-10 10:14:26+00:00
 
 [[knowledge]]
 kind = "finding"

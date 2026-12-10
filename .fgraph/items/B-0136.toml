@@ -19,6 +19,11 @@ depends_on = [
 ]
 filed_during = "S-0229"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0136 on 2026-12-10 on main at 2ddf530e (installed fgraph rebuilt by the landing), in an empty record after fgraph init: fgraph terms \"no terms in the record\"; fgraph add term gate --means x exits 0, \"added gate\", and on stderr \"fgraph: warning: gate is a term of the process: it cannot be removed, renamed or amended, so the meaning given with --means stays\"; fgraph terms lists \"process (1)\" with \"gate  x\"; fgraph remove gate --reason x exits 2 \"gate cannot be removed: it is a term of the process\", as the warning said; fgraph add term widget --means y exits 0, \"added widget\", stderr empty. The add is taken and says it cannot be taken back (B-0136#3)."
+on = 2026-12-10 00:56:31+00:00
+
 [criterion]
 observed = "in a record that holds no term gate, fgraph add term gate --means x exits 0 with \"added gate\"; fgraph terms then lists gate under process; fgraph remove gate --reason x exits 2 with \"fgraph: error: gate cannot be removed: it is a term of the process\". The add is taken with no word that gate is a term of the process, and cannot be undone"
 expected = "fgraph add term of a name of the process is refused, naming it a term of the process, or it is taken and says that the term is one of the process and cannot be removed; which of the two is open for the developer"

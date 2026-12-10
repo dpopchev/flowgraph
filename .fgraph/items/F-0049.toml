@@ -68,3 +68,13 @@ about = [
 supersedes = [
     "F-0049#3",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "F-0049 waits until fgraph starts a Feature on its first work item's Tasks alone; meanwhile Q-0011, S-0269, S-0270 and S-0271 are worked one at a time, then that change, then F-0049, each of its items drafted just before it starts. Why: the items of F-0049 build on one another, and drafts against a main without S-0251 guessed its files and options (S-0252#1; the drafts of S-0253 and S-0254, held unfiled). Not taken: drafting all ten now and again before each start; taking S-0251 out of F-0049. The Tasks of S-0252 (T-1430 to T-1435) stay filed as estimates, amended in Backlog after S-0251 lands. Decided by the developer on 2026-12-10 (standalone)."
+noted = 2026-12-10 16:02:12+00:00
+about = [
+    "criterion",
+    "form",
+    "feature",
+]

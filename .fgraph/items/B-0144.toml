@@ -30,12 +30,13 @@ commit = "1b0134d522e81add10e9a7a105cab95bdf1182d0"
 
 [[tasks]]
 id = "T-1393"
-state = "backlog"
+state = "started"
 title = "Align the later lines of the Task of fgraph show T-nnnn -> under the column of the first value"
 description = "Changes src/flowgraph/status/show_task.py: the rows of task_text become field_line(label, value, width=17), imported from src/flowgraph/status/field.py, in place of the f-string of each row. Adds tests/status/test_show_task_text.py (pytestmark view): the later lines of a Task description in fgraph show T sit at column 19; the first line is unchanged."
 check = "uv run pytest -q tests/status/test_show_task_text.py"
 expected_output = "fgraph show T-0001 of a Task whose description holds three lines prints lines 2 and 3 at 19 spaces (2 + 17); its other rows and --format json are unchanged; tests/status/test_show_task_text.py passes"
 created = 2026-12-10 08:04:54+00:00
+started = 2026-12-10 08:07:11+00:00
 
 [[tasks]]
 id = "T-1394"

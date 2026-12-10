@@ -88,6 +88,8 @@ def _bug_criterion(item: CompletedWorkItem, text: str) -> Defect | Reproduced:
     match item.criterion, item.commit:
         case Scenario() as criterion, Commit() as commit:
             return make_reproduced(text, criterion.then, criterion.when, evidence_text(commit))
+        case Rules() as criterion, Commit() as commit:
+            return make_reproduced(text, _expected_of(item), criterion.when, evidence_text(commit))
         case Reproduced() as criterion, Commit() as commit:
             return make_reproduced(text, criterion.expected, criterion.steps, evidence_text(commit))
         case _:

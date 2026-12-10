@@ -1,8 +1,8 @@
-"""A no of fgraph verify on a Story stated in rules: kept, with the warning that no Bug is filed.
+"""A no of fgraph verify on a Story stated in rules: kept, with the Bug it files amending the Story.
 
 On a record with a completed Story stated in rules, `fgraph verify S-0001 --no` exits 0, prints
-the answer then the warning, keeps the answer no and files no Bug, until S-0255 says how the Bug
-of a no states a Then stated in rules. Run end to end on a record in a temporary directory.
+the answer then the Bug it files, and keeps the answer no. Run end to end on a record in a
+temporary directory.
 """
 
 from pathlib import Path
@@ -23,9 +23,6 @@ ADD_STORY = [
     *("--rule", "one rule", "--rule", "another rule"),
 ]
 STANDING_ALONE: tuple[Argv, ...] = (ADD_STORY, ADD_TASK, ["start", "S-0001"], *COMPLETIONS)
-WARNING = (
-    "[WARN] not implemented yet: the Bug a no at fgraph verify files for a Then stated in rules\n"
-)
 
 
 class TestACompletedStoryStatedInRulesVerifiedNo:
@@ -38,8 +35,8 @@ class TestACompletedStoryStatedInRulesVerifiedNo:
     def test_verify_exits_with_zero(self, verified: Outcome) -> None:
         assert verified.status == 0
 
-    def test_verify_prints_the_answer_then_the_warning(self, verified: Outcome) -> None:
-        assert verified.out == f"verified S-0001 no\n{WARNING}"
+    def test_verify_prints_the_answer_then_the_bug_it_files(self, verified: Outcome) -> None:
+        assert verified.out == "verified S-0001 no\nadded B-0001 amending S-0001\n"
 
     def test_show_of_the_story_lists_it_as_verified_no(
         self, verified: Outcome, tmp_path: Path
@@ -47,5 +44,5 @@ class TestACompletedStoryStatedInRulesVerifiedNo:
         shown = fgraph(["show", "S-0001"], tmp_path).out
         assert f"  verified     no  2026-01-01 UTC  {TEXT}\n" in shown
 
-    def test_no_bug_is_filed(self, verified: Outcome, tmp_path: Path) -> None:
-        assert fgraph(["show", "B-0001"], tmp_path).status == 2
+    def test_the_bug_filed_is_shown_in_backlog(self, verified: Outcome, tmp_path: Path) -> None:
+        assert "  bucket       backlog\n" in fgraph(["show", "B-0001"], tmp_path).out

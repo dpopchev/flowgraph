@@ -2735,14 +2735,15 @@ fgraph show S-0001
 # ...
 ```
 
-A no on a Story stated in rules (`--rule`) keeps the answer no and files no
-Bug, until S-0255 says how that Bug states the rules; it prints a warning after
-the answer and exits 0:
+A no on a Story stated in rules (`--rule`) keeps the answer no and files a Bug
+that amends the Story: its observed is the text, its expected the rules one per
+line in their order, its steps the When, seen on the commit the Story landed at.
+It prints the Bug after the answer and exits 0:
 
 ```sh
 fgraph verify S-0002 --no "status listed no reason"
 # verified S-0002 no
-# [WARN] not implemented yet: the Bug a no at fgraph verify files for a Then stated in rules
+# added B-0002 amending S-0002
 ```
 
 A Story stated in cases (`--case`) answers a no the same way: the answer is kept,

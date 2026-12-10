@@ -33,13 +33,15 @@ commit = "ed0a0c89b04e11d6e71fc8c781ff9ff652486b9a"
 
 [[tasks]]
 id = "T-1409"
-state = "started"
+state = "completed"
 title = "Keep the decision of a Spike completed or landed as a standing knowledge line -> with a ref, and the terms and files of --about and --governs"
 description = "It changes src/flowgraph/criterion/model.py (Decision.about and Decision.governs, make_decision takes them), src/flowgraph/criterion/__init__.py (only for an export), src/flowgraph/work_item/moves.py (completed_work_item takes line=None and appends it to the knowledge of the completed item; never on read-back, src/flowgraph/work_item/primitives.py:227 calls it with the decision of the file), src/flowgraph/item/moves.py (complete_item builds the line with make_knowledge_line(DECISION, text, when, about, governs, STANDING)), src/flowgraph/parser/item_commands.py (--about and --governs on complete and land), src/flowgraph/parser/stated.py (decision_given checks them with about_asked and governs_asked, as fgraph note does), src/flowgraph/parser/command.py (the complete and land branches pass cwd, open_git and store), tests/functional/test_land_decision_line.py (new, marker functional), tests/work_item/test_completed_decision_line.py (new), and five tests that expect the ref Q-0001#1 and (standing) in place of Q-0001 with no ref: tests/functional/test_knowledge_command.py (test_knowledge_of_the_decisions_lists_every_one_newest_first_with_its_item, test_knowledge_without_a_kind_lists_every_line_of_every_kind_newest_first), tests/functional/test_knowledge_live.py (test_live_of_the_decision_kind_lists_the_spike_and_the_standing_line), tests/functional/test_knowledge_search.py (test_search_finds_the_decision_of_a_spike_with_its_answer, test_knowledge_without_a_search_lists_every_line_newest_first). Decided by the coordinator on 2026-12-10: every Spike completed from now on keeps its line, standing, as the title says every one landed so. From the draft of sonnet-s0262 at 4c41519f: the sample (this Task's code without the options, with the previous Task) failed exactly those five, 8378 passed; a first sample that appended the line inside completed_work_item failed 23 with 14 errors on read-back. The options themselves were not run. The check exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider -n0 tests/functional/test_land_decision_line.py tests/work_item/test_completed_decision_line.py'"
 expected_output = "fgraph land Q-nnnn --message M --decision T --answer yes --about TERM --governs FILE, and fgraph complete likewise, keep the line Q-nnnn#N \"T (answer yes)\", kind decision, mark standing, noted at the completion, about TERM, governs FILE; fgraph knowledge --about TERM lists it and fgraph show Q-nnnn#N prints it; a Spike landed with no --about or --governs keeps the line with none; an unknown term exits 2; --about or --governs without --decision, or on a Task or a work item not a Spike, exits 2 with nothing written"
 created = 2026-12-10 09:11:38+00:00
 started = 2026-12-10 10:52:37+00:00
+completed = 2026-12-10 11:01:31+00:00
+commit = "fe33806443bbf24f993948f8e0d4df5fd4c68934"
 
 [[tasks]]
 id = "T-1410"

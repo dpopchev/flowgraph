@@ -1,5 +1,5 @@
 id = "B-0129"
-state = "started"
+state = "completed"
 title = "Cut the files of a repository outside src/ and tests/ that the start-overlap check of two work items does not see from every one to none"
 about = [
     "worktree",
@@ -7,7 +7,9 @@ about = [
 complexity = "medium"
 created = 2026-12-09 12:44:44+00:00
 started = 2026-12-10 00:07:42+00:00
+completed = 2026-12-10 00:18:56+00:00
 agent = "sonnet-b0129"
+commit = "ec5af988"
 depends_on = [
     "B-0127",
 ]

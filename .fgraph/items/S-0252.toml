@@ -56,13 +56,15 @@ created = 2026-12-10 15:58:34+00:00
 
 [[tasks]]
 id = "T-1433"
-state = "started"
+state = "completed"
 title = "Take --case in fgraph add story -> a Story of cases is filed and an add with two of --then, --rule and --case, or none, is refused"
 description = "It changes src/flowgraph/parser/add.py (--case in the exclusive group, type case_split), src/flowgraph/parser/case.py (new: case_split, split at the first =>), src/flowgraph/parser/stated.py (a story with --case builds make_cases), src/flowgraph/parser/refusals.py (CasesError exits 2), tests/parser/test_add_story_cases.py (new), tests/functional/test_story_cases_added.py (new) and tests/parser/test_add_story_rules.py (its pinned line \"one of the arguments --then --rule is required\", which the sample failed). Worked third, before T-1432, whose test needs the add. Re-drafted by sonnet-s0252 (S-0252#2); the first command exits 4 in the worktree."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/parser/test_add_story_cases.py tests/functional/test_story_cases_added.py && uv run pytest -q -p no:cacheprovider tests/parser tests/functional/test_add_story.py tests/functional/test_story_rules_shown.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines'"
 expected_output = "fgraph add story T --given G --when W --case 'a=>b' --case 'c=>d' prints added S-0001, exits 0 and its file holds [[criterion.cases]]; a case with no =>, a blank side, fewer than two cases, any two of --then, --rule and --case, and none are each refused with exit 2 naming the option or the least; the usage reads (--then STATE | --rule RULE | --case INPUT=>OUTPUT) and the missing line \"one of the arguments --then --rule --case is required\"; the other refusals of --rule are unchanged"
 created = 2026-12-10 15:58:39+00:00
 started = 2026-12-10 20:04:07+00:00
+completed = 2026-12-10 20:07:58+00:00
+commit = "689075ed2147abc6222e1339cb7e021d912c3d76"
 
 [[tasks]]
 id = "T-1434"

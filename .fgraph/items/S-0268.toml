@@ -11,6 +11,7 @@ about = [
 complexity = "low"
 created = 2026-12-10 08:29:40+00:00
 started = 2026-12-10 12:18:44+00:00
+agent = "haiku-s0268"
 
 [criterion]
 given = "A record in a git repository where a standing line governs a file that a later commit moved to another path, so fgraph shortfall lists the line under standing-line-path-gone with the old path alone"
@@ -19,36 +20,53 @@ then = "Beside the old path of that line it names the path git says the file mov
 
 [[tasks]]
 id = "T-1420"
-state = "backlog"
+state = "completed"
 title = "Write the follower of the renames git records -> a pure map of a gone path to the path it ended at"
 description = "It changes src/flowgraph/shortfall/moves.py (new) and tests/shortfall/test_moves.py (new: a chain of two moves, a chain whose end is gone, a cycle, a path never moved). From the draft of drafter haiku-s0268 of 2026-12-10 at 7672fe21; the check exited 4 on main."
 check = "bash -c 'uv run pytest -q tests/shortfall/test_moves.py'"
 expected_output = "src/flowgraph/shortfall/moves.py defines moved_to(renames: Mapping[str, str], path: str, exists: Exists) -> str | None, which follows the chain of renames from the path to its end, safe from a cycle, and returns the end only when exists holds for it and it differs from the path, else None"
 created = 2026-12-10 09:27:47+00:00
+started = 2026-12-10 12:19:19+00:00
+completed = 2026-12-10 12:20:25+00:00
+commit = "edb9de2504e6feafe54237cadb270a14cb984ed2"
 
 [[tasks]]
 id = "T-1421"
-state = "backlog"
+state = "completed"
 title = "Write the git read of the renames in the history -> one log names each rename, the latest per old path, as a step of the work tree"
 description = "It changes src/flowgraph/development/rename_git.py (new), tests/development/commit/test_rename_git.py (new, real git in tmp_path, as test_touched_path.py does), src/flowgraph/development/work_tree.py (the field and its binding, as touched_path) and src/flowgraph/development/no_steps.py (the default). One git command per run of fgraph shortfall, never one per line; git's default rename threshold of 50% applies; the whole history of HEAD is read, since a line stores no commit. A file split in two is named as git pairs it (decided by the coordinator on 2026-12-10 from the draft of haiku-s0268: the path git says). No existing behavior changes. The check exited 4 on main."
 check = "bash -c 'uv run pytest -q tests/development/commit/test_rename_git.py'"
 expected_output = "src/flowgraph/development/rename_git.py defines renamed_paths(work_tree: Path) -> dict[str, str] from one git log --no-merges -M --diff-filter=R --name-status -z --format= HEAD, parsed as R score, old, new, the latest rename of each old path kept; a repository with no commit gives {}; the work tree gets a renamed step, bound in open_git of src/flowgraph/development/work_tree.py, with the default renames_nothing in src/flowgraph/development/no_steps.py returning {}"
 created = 2026-12-10 09:27:49+00:00
+started = 2026-12-10 12:20:30+00:00
+completed = 2026-12-10 12:22:22+00:00
+commit = "71fef340a12a185e7ad0769dd7435f387b674111"
 
 [[tasks]]
 id = "T-1422"
-state = "backlog"
+state = "completed"
 title = "Print the path a gone governed path moved to in fgraph shortfall -> text and json name it beside the old path"
-description = "It changes src/flowgraph/shortfall/model.py (Finding gains moved_to: str | None = None), src/flowgraph/shortfall/paths.py (paths_gone and lines_path_gone take moved: Mapping[str, str] = {}), src/flowgraph/shortfall/document.py (the reader takes renamed by keyword with a default and reads it only when a gone path exists; _kind_text prints moved to NEW; the json key only when set), src/flowgraph/parser/views.py (passes the renamed step from open_git) and tests/functional/test_shortfall_moved.py (new: text and json, a chain, a deleted end, no git repository). After S-0267, which changes src/flowgraph/shortfall/model.py and src/flowgraph/shortfall/document.py. From the draft of haiku-s0268: this design was not run; a stub that changed every gone title failed 6 pins (tests/functional/test_shortfall_paths_gone.py, tests/shortfall/test_paths.py), which this design keeps by leaving the title the path. The check exited 4 on main."
+description = "It changes src/flowgraph/shortfall/model.py (Finding gains moved_to: str | None = None), src/flowgraph/shortfall/paths.py (paths_gone and lines_path_gone take moved: Mapping[str, str] = {} and call moved_to), src/flowgraph/shortfall/moves.py (it drops its import of Exists from paths.py, typing it inline, since paths.py now imports moved_to and the two would import each other), src/flowgraph/shortfall/document.py (the reader takes renamed by keyword with a default and reads it only when a gone path exists; _kind_text prints moved to NEW; the json key only when set), src/flowgraph/parser/views.py (passes the renamed step from open_git) and tests/functional/test_shortfall_moved.py (new: text and json, a chain, a deleted end, no git repository). After S-0267, which changes src/flowgraph/shortfall/model.py and src/flowgraph/shortfall/document.py. From the draft of haiku-s0268: a stub that changed every gone title failed 6 pins (tests/functional/test_shortfall_paths_gone.py, tests/shortfall/test_paths.py), which this design keeps by leaving the title the path. The check exited 4 on main."
 check = "bash -c 'uv run pytest -q tests/functional/test_shortfall_moved.py'"
 expected_output = "In the Given of S-0268, fgraph shortfall prints under standing-line-path-gone \"  S-0001#1  src/gone.py  moved to src/new.py\" for a path git moved, the path alone as today when git names no move or the end of the chain is gone, and the json of that finding holds moved_to only when set; outside a git work tree the output is as today"
 created = 2026-12-10 09:27:52+00:00
+started = 2026-12-10 12:22:25+00:00
+completed = 2026-12-10 12:30:33+00:00
+commit = "5643290d2a22f9fc519aa1040394e9c73febf71e"
 
 [[tasks]]
 id = "T-1423"
-state = "backlog"
+state = "completed"
 title = "Name the move of a gone path in the reference -> docs/reference.md says the path-gone kind names the path git moved it to"
 description = "It changes docs/reference.md alone, after T-1407 of S-0267 in the same paragraph. The check was run by the coordinator on main on 2026-12-10: exit 1."
 check = "bash -c \"grep -q 'path-gone.*moved to' docs/reference.md\""
 expected_output = "The sentence of the path-gone kind in docs/reference.md (lines 38 to 40) says that beside a gone path fgraph shortfall prints moved to and the path git says it moved to, read from the history"
 created = 2026-12-10 09:27:55+00:00
+started = 2026-12-10 12:30:36+00:00
+completed = 2026-12-10 12:36:43+00:00
+commit = "b7459f62c7e0efe9b1ff1681c0a9a0e441ac54db"
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1422 names src/flowgraph/shortfall/moves.py too: T-1420 committed it importing Exists from paths.py, and T-1422 makes paths.py import moved_to from moves.py, a cycle, so moves.py types Exists inline. Added by the coordinator on 2026-12-10 under F-0050#4 after lane haiku-s0268 blocked T-1422. The check and the expected output are unchanged."
+noted = 2026-12-10 12:29:58+00:00

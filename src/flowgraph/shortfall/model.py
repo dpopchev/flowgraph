@@ -16,8 +16,12 @@ class Kind(StrEnum):
 
 @dataclass(frozen=True)
 class Finding:
-    """One thing a kind found: its subject, its bucket (None for a term) and its title."""
+    """One thing a kind found: its subject, its bucket (None for a term) and its title.
+
+    A gone governed path that git moved names the path it moved to in moved_to; None is no move.
+    """
 
     subject: str
     bucket: str | None
     title: str
+    moved_to: str | None = None

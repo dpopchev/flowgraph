@@ -98,7 +98,9 @@ def view_said(
             )
         case "shortfall":
             root = tree_root(record, open_git)
-            return Said(shortfall_output(args.format, store, on_disk(root), docs_on(root)))
+            work_tree = open_git(record)
+            renamed = None if work_tree is None else work_tree.renamed
+            return Said(shortfall_output(args.format, store, on_disk(root), docs_on(root), renamed))
         case "show":
             if "#" in args.id:
                 return Said(line_shown(args.id, store, args.format))

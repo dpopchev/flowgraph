@@ -42,6 +42,11 @@ def touches_no_path(path: str) -> bool:
     return False
 
 
+def renames_nothing() -> dict[str, str]:
+    """The `renamed` of a work tree built without it: no path was renamed."""
+    return {}
+
+
 def lists_no_change() -> list[str]:
     """The `uncommitted_files` of a work tree built without it: it lists no file."""
     return []

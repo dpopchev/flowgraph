@@ -19,6 +19,7 @@ from flowgraph.development import (
     git,
     history_git,
     pull_git,
+    rename_git,
     tag_git,
     uncommitted_git,
 )
@@ -38,6 +39,7 @@ from flowgraph.development.no_steps import (
     lists_no_tracked_change,
     merges_nothing,
     names_no_rule,
+    renames_nothing,
     touches_no_path,
     tracks_nothing,
 )
@@ -96,6 +98,9 @@ class WorkTree:
     touched_path: Callable[[str], bool] = touches_no_path
     """touched_path(path) -> True when a commit in the history of HEAD changed a file of exactly
     that name, deleted or renamed since too | False: none did, or it is no file (S-0080)."""
+    renamed: Callable[[], dict[str, str]] = renames_nothing
+    """renamed() -> each old path of a rename in the history of HEAD with the path it was last
+    renamed to, read by one git log | {} when git knows none or HEAD has no commit."""
     first_parent_subjects: Callable[[str], list[tuple[str, str]]] = lists_no_subject
     """first_parent_subjects(commit) -> the (whole sha, subject) of each commit of its
     first-parent history, oldest first | refuses: an unknown sha."""
@@ -175,6 +180,7 @@ def open_git(directory: Path) -> WorkTree | None:
             push_tag=partial(tag_git.push_tag, top),
         ),
         touched_path=partial(history_git.touched_path, top),
+        renamed=partial(rename_git.renamed_paths, top),
         first_parent_subjects=partial(before_git.first_parent_subjects, top),
         checked_out_at=partial(before_git.checked_out_at, top),
         checked_out_with_tests=partial(before_git.checked_out_with_tests, top),

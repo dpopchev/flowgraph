@@ -939,8 +939,8 @@ names it stores, the other side derived from the record:
 | `amends` | the work item, as `amends` | `amended by` in the show of the other | none |
 
 The criterion a work item realizes is kept on the work item beside its `parent`, as
-`realizes`: it is not one of the typed relations read by `fgraph about`, `fgraph graph` or
-the check of the read, and a number past the criteria of the Feature is no refusal of a read.
+`realizes`: it is not one of the typed relations read by `fgraph about` or the check of the
+read, though `fgraph graph` holds it as the edge `realizes` to a criterion node, and a number past the criteria of the Feature is no refusal of a read.
 
 Every relation is checked twice: at the write, by the command that makes it, and again at the
 read, by every command, on the record as the worktrees compose it, so a work item that a
@@ -1395,7 +1395,7 @@ is `json`, the default; another word is refused naming it, exit 2. The document 
 three lists.
 
 - `nodes`: each has `id`, `kind`, `title` and `bucket`. The kinds are `feature`,
-  `story`, `upkeep`, `bug`, `spike`, `task` and `term`. The title of a term is its
+  `criterion`, `story`, `upkeep`, `bug`, `spike`, `task`, `term`, `line` and `file`. The title of a term is its
   meaning. The bucket is that of a Feature or a work item as `fgraph status` lists it,
   and `null` for a term, which is in none. A Task node has a fifth key, `state`, after
   `bucket`: `backlog`, `started`, `blocked` or `completed`, the words of a Task in
@@ -1403,22 +1403,25 @@ three lists.
   backlog, in-progress for a started and a blocked one -- `state` tells them apart --
   completed, and removed for every Task of a removed work item, whose `state` is the one
   it kept. The node of a work item, of a Feature and of a term has the four keys alone.
-  A live line that governs at least one file is a node of kind line, its `id` the ref
-  of `fgraph knowledge` and its title the text, and each file such lines govern is a node of
-  kind file, its `id` and title the path as the line keeps it, once however many lines
-  govern it; the `bucket` of both is `null`. Only live lines give nodes: a line a later
-  line supersedes gives none, and no file only it governs (S-0214).
+  Every line with a ref is a node of kind line, its `id` the ref of `fgraph knowledge` and
+  its title the text; its `bucket` is `null` when live and `superseded` when a later line
+  supersedes it. Each file a live line governs is a node of kind file, its `id` and title
+  the path as the line keeps it, once however many lines govern it, its `bucket` `null`;
+  a superseded line governs none. The criterion a work item realizes is a node of kind
+  criterion, its `id` the Feature, a colon and the place (`F-0001:1`), its title the text,
+  its `bucket` `null`, only where a work item realizes it (S-0214, S-0265).
 - `edges`: each has `kind`, `from` and `to`. The kinds are `under` (a work item to its
-  Feature), `task of` (a Task to its work item), `depends on`, `filed during`,
-  `superseded by` and `amends` (a work item to another), `is a` and `part of` (a term
-  to another) and `about` (a work item or a Feature to a term). An edge is written once,
-  on the side that names it, never as its other side. After `about` come
+  Feature), `realizes` (a work item to its criterion), `task of` (a Task to its work item),
+  `depends on`, `filed during`, `superseded by`, `supersedes` and `amends` (a work item or
+  a line to another), `is a` and `part of` (a term to another) and `about` (a work item, a
+  Feature or a line to a term). An edge is written once, on the side that names it, never
+  as its other side. After `about` come `noted on` (a line to its work item or Feature) and
   the edge kinds governs and names: `governs` goes from a live line to each file it governs, `names` from a
   Task to a governed file it names, read by the rule of `fgraph brief` (a whole path in the
   title, the expected output or the description of the Task). So one read goes from a
-  rule to its file, to the Tasks and, by `task of`, to their work items. The `about`
-  edges stay from work items and Features alone, none from a line, and the terms the
-  rules of a file reach are read with `fgraph about FILE --through`.
+  rule to its file, to the Tasks and, by `task of`, to their work items, and by `noted on`
+  and `about` from a line to its item and its terms; the terms the rules of a file reach
+  are read with `fgraph about FILE --through`.
 - `knowledge`: the lines of every work item and Feature, each with its `item`, `kind`,
   `noted`, `text`, `about`, `governs` and `ref`, the ref of the line as `fgraph knowledge`
   lists it, `null` for the decision of a Spike: the join of the list to the nodes.

@@ -49,8 +49,8 @@ last fetch or push. A term of the project, a word with what it
 means, is added with `fgraph add term`, listed by `fgraph terms`, the terms of the project apart from those of the process, and shown by
 `fgraph show` of its name. `fgraph about` answers what an item is linked to: it
 lists the Feature, the work items, the terms and the knowledge lines of a work
-item or a Feature, each under its relation. `fgraph graph` exports the nodes and
-the typed edges of the whole record as JSON.
+item or a Feature, each under its relation. `fgraph graph` exports the nodes (items,
+criteria, terms, lines and files) and the typed edges of the whole record as JSON.
 
 | Part                            | State                                                    |
 | ------------------------------- | -------------------------------------------------------- |

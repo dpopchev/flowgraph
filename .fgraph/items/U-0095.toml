@@ -18,12 +18,13 @@ then = "it still exits 2 with the fgraph: error: line naming xml and the formats
 
 [[tasks]]
 id = "T-1385"
-state = "backlog"
+state = "started"
 title = "List ShortfallFormatError in REFUSED -> a usage refusal of its own, not a FormatError of the graph"
 description = "Changes src/flowgraph/shortfall/document.py (ShortfallFormatError subclasses ValueError instead of the FormatError of flowgraph.graph; the import of FormatError is dropped; the docstring names REFUSED of the parser), src/flowgraph/parser/refusals.py (imports ShortfallFormatError from flowgraph.shortfall.document and lists it in REFUSED after ShowFormatError; FormatError stays listed for fgraph graph --format) and tests/shortfall/test_document.py (a new test test_a_format_refusal_is_listed_in_refusals_of_its_own asserting ShortfallFormatError in REFUSED and not issubclass(ShortfallFormatError, FormatError), importing FormatError from flowgraph.graph and REFUSED from flowgraph.parser.refusals). The base and the listing change in one commit: either alone would print a traceback or fail the test. Drafted by drafter haiku-u0095: red before, green after, full suite 8348 passed in its clone."
 check = "uv run pytest -q -p no:cacheprovider tests/shortfall/test_document.py::test_a_format_refusal_is_listed_in_refusals_of_its_own"
 expected_output = "ShortfallFormatError is a direct subclass of ValueError and a member of REFUSED of src/flowgraph/parser/refusals.py; fgraph shortfall --format xml still exits 2 with the stderr line \"fgraph: error: --format 'xml' is not text or json, the two formats of shortfall\"; the new test test_a_format_refusal_is_listed_in_refusals_of_its_own passes"
 created = 2026-12-10 06:51:40+00:00
+started = 2026-12-10 06:52:04+00:00
 
 [[knowledge]]
 kind = "decision"

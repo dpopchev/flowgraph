@@ -11,7 +11,8 @@ def flow_command(commands: Commands) -> argparse.ArgumentParser:
     flow = new_command(
         commands,
         "flow",
-        "print the work items completed per week and the cycle time of the last completed ones",
+        "print the work items completed, the terms added and the knowledge lines noted and "
+        "superseded per week, and the cycle time of the last completed ones",
     )
     flow.add_argument(
         "--weeks",

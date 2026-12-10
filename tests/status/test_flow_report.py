@@ -128,12 +128,13 @@ def test_an_item_completed_without_a_start_is_out_of_the_cycle() -> None:
 
 def test_the_text_lists_the_windows_and_the_cycle() -> None:
     rows = [done(1, DAY, DAY), done(2, timedelta(hours=2), 2 * DAY), done(3, 5 * DAY, 9 * DAY)]
-    assert report_text(flow_report(timed_rows(*rows), NOW, 4, 10)).splitlines() == [
+    report = flow_report(timed_rows(*rows), NOW, 4, 10, added=[NOW], noted=[NOW - WEEK])
+    assert report_text(report).splitlines() == [
         "throughput, completed per week, last 4 weeks",
-        "  this week  2",
-        "  1 week ago  1",
-        "  2 weeks ago  0",
-        "  3 weeks ago  0",
+        "  this week  2  terms 1  noted 0  superseded 0",
+        "  1 week ago  1  terms 0  noted 1  superseded 0",
+        "  2 weeks ago  0  terms 0  noted 0  superseded 0",
+        "  3 weeks ago  0  terms 0  noted 0  superseded 0",
         "cycle time, last 10 completed work items",
         "  median 1d, longest 5d (S-0003)",
     ]

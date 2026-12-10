@@ -80,18 +80,18 @@ def flow(cwd: Path, *argv: str) -> Outcome:
 def test_the_text_lists_the_windows_of_four_weeks(cwd: Path) -> None:
     assert flow(cwd).out.splitlines()[:5] == [
         "throughput, completed per week, last 4 weeks",
-        "  this week  2",
-        "  1 week ago  1",
-        "  2 weeks ago  0",
-        "  3 weeks ago  0",
+        "  this week  2  terms 1  noted 1  superseded 1",
+        "  1 week ago  1  terms 1  noted 1  superseded 0",
+        "  2 weeks ago  0  terms 0  noted 0  superseded 0",
+        "  3 weeks ago  0  terms 0  noted 0  superseded 0",
     ]
 
 
 def test_weeks_two_lists_two_windows(cwd: Path) -> None:
     assert flow(cwd, "--weeks", "2").out.splitlines()[:3] == [
         "throughput, completed per week, last 2 weeks",
-        "  this week  2",
-        "  1 week ago  1",
+        "  this week  2  terms 1  noted 1  superseded 1",
+        "  1 week ago  1  terms 1  noted 1  superseded 0",
     ]
 
 

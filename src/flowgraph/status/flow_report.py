@@ -42,9 +42,9 @@ class FlowReport:
     count: int
     median: int | None
     longest: tuple[str, int] | None
-    terms: tuple[int, ...] = ()
-    noted: tuple[int, ...] = ()
-    superseded: tuple[int, ...] = ()
+    terms: tuple[int, ...]
+    noted: tuple[int, ...]
+    superseded: tuple[int, ...]
 
 
 def window_counts(times: Iterable[datetime], now: datetime, weeks: int) -> tuple[int, ...]:
@@ -107,7 +107,10 @@ def report_text(report: FlowReport) -> str:
     lines = [f"throughput, completed per week, last {len(report.weeks)} weeks"]
     for week, count in enumerate(report.weeks):
         label = "this week" if week == 0 else f"{week} week{'s' if week > 1 else ''} ago"
-        lines.append(f"  {label}  {count}")
+        lines.append(
+            f"  {label}  {count}  terms {report.terms[week]}  noted {report.noted[week]}"
+            f"  superseded {report.superseded[week]}"
+        )
     lines.append(f"cycle time, last {report.last} completed work items")
     if report.median is None or report.longest is None:
         lines.append("  median none, longest none")

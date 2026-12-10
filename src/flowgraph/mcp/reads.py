@@ -123,8 +123,7 @@ SHOW = Tool(
 
 KNOWLEDGE = Tool(
     "knowledge",
-    "List the knowledge lines, each option narrowing the list; live and mark standing give "
-    "the live standing lines alone",
+    "List the knowledge lines; live and mark standing give the live standing lines",
     KnowledgeArguments,
     _knowledge,
 )

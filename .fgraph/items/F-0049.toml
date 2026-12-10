@@ -42,3 +42,16 @@ about = [
     "criterion",
     "form",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "In place of F-0049#1, on the word of the developer of 2026-12-10 (widen and file; do not start anything here): F-0049 is widened from the Then of a Story or an Upkeep to the Spike and the Bug, each form a typed one that fgraph refuses when malformed. Criterion 9, S-0259: a Spike stated as a comparison of options on measures, landed with one of its options as its answer. Criterion 10, S-0260: a Bug that says how it is reproduced by its steps or by the id of a failing test. Nothing is started by this session. The calls of F-0049#1 stand: (1) every form of a Story or an Upkeep keeps one Given and one When, rules and cases take the place of the Then alone; (2) fgraph verify stays one yes or no per work item; (3) exactly one form is given per work item, refused otherwise; (4) the item file keys of the new forms are distinct from those of the old; (5) until its Story lands, a command that does not yet read a new form prints [WARN] not implemented yet: WHAT and exits 0. Still kept out, on the proposal of the coordinator and not answered by the developer: a check of wording by fgraph (titles, the lines of a description), the estimate and the severity of the request, and its title patterns for a Story, a Spike and a Bug. Open for the developer: the title of F-0049 still names the Story and the Upkeep alone; a title is changed on the word of the developer. The Tasks of each Story are drafted by the drafter and agreed before it starts; those of S-0251 after U-0096 lands."
+noted = 2026-12-10 08:00:46+00:00
+mark = "standing"
+about = [
+    "criterion",
+    "form",
+]
+supersedes = [
+    "F-0049#1",
+]

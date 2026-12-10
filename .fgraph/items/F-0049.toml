@@ -7,6 +7,8 @@ about = [
     "form",
     "story",
     "upkeep",
+    "spike",
+    "bug",
 ]
 created = 2026-12-10 07:51:56+00:00
 criteria = [
@@ -18,6 +20,8 @@ criteria = [
     "fgraph verify --no of a work item stated in rules or cases files a Bug whose expected is the rules or cases and whose steps are the When",
     "fgraph amend rewrites the Then of a work item in Backlog as rules or cases, and back to one state",
     "The tools add_story, add_upkeep and amend of fgraph mcp take rules and cases",
+    "fgraph add spike takes, in place of a yes or no question, the options it compares and the measures it compares them on, and fgraph land of that Spike takes one of its options as the answer and refuses any other",
+    "fgraph add bug takes, in place of its steps, the id of a failing test that shows the observed, fgraph show prints it, and an add with both or with neither is refused",
 ]
 
 [[knowledge]]

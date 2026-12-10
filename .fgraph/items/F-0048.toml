@@ -52,3 +52,8 @@ noted = 2026-12-10 05:12:47+00:00
 kind = "decision"
 text = "On 2026-12-10 the developer said in this session \"continue until completing f48\", after S-0230 landed and was verified. The coordinator takes it in place of the pasted fgraph goal F-0048 line: it develops S-0244, S-0245 and S-0246 without a halt at each re-aim, serially, since all three name the files of src/flowgraph/shortfall/ and its tests, and it stops at the standing halts. Started 2026-12-10, from S-0244."
 noted = 2026-12-10 05:26:11+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "On 2026-12-10 the coordinator amended the description of T-1382 of S-0244 to also name src/flowgraph/shortfall/items.py. Making Finding.bucket optional for a term in no bucket (S-0244#1, F-0048#3) makes the sort in items_about_no_term fail pyright. The fix sorts by the node before the Finding is built and does not change behavior. The check, the expected output and the criterion of S-0244 are unchanged."
+noted = 2026-12-10 05:38:36+00:00

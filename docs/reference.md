@@ -2881,7 +2881,7 @@ fgraph complete U-0001 --commit 6db7fac
 An Upkeep is kept as `items/U-0001.toml`, its Tasks inside it.
 
 A Bug is a behavior that fails. Its criterion is what is observed and what is
-expected instead, the steps that reproduce it and what it was seen on, and its id
+expected instead, the commands that reproduce it from an empty repository and what it was seen on, and its id
 counts on its own, `B-0001`. `--steps` and `--seen-on` are free text, never blank, and
 an add without either exits 2 naming it; fgraph gives seen on no default:
 

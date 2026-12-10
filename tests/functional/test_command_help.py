@@ -188,3 +188,11 @@ def test_the_help_menu_says_reorder_puts_a_work_item_or_a_feature_before_another
     menu = " ".join(stored(["--help"]).out.split())
     summary = menu.split(" reorder ", 1)[1].split(" status ", 1)[0]
     assert summary == "put a work item or a Feature of the Backlog before another"
+
+
+@pytest.mark.parametrize("argv", [["add", "bug", "--help"], ["amend", "--help"]])
+def test_the_help_of_steps_says_they_reproduce_it_from_an_empty_repository(
+    argv: list[str],
+) -> None:
+    helped = " ".join(stored(argv).out.split())
+    assert "the commands that reproduce it from an empty repository" in helped

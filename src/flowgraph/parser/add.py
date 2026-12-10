@@ -42,7 +42,12 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
     bug.add_argument("title", metavar="TITLE", help="what is true once the Bug is completed")
     bug.add_argument("--observed", required=True, metavar="TEXT", help="what happens")
     bug.add_argument("--expected", required=True, metavar="TEXT", help="what we wish to see")
-    bug.add_argument("--steps", required=True, metavar="TEXT", help="the steps that reproduce it")
+    bug.add_argument(
+        "--steps",
+        required=True,
+        metavar="TEXT",
+        help="the commands that reproduce it from an empty repository",
+    )
     bug.add_argument(
         "--seen-on", required=True, metavar="TEXT", help="what it was seen on, as a version"
     )

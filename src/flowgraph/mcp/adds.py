@@ -58,7 +58,7 @@ class BugArguments(_Piece):
 
     observed: str = Field(description="what happens")
     expected: str = Field(description="what we wish to see")
-    steps: str = Field(description="the steps that reproduce it")
+    steps: str = Field(description="the commands that reproduce it from an empty repository")
     seen_on: str = Field(description="the version it was seen on")
 
 

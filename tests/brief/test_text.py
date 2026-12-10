@@ -53,6 +53,14 @@ def test_the_brief_of_a_bug_lists_its_steps_and_what_it_was_seen_on() -> None:
     ]
 
 
+def test_the_brief_of_a_bug_shows_the_later_lines_of_its_steps_under_the_first() -> None:
+    detail = WorkItemDetail(
+        "B-0001", "a title", "started", "", [], observed="it fails", steps="one\ntwo"
+    )
+    shown = brief_text(Brief(detail, None, None, None, (), ()))
+    assert shown.splitlines()[3:5] == ["  steps        one", "               two"]
+
+
 def test_the_worktree_lists_the_branch_and_the_path() -> None:
     brief = Brief(DETAIL, "wi/S-0002-a", Path("/w/S-0002-a"), None, (), ())
     assert brief_text(brief).removeprefix(show_text(DETAIL)) == (

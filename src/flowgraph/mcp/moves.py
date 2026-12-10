@@ -130,58 +130,37 @@ def _sync(given: SyncArguments) -> list[str]:
     return ["sync"]
 
 
-ANSWERS = "; it answers with the line the command prints"
-CHECK_RUNS = (
-    "; its check runs with the environment of the server, which a call cannot set: a check that"
-    " needs a TMPDIR is run through the fgraph command instead"
-)
+CHECK_RUNS = "; its check runs with the environment of the server, which a call cannot set"
 
 MOVE_TOOLS = (
     Tool(
         "start",
-        "Start a work item, or a Task of it; with no id, the first work item of the Backlog that"
-        " can start, which an agent claims; handed to the agent when one is named" + ANSWERS,
+        "Start a work item or a Task; with no id, the first work item that can start",
         StartArguments,
         _start,
     ),
-    Tool("hand", "Hand a started work item to an agent" + ANSWERS, HandArguments, _hand),
-    Tool(
-        "block",
-        "Block a work item or a Task, with the reason and what it waits on" + ANSWERS,
-        BlockArguments,
-        _block,
-    ),
-    Tool("unblock", "Unblock a blocked work item or Task" + ANSWERS, ItemArguments, _unblock),
+    Tool("hand", "Hand a started work item to an agent", HandArguments, _hand),
+    Tool("block", "Block a work item or a Task, with its reason", BlockArguments, _block),
+    Tool("unblock", "Unblock a work item or a Task", ItemArguments, _unblock),
     Tool(
         "note",
-        "Note a finding, a decision, a deviation or the progress of an item, with its mark"
-        " (standing or open), the terms it is about, the files it governs and the lines it"
-        " supersedes" + ANSWERS,
+        "Note a finding, decision, deviation or progress of an item, with its mark, terms, files"
+        " and supersedes",
         NoteArguments,
         _note,
     ),
     Tool(
         "commit",
-        "Commit the work of a started Task, the files changed in its work tree that its brief "
-        "names, as fgraph commit does"
-        + ANSWERS
-        + ", which ends with the sha the tool complete takes"
+        "Commit the files of a started Task its brief names; ends with the sha complete takes"
         + CHECK_RUNS,
         CommitArguments,
         _commit,
     ),
     Tool(
         "complete",
-        "Complete a Task at the commit of its work, refused when its check fails"
-        + ANSWERS
-        + CHECK_RUNS,
+        "Complete a Task at the commit of its work, refused when its check fails" + CHECK_RUNS,
         CompleteArguments,
         _complete,
     ),
-    Tool(
-        "sync",
-        "Merge main into the branch of a started work item, run in its worktree" + ANSWERS,
-        SyncArguments,
-        _sync,
-    ),
+    Tool("sync", "Merge main into the branch of a started work item", SyncArguments, _sync),
 )

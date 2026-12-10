@@ -44,15 +44,14 @@ def _relate(given: RelateArguments) -> list[str]:
 TERM_TOOLS = (
     Tool(
         "terms",
-        "List the terms of the record as one JSON list, each with its name, means, is_a and "
-        "part_of, as fgraph terms --format json prints it; with names, only those terms",
+        "List the terms of the record, each with its name, means, is_a and part_of; with names, "
+        "only those terms",
         TermsArguments,
         _terms,
     ),
     Tool(
         "relate",
-        "Relate a term to another: is-a or part-of, or with remove take that relation back; "
-        "it answers with the line fgraph relate prints",
+        "Relate a term to another: is-a or part-of; with remove take the relation back",
         RelateArguments,
         _relate,
     ),

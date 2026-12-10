@@ -11,21 +11,19 @@ from flowgraph.mcp.moves import ItemArguments
 from flowgraph.mcp.tools import Tool
 
 ID = "the id of the work item, of the Feature or of the Task"
-NONE = "; none takes them away"
-ONCE = ", replacing its own"
+NONE = "; none clears them"
 
 
 class AmendArguments(ItemArguments):
     """The arguments of amend: the parts of the item rewritten, each by its own option."""
 
-    title: str | None = Field(default=None, description="what is true once it is completed")
-    description: str | None = Field(default=None, description="free text; a blank one clears it")
+    title: str | None = Field(default=None, description="what is true once done")
+    description: str | None = Field(default=None, description="a blank clears it")
     output: str | None = Field(default=None, description="the expected output, of a Task")
     check: str | None = Field(default=None, description="the command that checks it, of a Task")
     complexity: str | None = Field(default=None, description="low, medium or high, in Backlog")
     criterion: list[str] = Field(
-        default_factory=list,
-        description="what the user experiences, of a Feature" + ONCE,
+        default_factory=list, description="what the user experiences, of a Feature"
     )
     given: str | None = Field(default=None, description="the initial state")
     when: str | None = Field(default=None, description="the action")
@@ -38,9 +36,9 @@ class AmendArguments(ItemArguments):
     parent: str | None = Field(default=None, description="the Feature to put it under, or none")
     realizes: str | None = Field(default=None, description="the criterion it realizes: N or none")
     depends_on: list[str] = Field(
-        default_factory=list, description="a work item it waits for" + ONCE + NONE
+        default_factory=list, description="a work item it waits for" + NONE
     )
-    about: list[str] = Field(default_factory=list, description="a term it is about" + ONCE + NONE)
+    about: list[str] = Field(default_factory=list, description="a term it is about" + NONE)
     means: str | None = Field(default=None, description="the new meaning of a term")
     name: str | None = Field(default=None, description="the new name of a term")
     deviation: str | None = Field(
@@ -89,23 +87,20 @@ def _reorder(given: ReorderArguments) -> list[str]:
 PLANNING_TOOLS = (
     Tool(
         "amend",
-        "Rewrite parts of a work item, a Feature or a Task: in Backlog, or started with its"
-        " deviation; or the meaning of a term, in place, or the name of a term; it answers with"
-        " the line fgraph amend prints",
+        "Rewrite parts of a work item, a Feature or a Task, in Backlog or started with its"
+        " deviation; or the meaning of a term or the name of a term",
         AmendArguments,
         _amend,
     ),
     Tool(
         "remove",
-        "Remove a work item, a Task, a Feature or a term, kept with its reason; it answers with the"
-        " line fgraph remove prints",
+        "Remove a work item, a Task, a Feature or a term, kept with its reason",
         RemoveArguments,
         _remove,
     ),
     Tool(
         "reorder",
-        "Put a work item or a Feature of the Backlog before another; it answers with the line"
-        " fgraph reorder prints",
+        "Put a work item or a Feature of the Backlog before another",
         ReorderArguments,
         _reorder,
     ),

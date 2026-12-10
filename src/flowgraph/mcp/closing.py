@@ -43,16 +43,10 @@ def _verify(given: VerifyArguments) -> list[str]:
 
 
 CLOSING_TOOLS = (
-    Tool(
-        "land",
-        "Land a work item on main; it answers with the line fgraph land prints",
-        LandArguments,
-        _land,
-    ),
+    Tool("land", "Land a work item on main", LandArguments, _land),
     Tool(
         "verify",
-        "Keep the answer of the closing of a completed work item; it answers with the line "
-        "fgraph verify prints; a no files a Bug that amends it",
+        "Keep the answer of the closing of a completed work item; a no files a Bug that amends it",
         VerifyArguments,
         _verify,
     ),

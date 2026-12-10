@@ -98,57 +98,47 @@ def _context(_: ToolArguments) -> list[str]:
 
 STATUS = Tool(
     "status",
-    "List the items of the record by bucket, as fgraph status --format json --short prints them: "
-    "each bucket with its count and the first items the configuration lists, no Tasks; with "
-    "backlog true, every item of the Backlog, as fgraph status --backlog --format json --short "
-    "prints them; read a work item whole with the tool show; run in the worktree of a work item, "
-    "the record of main",
+    "List the items of the record by bucket, each with its count and first items, no Tasks; "
+    "with backlog true, the whole Backlog; from a worktree, the record of main",
     StatusArguments,
     _status,
 )
 
 BRIEF = Tool(
     "brief",
-    "Print the brief of a work item, as fgraph brief ID --format json prints it; with not_named "
-    "true, the files changed in its worktree that its started Task does not name, as "
-    "fgraph brief ID --format json --not-named prints them",
+    "Print the brief of a work item; with not_named true, the changed files its started Task "
+    "does not name",
     BriefArguments,
     _brief,
 )
 
 SHOW = Tool(
     "show",
-    "Print a work item, a Feature, a term or one knowledge line by its ref, as fgraph show ID "
-    "--format json prints it",
+    "Print a work item, a Feature, a term or one knowledge line by its ref",
     ShowArguments,
     _show,
 )
 
 KNOWLEDGE = Tool(
     "knowledge",
-    "List the knowledge lines of the record, as fgraph knowledge --format json prints them; "
-    "kind, about, search, live, unreached and mark are the options of the command of that name, "
-    "each one narrowing the list: live and mark standing give the live standing lines alone",
+    "List the knowledge lines of the record, each option narrowing the list; live and mark "
+    "standing give the live standing lines alone",
     KnowledgeArguments,
     _knowledge,
 )
 
 ABOUT = Tool(
     "about",
-    "List the links of a work item, a Feature, a term or a file, "
-    "as fgraph about ID --format json prints them; with through true, the governing lines and "
-    "terms of a file with no touched_by, as fgraph about ID --format json --through prints them; "
-    "id may be a list of ids, as fgraph about ID... --format json --through prints the "
-    "lines of several paths and terms",
+    "List the links of a work item, a Feature, a term or a file; with through true, the "
+    "governing lines and terms of a file with no touched_by; id may be a list of ids",
     AboutArguments,
     _about,
 )
 
 CONTEXT = Tool(
     "context",
-    "Print the context of the record for the start of a session, as fgraph context prints it: "
-    "the status, the term names, the standing lines and the open questions of the record, under "
-    "10000 characters; the rest is read with the tools knowledge and terms",
+    "Print the context for a session start: the status, term names, standing lines and open "
+    "questions",
     ToolArguments,
     _context,
 )

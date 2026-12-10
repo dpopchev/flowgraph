@@ -10,7 +10,7 @@ from flowgraph.mcp.tools import tool_listed
 
 pytestmark = pytest.mark.view
 
-CEILING = 21500
+CEILING = 18384
 
 
 def test_the_compact_tools_array_is_within_its_ceiling() -> None:

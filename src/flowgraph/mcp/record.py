@@ -88,27 +88,25 @@ def _config_set(given: ConfigSetArguments) -> list[str]:
 RECORD_TOOLS = (
     Tool(
         "release",
-        "Tag the head of main with its next version, or the one given; it answers with the line "
-        "fgraph release prints",
+        "Tag the head of main with its next version, or the one given",
         ReleaseArguments,
         _release,
     ),
     Tool(
         "goal",
-        "Print the one /goal line of the Features, bound to the hours given; it writes nothing",
+        "Print the one /goal line of the Features, bound to the hours given",
         GoalArguments,
         _goal,
     ),
     Tool(
         "config_show",
-        "List every key of the configuration with its value, as fgraph config show prints them",
+        "List every key of the configuration with its value",
         ToolArguments,
         _config_show,
     ),
     Tool(
         "config_set",
-        "Set one key of the configuration, in its config.toml; it answers with the line "
-        "fgraph config set prints; it refuses the keys the developer sets with fgraph config set",
+        "Set one key of the configuration; it refuses the keys the developer sets",
         ConfigSetArguments,
         _config_set,
     ),

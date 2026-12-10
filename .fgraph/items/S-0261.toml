@@ -19,6 +19,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-10 11:46:04+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0261 on 2026-12-10 with fgraph 0.47.0 installed by the landing at 009b7ba1, in a throwaway record with a Backlog work item holding three standing lines: fgraph context printed S-0001#1 as its first sentence alone (\"First one is short and whole.\"), S-0001#2 whole (\"Only one short sentence.\"), and S-0001#3 as 197 characters and \"...\" (200 by wc -c), with no later sentence of any line. The item was left in Backlog since fgraph start refuses an item with no Task; a standing line is noted in any state."
+on = 2026-12-10 11:47:23+00:00
+
 [criterion]
 given = "A record that holds a standing line whose text is of several sentences, longer than fgraph context prints of a line, so that the context cuts it after its first characters"
 when = "fgraph context is run"

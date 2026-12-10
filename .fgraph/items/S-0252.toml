@@ -73,3 +73,13 @@ description = "It changes docs/reference.md and docs/domain-model.md. From the d
 check = "bash -c \"grep -q -- '--case' docs/reference.md && grep -q '\\[\\[criterion.cases\\]\\]' docs/domain-model.md\""
 expected_output = "docs/reference.md names --case 'INPUT=>OUTPUT' beside --rule, the refusal of more than one form and the least number; docs/domain-model.md lists cases among the criterion keys of the JSON of show and brief and the file shape [[criterion.cases]]"
 created = 2026-12-10 15:58:53+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks of S-0252 are drafted against main without S-0251, on which it depends, so their files, the warn helper, the refusal line and the least number of cases are estimates to re-read once S-0251 lands, before S-0252 starts. Proposed by drafter sonnet-s0252 on 2026-12-10 at f3f378b3 and filed by the coordinator under the word of the developer of that day (continue with the backlog): one --case 'INPUT=>OUTPUT' per case split at the first =>, file key [[criterion.cases]] of input and output, show text INPUT => OUTPUT per line, JSON criterion.cases null where not stated, the least the same as S-0251's for rules (2 proposed). Not taken: a case of several lines."
+noted = 2026-12-10 15:58:58+00:00
+mark = "open"
+about = [
+    "criterion",
+    "form",
+]

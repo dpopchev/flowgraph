@@ -47,13 +47,15 @@ commit = "70daceaab5a26e9a5827aeac08730c43f204c7e1"
 
 [[tasks]]
 id = "T-1432"
-state = "started"
+state = "completed"
 title = "Print the cases of a Story in fgraph show and fgraph brief -> one case N line per case as text, and criterion.cases a list of input and output in JSON, null for the other forms"
 description = "It changes src/flowgraph/status/show.py, src/flowgraph/status/show_document.py, src/flowgraph/brief/document.py, src/flowgraph/work_item/views.py (cases_stated beside criterion_stated), tests/functional/test_story_cases_shown.py (new) and the tests that pin the criterion keys, which the sample failed: tests/brief/test_document.py, tests/functional/test_show_json.py, tests/status/test_criterion_unchanged.py (6) and tests/status/test_show_document.py. Worked after T-1433. Re-drafted by sonnet-s0252 (S-0252#2); the first command exits 4 in the worktree."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_story_cases_shown.py && uv run pytest -q -p no:cacheprovider tests/status tests/brief tests/work_item tests/functional/test_show_json.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines'"
 expected_output = "fgraph show of a Story of cases prints given, when, then one line \"case N  INPUT => OUTPUT\" per case, and fgraph brief the same; the JSON of show and brief holds criterion.cases as [{\"input\", \"output\"}], null for every item that states no cases"
 created = 2026-12-10 15:58:34+00:00
 started = 2026-12-10 20:08:00+00:00
+completed = 2026-12-10 20:11:42+00:00
+commit = "26d9bc55c7a619bb5b4bf4de4a2d809ee538cd99"
 
 [[tasks]]
 id = "T-1433"

@@ -1,5 +1,5 @@
 id = "Q-0011"
-state = "started"
+state = "completed"
 title = "Settle the one direction in which fgraph about reads the lines of a term across is-a and part-of"
 description = "The reads of a term go in two directions: fgraph about TERM --through (S-0266, landed at f4e51910) reads up, the term and each term it is a kind or part of, as criterion 6 of F-0050 says; fgraph about TERM and fgraph about T1 T2 --through (src/flowgraph/about/several.py) read down, through terms_under, the terms that are part of it (S-0266#1, read from the code by drafter sonnet-s0266, not run). The Spike runs both on one record (fgraph add term gate; fgraph add term lane; fgraph relate lane part-of gate; a standing line about each; fgraph about lane, fgraph about gate, fgraph about lane gate --through, fgraph about lane --through) and answers which direction is the meaning, or whether both are kept with names that tell them apart. Filed on the word of the developer of 2026-12-10 (close) at the close of F-0050."
 about = [
@@ -9,11 +9,15 @@ about = [
 complexity = "low"
 created = 2026-12-10 12:43:06+00:00
 started = 2026-12-10 16:12:00+00:00
+completed = 2026-12-10 16:30:11+00:00
 agent = "haiku-q0011"
+commit = "ccdf5ab2"
 filed_during = "S-0266"
 
 [criterion]
 hypothesis = "If the lines of a term mean the lines about it and about each term it is a kind or part of (upward), then fgraph about TERM and fgraph about T1 T2 --through, which today read down through terms_under, are changed to read up as fgraph about TERM --through does since S-0266, and no reader of a term reads down. Yes or no?"
+decision = "The lines of a term are read up: the lines about the term and about each term it is a kind or part of, in every read of fgraph about. Why: fgraph about TERM --through already reads up since S-0266, the rules of a kind hold for each thing that is a kind of it, and a second direction for the same question has no word to tell it apart (S-0266#1); the probe of lane haiku-q0011 on fgraph 0.48.0 showed bare about gate listing the lines of its part lane while about lane left out the line of gate. Not taken: keeping both directions under distinct names. Follows: a Story where bare fgraph about TERM (src/flowgraph/about/view.py:124) and fgraph about T1 T2 --through (src/flowgraph/about/several.py:98) read up as src/flowgraph/about/term.py terms_above does. Decided by the developer on 2026-12-10 (guard), from the progress note of lane haiku-q0011 at de8c8ab9."
+answer = "yes"
 
 [[tasks]]
 id = "T-1436"
@@ -44,6 +48,15 @@ commit = "de8c8ab9"
 kind = "deviation"
 text = "The description of T-1448 drops its last sentence, which named a version with dots that fgraph may read as a file it names, so that complete at de8c8ab9 is not refused as changing none of the files its brief names. The check and the expected output are unchanged. By the coordinator on 2026-12-10 under the word of the developer of that day (guard)."
 noted = 2026-12-10 16:22:05+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The lines of a term are read up: the lines about the term and about each term it is a kind or part of, in every read of fgraph about. Why: fgraph about TERM --through already reads up since S-0266, the rules of a kind hold for each thing that is a kind of it, and a second direction for the same question has no word to tell it apart (S-0266#1); the probe of lane haiku-q0011 on fgraph 0.48.0 showed bare about gate listing the lines of its part lane while about lane left out the line of gate. Not taken: keeping both directions under distinct names. Follows: a Story where bare fgraph about TERM (src/flowgraph/about/view.py:124) and fgraph about T1 T2 --through (src/flowgraph/about/several.py:98) read up as src/flowgraph/about/term.py terms_above does. Decided by the developer on 2026-12-10 (guard), from the progress note of lane haiku-q0011 at de8c8ab9. (answer yes)"
+noted = 2026-12-10 16:30:11+00:00
+mark = "standing"
+about = [
+    "term",
+]
 
 [[progress]]
 text = "Proposed answer: yes. The lines of a term are read up: the term and each term it is a kind or part of. Today two readers read down, against the hypothesis, and one reads up.\n\nReaders of a term today, read from the code in this worktree:\n- fgraph about TERM (plain): src/flowgraph/about/view.py:189 routes a term to _term_links; view.py:124 takes the terms under it through terms_under (defined view.py:100), so it reads DOWN, the terms that are part of TERM.\n- fgraph about TERM --through: src/flowgraph/about/through.py:93 calls term_rules; src/flowgraph/about/term.py:94 takes terms_above (term.py:43), so it reads UP. This is the reader S-0266 landed.\n- fgraph about T1 T2 --through: src/flowgraph/about/several.py:98 takes terms_under over each asked term, so it reads DOWN.\n\nProbe, throwaway record in the scratchpad q0011-probe, built with fgraph 0.x of this worktree (uv run --project), commands in order: fgraph init; fgraph add term gate; add term lane; add term runner; fgraph relate lane part-of gate; fgraph relate lane is-a runner; two stories about lane (S-0001, S-0002); standing decisions S-0001#1 about lane governs src/lane.py, S-0002#1 about gate. Then:\n- fgraph about gate: shows parts lane; items S-0001 (via lane), S-0002; knowledge S-0002#1 and S-0001#1 (via lane). OBSERVED: plain about gate reads down into lane.\n- fgraph about lane --through: Governed by S-0002#1 (gate) and S-0001#1; terms runner and gate (up). OBSERVED: --through reads up.\n- fgraph about lane gate --through: lines of both, the up terms runner. Not decisive: lane is asked too, so its own line shows whatever the direction of several.py:98.\n- fgraph about lane: lines of lane only; gate line S-0002#1 absent. OBSERVED: plain about lane does not read up.\n\nNot shown by the probe: the down read of several.py:98 is read from the code, not observed, because lane was asked too (INFERRED).\n\nProposed direction: the lines of a term are those about it and about the terms above it. Take it by rewiring view.py:124 and several.py:98 to the upward walk of term.py:43, so no reader of a term reads down. Then about gate shows S-0002#1 only, and about gate --through and about gate lane --through keep their up reads. What changes if taken: the plain about TERM output loses the lines of its parts; the several about reads lose the lines of their parts. Stories it files: none filed by the lane; the coordinator files on the developer's word one Story to rewire view.py:124 and several.py:98 to read up, with its standing line.\n\nTerms proposed: none. Identity of the probe commits: placeholder names set on the run only, the GIT_ variables of the run were unset."

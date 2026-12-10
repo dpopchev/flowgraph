@@ -11,6 +11,7 @@ about = [
 complexity = "low"
 created = 2026-12-10 08:29:40+00:00
 started = 2026-12-10 12:18:44+00:00
+agent = "haiku-s0268"
 
 [criterion]
 given = "A record in a git repository where a standing line governs a file that a later commit moved to another path, so fgraph shortfall lists the line under standing-line-path-gone with the old path alone"

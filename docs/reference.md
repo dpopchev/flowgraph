@@ -26,6 +26,18 @@ record with no term.
 whole list; a name given twice is listed once, and a name that is no term is refused as `fgraph
 show` refuses it, with nothing on stdout.
 
+`fgraph shortfall` lists where the record falls short of its vocabulary, one heading a kind, as
+`item-about-no-term (2)`; the first kind lists the Features and work items about no term, never a
+Task, under their bucket (`backlog`, `in-progress`, `completed`; a removed item is left out), each
+as its id and its title. A kind that found nothing prints its heading with the count 0. It writes
+nothing and takes no lock (S-0230).
+
+```sh
+fgraph shortfall            # item-about-no-term (1)
+                            #   backlog (1)
+                            #     S-0003  the title of an item about no term
+```
+
 A term is of the process of fgraph when its name is one of the 22 fgraph holds
 (backlog, blocked, bucket, bug, completed, criterion, delivery, development,
 feature, gate, in-progress, knowledge-line, landing, planned, record, removed,
@@ -88,7 +100,7 @@ option beside `--name` and `--name` on the id of a work item, a Feature or a Tas
 An add of a Story, an Upkeep, a Bug, a Spike or a Feature given no `--about` still
 exits 0 and prints its `added ID` line alone on stdout. On stderr it writes one line,
 `fgraph: warning: ID is about no term: tag it with fgraph amend ID --about TERM`, naming
-the item and the amend that tags it (S-0215). `fgraph add task` is never warned, as it takes
+the item and the amend that tags it (S-0215); `fgraph shortfall` lists every item about no term. `fgraph add task` is never warned, as it takes
 no `--about`. An add of a term of the process (`fgraph add term gate`, a name of the process)
 is taken and writes one line on stderr, naming it and saying what it cannot be
 (`fgraph: warning: gate is a term of the process: it cannot be removed, renamed or amended, so

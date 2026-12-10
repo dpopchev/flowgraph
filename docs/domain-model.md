@@ -1102,7 +1102,8 @@ its count and each linked item is one line, its id, its bucket and its title.
 - Every work item and Feature is tagged with the terms it is about. An add of one given
   no `--about` exits 0 and writes the line `fgraph: warning: ID is about no term: tag it
   with fgraph amend ID --about TERM` on stderr (S-0215); a Task and a term are never
-  warned, as they take no `--about`.
+  warned, as they take no `--about`. `fgraph shortfall` lists the items
+  about no term by bucket (S-0230).
 
 ## Brief
 

@@ -22,6 +22,7 @@ from flowgraph.parser.hand import hand_command
 from flowgraph.parser.item_commands import item_commands
 from flowgraph.parser.scope import scope_command
 from flowgraph.parser.seed import seed_command
+from flowgraph.parser.shortfall import shortfall_command
 
 DESCRIPTION = "flowgraph keeps the record of a project's work."
 
@@ -98,6 +99,7 @@ def build_command_line() -> CommandLine:
     goal = goal_command(commands)
     scope = scope_command(commands)
     context = context_command(commands)
+    shortfall = shortfall_command(commands)
     sync = new_command(
         commands, "sync", "merge main into the branch of a started work item, run in its worktree"
     )
@@ -120,6 +122,7 @@ def build_command_line() -> CommandLine:
             ("goal",): goal,
             ("scope",): scope,
             ("context",): context,
+            ("shortfall",): shortfall,
             ("sync",): sync,
             ("mcp",): mcp,
             ("seed",): seed,

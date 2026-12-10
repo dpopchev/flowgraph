@@ -1,0 +1,13 @@
+id = "Q-0010"
+state = "backlog"
+title = "Settle whether a term names its role in the model and the module that models it"
+description = "From the review of 2026-12-10 of the draft on a knowledge base: a term holds its meaning, is-a and part-of alone, so the record does not say which words of the vocabulary the code models, nor how. The aim of the developer: the data model of the business is used in the replies and in what the commands print. Its decision names: yes or no; whether the role is a closed set of words and which; whether a term names one module or several, and a package; whether the link is a relation of the term (beside is-a and part-of) or read from the standing lines about it that govern a file, as fgraph about PATH --through reads the terms of a file today; what fgraph shortfall would list; and the Stories it files, or none. Its one Task is drafted and agreed before it starts."
+about = [
+    "term",
+    "graph",
+]
+complexity = "medium"
+created = 2026-12-10 08:12:46+00:00
+
+[criterion]
+hypothesis = "If a term holds its role in the model (entity, value object, aggregate, command or view) and the path of the module that models it, then fgraph can list, on the record of flowgraph, the terms modeled nowhere and the modules that model no term"

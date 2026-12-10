@@ -23,12 +23,13 @@ then = "The Story is added, fgraph show prints each case on a line of its own as
 
 [[tasks]]
 id = "T-1430"
-state = "backlog"
+state = "started"
 title = "Add Cases, Case and make_cases to src/flowgraph/criterion -> a Story takes a criterion of cases, and every match on a criterion takes it"
 description = "It changes src/flowgraph/criterion/cases.py (new), src/flowgraph/criterion/model.py (STATES, the matches; 239 of 250 lines in the sample), src/flowgraph/criterion/__init__.py, src/flowgraph/criterion/run.py, src/flowgraph/work_item/verify.py (_expected_of), src/flowgraph/work_item/amend_criterion.py, src/flowgraph/command/verify.py (NO_BUG_OF_CASES, _no_reacted), src/flowgraph/story/model.py and tests/criterion/test_cases.py (new). The docs are T-1435's. Re-drafted by sonnet-s0252 at b7202391 after S-0251 landed (S-0252#2); its sample failed no test here; the first command exits 4 in the worktree."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/criterion/test_cases.py && uv run pytest -q -p no:cacheprovider tests/criterion tests/work_item tests/story tests/command && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines'"
 expected_output = "src/flowgraph/criterion/cases.py holds LEAST_CASES = 2, frozen Case(input, output), Cases(given, when, cases), CasesError and make_cases, which refuses a blank given, when, input or output (EmptyPartError naming case N input or case N output), an input or output of several lines and fewer than two cases (CasesError); criterion_parts lists given and when of a Cases and criterion_rules gives []; run_line of a Cases is \"[WARN] not implemented yet: the run line of a Then stated in cases\"; a no at verify keeps the answer, files no Bug and prints \"[WARN] not implemented yet: the Bug a no at fgraph verify files for a Then stated in cases\"; amend keeps the cases under --given or --when and --then gives one state; the Story kind takes Scenario, Rules and Cases"
 created = 2026-12-10 15:58:21+00:00
+started = 2026-12-10 19:54:15+00:00
 
 [[tasks]]
 id = "T-1431"

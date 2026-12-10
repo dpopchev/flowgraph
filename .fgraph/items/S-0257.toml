@@ -23,13 +23,15 @@ then = "After each amend fgraph show prints the Then in the form last given, wit
 
 [[tasks]]
 id = "T-1465"
-state = "started"
+state = "completed"
 title = "Add --rule and --case to fgraph amend -> a Story in Backlog is rewritten to rules or cases and back"
 description = "It changes src/flowgraph/parser/amend.py (--rule and --case in a group with --then; rule and case in BESIDE_MEANS), src/flowgraph/parser/stated.py (new amendment_given, which takes the Amendment out of command.py), src/flowgraph/parser/command.py (calls it; at 250 lines it must shrink, 235 in the sample), src/flowgraph/work_item/amend.py (rules and cases after check in the Amendment), src/flowgraph/work_item/amend_criterion.py (CriterionParts takes rules and cases; one helper builds the Then of Scenario, Rules and Cases; PARTS and its message unchanged, rules and cases refused on other forms apart) and tests/functional/test_amend_story_forms.py (new, built as tests/functional/test_amend_task.py). The tool amend of fgraph mcp is S-0258's. From the draft of sonnet-s0257 at 4c0d3c51, which saw --rule and --case refused by amend as unrecognized; the first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_amend_story_forms.py && uv run pytest -q -p no:cacheprovider tests/parser tests/work_item tests/functional/test_complete_spike.py tests/functional/test_complete_bug.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "fgraph amend ID --rule R1 --rule R2 and fgraph amend ID --case 'IN=>OUT' --case ... rewrite the Then of a Story in Backlog, its Given and When kept, and --then turns it back; fgraph show prints the form last given; --then with --rule or --case is refused with exit 2; --rule or --case on a Bug, a Spike or a Feature is refused naming the part; one rule or one case is refused; the refusal text \"given, when or then\" of the other forms is unchanged"
 created = 2026-12-10 20:40:37+00:00
 started = 2026-12-10 21:03:12+00:00
+completed = 2026-12-10 21:07:58+00:00
+commit = "3dafdf1338bbb96cddc8f5f4dcee450e17406c12"
 
 [[tasks]]
 id = "T-1466"

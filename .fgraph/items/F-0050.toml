@@ -1,5 +1,5 @@
 id = "F-0050"
-state = "backlog"
+state = "started"
 title = "Raise the gaps closed between the knowledge of a record and its reads from none to eight"
 description = "From the review of 2026-12-10 of a draft the developer handed over on a knowledge base beside the record (documents of decisions, concepts, runbooks and notes under kb/, with frontmatter, and one SQLite graph of items and documents), and its second iteration of that day on the word of the developer: reduce the redundancy and keep each fact as close as possible to where it arises, at the move of the work item that produces it. The record already holds that knowledge: a decision as a standing knowledge line, a concept as a term, the questions across several edges through fgraph about --through (F-0035), with no index (Q-0005, answer no). Each criterion here is either derived from what a move already writes or written at that move, never a second copy: the first sentence of a line, read and not stored; the decision of a Spike, tagged at its landing; the reason of a removal, tagged at the removal; the counts of fgraph flow, the nodes and edges of fgraph graph, the lines of a term and the docs no line governs, all read. Not in this Feature: a store of documents under kb/, a SQLite index, a summary stored beside a line, a link stored from a term to a module or a doc, the answer of fgraph verify and the reason of a block as lines, and a mark for a standing line confirmed again against the code."
 about = [
@@ -8,6 +8,7 @@ about = [
     "summary",
 ]
 created = 2026-12-10 08:11:44+00:00
+started = 2026-12-10 09:27:59+00:00
 criteria = [
     "fgraph context prints the first sentence of each standing line in place of its cut text, with no summary stored beside the line",
     "fgraph land of a Spike keeps its decision as a knowledge line with a ref, the terms it is about and the files it governs, which fgraph knowledge lists and fgraph show REF prints",

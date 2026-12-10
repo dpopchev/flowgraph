@@ -12,6 +12,7 @@ about = [
 complexity = "medium"
 created = 2026-12-10 08:12:31+00:00
 started = 2026-12-10 10:50:44+00:00
+agent = "sonnet-s0262"
 
 [criterion]
 given = "A record with the development on that holds a started Spike, its Task completed, where the decision of a completed Spike is listed by fgraph knowledge with no ref, no term and no file"

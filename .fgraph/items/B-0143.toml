@@ -14,6 +14,15 @@ expected = "every line of steps is indented under its value, as one field, as \"
 steps = "git init\ngit config user.name t\ngit config user.email t@t\nfgraph init\nfgraph add bug \"T\" --observed O --expected E --steps \"$(printf 'first\\nsecond')\" --seen-on V\nfgraph show B-0001\nThe line \"second\" starts at column 0 instead of under \"first\"."
 seen_on = "fgraph 0.44.0"
 
+[[tasks]]
+id = "T-1387"
+state = "backlog"
+title = "Indent the later lines of a field of several lines in fgraph show -> every later line sits under the column of the first value"
+description = "Changes src/flowgraph/status/show.py: a helper field_line(label, text, width=13) that puts a newline plus 2 + width spaces in place of each newline of the text, used in the stated comprehension of show_text and in the described lists of show_text and feature_text. Adds tests/status/test_show_multiline.py: show_text and feature_text with observed, expected, steps and description of two lines. Adds tests/functional/test_bug_steps_lines_shown.py: the criterion of B-0143, a throwaway repository with a Bug of steps of two lines shown by fgraph show, each later line at 15 spaces. Changes tests/brief/test_text.py: one case, a brief of a Bug with steps of two lines. Out of scope: the Task rows of src/flowgraph/status/show_task.py and the Feature block of src/flowgraph/brief/text.py (B-0144)."
+check = "uv run pytest -q tests/functional/test_bug_steps_lines_shown.py tests/status/test_show_multiline.py tests/brief/test_text.py"
+expected_output = "fgraph show and fgraph brief of a Bug whose observed, expected and steps hold two lines print each second line at 15 spaces; a description of several lines of a work item or a Feature does the same; a field of one line prints as before; tests/functional/test_bug_steps_lines_shown.py and tests/status/test_show_multiline.py pass"
+created = 2026-12-10 07:29:45+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Unknowns of the inbox note 2026-12-10-myclaude-bug-steps-layout-and-help.md, as its sender wrote them: (1) other printers of steps -- whether fgraph brief and the views print steps of several lines the same way, and --format json, not checked; (2) other fields -- whether observed, expected or a description of several lines print the same way, not checked; the fix may belong to every field of several lines or to steps alone, not decided; (3) the help phrase -- (a) \"the commands that reproduce it from an empty repository\", (b) the help left as it is and the rule kept in ~/.claude alone; the developer of ~/.claude asked for (a); (4) a command of fgraph that runs the steps of a Bug in a throwaway repository was considered and not asked for; (5) the exact indent: under the value (column of the first value) or a fixed one. Proposed terms of the note: steps -- the commands that, run in order from an empty repository, show the observed of a Bug, also called reproduction steps; observed -- what happened, kept as the account gave it, with the id it was seen on."

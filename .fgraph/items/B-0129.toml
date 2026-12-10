@@ -85,3 +85,12 @@ mark = "open"
 about = [
     "worktree",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Met on 2026-12-10, an hour after B-0129 landed: fgraph start S-0250 was refused \"its Tasks name src/flowgraph/development/named_files.py, which the Tasks of B-0135, started, name too\", though T-1369 of S-0250 only reads that file (its description cites path_words in it) and changes nothing there. The overlap check holds every file a brief mentions, not only the files it changes; the coordinator reworded T-1369 to drop the path. Kept beside B-0129#3: filed as a Bug if met again."
+noted = 2026-12-10 00:25:24+00:00
+mark = "open"
+about = [
+    "worktree",
+]

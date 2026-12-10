@@ -21,13 +21,15 @@ seen_on = "fgraph 0.41.0 (main at 762fbcae); seen again twice on 2026-12-09 by s
 
 [[tasks]]
 id = "T-1366"
-state = "started"
+state = "completed"
 title = "Change the start-overlap check -> every file two started work items name is held unless under development.shared_paths"
 description = "Changes src/flowgraph/development/overlap.py (_SOURCE goes; _is_file(word, shared): a slash (not ://, not ending in /) or a name with an extension, not under a shared path; _files, shared_files, check_files_free and check_feature_files_free take shared: tuple[str, ...]; its docstring), src/flowgraph/parser/checks.py (passes config.development.shared_paths), src/flowgraph/command/start.py (passes it), tests/development/overlap/test_shared_paths.py (new), tests/development/overlap/test_shared_files.py and tests/development/overlap/test_feature_files_free.py (the new argument), tests/functional/test_start_overlap.py (S-0005 and S-0006 both naming scripts/a.sh: refused, then allowed with scripts/ shared), tests/functional/test_status_review.py (its fixture names a file per Story, not work.txt in two), docs/domain-model.md (the S-0168 / B-0087 / S-0207 paragraph near lines 3865-3885), docs/reference.md (the paragraph near lines 1355-1360, naming the key). The last Task of B-0129; make check before its commit. Drafted by drafter sonnet-b0129 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/development/overlap/test_shared_paths.py tests/functional/test_start_overlap.py tests/functional/test_status_review.py"
 expected_output = "two started Stories whose Tasks name scripts/a.sh: the second start exits 2 \"S-0002 cannot start: its Tasks name scripts/a.sh, which the Tasks of S-0001, started, name too: land S-0001 first\"; a file under a shared path (default README.md, docs/) refuses nothing; with shared_paths \"README.md, scripts/\" the second start succeeds; docs say so"
 created = 2026-12-10 00:07:41+00:00
 started = 2026-12-10 00:10:20+00:00
+completed = 2026-12-10 00:16:24+00:00
+commit = "16feaf53a7dcac1bd18ae9b1f87afa1bcd0d9021"
 
 [[tasks]]
 id = "T-1367"

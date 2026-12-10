@@ -10,7 +10,7 @@ from dataclasses import asdict
 from enum import StrEnum
 from itertools import groupby
 
-from flowgraph.graph import FormatError, nodes_and_edges
+from flowgraph.graph import nodes_and_edges
 from flowgraph.shortfall.items import items_about_no_term
 from flowgraph.shortfall.lines import standing_lines_bare
 from flowgraph.shortfall.model import Finding, Kind
@@ -26,10 +26,10 @@ class ShortfallFormat(StrEnum):
     JSON = "json"
 
 
-class ShortfallFormatError(FormatError):
+class ShortfallFormatError(ValueError):
     """A format of shortfall that is none there is.
 
-    A FormatError of the graph, which the command line already writes as a usage error.
+    A usage refusal of the command line: REFUSED of the parser lists it.
     """
 
 

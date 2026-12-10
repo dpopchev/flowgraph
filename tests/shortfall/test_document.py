@@ -5,6 +5,8 @@ from typing import cast
 
 import pytest
 
+from flowgraph.graph import FormatError
+from flowgraph.parser.refusals import REFUSED
 from flowgraph.shortfall.document import (
     READERS,
     ShortfallFormatError,
@@ -60,3 +62,8 @@ def test_the_text_lists_a_kind_found_nothing_with_the_count_0(
 def test_a_format_that_is_none_is_refused_naming_the_word_and_the_two_formats() -> None:
     with pytest.raises(ShortfallFormatError, match="'xml' is not text or json"):
         shortfall_output("xml", STORE, holds_none)
+
+
+def test_a_format_refusal_is_listed_in_refusals_of_its_own() -> None:
+    assert ShortfallFormatError in REFUSED
+    assert not issubclass(ShortfallFormatError, FormatError)

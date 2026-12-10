@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "B-0134"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0250 on 2026-12-10 on main at 5146fe44 (installed fgraph rebuilt by the landing), in a throwaway record with the development on and development.test_paths at tests/. fgraph add task \"T a\" --description \"changes tests/functional/test_x.py\" with no --guard exits 0, \"added T-0001 to S-0001\", and on stderr \"fgraph: warning: T-0001 cannot show red at fgraph complete: its description names only files under development.test_paths, and the red proof takes every file under development.test_paths from the commit given; if its check is meant to pass on its first run, remove T-0001 and add it again with fgraph add task --guard\". The same with --guard exits 0 with stderr empty; one naming tests/x.py and src/y.py exits 0 with stderr empty. The line says \"its description\" though it reads the whole brief (S-0250#1), a wording left as it is."
+on = 2026-12-10 00:43:37+00:00
+
 [criterion]
 given = "a repository of fgraph with the development on and development.test_paths at its default tests/"
 when = "fgraph add task is run without --guard, its description naming only files under tests/"

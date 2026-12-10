@@ -42,12 +42,13 @@ commit = "13c171420a2ce7a3e935057b7b1b91b061de5807"
 
 [[tasks]]
 id = "T-1375"
-state = "backlog"
+state = "started"
 title = "Shorten the tool descriptions of fgraph mcp -> the tools array pinned at 18384 characters"
 description = "Changes src/flowgraph/mcp/reads.py, src/flowgraph/mcp/moves.py, src/flowgraph/mcp/adds.py (ANSWERS and ADDS go, CHECK_RUNS shorter), src/flowgraph/mcp/closing.py, src/flowgraph/mcp/planning.py, src/flowgraph/mcp/record.py, src/flowgraph/mcp/terms.py (the tool descriptions; kept: \"names\" of terms, \"environment of the server\" of commit and complete, \"list of ids\" of about, \"knowledge line\" of show, \"the name of a term\" and \"the meaning of a term\" of amend), tests/mcp/tools/test_listed_size.py (CEILING = 18384). The last Task of U-0094; make check before its commit. Drafted by drafter sonnet-u0094 on 2026-12-10, the full suite passing on its sample (8220), measured 18308."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_size.py"
 expected_output = "every tool description is short, the tails \"it answers with the line ... prints\" and the repeated fgraph X --format json quotes gone, the words the existing tests pin kept; the compact JSON of the tools array is 18384 characters or fewer, pinned"
 created = 2026-12-10 00:43:46+00:00
+started = 2026-12-10 00:56:14+00:00
 
 [[knowledge]]
 kind = "decision"

@@ -33,13 +33,15 @@ commit = "98eded03b6ef3a55429ff47672f80187172dd99c"
 
 [[tasks]]
 id = "T-1401"
-state = "started"
+state = "completed"
 title = "Raise the work items fgraph about TERM --through lists from none to the ones not completed that the term reaches -> each with its bucket and why"
 description = "It changes src/flowgraph/about/term.py (term_items, the section and the json key; term_rules takes the rows), src/flowgraph/about/through.py (the term branch passes rows_by_id(store).values() to term_rules), src/flowgraph/about/touched.py (_bucket_of made public, if reused), tests/about/test_term_through.py and tests/functional/test_about_term_through_items.py (new). It reuses named_paths of src/flowgraph/brief/model.py, as S-0177 does for a ref. Decided by the coordinator on 2026-12-10 from the draft of sonnet-s0266: a work item about an upper term only is not listed. The check exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_about_term_through_items.py'"
 expected_output = "The answer of fgraph about TERM --through also lists, in text under Work items and in json under items, each work item not completed and not removed (backlog, started, blocked) that is tagged about the term asked (not its upper terms) or whose Tasks name a file the listed lines govern, each once, as {id, bucket, title, via} with via \"about TERM\" or \"names PATH\"; in the Given of S-0266 that is the Backlog Story about the first term and the started work item whose Task names the governed file; a Feature, a completed and a removed item are not listed"
 created = 2026-12-10 09:08:35+00:00
 started = 2026-12-10 10:08:12+00:00
+completed = 2026-12-10 10:10:52+00:00
+commit = "8da601840852768c40817920d419b3333f212aea"
 
 [[tasks]]
 id = "T-1402"

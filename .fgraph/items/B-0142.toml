@@ -1,0 +1,16 @@
+id = "B-0142"
+state = "backlog"
+title = "Cut the kinds of shortfall that the help of fgraph shortfall and the menu of fgraph --help break across two lines at a hyphen from every one seen to none"
+description = "Reported by lane haiku-b0141 on 2026-12-10 in its hand-back; also seen by drafter haiku-b0141 on the menu line. Touches src/flowgraph/parser/shortfall.py and tests/parser/test_help.py, or the formatter of the parser. Its Tasks are written when it is ordered."
+about = [
+    "mcp-server",
+]
+complexity = "low"
+created = 2026-12-10 06:42:43+00:00
+filed_during = "B-0141"
+
+[criterion]
+observed = "argparse wraps the help at hyphens, so fgraph shortfall --help prints a kind split across two lines (item-about- then no-term), and the menu line of fgraph --help breaks standing-line-no-file-no-term at a hyphen; the tests of B-0141 join the help without separators to see each kind whole."
+expected = "Each of the four kinds, item-about-no-term, term-nothing-is-about, standing-line-no-file-no-term and standing-line-path-gone, is printed whole on one line in fgraph shortfall --help and in the menu of fgraph --help, and the tests assert it on the help as printed, not joined."
+steps = "1. on main after B-0141 lands, at 80 columns: fgraph shortfall --help\n2. fgraph --help, the line of shortfall\nSeen: a kind broken at a hyphen across two lines."
+seen_on = "branch wi/B-0141-cut-the-kinds-of at 98ece428"

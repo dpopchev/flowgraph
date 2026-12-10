@@ -11,6 +11,7 @@ about = [
 complexity = "low"
 created = 2026-12-10 08:20:21+00:00
 started = 2026-12-10 11:46:02+00:00
+agent = "haiku-s0267"
 
 [criterion]
 given = "A record in a repository that holds two docs, one governed by a standing line and one governed by no line"

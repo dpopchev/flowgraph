@@ -33,3 +33,12 @@ description = "It changes src/flowgraph/status/next.py (_planned of a FeatureRow
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/status/test_start_now_first.py && uv run pytest -q -p no:cacheprovider tests/status tests/functional/test_planned_start.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "can_start and next_to_start of fgraph status, and the mark of a Feature line, read the Task of the first Backlog work item in the start order the start uses (the queue of fgraph reorder) and the complexity of every one, so fgraph status and fgraph start agree on whether a Feature can start"
 created = 2026-12-10 17:54:13+00:00
+
+[[tasks]]
+id = "T-1457"
+state = "backlog"
+title = "State in the docs that a Feature needs Tasks on its first work item alone -> docs/reference.md and docs/domain-model.md say it"
+description = "It changes docs/reference.md and docs/domain-model.md. The landing line near docs/reference.md:3289 is already true and stays. The skill fgraph under ~/.claude restates the rule (Plan: every work item is added with its Tasks, since fgraph goal refuses one without; Coordinate: a Feature starts with its first work item); it is outside the repository and changed by the coordinator after the landing. The check exited 1 on main."
+check = "bash -c 'grep -q \"Tasks on its first work item alone\" docs/reference.md && grep -q \"Tasks on its first work item alone\" docs/domain-model.md'"
+expected_output = "docs/reference.md (the goal near line 572, planned near 1058, the start of a Feature near 1105 and 3507-3510) and docs/domain-model.md (the planned rule near 411-415, the refusal near 3404-3406 and 3438) each say that a Feature needs Tasks on its first work item alone, with the words \"Tasks on its first work item alone\", and complexity on every one"
+created = 2026-12-10 17:54:21+00:00

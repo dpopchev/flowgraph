@@ -22,13 +22,15 @@ seen_on = "fgraph 0.41.0 (main at 762fbcae), Python 3.14.10; seen again twice on
 
 [[tasks]]
 id = "T-1370"
-state = "started"
+state = "completed"
 title = "Move shared_files and path_words -> src/flowgraph/work_item/overlap.py and src/flowgraph/work_item/paths.py, fgraph start unchanged"
 description = "Changes src/flowgraph/work_item/overlap.py (new: shared_files and its helpers), src/flowgraph/work_item/paths.py (new: OUT_OF_BOUNDS and path_words), src/flowgraph/development/named_files.py (imports them back), src/flowgraph/development/overlap.py (keeps check_files_free and check_feature_files_free, imports shared_files), tests/work_item/test_overlap_files.py (new). Decided by B-0132#1 and B-0132#2; drafted by drafter haiku-b0132 on 2026-12-10, its sample at /tmp/claude-1000/s/917999726438/scratchpad/B-0132-draft.patch (main has moved since: read it as a guide)."
 check = "uv run pytest -q -p no:cacheprovider tests/work_item/test_overlap_files.py tests/development/overlap tests/development/named_files"
 expected_output = "the overlap of started work items is read from flowgraph.work_item.overlap and the words of a brief from flowgraph.work_item.paths; src/flowgraph/development/named_files.py and src/flowgraph/development/overlap.py import them back; fgraph start, commit and complete behave as before"
 created = 2026-12-10 00:28:57+00:00
 started = 2026-12-10 00:29:59+00:00
+completed = 2026-12-10 00:32:50+00:00
+commit = "27e06b5ea7f0588d72611c3132314851ac3d0b5b"
 
 [[tasks]]
 id = "T-1371"

@@ -32,6 +32,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_size.p
 expected_output = "the directory argument carries no description and the instructions of initialize say once that every tool takes the directory to run in, the checkout of main or the worktree of a work item (one sentence, no \". \" in it); the argument descriptions of every tool are short, each argument keeping its name, type and required; the pinned ceiling is 21500"
 created = 2026-12-10 00:43:44+00:00
 
+[[tasks]]
+id = "T-1375"
+state = "backlog"
+title = "Shorten the tool descriptions of fgraph mcp -> the tools array pinned at 18384 characters"
+description = "Changes src/flowgraph/mcp/reads.py, src/flowgraph/mcp/moves.py, src/flowgraph/mcp/adds.py (ANSWERS and ADDS go, CHECK_RUNS shorter), src/flowgraph/mcp/closing.py, src/flowgraph/mcp/planning.py, src/flowgraph/mcp/record.py, src/flowgraph/mcp/terms.py (the tool descriptions; kept: \"names\" of terms, \"environment of the server\" of commit and complete, \"list of ids\" of about, \"knowledge line\" of show, \"the name of a term\" and \"the meaning of a term\" of amend), tests/mcp/tools/test_listed_size.py (CEILING = 18384). The last Task of U-0094; make check before its commit. Drafted by drafter sonnet-u0094 on 2026-12-10, the full suite passing on its sample (8220), measured 18308."
+check = "uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_size.py"
+expected_output = "every tool description is short, the tails \"it answers with the line ... prints\" and the repeated fgraph X --format json quotes gone, the words the existing tests pin kept; the compact JSON of the tools array is 18384 characters or fewer, pinned"
+created = 2026-12-10 00:43:46+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "Plan agreed by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-u0094, who measured 37393 characters on main at 646ef4c3: the Then keeps its ceiling of 18384 (stricter than half of 37393 by 312), pinned by a test measuring the compact tools array. Three Tasks, each lowering the pinned ceiling: the schemas listed lean (no title, default or model docstring; anyOf with null listed as its type), then the argument descriptions short and the directory said once in the instructions of initialize, then the tool descriptions short. Every tool keeps its name, its arguments (names, types, required) and its answers; a call is validated by the model as before."

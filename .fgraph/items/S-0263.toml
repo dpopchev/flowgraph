@@ -1,5 +1,5 @@
 id = "S-0263"
-state = "backlog"
+state = "started"
 title = "Raise what fgraph flow counts per week from the work items completed to the terms added and the knowledge lines noted and superseded too"
 description = "So the growth of the knowledge and of the vocabulary of a record is read as the flow of its work is. A knowledge line holds the time it was noted; where the week a term was added comes from (the record holds no time of a term that the coordinator has read) is settled at the draft, with whether fgraph flow takes --format json today. Its Tasks are drafted by the drafter and agreed before it starts."
 parent = "F-0050"
@@ -11,6 +11,7 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-10 08:12:39+00:00
+started = 2026-12-10 12:04:52+00:00
 
 [criterion]
 given = "A record tracked by git that holds terms and knowledge lines added over several weeks, where fgraph flow prints the work items completed per week and their cycle time alone"

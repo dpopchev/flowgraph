@@ -13,6 +13,9 @@ started = 2026-12-10 17:18:07+00:00
 completed = 2026-12-10 17:43:09+00:00
 agent = "haiku-s0270"
 commit = "003b1501"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-10 17:43:11+00:00 },
+]
 filed_during = "Q-0010"
 
 [criterion]

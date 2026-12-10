@@ -21,6 +21,11 @@ depends_on = [
     "S-0262",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0264 on 2026-12-10 with the fgraph installed by the landing at 3d1dfac2, in a throwaway record with a term widget, a committed file a.txt and S-0001 in Backlog: fgraph remove S-0001 --reason \"no longer needed\" --about widget --governs a.txt, exit 0, printed \"removed S-0001\"; fgraph knowledge --about widget, exit 0, printed \"2026-12-10 UTC  decision  S-0001#1  no longer needed  (about widget)  (governs a.txt)\"; fgraph show S-0001#1, exit 0, printed the same line, with no standing mark as decided."
+on = 2026-12-10 11:37:57+00:00
+
 [criterion]
 given = "A record that holds a work item in Backlog, where the reason of a removed item is listed by no read of fgraph knowledge"
 when = "fgraph remove ID --reason TEXT is run with one term the reason is about and one file it governs, then fgraph knowledge --about TERM, then fgraph show of the ref it lists"

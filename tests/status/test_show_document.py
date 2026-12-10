@@ -171,6 +171,7 @@ def test_the_criterion_of_a_story_holds_its_three_parts_and_null_for_the_others(
         "hypothesis": None,
         "observed": None,
         "rules": None,
+        "cases": None,
         "seen_on": None,
         "steps": None,
         "then": "c",

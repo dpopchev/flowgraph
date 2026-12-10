@@ -83,6 +83,7 @@ class TestTheStoryAsJson:
             "hypothesis": None,
             "observed": None,
             "rules": None,
+            "cases": None,
             "seen_on": None,
             "steps": None,
             "then": "another",

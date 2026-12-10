@@ -153,6 +153,13 @@ CRITERION_PARTS = (
 )
 
 
+def cases_stated(detail: WorkItemDetail) -> list[dict[str, str]] | None:
+    """The cases of a work item as input and output by name; none where it states no cases."""
+    if detail.cases is None:
+        return None
+    return [{"input": each.input, "output": each.output} for each in detail.cases]
+
+
 def criterion_stated(detail: WorkItemDetail) -> dict[str, str]:
     """The parts of the criterion of a work item by name, in order; an unstated part is empty."""
     return {part: getattr(detail, part) for part in CRITERION_PARTS}

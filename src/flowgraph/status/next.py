@@ -16,6 +16,7 @@ from flowgraph.feature import FeatureRow
 from flowgraph.record import Config, Parallel, Unlimited
 from flowgraph.record.layers import UNLIMITED, Development, Driver, Limit
 from flowgraph.status.buckets import BACKLOG_BUCKET
+from flowgraph.status.held_starts import Place, free_places, start_item
 from flowgraph.work_item import WorkItemRow
 
 type Line = WorkItemRow | FeatureRow
@@ -29,6 +30,7 @@ class NextOnly:
     """The development is off: the next to start is the one line."""
 
     started_most: int | None = None  # the most limits.started allows started; None for none
+    shared: tuple[str, ...] = ()  # development.shared_paths: the files two started items may share
 
 
 @dataclass(frozen=True)
@@ -38,6 +40,7 @@ class Within:
     most: int
     driver: Driver = Driver.DEVELOPER
     started_most: int | None = None  # the most limits.started allows started; None for none
+    shared: tuple[str, ...] = ()  # development.shared_paths: the files two started items may share
 
 
 @dataclass(frozen=True)
@@ -46,6 +49,7 @@ class NoLimit:
 
     driver: Driver = Driver.DEVELOPER
     started_most: int | None = None  # the most limits.started allows started; None for none
+    shared: tuple[str, ...] = ()  # development.shared_paths: the files two started items may share
 
 
 # How many lines can start now.
@@ -58,13 +62,14 @@ NEXT_ONLY = NextOnly()
 def start_limit(development: Development, started: Limit = UNLIMITED) -> StartLimit:
     """The limit the development sets on the lines that can start, carrying limits.started too."""
     started_most = started.most if isinstance(started, Parallel) else None
+    shared = development.shared_paths
     if not development.enabled:
-        return NextOnly(started_most)
+        return NextOnly(started_most, shared=shared)
     match development.parallel:
         case Unlimited():
-            return NoLimit(development.driver, started_most)
+            return NoLimit(development.driver, started_most, shared)
         case Parallel(most):
-            return Within(most, development.driver, started_most)
+            return Within(most, development.driver, started_most, shared)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -84,19 +89,6 @@ def _can_start(line: Line) -> bool:
             return line.held > 0 and not line.waits_for
         case WorkItemRow():
             return not line.waits_for
-
-
-def with_next(lines: Sequence[Line]) -> list[Line]:
-    """The lines of the Backlog in their order, the first one that can start is the next.
-
-    None is the next when no line can start.
-    """
-    first = next((at for at, line in enumerate(lines) if _can_start(line)), None)
-    return [replace(line, next_to_start=at == first) for at, line in enumerate(lines)]
-
-
-# A place taken: the index of a row, and that of its work item when it is one under a Feature.
-type _Place = tuple[int, int | None]
 
 
 def _in_backlog(row: Line) -> bool:
@@ -161,7 +153,7 @@ def _startable_under(row: Line, driver: Driver) -> list[int]:
             assert_never(unreachable)
 
 
-def _with_places(at: int, row: Line, places: Collection[_Place]) -> Line:
+def _with_places(at: int, row: Line, places: Collection[Place]) -> Line:
     """The row with its own can-start flag and those of its work items set by the places taken."""
     match row:
         case FeatureRow():
@@ -188,34 +180,46 @@ def _room(limit: StartLimit, started: int, started_count: int) -> int | None:
     return min((room for room in (parallel, started_room) if room is not None), default=None)
 
 
+def _candidates(rows: Sequence[Line], limit: StartLimit) -> list[tuple[Place, WorkItemRow | None]]:
+    """The places a start would take, in the order held, each with the work item it starts.
+
+    Off the development, the lines of the Backlog that wait for nothing; on, the work items of the
+    started Features first, then the planned lines of the Backlog that wait for nothing.
+    """
+    if isinstance(limit, NextOnly):
+        lines = [(at, row) for at, row in enumerate(rows) if _in_backlog(row) and _can_start(row)]
+        return [((at, None), start_item(row)) for at, row in lines]
+    driver = limit.driver
+    under = [
+        ((at, at_item), row.work_items[at_item])
+        for at, row in enumerate(rows)
+        if isinstance(row, FeatureRow)
+        for at_item in _startable_under(row, driver)
+    ]
+    lines = [
+        ((at, None), start_item(row))
+        for at, row in enumerate(rows)
+        if _in_backlog(row) and _can_start(row) and _planned(row, driver)
+    ]
+    return [*under, *lines]
+
+
 def with_start_now(
     rows: Sequence[Line], limit: StartLimit, started: int, started_count: int = 0
 ) -> list[Line]:
     """The rows in their order, each place that can start now flagged, under the room left.
 
-    The first places taken are the work items in Backlog of the started Features, then the lines
-    of the Backlog in their order; a line that waits or is not planned is skipped. Off, the first
-    line of the Backlog that can start is flagged alone, and none when the room is 0.
+    A place is taken when no file of its work item is named by a started or blocked work item,
+    the places taken before it counting as started, as fgraph start refuses them (B-0132): the
+    overlap check of flowgraph.work_item.overlap. The first places taken are the work items in
+    Backlog of the started Features, then the lines of the Backlog in their order; a line that
+    waits or is not planned is skipped. Off, the first line of the Backlog that can start is
+    flagged alone, and none when the room is 0.
     """
+    free = free_places(rows, _candidates(rows, limit), limit.shared)
     room = _room(limit, started, started_count)
-    if isinstance(limit, NextOnly):
-        at_backlog = [at for at, row in enumerate(rows) if _in_backlog(row)]
-        ready = (
-            dict(zip(at_backlog, with_next([rows[at] for at in at_backlog]), strict=True))
-            if room != 0
-            else {}
-        )
-        return [ready.get(at, row) for at, row in enumerate(rows)]
-    driver = limit.driver
-    under: list[_Place] = [
-        (at, item) for at, row in enumerate(rows) for item in _startable_under(row, driver)
-    ]
-    lines: list[_Place] = [
-        (at, None)
-        for at, row in enumerate(rows)
-        if _in_backlog(row) and _can_start(row) and _planned(row, driver)
-    ]
-    places = [*under, *lines][:room]
+    most = (1 if room is None else min(room, 1)) if isinstance(limit, NextOnly) else room
+    places = free[:most]
     return [_with_places(at, row, places) for at, row in enumerate(rows)]
 
 

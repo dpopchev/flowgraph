@@ -413,7 +413,9 @@ of work item. The developer said so on 2026-11-21.
   `next_to_start` as before (S-0195). What `fgraph status` and `fgraph watch` name as able to
   start is held to `limits.started`, the started work items with a blocked one not counted, as
   well as to `development.parallel`; `limits.agent` is not read by them, `fgraph start` with no
-  id never being refused for it (S-0205). It is a view of
+  id never being refused for it (S-0205). A line whose work item names a file that a started or
+  blocked work item names, outside `development.shared_paths`, is named by neither `can_start` nor
+  `next_to_start`, since `fgraph start` would refuse it for that file (B-0132). It is a view of
   `fgraph status` and `fgraph watch`: no `next` command exists. The view holds
   it as data on the row, beside what the row waits for.
 - With `limits.started` set, `fgraph status` and `fgraph watch` head In Progress with the work

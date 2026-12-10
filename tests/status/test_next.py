@@ -5,10 +5,16 @@ from datetime import UTC, datetime
 import pytest
 
 from flowgraph.feature import FeatureRow
-from flowgraph.status.next import with_next
+from flowgraph.status.next import NextOnly, with_start_now
 from flowgraph.work_item import WorkItemRow
 
 pytestmark = pytest.mark.view
+
+
+def with_next(lines):
+    """The lines with the next to start flagged alone, as fgraph start takes it when off."""
+    return with_start_now(lines, NextOnly(), 0)
+
 
 CREATED = datetime(2026, 1, 1, tzinfo=UTC)
 

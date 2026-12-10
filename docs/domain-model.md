@@ -1373,8 +1373,10 @@ a term of the process (S-0216).
   per file, taken by `fgraph note`. The line stores them, as `governs`, a list of
   paths in the order given, each once, in its `[[knowledge]]` table. A path is kept
   as written: from the top of the git work tree of the directory fgraph runs in, or
-  as given outside one, and it is never checked against the disk, so a governed
-  file may be renamed or not yet written. A file stores nothing of it; the lines
+  as given outside one, and it is never checked against the disk when it is
+  written, so a governed file may be renamed or not yet written; the read of
+  `fgraph shortfall` lists a live standing line whose governed path is gone
+  (S-0246). A file stores nothing of it; the lines
   that govern a file are read from the record, as the other side of a relation is.
 - `fgraph show` of an item lists `about` with its terms, and each of its lines
   ends with its mark when it has one, then `(about gate, lane)` when it has

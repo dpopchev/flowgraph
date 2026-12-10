@@ -26,6 +26,7 @@ def test_shortfall_json_prints_the_kinds_with_what_each_found(tmp_path: Path) ->
                 {"kind": "item-about-no-term", "found": [FOUND]},
                 {"kind": "term-nothing-is-about", "found": []},
                 {"kind": "standing-line-no-file-no-term", "found": []},
+                {"kind": "standing-line-path-gone", "found": []},
             ]
         },
     )
@@ -44,6 +45,7 @@ def test_shortfall_json_prints_a_kind_that_found_nothing_with_an_empty_list(
                 "found": [{"bucket": None, "subject": "widget", "title": "a part that holds"}],
             },
             {"kind": "standing-line-no-file-no-term", "found": []},
+            {"kind": "standing-line-path-gone", "found": []},
         ]
     }
 
@@ -57,7 +59,8 @@ def test_shortfall_json_is_indented_by_two_with_sorted_keys(tmp_path: Path) -> N
         '        {\n          "bucket": null,\n          "subject": "widget",\n'
         '          "title": "a part that holds"\n        }\n      ],\n'
         '      "kind": "term-nothing-is-about"\n    },\n    {\n      "found": [],\n'
-        '      "kind": "standing-line-no-file-no-term"\n    }\n  ]\n}\n'
+        '      "kind": "standing-line-no-file-no-term"\n    },\n    {\n      "found": [],\n'
+        '      "kind": "standing-line-path-gone"\n    }\n  ]\n}\n'
     )
 
 

@@ -6,6 +6,7 @@ Run end to end on a record in a temporary directory, through the file adapters o
 
 import json
 from collections.abc import Sequence
+from itertools import takewhile
 from pathlib import Path
 
 import pytest
@@ -69,10 +70,10 @@ def tree_bytes(root: Path) -> dict[str, bytes]:
 
 
 def bare_section(out: str) -> list[str]:
-    """The lines under the heading of the kind, which is the last kind of the read, sorted."""
+    """The indented lines under the heading of the kind, up to the next kind, sorted."""
     lines = out.splitlines()
     start = next(index for index, line in enumerate(lines) if line.startswith(HEADING))
-    return sorted(lines[start + 1 :])
+    return sorted(takewhile(lambda line: line.startswith("  "), lines[start + 1 :]))
 
 
 class TestARecordWithBareStandingLinesInEveryBucket:
@@ -124,7 +125,8 @@ class TestARecordWithNoBareStandingLine:
     def test_shortfall_prints_the_heading_with_the_count_0(self, tmp_path: Path) -> None:
         record(tmp_path, [ADD_TERM, ADD_STORY])
         out = fgraph(["shortfall"], tmp_path)
-        assert (out.status, out.out.endswith(f"{HEADING} (0)\n")) == (0, True)
+        tail = f"{HEADING} (0)\nstanding-line-path-gone (0)\n"
+        assert (out.status, out.out.endswith(tail)) == (0, True)
 
 
 class TestBareStandingLinesInJson:

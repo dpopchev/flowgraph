@@ -53,3 +53,12 @@ check = "bash -c 'uv run python -m tests.bench.questions --files 50 --times 1 --
 guard = true
 expected_output = "Questions of tests/bench/synthetic.py has a field term with argv (\"about\", \"t01\", \"--through\") (t01 heads the part-of chain of depth 20, the worst case of the walk), NAMES of tests/bench/questions.py lists \"term\" in step, and make bench, run by hand, prints a term median line and exits 0 within BENCH_MEDIAN_MAX_MS of mk/python.mk"
 created = 2026-12-10 09:08:49+00:00
+
+[[tasks]]
+id = "T-1404"
+state = "backlog"
+title = "Describe fgraph about TERM --through in the docs -> docs/reference.md, docs/domain-model.md and README.md in step with the answer"
+description = "It changes docs/reference.md, docs/domain-model.md and README.md. Last, after T-1399 of S-0265, which edits the same files. The draft of sonnet-s0266 did not read docs/domain-model.md or README.md for the lines to change, nor run this check; the phrase is new with T-c of this item."
+check = "bash -c 'grep -q \"of a term, the live lines\" docs/reference.md'"
+expected_output = "The --through section of docs/reference.md (from line 339; lines 374-398 cover the file and several ids) holds the term read: its text, its json keys, and that several ids read a term down where one term reads up; docs/domain-model.md and README.md say the same where they list what --through answers, and the count of the questions of make bench where the docs give it"
+created = 2026-12-10 09:08:55+00:00

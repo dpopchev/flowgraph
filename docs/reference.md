@@ -913,7 +913,7 @@ fgraph add story "a title" --given G --when W --then T --rule R
 # fgraph add story: error: argument --rule: not allowed with argument --then
 
 fgraph add story "a title" --given G --when W
-# fgraph add story: error: one of the arguments --then --rule is required
+# fgraph add story: error: one of the arguments --then --rule --case is required
 
 fgraph add story "a title" --given G --when W --rule R
 # fgraph: error: a Then stated in rules takes 2 rules or more, not 1
@@ -923,6 +923,49 @@ fgraph add story "a title" --given G --when W --rule R --rule " "
 ```
 
 Each exits 2 and adds nothing. An Upkeep takes `--then` alone.
+
+A Story may state its Then as cases too, each a `--case 'INPUT=>OUTPUT'` with
+the input and its output, split at the first `=>`, given once per case, two or
+more (S-0252). Exactly one of `--then`, `--rule` and `--case` is given, the
+usage reads `(--then STATE | --rule RULE | --case INPUT=>OUTPUT)`, and an input
+or an output holds one line:
+
+```sh
+fgraph add story "Raise the forms of a Then from two to three" \
+  --given "a record with no items" \
+  --when "a Story is added with its cases" \
+  --case "fgraph show S-0003=>each case on a line of its own" \
+  --case "fgraph show S-0003 --format json=>the cases as a list"
+# added S-0003
+
+fgraph add story "a title" --given G --when W --case "no arrow"
+# fgraph add story: error: argument --case: 'no arrow' is not INPUT=>OUTPUT
+
+fgraph add story "a title" --given G --when W --case "a=>b"
+# fgraph: error: a Then stated in cases takes 2 cases or more, not 1
+
+fgraph add story "a title" --given G --when W --case "a=>b" --case "c=> "
+# fgraph: error: case 2 output is empty
+
+fgraph add story "a title" --given G --when W --rule R --case "a=>b"
+# fgraph add story: error: argument --case: not allowed with argument --rule
+```
+
+Each exits 2 and adds nothing. `fgraph show` and `fgraph brief` print each case
+as `case N`, its input, `=>` and its output; with `--format json` the
+`criterion` holds `cases` as a list of `input` and `output`, `null` for every
+other form:
+
+```sh
+fgraph show S-0003
+# S-0003  Raise the forms of a Then from two to three
+#   bucket       backlog
+#   given        a record with no items
+#   when         a Story is added with its cases
+#   case 1       fgraph show S-0003 => each case on a line of its own
+#   case 2       fgraph show S-0003 --format json => the cases as a list
+# Tasks (0)
+```
 
 `fgraph show` and `fgraph brief` print the Given, the When and each rule on a
 line of its own, a rule of several lines under the column of its first value;

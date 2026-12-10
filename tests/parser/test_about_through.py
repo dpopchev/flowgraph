@@ -2,7 +2,7 @@
 
 import pytest
 
-from flowgraph.parser.arguments import build_command_line
+from flowgraph.parser import build_command_line, help_asked
 
 pytestmark = pytest.mark.edge
 
@@ -18,3 +18,9 @@ def test_about_with_through_asks_for_it() -> None:
 
 def test_about_alone_does_not() -> None:
     assert through_of(["about", "S-0001"]) is False
+
+
+def test_the_help_of_through_says_what_it_answers_of_a_term() -> None:
+    command_line = build_command_line()
+    help_ = help_asked(["about", "--help"], command_line) or ""
+    assert "of a term, the live lines that are not open about it" in " ".join(help_.split())

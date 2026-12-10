@@ -26,3 +26,9 @@ def test_the_schema_of_about_lists_through_as_optional() -> None:
     schema = ABOUT.arguments.model_json_schema()
     assert "through" in schema["properties"]
     assert "through" not in schema.get("required", [])
+
+
+def test_the_tool_and_its_argument_say_what_through_answers_of_a_term() -> None:
+    schema = ABOUT.arguments.model_json_schema()
+    texts = (ABOUT.description, schema["properties"]["through"]["description"])
+    assert all("of a term, the live lines" in text for text in texts)

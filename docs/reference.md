@@ -3116,13 +3116,26 @@ either alone; `--given` on a Bug, or `--observed`, `--expected`, `--steps` or
 `--seen-on` on a Story, exits 2. A Bug filed before the two options was kept
 without them: it shows neither line, and `fgraph amend` gives it both together,
 `--steps` and `--seen-on`, one alone exiting 2 (`B-0001 was filed without steps and
-seen on: amend --steps and --seen-on together`). The Bug that a no at `fgraph verify`
+seen on: amend --steps and --seen-on together`). A Bug filed with a test, `--test`,
+takes `--test` at amend, which rewrites it and nothing else of the form: `--steps` on it
+exits 2 (`B-0001 has no steps: ...`), and `--test` on a Bug of steps exits 2 (`B-0002 has no
+test: ...`), so amend never moves a Bug between the two. The Bug that a no at `fgraph verify`
 files holds its steps and seen on when the item it answers holds a commit: the When of
 a Story or an Upkeep, or the steps of a Bug, and that commit. An item completed with no
 commit, or a Bug with no steps, files a Bug with neither. A Bug is kept as `items/B-0001.toml`, its criterion
 table of `observed` and `expected`, and `steps` and `seen_on` where it was filed with
-them; `fgraph show --format json` and `fgraph brief --format json` hold `steps` and
-`seen_on` in the criterion, `null` for a Bug filed before.
+them; `fgraph show --format json` and `fgraph brief --format json` hold `steps`, `test` and
+`seen_on` in the criterion, `null` for a part the Bug does not state.
+
+A Bug says how it is reproduced in one of two forms, `--steps TEXT | --test ID`, exactly
+one given: its steps, or the id of a test that fails, `PATH::NAME` on one line, which fgraph
+stores and prints and never runs. `--seen-on` is given with either. An add with both exits 2
+(`argument --test: not allowed with argument --steps`), an add with neither exits 2 (`one of
+the arguments --steps --test is required`), and an id that is not `PATH::NAME` on one line
+exits 2 with `a test is PATH::NAME on one line, not 'ID'`. `fgraph show` prints `test` where
+another Bug prints `steps`. A no at `fgraph verify` of a Bug filed with a test, completed with
+a commit, files a Bug with the same test seen on that commit, and with no commit a Bug with
+neither.
 
 A Spike is a question to answer. Its criterion is a hypothesis, a yes/no
 question, and it is completed with the decision that answers it and the yes

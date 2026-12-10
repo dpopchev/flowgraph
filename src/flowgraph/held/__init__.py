@@ -3,8 +3,8 @@
 Each is imported from here by name; the file of a work item is read into them and written from them.
 """
 
+from flowgraph.held.criterion_file import AnyCriterionFile
 from flowgraph.held.file import (
-    AnyCriterionFile,
     UnwritableTextError,
     criterion_held,
     criterion_primitives,

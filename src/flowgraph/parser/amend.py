@@ -22,6 +22,7 @@ BESIDE_MEANS = (
     "expected",
     "steps",
     "seen_on",
+    "test",
     "hypothesis",
     "parent",
     "realizes",
@@ -91,6 +92,11 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
         "--seen-on",
         metavar="TEXT",
         help="what it was seen on, of a Bug; with --steps for one filed before",
+    )
+    amend.add_argument(
+        "--test",
+        metavar="ID",
+        help="the id of the test that fails, PATH::NAME on one line, of a Bug filed with one",
     )
     amend.add_argument("--hypothesis", metavar="TEXT", help="the question, of a Spike")
     amend.add_argument(

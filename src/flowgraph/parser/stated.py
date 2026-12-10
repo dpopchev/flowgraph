@@ -12,6 +12,7 @@ from flowgraph.criterion import (
     OpenCriterion,
     make_cases,
     make_decision,
+    make_failing,
     make_hypothesis,
     make_reproduced,
     make_rules,
@@ -29,11 +30,14 @@ def criterion_added(args: argparse.Namespace) -> OpenCriterion:
     """The criterion the arguments of an add state, in the form the kind added takes.
 
     A Story given --rule states its Then in rules, one given --case in cases. Raises
-    EmptyPartError naming the first part that is blank, and RulesError or CasesError when fewer
-    rules or cases are given than the Then takes.
+    EmptyPartError naming the first part that is blank, FailingTestError when a Bug's --test is
+    not PATH::NAME on one line, and RulesError or CasesError when fewer rules or cases are given
+    than the Then takes.
     """
     match args.kind:
         case "bug":
+            if args.test is not None:
+                return make_failing(args.observed, args.expected, args.test, args.seen_on)
             return make_reproduced(args.observed, args.expected, args.steps, args.seen_on)
         case "spike":
             return make_hypothesis(args.hypothesis)
@@ -89,6 +93,7 @@ def amendment_given(args: argparse.Namespace, amended: str | None, store: Store)
         steps=args.steps,
         seen_on=args.seen_on,
         hypothesis=args.hypothesis,
+        test=args.test,
         parent=None if args.parent is None else parent_asked(args.parent),
         depends_on=depends_asked(args.depends_on, amended, store),
         about=about_asked(args.about, store),

@@ -6,6 +6,7 @@ from flowgraph.bug import BUG
 from flowgraph.criterion import (
     Defect,
     EmptyPartError,
+    Failing,
     Reproduced,
     criterion_parts,
     make_defect,
@@ -50,8 +51,8 @@ def test_a_reproduced_is_no_defect() -> None:
     assert not isinstance(make_reproduced("a", "b", "c", "d"), Defect)
 
 
-def test_a_bug_takes_a_defect_and_a_reproduced() -> None:
-    assert BUG.takes == (Defect, Reproduced)
+def test_a_bug_takes_a_defect_a_reproduced_and_a_failing() -> None:
+    assert BUG.takes == (Defect, Reproduced, Failing)
 
 
 def test_a_defect_is_unchanged() -> None:

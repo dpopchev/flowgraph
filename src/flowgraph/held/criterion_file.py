@@ -1,0 +1,113 @@
+"""The criterion tables of the file of a work item, one for each form its kind takes."""
+
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict
+
+
+class CriterionFile(BaseModel):
+    """The criterion table of a work item file: its Given / When / Then."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    given: str
+    when: str
+    then: str
+
+
+class RulesFile(BaseModel):
+    """The criterion table of the file of a Story whose Then is stated as rules: its Given, its
+    When and its rules, a key no other table holds."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    given: str
+    when: str
+    rules: list[str]
+
+
+class CaseFile(BaseModel):
+    """One table of the cases of a Story: an input and its output."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    input: str
+    output: str
+
+
+class CasesFile(BaseModel):
+    """The criterion table of the file of a Story whose Then is stated as cases: its Given, its
+    When and its cases, a key no other table holds."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    given: str
+    when: str
+    cases: list[CaseFile]
+
+
+class DefectFile(BaseModel):
+    """The criterion table of the file of a Bug: what is observed and what is expected."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    observed: str
+    expected: str
+
+
+class ReproducedFile(BaseModel):
+    """The criterion table of the file of a Bug filed with its steps: what is observed and
+    expected, its steps and what it was seen on."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    observed: str
+    expected: str
+    steps: str
+    seen_on: str
+
+
+class FailingFile(BaseModel):
+    """The criterion table of the file of a Bug filed with the id of a failing test: what is
+    observed and expected, its test and what it was seen on."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    observed: str
+    expected: str
+    test: str
+    seen_on: str
+
+
+class HypothesisFile(BaseModel):
+    """The criterion table of the file of a Spike not yet completed: its hypothesis."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    hypothesis: str
+
+
+class AnswerFile(BaseModel):
+    """The criterion table of the file of a completed Spike: its hypothesis, decision and answer.
+
+    A file of a Spike completed before the answer was taken holds none.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    hypothesis: str
+    decision: str
+    answer: Literal["yes", "no"] | None = None
+
+
+# The criterion table of a work item file, in the form its kind takes.
+AnyCriterionFile = (
+    CriterionFile
+    | RulesFile
+    | CasesFile
+    | DefectFile
+    | ReproducedFile
+    | FailingFile
+    | HypothesisFile
+    | AnswerFile
+)

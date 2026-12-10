@@ -1168,7 +1168,7 @@ no path is not judged.
 indent is two, the text ends with a newline, a key that holds nothing is `null` and a list that
 holds nothing is `[]`, so two runs on one record print the same bytes. The keys are `agent`,
 `branch`, `bucket`, `complexity`, `criterion` (`answer`, `decision`, `expected`, `given`,
-`cases`, `hypothesis`, `observed`, `rules`, `seen_on`, `steps`, `then`, `when`; `rules` a list
+`cases`, `hypothesis`, `observed`, `rules`, `seen_on`, `steps`, `test`, `then`, `when`; `rules` a list
 of texts for a Story stated in rules, S-0251, `cases` a list of `input` and `output` for a Story
 stated in cases, S-0252), `depends_on` (each with `id` and `bucket`),
 `description`, `feature` (`id`, `title`, `bucket`, `description`, `knowledge`, or `null`),
@@ -1474,8 +1474,8 @@ and a refusal stay one line, never JSON (the decision of F-0018).
   `complexity`, `criterion`, `depends_on`, `description`, `filed_during`, `filed_here`,
   `id`, `kind`, `knowledge`, `parent`, `progress`, `realized`, `realizes`, `reason`,
   `state`, `superseded_by`, `supersedes`, `tasks`, `title`, `verified`, `waiting_on`.
-  The `criterion` holds ten parts, `answer`, `decision`, `expected`, `given`,
-  `hypothesis`, `observed`, `seen_on`, `steps`, `then` and `when`, each `null` when its kind does not state
+  The `criterion` holds eleven parts, `answer`, `decision`, `expected`, `given`,
+  `hypothesis`, `observed`, `seen_on`, `steps`, `test`, `then` and `when`, each `null` when its kind does not state
   it, and `rules`, the list of the rules of a Story stated in rules, `null` for every other
   form (S-0251), and `cases`, the list of the cases of a Story stated in cases, each an `input`
   and an `output`, `null` for every other form (S-0252). `depends_on` holds objects of `bucket` and `id`. Each Task holds `bucket`, `check`,
@@ -3273,7 +3273,9 @@ and its merge tool.
 - A Bug is kept as `items/B-0001.toml`, in the same shape but for its
   criterion table: `observed` and `expected` where a Story has `given`,
   `when` and `then`, and `steps` and `seen_on` beside them for a Bug filed with
-  them -- two keys read as a `Defect`, four as a `Reproduced`, three as neither.
+  them -- two keys read as a `Defect`, four as a `Reproduced`. A Bug filed with the id of a
+  failing test holds `test` in place of `steps` (S-0260), read as a `FailingFile`; the keys
+  are `observed`, `expected`, `test` and `seen_on`, and the key sets tell the forms apart.
   A file that holds the criterion of another kind is refused when it is read.
 - A Story stated in rules (`fgraph add story --rule`, S-0251) keeps `given`,
   `when` and `rules`, a list of two texts or more, in its criterion table in
@@ -3322,7 +3324,9 @@ and its merge tool.
   output (`src/flowgraph/criterion/cases.py`, built only by `make_cases`); a
   `Defect`, what is observed and expected, or a `Reproduced`, that with its steps and
   what it was seen on -- the Bug kind takes both, `fgraph add bug` files a `Reproduced`
-  and a Bug filed before stays a `Defect`; or a `Hypothesis`, which its
+  and a Bug filed before stays a `Defect`, and a `Failing`, that with the id of a
+  test that fails in place of its steps (`src/flowgraph/criterion/failing.py`, built only by
+  `make_failing`); or a `Hypothesis`, which its
   completion turns into an `Answer`, the hypothesis with its decision and its
   yes or no. Each
   kind keeps only its kind, its id functions and those names; the kinds are
@@ -3337,7 +3341,9 @@ and its merge tool.
   `Defect`, is given `--steps` and `--seen-on` together, which make it a
   `Reproduced`; one alone is refused, `B-0001 was filed without steps and seen
   on: amend --steps and --seen-on together`, exit 2. A `Reproduced` takes any of
-  the four.
+  the four. A `Failing` takes `--observed`, `--expected`, `--test` and `--seen-on`,
+  and is refused `--steps` as a `Reproduced` is refused `--test`: amend moves no Bug
+  between the two.
 - A Feature is kept as `items/F-0001.toml`: its id, its state line, its
   title, its description, its created time and its `criteria`, a list of one
   or more. It holds no Task. `fgraph add feature` adds one, on `main` as a

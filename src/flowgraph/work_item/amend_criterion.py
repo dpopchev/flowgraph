@@ -9,12 +9,14 @@ from flowgraph.criterion import (
     Cases,
     Criterion,
     Defect,
+    Failing,
     Hypothesis,
     Reproduced,
     Rules,
     Scenario,
     make_cases,
     make_defect,
+    make_failing,
     make_hypothesis,
     make_reproduced,
     make_rules,
@@ -45,12 +47,15 @@ class CriterionParts(Protocol):
     def seen_on(self) -> str | None: ...
     @property
     def hypothesis(self) -> str | None: ...
+    @property
+    def test(self) -> str | None: ...
 
 
 # The parts of an amendment that belong to each form of criterion a work item in Backlog states.
 PARTS: Mapping[tuple[type[Criterion], ...], tuple[str, ...]] = {
     (Scenario, Rules, Cases): ("given", "when", "then"),
-    (Defect, Reproduced): ("observed", "expected", "steps", "seen_on"),
+    (Defect, Reproduced, Failing): ("observed", "expected", "steps", "seen_on"),
+    (Failing,): ("test",),
     (Hypothesis,): ("hypothesis",),
 }
 
@@ -128,6 +133,15 @@ def amended_criterion(named: str, was: Criterion, amendment: CriterionParts) -> 
                 kept(amendment.observed, was.observed),
                 kept(amendment.expected, was.expected),
                 kept(amendment.steps, was.steps),
+                kept(amendment.seen_on, was.seen_on),
+            )
+        case Failing():
+            if amendment.steps is not None:
+                raise NoSuchPartError(f"{named} has no steps: it states {STATES[Failing]}")
+            return make_failing(
+                kept(amendment.observed, was.observed),
+                kept(amendment.expected, was.expected),
+                kept(amendment.test, was.test),
                 kept(amendment.seen_on, was.seen_on),
             )
         case Hypothesis():

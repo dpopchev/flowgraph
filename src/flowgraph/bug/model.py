@@ -6,7 +6,7 @@ name of the shared work item (`flowgraph.work_item`).
 
 from collections.abc import Collection
 
-from flowgraph.criterion import Defect, Reproduced
+from flowgraph.criterion import Defect, Failing, Reproduced
 from flowgraph.work_item import (
     CompletedWorkItem,
     RemovedWorkItem,
@@ -24,7 +24,7 @@ from flowgraph.work_item import (
 )
 
 # The kind of a Bug.
-BUG = make_kind("Bug", "a", "B", Defect, Reproduced)
+BUG = make_kind("Bug", "a", "B", Defect, Reproduced, Failing)
 
 BugId = WorkItemId
 Bug = WorkItem

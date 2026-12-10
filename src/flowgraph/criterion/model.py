@@ -6,6 +6,7 @@ from typing import Literal, assert_never
 
 from flowgraph.criterion.blank import said
 from flowgraph.criterion.cases import Cases
+from flowgraph.criterion.failing import Failing
 from flowgraph.criterion.rules import Rules
 
 
@@ -88,10 +89,10 @@ class Answer:
 
 
 # The criterion of a work item: the one its kind takes, a hypothesis answered once completed.
-Criterion = Scenario | Rules | Cases | Defect | Reproduced | Hypothesis | Answer
+Criterion = Scenario | Rules | Cases | Defect | Reproduced | Failing | Hypothesis | Answer
 
 # The criterion of a work item not completed: the one its kind takes, never yet answered.
-OpenCriterion = Scenario | Rules | Cases | Defect | Reproduced | Hypothesis
+OpenCriterion = Scenario | Rules | Cases | Defect | Reproduced | Failing | Hypothesis
 
 # What a criterion of each form states, as a refusal words it.
 STATES: Mapping[type[Criterion], str] = {
@@ -100,6 +101,7 @@ STATES: Mapping[type[Criterion], str] = {
     Cases: "a Given / When and its cases",
     Defect: "what is observed and expected",
     Reproduced: "what is observed and expected, its steps and what it was seen on",
+    Failing: "what is observed and expected, the id of its test and what it was seen on",
     Hypothesis: "a hypothesis",
     Answer: "a hypothesis and its decision",
 }
@@ -191,7 +193,7 @@ def settled(criterion: Criterion, decision: Decision | None, named: str) -> Crit
             if isinstance(decision.answer, NoReply):
                 raise DecisionError(f"{named} is completed with its answer: yes or no")
             return Answer(criterion.question, text, decision.answer)
-        case Scenario() | Rules() | Cases() | Defect() | Reproduced() | Answer():
+        case Scenario() | Rules() | Cases() | Defect() | Reproduced() | Failing() | Answer():
             if decision is not None:
                 raise DecisionError(
                     f"{named} takes no decision: only a Spike is completed with one"
@@ -217,6 +219,13 @@ def criterion_parts(criterion: Criterion) -> dict[str, str]:
                 "steps": criterion.steps,
                 "seen_on": criterion.seen_on,
             }
+        case Failing():
+            return {
+                "observed": criterion.observed,
+                "expected": criterion.expected,
+                "test": criterion.test,
+                "seen_on": criterion.seen_on,
+            }
         case Hypothesis():
             return {"hypothesis": criterion.question}
         case Answer():
@@ -233,7 +242,7 @@ def criterion_rules(criterion: Criterion) -> list[str]:
     match criterion:
         case Rules():
             return list(criterion.rules)
-        case Scenario() | Cases() | Defect() | Reproduced() | Hypothesis() | Answer():
+        case Scenario() | Cases() | Defect() | Reproduced() | Failing() | Hypothesis() | Answer():
             return []
         case _ as unreachable:
             assert_never(unreachable)

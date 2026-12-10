@@ -14,3 +14,13 @@ filed_during = "B-0134"
 given = "a repository of fgraph with the development on and development.test_paths at its default tests/"
 when = "fgraph add task is run without --guard, its description naming only files under tests/"
 then = "fgraph add adds the Task and prints on stderr a warning that its check cannot show red at fgraph complete, since the red proof takes every file under development.test_paths from the commit given, and names --guard"
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter haiku-s0250: one Task (the pure line and its print together, since the line alone runs nothing). The warning reads the files of the whole brief -- title, expected output and description, through path_words -- as fgraph commit and fgraph complete read them (B-0135#2), and warns when at least one is named and every one is under development.test_paths; no warning with --guard or the development off. It is printed from src/flowgraph/cli.py beside the untagged warning of S-0215, both through one module, so cli.py does not grow; the tool add_task of fgraph mcp already carries a stderr line in its answer and a test pins it."
+noted = 2026-12-10 00:24:41+00:00
+mark = "standing"
+about = [
+    "task",
+    "check",
+]

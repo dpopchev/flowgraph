@@ -35,10 +35,8 @@ meaning and no bucket; a term of the process is left out. A kind that found noth
 heading with the count 0. The third kind, `standing-line-no-file-no-term`, lists each live
 standing line that governs no file and is about no term, whatever the bucket of its item, by its
 ref (`S-0001#2`) and its text, with no bucket (S-0245). The fourth kind,
-`standing-line-path-gone`, lists each live standing line, whatever the bucket of its item, whose
-governed path is gone: no file or folder of that name, a trailing `/` ignored, from the top of the
-git work tree of the record; one finding per path, by its ref and the path, with no bucket
-(S-0246). The fifth kind, `doc-no-standing-line`, lists each doc that no live standing line
+`standing-line-path-gone`, lists each live standing line, whatever the bucket of its item, whose governed path is gone, and beside a path git moved, read from the history, prints `moved to` and the new path;
+a path is gone when no file or folder of that name is there, a trailing `/` ignored, from the top of the git work tree of the record; one finding per path, by its ref and the path, with no bucket (S-0246). The fifth kind, `doc-no-standing-line`, lists each doc that no live standing line
 governs, the docs being `README.md` and every `docs/**/*.md`, by its path and its first heading,
 with no bucket (S-0267). It writes nothing and takes no lock (S-0230, S-0244). `--format json`
 prints the same findings as one JSON document, `{"kinds": [{"kind": "item-about-no-term",

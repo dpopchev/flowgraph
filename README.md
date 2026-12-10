@@ -122,7 +122,7 @@ uv run fgraph   # run the command
 make wheel      # build the wheel into build/dist/
 make smoke      # install the wheel alone and run fgraph and fgraph mcp there
 make dist       # check, then the wheel and the sdist of the version of the last v* tag
-make bench      # time the three questions across several edges, by hand
+make bench      # time the five questions across several edges, by hand
 ```
 
 `make smoke` installs the built wheel alone, into a venv of its own under
@@ -136,8 +136,8 @@ tomli-w from the cache of uv or from the index.
 `make help` lists every target.
 
 `make bench` writes a synthetic record of 1,500 Story files in a temporary
-directory (`tests/bench/synthetic.py`) and asks each of the three questions of
-`fgraph about --through` a hundred times in one process, as a call of `fgraph mcp`
+directory (`tests/bench/synthetic.py`) and asks each of the five questions of
+`fgraph about --through` and `fgraph graph` a hundred times in one process, as a call of `fgraph mcp`
 runs fgraph, the import of `flowgraph.cli` left out. It prints the median of each,
 read from the files of the record with no index kept (Q-0005), and fails above
 `BENCH_MEDIAN_MAX_MS`, the bound set after U-0047 (`make bench BENCH_MEDIAN_MAX_MS=20`

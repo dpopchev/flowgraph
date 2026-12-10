@@ -27,18 +27,17 @@ class ShowArguments(ToolArguments):
     """The arguments of show: the id of a work item or of a Feature, the name of a term or the ref
     of a knowledge line."""
 
-    id: str = Field(description="work item or Feature id, term name or knowledge ref, as S-0001#2")
+    id: str = Field(description="item id, term or knowledge ref, as S-0001#2")
 
 
 class AboutArguments(ToolArguments):
     """The arguments of about: the id of a work item or of a Feature, a term or a file."""
 
-    id: str | list[str] = Field(
-        description="work item or Feature id, term name or file path; a list of ids, with "
-        "through true"
-    )
+    id: str | list[str] = Field(description="item id, term or file; a list of ids with through")
     through: bool = Field(
-        default=False, description="true to leave out touched_by, the history of a file"
+        default=False,
+        description="true for what several edges reach; of a term, the live lines about it and "
+        "its upper terms, their files and open work items",
     )
 
 
@@ -102,8 +101,8 @@ def _shortfall(_: ToolArguments) -> list[str]:
 
 STATUS = Tool(
     "status",
-    "List the items of the record by bucket, each with its count and first items, no Tasks; "
-    "with backlog true, the whole Backlog; from a worktree, the record of main",
+    "List the record by bucket, each with its count and first items, no Tasks; "
+    "with backlog true, the whole Backlog; from a worktree, that of main",
     StatusArguments,
     _status,
 )
@@ -125,24 +124,24 @@ SHOW = Tool(
 
 KNOWLEDGE = Tool(
     "knowledge",
-    "List the knowledge lines of the record, each option narrowing the list; live and mark "
-    "standing give the live standing lines alone",
+    "List the knowledge lines, each option narrowing the list; live and mark standing give "
+    "the live standing lines alone",
     KnowledgeArguments,
     _knowledge,
 )
 
 ABOUT = Tool(
     "about",
-    "List the links of a work item, a Feature, a term or a file; with through true, the "
-    "governing lines and terms of a file with no touched_by; id may be a list of ids",
+    "List the links of a work item, Feature, term or file; with through true, of a term, the "
+    "live lines about it and its upper terms, their files and open work items; id may be a "
+    "list of ids",
     AboutArguments,
     _about,
 )
 
 CONTEXT = Tool(
     "context",
-    "Print the context for a session start: the status, term names, standing lines and open "
-    "questions",
+    "Print the session start: status, term names, standing lines and open questions",
     ToolArguments,
     _context,
 )

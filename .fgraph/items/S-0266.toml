@@ -12,6 +12,7 @@ about = [
 complexity = "medium"
 created = 2026-12-10 08:20:14+00:00
 started = 2026-12-10 10:04:24+00:00
+agent = "sonnet-s0266"
 
 [criterion]
 given = "A record that holds a term that is part of a second term, a standing line about the first that governs a file, a standing line about the second, a work item in Backlog about the first term and a started work item whose Task names the governed file, where fgraph about --through answers of a work item, of the ref of a line and of a file alone"
@@ -20,49 +21,75 @@ then = "It lists the live lines that are not open about the first term and about
 
 [[tasks]]
 id = "T-1400"
-state = "backlog"
+state = "completed"
 title = "Raise fgraph about TERM --through from a refusal to the live lines about the term and its upper terms -> each with the files it governs"
 description = "It changes src/flowgraph/about/term.py (new: term_rules, the walk upward through terms_reached of src/flowgraph/across/term_reach.py, the text and the json), src/flowgraph/about/through.py (the term branch of through_item before the file branch, the module docstring), tests/about/test_term_through.py (new, unit), tests/functional/test_about_term_through.py (new: the Given of S-0266 as text and json, a superseded and an open line left out, a term with no line) and tests/functional/test_about_file_through.py (test_a_term_is_refused_in_one_line replaced by a test of a word that is none of them, still exit 2). The lines are settled(collected(store)), newest first (B-0115#4). From the draft of drafter sonnet-s0266 of 2026-12-10 at 4c41519f: its sample edit failed only test_a_term_is_refused_in_one_line, 8382 passed; the check exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_about_term_through.py'"
 expected_output = "In the Given of S-0266, fgraph about TERM --through exits 0 in text and in json and lists the settled live lines (not open, not superseded) about the term and about each term it is a kind of or part of, to any depth, each term once, nearest first, each line with its governs; the json holds the keys governed_by, items (empty until the next Task), kind \"term\", name and terms (the upper terms reached, nearest first, as RuleTerm of the file read). A word that is no term, no id and no file is still refused, exit 2"
 created = 2026-12-10 09:08:27+00:00
+started = 2026-12-10 10:05:36+00:00
+completed = 2026-12-10 10:08:09+00:00
+commit = "98eded03b6ef3a55429ff47672f80187172dd99c"
 
 [[tasks]]
 id = "T-1401"
-state = "backlog"
+state = "completed"
 title = "Raise the work items fgraph about TERM --through lists from none to the ones not completed that the term reaches -> each with its bucket and why"
-description = "It changes src/flowgraph/about/term.py (term_items, the section and the json key), src/flowgraph/about/touched.py (_bucket_of made public, if reused), tests/about/test_term_through.py and tests/functional/test_about_term_through_items.py (new). It reuses named_paths of src/flowgraph/brief/model.py, as S-0177 does for a ref. Decided by the coordinator on 2026-12-10 from the draft of sonnet-s0266: a work item about an upper term only is not listed. The check exited 4 on main."
+description = "It changes src/flowgraph/about/term.py (term_items, the section and the json key; term_rules takes the rows), src/flowgraph/about/through.py (the term branch passes rows_by_id(store).values() to term_rules), src/flowgraph/about/touched.py (_bucket_of made public, if reused), tests/about/test_term_through.py and tests/functional/test_about_term_through_items.py (new). It reuses named_paths of src/flowgraph/brief/model.py, as S-0177 does for a ref. Decided by the coordinator on 2026-12-10 from the draft of sonnet-s0266: a work item about an upper term only is not listed. The check exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_about_term_through_items.py'"
 expected_output = "The answer of fgraph about TERM --through also lists, in text under Work items and in json under items, each work item not completed and not removed (backlog, started, blocked) that is tagged about the term asked (not its upper terms) or whose Tasks name a file the listed lines govern, each once, as {id, bucket, title, via} with via \"about TERM\" or \"names PATH\"; in the Given of S-0266 that is the Backlog Story about the first term and the started work item whose Task names the governed file; a Feature, a completed and a removed item are not listed"
 created = 2026-12-10 09:08:35+00:00
+started = 2026-12-10 10:08:12+00:00
+completed = 2026-12-10 10:10:52+00:00
+commit = "8da601840852768c40817920d419b3333f212aea"
 
 [[tasks]]
 id = "T-1402"
-state = "backlog"
+state = "completed"
 title = "Raise the help and the mcp tool of about --through from naming no term to naming the term answer -> help, tool description and argument text in step"
 description = "It changes src/flowgraph/parser/item_commands.py (the help of --through, lines 55-65), src/flowgraph/mcp/reads.py (the ABOUT description at line 136 and the through Field at line 40), tests/parser/test_about_through.py (a test that pins the help) and tests/mcp/reads/test_about_through_tool.py (a test that pins the tool and argument text). From the draft of sonnet-s0266: no test pins either text today; the check, without the tr, exited 1 on main. The compact tools array is at its ceiling: CEILING of tests/mcp/tools/test_listed_size.py is 18697 and the array on main at 4c41519f is 18697 (draft of haiku-s0267 of 2026-12-10). CEILING is not raised (U-0094): the Task frees in the descriptions of src/flowgraph/mcp/reads.py at least as many characters as it adds, and tests/mcp/tools/test_listed_size.py passes unchanged."
 check = "bash -c 'uv run fgraph about --help | tr -s \" \\n\" \" \" | grep -q \"of a term, the live lines\"'"
 expected_output = "fgraph about --help says of --through: of a term, the live lines that are not open about it and about each term it is a kind of or part of, the files they govern and the work items not completed that are about it or whose Tasks name those files; the description of the mcp tool about and of its argument through say the same and no longer say \"leave out touched_by\""
 created = 2026-12-10 09:08:44+00:00
+started = 2026-12-10 10:10:55+00:00
+completed = 2026-12-10 10:13:12+00:00
+commit = "dfa09b90a411741134d8884cdefa9b4ef4047347"
 
 [[tasks]]
 id = "T-1403"
-state = "backlog"
+state = "completed"
 title = "Raise the questions make bench times to include term -> about t01 --through timed and held to the bound"
-description = "A guard, as T-1398: development.test_paths is tests/ and every file it changes but mk/python.mk is under it, so its check passes at the parent once those files are carried. After T-1398 of S-0265, which makes graph the fourth question. It changes tests/bench/synthetic.py, tests/bench/questions.py (NAMES, the tuple asked, the docstrings that count the questions), tests/bench/test_synthetic.py (test_the_questions_ask_the_three_edges, the count), tests/bench/test_graph_question.py (its four names become five), tests/bench/test_questions.py if it pins the count, and mk/python.mk (the comments that count the questions; BENCH_MEDIAN_MAX_MS 3393 kept unless the median printed is above it). From the draft of sonnet-s0266: the check exited 1 on main; make bench not run."
+description = "A guard, as T-1398: development.test_paths is tests/ and every file it changes but mk/python.mk is under it, so its check passes at the parent once those files are carried. After T-1398 of S-0265, which makes graph the fourth question. It changes tests/bench/synthetic.py (the term field; and the terms of the synthetic record renamed term01..term20 in _save_terms and the names of _line_of, so the argv is (\"about\", \"term01\", \"--through\"): where the expected output says t01, read term01), tests/bench/questions.py (NAMES, the tuple asked, the docstrings that count the questions), tests/bench/test_synthetic.py (test_the_questions_ask_the_three_edges, the count), tests/bench/test_graph_question.py (its four names become five), tests/bench/test_questions.py if it pins the count, and mk/python.mk (the comments that count the questions; BENCH_MEDIAN_MAX_MS 3393 kept unless the median printed is above it). From the draft of sonnet-s0266: the check exited 1 on main; make bench not run."
 check = "bash -c 'uv run python -m tests.bench.questions --files 50 --times 1 --bound-ms 600000 | grep -q \"^term \"'"
 guard = true
 expected_output = "Questions of tests/bench/synthetic.py has a field term with argv (\"about\", \"t01\", \"--through\") (t01 heads the part-of chain of depth 20, the worst case of the walk), NAMES of tests/bench/questions.py lists \"term\" in step, and make bench, run by hand, prints a term median line and exits 0 within BENCH_MEDIAN_MAX_MS of mk/python.mk"
 created = 2026-12-10 09:08:49+00:00
+started = 2026-12-10 10:13:15+00:00
+completed = 2026-12-10 10:42:04+00:00
+commit = "fdf0412e2a99e18638d054f51364e3e9e427f583"
 
 [[tasks]]
 id = "T-1404"
-state = "backlog"
+state = "completed"
 title = "Describe fgraph about TERM --through in the docs -> docs/reference.md, docs/domain-model.md and README.md in step with the answer"
 description = "It changes docs/reference.md, docs/domain-model.md and README.md. Last, after T-1399 of S-0265, which edits the same files. The draft of sonnet-s0266 did not read docs/domain-model.md or README.md for the lines to change, nor run this check; the phrase is new with T-c of this item."
 check = "bash -c 'grep -q \"of a term, the live lines\" docs/reference.md'"
 expected_output = "The --through section of docs/reference.md (from line 339; lines 374-398 cover the file and several ids) holds the term read: its text, its json keys, and that several ids read a term down where one term reads up; docs/domain-model.md and README.md say the same where they list what --through answers, and the count of the questions of make bench where the docs give it"
 created = 2026-12-10 09:08:55+00:00
+started = 2026-12-10 10:42:09+00:00
+completed = 2026-12-10 10:46:33+00:00
+commit = "b6c922fe8b770b72ea4a59a444d4b9fc69025f2a"
+
+[[tasks]]
+id = "T-1425"
+state = "removed"
+title = "Read a word that is the name of a term as that term in fgraph about --through before any id -> fgraph about t01 --through answers the term t01"
+description = "It changes src/flowgraph/about/through.py (through_item tests whether the word is the exact name of a term of the store before parse_shown_id, which reads t01 case-insensitively as the Task id T-0001) and tests/functional/test_about_term_named_like_id.py (new: a term t01 answered as a term; a term s1 likewise; the word T-0001 with no such term still refused as today). Filed by the coordinator on 2026-12-10 under F-0050#4 after lane sonnet-s0266 blocked T-1403: the bench terms are t01..t20 and the term branch of T-1400 runs only when the id parse fails. A closed Task's output is changed by a new Task. Worked before T-1403 is unblocked."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_about_term_named_like_id.py'"
+expected_output = "On a record with a term t01 (and no work item whose id the word could name), fgraph about t01 --through exits 0 and prints the answer of the term t01 as T-1400 and T-1401 give it, where today it exits 2 with \"T-0001 is none of them\"; a word that is no term name is parsed as an id, a ref or a file as today"
+created = 2026-12-10 10:14:13+00:00
+removed = 2026-12-10 10:23:42+00:00
+reason = "Removed on the word of the developer of 2026-12-10 (remove): its premise is false. fgraph add term t01 is refused (\"'t01' reads as the id T-0001: a term name is no id\"), so no record built through fgraph holds a term named like an id; only the synthetic record of make bench writes t01..t20 through the store. Lane sonnet-s0266 could not build its red test through the CLI and left no commit. The bench terms are renamed term01..term20 under T-1403 instead."
 
 [[knowledge]]
 kind = "finding"
@@ -72,3 +99,13 @@ mark = "open"
 about = [
     "term",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1401 names src/flowgraph/about/through.py too, added by the coordinator on 2026-12-10 under F-0050#4 after lane sonnet-s0266 blocked it: the term branch of through_item, written by T-1400, passes the rows of the store to term_rules so the work items can be read. The check and the expected output are unchanged."
+noted = 2026-12-10 10:10:23+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-10 (remove): the synthetic terms t01..t20 read as Task ids (fgraph add term t01 is refused, and fgraph about t01 --through reads T-0001), so tests/bench/synthetic.py names them term01..term20 and the argv asks term01; fgraph refuses to amend the output of a blocked Task, so the description says it. The check and the files are unchanged; T-1425 is removed."
+noted = 2026-12-10 10:23:54+00:00

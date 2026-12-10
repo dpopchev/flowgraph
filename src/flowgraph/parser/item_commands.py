@@ -60,7 +60,9 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
         "every work item it waits for through depends on; of the ref of a knowledge line, the "
         "files it governs, the lines that supersede it and the started work items whose Tasks "
         "name those files; of a file, the live lines that are not open that govern it and every "
-        "term they reach through is a and part of",
+        "term they reach through is a and part of; of a term, the live lines that are not open "
+        "about it and about each term it is a kind of or part of, the files they govern and the "
+        "work items not completed that are about it or whose Tasks name those files",
     )
     brief = brief_command(commands)
     start = start_command(commands)

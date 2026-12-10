@@ -341,7 +341,7 @@ several edges; of a work item, every work item it waits for through depends on,
 directly or through others, nearest first, each once, with its bucket, its title
 and `(via ID)`, the work item whose depends on names it. A completed work item is
 neither listed nor followed, since it holds nothing back; `--format json` prints
-the same under `waits_for`; a Feature or a term is refused, exit 2:
+the same under `waits_for`; a Feature is refused, exit 2:
 
 ```sh
 fgraph about S-0003 --through
@@ -379,7 +379,7 @@ first, each with its meaning and its edge, `(S-0001#2 about gate)` or
 `(gate part of lane)`. The walk goes up, where `fgraph about` of a term walks down to
 the terms under it. A file no live line governs is said so in one line, exit 0;
 `--format json` prints the same under `governed_by` and `terms` (`from`, `meaning`,
-`name`, `relation`); a term is refused, exit 2:
+`name`, `relation`); a word that is no id, no ref, no term and no file is refused, exit 2:
 
 ```sh
 fgraph about src/gate.py --through
@@ -388,6 +388,25 @@ fgraph about src/gate.py --through
 # Terms
 #   gate  a check before a landing  (S-0001#2 about gate)
 #   lane  a path of work at one time  (gate part of lane)
+```
+
+Of a term, `fgraph about TERM --through` lists, of a term, the live lines that are not open
+about it and about each term it is a kind of or part of, to any depth, newest first, each with the
+files it governs `(governs PATH)`, under `Terms` the terms above it with their edges, and under
+`Work items` each work item not completed (backlog, started or blocked) that is about the term
+itself or whose Tasks name a file those lines govern, with `(about TERM)` or `(names PATH)`. A
+term no live line is about is said so in one line, exit 0. `--format json` prints `governed_by`,
+`items` (`bucket`, `id`, `title`, `via`), `kind` (`term`), `name` and `terms` (`from`, `meaning`,
+`name`, `relation`). The walk goes up; several ids read a term down, as below:
+
+```sh
+fgraph about gate --through
+# Governed by
+#   decision  2026-01-01 UTC  S-0001#2  the gate holds no state  (governs src/gate.py)
+# Terms
+#   lane  a path of work at one time  (gate part of lane)
+# Work items
+#   S-0002  backlog  the backlog title  (about gate)
 ```
 
 `fgraph about ID... --through` takes several ids and answers once, so a plan of several

@@ -48,7 +48,7 @@ def line_touched(
         return None
     superseded_by = tuple(entry for entry in entries if ref in entry.supersedes)
     started = tuple(
-        StartedOn(row.id, _bucket_of(row.state), row.title, tuple(names))
+        StartedOn(row.id, bucket_of(row.state), row.title, tuple(names))
         for row in rows
         if row.state in IN_PROGRESS
         if (names := named_paths(line.governs, row.tasks))
@@ -102,6 +102,6 @@ def touched_json(touched: LineTouched) -> str:
     return json.dumps(document, indent=2, sort_keys=True) + "\n"
 
 
-def _bucket_of(state: str) -> str:
+def bucket_of(state: str) -> str:
     """The bucket a work item in that state is listed in."""
     return next(name for name, states in BUCKETS if state in states)

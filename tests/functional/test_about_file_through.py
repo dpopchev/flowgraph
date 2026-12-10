@@ -107,12 +107,12 @@ def test_a_file_only_a_superseded_line_governs_is_said_so_in_one_line(record: Pa
     assert (outcome.status, outcome.out) == (0, "no live line of the record governs src/old.py\n")
 
 
-def test_a_term_is_refused_in_one_line(record: Path) -> None:
-    outcome = fgraph(["about", "gate", "--through"], record)
+def test_a_word_that_is_none_of_them_is_refused_in_one_line(record: Path) -> None:
+    outcome = fgraph(["about", "nothing", "--through"], record)
     assert (outcome.status, last_error_line(outcome)) == (
         2,
         "fgraph: error: --through is answered for a work item, the ref of a knowledge line "
-        "or a file: gate is none of them",
+        "or a file: nothing is none of them",
     )
 
 

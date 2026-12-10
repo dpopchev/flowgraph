@@ -27,6 +27,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/work_item/test_overlap_files
 expected_output = "the overlap of started work items is read from flowgraph.work_item.overlap and the words of a brief from flowgraph.work_item.paths; src/flowgraph/development/named_files.py and src/flowgraph/development/overlap.py import them back; fgraph start, commit and complete behave as before"
 created = 2026-12-10 00:28:57+00:00
 
+[[tasks]]
+id = "T-1371"
+state = "backlog"
+title = "Hold the places of fgraph status to the overlap check -> can_start and next_to_start name only what fgraph start takes"
+description = "Changes src/flowgraph/status/next.py (the limits carry development.shared_paths; with_next removed; with_start_now cuts the places by free_places; 250 lines or fewer), src/flowgraph/status/held_starts.py (new: free_places, items_of, start_item), tests/status/test_start_now_held.py (new), tests/status/test_next.py and tests/status/test_start_now.py (with_next a local helper over with_start_now; the limits name shared=(\"README.md\", \"docs/\")), docs/reference.md and docs/domain-model.md (one sentence each after the limits.started passage that ends \"never being refused for it (S-0205).\", saying a line naming a file a started or blocked item names is left out, as fgraph start would refuse it for that file). src/flowgraph/parser/command.py is not touched. The last Task of B-0132; make check before its commit. Drafted by drafter haiku-b0132 on 2026-12-10, the full suite passing on its sample (8227)."
+check = "bash -c \"uv run pytest -q -p no:cacheprovider tests/status/test_start_now_held.py tests/status/test_next.py tests/status/test_start_now.py && grep -q 'would refuse it for that file' docs/reference.md && grep -q 'would refuse it for that file' docs/domain-model.md\""
+expected_output = "fgraph status --format json (and the tool status) lists in can_start and next_to_start no work item fgraph start would refuse for a file a started or blocked item names, nor a second Backlog item sharing a file with one listed before it; a file under development.shared_paths holds nothing; docs/reference.md and docs/domain-model.md say so"
+created = 2026-12-10 00:29:01+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "Decided by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress): can_start and next_to_start of fgraph status (and the tool status) are judged by the same overlap check fgraph start runs (src/flowgraph/development/overlap.py), one function for both, so status lists no item start would refuse for a path a started item names. It is worked after B-0129 lands, since B-0129 rewrites that check (every file but the shared paths). Complexity low."

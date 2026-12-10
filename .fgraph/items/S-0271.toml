@@ -60,3 +60,12 @@ mark = "open"
 about = [
     "term",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "term-no-module of S-0271 leaves the process terms out, and package-no-term lists 24 packages of flowgraph, many plain words such as about, across and parser. Why: lane sonnet-s0271 followed term-nothing-is-about, which skips process terms, where the draft proposed counting every term; and most packages here are named after commands, not terms. Not settled: whether process terms count, and whether a package named after a command is a shortfall at all; the 17 and 16 of Q-0010 were not re-run. From the hand-back of lane sonnet-s0271 of 2026-12-10, noted by the coordinator."
+noted = 2026-12-10 16:51:02+00:00
+mark = "open"
+about = [
+    "term",
+]

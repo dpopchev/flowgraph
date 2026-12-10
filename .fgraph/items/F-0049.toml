@@ -19,3 +19,13 @@ criteria = [
     "fgraph amend rewrites the Then of a work item in Backlog as rules or cases, and back to one state",
     "The tools add_story, add_upkeep and amend of fgraph mcp take rules and cases",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the developer on 2026-12-10 (for the work items allow alternative formulations as well, e.g. story should be either given-when-then OR input-output table OR rule checklist; then: agree file the work): the Then of a Story or an Upkeep is stated in one of three forms, one state, rules or cases. The tree is U-0096, a step done first, then F-0049 with S-0251 to S-0258, one per criterion. Calls of the coordinator shown with the tree and agreed with it: (1) every form keeps one Given and one When, rules and cases take the place of the Then alone, so a work item stays one behavior; (2) fgraph verify stays one yes or no per work item; (3) exactly one of --then, --rule and --case is given; (4) the item file keys are rules and cases, distinct from then; (5) between S-0251 and the Stories for brief, land, verify, amend and the tools, a command that does not yet read rules or cases prints [WARN] not implemented yet: WHAT and exits 0. Kept out of fgraph on the proposal of the coordinator, not answered by the developer: an evaluation matrix as the hypothesis of a Spike and a failing test id as the steps of a Bug, both sent to ~/.claude as wording; the estimate and the severity of the request, and its title patterns for a Story, a Spike and a Bug. The Tasks of each work item are drafted by the drafter and agreed before it starts; those of S-0251 after U-0096 lands."
+noted = 2026-12-10 07:53:13+00:00
+mark = "standing"
+about = [
+    "criterion",
+    "form",
+]

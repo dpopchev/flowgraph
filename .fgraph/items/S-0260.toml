@@ -1,5 +1,5 @@
 id = "S-0260"
-state = "backlog"
+state = "started"
 title = "Raise the forms a Bug says how it is reproduced in from its steps to its steps or the id of a failing test"
 description = "Added on the word of the developer of 2026-12-10 (widen and file). A Bug filed with its steps is added and shown as before. The steps are stored and printed, never read as commands by fgraph (hand-back of sonnet-criterionforms): src/flowgraph/parser/add.py:45-50, src/flowgraph/parser/stated.py:25, src/flowgraph/work_item/amend_criterion.py:83-98, src/flowgraph/work_item/verify.py:83-85 and the show and brief. Settled at the draft: the spelling of the option, what makes the id of a test malformed beyond a blank or a second line (fgraph knows no test runner), how fgraph amend moves a Bug between the two, what a no at fgraph verify of such a Bug copies, and the argument of the tools add_bug and amend of fgraph mcp. Open for ~/.claude: rules/planning.md says the steps of a Bug run from an empty throwaway repository and name no path of the repository the defect was seen in, which the id of a test does."
 parent = "F-0049"
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-10 08:00:17+00:00
+started = 2026-12-10 21:13:42+00:00
+agent = "sonnet-s0260"
 depends_on = [
     "S-0252",
 ]

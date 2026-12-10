@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "S-0246"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0141 on 2026-12-10 on main at ddd47a6f, installed fgraph 0.44.0, one run, every step exit 0. 1. fgraph shortfall --help printed \"List where the record falls short of its vocabulary, by kind: item-about-no-term, term-nothing-is-about, standing-line-no-file-no-term or standing-line-path-gone.\" 2. fgraph --help printed the line \"shortfall  list where the record falls short of its vocabulary, by kind: item-about-no-term, term-nothing-is-about, standing-line-no-file-no-term, standing-line-path-gone\". 3. tools/list of fgraph mcp: the description of shortfall \"List shortfall by kind: item-about-no-term, term-nothing-is-about, standing-line-no-file-no-term, standing-line-path-gone\"; compact tools array 18641 characters, under the ceiling 18649. All four kinds named in each. In steps 1 and 2 argparse breaks standing-line-no-file-no-term at a hyphen across two lines (\"standing-\" / \"line-no-file-no-term\"), filed as B-0142."
+on = 2026-12-10 06:46:37+00:00
+
 [criterion]
 observed = "The help of fgraph shortfall in src/flowgraph/parser/shortfall.py says \"the items about no term, by bucket\", and the description of the tool SHORTFALL in src/flowgraph/mcp/reads.py names the same single kind. The read lists four kinds since S-0246: item-about-no-term, term-nothing-is-about, standing-line-no-file-no-term and standing-line-path-gone."
 expected = "The help of fgraph shortfall and the description of the tool shortfall name all four kinds of the read, the tool description kept short as U-0094 pins it"

@@ -73,12 +73,13 @@ waiting_on = "T-1441"
 
 [[tasks]]
 id = "T-1441"
-state = "backlog"
+state = "started"
 title = "Print the rules of a Story in fgraph show and fgraph brief -> one rule N line per rule as text, and criterion.rules a list in JSON, null for the other forms"
 description = "It changes src/flowgraph/work_item/views.py (rules: list[str] after then; CRITERION_PARTS unchanged), src/flowgraph/work_item/projection.py, src/flowgraph/status/show.py, src/flowgraph/status/show_document.py, src/flowgraph/brief/document.py, tests/functional/test_story_rules_shown.py (new), the tests that pin the criterion keys -- tests/status/test_criterion_unchanged.py, tests/status/test_show_document.py, tests/functional/test_show_json.py, and likely tests/brief/test_document.py (not sampled, S-0251#1) -- and docs/domain-model.md (near lines 1170, 1474, 3269, 3305, 3313) and docs/reference.md (a show example near 893-910). The last Task: it holds the criterion test. The sample failed 5 tests, 8486 passed; the first command exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_story_rules_shown.py && uv run pytest -q -p no:cacheprovider tests/status tests/brief tests/work_item tests/functional/test_show_json.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines'"
 expected_output = "fgraph show of a Story stated in rules prints given, when, then one line \"rule N  TEXT\" per rule, a rule of several lines under column 15 (B-0143#2), and fgraph brief prints the same through show_text; the JSON of fgraph show and fgraph brief holds criterion.rules as a list of strings, null for every form that states no rules"
 created = 2026-12-10 16:15:47+00:00
+started = 2026-12-10 19:08:47+00:00
 
 [[knowledge]]
 kind = "finding"

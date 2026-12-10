@@ -25,3 +25,12 @@ description = "It changes src/flowgraph/context/sentence.py (new: SENTENCE_WIDTH
 check = "bash -c 'uv run pytest -q tests/context/test_sentence.py'"
 expected_output = "first_sentence(text) of src/flowgraph/context/sentence.py returns the first sentence of a text on one line (whitespace runs one space): it ends at a full stop followed by whitespace and a capital letter, or by the end; a ref (S-0001#2), a path (src/a.py), a version (v0.30.0) and a stop before a lowercase word or (2) do not end it; a sentence longer than SENTENCE_WIDTH = 200 is cut to 197 characters and \"...\"; a sentence of exactly 200 is whole; the empty text gives the empty text"
 created = 2026-12-10 09:13:08+00:00
+
+[[tasks]]
+id = "T-1412"
+state = "backlog"
+title = "Print the first sentence of a standing line in fgraph context -> in place of its first 100 characters"
+description = "It changes src/flowgraph/context/read.py (standing_line calls first_sentence; STANDING_WIDTH, read by nothing else, is dropped; the docstring), tests/context/test_standing_line.py (test_a_text_longer_than_100_characters_is_cut_to_100_with_its_three_dots replaced by: two sentences give the first, a first sentence of 250 is cut to 200, one sentence of 150 is whole, a newline is a space; test_a_text_of_exactly_100_characters_is_kept_whole stays) and tests/functional/test_context_sentence.py (new, the Given/When/Then of S-0261, in the shape of tests/functional/test_context_vocabulary.py). The hook session-context of ~/.claude runs fgraph context and takes the change with no edit; fgraph brief, about, show and knowledge print the text whole (S-0227#3) and are not changed. From the draft of sonnet-s0261: the sample edit failed only the replaced test, 8382 passed; make check not run. The check exited 4 on main."
+check = "bash -c 'uv run pytest -q tests/context/test_standing_line.py tests/functional/test_context_sentence.py'"
+expected_output = "standing_line of src/flowgraph/context/read.py prints first_sentence(entry.text) where it printed the text cut to 100; a line of one short sentence prints as before; on a record holding a standing line of three sentences, one of one short sentence and one whose first sentence is 250 characters, fgraph context prints the first sentence of the first, the short one whole and the third cut to 200 with its three dots, and no later sentence"
+created = 2026-12-10 09:13:16+00:00

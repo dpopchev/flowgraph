@@ -13,3 +13,9 @@ observed = "fgraph show of a Bug whose steps hold more than one line prints the 
 expected = "every line of steps is indented under its value, as one field, as \"  steps        git init\" then \"               fgraph init\" and so on; the help of --steps of fgraph add bug and fgraph amend, and the description of steps in the tool add_bug, carry one short phrase saying the steps are the commands that reproduce the defect from an empty repository; a Bug filed before reads as it did"
 steps = "git init\nfgraph init\nfgraph add bug \"T\" --observed O --expected E --steps \"$(printf 'first\\nsecond')\" --seen-on V\nfgraph show B-0001\nThe line \"second\" starts at column 0 instead of under \"first\"."
 seen_on = "fgraph 0.44.0"
+
+[[knowledge]]
+kind = "finding"
+text = "Unknowns of the inbox note 2026-12-10-myclaude-bug-steps-layout-and-help.md, as its sender wrote them: (1) other printers of steps -- whether fgraph brief and the views print steps of several lines the same way, and --format json, not checked; (2) other fields -- whether observed, expected or a description of several lines print the same way, not checked; the fix may belong to every field of several lines or to steps alone, not decided; (3) the help phrase -- (a) \"the commands that reproduce it from an empty repository\", (b) the help left as it is and the rule kept in ~/.claude alone; the developer of ~/.claude asked for (a); (4) a command of fgraph that runs the steps of a Bug in a throwaway repository was considered and not asked for; (5) the exact indent: under the value (column of the first value) or a fixed one. Proposed terms of the note: steps -- the commands that, run in order from an empty repository, show the observed of a Bug, also called reproduction steps; observed -- what happened, kept as the account gave it, with the id it was seen on."
+noted = 2026-12-10 07:21:18+00:00
+mark = "open"

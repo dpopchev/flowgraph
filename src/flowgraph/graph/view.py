@@ -5,17 +5,19 @@ Task or a term, with its id, its kind, its title -- the meaning of a term -- and
 it has one. A Task node also holds its state, as status writes it. An edge has a kind and two
 ends, from and to: a work item is under a Feature, a Task is of its work item, a work item
 depends on, was filed during, is superseded by or amends another, a term is a kind of or part
-of another, and a work item or a Feature is about a term. A live line that governs is a node,
-so is each file it governs, a line governs its files and a Task names a file as the brief reads
-it (rule_parts). The knowledge lines are a list of their own, each with its ref. The nodes
-are in the order of their ids, the edges in the order of their kinds as listed here and then of
-their ends, the lines by item and time, so two runs on one record print the same bytes.
+of another, and a work item or a Feature is about a term. A knowledge line with a ref is a node, its
+bucket superseded when a later line supersedes it; it is noted on its item, about its terms and
+supersedes the lines it names. A live line governs its files, each a node, and a Task names a
+file as the brief reads it (rule_parts). The knowledge lines are a list of their own, each with
+its ref. The nodes are in the order of their ids, the edges in the order of their kinds as listed
+here and then of their ends, the lines by item and time, so two runs on one record print the same
+bytes.
 """
 
 import json
 from collections.abc import Iterable, Mapping
 
-from flowgraph.across.knowledge_list import KnowledgeEntry, collected, live_entries
+from flowgraph.across.knowledge_list import KnowledgeEntry, collected
 from flowgraph.across.relation_depends import record_standing
 from flowgraph.feature import feature_bucket
 from flowgraph.graph.rules import rule_parts
@@ -36,10 +38,12 @@ EDGES = (
     "depends on",
     "filed during",
     "superseded by",
+    "supersedes",
     "amends",
     "is a",
     "part of",
     "about",
+    "noted on",
     "governs",
     "names",
 )
@@ -171,7 +175,7 @@ def graph_text(format_: str, store: Store) -> str:
     chosen_format(format_)
     nodes, edges = nodes_and_edges(store)
     entries = collected(store)
-    line_nodes, line_edges = rule_parts(live_entries(entries), rows_by_id(store))
+    line_nodes, line_edges = rule_parts(entries, rows_by_id(store))
     nodes += line_nodes
     edges += line_edges
     lines = sorted(entries, key=lambda entry: (entry.item, entry.noted))

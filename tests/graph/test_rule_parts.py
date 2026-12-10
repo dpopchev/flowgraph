@@ -59,8 +59,30 @@ def test_a_task_that_names_nothing_gives_no_names_edge() -> None:
     assert [edge for edge in edges if edge[0] == "names"] == []
 
 
-def test_an_entry_that_governs_nothing_gives_no_node_and_no_edge() -> None:
-    assert rule_parts([entry()], rows()) == ([], [])
+def test_an_entry_that_governs_nothing_is_a_node_noted_on_its_item_with_no_governs() -> None:
+    nodes, edges = rule_parts([entry()], rows())
+    assert (len(nodes), edges) == (1, [("noted on", "S-0001#1", "S-0001")])
+
+
+def test_a_line_is_about_each_term_and_supersedes_each_line_it_names() -> None:
+    later = KnowledgeEntry(
+        "S-0001", "decision", NOW, "b", about=["gate"], ref="S-0001#2", supersedes=["S-0001#1"]
+    )
+    _, edges = rule_parts([entry(), later], rows())
+    assert [edge for edge in edges if edge[1] == "S-0001#2"] == [
+        ("noted on", "S-0001#2", "S-0001"),
+        ("about", "S-0001#2", "gate"),
+        ("supersedes", "S-0001#2", "S-0001#1"),
+    ]
+
+
+def test_a_superseded_line_has_bucket_superseded_and_governs_no_file() -> None:
+    later = KnowledgeEntry("S-0001", "decision", NOW, "b", ref="S-0001#2", supersedes=["S-0001#1"])
+    nodes, edges = rule_parts([entry(governs=[GATE]), later], rows())
+    assert ([node["bucket"] for node in nodes], "governs" in {edge[0] for edge in edges}) == (
+        ["superseded", None],
+        False,
+    )
 
 
 def test_an_entry_with_no_ref_gives_no_node_and_no_edge() -> None:

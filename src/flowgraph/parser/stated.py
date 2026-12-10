@@ -34,9 +34,9 @@ def criterion_added(args: argparse.Namespace) -> OpenCriterion:
             return make_reproduced(args.observed, args.expected, args.steps, args.seen_on)
         case "spike":
             return make_hypothesis(args.hypothesis)
-        case "story" if args.rule is not None:
+        case "story" | "upkeep" if args.rule is not None:
             return make_rules(args.given, args.when, args.rule)
-        case "story" if args.case is not None:
+        case "story" | "upkeep" if args.case is not None:
             return make_cases(args.given, args.when, args.case)
         case _:
             return make_scenario(args.given, args.when, args.then)

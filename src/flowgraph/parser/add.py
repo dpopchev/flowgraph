@@ -52,7 +52,21 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
     upkeep.add_argument("title", metavar="TITLE", help="what is true once it is completed")
     upkeep.add_argument("--given", required=True, metavar="STATE", help="the initial state")
     upkeep.add_argument("--when", required=True, metavar="ACTION", help="the action that runs")
-    upkeep.add_argument("--then", required=True, metavar="STATE", help="what still holds")
+    then_upkeep = upkeep.add_mutually_exclusive_group(required=True)
+    then_upkeep.add_argument("--then", metavar="STATE", help="what still holds")
+    then_upkeep.add_argument(
+        "--rule",
+        action="append",
+        metavar="RULE",
+        help="a rule that holds after the action, in place of --then; once per rule, 2 or more",
+    )
+    then_upkeep.add_argument(
+        "--case",
+        action="append",
+        type=case_split,
+        metavar="INPUT=>OUTPUT",
+        help="a case, an input and its output, in place of --then; once per case, 2 or more",
+    )
     bug = new_command(
         kinds, "bug", "a behavior that fails, with what is observed and what is expected"
     )

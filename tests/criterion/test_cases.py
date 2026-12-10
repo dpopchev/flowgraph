@@ -9,7 +9,6 @@ from flowgraph.criterion import (
     Cases,
     CasesError,
     Criterion,
-    CriterionError,
     EmptyPartError,
     Scenario,
     criterion_parts,
@@ -125,6 +124,6 @@ def test_a_story_takes_cases() -> None:
     assert item.criterion == CASES
 
 
-def test_an_upkeep_refuses_cases() -> None:
-    with pytest.raises(CriterionError, match=r"^an Upkeep states a Given / When / Then, not "):
-        make_work_item(make_upkeep_id(1), "a title", CASES, "", CREATED)
+def test_an_upkeep_takes_cases() -> None:
+    item = make_work_item(make_upkeep_id(1), "a title", CASES, "", CREATED)
+    assert item.criterion == CASES

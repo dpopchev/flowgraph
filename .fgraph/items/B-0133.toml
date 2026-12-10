@@ -15,6 +15,11 @@ progress = [
 ]
 filed_during = "S-0247"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0133 on 2026-12-10 on main at f75af35e (installed fgraph rebuilt by the landing), steps 1-10 of B-0133 in a throwaway repository: T-0001 names tests/x.txt and other.txt, the later T-0002's output mentions tests/x.txt. fgraph commit T-0001 exits 0, \"committed T-0001 of S-0001 at 3b3a35c4\", no \"owns it\" warning and no other; git status clean; the work commit 3b3a35c changed other.txt and tests/x.txt both. fgraph complete T-0001 at it exits 0, git status still clean."
+on = 2026-12-10 00:19:02+00:00
+
 [criterion]
 observed = "Seen by lane sonnet-s0247 on 2026-12-09: the description of T-1289 of S-0247 names tests/functional/test_land_merge.py, and the expected output of T-1292, a later Task of the same work item, mentions it; fgraph commit T-1289 warned \"left uncommitted: T-1292 owns it\" and committed 1f4b6d31 without it; fgraph complete T-1289 then passed, the file still changed in the worktree; the same file blocked the commit of T-1291 until the lane reverted it by hand. Not reproduced by the coordinator: the record (T-1289 completed at 1f4b6d31) and git status of the worktree (M tests/functional/test_land_merge.py) agree with it."
 expected = "a file the description of the started Task names is committed with that Task, whatever a later Task's expected output mentions"

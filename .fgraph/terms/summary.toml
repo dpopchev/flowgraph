@@ -1,3 +1,6 @@
 name = "summary"
 meaning = "The one sentence of a knowledge line that says what it rules or found, printed where lines are listed."
 added = 2026-12-10 08:11:36.863293+00:00
+part_of = [
+    "knowledge-line",
+]

@@ -4,7 +4,7 @@ Each stands in for a step open_git of flowgraph.development.commit binds to git,
 of a test is built with the steps it needs alone.
 """
 
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from contextlib import AbstractContextManager
 from pathlib import Path
 
@@ -30,6 +30,11 @@ def keeps_sha(commit: str) -> str:
 def knows_no_commit(commit: str) -> None:
     """The `changed_files` of a work tree built without it: it knows no commit."""
     return None
+
+
+def knows_no_commits(commits: Iterable[str]) -> dict[str, list[str] | None]:
+    """The `changed_files_of` of a work tree built without it: it knows no commit."""
+    return {commit: None for commit in commits if commit}
 
 
 def touches_no_path(path: str) -> bool:

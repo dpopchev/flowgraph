@@ -5,7 +5,7 @@ one built with the steps it needs alone; open_git is the one place that binds th
 steps of a landing and of a release are in flowgraph.development.steps.
 """
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from contextlib import AbstractContextManager
 from dataclasses import dataclass
 from functools import partial
@@ -13,6 +13,7 @@ from pathlib import Path
 
 from flowgraph.development import (
     before_git,
+    changed_git,
     commit_git,
     done_git,
     git,
@@ -31,6 +32,7 @@ from flowgraph.development.no_steps import (
     ignores_nothing,
     keeps_sha,
     knows_no_commit,
+    knows_no_commits,
     lists_no_change,
     lists_no_subject,
     lists_no_tracked_change,
@@ -78,6 +80,9 @@ class WorkTree:
     changed_files: Callable[[str], list[str] | None] = knows_no_commit
     """changed_files(commit) -> the paths from the top the commit changed, a merge by what it
     brought to its first parent | None: git knows no commit of that sha."""
+    changed_files_of: Callable[[Iterable[str]], dict[str, list[str] | None]] = knows_no_commits
+    """changed_files_of(commits) -> each commit given, an empty text left out, with what
+    changed_files answers for it, read from git all at once, however many (B-0139)."""
     uncommitted_files: Callable[[], list[str]] = lists_no_change
     """uncommitted_files() -> the paths from the top, sorted, once each: tracked and differing
     from HEAD, and untracked not ignored | refuses: a repository with no commit."""
@@ -144,6 +149,7 @@ def open_git(directory: Path) -> WorkTree | None:
         find_worktrees=partial(git.worktrees, top),
         ignores=partial(git.ignores, top),
         changed_files=partial(git.changed_files, top),
+        changed_files_of=partial(changed_git.changed_files_of, top),
         uncommitted_files=partial(uncommitted_git.uncommitted_files, top),
         branch_files=partial(uncommitted_git.branch_files, top, MAIN),
         landing=LandingSteps(

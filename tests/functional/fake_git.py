@@ -13,7 +13,7 @@ branches and tags of its own.
 import hashlib
 import shutil
 import tempfile
-from collections.abc import Callable, Iterator, Mapping, Sequence
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
@@ -110,6 +110,8 @@ class FakeGit:
     refusing: bool = False
     refusing_commits: str = ""
     config: dict[str, str] = field(default_factory=dict)
+    reads: list[tuple[str, ...]] = field(default_factory=list)
+    """The commits each read of the files of commits asked for, one entry per git command."""
 
     def __post_init__(self) -> None:
         self.checkout.mkdir(parents=True, exist_ok=True)
@@ -281,7 +283,16 @@ class FakeGit:
             if name in held or self.ignore_rule(top, top / name) is None
         ]
 
+    def changed_files_of(self, shas: Iterable[str]) -> dict[str, list[str] | None]:
+        asked = tuple(dict.fromkeys(sha for sha in shas if sha))
+        self.reads.append(asked)
+        return {sha: self.files_of(sha) for sha in asked}
+
     def changed_files(self, sha: str) -> list[str] | None:
+        self.reads.append((sha,))
+        return self.files_of(sha)
+
+    def files_of(self, sha: str) -> list[str] | None:
         try:
             commit = self.at(sha)
         except GitError:
@@ -429,6 +440,7 @@ class FakeGit:
             checked_out_at=self.checked_out_at,
             checked_out_with_tests=self.checked_out_with_tests,
             changed_files=self.changed_files,
+            changed_files_of=self.changed_files_of,
             uncommitted_files=lambda: self.uncommitted(top),
             branch_files=lambda: differs(
                 self.base(self.at("main"), self.head(top)).tree, self.head(top).tree

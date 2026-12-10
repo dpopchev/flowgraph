@@ -70,10 +70,14 @@ def file_links(text: str, directory: Path, store: Store, open_git: OpenGit) -> F
             " file is read from git"
         )
 
-    def touched(commit: str) -> bool:
-        return bool(commit) and file in (work_tree.changed_files(commit) or [])
-
     done = [row for row in rows_by_id(store).values() if row.state == COMPLETED]
+    changed = work_tree.changed_files_of(
+        [commit for row in done for commit in (row.commit, *(task.commit for task in row.tasks))]
+    )
+
+    def touched(commit: str) -> bool:
+        return file in (changed.get(commit) or [])
+
     found = (_touching(row, touched) for row in sorted(done, key=_completed, reverse=True))
     touching = [each for each in found if each]
     return FileLinks(

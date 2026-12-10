@@ -35,15 +35,21 @@ def _has_identity(work_tree: Path) -> bool:
     )
 
 
-def run_git(work_tree: Path, *args: str) -> str:
+def run_git(work_tree: Path, *args: str, stdin: str = "") -> str:
     """Adapter: the output of the git command run in the work tree, stripped.
 
     Raises GitError naming the command and its error output when it exits non-zero. A commit or a
     tag that git refuses for no identity raises GitError with the one line NO_IDENTITY instead.
+    `stdin` is what git reads on its standard input.
     """
     try:
         done = subprocess.run(
-            ["git", *args], cwd=work_tree, check=True, capture_output=True, text=True
+            ["git", *args],
+            cwd=work_tree,
+            check=True,
+            capture_output=True,
+            text=True,
+            input=stdin,
         )
     except subprocess.CalledProcessError as error:
         if args and args[0] in IDENTITY_COMMANDS and not _has_identity(work_tree):

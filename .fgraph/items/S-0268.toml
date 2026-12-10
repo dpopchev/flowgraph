@@ -15,3 +15,12 @@ created = 2026-12-10 08:29:40+00:00
 given = "A record in a git repository where a standing line governs a file that a later commit moved to another path, so fgraph shortfall lists the line under standing-line-path-gone with the old path alone"
 when = "fgraph shortfall is run, as text and with --format json"
 then = "Beside the old path of that line it names the path git says the file moved to, and a governed path that was deleted is listed as today, with no new path"
+
+[[tasks]]
+id = "T-1420"
+state = "backlog"
+title = "Write the follower of the renames git records -> a pure map of a gone path to the path it ended at"
+description = "It changes src/flowgraph/shortfall/moves.py (new) and tests/shortfall/test_moves.py (new: a chain of two moves, a chain whose end is gone, a cycle, a path never moved). From the draft of drafter haiku-s0268 of 2026-12-10 at 7672fe21; the check exited 4 on main."
+check = "bash -c 'uv run pytest -q tests/shortfall/test_moves.py'"
+expected_output = "src/flowgraph/shortfall/moves.py defines moved_to(renames: Mapping[str, str], path: str, exists: Exists) -> str | None, which follows the chain of renames from the path to its end, safe from a cycle, and returns the end only when exists holds for it and it differs from the path, else None"
+created = 2026-12-10 09:27:47+00:00

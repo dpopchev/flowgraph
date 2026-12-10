@@ -13,7 +13,13 @@ from typing import assert_never
 
 from pydantic import ValidationError
 
-from flowgraph.criterion import CommitError, CriterionError, DecisionError, EmptyPartError
+from flowgraph.criterion import (
+    CommitError,
+    CriterionError,
+    DecisionError,
+    EmptyPartError,
+    RulesError,
+)
 from flowgraph.held import NoOffsetError, task_row, write_checked
 from flowgraph.held.file_refusal import file_refusal
 from flowgraph.parent import FeatureIdError, RealizesError
@@ -191,6 +197,7 @@ def read_work_item(
         NoTaskError,
         TaskInProgressError,
         CriterionError,
+        RulesError,
         DecisionError,
         FeatureIdError,
         RealizesError,

@@ -909,9 +909,11 @@ take none.
   completed Story, Bug or Upkeep keeps the answer no on it and adds, in the same
   write, a Bug in Backlog that amends it, as `fgraph add bug --amends ID` would:
   the next Bug id, its observed the text, its expected the Then of a Story or
-  an Upkeep or the expected of a Bug, holding neither steps nor seen on until
-  S-0249 gives it both -- it is a Bug of the first form, a `Defect` --, its title `No at the verify of ID:` and
-  the title of the work item. It joins the Feature of the work item while that
+  an Upkeep or the expected of a Bug. On an item completed with a commit it also
+  holds its steps, the When of a Story or an Upkeep or the steps of a Bug, and its
+  seen on, that commit: a `Reproduced`. An item completed with no commit, or a Bug
+  with no steps of its own, files a Bug of the first form, a `Defect`, with neither.
+  Its title is `No at the verify of ID:` and the title of the work item. It joins the Feature of the work item while that
   Feature is not completed, by the rules of an add, else it stands alone.
 - No move goes backwards: the work item stays Completed with its answer, and
   the Bug carries the work that remains. The Bug is saved first, then the work

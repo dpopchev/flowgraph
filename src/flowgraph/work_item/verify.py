@@ -11,11 +11,14 @@ from typing import assert_never
 
 from flowgraph.criterion import (
     Answer,
+    Commit,
     Defect,
     Hypothesis,
     Reproduced,
     Scenario,
+    evidence_text,
     make_defect,
+    make_reproduced,
 )
 from flowgraph.parent import Parent
 from flowgraph.record import Now
@@ -68,6 +71,22 @@ def _expected_of(item: CompletedWorkItem) -> str:
             assert_never(unreachable)
 
 
+def _bug_criterion(item: CompletedWorkItem, text: str) -> Defect | Reproduced:
+    """The criterion of the Bug a no on the item files: what the no observed, with its steps and
+    what it was seen on when the item holds a commit, its steps the When of a Story or Upkeep, the
+    steps of a Bug, seen on its commit; else what it expected alone, a Defect.
+
+    Raises NotVerifiableError for a Spike, which takes no answer of a closing.
+    """
+    match item.criterion, item.commit:
+        case Scenario() as criterion, Commit() as commit:
+            return make_reproduced(text, criterion.then, criterion.when, evidence_text(commit))
+        case Reproduced() as criterion, Commit() as commit:
+            return make_reproduced(text, criterion.expected, criterion.steps, evidence_text(commit))
+        case _:
+            return make_defect(text, _expected_of(item))
+
+
 def verify_work_item_no(
     *,
     item_id: WorkItemId,
@@ -83,7 +102,7 @@ def verify_work_item_no(
     before anything is saved; the Bug the no files is added by `add_bug_of_no`.
     """
     verified = verified_work_item(load_work_item(item_id), text, now(), "no")
-    _expected_of(verified)
+    _bug_criterion(verified, text)
     save_work_item(verified)
     return verified
 
@@ -107,7 +126,7 @@ def add_bug_of_no(
     return add_work_item(
         kind=bug,
         title=f"No at the verify of {named}: {item.title}",
-        criterion=make_defect(text, _expected_of(item)),
+        criterion=_bug_criterion(item, text),
         description="",
         find_work_item_rows=find_bug_rows,
         save_work_item=save_work_item,

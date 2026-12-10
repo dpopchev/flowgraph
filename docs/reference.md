@@ -2866,7 +2866,9 @@ either alone; `--given` on a Bug, or `--observed`, `--expected`, `--steps` or
 without them: it shows neither line, and `fgraph amend` gives it both together,
 `--steps` and `--seen-on`, one alone exiting 2 (`B-0001 was filed without steps and
 seen on: amend --steps and --seen-on together`). The Bug that a no at `fgraph verify`
-files holds neither until S-0249. A Bug is kept as `items/B-0001.toml`, its criterion
+files holds its steps and seen on when the item it answers holds a commit: the When of
+a Story or an Upkeep, or the steps of a Bug, and that commit. An item completed with no
+commit, or a Bug with no steps, files a Bug with neither. A Bug is kept as `items/B-0001.toml`, its criterion
 table of `observed` and `expected`, and `steps` and `seen_on` where it was filed with
 them; `fgraph show --format json` and `fgraph brief --format json` hold `steps` and
 `seen_on` in the criterion, `null` for a Bug filed before.

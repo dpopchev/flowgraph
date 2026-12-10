@@ -44,10 +44,12 @@ commit = "9033f01acaff27e5977af2c31c30abc6e03ee9bf"
 
 [[tasks]]
 id = "T-1457"
-state = "started"
+state = "completed"
 title = "State in the docs that a Feature needs Tasks on its first work item alone -> docs/reference.md and docs/domain-model.md say it"
 description = "It changes docs/reference.md and docs/domain-model.md. The landing line near docs/reference.md:3289 is already true and stays. The skill fgraph under ~/.claude restates the rule (Plan: every work item is added with its Tasks, since fgraph goal refuses one without; Coordinate: a Feature starts with its first work item); it is outside the repository and changed by the coordinator after the landing. The check exited 1 on main."
 check = "bash -c 'grep -q \"Tasks on its first work item alone\" docs/reference.md && grep -q \"Tasks on its first work item alone\" docs/domain-model.md'"
 expected_output = "docs/reference.md (the goal near line 572, planned near 1058, the start of a Feature near 1105 and 3507-3510) and docs/domain-model.md (the planned rule near 411-415, the refusal near 3404-3406 and 3438) each say that a Feature needs Tasks on its first work item alone, with the words \"Tasks on its first work item alone\", and complexity on every one"
 created = 2026-12-10 17:54:21+00:00
 started = 2026-12-10 18:31:14+00:00
+completed = 2026-12-10 18:35:56+00:00
+commit = "ece10af1b8825b2046dad17452fcda4f06b5e162"

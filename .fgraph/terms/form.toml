@@ -1,5 +1,5 @@
 name = "form"
-meaning = "The way the Then of the criterion of a Story or an Upkeep is stated: one state, rules or cases."
+meaning = "The way the criterion of a work item is stated, where its kind takes more than one: the Then of a Story or an Upkeep as one state, rules or cases; the hypothesis of a Spike as a question or a comparison of options; how a Bug is reproduced as its steps or the id of a test."
 added = 2026-12-10 07:51:33.696449+00:00
 part_of = [
     "criterion",

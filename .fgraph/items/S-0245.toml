@@ -56,3 +56,8 @@ supersedes = [
 kind = "deviation"
 text = "On 2026-12-10 the coordinator added tests/functional/test_shortfall_terms.py and tests/mcp/reads/test_shortfall_tool.py to the files T-1380 names, only where one pins the whole output or its tail. Lane haiku-s0245 found that 7 tests of S-0244's test_shortfall_terms.py fail once standing-line-no-file-no-term follows term-nothing-is-about in the registry: six check the output with endswith, one pins the whole output. F-0048#3 foresaw this. The check and the expected output of T-1380 are unchanged."
 noted = 2026-12-10 05:56:05+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "From the hand-back of lane haiku-s0245 on 2026-12-10: the code and tests of T-1380 were written in one pass, so no failing-first run of its check was seen. The check failed before the work (its new test files did not exist), but no red run was observed. The lane followed B-0115#4: listed_knowledge of src/flowgraph/across/knowledge_list.py is used with live and mark standing, and the helper is not changed."
+noted = 2026-12-10 05:56:27+00:00

@@ -1,6 +1,6 @@
 id = "F-0050"
 state = "backlog"
-title = "Raise the gaps closed between the knowledge of a record and its reads from none to three"
+title = "Raise the gaps closed between the knowledge of a record and its reads from none to eight"
 description = "From the review of 2026-12-10 of a draft the developer handed over on a knowledge base beside the record (documents of decisions, concepts, runbooks and notes under kb/, with frontmatter, and one SQLite graph of items and documents), and its second iteration of that day on the word of the developer: reduce the redundancy and keep each fact as close as possible to where it arises, at the move of the work item that produces it. The record already holds that knowledge: a decision as a standing knowledge line, a concept as a term, the questions across several edges through fgraph about --through (F-0035), with no index (Q-0005, answer no). Each criterion here is either derived from what a move already writes or written at that move, never a second copy: the first sentence of a line, read and not stored; the decision of a Spike, tagged at its landing; the reason of a removal, tagged at the removal; the counts of fgraph flow, the nodes and edges of fgraph graph, the lines of a term and the docs no line governs, all read. Not in this Feature: a store of documents under kb/, a SQLite index, a summary stored beside a line, a link stored from a term to a module or a doc, the answer of fgraph verify and the reason of a block as lines, and a mark for a standing line confirmed again against the code."
 about = [
     "knowledge-line",
@@ -14,8 +14,9 @@ criteria = [
     "fgraph flow prints per week the terms added and the knowledge lines noted and superseded, beside the work items completed",
     "fgraph remove takes the terms and the files its reason is about, and fgraph knowledge lists the reason as a knowledge line with a ref",
     "fgraph graph holds every live knowledge line as a node, with edges to the item it was noted on, the terms it is about and the line it supersedes, and an edge from a work item to the criterion it realizes",
-    "fgraph about TERM --through lists the live lines about the term and about each term it is a kind or part of, with the files they govern",
+    "fgraph about TERM --through lists the live lines about the term and about each term it is a kind or part of, with the files they govern and the work items not completed that are about the term or whose Tasks name those files",
     "fgraph shortfall lists the docs of the repository that no live line governs",
+    "fgraph shortfall names, for a governed path that is gone, the path git says it moved to",
 ]
 
 [[knowledge]]

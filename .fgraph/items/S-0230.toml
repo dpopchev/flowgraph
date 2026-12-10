@@ -95,3 +95,8 @@ about = [
 kind = "finding"
 text = "From the hand-back of lane sonnet-s0230 on 2026-12-10: (1) on T-1377 and T-1378 the code was written before the checks were run red as separate runs; the checks failed before the files existed (new test files, a new command), but no red run was seen. (2) The refusal of fgraph shortfall --format xml prints the argparse usage line first, then the fgraph: error: line, so tests/functional/test_shortfall_json.py asserts the last line of stderr. (3) The ceiling of the tools array of tests/mcp/tools/test_listed_size.py is raised from 18384 to 18649 (+265: the compact entry of shortfall, 264, and its comma; the array measured 18351 before and 18616 after)."
 noted = 2026-12-10 05:12:58+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Met on 2026-12-10: T-1383, added while T-1379 was started, could not start (\"T-1383 cannot start: T-1379 is started -- complete or block it first\"), and fgraph block refuses a Task in the Backlog. The way through: the coordinator blocks the started Task, waiting on the new one (T-1379 waiting on T-1383); the lane then starts and completes the new Task and unblocks the first."
+noted = 2026-12-10 05:13:59+00:00

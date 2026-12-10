@@ -1,0 +1,18 @@
+id = "S-0265"
+state = "backlog"
+title = "Raise the live knowledge lines fgraph graph holds as nodes from those that govern a file to every one, each with the edges to its item, its terms and the line it supersedes"
+description = "Today the graph holds 11 kinds of edge (EDGES of src/flowgraph/graph/view.py:33-45) and a line is a node only when it is live and governs a file (its docstring, read by the coordinator; src/flowgraph/graph/rules.py not read): a line that governs no file, the terms a line is about, what a line supersedes and the criterion a work item realizes are in no edge. Nothing new is stored: each edge is read from what a note or an add already writes. The bytes of the document change, so the tests that pin it change with it; two runs on one record still print the same bytes. Settled at the draft: the names of the new kinds of edge and their place in the order, whether a superseded line is a node, how the criterion of a Feature, which is no node today, is the end of an edge, and the bound of make bench. No standing line about the graph was found on 2026-12-10. Its Tasks are drafted by the drafter and agreed before it starts."
+parent = "F-0050"
+realizes = 5
+about = [
+    "graph",
+    "knowledge-line",
+    "term",
+]
+complexity = "medium"
+created = 2026-12-10 08:20:08+00:00
+
+[criterion]
+given = "A record that holds a Story under a Feature, realizing its first criterion, with two lines noted on it: a standing decision about one term that governs no file, and a later line that supersedes an earlier one"
+when = "fgraph graph is run"
+then = "The document holds a node for each live line, an edge from each to the item it was noted on and to each term it is about, an edge from the later line to the one it supersedes, and an edge from the Story to the criterion it realizes"

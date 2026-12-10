@@ -34,13 +34,15 @@ commit = "27e06b5ea7f0588d72611c3132314851ac3d0b5b"
 
 [[tasks]]
 id = "T-1371"
-state = "started"
+state = "completed"
 title = "Hold the places of fgraph status to the overlap check -> can_start and next_to_start name only what fgraph start takes"
 description = "Changes src/flowgraph/status/next.py (the limits carry development.shared_paths; with_next removed; with_start_now cuts the places by free_places; 250 lines or fewer), src/flowgraph/status/held_starts.py (new: free_places, items_of, start_item), tests/status/test_start_now_held.py (new), tests/status/test_next.py and tests/status/test_start_now.py (with_next a local helper over with_start_now; the limits name shared=(\"README.md\", \"docs/\")), docs/reference.md and docs/domain-model.md (one sentence each after the limits.started passage that ends \"never being refused for it (S-0205).\", saying a line naming a file a started or blocked item names is left out, as fgraph start would refuse it for that file). src/flowgraph/parser/command.py is not touched. The last Task of B-0132; make check before its commit. Drafted by drafter haiku-b0132 on 2026-12-10, the full suite passing on its sample (8227)."
 check = "bash -c \"uv run pytest -q -p no:cacheprovider tests/status/test_start_now_held.py tests/status/test_next.py tests/status/test_start_now.py && grep -q 'would refuse it for that file' docs/reference.md && grep -q 'would refuse it for that file' docs/domain-model.md\""
 expected_output = "fgraph status --format json (and the tool status) lists in can_start and next_to_start no work item fgraph start would refuse for a file a started or blocked item names, nor a second Backlog item sharing a file with one listed before it; a file under development.shared_paths holds nothing; docs/reference.md and docs/domain-model.md say so"
 created = 2026-12-10 00:29:01+00:00
 started = 2026-12-10 00:32:53+00:00
+completed = 2026-12-10 00:41:10+00:00
+commit = "567cd934a9e9cbc8f482da0b7655ac044536a9f5"
 
 [[knowledge]]
 kind = "decision"

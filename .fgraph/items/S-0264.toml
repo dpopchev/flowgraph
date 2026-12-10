@@ -10,6 +10,9 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-10 08:20:02+00:00
+depends_on = [
+    "S-0262",
+]
 
 [criterion]
 given = "A record that holds a work item in Backlog, where the reason of a removed item is listed by no read of fgraph knowledge"

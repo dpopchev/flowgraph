@@ -102,9 +102,8 @@ def _feature_parts(
         states = [row.state for row in rows.values() if row.parent == named]
         nodes.append(_node(text, "feature", held.title, feature_bucket(held, states)))
         edges += [("about", text, term) for term in held.about]
-        for place in sorted(
-            {row.realizes for row in rows.values() if row.parent == named} - {None}
-        ):
+        places = {row.realizes for row in rows.values() if row.parent == named and row.realizes}
+        for place in sorted(places):
             criterion = criterion_at(held.criteria, place)
             if criterion:
                 nodes.append(_node(criterion_id(text, place), "criterion", criterion))

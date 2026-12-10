@@ -1,5 +1,5 @@
 id = "S-0270"
-state = "backlog"
+state = "started"
 title = "Raise the starts of a Task whose check already passes that fgraph start warns of from none to every one"
 description = "Seen on 2026-12-10 by lane sonnet-q0010: fgraph start T-1427 printed nothing, while the check of T-1427 exited 0 at HEAD 7fba379e before any work (it greps fgraph show Q-0010 for two phrases that the expected output of the Task itself holds); the refusal comes only at fgraph complete, so a lane learns it only by running the check itself. Its Tasks are drafted by the drafter."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-10 12:46:51+00:00
+started = 2026-12-10 17:18:07+00:00
+agent = "haiku-s0270"
 filed_during = "Q-0010"
 
 [criterion]

@@ -1,5 +1,5 @@
 id = "S-0245"
-state = "started"
+state = "completed"
 title = "Raise the kinds the read of F-0048 lists to the live standing lines that govern no file and are about no term too"
 description = "A leaf of F-0048, split from S-0230 on 2026-12-09 on the word of the developer (recommended): the third kind of the first output of the inbox note 2026-12-07-claude-audit-vocabulary-and-knowledge.md, kept whole on S-0230: \"the live standing lines that govern no file and are about no term, whatever the bucket of their item\". The probe of the note: fgraph knowledge --unreached printed none of these, since their item was in the Backlog. Its Tasks are written when it is ordered."
 parent = "F-0048"
@@ -11,7 +11,9 @@ about = [
 complexity = "low"
 created = 2026-12-09 07:34:53+00:00
 started = 2026-12-10 05:50:28+00:00
+completed = 2026-12-10 06:03:17+00:00
 agent = "haiku-s0245"
+commit = "a7a04553"
 depends_on = [
     "S-0230",
 ]

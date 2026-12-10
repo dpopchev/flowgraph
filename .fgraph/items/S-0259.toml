@@ -1,0 +1,21 @@
+id = "S-0259"
+state = "backlog"
+title = "Raise the forms the hypothesis of a Spike is stated in from a yes or no question to a question or a comparison of options"
+description = "Added on the word of the developer of 2026-12-10 (widen and file). A Spike stated as a question is added, shown and landed with yes or no as before. Exactly one of --hypothesis and the options with their measures is given; at least two options and one measure. From the hand-back of sonnet-criterionforms, read and not run, the yes or no is read at src/flowgraph/criterion/model.py:44-80, src/flowgraph/parser/item_commands.py:21 and :85-111, src/flowgraph/held/file.py:79-90 and :164-174, src/flowgraph/work_item/primitives.py:149-166, src/flowgraph/across/knowledge_list.py:106-112 and the show and brief. The criterion is likely too big for one iteration: at the draft it is broken down into interim leaves, the add and the show first, then the landing, then fgraph complete, fgraph amend and the tools add_spike and amend of fgraph mcp. Not checked: the hand-back reads that the tool land of fgraph mcp takes no decision and no answer (src/flowgraph/mcp/closing.py:20-24). Complexity high is the estimate of the coordinator."
+parent = "F-0049"
+realizes = 9
+about = [
+    "criterion",
+    "form",
+    "spike",
+]
+complexity = "high"
+created = 2026-12-10 08:00:14+00:00
+depends_on = [
+    "S-0252",
+]
+
+[criterion]
+given = "A record with the development on, where fgraph add spike takes --hypothesis alone and fgraph land of a Spike takes yes or no as its answer"
+when = "fgraph add spike TITLE with one --option per option and one --measure per measure is run, then fgraph show of the Spike, then fgraph land of it with its decision and one of its options as the answer, then with a word that is none of its options"
+then = "The Spike is added and shown with its options and its measures, the landing with one of its options completes it with that option as its answer, and the landing with any other word is refused with a line that names the options"

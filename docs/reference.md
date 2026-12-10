@@ -34,8 +34,11 @@ Feature or work item (a removed one included) and no knowledge line is about, by
 meaning and no bucket; a term of the process is left out. A kind that found nothing prints its
 heading with the count 0. The third kind, `standing-line-no-file-no-term`, lists each live
 standing line that governs no file and is about no term, whatever the bucket of its item, by its
-ref (`S-0001#2`) and its text, with no bucket (S-0245). It writes nothing and takes no lock
-(S-0230, S-0244). `--format json`
+ref (`S-0001#2`) and its text, with no bucket (S-0245). The fourth kind,
+`standing-line-path-gone`, lists each live standing line, whatever the bucket of its item, whose
+governed path is gone: no file or folder of that name, a trailing `/` ignored, from the top of the
+git work tree of the record; one finding per path, by its ref and the path, with no bucket
+(S-0246). It writes nothing and takes no lock (S-0230, S-0244). `--format json`
 prints the same findings as one JSON document, `{"kinds": [{"kind": "item-about-no-term",
 "found": [{"bucket": ..., "subject": ID, "title": ...}]}, {"kind": "term-nothing-is-about",
 "found": [{"bucket": null, "subject": NAME, "title": MEANING}]}]}`, keys sorted, every kind present
@@ -277,7 +280,8 @@ fgraph about src/gate.py
 A line of knowledge names the files it governs, with `--governs PATH` once per
 file, on `fgraph note`. The path is kept as written from the top of the git work
 tree, or as given outside one, and is not checked against the disk: a governed
-file may be renamed or not yet written. `fgraph about` of the path lists the live
+file may be renamed or not yet written; `fgraph shortfall` lists a live standing line whose
+governed path is gone (S-0246). `fgraph about` of the path lists the live
 lines that are not open and govern it first, under `Governed by`, newest first, each with its kind, its
 date, its ref, its text and its mark, then the items whose commits touched it.
 `fgraph knowledge` and `fgraph show` list such a line as any other, and each line ends with the files it governs, as `(governs src/gate.py)`.

@@ -18,14 +18,20 @@ pytestmark = pytest.mark.view
 STORE = cast(Store, object())  # never read: a reader is faked and the refusal comes first
 
 
+def holds_none(path: str) -> bool:
+    """A disk on which no path exists; no reader faked here asks it."""
+    return False
+
+
 def test_the_json_holds_every_kind_of_the_registry_with_its_findings(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     found = [Finding("S-0001", "backlog", "a title")]
-    monkeypatch.setitem(READERS, Kind.ITEM_ABOUT_NO_TERM, lambda store: found)
-    monkeypatch.setitem(READERS, Kind.TERM_NOTHING_IS_ABOUT, lambda store: [])
-    monkeypatch.setitem(READERS, Kind.STANDING_LINE_BARE, lambda store: [])
-    assert json.loads(shortfall_output("json", STORE)) == {
+    monkeypatch.setitem(READERS, Kind.ITEM_ABOUT_NO_TERM, lambda store, exists: found)
+    monkeypatch.setitem(READERS, Kind.TERM_NOTHING_IS_ABOUT, lambda store, exists: [])
+    monkeypatch.setitem(READERS, Kind.STANDING_LINE_BARE, lambda store, exists: [])
+    monkeypatch.setitem(READERS, Kind.STANDING_LINE_PATH_GONE, lambda store, exists: [])
+    assert json.loads(shortfall_output("json", STORE, holds_none)) == {
         "kinds": [
             {
                 "kind": "item-about-no-term",
@@ -33,6 +39,7 @@ def test_the_json_holds_every_kind_of_the_registry_with_its_findings(
             },
             {"kind": "term-nothing-is-about", "found": []},
             {"kind": "standing-line-no-file-no-term", "found": []},
+            {"kind": "standing-line-path-gone", "found": []},
         ]
     }
 
@@ -40,14 +47,16 @@ def test_the_json_holds_every_kind_of_the_registry_with_its_findings(
 def test_the_text_lists_a_kind_found_nothing_with_the_count_0(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setitem(READERS, Kind.ITEM_ABOUT_NO_TERM, lambda store: [])
-    monkeypatch.setitem(READERS, Kind.TERM_NOTHING_IS_ABOUT, lambda store: [])
-    monkeypatch.setitem(READERS, Kind.STANDING_LINE_BARE, lambda store: [])
-    assert shortfall_output("text", STORE) == (
+    monkeypatch.setitem(READERS, Kind.ITEM_ABOUT_NO_TERM, lambda store, exists: [])
+    monkeypatch.setitem(READERS, Kind.TERM_NOTHING_IS_ABOUT, lambda store, exists: [])
+    monkeypatch.setitem(READERS, Kind.STANDING_LINE_BARE, lambda store, exists: [])
+    monkeypatch.setitem(READERS, Kind.STANDING_LINE_PATH_GONE, lambda store, exists: [])
+    assert shortfall_output("text", STORE, holds_none) == (
         "item-about-no-term (0)\nterm-nothing-is-about (0)\nstanding-line-no-file-no-term (0)\n"
+        "standing-line-path-gone (0)\n"
     )
 
 
 def test_a_format_that_is_none_is_refused_naming_the_word_and_the_two_formats() -> None:
     with pytest.raises(ShortfallFormatError, match="'xml' is not text or json"):
-        shortfall_output("xml", STORE)
+        shortfall_output("xml", STORE, holds_none)

@@ -19,3 +19,11 @@ filed_during = "S-0230"
 given = "a record that holds a live standing line that governs a path no longer in the repository, and the read of S-0230"
 when = "the developer runs the read, as text or JSON, a command or a tool"
 then = "it lists that line under its kind, by its ref, with the path that is gone, and writes nothing"
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-s0246 on a stand-in of S-0230: a governed path no longer exists when it is absent, as a file or a folder (a trailing / ignored), from the top of the git work tree that keeps the record (the parent of the record outside a work tree), the paths being kept from that top; one finding per missing path, its subject the ref of the line with the path, a path named twice in one line found once; the lines are the live standing lines of fgraph knowledge --live --mark standing, whatever the bucket of their item; the check of the disk is a callable injected at the shell, faked in the unit tests. One Task, complexity low."
+noted = 2026-12-10 01:19:01+00:00
+about = [
+    "knowledge-line",
+]

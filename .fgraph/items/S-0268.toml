@@ -18,6 +18,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-10 12:41:21+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0268 on 2026-12-10 with fgraph 0.47.0 installed by the landing at 97d715d6, in a throwaway git repository with S-0001#1 governing src/old.py and S-0001#2 governing src/gone.py, then git mv src/old.py src/new.py and git rm src/gone.py, each committed: fgraph shortfall, exit 0, printed under standing-line-path-gone (2) \"  S-0001#2  src/gone.py\" and \"  S-0001#1  src/old.py  moved to src/new.py\"; fgraph shortfall --format json, exit 0, held moved_to \"src/new.py\" on S-0001#1 and no moved_to key on S-0001#2. Text and json agree."
+on = 2026-12-10 12:42:17+00:00
+
 [criterion]
 given = "A record in a git repository where a standing line governs a file that a later commit moved to another path, so fgraph shortfall lists the line under standing-line-path-gone with the old path alone"
 when = "fgraph shortfall is run, as text and with --format json"

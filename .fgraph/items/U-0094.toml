@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "Q-0009"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-u0094 on 2026-12-10 on main at ceaaab9a (installed fgraph rebuilt by the landing): a driver spoke JSON-RPC to fgraph mcp over stdio in a throwaway record -- initialize, notifications/initialized, tools/list: the compact JSON of the tools array is 18351 characters (at most 18384; 36769 on fgraph 0.42.0, 37393 on main at 646ef4c3), 32 tools, each with name, description and an inputSchema holding properties and required. tools/call add_story answered \"added S-0001\" (with the warning that it is about no term), show S-0001 the story JSON, status the bucket JSON with S-0001 in backlog; none an error; the server exited 0 with stderr empty."
+on = 2026-12-10 01:06:18+00:00
+
 [criterion]
 given = "fgraph mcp serves its 32 tools, the JSON of its tools array 36769 characters compact (about 9192 tokens) on fgraph 0.42.0, Q-0009"
 when = "a session calls tools/list of fgraph mcp"

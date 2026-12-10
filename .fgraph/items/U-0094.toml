@@ -14,6 +14,15 @@ given = "fgraph mcp serves its 32 tools, the JSON of its tools array 36769 chara
 when = "a session calls tools/list of fgraph mcp"
 then = "the compact JSON of the tools array is 18384 characters or fewer, and every tool keeps its name, its arguments and the answers its calls give"
 
+[[tasks]]
+id = "T-1373"
+state = "backlog"
+title = "Lean the schemas of tools/list -> no title, default, model docstring or null branch, the tools array pinned at 28400 characters"
+description = "Changes src/flowgraph/mcp/tools.py (a _lean helper used by tool_listed; 250 lines or fewer), tests/mcp/tools/test_listed_size.py (new: CEILING = 28400, the length of json.dumps([tool_listed(t) for t in SERVED], separators=(\",\", \":\")) at most CEILING, SERVED from flowgraph.mcp.stdio, marker view). Decided by U-0094#1; drafted by drafter sonnet-u0094 on 2026-12-10."
+check = "uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_size.py tests/mcp/tools/test_tool_listed.py"
+expected_output = "tool_listed of src/flowgraph/mcp/tools.py lists each input schema without title or default keys and without the model docstring as its description, anyOf [X, null] listed as X; names, types, required and additionalProperties false stay; tests/mcp/tools/test_listed_size.py asserts the compact JSON of the tools array is at most 28400 characters"
+created = 2026-12-10 00:43:42+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "Plan agreed by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-u0094, who measured 37393 characters on main at 646ef4c3: the Then keeps its ceiling of 18384 (stricter than half of 37393 by 312), pinned by a test measuring the compact tools array. Three Tasks, each lowering the pinned ceiling: the schemas listed lean (no title, default or model docstring; anyOf with null listed as its type), then the argument descriptions short and the directory said once in the instructions of initialize, then the tool descriptions short. Every tool keeps its name, its arguments (names, types, required) and its answers; a call is validated by the model as before."

@@ -1,5 +1,5 @@
 id = "S-0268"
-state = "backlog"
+state = "started"
 title = "Raise the governed paths that are gone for which fgraph shortfall names where git says they moved from none to every one git knows"
 description = "Added on 2026-12-10 on the word of the developer (agree, the review of the Backlog). A line is never amended, so a file that moves leaves each line that governs it naming a path that is gone; the fourth kind of fgraph shortfall lists it (S-0246) and says nothing of where the file went. The new path is read from git, never stored: the coordinator then notes the line that supersedes the old one with the new path. Outside a git repository the kind lists as today. Settled at the draft: how the move is read from git and what it costs on a record of many lines, a file moved more than once, a file split in two, and the JSON key of the new path. Its Tasks are drafted by the drafter and agreed before it starts."
 parent = "F-0050"
@@ -10,6 +10,7 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-10 08:29:40+00:00
+started = 2026-12-10 12:18:44+00:00
 
 [criterion]
 given = "A record in a git repository where a standing line governs a file that a later commit moved to another path, so fgraph shortfall lists the line under standing-line-path-gone with the old path alone"

@@ -1,3 +1,6 @@
 name = "form"
 meaning = "The way the Then of the criterion of a Story or an Upkeep is stated: one state, rules or cases."
 added = 2026-12-10 07:51:33.696449+00:00
+part_of = [
+    "criterion",
+]

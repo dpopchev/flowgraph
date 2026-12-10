@@ -1,4 +1,4 @@
-"""The text of fgraph show T-nnnn for a Task row of several lines: each later line sits under its first value."""
+"""The text of fgraph show T-nnnn for a Task row of several lines: each later line sits under it."""
 
 import pytest
 

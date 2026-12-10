@@ -1,4 +1,4 @@
-"""The line of a field of fgraph show and brief, its later lines under the column of its first value."""
+"""The line of a field of fgraph show and brief, its later lines under its first value."""
 
 
 def field_line(label: str, text: str, width: int = 13, indent: int = 2) -> str:

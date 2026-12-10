@@ -1,5 +1,5 @@
 id = "S-0271"
-state = "started"
+state = "completed"
 title = "Raise the kinds of shortfall fgraph shortfall lists from five to seven: the terms no module is named after and the packages named after no term"
 description = "Follows from the decision of Q-0010 (Q-0010#3): the modules that model a term are read from their names, with no link stored on the term. On the record of flowgraph at cac9de70, 17 of 42 terms match no module and 16 top-level packages match no term; the 259 submodules are never listed. Left to the draft: where the modules are read from (proposed in Q-0010#3: git ls-files, file stems and folder names, in the folders a configuration key names; Q-0010#1 marks it a proposal), the names of the two kinds, and the compact tools array, at 18692 of CEILING 18697. Its Tasks are drafted by the drafter."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "medium"
 created = 2026-12-10 12:59:56+00:00
 started = 2026-12-10 16:17:49+00:00
+completed = 2026-12-10 16:54:32+00:00
 agent = "sonnet-s0271"
+commit = "8ec0f44e"
 filed_during = "Q-0010"
 
 [criterion]

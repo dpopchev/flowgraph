@@ -125,7 +125,10 @@ class TestARecordWithNoBareStandingLine:
     def test_shortfall_prints_the_heading_with_the_count_0(self, tmp_path: Path) -> None:
         record(tmp_path, [ADD_TERM, ADD_STORY])
         out = fgraph(["shortfall"], tmp_path)
-        tail = f"{HEADING} (0)\nstanding-line-path-gone (0)\ndoc-no-standing-line (0)\n"
+        tail = (
+            f"{HEADING} (0)\nstanding-line-path-gone (0)\ndoc-no-standing-line (0)\n"
+            "term-no-module (0)\npackage-no-term (0)\n"
+        )
         assert (out.status, out.out.endswith(tail)) == (0, True)
 
 

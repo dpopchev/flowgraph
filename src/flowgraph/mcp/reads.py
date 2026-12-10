@@ -147,7 +147,8 @@ CONTEXT = Tool(
 SHORTFALL = Tool(
     "shortfall",
     "List shortfall by kind: item-about-no-term, term-nothing-is-about, "
-    "standing-line-no-file-no-term, standing-line-path-gone, doc-no-standing-line",
+    "standing-line-no-file-no-term, standing-line-path-gone, doc-no-standing-line, "
+    "term-no-module, package-no-term",
     ToolArguments,
     _shortfall,
 )

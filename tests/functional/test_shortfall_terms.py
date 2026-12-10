@@ -19,6 +19,7 @@ TERM_HEADING = "term-nothing-is-about"
 # The kinds after the term kind end the output: those of S-0245, S-0246 and S-0267.
 LAST_KIND = (
     "standing-line-no-file-no-term (0)\nstanding-line-path-gone (0)\ndoc-no-standing-line (0)\n"
+    "term-no-module (0)\npackage-no-term (0)\n"
 )
 
 

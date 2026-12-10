@@ -22,7 +22,7 @@ from flowgraph.item.moves import load_holder
 from flowgraph.record import Config, branched
 from flowgraph.record.archive import check_archived
 from flowgraph.shortfall import shortfall_output
-from flowgraph.shortfall.disk import docs_on, on_disk, tree_root
+from flowgraph.shortfall.disk import docs_on, modules_on, on_disk, tree_root
 from flowgraph.status import tops_of
 from flowgraph.status.next import start_limit_of
 from flowgraph.store.store import Store
@@ -100,7 +100,16 @@ def view_said(
             root = tree_root(record, open_git)
             work_tree = open_git(record)
             renamed = None if work_tree is None else work_tree.renamed
-            return Said(shortfall_output(args.format, store, on_disk(root), docs_on(root), renamed))
+            return Said(
+                shortfall_output(
+                    args.format,
+                    store,
+                    on_disk(root),
+                    docs_on(root),
+                    renamed,
+                    modules=modules_on(root),
+                )
+            )
         case "show":
             if "#" in args.id:
                 return Said(line_shown(args.id, store, args.format))

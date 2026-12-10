@@ -19,8 +19,14 @@ STORY = ["add", "story", "the story", *CRITERION, "--about", "gate"]
 GONE = "src/gone.py"
 GATE = "src/gate.py"
 HEADINGS = "item-about-no-term (0)\nterm-nothing-is-about (0)\nstanding-line-no-file-no-term (0)\n"
-EMPTY = f"{HEADINGS}standing-line-path-gone (0)\ndoc-no-standing-line (0)\n"
-LISTED = f"{HEADINGS}standing-line-path-gone (1)\n  S-0001#1  {GONE}\ndoc-no-standing-line (0)\n"
+EMPTY = (
+    f"{HEADINGS}standing-line-path-gone (0)\ndoc-no-standing-line (0)\n"
+    "term-no-module (0)\npackage-no-term (0)\n"
+)
+LISTED = (
+    f"{HEADINGS}standing-line-path-gone (1)\n  S-0001#1  {GONE}\ndoc-no-standing-line (0)\n"
+    "term-no-module (0)\npackage-no-term (0)\n"
+)
 
 
 def standing(*governs: str, extra: tuple[str, ...] = ()) -> list[str]:

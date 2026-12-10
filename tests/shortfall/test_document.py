@@ -35,11 +35,23 @@ def test_the_json_holds_every_kind_of_the_registry_with_its_findings(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     found = [Finding("S-0001", "backlog", "a title")]
-    monkeypatch.setitem(READERS, Kind.ITEM_ABOUT_NO_TERM, lambda store, exists, listing: found)
-    monkeypatch.setitem(READERS, Kind.TERM_NOTHING_IS_ABOUT, lambda store, exists, listing: [])
-    monkeypatch.setitem(READERS, Kind.STANDING_LINE_BARE, lambda store, exists, listing: [])
-    monkeypatch.setitem(READERS, Kind.STANDING_LINE_PATH_GONE, lambda store, exists, listing: [])
-    monkeypatch.setitem(READERS, Kind.DOC_NO_STANDING_LINE, lambda store, exists, listing: [])
+    monkeypatch.setitem(
+        READERS, Kind.ITEM_ABOUT_NO_TERM, lambda store, exists, listing, modules: found
+    )
+    monkeypatch.setitem(
+        READERS, Kind.TERM_NOTHING_IS_ABOUT, lambda store, exists, listing, modules: []
+    )
+    monkeypatch.setitem(
+        READERS, Kind.STANDING_LINE_BARE, lambda store, exists, listing, modules: []
+    )
+    monkeypatch.setitem(
+        READERS, Kind.STANDING_LINE_PATH_GONE, lambda store, exists, listing, modules: []
+    )
+    monkeypatch.setitem(
+        READERS, Kind.DOC_NO_STANDING_LINE, lambda store, exists, listing, modules: []
+    )
+    monkeypatch.setitem(READERS, Kind.TERM_NO_MODULE, lambda store, exists, listing, modules: [])
+    monkeypatch.setitem(READERS, Kind.PACKAGE_NO_TERM, lambda store, exists, listing, modules: [])
     assert json.loads(shortfall_output("json", STORE, holds_none, no_docs)) == {
         "kinds": [
             {
@@ -50,6 +62,8 @@ def test_the_json_holds_every_kind_of_the_registry_with_its_findings(
             {"kind": "standing-line-no-file-no-term", "found": []},
             {"kind": "standing-line-path-gone", "found": []},
             {"kind": "doc-no-standing-line", "found": []},
+            {"kind": "term-no-module", "found": []},
+            {"kind": "package-no-term", "found": []},
         ]
     }
 
@@ -57,14 +71,27 @@ def test_the_json_holds_every_kind_of_the_registry_with_its_findings(
 def test_the_text_lists_a_kind_found_nothing_with_the_count_0(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setitem(READERS, Kind.ITEM_ABOUT_NO_TERM, lambda store, exists, listing: [])
-    monkeypatch.setitem(READERS, Kind.TERM_NOTHING_IS_ABOUT, lambda store, exists, listing: [])
-    monkeypatch.setitem(READERS, Kind.STANDING_LINE_BARE, lambda store, exists, listing: [])
-    monkeypatch.setitem(READERS, Kind.STANDING_LINE_PATH_GONE, lambda store, exists, listing: [])
-    monkeypatch.setitem(READERS, Kind.DOC_NO_STANDING_LINE, lambda store, exists, listing: [])
+    monkeypatch.setitem(
+        READERS, Kind.ITEM_ABOUT_NO_TERM, lambda store, exists, listing, modules: []
+    )
+    monkeypatch.setitem(
+        READERS, Kind.TERM_NOTHING_IS_ABOUT, lambda store, exists, listing, modules: []
+    )
+    monkeypatch.setitem(
+        READERS, Kind.STANDING_LINE_BARE, lambda store, exists, listing, modules: []
+    )
+    monkeypatch.setitem(
+        READERS, Kind.STANDING_LINE_PATH_GONE, lambda store, exists, listing, modules: []
+    )
+    monkeypatch.setitem(
+        READERS, Kind.DOC_NO_STANDING_LINE, lambda store, exists, listing, modules: []
+    )
+    monkeypatch.setitem(READERS, Kind.TERM_NO_MODULE, lambda store, exists, listing, modules: [])
+    monkeypatch.setitem(READERS, Kind.PACKAGE_NO_TERM, lambda store, exists, listing, modules: [])
     assert shortfall_output("text", STORE, holds_none, no_docs) == (
         "item-about-no-term (0)\nterm-nothing-is-about (0)\nstanding-line-no-file-no-term (0)\n"
-        "standing-line-path-gone (0)\ndoc-no-standing-line (0)\n"
+        "standing-line-path-gone (0)\ndoc-no-standing-line (0)\nterm-no-module (0)\n"
+        "package-no-term (0)\n"
     )
 
 

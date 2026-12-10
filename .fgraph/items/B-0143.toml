@@ -30,12 +30,13 @@ commit = "a6d765ff76208f44ba1ae6c04c61a6fdcedb5097"
 
 [[tasks]]
 id = "T-1388"
-state = "backlog"
+state = "started"
 title = "Say the steps are the commands that reproduce it from an empty repository -> the help of --steps and the tools add_bug and amend carry one phrase"
 description = "Changes src/flowgraph/parser/add.py (--steps of add bug, line 45), src/flowgraph/parser/amend.py (--steps of amend, line 66, with \", of a Bug\" after it), src/flowgraph/mcp/adds.py (steps of add_bug, line 61), src/flowgraph/mcp/planning.py (steps of amend, line 33, with \", of a Bug\" after it) to the phrase \"the commands that reproduce it from an empty repository\". Changes tests/mcp/tools/test_listed_size.py: CEILING raised to the new size (18697 in the draft) with its comment naming B-0143. Changes tests/functional/test_command_help.py: cases for the help of add bug and amend. Changes docs/reference.md (line 2884, \"the steps that reproduce it\") and docs/domain-model.md (line 83, \"Steps (what reproduces it)\") to the same phrase."
 check = "bash -c 'for c in \"add bug\" amend; do uv run fgraph $c --help | tr -s \" \\n\" \" \" | grep -q \"commands that reproduce it from an empty repository\" || exit 1; done; uv run python -c \"import json,sys; from flowgraph.mcp.stdio import SERVED; from flowgraph.mcp.tools import tool_listed; sys.exit(0 if json.dumps([tool_listed(t) for t in SERVED]).count(\\\"from an empty repository\\\")==2 else 1)\"'"
 expected_output = "fgraph add bug --help and fgraph amend --help read \"the commands that reproduce it from an empty repository\" for --steps; the description of steps in the tools add_bug and amend reads the same; docs/reference.md and docs/domain-model.md say it where they restate the steps; CEILING of the compact tools array raised to fit"
 created = 2026-12-10 07:29:52+00:00
+started = 2026-12-10 07:31:29+00:00
 
 [[knowledge]]
 kind = "finding"

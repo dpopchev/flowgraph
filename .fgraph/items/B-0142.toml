@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "B-0141"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0142 on 2026-12-10 on main after the merge 75120d28, installed fgraph, one run, every step exit 0. 1. COLUMNS=80 fgraph shortfall --help printed \"List where the record falls short of its vocabulary, by kind:\" / \"item-about-no-term, term-nothing-is-about, standing-line-no-file-no-term or\" / \"standing-line-path-gone.\"; each kind found whole on one line (grep -c 1 each). 2. COLUMNS=80 fgraph --help printed \"shortfall     list where the record falls short of its vocabulary, by\" / \"kind: item-about-no-term, term-nothing-is-about,\" / \"standing-line-no-file-no-term, standing-line-path-gone\"; each kind whole on one line. 3. uv run pytest -q tests/parser/test_help.py -k whole_on_one_line: 8 passed, 20 deselected; the tests assert each kind on one line of the help as printed, COLUMNS pinned to 80."
+on = 2026-12-10 07:17:57+00:00
+
 [criterion]
 observed = "argparse wraps the help at hyphens, so fgraph shortfall --help prints a kind split across two lines (item-about- then no-term), and the menu line of fgraph --help breaks standing-line-no-file-no-term at a hyphen; the tests of B-0141 join the help without separators to see each kind whole."
 expected = "Each of the four kinds, item-about-no-term, term-nothing-is-about, standing-line-no-file-no-term and standing-line-path-gone, is printed whole on one line in fgraph shortfall --help and in the menu of fgraph --help, and the tests assert it on the help as printed, not joined."

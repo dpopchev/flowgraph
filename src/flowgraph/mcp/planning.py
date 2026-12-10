@@ -51,10 +51,13 @@ class AmendArguments(ItemArguments):
 
 
 class RemoveArguments(ItemArguments):
-    """The arguments of remove: why the item is removed and what supersedes it."""
+    """The arguments of remove: why the item is removed, what supersedes it, and the terms and
+    files that keep the reason as a decision line."""
 
-    reason: str | None = Field(default=None, description="why it is removed")
-    superseded_by: str | None = Field(default=None, description="the work item that supersedes it")
+    reason: str | None = None
+    superseded_by: str | None = None
+    about: list[str] = Field(default_factory=list, description="a term the reason is about")
+    governs: list[str] = Field(default_factory=list, description="a file the reason governs")
 
 
 class ReorderArguments(ItemArguments):

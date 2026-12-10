@@ -11,6 +11,7 @@ about = [
 complexity = "medium"
 created = 2026-12-10 08:20:02+00:00
 started = 2026-12-10 11:15:20+00:00
+agent = "sonnet-s0264"
 depends_on = [
     "S-0262",
 ]
@@ -22,30 +23,39 @@ then = "fgraph knowledge lists the reason as a line of the removed item with a r
 
 [[tasks]]
 id = "T-1417"
-state = "backlog"
+state = "completed"
 title = "Keep the reason of a removed work item as a decision line -> with a ref and the terms and files of --about and --governs"
 description = "It changes src/flowgraph/work_item/removal.py (_gone and removed_work_item take line=None and append it after the knowledge of the item; the read-back of src/flowgraph/work_item/primitives.py:214 passes none), src/flowgraph/work_item/commands.py (remove_work_item takes line=None), src/flowgraph/item/commands.py (remove_item takes about and governs and builds make_knowledge_line(DECISION, reason, now(), about, governs) when either is given), src/flowgraph/command/remove.py (remove_named takes about and governs, refused with RelationError for a term, a Task, a Feature or no reason), src/flowgraph/parser/item_commands.py (--about and --governs on remove), src/flowgraph/parser/command.py (the remove branch checks them with about_asked and governs_asked), tests/functional/test_remove_line.py (new, marker functional) and tests/work_item/test_removed_line.py (new, marker model). Decided by the coordinator on 2026-12-10 under F-0050#4, from the draft of drafter sonnet-s0264: the line has no mark, since a reason is no rule; it is kept only with --about or --governs; items removed before keep their reason in fgraph show alone, no backfill and no read-time entry; the reason of a Feature is not a line. After S-0262, which changes src/flowgraph/parser/item_commands.py and src/flowgraph/parser/command.py in other branches. The sample passed the whole suite (exit 0) and the options were run by hand; the check exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider -n0 tests/functional/test_remove_line.py tests/work_item/test_removed_line.py'"
 expected_output = "fgraph remove S-0001 --reason R --about gate --governs src/a.py keeps the line S-0001#1 \"R\", kind decision, no mark, about gate, governs src/a.py, noted at the removal; fgraph knowledge --about gate lists it and fgraph show S-0001#1 prints it; with neither option no line is kept, as today; an unknown term, --about or --governs without --reason, or either on a Feature, a Task or a term, exits 2 with nothing written; a started or blocked work item is removed with its line as a Backlog one"
 created = 2026-12-10 09:26:57+00:00
+started = 2026-12-10 11:16:17+00:00
+completed = 2026-12-10 11:26:07+00:00
+commit = "5e50156b1f66393629068c2cc743cc5f192e3e95"
 
 [[tasks]]
 id = "T-1418"
-state = "backlog"
+state = "completed"
 title = "Take about and governs at the tool remove of fgraph mcp -> the line of a removal written by the tool, the tools array within its ceiling"
 description = "It changes src/flowgraph/mcp/planning.py (RemoveArguments: about and governs; reason and superseded_by lose their descriptions, the names say them), src/flowgraph/mcp/moves.py (ID shortened from \"item id, as S-0001 or T-0001\" to \"as S-0001 or T-0001\") and tests/mcp/planning/test_remove_line.py (new). From the draft of sonnet-s0264 of 2026-12-10: the two arguments cost 173 characters (18870); the two cuts gave 18688 in its sample, measured before S-0266 and S-0267, which also free what they add; tests/mcp passed (239) and the whole suite. Re-measure at the start, since items landed before it change the array. The check exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider -n0 tests/mcp/planning/test_remove_line.py tests/mcp/tools/test_listed_size.py'"
 expected_output = "The tool remove of fgraph mcp lists about and governs (lists of strings, described as the tool note describes them) and a call with them writes the line of the previous Task; the compact tools array is at most CEILING 18697 of tests/mcp/tools/test_listed_size.py, which is not changed"
 created = 2026-12-10 09:27:01+00:00
+started = 2026-12-10 11:26:13+00:00
+completed = 2026-12-10 11:28:42+00:00
+commit = "33cea525f3e97bbf419f489039b28b0e595a0e19"
 
 [[tasks]]
 id = "T-1419"
-state = "backlog"
+state = "completed"
 title = "Describe the reason line of a removal in the docs -> docs/reference.md and docs/domain-model.md give the options and the ref"
 description = "It changes docs/reference.md and docs/domain-model.md, which other Tasks of F-0050 change in other passages. README.md (line 66) needs no change. From the draft of sonnet-s0264; the check exited 1 on main."
 check = "bash -c \"grep -q 'is kept as a decision line of its own' docs/reference.md\""
 expected_output = "The remove section of docs/reference.md (near lines 3945-3978, after the --superseded-by text) says that a work item removed with --reason and --about or --governs keeps the reason as a decision line of its own with a ref and no mark, that a Feature, a Task and a term are refused the options, and that a removal before this holds no line; docs/domain-model.md says the same in its Knowledge text (near line 199) and for RemovedStory (near line 256)"
 created = 2026-12-10 09:27:04+00:00
+started = 2026-12-10 11:28:45+00:00
+completed = 2026-12-10 11:33:11+00:00
+commit = "e791edb94e3382c4e5d1cd1f4722d701c757a441"
 
 [[knowledge]]
 kind = "finding"

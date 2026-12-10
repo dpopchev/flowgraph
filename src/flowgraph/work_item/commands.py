@@ -85,16 +85,18 @@ def remove_work_item(
     save_work_item: SaveWorkItem,
     now: Now,
     superseded_by: WorkItemId | None = None,
+    line: KnowledgeLine | None = None,
 ) -> None:
     """Remove the work item in Backlog or InProgress of that id now, for the reason; save it whole.
 
-    It names the work item that supersedes it when one is given. A started or a blocked one
-    keeps its completed Tasks, and its other Tasks are removed with it. Raises
+    It names the work item that supersedes it when one is given, and keeps the line given. A
+    started or a blocked one keeps its completed Tasks, and its other Tasks are removed with it.
+    Raises
     WorkItemNotFoundError when the record holds no such item, EmptyPartError when the reason is
     blank with none named, CompletedAlreadyError when it is completed, RemovedAlreadyError when
     it is removed and RelationError when it names itself; nothing is saved.
     """
-    save_work_item(removed_work_item(load_work_item(item_id), reason, now(), superseded_by))
+    save_work_item(removed_work_item(load_work_item(item_id), reason, now(), superseded_by, line))
 
 
 def amend_work_item(

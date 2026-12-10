@@ -10,6 +10,7 @@ from datetime import datetime
 from typing import assert_never
 
 from flowgraph.criterion import said
+from flowgraph.knowledge import KnowledgeLine
 from flowgraph.relation import RelationError
 from flowgraph.task import (
     BlockedTask,
@@ -84,9 +85,16 @@ def _why(reason: str, by: Successor) -> str:
 
 
 def _gone(
-    item: OpenWorkItem, reason: str, on: datetime, superseded_by: WorkItemId | None
+    item: OpenWorkItem,
+    reason: str,
+    on: datetime,
+    superseded_by: WorkItemId | None,
+    line: KnowledgeLine | None,
 ) -> RemovedWorkItem:
-    """The open work item removed, its reason and what supersedes it checked before its Tasks."""
+    """The open work item removed, its reason and what supersedes it checked before its Tasks.
+
+    The line, when given, is kept after the knowledge of the item.
+    """
     kept = _reason_kept(reason, superseded_by)
     by = _superseded_by_kept(item.id, superseded_by)
     match item:
@@ -107,7 +115,7 @@ def _gone(
         tasks,
         item.parent,
         item.complexity,
-        item.knowledge,
+        item.knowledge if line is None else (*item.knowledge, line),
         item.relations,
         by,
         item.about,
@@ -117,7 +125,11 @@ def _gone(
 
 
 def removed_work_item(
-    item: WorkItemState, reason: str, on: datetime, superseded_by: WorkItemId | None = None
+    item: WorkItemState,
+    reason: str,
+    on: datetime,
+    superseded_by: WorkItemId | None = None,
+    line: KnowledgeLine | None = None,
 ) -> RemovedWorkItem:
     """The work item in Backlog or InProgress removed on that time, kept to the second.
 
@@ -126,13 +138,14 @@ def removed_work_item(
     each other Task is removed at that time for its reason, or as superseded by the work item
     named when the reason is blank. It may name the work item that supersedes it, and its reason
     may then be blank. The reason and what supersedes it are checked before any Task is moved.
+    The line given, the reason kept as a decision, is appended after the knowledge it had.
     Raises EmptyPartError when the reason is blank with none named, CompletedAlreadyError when
     it is completed, RemovedAlreadyError when it is removed and RelationError when it names
     itself.
     """
     match item:
         case WorkItem() | StartedWorkItem() | BlockedWorkItem():
-            return _gone(item, reason, on, superseded_by)
+            return _gone(item, reason, on, superseded_by, line)
         case CompletedWorkItem() | RemovedWorkItem():
             raise work_item_refusal(Move.REMOVE, item)
         case _ as unreachable:

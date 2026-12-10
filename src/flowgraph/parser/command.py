@@ -72,9 +72,8 @@ def _written(
 ) -> Written | None:
     """Make the write the arguments name on the store; None when they name a view or no command.
 
-    The configuration says whether a complete needs its commit; the directory fgraph runs in,
-    cwd, is where the paths a note governs are taken from. Raises the refusal of the write;
-    nothing is saved then.
+    The configuration says whether a complete needs its commit; cwd, where fgraph runs, is where
+    the paths a note governs are taken from. Raises the refusal of the write; nothing is saved.
     """
     match args.command:
         case "add" if args.kind == "task":
@@ -158,7 +157,8 @@ def _written(
         case "hand":
             return hand_item(args.id, args.agent, store)
         case "remove":
-            return remove_named(args.id, args.reason, store, now, args.superseded_by)
+            ask = (about_asked(args.about, store) or (), governs_asked(args.governs, cwd, open_git))
+            return remove_named(args.id, args.reason, store, now, args.superseded_by, *ask)
         case "note" if args.progress is not None:
             asked = (args.about, args.governs, args.mark, args.supersedes)
             return note_progress(args.id, args.progress, store, now, *asked)

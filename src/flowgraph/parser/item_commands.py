@@ -22,11 +22,12 @@ EVERY = 5
 ANSWERS = ("yes", "no")
 
 
-def _add_decision(command: argparse.ArgumentParser) -> None:
-    """Add the options of the decision a Spike is completed or landed with."""
+def _add_decision(command: argparse.ArgumentParser, spike: bool = True) -> None:
+    """Add the options of the decision of a Spike, or of the line a removal keeps."""
     add = command.add_argument
-    add("--decision", metavar="TEXT", help="what answers the hypothesis, of a Spike")
-    add("--answer", choices=ANSWERS, help="the yes or no of the hypothesis, of a Spike")
+    if spike:
+        add("--decision", metavar="TEXT", help="what answers the hypothesis, of a Spike")
+        add("--answer", choices=ANSWERS, help="the yes or no of the hypothesis, of a Spike")
     add("--about", action="append", metavar="TERM", help="a term the decision is about")
     add("--governs", action="append", metavar="PATH", help="a file the decision governs")
 
@@ -126,6 +127,7 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
         metavar="ID",
         help="the work item that supersedes it, in place of the reason or beside it",
     )
+    _add_decision(remove, spike=False)
     note = note_command(commands)
     verify = new_command(
         commands, "verify", "keep the answer of the closing of a completed Story, Bug or Upkeep"

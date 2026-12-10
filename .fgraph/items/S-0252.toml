@@ -1,5 +1,5 @@
 id = "S-0252"
-state = "started"
+state = "completed"
 title = "Raise the forms fgraph add story takes for the Then of a Story from one state or rules to cases too"
 description = "The second variant, beside the rules of S-0251, under the file key cases. Exactly one of --then, --rule and --case is given. How one option carries an input and an output is settled at the draft: the tools of fgraph mcp emit one --name=value per list item (src/flowgraph/mcp/adds.py:99-122, read by sonnet-criterionforms). Every other command run on a Story stated in cases exits 0, with [WARN] not implemented yet: WHAT where it does not yet read them. Governed by B-0143#2 (src/flowgraph/status/show.py)."
 parent = "F-0049"
@@ -12,6 +12,8 @@ about = [
 complexity = "medium"
 created = 2026-12-10 07:52:17+00:00
 started = 2026-12-10 19:38:08+00:00
+completed = 2026-12-10 20:25:49+00:00
+commit = "3cfb0295"
 depends_on = [
     "S-0251",
 ]

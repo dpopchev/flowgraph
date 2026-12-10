@@ -32,6 +32,15 @@ check = "uv run pytest -q tests/status/test_show_task_text.py"
 expected_output = "fgraph show T-0001 of a Task whose description holds three lines prints lines 2 and 3 at 19 spaces (2 + 17); its other rows and --format json are unchanged; tests/status/test_show_task_text.py passes"
 created = 2026-12-10 08:04:54+00:00
 
+[[tasks]]
+id = "T-1394"
+state = "backlog"
+title = "Align the later lines of the description of a Feature in fgraph brief -> under the column of the first value"
+description = "Changes src/flowgraph/brief/text.py: in _feature the description is field_line(\"description\", feature.description), imported from src/flowgraph/status/field.py, in place of the f-string, when there is one. Adds tests/brief/test_feature_description.py (pytestmark view): the later lines of a Feature description sit at column 15 in the brief; a description of one line is shown as before. tests/brief/test_text.py still passes."
+check = "uv run pytest -q tests/brief/test_feature_description.py"
+expected_output = "fgraph brief of a Story under a Feature whose description is \"d1\\nd2\" prints \"  description  d1\" then \"d2\" at 15 spaces; a description of one line prints as before; tests/brief/test_feature_description.py passes"
+created = 2026-12-10 08:05:03+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "Decided by the coordinator on 2026-12-10 from the draft of drafter haiku-b0144, on the word of the developer to pick B-0144 (routine judgment calls, open to the developer): field_line moves from src/flowgraph/status/show.py to a new src/flowgraph/status/field.py with a keyword indent, since show.py imports show_task.py and the reverse import would cycle; fgraph show T-nnnn (task_text of show_task.py), which prints its description at column 0 the same way, is in B-0144 as a Task row of fgraph show. The steps were run by the drafter on fgraph 0.46.0 (b72b765a) and showed the defect in fgraph show S-0001, fgraph brief S-0001 and fgraph show T-0001; the written steps failed on add feature without --criterion and were amended. Not checked, left out: a progress note of several lines, the knowledge lines of fgraph show."

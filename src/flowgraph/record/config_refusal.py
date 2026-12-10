@@ -53,6 +53,7 @@ _PATHS = "paths separated by commas"
 _TAKES_BY_KEY = {
     "archive.board": _PATH,
     "development.test_paths": _PATHS,
+    "development.shared_paths": _PATHS,
     "development.branch_max": "a whole number of days of 1 or more, as 1d",
     "delivery.bump": "a command line that holds {version}",
     **TAKES,

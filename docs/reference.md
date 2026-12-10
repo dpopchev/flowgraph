@@ -1756,6 +1756,7 @@ fgraph config show
 # development.branch_max = none
 # development.approver = "agent"
 # development.test_paths = "tests/"
+# development.shared_paths = "README.md, docs/"
 # development.lint = none
 # delivery.push = false
 # delivery.tag = "none"
@@ -1834,6 +1835,7 @@ fgraph config show
 # development.branch_max = none
 # development.approver = "agent"
 # development.test_paths = "tests/"
+# development.shared_paths = "README.md, docs/"
 # development.lint = none
 # delivery.push = false
 # delivery.tag = "none"
@@ -1864,6 +1866,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `development.branch_max` | a whole number of days as `1d`                           | `fgraph config set development.branch_max 1d`     |
 | `development.approver` | `agent` or `developer`                                     | `fgraph config set development.approver developer` |
 | `development.test_paths` | paths of the tests, separated by commas                  | `fgraph config set development.test_paths "tests/, spec/"` |
+| `development.shared_paths` | paths two started work items may both name, separated by commas | `fgraph config set development.shared_paths "README.md, docs/"` |
 | `development.lint`     | a command line, run by a completion with the files of the Task appended | `fgraph config set development.lint "ruff check"` |
 | `delivery.push`        | `true` or `false`                                          | `fgraph config set delivery.push true`            |
 | `delivery.tag`         | `feature-close`, `close` or `none`                         | `fgraph config set delivery.tag close`            |

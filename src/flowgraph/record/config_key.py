@@ -30,6 +30,9 @@ DEVELOPMENT_APPROVER = "development.approver"
 # The key that names the paths of the tests, as a refusal names it.
 DEVELOPMENT_TEST_PATHS = "development.test_paths"
 
+# The key that names the paths two work items may both name, as a refusal names it.
+DEVELOPMENT_SHARED_PATHS = "development.shared_paths"
+
 # The key of the command a completion runs on the files of its Task, as a refusal names it.
 DEVELOPMENT_LINT = "development.lint"
 

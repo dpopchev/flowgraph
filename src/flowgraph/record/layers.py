@@ -174,6 +174,7 @@ class Development:
     branch_max: BranchMax = field(default=NO_MAX, kw_only=True)
     approver: Approver = field(default=Approver.AGENT, kw_only=True)
     test_paths: tuple[str, ...] = field(default=("tests/",), kw_only=True)
+    shared_paths: tuple[str, ...] = field(default=("README.md", "docs/"), kw_only=True)
     lint: str | None = field(default=None, kw_only=True)
 
 

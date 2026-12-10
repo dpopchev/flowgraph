@@ -69,6 +69,15 @@ since = 2026-12-10 09:55:14+00:00
 reason = "make check failed on pyright at the T-1397 commit: view.py _feature_parts sorted({row.realizes ...} - {None}) is typed set[int | None]. Fixed in the worktree (places = {row.realizes ... and row.realizes}; sorted(places)); make check then exits 0 (8395 passed). T-1399 does not name src/flowgraph/graph/view.py, so mcp__fgraph__commit refuses it. Needed: name src/flowgraph/graph/view.py in T-1399 (or a fix commit); docs edits are done and uncommitted."
 waiting_on = "coordinator"
 
+[[tasks]]
+id = "T-1424"
+state = "backlog"
+title = "Cut the pyright errors in src/flowgraph/graph/view.py left by T-1397 from one to none -> the realized places of _feature_parts typed int"
+description = "It changes src/flowgraph/graph/view.py alone. Filed by the coordinator on 2026-12-10 under F-0050#4: T-1397 was completed at c8900520 on its pytest check while sorted({row.realizes ...} - {None}) is typed set[int | None], which make check fails on pyright; a closed Task's output is changed by a new Task, so the fix lane sonnet-s0265 wrote, uncommitted in the worktree, is committed here and not under T-1399. Another sighting of B-0127#4. Worked before T-1399 is unblocked."
+check = "bash -c 'uv run pyright src/flowgraph/graph/view.py'"
+expected_output = "In src/flowgraph/graph/view.py, _feature_parts builds the places of the realized criteria as a set of int (the rows whose realizes is set), sorted, so pyright reports no error on the file; the graph prints the same bytes as at c8900520"
+created = 2026-12-10 09:55:42+00:00
+
 [[knowledge]]
 kind = "deviation"
 text = "T-1397 names tests/functional/test_bucket_names.py too, added by the coordinator on 2026-12-10 under F-0050#4 after lane sonnet-s0265 blocked it: the test pins the bucket of every node of a record that holds a Story with --realizes 1, and the new criterion node F-0001:1 (bucket null) is one more entry. The check and the expected output are unchanged."

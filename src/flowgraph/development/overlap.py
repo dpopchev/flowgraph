@@ -8,14 +8,11 @@ file when it holds a slash, is no URL and does not end in a slash (a folder name
 B-0087), or is a name with an extension.
 """
 
-from collections.abc import Iterable
-from pathlib import PurePosixPath
-
-from flowgraph.development.named_files import OUT_OF_BOUNDS, path_words
 from flowgraph.item.commands import BACKLOG, ItemIdError, parse_item_id
 from flowgraph.store.store import KINDS, Store
-from flowgraph.task import TaskId, TaskRow
-from flowgraph.work_item import IN_PROGRESS, WorkItemId, WorkItemRow, work_item_id_text
+from flowgraph.task import TaskId
+from flowgraph.work_item import WorkItemId, work_item_id_text
+from flowgraph.work_item.overlap import shared_files
 
 # The refusal of a start of a work item whose Tasks name a file a started work item names.
 HELD = (
@@ -27,52 +24,10 @@ FEATURE_HELD = (
     "{feature} cannot start: its work item {item} names {file}, which the Tasks of {other},"
     " started, name too: land {other} first"
 )
-_COMPLETED = "completed"
 
 
 class FilesHeldError(Exception):
     """A start of a work item whose Tasks name a file a started one names."""
-
-
-def _is_file(word: str, shared: tuple[str, ...]) -> bool:
-    """Whether the word names a file outside the shared paths, as the module docstring reads it."""
-    if word.endswith("/") or word.startswith(shared):
-        return False
-    return ("/" in word and "://" not in word) or bool(PurePosixPath(word).suffix)
-
-
-def _files(tasks: Iterable[TaskRow], shared: tuple[str, ...]) -> frozenset[str]:
-    """The files outside the shared paths that the brief of the Tasks not completed names."""
-    texts = (
-        text.partition(OUT_OF_BOUNDS)[0]
-        for task in tasks
-        if task.state != _COMPLETED
-        for text in (task.title, task.expected_output, task.description)
-    )
-    words = frozenset().union(*(path_words(text) for text in texts))
-    return frozenset(word for word in words if _is_file(word, shared))
-
-
-def _meeting(mine: frozenset[str], theirs: Iterable[str]) -> list[str]:
-    """The files both name, sorted."""
-    return sorted(mine & frozenset(theirs))
-
-
-def shared_files(
-    rows: Iterable[WorkItemRow], item: WorkItemRow, shared: tuple[str, ...]
-) -> list[tuple[str, str]]:
-    """Each file the Tasks of the item name outside the shared paths, with the started row id.
-
-    The rows are those of every kind; only a started or blocked one other than the item counts,
-    by the Tasks it has not completed. The pairs are in the order of the rows, then of the files.
-    """
-    mine = _files(item.tasks, shared)
-    return [
-        (file, row.id)
-        for row in rows
-        if row.id != item.id and row.state in IN_PROGRESS
-        for file in _meeting(mine, _files(row.tasks, shared))
-    ]
 
 
 def check_feature_files_free(

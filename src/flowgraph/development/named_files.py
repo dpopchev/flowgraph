@@ -6,7 +6,6 @@ is read up to the words Out of bounds: alone, so a file put out of bounds after 
 (B-0053).
 """
 
-import re
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -17,6 +16,7 @@ from flowgraph.record import Config
 from flowgraph.store.store import Store
 from flowgraph.task import StartedTask, TaskIdError, TaskNotFoundError, parse_task_id, task_id_text
 from flowgraph.work_item import BlockedWorkItem
+from flowgraph.work_item.paths import OUT_OF_BOUNDS, path_words
 
 # The refusal of a completion at a commit that changed a file the brief does not name.
 NOT_NAMED = "{id} cannot complete: the commit {sha} changed what its brief does not name: {files}"
@@ -24,25 +24,6 @@ NOT_NAMED = "{id} cannot complete: the commit {sha} changed what its brief does 
 
 class FilesNotNamedError(ValueError):
     """A completion at a commit that changed a file its brief does not name; lists each file."""
-
-
-# The words that end what a text names: a text is read up to the first of them, alone (B-0053).
-OUT_OF_BOUNDS = "Out of bounds:"
-_OPENING = "([{<\"'`"
-_CLOSING = ")]}>\"'`,;:.!?"
-_LINE_OR_TEST = re.compile(r":(?=[0-9:])")
-
-
-def path_words(text: str) -> frozenset[str]:
-    """The words of the text that may name a path, cleaned of the punctuation around them.
-
-    The brackets and quotes at the start of a word and the punctuation at its end are stripped,
-    one leading ./ is dropped, and a line number or a test name after a colon is cut, so
-    src/a.py:12 and src/a.py::test_x are read as src/a.py.
-    """
-    words = (word.lstrip(_OPENING).rstrip(_CLOSING) for word in text.split())
-    cleaned = (_LINE_OR_TEST.split(word.removeprefix("./"), maxsplit=1)[0] for word in words)
-    return frozenset(word for word in cleaned if word)
 
 
 def files_not_named(changed: Iterable[str], brief: Iterable[str]) -> list[str]:

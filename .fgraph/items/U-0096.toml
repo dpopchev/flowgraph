@@ -41,3 +41,12 @@ description = "It changes src/flowgraph/status/show.py alone: the dict of the st
 check = "bash -c \"! grep -q '\\\"hypothesis\\\"' src/flowgraph/status/show.py\""
 expected_output = "In src/flowgraph/status/show.py the parts fgraph show prints are read from criterion_stated, each named as today with a space in place of the underscore (seen on), in the order they print today; the line that prints each part that says something stays as it is"
 created = 2026-12-10 08:00:11+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "Tasks filed by the coordinator on 2026-12-10 on the word of the developer (widen and file; do not start anything here), from the draft of drafter sonnet-u0096 on main at b72b765a, shown to the developer first: T-1389 (a guard), T-1390 and T-1391. Not started. Reading of the Then shown with the draft: the one place is src/flowgraph/work_item/views.py, read by src/flowgraph/status/show.py, src/flowgraph/status/show_document.py and src/flowgraph/brief/document.py; the ten fields of the view stay, so a new form of F-0049 still changes those fields, criterion_stated and the two paths that fill the view (src/flowgraph/work_item/projection.py:133 and src/flowgraph/work_item/detail_file.py:69). The developer was offered to widen U-0096 to the fields and did not take it up. Checked by the coordinator: the checkout clean on main and the clone of the draft gone; one claim of the draft is wrong and changes no Task, the text of fgraph brief does print the criterion, being the text of fgraph show (src/flowgraph/brief/text.py:58). Not run by the draft: make check on its sample edit, and T-1389, which it did not write; its suite run gave 8368 passed."
+noted = 2026-12-10 08:00:49+00:00
+about = [
+    "criterion",
+    "brief",
+]

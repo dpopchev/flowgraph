@@ -49,6 +49,11 @@ def plain(tmp_path: Path) -> Path:
     return tmp_path
 
 
+def red_fails(command: str, directory: Path) -> int:
+    """The red runner of the test: its check fails before any work, so a start warns of none."""
+    return 1
+
+
 def run_fake(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
     """Run the command in cwd on its files and the fake git of the repository."""
     out: list[str] = []
@@ -61,6 +66,7 @@ def run_fake(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
         err.append,
         open_store=open_files,
         now=at(START),
+        run_red=red_fails,
         open_git=repo.open_git,
         load_config=read_config,
     )

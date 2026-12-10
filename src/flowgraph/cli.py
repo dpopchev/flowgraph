@@ -17,6 +17,7 @@ from flowgraph.development.branch_age import aged
 from flowgraph.development.commit import OpenGit, open_git
 from flowgraph.development.config_git import record_named
 from flowgraph.development.scope import scope_in, within, worktree_of_item
+from flowgraph.development.task_started import passing_warning
 from flowgraph.development.worktrees import (
     across_worktrees,
     held_elsewhere,
@@ -229,6 +230,9 @@ def run(
                 return 0
             if args.command == "add":
                 said = replace(said, warning=said.warning + add_warnings(args, config, said.out))
+            if args.command == "start":
+                warned = passing_warning(said.out, store, path, open_git, cwd, config, run_red)
+                said = replace(said, warning=said.warning + warned)
             write(said.out)
             if said.warning:
                 write_error(said.warning)

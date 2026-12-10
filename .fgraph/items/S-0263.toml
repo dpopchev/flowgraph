@@ -15,6 +15,9 @@ started = 2026-12-10 12:04:52+00:00
 completed = 2026-12-10 12:18:43+00:00
 agent = "haiku-s0263"
 commit = "dc828c48"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-10 12:18:45+00:00 },
+]
 
 [criterion]
 given = "A record tracked by git that holds terms and knowledge lines added over several weeks, where fgraph flow prints the work items completed per week and their cycle time alone"

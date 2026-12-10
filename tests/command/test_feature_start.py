@@ -264,11 +264,11 @@ REFUSED = [
         "F-0001 cannot start: S-0001 has no Task to start with",
     ),
     (
-        [story(1), story(2, tasks=0)],
+        [story(1, tasks=0), story(2)],
         FEATURE,
         DEVELOPED,
         NoTaskError,
-        "F-0001 cannot start: S-0002 has no Task to start with",
+        "F-0001 cannot start: S-0001 has no Task to start with",
     ),
     (
         [story(1, complexity="low"), story(2)],
@@ -287,11 +287,11 @@ REFUSED = [
         "set it with fgraph amend S-0001 --complexity low, medium or high",
     ),
     (
-        [story(1), story(2, tasks=0)],
+        [story(1, tasks=0, complexity="low"), story(2, complexity="low")],
         FEATURE,
         DRIVEN_BY_AN_AGENT,
         NoTaskError,
-        "F-0001 cannot start: S-0002 has no Task to start with",
+        "F-0001 cannot start: S-0001 has no Task to start with",
     ),
     ([story(1)], STARTED, UNLIMITED, StartedAlreadyError, "F-0001 is started already"),
     ([story(1)], COMPLETED, UNLIMITED, CompletedAlreadyError, "F-0001 is completed already"),
@@ -452,10 +452,10 @@ def test_a_feature_planned_whole_passes_with_a_complexity() -> None:
 
 
 @pytest.mark.parametrize("complexity", [True, False], ids=["complexity", "no-complexity"])
-def test_a_second_story_with_no_task_is_refused_planned_naming_it(complexity: bool) -> None:
-    items = [story(1, complexity="low"), story(2, tasks=0, complexity="low")]
+def test_a_first_story_with_no_task_is_refused_planned_naming_it(complexity: bool) -> None:
+    items = [story(1, tasks=0, complexity="low"), story(2, complexity="low")]
     with pytest.raises(
-        NoTaskError, match=r"^F-0001 cannot start: S-0002 has no Task to start with$"
+        NoTaskError, match=r"^F-0001 cannot start: S-0001 has no Task to start with$"
     ):
         check_planned(F1, store(items), complexity=complexity)
 
@@ -475,20 +475,18 @@ def test_the_same_record_planned_passes_with_no_complexity_asked() -> None:
     assert check_planned(F1, store(items), complexity=False) is None
 
 
-def test_a_first_story_with_no_complexity_and_a_second_with_no_task_planned_names_the_task() -> (
+def test_a_first_story_with_no_complexity_and_a_second_with_no_task_planned_names_the_rating() -> (
     None
 ):
     items = [story(1), story(2, tasks=0)]
-    with pytest.raises(
-        NoTaskError, match=r"^F-0001 cannot start: S-0002 has no Task to start with$"
-    ):
+    with pytest.raises(NoComplexityError, match=r"^F-0001 cannot start: S-0001 has no complexity"):
         check_planned(F1, store(items), complexity=True)
 
 
 def test_the_work_item_planned_named_is_the_first_in_the_queue_order() -> None:
     items = [
         story(1, complexity="low"),
-        story(2, tasks=0, complexity="low"),
+        story(2, complexity="low"),
         story(3, tasks=0, complexity="low"),
     ]
     with pytest.raises(

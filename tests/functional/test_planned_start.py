@@ -95,10 +95,10 @@ class TestStatusAsJson:
     def document(self, checkout: Path, repo: FakeGit) -> dict[str, Any]:
         return json.loads(fgraph(["status", "--format", "json"], checkout, repo).out)
 
-    def test_can_start_lists_the_planned_work_item_and_the_planned_feature(
+    def test_can_start_lists_the_planned_work_item_and_the_planned_features(
         self, document: dict[str, Any]
     ) -> None:
-        assert document["can_start"] == ["S-0002", "F-0003"]
+        assert document["can_start"] == ["S-0002", "F-0002", "F-0003"]
 
     def test_next_to_start_is_the_planned_work_item(self, document: dict[str, Any]) -> None:
         assert document["next_to_start"] == "S-0002"
@@ -109,7 +109,6 @@ class TestStatusAsJson:
     [
         ("S-0001", "fgraph: error: S-0001 has no Task to start with"),
         ("F-0001", "fgraph: error: F-0001 has no work item in Backlog to start with"),
-        ("F-0002", "fgraph: error: F-0002 cannot start: S-0004 has no Task to start with"),
     ],
 )
 def test_a_start_refused_exits_with_two_and_names_what_it_lacks(
@@ -119,7 +118,7 @@ def test_a_start_refused_exits_with_two_and_names_what_it_lacks(
     assert (refused.status, refused.err.splitlines()[-1]) == (2, message)
 
 
-@pytest.mark.parametrize("item", ["S-0002", "F-0003"])
+@pytest.mark.parametrize("item", ["S-0002", "F-0002", "F-0003"])
 def test_a_start_of_one_planned_whole_exits_with_zero(
     checkout: Path, item: str, repo: FakeGit
 ) -> None:

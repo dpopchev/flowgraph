@@ -25,8 +25,9 @@ def goal_output(features: Sequence[str], hours: str, store: Store, development: 
     GoalHoursError for hours that are no whole number of 1 or more, FeatureIdError for an id
     that is none or named twice, FeatureNotFoundError for a Feature that is none, and
     EmptyGoalError when one holds no work item in Backlog; it raises NoTaskError or
-    NoComplexityError, in the words of the start of the Feature, when a work item of it in
-    Backlog holds no Task or no complexity, the first in start order named; nothing is written.
+    NoComplexityError, in the words of the start of the Feature, when its first work item in
+    Backlog holds no Task or a work item of it holds no complexity, the first in start order
+    named; nothing is written.
     """
     check_driven_by_agent(development)
     bound = make_hours(hours)
@@ -46,7 +47,10 @@ def _check_named_once(ids: Sequence[FeatureId]) -> None:
 
 
 def _items_of(feature_id: FeatureId, store: Store) -> list[WorkItemId]:
-    """The work items of the Feature in Backlog in start order, once it is checked planned."""
+    """The work items of the Feature in Backlog in start order, once checked planned.
+
+    Tasks on the first alone, a complexity on every one.
+    """
     store.features.load_feature(feature_id)
     in_backlog = backlog_as_added(rows_under(feature_id, store))
     start_order = queued(store.load_queue(), in_backlog)

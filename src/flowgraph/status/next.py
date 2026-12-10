@@ -5,7 +5,8 @@ the order of its queue, kept in one place for every view that lists it. It follo
 `flowgraph.status.waits`, which sets what each line waits for. The limit is a sum type mapped
 from the configuration here, since `flowgraph.development` imports this package and may not
 be imported by it. With the development driven by an agent, a work item is planned only once
-it holds a complexity beside its Task; the limit carries the driver.
+it holds a complexity beside its Task, a Feature's first work item alone needing a Task; the
+limit carries the driver.
 """
 
 from collections.abc import Collection, Iterable, Sequence
@@ -116,16 +117,16 @@ def _asked(item: WorkItemRow, driver: Driver) -> bool:
 def _planned(line: Line, driver: Driver) -> bool:
     """True when the line is planned: a work item holds a Task and what the driver asks.
 
-    A Feature's work items in Backlog each do.
+    A Feature's first work item in Backlog, in the start order its work items are held in, holds
+    a Task; each one in Backlog holds what the driver asks.
     """
     match line:
         case WorkItemRow():
             return bool(line.tasks) and _asked(line, driver)
         case FeatureRow():
-            return all(
-                item.tasks and _asked(item, driver)
-                for item in line.work_items
-                if item.state == BACKLOG
+            in_backlog = [item for item in line.work_items if item.state == BACKLOG]
+            return all(_asked(item, driver) for item in in_backlog) and all(
+                item.tasks for item in in_backlog[:1]
             )
         case _ as unreachable:
             assert_never(unreachable)

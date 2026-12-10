@@ -567,9 +567,10 @@ reads the record and writes nothing, and fgraph never sets the goal itself. The 
 `development.parallel` and the hours come from the record and the option; the rest
 is fixed text. `--hours N` bounds the goal, 8 by default. It is refused, exit 2, for
 a record whose `development.enabled` is off or whose `development.driver` is not
-`agent`, for a Feature with no work item in Backlog, for a Feature holding a work item in
-Backlog with no Task or no complexity, refused in the words of the start of the Feature (the
-Task line is `F-0001 cannot start: S-0002 has no Task to start with`), and for hours that are
+`agent`, for a Feature with no work item in Backlog, for a Feature whose first work item in
+Backlog has no Task or whose work item in Backlog has no complexity (a Feature needs Tasks on its
+first work item alone, and complexity on every one), refused in the words of the start of the
+Feature (the Task line is `F-0001 cannot start: S-0001 has no Task to start with`), and for hours that are
 not a whole number of 1 or more:
 
 ```sh
@@ -1055,8 +1056,8 @@ opens a quote and a question mark is special in a search by a regular expression
 are neither. The developer dropped the mark of a line that can start, the equals sign, on
 2026-11-24 (S-0152). With `parallel` left out every one that waits for nothing can start;
 with the development off the next to start alone, as before. With the development on a line can
-start only once planned: a work item holds a Task, and a Feature's work items in Backlog each
-hold one; with `development.driver` set to `agent` planned also means each
+start only once planned: a work item holds a Task, and a Feature needs Tasks on its first work item alone, the first of its
+Backlog in start order (a later one is refused at its own start for having none); with `development.driver` set to `agent` planned also means each
 work item holds a complexity, and with the driver a developer the Tasks alone
 decide; a line not planned reads `[]`, and with the
 development off the Tasks are not read. The cut Backlog of `fgraph status` and of a frame of `fgraph watch` is followed by three lines of their own, `... N more`, `M can start` and `next ID` (S-0202):
@@ -3505,9 +3506,9 @@ branch made:
   `F-0001 has no work item in Backlog to start with`;
 - when its first work item has no Task:
   `F-0001 cannot start: S-0001 has no Task to start with`;
-- with the development on, when a work item of it in Backlog has no Task, the
-  first in start order named:
-  `F-0001 cannot start: S-0002 has no Task to start with`;
+- with the development on, when its first work item in start order has no Task (a Feature
+  needs Tasks on its first work item alone; a later one with none is refused at its own
+  start): `F-0001 cannot start: S-0001 has no Task to start with`;
 - with `development.driver` set to `agent`, when a work item of it in Backlog
   has no complexity, the first in start order named:
   `F-0001 cannot start: S-0002 has no complexity to start with: set it with fgraph amend S-0002 --complexity low, medium or high`;

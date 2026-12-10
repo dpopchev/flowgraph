@@ -3,8 +3,9 @@
 A Feature is to its work items what a work item is to its Tasks: it starts with its first work
 item and not without one, a work item of it does not start before it or while it is blocked, and
 the work items of it started at once are limited by `development.parallel` alone. With the
-development on it starts only once planned: each work item of it in Backlog holds a Task, and
-a complexity too when an agent drives the development. Each
+development on it starts only once planned: its first work item in Backlog holds a Task, and
+each one a complexity when an agent drives the development; a later one with no Task is refused
+at its own start. Each
 runs on the store of a record, as the commands of a work item do (`flowgraph.item.commands`).
 """
 
@@ -83,8 +84,14 @@ def _first_lacking(
 
 
 def first_unplanned(feature: FeatureId, store: Store) -> WorkItemId | None:
-    """The work item in Backlog of the Feature that holds no Task and starts first; else None."""
-    return _first_lacking(feature, store, lambda row: not row.tasks)
+    """The first work item in Backlog of the Feature in start order if it holds no Task; else None.
+
+    A later work item with no Task is not named: its own start refuses it.
+    """
+    first = first_in_backlog(feature, store)
+    if first is None or rows_under(feature, store)[first].tasks:
+        return None
+    return first
 
 
 def first_without_complexity(feature: FeatureId, store: Store) -> WorkItemId | None:
@@ -93,10 +100,10 @@ def first_without_complexity(feature: FeatureId, store: Store) -> WorkItemId | N
 
 
 def check_planned(feature: FeatureId, store: Store, *, complexity: bool) -> None:
-    """Check that each work item in Backlog of the Feature is planned, and rated when asked.
+    """Check that the first work item in Backlog of the Feature holds a Task, and each one a rating.
 
-    Raises NoTaskError, then NoComplexityError when `complexity` is true, naming the first
-    such work item in start order.
+    Raises NoTaskError naming the first in start order when it has no Task, then
+    NoComplexityError when `complexity` is true, naming the first one in start order with none.
     """
     named = feature_id_text(feature)
     unplanned = first_unplanned(feature, store)

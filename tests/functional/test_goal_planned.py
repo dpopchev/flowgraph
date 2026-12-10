@@ -24,7 +24,7 @@ CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 DRIVEN_BY_AN_AGENT = '[development]\nenabled = true\ndriver = "agent"\n'
 DEVELOPMENT_ON = "[development]\nenabled = true\n"
 FEATURE = ["add", "feature", "a feature title", "--criterion", "a developer sees it"]
-NO_TASK_LINE = "fgraph: error: F-0001 cannot start: S-0002 has no Task to start with"
+NO_TASK_LINE = "fgraph: error: F-0001 cannot start: S-0001 has no Task to start with"
 NO_TASK_OF_S0003 = "fgraph: error: F-0001 cannot start: S-0003 has no Task to start with"
 NO_COMPLEXITY_LINE = (
     "fgraph: error: F-0001 cannot start: S-0002 has no complexity to start with: "
@@ -69,6 +69,13 @@ NO_TASK = [
     story("title 1", "low"),
     story("title 2", "medium"),
     story("title 3", "high"),
+    task("S-0002"),
+    task("S-0003"),
+]
+LATER_NO_TASK = [
+    story("title 1", "low"),
+    story("title 2", "medium"),
+    story("title 3", "high"),
     task("S-0001"),
 ]
 NO_COMPLEXITY = [
@@ -79,7 +86,7 @@ NO_COMPLEXITY = [
     task("S-0002"),
     task("S-0003"),
 ]
-MIXED = [story("title 1"), story("title 2", "low"), task("S-0001")]
+MIXED = [story("title 1"), story("title 2", "low"), task("S-0002")]
 PLANNED = [story("title 1", "low"), story("title 2", "medium"), task("S-0001"), task("S-0002")]
 
 
@@ -102,7 +109,7 @@ def checkout_with(config: str, commands: Sequence[Sequence[str]], repo: FakeGit)
 
 @pytest.fixture
 def no_task(repo: FakeGit) -> Path:
-    """Driven by an agent: S-0002 and S-0003 hold no Task."""
+    """Driven by an agent: S-0001, the first in start order, holds no Task."""
     return checkout_with(DRIVEN_BY_AN_AGENT, NO_TASK, repo)
 
 
@@ -114,7 +121,7 @@ def no_complexity(repo: FakeGit) -> Path:
 
 @pytest.fixture
 def mixed(repo: FakeGit) -> Path:
-    """Driven by an agent: S-0001 lacks a complexity and S-0002 a Task."""
+    """Driven by an agent: S-0001 lacks a complexity and a Task."""
     return checkout_with(DRIVEN_BY_AN_AGENT, MIXED, repo)
 
 
@@ -125,8 +132,14 @@ def planned(repo: FakeGit) -> Path:
 
 
 @pytest.fixture
+def later_no_task(repo: FakeGit) -> Path:
+    """Driven by an agent: S-0001 holds a Task, S-0002 and S-0003 hold none, each a complexity."""
+    return checkout_with(DRIVEN_BY_AN_AGENT, LATER_NO_TASK, repo)
+
+
+@pytest.fixture
 def developer_no_task(repo: FakeGit) -> Path:
-    """Developer-driven: the driver is left out and S-0002 holds no Task."""
+    """Developer-driven: the driver is left out and S-0001 holds no Task."""
     return checkout_with(DEVELOPMENT_ON, NO_TASK, repo)
 
 
@@ -136,6 +149,11 @@ class TestGoalOfAPlannedFeature:
 
     def test_a_planned_feature_is_worded_as_before(self, planned: Path, repo: FakeGit) -> None:
         assert goal(planned, repo, "F-0001").out.startswith(GOAL_START)
+
+    def test_a_later_work_item_with_no_task_exits_with_zero(
+        self, later_no_task: Path, repo: FakeGit
+    ) -> None:
+        assert goal(later_no_task, repo, "F-0001").status == 0
 
 
 class TestGoalOfAFeatureNotPlanned:
@@ -156,11 +174,11 @@ class TestGoalOfAFeatureNotPlanned:
         refused = goal(mixed, repo, "F-0001")
         assert (refused.status, refused.err.splitlines()[-1]) == (2, NO_TASK_LINE)
 
-    def test_the_first_missing_task_in_the_queue_order_is_named(
-        self, no_task: Path, repo: FakeGit
+    def test_the_first_in_the_queue_order_with_no_task_is_named(
+        self, later_no_task: Path, repo: FakeGit
     ) -> None:
-        fgraph(["reorder", "S-0003", "--before", "S-0002"], no_task, repo)
-        refused = goal(no_task, repo, "F-0001")
+        fgraph(["reorder", "S-0003", "--before", "S-0001"], later_no_task, repo)
+        refused = goal(later_no_task, repo, "F-0001")
         assert (refused.status, refused.err.splitlines()[-1]) == (2, NO_TASK_OF_S0003)
 
     def test_the_last_error_line_is_the_one_of_the_start(

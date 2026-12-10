@@ -44,12 +44,13 @@ commit = "71fef340a12a185e7ad0769dd7435f387b674111"
 
 [[tasks]]
 id = "T-1422"
-state = "backlog"
+state = "started"
 title = "Print the path a gone governed path moved to in fgraph shortfall -> text and json name it beside the old path"
 description = "It changes src/flowgraph/shortfall/model.py (Finding gains moved_to: str | None = None), src/flowgraph/shortfall/paths.py (paths_gone and lines_path_gone take moved: Mapping[str, str] = {}), src/flowgraph/shortfall/document.py (the reader takes renamed by keyword with a default and reads it only when a gone path exists; _kind_text prints moved to NEW; the json key only when set), src/flowgraph/parser/views.py (passes the renamed step from open_git) and tests/functional/test_shortfall_moved.py (new: text and json, a chain, a deleted end, no git repository). After S-0267, which changes src/flowgraph/shortfall/model.py and src/flowgraph/shortfall/document.py. From the draft of haiku-s0268: this design was not run; a stub that changed every gone title failed 6 pins (tests/functional/test_shortfall_paths_gone.py, tests/shortfall/test_paths.py), which this design keeps by leaving the title the path. The check exited 4 on main."
 check = "bash -c 'uv run pytest -q tests/functional/test_shortfall_moved.py'"
 expected_output = "In the Given of S-0268, fgraph shortfall prints under standing-line-path-gone \"  S-0001#1  src/gone.py  moved to src/new.py\" for a path git moved, the path alone as today when git names no move or the end of the chain is gone, and the json of that finding holds moved_to only when set; outside a git work tree the output is as today"
 created = 2026-12-10 09:27:52+00:00
+started = 2026-12-10 12:22:25+00:00
 
 [[tasks]]
 id = "T-1423"

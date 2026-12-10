@@ -27,3 +27,16 @@ about = [
     "task",
     "check",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "In place of B-0135#1, decided by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter haiku-b0135: the sha is judged by the same brief fgraph commit reads (title, expected output and description, through path_words of src/flowgraph/development/named_files.py), not the description alone; since check_files_named already refuses a changed file the brief does not name, the new refusal is a commit that changes no file outside the record while the brief names a file: \"T-NNNN cannot complete: the commit SHA changes none of the files its brief names\", exit 2. A brief that names no file is not judged. One Task, its docs folded in; worked after B-0129 lands."
+noted = 2026-12-10 00:16:04+00:00
+mark = "standing"
+about = [
+    "task",
+    "check",
+]
+supersedes = [
+    "B-0135#1",
+]

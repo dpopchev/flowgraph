@@ -786,6 +786,13 @@ fgraph start --help
 #                 item; read with the development on
 ```
 
+`fgraph start T-nnnn` of a Task whose check already passes before any work starts it and
+says so on stderr, as a warning, the stdout line unchanged and the exit status 0:
+`fgraph: warning: T-0001 starts with its check already passing: make test exits 0 before any work, so fgraph complete refuses it unless it is a guard, when its commit changes no file under development.test_paths; if it is one, remove T-0001 and add it again with fgraph add task --guard`.
+The check runs once, silently, through the red runner before the start, in the worktree of the
+work item, else the folder of the command. A guard, a Task with no check and a Task whose check
+fails print no warning; the tool start of `fgraph mcp` gives the same warning on stderr.
+
 `fgraph --version` prints the version of the installed fgraph on one line, and
 exits 0; it needs no record either. It is the version of the wheel, the one
 `pyproject.toml` holds, which `fgraph release` bumps only where `delivery.bump` is set (see below):
@@ -2226,6 +2233,7 @@ no file of the Story leaves both to read it from the record of main:
 cd /src/project.worktrees/S-0001-raise-the-stories-fgraph
 fgraph start T-0001
 # started T-0001 of S-0001
+# fgraph: warning: T-0001 starts with its check already passing: make test exits 0 before any work, so fgraph complete refuses it unless it is a guard, when its commit changes no file under development.test_paths; if it is one, remove T-0001 and add it again with fgraph add task --guard
 
 cd /src/project
 fgraph status

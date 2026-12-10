@@ -32,13 +32,15 @@ commit = "edb9de2504e6feafe54237cadb270a14cb984ed2"
 
 [[tasks]]
 id = "T-1421"
-state = "started"
+state = "completed"
 title = "Write the git read of the renames in the history -> one log names each rename, the latest per old path, as a step of the work tree"
 description = "It changes src/flowgraph/development/rename_git.py (new), tests/development/commit/test_rename_git.py (new, real git in tmp_path, as test_touched_path.py does), src/flowgraph/development/work_tree.py (the field and its binding, as touched_path) and src/flowgraph/development/no_steps.py (the default). One git command per run of fgraph shortfall, never one per line; git's default rename threshold of 50% applies; the whole history of HEAD is read, since a line stores no commit. A file split in two is named as git pairs it (decided by the coordinator on 2026-12-10 from the draft of haiku-s0268: the path git says). No existing behavior changes. The check exited 4 on main."
 check = "bash -c 'uv run pytest -q tests/development/commit/test_rename_git.py'"
 expected_output = "src/flowgraph/development/rename_git.py defines renamed_paths(work_tree: Path) -> dict[str, str] from one git log --no-merges -M --diff-filter=R --name-status -z --format= HEAD, parsed as R score, old, new, the latest rename of each old path kept; a repository with no commit gives {}; the work tree gets a renamed step, bound in open_git of src/flowgraph/development/work_tree.py, with the default renames_nothing in src/flowgraph/development/no_steps.py returning {}"
 created = 2026-12-10 09:27:49+00:00
 started = 2026-12-10 12:20:30+00:00
+completed = 2026-12-10 12:22:22+00:00
+commit = "71fef340a12a185e7ad0769dd7435f387b674111"
 
 [[tasks]]
 id = "T-1422"

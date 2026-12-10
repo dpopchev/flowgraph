@@ -89,3 +89,14 @@ about = [
     "criterion",
     "form",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "No filed item gives the tools of fgraph mcp the test of a Bug: add_bug keeps requiring steps and amend takes no test, since S-0258 names add_story, add_upkeep and amend for rules and cases alone, and S-0260 changes no mcp file. Nothing breaks meanwhile: a Bug filed with a test through the CLI is read and shown. To be settled at the draft of S-0258, by widening it or filing an item. Also taken as a routine call at the draft of S-0260: amend does not move a Bug between steps and a test, it refuses the other part, unlike rules and cases, which --then turns back into one state. From the draft of sonnet-s0260 of 2026-12-10, noted by the coordinator."
+noted = 2026-12-10 21:01:07+00:00
+mark = "open"
+about = [
+    "criterion",
+    "form",
+    "mcp-server",
+]

@@ -93,6 +93,7 @@ def amendment_given(args: argparse.Namespace, amended: str | None, store: Store)
         steps=args.steps,
         seen_on=args.seen_on,
         hypothesis=args.hypothesis,
+        test=args.test,
         parent=None if args.parent is None else parent_asked(args.parent),
         depends_on=depends_asked(args.depends_on, amended, store),
         about=about_asked(args.about, store),

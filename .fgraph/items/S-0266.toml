@@ -12,6 +12,7 @@ about = [
 complexity = "medium"
 created = 2026-12-10 08:20:14+00:00
 started = 2026-12-10 10:04:24+00:00
+agent = "sonnet-s0266"
 
 [criterion]
 given = "A record that holds a term that is part of a second term, a standing line about the first that governs a file, a standing line about the second, a work item in Backlog about the first term and a started work item whose Task names the governed file, where fgraph about --through answers of a work item, of the ref of a line and of a file alone"

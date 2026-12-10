@@ -11,6 +11,9 @@ started = 2026-12-10 07:29:56+00:00
 completed = 2026-12-10 07:38:24+00:00
 agent = "sonnet-b0143"
 commit = "4e22c912"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-10 07:38:25+00:00 },
+]
 
 [criterion]
 observed = "fgraph show of a Bug whose steps hold more than one line prints the first line of steps after the label and every later line at column 0, so the lines cannot be told apart from the labels around them; the help of --steps of fgraph add bug and fgraph amend, and the description of steps in the tool add_bug, still read \"the steps that reproduce it\". From the inbox note 2026-12-10-myclaude-bug-steps-layout-and-help.md of the coordinator of ~/.claude (myclaude), written from the report and not run."

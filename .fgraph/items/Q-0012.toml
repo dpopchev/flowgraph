@@ -1,0 +1,14 @@
+id = "Q-0012"
+state = "backlog"
+title = "Settle whether rule is a term of the record, as one text of a Then stated in rules"
+description = "Proposed by lane opus-s0251 in the terms line of its hand-back of 2026-12-10, kept as an open finding on S-0251. The word rule is also used in the record for a standing line that rules a file (\"a decision that rules a file\") and in the docs for rules of fgraph; the Spike says whether the two meanings collide and, if yes, what the term is named."
+about = [
+    "criterion",
+    "form",
+]
+complexity = "low"
+created = 2026-12-10 19:38:28+00:00
+filed_during = "S-0251"
+
+[criterion]
+hypothesis = "If rule means one text of a Then stated in rules, a statement that holds after the When, of which a Story stated in rules holds two or more, then the code, the printed lines and the docs of S-0251 (src/flowgraph/criterion/rules.py, the rule N lines of fgraph show, docs/reference.md) use the word in that one meaning and in no other, and rule is added as a term part-of criterion. Yes or no?"

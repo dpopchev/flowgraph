@@ -11,6 +11,7 @@ from typing import assert_never
 
 from flowgraph.criterion import (
     Answer,
+    Cases,
     Commit,
     Defect,
     Hypothesis,
@@ -58,7 +59,7 @@ def verify_work_item(
 
 def _expected_of(item: CompletedWorkItem) -> str:
     """What the Bug a no files expects: the Then of a Story or an Upkeep, the rules of a Then
-    stated in rules, one a line, the expected of a Bug.
+    stated in rules or its cases as `input => output`, one a line, the expected of a Bug.
 
     Raises NotVerifiableError for a Spike, which takes no answer of a closing.
     """
@@ -67,6 +68,8 @@ def _expected_of(item: CompletedWorkItem) -> str:
             return item.criterion.then
         case Rules():
             return "\n".join(item.criterion.rules)
+        case Cases():
+            return "\n".join(f"{each.input} => {each.output}" for each in item.criterion.cases)
         case Defect() | Reproduced():
             return item.criterion.expected
         case Hypothesis() | Answer():

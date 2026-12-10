@@ -54,6 +54,15 @@ since = 2026-12-10 05:11:22+00:00
 reason = "make check passes (8305 passed) only with ruff fixes in 3 files of closed T-1378 that the brief of T-1379 does not name: src/flowgraph/parser/shortfall.py (import order, long help line), src/flowgraph/shortfall/document.py (import/blank-line format), tests/functional/test_shortfall_json.py (long line). commit refuses them; taking them back fails lint. Work left uncommitted in the worktree; the brief needs to name these three files (or a Task for the lint fix) so T-1379 can commit. Planned ceiling 18649 (18384 + 265: entry 264 + comma; array 18351 -> 18616)."
 waiting_on = "coordinator"
 
+[[tasks]]
+id = "T-1383"
+state = "backlog"
+title = "Fix the lint of the files T-1378 committed -> ruff check and ruff format --check pass on them"
+description = "Changes src/flowgraph/parser/shortfall.py (import order, the help line over 100 columns), src/flowgraph/shortfall/document.py (import formatting), tests/functional/test_shortfall_json.py (a line over 100 columns). Lint fixes alone of the output of the closed T-1378, which completed on its pytest check while development.lint of this repository is unset (B-0127#3); found by lane sonnet-s0230 at make check before the commit of T-1379, whose brief does not name these files. Added by the coordinator on 2026-12-10."
+check = "uv run ruff check src/flowgraph/parser/shortfall.py src/flowgraph/shortfall/document.py tests/functional/test_shortfall_json.py && uv run ruff format --check src/flowgraph/parser/shortfall.py src/flowgraph/shortfall/document.py tests/functional/test_shortfall_json.py"
+expected_output = "ruff check and ruff format --check exit 0 on src/flowgraph/parser/shortfall.py, src/flowgraph/shortfall/document.py and tests/functional/test_shortfall_json.py (import order, import formatting, lines over 100 columns), with no change of behavior"
+created = 2026-12-10 05:12:33+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Unknowns of the inbox note 2026-12-07-claude-audit-vocabulary-and-knowledge.md, as its sender wrote them:  - its form: one command, or options of `status` and `knowledge`. Not decided. - whether `fgraph goal` and `fgraph start` refuse or warn on an item about no term, as `fgraph goal` refuses one without Tasks: not tested by the probe with the development on, and not decided. - a term used in the text of an item and not tagged: wanted only if cheap. Not decided. - two lines on one file: a program cannot judge that they disagree; listing the pairs may be all. Not decided. - the terms of the process (backlog, story, ...) that no item is about: whether the read leaves them out. Not decided. "

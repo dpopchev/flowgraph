@@ -11,8 +11,12 @@ def shortfall_command(commands: Commands) -> argparse.ArgumentParser:
     shortfall = new_command(
         commands,
         "shortfall",
-        "list where the record falls short of its vocabulary, by kind: the items about no term, "
-        "by bucket",
+        "list where the record falls short of its vocabulary, by kind: item-about-no-term, "
+        "term-nothing-is-about, standing-line-no-file-no-term, standing-line-path-gone",
+    )
+    shortfall.description = (
+        "List where the record falls short of its vocabulary, by kind: item-about-no-term, "
+        "term-nothing-is-about, standing-line-no-file-no-term or standing-line-path-gone."
     )
     shortfall.add_argument(
         "--format",

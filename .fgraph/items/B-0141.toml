@@ -19,14 +19,22 @@ seen_on = "branch wi/S-0246-raise-the-kinds-the at 86198a1f (fgraph 0.43.0 plus 
 
 [[tasks]]
 id = "T-1384"
-state = "backlog"
+state = "completed"
 title = "Name the four kinds of shortfall in the help of fgraph shortfall, the menu line of fgraph and the description of the tool shortfall -> each lists item-about-no-term, term-nothing-is-about, standing-line-no-file-no-term, standing-line-path-gone"
 description = "Changes src/flowgraph/parser/shortfall.py (the help string of the shortfall subcommand in the menu of fgraph --help, as \"list where the record falls short of its vocabulary, by kind: item-about-no-term, term-nothing-is-about, standing-line-no-file-no-term, standing-line-path-gone\", and a new description of the subparser that fgraph shortfall --help prints, naming the same four kinds), src/flowgraph/mcp/reads.py (the description of SHORTFALL as \"List shortfall by kind: item-about-no-term, term-nothing-is-about, standing-line-no-file-no-term, standing-line-path-gone\", 121 characters, no \"by bucket\": the ceiling allows 129), tests/parser/test_help.py (a test that every member of Kind appears in the menu line of shortfall and one that every member appears in the output of fgraph shortfall --help, with the import from flowgraph.shortfall.model import Kind), tests/mcp/reads/test_shortfall_tool.py (a test that every member of Kind appears in SHORTFALL.description, same import) and tests/mcp/tools/test_listed_size.py (only the stale comment of the characters of the entry of shortfall, 265 -> its new length; the ceiling is unchanged: drafter haiku-b0141 measured 18641 of 18649 after the change). Test and change are one Task: a test-only Task would fail its check at completion."
 check = "uv run pytest -q tests/parser/test_help.py tests/mcp/reads/test_shortfall_tool.py tests/mcp/tools/test_listed_size.py"
 expected_output = "fgraph shortfall --help prints a description naming the four kinds; the menu line of shortfall in fgraph --help names the four kinds; SHORTFALL.description names the four kinds and the tools/list answer stays under the ceiling of tests/mcp/tools/test_listed_size.py; new tests assert each against every member of Kind of src/flowgraph/shortfall/model.py"
 created = 2026-12-10 06:34:03+00:00
+started = 2026-12-10 06:35:58+00:00
+completed = 2026-12-10 06:36:19+00:00
+commit = "98ece42841a0f2db1924b2cf8c69fecc744b3c97"
 
 [[knowledge]]
 kind = "decision"
 text = "Plan agreed by the developer on 2026-12-10 (pick subhelp), from the draft of drafter haiku-b0141: one Task, complexity low. The drafter found that fgraph shortfall --help prints no description and that \"the items about no term, by bucket\" is the menu line of fgraph --help; the criterion is kept as written and the Task gives the subparser a description naming the four kinds, besides the menu line and the tool description. The drafter's split into a guard Task of tests and a Task of wording is not filed: the guard's check would still fail at its completion. The tool description drops \"by bucket\" to stay under the ceiling of tests/mcp/tools/test_listed_size.py (18641 of 18649 measured in the clone)."
 noted = 2026-12-10 06:34:06+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Lane haiku-b0141 reported on 2026-12-10 that it edited the files of T-1384 (the red tests and the change) before fgraph start T-1384; the start was recorded before the commit and the complete (a2ba8f8a, 98ece428, d2225999). The order of the record is right, the order of the work was not: a lane's edits before its Task start. The break of a kind at a hyphen it also reported is filed as B-0142."
+noted = 2026-12-10 06:42:51+00:00

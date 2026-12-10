@@ -3,6 +3,7 @@
 import pytest
 
 from flowgraph.parser import build_command_line, command_path, help_asked
+from flowgraph.shortfall.model import Kind
 
 pytestmark = pytest.mark.view
 
@@ -142,3 +143,15 @@ def test_every_command_kind_under_add_and_action_under_config_has_its_help() -> 
             ("watch",),
         ]
     )
+
+
+@pytest.mark.parametrize("kind", list(Kind), ids=lambda kind: kind.value)
+def test_the_menu_line_of_shortfall_names_every_kind(kind: Kind) -> None:
+    menu = "".join(COMMAND_LINE.parser.format_help().split())
+    assert kind in menu
+
+
+@pytest.mark.parametrize("kind", list(Kind), ids=lambda kind: kind.value)
+def test_the_help_of_shortfall_names_every_kind(kind: Kind) -> None:
+    helped = "".join(COMMAND_LINE.commands["shortfall",].format_help().split())
+    assert kind in helped

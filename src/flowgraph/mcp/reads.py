@@ -149,8 +149,8 @@ CONTEXT = Tool(
 
 SHORTFALL = Tool(
     "shortfall",
-    "List where the record falls short of its vocabulary, by kind: the items about no term, "
-    "by bucket",
+    "List shortfall by kind: item-about-no-term, term-nothing-is-about, "
+    "standing-line-no-file-no-term, standing-line-path-gone",
     ToolArguments,
     _shortfall,
 )

@@ -3,12 +3,10 @@
 A chain of renames ends at the path no rename leaves; a cycle has no end and moves nothing.
 """
 
-from collections.abc import Mapping
-
-from flowgraph.shortfall.paths import Exists
+from collections.abc import Callable, Mapping
 
 
-def moved_to(renames: Mapping[str, str], path: str, exists: Exists) -> str | None:
+def moved_to(renames: Mapping[str, str], path: str, exists: Callable[[str], bool]) -> str | None:
     """The end of the chain of renames from the path, when the disk holds it and it is not the path.
 
     A chain that comes back to a path it passed is a cycle and gives None.

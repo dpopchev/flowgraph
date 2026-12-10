@@ -38,6 +38,9 @@ class ShortfallFormatError(ValueError):
 
 type Reader = Callable[[Store, Exists, Listing], list[Finding]]
 
+# The renames of the history of HEAD, old path to new, read only when a governed path is gone.
+type Renamed = Callable[[], dict[str, str]]
+
 
 def _items(store: Store) -> list[Finding]:
     """The items about no term, read from the graph of the record."""
@@ -57,6 +60,12 @@ def _docs_no_line(store: Store, exists: Exists, listing: Listing) -> list[Findin
     )
 
 
+def _path_gone(store: Store, exists: Exists, renamed: Renamed) -> list[Finding]:
+    """The gone governed paths with their moved paths; the renames are read when one is gone."""
+    found = lines_path_gone(store, exists)
+    return lines_path_gone(store, exists, renamed()) if found else found
+
+
 # The registry: the reader of each kind; a kind is added with one member of Kind and one entry.
 READERS: Mapping[Kind, Reader] = {
     Kind.ITEM_ABOUT_NO_TERM: _record_only(_items),
@@ -68,8 +77,26 @@ READERS: Mapping[Kind, Reader] = {
 
 
 def _finding_text(finding: Finding, indent: str) -> str:
-    """One finding on one line: its subject, then its title when it has one."""
-    return f"{indent}{finding.subject}" + (f"  {finding.title}" if finding.title else "")
+    """One finding on one line: its subject, its title when it has one, the path it moved to."""
+    text = f"{indent}{finding.subject}" + (f"  {finding.title}" if finding.title else "")
+    return text + (f"  moved to {finding.moved_to}" if finding.moved_to else "")
+
+
+def _as_json(finding: Finding) -> dict[str, object]:
+    """One finding as its JSON object; moved_to is named only when git moved the path."""
+    document = asdict(finding)
+    if finding.moved_to is None:
+        del document["moved_to"]
+    return document
+
+
+def _read(
+    kind: Kind, store: Store, exists: Exists, listing: Listing, renamed: Renamed | None
+) -> list[Finding]:
+    """The findings of one kind; the path kind is given the renames when the caller holds them."""
+    if kind is Kind.STANDING_LINE_PATH_GONE and renamed is not None:
+        return _path_gone(store, exists, renamed)
+    return READERS[kind](store, exists, listing)
 
 
 def _kind_text(kind: Kind, found: list[Finding]) -> str:
@@ -85,18 +112,22 @@ def _kind_text(kind: Kind, found: list[Finding]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def shortfall_text(store: Store, exists: Exists, listing: Listing) -> str:
+def shortfall_text(
+    store: Store, exists: Exists, listing: Listing, renamed: Renamed | None = None
+) -> str:
     """The kinds of the registry in order, each with its findings, as text."""
-    return "".join(_kind_text(kind, READERS[kind](store, exists, listing)) for kind in Kind)
+    return "".join(_kind_text(kind, _read(kind, store, exists, listing, renamed)) for kind in Kind)
 
 
-def shortfall_json(store: Store, exists: Exists, listing: Listing) -> str:
+def shortfall_json(
+    store: Store, exists: Exists, listing: Listing, renamed: Renamed | None = None
+) -> str:
     """The kinds of the registry in order, each with its findings, as one JSON document."""
     document = {
         "kinds": [
             {
                 "kind": str(kind),
-                "found": [asdict(each) for each in READERS[kind](store, exists, listing)],
+                "found": [_as_json(each) for each in _read(kind, store, exists, listing, renamed)],
             }
             for kind in Kind
         ]
@@ -104,18 +135,24 @@ def shortfall_json(store: Store, exists: Exists, listing: Listing) -> str:
     return json.dumps(document, indent=2, sort_keys=True) + "\n"
 
 
-def shortfall_output(format_: str, store: Store, exists: Exists, listing: Listing) -> str:
+def shortfall_output(
+    format_: str,
+    store: Store,
+    exists: Exists,
+    listing: Listing,
+    renamed: Renamed | None = None,
+) -> str:
     """What fgraph shortfall prints in that format; the format is chosen before the record is read.
 
     The check of the disk is asked only by the kinds that read paths, the listing of the docs only
-    by the kind that reads them. Raises ShortfallFormatError naming the word and the two formats
-    when it is neither.
+    by the kind that reads them; the renames, when given, are asked only when a path is gone.
+    Raises ShortfallFormatError naming the word and the two formats when it is neither.
     """
     match format_:
         case ShortfallFormat.TEXT:
-            return shortfall_text(store, exists, listing)
+            return shortfall_text(store, exists, listing, renamed)
         case ShortfallFormat.JSON:
-            return shortfall_json(store, exists, listing)
+            return shortfall_json(store, exists, listing, renamed)
     raise ShortfallFormatError(
         f"--format {format_!r} is not {ShortfallFormat.TEXT} or {ShortfallFormat.JSON}, "
         "the two formats of shortfall"

@@ -1,5 +1,5 @@
 id = "B-0144"
-state = "started"
+state = "completed"
 title = "Cut the values of several lines that the Task rows of fgraph show and the Feature block of fgraph brief print at column 0 from every one seen to none"
 about = [
     "bug",
@@ -7,7 +7,9 @@ about = [
 complexity = "low"
 created = 2026-12-10 07:29:37+00:00
 started = 2026-12-10 08:05:08+00:00
+completed = 2026-12-10 08:26:45+00:00
 agent = "haiku-b0144"
+commit = "831140a9"
 filed_during = "B-0143"
 
 [criterion]

@@ -476,6 +476,11 @@ fgraph complete T-0001 --commit 3e9ae5c
 # fgraph: error: T-0001 cannot commit: its brief does not name other.txt -- nothing is committed; take each back or have the brief name it
 ```
 
+A `fgraph complete` at a sha whose brief names a file is refused, exit 2, when the commit
+changes none of the files its brief names: a sha of an older commit or of the record alone, as
+`T-0001 cannot complete: the commit SHA changes none of the files its brief names` (B-0135); a
+brief that names no file is not judged.
+
 A commit made in the worktree of a work item also reads the checkout of main: each file changed
 and not committed there, never a path git ignores and never a file of the record, is named by
 one warning line on the error output, exit 0, the commit made as before. Under the trunk the

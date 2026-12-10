@@ -18,6 +18,7 @@ from flowgraph.development.commit_held import check_commit_held
 from flowgraph.development.driver import check_complexity
 from flowgraph.development.limits import check_agent_limit, check_started_limit
 from flowgraph.development.named_files import check_files_named
+from flowgraph.development.named_sha import check_sha_names_task
 from flowgraph.development.on_main import check_complete_on_main, check_start_on_main
 from flowgraph.development.overlap import check_files_free
 from flowgraph.development.parallel import check_parallel
@@ -47,7 +48,8 @@ def check_command(
     """Raise the refusal of the command when one of the checks before its write fails.
 
     A complete refuses a commit the repository does not hold, then a commit of a Task that changed
-    a file its brief does not name (S-0142), before the check of its Task runs; then the check
+    a file its brief does not name (S-0142), or that changes none of the files its brief names
+    (B-0135), before the check of its Task runs; then the check
     is run once more at the parent of the first work commit of the Task, its test files taken from
     the commit given, silently through run_red,
     and a RedFirst check that exits 0 there is refused (B-0047); last, development.lint is run on
@@ -67,6 +69,7 @@ def check_command(
         check_complete_on_main(args.id, record, open_git)
         check_commit_held(args.id, args.commit, record, open_git, config)
         check_files_named(args.id, args.commit, store, record, open_git, config)
+        check_sha_names_task(args.id, args.commit, store, record, open_git, config)
         check_task_run(args.id, store, record, open_git, cwd, run_check)
         check_task_red(args.id, args.commit, store, record, open_git, config, cwd, run_red)
         check_task_lint(args.id, args.commit, store, record, open_git, config, cwd)

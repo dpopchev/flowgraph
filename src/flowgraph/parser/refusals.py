@@ -31,6 +31,7 @@ from flowgraph.development.commit_task import CommitTaskError
 from flowgraph.development.driver import NoComplexityError
 from flowgraph.development.limits import LimitError
 from flowgraph.development.named_files import FilesNotNamedError
+from flowgraph.development.named_sha import NoNamedFileError
 from flowgraph.development.overlap import FilesHeldError
 from flowgraph.development.parallel import ParallelError
 from flowgraph.development.release import ReleaseError
@@ -137,6 +138,7 @@ REFUSED = (
     GuardError,
     TaskCheckError,
     FilesNotNamedError,
+    NoNamedFileError,
     NotOnMainError,
     BranchExistsError,
     ParallelError,

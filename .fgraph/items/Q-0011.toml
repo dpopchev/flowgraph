@@ -29,7 +29,7 @@ reason = "A guard started before its progress note cannot complete at the commit
 
 [[tasks]]
 id = "T-1448"
-state = "started"
+state = "completed"
 title = "Write the progress note of Q-0011 with its proposed answer, decision and probe run -> the note kept on the Spike"
 description = "Changes no file of the repository: a guard, in place of the removed T-1436, whose progress note was written by lane haiku-q0011 at de8c8ab9; the Task is completed at that commit."
 check = "bash -c 'uv run fgraph show Q-0011 --format json | jq -e \".progress[] | select(.text | startswith(\\\"Proposed answer: \\\"))\"'"
@@ -37,6 +37,8 @@ guard = true
 expected_output = "A note of kind progress on Q-0011 that opens with the proposed answer, yes or no, and holds each reader of a term today with the direction it reads and its file:line, the probe in a throwaway record with a term related is-a and part-of with its output, and the proposed direction with what changes if it is taken"
 created = 2026-12-10 16:20:30+00:00
 started = 2026-12-10 16:20:40+00:00
+completed = 2026-12-10 16:22:34+00:00
+commit = "de8c8ab9"
 
 [[knowledge]]
 kind = "deviation"

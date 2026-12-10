@@ -44,12 +44,13 @@ commit = "36c0d940055bd528579ee7d7a599b8a0db93b126"
 
 [[tasks]]
 id = "T-1407"
-state = "backlog"
+state = "started"
 title = "Name the fifth kind of fgraph shortfall in the reference -> docs/reference.md lists the five kinds"
 description = "It changes docs/reference.md alone; docs/domain-model.md (lines 1105, 1378) and docs/agents.md (line 46) name fgraph shortfall without its kinds, README.md not at all (draft of haiku-s0267). T-1399 of S-0265 and T-1404 of S-0266 change the same file. The check exited 1 on main."
 check = "bash -c \"grep -q 'doc-no-standing-line' docs/reference.md\""
 expected_output = "The shortfall paragraph of docs/reference.md (lines 29 to 47) and its example (lines 49 to 52) name doc-no-standing-line as the fifth kind, with its meaning: the docs, README.md and docs/**/*.md, that no live standing line governs"
 created = 2026-12-10 09:10:00+00:00
+started = 2026-12-10 11:57:20+00:00
 
 [[knowledge]]
 kind = "decision"

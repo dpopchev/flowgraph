@@ -7,6 +7,9 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-09 16:13:23+00:00
+depends_on = [
+    "S-0250",
+]
 filed_during = "S-0229"
 
 [criterion]

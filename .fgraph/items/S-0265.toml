@@ -89,3 +89,11 @@ commit = "08c544fd8c86618c311b47829cf5396ca6284300"
 kind = "deviation"
 text = "T-1397 names tests/functional/test_bucket_names.py too, added by the coordinator on 2026-12-10 under F-0050#4 after lane sonnet-s0265 blocked it: the test pins the bucket of every node of a record that holds a Story with --realizes 1, and the new criterion node F-0001:1 (bucket null) is one more entry. The check and the expected output are unchanged."
 noted = 2026-12-10 09:32:23+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Seen once on 2026-12-10 at the landing of S-0265: the tool land of fgraph mcp merged S-0265 at 9d061b9d, then failed at the push; its message, cut at the start, ended \"and the repository exists. -- main is not pushed -- S-0265 is merged at 9d061b9d and not completed -- run fgraph land S-0265 again\". Minutes later git ls-remote origin answered (exit 0) with origin main an ancestor of main, and the second fgraph land S-0265 completed, pushed and installed. Read as a transient failure of the remote; filed again if it recurs."
+noted = 2026-12-10 10:04:52+00:00
+about = [
+    "landing",
+]

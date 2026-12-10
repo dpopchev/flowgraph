@@ -19,6 +19,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-10 10:04:26+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0265 on 2026-12-10 with the fgraph installed by the landing of S-0265 at 9d061b9d (make wheel install passed), in a throwaway record: term widget; F-0001 with two criteria; S-0001 --parent F-0001 --realizes 1; S-0001#1 standing decision about widget governing no file; S-0001#2 noted --supersedes S-0001#1. fgraph graph, exit 0, printed nodes F-0001, F-0001:1 (criterion), S-0001, S-0001#1 (line, bucket superseded), S-0001#2 (line), widget, and no F-0001:2; edges under S-0001->F-0001, realizes S-0001->F-0001:1, supersedes S-0001#2->S-0001#1, about S-0001#1->widget, noted on S-0001#1->S-0001 and S-0001#2->S-0001. A second run was byte-identical (cmp). The superseded line as a node is as decided in F-0050#4."
+on = 2026-12-10 10:06:24+00:00
+
 [criterion]
 given = "A record that holds a Story under a Feature, realizing its first criterion, with two lines noted on it: a standing decision about one term that governs no file, and a later line that supersedes an earlier one"
 when = "fgraph graph is run"

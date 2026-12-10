@@ -1,0 +1,22 @@
+id = "S-0258"
+state = "backlog"
+title = "Raise the tools of fgraph mcp that take a Then stated in rules or cases from none to three"
+description = "The arguments of the tools are written by hand, apart from the parser: src/flowgraph/mcp/adds.py:40-53 for add_story and add_upkeep, src/flowgraph/mcp/planning.py:21-45 for amend; each tool builds an argv and runs the command (read by sonnet-criterionforms). The size of the tools list is pinned under a ceiling by U-0094#1. Until this lands a work item stated in rules or cases is filed with the command, not with the tools."
+parent = "F-0049"
+realizes = 8
+about = [
+    "criterion",
+    "form",
+    "mcp-server",
+]
+complexity = "low"
+created = 2026-12-10 07:53:11+00:00
+depends_on = [
+    "S-0253",
+    "S-0257",
+]
+
+[criterion]
+given = "A record served by fgraph mcp, where the tools add_story, add_upkeep and amend take then alone for the Then"
+when = "The tool add_story is called with given, when and a list of rules, the tool add_upkeep with given, when and a list of cases, and the tool amend with a list of rules on a Story in Backlog, then the tool show on each"
+then = "Each call answers as the command of fgraph does, and the tool show holds the rules or the cases of each item as a list"

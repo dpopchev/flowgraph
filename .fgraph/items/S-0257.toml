@@ -28,3 +28,13 @@ description = "It changes src/flowgraph/parser/amend.py (--rule and --case in a 
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_amend_story_forms.py && uv run pytest -q -p no:cacheprovider tests/parser tests/work_item tests/functional/test_complete_spike.py tests/functional/test_complete_bug.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "fgraph amend ID --rule R1 --rule R2 and fgraph amend ID --case 'IN=>OUT' --case ... rewrite the Then of a Story in Backlog, its Given and When kept, and --then turns it back; fgraph show prints the form last given; --then with --rule or --case is refused with exit 2; --rule or --case on a Bug, a Spike or a Feature is refused naming the part; one rule or one case is refused; the refusal text \"given, when or then\" of the other forms is unchanged"
 created = 2026-12-10 20:40:37+00:00
+
+[[tasks]]
+id = "T-1466"
+state = "backlog"
+title = "Pin the amend of a started Story between forms with its deviation -> a functional test of the shared rewrite on started work"
+description = "A guard: it changes tests/functional/test_amend_started_forms.py alone (new); _amended_started and amended_work_item both call amended_criterion, so the first Task already serves started work and this Task pins it. Worked after the first Task."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_amend_started_forms.py'"
+guard = true
+expected_output = "tests/functional/test_amend_started_forms.py amends a started Story between one state, rules and cases with --deviation: the deviation line is kept, --rule or --case without one is refused as any started amend is, and the Given, the When and the Tasks stay; one assert per test, marked functional"
+created = 2026-12-10 20:41:10+00:00

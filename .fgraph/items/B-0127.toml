@@ -91,3 +91,12 @@ mark = "open"
 kind = "finding"
 text = "Seen again on 2026-12-10 on fgraph 0.46.0 by lane haiku-b0144: T-1392, T-1393 and T-1394 of B-0144 completed on their pytest checks (1b0134d5, 83b7c25d, a96e926a) while src/flowgraph/status/field.py, tests/status/test_show_task_rows.py, tests/status/test_show_task_text.py and tests/brief/test_feature_description.py failed ruff (E501, 5 docstring lines); make check met it first after the last Task was completed, and the lane blocked B-0144 waiting on the coordinator, who added a Task to carry the fix."
 noted = 2026-12-10 08:17:09+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Seen again on 2026-12-10 by lane sonnet-s0265: T-1397 of S-0265 was completed at c8900520 on its pytest check while src/flowgraph/graph/view.py, which it committed, fails pyright (sorted({row.realizes ...} - {None}) typed set[int | None]); make check met it first at the last Task, T-1399, whose commit then refused view.py as a file it does not name. Fixed by a new Task of S-0265."
+noted = 2026-12-10 09:55:44+00:00
+about = [
+    "task",
+    "check",
+]

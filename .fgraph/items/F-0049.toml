@@ -79,3 +79,13 @@ about = [
     "form",
     "feature",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The warnings S-0251 and S-0252 left name the wrong item that removes them: the no at fgraph verify of a Story stated in rules or cases says \"until S-0255\" (src/flowgraph/command/verify.py:40 and 43, docs/reference.md:2738 and 2750), where S-0256 builds that Bug, and the land text near docs/reference.md:2892 says \"until S-0256\", where S-0255 builds the run lines. Why it stays: each of S-0255 and S-0256 removes its warning and the words with it, so their drafts name these lines. Also seen by lane sonnet-s0252: a Story file holds its cases as an inline array (cases = [ { input, output } ]), written by tomli_w, while docs/domain-model.md names the shape [[criterion.cases]]; both read back alike. Noted by the coordinator on 2026-12-10 from the hand-back of lane sonnet-s0252."
+noted = 2026-12-10 20:24:05+00:00
+mark = "open"
+about = [
+    "criterion",
+    "form",
+]

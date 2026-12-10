@@ -1,6 +1,6 @@
 """A synthetic record of Story files for make bench, written through the store as commands write.
 
-Its four questions, three of fgraph about --through across several edges and fgraph graph,
+Its five questions, four of fgraph about --through across several edges and fgraph graph,
 are the argv that ask it.
 Nothing runs at import.
 """
@@ -26,12 +26,13 @@ TERMS = 20
 
 @dataclass(frozen=True)
 class Questions:
-    """The argv of the four questions: about --through three times, and graph, on a record."""
+    """The argv of the five questions: about --through four times, and graph, on a record."""
 
     waits: tuple[str, ...]
     touched: tuple[str, ...]
     rules: tuple[str, ...]
     graph: tuple[str, ...]
+    term: tuple[str, ...]
 
 
 def synthetic_record(
@@ -52,6 +53,7 @@ def synthetic_record(
         ("about", "S-0045#1", "--through"),
         ("about", "src/m40.py", "--through"),
         ("graph",),
+        ("about", "term01", "--through"),
     )
 
 
@@ -64,7 +66,7 @@ def _make_record(directory: Path) -> Path:
 
 def _save_terms(store: Store, now: datetime) -> None:
     """Save the twenty terms, each part of the next one."""
-    names = [f"t{k:02d}" for k in range(1, TERMS + 1)]
+    names = [f"term{k:02d}" for k in range(1, TERMS + 1)]
     for index, name in enumerate(names):
         term = make_term(name, f"a synthetic term {index + 1}", now)
         if index + 1 < TERMS:
@@ -110,7 +112,7 @@ def _line_of(number: int, now: datetime) -> KnowledgeLine:
         DECISION,
         f"rule {number}",
         now,
-        about=(f"t{(number // 5) % TERMS + 1:02d}",),
+        about=(f"term{(number // 5) % TERMS + 1:02d}",),
         governs=(f"src/m{number % CHAIN}.py",),
         supersedes=supersedes,
     )

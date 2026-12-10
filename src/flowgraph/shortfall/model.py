@@ -8,12 +8,13 @@ class Kind(StrEnum):
     """The kinds of shortfall of a record against its vocabulary; one reader each (document)."""
 
     ITEM_ABOUT_NO_TERM = "item-about-no-term"
+    TERM_NOTHING_IS_ABOUT = "term-nothing-is-about"
 
 
 @dataclass(frozen=True)
 class Finding:
-    """One thing a kind found: the id of its subject, its bucket and its title."""
+    """One thing a kind found: its subject, its bucket (None for a term) and its title."""
 
     subject: str
-    bucket: str
+    bucket: str | None
     title: str

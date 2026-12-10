@@ -18,8 +18,9 @@ def items_about_no_term(nodes: Iterable[Node], edges: Iterable[Edge]) -> list[Fi
     """The Features and work items of a listed bucket with no `about` edge, by bucket then id."""
     tagged = {start for kind, start, _ in edges if kind == "about"}
     found = [
-        Finding(str(node["id"]), str(node["bucket"]), str(node["title"]))
+        node
         for node in nodes
         if node["kind"] in ITEM_KINDS and node["id"] not in tagged and node["bucket"] in LISTED
     ]
-    return sorted(found, key=lambda each: (LISTED.index(each.bucket), each.subject))
+    ordered = sorted(found, key=lambda node: (LISTED.index(str(node["bucket"])), str(node["id"])))
+    return [Finding(str(node["id"]), str(node["bucket"]), str(node["title"])) for node in ordered]

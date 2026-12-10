@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "Q-0010"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0271 on main at 8ec0f44e in a throwaway repository with terms ledger and work-items and src/app/work_item/ and src/app/parser/: fgraph shortfall exit 0 printed term-no-module (1) ledger and package-no-term (1) parser; --format json exit 0 held term-no-module [ledger] and package-no-term [parser]; neither listed work-items nor work_item. Class CONFIRMS."
+on = 2026-12-10 16:55:49+00:00
+
 [criterion]
 given = "A repository on fgraph with a term that no module or package is named after, a term that matches a package by its name (after lowercase, a hyphen read as an underscore and one trailing s dropped), and a package named after no term"
 when = "fgraph shortfall is run, as text and with --format json"

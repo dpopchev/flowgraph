@@ -1,5 +1,5 @@
 id = "B-0136"
-state = "started"
+state = "completed"
 title = "Cut the terms of the process that fgraph add term adds to a record under a meaning of its own and fgraph remove then refuses to take back from every one to none"
 description = "Filed on 2026-12-09 on the word of the developer (all) from the second unknown of the inbox note 2026-12-07-claude-term-upkeep.md, kept whole on S-0229: it is no part of changing the meaning of a term. Not read: what meaning the term holds after the add, x or the one of the process. Its Tasks are written when it is ordered."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-09 16:13:23+00:00
 started = 2026-12-10 00:43:49+00:00
+completed = 2026-12-10 00:55:51+00:00
 agent = "haiku-b0136"
+commit = "2ddf530e"
 depends_on = [
     "S-0250",
 ]

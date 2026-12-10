@@ -1,0 +1,45 @@
+"""The document of shortfall: the format is chosen before the record is read."""
+
+import json
+from typing import cast
+
+import pytest
+
+from flowgraph.shortfall.document import (
+    READERS,
+    ShortfallFormatError,
+    shortfall_output,
+)
+from flowgraph.shortfall.model import Finding, Kind
+from flowgraph.store.store import Store
+
+pytestmark = pytest.mark.view
+
+STORE = cast(Store, object())  # never read: a reader is faked and the refusal comes first
+
+
+def test_the_json_holds_every_kind_of_the_registry_with_its_findings(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    found = [Finding("S-0001", "backlog", "a title")]
+    monkeypatch.setitem(READERS, Kind.ITEM_ABOUT_NO_TERM, lambda store: found)
+    assert json.loads(shortfall_output("json", STORE)) == {
+        "kinds": [
+            {
+                "kind": "item-about-no-term",
+                "found": [{"subject": "S-0001", "bucket": "backlog", "title": "a title"}],
+            }
+        ]
+    }
+
+
+def test_the_text_lists_a_kind_found_nothing_with_the_count_0(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setitem(READERS, Kind.ITEM_ABOUT_NO_TERM, lambda store: [])
+    assert shortfall_output("text", STORE) == "item-about-no-term (0)\n"
+
+
+def test_a_format_that_is_none_is_refused_naming_the_word_and_the_two_formats() -> None:
+    with pytest.raises(ShortfallFormatError, match="'xml' is not text or json"):
+        shortfall_output("xml", STORE)

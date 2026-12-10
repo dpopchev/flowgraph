@@ -4,13 +4,32 @@ A view: it reads the record as plain data and writes nothing. A kind with nothin
 its heading with the count 0, so every kind of the read shows.
 """
 
+import json
 from collections.abc import Callable, Mapping
+from dataclasses import asdict
+from enum import StrEnum
 from itertools import groupby
 
-from flowgraph.graph import nodes_and_edges
+from flowgraph.graph import FormatError, nodes_and_edges
 from flowgraph.shortfall.items import items_about_no_term
 from flowgraph.shortfall.model import Finding, Kind
 from flowgraph.store.store import Store
+
+
+
+class ShortfallFormat(StrEnum):
+    """The two formats of fgraph shortfall."""
+
+    TEXT = "text"
+    JSON = "json"
+
+
+class ShortfallFormatError(FormatError):
+    """A format of shortfall that is none there is.
+
+    A FormatError of the graph, which the command line already writes as a usage error.
+    """
+
 
 type Reader = Callable[[Store], list[Finding]]
 
@@ -35,6 +54,33 @@ def _kind_text(kind: Kind, found: list[Finding]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def shortfall_output(store: Store) -> str:
-    """What fgraph shortfall prints: every kind of the registry in order, each with its findings."""
+def shortfall_text(store: Store) -> str:
+    """The kinds of the registry in order, each with its findings, as text."""
     return "".join(_kind_text(kind, READERS[kind](store)) for kind in Kind)
+
+
+def shortfall_json(store: Store) -> str:
+    """The kinds of the registry in order, each with its findings, as one JSON document."""
+    document = {
+        "kinds": [
+            {"kind": str(kind), "found": [asdict(each) for each in READERS[kind](store)]}
+            for kind in Kind
+        ]
+    }
+    return json.dumps(document, indent=2, sort_keys=True) + "\n"
+
+
+def shortfall_output(format_: str, store: Store) -> str:
+    """What fgraph shortfall prints in that format; the format is chosen before the record is read.
+
+    Raises ShortfallFormatError naming the word and the two formats when it is neither.
+    """
+    match format_:
+        case ShortfallFormat.TEXT:
+            return shortfall_text(store)
+        case ShortfallFormat.JSON:
+            return shortfall_json(store)
+    raise ShortfallFormatError(
+        f"--format {format_!r} is not {ShortfallFormat.TEXT} or {ShortfallFormat.JSON}, "
+        "the two formats of shortfall"
+    )

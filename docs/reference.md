@@ -30,7 +30,10 @@ show` refuses it, with nothing on stdout.
 `item-about-no-term (2)`; the first kind lists the Features and work items about no term, never a
 Task, under their bucket (`backlog`, `in-progress`, `completed`; a removed item is left out), each
 as its id and its title. A kind that found nothing prints its heading with the count 0. It writes
-nothing and takes no lock (S-0230).
+nothing and takes no lock (S-0230). `--format json` prints the same findings as one JSON
+document, `{"kinds": [{"kind": "item-about-no-term", "found": [{"bucket": ..., "subject": ID,
+"title": ...}]}]}`, keys sorted, every kind present even with `found` empty; another format is
+refused, exit 2, naming the word and the formats `text` and `json`.
 
 ```sh
 fgraph shortfall            # item-about-no-term (1)

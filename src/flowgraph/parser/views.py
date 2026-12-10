@@ -96,7 +96,7 @@ def view_said(
                 context_output(args.budget, store, tops_of(config.status), start_limit_of(config))
             )
         case "shortfall":
-            return Said(shortfall_output(store))
+            return Said(shortfall_output(args.format, store))
         case "show":
             if "#" in args.id:
                 return Said(line_shown(args.id, store, args.format))

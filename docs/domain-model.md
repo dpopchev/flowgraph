@@ -3331,7 +3331,9 @@ and its merge tool.
   `--when` and `--then`, `--observed`, `--expected`, `--steps` and `--seen-on`, or
   `--hypothesis`. A part of another form is refused. A Story stated in rules
   keeps its rules, or its cases, under `--given` or `--when`, and `--then` turns it back
-  into one state. A Bug filed before, a
+  into one state; `--rule` or `--case`, once per rule or case, two or more,
+  rewrites it to rules or cases (S-0257), exactly one of the three given, and a Bug,
+  a Spike, a Feature or a Task is refused them naming the part. A Bug filed before, a
   `Defect`, is given `--steps` and `--seen-on` together, which make it a
   `Reproduced`; one alone is refused, `B-0001 was filed without steps and seen
   on: amend --steps and --seen-on together`, exit 2. A `Reproduced` takes any of

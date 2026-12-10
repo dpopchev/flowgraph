@@ -984,6 +984,35 @@ fgraph show S-0002
 # Tasks (0)
 ```
 
+`fgraph amend` rewrites the Then of a Story or an Upkeep in Backlog between its
+forms (S-0257): `--rule`, once per rule, or `--case 'INPUT=>OUTPUT'`, once per
+case, two or more, in place of the Then it had, and `--then` turns rules or
+cases back into one state. The Given and the When stay, and `fgraph show` prints
+the form last given. A started one takes them with `--deviation`, as any amend:
+
+```sh
+fgraph amend S-0002 --rule "the first rule" --rule "the second rule"
+# amended S-0002
+
+fgraph amend S-0002 --case "a=>b" --case "c=>d"
+# amended S-0002
+
+fgraph amend S-0002 --then "one state"
+# amended S-0002
+
+fgraph amend S-0002 --then T --rule R
+# fgraph amend: error: argument --rule: not allowed with argument --then
+
+fgraph amend S-0002 --rule R
+# fgraph: error: a Then stated in rules takes 2 rules or more, not 1
+
+fgraph amend B-0001 --rule R1 --rule R2
+# fgraph: error: B-0001 has no rules: it states what is observed and expected, its steps and what it was seen on
+```
+
+Each refusal exits 2 and amends nothing; a Bug, a Spike, a Feature or a Task is
+refused `--rule` and `--case` naming the part.
+
 fgraph prints the four buckets in kebab case -- backlog, in-progress, completed, removed -- in
 every text and every JSON document, the developer's decision of 2026-11-23 (S-0137); this
 README names them in its prose as before.

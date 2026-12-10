@@ -25,6 +25,15 @@ created = 2026-12-10 12:45:21+00:00
 removed = 2026-12-10 12:51:14+00:00
 reason = "Its check passes before any work, so fgraph complete would refuse it: it greps fgraph show Q-0010 for \"Proposed answer: \" and \"terms matched\", which the expected output of T-1427 itself holds (seen by lane sonnet-q0010 at 7fba379e, exit 0). A started Task's check is not amended, so the Task is filed again with a check that reads the progress notes alone. Removed on the word of the developer of 2026-12-10 (refile)."
 
+[[tasks]]
+id = "T-1428"
+state = "backlog"
+title = "Write the progress note of Q-0010 with its proposed answer, decision and probe run -> the note kept on the Spike"
+description = "It changes .fgraph/items/Q-0010.toml alone, through fgraph note Q-0010 --progress in the worktree; the note opens with the words Proposed answer, a colon and yes or no, and the Task is completed at the commit of that note. Its check reads the progress entries alone, never the text of a Task. The probe is a scratch script under local/scratch/q0010/ (ignored by .gitignore, so untracked; its run is copied into the note): it reads the terms from uv run fgraph terms and the modules from src/flowgraph/ (top-level .py files, each package, and package/name submodules; __init__.py and __pycache__ skipped), matches by normalised name (lowercase, hyphen to underscore, a trailing plural s dropped, a two-word term joined, a subpackage as the module of its term), and prints the two lists and both counts. In place of T-1427, removed on the word of the developer of 2026-12-10 (refile), whose check matched its own expected output."
+check = "bash -c 'uv run fgraph show Q-0010 --format json | jq -e \".progress[] | select(.text | startswith(\\\"Proposed answer: \\\"))\"'"
+expected_output = "A note of kind progress on Q-0010, written in the worktree of the Spike, that opens with the proposed answer, yes or no, and holds: the commit of main the probe ran on; the count of terms and of modules matched on the record of flowgraph, with the terms no module is named after and the modules named after no term; how a name is matched (a term of two words, a plural, a subpackage against a module); how many terms match only by another word, and whether a term holds such words, written when it is added; where fgraph would read the modules of a repository from, language-neutral, marked as a proposal; what fgraph shortfall would list; the Stories it files, or none; the probe command and its output"
+created = 2026-12-10 12:51:23+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Two parts of the decision of Q-0010 can only be proposed, not observed: where fgraph reads the modules of a repository from in a language-neutral way, since fgraph lists no module today, and whether a term holds other words for the same thing, since a term holds its meaning, is-a and part-of alone. The lane counts what such words would change and marks the source of modules as a proposal. From the draft of drafter sonnet-q0010 of 2026-12-10; open for the developer at the landing of the Spike."

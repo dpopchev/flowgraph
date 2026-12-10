@@ -22,6 +22,11 @@ depends_on = [
 ]
 filed_during = "S-0230"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0246 on 2026-12-10 on main at 8d968eb6 (installed fgraph rebuilt by the landing), in a throwaway git repository. Its live standing line S-0001#1 governs gone.txt, committed and then deleted. Its controls: S-0002, a live line on docs/live.md, which exists; and S-0003 on the deleted old.md, superseded by S-0004. fgraph shortfall exits 0 and prints \"standing-line-path-gone (1)\", then \"S-0001#1  gone.txt\"; the other three kinds print 0. fgraph shortfall --format json exits 0; standing-line-path-gone has found [{\"bucket\": null, \"subject\": \"S-0001#1\", \"title\": \"gone.txt\"}]. The tool shortfall, through fgraph mcp tools/call, answers the same JSON. None of the three runs lists a control. The git log, git status and sha256 of every file under .fgraph are the same before and after each run: it writes nothing. The read of S-0230 in the Given is the command fgraph shortfall itself, used by every run."
+on = 2026-12-10 06:16:14+00:00
+
 [criterion]
 given = "a record that holds a live standing line that governs a path no longer in the repository, and the read of S-0230"
 when = "the developer runs the read, as text or JSON, a command or a tool"

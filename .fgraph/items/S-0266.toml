@@ -57,7 +57,7 @@ commit = "dfa09b90a411741134d8884cdefa9b4ef4047347"
 
 [[tasks]]
 id = "T-1403"
-state = "blocked"
+state = "started"
 title = "Raise the questions make bench times to include term -> about t01 --through timed and held to the bound"
 description = "A guard, as T-1398: development.test_paths is tests/ and every file it changes but mk/python.mk is under it, so its check passes at the parent once those files are carried. After T-1398 of S-0265, which makes graph the fourth question. It changes tests/bench/synthetic.py (the term field; and the terms of the synthetic record renamed term01..term20 in _save_terms and the names of _line_of, so the argv is (\"about\", \"term01\", \"--through\"): where the expected output says t01, read term01), tests/bench/questions.py (NAMES, the tuple asked, the docstrings that count the questions), tests/bench/test_synthetic.py (test_the_questions_ask_the_three_edges, the count), tests/bench/test_graph_question.py (its four names become five), tests/bench/test_questions.py if it pins the count, and mk/python.mk (the comments that count the questions; BENCH_MEDIAN_MAX_MS 3393 kept unless the median printed is above it). From the draft of sonnet-s0266: the check exited 1 on main; make bench not run."
 check = "bash -c 'uv run python -m tests.bench.questions --files 50 --times 1 --bound-ms 600000 | grep -q \"^term \"'"
@@ -65,9 +65,6 @@ guard = true
 expected_output = "Questions of tests/bench/synthetic.py has a field term with argv (\"about\", \"t01\", \"--through\") (t01 heads the part-of chain of depth 20, the worst case of the walk), NAMES of tests/bench/questions.py lists \"term\" in step, and make bench, run by hand, prints a term median line and exits 0 within BENCH_MEDIAN_MAX_MS of mk/python.mk"
 created = 2026-12-10 09:08:49+00:00
 started = 2026-12-10 10:13:15+00:00
-since = 2026-12-10 10:13:49+00:00
-reason = "The argv about t01 --through fails with exit 2 (\"T-0001 is none of them\"): parse_shown_id reads the term name t01 as the Task id T-0001, so through_item (src/flowgraph/about/through.py, not named by T-1403) raises before the term branch, which sits only in the ItemIdError path. Fix: in through_item, test _is_term(item, store) before the id parse (or when the id is no WorkItemId), or have T-1403 name another term for the bench. The bench edits (tests/bench, mk/python.mk) are made and uncommitted."
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1404"

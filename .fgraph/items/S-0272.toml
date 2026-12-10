@@ -18,6 +18,11 @@ progress = [
 ]
 filed_during = "S-0252"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0272 on main at ff9e85b2 in a throwaway record (development on; F-0001 with S-0001 and S-0002, complexity low each, a Task on S-0001 alone): fgraph start F-0001 --agent a exit 0, \"started F-0001 with S-0001\" and its branch; fgraph start S-0002 --agent a exit 2, \"fgraph: error: S-0002 has no Task to start with\", the no-Task refusal and no other. Class CONFIRMS."
+on = 2026-12-10 18:41:57+00:00
+
 [criterion]
 given = "A record with the development on and a Feature whose first work item in order has its Tasks and a later work item has none"
 when = "fgraph start F-nnnn --agent NAME is run, and later fgraph start of the work item that has no Task"

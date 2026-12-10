@@ -1,5 +1,5 @@
 id = "B-0139"
-state = "started"
+state = "completed"
 title = "Cut the time fgraph about PATH takes on the record of flowgraph from over 100 seconds to under 10"
 about = [
     "record",
@@ -7,7 +7,9 @@ about = [
 complexity = "medium"
 created = 2026-12-09 22:04:14+00:00
 started = 2026-12-10 00:58:37+00:00
+completed = 2026-12-10 01:08:32+00:00
 agent = "sonnet-b0139"
+commit = "1aed371c"
 filed_during = "S-0233"
 
 [criterion]

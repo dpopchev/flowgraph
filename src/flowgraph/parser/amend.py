@@ -63,7 +63,11 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
     amend.add_argument("--then", metavar="STATE", help="the expected state")
     amend.add_argument("--observed", metavar="TEXT", help="what happens, of a Bug")
     amend.add_argument("--expected", metavar="TEXT", help="what we wish to see, of a Bug")
-    amend.add_argument("--steps", metavar="TEXT", help="the steps that reproduce it, of a Bug")
+    amend.add_argument(
+        "--steps",
+        metavar="TEXT",
+        help="the commands that reproduce it from an empty repository, of a Bug",
+    )
     amend.add_argument(
         "--seen-on",
         metavar="TEXT",

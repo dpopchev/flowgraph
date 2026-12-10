@@ -11,6 +11,15 @@ from flowgraph.upkeep import UpkeepDetail, UpkeepRow
 from flowgraph.work_item import ProgressRow
 
 
+def field_line(label: str, text: str, width: int = 13) -> str:
+    """The line of a field: its label padded to width, its text, each later line under the first.
+
+    A field of one line is the label and the text alone.
+    """
+    under = "\n" + " " * (2 + width)
+    return f"  {label:<{width}}{text.replace(chr(10), under)}\n"
+
+
 def _knowledge_lines(item: str, knowledge: Sequence[KnowledgeRow]) -> list[str]:
     """The knowledge lines of the item under their heading, each with its kind, date, ref, text.
 
@@ -72,7 +81,7 @@ def feature_text(detail: FeatureDetail, rows: Iterable[StoryRow | UpkeepRow], bu
     """
     listed = list(rows)
     committed = [f"  commit       {detail.commit}\n"] if detail.commit else []
-    described = [f"  description  {detail.description}\n"] if detail.description else []
+    described = [field_line("description", detail.description)] if detail.description else []
     reason = [f"  reason       {detail.reason}\n"] if detail.reason else []
     about = [f"  about        {', '.join(detail.about)}\n"] if detail.about else []
     waited = [f"  waiting on   {detail.waiting_on}\n"] if detail.waiting_on else []
@@ -141,7 +150,7 @@ def show_text(detail: StoryDetail | UpkeepDetail) -> str:
     superseded = [f"  superseded by {detail.superseded_by}\n"] if detail.superseded_by else []
     supersedes = ", ".join(detail.supersedes)
     supersede = [f"  supersedes   {supersedes}\n"] if supersedes else []
-    described = [f"  description  {detail.description}\n"] if detail.description else []
+    described = [field_line("description", detail.description)] if detail.description else []
     about = [f"  about        {', '.join(detail.about)}\n"] if detail.about else []
     rated = [f"  complexity   {detail.complexity}\n"] if detail.complexity else []
     stated = {
@@ -176,7 +185,7 @@ def show_text(detail: StoryDetail | UpkeepDetail) -> str:
         *described,
         *about,
         *rated,
-        *(f"  {part:<13}{text}\n" for part, text in stated.items() if text),
+        *(field_line(part, text) for part, text in stated.items() if text),
         f"Tasks ({len(detail.tasks)})\n",
     ]
     for task in detail.tasks:

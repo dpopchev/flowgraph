@@ -55,3 +55,12 @@ description = "It changes src/flowgraph/parser/amend.py (the option, and test in
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/parser/test_amend_bug_test.py && uv run pytest -q -p no:cacheprovider tests/parser tests/work_item && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "fgraph amend B-0001 --test ID on a Bug filed with a test prints amended B-0001 and rewrites it; --steps on that Bug exits 2 with \"B-0001 has no steps: ...\"; --test on a Bug of steps or another form exits 2 with \"B-0002 has no test: ...\"; a Bug is not moved between the two forms by amend"
 created = 2026-12-10 21:01:04+00:00
+
+[[tasks]]
+id = "T-1472"
+state = "backlog"
+title = "Describe the test of a Bug in the docs -> the reference and the domain model state the option, its refusals and its file key"
+description = "It changes docs/reference.md (near lines 3058-3096 and 4065) and docs/domain-model.md (near lines 924, 3276 and 3323-3337). Worked last. The check exits 1 on main."
+check = "bash -c \"grep -q -F -e '--steps TEXT | --test ID' docs/reference.md && grep -q -F -e 'FailingFile' docs/domain-model.md\""
+expected_output = "docs/reference.md names --steps TEXT | --test ID on add bug, the refusals, the amend of a test and the Bug a no files; docs/domain-model.md names the file key test and FailingFile"
+created = 2026-12-10 21:01:05+00:00

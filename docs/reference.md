@@ -924,6 +924,22 @@ fgraph add story "a title" --given G --when W --rule R --rule " "
 
 Each exits 2 and adds nothing. An Upkeep takes `--then` alone.
 
+`fgraph show` and `fgraph brief` print the Given, the When and each rule on a
+line of its own, a rule of several lines under the column of its first value;
+with `--format json` the `criterion` holds `rules` as a list of texts, `null`
+for every other form:
+
+```sh
+fgraph show S-0002
+# S-0002  Raise the forms of a Then from one to two
+#   bucket       backlog
+#   given        a record with no items
+#   when         a Story is added with its rules
+#   rule 1       fgraph show prints each rule on a line of its own
+#   rule 2       the JSON holds the rules as a list
+# Tasks (0)
+```
+
 fgraph prints the four buckets in kebab case -- backlog, in-progress, completed, removed -- in
 every text and every JSON document, the developer's decision of 2026-11-23 (S-0137); this
 README names them in its prose as before.

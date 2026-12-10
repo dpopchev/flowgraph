@@ -40,6 +40,7 @@ NONE: dict[str, str | None] = dict.fromkeys(
         "hypothesis",
         "decision",
         "answer",
+        "rules",
     )
 )
 STORY_PARTS = {**NONE, "given": "g1\ng2", "when": "w", "then": "t"}

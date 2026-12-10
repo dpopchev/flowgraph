@@ -152,6 +152,7 @@ def test_the_criterion_of_a_story_holds_its_given_when_then_and_null_for_the_res
         "given": "a",
         "hypothesis": None,
         "observed": None,
+        "rules": None,
         "seen_on": None,
         "steps": None,
         "then": "c",

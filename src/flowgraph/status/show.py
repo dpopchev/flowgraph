@@ -168,6 +168,7 @@ def show_text(detail: StoryDetail | UpkeepDetail) -> str:
         *about,
         *rated,
         *(field_line(part, text) for part, text in stated.items() if text),
+        *(field_line(f"rule {n}", rule) for n, rule in enumerate(detail.rules or [], start=1)),
         f"Tasks ({len(detail.tasks)})\n",
     ]
     for task in detail.tasks:

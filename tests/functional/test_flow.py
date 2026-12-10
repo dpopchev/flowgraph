@@ -6,6 +6,9 @@ minutes apart nine days before NOW, in the window `1 week ago`; `S-0001` is star
 before NOW and completed a day later (cycle 1d); `S-0002` is started four days before NOW and
 completed two hours later (cycle 2h), both in `this week`. One Story is left in Backlog and one
 is removed. So the windows hold 2, 1, 0, 0 and the cycles are 5m, 2h and 1d, the median 2h.
+Two terms are added, `alpha-term` this week and `beta-term` a week ago; a finding is noted on
+`S-0001` a week and two days ago, and a decision supersedes it two days ago. So the terms hold
+1, 1, 0, 0, the lines noted 1, 1, 0, 0 and the lines superseded 1, 0, 0, 0.
 """
 
 import json
@@ -53,6 +56,10 @@ def build(cwd: Path) -> None:
         *story(1, NOW - 6 * DAY, DAY),
         *story(2, NOW - 4 * DAY, timedelta(hours=2)),
         (NOW - 2 * DAY, ["remove", "S-0005", "--reason", "not wanted"]),
+        (NOW - 2 * DAY, ["add", "term", "alpha-term", "--means", "a word"]),
+        (NOW - 8 * DAY, ["add", "term", "beta-term", "--means", "another word"]),
+        (NOW - 9 * DAY, ["note", "S-0001", "--finding", "a finding"]),
+        (NOW - 2 * DAY, ["note", "S-0001", "--decision", "a decision", "--supersedes", "S-0001#1"]),
     ]
     for at, argv in steps:
         configured(argv, cwd, at)
@@ -106,6 +113,11 @@ def test_the_document_holds_the_same_numbers(cwd: Path) -> None:
             "longest": {"id": "S-0001", "seconds": 86400},
             "median_seconds": 7200,
         },
+        "knowledge": {
+            "noted": {"weeks": [1, 1, 0, 0]},
+            "superseded": {"weeks": [1, 0, 0, 0]},
+        },
+        "terms": {"weeks": [1, 1, 0, 0]},
         "throughput": {"weeks": [2, 1, 0, 0]},
     }
 

@@ -45,10 +45,12 @@ commit = "705419c091e0a7193c71cec70f22e20ae49561af"
 
 [[tasks]]
 id = "T-1413"
-state = "started"
+state = "completed"
 title = "Describe the first sentence of a standing line in the text of fgraph context in the docs -> docs/reference.md and docs/domain-model.md"
 description = "It changes docs/reference.md and docs/domain-model.md, which T-1399 of S-0265, T-1404 of S-0266 and T-1410 of S-0262 change in other passages. README.md needs no change. From the draft of sonnet-s0261; the check exited 1 on main."
 check = "bash -c 'grep -q \"first sentence\" docs/reference.md && grep -q \"first sentence\" docs/domain-model.md'"
 expected_output = "docs/reference.md (the paragraph of fgraph context near lines 2455-2475) and docs/domain-model.md (the bullet on fgraph context near lines 3134-3145) say that fgraph context prints of a standing line its first sentence, ended by a full stop before a capital letter or the end, cut to 200 characters with its three dots, and that no summary is stored"
 created = 2026-12-10 09:13:24+00:00
 started = 2026-12-10 11:38:53+00:00
+completed = 2026-12-10 11:42:25+00:00
+commit = "fdaf14e3862630efb6dfe399c43a1fb240326cf5"

@@ -1,0 +1,21 @@
+id = "S-0252"
+state = "backlog"
+title = "Raise the forms fgraph add story takes for the Then of a Story from one state or rules to cases too"
+description = "The second variant, beside the rules of S-0251, under the file key cases. Exactly one of --then, --rule and --case is given. How one option carries an input and an output is settled at the draft: the tools of fgraph mcp emit one --name=value per list item (src/flowgraph/mcp/adds.py:99-122, read by sonnet-criterionforms). Every other command run on a Story stated in cases exits 0, with [WARN] not implemented yet: WHAT where it does not yet read them. Governed by B-0143#2 (src/flowgraph/status/show.py)."
+parent = "F-0049"
+realizes = 2
+about = [
+    "criterion",
+    "form",
+    "story",
+]
+complexity = "medium"
+created = 2026-12-10 07:52:17+00:00
+depends_on = [
+    "S-0251",
+]
+
+[criterion]
+given = "A record where fgraph add story takes a Then stated as one state or as rules, and refuses one stated as cases"
+when = "fgraph add story TITLE --given G --when W with one --case per case is run, each case an input and its output, then fgraph show of the Story, as text and with --format json"
+then = "The Story is added, fgraph show prints each case on a line of its own as its input and its output, and the JSON holds the cases as a list of input and output"

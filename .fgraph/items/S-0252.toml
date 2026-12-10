@@ -64,3 +64,12 @@ description = "It changes src/flowgraph/brief/document.py, src/flowgraph/criteri
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_story_cases_warn.py && uv run pytest -q -p no:cacheprovider tests/functional tests/work_item tests/criterion tests/brief && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright'"
 expected_output = "On a Story of cases, fgraph brief, fgraph land, fgraph verify --no and fgraph amend each exit 0, print the WARN line naming the command, and change no file of the record"
 created = 2026-12-10 15:58:48+00:00
+
+[[tasks]]
+id = "T-1435"
+state = "backlog"
+title = "Say the cases in the docs -> docs/reference.md and docs/domain-model.md give the option, the file key and the JSON key"
+description = "It changes docs/reference.md and docs/domain-model.md. From the draft of sonnet-s0252; the check exited 1 on main."
+check = "bash -c \"grep -q -- '--case' docs/reference.md && grep -q '\\[\\[criterion.cases\\]\\]' docs/domain-model.md\""
+expected_output = "docs/reference.md names --case 'INPUT=>OUTPUT' beside --rule, the refusal of more than one form and the least number; docs/domain-model.md lists cases among the criterion keys of the JSON of show and brief and the file shape [[criterion.cases]]"
+created = 2026-12-10 15:58:53+00:00

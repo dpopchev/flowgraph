@@ -52,7 +52,7 @@ class TestARecordWithKnowledgeOnSeveralItemsAndACompletedSpike:
         self, listed: Outcome
     ) -> None:
         assert listed.out == (
-            "2026-01-05 UTC  decision  Q-0001  yes: one file per item (answer yes)\n"
+            "2026-01-05 UTC  decision  Q-0001#1  yes: one file per item (answer yes)  (standing)\n"
             "2026-01-04 UTC  decision  F-0001#1  ship in two steps\n"
             "2026-01-03 UTC  decision  S-0001#2  keep one store\n"
         )
@@ -63,7 +63,7 @@ def test_knowledge_without_a_kind_lists_every_line_of_every_kind_newest_first(
 ) -> None:
     assert on_day(["knowledge"], tmp_path, 7).out == (
         "2026-01-06 UTC  deviation  S-0001#3  a task was dropped\n"
-        "2026-01-05 UTC  decision  Q-0001  yes: one file per item (answer yes)\n"
+        "2026-01-05 UTC  decision  Q-0001#1  yes: one file per item (answer yes)  (standing)\n"
         "2026-01-04 UTC  decision  F-0001#1  ship in two steps\n"
         "2026-01-03 UTC  decision  S-0001#2  keep one store\n"
         "2026-01-02 UTC  finding  S-0001#1  the store is plain files\n"

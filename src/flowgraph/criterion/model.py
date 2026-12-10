@@ -62,10 +62,13 @@ class Decision:
     """What completes a Spike: the decision, and the yes or no of its hypothesis.
 
     The answer is NO_REPLY only when a decision is given without it, which a completion refuses.
+    It may be about terms and govern files, which its line keeps.
     """
 
     text: str
     answer: Replied
+    about: tuple[str, ...] = ()
+    governs: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -153,16 +156,24 @@ def make_hypothesis(question: str) -> Hypothesis:
     return Hypothesis(said("hypothesis", question))
 
 
-def make_decision(text: str | None, answer: Reply | None) -> Decision | None:
+def make_decision(
+    text: str | None,
+    answer: Reply | None,
+    about: tuple[str, ...] = (),
+    governs: tuple[str, ...] = (),
+) -> Decision | None:
     """The decision a completion is given, none when neither the text nor the answer is.
 
-    Raises DecisionError when an answer is given without its decision.
+    It is about the terms and governs the files given. Raises DecisionError when an answer, a
+    term or a file is given without its decision.
     """
     if text is None:
         if answer is not None:
             raise DecisionError("an answer is given beside its decision")
+        if about or governs:
+            raise DecisionError("a term or a file is given beside its decision")
         return None
-    return Decision(text, NO_REPLY if answer is None else answer)
+    return Decision(text, NO_REPLY if answer is None else answer, about, governs)
 
 
 def answered_before(question: str, decision: str) -> Answer:

@@ -12,6 +12,7 @@ about = [
 complexity = "medium"
 created = 2026-12-10 08:12:31+00:00
 started = 2026-12-10 10:50:44+00:00
+agent = "sonnet-s0262"
 
 [criterion]
 given = "A record with the development on that holds a started Spike, its Task completed, where the decision of a completed Spike is listed by fgraph knowledge with no ref, no term and no file"
@@ -20,30 +21,51 @@ then = "fgraph knowledge lists the decision with a ref of the Spike, the term an
 
 [[tasks]]
 id = "T-1408"
-state = "backlog"
+state = "completed"
 title = "Skip the read-time decision entry of fgraph knowledge for a Spike that holds its decision line -> no decision listed twice"
 description = "It changes src/flowgraph/across/knowledge_list.py (decision_entries, the guard on kind_name(DECISION)) and tests/across/test_decision_entries.py (a new case test_a_spike_holding_its_decision_line_keeps_no_entry_for_the_line; the old case unchanged). Decided by the coordinator on 2026-12-10 from the draft of drafter sonnet-s0262 at 4c41519f: the decisions of Spikes completed before S-0262 are not backfilled and keep the read-time entry with no ref, since a read-time ref ITEM#(n+1) would shift once the item is noted again. The check exited 5 (no test selected) on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider -n0 tests/across/test_decision_entries.py -k keeps_no_entry_for_the_line'"
 expected_output = "decision_entries(detail, completed) of src/flowgraph/across/knowledge_list.py returns [] when detail.knowledge holds a line of kind decision noted at completed, and still returns the entry, unchanged in shape (\"... (answer X)\"), for a Spike with no such line"
 created = 2026-12-10 09:11:33+00:00
+started = 2026-12-10 10:51:38+00:00
+completed = 2026-12-10 10:52:32+00:00
+commit = "ed0a0c89b04e11d6e71fc8c781ff9ff652486b9a"
 
 [[tasks]]
 id = "T-1409"
-state = "backlog"
+state = "completed"
 title = "Keep the decision of a Spike completed or landed as a standing knowledge line -> with a ref, and the terms and files of --about and --governs"
 description = "It changes src/flowgraph/criterion/model.py (Decision.about and Decision.governs, make_decision takes them), src/flowgraph/criterion/__init__.py (only for an export), src/flowgraph/work_item/moves.py (completed_work_item takes line=None and appends it to the knowledge of the completed item; never on read-back, src/flowgraph/work_item/primitives.py:227 calls it with the decision of the file), src/flowgraph/item/moves.py (complete_item builds the line with make_knowledge_line(DECISION, text, when, about, governs, STANDING)), src/flowgraph/parser/item_commands.py (--about and --governs on complete and land), src/flowgraph/parser/stated.py (decision_given checks them with about_asked and governs_asked, as fgraph note does), src/flowgraph/parser/command.py (the complete and land branches pass cwd, open_git and store), tests/functional/test_land_decision_line.py (new, marker functional), tests/work_item/test_completed_decision_line.py (new), and five tests that expect the ref Q-0001#1 and (standing) in place of Q-0001 with no ref: tests/functional/test_knowledge_command.py (test_knowledge_of_the_decisions_lists_every_one_newest_first_with_its_item, test_knowledge_without_a_kind_lists_every_line_of_every_kind_newest_first), tests/functional/test_knowledge_live.py (test_live_of_the_decision_kind_lists_the_spike_and_the_standing_line), tests/functional/test_knowledge_search.py (test_search_finds_the_decision_of_a_spike_with_its_answer, test_knowledge_without_a_search_lists_every_line_newest_first). Decided by the coordinator on 2026-12-10: every Spike completed from now on keeps its line, standing, as the title says every one landed so. From the draft of sonnet-s0262 at 4c41519f: the sample (this Task's code without the options, with the previous Task) failed exactly those five, 8378 passed; a first sample that appended the line inside completed_work_item failed 23 with 14 errors on read-back. The options themselves were not run. The check exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider -n0 tests/functional/test_land_decision_line.py tests/work_item/test_completed_decision_line.py'"
 expected_output = "fgraph land Q-nnnn --message M --decision T --answer yes --about TERM --governs FILE, and fgraph complete likewise, keep the line Q-nnnn#N \"T (answer yes)\", kind decision, mark standing, noted at the completion, about TERM, governs FILE; fgraph knowledge --about TERM lists it and fgraph show Q-nnnn#N prints it; a Spike landed with no --about or --governs keeps the line with none; an unknown term exits 2; --about or --governs without --decision, or on a Task or a work item not a Spike, exits 2 with nothing written"
 created = 2026-12-10 09:11:38+00:00
+started = 2026-12-10 10:52:37+00:00
+completed = 2026-12-10 11:01:31+00:00
+commit = "fe33806443bbf24f993948f8e0d4df5fd4c68934"
 
 [[tasks]]
 id = "T-1410"
-state = "backlog"
+state = "completed"
 title = "Describe the decision line of a Spike in the docs -> docs/reference.md and docs/domain-model.md give the options and the ref"
 description = "It changes docs/reference.md and docs/domain-model.md, which T-1399 of S-0265 and T-1404 of S-0266 also change, in other passages. From the draft of sonnet-s0262; the check exited 1 on main."
 check = "bash -c \"grep -q 'is kept as a standing knowledge line of its own' docs/reference.md\""
 expected_output = "docs/reference.md says that the decision of a Spike completed or landed is kept as a standing knowledge line of its own, with a ref and the terms and files of --about and --governs, replaces the sentence near lines 2386-2387 (under the id of the Spike with no ref) by: a Spike completed before this keeps no ref, and adds the two options to the text of fgraph land (near 2943-2950) and fgraph complete (near 2796); docs/domain-model.md says the same (line 32 and the Knowledge text near 280, 1125 and 1424)"
 created = 2026-12-10 09:11:44+00:00
+started = 2026-12-10 11:01:34+00:00
+completed = 2026-12-10 11:06:53+00:00
+commit = "23d50dfcf7ea89b60f44da364071bc2e120f9356"
+
+[[tasks]]
+id = "T-1426"
+state = "completed"
+title = "Cut the lines of src/flowgraph/parser/item_commands.py left by T-1409 from 262 to at most 250 -> the decision options of complete and land added by one helper"
+description = "It changes src/flowgraph/parser/item_commands.py alone. Filed by the coordinator on 2026-12-10 under F-0050#4: T-1409 was completed at fe338064 on its pytest check with that file at 262 lines, above MAX_LINES 250, which make check fails at its lines target; lane sonnet-s0262 wrote the fold (248 lines), uncommitted in the worktree, and make check exited 0 with it (8425 passed). A closed Task's output is changed by a new Task. Another sighting of B-0127."
+check = "bash -c 'test \"$(wc -l < src/flowgraph/parser/item_commands.py)\" -le 250'"
+expected_output = "src/flowgraph/parser/item_commands.py holds at most MAX_LINES 250 lines, the --decision, --answer, --about and --governs options of fgraph complete and fgraph land added by one helper (_add_decision), with the same flags and help, so the lines target of make check passes"
+created = 2026-12-10 11:07:28+00:00
+started = 2026-12-10 11:07:38+00:00
+completed = 2026-12-10 11:07:49+00:00
+commit = "35ffd7199f98e33e04768a286cb434d7e802762b"
 
 [[knowledge]]
 kind = "finding"

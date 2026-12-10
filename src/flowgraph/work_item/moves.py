@@ -6,6 +6,7 @@ from datetime import datetime
 from typing import assert_never
 
 from flowgraph.criterion import Answer, Criterion, Decision, Evidence, settled
+from flowgraph.knowledge import KnowledgeLine
 from flowgraph.task import (
     Move,
     StartedAlreadyError,
@@ -98,6 +99,7 @@ def completed_work_item(
     commit: Evidence,
     decision: Decision | None = None,
     settle: Settle = settled,
+    line: KnowledgeLine | None = None,
 ) -> CompletedWorkItem:
     """The work item completed on that time, kept to the second, in that commit or without one.
 
@@ -106,7 +108,8 @@ def completed_work_item(
     criterion, settled by default. Raises NotStartedError when it is in Backlog, OpenTaskError
     naming the Tasks neither completed nor removed, DecisionError when a hypothesis has no
     decision or no answer or another criterion is given a decision, BlockedError when it is
-    blocked and CompletedAlreadyError when it is completed.
+    blocked and CompletedAlreadyError when it is completed. The line, when given, is appended to
+    its knowledge.
     """
     match item:
         case StartedWorkItem():
@@ -123,7 +126,7 @@ def completed_work_item(
                 done,
                 item.parent,
                 item.complexity,
-                item.knowledge,
+                item.knowledge if line is None else (*item.knowledge, line),
                 item.relations,
                 agent=item.agent,
                 about=item.about,

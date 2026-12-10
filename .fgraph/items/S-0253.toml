@@ -1,5 +1,5 @@
 id = "S-0253"
-state = "backlog"
+state = "started"
 title = "Raise the kinds of work item whose Then is stated in rules or cases from the Story to the Upkeep too"
 description = "The Upkeep takes the Scenario by the same default as the Story (src/flowgraph/work_item/id.py, read by sonnet-criterionforms); its options are declared apart, at src/flowgraph/parser/add.py:33-38."
 parent = "F-0049"
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-10 07:52:42+00:00
+started = 2026-12-10 20:37:47+00:00
+agent = "haiku-s0253"
 depends_on = [
     "S-0252",
 ]

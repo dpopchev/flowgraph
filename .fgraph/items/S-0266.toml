@@ -78,6 +78,15 @@ check = "bash -c 'grep -q \"of a term, the live lines\" docs/reference.md'"
 expected_output = "The --through section of docs/reference.md (from line 339; lines 374-398 cover the file and several ids) holds the term read: its text, its json keys, and that several ids read a term down where one term reads up; docs/domain-model.md and README.md say the same where they list what --through answers, and the count of the questions of make bench where the docs give it"
 created = 2026-12-10 09:08:55+00:00
 
+[[tasks]]
+id = "T-1425"
+state = "backlog"
+title = "Read a word that is the name of a term as that term in fgraph about --through before any id -> fgraph about t01 --through answers the term t01"
+description = "It changes src/flowgraph/about/through.py (through_item tests whether the word is the exact name of a term of the store before parse_shown_id, which reads t01 case-insensitively as the Task id T-0001) and tests/functional/test_about_term_named_like_id.py (new: a term t01 answered as a term; a term s1 likewise; the word T-0001 with no such term still refused as today). Filed by the coordinator on 2026-12-10 under F-0050#4 after lane sonnet-s0266 blocked T-1403: the bench terms are t01..t20 and the term branch of T-1400 runs only when the id parse fails. A closed Task's output is changed by a new Task. Worked before T-1403 is unblocked."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_about_term_named_like_id.py'"
+expected_output = "On a record with a term t01 (and no work item whose id the word could name), fgraph about t01 --through exits 0 and prints the answer of the term t01 as T-1400 and T-1401 give it, where today it exits 2 with \"T-0001 is none of them\"; a word that is no term name is parsed as an id, a ref or a file as today"
+created = 2026-12-10 10:14:13+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "From the draft of drafter sonnet-s0266 of 2026-12-10, read from the code, not run: fgraph about T1 T2 --through (several ids, src/flowgraph/about/several.py) and the bare fgraph about TERM read a term down (terms_under, the terms that are part of it), where the one-term --through of S-0266 reads up (is-a and part-of), as criterion 6 of F-0050 says. Both are the lines of a term, in opposite directions. Left unchanged by S-0266; the docs Task says it. Steps to see it, not run: fgraph add term gate; fgraph add term lane; fgraph relate lane part-of gate; a standing line about gate; fgraph about lane gate --through. Open for the developer: whether the two reads are made one."

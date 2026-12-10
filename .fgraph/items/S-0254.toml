@@ -1,0 +1,21 @@
+id = "S-0254"
+state = "backlog"
+title = "Raise the forms of a Then that fgraph brief prints from one state to rules and cases too"
+description = "The brief is what a lane is handed, so a work item stated in rules or cases is worked by a lane only once this lands. The text of the brief is the text of the show (src/flowgraph/brief/text.py:58); its JSON is built apart (src/flowgraph/brief/document.py), both read by sonnet-criterionforms."
+parent = "F-0049"
+realizes = 4
+about = [
+    "criterion",
+    "form",
+    "brief",
+]
+complexity = "low"
+created = 2026-12-10 07:52:44+00:00
+depends_on = [
+    "S-0252",
+]
+
+[criterion]
+given = "A record that holds a Story stated in rules and a Story stated in cases, where fgraph brief of each prints [WARN] not implemented yet"
+when = "fgraph brief ID and fgraph brief ID --format json are run on each of the two Stories"
+then = "The brief prints the rules or the cases of the Story as fgraph show prints them, its JSON holds them as a list, and no warning is printed"

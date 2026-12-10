@@ -42,3 +42,11 @@ description = "It changes docs/reference.md alone; docs/domain-model.md (lines 1
 check = "bash -c \"grep -q 'doc-no-standing-line' docs/reference.md\""
 expected_output = "The shortfall paragraph of docs/reference.md (lines 29 to 47) and its example (lines 49 to 52) name doc-no-standing-line as the fifth kind, with its meaning: the docs, README.md and docs/**/*.md, that no live standing line governs"
 created = 2026-12-10 09:10:00+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "Decided by the coordinator on 2026-12-10 under the word of the developer of that day (continue with the backlog one by one, F-0050#4), from the draft of drafter haiku-s0267: the compact tools array is at CEILING 18697 with headroom 0 on 4c41519f, and naming the fifth kind takes it to 18719. CEILING is not raised, since U-0094 set it to keep the array short: T-1406 frees in src/flowgraph/mcp/reads.py at least the characters it adds, and T-1402 of S-0266, which grows the description of about, does the same (amended). The developer may raise CEILING instead. Also decided: a doc is README.md and docs/**/*.md, a fixed set and no key; the kind is doc-no-standing-line, read as no live standing line, from the Given and Then where the title says live line."
+noted = 2026-12-10 09:10:19+00:00
+about = [
+    "mcp-server",
+]

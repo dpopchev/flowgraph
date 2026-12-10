@@ -35,12 +35,13 @@ commit = "5e50156b1f66393629068c2cc743cc5f192e3e95"
 
 [[tasks]]
 id = "T-1418"
-state = "backlog"
+state = "started"
 title = "Take about and governs at the tool remove of fgraph mcp -> the line of a removal written by the tool, the tools array within its ceiling"
 description = "It changes src/flowgraph/mcp/planning.py (RemoveArguments: about and governs; reason and superseded_by lose their descriptions, the names say them), src/flowgraph/mcp/moves.py (ID shortened from \"item id, as S-0001 or T-0001\" to \"as S-0001 or T-0001\") and tests/mcp/planning/test_remove_line.py (new). From the draft of sonnet-s0264 of 2026-12-10: the two arguments cost 173 characters (18870); the two cuts gave 18688 in its sample, measured before S-0266 and S-0267, which also free what they add; tests/mcp passed (239) and the whole suite. Re-measure at the start, since items landed before it change the array. The check exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider -n0 tests/mcp/planning/test_remove_line.py tests/mcp/tools/test_listed_size.py'"
 expected_output = "The tool remove of fgraph mcp lists about and governs (lists of strings, described as the tool note describes them) and a call with them writes the line of the previous Task; the compact tools array is at most CEILING 18697 of tests/mcp/tools/test_listed_size.py, which is not changed"
 created = 2026-12-10 09:27:01+00:00
+started = 2026-12-10 11:26:13+00:00
 
 [[tasks]]
 id = "T-1419"

@@ -1,6 +1,6 @@
 [project]
 name = "flowgraph"
-version = "0.43.0"
+version = "0.44.0"
 description = "flowgraph keeps the record of a project's work."
 readme = "README.md"
 license = "MIT"

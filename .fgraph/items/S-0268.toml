@@ -20,13 +20,15 @@ then = "Beside the old path of that line it names the path git says the file mov
 
 [[tasks]]
 id = "T-1420"
-state = "started"
+state = "completed"
 title = "Write the follower of the renames git records -> a pure map of a gone path to the path it ended at"
 description = "It changes src/flowgraph/shortfall/moves.py (new) and tests/shortfall/test_moves.py (new: a chain of two moves, a chain whose end is gone, a cycle, a path never moved). From the draft of drafter haiku-s0268 of 2026-12-10 at 7672fe21; the check exited 4 on main."
 check = "bash -c 'uv run pytest -q tests/shortfall/test_moves.py'"
 expected_output = "src/flowgraph/shortfall/moves.py defines moved_to(renames: Mapping[str, str], path: str, exists: Exists) -> str | None, which follows the chain of renames from the path to its end, safe from a cycle, and returns the end only when exists holds for it and it differs from the path, else None"
 created = 2026-12-10 09:27:47+00:00
 started = 2026-12-10 12:19:19+00:00
+completed = 2026-12-10 12:20:25+00:00
+commit = "edb9de2504e6feafe54237cadb270a14cb984ed2"
 
 [[tasks]]
 id = "T-1421"

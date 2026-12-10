@@ -24,13 +24,15 @@ then = "The Bug is added and fgraph show prints the id of its test where it prin
 
 [[tasks]]
 id = "T-1468"
-state = "started"
+state = "completed"
 title = "Add the criterion form Failing -> make_failing builds a Bug criterion with the id of a test and refuses a malformed id"
 description = "It changes src/flowgraph/criterion/failing.py (new), src/flowgraph/criterion/__init__.py and tests/criterion/test_failing.py (new). Nothing reads it before the second Task. From the draft of sonnet-s0260 at 669b125b; the first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/criterion/test_failing.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright'"
 expected_output = "src/flowgraph/criterion/failing.py holds Failing(observed, expected, test, seen_on), FailingTestError and make_failing, which refuses a blank part (EmptyPartError, \"test is empty\"), an id of several lines, an id with no ::, a blank name after ::, and an empty path or a path with a blank, with \"a test is PATH::NAME on one line, not 'ID'\"; a blank in the name, as test_y[a b], is taken; flowgraph.criterion exports them"
 created = 2026-12-10 21:01:00+00:00
 started = 2026-12-10 21:14:09+00:00
+completed = 2026-12-10 21:15:50+00:00
+commit = "57ed58e6a0e7b92be205bb9794cd676a9455be77"
 
 [[tasks]]
 id = "T-1469"

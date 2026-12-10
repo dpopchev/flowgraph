@@ -40,11 +40,16 @@ from flowgraph.item.hand import hand_item
 from flowgraph.item.moves import complete_item, start_item
 from flowgraph.item.progress import note_progress
 from flowgraph.knowledge import DECISION, DEVIATION, FINDING, make_mark
-from flowgraph.parent import NO_CRITERION, parent_asked, realizes_asked
+from flowgraph.parent import NO_CRITERION, realizes_asked
 from flowgraph.parser.amend import means_beside
 from flowgraph.parser.checks import check_command
 from flowgraph.parser.start import start_named
-from flowgraph.parser.stated import criterion_added, decision_given, deviation_given
+from flowgraph.parser.stated import (
+    amendment_given,
+    criterion_added,
+    decision_given,
+    deviation_given,
+)
 from flowgraph.parser.views import view_said
 from flowgraph.record import Config, Now
 from flowgraph.status import status_output, tops_asked, tops_of
@@ -52,11 +57,7 @@ from flowgraph.status.next import start_limit, start_limit_of
 from flowgraph.status.terminal import Width
 from flowgraph.status.top import top_to_start
 from flowgraph.store.store import Store
-from flowgraph.work_item import (
-    Amendment,
-    Complexity,
-    make_complexity,
-)
+from flowgraph.work_item import Complexity, make_complexity
 
 
 def _complexity_asked(word: str | None) -> Complexity | None:
@@ -121,25 +122,7 @@ def _written(
             return amend_term_item(args.id, args.means, means_beside(args), store, args.name)
         case "amend":
             amended = None if is_feature_id(args.id) else args.id
-            parts = Amendment(
-                args.title,
-                args.description,
-                args.given,
-                args.when,
-                args.then,
-                args.observed,
-                args.expected,
-                args.steps,
-                args.seen_on,
-                args.hypothesis,
-                None if args.parent is None else parent_asked(args.parent),
-                depends_asked(args.depends_on, amended, store),
-                about_asked(args.about, store),
-                _complexity_asked(args.complexity),
-                realizes_asked(args.realizes),
-                args.output,
-                args.check,
-            )
+            parts = amendment_given(args, amended, store)
             return amend_named(args.id, parts, args.criterion, store, deviation_given(args, now))
         case "complete" if is_feature_id(args.id):
             return complete_feature_item(args.id, args.commit, store, now)

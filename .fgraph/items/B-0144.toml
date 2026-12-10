@@ -52,6 +52,15 @@ started = 2026-12-10 08:08:17+00:00
 completed = 2026-12-10 08:09:12+00:00
 commit = "a96e926af75c12f1782d3b87477def75e2324f4f"
 
+[[tasks]]
+id = "T-1395"
+state = "backlog"
+title = "Shorten the docstring lines over 100 columns in the files of T-1392 to T-1394 -> ruff passes on them"
+description = "Changes the docstrings only, shortened to 100 columns (E501): src/flowgraph/status/field.py, tests/status/test_show_task_rows.py, tests/status/test_show_task_text.py, tests/brief/test_feature_description.py. The fix sits uncommitted in the worktree from lane haiku-b0144; the output of T-1392 to T-1394 is closed, so this Task carries it (B-0127#5)."
+check = "uv run ruff check src/flowgraph/status/field.py tests/status/test_show_task_rows.py tests/status/test_show_task_text.py tests/brief/test_feature_description.py"
+expected_output = "uv run ruff check on src/flowgraph/status/field.py, tests/status/test_show_task_rows.py, tests/status/test_show_task_text.py and tests/brief/test_feature_description.py exits 0; make check passes; no behavior changes"
+created = 2026-12-10 08:17:22+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "Decided by the coordinator on 2026-12-10 from the draft of drafter haiku-b0144, on the word of the developer to pick B-0144 (routine judgment calls, open to the developer): field_line moves from src/flowgraph/status/show.py to a new src/flowgraph/status/field.py with a keyword indent, since show.py imports show_task.py and the reverse import would cycle; fgraph show T-nnnn (task_text of show_task.py), which prints its description at column 0 the same way, is in B-0144 as a Task row of fgraph show. The steps were run by the drafter on fgraph 0.46.0 (b72b765a) and showed the defect in fgraph show S-0001, fgraph brief S-0001 and fgraph show T-0001; the written steps failed on add feature without --criterion and were amended. Not checked, left out: a progress note of several lines, the knowledge lines of fgraph show."

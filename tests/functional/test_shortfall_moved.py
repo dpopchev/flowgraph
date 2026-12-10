@@ -28,10 +28,13 @@ GONE = "src/gone.py"
 MID = "src/mid.py"
 NEW = "src/new.py"
 HEADINGS = "item-about-no-term (0)\nterm-nothing-is-about (0)\nstanding-line-no-file-no-term (0)\n"
-UNMOVED = f"{HEADINGS}standing-line-path-gone (1)\n  S-0001#1  {GONE}\ndoc-no-standing-line (0)\n"
+UNMOVED = (
+    f"{HEADINGS}standing-line-path-gone (1)\n  S-0001#1  {GONE}\ndoc-no-standing-line (0)\n"
+    "term-no-module (0)\npackage-no-term (0)\n"
+)
 MOVED = (
     f"{HEADINGS}standing-line-path-gone (1)\n  S-0001#1  {GONE}  moved to {NEW}\n"
-    "doc-no-standing-line (0)\n"
+    "doc-no-standing-line (0)\nterm-no-module (0)\npackage-no-term (0)\n"
 )
 
 

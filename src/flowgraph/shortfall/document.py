@@ -17,9 +17,11 @@ from flowgraph.shortfall.docs import docs_no_standing_line
 from flowgraph.shortfall.items import items_about_no_term
 from flowgraph.shortfall.lines import standing_lines_bare
 from flowgraph.shortfall.model import Finding, Kind
+from flowgraph.shortfall.modules import Modules, packages_no_term, terms_no_module
 from flowgraph.shortfall.paths import Exists, lines_path_gone
 from flowgraph.shortfall.terms import terms_nothing_is_about
 from flowgraph.store.store import Store
+from flowgraph.term.process import TermOf, term_of
 
 
 class ShortfallFormat(StrEnum):
@@ -36,7 +38,10 @@ class ShortfallFormatError(ValueError):
     """
 
 
-type Reader = Callable[[Store, Exists, Listing], list[Finding]]
+type Reader = Callable[[Store, Exists, Listing, Modules], list[Finding]]
+
+# The modules known when none are given: none, so the two module kinds list nothing.
+NO_MODULES = Modules(frozenset(), frozenset())
 
 # The renames of the history of HEAD, old path to new, read only when a governed path is gone.
 type Renamed = Callable[[], dict[str, str]]
@@ -50,14 +55,39 @@ def _items(store: Store) -> list[Finding]:
 
 def _record_only(reader: Callable[[Store], list[Finding]]) -> Reader:
     """The reader of a kind that reads the record alone: neither the disk nor the docs are asked."""
-    return lambda store, exists, listing: reader(store)
+    return lambda store, exists, listing, modules: reader(store)
 
 
-def _docs_no_line(store: Store, exists: Exists, listing: Listing) -> list[Finding]:
+def _docs_no_line(
+    store: Store, exists: Exists, listing: Listing, modules: Modules
+) -> list[Finding]:
     """The docs of the listing that no live standing line governs, the lines read from the store."""
     return docs_no_standing_line(
         listed_knowledge(None, None, store, live=True, mark="standing"), listing()
     )
+
+
+def _project_terms(store: Store) -> list[tuple[str, str]]:
+    """The project terms as (name, meaning); the terms of the process are left out."""
+    return [
+        (name, store.terms.load_term(name).meaning)
+        for name in sorted(store.terms.find_term_names())
+        if term_of(name) is TermOf.PROJECT
+    ]
+
+
+def _term_no_module(
+    store: Store, exists: Exists, listing: Listing, modules: Modules
+) -> list[Finding]:
+    """The project terms no module is named after; no module known, nothing is listed."""
+    return terms_no_module(_project_terms(store), modules) if modules.names else []
+
+
+def _package_no_term(
+    store: Store, exists: Exists, listing: Listing, modules: Modules
+) -> list[Finding]:
+    """The packages named after no project term; no module known, nothing is listed."""
+    return packages_no_term([name for name, _ in _project_terms(store)], modules)
 
 
 def _path_gone(store: Store, exists: Exists, renamed: Renamed) -> list[Finding]:
@@ -71,8 +101,12 @@ READERS: Mapping[Kind, Reader] = {
     Kind.ITEM_ABOUT_NO_TERM: _record_only(_items),
     Kind.TERM_NOTHING_IS_ABOUT: _record_only(terms_nothing_is_about),
     Kind.STANDING_LINE_BARE: _record_only(standing_lines_bare),
-    Kind.STANDING_LINE_PATH_GONE: lambda store, exists, listing: lines_path_gone(store, exists),
+    Kind.STANDING_LINE_PATH_GONE: lambda store, exists, listing, modules: lines_path_gone(
+        store, exists
+    ),
     Kind.DOC_NO_STANDING_LINE: _docs_no_line,
+    Kind.TERM_NO_MODULE: _term_no_module,
+    Kind.PACKAGE_NO_TERM: _package_no_term,
 }
 
 
@@ -91,12 +125,17 @@ def _as_json(finding: Finding) -> dict[str, object]:
 
 
 def _read(
-    kind: Kind, store: Store, exists: Exists, listing: Listing, renamed: Renamed | None
+    kind: Kind,
+    store: Store,
+    exists: Exists,
+    listing: Listing,
+    renamed: Renamed | None,
+    modules: Modules,
 ) -> list[Finding]:
     """The findings of one kind; the path kind is given the renames when the caller holds them."""
     if kind is Kind.STANDING_LINE_PATH_GONE and renamed is not None:
         return _path_gone(store, exists, renamed)
-    return READERS[kind](store, exists, listing)
+    return READERS[kind](store, exists, listing, modules)
 
 
 def _kind_text(kind: Kind, found: list[Finding]) -> str:
@@ -113,21 +152,35 @@ def _kind_text(kind: Kind, found: list[Finding]) -> str:
 
 
 def shortfall_text(
-    store: Store, exists: Exists, listing: Listing, renamed: Renamed | None = None
+    store: Store,
+    exists: Exists,
+    listing: Listing,
+    renamed: Renamed | None = None,
+    *,
+    modules: Modules = NO_MODULES,
 ) -> str:
     """The kinds of the registry in order, each with its findings, as text."""
-    return "".join(_kind_text(kind, _read(kind, store, exists, listing, renamed)) for kind in Kind)
+    return "".join(
+        _kind_text(kind, _read(kind, store, exists, listing, renamed, modules)) for kind in Kind
+    )
 
 
 def shortfall_json(
-    store: Store, exists: Exists, listing: Listing, renamed: Renamed | None = None
+    store: Store,
+    exists: Exists,
+    listing: Listing,
+    renamed: Renamed | None = None,
+    *,
+    modules: Modules = NO_MODULES,
 ) -> str:
     """The kinds of the registry in order, each with its findings, as one JSON document."""
     document = {
         "kinds": [
             {
                 "kind": str(kind),
-                "found": [_as_json(each) for each in _read(kind, store, exists, listing, renamed)],
+                "found": [
+                    _as_json(each) for each in _read(kind, store, exists, listing, renamed, modules)
+                ],
             }
             for kind in Kind
         ]
@@ -141,18 +194,21 @@ def shortfall_output(
     exists: Exists,
     listing: Listing,
     renamed: Renamed | None = None,
+    *,
+    modules: Modules = NO_MODULES,
 ) -> str:
     """What fgraph shortfall prints in that format; the format is chosen before the record is read.
 
     The check of the disk is asked only by the kinds that read paths, the listing of the docs only
-    by the kind that reads them; the renames, when given, are asked only when a path is gone.
+    by the kind that reads them, the modules by the two kinds of the modules; the renames, when
+    given, are asked only when a path is gone.
     Raises ShortfallFormatError naming the word and the two formats when it is neither.
     """
     match format_:
         case ShortfallFormat.TEXT:
-            return shortfall_text(store, exists, listing, renamed)
+            return shortfall_text(store, exists, listing, renamed, modules=modules)
         case ShortfallFormat.JSON:
-            return shortfall_json(store, exists, listing, renamed)
+            return shortfall_json(store, exists, listing, renamed, modules=modules)
     raise ShortfallFormatError(
         f"--format {format_!r} is not {ShortfallFormat.TEXT} or {ShortfallFormat.JSON}, "
         "the two formats of shortfall"

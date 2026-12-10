@@ -5,6 +5,7 @@ from pathlib import Path
 
 from flowgraph.development.commit import OpenGit
 from flowgraph.shortfall.docs import Doc
+from flowgraph.shortfall.modules import Modules, read_modules
 from flowgraph.shortfall.paths import Exists
 
 # The docs of the work tree of the record, read when a kind asks for them.
@@ -38,6 +39,11 @@ def read_docs(root: Path) -> list[Doc]:
         for path in files
         if path.is_file()
     ]
+
+
+def modules_on(root: Path) -> Modules:
+    """The modules under src/ of the root, read from the disk."""
+    return read_modules(root)
 
 
 def docs_on(root: Path) -> Listing:

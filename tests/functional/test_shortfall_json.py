@@ -28,6 +28,8 @@ def test_shortfall_json_prints_the_kinds_with_what_each_found(tmp_path: Path) ->
                 {"kind": "standing-line-no-file-no-term", "found": []},
                 {"kind": "standing-line-path-gone", "found": []},
                 {"kind": "doc-no-standing-line", "found": []},
+                {"kind": "term-no-module", "found": []},
+                {"kind": "package-no-term", "found": []},
             ]
         },
     )
@@ -48,6 +50,8 @@ def test_shortfall_json_prints_a_kind_that_found_nothing_with_an_empty_list(
             {"kind": "standing-line-no-file-no-term", "found": []},
             {"kind": "standing-line-path-gone", "found": []},
             {"kind": "doc-no-standing-line", "found": []},
+            {"kind": "term-no-module", "found": []},
+            {"kind": "package-no-term", "found": []},
         ]
     }
 
@@ -63,7 +67,9 @@ def test_shortfall_json_is_indented_by_two_with_sorted_keys(tmp_path: Path) -> N
         '      "kind": "term-nothing-is-about"\n    },\n    {\n      "found": [],\n'
         '      "kind": "standing-line-no-file-no-term"\n    },\n    {\n      "found": [],\n'
         '      "kind": "standing-line-path-gone"\n    },\n    {\n      "found": [],\n'
-        '      "kind": "doc-no-standing-line"\n    }\n  ]\n}\n'
+        '      "kind": "doc-no-standing-line"\n    },\n    {\n      "found": [],\n'
+        '      "kind": "term-no-module"\n    },\n    {\n      "found": [],\n'
+        '      "kind": "package-no-term"\n    }\n  ]\n}\n'
     )
 
 

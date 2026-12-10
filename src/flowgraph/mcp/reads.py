@@ -123,8 +123,7 @@ SHOW = Tool(
 
 KNOWLEDGE = Tool(
     "knowledge",
-    "List the knowledge lines, each option narrowing the list; live and mark standing give "
-    "the live standing lines alone",
+    "List the knowledge lines; live and mark standing give the live standing lines",
     KnowledgeArguments,
     _knowledge,
 )
@@ -148,7 +147,8 @@ CONTEXT = Tool(
 SHORTFALL = Tool(
     "shortfall",
     "List shortfall by kind: item-about-no-term, term-nothing-is-about, "
-    "standing-line-no-file-no-term, standing-line-path-gone, doc-no-standing-line",
+    "standing-line-no-file-no-term, standing-line-path-gone, doc-no-standing-line, "
+    "term-no-module, package-no-term",
     ToolArguments,
     _shortfall,
 )

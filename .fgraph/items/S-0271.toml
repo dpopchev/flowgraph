@@ -18,35 +18,53 @@ then = "It lists the term no module is named after under one new kind and the pa
 
 [[tasks]]
 id = "T-1442"
-state = "backlog"
+state = "completed"
 title = "Cut the description of the tool knowledge of fgraph mcp -> the compact tools array at 18655 characters or fewer"
 description = "It changes src/flowgraph/mcp/reads.py alone: the phrase \", each option narrowing the list\" of the knowledge description (line 126, 31 characters, pinned by no test) and a few more characters, from the about description if needed. From the draft of sonnet-s0271 of 2026-12-10 at a7982c2d; the check exited 1 on main."
 check = "bash -c 'uv run python -c \"import json,sys; from flowgraph.mcp.stdio import SERVED; from flowgraph.mcp.tools import tool_listed; sys.exit(0 if len(json.dumps([tool_listed(t) for t in SERVED],separators=(\\\",\\\",\\\":\\\"))) <= 18655 else 1)\"'"
 expected_output = "The compact JSON of the tools array of fgraph mcp is at most 18655 characters (18692 on main), leaving room for the two kinds of shortfall the third Task names; CEILING of tests/mcp/tools/test_listed_size.py stays 18697"
 created = 2026-12-10 16:16:35+00:00
+started = 2026-12-10 16:18:38+00:00
+completed = 2026-12-10 16:24:54+00:00
+commit = "038cd3ff73015c762b7929ec4ca1389930b76d96"
 
 [[tasks]]
 id = "T-1443"
-state = "backlog"
+state = "completed"
 title = "Add the reader of the terms no module is named after and the packages named after no term -> src/flowgraph/shortfall/modules.py"
 description = "It changes src/flowgraph/shortfall/modules.py (new, at most 250 lines) and tests/shortfall/test_modules.py (new). The modules are read from the disk, not git ls-files, since tests/functional runs in folders with no git and the docs reader of S-0267 reads the disk (S-0271#1). From the draft of sonnet-s0271; the first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/shortfall/test_modules.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright'"
 expected_output = "src/flowgraph/shortfall/modules.py holds Modules(packages, names), normal(name) (lowercase, a hyphen as an underscore, one trailing s dropped), read_modules(root), which reads the disk under src/ (each folder directly under a root of src/ a package; every file stem and folder name at any depth a name; names starting with _ or . skipped; no src/, nothing known), and terms_no_module and packages_no_term, each giving its findings sorted by name, the term's title its meaning"
 created = 2026-12-10 16:16:44+00:00
+started = 2026-12-10 16:25:02+00:00
+completed = 2026-12-10 16:34:04+00:00
+commit = "eee0a838b99311f5459c3a60bfa4f354d4d0fd5c"
 
 [[tasks]]
 id = "T-1444"
-state = "backlog"
+state = "completed"
 title = "Register the kinds term-no-module and package-no-term -> fgraph shortfall lists them as text and as JSON"
 description = "It changes src/flowgraph/shortfall/model.py (TERM_NO_MODULE, PACKAGE_NO_TERM after DOC_NO_STANDING_LINE), src/flowgraph/shortfall/document.py (two READERS entries; a keyword argument modules of shortfall_output, shortfall_text and shortfall_json, empty by default), src/flowgraph/shortfall/disk.py (modules_on), src/flowgraph/parser/views.py (passes modules_on(root), near line 103), src/flowgraph/parser/shortfall.py (the kinds of the menu line and the help, each whole on one line at 80 columns), src/flowgraph/mcp/reads.py (the shortfall description), docs/reference.md (lines 29 to 40), docs/domain-model.md (near line 1393, if it lists the kinds), tests/functional/test_shortfall_modules.py (new) and the tests the sample failed (36): tests/functional/test_shortfall.py, tests/functional/test_shortfall_docs.py, tests/functional/test_shortfall_json.py, tests/functional/test_shortfall_lines.py, tests/functional/test_shortfall_moved.py, tests/functional/test_shortfall_paths_gone.py, tests/functional/test_shortfall_terms.py, tests/mcp/reads/test_shortfall_tool.py, tests/parser/test_help.py, tests/shortfall/test_document.py. Only tests/functional, tests/shortfall, tests/parser and tests/mcp were run in the sample: run the whole suite. The check exited 1 on main."
 check = "bash -c 'uv run fgraph shortfall --format json | jq -e \".kinds | map(.kind) | index(\\\"package-no-term\\\")\" >/dev/null'"
 expected_output = "fgraph shortfall prints the headings term-no-module and package-no-term after doc-no-standing-line, and its --format json holds both kinds, listing a term no module is named after and a package named after no term, and neither a matched term nor its package; the mcp tool shortfall names both; docs/reference.md describes both with the matching rule"
 created = 2026-12-10 16:16:53+00:00
+started = 2026-12-10 16:34:10+00:00
+completed = 2026-12-10 16:50:31+00:00
+commit = "5d533ff11afe343d86cd3f5cbba6903f15eac314"
 
 [[knowledge]]
 kind = "finding"
 text = "S-0271 reads the modules from the disk under src/, with no configuration key, in place of the git ls-files and the key Q-0010#3 proposed (marked a proposal by Q-0010#1). Why: tests/functional runs in folders with no git, and the docs reader of S-0267 already reads the disk; a repository with no src/ lists nothing under the two kinds rather than every term. Not taken: git ls-files; a key naming the folders, left to a later Story if a repository needs it. Proposed by drafter sonnet-s0271 on 2026-12-10 and taken by the coordinator as a routine call under the word of the developer of that day (standalone); the counts 17 and 16 are those of Q-0010, not re-run."
 noted = 2026-12-10 16:17:01+00:00
+mark = "open"
+about = [
+    "term",
+]
+
+[[knowledge]]
+kind = "finding"
+text = "term-no-module of S-0271 leaves the process terms out, and package-no-term lists 24 packages of flowgraph, many plain words such as about, across and parser. Why: lane sonnet-s0271 followed term-nothing-is-about, which skips process terms, where the draft proposed counting every term; and most packages here are named after commands, not terms. Not settled: whether process terms count, and whether a package named after a command is a shortfall at all; the 17 and 16 of Q-0010 were not re-run. From the hand-back of lane sonnet-s0271 of 2026-12-10, noted by the coordinator."
+noted = 2026-12-10 16:51:02+00:00
 mark = "open"
 about = [
     "term",

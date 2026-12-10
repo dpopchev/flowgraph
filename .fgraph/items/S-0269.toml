@@ -1,5 +1,5 @@
 id = "S-0269"
-state = "backlog"
+state = "started"
 title = "Raise the landings of a Spike the tool land of fgraph mcp takes from none to every one, with its decision and answer"
 description = "From the draft of drafter sonnet-s0262 of 2026-12-10, read from the code: LandArguments of src/flowgraph/mcp/closing.py:20-24 takes no decision and no answer, so a Spike is landed by the CLI alone; the schema of the tool land seen by the coordinator that day holds directory, id and message only. S-0259 notes the same gap as not checked. Once S-0262 lands, the tool may also take its about and governs. The compact tools array is at CEILING 18697 of tests/mcp/tools/test_listed_size.py with headroom 0 (S-0267#1). Its Tasks are drafted by the drafter."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-10 09:12:03+00:00
+started = 2026-12-10 16:54:58+00:00
+agent = "haiku-s0269"
 filed_during = "S-0262"
 
 [criterion]

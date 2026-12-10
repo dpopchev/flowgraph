@@ -59,6 +59,7 @@ from flowgraph.record.archive import ArchivedError
 from flowgraph.record.init import NoDirectoryError, RecordHeldError
 from flowgraph.record.lock import LockedError
 from flowgraph.relation import RelationError
+from flowgraph.shortfall.document import ShortfallFormatError
 from flowgraph.status import PaceError, StatusFormatError
 from flowgraph.status.flow_report import FlowAskedError
 from flowgraph.status.show_document import ShowFormatError
@@ -193,6 +194,7 @@ REFUSED = (
     FlowAskedError,
     BriefFormatError,
     ShowFormatError,
+    ShortfallFormatError,
     TermsFormatError,
     NotNamedError,
     PathScopeError,

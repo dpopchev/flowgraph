@@ -54,10 +54,14 @@ RECORD = (
     story("second title"),
     story("third title"),
     story("fourth title"),
+    story("fifth title"),
+    story("sixth title"),
     task("S-0001", "changed: src/a.py, README.md and docs/domain-model.md"),
     task("S-0002", "changed: src/a.py"),
     task("S-0003", "changed: src/b.py"),
     task("S-0004", DOCS),
+    task("S-0005", "changed: scripts/a.sh"),
+    task("S-0006", "changed: scripts/a.sh"),
 )
 
 
@@ -106,6 +110,32 @@ class TestAStartOfAStoryThatNamesAnotherSourceFile:
 class TestAStartOfAStoryThatNamesTheFilesOfTheDocsOfAStartedStory:
     def test_start_exits_with_zero(self, first_started: Path, repo: FakeGit) -> None:
         assert fgraph(["start", "S-0004"], first_started, repo, **UNCHECKED).status == 0
+
+
+class TestAStartOfAStoryThatNamesAFileOutsideSrcAndTestsOfAStartedStory:
+    SCRIPT = (
+        "fgraph: error: S-0006 cannot start: its Tasks name scripts/a.sh, which the Tasks of"
+        " S-0005, started, name too: land S-0005 first"
+    )
+
+    @pytest.fixture
+    def fifth_started(self, repository: Path, repo: FakeGit) -> Path:
+        fgraph(["start", "S-0005"], repository, repo, **UNCHECKED)
+        return repository
+
+    def test_start_exits_with_two_and_the_one_line(
+        self, fifth_started: Path, repo: FakeGit
+    ) -> None:
+        refused = fgraph(["start", "S-0006"], fifth_started, repo, **UNCHECKED)
+        assert (refused.status, refused.err.splitlines()[-1:]) == (2, [self.SCRIPT])
+
+    def test_start_exits_with_zero_once_the_folder_is_shared(
+        self, fifth_started: Path, repo: FakeGit
+    ) -> None:
+        shared = '[development]\nenabled = true\nshared_paths = "README.md, scripts/"\n'
+        (fifth_started / ".fgraph" / "config.toml").write_text(shared, encoding="utf-8")
+        repo.commit_all(fifth_started, "chore: share the scripts")
+        assert fgraph(["start", "S-0006"], fifth_started, repo, **UNCHECKED).status == 0
 
 
 class TestAStartOfAStoryOnceTheStartedStoryIsLanded:

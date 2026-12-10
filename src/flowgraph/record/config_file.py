@@ -46,6 +46,8 @@ class _DevelopmentTable(_Table):
     approver: Approver = Field(default=Approver.AGENT, strict=False)
     # Paths separated by commas, not blank: the files under them are the tests of a Task's red.
     test_paths: str = Field(default="tests/", pattern=r"\S")
+    # Paths separated by commas, not blank: two started work items may both name files under them.
+    shared_paths: str = Field(default="README.md, docs/", pattern=r"\S")
     # A command line, not blank: a completion runs it with the files of the Task appended.
     lint: str | None = Field(default=None, pattern=r"\S")
 

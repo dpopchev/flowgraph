@@ -3865,24 +3865,26 @@ development too.
   A started or blocked work item removed is not counted any more, so the
   start it held back is taken (S-0148).
 - A start is refused, exit 2, nothing written and no branch made, when its Tasks
-  name a source or test file the Tasks of a started work item name too, a path
-  under `src/` or under `tests/` (S-0168). The line is `S-0002 cannot start: its
+  name a file the Tasks of a started work item name too, whatever its folder
+  (S-0168, B-0129). The line is `S-0002 cannot start: its
   Tasks name src/a.py, which the Tasks of S-0001, started, name too: land S-0001
   first`. A word is a file by `path_words` of `named_files.py`, read up to the
-  words `Out of bounds:` alone, kept when its first segment is `src` or `tests`;
+  words `Out of bounds:` alone, kept when it holds a slash (no `://`) or is a name
+  with an extension, and it is not under a path of `development.shared_paths`;
   a word ending in a slash names no file at start, so the start judge holds two
   work items apart only by a file both name (B-0087); the commit scope gate still
-  reads such a word as the files under it. A shared README.md
-  or docs/domain-model.md refuses nothing, the developer's decision of
-  2026-11-30: every pair of work items names both, and each merged cleanly. A
+  reads such a word as the files under it. A file under a shared path
+  (`README.md, docs/` by default, `development.shared_paths`) refuses nothing,
+  the developer's decision of 2026-11-30: every pair of work items names them,
+  and each merged cleanly; every other file serializes. A
   completed Task and a work item in Backlog hold none; a started or a blocked
   work item holds the files of its Tasks not completed. The check is
   `check_files_free` of `src/flowgraph/development/overlap.py`, after
   `check_parallel` among the checks of a start of `parser/checks.py`.
   The start of a Feature takes the same check on its first work item, through
   `check_feature_files_free` of `src/flowgraph/development/overlap.py` (S-0207),
-  refused as the start of a work item is when that work item names a source or
-  test file a started work item names.
+  refused as the start of a work item is when that work item names a file
+  outside the shared paths that a started work item names.
   The start of a Feature, which starts one work item, is refused the same
   way, naming the Feature (Persistence). `fgraph status` counts as able to
   start now only as many work items as `parallel` and `limits.started` leave places for (Order).
@@ -4080,7 +4082,7 @@ development too.
   `git.commit`, `development.enabled`, `development.parallel`,
   `development.merge`, `development.gate`, `development.driver`,
   `development.mode`, `development.branch_max`, `development.approver`,
-  `development.test_paths`, `development.lint`,
+  `development.test_paths`, `development.shared_paths`, `development.lint`,
   `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `archive.board`, `status.backlog`,
   `status.in-progress`, `status.completed`, `status.removed` and
   `watch.buckets`, each named dotted, its

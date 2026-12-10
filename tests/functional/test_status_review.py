@@ -43,7 +43,7 @@ def story(number: int) -> list[str]:
 def task(parent: str, *, checked: bool = True) -> list[str]:
     """The command that adds a Task to that work item, with a check while the development is on."""
     check = ["--check", "make test"] if checked else []
-    return ["add", "task", "a task title", "--parent", parent, "--output", "work.txt", *check]
+    return ["add", "task", "a task title", "--parent", parent, "--output", f"{parent}.txt", *check]
 
 
 def worktree_of(started: Outcome) -> Path:
@@ -51,11 +51,11 @@ def worktree_of(started: Outcome) -> Path:
     return Path(started.out.splitlines()[-1].rpartition(" in ")[2])
 
 
-def complete_in(repo: FakeGit, worktree: Path, task_id: str) -> None:
+def complete_in(repo: FakeGit, worktree: Path, task_id: str, name: str) -> None:
     """Start the Task in the worktree, commit a file there and complete the Task at that commit."""
     fgraph(["start", task_id], worktree, repo)
-    (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
-    done = repo.commit_all(worktree, f"feat: do {task_id}", "work.txt")
+    (worktree / name).write_text("the work of the Task\n", encoding="utf-8")
+    done = repo.commit_all(worktree, f"feat: do {task_id}", name)
     fgraph(["complete", task_id, "--commit", done], worktree, repo)
 
 
@@ -84,8 +84,8 @@ def checkout(repo: FakeGit) -> Path:
         fgraph(argv, path, repo)
     first = fgraph(["start", "S-0001", "--slug", "first"], path, repo)
     second = fgraph(["start", "S-0002", "--slug", "second"], path, repo)
-    complete_in(repo, worktree_of(first), "T-0001")
-    complete_in(repo, worktree_of(second), "T-0002")
+    complete_in(repo, worktree_of(first), "T-0001", "S-0001.txt")
+    complete_in(repo, worktree_of(second), "T-0002", "S-0002.txt")
     return path
 
 

@@ -21,12 +21,27 @@ seen_on = "fgraph 0.41.0 (main at 762fbcae); seen again twice on 2026-12-09 by s
 
 [[tasks]]
 id = "T-1366"
-state = "backlog"
+state = "completed"
 title = "Change the start-overlap check -> every file two started work items name is held unless under development.shared_paths"
 description = "Changes src/flowgraph/development/overlap.py (_SOURCE goes; _is_file(word, shared): a slash (not ://, not ending in /) or a name with an extension, not under a shared path; _files, shared_files, check_files_free and check_feature_files_free take shared: tuple[str, ...]; its docstring), src/flowgraph/parser/checks.py (passes config.development.shared_paths), src/flowgraph/command/start.py (passes it), tests/development/overlap/test_shared_paths.py (new), tests/development/overlap/test_shared_files.py and tests/development/overlap/test_feature_files_free.py (the new argument), tests/functional/test_start_overlap.py (S-0005 and S-0006 both naming scripts/a.sh: refused, then allowed with scripts/ shared), tests/functional/test_status_review.py (its fixture names a file per Story, not work.txt in two), docs/domain-model.md (the S-0168 / B-0087 / S-0207 paragraph near lines 3865-3885), docs/reference.md (the paragraph near lines 1355-1360, naming the key). The last Task of B-0129; make check before its commit. Drafted by drafter sonnet-b0129 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/development/overlap/test_shared_paths.py tests/functional/test_start_overlap.py tests/functional/test_status_review.py"
 expected_output = "two started Stories whose Tasks name scripts/a.sh: the second start exits 2 \"S-0002 cannot start: its Tasks name scripts/a.sh, which the Tasks of S-0001, started, name too: land S-0001 first\"; a file under a shared path (default README.md, docs/) refuses nothing; with shared_paths \"README.md, scripts/\" the second start succeeds; docs say so"
 created = 2026-12-10 00:07:41+00:00
+started = 2026-12-10 00:10:20+00:00
+completed = 2026-12-10 00:16:24+00:00
+commit = "16feaf53a7dcac1bd18ae9b1f87afa1bcd0d9021"
+
+[[tasks]]
+id = "T-1367"
+state = "completed"
+title = "Add the key development.shared_paths -> read, listed and set by fgraph config"
+description = "Worked BEFORE T-1366, whose check reads the key: it was filed second only because its first filing on main met a stale git lock. Changes src/flowgraph/record/config_file.py (shared_paths: str, default \"README.md, docs/\", pattern \\S, in _DevelopmentTable), src/flowgraph/record/config_key.py (DEVELOPMENT_SHARED_PATHS), src/flowgraph/record/config.py (the alias, shared_paths split on commas in make_config, the docstring line; 250 lines or fewer), src/flowgraph/record/__init__.py (export), src/flowgraph/record/layers.py (Development.shared_paths: tuple[str, ...], kw_only, default (\"README.md\", \"docs/\")), src/flowgraph/record/config_text.py (its PURPOSE line), src/flowgraph/record/config_refusal.py (_PATHS in _TAKES_BY_KEY), src/flowgraph/across/record_setting.py (its Key, Takes.TEXT joined by \", \", before lint), tests/record/config/test_config_shared_paths.py (new), tests/across/test_show_config.py, tests/functional/test_config_command.py, docs/reference.md (the two config show listings near lines 1751 and 1829, the key table near 1866), docs/domain-model.md (the key list near line 4081). Decided by B-0129#1 and B-0129#2; drafted by drafter sonnet-b0129 on 2026-12-10."
+check = "uv run pytest -q -p no:cacheprovider tests/record/config/test_config_shared_paths.py tests/across/test_show_config.py tests/functional/test_config_command.py"
+expected_output = "fgraph config show lists development.shared_paths = \"README.md, docs/\"; a file writing shared_paths = \"CHANGELOG.md, notes/\" is read as (\"CHANGELOG.md\", \"notes/\"); a blank value is refused naming the key, it takes paths separated by commas; fgraph config set development.shared_paths \"a, b/\" writes it"
+created = 2026-12-10 00:08:03+00:00
+started = 2026-12-10 00:08:23+00:00
+completed = 2026-12-10 00:10:11+00:00
+commit = "3ed92da96b3a6f6164713bae32511d0189ea8475"
 
 [[knowledge]]
 kind = "decision"

@@ -18,6 +18,7 @@ from flowgraph.work_item import Kind, WorkItemRow
 pytestmark = pytest.mark.command
 
 CREATED = datetime(2026, 1, 1, tzinfo=UTC)
+SHARED = ("README.md", "docs/")
 LINE = (
     "S-0002 cannot start: its Tasks name src/a.py, which the Tasks of S-0001, started, name too:"
     " land S-0001 first"
@@ -52,7 +53,7 @@ def holding(rows: list[WorkItemRow]) -> Store:
 
 def shared(other: WorkItemRow, mine: WorkItemRow) -> list[tuple[str, str]]:
     """The files the other row shares with the work item to start."""
-    return shared_files([other, mine], mine)
+    return shared_files([other, mine], mine, SHARED)
 
 
 MINE = row("S-0002", "backlog", "changed: src/a.py")
@@ -102,25 +103,25 @@ def test_a_file_put_out_of_bounds_is_not_named() -> None:
 
 def test_no_file_shared_raises_nothing() -> None:
     other = row("S-0001", "started", "changed: src/b.py")
-    assert check_files_free("S-0002", holding([other, MINE])) is None
+    assert check_files_free("S-0002", holding([other, MINE]), SHARED) is None
 
 
 def test_a_file_shared_is_refused_with_the_line_of_the_criterion() -> None:
     other = row("S-0001", "started", "changed: src/a.py")
     with pytest.raises(FilesHeldError) as error:
-        check_files_free("S-0002", holding([other, MINE]))
+        check_files_free("S-0002", holding([other, MINE]), SHARED)
     assert str(error.value) == LINE
 
 
 def test_a_work_item_not_in_backlog_is_left_to_the_start() -> None:
     other = row("S-0001", "started", "changed: src/a.py")
     started = row("S-0002", "started", "changed: src/a.py")
-    assert check_files_free("S-0002", holding([other, started])) is None
+    assert check_files_free("S-0002", holding([other, started]), SHARED) is None
 
 
 @pytest.mark.parametrize("text", ["T-0001", "F-0001", "no-id"])
 def test_a_text_that_is_no_work_item_id_is_left_to_the_start(text: str) -> None:
-    assert check_files_free(text, holding([MINE])) is None
+    assert check_files_free(text, holding([MINE]), SHARED) is None
 
 
 def test_every_kind_is_read() -> None:
@@ -130,5 +131,5 @@ def test_every_kind_is_read() -> None:
         asked.append(kind)
         return []
 
-    check_files_free("S-0002", replace(holding([]), find_work_item_rows=rows))
+    check_files_free("S-0002", replace(holding([]), find_work_item_rows=rows), SHARED)
     assert len(asked) == 4

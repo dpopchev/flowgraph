@@ -33,3 +33,12 @@ description = "It changes src/flowgraph/shortfall/model.py (Kind gains DOC_NO_ST
 check = "bash -c 'uv run pytest -q tests/functional/test_shortfall_docs.py'"
 expected_output = "fgraph shortfall prints after standing-line-path-gone the heading \"doc-no-standing-line (N)\" and each doc no live standing line governs as \"  docs/guide.md  Guide\" (the path alone when it has no heading); a kind that found nothing prints \"doc-no-standing-line (0)\"; with --format json \"kinds\" has five entries, the fifth doc-no-standing-line with its found list; a doc a live standing line governs is not listed, one only a line not standing governs is; the help of fgraph shortfall, its menu line in fgraph --help and the description of the tool shortfall name the five kinds; tests/mcp/tools/test_listed_size.py passes with CEILING unchanged at 18697"
 created = 2026-12-10 09:09:55+00:00
+
+[[tasks]]
+id = "T-1407"
+state = "backlog"
+title = "Name the fifth kind of fgraph shortfall in the reference -> docs/reference.md lists the five kinds"
+description = "It changes docs/reference.md alone; docs/domain-model.md (lines 1105, 1378) and docs/agents.md (line 46) name fgraph shortfall without its kinds, README.md not at all (draft of haiku-s0267). T-1399 of S-0265 and T-1404 of S-0266 change the same file. The check exited 1 on main."
+check = "bash -c \"grep -q 'doc-no-standing-line' docs/reference.md\""
+expected_output = "The shortfall paragraph of docs/reference.md (lines 29 to 47) and its example (lines 49 to 52) name doc-no-standing-line as the fifth kind, with its meaning: the docs, README.md and docs/**/*.md, that no live standing line governs"
+created = 2026-12-10 09:10:00+00:00

@@ -3154,7 +3154,11 @@ and its merge tool.
   open, newest first, each one line of at most 150 characters (a longer line is cut to its
   first 147 characters and three dots), none passed over, as many as `--budget`
   characters hold, 10000 where none is given, then the closing line `... N more: fgraph
-  knowledge --live` that counts every live line left out. A budget that is no whole
+  knowledge --live` that counts every live line left out. Of a live standing line it
+  prints its first sentence (S-0261), ended by a full stop before a capital letter or the
+  end of the text and cut to 200 characters with its three dots; no summary is stored
+  beside a line, and `first_sentence` of `src/flowgraph/context/sentence.py` reads it
+  from the text. A budget that is no whole
   number of 1 or more, or under what the status and the closing line take, is refused in
   one line, exit 2. It is of `READS`, so it takes no lock and writes nothing. Its modules
   are `src/flowgraph/context/model.py` (the budget and the cut, pure),

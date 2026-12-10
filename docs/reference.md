@@ -88,8 +88,11 @@ option beside `--name` and `--name` on the id of a work item, a Feature or a Tas
 An add of a Story, an Upkeep, a Bug, a Spike or a Feature given no `--about` still
 exits 0 and prints its `added ID` line alone on stdout. On stderr it writes one line,
 `fgraph: warning: ID is about no term: tag it with fgraph amend ID --about TERM`, naming
-the item and the amend that tags it (S-0215). `fgraph add task` and `fgraph add term`
-are never warned, as they take no `--about`.
+the item and the amend that tags it (S-0215). `fgraph add task` is never warned, as it takes
+no `--about`. An add of a term of the process (`fgraph add term gate`, a name of the process)
+is taken and writes one line on stderr, naming it and saying what it cannot be
+(`fgraph: warning: gate is a term of the process: it cannot be removed, renamed or amended, so
+the meaning given with --means stays`, B-0136). A term of the project is never warned.
 
 An item and a line of knowledge name the terms they are about, with `--about`
 once per term. `fgraph note`, `fgraph add` of a work item or a Feature and

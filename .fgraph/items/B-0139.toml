@@ -18,13 +18,15 @@ seen_on = "fgraph 0.42.0, main near d136bd72; read and timed by drafter sonnet-s
 
 [[tasks]]
 id = "T-1376"
-state = "started"
+state = "completed"
 title = "Read the files of all the commits of a record in one git read -> fgraph about of a file lists the same touched_by with two git commands, not two per commit"
 description = "Changes src/flowgraph/development/changed_git.py (new: changed_files_of(work_tree, commits) -> dict[str, list[str] | None], git cat-file --batch-check of SHA^{commit} lines on stdin, then git log --stdin --no-walk=unsorted -m --first-parent --name-only --format=%x01%H -z), src/flowgraph/development/git_command.py (run_git takes a keyword stdin: str = \"\"), src/flowgraph/development/no_steps.py (knows_no_commits), src/flowgraph/development/work_tree.py (the field changed_files_of, bound in open_git), src/flowgraph/about/file.py (file_links reads every commit once, touched a lookup), tests/functional/fake_git.py (reads: every read of the files of commits recorded; changed_files_of, changed_files and a shared files_of; open_git binds changed_files_of), tests/functional/test_about_file_reads.py (new: about work.txt over 4 completed Stories with Tasks makes one read and lists the same 4 items), tests/development/commit/test_changed_files_of.py (new, real git in tmp_path, identity by GIT_* env vars: two commits, a merge, an unknown sha, a short non-sha, an empty text and a duplicate, each equal to changed_files). The only Task of B-0139; make check before its commit. Decided by B-0139#1; drafted by drafter sonnet-b0139 on 2026-12-10, its draft code at /tmp/claude-1000/s/917999726438/scratchpad/draft/ (a guide), the full suite passing on it (8275)."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_about_file_reads.py tests/development/commit/test_changed_files_of.py"
 expected_output = "WorkTree.changed_files_of(commits) answers, for each commit, what changed_files answers (a merge what it brought to its first parent, an unknown sha None), in two git commands whatever the number of commits; file_links of src/flowgraph/about/file.py asks it once; fgraph about PATH lists the same touched_by; the fake git counts one read where it counted one per commit"
 created = 2026-12-10 00:58:35+00:00
 started = 2026-12-10 00:59:00+00:00
+completed = 2026-12-10 01:05:55+00:00
+commit = "4649f6afdde6d01d0f20352a3205ba0cc098b4df"
 
 [[knowledge]]
 kind = "decision"

@@ -15,6 +15,11 @@ progress = [
 ]
 filed_during = "B-0143"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0144 on 2026-12-10 on main at 831140a9 (fgraph installed from it), one run in a throwaway repository with the steps of B-0144: fgraph show S-0001 | cat -A printed \"line two\" and \"line three\" of the Task description at column 21; fgraph brief S-0001 printed the same Task lines at 21 and the Feature block \"  description  d1\" then \"d2\" at column 15; fgraph show T-0001 printed \"line two\" and \"line three\" at column 19; exit 0. CONFIRMS."
+on = 2026-12-10 08:27:38+00:00
+
 [criterion]
 observed = "From the draft of drafter sonnet-b0143 on fgraph 0.45.0 (7fd38688), read in the code and not run here: task_rows in src/flowgraph/status/show_task.py prints \"    {label:<17}{value}\" and _feature in src/flowgraph/brief/text.py prints the Feature description the same way, so a value of several lines prints its later lines at column 0. How a Task description of several lines prints was not checked."
 expected = "every later line of a value of several lines in the Task rows of fgraph show and the Feature block of fgraph brief sits under the column of its first value, as B-0143 does for the fields of a work item"

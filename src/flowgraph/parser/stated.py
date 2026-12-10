@@ -9,6 +9,7 @@ from flowgraph.across.term_about import about_asked
 from flowgraph.criterion import (
     Decision,
     OpenCriterion,
+    make_cases,
     make_decision,
     make_hypothesis,
     make_reproduced,
@@ -24,8 +25,9 @@ from flowgraph.store.store import Store
 def criterion_added(args: argparse.Namespace) -> OpenCriterion:
     """The criterion the arguments of an add state, in the form the kind added takes.
 
-    A Story given --rule states its Then in rules. Raises EmptyPartError naming the first part
-    that is blank, and RulesError when fewer rules are given than a Then stated in rules takes.
+    A Story given --rule states its Then in rules, one given --case in cases. Raises
+    EmptyPartError naming the first part that is blank, and RulesError or CasesError when fewer
+    rules or cases are given than the Then takes.
     """
     match args.kind:
         case "bug":
@@ -34,6 +36,8 @@ def criterion_added(args: argparse.Namespace) -> OpenCriterion:
             return make_hypothesis(args.hypothesis)
         case "story" if args.rule is not None:
             return make_rules(args.given, args.when, args.rule)
+        case "story" if args.case is not None:
+            return make_cases(args.given, args.when, args.case)
         case _:
             return make_scenario(args.given, args.when, args.then)
 

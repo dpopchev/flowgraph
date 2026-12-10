@@ -21,6 +21,14 @@ class DependsRow:
 
 
 @dataclass
+class CaseRow:
+    """One case of a Then stated in cases as plain data: its input and its output."""
+
+    input: str
+    output: str
+
+
+@dataclass
 class VerifiedRow:
     """The answer of the closing of a completed work item as plain data: the answer, the text
     the run printed and the time."""
@@ -85,8 +93,8 @@ class WorkItemRow:
 class WorkItemDetail:
     """One work item with its criterion and its Tasks as plain data, as a view reads it whole.
 
-    The parts of its criterion are those its kind states; the others are empty, its rules none
-    where it states no rules. Its reason and
+    The parts of its criterion are those its kind states; the others are empty, its rules and its
+    cases none where it states none. Its reason and
     what it waits on while it is blocked; its reason alone once it is removed; both empty
     otherwise. What it realizes is the place of the criterion of its Feature, and what is
     realized the text of that criterion, set by the view that reads the Feature: empty where it
@@ -102,6 +110,7 @@ class WorkItemDetail:
     when: str = ""
     then: str = ""
     rules: list[str] | None = None
+    cases: list[CaseRow] | None = None
     observed: str = ""
     expected: str = ""
     steps: str = ""
@@ -142,6 +151,13 @@ CRITERION_PARTS = (
     "decision",
     "answer",
 )
+
+
+def cases_stated(detail: WorkItemDetail) -> list[dict[str, str]] | None:
+    """The cases of a work item as input and output by name; none where it states no cases."""
+    if detail.cases is None:
+        return None
+    return [{"input": each.input, "output": each.output} for each in detail.cases]
 
 
 def criterion_stated(detail: WorkItemDetail) -> dict[str, str]:

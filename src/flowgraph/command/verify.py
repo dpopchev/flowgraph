@@ -12,6 +12,7 @@ from flowgraph import work_item
 from flowgraph.across.feature_item import parent_named
 from flowgraph.criterion import (
     Answer,
+    Cases,
     Defect,
     Hypothesis,
     Reproduced,
@@ -38,6 +39,9 @@ from flowgraph.work_item.verification import TAKES
 
 # What a no on a Story stated in rules does not yet do, until S-0255.
 NO_BUG_OF_RULES = "the Bug a no at fgraph verify files for a Then stated in rules"
+
+# What a no on a Story stated in cases does not yet do, until S-0255.
+NO_BUG_OF_CASES = "the Bug a no at fgraph verify files for a Then stated in cases"
 
 
 def _verified_id(item: str) -> WorkItemId:
@@ -113,10 +117,12 @@ def _no_reacted(
     verified: CompletedWorkItem, text: str, on: datetime
 ) -> tuple[str, tuple[Happened, ...]]:
     """The warning a no on the work item prints, and what it files: the Bug that amends it, or
-    none and the warning for a Then stated in rules."""
+    none and the warning for a Then stated in rules or in cases."""
     match verified.criterion:
         case Rules():
             return f"{not_implemented(NO_BUG_OF_RULES)}\n", ()
+        case Cases():
+            return f"{not_implemented(NO_BUG_OF_CASES)}\n", ()
         case Scenario() | Defect() | Reproduced() | Hypothesis() | Answer():
             return "", (ClosingAnsweredNo(verified, text, on),)
         case _ as unreachable:

@@ -1,6 +1,7 @@
 """What a work item states and proves: the criterion its kind takes, and its commit or none."""
 
 from flowgraph.criterion.blank import EmptyPartError, said
+from flowgraph.criterion.cases import LEAST_CASES, Case, Cases, CasesError, make_cases
 from flowgraph.criterion.evidence import (
     NO_COMMIT,
     Commit,
@@ -43,11 +44,15 @@ from flowgraph.criterion.run import run_line
 from flowgraph.criterion.warn import not_implemented
 
 __all__ = [
+    "LEAST_CASES",
     "LEAST_RULES",
     "NO_COMMIT",
     "NO_REPLY",
     "STATES",
     "Answer",
+    "Case",
+    "Cases",
+    "CasesError",
     "Commit",
     "CommitError",
     "CommitNeededError",
@@ -73,6 +78,7 @@ __all__ = [
     "criterion_rules",
     "evidence_text",
     "evidence_written",
+    "make_cases",
     "make_commit",
     "make_decision",
     "make_defect",

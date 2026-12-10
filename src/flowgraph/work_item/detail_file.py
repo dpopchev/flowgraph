@@ -7,6 +7,7 @@ import tomllib
 from pathlib import Path
 
 from flowgraph.held import task_row
+from flowgraph.held.file import AnyCriterionFile, CasesFile
 from flowgraph.knowledge import KnowledgeRow
 from flowgraph.record.parse_memo import Parse
 from flowgraph.work_item.file import files_of, held_path, read_named
@@ -20,7 +21,14 @@ from flowgraph.work_item.held_file import (
 )
 from flowgraph.work_item.id import Kind, WorkItemId
 from flowgraph.work_item.progress import ProgressRow
-from flowgraph.work_item.views import DependsRow, VerifiedRow, WorkItemDetail
+from flowgraph.work_item.views import CaseRow, DependsRow, VerifiedRow, WorkItemDetail
+
+
+def _case_rows(criterion: AnyCriterionFile) -> list[CaseRow] | None:
+    """The cases of a criterion table of cases as rows, none for every other table."""
+    if isinstance(criterion, CasesFile):
+        return [CaseRow(each.input, each.output) for each in criterion.cases]
+    return None
 
 
 def read_work_item_detail(
@@ -66,7 +74,8 @@ def read_work_item_detail(
         amends=held.amends,
         verified=None if answer is None else VerifiedRow(answer.answer, answer.text, answer.on),
         progress=[ProgressRow(line.noted, line.text, line.task) for line in held.progress],
-        **held.criterion.model_dump(),
+        **held.criterion.model_dump(exclude={"cases"}),
+        cases=_case_rows(held.criterion),
     )
 
 

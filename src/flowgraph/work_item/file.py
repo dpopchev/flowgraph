@@ -14,6 +14,7 @@ from typing import assert_never
 from pydantic import ValidationError
 
 from flowgraph.criterion import (
+    CasesError,
     CommitError,
     CriterionError,
     DecisionError,
@@ -197,6 +198,7 @@ def read_work_item(
         NoTaskError,
         TaskInProgressError,
         CriterionError,
+        CasesError,
         RulesError,
         DecisionError,
         FeatureIdError,

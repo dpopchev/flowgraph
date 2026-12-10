@@ -18,6 +18,7 @@ from flowgraph.command.start import FeatureNotStartedError, NoWorkItemError
 from flowgraph.command.start_branch import BranchExistsError
 from flowgraph.context import ContextBudgetError
 from flowgraph.criterion import (
+    CasesError,
     CommitError,
     CommitNeededError,
     CriterionError,
@@ -154,6 +155,7 @@ REFUSED = (
     EmptyPartError,
     CriterionError,
     RulesError,
+    CasesError,
     DecisionError,
     NoPartError,
     NoSuchPartError,

@@ -18,7 +18,7 @@ from flowgraph.status.buckets import BUCKETS
 from flowgraph.status.waits import waits_on
 from flowgraph.store.store import KINDS
 from flowgraph.task.model import TaskRow
-from flowgraph.work_item.views import WorkItemDetail, criterion_stated
+from flowgraph.work_item.views import WorkItemDetail, cases_stated, criterion_stated
 
 # The two formats of brief; the first is the default.
 TEXT = "text"
@@ -65,10 +65,10 @@ def _task(task: TaskRow) -> Part:
 
 
 def _criterion(detail: WorkItemDetail) -> Part:
-    """The parts of the criterion of every kind, its rules among them; those its kind does not
-    state are null."""
+    """The parts of the criterion of every kind, its rules and its cases among them; those
+    its kind does not state are null."""
     stated = {part: text or None for part, text in criterion_stated(detail).items()}
-    return {**stated, "rules": detail.rules}
+    return {**stated, "rules": detail.rules, "cases": cases_stated(detail)}
 
 
 def _feature(feature: FeatureBrief | None) -> Part | None:

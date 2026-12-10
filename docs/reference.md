@@ -2701,6 +2701,11 @@ fgraph verify S-0002 --no "status listed no reason"
 # [WARN] not implemented yet: the Bug a no at fgraph verify files for a Then stated in rules
 ```
 
+A Story stated in cases (`--case`) answers a no the same way: the answer is kept,
+no Bug is filed, and the warning
+`[WARN] not implemented yet: the Bug a no at fgraph verify files for a Then stated in cases`
+follows the answer, until S-0255, and the verify exits 0.
+
 A started Task that cannot go on is blocked, with the reason and who or what
 it waits on. It stays in InProgress and `fgraph show` lists it as blocked:
 
@@ -2844,6 +2849,8 @@ part written over several lines is printed on one. A Story stated in rules
 prints, until S-0256, the warning
 `[WARN] not implemented yet: the run line of a Then stated in rules` in place
 of its run line, and the land exits 0.
+A Story stated in cases prints the warning
+`[WARN] not implemented yet: the run line of a Then stated in cases` in the same place.
 
 It merges the branch `wi/S-0001-*` into `main` as one merge commit under
 that message, completes the Story at that commit, commits the record as

@@ -12,3 +12,15 @@ observed = "fgraph about of a file of src/ takes over 100 seconds on the record 
 expected = "fgraph about PATH answers in under 10 seconds on that record, listing the same touched_by"
 steps = "1. in the checkout of flowgraph: time uv run fgraph about src/flowgraph/about/view.py"
 seen_on = "fgraph 0.42.0, main near d136bd72; read and timed by drafter sonnet-s0233 on 2026-12-10, once, not reproduced by the coordinator"
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-b0139, who confirmed the cause by a profile (1761 calls of changed_files, 3676 git processes, 24 of 27 s) and timed fgraph about src/flowgraph/about/view.py at 23.9 s before and 4.6 s after on this machine (the 100 s of the observed not reproduced; the floor of about 4.5 s is startup and reading the record): one Task, complexity medium -- a work-tree read changed_files_of(commits) answering every commit in two git commands (cat-file --batch-check, then log --stdin --no-walk --first-parent --name-only), used once by file_links; pinned by a count of git reads on the fake, the timing kept as the evidence of the verify. The second Task the drafter offered, the same read for fgraph about of a term (about 0.5 s of a 5 s run), is not filed: it gains nothing against the 10 s of the expected; filed when a term's read is seen slow."
+noted = 2026-12-10 00:58:31+00:00
+mark = "standing"
+about = [
+    "record",
+]
+governs = [
+    "src/flowgraph/about/file.py",
+]

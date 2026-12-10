@@ -13,6 +13,7 @@ from flowgraph.criterion.evidence import (
     evidence_written,
     make_commit,
 )
+from flowgraph.criterion.failing import Failing, FailingTestError, make_failing
 from flowgraph.criterion.model import (
     NO_REPLY,
     STATES,
@@ -63,6 +64,8 @@ __all__ = [
     "Defect",
     "EmptyPartError",
     "Evidence",
+    "Failing",
+    "FailingTestError",
     "Hypothesis",
     "NoCommit",
     "NoReply",
@@ -82,6 +85,7 @@ __all__ = [
     "make_commit",
     "make_decision",
     "make_defect",
+    "make_failing",
     "make_hypothesis",
     "make_reproduced",
     "make_rules",

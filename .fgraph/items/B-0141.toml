@@ -23,3 +23,8 @@ description = "Changes src/flowgraph/parser/shortfall.py (the help string of the
 check = "uv run pytest -q tests/parser/test_help.py tests/mcp/reads/test_shortfall_tool.py tests/mcp/tools/test_listed_size.py"
 expected_output = "fgraph shortfall --help prints a description naming the four kinds; the menu line of shortfall in fgraph --help names the four kinds; SHORTFALL.description names the four kinds and the tools/list answer stays under the ceiling of tests/mcp/tools/test_listed_size.py; new tests assert each against every member of Kind of src/flowgraph/shortfall/model.py"
 created = 2026-12-10 06:34:03+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the developer on 2026-12-10 (pick subhelp), from the draft of drafter haiku-b0141: one Task, complexity low. The drafter found that fgraph shortfall --help prints no description and that \"the items about no term, by bucket\" is the menu line of fgraph --help; the criterion is kept as written and the Task gives the subparser a description naming the four kinds, besides the menu line and the tool description. The drafter's split into a guard Task of tests and a Task of wording is not filed: the guard's check would still fail at its completion. The tool description drops \"by bucket\" to stay under the ceiling of tests/mcp/tools/test_listed_size.py (18641 of 18649 measured in the clone)."
+noted = 2026-12-10 06:34:06+00:00

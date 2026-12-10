@@ -1060,7 +1060,7 @@ its count and each linked item is one line, its id, its bucket and its title.
   others, nearest first, each once, with its bucket, its title and `(via ID)`, the work
   item whose depends on names it. A completed work item is neither listed nor followed,
   since it holds nothing back; a removed one is listed and followed, as `fgraph start`
-  names it. A Feature or a term is refused, exit 2, in one line: `--through is answered
+  names it. A Feature is refused, exit 2, in one line: `--through is answered
   for a work item, the ref of a knowledge line or a file: F-0001 is none of them`.
   `--format json` prints `id`, `kind`, `title` and `waits_for` (`bucket`, `id`, `title`, `via`). It
   is read by `waits_through` of `src/flowgraph/relation/model.py`, the shell
@@ -1085,14 +1085,25 @@ its count and each linked item is one line, its id, its bucket and its title.
   every term those are a kind of or part of, to any depth, nearest first, each with its
   meaning and its edge, spelled as `fgraph graph` spells its edges: `(S-0001#2 about gate)`
   or `(gate part of lane)`. The walk goes up, where `fgraph about` of a term goes down. A
-  file no live line governs is said so in one line, exit 0; a term is refused, exit 2, in
-  the one line above. A file is read from the disk or from the lines that govern it, never
+  file no live line governs is said so in one line, exit 0; a word that is none of an id,
+  a ref, a term and a file is refused, exit 2, in the one line above. A file is read from the disk or from the lines that govern it, never
   from git. `--format json` prints `governed_by` (the nine keys of a line), `kind`
   (`file`), `path` and `terms` (`from`, `meaning`, `name`, `relation`). It is read by
   `terms_reached` of `src/flowgraph/across/term_reach.py`, worded by `src/flowgraph/about/rules.py`
   and asked through `src/flowgraph/about/through.py`. The reading of path-to-invariant
   resolution of the first pass is the one its Feature's open finding keeps.
-- The bound of the three questions (U-0041) is measured by `make bench`
+- `--through` of a term (S-0266) lists, of a term, the live lines that are not open
+  (B-0115#4) about it and about each term it is a kind of or part of, to any depth,
+  newest first, each with the files it governs, the terms above it with their edges under
+  `Terms`, and under `Work items` each work item in the Backlog, started or blocked that is
+  about the term itself or whose Tasks name a file those lines govern, with `(about TERM)`
+  or `(names PATH)`; one about an upper term alone is not listed. A term no live line is
+  about is said so in one line, exit 0. `--format json` prints `governed_by`, `items`,
+  `kind` (`term`), `name` and `terms`. It is read by `term_rules` of
+  `src/flowgraph/about/term.py` and asked through `src/flowgraph/about/through.py`. It walks
+  up, where several ids (`src/flowgraph/about/several.py`) and `fgraph about TERM` read a
+  term down: two reads of the lines of a term in opposite directions (S-0266#1).
+- The bound of the five questions (U-0041) is measured by `make bench`
   (`tests/bench/questions.py`, the target in `mk/python.mk`) on a synthetic record of
   1,500 files, a hundred runs each in one process: the medians of the run of 2026-12-01
   on the commit `58c2e468` were 1258.2 ms (`waits for`), 1828.2 ms (`touched`) and

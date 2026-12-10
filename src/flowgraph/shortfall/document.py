@@ -13,6 +13,7 @@ from itertools import groupby
 from flowgraph.graph import FormatError, nodes_and_edges
 from flowgraph.shortfall.items import items_about_no_term
 from flowgraph.shortfall.model import Finding, Kind
+from flowgraph.shortfall.terms import terms_nothing_is_about
 from flowgraph.store.store import Store
 
 
@@ -40,14 +41,20 @@ def _items(store: Store) -> list[Finding]:
 
 
 # The registry: the reader of each kind; a kind is added with one member of Kind and one entry.
-READERS: Mapping[Kind, Reader] = {Kind.ITEM_ABOUT_NO_TERM: _items}
+READERS: Mapping[Kind, Reader] = {
+    Kind.ITEM_ABOUT_NO_TERM: _items,
+    Kind.TERM_NOTHING_IS_ABOUT: terms_nothing_is_about,
+}
 
 
 def _kind_text(kind: Kind, found: list[Finding]) -> str:
-    """One kind: its heading with its count, then each bucket and the lines under it."""
+    """One kind: its heading with its count, then its findings by bucket, or flat with no bucket."""
     lines = [f"{kind} ({len(found)})"]
     for bucket, group in groupby(found, key=lambda each: each.bucket):
         members = list(group)
+        if bucket is None:
+            lines += [f"  {each.subject}  {each.title}" for each in members]
+            continue
         lines.append(f"  {bucket} ({len(members)})")
         lines += [f"    {each.subject}  {each.title}" for each in members]
     return "\n".join(lines) + "\n"

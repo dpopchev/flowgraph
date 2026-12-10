@@ -29,16 +29,22 @@ show` refuses it, with nothing on stdout.
 `fgraph shortfall` lists where the record falls short of its vocabulary, one heading a kind, as
 `item-about-no-term (2)`; the first kind lists the Features and work items about no term, never a
 Task, under their bucket (`backlog`, `in-progress`, `completed`; a removed item is left out), each
-as its id and its title. A kind that found nothing prints its heading with the count 0. It writes
-nothing and takes no lock (S-0230). `--format json` prints the same findings as one JSON
-document, `{"kinds": [{"kind": "item-about-no-term", "found": [{"bucket": ..., "subject": ID,
-"title": ...}]}]}`, keys sorted, every kind present even with `found` empty; another format is
-refused, exit 2, naming the word and the formats `text` and `json`.
+as its id and its title. The second kind, `term-nothing-is-about`, lists each project term that no
+Feature or work item (a removed one included) and no knowledge line is about, by name, with its
+meaning and no bucket; a term of the process is left out. A kind that found nothing prints its
+heading with the count 0. It writes nothing and takes no lock (S-0230, S-0244). `--format json`
+prints the same findings as one JSON document, `{"kinds": [{"kind": "item-about-no-term",
+"found": [{"bucket": ..., "subject": ID, "title": ...}]}, {"kind": "term-nothing-is-about",
+"found": [{"bucket": null, "subject": NAME, "title": MEANING}]}]}`, keys sorted, every kind present
+even with `found` empty; another format is refused, exit 2, naming the word and the formats `text`
+and `json`.
 
 ```sh
 fgraph shortfall            # item-about-no-term (1)
                             #   backlog (1)
                             #     S-0003  the title of an item about no term
+                            # term-nothing-is-about (1)
+                            #   widget  a part that holds
 ```
 
 A term is of the process of fgraph when its name is one of the 22 fgraph holds

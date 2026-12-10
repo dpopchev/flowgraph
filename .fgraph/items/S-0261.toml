@@ -12,6 +12,7 @@ about = [
 complexity = "medium"
 created = 2026-12-10 08:12:24+00:00
 started = 2026-12-10 11:36:55+00:00
+agent = "sonnet-s0261"
 
 [criterion]
 given = "A record that holds a standing line whose text is of several sentences, longer than fgraph context prints of a line, so that the context cuts it after its first characters"

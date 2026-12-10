@@ -1,0 +1,21 @@
+id = "S-0253"
+state = "backlog"
+title = "Raise the kinds of work item whose Then is stated in rules or cases from the Story to the Upkeep too"
+description = "The Upkeep takes the Scenario by the same default as the Story (src/flowgraph/work_item/id.py, read by sonnet-criterionforms); its options are declared apart, at src/flowgraph/parser/add.py:33-38."
+parent = "F-0049"
+realizes = 3
+about = [
+    "criterion",
+    "form",
+    "upkeep",
+]
+complexity = "low"
+created = 2026-12-10 07:52:42+00:00
+depends_on = [
+    "S-0252",
+]
+
+[criterion]
+given = "A record where fgraph add story takes rules and cases, and fgraph add upkeep refuses an Upkeep without --then"
+when = "fgraph add upkeep TITLE --given G --when W --rule R1 --rule R2 is run, and again with one --case per case, then fgraph show of each Upkeep"
+then = "Both Upkeeps are added, and fgraph show prints the rules of the first and the cases of the second as it prints those of a Story"

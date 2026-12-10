@@ -1,5 +1,5 @@
 id = "S-0254"
-state = "started"
+state = "completed"
 title = "Raise the forms of a Then that fgraph brief prints from one state to rules and cases too"
 description = "The brief is what a lane is handed, so a work item stated in rules or cases is worked by a lane only once this lands. The text of the brief is the text of the show (src/flowgraph/brief/text.py:58); its JSON is built apart (src/flowgraph/brief/document.py), both read by sonnet-criterionforms."
 parent = "F-0049"
@@ -12,7 +12,9 @@ about = [
 complexity = "low"
 created = 2026-12-10 07:52:44+00:00
 started = 2026-12-10 20:27:54+00:00
+completed = 2026-12-10 20:33:10+00:00
 agent = "haiku-s0254"
+commit = "4a88f837"
 depends_on = [
     "S-0252",
 ]

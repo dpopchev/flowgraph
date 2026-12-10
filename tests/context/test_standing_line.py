@@ -43,9 +43,20 @@ def test_a_line_about_no_term_says_no_term() -> None:
     assert standing_line(entry(governs=["a.py"])) == "S-0001#1  a.py  no term  a short text\n"
 
 
-def test_a_text_longer_than_100_characters_is_cut_to_100_with_its_three_dots() -> None:
-    text = "x" * 150
-    assert standing_line(entry(text=text)) == "S-0001#1  no file  no term  " + "x" * 97 + "...\n"
+def test_two_sentences_give_the_first() -> None:
+    assert standing_line(entry(text="It rules a file. It was decided.")) == (
+        "S-0001#1  no file  no term  It rules a file.\n"
+    )
+
+
+def test_a_first_sentence_of_250_characters_is_cut_to_200_with_its_three_dots() -> None:
+    assert standing_line(entry(text="x" * 250 + ". Next.")) == (
+        "S-0001#1  no file  no term  " + "x" * 197 + "...\n"
+    )
+
+
+def test_a_sentence_of_150_characters_is_whole() -> None:
+    assert standing_line(entry(text="z" * 150)) == "S-0001#1  no file  no term  " + "z" * 150 + "\n"
 
 
 def test_a_text_of_exactly_100_characters_is_kept_whole() -> None:

@@ -2488,8 +2488,10 @@ status` prints, the notes of local/inbox above the Backlog among them (S-0204), 
 term names of the record: `project:` names the terms of the project and `process:` those
 of the process, each name sorted, with no meaning (`fgraph about TERM` reads it). Then the
 live standing lines, newest first, each on its line as its ref, the files it governs or
-`no file`, the terms it is about or `no term`, and its text on one line cut to 100
-characters, its three dots included, at most half of what the budget has left. Then the
+`no file`, the terms it is about or `no term`, and the first sentence of its text on
+one line (S-0261): it ends at a full stop followed by whitespace and a capital letter, or
+at the end of the text, and is cut to 200 characters, its three dots included; no
+summary is stored beside a line. At most half of what the budget has left. Then the
 open questions of the record, the live lines marked open, newest first, each on its line
 and cut to 150 characters, as many as fit. The open questions take all that is left. A
 section that leaves lines out ends in its own closing line: `... N more terms: fgraph

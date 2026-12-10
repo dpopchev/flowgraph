@@ -2,6 +2,7 @@
 
 from flowgraph.across.knowledge_list import KnowledgeEntry, knowledge_text, listed_knowledge
 from flowgraph.context.model import make_budget, session_text
+from flowgraph.context.sentence import first_sentence
 from flowgraph.status import Tops, status_item
 from flowgraph.status.next import StartLimit
 from flowgraph.store.store import Store
@@ -9,8 +10,6 @@ from flowgraph.term.process import TermOf, term_of
 
 # The characters a question is cut to, its three dots included.
 WIDTH = 150
-# The characters the text of a standing line is cut to, its three dots included.
-STANDING_WIDTH = 100
 
 
 def cut_question(line: str) -> str:
@@ -26,17 +25,14 @@ def cut_question(line: str) -> str:
 
 
 def standing_line(entry: KnowledgeEntry) -> str:
-    """The line of a standing line: its ref, its files, its terms and its text cut short.
+    """The line of a standing line: its ref, files, terms and the first sentence of its text.
 
-    The files and the terms read "no file" and "no term" when none; the text is turned onto one
-    line and cut to 100 characters, its three dots included, and the head is kept whole.
+    The files and the terms read "no file" and "no term" when none; the sentence is that of
+    first_sentence, on one line and cut to 200 characters, its three dots included.
     """
     files = ", ".join(entry.governs) or "no file"
     terms = ", ".join(entry.about) or "no term"
-    one = entry.text.replace("\n", " ")
-    if len(one) > STANDING_WIDTH:
-        one = one[: STANDING_WIDTH - 3] + "..."
-    return f"{entry.ref}  {files}  {terms}  {one}\n"
+    return f"{entry.ref}  {files}  {terms}  {first_sentence(entry.text)}\n"
 
 
 def context_output(budget: str, store: Store, tops: Tops, limit: StartLimit) -> str:

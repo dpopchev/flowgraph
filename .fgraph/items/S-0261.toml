@@ -12,6 +12,7 @@ about = [
 complexity = "medium"
 created = 2026-12-10 08:12:24+00:00
 started = 2026-12-10 11:36:55+00:00
+agent = "sonnet-s0261"
 
 [criterion]
 given = "A record that holds a standing line whose text is of several sentences, longer than fgraph context prints of a line, so that the context cuts it after its first characters"
@@ -20,27 +21,36 @@ then = "The context prints the first sentence of the line whole in place of its 
 
 [[tasks]]
 id = "T-1411"
-state = "backlog"
+state = "completed"
 title = "Add first_sentence of the text of a line -> a pure function that ends at the first full stop before a capital letter or the end, cut at 200 characters"
 description = "It changes src/flowgraph/context/sentence.py (new: SENTENCE_WIDTH, first_sentence) and tests/context/test_sentence.py (new). From the draft of drafter sonnet-s0261 of 2026-12-10 at 4c41519f: of the 103 live standing lines, 1 first sentence fits in 100 characters, 11 in 200, the median is 321 and the longest 1089; the width 200 is decided by the coordinator that day as one constant, so most lines written before the wording rule still print cut. The check exited 4 on main."
 check = "bash -c 'uv run pytest -q tests/context/test_sentence.py'"
 expected_output = "first_sentence(text) of src/flowgraph/context/sentence.py returns the first sentence of a text on one line (whitespace runs one space): it ends at a full stop followed by whitespace and a capital letter, or by the end; a ref (S-0001#2), a path (src/a.py), a version (v0.30.0) and a stop before a lowercase word or (2) do not end it; a sentence longer than SENTENCE_WIDTH = 200 is cut to 197 characters and \"...\"; a sentence of exactly 200 is whole; the empty text gives the empty text"
 created = 2026-12-10 09:13:08+00:00
+started = 2026-12-10 11:37:30+00:00
+completed = 2026-12-10 11:38:08+00:00
+commit = "bd637087ef877a2f0e179abc947fa285bf5d6712"
 
 [[tasks]]
 id = "T-1412"
-state = "backlog"
+state = "completed"
 title = "Print the first sentence of a standing line in fgraph context -> in place of its first 100 characters"
 description = "It changes src/flowgraph/context/read.py (standing_line calls first_sentence; STANDING_WIDTH, read by nothing else, is dropped; the docstring), tests/context/test_standing_line.py (test_a_text_longer_than_100_characters_is_cut_to_100_with_its_three_dots replaced by: two sentences give the first, a first sentence of 250 is cut to 200, one sentence of 150 is whole, a newline is a space; test_a_text_of_exactly_100_characters_is_kept_whole stays) and tests/functional/test_context_sentence.py (new, the Given/When/Then of S-0261, in the shape of tests/functional/test_context_vocabulary.py). The hook session-context of ~/.claude runs fgraph context and takes the change with no edit; fgraph brief, about, show and knowledge print the text whole (S-0227#3) and are not changed. From the draft of sonnet-s0261: the sample edit failed only the replaced test, 8382 passed; make check not run. The check exited 4 on main."
 check = "bash -c 'uv run pytest -q tests/context/test_standing_line.py tests/functional/test_context_sentence.py'"
 expected_output = "standing_line of src/flowgraph/context/read.py prints first_sentence(entry.text) where it printed the text cut to 100; a line of one short sentence prints as before; on a record holding a standing line of three sentences, one of one short sentence and one whose first sentence is 250 characters, fgraph context prints the first sentence of the first, the short one whole and the third cut to 200 with its three dots, and no later sentence"
 created = 2026-12-10 09:13:16+00:00
+started = 2026-12-10 11:38:10+00:00
+completed = 2026-12-10 11:38:51+00:00
+commit = "705419c091e0a7193c71cec70f22e20ae49561af"
 
 [[tasks]]
 id = "T-1413"
-state = "backlog"
+state = "completed"
 title = "Describe the first sentence of a standing line in the text of fgraph context in the docs -> docs/reference.md and docs/domain-model.md"
 description = "It changes docs/reference.md and docs/domain-model.md, which T-1399 of S-0265, T-1404 of S-0266 and T-1410 of S-0262 change in other passages. README.md needs no change. From the draft of sonnet-s0261; the check exited 1 on main."
 check = "bash -c 'grep -q \"first sentence\" docs/reference.md && grep -q \"first sentence\" docs/domain-model.md'"
 expected_output = "docs/reference.md (the paragraph of fgraph context near lines 2455-2475) and docs/domain-model.md (the bullet on fgraph context near lines 3134-3145) say that fgraph context prints of a standing line its first sentence, ended by a full stop before a capital letter or the end, cut to 200 characters with its three dots, and that no summary is stored"
 created = 2026-12-10 09:13:24+00:00
+started = 2026-12-10 11:38:53+00:00
+completed = 2026-12-10 11:42:25+00:00
+commit = "fdaf14e3862630efb6dfe399c43a1fb240326cf5"

@@ -60,10 +60,10 @@ created = 2026-12-10 15:58:39+00:00
 [[tasks]]
 id = "T-1434"
 state = "backlog"
-title = "Warn from brief, land, verify and amend on a Story of cases -> each prints [WARN] not implemented yet: WHAT and exits 0, nothing written"
-description = "It changes src/flowgraph/brief/document.py, src/flowgraph/criterion/run.py, src/flowgraph/work_item/verify.py, src/flowgraph/work_item/amend.py, src/flowgraph/work_item/amend_criterion.py and tests/functional/test_story_cases_warn.py (new), with a Cases case beside the rules case S-0251 adds, through the warn helper S-0251 leaves; the names are an estimate, set from the diff of S-0251 (S-0252#1). The first command exited 4 on main."
-check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_story_cases_warn.py && uv run pytest -q -p no:cacheprovider tests/functional tests/work_item tests/criterion tests/brief && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright'"
-expected_output = "On a Story of cases, fgraph brief, fgraph land, fgraph verify --no and fgraph amend each exit 0, print the WARN line naming the command, and change no file of the record"
+title = "Show the warnings of a Story of cases at fgraph land and fgraph verify --no -> each prints its WARN line, exits 0, and the answer is kept with no Bug"
+description = "It changes tests/functional/test_story_cases_warn.py (new, built like tests/functional/test_verify_no_rules.py with --case twice) and docs/reference.md (the verify --no section near lines 2694-2702 and the land text near 2838-2846). No src file changes: T-1430 builds the warnings, this Task proves them end to end; its red is the grep of the docs. Re-drafted by sonnet-s0252 (S-0252#2)."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_story_cases_warn.py && uv run pytest -q -p no:cacheprovider tests/functional tests/command tests/criterion && grep -q -F \"Then stated in cases\" docs/reference.md && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines'"
+expected_output = "On a completed Story of cases, fgraph verify S-0001 --no TEXT exits 0, prints \"verified S-0001 no\" then the WARN line of the Bug, keeps the answer no and files no Bug; fgraph land prints the run-line WARN line in place of its run line and exits 0; fgraph brief and fgraph verify --yes are unchanged; docs/reference.md names both warnings with the words \"Then stated in cases\""
 created = 2026-12-10 15:58:48+00:00
 
 [[tasks]]

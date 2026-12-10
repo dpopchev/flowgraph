@@ -1,0 +1,21 @@
+id = "F-0049"
+state = "backlog"
+title = "Raise the forms the Then of a Story or an Upkeep is stated in from one to three"
+description = "From the request of the developer of 2026-12-10: a Story should be stated either as a Given / When / Then, or as a rule checklist, or as an input-output table. Every form keeps one Given and one When; rules and cases take the place of the Then alone. Exactly one of --then, --rule and --case is given; the spelling of the options is settled at the draft of the first Story. The item file keys are rules and cases, distinct from then, since the file model tells the forms apart by their key sets (src/flowgraph/held/file.py:40-46 and :93, read by sonnet-criterionforms). Between the first Story and the ones for brief, land, verify, amend and the tools, a command that does not yet read rules or cases prints [WARN] not implemented yet: WHAT and exits 0. fgraph verify stays one yes or no per work item. Not in this Feature: an evaluation matrix as the hypothesis of a Spike, a failing test id as the steps of a Bug, and the wording rules of titles, which go to ~/.claude as notes."
+about = [
+    "criterion",
+    "form",
+    "story",
+    "upkeep",
+]
+created = 2026-12-10 07:51:56+00:00
+criteria = [
+    "fgraph add story with a Given, a When and one --rule per rule adds a Story, and fgraph show lists each rule on a line of its own, its JSON as a list",
+    "fgraph add story with a Given, a When and one --case per case adds a Story, and fgraph show prints each case as its input and its output",
+    "fgraph add upkeep takes rules and cases as fgraph add story does, and fgraph show prints them the same way",
+    "fgraph brief of a work item stated in rules or cases prints them, as text and as JSON, so a lane can be handed one",
+    "fgraph land of a work item stated in rules or cases prints one run: line per rule or case",
+    "fgraph verify --no of a work item stated in rules or cases files a Bug whose expected is the rules or cases and whose steps are the When",
+    "fgraph amend rewrites the Then of a work item in Backlog as rules or cases, and back to one state",
+    "The tools add_story, add_upkeep and amend of fgraph mcp take rules and cases",
+]

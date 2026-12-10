@@ -139,3 +139,14 @@ about = [
 supersedes = [
     "S-0266#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "An open line noted with --supersedes of a standing line does mark it superseded, so S-0266#4 does not reproduce and no Bug is filed. Run by subagent haiku-s0266 on 2026-12-10 with fgraph 0.47.0 in a fresh record: fgraph note S-0001 --finding \"open doubt\" --mark open --supersedes S-0001#1 exited 0, fgraph show S-0001#1 then held superseded_by [\"S-0001#2\"], and fgraph knowledge --live no longer listed S-0001#1; a standing line superseding it as a control did the same. Settled by the coordinator on the word of the developer of that day (close) at the close of F-0050; filed again if the sighting recurs with its output kept."
+noted = 2026-12-10 12:44:19+00:00
+about = [
+    "knowledge-line",
+]
+supersedes = [
+    "S-0266#4",
+]

@@ -33,3 +33,13 @@ description = "It changes docs/domain-model.md. From the draft of haiku-s0269; t
 check = "bash -c 'test \"$(grep -c \"nor the decision and the answer of a Spike\" docs/domain-model.md)\" = 0'"
 expected_output = "The paragraph of docs/domain-model.md near lines 1643-1647 lists land with directory, id, message, decision and answer, and no longer says that no tool takes the decision and the answer of a Spike"
 created = 2026-12-10 16:18:23+00:00
+
+[[tasks]]
+id = "T-1447"
+state = "backlog"
+title = "Land a Spike with its decision and answer through the tool land of fgraph mcp -> a functional test of the criterion of S-0269"
+description = "A guard: it changes tests/functional/test_mcp_land_spike.py alone (new, built as tests/functional/test_mcp_closing.py is), so once the first Task is done its check passes on its first run. From the draft of haiku-s0269."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_land_spike.py'"
+guard = true
+expected_output = "tests/functional/test_mcp_land_spike.py: in a record with the development on and a Spike whose one Task is completed, the tool land called with message, decision and answer lands the Spike, and fgraph show of it holds the decision and the answer; one assert per test, marked functional, no unittest.mock"
+created = 2026-12-10 16:18:28+00:00

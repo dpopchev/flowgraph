@@ -2,7 +2,8 @@
 
 Of a work item, every work item it waits for through depends on (S-0176); of the ref of a
 knowledge line, what it touched (S-0177); of a file, the live lines that govern it and every term
-they reach through is a and part of (S-0178). A shell of the view: it reads the record as plain
+they reach through is a and part of (S-0178); of a term, the live lines about it and about each
+term it is a kind of or part of (S-0266). A shell of the view: it reads the record as plain
 data and writes nothing.
 """
 
@@ -11,6 +12,7 @@ from pathlib import Path
 from flowgraph.about.document import JSON, TEXT, chosen_about_format
 from flowgraph.about.file import is_file_here, is_governed
 from flowgraph.about.rules import Rules, RuleTerm, rules_json, rules_text
+from flowgraph.about.term import term_json, term_rules, term_text
 from flowgraph.about.touched import line_touched, touched_json, touched_text
 from flowgraph.about.waits import Waiting, Waits, waits_json, waits_text
 from flowgraph.across.knowledge_governed import governed_by, placed
@@ -55,6 +57,8 @@ def through_item(
     try:
         placed = parse_shown_id(item)
     except ItemIdError as error:
+        if _is_term(item, store):
+            return _term(item, store, chosen)
         if _is_file(item, store, directory, open_git):
             return _rules(item, store, directory, open_git, chosen)
         raise AboutThroughError(THROUGH_TAKES.format(item=item)) from error
@@ -73,9 +77,21 @@ def through_item(
 
 def _is_file(text: str, store: Store, directory: Path, open_git: OpenGit) -> bool:
     """True when the text is no term of the record and names a file, on the disk or by a line."""
-    if is_term_name(text) and text in store.terms.find_term_names():
+    if _is_term(text, store):
         return False
     return is_file_here(text, directory) or is_governed(text, directory, store, open_git)
+
+
+def _is_term(text: str, store: Store) -> bool:
+    """True when the text is a term of the record."""
+    return is_term_name(text) and text in store.terms.find_term_names()
+
+
+def _term(name: str, store: Store, chosen: str) -> str:
+    """The live lines that are not open about the term and the terms above it, as text or JSON."""
+    held = {each: store.terms.load_term(each) for each in store.terms.find_term_names()}
+    rules = term_rules(name, settled(collected(store)), held)
+    return term_json(rules) if chosen == JSON else term_text(rules)
 
 
 def _rules(text: str, store: Store, directory: Path, open_git: OpenGit, chosen: str) -> str:

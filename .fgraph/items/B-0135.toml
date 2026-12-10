@@ -60,3 +60,13 @@ supersedes = [
 kind = "deviation"
 text = "On 2026-12-10, decided by the coordinator on the word of the developer (make and record decision in sake of the progress): make check showed three tests completing a Task at the record-only commit of its start while its brief names a file -- test_complete_commit_held.py [whole] and [short], test_complete_lint.py::test_a_commit_of_the_record_alone_runs_no_lint -- which B-0135#2 refuses by design. The decision stands; those two test files join T-1368 so their scenarios fit the rule, each keeping what it tests. The check of T-1368 is unchanged."
 noted = 2026-12-10 00:27:47+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "Ruling of the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), on the block of T-1368 by lane haiku-b0135: B-0135#2 stands; the three tests that complete at a record-only commit while their brief names a file change to fit it (tests/functional/test_complete_commit_held.py completes at a commit holding the work; test_a_commit_of_the_record_alone_runs_no_lint of tests/functional/test_complete_lint.py takes a brief that names no file). T-1368 names both files, its check unchanged. The repeated preamble of check_sha_names_task and check_files_named, a smell the lane saw, is not folded in."
+noted = 2026-12-10 00:27:49+00:00
+mark = "standing"
+about = [
+    "task",
+    "check",
+]

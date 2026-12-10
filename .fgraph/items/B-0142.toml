@@ -19,12 +19,15 @@ seen_on = "branch wi/B-0141-cut-the-kinds-of at 98ece428"
 
 [[tasks]]
 id = "T-1386"
-state = "backlog"
+state = "completed"
 title = "Wrap the help of shortfall and the menu of fgraph at spaces only -> each kind of shortfall printed whole on one line in both"
 description = "Changes src/flowgraph/parser/base.py (adds WholeWordsFormatter, a subclass of argparse.HelpFormatter whose _split_lines and _fill_text wrap with textwrap and break_on_hyphens=False), src/flowgraph/parser/arguments.py (formatter_class=WholeWordsFormatter on the root ArgumentParser of build_command_line), src/flowgraph/parser/shortfall.py (the shortfall subparser takes formatter_class WholeWordsFormatter; no other subparser does, so the help of every other command stays byte-identical) and tests/parser/test_help.py (the two shortfall tests B-0141 added, which join the help without separators, are replaced by test_the_menu_line_of_shortfall_prints_every_kind_whole_on_one_line and test_the_help_of_shortfall_prints_every_kind_whole_on_one_line, parametrized over Kind, asserting any(kind in line for line in help.splitlines()), with COLUMNS pinned to 80 by monkeypatch.setenv before the parser is built, since a wide terminal passes without the fix). Drafted by drafter haiku-b0142: red before at COLUMNS=80 (3 of 8 cases), green after; full suite 8359 passed; the help of every command diffed at 80 and 200 columns, only the shortfall lines change. Sample patch: /tmp/claude-1000/s/906273472913/scratchpad/B-0142-draft.patch (no COLUMNS pin in it)."
 check = "uv run pytest -q tests/parser/test_help.py -k whole_on_one_line"
 expected_output = "At COLUMNS=80, each of the four members of Kind of src/flowgraph/shortfall/model.py appears whole on one line of fgraph shortfall --help and of fgraph --help; the help of every other command is unchanged; the tests test_the_menu_line_of_shortfall_prints_every_kind_whole_on_one_line and test_the_help_of_shortfall_prints_every_kind_whole_on_one_line pass"
 created = 2026-12-10 07:03:01+00:00
+started = 2026-12-10 07:03:27+00:00
+completed = 2026-12-10 07:13:31+00:00
+commit = "a32ea575e624d4475240dca2651a8847a9e670d1"
 
 [[knowledge]]
 kind = "decision"

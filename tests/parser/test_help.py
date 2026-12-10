@@ -146,12 +146,18 @@ def test_every_command_kind_under_add_and_action_under_config_has_its_help() -> 
 
 
 @pytest.mark.parametrize("kind", list(Kind), ids=lambda kind: kind.value)
-def test_the_menu_line_of_shortfall_names_every_kind(kind: Kind) -> None:
-    menu = "".join(COMMAND_LINE.parser.format_help().split())
-    assert kind in menu
+def test_the_menu_line_of_shortfall_prints_every_kind_whole_on_one_line(
+    kind: Kind, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("COLUMNS", "80")
+    menu = build_command_line.__wrapped__().parser.format_help()
+    assert any(kind in line for line in menu.splitlines())
 
 
 @pytest.mark.parametrize("kind", list(Kind), ids=lambda kind: kind.value)
-def test_the_help_of_shortfall_names_every_kind(kind: Kind) -> None:
-    helped = "".join(COMMAND_LINE.commands["shortfall",].format_help().split())
-    assert kind in helped
+def test_the_help_of_shortfall_prints_every_kind_whole_on_one_line(
+    kind: Kind, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("COLUMNS", "80")
+    helped = build_command_line.__wrapped__().commands["shortfall",].format_help()
+    assert any(kind in line for line in helped.splitlines())

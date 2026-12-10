@@ -4,10 +4,25 @@ A command carries a help option of its own, named once here.
 """
 
 import argparse
+import textwrap
 from typing import Protocol
 
 # The options that ask for help.
 HELP = ("-h", "--help")
+
+
+class WholeWordsFormatter(argparse.HelpFormatter):
+    """A help formatter that wraps at spaces only, so a hyphenated word stays on one line."""
+
+    def _split_lines(self, text: str, width: int) -> list[str]:
+        text = self._whitespace_matcher.sub(" ", text).strip()
+        return textwrap.wrap(text, width, break_on_hyphens=False)
+
+    def _fill_text(self, text: str, width: int, indent: str) -> str:
+        text = self._whitespace_matcher.sub(" ", text).strip()
+        return textwrap.fill(
+            text, width, initial_indent=indent, subsequent_indent=indent, break_on_hyphens=False
+        )
 
 
 class Commands(Protocol):

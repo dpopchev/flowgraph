@@ -18,6 +18,11 @@ progress = [
 ]
 filed_during = "Q-0011"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0146 (on sonnet) on main at c6812b05: the steps of B-0146 in an empty throwaway repository, the Task's description \"The note says fgraph 0.x.\", each exited 0, and fgraph complete T-0001 --commit SHA printed \"completed T-0001 of Q-0001 at 0c9c5e36\", where before the fix it exited 2 with \"changes none of the files its brief names\". Class CONFIRMS."
+on = 2026-12-10 18:17:26+00:00
+
 [criterion]
 observed = "A guard Task whose description is \"The note says fgraph 0.x.\" and names no file: fgraph complete T-0001 --commit SHA, SHA the commit of the progress note, exits 2 with \"fgraph: error: T-0001 cannot complete: the commit SHA changes none of the files its brief names\""
 expected = "A dotted word that is no file name, as 0.x or a version number, is not read as a file the Task names, so the complete above exits 0, as it does with the description \"Seen on fgraph 0.48.0.\""

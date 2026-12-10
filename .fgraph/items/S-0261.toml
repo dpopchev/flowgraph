@@ -15,6 +15,9 @@ started = 2026-12-10 11:36:55+00:00
 completed = 2026-12-10 11:46:01+00:00
 agent = "sonnet-s0261"
 commit = "009b7ba1"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-10 11:46:04+00:00 },
+]
 
 [criterion]
 given = "A record that holds a standing line whose text is of several sentences, longer than fgraph context prints of a line, so that the context cuts it after its first characters"

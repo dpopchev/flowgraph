@@ -1,0 +1,17 @@
+id = "S-0267"
+state = "backlog"
+title = "Raise the kinds of shortfall fgraph shortfall lists from four to five: the docs of the repository that no live line governs"
+description = "Prose of several paragraphs stays in the docs of a repository; it is reached from the record through the standing lines that govern its path, an edge that exists, and nothing is stored on a term or on a doc. Seen on 2026-12-10: fgraph about docs/domain-model.md --through lists no line and no term. Settled at the draft: what a doc is (README.md and docs/** are the docs named by the flow of this repository; whether a key of the configuration names them), the name of the kind, and the help of fgraph shortfall, its menu line and the description of its tool, which list the kinds (B-0141, B-0142). Its Tasks are drafted by the drafter and agreed before it starts."
+parent = "F-0050"
+realizes = 7
+about = [
+    "knowledge-line",
+    "record",
+]
+complexity = "low"
+created = 2026-12-10 08:20:21+00:00
+
+[criterion]
+given = "A record in a repository that holds two docs, one governed by a standing line and one governed by no line"
+when = "fgraph shortfall is run, as text and with --format json"
+then = "It lists the doc governed by no line under a fifth kind, and not the doc a standing line governs"

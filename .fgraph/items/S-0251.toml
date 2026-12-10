@@ -101,3 +101,14 @@ about = [
     "criterion",
     "form",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A new key in an item file breaks every command on a record that holds it until the view of a work item takes it, so the Task that adds a file form also names src/flowgraph/work_item/views.py and src/flowgraph/work_item/projection.py, or comes after the Task that does. Why: every command reads the detail of each work item (check_relations, find_work_item_detail, src/flowgraph/work_item/detail_file.py:37 passing the criterion's model_dump), so after T-1438 a Story stated in rules failed with \"WorkItemDetail.__init__() got an unexpected keyword argument 'rules'\"; lane opus-s0251 blocked T-1440, did T-1441 first and completed T-1440 last. It bears on the drafts of S-0252 (cases), S-0259 and S-0260, each of which adds a file form. From the hand-back of lane opus-s0251 of 2026-12-10."
+noted = 2026-12-10 19:35:12+00:00
+mark = "open"
+about = [
+    "criterion",
+    "form",
+    "task",
+]

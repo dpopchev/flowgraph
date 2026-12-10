@@ -19,3 +19,15 @@ kind = "finding"
 text = "Unknowns of the inbox note 2026-12-10-myclaude-bug-steps-layout-and-help.md, as its sender wrote them: (1) other printers of steps -- whether fgraph brief and the views print steps of several lines the same way, and --format json, not checked; (2) other fields -- whether observed, expected or a description of several lines print the same way, not checked; the fix may belong to every field of several lines or to steps alone, not decided; (3) the help phrase -- (a) \"the commands that reproduce it from an empty repository\", (b) the help left as it is and the rule kept in ~/.claude alone; the developer of ~/.claude asked for (a); (4) a command of fgraph that runs the steps of a Bug in a throwaway repository was considered and not asked for; (5) the exact indent: under the value (column of the first value) or a fixed one. Proposed terms of the note: steps -- the commands that, run in order from an empty repository, show the observed of a Bug, also called reproduction steps; observed -- what happened, kept as the account gave it, with the id it was seen on."
 noted = 2026-12-10 07:21:18+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "Decided by the coordinator on 2026-12-10, at the word of the developer to start B-0143 (routine judgment call, open to the developer): in fgraph show and fgraph brief, every field of several lines of a work item or Feature -- given, when, then, observed, expected, steps, hypothesis, decision, answer, description -- prints each later line under the column of its first value (15 spaces), so the field reads as one block; a field of one line prints as before; --format json keeps the string whole. Settles items (2) and (5) of B-0143#1."
+noted = 2026-12-10 07:29:34+00:00
+mark = "standing"
+about = [
+    "bug",
+]
+governs = [
+    "src/flowgraph/status/show.py",
+]

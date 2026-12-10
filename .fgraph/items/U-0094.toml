@@ -1,5 +1,5 @@
 id = "U-0094"
-state = "started"
+state = "completed"
 title = "Cut the characters of the tools/list answer of fgraph mcp from 36769 to half or fewer"
 description = "Filed from the decision of Q-0009 on 2026-12-09: the input schemas are the larger share (30018 characters against 17365 of descriptions); the longest tools are amend, add_bug and add_upkeep. Measured by the script kept at /tmp/claude-1000/s/917999726438/scratchpad/q0009/measure/measure.py (scratch, not kept in the repository). How it is cut -- shorter descriptions, shared definitions of the schemas, fewer repeated argument texts -- is the drafter's, its Tasks drafted when it is ordered."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "medium"
 created = 2026-12-09 21:50:21+00:00
 started = 2026-12-10 00:47:13+00:00
+completed = 2026-12-10 01:05:37+00:00
 agent = "sonnet-u0094"
+commit = "ceaaab9a"
 filed_during = "Q-0009"
 
 [criterion]

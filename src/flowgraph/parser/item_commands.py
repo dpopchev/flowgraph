@@ -22,17 +22,13 @@ EVERY = 5
 ANSWERS = ("yes", "no")
 
 
-def _add_decision_line(command: argparse.ArgumentParser) -> None:
-    """Add the --about and --governs that tag the line of the decision of a Spike."""
-    command.add_argument(
-        "--about", action="append", metavar="TERM", help="a term the decision is about, of a Spike"
-    )
-    command.add_argument(
-        "--governs",
-        action="append",
-        metavar="PATH",
-        help="a file the decision governs, of a Spike; once per file",
-    )
+def _add_decision(command: argparse.ArgumentParser) -> None:
+    """Add the options of the decision a Spike is completed or landed with."""
+    add = command.add_argument
+    add("--decision", metavar="TEXT", help="what answers the hypothesis, of a Spike")
+    add("--answer", choices=ANSWERS, help="the yes or no of the hypothesis, of a Spike")
+    add("--about", action="append", metavar="TERM", help="a term the decision is about")
+    add("--governs", action="append", metavar="PATH", help="a file the decision governs")
 
 
 def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
@@ -98,13 +94,7 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
         metavar="SHA",
         help="the commit that holds its work: needed with the development on, optional with it off",
     )
-    complete.add_argument(
-        "--decision", metavar="TEXT", help="what answers the hypothesis, of a Spike"
-    )
-    complete.add_argument(
-        "--answer", choices=ANSWERS, help="the yes or no of the hypothesis, of a Spike"
-    )
-    _add_decision_line(complete)
+    _add_decision(complete)
     land = new_command(
         commands,
         "land",
@@ -121,11 +111,7 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
         action="store_true",
         help="the developer approved the landing: needed under development.approver = developer",
     )
-    land.add_argument("--decision", metavar="TEXT", help="what answers the hypothesis, of a Spike")
-    land.add_argument(
-        "--answer", choices=ANSWERS, help="the yes or no of the hypothesis, of a Spike"
-    )
-    _add_decision_line(land)
+    _add_decision(land)
     remove = new_command(
         commands,
         "remove",

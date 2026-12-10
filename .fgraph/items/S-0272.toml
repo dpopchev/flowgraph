@@ -32,13 +32,15 @@ commit = "b0d74ecec91ece0815373c970d6e1d1493ed22e0"
 
 [[tasks]]
 id = "T-1456"
-state = "started"
+state = "completed"
 title = "Cut the work items whose Task the planned rule of a Feature line in fgraph status requires from every one in Backlog to the first in start order -> a Feature whose first work item holds a Task can start"
 description = "It changes src/flowgraph/status/next.py (_planned of a FeatureRow; 246 lines), tests/status/test_start_now_first.py (new, with a reordered queue whose first differs from the list order), and rewrites tests/status/test_start_now.py (test_a_feature_whose_second_work_item_has_no_task_takes_no_place) and the TestStatusAsJson case of tests/functional/test_planned_start.py. Where the mark of a Feature line is built was not read by the drafter: if it is another file, block and name it. Follows the first Task, which shares tests/functional/test_planned_start.py. The first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/status/test_start_now_first.py && uv run pytest -q -p no:cacheprovider tests/status tests/functional/test_planned_start.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "can_start and next_to_start of fgraph status, and the mark of a Feature line, read the Task of the first Backlog work item in the start order the start uses (the queue of fgraph reorder) and the complexity of every one, so fgraph status and fgraph start agree on whether a Feature can start"
 created = 2026-12-10 17:54:13+00:00
 started = 2026-12-10 18:24:56+00:00
+completed = 2026-12-10 18:31:12+00:00
+commit = "9033f01acaff27e5977af2c31c30abc6e03ee9bf"
 
 [[tasks]]
 id = "T-1457"

@@ -1,7 +1,7 @@
 id = "B-0146"
 state = "backlog"
-title = "Cut the guard Tasks of a Spike that fgraph complete refuses at the commit of the progress note written after their start from every one seen to none"
-description = "Seen by lane haiku-q0011 on 2026-12-10: T-1436 of Q-0011, a guard naming no file, started at ae020af3, its note at de8c8ab9; complete refused it and the lane blocked it at dcdd6fcc. T-1429 of Q-0010, the same kind of guard, was added and started after its note d6ac05aa and completed there; T-1428, not a guard, was refused the same way. The steps are a recipe the coordinator wrote from these sightings and did not run; the flags of fgraph add spike and add task are checked at the draft. The skill fgraph (Coordinate) says the one Task of a Spike is completed at the commit of its note."
+title = "Cut the version numbers in the description of a Task that fgraph reads as files the Task names from every one seen to none"
+description = "Seen twice on 2026-12-10 in Q-0011: T-1436 (its description named src/lane.py, a path of the probe, read rightly as a file) and T-1448 (its description named fgraph 0.48.0) were each refused at the note commit de8c8ab9; T-1448 completed there once the sentence holding 0.48.0 was amended away, with nothing else changed. T-1429 of Q-0010, with no dotted word in its description, completed the same way. So the refusal is not about when the guard was started, as first filed. The steps are a recipe the coordinator wrote and did not run; the flags of fgraph add spike and add task are checked at the draft. Where fgraph reads a path from a description is left to the draft (skill fgraph, Plan: a description writes every file as a full path from the repository root)."
 about = [
     "guard",
     "spike",
@@ -12,7 +12,7 @@ created = 2026-12-10 16:17:46+00:00
 filed_during = "Q-0011"
 
 [criterion]
-observed = "fgraph complete T-0001 --commit SHA, SHA the commit of the progress note written after the guard was started, exits non-zero with \"T-0001 cannot complete: the commit SHA changes none of the files its brief names\""
-expected = "fgraph complete of a guard Task whose check passes completes it at the commit of the note, exit 0, as it does when the guard is added and started after that note (T-1429 of Q-0010, completed at d6ac05aa)"
-steps = "git init r\ncd r\nfgraph init\nfgraph config set development.enabled true\nfgraph add spike \"Settle a question\" --hypothesis \"If a then b. Yes or no?\" --complexity low\nfgraph add task \"Write the note -> the note kept\" --parent Q-0001 --output \"a progress note\" --check true --guard\nfgraph start Q-0001 --agent a\ncd ../r.worktrees/Q-0001-settle-a-question\nfgraph start T-0001\nfgraph note Q-0001 --progress \"Proposed answer: yes\"\nfgraph complete T-0001 --commit \"$(git rev-parse HEAD)\""
+observed = "A guard Task whose description ends \"The note says fgraph 0.x where the probe ran fgraph 0.48.0.\" and names no other file: fgraph complete T-0001 --commit SHA, SHA the commit of the progress note, exits non-zero with \"T-0001 cannot complete: the commit SHA changes none of the files its brief names\"; with that sentence amended away, the same complete exits 0"
+expected = "A version number such as 0.48.0 in the description of a Task is not read as a file the Task names, so the complete above exits 0 with the sentence kept"
+steps = "git init r\ncd r\nfgraph init\nfgraph config set development.enabled true\nfgraph add spike \"Settle a question\" --hypothesis \"If a then b. Yes or no?\" --complexity low\nfgraph add task \"Write the note -> the note kept\" --parent Q-0001 --output \"a progress note\" --check true --guard --description \"Seen on fgraph 0.48.0.\"\nfgraph start Q-0001 --agent a\ncd ../r.worktrees/Q-0001-settle-a-question\nfgraph start T-0001\nfgraph note Q-0001 --progress \"Proposed answer: yes\"\nfgraph complete T-0001 --commit \"$(git rev-parse HEAD)\""
 seen_on = "fgraph 0.48.0 (main at aa742017)"

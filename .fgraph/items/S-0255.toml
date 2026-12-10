@@ -21,6 +21,11 @@ depends_on = [
     "S-0252",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0255 on main after the landing of S-0255 in a throwaway record (development on), Stories with every Task completed: fgraph land S-0001 (two rules R1, R2, When \"WHEN\") exit 0 printed \"landed S-0001 at 2914b0c\", \"run: WHEN -> R1\", \"run: WHEN -> R2\", no [WARN]; fgraph land S-0002 (cases a=>b, c=>d) exit 0 printed \"landed S-0002 at 9606019\", \"run: WHEN with a -> b\", \"run: WHEN with c -> d\", no [WARN]. A first land of S-0002 had met a merge conflict of the runner's own setup (both branches added one file), merged by hand before the run kept here. Class CONFIRMS."
+on = 2026-12-10 20:53:11+00:00
+
 [criterion]
 given = "A record with the development on that holds a started Story stated in rules, every Task of it completed, where fgraph land prints [WARN] not implemented yet in place of its run: line"
 when = "fgraph land ID --message TEXT is run on the Story, and on one stated in cases"

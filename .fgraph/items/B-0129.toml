@@ -28,3 +28,15 @@ about = [
 governs = [
     "src/flowgraph/development/overlap.py",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-b0129: two Tasks, the key then the check. development.shared_paths is text in the file, paths separated by commas, read as a tuple, default \"README.md, docs/\", as development.test_paths is; the tool config_set of fgraph mcp may set it (a list of paths, no shell command). The overlap check reads a word of a Task as a file when it holds a slash (not ://, not ending in /) or is a name with an extension, and holds it unless it starts with a shared path; the prefixes src/ and tests/ go. Known limits of that reading, kept as the open finding B-0129#3: a word with a slash and no extension (and/or) counts as a file, and a file with neither (Makefile) is missed."
+noted = 2026-12-10 00:07:36+00:00
+mark = "standing"
+about = [
+    "worktree",
+]
+governs = [
+    "src/flowgraph/development/overlap.py",
+]

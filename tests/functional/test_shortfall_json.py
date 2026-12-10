@@ -37,7 +37,8 @@ def test_shortfall_json_is_indented_by_two_with_sorted_keys(tmp_path: Path) -> N
     fgraph(["add", "term", "gate", "--means", "a check"], tmp_path)
     listed = fgraph(["shortfall", "--format", "json"], tmp_path)
     assert listed.out == (
-        '{\n  "kinds": [\n    {\n      "found": [],\n      "kind": "item-about-no-term"\n    }\n  ]\n}\n'
+        '{\n  "kinds": [\n    {\n      "found": [],\n'
+        '      "kind": "item-about-no-term"\n    }\n  ]\n}\n'
     )
 
 

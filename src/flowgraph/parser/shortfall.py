@@ -2,8 +2,8 @@
 
 import argparse
 
-from flowgraph.shortfall.document import ShortfallFormat
 from flowgraph.parser.base import Commands, new_command
+from flowgraph.shortfall.document import ShortfallFormat
 
 
 def shortfall_command(commands: Commands) -> argparse.ArgumentParser:
@@ -18,6 +18,8 @@ def shortfall_command(commands: Commands) -> argparse.ArgumentParser:
         "--format",
         default=ShortfallFormat.TEXT,
         metavar="FORMAT",
-        help=f"the format it prints: {ShortfallFormat.TEXT}, the default, or {ShortfallFormat.JSON}",
+        help=(
+            f"the format it prints: {ShortfallFormat.TEXT}, the default, or {ShortfallFormat.JSON}"
+        ),
     )
     return shortfall

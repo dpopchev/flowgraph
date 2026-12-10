@@ -16,7 +16,6 @@ from flowgraph.shortfall.model import Finding, Kind
 from flowgraph.store.store import Store
 
 
-
 class ShortfallFormat(StrEnum):
     """The two formats of fgraph shortfall."""
 

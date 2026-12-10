@@ -1,5 +1,5 @@
 id = "B-0144"
-state = "started"
+state = "blocked"
 title = "Cut the values of several lines that the Task rows of fgraph show and the Feature block of fgraph brief print at column 0 from every one seen to none"
 about = [
     "bug",
@@ -8,6 +8,9 @@ complexity = "low"
 created = 2026-12-10 07:29:37+00:00
 started = 2026-12-10 08:05:08+00:00
 agent = "haiku-b0144"
+since = 2026-12-10 08:16:27+00:00
+reason = "The gate (make check) fails lint on the files of T-1392 to T-1394: E501 long docstring lines in src/flowgraph/status/field.py, tests/status/test_show_task_rows.py, tests/status/test_show_task_text.py, tests/brief/test_feature_description.py. The docstring-only fix is in the worktree uncommitted; the gate passed after it (8374 passed, all checks passed). T-1394 is completed at a96e926, so fgraph commit refuses a new commit under it and no Task is started to carry the fix. Needs a Task (or the coordinator's word) to commit the fix."
+waiting_on = "coordinator"
 filed_during = "B-0143"
 
 [criterion]

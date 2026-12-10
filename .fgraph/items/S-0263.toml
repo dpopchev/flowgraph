@@ -19,6 +19,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-10 12:18:45+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0263 on 2026-12-10 with the fgraph installed by the landing at dc828c48, in a throwaway record (fgraph seed --landed 1, a term widget, a finding S-0001#1 and a finding superseding it): fgraph flow, exit 0, printed \"this week  1  terms 1  noted 2  superseded 1\" and \"0  terms 0  noted 0  superseded 0\" for each of the three weeks before; fgraph flow --format json, exit 0, printed throughput.weeks [1,0,0,0], terms.weeks [1,0,0,0], knowledge.noted.weeks [2,0,0,0], knowledge.superseded.weeks [1,0,0,0]. Text and json agree with each other and the record."
+on = 2026-12-10 12:20:00+00:00
+
 [criterion]
 given = "A record tracked by git that holds terms and knowledge lines added over several weeks, where fgraph flow prints the work items completed per week and their cycle time alone"
 when = "fgraph flow is run, as text and with --format json"

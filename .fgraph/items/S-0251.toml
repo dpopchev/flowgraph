@@ -22,6 +22,11 @@ depends_on = [
     "U-0096",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0251 on main at 245031a4 in a throwaway record: fgraph add story T --given G --when W --rule R1 --rule R2 exit 0 \"added S-0001\"; fgraph show S-0001 exit 0 printed given G, when W, rule 1 R1, rule 2 R2 and no then line; --format json exit 0 held criterion.rules [\"R1\",\"R2\"] and criterion.then null; --rule beside --then exit 2 \"argument --then: not allowed with argument --rule\"; one --rule exit 2 \"a Then stated in rules takes 2 rules or more, not 1\". Class CONFIRMS."
+on = 2026-12-10 19:38:56+00:00
+
 [criterion]
 given = "A record made by fgraph init, where fgraph add story refuses a Story without --then"
 when = "fgraph add story TITLE --given G --when W --rule R1 --rule R2 is run, then fgraph show of the Story, as text and with --format json"

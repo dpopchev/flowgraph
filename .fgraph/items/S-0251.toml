@@ -1,0 +1,21 @@
+id = "S-0251"
+state = "backlog"
+title = "Raise the forms fgraph add story takes for the Then of a Story from one state to one state or rules"
+description = "The skeleton of F-0049: a new variant of the criterion beside the Scenario of src/flowgraph/criterion/model.py, its file model beside the CriterionFile of src/flowgraph/held/file.py under the key rules, the Story kind taking it (src/flowgraph/work_item/id.py), the options of src/flowgraph/parser/add.py and the match of src/flowgraph/parser/stated.py, and the show. Exactly one of --then and --rule is given, refused otherwise with a line that names both. A Story stated as one state is added and shown as before. Every other command run on a Story stated in rules exits 0: where it does not yet read rules it prints [WARN] not implemented yet: WHAT (brief, land, verify, amend). The spelling of the option and the least number of rules are settled at the draft. Complexity high is the estimate of the coordinator from the files the hand-back of sonnet-criterionforms names, to be judged again after U-0096 lands. Governed by B-0143#2 (src/flowgraph/status/show.py). Its Tasks are drafted after U-0096 lands, since U-0096 rewrites the files they name."
+parent = "F-0049"
+realizes = 1
+about = [
+    "criterion",
+    "form",
+    "story",
+]
+complexity = "high"
+created = 2026-12-10 07:52:09+00:00
+depends_on = [
+    "U-0096",
+]
+
+[criterion]
+given = "A record made by fgraph init, where fgraph add story refuses a Story without --then"
+when = "fgraph add story TITLE --given G --when W --rule R1 --rule R2 is run, then fgraph show of the Story, as text and with --format json"
+then = "The Story is added, fgraph show prints its Given, its When and each rule on a line of its own, and the JSON holds the rules as a list"

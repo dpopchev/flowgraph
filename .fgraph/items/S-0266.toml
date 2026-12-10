@@ -62,3 +62,12 @@ description = "It changes docs/reference.md, docs/domain-model.md and README.md.
 check = "bash -c 'grep -q \"of a term, the live lines\" docs/reference.md'"
 expected_output = "The --through section of docs/reference.md (from line 339; lines 374-398 cover the file and several ids) holds the term read: its text, its json keys, and that several ids read a term down where one term reads up; docs/domain-model.md and README.md say the same where they list what --through answers, and the count of the questions of make bench where the docs give it"
 created = 2026-12-10 09:08:55+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "From the draft of drafter sonnet-s0266 of 2026-12-10, read from the code, not run: fgraph about T1 T2 --through (several ids, src/flowgraph/about/several.py) and the bare fgraph about TERM read a term down (terms_under, the terms that are part of it), where the one-term --through of S-0266 reads up (is-a and part-of), as criterion 6 of F-0050 says. Both are the lines of a term, in opposite directions. Left unchanged by S-0266; the docs Task says it. Steps to see it, not run: fgraph add term gate; fgraph add term lane; fgraph relate lane part-of gate; a standing line about gate; fgraph about lane gate --through. Open for the developer: whether the two reads are made one."
+noted = 2026-12-10 09:08:59+00:00
+mark = "open"
+about = [
+    "term",
+]

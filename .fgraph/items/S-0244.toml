@@ -7,6 +7,7 @@ realizes = 2
 about = [
     "term",
 ]
+complexity = "low"
 created = 2026-12-09 07:34:51+00:00
 depends_on = [
     "S-0230",

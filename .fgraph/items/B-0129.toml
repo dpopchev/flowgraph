@@ -30,13 +30,15 @@ created = 2026-12-10 00:07:41+00:00
 
 [[tasks]]
 id = "T-1367"
-state = "started"
+state = "completed"
 title = "Add the key development.shared_paths -> read, listed and set by fgraph config"
 description = "Worked BEFORE T-1366, whose check reads the key: it was filed second only because its first filing on main met a stale git lock. Changes src/flowgraph/record/config_file.py (shared_paths: str, default \"README.md, docs/\", pattern \\S, in _DevelopmentTable), src/flowgraph/record/config_key.py (DEVELOPMENT_SHARED_PATHS), src/flowgraph/record/config.py (the alias, shared_paths split on commas in make_config, the docstring line; 250 lines or fewer), src/flowgraph/record/__init__.py (export), src/flowgraph/record/layers.py (Development.shared_paths: tuple[str, ...], kw_only, default (\"README.md\", \"docs/\")), src/flowgraph/record/config_text.py (its PURPOSE line), src/flowgraph/record/config_refusal.py (_PATHS in _TAKES_BY_KEY), src/flowgraph/across/record_setting.py (its Key, Takes.TEXT joined by \", \", before lint), tests/record/config/test_config_shared_paths.py (new), tests/across/test_show_config.py, tests/functional/test_config_command.py, docs/reference.md (the two config show listings near lines 1751 and 1829, the key table near 1866), docs/domain-model.md (the key list near line 4081). Decided by B-0129#1 and B-0129#2; drafted by drafter sonnet-b0129 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/record/config/test_config_shared_paths.py tests/across/test_show_config.py tests/functional/test_config_command.py"
 expected_output = "fgraph config show lists development.shared_paths = \"README.md, docs/\"; a file writing shared_paths = \"CHANGELOG.md, notes/\" is read as (\"CHANGELOG.md\", \"notes/\"); a blank value is refused naming the key, it takes paths separated by commas; fgraph config set development.shared_paths \"a, b/\" writes it"
 created = 2026-12-10 00:08:03+00:00
 started = 2026-12-10 00:08:23+00:00
+completed = 2026-12-10 00:10:11+00:00
+commit = "3ed92da96b3a6f6164713bae32511d0189ea8475"
 
 [[knowledge]]
 kind = "decision"

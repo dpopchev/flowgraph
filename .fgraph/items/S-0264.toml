@@ -23,13 +23,15 @@ then = "fgraph knowledge lists the reason as a line of the removed item with a r
 
 [[tasks]]
 id = "T-1417"
-state = "started"
+state = "completed"
 title = "Keep the reason of a removed work item as a decision line -> with a ref and the terms and files of --about and --governs"
 description = "It changes src/flowgraph/work_item/removal.py (_gone and removed_work_item take line=None and append it after the knowledge of the item; the read-back of src/flowgraph/work_item/primitives.py:214 passes none), src/flowgraph/work_item/commands.py (remove_work_item takes line=None), src/flowgraph/item/commands.py (remove_item takes about and governs and builds make_knowledge_line(DECISION, reason, now(), about, governs) when either is given), src/flowgraph/command/remove.py (remove_named takes about and governs, refused with RelationError for a term, a Task, a Feature or no reason), src/flowgraph/parser/item_commands.py (--about and --governs on remove), src/flowgraph/parser/command.py (the remove branch checks them with about_asked and governs_asked), tests/functional/test_remove_line.py (new, marker functional) and tests/work_item/test_removed_line.py (new, marker model). Decided by the coordinator on 2026-12-10 under F-0050#4, from the draft of drafter sonnet-s0264: the line has no mark, since a reason is no rule; it is kept only with --about or --governs; items removed before keep their reason in fgraph show alone, no backfill and no read-time entry; the reason of a Feature is not a line. After S-0262, which changes src/flowgraph/parser/item_commands.py and src/flowgraph/parser/command.py in other branches. The sample passed the whole suite (exit 0) and the options were run by hand; the check exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider -n0 tests/functional/test_remove_line.py tests/work_item/test_removed_line.py'"
 expected_output = "fgraph remove S-0001 --reason R --about gate --governs src/a.py keeps the line S-0001#1 \"R\", kind decision, no mark, about gate, governs src/a.py, noted at the removal; fgraph knowledge --about gate lists it and fgraph show S-0001#1 prints it; with neither option no line is kept, as today; an unknown term, --about or --governs without --reason, or either on a Feature, a Task or a term, exits 2 with nothing written; a started or blocked work item is removed with its line as a Backlog one"
 created = 2026-12-10 09:26:57+00:00
 started = 2026-12-10 11:16:17+00:00
+completed = 2026-12-10 11:26:07+00:00
+commit = "5e50156b1f66393629068c2cc743cc5f192e3e95"
 
 [[tasks]]
 id = "T-1418"

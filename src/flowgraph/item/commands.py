@@ -22,7 +22,7 @@ from flowgraph.item.id import (
     parse_placed_id,
     parse_work_item_id_of_any_kind,
 )
-from flowgraph.knowledge import KnowledgeLine
+from flowgraph.knowledge import DECISION, KnowledgeLine, make_knowledge_line
 from flowgraph.parent import NO_CRITERION, STANDALONE, FeatureId, Parent, Realizes
 from flowgraph.record import Now
 from flowgraph.status import BACKLOG, COMPLETED, STARTED, find_backlog, status_item
@@ -180,25 +180,32 @@ def remove_item(
     store: Store,
     now: Now,
     superseded_by: WorkItemId | None = None,
+    about: tuple[str, ...] = (),
+    governs: tuple[str, ...] = (),
 ) -> Written:
     """Remove the work item in Backlog or InProgress of that id for the reason; what it says.
 
-    It names the work item that supersedes it when one is given. A started or a blocked one is
-    loaded where its Tasks are written, by load_written of the store when it has one, and the
-    write names it to unbranch; the copy of main says started even when that one is blocked.
+    It names the work item that supersedes it when one is given. With terms or files given, the
+    reason is kept too as a decision line about them, governing them, with no mark. A started or
+    a blocked one is loaded where its Tasks are written, by load_written of the store when it has
+    one, and the write names it to unbranch; the copy of main says started even when that one is
+    blocked.
     Raises ItemIdError naming the Feature too when the text is the id of no kind, or the
     refusal of the remove.
     """
     item_id = parse_amended_id(item)
     started = work_item.state_name(store.load_work_item(item_id)) in work_item.IN_PROGRESS
     load = store.load_written if started and store.load_written else store.load_work_item
+    on = now()
+    line = make_knowledge_line(DECISION, reason, on, about, governs) if about or governs else None
     work_item.remove_work_item(
         item_id=item_id,
         reason=reason,
         load_work_item=load,
         save_work_item=store.save_work_item,
-        now=now,
+        now=lambda: on,
         superseded_by=superseded_by,
+        line=line,
     )
     text = work_item_id_text(item_id)
     unbranches = item_id if started else None

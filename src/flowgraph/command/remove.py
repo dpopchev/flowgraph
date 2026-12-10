@@ -101,38 +101,54 @@ def _remove_task(task_id: TaskId, reason: str, store: Store, now: Now) -> Writte
 
 
 def remove_named(
-    item: str, reason: str | None, store: Store, now: Now, superseded_by: str | None = None
+    item: str,
+    reason: str | None,
+    store: Store,
+    now: Now,
+    superseded_by: str | None = None,
+    about: tuple[str, ...] = (),
+    governs: tuple[str, ...] = (),
 ) -> Written:
     """Remove the term of that name, or the Feature, work item or Task of that id, for the reason.
 
     Returns what the write says. A work item may name the one that supersedes it in place of the
     reason or beside it; a Feature, a Task and a term, which is removed by `remove_term_item`,
-    take the reason alone. A Task of a started work
-    item is removed from it, in Backlog, started or blocked. A Feature is removed with every work
-    item of it in Backlog, each for the same reason, as one write; one removed before stays as
-    it was, and under a started or blocked Feature a completed one does too. The Feature is
-    saved first and alone, so a save of it refused, as on the branch of a work item, leaves
-    nothing written; its work items in Backlog are removed by `reacted` of flowgraph.command.react
-    after it, in the same write, a refused save of one putting every file back.
+    take the reason alone. A work item removed with its reason and terms or files keeps the
+    reason too as a decision line (`remove_item`); a term, a Task and a Feature refuse them. A
+    Task of a started work item is removed from it, in Backlog, started or blocked. A Feature is
+    removed with every work item of it in Backlog, each for the same reason, as one write; one
+    removed before stays as it was, and under a started or blocked Feature a completed one does
+    too. The Feature is saved first and alone, so a save of it refused, as on the branch of a
+    work item, leaves nothing written; its work items in Backlog are removed by `reacted` of
+    flowgraph.command.react after it, in the same write, a refused save of one putting every
+    file back.
     Raises ItemIdError naming every kind when the text is the id of none, TaskIdError or
     FeatureIdError for an id below 1, FeatureNotFoundError when the record holds no such
     Feature, EmptyPartError when the reason is blank, CompletedAlreadyError or
     RemovedAlreadyError when the Feature is completed or removed, and StartedAlreadyError when a
     work item of it is started, or CompletedAlreadyError when one is completed under a Feature
     in Backlog; for a Task the refusal of `remove_task`, for a work item that of `remove_item`
-    or of `superseded_by_asked`. RelationError when neither is given and when a Feature or a
-    Task is given what supersedes it. Nothing is saved.
+    or of `superseded_by_asked`. RelationError when neither is given, when a Feature or a Task
+    is given what supersedes it, when terms or files are given with no reason and when a term,
+    a Task or a Feature is given them. Nothing is saved.
     """
     if reason is None and superseded_by is None:
         raise RelationError("a remove takes --reason or --superseded-by, or both")
+    if (about or governs) and reason is None:
+        raise RelationError("--about and --governs keep the reason: they take --reason")
+    line_asked = bool(about or governs)
     if is_term_name(item) and id_spelled(item) == item:
+        if line_asked:
+            raise RelationError(f"{item} is a term: it is removed with --reason alone")
         if superseded_by is not None:
             raise RelationError(f"{item} is a term: it is removed with --reason alone")
         return remove_term_item(item, reason or "", store)
     match parse_moved_id(item):
         case WorkItemId():
             superseding = superseded_by_asked(superseded_by, item, store)
-            return remove_item(item, reason or "", store, now, superseding)
+            return remove_item(item, reason or "", store, now, superseding, about, governs)
+        case TaskId() | FeatureId() if line_asked:
+            raise RelationError(f"{item} takes no --about and no --governs: its reason is no line")
         case TaskId() as task_id if superseded_by is not None:
             named = task_id_text(task_id)
             raise RelationError(f"{named} is a Task: it is removed with --reason alone")

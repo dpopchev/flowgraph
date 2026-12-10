@@ -1,0 +1,17 @@
+id = "S-0264"
+state = "backlog"
+title = "Raise the reasons of removed items that fgraph knowledge lists as lines with a ref, their terms and their files from none to every one removed so"
+description = "The reason of a removal is knowledge written at the removal: those of B-0137 and B-0124 hold what was run and what it showed. The list of fgraph knowledge is built from the lines of each item and the decision of a completed Spike alone (collected of src/flowgraph/across/knowledge_list.py:193-204, read by the coordinator), so no query reaches a reason. An item removed without a term or a file is removed as today. Governed by S-0227#3 and S-0240#3. It shares the list of fgraph knowledge with S-0262, so the two are worked one after the other. Settled at the draft: the kind the line is listed under, the spelling of the options, the removal of a Feature and of a Task, the reason of an item removed before this, and the argument of the tool remove of fgraph mcp. Its Tasks are drafted by the drafter and agreed before it starts."
+parent = "F-0050"
+realizes = 4
+about = [
+    "knowledge-line",
+    "removed",
+]
+complexity = "medium"
+created = 2026-12-10 08:20:02+00:00
+
+[criterion]
+given = "A record that holds a work item in Backlog, where the reason of a removed item is listed by no read of fgraph knowledge"
+when = "fgraph remove ID --reason TEXT is run with one term the reason is about and one file it governs, then fgraph knowledge --about TERM, then fgraph show of the ref it lists"
+then = "fgraph knowledge lists the reason as a line of the removed item with a ref, the term and the file, and fgraph show of that ref prints the line"

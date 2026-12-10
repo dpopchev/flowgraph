@@ -45,7 +45,8 @@ class TestARecordWithItemsAboutNoTermInSeveralBuckets:
             "item-about-no-term (2)\n"
             "  backlog (1)\n    S-0001  the first backlog\n"
             "  in-progress (1)\n    S-0002  the second done\n"
-            "term-nothing-is-about (0)\n",
+            "term-nothing-is-about (0)\n"
+            "standing-line-no-file-no-term (0)\n",
         )
 
     def test_shortfall_writes_nothing(self, record: Path) -> None:
@@ -59,4 +60,6 @@ class TestARecordWithNoItemAboutNoTerm:
         fgraph(TERM, tmp_path)
         fgraph(story("tagged", "--about", "gate"), tmp_path)
         listed: Outcome = fgraph(["shortfall"], tmp_path)
-        assert listed.out == "item-about-no-term (0)\nterm-nothing-is-about (0)\n"
+        assert listed.out == (
+            "item-about-no-term (0)\nterm-nothing-is-about (0)\nstanding-line-no-file-no-term (0)\n"
+        )

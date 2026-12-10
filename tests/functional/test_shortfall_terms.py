@@ -16,6 +16,8 @@ CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 WIDGET = ["add", "term", "widget", "--means", "a part that holds"]
 STORY = ["add", "story", "the title", *CRITERION]
 TERM_HEADING = "term-nothing-is-about"
+# The kind of S-0245 is the last of the registry, so it ends the output after the term kind.
+LAST_KIND = "standing-line-no-file-no-term (0)\n"
 
 
 def tree_bytes(root: Path) -> dict[str, bytes]:
@@ -28,28 +30,29 @@ def test_a_project_term_nothing_is_about_is_listed_with_its_meaning(tmp_path: Pa
     listed = fgraph(["shortfall"], tmp_path)
     assert (listed.status, listed.out) == (
         0,
-        "item-about-no-term (0)\nterm-nothing-is-about (1)\n  widget  a part that holds\n",
+        "item-about-no-term (0)\nterm-nothing-is-about (1)\n  widget  a part that holds\n"
+        + LAST_KIND,
     )
 
 
 def test_a_term_an_item_is_about_is_not_listed(tmp_path: Path) -> None:
     fgraph(WIDGET, tmp_path)
     fgraph([*STORY, "--about", "widget"], tmp_path)
-    assert fgraph(["shortfall"], tmp_path).out.endswith(f"{TERM_HEADING} (0)\n")
+    assert fgraph(["shortfall"], tmp_path).out.endswith(f"{TERM_HEADING} (0)\n{LAST_KIND}")
 
 
 def test_a_term_a_knowledge_line_is_about_is_not_listed(tmp_path: Path) -> None:
     fgraph(WIDGET, tmp_path)
     fgraph(STORY, tmp_path)
     fgraph(["note", "S-0001", "--finding", "a text", "--about", "widget"], tmp_path)
-    assert fgraph(["shortfall"], tmp_path).out.endswith(f"{TERM_HEADING} (0)\n")
+    assert fgraph(["shortfall"], tmp_path).out.endswith(f"{TERM_HEADING} (0)\n{LAST_KIND}")
 
 
 def test_a_term_only_a_removed_item_is_about_is_not_listed(tmp_path: Path) -> None:
     fgraph(WIDGET, tmp_path)
     fgraph([*STORY, "--about", "widget"], tmp_path)
     fgraph(["remove", "S-0001", "--reason", "not wanted"], tmp_path)
-    assert fgraph(["shortfall"], tmp_path).out.endswith(f"{TERM_HEADING} (0)\n")
+    assert fgraph(["shortfall"], tmp_path).out.endswith(f"{TERM_HEADING} (0)\n{LAST_KIND}")
 
 
 def test_a_term_only_other_terms_relate_to_is_still_listed(tmp_path: Path) -> None:
@@ -57,20 +60,20 @@ def test_a_term_only_other_terms_relate_to_is_still_listed(tmp_path: Path) -> No
     fgraph(["add", "term", "gadget", "--means", "a test that runs"], tmp_path)
     fgraph(["relate", "widget", "is-a", "gadget"], tmp_path)
     assert fgraph(["shortfall"], tmp_path).out.endswith(
-        f"{TERM_HEADING} (2)\n  gadget  a test that runs\n  widget  a part that holds\n"
+        f"{TERM_HEADING} (2)\n  gadget  a test that runs\n  widget  a part that holds\n{LAST_KIND}"
     )
 
 
 def test_a_term_of_the_process_is_never_listed(tmp_path: Path) -> None:
     fgraph(["add", "term", "story", "--means", "a work item"], tmp_path)
-    assert fgraph(["shortfall"], tmp_path).out.endswith(f"{TERM_HEADING} (0)\n")
+    assert fgraph(["shortfall"], tmp_path).out.endswith(f"{TERM_HEADING} (0)\n{LAST_KIND}")
 
 
 def test_the_terms_are_listed_by_name(tmp_path: Path) -> None:
     fgraph(["add", "term", "zeta", "--means", "the last"], tmp_path)
     fgraph(["add", "term", "alpha", "--means", "the first"], tmp_path)
     assert fgraph(["shortfall"], tmp_path).out.endswith(
-        f"{TERM_HEADING} (2)\n  alpha  the first\n  zeta  the last\n"
+        f"{TERM_HEADING} (2)\n  alpha  the first\n  zeta  the last\n{LAST_KIND}"
     )
 
 

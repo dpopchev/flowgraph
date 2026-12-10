@@ -40,3 +40,12 @@ description = "It changes src/flowgraph/shortfall/model.py (TERM_NO_MODULE, PACK
 check = "bash -c 'uv run fgraph shortfall --format json | jq -e \".kinds | map(.kind) | index(\\\"package-no-term\\\")\" >/dev/null'"
 expected_output = "fgraph shortfall prints the headings term-no-module and package-no-term after doc-no-standing-line, and its --format json holds both kinds, listing a term no module is named after and a package named after no term, and neither a matched term nor its package; the mcp tool shortfall names both; docs/reference.md describes both with the matching rule"
 created = 2026-12-10 16:16:53+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "S-0271 reads the modules from the disk under src/, with no configuration key, in place of the git ls-files and the key Q-0010#3 proposed (marked a proposal by Q-0010#1). Why: tests/functional runs in folders with no git, and the docs reader of S-0267 already reads the disk; a repository with no src/ lists nothing under the two kinds rather than every term. Not taken: git ls-files; a key naming the folders, left to a later Story if a repository needs it. Proposed by drafter sonnet-s0271 on 2026-12-10 and taken by the coordinator as a routine call under the word of the developer of that day (standalone); the counts 17 and 16 are those of Q-0010, not re-run."
+noted = 2026-12-10 16:17:01+00:00
+mark = "open"
+about = [
+    "term",
+]

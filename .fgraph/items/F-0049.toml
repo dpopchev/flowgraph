@@ -29,3 +29,12 @@ about = [
     "criterion",
     "form",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "From the hand-back of sonnet-criterionforms on 2026-12-10, read on main and not run, no test body read: the Then is one str at every layer. (1) add: src/flowgraph/parser/add.py:11-15 and :33-38 require --given, --when, --then; src/flowgraph/parser/stated.py:18-29 builds the Scenario; src/flowgraph/work_item/model.py:209-210 words its refusal from the first form a kind takes alone. (2) file: src/flowgraph/held/file.py:40-46 CriterionFile holds then as str with extra keys forbidden; the union at :93 has no tag and tells the forms apart by their key sets; TOML and tomli_w can hold a list. (3) show and brief: the ten parts are spelled out at src/flowgraph/status/show.py:155-166, src/flowgraph/status/show_document.py:79-90, src/flowgraph/brief/document.py:67-80 and src/flowgraph/work_item/views.py:100-110; the view is filled by two paths, src/flowgraph/work_item/projection.py:133 through criterion_parts and src/flowgraph/work_item/detail_file.py:69 through the model_dump of the file model. (4) land: src/flowgraph/criterion/run.py:16-28. (5) verify --no: src/flowgraph/work_item/verify.py:62-87. (6) amend: src/flowgraph/parser/amend.py:10-30 and :61-63, src/flowgraph/work_item/amend_criterion.py:22-45 and :65-80, src/flowgraph/work_item/amend.py:55-57, src/flowgraph/parser/command.py:123-141. (7) tools: src/flowgraph/mcp/adds.py:40-53 and src/flowgraph/mcp/planning.py:21-45, written by hand. (8) src/flowgraph/command/seed.py:152-153 files a Story by argv with --then. No reader of the Then was found in goal, graph, status, context, about, shortfall or knowledge, by a search of the names given, when and then. Checked by the coordinator: the lines of src/flowgraph/criterion/model.py alone."
+noted = 2026-12-10 07:53:15+00:00
+about = [
+    "criterion",
+    "form",
+]

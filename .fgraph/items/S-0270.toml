@@ -1,0 +1,17 @@
+id = "S-0270"
+state = "backlog"
+title = "Raise the starts of a Task whose check already passes that fgraph start warns of from none to every one"
+description = "Seen on 2026-12-10 by lane sonnet-q0010: fgraph start T-1427 printed nothing, while the check of T-1427 exited 0 at HEAD 7fba379e before any work (it greps fgraph show Q-0010 for two phrases that the expected output of the Task itself holds); the refusal comes only at fgraph complete, so a lane learns it only by running the check itself. Its Tasks are drafted by the drafter."
+about = [
+    "task",
+    "check",
+    "guard",
+]
+complexity = "low"
+created = 2026-12-10 12:46:51+00:00
+filed_during = "Q-0010"
+
+[criterion]
+given = "A record with the development on and a started work item whose Task has a check that already exits 0 before any work"
+when = "fgraph start T-nnnn is run on that Task"
+then = "It starts the Task and prints a warning that its check already passes, so fgraph complete will refuse it unless it is a guard; a Task whose check fails starts with no such warning"

@@ -12,6 +12,7 @@ about = [
 complexity = "low"
 created = 2026-12-10 08:12:39+00:00
 started = 2026-12-10 12:04:52+00:00
+agent = "haiku-s0263"
 
 [criterion]
 given = "A record tracked by git that holds terms and knowledge lines added over several weeks, where fgraph flow prints the work items completed per week and their cycle time alone"
@@ -20,30 +21,39 @@ then = "Beside the work items completed, each week lists the terms added, the kn
 
 [[tasks]]
 id = "T-1414"
-state = "backlog"
+state = "completed"
 title = "Count the terms added and the knowledge lines noted and superseded per week in the JSON of fgraph flow -> the document holds three counts per week"
 description = "It changes src/flowgraph/status/flow_report.py (FlowReport gains the three tuples; flow_report counts them; report_json adds the keys; flow_output reads the terms through store.terms and the lines through the work item and Feature reads of the store), tests/status/test_flow_report.py (test_the_document_holds_sorted_keys_and_the_same_numbers to the new keys, new unit cases for the counts) and tests/functional/test_flow.py (test_the_document_holds_the_same_numbers; the fixture adds terms and lines at dates of its own). fgraph flow already takes --format json. From the draft of drafter haiku-s0263 of 2026-12-10: its sample failed those two tests (with three text tests of the next Task), 8378 passed; the check exited 1 on main (KeyError terms)."
 check = "bash -c 'uv run fgraph flow --format json | uv run python -c \"import json,sys; d=json.load(sys.stdin); sys.exit(0 if all(len(v) == 4 for v in (d[\\\"terms\\\"][\\\"weeks\\\"], d[\\\"knowledge\\\"][\\\"noted\\\"][\\\"weeks\\\"], d[\\\"knowledge\\\"][\\\"superseded\\\"][\\\"weeks\\\"])) else 1)\"'"
 expected_output = "fgraph flow --format json holds \"terms\": {\"weeks\": [...]} (the terms that exist, each by the added time of its file) and \"knowledge\": {\"noted\": {\"weeks\": [...]}, \"superseded\": {\"weeks\": [...]}} (every knowledge line of a work item or Feature file, any kind and bucket, by its noted time; a superseded line once, in the week of the earliest line whose supersedes names it; progress entries not counted); each list has as many counts as --weeks N, this week first, in the windows fgraph flow already uses; \"throughput\" and \"cycle\" unchanged"
 created = 2026-12-10 09:23:54+00:00
+started = 2026-12-10 12:05:39+00:00
+completed = 2026-12-10 12:09:12+00:00
+commit = "a9a800dd7a0936ddea76d895916fb054a0d5b035"
 
 [[tasks]]
 id = "T-1415"
-state = "backlog"
+state = "completed"
 title = "Print the terms added and the knowledge lines noted and superseded beside each week in the text of fgraph flow -> each week line carries the three counts"
 description = "It changes src/flowgraph/status/flow_report.py (report_text), src/flowgraph/parser/flow.py (the help line, which no test pins), tests/status/test_flow_report.py (test_the_text_lists_the_windows_and_the_cycle) and tests/functional/test_flow.py (test_the_text_lists_the_windows_of_four_weeks, test_weeks_two_lists_two_windows). After the previous Task, as both change flow_report.py. From the draft of haiku-s0263: the check exited 1 on main (one number on the line)."
 check = "bash -c 'uv run fgraph flow --weeks 1 | sed -n 2p | grep -o \"[0-9][0-9]*\" | wc -l | grep -qx 4'"
 expected_output = "Each week line of fgraph flow reads its completed count, then \"terms N  noted N  superseded N\", as \"  this week  2  terms 1  noted 3  superseded 0\", this week first; the header is unchanged; the help of fgraph flow names the three counts"
 created = 2026-12-10 09:23:56+00:00
+started = 2026-12-10 12:09:17+00:00
+completed = 2026-12-10 12:10:44+00:00
+commit = "2ca1dfda2ea345e181080823567446cac7565792"
 
 [[tasks]]
 id = "T-1416"
-state = "backlog"
+state = "completed"
 title = "Describe the three counts of fgraph flow in the docs -> docs/reference.md and docs/domain-model.md name the terms and the knowledge lines counted per week"
 description = "It changes docs/reference.md and docs/domain-model.md, which other Tasks of F-0050 change in other passages. From the draft of haiku-s0263; the check exited 1 on main."
 check = "bash -c 'grep -q \"knowledge lines superseded per week\" docs/reference.md'"
 expected_output = "The fgraph flow paragraph and example of docs/reference.md (from line 1120) and the fgraph flow entry of docs/domain-model.md (line 1528) name the terms added and the knowledge lines noted and superseded per week, their JSON keys, and that they use the windows of the completed items"
 created = 2026-12-10 09:24:00+00:00
+started = 2026-12-10 12:10:48+00:00
+completed = 2026-12-10 12:11:38+00:00
+commit = "ced8b0d7de1398d9b477ec3c981079415ff8824d"
 
 [[knowledge]]
 kind = "finding"

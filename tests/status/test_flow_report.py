@@ -7,16 +7,19 @@ from typing import Never
 
 import pytest
 
+from flowgraph.criterion import make_scenario
+from flowgraph.knowledge import DECISION, make_knowledge_line
 from flowgraph.status.flow_report import (
     FlowAskedError,
     flow_output,
     flow_report,
     report_json,
     report_text,
+    superseded_times,
 )
 from flowgraph.store.store import Store
 from flowgraph.story import STORY
-from flowgraph.work_item import WorkItemRow, flow_times
+from flowgraph.work_item import WorkItemRow, flow_times, make_work_item
 
 pytestmark = pytest.mark.view
 
@@ -125,12 +128,13 @@ def test_an_item_completed_without_a_start_is_out_of_the_cycle() -> None:
 
 def test_the_text_lists_the_windows_and_the_cycle() -> None:
     rows = [done(1, DAY, DAY), done(2, timedelta(hours=2), 2 * DAY), done(3, 5 * DAY, 9 * DAY)]
-    assert report_text(flow_report(timed_rows(*rows), NOW, 4, 10)).splitlines() == [
+    report = flow_report(timed_rows(*rows), NOW, 4, 10, added=[NOW], noted=[NOW - WEEK])
+    assert report_text(report).splitlines() == [
         "throughput, completed per week, last 4 weeks",
-        "  this week  2",
-        "  1 week ago  1",
-        "  2 weeks ago  0",
-        "  3 weeks ago  0",
+        "  this week  2  terms 1  noted 0  superseded 0",
+        "  1 week ago  1  terms 0  noted 1  superseded 0",
+        "  2 weeks ago  0  terms 0  noted 0  superseded 0",
+        "  3 weeks ago  0  terms 0  noted 0  superseded 0",
         "cycle time, last 10 completed work items",
         "  median 1d, longest 5d (S-0003)",
     ]
@@ -146,7 +150,7 @@ def test_the_document_holds_sorted_keys_and_the_same_numbers() -> None:
     rows = [done(1, DAY, DAY), done(2, timedelta(hours=2), 2 * DAY)]
     text = report_json(flow_report(timed_rows(*rows), NOW, 2, 10))
     assert (list(json.loads(text)), json.loads(text)["throughput"], json.loads(text)["cycle"]) == (
-        ["cycle", "throughput"],
+        ["cycle", "knowledge", "terms", "throughput"],
         {"weeks": [2, 0]},
         {
             "count": 2,
@@ -154,6 +158,25 @@ def test_the_document_holds_sorted_keys_and_the_same_numbers() -> None:
             "median_seconds": 46800,
         },
     )
+
+
+def test_the_document_counts_the_terms_per_week() -> None:
+    document = json.loads(report_json(flow_report([], NOW, 2, 10, added=[NOW, NOW - WEEK])))
+    assert document["terms"] == {"weeks": [1, 1]}
+
+
+def test_the_document_counts_the_lines_noted_and_superseded_per_week() -> None:
+    superseded = [NOW - WEEK - DAY]
+    document = json.loads(
+        report_json(flow_report([], NOW, 2, 10, noted=[NOW], superseded=superseded))
+    )
+    assert document["knowledge"] == {"noted": {"weeks": [1, 0]}, "superseded": {"weeks": [0, 1]}}
+
+
+def test_a_line_superseded_twice_is_counted_once_at_the_first_superseding() -> None:
+    second = make_knowledge_line(DECISION, "a decision", NOW, supersedes=("S-0001#1",))
+    first = make_knowledge_line(DECISION, "a decision", NOW - DAY, supersedes=("S-0001#1",))
+    assert superseded_times([second, first]) == [NOW - DAY]
 
 
 def test_the_document_of_no_completed_item_holds_null() -> None:
@@ -173,7 +196,9 @@ def listing(rows: list[WorkItemRow]) -> Store:
     """A store whose Stories are the rows given and which holds no other work item."""
     return Store(
         find_work_item_rows=lambda kind: list(rows) if kind == STORY else [],
-        load_work_item=never,
+        load_work_item=lambda item_id: make_work_item(
+            item_id, "a title", make_scenario("a", "b", "c"), "", CREATED
+        ),
         find_work_item_detail=never,
         find_task_ids=never,
         save_work_item=never,

@@ -1547,9 +1547,12 @@ that holds nothing is `null`, never an empty text; a list that holds nothing is 
   of the last 4 weeks (`--weeks N`), this week first, a week being 7 x 24 hours ending at the
   clock, and the median and the longest cycle time of the last 10 completed work items
   (`--last N`) with the id of the longest; `--format json` holds the sorted keys `throughput`
-  and `cycle`. Features, Tasks and removed items are not counted; a count below 1 or another
-  format is refused with exit 2. `flow_output` of `src/flowgraph/status/flow_report.py` reads the
-  rows through `timed` at the clock it is given and writes nothing; `flow` is one of `READS`, so
+  and `cycle`. Beside the work items it counts, in the same windows, the terms added per week
+  (`terms`) and the knowledge lines noted and superseded per week (`knowledge`), each read from
+  the record at its own time. Features, Tasks and removed items are not counted; a count below 1
+  or another format is refused with exit 2. `flow_output` of `src/flowgraph/status/flow_report.py`
+  reads the rows through `timed` at the clock it is given and writes nothing; `flow` is one of
+  `READS`, so
   it takes no lock, and no tool of `fgraph mcp` lists it.
 - Task: `id`; `title`; `state` (`backlog`, `started`, `blocked`, `completed`, `removed`);
   `commit`; `reason` and `waiting_on`, those of a block, `null` unless it is blocked; a

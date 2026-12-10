@@ -25,3 +25,12 @@ description = "It changes src/flowgraph/status/flow_report.py (FlowReport gains 
 check = "bash -c 'uv run fgraph flow --format json | uv run python -c \"import json,sys; d=json.load(sys.stdin); sys.exit(0 if all(len(v) == 4 for v in (d[\\\"terms\\\"][\\\"weeks\\\"], d[\\\"knowledge\\\"][\\\"noted\\\"][\\\"weeks\\\"], d[\\\"knowledge\\\"][\\\"superseded\\\"][\\\"weeks\\\"])) else 1)\"'"
 expected_output = "fgraph flow --format json holds \"terms\": {\"weeks\": [...]} (the terms that exist, each by the added time of its file) and \"knowledge\": {\"noted\": {\"weeks\": [...]}, \"superseded\": {\"weeks\": [...]}} (every knowledge line of a work item or Feature file, any kind and bucket, by its noted time; a superseded line once, in the week of the earliest line whose supersedes names it; progress entries not counted); each list has as many counts as --weeks N, this week first, in the windows fgraph flow already uses; \"throughput\" and \"cycle\" unchanged"
 created = 2026-12-10 09:23:54+00:00
+
+[[tasks]]
+id = "T-1415"
+state = "backlog"
+title = "Print the terms added and the knowledge lines noted and superseded beside each week in the text of fgraph flow -> each week line carries the three counts"
+description = "It changes src/flowgraph/status/flow_report.py (report_text), src/flowgraph/parser/flow.py (the help line, which no test pins), tests/status/test_flow_report.py (test_the_text_lists_the_windows_and_the_cycle) and tests/functional/test_flow.py (test_the_text_lists_the_windows_of_four_weeks, test_weeks_two_lists_two_windows). After the previous Task, as both change flow_report.py. From the draft of haiku-s0263: the check exited 1 on main (one number on the line)."
+check = "bash -c 'uv run fgraph flow --weeks 1 | sed -n 2p | grep -o \"[0-9][0-9]*\" | wc -l | grep -qx 4'"
+expected_output = "Each week line of fgraph flow reads its completed count, then \"terms N  noted N  superseded N\", as \"  this week  2  terms 1  noted 3  superseded 0\", this week first; the header is unchanged; the help of fgraph flow names the three counts"
+created = 2026-12-10 09:23:56+00:00

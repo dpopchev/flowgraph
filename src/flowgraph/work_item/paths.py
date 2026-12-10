@@ -11,6 +11,9 @@ OUT_OF_BOUNDS = "Out of bounds:"
 _OPENING = "([{<\"'`"
 _CLOSING = ")]}>\"'`,;:.!?"
 _LINE_OR_TEST = re.compile(r":(?=[0-9:])")
+# One name with an extension of two characters or more, as a.py: its stem starts with a letter or
+# underscore and holds no dot, so 0.x and 1.2.beta name no file.
+_EXTENSION = re.compile(r"[A-Za-z_][^.]*\.[A-Za-z][A-Za-z0-9]+")
 
 
 def path_words(text: str) -> frozenset[str]:
@@ -23,3 +26,13 @@ def path_words(text: str) -> frozenset[str]:
     words = (word.lstrip(_OPENING).rstrip(_CLOSING) for word in text.split())
     cleaned = (_LINE_OR_TEST.split(word.removeprefix("./"), maxsplit=1)[0] for word in words)
     return frozenset(word for word in cleaned if word)
+
+
+def names_path(word: str) -> bool:
+    """Whether a word names a path: a word with a slash and no URL, or one name with an extension.
+
+    A word holding :// is a URL and names no path; a dotted version such as 0.x names none either.
+    """
+    if "://" in word:
+        return False
+    return "/" in word or _EXTENSION.fullmatch(word) is not None

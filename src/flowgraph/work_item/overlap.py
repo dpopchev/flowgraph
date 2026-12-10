@@ -8,11 +8,10 @@ is no URL and does not end in a slash (B-0087), or is a name with an extension.
 """
 
 from collections.abc import Iterable
-from pathlib import PurePosixPath
 
 from flowgraph.task import TaskRow
 from flowgraph.work_item import IN_PROGRESS, WorkItemRow
-from flowgraph.work_item.paths import OUT_OF_BOUNDS, path_words
+from flowgraph.work_item.paths import OUT_OF_BOUNDS, names_path, path_words
 
 _COMPLETED = "completed"
 
@@ -21,7 +20,7 @@ def _is_file(word: str, shared: tuple[str, ...]) -> bool:
     """Whether the word names a file outside the shared paths, as the module docstring reads it."""
     if word.endswith("/") or word.startswith(shared):
         return False
-    return ("/" in word and "://" not in word) or bool(PurePosixPath(word).suffix)
+    return names_path(word)
 
 
 def _files(tasks: Iterable[TaskRow], shared: tuple[str, ...]) -> frozenset[str]:

@@ -5,7 +5,6 @@ read it) is judged at the sha given: when no file the commit changes outside the
 it names, the completion is refused (B-0135). A brief naming no file is not judged.
 """
 
-import re
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -22,12 +21,10 @@ from flowgraph.record import Config
 from flowgraph.store.store import Store
 from flowgraph.task import StartedTask, TaskIdError, TaskNotFoundError, parse_task_id, task_id_text
 from flowgraph.work_item import BlockedWorkItem
+from flowgraph.work_item.paths import names_path
 
 # The refusal of a completion at a commit that changes none of the files its brief names.
 NO_NAMED = "{id} cannot complete: the commit {sha} changes none of the files its brief names"
-
-# A word that ends in a dotted extension, as in a.txt or src/a.py.
-_EXTENSION = re.compile(r"\.[A-Za-z][A-Za-z0-9]*$")
 
 
 class NoNamedFileError(ValueError):
@@ -37,7 +34,7 @@ class NoNamedFileError(ValueError):
 def names_a_file(texts: Iterable[str]) -> bool:
     """Whether a text names a path: a word with a slash in it or a dotted extension."""
     words = frozenset().union(*(path_words(text.partition(OUT_OF_BOUNDS)[0]) for text in texts))
-    return any("/" in word or _EXTENSION.search(word) is not None for word in words)
+    return any(names_path(word) for word in words)
 
 
 def check_sha_names_task(

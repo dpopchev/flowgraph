@@ -6,7 +6,7 @@ The commands that move a work item are in flowgraph.work_item.commands.
 from datetime import datetime
 from typing import assert_never
 
-from flowgraph.criterion import criterion_parts, criterion_rules
+from flowgraph.criterion import Cases, Criterion, criterion_parts, criterion_rules
 from flowgraph.knowledge import knowledge_row
 from flowgraph.parent import parent_text, realizes_number
 from flowgraph.task import row_of
@@ -25,7 +25,7 @@ from flowgraph.work_item.progress import progress_row
 from flowgraph.work_item.removal import reason_of, superseded_by_of
 from flowgraph.work_item.state import commit_sha, state_name
 from flowgraph.work_item.verification import Verification
-from flowgraph.work_item.views import DependsRow, VerifiedRow, WorkItemDetail, WorkItemRow
+from flowgraph.work_item.views import CaseRow, DependsRow, VerifiedRow, WorkItemDetail, WorkItemRow
 
 
 def _started_on(item: WorkItemState) -> datetime | None:
@@ -103,6 +103,13 @@ def work_item_row(item: WorkItemState) -> WorkItemRow:
     )
 
 
+def _case_rows(criterion: Criterion) -> list[CaseRow] | None:
+    """The cases of a Then stated in cases as rows, none for every other form."""
+    if isinstance(criterion, Cases):
+        return [CaseRow(each.input, each.output) for each in criterion.cases]
+    return None
+
+
 def work_item_detail(item: WorkItemState) -> WorkItemDetail:
     """The work item with its criterion and its Tasks as the plain data a view reads; its rules
     none where it states no rules."""
@@ -132,5 +139,6 @@ def work_item_detail(item: WorkItemState) -> WorkItemDetail:
         verified=_verified_row(item),
         progress=[progress_row(line) for line in item.progress],
         rules=criterion_rules(item.criterion) or None,
+        cases=_case_rows(item.criterion),
         **criterion_parts(item.criterion),
     )

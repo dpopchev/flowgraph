@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict
 
 from flowgraph.criterion import (
     NO_REPLY,
+    Cases,
     Commit,
     Criterion,
     Decision,
@@ -21,6 +22,7 @@ from flowgraph.criterion import (
     OpenCriterion,
     criterion_parts,
     criterion_rules,
+    make_cases,
     make_defect,
     make_hypothesis,
     make_reproduced,
@@ -48,6 +50,26 @@ class RulesFile(BaseModel):
     given: str
     when: str
     rules: list[str]
+
+
+class CaseFile(BaseModel):
+    """One table of the cases of a Story: an input and its output."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    input: str
+    output: str
+
+
+class CasesFile(BaseModel):
+    """The criterion table of the file of a Story whose Then is stated as cases: its Given, its
+    When and its cases, a key no other table holds."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    given: str
+    when: str
+    cases: list[CaseFile]
 
 
 class DefectFile(BaseModel):
@@ -94,14 +116,25 @@ class AnswerFile(BaseModel):
 
 # The criterion table of a work item file, in the form its kind takes.
 AnyCriterionFile = (
-    CriterionFile | RulesFile | DefectFile | ReproducedFile | HypothesisFile | AnswerFile
+    CriterionFile
+    | RulesFile
+    | CasesFile
+    | DefectFile
+    | ReproducedFile
+    | HypothesisFile
+    | AnswerFile
 )
 
 
 def criterion_primitives(criterion: Criterion) -> dict[str, object]:
-    """The criterion as the primitives its table holds: its parts, and its rules if any."""
+    """The criterion as the primitives its table holds: its parts, and its rules or cases."""
     rules = criterion_rules(criterion)
-    return {**criterion_parts(criterion), **({"rules": rules} if rules else {})}
+    held: dict[str, object] = {**criterion_parts(criterion)}
+    if rules:
+        held["rules"] = rules
+    if isinstance(criterion, Cases):
+        held["cases"] = [{"input": each.input, "output": each.output} for each in criterion.cases]
+    return held
 
 
 def criterion_held(held: AnyCriterionFile) -> OpenCriterion:
@@ -115,6 +148,10 @@ def criterion_held(held: AnyCriterionFile) -> OpenCriterion:
             return make_scenario(held.given, held.when, held.then)
         case RulesFile():
             return make_rules(held.given, held.when, held.rules)
+        case CasesFile():
+            return make_cases(
+                held.given, held.when, [(each.input, each.output) for each in held.cases]
+            )
         case DefectFile():
             return make_defect(held.observed, held.expected)
         case ReproducedFile():
@@ -133,7 +170,14 @@ def decision_held(held: AnyCriterionFile) -> Decision | None:
     match held:
         case AnswerFile():
             return Decision(held.decision, NO_REPLY if held.answer is None else held.answer)
-        case CriterionFile() | RulesFile() | DefectFile() | ReproducedFile() | HypothesisFile():
+        case (
+            CriterionFile()
+            | RulesFile()
+            | CasesFile()
+            | DefectFile()
+            | ReproducedFile()
+            | HypothesisFile()
+        ):
             return None
         case _ as unreachable:
             assert_never(unreachable)

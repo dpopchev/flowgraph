@@ -35,3 +35,15 @@ about = [
 supersedes = [
     "B-0136#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "In place of B-0136#2, whose warning held a false clause, decided by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter haiku-b0136, who saw fgraph amend gate --means refused for a term of the process (\"gate cannot be amended: it is a term of the process\"): fgraph add term of a name of the process is taken, exit 0, \"added gate\" on stdout, and on stderr \"fgraph: warning: gate is a term of the process: it cannot be removed, renamed or amended, so the meaning given with --means stays\"; a term of the project is never warned; the tool add_term answers the line as its second text. One Task, the docs folded in; it joins the warning module S-0250 adds (src/flowgraph/parser/add_warnings.py), so it is worked after S-0250 lands."
+noted = 2026-12-10 00:29:34+00:00
+mark = "standing"
+about = [
+    "term",
+]
+supersedes = [
+    "B-0136#2",
+]

@@ -8,11 +8,20 @@ from flowgraph.parser.base import Commands, new_command
 
 def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
     """The parser of each kind of item `fgraph add` takes, under its name."""
-    story = new_command(kinds, "story", "new behavior, with its one Given / When / Then")
+    story = new_command(
+        kinds, "story", "new behavior, with its Given / When and its Then or its rules"
+    )
     story.add_argument("title", metavar="TITLE", help="what is true once the Story is completed")
     story.add_argument("--given", required=True, metavar="STATE", help="the initial state")
     story.add_argument("--when", required=True, metavar="ACTION", help="the action")
-    story.add_argument("--then", required=True, metavar="STATE", help="the expected state")
+    then = story.add_mutually_exclusive_group(required=True)
+    then.add_argument("--then", metavar="STATE", help="the expected state")
+    then.add_argument(
+        "--rule",
+        action="append",
+        metavar="RULE",
+        help="a rule that holds after the action, in place of --then; once per rule, 2 or more",
+    )
     task = new_command(kinds, "task", "a deliverable of a work item, with its output")
     task.add_argument("title", metavar="TITLE", help="a verb, the artifact and its target state")
     task.add_argument(

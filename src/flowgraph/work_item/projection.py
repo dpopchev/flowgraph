@@ -6,7 +6,7 @@ The commands that move a work item are in flowgraph.work_item.commands.
 from datetime import datetime
 from typing import assert_never
 
-from flowgraph.criterion import criterion_parts
+from flowgraph.criterion import criterion_parts, criterion_rules
 from flowgraph.knowledge import knowledge_row
 from flowgraph.parent import parent_text, realizes_number
 from flowgraph.task import row_of
@@ -104,7 +104,8 @@ def work_item_row(item: WorkItemState) -> WorkItemRow:
 
 
 def work_item_detail(item: WorkItemState) -> WorkItemDetail:
-    """The work item with its criterion and its Tasks as the plain data a view reads."""
+    """The work item with its criterion and its Tasks as the plain data a view reads; its rules
+    none where it states no rules."""
     block_reason, waiting_on = block_of(item)
     return WorkItemDetail(
         id=work_item_id_text(item.id),
@@ -130,5 +131,6 @@ def work_item_detail(item: WorkItemState) -> WorkItemDetail:
         amended_by=[],
         verified=_verified_row(item),
         progress=[progress_row(line) for line in item.progress],
+        rules=criterion_rules(item.criterion) or None,
         **criterion_parts(item.criterion),
     )

@@ -12,6 +12,7 @@ from flowgraph.criterion import (
     make_decision,
     make_hypothesis,
     make_reproduced,
+    make_rules,
     make_scenario,
 )
 from flowgraph.development.commit import OpenGit
@@ -23,13 +24,16 @@ from flowgraph.store.store import Store
 def criterion_added(args: argparse.Namespace) -> OpenCriterion:
     """The criterion the arguments of an add state, in the form the kind added takes.
 
-    Raises EmptyPartError naming the first part that is blank.
+    A Story given --rule states its Then in rules. Raises EmptyPartError naming the first part
+    that is blank, and RulesError when fewer rules are given than a Then stated in rules takes.
     """
     match args.kind:
         case "bug":
             return make_reproduced(args.observed, args.expected, args.steps, args.seen_on)
         case "spike":
             return make_hypothesis(args.hypothesis)
+        case "story" if args.rule is not None:
+            return make_rules(args.given, args.when, args.rule)
         case _:
             return make_scenario(args.given, args.when, args.then)
 

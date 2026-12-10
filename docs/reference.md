@@ -897,6 +897,49 @@ fgraph status
 # Completed (0)
 ```
 
+A Story may state its Then as rules instead, each a `--rule` that holds after
+the When, given once per rule, two or more (S-0251). Exactly one of `--then` and
+`--rule` is given:
+
+```sh
+fgraph add story "Raise the forms of a Then from one to two" \
+  --given "a record with no items" \
+  --when "a Story is added with its rules" \
+  --rule "fgraph show prints each rule on a line of its own" \
+  --rule "the JSON holds the rules as a list"
+# added S-0002
+
+fgraph add story "a title" --given G --when W --then T --rule R
+# fgraph add story: error: argument --rule: not allowed with argument --then
+
+fgraph add story "a title" --given G --when W
+# fgraph add story: error: one of the arguments --then --rule is required
+
+fgraph add story "a title" --given G --when W --rule R
+# fgraph: error: a Then stated in rules takes 2 rules or more, not 1
+
+fgraph add story "a title" --given G --when W --rule R --rule " "
+# fgraph: error: rule 2 is empty
+```
+
+Each exits 2 and adds nothing. An Upkeep takes `--then` alone.
+
+`fgraph show` and `fgraph brief` print the Given, the When and each rule on a
+line of its own, a rule of several lines under the column of its first value;
+with `--format json` the `criterion` holds `rules` as a list of texts, `null`
+for every other form:
+
+```sh
+fgraph show S-0002
+# S-0002  Raise the forms of a Then from one to two
+#   bucket       backlog
+#   given        a record with no items
+#   when         a Story is added with its rules
+#   rule 1       fgraph show prints each rule on a line of its own
+#   rule 2       the JSON holds the rules as a list
+# Tasks (0)
+```
+
 fgraph prints the four buckets in kebab case -- backlog, in-progress, completed, removed -- in
 every text and every JSON document, the developer's decision of 2026-11-23 (S-0137); this
 README names them in its prose as before.
@@ -2648,6 +2691,16 @@ fgraph show S-0001
 # ...
 ```
 
+A no on a Story stated in rules (`--rule`) keeps the answer no and files no
+Bug, until S-0255 says how that Bug states the rules; it prints a warning after
+the answer and exits 0:
+
+```sh
+fgraph verify S-0002 --no "status listed no reason"
+# verified S-0002 no
+# [WARN] not implemented yet: the Bug a no at fgraph verify files for a Then stated in rules
+```
+
 A started Task that cannot go on is blocked, with the reason and who or what
 it waits on. It stays in InProgress and `fgraph show` lists it as blocked:
 
@@ -2787,7 +2840,10 @@ The second line names the When and the Then of the criterion of the Story, to
 run on `main` at the commit named above it; `fgraph verify S-0001 --yes` or
 `fgraph verify S-0001 --no` keeps the answer. A Bug prints its expected alone,
 as `run: <expected>`; a Spike lands with its answer and prints no such line; a
-part written over several lines is printed on one.
+part written over several lines is printed on one. A Story stated in rules
+prints, until S-0256, the warning
+`[WARN] not implemented yet: the run line of a Then stated in rules` in place
+of its run line, and the land exits 0.
 
 It merges the branch `wi/S-0001-*` into `main` as one merge commit under
 that message, completes the Story at that commit, commits the record as

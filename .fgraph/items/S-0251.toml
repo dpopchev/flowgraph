@@ -24,48 +24,63 @@ then = "The Story is added, fgraph show prints its Given, its When and each rule
 
 [[tasks]]
 id = "T-1437"
-state = "backlog"
+state = "completed"
 title = "Add the form Rules to src/flowgraph/criterion -> a Story takes a Given, a When and two rules or more, built only by make_rules, and every match on a criterion takes it"
 description = "It changes src/flowgraph/criterion/blank.py (new), src/flowgraph/criterion/rules.py (new), src/flowgraph/criterion/warn.py (new), src/flowgraph/criterion/model.py (235 lines; about 237 after the move), src/flowgraph/criterion/__init__.py, src/flowgraph/criterion/run.py, src/flowgraph/work_item/verify.py, src/flowgraph/work_item/amend_criterion.py, src/flowgraph/story/model.py and tests/criterion/test_rules.py (new). From the draft of opus-s0251 of 2026-12-10 at f63ac400, whose sample of it failed no test; the first command exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/criterion/test_rules.py && uv run pytest -q -p no:cacheprovider tests/criterion tests/work_item tests/story && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines'"
 expected_output = "src/flowgraph/criterion/rules.py holds LEAST_RULES = 2, RulesError, the frozen Rules(given, when, rules) and make_rules, which refuses a blank given or when (EmptyPartError naming it), a blank rule (\"rule N is empty\") and fewer than two rules; src/flowgraph/criterion/warn.py holds not_implemented(what) giving \"[WARN] not implemented yet: WHAT\"; EmptyPartError and said move to src/flowgraph/criterion/blank.py, still exported; criterion_parts lists given and when of a Rules and criterion_rules gives its rules, [] for every other form; run_line of a Rules is the warning line; amend of --given or --when keeps the rules and --then turns it back into one state; the Story kind takes Scenario and Rules, the Upkeep is unchanged"
 created = 2026-12-10 16:15:13+00:00
+started = 2026-12-10 18:42:58+00:00
+completed = 2026-12-10 18:49:29+00:00
+commit = "59c1cb1c433073908e501f0dc94ec981cf9a5ac0"
 
 [[tasks]]
 id = "T-1438"
-state = "backlog"
+state = "completed"
 title = "Add RulesFile to src/flowgraph/held/file.py -> a Story file holds its rules under the key rules and reads back equal"
 description = "It changes src/flowgraph/held/file.py (RulesFile joined to AnyCriterionFile; cases in criterion_held, decision_held and criterion_primitives), src/flowgraph/held/knowledge_file.py (new: KnowledgeFile, knowledge_primitives, knowledge_held), src/flowgraph/held/__init__.py, src/flowgraph/work_item/file.py (RulesError a file refusal beside CriterionError, not sampled) and tests/held/test_rules_file.py (new). From the draft of opus-s0251; the first command exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/held/test_rules_file.py && uv run pytest -q -p no:cacheprovider tests/held tests/work_item tests/story tests/store && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines'"
 expected_output = "A Story file holds rules = [...] under [criterion] beside given and when and reads back equal; a file with both then and rules, or a single rule, is refused at the read naming the file; a file of given, when and then reads as before; the knowledge table of held/file.py moves to src/flowgraph/held/knowledge_file.py so file.py stays under MAX_LINES 250"
 created = 2026-12-10 16:15:20+00:00
+started = 2026-12-10 18:49:35+00:00
+completed = 2026-12-10 18:54:57+00:00
+commit = "ea00e2472ef273214437e9ff5e580f9946f41b6e"
 
 [[tasks]]
 id = "T-1439"
-state = "backlog"
+state = "completed"
 title = "Take --rule in fgraph add story -> exactly one of --then and --rule is given, and a Story of two rules or more is added"
 description = "It changes src/flowgraph/parser/add.py (a required exclusive group of --then and --rule, append; usage (--then STATE | --rule RULE)), src/flowgraph/parser/stated.py (a story with --rule builds make_rules; the upkeep stays make_scenario), src/flowgraph/parser/refusals.py (RulesError exits 2), tests/parser/test_add_story_rules.py (new; it asserts the refusal text, since the functional harness shows an argparse message in neither stream, S-0248) and docs/reference.md (the add of a Story, near line 866: --rule and its refusals). From the draft of opus-s0251; the first command exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/parser/test_add_story_rules.py && uv run pytest -q -p no:cacheprovider tests/parser tests/functional/test_add_story.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright'"
 expected_output = "fgraph add story T --given G --when W --rule R1 --rule R2 prints added S-0001 and exits 0; --rule beside --then exits 2 with \"argument --rule: not allowed with argument --then\"; neither exits 2 with \"one of the arguments --then --rule is required\"; one rule exits 2 with the RulesError line, and a blank rule with \"rule 2 is empty\""
 created = 2026-12-10 16:15:26+00:00
+started = 2026-12-10 18:54:59+00:00
+completed = 2026-12-10 19:00:09+00:00
+commit = "dcee99123f230e6f938287e891a4aebd64e97c81"
 
 [[tasks]]
 id = "T-1440"
-state = "backlog"
+state = "completed"
 title = "Keep a no at fgraph verify of a Story stated in rules with no Bug -> it prints verified S-n no and the WARN line, exit 0"
 description = "It changes src/flowgraph/command/verify.py, src/flowgraph/work_item/verify.py (only if its _bug_criterion must skip a Rules), tests/functional/test_verify_no_rules.py (new, built like tests/functional/completed_story.py with --rule twice) and docs/reference.md (the verify --no and land sections: the warning lines for a Story stated in rules until S-0255 and S-0256). From the draft of opus-s0251, not sampled; the first command exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_verify_no_rules.py && uv run pytest -q -p no:cacheprovider tests/functional/test_verify_no.py tests/functional/test_verify_kinds.py tests/work_item tests/command && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright'"
 expected_output = "On a completed Story stated in rules, fgraph verify S-0001 --no TEXT exits 0, prints \"verified S-0001 no\" then \"[WARN] not implemented yet: the Bug a no at fgraph verify files for a Then stated in rules\", keeps the answer no and files no Bug"
 created = 2026-12-10 16:15:31+00:00
+started = 2026-12-10 19:00:12+00:00
+completed = 2026-12-10 19:30:51+00:00
+commit = "634c2ecd59f1864da45b5da2809b0aa099cfe124"
 
 [[tasks]]
 id = "T-1441"
-state = "backlog"
+state = "completed"
 title = "Print the rules of a Story in fgraph show and fgraph brief -> one rule N line per rule as text, and criterion.rules a list in JSON, null for the other forms"
 description = "It changes src/flowgraph/work_item/views.py (rules: list[str] after then; CRITERION_PARTS unchanged), src/flowgraph/work_item/projection.py, src/flowgraph/status/show.py, src/flowgraph/status/show_document.py, src/flowgraph/brief/document.py, tests/functional/test_story_rules_shown.py (new), the tests that pin the criterion keys -- tests/status/test_criterion_unchanged.py, tests/status/test_show_document.py, tests/functional/test_show_json.py, and likely tests/brief/test_document.py (not sampled, S-0251#1) -- and docs/domain-model.md (near lines 1170, 1474, 3269, 3305, 3313) and docs/reference.md (a show example near 893-910). The last Task: it holds the criterion test. The sample failed 5 tests, 8486 passed; the first command exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_story_rules_shown.py && uv run pytest -q -p no:cacheprovider tests/status tests/brief tests/work_item tests/functional/test_show_json.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines'"
 expected_output = "fgraph show of a Story stated in rules prints given, when, then one line \"rule N  TEXT\" per rule, a rule of several lines under column 15 (B-0143#2), and fgraph brief prints the same through show_text; the JSON of fgraph show and fgraph brief holds criterion.rules as a list of strings, null for every form that states no rules"
 created = 2026-12-10 16:15:47+00:00
+started = 2026-12-10 19:08:47+00:00
+completed = 2026-12-10 19:20:32+00:00
+commit = "0ad69b87729ebd0a94a92f5c7aff26b7501b4d73"
 
 [[knowledge]]
 kind = "finding"
@@ -75,4 +90,25 @@ mark = "open"
 about = [
     "criterion",
     "form",
+]
+
+[[knowledge]]
+kind = "finding"
+text = "rule -- one text of a Then stated in rules, a statement that holds after the When; a Story stated in rules holds two rules or more. Proposed as a term by lane opus-s0251 in its hand-back of 2026-12-10; a Spike on its meaning is filed beside this line."
+noted = 2026-12-10 19:35:10+00:00
+mark = "open"
+about = [
+    "criterion",
+    "form",
+]
+
+[[knowledge]]
+kind = "finding"
+text = "A new key in an item file breaks every command on a record that holds it until the view of a work item takes it, so the Task that adds a file form also names src/flowgraph/work_item/views.py and src/flowgraph/work_item/projection.py, or comes after the Task that does. Why: every command reads the detail of each work item (check_relations, find_work_item_detail, src/flowgraph/work_item/detail_file.py:37 passing the criterion's model_dump), so after T-1438 a Story stated in rules failed with \"WorkItemDetail.__init__() got an unexpected keyword argument 'rules'\"; lane opus-s0251 blocked T-1440, did T-1441 first and completed T-1440 last. It bears on the drafts of S-0252 (cases), S-0259 and S-0260, each of which adds a file form. From the hand-back of lane opus-s0251 of 2026-12-10."
+noted = 2026-12-10 19:35:12+00:00
+mark = "open"
+about = [
+    "criterion",
+    "form",
+    "task",
 ]

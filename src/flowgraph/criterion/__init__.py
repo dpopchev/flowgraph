@@ -1,5 +1,6 @@
 """What a work item states and proves: the criterion its kind takes, and its commit or none."""
 
+from flowgraph.criterion.blank import EmptyPartError, said
 from flowgraph.criterion.evidence import (
     NO_COMMIT,
     Commit,
@@ -20,7 +21,6 @@ from flowgraph.criterion.model import (
     Decision,
     DecisionError,
     Defect,
-    EmptyPartError,
     Hypothesis,
     NoReply,
     OpenCriterion,
@@ -30,17 +30,20 @@ from flowgraph.criterion.model import (
     Scenario,
     answered_before,
     criterion_parts,
+    criterion_rules,
     make_decision,
     make_defect,
     make_hypothesis,
     make_reproduced,
     make_scenario,
-    said,
     settled,
 )
+from flowgraph.criterion.rules import LEAST_RULES, Rules, RulesError, make_rules
 from flowgraph.criterion.run import run_line
+from flowgraph.criterion.warn import not_implemented
 
 __all__ = [
+    "LEAST_RULES",
     "NO_COMMIT",
     "NO_REPLY",
     "STATES",
@@ -62,9 +65,12 @@ __all__ = [
     "Replied",
     "Reply",
     "Reproduced",
+    "Rules",
+    "RulesError",
     "Scenario",
     "answered_before",
     "criterion_parts",
+    "criterion_rules",
     "evidence_text",
     "evidence_written",
     "make_commit",
@@ -72,7 +78,9 @@ __all__ = [
     "make_defect",
     "make_hypothesis",
     "make_reproduced",
+    "make_rules",
     "make_scenario",
+    "not_implemented",
     "run_line",
     "said",
     "settled",

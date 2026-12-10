@@ -10,10 +10,12 @@ from flowgraph.criterion import (
     Defect,
     Hypothesis,
     Reproduced,
+    Rules,
     Scenario,
     make_defect,
     make_hypothesis,
     make_reproduced,
+    make_rules,
     make_scenario,
 )
 
@@ -41,7 +43,7 @@ class CriterionParts(Protocol):
 
 # The parts of an amendment that belong to each form of criterion a work item in Backlog states.
 PARTS: Mapping[tuple[type[Criterion], ...], tuple[str, ...]] = {
-    (Scenario,): ("given", "when", "then"),
+    (Scenario, Rules): ("given", "when", "then"),
     (Defect, Reproduced): ("observed", "expected", "steps", "seen_on"),
     (Hypothesis,): ("hypothesis",),
 }
@@ -65,8 +67,9 @@ def listed(parts: tuple[str, ...]) -> str:
 def amended_criterion(named: str, was: Criterion, amendment: CriterionParts) -> Criterion:
     """The criterion with the parts the amendment names rewritten.
 
-    Raises NoSuchPartError when it names a part of another form of criterion and EmptyPartError
-    when a part is blank.
+    Rules keep their rules when the given or the when is rewritten, and turn back into one state
+    when the then is. Raises NoSuchPartError when it names a part of another form of criterion
+    and EmptyPartError when a part is blank.
     """
     for form, parts in PARTS.items():
         foreign = not isinstance(was, form)
@@ -79,6 +82,12 @@ def amended_criterion(named: str, was: Criterion, amendment: CriterionParts) -> 
                 kept(amendment.when, was.when),
                 kept(amendment.then, was.then),
             )
+        case Rules():
+            given = kept(amendment.given, was.given)
+            when = kept(amendment.when, was.when)
+            if amendment.then is None:
+                return make_rules(given, when, was.rules)
+            return make_scenario(given, when, amendment.then)
         case Defect():
             observed = kept(amendment.observed, was.observed)
             expected = kept(amendment.expected, was.expected)

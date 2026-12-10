@@ -76,8 +76,10 @@ def task_part(task: TaskRow, progress: Iterable[ProgressRow]) -> Part:
 
 
 def _criterion(detail: WorkItemDetail) -> Part:
-    """The parts of the criterion of every kind; those its kind does not state are null."""
-    return {part: text or None for part, text in criterion_stated(detail).items()}
+    """The parts of the criterion of every kind, its rules among them; those its kind does not
+    state are null."""
+    stated = {part: text or None for part, text in criterion_stated(detail).items()}
+    return {**stated, "rules": detail.rules}
 
 
 def _verified(detail: WorkItemDetail) -> Part | None:

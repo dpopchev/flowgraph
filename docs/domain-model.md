@@ -1168,7 +1168,8 @@ no path is not judged.
 indent is two, the text ends with a newline, a key that holds nothing is `null` and a list that
 holds nothing is `[]`, so two runs on one record print the same bytes. The keys are `agent`,
 `branch`, `bucket`, `complexity`, `criterion` (`answer`, `decision`, `expected`, `given`,
-`hypothesis`, `observed`, `seen_on`, `steps`, `then`, `when`), `depends_on` (each with `id` and `bucket`),
+`hypothesis`, `observed`, `rules`, `seen_on`, `steps`, `then`, `when`; `rules` a list of texts
+for a Story stated in rules, S-0251), `depends_on` (each with `id` and `bucket`),
 `description`, `feature` (`id`, `title`, `bucket`, `description`, `knowledge`, or `null`),
 `governed_by` (each with `item`, `kind`, `noted`, `text`, `about`, `governs`, `mark`, `ref`,
 `supersedes`), `id`, `kind`, `knowledge` (each line with the same keys but `item`), `state`, `tasks` (each with `id`, `title`, `state`, `expected_output`, `check`,
@@ -1474,7 +1475,8 @@ and a refusal stay one line, never JSON (the decision of F-0018).
   `state`, `superseded_by`, `supersedes`, `tasks`, `title`, `verified`, `waiting_on`.
   The `criterion` holds ten parts, `answer`, `decision`, `expected`, `given`,
   `hypothesis`, `observed`, `seen_on`, `steps`, `then` and `when`, each `null` when its kind does not state
-  it. `depends_on` holds objects of `bucket` and `id`. Each Task holds `bucket`, `check`,
+  it, and `rules`, the list of the rules of a Story stated in rules, `null` for every other
+  form (S-0251). `depends_on` holds objects of `bucket` and `id`. Each Task holds `bucket`, `check`,
   `commit`, `description`, `expected_output`, `id`, `progress` (its own lines, each
   `noted` and `text`), `reason`, `state`, `title` and `waiting_on`. Each knowledge line
   holds `about`, `governs`, `kind`, `mark`, `noted`, `superseded_by` (the refs that
@@ -3271,6 +3273,10 @@ and its merge tool.
   `when` and `then`, and `steps` and `seen_on` beside them for a Bug filed with
   them -- two keys read as a `Defect`, four as a `Reproduced`, three as neither.
   A file that holds the criterion of another kind is refused when it is read.
+- A Story stated in rules (`fgraph add story --rule`, S-0251) keeps `given`,
+  `when` and `rules`, a list of two texts or more, in its criterion table in
+  place of `then`; a table that holds both `then` and `rules`, or a single
+  rule, is refused naming the file when it is read.
 - A Spike is kept as `items/Q-0001.toml`, its criterion table holding its
   `hypothesis`. It is completed with the decision that answers it,
   `fgraph complete Q-0001 --commit SHA --decision TEXT --answer yes|no`, the
@@ -3302,7 +3308,9 @@ and its merge tool.
   prefix of its ids and the form of criterion it takes -- is a value the id
   carries, so `Story` and `StartedUpkeep` are names of those types and a
   Story tells itself from an Upkeep by its id. A work item carries the
-  criterion its kind takes: a `Scenario`, its Given / When / Then; a
+  criterion its kind takes: a `Scenario`, its Given / When / Then, or for a
+  Story `Rules`, its Given, its When and two rules or more in place of the
+  Then (`src/flowgraph/criterion/rules.py`, built only by `make_rules`); a
   `Defect`, what is observed and expected, or a `Reproduced`, that with its steps and
   what it was seen on -- the Bug kind takes both, `fgraph add bug` files a `Reproduced`
   and a Bug filed before stays a `Defect`; or a `Hypothesis`, which its
@@ -3312,7 +3320,9 @@ and its merge tool.
   listed once, in `src/flowgraph/store/store.py`.
 - An amend rewrites the parts of the criterion the work item has: `--given`,
   `--when` and `--then`, `--observed`, `--expected`, `--steps` and `--seen-on`, or
-  `--hypothesis`. A part of another form is refused. A Bug filed before, a
+  `--hypothesis`. A part of another form is refused. A Story stated in rules
+  keeps its rules under `--given` or `--when`, and `--then` turns it back
+  into one state. A Bug filed before, a
   `Defect`, is given `--steps` and `--seen-on` together, which make it a
   `Reproduced`; one alone is refused, `B-0001 was filed without steps and seen
   on: amend --steps and --seen-on together`, exit 2. A `Reproduced` takes any of

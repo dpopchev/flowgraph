@@ -33,10 +33,10 @@ created = 2026-12-10 15:58:21+00:00
 [[tasks]]
 id = "T-1431"
 state = "backlog"
-title = "Add CasesFile to src/flowgraph/held/file.py -> a Story file holding cases is written and read whole, beside the other forms"
-description = "It changes src/flowgraph/held/file.py (CasesFile and CaseFile joined to AnyCriterionFile; cases in criterion_held, decision_held and criterion_primitives), src/flowgraph/held/__init__.py (export) and tests/held/test_cases_file.py (new). From the draft of sonnet-s0252; the first command exited 4 on main."
-check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/held/test_cases_file.py && uv run pytest -q -p no:cacheprovider tests/held tests/work_item tests/store && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright'"
-expected_output = "A Story file holds given, when and [[criterion.cases]] tables of input and output and reads back equal; a file with cases and a then, or a case missing its output, is refused at the read naming the file; a file of three keys reads as before"
+title = "Add CasesFile to src/flowgraph/held/file.py -> a Story file holding cases is written and read whole, and the view of a work item holds them"
+description = "It changes src/flowgraph/held/file.py (CaseFile, CasesFile joined to AnyCriterionFile; cases in criterion_held, decision_held and criterion_primitives), src/flowgraph/work_item/views.py (CaseRow, the cases field), src/flowgraph/work_item/projection.py, src/flowgraph/work_item/detail_file.py, src/flowgraph/work_item/file.py (CasesError beside RulesError), tests/held/test_cases_file.py (new) and tests/work_item/test_detail_cases.py (new). It names the view so no command breaks on a file holding cases (S-0251#3). Re-drafted by sonnet-s0252 (S-0252#2); the first command exits 4 in the worktree."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/held/test_cases_file.py tests/work_item/test_detail_cases.py && uv run pytest -q -p no:cacheprovider tests/held tests/work_item tests/store tests/status tests/brief && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines'"
+expected_output = "A Story file holds given, when and [[criterion.cases]] tables of input and output and reads back equal; a file with cases and a then, or a case missing its output, is refused at the read naming the file; CasesError is a file refusal; WorkItemDetail.cases is a list of CaseRow(input, output), null for every other form, the same filled from the projection and from the file, so every command reads a record that holds a Story of cases"
 created = 2026-12-10 15:58:26+00:00
 
 [[tasks]]

@@ -36,10 +36,12 @@ commit = "82861a3e6775b8e93ee8d1dffad7a49dcab31434"
 
 [[tasks]]
 id = "T-1463"
-state = "started"
+state = "completed"
 title = "File the Bug of a no on a Story stated in cases -> its expected is the cases, one input => output per line"
 description = "It changes src/flowgraph/command/verify.py (NO_BUG_OF_CASES and the rest of _no_reacted go, with the stale docstring of verify_item_no and the import it no longer needs), src/flowgraph/work_item/verify.py (_bug_criterion takes Cases too), tests/functional/test_story_cases_warn.py (its two tests of the verify warning rewritten to the Bug, its docstring; its landing test stays for S-0255), tests/functional/test_verify_no_bug_of_cases.py (new) and docs/reference.md (the cases block of the no, near lines 2750-2753). Worked after the first Task. The sample of both failed exactly the four warning tests, 8633 passed. The first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_verify_no_bug_of_cases.py && uv run pytest -q -p no:cacheprovider tests/functional/test_story_cases_warn.py tests/functional/test_verify_no.py tests/work_item tests/command && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "fgraph verify S-nnnn --no TEXT on a completed Story stated in cases prints \"verified S-nnnn no\" and \"added B-nnnn amending S-nnnn\", exit 0, and no warning; the Bug holds observed TEXT, expected each case as input => output one per line, steps the When, seen on the commit the Story landed at"
 created = 2026-12-10 20:39:53+00:00
 started = 2026-12-10 20:54:50+00:00
+completed = 2026-12-10 21:00:59+00:00
+commit = "9156ba8ac50ca2b0eb0bf24415816117eea0ef03"

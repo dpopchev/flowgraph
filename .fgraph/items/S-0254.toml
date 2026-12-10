@@ -22,6 +22,11 @@ depends_on = [
     "S-0252",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0254 on main at 4a88f837 in a throwaway record with S-0001 stated in two rules and S-0002 in two cases: fgraph brief and fgraph brief --format json of each exit 0; the text holds \"rule 1  first rule\", \"rule 2  second rule\" and \"case 1  a => b\", \"case 2  c => d\", the same lines as fgraph show; JSON criterion.rules [\"first rule\",\"second rule\"] with cases null, and criterion.cases [{\"input\":\"a\",\"output\":\"b\"},{\"input\":\"c\",\"output\":\"d\"}] with rules null; no [WARN] on stdout or stderr of any brief. Class CONFIRMS."
+on = 2026-12-10 20:34:02+00:00
+
 [criterion]
 given = "A record that holds a Story stated in rules and a Story stated in cases, where fgraph brief of each prints [WARN] not implemented yet"
 when = "fgraph brief ID and fgraph brief ID --format json are run on each of the two Stories"

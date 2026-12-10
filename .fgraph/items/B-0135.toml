@@ -5,7 +5,11 @@ about = [
     "task",
     "check",
 ]
+complexity = "low"
 created = 2026-12-09 14:19:53+00:00
+depends_on = [
+    "B-0129",
+]
 filed_during = "Q-0008"
 
 [criterion]

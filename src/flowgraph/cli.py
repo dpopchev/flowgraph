@@ -26,6 +26,7 @@ from flowgraph.development.worktrees import (
 from flowgraph.graph.read import check_relations
 from flowgraph.mcp.stdio import Serve
 from flowgraph.parser import REFUSED, build_command_line, help_asked
+from flowgraph.parser.add_warnings import add_warnings
 from flowgraph.parser.command import command_said
 from flowgraph.parser.ids import ids_read
 from flowgraph.parser.init import init_record
@@ -44,7 +45,6 @@ from flowgraph.parser.not_given import (
     no_wait,
 )
 from flowgraph.parser.seed import Seed, seed_said
-from flowgraph.parser.untagged import untagged_warning
 from flowgraph.record import (
     FindNamed,
     Found,
@@ -228,11 +228,7 @@ def run(
                 write(f"record: {path}\n")
                 return 0
             if args.command == "add":
-                said = replace(
-                    said,
-                    warning=said.warning
-                    + untagged_warning(args.kind, getattr(args, "about", None), said.out),
-                )
+                said = replace(said, warning=said.warning + add_warnings(args, config, said.out))
             write(said.out)
             if said.warning:
                 write_error(said.warning)

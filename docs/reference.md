@@ -32,7 +32,10 @@ Task, under their bucket (`backlog`, `in-progress`, `completed`; a removed item 
 as its id and its title. The second kind, `term-nothing-is-about`, lists each project term that no
 Feature or work item (a removed one included) and no knowledge line is about, by name, with its
 meaning and no bucket; a term of the process is left out. A kind that found nothing prints its
-heading with the count 0. It writes nothing and takes no lock (S-0230, S-0244). `--format json`
+heading with the count 0. The third kind, `standing-line-no-file-no-term`, lists each live
+standing line that governs no file and is about no term, whatever the bucket of its item, by its
+ref (`S-0001#2`) and its text, with no bucket (S-0245). It writes nothing and takes no lock
+(S-0230, S-0244). `--format json`
 prints the same findings as one JSON document, `{"kinds": [{"kind": "item-about-no-term",
 "found": [{"bucket": ..., "subject": ID, "title": ...}]}, {"kind": "term-nothing-is-about",
 "found": [{"bucket": null, "subject": NAME, "title": MEANING}]}]}`, keys sorted, every kind present
@@ -2398,7 +2401,8 @@ items and Features that govern no file and are about no term, the lines no query
 `fgraph about` reaches, in the format of `--live`. A decision about a pending item is
 reached through its item (`fgraph show`, `fgraph brief`) and ends when the item lands,
 so a line whose item is still in Backlog or in progress is left out; a Feature is pending
-by its own bucket. `--kind` and `--search` narrow it. With no such line it prints one line
+by its own bucket. `fgraph shortfall` lists the same kind of line for every bucket, as
+`standing-line-no-file-no-term` (S-0245). `--kind` and `--search` narrow it. With no such line it prints one line
 and exits 0. To hold the list at zero, note a line again whole, with `--governs` or
 `--about` and `--supersedes REF`, since a line is never amended. `fgraph context` lists
 them among its standing lines, as any live standing line:

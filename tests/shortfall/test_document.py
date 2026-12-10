@@ -24,6 +24,7 @@ def test_the_json_holds_every_kind_of_the_registry_with_its_findings(
     found = [Finding("S-0001", "backlog", "a title")]
     monkeypatch.setitem(READERS, Kind.ITEM_ABOUT_NO_TERM, lambda store: found)
     monkeypatch.setitem(READERS, Kind.TERM_NOTHING_IS_ABOUT, lambda store: [])
+    monkeypatch.setitem(READERS, Kind.STANDING_LINE_BARE, lambda store: [])
     assert json.loads(shortfall_output("json", STORE)) == {
         "kinds": [
             {
@@ -31,6 +32,7 @@ def test_the_json_holds_every_kind_of_the_registry_with_its_findings(
                 "found": [{"subject": "S-0001", "bucket": "backlog", "title": "a title"}],
             },
             {"kind": "term-nothing-is-about", "found": []},
+            {"kind": "standing-line-no-file-no-term", "found": []},
         ]
     }
 
@@ -40,8 +42,9 @@ def test_the_text_lists_a_kind_found_nothing_with_the_count_0(
 ) -> None:
     monkeypatch.setitem(READERS, Kind.ITEM_ABOUT_NO_TERM, lambda store: [])
     monkeypatch.setitem(READERS, Kind.TERM_NOTHING_IS_ABOUT, lambda store: [])
+    monkeypatch.setitem(READERS, Kind.STANDING_LINE_BARE, lambda store: [])
     assert shortfall_output("text", STORE) == (
-        "item-about-no-term (0)\nterm-nothing-is-about (0)\n"
+        "item-about-no-term (0)\nterm-nothing-is-about (0)\nstanding-line-no-file-no-term (0)\n"
     )
 
 

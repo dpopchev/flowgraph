@@ -12,6 +12,7 @@ from itertools import groupby
 
 from flowgraph.graph import FormatError, nodes_and_edges
 from flowgraph.shortfall.items import items_about_no_term
+from flowgraph.shortfall.lines import standing_lines_bare
 from flowgraph.shortfall.model import Finding, Kind
 from flowgraph.shortfall.terms import terms_nothing_is_about
 from flowgraph.store.store import Store
@@ -44,6 +45,7 @@ def _items(store: Store) -> list[Finding]:
 READERS: Mapping[Kind, Reader] = {
     Kind.ITEM_ABOUT_NO_TERM: _items,
     Kind.TERM_NOTHING_IS_ABOUT: terms_nothing_is_about,
+    Kind.STANDING_LINE_BARE: standing_lines_bare,
 }
 
 

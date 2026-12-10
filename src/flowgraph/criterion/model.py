@@ -4,6 +4,9 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Literal, assert_never
 
+from flowgraph.criterion.blank import said
+from flowgraph.criterion.rules import Rules
+
 
 @dataclass(frozen=True)
 class Scenario:
@@ -84,27 +87,20 @@ class Answer:
 
 
 # The criterion of a work item: the one its kind takes, a hypothesis answered once completed.
-Criterion = Scenario | Defect | Reproduced | Hypothesis | Answer
+Criterion = Scenario | Rules | Defect | Reproduced | Hypothesis | Answer
 
 # The criterion of a work item not completed: the one its kind takes, never yet answered.
-OpenCriterion = Scenario | Defect | Reproduced | Hypothesis
+OpenCriterion = Scenario | Rules | Defect | Reproduced | Hypothesis
 
 # What a criterion of each form states, as a refusal words it.
 STATES: Mapping[type[Criterion], str] = {
     Scenario: "a Given / When / Then",
+    Rules: "a Given / When and its rules",
     Defect: "what is observed and expected",
     Reproduced: "what is observed and expected, its steps and what it was seen on",
     Hypothesis: "a hypothesis",
     Answer: "a hypothesis and its decision",
 }
-
-
-class EmptyPartError(ValueError):
-    """A part of an item that must say something is blank; `part` names it."""
-
-    def __init__(self, part: str) -> None:
-        super().__init__(f"{part} is empty")
-        self.part = part
 
 
 class CriterionError(ValueError):
@@ -113,13 +109,6 @@ class CriterionError(ValueError):
 
 class DecisionError(ValueError):
     """A hypothesis completed without its decision, or a decision given where none answers."""
-
-
-def said(part: str, text: str) -> str:
-    """The text of the part, which must say something; raises EmptyPartError naming it."""
-    if not text.strip():
-        raise EmptyPartError(part)
-    return text
 
 
 def make_scenario(given: str, when: str, then: str) -> Scenario:
@@ -200,7 +189,7 @@ def settled(criterion: Criterion, decision: Decision | None, named: str) -> Crit
             if isinstance(decision.answer, NoReply):
                 raise DecisionError(f"{named} is completed with its answer: yes or no")
             return Answer(criterion.question, text, decision.answer)
-        case Scenario() | Defect() | Reproduced() | Answer():
+        case Scenario() | Rules() | Defect() | Reproduced() | Answer():
             if decision is not None:
                 raise DecisionError(
                     f"{named} takes no decision: only a Spike is completed with one"
@@ -215,6 +204,8 @@ def criterion_parts(criterion: Criterion) -> dict[str, str]:
     match criterion:
         case Scenario():
             return {"given": criterion.given, "when": criterion.when, "then": criterion.then}
+        case Rules():
+            return {"given": criterion.given, "when": criterion.when}
         case Defect():
             return {"observed": criterion.observed, "expected": criterion.expected}
         case Reproduced():
@@ -231,5 +222,16 @@ def criterion_parts(criterion: Criterion) -> dict[str, str]:
             if isinstance(criterion.answer, NoReply):
                 return held
             return {**held, "answer": criterion.answer}
+        case _ as unreachable:
+            assert_never(unreachable)
+
+
+def criterion_rules(criterion: Criterion) -> list[str]:
+    """The rules of a Then stated in rules, in order; none for every other form."""
+    match criterion:
+        case Rules():
+            return list(criterion.rules)
+        case Scenario() | Defect() | Reproduced() | Hypothesis() | Answer():
+            return []
         case _ as unreachable:
             assert_never(unreachable)

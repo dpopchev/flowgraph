@@ -15,6 +15,7 @@ from flowgraph.criterion import (
     Defect,
     Hypothesis,
     Reproduced,
+    Rules,
     Scenario,
     evidence_text,
     make_defect,
@@ -56,13 +57,16 @@ def verify_work_item(
 
 
 def _expected_of(item: CompletedWorkItem) -> str:
-    """What the Bug a no files expects: the Then of a Story or an Upkeep, the expected of a Bug.
+    """What the Bug a no files expects: the Then of a Story or an Upkeep, the rules of a Then
+    stated in rules, one a line, the expected of a Bug.
 
     Raises NotVerifiableError for a Spike, which takes no answer of a closing.
     """
     match item.criterion:
         case Scenario():
             return item.criterion.then
+        case Rules():
+            return "\n".join(item.criterion.rules)
         case Defect() | Reproduced():
             return item.criterion.expected
         case Hypothesis() | Answer():

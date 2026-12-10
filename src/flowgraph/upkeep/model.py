@@ -5,6 +5,7 @@ Each Upkeep name stands for the name of the shared work item (`flowgraph.work_it
 
 from collections.abc import Collection
 
+from flowgraph.criterion import Cases, Rules, Scenario
 from flowgraph.work_item import (
     CompletedWorkItem,
     FindWorkItemRows,
@@ -33,8 +34,8 @@ from flowgraph.work_item import (
     work_item_row,
 )
 
-# The kind of an Upkeep.
-UPKEEP = make_kind("Upkeep", "an", "U")
+# The kind of an Upkeep: its Then is stated as one state, as rules or as cases.
+UPKEEP = make_kind("Upkeep", "an", "U", Scenario, Rules, Cases)
 
 UpkeepId = WorkItemId
 Upkeep = WorkItem

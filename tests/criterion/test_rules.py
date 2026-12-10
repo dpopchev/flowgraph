@@ -6,7 +6,6 @@ import pytest
 
 from flowgraph.criterion import (
     Criterion,
-    CriterionError,
     EmptyPartError,
     Rules,
     RulesError,
@@ -100,6 +99,6 @@ def test_a_story_takes_rules() -> None:
     assert item.criterion == RULES
 
 
-def test_an_upkeep_refuses_rules() -> None:
-    with pytest.raises(CriterionError, match=r"^an Upkeep states a Given / When / Then, not "):
-        make_work_item(make_upkeep_id(1), "a title", RULES, "", CREATED)
+def test_an_upkeep_takes_rules() -> None:
+    item = make_work_item(make_upkeep_id(1), "a title", RULES, "", CREATED)
+    assert item.criterion == RULES

@@ -19,8 +19,10 @@ class LandArguments(ItemArguments):
 
     message: str | None = Field(
         default=None,
-        description="the landing commit message; needed by merge-commit, squash",
+        description="the commit message; needed by merge-commit, squash",
     )
+    decision: str | None = None
+    answer: Literal["yes", "no"] | None = None
 
 
 class VerifyArguments(ItemArguments):
@@ -35,6 +37,8 @@ def _land(given: LandArguments) -> list[str]:
         "land",
         given.id,
         *([f"--message={given.message}"] if given.message is not None else []),
+        *([f"--decision={given.decision}"] if given.decision is not None else []),
+        *([f"--answer={given.answer}"] if given.answer is not None else []),
     ]
 
 
@@ -46,7 +50,7 @@ CLOSING_TOOLS = (
     Tool("land", "Land a work item on main", LandArguments, _land),
     Tool(
         "verify",
-        "Keep the answer of the closing of a completed work item; a no files a Bug that amends it",
+        "Keep the answer of a completed work item; a no files a Bug",
         VerifyArguments,
         _verify,
     ),

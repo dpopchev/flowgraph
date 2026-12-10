@@ -18,6 +18,11 @@ depends_on = [
 ]
 filed_during = "B-0122"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0129 on 2026-12-10 on main at ec5af988 (installed fgraph rebuilt by the landing), steps 1-8 of B-0129 in a throwaway repository: S-0001 and S-0002 each with a Task naming scripts/a.sh. fgraph start S-0001 exits 0; fgraph start S-0002 exits 2 \"S-0002 cannot start: its Tasks name scripts/a.sh, which the Tasks of S-0001, started, name too: land S-0001 first\"; fgraph config show lists development.shared_paths = \"README.md, docs/\" by default; after fgraph config set development.shared_paths \"README.md, docs/, scripts/\", fgraph start S-0002 exits 0 on wi/S-0002-s-num2. A file outside src/ and tests/ is now seen, the paths shared read from the configuration."
+on = 2026-12-10 00:20:02+00:00
+
 [criterion]
 observed = "src/flowgraph/development/overlap.py line 29 hardcodes _SOURCE = (\"src/\", \"tests/\"), the Python layout of this repository: two work items whose briefs name the same file outside those prefixes are not seen as overlapping (found by drafter sonnet-b0122 on 2026-12-09)"
 expected = "the start-overlap check reads the source and test paths of the repository from its configuration (development.test_paths of B-0122, and a name for the source paths not decided), so a repository of any layout is served"

@@ -55,3 +55,12 @@ about = [
     "graph",
     "backlog",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "On the word of the developer of 2026-12-10 (yes continue with the backlog work items one by one, even if it's a feature), after U-0096 landed and was verified: the draft of drafter sonnet-s0265 is agreed as shown, filed as T-1396, T-1397, T-1398 (a guard) and T-1399 (the docs, added by the coordinator), with its four settlements: the new kinds of edge realizes, supersedes and noted on, a line to its terms on the existing about; a superseded line a node with bucket superseded; the criterion of a Feature a node FEATURE:N, only where a work item realizes it; make bench times graph as a fourth question, its bound kept at 3393 ms unless the median after the change is above it. The Backlog is worked one work item at a time in the order of F-0050#3: each next item of F-0050 is drafted by a drafter, filed by the coordinator on this word, then started with one lane, landed and verified, with no halt at the re-aim between them."
+noted = 2026-12-10 08:54:37+00:00
+about = [
+    "graph",
+    "knowledge-line",
+]

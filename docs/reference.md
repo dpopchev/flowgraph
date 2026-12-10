@@ -1153,18 +1153,23 @@ the median and the longest cycle time of the last 10 completed work items, `--la
 its start to its completion by its largest whole unit, `d`, `h` or `m`, with the id of the
 longest. A work item counts in the week its completion falls in; Features, Tasks and removed items
 are not counted, and a work item completed with no start is counted per week and left out of the
-cycle time. `--format json` prints the same numbers as one document with the sorted keys
-`throughput` and `cycle`; with no completed work item the median and the longest are `none` in the
-text and `null` in the document. It reads the clock, writes nothing and takes no lock; a count
-below 1 or a format other than `text` and `json` is refused with exit 2.
+cycle time. Beside the work items completed, each week also counts the terms added per week, the
+knowledge lines noted per week and the knowledge lines superseded per week, in the same windows: a
+term at the time it was added, a knowledge line of a work item or Feature at the time it was noted
+(progress is not counted), and a superseded line once, in the week of the first line that
+supersedes it. `--format json` prints the same numbers as one document with the sorted keys
+`cycle`, `knowledge` (with `noted` and `superseded`), `terms` and `throughput`; with no completed
+work item the median and the longest are `none` in the text and `null` in the document. It reads
+the clock, writes nothing and takes no lock; a count below 1 or a format other than `text` and
+`json` is refused with exit 2.
 
 ```sh
 fgraph flow
 # throughput, completed per week, last 4 weeks
-#   this week  2
-#   1 week ago  1
-#   2 weeks ago  0
-#   3 weeks ago  0
+#   this week  2  terms 1  noted 1  superseded 1
+#   1 week ago  1  terms 0  noted 0  superseded 0
+#   2 weeks ago  0  terms 0  noted 0  superseded 0
+#   3 weeks ago  0  terms 0  noted 0  superseded 0
 # cycle time, last 10 completed work items
 #   median 2h, longest 1d (S-0001)
 ```
@@ -1179,6 +1184,26 @@ fgraph flow --weeks 2 --last 1 --format json
 #       "seconds": 7200
 #     },
 #     "median_seconds": 7200
+#   },
+#   "knowledge": {
+#     "noted": {
+#       "weeks": [
+#         1,
+#         0
+#       ]
+#     },
+#     "superseded": {
+#       "weeks": [
+#         1,
+#         0
+#       ]
+#     }
+#   },
+#   "terms": {
+#     "weeks": [
+#       1,
+#       0
+#     ]
 #   },
 #   "throughput": {
 #     "weeks": [

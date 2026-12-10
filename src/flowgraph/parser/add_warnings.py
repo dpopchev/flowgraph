@@ -2,6 +2,7 @@
 
 import argparse
 
+from flowgraph.parser.process_term import process_term_warning
 from flowgraph.parser.unguarded import unguarded_warning
 from flowgraph.parser.untagged import untagged_warning
 from flowgraph.record import Config
@@ -19,4 +20,5 @@ def add_warnings(args: argparse.Namespace, config: Config, out: str) -> str:
         config.development.test_paths,
         out,
     )
-    return untagged + unguarded
+    process = process_term_warning(args.kind, getattr(args, "name", "") or "", out)
+    return untagged + unguarded + process

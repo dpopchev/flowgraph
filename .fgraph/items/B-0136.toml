@@ -22,12 +22,15 @@ seen_on = "fgraph 0.41.0 (main at be5b201d), run once on 2026-12-09 by subagent 
 
 [[tasks]]
 id = "T-1372"
-state = "backlog"
+state = "completed"
 title = "Write the warning of an add of a term of the process -> fgraph add term gate exits 0 with the warning on stderr"
 description = "Changes src/flowgraph/parser/process_term.py (new: process_term_warning(kind, name, out), the line for an add of a term whose name is in PROCESS of src/flowgraph/term/process.py), src/flowgraph/parser/add_warnings.py (the module S-0250 adds: the process-term line joins the warnings of an add written there), tests/parser/test_process_term.py (new), tests/functional/test_add_process_term.py (new: the stderr line, the meaning listed, the refusals the line names, a project term unwarned, the answer of the tool add_term), tests/functional/test_mcp_planning.py (the expected content of a call appends the stderr text when a run wrote one), docs/reference.md (near lines 91-92: fgraph add term is no longer \"never warned\"), docs/domain-model.md (the fgraph add term passage near lines 1304-1306), docs/agents.md (the mcp__fgraph__add_term entry near line 62). src/flowgraph/cli.py and src/flowgraph/parser/command.py are not touched. The only Task of B-0136; make check before its commit. Decided by B-0136#3; drafted by drafter haiku-b0136 on 2026-12-10."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/parser/test_process_term.py tests/functional/test_add_process_term.py tests/functional/test_mcp_planning.py && grep -q \"is a term of the process: it cannot be removed, renamed or amended\" docs/reference.md && grep -q \"is a term of the process: it cannot be removed, renamed or amended\" docs/domain-model.md'"
 expected_output = "fgraph add term gate --means \"a check\" prints \"added gate\" on stdout and on stderr \"fgraph: warning: gate is a term of the process: it cannot be removed, renamed or amended, so the meaning given with --means stays\", exit 0; fgraph add term of a project term prints nothing on stderr; the tool add_term answers the warning as its second text; docs/reference.md, docs/domain-model.md and docs/agents.md say so"
 created = 2026-12-10 00:29:47+00:00
+started = 2026-12-10 00:47:24+00:00
+completed = 2026-12-10 00:52:23+00:00
+commit = "5538f94c5d917df0ac096414b299bb886b9a2b40"
 
 [[knowledge]]
 kind = "finding"

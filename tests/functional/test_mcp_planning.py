@@ -302,7 +302,8 @@ def test_the_ten_planning_tools_are_listed(session: Outcome) -> None:
 def test_the_call_gives_what_the_command_prints(
     session: Outcome, printed: list[Outcome], place: int
 ) -> None:
-    expected = [{"type": "text", "text": printed[place].out}]
+    run = printed[place]
+    expected = [{"type": "text", "text": text} for text in (run.out, run.err) if text]
     assert result(session, FIRST_CALL + place).get("content") == expected
 
 

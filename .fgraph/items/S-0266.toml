@@ -43,3 +43,13 @@ description = "It changes src/flowgraph/parser/item_commands.py (the help of --t
 check = "bash -c 'uv run fgraph about --help | tr -s \" \\n\" \" \" | grep -q \"of a term, the live lines\"'"
 expected_output = "fgraph about --help says of --through: of a term, the live lines that are not open about it and about each term it is a kind of or part of, the files they govern and the work items not completed that are about it or whose Tasks name those files; the description of the mcp tool about and of its argument through say the same and no longer say \"leave out touched_by\""
 created = 2026-12-10 09:08:44+00:00
+
+[[tasks]]
+id = "T-1403"
+state = "backlog"
+title = "Raise the questions make bench times to include term -> about t01 --through timed and held to the bound"
+description = "A guard, as T-1398: development.test_paths is tests/ and every file it changes but mk/python.mk is under it, so its check passes at the parent once those files are carried. After T-1398 of S-0265, which makes graph the fourth question. It changes tests/bench/synthetic.py, tests/bench/questions.py (NAMES, the tuple asked, the docstrings that count the questions), tests/bench/test_synthetic.py (test_the_questions_ask_the_three_edges, the count), tests/bench/test_graph_question.py (its four names become five), tests/bench/test_questions.py if it pins the count, and mk/python.mk (the comments that count the questions; BENCH_MEDIAN_MAX_MS 3393 kept unless the median printed is above it). From the draft of sonnet-s0266: the check exited 1 on main; make bench not run."
+check = "bash -c 'uv run python -m tests.bench.questions --files 50 --times 1 --bound-ms 600000 | grep -q \"^term \"'"
+guard = true
+expected_output = "Questions of tests/bench/synthetic.py has a field term with argv (\"about\", \"t01\", \"--through\") (t01 heads the part-of chain of depth 20, the worst case of the walk), NAMES of tests/bench/questions.py lists \"term\" in step, and make bench, run by hand, prints a term median line and exits 0 within BENCH_MEDIAN_MAX_MS of mk/python.mk"
+created = 2026-12-10 09:08:49+00:00

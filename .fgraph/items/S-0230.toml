@@ -31,12 +31,13 @@ commit = "2681955f74644a5193942eaf3d85a1c20862cdf5"
 
 [[tasks]]
 id = "T-1378"
-state = "backlog"
+state = "started"
 title = "Add the option --format json to fgraph shortfall -> the same findings print as one JSON document"
 description = "Changes src/flowgraph/shortfall/document.py (shortfall_output takes the format: a StrEnum ShortfallFormat and a ShortfallFormatError, as src/flowgraph/across/term_document.py does), src/flowgraph/shortfall/model.py (only if the JSON needs it), src/flowgraph/parser/shortfall.py (the option --format), src/flowgraph/parser/views.py (passes the format), tests/functional/test_shortfall_json.py (new), tests/shortfall/test_document.py (new: the JSON document and the refusal), docs/reference.md (the option and its JSON). Drafted by drafter sonnet-s0230 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_shortfall_json.py tests/shortfall/test_document.py"
 expected_output = "fgraph shortfall --format json prints one JSON document, keys sorted, indent 2: {\"kinds\": [{\"kind\": \"item-about-no-term\", \"found\": [{\"subject\": ID, \"bucket\": ..., \"title\": ...}]}]}, every kind of the registry present even with found empty; --format of another word is refused, exit 2, naming the word and the formats text and json"
 created = 2026-12-10 01:14:52+00:00
+started = 2026-12-10 05:05:34+00:00
 
 [[tasks]]
 id = "T-1379"

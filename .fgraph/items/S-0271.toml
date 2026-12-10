@@ -42,13 +42,15 @@ commit = "eee0a838b99311f5459c3a60bfa4f354d4d0fd5c"
 
 [[tasks]]
 id = "T-1444"
-state = "started"
+state = "completed"
 title = "Register the kinds term-no-module and package-no-term -> fgraph shortfall lists them as text and as JSON"
 description = "It changes src/flowgraph/shortfall/model.py (TERM_NO_MODULE, PACKAGE_NO_TERM after DOC_NO_STANDING_LINE), src/flowgraph/shortfall/document.py (two READERS entries; a keyword argument modules of shortfall_output, shortfall_text and shortfall_json, empty by default), src/flowgraph/shortfall/disk.py (modules_on), src/flowgraph/parser/views.py (passes modules_on(root), near line 103), src/flowgraph/parser/shortfall.py (the kinds of the menu line and the help, each whole on one line at 80 columns), src/flowgraph/mcp/reads.py (the shortfall description), docs/reference.md (lines 29 to 40), docs/domain-model.md (near line 1393, if it lists the kinds), tests/functional/test_shortfall_modules.py (new) and the tests the sample failed (36): tests/functional/test_shortfall.py, tests/functional/test_shortfall_docs.py, tests/functional/test_shortfall_json.py, tests/functional/test_shortfall_lines.py, tests/functional/test_shortfall_moved.py, tests/functional/test_shortfall_paths_gone.py, tests/functional/test_shortfall_terms.py, tests/mcp/reads/test_shortfall_tool.py, tests/parser/test_help.py, tests/shortfall/test_document.py. Only tests/functional, tests/shortfall, tests/parser and tests/mcp were run in the sample: run the whole suite. The check exited 1 on main."
 check = "bash -c 'uv run fgraph shortfall --format json | jq -e \".kinds | map(.kind) | index(\\\"package-no-term\\\")\" >/dev/null'"
 expected_output = "fgraph shortfall prints the headings term-no-module and package-no-term after doc-no-standing-line, and its --format json holds both kinds, listing a term no module is named after and a package named after no term, and neither a matched term nor its package; the mcp tool shortfall names both; docs/reference.md describes both with the matching rule"
 created = 2026-12-10 16:16:53+00:00
 started = 2026-12-10 16:34:10+00:00
+completed = 2026-12-10 16:50:31+00:00
+commit = "5d533ff11afe343d86cd3f5cbba6903f15eac314"
 
 [[knowledge]]
 kind = "finding"

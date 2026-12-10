@@ -27,3 +27,13 @@ about = [
     "backlog",
     "development",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter haiku-b0132: two Tasks, complexity medium. The pure part of the overlap (shared_files, path_words) moves to src/flowgraph/work_item/ so status, which may not import flowgraph.development, reads the check fgraph start runs. Confirmed: (a) the places are taken in Backlog order and a place taken counts as started for the places after it, as starting them in that order would; (b) a Feature line whose work items are not known stays free. The docs sentence is folded into the second Task."
+noted = 2026-12-10 00:28:51+00:00
+mark = "standing"
+about = [
+    "backlog",
+    "development",
+]

@@ -43,3 +43,13 @@ description = "It changes docs/reference.md and docs/domain-model.md, which T-13
 check = "bash -c \"grep -q 'is kept as a standing knowledge line of its own' docs/reference.md\""
 expected_output = "docs/reference.md says that the decision of a Spike completed or landed is kept as a standing knowledge line of its own, with a ref and the terms and files of --about and --governs, replaces the sentence near lines 2386-2387 (under the id of the Spike with no ref) by: a Spike completed before this keeps no ref, and adds the two options to the text of fgraph land (near 2943-2950) and fgraph complete (near 2796); docs/domain-model.md says the same (line 32 and the Knowledge text near 280, 1125 and 1424)"
 created = 2026-12-10 09:11:44+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "From the draft of drafter sonnet-s0262 of 2026-12-10, seen in its sample: once T-1409 lands, fgraph show Q-nnnn of a landed Spike prints its decision under the criterion and the same text under Knowledge, and the record holds it twice, on the criterion and as the line, against F-0050#2 (a fact written once). Left as drafted; open for the developer: show skips the line, the line is the one home and the criterion reads it (a change of the criterion forms of F-0049), or the two copies stay."
+noted = 2026-12-10 09:12:08+00:00
+mark = "open"
+about = [
+    "knowledge-line",
+    "spike",
+]

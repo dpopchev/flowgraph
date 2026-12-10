@@ -23,3 +23,8 @@ description = "Changes src/flowgraph/parser/base.py (adds WholeWordsFormatter, a
 check = "uv run pytest -q tests/parser/test_help.py -k whole_on_one_line"
 expected_output = "At COLUMNS=80, each of the four members of Kind of src/flowgraph/shortfall/model.py appears whole on one line of fgraph shortfall --help and of fgraph --help; the help of every other command is unchanged; the tests test_the_menu_line_of_shortfall_prints_every_kind_whole_on_one_line and test_the_help_of_shortfall_prints_every_kind_whole_on_one_line pass"
 created = 2026-12-10 07:03:01+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the developer on 2026-12-10 (pick go), from the draft of drafter haiku-b0142: one Task, complexity low. No formatter_class exists in src/: every parser wraps with the default HelpFormatter, which breaks at hyphens. The menu line of shortfall is printed by the root parser, so a fix on the subparser alone cannot reach it. A formatter that does not break on hyphens is set on the root parser and on the shortfall subparser only; set on every subparser it changes the help of other commands (probe of the drafter), which is not filed. The check is the two rewritten tests, COLUMNS pinned to 80, not the bash grep loop of the draft, since the expected asks the tests to assert on the help as printed."
+noted = 2026-12-10 07:03:05+00:00

@@ -15,6 +15,9 @@ started = 2026-12-10 09:27:59+00:00
 completed = 2026-12-10 10:04:24+00:00
 agent = "sonnet-s0265"
 commit = "9d061b9d"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-10 10:04:26+00:00 },
+]
 
 [criterion]
 given = "A record that holds a Story under a Feature, realizing its first criterion, with two lines noted on it: a standing decision about one term that governs no file, and a later line that supersedes an earlier one"

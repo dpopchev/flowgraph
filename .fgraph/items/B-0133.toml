@@ -18,12 +18,15 @@ seen_on = "fgraph 0.41.0 (main at 762fbcae); seen again twice on 2026-12-09 by s
 
 [[tasks]]
 id = "T-1365"
-state = "backlog"
+state = "completed"
 title = "Cut the owner rule of fgraph commit -> every changed file the started Task names is committed with it"
 description = "Changes src/flowgraph/development/commit_task.py (HELD, owned_elsewhere() and the held filter go, with their unused imports; the module docstring names B-0133 in place of B-0125), tests/development/commit_task/test_commit_held_warning.py (the commit of a file another Task names warns nothing; the commit holds every file the brief names), tests/development/commit_task/test_commit_sibling_task.py (a file another Task's output names is committed; a file only another Task names is committed when the brief names it; DESCRIPTION \"Files: src/a.py and README.md.\"), docs/reference.md (the sentence near line 465 of fgraph commit), docs/domain-model.md (near line 1183). The only Task of B-0133; make check before its commit. Decided by B-0133#2; drafted by drafter haiku-b0133 on 2026-12-10, the full suite passing on its sample (8187)."
 check = "bash -c '! grep -q \"owns it\" src/flowgraph/development/commit_task.py && ! grep -q \"that owns it\" docs/reference.md docs/domain-model.md && uv run pytest -q -p no:cacheprovider tests/development/commit_task/test_commit_held_warning.py tests/development/commit_task/test_commit_sibling_task.py'"
 expected_output = "fgraph commit of a started Task commits every changed file its description names, whatever the title or expected output of another open Task names; no \"left uncommitted: T-NNNN owns it\" warning; an unnamed changed file is still refused; docs/reference.md and docs/domain-model.md say so (B-0133)"
 created = 2026-12-10 00:03:54+00:00
+started = 2026-12-10 00:07:08+00:00
+completed = 2026-12-10 00:12:07+00:00
+commit = "44e4f2e2c710dad4c874cba2dff7bdc281a44a23"
 
 [[knowledge]]
 kind = "finding"

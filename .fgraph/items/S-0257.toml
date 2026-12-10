@@ -1,5 +1,5 @@
 id = "S-0257"
-state = "started"
+state = "completed"
 title = "Raise the forms fgraph amend rewrites the Then of a work item in Backlog to from one state to rules and cases too"
 description = "The parts of a criterion are named in five places for the amend, read by sonnet-criterionforms: BESIDE_MEANS of src/flowgraph/parser/amend.py:10-30, PARTS and the CriterionParts of src/flowgraph/work_item/amend_criterion.py, the Amendment of src/flowgraph/work_item/amend.py:55-57 and its positional call at src/flowgraph/parser/command.py:123-141. Whether a started work item is amended between forms with its deviation is settled at the draft."
 parent = "F-0049"
@@ -12,6 +12,8 @@ about = [
 complexity = "medium"
 created = 2026-12-10 07:52:50+00:00
 started = 2026-12-10 21:02:50+00:00
+completed = 2026-12-10 21:13:30+00:00
+commit = "bd314e64"
 depends_on = [
     "S-0252",
 ]

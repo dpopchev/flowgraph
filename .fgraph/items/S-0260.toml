@@ -22,6 +22,11 @@ depends_on = [
     "S-0252",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0260 on main at 3c931c10 in a throwaway record: fgraph add bug TITLE --observed O --expected E --seen-on V --test tests/x.py::test_y exit 0 \"added B-0001\"; fgraph show B-0001 printed observed O, expected E, \"test         tests/x.py::test_y\", seen on V, and no steps line; the add with --steps S and --test exit 2 \"fgraph add bug: error: argument --test: not allowed with argument --steps\"; the add with neither exit 2 \"fgraph add bug: error: one of the arguments --steps --test is required\"; fgraph show B-0002 exit 2 \"no Bug B-0002 in the record\", so neither refusal added a Bug. Class CONFIRMS."
+on = 2026-12-10 21:28:34+00:00
+
 [criterion]
 given = "A record made by fgraph init, where fgraph add bug refuses a Bug without --steps"
 when = "fgraph add bug TITLE --observed O --expected E --seen-on V --test ID is run, then fgraph show of the Bug, then the same add with --steps beside --test, then with neither"

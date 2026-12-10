@@ -15,3 +15,12 @@ filed_during = "S-0262"
 given = "A record with the development on and a Spike whose one Task is completed in its worktree"
 when = "The tool land of fgraph mcp is called on the Spike with a message, a decision and an answer"
 then = "The Spike lands as fgraph land ID --message M --decision T --answer yes|no lands it, with its decision and answer kept"
+
+[[tasks]]
+id = "T-1445"
+state = "backlog"
+title = "Pass the decision and the answer of a Spike from the tool land of fgraph mcp -> fgraph land takes them"
+description = "It changes src/flowgraph/mcp/closing.py, src/flowgraph/mcp/moves.py and tests/mcp/closing/test_closing_tools.py (test_a_land_with_a_decision_and_an_answer_gives_them). Freed: ID \"as S-0001 or T-0001\" -> \"S-0001 or T-0001\" in moves.py (33, over 11 tools); the verify description -> \"Keep the answer of a completed work item; a no files a Bug\" (30); the land message description -> \"the commit message; needed by merge-commit, squash\" (8). No doc shows these texts. --approved, --about and --governs stay with the command line. An answer without a decision is refused by fgraph land and returned as a tool error. From the draft of haiku-s0269 of 2026-12-10 at a7982c2d, whose sample measured 18697; the check exited 5 on main (no test collected)."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/closing/test_closing_tools.py -k a_land_with_a_decision'"
+expected_output = "LandArguments of src/flowgraph/mcp/closing.py takes decision (str or None) and answer (yes, no or None), with no schema description, and the tool land gives --decision=TEXT and --answer=yes|no to fgraph land when given; the compact tools array stays at or under CEILING 18697, the 71 characters added freed in the same Task"
+created = 2026-12-10 16:18:19+00:00

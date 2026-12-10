@@ -37,3 +37,12 @@ description = "It changes src/flowgraph/held/file.py (CasesFile and CaseFile joi
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/held/test_cases_file.py && uv run pytest -q -p no:cacheprovider tests/held tests/work_item tests/store && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright'"
 expected_output = "A Story file holds given, when and [[criterion.cases]] tables of input and output and reads back equal; a file with cases and a then, or a case missing its output, is refused at the read naming the file; a file of three keys reads as before"
 created = 2026-12-10 15:58:26+00:00
+
+[[tasks]]
+id = "T-1432"
+state = "backlog"
+title = "Read cases in the view of a work item -> fgraph show prints each case as INPUT => OUTPUT and its JSON holds criterion.cases, null where not stated"
+description = "It changes src/flowgraph/work_item/views.py (CaseRow and a cases list; the parts stay listed once, U-0096), src/flowgraph/work_item/projection.py, src/flowgraph/work_item/detail_file.py, src/flowgraph/status/show.py, src/flowgraph/status/show_document.py, src/flowgraph/brief/document.py, tests/status/test_cases_shown.py (new), and the tests that pin the key set of a criterion: tests/brief/test_document.py, tests/functional/test_show_json.py, tests/status/test_criterion_unchanged.py, tests/status/test_show_document.py (the sample of sonnet-s0252 failed 9 of them, 8482 passed; re-run after S-0251, which adds rules). The first command exited 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/status/test_cases_shown.py && uv run pytest -q -p no:cacheprovider tests/status tests/brief tests/work_item tests/functional/test_show_json.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright'"
+expected_output = "fgraph show of a Story of cases prints one line per case under the label cases, each later line under column 15 (B-0143#2); the JSON of fgraph show and fgraph brief hold \"cases\": [{\"input\", \"output\"}], null for every item that states no cases; the view is the same filled from the projection and from the file"
+created = 2026-12-10 15:58:34+00:00

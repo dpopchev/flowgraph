@@ -32,13 +32,15 @@ commit = "476066b17549963945dcd2ecd8c1b49a0c83a634"
 
 [[tasks]]
 id = "T-1446"
-state = "started"
+state = "completed"
 title = "Say in docs/domain-model.md that the tool land takes the decision and the answer of a Spike -> the S-0160 paragraph names both"
 description = "It changes docs/domain-model.md. From the draft of haiku-s0269; the check exited 1 on main."
 check = "bash -c 'test \"$(grep -c \"nor the decision and the answer of a Spike\" docs/domain-model.md)\" = 0'"
 expected_output = "The paragraph of docs/domain-model.md near lines 1643-1647 lists land with directory, id, message, decision and answer, and no longer says that no tool takes the decision and the answer of a Spike"
 created = 2026-12-10 16:18:23+00:00
 started = 2026-12-10 17:00:36+00:00
+completed = 2026-12-10 17:03:38+00:00
+commit = "4b5c15b36af2ac64a6206ac81dc3898673932148"
 
 [[tasks]]
 id = "T-1447"

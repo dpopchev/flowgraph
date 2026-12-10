@@ -15,6 +15,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-10 07:38:25+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0143 on 2026-12-10 on main at 4e22c912 (fgraph 0.45.0 installed from it), one run in a throwaway repository: git init, git config user.name/email, fgraph init, fgraph add bug \"T\" --observed O --expected E --steps \"$(printf 'first\\nsecond')\" --seen-on V, fgraph show B-0001 printed (cat -A) \"  steps        first$\" then \"               second$\" (15 spaces) then \"  seen on      V$\"; a Bug with steps \"one\" printed \"  steps        one\" on its label line as before; grep -c of \"the commands that reproduce it from an empty repository\" gave 1 in fgraph add bug --help and 1 in fgraph amend --help; every command exit 0. CONFIRMS."
+on = 2026-12-10 07:39:01+00:00
+
 [criterion]
 observed = "fgraph show of a Bug whose steps hold more than one line prints the first line of steps after the label and every later line at column 0, so the lines cannot be told apart from the labels around them; the help of --steps of fgraph add bug and fgraph amend, and the description of steps in the tool add_bug, still read \"the steps that reproduce it\". From the inbox note 2026-12-10-myclaude-bug-steps-layout-and-help.md of the coordinator of ~/.claude (myclaude), written from the report and not run."
 expected = "every line of steps is indented under its value, as one field, as \"  steps        git init\" then \"               fgraph init\" and so on; the help of --steps of fgraph add bug and fgraph amend, and the description of steps in the tool add_bug, carry one short phrase saying the steps are the commands that reproduce the defect from an empty repository; a Bug filed before reads as it did"

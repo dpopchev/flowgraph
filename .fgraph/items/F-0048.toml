@@ -31,3 +31,13 @@ about = [
     "term",
     "knowledge-line",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "From the drafts of S-0244, S-0245 and S-0246 on 2026-12-10 (drafters sonnet-s0244, sonnet-s0245, sonnet-s0246): each was tried on a stand-in of S-0230, which is planned and not built, so the existing tests each of T-1380, T-1381 and the Task of S-0244 must adjust are not known from a failing run. Each Task names tests/functional/test_shortfall.py, tests/functional/test_shortfall_json.py and tests/shortfall/test_document.py, to change only where one pins the whole output or the count of kinds, and tests/mcp/reads/test_shortfall_tool.py may need the same; the Finding of S-0230 must take a line's ref, a missing path and a term in no bucket, or each later Task adds its field. Settled when the three land."
+noted = 2026-12-10 01:23:16+00:00
+mark = "open"
+about = [
+    "term",
+    "knowledge-line",
+]

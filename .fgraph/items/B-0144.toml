@@ -42,13 +42,15 @@ commit = "83b7c25da9afc3acc1224cb62adc997017734600"
 
 [[tasks]]
 id = "T-1394"
-state = "started"
+state = "completed"
 title = "Align the later lines of the description of a Feature in fgraph brief -> under the column of the first value"
 description = "Changes src/flowgraph/brief/text.py: in _feature the description is field_line(\"description\", feature.description), imported from src/flowgraph/status/field.py, in place of the f-string, when there is one. Adds tests/brief/test_feature_description.py (pytestmark view): the later lines of a Feature description sit at column 15 in the brief; a description of one line is shown as before. tests/brief/test_text.py still passes."
 check = "uv run pytest -q tests/brief/test_feature_description.py"
 expected_output = "fgraph brief of a Story under a Feature whose description is \"d1\\nd2\" prints \"  description  d1\" then \"d2\" at 15 spaces; a description of one line prints as before; tests/brief/test_feature_description.py passes"
 created = 2026-12-10 08:05:03+00:00
 started = 2026-12-10 08:08:17+00:00
+completed = 2026-12-10 08:09:12+00:00
+commit = "a96e926af75c12f1782d3b87477def75e2324f4f"
 
 [[knowledge]]
 kind = "decision"

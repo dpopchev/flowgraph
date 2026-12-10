@@ -18,3 +18,11 @@ filed_during = "S-0230"
 given = "a record that holds a term nothing is about, and the read of S-0230"
 when = "the developer runs the read, as text or JSON, a command or a tool"
 then = "it lists that term under its kind and writes nothing"
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-s0244 on a stand-in of S-0230, settling the question S-0230#2 left to S-0244: the terms of the process are left out -- they are fgraph's own words, fgraph remove refuses them, and a finding on one could never be acted on. A project term is listed when nothing is about it: no Feature or work item of any bucket, a removed one included, and no knowledge line -- the test fgraph remove applies first, so each term listed is one it would not refuse for that cause; a term only other terms relate to (is-a, part-of) is still listed. Its finding: the name and its meaning, in no bucket. One Task, complexity low."
+noted = 2026-12-10 01:23:13+00:00
+about = [
+    "term",
+]

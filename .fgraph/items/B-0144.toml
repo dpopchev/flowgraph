@@ -1,0 +1,15 @@
+id = "B-0144"
+state = "backlog"
+title = "Cut the values of several lines that the Task rows of fgraph show and the Feature block of fgraph brief print at column 0 from every one seen to none"
+about = [
+    "bug",
+]
+complexity = "low"
+created = 2026-12-10 07:29:37+00:00
+filed_during = "B-0143"
+
+[criterion]
+observed = "From the draft of drafter sonnet-b0143 on fgraph 0.45.0 (7fd38688), read in the code and not run here: task_rows in src/flowgraph/status/show_task.py prints \"    {label:<17}{value}\" and _feature in src/flowgraph/brief/text.py prints the Feature description the same way, so a value of several lines prints its later lines at column 0. How a Task description of several lines prints was not checked."
+expected = "every later line of a value of several lines in the Task rows of fgraph show and the Feature block of fgraph brief sits under the column of its first value, as B-0143 does for the fields of a work item"
+steps = "git init\ngit config user.name t\ngit config user.email t@t\nfgraph init\nfgraph add feature \"F\" --description \"$(printf 'd1\\nd2')\"\nfgraph add story \"S\" --parent F-0001 --given G --when W --then T\nfgraph brief S-0001\nThe line \"d2\" of the Feature block starts at column 0 -- written from the code and not run; the flags of add feature and add story may need more."
+seen_on = "fgraph 0.45.0"

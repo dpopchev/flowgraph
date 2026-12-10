@@ -18,13 +18,15 @@ then = "It lists the term no module is named after under one new kind and the pa
 
 [[tasks]]
 id = "T-1442"
-state = "started"
+state = "completed"
 title = "Cut the description of the tool knowledge of fgraph mcp -> the compact tools array at 18655 characters or fewer"
 description = "It changes src/flowgraph/mcp/reads.py alone: the phrase \", each option narrowing the list\" of the knowledge description (line 126, 31 characters, pinned by no test) and a few more characters, from the about description if needed. From the draft of sonnet-s0271 of 2026-12-10 at a7982c2d; the check exited 1 on main."
 check = "bash -c 'uv run python -c \"import json,sys; from flowgraph.mcp.stdio import SERVED; from flowgraph.mcp.tools import tool_listed; sys.exit(0 if len(json.dumps([tool_listed(t) for t in SERVED],separators=(\\\",\\\",\\\":\\\"))) <= 18655 else 1)\"'"
 expected_output = "The compact JSON of the tools array of fgraph mcp is at most 18655 characters (18692 on main), leaving room for the two kinds of shortfall the third Task names; CEILING of tests/mcp/tools/test_listed_size.py stays 18697"
 created = 2026-12-10 16:16:35+00:00
 started = 2026-12-10 16:18:38+00:00
+completed = 2026-12-10 16:24:54+00:00
+commit = "038cd3ff73015c762b7929ec4ca1389930b76d96"
 
 [[tasks]]
 id = "T-1443"

@@ -1,0 +1,15 @@
+id = "F-0050"
+state = "backlog"
+title = "Raise the gaps closed between the knowledge of a record and its reads from none to three"
+description = "From the review of 2026-12-10 of a draft the developer handed over on a knowledge base beside the record (documents of decisions, concepts, runbooks and notes under kb/, with frontmatter, and one SQLite graph of items and documents). The record already holds that knowledge: a decision as a standing knowledge line with its ref, supersedes, governs and about, a concept as a term with its meaning, is-a and part-of, and the questions across several edges through fgraph about --through (F-0035), with no index (Q-0005, answer no). Three gaps seen in the record on 2026-12-10 are closed here: the 14 standing lines the context printed at the start of a session were each cut before their rule; the decision of a completed Spike lists with no ref, no term and no file (Q-0005); fgraph flow counts the work items completed per week and nothing of the terms and the lines. Not in this Feature: a store of documents under kb/, a SQLite index, and a mark for a standing line confirmed again against the code."
+about = [
+    "knowledge-line",
+    "term",
+    "summary",
+]
+created = 2026-12-10 08:11:44+00:00
+criteria = [
+    "fgraph note takes a summary of one sentence for a knowledge line, and fgraph context and fgraph knowledge print the summary of a line in place of its cut text",
+    "fgraph land of a Spike keeps its decision as a knowledge line with a ref, the terms it is about and the files it governs, which fgraph knowledge lists and fgraph show REF prints",
+    "fgraph flow prints per week the terms added and the knowledge lines noted and superseded, beside the work items completed",
+]

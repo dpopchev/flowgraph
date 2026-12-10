@@ -130,6 +130,7 @@ class TestGraphAndBrief:
         nodes = json.loads(printed(tmp_path, ["graph", "--format", "json"]))["nodes"]
         assert {node["id"]: node["bucket"] for node in nodes} == {
             "F-0001": "backlog",
+            "F-0001:1": None,
             "S-0001": "backlog",
             "S-0002": "backlog",
             "S-0003": "in-progress",

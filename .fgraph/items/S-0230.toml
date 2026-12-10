@@ -15,6 +15,15 @@ given = "a record that holds an item about no term in the Backlog and another th
 when = "the developer runs the read, as text or JSON, a command or a tool"
 then = "it lists each of the two under its bucket and writes nothing"
 
+[[tasks]]
+id = "T-1377"
+state = "backlog"
+title = "Add the command fgraph shortfall that lists the items about no term by bucket as text -> fgraph shortfall exits 0 and lists them"
+description = "Changes src/flowgraph/shortfall/__init__.py (new: exports shortfall_output), src/flowgraph/shortfall/model.py (new: Kind StrEnum, its first member ITEM_ABOUT_NO_TERM = \"item-about-no-term\"; Finding), src/flowgraph/shortfall/items.py (new: items_about_no_term over the nodes and edges of flowgraph.graph), src/flowgraph/shortfall/document.py (new: READERS, the registry of kinds, and shortfall_output), src/flowgraph/parser/shortfall.py (new: the parser of the command), src/flowgraph/parser/arguments.py (the command in the map), src/flowgraph/parser/views.py (the case shortfall), src/flowgraph/parser/locked.py (shortfall in READS, no lock), tests/functional/test_shortfall.py (new: the criterion, through fgraph as the other functional tests do), tests/shortfall/test_items.py (new: unit tests of items_about_no_term), tests/parser/test_help.py (the command in its list), docs/reference.md (the command among the Commands, and the add warning of an item about no term pointing to it), docs/domain-model.md (the untagged warning: the read lists them). src/flowgraph/cli.py and src/flowgraph/parser/command.py stay untouched (245 and 250 lines). Decided by S-0230#3; drafted by drafter sonnet-s0230 on 2026-12-10 (at the parent fgraph shortfall exits 2, invalid choice)."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_shortfall.py tests/shortfall/test_items.py tests/parser/test_help.py"
+expected_output = "fgraph shortfall, on a record holding a Backlog item and a completed item about no term, a tagged item and a removed item about no term, exits 0, prints the heading item-about-no-term with its count, then each bucket (backlog, in-progress, completed) with the id and title of each item about no term under it; it lists no tagged item, no removed item and no Task, prints the heading with count 0 when there is none, and writes nothing (the record byte-equal before and after)"
+created = 2026-12-10 01:14:51+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Unknowns of the inbox note 2026-12-07-claude-audit-vocabulary-and-knowledge.md, as its sender wrote them:  - its form: one command, or options of `status` and `knowledge`. Not decided. - whether `fgraph goal` and `fgraph start` refuse or warn on an item about no term, as `fgraph goal` refuses one without Tasks: not tested by the probe with the development on, and not decided. - a term used in the text of an item and not tagged: wanted only if cheap. Not decided. - two lines on one file: a program cannot judge that they disagree; listing the pairs may be all. Not decided. - the terms of the process (backlog, story, ...) that no item is about: whether the read leaves them out. Not decided. "

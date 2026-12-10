@@ -72,10 +72,12 @@ commit = "80d036a4994dfcf27b686ee37e273c8cdefda5c5"
 
 [[tasks]]
 id = "T-1472"
-state = "started"
+state = "completed"
 title = "Describe the test of a Bug in the docs -> the reference and the domain model state the option, its refusals and its file key"
 description = "It changes docs/reference.md (near lines 3058-3096 and 4065) and docs/domain-model.md (near lines 924, 3276 and 3323-3337). Worked last. The check exits 1 on main."
 check = "bash -c \"grep -q -F -e '--steps TEXT | --test ID' docs/reference.md && grep -q -F -e 'FailingFile' docs/domain-model.md\""
 expected_output = "docs/reference.md names --steps TEXT | --test ID on add bug, the refusals, the amend of a test and the Bug a no files; docs/domain-model.md names the file key test and FailingFile"
 created = 2026-12-10 21:01:05+00:00
 started = 2026-12-10 21:24:12+00:00
+completed = 2026-12-10 21:26:12+00:00
+commit = "61ffed1bec4e2ccadfa3c958b168b38c5d3a4cc8"

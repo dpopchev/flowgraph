@@ -22,13 +22,15 @@ seen_on = "fgraph 0.41.0 (main at 762fbcae); seen again twice on 2026-12-09 by s
 
 [[tasks]]
 id = "T-1368"
-state = "started"
+state = "completed"
 title = "Add the sha check of fgraph complete -> a commit that changes none of the files its brief names is refused"
 description = "Changes src/flowgraph/development/named_sha.py (new: check_sha_names_task(item, sha, store, record, open_git, config) raising NoNamedFileError, a ValueError, when the brief names a file through path_words, the reader fgraph commit uses, and the commit changes no file outside the record), src/flowgraph/parser/checks.py (its import and one call after check_files_named in the complete branch), src/flowgraph/parser/refusals.py (NoNamedFileError among the exit-2 refusals), tests/development/named_sha/test_named_sha.py (new), tests/functional/test_complete_names_sha.py (new: a sha changing no named file exits 2; a commit changing the named file passes it; a brief naming no file is not judged), tests/functional/test_complete_commit_held.py (its Task completed at the commit its branch is on: that commit holds the work, a change to a file its brief names, not the record alone), tests/functional/test_complete_lint.py (test_a_commit_of_the_record_alone_runs_no_lint: its brief names no file, so the commit of the record alone is still taken and runs no lint), docs/reference.md (the fgraph complete passage near line 474), docs/domain-model.md (the complete passage near lines 1132-1170). The only Task of B-0135; make check before its commit. Decided by B-0135#2 and B-0135#3; drafted by drafter haiku-b0135 on 2026-12-10."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/development/named_sha tests/functional/test_complete_names_sha.py && grep -q \"changes none of the files its brief names\" docs/reference.md && grep -q \"changes none of the files its brief names\" docs/domain-model.md'"
 expected_output = "fgraph complete T --commit SHA exits 2 with \"T-NNNN cannot complete: the commit SHA changes none of the files its brief names\" when the brief names a file and the commit changes no file outside the record; a commit changing a named file is not refused by it; a brief naming no file is not judged; docs/reference.md and docs/domain-model.md say so"
 created = 2026-12-10 00:16:11+00:00
 started = 2026-12-10 00:19:42+00:00
+completed = 2026-12-10 00:35:44+00:00
+commit = "650c216554745cf03f1b5a475d2a41d3dbbb487c"
 
 [[knowledge]]
 kind = "decision"

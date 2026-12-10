@@ -635,9 +635,9 @@ the checkout of main or the worktree of a work item, and is given what the comma
 prints; a refusal comes back as its one line. The server writes nothing itself
 its reply to initialize gives one sentence of instructions that names the tool context, the
 read a session calls first. The server writes nothing itself
-and ends when the session closes its input; the six reads of fgraph mcp are
-status, brief, show, knowledge, about and context, the five given the JSON its command prints
-with `--format json`; the tool show takes the ref of a knowledge line too, as `S-0001#2`; the tool knowledge takes, each as the option of the command,
+and ends when the session closes its input; the seven reads of fgraph mcp are
+status, brief, show, knowledge, about, context and shortfall, the six given the JSON its command prints
+with `--format json`; the tool shortfall takes only the directory and answers what `fgraph shortfall --format json` prints; the tool show takes the ref of a knowledge line too, as `S-0001#2`; the tool knowledge takes, each as the option of the command,
 kind, about, search, live,
 unreached and mark (standing or open), so a session reads the live standing lines alone with
 live and mark; the tool status gives the short document of

@@ -96,6 +96,10 @@ def _context(_: ToolArguments) -> list[str]:
     return ["context"]
 
 
+def _shortfall(_: ToolArguments) -> list[str]:
+    return ["shortfall", "--format", "json"]
+
+
 STATUS = Tool(
     "status",
     "List the items of the record by bucket, each with its count and first items, no Tasks; "
@@ -143,4 +147,12 @@ CONTEXT = Tool(
     _context,
 )
 
-READ_TOOLS = (STATUS, BRIEF, SHOW, KNOWLEDGE, ABOUT, CONTEXT)
+SHORTFALL = Tool(
+    "shortfall",
+    "List where the record falls short of its vocabulary, by kind: the items about no term, "
+    "by bucket",
+    ToolArguments,
+    _shortfall,
+)
+
+READ_TOOLS = (STATUS, BRIEF, SHOW, KNOWLEDGE, ABOUT, CONTEXT, SHORTFALL)

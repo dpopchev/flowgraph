@@ -15,3 +15,12 @@ created = 2026-12-10 08:20:21+00:00
 given = "A record in a repository that holds two docs, one governed by a standing line and one governed by no line"
 when = "fgraph shortfall is run, as text and with --format json"
 then = "It lists the doc governed by no line under a fifth kind, and not the doc a standing line governs"
+
+[[tasks]]
+id = "T-1405"
+state = "backlog"
+title = "Write the reader of the docs no standing line governs -> a pure reader of the lines and a listing of the docs that nothing registers yet"
+description = "It changes src/flowgraph/shortfall/docs.py (new) and tests/shortfall/test_docs.py (new, with a fake listing, as Exists is faked). A doc is README.md and every *.md under docs/, recursively, from the top of the work tree of the record; no configuration key, since development.shared_paths serves the merge overlap. From the draft of drafter haiku-s0267 of 2026-12-10 at 4c41519f: the check exited 4 on main."
+check = "bash -c 'uv run pytest -q tests/shortfall/test_docs.py'"
+expected_output = "src/flowgraph/shortfall/docs.py holds a pure function that, given the live standing lines (listed_knowledge(None, None, store, live=True, mark=\"standing\"), as src/flowgraph/shortfall/paths.py reads them) and an injected listing of the docs (path and first \"# \" heading), returns one Finding per doc that no such line governs, by its path or a folder above it (governs_path / governed_by of src/flowgraph/across/knowledge_governed.py), in path order, bucket None, title its first heading or empty"
+created = 2026-12-10 09:09:52+00:00

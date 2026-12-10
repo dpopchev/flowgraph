@@ -23,3 +23,15 @@ mark = "open"
 about = [
     "term",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Settles B-0136#1, decided by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress): fgraph add term of a name of the process is taken, not refused, since a record adopts the terms of the process by adding them (this record lists 22 under process); its answer says so -- \"added gate\" on stdout and on stderr \"fgraph: warning: gate is a term of the process: it cannot be removed or renamed, fgraph amend gate --means changes its meaning\" -- exit 0. The meaning it holds is the one given with --means, as for any term. The tool add_term of fgraph mcp answers the same warning. Complexity low."
+noted = 2026-12-10 00:20:22+00:00
+mark = "standing"
+about = [
+    "term",
+]
+supersedes = [
+    "B-0136#1",
+]

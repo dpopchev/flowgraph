@@ -47,12 +47,13 @@ commit = "33cea525f3e97bbf419f489039b28b0e595a0e19"
 
 [[tasks]]
 id = "T-1419"
-state = "backlog"
+state = "started"
 title = "Describe the reason line of a removal in the docs -> docs/reference.md and docs/domain-model.md give the options and the ref"
 description = "It changes docs/reference.md and docs/domain-model.md, which other Tasks of F-0050 change in other passages. README.md (line 66) needs no change. From the draft of sonnet-s0264; the check exited 1 on main."
 check = "bash -c \"grep -q 'is kept as a decision line of its own' docs/reference.md\""
 expected_output = "The remove section of docs/reference.md (near lines 3945-3978, after the --superseded-by text) says that a work item removed with --reason and --about or --governs keeps the reason as a decision line of its own with a ref and no mark, that a Feature, a Task and a term are refused the options, and that a removal before this holds no line; docs/domain-model.md says the same in its Knowledge text (near line 199) and for RemovedStory (near line 256)"
 created = 2026-12-10 09:27:04+00:00
+started = 2026-12-10 11:28:45+00:00
 
 [[knowledge]]
 kind = "finding"

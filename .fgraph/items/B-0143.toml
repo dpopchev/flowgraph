@@ -1,0 +1,15 @@
+id = "B-0143"
+state = "backlog"
+title = "Cut the lines of a Bug's steps of several lines that fgraph show prints at column 0, and the help of steps that does not say they run from an empty repository, from every one seen to none"
+description = "Sent by the coordinator session of ~/.claude (myclaude) on 2026-12-10: since S-0062 of ~/.claude (86e06ce7) rules/planning.md says the steps of a Bug are a recipe, several commands one per line. Outputs wanted: fgraph show of a Bug with steps of several lines indents the continuation lines so the field reads as one block; the help of --steps (fgraph add bug, fgraph amend) and the description of steps in the tool add_bug carry one phrase, (a) \"the commands that reproduce it from an empty repository\". Constraints: the rule has its home in rules/planning.md of ~/.claude, the help carries a short phrase, never the rule in full; fgraph still judges nothing in the text of steps beyond refusing a blank one; a Bug filed before this reads as it did. Not decided (open Findings): the exact indent, other printers (fgraph brief, the views, --format json), other fields of several lines (observed, expected, description)."
+about = [
+    "bug",
+]
+complexity = "medium"
+created = 2026-12-10 07:21:11+00:00
+
+[criterion]
+observed = "fgraph show of a Bug whose steps hold more than one line prints the first line of steps after the label and every later line at column 0, so the lines cannot be told apart from the labels around them; the help of --steps of fgraph add bug and fgraph amend, and the description of steps in the tool add_bug, still read \"the steps that reproduce it\". From the inbox note 2026-12-10-myclaude-bug-steps-layout-and-help.md of the coordinator of ~/.claude (myclaude), written from the report and not run."
+expected = "every line of steps is indented under its value, as one field, as \"  steps        git init\" then \"               fgraph init\" and so on; the help of --steps of fgraph add bug and fgraph amend, and the description of steps in the tool add_bug, carry one short phrase saying the steps are the commands that reproduce the defect from an empty repository; a Bug filed before reads as it did"
+steps = "git init\nfgraph init\nfgraph add bug \"T\" --observed O --expected E --steps \"$(printf 'first\\nsecond')\" --seen-on V\nfgraph show B-0001\nThe line \"second\" starts at column 0 instead of under \"first\"."
+seen_on = "fgraph 0.44.0"

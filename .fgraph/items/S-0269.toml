@@ -44,7 +44,7 @@ commit = "4b5c15b36af2ac64a6206ac81dc3898673932148"
 
 [[tasks]]
 id = "T-1447"
-state = "started"
+state = "completed"
 title = "Land a Spike with its decision and answer through the tool land of fgraph mcp -> a functional test of the criterion of S-0269"
 description = "A guard: it changes tests/functional/test_mcp_land_spike.py alone (new, built as tests/functional/test_mcp_closing.py is), so once the first Task is done its check passes on its first run. From the draft of haiku-s0269."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_land_spike.py'"
@@ -52,3 +52,5 @@ guard = true
 expected_output = "tests/functional/test_mcp_land_spike.py: in a record with the development on and a Spike whose one Task is completed, the tool land called with message, decision and answer lands the Spike, and fgraph show of it holds the decision and the answer; one assert per test, marked functional, no unittest.mock"
 created = 2026-12-10 16:18:28+00:00
 started = 2026-12-10 17:03:55+00:00
+completed = 2026-12-10 17:13:17+00:00
+commit = "0eee6315dbe00d72a289c5ae69164aa88d06f8d8"

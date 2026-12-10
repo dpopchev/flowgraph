@@ -32,6 +32,10 @@ class CriterionParts(Protocol):
     @property
     def then(self) -> str | None: ...
     @property
+    def rules(self) -> tuple[str, ...] | None: ...
+    @property
+    def cases(self) -> tuple[tuple[str, str], ...] | None: ...
+    @property
     def observed(self) -> str | None: ...
     @property
     def expected(self) -> str | None: ...
@@ -66,6 +70,30 @@ def listed(parts: tuple[str, ...]) -> str:
     return f"{', '.join(first)} or {last}" if first else last
 
 
+def _then_amended(was: Scenario | Rules | Cases, amendment: CriterionParts) -> Criterion:
+    """The criterion of a Story or an Upkeep with its given, when and Then rewritten as named.
+
+    The Then stays in the form it had unless the amendment gives one state, rules or cases.
+    """
+    given = kept(amendment.given, was.given)
+    when = kept(amendment.when, was.when)
+    if amendment.then is not None:
+        return make_scenario(given, when, amendment.then)
+    if amendment.rules is not None:
+        return make_rules(given, when, amendment.rules)
+    if amendment.cases is not None:
+        return make_cases(given, when, amendment.cases)
+    match was:
+        case Scenario():
+            return make_scenario(given, when, was.then)
+        case Rules():
+            return make_rules(given, when, was.rules)
+        case Cases():
+            return make_cases(given, when, [(each.input, each.output) for each in was.cases])
+        case _ as unreachable:
+            assert_never(unreachable)
+
+
 def amended_criterion(named: str, was: Criterion, amendment: CriterionParts) -> Criterion:
     """The criterion with the parts the amendment names rewritten.
 
@@ -77,25 +105,13 @@ def amended_criterion(named: str, was: Criterion, amendment: CriterionParts) -> 
         foreign = not isinstance(was, form)
         if foreign and any(getattr(amendment, part) is not None for part in parts):
             raise NoSuchPartError(f"{named} has no {listed(parts)}: it states {STATES[type(was)]}")
+    if not isinstance(was, Scenario | Rules | Cases):
+        stated = tuple(part for part in ("rules", "cases") if getattr(amendment, part) is not None)
+        if stated:
+            raise NoSuchPartError(f"{named} has no {listed(stated)}: it states {STATES[type(was)]}")
     match was:
-        case Scenario():
-            return make_scenario(
-                kept(amendment.given, was.given),
-                kept(amendment.when, was.when),
-                kept(amendment.then, was.then),
-            )
-        case Rules():
-            given = kept(amendment.given, was.given)
-            when = kept(amendment.when, was.when)
-            if amendment.then is None:
-                return make_rules(given, when, was.rules)
-            return make_scenario(given, when, amendment.then)
-        case Cases():
-            given = kept(amendment.given, was.given)
-            when = kept(amendment.when, was.when)
-            if amendment.then is None:
-                return make_cases(given, when, [(each.input, each.output) for each in was.cases])
-            return make_scenario(given, when, amendment.then)
+        case Scenario() | Rules() | Cases():
+            return _then_amended(was, amendment)
         case Defect():
             observed = kept(amendment.observed, was.observed)
             expected = kept(amendment.expected, was.expected)

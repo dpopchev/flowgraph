@@ -3,6 +3,7 @@
 import argparse
 
 from flowgraph.parser.base import Commands, new_command
+from flowgraph.parser.case import case_split
 
 # The options of amend, by the name of their destination, that a term is not amended by.
 BESIDE_MEANS = (
@@ -15,6 +16,8 @@ BESIDE_MEANS = (
     "given",
     "when",
     "then",
+    "rule",
+    "case",
     "observed",
     "expected",
     "steps",
@@ -60,7 +63,23 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
     )
     amend.add_argument("--given", metavar="STATE", help="the initial state")
     amend.add_argument("--when", metavar="ACTION", help="the action")
-    amend.add_argument("--then", metavar="STATE", help="the expected state")
+    then = amend.add_mutually_exclusive_group()
+    then.add_argument(
+        "--then", metavar="STATE", help="the expected state; turns rules or cases back"
+    )
+    then.add_argument(
+        "--rule",
+        action="append",
+        metavar="RULE",
+        help="a rule that holds after the action, in place of the Then; once per rule, 2 or more",
+    )
+    then.add_argument(
+        "--case",
+        action="append",
+        type=case_split,
+        metavar="INPUT=>OUTPUT",
+        help="a case, an input and its output, in place of the Then; once per case, 2 or more",
+    )
     amend.add_argument("--observed", metavar="TEXT", help="what happens, of a Bug")
     amend.add_argument("--expected", metavar="TEXT", help="what we wish to see, of a Bug")
     amend.add_argument(

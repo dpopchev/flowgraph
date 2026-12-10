@@ -5,6 +5,7 @@ import argparse
 from pathlib import Path
 
 from flowgraph.across.knowledge_governed import governs_asked
+from flowgraph.across.relation_depends import depends_asked
 from flowgraph.across.term_about import about_asked
 from flowgraph.criterion import (
     Decision,
@@ -18,8 +19,10 @@ from flowgraph.criterion import (
 )
 from flowgraph.development.commit import OpenGit
 from flowgraph.knowledge import DEVIATION, KnowledgeLine, make_knowledge_line
+from flowgraph.parent import parent_asked, realizes_asked
 from flowgraph.record import Now
 from flowgraph.store.store import Store
+from flowgraph.work_item import Amendment, make_complexity
 
 
 def criterion_added(args: argparse.Namespace) -> OpenCriterion:
@@ -65,3 +68,32 @@ def deviation_given(args: argparse.Namespace, now: Now) -> KnowledgeLine | None:
     if args.deviation is None:
         return None
     return make_knowledge_line(DEVIATION, args.deviation, now())
+
+
+def amendment_given(args: argparse.Namespace, amended: str | None, store: Store) -> Amendment:
+    """The parts of a work item, a Feature or a Task the arguments of an amend rewrite.
+
+    The Then is one state, or the rules or the cases given; amended is the work item whose
+    dependencies are rewritten, none for a Feature. Raises the refusals of the ids and terms read.
+    """
+    return Amendment(
+        title=args.title,
+        description=args.description,
+        given=args.given,
+        when=args.when,
+        then=args.then,
+        rules=None if args.rule is None else tuple(args.rule),
+        cases=None if args.case is None else tuple(args.case),
+        observed=args.observed,
+        expected=args.expected,
+        steps=args.steps,
+        seen_on=args.seen_on,
+        hypothesis=args.hypothesis,
+        parent=None if args.parent is None else parent_asked(args.parent),
+        depends_on=depends_asked(args.depends_on, amended, store),
+        about=about_asked(args.about, store),
+        complexity=None if args.complexity is None else make_complexity(args.complexity),
+        realizes=realizes_asked(args.realizes),
+        output=args.output,
+        check=args.check,
+    )

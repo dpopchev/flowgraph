@@ -18,6 +18,11 @@ progress = [
 ]
 filed_during = "S-0262"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0269 on main at 54f2a9a3 in a throwaway record (development on, gate true, push off) with Spike Q-0001 whose guard T-0001 was completed: fgraph mcp over stdio, tools/call land with directory, id Q-0001, message, decision \"the guard holds\" and answer yes returned \"landed Q-0001 at f85e941\" with no isError and no stderr; fgraph show Q-0001 then printed bucket completed, decision \"the guard holds\", answer yes, and the line Q-0001#1 (answer yes, standing). Class CONFIRMS."
+on = 2026-12-10 17:20:07+00:00
+
 [criterion]
 given = "A record with the development on and a Spike whose one Task is completed in its worktree"
 when = "The tool land of fgraph mcp is called on the Spike with a message, a decision and an answer"

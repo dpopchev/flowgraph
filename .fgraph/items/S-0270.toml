@@ -24,3 +24,12 @@ description = "It changes src/flowgraph/development/task_started.py (new: the pr
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_start_warns_passing_check.py && uv run pytest -q -p no:cacheprovider tests/functional/test_watch_record.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "fgraph start T-nnnn of a Task whose check exits 0 before any work prints on stderr \"fgraph: warning: T-nnnn starts with its check already passing: CHECK exits 0 before any work, so fgraph complete refuses it unless it is a guard, when its commit changes no file under development.test_paths; if it is one, remove T-nnnn and add it again with fgraph add task --guard\" and exits 0, its stdout line unchanged; a Task whose check fails, a guard and a Task with no check print no such warning; the tool start of fgraph mcp gives the same stderr"
 created = 2026-12-10 16:34:07+00:00
+
+[[tasks]]
+id = "T-1450"
+state = "backlog"
+title = "Show the warning of a start of a passing check in docs/reference.md -> the start of a Task names it"
+description = "It changes docs/reference.md alone. From the draft of haiku-s0270; the check exited 1 on main."
+check = "bash -c 'grep -q \"starts with its check already passing\" docs/reference.md'"
+expected_output = "docs/reference.md shows the warning fgraph start prints for a Task whose check already passes, beside the start of a Task (the Commands section near line 722 and the example near line 2221), its words those the first Task prints"
+created = 2026-12-10 16:34:12+00:00

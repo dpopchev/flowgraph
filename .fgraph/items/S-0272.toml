@@ -1,5 +1,5 @@
 id = "S-0272"
-state = "backlog"
+state = "started"
 title = "Cut the work items of a Feature that need Tasks before fgraph start of the Feature from every one to the first"
 description = "Today fgraph start F-nnnn and fgraph goal F-nnnn refuse while any work item of the Feature has no Task (\"F-0050 cannot start: S-0266 has no Task to start with\", seen 2026-12-10), so a Feature whose items build on one another, F-0049 (F-0049#4 (e): S-0259 is broken down at its draft after S-0252 lands), must be drafted whole against a main that lacks the earlier items: the drafts of S-0252, S-0253 and S-0254 of 2026-12-10 had to guess the files, names and options S-0251 leaves. Left to the draft: whether fgraph goal keeps its refusal or takes the same rule, and what the landing that starts the next work item does when that item has no Task (it prints that the item needs Tasks and starts nothing). Filed on the word of the developer of 2026-12-10 (standalone), to be worked before F-0049. Its Tasks are drafted by the drafter."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-10 16:02:10+00:00
+started = 2026-12-10 18:16:43+00:00
+agent = "sonnet-s0272"
 filed_during = "S-0252"
 
 [criterion]

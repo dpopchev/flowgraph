@@ -155,8 +155,8 @@ def test_a_work_item_with_no_task_takes_no_place_under_no_limit() -> None:
     assert start_now_ids(with_start_now(lines, NoLimit(), 0)) == ["S-0002"]
 
 
-def test_a_feature_whose_second_work_item_has_no_task_takes_no_place() -> None:
-    items = [row("S-0001"), row("S-0002", tasks=0)]
+def test_a_feature_whose_first_work_item_has_no_task_takes_no_place() -> None:
+    items = [row("S-0001", tasks=0), row("S-0002")]
     assert start_now_ids(with_start_now([feature("F-0001", 2, items)], NoLimit(), 0)) == []
 
 

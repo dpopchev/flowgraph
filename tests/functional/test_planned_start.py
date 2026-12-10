@@ -95,10 +95,10 @@ class TestStatusAsJson:
     def document(self, checkout: Path, repo: FakeGit) -> dict[str, Any]:
         return json.loads(fgraph(["status", "--format", "json"], checkout, repo).out)
 
-    def test_can_start_lists_the_planned_work_item_and_the_planned_feature(
+    def test_can_start_lists_the_planned_work_item_and_the_planned_features(
         self, document: dict[str, Any]
     ) -> None:
-        assert document["can_start"] == ["S-0002", "F-0003"]
+        assert document["can_start"] == ["S-0002", "F-0002", "F-0003"]
 
     def test_next_to_start_is_the_planned_work_item(self, document: dict[str, Any]) -> None:
         assert document["next_to_start"] == "S-0002"

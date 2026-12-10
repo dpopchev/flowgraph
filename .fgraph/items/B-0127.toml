@@ -86,3 +86,8 @@ kind = "finding"
 text = "Seen again on 2026-12-10 after B-0127 landed: T-1378 of S-0230 completed at baddfda8 on its pytest check while src/flowgraph/parser/shortfall.py, src/flowgraph/shortfall/document.py and tests/functional/test_shortfall_json.py fail ruff, and make check met it only before the commit of T-1379, which was blocked (lane sonnet-s0230). fgraph config show on main lists development.lint = none: the value B-0127#3 says this repository takes after the landing, set by the developer with fgraph config set, was never set. Settled when the developer sets development.lint."
 noted = 2026-12-10 05:12:48+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Seen again on 2026-12-10 on fgraph 0.46.0 by lane haiku-b0144: T-1392, T-1393 and T-1394 of B-0144 completed on their pytest checks (1b0134d5, 83b7c25d, a96e926a) while src/flowgraph/status/field.py, tests/status/test_show_task_rows.py, tests/status/test_show_task_text.py and tests/brief/test_feature_description.py failed ruff (E501, 5 docstring lines); make check met it first after the last Task was completed, and the lane blocked B-0144 waiting on the coordinator, who added a Task to carry the fix."
+noted = 2026-12-10 08:17:09+00:00

@@ -80,3 +80,9 @@ about = [
     "gate",
     "check",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Seen again on 2026-12-10 after B-0127 landed: T-1378 of S-0230 completed at baddfda8 on its pytest check while src/flowgraph/parser/shortfall.py, src/flowgraph/shortfall/document.py and tests/functional/test_shortfall_json.py fail ruff, and make check met it only before the commit of T-1379, which was blocked (lane sonnet-s0230). fgraph config show on main lists development.lint = none: the value B-0127#3 says this repository takes after the landing, set by the developer with fgraph config set, was never set. Settled when the developer sets development.lint."
+noted = 2026-12-10 05:12:48+00:00
+mark = "open"

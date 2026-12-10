@@ -36,12 +36,13 @@ commit = "59c1cb1c433073908e501f0dc94ec981cf9a5ac0"
 
 [[tasks]]
 id = "T-1438"
-state = "backlog"
+state = "started"
 title = "Add RulesFile to src/flowgraph/held/file.py -> a Story file holds its rules under the key rules and reads back equal"
 description = "It changes src/flowgraph/held/file.py (RulesFile joined to AnyCriterionFile; cases in criterion_held, decision_held and criterion_primitives), src/flowgraph/held/knowledge_file.py (new: KnowledgeFile, knowledge_primitives, knowledge_held), src/flowgraph/held/__init__.py, src/flowgraph/work_item/file.py (RulesError a file refusal beside CriterionError, not sampled) and tests/held/test_rules_file.py (new). From the draft of opus-s0251; the first command exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/held/test_rules_file.py && uv run pytest -q -p no:cacheprovider tests/held tests/work_item tests/story tests/store && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines'"
 expected_output = "A Story file holds rules = [...] under [criterion] beside given and when and reads back equal; a file with both then and rules, or a single rule, is refused at the read naming the file; a file of given, when and then reads as before; the knowledge table of held/file.py moves to src/flowgraph/held/knowledge_file.py so file.py stays under MAX_LINES 250"
 created = 2026-12-10 16:15:20+00:00
+started = 2026-12-10 18:49:35+00:00
 
 [[tasks]]
 id = "T-1439"

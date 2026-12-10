@@ -38,13 +38,14 @@ reason = "A Task whose output is a progress note is filed as a guard, so T-1428,
 
 [[tasks]]
 id = "T-1429"
-state = "backlog"
+state = "started"
 title = "Write the progress note of Q-0010 with its proposed answer, decision and probe run -> the note kept on the Spike"
 description = "Changes no file of the repository: a guard, in place of the removed T-1428, whose progress note was written by lane sonnet-q0010 at d6ac05aa; the Task is completed at that commit."
 check = "bash -c 'uv run fgraph show Q-0010 --format json | jq -e \".progress[] | select(.text | startswith(\\\"Proposed answer: \\\"))\"'"
 guard = true
 expected_output = "A note of kind progress on Q-0010 that opens with the proposed answer, yes or no, and holds the commit the probe ran on, the counts of terms and modules matched with the two lists, how a name is matched, whether a term holds other words, where fgraph would read the modules from (a proposal), what fgraph shortfall would list, the Stories it files, and the probe command and output"
 created = 2026-12-10 12:54:55+00:00
+started = 2026-12-10 12:55:04+00:00
 
 [[knowledge]]
 kind = "finding"

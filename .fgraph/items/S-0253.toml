@@ -22,6 +22,11 @@ depends_on = [
     "S-0252",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0253 on main after the landing of S-0253 in a throwaway record: fgraph add upkeep \"Up one\" --given G --when W --rule R1 --rule R2 exit 0 \"added U-0001\"; fgraph add upkeep \"Up two\" with --case 'a=>b' --case 'c=>d' exit 0 \"added U-0002\"; Stories with the same rules and cases added as S-0001 and S-0002; fgraph show of U-0001 printed given G, when W, rule 1 R1, rule 2 R2, the same lines as S-0001; fgraph show of U-0002 printed case 1 a => b, case 2 c => d, the same lines as S-0002. Class CONFIRMS."
+on = 2026-12-10 20:45:54+00:00
+
 [criterion]
 given = "A record where fgraph add story takes rules and cases, and fgraph add upkeep refuses an Upkeep without --then"
 when = "fgraph add upkeep TITLE --given G --when W --rule R1 --rule R2 is run, and again with one --case per case, then fgraph show of each Upkeep"

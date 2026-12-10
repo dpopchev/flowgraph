@@ -1,4 +1,4 @@
-"""Time the three questions of fgraph about --through in one process, as fgraph mcp runs them.
+"""Time the four questions, about --through three times and graph, in one process as mcp runs them.
 
 The import of flowgraph.cli and the start of the interpreter are left out: a run is timed around
 the call of run() on the effects main() of flowgraph.entry gives a read. Each question is asked
@@ -18,7 +18,7 @@ from pathlib import Path
 from flowgraph.cli import open_files, open_git, read_config, record_named, run
 from tests.bench.synthetic import synthetic_record
 
-NAMES = ("waits for", "touched", "rules")
+NAMES = ("waits for", "touched", "rules", "graph")
 
 
 def timed_line(name: str, seconds: Sequence[float], bound_ms: float) -> tuple[str, bool]:
@@ -44,8 +44,10 @@ def ask_seconds(fgraph: Callable[..., int], name: str, asked: Sequence[str], bas
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Time the three questions on a synthetic record; return 1 when a median is above the bound."""
-    parser = argparse.ArgumentParser(description="Time the three questions across several edges.")
+    """Time the four questions on a synthetic record; return 1 when a median is above the bound."""
+    parser = argparse.ArgumentParser(
+        description="Time the four questions across several edges and the graph."
+    )
     parser.add_argument("--files", type=int, default=1500)
     parser.add_argument("--times", type=int, default=100)
     parser.add_argument("--bound-ms", type=float, required=True)
@@ -63,7 +65,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     with tempfile.TemporaryDirectory(prefix="fgraph-bench-") as directory:
         base = Path(directory)
         questions = synthetic_record(base, files=args.files)
-        asked = (questions.waits, questions.touched, questions.rules)
+        asked = (questions.waits, questions.touched, questions.rules, questions.graph)
         for name, argv_of in zip(NAMES, asked, strict=True):
             ask_seconds(fgraph, name, argv_of, base)
             seconds = [ask_seconds(fgraph, name, argv_of, base) for _ in range(args.times)]

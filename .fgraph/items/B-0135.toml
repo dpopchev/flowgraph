@@ -19,6 +19,11 @@ depends_on = [
 ]
 filed_during = "Q-0008"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0135 on 2026-12-10 on main at 84f7be69 (installed fgraph rebuilt by the landing), steps 1-10 of B-0135 in a throwaway repository: OLD the commit \"fgraph: start T-0001 of S-0001 in the record\" (39cde26d), the work commit 22643de9. fgraph complete T-0001 --commit OLD exits 2: \"T-0001 cannot complete: the commit 39cde26d161b7861924389b2db5cec4ee5e39594 changes none of the files its brief names\"; the control fgraph complete T-0001 at the work commit exits 0, \"completed T-0001 of S-0001 at 22643de9...\"."
+on = 2026-12-10 00:46:51+00:00
+
 [criterion]
 observed = "On fgraph 0.40.0, in a throwaway repository: drafter sonnet-q0008 ran fgraph complete T-0007 --commit with HEAD~2, an older sha holding none of the Task's work, while the check passed on the worktree, and it exited 0 (case e of Q-0008). Lane haiku-q0008 ran the same case with the initial commit and was refused (exit 2), but only because files the brief does not name had changed since that sha: \"the commit 9b1f441 changed what its brief does not name: a.txt, b.txt, c.txt, d.txt, e.txt\". So the sha is not tied to the work; when no unnamed file changed since the sha, it is accepted."
 expected = "fgraph complete T --commit SHA refuses, exit 2, a sha that holds no change to a file the Task names, naming the sha and the Task."

@@ -13,6 +13,9 @@ started = 2026-12-10 05:03:52+00:00
 completed = 2026-12-10 05:22:49+00:00
 agent = "sonnet-s0230"
 commit = "e81b626a"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-10 05:22:51+00:00 },
+]
 
 [criterion]
 given = "a record that holds an item about no term in the Backlog and another that is completed"

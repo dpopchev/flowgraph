@@ -28,3 +28,18 @@ about = [
     "term",
     "summary",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A fact of the record is written once, at the move of the work item that produces it, and every other read of it is derived; the record is the knowledge base of a repository, with no store of documents under kb/ and no SQLite index beside it. In place of F-0050#1. Why: the developer asked on 2026-12-10 to reduce the redundancy and keep each fact as close as possible to where it arises (if it is part of completing or removing a work item, that is where it goes). What follows for F-0050, its second iteration, agreed by the developer that day (agree) and filed with nothing started: S-0261 amended, no summary is stored, the summary of a line is its first sentence, printed by fgraph context; S-0262 kept, the decision of a Spike tagged at its landing; S-0263 kept, the counts of fgraph flow read from the record and git; S-0264, the reason of a removal tagged at the removal and listed as a line; S-0265, every live line a node of fgraph graph with its edges, and the criterion a work item realizes; S-0266, the lines of a term across is-a and part-of; S-0267, the docs no live line governs; Q-0010 amended, the modules that model a term read from their names, no link stored. What stands from F-0050#1: a decision is a standing knowledge line, a concept is a term, the notes of a Spike are its progress lines and Findings, the index of a session is fgraph context, the questions across several edges are those of fgraph about --through (F-0035), read from the files (Q-0005, answer no). Not taken: a summary stored beside a line; a link stored from a term to a module or a doc; the role of a type in the model, which stays in the code that defines it; the fields kb_refs, related_items and affected_components of the draft; the answer of fgraph verify and the reason of a block as lines, being evidence and not rules; a mark for a standing line confirmed again against the code. Corrected by the coordinator at the filing: fgraph knowledge prints the text of a line whole, so the first sentence is printed by fgraph context alone, where the tree shown to the developer named both. Sent to ~/.claude as a note: how a line and a term are written, and that a fact has one home, at its move."
+noted = 2026-12-10 08:21:22+00:00
+mark = "standing"
+about = [
+    "knowledge-line",
+    "term",
+    "summary",
+    "graph",
+]
+supersedes = [
+    "F-0050#1",
+]

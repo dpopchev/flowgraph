@@ -80,14 +80,17 @@ def _expected_of(item: CompletedWorkItem) -> str:
 
 def _bug_criterion(item: CompletedWorkItem, text: str) -> Defect | Reproduced:
     """The criterion of the Bug a no on the item files: what the no observed, with its steps and
-    what it was seen on when the item holds a commit, its steps the When of a Story or Upkeep, the
-    steps of a Bug, seen on its commit; else what it expected alone, a Defect.
+    what it was seen on when the item holds a commit, its steps the When of a Story or Upkeep, of a
+    Story stated in rules or cases, the steps of a Bug, seen on its commit; else what it expected
+    alone, a Defect.
 
     Raises NotVerifiableError for a Spike, which takes no answer of a closing.
     """
     match item.criterion, item.commit:
         case Scenario() as criterion, Commit() as commit:
             return make_reproduced(text, criterion.then, criterion.when, evidence_text(commit))
+        case (Rules() | Cases()) as criterion, Commit() as commit:
+            return make_reproduced(text, _expected_of(item), criterion.when, evidence_text(commit))
         case Reproduced() as criterion, Commit() as commit:
             return make_reproduced(text, criterion.expected, criterion.steps, evidence_text(commit))
         case _:

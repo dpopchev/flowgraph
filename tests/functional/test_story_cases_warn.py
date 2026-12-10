@@ -1,9 +1,10 @@
-"""The warning of a Story stated in cases, until S-0256 builds the Bug it stands for.
+"""A Story stated in cases: its no at fgraph verify files a Bug, and its landing prints one run line
+per case.
 
 On a completed Story stated in cases, `fgraph verify S-0001 --no TEXT` exits 0, prints the answer
-then the warning of the Bug, keeps the answer no and files no Bug; `fgraph land` prints one run
-line per case and exits 0. Run end to end in a temporary
-directory, the landing on the fake of the port of git (F-0047#1).
+then the Bug it files, which amends the Story and stays in Backlog; `fgraph land` prints one run
+line per case and exits 0. Run end to end in a temporary directory, the landing on the fake of the
+port of git (F-0047#1).
 """
 
 from pathlib import Path
@@ -25,9 +26,6 @@ ADD_STORY = [
     *("--case", "one input=>one output", "--case", "an input=>an output"),
 ]
 STANDING_ALONE: tuple[Argv, ...] = (ADD_STORY, ADD_TASK, ["start", "S-0001"], *COMPLETIONS)
-BUG_WARNING = (
-    "[WARN] not implemented yet: the Bug a no at fgraph verify files for a Then stated in cases\n"
-)
 
 
 class TestACompletedStoryStatedInCasesVerifiedNo:
@@ -41,8 +39,8 @@ class TestACompletedStoryStatedInCasesVerifiedNo:
     def test_verify_exits_with_zero(self, verified: Outcome) -> None:
         assert verified.status == 0
 
-    def test_verify_prints_the_answer_then_the_warning(self, verified: Outcome) -> None:
-        assert verified.out == f"verified S-0001 no\n{BUG_WARNING}"
+    def test_verify_prints_the_answer_then_the_bug_it_files(self, verified: Outcome) -> None:
+        assert verified.out == "verified S-0001 no\nadded B-0001 amending S-0001\n"
 
     def test_show_of_the_story_lists_it_as_verified_no(
         self, verified: Outcome, tmp_path: Path
@@ -50,8 +48,8 @@ class TestACompletedStoryStatedInCasesVerifiedNo:
         shown = fgraph(["show", "S-0001"], tmp_path).out
         assert f"  verified     no  2026-01-01 UTC  {TEXT}\n" in shown
 
-    def test_no_bug_is_filed(self, verified: Outcome, tmp_path: Path) -> None:
-        assert fgraph(["show", "B-0001"], tmp_path).status == 2
+    def test_the_bug_filed_is_shown_in_backlog(self, verified: Outcome, tmp_path: Path) -> None:
+        assert "  bucket       backlog\n" in fgraph(["show", "B-0001"], tmp_path).out
 
 
 def test_a_story_of_cases_landed_prints_one_run_line_per_case(

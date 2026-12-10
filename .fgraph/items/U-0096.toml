@@ -16,6 +16,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-10 08:47:50+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-u0096 on 2026-12-10 in a throwaway record (S-0001 Story, B-0001 Bug with three-line steps, Q-0001 completed Spike), with the fgraph of ef18b3b1^1 and of ef18b3b1 each from a git archive: fgraph show ID, show ID --format json and brief ID --format json, 18 runs, exit 0 each; all 9 before/after pairs byte-identical on stdout (a first capture of S-0001 show that merged stderr differed only in uv build lines, rerun on stdout identical). At ef18b3b1 grep -c '\"hypothesis\"' prints 0 in src/flowgraph/status/show.py, src/flowgraph/status/show_document.py and src/flowgraph/brief/document.py; CRITERION_PARTS defined at src/flowgraph/work_item/views.py:131, used at 147."
+on = 2026-12-10 08:50:30+00:00
+
 [criterion]
 given = "A record that holds a Story, a Bug filed with its steps and a completed Spike, and the ten parts of a criterion (given, when, then, observed, expected, steps, seen_on, hypothesis, decision, answer) spelled out in four places beside criterion_parts: src/flowgraph/status/show.py, src/flowgraph/status/show_document.py, src/flowgraph/brief/document.py and src/flowgraph/work_item/views.py"
 when = "fgraph show ID, fgraph show ID --format json and fgraph brief ID --format json are run on each of the three items"

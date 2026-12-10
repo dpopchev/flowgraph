@@ -16,3 +16,12 @@ created = 2026-12-10 08:12:24+00:00
 given = "A record that holds a standing line whose text is of several sentences, longer than fgraph context prints of a line, so that the context cuts it after its first characters"
 when = "fgraph context is run"
 then = "The context prints the first sentence of the line whole in place of its cut text, and a line of one short sentence prints as before"
+
+[[tasks]]
+id = "T-1411"
+state = "backlog"
+title = "Add first_sentence of the text of a line -> a pure function that ends at the first full stop before a capital letter or the end, cut at 200 characters"
+description = "It changes src/flowgraph/context/sentence.py (new: SENTENCE_WIDTH, first_sentence) and tests/context/test_sentence.py (new). From the draft of drafter sonnet-s0261 of 2026-12-10 at 4c41519f: of the 103 live standing lines, 1 first sentence fits in 100 characters, 11 in 200, the median is 321 and the longest 1089; the width 200 is decided by the coordinator that day as one constant, so most lines written before the wording rule still print cut. The check exited 4 on main."
+check = "bash -c 'uv run pytest -q tests/context/test_sentence.py'"
+expected_output = "first_sentence(text) of src/flowgraph/context/sentence.py returns the first sentence of a text on one line (whitespace runs one space): it ends at a full stop followed by whitespace and a capital letter, or by the end; a ref (S-0001#2), a path (src/a.py), a version (v0.30.0) and a stop before a lowercase word or (2) do not end it; a sentence longer than SENTENCE_WIDTH = 200 is cut to 197 characters and \"...\"; a sentence of exactly 200 is whole; the empty text gives the empty text"
+created = 2026-12-10 09:13:08+00:00

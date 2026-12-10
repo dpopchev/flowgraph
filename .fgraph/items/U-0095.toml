@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "S-0230"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-u0095 on 2026-12-10 on main at 22a1a6c1 (one record commit past the merge 69655428), installed fgraph, one run in a throwaway record. fgraph shortfall --format xml exited 2, stdout empty, stderr \"usage: fgraph [-h] [-d PATH] [--version] COMMAND ...\" then \"fgraph: error: --format 'xml' is not text or json, the two formats of shortfall\", no traceback. ShortfallFormatError.__mro__ = (ShortfallFormatError, ValueError, Exception, BaseException, object), no FormatError of flowgraph.graph; ShortfallFormatError in REFUSED: True (the criterion's REFUSALS is REFUSED, U-0095#1)."
+on = 2026-12-10 07:02:29+00:00
+
 [criterion]
 given = "S-0230 landed: ShortfallFormatError of src/flowgraph/shortfall/document.py subclasses the FormatError of flowgraph.graph, and REFUSALS of src/flowgraph/parser/refusals.py lists the errors it writes as usage errors one by one"
 when = "the developer runs fgraph shortfall --format xml"

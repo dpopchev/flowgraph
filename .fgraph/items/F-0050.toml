@@ -44,3 +44,14 @@ about = [
 supersedes = [
     "F-0050#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "F-0050 and Q-0010 are worked before F-0049, and the Backlog holds everything taken from the last draft on a graph of the knowledge (a labeled property graph of nodes with attributes and typed edges, projected into SQLite). Why: the goal the developer stated on 2026-12-10 is project management and development that reuse what the work items already write, with the knowledge and the vocabulary reached by queries; the Stories of F-0050 are low or medium and wait for nothing, where F-0049 waits for U-0096 and holds two high Stories. Changed on the word of the developer of that day (agree, the review of the Backlog), nothing started: S-0266 widened to the work items not completed that a term reaches; Q-0010, its decision also says whether a term holds other words for the same thing; S-0268 added, criterion 8, the path a governed file moved to, read from git; the title of F-0050 now counts eight; in F-0050 the order is S-0265, S-0266, S-0262, S-0264, S-0261, S-0267, S-0263, S-0268; S-0264 and S-0259 each wait for S-0262, with which they share the list of fgraph knowledge and the landing of a Spike. Not taken from the draft: a content hash and the tables of an index (Q-0005, answer no); a bounded context stored on a node, since part-of between terms partitions the vocabulary; a weight or an enforcement word on an edge, since the mark of a line says whether it is a rule; stub nodes, since an add that names an unknown id is refused; verified_against and its audit of stale lines, deferred by F-0050#2. Held already: the hydration of a brief (Governed by, from the files its Tasks name) and the leak of a superseded line into started work (fgraph about REF --through, S-0177)."
+noted = 2026-12-10 08:30:28+00:00
+about = [
+    "knowledge-line",
+    "term",
+    "graph",
+    "backlog",
+]

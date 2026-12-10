@@ -21,6 +21,11 @@ depends_on = [
     "S-0252",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0257 on main at bd314e64 in a throwaway record, Story S-0001 added with --given G --when W --then T: fgraph amend S-0001 --rule R1 --rule R2 exit 0 \"amended S-0001\", show printed given G, when W, rule 1 R1, rule 2 R2; amend --case 'a=>b' --case 'c=>d' exit 0, show printed given G, when W, case 1 a => b, case 2 c => d; amend --then T2 exit 0, show printed given G, when W, then T2; bucket backlog throughout. Class CONFIRMS."
+on = 2026-12-10 21:14:21+00:00
+
 [criterion]
 given = "A record that holds in Backlog a Story stated as one state, where fgraph amend takes --then alone for its Then"
 when = "fgraph amend ID --rule R1 --rule R2 is run, then fgraph amend ID with one --case per case, then fgraph amend ID --then T, with fgraph show after each"

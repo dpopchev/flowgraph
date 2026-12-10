@@ -23,6 +23,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_size.p
 expected_output = "tool_listed of src/flowgraph/mcp/tools.py lists each input schema without title or default keys and without the model docstring as its description, anyOf [X, null] listed as X; names, types, required and additionalProperties false stay; tests/mcp/tools/test_listed_size.py asserts the compact JSON of the tools array is at most 28400 characters"
 created = 2026-12-10 00:43:42+00:00
 
+[[tasks]]
+id = "T-1374"
+state = "backlog"
+title = "Shorten the argument descriptions of fgraph mcp and say the directory once -> the tools array pinned at 21500 characters"
+description = "Changes src/flowgraph/mcp/tools.py, src/flowgraph/mcp/protocol.py (INSTRUCTIONS), src/flowgraph/mcp/reads.py, src/flowgraph/mcp/moves.py, src/flowgraph/mcp/adds.py (the unused ONCE goes), src/flowgraph/mcp/closing.py, src/flowgraph/mcp/planning.py, src/flowgraph/mcp/record.py, src/flowgraph/mcp/terms.py (the argument descriptions), tests/mcp/tools/test_listed_size.py (CEILING = 21500). Drafted by drafter sonnet-u0094 on 2026-12-10."
+check = "uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_size.py tests/mcp/protocol/test_replied.py"
+expected_output = "the directory argument carries no description and the instructions of initialize say once that every tool takes the directory to run in, the checkout of main or the worktree of a work item (one sentence, no \". \" in it); the argument descriptions of every tool are short, each argument keeping its name, type and required; the pinned ceiling is 21500"
+created = 2026-12-10 00:43:44+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "Plan agreed by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-u0094, who measured 37393 characters on main at 646ef4c3: the Then keeps its ceiling of 18384 (stricter than half of 37393 by 312), pinned by a test measuring the compact tools array. Three Tasks, each lowering the pinned ceiling: the schemas listed lean (no title, default or model docstring; anyOf with null listed as its type), then the argument descriptions short and the directory said once in the instructions of initialize, then the tool descriptions short. Every tool keeps its name, its arguments (names, types, required) and its answers; a call is validated by the model as before."

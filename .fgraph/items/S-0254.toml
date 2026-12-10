@@ -24,7 +24,7 @@ then = "The brief prints the rules or the cases of the Story as fgraph show prin
 
 [[tasks]]
 id = "T-1459"
-state = "started"
+state = "completed"
 title = "Add a functional test of the brief of a Story stated in rules or cases -> the brief of each form is pinned and prints no warning"
 description = "A guard: it changes tests/functional/test_brief_criterion_forms.py alone (new, built like tests/functional/test_story_rules_shown.py and tests/functional/test_story_cases_shown.py; a sample is kept at /tmp/claude-1000/s/830885225312/scratchpad/s0254-test/test_brief_criterion_forms.py, 4 passed). The criterion of S-0254 already holds at 3cfb0295, since S-0251 and S-0252 made the brief follow show and added both JSON keys; drafter haiku-s0254 ran it as written in a throwaway record and saw no warning. This Task pins the no-warning clause, which no test asserts."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_brief_criterion_forms.py'"
@@ -32,3 +32,5 @@ guard = true
 expected_output = "tests/functional/test_brief_criterion_forms.py holds the text brief of a Story stated in rules with its rule N lines and of a Story stated in cases with its case N lines, the JSON of each with criterion.rules and criterion.cases as lists, and each brief exiting 0 with no [WARN] in its output or its error output; one assert per test, marked functional"
 created = 2026-12-10 20:27:53+00:00
 started = 2026-12-10 20:28:12+00:00
+completed = 2026-12-10 20:31:06+00:00
+commit = "6a79fb6ad91f40d58a8449ba378a8ed9c828b637"

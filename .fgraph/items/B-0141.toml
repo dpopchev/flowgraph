@@ -1,0 +1,16 @@
+id = "B-0141"
+state = "backlog"
+title = "Cut the kinds of shortfall that the help of fgraph shortfall and the description of its tool leave out from three to none"
+description = "Found by lane haiku-s0246 on 2026-12-10. Neither file is named by T-1381, so neither was edited. The ceiling of the tools array in tests/mcp/tools/test_listed_size.py may need raising by the length of the longer tool description. Its Tasks are written when it is ordered."
+about = [
+    "mcp-server",
+]
+complexity = "low"
+created = 2026-12-10 06:11:58+00:00
+filed_during = "S-0246"
+
+[criterion]
+observed = "The help of fgraph shortfall in src/flowgraph/parser/shortfall.py says \"the items about no term, by bucket\", and the description of the tool SHORTFALL in src/flowgraph/mcp/reads.py names the same single kind. The read lists four kinds since S-0246: item-about-no-term, term-nothing-is-about, standing-line-no-file-no-term and standing-line-path-gone."
+expected = "The help of fgraph shortfall and the description of the tool shortfall name all four kinds of the read, the tool description kept short as U-0094 pins it"
+steps = "1. on main after S-0246 lands: fgraph shortfall --help\n2. read the description of the tool shortfall in the tools/list answer of fgraph mcp\nSeen: both name only the items about no term, by bucket."
+seen_on = "branch wi/S-0246-raise-the-kinds-the at 86198a1f (fgraph 0.43.0 plus S-0230, S-0244, S-0245)"

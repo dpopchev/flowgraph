@@ -10,10 +10,14 @@ from flowgraph.criterion import (
     NO_COMMIT,
     Decision,
     Defect,
+    Evidence,
     Hypothesis,
     OpenCriterion,
+    Reproduced,
+    make_commit,
     make_defect,
     make_hypothesis,
+    make_reproduced,
     make_scenario,
 )
 from flowgraph.parent import STANDALONE, Parent, make_feature_id
@@ -44,26 +48,34 @@ from flowgraph.work_item import (
 )
 
 CHORE = make_kind("Chore", "a", "CH")
-FAULT = make_kind("Fault", "a", "FA", Defect)
+FAULT = make_kind("Fault", "a", "FA", Defect, Reproduced)
+SLIP = make_kind("Slip", "a", "SL", Defect, Reproduced)
 PROBE = make_kind("Probe", "a", "PR", Hypothesis)
 CREATED = datetime(2026, 1, 1, 12, 30, 15, tzinfo=UTC)
 ON = datetime(2026, 1, 2, 9, 0, 0, microsecond=500, tzinfo=UTC)
 TEXT = "status listed no reason"
+SHA = make_commit("def5678")
 TASK = make_task(make_task_id(1), "a task title", "an output", "", CREATED)
 
 
 def completed(
-    kind: Kind, criterion: OpenCriterion, decision: Decision | None = None
+    kind: Kind,
+    criterion: OpenCriterion,
+    decision: Decision | None = None,
+    commit: Evidence = NO_COMMIT,
 ) -> WorkItemState:
-    """A work item of that kind with one Task, started and completed."""
+    """A work item of that kind with one Task, started and completed, in that commit or none."""
     made = make_work_item(make_work_item_id(kind, 1), "a title", criterion, "", CREATED)
     begun = started_task(started_work_item(append_task(made, TASK), ON), make_task_id(1), ON)
-    done = completed_task(begun, make_task_id(1), ON, NO_COMMIT)
-    return completed_work_item(done, ON, NO_COMMIT, decision)
+    done = completed_task(begun, make_task_id(1), ON, commit)
+    return completed_work_item(done, ON, commit, decision)
 
 
 CHORE_DONE = completed(CHORE, make_scenario("a", "b", "c"))
+STORY_DONE = completed(CHORE, make_scenario("a", "b", "c"), commit=SHA)
 FAULT_DONE = completed(FAULT, make_defect("it fails", "it works"))
+FAULT_FIXED = completed(SLIP, make_defect("it fails", "it works"), commit=SHA)
+SLIP_DONE = completed(SLIP, make_reproduced("it fails", "it works", "do it", "v1"), commit=SHA)
 PROBE_DONE = completed(PROBE, make_hypothesis("a question"), Decision("yes", "yes"))
 ANSWER_NO = Verification("no", TEXT, ON.replace(microsecond=0))
 
@@ -123,6 +135,24 @@ def test_the_bug_takes_the_next_bug_id() -> None:
 @pytest.mark.command
 def test_the_bug_filed_on_a_bug_expects_what_that_bug_expected() -> None:
     _, saved = verify_no(FAULT_DONE, [work_item_row(FAULT_DONE)])
+    assert saved[1].criterion == make_defect(TEXT, "it works")
+
+
+@pytest.mark.command
+def test_a_no_on_a_story_with_a_commit_files_a_bug_with_steps_and_its_commit() -> None:
+    _, saved = verify_no(STORY_DONE)
+    assert saved[1].criterion == make_reproduced(TEXT, "c", "b", "def5678")
+
+
+@pytest.mark.command
+def test_a_no_on_a_bug_with_steps_and_a_commit_files_its_steps_and_its_commit() -> None:
+    _, saved = verify_no(SLIP_DONE)
+    assert saved[1].criterion == make_reproduced(TEXT, "it works", "do it", "def5678")
+
+
+@pytest.mark.command
+def test_a_no_on_a_bug_with_no_steps_files_a_bug_with_neither_even_with_a_commit() -> None:
+    _, saved = verify_no(FAULT_FIXED)
     assert saved[1].criterion == make_defect(TEXT, "it works")
 
 

@@ -45,6 +45,16 @@ class TestACompletedStoryVerifiedNo:
     ) -> None:
         assert f"  observed     {TEXT}\n" in fgraph(["show", "B-0001"], tmp_path).out
 
+    def test_show_of_the_bug_lists_the_when_of_the_story_as_its_steps(
+        self, verified: Outcome, tmp_path: Path
+    ) -> None:
+        assert "  steps        an action\n" in fgraph(["show", "B-0001"], tmp_path).out
+
+    def test_show_of_the_bug_lists_the_commit_of_the_story_as_its_seen_on(
+        self, verified: Outcome, tmp_path: Path
+    ) -> None:
+        assert "  seen on      def5678\n" in fgraph(["show", "B-0001"], tmp_path).out
+
     def test_show_of_the_story_lists_it_completed(self, verified: Outcome, tmp_path: Path) -> None:
         assert "  bucket       completed\n" in fgraph(["show", "S-0001"], tmp_path).out
 

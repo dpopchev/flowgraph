@@ -32,13 +32,15 @@ commit = "9a97b9f35740af8d6e4dbbcebe27d3a3a3f3798d"
 
 [[tasks]]
 id = "T-1406"
-state = "started"
+state = "completed"
 title = "Add the kind doc-no-standing-line to fgraph shortfall -> printed fifth in its text and json, named in its help, menu and tool description, the tools array within its ceiling"
 description = "It changes src/flowgraph/shortfall/model.py (Kind gains DOC_NO_STANDING_LINE = \"doc-no-standing-line\", last), src/flowgraph/shortfall/disk.py (the listing of the docs of the work tree beside on_disk, path and first heading), src/flowgraph/shortfall/document.py (the registry entry, its reader given the listing, _kind_text printing the subject alone when the title is empty), src/flowgraph/shortfall/docs.py (wired), src/flowgraph/parser/views.py (the one caller of shortfall_output, near line 100, passes the listing of the docs beside on_disk), src/flowgraph/parser/shortfall.py (the menu line and the description, five kinds), src/flowgraph/mcp/reads.py (the description of SHORTFALL naming five kinds, and at least the characters it adds freed from the descriptions of that file so the compact tools array stays within CEILING 18697; CEILING is not raised, U-0094), tests/functional/test_shortfall_docs.py (new: the Given of S-0267, README.md and docs/ with one doc governed by a standing line and one by none, text and json), tests/shortfall/test_document.py, tests/functional/test_shortfall.py, tests/functional/test_shortfall_json.py, tests/functional/test_shortfall_lines.py, tests/functional/test_shortfall_paths_gone.py (its HEADINGS, EMPTY and LISTED, and the kinds[-1] of test_shortfall_json_lists_the_kind_with_the_line_and_its_path) and tests/functional/test_shortfall_terms.py (its endswith checks on the last kind), which pin the four-kind output. From the draft of haiku-s0267 of 2026-12-10 at 4c41519f: its sample edit (the kind named, a stub reader) failed 23 tests, those pins and test_the_compact_tools_array_is_within_its_ceiling; tests/parser/test_help.py and tests/mcp/reads/test_shortfall_tool.py are parametrized over Kind and pass once the names are in. The title of S-0267 says no live line, its Given and Then say standing line: read as a live standing line (S-0267#1). The check exited 4 on main."
 check = "bash -c 'uv run pytest -q tests/functional/test_shortfall_docs.py'"
 expected_output = "fgraph shortfall prints after standing-line-path-gone the heading \"doc-no-standing-line (N)\" and each doc no live standing line governs as \"  docs/guide.md  Guide\" (the path alone when it has no heading); a kind that found nothing prints \"doc-no-standing-line (0)\"; with --format json \"kinds\" has five entries, the fifth doc-no-standing-line with its found list; a doc a live standing line governs is not listed, one only a line not standing governs is; the help of fgraph shortfall, its menu line in fgraph --help and the description of the tool shortfall name the five kinds; tests/mcp/tools/test_listed_size.py passes with CEILING unchanged at 18697"
 created = 2026-12-10 09:09:55+00:00
 started = 2026-12-10 11:48:15+00:00
+completed = 2026-12-10 11:57:15+00:00
+commit = "36c0d940055bd528579ee7d7a599b8a0db93b126"
 
 [[tasks]]
 id = "T-1407"

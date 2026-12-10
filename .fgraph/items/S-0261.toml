@@ -1,5 +1,5 @@
 id = "S-0261"
-state = "backlog"
+state = "started"
 title = "Raise the standing lines that fgraph context lists by their first sentence from none to every one"
 description = "Amended on 2026-12-10 on the word of the developer (agree, the second iteration): no summary is stored beside a line, since it would repeat its text; the summary of a line is its first sentence, read where lines are listed. fgraph note is not changed. fgraph knowledge prints the text of a line whole (src/flowgraph/across/knowledge_list.py:174-178, read by the coordinator) and is not changed; the cut is that of fgraph context, under its budget of characters. Seen on 2026-12-10: each of the 14 standing lines the context printed at the start of a session was cut before its rule, 7 of them at the same words (Plan agreed by the coordinator on). The lines already noted open with who decided, so this Story shows the rule of a line only once lines are written with the rule first, the wording rule sent to ~/.claude. Settled at the draft: what ends a first sentence (a ref such as S-0001#2 and a path hold a full stop), what prints of a first sentence longer than the budget, and whether the hook of a session start and the Governed by of the brief take the same cut. Governed by S-0227#3 (the text of a listed line). Its Tasks are drafted by the drafter and agreed before it starts."
 parent = "F-0050"
@@ -11,6 +11,7 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-10 08:12:24+00:00
+started = 2026-12-10 11:36:55+00:00
 
 [criterion]
 given = "A record that holds a standing line whose text is of several sentences, longer than fgraph context prints of a line, so that the context cuts it after its first characters"

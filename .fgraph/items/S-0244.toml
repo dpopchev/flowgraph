@@ -21,6 +21,11 @@ depends_on = [
 ]
 filed_during = "S-0230"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0244 on 2026-12-10 on main at 28831cdf (installed fgraph rebuilt by the landing), in a throwaway record holding a term nothing is about (unused-term) and, as controls, a term an item is about, a term only a knowledge line is about and a term only a removed item is about. fgraph shortfall exits 0: \"item-about-no-term (0)\", \"term-nothing-is-about (1)\", \"  unused-term  a term nothing is about (control: unused)\". fgraph shortfall --format json exits 0: term-nothing-is-about found [{\"subject\": \"unused-term\", \"title\": \"a term nothing is about (control: unused)\", \"bucket\": null}]. The tool shortfall through fgraph mcp tools/call answers the same JSON. No control term and no process term is listed. git log and the file hashes of the record are the same before and after each of the three runs: it writes nothing."
+on = 2026-12-10 05:52:59+00:00
+
 [criterion]
 given = "a record that holds a term nothing is about, and the read of S-0230"
 when = "the developer runs the read, as text or JSON, a command or a tool"

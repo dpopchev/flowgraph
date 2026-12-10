@@ -55,3 +55,16 @@ about = [
 supersedes = [
     "F-0049#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "In place of F-0049#3, on the word of the developer of 2026-12-10 (settle, on the six resolutions the coordinator suggested): (a) the title of F-0049 is amended to name the four kinds, the Story, the Upkeep, the Spike and the Bug. Decided, dropped: (b) fgraph takes no estimate and no severity of a work item: the complexity is never a size, a work item is split on its Then, and the order of the Backlog ranks the Bugs; (c) the title patterns of the request for a Story, a Spike and a Bug are not taken: a title says what is true once the item is completed. Deferred, each to the moment named: (d) a check of wording by fgraph (a warning at fgraph add on a title or on the lines of a description) is not filed, and is decided after F-0049 lands; (e) S-0259 is broken down into interim leaves at its draft, after S-0252 lands; (f) U-0096 stays as filed, and whether the ten fields of the view of a work item are cut too is decided at the draft of S-0251, as one more Upkeep before it if the drafter reports they make it large. What stands from F-0049#3: F-0049 holds ten criteria, S-0251 to S-0260, each form a typed one that fgraph refuses when malformed; (1) every form of a Story or an Upkeep keeps one Given and one When, rules and cases take the place of the Then alone; (2) fgraph verify stays one yes or no per work item; (3) exactly one form is given per work item, refused otherwise; (4) the item file keys of the new forms are distinct from those of the old; (5) until its Story lands, a command that does not yet read a new form prints [WARN] not implemented yet: WHAT and exits 0. Nothing is started by this session. The Tasks of each Story are drafted by the drafter and agreed before it starts; those of S-0251 after U-0096 lands."
+noted = 2026-12-10 08:02:54+00:00
+mark = "standing"
+about = [
+    "criterion",
+    "form",
+]
+supersedes = [
+    "F-0049#3",
+]

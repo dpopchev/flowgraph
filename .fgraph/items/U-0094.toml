@@ -13,3 +13,12 @@ filed_during = "Q-0009"
 given = "fgraph mcp serves its 32 tools, the JSON of its tools array 36769 characters compact (about 9192 tokens) on fgraph 0.42.0, Q-0009"
 when = "a session calls tools/list of fgraph mcp"
 then = "the compact JSON of the tools array is 18384 characters or fewer, and every tool keeps its name, its arguments and the answers its calls give"
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-u0094, who measured 37393 characters on main at 646ef4c3: the Then keeps its ceiling of 18384 (stricter than half of 37393 by 312), pinned by a test measuring the compact tools array. Three Tasks, each lowering the pinned ceiling: the schemas listed lean (no title, default or model docstring; anyOf with null listed as its type), then the argument descriptions short and the directory said once in the instructions of initialize, then the tool descriptions short. Every tool keeps its name, its arguments (names, types, required) and its answers; a call is validated by the model as before."
+noted = 2026-12-10 00:43:39+00:00
+mark = "standing"
+about = [
+    "mcp-server",
+]

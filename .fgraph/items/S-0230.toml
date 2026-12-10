@@ -56,13 +56,15 @@ waiting_on = "T-1383"
 
 [[tasks]]
 id = "T-1383"
-state = "started"
+state = "completed"
 title = "Fix the lint of the files T-1378 committed -> ruff check and ruff format --check pass on them"
 description = "Changes src/flowgraph/parser/shortfall.py (import order, the help line over 100 columns), src/flowgraph/shortfall/document.py (import formatting), tests/functional/test_shortfall_json.py (a line over 100 columns). Lint fixes alone of the output of the closed T-1378, which completed on its pytest check while development.lint of this repository is unset (B-0127#3); found by lane sonnet-s0230 at make check before the commit of T-1379, whose brief does not name these files. Added by the coordinator on 2026-12-10."
 check = "uv run ruff check src/flowgraph/parser/shortfall.py src/flowgraph/shortfall/document.py tests/functional/test_shortfall_json.py && uv run ruff format --check src/flowgraph/parser/shortfall.py src/flowgraph/shortfall/document.py tests/functional/test_shortfall_json.py"
 expected_output = "ruff check and ruff format --check exit 0 on src/flowgraph/parser/shortfall.py, src/flowgraph/shortfall/document.py and tests/functional/test_shortfall_json.py (import order, import formatting, lines over 100 columns), with no change of behavior"
 created = 2026-12-10 05:12:33+00:00
 started = 2026-12-10 05:13:55+00:00
+completed = 2026-12-10 05:14:12+00:00
+commit = "ab40ffe738ae6bd8bcc898bd4dc9f77d234f2a78"
 
 [[knowledge]]
 kind = "finding"

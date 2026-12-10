@@ -19,3 +19,12 @@ depends_on = [
 given = "A record made by fgraph init, where fgraph add story refuses a Story without --then"
 when = "fgraph add story TITLE --given G --when W --rule R1 --rule R2 is run, then fgraph show of the Story, as text and with --format json"
 then = "The Story is added, fgraph show prints its Given, its When and each rule on a line of its own, and the JSON holds the rules as a list"
+
+[[tasks]]
+id = "T-1437"
+state = "backlog"
+title = "Add the form Rules to src/flowgraph/criterion -> a Story takes a Given, a When and two rules or more, built only by make_rules, and every match on a criterion takes it"
+description = "It changes src/flowgraph/criterion/blank.py (new), src/flowgraph/criterion/rules.py (new), src/flowgraph/criterion/warn.py (new), src/flowgraph/criterion/model.py (235 lines; about 237 after the move), src/flowgraph/criterion/__init__.py, src/flowgraph/criterion/run.py, src/flowgraph/work_item/verify.py, src/flowgraph/work_item/amend_criterion.py, src/flowgraph/story/model.py and tests/criterion/test_rules.py (new). From the draft of opus-s0251 of 2026-12-10 at f63ac400, whose sample of it failed no test; the first command exited 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/criterion/test_rules.py && uv run pytest -q -p no:cacheprovider tests/criterion tests/work_item tests/story && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines'"
+expected_output = "src/flowgraph/criterion/rules.py holds LEAST_RULES = 2, RulesError, the frozen Rules(given, when, rules) and make_rules, which refuses a blank given or when (EmptyPartError naming it), a blank rule (\"rule N is empty\") and fewer than two rules; src/flowgraph/criterion/warn.py holds not_implemented(what) giving \"[WARN] not implemented yet: WHAT\"; EmptyPartError and said move to src/flowgraph/criterion/blank.py, still exported; criterion_parts lists given and when of a Rules and criterion_rules gives its rules, [] for every other form; run_line of a Rules is the warning line; amend of --given or --when keeps the rules and --then turns it back into one state; the Story kind takes Scenario and Rules, the Upkeep is unchanged"
+created = 2026-12-10 16:15:13+00:00

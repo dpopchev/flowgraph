@@ -12,6 +12,9 @@ started = 2026-12-10 08:34:30+00:00
 completed = 2026-12-10 08:47:48+00:00
 agent = "sonnet-u0096"
 commit = "ef18b3b1"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-10 08:47:50+00:00 },
+]
 
 [criterion]
 given = "A record that holds a Story, a Bug filed with its steps and a completed Spike, and the ten parts of a criterion (given, when, then, observed, expected, steps, seen_on, hypothesis, decision, answer) spelled out in four places beside criterion_parts: src/flowgraph/status/show.py, src/flowgraph/status/show_document.py, src/flowgraph/brief/document.py and src/flowgraph/work_item/views.py"

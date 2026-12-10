@@ -23,13 +23,15 @@ then = "it lists that term under its kind and writes nothing"
 
 [[tasks]]
 id = "T-1382"
-state = "started"
+state = "completed"
 title = "Add the kind term-nothing-is-about to fgraph shortfall -> the read lists the terms of the project nothing is about under their kind"
 description = "Changes src/flowgraph/shortfall/terms.py (new: terms_nothing_is_about(store), the about edges of flowgraph.graph.view.nodes_and_edges, the lines of flowgraph.across.knowledge_list.collected, the terms of the store, the process terms of src/flowgraph/term/process.py left out), src/flowgraph/shortfall/model.py (one Kind member TERM_NOTHING_IS_ABOUT = \"term-nothing-is-about\"; a finding in no bucket, as the Finding of S-0230 allows or by making its bucket optional), src/flowgraph/shortfall/items.py (sort the items about no term by their node before they become Findings, so the sort reads no optional Finding.bucket and pyright passes; no change of behavior), src/flowgraph/shortfall/document.py (one entry in READERS; a finding in no bucket printed flat under its heading, in text and JSON), tests/functional/test_shortfall_terms.py (new: the criterion through fgraph -- a term listed with its meaning; not listed a term an item is about, one only a knowledge line is about, one only a removed item is about, a process term; the count 0; the record byte-equal), tests/functional/test_shortfall.py, tests/functional/test_shortfall_json.py and tests/shortfall/test_document.py (only where one pins the whole output or the count of kinds), docs/reference.md (the kind among the kinds of fgraph shortfall; the line that a term nothing names is removed with fgraph remove points to the read), docs/domain-model.md (where a term is removed: the read lists the terms nothing is about). Decided by S-0244's plan line; drafted by drafter sonnet-s0244 on 2026-12-10 on a stand-in of S-0230; the layout and Finding follow what S-0230 lands. src/flowgraph/shortfall/items.py added by the coordinator on 2026-12-10 (F-0048#3): the optional bucket fails pyright in its sort."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_shortfall_terms.py tests/functional/test_shortfall.py tests/functional/test_shortfall_json.py tests/shortfall/test_document.py"
 expected_output = "fgraph shortfall prints the kind term-nothing-is-about with its count and one finding per project term that no Feature, work item (a removed one included) or knowledge line is about, its name and meaning, in the order of the names; it lists no term of the process; count 0 when there is none; --format json holds the kind with its findings, in no bucket; it writes nothing"
 created = 2026-12-10 01:23:14+00:00
 started = 2026-12-10 05:28:12+00:00
+completed = 2026-12-10 05:45:31+00:00
+commit = "6f4f391f3c646e9c9c499692c92cbf6789d24232"
 
 [[knowledge]]
 kind = "decision"

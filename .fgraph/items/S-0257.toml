@@ -48,9 +48,10 @@ commit = "130a7afbcd2da2ae67b8ece357af5c257d572572"
 
 [[tasks]]
 id = "T-1467"
-state = "backlog"
+state = "started"
 title = "Say --rule and --case of fgraph amend in the docs -> the reference and the domain model state them"
 description = "It changes docs/reference.md (near lines 925-960) and docs/domain-model.md (near line 3331). Worked last. From the draft of sonnet-s0257; the check exits 1 on main."
 check = "bash -c \"grep -q 'fgraph amend S-.* --rule' docs/reference.md && grep -q 'rewrites it to rules or cases' docs/domain-model.md\""
 expected_output = "docs/reference.md shows fgraph amend S-nnnn --rule ... and --case ... with their refusals after the add of a Story; the amend paragraph of docs/domain-model.md says that --rule or --case rewrites it to rules or cases, beside --then turning it back"
 created = 2026-12-10 20:41:11+00:00
+started = 2026-12-10 21:09:28+00:00

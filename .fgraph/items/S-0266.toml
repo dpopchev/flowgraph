@@ -119,3 +119,12 @@ noted = 2026-12-10 10:10:23+00:00
 kind = "deviation"
 text = "On the word of the developer of 2026-12-10 (remove): the synthetic terms t01..t20 read as Task ids (fgraph add term t01 is refused, and fgraph about t01 --through reads T-0001), so tests/bench/synthetic.py names them term01..term20 and the argv asks term01; fgraph refuses to amend the output of a blocked Task, so the description says it. The check and the files are unchanged; T-1425 is removed."
 noted = 2026-12-10 10:23:54+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Seen by runner sonnet-s0266 on 2026-12-10 while building the Given, not run again: a line noted open with --supersedes of a standing line (S-0001#5 of its throwaway record, superseding #4) did not make #4 superseded, where a later standing line did (#7). Whether fgraph note refuses or ignores --supersedes on an open line, and with what message, was not kept. Open: filed as a Bug once the note is run again with its output kept."
+noted = 2026-12-10 10:53:20+00:00
+mark = "open"
+about = [
+    "knowledge-line",
+]

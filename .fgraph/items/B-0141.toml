@@ -33,3 +33,8 @@ commit = "98ece42841a0f2db1924b2cf8c69fecc744b3c97"
 kind = "decision"
 text = "Plan agreed by the developer on 2026-12-10 (pick subhelp), from the draft of drafter haiku-b0141: one Task, complexity low. The drafter found that fgraph shortfall --help prints no description and that \"the items about no term, by bucket\" is the menu line of fgraph --help; the criterion is kept as written and the Task gives the subparser a description naming the four kinds, besides the menu line and the tool description. The drafter's split into a guard Task of tests and a Task of wording is not filed: the guard's check would still fail at its completion. The tool description drops \"by bucket\" to stay under the ceiling of tests/mcp/tools/test_listed_size.py (18641 of 18649 measured in the clone)."
 noted = 2026-12-10 06:34:06+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Lane haiku-b0141 reported on 2026-12-10 that it edited the files of T-1384 (the red tests and the change) before fgraph start T-1384; the start was recorded before the commit and the complete (a2ba8f8a, 98ece428, d2225999). The order of the record is right, the order of the work was not: a lane's edits before its Task start. The break of a kind at a hyphen it also reported is filed as B-0142."
+noted = 2026-12-10 06:42:51+00:00

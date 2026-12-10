@@ -1,0 +1,14 @@
+id = "Q-0011"
+state = "backlog"
+title = "Settle the one direction in which fgraph about reads the lines of a term across is-a and part-of"
+description = "The reads of a term go in two directions: fgraph about TERM --through (S-0266, landed at f4e51910) reads up, the term and each term it is a kind or part of, as criterion 6 of F-0050 says; fgraph about TERM and fgraph about T1 T2 --through (src/flowgraph/about/several.py) read down, through terms_under, the terms that are part of it (S-0266#1, read from the code by drafter sonnet-s0266, not run). The Spike runs both on one record (fgraph add term gate; fgraph add term lane; fgraph relate lane part-of gate; a standing line about each; fgraph about lane, fgraph about gate, fgraph about lane gate --through, fgraph about lane --through) and answers which direction is the meaning, or whether both are kept with names that tell them apart. Filed on the word of the developer of 2026-12-10 (close) at the close of F-0050."
+about = [
+    "term",
+    "knowledge-line",
+]
+complexity = "low"
+created = 2026-12-10 12:43:06+00:00
+filed_during = "S-0266"
+
+[criterion]
+hypothesis = "If the lines of a term mean the lines about it and about each term it is a kind or part of (upward), then fgraph about TERM and fgraph about T1 T2 --through, which today read down through terms_under, are changed to read up as fgraph about TERM --through does since S-0266, and no reader of a term reads down. Yes or no?"

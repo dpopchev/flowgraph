@@ -1,4 +1,4 @@
-"""The commit of T-0001 names on its warning each file it leaves out for another open Task (B-0125).
+"""The commit of T-0001 holds each file its brief names and warns nothing for another Task (B-0133).
 
 The fake work tree answers uncommitted_files with a list and keeps what commit_files is given.
 """
@@ -33,7 +33,6 @@ RECORD = HERE / ".fgraph"
 SHA = "3e9ae5c"
 CREATED = datetime(2026, 1, 1, tzinfo=UTC)
 DESCRIPTION = "Files: src/a.py (a field f: Callable[[], list[str]], g: int), README.md (the text)."
-HELD = "fgraph: warning: README.md is named by T-0001 but left uncommitted: T-0002 owns it\n"
 
 
 def two_tasks() -> WorkItemState:
@@ -90,11 +89,11 @@ def commit_both(given: list[Sequence[Path]]) -> Said:
     return commit_task("T-0001", "fix: a change", holding(two_tasks()), RECORD, lambda _: tree)
 
 
-def test_the_warning_names_the_file_left_out_and_the_task_that_owns_it() -> None:
-    assert commit_both([]).warning == HELD
+def test_the_commit_of_a_file_another_task_names_warns_nothing() -> None:
+    assert commit_both([]).warning == ""
 
 
-def test_the_commit_holds_the_file_that_no_other_task_owns_alone() -> None:
+def test_the_commit_holds_every_file_the_brief_names() -> None:
     given: list[Sequence[Path]] = []
     commit_both(given)
-    assert given == [[Path("src/a.py")]]
+    assert given == [[Path("src/a.py"), Path("README.md")]]

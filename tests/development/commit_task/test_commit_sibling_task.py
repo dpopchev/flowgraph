@@ -1,5 +1,6 @@
-"""The commit of T-0001 leaves out a file that the output of T-0002, another open Task, names.
+"""The commit of T-0001 commits a file that the output of T-0002, another open Task, names (B-0133).
 
+A file only another Task names is refused unless the brief of T-0001 names it.
 The fake work tree answers uncommitted_files with a list and keeps what commit_files is given.
 """
 
@@ -33,12 +34,13 @@ HERE = Path("/src/project")
 RECORD = HERE / ".fgraph"
 SHA = "3e9ae5c"
 CREATED = datetime(2026, 1, 1, tzinfo=UTC)
-DESCRIPTION = "One file: src/a.py. The text of README.md stays uncommitted until T-0002."
+DESCRIPTION = "Files: src/a.py and README.md."
+DESCRIPTION_ONLY_A = "Files: src/a.py."
 
 
-def two_tasks() -> WorkItemState:
-    """A started Story: T-0001 started naming src/a.py, T-0002 in the Backlog owning README.md."""
-    first = make_task(make_task_id(1), "a title", "changed: src/a.py", DESCRIPTION, CREATED, "true")
+def two_tasks(description: str) -> WorkItemState:
+    """A started Story: T-0001 with that description, T-0002 in the Backlog naming README.md."""
+    first = make_task(make_task_id(1), "a title", "changed: src/a.py", description, CREATED, "true")
     second = make_task(make_task_id(2), "b title", "changed: README.md", "", CREATED, "true")
     story = make_work_item(make_story_id(1), "a title", make_scenario("a", "b", "c"), "", CREATED)
     started = started_work_item(append_task(append_task(story, first), second), CREATED)
@@ -84,15 +86,24 @@ def work_tree(changed: list[str], given: list[Sequence[Path]]) -> WorkTree:
     )
 
 
-def test_a_file_the_output_of_another_task_names_is_left_out() -> None:
+def test_a_file_the_output_of_another_task_names_is_committed() -> None:
     given: list[Sequence[Path]] = []
     tree = work_tree(["src/a.py", "README.md"], given)
-    commit_task("T-0001", "fix: a change", holding(two_tasks()), RECORD, lambda _: tree)
-    assert given == [[Path("src/a.py")]]
+    commit_task("T-0001", "fix: a change", holding(two_tasks(DESCRIPTION)), RECORD, lambda _: tree)
+    assert given == [[Path("src/a.py"), Path("README.md")]]
 
 
-def test_every_file_owned_by_another_task_leaves_nothing_to_commit() -> None:
-    said = "T-0001 has nothing to commit: no file is changed in /src/project"
-    tree = work_tree(["README.md"], [])
+def test_a_file_only_another_task_names_is_refused_when_the_brief_does_not_name_it() -> None:
+    said = (
+        "T-0001 cannot commit: its brief does not name README.md -- nothing is committed; "
+        "take each back or have the brief name it"
+    )
+    tree = work_tree(["src/a.py", "README.md"], [])
     with pytest.raises(CommitTaskError, match=f"^{re.escape(said)}$"):
-        commit_task("T-0001", "fix: a change", holding(two_tasks()), RECORD, lambda _: tree)
+        commit_task(
+            "T-0001",
+            "fix: a change",
+            holding(two_tasks(DESCRIPTION_ONLY_A)),
+            RECORD,
+            lambda _: tree,
+        )

@@ -84,3 +84,15 @@ about = [
     "criterion",
     "form",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks of S-0252 are re-drafted against main after S-0251 landed and amended to it, and are worked in the order T-1430, T-1431, T-1433, T-1432, T-1434, T-1435. Settled by drafter sonnet-s0252 at b7202391: one --case 'INPUT=>OUTPUT' per case split at the first =>, LEAST_CASES 2, a case of several lines refused, show text \"case N  INPUT => OUTPUT\", JSON criterion.cases null where not stated, file key [[criterion.cases]], amend of a Story of cases read with no warning as the rules case (S-0251#1), warnings at land and at verify --no alone. Its sample failed 10 tests, 8562 passed. Not taken: removing T-1435, which keeps the docs. By the coordinator on 2026-12-10."
+noted = 2026-12-10 19:53:12+00:00
+about = [
+    "criterion",
+    "form",
+]
+supersedes = [
+    "S-0252#1",
+]

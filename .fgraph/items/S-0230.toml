@@ -24,6 +24,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/functional/test_shortfall.py
 expected_output = "fgraph shortfall, on a record holding a Backlog item and a completed item about no term, a tagged item and a removed item about no term, exits 0, prints the heading item-about-no-term with its count, then each bucket (backlog, in-progress, completed) with the id and title of each item about no term under it; it lists no tagged item, no removed item and no Task, prints the heading with count 0 when there is none, and writes nothing (the record byte-equal before and after)"
 created = 2026-12-10 01:14:51+00:00
 
+[[tasks]]
+id = "T-1378"
+state = "backlog"
+title = "Add the option --format json to fgraph shortfall -> the same findings print as one JSON document"
+description = "Changes src/flowgraph/shortfall/document.py (shortfall_output takes the format: a StrEnum ShortfallFormat and a ShortfallFormatError, as src/flowgraph/across/term_document.py does), src/flowgraph/shortfall/model.py (only if the JSON needs it), src/flowgraph/parser/shortfall.py (the option --format), src/flowgraph/parser/views.py (passes the format), tests/functional/test_shortfall_json.py (new), tests/shortfall/test_document.py (new: the JSON document and the refusal), docs/reference.md (the option and its JSON). Drafted by drafter sonnet-s0230 on 2026-12-10."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_shortfall_json.py tests/shortfall/test_document.py"
+expected_output = "fgraph shortfall --format json prints one JSON document, keys sorted, indent 2: {\"kinds\": [{\"kind\": \"item-about-no-term\", \"found\": [{\"subject\": ID, \"bucket\": ..., \"title\": ...}]}]}, every kind of the registry present even with found empty; --format of another word is refused, exit 2, naming the word and the formats text and json"
+created = 2026-12-10 01:14:52+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Unknowns of the inbox note 2026-12-07-claude-audit-vocabulary-and-knowledge.md, as its sender wrote them:  - its form: one command, or options of `status` and `knowledge`. Not decided. - whether `fgraph goal` and `fgraph start` refuse or warn on an item about no term, as `fgraph goal` refuses one without Tasks: not tested by the probe with the development on, and not decided. - a term used in the text of an item and not tagged: wanted only if cheap. Not decided. - two lines on one file: a program cannot judge that they disagree; listing the pairs may be all. Not decided. - the terms of the process (backlog, story, ...) that no item is about: whether the read leaves them out. Not decided. "

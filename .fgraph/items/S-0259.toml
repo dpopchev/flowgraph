@@ -13,6 +13,7 @@ complexity = "high"
 created = 2026-12-10 08:00:14+00:00
 depends_on = [
     "S-0252",
+    "S-0262",
 ]
 
 [criterion]

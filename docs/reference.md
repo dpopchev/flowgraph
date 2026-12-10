@@ -922,7 +922,8 @@ fgraph add story "a title" --given G --when W --rule R --rule " "
 # fgraph: error: rule 2 is empty
 ```
 
-Each exits 2 and adds nothing. An Upkeep takes `--then` alone.
+Each exits 2 and adds nothing. An Upkeep takes the forms of a Story: one of
+`--then`, `--rule` or `--case`, given as for a Story.
 
 A Story may state its Then as cases too, each a `--case 'INPUT=>OUTPUT'` with
 the input and its output, split at the first `=>`, given once per case, two or
@@ -3018,8 +3019,9 @@ changed or new there refuses the next landing until it is committed or taken
 back.
 
 An Upkeep is work that keeps a behavior and changes the inside, such as a
-split of a module. Its criterion is a Given / When / Then whose When already
-runs and whose Then says it still holds. Its id counts on its own, `U-0001`:
+split of a module. Its criterion is a Given / When whose When already runs,
+and its Then, one state or as rules or as cases, says it still holds. Its id
+counts on its own, `U-0001`:
 
 ```sh
 fgraph add upkeep "Cut the lines of the largest module of src/flowgraph from 1068 to 400" \

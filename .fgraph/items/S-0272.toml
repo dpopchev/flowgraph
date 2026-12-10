@@ -15,3 +15,12 @@ filed_during = "S-0252"
 given = "A record with the development on and a Feature whose first work item in order has its Tasks and a later work item has none"
 when = "fgraph start F-nnnn --agent NAME is run, and later fgraph start of the work item that has no Task"
 then = "The Feature starts with its first work item, and the later work item is refused at its own start for having no Task, as a work item with no Task is refused today"
+
+[[tasks]]
+id = "T-1455"
+state = "backlog"
+title = "Cut the work items whose Task the start of a Feature and fgraph goal require from every one in Backlog to the first in start order -> a Feature whose later work item has no Task starts and prints its goal line"
+description = "It changes src/flowgraph/command/start.py (first_unplanned takes the first Backlog work item in queue order alone; the docstrings of the module and of check_planned; 229 lines), src/flowgraph/goal/read.py (the docstrings of goal_output and _items_of), tests/command/test_feature_start_first.py (new), and rewrites to the new rule tests/command/test_feature_start.py, tests/functional/test_goal_planned.py and the refused F-0002 case of tests/functional/test_planned_start.py (the sample failed 12 tests of these three files). The landing that would start a next work item with no Task already prints \"not started: S-nnnn has no Task to start with\" (src/flowgraph/command/react.py) and is not changed. No mcp tool description changes. From the draft of sonnet-s0272 of 2026-12-10 at 8636b6f6; the first command exits 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/command/test_feature_start_first.py && uv run pytest -q -p no:cacheprovider tests/command/test_feature_start.py tests/functional/test_goal_planned.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
+expected_output = "With the development on, fgraph start F-nnnn --agent NAME and fgraph goal F-nnnn refuse for a missing Task only when the first Backlog work item in start order has none; a Feature whose first work item holds a Task and a later one none starts with its first (\"started F-0001 with S-0001\") and goal prints its line; the later work item is refused at its own start with \"S-0002 has no Task to start with\"; a missing complexity is still refused on every work item"
+created = 2026-12-10 17:54:05+00:00

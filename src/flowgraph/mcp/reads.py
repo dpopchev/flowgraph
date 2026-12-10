@@ -10,20 +10,16 @@ from flowgraph.mcp.tools import Tool, ToolArguments
 class StatusArguments(ToolArguments):
     """The arguments of status: whether to list the whole Backlog."""
 
-    backlog: bool = Field(
-        default=False,
-        description="true to list every item of the Backlog, in its order, not the first few",
-    )
+    backlog: bool = Field(default=False, description="true for the whole Backlog")
 
 
 class BriefArguments(ToolArguments):
     """The arguments of brief: the id of a work item."""
 
-    id: str = Field(description="the id of the work item, in any state, as S-0001")
+    id: str = Field(description="work item id, as S-0001")
     not_named: bool = Field(
         default=False,
-        description="true to list the files changed in the worktree that the started Task "
-        "does not name, as a JSON list, instead of the whole brief",
+        description="true for the changed files its started Task does not name, not the brief",
     )
 
 
@@ -31,24 +27,18 @@ class ShowArguments(ToolArguments):
     """The arguments of show: the id of a work item or of a Feature, the name of a term or the ref
     of a knowledge line."""
 
-    id: str = Field(
-        description="the id of a work item or of a Feature, as S-0001 or F-0001, "
-        "the name of a term or the ref of a knowledge line, as S-0001#2"
-    )
+    id: str = Field(description="work item or Feature id, term name or knowledge ref, as S-0001#2")
 
 
 class AboutArguments(ToolArguments):
     """The arguments of about: the id of a work item or of a Feature, a term or a file."""
 
     id: str | list[str] = Field(
-        description="the id of a work item or of a Feature, the name of a term, "
-        "or the path of a file from the directory; a list of ids, with through true, gives the "
-        "lines of every path and term at once"
+        description="work item or Feature id, term name or file path; a list of ids, with "
+        "through true"
     )
     through: bool = Field(
-        default=False,
-        description="true to leave out the history of a file: its governing lines and terms, "
-        "with no touched_by",
+        default=False, description="true to leave out touched_by, the history of a file"
     )
 
 
@@ -56,23 +46,16 @@ class KnowledgeArguments(ToolArguments):
     """The arguments of knowledge: the options of fgraph knowledge, each one optional."""
 
     kind: Literal["finding", "decision", "deviation"] | None = Field(
-        default=None, description="the lines of one kind alone"
+        default=None, description="one kind alone"
     )
-    about: str | None = Field(default=None, description="the lines about one term alone")
-    search: str | None = Field(
-        default=None, description="the lines whose text holds this text, in any case"
-    )
-    live: bool = Field(
-        default=False, description="true for the live lines alone: those no later line supersedes"
-    )
+    about: str | None = Field(default=None, description="one term alone")
+    search: str | None = Field(default=None, description="lines holding this text, in any case")
+    live: bool = Field(default=False, description="true for lines no later line supersedes")
     unreached: bool = Field(
         default=False,
-        description="true for the live standing lines of finished items that govern no file "
-        "and are about no term",
+        description="true for live standing lines governing no file and about no term",
     )
-    mark: Literal["standing", "open"] | None = Field(
-        default=None, description="the lines of one mark alone: standing or open"
-    )
+    mark: Literal["standing", "open"] | None = Field(default=None, description="one mark alone")
 
 
 def _status(arguments: StatusArguments) -> list[str]:

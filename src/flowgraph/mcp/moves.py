@@ -13,8 +13,8 @@ from pydantic import Field
 
 from flowgraph.mcp.tools import Tool, ToolArguments
 
-ID = "the id of the work item or of its Task, as S-0001 or T-0001"
-AGENT = "the agent a work item is handed to, one word of at most 32 letters, digits and . _ : / -"
+ID = "item id, as S-0001 or T-0001"
+AGENT = "agent name, one word of 32 characters or fewer"
 
 
 class ItemArguments(ToolArguments):
@@ -28,10 +28,7 @@ class StartArguments(ToolArguments):
 
     id: str | None = Field(
         default=None,
-        description=(
-            "the id of the work item or of its Task, as S-0001 or T-0001; left out, the first"
-            " line of the Backlog that can start"
-        ),
+        description="item id; left out, the first Backlog item that can start",
     )
     agent: str | None = Field(default=None, description=AGENT)
 
@@ -45,31 +42,23 @@ class HandArguments(ItemArguments):
 class BlockArguments(ItemArguments):
     """The arguments of block: why the item waits and on whom."""
 
-    reason: str = Field(description="why the item cannot go on")
-    waiting_on: str = Field(description="who or what the item waits on")
+    reason: str = Field(description="why it cannot go on")
+    waiting_on: str = Field(description="who or what it waits on")
 
 
 class NoteArguments(ItemArguments):
     """The arguments of note: the kind of the note, its text and its options."""
 
-    kind: Literal["finding", "decision", "deviation", "progress"] = Field(
-        description="the kind of the note"
-    )
-    text: str = Field(description="the text of the note")
+    kind: Literal["finding", "decision", "deviation", "progress"]
+    text: str
     mark: Literal["standing", "open"] | None = Field(
         default=None,
-        description=(
-            "standing: the line holds until a later line supersedes it; open: not settled yet;"
-            " one of the two, none for a progress line"
-        ),
+        description="standing: holds until superseded; open: not settled; none for progress",
     )
-    about: list[str] = Field(default_factory=list, description="a term the line is about")
-    governs: list[str] = Field(default_factory=list, description="a file the line governs")
+    about: list[str] = Field(default_factory=list, description="a term it is about")
+    governs: list[str] = Field(default_factory=list, description="a file it governs")
     supersedes: list[str] = Field(
-        default_factory=list,
-        description=(
-            "an earlier line this one supersedes, by the ref fgraph knowledge lists, as S-0001#2"
-        ),
+        default_factory=list, description="a line it supersedes, by ref, as S-0001#2"
     )
 
 
@@ -77,10 +66,7 @@ class CommitArguments(ItemArguments):
     """The arguments of commit: the subject of the commit of the work of a Task."""
 
     message: str = Field(
-        description=(
-            "the subject of the commit, its type word included, as fix: name the gate; "
-            "the ids of the work item and of the Task are put at its end"
-        )
+        description="subject with its type word, as fix: name the gate; the ids are added"
     )
 
 
@@ -92,7 +78,7 @@ class CompleteArguments(ItemArguments):
     """The arguments of complete: the commit that holds the work."""
 
     commit: str | None = Field(
-        default=None, description="the commit that holds its work: needed with the development on"
+        default=None, description="the commit of its work; needed with the development on"
     )
 
 

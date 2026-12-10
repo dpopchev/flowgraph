@@ -16,8 +16,7 @@ from flowgraph.mcp.tools import Tool, ToolArguments
 # The arguments the command takes as a word and not as an option, one per kind.
 WORDS = ("title", "name")
 STATE = "the initial state"
-FREE = "free text, optional"
-ONCE = "; once per value"
+FREE = "free text"
 
 
 class _Item(ToolArguments):
@@ -30,26 +29,15 @@ class _Piece(_Item):
     """What a work item takes beside its parts: the free text and its relations."""
 
     description: str | None = Field(default=None, description=FREE)
-    parent: str | None = Field(
-        default=None, description="the Feature it is under; it stands alone without one"
-    )
+    parent: str | None = Field(default=None, description="the Feature it is under")
     realizes: str | None = Field(
-        default=None, description="the criterion of its Feature it realizes, by its place from 1"
+        default=None, description="the criterion of its Feature it realizes, from 1"
     )
-    complexity: str | None = Field(
-        default=None, description="low, medium or high, read by the one who hands it to an agent"
-    )
-    depends_on: list[str] = Field(
-        default_factory=list,
-        description="a work item it waits for, which must be completed before it starts" + ONCE,
-    )
-    filed_during: str | None = Field(
-        default=None, description="the work item it was found during; it does not change after"
-    )
-    amends: str | None = Field(
-        default=None, description="the completed work item whose landed behavior it changes"
-    )
-    about: list[str] = Field(default_factory=list, description="a term it is about" + ONCE)
+    complexity: str | None = Field(default=None, description="low, medium or high")
+    depends_on: list[str] = Field(default_factory=list, description="a work item it waits for")
+    filed_during: str | None = Field(default=None, description="the work item it was found during")
+    amends: str | None = Field(default=None, description="the completed work item it changes")
+    about: list[str] = Field(default_factory=list, description="a term it is about")
 
 
 class _Scenario(_Piece):
@@ -74,7 +62,7 @@ class BugArguments(_Piece):
     observed: str = Field(description="what happens")
     expected: str = Field(description="what we wish to see")
     steps: str = Field(description="the steps that reproduce it")
-    seen_on: str = Field(description="what it was seen on, as a version")
+    seen_on: str = Field(description="the version it was seen on")
 
 
 class SpikeArguments(_Piece):
@@ -87,10 +75,10 @@ class FeatureArguments(_Item):
     """The arguments of add_feature: its criteria, each what the user experiences."""
 
     criterion: list[str] = Field(
-        min_length=1, description="what the user experiences, once per criterion; at least one"
+        min_length=1, description="what the user experiences, one per criterion"
     )
     description: str | None = Field(default=None, description=FREE)
-    about: list[str] = Field(default_factory=list, description="a term it is about" + ONCE)
+    about: list[str] = Field(default_factory=list, description="a term it is about")
 
 
 class TaskArguments(_Item):
@@ -100,20 +88,18 @@ class TaskArguments(_Item):
     output: str = Field(description="the expected output")
     check: str | None = Field(
         default=None,
-        description="the command that checks the Task; needed with the development on, refused off",
+        description="the command that checks it; needed with the development on",
     )
     description: str | None = Field(default=None, description=FREE)
     guard: bool = Field(
-        default=False,
-        description="its check is meant to pass on its first run, "
-        "so fgraph complete asks no red of it",
+        default=False, description="its check passes on its first run; complete asks no red"
     )
 
 
 class TermArguments(ToolArguments):
     """The arguments of add_term: its name and what it means."""
 
-    name: str = Field(description="lowercase words joined by -; it is its id")
+    name: str = Field(description="lowercase words joined by -")
     means: str = Field(description="what the term means")
 
 

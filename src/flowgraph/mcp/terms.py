@@ -18,16 +18,15 @@ class RelateArguments(ToolArguments):
 
     first: str = Field(description="the term that is a kind or a part")
     kind: str = Field(description=f"the kind of relation: {' or '.join(KINDS)}")
-    second: str = Field(description="the term it is a kind of or part of")
-    remove: bool = Field(default=False, description="take the relation back; both terms stand")
+    second: str = Field(description="the term it is of")
+    remove: bool = Field(default=False, description="take the relation back")
 
 
 class TermsArguments(ToolArguments):
     """The arguments of terms: the names of the terms to list alone, every term for none."""
 
     names: list[str] = Field(
-        default_factory=list,
-        description="the names of the terms to list alone, once each; every term for none",
+        default_factory=list, description="the terms to list; every term for none"
     )
 
 

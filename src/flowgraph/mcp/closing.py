@@ -19,15 +19,15 @@ class LandArguments(ItemArguments):
 
     message: str | None = Field(
         default=None,
-        description="the message of the commit the landing makes: needed by merge-commit, squash",
+        description="the landing commit message; needed by merge-commit, squash",
     )
 
 
 class VerifyArguments(ItemArguments):
     """The arguments of verify: the answer of the closing and the text that backs it."""
 
-    answer: Literal["yes", "no"] = Field(description="yes when the criterion holds, else no")
-    text: str = Field(description="what the run of its criterion printed")
+    answer: Literal["yes", "no"] = Field(description="yes when the criterion holds")
+    text: str = Field(description="what its criterion printed")
 
 
 def _land(given: LandArguments) -> list[str]:

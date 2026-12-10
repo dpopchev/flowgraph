@@ -11,12 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
-
-DIRECTORY = (
-    "the directory fgraph runs in, as a shell would run it there: "
-    "the checkout of main or the worktree of a work item"
-)
+from pydantic import BaseModel, ConfigDict, ValidationError
 
 # The refusal of the arguments of a call: the tool, the first field refused and pydantic's message.
 REFUSED_ARGUMENTS = "the arguments of {tool} are refused: {field}: {message}"
@@ -31,7 +26,7 @@ class ToolArguments(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    directory: str = Field(description=DIRECTORY)
+    directory: str
 
 
 @dataclass(frozen=True)

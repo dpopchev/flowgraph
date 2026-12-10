@@ -12,7 +12,7 @@ from flowgraph.mcp.tools import Tool
 
 ID = "the id of the work item, of the Feature or of the Task"
 NONE = "; none takes them away"
-ONCE = ", once per value, in place of its own"
+ONCE = ", replacing its own"
 
 
 class AmendArguments(ItemArguments):
@@ -21,13 +21,8 @@ class AmendArguments(ItemArguments):
     title: str | None = Field(default=None, description="what is true once it is completed")
     description: str | None = Field(default=None, description="free text; a blank one clears it")
     output: str | None = Field(default=None, description="the expected output, of a Task")
-    check: str | None = Field(
-        default=None,
-        description="the command that checks it, of a Task; refused with the development off",
-    )
-    complexity: str | None = Field(
-        default=None, description="low, medium or high, in Backlog alone"
-    )
+    check: str | None = Field(default=None, description="the command that checks it, of a Task")
+    complexity: str | None = Field(default=None, description="low, medium or high, in Backlog")
     criterion: list[str] = Field(
         default_factory=list,
         description="what the user experiences, of a Feature" + ONCE,
@@ -38,28 +33,19 @@ class AmendArguments(ItemArguments):
     observed: str | None = Field(default=None, description="what happens, of a Bug")
     expected: str | None = Field(default=None, description="what we wish to see, of a Bug")
     steps: str | None = Field(default=None, description="the steps that reproduce it, of a Bug")
-    seen_on: str | None = Field(
-        default=None, description="what it was seen on, of a Bug; with steps for one filed before"
-    )
+    seen_on: str | None = Field(default=None, description="the version it was seen on, of a Bug")
     hypothesis: str | None = Field(default=None, description="the question, of a Spike")
-    parent: str | None = Field(
-        default=None, description="the Feature to put it under, or none to stand alone"
-    )
+    parent: str | None = Field(default=None, description="the Feature to put it under, or none")
     realizes: str | None = Field(default=None, description="the criterion it realizes: N or none")
     depends_on: list[str] = Field(
         default_factory=list, description="a work item it waits for" + ONCE + NONE
     )
     about: list[str] = Field(default_factory=list, description="a term it is about" + ONCE + NONE)
-    means: str | None = Field(
-        default=None, description="the new meaning of a term, in place; the term alone"
-    )
-    name: str | None = Field(
-        default=None, description="the new name of a term, everything about it following"
-    )
+    means: str | None = Field(default=None, description="the new meaning of a term")
+    name: str | None = Field(default=None, description="the new name of a term")
     deviation: str | None = Field(
         default=None,
-        description="the change to what a started item was agreed to do; needed to amend one"
-        " once started, kept on it as a line",
+        description="the change to what a started item was agreed to do; needed once started",
     )
 
 
@@ -67,16 +53,13 @@ class RemoveArguments(ItemArguments):
     """The arguments of remove: why the item is removed and what supersedes it."""
 
     reason: str | None = Field(default=None, description="why it is removed")
-    superseded_by: str | None = Field(
-        default=None,
-        description="the work item that supersedes it, in place of the reason or beside it",
-    )
+    superseded_by: str | None = Field(default=None, description="the work item that supersedes it")
 
 
 class ReorderArguments(ItemArguments):
     """The arguments of reorder: the item of the Backlog the first goes before."""
 
-    before: str = Field(description="the id of the work item or of the Feature to go before")
+    before: str = Field(description="the id it goes before")
 
 
 def _options(given: ItemArguments) -> list[str]:

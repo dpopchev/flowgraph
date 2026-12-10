@@ -24,12 +24,13 @@ then = "Both Upkeeps are added, and fgraph show prints the rules of the first an
 
 [[tasks]]
 id = "T-1460"
-state = "backlog"
+state = "started"
 title = "Take --rule and --case in fgraph add upkeep -> an Upkeep stated in rules or in cases is added, and two of --then, --rule and --case are refused"
 description = "It changes src/flowgraph/upkeep/model.py (UPKEEP takes Scenario, Rules and Cases), src/flowgraph/parser/add.py (the Upkeep's Then, near lines 49-55, an exclusive group of --then, --rule and --case typed case_split), src/flowgraph/parser/stated.py (criterion_added builds rules and cases for an upkeep), tests/criterion/test_rules.py and tests/criterion/test_cases.py (test_an_upkeep_refuses_rules and test_an_upkeep_refuses_cases become tests that it takes them; the sample failed these two, 8630 passed) and tests/functional/test_add_upkeep_forms.py (new; argparse refusals read with capsys as tests/parser/test_add_story_rules.py does). The views, show, file, land and verify paths match on the form and need no change. From the draft of haiku-s0253 at 93782cc2, sample patch at /tmp/claude-1000/s/830885225312/scratchpad/S-0253-sample.patch; the first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_add_upkeep_forms.py && uv run pytest -q -p no:cacheprovider tests/parser tests/upkeep tests/functional/test_add_upkeep.py tests/criterion && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines'"
 expected_output = "fgraph add upkeep T --given G --when W --rule R1 --rule R2 prints added U-nnnn and exits 0, and the same with two --case INPUT=>OUTPUT; fgraph show of each prints the same lines after its heading as a Story of the same criterion; one --rule, --then with --rule, or no form exits 2 with its refusal line; the usage reads (--then STATE | --rule RULE | --case INPUT=>OUTPUT)"
 created = 2026-12-10 20:37:22+00:00
+started = 2026-12-10 20:38:27+00:00
 
 [[tasks]]
 id = "T-1461"

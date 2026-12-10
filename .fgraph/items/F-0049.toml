@@ -1,6 +1,6 @@
 id = "F-0049"
 state = "backlog"
-title = "Raise the forms the Then of a Story or an Upkeep is stated in from one to three"
+title = "Raise the kinds of work item whose criterion is stated in more than one form from none to four"
 description = "From the request of the developer of 2026-12-10: a work item takes alternative formulations, each a typed form that fgraph refuses when malformed. A Story or an Upkeep states its Then as one state, as a rule checklist or as an input-output table; every form keeps one Given and one When, rules and cases take the place of the Then alone. A Spike states its hypothesis as a yes or no question or as a comparison of options on measures, answered by one of its options. A Bug says how it is reproduced by its steps or by the id of a failing test. Exactly one form is given per work item; the spelling of the options is settled at the draft of each Story. The item file keys of the new forms are distinct from those of the old, since the file model tells the forms apart by their key sets (src/flowgraph/held/file.py:40-46 and :93, read by sonnet-criterionforms). Until its Story lands, a command that does not yet read a new form prints [WARN] not implemented yet: WHAT and exits 0. fgraph verify stays one yes or no per work item. Not in this Feature: a check of the wording of a title or a description, which stays a rule of ~/.claude."
 about = [
     "criterion",

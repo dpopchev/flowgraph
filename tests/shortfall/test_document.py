@@ -7,6 +7,7 @@ import pytest
 
 from flowgraph.graph import FormatError
 from flowgraph.parser.refusals import REFUSED
+from flowgraph.shortfall.docs import Doc
 from flowgraph.shortfall.document import (
     READERS,
     ShortfallFormatError,
@@ -25,15 +26,21 @@ def holds_none(path: str) -> bool:
     return False
 
 
+def no_docs() -> list[Doc]:
+    """A listing of no docs; no reader faked here asks it."""
+    return []
+
+
 def test_the_json_holds_every_kind_of_the_registry_with_its_findings(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     found = [Finding("S-0001", "backlog", "a title")]
-    monkeypatch.setitem(READERS, Kind.ITEM_ABOUT_NO_TERM, lambda store, exists: found)
-    monkeypatch.setitem(READERS, Kind.TERM_NOTHING_IS_ABOUT, lambda store, exists: [])
-    monkeypatch.setitem(READERS, Kind.STANDING_LINE_BARE, lambda store, exists: [])
-    monkeypatch.setitem(READERS, Kind.STANDING_LINE_PATH_GONE, lambda store, exists: [])
-    assert json.loads(shortfall_output("json", STORE, holds_none)) == {
+    monkeypatch.setitem(READERS, Kind.ITEM_ABOUT_NO_TERM, lambda store, exists, listing: found)
+    monkeypatch.setitem(READERS, Kind.TERM_NOTHING_IS_ABOUT, lambda store, exists, listing: [])
+    monkeypatch.setitem(READERS, Kind.STANDING_LINE_BARE, lambda store, exists, listing: [])
+    monkeypatch.setitem(READERS, Kind.STANDING_LINE_PATH_GONE, lambda store, exists, listing: [])
+    monkeypatch.setitem(READERS, Kind.DOC_NO_STANDING_LINE, lambda store, exists, listing: [])
+    assert json.loads(shortfall_output("json", STORE, holds_none, no_docs)) == {
         "kinds": [
             {
                 "kind": "item-about-no-term",
@@ -42,6 +49,7 @@ def test_the_json_holds_every_kind_of_the_registry_with_its_findings(
             {"kind": "term-nothing-is-about", "found": []},
             {"kind": "standing-line-no-file-no-term", "found": []},
             {"kind": "standing-line-path-gone", "found": []},
+            {"kind": "doc-no-standing-line", "found": []},
         ]
     }
 
@@ -49,19 +57,20 @@ def test_the_json_holds_every_kind_of_the_registry_with_its_findings(
 def test_the_text_lists_a_kind_found_nothing_with_the_count_0(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setitem(READERS, Kind.ITEM_ABOUT_NO_TERM, lambda store, exists: [])
-    monkeypatch.setitem(READERS, Kind.TERM_NOTHING_IS_ABOUT, lambda store, exists: [])
-    monkeypatch.setitem(READERS, Kind.STANDING_LINE_BARE, lambda store, exists: [])
-    monkeypatch.setitem(READERS, Kind.STANDING_LINE_PATH_GONE, lambda store, exists: [])
-    assert shortfall_output("text", STORE, holds_none) == (
+    monkeypatch.setitem(READERS, Kind.ITEM_ABOUT_NO_TERM, lambda store, exists, listing: [])
+    monkeypatch.setitem(READERS, Kind.TERM_NOTHING_IS_ABOUT, lambda store, exists, listing: [])
+    monkeypatch.setitem(READERS, Kind.STANDING_LINE_BARE, lambda store, exists, listing: [])
+    monkeypatch.setitem(READERS, Kind.STANDING_LINE_PATH_GONE, lambda store, exists, listing: [])
+    monkeypatch.setitem(READERS, Kind.DOC_NO_STANDING_LINE, lambda store, exists, listing: [])
+    assert shortfall_output("text", STORE, holds_none, no_docs) == (
         "item-about-no-term (0)\nterm-nothing-is-about (0)\nstanding-line-no-file-no-term (0)\n"
-        "standing-line-path-gone (0)\n"
+        "standing-line-path-gone (0)\ndoc-no-standing-line (0)\n"
     )
 
 
 def test_a_format_that_is_none_is_refused_naming_the_word_and_the_two_formats() -> None:
     with pytest.raises(ShortfallFormatError, match="'xml' is not text or json"):
-        shortfall_output("xml", STORE, holds_none)
+        shortfall_output("xml", STORE, holds_none, no_docs)
 
 
 def test_a_format_refusal_is_listed_in_refusals_of_its_own() -> None:

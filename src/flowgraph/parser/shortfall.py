@@ -12,11 +12,13 @@ def shortfall_command(commands: Commands) -> argparse.ArgumentParser:
         commands,
         "shortfall",
         "list where the record falls short of its vocabulary, by kind: item-about-no-term, "
-        "term-nothing-is-about, standing-line-no-file-no-term, standing-line-path-gone",
+        "term-nothing-is-about, standing-line-no-file-no-term, standing-line-path-gone, "
+        "doc-no-standing-line",
     )
     shortfall.description = (
         "List where the record falls short of its vocabulary, by kind: item-about-no-term, "
-        "term-nothing-is-about, standing-line-no-file-no-term or standing-line-path-gone."
+        "term-nothing-is-about, standing-line-no-file-no-term, standing-line-path-gone or "
+        "doc-no-standing-line."
     )
     shortfall.formatter_class = WholeWordsFormatter
     shortfall.add_argument(

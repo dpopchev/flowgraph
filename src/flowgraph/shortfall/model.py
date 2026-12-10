@@ -11,6 +11,7 @@ class Kind(StrEnum):
     TERM_NOTHING_IS_ABOUT = "term-nothing-is-about"
     STANDING_LINE_BARE = "standing-line-no-file-no-term"
     STANDING_LINE_PATH_GONE = "standing-line-path-gone"
+    DOC_NO_STANDING_LINE = "doc-no-standing-line"
 
 
 @dataclass(frozen=True)

@@ -40,3 +40,12 @@ about = [
 governs = [
     "src/flowgraph/development/overlap.py",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "From the draft of drafter sonnet-b0129 on 2026-12-10: the start-overlap check reads the files of a Task from the words of its text, with no list of the repository's files, so a word with a slash and no extension (and/or, input/output) named by two started Tasks refuses a start, and a file with neither a slash nor an extension (Makefile) named by both is not seen. Filed as a Bug only if it is met in a real start."
+noted = 2026-12-10 00:07:37+00:00
+mark = "open"
+about = [
+    "worktree",
+]

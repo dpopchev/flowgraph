@@ -59,7 +59,7 @@ commit = "dfa09b90a411741134d8884cdefa9b4ef4047347"
 id = "T-1403"
 state = "blocked"
 title = "Raise the questions make bench times to include term -> about t01 --through timed and held to the bound"
-description = "A guard, as T-1398: development.test_paths is tests/ and every file it changes but mk/python.mk is under it, so its check passes at the parent once those files are carried. After T-1398 of S-0265, which makes graph the fourth question. It changes tests/bench/synthetic.py, tests/bench/questions.py (NAMES, the tuple asked, the docstrings that count the questions), tests/bench/test_synthetic.py (test_the_questions_ask_the_three_edges, the count), tests/bench/test_graph_question.py (its four names become five), tests/bench/test_questions.py if it pins the count, and mk/python.mk (the comments that count the questions; BENCH_MEDIAN_MAX_MS 3393 kept unless the median printed is above it). From the draft of sonnet-s0266: the check exited 1 on main; make bench not run."
+description = "A guard, as T-1398: development.test_paths is tests/ and every file it changes but mk/python.mk is under it, so its check passes at the parent once those files are carried. After T-1398 of S-0265, which makes graph the fourth question. It changes tests/bench/synthetic.py (the term field; and the terms of the synthetic record renamed term01..term20 in _save_terms and the names of _line_of, so the argv is (\"about\", \"term01\", \"--through\"): where the expected output says t01, read term01), tests/bench/questions.py (NAMES, the tuple asked, the docstrings that count the questions), tests/bench/test_synthetic.py (test_the_questions_ask_the_three_edges, the count), tests/bench/test_graph_question.py (its four names become five), tests/bench/test_questions.py if it pins the count, and mk/python.mk (the comments that count the questions; BENCH_MEDIAN_MAX_MS 3393 kept unless the median printed is above it). From the draft of sonnet-s0266: the check exited 1 on main; make bench not run."
 check = "bash -c 'uv run python -m tests.bench.questions --files 50 --times 1 --bound-ms 600000 | grep -q \"^term \"'"
 guard = true
 expected_output = "Questions of tests/bench/synthetic.py has a field term with argv (\"about\", \"t01\", \"--through\") (t01 heads the part-of chain of depth 20, the worst case of the walk), NAMES of tests/bench/questions.py lists \"term\" in step, and make bench, run by hand, prints a term median line and exits 0 within BENCH_MEDIAN_MAX_MS of mk/python.mk"
@@ -102,3 +102,8 @@ about = [
 kind = "deviation"
 text = "T-1401 names src/flowgraph/about/through.py too, added by the coordinator on 2026-12-10 under F-0050#4 after lane sonnet-s0266 blocked it: the term branch of through_item, written by T-1400, passes the rows of the store to term_rules so the work items can be read. The check and the expected output are unchanged."
 noted = 2026-12-10 10:10:23+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "On the word of the developer of 2026-12-10 (remove): the synthetic terms t01..t20 read as Task ids (fgraph add term t01 is refused, and fgraph about t01 --through reads T-0001), so tests/bench/synthetic.py names them term01..term20 and the argv asks term01; fgraph refuses to amend the output of a blocked Task, so the description says it. The check and the files are unchanged; T-1425 is removed."
+noted = 2026-12-10 10:23:54+00:00

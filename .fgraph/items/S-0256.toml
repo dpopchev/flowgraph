@@ -1,5 +1,5 @@
 id = "S-0256"
-state = "backlog"
+state = "started"
 title = "Raise the forms of a Then whose no at fgraph verify files a Bug with its expected from one state to rules and cases too"
 description = "Extends S-0249#3, which takes the expected of the Bug from the Then and its steps from the When. The Bug is built at src/flowgraph/work_item/verify.py:62-87 (read by sonnet-criterionforms). fgraph verify stays one yes or no per work item. How several rules or cases are written into the one text of expected is settled at the draft."
 parent = "F-0049"
@@ -12,6 +12,7 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-10 07:52:48+00:00
+started = 2026-12-10 20:51:32+00:00
 depends_on = [
     "S-0252",
 ]

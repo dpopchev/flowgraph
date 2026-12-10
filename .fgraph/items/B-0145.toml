@@ -1,0 +1,17 @@
+id = "B-0145"
+state = "backlog"
+title = "Cut the live lines about a term that fgraph about TERM --through lists and fgraph about TERM OTHER --through leaves out from every unmarked one to none"
+description = "Seen by drafter haiku-q0011 on 2026-12-10 in a throwaway record; not reproduced by the coordinator. The read of several ids keeps the lines marked standing alone (src/flowgraph/about/several.py:100-103), while the read of one term (src/flowgraph/about/through.py, src/flowgraph/about/term.py, S-0266) keeps every live line. Which of the two is right, standing alone under Governed by (B-0115#2 rules that for a file) or every live line, is left to its draft; Q-0011 settles the direction of the walk, not this filter."
+about = [
+    "term",
+    "knowledge-line",
+]
+complexity = "low"
+created = 2026-12-10 16:11:18+00:00
+filed_during = "Q-0011"
+
+[criterion]
+observed = "fgraph about lane --through lists S-0001#1, the unmarked decision about lane, and exits 0; fgraph about lane gate --through leaves S-0001#1 out and exits 0"
+expected = "fgraph about lane --through and fgraph about lane gate --through list the same lines about lane: both list S-0001#1, or neither does"
+steps = "git init r\ncd r\nfgraph init\nfgraph add term lane --means \"a line of work\"\nfgraph add term gate --means \"a check before a landing\"\nfgraph add story A --given g --when w --then t --complexity low --about lane\nfgraph note S-0001 --decision \"Lane lines open.\" --about lane\nfgraph about lane --through\nfgraph about lane gate --through"
+seen_on = "fgraph 0.48.0 (main at a7982c2d)"

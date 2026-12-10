@@ -19,7 +19,7 @@ class BriefArguments(ToolArguments):
     id: str = Field(description="work item id, as S-0001")
     not_named: bool = Field(
         default=False,
-        description="true for the changed files its started Task does not name, not the brief",
+        description="true for the changed files its Task does not name, not the brief",
     )
 
 
@@ -102,22 +102,21 @@ def _shortfall(_: ToolArguments) -> list[str]:
 STATUS = Tool(
     "status",
     "List the record by bucket, each with its count and first items, no Tasks; "
-    "with backlog true, the whole Backlog; from a worktree, that of main",
+    "with backlog true, the whole Backlog; from a worktree, main's",
     StatusArguments,
     _status,
 )
 
 BRIEF = Tool(
     "brief",
-    "Print the brief of a work item; with not_named true, the changed files its started Task "
-    "does not name",
+    "Print the brief of a work item; with not_named true, the changed files its Task does not name",
     BriefArguments,
     _brief,
 )
 
 SHOW = Tool(
     "show",
-    "Print a work item, a Feature, a term or one knowledge line by its ref",
+    "Print a work item, a Feature, a term or a knowledge line by its ref",
     ShowArguments,
     _show,
 )
@@ -149,7 +148,7 @@ CONTEXT = Tool(
 SHORTFALL = Tool(
     "shortfall",
     "List shortfall by kind: item-about-no-term, term-nothing-is-about, "
-    "standing-line-no-file-no-term, standing-line-path-gone",
+    "standing-line-no-file-no-term, standing-line-path-gone, doc-no-standing-line",
     ToolArguments,
     _shortfall,
 )

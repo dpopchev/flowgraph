@@ -16,8 +16,10 @@ CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 WIDGET = ["add", "term", "widget", "--means", "a part that holds"]
 STORY = ["add", "story", "the title", *CRITERION]
 TERM_HEADING = "term-nothing-is-about"
-# The kinds of S-0245 and S-0246 end the output, after the term kind.
-LAST_KIND = "standing-line-no-file-no-term (0)\nstanding-line-path-gone (0)\n"
+# The kinds after the term kind end the output: those of S-0245, S-0246 and S-0267.
+LAST_KIND = (
+    "standing-line-no-file-no-term (0)\nstanding-line-path-gone (0)\ndoc-no-standing-line (0)\n"
+)
 
 
 def tree_bytes(root: Path) -> dict[str, bytes]:

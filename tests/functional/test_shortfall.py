@@ -47,7 +47,8 @@ class TestARecordWithItemsAboutNoTermInSeveralBuckets:
             "  in-progress (1)\n    S-0002  the second done\n"
             "term-nothing-is-about (0)\n"
             "standing-line-no-file-no-term (0)\n"
-            "standing-line-path-gone (0)\n",
+            "standing-line-path-gone (0)\n"
+            "doc-no-standing-line (0)\n",
         )
 
     def test_shortfall_writes_nothing(self, record: Path) -> None:
@@ -64,4 +65,5 @@ class TestARecordWithNoItemAboutNoTerm:
         assert listed.out == (
             "item-about-no-term (0)\nterm-nothing-is-about (0)\nstanding-line-no-file-no-term (0)\n"
             "standing-line-path-gone (0)\n"
+            "doc-no-standing-line (0)\n"
         )

@@ -33,3 +33,14 @@ description = "It changes docs/reference.md alone. From the draft of haiku-s0270
 check = "bash -c 'grep -q \"starts with its check already passing\" docs/reference.md'"
 expected_output = "docs/reference.md shows the warning fgraph start prints for a Task whose check already passes, beside the start of a Task (the Commands section near line 722 and the example near line 2221), its words those the first Task prints"
 created = 2026-12-10 16:34:12+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The warning of S-0270 can disagree with fgraph complete, and costs one more run of the check at each start of a Task. Why: the start runs the check against the tests of the worktree before any work, while complete proves red with the files under development.test_paths of the completing commit (src/flowgraph/development/task_red.py), so a commit that edits the tests can make complete accept what start warned of, or refuse what it did not; the Then says \"will refuse it unless it is a guard\", exact only for a commit that changes no test file, and the warning states that condition. A check that is the whole suite adds about 224 s to a start (measured by haiku-s0270). Not taken: a skip for long checks; rewriting the Then. From the draft of haiku-s0270 of 2026-12-10, taken by the coordinator as a routine call under the word of the developer of that day (standalone), open to the developer."
+noted = 2026-12-10 16:34:15+00:00
+mark = "open"
+about = [
+    "task",
+    "guard",
+    "check",
+]

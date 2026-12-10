@@ -21,12 +21,13 @@ then = "fgraph knowledge lists the decision with a ref of the Spike, the term an
 
 [[tasks]]
 id = "T-1408"
-state = "backlog"
+state = "started"
 title = "Skip the read-time decision entry of fgraph knowledge for a Spike that holds its decision line -> no decision listed twice"
 description = "It changes src/flowgraph/across/knowledge_list.py (decision_entries, the guard on kind_name(DECISION)) and tests/across/test_decision_entries.py (a new case test_a_spike_holding_its_decision_line_keeps_no_entry_for_the_line; the old case unchanged). Decided by the coordinator on 2026-12-10 from the draft of drafter sonnet-s0262 at 4c41519f: the decisions of Spikes completed before S-0262 are not backfilled and keep the read-time entry with no ref, since a read-time ref ITEM#(n+1) would shift once the item is noted again. The check exited 5 (no test selected) on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider -n0 tests/across/test_decision_entries.py -k keeps_no_entry_for_the_line'"
 expected_output = "decision_entries(detail, completed) of src/flowgraph/across/knowledge_list.py returns [] when detail.knowledge holds a line of kind decision noted at completed, and still returns the entry, unchanged in shape (\"... (answer X)\"), for a Spike with no such line"
 created = 2026-12-10 09:11:33+00:00
+started = 2026-12-10 10:51:38+00:00
 
 [[tasks]]
 id = "T-1409"

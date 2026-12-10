@@ -19,6 +19,11 @@ depends_on = [
     "S-0248",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0249 on 2026-12-10 on main at a150ac0e (installed fgraph rebuilt by the landing), in a throwaway record built by hand in trunk mode: S-0001 (When \"the user runs w\", Then t) with one Task, completed at 991719583b77 and not verified. fgraph verify S-0001 --no \"what was seen\" exits 0, \"verified S-0001 no\", \"added B-0001 amending S-0001\"; fgraph show B-0001 prints \"amends S-0001\", \"observed what was seen\", \"expected t\", \"steps the user runs w\", \"seen on 991719583b772bcbbcadb0129dcd70e06ef82a1d\", the commit S-0001 was completed at as the record holds it (S-0249#3; trunk mode records the full sha, a landing its short one). A first run on a record from fgraph seed was refused \"S-0001 is verified already\", since seed verifies its Stories; not a fault of S-0249."
+on = 2026-12-10 00:08:43+00:00
+
 [criterion]
 given = "a Story landed on main, its When W"
 when = "fgraph verify S-0001 --no \"what was seen\", then fgraph show of the Bug it files"

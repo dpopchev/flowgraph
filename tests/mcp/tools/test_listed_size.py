@@ -10,7 +10,7 @@ from flowgraph.mcp.tools import tool_listed
 
 pytestmark = pytest.mark.view
 
-CEILING = 18649  # 18384 of U-0094 and the 265 characters of the entry of shortfall, S-0230
+CEILING = 18649  # 18384 of U-0094 and the 289 characters of the entry of shortfall, S-0230
 
 
 def test_the_compact_tools_array_is_within_its_ceiling() -> None:

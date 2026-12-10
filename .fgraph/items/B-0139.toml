@@ -15,6 +15,11 @@ progress = [
 ]
 filed_during = "S-0233"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0139 on 2026-12-10 on main at 1aed371c (installed fgraph rebuilt by the landing), on the record of flowgraph: time uv run fgraph about src/flowgraph/about/view.py --format json in the checkout, exit 0, real 2.263 s (user 1.921, sys 0.397); in a clone at cf91b1f3, the parent of 1aed371c, exit 0, real 18.321 s (user 8.688, sys 10.374, the first run there also building its .venv); the touched_by lists of the two answers are equal. The 100 s of the observed was not reproduced on this machine (B-0139#1); under 10 s holds."
+on = 2026-12-10 01:09:32+00:00
+
 [criterion]
 observed = "fgraph about of a file of src/ takes over 100 seconds on the record of flowgraph (270 completed work items): file_links of src/flowgraph/about/file.py runs one git read, changed_files, for each commit of each completed work item and Task"
 expected = "fgraph about PATH answers in under 10 seconds on that record, listing the same touched_by"

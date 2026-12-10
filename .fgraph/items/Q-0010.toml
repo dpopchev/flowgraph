@@ -16,12 +16,13 @@ hypothesis = "If the modules of a repository are named after the terms of its re
 
 [[tasks]]
 id = "T-1427"
-state = "backlog"
+state = "started"
 title = "Write the progress note of Q-0010 with its proposed answer, decision and probe run -> the note kept on the Spike"
 description = "It changes .fgraph/items/Q-0010.toml alone, through fgraph note Q-0010 --progress in the worktree; the Task is completed at the commit of that note. The probe is a scratch script under local/scratch/q0010/ (ignored by .gitignore, so untracked; its run is copied into the note): it reads the terms from uv run fgraph terms and the modules from src/flowgraph/ (top-level .py files, each package, and package/name submodules; __init__.py and __pycache__ skipped), matches by normalised name (lowercase, hyphen to underscore, a trailing plural s dropped, a two-word term joined, a subpackage as the module of its term), and prints the two lists and both counts. From the draft of drafter sonnet-q0010 of 2026-12-10 at b6e9b7b0: 42 terms and 311 module paths, about 14 exact matches by a rough count not to be quoted; the check exited 1 on main. No file of Q-0011 is shared."
 check = "bash -c 'uv run fgraph show Q-0010 | grep -q \"Proposed answer: \" && uv run fgraph show Q-0010 | grep -q \"terms matched\"'"
 expected_output = "A note of kind progress on Q-0010, written in the worktree of the Spike, that opens with \"Proposed answer: yes\" or \"Proposed answer: no\" and holds: the commit of main the probe ran on; the count of terms and of modules matched on the record of flowgraph (\"terms matched\"), with the terms no module is named after and the modules named after no term; how a name is matched (a term of two words, a plural, a subpackage against a module); how many terms match only by another word, and whether a term holds such words, written when it is added; where fgraph would read the modules of a repository from, language-neutral, marked as a proposal; what fgraph shortfall would list; the Stories it files, or none; the probe command and its output"
 created = 2026-12-10 12:45:21+00:00
+started = 2026-12-10 12:45:52+00:00
 
 [[knowledge]]
 kind = "finding"

@@ -2691,6 +2691,16 @@ fgraph show S-0001
 # ...
 ```
 
+A no on a Story stated in rules (`--rule`) keeps the answer no and files no
+Bug, until S-0255 says how that Bug states the rules; it prints a warning after
+the answer and exits 0:
+
+```sh
+fgraph verify S-0002 --no "status listed no reason"
+# verified S-0002 no
+# [WARN] not implemented yet: the Bug a no at fgraph verify files for a Then stated in rules
+```
+
 A started Task that cannot go on is blocked, with the reason and who or what
 it waits on. It stays in InProgress and `fgraph show` lists it as blocked:
 
@@ -2830,7 +2840,10 @@ The second line names the When and the Then of the criterion of the Story, to
 run on `main` at the commit named above it; `fgraph verify S-0001 --yes` or
 `fgraph verify S-0001 --no` keeps the answer. A Bug prints its expected alone,
 as `run: <expected>`; a Spike lands with its answer and prints no such line; a
-part written over several lines is printed on one.
+part written over several lines is printed on one. A Story stated in rules
+prints, until S-0256, the warning
+`[WARN] not implemented yet: the run line of a Then stated in rules` in place
+of its run line, and the land exits 0.
 
 It merges the branch `wi/S-0001-*` into `main` as one merge commit under
 that message, completes the Story at that commit, commits the record as

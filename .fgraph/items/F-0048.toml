@@ -64,3 +64,11 @@ noted = 2026-12-10 05:38:36+00:00
 kind = "deviation"
 text = "On 2026-12-10 the coordinator amended the descriptions of T-1380 (S-0245, started) and T-1381 (S-0246, Backlog). T-1380 now also names tests/functional/test_shortfall_terms.py and tests/mcp/reads/test_shortfall_tool.py. T-1381 now also names tests/functional/test_shortfall_terms.py, tests/functional/test_shortfall_lines.py, tests/shortfall/test_lines.py and tests/mcp/reads/test_shortfall_tool.py. These are the tests of earlier Stories, changed only where one pins the whole output, its tail or a count of kinds. Lane haiku-s0245 found 7 tests of test_shortfall_terms.py failing once a third kind is added; F-0048#3 foresaw this. No check, expected output or criterion is changed."
 noted = 2026-12-10 05:56:24+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Settles F-0048#3, on the word of the developer at the close of F-0048 on 2026-12-10 (\"close\"). The three Stories landed and were verified: S-0244 at 28831cdf, S-0245 at a7a04553 and S-0246 at 8d968eb6. Each Task's tests were fixed once the real S-0230 was in place. T-1382 also named src/flowgraph/shortfall/items.py (the optional bucket of Finding). T-1380 and T-1381 also named the earlier tests that pin the end of the output (Deviations on F-0048). Finding carries a line's ref and a gone path as its subject and title, and a term with no bucket as bucket null. S-0230#2 is kept open, by the same word."
+noted = 2026-12-10 06:23:10+00:00
+supersedes = [
+    "F-0048#3",
+]

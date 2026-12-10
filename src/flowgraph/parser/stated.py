@@ -2,7 +2,10 @@
 a complete or a land, and the deviation of an amend."""
 
 import argparse
+from pathlib import Path
 
+from flowgraph.across.knowledge_governed import governs_asked
+from flowgraph.across.term_about import about_asked
 from flowgraph.criterion import (
     Decision,
     OpenCriterion,
@@ -11,8 +14,10 @@ from flowgraph.criterion import (
     make_reproduced,
     make_scenario,
 )
+from flowgraph.development.commit import OpenGit
 from flowgraph.knowledge import DEVIATION, KnowledgeLine, make_knowledge_line
 from flowgraph.record import Now
+from flowgraph.store.store import Store
 
 
 def criterion_added(args: argparse.Namespace) -> OpenCriterion:
@@ -29,12 +34,18 @@ def criterion_added(args: argparse.Namespace) -> OpenCriterion:
             return make_scenario(args.given, args.when, args.then)
 
 
-def decision_given(args: argparse.Namespace) -> Decision | None:
+def decision_given(
+    args: argparse.Namespace, store: Store, directory: Path, open_git: OpenGit
+) -> Decision | None:
     """The decision the arguments of a complete or a land give, none when they give none.
 
-    Raises DecisionError when an answer is given without its decision.
+    Its terms are those of --about, each a term of the record, its files those of --governs, as
+    fgraph note reads them. Raises DecisionError when an answer, a term or a file is given
+    without its decision, and TermError for a term the record does not hold.
     """
-    return make_decision(args.decision, args.answer)
+    about = about_asked(args.about, store) or ()
+    governs = governs_asked(args.governs, directory, open_git)
+    return make_decision(args.decision, args.answer, about, governs)
 
 
 def deviation_given(args: argparse.Namespace, now: Now) -> KnowledgeLine | None:

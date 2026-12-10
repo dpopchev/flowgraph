@@ -5,6 +5,7 @@ the write says with the message of its commit; each raises the refusal of the mo
 """
 
 from dataclasses import replace
+from datetime import datetime
 from typing import assert_never
 
 from flowgraph import work_item
@@ -16,11 +17,14 @@ from flowgraph.criterion import (
     DecisionError,
     Evidence,
     NoCommit,
+    NoReply,
     make_commit,
+    said,
 )
 from flowgraph.item.commands import MESSAGE, ToBranch, Written
 from flowgraph.item.happened import WorkItemCompleted
 from flowgraph.item.id import parse_item_id
+from flowgraph.knowledge import DECISION, STANDING, KnowledgeLine, make_knowledge_line
 from flowgraph.record import DEVELOPMENT_ENABLED, Config, Now
 from flowgraph.store.store import KINDS, Store
 from flowgraph.task import TaskId, task_id_text
@@ -174,6 +178,18 @@ def _completed(named: str, evidence: Evidence) -> Written:
     return Written(f"completed {named}{at}\n", MESSAGE.format(f"complete {named}"))
 
 
+def _decision_line(decision: Decision, when: datetime) -> KnowledgeLine:
+    """The standing line of the decision of a Spike, its answer in its text, noted at when.
+
+    Raises EmptyPartError naming the decision when it is blank.
+    """
+    spoken = said("decision", decision.text)
+    text = (
+        spoken if isinstance(decision.answer, NoReply) else f"{spoken} (answer {decision.answer})"
+    )
+    return make_knowledge_line(DECISION, text, when, decision.about, decision.governs, STANDING)
+
+
 def complete_item(
     item: str,
     sha: str | None,
@@ -198,7 +214,9 @@ def complete_item(
             text = work_item_id_text(item_id)
             evidence = _evidence_given(text, sha, config)
             held = store.load_work_item(item_id)
-            done = work_item.completed_work_item(held, now(), evidence, decision)
+            when = now()
+            line = None if decision is None else _decision_line(decision, when)
+            done = work_item.completed_work_item(held, when, evidence, decision, line=line)
             store.save_work_item(done)
             return replace(_completed(text, evidence), happened=(WorkItemCompleted(done),))
         case TaskId() as task_id:

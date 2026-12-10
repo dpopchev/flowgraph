@@ -22,6 +22,19 @@ EVERY = 5
 ANSWERS = ("yes", "no")
 
 
+def _add_decision_line(command: argparse.ArgumentParser) -> None:
+    """Add the --about and --governs that tag the line of the decision of a Spike."""
+    command.add_argument(
+        "--about", action="append", metavar="TERM", help="a term the decision is about, of a Spike"
+    )
+    command.add_argument(
+        "--governs",
+        action="append",
+        metavar="PATH",
+        help="a file the decision governs, of a Spike; once per file",
+    )
+
+
 def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
     """The parser of each command that reads or moves an item of the record, under its name."""
     amend = amend_command(commands)
@@ -91,6 +104,7 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
     complete.add_argument(
         "--answer", choices=ANSWERS, help="the yes or no of the hypothesis, of a Spike"
     )
+    _add_decision_line(complete)
     land = new_command(
         commands,
         "land",
@@ -111,6 +125,7 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
     land.add_argument(
         "--answer", choices=ANSWERS, help="the yes or no of the hypothesis, of a Spike"
     )
+    _add_decision_line(land)
     remove = new_command(
         commands,
         "remove",

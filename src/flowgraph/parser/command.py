@@ -145,7 +145,7 @@ def _written(
         case "complete" if is_feature_id(args.id):
             return complete_feature_item(args.id, args.commit, store, now)
         case "complete":
-            decision = decision_given(args)
+            decision = decision_given(args, store, cwd, open_git)
             return complete_item(args.id, args.commit, store, now, config, decision)
         case "start" if is_feature_id(args.id):
             return start_feature_item(args.id, args.slug, store, now, config, args.agent)
@@ -234,7 +234,7 @@ def command_said(
         case "commit":
             return commit_task(args.id, args.message, store, record, open_git)
         case "land":
-            decision = decision_given(args)
+            decision = decision_given(args, store, cwd, open_git)
             return land_item(
                 args.id, args.message, store, now, record, open_git, config, run_gate, decision
             )

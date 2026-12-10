@@ -65,7 +65,9 @@ SPIKE = [
         ],
     ),
 ]
-SPIKE_DECIDED_LINE = "2026-01-05 UTC  decision  Q-0001  yes: one file per item (answer yes)\n"
+SPIKE_DECIDED_LINE = (
+    "2026-01-05 UTC  decision  Q-0001#1  yes: one file per item (answer yes)  (standing)\n"
+)
 
 
 def on_day(argv: list[str], cwd: Path, day: int = 1) -> Outcome:

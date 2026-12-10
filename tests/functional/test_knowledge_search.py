@@ -99,7 +99,7 @@ def test_search_finds_the_decision_of_a_spike_with_its_answer(recorded: Path) ->
     result = search(recorded, "--search", "ANSWER YES")
     assert (result.status, result.out) == (
         0,
-        "2026-01-05 UTC  decision  Q-0001  one file per item (answer yes)\n",
+        "2026-01-05 UTC  decision  Q-0001#1  one file per item (answer yes)  (standing)\n",
     )
 
 
@@ -127,7 +127,7 @@ def test_a_blank_search_is_refused_with_exit_two(recorded: Path) -> None:
 def test_knowledge_without_a_search_lists_every_line_newest_first(recorded: Path) -> None:
     assert search(recorded).out == (
         "2026-01-06 UTC  deviation  S-0001#3  a task was dropped\n"
-        "2026-01-05 UTC  decision  Q-0001  one file per item (answer yes)\n"
+        "2026-01-05 UTC  decision  Q-0001#1  one file per item (answer yes)  (standing)\n"
         "2026-01-04 UTC  decision  F-0001#1  ship in two steps\n"
         "2026-01-03 UTC  decision  S-0001#2  keep one store  (about gate)\n"
         "2026-01-02 UTC  finding  S-0001#1  the Store is plain files\n"

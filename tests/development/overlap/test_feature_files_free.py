@@ -17,6 +17,7 @@ from flowgraph.work_item import WorkItemRow
 pytestmark = pytest.mark.command
 
 CREATED = datetime(2026, 1, 1, tzinfo=UTC)
+SHARED_PATHS = ("README.md", "docs/")
 LINE = (
     "F-0001 cannot start: its work item S-0002 names src/a.py, which the Tasks of S-0001,"
     " started, name too: land S-0001 first"
@@ -55,14 +56,14 @@ ANOTHER = [STARTED, row("S-0002", "backlog", "changed: README.md")]
 
 def test_a_first_work_item_sharing_a_source_file_is_refused() -> None:
     with pytest.raises(FilesHeldError, match=r"src/a\.py"):
-        check_feature_files_free("F-0001", "S-0002", holding(SHARED))
+        check_feature_files_free("F-0001", "S-0002", holding(SHARED), SHARED_PATHS)
 
 
 def test_the_refusal_names_the_feature_the_file_and_the_started_work_item() -> None:
     with pytest.raises(FilesHeldError) as refused:
-        check_feature_files_free("F-0001", "S-0002", holding(SHARED))
+        check_feature_files_free("F-0001", "S-0002", holding(SHARED), SHARED_PATHS)
     assert str(refused.value) == LINE
 
 
 def test_a_first_work_item_naming_another_file_passes() -> None:
-    assert check_feature_files_free("F-0001", "S-0002", holding(ANOTHER)) is None
+    assert check_feature_files_free("F-0001", "S-0002", holding(ANOTHER), SHARED_PATHS) is None

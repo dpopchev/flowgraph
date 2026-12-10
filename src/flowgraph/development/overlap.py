@@ -1,13 +1,15 @@
-"""The source and test files the Tasks of a work item name that a started work item names too.
+"""The files the Tasks of a work item name that a started work item names too.
 
-A start is refused when a Task of the work item names a path under src/ or tests/ that a Task not
-completed of another started or blocked work item names (S-0168); a shared README.md or
-docs/domain-model.md, like any other path, refuses nothing. A text is read as the brief of a Task
-is, up to its Out of bounds: alone, by the words path_words gives. A word ending in a slash names
-a folder, and a folder names no file at start (B-0087).
+A start is refused when a Task of the work item names a file that a Task not completed of another
+started or blocked work item names (S-0168, B-0129), whatever its folder, unless the file is under
+a shared path of `development.shared_paths` (README.md and docs/ by default). A text is read as the
+brief of a Task is, up to its Out of bounds: alone, by the words path_words gives. A word is a
+file when it holds a slash, is no URL and does not end in a slash (a folder names no file at start,
+B-0087), or is a name with an extension.
 """
 
 from collections.abc import Iterable
+from pathlib import PurePosixPath
 
 from flowgraph.development.named_files import OUT_OF_BOUNDS, path_words
 from flowgraph.item.commands import BACKLOG, ItemIdError, parse_item_id
@@ -26,15 +28,21 @@ FEATURE_HELD = (
     " started, name too: land {other} first"
 )
 _COMPLETED = "completed"
-_SOURCE = ("src/", "tests/")
 
 
 class FilesHeldError(Exception):
-    """A start of a work item whose Tasks name a source or test file a started one names."""
+    """A start of a work item whose Tasks name a file a started one names."""
 
 
-def _files(tasks: Iterable[TaskRow]) -> frozenset[str]:
-    """The files under src or tests that the brief of the Tasks not completed names."""
+def _is_file(word: str, shared: tuple[str, ...]) -> bool:
+    """Whether the word names a file outside the shared paths, as the module docstring reads it."""
+    if word.endswith("/") or word.startswith(shared):
+        return False
+    return ("/" in word and "://" not in word) or bool(PurePosixPath(word).suffix)
+
+
+def _files(tasks: Iterable[TaskRow], shared: tuple[str, ...]) -> frozenset[str]:
+    """The files outside the shared paths that the brief of the Tasks not completed names."""
     texts = (
         text.partition(OUT_OF_BOUNDS)[0]
         for task in tasks
@@ -42,7 +50,7 @@ def _files(tasks: Iterable[TaskRow]) -> frozenset[str]:
         for text in (task.title, task.expected_output, task.description)
     )
     words = frozenset().union(*(path_words(text) for text in texts))
-    return frozenset(word for word in words if word.startswith(_SOURCE) and not word.endswith("/"))
+    return frozenset(word for word in words if _is_file(word, shared))
 
 
 def _meeting(mine: frozenset[str], theirs: Iterable[str]) -> list[str]:
@@ -50,34 +58,38 @@ def _meeting(mine: frozenset[str], theirs: Iterable[str]) -> list[str]:
     return sorted(mine & frozenset(theirs))
 
 
-def shared_files(rows: Iterable[WorkItemRow], item: WorkItemRow) -> list[tuple[str, str]]:
-    """Each file of src or tests the Tasks of the item name, with the id of the started row.
+def shared_files(
+    rows: Iterable[WorkItemRow], item: WorkItemRow, shared: tuple[str, ...]
+) -> list[tuple[str, str]]:
+    """Each file the Tasks of the item name outside the shared paths, with the started row id.
 
     The rows are those of every kind; only a started or blocked one other than the item counts,
     by the Tasks it has not completed. The pairs are in the order of the rows, then of the files.
     """
-    mine = _files(item.tasks)
+    mine = _files(item.tasks, shared)
     return [
         (file, row.id)
         for row in rows
         if row.id != item.id and row.state in IN_PROGRESS
-        for file in _meeting(mine, _files(row.tasks))
+        for file in _meeting(mine, _files(row.tasks, shared))
     ]
 
 
-def check_feature_files_free(feature: str, first: str, store: Store) -> None:
+def check_feature_files_free(
+    feature: str, first: str, store: Store, shared: tuple[str, ...]
+) -> None:
     """Raise FilesHeldError for the first file the first work item of the Feature shares."""
     rows = [row for kind in KINDS for row in store.find_work_item_rows(kind)]
     wanted = next((row for row in rows if row.id == first), None)
     if wanted is None:
         return
-    for file, other in shared_files(rows, wanted):
+    for file, other in shared_files(rows, wanted, shared):
         raise FilesHeldError(
             FEATURE_HELD.format(feature=feature, item=first, file=file, other=other)
         )
 
 
-def check_files_free(item: str, store: Store) -> None:
+def check_files_free(item: str, store: Store, shared: tuple[str, ...]) -> None:
     """Raise FilesHeldError with the one line of the criterion for the first file shared.
 
     A text that is no work item id, a Task, a Feature, whose start checks it, and a work item
@@ -94,5 +106,5 @@ def check_files_free(item: str, store: Store) -> None:
     wanted = next((row for row in rows if row.id == named and row.state == BACKLOG), None)
     if wanted is None:
         return
-    for file, other in shared_files(rows, wanted):
+    for file, other in shared_files(rows, wanted, shared):
         raise FilesHeldError(HELD.format(item=named, file=file, other=other))

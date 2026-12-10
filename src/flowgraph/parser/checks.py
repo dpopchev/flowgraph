@@ -77,7 +77,7 @@ def check_command(
         check_start_under_feature(args.id, store)
         check_start_waits(args.id, store)
         check_parallel(args.id, store.find_work_item_rows, config)
-        check_files_free(args.id, store)
+        check_files_free(args.id, store, config.development.shared_paths)
         check_started_limit(args.id, store.find_work_item_rows, config)
         check_agent_limit(args.id, args.agent, store.find_work_item_rows, config)
         check_complexity(args.id, store.load_work_item, config)

@@ -1353,10 +1353,11 @@ of the one before starts, stays in Backlog when the key refuses it, and the
 completion stands (further down).
 
 A start is refused as well when its Tasks
-name a source or test file the Tasks of a started work item name, a path under
-`src/` or under `tests/`: it exits 2 in one line naming the file and that work
-item, nothing started. A shared `README.md` or `docs/domain-model.md`
-refuses nothing, every pair of work items names both (S-0168):
+name a file the Tasks of a started work item name, whatever its folder: a word
+with a slash or an extension: it exits 2 in one line naming the file and that
+work item, nothing started. A file under a path of `development.shared_paths`
+(`README.md, docs/` by default) refuses nothing, every pair of work items names
+them (S-0168, B-0129):
 
 ```sh
 fgraph start S-0002

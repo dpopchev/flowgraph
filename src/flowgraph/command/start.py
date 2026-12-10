@@ -149,7 +149,9 @@ def start_feature_item(
     check_first_waits(named, first, store)
     check_feature_parallel(feature_id, store.find_work_item_rows, config)
     check_feature_started_limit(feature_id, store.find_work_item_rows, config)
-    check_feature_files_free(named, work_item_id_text(first), store)
+    check_feature_files_free(
+        named, work_item_id_text(first), store, config.development.shared_paths
+    )
     check_agent_limit(named, agent, store.find_work_item_rows, config)
     held = store.load_work_item(first)
     branch = make_slug(slug) if slug is not None else slug_of_title(held.title)

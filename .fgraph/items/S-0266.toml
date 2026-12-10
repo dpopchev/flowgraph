@@ -19,6 +19,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-10 10:50:46+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0266 on 2026-12-10 with the fgraph installed by the landing at f4e51910, in a throwaway record with the development on: term lane part-of gate; on S-0001 lines #1 standing about lane governs src/lane.py, #2 standing about gate, #3 open about lane, #4 standing about lane superseded by #7, #5 open about lane, #6 standing about no term; S-0002 Backlog about lane; S-0003 started, its T-0001 naming src/lane.py. fgraph about lane --through, exit 0, printed Governed by S-0001#2 (gate) and S-0001#1 (lane, governs src/lane.py), Terms gate (lane part of gate), Work items S-0002 backlog (about lane) and S-0003 in-progress (names src/lane.py); --format json, exit 0, keys governed_by, items, kind term, name lane, terms, with the same lines and items. Lines #3 to #7 absent from both."
+on = 2026-12-10 10:53:18+00:00
+
 [criterion]
 given = "A record that holds a term that is part of a second term, a standing line about the first that governs a file, a standing line about the second, a work item in Backlog about the first term and a started work item whose Task names the governed file, where fgraph about --through answers of a work item, of the ref of a line and of a file alone"
 when = "fgraph about TERM --through is run on the first term, as text and with --format json"

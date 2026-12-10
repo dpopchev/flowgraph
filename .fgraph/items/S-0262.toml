@@ -1,0 +1,18 @@
+id = "S-0262"
+state = "backlog"
+title = "Raise the decisions of completed Spikes that are knowledge lines with a ref, their terms and their files from none to every one landed so"
+description = "Seen on 2026-12-10: the decision of Q-0005 is listed by fgraph knowledge with ref null, about none and governs none, so it is cited by no ref, reached from no term and governs no file, though it rules that no index is built. A Spike landed without a term or a file completes as today. Governed by S-0227#3 and S-0240#3. It shares the landing of a Spike with S-0259 of F-0049 (the answer of a Spike stated as a comparison), so the two are worked one after the other. Settled at the draft: the spelling of the options at fgraph land and fgraph complete, whether the line is marked standing, what ref the decision of a Spike completed before this takes, and the entry built at src/flowgraph/across/knowledge_list.py:106-112 (read by sonnet-criterionforms, F-0049#2). Its Tasks are drafted by the drafter and agreed before it starts."
+parent = "F-0050"
+realizes = 2
+about = [
+    "knowledge-line",
+    "spike",
+    "landing",
+]
+complexity = "medium"
+created = 2026-12-10 08:12:31+00:00
+
+[criterion]
+given = "A record with the development on that holds a started Spike, its Task completed, where the decision of a completed Spike is listed by fgraph knowledge with no ref, no term and no file"
+when = "fgraph land Q-nnnn --message M --decision TEXT --answer yes is run with one term it is about and one file it governs, then fgraph knowledge --about TERM, then fgraph show of the ref it lists"
+then = "fgraph knowledge lists the decision with a ref of the Spike, the term and the file, and fgraph show of that ref prints the line"

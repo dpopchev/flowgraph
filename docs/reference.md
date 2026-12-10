@@ -3980,6 +3980,20 @@ A remove exits 2 and names why when the reason is blank, when the work item
 is completed or removed already, or when the record does not hold it. A
 removed work item takes no Task, no amend and no move.
 
+A work item removed with `--reason` and `--about` or `--governs`, the reason
+is kept as a decision line of its own, with a ref (`S-0002#1`), no mark, the
+terms of `--about` and the files of `--governs`; `fgraph knowledge --about TERM`
+lists it and `fgraph show S-0002#1` prints it. It is added after the lines the
+item holds. A Feature, a Task and a term are refused the options, as is a remove
+with no `--reason`, exiting 2 with nothing written. A work item removed before,
+or with neither option, holds no line: its reason is read with `fgraph show`
+alone.
+
+```sh
+fgraph remove S-0002 --reason "run by hand, nothing to fix" --about gate --governs src/gate.py
+# removed S-0002
+```
+
 A work item superseded by another names it, `--superseded-by ID`, in place of
 the reason or beside it, in place of the free text of a reason such as
 `superseded by S-0003`. `fgraph status` lists it under Removed with

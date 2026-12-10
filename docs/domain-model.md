@@ -199,7 +199,9 @@ something, so a blank one is refused where the line is built. A line is noted
 with `fgraph note` in Backlog, started, Completed or Removed alike, and is never
 amended or removed: it is added after the lines the item keeps already. A line
 is named by its ref, `<id>#<place>`, as `S-0001#2`, the place counted from 1
-among every line of the item in the order noted; it is stable because a line is
+among every line of the item in the order noted (the reason of a work item removed with
+`--about` or `--governs` is kept as a decision line of its own, with no mark, added at the
+removal; one removed before holds none); it is stable because a line is
 never amended or removed and each is added last. A later line supersedes an
 earlier one by naming its ref, on any work item or Feature; the supersede is
 kept on the later line and the earlier one is never rewritten, so a superseded
@@ -253,7 +255,7 @@ needs. The same five exist for `Story`, `Bug`, `Spike`, `Upkeep` and `Task`;
 | `StartedStory` | InProgress | started, the agent it is handed to or `NoAgent` |
 | `BlockedStory` | InProgress, shown as blocked | reason, since, waiting on |
 | `CompletedStory` | Completed | completed on, evidence, the agent it had or `NoAgent` |
-| `RemovedStory` | Removed | removed on, reason, superseded by or `NoSuccessor` |
+| `RemovedStory` | Removed | removed on, reason, superseded by or `NoSuccessor`; with `--about` or `--governs` the reason is also its last line of knowledge, a decision with a ref and no mark |
 
 None is a value of each of these, never a missing one (U-0035): the agent is an
 `Agent` or `NoAgent` (`src/flowgraph/work_item/agent.py`), the answer of the

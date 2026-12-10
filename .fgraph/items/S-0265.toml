@@ -58,13 +58,15 @@ commit = "c0f271499a4fec6e0d8136059bbdc10cfc5abd7f"
 
 [[tasks]]
 id = "T-1399"
-state = "started"
+state = "completed"
 title = "Describe the line and criterion nodes and the new edges of fgraph graph in the docs -> docs/reference.md, docs/domain-model.md and README.md in step with the graph"
 description = "It changes docs/reference.md, docs/domain-model.md, README.md and src/flowgraph/parser/views.py (the last only if its help lists the kinds of node or edge; the draft did not open it). Added by the coordinator on 2026-12-10 from the list of the draft of sonnet-s0265 of the files that restate what T-1396 and T-1397 change. Last, so it describes the finished graph. Its check was read failing on main: grep -c 'noted on' docs/reference.md printed 0."
 check = "bash -c \"grep -q 'noted on' docs/reference.md && grep -q 'criterion' docs/reference.md\""
 expected_output = "The fgraph graph section of docs/reference.md (from line 555, with its jq examples at 631 and 638) lists the kinds of edge as EDGES holds them, nodes of kind line (live and superseded) and of kind criterion; docs/domain-model.md no longer says at line 942 that realizes is not read by fgraph graph and its section on fgraph graph (from line 1392) says the same as reference.md; README.md line 52 and its row at line 90 agree; the --help of fgraph graph in src/flowgraph/parser/views.py agrees where it lists kinds"
 created = 2026-12-10 08:54:29+00:00
 started = 2026-12-10 09:50:13+00:00
+completed = 2026-12-10 09:56:52+00:00
+commit = "128d2a0039cd681f115da0bcde6ff870cdc330ec"
 
 [[tasks]]
 id = "T-1424"

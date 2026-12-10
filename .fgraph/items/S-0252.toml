@@ -19,3 +19,12 @@ depends_on = [
 given = "A record where fgraph add story takes a Then stated as one state or as rules, and refuses one stated as cases"
 when = "fgraph add story TITLE --given G --when W with one --case per case is run, each case an input and its output, then fgraph show of the Story, as text and with --format json"
 then = "The Story is added, fgraph show prints each case on a line of its own as its input and its output, and the JSON holds the cases as a list of input and output"
+
+[[tasks]]
+id = "T-1430"
+state = "backlog"
+title = "Add Cases, Case and make_cases to src/flowgraph/criterion -> a Story takes a criterion of cases, built only by make_cases"
+description = "It changes src/flowgraph/criterion/blank.py (new: said and EmptyPartError moved out of model.py, re-exported, since model.py is 235 of MAX_LINES 250; drop this if S-0251 did alike), src/flowgraph/criterion/cases.py (new), src/flowgraph/criterion/model.py, src/flowgraph/criterion/__init__.py, src/flowgraph/criterion/run.py, src/flowgraph/work_item/verify.py, src/flowgraph/work_item/amend_criterion.py, src/flowgraph/work_item/amend.py, src/flowgraph/story/model.py and tests/criterion/test_cases.py (new). Drafted by sonnet-s0252 on 2026-12-10 at f3f378b3 against main without S-0251, on which it depends: re-read these files after S-0251 lands (S-0252#1). The first command exited 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/criterion/test_cases.py && uv run pytest -q -p no:cacheprovider tests/criterion tests/work_item tests/story && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright'"
+expected_output = "src/flowgraph/criterion/cases.py holds frozen Case(input, output) and Cases(given, when, cases), built only by make_cases, which refuses a blank given, when, input or output (EmptyPartError naming the part), a newline in an input or output, and fewer cases than the least S-0251 settles for rules (2 proposed); criterion_parts lists given, when and cases; the Story kind takes Cases beside its other forms; every match on a criterion handles Cases without a crash (run line empty, verify no refused, amend refuses its parts) until the warn Task"
+created = 2026-12-10 15:58:21+00:00

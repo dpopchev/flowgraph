@@ -15,6 +15,9 @@ started = 2026-12-10 10:50:44+00:00
 completed = 2026-12-10 11:15:19+00:00
 agent = "sonnet-s0262"
 commit = "baf30615"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-10 11:15:22+00:00 },
+]
 
 [criterion]
 given = "A record with the development on that holds a started Spike, its Task completed, where the decision of a completed Spike is listed by fgraph knowledge with no ref, no term and no file"

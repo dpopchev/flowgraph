@@ -20,3 +20,12 @@ depends_on = [
 given = "A record with the development on that holds a completed Story stated in rules, landed at a commit, where fgraph verify --no prints [WARN] not implemented yet"
 when = "fgraph verify ID --no TEXT is run on the Story, and on one stated in cases, then fgraph show of the Bug each files"
 then = "Each no files a Bug that amends the Story: its observed is the text of the no, its expected the rules or the cases, its steps the When and its seen on the commit the Story landed at"
+
+[[tasks]]
+id = "T-1462"
+state = "backlog"
+title = "File the Bug of a no on a Story stated in rules -> its expected is the rules, one per line"
+description = "It changes src/flowgraph/command/verify.py (NO_BUG_OF_RULES and its case of _no_reacted go; a no on Rules files ClosingAnsweredNo), src/flowgraph/work_item/verify.py (_bug_criterion takes Rules with a Commit to make_reproduced of _expected_of, as Scenario), tests/functional/test_verify_no_rules.py (its two tests of the warning rewritten to the Bug; its docstring), tests/functional/test_verify_no_bug_of_rules.py (new) and docs/reference.md (the rules block of the no, near lines 2738-2741, whose \"until S-0255\" goes, F-0049#6). From the draft of haiku-s0256 at 4c0d3c51, whose probe filed the Bug with the rules as expected; the first command exits 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_verify_no_bug_of_rules.py && uv run pytest -q -p no:cacheprovider tests/functional/test_verify_no_rules.py tests/functional/test_verify_no.py tests/work_item tests/command && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
+expected_output = "fgraph verify S-nnnn --no TEXT on a completed Story stated in rules prints \"verified S-nnnn no\" and \"added B-nnnn amending S-nnnn\", exit 0, and no warning; the Bug holds observed TEXT, expected the rules in their order one per line, steps the When, seen on the commit the Story landed at"
+created = 2026-12-10 20:39:51+00:00

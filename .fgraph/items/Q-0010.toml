@@ -27,13 +27,14 @@ reason = "Its check passes before any work, so fgraph complete would refuse it: 
 
 [[tasks]]
 id = "T-1428"
-state = "started"
+state = "removed"
 title = "Write the progress note of Q-0010 with its proposed answer, decision and probe run -> the note kept on the Spike"
 description = "Changes no file of the repository: its output is a progress note on Q-0010 written in its worktree (fgraph note Q-0010 --progress), opening with the words Proposed answer, a colon and yes or no, and the Task is completed at the commit of that note. Its check reads the progress entries alone, never the text of a Task. The probe is a scratch script under local/scratch/q0010/ (ignored by .gitignore, so untracked; its run is copied into the note): it reads the terms from uv run fgraph terms and the modules from src/flowgraph/ (top-level .py files, each package, and package/name submodules; __init__.py and __pycache__ skipped), matches by normalised name (lowercase, hyphen to underscore, a trailing plural s dropped, a two-word term joined, a subpackage as the module of its term), and prints the two lists and both counts. In place of T-1427, removed on the word of the developer of 2026-12-10 (refile), whose check matched its own expected output."
 check = "bash -c 'uv run fgraph show Q-0010 --format json | jq -e \".progress[] | select(.text | startswith(\\\"Proposed answer: \\\"))\"'"
 expected_output = "A note of kind progress on Q-0010, written in the worktree of the Spike, that opens with the proposed answer, yes or no, and holds: the commit of main the probe ran on; the count of terms and of modules matched on the record of flowgraph, with the terms no module is named after and the modules named after no term; how a name is matched (a term of two words, a plural, a subpackage against a module); how many terms match only by another word, and whether a term holds such words, written when it is added; where fgraph would read the modules of a repository from, language-neutral, marked as a proposal; what fgraph shortfall would list; the Stories it files, or none; the probe command and its output"
 created = 2026-12-10 12:51:23+00:00
-started = 2026-12-10 12:51:44+00:00
+removed = 2026-12-10 12:54:53+00:00
+reason = "A Task whose output is a progress note is filed as a guard, so T-1428, filed without --guard, cannot complete: fgraph complete refused d6ac05aa with \"the commit changes none of the files its brief names\", as it did T-1337 of Q-0009. Its note is written at d6ac05aa and is kept by the guard filed in its place. Removed on the word of the developer of 2026-12-10 (guard)."
 
 [[knowledge]]
 kind = "finding"

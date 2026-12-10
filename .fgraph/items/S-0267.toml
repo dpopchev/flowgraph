@@ -14,6 +14,9 @@ started = 2026-12-10 11:46:02+00:00
 completed = 2026-12-10 12:04:52+00:00
 agent = "haiku-s0267"
 commit = "75f60665"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-10 12:04:55+00:00 },
+]
 
 [criterion]
 given = "A record in a repository that holds two docs, one governed by a standing line and one governed by no line"

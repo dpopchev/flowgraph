@@ -32,12 +32,13 @@ commit = "08b29090150c68d01ff625379b1e4ebe31084980"
 
 [[tasks]]
 id = "T-1450"
-state = "backlog"
+state = "started"
 title = "Show the warning of a start of a passing check in docs/reference.md -> the start of a Task names it"
 description = "It changes docs/reference.md alone. From the draft of haiku-s0270; the check exited 1 on main."
 check = "bash -c 'grep -q \"starts with its check already passing\" docs/reference.md'"
 expected_output = "docs/reference.md shows the warning fgraph start prints for a Task whose check already passes, beside the start of a Task (the Commands section near line 722 and the example near line 2221), its words those the first Task prints"
 created = 2026-12-10 16:34:12+00:00
+started = 2026-12-10 17:27:35+00:00
 
 [[knowledge]]
 kind = "finding"

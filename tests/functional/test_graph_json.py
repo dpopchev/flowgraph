@@ -44,6 +44,7 @@ class TestARecordWithAFeatureAWorkItemATaskTwoTermsAndADependency:
             ("F-0001", "feature"),
             ("S-0001", "story"),
             ("S-0002", "story"),
+            ("S-0002#1", "line"),
             ("T-0001", "task"),
             ("check", "term"),
             ("gate", "term"),
@@ -57,6 +58,8 @@ class TestARecordWithAFeatureAWorkItemATaskTwoTermsAndADependency:
             ("depends on", "S-0002", "S-0001"),
             ("is a", "gate", "check"),
             ("about", "S-0002", "gate"),
+            ("about", "S-0002#1", "gate"),
+            ("noted on", "S-0002#1", "S-0002"),
         ]
 
     def test_graph_prints_the_knowledge_lines_apart(self, graph: Outcome) -> None:

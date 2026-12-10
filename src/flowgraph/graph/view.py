@@ -1,23 +1,27 @@
 """The graph of a record: its nodes, its typed edges and its knowledge lines, as one JSON document.
 
-A view: it reads the record as plain data and changes nothing. A node is a Feature, a work item, a
-Task or a term, with its id, its kind, its title -- the meaning of a term -- and its bucket where
-it has one. A Task node also holds its state, as status writes it. An edge has a kind and two
-ends, from and to: a work item is under a Feature, a Task is of its work item, a work item
-depends on, was filed during, is superseded by or amends another, a term is a kind of or part
-of another, and a work item or a Feature is about a term. A live line that governs is a node,
-so is each file it governs, a line governs its files and a Task names a file as the brief reads
-it (rule_parts). The knowledge lines are a list of their own, each with its ref. The nodes
-are in the order of their ids, the edges in the order of their kinds as listed here and then of
-their ends, the lines by item and time, so two runs on one record print the same bytes.
+A view: it reads the record as plain data and changes nothing. A node is a Feature, a criterion
+of it that a work item realizes, a work item, a Task or a term, with its id, its kind, its title
+-- the meaning of a term -- and its bucket where it has one. A Task node also holds its state, as
+status writes it. An edge has a kind and two ends, from and to: a work item is under a Feature
+and realizes its criterion, a Task is of its work item, a work item depends on, was filed
+during, is superseded by or amends another, a term is a kind of or part of another, and a work
+item or a Feature is about a term. A knowledge line with a ref is a node, its
+bucket superseded when a later line supersedes it; it is noted on its item, about its terms and
+supersedes the lines it names. A live line governs its files, each a node, and a Task names a
+file as the brief reads it (rule_parts). The knowledge lines are a list of their own, each with
+its ref. The nodes are in the order of their ids, the edges in the order of their kinds as listed
+here and then of their ends, the lines by item and time, so two runs on one record print the same
+bytes.
 """
 
 import json
 from collections.abc import Iterable, Mapping
 
-from flowgraph.across.knowledge_list import KnowledgeEntry, collected, live_entries
+from flowgraph.across.knowledge_list import KnowledgeEntry, collected
 from flowgraph.across.relation_depends import record_standing
 from flowgraph.feature import feature_bucket
+from flowgraph.feature.realizes import criterion_at
 from flowgraph.graph.rules import rule_parts
 from flowgraph.parent import feature_id_text, parse_feature_id
 from flowgraph.status import rows_by_id
@@ -32,14 +36,17 @@ JSON = "json"
 # The kinds of edge, in the order the document lists them.
 EDGES = (
     "under",
+    "realizes",
     "task of",
     "depends on",
     "filed during",
     "superseded by",
+    "supersedes",
     "amends",
     "is a",
     "part of",
     "about",
+    "noted on",
     "governs",
     "names",
 )
@@ -81,7 +88,9 @@ def task_node(task: TaskRow, item_state: str) -> Node:
 def _feature_parts(
     store: Store, rows: Mapping[WorkItemId, WorkItemRow]
 ) -> tuple[list[Node], list[Edge]]:
-    """The node of every Feature of the record, and its edges to the terms it is about.
+    """The node of every Feature, its edges to its terms, and the node of each criterion realized.
+
+    A criterion is a node only where a work item realizes it, under the id FEATURE:N.
 
     It is given the rows of the record, read once, and reads none of its own.
     """
@@ -93,7 +102,20 @@ def _feature_parts(
         states = [row.state for row in rows.values() if row.parent == named]
         nodes.append(_node(text, "feature", held.title, feature_bucket(held, states)))
         edges += [("about", text, term) for term in held.about]
+        places = {row.realizes for row in rows.values() if row.parent == named and row.realizes}
+        for place in sorted(places):
+            criterion = criterion_at(held.criteria, place)
+            if criterion:
+                nodes.append(_node(criterion_id(text, place), "criterion", criterion))
     return nodes, edges
+
+
+def criterion_id(feature: str, place: int) -> str:
+    """The id of a criterion node: its Feature, a colon, its place counted from 1.
+
+    Not a hash: FEATURE#N is the ref of a knowledge line.
+    """
+    return f"{feature}:{place}"
 
 
 def _item_parts(
@@ -110,6 +132,7 @@ def _item_parts(
         nodes.append(_node(row.id, item_id.kind.noun.lower(), row.title, standing[row.id].bucket))
         named = [
             ("under", row.parent),
+            ("realizes", criterion_id(row.parent, row.realizes) if row.realizes else ""),
             *(("depends on", each) for each in row.depends_on),
             ("filed during", row.filed_during),
             ("superseded by", row.superseded_by),
@@ -171,7 +194,7 @@ def graph_text(format_: str, store: Store) -> str:
     chosen_format(format_)
     nodes, edges = nodes_and_edges(store)
     entries = collected(store)
-    line_nodes, line_edges = rule_parts(live_entries(entries), rows_by_id(store))
+    line_nodes, line_edges = rule_parts(entries, rows_by_id(store))
     nodes += line_nodes
     edges += line_edges
     lines = sorted(entries, key=lambda entry: (entry.item, entry.noted))

@@ -106,7 +106,7 @@ test-quick: ## Pytest stopping at the first failure
 	$(call _pytest,-x -q)
 	$(call log_done,quick tests passed)
 
-# The most milliseconds make bench allows for the median of each of the three
+# The most milliseconds make bench allows for the median of each of the four
 # questions, the record and the runs it times. A command line gives others
 # (make bench BENCH_MEDIAN_MAX_MS=20). Run by hand, not of check: a timing fails
 # on a loaded machine.
@@ -115,9 +115,9 @@ BENCH_FILES         ?= 1500
 BENCH_TIMES         ?= 100
 
 .PHONY: bench
-bench: ## Time the three questions across several edges in one process -- by hand, not of check
+bench: ## Time the four questions across several edges in one process -- by hand, not of check
 	@$(RUN) python -m tests.bench.questions --files $(BENCH_FILES) --times $(BENCH_TIMES) --bound-ms $(BENCH_MEDIAN_MAX_MS)
-	$(call log_done,the three questions held $(BENCH_MEDIAN_MAX_MS) ms on $(BENCH_FILES) files)
+	$(call log_done,the four questions held $(BENCH_MEDIAN_MAX_MS) ms on $(BENCH_FILES) files)
 
 .PHONY: clean-python
 clean-python: ## Remove local/cache/ -- the python tool caches

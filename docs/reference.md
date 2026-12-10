@@ -553,7 +553,7 @@ fgraph goal F-0001 --hours 4
 ```
 
 `fgraph graph` exports the whole record as one JSON document another tool reads:
-every node with its kind -- feature, story, upkeep, bug, spike, task or term --
+every node with its kind -- feature, criterion, story, upkeep, bug, spike, task, term, line or file --
 its title, which for a term is its meaning, and its bucket where it has one, a
 task also its `state` (backlog, started, blocked or completed); every edge with its kind and its two ends, `from` and `to`; and the knowledge
 lines as a list of their own. It reads the record and writes nothing; `json` is
@@ -618,11 +618,20 @@ fgraph graph --format json
 # }
 ```
 
-The document also joins the rules to the files: a live line that governs is a node of
-kind `line` under its ref, each file it governs a node of kind `file`, with the edges
-`governs` (a line to a file) and `names` (a Task to a file it names, read as `fgraph
-brief` reads it); a superseded line gives none, and the terms the rules of a file reach
-are read with `fgraph about FILE --through` (S-0214).
+The kinds of edge, in the order the document lists them, are `under`, `realizes`,
+`task of`, `depends on`, `filed during`, `superseded by`, `supersedes`, `amends`, `is a`,
+`part of`, `about`, `noted on`, `governs` and `names`.
+
+Every knowledge line with a ref is a node of kind `line` under its ref, its bucket `null`
+when it is live and `superseded` when a later line supersedes it. A line is `noted on` its
+work item or Feature, `about` each term it names, and `supersedes` each line it names.
+A live line also `governs` each file it names, a node of kind `file`; `names` joins a Task
+to a file it names, read as `fgraph brief` reads it; a superseded line governs none. The
+decision of a Spike has no ref and is no node. The criterion a work item realizes is a node
+of kind `criterion` under the id `F-0001:1` (the Feature, a colon, its place), titled with
+its text and with no bucket, only where a work item realizes it; the work item `realizes`
+it by an edge to it. The terms the rules of a file reach are read with
+`fgraph about FILE --through` (S-0214, S-0265).
 
 Another tool asks the document what the record does not list in one view. With
 `jq`, the work items about the term `gate`:

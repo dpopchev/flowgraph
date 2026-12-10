@@ -76,15 +76,18 @@ class TestARecordWithALiveLineThatGovernsAFileAndATaskThatNamesIt:
     def doc(self, tmp_path: Path) -> dict[str, Any]:
         return document(SETUP, tmp_path)
 
-    def test_the_live_line_is_a_node_of_kind_line(self, doc: dict[str, Any]) -> None:
-        assert [node["id"] for node in doc["nodes"] if node["kind"] == "line"] == [LIVE]
+    def test_each_line_is_a_node_of_kind_line(self, doc: dict[str, Any]) -> None:
+        assert [node["id"] for node in doc["nodes"] if node["kind"] == "line"] == [
+            "S-0001#1",
+            LIVE,
+        ]
 
     def test_the_governed_path_is_a_node_of_kind_file(self, doc: dict[str, Any]) -> None:
         assert [node["id"] for node in doc["nodes"] if node["kind"] == "file"] == ["src/gate.py"]
 
-    def test_a_superseded_line_gives_no_node_of_it_or_its_path(self, doc: dict[str, Any]) -> None:
-        held = {node["id"] for node in doc["nodes"] if node["kind"] in ("line", "file")}
-        assert held == {LIVE, "src/gate.py"}
+    def test_a_superseded_line_gives_no_node_of_its_path(self, doc: dict[str, Any]) -> None:
+        files = {node["id"] for node in doc["nodes"] if node["kind"] == "file"}
+        assert files == {"src/gate.py"}
 
     def test_the_line_governs_the_file(self, doc: dict[str, Any]) -> None:
         edges = [(edge["from"], edge["to"]) for edge in doc["edges"] if edge["kind"] == "governs"]

@@ -21,37 +21,66 @@ then = "The document holds a node for each live line, an edge from each to the i
 
 [[tasks]]
 id = "T-1396"
-state = "backlog"
+state = "completed"
 title = "Raise the lines fgraph graph holds as nodes from the live lines that govern a file to every line with a ref -> each with its noted on, about and supersedes edges"
 description = "It changes src/flowgraph/graph/rules.py (rule_parts takes all entries with a ref beside the live ones), src/flowgraph/graph/view.py (EDGES gets \"supersedes\" and \"noted on\" at their places, the call of graph_text, the module docstring), tests/functional/test_graph_lines.py (new, the Given of S-0265), tests/graph/test_rule_parts.py (test_an_entry_that_governs_nothing_gives_no_node_and_no_edge replaced), tests/functional/test_graph_rules.py (test_the_live_line_is_a_node_of_kind_line and test_a_superseded_line_gives_no_node_of_it_or_its_path) and tests/functional/test_graph_json.py (test_graph_prints_every_node_with_its_kind and test_graph_prints_every_edge_with_its_kind_and_its_two_ends: the note S-0002#1 is now a node with edges). A line with no ref (the decision of a Spike) is no node until S-0262. A superseded line has no governs edge and its path is no file node, as today. From the draft of drafter sonnet-s0265 of 2026-12-10 at be89c3b9: the sample edit of this Task and the next failed exactly those 5 tests, 8369 passed; the check exited 4 on main (file not found)."
 check = "bash -c 'uv run pytest -q tests/functional/test_graph_lines.py'"
 expected_output = "fgraph graph on a record with a Story, a standing decision about one term that governs no file, and a later line that supersedes an earlier one holds a node of kind line for each of the three lines; an edge \"noted on\" from each line to its item; an edge \"about\" from each line to each of its terms; an edge \"supersedes\" from the later line to the earlier; \"governs\" only from live lines; the superseded line a node with bucket \"superseded\" (a live line keeps bucket null); two runs print the same bytes. EDGES of src/flowgraph/graph/view.py is in the order under, realizes, task of, depends on, filed during, superseded by, supersedes, amends, is a, part of, about, noted on, governs, names (\"realizes\" is placed by the next Task)"
 created = 2026-12-10 08:54:04+00:00
+started = 2026-12-10 09:28:26+00:00
+completed = 2026-12-10 09:30:14+00:00
+commit = "56404e90c29b31daaf7f2769d6a57ee63cb00637"
 
 [[tasks]]
 id = "T-1397"
-state = "backlog"
+state = "completed"
 title = "Raise the criteria of a Feature fgraph graph holds from none to every one a work item realizes -> each a node with a realizes edge from its work item"
-description = "It changes src/flowgraph/graph/view.py (_feature_parts adds the criterion nodes, _item_parts the realizes edges, EDGES gets \"realizes\" after \"under\", a helper for the criterion id FEATURE:N, a colon since FEATURE#N is the ref of a line) and tests/functional/test_graph_criterion.py (new). The text of a criterion is read with criterion_at of src/flowgraph/feature/realizes.py, which it does not change. After T-1396, since both change EDGES. From the draft of drafter sonnet-s0265 of 2026-12-10: no existing test builds a --realizes record, so no existing test fails; the check exited 4 on main."
+description = "It changes src/flowgraph/graph/view.py (_feature_parts adds the criterion nodes, _item_parts the realizes edges, EDGES gets \"realizes\" after \"under\", a helper for the criterion id FEATURE:N, a colon since FEATURE#N is the ref of a line), tests/functional/test_graph_criterion.py (new) and tests/functional/test_bucket_names.py (test_the_graph_names_the_bucket_of_each_node: its record holds a Story with --realizes 1, so its dict gains \"F-0001:1\": None). The text of a criterion is read with criterion_at of src/flowgraph/feature/realizes.py, which it does not change. After T-1396, since both change EDGES. From the draft of drafter sonnet-s0265 of 2026-12-10: the draft saw no test that builds a --realizes record; lane sonnet-s0265 found tests/functional/test_bucket_names.py, which does. The check exited 4 on main."
 check = "bash -c 'uv run pytest -q tests/functional/test_graph_criterion.py'"
 expected_output = "fgraph graph on a Feature F-0001 with two criteria and a Story under it added with --realizes 1 holds a node F-0001:1 of kind criterion, titled with the text of the criterion, bucket null, and no node F-0001:2; an edge (\"realizes\", the Story, F-0001:1); a Story that realizes none, or stands alone, gives no such node or edge. EDGES of src/flowgraph/graph/view.py holds \"realizes\" right after \"under\""
 created = 2026-12-10 08:54:23+00:00
+started = 2026-12-10 09:30:18+00:00
+completed = 2026-12-10 09:33:14+00:00
+commit = "c8900520d81acb0e067f773336a14d7abb611942"
 
 [[tasks]]
 id = "T-1398"
-state = "backlog"
+state = "completed"
 title = "Raise the questions make bench times from three to four -> graph the fourth, held to the bound"
 description = "A guard, since development.test_paths is tests/ and every file it changes but mk/python.mk is under it, so its check passes at the parent once those files are carried. It changes tests/bench/synthetic.py, tests/bench/questions.py (NAMES and the docstrings that say three questions), tests/bench/test_graph_question.py (new: the argv (\"graph\",) and four names in step with the tuple), tests/bench/test_synthetic.py if it pins the count of questions (not read by the draft), and mk/python.mk (the comment that says the three questions; BENCH_MEDIAN_MAX_MS stays 3393 unless the median make bench prints after the change is above it, then it is that median plus the margin the current value holds). From the draft of drafter sonnet-s0265 of 2026-12-10: fgraph graph alone on the synthetic record took 3238 ms median before the change; make bench itself was not run."
 check = "bash -c 'uv run pytest -q tests/bench/test_graph_question.py'"
 guard = true
 expected_output = "Questions of tests/bench/synthetic.py carries a fourth argv (\"graph\",), NAMES of tests/bench/questions.py lists four in step with it, and make bench, run by hand after T-1396 and T-1397, prints the median of each of the four and exits 0 within BENCH_MEDIAN_MAX_MS of mk/python.mk"
 created = 2026-12-10 08:54:26+00:00
+started = 2026-12-10 09:33:17+00:00
+completed = 2026-12-10 09:50:10+00:00
+commit = "c0f271499a4fec6e0d8136059bbdc10cfc5abd7f"
 
 [[tasks]]
 id = "T-1399"
-state = "backlog"
+state = "completed"
 title = "Describe the line and criterion nodes and the new edges of fgraph graph in the docs -> docs/reference.md, docs/domain-model.md and README.md in step with the graph"
 description = "It changes docs/reference.md, docs/domain-model.md, README.md and src/flowgraph/parser/views.py (the last only if its help lists the kinds of node or edge; the draft did not open it). Added by the coordinator on 2026-12-10 from the list of the draft of sonnet-s0265 of the files that restate what T-1396 and T-1397 change. Last, so it describes the finished graph. Its check was read failing on main: grep -c 'noted on' docs/reference.md printed 0."
 check = "bash -c \"grep -q 'noted on' docs/reference.md && grep -q 'criterion' docs/reference.md\""
 expected_output = "The fgraph graph section of docs/reference.md (from line 555, with its jq examples at 631 and 638) lists the kinds of edge as EDGES holds them, nodes of kind line (live and superseded) and of kind criterion; docs/domain-model.md no longer says at line 942 that realizes is not read by fgraph graph and its section on fgraph graph (from line 1392) says the same as reference.md; README.md line 52 and its row at line 90 agree; the --help of fgraph graph in src/flowgraph/parser/views.py agrees where it lists kinds"
 created = 2026-12-10 08:54:29+00:00
+started = 2026-12-10 09:50:13+00:00
+completed = 2026-12-10 09:56:52+00:00
+commit = "128d2a0039cd681f115da0bcde6ff870cdc330ec"
+
+[[tasks]]
+id = "T-1424"
+state = "completed"
+title = "Cut the pyright errors in src/flowgraph/graph/view.py left by T-1397 from one to none -> the realized places of _feature_parts typed int"
+description = "It changes src/flowgraph/graph/view.py alone. Filed by the coordinator on 2026-12-10 under F-0050#4: T-1397 was completed at c8900520 on its pytest check while sorted({row.realizes ...} - {None}) is typed set[int | None], which make check fails on pyright; a closed Task's output is changed by a new Task, so the fix lane sonnet-s0265 wrote, uncommitted in the worktree, is committed here and not under T-1399. Another sighting of B-0127#4. Worked before T-1399 is unblocked."
+check = "bash -c 'uv run pyright src/flowgraph/graph/view.py'"
+expected_output = "In src/flowgraph/graph/view.py, _feature_parts builds the places of the realized criteria as a set of int (the rows whose realizes is set), sorted, so pyright reports no error on the file; the graph prints the same bytes as at c8900520"
+created = 2026-12-10 09:55:42+00:00
+started = 2026-12-10 09:55:56+00:00
+completed = 2026-12-10 09:56:36+00:00
+commit = "08c544fd8c86618c311b47829cf5396ca6284300"
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1397 names tests/functional/test_bucket_names.py too, added by the coordinator on 2026-12-10 under F-0050#4 after lane sonnet-s0265 blocked it: the test pins the bucket of every node of a record that holds a Story with --realizes 1, and the new criterion node F-0001:1 (bucket null) is one more entry. The check and the expected output are unchanged."
+noted = 2026-12-10 09:32:23+00:00

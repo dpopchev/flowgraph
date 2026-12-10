@@ -1,6 +1,7 @@
 """A synthetic record of Story files for make bench, written through the store as commands write.
 
-Its three questions of fgraph about --through are the argv that ask it across several edges.
+Its four questions, three of fgraph about --through across several edges and fgraph graph,
+are the argv that ask it.
 Nothing runs at import.
 """
 
@@ -25,11 +26,12 @@ TERMS = 20
 
 @dataclass(frozen=True)
 class Questions:
-    """The argv of the three questions of fgraph about --through asked of a synthetic record."""
+    """The argv of the four questions: about --through three times, and graph, on a record."""
 
     waits: tuple[str, ...]
     touched: tuple[str, ...]
     rules: tuple[str, ...]
+    graph: tuple[str, ...]
 
 
 def synthetic_record(
@@ -49,6 +51,7 @@ def synthetic_record(
         ("about", "S-0050", "--through"),
         ("about", "S-0045#1", "--through"),
         ("about", "src/m40.py", "--through"),
+        ("graph",),
     )
 
 

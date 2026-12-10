@@ -36,3 +36,12 @@ description = "It changes src/flowgraph/mcp/planning.py (RemoveArguments: about 
 check = "bash -c 'uv run pytest -q -p no:cacheprovider -n0 tests/mcp/planning/test_remove_line.py tests/mcp/tools/test_listed_size.py'"
 expected_output = "The tool remove of fgraph mcp lists about and governs (lists of strings, described as the tool note describes them) and a call with them writes the line of the previous Task; the compact tools array is at most CEILING 18697 of tests/mcp/tools/test_listed_size.py, which is not changed"
 created = 2026-12-10 09:27:01+00:00
+
+[[tasks]]
+id = "T-1419"
+state = "backlog"
+title = "Describe the reason line of a removal in the docs -> docs/reference.md and docs/domain-model.md give the options and the ref"
+description = "It changes docs/reference.md and docs/domain-model.md, which other Tasks of F-0050 change in other passages. README.md (line 66) needs no change. From the draft of sonnet-s0264; the check exited 1 on main."
+check = "bash -c \"grep -q 'is kept as a decision line of its own' docs/reference.md\""
+expected_output = "The remove section of docs/reference.md (near lines 3945-3978, after the --superseded-by text) says that a work item removed with --reason and --about or --governs keeps the reason as a decision line of its own with a ref and no mark, that a Feature, a Task and a term are refused the options, and that a removal before this holds no line; docs/domain-model.md says the same in its Knowledge text (near line 199) and for RemovedStory (near line 256)"
+created = 2026-12-10 09:27:04+00:00

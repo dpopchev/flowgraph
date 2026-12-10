@@ -100,3 +100,12 @@ about = [
     "task",
     "check",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Seen again on 2026-12-10 by lane sonnet-s0262, with a third gate: T-1409 of S-0262 was completed at fe338064 on its pytest check while src/flowgraph/parser/item_commands.py, which it committed, held 262 lines, above MAX_LINES 250, so make check failed at its lines target only at the landing gate of the last Task; ruff and pyright passed. Fixed by a new Task of S-0262. The gates a Task's commit misses are lint, typecheck and the line count."
+noted = 2026-12-10 11:07:30+00:00
+about = [
+    "task",
+    "check",
+]

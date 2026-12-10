@@ -990,7 +990,7 @@ decide; a line not planned reads `[]`, and with the
 development off the Tasks are not read. The cut Backlog of `fgraph status` and of a frame of `fgraph watch` is followed by three lines of their own, `... N more`, `M can start` and `next ID` (S-0202):
 M counts every item of the Backlog that can start, shown or left out, and ID is the first of
 them, the next to start, shown or hidden; with nothing that can start it reads `... N more`
-with no count and no next. The JSON holds `can_start` and `next_to_start` as before (S-0195). What `fgraph status` and `fgraph watch` name as able to start is held to `limits.started`, the started work items with a blocked one not counted, as well as to `development.parallel`; `limits.agent` is not read by them, `fgraph start` with no id never being refused for it (S-0205). No `next` command is added. This replaces the next to start
+with no count and no next. The JSON holds `can_start` and `next_to_start` as before (S-0195). What `fgraph status` and `fgraph watch` name as able to start is held to `limits.started`, the started work items with a blocked one not counted, as well as to `development.parallel`; `limits.agent` is not read by them, `fgraph start` with no id never being refused for it (S-0205). A line whose work item names a file that a started or blocked work item names, outside `development.shared_paths`, is named by neither `can_start` nor `next_to_start`, since `fgraph start` would refuse it for that file (B-0132). No `next` command is added. This replaces the next to start
 alone of S-0086.
 
 ```sh

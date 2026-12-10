@@ -13,13 +13,18 @@ from flowgraph.status.next import (
     Within,
     start_limit,
     start_now_ids,
-    with_next,
     with_start_now,
 )
 from flowgraph.task import TaskRow
 from flowgraph.work_item import WorkItemRow
 
 pytestmark = pytest.mark.view
+
+
+def with_next(lines):
+    """The lines with the next to start flagged alone, as fgraph start takes it when off."""
+    return with_start_now(lines, NextOnly(), 0)
+
 
 CREATED = datetime(2026, 1, 1, tzinfo=UTC)
 
@@ -57,34 +62,36 @@ def development(
     )
 
 
+SHARED = ("README.md", "docs/")
+
 FOUR = [row("S-0001"), row("S-0002", ["S-0004"]), row("S-0003"), row("S-0004")]
 
 
 def test_the_development_off_limits_to_the_next_to_start_alone() -> None:
-    assert start_limit(development(enabled=False, parallel=Parallel(3))) == NextOnly()
+    assert start_limit(development(enabled=False, parallel=Parallel(3))) == NextOnly(shared=SHARED)
 
 
 def test_the_development_on_without_a_limit_has_no_limit() -> None:
-    assert start_limit(development(enabled=True, parallel=Unlimited())) == NoLimit()
+    assert start_limit(development(enabled=True, parallel=Unlimited())) == NoLimit(shared=SHARED)
 
 
 def test_the_development_on_with_parallel_3_is_within_3() -> None:
-    assert start_limit(development(enabled=True, parallel=Parallel(3))) == Within(3)
+    assert start_limit(development(enabled=True, parallel=Parallel(3))) == Within(3, shared=SHARED)
 
 
 def test_the_development_on_driven_by_an_agent_has_no_limit_driven_by_an_agent() -> None:
     on = development(enabled=True, parallel=Unlimited(), driver=Driver.AGENT)
-    assert start_limit(on) == NoLimit(Driver.AGENT)
+    assert start_limit(on) == NoLimit(Driver.AGENT, shared=SHARED)
 
 
 def test_the_development_on_driven_by_an_agent_with_parallel_3_is_within_3_by_an_agent() -> None:
     on = development(enabled=True, parallel=Parallel(3), driver=Driver.AGENT)
-    assert start_limit(on) == Within(3, Driver.AGENT)
+    assert start_limit(on) == Within(3, Driver.AGENT, shared=SHARED)
 
 
 def test_the_development_off_driven_by_an_agent_limits_to_the_next_to_start_alone() -> None:
     off = development(enabled=False, parallel=Unlimited(), driver=Driver.AGENT)
-    assert start_limit(off) == NextOnly()
+    assert start_limit(off) == NextOnly(shared=SHARED)
 
 
 def test_a_work_item_with_no_complexity_takes_no_place_under_no_limit_driven_by_an_agent() -> None:

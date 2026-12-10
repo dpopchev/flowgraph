@@ -21,6 +21,11 @@ depends_on = [
     "S-0251",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0252 on main at 3cfb0295 in a throwaway record: fgraph add story \"Cases story\" --given G --when W --case 'a=>b' --case 'c=>d' exit 0 \"added S-0001\"; fgraph show S-0001 exit 0 printed given G, when W, \"case 1  a => b\", \"case 2  c => d\", no then and no rule line; --format json held criterion.cases [{\"input\":\"a\",\"output\":\"b\"},{\"input\":\"c\",\"output\":\"d\"}], then null, rules null; one --case exit 2 \"a Then stated in cases takes 2 cases or more, not 1\"; --case beside --rule exit 2 \"argument --rule: not allowed with argument --case\". Class CONFIRMS."
+on = 2026-12-10 20:26:35+00:00
+
 [criterion]
 given = "A record where fgraph add story takes a Then stated as one state or as rules, and refuses one stated as cases"
 when = "fgraph add story TITLE --given G --when W with one --case per case is run, each case an input and its output, then fgraph show of the Story, as text and with --format json"

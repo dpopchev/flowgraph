@@ -5,15 +5,19 @@ settled as B-0115#4 reads them. A pure core: it reads plain data and changes not
 """
 
 import json
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 
 from flowgraph.about.document import entry_part
 from flowgraph.about.rules import RuleTerm
+from flowgraph.about.touched import bucket_of
 from flowgraph.across.knowledge_list import KnowledgeEntry, newest_first
 from flowgraph.across.term_reach import IS_A_EDGE, PART_OF_EDGE
+from flowgraph.brief.model import named_paths
 from flowgraph.knowledge import mark_text, utc_day
+from flowgraph.status.buckets import BACKLOG_BUCKET, IN_PROGRESS_BUCKET
 from flowgraph.term.model import Term
+from flowgraph.work_item import WorkItemRow
 
 
 @dataclass(frozen=True)
@@ -54,16 +58,46 @@ def terms_above(name: str, terms: Mapping[str, Term]) -> list[RuleTerm]:
     return reached
 
 
+def term_items(
+    name: str, governs: Sequence[str], rows: Iterable[WorkItemRow]
+) -> tuple[TermItem, ...]:
+    """The work items not completed that are about the term or whose Tasks name a governed file.
+
+    A row in the Backlog, started or blocked is listed once, as about the term when it is, else
+    as naming the first file its Tasks name. A row about an upper term alone is not listed.
+    """
+    items: list[TermItem] = []
+    for row in rows:
+        bucket = bucket_of(row.state)
+        if bucket not in (BACKLOG_BUCKET, IN_PROGRESS_BUCKET):
+            continue
+        if name in row.about:
+            via = f"about {name}"
+        elif names := named_paths(governs, row.tasks):
+            via = f"names {names[0]}"
+        else:
+            continue
+        items.append(TermItem(row.id, bucket, row.title, via))
+    return tuple(items)
+
+
 def term_rules(
-    name: str, settled_lines: Sequence[KnowledgeEntry], terms: Mapping[str, Term]
+    name: str,
+    settled_lines: Sequence[KnowledgeEntry],
+    terms: Mapping[str, Term],
+    rows: Iterable[WorkItemRow] = (),
 ) -> TermRules:
-    """The settled lines about the term or a term above it, newest first, and the terms above."""
+    """The settled lines about the term or a term above it, newest first, the terms above, items.
+
+    The work items are those of term_items, over the files the lines govern.
+    """
     above = tuple(terms_above(name, terms))
     asked = {name, *(each.name for each in above)}
     lines = tuple(
         entry for entry in newest_first(settled_lines, None) if asked.intersection(entry.about)
     )
-    return TermRules(name, lines, above)
+    governs = tuple(dict.fromkeys(path for entry in lines for path in entry.governs))
+    return TermRules(name, lines, above, term_items(name, governs, rows))
 
 
 def term_text(rules: TermRules) -> str:

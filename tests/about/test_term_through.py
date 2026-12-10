@@ -6,9 +6,18 @@ from datetime import UTC, datetime
 import pytest
 
 from flowgraph.about.rules import RuleTerm
-from flowgraph.about.term import TermRules, term_json, term_rules, term_text, terms_above
+from flowgraph.about.term import (
+    TermRules,
+    term_items,
+    term_json,
+    term_rules,
+    term_text,
+    terms_above,
+)
 from flowgraph.across.knowledge_list import KnowledgeEntry
+from flowgraph.task.model import TaskRow
 from flowgraph.term.model import Term
+from flowgraph.work_item import WorkItemRow
 
 pytestmark = pytest.mark.view
 
@@ -61,3 +70,25 @@ def test_the_json_holds_five_keys() -> None:
         "name",
         "terms",
     ]
+
+
+def row(state: str, about: list[str], names: str = "") -> WorkItemRow:
+    """A work item in that state about those terms, its one Task naming that text."""
+    tasks = [TaskRow("T-0001", "title", names, "", "backlog")] if names else []
+    return WorkItemRow("S-0001", "a title", state, created=NOW, about=about, tasks=tasks)
+
+
+def test_a_work_item_about_the_term_is_listed_with_its_bucket() -> None:
+    assert term_items("a", (), [row("backlog", ["a"])])[0].via == "about a"
+
+
+def test_a_work_item_naming_a_governed_file_is_listed_with_the_file() -> None:
+    assert term_items("a", ("x.py",), [row("started", [], "x.py")])[0].via == "names x.py"
+
+
+def test_a_completed_work_item_is_not_listed() -> None:
+    assert term_items("a", (), [row("completed", ["a"])]) == ()
+
+
+def test_a_work_item_about_an_upper_term_alone_is_not_listed() -> None:
+    assert term_items("a", (), [row("backlog", ["b"])]) == ()

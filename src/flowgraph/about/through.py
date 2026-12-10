@@ -90,7 +90,7 @@ def _is_term(text: str, store: Store) -> bool:
 def _term(name: str, store: Store, chosen: str) -> str:
     """The live lines that are not open about the term and the terms above it, as text or JSON."""
     held = {each: store.terms.load_term(each) for each in store.terms.find_term_names()}
-    rules = term_rules(name, settled(collected(store)), held)
+    rules = term_rules(name, settled(collected(store)), held, rows_by_id(store).values())
     return term_json(rules) if chosen == JSON else term_text(rules)
 
 

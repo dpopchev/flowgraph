@@ -31,12 +31,13 @@ commit = "08463d1edc9e7f83b55cac55945a279f018797ea"
 
 [[tasks]]
 id = "T-1390"
-state = "backlog"
+state = "started"
 title = "Move the list of the ten parts of a criterion into src/flowgraph/work_item/views.py -> criterion_stated read by src/flowgraph/status/show_document.py and src/flowgraph/brief/document.py"
 description = "It changes src/flowgraph/work_item/views.py (the tuple and the function, after the dataclass of the view), src/flowgraph/status/show_document.py (its _criterion and one import) and src/flowgraph/brief/document.py (its _criterion and its import). The ten fields of the view stay as they are: about 15 test files build the view by keyword. Each document keeps a part that says nothing as null. The check was seen failing on main by sonnet-u0096 on 2026-12-10 (exit 1); its sample edit of this Task and the next passed the suite in a plain clone, 8368 passed, with make check not run on it."
 check = "bash -c \"grep -q 'def criterion_stated' src/flowgraph/work_item/views.py && ! grep -q '\\\"hypothesis\\\"' src/flowgraph/status/show_document.py src/flowgraph/brief/document.py\""
 expected_output = "src/flowgraph/work_item/views.py holds the tuple CRITERION_PARTS and the function criterion_stated, which returns the ten parts of the view of a work item by name, in the order given, when, then, observed, expected, steps, seen_on, hypothesis, decision, answer; the _criterion of src/flowgraph/status/show_document.py and of src/flowgraph/brief/document.py are built over criterion_stated, and neither file spells a part name"
 created = 2026-12-10 07:59:45+00:00
+started = 2026-12-10 08:35:54+00:00
 
 [[tasks]]
 id = "T-1391"

@@ -25,3 +25,12 @@ description = "It changes src/flowgraph/graph/rules.py (rule_parts takes all ent
 check = "bash -c 'uv run pytest -q tests/functional/test_graph_lines.py'"
 expected_output = "fgraph graph on a record with a Story, a standing decision about one term that governs no file, and a later line that supersedes an earlier one holds a node of kind line for each of the three lines; an edge \"noted on\" from each line to its item; an edge \"about\" from each line to each of its terms; an edge \"supersedes\" from the later line to the earlier; \"governs\" only from live lines; the superseded line a node with bucket \"superseded\" (a live line keeps bucket null); two runs print the same bytes. EDGES of src/flowgraph/graph/view.py is in the order under, realizes, task of, depends on, filed during, superseded by, supersedes, amends, is a, part of, about, noted on, governs, names (\"realizes\" is placed by the next Task)"
 created = 2026-12-10 08:54:04+00:00
+
+[[tasks]]
+id = "T-1397"
+state = "backlog"
+title = "Raise the criteria of a Feature fgraph graph holds from none to every one a work item realizes -> each a node with a realizes edge from its work item"
+description = "It changes src/flowgraph/graph/view.py (_feature_parts adds the criterion nodes, _item_parts the realizes edges, EDGES gets \"realizes\" after \"under\", a helper for the criterion id FEATURE:N, a colon since FEATURE#N is the ref of a line) and tests/functional/test_graph_criterion.py (new). The text of a criterion is read with criterion_at of src/flowgraph/feature/realizes.py, which it does not change. After T-1396, since both change EDGES. From the draft of drafter sonnet-s0265 of 2026-12-10: no existing test builds a --realizes record, so no existing test fails; the check exited 4 on main."
+check = "bash -c 'uv run pytest -q tests/functional/test_graph_criterion.py'"
+expected_output = "fgraph graph on a Feature F-0001 with two criteria and a Story under it added with --realizes 1 holds a node F-0001:1 of kind criterion, titled with the text of the criterion, bucket null, and no node F-0001:2; an edge (\"realizes\", the Story, F-0001:1); a Story that realizes none, or stands alone, gives no such node or edge. EDGES of src/flowgraph/graph/view.py holds \"realizes\" right after \"under\""
+created = 2026-12-10 08:54:23+00:00

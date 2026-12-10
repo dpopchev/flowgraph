@@ -1,11 +1,13 @@
 id = "B-0133"
-state = "backlog"
+state = "started"
 title = "Cut the files a Task's description names that fgraph commit leaves out of its commit because a later Task's expected output mentions them, from every one to none"
 about = [
     "task",
 ]
 complexity = "low"
 created = 2026-12-09 13:42:04+00:00
+started = 2026-12-10 00:03:58+00:00
+agent = "haiku-b0133"
 filed_during = "S-0247"
 
 [criterion]

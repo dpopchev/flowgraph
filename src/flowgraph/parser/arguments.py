@@ -14,7 +14,7 @@ from functools import cache
 from pathlib import Path
 
 from flowgraph.parser.add import add_kinds
-from flowgraph.parser.base import HELP, Commands, new_command
+from flowgraph.parser.base import HELP, Commands, WholeWordsFormatter, new_command
 from flowgraph.parser.commit import commit_command
 from flowgraph.parser.context import context_command
 from flowgraph.parser.goal import goal_command
@@ -66,7 +66,11 @@ def build_command_line() -> CommandLine:
     Built on the first call, the same object after: every run parses with it and none changes it.
     """
     parser = argparse.ArgumentParser(
-        prog="fgraph", description=DESCRIPTION, add_help=False, color=False
+        prog="fgraph",
+        description=DESCRIPTION,
+        add_help=False,
+        color=False,
+        formatter_class=WholeWordsFormatter,
     )
     parser.add_argument(*HELP, action="store_true", help="show this help menu and exit")
     parser.add_argument(

@@ -2,7 +2,7 @@
 
 import argparse
 
-from flowgraph.parser.base import Commands, new_command
+from flowgraph.parser.base import Commands, WholeWordsFormatter, new_command
 from flowgraph.shortfall.document import ShortfallFormat
 
 
@@ -18,6 +18,7 @@ def shortfall_command(commands: Commands) -> argparse.ArgumentParser:
         "List where the record falls short of its vocabulary, by kind: item-about-no-term, "
         "term-nothing-is-about, standing-line-no-file-no-term or standing-line-path-gone."
     )
+    shortfall.formatter_class = WholeWordsFormatter
     shortfall.add_argument(
         "--format",
         default=ShortfallFormat.TEXT,

@@ -22,6 +22,11 @@ depends_on = [
 ]
 filed_during = "S-0230"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0245 on 2026-12-10 on main at a7a04553 (installed fgraph rebuilt by the landing), in a throwaway record whose Story S-0001 is in the Backlog (added, never started) and holds the live standing line S-0001#1 that governs no file and is about no term. Its controls: S-0001#3 about the term widget, S-0001#5 that governs src/a.py, and the bare line S-0001#4, superseded by S-0001#5. fgraph shortfall exits 0 and prints \"standing-line-no-file-no-term (1)\", then \"S-0001#1  BARE-LINE: a live standing rule with no file and no term\". fgraph shortfall --format json exits 0; the same kind has found [{\"bucket\": null, \"subject\": \"S-0001#1\", ...}]. The tool shortfall, through fgraph mcp tools/call, answers the same JSON. None of the three runs lists a control line. git log and the sha256 of the record's files are the same before and after each run: it writes nothing."
+on = 2026-12-10 06:05:20+00:00
+
 [criterion]
 given = "a record that holds a live standing line that governs no file and is about no term, on an item of the Backlog, and the read of S-0230"
 when = "the developer runs the read, as text or JSON, a command or a tool"

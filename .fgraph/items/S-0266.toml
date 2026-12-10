@@ -1,5 +1,5 @@
 id = "S-0266"
-state = "backlog"
+state = "started"
 title = "Raise the questions fgraph about answers across several edges from three to four: of a term, the live lines about it and about each term it is a kind or part of, with the files and the open work items they reach"
 description = "The question of the domain model and of the reach of a change: what rules hold for a word of the vocabulary, which files they reach, and which work not yet completed touches them. Widened on 2026-12-10 on the word of the developer (agree, the review of the Backlog) to the work items not completed that are about the term or whose Tasks name the files its lines govern, as the question of a ref lists the started work items on its files (S-0177). It reads the files of the record as the three questions of F-0035 do, with no index (Q-0005). The lines listed are those of B-0115#4: live and not open. fgraph about TERM without --through prints what it prints today. Settled at the draft: what fgraph about TERM --through answers today (its help names no term), whether the terms that are a kind or a part of the term asked are followed too, whether a work item in Backlog is listed beside a started one, the help of --through, the argument through of the tool about of fgraph mcp, and whether the fourth question joins the bound of make bench (U-0041). Governed by B-0115#4 (src/flowgraph/about/through.py and src/flowgraph/about/file.py among its files). Its Tasks are drafted by the drafter and agreed before it starts."
 parent = "F-0050"
@@ -11,6 +11,7 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-10 08:20:14+00:00
+started = 2026-12-10 10:04:24+00:00
 
 [criterion]
 given = "A record that holds a term that is part of a second term, a standing line about the first that governs a file, a standing line about the second, a work item in Backlog about the first term and a started work item whose Task names the governed file, where fgraph about --through answers of a work item, of the ref of a line and of a file alone"

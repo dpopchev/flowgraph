@@ -1,5 +1,5 @@
 id = "S-0265"
-state = "started"
+state = "completed"
 title = "Raise the live knowledge lines fgraph graph holds as nodes from those that govern a file to every one, each with the edges to its item, its terms and the line it supersedes"
 description = "Today the graph holds 11 kinds of edge (EDGES of src/flowgraph/graph/view.py:33-45) and a line is a node only when it is live and governs a file (its docstring, read by the coordinator; src/flowgraph/graph/rules.py not read): a line that governs no file, the terms a line is about, what a line supersedes and the criterion a work item realizes are in no edge. Nothing new is stored: each edge is read from what a note or an add already writes. The bytes of the document change, so the tests that pin it change with it; two runs on one record still print the same bytes. Settled at the draft: the names of the new kinds of edge and their place in the order, whether a superseded line is a node, how the criterion of a Feature, which is no node today, is the end of an edge, and the bound of make bench. No standing line about the graph was found on 2026-12-10. Its Tasks are drafted by the drafter and agreed before it starts."
 parent = "F-0050"
@@ -12,7 +12,9 @@ about = [
 complexity = "medium"
 created = 2026-12-10 08:20:08+00:00
 started = 2026-12-10 09:27:59+00:00
+completed = 2026-12-10 10:04:24+00:00
 agent = "sonnet-s0265"
+commit = "9d061b9d"
 
 [criterion]
 given = "A record that holds a Story under a Feature, realizing its first criterion, with two lines noted on it: a standing decision about one term that governs no file, and a later line that supersedes an earlier one"

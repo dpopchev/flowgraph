@@ -55,6 +55,15 @@ started = 2026-12-10 11:01:34+00:00
 completed = 2026-12-10 11:06:53+00:00
 commit = "23d50dfcf7ea89b60f44da364071bc2e120f9356"
 
+[[tasks]]
+id = "T-1426"
+state = "backlog"
+title = "Cut the lines of src/flowgraph/parser/item_commands.py left by T-1409 from 262 to at most 250 -> the decision options of complete and land added by one helper"
+description = "It changes src/flowgraph/parser/item_commands.py alone. Filed by the coordinator on 2026-12-10 under F-0050#4: T-1409 was completed at fe338064 on its pytest check with that file at 262 lines, above MAX_LINES 250, which make check fails at its lines target; lane sonnet-s0262 wrote the fold (248 lines), uncommitted in the worktree, and make check exited 0 with it (8425 passed). A closed Task's output is changed by a new Task. Another sighting of B-0127."
+check = "bash -c 'test \"$(wc -l < src/flowgraph/parser/item_commands.py)\" -le 250'"
+expected_output = "src/flowgraph/parser/item_commands.py holds at most MAX_LINES 250 lines, the --decision, --answer, --about and --governs options of fgraph complete and fgraph land added by one helper (_add_decision), with the same flags and help, so the lines target of make check passes"
+created = 2026-12-10 11:07:28+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "From the draft of drafter sonnet-s0262 of 2026-12-10, seen in its sample: once T-1409 lands, fgraph show Q-nnnn of a landed Spike prints its decision under the criterion and the same text under Knowledge, and the record holds it twice, on the criterion and as the line, against F-0050#2 (a fact written once). Left as drafted; open for the developer: show skips the line, the line is the one home and the criterion reads it (a change of the criterion forms of F-0049), or the two copies stay."

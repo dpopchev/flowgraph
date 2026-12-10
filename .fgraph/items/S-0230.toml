@@ -19,30 +19,51 @@ then = "it lists each of the two under its bucket and writes nothing"
 
 [[tasks]]
 id = "T-1377"
-state = "backlog"
+state = "completed"
 title = "Add the command fgraph shortfall that lists the items about no term by bucket as text -> fgraph shortfall exits 0 and lists them"
 description = "Changes src/flowgraph/shortfall/__init__.py (new: exports shortfall_output), src/flowgraph/shortfall/model.py (new: Kind StrEnum, its first member ITEM_ABOUT_NO_TERM = \"item-about-no-term\"; Finding), src/flowgraph/shortfall/items.py (new: items_about_no_term over the nodes and edges of flowgraph.graph), src/flowgraph/shortfall/document.py (new: READERS, the registry of kinds, and shortfall_output), src/flowgraph/parser/shortfall.py (new: the parser of the command), src/flowgraph/parser/arguments.py (the command in the map), src/flowgraph/parser/views.py (the case shortfall), src/flowgraph/parser/locked.py (shortfall in READS, no lock), tests/functional/test_shortfall.py (new: the criterion, through fgraph as the other functional tests do), tests/shortfall/test_items.py (new: unit tests of items_about_no_term), tests/parser/test_help.py (the command in its list), docs/reference.md (the command among the Commands, and the add warning of an item about no term pointing to it), docs/domain-model.md (the untagged warning: the read lists them). src/flowgraph/cli.py and src/flowgraph/parser/command.py stay untouched (245 and 250 lines). Decided by S-0230#3; drafted by drafter sonnet-s0230 on 2026-12-10 (at the parent fgraph shortfall exits 2, invalid choice)."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_shortfall.py tests/shortfall/test_items.py tests/parser/test_help.py"
 expected_output = "fgraph shortfall, on a record holding a Backlog item and a completed item about no term, a tagged item and a removed item about no term, exits 0, prints the heading item-about-no-term with its count, then each bucket (backlog, in-progress, completed) with the id and title of each item about no term under it; it lists no tagged item, no removed item and no Task, prints the heading with count 0 when there is none, and writes nothing (the record byte-equal before and after)"
 created = 2026-12-10 01:14:51+00:00
+started = 2026-12-10 05:04:12+00:00
+completed = 2026-12-10 05:05:31+00:00
+commit = "2681955f74644a5193942eaf3d85a1c20862cdf5"
 
 [[tasks]]
 id = "T-1378"
-state = "backlog"
+state = "completed"
 title = "Add the option --format json to fgraph shortfall -> the same findings print as one JSON document"
 description = "Changes src/flowgraph/shortfall/document.py (shortfall_output takes the format: a StrEnum ShortfallFormat and a ShortfallFormatError, as src/flowgraph/across/term_document.py does), src/flowgraph/shortfall/model.py (only if the JSON needs it), src/flowgraph/parser/shortfall.py (the option --format), src/flowgraph/parser/views.py (passes the format), tests/functional/test_shortfall_json.py (new), tests/shortfall/test_document.py (new: the JSON document and the refusal), docs/reference.md (the option and its JSON). Drafted by drafter sonnet-s0230 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_shortfall_json.py tests/shortfall/test_document.py"
 expected_output = "fgraph shortfall --format json prints one JSON document, keys sorted, indent 2: {\"kinds\": [{\"kind\": \"item-about-no-term\", \"found\": [{\"subject\": ID, \"bucket\": ..., \"title\": ...}]}]}, every kind of the registry present even with found empty; --format of another word is refused, exit 2, naming the word and the formats text and json"
 created = 2026-12-10 01:14:52+00:00
+started = 2026-12-10 05:05:34+00:00
+completed = 2026-12-10 05:06:39+00:00
+commit = "baddfda87081621e7bf29a325d617fbd9b01cdfc"
 
 [[tasks]]
 id = "T-1379"
-state = "backlog"
+state = "completed"
 title = "Add the tool shortfall to fgraph mcp -> tools/list names it and its call answers what fgraph shortfall --format json prints"
 description = "Changes src/flowgraph/mcp/reads.py (the tool SHORTFALL appended to READ_TOOLS, a short description in the style of U-0094), tests/mcp/reads/test_shortfall_tool.py (new), tests/mcp/reads/test_status_tool.py (the read tools seven, in order), tests/mcp/tools/test_listed_size.py (CEILING raised by the measured size of the shortfall entry, the number said in the commit body), docs/agents.md (mcp__fgraph__shortfall in the list of the tools, in the order of tools/list), docs/reference.md (the tool named where the tools are listed). The last Task of S-0230; make check before its commit. Drafted by drafter sonnet-s0230 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/reads/test_shortfall_tool.py tests/mcp/reads/test_status_tool.py tests/mcp/tools/test_listed_size.py tests/functional/test_agents.py"
 expected_output = "tools/list of fgraph mcp holds the tool shortfall, last of the read tools, taking only the directory; its call answers the text fgraph shortfall --format json prints there; the ceiling of the tools array is raised by the size of its own entry alone (S-0230#3)"
 created = 2026-12-10 01:14:54+00:00
+started = 2026-12-10 05:06:41+00:00
+completed = 2026-12-10 05:18:41+00:00
+commit = "c5f1f2ede9a61435dd480953e9aab6b391421111"
+
+[[tasks]]
+id = "T-1383"
+state = "completed"
+title = "Fix the lint of the files T-1378 committed -> ruff check and ruff format --check pass on them"
+description = "Changes src/flowgraph/parser/shortfall.py (import order, the help line over 100 columns), src/flowgraph/shortfall/document.py (import formatting), tests/functional/test_shortfall_json.py (a line over 100 columns). Lint fixes alone of the output of the closed T-1378, which completed on its pytest check while development.lint of this repository is unset (B-0127#3); found by lane sonnet-s0230 at make check before the commit of T-1379, whose brief does not name these files. Added by the coordinator on 2026-12-10."
+check = "uv run ruff check src/flowgraph/parser/shortfall.py src/flowgraph/shortfall/document.py tests/functional/test_shortfall_json.py && uv run ruff format --check src/flowgraph/parser/shortfall.py src/flowgraph/shortfall/document.py tests/functional/test_shortfall_json.py"
+expected_output = "ruff check and ruff format --check exit 0 on src/flowgraph/parser/shortfall.py, src/flowgraph/shortfall/document.py and tests/functional/test_shortfall_json.py (import order, import formatting, lines over 100 columns), with no change of behavior"
+created = 2026-12-10 05:12:33+00:00
+started = 2026-12-10 05:13:55+00:00
+completed = 2026-12-10 05:14:12+00:00
+commit = "ab40ffe738ae6bd8bcc898bd4dc9f77d234f2a78"
 
 [[knowledge]]
 kind = "finding"
@@ -70,3 +91,13 @@ mark = "standing"
 about = [
     "term",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "From the hand-back of lane sonnet-s0230 on 2026-12-10: (1) on T-1377 and T-1378 the code was written before the checks were run red as separate runs; the checks failed before the files existed (new test files, a new command), but no red run was seen. (2) The refusal of fgraph shortfall --format xml prints the argparse usage line first, then the fgraph: error: line, so tests/functional/test_shortfall_json.py asserts the last line of stderr. (3) The ceiling of the tools array of tests/mcp/tools/test_listed_size.py is raised from 18384 to 18649 (+265: the compact entry of shortfall, 264, and its comma; the array measured 18351 before and 18616 after)."
+noted = 2026-12-10 05:12:58+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Met on 2026-12-10: T-1383, added while T-1379 was started, could not start (\"T-1383 cannot start: T-1379 is started -- complete or block it first\"), and fgraph block refuses a Task in the Backlog. The way through: the coordinator blocks the started Task, waiting on the new one (T-1379 waiting on T-1383); the lane then starts and completes the new Task and unblocks the first."
+noted = 2026-12-10 05:13:59+00:00

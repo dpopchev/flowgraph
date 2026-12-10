@@ -21,6 +21,7 @@ from flowgraph.item.id import id_spelled, is_task_id
 from flowgraph.item.moves import load_holder
 from flowgraph.record import Config, branched
 from flowgraph.record.archive import check_archived
+from flowgraph.shortfall import shortfall_output
 from flowgraph.status import tops_of
 from flowgraph.status.next import start_limit_of
 from flowgraph.store.store import Store
@@ -94,6 +95,8 @@ def view_said(
             return Said(
                 context_output(args.budget, store, tops_of(config.status), start_limit_of(config))
             )
+        case "shortfall":
+            return Said(shortfall_output(args.format, store))
         case "show":
             if "#" in args.id:
                 return Said(line_shown(args.id, store, args.format))

@@ -26,6 +26,21 @@ record with no term.
 whole list; a name given twice is listed once, and a name that is no term is refused as `fgraph
 show` refuses it, with nothing on stdout.
 
+`fgraph shortfall` lists where the record falls short of its vocabulary, one heading a kind, as
+`item-about-no-term (2)`; the first kind lists the Features and work items about no term, never a
+Task, under their bucket (`backlog`, `in-progress`, `completed`; a removed item is left out), each
+as its id and its title. A kind that found nothing prints its heading with the count 0. It writes
+nothing and takes no lock (S-0230). `--format json` prints the same findings as one JSON
+document, `{"kinds": [{"kind": "item-about-no-term", "found": [{"bucket": ..., "subject": ID,
+"title": ...}]}]}`, keys sorted, every kind present even with `found` empty; another format is
+refused, exit 2, naming the word and the formats `text` and `json`.
+
+```sh
+fgraph shortfall            # item-about-no-term (1)
+                            #   backlog (1)
+                            #     S-0003  the title of an item about no term
+```
+
 A term is of the process of fgraph when its name is one of the 22 fgraph holds
 (backlog, blocked, bucket, bug, completed, criterion, delivery, development,
 feature, gate, in-progress, knowledge-line, landing, planned, record, removed,
@@ -88,7 +103,7 @@ option beside `--name` and `--name` on the id of a work item, a Feature or a Tas
 An add of a Story, an Upkeep, a Bug, a Spike or a Feature given no `--about` still
 exits 0 and prints its `added ID` line alone on stdout. On stderr it writes one line,
 `fgraph: warning: ID is about no term: tag it with fgraph amend ID --about TERM`, naming
-the item and the amend that tags it (S-0215). `fgraph add task` is never warned, as it takes
+the item and the amend that tags it (S-0215); `fgraph shortfall` lists every item about no term. `fgraph add task` is never warned, as it takes
 no `--about`. An add of a term of the process (`fgraph add term gate`, a name of the process)
 is taken and writes one line on stderr, naming it and saying what it cannot be
 (`fgraph: warning: gate is a term of the process: it cannot be removed, renamed or amended, so
@@ -620,9 +635,9 @@ the checkout of main or the worktree of a work item, and is given what the comma
 prints; a refusal comes back as its one line. The server writes nothing itself
 its reply to initialize gives one sentence of instructions that names the tool context, the
 read a session calls first. The server writes nothing itself
-and ends when the session closes its input; the six reads of fgraph mcp are
-status, brief, show, knowledge, about and context, the five given the JSON its command prints
-with `--format json`; the tool show takes the ref of a knowledge line too, as `S-0001#2`; the tool knowledge takes, each as the option of the command,
+and ends when the session closes its input; the seven reads of fgraph mcp are
+status, brief, show, knowledge, about, context and shortfall, the six given the JSON its command prints
+with `--format json`; the tool shortfall takes only the directory and answers what `fgraph shortfall --format json` prints; the tool show takes the ref of a knowledge line too, as `S-0001#2`; the tool knowledge takes, each as the option of the command,
 kind, about, search, live,
 unreached and mark (standing or open), so a session reads the live standing lines alone with
 live and mark; the tool status gives the short document of

@@ -37,3 +37,12 @@ description = "It changes src/flowgraph/held/file.py (RulesFile joined to AnyCri
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/held/test_rules_file.py && uv run pytest -q -p no:cacheprovider tests/held tests/work_item tests/story tests/store && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright && make lines'"
 expected_output = "A Story file holds rules = [...] under [criterion] beside given and when and reads back equal; a file with both then and rules, or a single rule, is refused at the read naming the file; a file of given, when and then reads as before; the knowledge table of held/file.py moves to src/flowgraph/held/knowledge_file.py so file.py stays under MAX_LINES 250"
 created = 2026-12-10 16:15:20+00:00
+
+[[tasks]]
+id = "T-1439"
+state = "backlog"
+title = "Take --rule in fgraph add story -> exactly one of --then and --rule is given, and a Story of two rules or more is added"
+description = "It changes src/flowgraph/parser/add.py (a required exclusive group of --then and --rule, append; usage (--then STATE | --rule RULE)), src/flowgraph/parser/stated.py (a story with --rule builds make_rules; the upkeep stays make_scenario), src/flowgraph/parser/refusals.py (RulesError exits 2), tests/parser/test_add_story_rules.py (new; it asserts the refusal text, since the functional harness shows an argparse message in neither stream, S-0248) and docs/reference.md (the add of a Story, near line 866: --rule and its refusals). From the draft of opus-s0251; the first command exited 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/parser/test_add_story_rules.py && uv run pytest -q -p no:cacheprovider tests/parser tests/functional/test_add_story.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright'"
+expected_output = "fgraph add story T --given G --when W --rule R1 --rule R2 prints added S-0001 and exits 0; --rule beside --then exits 2 with \"argument --rule: not allowed with argument --then\"; neither exits 2 with \"one of the arguments --then --rule is required\"; one rule exits 2 with the RulesError line, and a blank rule with \"rule 2 is empty\""
+created = 2026-12-10 16:15:26+00:00

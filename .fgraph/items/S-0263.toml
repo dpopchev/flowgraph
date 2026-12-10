@@ -45,13 +45,15 @@ commit = "2ca1dfda2ea345e181080823567446cac7565792"
 
 [[tasks]]
 id = "T-1416"
-state = "started"
+state = "completed"
 title = "Describe the three counts of fgraph flow in the docs -> docs/reference.md and docs/domain-model.md name the terms and the knowledge lines counted per week"
 description = "It changes docs/reference.md and docs/domain-model.md, which other Tasks of F-0050 change in other passages. From the draft of haiku-s0263; the check exited 1 on main."
 check = "bash -c 'grep -q \"knowledge lines superseded per week\" docs/reference.md'"
 expected_output = "The fgraph flow paragraph and example of docs/reference.md (from line 1120) and the fgraph flow entry of docs/domain-model.md (line 1528) name the terms added and the knowledge lines noted and superseded per week, their JSON keys, and that they use the windows of the completed items"
 created = 2026-12-10 09:24:00+00:00
 started = 2026-12-10 12:10:48+00:00
+completed = 2026-12-10 12:11:38+00:00
+commit = "ced8b0d7de1398d9b477ec3c981079415ff8824d"
 
 [[knowledge]]
 kind = "finding"

@@ -1,5 +1,5 @@
 id = "B-0146"
-state = "started"
+state = "completed"
 title = "Cut the dotted words in the description of a Task, as 0.x, that fgraph reads as files the Task names from every one seen to none"
 description = "Seen on 2026-12-10 in Q-0011: T-1448 was refused at the note commit de8c8ab9 while its description held \"fgraph 0.x where the probe ran ...\" and completed once that sentence was amended away (T-1436 before it named src/lane.py, read rightly as a file). Run by drafter haiku-b0146 in throwaway records: the steps exit 2 at the complete; the same with the description \"Seen on fgraph 0.48.0.\" exit 0, so the trigger is 0.x, not the version number, as first filed. Cause read in the source: names_a_file of src/flowgraph/development/named_sha.py reads a word as a file when it holds a slash or ends in a dot and a letter (_EXTENSION, line 30); src/flowgraph/work_item/overlap.py reads a file by PurePosixPath(word).suffix, so 0.48.0 holds a start there too (read, not run)."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-10 16:17:46+00:00
 started = 2026-12-10 17:43:32+00:00
+completed = 2026-12-10 18:16:30+00:00
 agent = "haiku-b0146"
+commit = "c6812b05"
 filed_during = "Q-0011"
 
 [criterion]

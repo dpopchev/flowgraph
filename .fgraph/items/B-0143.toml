@@ -31,3 +31,8 @@ about = [
 governs = [
     "src/flowgraph/status/show.py",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Decided by the coordinator on 2026-12-10 from the draft of drafter sonnet-b0143 (routine judgment calls, open to the developer): the help phrase is option (a), \"the commands that reproduce it from an empty repository\", on --steps of fgraph add bug and fgraph amend and on steps of the tools add_bug and amend, and in docs/reference.md and docs/domain-model.md where they restate it; CEILING of tests/mcp/tools/test_listed_size.py is raised to 18697 for the 58 characters it adds, as B-0141 did; the Task rows of fgraph show of a Task and the Feature block of fgraph brief are left out and filed as their own Bug. Settles items (1) and (3) of B-0143#1. Seen also on fgraph 0.45.0 (7fd38688) by the drafter, on observed, expected, steps and description alike; the steps of B-0143 were amended with the git identity lines fgraph init needs."
+noted = 2026-12-10 07:29:35+00:00

@@ -48,13 +48,15 @@ commit = "85a0673d33be158f7eeb95e6c683c670c6c7dbff"
 
 [[tasks]]
 id = "T-1470"
-state = "started"
+state = "completed"
 title = "Add the option --test to fgraph add bug -> a Bug is added with the id of its failing test, and an add with both --steps and --test or with neither is refused"
 description = "It changes src/flowgraph/parser/add.py (--steps and --test in one required exclusive group), src/flowgraph/parser/stated.py (a bug with --test builds make_failing), src/flowgraph/parser/refusals.py (FailingTestError exits 2), tests/parser/test_add_bug_test.py (new) and tests/functional/test_bug_test.py (new). The help of add bug changes; docs/reference.md is the last Task's. The sample failed no existing test. The first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/parser/test_add_bug_test.py tests/functional/test_bug_test.py && uv run pytest -q -p no:cacheprovider tests/parser && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "fgraph add bug TITLE --observed O --expected E --seen-on V --test tests/x.py::test_y prints added B-0001 and exits 0, and fgraph show prints its test; --steps with --test exits 2 with \"argument --steps: not allowed with argument --test\"; neither exits 2 with \"one of the arguments --steps --test is required\"; a malformed id exits 2 with its one-line error and no traceback"
 created = 2026-12-10 21:01:02+00:00
 started = 2026-12-10 21:20:14+00:00
+completed = 2026-12-10 21:22:16+00:00
+commit = "bad5afa18b2ca9e93891441c070a378c298c15d2"
 
 [[tasks]]
 id = "T-1471"

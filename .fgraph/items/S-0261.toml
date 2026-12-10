@@ -59,3 +59,20 @@ created = 2026-12-10 09:13:24+00:00
 started = 2026-12-10 11:38:53+00:00
 completed = 2026-12-10 11:42:25+00:00
 commit = "fdaf14e3862630efb6dfe399c43a1fb240326cf5"
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph context prints of a standing line its first sentence, ended by a full stop before a capital letter or the end, cut to 200 characters with its three dots, and no summary is stored. The rest of S-0228#2 stands: the budget goes to the status, then the term names, then the live standing lines newest first up to half of what remains, then the open lines; a standing line prints its ref, its files or \"no file\" and its terms or \"no term\"; a section that leaves lines out ends in a closing line that counts them; the default budget is 10000. Why: a line is written rule first, so its first sentence says alone what it rules (F-0050#2). Not taken: a cut at 100, which kept 1 of 103 first sentences whole. Decided by the coordinator on 2026-12-10 under F-0050#4, at the landing of S-0261."
+noted = 2026-12-10 11:46:24+00:00
+mark = "standing"
+about = [
+    "context",
+    "summary",
+]
+governs = [
+    "src/flowgraph/context/model.py",
+    "src/flowgraph/context/read.py",
+]
+supersedes = [
+    "S-0228#2",
+]

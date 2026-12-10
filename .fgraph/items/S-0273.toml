@@ -1,0 +1,16 @@
+id = "S-0273"
+state = "backlog"
+title = "Raise the reads of fgraph about that take the lines of a term from the terms above it from one to every one"
+description = "Follows from the decision of Q-0011, landed at ccdf5ab2 (answer yes, decided by the developer on 2026-12-10): the lines of a term are read up, through the terms it is a kind or part of. Today bare fgraph about TERM (src/flowgraph/about/view.py:124, terms_under at view.py:100) and fgraph about T1 T2 --through (src/flowgraph/about/several.py:98) read down; fgraph about TERM --through reads up through terms_above (src/flowgraph/about/term.py:43). Left to the draft: which work items the bare read lists once it reads up (docs/domain-model.md:1101-1104 gives the rule of --through), the docs at docs/domain-model.md:983-988 and 1107-1109, and whether terms_under goes. B-0145 (the several-ids read keeps standing lines alone) touches src/flowgraph/about/several.py too, so the two serialize. Its Tasks are drafted by the drafter."
+about = [
+    "term",
+    "knowledge-line",
+]
+complexity = "medium"
+created = 2026-12-10 16:32:24+00:00
+filed_during = "Q-0011"
+
+[criterion]
+given = "A record with the terms gate and lane, lane related part-of gate, a standing line about gate and a standing line about lane"
+when = "fgraph about lane, fgraph about gate and fgraph about lane gate --through are run"
+then = "fgraph about lane lists the line about gate beside its own, marked as reached through gate; fgraph about gate lists the line about gate alone, not the line about lane; fgraph about lane gate --through reads its terms up, as fgraph about lane --through does"

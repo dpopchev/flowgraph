@@ -86,3 +86,13 @@ created = 2026-12-10 21:01:05+00:00
 started = 2026-12-10 21:24:12+00:00
 completed = 2026-12-10 21:26:12+00:00
 commit = "61ffed1bec4e2ccadfa3c958b168b38c5d3a4cc8"
+
+[[knowledge]]
+kind = "finding"
+text = "The red of the five Tasks of S-0260 was not observed before their edits, and docs/domain-model.md near lines 918-925 does not yet say that the no at verify of a Bug stated with a test files a Bug keeping that test. Lane sonnet-s0260 wrote each test beside its code; each check was read failing at main by drafter sonnet-s0260 (exit 4 or 1), so the order of the lane is unproved, not the checks. The doc point is in docs/reference.md alone, since T-1472 named other lines of the domain model. Also: argparse names the later option, so --steps S --test T prints \"argument --test: not allowed with argument --steps\". Reported by lane sonnet-s0260 on 2026-12-10, noted by the coordinator."
+noted = 2026-12-10 21:28:14+00:00
+mark = "open"
+about = [
+    "bug",
+    "form",
+]

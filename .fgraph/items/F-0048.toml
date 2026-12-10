@@ -42,3 +42,8 @@ about = [
     "term",
     "knowledge-line",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "On 2026-12-10 the coordinator added T-1383 to S-0230, a Task of lint fixes alone (ruff) in src/flowgraph/parser/shortfall.py, src/flowgraph/shortfall/document.py and tests/functional/test_shortfall_json.py, the output of the closed T-1378. Lane sonnet-s0230 found them at make check before the commit of T-1379, whose brief does not name them, and fgraph commit refused T-1379 (scope rule 4: a closed Task's output is changed by a new Task). The criterion and the scope of S-0230 are unchanged."
+noted = 2026-12-10 05:12:47+00:00

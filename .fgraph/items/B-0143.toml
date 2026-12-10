@@ -18,13 +18,15 @@ seen_on = "fgraph 0.44.0"
 
 [[tasks]]
 id = "T-1387"
-state = "started"
+state = "completed"
 title = "Indent the later lines of a field of several lines in fgraph show -> every later line sits under the column of the first value"
 description = "Changes src/flowgraph/status/show.py: a helper field_line(label, text, width=13) that puts a newline plus 2 + width spaces in place of each newline of the text, used in the stated comprehension of show_text and in the described lists of show_text and feature_text. Adds tests/status/test_show_multiline.py: show_text and feature_text with observed, expected, steps and description of two lines. Adds tests/functional/test_bug_steps_lines_shown.py: the criterion of B-0143, a throwaway repository with a Bug of steps of two lines shown by fgraph show, each later line at 15 spaces. Changes tests/brief/test_text.py: one case, a brief of a Bug with steps of two lines. Out of scope: the Task rows of src/flowgraph/status/show_task.py and the Feature block of src/flowgraph/brief/text.py (B-0144)."
 check = "uv run pytest -q tests/functional/test_bug_steps_lines_shown.py tests/status/test_show_multiline.py tests/brief/test_text.py"
 expected_output = "fgraph show and fgraph brief of a Bug whose observed, expected and steps hold two lines print each second line at 15 spaces; a description of several lines of a work item or a Feature does the same; a field of one line prints as before; tests/functional/test_bug_steps_lines_shown.py and tests/status/test_show_multiline.py pass"
 created = 2026-12-10 07:29:45+00:00
 started = 2026-12-10 07:30:13+00:00
+completed = 2026-12-10 07:31:26+00:00
+commit = "a6d765ff76208f44ba1ae6c04c61a6fdcedb5097"
 
 [[tasks]]
 id = "T-1388"

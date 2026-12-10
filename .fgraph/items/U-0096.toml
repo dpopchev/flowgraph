@@ -18,13 +18,14 @@ then = "Each prints what it printed before the change, and the parts of a criter
 
 [[tasks]]
 id = "T-1389"
-state = "backlog"
+state = "started"
 title = "Add the characterization test of the criterion in show and brief -> the three outputs of a Story, a Bug filed with its steps and a completed Spike pinned"
 description = "A guard: it passes on its first run and pins what the two Tasks after it must not change, since nothing else of U-0096 observes that show and brief print what they printed before. It changes tests/status/test_criterion_unchanged.py alone. The tests that already mention the parts are read first and the guard is kept to what they do not pin. The case of several lines pins B-0143#2. From the draft of sonnet-u0096 of 2026-12-10, which did not write or run it."
 check = "uv run pytest tests/status/test_criterion_unchanged.py -q"
 guard = true
 expected_output = "tests/status/test_criterion_unchanged.py: for a Story with its Given, When and Then, a Bug with its observed, expected, steps and seen on, and a completed Spike with its hypothesis, decision and answer, it builds the view of the item and compares the text of fgraph show, the JSON of fgraph show and the JSON of the brief against literals written from what main prints today; the steps of the Bug are of several lines, each later line under the column of its first value"
 created = 2026-12-10 07:59:26+00:00
+started = 2026-12-10 08:34:57+00:00
 
 [[tasks]]
 id = "T-1390"

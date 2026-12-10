@@ -12,3 +12,13 @@ filed_during = "S-0266"
 
 [criterion]
 hypothesis = "If the lines of a term mean the lines about it and about each term it is a kind or part of (upward), then fgraph about TERM and fgraph about T1 T2 --through, which today read down through terms_under, are changed to read up as fgraph about TERM --through does since S-0266, and no reader of a term reads down. Yes or no?"
+
+[[tasks]]
+id = "T-1436"
+state = "backlog"
+title = "Write the progress note of Q-0011 with its proposed answer, decision and probe run -> the note kept on the Spike"
+description = "Changes no file of the repository: a guard, as the one Task of a Spike is (T-1429 of Q-0010, T-1341 of Q-0009), since fgraph complete refuses a Task that is not a guard at a commit that changes only the record. Completed at the commit of the note. The probe runs in a throwaway git repository outside the checkout: fgraph init; terms gate, lane, runner; fgraph relate lane part-of gate; fgraph relate lane is-a runner; two Stories about lane; standing lines about lane (governs src/lane.py) and about gate; then fgraph about lane, fgraph about gate, fgraph about lane --through and fgraph about lane gate --through. From the draft of haiku-q0011 of 2026-12-10 at a7982c2d, which proposes yes (read up) and saw the check exit 4 on main."
+check = "bash -c 'uv run fgraph show Q-0011 --format json | jq -e \".progress[] | select(.text | startswith(\\\"Proposed answer: \\\"))\"'"
+guard = true
+expected_output = "A note of kind progress on Q-0011, written in the worktree of the Spike with fgraph note Q-0011 --progress, that opens with the proposed answer, yes or no, and holds: each reader of a term today and the direction it reads, with file:line; the probe in a throwaway record with a term related is-a and part-of, its commands and output; the proposed direction, what changes if it is taken and the Stories it files, or none"
+created = 2026-12-10 16:10:48+00:00

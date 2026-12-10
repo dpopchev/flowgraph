@@ -29,7 +29,7 @@ A type exists because the work ends differently, never because of its size.
 |---|---|---|
 | `Story` | new behavior | the behavior is on `main` |
 | `Bug` | a behavior that fails | the fixed behavior is on `main` |
-| `Spike` | a question to answer | the decision and the yes or no are written |
+| `Spike` | a question to answer | the decision and the yes or no are written, the decision kept as a standing knowledge line |
 | `Upkeep` | work that keeps the behavior and changes the inside | the behavior is proven unchanged on `main` |
 
 A `Feature` groups work items toward one bigger outcome. It is not worked on
@@ -278,7 +278,9 @@ and `RemovedTask`; the last adds removed on and reason, with no superseded by
 and no started time or block (S-0147).
 
 `CompletedSpike` also adds the decision, which answers its hypothesis, and the
-answer, yes or no, which a Spike completed before it was taken holds as `NoReply`.
+answer, yes or no, which a Spike completed before it was taken holds as `NoReply`. A Spike
+completed from `S-0262` also keeps its decision as a standing knowledge line of its own, with
+a ref, the terms of `--about` and the files of `--governs`; one completed before keeps none.
 
 A kind whose criterion and payload match another's shares its state types and
 names them as its own: `Story` and `Upkeep` are both `WorkItem`, told apart
@@ -1133,7 +1135,7 @@ so the brief of a work item that has none of them is exactly the text of `show`:
   branch with a worktree, else the first branch alone; none for a record outside a git work tree
   or one git ignores.
 - `Feature`: its id, its bucket, its title, its description and its knowledge lines.
-- `Governed by`: (each line printed as `kind  day  ref  text`, then its mark; a Spike decision has no ref and prints its item) every live knowledge line of the record that governs a path one of the Tasks
+- `Governed by`: (each line printed as `kind  day  ref  text`, then its mark; the decision of a Spike completed before S-0262 has no ref and prints its item) every live knowledge line of the record that governs a path one of the Tasks
   of the work item names, last noted first; a line a later line supersedes is left out (S-0162),
   by `live_entries`, the rule of `fgraph knowledge --live`, where `fgraph about` of a file lists
   every one.
@@ -1435,7 +1437,7 @@ three lists.
   are read with `fgraph about FILE --through`.
 - `knowledge`: the lines of every work item and Feature, each with its `item`, `kind`,
   `noted`, `text`, `about`, `governs` and `ref`, the ref of the line as `fgraph knowledge`
-  lists it, `null` for the decision of a Spike: the join of the list to the nodes.
+  lists it, `null` for the decision of a Spike completed before S-0262: the join of the list to the nodes.
 
 The order is fixed: the nodes by id, the edges by their kind in the order above and
 then by their two ends, the knowledge lines by item and time noted, and the keys of

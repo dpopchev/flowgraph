@@ -646,7 +646,7 @@ when it is live and `superseded` when a later line supersedes it. A line is `not
 work item or Feature, `about` each term it names, and `supersedes` each line it names.
 A live line also `governs` each file it names, a node of kind `file`; `names` joins a Task
 to a file it names, read as `fgraph brief` reads it; a superseded line governs none. The
-decision of a Spike has no ref and is no node. The criterion a work item realizes is a node
+decision of a Spike completed with this is a line of its own and a node; one completed before has no ref and is no node. The criterion a work item realizes is a node
 of kind `criterion` under the id `F-0001:1` (the Feature, a colon, its place), titled with
 its text and with no bucket, only where a work item realizes it; the work item `realizes`
 it by an edge to it. The terms the rules of a file reach are read with
@@ -2411,8 +2411,10 @@ list, a line being listed when it meets each one given. Only the text of the
 line is searched, as it is listed (the decision of a Spike with its answer),
 not the title or the id of its item, its kind or the terms it is about. With
 no such line it prints one line and exits 0; a blank text exits 2. The decision
-of a completed Spike is listed among the decisions at the time the Spike was
-completed, under the id of the Spike with no ref, and stays kept on the Spike.
+of a completed Spike is kept as a standing knowledge line of its own, with a ref
+`Q-0001#N`, noted at the time the Spike was completed, and is listed under it. A Spike
+completed before this keeps no ref: its decision is listed among the decisions at that time,
+under the id of the Spike, and stays kept on the Spike.
 A record with no line prints one line saying so.
 
 `fgraph knowledge --mark standing` and `--mark open` list the lines of that mark alone, in
@@ -2975,6 +2977,14 @@ no Bug is filed. A Spike completed without its decision or without its answer
 exits 2, and so does a decision or an answer given for any other kind or for a
 Task. A Spike completed before the answer was taken holds none and is shown as
 before. `fgraph knowledge --kind decision` lists the decision with its answer.
+`fgraph complete` and `fgraph land` also take `--about TERM`, once per term, and
+`--governs PATH`, once per file: the decision of the Spike is kept as a standing knowledge
+line of its own, `Q-0001#N`, with the text of the decision and its answer, about those terms
+and governing those files, as `fgraph note --decision` reads them, so `fgraph knowledge
+--about TERM` lists it and `fgraph show Q-0001#N` prints it. A Spike given neither keeps the
+line about no term and governing no file; a term the record does not hold exits 2, and so
+does `--about` or `--governs` given with no `--decision` or for any other kind or a Task,
+with nothing written. A Spike completed before this keeps no ref.
 With the development off a Spike is completed with its decision and no
 commit, as any other kind is. `fgraph amend Q-0001 --hypothesis "..."` rewrites the hypothesis while
 the Spike is in Backlog. A Spike is kept as `items/Q-0001.toml`.

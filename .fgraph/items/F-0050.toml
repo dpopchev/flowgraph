@@ -13,3 +13,14 @@ criteria = [
     "fgraph land of a Spike keeps its decision as a knowledge line with a ref, the terms it is about and the files it governs, which fgraph knowledge lists and fgraph show REF prints",
     "fgraph flow prints per week the terms added and the knowledge lines noted and superseded, beside the work items completed",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The record is the knowledge base of a repository: no store of documents under kb/ and no SQLite index is built beside it. Agreed by the developer on 2026-12-10 (agree), on the review the coordinator showed of a draft on a knowledge base: a decision is a standing knowledge line (ref, supersedes, governs, about), a concept is a term (meaning, is-a, part-of), the notes of a Spike are its progress lines and Findings, the index of a session is fgraph context, and the questions across several edges are those of fgraph about --through (F-0035), read from the files (Q-0005, answer no). Filed with it, nothing started: F-0050 with S-0261 (a summary of a line), S-0262 (the decision of a Spike as a line with a ref, terms and files) and S-0263 (the terms and lines counted per week by fgraph flow); Q-0010, standalone (whether a term names its role in the model and the module that models it); the term summary, part-of knowledge-line. Sent to ~/.claude as a note: how a knowledge line and a term are written and when a line is noted. Not taken: the fields kb_refs, related_items and affected_components of the draft, since the brief lists the lines that govern the files its Tasks name; a mark for a standing line confirmed again against the code, filed only once stale lines are seen to mislead. Asked by the developer with the agreement and open: whether prose of several paragraphs, which the record does not hold, is linked to it; seen on 2026-12-10, fgraph about docs/domain-model.md --through lists no line and no term."
+noted = 2026-12-10 08:13:16+00:00
+mark = "standing"
+about = [
+    "knowledge-line",
+    "term",
+    "summary",
+]

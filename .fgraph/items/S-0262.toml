@@ -19,6 +19,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-10 11:15:22+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0262 on 2026-12-10 with fgraph 0.47.0 installed by the landing at baf30615, in a throwaway record with the development on, a term cache, a committed file notes.txt and a started Spike Q-0001 whose Task was completed in its worktree: fgraph land Q-0001 --message \"land spike\" --decision TEXT --answer yes --about cache --governs notes.txt, exit 0, printed \"landed Q-0001 at 02e7316\"; fgraph knowledge --about cache, exit 0, printed \"2026-12-10 UTC  decision  Q-0001#1  TEXT (answer yes)  (standing)  (about cache)  (governs notes.txt)\"; fgraph show Q-0001#1, exit 0, printed the same line."
+on = 2026-12-10 11:17:40+00:00
+
 [criterion]
 given = "A record with the development on that holds a started Spike, its Task completed, where the decision of a completed Spike is listed by fgraph knowledge with no ref, no term and no file"
 when = "fgraph land Q-nnnn --message M --decision TEXT --answer yes is run with one term it is about and one file it governs, then fgraph knowledge --about TERM, then fgraph show of the ref it lists"

@@ -1,5 +1,5 @@
 id = "B-0142"
-state = "backlog"
+state = "started"
 title = "Cut the kinds of shortfall that the help of fgraph shortfall and the menu of fgraph --help break across two lines at a hyphen from every one seen to none"
 description = "Reported by lane haiku-b0141 on 2026-12-10 in its hand-back; also seen by drafter haiku-b0141 on the menu line. Touches src/flowgraph/parser/shortfall.py and tests/parser/test_help.py, or the formatter of the parser. Its Tasks are written when it is ordered."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-10 06:42:43+00:00
+started = 2026-12-10 07:03:10+00:00
+agent = "haiku-b0142"
 filed_during = "B-0141"
 
 [criterion]

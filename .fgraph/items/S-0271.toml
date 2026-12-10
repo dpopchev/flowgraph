@@ -30,13 +30,15 @@ commit = "038cd3ff73015c762b7929ec4ca1389930b76d96"
 
 [[tasks]]
 id = "T-1443"
-state = "started"
+state = "completed"
 title = "Add the reader of the terms no module is named after and the packages named after no term -> src/flowgraph/shortfall/modules.py"
 description = "It changes src/flowgraph/shortfall/modules.py (new, at most 250 lines) and tests/shortfall/test_modules.py (new). The modules are read from the disk, not git ls-files, since tests/functional runs in folders with no git and the docs reader of S-0267 reads the disk (S-0271#1). From the draft of sonnet-s0271; the first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/shortfall/test_modules.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright'"
 expected_output = "src/flowgraph/shortfall/modules.py holds Modules(packages, names), normal(name) (lowercase, a hyphen as an underscore, one trailing s dropped), read_modules(root), which reads the disk under src/ (each folder directly under a root of src/ a package; every file stem and folder name at any depth a name; names starting with _ or . skipped; no src/, nothing known), and terms_no_module and packages_no_term, each giving its findings sorted by name, the term's title its meaning"
 created = 2026-12-10 16:16:44+00:00
 started = 2026-12-10 16:25:02+00:00
+completed = 2026-12-10 16:34:04+00:00
+commit = "eee0a838b99311f5459c3a60bfa4f354d4d0fd5c"
 
 [[tasks]]
 id = "T-1444"

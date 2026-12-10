@@ -18,30 +18,39 @@ then = "the compact JSON of the tools array is 18384 characters or fewer, and ev
 
 [[tasks]]
 id = "T-1373"
-state = "backlog"
+state = "completed"
 title = "Lean the schemas of tools/list -> no title, default, model docstring or null branch, the tools array pinned at 28400 characters"
 description = "Changes src/flowgraph/mcp/tools.py (a _lean helper used by tool_listed; 250 lines or fewer), tests/mcp/tools/test_listed_size.py (new: CEILING = 28400, the length of json.dumps([tool_listed(t) for t in SERVED], separators=(\",\", \":\")) at most CEILING, SERVED from flowgraph.mcp.stdio, marker view). Decided by U-0094#1; drafted by drafter sonnet-u0094 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_size.py tests/mcp/tools/test_tool_listed.py"
 expected_output = "tool_listed of src/flowgraph/mcp/tools.py lists each input schema without title or default keys and without the model docstring as its description, anyOf [X, null] listed as X; names, types, required and additionalProperties false stay; tests/mcp/tools/test_listed_size.py asserts the compact JSON of the tools array is at most 28400 characters"
 created = 2026-12-10 00:43:42+00:00
+started = 2026-12-10 00:47:33+00:00
+completed = 2026-12-10 00:48:26+00:00
+commit = "a3ae288a6594a7d470ecb700913e16e09231a5c6"
 
 [[tasks]]
 id = "T-1374"
-state = "backlog"
+state = "completed"
 title = "Shorten the argument descriptions of fgraph mcp and say the directory once -> the tools array pinned at 21500 characters"
 description = "Changes src/flowgraph/mcp/tools.py, src/flowgraph/mcp/protocol.py (INSTRUCTIONS), src/flowgraph/mcp/reads.py, src/flowgraph/mcp/moves.py, src/flowgraph/mcp/adds.py (the unused ONCE goes), src/flowgraph/mcp/closing.py, src/flowgraph/mcp/planning.py, src/flowgraph/mcp/record.py, src/flowgraph/mcp/terms.py (the argument descriptions), tests/mcp/tools/test_listed_size.py (CEILING = 21500). Drafted by drafter sonnet-u0094 on 2026-12-10."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_size.py tests/mcp/protocol/test_replied.py"
 expected_output = "the directory argument carries no description and the instructions of initialize say once that every tool takes the directory to run in, the checkout of main or the worktree of a work item (one sentence, no \". \" in it); the argument descriptions of every tool are short, each argument keeping its name, type and required; the pinned ceiling is 21500"
 created = 2026-12-10 00:43:44+00:00
+started = 2026-12-10 00:48:27+00:00
+completed = 2026-12-10 00:56:12+00:00
+commit = "13c171420a2ce7a3e935057b7b1b91b061de5807"
 
 [[tasks]]
 id = "T-1375"
-state = "backlog"
+state = "completed"
 title = "Shorten the tool descriptions of fgraph mcp -> the tools array pinned at 18384 characters"
 description = "Changes src/flowgraph/mcp/reads.py, src/flowgraph/mcp/moves.py, src/flowgraph/mcp/adds.py (ANSWERS and ADDS go, CHECK_RUNS shorter), src/flowgraph/mcp/closing.py, src/flowgraph/mcp/planning.py, src/flowgraph/mcp/record.py, src/flowgraph/mcp/terms.py (the tool descriptions; kept: \"names\" of terms, \"environment of the server\" of commit and complete, \"list of ids\" of about, \"knowledge line\" of show, \"the name of a term\" and \"the meaning of a term\" of amend), tests/mcp/tools/test_listed_size.py (CEILING = 18384). The last Task of U-0094; make check before its commit. Drafted by drafter sonnet-u0094 on 2026-12-10, the full suite passing on its sample (8220), measured 18308."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_size.py"
 expected_output = "every tool description is short, the tails \"it answers with the line ... prints\" and the repeated fgraph X --format json quotes gone, the words the existing tests pin kept; the compact JSON of the tools array is 18384 characters or fewer, pinned"
 created = 2026-12-10 00:43:46+00:00
+started = 2026-12-10 00:56:14+00:00
+completed = 2026-12-10 01:02:00+00:00
+commit = "f7949a12cfde6cad647eea1ecbd0aba94cbc4885"
 
 [[knowledge]]
 kind = "decision"

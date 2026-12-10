@@ -29,7 +29,8 @@ NAME = "fgraph"
 # The one sentence initialize gives a session, naming the tool context it calls first.
 INSTRUCTIONS = (
     "Call the tool context at the start of a session: it answers the status, the terms and the "
-    "standing lines of the record, as fgraph context prints them."
+    "standing lines of the record, as fgraph context prints them; every tool takes the directory "
+    "to run in, the checkout of main or the worktree of a work item."
 )
 PARSE_ERROR = -32700
 INVALID_REQUEST = -32600

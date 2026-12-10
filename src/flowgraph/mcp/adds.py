@@ -16,40 +16,25 @@ from flowgraph.mcp.tools import Tool, ToolArguments
 # The arguments the command takes as a word and not as an option, one per kind.
 WORDS = ("title", "name")
 STATE = "the initial state"
-FREE = "free text, optional"
-ONCE = "; once per value"
 
 
 class _Item(ToolArguments):
     """What every add takes: the title, and the free text."""
 
-    title: str = Field(description="what is true once it is completed")
+    title: str = Field(description="what is true once done")
 
 
 class _Piece(_Item):
     """What a work item takes beside its parts: the free text and its relations."""
 
-    description: str | None = Field(default=None, description=FREE)
-    parent: str | None = Field(
-        default=None, description="the Feature it is under; it stands alone without one"
-    )
-    realizes: str | None = Field(
-        default=None, description="the criterion of its Feature it realizes, by its place from 1"
-    )
-    complexity: str | None = Field(
-        default=None, description="low, medium or high, read by the one who hands it to an agent"
-    )
-    depends_on: list[str] = Field(
-        default_factory=list,
-        description="a work item it waits for, which must be completed before it starts" + ONCE,
-    )
-    filed_during: str | None = Field(
-        default=None, description="the work item it was found during; it does not change after"
-    )
-    amends: str | None = Field(
-        default=None, description="the completed work item whose landed behavior it changes"
-    )
-    about: list[str] = Field(default_factory=list, description="a term it is about" + ONCE)
+    description: str | None = None
+    parent: str | None = Field(default=None, description="the Feature it is under")
+    realizes: str | None = Field(default=None, description="its Feature criterion, from 1")
+    complexity: str | None = Field(default=None, description="low, medium or high")
+    depends_on: list[str] = Field(default_factory=list, description="a work item it waits for")
+    filed_during: str | None = Field(default=None, description="the work item it was found during")
+    amends: str | None = Field(default=None, description="the completed work item it changes")
+    about: list[str] = Field(default_factory=list, description="a term it is about")
 
 
 class _Scenario(_Piece):
@@ -74,7 +59,7 @@ class BugArguments(_Piece):
     observed: str = Field(description="what happens")
     expected: str = Field(description="what we wish to see")
     steps: str = Field(description="the steps that reproduce it")
-    seen_on: str = Field(description="what it was seen on, as a version")
+    seen_on: str = Field(description="the version it was seen on")
 
 
 class SpikeArguments(_Piece):
@@ -87,10 +72,10 @@ class FeatureArguments(_Item):
     """The arguments of add_feature: its criteria, each what the user experiences."""
 
     criterion: list[str] = Field(
-        min_length=1, description="what the user experiences, once per criterion; at least one"
+        min_length=1, description="what the user experiences, one per criterion"
     )
-    description: str | None = Field(default=None, description=FREE)
-    about: list[str] = Field(default_factory=list, description="a term it is about" + ONCE)
+    description: str | None = None
+    about: list[str] = Field(default_factory=list, description="a term it is about")
 
 
 class TaskArguments(_Item):
@@ -100,20 +85,18 @@ class TaskArguments(_Item):
     output: str = Field(description="the expected output")
     check: str | None = Field(
         default=None,
-        description="the command that checks the Task; needed with the development on, refused off",
+        description="the command that checks it; needed with the development on",
     )
-    description: str | None = Field(default=None, description=FREE)
+    description: str | None = None
     guard: bool = Field(
-        default=False,
-        description="its check is meant to pass on its first run, "
-        "so fgraph complete asks no red of it",
+        default=False, description="its check passes on its first run; complete asks no red"
     )
 
 
 class TermArguments(ToolArguments):
     """The arguments of add_term: its name and what it means."""
 
-    name: str = Field(description="lowercase words joined by -; it is its id")
+    name: str = Field(description="lowercase words joined by -")
     means: str = Field(description="what the term means")
 
 
@@ -170,57 +153,27 @@ def _term(given: TermArguments) -> list[str]:
     return _add("term", given)
 
 
-ADDS = "; it answers with the line fgraph add prints"
-ON_MAIN = ", run on main"
-
 ADD_TOOLS = (
     Tool(
         "add_feature",
-        "Add a Feature, a bigger outcome that groups work items, with its criteria"
-        + ON_MAIN
-        + ADDS,
+        "Add a Feature with its criteria, on main",
         FeatureArguments,
         _feature,
     ),
-    Tool(
-        "add_story",
-        "Add a Story, new behavior with its one Given / When / Then" + ON_MAIN + ADDS,
-        StoryArguments,
-        _story,
-    ),
+    Tool("add_story", "Add a Story with its Given / When / Then, on main", StoryArguments, _story),
     Tool(
         "add_upkeep",
-        "Add an Upkeep, work that keeps a behavior, with its one Given / When / Then"
-        + ON_MAIN
-        + ADDS,
+        "Add an Upkeep with its Given / When / Then, on main",
         UpkeepArguments,
         _upkeep,
     ),
-    Tool(
-        "add_bug",
-        "Add a Bug, a behavior that fails, with what is observed and what is expected"
-        + ON_MAIN
-        + ADDS,
-        BugArguments,
-        _bug,
-    ),
-    Tool(
-        "add_spike",
-        "Add a Spike, a question to answer, with its hypothesis" + ON_MAIN + ADDS,
-        SpikeArguments,
-        _spike,
-    ),
+    Tool("add_bug", "Add a Bug with its observed and expected, on main", BugArguments, _bug),
+    Tool("add_spike", "Add a Spike with its hypothesis, on main", SpikeArguments, _spike),
     Tool(
         "add_task",
-        "Add a Task of a work item, with its expected output; run in the worktree of the work item"
-        " when it is started, else on main" + ADDS,
+        "Add a Task with its expected output, in the worktree of a started work item, else on main",
         TaskArguments,
         _task,
     ),
-    Tool(
-        "add_term",
-        "Add a term, a word of the project with what it means" + ON_MAIN + ADDS,
-        TermArguments,
-        _term,
-    ),
+    Tool("add_term", "Add a term with its meaning, on main", TermArguments, _term),
 )

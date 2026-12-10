@@ -18,16 +18,15 @@ class RelateArguments(ToolArguments):
 
     first: str = Field(description="the term that is a kind or a part")
     kind: str = Field(description=f"the kind of relation: {' or '.join(KINDS)}")
-    second: str = Field(description="the term it is a kind of or part of")
-    remove: bool = Field(default=False, description="take the relation back; both terms stand")
+    second: str = Field(description="the term it is of")
+    remove: bool = Field(default=False, description="take the relation back")
 
 
 class TermsArguments(ToolArguments):
     """The arguments of terms: the names of the terms to list alone, every term for none."""
 
     names: list[str] = Field(
-        default_factory=list,
-        description="the names of the terms to list alone, once each; every term for none",
+        default_factory=list, description="the terms to list; every term for none"
     )
 
 
@@ -45,15 +44,14 @@ def _relate(given: RelateArguments) -> list[str]:
 TERM_TOOLS = (
     Tool(
         "terms",
-        "List the terms of the record as one JSON list, each with its name, means, is_a and "
-        "part_of, as fgraph terms --format json prints it; with names, only those terms",
+        "List the terms of the record, each with its name, means, is_a and part_of; with names, "
+        "only those terms",
         TermsArguments,
         _terms,
     ),
     Tool(
         "relate",
-        "Relate a term to another: is-a or part-of, or with remove take that relation back; "
-        "it answers with the line fgraph relate prints",
+        "Relate a term to another: is-a or part-of; with remove take the relation back",
         RelateArguments,
         _relate,
     ),

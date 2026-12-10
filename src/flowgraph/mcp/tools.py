@@ -11,12 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
-
-DIRECTORY = (
-    "the directory fgraph runs in, as a shell would run it there: "
-    "the checkout of main or the worktree of a work item"
-)
+from pydantic import BaseModel, ConfigDict, ValidationError
 
 # The refusal of the arguments of a call: the tool, the first field refused and pydantic's message.
 REFUSED_ARGUMENTS = "the arguments of {tool} are refused: {field}: {message}"
@@ -31,7 +26,7 @@ class ToolArguments(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    directory: str = Field(description=DIRECTORY)
+    directory: str
 
 
 @dataclass(frozen=True)
@@ -61,12 +56,37 @@ class Ran:
     err: str
 
 
+def _lean(schema: Any, *, root: bool = False) -> Any:
+    """The JSON Schema without title, default, model docstring or a null branch of anyOf."""
+    if isinstance(schema, list):
+        return [_lean(item) for item in schema]
+    if not isinstance(schema, dict):
+        return schema
+    node = {
+        key: (_lean_named(value) if key in ("properties", "$defs") else _lean(value))
+        for key, value in schema.items()
+        if key not in ("title", "default") and not (root and key == "description")
+    }
+    branches = node.get("anyOf")
+    if isinstance(branches, list):
+        kept = [branch for branch in branches if branch != {"type": "null"}]
+        if len(kept) == 1 and isinstance(kept[0], dict):
+            del node["anyOf"]
+            return {**kept[0], **node}
+    return node
+
+
+def _lean_named(named: Any) -> Any:
+    """The members of a properties or $defs map, leaned, their names kept."""
+    return {name: _lean(schema) for name, schema in named.items()}
+
+
 def tool_listed(tool: Tool[Any]) -> dict[str, Any]:
-    """The tool as tools/list gives it."""
+    """The tool as tools/list gives it, its input schema lean."""
     return {
         "name": tool.name,
         "description": tool.description,
-        "inputSchema": tool.arguments.model_json_schema(),
+        "inputSchema": _lean(tool.arguments.model_json_schema(), root=True),
     }
 
 

@@ -47,28 +47,24 @@ class ReleaseArguments(ToolArguments):
 
     version: str | None = Field(
         default=None,
-        description="the version to tag, as v1.0.0, instead of the next one the completed work "
-        "names",
+        description="the version to tag, as v1.0.0; the next one by default",
     )
 
 
 class GoalArguments(ToolArguments):
     """The arguments of goal: the Features and the hours their one /goal line is bound to."""
 
-    id: list[str] = Field(
-        min_length=1, description="the ids of the Features, one or more, each named once"
-    )
+    id: list[str] = Field(min_length=1, description="the ids of the Features")
     hours: str | None = Field(
-        default=None,
-        description="the hours the goal is bound to, a whole number of 1 or more; 8 by default",
+        default=None, description="the hours, a whole number of 1 or more; 8 by default"
     )
 
 
 class ConfigSetArguments(ToolArguments):
     """The arguments of config_set: the key of the configuration and the value it takes."""
 
-    key: str = Field(description="a key config_show lists, as development.enabled")
-    value: str = Field(description="the value the key takes, as a text")
+    key: str = Field(description="a key config_show lists")
+    value: str = Field(description="the value")
 
 
 def _release(given: ReleaseArguments) -> list[str]:
@@ -92,27 +88,25 @@ def _config_set(given: ConfigSetArguments) -> list[str]:
 RECORD_TOOLS = (
     Tool(
         "release",
-        "Tag the head of main with its next version, or the one given; it answers with the line "
-        "fgraph release prints",
+        "Tag the head of main with its next version, or the one given",
         ReleaseArguments,
         _release,
     ),
     Tool(
         "goal",
-        "Print the one /goal line of the Features, bound to the hours given; it writes nothing",
+        "Print the one /goal line of the Features, bound to the hours given",
         GoalArguments,
         _goal,
     ),
     Tool(
         "config_show",
-        "List every key of the configuration with its value, as fgraph config show prints them",
+        "List every key of the configuration with its value",
         ToolArguments,
         _config_show,
     ),
     Tool(
         "config_set",
-        "Set one key of the configuration, in its config.toml; it answers with the line "
-        "fgraph config set prints; it refuses the keys the developer sets with fgraph config set",
+        "Set one key of the configuration; it refuses the keys the developer sets",
         ConfigSetArguments,
         _config_set,
     ),

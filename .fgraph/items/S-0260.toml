@@ -36,13 +36,15 @@ commit = "57ed58e6a0e7b92be205bb9794cd676a9455be77"
 
 [[tasks]]
 id = "T-1469"
-state = "started"
+state = "completed"
 title = "Widen the criterion of a Bug to the form Failing -> a Bug file holding a test key is read, shown and kept by every command"
 description = "It changes src/flowgraph/criterion/model.py (the union, STATES, criterion_parts, criterion_rules), src/flowgraph/criterion/run.py, src/flowgraph/work_item/verify.py (_expected_of; _bug_criterion copies the test), src/flowgraph/command/verify.py, src/flowgraph/work_item/amend_criterion.py (its case, PARTS, the test property), src/flowgraph/work_item/amend.py (the field test, last), src/flowgraph/bug/model.py, src/flowgraph/work_item/views.py (the field test and CRITERION_PARTS), src/flowgraph/work_item/file.py (FailingTestError), src/flowgraph/held/file.py (FailingFile and its arms; the sample left it at 256 lines, so the criterion table models CriterionFile to AnswerFile and AnyCriterionFile move to src/flowgraph/held/criterion_file.py), src/flowgraph/held/criterion_file.py (new), src/flowgraph/work_item/detail_file.py (its import), src/flowgraph/held/__init__.py, docs/domain-model.md (near line 1477, the parts of the criterion and its JSON), tests/work_item/test_work_item_failing_file.py (new) and the tests the sample failed for the new key: tests/criterion/test_reproduced.py, tests/brief/test_document.py, tests/functional/test_show_json.py, tests/status/test_show_document.py, tests/status/test_criterion_unchanged.py (6). Worked after S-0256 lands, which changes the two verify files. The first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/work_item/test_work_item_failing_file.py && uv run pytest -q -p no:cacheprovider tests/criterion tests/brief tests/status tests/work_item tests/held tests/functional/test_show_json.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "The Bug kind takes Defect, Reproduced and Failing; a Bug file with the key test (FailingFile of observed, expected, test, seen_on) is read by every command; fgraph show prints \"test  PATH::NAME\" where another Bug prints steps; the JSON of show and brief hold criterion.test, null where not stated; land prints run: EXPECTED as for any Bug; verify --no of a Failing Bug with a commit files a Bug with the same test, seen on that commit, and with no commit a Defect"
 created = 2026-12-10 21:01:01+00:00
 started = 2026-12-10 21:15:51+00:00
+completed = 2026-12-10 21:20:13+00:00
+commit = "85a0673d33be158f7eeb95e6c683c670c6c7dbff"
 
 [[tasks]]
 id = "T-1470"

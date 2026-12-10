@@ -1,0 +1,22 @@
+id = "S-0256"
+state = "backlog"
+title = "Raise the forms of a Then whose no at fgraph verify files a Bug with its expected from one state to rules and cases too"
+description = "Extends S-0249#3, which takes the expected of the Bug from the Then and its steps from the When. The Bug is built at src/flowgraph/work_item/verify.py:62-87 (read by sonnet-criterionforms). fgraph verify stays one yes or no per work item. How several rules or cases are written into the one text of expected is settled at the draft."
+parent = "F-0049"
+realizes = 6
+about = [
+    "criterion",
+    "form",
+    "bug",
+    "closing",
+]
+complexity = "low"
+created = 2026-12-10 07:52:48+00:00
+depends_on = [
+    "S-0252",
+]
+
+[criterion]
+given = "A record with the development on that holds a completed Story stated in rules, landed at a commit, where fgraph verify --no prints [WARN] not implemented yet"
+when = "fgraph verify ID --no TEXT is run on the Story, and on one stated in cases, then fgraph show of the Bug each files"
+then = "Each no files a Bug that amends the Story: its observed is the text of the no, its expected the rules or the cases, its steps the When and its seen on the commit the Story landed at"

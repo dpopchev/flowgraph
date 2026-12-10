@@ -56,13 +56,15 @@ commit = "5643290d2a22f9fc519aa1040394e9c73febf71e"
 
 [[tasks]]
 id = "T-1423"
-state = "started"
+state = "completed"
 title = "Name the move of a gone path in the reference -> docs/reference.md says the path-gone kind names the path git moved it to"
 description = "It changes docs/reference.md alone, after T-1407 of S-0267 in the same paragraph. The check was run by the coordinator on main on 2026-12-10: exit 1."
 check = "bash -c \"grep -q 'path-gone.*moved to' docs/reference.md\""
 expected_output = "The sentence of the path-gone kind in docs/reference.md (lines 38 to 40) says that beside a gone path fgraph shortfall prints moved to and the path git says it moved to, read from the history"
 created = 2026-12-10 09:27:55+00:00
 started = 2026-12-10 12:30:36+00:00
+completed = 2026-12-10 12:36:43+00:00
+commit = "b7459f62c7e0efe9b1ff1681c0a9a0e441ac54db"
 
 [[knowledge]]
 kind = "deviation"

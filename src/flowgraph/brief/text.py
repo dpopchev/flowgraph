@@ -3,6 +3,7 @@
 from flowgraph.across.knowledge_governed import governed_text
 from flowgraph.brief.model import Brief, FeatureBrief, Superseded, TermLine
 from flowgraph.knowledge import line_text, superseded_text, utc_day
+from flowgraph.status.field import field_line
 from flowgraph.status.show import show_text
 
 
@@ -18,7 +19,7 @@ def _feature(feature: FeatureBrief | None) -> str:
     """The Feature under its heading: its line, its description and its knowledge lines."""
     if feature is None:
         return ""
-    described = f"  description  {feature.description}\n" if feature.description else ""
+    described = field_line("description", feature.description) if feature.description else ""
     heading = f"  Knowledge ({len(feature.knowledge)})\n" if feature.knowledge else ""
     lines = "".join(
         f"    {line_text(feature.id, place, line)}{superseded_text(line.superseded_by)}\n"

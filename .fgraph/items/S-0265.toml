@@ -33,12 +33,13 @@ commit = "56404e90c29b31daaf7f2769d6a57ee63cb00637"
 
 [[tasks]]
 id = "T-1397"
-state = "backlog"
+state = "started"
 title = "Raise the criteria of a Feature fgraph graph holds from none to every one a work item realizes -> each a node with a realizes edge from its work item"
 description = "It changes src/flowgraph/graph/view.py (_feature_parts adds the criterion nodes, _item_parts the realizes edges, EDGES gets \"realizes\" after \"under\", a helper for the criterion id FEATURE:N, a colon since FEATURE#N is the ref of a line) and tests/functional/test_graph_criterion.py (new). The text of a criterion is read with criterion_at of src/flowgraph/feature/realizes.py, which it does not change. After T-1396, since both change EDGES. From the draft of drafter sonnet-s0265 of 2026-12-10: no existing test builds a --realizes record, so no existing test fails; the check exited 4 on main."
 check = "bash -c 'uv run pytest -q tests/functional/test_graph_criterion.py'"
 expected_output = "fgraph graph on a Feature F-0001 with two criteria and a Story under it added with --realizes 1 holds a node F-0001:1 of kind criterion, titled with the text of the criterion, bucket null, and no node F-0001:2; an edge (\"realizes\", the Story, F-0001:1); a Story that realizes none, or stands alone, gives no such node or edge. EDGES of src/flowgraph/graph/view.py holds \"realizes\" right after \"under\""
 created = 2026-12-10 08:54:23+00:00
+started = 2026-12-10 09:30:18+00:00
 
 [[tasks]]
 id = "T-1398"

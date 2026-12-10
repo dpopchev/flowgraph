@@ -18,6 +18,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-10 12:04:55+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0267 on 2026-12-10 with fgraph 0.47.0 installed by the landing at 75f60665, in a throwaway git repository with README.md, docs/governed.md and docs/ungoverned.md, and a standing line on S-0001 governing docs/governed.md: fgraph shortfall, exit 0, printed five kinds, the fifth \"doc-no-standing-line (2)\" listing \"README.md  Readme\" and \"docs/ungoverned.md  Ungoverned Doc\"; fgraph shortfall --format json, exit 0, held 5 kinds, the fifth doc-no-standing-line with those two docs. docs/governed.md was absent from both."
+on = 2026-12-10 12:06:15+00:00
+
 [criterion]
 given = "A record in a repository that holds two docs, one governed by a standing line and one governed by no line"
 when = "fgraph shortfall is run, as text and with --format json"

@@ -14,3 +14,12 @@ filed_during = "Q-0011"
 given = "A record with the terms gate and lane, lane related part-of gate, a standing line about gate and a standing line about lane"
 when = "fgraph about lane, fgraph about gate and fgraph about lane gate --through are run"
 then = "fgraph about lane lists the line about gate beside its own, marked as reached through gate; fgraph about gate lists the line about gate alone, not the line about lane; fgraph about lane gate --through reads its terms up, as fgraph about lane --through does"
+
+[[tasks]]
+id = "T-1451"
+state = "backlog"
+title = "Read the lines and items of a bare fgraph about TERM up through the terms it is a kind or part of -> about lane lists those of gate marked via gate, and about gate none of lane"
+description = "It changes src/flowgraph/about/view.py (_term_links walks terms_above of src/flowgraph/about/term.py in place of terms_under; its module docstring), src/flowgraph/about/links.py (the docstrings of TermLinks, Reached and ReachedLine), tests/functional/test_about_term_up.py (new), tests/functional/test_about_term.py (the two tests of TestATermWithAPartAboutWhichALineWasNoted rewritten to the up read), docs/domain-model.md (near lines 983-988 and 1056) and docs/reference.md (near lines 215-221 and 238). The rule of --through (open work only, docs/domain-model.md:1099-1104) is not carried to the bare read. From the draft of sonnet-s0273 of 2026-12-10 at 17ed0059, whose sample failed those two tests; the first command exits 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_about_term_up.py && uv run pytest -q -p no:cacheprovider tests/functional/test_about_term.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright'"
+expected_output = "With the terms gate and lane, lane part-of gate, and a standing line and a Story about each, fgraph about lane lists its own line and Story, then the line and the Story about gate marked (via gate), each once, nearest term first, in every bucket as today; fgraph about gate lists those about gate alone; --format json marks via the same"
+created = 2026-12-10 17:11:43+00:00

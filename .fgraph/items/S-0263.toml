@@ -21,13 +21,15 @@ then = "Beside the work items completed, each week lists the terms added, the kn
 
 [[tasks]]
 id = "T-1414"
-state = "started"
+state = "completed"
 title = "Count the terms added and the knowledge lines noted and superseded per week in the JSON of fgraph flow -> the document holds three counts per week"
 description = "It changes src/flowgraph/status/flow_report.py (FlowReport gains the three tuples; flow_report counts them; report_json adds the keys; flow_output reads the terms through store.terms and the lines through the work item and Feature reads of the store), tests/status/test_flow_report.py (test_the_document_holds_sorted_keys_and_the_same_numbers to the new keys, new unit cases for the counts) and tests/functional/test_flow.py (test_the_document_holds_the_same_numbers; the fixture adds terms and lines at dates of its own). fgraph flow already takes --format json. From the draft of drafter haiku-s0263 of 2026-12-10: its sample failed those two tests (with three text tests of the next Task), 8378 passed; the check exited 1 on main (KeyError terms)."
 check = "bash -c 'uv run fgraph flow --format json | uv run python -c \"import json,sys; d=json.load(sys.stdin); sys.exit(0 if all(len(v) == 4 for v in (d[\\\"terms\\\"][\\\"weeks\\\"], d[\\\"knowledge\\\"][\\\"noted\\\"][\\\"weeks\\\"], d[\\\"knowledge\\\"][\\\"superseded\\\"][\\\"weeks\\\"])) else 1)\"'"
 expected_output = "fgraph flow --format json holds \"terms\": {\"weeks\": [...]} (the terms that exist, each by the added time of its file) and \"knowledge\": {\"noted\": {\"weeks\": [...]}, \"superseded\": {\"weeks\": [...]}} (every knowledge line of a work item or Feature file, any kind and bucket, by its noted time; a superseded line once, in the week of the earliest line whose supersedes names it; progress entries not counted); each list has as many counts as --weeks N, this week first, in the windows fgraph flow already uses; \"throughput\" and \"cycle\" unchanged"
 created = 2026-12-10 09:23:54+00:00
 started = 2026-12-10 12:05:39+00:00
+completed = 2026-12-10 12:09:12+00:00
+commit = "a9a800dd7a0936ddea76d895916fb054a0d5b035"
 
 [[tasks]]
 id = "T-1415"

@@ -45,13 +45,14 @@ commit = "c8900520d81acb0e067f773336a14d7abb611942"
 
 [[tasks]]
 id = "T-1398"
-state = "backlog"
+state = "started"
 title = "Raise the questions make bench times from three to four -> graph the fourth, held to the bound"
 description = "A guard, since development.test_paths is tests/ and every file it changes but mk/python.mk is under it, so its check passes at the parent once those files are carried. It changes tests/bench/synthetic.py, tests/bench/questions.py (NAMES and the docstrings that say three questions), tests/bench/test_graph_question.py (new: the argv (\"graph\",) and four names in step with the tuple), tests/bench/test_synthetic.py if it pins the count of questions (not read by the draft), and mk/python.mk (the comment that says the three questions; BENCH_MEDIAN_MAX_MS stays 3393 unless the median make bench prints after the change is above it, then it is that median plus the margin the current value holds). From the draft of drafter sonnet-s0265 of 2026-12-10: fgraph graph alone on the synthetic record took 3238 ms median before the change; make bench itself was not run."
 check = "bash -c 'uv run pytest -q tests/bench/test_graph_question.py'"
 guard = true
 expected_output = "Questions of tests/bench/synthetic.py carries a fourth argv (\"graph\",), NAMES of tests/bench/questions.py lists four in step with it, and make bench, run by hand after T-1396 and T-1397, prints the median of each of the four and exits 0 within BENCH_MEDIAN_MAX_MS of mk/python.mk"
 created = 2026-12-10 08:54:26+00:00
+started = 2026-12-10 09:33:17+00:00
 
 [[tasks]]
 id = "T-1399"

@@ -1,0 +1,21 @@
+id = "S-0257"
+state = "backlog"
+title = "Raise the forms fgraph amend rewrites the Then of a work item in Backlog to from one state to rules and cases too"
+description = "The parts of a criterion are named in five places for the amend, read by sonnet-criterionforms: BESIDE_MEANS of src/flowgraph/parser/amend.py:10-30, PARTS and the CriterionParts of src/flowgraph/work_item/amend_criterion.py, the Amendment of src/flowgraph/work_item/amend.py:55-57 and its positional call at src/flowgraph/parser/command.py:123-141. Whether a started work item is amended between forms with its deviation is settled at the draft."
+parent = "F-0049"
+realizes = 7
+about = [
+    "criterion",
+    "form",
+    "work-item",
+]
+complexity = "medium"
+created = 2026-12-10 07:52:50+00:00
+depends_on = [
+    "S-0252",
+]
+
+[criterion]
+given = "A record that holds in Backlog a Story stated as one state, where fgraph amend takes --then alone for its Then"
+when = "fgraph amend ID --rule R1 --rule R2 is run, then fgraph amend ID with one --case per case, then fgraph amend ID --then T, with fgraph show after each"
+then = "After each amend fgraph show prints the Then in the form last given, with the Given and the When of the Story unchanged"

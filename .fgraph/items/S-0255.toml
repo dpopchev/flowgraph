@@ -19,3 +19,12 @@ depends_on = [
 given = "A record with the development on that holds a started Story stated in rules, every Task of it completed, where fgraph land prints [WARN] not implemented yet in place of its run: line"
 when = "fgraph land ID --message TEXT is run on the Story, and on one stated in cases"
 then = "After the line landed ID at SHA, fgraph land prints one run: line per rule or per case, each holding the When, and no warning"
+
+[[tasks]]
+id = "T-1464"
+state = "backlog"
+title = "Print the run lines of a Then stated in rules or cases -> one run line per rule or case, and no warning"
+description = "It changes src/flowgraph/criterion/run.py (run_line builds the lines for Rules and Cases, near lines 19-31; the import of not_implemented goes), tests/criterion/test_run_forms.py (new), tests/criterion/test_rules.py and tests/criterion/test_cases.py (their tests that the run line is the warning line become tests of the lines), tests/functional/test_story_cases_warn.py (its landing test asserts the case run lines; its docstring loses \"until S-0255\"), docs/reference.md (the land text near line 2892 loses the two WARN sentences and \"until S-0256\", F-0049#6, and shows the lines) and docs/domain-model.md (near lines 3472 and 3507, \"its run lines\"). The sample failed exactly the three warning tests named here, 8638 passed. From the draft of haiku-s0255 at 4c0d3c51; the first command exits 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/criterion/test_run_forms.py && uv run pytest -q -p no:cacheprovider tests/criterion tests/functional/test_story_cases_warn.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
+expected_output = "run_line of a Story stated in rules gives one line \"run: WHEN -> RULE\" per rule, and of a Story stated in cases one line \"run: WHEN with INPUT -> OUTPUT\" per case, each part on one line; fgraph land of such a Story prints those lines in place of the WARN line and exits 0; a Then as one state is unchanged; docs/reference.md and docs/domain-model.md name the run lines"
+created = 2026-12-10 20:40:36+00:00

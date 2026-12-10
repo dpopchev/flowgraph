@@ -38,6 +38,15 @@ def test_a_land_with_a_message_gives_it() -> None:
     ]
 
 
+def test_a_land_with_a_decision_and_an_answer_gives_them() -> None:
+    assert argv("land", id="S-0001", decision="no index is built", answer="no") == [
+        "land",
+        "S-0001",
+        "--decision=no index is built",
+        "--answer=no",
+    ]
+
+
 def test_a_land_given_the_approval_is_refused() -> None:
     message = "^the arguments of land are refused: approved: Extra inputs are not permitted$"
     with pytest.raises(ToolArgumentsError, match=message):

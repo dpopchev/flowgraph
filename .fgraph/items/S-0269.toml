@@ -20,28 +20,37 @@ then = "The Spike lands as fgraph land ID --message M --decision T --answer yes|
 
 [[tasks]]
 id = "T-1445"
-state = "backlog"
+state = "completed"
 title = "Pass the decision and the answer of a Spike from the tool land of fgraph mcp -> fgraph land takes them"
 description = "It changes src/flowgraph/mcp/closing.py, src/flowgraph/mcp/moves.py and tests/mcp/closing/test_closing_tools.py (test_a_land_with_a_decision_and_an_answer_gives_them). Freed: ID \"as S-0001 or T-0001\" -> \"S-0001 or T-0001\" in moves.py (33, over 11 tools); the verify description -> \"Keep the answer of a completed work item; a no files a Bug\" (30); the land message description -> \"the commit message; needed by merge-commit, squash\" (8). No doc shows these texts. --approved, --about and --governs stay with the command line. An answer without a decision is refused by fgraph land and returned as a tool error. From the draft of haiku-s0269 of 2026-12-10 at a7982c2d, whose sample measured 18697; the check exited 5 on main (no test collected)."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/closing/test_closing_tools.py -k a_land_with_a_decision'"
 expected_output = "LandArguments of src/flowgraph/mcp/closing.py takes decision (str or None) and answer (yes, no or None), with no schema description, and the tool land gives --decision=TEXT and --answer=yes|no to fgraph land when given; the compact tools array stays at or under CEILING 18697, the 71 characters added freed in the same Task"
 created = 2026-12-10 16:18:19+00:00
+started = 2026-12-10 16:55:41+00:00
+completed = 2026-12-10 17:00:26+00:00
+commit = "476066b17549963945dcd2ecd8c1b49a0c83a634"
 
 [[tasks]]
 id = "T-1446"
-state = "backlog"
+state = "completed"
 title = "Say in docs/domain-model.md that the tool land takes the decision and the answer of a Spike -> the S-0160 paragraph names both"
 description = "It changes docs/domain-model.md. From the draft of haiku-s0269; the check exited 1 on main."
 check = "bash -c 'test \"$(grep -c \"nor the decision and the answer of a Spike\" docs/domain-model.md)\" = 0'"
 expected_output = "The paragraph of docs/domain-model.md near lines 1643-1647 lists land with directory, id, message, decision and answer, and no longer says that no tool takes the decision and the answer of a Spike"
 created = 2026-12-10 16:18:23+00:00
+started = 2026-12-10 17:00:36+00:00
+completed = 2026-12-10 17:03:38+00:00
+commit = "4b5c15b36af2ac64a6206ac81dc3898673932148"
 
 [[tasks]]
 id = "T-1447"
-state = "backlog"
+state = "completed"
 title = "Land a Spike with its decision and answer through the tool land of fgraph mcp -> a functional test of the criterion of S-0269"
 description = "A guard: it changes tests/functional/test_mcp_land_spike.py alone (new, built as tests/functional/test_mcp_closing.py is), so once the first Task is done its check passes on its first run. From the draft of haiku-s0269."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_land_spike.py'"
 guard = true
 expected_output = "tests/functional/test_mcp_land_spike.py: in a record with the development on and a Spike whose one Task is completed, the tool land called with message, decision and answer lands the Spike, and fgraph show of it holds the decision and the answer; one assert per test, marked functional, no unittest.mock"
 created = 2026-12-10 16:18:28+00:00
+started = 2026-12-10 17:03:55+00:00
+completed = 2026-12-10 17:13:17+00:00
+commit = "0eee6315dbe00d72a289c5ae69164aa88d06f8d8"

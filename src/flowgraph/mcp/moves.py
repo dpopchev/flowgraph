@@ -13,7 +13,7 @@ from pydantic import Field
 
 from flowgraph.mcp.tools import Tool, ToolArguments
 
-ID = "as S-0001 or T-0001"
+ID = "S-0001 or T-0001"
 AGENT = "agent name, one word of 32 characters or fewer"
 
 

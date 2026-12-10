@@ -31,3 +31,12 @@ about = [
 supersedes = [
     "S-0230#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Plan agreed by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-s0230, settling the name F-0048#2 left to the draft and the questions of the draft: (1) the read is the command fgraph shortfall, F-0048's own word, with the tool shortfall of fgraph mcp; it writes nothing and takes no lock; a package src/flowgraph/shortfall/ holds a registry of kinds (a StrEnum Kind, one reader per kind), so S-0244, S-0245 and S-0246 each add one kind, one reader and one entry. (2) Items are the Features and the work items (story, upkeep, bug, spike), never a Task. (3) Buckets listed: backlog, in-progress and completed; a removed item is left out, as it is no longer worked or read. (4) A kind with nothing found prints its heading with the count 0, so every kind of the read shows. (5) The ceiling of the tools array that U-0094 pinned (18384) is raised by the size of the entry of the tool shortfall alone, measured by the lane, the U-0094 Then holding at its own time. (6) Not covered by S-0230 and left open on S-0230#2: whether fgraph goal and fgraph start refuse or warn on an item about no term, a term used in text and not tagged, pairs of lines on one file; whether process terms are left out is S-0244's. Complexity medium; three Tasks: the text read, then --format json, then the tool."
+noted = 2026-12-10 01:14:49+00:00
+mark = "standing"
+about = [
+    "term",
+]

@@ -60,12 +60,13 @@ commit = "dcee99123f230e6f938287e891a4aebd64e97c81"
 
 [[tasks]]
 id = "T-1440"
-state = "backlog"
+state = "started"
 title = "Keep a no at fgraph verify of a Story stated in rules with no Bug -> it prints verified S-n no and the WARN line, exit 0"
 description = "It changes src/flowgraph/command/verify.py, src/flowgraph/work_item/verify.py (only if its _bug_criterion must skip a Rules), tests/functional/test_verify_no_rules.py (new, built like tests/functional/completed_story.py with --rule twice) and docs/reference.md (the verify --no and land sections: the warning lines for a Story stated in rules until S-0255 and S-0256). From the draft of opus-s0251, not sampled; the first command exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_verify_no_rules.py && uv run pytest -q -p no:cacheprovider tests/functional/test_verify_no.py tests/functional/test_verify_kinds.py tests/work_item tests/command && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright'"
 expected_output = "On a completed Story stated in rules, fgraph verify S-0001 --no TEXT exits 0, prints \"verified S-0001 no\" then \"[WARN] not implemented yet: the Bug a no at fgraph verify files for a Then stated in rules\", keeps the answer no and files no Bug"
 created = 2026-12-10 16:15:31+00:00
+started = 2026-12-10 19:00:12+00:00
 
 [[tasks]]
 id = "T-1441"

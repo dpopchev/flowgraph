@@ -2746,10 +2746,9 @@ fgraph verify S-0002 --no "status listed no reason"
 # added B-0002 amending S-0002
 ```
 
-A Story stated in cases (`--case`) answers a no the same way: the answer is kept,
-no Bug is filed, and the warning
-`[WARN] not implemented yet: the Bug a no at fgraph verify files for a Then stated in cases`
-follows the answer, until S-0255, and the verify exits 0.
+A no on a Story stated in cases (`--case`) files a Bug that amends the Story the
+same way: its expected is each case as `input => output`, one a line, and the
+verify exits 0.
 
 A started Task that cannot go on is blocked, with the reason and who or what
 it waits on. It stays in InProgress and `fgraph show` lists it as blocked:

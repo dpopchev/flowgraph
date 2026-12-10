@@ -20,13 +20,15 @@ then = "It starts the Task and prints a warning that its check already passes, s
 
 [[tasks]]
 id = "T-1449"
-state = "started"
+state = "completed"
 title = "Add the warning of a start of a Task whose check already passes -> fgraph start of a Task prints it on stderr"
 description = "It changes src/flowgraph/development/task_started.py (new: the probe runs the check once through run_quiet in the worktree of the work item, else the current folder, and reads the started Task from the line started T-nnnn of ...; lines started F- are not probed), src/flowgraph/cli.py (one import and the hook after command_said for the command start; 245 lines, 248 after), tests/functional/test_start_warns_passing_check.py (new) and tests/functional/test_watch_record.py (its run() is given run_red, as tests/functional/test_complete_red_proof.py does: the sample failed it at setup with \"run() was given no run_red to run 'make test'\"; that fix was not run). From the draft of haiku-s0270 of 2026-12-10 at a7982c2d; the first command exited 4 on main. S-0272 serializes after it, sharing src/flowgraph/cli.py."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_start_warns_passing_check.py && uv run pytest -q -p no:cacheprovider tests/functional/test_watch_record.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "fgraph start T-nnnn of a Task whose check exits 0 before any work prints on stderr \"fgraph: warning: T-nnnn starts with its check already passing: CHECK exits 0 before any work, so fgraph complete refuses it unless it is a guard, when its commit changes no file under development.test_paths; if it is one, remove T-nnnn and add it again with fgraph add task --guard\" and exits 0, its stdout line unchanged; a Task whose check fails, a guard and a Task with no check print no such warning; the tool start of fgraph mcp gives the same stderr"
 created = 2026-12-10 16:34:07+00:00
 started = 2026-12-10 17:18:49+00:00
+completed = 2026-12-10 17:27:29+00:00
+commit = "08b29090150c68d01ff625379b1e4ebe31084980"
 
 [[tasks]]
 id = "T-1450"

@@ -83,13 +83,15 @@ commit = "f20c502fda24baf09fda27bc26f7c93a42a9d092"
 
 [[tasks]]
 id = "T-1435"
-state = "started"
+state = "completed"
 title = "Say the cases in the docs -> docs/reference.md and docs/domain-model.md give the option, the file key and the JSON key"
 description = "It changes docs/reference.md (the add of a Story near lines 900-925: --case, its refusals and the missing-option line; the show example near 927-940 with its case N lines) and docs/domain-model.md (the form Cases and its amend near lines 3308-3326, the file shape [[criterion.cases]] near 3276, the JSON keys near 1171 and 1474-1480). It holds every doc of S-0252 but the warnings, which are T-1434's. Worked last. Its check is unchanged and exits 1 in the worktree."
 check = "bash -c \"grep -q -- '--case' docs/reference.md && grep -q '\\[\\[criterion.cases\\]\\]' docs/domain-model.md\""
 expected_output = "docs/reference.md names --case 'INPUT=>OUTPUT' beside --rule, the refusal of more than one form and the least number; docs/domain-model.md lists cases among the criterion keys of the JSON of show and brief and the file shape [[criterion.cases]]"
 created = 2026-12-10 15:58:53+00:00
 started = 2026-12-10 20:21:17+00:00
+completed = 2026-12-10 20:23:35+00:00
+commit = "c6c80d9b7b0533e7cf3994c0922cf931f9ac3679"
 
 [[knowledge]]
 kind = "finding"

@@ -46,3 +46,12 @@ description = "It changes src/flowgraph/work_item/views.py (CaseRow and a cases 
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/status/test_cases_shown.py && uv run pytest -q -p no:cacheprovider tests/status tests/brief tests/work_item tests/functional/test_show_json.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright'"
 expected_output = "fgraph show of a Story of cases prints one line per case under the label cases, each later line under column 15 (B-0143#2); the JSON of fgraph show and fgraph brief hold \"cases\": [{\"input\", \"output\"}], null for every item that states no cases; the view is the same filled from the projection and from the file"
 created = 2026-12-10 15:58:34+00:00
+
+[[tasks]]
+id = "T-1433"
+state = "backlog"
+title = "Take --case in fgraph add story -> a Story of cases is filed and an add with two of --then, --rule and --case, or none, is refused"
+description = "It changes src/flowgraph/parser/add.py (--case, append, metavar INPUT=>OUTPUT, an argparse type that refuses a malformed case, in the exclusive group S-0251 made), src/flowgraph/parser/stated.py (criterion_added builds make_cases), tests/parser/test_add_story_cases.py (new) and tests/functional/test_story_cases_added.py (new), and any test pinning the refusal line of S-0251. One --case per value fits the mcp rule of one --name=value per list item for S-0258. From the draft of sonnet-s0252; the first command exited 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/parser/test_add_story_cases.py tests/functional/test_story_cases_added.py && uv run pytest -q -p no:cacheprovider tests/parser tests/functional/test_show_json.py tests/functional/test_complete_bug.py && uv run ruff format --check src tests && uv run ruff check src tests && uv run pyright'"
+expected_output = "fgraph add story --given G --when W --case 'I=>O' --case 'I=>O' exits 0 and prints added S-0001, and fgraph show of it prints the case lines; a case split at its first => with no =>, a blank side or a newline, fewer cases than the least, and any two of --then, --rule and --case are each refused with exit 2 naming the option"
+created = 2026-12-10 15:58:39+00:00

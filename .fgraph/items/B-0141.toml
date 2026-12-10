@@ -1,5 +1,5 @@
 id = "B-0141"
-state = "started"
+state = "completed"
 title = "Cut the kinds of shortfall that the help of fgraph shortfall and the description of its tool leave out from three to none"
 description = "Found by lane haiku-s0246 on 2026-12-10. Neither file is named by T-1381, so neither was edited. The ceiling of the tools array in tests/mcp/tools/test_listed_size.py may need raising by the length of the longer tool description. Its Tasks are written when it is ordered."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-10 06:11:58+00:00
 started = 2026-12-10 06:34:11+00:00
+completed = 2026-12-10 06:45:58+00:00
 agent = "haiku-b0141"
+commit = "ddd47a6f"
 filed_during = "S-0246"
 
 [criterion]

@@ -104,9 +104,12 @@ def entries_of(item: str, rows: Iterable[KnowledgeRow]) -> list[KnowledgeEntry]:
 def decision_entries(detail: WorkItemDetail, completed: datetime | None) -> list[KnowledgeEntry]:
     """The decision of a completed Spike as an entry at its completed time; none for any other.
 
-    The text names its answer when it holds one.
+    The text names its answer when it holds one. A Spike that holds its decision as a line of
+    its own, noted at its completion, has no entry: the line is listed in its place.
     """
     if not detail.decision or completed is None:
+        return []
+    if any(row.kind == kind_name(DECISION) and row.noted == completed for row in detail.knowledge):
         return []
     text = f"{detail.decision} (answer {detail.answer})" if detail.answer else detail.decision
     return [KnowledgeEntry(detail.id, kind_name(DECISION), completed, text)]

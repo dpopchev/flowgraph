@@ -1,5 +1,5 @@
 id = "B-0137"
-state = "backlog"
+state = "removed"
 title = "Cut the writes of fgraph mcp refused as being written by another fgraph after a tool land moved to the background has completed from seen once to none"
 description = "Filed by the coordinator on 2026-12-09 at the verify of B-0094. Seen once; the reconnect before the shell retry means the cause is not isolated. Its Tasks are written when it is ordered."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-09 19:59:33+00:00
+removed = 2026-12-10 00:30:51+00:00
+reason = "Removed by the coordinator on 2026-12-10 under the word of the developer of 2026-12-09 (those that cannot be reproduced clearly can be removed) and of this session (make and record decision in sake of the progress): it does not reproduce. On 2026-12-10, in this session, the tool land of fgraph mcp was moved to the background past 120 s and completed, then a write of the record through fgraph mcp followed within minutes, at least nine times -- land S-0233 then verify S-0233, U-0092, B-0140, B-0109, B-0105, S-0238 (then the land of S-0240), B-0126, B-0129 and B-0133 then verify each -- and none was refused as being written by another fgraph; one stale git lock was met once, on an add_task beside a running lane (another message, retried at once). Filed again when the refusal is met after a landing with the holder named."
 filed_during = "B-0094"
 
 [criterion]

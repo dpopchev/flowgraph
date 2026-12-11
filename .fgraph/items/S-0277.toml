@@ -99,6 +99,15 @@ check = "grep -q 'fgraph config set time.zone' docs/reference.md"
 expected_output = "docs/reference.md shows # time.zone = none in the default listing, lists time.zone in the table of keys with fgraph config set time.zone Europe/Sofia, and its passage on days in UTC says: unset, the day in UTC followed by UTC; set, the day in the zone said by its abbreviation (2026-01-02 EET) and the head of a frame of watch with its offset; the JSON keeps +00:00"
 created = 2026-12-11 07:24:44+00:00
 
+[[tasks]]
+id = "T-1511"
+state = "backlog"
+title = "Rename test_show_lists_the_utc_day_of_a_note_made_at_another_offset of tests/functional/test_dates_utc.py -> no test name there holds utc_day"
+description = "Changes the output of T-1079 of S-0197 (closed), on the word of the developer of 2026-12-11 (task): a rename only, so that the check of T-1498 (! grep -rq utc_day src tests) can pass once utc_day is deleted. Worked before T-1498 is completed; the uncommitted files of T-1498 in the worktree are not part of this Task and are not committed with it. Files changed: tests/functional/test_dates_utc.py (the one test name, no other line). Out of bounds: every other file."
+check = "! grep -q utc_day tests/functional/test_dates_utc.py && uv run pytest tests/functional/test_dates_utc.py -q -p no:cacheprovider"
+expected_output = "changed: tests/functional/test_dates_utc.py, its test test_show_lists_the_utc_day_of_a_note_made_at_another_offset renamed test_show_lists_the_day_in_utc_of_a_note_made_at_another_offset, its body unchanged; the file holds no word utc_day and its tests pass"
+created = 2026-12-11 08:30:18+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "Every time a text renderer of fgraph prints is shown in the zone the configuration key time.zone names (an IANA name, as Europe/Sofia), said by its abbreviation (2026-12-11 EET), the frame of watch with its offset; with time.zone unset it stays the day in UTC followed by UTC, as S-0197#3 ruled. Times stay stored in UTC and the JSON keeps +00:00, since other tools read it. Not taken: JSON times converted to the configured zone too. Decided by the developer on 2026-12-11 (file), in place of S-0197#3."

@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "S-0290"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on main at 7ed03180a: src/flowgraph/tracker/port.py 189 lines, src/flowgraph/tracker/port_pull.py 82; __all__ of flowgraph.tracker.port holds the same 25 names as before the split (compared with the parent commit), none missing; the landings through a pull request against the fake tracker and the tracker tests: 270 passed, 2 skipped; make check passed at the landing."
+on = 2026-12-11 22:53:00+00:00
+
 [criterion]
 given = "src/flowgraph/tracker/port.py at 249 of the 250 lines make lines allows (S-0285#5), and S-0286, S-0290 and U-0107 each needing room in it"
 when = "make check, and fgraph land of a work item through a pull request against the fake tracker"

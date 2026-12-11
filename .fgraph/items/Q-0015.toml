@@ -15,3 +15,12 @@ filed_during = "S-0282"
 
 [criterion]
 hypothesis = "If catch-up means main fetched from the remote it tracks and fast-forwarded there once the tracker answers the pull request merged, then the code and the docs of S-0282 (src/flowgraph/development/pull_git.py, docs/reference.md) use the word for that one move alone and no existing term covers it."
+
+[[tasks]]
+id = "T-1578"
+state = "backlog"
+title = "Note the proposed answer of Q-0015 with the reads that show it -> a progress note starting with Proposed answer"
+check = "bash -c 'fgraph show Q-0015 --format json | jq -e \".progress[] | select(.text | startswith(\\\"Proposed answer: \\\"))\"'"
+guard = true
+expected_output = "a progress note on Q-0015 starting \"Proposed answer: \" with the decision and the uses of the word found"
+created = 2026-12-11 18:21:38+00:00

@@ -19,9 +19,10 @@ then = "it prints as before, while views.py holds no tracker case and the fake t
 
 [[tasks]]
 id = "T-1643"
-state = "backlog"
+state = "started"
 title = "Drop the unreached tracker case of view_said and keep one team fake in tests/tracker/pushed.py -> plan prints as before"
 description = "It changes src/flowgraph/parser/views.py (lines 30 and 133-134 on main at 87641c6da), tests/tracker/pushed.py (the team read of FakeTracker), tests/tracker/test_push_team.py and tests/tracker/test_plan_team.py (their TeamTracker removed, the fake of pushed.py used). If a test reaches view_said with the tracker command, the lane names it as a finding. Written by the coordinator from lane sonnet-s0290's findings; the check exits 1 on main."
 check = "bash -c '! grep -q \"case \\\"tracker\\\"\" src/flowgraph/parser/views.py && ! grep -q \"class TeamTracker\" tests/tracker/test_push_team.py tests/tracker/test_plan_team.py && uv run pytest -q -p no:cacheprovider tests/tracker tests/parser'"
 expected_output = "src/flowgraph/parser/views.py holds no case \"tracker\" nor the import of plan_output; FakeTracker of tests/tracker/pushed.py reads a team (a team given at its making, none by default); tests/tracker/test_push_team.py and tests/tracker/test_plan_team.py define no TeamTracker; the tracker tests pass"
 created = 2026-12-11 23:36:34+00:00
+started = 2026-12-11 23:36:50+00:00

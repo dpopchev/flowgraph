@@ -4565,7 +4565,15 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   `main` tracks (`src/flowgraph/tracker/repository.py`), then pushes the branch
   and opens one pull request through `Port.open_pull_request`, linked to the
   counterpart; it says `opened its pull request: <url>` and that the work item
-  waits for its merge, and exits 0 with the work item in progress.
+  waits for its merge, and exits 0 with the work item in progress. Under
+  `approver = "agent"` the same run then asks the port to approve the pull
+  request (`Port.approve_pull_request`) and to complete it
+  (`Port.complete_pull_request`), reads it again, and, merged, goes on to
+  complete the work item at its merge commit, saying `approved its pull
+  request` and `completed its pull request` after the open lines.
+  Run again while the pull request is open, under agent it is neither
+  published nor opened again but approved and completed under the gate
+  (S-0283#1); under developer it only waits.
 - The gate of the record, when `[development] gate` names one, is a step of
   every way, run on the merge held once the work item is checked to
   complete: before the commit of a `merge-commit` or a `squash`, and before

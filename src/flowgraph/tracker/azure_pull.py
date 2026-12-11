@@ -1,26 +1,34 @@
-"""Azure DevOps: the open and the find of a pull request, REST api 7.1, and the answers read.
+"""Azure DevOps: the open, the find, the approval and the completion of a pull request, REST
+api 7.1, and the answers read.
 
 Pure but for the injected send; no message built here holds the token. A pull request is never
 set to complete itself, and its merge never moves the work items it links, since fgraph moves
 the counterpart.
 """
 
+import json
 from collections.abc import Mapping
 from urllib.parse import quote
 
 from flowgraph.development.branch import MAIN
-from flowgraph.tracker.azure import API, HOST, AzureRequest, Send, number, read
+from flowgraph.tracker.azure import API, HOST, Answer, AzureRequest, Send, number, read
 from flowgraph.tracker.port import (
     Abandoned,
     Active,
+    ApprovePullRequest,
     Completed,
+    CompletePullRequest,
     FindPullRequest,
     OpenPullRequest,
+    PolicyRefusedError,
     PullRequest,
     PullRequestAsked,
     Repository,
     TrackerError,
 )
+
+# The statuses a policy of the repository refuses a vote or a completion with (assumed, S-0283#2).
+POLICY = frozenset({400, 403, 409})
 
 # The prefix of the full name of a branch, as a pull request names its source and its target.
 HEADS = "refs/heads/"
@@ -64,12 +72,63 @@ def find_request(repository: Repository, branch: str) -> AzureRequest:
     return AzureRequest("GET", f"{_pull_requests(repository)}?{criteria}&{API}", ())
 
 
+def identity_request(repository: Repository) -> AzureRequest:
+    """The GET of the identity of the owner of the token, through the connection data of the
+    organization (a preview version of the api, which 7.1 has not left)."""
+    organization = quote(repository.organization)
+    return AzureRequest(
+        "GET", f"{HOST}/{organization}/_apis/connectionData?api-version=7.1-preview.1", ()
+    )
+
+
+def vote_request(repository: Repository, active: Active, user: str) -> AzureRequest:
+    """The PUT that votes 10 (approved) on the pull request as the user."""
+    url = f"{_pull_requests(repository)}/{active.number}/reviewers/{quote(user)}?{API}"
+    return AzureRequest("PUT", url, (), {"vote": 10})
+
+
+def complete_request(repository: Repository, active: Active) -> AzureRequest:
+    """The PATCH that completes the pull request at its last source commit, with no merge
+    strategy, so the default of the repository decides, and never moving the work items."""
+    document = {
+        "status": "completed",
+        "lastMergeSourceCommit": {"commitId": active.source_commit},
+        "completionOptions": {"transitionWorkItems": False},
+    }
+    return AzureRequest(
+        "PATCH", f"{_pull_requests(repository)}/{active.number}?{API}", (), document
+    )
+
+
+def _written(request: AzureRequest, answer: Answer) -> None:
+    """Read the answer of a vote or a completion; raises PolicyRefusedError with the message of
+    the tracker on 400, 403 or 409, and as read does on any other failure."""
+    if answer.status in POLICY:
+        try:
+            said = json.loads(answer.body).get("message")
+        except ValueError, AttributeError:
+            said = None
+        raise PolicyRefusedError(said if isinstance(said, str) else f"returned {answer.status}")
+    read(request, answer)
+
+
 def _id_of(request: AzureRequest, held: Mapping[str, object]) -> int:
     """The id of the pull request held; raises TrackerError naming the call when it has none."""
     pull_request_id = held.get("pullRequestId")
     if not isinstance(pull_request_id, int):
         raise TrackerError(f"{request.method} {request.url} answered no pullRequestId")
     return pull_request_id
+
+
+def _active(request: AzureRequest, repository: Repository, held: Mapping[str, object]) -> Active:
+    """The pull request held as active, with its number and its last source commit; raises
+    TrackerError naming the call when the answer has no lastMergeSourceCommit."""
+    number_of = _id_of(request, held)
+    source = held.get("lastMergeSourceCommit")
+    commit = source.get("commitId") if isinstance(source, dict) else None
+    if not isinstance(commit, str):
+        raise TrackerError(f"{request.method} {request.url} answered no lastMergeSourceCommit")
+    return Active(pull_request_url(repository, number_of), number_of, commit)
 
 
 def _state_of(
@@ -80,7 +139,7 @@ def _state_of(
     url = pull_request_url(repository, _id_of(request, held))
     status = held.get("status")
     if status == "active":
-        return Active(url)
+        return _active(request, repository, held)
     if status == "abandoned":
         return Abandoned(url)
     merge = held.get("lastMergeCommit")
@@ -100,7 +159,7 @@ def opened_by(send: Send) -> OpenPullRequest:
     def open_pull_request(asked: PullRequestAsked) -> Active:
         request = open_request(asked)
         held = read(request, send(request))
-        return Active(pull_request_url(asked.repository, _id_of(request, held)))
+        return _active(request, asked.repository, held)
 
     return open_pull_request
 
@@ -125,3 +184,36 @@ def found_by(send: Send) -> FindPullRequest:
         return _state_of(request, repository, latest)
 
     return find_pull_request
+
+
+def approved_by(send: Send) -> ApprovePullRequest:
+    """The callable that approves a pull request through send, as the owner of the token: its
+    identity is read first, then the vote of 10 is put.
+
+    Raises TokenRefusedError on 401, 203 or an answer that is no JSON, TrackerError on any other
+    failure or an identity answered with no id.
+    """
+
+    def approve_pull_request(repository: Repository, active: Active) -> None:
+        request = identity_request(repository)
+        user = read(request, send(request)).get("authenticatedUser")
+        user_id = user.get("id") if isinstance(user, dict) else None
+        if not isinstance(user_id, str):
+            raise TrackerError(f"{request.method} {request.url} answered no authenticatedUser id")
+        vote = vote_request(repository, active, user_id)
+        _written(vote, send(vote))
+
+    return approve_pull_request
+
+
+def completed_by(send: Send) -> CompletePullRequest:
+    """The callable that completes a pull request through send.
+
+    Raises TokenRefusedError and TrackerError as approved_by does.
+    """
+
+    def complete_pull_request(repository: Repository, active: Active) -> None:
+        request = complete_request(repository, active)
+        _written(request, send(request))
+
+    return complete_pull_request

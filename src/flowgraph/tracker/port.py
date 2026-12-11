@@ -15,6 +15,8 @@ from flowgraph.record.config_file import TrackerName
 __all__ = [
     "Abandoned",
     "Active",
+    "ApprovePullRequest",
+    "CompletePullRequest",
     "Completed",
     "Counterpart",
     "CreateCounterpart",
@@ -22,6 +24,7 @@ __all__ = [
     "FindPullRequest",
     "OpenPullRequest",
     "OpenTracker",
+    "PolicyRefusedError",
     "Port",
     "PullRequest",
     "PullRequestAsked",
@@ -69,6 +72,11 @@ class TrackerError(ConfigError):
 
 class TokenRefusedError(TrackerError):
     """A token the tracker refused; its message never holds the token."""
+
+
+class PolicyRefusedError(TrackerError):
+    """An approval or a completion a policy of the repository refuses; its message is the one
+    the tracker gave, never the token."""
 
 
 # Create the counterpart in its state, under its parent when it names one, and return the
@@ -120,9 +128,12 @@ class PullRequestAsked:
 
 @dataclass(frozen=True)
 class Active:
-    """A pull request open in the tracker, waiting for its merge: its url."""
+    """A pull request open in the tracker, waiting for its merge: its url, its number there and
+    the full sha of the last commit of its source branch the tracker holds."""
 
     url: str
+    number: int
+    source_commit: str
 
 
 # Open the pull request asked, never set to complete itself nor to move the counterpart at its
@@ -146,6 +157,15 @@ class Abandoned:
     url: str
 
 
+# Approve the pull request as the owner of the token. Raises TokenRefusedError when the tracker
+# refuses the token, PolicyRefusedError when a policy of the repository refuses the vote,
+# TrackerError when it refuses or fails otherwise.
+ApprovePullRequest = Callable[[Repository, Active], None]
+
+# Complete the pull request, merging it with the strategy the repository defaults to, and never
+# moving the work items it links. Raises as ApprovePullRequest does, for the completion.
+CompletePullRequest = Callable[[Repository, Active], None]
+
 # A pull request of a branch as the tracker holds it, by its state.
 PullRequest = Active | Completed | Abandoned
 
@@ -165,15 +185,27 @@ def _finds_none(repository: Repository, branch: str) -> PullRequest | None:
     raise TrackerError(f"the tracker finds no pull request of {branch} in {repository.name}")
 
 
+def _approves_none(repository: Repository, active: Active) -> None:
+    """The approval of a pull request in a tracker that approves none: a refusal (exit 2)."""
+    raise TrackerError(f"the tracker approves no pull request of {repository.name}")
+
+
+def _completes_none(repository: Repository, active: Active) -> None:
+    """The completion of a pull request in a tracker that completes none: a refusal (exit 2)."""
+    raise TrackerError(f"the tracker completes no pull request of {repository.name}")
+
+
 @dataclass(frozen=True)
 class Port:
-    """What an open tracker gives: the creation of a counterpart, the step of one, and the open
-    and the find of a pull request."""
+    """What an open tracker gives: the creation of a counterpart, the step of one, and the open,
+    the find, the approval and the completion of a pull request."""
 
     create: CreateCounterpart
     step: StepCounterpart
     open_pull_request: OpenPullRequest = _opens_none
     find_pull_request: FindPullRequest = _finds_none
+    approve_pull_request: ApprovePullRequest = _approves_none
+    complete_pull_request: CompletePullRequest = _completes_none
 
 
 # Open the tracker the access names: its port. Raises TrackerError when it cannot be opened.

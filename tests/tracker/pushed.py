@@ -5,6 +5,7 @@ them AB#1, AB#2 and on, in the order they come, and each pull request it is aske
 socket is opened.
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -12,6 +13,7 @@ from pathlib import Path
 from flowgraph.cli import read_config
 from flowgraph.tracker.port import (
     Active,
+    Completed,
     Counterpart,
     ExternalName,
     Port,
@@ -20,6 +22,7 @@ from flowgraph.tracker.port import (
     Repository,
     Step,
     TrackerAccess,
+    TrackerError,
 )
 from tests.functional.command import Outcome, fgraph
 
@@ -66,17 +69,53 @@ class FakeTracker:
     asked: list[PullRequestAsked] = field(default_factory=list)
     pulls: list[PullRequest] = field(default_factory=list)
     """The state of each pull request asked, in the same order; a test may set one."""
+    approved: list[Active] = field(default_factory=list)
+    completed: list[Active] = field(default_factory=list)
+    calls: list[str] = field(default_factory=list)
+    """The approvals and completions asked, in order, as "approve" and "complete"."""
+    refuses: dict[str, TrackerError] = field(default_factory=dict)
+    """The error each call, named as in calls, raises instead of being kept."""
+    merges: Callable[[PullRequestAsked], str] | None = None
+    """What merges a pull request on the origin when it is completed: gives the merge commit."""
 
     def open(self, access: TrackerAccess) -> Port:
         """Open the tracker: the access is kept, and the calls of this fake given."""
         self.opened.append(access)
-        return Port(self.create, self.step, self.open_pull_request, self.find_pull_request)
+        return Port(
+            self.create,
+            self.step,
+            self.open_pull_request,
+            self.find_pull_request,
+            self.approve_pull_request,
+            self.complete_pull_request,
+        )
+
+    def _raise(self, call: str) -> None:
+        """Raise the error the test set for the call, if any."""
+        if call in self.refuses:
+            raise self.refuses[call]
+
+    def approve_pull_request(self, repository: Repository, active: Active) -> None:
+        """Keep the pull request approved."""
+        self._raise("approve")
+        self.calls.append("approve")
+        self.approved.append(active)
+
+    def complete_pull_request(self, repository: Repository, active: Active) -> None:
+        """Keep the pull request completed; with a merge hook, it is merged on the origin."""
+        self._raise("complete")
+        self.calls.append("complete")
+        self.completed.append(active)
+        if self.merges is not None:
+            asked = self.asked[active.number - 1]
+            self.pulls[active.number - 1] = Completed(active.url, self.merges(asked))
 
     def open_pull_request(self, asked: PullRequestAsked) -> Active:
         """Keep the pull request asked; it is active, its id its place among those asked."""
         self.asked.append(asked)
-        self.pulls.append(Active(pull_request_url(asked, len(self.asked))))
-        return Active(pull_request_url(asked, len(self.asked)))
+        active = Active(pull_request_url(asked, len(self.asked)), len(self.asked), "c0ffee")
+        self.pulls.append(active)
+        return active
 
     def find_pull_request(self, repository: Repository, branch: str) -> PullRequest | None:
         """The state of the latest pull request asked from the branch in the repository."""

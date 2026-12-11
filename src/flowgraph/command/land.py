@@ -152,10 +152,11 @@ def land_item(
     landing = Landing(store, now, work_tree)
     tracked = land_pull.tracked(item_id, landing, config, open_tracker)
     pull = land_pull.found(branch, tracked)
-    waits = land_pull.waiting(text, pull)
+    waits = land_pull.waiting(text, pull, tracked is not None and tracked.approves)
     if waits is not None:
         return Said(waits)
     sha = land_pull.merged_at(text, pull, work_tree)
+    opened = ""
     if sha is not None:
         check_completes(item_id, decision, landing)
     else:
@@ -167,7 +168,10 @@ def land_item(
         except MergeConflictError as conflict:
             raise GitError(f"{text} cannot land: {conflict}") from conflict
         if sha is None:
-            return Said(land_pull.requested(text, branch, landing, tracked))
+            opened, pull = land_pull.requested(text, branch, landing, tracked, pull)
+            sha = land_pull.merged_at(text, pull, work_tree)
+            if sha is None:
+                return Said(opened)
     run = run_line(store.load_work_item(item_id).criterion)
     at_merge = delivery.pushed_at_merge(text, sha, work_tree) if config.delivery.push else ""
     at_merge += tag_at_merge(item_id, sha, decision, landing, config)
@@ -192,4 +196,4 @@ def land_item(
     installed = installed_at_end(text, work_tree, run_gate, store, now, record, config)
     if config.delivery.push:
         delivery.pushed(text, sha, work_tree)
-    return replace(installed, out=said + at_merge + installed.out)
+    return replace(installed, out=opened + said + at_merge + installed.out)

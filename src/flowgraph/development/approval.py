@@ -31,8 +31,9 @@ def check_approved(item: str, approved: bool, config: Config) -> None:
 
     Nothing is read from the record or from git: the flag, the development, the approver and the
     text of the item decide it, in that order. The development off and the trunk are left to the
-    landing, which refuses them in its own words; a pull request with a tracker set waits for its
-    merge there, which is the approval.
+    landing, which refuses them in its own words; a pull request with a tracker set is not held:
+    under developer it waits for its merge there, which is the approval, and under agent it is
+    approved and completed by the landing itself.
     """
     if approved:
         return

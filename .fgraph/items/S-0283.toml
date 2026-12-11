@@ -27,49 +27,64 @@ invariants = [
 
 [[tasks]]
 id = "T-1580"
-state = "backlog"
+state = "completed"
 title = "Approve and complete the pull request of a landing under approver agent through the tracker port -> one fgraph land opens, approves, completes and completes the work item at the merge commit"
 description = "It changes src/flowgraph/tracker/port.py (Active gains number and source_commit; ApprovePullRequest and CompletePullRequest; Port gains approve_pull_request and complete_pull_request defaulting to a refusal), src/flowgraph/tracker/azure_pull.py (Active from pullRequestId and lastMergeSourceCommit.commitId, a missing field a TrackerError), src/flowgraph/command/land_pull.py (Tracked gains approves; approve, complete and re-find after the open), src/flowgraph/command/land.py (a re-find answering Completed goes on at merged_at with the open lines kept), src/flowgraph/development/approval.py (its docstring, stale under agent), tests/tracker/pushed.py (the fake keeps approved and completed and a hook that merges on the origin), tests/tracker/test_azure_pull.py, tests/functional/test_land_tracker_approve.py (new), docs/reference.md (the approval paragraph and the pull-request landing section) and docs/domain-model.md (the pull-request bullet). From the draft of sonnet-s0283 at 3df64b452: the check exited 4 on main; the Active sample failed 2 in tests/tracker/test_azure_pull.py and errored 19 in the four tracker landing files through tests/tracker/pushed.py. If src/flowgraph/command/land_pull.py would pass 250 lines, a split into src/flowgraph/command/land_approve.py is a new Task first."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_approve.py tests/functional/test_land_tracker_open.py tests/functional/test_land_tracker_merged.py tests/tracker/test_azure_pull.py"
 expected_output = "in a record pushed to the fake tracker with merge pull-request and approver agent, fgraph land S-0001 opens the pull request as S-0282 does, asks the fake once to approve and once to complete it in that order, re-reads it as Completed, prints \"approved its pull request\" and \"completed its pull request\" after the open lines, then \"landed S-0001 at SHORT\" and the run line; exits 0, S-0001 completed at the merge commit, branch and worktree removed, counterpart stepped to Done; under approver developer nothing is approved or completed and the S-0282 output is unchanged"
 created = 2026-12-11 19:25:08+00:00
+started = 2026-12-11 19:25:49+00:00
+completed = 2026-12-11 19:27:32+00:00
+commit = "870b95f32be3838fcaeb51f1fe4389c0abc9c362"
 
 [[tasks]]
 id = "T-1581"
-state = "backlog"
+state = "completed"
 title = "Add the identity, the vote and the completion to the Azure DevOps adapter -> open_azure approves a pull request as the owner of the token and completes it over REST api 7.1"
 description = "It changes src/flowgraph/tracker/azure_pull.py, src/flowgraph/tracker/azure_send.py (open_azure wiring) and tests/tracker/test_azure_approve.py (new, a faked send). The api-version of connectionData is unverified (7.1-preview.1 proposed). From the draft of sonnet-s0283: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_approve.py"
 expected_output = "src/flowgraph/tracker/azure_pull.py builds a GET of HOST/org/_apis/connectionData reading authenticatedUser.id, a PUT of .../pullrequests/ID/reviewers/USER with {\"vote\": 10}, and a PATCH of .../pullrequests/ID with status completed, lastMergeSourceCommit and completionOptions.transitionWorkItems false, no mergeStrategy; open_azure puts them on the Port; 401, 203 or an answer that is no JSON raises TokenRefusedError; the token is in no request text, message or repr"
 created = 2026-12-11 19:25:10+00:00
+started = 2026-12-11 19:27:35+00:00
+completed = 2026-12-11 19:28:21+00:00
+commit = "fba06cacdf614c2aac071e5577c566cbf5c1caae"
 
 [[tasks]]
 id = "T-1582"
-state = "backlog"
+state = "completed"
 title = "Say a refused approval or a refused completion by name and wait -> exit 0, the pull request open, the work item in progress"
 description = "It changes src/flowgraph/tracker/port.py, src/flowgraph/tracker/azure_pull.py, src/flowgraph/command/land_pull.py, src/flowgraph/command/land.py (its docstring if needed), tests/tracker/pushed.py (the fake can raise at each call), tests/tracker/test_azure_approve.py (the status cases), tests/functional/test_land_tracker_policy.py (new) and docs/reference.md (the three lines). From the draft of sonnet-s0283: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_policy.py tests/tracker/test_azure_approve.py"
 expected_output = "PolicyRefusedError(TrackerError) in port.py; a refused vote prints \"its approval was refused by a policy of the repository: MESSAGE\", tries no completion, prints the S-0282 wait line, exits 0, S-0001 in progress; a refused completion the same with \"its completion was refused ...\"; a completion not merged at the re-read prints \"its completion is not yet merged: the pull request URL is open\" and waits; a TokenRefusedError at either call is exit 2 naming the key; the adapter raises PolicyRefusedError on 400, 403 and 409 of the vote or the completion"
 created = 2026-12-11 19:25:13+00:00
+started = 2026-12-11 19:28:23+00:00
+completed = 2026-12-11 19:29:28+00:00
+commit = "745c1f91827e0d264ffcfa208d983dd72e44d39f"
 
 [[tasks]]
 id = "T-1583"
-state = "backlog"
+state = "completed"
 title = "Run the gate, the approval and the completion for a pull request already open under approver agent -> a rerun finishes the landing, and a failing gate leaves it open"
 description = "It changes src/flowgraph/command/land_pull.py (waiting takes approves; requested skips the publish and the open for an Active pull request), src/flowgraph/command/land.py, tests/functional/test_land_tracker_agent_rerun.py (new; the gate failing through the injected run_check with development.gate set), docs/reference.md (the rerun paragraph) and docs/domain-model.md (the pull-request bullet, where it says a rerun only waits). Per decision S-0283#1 (retry). From the draft of sonnet-s0283: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_agent_rerun.py tests/functional/test_land_tracker_rerun.py"
 expected_output = "with an Active pull request and approver agent, fgraph land S-0001 checks holds_main and merges under the gate while held, pushes nothing, opens no second pull request, approves, completes, re-reads and lands as the first Task does; a failing gate exits as a gate failure does with no approve or complete asked, the pull request Active, S-0001 in progress; under approver developer the rerun says it waits as in S-0282"
 created = 2026-12-11 19:25:15+00:00
+started = 2026-12-11 19:29:31+00:00
+completed = 2026-12-11 19:30:36+00:00
+commit = "b12e38442485bb3fd14b21835aacf5d6cb835bda"
 
 [[tasks]]
 id = "T-1584"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_land_tracker_agent_gate.py -> a gate that fails on the first run opens, approves and completes nothing"
 description = "It changes tests/functional/test_land_tracker_agent_gate.py alone (new). A guard: its file is a test alone. A failing case is a finding for the coordinator, not a change to src."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_agent_gate.py"
 guard = true
 expected_output = "with approver agent and the gate failing, fgraph land S-0001 exits non-zero, the fake is asked for no pull request, approval or completion, the origin holds no branch, main is unmoved and S-0001 in progress; the same where check_completes refuses (a Task not completed)"
 created = 2026-12-11 19:25:17+00:00
+started = 2026-12-11 19:30:38+00:00
+completed = 2026-12-11 19:34:23+00:00
+commit = "624ec3367113e988ed4386bcf4d0deb0a9cf8a1d"
 
 [[knowledge]]
 kind = "decision"

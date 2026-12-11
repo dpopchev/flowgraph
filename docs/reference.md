@@ -3277,6 +3277,41 @@ of the developer: the landing is not held and takes no `--approved`, since it
 opens the pull request and completes the work item only once it is merged.
 Every other combination under `approver = "developer"` is held as above.
 
+Under `approver = "agent"` with the tracker named, one `fgraph land` opens the
+pull request, approves it as the owner of the token, completes it, reads it
+again as merged and completes the work item at its merge commit, with no hand
+step:
+
+```sh
+fgraph land S-0001
+# pushed wi/S-0001-raise-the-stories-fgraph to origin
+# opened its pull request: https://dev.azure.com/org/Proj/_git/project/pullrequest/1
+# approved its pull request
+# completed its pull request
+# landed S-0001 at 5d1c0b2
+# run: a Story is added -> fgraph status lists it under Backlog
+```
+
+Where a policy of the repository refuses the vote or the completion (a status
+400, 403 or 409), the landing says which, leaves the pull request open and
+waits for the merge as above, exit 0 with the work item in progress; a
+completion not yet merged at the re-read says so and waits too:
+
+```sh
+# its approval was refused by a policy of the repository: MESSAGE
+# its completion was refused by a policy of the repository: MESSAGE
+# its completion is not yet merged: the pull request URL is open
+```
+
+A token the tracker refuses at either call exits 2 naming the key.
+
+Run again while its pull request is still open, under `approver = "agent"` the
+landing runs the gate, pushes nothing, opens no second pull request, approves
+it, completes it and lands as above, so a refused vote or a completion not yet
+merged never leaves it waiting for good; a gate that fails asks for neither and
+leaves the pull request open. Under `approver = "developer"` it only says it
+waits.
+
 Every other rule of a landing holds for each way: what it refuses, that
 nothing is merged then, and the commit of the record after it.
 

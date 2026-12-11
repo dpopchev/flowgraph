@@ -1,5 +1,5 @@
 id = "B-0162"
-state = "backlog"
+state = "started"
 title = "Cut the counterparts fgraph tracker push creates twice when the record holds a started work item from every one to none"
 about = [
     "tracker",
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "high"
 created = 2026-12-11 19:55:15+00:00
+started = 2026-12-11 20:20:47+00:00
+agent = "opus-b0162"
 amends = "S-0280"
 
 [criterion]

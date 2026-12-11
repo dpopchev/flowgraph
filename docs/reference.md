@@ -729,7 +729,7 @@ The tool amend takes guard too, true to make the check of a Task in Backlog a gu
 A session closes and configures a record with no shell: release tags the head of main with its next
 version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the
 configuration and config_set sets one key, each called on main.
-config_set refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint and tracker.token-file, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
+config_set refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file and tracker.resolution-text, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
 An agent reads and relates the terms of the record through the tools terms and relate: terms gives
 the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, or with remove takes that relation back, on main
 alone; a term itself is added with the tool add_term, and its meaning is changed in place with the tool amend, which takes means on a term as fgraph amend TERM --means does. It takes name on a term as fgraph amend TERM --name does: the name of a term is changed, everything about it following. The tool terms takes names, a list of text that is empty by default: with names it answers the JSON of only those terms, as fgraph terms --format json NAME... prints it, and a name that is no term is a tool error.
@@ -2051,6 +2051,7 @@ fgraph config show
 # tracker.organization = none
 # tracker.project = none
 # tracker.token-file = none
+# tracker.resolution-text = "ask"
 ```
 
 `none` is how a key that holds no value is listed: `parallel` without a
@@ -2243,6 +2244,57 @@ then so does the first of `tracker.organization`, `tracker.project`,
 the key and the path. A token the tracker refuses exits 2 naming the key and
 the path too; no item file changes and no commit is made. It takes the lock of the record; the plan does not.
 
+`fgraph tracker pull` resolves each title and description edited in the
+tracker, the drifts `fgraph tracker drift` lists of those two fields, by
+`tracker.resolution-text`: `ask` by default, `tracker` or `record`. It reads
+the counterparts before any write, then prints one tab-separated line per item
+taken or put back -- the id, the external name, `taken` or `put back`, and the
+fields -- then the line of `fgraph tracker drift` of each drift asked, or
+`the record and the tracker are in step` with none:
+
+```sh
+fgraph config set tracker.resolution-text tracker
+fgraph tracker pull
+# S-0001	AB#3	taken	title, description
+# S-0002	AB#4	taken	title
+```
+
+Under `tracker` the item takes the title and the description of its
+counterpart and keeps its id and its bucket; a description is taken as plain
+text, `br`, `/p` and `/div` read as line ends. An item in Backlog is amended as
+`fgraph amend` does; a started one with a deviation naming the counterpart,
+who changed it there and when, in the zone of `time.zone`; a started work item
+whose Tasks are written in its worktree is amended there, one commit of its
+branch, as the push writes its external name. A completed or removed item keeps
+its text, and its drift is listed as asked. Under `record` each counterpart is
+put back to the title and the description of its item, one write of the two
+fields. Under either, `.fgraph/tracker-last.toml` keeps the `title` and the
+`description` last written, in one commit with the item files, kept also when a
+put back fails midway; that failure then exits 2 naming the counterparts put
+back. Under `ask` nothing is written, the drifts are listed, and `fgraph tracker
+push`, which writes no title or description of a counterpart once created,
+leaves them alone until they are answered. A state drift and a new item are
+left to `fgraph tracker drift`.
+
+A drift is answered item by item: `fgraph tracker pull ID ... --resolution
+tracker|record` answers the drifts of the items given alone, by the resolution
+given, and lists the drift of every other item as asked. `--resolution`
+overrides `tracker.resolution-text` for the run, for every item when no id is
+given; an id given alone is answered by the key. `ask` is no answer, so
+`--resolution ask`, like any other word, exits 2 with nothing written:
+
+```sh
+fgraph tracker pull S-0001 --resolution tracker
+# S-0001	AB#3	taken	title
+# S-0002	AB#4	title	Later	Later, by hand	Ada	2026-12-11 12:00
+```
+
+It runs on `main` alone and takes the lock of the record. A key it needs unset,
+a token refused or a tracker not reached exits 2, with no item file changed.
+`tracker.resolution-text` is the developer's to set: the tool `config_set` of
+`fgraph mcp` refuses it, since under `record` fgraph overwrites a text other
+people wrote in the team's tracker.
+
 `development.mode` is where a work item is developed: `branch`, the default, or
 `trunk`, for a repository whose work tree is the live artifact. On the trunk a
 start is committed on `main` and makes no branch and no worktree, one work item
@@ -2320,6 +2372,7 @@ fgraph config show
 # tracker.organization = none
 # tracker.project = none
 # tracker.token-file = none
+# tracker.resolution-text = "ask"
 ```
 
 VALUE is a text, read by what its key takes and never guessed from the text,
@@ -2374,6 +2427,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `tracker.organization` | an organization of Azure DevOps | `fgraph config set tracker.organization org` |
 | `tracker.project` | a project of that organization | `fgraph config set tracker.project Proj` |
 | `tracker.token-file` | a path of a file holding the token | `fgraph config set tracker.token-file ~/.azure-pat` |
+| `tracker.resolution-text` | what fgraph tracker pull does with a title or a description edited in the tracker: `record` (put the counterpart back), `tracker` (take it into the item) or `ask` (list it), `ask` unless set | `fgraph config set tracker.resolution-text tracker` |
 
 The whole file is read back as a configuration before it replaces the one in
 the record. A key the configuration does not have, a value the key does not

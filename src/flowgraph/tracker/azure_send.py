@@ -15,6 +15,7 @@ from flowgraph.tracker.azure import (
 from flowgraph.tracker.azure_pull import approved_by, completed_by, found_by, opened_by
 from flowgraph.tracker.azure_read import read_by
 from flowgraph.tracker.azure_step import stepped_by
+from flowgraph.tracker.azure_text import texted_by
 from flowgraph.tracker.port import Port, TrackerAccess, TrackerError
 
 # The seconds a call waits for its answer.
@@ -57,4 +58,5 @@ def open_azure(access: TrackerAccess) -> Port:
         approved_by(send),
         completed_by(send),
         read_by(send, access),
+        texted_by(send, access),
     )

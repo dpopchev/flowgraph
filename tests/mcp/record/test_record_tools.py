@@ -78,6 +78,7 @@ def test_a_config_set_runs_config_set_of_the_key_and_value() -> None:
         "delivery.install",
         "development.lint",
         "tracker.token-file",
+        "tracker.resolution-text",
     ],
 )
 def test_a_config_set_of_a_held_key_is_refused(key: str) -> None:
@@ -97,7 +98,7 @@ def test_a_config_set_of_development_parallel_runs_config_set() -> None:
     ]
 
 
-def test_the_held_keys_are_the_six_of_development_and_delivery_then_the_token_file() -> None:
+def test_the_held_keys_are_the_six_of_development_and_delivery_then_two_of_the_tracker() -> None:
     assert [key.value for key in HeldKey] == [
         "development.approver",
         "development.gate",
@@ -106,6 +107,7 @@ def test_the_held_keys_are_the_six_of_development_and_delivery_then_the_token_fi
         "delivery.install",
         "development.lint",
         "tracker.token-file",
+        "tracker.resolution-text",
     ]
 
 

@@ -8,7 +8,7 @@ from enum import Enum
 
 from pydantic import ValidationError
 
-from flowgraph.record.config_file import TrackerName
+from flowgraph.record.config_file import Resolution, TrackerName
 from flowgraph.record.layers import Approver, Driver, Merge, Mode, TagAt
 from flowgraph.record.listing import TAKES
 from flowgraph.record.time_zone import TAKES as TIME_TAKES
@@ -46,6 +46,7 @@ _WORDS = {
     "delivery.tag": _one_of(TagAt),
     "development.approver": _one_of(Approver),
     "tracker.name": _one_of(TrackerName),
+    "tracker.resolution-text": _one_of(Resolution),
 }
 
 # What the archive board takes, whether its value is no text or a blank one.

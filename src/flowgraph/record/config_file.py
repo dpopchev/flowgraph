@@ -73,6 +73,18 @@ class TrackerName(StrEnum):
     AZURE_DEVOPS = "azure-devops"
 
 
+class Resolution(StrEnum):
+    """What a pull does with a drift of one kind: each is its word in the file.
+
+    RECORD puts the counterpart back to the item, TRACKER takes its value into the item, ASK
+    takes nothing and lists the drift until it is answered.
+    """
+
+    RECORD = "record"
+    TRACKER = "tracker"
+    ASK = "ask"
+
+
 class TrackerTable(_Table):
     """What `[tracker]` holds; a key left out is none, which is no tracker set."""
 
@@ -107,6 +119,10 @@ class TrackerTable(_Table):
     tag_blocked: str = Field(default="blocked", alias="tag-blocked", pattern=r"\S")
     # A text that holds a character other than a blank: the tag that makes an item new.
     tag_new: str = Field(default="fgraph", alias="tag-new", pattern=r"\S")
+    # Not strict, so that the word of the file is read as the resolution it names.
+    resolution_text: Resolution = Field(
+        default=Resolution.ASK, alias="resolution-text", strict=False
+    )
 
 
 class ConfigFile(_Table):

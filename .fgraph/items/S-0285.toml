@@ -28,48 +28,63 @@ invariants = [
 
 [[tasks]]
 id = "T-1606"
-state = "backlog"
+state = "completed"
 title = "Add the held key tracker.resolution-text -> config show lists it at ask, config set takes record, tracker or ask, and the tool config_set refuses it"
-description = "It changes src/flowgraph/record/config_file.py (Resolution StrEnum RECORD, TRACKER, ASK; TrackerTable.resolution_text, alias resolution-text, default ASK), src/flowgraph/record/tracker.py (Tracker.resolution_text set in make_tracker), src/flowgraph/record/config_key.py (TRACKER_RESOLUTION_TEXT), src/flowgraph/record/config_text.py (its PURPOSE), src/flowgraph/record/config_refusal.py (_WORDS, _one_of(Resolution)), src/flowgraph/across/tracker_keys.py (after token-file), src/flowgraph/mcp/record.py (HeldKey gains the key), tests/record/config/test_config_resolution.py (new, the held refusal of the tool included), tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py (the listing line), docs/reference.md (the two config blocks near 2042 and 2307, the key table near 2360, the held keys near 732) and docs/domain-model.md (the key list near 4194, the held keys near 1678). From the draft of opus-s0285 at 633e01019: the check exited 4 on main; under the sample the four listing tests failed."
+description = "It changes src/flowgraph/record/config_file.py (Resolution StrEnum RECORD, TRACKER, ASK; TrackerTable.resolution_text, alias resolution-text, default ASK), src/flowgraph/record/tracker.py (Tracker.resolution_text set in make_tracker), src/flowgraph/record/config_key.py (TRACKER_RESOLUTION_TEXT), src/flowgraph/record/config_text.py (its PURPOSE), src/flowgraph/record/config_refusal.py (_WORDS, _one_of(Resolution)), src/flowgraph/across/tracker_keys.py (after token-file), src/flowgraph/mcp/record.py (HeldKey gains the key), tests/record/config/test_config_resolution.py (new, the held refusal of the tool included), tests/mcp/record/test_record_tools.py (the held-keys list gains the key, the test renamed to match; the parametrized held keys of test_a_config_set_of_a_held_key_is_refused gain it), tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py (the listing line), docs/reference.md (the two config blocks near 2042 and 2307, the key table near 2360, the held keys near 732) and docs/domain-model.md (the key list near 4194, the held keys near 1678). From the draft of opus-s0285 at 633e01019: the check exited 4 on main; under the sample the four listing tests failed."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/record/config/test_config_resolution.py && uv run pytest -q -p no:cacheprovider tests/record tests/across tests/functional tests/mcp'"
 expected_output = "fgraph config show prints tracker.resolution-text = \"ask\" after tracker.token-file; fgraph config set tracker.resolution-text tracker writes it; a word such as maybe exits 2 with \"tracker.resolution-text is \"maybe\": it takes record, tracker or ask\"; Tracker.resolution_text holds a Resolution; the tool config_set of fgraph mcp refuses the key as held"
 created = 2026-12-11 21:46:48+00:00
+started = 2026-12-11 22:02:45+00:00
+completed = 2026-12-11 22:12:03+00:00
+commit = "82077343a05d020ff45336c8a951f066109141ba"
 
 [[tasks]]
 id = "T-1607"
-state = "backlog"
+state = "completed"
 title = "Add the write of the text of a counterpart to the tracker port -> the Azure DevOps adapter puts a title and a description back in one PATCH"
 description = "It changes src/flowgraph/tracker/port_text.py (new), src/flowgraph/tracker/port.py (import, __all__, the field; 241 to 245 lines), src/flowgraph/tracker/azure_text.py (new), src/flowgraph/tracker/azure_send.py, tests/tracker/test_azure_text.py (new, a fake send, no socket, no token) and tests/tracker/pushed.py (FakeTracker gains texts and write_text, recorded in calls, can raise from refuses). From the draft of opus-s0285: the check exited 4 on main; no test failed under the sample."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_text.py && uv run pytest -q -p no:cacheprovider tests/tracker'"
 expected_output = "Text(name, title, description), WriteText and a refusing writes_none in src/flowgraph/tracker/port_text.py; Port gains write_text; texted_by(send, access) sends one PATCH of System.Title and System.Description (HTML-escaped, a new line as br), api 7.1; 401 or 203 raises TokenRefusedError, any other failure TrackerError; open_azure passes it to Port"
 created = 2026-12-11 21:46:49+00:00
+started = 2026-12-11 22:12:07+00:00
+completed = 2026-12-11 22:15:02+00:00
+commit = "175d6931b56881a66e0c3f69c8a5919ea6c23478"
 
 [[tasks]]
 id = "T-1608"
-state = "backlog"
+state = "completed"
 title = "Add the pure pull of the text drifts -> each item's title and description drift becomes taken, put back or asked by the resolution"
 description = "It changes src/flowgraph/tracker/pull.py (new), src/flowgraph/tracker/drift.py (the description last written in place of the empty text), tests/tracker/test_pull.py (new: tracker, record and ask; a completed item under tracker; title alone; an HTML description; none) and tests/tracker/test_drift.py (a description last written is no drift). From the draft of opus-s0285: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull.py"
 expected_output = "src/flowgraph/tracker/pull.py holds Taken, PutBack, Pulled, pulled(found, rows, seen, resolution) and pull_text(found, zone): title and description drifts only, one per item; under tracker a completed or removed item comes back asked; one tab-separated line per item \"ID NAME taken|put back FIELDS\", the drift lines for those asked, the in-step line when none; taken_text reads br, /p and /div as line breaks then strips tags; drift.py compares a description with the one last written"
 created = 2026-12-11 21:46:51+00:00
+started = 2026-12-11 22:15:06+00:00
+completed = 2026-12-11 22:16:37+00:00
+commit = "53a049d358294c0e82d03632a28665471d5f749c"
 
 [[tasks]]
 id = "T-1609"
-state = "backlog"
+state = "completed"
 title = "Add the action pull to fgraph tracker -> under tracker the item takes the text, under record the counterpart is put back, under ask it is listed and a push leaves it alone, a tracker not reached exits 2"
 description = "It changes src/flowgraph/parser/tracker.py (the action pull), src/flowgraph/parser/command.py (the push and drift cases become one case tracker_said for every action but plan; 248 to 247 lines), src/flowgraph/parser/locked.py (pull takes the lock), src/flowgraph/command/tracker_pull.py (new: pull_said and tracker_said), src/flowgraph/tracker/said.py (_described made public as described), tests/tracker/test_pull_command.py (new), tests/tracker/test_pull_started.py (new, with tests/tracker/started.py), tests/parser/test_help.py (the pair tracker pull), tests/parser/test_locked.py (pull locks), docs/reference.md (a tracker pull section after tracker drift), docs/domain-model.md (the pull, the resolution, the file holding description) and README.md (the tracker rows and the tracker/ row). From the draft of opus-s0285: the check exited 4 on main; under the sample tests/parser/test_help.py::test_every_command_kind_under_add_and_action_under_config_has_its_help failed."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_command.py tests/tracker/test_pull_started.py tests/parser/test_help.py && uv run pytest -q -p no:cacheprovider tests/tracker tests/parser tests/functional tests/test_subpackage_imports.py'"
 expected_output = "fgraph tracker pull runs on main alone, takes the lock and reads the counterparts before any write; under tracker it amends each backlog or started item, Feature included, keeping its id and bucket, a started item with a deviation naming the counterpart, who and when (time in time.zone), a started work item with a worktree in that worktree as one commit of its branch; under record it puts each counterpart back by write_text; under ask it writes nothing and a later push sends no text write while drift still lists it; under tracker or record .fgraph/tracker-last.toml gets title and description in one commit with the item files, kept also when a put-back fails midway; a TrackerError, a refused token or an unset key exits 2 with no item file changed; off main exits 2"
 created = 2026-12-11 21:46:55+00:00
+started = 2026-12-11 22:16:41+00:00
+completed = 2026-12-11 22:24:21+00:00
+commit = "7474e198f5b52dd0e0f3c3ea8d4b940080eef783"
 
 [[tasks]]
 id = "T-1610"
-state = "backlog"
+state = "completed"
 title = "Add the answer of an asked drift to fgraph tracker pull -> fgraph tracker pull ID --resolution tracker|record takes or puts back that item alone"
 description = "It changes src/flowgraph/parser/tracker.py (the arguments), src/flowgraph/command/tracker_pull.py, tests/tracker/test_pull_answer.py (new) and docs/reference.md (the answer in the pull section). From the draft of opus-s0285: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_answer.py"
 expected_output = "pull takes zero or more ID and --resolution record|tracker; given ids only their drifts are answered and every other is listed as the key says; --resolution overrides tracker.resolution-text for the run; ask is no choice; an unknown word exits 2"
 created = 2026-12-11 21:46:56+00:00
+started = 2026-12-11 22:24:42+00:00
+completed = 2026-12-11 22:27:46+00:00
+commit = "ba5731af8460fb8fccf3c1c9c813ce26f57ad8ea"
 
 [[knowledge]]
 kind = "decision"
@@ -92,3 +107,8 @@ about = [
     "tracker",
     "drift",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1606 names tests/mcp/record/test_record_tools.py: its test of the exact list of held keys fails once HeldKey gains tracker.resolution-text, which the draft did not run. The check is unchanged. Decided by the coordinator on 2026-12-12 under F-0052#3, on the block of lane opus-s0285."
+noted = 2026-12-11 22:08:50+00:00

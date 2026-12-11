@@ -73,7 +73,7 @@ def push_said(
     return said
 
 
-def _described(store: Store, row: PushRow) -> str:
+def described(store: Store, row: PushRow) -> str:
     """The description of the Feature or work item the row is."""
     if row.kind == "feature":
         return store.features.load_feature(parse_feature_id(row.id)).description
@@ -98,7 +98,7 @@ def drift_said(
     except TokenRefusedError as refused:
         raise token_refused(refused, config.tracker) from refused
     rows = [
-        DriftRow(row.id, row.external_name, row.title, _described(store, row), row.bucket)
+        DriftRow(row.id, row.external_name, row.title, described(store, row), row.bucket)
         for row in push_rows(store)
         if row.external_name
     ]

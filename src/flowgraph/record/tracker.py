@@ -6,7 +6,7 @@ Split from `flowgraph.record.config`, which builds the configuration and holds i
 from collections.abc import Mapping
 from dataclasses import dataclass
 
-from flowgraph.record.config_file import TrackerName, TrackerTable
+from flowgraph.record.config_file import Resolution, TrackerName, TrackerTable
 
 
 @dataclass(frozen=True)
@@ -24,6 +24,7 @@ class Tracker:
     project: str | None = None
     token_file: str | None = None
     tag_new: str = "fgraph"
+    resolution_text: Resolution = Resolution.ASK
 
 
 def make_tracker(table: TrackerTable) -> Tracker:
@@ -60,4 +61,5 @@ def make_tracker(table: TrackerTable) -> Tracker:
         project=table.project,
         token_file=table.token_file,
         tag_new=table.tag_new,
+        resolution_text=table.resolution_text,
     )

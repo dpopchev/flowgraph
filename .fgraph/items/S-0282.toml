@@ -67,13 +67,15 @@ commit = "b5d86827b5789b280eeb896795a1be598a3db42b"
 
 [[tasks]]
 id = "T-1571"
-state = "started"
+state = "completed"
 title = "Open the pull request of a landing through the tracker port -> fgraph land under a tracker opens one, prints its url, says it waits, and leaves the work item in progress"
 description = "It changes src/flowgraph/tracker/port.py (PullRequestAsked, Active, OpenPullRequest, Port.open_pull_request defaulting to a refusal), src/flowgraph/tracker/repository.py (new: repository_of(url) for the https dev.azure.com form; any other url a TrackerError naming the url with its user part cut), src/flowgraph/development/steps.py (LandingSteps.remote_url defaulting to _lands_nothing), src/flowgraph/command/land_pull.py (new), src/flowgraph/command/land.py (keyword open_tracker defaulting to none), src/flowgraph/parser/land.py, src/flowgraph/parser/command.py, tests/functional/fake_git.py (Origin.url and a remote_url step), tests/tracker/pushed.py (the fake keeps each pull request asked), tests/functional/test_land_tracker_open.py (new), tests/tracker/test_repository.py (new), docs/reference.md (the pull-request landing paragraph) and docs/domain-model.md (the pull-request bullet). Without a tracker the gh pr create lines stay as today. From the draft of opus-s0282: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_open.py tests/tracker/test_repository.py"
 expected_output = "in a record pushed to the fake tracker with merge pull-request, fgraph land S-0001 holds, checks and drops the merge, publishes the branch, asks the fake once to open a pull request (repository from the origin url, source the wi/ branch, target main, title ID and title, the external name linked), prints \"pushed BRANCH to origin\", \"opened its pull request: URL\" and \"S-0001 is not completed: it waits for the merge of its pull request -- run fgraph land S-0001 again once it is merged\", exits 0, S-0001 in progress; the tracker is opened, the counterpart and the repository read before the branch is published"
 created = 2026-12-11 18:03:03+00:00
 started = 2026-12-11 18:07:31+00:00
+completed = 2026-12-11 18:10:46+00:00
+commit = "1c9b828891ba24de5e7ceb11fcd5555b05cc97c4"
 
 [[tasks]]
 id = "T-1572"

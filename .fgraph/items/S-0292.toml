@@ -23,13 +23,15 @@ then = "plan shows the team's default iteration with \"(tracker.team TEAM)\" and
 
 [[tasks]]
 id = "T-1646"
-state = "started"
+state = "completed"
 title = "Read the default iteration of a team with no current one -> team_read_by gives the team's default iteration, its backlog iteration when that is none"
 description = "It changes src/flowgraph/tracker/azure_team.py (a url helper, the read of the settings when the current is none), tests/tracker/test_team_default_iteration.py (new: the current wins with no settings GET; defaultIteration; backlogIteration alone; neither gives None; the urls), tests/tracker/test_azure_team.py (test_an_empty_answer_gives_none_for_that_value gets a settings answer) and tests/tracker/test_team_no_iteration.py (the 404 test gets a settings answer with neither field). From the draft of haiku-s0292 at 12a1635e7: the check exited 4 on main; under the sample the two named tests failed, 9544 passed."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_team_default_iteration.py tests/tracker/test_azure_team.py tests/tracker/test_team_no_iteration.py"
 expected_output = "with a current iteration team_read_by sends no settings GET and gives its path; with none (a 404 or an empty list) it sends one GET of {org}/{project}/{team}/_apis/work/teamsettings?api-version=7.1 and gives defaultIteration.path, else backlogIteration.path, else None; the team quoted; a 401 or 203 raises TokenRefusedError and any other failure TrackerError"
 created = 2026-12-11 23:49:13+00:00
 started = 2026-12-11 23:55:18+00:00
+completed = 2026-12-11 23:56:32+00:00
+commit = "c7596897754fdefeb51b4ed1268899d8a5c58df2"
 
 [[tasks]]
 id = "T-1647"

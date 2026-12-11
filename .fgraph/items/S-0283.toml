@@ -59,6 +59,16 @@ check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker
 expected_output = "with an Active pull request and approver agent, fgraph land S-0001 checks holds_main and merges under the gate while held, pushes nothing, opens no second pull request, approves, completes, re-reads and lands as the first Task does; a failing gate exits as a gate failure does with no approve or complete asked, the pull request Active, S-0001 in progress; under approver developer the rerun says it waits as in S-0282"
 created = 2026-12-11 19:25:15+00:00
 
+[[tasks]]
+id = "T-1584"
+state = "backlog"
+title = "Add tests/functional/test_land_tracker_agent_gate.py -> a gate that fails on the first run opens, approves and completes nothing"
+description = "It changes tests/functional/test_land_tracker_agent_gate.py alone (new). A guard: its file is a test alone. A failing case is a finding for the coordinator, not a change to src."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_agent_gate.py"
+guard = true
+expected_output = "with approver agent and the gate failing, fgraph land S-0001 exits non-zero, the fake is asked for no pull request, approval or completion, the origin holds no branch, main is unmoved and S-0001 in progress; the same where check_completes refuses (a Task not completed)"
+created = 2026-12-11 19:25:17+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "Under development.approver = agent with a tracker set and merge pull-request, a rerun of fgraph land on a pull request still open runs the gate, approves it as the owner of the token and completes it again, so a refused vote or a completion not yet merged never leaves the landing waiting for good. S-0283 is worked as five Tasks from the draft of sonnet-s0283 on 3df64b452: the open, approve, complete and land in one run; the Azure DevOps calls (connectionData for the identity, the vote of 10, the completion with no merge strategy so the repository default decides); a policy refusal named and waited on with exit 0; the rerun under agent; a guard that a failing gate opens and approves nothing. This overrides board 1's line that the agent never votes on its own pull request, on the word of the developer of 2026-12-11. Not taken: a rerun under agent that only waits. Decided by the developer on 2026-12-11 (retry)."

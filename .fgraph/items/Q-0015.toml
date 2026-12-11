@@ -1,0 +1,17 @@
+id = "Q-0015"
+state = "backlog"
+title = "Decide whether catch-up is a term of the record"
+description = "Proposed by lane opus-s0282 in the hand-back of S-0282.\nfalsified by: the word used for another move, or an existing term (landing, pull-request) already meaning it.\nbudget: one read of the code and docs, 15 minutes."
+about = [
+    "landing",
+    "pull-request",
+]
+complexity = "low"
+created = 2026-12-11 18:21:29+00:00
+depends_on = [
+    "S-0282",
+]
+filed_during = "S-0282"
+
+[criterion]
+hypothesis = "If catch-up means main fetched from the remote it tracks and fast-forwarded there once the tracker answers the pull request merged, then the code and the docs of S-0282 (src/flowgraph/development/pull_git.py, docs/reference.md) use the word for that one move alone and no existing term covers it."

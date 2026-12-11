@@ -24,16 +24,13 @@ then = "Each call answers as the command of fgraph does, and the tool show holds
 
 [[tasks]]
 id = "T-1483"
-state = "blocked"
+state = "started"
 title = "Add the rule and case arguments of add_story, add_upkeep and amend -> the three tools take rules or cases in place of the Then"
 description = "It changes src/flowgraph/mcp/adds.py (rule and case on _Scenario; then a str or None), src/flowgraph/mcp/planning.py (rule and case on AmendArguments), tests/mcp/adds/test_add_rules_cases.py (new) and tests/mcp/tools/test_listed_size.py (its test test_the_compact_tools_array_is_900_characters_shorter_than_before, the output of T-1488 of U-0098, is removed; the ceiling 18697 test stays and is not raised). No guidance text is trimmed: U-0098 freed the room (17715). A case object form is not taken: a string costs fewer characters and is the CLI's spelling. From the draft of haiku-s0258 at 9f8e11ab; the first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/adds/test_add_rules_cases.py tests/mcp/tools/test_listed_size.py && uv run pytest -q -p no:cacheprovider tests/mcp && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "add_story and add_upkeep (through _Scenario) and amend of fgraph mcp take rule and case as lists of strings, a case as IN=>OUT; each call's argv carries one --rule= per rule and one --case= per case; then is optional on add_story and add_upkeep, the one-of-three refused by the command; the compact tools array is at or under 18697"
 created = 2026-12-11 04:41:51+00:00
 started = 2026-12-11 05:52:50+00:00
-since = 2026-12-11 06:00:00+00:00
-reason = "The check of T-1483 runs tests/mcp/tools/test_listed_size.py, whose second test test_the_compact_tools_array_is_900_characters_shorter_than_before asserts the compact tools array is at or under 17792 (src-independent constant in that file). With the rule and case arguments in place the array is 18290 characters (baseline 17715 on this worktree, +575), under the 18697 ceiling the Task names but over the stale 17792 line. No change of src can meet 17792 without trimming guidance text, which the brief forbids. The file is not named by the brief (described as not changed), so it is not edited by the lane. Needed: the coordinator either names test_listed_size.py in the brief with the 17792 line raised or removed (a file the brief does not name, so a new brief or a Task that names it), or decides the 17792 line is retired. Uncommitted in WT: src/flowgraph/mcp/adds.py, src/flowgraph/mcp/planning.py, tests/mcp/adds/test_add_rules_cases.py (new); ruff check, ruff format, pyright and make lines pass; tests/mcp is 257 passed, 1 failed (that stale line). T-1484 not started."
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1484"

@@ -11,9 +11,6 @@ LEAST_OPTIONS = 2
 # The least number of measures a comparison holds.
 LEAST_MEASURES = 1
 
-# What a completion does not yet do with the answer of a comparison, until S-0259 lands.
-UNCHECKED = "the refusal of an answer that is none of the options of a Spike"
-
 
 @dataclass(frozen=True)
 class Comparison:
@@ -58,6 +55,11 @@ def _each_once(options: Sequence[str]) -> tuple[str, ...]:
         if first != number:
             raise ComparisonError(f"option {number} repeats option {first}: {option!r}")
     return tuple(options)
+
+
+def options_listed(options: Sequence[str]) -> str:
+    """The options in double quotes, one after another, as a refusal names them."""
+    return ", ".join(f'"{each}"' for each in options)
 
 
 def make_comparison(options: Sequence[str], measures: Sequence[str]) -> Comparison:

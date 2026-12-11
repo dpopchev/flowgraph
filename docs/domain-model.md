@@ -82,7 +82,7 @@ work ends in.
 | `Story` | exactly one | Given (initial state), When (action), Then (expected state) |
 | `Bug` | exactly one | Observed (what happens), Expected (what we wish to see), Steps (the commands that reproduce it from an empty repository) and Seen on (what it was seen on, as a version); a Bug filed before holds the first two alone |
 | `Upkeep` | exactly one | Given / When, where the When already runs, and a Then, one state or as rules or as cases, says it still holds |
-| `Spike` | exactly one | a hypothesis, as a yes/no question, or a `Comparison`, two options or more compared on one measure or more, answered by the word given (`Chosen`) |
+| `Spike` | exactly one | a hypothesis, as a yes/no question, or a `Comparison`, two options or more compared on one measure or more, answered by one of its options (`Chosen`) |
 | `Task` | exactly one | Expected output: an artifact created, or a content change in a named artifact |
 
 One example per kind:
@@ -3338,9 +3338,9 @@ and its merge tool.
   completion turns into an `Answer`, the hypothesis with its decision and its
   yes or no, or a `Comparison`, the options a Spike compares on its measures
   (`src/flowgraph/criterion/comparison.py`, built only by `make_comparison`), which its
-  completion turns into a `Chosen`, the options and measures with its decision and the
-  word given as its answer, not yet checked against the options (`unchecked` of
-  `src/flowgraph/criterion/parts.py` gives the warning). `criterion_parts`,
+  completion turns into a `Chosen`, the options and measures with its decision and one of
+  its options as its answer, a word that is none of them refused by `settled`
+  (`src/flowgraph/criterion/model.py`). `criterion_parts`,
   `criterion_rules` and `criterion_compared` read a criterion by name in
   `src/flowgraph/criterion/parts.py`. Each
   kind keeps only its kind, its id functions and those names; the kinds are

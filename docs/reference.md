@@ -3207,12 +3207,21 @@ allowed with argument --hypothesis`), `--measure` beside `--hypothesis` (`--meas
 option and one `measure N` line per measure, and no hypothesis line; a completed one prints its
 `decision` and `answer` first. With `--format json` the criterion holds `options` and
 `measures` as lists, null for every other form. A Spike of options is completed with
-`--decision` and `--answer` as one of a question is, the answer the word given; until S-0259
-lands that word is not checked against the options, and `fgraph complete` and `fgraph land`
-print, after their `completed` or `landed` line and exiting 0:
+`--decision` and `--answer`, the answer one of its options. A word that is none of them, or no
+answer, exits 2 and leaves the Spike in progress, before the merge of a landing, with the
+refusal line that names the options in quotes:
 
 ```text
-[WARN] not implemented yet: the refusal of an answer that is none of the options of a Spike
+fgraph: error: Q-0002 is completed with one of its options as its answer: "one file per item", "one database"
+```
+
+A landing with one of the options completes it with that answer, and `fgraph knowledge`
+lists its decision with the answer:
+
+```sh
+fgraph land Q-0002 --message "feat: land Q-0002" \
+  --decision "one file per item holds the record" --answer "one file per item"
+# landed Q-0002 at 4e1c9a2
 ```
 
 `fgraph amend Q-0002 --hypothesis "..."` turns a Spike of options in Backlog into a question;

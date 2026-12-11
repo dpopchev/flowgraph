@@ -101,7 +101,7 @@ commit = "e025630c31da301f1a9505cb5e0a182b90d62dd2"
 
 [[tasks]]
 id = "T-1542"
-state = "blocked"
+state = "started"
 title = "Add tests/tracker/test_plan_offline.py -> fgraph tracker plan makes no network call and reads no token"
 description = "It changes tests/tracker/test_plan_offline.py alone (new). A guard: its file is a test alone, so fgraph complete cannot show it red; it goes last so it holds the plan of the six earlier Tasks."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_plan_offline.py"
@@ -109,9 +109,6 @@ guard = true
 expected_output = "tests/tracker/test_plan_offline.py runs the plan with socket patched to raise and AZURE_DEVOPS_TOKEN, AZURE_DEVOPS_EXT_PAT and SYSTEM_ACCESSTOKEN unset, and asserts the output is the same"
 created = 2026-12-11 13:46:35+00:00
 started = 2026-12-11 14:26:08+00:00
-since = 2026-12-11 14:27:43+00:00
-reason = "make check fails at the lines gate (MAX_LINES 250): src/flowgraph/record/config.py is 304 lines (248 on main) and src/flowgraph/across/record_setting.py 256 (223 on main), grown by the tracker keys of T-1536 to T-1541. Ruff, pyright and 8984 tests pass. The fix is a split into new modules no Task of S-0279 names (Tracker, make_tracker and the key constants out of config.py, the tracker Keys out of record_setting.py); T-1542 names its test file alone, so the lane cannot commit it. The test tests/tracker/test_plan_offline.py is written, passes and is left uncommitted in the worktree."
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1543"

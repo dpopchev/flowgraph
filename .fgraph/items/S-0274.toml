@@ -57,3 +57,12 @@ description = "It changes src/flowgraph/status/show.py, src/flowgraph/status/sho
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_spike_options_shown.py && uv run pytest -q -p no:cacheprovider tests/brief tests/status tests/functional/test_show_json.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "fgraph show and fgraph brief of a Spike of options print one option N line per option and one measure N line per measure and no hypothesis line, and on a completed one its decision and answer first; the JSON criterion of show and brief holds options and measures as lists, null for every other form; tests/functional/test_spike_options_shown.py passes"
 created = 2026-12-11 04:40:20+00:00
+
+[[tasks]]
+id = "T-1479"
+state = "backlog"
+title = "Warn at the completion of a Spike of options -> fgraph land and fgraph complete print the not implemented warning of the unchecked answer and exit 0"
+description = "It changes src/flowgraph/criterion/comparison.py (the text UNCHECKED), src/flowgraph/criterion/parts.py (unchecked: an exhaustive match giving the line through not_implemented of src/flowgraph/criterion/warn.py for a Chosen, nothing otherwise), src/flowgraph/criterion/__init__.py, src/flowgraph/item/moves.py (complete_item appends the line; 241 lines in the sample) and tests/functional/test_spike_options_warn.py (new, on the fake git as tests/functional/test_mcp_land_spike.py). The first command exits 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_spike_options_warn.py && uv run pytest -q -p no:cacheprovider tests/criterion tests/item && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
+expected_output = "fgraph complete and fgraph land of a Spike of options complete it with the word given and print \"[WARN] not implemented yet: the refusal of an answer that is none of the options of a Spike\" after their completed or landed line, exit 0; tests/functional/test_spike_options_warn.py passes"
+created = 2026-12-11 04:40:25+00:00

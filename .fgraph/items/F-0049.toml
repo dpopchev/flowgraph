@@ -100,3 +100,15 @@ about = [
     "form",
     "mcp-server",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The test of a Bug on the tools add_bug and amend of fgraph mcp is filed as Story S-0275, standalone after S-0258, on the word of the developer of 2026-12-11 (both)."
+noted = 2026-12-11 04:42:18+00:00
+about = [
+    "mcp-server",
+    "bug",
+]
+supersedes = [
+    "F-0049#7",
+]

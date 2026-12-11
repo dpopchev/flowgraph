@@ -1,8 +1,10 @@
 id = "B-0149"
-state = "backlog"
+state = "started"
 title = "No at the verify of U-0099: Keep the refusal of a Spike file that holds a closing, with the refusal of a completed Spike of options read by the criterion as for a Spike of yes or no"
 complexity = "low"
 created = 2026-12-11 07:55:05+00:00
+started = 2026-12-11 08:02:00+00:00
+agent = "haiku-b0149"
 amends = "U-0099"
 
 [criterion]

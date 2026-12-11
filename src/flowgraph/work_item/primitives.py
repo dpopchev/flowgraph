@@ -6,6 +6,7 @@ from typing import assert_never
 
 from flowgraph.criterion import (
     Answer,
+    Chosen,
     Criterion,
     CriterionError,
     Decision,
@@ -148,7 +149,7 @@ def _verified(done: CompletedWorkItem, held: CompletedItemFile) -> CompletedWork
     """
     if held.verified is None:
         return done
-    if isinstance(done.criterion, Answer):
+    if isinstance(done.criterion, Answer | Chosen):
         raise CriterionError("a Spike holds no answer of a closing: fgraph verify takes none")
     answer = held.verified
     return verified_work_item(done, answer.text, answer.on, answer.answer)

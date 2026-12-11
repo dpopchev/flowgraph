@@ -1,5 +1,5 @@
 id = "U-0104"
-state = "backlog"
+state = "started"
 title = "Keep the docstring of Amendment in src/flowgraph/work_item/amend.py in step with the Task parts it lists, guard among them"
 description = "From the hand-back of lane haiku-b0156: it added guard to TASK_PARTS so --guard given to a work item is refused, not silently ignored, and left the docstring of Amendment saying only output and check are Task parts."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 13:00:53+00:00
+started = 2026-12-11 13:05:26+00:00
+agent = "haiku-u0104"
 filed_during = "B-0156"
 
 [criterion]

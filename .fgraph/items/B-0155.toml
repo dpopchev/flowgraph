@@ -1,5 +1,5 @@
 id = "B-0155"
-state = "backlog"
+state = "started"
 title = "Cut the help lines of --decision that say it answers the hypothesis alone, in fgraph land --help and fgraph complete --help, from two to none"
 description = "Found by drafter haiku-b0153 on 2026-12-11 in src/flowgraph/parser/item_commands.py, _add_decision, beside the --answer line of B-0153; read, not run. Same file as B-0153, so worked after it."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 11:35:10+00:00
+started = 2026-12-11 11:53:46+00:00
+agent = "haiku-b0155"
 filed_during = "B-0153"
 
 [criterion]

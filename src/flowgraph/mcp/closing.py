@@ -22,7 +22,7 @@ class LandArguments(ItemArguments):
         description="the commit message; needed by merge-commit, squash",
     )
     decision: str | None = None
-    answer: Literal["yes", "no"] | None = None
+    answer: str | None = None
 
 
 class VerifyArguments(ItemArguments):

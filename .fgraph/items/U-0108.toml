@@ -33,13 +33,15 @@ commit = "b1b0811efd72d07b40343bc6054e6358d48da1aa"
 
 [[tasks]]
 id = "T-1617"
-state = "started"
+state = "completed"
 title = "Name the tracker refusals in the docstrings of drift_said and the land pull -> they name TokenRefusedError, TrackerError and TokenMissingError, not ConfigError"
 description = "It changes the docstrings of src/flowgraph/tracker/said.py and src/flowgraph/command/land_pull.py alone. From the draft of haiku-u0108: the check exited 1 on main."
 check = "bash -c '! grep -q \"token or the tracker refused\" src/flowgraph/tracker/said.py && ! grep -q \"ConfigError for a key of the tracker unset or a token file missing\" src/flowgraph/command/land_pull.py'"
 expected_output = "the docstrings of drift_said (src/flowgraph/tracker/said.py) and of the tracker open of the landing (src/flowgraph/command/land_pull.py) name TokenRefusedError, TrackerError and TokenMissingError"
 created = 2026-12-11 22:14:01+00:00
 started = 2026-12-11 22:32:17+00:00
+completed = 2026-12-11 22:36:09+00:00
+commit = "1620525a7a486c261ddf91cdb749541db7743d11"
 
 [[knowledge]]
 kind = "decision"

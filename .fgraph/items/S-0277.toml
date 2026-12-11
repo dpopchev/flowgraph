@@ -16,6 +16,11 @@ progress = [
 ]
 amends = "S-0197"
 
+[verified]
+answer = "yes"
+text = "Run on main at 36d17a85c (fgraph 0.50.0 installed) on 2026-12-11 by subagent sonnet-s0277 in a throwaway record: config set time.zone NOT-A-ZONE exit 2 'time.zone is \"NOT-A-ZONE\": it takes an IANA time zone name, as Europe/Sofia'; with time.zone = Europe/Sofia, show S-0001 'finding  2026-12-11 EET  S-0001#1 ...', show widget 'added  2026-12-11 EET', knowledge '2026-12-11 EET  decision  S-0001#2 ...', about f.txt 'decision  2026-12-11 EET ...', about S-0001, about widget and brief S-0001 only EET days, watch --count 1 head '0/1 W  2026-12-11 10:48:07+02:00'; with it unset every day '2026-12-11 UTC' and the watch head '08:48:10+00:00'; show --format json kept 'noted': '2026-12-11T08:48:03+00:00' in both states. Every run exit 0 but the refused set; no run falsified the prediction."
+on = 2026-12-11 11:00:01+00:00
+
 [criterion]
 given = "a record whose configuration sets time.zone = \"Europe/Sofia\""
 when = "the developer reads a time fgraph prints in text: a day of show, knowledge, about or brief, or the head of a frame of watch"

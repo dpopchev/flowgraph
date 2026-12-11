@@ -1,5 +1,5 @@
 id = "B-0161"
-state = "started"
+state = "completed"
 title = "Cut the counterparts that keep the blocked tag after fgraph unblock from every one to none"
 about = [
     "tracker",
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-11 19:54:50+00:00
 started = 2026-12-11 20:07:51+00:00
+completed = 2026-12-11 20:16:31+00:00
 agent = "haiku-b0161"
+commit = "2ccb2c480"
 amends = "S-0281"
 
 [criterion]

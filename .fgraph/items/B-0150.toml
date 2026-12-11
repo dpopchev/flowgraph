@@ -49,3 +49,15 @@ about = [
 supersedes = [
     "B-0150#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The tool land of fgraph mcp takes no approval, as F-0022#1 ruled on 2026-11-24 and S-0160#1(2) built: the approval of a landing under development.approver = developer is given with fgraph land --approved on the command line alone. Why: B-0150#2 called the gap an omission, but the record shows it was left out on purpose, and the developer kept it once shown so. Not taken: adding approved to the tool. Decided by the developer on 2026-12-11 (keep)."
+noted = 2026-12-11 12:12:27+00:00
+about = [
+    "mcp-server",
+    "landing",
+]
+supersedes = [
+    "B-0150#2",
+]

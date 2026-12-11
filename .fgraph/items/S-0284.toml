@@ -1,5 +1,5 @@
 id = "S-0284"
-state = "started"
+state = "completed"
 title = "Raise what fgraph says of the changes made in the tracker since its last push from nothing to one line per drift"
 description = "The skeleton of F-0052: the drift is read and shown end to end before anything is taken. To tell a change made in the tracker from a move of the record not yet pushed, fgraph keeps what it last wrote of each counterpart; where it is kept is the Tasks' to settle, with S-0251#3 in mind (a new key of an item file reaches the view of a work item first)."
 parent = "F-0052"
@@ -11,7 +11,9 @@ about = [
 complexity = "medium"
 created = 2026-12-11 11:31:36+00:00
 started = 2026-12-11 21:05:08+00:00
+completed = 2026-12-11 21:30:28+00:00
 agent = "sonnet-s0284"
+commit = "4ccd4b697"
 depends_on = [
     "S-0280",
 ]

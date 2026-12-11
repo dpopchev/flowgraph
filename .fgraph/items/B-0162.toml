@@ -86,3 +86,17 @@ about = [
     "external-name",
     "worktree",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph tracker push runs on main alone, and the external name of a started work item is written in the file its worktree holds, as one commit of its branch, read on main through the store that composes the worktrees and brought to main by the landing, as the block and unblock of S-0138 are. Why: main's store refuses the file of a started item, which lost the names and created every counterpart again (B-0162). Not taken: writing the name in main's copy. Ruled by the coordinator at the landing of B-0162 on 2026-12-11, from the draft of opus-b0162."
+noted = 2026-12-11 20:37:14+00:00
+mark = "standing"
+about = [
+    "tracker",
+    "external-name",
+    "worktree",
+]
+governs = [
+    "src/flowgraph/tracker/said.py",
+]

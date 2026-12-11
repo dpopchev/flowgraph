@@ -1,0 +1,20 @@
+id = "B-0169"
+state = "backlog"
+title = "Cut the new items fgraph tracker drift lists without the ready fgraph add line pull prints from every one to none"
+description = "Found by lane sonnet-s0287 on 2026-12-12: src/flowgraph/tracker/said.py (drift_said) was named by no Task of S-0287, so drift keeps the 3-field New branch of drift_text in src/flowgraph/tracker/drift.py, now used by drift_said and test_a_new_item_is_a_line_of_its_name_and_title alone. The fix has drift_said use new_text and removed_names as pull_said does, and drops or keeps the 3-field branch."
+about = [
+    "tracker",
+    "drift",
+]
+complexity = "low"
+created = 2026-12-11 23:55:57+00:00
+depends_on = [
+    "S-0287",
+]
+filed_during = "S-0287"
+
+[criterion]
+observed = "On the branch of S-0287 (wi/S-0287-raise-the-items-created, fgraph 0.55.0+), fgraph tracker drift prints a counterpart created in the tracker and tagged tracker.tag-new as the 3-field line \"NAME<TAB>new<TAB>TITLE\", with no fgraph add line; fgraph tracker pull prints the add line for the same item through new_text of src/flowgraph/tracker/new_lines.py."
+expected = "fgraph tracker drift prints each new item with the same text fgraph tracker pull prints, its ready fgraph add line with --external-name, as S-0287#2 and the description of T-1636 say (\"drift prints the same text\")."
+steps = "git init -q r && cd r && fgraph init && configure the tracker keys of a fake tracker holding one counterpart tagged fgraph under the area with no external name in the record && fgraph tracker drift   # prints NAME, new, TITLE and no fgraph add line; fgraph tracker pull prints the add line. Run against the fake tracker of tests/tracker/pushed.py, since a real tracker needs a token: a test of drift_said with a New row asserts the add line."
+seen_on = "0.55.0"

@@ -103,13 +103,15 @@ commit = "a7646d205a82b73fb6b50c9ab5c14526e6f0e920"
 
 [[tasks]]
 id = "T-1574"
-state = "started"
+state = "completed"
 title = "Refuse the landing of an abandoned pull request -> exit 2 naming it, the work item in progress"
 description = "It changes src/flowgraph/tracker/port.py (Abandoned), src/flowgraph/command/land_pull.py, tests/tracker/pushed.py, tests/functional/test_land_tracker_abandoned.py (new) and docs/reference.md (the refusal line). From the draft of opus-s0282: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_abandoned.py"
 expected_output = "with the fake's pull request abandoned, fgraph land S-0001 exits 2 with \"fgraph: error: S-0001 cannot land: its pull request URL is abandoned -- reactivate it and run fgraph land S-0001 again\"; nothing merged, pushed or written; S-0001 in progress"
 created = 2026-12-11 18:03:05+00:00
 started = 2026-12-11 18:15:26+00:00
+completed = 2026-12-11 18:16:32+00:00
+commit = "41ef3a820c268db568bfe508ccde2610e8c5589f"
 
 [[tasks]]
 id = "T-1575"

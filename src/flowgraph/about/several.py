@@ -2,7 +2,7 @@
 
 The live standing lines that govern any of the paths or are about any of the terms, each once,
 newest first, and the terms those lines reach. A line that governs a folder governs the path
-under it; a term gives the lines about it and about the terms under it. A path not in the work
+under it; a term gives the lines about it and about the terms above it. A path not in the work
 tree is named, since a plan names the files it will make. A shell of the view: it reads the record
 as plain data and writes nothing.
 """
@@ -15,8 +15,8 @@ from textwrap import indent
 from flowgraph.about.document import JSON, chosen_about_format, entry_part
 from flowgraph.about.file import is_governed, is_touched
 from flowgraph.about.rules import Rules, RuleTerm
+from flowgraph.about.term import terms_above
 from flowgraph.about.through import AboutThroughError
-from flowgraph.about.view import terms_under
 from flowgraph.across.knowledge_governed import governed_by, placed
 from flowgraph.across.knowledge_list import collected, knowledge_text, live_entries, newest_first
 from flowgraph.across.term_reach import terms_reached
@@ -94,8 +94,11 @@ def several_rules(
     """The ids as asked and the rules of them: the live standing lines, and their terms."""
     read = asked(ids, store, directory, open_git)
     held = {name: store.terms.load_term(name) for name in store.terms.find_term_names()}
-    over = {name: (*each.is_a, *each.part_of) for name, each in held.items()}
-    about = {name for term in read.terms for name in (term, *terms_under(term, over))}
+    about = {
+        name
+        for term in read.terms
+        for name in (term, *(above.name for above in terms_above(term, held)))
+    }
     lines = [
         entry
         for entry in newest_first(live_entries(collected(store)), None, mark=mark_name(STANDING))

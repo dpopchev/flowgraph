@@ -19,27 +19,36 @@ then = "fgraph about lane lists the line about gate beside its own, marked as re
 
 [[tasks]]
 id = "T-1451"
-state = "backlog"
+state = "completed"
 title = "Read the lines and items of a bare fgraph about TERM up through the terms it is a kind or part of -> about lane lists those of gate marked via gate, and about gate none of lane"
 description = "It changes src/flowgraph/about/view.py (_term_links walks terms_above of src/flowgraph/about/term.py in place of terms_under; its module docstring), src/flowgraph/about/links.py (the docstrings of TermLinks, Reached and ReachedLine), tests/functional/test_about_term_up.py (new), tests/functional/test_about_term.py (the two tests of TestATermWithAPartAboutWhichALineWasNoted rewritten to the up read), docs/domain-model.md (near lines 983-988 and 1056) and docs/reference.md (near lines 215-221 and 238). The rule of --through (open work only, docs/domain-model.md:1099-1104) is not carried to the bare read. From the draft of sonnet-s0273 of 2026-12-10 at 17ed0059, whose sample failed those two tests; the first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_about_term_up.py && uv run pytest -q -p no:cacheprovider tests/functional/test_about_term.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright'"
 expected_output = "With the terms gate and lane, lane part-of gate, and a standing line and a Story about each, fgraph about lane lists its own line and Story, then the line and the Story about gate marked (via gate), each once, nearest term first, in every bucket as today; fgraph about gate lists those about gate alone; --format json marks via the same"
 created = 2026-12-10 17:11:43+00:00
+started = 2026-12-11 06:54:54+00:00
+completed = 2026-12-11 06:58:49+00:00
+commit = "2ab93bbcc7dbf537a0649b9e2e62b644fe29aa5d"
 
 [[tasks]]
 id = "T-1452"
-state = "backlog"
+state = "completed"
 title = "Read fgraph about T1 T2 --through up through the terms above each asked term -> about lane gate --through reads its terms up"
 description = "It changes src/flowgraph/about/several.py (several_rules builds its terms from terms_above and drops the import of terms_under; its docstring; the standing filter at lines 100-103 stays, B-0145 apart and serialized with this Task), tests/functional/test_about_several_up.py (new), tests/functional/test_about_several.py (test_a_term_gives_the_lines_about_a_term_under_it rewritten to the up read and renamed; test_a_line_of_no_mark_is_left_out[lane] redone with the asked term the lower one, never by changing the standing filter; its body was not read by the drafter) and docs/domain-model.md (near lines 1099-1109, the sentence on the two opposite reads). From the draft of sonnet-s0273; the first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_about_several_up.py && uv run pytest -q -p no:cacheprovider tests/functional/test_about_several.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright'"
 expected_output = "With the record of the first Task and a third term part-of lane holding a standing line, fgraph about lane gate --through lists the standing lines about each asked term and the terms above them, as fgraph about lane --through does, and not the line about the part of lane; fgraph about gate lane --through gives the same set; the filter of standing lines is unchanged"
 created = 2026-12-10 17:11:56+00:00
+started = 2026-12-11 06:59:03+00:00
+completed = 2026-12-11 07:02:14+00:00
+commit = "db2dc5456aa048b1edf297958838f752877826ed"
 
 [[tasks]]
 id = "T-1453"
-state = "backlog"
+state = "completed"
 title = "Delete terms_under and its tests -> no module, test or doc names terms_under"
 description = "It changes src/flowgraph/about/view.py (terms_under removed, near lines 100-111, and the Mapping import if unused), src/flowgraph/about/__init__.py (the export), src/flowgraph/across/term_reach.py (its docstring, line 4), tests/term/test_terms_under.py (deleted) and docs/domain-model.md (near line 1091). The grep keeps to .py and .md files so a stale compiled file does not hold it red. From the draft of sonnet-s0273; the first command exits 1 on main."
 check = "bash -c '! grep -rq --include=\"*.py\" --include=\"*.md\" terms_under src tests docs && uv run ruff check src tests && uv run pyright'"
 expected_output = "terms_under and its export are gone, tests/term/test_terms_under.py is deleted, and no .py or .md file of src, tests or docs names terms_under"
 created = 2026-12-10 17:12:08+00:00
+started = 2026-12-11 07:03:08+00:00
+completed = 2026-12-11 07:09:52+00:00
+commit = "7d22167fe753ec4a10b9fa2994290a4577a1e972"

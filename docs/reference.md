@@ -212,22 +212,23 @@ fgraph about S-0002
 #     gate  a check every deliverable passes before it lands
 ```
 
-`fgraph about` of a term walks the terms under it, each that is part of it or is a
-kind of it, and those under them. It lists the term with its meaning and relations,
-then the items and the lines about it and about every term under it; one reached
-through another term is marked `(via TERM)`, a line reads `kind  day  ref  text`, then its mark, its terms and its files, and each is listed once, under
-the nearest term. With `lane` part of `gate`, a line about `lane` shows in the about
-of `gate`:
+`fgraph about` of a term walks the terms above it, each it is part of or a kind
+of, and those above them. It lists the term with its meaning and relations, then the
+items and the lines about it and about every term above it; one reached through
+another term is marked `(via TERM)`, a line reads `kind  day  ref  text`, then its mark,
+its terms and its files, and each is listed once, under the nearest term. With `lane`
+part of `gate`, a line about `gate` shows in the about of `lane`, and none of `lane`
+in that of `gate`:
 
 ```sh
-fgraph about gate
-# gate
-#   means  a check every deliverable passes before it lands
-#   parts  lane
+fgraph about lane
+# lane
+#   means  a gate of one work item
+#   part of  gate
 #   added  2026-11-22 UTC
-#   items  S-0001  (via lane)
+#   items  S-0001  (via gate)
 #   knowledge
-#     decision  2026-11-22 UTC  S-0001#1  a lane holds one work item  (standing)  (via lane)
+#     decision  2026-11-22 UTC  S-0001#1  a gate checks every deliverable  (standing)  (via gate)
 ```
 
 `fgraph about` of a term ends with the files it carries, `files (N)`, one line
@@ -235,7 +236,7 @@ of a path and, in parentheses, the completed work items about the term that
 changed it. Nothing is written for it: the answer is inferred from git, the
 files the commit of each completed work item about the term, and those of its
 Tasks, changed. Only the items directly about the term count, not those about
-the terms under it. It is coarse: every file of a work item about two terms is
+the terms above it. It is coarse: every file of a work item about two terms is
 carried by both. Outside a git work tree the term carries no file and `about`
 does not refuse; `--format json` holds `files` as a list of `path` and `items`,
 `[]` for none.
@@ -382,8 +383,7 @@ under `Governed by` the live lines that govern it, those no later line supersede
 and no open line (a line of no mark stays), newest first, as `fgraph brief` lists them, and under `Terms` every term those lines
 are about, then every term those are a kind of or part of, to any depth, nearest
 first, each with its meaning and its edge, `(S-0001#2 about gate)` or
-`(gate part of lane)`. The walk goes up, where `fgraph about` of a term walks down to
-the terms under it. A file no live line governs is said so in one line, exit 0;
+`(gate part of lane)`. The walk goes up, as `fgraph about` of a term walks. A file no live line governs is said so in one line, exit 0;
 `--format json` prints the same under `governed_by` and `terms` (`from`, `meaning`,
 `name`, `relation`); a word that is no id, no ref, no term and no file is refused, exit 2:
 

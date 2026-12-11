@@ -137,15 +137,15 @@ def test_the_json_lists_no_touched_by(record: Path) -> None:
     assert "touched_by" not in as_json(record, *IDS)
 
 
-def test_a_term_gives_the_lines_about_a_term_under_it(record: Path) -> None:
-    assert refs(record, "lane", "other") == ["S-0001#4", "S-0001#2"]
+def test_a_term_gives_the_lines_about_it(record: Path) -> None:
+    assert refs(record, "gate", "other") == ["S-0001#4", "S-0001#2"]
 
 
 def test_an_open_line_is_left_out(record: Path) -> None:
     assert "S-0001#3" not in refs(record, "gate", "src/gate.py")
 
 
-@pytest.mark.parametrize("id_", ["lane", "src/gate.py"])
+@pytest.mark.parametrize("id_", ["gate", "src/gate.py"])
 def test_a_line_of_no_mark_is_left_out(unmarked: Path, id_: str) -> None:
     document = as_json(unmarked, id_, "src")
     listed = [part["ref"] for part in document["governed_by"]]

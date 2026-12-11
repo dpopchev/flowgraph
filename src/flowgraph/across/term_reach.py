@@ -1,8 +1,8 @@
 """The terms knowledge lines reach: those they are about, then every term those are a kind of or
 part of, to any depth (S-0178).
 
-The walk goes up, where `terms_under` of src/flowgraph/about/view.py goes down to the terms that
-name a term. Pure: it reads plain data and changes nothing.
+The walk goes up, as `terms_above` of src/flowgraph/about/term.py does.
+Pure: it reads plain data and changes nothing.
 """
 
 from collections.abc import Mapping, Sequence

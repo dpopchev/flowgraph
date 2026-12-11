@@ -1,4 +1,4 @@
-"""The criterion of S-0074: fgraph about a term lists what is about the terms under it, marked.
+"""The criterion of S-0074: fgraph about a term lists what is about the terms above it, marked.
 
 Run end to end on a record in a temporary directory, through the file adapters of the package.
 """
@@ -29,30 +29,27 @@ class TestATermWithAPartAboutWhichALineWasNoted:
     def about(self, tmp_path: Path) -> Outcome:
         for argv in STEPS:
             fgraph(argv, tmp_path)
-        return fgraph(["about", "gate"], tmp_path)
+        return fgraph(["about", "lane"], tmp_path)
 
     def test_about_exits_with_zero(self, about: Outcome) -> None:
         assert about.status == 0
 
-    def test_about_lists_the_line_about_the_whole_unmarked(self, about: Outcome) -> None:
-        assert (
-            "    finding  2026-01-01 UTC  S-0001#1  a thing learned about the whole  (about gate)\n"
-            in about.out
-        )
-
-    def test_about_lists_the_line_about_the_part_marked_with_the_part(self, about: Outcome) -> None:
-        assert "S-0001#2  a thing learned about the part  (about lane)  (via lane)\n" in about.out
-
-    def test_about_lists_the_story_about_the_part_marked_with_the_part(
+    def test_about_lists_the_line_about_the_whole_marked_with_the_whole(
         self, about: Outcome
     ) -> None:
-        assert "  items  S-0001  (via lane)\n" in about.out
+        assert "S-0001#1  a thing learned about the whole  (about gate)  (via gate)\n" in about.out
+
+    def test_about_lists_the_line_about_the_part_unmarked(self, about: Outcome) -> None:
+        assert "S-0001#2  a thing learned about the part  (about lane)\n" in about.out
+
+    def test_about_lists_the_story_about_the_part_unmarked(self, about: Outcome) -> None:
+        assert "  items  S-0001\n" in about.out
 
     def test_about_lists_the_meaning_of_the_term(self, about: Outcome) -> None:
-        assert "  means  a check before a landing\n" in about.out
+        assert "  means  a gate of one work item\n" in about.out
 
-    def test_about_lists_the_part_of_the_term_in_its_relations(self, about: Outcome) -> None:
-        assert "  parts  lane\n" in about.out
+    def test_about_lists_the_whole_of_the_term_in_its_relations(self, about: Outcome) -> None:
+        assert "  part of  gate\n" in about.out
 
 
 class TestAWordThatIsNoIdAndNoTerm:

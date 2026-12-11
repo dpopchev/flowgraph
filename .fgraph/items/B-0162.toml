@@ -35,6 +35,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_off_main.p
 expected_output = "a push run in the worktree of S-0001 exits 2 with \"fgraph tracker push runs on main, in CHECKOUT: WORKTREE is on wi/S-0001-first\", opens no tracker, creates nothing and moves no head"
 created = 2026-12-11 20:20:39+00:00
 
+[[tasks]]
+id = "T-1589"
+state = "backlog"
+title = "Read the external name a landing through a pull request links where the Tasks of its work item are written -> a Story pushed after its start opens its pull request"
+description = "It changes src/flowgraph/command/land_pull.py (tracked() loads the item with landing.store.load_written or landing.store.load_work_item), tests/tracker/test_land_pull_named.py (new) and docs/domain-model.md (the line on the external name the first run reads). The check exited 4 on main; its one test fails at the parent; sample of all three Tasks, full suite 9252 passed."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_land_pull_named.py"
+expected_output = "with merge pull-request and approver developer, fgraph start S-0001, then fgraph tracker push, the work, then fgraph land S-0001 exits 0 and prints the OPENED lines of tests/functional/test_land_tracker_open.py, not \"it has no counterpart in the tracker\""
+created = 2026-12-11 20:20:42+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Likely cause, not yet tested: fgraph tracker push run on main writes each external name through the store of main, which refuses the file of a started work item because its Tasks are written in its worktree; the refusal comes after the counterparts are created, so the names are lost and T-1549's keeping of names on a tracker failure does not cover it. The fakes of S-0280 pushed before any start, and the S-0281 run against Azure DevOps pushed before the start too, which is why neither met it. A fix also has to stop the push from creating before it knows each name can be written."

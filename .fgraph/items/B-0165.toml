@@ -1,5 +1,5 @@
 id = "B-0165"
-state = "started"
+state = "completed"
 title = "Cut the drifts fgraph tracker drift stops listing after a fgraph tracker pull that failed at its commit from every one to none"
 description = "Seen by runner opus-s0285 on 2026-12-12 (its run 1a, diff kept at /tmp/claude-1000/s/660220019140/scratchpad/run-s0285/pull1-attempt-a.diff). The last-written file is the baseline of a drift (S-0285#4), so a write of it that is not committed hides the drift."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-11 22:36:37+00:00
 started = 2026-12-11 22:43:46+00:00
+completed = 2026-12-11 22:50:10+00:00
 agent = "haiku-b0165"
+commit = "2480f381f"
 filed_during = "S-0285"
 
 [criterion]

@@ -16,6 +16,15 @@ expected = "The counterpart takes the state the mapping gives the bucket of the 
 steps = "These steps need a real Azure DevOps project and a token of Work Items scope, so they cannot run in an empty repository alone; ORG, PROJECT, AREA and TOKEN_FILE stand for them.\nexport GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.invalid\ngit init -q -b main . && fgraph init && fgraph config set development.enabled true\nfgraph add feature \"F\" --criterion c && fgraph add story \"S\" --parent F-0001 --realizes 1 --given g --when w --then t --complexity low && fgraph add task \"t\" --parent S-0001 --output o --check true\nfor k in name=azure-devops organization=ORG project=PROJECT area=AREA iteration=AREA type-feature=Epic type-story=Issue tag-story=story state-backlog=\"To Do\" state-in-progress=Doing state-completed=Done state-removed=Removed token-file=TOKEN_FILE; do fgraph config set tracker.${k%%=*} \"${k#*=}\"; done\nfgraph tracker push\nfgraph start F-0001\n(in the worktree of S-0001) fgraph block S-0001 --reason r --waiting-on w; fgraph unblock S-0001\nread System.Tags of the counterpart of S-0001 (GET _apis/wit/workitems/N?api-version=7.1)"
 seen_on = "fgraph 0.55.0 (main at 3894559c2)"
 
+[[tasks]]
+id = "T-1586"
+state = "backlog"
+title = "Write System.Tags with op replace when the counterpart holds tags in src/flowgraph/tracker/azure_step.py -> an unblock leaves the counterpart without the blocked tag"
+description = "It changes src/flowgraph/tracker/azure_step.py and tests/tracker/test_azure_step.py (the existing tag cases assert op add today and change to replace where the item holds tags; a new case for an untagged item). Cause in B-0161#2: Azure DevOps merges tags on op add. op add kept for an item with no tags, since op replace on an absent field is untested. From the draft of sonnet-b0161 at 5b81032ac and its probe."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_step.py"
+expected_output = "stepped_by sends the System.Tags op as replace when the GET answered tags, and as add when it answered none, with the full wanted tag string; with a faked GET \"blocked; story\" and an unblock step, the PATCH carries op replace and value \"story\"; a block on an item with no tags still sends op add"
+created = 2026-12-11 20:07:49+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The draft of sonnet-b0161 on 5b81032ac found no offline cause: _tags of src/flowgraph/tracker/azure_step.py splits on ; and trims, steps_of chooses the unblock, and a PATCH of System.Tags \"story\" is sent even with no state op; an end-to-end run against a stateful fake that answers \"blocked; story\" drops the tag. Leading hypothesis, untested: Azure DevOps keeps a tag a PATCH op add of System.Tags leaves out, so the removal needs another op (replace) or a remove; less likely, the real GET answers System.Tags in a shape the code does not read. Also unconfirmed: followed of src/flowgraph/tracker/said.py catches ConfigError alone, so a TrackerError of port.step may escape the [WARN] and exit 0 rule unless a caller catches it."

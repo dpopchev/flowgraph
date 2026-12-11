@@ -66,12 +66,12 @@ Replied = Reply | NoReply
 class Decision:
     """What completes a Spike: the decision, and the yes or no of its hypothesis.
 
-    The answer is NO_REPLY only when a decision is given without it, which a completion refuses.
-    It may be about terms and govern files, which its line keeps.
+    The answer is the word given, NO_REPLY when none is; a completion refuses any word but yes or
+    no. It may be about terms and govern files, which its line keeps.
     """
 
     text: str
-    answer: Replied
+    answer: str | NoReply
     about: tuple[str, ...] = ()
     governs: tuple[str, ...] = ()
 
@@ -151,7 +151,7 @@ def make_hypothesis(question: str) -> Hypothesis:
 
 def make_decision(
     text: str | None,
-    answer: Reply | None,
+    answer: str | None,
     about: tuple[str, ...] = (),
     governs: tuple[str, ...] = (),
 ) -> Decision | None:
@@ -190,9 +190,11 @@ def settled(criterion: Criterion, decision: Decision | None, named: str) -> Crit
                 stated = STATES[Hypothesis]
                 raise DecisionError(f"{named} is completed with its decision: it states {stated}")
             text = said("decision", decision.text)
-            if isinstance(decision.answer, NoReply):
-                raise DecisionError(f"{named} is completed with its answer: yes or no")
-            return Answer(criterion.question, text, decision.answer)
+            match decision.answer:
+                case "yes" | "no" as reply:
+                    return Answer(criterion.question, text, reply)
+                case _:
+                    raise DecisionError(f"{named} is completed with its answer: yes or no")
         case Scenario() | Rules() | Cases() | Defect() | Reproduced() | Failing() | Answer():
             if decision is not None:
                 raise DecisionError(

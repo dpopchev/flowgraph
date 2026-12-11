@@ -3306,7 +3306,7 @@ and its merge tool.
   file that holds an answer other than yes or no is refused naming the file.
   `fgraph show` lists the answer under the decision, and `fgraph knowledge`
   lists the decision with its answer. The answer is a type of its own
-  (`Reply`, with the `Decision` that carries it, `src/flowgraph/criterion/model.py`), a decision given without its yes or no, and a Spike completed before the answer was taken, hold `NoReply` in its place, a value of the answer and never a missing one (U-0036), as no commit is `NoCommit`; `Replied = Reply | NoReply`,
+  (the word the `Decision` carries, `src/flowgraph/criterion/model.py`, checked when the Spike completes as `Reply`, yes or no), a decision given without its yes or no, and a Spike completed before the answer was taken, hold `NoReply` in its place, a value of the answer and never a missing one (U-0036), as no commit is `NoCommit`; `Replied = Reply | NoReply`,
   not the `Verdict` of `fgraph verify`, which answers the closing of a Story, a
   Bug or an Upkeep and refuses a Spike. That the hypothesis reads as a yes/no
   question is not checked.

@@ -1,4 +1,4 @@
-"""The arguments of complete and land: `--answer` takes yes or no, beside `--decision`."""
+"""The arguments of complete and land: `--answer` takes a word, beside `--decision`."""
 
 import pytest
 
@@ -20,9 +20,8 @@ def test_the_command_takes_the_answer_given_or_none(
 
 
 @pytest.mark.parametrize("command", ["complete", "land"])
-def test_the_command_refuses_an_answer_other_than_yes_or_no(
-    command: str, capsys: pytest.CaptureFixture[str]
+def test_the_command_keeps_an_answer_other_than_yes_or_no_for_the_spike_to_refuse(
+    command: str,
 ) -> None:
-    with pytest.raises(SystemExit):
-        COMMAND_LINE.parser.parse_args([command, "Q-0001", "--answer", "maybe"])
-    assert "invalid choice: 'maybe' (choose from" in capsys.readouterr().err
+    args = COMMAND_LINE.parser.parse_args([command, "Q-0001", "--answer", "maybe"])
+    assert args.answer == "maybe"

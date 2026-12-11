@@ -46,7 +46,12 @@ from flowgraph.criterion.model import (
     make_scenario,
     settled,
 )
-from flowgraph.criterion.parts import criterion_compared, criterion_parts, criterion_rules
+from flowgraph.criterion.parts import (
+    criterion_compared,
+    criterion_parts,
+    criterion_rules,
+    unchecked,
+)
 from flowgraph.criterion.rules import LEAST_RULES, Rules, RulesError, make_rules
 from flowgraph.criterion.run import run_line
 from flowgraph.criterion.warn import not_implemented
@@ -108,4 +113,5 @@ __all__ = [
     "run_line",
     "said",
     "settled",
+    "unchecked",
 ]

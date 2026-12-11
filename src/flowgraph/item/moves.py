@@ -20,6 +20,7 @@ from flowgraph.criterion import (
     NoReply,
     make_commit,
     said,
+    unchecked,
 )
 from flowgraph.item.commands import MESSAGE, ToBranch, Written
 from flowgraph.item.happened import WorkItemCompleted
@@ -201,7 +202,8 @@ def complete_item(
     """Complete the work item or the Task of that id, in the commit given; what the write says.
 
     With the development on a commit is needed; with it off none is, and one given is kept. A
-    Spike is completed with the decision that answers its hypothesis. A work item is saved
+    Spike is completed with the decision that answers its hypothesis; one of options says after
+    its line that its answer is not yet checked against them. A work item is saved
     alone and the write says in `happened` that it is completed: the last work item of a
     started Feature says so in happened, and reacted completes the Feature in the same write.
     Raises ItemIdError when the text is no id, CommitError when the sha is no commit,
@@ -218,7 +220,9 @@ def complete_item(
             line = None if decision is None else _decision_line(decision, when)
             done = work_item.completed_work_item(held, when, evidence, decision, line=line)
             store.save_work_item(done)
-            return replace(_completed(text, evidence), happened=(WorkItemCompleted(done),))
+            written = _completed(text, evidence)
+            out = written.out + unchecked(done.criterion)
+            return replace(written, out=out, happened=(WorkItemCompleted(done),))
         case TaskId() as task_id:
             named = task_id_text(task_id)
             if decision is not None:

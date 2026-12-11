@@ -3,7 +3,7 @@
 from typing import assert_never
 
 from flowgraph.criterion.cases import Cases
-from flowgraph.criterion.comparison import Chosen, Comparison
+from flowgraph.criterion.comparison import UNCHECKED, Chosen, Comparison
 from flowgraph.criterion.failing import Failing
 from flowgraph.criterion.model import (
     Answer,
@@ -15,6 +15,7 @@ from flowgraph.criterion.model import (
     Scenario,
 )
 from flowgraph.criterion.rules import Rules
+from flowgraph.criterion.warn import not_implemented
 
 
 def criterion_parts(criterion: Criterion) -> dict[str, str]:
@@ -93,5 +94,27 @@ def criterion_compared(criterion: Criterion) -> dict[str, list[str]]:
             | Answer()
         ):
             return {}
+        case _ as unreachable:
+            assert_never(unreachable)
+
+
+def unchecked(criterion: Criterion) -> str:
+    """The warning line, with its newline, of a Spike chosen by a word its options do not check;
+    the empty text for every other criterion."""
+    match criterion:
+        case Chosen():
+            return f"{not_implemented(UNCHECKED)}\n"
+        case (
+            Scenario()
+            | Rules()
+            | Cases()
+            | Defect()
+            | Reproduced()
+            | Failing()
+            | Hypothesis()
+            | Answer()
+            | Comparison()
+        ):
+            return ""
         case _ as unreachable:
             assert_never(unreachable)

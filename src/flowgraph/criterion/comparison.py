@@ -11,6 +11,9 @@ LEAST_OPTIONS = 2
 # The least number of measures a comparison holds.
 LEAST_MEASURES = 1
 
+# What a completion does not yet do with the answer of a comparison, until S-0259 lands.
+UNCHECKED = "the refusal of an answer that is none of the options of a Spike"
+
 
 @dataclass(frozen=True)
 class Comparison:

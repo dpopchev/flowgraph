@@ -1,0 +1,27 @@
+id = "S-0280"
+state = "backlog"
+title = "Raise the items of a record that have a counterpart in Azure DevOps from none to every Feature and work item, each showing its external name"
+description = "The external name is a new attribute of an item file: by S-0251#3 a new key breaks every command until the view of a work item takes it, so the Tasks take the view and the projection before the file. It waits for S-0278, which rewrites the item file and its views. An item already in progress, completed or removed at its first push takes its mapped state in that same run. The token is read from the file outside the tracked tree or the environment variable the configuration names; the key that names it is one the tool config_set of fgraph mcp refuses."
+parent = "F-0051"
+realizes = 2
+about = [
+    "tracker",
+    "external-name",
+    "work-item",
+]
+complexity = "high"
+created = 2026-12-11 11:22:58+00:00
+depends_on = [
+    "S-0279",
+    "S-0278",
+]
+
+[criterion]
+given = "the record and the tracker table of S-0279, a personal access token of Azure DevOps where the configuration names it, and no counterpart yet"
+when = "fgraph tracker push"
+rules = [
+    "Each Feature and work item has one counterpart of the mapped type, state and tags, in the area and the iteration the configuration names, a work item under the counterpart of its Feature.",
+    "Each item keeps its id, and fgraph show ID prints its external name, as AB#123, which its file holds.",
+    "A second run sends no write to the tracker and changes no file.",
+    "A token that is missing or refused exits 2 naming where it is read, changes no item file, and its value is never printed nor written.",
+]

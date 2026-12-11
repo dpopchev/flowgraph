@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "U-0104"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0158 on main at 976f55440, fgraph installed from that landing, the steps of B-0158 in an empty throwaway repository: fgraph amend T-0001 --then x exit 2, \"fgraph: error: T-0001 has no then: a Task is amended by its title, its output, its check, its guard and its description\"; grep of docs/domain-model.md printed line 792 with \"its title, its output, its check, its guard and its description\"."
+on = 2026-12-11 13:25:54+00:00
+
 [criterion]
 observed = "fgraph amend T-0001 --then x exits 2 and prints \"fgraph: error: T-0001 has no then: a Task is amended by its title, its output, its check and its description\", naming no guard, though fgraph amend T-0001 --guard is taken since B-0156."
 expected = "The refusal names guard among the parts a Task is amended by: its title, its output, its check, its guard and its description; docs/domain-model.md, which quotes it near line 795, says the same."

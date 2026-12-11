@@ -20,14 +20,9 @@ from flowgraph.work_item.id import (
     next_work_item_id,
     parse_work_item_id,
 )
-from flowgraph.work_item.model import (
-    FindWorkItemRows,
-    LoadWorkItem,
-    SaveWorkItem,
-    make_work_item,
-    noted_work_item,
-)
+from flowgraph.work_item.model import make_work_item, noted_work_item
 from flowgraph.work_item.moves import started_work_item
+from flowgraph.work_item.ports import FindWorkItemRows, LoadWorkItem, SaveWorkItem
 from flowgraph.work_item.removal import removed_work_item
 
 

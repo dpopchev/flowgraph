@@ -30,13 +30,9 @@ from flowgraph.parent import Parent
 from flowgraph.record import Now
 from flowgraph.work_item.commands import add_work_item
 from flowgraph.work_item.id import Kind, WorkItemId, work_item_id_text
-from flowgraph.work_item.model import (
-    CompletedWorkItem,
-    FindWorkItemRows,
-    LoadWorkItem,
-    SaveWorkItem,
-)
+from flowgraph.work_item.model import CompletedWorkItem
 from flowgraph.work_item.moves import verified_work_item
+from flowgraph.work_item.ports import FindWorkItemRows, LoadWorkItem, SaveWorkItem
 from flowgraph.work_item.verification import TAKES, NotVerifiableError
 
 # The parent the Bug a no files is added under, from the parent of the work item it amends.

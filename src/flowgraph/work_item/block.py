@@ -14,13 +14,12 @@ from flowgraph.work_item.id import WorkItemId
 from flowgraph.work_item.model import (
     BlockedWorkItem,
     CompletedWorkItem,
-    LoadWorkItem,
     RemovedWorkItem,
-    SaveWorkItem,
     StartedWorkItem,
     WorkItem,
     WorkItemState,
 )
+from flowgraph.work_item.ports import LoadWorkItem, SaveWorkItem
 from flowgraph.work_item.state import work_item_refusal
 
 

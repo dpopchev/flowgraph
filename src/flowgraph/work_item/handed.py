@@ -9,14 +9,13 @@ from flowgraph.work_item.id import WorkItemId, work_item_id_text
 from flowgraph.work_item.model import (
     BlockedWorkItem,
     CompletedWorkItem,
-    LoadWorkItem,
     RemovedAlreadyError,
     RemovedWorkItem,
-    SaveWorkItem,
     StartedWorkItem,
     WorkItem,
     WorkItemState,
 )
+from flowgraph.work_item.ports import LoadWorkItem, SaveWorkItem
 
 
 def handed_work_item(started: StartedWorkItem, agent: Handed) -> StartedWorkItem:

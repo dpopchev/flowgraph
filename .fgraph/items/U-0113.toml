@@ -19,9 +19,12 @@ then = "make check passes as before, port.py holds at most 190 lines and every n
 
 [[tasks]]
 id = "T-1619"
-state = "backlog"
+state = "completed"
 title = "Split src/flowgraph/tracker/port.py -> the pull-request block in port_pull.py, port.py at 190 lines or fewer"
 description = "It changes src/flowgraph/tracker/port.py and src/flowgraph/tracker/port_pull.py (new). A refactoring under green. From the draft of sonnet-s0290 at c92768a92: the check exited 1 on main (port.py at 249 lines)."
 check = "bash -c 'test $(wc -l < src/flowgraph/tracker/port.py) -le 190 && test -f src/flowgraph/tracker/port_pull.py && uv run pytest -q -p no:cacheprovider tests/tracker'"
 expected_output = "src/flowgraph/tracker/port_pull.py (new) holds Repository, PullRequestAsked, Active, OpenPullRequest, Completed, Abandoned and the aliases Approve, Complete, PullRequest and Find; port.py imports them and keeps every name of its __all__ and the four refusing stubs; port.py at most 190 lines; the suite green"
 created = 2026-12-11 22:45:20+00:00
+started = 2026-12-11 22:45:53+00:00
+completed = 2026-12-11 22:50:31+00:00
+commit = "c4c8287ae22349011fa9c19d3716b17c13d106e1"

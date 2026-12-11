@@ -36,3 +36,17 @@ about = [
     "mapping",
     "external-name",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "S-0287 is worked as six Tasks from the draft of sonnet-s0287 at 7d3389496, after S-0290 and U-0107 land. The kind of a new counterpart is read from its type and its kind tag: one kind mapped to the type is that kind; several (Issue) are told apart by exactly one kind tag held, else it is a Story; an unmapped type gives a line with no add line; Features are listed too. The line is \"NAME new TITLE LINE\", LINE a fgraph add of that kind with --description (the plain text a pull takes), --external-name and the parts of its criterion as TODO, each argument shell-quoted; no --parent, --about nor --complexity, which the tracker does not hold. fgraph add story, upkeep, bug, spike and feature take --external-name (the mcp adds the field external_name), refusing a blank name and one another item holds. The new lines print under every resolution and with ids, after the other lines, and write nothing. A tagged counterpart in tracker.state-removed is not listed. Why: the kind tag is the one trace of the kind the push leaves; a listing asks nothing, so no resolution applies; a removed counterpart is no item to add. Not taken: reading the acceptance-criteria field (only the description is needed, settling S-0287#1(4)); a one-line form of a multi-line description (kept with its line breaks in quotes). S-0287#1(2) and (3) are settled by T2, T3 and the adapter that already reads System.Description. Decided by the coordinator on 2026-12-12 under F-0052#3."
+noted = 2026-12-11 23:19:42+00:00
+about = [
+    "tracker",
+    "counterpart",
+    "external-name",
+    "mapping",
+]
+supersedes = [
+    "S-0287#1",
+]

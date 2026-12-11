@@ -22,6 +22,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-11 14:38:30+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0279 on main at 3a0d9a4c5, fgraph installed from that landing, in a throwaway record with a Feature, a started Story and a removed Bug: (1) fgraph tracker plan exit 0 printed F-0001 Epic Doing - Proj/Area Sprint1, B-0001 Bug Removed - Proj/Area Sprint1, S-0001 Issue Doing story Proj/Area Sprint1, tab-separated; (2) with tracker.type-bug unset, exit 2, stdout empty, \"no type is set for B-0001, a bug: set tracker.type-bug\"; with tracker.state-removed unset, exit 2, \"no state is set for B-0001, in removed: set tracker.state-removed\"; (3) under unshare -rn with no AZURE variable, the same three lines, exit 0; (4) a fresh record exit 2, \"no tracker is set: set tracker.name with fgraph config set\", read on the word of the developer of 2026-12-11 (yes) as naming the key to set first, each later key named by the refusals of (2)."
+on = 2026-12-11 14:43:53+00:00
+
 [criterion]
 given = "a record with a Feature, a started Story and a removed Bug, and a tracker table of the configuration that names Azure DevOps, an area, an iteration and a mapping (a Feature as an Epic, a Story as an Issue tagged story, the four buckets as To Do, Doing, Done and Removed)"
 when = "fgraph tracker plan"

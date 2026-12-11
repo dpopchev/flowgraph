@@ -25,12 +25,13 @@ then = "The landing with maybe exits 2 with a line that names the options and le
 
 [[tasks]]
 id = "T-1481"
-state = "backlog"
+state = "started"
 title = "Refuse an answer that is none of the options of a Spike -> settled names its options, the warning of the landing removed"
 description = "It changes src/flowgraph/criterion/model.py (DecisionError naming the options in quotes), src/flowgraph/criterion/comparison.py (options_listed added, UNCHECKED removed), src/flowgraph/criterion/parts.py (unchecked removed), src/flowgraph/criterion/__init__.py, src/flowgraph/item/moves.py (the warning removed), tests/criterion/test_comparison.py (the refusal), tests/functional/test_spike_options_landed.py (new, on the fake git) and tests/functional/test_spike_options_warn.py (removed). The completion is checked before the merge (_check_completes of src/flowgraph/command/land.py). The first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_spike_options_landed.py && uv run pytest -q -p no:cacheprovider tests/criterion tests/item tests/functional && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "settled refuses a word that is no option of a Spike of options, or no answer, with Q-0001 is completed with one of its options as its answer: \"one file\", \"one table\", exit 2, before the merge of a landing; the not implemented warning of S-0274 is gone; tests/functional/test_spike_options_landed.py passes: land with maybe exits 2 and leaves the Spike in progress, then land with \"one file\" completes it with that answer"
 created = 2026-12-11 04:41:13+00:00
+started = 2026-12-11 06:31:05+00:00
 
 [[tasks]]
 id = "T-1482"

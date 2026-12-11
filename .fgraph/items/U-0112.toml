@@ -54,3 +54,13 @@ about = [
     "tracker",
     "resolution",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Two cases U-0112#1 names no subject for, left as built by lane haiku-u0112 on 2026-12-12: a main commit whose only change is .fgraph/tracker-last.toml after blocks or state put-backs keeps the take subject (the fallback of subject_of); an item both taken and blocked in one pull says block alone on its worktree commit. For the close of F-0052: settle, or file an Upkeep that names them."
+noted = 2026-12-11 23:41:23+00:00
+mark = "open"
+about = [
+    "tracker",
+    "resolution",
+]

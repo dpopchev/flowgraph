@@ -12,7 +12,9 @@ from typing import assert_never
 from flowgraph.criterion import (
     Answer,
     Cases,
+    Chosen,
     Commit,
+    Comparison,
     Defect,
     Failing,
     Hypothesis,
@@ -74,7 +76,7 @@ def _expected_of(item: CompletedWorkItem) -> str:
             return "\n".join(f"{each.input} => {each.output}" for each in item.criterion.cases)
         case Defect() | Reproduced() | Failing():
             return item.criterion.expected
-        case Hypothesis() | Answer():
+        case Hypothesis() | Answer() | Comparison() | Chosen():
             raise NotVerifiableError(f"{work_item_id_text(item.id)} is a Spike: {TAKES}")
         case _ as unreachable:
             assert_never(unreachable)

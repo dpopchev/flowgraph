@@ -1,12 +1,13 @@
 """A Spike: a question to answer, the kind of work item whose ids are written `Q-0001`.
 
-Q stands for question. Its criterion is a hypothesis; it is completed with the decision that
-answers it. Each Spike name stands for the name of the shared work item (`flowgraph.work_item`).
+Q stands for question. Its criterion is a hypothesis or options compared on measures; it is
+completed with the decision that answers it. Each Spike name stands for the name of the shared
+work item (`flowgraph.work_item`).
 """
 
 from collections.abc import Collection
 
-from flowgraph.criterion import Hypothesis
+from flowgraph.criterion import Comparison, Hypothesis
 from flowgraph.work_item import (
     CompletedWorkItem,
     RemovedWorkItem,
@@ -24,7 +25,7 @@ from flowgraph.work_item import (
 )
 
 # The kind of a Spike.
-SPIKE = make_kind("Spike", "a", "Q", Hypothesis)
+SPIKE = make_kind("Spike", "a", "Q", Hypothesis, Comparison)
 
 SpikeId = WorkItemId
 Spike = WorkItem

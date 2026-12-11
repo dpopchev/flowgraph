@@ -5,7 +5,7 @@ from dataclasses import replace
 from datetime import datetime
 from typing import assert_never
 
-from flowgraph.criterion import Answer, Criterion, Decision, Evidence, settled
+from flowgraph.criterion import Answer, Chosen, Criterion, Decision, Evidence, settled
 from flowgraph.knowledge import KnowledgeLine
 from flowgraph.task import (
     Move,
@@ -151,7 +151,7 @@ def verified_work_item(
     """
     named = work_item_id_text(item.id)
     match item:
-        case CompletedWorkItem(criterion=Answer()):
+        case CompletedWorkItem(criterion=Answer() | Chosen()):
             raise NotVerifiableError(f"{named} is a Spike: {TAKES}")
         case CompletedWorkItem(verified=NoVerification()):
             return replace(item, verified=make_verification(answer, text, on))

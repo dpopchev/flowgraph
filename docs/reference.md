@@ -2035,6 +2035,7 @@ fgraph config show
 # tracker.tag-spike = none
 # tracker.tag-upkeep = none
 # tracker.tag-blocked = "blocked"
+# tracker.tag-new = "fgraph"
 # tracker.area = none
 # tracker.iteration = none
 # tracker.organization = none
@@ -2202,7 +2203,10 @@ last wrote it, one tab-separated line per drift: the id of the item, its
 external name, the field (`title`, `description` or `state`), its value in the
 record, its value in the tracker, who changed it there and when, the time in
 the zone of `time.zone`. A counterpart under `tracker.area` that no item names
-is listed as `NAME`, a tab, `new`, a tab and its title:
+is listed as `NAME`, a tab, `new`, a tab and its title only when it carries the
+tag `tracker.tag-new` names (`fgraph` unless set), matched whole as Azure DevOps
+keeps tags (`a; b`), so `fgraph2` and `FGraph` do not match; a person opts an
+item in by tagging it, and the other items of a shared area are never listed:
 
 ```sh
 fgraph tracker drift
@@ -2300,6 +2304,7 @@ fgraph config show
 # tracker.tag-spike = none
 # tracker.tag-upkeep = none
 # tracker.tag-blocked = "blocked"
+# tracker.tag-new = "fgraph"
 # tracker.area = none
 # tracker.iteration = none
 # tracker.organization = none
@@ -2353,6 +2358,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `tracker.tag-spike` | a tag of the tracker | `fgraph config set tracker.tag-spike spike` |
 | `tracker.tag-upkeep` | a tag of the tracker | `fgraph config set tracker.tag-upkeep upkeep` |
 | `tracker.tag-blocked` | the tag of a blocked counterpart, `blocked` unless set | `fgraph config set tracker.tag-blocked stuck` |
+| `tracker.tag-new` | the tag an item of the tracker carries to be listed as new, `fgraph` unless set | `fgraph config set tracker.tag-new mine` |
 | `tracker.area` | an area path of the tracker | `fgraph config set tracker.area Proj` |
 | `tracker.iteration` | an iteration path of the tracker | `fgraph config set tracker.iteration "Sprint 1"` |
 | `tracker.organization` | an organization of Azure DevOps | `fgraph config set tracker.organization org` |

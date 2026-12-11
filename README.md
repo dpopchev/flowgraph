@@ -90,7 +90,7 @@ criteria, terms, lines and files) and the typed edges of the whole record as JSO
 | the export of the record        | `fgraph graph` prints its nodes and edges as JSON        |
 | the counterparts in a tracker   | `fgraph tracker plan` prints one line per item, no call  |
 |                                 | `fgraph tracker push` creates them and brings them in step |
-| the changes made in the tracker | `fgraph tracker drift` prints one line per drift, writes nothing |
+| the changes made in the tracker | `fgraph tracker drift` prints one line per drift and per item tagged fgraph that no record item names, writes nothing |
 | the tools of an agent session   | `fgraph mcp` serves them over stdio, no shell            |
 | the ontology                    | started: terms, related by is-a and part-of              |
 | flowgraph tracking its own work | its Stories are in `.fgraph/` since 0.4.0                |

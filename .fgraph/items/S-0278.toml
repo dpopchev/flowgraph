@@ -36,3 +36,12 @@ description = "It changes src/flowgraph/parser/renamed.py (new: an argparse acti
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_rule_option_refused.py && uv run pytest -q -p no:cacheprovider tests/parser && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "fgraph add story TITLE ... --rule R, and the same on add upkeep and amend, prints \"error: --rule is renamed --invariant\" under the usage and exits 2; --rule is not listed in the help nor in the usage groups; tests/functional/test_rule_option_refused.py holds the three cases"
 created = 2026-12-11 07:24:51+00:00
+
+[[tasks]]
+id = "T-1503"
+state = "backlog"
+title = "Rename rules to invariants in the docs of the Then stated in invariants -> docs/reference.md and docs/domain-model.md name --invariant, invariant N, invariants and the module"
+description = "It changes docs/reference.md (near lines 900-1014, 2767, 2919-2920 at ccc83dd5) and docs/domain-model.md (near lines 84, 1171-1172, 1479, 3280-3283, 3329-3330, 3344, 3350-3353, 4509-4510); README.md and docs/quickstart.md stay. Worked last. The check exits 1 on main."
+check = "bash -c 'grep -q \"invariant 1  \" docs/reference.md && grep -q \"criterion/invariants.py\" docs/domain-model.md'"
+expected_output = "docs/reference.md shows --invariant, its errors, the invariant N lines, the amend section, the no of verify and the run lines, and says --rule is refused as renamed and a file holding rules is still read; docs/domain-model.md names the key invariants and src/flowgraph/criterion/invariants.py; the standing-line and plain uses of rule stay"
+created = 2026-12-11 07:24:52+00:00

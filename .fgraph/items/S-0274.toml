@@ -66,3 +66,12 @@ description = "It changes src/flowgraph/criterion/comparison.py (the text UNCHEC
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_spike_options_warn.py && uv run pytest -q -p no:cacheprovider tests/criterion tests/item && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "fgraph complete and fgraph land of a Spike of options complete it with the word given and print \"[WARN] not implemented yet: the refusal of an answer that is none of the options of a Spike\" after their completed or landed line, exit 0; tests/functional/test_spike_options_warn.py passes"
 created = 2026-12-11 04:40:25+00:00
+
+[[tasks]]
+id = "T-1480"
+state = "backlog"
+title = "Write the Spike of options in the docs -> docs/reference.md and docs/domain-model.md name --option, --measure, the file keys and the warning"
+description = "It changes docs/reference.md and docs/domain-model.md. Worked last. The line numbers of the draft moved with S-0257 and S-0260. The check exits 1 on main."
+check = "bash -c \"grep -qF -- '--measure' docs/reference.md && grep -qF ComparisonFile docs/domain-model.md\""
+expected_output = "docs/reference.md, in its Spike section, shows the add with options, its refusals, show text and JSON, the warning and amend --hypothesis; docs/domain-model.md names Comparison, Chosen, ComparisonFile, ChosenFile and the new modules in its criterion table, Spike file paragraph and kinds paragraph"
+created = 2026-12-11 04:40:30+00:00

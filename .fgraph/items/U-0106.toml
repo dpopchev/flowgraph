@@ -22,3 +22,11 @@ description = "It changes mk/python.mk alone, the recipe line of the target test
 check = "bash -c 'make -n test | grep -qE -- \"-m \\\"not integration\\\"\"'"
 expected_output = "make -n test prints a pytest call carrying -m \"not integration\"; make test collects the suite less the 2 items of tests/tracker/test_azure_integration.py, every other test as before"
 created = 2026-12-11 21:10:09+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "U-0106 changes the target test of mk/python.mk alone and leaves test-quick running the integration items. Why: the step names make test and make check, and an integration test skips itself without its variables, so test-quick stays safe offline. Not taken: a deselection in tests/conftest.py (it would also hide the tests from a deliberate pytest -m integration run). The Then is observed by make -n test and by collection, since make test under -n prints no deselected count. Decided by the coordinator on 2026-12-11 under F-0052#3, from the draft of haiku-u0106."
+noted = 2026-12-11 21:10:10+00:00
+about = [
+    "gate",
+]

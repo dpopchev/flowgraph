@@ -1,5 +1,5 @@
 id = "B-0160"
-state = "backlog"
+state = "started"
 title = "Cut the releases fgraph release tags and pushes before the developer sees the computed version from every one to none"
 description = "Filed from the inbox note 2026-12-11-myclaude-release-bump.md of the myclaude session, as written. Constraint: a pushed tag is never moved or deleted, so the choice of bump comes before the push. Proposed term: bump -- which part of the version the release raises (major, minor or patch). Example, about 1 release in 3 of myclaude: B-0001, B-0002, B-0003 since v2.34.0 -> the line \"next v2.35.0 (minor: B-0001, B-0002, B-0003 are Bugs); tag with --minor, --patch or --version\"."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-11 15:29:10+00:00
+started = 2026-12-11 21:34:58+00:00
+agent = "sonnet-b0160"
 
 [criterion]
 observed = "On a record whose completed work items since the last v* tag are Bugs alone, fgraph release with no --version prints \"tagged vX.(Y+1).0\" and \"pushed vX.(Y+1).0 to origin\", with no step where a patch can be chosen: in myclaude five Bugs that fixed only text since v2.34.0 were tagged and pushed as v2.35.0 (MINOR_KINDS = {STORY, BUG} of src/flowgraph/development/version.py, bump_of reads only the kinds)."

@@ -93,12 +93,13 @@ commit = "dd8d9ee393c5072d3347303e70b111f2dd3f09ec"
 
 [[tasks]]
 id = "T-1549"
-state = "backlog"
+state = "started"
 title = "Keep the names a push got before the tracker failed -> they are written and committed, the push exits 2 naming the failure, and the next run creates only the rest"
 description = "It changes src/flowgraph/tracker/push.py, src/flowgraph/tracker/__init__.py, src/flowgraph/parser/command.py (the names written are committed before the refusal, so the restore of the cli on a refusal does not roll them back), tests/tracker/test_push_partial.py (new) and docs/reference.md (the push section). Added by the coordinator on the word of the developer of 2026-12-11 (go, S-0280#1), from the draft of opus-s0280: the except REFUSED of the cli restores the files, which would drop names already sent and duplicate their counterparts at the next run."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_partial.py"
 expected_output = "when the fake port raises TrackerError after creating some counterparts, the external names received are written to their item files and committed, the command exits 2 naming the failure (never the token), and a second run creates only the items left, so no counterpart is made twice"
 created = 2026-12-11 15:08:15+00:00
+started = 2026-12-11 15:50:13+00:00
 
 [[tasks]]
 id = "T-1550"

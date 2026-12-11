@@ -64,3 +64,15 @@ about = [
     "task",
     "mcp-server",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "B-0152 is worked by this session under B-0154#2: T-1516 is restored to the draft of haiku-b0152, T-1517 is kept, and T-1518 is removed and filed again as a guard once B-0152 starts. Why: B-0154 landed under B-0154#2, so one ceiling rule holds for the tools. Not taken: the stacked draft of sonnet-b0150 (replace), which kept the ceiling and cut descriptions. Decided by the developer on 2026-12-11 (mine, then continue with the bugs)."
+noted = 2026-12-11 12:24:42+00:00
+about = [
+    "mcp-server",
+    "task",
+]
+supersedes = [
+    "B-0152#2",
+]

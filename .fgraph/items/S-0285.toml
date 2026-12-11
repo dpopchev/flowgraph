@@ -21,6 +21,11 @@ depends_on = [
     "S-0284",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner opus-s0285 on main at 72e47ae73 (fgraph 0.55.0) against DPS-Productlines / platform-engineering, project probe 200, a person's edit stood in by a PATCH of title and HTML description: (1) resolution tracker: pull exit 0 printed \"S-0001 AB#3923 taken title, description\", one commit of S-0001.toml and tracker-last.toml, S-0001 kept its id and bucket backlog with the new title and description, drift after held no S-0001 line; (2) resolution record: \"S-0001 AB#3926 put back title, description\", GET showed the record's title and description, drift after held no S-0001 line; (3) resolution ask: pull listed the title and description drifts with who and when, HEAD and status unchanged; push after wrote nothing, GET rev 2 before and after, drift still listed both; (4) dummy token: pull exit 2 \"the token read from ... (tracker.token-file) is refused: POST .../wiql returned 203\", every .fgraph file hash, HEAD and status unchanged. Token in none of 582 files. AB#3922 to AB#3933 set to Removed."
+on = 2026-12-11 22:36:19+00:00
+
 [criterion]
 given = "a pushed record, then in Azure DevOps the title and the description of one counterpart edited, and a resolution for text set in the configuration"
 when = "fgraph tracker pull"

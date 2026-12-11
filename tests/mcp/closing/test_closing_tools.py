@@ -47,6 +47,16 @@ def test_a_land_with_a_decision_and_an_answer_gives_them() -> None:
     ]
 
 
+def test_a_land_with_about_and_governs_gives_each_of_them() -> None:
+    assert argv("land", id="Q-0001", about=["gate", "lint"], governs=["a.py"]) == [
+        "land",
+        "Q-0001",
+        "--about=gate",
+        "--about=lint",
+        "--governs=a.py",
+    ]
+
+
 def test_a_land_with_a_word_other_than_yes_or_no_passes_it_as_the_answer() -> None:
     assert argv("land", id="S-0001", answer="maybe") == ["land", "S-0001", "--answer=maybe"]
 

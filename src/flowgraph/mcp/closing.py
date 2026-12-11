@@ -23,6 +23,8 @@ class LandArguments(ItemArguments):
     )
     decision: str | None = None
     answer: str | None = None
+    about: list[str] = Field(default_factory=list)
+    governs: list[str] = Field(default_factory=list)
 
 
 class VerifyArguments(ItemArguments):
@@ -39,6 +41,8 @@ def _land(given: LandArguments) -> list[str]:
         *([f"--message={given.message}"] if given.message is not None else []),
         *([f"--decision={given.decision}"] if given.decision is not None else []),
         *([f"--answer={given.answer}"] if given.answer is not None else []),
+        *[f"--about={term}" for term in given.about],
+        *[f"--governs={path}" for path in given.governs],
     ]
 
 

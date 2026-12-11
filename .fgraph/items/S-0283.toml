@@ -27,12 +27,13 @@ invariants = [
 
 [[tasks]]
 id = "T-1580"
-state = "backlog"
+state = "started"
 title = "Approve and complete the pull request of a landing under approver agent through the tracker port -> one fgraph land opens, approves, completes and completes the work item at the merge commit"
 description = "It changes src/flowgraph/tracker/port.py (Active gains number and source_commit; ApprovePullRequest and CompletePullRequest; Port gains approve_pull_request and complete_pull_request defaulting to a refusal), src/flowgraph/tracker/azure_pull.py (Active from pullRequestId and lastMergeSourceCommit.commitId, a missing field a TrackerError), src/flowgraph/command/land_pull.py (Tracked gains approves; approve, complete and re-find after the open), src/flowgraph/command/land.py (a re-find answering Completed goes on at merged_at with the open lines kept), src/flowgraph/development/approval.py (its docstring, stale under agent), tests/tracker/pushed.py (the fake keeps approved and completed and a hook that merges on the origin), tests/tracker/test_azure_pull.py, tests/functional/test_land_tracker_approve.py (new), docs/reference.md (the approval paragraph and the pull-request landing section) and docs/domain-model.md (the pull-request bullet). From the draft of sonnet-s0283 at 3df64b452: the check exited 4 on main; the Active sample failed 2 in tests/tracker/test_azure_pull.py and errored 19 in the four tracker landing files through tests/tracker/pushed.py. If src/flowgraph/command/land_pull.py would pass 250 lines, a split into src/flowgraph/command/land_approve.py is a new Task first."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_approve.py tests/functional/test_land_tracker_open.py tests/functional/test_land_tracker_merged.py tests/tracker/test_azure_pull.py"
 expected_output = "in a record pushed to the fake tracker with merge pull-request and approver agent, fgraph land S-0001 opens the pull request as S-0282 does, asks the fake once to approve and once to complete it in that order, re-reads it as Completed, prints \"approved its pull request\" and \"completed its pull request\" after the open lines, then \"landed S-0001 at SHORT\" and the run line; exits 0, S-0001 completed at the merge commit, branch and worktree removed, counterpart stepped to Done; under approver developer nothing is approved or completed and the S-0282 output is unchanged"
 created = 2026-12-11 19:25:08+00:00
+started = 2026-12-11 19:25:49+00:00
 
 [[tasks]]
 id = "T-1581"

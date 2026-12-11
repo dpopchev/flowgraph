@@ -37,10 +37,12 @@ commit = "a5bd23a3c4142968b19eed58bf93fb9ad3766661"
 
 [[tasks]]
 id = "T-1482"
-state = "started"
+state = "completed"
 title = "Write the refusal of a word that is no option in the docs -> docs/reference.md shows the line, the warning gone"
 description = "It changes docs/reference.md and docs/domain-model.md. Worked last. The check exits 1 on main."
 check = "bash -c \"grep -qF 'one of its options as its answer' docs/reference.md\""
 expected_output = "docs/reference.md shows the refusal line, a landing with an option and the knowledge line with its answer, and no longer the warning; docs/domain-model.md says a Chosen holds one of its options"
 created = 2026-12-11 04:41:18+00:00
 started = 2026-12-11 06:43:48+00:00
+completed = 2026-12-11 06:46:38+00:00
+commit = "420ea01afabff6667a993024120064f0f08e37f3"

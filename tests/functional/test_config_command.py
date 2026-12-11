@@ -107,7 +107,8 @@ def test_show_lists_every_key_at_its_default_on_a_record_without_a_config_file(
         "tracker.iteration = none\n"
         "tracker.organization = none\n"
         "tracker.project = none\n"
-        "tracker.token-file = none\n",
+        "tracker.token-file = none\n"
+        'tracker.resolution-text = "ask"\n',
         "",
     )
 

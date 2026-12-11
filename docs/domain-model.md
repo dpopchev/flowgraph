@@ -1678,8 +1678,8 @@ id, hours), `config_show` (directory) and `config_set` (directory, key, value). 
 `fgraph config` are two tools, the name of a tool being one word, and `fgraph config unset` is not
 served. A release is refused as on the command line -- nothing completed since the last tag, a work
 item with no answer of `fgraph verify`, a version tagged already -- its one line a tool error. No
-tool takes an approval. config_set refuses development.approver, development.gate and delivery.push, delivery.bump, delivery.install, development.lint and tracker.token-file the
-same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, an eighth key being one more
+tool takes an approval. config_set refuses development.approver, development.gate and delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file and tracker.resolution-text the
+same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, a ninth key being one more
 member, and its one line is a tool error. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
 
 S-0187 adds the tools terms and relate: `terms` (`directory`) and `relate` (`directory`, `first`,
@@ -4196,7 +4196,7 @@ development too.
   `development.test_paths`, `development.shared_paths`, `development.lint`,
   `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `archive.board`, `status.backlog`,
   `status.in-progress`, `status.completed`, `status.removed`,
-  `watch.buckets`, `time.zone`, `tracker.name` and the five `tracker.type-KIND`, the four `tracker.state-BUCKET`, the five `tracker.tag-KIND`, `tracker.tag-blocked` (by default `blocked`), `tracker.tag-new` (by default `fgraph`), `tracker.area`, `tracker.iteration`, `tracker.organization`, `tracker.project`, `tracker.token-file`, each named dotted, its
+  `watch.buckets`, `time.zone`, `tracker.name` and the five `tracker.type-KIND`, the four `tracker.state-BUCKET`, the five `tracker.tag-KIND`, `tracker.tag-blocked` (by default `blocked`), `tracker.tag-new` (by default `fgraph`), `tracker.area`, `tracker.iteration`, `tracker.organization`, `tracker.project`, `tracker.token-file`, `tracker.resolution-text` (by default `ask`), each named dotted, its
   table and its key. The record of flowgraph holds
   `[development] enabled = true`, no `parallel`, no `merge` and no `gate`.
 - The configuration is shown and set through `fgraph config`, the reading of

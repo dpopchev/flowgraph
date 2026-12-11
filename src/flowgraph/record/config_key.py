@@ -74,6 +74,9 @@ TRACKER_PROJECT = "tracker.project"
 # The key of the file the token of the tracker is read from; the developer's alone to set.
 TRACKER_TOKEN_FILE = "tracker.token-file"
 
+# The key of how a pull resolves an edit of a title or a description; the developer's to set.
+TRACKER_RESOLUTION_TEXT = "tracker.resolution-text"
+
 
 # The buckets of the flow a counterpart is in, as a key names each.
 TRACKER_BUCKETS = ("backlog", "in-progress", "completed", "removed")

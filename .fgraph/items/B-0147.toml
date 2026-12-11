@@ -13,6 +13,9 @@ started = 2026-12-11 06:58:56+00:00
 completed = 2026-12-11 07:08:42+00:00
 agent = "sonnet-b0147"
 commit = "4345e6f6"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-11 07:08:43+00:00 },
+]
 filed_during = "U-0098"
 
 [criterion]

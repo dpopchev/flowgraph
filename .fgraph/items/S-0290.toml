@@ -61,13 +61,15 @@ commit = "4ff47a4a563531e67693a9a4f3003939497bfb51"
 
 [[tasks]]
 id = "T-1623"
-state = "started"
+state = "completed"
 title = "Route fgraph tracker plan through the team -> with the team set and a key unset, plan shows the team's area and iteration and where each came from"
 description = "It changes src/flowgraph/command/tracker_plan.py (new), src/flowgraph/command/tracker_pull.py (tracker_said, two lines), src/flowgraph/parser/command.py (the one line case \"tracker\" if args.action != \"plan\", in place, the file being at 249 lines), src/flowgraph/tracker/team.py (the source lines), tests/tracker/test_plan_team.py (new, four runs), docs/reference.md (plan makes no call unless tracker.team is set; the example block), README.md (the plan line) and docs/domain-model.md (the tracker section). From the draft of sonnet-s0290: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_plan_team.py tests/tracker/test_plan_offline.py"
 expected_output = "src/flowgraph/command/tracker_plan.py holds plan_said(store, config, open_tracker); with tracker.team set and a key unset fgraph tracker plan prints the rows with the resolved values then \"# area: VALUE (tracker.team NAME)\" or \"(tracker.area)\" and the same for iteration; with no token it exits 2 naming tracker.token-file and prints no line; with the team unset it makes no call and prints as before; it takes no lock"
 created = 2026-12-11 22:46:21+00:00
 started = 2026-12-11 23:13:49+00:00
+completed = 2026-12-11 23:19:03+00:00
+commit = "8cd977755248a269b4f748a92740aacfce531446"
 
 [[knowledge]]
 kind = "finding"

@@ -37,3 +37,12 @@ description = "It changes src/flowgraph/mcp/closing.py (LandArguments gains abou
 check = "uv run python -c 'import sys; from flowgraph.mcp.closing import CLOSING_TOOLS; from flowgraph.mcp.tools import command_of, tool_listed; land = next(t for t in CLOSING_TOOLS if t.name == \"land\"); props = tool_listed(land)[\"inputSchema\"][\"properties\"]; argv = command_of(land, {\"directory\": \"/src/project\", \"id\": \"Q-0001\", \"about\": [\"record\"], \"governs\": [\"src/x.py\"]}).argv; sys.exit(0 if {\"about\", \"governs\"} <= set(props) and \"--about=record\" in argv and \"--governs=src/x.py\" in argv else 1)' && uv run pytest -q -p no:cacheprovider tests/mcp/closing/test_closing_tools.py tests/mcp/tools/test_listed_size.py"
 expected_output = "the tools/list schema of land has about and governs, each a list of strings; a call with about [\"record\"] and governs [\"src/x.py\"] runs land with --about=record and --governs=src/x.py; the size test passes with CEILING raised to the measured size"
 created = 2026-12-11 12:13:15+00:00
+
+[[tasks]]
+id = "T-1526"
+state = "backlog"
+title = "Tell in the reference that the tool land takes about and governs -> docs/reference.md says so beside the tool add_spike"
+description = "It changes docs/reference.md alone. From the draft of haiku-b0151 at d409786f0: the check exited 1 on main."
+check = "grep -q \"the tool land takes about\" docs/reference.md"
+expected_output = "docs/reference.md holds a sentence, after the one on the tool add_spike (near line 716), saying the tool land takes about and governs, each a list, as fgraph land does"
+created = 2026-12-11 12:13:15+00:00

@@ -1,5 +1,5 @@
 id = "B-0154"
-state = "backlog"
+state = "started"
 title = "Cut the descriptions of the tool add_spike of fgraph mcp that name the hypothesis alone as the form of a Spike from two to none"
 description = "From the inbox note 2026-12-11-claude-mcp-tool-flags.md, sent by the coordinator session of ~/.claude on 2026-12-11; filed as its sender wrote it. Read again on 2026-12-11 by the coordinator of this record from the schema the server of fgraph 0.51.0 serves: it holds. S-0276 gave the tool its option and measure."
 about = [
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 11:25:51+00:00
+started = 2026-12-11 12:13:30+00:00
+agent = "haiku-b0154"
 
 [criterion]
 observed = "In the schema of the tool add_spike of fgraph mcp the description of the tool reads \"Add a Spike with its hypothesis, on main\" and that of hypothesis \"a yes/no question\", while the tool takes option and measure, which hold no description, and requires neither hypothesis."

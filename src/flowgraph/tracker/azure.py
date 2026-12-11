@@ -8,6 +8,7 @@ import base64
 import json
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
+from urllib.parse import unquote
 
 from flowgraph.tracker.port import (
     Counterpart,
@@ -122,7 +123,8 @@ def read(request: AzureRequest, answer: Answer) -> Mapping[str, object]:
     """
     said = f"{request.method} {request.url} returned {answer.status}"
     if answer.status in REFUSED:
-        raise TokenRefusedError(said)
+        reason = unquote(answer.service_error)
+        raise TokenRefusedError(f"{said}: {reason}" if reason else said)
     if not 200 <= answer.status < 300:
         raise TrackerError(said)
     try:

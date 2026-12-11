@@ -2274,6 +2274,19 @@ push`, which writes no title or description of a counterpart once created,
 leaves them alone until they are answered. A state drift and a new item are
 left to `fgraph tracker drift`.
 
+A drift is answered item by item: `fgraph tracker pull ID ... --resolution
+tracker|record` answers the drifts of the items given alone, by the resolution
+given, and lists the drift of every other item as asked. `--resolution`
+overrides `tracker.resolution-text` for the run, for every item when no id is
+given; an id given alone is answered by the key. `ask` is no answer, so
+`--resolution ask`, like any other word, exits 2 with nothing written:
+
+```sh
+fgraph tracker pull S-0001 --resolution tracker
+# S-0001	AB#3	taken	title
+# S-0002	AB#4	title	Later	Later, by hand	Ada	2026-12-11 12:00
+```
+
 It runs on `main` alone and takes the lock of the record. A key it needs unset,
 a token refused or a tracker not reached exits 2, with no item file changed.
 `tracker.resolution-text` is the developer's to set: the tool `config_set` of

@@ -7,7 +7,8 @@ importing command/ would make the two subpackages import each other.
 """
 
 import argparse
-from collections.abc import Iterable
+from collections.abc import Collection, Iterable
+from dataclasses import dataclass
 from datetime import datetime, tzinfo
 from pathlib import Path
 
@@ -20,21 +21,23 @@ from flowgraph.item.commands import Written
 from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.knowledge import DEVIATION, make_knowledge_line
 from flowgraph.record import Config, Now
+from flowgraph.record.config_file import Resolution
 from flowgraph.record.listing import Bucket
 from flowgraph.record.tracker import Tracker
 from flowgraph.store.store import OpenStore, Store, open_files
 from flowgraph.tracker import push_rows
-from flowgraph.tracker.drift import DriftRow, drifts_of
+from flowgraph.tracker.drift import Drift, DriftRow, New, drifts_of
 from flowgraph.tracker.last import LAST, Last, merged, read_last, write_last
 from flowgraph.tracker.port import (
     ExternalName,
     OpenTracker,
     Port,
+    Seen,
     Text,
     TokenRefusedError,
     TrackerError,
 )
-from flowgraph.tracker.pull import PutBack, Taken, pull_text, pulled
+from flowgraph.tracker.pull import Pulled, PutBack, Taken, pull_text, pulled
 from flowgraph.tracker.push import place_of, token_refused, tracker_access
 from flowgraph.tracker.said import described, drift_said, push_said
 from flowgraph.tracker.token import read_token
@@ -42,6 +45,15 @@ from flowgraph.work_item import Amendment
 
 # The message of the commits of a pull, typed fgraph when every file is under the record.
 PULLED = "chore: take the text of the counterparts edited in the tracker"
+
+
+@dataclass(frozen=True)
+class Answer:
+    """What a pull is asked to answer: the ids of the items whose drifts it answers, every item
+    for none, and the resolution in place of tracker.resolution-text, none to keep the key."""
+
+    ids: frozenset[str] = frozenset()
+    resolution: Resolution | None = None
 
 
 def _shown_at(at: str, zone: tzinfo) -> str:
@@ -124,6 +136,25 @@ def _rows(store: Store) -> list[DriftRow]:
     ]
 
 
+def answered(
+    found: Iterable[Drift | New],
+    rows: Iterable[DriftRow],
+    seen: Iterable[Seen],
+    resolution: Resolution,
+    ids: Collection[str],
+) -> Pulled:
+    """The pull of the drifts found by the resolution; given ids, of their drifts alone, the
+    drift of every other item asked, the drifts asked in the order of their ids."""
+    if not ids:
+        return pulled(found, rows, seen, resolution)
+    rows, seen = list(rows), list(seen)
+    drifts = [each for each in found if isinstance(each, Drift)]
+    given = pulled([each for each in drifts if each.id in ids], rows, seen, resolution)
+    rest = pulled([each for each in drifts if each.id not in ids], rows, seen, Resolution.ASK)
+    asked = sorted((*given.asked, *rest.asked), key=lambda each: each.id)
+    return Pulled(given.taken, given.put_back, tuple(asked))
+
+
 def pull_said(
     store: Store,
     config: Config,
@@ -131,9 +162,11 @@ def pull_said(
     record: Path,
     open_git: OpenGit,
     now: Now,
+    answer: Answer = Answer(),
     open_store: OpenStore = open_files,
 ) -> Said:
-    """Resolve each title and description edited in the tracker by tracker.resolution-text.
+    """Resolve each title and description edited in the tracker by tracker.resolution-text, or
+    by the resolution of the answer, of the items it names alone when it names any.
 
     The counterparts are read before any write. Under tracker each item in Backlog or started
     takes the text, a started one with its deviation, a started work item whose Tasks are written
@@ -152,7 +185,8 @@ def pull_said(
         raise token_refused(refused, config.tracker) from refused
     rows = _rows(store)
     found = drifts_of(rows, kept, seen, config.tracker)
-    pull = pulled(found, rows, seen, config.tracker.resolution_text)
+    resolution = answer.resolution or config.tracker.resolution_text
+    pull = answered(found, rows, seen, resolution, answer.ids)
     if not pull.taken and not pull.put_back:
         return Said(pull_text(pull, config.time.zone))
     places = _places(pull.taken, record, open_git)
@@ -194,4 +228,6 @@ def tracker_said(
         return push_said(store, config, open_tracker, record, open_git)
     if args.action == "drift":
         return drift_said(store, config, open_tracker, record, open_git)
-    return pull_said(store, config, open_tracker, record, open_git, now)
+    given = None if args.resolution is None else Resolution(args.resolution)
+    answer = Answer(frozenset(args.ids), given)
+    return pull_said(store, config, open_tracker, record, open_git, now, answer)

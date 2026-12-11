@@ -3,6 +3,7 @@
 import argparse
 
 from flowgraph.parser.base import Commands, new_command
+from flowgraph.record.config_file import Resolution
 
 
 def tracker_command(
@@ -40,5 +41,19 @@ def tracker_command(
         "tracker.resolution-text: under tracker the item takes them, under record the "
         "counterpart is put back, under ask the drift is listed and nothing is written; print "
         "one line per item taken or put back, then each drift asked",
+    )
+    pull.add_argument(
+        "ids",
+        nargs="*",
+        metavar="ID",
+        help="answer the drift of the Feature or work item of that id alone, once per id; the "
+        "drift of every other is listed as asked; every item for none",
+    )
+    pull.add_argument(
+        "--resolution",
+        choices=(Resolution.RECORD.value, Resolution.TRACKER.value),
+        metavar="record|tracker",
+        help="the answer of this run in place of tracker.resolution-text: record puts the "
+        "counterpart back, tracker takes its text",
     )
     return tracker, {"plan": plan, "push": push, "drift": drift, "pull": pull}

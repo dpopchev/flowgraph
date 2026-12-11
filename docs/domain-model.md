@@ -3255,8 +3255,12 @@ and its merge tool.
   reason naming the counterpart, who moved it (`System.ChangedBy`) and when
   (`System.ChangedDate`, in `time.zone`); the item is in Backlog or started, or
   a Feature the record lets go. The pure part is `flowgraph.tracker.pull_moves`,
-  the shell `flowgraph.command.tracker_moved`. Any other state, and a removal
-  of an item not named when ids are given, is listed as asked.
+  the shell `flowgraph.command.tracker_moved`. The blocked tag put on the
+  counterpart of a started work item blocks it, waiting on `the tracker`, and
+  taken off unblocks it, through `block_named` and `unblock_named` in the file
+  its worktree holds (B-0162#3); a removal wins over a block of the same item.
+  Any other state, the tag of any other item, and a move of an item not named
+  when ids are given, is listed as asked.
 - A completed item is kept as `state = "completed"` with its `started` and
   `completed` times and its `commit` sha. A started Story's file may hold
   completed and removed Tasks; a completed Story's file holds only completed

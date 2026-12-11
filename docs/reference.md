@@ -2291,6 +2291,15 @@ the text of that item is dropped. With ids given, the removal of an item not
 named is listed as asked and the item stays as it is; any other state is listed
 as asked (S-0286).
 
+The tag `tracker.tag-blocked` names, put on the counterpart of a started work
+item, blocks it under every resolution, its reason `AB#2 was tagged blocked in
+the tracker by Ada at 2026-12-11 10:00`, waiting on `the tracker`, written in
+the file its worktree holds, one commit of its branch, as the push writes its
+external name; the pull prints `S-0001	AB#2	blocked	blocked`. The tag taken off
+unblocks it at the next pull, `S-0001	AB#2	unblocked	blocked`. A block made in
+the record is no drift, its tag put on or not yet, so it is left blocked; the
+tag on an item in Backlog, a completed one or a Feature is listed as asked.
+
 A drift is answered item by item: `fgraph tracker pull ID ... --resolution
 tracker|record` answers the drifts of the items given alone, by the resolution
 given, and lists the drift of every other item as asked. `--resolution`

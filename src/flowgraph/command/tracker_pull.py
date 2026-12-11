@@ -14,7 +14,7 @@ from pathlib import Path
 
 from flowgraph.across.feature_item import is_feature_id
 from flowgraph.command.amend import amend_named
-from flowgraph.command.tracker_moved import removed_on_main
+from flowgraph.command.tracker_moved import blocked_in, removed_on_main
 from flowgraph.development.commit import OpenGit, Said, commit_written
 from flowgraph.development.git import GitError
 from flowgraph.development.on_main import check_on_main
@@ -87,16 +87,16 @@ def _amendment(each: Taken) -> Amendment:
     )
 
 
-def _places(taken: Iterable[Taken], record: Path, open_git: OpenGit) -> dict[str, Path]:
-    """The record of its worktree under the id of each work item taken whose Tasks are written
-    there; a Feature and a work item with no worktree are written on main."""
+def _places(ids: Iterable[str], record: Path, open_git: OpenGit) -> dict[str, Path]:
+    """The record of its worktree under each id of a work item whose Tasks are written there; a
+    Feature and a work item with no worktree are written on main."""
     places: dict[str, Path] = {}
-    for each in taken:
-        if is_feature_id(each.id):
+    for each in ids:
+        if is_feature_id(each):
             continue
-        where = written_in(record, open_git, parse_work_item_id_of_any_kind(each.id))
+        where = written_in(record, open_git, parse_work_item_id_of_any_kind(each))
         if where is not None:
-            places[each.id] = where
+            places[each] = where
     return places
 
 
@@ -187,13 +187,15 @@ def pull_said(
     texts = [each for each in found if isinstance(each, New) or each.id not in gone]
     pull = with_moves(answered(texts, rows, seen, resolution, answer.ids), moves)
     zone = config.time.zone
-    if not (pull.taken or pull.put_back or moves.removed):
+    if not (pull.taken or pull.put_back or moves.removed or moves.blocks):
         return Said(pull_text(pull, zone))
-    places = _places(pull.taken, record, open_git)
+    ids = {*(each.id for each in pull.taken), *(each.id for each in moves.blocks)}
+    places = _places(ids, record, open_git)
     elsewhere = {each: open_store(where) for each, where in places.items()}
     started = {row.id for row in rows if row.bucket == Bucket.IN_PROGRESS.value}
     for each in pull.taken:
         _take(each, each.id in started, elsewhere.get(each.id, store), now, zone)
+    blocked_in(moves, elsewhere, store, now, config)
     for each, where in places.items():
         commit_written(Written("", PULLED), elsewhere[each], where, open_git, config)
     removals = removed_on_main(moves, store, now, config)

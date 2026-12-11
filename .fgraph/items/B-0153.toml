@@ -16,6 +16,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-11 11:49:08+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0153 on main at bb89c6f4c, fgraph installed from that landing: fgraph land --help exit 0 and fgraph complete --help exit 0, each printing \"--answer WORD    the yes or no of a hypothesis, or one of its options\"; the old line \"the yes or no of the hypothesis, of a Spike\" appears in neither. Outputs kept in the session scratchpad run-b0153."
+on = 2026-12-11 11:49:50+00:00
+
 [criterion]
 observed = "fgraph land --help and fgraph complete --help both exit 0 and print the line \"--answer WORD    the yes or no of the hypothesis, of a Spike\"."
 expected = "Both exit 0 and the line of --answer also says that a Spike filed with options is answered by one of its options."

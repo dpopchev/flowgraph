@@ -1,10 +1,10 @@
 """What fgraph about ID... --through lists for several paths and terms at once (S-0226).
 
-The live standing lines that govern any of the paths or are about any of the terms, each once,
-newest first, and the terms those lines reach. A line that governs a folder governs the path
-under it; a term gives the lines about it and about the terms above it. A path not in the work
-tree is named, since a plan names the files it will make. A shell of the view: it reads the record
-as plain data and writes nothing.
+The live lines that are not open and govern any of the paths or are about any of the terms,
+each once, newest first, and the terms those lines reach. A line that governs a folder governs
+the path under it; a term gives the lines about it and about the terms above it. A path not in
+the work tree is named, since a plan names the files it will make. A shell of the view: it reads
+the record as plain data and writes nothing.
 """
 
 import json
@@ -18,11 +18,11 @@ from flowgraph.about.rules import Rules, RuleTerm
 from flowgraph.about.term import terms_above
 from flowgraph.about.through import AboutThroughError
 from flowgraph.across.knowledge_governed import governed_by, placed
-from flowgraph.across.knowledge_list import collected, knowledge_text, live_entries, newest_first
+from flowgraph.across.knowledge_list import collected, knowledge_text, newest_first
+from flowgraph.across.knowledge_settled import settled
 from flowgraph.across.term_reach import terms_reached
 from flowgraph.development.commit import OpenGit
 from flowgraph.item.id import ItemIdError, parse_shown_id
-from flowgraph.knowledge import STANDING, mark_name
 from flowgraph.store.store import Store
 from flowgraph.term import is_term_name
 
@@ -91,7 +91,7 @@ def _is_path(text: str, directory: Path, store: Store, open_git: OpenGit) -> boo
 def several_rules(
     ids: list[str], store: Store, directory: Path, open_git: OpenGit
 ) -> tuple[Asked, Rules]:
-    """The ids as asked and the rules of them: the live standing lines, and their terms."""
+    """The ids as asked and the rules of them: the live lines not open, and their terms."""
     read = asked(ids, store, directory, open_git)
     held = {name: store.terms.load_term(name) for name in store.terms.find_term_names()}
     about = {
@@ -101,7 +101,7 @@ def several_rules(
     }
     lines = [
         entry
-        for entry in newest_first(live_entries(collected(store)), None, mark=mark_name(STANDING))
+        for entry in newest_first(settled(collected(store)), None)
         if governed_by(entry, read.places) or about & set(entry.about)
     ]
     reached = tuple(

@@ -22,6 +22,11 @@ depends_on = [
     "S-0280",
 ]
 
+[verified]
+answer = "no"
+text = "Invariant 1 fails against Azure DevOps (runner sonnet-s0281, fgraph 0.55.0 installed, main at 3894559c2, organization DPS-Productlines, 2026-12-11): fgraph block S-0001 set its counterpart AB#3895 to Doing with tags \"blocked; story\", but fgraph unblock S-0001 left the tags \"blocked; story\", and after fgraph land S-0001 it was Done with \"blocked; story\" still; expected the tag blocked removed at the unblock. Every state held: the Epic AB#3894 Doing, AB#3895 Doing then Done, AB#3896 To Do, Doing at its auto-start, Removed at fgraph remove; no [WARN] line. Invariants 2 and 3 held on main at b81d94ab3. The three counterparts are set to Removed."
+on = 2026-12-11 19:54:50+00:00
+
 [criterion]
 given = "a record whose Features and work items each hold an external name, pushed with fgraph tracker push"
 when = "a move of a work item: fgraph start, fgraph block, fgraph unblock, fgraph land or fgraph remove"

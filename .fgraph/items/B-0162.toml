@@ -26,6 +26,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_started.py
 expected_output = "on the fake git and tracker with F-0001 and S-0001 started, fgraph tracker push on main exits 0; fgraph show S-0001 prints \"  external name AB#2\" on main and in the worktree; the head of wi/S-0001-first holds external_name in .fgraph/items/S-0001.toml with nothing left uncommitted there; a second push creates no counterpart and moves neither main nor the branch; a block in the worktree after the push steps AB#2 as blocked; after the landing main's file holds the name"
 created = 2026-12-11 20:20:36+00:00
 
+[[tasks]]
+id = "T-1588"
+state = "backlog"
+title = "Refuse fgraph tracker push off main before the tracker is opened -> run in the worktree of a work item it exits 2 naming main, creates no counterpart and makes no commit"
+description = "It changes src/flowgraph/tracker/said.py (check_on_main as the first line of push_said, as fgraph release does), tests/tracker/test_push_off_main.py (new, importing tests/tracker/started.py) and docs/reference.md (the refusal in the push section). Found by opus-b0162 on the fake at e5211780f: a push in a worktree created a counterpart, then refused with \"F-0001 is not written here\", and each later push created it again. The check exited 4 on main; 3 of its 5 tests fail at the parent."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_off_main.py"
+expected_output = "a push run in the worktree of S-0001 exits 2 with \"fgraph tracker push runs on main, in CHECKOUT: WORKTREE is on wi/S-0001-first\", opens no tracker, creates nothing and moves no head"
+created = 2026-12-11 20:20:39+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Likely cause, not yet tested: fgraph tracker push run on main writes each external name through the store of main, which refuses the file of a started work item because its Tasks are written in its worktree; the refusal comes after the counterparts are created, so the names are lost and T-1549's keeping of names on a tracker failure does not cover it. The fakes of S-0280 pushed before any start, and the S-0281 run against Azure DevOps pushed before the start too, which is why neither met it. A fix also has to stop the push from creating before it knows each name can be written."

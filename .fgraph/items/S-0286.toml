@@ -1,5 +1,5 @@
 id = "S-0286"
-state = "backlog"
+state = "started"
 title = "Raise the removals and the blocks made in the tracker that reach the record from none to every one, each with who made it and when"
 description = "The moves a tracker can give whole come back; a start and a completion do not, since a start makes a branch and needs Tasks and a completion holds its commit. That limit is the developer's, agreed on 2026-12-11 with the tree of F-0052."
 parent = "F-0052"
@@ -12,6 +12,8 @@ about = [
 ]
 complexity = "high"
 created = 2026-12-11 11:31:51+00:00
+started = 2026-12-11 22:53:39+00:00
+agent = "opus-s0286"
 depends_on = [
     "S-0285",
     "S-0281",

@@ -1,4 +1,4 @@
-"""Until S-0259 lands, a Spike of options is completed with the word given and warns of it.
+"""A Spike of options landed with an answer that is none of its options is refused before its merge.
 
 Run end to end through `run` on the fake git of tests/functional/fake_git.py with the development
 on, a gate and a started Spike of options whose one Task is completed.
@@ -9,16 +9,15 @@ from pathlib import Path
 import pytest
 
 from flowgraph.cli import read_config
-from tests.functional.command import Effects, Outcome, fgraph_on_fake, runs
+from tests.functional.command import Effects, Outcome, fgraph_on_fake
 from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
 LEAF = "Q-0001-which-way"
-WARNING = (
-    "[WARN] not implemented yet: the refusal of an answer that is none of the options of a Spike"
-)
-ANSWERED = ["--decision", "take neither", "--answer", "neither"]
+MESSAGE = ["--message", "feat: land Q-0001"]
+DECISION = ["--decision", "take one file"]
+REFUSAL = 'Q-0001 is completed with one of its options as its answer: "one file", "one table"'
 
 
 def effects(repo: FakeGit) -> Effects:
@@ -44,7 +43,8 @@ def repository(base: Path) -> tuple[FakeGit, Path]:
     config = '[development]\nenabled = true\ngate = "echo gated"\napprover = "agent"\n'
     (path / ".fgraph" / "config.toml").write_text(config, "utf-8")
     repo.commit_all(path, "chore: turn the development on")
-    spike = ["add", "spike", "Which way", "--option", "one", "--option", "two", "--measure", "m"]
+    spike = ["add", "spike", "Which way", "--option", "one file", "--option", "one table"]
+    spike += ["--measure", "m"]
     task = ["add", "task", "a task title", "--parent", "Q-0001"]
     task += ["--output", "changed: work.txt", "--check", "test -f work.txt"]
     worktree = path.parent / f"{path.name}.worktrees" / LEAF
@@ -57,24 +57,23 @@ def repository(base: Path) -> tuple[FakeGit, Path]:
     return repo, path
 
 
-def test_the_land_of_a_spike_of_options_warns_after_its_landed_line(tmp_path: Path) -> None:
-    repo, path = repository(tmp_path)
-    landed = cli(repo, "land", "Q-0001", "--message", "feat: land Q-0001", *ANSWERED, cwd=path)
-    first, *after = landed.out.splitlines()
-    assert (landed.status, first.startswith("landed Q-0001 at "), after) == (0, True, [WARNING])
-
-
-def test_the_complete_of_a_spike_of_options_warns_after_its_completed_line(
+def test_the_land_with_an_answer_that_is_no_option_exits_2_and_leaves_the_spike_open(
     tmp_path: Path,
 ) -> None:
-    """With the development off, where a work item is completed by fgraph complete."""
-    completed = runs(
-        tmp_path,
-        ["add", "spike", "Which way", "--option", "one", "--option", "two", "--measure", "m"],
-        ["add", "task", "a task title", "--parent", "Q-0001", "--output", "changed: work.txt"],
-        ["start", "Q-0001"],
-        ["start", "T-0001"],
-        ["complete", "T-0001", "--commit", "abc1234"],
-        ["complete", "Q-0001", "--commit", "def5678", *ANSWERED],
+    repo, path = repository(tmp_path)
+    refused = cli(repo, "land", "Q-0001", *MESSAGE, *DECISION, "--answer", "maybe", cwd=path)
+    shown = cli(repo, "show", "Q-0001", cwd=path).out
+    last = (refused.out + refused.err).splitlines()[-1].split("error: ")[-1]
+    assert (refused.status, last, "in-progress" in shown) == (2, REFUSAL, True)
+
+
+def test_the_land_with_one_of_its_options_completes_it_with_that_answer(tmp_path: Path) -> None:
+    repo, path = repository(tmp_path)
+    cli(repo, "land", "Q-0001", *MESSAGE, *DECISION, "--answer", "maybe", cwd=path)
+    landed = cli(repo, "land", "Q-0001", *MESSAGE, *DECISION, "--answer", "one file", cwd=path)
+    knowledge = cli(repo, "knowledge", cwd=path).out
+    assert (landed.status, landed.out.startswith("landed Q-0001 at "), "one file" in knowledge) == (
+        0,
+        True,
+        True,
     )
-    assert (completed.status, completed.out) == (0, f"completed Q-0001 at def5678\n{WARNING}\n")

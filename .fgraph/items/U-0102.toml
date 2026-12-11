@@ -1,0 +1,17 @@
+id = "U-0102"
+state = "backlog"
+title = "Keep every command reading an item file of a Then stated in rules, with the key invariants read beside the key rules"
+description = "The interim step of S-0278, on the word of the developer of 2026-12-11 (file), from the draft of sonnet-s0278 at ccc83dd5: a new key in an item file breaks every command until the view reads it (S-0251#3), so the read of invariants lands and is installed before S-0278 writes it. The key written stays rules; the printed lines stay rule N."
+about = [
+    "invariant",
+    "criterion",
+    "form",
+]
+complexity = "low"
+created = 2026-12-11 07:24:20+00:00
+filed_during = "S-0278"
+
+[criterion]
+given = "A record with a Story whose item file holds the key rules, and an item file written by hand that holds the key invariants in its place"
+when = "fgraph show of each is run"
+then = "Both are shown with the same Given, When and one line per text, and the file holding rules is read as before"

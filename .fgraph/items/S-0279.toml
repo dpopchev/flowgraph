@@ -101,13 +101,14 @@ commit = "e025630c31da301f1a9505cb5e0a182b90d62dd2"
 
 [[tasks]]
 id = "T-1542"
-state = "backlog"
+state = "started"
 title = "Add tests/tracker/test_plan_offline.py -> fgraph tracker plan makes no network call and reads no token"
 description = "It changes tests/tracker/test_plan_offline.py alone (new). A guard: its file is a test alone, so fgraph complete cannot show it red; it goes last so it holds the plan of the six earlier Tasks."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_plan_offline.py"
 guard = true
 expected_output = "tests/tracker/test_plan_offline.py runs the plan with socket patched to raise and AZURE_DEVOPS_TOKEN, AZURE_DEVOPS_EXT_PAT and SYSTEM_ACCESSTOKEN unset, and asserts the output is the same"
 created = 2026-12-11 13:46:35+00:00
+started = 2026-12-11 14:26:08+00:00
 
 [[knowledge]]
 kind = "decision"

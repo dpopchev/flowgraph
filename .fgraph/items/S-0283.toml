@@ -75,13 +75,14 @@ commit = "b12e38442485bb3fd14b21835aacf5d6cb835bda"
 
 [[tasks]]
 id = "T-1584"
-state = "backlog"
+state = "started"
 title = "Add tests/functional/test_land_tracker_agent_gate.py -> a gate that fails on the first run opens, approves and completes nothing"
 description = "It changes tests/functional/test_land_tracker_agent_gate.py alone (new). A guard: its file is a test alone. A failing case is a finding for the coordinator, not a change to src."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_agent_gate.py"
 guard = true
 expected_output = "with approver agent and the gate failing, fgraph land S-0001 exits non-zero, the fake is asked for no pull request, approval or completion, the origin holds no branch, main is unmoved and S-0001 in progress; the same where check_completes refuses (a Task not completed)"
 created = 2026-12-11 19:25:17+00:00
+started = 2026-12-11 19:30:38+00:00
 
 [[knowledge]]
 kind = "decision"

@@ -21,12 +21,13 @@ then = "Both Spikes are stated as options, and fgraph show prints their options 
 
 [[tasks]]
 id = "T-1507"
-state = "backlog"
+state = "started"
 title = "Add --option and --measure to fgraph amend -> a Spike of yes or no in Backlog is stated as options"
 description = "It changes src/flowgraph/parser/amend.py (--option and --measure; BESIDE_MEANS gains option and measure), src/flowgraph/parser/stated.py (amendment_given), src/flowgraph/work_item/amend.py (two fields of Amendment), src/flowgraph/work_item/amend_criterion.py (the Spike branch and the PARTS entry of Hypothesis and Comparison), tests/parser/test_amend_spike_options.py (new: the amend to options and the refusals), tests/work_item/test_work_item_hypothesis.py and tests/functional/test_complete_spike.py (the two tests that pin the old refusal of a part of a Spike on a Story: test_a_hypothesis_is_refused_on_a_given_when_then and test_a_spike_refused_exits_with_two_and_names_why[hypothesis-on-a-story]), docs/reference.md (the Spike of options, near lines 3181-3232: the amend to options and its three refusals) and docs/domain-model.md (the amend of a Spike near lines 3313-3352, the Spike rows near 85 and 129). The rule fields stay (S-0278 renames them later). From the draft of sonnet-s0276 at 87aaf8613: the sample failed those two tests alone, 8821 passed; the amend exited 2 on main (unrecognized arguments). The first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/parser/test_amend_spike_options.py tests/work_item/test_work_item_hypothesis.py tests/functional/test_complete_spike.py && uv run pytest -q -p no:cacheprovider tests/parser tests/work_item && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "fgraph amend Q-0001 --option A --option B --measure M on a Spike of yes or no in Backlog exits 0 and fgraph show Q-0001 prints option 1, option 2 and measure 1 as for a Spike added with --option; --measure alone on a Spike of options replaces its measures; refused with exit 2: --option with no measure on a question (\"a comparison takes 1 measure or more, not 0\"), --hypothesis beside --option or --measure (\"--hypothesis is amended alone: not with --option or --measure\"), --measure alone on a Spike of yes or no (\"--measure goes with --option, not --hypothesis\"); a Story or Upkeep given a part of a Spike is refused with \"S-0001 has no hypothesis, options or measures: it states a Given / When / Then\"; --option and --measure are refused beside --means"
 created = 2026-12-11 07:57:23+00:00
+started = 2026-12-11 07:57:47+00:00
 
 [[tasks]]
 id = "T-1508"

@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "S-0285"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on main at b94abade9 with the fake git and tracker: tests/tracker/test_pull_subject.py and test_pull_block_subject.py hold the subjects as fgraph writes them (take kept, \"put back the text ...\", \"remove S-0002 removed in the tracker\", several kinds joined by \"; \", \"block S-0001 tagged blocked in the tracker\" and \"unblock S-0001, its tag taken off in the tracker\" on the wi/ branch), and the pull tests of S-0285 and S-0286 still pass: 42 passed. make check passed at the landing (9545 passed). Not run against Azure DevOps: the subject is written by git alone. Two cases left open: U-0112#2."
+on = 2026-12-11 23:41:37+00:00
+
 [criterion]
 given = "a pushed record whose counterpart's title was edited in the tracker, under tracker.resolution-text record"
 when = "fgraph tracker pull"

@@ -21,10 +21,12 @@ then = "the lines name fgraph amend T-nnnn --guard (and the tool amend with guar
 
 [[tasks]]
 id = "T-1602"
-state = "started"
+state = "completed"
 title = "Rewrite the lines of docs/domain-model.md on making a written Task a guard -> they name fgraph amend T-nnnn --guard and the tool amend with guard"
 description = "It changes docs/domain-model.md alone, the paragraph near lines 164-171. Seen by drafter sonnet-s0288 at ec09a17ff."
 check = "bash -c '! grep -q \"no way yet to make a written Task a guard\" docs/domain-model.md && grep -q -e \"amend T-nnnn --guard\" docs/domain-model.md'"
 expected_output = "docs/domain-model.md near lines 164-171 says a Task in Backlog is made a guard with fgraph amend T-nnnn --guard (B-0156) or the tool amend with guard true (S-0288), its check needed; no line says there is no way yet"
 created = 2026-12-11 21:36:22+00:00
 started = 2026-12-11 21:36:45+00:00
+completed = 2026-12-11 21:37:05+00:00
+commit = "8614b5edb89ea756c20302d0c50bc27851eb2ad7"

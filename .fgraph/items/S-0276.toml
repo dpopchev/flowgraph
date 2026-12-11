@@ -1,5 +1,5 @@
 id = "S-0276"
-state = "started"
+state = "completed"
 title = "Raise the ways a Spike is stated as options from fgraph add spike alone to fgraph amend and the tools add_spike and amend of fgraph mcp too"
 description = "From F-0049#9, filed on the word of the developer of 2026-12-11 (close): S-0274 and S-0259 gave the options to fgraph add spike alone; amend --hypothesis turns a Spike of options back into a question. The compact tools array ceiling 18697 of tests/mcp/tools/test_listed_size.py is never raised (18464 after S-0275). The meaning of the term spike still says yes or no: amend it with this Story. Its Tasks are drafted by the drafter."
 about = [
@@ -11,7 +11,9 @@ about = [
 complexity = "medium"
 created = 2026-12-11 06:53:23+00:00
 started = 2026-12-11 07:57:31+00:00
+completed = 2026-12-11 08:12:30+00:00
 agent = "sonnet-s0276"
+commit = "c1163b49a"
 filed_during = "S-0259"
 
 [criterion]

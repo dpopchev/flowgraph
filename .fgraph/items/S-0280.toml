@@ -28,3 +28,14 @@ invariants = [
     "A second run sends no write to the tracker and changes no file.",
     "A token that is missing or refused exits 2 naming where it is read, changes no item file, and its value is never printed nor written.",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "S-0280 is fgraph tracker push, worked as ten Tasks from the draft of opus-s0280 on 8c454f885: the push over an injected port against a fake, a refactoring of src/flowgraph/work_item/model.py for room, external_name kept in the files of a work item and of a Feature (fgraph show prints it on its own line, external name AB#7), the names written in one commit, a second run sending nothing, a push that fails midway keeping and committing the names it got so no counterpart is made twice, the keys tracker.organization and tracker.project, the key tracker.token-file (held from config_set of fgraph mcp; the token read from that file alone), and the Azure DevOps adapter over urllib, REST api 7.1. A push creates a counterpart only for an item with no external name (bringing one in step is S-0281's); an unset organization, project, area or iteration refuses the push with exit 2 naming its key; an unset tag sends none; area and iteration paths take the backslash form of Azure DevOps. The terms token and organization are added; the project of Azure DevOps takes no term. Not taken: a token from an environment variable, a refusal of a token file inside the repository. Decided by the developer on 2026-12-11 (go)."
+noted = 2026-12-11 15:08:01+00:00
+about = [
+    "tracker",
+    "external-name",
+    "token",
+    "organization",
+]

@@ -18,6 +18,15 @@ given = "ExternalName, make_external_name and ExternalNameError in src/flowgraph
 when = "fgraph tracker push, then fgraph show ID of an item it named"
 then = "the same external name is printed as before, while the states of a work item and of a Feature and the tracker port hold the one ExternalName type of src/flowgraph/work_item/external_name.py, which work_item, feature, item and tracker all import without two subpackages importing each other, and src/flowgraph/item/external.py is gone"
 
+[[tasks]]
+id = "T-1629"
+state = "backlog"
+title = "Move ExternalName and make_external_name to src/flowgraph/work_item/external_name.py -> one type, item/external.py gone"
+description = "It changes src/flowgraph/work_item/external_name.py (new, moved from src/flowgraph/item/external.py), src/flowgraph/item/external.py (removed), src/flowgraph/tracker/port.py (the import), src/flowgraph/tracker/port_text.py (the import), tests/work_item/test_work_item_external.py (its import) and tests/work_item/test_external_name_home.py (new, docstrings under 100 characters). From the draft of haiku-u0107 at 14985f5ff: the check exited 2 on main; full suite under the sample passed."
+check = "uv run pytest -q -p no:cacheprovider tests/work_item/test_external_name_home.py tests/test_subpackage_imports.py"
+expected_output = "src/flowgraph/work_item/external_name.py holds ExternalName, ExternalNameError and make_external_name; src/flowgraph/item/external.py no longer exists; port.py and port_text.py import from the new module; the port's ExternalName is the work_item one; a blank name raises ExternalNameError"
+created = 2026-12-11 22:57:19+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "The one ExternalName type lives in src/flowgraph/work_item/external_name.py, with make_external_name, ExternalNameError and held_external_name; src/flowgraph/item/external.py is removed. Why: item, feature and tracker already import work_item, and work_item imports none of them, so a module there that imports nothing of flowgraph adds no pair of subpackages importing each other. The pattern \\S of the held files stays the check at the edge; a held name is wrapped by make_external_name after parse. Not taken: a top-level src/flowgraph/external_name.py beside cli.py; checking the names tracker code builds itself, which is no part of this step. U-0107 starts after S-0286, both changing src/flowgraph/tracker/__init__.py. The Given was amended: port.py already imported the type and defined none (drafter haiku-u0107). Decided by the coordinator on 2026-12-12 under F-0052#3."

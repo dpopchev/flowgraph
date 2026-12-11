@@ -1,5 +1,5 @@
 id = "Q-0015"
-state = "started"
+state = "completed"
 title = "Decide whether catch-up is a term of the record"
 description = "Proposed by lane opus-s0282 in the hand-back of S-0282.\nfalsified by: the word used for another move, or an existing term (landing, pull-request) already meaning it.\nbudget: one read of the code and docs, 15 minutes."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-11 18:21:29+00:00
 started = 2026-12-11 21:17:26+00:00
+completed = 2026-12-11 21:21:47+00:00
 agent = "haiku-q0015"
+commit = "a8e679b64"
 depends_on = [
     "S-0282",
 ]
@@ -17,6 +19,8 @@ filed_during = "S-0282"
 
 [criterion]
 hypothesis = "If catch-up means main fetched from the remote it tracks and fast-forwarded there once the tracker answers the pull request merged, then the code and the docs of S-0282 (src/flowgraph/development/pull_git.py, docs/reference.md) use the word for that one move alone and no existing term covers it."
+decision = "catch-up is a term of the record, part-of landing: the fetch of main from the remote it tracks and its fast-forward to it; it names that one move in every use (src/flowgraph/development/pull_git.py:22, src/flowgraph/command/land_pull.py:149 and 153, docs/domain-model.md:4563) and neither landing nor pull-request means it. When it runs (once the tracker answers the pull request merged) is a rule of the landing, not part of its meaning. Read by lane haiku-q0015 on 2026-12-11; decided by the coordinator under F-0052#3."
+answer = "yes"
 
 [[tasks]]
 id = "T-1578"
@@ -29,6 +33,12 @@ created = 2026-12-11 18:21:38+00:00
 started = 2026-12-11 21:18:03+00:00
 completed = 2026-12-11 21:18:20+00:00
 commit = "34239d03e"
+
+[[knowledge]]
+kind = "decision"
+text = "catch-up is a term of the record, part-of landing: the fetch of main from the remote it tracks and its fast-forward to it; it names that one move in every use (src/flowgraph/development/pull_git.py:22, src/flowgraph/command/land_pull.py:149 and 153, docs/domain-model.md:4563) and neither landing nor pull-request means it. When it runs (once the tracker answers the pull request merged) is a rule of the landing, not part of its meaning. Read by lane haiku-q0015 on 2026-12-11; decided by the coordinator under F-0052#3. (answer yes)"
+noted = 2026-12-11 21:21:47+00:00
+mark = "standing"
 
 [[progress]]
 text = "Proposed answer: yes. Catch-up is a term of the record, part of landing, because the word names one move in every use found -- main fetched from the remote it tracks and fast-forwarded to it, once the tracker answers the pull request merged -- and neither landing nor pull-request covers that fetch and fast-forward.\nUses found:\n- src/flowgraph/development/pull_git.py:22 -- def catch_up(work_tree, branch): fetch the branch the branch tracks, then merge --ff-only FETCH_HEAD; the one move alone.\n- src/flowgraph/command/land_pull.py:149 -- docstring of merged_at: \"when git refuses the catch up\" -- the same move.\n- src/flowgraph/command/land_pull.py:153 -- work_tree.landing.catch_up(MAIN) in the Completed case of merged_at; the tracker's answer \"merged\" is the trigger here, not part of the move.\n- docs/domain-model.md:4563 -- \"a pull request the tracker answers merged has main fetched and fast-forwarded to its remote (catch_up, src/flowgraph/development/pull_git.py)\"; the same move, named as catch_up.\n- docs/reference.md -- no use of catch-up, catch_up or \"catches up\" (the file holds no match).\nExisting terms: landing (means the merge of a work item branch into main by fgraph land) and pull-request (means the request to merge into main on the host) do not mean the fetch and fast-forward of main.\nProposed meaning if yes: catch-up -- the fetch of main from the remote it tracks and its fast-forward to that remote, which a landing runs once the tracker answers its pull request merged; part-of landing."

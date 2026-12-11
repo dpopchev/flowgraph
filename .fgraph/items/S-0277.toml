@@ -79,16 +79,13 @@ commit = "19824d9ad891c8c1ccb82eb827c41d7b3653096b"
 
 [[tasks]]
 id = "T-1498"
-state = "blocked"
+state = "started"
 title = "Print the days of brief in the zone of the configuration and delete utc_day -> brief says 2026-01-02 EET under time.zone = Europe/Sofia and no utc_day is left"
 description = "Red first: a Sofia case in tests/brief/test_text.py and remove the last mark (7), see them fail, then change the renderer. Files changed: src/flowgraph/brief/text.py, src/flowgraph/brief/read.py (brief_output), src/flowgraph/parser/views.py (brief case), src/flowgraph/knowledge/day.py (delete utc_day), src/flowgraph/knowledge/__init__.py (its export), tests/knowledge/test_knowledge_day.py (delete; its two cases are held by tests/knowledge/test_knowledge_zoned_day.py, add them there if missing), tests/knowledge/test_knowledge_zoned_day.py, tests/brief/test_text.py, tests/functional/test_time_zone.py (remove the last mark and the XFAIL definition). If grep -rn utc_day src still finds an import in a file this list does not name, block the Task waiting on coordinator and name it. Out of bounds: docs/, README.md."
 check = "grep -c '^@XFAIL' tests/functional/test_time_zone.py | grep -qx 0 && ! grep -rq utc_day src tests && uv run pytest tests -q -p no:cacheprovider && make lines && uv run pyright"
 expected_output = "brief_text (the knowledge lines and 'superseded by ... on DAY') takes zone: tzinfo = UTC and prints zoned_day; the brief case of src/flowgraph/parser/views.py passes config.time.zone; utc_day is gone from src and tests; no @XFAIL line and no XFAIL definition is left in tests/functional/test_time_zone.py; the whole suite is green"
 created = 2026-12-11 07:24:28+00:00
 started = 2026-12-11 08:28:42+00:00
-since = 2026-12-11 08:29:31+00:00
-reason = "The check has ! grep -rq utc_day src tests, and tests/functional/test_dates_utc.py (not named by T-1498) still holds the text utc_day in the name of its test at line 32, test_show_lists_the_utc_day_of_a_note_made_at_another_offset. Renaming it to test_show_lists_the_day_in_utc_of_a_note_made_at_another_offset makes the check pass; no other file holds the word. All else of T-1498 is done and green in the worktree, uncommitted: brief_text and brief_output take zone, utc_day and tests/knowledge/test_knowledge_day.py are gone, the last @XFAIL and the XFAIL definition are gone, and a Sofia case is in tests/brief/test_text.py. Please add tests/functional/test_dates_utc.py to T-1498 (rename only), or say how to proceed."
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1499"

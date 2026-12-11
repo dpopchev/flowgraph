@@ -15,10 +15,13 @@ then = "it passes, and the name of that test says the keys it reads, with no cou
 
 [[tasks]]
 id = "T-1514"
-state = "backlog"
+state = "completed"
 title = "Rename the test of the last lines of fgraph config show -> named for the keys it reads, with no count"
 description = "A guard: it changes tests/functional/test_status_configured.py alone, the def line near line 102 of class TestConfigShow, whose body asserts the last six lines of config show (status.backlog, status.in-progress, status.completed, status.removed, watch.buckets, time.zone). The name carries no count, so a later key does not stale it again (the Then of U-0103: no count the listing no longer holds). No other file names the test. From the draft of haiku-u0103 at 25f5c0b87: the new name exits 4 on main (not found), the full suite passed after (8871)."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider \"tests/functional/test_status_configured.py::TestConfigShow::test_config_show_lists_the_status_watch_and_time_keys\" && uv run ruff check tests/functional/test_status_configured.py'"
 guard = true
 expected_output = "The method test_config_show_lists_the_status_watch_and_time_keys of class TestConfigShow in tests/functional/test_status_configured.py is collected and passes; no method named test_config_show_lists_the_five_keys remains; its body is unchanged"
 created = 2026-12-11 11:06:28+00:00
+started = 2026-12-11 11:06:46+00:00
+completed = 2026-12-11 11:08:30+00:00
+commit = "51cc456e763e98b86ed57a88b8282d14a95e7c5c"

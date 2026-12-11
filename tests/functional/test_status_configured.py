@@ -99,7 +99,7 @@ def from_heading(out: str, heading: str, to: str | None = None) -> list[str]:
 
 
 class TestConfigShow:
-    def test_config_show_lists_the_five_keys(self, tmp_path: Path) -> None:
+    def test_config_show_lists_the_status_watch_and_time_keys(self, tmp_path: Path) -> None:
         shown = after(tmp_path, [], None, ["config", "show"])
         assert shown.out.splitlines()[-6:] == [
             "status.backlog = 1",

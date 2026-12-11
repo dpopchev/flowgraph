@@ -10,6 +10,7 @@ complexity = "low"
 created = 2026-12-11 15:35:52+00:00
 depends_on = [
     "S-0286",
+    "S-0290",
 ]
 filed_during = "S-0280"
 

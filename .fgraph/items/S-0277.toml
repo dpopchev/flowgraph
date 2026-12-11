@@ -145,3 +145,9 @@ mark = "open"
 kind = "deviation"
 text = "On the word of the developer of 2026-12-11 (widen): T-1497 also changes src/flowgraph/across/term_item.py -- term_head(name, store, zone=UTC), passed on to _head_text, which T-1496 already zones -- so that fgraph about TERM prints its added day in the zone, as the Then of S-0277 says of every time printed in text; and it names tests/knowledge/test_knowledge_text.py as a new file, since the path it named did not exist. The check and the scope of S-0277 are unchanged."
 noted = 2026-12-11 08:21:09+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The commit of a Task is refused while files of a later Task of the same work item sit uncommitted in the worktree, so lane sonnet-s0277 set the T-1498 changes aside in a patch file to commit T-1512, then applied them again (2026-12-11). Also seen: the first commit of T-1498 failed its check and passed later in the same tree; the cause is not confirmed, and a likely one is a stale __pycache__ file of the deleted tests/knowledge/test_knowledge_day.py, which grep -rq utc_day tests reads as a match. For the developer to settle at the close: file each as a work item or keep it."
+noted = 2026-12-11 08:39:38+00:00
+mark = "open"

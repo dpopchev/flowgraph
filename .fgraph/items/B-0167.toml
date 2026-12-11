@@ -1,0 +1,17 @@
+id = "B-0167"
+state = "backlog"
+title = "Cut the counterparts a push creates before git refuses its commit, which the next push creates again, from every one to none"
+description = "Seen by runner haiku-b0166 on 2026-12-12: the refused push created AB#3941 and AB#3942 before its commit (both set to Removed after). The second push was not run; it follows from the names not being kept (B-0166, B-0165#1). The same shape may hold for a pull that writes to the tracker under resolution record."
+about = [
+    "tracker",
+    "counterpart",
+]
+complexity = "low"
+created = 2026-12-11 23:22:38+00:00
+filed_during = "B-0166"
+
+[criterion]
+observed = "fgraph tracker push with git having no identity creates each counterpart in the tracker, then exits 2 with \"fgraph: error: git has no identity to commit with: set user.name and user.email\"; the external names are not kept (the item files and .fgraph/tracker-last.toml are put back), so the next push, with an identity, creates every counterpart a second time."
+expected = "a push that cannot commit is refused before its first create, with the same no-identity line, and creates nothing in the tracker."
+steps = "In an empty throwaway repository with no git identity in its environment nor config: fgraph init; set the tracker keys (tracker.name azure-devops, organization, project, area, iteration, the type and state keys, tracker.token-file to a token accepted by a test project) and fgraph add feature with one story under it, each command with GIT_AUTHOR_* and GIT_COMMITTER_* set; fgraph tracker push with no identity variables (exit 2); query the tracker for the titles of the record (one counterpart each exists); fgraph tracker push with the identity variables set; query again (two counterparts each)."
+seen_on = "0.55.0 at d916119c4"

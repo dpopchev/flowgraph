@@ -20,12 +20,13 @@ seen_on = "fgraph 0.55.0 (main at 3894559c2)"
 
 [[tasks]]
 id = "T-1586"
-state = "backlog"
+state = "started"
 title = "Write System.Tags with op replace when the counterpart holds tags in src/flowgraph/tracker/azure_step.py -> an unblock leaves the counterpart without the blocked tag"
 description = "It changes src/flowgraph/tracker/azure_step.py and tests/tracker/test_azure_step.py (the existing tag cases assert op add today and change to replace where the item holds tags; a new case for an untagged item). Cause in B-0161#2: Azure DevOps merges tags on op add. op add kept for an item with no tags, since op replace on an absent field is untested. From the draft of sonnet-b0161 at 5b81032ac and its probe."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_step.py"
 expected_output = "stepped_by sends the System.Tags op as replace when the GET answered tags, and as add when it answered none, with the full wanted tag string; with a faked GET \"blocked; story\" and an unblock step, the PATCH carries op replace and value \"story\"; a block on an item with no tags still sends op add"
 created = 2026-12-11 20:07:49+00:00
+started = 2026-12-11 20:08:13+00:00
 
 [[knowledge]]
 kind = "finding"

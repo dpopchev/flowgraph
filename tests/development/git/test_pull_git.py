@@ -11,7 +11,7 @@ import pytest
 
 from flowgraph.development.commit import open_git
 from flowgraph.development.git import GitError
-from flowgraph.development.pull_git import push_beside
+from flowgraph.development.pull_git import catch_up, push_beside
 
 pytestmark = pytest.mark.edge
 
@@ -126,3 +126,50 @@ def test_the_work_tree_of_open_git_publishes_through_the_push_beside(tracking: P
     work_tree = open_git(tracking)
     published = None if work_tree is None else work_tree.landing.publish(BRANCH, "main")
     assert published == "origin"
+
+
+def merged_on_origin(tmp_path: Path, origin: Path) -> str:
+    """A commit on main of the origin made from a clone of its own, as a host merges; its sha."""
+    other = tmp_path / "other"
+    git(tmp_path, "clone", "--quiet", str(origin), str(other))
+    commit(other, "merged.txt")
+    git(other, "push", "--quiet", "origin", "main")
+    return git(other, "rev-parse", "HEAD")
+
+
+def test_a_catch_up_moves_main_to_the_commit_of_the_origin(
+    tracking: Path, origin: Path, tmp_path: Path
+) -> None:
+    merged = merged_on_origin(tmp_path, origin)
+    catch_up(tracking, "main")
+    assert git(tracking, "rev-parse", "HEAD") == merged
+
+
+def test_a_catch_up_answers_the_short_sha_main_is_then_on(
+    tracking: Path, origin: Path, tmp_path: Path
+) -> None:
+    merged_on_origin(tmp_path, origin)
+    assert catch_up(tracking, "main") == git(tracking, "rev-parse", "--short", "HEAD")
+
+
+def test_a_catch_up_of_a_main_that_tracks_no_branch_raises_naming_it(checkout: Path) -> None:
+    with pytest.raises(GitError, match=r"^main tracks no branch of a remote to push to$"):
+        catch_up(checkout, "main")
+
+
+def test_a_catch_up_of_a_main_ahead_of_the_origin_raises_naming_the_command(
+    tracking: Path, origin: Path, tmp_path: Path
+) -> None:
+    merged_on_origin(tmp_path, origin)
+    commit(tracking, "ahead.txt")
+    with pytest.raises(GitError, match=r"^git merge "):
+        catch_up(tracking, "main")
+
+
+def test_the_work_tree_of_open_git_catches_up_through_catch_up(
+    tracking: Path, origin: Path, tmp_path: Path
+) -> None:
+    merged = merged_on_origin(tmp_path, origin)
+    work_tree = open_git(tracking)
+    caught = None if work_tree is None else work_tree.landing.catch_up("main")
+    assert caught == merged[: len(str(caught))]

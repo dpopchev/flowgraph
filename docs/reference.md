@@ -3169,7 +3169,8 @@ With `merge = "pull-request"` the landing is left to a pull request on the
 host of the remote. The first run checks the merge as any way does -- the
 Tasks completed, the gate -- drops it, pushes the branch to the remote `main`
 tracks and names the command that opens its pull request: nothing is merged,
-written or removed. fgraph opens no pull request and fetches nothing. Once
+written or removed. With no tracker named, fgraph opens no pull request and
+fetches nothing. Once
 the pull request is merged and `main` pulled, the same command completes the
 Story at the commit `main` is on and removes the worktree and the branch:
 
@@ -3182,6 +3183,54 @@ fgraph land S-0001
 git pull --ff-only origin main
 fgraph land S-0001
 # landed S-0001 at 3e9ae5c
+# run: a Story is added -> fgraph status lists it under Backlog
+```
+
+With the tracker named (`[tracker] name = "azure-devops"`) and the work item
+pushed to it, the first run opens the pull request in the repository of Azure
+DevOps the remote of `main` is (its url read from git), from the branch to
+`main`, titled with the id and the title of the work item and linked to its
+counterpart. It is never set to complete itself, nor to move the counterpart
+at its merge, since fgraph moves it. The counterpart, the token and the
+repository are read before the branch is pushed, so a refusal of any of them
+pushes nothing:
+
+```sh
+fgraph land S-0001
+# pushed wi/S-0001-raise-the-stories-fgraph to origin
+# opened its pull request: https://dev.azure.com/org/Proj/_git/project/pullrequest/1
+# S-0001 is not completed: it waits for the merge of its pull request -- run fgraph land S-0001 again once it is merged
+```
+
+Each run reads the latest pull request of the branch first, before anything
+is merged. Run again while it is open, the landing opens no second one, holds
+no merge, pushes nothing and exits 0 with the work item in progress:
+
+```sh
+fgraph land S-0001
+# its pull request https://dev.azure.com/org/Proj/_git/project/pullrequest/1 is open: S-0001 waits for its merge
+```
+
+A pull request abandoned in the tracker is never replaced by a new one: the
+landing exits 2 naming it, with nothing merged, pushed or written, and the
+work item stays in progress until it is reactivated there:
+
+```sh
+fgraph land S-0001
+# fgraph: error: S-0001 cannot land: its pull request https://dev.azure.com/org/Proj/_git/project/pullrequest/1 is abandoned -- reactivate it and run fgraph land S-0001 again
+```
+
+Run once the pull request is merged in the tracker, the landing fetches
+`main` from the remote it tracks and fast-forwards it there, checks the work
+item completes, then completes it at the short sha of the merge commit of the
+pull request, removes the worktree and the branch, and steps the counterpart to
+the completed state. No gate runs then, since the merge is made. A `main` that
+holds a commit its remote lacks is refused by git's own words, and one that,
+caught up, does not hold the merge commit exits 2 naming it:
+
+```sh
+fgraph land S-0001
+# landed S-0001 at 5d1c0b2
 # run: a Story is added -> fgraph status lists it under Backlog
 ```
 
@@ -3221,6 +3270,12 @@ fgraph land S-0001 --message "feat: land the first Story" --approved
 # landed S-0001 at 3e9ae5c
 # run: a Story is added -> fgraph status lists it under Backlog
 ```
+
+Under `[development] merge = "pull-request"` with the tracker named
+(`[tracker] name`), the merge of the pull request in the tracker is the approval
+of the developer: the landing is not held and takes no `--approved`, since it
+opens the pull request and completes the work item only once it is merged.
+Every other combination under `approver = "developer"` is held as above.
 
 Every other rule of a landing holds for each way: what it refuses, that
 nothing is merged then, and the commit of the record after it.

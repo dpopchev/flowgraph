@@ -4552,9 +4552,20 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   is taken up as any landing: it completes the work item at the commit
   `main` is on, commits the record on `main`, removes the worktree and
   deletes the branch as an unmerged one, since the host may rebase or squash
-  it. fgraph fetches nothing. A `main` that tracks no branch of a remote is
+  it. With no tracker named, fgraph fetches nothing; with one, a pull request
+  the tracker answers merged has `main` fetched and fast-forwarded to its
+  remote (`catch_up`, `src/flowgraph/development/pull_git.py`), and the work
+  item completed at the short sha of its merge commit, refused when `main`
+  does not hold it. A `main` that tracks no branch of a remote is
   refused by git's own words with `-- <branch> is not pushed, <id> is not
-  landed`.
+  landed`. With the tracker named and `fgraph land` given its port
+  (`src/flowgraph/command/land_pull.py`), the first run reads the external
+  name of the work item, refused with `fgraph tracker push` named when it has
+  none, opens the tracker, reads the repository from the url of the remote
+  `main` tracks (`src/flowgraph/tracker/repository.py`), then pushes the branch
+  and opens one pull request through `Port.open_pull_request`, linked to the
+  counterpart; it says `opened its pull request: <url>` and that the work item
+  waits for its merge, and exits 0 with the work item in progress.
 - The gate of the record, when `[development] gate` names one, is a step of
   every way, run on the merge held once the work item is checked to
   complete: before the commit of a `merge-commit` or a `squash`, and before

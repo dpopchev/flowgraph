@@ -31,94 +31,124 @@ invariants = [
 
 [[tasks]]
 id = "T-1568"
-state = "backlog"
+state = "completed"
 title = "Let a landing through a pull request with a tracker set go on without --approved -> check_approved passes it under approver developer"
 description = "It changes src/flowgraph/development/approval.py, tests/development/approval/test_approval_pull_request.py (new) and docs/reference.md (the approval paragraph that shows the HELD line). Per the standing decision of S-0282 (merge approves). From the draft of opus-s0282 at c04dc2fc6: the check exited 4 on main; reproduced that fgraph land under approver developer and pull-request exits 2 with the HELD line."
 check = "uv run pytest -q -p no:cacheprovider tests/development/approval/test_approval_pull_request.py"
 expected_output = "under development.merge = pull-request with tracker.name set, check_approved returns; every other combination under development.approver = developer keeps the HELD refusal"
 created = 2026-12-11 18:03:00+00:00
+started = 2026-12-11 18:03:51+00:00
+completed = 2026-12-11 18:04:22+00:00
+commit = "362d32163b55a19497e54275a19b57041732c56e"
 
 [[tasks]]
 id = "T-1569"
-state = "backlog"
+state = "completed"
 title = "Move the land case out of src/flowgraph/parser/command.py -> command.py at 246 lines or fewer, the landing unchanged"
 description = "It changes src/flowgraph/parser/command.py (249 lines) and src/flowgraph/parser/land.py (new). A refactoring under green. From the draft of opus-s0282: the check exited 1 on main and passed on the sample; make test 9133 passed."
 check = "bash -c 'test \"$(wc -l < src/flowgraph/parser/command.py)\" -le 246 && test -f src/flowgraph/parser/land.py && uv run pytest -q -p no:cacheprovider tests/command/test_land.py tests/functional/test_land_pull_request.py'"
 expected_output = "src/flowgraph/parser/land.py holds land_said(args, store, now, record, open_git, config, run_gate, cwd), calling decision_given then land_item; the case land of command_said calls it and passes the result to followed"
 created = 2026-12-11 18:03:01+00:00
+started = 2026-12-11 18:04:27+00:00
+completed = 2026-12-11 18:05:05+00:00
+commit = "57a3ea7d1faa678dd3344408e1b5e5dcf4c4f9fd"
 
 [[tasks]]
 id = "T-1570"
-state = "backlog"
+state = "completed"
 title = "Move the checks and the tag of a landing out of src/flowgraph/command/land.py -> land.py at 185 lines or fewer, the landing unchanged"
 description = "It changes src/flowgraph/command/land.py (250 lines) and src/flowgraph/command/land_checks.py (new). A refactoring under green. From the draft of opus-s0282: the check exited 1 on main and passed on the sample."
 check = "bash -c 'test \"$(wc -l < src/flowgraph/command/land.py)\" -le 185 && test -f src/flowgraph/command/land_checks.py && uv run pytest -q -p no:cacheprovider tests/command/test_land.py tests/command/test_land_tag.py tests/development/land'"
 expected_output = "src/flowgraph/command/land_checks.py holds UNMERGED, Landing, branch_to_land, completed_feature, check_completes, tag_at_merge, check_lands and without_branch, public, imported by src/flowgraph/command/land.py"
 created = 2026-12-11 18:03:02+00:00
+started = 2026-12-11 18:05:06+00:00
+completed = 2026-12-11 18:05:48+00:00
+commit = "b5d86827b5789b280eeb896795a1be598a3db42b"
 
 [[tasks]]
 id = "T-1571"
-state = "backlog"
+state = "completed"
 title = "Open the pull request of a landing through the tracker port -> fgraph land under a tracker opens one, prints its url, says it waits, and leaves the work item in progress"
 description = "It changes src/flowgraph/tracker/port.py (PullRequestAsked, Active, OpenPullRequest, Port.open_pull_request defaulting to a refusal), src/flowgraph/tracker/repository.py (new: repository_of(url) for the https dev.azure.com form; any other url a TrackerError naming the url with its user part cut), src/flowgraph/development/steps.py (LandingSteps.remote_url defaulting to _lands_nothing), src/flowgraph/command/land_pull.py (new), src/flowgraph/command/land.py (keyword open_tracker defaulting to none), src/flowgraph/parser/land.py, src/flowgraph/parser/command.py, tests/functional/fake_git.py (Origin.url and a remote_url step), tests/tracker/pushed.py (the fake keeps each pull request asked), tests/functional/test_land_tracker_open.py (new), tests/tracker/test_repository.py (new), docs/reference.md (the pull-request landing paragraph) and docs/domain-model.md (the pull-request bullet). Without a tracker the gh pr create lines stay as today. From the draft of opus-s0282: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_open.py tests/tracker/test_repository.py"
 expected_output = "in a record pushed to the fake tracker with merge pull-request, fgraph land S-0001 holds, checks and drops the merge, publishes the branch, asks the fake once to open a pull request (repository from the origin url, source the wi/ branch, target main, title ID and title, the external name linked), prints \"pushed BRANCH to origin\", \"opened its pull request: URL\" and \"S-0001 is not completed: it waits for the merge of its pull request -- run fgraph land S-0001 again once it is merged\", exits 0, S-0001 in progress; the tracker is opened, the counterpart and the repository read before the branch is published"
 created = 2026-12-11 18:03:03+00:00
+started = 2026-12-11 18:07:31+00:00
+completed = 2026-12-11 18:10:46+00:00
+commit = "1c9b828891ba24de5e7ceb11fcd5555b05cc97c4"
 
 [[tasks]]
 id = "T-1572"
-state = "backlog"
+state = "completed"
 title = "Read the pull request of the branch before opening one -> a rerun while it is open opens none and says it waits"
 description = "It changes src/flowgraph/tracker/port.py (FindPullRequest, the PullRequest sum, the Port field), src/flowgraph/command/land_pull.py, src/flowgraph/command/land.py (the read before check_holds_main and merged_by), tests/tracker/pushed.py, tests/functional/test_land_tracker_rerun.py (new) and docs/reference.md. From the draft of opus-s0282: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_rerun.py"
 expected_output = "Port.find_pull_request(repository, branch) returns the latest pull request or none; a second fgraph land S-0001 exits 0 with the fake still holding one pull request, prints \"its pull request URL is open: S-0001 waits for its merge\", holds no merge, pushes nothing, S-0001 in progress"
 created = 2026-12-11 18:03:04+00:00
+started = 2026-12-11 18:10:47+00:00
+completed = 2026-12-11 18:12:54+00:00
+commit = "afe06c86f9e7148f858c277891367f3ee9a8b371"
 
 [[tasks]]
 id = "T-1573"
-state = "backlog"
+state = "completed"
 title = "Complete a landing whose pull request is merged at its merge commit -> main caught up from its remote, the work item completed there, its counterpart stepped to completed"
 description = "It changes src/flowgraph/tracker/port.py (Completed), src/flowgraph/development/steps.py (LandingSteps.catch_up), src/flowgraph/development/pull_git.py (catch_up: git fetch of the upstream, then git merge --ff-only, returning the short sha), src/flowgraph/development/work_tree.py (wiring), src/flowgraph/command/land_pull.py, src/flowgraph/command/land.py (the sha completed is the short sha of the merge commit, refused when main does not hold it), tests/functional/fake_git.py (catch_up), tests/tracker/pushed.py, tests/functional/test_land_tracker_merged.py (new), tests/development/git/test_pull_git.py (an edge case of catch_up against a bare origin), docs/reference.md and docs/domain-model.md (both say fgraph fetches nothing). From the draft of opus-s0282: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_merged.py tests/development/git/test_pull_git.py"
 expected_output = "with the fake's pull request completed at the sha origin.merge_on_origin returns, fgraph land S-0001 fast-forwards main to the origin, prints \"landed S-0001 at SHORT\" and the run line, completes S-0001 at that sha, removes the branch and the worktree, and the fake holds one step of the counterpart at Done"
 created = 2026-12-11 18:03:04+00:00
+started = 2026-12-11 18:12:55+00:00
+completed = 2026-12-11 18:15:25+00:00
+commit = "a7646d205a82b73fb6b50c9ab5c14526e6f0e920"
 
 [[tasks]]
 id = "T-1574"
-state = "backlog"
+state = "completed"
 title = "Refuse the landing of an abandoned pull request -> exit 2 naming it, the work item in progress"
 description = "It changes src/flowgraph/tracker/port.py (Abandoned), src/flowgraph/command/land_pull.py, tests/tracker/pushed.py, tests/functional/test_land_tracker_abandoned.py (new) and docs/reference.md (the refusal line). From the draft of opus-s0282: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_abandoned.py"
 expected_output = "with the fake's pull request abandoned, fgraph land S-0001 exits 2 with \"fgraph: error: S-0001 cannot land: its pull request URL is abandoned -- reactivate it and run fgraph land S-0001 again\"; nothing merged, pushed or written; S-0001 in progress"
 created = 2026-12-11 18:03:05+00:00
+started = 2026-12-11 18:15:26+00:00
+completed = 2026-12-11 18:16:32+00:00
+commit = "41ef3a820c268db568bfe508ccde2610e8c5589f"
 
 [[tasks]]
 id = "T-1575"
-state = "backlog"
+state = "completed"
 title = "Add the pull request calls to the Azure DevOps adapter -> open_azure creates and finds a pull request over REST api 7.1"
 description = "It changes src/flowgraph/tracker/azure_pull.py (new), src/flowgraph/tracker/azure.py (AzureRequest gains a JSON document body with a default, beside the JSON-patch one), src/flowgraph/tracker/azure_send.py (Content-Type application/json for a document; open_azure wiring) and tests/tracker/test_azure_pull.py (new, a faked send). Reference: board 1 at c43daacd of ~/.claude, skills/board/scripts/boardlib/, read with git show. From the draft of opus-s0282: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_pull.py"
 expected_output = "src/flowgraph/tracker/azure_pull.py builds the POST of a pull request (sourceRefName, targetRefName, title, description, workItemRefs, completionOptions.transitionWorkItems false, no autoCompleteSetBy) and the GET by source and target branch with status all, taking the highest pullRequestId as active, completed (with lastMergeCommit.commitId) or abandoned; the url is HOST/org/project/_git/repo/pullrequest/id; 401, 203 or an answer that is no JSON raises TokenRefusedError; open_azure puts both on the Port"
 created = 2026-12-11 18:03:06+00:00
+started = 2026-12-11 18:16:39+00:00
+completed = 2026-12-11 18:18:01+00:00
+commit = "4bd691c448a96aabef595c50c25b172bd4adf828"
 
 [[tasks]]
 id = "T-1576"
-state = "backlog"
+state = "completed"
 title = "Read the repository of the pull request from the remote with git -> the url of the remote main tracks, in the https, ssh and visualstudio.com forms"
 description = "It changes src/flowgraph/development/pull_git.py, src/flowgraph/development/work_tree.py (wiring), src/flowgraph/tracker/repository.py, tests/development/git/test_remote_url.py (new, edge: real git with a bare origin) and tests/tracker/test_repository.py. From the draft of opus-s0282: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/development/git/test_remote_url.py tests/tracker/test_repository.py"
 expected_output = "remote_url(work_tree, beside) of src/flowgraph/development/pull_git.py runs git remote get-url on the remote beside tracks, raising GitError when it tracks none; repository_of reads the ssh v3 and visualstudio.com forms too"
 created = 2026-12-11 18:03:07+00:00
+started = 2026-12-11 18:18:03+00:00
+completed = 2026-12-11 18:18:50+00:00
+commit = "4705b137df130f6820c8643b41404e57dcfdcc48"
 
 [[tasks]]
 id = "T-1577"
-state = "backlog"
+state = "completed"
 title = "Add tests/functional/test_land_tracker_refusals.py -> each refusal of a landing through the tracker is held by a test"
 description = "It changes tests/functional/test_land_tracker_refusals.py alone (new). A guard: its file is a test alone; the refusals are made by the open Task. A failing case is a finding for the coordinator, not a change to src."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_refusals.py"
 guard = true
 expected_output = "one case each: a work item with no external name exits 2 naming fgraph tracker push, the branch not pushed; a remote not of Azure DevOps exits 2 with the url said without its user part, not pushed; a missing token file exits 2 naming tracker.token-file, not pushed; the fake refusing the open exits 2, the item in progress; no tracker set keeps the gh pr create lines"
 created = 2026-12-11 18:03:08+00:00
+started = 2026-12-11 18:18:51+00:00
+completed = 2026-12-11 18:20:44+00:00
+commit = "1d1d59dab73f084f14f98ec6d35dbc579d812ce0"
 
 [[knowledge]]
 kind = "decision"
@@ -132,4 +162,24 @@ about = [
 ]
 governs = [
     "src/flowgraph/development/approval.py",
+]
+
+[[knowledge]]
+kind = "finding"
+text = "Three calls lane opus-s0282 made that the brief left open, for the developer to settle at the close of F-0051: a pull request the tracker answers completed runs no development.gate (the host made the merge; only check_completes runs); the description of the pull request equals its title; the find of a pull request targets main alone."
+noted = 2026-12-11 18:21:26+00:00
+mark = "open"
+about = [
+    "landing",
+    "pull-request",
+]
+
+[[knowledge]]
+kind = "finding"
+text = "catch-up -- main fetched from the remote it tracks and fast-forwarded there, once the tracker answers the pull request merged (proposed by lane opus-s0282)."
+noted = 2026-12-11 18:21:27+00:00
+mark = "open"
+about = [
+    "landing",
+    "pull-request",
 ]

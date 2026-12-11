@@ -39,11 +39,13 @@ class PatchOp:
 
 @dataclass(frozen=True)
 class AzureRequest:
-    """One call to Azure DevOps: its method, its url and its JSON-patch body."""
+    """One call to Azure DevOps: its method, its url and its JSON-patch body, or the JSON
+    document it sends instead, as the write of a pull request does."""
 
     method: str
     url: str
     body: tuple[PatchOp, ...]
+    document: Mapping[str, object] | None = None
 
 
 @dataclass(frozen=True)
@@ -90,8 +92,17 @@ def state_request(access: TrackerAccess, item: int, state: str) -> AzureRequest:
     return AzureRequest("PATCH", f"{items(access)}/{item}?{API}", body)
 
 
+def content_type(request: AzureRequest) -> str:
+    """The Content-Type of the body of the request: a document, else a JSON-patch."""
+    if request.document is not None:
+        return "application/json"
+    return "application/json-patch+json"
+
+
 def request_json(request: AzureRequest) -> bytes:
-    """The body of the request, as the JSON-patch Azure DevOps reads."""
+    """The body of the request, as Azure DevOps reads it: its document, else its JSON-patch."""
+    if request.document is not None:
+        return json.dumps(request.document).encode("utf-8")
     ops = [{"op": op.op, "path": op.path, "value": op.value} for op in request.body]
     return json.dumps(ops).encode("utf-8")
 

@@ -8,9 +8,11 @@ from flowgraph.tracker.azure import (
     AzureRequest,
     Send,
     basic_header,
+    content_type,
     created_by,
     request_json,
 )
+from flowgraph.tracker.azure_pull import found_by, opened_by
 from flowgraph.tracker.azure_step import stepped_by
 from flowgraph.tracker.port import Port, TrackerAccess, TrackerError
 
@@ -21,15 +23,14 @@ TIMEOUT = 60
 def sender(token: str) -> Send:
     """Adapter: the send of a request with the token as a Basic header, its answer whatever its
     status. Raises TrackerError naming the method and the url when no answer comes."""
-    headers = {
-        "Authorization": basic_header(token),
-        "Content-Type": "application/json-patch+json",
-    }
+    authorization = basic_header(token)
 
     def send(request: AzureRequest) -> Answer:
+        headers = {"Authorization": authorization, "Content-Type": content_type(request)}
+        sent = request.body or request.document is not None
         http = urllib.request.Request(
             request.url,
-            data=request_json(request) if request.body else None,
+            data=request_json(request) if sent else None,
             method=request.method,
             headers=headers,
         )
@@ -47,4 +48,4 @@ def sender(token: str) -> Send:
 def open_azure(access: TrackerAccess) -> Port:
     """Adapter: the port to the project of Azure DevOps the access names."""
     send = sender(access.token)
-    return Port(created_by(send, access), stepped_by(send, access))
+    return Port(created_by(send, access), stepped_by(send, access), opened_by(send), found_by(send))

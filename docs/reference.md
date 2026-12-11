@@ -711,6 +711,8 @@ A coordinator files a plan with no shell through the adds, one tool per kind -- 
 add_story, add_upkeep, add_bug, add_spike, add_task and add_term -- and through amend, remove
 and reorder; each takes the options of its command as arguments, an option given several times as
 a list, and is called in the directory fgraph writes that move in.
+The tool amend takes option and measure, each a list, as fgraph amend does (S-0276): it states a Spike of yes or no in Backlog as options, or replaces those of one.
+The tool add_spike takes option and measure, each a list, as fgraph add spike does (S-0276): its hypothesis or its options, with the measures they are compared on.
 The tool add_task takes guard, true for a Task whose check is meant to pass on its first run, as fgraph add task --guard does (S-0206).
 A session closes and configures a record with no shell: release tags the head of main with its next
 version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the
@@ -3226,9 +3228,17 @@ fgraph land Q-0002 --message "feat: land Q-0002" \
 # landed Q-0002 at 4e1c9a2
 ```
 
-`fgraph amend Q-0002 --hypothesis "..."` turns a Spike of options in Backlog into a question;
-a part of another form, as `--given`, exits 2 (`Q-0002 has no given, when or then: it states
-options compared on measures`). The item file keeps them as `options` and `measures` in its
+`fgraph amend Q-0002 --hypothesis "..."` turns a Spike of options in Backlog into a question,
+and `fgraph amend Q-0001 --option A --option B --measure M` states a Spike of yes or no in
+Backlog as options, the options and measures given replacing those it had; `--measure` alone on
+a Spike of options replaces its measures. Three refusals exit 2 and change nothing: `--option`
+with no measure on a question (`a comparison takes 1 measure or more, not 0`), `--hypothesis`
+beside `--option` or `--measure` (`--hypothesis is amended alone: not with --option or
+--measure`) and `--measure` alone on a question (`--measure goes with --option, not
+--hypothesis`); a Story or an Upkeep given a part of a Spike exits 2 (`S-0001 has no
+hypothesis, options or measures: it states a Given / When / Then`), `--option` and `--measure`
+beside `--means` too, and a part of another form, as `--given`, exits 2 (`Q-0002 has no given,
+when or then: it states options compared on measures`). The item file keeps them as `options` and `measures` in its
 criterion table, and a completed one its `decision` and `answer` beside them.
 
 The prefix `Q` is the developer's choice of 2026-11-21; until then a Spike

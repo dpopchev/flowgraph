@@ -82,7 +82,7 @@ work ends in.
 | `Story` | exactly one | Given (initial state), When (action), Then (expected state) |
 | `Bug` | exactly one | Observed (what happens), Expected (what we wish to see), Steps (the commands that reproduce it from an empty repository) and Seen on (what it was seen on, as a version); a Bug filed before holds the first two alone |
 | `Upkeep` | exactly one | Given / When, where the When already runs, and a Then, one state or as rules or as cases, says it still holds |
-| `Spike` | exactly one | a hypothesis, as a yes/no question, or a `Comparison`, two options or more compared on one measure or more, answered by one of its options (`Chosen`) |
+| `Spike` | exactly one | a hypothesis, as a yes/no question, or a `Comparison`, two options or more compared on one measure or more, answered by one of its options (`Chosen`); `fgraph amend` moves a Spike in Backlog from one to the other |
 | `Task` | exactly one | Expected output: an artifact created, or a content change in a named artifact |
 
 One example per kind:
@@ -3349,7 +3349,9 @@ and its merge tool.
   listed once, in `src/flowgraph/store/store.py`.
 - An amend rewrites the parts of the criterion the work item has: `--given`,
   `--when` and `--then`, `--observed`, `--expected`, `--steps` and `--seen-on`, or
-  `--hypothesis`. A part of another form is refused. A Story stated in rules
+  `--hypothesis`, or `--option` and `--measure` (S-0276), which state a Spike of yes or
+  no as a `Comparison` or replace those of one; `--hypothesis` is amended alone, and
+  `--measure` alone on a question is refused (`ComparisonError`). A part of another form is refused. A Story stated in rules
   keeps its rules, or its cases, under `--given` or `--when`, and `--then` turns it back
   into one state; `--rule` or `--case`, once per rule or case, two or more,
   rewrites it to rules or cases (S-0257), exactly one of the three given, and a Bug,

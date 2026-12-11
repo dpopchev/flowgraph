@@ -89,6 +89,18 @@ def test_a_spike_given_its_required_arguments_alone() -> None:
     ]
 
 
+def test_a_spike_given_options_and_a_measure_and_no_hypothesis() -> None:
+    assert argv("add_spike", title="a title", option=["A", "B"], measure=["M"]) == [
+        "add",
+        "spike",
+        "--option=A",
+        "--option=B",
+        "--measure=M",
+        "--",
+        "a title",
+    ]
+
+
 def test_a_feature_given_one_criterion() -> None:
     assert argv("add_feature", title="a title", criterion=["it runs"]) == [
         "add",

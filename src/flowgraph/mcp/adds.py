@@ -71,9 +71,14 @@ class BugArguments(_Piece):
 
 
 class SpikeArguments(_Piece):
-    """The arguments of add_spike: its hypothesis."""
+    """The arguments of add_spike: its hypothesis, or its options and measures.
 
-    hypothesis: str = Field(description="a yes/no question")
+    The two lists carry no description: the tools array holds a ceiling of its size.
+    """
+
+    hypothesis: str | None = Field(default=None, description="a yes/no question")
+    option: list[str] = Field(default_factory=list)
+    measure: list[str] = Field(default_factory=list)
 
 
 class FeatureArguments(_Item):

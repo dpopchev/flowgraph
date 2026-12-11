@@ -32,3 +32,13 @@ description = "It changes docs/reference.md and docs/domain-model.md, the prose 
 check = "bash -c 'grep -q \"names \\`fgraph amend T-0001 --guard\\`\" docs/reference.md && grep -q \"names \\`fgraph amend T-0001 --guard\\`\" docs/domain-model.md'"
 expected_output = "docs/reference.md (near lines 1083-1084) and docs/domain-model.md (near lines 166-169) describe the warning of fgraph add task as naming `fgraph amend T-0001 --guard`"
 created = 2026-12-11 13:06:16+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The start warning of a Task whose check already passes (src/flowgraph/development/task_started.py, WARNING) and the complete refusal (src/flowgraph/development/task_red.py, ALREADY) also say remove then add again with --guard, and fgraph amend cannot help there: on fgraph 0.53.0 amend of a started Task exits 2 with \"T-0003 is started: its title, its output and its check are amended in Backlog alone\". Not run: whether fgraph remove of a started Task in the worktree then works, which would make that advice right. B-0157 changes the add warning alone. Pinned by tests/functional/test_start_warns_passing_check.py, tests/development/task_red/test_task_red.py, tests/functional/test_complete_red_proof.py and quoted in docs/reference.md near 796, 1100, 1118, 2376 and docs/domain-model.md near 4121. Seen by drafter haiku-b0157 on 2026-12-11."
+noted = 2026-12-11 13:06:17+00:00
+mark = "open"
+about = [
+    "task",
+    "guard",
+]

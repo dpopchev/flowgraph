@@ -56,12 +56,13 @@ commit = "8484f2c6337c61a19730f2c4dd46560899e2d75d"
 
 [[tasks]]
 id = "T-1527"
-state = "backlog"
+state = "started"
 title = "Wrap the lines over 100 characters that T-1523 and T-1524 left -> ruff check and ruff format pass on adds.py and test_listed_size.py"
 description = "It changes src/flowgraph/mcp/adds.py and tests/mcp/tools/test_listed_size.py: the three lines make check flagged after T-1524 was committed, wrapped as ruff format writes them; no text changes. Found by lane haiku-b0154; the wrap is already in the worktree, uncommitted."
 check = "uv run ruff check src/flowgraph/mcp/adds.py tests/mcp/tools/test_listed_size.py && uv run ruff format --check src/flowgraph/mcp/adds.py tests/mcp/tools/test_listed_size.py && uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_size.py"
 expected_output = "src/flowgraph/mcp/adds.py and tests/mcp/tools/test_listed_size.py hold no line over 100 characters, with no string changed: the compact tools array stays at 18783 and the size test passes"
 created = 2026-12-11 12:19:19+00:00
+started = 2026-12-11 12:20:15+00:00
 
 [[knowledge]]
 kind = "decision"

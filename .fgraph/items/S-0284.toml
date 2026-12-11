@@ -21,6 +21,11 @@ depends_on = [
     "S-0280",
 ]
 
+[verified]
+answer = "no"
+text = "Run by runner sonnet-s0284 on main at 4ccd4b697 against DPS-Productlines (probe 200), area platform-engineering\\validator-tech-enablement. Invariant 1 holds: two lines, \"S-0001 AB#3912 title ... RETITLED by a person  Popchev, Dimitar  2026-12-11 21:32\" and \"S-0002 AB#3913 state To Do Done ...\", none for F-0001. Invariant 2 holds: \"AB#3917 new fgraph S-0284 hand-made\". Invariant 4 holds: HEAD, git status and every rev unchanged; a dummy token exits 2 naming tracker.token-file, the token in no file. Invariant 3 fails: on a fresh record pushed and left untouched, drift exits 0 but prints 636 lines, each \"new\", the about 630 work items the team already holds in that area plus another record's counterparts, and never \"the record and the tracker are in step\"; no false drift of the record's own counterparts. All seven items created set to Removed."
+on = 2026-12-11 21:34:03+00:00
+
 [criterion]
 given = "a record pushed with fgraph tracker push, then in Azure DevOps the title of one counterpart edited, the state of another moved and one item created by hand"
 when = "fgraph tracker drift"

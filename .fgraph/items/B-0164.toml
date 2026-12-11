@@ -1,0 +1,12 @@
+id = "B-0164"
+state = "backlog"
+title = "No at the verify of S-0284: Raise what fgraph says of the changes made in the tracker since its last push from nothing to one line per drift"
+parent = "F-0052"
+created = 2026-12-11 21:34:03+00:00
+amends = "S-0284"
+
+[criterion]
+observed = "Run by runner sonnet-s0284 on main at 4ccd4b697 against DPS-Productlines (probe 200), area platform-engineering\\validator-tech-enablement. Invariant 1 holds: two lines, \"S-0001 AB#3912 title ... RETITLED by a person  Popchev, Dimitar  2026-12-11 21:32\" and \"S-0002 AB#3913 state To Do Done ...\", none for F-0001. Invariant 2 holds: \"AB#3917 new fgraph S-0284 hand-made\". Invariant 4 holds: HEAD, git status and every rev unchanged; a dummy token exits 2 naming tracker.token-file, the token in no file. Invariant 3 fails: on a fresh record pushed and left untouched, drift exits 0 but prints 636 lines, each \"new\", the about 630 work items the team already holds in that area plus another record's counterparts, and never \"the record and the tracker are in step\"; no false drift of the record's own counterparts. All seven items created set to Removed."
+expected = "It prints one line per drift: the id of the item, its external name, what differs, the value of the record, the value of the tracker, who changed it there and when.\nAn item of the tracker under the configured area with no item in the record is listed as new, with its external name and its title.\nWith nothing changed in the tracker it says the record and the tracker are in step and exits 0.\nIt writes nothing, in the record or in the tracker, and a tracker not reached exits 2."
+steps = "fgraph tracker drift"
+seen_on = "4ccd4b697"

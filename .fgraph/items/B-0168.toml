@@ -1,5 +1,5 @@
 id = "B-0168"
-state = "started"
+state = "completed"
 title = "Cut the plans and pushes refused with a raw 404 when the team of tracker.team has no current iteration from every one to none"
 description = "Seen by runner sonnet-s0290 on 2026-12-12 against the team validator-tech-enablement_team, whose iteration list is empty. The adapter of T-1621 reads value[0].path of the current iteration and treats an empty answer as None, but Azure DevOps answers 404 there, not an empty list."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-11 23:23:18+00:00
 started = 2026-12-11 23:23:50+00:00
+completed = 2026-12-11 23:31:58+00:00
 agent = "haiku-b0168"
+commit = "6154494e2"
 amends = "S-0290"
 
 [criterion]

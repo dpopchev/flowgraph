@@ -9,11 +9,11 @@ about = [
 complexity = "low"
 created = 2026-12-11 15:35:52+00:00
 depends_on = [
-    "S-0280",
+    "S-0286",
 ]
 filed_during = "S-0280"
 
 [criterion]
-given = "ExternalName, make_external_name and ExternalNameError in src/flowgraph/item/external.py, the states of a work item and of a Feature holding external_name as str | None, and src/flowgraph/tracker/port.py defining its own ExternalName"
+given = "ExternalName, make_external_name and ExternalNameError in src/flowgraph/item/external.py, re-exported by src/flowgraph/tracker/port.py, and the states of a work item and of a Feature holding external_name as str | None"
 when = "fgraph tracker push, then fgraph show ID of an item it named"
-then = "the same external name is printed as before, while the states and the port hold the one ExternalName type from a module that work_item and feature may import without two subpackages importing each other"
+then = "the same external name is printed as before, while the states of a work item and of a Feature and the tracker port hold the one ExternalName type of src/flowgraph/work_item/external_name.py, which work_item, feature, item and tracker all import without two subpackages importing each other, and src/flowgraph/item/external.py is gone"

@@ -212,3 +212,15 @@ about = [
 supersedes = [
     "S-0282#4",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A pull request the tracker answers completed runs no development.gate (the host made the merge; only check_completes runs), its description equals its title, and the find of a pull request targets main alone, as lane opus-s0282 built them. Accepted by the developer at the close of F-0051 on 2026-12-11 (close)."
+noted = 2026-12-11 19:47:56+00:00
+about = [
+    "landing",
+    "pull-request",
+]
+supersedes = [
+    "S-0282#2",
+]

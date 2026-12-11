@@ -1,5 +1,5 @@
 id = "U-0101"
-state = "backlog"
+state = "removed"
 title = "Keep docs/reference.md in step with the reads of a term going up, near its line 424 on the term read of fgraph knowledge and fgraph about --through"
 description = "From the hand-back of lane sonnet-s0273 of 2026-12-11: docs/reference.md near line 424 still says \"the lines about it and about the terms under it, as fgraph about TERM walks them\", wrong since Q-0011#2 and S-0273; T-1451 named other lines of that file. Its one Task changes docs/reference.md."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 07:10:19+00:00
+removed = 2026-12-11 07:42:25+00:00
+reason = "Fixed by B-0145 at 7e51bfab, which rewrote the paragraph: docs/reference.md line 424 on main reads \"a term gives the lines about it and about the terms above it, as fgraph about TERM --through walks them\", and grep \"terms under\" docs/reference.md finds nothing; fgraph 0.50.0 behaves as it says (drafter haiku-u0100, fgraph about lane --through in a throwaway record). Removed on the word of the developer of 2026-12-11 (remove)."
 filed_during = "S-0273"
 
 [criterion]

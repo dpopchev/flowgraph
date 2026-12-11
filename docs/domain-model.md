@@ -4172,7 +4172,7 @@ development too.
   `development.test_paths`, `development.shared_paths`, `development.lint`,
   `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `archive.board`, `status.backlog`,
   `status.in-progress`, `status.completed`, `status.removed`,
-  `watch.buckets`, `time.zone` and `tracker.name`, each named dotted, its
+  `watch.buckets`, `time.zone`, `tracker.name` and the five `tracker.type-KIND`, each named dotted, its
   table and its key. The record of flowgraph holds
   `[development] enabled = true`, no `parallel`, no `merge` and no `gate`.
 - The configuration is shown and set through `fgraph config`, the reading of

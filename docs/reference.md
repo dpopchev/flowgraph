@@ -2009,6 +2009,11 @@ fgraph config show
 # watch.buckets = "backlog, in-progress, completed, removed"
 # time.zone = none
 # tracker.name = none
+# tracker.type-feature = none
+# tracker.type-story = none
+# tracker.type-bug = none
+# tracker.type-spike = none
+# tracker.type-upkeep = none
 ```
 
 `none` is how a key that holds no value is listed: `parallel` without a
@@ -2055,6 +2060,11 @@ fgraph tracker plan
 ```
 
 The Features come first, then the work items by id.
+
+`tracker.type-feature`, `-story`, `-bug`, `-spike` and `-upkeep` name the type
+the counterpart of an item of that kind takes in the tracker, as `Epic` for a
+Feature and `Issue` for a Story; each is a free text, never checked, and none
+when unset. `fgraph config unset tracker.type-upkeep` returns one to none.
 
 `development.mode` is where a work item is developed: `branch`, the default, or
 `trunk`, for a repository whose work tree is the live artifact. On the trunk a
@@ -2112,6 +2122,11 @@ fgraph config show
 # watch.buckets = "backlog, in-progress, completed, removed"
 # time.zone = none
 # tracker.name = none
+# tracker.type-feature = none
+# tracker.type-story = none
+# tracker.type-bug = none
+# tracker.type-spike = none
+# tracker.type-upkeep = none
 ```
 
 VALUE is a text, read by what its key takes and never guessed from the text,
@@ -2145,6 +2160,11 @@ so `fgraph config set development.gate true` names the command `true`:
 | `watch.buckets`        | the buckets to show, separated by commas                   | `fgraph config set watch.buckets "backlog, in-progress"` |
 | `time.zone`            | an IANA time zone name, as `Europe/Sofia`                  | `fgraph config set time.zone Europe/Sofia`        |
 | `tracker.name`         | `azure-devops`                                             | `fgraph config set tracker.name azure-devops`     |
+| `tracker.type-feature` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-feature Epic` |
+| `tracker.type-story` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-story Issue` |
+| `tracker.type-bug` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-bug Issue` |
+| `tracker.type-spike` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-spike Issue` |
+| `tracker.type-upkeep` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-upkeep Issue` |
 
 The whole file is read back as a configuration before it replaces the one in
 the record. A key the configuration does not have, a value the key does not

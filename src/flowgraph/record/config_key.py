@@ -39,6 +39,15 @@ DEVELOPMENT_LINT = "development.lint"
 # The key that names the tracker the record mirrors its items in, as a refusal names it.
 TRACKER_NAME = "tracker.name"
 
+# The kinds of item of the record the tracker holds a counterpart of, as a key names each.
+TRACKER_KINDS = ("feature", "story", "bug", "spike", "upkeep")
+
+
+def tracker_type(kind: str) -> str:
+    """The key that names the type of the counterpart of an item of that kind."""
+    return f"tracker.type-{kind}"
+
+
 # The key that turns the commits of the record off, as a refusal names it.
 GIT_COMMIT = "git.commit"
 

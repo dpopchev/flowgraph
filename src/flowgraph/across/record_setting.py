@@ -35,6 +35,7 @@ from flowgraph.record.config import (
     DEVELOPMENT_SHARED_PATHS,
     DEVELOPMENT_TEST_PATHS,
     GIT_COMMIT,
+    TRACKER_KINDS,
     TRACKER_NAME,
     Config,
     ConfigError,
@@ -42,6 +43,7 @@ from flowgraph.record.config import (
     SaveSettings,
     Settings,
     make_config,
+    tracker_type,
 )
 from flowgraph.record.config_text import settings_text
 from flowgraph.record.layers import age_text
@@ -129,6 +131,12 @@ KEYS = (
         TRACKER_NAME,
         Takes.TEXT,
         lambda config: None if config.tracker.name is None else config.tracker.name.value,
+    ),
+    *(
+        Key(
+            tracker_type(kind), Takes.TEXT, lambda config, kind=kind: config.tracker.types.get(kind)
+        )
+        for kind in TRACKER_KINDS
     ),
 )
 

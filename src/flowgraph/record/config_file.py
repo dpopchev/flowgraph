@@ -73,11 +73,17 @@ class TrackerName(StrEnum):
     AZURE_DEVOPS = "azure-devops"
 
 
-class _TrackerTable(_Table):
+class TrackerTable(_Table):
     """What `[tracker]` holds; a key left out is none, which is no tracker set."""
 
     # Not strict, so that the word of the file is read as the tracker it names.
     name: TrackerName | None = Field(default=None, strict=False)
+    # A text that holds a character other than a blank: the type of the counterpart of a kind.
+    type_feature: str | None = Field(default=None, alias="type-feature", pattern=r"\S")
+    type_story: str | None = Field(default=None, alias="type-story", pattern=r"\S")
+    type_bug: str | None = Field(default=None, alias="type-bug", pattern=r"\S")
+    type_spike: str | None = Field(default=None, alias="type-spike", pattern=r"\S")
+    type_upkeep: str | None = Field(default=None, alias="type-upkeep", pattern=r"\S")
 
 
 class ConfigFile(_Table):
@@ -91,4 +97,4 @@ class ConfigFile(_Table):
     status: StatusTable = StatusTable()
     watch: WatchTable = WatchTable()
     time: TimeTable = TimeTable()
-    tracker: _TrackerTable = _TrackerTable()
+    tracker: TrackerTable = TrackerTable()

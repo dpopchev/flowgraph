@@ -46,7 +46,7 @@ from pydantic import ValidationError
 
 import flowgraph.record.config_key as config_key
 from flowgraph.record.archive import Archive, make_archive
-from flowgraph.record.config_file import ConfigFile, TrackerName
+from flowgraph.record.config_file import ConfigFile, TrackerName, TrackerTable
 from flowgraph.record.config_refusal import refusal
 from flowgraph.record.config_text import settings_text
 from flowgraph.record.layers import (
@@ -91,7 +91,9 @@ DEVELOPMENT_PARALLEL = config_key.DEVELOPMENT_PARALLEL
 DEVELOPMENT_SHARED_PATHS = config_key.DEVELOPMENT_SHARED_PATHS
 DEVELOPMENT_TEST_PATHS = config_key.DEVELOPMENT_TEST_PATHS
 GIT_COMMIT = config_key.GIT_COMMIT
+TRACKER_KINDS = config_key.TRACKER_KINDS
 TRACKER_NAME = config_key.TRACKER_NAME
+tracker_type = config_key.tracker_type
 
 # The file of the configuration inside a record.
 CONFIG = "config.toml"
@@ -102,6 +104,7 @@ class Tracker:
     """The tracker table of the configuration: the tracker the record names, none when unset."""
 
     name: TrackerName | None
+    types: Mapping[str, str]
 
 
 @dataclass(frozen=True)
@@ -135,6 +138,20 @@ SaveSettings = Callable[[Settings], None]
 
 class ConfigError(ValueError):
     """A config.toml that holds no configuration; names the table or the key refused."""
+
+
+def _make_tracker(table: TrackerTable) -> Tracker:
+    """The tracker of the table: its name, and the type of each kind that has one."""
+    types = {
+        "feature": table.type_feature,
+        "story": table.type_story,
+        "bug": table.type_bug,
+        "spike": table.type_spike,
+        "upkeep": table.type_upkeep,
+    }
+    return Tracker(
+        name=table.name, types={kind: kept for kind, kept in types.items() if kept is not None}
+    )
 
 
 def make_config(text: str) -> Config:
@@ -199,7 +216,7 @@ def make_config(text: str) -> Config:
         status=make_status_lists(held.status),
         watch=make_watch_shows(held.watch),
         time=make_time_zone(held.time),
-        tracker=Tracker(name=held.tracker.name),
+        tracker=_make_tracker(held.tracker),
     )
 
 

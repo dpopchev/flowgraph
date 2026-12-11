@@ -479,3 +479,16 @@ def test_a_file_refused_names_its_path_and_the_key(tmp_path: Path) -> None:
     assert str(error.value) == (
         f"{tmp_path / FILE}: development.enable is no key of the configuration"
     )
+
+
+def test_a_type_set_for_a_kind_is_the_type_of_its_counterpart() -> None:
+    assert make_config('[tracker]\n"type-feature" = "Epic"\n').tracker.types == {"feature": "Epic"}
+
+
+def test_a_configuration_without_a_type_maps_no_kind() -> None:
+    assert make_config("").tracker.types == {}
+
+
+def test_a_blank_type_is_refused_naming_the_key() -> None:
+    with pytest.raises(ConfigError, match=r"tracker\.type-story is \" \""):
+        make_config('[tracker]\n"type-story" = " "\n')

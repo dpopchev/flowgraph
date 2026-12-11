@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "S-0290"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on main at 865af4d8b, fgraph installed from it: src/flowgraph/parser/views.py holds no case \"tracker\" (grep count 0); tests/tracker/test_push_team.py and test_plan_team.py define no TeamTracker (0 each); the plan tests with and without a team: 12 passed; in a throwaway record with the tracker keys set and no team, fgraph tracker plan exited 0 printing \"F-0001 Epic To Do - p p\", as before. make check passed at the landing (9540 passed)."
+on = 2026-12-11 23:43:41+00:00
+
 [criterion]
 given = "fgraph tracker plan routed through tracker_said since S-0290, the case \"tracker\" of view_said in src/flowgraph/parser/views.py no longer reached, and TeamTracker defined in both tests/tracker/test_push_team.py and tests/tracker/test_plan_team.py"
 when = "fgraph tracker plan, with and without tracker.team set"

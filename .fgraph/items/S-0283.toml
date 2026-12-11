@@ -41,6 +41,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_approve.p
 expected_output = "src/flowgraph/tracker/azure_pull.py builds a GET of HOST/org/_apis/connectionData reading authenticatedUser.id, a PUT of .../pullrequests/ID/reviewers/USER with {\"vote\": 10}, and a PATCH of .../pullrequests/ID with status completed, lastMergeSourceCommit and completionOptions.transitionWorkItems false, no mergeStrategy; open_azure puts them on the Port; 401, 203 or an answer that is no JSON raises TokenRefusedError; the token is in no request text, message or repr"
 created = 2026-12-11 19:25:10+00:00
 
+[[tasks]]
+id = "T-1582"
+state = "backlog"
+title = "Say a refused approval or a refused completion by name and wait -> exit 0, the pull request open, the work item in progress"
+description = "It changes src/flowgraph/tracker/port.py, src/flowgraph/tracker/azure_pull.py, src/flowgraph/command/land_pull.py, src/flowgraph/command/land.py (its docstring if needed), tests/tracker/pushed.py (the fake can raise at each call), tests/tracker/test_azure_approve.py (the status cases), tests/functional/test_land_tracker_policy.py (new) and docs/reference.md (the three lines). From the draft of sonnet-s0283: the check exited 4 on main."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_policy.py tests/tracker/test_azure_approve.py"
+expected_output = "PolicyRefusedError(TrackerError) in port.py; a refused vote prints \"its approval was refused by a policy of the repository: MESSAGE\", tries no completion, prints the S-0282 wait line, exits 0, S-0001 in progress; a refused completion the same with \"its completion was refused ...\"; a completion not merged at the re-read prints \"its completion is not yet merged: the pull request URL is open\" and waits; a TokenRefusedError at either call is exit 2 naming the key; the adapter raises PolicyRefusedError on 400, 403 and 409 of the vote or the completion"
+created = 2026-12-11 19:25:13+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "Under development.approver = agent with a tracker set and merge pull-request, a rerun of fgraph land on a pull request still open runs the gate, approves it as the owner of the token and completes it again, so a refused vote or a completion not yet merged never leaves the landing waiting for good. S-0283 is worked as five Tasks from the draft of sonnet-s0283 on 3df64b452: the open, approve, complete and land in one run; the Azure DevOps calls (connectionData for the identity, the vote of 10, the completion with no merge strategy so the repository default decides); a policy refusal named and waited on with exit 0; the rerun under agent; a guard that a failing gate opens and approves nothing. This overrides board 1's line that the agent never votes on its own pull request, on the word of the developer of 2026-12-11. Not taken: a rerun under agent that only waits. Decided by the developer on 2026-12-11 (retry)."

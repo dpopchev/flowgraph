@@ -3292,6 +3292,19 @@ fgraph land S-0001
 # run: a Story is added -> fgraph status lists it under Backlog
 ```
 
+Where a policy of the repository refuses the vote or the completion (a status
+400, 403 or 409), the landing says which, leaves the pull request open and
+waits for the merge as above, exit 0 with the work item in progress; a
+completion not yet merged at the re-read says so and waits too:
+
+```sh
+# its approval was refused by a policy of the repository: MESSAGE
+# its completion was refused by a policy of the repository: MESSAGE
+# its completion is not yet merged: the pull request URL is open
+```
+
+A token the tracker refuses at either call exits 2 naming the key.
+
 Every other rule of a landing holds for each way: what it refuses, that
 nothing is merged then, and the commit of the record after it.
 

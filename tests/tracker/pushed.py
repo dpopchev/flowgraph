@@ -22,6 +22,7 @@ from flowgraph.tracker.port import (
     Repository,
     Step,
     TrackerAccess,
+    TrackerError,
 )
 from tests.functional.command import Outcome, fgraph
 
@@ -72,6 +73,8 @@ class FakeTracker:
     completed: list[Active] = field(default_factory=list)
     calls: list[str] = field(default_factory=list)
     """The approvals and completions asked, in order, as "approve" and "complete"."""
+    refuses: dict[str, TrackerError] = field(default_factory=dict)
+    """The error each call, named as in calls, raises instead of being kept."""
     merges: Callable[[PullRequestAsked], str] | None = None
     """What merges a pull request on the origin when it is completed: gives the merge commit."""
 
@@ -87,13 +90,20 @@ class FakeTracker:
             self.complete_pull_request,
         )
 
+    def _raise(self, call: str) -> None:
+        """Raise the error the test set for the call, if any."""
+        if call in self.refuses:
+            raise self.refuses[call]
+
     def approve_pull_request(self, repository: Repository, active: Active) -> None:
         """Keep the pull request approved."""
+        self._raise("approve")
         self.calls.append("approve")
         self.approved.append(active)
 
     def complete_pull_request(self, repository: Repository, active: Active) -> None:
         """Keep the pull request completed; with a merge hook, it is merged on the origin."""
+        self._raise("complete")
         self.calls.append("complete")
         self.completed.append(active)
         if self.merges is not None:

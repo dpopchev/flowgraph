@@ -11,6 +11,7 @@ from flowgraph.tracker.azure_pull import approved_by, completed_by
 from flowgraph.tracker.azure_send import open_azure
 from flowgraph.tracker.port import (
     Active,
+    PolicyRefusedError,
     Repository,
     TokenRefusedError,
     TrackerAccess,
@@ -118,3 +119,16 @@ def test_open_azure_gives_the_approval_and_the_completion() -> None:
 def test_the_token_is_in_no_request() -> None:
     sent = approved(json_answer(IDENTITY), json_answer({})).sent
     assert TOKEN not in repr(sent)
+
+
+@pytest.mark.parametrize("status", [400, 403, 409])
+def test_a_vote_a_policy_refuses_raises_with_the_message_of_the_tracker(status: int) -> None:
+    refused = json_answer({"message": "policy says no"}, status)
+    with pytest.raises(PolicyRefusedError, match="policy says no"):
+        approved(json_answer(IDENTITY), refused)
+
+
+@pytest.mark.parametrize("status", [400, 403, 409])
+def test_a_completion_a_policy_refuses_raises_policy_refused(status: int) -> None:
+    with pytest.raises(PolicyRefusedError, match=f"returned {status}"):
+        completed(Answer(status, b"not json"))

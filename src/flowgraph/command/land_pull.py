@@ -28,6 +28,7 @@ from flowgraph.tracker.port import (
     Completed,
     ExternalName,
     OpenTracker,
+    PolicyRefusedError,
     Port,
     PullRequest,
     PullRequestAsked,
@@ -44,6 +45,9 @@ WAITS = (
     "{id} is not completed: it waits for the merge of its pull request"
     " -- run fgraph land {id} again once it is merged\n"
 )
+# What a landing says of a pull request it completed, and of a policy that refused it.
+COMPLETED = "completed its pull request\n"
+REFUSED = "its {what} was refused by a policy of the repository: {message}\n"
 
 
 @dataclass(frozen=True)
@@ -185,19 +189,32 @@ def requested(
     lines = f"pushed {branch} to {remote}\nopened its pull request: {active.url}\n"
     if not tracked.approves:
         return lines + WAITS.format(id=text), None
-    lines += approved(active, tracked)
+    said, done = approved(active, tracked)
+    lines += said
+    if not done:
+        return lines + WAITS.format(id=text), None
     pull = found(branch, tracked)
     if isinstance(pull, Completed):
         return lines, pull
-    return lines + WAITS.format(id=text), pull
+    unmerged = f"its completion is not yet merged: the pull request {active.url} is open\n"
+    return lines + unmerged + WAITS.format(id=text), pull
 
 
-def approved(active: Active, tracked: Tracked) -> str:
-    """Approve the pull request as the owner of the token, then complete it; the lines said.
+def approved(active: Active, tracked: Tracked) -> tuple[str, bool]:
+    """Approve the pull request as the owner of the token, then complete it; the lines said and
+    whether both were done.
 
-    Raises TrackerError when the tracker refuses a call, its token refused naming its key.
+    A refusal of a policy of the repository is said, naming which, and stops there. Raises
+    TrackerError when the tracker refuses a call otherwise, its token refused naming its key.
     """
     repository = tracked.repository
-    _called(tracked, partial(tracked.port.approve_pull_request, repository, active))
-    _called(tracked, partial(tracked.port.complete_pull_request, repository, active))
-    return "approved its pull request\ncompleted its pull request\n"
+    try:
+        _called(tracked, partial(tracked.port.approve_pull_request, repository, active))
+    except PolicyRefusedError as refused:
+        return REFUSED.format(what="approval", message=refused), False
+    try:
+        _called(tracked, partial(tracked.port.complete_pull_request, repository, active))
+    except PolicyRefusedError as refused:
+        lines = "approved its pull request\n" + REFUSED.format(what="completion", message=refused)
+        return lines, False
+    return "approved its pull request\n" + COMPLETED, True

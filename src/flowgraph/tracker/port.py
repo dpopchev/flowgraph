@@ -24,6 +24,7 @@ __all__ = [
     "FindPullRequest",
     "OpenPullRequest",
     "OpenTracker",
+    "PolicyRefusedError",
     "Port",
     "PullRequest",
     "PullRequestAsked",
@@ -71,6 +72,11 @@ class TrackerError(ConfigError):
 
 class TokenRefusedError(TrackerError):
     """A token the tracker refused; its message never holds the token."""
+
+
+class PolicyRefusedError(TrackerError):
+    """An approval or a completion a policy of the repository refuses; its message is the one
+    the tracker gave, never the token."""
 
 
 # Create the counterpart in its state, under its parent when it names one, and return the
@@ -152,11 +158,12 @@ class Abandoned:
 
 
 # Approve the pull request as the owner of the token. Raises TokenRefusedError when the tracker
-# refuses the token, TrackerError when it refuses or fails otherwise.
+# refuses the token, PolicyRefusedError when a policy of the repository refuses the vote,
+# TrackerError when it refuses or fails otherwise.
 ApprovePullRequest = Callable[[Repository, Active], None]
 
 # Complete the pull request, merging it with the strategy the repository defaults to, and never
-# moving the work items it links. Raises as ApprovePullRequest does.
+# moving the work items it links. Raises as ApprovePullRequest does, for the completion.
 CompletePullRequest = Callable[[Repository, Active], None]
 
 # A pull request of a branch as the tracker holds it, by its state.

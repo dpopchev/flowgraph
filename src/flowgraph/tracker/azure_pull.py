@@ -6,11 +6,12 @@ set to complete itself, and its merge never moves the work items it links, since
 the counterpart.
 """
 
+import json
 from collections.abc import Mapping
 from urllib.parse import quote
 
 from flowgraph.development.branch import MAIN
-from flowgraph.tracker.azure import API, HOST, AzureRequest, Send, number, read
+from flowgraph.tracker.azure import API, HOST, Answer, AzureRequest, Send, number, read
 from flowgraph.tracker.port import (
     Abandoned,
     Active,
@@ -19,11 +20,15 @@ from flowgraph.tracker.port import (
     CompletePullRequest,
     FindPullRequest,
     OpenPullRequest,
+    PolicyRefusedError,
     PullRequest,
     PullRequestAsked,
     Repository,
     TrackerError,
 )
+
+# The statuses a policy of the repository refuses a vote or a completion with (assumed, S-0283#2).
+POLICY = frozenset({400, 403, 409})
 
 # The prefix of the full name of a branch, as a pull request names its source and its target.
 HEADS = "refs/heads/"
@@ -93,6 +98,18 @@ def complete_request(repository: Repository, active: Active) -> AzureRequest:
     return AzureRequest(
         "PATCH", f"{_pull_requests(repository)}/{active.number}?{API}", (), document
     )
+
+
+def _written(request: AzureRequest, answer: Answer) -> None:
+    """Read the answer of a vote or a completion; raises PolicyRefusedError with the message of
+    the tracker on 400, 403 or 409, and as read does on any other failure."""
+    if answer.status in POLICY:
+        try:
+            said = json.loads(answer.body).get("message")
+        except ValueError, AttributeError:
+            said = None
+        raise PolicyRefusedError(said if isinstance(said, str) else f"returned {answer.status}")
+    read(request, answer)
 
 
 def _id_of(request: AzureRequest, held: Mapping[str, object]) -> int:
@@ -184,7 +201,7 @@ def approved_by(send: Send) -> ApprovePullRequest:
         if not isinstance(user_id, str):
             raise TrackerError(f"{request.method} {request.url} answered no authenticatedUser id")
         vote = vote_request(repository, active, user_id)
-        read(vote, send(vote))
+        _written(vote, send(vote))
 
     return approve_pull_request
 
@@ -197,6 +214,6 @@ def completed_by(send: Send) -> CompletePullRequest:
 
     def complete_pull_request(repository: Repository, active: Active) -> None:
         request = complete_request(repository, active)
-        read(request, send(request))
+        _written(request, send(request))
 
     return complete_pull_request

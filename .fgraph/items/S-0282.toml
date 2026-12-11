@@ -18,9 +18,23 @@ depends_on = [
 [criterion]
 given = "a started work item with every Task completed, development.merge = pull-request, development.approver = developer, and the tracker set"
 when = "fgraph land ID"
-rules = [
+invariants = [
     "The first run opens one pull request from the branch of the work item to main, linked to its counterpart, prints its url, says it waits for the merge, and leaves the work item in progress.",
     "A run while the pull request is open opens no second one and says it waits.",
     "A run after the pull request is merged completes the work item at the merge commit, and its counterpart takes the completed state.",
     "A pull request that was abandoned is said, with exit 2, and the work item stays in progress.",
+]
+
+[[knowledge]]
+kind = "decision"
+text = "Under development.merge = pull-request with tracker.name set, the merge of the pull request in Azure DevOps is the approval of the developer: fgraph land opens it, waits, and completes the work item once it is merged, with no --approved, while every other combination under development.approver = developer keeps the refusal that asks for --approved. Why: the developer approves once, where they merge, and the criterion of S-0282 runs as written. Not taken: fgraph land ID --approved to open the pull request (two approvals). S-0282 is worked as ten Tasks from the draft of opus-s0282 on c04dc2fc6: this exception, two splits for make lines, the open, the rerun while open, the completion after the merge at its merge commit with main caught up, the refusal of an abandoned one, the Azure DevOps calls, the repository read from the remote (no key), and a guard of the refusals. A pull request is titled ID and title; a rerun while open pushes nothing; an abandoned one is reactivated, never replaced; an item with no external name is refused. The term repository is added. Decided by the developer on 2026-12-11 (merge approves)."
+noted = 2026-12-11 18:02:59+00:00
+mark = "standing"
+about = [
+    "landing",
+    "pull-request",
+    "tracker",
+]
+governs = [
+    "src/flowgraph/development/approval.py",
 ]

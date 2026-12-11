@@ -27,3 +27,12 @@ description = "It changes src/flowgraph/criterion/rules.py (moved to src/flowgra
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_story_invariants_shown.py tests/held/test_invariants_file.py tests/criterion/test_invariants.py && uv run pytest -q -p no:cacheprovider tests && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "fgraph add story, add upkeep and amend take --invariant (usage (--then STATE | --invariant INVARIANT | --case INPUT=>OUTPUT)); the item file is written with the key invariants, rules still read; show and brief print invariant N and their JSON holds criterion.invariants; run lines read run: WHEN -> INVARIANT; the Bug of a no lists the invariants; the refusals read \"a Then stated in invariants takes 2 invariants or more, not 1\" and \"invariant 2 is empty\"; the argument rule of the tools add_story, add_upkeep and amend is invariant; src/flowgraph/criterion/rules.py is src/flowgraph/criterion/invariants.py with Invariants, InvariantsError, make_invariants, LEAST_INVARIANTS, criterion_invariants and InvariantsFile; the compact tools array stays under 18697"
 created = 2026-12-11 07:24:50+00:00
+
+[[tasks]]
+id = "T-1502"
+state = "backlog"
+title = "Refuse the option --rule in add story, add upkeep and amend -> exit 2 naming --invariant"
+description = "It changes src/flowgraph/parser/renamed.py (new: an argparse action that calls parser.error), src/flowgraph/parser/add.py, src/flowgraph/parser/amend.py and tests/functional/test_rule_option_refused.py (new; reads the error through capsys). The tools of fgraph mcp refuse a rule argument by their extra forbid. The first command exits 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_rule_option_refused.py && uv run pytest -q -p no:cacheprovider tests/parser && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
+expected_output = "fgraph add story TITLE ... --rule R, and the same on add upkeep and amend, prints \"error: --rule is renamed --invariant\" under the usage and exits 2; --rule is not listed in the help nor in the usage groups; tests/functional/test_rule_option_refused.py holds the three cases"
+created = 2026-12-11 07:24:51+00:00

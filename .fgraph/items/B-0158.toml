@@ -20,13 +20,15 @@ seen_on = "fgraph 0.53.0 (main at dfc3b201b)"
 
 [[tasks]]
 id = "T-1534"
-state = "started"
+state = "completed"
 title = "Word the refusal of the amend of a Task -> it lists guard among the parts a Task is amended by"
 description = "It changes src/flowgraph/item/amend.py (ONLY_A_TASK, near line 14), tests/item/test_amend_task_item.py (ONLY_A_TASK, near line 51), tests/functional/test_amend_task.py (ONLY_A_TASK, near line 40) and tests/functional/test_amend_work_item.py (the literal split over lines 112-113, the a-task case). docs/domain-model.md is the next Task's. From the draft of haiku-b0158 at fcb702e3c: the grep exited 1 on main; the source change alone failed 11 tests in those three files, which pass (59) once their pins change; suite 8887 on main."
 check = "bash -c 'grep -q \"its check, its guard and its description\" src/flowgraph/item/amend.py && uv run pytest -q -p no:cacheprovider tests/item/test_amend_task_item.py tests/functional/test_amend_task.py tests/functional/test_amend_work_item.py && uv run ruff check src tests && uv run ruff format --check src tests'"
 expected_output = "the refusal reads \"a Task is amended by its title, its output, its check, its guard and its description\"; the tests that pin it read the same text"
 created = 2026-12-11 13:21:03+00:00
 started = 2026-12-11 13:21:17+00:00
+completed = 2026-12-11 13:21:42+00:00
+commit = "00ac7dfb9de79511080e52a587bfe42450da850d"
 
 [[tasks]]
 id = "T-1535"

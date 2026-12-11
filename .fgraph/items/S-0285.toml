@@ -76,13 +76,15 @@ commit = "7474e198f5b52dd0e0f3c3ea8d4b940080eef783"
 
 [[tasks]]
 id = "T-1610"
-state = "started"
+state = "completed"
 title = "Add the answer of an asked drift to fgraph tracker pull -> fgraph tracker pull ID --resolution tracker|record takes or puts back that item alone"
 description = "It changes src/flowgraph/parser/tracker.py (the arguments), src/flowgraph/command/tracker_pull.py, tests/tracker/test_pull_answer.py (new) and docs/reference.md (the answer in the pull section). From the draft of opus-s0285: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_answer.py"
 expected_output = "pull takes zero or more ID and --resolution record|tracker; given ids only their drifts are answered and every other is listed as the key says; --resolution overrides tracker.resolution-text for the run; ask is no choice; an unknown word exits 2"
 created = 2026-12-11 21:46:56+00:00
 started = 2026-12-11 22:24:42+00:00
+completed = 2026-12-11 22:27:46+00:00
+commit = "ba5731af8460fb8fccf3c1c9c813ce26f57ad8ea"
 
 [[knowledge]]
 kind = "decision"

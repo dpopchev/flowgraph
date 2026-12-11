@@ -23,30 +23,51 @@ seen_on = "fgraph 0.51.0"
 
 [[tasks]]
 id = "T-1516"
-state = "backlog"
+state = "completed"
 title = "Add the Spike fields to the tool complete of fgraph mcp -> its schema takes decision, answer, about and governs"
 description = "It changes src/flowgraph/mcp/moves.py (CompleteArguments: decision, answer, about and governs, as fgraph complete --help prints them, no description). The compact tools array grows, so tests/mcp/tools/test_listed_size.py::test_the_compact_tools_array_is_within_its_ceiling fails until the guard Task raises CEILING, per B-0154#2. No doc shows the schema of complete. From the draft of haiku-b0152 at d409786f0: the check exited 1 on main and 0 with the sample edit; suite 1 failed (that size test), 8876 passed. Restored to this draft on the word of the developer of 2026-12-11 (mine, continue), after another session rewrote it to cut descriptions under the old ceiling."
 check = "uv run python -c 'import sys; from flowgraph.mcp.moves import MOVE_TOOLS; from flowgraph.mcp.tools import tool_listed; complete = next(t for t in MOVE_TOOLS if t.name == \"complete\"); props = tool_listed(complete)[\"inputSchema\"][\"properties\"]; sys.exit(0 if {\"decision\", \"answer\", \"about\", \"governs\"} <= set(props) else 1)'"
 expected_output = "the tools/list schema of complete has properties decision, answer, about and governs beside directory, id and commit"
 created = 2026-12-11 11:42:36+00:00
+started = 2026-12-11 12:30:31+00:00
+completed = 2026-12-11 12:30:53+00:00
+commit = "d6017657b1f8c839c2d354287a6ab507005c2328"
 
 [[tasks]]
 id = "T-1517"
-state = "backlog"
+state = "completed"
 title = "Pass the Spike fields of the tool complete to its command -> the argv of complete gives --decision, --answer, --about and --governs"
 description = "It changes src/flowgraph/mcp/moves.py (_complete builds the argv with --decision, --answer, --about and --governs, each given only when its argument is). From the draft of haiku-b0152 at d409786f0: the check exited 1 on main and 0 with the sample edit."
 check = "uv run python -c 'import sys; from flowgraph.mcp.moves import MOVE_TOOLS; from flowgraph.mcp.tools import command_of; complete = next(t for t in MOVE_TOOLS if t.name == \"complete\"); args = {\"directory\": \"/src/project\", \"id\": \"Q-0001\", \"commit\": \"3e9ae5c\", \"decision\": \"no: one file is too big\", \"answer\": \"no\", \"about\": [\"record\"], \"governs\": [\"src/x.py\"]}; want = [\"complete\", \"Q-0001\", \"--commit=3e9ae5c\", \"--decision=no: one file is too big\", \"--answer=no\", \"--about=record\", \"--governs=src/x.py\"]; sys.exit(0 if command_of(complete, args).argv == want else 1)'"
 expected_output = "a call of complete with decision, answer, about and governs runs complete Q-0001 --commit=3e9ae5c --decision=... --answer=no --about=record --governs=src/x.py"
 created = 2026-12-11 11:42:40+00:00
+started = 2026-12-11 12:30:58+00:00
+completed = 2026-12-11 12:33:50+00:00
+commit = "d6017657b1f8c839c2d354287a6ab507005c2328"
 
 [[tasks]]
 id = "T-1518"
-state = "backlog"
+state = "removed"
 title = "Raise the ceiling of the compact tools array of fgraph mcp to its size with the fields of complete -> the size test passes"
 description = "It changes tests/mcp/tools/test_listed_size.py (CEILING and its comment). The check fails at its start because the two earlier Tasks grew the array; it is not a guard. B-0151, B-0154 and B-0150 move the same CEILING line, so each is measured on the main the earlier landing left. From the draft of haiku-b0152 at d409786f0: assert 19047 <= 18697 before, pass after."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_size.py::test_the_compact_tools_array_is_within_its_ceiling"
 expected_output = "CEILING in tests/mcp/tools/test_listed_size.py is the size of the compact tools array measured on the branch with the two earlier Tasks (19047 in the draft's sample; measured again from the text written), and the size test passes"
 created = 2026-12-11 11:42:45+00:00
+removed = 2026-12-11 12:30:06+00:00
+reason = "Filed again as a guard on the word of the developer of 2026-12-11 (raise, guard; B-0154#2): a Task that changes only tests/mcp/tools/test_listed_size.py cannot show red at fgraph complete, as fgraph warned at its add."
+
+[[tasks]]
+id = "T-1528"
+state = "completed"
+title = "Raise the ceiling of the compact tools array of fgraph mcp to its size with the fields of complete -> the size test passes"
+description = "It changes tests/mcp/tools/test_listed_size.py (CEILING and its comment), per B-0154#2, measured on the main B-0151 left (0d733d589) plus the two earlier Tasks. A guard: its file is a test alone, so fgraph complete cannot show it red. In place of T-1518."
+check = "uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_size.py::test_the_compact_tools_array_is_within_its_ceiling"
+guard = true
+expected_output = "CEILING in tests/mcp/tools/test_listed_size.py is the size of the compact tools array measured on the branch after the two earlier Tasks, and the size test passes"
+created = 2026-12-11 12:30:07+00:00
+started = 2026-12-11 12:31:11+00:00
+completed = 2026-12-11 12:33:22+00:00
+commit = "6a21d96320d602a0eca7b8d178ae13261cfa8099"
 
 [[knowledge]]
 kind = "finding"
@@ -78,3 +99,13 @@ about = [
 supersedes = [
     "B-0152#2",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1518 is removed and the same Task filed again as a guard, since a Task that changes only a test file cannot show red at fgraph complete (B-0154#2, B-0156). On the word of the developer of 2026-12-11 (raise, guard)."
+noted = 2026-12-11 12:30:08+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1516 and T-1517 are completed at one commit, d6017657: lane haiku-b0152 wrote the schema fields and the argv of complete in one edit. fgraph complete accepted T-1517 at that commit, its check failing at the parent and passing there; the check and output of neither Task changed. Decided by the coordinator on 2026-12-11."
+noted = 2026-12-11 12:33:55+00:00

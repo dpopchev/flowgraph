@@ -47,8 +47,10 @@ from flowgraph.tracker.said import drift_rows, drift_said, push_said
 from flowgraph.tracker.token import read_token
 from flowgraph.work_item import Amendment
 
-# The message of the commits of a pull, typed fgraph when every file is under the record.
-PULLED = "chore: take the text of the counterparts edited in the tracker"
+# What the commits of a pull say they did, typed fgraph when every file is under the record.
+TAKEN = "take the text of the counterparts edited in the tracker"
+PUT_BACK = "put back the text of the counterparts edited in the tracker"
+PULLED = f"chore: {TAKEN}"
 
 
 @dataclass(frozen=True)
@@ -58,6 +60,20 @@ class Answer:
 
     ids: frozenset[str] = frozenset()
     resolution: Resolution | None = None
+
+
+def subject_of(pull: Pulled, removed: Iterable[str]) -> str:
+    """The message of the main commit of a pull: each kind it did named once, the kinds joined
+    by "; ", the take subject when none is named."""
+    kinds = []
+    if pull.taken:
+        kinds.append(TAKEN)
+    if pull.put_back:
+        kinds.append(PUT_BACK)
+    names = ", ".join(removed)
+    if names:
+        kinds.append(f"remove {names} removed in the tracker")
+    return f"chore: {'; '.join(kinds) or TAKEN}"
 
 
 def deviation_text(each: Taken, zone: tzinfo) -> str:
@@ -180,7 +196,8 @@ def pull_said(
     write_last(record, merged(kept, merged(written, moves_last(moves, stepped))))
     text = pull_text(pull, zone, moves_lines(moves, stepped))
     try:
-        said = commit_written(Written(text, PULLED, also=(LAST,)), store, record, open_git, config)
+        message = subject_of(pull, [each.id for each in moves.removed])
+        said = commit_written(Written(text, message, also=(LAST,)), store, record, open_git, config)
     except GitError:
         restore_last(record, last_text)
         raise

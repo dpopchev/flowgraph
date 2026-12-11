@@ -17,3 +17,12 @@ observed = "fgraph land S-0001, run again after the host merged the pull request
 expected = "it exits 0 printing \"landed S-0001 at SHA\" with SHA the merge commit of the host, the work item completed at it"
 steps = "export the GIT_AUTHOR_* and GIT_COMMITTER_* variables; git init a repository with a bare origin; fgraph init; fgraph config set git.commit true; fgraph config set development.enabled true; fgraph config set development.merge pull-request; fgraph add story with a Task; fgraph start the Story; in its worktree fgraph start the Task, make its change, fgraph commit, fgraph complete; in the checkout fgraph land the Story (pushes the branch); push main; on origin commit a new file other.txt on main, then merge the branch into main with git merge --no-ff; git pull --ff-only in the checkout; fgraph land the Story"
 seen_on = "0.55.0"
+
+[[tasks]]
+id = "T-1612"
+state = "backlog"
+title = "Skip the refusal of check_holds_main for a branch main holds -> a pull-request landing with no tracker, run again after the host merged with main changed outside the record, completes at the merge commit"
+description = "It changes src/flowgraph/development/land_behind.py (check_holds_main returns when work_tree.holds_branch(branch), before behind_main; its docstrings), tests/functional/test_land_pull_request.py (the method test_land_completes_when_main_also_took_a_file_outside_the_record of TestALandingRunAgainOnceThePullRequestIsMerged) and tests/functional/fake_git.py (FakeGit.commit_on_origin(name, content, message)). From the draft of sonnet-b0163 at 79a153b9a: the check exited 4 on main and 1 with the test alone; the sample landed on the fake and on real git; full suite 9352 passed."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_pull_request.py::TestALandingRunAgainOnceThePullRequestIsMerged::test_land_completes_when_main_also_took_a_file_outside_the_record"
+expected_output = "under development.merge pull-request with no tracker, fgraph land S-0001 run again after main took other.txt and the host merged the branch exits 0 printing \"landed S-0001 at SHA\" with SHA the merge commit; a branch main lacks is still refused"
+created = 2026-12-11 21:56:07+00:00

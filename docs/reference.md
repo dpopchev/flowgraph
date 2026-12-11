@@ -2099,6 +2099,23 @@ the counterpart of an item of that kind takes in the tracker, as `Epic` for a
 Feature and `Issue` for a Story; each is a free text, never checked, and none
 when unset. `fgraph config unset tracker.type-upkeep` returns one to none.
 
+`fgraph tracker push` creates the counterpart of each Feature and work item in
+the tracker, with the type, state, tags, area and iteration the plan prints and
+the title of its item. The Features are created first, so a work item is created
+under the counterpart of its Feature; an item in progress, completed or removed
+takes its mapped state in that same run. It prints one line per counterpart
+created, its id, a tab and the external name the tracker gave it:
+
+```sh
+fgraph tracker push
+# F-0001	AB#1
+# S-0001	AB#2
+```
+
+It refuses as the plan refuses, before any call to the tracker: a kind with no
+type or a bucket with no state exits 2 naming its key, and nothing is sent. It
+takes the lock of the record; the plan does not.
+
 `development.mode` is where a work item is developed: `branch`, the default, or
 `trunk`, for a repository whose work tree is the live artifact. On the trunk a
 start is committed on `main` and makes no branch and no worktree, one work item

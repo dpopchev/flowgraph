@@ -1,4 +1,4 @@
-"""The parser of tracker: the actions that read the record against its tracker."""
+"""The parser of tracker: the actions that plan the record in its tracker and push it there."""
 
 import argparse
 
@@ -9,7 +9,9 @@ def tracker_command(
     commands: Commands,
 ) -> tuple[argparse.ArgumentParser, dict[str, argparse.ArgumentParser]]:
     """The parser of tracker, and of each action it takes under its name."""
-    tracker = new_command(commands, "tracker", "plan the counterparts of the record in its tracker")
+    tracker = new_command(
+        commands, "tracker", "plan and push the counterparts of the record in its tracker"
+    )
     actions = tracker.add_subparsers(dest="action", metavar="ACTION", required=True)
     plan = new_command(
         actions,
@@ -17,4 +19,10 @@ def tracker_command(
         "print one line per Feature and work item: its id, then the type, state, tags, area and "
         "iteration its counterpart would take, with no call to the tracker",
     )
-    return tracker, {"plan": plan}
+    push = new_command(
+        actions,
+        "push",
+        "create the counterpart of each Feature and work item in the tracker, the Features "
+        "first; print one line per counterpart created: its id, then its external name",
+    )
+    return tracker, {"plan": plan, "push": push}

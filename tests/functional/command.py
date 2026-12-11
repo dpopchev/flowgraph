@@ -19,6 +19,7 @@ from flowgraph.record.lock import LockRecord
 from flowgraph.status.terminal import Height, Width
 from flowgraph.status.watch import Wait
 from flowgraph.store.store import OpenStore
+from flowgraph.tracker.port import OpenTracker
 from tests.functional.fake_git import FakeGit
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
@@ -57,6 +58,7 @@ class Effects(TypedDict, total=False):
     lock_record: LockRecord
     serve: Serve
     version: Callable[[], str]
+    open_tracker: OpenTracker
 
 
 def fgraph(

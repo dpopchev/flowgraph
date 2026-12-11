@@ -1,7 +1,8 @@
 """The callable run() of src/flowgraph/cli.py takes for an effect when it is given none.
 
-A wait that does not wait, the configuration at its defaults, a lock that locks nothing, and for
-the rest a contract that raises, since such a run must not make that effect.
+A wait that does not wait, the configuration at its defaults, a lock that locks nothing, a
+tracker that refuses the push, and for the rest a contract that raises, since such a run must
+not make that effect.
 """
 
 from collections.abc import Iterator
@@ -11,6 +12,7 @@ from typing import Never
 
 from flowgraph.command.seed import Seeding
 from flowgraph.record import Config, make_config
+from flowgraph.tracker.port import TrackerAccess, TrackerError
 
 
 def no_wait(seconds: float) -> None:
@@ -61,6 +63,11 @@ def no_seed(seeding: Seeding) -> Never:
 def no_serve() -> Never:
     """The serve of a run given none: a contract, such a run serves no tools."""
     raise AssertionError("run() was given no serve to serve the tools of fgraph")
+
+
+def no_tracker(access: TrackerAccess) -> Never:
+    """The tracker of a run given none: a refusal (exit 2), such a run pushes to no tracker."""
+    raise TrackerError(f"this run of fgraph is given no tracker to push to: {access.name}")
 
 
 def no_version() -> Never:

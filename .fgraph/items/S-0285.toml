@@ -1,0 +1,26 @@
+id = "S-0285"
+state = "backlog"
+title = "Raise the edits of a title or a description made in the tracker that reach the item of the record from none to every one its resolution takes"
+description = "The first change that comes back from the tracker. Until this Story lands, fgraph tracker push of F-0051 overwrites a text edited in the tracker; from it on, a drift under ask is safe from the push and from the moves that push (S-0281). How a drift under ask is answered, by an option of fgraph tracker pull or by setting the resolution, is the Tasks' to settle."
+parent = "F-0052"
+realizes = 2
+about = [
+    "tracker",
+    "drift",
+    "resolution",
+]
+complexity = "high"
+created = 2026-12-11 11:31:44+00:00
+depends_on = [
+    "S-0284",
+]
+
+[criterion]
+given = "a pushed record, then in Azure DevOps the title and the description of one counterpart edited, and a resolution for text set in the configuration"
+when = "fgraph tracker pull"
+rules = [
+    "With the resolution tracker, the item takes the title and the description of its counterpart, said in one line per item, and keeps its id and its bucket.",
+    "With the resolution record, the counterpart is put back to the title and the description of the item.",
+    "With the resolution ask, nothing is taken, the drift is listed, and fgraph tracker push leaves that field of the counterpart alone until the drift is answered.",
+    "A tracker not reached exits 2 and changes no item file.",
+]

@@ -1,5 +1,5 @@
 id = "U-0114"
-state = "backlog"
+state = "started"
 title = "Keep the help of fgraph tracker pull naming the block and the unblock by the blocked tag, beside the removals and the other states"
 description = "From lane opus-s0286 on 2026-12-12: only T-1626 named src/flowgraph/parser/tracker.py, so T-1627 could not add the block to the help."
 parent = "F-0052"
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 23:07:03+00:00
+started = 2026-12-11 23:07:28+00:00
+agent = "haiku-u0114"
 filed_during = "S-0286"
 
 [criterion]

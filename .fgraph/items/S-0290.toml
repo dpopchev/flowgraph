@@ -1,5 +1,5 @@
 id = "S-0290"
-state = "backlog"
+state = "started"
 title = "Raise the keys of the tracker table from no team to tracker.team, the Azure DevOps team whose board shows the counterparts"
 description = "Asked by the developer on 2026-12-11 during the criterion run of S-0280 (\"make the team as well a config\"), giving the board https://dev.azure.com/DPS-Productlines/platform-engineering/_boards/board/t/validator-tech-enablement_team/Epics."
 about = [
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-11 17:20:58+00:00
+started = 2026-12-11 23:07:26+00:00
+agent = "sonnet-s0290"
 depends_on = [
     "U-0113",
 ]

@@ -32,12 +32,13 @@ commit = "368c8a45fc036653463bd69a3931213db7f88ff2"
 
 [[tasks]]
 id = "T-1486"
-state = "backlog"
+state = "started"
 title = "Drop the false additionalProperties key from the listed input schemas -> no listed schema holds the key"
 description = "It changes src/flowgraph/mcp/tools.py (the key filter of _lean and its docstring, at 100 columns), tests/mcp/tools/test_tool_listed.py (test_the_schema_takes_no_other_argument asserts the key is absent from the listed inputSchema) and tests/mcp/tools/test_listed_without_extra.py (new, one test, marker view). The sample failed that one test alone, 8711 passed. docs/domain-model.md near line 1767 shows a dated pydantic schema, not the listed text, and is not changed. The first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_without_extra.py && uv run pytest -q -p no:cacheprovider tests/mcp && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "tool_listed of src/flowgraph/mcp/tools.py leaves out additionalProperties where its value is false, at every level, so none of the 33 listed schemas holds it; tests/mcp/tools/test_tool_listed.py asserts the key is absent; tests/mcp/tools/test_listed_without_extra.py passes"
 created = 2026-12-11 04:54:08+00:00
+started = 2026-12-11 05:12:38+00:00
 
 [[tasks]]
 id = "T-1487"

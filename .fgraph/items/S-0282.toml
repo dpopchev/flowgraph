@@ -127,12 +127,13 @@ commit = "4bd691c448a96aabef595c50c25b172bd4adf828"
 
 [[tasks]]
 id = "T-1576"
-state = "backlog"
+state = "started"
 title = "Read the repository of the pull request from the remote with git -> the url of the remote main tracks, in the https, ssh and visualstudio.com forms"
 description = "It changes src/flowgraph/development/pull_git.py, src/flowgraph/development/work_tree.py (wiring), src/flowgraph/tracker/repository.py, tests/development/git/test_remote_url.py (new, edge: real git with a bare origin) and tests/tracker/test_repository.py. From the draft of opus-s0282: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/development/git/test_remote_url.py tests/tracker/test_repository.py"
 expected_output = "remote_url(work_tree, beside) of src/flowgraph/development/pull_git.py runs git remote get-url on the remote beside tracks, raising GitError when it tracks none; repository_of reads the ssh v3 and visualstudio.com forms too"
 created = 2026-12-11 18:03:07+00:00
+started = 2026-12-11 18:18:03+00:00
 
 [[tasks]]
 id = "T-1577"

@@ -1,0 +1,22 @@
+id = "S-0287"
+state = "backlog"
+title = "Raise the items created in the tracker that enter the Backlog of the record from none to every one under the configured area, each with its external name"
+description = "Its Then and its complexity are amended in the Backlog from the decision of Q-0013 before it starts; the kind of the item is the one whose type and tags the mapping gives, read backwards."
+parent = "F-0052"
+realizes = 4
+about = [
+    "tracker",
+    "backlog",
+    "external-name",
+]
+complexity = "medium"
+created = 2026-12-11 11:32:03+00:00
+depends_on = [
+    "Q-0013",
+    "S-0284",
+]
+
+[criterion]
+given = "a pushed record and one item created by hand in Azure DevOps under the configured area, of a type the mapping names"
+when = "fgraph tracker pull"
+then = "The item is in the Backlog of the record under an id of its own, in the way the decision of Q-0013 gives, holding the external name, the title and the description of the item of the tracker, and a second run adds nothing."

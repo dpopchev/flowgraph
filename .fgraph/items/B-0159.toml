@@ -1,0 +1,20 @@
+id = "B-0159"
+state = "backlog"
+title = "Cut the tracker keys whose blank value fgraph config set refuses as taking a command line from every key but tracker.name to none"
+description = "From the hand-back of lane sonnet-s0279: _TAKES_BY_KEY of src/flowgraph/record/config_refusal.py names tracker.name alone; T-1537 to T-1541 did not name that file."
+about = [
+    "configuration",
+    "tracker",
+]
+complexity = "low"
+created = 2026-12-11 14:28:35+00:00
+depends_on = [
+    "S-0279",
+]
+filed_during = "S-0279"
+
+[criterion]
+observed = "fgraph config set tracker.type-story \"\" (and every tracker.type-, tracker.state-, tracker.tag- key, tracker.area and tracker.iteration) exits non-zero with the generic text \"tracker.type-story is \"\": it takes a command line\"; tracker.name is refused with a text fitted to it."
+expected = "A blank value of each tracker key is refused with a text that names what it takes: a type name, a state name, a tag, an area path or an iteration path."
+steps = "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.invalid\ngit init -q -b main .\nfgraph init\nfgraph config set tracker.type-story \"\""
+seen_on = "wi/S-0279 of flowgraph before its landing (fgraph 0.54.0 plus T-1536 to T-1541); read by lane sonnet-s0279, not run as these steps"

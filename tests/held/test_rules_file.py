@@ -50,6 +50,14 @@ def test_a_story_stated_in_rules_reads_back_equal(tmp_path: Path) -> None:
     assert read_work_item(tmp_path, ONE) == RULES
 
 
+def test_a_story_stated_in_invariants_under_the_key_invariants_reads_back_equal(
+    tmp_path: Path,
+) -> None:
+    write_work_item(tmp_path, RULES)
+    _rewritten(tmp_path, "rules = [", "invariants = [")
+    assert read_work_item(tmp_path, ONE) == RULES
+
+
 def test_a_story_stated_as_one_state_reads_back_as_before(tmp_path: Path) -> None:
     write_work_item(tmp_path, SCENARIO)
     assert read_work_item(tmp_path, ONE) == SCENARIO

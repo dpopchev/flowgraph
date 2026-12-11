@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field
 
 
 class CriterionFile(BaseModel):
@@ -23,7 +23,7 @@ class RulesFile(BaseModel):
 
     given: str
     when: str
-    rules: list[str]
+    rules: list[str] = Field(validation_alias=AliasChoices("rules", "invariants"))
 
 
 class CaseFile(BaseModel):

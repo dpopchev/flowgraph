@@ -1,5 +1,5 @@
 id = "S-0288"
-state = "started"
+state = "completed"
 title = "Raise the ways a Task in Backlog is made a guard from fgraph amend --guard alone to the tool amend of fgraph mcp too"
 description = "From the draft of haiku-b0156: _options of src/flowgraph/mcp/planning.py renders no boolean as a bare flag, so the tool amend cannot pass --guard. Filed on the word of the developer of 2026-12-11 (go). The size of the tools array follows B-0154#2."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-11 12:55:22+00:00
 started = 2026-12-11 21:28:30+00:00
+completed = 2026-12-11 21:33:47+00:00
 agent = "haiku-s0288"
+commit = "1ff857689"
 depends_on = [
     "B-0156",
 ]

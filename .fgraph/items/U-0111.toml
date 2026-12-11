@@ -1,0 +1,15 @@
+id = "U-0111"
+state = "backlog"
+title = "Keep docs/domain-model.md saying that a guard is not made a plain Task again, near the lines U-0110 rewrote"
+description = "Lane haiku-u0110 dropped the clause \"or a guard no longer one\" with the stale sentence, though it is still true: fgraph amend --help at 0.55.0 lists --guard and nothing that clears it."
+about = [
+    "guard",
+]
+complexity = "low"
+created = 2026-12-11 21:39:56+00:00
+filed_during = "U-0110"
+
+[criterion]
+given = "docs/domain-model.md near lines 167-173 naming how a Task is made a guard, the clause that a guard cannot be made no longer one dropped by U-0110, and fgraph amend taking --guard with no way to clear it (fgraph amend --help)"
+when = "a reader looks up in docs/domain-model.md whether a guard can be made a plain Task again"
+then = "the paragraph says there is no way yet to make a guard a plain Task again (a Task is removed and added anew), as fgraph amend --help shows"

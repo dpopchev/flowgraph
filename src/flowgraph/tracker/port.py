@@ -9,7 +9,6 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from flowgraph.item.external import ExternalName
-from flowgraph.record.config import ConfigError
 from flowgraph.record.config_file import TrackerName
 from flowgraph.tracker.port_text import Text, WriteText
 
@@ -71,7 +70,7 @@ class TrackerAccess:
     token: str = field(default="", repr=False, compare=False)
 
 
-class TrackerError(ConfigError):
+class TrackerError(Exception):
     """A call the tracker refused or that failed, said as a refusal of the push (exit 2)."""
 
 

@@ -18,7 +18,7 @@ from flowgraph.store.store import OpenStore, Store, open_files
 from flowgraph.tracker import MESSAGE, push_rows, push_written
 from flowgraph.tracker.drift import DriftRow, drift_text, drifts_of
 from flowgraph.tracker.last import LAST, merged, read_last, write_last
-from flowgraph.tracker.port import OpenTracker, TokenRefusedError
+from flowgraph.tracker.port import OpenTracker, TokenRefusedError, TrackerError
 from flowgraph.tracker.push import PushRow, place_of, token_refused, tracker_access
 from flowgraph.tracker.step import steps_of
 from flowgraph.tracker.token import read_token
@@ -155,6 +155,6 @@ def followed(
             for step in steps:
                 port.step(step)
                 left.remove(ids[step.name])
-    except ConfigError as failure:
+    except (ConfigError, TrackerError) as failure:
         return replace(said, warning=said.warning + _not_reached(left, failure))
     return said

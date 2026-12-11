@@ -40,14 +40,6 @@ RECORD = (
         *("--about", "other", "--mark", "standing"),
     ],
 )
-# The lines of no mark: one about gate, part of lane, and one that governs src/gate.py.
-UNMARKED = (
-    ["note", "S-0001", "--decision", "the gate was slow", "--about", "gate"],
-    [
-        *("note", "S-0001", "--finding", "the gate was read"),
-        *("--governs", "src/gate.py", "--about", "other"),
-    ],
-)
 THROUGH = ["about", "--through"]
 IDS = ["src/gate.py", "lane", "src/new.py"]
 TEXT = (
@@ -71,14 +63,6 @@ def record(tmp_path: Path) -> Path:
     for argv in RECORD:
         assert fgraph(argv, tmp_path).status == 0
     return tmp_path
-
-
-@pytest.fixture
-def unmarked(record: Path) -> Path:
-    """The record with the lines of no mark noted after its own."""
-    for argv in UNMARKED:
-        assert fgraph(argv, record).status == 0
-    return record
 
 
 def last_error_line(outcome: Outcome) -> str:
@@ -143,14 +127,6 @@ def test_a_term_gives_the_lines_about_it(record: Path) -> None:
 
 def test_an_open_line_is_left_out(record: Path) -> None:
     assert "S-0001#3" not in refs(record, "gate", "src/gate.py")
-
-
-@pytest.mark.parametrize("id_", ["gate", "src/gate.py"])
-def test_a_line_of_no_mark_is_left_out(unmarked: Path, id_: str) -> None:
-    document = as_json(unmarked, id_, "src")
-    listed = [part["ref"] for part in document["governed_by"]]
-    reached = [part["name"] for part in document["terms"]]
-    assert (listed, reached) == (["S-0001#2", "S-0001#1"], ["gate", "lane"])
 
 
 def test_a_folder_gives_the_lines_that_govern_it_not_those_of_files_inside(record: Path) -> None:

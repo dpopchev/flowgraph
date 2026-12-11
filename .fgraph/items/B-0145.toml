@@ -20,9 +20,12 @@ seen_on = "fgraph 0.48.0 (main at a7982c2d)"
 
 [[tasks]]
 id = "T-1492"
-state = "backlog"
+state = "completed"
 title = "Change the filter of several ids in fgraph about --through from the mark standing to the lines not open -> fgraph about lane gate --through lists S-0001#1 as fgraph about lane --through does"
 description = "It changes src/flowgraph/about/several.py (several_rules filters with newest_first(settled(collected(store)), None), settled from src/flowgraph/across/knowledge_settled.py; the imports live_entries, STANDING and mark_name go; 167 lines), docs/reference.md (the paragraph of fgraph about ID... --through, near lines 406-423: \"lists each live standing line once\" becomes the live lines that are not open, and \"the terms under it\" becomes the terms above it), tests/functional/test_about_several_unmarked.py (new) and tests/functional/test_about_several.py (test_a_line_of_no_mark_is_left_out, its UNMARKED and its unmarked fixture removed; they pinned the filter of T-1237). If tests/about or tests/functional/test_about_through.py does not exist the second command names what does. The sample failed exactly those two cases, 8817 passed. From the draft of sonnet-b0145 at 1dac8aec, which reproduced the Bug on main after S-0273; the first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_about_several_unmarked.py tests/functional/test_about_several.py && uv run pytest -q -p no:cacheprovider tests/about tests/functional/test_about_term.py tests/functional/test_about_through.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "fgraph about ID... --through lists the live lines that are not open, as fgraph about TERM --through does (B-0115#4): a line of no mark is listed, an open line and a superseded line are not, for a term and for a path; tests/functional/test_about_several_unmarked.py holds the steps of B-0145 (about lane, about lane gate and about gate lane each list S-0001#1); the test of tests/functional/test_about_several.py that pinned the old filter is gone"
 created = 2026-12-11 07:18:18+00:00
+started = 2026-12-11 07:18:48+00:00
+completed = 2026-12-11 07:24:19+00:00
+commit = "62eb3a2b05b444d19dda65f7558e83e5b6907587"

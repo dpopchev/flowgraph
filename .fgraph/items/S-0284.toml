@@ -99,3 +99,12 @@ about = [
     "tracker",
     "drift",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Accepted as built, from the hand-back of lane sonnet-s0284: the line of a new item is tab-separated as every drift line (NAME, new, TITLE), so the output reads the same through cut; drift.py holds its own DriftRow with the description, read from the store by said.py; .fgraph/tracker-last.toml is committed through Written.also. A description is never written by a push, so its last written value is empty and an empty description in the tracker is no drift; a description written in the tracker against a record description is a drift. Why: one separator keeps the output one table; no change to PushRow keeps the push untouched. Decided by the coordinator on 2026-12-11 under F-0052#3."
+noted = 2026-12-11 21:30:38+00:00
+about = [
+    "tracker",
+    "drift",
+]

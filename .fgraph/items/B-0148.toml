@@ -1,6 +1,7 @@
 id = "B-0148"
 state = "backlog"
 title = "No at the verify of B-0147: Cut the landings whose failed push leaves the record files of the landing rolled back and uncommitted in the checkout from seen once to none"
+complexity = "low"
 created = 2026-12-11 07:09:54+00:00
 amends = "B-0147"
 

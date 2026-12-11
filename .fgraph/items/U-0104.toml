@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "B-0156"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-u0104 on main after 06b960a83, fgraph installed from that landing, in a throwaway repository: fgraph amend S-0001 --guard on a Story in Backlog exit 2, \"fgraph: error: S-0001 has no guard: only a Task states them\". Read by the coordinator on main: the docstring of Amendment in src/flowgraph/work_item/amend.py says \"The output, the check and the guard are the parts of a Task, which fgraph amend takes too; a work item refuses them.\""
+on = 2026-12-11 13:15:15+00:00
+
 [criterion]
 given = "main after B-0156, where TASK_PARTS of src/flowgraph/work_item/amend.py holds guard beside output and check"
 when = "fgraph amend S-nnnn --guard is run on a Story in Backlog"

@@ -10,12 +10,12 @@ either.
 
 from collections.abc import Iterable
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import UTC, datetime, tzinfo
 
+from flowgraph.across.knowledge_day import none_listed, sought
 from flowgraph.across.term_about import term_asked
-from flowgraph.criterion import said
 from flowgraph.feature import feature_detail
-from flowgraph.knowledge import utc_day
+from flowgraph.knowledge import zoned_day
 from flowgraph.knowledge.model import (
     DECISION,
     DEVIATION,
@@ -70,14 +70,6 @@ def chosen_kind(kind: str | None) -> str | None:
 def chosen_mark(mark: str | None) -> str | None:
     """The mark the list is narrowed to; None for none. Raises MarkError for any other word."""
     return None if mark is None else mark_name(make_mark(mark))
-
-
-def sought(text: str | None) -> str | None:
-    """The text the list is searched for as it is given; None for no search.
-
-    Raises EmptyPartError naming the search when the text is blank.
-    """
-    return None if text is None else said("search", text)
 
 
 def entries_of(item: str, rows: Iterable[KnowledgeRow]) -> list[KnowledgeEntry]:
@@ -164,18 +156,17 @@ def knowledge_text(
     search: str | None = None,
     live: bool = False,
     mark: str | None = None,
+    zone: tzinfo = UTC,
 ) -> str:
     """The entries as the lines fgraph knowledge writes, or one line saying there are none.
 
-    Each is under its ref, or its item's id; it ends as fgraph show ends it (S-0081).
+    Each is under its ref, or its item's id; it ends as fgraph show ends it (S-0081); its day is
+    in the zone.
     """
     if not entries:
-        about_it = "" if about is None else f" about {about}"
-        held = "" if search is None else f" holding {search!r}"
-        only = ("live " if live else "") + (f"{mark} " if mark else "")
-        return f"no {only}{kind or 'knowledge'} lines{about_it}{held} in the record\n"
+        return none_listed(kind, about, search, live, mark)
     return "".join(
-        f"{utc_day(entry.noted)}  {entry.kind}  {entry.ref or entry.item}  {entry.text}"
+        f"{zoned_day(entry.noted, zone)}  {entry.kind}  {entry.ref or entry.item}  {entry.text}"
         f"{mark_text(entry.mark)}{about_text(entry.about)}{governs_text(entry.governs)}\n"
         for entry in entries
     )
@@ -238,6 +229,7 @@ def show_knowledge(
     search: str | None = None,
     live: bool = False,
     mark: str | None = None,
+    zone: tzinfo = UTC,
 ) -> str:
     """The text fgraph knowledge gives: the text of listed_knowledge for the same options."""
     return knowledge_text(
@@ -247,4 +239,5 @@ def show_knowledge(
         search,
         live,
         chosen_mark(mark),
+        zone,
     )

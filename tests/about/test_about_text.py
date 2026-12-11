@@ -1,6 +1,7 @@
 """The text of the links of an item, a term and a file: each heading that holds a line."""
 
 from datetime import UTC, datetime
+from zoneinfo import ZoneInfo
 
 import pytest
 
@@ -134,3 +135,14 @@ def test_a_file_lists_the_lines_that_govern_it_then_the_items_that_touched_it() 
 
 def test_a_file_with_neither_is_said_in_one_line() -> None:
     assert file_text(BARE_FILE) == "no commit of the record touched work.txt\n"
+
+
+def test_the_day_of_a_line_of_an_item_is_in_the_zone_given() -> None:
+    late = ItemLinks(
+        "S-0002",
+        "a title",
+        {},
+        [],
+        [KnowledgeRow("decision", datetime(2026, 1, 1, 23, 30, tzinfo=UTC), "one gate")],
+    )
+    assert "decision  2026-01-02 EET  S-0002#1" in item_text(late, ZoneInfo("Europe/Sofia"))

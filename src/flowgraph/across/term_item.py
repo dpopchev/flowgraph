@@ -189,12 +189,12 @@ def items_about(name: str, store: Store) -> list[str]:
     return [detail.id for detail in [*details, *features] if name in detail.about]
 
 
-def term_head(name: str, store: Store) -> str:
+def term_head(name: str, store: Store, zone: tzinfo = UTC) -> str:
     """The head of the text of the term of that name: its meaning, its relations, its day added.
 
     Raises TermNotFoundError when the record holds no such term.
     """
-    return _head_text(_head_of(name, store))
+    return _head_text(_head_of(name, store), zone)
 
 
 def show_term(name: str, store: Store, zone: tzinfo = UTC) -> str:

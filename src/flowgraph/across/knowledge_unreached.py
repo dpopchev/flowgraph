@@ -7,6 +7,7 @@ the item lands.
 """
 
 from collections.abc import Iterable
+from datetime import UTC, tzinfo
 
 from flowgraph.across.knowledge_list import KnowledgeEntry, knowledge_text
 from flowgraph.across.relation_depends import record_standing
@@ -48,6 +49,8 @@ def unreached_entries(
     ]
 
 
-def unreached_text(entries: list[KnowledgeEntry], kind: str | None, search: str | None) -> str:
+def unreached_text(
+    entries: list[KnowledgeEntry], kind: str | None, search: str | None, zone: tzinfo = UTC
+) -> str:
     """The entries as fgraph knowledge writes them, or the one line saying there are none."""
-    return knowledge_text(entries, kind, None, search, True) if entries else NONE
+    return knowledge_text(entries, kind, None, search, True, None, zone) if entries else NONE

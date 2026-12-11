@@ -69,6 +69,7 @@ def view_said(
                     args.live,
                     args.unreached,
                     args.mark,
+                    config.time.zone,
                 )
             )
         case "terms":
@@ -79,10 +80,16 @@ def view_said(
             if len(args.id) > 1:
                 if not args.through:
                     raise AboutThroughError(SEVERAL_THROUGH)
-                return Said(several_about(args.id, store, cwd, open_git, args.format))
+                return Said(
+                    several_about(args.id, store, cwd, open_git, args.format, config.time.zone)
+                )
             if args.through:
-                return Said(through_item(args.id[0], store, cwd, open_git, args.format))
-            return Said(about_item(args.id[0], store, cwd, open_git, record, args.format))
+                return Said(
+                    through_item(args.id[0], store, cwd, open_git, args.format, config.time.zone)
+                )
+            return Said(
+                about_item(args.id[0], store, cwd, open_git, record, args.format, config.time.zone)
+            )
         case "brief":
             return brief_output(
                 args.id, args.format, store, record, open_git, not_named=args.not_named
@@ -94,7 +101,13 @@ def view_said(
             return path_scope(args.path, cwd, store, record, open_git, branches)
         case "context":
             return Said(
-                context_output(args.budget, store, tops_of(config.status), start_limit_of(config))
+                context_output(
+                    args.budget,
+                    store,
+                    tops_of(config.status),
+                    start_limit_of(config),
+                    config.time.zone,
+                )
             )
         case "shortfall":
             root = tree_root(record, open_git)

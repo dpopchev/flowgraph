@@ -9,6 +9,7 @@ as plain data and writes nothing.
 
 import json
 from dataclasses import dataclass
+from datetime import UTC, tzinfo
 from pathlib import Path
 from textwrap import indent
 
@@ -113,7 +114,12 @@ def several_rules(
 
 
 def several_about(
-    ids: list[str], store: Store, directory: Path, open_git: OpenGit, format_: str
+    ids: list[str],
+    store: Store,
+    directory: Path,
+    open_git: OpenGit,
+    format_: str,
+    zone: tzinfo = UTC,
 ) -> str:
     """The lines and terms of several ids, as text or as JSON; the format is chosen first.
 
@@ -122,18 +128,21 @@ def several_about(
     """
     chosen = chosen_about_format(format_)
     read, rules = several_rules(ids, store, directory, open_git)
-    return several_json(ids, read, rules) if chosen == JSON else several_text(read, rules)
+    return several_json(ids, read, rules) if chosen == JSON else several_text(read, rules, zone)
 
 
-def several_text(read: Asked, rules: Rules) -> str:
+def several_text(read: Asked, rules: Rules, zone: tzinfo = UTC) -> str:
     """The rules as text, then the paths not in the repository under their heading.
 
-    Each line is worded as fgraph knowledge words it, so it can be cited by its ref.
+    Each line is worded as fgraph knowledge words it, so it can be cited by its ref; its day is
+    in the zone.
     """
     if not rules.governed_by:
         body = f"no live standing line of the record governs or is about {rules.path}\n"
     else:
-        body = _section("Governed by", knowledge_text(list(rules.governed_by), None, None))
+        body = _section(
+            "Governed by", knowledge_text(list(rules.governed_by), None, None, zone=zone)
+        )
     terms = "".join(
         f"{each.name}  {each.meaning}  ({each.source} {each.relation} {each.name})\n"
         for each in rules.terms

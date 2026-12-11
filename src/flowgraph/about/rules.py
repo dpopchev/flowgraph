@@ -6,6 +6,7 @@ plain data. Pure: it reads what it is given and changes nothing.
 
 import json
 from dataclasses import dataclass
+from datetime import UTC, tzinfo
 
 from flowgraph.about.document import entry_part
 from flowgraph.across.knowledge_governed import governed_text
@@ -37,15 +38,18 @@ class Rules:
     terms: tuple[RuleTerm, ...]
 
 
-def rules_text(rules: Rules) -> str:
-    """The rules as text: one line when no live line governs the path, else the lines and terms."""
+def rules_text(rules: Rules, zone: tzinfo = UTC) -> str:
+    """The rules as text: one line when no live line governs the path, else the lines and terms.
+
+    The day of a line is in the zone.
+    """
     if not rules.governed_by:
         return f"no live line of the record governs {rules.path}\n"
     terms = "".join(
         f"  {each.name}  {each.meaning}  ({each.source} {each.relation} {each.name})\n"
         for each in rules.terms
     )
-    return governed_text(rules.governed_by) + (f"Terms\n{terms}" if terms else "")
+    return governed_text(rules.governed_by, zone) + (f"Terms\n{terms}" if terms else "")
 
 
 def rules_json(rules: Rules) -> str:

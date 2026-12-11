@@ -7,6 +7,7 @@ term it is a kind of or part of (S-0266). A shell of the view: it reads the reco
 data and writes nothing.
 """
 
+from datetime import UTC, tzinfo
 from pathlib import Path
 
 from flowgraph.about.document import JSON, TEXT, chosen_about_format
@@ -41,7 +42,12 @@ THROUGH_TAKES = (
 
 
 def through_item(
-    item: str, store: Store, directory: Path, open_git: OpenGit, format_: str = TEXT
+    item: str,
+    store: Store,
+    directory: Path,
+    open_git: OpenGit,
+    format_: str = TEXT,
+    zone: tzinfo = UTC,
 ) -> str:
     """What the work item waits for through depends on, as text or as JSON.
 
@@ -49,18 +55,18 @@ def through_item(
     that is no id, no ref and no term of the record is the path of a file when it is a file from
     the directory or a line governs it: its rules answer, git never asked. Raises
     AboutThroughError for any other text, a Feature id included, and the refusal of `fgraph show`
-    for an id the record holds no work item of.
+    for an id the record holds no work item of. The days of a line are in the zone.
     """
     chosen = chosen_about_format(format_)
     if "#" in item:
-        return _line_touched(item, store, chosen)
+        return _line_touched(item, store, chosen, zone)
     try:
         placed = parse_shown_id(item)
     except ItemIdError as error:
         if _is_term(item, store):
-            return _term(item, store, chosen)
+            return _term(item, store, chosen, zone)
         if _is_file(item, store, directory, open_git):
-            return _rules(item, store, directory, open_git, chosen)
+            return _rules(item, store, directory, open_git, chosen, zone)
         raise AboutThroughError(THROUGH_TAKES.format(item=item)) from error
     if not isinstance(placed, WorkItemId):
         raise AboutThroughError(THROUGH_TAKES.format(item=item))
@@ -87,14 +93,16 @@ def _is_term(text: str, store: Store) -> bool:
     return is_term_name(text) and text in store.terms.find_term_names()
 
 
-def _term(name: str, store: Store, chosen: str) -> str:
+def _term(name: str, store: Store, chosen: str, zone: tzinfo) -> str:
     """The live lines that are not open about the term and the terms above it, as text or JSON."""
     held = {each: store.terms.load_term(each) for each in store.terms.find_term_names()}
     rules = term_rules(name, settled(collected(store)), held, rows_by_id(store).values())
-    return term_json(rules) if chosen == JSON else term_text(rules)
+    return term_json(rules) if chosen == JSON else term_text(rules, zone)
 
 
-def _rules(text: str, store: Store, directory: Path, open_git: OpenGit, chosen: str) -> str:
+def _rules(
+    text: str, store: Store, directory: Path, open_git: OpenGit, chosen: str, zone: tzinfo
+) -> str:
     """The live lines that are not open and govern the file, and the terms they reach.
 
     The answer is text or JSON.
@@ -112,10 +120,10 @@ def _rules(text: str, store: Store, directory: Path, open_git: OpenGit, chosen: 
         if each.name in held
     )
     rules = Rules(text, tuple(governed), reached)
-    return rules_json(rules) if chosen == JSON else rules_text(rules)
+    return rules_json(rules) if chosen == JSON else rules_text(rules, zone)
 
 
-def _line_touched(text: str, store: Store, chosen: str) -> str:
+def _line_touched(text: str, store: Store, chosen: str, zone: tzinfo) -> str:
     """What the knowledge line of the ref in the text touched; the ref is read in any spelling."""
     item, mark, place = text.rpartition("#")
     ref = f"{id_spelled(item)}{mark}{place}"
@@ -125,4 +133,4 @@ def _line_touched(text: str, store: Store, chosen: str) -> str:
             f"{text} is no knowledge line of the record: "
             "fgraph knowledge lists each line with its ref"
         )
-    return touched_json(touched) if chosen == JSON else touched_text(touched)
+    return touched_json(touched) if chosen == JSON else touched_text(touched, zone)

@@ -63,14 +63,12 @@ def test_a_term_shows_the_day_added_in_the_zone(tmp_path: Path) -> None:
     assert run(["show", "gate"], tmp_path).out.endswith("  added  2026-01-02 EET\n")
 
 
-@XFAIL
 def test_knowledge_lists_the_day_in_the_zone(tmp_path: Path) -> None:
     assert run(["knowledge"], zoned(tmp_path)).out.startswith(
         "2026-01-02 EET  finding  S-0001#1  the file holds it"
     )
 
 
-@XFAIL
 def test_about_lists_the_day_in_the_zone(tmp_path: Path) -> None:
     assert "2026-01-02 EET" in run(["about", "S-0001"], zoned(tmp_path)).out
 

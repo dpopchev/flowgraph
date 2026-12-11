@@ -1,0 +1,15 @@
+id = "B-0160"
+state = "backlog"
+title = "Cut the releases fgraph release tags and pushes before the developer sees the computed bump from every one to none"
+description = "Filed from the inbox note 2026-12-11-myclaude-release-bump.md of the myclaude session, as written. Constraint: a pushed tag is never moved or deleted, so the choice of bump comes before the push. Proposed term: bump -- which part of the version the release raises (major, minor or patch). Example, about 1 release in 3 of myclaude: B-0001, B-0002, B-0003 since v2.34.0 -> the line \"next v2.35.0 (minor: B-0001, B-0002, B-0003 are Bugs); tag with --minor, --patch or --version\"."
+about = [
+    "release",
+]
+complexity = "medium"
+created = 2026-12-11 15:29:10+00:00
+
+[criterion]
+observed = "On a record whose completed work items since the last v* tag are Bugs alone, fgraph release with no --version prints \"tagged vX.(Y+1).0\" and \"pushed vX.(Y+1).0 to origin\", with no step where a patch can be chosen: in myclaude five Bugs that fixed only text since v2.34.0 were tagged and pushed as v2.35.0 (MINOR_KINDS = {STORY, BUG} of src/flowgraph/development/version.py, bump_of reads only the kinds)."
+expected = "The release names the computed version, the bump, and the ids and kinds of the items that raise it, before any tag is made, and tags only once the bump is confirmed or given as --patch or --minor; --version keeps working as the full override."
+steps = "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.invalid\nfgraph seed d --landed 1\ncd d\ngit tag v0.1.0\nfgraph add bug \"b\" --observed o --expected e --steps s --seen-on v --complexity low\nfgraph add task \"t\" --parent B-0001 --output o --check \"test -f done\"\nfgraph start B-0001\n(in the worktree of B-0001) touch done; fgraph start T-0001; fgraph commit T-0001 --message \"fix: b (B-0001, T-0001)\"; fgraph complete T-0001 --commit HEAD\nfgraph land B-0001 --message \"fix: b (B-0001)\"\nfgraph verify B-0001 --yes ran\nfgraph release"
+seen_on = "fgraph 0.54.0, in the record of myclaude"

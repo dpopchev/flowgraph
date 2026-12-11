@@ -24,6 +24,15 @@ invariants = [
     "A record with no tracker table makes no call.",
 ]
 
+[[tasks]]
+id = "T-1560"
+state = "backlog"
+title = "Move the tracker push case out of src/flowgraph/parser/command.py -> command.py at 241 lines or fewer, the push unchanged"
+description = "It changes src/flowgraph/parser/command.py (245 lines) and src/flowgraph/tracker/said.py (new). A refactoring under green, giving room for the follow of T-F. From the draft of sonnet-s0281 at 8a39b0798: the check exited 1 on main."
+check = "bash -c 'test \"$(wc -l < src/flowgraph/parser/command.py)\" -le 241 && test -f src/flowgraph/tracker/said.py && uv run pytest -q -p no:cacheprovider tests/tracker'"
+expected_output = "src/flowgraph/tracker/said.py holds push_said(store, config, open_tracker, record, open_git), the body of the case \"tracker\" push (push, commit, raise the failure), called by src/flowgraph/parser/command.py; the tracker tests pass unchanged"
+created = 2026-12-11 17:27:29+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "S-0281 is worked as seven Tasks from the draft of sonnet-s0281 on 8a39b0798: the push case moved out of src/flowgraph/parser/command.py, the key tracker.tag-blocked with the default blocked (so invariant 1 holds with no setup), a step on the port that reads the counterpart and writes only the state or tags that differ (the kind tag and the blocked tag alone; a tag a person put on it is kept), the items to step chosen by comparing the rows before and after a move, fgraph tracker push stepping the named items (a second run still writes nothing), and the moves start, block, unblock, complete, land and remove stepping after the commit, a failure one [WARN] line with exit 0, no tracker table no call; a guard Task holds the other moves and the failure cases. Not taken: an unset default of tracker.tag-blocked as the other tag keys have. Decided by the developer on 2026-12-11 (go)."

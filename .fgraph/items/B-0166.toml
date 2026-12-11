@@ -13,7 +13,7 @@ depends_on = [
 filed_during = "B-0165"
 
 [criterion]
-observed = "Read in the code by drafter haiku-b0165, not yet run: push_said of src/flowgraph/tracker/said.py calls write_last before commit_written, and a commit git refuses restores only the item files, so .fgraph/tracker-last.toml would stay modified after the push exits 2."
+observed = "fgraph tracker push refused at its commit (git with no identity) exits 2 and leaves .fgraph/tracker-last.toml written in the checkout (absent before the push, present after), as push_said of src/flowgraph/tracker/said.py writes it before commit_written; reproduced by drafter haiku-b0166 on the fake git: assert (2, True) == (2, False)."
 expected = "a push that fails at its commit leaves .fgraph/tracker-last.toml as it was (git status shows no change to it)."
 steps = "In an empty throwaway repository with no git identity in its environment nor config: fgraph init; set the tracker keys (tracker.name azure-devops, organization, project, area, iteration, the type and state keys, tracker.token-file to a token accepted by a test project), each with GIT_AUTHOR_* and GIT_COMMITTER_* set for that one command; fgraph add feature and one story under it, with the identity set; fgraph tracker push with no identity variables (exit 2); git status --short (expected: no .fgraph/tracker-last.toml line)."
 seen_on = "0.55.0 at 14985f5ff"

@@ -14,6 +14,9 @@ started = 2026-12-11 12:13:30+00:00
 completed = 2026-12-11 12:23:24+00:00
 agent = "sonnet-b0154"
 commit = "43c912725"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-11 12:23:25+00:00 },
+]
 
 [criterion]
 observed = "In the schema of the tool add_spike of fgraph mcp the description of the tool reads \"Add a Spike with its hypothesis, on main\" and that of hypothesis \"a yes/no question\", while the tool takes option and measure, which hold no description, and requires neither hypothesis."

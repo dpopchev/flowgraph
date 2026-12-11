@@ -59,3 +59,12 @@ created = 2026-12-11 07:57:27+00:00
 started = 2026-12-11 08:04:19+00:00
 completed = 2026-12-11 08:10:18+00:00
 commit = "9ccd4a19faf1b0ce85fcbb535bee08d1ad480af8"
+
+[[knowledge]]
+kind = "finding"
+text = "The meaning of the term spike cannot be amended in the record as the description of S-0276 asked: fgraph amend spike --means was refused with \"spike cannot be amended: it is a term of the process\", since a process term keeps the meaning fgraph gives it. Its meaning that names yes or no alone is then the text of fgraph itself, and a change of it would be a change to that text, not filed. Seen by the coordinator on 2026-12-11 after S-0276 landed at c1163b49a."
+noted = 2026-12-11 08:13:05+00:00
+about = [
+    "spike",
+    "term",
+]

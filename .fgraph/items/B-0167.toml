@@ -1,5 +1,5 @@
 id = "B-0167"
-state = "backlog"
+state = "started"
 title = "Cut the counterparts a push creates before git refuses its commit, which the next push creates again, from every one to none"
 description = "Seen by runner haiku-b0166 on 2026-12-12: the refused push created AB#3941 and AB#3942 before its commit (both set to Removed after). The second push was not run; it follows from the names not being kept (B-0166, B-0165#1). The same shape may hold for a pull that writes to the tracker under resolution record."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 23:22:38+00:00
+started = 2026-12-11 23:48:52+00:00
+agent = "haiku-b0167"
 filed_during = "B-0166"
 
 [criterion]

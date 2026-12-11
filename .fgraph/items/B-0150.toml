@@ -24,3 +24,15 @@ about = [
     "mcp-server",
     "landing",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The tool land of fgraph mcp left approved out by omission and takes it, as fgraph land --approved does, given only on the word of the developer. Why: the tool should do what the command line does, and the workaround of ~/.claude (its B-0143) exists only for this gap. Not taken: keeping the approval to the command line alone as a guard against agents. Decided by the developer on 2026-12-11 (omission)."
+noted = 2026-12-11 11:36:48+00:00
+about = [
+    "mcp-server",
+    "landing",
+]
+supersedes = [
+    "B-0150#1",
+]

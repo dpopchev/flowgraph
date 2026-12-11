@@ -1,7 +1,7 @@
 """The tracker a record mirrors its items in: the plan of their counterparts, and their push."""
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from flowgraph.feature import BlockedFeature
 from flowgraph.feature.state import named_feature
@@ -23,6 +23,7 @@ from flowgraph.tracker.push import (
     token_refused,
     tracker_access,
 )
+from flowgraph.tracker.step import steps_of
 from flowgraph.tracker.token import read_token
 from flowgraph.work_item.external import named_work_item
 
@@ -122,22 +123,32 @@ def push_written(store: Store, tracker: Tracker, open_tracker: OpenTracker) -> P
     are kept and the failure is given back with them, a refused token naming the key and the
     file it was read from. The token is read from the file tracker.token-file names. Raises
     ConfigError as the plan does, and TokenMissingError, before the tracker is opened, so
-    nothing is sent then.
+    nothing is sent then. Once every counterpart is created, each named item is brought in step
+    through the port: its counterpart is read and written only where its state or its tags
+    differ, so a second push writes nothing; a failure of a step ends the push as a create's.
     """
     rows = push_rows(store)
     creating = to_create(rows, tracker)
-    create = open_tracker(tracker_access(tracker, read_token)).create
+    port = open_tracker(tracker_access(tracker, read_token))
     names = names_held(rows)
     created: dict[str, ExternalName] = {}
     for each in creating:
         try:
-            name = create(named_under(each, names))
+            name = port.create(named_under(each, names))
         except TokenRefusedError as refused:
             return _pushed(created, token_refused(refused, tracker))
         except TrackerError as failure:
             return _pushed(created, failure)
         names[each.id] = created[each.id] = name
         _keep_name(store, each, name)
+    named = [replace(row, external_name=names.get(row.id)) for row in rows]
+    try:
+        for each_step in steps_of(None, named, tracker):
+            port.step(each_step)
+    except TokenRefusedError as refused:
+        return _pushed(created, token_refused(refused, tracker))
+    except TrackerError as failure:
+        return _pushed(created, failure)
     return _pushed(created)
 
 

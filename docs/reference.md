@@ -2148,9 +2148,14 @@ fgraph tracker push
 # fgraph: error: POST https://dev.azure.com/org/P/_apis/wit/workitems/$Issue returned 503 -- the names of the counterparts created are kept: F-0001
 ```
 
-An item that has an external name has its counterpart already and is skipped,
-so a second run creates nothing, prints nothing, exits 0 and makes no commit;
-a work item added later is created under the name its Feature holds.
+An item that has an external name has its counterpart already: a push brings it
+in step, reading the counterpart and writing its state, or its kind tag and its
+blocked tag (`tracker.tag-blocked`), only where they differ and keeping any tag
+a person put on it. So after a move of an item a push sends its state, and a
+second run creates nothing, writes nothing, prints nothing, exits 0 and makes
+no commit; a work item added later is created under the name its Feature holds.
+A failure of the tracker while bringing a counterpart in step ends the push with
+exit 2 as a failed create does.
 
 It refuses as the plan refuses, before any call to the tracker: a kind with no
 type or a bucket with no state exits 2 naming its key, and nothing is sent;

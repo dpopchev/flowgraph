@@ -23,6 +23,7 @@ def tracker_command(
         actions,
         "push",
         "create the counterpart of each Feature and work item in the tracker, the Features "
-        "first; print one line per counterpart created: its id, then its external name",
+        "first, and bring each counterpart in step with its item; print one line per "
+        "counterpart created: its id, then its external name",
     )
     return tracker, {"plan": plan, "push": push}

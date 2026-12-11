@@ -22,7 +22,13 @@ def run(argv: list[str], repo: FakeGit, tracker: FakeTracker) -> Outcome:
 
 
 @pytest.fixture
-def repo(tmp_path: Path) -> FakeGit:
+def first() -> FakeTracker:
+    """The tracker the record is pushed to the first time, which holds what that push made."""
+    return FakeTracker()
+
+
+@pytest.fixture
+def repo(tmp_path: Path, first: FakeTracker) -> FakeGit:
     """A record with a Feature, a started Story and a removed Bug, pushed once."""
     made = FakeGit(tmp_path / "project")
     for argv in SETUP:
@@ -31,7 +37,7 @@ def repo(tmp_path: Path) -> FakeGit:
         MAPPING + token_line(made.checkout), encoding="utf-8"
     )
     made.commit_all(made.checkout, "chore: map the tracker")
-    run(PUSH, made, FakeTracker())
+    run(PUSH, made, first)
     return made
 
 
@@ -63,3 +69,9 @@ def test_a_work_item_added_later_is_created_under_the_name_its_feature_holds(
     again = FakeTracker()
     run(PUSH, repo, again)
     assert [(each.title, each.parent) for each in again.created] == [("Another", "AB#1")]
+
+
+def test_a_second_run_sends_the_tracker_no_write(repo: FakeGit, first: FakeTracker) -> None:
+    before = list(first.stepped)
+    run(PUSH, repo, first)
+    assert first.stepped == before

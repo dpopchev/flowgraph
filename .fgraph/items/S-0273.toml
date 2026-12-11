@@ -31,13 +31,15 @@ commit = "2ab93bbcc7dbf537a0649b9e2e62b644fe29aa5d"
 
 [[tasks]]
 id = "T-1452"
-state = "started"
+state = "completed"
 title = "Read fgraph about T1 T2 --through up through the terms above each asked term -> about lane gate --through reads its terms up"
 description = "It changes src/flowgraph/about/several.py (several_rules builds its terms from terms_above and drops the import of terms_under; its docstring; the standing filter at lines 100-103 stays, B-0145 apart and serialized with this Task), tests/functional/test_about_several_up.py (new), tests/functional/test_about_several.py (test_a_term_gives_the_lines_about_a_term_under_it rewritten to the up read and renamed; test_a_line_of_no_mark_is_left_out[lane] redone with the asked term the lower one, never by changing the standing filter; its body was not read by the drafter) and docs/domain-model.md (near lines 1099-1109, the sentence on the two opposite reads). From the draft of sonnet-s0273; the first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_about_several_up.py && uv run pytest -q -p no:cacheprovider tests/functional/test_about_several.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright'"
 expected_output = "With the record of the first Task and a third term part-of lane holding a standing line, fgraph about lane gate --through lists the standing lines about each asked term and the terms above them, as fgraph about lane --through does, and not the line about the part of lane; fgraph about gate lane --through gives the same set; the filter of standing lines is unchanged"
 created = 2026-12-10 17:11:56+00:00
 started = 2026-12-11 06:59:03+00:00
+completed = 2026-12-11 07:02:14+00:00
+commit = "db2dc5456aa048b1edf297958838f752877826ed"
 
 [[tasks]]
 id = "T-1453"

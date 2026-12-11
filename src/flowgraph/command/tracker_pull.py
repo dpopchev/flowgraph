@@ -9,14 +9,16 @@ importing command/ would make the two subpackages import each other.
 import argparse
 from collections.abc import Collection, Iterable
 from dataclasses import dataclass
-from datetime import datetime, tzinfo
+from datetime import tzinfo
 from pathlib import Path
 
 from flowgraph.across.feature_item import is_feature_id
 from flowgraph.command.amend import amend_named
+from flowgraph.command.tracker_moved import blocked_in, put_back, removed_on_main
 from flowgraph.development.commit import OpenGit, Said, commit_written
 from flowgraph.development.git import GitError
 from flowgraph.development.on_main import check_on_main
+from flowgraph.development.remove_started import branch_removed
 from flowgraph.development.worktrees import written_in
 from flowgraph.item.commands import Written
 from flowgraph.item.id import parse_work_item_id_of_any_kind
@@ -24,10 +26,9 @@ from flowgraph.knowledge import DEVIATION, make_knowledge_line
 from flowgraph.record import Config, Now
 from flowgraph.record.config_file import Resolution
 from flowgraph.record.listing import Bucket
-from flowgraph.record.tracker import Tracker
 from flowgraph.store.store import OpenStore, Store, open_files
 from flowgraph.tracker import push_rows
-from flowgraph.tracker.drift import Drift, DriftRow, New, drifts_of
+from flowgraph.tracker.drift import Drift, DriftRow, New, drifts_of, shown_at
 from flowgraph.tracker.last import (
     LAST,
     Last,
@@ -37,18 +38,11 @@ from flowgraph.tracker.last import (
     restore_last,
     write_last,
 )
-from flowgraph.tracker.port import (
-    ExternalName,
-    OpenTracker,
-    Port,
-    Seen,
-    Text,
-    TokenRefusedError,
-    TrackerError,
-)
-from flowgraph.tracker.pull import Pulled, PutBack, Taken, pull_text, pulled
+from flowgraph.tracker.port import OpenTracker, Seen, TokenRefusedError
+from flowgraph.tracker.pull import Pulled, Taken, pull_text, pulled
+from flowgraph.tracker.pull_moves import moves_last, moves_lines, moves_of, with_moves
 from flowgraph.tracker.push import place_of, token_refused, tracker_access
-from flowgraph.tracker.said import described, drift_said, push_said
+from flowgraph.tracker.said import drift_rows, drift_said, push_said
 from flowgraph.tracker.token import read_token
 from flowgraph.work_item import Amendment
 
@@ -65,14 +59,6 @@ class Answer:
     resolution: Resolution | None = None
 
 
-def _shown_at(at: str, zone: tzinfo) -> str:
-    """The ISO time as day and minute in the zone; text that is no time is shown as given."""
-    try:
-        return datetime.fromisoformat(at).astimezone(zone).strftime("%Y-%m-%d %H:%M")
-    except ValueError:
-        return at
-
-
 def deviation_text(each: Taken, zone: tzinfo) -> str:
     """The deviation of a started item that takes its text: the fields, the counterpart, who
     changed them there and when, in the zone."""
@@ -80,7 +66,7 @@ def deviation_text(each: Taken, zone: tzinfo) -> str:
     verb, them = ("are", "them") if len(each.fields) > 1 else ("is", "it")
     return (
         f"The {fields} of {each.id} {verb} taken from {each.name} by fgraph tracker pull, as "
-        f"{each.by} changed {them} in the tracker at {_shown_at(each.at, zone)}."
+        f"{each.by} changed {them} in the tracker at {shown_at(each.at, zone)}."
     )
 
 
@@ -92,16 +78,16 @@ def _amendment(each: Taken) -> Amendment:
     )
 
 
-def _places(taken: Iterable[Taken], record: Path, open_git: OpenGit) -> dict[str, Path]:
-    """The record of its worktree under the id of each work item taken whose Tasks are written
-    there; a Feature and a work item with no worktree are written on main."""
+def _places(ids: Iterable[str], record: Path, open_git: OpenGit) -> dict[str, Path]:
+    """The record of its worktree under each id of a work item whose Tasks are written there; a
+    Feature and a work item with no worktree are written on main."""
     places: dict[str, Path] = {}
-    for each in taken:
-        if is_feature_id(each.id):
+    for each in ids:
+        if is_feature_id(each):
             continue
-        where = written_in(record, open_git, parse_work_item_id_of_any_kind(each.id))
+        where = written_in(record, open_git, parse_work_item_id_of_any_kind(each))
         if where is not None:
-            places[each.id] = where
+            places[each] = where
     return places
 
 
@@ -111,38 +97,6 @@ def _take(each: Taken, started: bool, held: Store, now: Now, zone: tzinfo) -> No
         make_knowledge_line(DEVIATION, deviation_text(each, zone), now()) if started else None
     )
     amend_named(each.id, _amendment(each), None, held, deviation)
-
-
-def _put_back(
-    port: Port, put_back: Iterable[PutBack], tracker: Tracker
-) -> tuple[list[PutBack], TrackerError | None]:
-    """Put each counterpart back to the text of its item, in turn; those put back, and the
-    failure of the tracker that ended it early, none when every one was put back."""
-    done: list[PutBack] = []
-    for each in put_back:
-        try:
-            port.write_text(Text(ExternalName(each.name), each.title, each.description))
-        except TokenRefusedError as refused:
-            return done, token_refused(refused, tracker)
-        except TrackerError as failure:
-            return done, failure
-        done.append(each)
-    return done, None
-
-
-def _failed(failure: TrackerError, done: Iterable[PutBack]) -> TrackerError:
-    """The failure of a put back, naming the counterparts put back before it."""
-    kept = ", ".join(each.name for each in done) or "none"
-    return TrackerError(f"{failure} -- the text of the counterparts put back is kept: {kept}")
-
-
-def _rows(store: Store) -> list[DriftRow]:
-    """Every Feature and work item that names its counterpart, as a row of the drift."""
-    return [
-        DriftRow(row.id, row.external_name, row.title, described(store, row), row.bucket)
-        for row in push_rows(store)
-        if row.external_name
-    ]
 
 
 def answered(
@@ -183,6 +137,9 @@ def pull_said(
     under ask nothing is written. Under tracker and record the title and the description are kept
     as last written, in one commit with the item files, kept also when a put back fails midway,
     whose failure is then raised; a commit git refuses puts the file back as it was.
+    Under every resolution a counterpart moved to the removed state removes its item on main,
+    and the blocked tag blocks or unblocks a started work item where its Tasks are written; any
+    other state or tag drift is put back under record and asked otherwise (pull_moves).
     Off main it raises NotOnMainError; an unset key, a refused token and a TrackerError
     of the read are raised before any write.
     """
@@ -193,39 +150,43 @@ def pull_said(
         seen = port.read_all(place_of(config.tracker).area)
     except TokenRefusedError as refused:
         raise token_refused(refused, config.tracker) from refused
-    rows = _rows(store)
+    rows = drift_rows(store)
     found = drifts_of(rows, kept, seen, config.tracker)
     resolution = answer.resolution or config.tracker.resolution_text
-    pull = answered(found, rows, seen, resolution, answer.ids)
-    if not pull.taken and not pull.put_back:
-        return Said(pull_text(pull, config.time.zone))
-    places = _places(pull.taken, record, open_git)
+    moves = moves_of(found, push_rows(store), config.tracker, resolution, answer.ids)
+    gone = {each.id for each in moves.removed}
+    texts = [each for each in found if isinstance(each, New) or each.id not in gone]
+    pull = with_moves(answered(texts, rows, seen, resolution, answer.ids), moves)
+    zone = config.time.zone
+    if not (pull.taken or pull.put_back or moves.removed or moves.blocks or moves.put_back):
+        return Said(pull_text(pull, zone))
+    ids = {*(each.id for each in pull.taken), *(each.id for each in moves.blocks)}
+    places = _places(ids, record, open_git)
     elsewhere = {each: open_store(where) for each, where in places.items()}
     started = {row.id for row in rows if row.bucket == Bucket.IN_PROGRESS.value}
     for each in pull.taken:
-        _take(each, each.id in started, elsewhere.get(each.id, store), now, config.time.zone)
+        _take(each, each.id in started, elsewhere.get(each.id, store), now, zone)
+    blocked_in(moves, elsewhere, store, now, config)
     for each, where in places.items():
         commit_written(Written("", PULLED), elsewhere[each], where, open_git, config)
-    done, failure = _put_back(port, pull.put_back, config.tracker)
+    removals = removed_on_main(moves, store, now, config)
+    done, stepped, failure = put_back(port, pull.put_back, moves.put_back, config.tracker)
     written: Last = {
         each.name: {"title": each.title, "description": each.description}
         for each in (*pull.taken, *done)
     }
     last_text = read_last_text(record)
-    write_last(record, merged(kept, written))
+    write_last(record, merged(kept, merged(written, moves_last(moves, stepped))))
+    text = pull_text(pull, zone, moves_lines(moves, stepped))
     try:
-        said = commit_written(
-            Written(pull_text(pull, config.time.zone), PULLED, also=(LAST,)),
-            store,
-            record,
-            open_git,
-            config,
-        )
+        said = commit_written(Written(text, PULLED, also=(LAST,)), store, record, open_git, config)
     except GitError:
         restore_last(record, last_text)
         raise
+    for each in removals:
+        said = branch_removed(each, said, record, open_git, config)
     if failure is not None:
-        raise _failed(failure, done)
+        raise failure
     return said
 
 

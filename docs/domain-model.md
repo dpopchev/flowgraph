@@ -3223,14 +3223,17 @@ and its merge tool.
   so the push is never refused after its counterparts are created.
 - What `fgraph tracker push` last wrote of each counterpart is kept in
   `.fgraph/tracker-last.toml` (S-0284#1): a table per external name with the
-  title it was created with and the state of its last step, committed in the
-  push commit beside the files of the items that were named. It is no key of an
+  title it was created with, the state of its last step and `blocked`, `yes` or
+  `no`, whether its item was blocked then (S-0286), committed in the push
+  commit beside the files of the items that were named. It is no key of an
   item file, so no view of a work item changes; a counterpart created before
   the file has no title kept and is compared with the title of the record.
 - A drift is a change made in the tracker since the record last wrote a
   counterpart: a title, a description or a state of it that differs both from
   what its item implies now and from what `.fgraph/tracker-last.toml` holds
-  (S-0284#1). `fgraph tracker drift` lists each one, and each counterpart under
+  (S-0284#1); of the tags, the blocked tag alone is a drift, as the field
+  `blocked`, `yes` or `no`, compared with the flag of the item and the flag kept
+  (S-0286). `fgraph tracker drift` lists each one, and each counterpart under
   the area that no item names and that carries the tag `tracker.tag-new` names
   (by default `fgraph`, matched whole) as new, and writes nothing; a person
   opts an item in by tagging it (B-0164#2).
@@ -3246,6 +3249,20 @@ and its merge tool.
   refuses. After a pull under `tracker` or `record`, `.fgraph/tracker-last.toml`
   holds the `description` last written of each counterpart beside its title,
   committed with the item files, and a description equal to it is no drift.
+- A drift of a state is a move of the item, never a text (S-0286#1): a
+  counterpart moved to the removed state removes its item under every
+  resolution, through `remove_named` on `main` as `fgraph remove` does, its
+  reason naming the counterpart, who moved it (`System.ChangedBy`) and when
+  (`System.ChangedDate`, in `time.zone`); the item is in Backlog or started, or
+  a Feature the record lets go. The pure part is `flowgraph.tracker.pull_moves`,
+  the shell `flowgraph.command.tracker_moved`. The blocked tag put on the
+  counterpart of a started work item blocks it, waiting on `the tracker`, and
+  taken off unblocks it, through `block_named` and `unblock_named` in the file
+  its worktree holds (B-0162#3); a removal wins over a block of the same item.
+  Any other state, as `Done`, and the tag of any other item never move the
+  item: under `record` the counterpart is put back by a step of the port, a
+  `StepBack`, and its state and flag kept; under `tracker` and `ask` the drift
+  is listed as asked, as is a move of an item not named when ids are given.
 - A completed item is kept as `state = "completed"` with its `started` and
   `completed` times and its `commit` sha. A started Story's file may hold
   completed and removed Tasks; a completed Story's file holds only completed

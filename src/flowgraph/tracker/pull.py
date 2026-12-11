@@ -7,7 +7,7 @@ pull comes back as data and as text; nothing is read or written here.
 
 import html
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import tzinfo
 from typing import assert_never
@@ -112,13 +112,15 @@ def pulled(
     return Pulled(tuple(taken), tuple(put_back), tuple(asked))
 
 
-def pull_text(pull: Pulled, zone: tzinfo) -> str:
+def pull_text(pull: Pulled, zone: tzinfo, moved: Sequence[str] = ()) -> str:
     """One tab-separated line per item taken or put back: id, external name, taken or put back,
-    the fields; then the line of each drift asked; none says they are in step."""
+    the fields; then the lines moved; then the line of each drift asked; none says they are in
+    step."""
     lines = [f"{each.id}\t{each.name}\ttaken\t{', '.join(each.fields)}\n" for each in pull.taken]
     lines.extend(
         f"{each.id}\t{each.name}\tput back\t{', '.join(each.fields)}\n" for each in pull.put_back
     )
+    lines.extend(moved)
     if not lines and not pull.asked:
         return IN_STEP
     return "".join(lines) + (drift_text(pull.asked, zone) if pull.asked else "")

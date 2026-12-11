@@ -39,8 +39,10 @@ def tracker_command(
         "pull",
         "resolve each title and description edited in the tracker since the last push by "
         "tracker.resolution-text: under tracker the item takes them, under record the "
-        "counterpart is put back, under ask the drift is listed and nothing is written; print "
-        "one line per item taken or put back, then each drift asked",
+        "counterpart is put back, under ask the drift is listed and nothing is written; remove "
+        "each item whose counterpart was moved to the removed state, naming who moved it and "
+        "when, and list any other state as asked; print one line per item taken, put back or "
+        "removed, then each drift asked",
     )
     pull.add_argument(
         "ids",

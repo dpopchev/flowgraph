@@ -30,48 +30,63 @@ invariants = [
 
 [[tasks]]
 id = "T-1624"
-state = "backlog"
+state = "completed"
 title = "Keep the blocked flag in .fgraph/tracker-last.toml -> a push writes blocked = \"yes\" or \"no\" beside the state of each counterpart it steps"
 description = "It changes src/flowgraph/tracker/last.py (flag(blocked), docstring and the Last comment), src/flowgraph/tracker/__init__.py (push_written keeps blocked beside the state), tests/tracker/test_push_last.py (the expected dict gains blocked; the new test), tests/tracker/test_pull_command.py (two expected fragments gain blocked = \"no\"), docs/reference.md (the paragraph on what the push keeps) and docs/domain-model.md (the bullet on .fgraph/tracker-last.toml). Keep B-0165's restore around the main commit. From the draft of opus-s0286: the check exited 4 on main; under the sample three tests failed, all named here."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_last.py::test_a_blocked_item_is_kept_blocked"
 expected_output = "after fgraph tracker push every table of .fgraph/tracker-last.toml holds blocked, \"no\", or \"yes\" for a blocked item; no command prints different text"
 created = 2026-12-11 22:53:34+00:00
+started = 2026-12-11 22:54:18+00:00
+completed = 2026-12-11 22:55:09+00:00
+commit = "5dc663cdb4964fd46bbcdabfe114e9eafaff9f26"
 
 [[tasks]]
 id = "T-1625"
-state = "backlog"
+state = "completed"
 title = "List the blocked tag put on or taken off in the tracker as a drift -> fgraph tracker drift prints the blocked field, and nothing for a block made in the record"
 description = "It changes src/flowgraph/tracker/drift.py (DriftRow.blocked, the blocked field in _drifts_of_row by the tag rule of B-0164#3 and the kept flag, _time made public as shown_at, the docstring of drifts_of), src/flowgraph/tracker/said.py (drift_rows(store) passing row.blocked, used by drift_said), src/flowgraph/command/tracker_pull.py (_rows removed, drift_rows used), tests/tracker/test_drift_blocked.py (new), docs/reference.md (the fgraph tracker drift paragraph) and docs/domain-model.md (the drift bullet). From the draft of opus-s0286: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_drift_blocked.py"
 expected_output = "fgraph tracker drift prints \"S-0001	AB#3	blocked	no	yes	Ada	2026-12-11 10:00\" for a tag a person put on; a tag that only contains the word (blocked-later), or a record block with or without its tag, gives \"the record and the tracker are in step\""
 created = 2026-12-11 22:53:35+00:00
+started = 2026-12-11 22:55:14+00:00
+completed = 2026-12-11 22:57:07+00:00
+commit = "1d59a6dffda964438442388088bde6f49ef806ef"
 
 [[tasks]]
 id = "T-1626"
-state = "backlog"
+state = "completed"
 title = "Remove the item whose counterpart was moved to the removed state -> fgraph tracker pull prints \"S-0002	AB#3	removed	state\" and the item is removed with who and when"
 description = "It changes src/flowgraph/tracker/pull_moves.py (new, pure: Removal, Moves, MOVED_FIELDS, moves_of, _removable over push_rows, removal_reason, moves_last, moves_lines, with_moves), src/flowgraph/tracker/pull.py (pull_text takes the moved lines first), src/flowgraph/command/tracker_moved.py (new: removed_on_main through remove_named then reacted), src/flowgraph/command/tracker_pull.py (pull_said: moves after drifts_of, text drifts of removed items dropped, branch_removed after the main commit), src/flowgraph/parser/tracker.py (the help of pull), tests/tracker/moved.py (new helper), tests/tracker/test_pull_removed.py (new), docs/reference.md and docs/domain-model.md (the pull text). From the draft of opus-s0286: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_removed.py"
 expected_output = "a Backlog item is removed on main in one commit with .fgraph/tracker-last.toml, its reason \"AB#3 was moved to Removed in the tracker by Ada at 2026-12-11 10:00\"; a started work item is removed on main with the branch line of fgraph remove; a second pull says in step; with S-0001 --resolution tracker the removal of S-0002 is listed as asked and S-0002 stays in Backlog"
 created = 2026-12-11 22:53:36+00:00
+started = 2026-12-11 22:57:13+00:00
+completed = 2026-12-11 22:59:28+00:00
+commit = "43a9621dd7ee12da67386c8d2f4ae275f39d55f5"
 
 [[tasks]]
 id = "T-1627"
-state = "backlog"
+state = "completed"
 title = "Block the started work item whose counterpart was tagged blocked, and unblock it when the tag is taken off -> fgraph tracker pull prints blocked, then unblocked at the next pull"
 description = "It changes src/flowgraph/tracker/pull_moves.py (Blocking, WAITING_ON, block_reason, the blocked branch of _taken; a removal wins over a block), src/flowgraph/command/tracker_moved.py (blocked_in), src/flowgraph/command/tracker_pull.py (_places takes ids; blocks committed in the worktree with the text taken), tests/tracker/test_pull_blocked.py (new), docs/reference.md and docs/domain-model.md (the pull text). From the draft of opus-s0286: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_blocked.py"
 expected_output = "fgraph tracker pull prints \"S-0001	AB#2	blocked	blocked\" and fgraph show S-0001 prints the reason \"AB#2 was tagged blocked in the tracker by Ada at 2026-12-11 10:00\" and waiting on \"the tracker\", the block one commit of its wi/ branch; with the tag taken off the next pull prints \"S-0001	AB#2	unblocked	blocked\"; a block made in the record with no tag gives in step and stays blocked; a Backlog item tagged blocked is listed as a drift"
 created = 2026-12-11 22:53:37+00:00
+started = 2026-12-11 22:59:43+00:00
+completed = 2026-12-11 23:01:22+00:00
+commit = "81d23a953e0e5a3ba29abeb6f6b48d8bc47d219f"
 
 [[tasks]]
 id = "T-1628"
-state = "backlog"
+state = "completed"
 title = "List a state the record cannot take, as a counterpart moved to its completed state, and put it back or keep it by its resolution -> the item unchanged under every resolution"
 description = "It changes src/flowgraph/tracker/pull_moves.py (StepBack, Moves.put_back, _step through steps_of, the record and asked branches), src/flowgraph/command/tracker_moved.py (put_back: the text put-backs then the steps, taking in _put_back and _failed from tracker_pull.py), src/flowgraph/command/tracker_pull.py, tests/tracker/test_pull_state.py (new), docs/reference.md, docs/domain-model.md and README.md (the fgraph tracker pull row). From the draft of opus-s0286: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_state.py"
 expected_output = "under ask and tracker fgraph tracker pull lists \"S-0002	AB#3	state	To Do	Done	Ada	2026-12-11 10:00\" and commits nothing under ask; under record it prints \"S-0002	AB#3	put back	state\", the fake tracker records the step back to To Do and the kept state is refreshed; fgraph show S-0002 is the same before and after under all three"
 created = 2026-12-11 22:53:38+00:00
+started = 2026-12-11 23:01:39+00:00
+completed = 2026-12-11 23:05:19+00:00
+commit = "d418e338fbe5199be15305d1b71343393900516a"
 
 [[knowledge]]
 kind = "decision"

@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from datetime import datetime, tzinfo
 
 from flowgraph.record.tracker import Tracker
+from flowgraph.tracker.last import flag
 from flowgraph.tracker.port import Seen
 
 IN_STEP = "the record and the tracker are in step\n"
@@ -20,13 +21,14 @@ _TAGS = re.compile(r"<[^>]*>")
 @dataclass(frozen=True)
 class DriftRow:
     """An item of the record that has a counterpart: its id, the external name, its title, its
-    description and its bucket, none or a name of a bucket."""
+    description, its bucket, none or a name of a bucket, and whether it is blocked."""
 
     id: str
     name: str
     title: str
     description: str
     bucket: str | None
+    blocked: bool = False
 
 
 @dataclass(frozen=True)
@@ -69,7 +71,7 @@ def _tags(tags: str) -> list[str]:
 def _drifts_of_row(
     row: DriftRow, written: Mapping[str, str], seen: Seen, tracker: Tracker
 ) -> list[Drift]:
-    """The fields of one counterpart changed in the tracker: title, description, state."""
+    """The fields of one counterpart changed in the tracker: title, description, state, blocked."""
     state = tracker.states.get(str(row.bucket))
     # field, its value in the record, its value in the tracker, what was last written of it
     fields = [
@@ -83,6 +85,8 @@ def _drifts_of_row(
     ]
     if state is not None:
         fields.append(("state", state, seen.state, written.get("state")))
+    held = flag(tracker.tag_blocked in _tags(seen.tags))
+    fields.append(("blocked", flag(row.blocked), held, written.get("blocked")))
     return [
         Drift(row.id, row.name, name, record, held, seen.changed_by, seen.changed_at)
         for name, record, held, last in fields
@@ -102,8 +106,9 @@ def drifts_of(
     the record implies now and from what was last written under the external name; a
     description compares as plain text, and with none kept an empty one is no drift, since a
     push writes none. A counterpart with nothing kept is compared with the record alone.
-    Tags are no drift. A counterpart no item names is new only when its tags, split on ";", hold
-    the tag-new of the tracker whole.
+    Of the tags, only tracker.tag-blocked is a drift, as blocked, yes or no, its entries split on
+    ";" and matched whole. A counterpart no item names is new only when its tags, split on ";",
+    hold the tag-new of the tracker whole.
     """
     by_name = {str(each.name): each for each in seen}
     named = {row.name for row in rows}
@@ -119,7 +124,7 @@ def drifts_of(
     return tuple(drifts)
 
 
-def _time(at: str, zone: tzinfo) -> str:
+def shown_at(at: str, zone: tzinfo) -> str:
     """The ISO time as day and minute in the zone; text that is no time is shown as given."""
     try:
         return datetime.fromisoformat(at).astimezone(zone).strftime("%Y-%m-%d %H:%M")
@@ -143,7 +148,7 @@ def drift_text(found: Sequence[Drift | New], zone: tzinfo) -> str:
                 each.record,
                 each.tracker,
                 each.by,
-                _time(each.at, zone),
+                shown_at(each.at, zone),
             )
         )
         + "\n"

@@ -2152,8 +2152,9 @@ record.
 
 The push also keeps what it last wrote of each counterpart in
 `.fgraph/tracker-last.toml`, a table per external name holding the `title` the
-counterpart was created with and the `state` of its last step, committed in the
-same commit, also when a push fails midway. A second push changes no file and
+counterpart was created with, the `state` of its last step and `blocked`, `"yes"`
+or `"no"`, whether its item was blocked then, committed in the same commit, also
+when a push fails midway. A second push changes no file and
 makes no commit; a file that is no TOML is refused with exit 2 naming it.
 
 A started work item has its Tasks written in its worktree, so its name is
@@ -2229,8 +2230,11 @@ fgraph tracker drift
 A value of the tracker is a drift only when it differs from what the record
 implies now and from what `fgraph tracker push` last wrote of it
 (`.fgraph/tracker-last.toml`), so a move of the record not yet pushed is none;
-a description is compared as plain text, its tags stripped, and tags are never
-a drift. With nothing changed it prints `the record and the tracker are in step`
+a description is compared as plain text, its tags stripped. Of the tags, only
+the one `tracker.tag-blocked` names is a drift, listed as the field `blocked`,
+`no` then `yes` for the tag a person put on, the entries split on `;` and
+matched whole, so `blocked-later` is none; a block made in the record, its tag put on or not yet, is none, since
+`.fgraph/tracker-last.toml` keeps the flag last pushed (S-0286). With nothing changed it prints `the record and the tracker are in step`
 and exits 0. It writes nothing, in the record or in the tracker, takes no lock
 and makes no commit; it runs on `main` alone, as the push does, and exits 2
 naming the key or the failure when a key it needs is unset, the token is
@@ -2273,8 +2277,37 @@ fields. Under either, `.fgraph/tracker-last.toml` keeps the `title` and the
 put back fails midway; that failure then exits 2 naming the counterparts put
 back. A commit git refuses puts the file back as it was, so the drift stays listed. Under `ask` nothing is written, the drifts are listed, and `fgraph tracker
 push`, which writes no title or description of a counterpart once created,
-leaves them alone until they are answered. A state drift and a new item are
-left to `fgraph tracker drift`.
+leaves them alone until they are answered. A new item is left to `fgraph
+tracker drift`.
+
+A counterpart moved to the state `tracker.state-removed` names removes its item
+under every resolution, on `main`, as `fgraph remove` does, in the same commit
+as `.fgraph/tracker-last.toml`: an item in Backlog, a started work item, whose
+branch then goes or is left as `fgraph remove` says it, or a Feature the record
+lets go with its work items in Backlog. Its reason names the counterpart, who
+moved it and when, `AB#3 was moved to Removed in the tracker by Ada at
+2026-12-11 10:00`, and the pull prints `S-0002	AB#3	removed	state`; a drift of
+the text of that item is dropped. With ids given, the removal of an item not
+named is listed as asked and the item stays as it is (S-0286).
+
+A state the record cannot take, as a counterpart moved to `Done`, never moves
+its item, since a completion holds its commit. Under `ask` and `tracker` it is
+listed as asked, `S-0002	AB#3	state	To Do	Done	Ada	2026-12-11 10:00`, and
+nothing is written for it; under `record` the counterpart is stepped back to
+the state and the tag of its item, as a push steps it, the pull prints
+`S-0002	AB#3	put back	state`, and `.fgraph/tracker-last.toml` keeps the state
+and the flag put back. A state kept under `tracker` or `ask` is stepped back by
+the next push or move of the item.
+
+The tag `tracker.tag-blocked` names, put on the counterpart of a started work
+item, blocks it under every resolution, its reason `AB#2 was tagged blocked in
+the tracker by Ada at 2026-12-11 10:00`, waiting on `the tracker`, written in
+the file its worktree holds, one commit of its branch, as the push writes its
+external name; the pull prints `S-0001	AB#2	blocked	blocked`. The tag taken off
+unblocks it at the next pull, `S-0001	AB#2	unblocked	blocked`. A block made in
+the record is no drift, its tag put on or not yet, so it is left blocked; the
+tag on an item in Backlog, a completed one or a Feature is listed as asked,
+and put back under `record` as a state is.
 
 A drift is answered item by item: `fgraph tracker pull ID ... --resolution
 tracker|record` answers the drifts of the items given alone, by the resolution

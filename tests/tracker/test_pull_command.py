@@ -168,7 +168,8 @@ class TestUnderRecord:
         self, tracker: FakeTracker, repo: FakeGit
     ) -> None:
         held = (repo.checkout / LAST_FILE).read_text(encoding="utf-8")
-        assert '["AB#3"]\ndescription = ""\nstate = "Doing"\ntitle = "A story"\n' in held
+        kept = '["AB#3"]\nblocked = "no"\ndescription = ""\nstate = "Doing"\ntitle = "A story"\n'
+        assert kept in held
 
 
 class TestUnderAsk:
@@ -256,7 +257,10 @@ def test_a_put_back_that_fails_midway_keeps_the_last_written_of_the_first(
     repo = pushed(tmp_path, "record")
     outcome = run(PULL, repo, _FailsSecond(seen=EDITED))
     held = (repo.checkout / LAST_FILE).read_text(encoding="utf-8")
-    kept = ('["AB#3"]\ndescription = ""' in held, '["AB#4"]\ndescription' in held)
+    kept = (
+        '["AB#3"]\nblocked = "no"\ndescription = ""' in held,
+        '["AB#4"]\nblocked = "no"\ndescription' in held,
+    )
     assert (outcome.status, *kept) == (2, True, False)
 
 

@@ -106,6 +106,7 @@ def work_item_row(item: WorkItemState) -> WorkItemRow:
         superseded_by=superseded_by_of(item),
         amends=_named_text(item.relations.amends),
         verified="" if answer is None else answer.answer,
+        external_name=item.external_name,
     )
 
 
@@ -145,6 +146,7 @@ def work_item_detail(item: WorkItemState) -> WorkItemDetail:
         amended_by=[],
         verified=_verified_row(item),
         progress=[progress_row(line) for line in item.progress],
+        external_name=item.external_name,
         invariants=criterion_invariants(item.criterion) or None,
         cases=_case_rows(item.criterion),
         options=compared.get("options"),

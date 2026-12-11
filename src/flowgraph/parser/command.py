@@ -57,6 +57,8 @@ from flowgraph.status.next import start_limit, start_limit_of
 from flowgraph.status.terminal import Width
 from flowgraph.status.top import top_to_start
 from flowgraph.store.store import Store
+from flowgraph.tracker import push_written
+from flowgraph.tracker.port import OpenTracker
 from flowgraph.work_item import Complexity, make_complexity
 
 
@@ -182,6 +184,7 @@ def command_said(
     cwd: Path,
     run_check: RunGate,
     run_red: RunGate,
+    open_tracker: OpenTracker,
 ) -> Said | None:
     """Run the command the arguments name on the record; None when they name none.
 
@@ -196,7 +199,10 @@ def command_said(
     Task runs its check through run_check, its red run silently through run_red. A set of the
     configuration is committed by the configuration it leaves, so one that turns the commits off
     is left uncommitted. A release tags main, after the bump the configuration names, run through
-    run_gate, and pushes the tag when the configuration says so. Raises the refusal.
+    run_gate, and pushes the tag when the configuration says so. A tracker push creates the
+    counterparts in the tracker open_tracker opens and commits the names they were given; when
+    the tracker fails midway, the names got before are committed, then its failure is raised,
+    so the restore of a refusal does not take them back. Raises the refusal.
     """
     args = start_named(args, partial(top_to_start, store, start_limit(config.development)))
     check_command(args, store, record, open_git, config, cwd, run_check, run_red)
@@ -225,6 +231,12 @@ def command_said(
             return release_trunk(args.version, store, record, open_git, config, run_step=run_gate)
         case "sync":
             return sync_branch(record, open_git, config)
+        case "tracker" if args.action == "push":
+            pushed = push_written(store, config.tracker, open_tracker)
+            said = commit_written(pushed.written, store, record, open_git, config)
+            if pushed.failure is not None:
+                raise pushed.failure
+            return said
         case "status":
             limit = start_limit_of(config)
             tops = tops_asked(tops_of(config.status), every=args.all, backlog=args.backlog)

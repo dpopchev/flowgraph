@@ -1,4 +1,7 @@
-"""What the file of a Feature holds in each of its states, told apart by its state line."""
+"""What the file of a Feature holds in each of its states, told apart by its state line.
+
+Every state holds the external name of its counterpart in the tracker, when it has one.
+"""
 
 from typing import Annotated, Literal
 
@@ -13,6 +16,7 @@ class FeatureFile(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str
+    external_name: str | None = Field(default=None, pattern=r"\S")
     state: Literal["backlog"]
     title: str
     description: str = ""
@@ -28,6 +32,7 @@ class StartedFeatureFile(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str
+    external_name: str | None = Field(default=None, pattern=r"\S")
     state: Literal["started"]
     title: str
     description: str = ""
@@ -44,6 +49,7 @@ class BlockedFeatureFile(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str
+    external_name: str | None = Field(default=None, pattern=r"\S")
     state: Literal["blocked"]
     title: str
     description: str = ""
@@ -63,6 +69,7 @@ class CompletedFeatureFile(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str
+    external_name: str | None = Field(default=None, pattern=r"\S")
     state: Literal["completed"]
     title: str
     description: str = ""
@@ -81,6 +88,7 @@ class RemovedFeatureFile(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str
+    external_name: str | None = Field(default=None, pattern=r"\S")
     state: Literal["removed"]
     title: str
     description: str = ""

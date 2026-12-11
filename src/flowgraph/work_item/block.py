@@ -14,13 +14,12 @@ from flowgraph.work_item.id import WorkItemId
 from flowgraph.work_item.model import (
     BlockedWorkItem,
     CompletedWorkItem,
-    LoadWorkItem,
     RemovedWorkItem,
-    SaveWorkItem,
     StartedWorkItem,
     WorkItem,
     WorkItemState,
 )
+from flowgraph.work_item.ports import LoadWorkItem, SaveWorkItem
 from flowgraph.work_item.state import work_item_refusal
 
 
@@ -54,6 +53,7 @@ def blocked_work_item(
                 relations=item.relations,
                 about=item.about,
                 progress=item.progress,
+                external_name=item.external_name,
             )
         case WorkItem() | BlockedWorkItem() | CompletedWorkItem() | RemovedWorkItem():
             raise work_item_refusal(Move.BLOCK, item)
@@ -85,6 +85,7 @@ def unblocked_work_item(item: WorkItemState) -> StartedWorkItem:
                 relations=item.relations,
                 about=item.about,
                 progress=item.progress,
+                external_name=item.external_name,
             )
         case WorkItem() | StartedWorkItem() | CompletedWorkItem() | RemovedWorkItem():
             raise work_item_refusal(Move.UNBLOCK, item)

@@ -1,7 +1,7 @@
 """The held file of a work item, as its TOML holds it: a model for each state and what each holds.
 
 The relations are those of `RelationsFile`; the time, the commit, the reason and the work item that
-supersedes it are held by the state that has them.
+supersedes it are held by the state that has them; the external name by every state, not blank.
 """
 
 from datetime import datetime
@@ -30,6 +30,7 @@ class ItemFile(RelationsFile, ProgressTables, BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str
+    external_name: str | None = Field(default=None, pattern=r"\S")
     state: Literal["backlog"]
     title: str
     description: str = ""
@@ -49,6 +50,7 @@ class StartedItemFile(RelationsFile, ProgressTables, BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str
+    external_name: str | None = Field(default=None, pattern=r"\S")
     state: Literal["started"]
     title: str
     description: str = ""
@@ -70,6 +72,7 @@ class BlockedItemFile(RelationsFile, ProgressTables, BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str
+    external_name: str | None = Field(default=None, pattern=r"\S")
     state: Literal["blocked"]
     title: str
     description: str = ""
@@ -107,6 +110,7 @@ class CompletedItemFile(RelationsFile, ProgressTables, BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str
+    external_name: str | None = Field(default=None, pattern=r"\S")
     state: Literal["completed"]
     title: str
     description: str = ""
@@ -131,6 +135,7 @@ class RemovedItemFile(RelationsFile, ProgressTables, BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str
+    external_name: str | None = Field(default=None, pattern=r"\S")
     state: Literal["removed"]
     title: str
     description: str = ""

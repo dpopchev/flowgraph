@@ -77,7 +77,8 @@ def feature_text(
     its bucket as blocked, with its reason and what it waits on; a removed one with its reason.
     Its criteria are listed as met k of n once a work item names one, each with the work items
     that realize it; met is a completed one, and a removed one is not counted. The days of its
-    knowledge lines are in the zone.
+    knowledge lines are in the zone. The external name of its counterpart in the tracker follows
+    its bucket, only when it has one.
     """
     listed = list(rows)
     committed = [f"  commit       {detail.commit}\n"] if detail.commit else []
@@ -85,9 +86,11 @@ def feature_text(
     reason = [f"  reason       {detail.reason}\n"] if detail.reason else []
     about = [f"  about        {', '.join(detail.about)}\n"] if detail.about else []
     waited = [f"  waiting on   {detail.waiting_on}\n"] if detail.waiting_on else []
+    named = [] if detail.external_name is None else [f"  external name {detail.external_name}\n"]
     lines = [
         f"{detail.id}  {detail.title}\n",
         f"  bucket       {bucket}{', blocked' if detail.waiting_on else ''}\n",
+        *named,
         *reason,
         *waited,
         *committed,
@@ -124,7 +127,8 @@ def show_text(detail: StoryDetail | UpkeepDetail, zone: tzinfo = UTC) -> str:
     knowledge lines under Progress (n), each with its day and its text, in the order noted;
     there is no heading without one.
     The terms the item is about are listed after its description, only when there are some, and
-    its complexity after them, only when it has one. Every day is in the zone.
+    its complexity after them, only when it has one. Every day is in the zone. The external name
+    of its counterpart in the tracker follows its bucket, only when it has one.
     """
     bucket = next(name for name, states in BUCKETS if detail.state in states)
     under = [f"  parent       {detail.parent}\n"] if detail.parent else []
@@ -154,9 +158,11 @@ def show_text(detail: StoryDetail | UpkeepDetail, zone: tzinfo = UTC) -> str:
     about = [f"  about        {', '.join(detail.about)}\n"] if detail.about else []
     rated = [f"  complexity   {detail.complexity}\n"] if detail.complexity else []
     stated = {part.replace("_", " "): text for part, text in criterion_stated(detail).items()}
+    named = [] if detail.external_name is None else [f"  external name {detail.external_name}\n"]
     lines = [
         f"{detail.id}  {detail.title}\n",
         f"  bucket       {bucket}{', blocked' if detail.waiting_on else ''}\n",
+        *named,
         *under,
         *realizes,
         *depends,

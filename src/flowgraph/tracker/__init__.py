@@ -1,9 +1,32 @@
-"""The tracker a record mirrors its items in: the plan of their counterparts."""
+"""The tracker a record mirrors its items in: the plan of their counterparts, and their push."""
 
+from collections.abc import Mapping
+from dataclasses import dataclass
+
+from flowgraph.feature.state import named_feature
 from flowgraph.graph import nodes_and_edges
+from flowgraph.item.commands import Written
+from flowgraph.item.id import parse_work_item_id_of_any_kind
+from flowgraph.parent import parse_feature_id
 from flowgraph.record.tracker import Tracker
+from flowgraph.status import rows_by_id
 from flowgraph.store.store import Store
 from flowgraph.tracker.plan import KINDS, PlanRow, plan_text
+from flowgraph.tracker.port import ExternalName, OpenTracker, TokenRefusedError, TrackerError
+from flowgraph.tracker.push import (
+    PushRow,
+    ToCreate,
+    named_under,
+    names_held,
+    to_create,
+    token_refused,
+    tracker_access,
+)
+from flowgraph.tracker.token import read_token
+from flowgraph.work_item.external import named_work_item
+
+# The message of the commit of the names a push keeps.
+MESSAGE = "chore: keep the external names of the counterparts pushed"
 
 
 def plan_output(store: Store, tracker: Tracker) -> str:
@@ -20,4 +43,91 @@ def plan_output(store: Store, tracker: Tracker) -> str:
     return plan_text(rows, tracker)
 
 
-__all__ = ["KINDS", "PlanRow", "plan_output", "plan_text"]
+def _external_names(store: Store) -> dict[str, str]:
+    """The external name of every Feature and work item that has one, under its id."""
+    names = {row.id: row.external_name for row in rows_by_id(store).values() if row.external_name}
+    for text in store.features.find_feature_ids():
+        held = store.features.load_feature(parse_feature_id(text)).external_name
+        if held is not None:
+            names[text] = held
+    return names
+
+
+def push_rows(store: Store) -> list[PushRow]:
+    """Every Feature and work item of the record as a row of the push, in no order."""
+    nodes, edges = nodes_and_edges(store)
+    under = {start: end for kind, start, end in edges if kind == "under"}
+    names = _external_names(store)
+    return [
+        PushRow(
+            str(node["id"]),
+            str(node["kind"]),
+            node["bucket"],
+            str(node["title"]),
+            under.get(str(node["id"])),
+            names.get(str(node["id"])),
+        )
+        for node in nodes
+        if node["kind"] in KINDS
+    ]
+
+
+def _keep_name(store: Store, each: ToCreate, name: ExternalName) -> None:
+    """Save the item of the counterpart created, holding the name the tracker gave it."""
+    if each.kind == "feature":
+        feature = store.features.load_feature(parse_feature_id(each.id))
+        store.features.save_feature(named_feature(feature, name))
+        return
+    item = store.load_work_item(parse_work_item_id_of_any_kind(each.id))
+    store.save_work_item(named_work_item(item, name))
+
+
+@dataclass(frozen=True)
+class Pushed:
+    """What a push wrote, the names of the counterparts it created, and the failure of the
+    tracker that ended it early, none when every counterpart was created."""
+
+    written: Written
+    failure: TrackerError | None = None
+
+
+def _pushed(created: Mapping[str, ExternalName], failure: TrackerError | None = None) -> Pushed:
+    """The write of the names created, a line each, and the failure, naming what was kept."""
+    out = "".join(f"{item}\t{name}\n" for item, name in created.items())
+    if failure is None:
+        return Pushed(Written(out, MESSAGE))
+    kept = ", ".join(created) or "none"
+    told = TrackerError(f"{failure} -- the names of the counterparts created are kept: {kept}")
+    return Pushed(Written(out, MESSAGE), told)
+
+
+def push_written(store: Store, tracker: Tracker, open_tracker: OpenTracker) -> Pushed:
+    """Create the counterpart of each Feature and work item, and keep its name on its item.
+
+    The Features are created first, so a work item is created under the counterpart of its
+    Feature, the name it holds or the one just given. An item that has a name is skipped. Each
+    item created is saved with its external name; what the write says is a line per counterpart,
+    its id and its name. A TrackerError of the tracker ends the push: the names got before it
+    are kept and the failure is given back with them, a refused token naming the key and the
+    file it was read from. The token is read from the file tracker.token-file names. Raises
+    ConfigError as the plan does, and TokenMissingError, before the tracker is opened, so
+    nothing is sent then.
+    """
+    rows = push_rows(store)
+    creating = to_create(rows, tracker)
+    create = open_tracker(tracker_access(tracker, read_token))
+    names = names_held(rows)
+    created: dict[str, ExternalName] = {}
+    for each in creating:
+        try:
+            name = create(named_under(each, names))
+        except TokenRefusedError as refused:
+            return _pushed(created, token_refused(refused, tracker))
+        except TrackerError as failure:
+            return _pushed(created, failure)
+        names[each.id] = created[each.id] = name
+        _keep_name(store, each, name)
+    return _pushed(created)
+
+
+__all__ = ["KINDS", "PlanRow", "Pushed", "plan_output", "plan_text", "push_written"]

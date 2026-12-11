@@ -130,6 +130,7 @@ def work_item_json(detail: WorkItemDetail, steps: Sequence[DoneStep] | None = No
             ],
             "description": detail.description or None,
             "done": _done(steps),
+            "external_name": detail.external_name,
             "filed_during": detail.filed_during or None,
             "filed_here": list(detail.filed_here),
             "id": detail.id,
@@ -169,6 +170,7 @@ def feature_json(detail: FeatureDetail, rows: Iterable[WorkItemRow], bucket: str
                 for row in criteria_rows(detail.criteria, listed)
             ],
             "description": detail.description or None,
+            "external_name": detail.external_name,
             "id": detail.id,
             "kind": "feature",
             "knowledge": with_refs(detail.id, [_line(line) for line in detail.knowledge]),

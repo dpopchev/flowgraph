@@ -39,7 +39,7 @@ class FeatureDetail:
     """One Feature as plain data, as a view reads it from the record; a commit once it has one.
 
     Its reason and what it waits on while it is blocked; its reason alone once it is removed;
-    both empty otherwise.
+    both empty otherwise. Its external name is none before it has one.
     """
 
     id: str
@@ -51,6 +51,7 @@ class FeatureDetail:
     waiting_on: str = ""
     knowledge: list[KnowledgeRow] = field(default_factory=list[KnowledgeRow])
     about: list[str] = field(default_factory=list[str])
+    external_name: str | None = None
 
 
 @dataclass
@@ -113,6 +114,7 @@ def feature_detail(feature: FeatureState) -> FeatureDetail:
         waiting_on,
         [knowledge_row(line) for line in feature.knowledge],
         list(feature.about),
+        feature.external_name,
     )
 
 

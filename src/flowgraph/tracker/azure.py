@@ -1,0 +1,145 @@
+"""Azure DevOps: the requests a push sends, REST api 7.1, and the answers it reads.
+
+Pure: a request is data and an answer is data; the one effect, the send, is injected, so a test
+gives a fake and the shell in azure_send gives HTTPS. No message built here holds the token.
+"""
+
+import base64
+import json
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
+
+from flowgraph.tracker.port import (
+    Counterpart,
+    CreateCounterpart,
+    ExternalName,
+    TokenRefusedError,
+    TrackerAccess,
+    TrackerError,
+)
+
+HOST = "https://dev.azure.com"
+API = "api-version=7.1"
+# The link from a child to its parent in Azure DevOps.
+PARENT = "System.LinkTypes.Hierarchy-Reverse"
+# What the id of a work item is said as, in the record: AB#12.
+PREFIX = "AB#"
+# The answers that mean the token was refused: 401, and the sign-in page Azure DevOps gives as 203.
+REFUSED = frozenset({401, 203})
+
+
+@dataclass(frozen=True)
+class PatchOp:
+    """One operation of a JSON-patch body of a write of a work item."""
+
+    op: str
+    path: str
+    value: object
+
+
+@dataclass(frozen=True)
+class AzureRequest:
+    """One call to Azure DevOps: its method, its url and its JSON-patch body."""
+
+    method: str
+    url: str
+    body: tuple[PatchOp, ...]
+
+
+@dataclass(frozen=True)
+class Answer:
+    """What Azure DevOps answered: the status and the bytes of the body."""
+
+    status: int
+    body: bytes
+
+
+# Send the request and give the answer, whatever its status. Raises TrackerError when no answer
+# comes, naming the method and the url.
+Send = Callable[[AzureRequest], Answer]
+
+
+def _items(access: TrackerAccess) -> str:
+    """The url of the work items of the project the access names."""
+    return f"{HOST}/{access.organization}/{access.project}/_apis/wit/workitems"
+
+
+def _number(name: ExternalName) -> str:
+    """The id of the work item an external name says: AB#12 gives 12."""
+    return name.removeprefix(PREFIX)
+
+
+def create_request(access: TrackerAccess, counterpart: Counterpart) -> AzureRequest:
+    """The POST that creates the counterpart, under its parent when it names one."""
+    body = [
+        PatchOp("add", "/fields/System.Title", counterpart.title),
+        PatchOp("add", "/fields/System.AreaPath", counterpart.area),
+        PatchOp("add", "/fields/System.IterationPath", counterpart.iteration),
+    ]
+    if counterpart.tags is not None:
+        body.append(PatchOp("add", "/fields/System.Tags", counterpart.tags))
+    if counterpart.parent is not None:
+        url = f"{HOST}/{access.organization}/_apis/wit/workItems/{_number(counterpart.parent)}"
+        body.append(PatchOp("add", "/relations/-", {"rel": PARENT, "url": url}))
+    return AzureRequest("POST", f"{_items(access)}/${counterpart.type}?{API}", tuple(body))
+
+
+def state_request(access: TrackerAccess, item: int, state: str) -> AzureRequest:
+    """The PATCH that moves the work item to the state."""
+    body = (PatchOp("add", "/fields/System.State", state),)
+    return AzureRequest("PATCH", f"{_items(access)}/{item}?{API}", body)
+
+
+def request_json(request: AzureRequest) -> bytes:
+    """The body of the request, as the JSON-patch Azure DevOps reads."""
+    ops = [{"op": op.op, "path": op.path, "value": op.value} for op in request.body]
+    return json.dumps(ops).encode("utf-8")
+
+
+def basic_header(token: str) -> str:
+    """The Authorization header of a personal access token: Basic, the token after a colon."""
+    return "Basic " + base64.b64encode(f":{token}".encode()).decode("ascii")
+
+
+def _read(request: AzureRequest, answer: Answer) -> Mapping[str, object]:
+    """The JSON object of a 2xx answer.
+
+    Raises TokenRefusedError on 401, 203 or an answer that is no JSON object, and TrackerError
+    naming the method, the url and the status on any other status not 2xx.
+    """
+    said = f"{request.method} {request.url} returned {answer.status}"
+    if answer.status in REFUSED:
+        raise TokenRefusedError(said)
+    if not 200 <= answer.status < 300:
+        raise TrackerError(said)
+    try:
+        read = json.loads(answer.body)
+    except ValueError as error:
+        raise TokenRefusedError(f"{said} with no JSON, as a sign-in page") from error
+    if not isinstance(read, dict):
+        raise TokenRefusedError(f"{said} with no JSON object")
+    return read
+
+
+def _written(send: Send, request: AzureRequest) -> tuple[int, object]:
+    """The id and the state of the work item the request writes."""
+    read = _read(request, send(request))
+    item, fields = read.get("id"), read.get("fields")
+    if not isinstance(item, int):
+        raise TrackerError(f"{request.method} {request.url} answered no id")
+    return item, fields.get("System.State") if isinstance(fields, dict) else None
+
+
+def created_by(send: Send, access: TrackerAccess) -> CreateCounterpart:
+    """The callable that creates a counterpart in the project the access names, through send.
+
+    A counterpart Azure DevOps creates in another state than its own is moved to it at once.
+    """
+
+    def create(counterpart: Counterpart) -> ExternalName:
+        item, state = _written(send, create_request(access, counterpart))
+        if state != counterpart.state:
+            _written(send, state_request(access, item, counterpart.state))
+        return ExternalName(f"{PREFIX}{item}")
+
+    return create

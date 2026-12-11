@@ -108,9 +108,9 @@ def _moves_primitives(item: WorkItemState) -> dict[str, object]:
 def item_primitives(item: WorkItemState) -> dict[str, object]:
     """The work item as the primitives its file holds.
 
-    A description, a parent, a criterion realized, a commit and tasks are held only when there is
-    one: a work item that stands alone is written without a parent, one completed without a
-    commit without one.
+    A description, a parent, a criterion realized, a commit, tasks and an external name are held
+    only when there is one: a work item that stands alone is written without a parent, one
+    completed without a commit without one.
     """
     described = {"description": item.description} if item.description else {}
     under = {"parent": parent_text(item.parent)} if parent_text(item.parent) else {}
@@ -123,8 +123,10 @@ def item_primitives(item: WorkItemState) -> dict[str, object]:
     progress = {"progress": noted} if noted else {}
     about = {"about": list(item.about)} if item.about else {}
     rated = {"complexity": item.complexity} if item.complexity else {}
+    external = {} if item.external_name is None else {"external_name": item.external_name}
     return {
         "id": work_item_id_text(item.id),
+        **external,
         "state": state_name(item),
         "title": item.title,
         **described,
@@ -204,7 +206,7 @@ def item_held(held: HeldItemFile, kind: Kind, kinds: Sequence[Kind] = ()) -> Wor
     item = replace(item, knowledge=tuple(knowledge_held(line) for line in held.knowledge))
     for line in held.progress:
         item = progressed_work_item(item, progress_held(line))
-    item = replace(item, relations=relations)
+    item = replace(item, relations=relations, external_name=held.external_name)
     match held:
         case ItemFile():
             return item

@@ -182,6 +182,7 @@ def read_work_item_rows(
             amends=held.amends,
             verified=_answer_held(held),
             about=held.about,
+            external_name=held.external_name,
         )
         for held in files_of(record, kind, parse)
     ]

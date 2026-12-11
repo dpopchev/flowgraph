@@ -14,14 +14,9 @@ from flowgraph.task import (
     parse_task_id,
 )
 from flowgraph.work_item.id import WorkItemId
-from flowgraph.work_item.model import (
-    FindTaskIds,
-    LoadWorkItem,
-    SaveWorkItem,
-    WorkItemState,
-    append_task,
-)
+from flowgraph.work_item.model import WorkItemState, append_task
 from flowgraph.work_item.moves import still_open
+from flowgraph.work_item.ports import FindTaskIds, LoadWorkItem, SaveWorkItem
 from flowgraph.work_item.tasks import (
     amended_task,
     blocked_task,

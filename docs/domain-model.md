@@ -1471,8 +1471,9 @@ documents are written by `work_item_json` and `feature_json` of
 `src/flowgraph/across/term_document.py`. `noted`, `on` and `added` are the full ISO time. A write
 and a refusal stay one line, never JSON (the decision of F-0018).
 
-- Work item (27 keys): `about`, `agent`, `amended_by`, `amends`, `bucket`, `commit`,
-  `complexity`, `criterion`, `depends_on`, `description`, `filed_during`, `filed_here`,
+- Work item (28 keys): `about`, `agent`, `amended_by`, `amends`, `bucket`, `commit`,
+  `complexity`, `criterion`, `depends_on`, `description`, `external_name` (the name of its
+  counterpart in the tracker, `null` before it has one), `filed_during`, `filed_here`,
   `id`, `kind`, `knowledge`, `parent`, `progress`, `realized`, `realizes`, `reason`,
   `state`, `superseded_by`, `supersedes`, `tasks`, `title`, `verified`, `waiting_on`.
   The `criterion` holds eleven parts, `answer`, `decision`, `expected`, `given`,
@@ -1485,7 +1486,8 @@ and a refusal stay one line, never JSON (the decision of F-0018).
   holds `about`, `governs`, `kind`, `mark`, `noted`, `superseded_by` (the refs that
   supersede it), `supersedes` and `text`. `verified` holds `answer`, `on` and `text`, or
   is `null`. `progress` holds the lines of the work item itself, each `noted` and `text`.
-- Feature (12 keys): `about`, `bucket`, `commit`, `criteria`, `description`, `id`,
+- Feature (13 keys): `about`, `bucket`, `commit`, `criteria`, `description`,
+  `external_name` (as a work item's), `id`,
   `kind`, `knowledge`, `reason`, `title`, `waiting_on`, `work_items`. `criteria` holds
   `met`, `number`, `realized_by` and `text`; `work_items` holds `bucket`, `id` and
   `title`; its knowledge lines are those of a work item.
@@ -1673,8 +1675,8 @@ id, hours), `config_show` (directory) and `config_set` (directory, key, value). 
 `fgraph config` are two tools, the name of a tool being one word, and `fgraph config unset` is not
 served. A release is refused as on the command line -- nothing completed since the last tag, a work
 item with no answer of `fgraph verify`, a version tagged already -- its one line a tool error. No
-tool takes an approval. config_set refuses development.approver, development.gate and delivery.push, delivery.bump, delivery.install and development.lint the
-same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, a seventh key being one more
+tool takes an approval. config_set refuses development.approver, development.gate and delivery.push, delivery.bump, delivery.install, development.lint and tracker.token-file the
+same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, an eighth key being one more
 member, and its one line is a tool error. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
 
 S-0187 adds the tools terms and relate: `terms` (`directory`) and `relate` (`directory`, `first`,
@@ -4172,7 +4174,7 @@ development too.
   `development.test_paths`, `development.shared_paths`, `development.lint`,
   `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `archive.board`, `status.backlog`,
   `status.in-progress`, `status.completed`, `status.removed`,
-  `watch.buckets`, `time.zone`, `tracker.name` and the five `tracker.type-KIND`, the four `tracker.state-BUCKET`, the five `tracker.tag-KIND`, `tracker.area`, `tracker.iteration`, each named dotted, its
+  `watch.buckets`, `time.zone`, `tracker.name` and the five `tracker.type-KIND`, the four `tracker.state-BUCKET`, the five `tracker.tag-KIND`, `tracker.area`, `tracker.iteration`, `tracker.organization`, `tracker.project`, `tracker.token-file`, each named dotted, its
   table and its key. The record of flowgraph holds
   `[development] enabled = true`, no `parallel`, no `merge` and no `gate`.
 - The configuration is shown and set through `fgraph config`, the reading of

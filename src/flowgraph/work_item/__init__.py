@@ -52,13 +52,9 @@ from flowgraph.work_item.id import (
 from flowgraph.work_item.model import (
     BlockedWorkItem,
     CompletedWorkItem,
-    FindTaskIds,
-    FindWorkItemRows,
-    LoadWorkItem,
     OpenWorkItem,
     RemovedAlreadyError,
     RemovedWorkItem,
-    SaveWorkItem,
     StartedWorkItem,
     WorkItem,
     WorkItemFileError,
@@ -76,6 +72,7 @@ from flowgraph.work_item.moves import (
     still_open,
     verified_work_item,
 )
+from flowgraph.work_item.ports import FindTaskIds, FindWorkItemRows, LoadWorkItem, SaveWorkItem
 from flowgraph.work_item.progress import (
     ProgressLine,
     ProgressRow,

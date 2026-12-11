@@ -21,14 +21,16 @@ from flowgraph.record.config import (
     DEVELOPMENT_GATE,
     DEVELOPMENT_LINT,
 )
+from flowgraph.record.config_key import TRACKER_TOKEN_FILE
 
 
 class HeldKey(StrEnum):
     """The keys of the configuration that hold a word of the developer, which no tool sets.
 
     The first two decide what reaches main, the third what leaves the machine, the fourth and the
-    fifth a command a delivery runs through the shell, the sixth a command a completion runs; a
-    seventh key is one more member.
+    fifth a command a delivery runs through the shell, the sixth a command a completion runs, the
+    seventh the file the token of the tracker is read from, so no session points the push at a
+    file of its choosing; an eighth key is one more member.
     """
 
     APPROVER = DEVELOPMENT_APPROVER
@@ -37,6 +39,7 @@ class HeldKey(StrEnum):
     BUMP = DELIVERY_BUMP
     INSTALL = DELIVERY_INSTALL
     LINT = DEVELOPMENT_LINT
+    TOKEN_FILE = TRACKER_TOKEN_FILE
 
 
 HELD = "refused: {key} is the developer's to set; run `fgraph config set {key} VALUE` yourself"

@@ -42,6 +42,7 @@ from flowgraph.parser.not_given import (
     no_removal,
     no_seed,
     no_serve,
+    no_tracker,
     no_version,
     no_wait,
 )
@@ -72,6 +73,7 @@ from flowgraph.status.terminal import Height, Width, no_terminal
 from flowgraph.status.timed import timed
 from flowgraph.status.watch import Wait
 from flowgraph.store.store import OpenStore, Store, open_files
+from flowgraph.tracker.port import OpenTracker
 from flowgraph.watch_shell import Write, watch_frames
 
 __all__ = [
@@ -110,43 +112,41 @@ def run(
     seed: Seed = no_seed,
     serve: Serve = no_serve,
     version: Callable[[], str] = no_version,
+    open_tracker: OpenTracker = no_tracker,
 ) -> int:
     """Read the arguments, locate the record in cwd, run the command and return the exit status.
 
     The record is the --dir given, else the folder find_named names, else `.fgraph/` or `fgraph/`.
-
     The help option needs no record, after a command as alone: it prints the help of the command the
     arguments name; so does init, which makes the record through make_dir, removes it again through
     remove_dir when git refuses its commit, and fails with 2 where one is held. Every other call
     fails with 2 when there is no record or a --dir holds none. A write finds the git work tree of
     the record through open_git and is committed there. Run in the worktree of a work item, status
-    and watch read the record of main, as a run on main does; every other command reads the record
-    it is run on. Status lines are cut to the terminal width; without one, as by default, they are
-    whole. A command that answers by its exit status, scope, ends with it. Watch writes its frames
-    as it goes, each cut to the terminal height too, and waits between two by wait, which by
-    default returns at once; it exits with 0 once its count is written
-    or Ctrl-C ends it. Flow writes the work items completed per week and the cycle time of the
-    last completed ones, read at the clock, and a count below 1 or another format fails with 2. The
-    configuration of the record is read through load_config before any
-    command runs, the defaults by default; one that is refused fails with 2, whatever the command,
-    and so does a record whose relation names nothing or closes a cycle, checked as the worktrees
-    compose it. A landing runs the gate of the configuration through run_gate, given to a run that
-    lands under one: the default runs none. The complete of a Task that holds a check runs it
-    through run_check, given to a run that completes one: the default runs none and refuses to, like
-    the gate; its red run at the parent of the first work commit, the test files taken from the
-    commit, goes through run_red, silent, and refuses to run by default as well. The rows of a
-    started work item say, through `aged`, that their branch is older than
-    `development.branch_max`: said, never refused. The rows of status as JSON, and of status
-    with --times, hold the times of their flow through `timed`; the rows of status and watch
-    hold the days since their start through `day_counted`; the short document, watch and the
-    rest do not. A write takes the lock of its record through lock_record before it reads,
-    the default takes none, and a write not given it in time fails with 2.
-    mcp, seed and --version need no record: mcp serves the commands as tools through serve, seed
-    builds a throwaway one through seed, --version answers through version, the version of the
-    wheel; each default serves, builds or reads none. Handed
-    open_files itself (checked by identity), a call opens every store with one memo of make_memo,
-    so a file is parsed once; the call of a tool of mcp is a run, with a memo of its own. Any
-    other open_store, as a fake, is used as given.
+    and watch read the record of main; every other command reads the record it is run on. Status
+    lines are cut to the terminal width, if any. A command that answers by its exit status, scope,
+    ends with it. Watch writes its frames as it goes, each cut to the terminal height too, and waits
+    between two by wait, which by default returns at once; it exits with 0 once its count is written
+    or Ctrl-C ends it. Flow writes the work items completed per week and the cycle time of the last
+    completed ones, read at the clock, and a count below 1 or another format fails with 2. The
+    configuration of the record is read through load_config before any command runs, the defaults by
+    default; one that is refused fails with 2, whatever the command, and so does a record whose
+    relation names nothing or closes a cycle, checked as the worktrees compose it. A landing runs
+    the gate of the configuration through run_gate, given to a run that lands under one: the default
+    runs none. The complete of a Task that holds a check runs it through run_check, given to a run
+    that completes one: the default runs none and refuses to, like the gate; its red run at the
+    parent of the first work commit, the test files taken from the commit, goes through run_red,
+    silent, and refuses to run by default as well. The rows of a started work item say, through
+    `aged`, that their branch is older than `development.branch_max`: said, never refused. The rows
+    of status as JSON, and of status with --times, hold the times of their flow through `timed`; the
+    rows of status and watch hold the days since their start through `day_counted`; the short
+    document, watch and the rest do not. A write takes the lock of its record through lock_record
+    before it reads, the default takes none, and a write not given it in time fails with 2. tracker
+    push creates the counterparts through open_tracker, which refuses by default. mcp, seed and
+    --version need no record: mcp serves the commands as tools through serve, seed builds a
+    throwaway one through seed, --version answers through version, the version of the wheel; each
+    default serves, builds or reads none. Handed open_files itself, a call opens every store with
+    one memo of make_memo, so a file is parsed once; the call of a tool of mcp is a run, with a memo
+    of its own. Any other open_store, as a fake, is used as given.
     """
     if open_store is open_files:
         open_store = partial(open_files, parse=make_memo())
@@ -219,6 +219,7 @@ def run(
                         cwd,
                         run_check,
                         run_red,
+                        open_tracker,
                     )
             except REFUSED as error:
                 store.restore_files()

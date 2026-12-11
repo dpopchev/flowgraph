@@ -2,11 +2,13 @@
 
 The kind is a value the id carries, so one set of states and moves serves the Story, the
 Upkeep and every kind that shares their Given / When / Then. The kind and the id are in
-flowgraph.work_item.id, the moves between the states in flowgraph.work_item.moves and the
-names the record writes them by in flowgraph.work_item.state.
+flowgraph.work_item.id, the moves between the states in flowgraph.work_item.moves, the
+names the record writes them by in flowgraph.work_item.state, and the callables that read and
+write a work item in flowgraph.work_item.ports. Each state keeps the external name of its
+counterpart in the tracker, none before it has one.
 """
 
-from collections.abc import Callable, Iterable
+from collections.abc import Iterable
 from dataclasses import dataclass, field, replace
 from datetime import datetime
 
@@ -24,22 +26,13 @@ from flowgraph.relation import Relations, make_relations
 from flowgraph.task import CompletedTask, RemovedTask, StartedTasks, Task, task_of
 from flowgraph.work_item.agent import NO_AGENT, Handed
 from flowgraph.work_item.complexity import Complexity
-from flowgraph.work_item.errors import (
-    RemovedAlreadyError as RemovedAlreadyError,
-)
-from flowgraph.work_item.errors import (
-    WorkItemFileError as WorkItemFileError,
-)
-from flowgraph.work_item.errors import (
-    WorkItemMismatchError as WorkItemMismatchError,
-)
-from flowgraph.work_item.errors import (
-    WorkItemNotFoundError as WorkItemNotFoundError,
-)
+from flowgraph.work_item.errors import RemovedAlreadyError as RemovedAlreadyError
+from flowgraph.work_item.errors import WorkItemFileError as WorkItemFileError
+from flowgraph.work_item.errors import WorkItemMismatchError as WorkItemMismatchError
+from flowgraph.work_item.errors import WorkItemNotFoundError as WorkItemNotFoundError
 from flowgraph.work_item.id import NO_SUCCESSOR, Successor, WorkItemId
 from flowgraph.work_item.progress import ProgressLine
 from flowgraph.work_item.verification import NO_VERIFICATION, Closing
-from flowgraph.work_item.views import WorkItemRow
 
 # The relations of a work item that names none.
 NO_RELATIONS: Relations[WorkItemId] = Relations()
@@ -62,6 +55,7 @@ class WorkItem:
     relations: Relations[WorkItemId] = NO_RELATIONS
     about: tuple[str, ...] = ()
     progress: tuple[ProgressLine, ...] = ()
+    external_name: str | None = field(default=None, kw_only=True)
 
 
 @dataclass(frozen=True)
@@ -83,6 +77,7 @@ class StartedWorkItem:
     relations: Relations[WorkItemId] = NO_RELATIONS
     about: tuple[str, ...] = ()
     progress: tuple[ProgressLine, ...] = ()
+    external_name: str | None = field(default=None, kw_only=True)
 
 
 @dataclass(frozen=True)
@@ -107,6 +102,7 @@ class BlockedWorkItem:
     relations: Relations[WorkItemId] = NO_RELATIONS
     about: tuple[str, ...] = ()
     progress: tuple[ProgressLine, ...] = ()
+    external_name: str | None = field(default=None, kw_only=True)
 
 
 @dataclass(frozen=True)
@@ -134,6 +130,7 @@ class CompletedWorkItem:
     about: tuple[str, ...] = ()
     verified: Closing = NO_VERIFICATION
     progress: tuple[ProgressLine, ...] = ()
+    external_name: str | None = field(default=None, kw_only=True)
 
 
 @dataclass(frozen=True)
@@ -160,6 +157,7 @@ class RemovedWorkItem:
     superseded_by: Successor = NO_SUCCESSOR
     about: tuple[str, ...] = ()
     progress: tuple[ProgressLine, ...] = ()
+    external_name: str | None = field(default=None, kw_only=True)
 
 
 # A work item that still takes Tasks: in Backlog, started or blocked.
@@ -167,18 +165,6 @@ OpenWorkItem = WorkItem | StartedWorkItem | BlockedWorkItem
 
 # A work item in any of its states, as the record keeps it.
 WorkItemState = WorkItem | StartedWorkItem | BlockedWorkItem | CompletedWorkItem | RemovedWorkItem
-
-# The rows of the work items in the record; an empty list when it holds none.
-FindWorkItemRows = Callable[[], list[WorkItemRow]]
-
-# The ids of every Task in the record, as written; an empty list when it holds none.
-FindTaskIds = Callable[[], list[str]]
-
-# The work item of that id, whole; raises WorkItemNotFoundError when the record holds none.
-LoadWorkItem = Callable[[WorkItemId], WorkItemState]
-
-# Save the work item whole.
-SaveWorkItem = Callable[[WorkItemState], None]
 
 
 def make_work_item(

@@ -58,6 +58,9 @@ PURPOSE: Mapping[str, str] = {
     "tracker.tag-upkeep": f"The tag of the counterpart of an Upkeep{_UNSET}.",
     "tracker.area": f"The area path every counterpart is put in{_UNSET}.",
     "tracker.iteration": f"The iteration path every counterpart is put in{_UNSET}.",
+    "tracker.organization": f"The organization of Azure DevOps of the counterparts{_UNSET}.",
+    "tracker.project": f"The project of that organization the counterparts are in{_UNSET}.",
+    "tracker.token-file": f"The file the token of the tracker is read from{_UNSET}.",
     "time.zone": f"The IANA zone every time is shown in, as Europe/Sofia{_UNSET}.",
 }
 

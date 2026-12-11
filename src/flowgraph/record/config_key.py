@@ -59,6 +59,15 @@ TRACKER_AREA = "tracker.area"
 # The key of the iteration path every counterpart of the record is put in.
 TRACKER_ITERATION = "tracker.iteration"
 
+# The key of the organization of Azure DevOps the counterparts of the record are in.
+TRACKER_ORGANIZATION = "tracker.organization"
+
+# The key of the project of that organization the counterparts of the record are in.
+TRACKER_PROJECT = "tracker.project"
+
+# The key of the file the token of the tracker is read from; the developer's alone to set.
+TRACKER_TOKEN_FILE = "tracker.token-file"
+
 
 # The buckets of the flow a counterpart is in, as a key names each.
 TRACKER_BUCKETS = ("backlog", "in-progress", "completed", "removed")

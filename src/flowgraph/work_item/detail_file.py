@@ -74,6 +74,7 @@ def read_work_item_detail(
         amends=held.amends,
         verified=None if answer is None else VerifiedRow(answer.answer, answer.text, answer.on),
         progress=[ProgressRow(line.noted, line.text, line.task) for line in held.progress],
+        external_name=held.external_name,
         **held.criterion.model_dump(exclude={"cases"}),
         cases=_case_rows(held.criterion),
     )

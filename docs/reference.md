@@ -194,6 +194,16 @@ fgraph add story "Hold" --given a --when b --then c --complexity huge
 # fgraph: error: --complexity 'huge' is none of low, medium, high
 ```
 
+A work item that has a counterpart in the tracker keeps its external name, the
+name the tracker gave the counterpart, as the key `external_name` of its file,
+beside its id. Every move keeps it. `fgraph show` lists it after the bucket,
+only when there is one, and `fgraph show --format json` holds `external_name`,
+the name or `null`:
+
+```sh
+fgraph show S-0001          # the line: external name AB#7
+```
+
 `fgraph about` lists every link of an item in one view, each relation under a
 heading with its count and each linked item on a line of its id, its bucket and
 its title. A work item with a Feature, a work item it depends on, one filed
@@ -718,7 +728,7 @@ The tool add_task takes guard, true for a Task whose check is meant to pass on i
 A session closes and configures a record with no shell: release tags the head of main with its next
 version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the
 configuration and config_set sets one key, each called on main.
-config_set refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install and development.lint, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
+config_set refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint and tracker.token-file, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
 An agent reads and relates the terms of the record through the tools terms and relate: terms gives
 the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, or with remove takes that relation back, on main
 alone; a term itself is added with the tool add_term, and its meaning is changed in place with the tool amend, which takes means on a term as fgraph amend TERM --means does. It takes name on a term as fgraph amend TERM --name does: the name of a term is changed, everything about it following. The tool terms takes names, a list of text that is empty by default: with names it answers the JSON of only those terms, as fgraph terms --format json NAME... prints it, and a name that is no term is a tool error.
@@ -2025,6 +2035,9 @@ fgraph config show
 # tracker.tag-upkeep = none
 # tracker.area = none
 # tracker.iteration = none
+# tracker.organization = none
+# tracker.project = none
+# tracker.token-file = none
 ```
 
 `none` is how a key that holds no value is listed: `parallel` without a
@@ -2091,13 +2104,60 @@ tag is never refused.
 
 `tracker.area` and `tracker.iteration` name the area path and the iteration path
 every counterpart of the record is put in, one value each for the whole record,
-as `Proj` and `Sprint 1`. They are the fifth and sixth columns of the plan, `-`
-when unset, and an unset one is never refused.
+as `Proj` and `Proj\Sprint 1`, in the backslash form of Azure DevOps. They are
+the fifth and sixth columns of the plan, `-` when unset, and the plan never
+refuses an unset one; the push does.
+
+`tracker.organization` and `tracker.project` name the organization of Azure
+DevOps and the project of it the counterparts are in; the plan does not read
+them. `tracker.token-file` names the file the token of the tracker is read
+from, `~` expanded; it is the developer's to set, so config_set of fgraph mcp
+refuses it, and the token is never printed nor kept in the record.
 
 `tracker.type-feature`, `-story`, `-bug`, `-spike` and `-upkeep` name the type
 the counterpart of an item of that kind takes in the tracker, as `Epic` for a
 Feature and `Issue` for a Story; each is a free text, never checked, and none
 when unset. `fgraph config unset tracker.type-upkeep` returns one to none.
+
+`fgraph tracker push` creates the counterpart of each Feature and work item in
+the tracker, with the type, state, tags, area and iteration the plan prints and
+the title of its item. The Features are created first, so a work item is created
+under the counterpart of its Feature; an item in progress, completed or removed
+takes its mapped state in that same run. It prints one line per counterpart
+created, its id, a tab and the external name the tracker gave it:
+
+```sh
+fgraph tracker push
+# F-0001	AB#1
+# S-0001	AB#2
+```
+
+Each item created keeps that name as its external name, which `fgraph show`
+lists, and the push commits the files of those items in one commit of the
+record.
+
+A tracker that refuses or fails midway ends the push with exit 2 naming the
+failure and the items whose names were kept: the names got before it are
+written and committed all the same, and the next run creates only the items
+left, under the names their Features already hold, so no counterpart is made
+twice:
+
+```sh
+fgraph tracker push
+# fgraph: error: POST https://dev.azure.com/org/P/_apis/wit/workitems/$Issue returned 503 -- the names of the counterparts created are kept: F-0001
+```
+
+An item that has an external name has its counterpart already and is skipped,
+so a second run creates nothing, prints nothing, exits 0 and makes no commit;
+a work item added later is created under the name its Feature holds.
+
+It refuses as the plan refuses, before any call to the tracker: a kind with no
+type or a bucket with no state exits 2 naming its key, and nothing is sent;
+then so does the first of `tracker.organization`, `tracker.project`,
+`tracker.area` and `tracker.iteration` left unset, with no line printed; then
+`tracker.token-file` unset, or naming a file missing or empty, exits 2 naming
+the key and the path. A token the tracker refuses exits 2 naming the key and
+the path too; no item file changes and no commit is made. It takes the lock of the record; the plan does not.
 
 `development.mode` is where a work item is developed: `branch`, the default, or
 `trunk`, for a repository whose work tree is the live artifact. On the trunk a
@@ -2171,6 +2231,9 @@ fgraph config show
 # tracker.tag-upkeep = none
 # tracker.area = none
 # tracker.iteration = none
+# tracker.organization = none
+# tracker.project = none
+# tracker.token-file = none
 ```
 
 VALUE is a text, read by what its key takes and never guessed from the text,
@@ -2220,6 +2283,9 @@ so `fgraph config set development.gate true` names the command `true`:
 | `tracker.tag-upkeep` | a tag of the tracker | `fgraph config set tracker.tag-upkeep upkeep` |
 | `tracker.area` | an area path of the tracker | `fgraph config set tracker.area Proj` |
 | `tracker.iteration` | an iteration path of the tracker | `fgraph config set tracker.iteration "Sprint 1"` |
+| `tracker.organization` | an organization of Azure DevOps | `fgraph config set tracker.organization org` |
+| `tracker.project` | a project of that organization | `fgraph config set tracker.project Proj` |
+| `tracker.token-file` | a path of a file holding the token | `fgraph config set tracker.token-file ~/.azure-pat` |
 
 The whole file is read back as a configuration before it replaces the one in
 the record. A key the configuration does not have, a value the key does not

@@ -92,6 +92,11 @@ class TrackerTable(_Table):
     # A text that holds a character other than a blank: the area and the iteration of the record.
     area: str | None = Field(default=None, pattern=r"\S")
     iteration: str | None = Field(default=None, pattern=r"\S")
+    # A text that holds a character other than a blank: where the counterparts are, in the tracker.
+    organization: str | None = Field(default=None, pattern=r"\S")
+    project: str | None = Field(default=None, pattern=r"\S")
+    # A path, not blank: the file the token of the tracker is read from.
+    token_file: str | None = Field(default=None, alias="token-file", pattern=r"\S")
     # A text that holds a character other than a blank: the tag of the counterpart of a kind.
     tag_feature: str | None = Field(default=None, alias="tag-feature", pattern=r"\S")
     tag_story: str | None = Field(default=None, alias="tag-story", pattern=r"\S")

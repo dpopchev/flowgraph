@@ -68,6 +68,9 @@ def test_a_configuration_without_a_key_written_lists_every_key_at_its_default() 
         "tracker.tag-upkeep = none\n"
         "tracker.area = none\n"
         "tracker.iteration = none\n"
+        "tracker.organization = none\n"
+        "tracker.project = none\n"
+        "tracker.token-file = none\n"
     )
 
 
@@ -115,6 +118,9 @@ def test_a_configuration_with_every_key_written_lists_each_as_the_file_writes_it
         "tracker.tag-upkeep = none\n"
         "tracker.area = none\n"
         "tracker.iteration = none\n"
+        "tracker.organization = none\n"
+        "tracker.project = none\n"
+        "tracker.token-file = none\n"
     )
 
 

@@ -33,93 +33,184 @@ invariants = [
 
 [[tasks]]
 id = "T-1544"
-state = "backlog"
+state = "completed"
 title = "Add the command fgraph tracker push over an injected tracker port -> one counterpart is created per Feature and work item, Features first, each work item under its Feature's counterpart"
 description = "It changes src/flowgraph/tracker/port.py (new: the Counterpart, ExternalName and TrackerAccess data; the named aliases CreateCounterpart, which creates the counterpart in its state under its parent, returns its external name and raises TrackerError, and OpenTracker; TrackerError), src/flowgraph/tracker/push.py (new, pure: rows and the Tracker in, the counterparts to create out, reusing the refusals of src/flowgraph/tracker/plan.py), src/flowgraph/tracker/__init__.py (the push shell), src/flowgraph/parser/tracker.py (the action push), src/flowgraph/parser/locked.py (push takes the lock), src/flowgraph/parser/command.py (the dispatch of push, the effect passed through), src/flowgraph/parser/not_given.py (no_tracker, the default, refusing with exit 2), src/flowgraph/cli.py (the effect open_tracker; at 249 lines, so this Task frees lines to stay within 250), tests/functional/command.py (Effects gains open_tracker), tests/tracker/pushed.py (new helper: a Feature, a started Story and a removed Bug, the mapping, a recording fake port), tests/tracker/test_push.py (new), tests/parser/test_help.py, docs/reference.md (a section for fgraph tracker push after the plan section) and README.md (the command row and the tracker row). src/flowgraph/entry.py is wired in T9, so the real push refuses until then. From the draft of opus-s0280 at 8c454f885: the check exited 4 on main; sample A failed tests/parser/test_help.py::test_every_command_kind_under_add_and_action_under_config_has_its_help alone, 8983 passed."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push.py"
 expected_output = "on a fake port, fgraph tracker push creates one counterpart per Feature and work item with the mapped type, state, tags, area, iteration and the item's title, a work item naming its Feature's counterpart as its parent, an item in progress, completed or removed taking its mapped state in the same run; it prints one line per counterpart created, ID then a tab then the external name; an unmapped kind or bucket is refused as the plan refuses it (exit 2) and nothing is sent; tracker push takes the lock, tracker plan does not"
 created = 2026-12-11 15:08:04+00:00
+started = 2026-12-11 15:10:57+00:00
+completed = 2026-12-11 15:18:04+00:00
+commit = "a14c805a8b196fbd0e06f45f2e6f440be3bffaab"
 
 [[tasks]]
 id = "T-1545"
-state = "backlog"
+state = "completed"
 title = "Move the port aliases FindWorkItemRows, FindTaskIds, LoadWorkItem and SaveWorkItem out of model.py into ports.py -> model.py at 240 lines or fewer, behavior unchanged"
 description = "It changes src/flowgraph/work_item/model.py (249 lines), src/flowgraph/work_item/ports.py (new) and the modules that import those aliases from model: src/flowgraph/work_item/__init__.py, src/flowgraph/work_item/block.py, src/flowgraph/work_item/verify.py, src/flowgraph/work_item/handed.py, src/flowgraph/work_item/task_commands.py and src/flowgraph/work_item/commands.py. A refactoring under green, giving the external name room on the five states of T3. From the draft of opus-s0280: the check exited 1 on main."
 check = "bash -c 'test $(wc -l < src/flowgraph/work_item/model.py) -le 240 && make lines && uv run pytest -q -p no:cacheprovider tests/work_item tests/story tests/upkeep tests/bug tests/spike'"
 expected_output = "src/flowgraph/work_item/model.py at 240 lines or fewer, the four aliases in src/flowgraph/work_item/ports.py; make lines passes and the work item tests pass unchanged"
 created = 2026-12-11 15:08:06+00:00
+started = 2026-12-11 15:18:11+00:00
+completed = 2026-12-11 15:20:27+00:00
+commit = "74dfdd1517048775055f325651230c5223b7ba70"
 
 [[tasks]]
 id = "T-1546"
-state = "backlog"
+state = "completed"
 title = "Keep the external name in the file of a work item -> fgraph show prints external name AB#7, its JSON holds external_name, and every move keeps it"
 description = "It changes src/flowgraph/item/external.py (new: ExternalName and its smart constructor, a non-blank text; the port of T1 imports it from here), src/flowgraph/work_item/held_file.py (244 lines), src/flowgraph/work_item/model.py, src/flowgraph/work_item/primitives.py, src/flowgraph/work_item/detail_file.py, src/flowgraph/work_item/views.py, src/flowgraph/work_item/projection.py, src/flowgraph/work_item/file.py (246 lines), the moves that rebuild a state field by field (src/flowgraph/work_item/moves.py, src/flowgraph/work_item/block.py, src/flowgraph/work_item/removal.py, src/flowgraph/work_item/amend.py), src/flowgraph/status/show.py, src/flowgraph/status/show_document.py, tests/work_item/test_work_item_external.py (new), tests/status/test_show_document.py, docs/domain-model.md (Show as JSON, the work item from 27 to 28 keys) and docs/reference.md (the show section). By S-0251#3 the view and the projection take the key with the file. From the draft of opus-s0280: the check exited 5 on main (the file refused); sample B failed test_the_top_level_keys_of_a_work_item_are_the_contract (and the Feature one, T4's)."
 check = "bash -c 'export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t; R=$(pwd); d=$(mktemp -d); cd $d; git init -q; f=\"uv run --project $R fgraph\"; $f init >/dev/null; $f add feature \"F one\" --criterion c >/dev/null 2>&1; $f add story \"S one\" --parent F-0001 --realizes 1 --given g --when w --invariant a --invariant b >/dev/null 2>&1 || exit 3; $f add task \"Do x\" --parent S-0001 --output o >/dev/null || exit 4; sed -i \"2i external_name = \\\"AB#7\\\"\" .fgraph/items/S-0001.toml; $f show S-0001 >o 2>e || exit 5; grep -qP \"^  external name +AB#7$\" o || exit 6; $f show S-0001 --format json | grep -qF \"\\\"external_name\\\": \\\"AB#7\\\"\" || exit 7; $f amend S-0001 --title \"S two\" >/dev/null || exit 8; $f start F-0001 >/dev/null || exit 9; grep -qF \"external_name = \\\"AB#7\\\"\" .fgraph/items/S-0001.toml'"
 expected_output = "a work item file takes the top-level key external_name; fgraph show prints the line \"  external name AB#7\" only when the item has one; the show JSON gains external_name (null when none); WorkItemRow carries it; an amend and a start keep it"
 created = 2026-12-11 15:08:08+00:00
+started = 2026-12-11 15:20:34+00:00
+completed = 2026-12-11 15:29:27+00:00
+commit = "472258e5f1826f648bb4f7406c4780387a5edd4c"
 
 [[tasks]]
 id = "T-1547"
-state = "backlog"
+state = "completed"
 title = "Keep the external name in the file of a Feature -> fgraph show F-0001 prints external name AB#6, its JSON holds external_name, and every move keeps it"
 description = "It changes src/flowgraph/feature/held_file.py, src/flowgraph/feature/state.py (the five states and parts_of), src/flowgraph/feature/file.py, src/flowgraph/feature/views.py, src/flowgraph/status/show.py, src/flowgraph/status/show_document.py, tests/feature/test_feature_external.py (new), tests/status/test_show_document.py and docs/domain-model.md (Show as JSON, the Feature from 12 to 13 keys). From the draft of opus-s0280: the check exited 5 on main."
 check = "bash -c 'export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t; R=$(pwd); d=$(mktemp -d); cd $d; git init -q; f=\"uv run --project $R fgraph\"; $f init >/dev/null; $f add feature \"F one\" --criterion c >/dev/null 2>&1; $f add story \"S one\" --parent F-0001 --realizes 1 --given g --when w --invariant a --invariant b >/dev/null 2>&1 || exit 3; $f add task \"Do x\" --parent S-0001 --output o >/dev/null || exit 4; sed -i \"2i external_name = \\\"AB#6\\\"\" .fgraph/items/F-0001.toml; $f show F-0001 >o 2>e || exit 5; grep -qP \"^  external name +AB#6$\" o || exit 6; $f show F-0001 --format json | grep -qF \"\\\"external_name\\\": \\\"AB#6\\\"\" || exit 7; $f amend F-0001 --title \"F two\" >/dev/null || exit 8; $f start F-0001 >/dev/null || exit 9; grep -qF \"external_name = \\\"AB#6\\\"\" .fgraph/items/F-0001.toml'"
 expected_output = "a Feature file takes the top-level key external_name; fgraph show F-0001 prints \"  external name AB#6\" only when it has one; the show JSON gains external_name; an amend and a start keep it"
 created = 2026-12-11 15:08:10+00:00
+started = 2026-12-11 15:29:32+00:00
+completed = 2026-12-11 15:36:34+00:00
+commit = "84f658015381ae8fa4565c3bfb3eb56d018a1136"
 
 [[tasks]]
 id = "T-1548"
-state = "backlog"
+state = "completed"
 title = "Keep the external name of each counterpart fgraph tracker push creates -> its item file holds it, fgraph show prints it, and the push is one commit of the record"
 description = "It changes src/flowgraph/tracker/push.py, src/flowgraph/tracker/__init__.py, src/flowgraph/work_item/ports.py or src/flowgraph/work_item/external.py (new; the change function that names a work item), src/flowgraph/feature/state.py (naming a Feature), src/flowgraph/parser/command.py (the commit, through commit_written), tests/tracker/test_push_names.py (new) and docs/reference.md (the push section). From the draft of opus-s0280: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_names.py"
 expected_output = "after a push on the fake, fgraph show S-0001 and F-0001 print the names the fake gave, the files hold external_name, and one commit holds the files"
 created = 2026-12-11 15:08:13+00:00
+started = 2026-12-11 15:37:29+00:00
+completed = 2026-12-11 15:50:12+00:00
+commit = "dd8d9ee393c5072d3347303e70b111f2dd3f09ec"
 
 [[tasks]]
 id = "T-1549"
-state = "backlog"
+state = "completed"
 title = "Keep the names a push got before the tracker failed -> they are written and committed, the push exits 2 naming the failure, and the next run creates only the rest"
 description = "It changes src/flowgraph/tracker/push.py, src/flowgraph/tracker/__init__.py, src/flowgraph/parser/command.py (the names written are committed before the refusal, so the restore of the cli on a refusal does not roll them back), tests/tracker/test_push_partial.py (new) and docs/reference.md (the push section). Added by the coordinator on the word of the developer of 2026-12-11 (go, S-0280#1), from the draft of opus-s0280: the except REFUSED of the cli restores the files, which would drop names already sent and duplicate their counterparts at the next run."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_partial.py"
 expected_output = "when the fake port raises TrackerError after creating some counterparts, the external names received are written to their item files and committed, the command exits 2 naming the failure (never the token), and a second run creates only the items left, so no counterpart is made twice"
 created = 2026-12-11 15:08:15+00:00
+started = 2026-12-11 15:50:13+00:00
+completed = 2026-12-11 15:51:53+00:00
+commit = "68bf5a676fde09b36f1aec99eb1e8ee491a2b92a"
 
 [[tasks]]
 id = "T-1550"
-state = "backlog"
+state = "removed"
 title = "Skip in fgraph tracker push every item that already has an external name -> a second run sends no write, prints no line and changes no file"
 description = "It changes src/flowgraph/tracker/push.py, tests/tracker/test_push_again.py (new) and docs/reference.md. From the draft of opus-s0280: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_again.py"
 expected_output = "a second run against a recording fake makes zero calls, prints nothing, exits 0 and changes no file nor commit; a work item added after the first run is created under the existing name of its Feature"
 created = 2026-12-11 15:08:17+00:00
+removed = 2026-12-11 16:52:57+00:00
+reason = "Re-added as a guard on the word of the developer of 2026-12-11 (guard): its work, committed at 021b0f299, changes tests alone, since T-1548 and T-1549 already skip a named item, so fgraph complete refuses it as no guard."
 
 [[tasks]]
 id = "T-1551"
-state = "backlog"
+state = "completed"
 title = "Add the keys tracker.organization and tracker.project, and refuse a push with any of them, tracker.area or tracker.iteration unset -> exit 2 naming the key, nothing sent"
 description = "It changes src/flowgraph/record/config_file.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config_text.py, src/flowgraph/record/tracker.py, src/flowgraph/across/tracker_keys.py (src/flowgraph/record/config.py is at 250 lines and must not grow), src/flowgraph/tracker/push.py, src/flowgraph/tracker/port.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, tests/tracker/pushed.py (sets the four keys), tests/tracker/test_push_refused.py (new), docs/reference.md (the config show listings, the key table, the push section) and docs/domain-model.md (the key list). From the draft of opus-s0280: the check exited 6 on main; sample C failed the four listing tests of config show, 8990 passed."
 check = "bash -c 'export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t; R=$(pwd); d=$(mktemp -d); cd $d; git init -q; f=\"uv run --project $R fgraph\"; $f init >/dev/null; $f add feature \"F one\" --criterion c >/dev/null 2>&1 || exit 3; $f config set tracker.name azure-devops >/dev/null; $f config set tracker.type-feature Epic >/dev/null; for b in backlog in-progress completed removed; do $f config set tracker.state-$b \"S $b\" >/dev/null; done; $f config set tracker.iteration \"P\\\\Sprint 1\" >/dev/null; $f tracker push >o 2>e; test $? -eq 2 || exit 4; test ! -s o || exit 5; grep -qF tracker.organization e || exit 6; $f config set tracker.organization org >/dev/null || exit 7; $f config show | grep -qF \"tracker.organization = \\\"org\\\"\" || exit 8; $f tracker push >o 2>e; test $? -eq 2 || exit 9; grep -qF tracker.project e || exit 10; $f config set tracker.project P >/dev/null || exit 11; $f tracker push >o 2>e; test $? -eq 2 || exit 12; grep -qF tracker.area e'"
 expected_output = "config show lists both keys; a push with one of the four keys unset exits 2 naming it, prints nothing and sends nothing; the plan is unchanged and still prints -; the organization and the project reach the port in TrackerAccess"
 created = 2026-12-11 15:08:19+00:00
+started = 2026-12-11 15:52:32+00:00
+completed = 2026-12-11 15:55:46+00:00
+commit = "3b46b185bf8e5bf7bce6e80bc6707efd5cbe2e32"
 
 [[tasks]]
 id = "T-1552"
-state = "backlog"
+state = "completed"
 title = "Add the key tracker.token-file, held from config_set of fgraph mcp, and read the token from the file it names -> a missing or refused token exits 2 naming the key and the path, changes no item file, and never shows its value"
 description = "It changes src/flowgraph/record/config_file.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config_text.py, src/flowgraph/record/tracker.py, src/flowgraph/across/tracker_keys.py, src/flowgraph/mcp/record.py (HeldKey TOKEN_FILE and its docstring), src/flowgraph/tracker/token.py (new: the named adapter read_token(path) and TokenMissingError), src/flowgraph/tracker/port.py (TokenRefusedError, TrackerAccess.token), src/flowgraph/tracker/__init__.py, src/flowgraph/tracker/push.py, tests/tracker/test_token.py (new, edge on tmp_path), tests/tracker/test_push_token.py (new), tests/tracker/pushed.py (a token file in tmp_path), tests/mcp/record/test_record_tools.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, docs/reference.md (listings, key table, held keys, push section), docs/domain-model.md (key list, held keys) and docs/agents.md (held keys). From the draft of opus-s0280: the check exited 5 on main; sample D failed the four listings and test_the_held_keys_are_the_approver_the_gate_the_push_the_bump_the_install_and_the_lint, 8994 passed."
 check = "bash -c 'export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t; R=$(pwd); d=$(mktemp -d); cd $d; git init -q; f=\"uv run --project $R fgraph\"; $f init >/dev/null; $f add feature \"F one\" --criterion c >/dev/null 2>&1 || exit 3; $f config set tracker.name azure-devops >/dev/null; $f config set tracker.type-feature Epic >/dev/null; for b in backlog in-progress completed removed; do $f config set tracker.state-$b \"S $b\" >/dev/null; done; for k in organization project area iteration; do $f config set tracker.$k \"P$k\" >/dev/null; done; $f tracker push >o 2>e; test $? -eq 2 || exit 4; grep -qF tracker.token-file e || exit 5; $f config set tracker.token-file $d/none.txt >/dev/null || exit 6; h=$(git rev-parse HEAD); $f tracker push >o 2>e; test $? -eq 2 || exit 7; grep -qF \"$d/none.txt\" e || exit 8; test \"$(git rev-parse HEAD)\" = \"$h\" && git diff --quiet || exit 9; cd $R && uv run pytest -q -p no:cacheprovider tests/tracker/test_push_token.py tests/mcp/record/test_record_tools.py'"
 expected_output = "key unset: exit 2 naming tracker.token-file; file missing or empty: exit 2 naming the key and the path (~ expanded); a TokenRefusedError of the adapter: exit 2 naming the key and the path; in each case no item file changes and no commit is made; a known token value appears in neither stdout, stderr nor any file of the record; config_set of fgraph mcp refuses the key"
 created = 2026-12-11 15:08:22+00:00
+started = 2026-12-11 15:55:47+00:00
+completed = 2026-12-11 16:02:10+00:00
+commit = "cadc5a15f8407b65756d6271b0b7eab7718dfc3b"
 
 [[tasks]]
 id = "T-1553"
-state = "backlog"
+state = "completed"
 title = "Add the Azure DevOps adapter over urllib, REST api 7.1, and wire it into entry.py -> the real fgraph tracker push writes to the organization and project the configuration names"
 description = "It changes src/flowgraph/tracker/azure.py (new, pure), src/flowgraph/tracker/azure_send.py (new, the urllib shell), src/flowgraph/entry.py, tests/tracker/test_azure_requests.py (new) and tests/tracker/test_azure_integration.py (new, marked integration, skipped unless FGRAPH_TRACKER_ORGANIZATION, FGRAPH_TRACKER_PROJECT and FGRAPH_TRACKER_TOKEN_FILE are set; it deletes what it creates). Reference: ~/.claude at c43daacd, skills/board/scripts/boardlib/azure.py (ado_create, ado_state) and remote.py (ado_sender), read with git show. From the draft of opus-s0280: the check exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_requests.py && grep -q \"open_tracker=\" src/flowgraph/entry.py'"
 expected_output = "pure request builders tested without the network: the POST of a work item of a type as application/json-patch+json with System.Title, System.AreaPath, System.IterationPath, System.Tags and the parent relation System.LinkTypes.Hierarchy-Reverse; a PATCH of System.State when the answer's state is not the mapped one; the answer's id read as AB#id; the Basic header from the token; 401, 203 or an answer that is no JSON raises TokenRefusedError, any other status not 2xx raises TrackerError naming the method, the url and the status, never the header; entry.py binds open_tracker"
 created = 2026-12-11 15:08:24+00:00
+started = 2026-12-11 16:02:29+00:00
+completed = 2026-12-11 16:06:36+00:00
+commit = "e4de9e0665c76bdacf38dc3598f6241b648c0994"
+
+[[tasks]]
+id = "T-1555"
+state = "removed"
+title = "Add external_name to PARTS of tests/feature/test_feature_parts.py -> the parts tests and pyright pass with the new key of a Feature"
+description = "It changes tests/feature/test_feature_parts.py alone: one line in PARTS. Worked right after T-1547, whose commit leaves 2 tests of the file failing and a reportCallIssue of pyright, since parts_of of src/flowgraph/feature/state.py gains external_name and the test requires every shared field as a required key. Found by lane opus-s0280: the brief of T-1547 did not name the file."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/feature/test_feature_parts.py && uv run pyright tests/feature/test_feature_parts.py'"
+expected_output = "PARTS of tests/feature/test_feature_parts.py holds external_name=None, so the tests of the file pass and pyright reports no error there, after T-1547 put external_name into parts_of"
+created = 2026-12-11 15:35:47+00:00
+removed = 2026-12-11 16:53:00+00:00
+reason = "Re-added as a guard on the word of the developer of 2026-12-11 (guard): its work, committed at c8dabbac2, changes tests/feature/test_feature_parts.py alone, so fgraph complete refuses it as no guard."
+
+[[tasks]]
+id = "T-1556"
+state = "completed"
+title = "Write a token file in the push tests that predate tracker.token-file -> tests/tracker/test_push_names.py, test_push_partial.py and test_push_again.py pass again"
+description = "It changes tests/tracker/test_push_names.py, tests/tracker/test_push_partial.py and tests/tracker/test_push_again.py alone, one line each. Worked right after T-1552, whose commit leaves their 10 tests failing, since they write no tracker.token-file and the push now refuses with exit 2 naming it. A guard: its commit changes tests alone. Found by lane opus-s0280: the brief of T-1552 did not name the three files."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_names.py tests/tracker/test_push_partial.py tests/tracker/test_push_again.py"
+guard = true
+expected_output = "tests/tracker/test_push_names.py, tests/tracker/test_push_partial.py and tests/tracker/test_push_again.py each write MAPPING with token_line(made.checkout) of tests/tracker/pushed.py, so their 10 tests pass once T-1552 refuses a push with no tracker.token-file"
+created = 2026-12-11 16:01:16+00:00
+started = 2026-12-11 16:02:11+00:00
+completed = 2026-12-11 16:02:28+00:00
+commit = "7b76161df94e2aa501419e9a7e610d80f793ab0e"
+
+[[tasks]]
+id = "T-1557"
+state = "removed"
+title = "Skip in fgraph tracker push every item that already has an external name -> a second run sends no write, prints no line and changes no file"
+description = "It changes tests/tracker/test_push_again.py alone (new). A guard: the skip is already made by T-1548 and T-1549, so the test holds it. Re-added in place of T-1550 on the word of the developer of 2026-12-11 (guard); its work is at 021b0f299."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_again.py"
+guard = true
+expected_output = "a second run against a recording fake makes zero calls, prints nothing, exits 0 and changes no file nor commit; a work item added after the first run is created under the existing name of its Feature"
+created = 2026-12-11 16:53:11+00:00
+removed = 2026-12-11 16:53:42+00:00
+reason = "Filed by the coordinator without docs/reference.md, which its commit 021b0f299 also changes, so fgraph complete refused it; re-added naming both files, under the word of the developer of 2026-12-11 (guard)."
+
+[[tasks]]
+id = "T-1558"
+state = "completed"
+title = "Add external_name to PARTS of tests/feature/test_feature_parts.py -> the parts tests and pyright pass with the new key of a Feature"
+description = "It changes tests/feature/test_feature_parts.py alone: one line in PARTS. A guard: its commit changes a test alone. Re-added in place of T-1555 on the word of the developer of 2026-12-11 (guard); its work is at c8dabbac2."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/feature/test_feature_parts.py && uv run pyright tests/feature/test_feature_parts.py'"
+guard = true
+expected_output = "PARTS of tests/feature/test_feature_parts.py holds external_name=None, so the tests of the file pass and pyright reports no error there"
+created = 2026-12-11 16:53:14+00:00
+started = 2026-12-11 16:53:45+00:00
+completed = 2026-12-11 16:54:08+00:00
+commit = "c8dabbac2"
+
+[[tasks]]
+id = "T-1559"
+state = "completed"
+title = "Skip in fgraph tracker push every item that already has an external name -> a second run sends no write, prints no line and changes no file"
+description = "It changes tests/tracker/test_push_again.py (new) and docs/reference.md (the push section). A guard: the skip is already made by T-1548 and T-1549, so the test holds it. Re-added in place of T-1550 on the word of the developer of 2026-12-11 (guard); its work is at 021b0f299."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_again.py"
+guard = true
+expected_output = "a second run against a recording fake makes zero calls, prints nothing, exits 0 and changes no file nor commit; a work item added after the first run is created under the existing name of its Feature; the push section of the reference says so"
+created = 2026-12-11 16:54:01+00:00
+started = 2026-12-11 16:54:13+00:00
+completed = 2026-12-11 16:54:20+00:00
+commit = "021b0f299"
 
 [[knowledge]]
 kind = "decision"
@@ -131,3 +222,13 @@ about = [
     "token",
     "organization",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "A Task is added and worked right after T-1547: it adds external_name to PARTS of tests/feature/test_feature_parts.py, a file T-1547 did not name, whose two tests and pyright fail once parts_of carries the key. The behavior and the criterion of S-0280 are unchanged. Decided by the coordinator on 2026-12-11."
+noted = 2026-12-11 15:35:50+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "A guard Task is added and worked right after T-1552: it writes a token file in tests/tracker/test_push_names.py, tests/tracker/test_push_partial.py and tests/tracker/test_push_again.py, which T-1552 did not name and whose 10 tests fail once a push needs tracker.token-file. The behavior and the criterion of S-0280 are unchanged. Decided by the coordinator on 2026-12-11."
+noted = 2026-12-11 16:01:17+00:00

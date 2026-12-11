@@ -37,6 +37,7 @@ PARTS = FeatureParts(
     created=CREATED,
     knowledge=(LINE,),
     about=("a term",),
+    external_name=None,
 )
 
 

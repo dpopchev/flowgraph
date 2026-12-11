@@ -57,8 +57,8 @@ from flowgraph.status.next import start_limit, start_limit_of
 from flowgraph.status.terminal import Width
 from flowgraph.status.top import top_to_start
 from flowgraph.store.store import Store
-from flowgraph.tracker import push_written
 from flowgraph.tracker.port import OpenTracker
+from flowgraph.tracker.said import push_said
 from flowgraph.work_item import Complexity, make_complexity
 
 
@@ -232,11 +232,7 @@ def command_said(
         case "sync":
             return sync_branch(record, open_git, config)
         case "tracker" if args.action == "push":
-            pushed = push_written(store, config.tracker, open_tracker)
-            said = commit_written(pushed.written, store, record, open_git, config)
-            if pushed.failure is not None:
-                raise pushed.failure
-            return said
+            return push_said(store, config, open_tracker, record, open_git)
         case "status":
             limit = start_limit_of(config)
             tops = tops_asked(tops_of(config.status), every=args.all, backlog=args.backlog)

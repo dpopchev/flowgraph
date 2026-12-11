@@ -24,6 +24,7 @@ from flowgraph.development import (
     uncommitted_git,
 )
 from flowgraph.development.branch import MAIN
+from flowgraph.development.git_command import has_identity
 from flowgraph.development.ignore_git import IgnoreRule, ignore_rule
 from flowgraph.development.no_steps import (
     checks_out_no_tests,
@@ -32,6 +33,7 @@ from flowgraph.development.no_steps import (
     holds_nowhere,
     ignores_nothing,
     keeps_sha,
+    knows_identity,
     knows_no_commit,
     knows_no_commits,
     lists_no_change,
@@ -126,6 +128,9 @@ class WorkTree:
     refuses: an unknown commit."""
     tracked_changes: Callable[[], list[str]] = lists_no_tracked_change
     """tracked_changes() -> the tracked files changed since HEAD; an untracked one is none."""
+    identity_known: Callable[[], bool] = knows_identity
+    """identity_known() -> True when git has both identities for a commit of this work tree,
+    as git var of each says | False: a commit would be refused for no identity."""
     holds_branch: Callable[[str], bool] = holds_no_branch
     """holds_branch(branch) -> True when HEAD holds every commit of it | False | refuses: no
     such branch."""
@@ -191,6 +196,7 @@ def open_git(directory: Path) -> WorkTree | None:
         tracking_ref=partial(done_git.tracking_ref, top),
         short_sha=partial(commit_git.short_sha, top),
         tracked_changes=partial(uncommitted, top),
+        identity_known=partial(has_identity, top),
         holds_branch=partial(holds, top),
         merge_branch=partial(merge_branch, top),
     )

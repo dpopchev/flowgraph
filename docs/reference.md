@@ -2218,6 +2218,9 @@ second run creates nothing, writes nothing, prints nothing, exits 0 and makes
 no commit; a work item added later is created under the name its Feature holds.
 A failure of the tracker while bringing a counterpart in step ends the push with
 exit 2 as a failed create does.
+A push that would create a counterpart while git has no identity to commit with exits 2
+with the one line of a refused commit before it creates anything, so the tracker is left as it
+was.
 
 A move of a work item, `fgraph start`, `block`, `unblock`, `complete`, `land` or
 `remove`, brings its counterpart in step in the same run, after the move is

@@ -12,6 +12,11 @@ progress = [
 ]
 amends = "B-0147"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0148 on main at c15ba17a with the steps of B-0147 in a throwaway repository, a bare origin whose pre-receive hook refuses the second push: fgraph land S-0001 --message M exit 2, its error ending \"-- S-0001 is landed at 13cb21c, main is not pushed -- run git push origin refs/heads/main:refs/heads/main\"; git status --short printed nothing; fgraph show S-0001 printed bucket completed, commit 13cb21c. Class CONFIRMS."
+on = 2026-12-11 07:38:28+00:00
+
 [criterion]
 observed = "Run by runner sonnet-b0147 on main at 5d2ef9ea with the steps of B-0147 (bare origin whose pre-receive hook takes the first push and refuses the later ones): fgraph land S-0001 --message M exit 2, \"fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: ... ! [remote rejected] main -> main (pre-receive hook declined) ... -- S-0001 is landed at 84cee8f, main is not pushed\"; git status --short printed nothing; fgraph show S-0001 printed bucket completed, commit 84cee8f. The checkout is clean and the record kept, but the expected also says the landing tells how to push main, and the message names no command for it beyond the failed push."
 expected = "A landing whose push fails leaves the checkout clean, its record files as the record commit wrote them, so fgraph show prints the landed item completed at its merge; it says main is not pushed and how to push it."

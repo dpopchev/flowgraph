@@ -1,5 +1,5 @@
 id = "U-0105"
-state = "backlog"
+state = "started"
 title = "Keep every key of the configuration file listed by fgraph config show, a key left out of KEYS failing the suite"
 description = "Seen by drafter sonnet-s0279 on 9043caf59 (fgraph 0.54.0): a sample with tracker.name in ConfigFile and PURPOSE but not in KEYS passed the whole suite, 8890, so no test catches a key that config show never lists. S-0279 adds 17 keys."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 13:46:44+00:00
+started = 2026-12-11 20:57:45+00:00
+agent = "haiku-u0105"
 filed_during = "S-0279"
 
 [criterion]

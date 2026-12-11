@@ -1,0 +1,15 @@
+id = "S-0277"
+state = "backlog"
+title = "Raise the time zones fgraph prints its times in from UTC alone to the one the configuration names"
+description = "From the developer's request of 2026-12-11: read the times fgraph prints in Europe/Sofia, set by the configuration. Times stay stored in UTC; the text renderers alone convert; the JSON keeps +00:00. The zone is said by its abbreviation (EET, EEST). Its Tasks are drafted when it is ordered."
+about = [
+    "configuration",
+]
+complexity = "medium"
+created = 2026-12-11 06:56:29+00:00
+amends = "S-0197"
+
+[criterion]
+given = "a record whose configuration sets time.zone = \"Europe/Sofia\""
+when = "the developer reads a time fgraph prints in text: a day of show, knowledge, about or brief, or the head of a frame of watch"
+then = "each time is in Europe/Sofia and says so (2026-12-11 EET; the frame of watch with +02:00); with time.zone unset every time stays in UTC as S-0197 prints it; fgraph config set time.zone with a name that is not a zone is refused with exit 2"

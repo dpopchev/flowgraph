@@ -22,6 +22,7 @@ from flowgraph.tracker.port import (
     Repository,
     Seen,
     Step,
+    Text,
     TrackerAccess,
     TrackerError,
 )
@@ -73,13 +74,16 @@ class FakeTracker:
     approved: list[Active] = field(default_factory=list)
     completed: list[Active] = field(default_factory=list)
     calls: list[str] = field(default_factory=list)
-    """The approvals and completions asked, in order, as "approve" and "complete"."""
+    """The approvals, completions, reads and writes of text asked, in order, as "approve",
+    "complete", "read" and "write_text"."""
     refuses: dict[str, TrackerError] = field(default_factory=dict)
     """The error each call, named as in calls, raises instead of being kept."""
     seen: tuple[Seen, ...] = ()
     """The counterparts the tracker holds now, as read_all gives them; a test sets them."""
     merges: Callable[[PullRequestAsked], str] | None = None
     """What merges a pull request on the origin when it is completed: gives the merge commit."""
+    texts: list[Text] = field(default_factory=list)
+    """Each text a counterpart is put back to, in order."""
 
     def open(self, access: TrackerAccess) -> Port:
         """Open the tracker: the access is kept, and the calls of this fake given."""
@@ -92,7 +96,14 @@ class FakeTracker:
             self.approve_pull_request,
             self.complete_pull_request,
             self.read_all,
+            self.write_text,
         )
+
+    def write_text(self, text: Text) -> None:
+        """Keep the text; the write is recorded as "write_text", and may be refused."""
+        self._raise("write_text")
+        self.calls.append("write_text")
+        self.texts.append(text)
 
     def read_all(self, area: str) -> tuple[Seen, ...]:
         """The counterparts seen; the read is recorded as "read", and may be refused."""

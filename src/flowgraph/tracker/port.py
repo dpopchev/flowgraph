@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from flowgraph.item.external import ExternalName
 from flowgraph.record.config import ConfigError
 from flowgraph.record.config_file import TrackerName
+from flowgraph.tracker.port_text import Text, WriteText
 
 __all__ = [
     "Abandoned",
@@ -33,9 +34,11 @@ __all__ = [
     "Seen",
     "Step",
     "StepCounterpart",
+    "Text",
     "TokenRefusedError",
     "TrackerAccess",
     "TrackerError",
+    "WriteText",
 ]
 
 
@@ -223,10 +226,15 @@ def _reads_none(area: str) -> tuple[Seen, ...]:
     raise TrackerError(f"the tracker reads no counterpart under {area}")
 
 
+def _writes_none(text: Text) -> None:
+    """The write of a text in a tracker that writes none: a refusal (exit 2)."""
+    raise TrackerError(f"the tracker writes no text of {text.name}")
+
+
 @dataclass(frozen=True)
 class Port:
-    """What an open tracker gives: the creation of a counterpart, the step of one, and the open,
-    the find, the approval and the completion of a pull request."""
+    """What an open tracker gives: the creation of a counterpart, the step of one, the open, the
+    find, the approval and the completion of a pull request, the read of all, the text write."""
 
     create: CreateCounterpart
     step: StepCounterpart
@@ -235,6 +243,7 @@ class Port:
     approve_pull_request: ApprovePullRequest = _approves_none
     complete_pull_request: CompletePullRequest = _completes_none
     read_all: ReadCounterparts = _reads_none
+    write_text: WriteText = _writes_none
 
 
 # Open the tracker the access names: its port. Raises TrackerError when it cannot be opened.

@@ -5,11 +5,14 @@ description = "Asked by the developer on 2026-12-11 during the criterion run of 
 about = [
     "tracker",
     "configuration",
+    "team",
+    "area",
+    "iteration",
 ]
 complexity = "medium"
 created = 2026-12-11 17:20:58+00:00
 depends_on = [
-    "S-0280",
+    "U-0113",
 ]
 filed_during = "S-0280"
 

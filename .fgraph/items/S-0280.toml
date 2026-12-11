@@ -184,6 +184,16 @@ guard = true
 expected_output = "a second run against a recording fake makes zero calls, prints nothing, exits 0 and changes no file nor commit; a work item added after the first run is created under the existing name of its Feature"
 created = 2026-12-11 16:53:11+00:00
 
+[[tasks]]
+id = "T-1558"
+state = "backlog"
+title = "Add external_name to PARTS of tests/feature/test_feature_parts.py -> the parts tests and pyright pass with the new key of a Feature"
+description = "It changes tests/feature/test_feature_parts.py alone: one line in PARTS. A guard: its commit changes a test alone. Re-added in place of T-1555 on the word of the developer of 2026-12-11 (guard); its work is at c8dabbac2."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/feature/test_feature_parts.py && uv run pyright tests/feature/test_feature_parts.py'"
+guard = true
+expected_output = "PARTS of tests/feature/test_feature_parts.py holds external_name=None, so the tests of the file pass and pyright reports no error there"
+created = 2026-12-11 16:53:14+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "S-0280 is fgraph tracker push, worked as ten Tasks from the draft of opus-s0280 on 8c454f885: the push over an injected port against a fake, a refactoring of src/flowgraph/work_item/model.py for room, external_name kept in the files of a work item and of a Feature (fgraph show prints it on its own line, external name AB#7), the names written in one commit, a second run sending nothing, a push that fails midway keeping and committing the names it got so no counterpart is made twice, the keys tracker.organization and tracker.project, the key tracker.token-file (held from config_set of fgraph mcp; the token read from that file alone), and the Azure DevOps adapter over urllib, REST api 7.1. A push creates a counterpart only for an item with no external name (bringing one in step is S-0281's); an unset organization, project, area or iteration refuses the push with exit 2 naming its key; an unset tag sends none; area and iteration paths take the backslash form of Azure DevOps. The terms token and organization are added; the project of Azure DevOps takes no term. Not taken: a token from an environment variable, a refusal of a token file inside the repository. Decided by the developer on 2026-12-11 (go)."

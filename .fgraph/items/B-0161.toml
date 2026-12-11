@@ -1,5 +1,5 @@
 id = "B-0161"
-state = "backlog"
+state = "started"
 title = "Cut the counterparts that keep the blocked tag after fgraph unblock from every one to none"
 about = [
     "tracker",
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 19:54:50+00:00
+started = 2026-12-11 20:07:51+00:00
+agent = "haiku-b0161"
 amends = "S-0281"
 
 [criterion]

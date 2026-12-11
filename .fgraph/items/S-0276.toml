@@ -19,6 +19,11 @@ progress = [
 ]
 filed_during = "S-0259"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0276 on main at c1163b49a in a throwaway record: fgraph amend Q-0001 --option A --option B --measure M on a Spike of yes or no in Backlog exit 0, \"amended Q-0001\"; the tool add_spike called through fgraph mcp (stdio JSON-RPC) with title P, option [\"A\",\"B\"], measure [\"M\"] answered \"added Q-0002\" with no isError (and the warning \"Q-0002 is about no term\"); fgraph show of Q-0001, Q-0002 and Q-0003 (added with fgraph add spike R --option A --option B --measure M) each printed option 1 A, option 2 B, measure 1 M. Class CONFIRMS."
+on = 2026-12-11 08:15:06+00:00
+
 [criterion]
 given = "A record served by fgraph mcp, where only fgraph add spike takes --option and --measure"
 when = "fgraph amend Q-0001 --option A --option B --measure M is run on a Spike of yes or no in Backlog, then the tool add_spike is called with options and measures, then fgraph show of each"

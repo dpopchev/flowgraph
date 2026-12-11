@@ -41,6 +41,7 @@ PURPOSE: Mapping[str, str] = {
     "status.completed": "How many lines status lists of the completed bucket, or all.",
     "status.removed": "How many lines status lists of the removed bucket, or all.",
     "watch.buckets": "The buckets a frame of watch shows, separated by commas.",
+    "time.zone": f"The IANA zone every time is shown in, as Europe/Sofia{_UNSET}.",
 }
 
 

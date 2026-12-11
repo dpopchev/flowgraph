@@ -10,6 +10,7 @@ from pydantic import ValidationError
 
 from flowgraph.record.layers import Approver, Driver, Merge, Mode, TagAt
 from flowgraph.record.listing import TAKES
+from flowgraph.record.time_zone import TAKES as TIME_TAKES
 
 # What a count takes, whether its value is no whole number or one below 1.
 _COUNT = "a whole number of 1 or more"
@@ -57,6 +58,7 @@ _TAKES_BY_KEY = {
     "development.branch_max": "a whole number of days of 1 or more, as 1d",
     "delivery.bump": "a command line that holds {version}",
     **TAKES,
+    **TIME_TAKES,
 }
 
 

@@ -40,7 +40,6 @@ def zoned(cwd: Path, at: datetime = LATE) -> Path:
     return cwd
 
 
-@XFAIL
 def test_a_name_that_is_no_zone_is_refused(tmp_path: Path) -> None:
     refused = run(["config", "set", "time.zone", "NOT-A-ZONE"], tmp_path)
     assert (refused.status, "IANA time zone name" in refused.err) == (2, True)

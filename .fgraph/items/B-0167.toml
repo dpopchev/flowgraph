@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "B-0166"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0167 on main at d2c4fb0fc against DPS-Productlines / platform-engineering, area and iteration platform-engineering\\validator-tech-enablement, in a throwaway record with a Feature and a Story: (1) fgraph tracker push with no git identity (identity variables unset, an empty HOME, GIT_CONFIG_NOSYSTEM=1) exited 2, stdout empty, printing \"fgraph: error: git has no identity to commit with: set user.name and user.email\"; a WIQL on the area for the two titles then found no counterpart (ids []); (2) the same push with the identity set exited 0 printing \"F-0001 AB#3943\" and \"S-0001 AB#3944\", and the WIQL found one counterpart per title. AB#3943 and AB#3944 set to Removed after."
+on = 2026-12-11 23:56:21+00:00
+
 [criterion]
 observed = "fgraph tracker push with git having no identity creates each counterpart in the tracker, then exits 2 with \"fgraph: error: git has no identity to commit with: set user.name and user.email\"; the external names are not kept (the item files and .fgraph/tracker-last.toml are put back), so the next push, with an identity, creates every counterpart a second time."
 expected = "a push that cannot commit is refused before its first create, with the same no-identity line, and creates nothing in the tracker."

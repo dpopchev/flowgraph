@@ -176,11 +176,14 @@ def test_the_help_of_reorder_names_the_feature_beside_the_work_item() -> None:
     ]
 
 
-def test_the_help_of_release_names_the_version_it_may_be_given() -> None:
+def test_the_help_of_release_names_the_flags_that_tag() -> None:
     helped = stored(["release", "--help"]).out.splitlines()
     assert [line.split()[0:2] for line in helped if line.startswith("  -")] == [
         ["-h,", "--help"],
         ["--version", "VERSION"],
+        ["--yes", "tag"],
+        ["--minor", "tag"],
+        ["--patch", "tag"],
     ]
 
 

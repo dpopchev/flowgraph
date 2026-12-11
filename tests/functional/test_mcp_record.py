@@ -100,7 +100,7 @@ CALLS = (
     ("goal", {"id": ["F-0001"]}),
     ("goal", {"id": ["F-0001"], "hours": "4"}),
     ("config_set", {"key": "status.backlog", "value": "3"}),
-    ("release", {}),
+    ("release", {"yes": True}),
     ("config_set", {"key": "status.none", "value": "1"}),
     ("release", {"version": "v0.2.0"}),
 )

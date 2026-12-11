@@ -94,7 +94,7 @@ def tagged(untagged: FakeGit) -> FakeGit:
 
 def release(repo: FakeGit) -> Outcome:
     """The outcome of fgraph release in the checkout."""
-    return fgraph(["release"], repo.checkout, repo)
+    return fgraph(["release", "--yes"], repo.checkout, repo)
 
 
 def last_line(outcome: Outcome) -> str:

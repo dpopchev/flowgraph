@@ -13,7 +13,15 @@ started = 2026-12-11 21:43:01+00:00
 completed = 2026-12-11 21:52:12+00:00
 agent = "sonnet-b0164"
 commit = "1380191b1"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-11 21:52:14+00:00 },
+]
 amends = "S-0284"
+
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0164 on main at 1380191b1, fgraph installed from it, against DPS-Productlines (probe 200), area platform-engineering\\validator-tech-enablement holding about 630 items of the team: a record pushed (AB#3918, AB#3919) and untouched, fgraph tracker drift exit 0 printed the one line \"the record and the tracker are in step\"; after Issue AB#3920 tagged fgraph and Issue AB#3921 untagged were made under the area, drift exit 0 printed exactly \"AB#3920<TAB>new<TAB>fgraph B-0164 tagged\", no foreign item and not AB#3921; all four set to Removed; the token read only inside python -I."
+on = 2026-12-11 21:53:58+00:00
 
 [criterion]
 observed = "exit 0 and 636 lines, each \"AB#n<TAB>new<TAB>TITLE\" for a work item another person made in platform-engineering\\validator-tech-enablement before the push, and no line \"the record and the tracker are in step\""
@@ -66,4 +74,21 @@ about = [
 ]
 supersedes = [
     "B-0164#1",
+]
+
+[[knowledge]]
+kind = "decision"
+text = "An item of the tracker that no item of the record names is listed as new by fgraph only when its tags, split on \";\" and stripped, hold the value of tracker.tag-new (fgraph by default) as a whole entry, case kept as Azure DevOps keeps it; fgraph tracker pull of S-0287 lists new items by the same rule. Why: the configured area is the team's live area (about 630 items on 2026-12-11), and a person opts an item in by one tag. Not taken: created after the first push; refusing a shared area. Ruled at the landing of B-0164 on 2026-12-11 by the coordinator under F-0052#3."
+noted = 2026-12-11 21:52:18+00:00
+mark = "standing"
+about = [
+    "tracker",
+    "drift",
+    "configuration",
+]
+governs = [
+    "src/flowgraph/tracker/drift.py",
+]
+supersedes = [
+    "B-0164#2",
 ]

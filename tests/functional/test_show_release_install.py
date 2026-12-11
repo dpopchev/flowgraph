@@ -42,7 +42,7 @@ def released(repo: FakeGit, install: str) -> Path:
     checkout = landed(repo, "")
     run(["verify", "S-0001", "--yes", "it holds"], checkout, repo)
     set_delivery(checkout, repo, install)
-    run(["release"], checkout, repo)
+    run(["release", "--yes"], checkout, repo)
     return checkout
 
 

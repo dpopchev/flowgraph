@@ -1,0 +1,76 @@
+"""What a release reads of the record: the work items completed since the last tag, and its plan.
+
+A work item is completed since the last tag unless that tag holds it: by the commit it names,
+which the tag holds when it is on that commit or after it, so a work item landed just before the
+tag is held by it; a work item that names no commit, as one completed with the development off,
+or a commit git does not know, is held when it was completed by the time the tag was made. The
+plan is what a release with no flag that tags says: the version, why and the flags that tag it.
+"""
+
+from collections.abc import Iterator
+
+from flowgraph.criterion import Hypothesis
+from flowgraph.development.commit import ReleaseSteps, Said
+from flowgraph.development.version import MINOR_KINDS, Bump, Version, is_released, version_text
+from flowgraph.store.store import KINDS, Store
+from flowgraph.work_item import Kind, WorkItemRow
+
+# The state a row of a completed work item is in.
+COMPLETED = "completed"
+
+# The flags that tag a release, as the plan says them.
+FLAGS = "--yes, --patch, --minor or --version"
+
+
+def completed_kinds(store: Store) -> Iterator[tuple[Kind, WorkItemRow]]:
+    """The kind and the row of each completed work item of the record."""
+    for kind in KINDS:
+        for row in store.find_work_item_rows(kind):
+            if row.state == COMPLETED and row.completed is not None:
+                yield kind, row
+
+
+def completed_since(
+    store: Store, last: Version | None, steps: ReleaseSteps
+) -> list[tuple[Kind, WorkItemRow]]:
+    """The kind and the row of the work items completed since the last tag; all without one."""
+    completed = list(completed_kinds(store))
+    if last is None:
+        return completed
+    tag = version_text(last)
+    tagged = steps.tagged_at(tag)
+    return [
+        (kind, row)
+        for kind, row in completed
+        if row.completed is not None
+        if not is_released(
+            steps.holds_commit(tag, row.commit) if row.commit else None, row.completed, tagged
+        )
+    ]
+
+
+def kinds_since(store: Store, last: Version | None, steps: ReleaseSteps) -> list[Kind]:
+    """The kinds of the work items completed since the last tag; every completed one without it."""
+    return [kind for kind, _ in completed_since(store, last, steps)]
+
+
+def unverified_ids(since: list[tuple[Kind, WorkItemRow]]) -> list[str]:
+    """The ids of the work items that take an answer of their closing and hold none, as read."""
+    return [row.id for kind, row in since if Hypothesis not in kind.takes and not row.verified]
+
+
+def kinds_said(since: list[tuple[Kind, WorkItemRow]], bump: Bump) -> str:
+    """The items that raise the bump, by kind: `S-0001 is a Story; B-0001, B-0002 are Bugs`."""
+    raising = [(kind, row.id) for kind, row in since if bump is Bump.PATCH or kind in MINOR_KINDS]
+    groups = []
+    for kind in dict.fromkeys(kind for kind, _ in raising):
+        ids = [item for each, item in raising if each == kind]
+        verb = f"is {kind.article} {kind.noun}" if len(ids) == 1 else f"are {kind.noun}s"
+        groups.append(f"{', '.join(ids)} {verb}")
+    return "; ".join(groups)
+
+
+def plan(tag: str, bump: Bump, since: list[tuple[Kind, WorkItemRow]]) -> Said:
+    """What a release with no flag that tags says: the version, why, and the flags that tag it."""
+    why = f"{bump.value}: {kinds_said(since, bump)}"
+    return Said(f"next {tag} ({why}); tag with {FLAGS}\n")

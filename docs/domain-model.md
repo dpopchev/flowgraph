@@ -4700,8 +4700,10 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   step git refuses after `main` moved exits 2 saying how far the landing
   came.
 - `fgraph release` tags the trunk, the reading of the agent for S-0091 of
-  the release rule the developer works by. Run in the checkout of `main`, it
-  makes an annotated tag on the head of `main`, under the message `release
+  the release rule the developer works by. With no flag it prints the plan,
+  `next v0.2.0 (minor: S-0002 is a Story); tag with --yes, --patch, --minor
+  or --version`, and tags nothing. Run in the checkout of `main` with `--yes`,
+  `--patch` or `--minor`, it makes an annotated tag on the head of `main`, under the message `release
   <version>`, and says `tagged <version> at <sha>`. A version is
   `v<major>.<minor>.<patch>`, each a whole number with no leading zero, built
   by its smart constructor `make_version`
@@ -4712,7 +4714,9 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   when a Story or a Bug is among them -- a new behavior or a fixed one --
   else the next patch for an Upkeep or a Spike alone; `v0.1.0` when no tag
   writes a version, every completed work item counted then. `--version`
-  names the version in place of the computed one, a major among them.
+  names the version in place of the computed one, a major among them;
+  `--patch` or `--minor` take the next of that bump instead of the computed
+  one, and `--yes` takes the computed one (B-0160).
 - A work item is completed since the last tag unless that tag holds it. A
   work item that names a commit -- the merge of its landing, or the commit
   given to `fgraph complete` -- is held when the commit of the tag is that

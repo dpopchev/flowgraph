@@ -66,7 +66,7 @@ class TestAReleaseWithAStoryCompletedSinceTheLastTag:
     @pytest.fixture
     def released(self, tagged: FakeGit) -> Outcome:
         land(tagged, ADD_STORY)
-        return fgraph(["release"], tagged.checkout, tagged)
+        return fgraph(["release", "--yes"], tagged.checkout, tagged)
 
     def test_release_exits_with_zero(self, released: Outcome) -> None:
         assert released.status == 0
@@ -87,12 +87,12 @@ def test_a_release_with_an_upkeep_alone_completed_since_tags_the_next_patch(
     tagged: FakeGit,
 ) -> None:
     land(tagged, ADD_UPKEEP)
-    released = fgraph(["release"], tagged.checkout, tagged)
+    released = fgraph(["release", "--yes"], tagged.checkout, tagged)
     assert (released.status, version_tags(tagged)) == (0, ["v0.1.0", "v0.1.1"])
 
 
 def test_a_release_with_nothing_completed_since_exits_with_two_and_tags_nothing(
     tagged: FakeGit,
 ) -> None:
-    refused = fgraph(["release"], tagged.checkout, tagged)
+    refused = fgraph(["release", "--yes"], tagged.checkout, tagged)
     assert (refused.status, version_tags(tagged)) == (2, ["v0.1.0"])

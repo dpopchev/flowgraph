@@ -12,7 +12,7 @@ import pytest
 from flowgraph.tracker.port import Abandoned
 from tests.functional.command import Outcome
 from tests.functional.fake_git import FakeGit
-from tests.functional.test_land_tracker_open import BRANCH, LAND, URL, fgraph, pushed
+from tests.tracker.landing import BRANCH, LAND, URL, fgraph, pushed
 from tests.tracker.pushed import FakeTracker
 
 pytestmark = pytest.mark.functional

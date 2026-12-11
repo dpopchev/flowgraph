@@ -233,7 +233,9 @@ def command_said(
             landing = (store, now, record, open_git, config, run_gate, cwd, open_tracker)
             return followed(before, store, config.tracker, open_tracker, land_said(args, *landing))
         case "release":
-            return release_trunk(args.version, store, record, open_git, config, run_step=run_gate)
+            kept = (store, record, open_git, config)
+            flags = {"bump_asked": args.bump, "yes": args.yes, "run_step": run_gate}
+            return release_trunk(args.version, *kept, **flags)
         case "sync":
             return sync_branch(record, open_git, config)
         case "tracker" if args.action == "push":

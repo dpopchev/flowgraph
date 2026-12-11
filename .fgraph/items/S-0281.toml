@@ -60,6 +60,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_step.py"
 expected_output = "PushRow.blocked (true for a blocked work item or Feature) filled by push_rows; steps_of(before_rows, after_rows, tracker) of src/flowgraph/tracker/step.py returns a Step per item with an external name whose bucket or blocked flag changed, steps_of(None, rows, tracker) every named item; an unmapped type or state raises ConfigError as the plan does"
 created = 2026-12-11 17:27:32+00:00
 
+[[tasks]]
+id = "T-1564"
+state = "backlog"
+title = "Bring the counterparts of the named items in step in fgraph tracker push -> a push after a move sends the state, and a second push sends no write"
+description = "It changes src/flowgraph/tracker/__init__.py, src/flowgraph/tracker/said.py, src/flowgraph/parser/tracker.py (the push help text, where it says creates alone), docs/reference.md (the push section: a push brings an existing counterpart in step), README.md (the tracker push row), tests/tracker/test_push_step.py (new) and tests/tracker/test_push_again.py (an assertion that the fake records no write). From the draft of sonnet-s0281: the check exited 4 on main."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_step.py tests/tracker/test_push_again.py"
+expected_output = "after the creates, push_written steps every named item through port.step; the output and the commit are unchanged (a second run prints nothing, exits 0, commits nothing and the fake records no write); a TrackerError of a step ends the push with exit 2 as a create does, the names got kept"
+created = 2026-12-11 17:27:33+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "S-0281 is worked as seven Tasks from the draft of sonnet-s0281 on 8a39b0798: the push case moved out of src/flowgraph/parser/command.py, the key tracker.tag-blocked with the default blocked (so invariant 1 holds with no setup), a step on the port that reads the counterpart and writes only the state or tags that differ (the kind tag and the blocked tag alone; a tag a person put on it is kept), the items to step chosen by comparing the rows before and after a move, fgraph tracker push stepping the named items (a second run still writes nothing), and the moves start, block, unblock, complete, land and remove stepping after the commit, a failure one [WARN] line with exit 0, no tracker table no call; a guard Task holds the other moves and the failure cases. Not taken: an unset default of tracker.tag-blocked as the other tag keys have. Decided by the developer on 2026-12-11 (go)."

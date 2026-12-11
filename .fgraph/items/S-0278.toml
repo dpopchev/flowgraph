@@ -47,9 +47,10 @@ commit = "f7d91660fba6d711cdaaabfcbd30a15770e0fb84"
 
 [[tasks]]
 id = "T-1503"
-state = "backlog"
+state = "started"
 title = "Rename rules to invariants in the docs of the Then stated in invariants -> docs/reference.md and docs/domain-model.md name --invariant, invariant N, invariants and the module"
 description = "It changes docs/reference.md (at 07ab63489: lines 903-925 the add story section and its errors, 929-934 the usage to (--then STATE | --invariant INVARIANT | --case INPUT=>OUTPUT), 954-955, 974-976, 984-986 the show example with invariant 1 and two spaces, 991-1017 the amend section, 2771-2772 and 2923-2924; it adds that --rule is refused as renamed to --invariant and that a file holding rules is still read) and docs/domain-model.md (lines 84, 1173-1174, 1481, 3282-3285, 3331-3332, 3354-3357 and 4513-4514). The plain and standing-line uses of rule stay (docs/reference.md 381, 419, 452, 500, 660, 671, 1660, 2257, 2606, 3021, 3281, 4499-4535; docs/domain-model.md 929, 2861); README.md and docs/quickstart.md stay. Worked last. The check exits 1 on main."
 check = "bash -c 'grep -q \"invariant 1  \" docs/reference.md && grep -q \"criterion/invariants.py\" docs/domain-model.md && grep -q \"is renamed --invariant\" docs/reference.md'"
 expected_output = "docs/reference.md shows --invariant, its errors, the invariant N lines, the amend section, the no of verify and the run lines, and says --rule is refused as renamed and a file holding rules is still read; docs/domain-model.md names the key invariants and src/flowgraph/criterion/invariants.py; the standing-line and plain uses of rule stay"
 created = 2026-12-11 07:24:52+00:00
+started = 2026-12-11 11:20:31+00:00

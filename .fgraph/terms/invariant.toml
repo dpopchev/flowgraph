@@ -1,3 +1,6 @@
 name = "invariant"
 meaning = "one statement that holds after every run of the When of a work item; a Story or an Upkeep stated in invariants holds two or more"
 added = 2026-12-11 07:04:34.963190+00:00
+part_of = [
+    "criterion",
+]

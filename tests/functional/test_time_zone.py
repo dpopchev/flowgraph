@@ -45,21 +45,18 @@ def test_a_name_that_is_no_zone_is_refused(tmp_path: Path) -> None:
     assert (refused.status, "IANA time zone name" in refused.err) == (2, True)
 
 
-@XFAIL
 def test_show_lists_the_day_in_the_zone(tmp_path: Path) -> None:
     assert run(["show", "S-0001"], zoned(tmp_path)).out.endswith(
         "Tasks (0)\nKnowledge (1)\n  finding  2026-01-02 EET  S-0001#1  the file holds it\n"
     )
 
 
-@XFAIL
 def test_show_says_the_summer_abbreviation(tmp_path: Path) -> None:
     assert run(["show", "S-0001"], zoned(tmp_path, SUMMER), SUMMER).out.endswith(
         "  finding  2026-07-02 EEST  S-0001#1  the file holds it\n"
     )
 
 
-@XFAIL
 def test_a_term_shows_the_day_added_in_the_zone(tmp_path: Path) -> None:
     run(SET_ZONE, tmp_path)
     run(ADD_TERM, tmp_path)

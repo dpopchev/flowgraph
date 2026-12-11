@@ -112,10 +112,10 @@ def view_said(
             )
         case "show":
             if "#" in args.id:
-                return Said(line_shown(args.id, store, args.format))
+                return Said(line_shown(args.id, store, args.format, config.time.zone))
             if not holds_task(args.id, store):
                 check_archived(args.id, config.archive, record)
             done = done_of(config, open_git, record, store.releases.find_install)
-            return Said(show_any_item(args.id, store, args.format, done))
+            return Said(show_any_item(args.id, store, args.format, done, config.time.zone))
         case _:
             return None

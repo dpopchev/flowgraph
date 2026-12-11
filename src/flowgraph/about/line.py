@@ -5,6 +5,7 @@ the mark, the terms, the files and the refs that supersede the line are those kn
 """
 
 import json
+from datetime import UTC, tzinfo
 
 from flowgraph.across.knowledge_list import KnowledgeEntry, collected, superseded_by
 from flowgraph.across.knowledge_supersede import LineRefError
@@ -15,7 +16,7 @@ from flowgraph.knowledge import (
     knowledge_fields,
     mark_text,
     superseded_text,
-    utc_day,
+    zoned_day,
 )
 from flowgraph.status.show_document import JSON, TEXT, chosen_show_format
 from flowgraph.store.store import Store
@@ -27,10 +28,10 @@ def _spelled_ref(text: str) -> str:
     return f"{id_spelled(item)}#{place}"
 
 
-def _text(entry: KnowledgeEntry, superseding: list[str]) -> str:
+def _text(entry: KnowledgeEntry, superseding: list[str], zone: tzinfo) -> str:
     """The line as one text line: day, kind, ref, text, then its mark, terms, files, supersedes."""
     return (
-        f"{utc_day(entry.noted)}  {entry.kind}  {entry.ref}  {entry.text}"
+        f"{zoned_day(entry.noted, zone)}  {entry.kind}  {entry.ref}  {entry.text}"
         f"{mark_text(entry.mark)}{about_text(entry.about)}{governs_text(entry.governs)}"
         f"{superseded_text(superseding)}\n"
     )
@@ -47,11 +48,12 @@ def _json(entry: KnowledgeEntry, superseding: list[str]) -> str:
     return json.dumps(document, indent=2, sort_keys=True) + "\n"
 
 
-def line_shown(text: str, store: Store, format_: str = TEXT) -> str:
+def line_shown(text: str, store: Store, format_: str = TEXT, zone: tzinfo = UTC) -> str:
     """The knowledge line of that ref as fgraph show prints it, in the format asked for.
 
-    Raises ShowFormatError when the format is neither text nor json, and LineRefError naming
-    fgraph knowledge when the record holds no line of that ref. Nothing is written.
+    Its day is in the zone. Raises ShowFormatError when the format is neither text nor json,
+    and LineRefError naming fgraph knowledge when the record holds no line of that ref.
+    Nothing is written.
     """
     chosen = chosen_show_format(format_)
     ref = _spelled_ref(text)
@@ -63,4 +65,4 @@ def line_shown(text: str, store: Store, format_: str = TEXT) -> str:
     superseding = superseded_by(lines).get(ref, [])
     if chosen == JSON:
         return _json(found[0], superseding)
-    return _text(found[0], superseding)
+    return _text(found[0], superseding, zone)

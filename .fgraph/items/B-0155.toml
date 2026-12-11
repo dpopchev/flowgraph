@@ -1,0 +1,17 @@
+id = "B-0155"
+state = "backlog"
+title = "Cut the help lines of --decision that say it answers the hypothesis alone, in fgraph land --help and fgraph complete --help, from two to none"
+description = "Found by drafter haiku-b0153 on 2026-12-11 in src/flowgraph/parser/item_commands.py, _add_decision, beside the --answer line of B-0153; read, not run. Same file as B-0153, so worked after it."
+about = [
+    "spike",
+    "option",
+]
+complexity = "low"
+created = 2026-12-11 11:35:10+00:00
+filed_during = "B-0153"
+
+[criterion]
+observed = "fgraph land --help and fgraph complete --help both exit 0 and print the --decision line \"what answers the hypothesis, of a Spike\", while a Spike filed with options has no hypothesis and its decision answers which option is taken."
+expected = "The --decision line of both helps says what answers the Spike, a hypothesis or its options, and names no hypothesis alone."
+steps = "fgraph land --help; fgraph complete --help"
+seen_on = "fgraph 0.51.0 at c1fbaa0d0"

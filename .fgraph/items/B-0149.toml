@@ -1,0 +1,11 @@
+id = "B-0149"
+state = "backlog"
+title = "No at the verify of U-0099: Keep the refusal of a Spike file that holds a closing, with the refusal of a completed Spike of options read by the criterion as for a Spike of yes or no"
+created = 2026-12-11 07:55:05+00:00
+amends = "U-0099"
+
+[criterion]
+observed = "fgraph show of a completed Spike whose item file holds a verified table exits 0 and prints the table as a verification (\"verified yes 2026-12-11 UTC it printed ok\"), for a Spike of yes or no and for a Spike of options alike, so neither file is refused. Run by runner sonnet-u0099 on main at 87aaf8613 (fgraph 0.50.0) twice: run 1 with the development off, the Spikes completed with fgraph complete --answer and no commit; run 2 with the development on, Q-0001 landed --answer yes at 9ff2862 and Q-0002 (--option A --option B --measure M) landed --answer A at 8f271d7, the [verified] table of a Story verified yes copied by hand into each file and committed. The unit test of T-1506 (read_work_item raises WorkItemFileError) passes, so fgraph show reads these files by a path that does not reach _verified of src/flowgraph/work_item/primitives.py; not traced."
+expected = "Each file is refused, exit 2, with the same kind of line naming the file and its closing, before and after the change"
+steps = "fgraph show of each Spike is run"
+seen_on = "9763b950e"

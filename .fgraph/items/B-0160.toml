@@ -18,16 +18,13 @@ seen_on = "0.55.0"
 
 [[tasks]]
 id = "T-1599"
-state = "blocked"
+state = "started"
 title = "Add the plan and the flags --yes, --patch, --minor to fgraph release -> a plain call prints the computed version and tags nothing"
 description = "It changes src/flowgraph/development/release.py (release_trunk takes bump_asked and yes; the plan is returned after the refusals and before the bump and the tag), src/flowgraph/development/release_since.py (new: completed_kinds, completed_since, kinds_since, unverified_ids and the plan and kinds_said helpers moved out of release.py, which make lines holds to 250 lines), src/flowgraph/parser/item_commands.py (a group --version, --yes, --patch, --minor), src/flowgraph/parser/command.py (the flags to bump_asked and yes), tests/functional/test_release_plan.py (new), and the release tests that call a plain release, each given --yes or yes=True: tests/development/release/test_release.py, tests/development/release/test_release_bump.py, tests/development/release/test_release_install.py, tests/development/release/test_release_note.py, tests/functional/test_release.py, tests/functional/test_release_bump.py, tests/functional/test_install.py, tests/functional/test_release_verified.py, tests/functional/test_show_done.py, tests/functional/test_show_release_install.py and tests/functional/test_command_help.py. From the draft of sonnet-b0160 at ec09a17ff: reproduced (plain release tagged and pushed v0.2.0 for a Bug alone); the check exited 4 on main; 66 of these tests failed under the sample."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_release_plan.py"
 expected_output = "fgraph release with no flag prints \"next vX.Y.Z (minor: B-0001, B-0002 are Bugs); tag with --yes, --patch, --minor or --version\" and exits 0 with no tag, no delivery.bump run, no install and no push; --yes tags the computed version, --patch or --minor that bump, --version keeps its meaning; the four flags exclude each other; the refusals (nothing completed, unverified, tag exists) still exit 2"
 created = 2026-12-11 21:34:53+00:00
 started = 2026-12-11 21:35:37+00:00
-since = 2026-12-11 21:53:18+00:00
-reason = "Work done and green (12 new tests, 594 release tests pass), but make lines (250 per module) forces release.py (248 lines before, 280 with the plan) to split: the since-helpers and plan helpers live in a new src/flowgraph/development/release_since.py, which the brief does not name, so fgraph commit refuses. Have the brief of T-1599 name release_since.py (new), then commit. All changes sit uncommitted in the worktree."
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1600"

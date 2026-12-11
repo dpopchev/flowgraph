@@ -2055,11 +2055,17 @@ fgraph tracker plan
 # fgraph: error: no tracker is set: set tracker.name with fgraph config set
 fgraph config set tracker.name azure-devops
 fgraph tracker plan
-# F-0001
-# S-0001
+# fgraph: error: no type is set for F-0001, a feature: set tracker.type-feature
+fgraph config set tracker.type-feature Epic
+fgraph config set tracker.type-story Issue
+fgraph tracker plan
+# F-0001	Epic
+# S-0001	Issue
 ```
 
-The Features come first, then the work items by id.
+The Features come first, then the work items by id; the columns are separated by
+a tab, the second the type under `tracker.type-KIND`. A kind of the record with
+no type refuses the whole plan: exit 2 naming its key, and no line printed.
 
 `tracker.type-feature`, `-story`, `-bug`, `-spike` and `-upkeep` name the type
 the counterpart of an item of that kind takes in the tracker, as `Epic` for a

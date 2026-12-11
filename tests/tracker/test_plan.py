@@ -14,9 +14,19 @@ ROWS = [
 ]
 
 
-def test_a_tracker_named_plans_the_features_first_then_the_work_items_by_id() -> None:
-    tracker = make_config('[tracker]\nname = "azure-devops"\n').tracker
-    assert plan_text(ROWS, tracker) == "F-0001\nB-0001\nS-0001\n"
+NAMED = '[tracker]\nname = "azure-devops"\n'
+TYPES = '"type-feature" = "Epic"\n"type-story" = "Issue"\n"type-bug" = "Bug"\n'
+
+
+def test_the_plan_lists_the_features_first_then_the_work_items_by_id_with_their_types() -> None:
+    tracker = make_config(NAMED + TYPES).tracker
+    assert plan_text(ROWS, tracker) == "F-0001\tEpic\nB-0001\tBug\nS-0001\tIssue\n"
+
+
+def test_a_kind_with_no_type_is_refused_naming_its_key() -> None:
+    tracker = make_config(NAMED + '"type-feature" = "Epic"\n').tracker
+    with pytest.raises(ConfigError, match=r"tracker\.type-bug"):
+        plan_text(ROWS, tracker)
 
 
 def test_no_tracker_set_is_refused_naming_the_key_to_set() -> None:

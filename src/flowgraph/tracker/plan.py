@@ -7,7 +7,7 @@ configuration, and says what each counterpart would be. It makes no call and rea
 from collections.abc import Iterable
 from dataclasses import dataclass
 
-from flowgraph.record.config import TRACKER_NAME, ConfigError, Tracker
+from flowgraph.record.config import TRACKER_NAME, ConfigError, Tracker, tracker_type
 
 # The kinds of node of the record that have a counterpart, a Feature first.
 KINDS = ("feature", "story", "upkeep", "bug", "spike")
@@ -23,12 +23,17 @@ class PlanRow:
 
 
 def plan_text(rows: Iterable[PlanRow], tracker: Tracker) -> str:
-    """The plan: one line per item, its id first, the Features then the work items by id.
+    """The plan: one line per item, its id then its type, the Features then the work items by id.
 
-    Raises ConfigError naming the key to set when the record names no tracker; nothing is
-    printed then.
+    Raises ConfigError naming the key to set when the record names no tracker, or names no type
+    for the kind of an item; nothing is printed then.
     """
     if tracker.name is None:
         raise ConfigError(f"no tracker is set: set {TRACKER_NAME} with fgraph config set")
     ordered = sorted(rows, key=lambda row: (row.kind != "feature", row.id))
-    return "".join(f"{row.id}\n" for row in ordered)
+    for row in ordered:
+        if row.kind not in tracker.types:
+            raise ConfigError(
+                f"no type is set for {row.id}, a {row.kind}: set {tracker_type(row.kind)}"
+            )
+    return "".join(f"{row.id}\t{tracker.types[row.kind]}\n" for row in ordered)

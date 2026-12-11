@@ -32,9 +32,10 @@ commit = "00ac7dfb9de79511080e52a587bfe42450da850d"
 
 [[tasks]]
 id = "T-1535"
-state = "backlog"
+state = "started"
 title = "Word the Task refusal quoted in docs/domain-model.md -> it lists guard among the parts a Task is amended by"
 description = "It changes docs/domain-model.md alone, the quote near lines 791-792, rewrapped by hand. No test reads it. From the draft of haiku-b0158: the check exited 1 on main and 0 after the edit."
 check = "bash -c 'grep -q \"its check, its guard and its description\" docs/domain-model.md'"
 expected_output = "docs/domain-model.md, at its quote of the refusal near lines 791-792, reads \"its title, its output, its check, its guard and its description\""
 created = 2026-12-11 13:21:04+00:00
+started = 2026-12-11 13:21:45+00:00

@@ -146,3 +146,12 @@ noted = 2026-12-11 23:44:46+00:00
 kind = "deviation"
 text = "T-1638 also names tests/mcp/tools/test_listed_size.py: T-1634 committed a 109-character comment there (E501), and no remaining Task named the file, so make check failed at lint before the last commit. Wrapping the comment changes no behavior. Decided by the coordinator on 2026-12-12 under F-0052#3, on the block of lane sonnet-s0287."
 noted = 2026-12-11 23:55:55+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "S-0287 lands with fgraph tracker pull alone printing the add line of a new item; fgraph tracker drift keeping its 3-field line is filed as B-0169, to follow. Why: the criterion of S-0287 is the pull's listing, and no Task named src/flowgraph/tracker/said.py, so folding drift in would widen the item. Also as built by lane sonnet-s0287: New carries type, tags and description with the default \"\" so the existing drift test stays unchanged; the \"under ask\" case is the pull run with no --resolution, since the flag takes record or tracker alone. Not taken: a seventh Task on said.py within S-0287. Decided by the coordinator on 2026-12-12 under F-0052#3."
+noted = 2026-12-11 23:56:11+00:00
+about = [
+    "tracker",
+    "drift",
+]

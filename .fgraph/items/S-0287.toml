@@ -1,7 +1,7 @@
 id = "S-0287"
 state = "backlog"
-title = "Raise the items created in the tracker that enter the Backlog of the record from none to every one under the configured area, each with its external name"
-description = "Its Then and its complexity are amended in the Backlog from the decision of Q-0013 before it starts; the kind of the item is the one whose type and tags the mapping gives, read backwards."
+title = "Raise the items created in the tracker that fgraph lists with a ready fgraph add line from none to every one under the configured area, each with its external name"
+description = "Amended from the decision of Q-0013 (Q-0013#2) on 2026-12-11. Its Tasks, from the comparison of lane sonnet-q0013: fgraph add (and the add tools of fgraph mcp) takes --external-name first, then the Azure DevOps adapter reads the description; the kind of the item is the one whose type and tags the mapping gives, read backwards (see the open finding)."
 parent = "F-0052"
 realizes = 4
 about = [
@@ -17,6 +17,11 @@ depends_on = [
 ]
 
 [criterion]
-given = "a pushed record and one item created by hand in Azure DevOps under the configured area, of a type the mapping names"
+given = "a pushed record and one item created by hand in Azure DevOps under the configured area, of a type the mapping names, with no counterpart in the record"
 when = "fgraph tracker pull"
-then = "The item is in the Backlog of the record under an id of its own, in the way the decision of Q-0013 gives, holding the external name, the title and the description of the item of the tracker, and a second run adds nothing."
+invariants = [
+    "It prints one line per item of the tracker under the configured area that no item of the record names: its external name, its title and a complete fgraph add line of its kind with --title, --description and --external-name filled and the parts of its criterion as TODO.",
+    "An item of the tracker that an item of the record already names is not listed.",
+    "It writes nothing, in the record or in the tracker, and a tracker not reached exits 2.",
+    "Once the printed fgraph add line is run with its TODO parts filled, a second fgraph tracker pull lists nothing for that item and the next fgraph tracker push creates no second counterpart.",
+]

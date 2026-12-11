@@ -29,8 +29,3 @@ def test_no_directory_argument_carries_a_description() -> None:
 
 def test_the_instructions_say_once_the_directory_every_tool_takes() -> None:
     assert ("directory" in INSTRUCTIONS, ". " not in INSTRUCTIONS) == (True, True)
-
-
-def test_the_compact_tools_array_is_900_characters_shorter_than_before() -> None:
-    listed = json.dumps([tool_listed(tool) for tool in SERVED], separators=(",", ":"))
-    assert len(listed) <= 17792

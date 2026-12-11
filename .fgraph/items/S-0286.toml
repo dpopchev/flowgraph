@@ -20,8 +20,20 @@ depends_on = [
 [criterion]
 given = "a pushed record with a started work item, then in Azure DevOps one counterpart moved to its removed state, the counterpart of the started work item tagged blocked, and one counterpart moved to its completed state"
 when = "fgraph tracker pull"
-rules = [
+invariants = [
     "The item whose counterpart was moved to the removed state is removed, its reason naming who removed it in the tracker and when.",
     "The started work item whose counterpart was tagged blocked is blocked, its reason naming who and when; the tag taken off unblocks it at the next pull.",
     "The counterpart moved to its completed state is listed as a drift the record cannot take, then put back or kept by its resolution, and its item is unchanged.",
+]
+
+[[knowledge]]
+kind = "decision"
+text = "S-0286 is worked as five Tasks from the draft of opus-s0286 at 9e87828fc. Who and when come from System.ChangedBy and System.ChangedDate of the read the pull already makes (the reason reads \"AB#3 was moved to Removed in the tracker by NAME at TIME\" or \"AB#2 was tagged blocked in the tracker by NAME at TIME\", waiting on \"the tracker\", times in time.zone). .fgraph/tracker-last.toml keeps blocked = \"yes\" or \"no\", so a blocked drift is a tag that differs from the record and from the kept flag; the blocked tag becomes the one tag that is a drift. A removal goes through remove_named on main (a Feature only when the record lets it go), a block or an unblock through block_named and unblock_named in the worktree that writes the item; removals and blocks are taken under every resolution, and with ids given the moves of items not named are listed as asked. A state the record cannot take, as Done, is listed under ask and tracker and put back by a step under record. A removal made by a person in the tracker is taken without a halt: the person made the decision there, and the developer agreed this Story with F-0052 on 2026-12-11. Why: no new call nor Port field; the kept flag tells a block made in the record from one made in the tracker. Not taken: the updates api per item (one call each, never run against Azure DevOps); the tag alone (a record block whose step failed would be unblocked); unblocking a Feature (it starts its next work item, which S-0286 excludes). Known limits, kept as they are: ChangedBy names whoever last changed any field; a state kept under tracker or ask is stepped back by the next push or move; counterparts pushed before this Story carry no kept flag until the next push. Decided by the coordinator on 2026-12-12 under F-0052#3."
+noted = 2026-12-11 22:53:33+00:00
+about = [
+    "tracker",
+    "drift",
+    "removed",
+    "blocked",
+    "resolution",
 ]

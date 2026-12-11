@@ -104,3 +104,20 @@ about = [
     "blocked",
     "resolution",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The blocked tag is the one tag of a counterpart that is a drift: a blocked drift is the tag (split on \";\", stripped, matched whole) differing from the record and from the blocked flag .fgraph/tracker-last.toml keeps. fgraph tracker pull removes an item whose counterpart is in the removed state and blocks or unblocks a started work item by that tag under every resolution, naming who and when from System.ChangedBy and System.ChangedDate; any other state the record cannot take is listed as asked, or put back under record. Why: the kept flag tells a block made in the record from one made in the tracker (S-0286#1). Not taken: a start or a completion from the tracker. Ruled at the landing of S-0286 on 2026-12-12 by the coordinator under F-0052#3."
+noted = 2026-12-11 23:07:25+00:00
+mark = "standing"
+about = [
+    "tracker",
+    "drift",
+    "blocked",
+    "removed",
+]
+governs = [
+    "src/flowgraph/tracker/drift.py",
+    "src/flowgraph/tracker/pull_moves.py",
+    "src/flowgraph/command/tracker_moved.py",
+]

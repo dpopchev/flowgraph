@@ -39,3 +39,17 @@ created = 2026-12-11 22:43:39+00:00
 started = 2026-12-11 22:44:09+00:00
 completed = 2026-12-11 22:47:30+00:00
 commit = "498aaf6ee13b90133e22a31580095fd67aaa6dec"
+
+[[knowledge]]
+kind = "decision"
+text = "A command that writes .fgraph/tracker-last.toml before its commit puts the file back as it was (or removes it when there was none) when git refuses the commit. Why: the file is the baseline of a drift (S-0285#4), and a write left uncommitted hides the drift (B-0165). Not taken: writing the file inside the shared commit step, which every command uses. The push follows the same rule through B-0166. Ruled at the landing of B-0165 on 2026-12-12 by the coordinator under F-0052#3."
+noted = 2026-12-11 22:53:03+00:00
+mark = "standing"
+about = [
+    "tracker",
+    "drift",
+]
+governs = [
+    "src/flowgraph/tracker/last.py",
+    "src/flowgraph/command/tracker_pull.py",
+]

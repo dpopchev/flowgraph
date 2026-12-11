@@ -1,3 +1,6 @@
 name = "area"
 meaning = "The Azure DevOps area path every counterpart of a record is put in, set by tracker.area."
 added = 2026-12-11 13:45:32.951188+00:00
+part_of = [
+    "mapping",
+]

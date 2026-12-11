@@ -88,6 +88,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker
 expected_output = "with the fake's pull request abandoned, fgraph land S-0001 exits 2 with \"fgraph: error: S-0001 cannot land: its pull request URL is abandoned -- reactivate it and run fgraph land S-0001 again\"; nothing merged, pushed or written; S-0001 in progress"
 created = 2026-12-11 18:03:05+00:00
 
+[[tasks]]
+id = "T-1575"
+state = "backlog"
+title = "Add the pull request calls to the Azure DevOps adapter -> open_azure creates and finds a pull request over REST api 7.1"
+description = "It changes src/flowgraph/tracker/azure_pull.py (new), src/flowgraph/tracker/azure.py (AzureRequest gains a JSON document body with a default, beside the JSON-patch one), src/flowgraph/tracker/azure_send.py (Content-Type application/json for a document; open_azure wiring) and tests/tracker/test_azure_pull.py (new, a faked send). Reference: board 1 at c43daacd of ~/.claude, skills/board/scripts/boardlib/, read with git show. From the draft of opus-s0282: the check exited 4 on main."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_pull.py"
+expected_output = "src/flowgraph/tracker/azure_pull.py builds the POST of a pull request (sourceRefName, targetRefName, title, description, workItemRefs, completionOptions.transitionWorkItems false, no autoCompleteSetBy) and the GET by source and target branch with status all, taking the highest pullRequestId as active, completed (with lastMergeCommit.commitId) or abandoned; the url is HOST/org/project/_git/repo/pullrequest/id; 401, 203 or an answer that is no JSON raises TokenRefusedError; open_azure puts both on the Port"
+created = 2026-12-11 18:03:06+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "Under development.merge = pull-request with tracker.name set, the merge of the pull request in Azure DevOps is the approval of the developer: fgraph land opens it, waits, and completes the work item once it is merged, with no --approved, while every other combination under development.approver = developer keeps the refusal that asks for --approved. Why: the developer approves once, where they merge, and the criterion of S-0282 runs as written. Not taken: fgraph land ID --approved to open the pull request (two approvals). S-0282 is worked as ten Tasks from the draft of opus-s0282 on c04dc2fc6: this exception, two splits for make lines, the open, the rerun while open, the completion after the merge at its merge commit with main caught up, the refusal of an abandoned one, the Azure DevOps calls, the repository read from the remote (no key), and a guard of the refusals. A pull request is titled ID and title; a rerun while open pushes nothing; an abandoned one is reactivated, never replaced; an item with no external name is refused. The term repository is added. Decided by the developer on 2026-12-11 (merge approves)."

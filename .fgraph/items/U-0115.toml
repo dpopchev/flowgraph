@@ -1,0 +1,16 @@
+id = "U-0115"
+state = "backlog"
+title = "Keep the tracker code free of the plan case left unreached in src/flowgraph/parser/views.py and of the team fake written twice in the tests"
+description = "From lane sonnet-s0290 on 2026-12-12 (its findings 2 and 3)."
+about = [
+    "tracker",
+    "team",
+]
+complexity = "low"
+created = 2026-12-11 23:21:33+00:00
+filed_during = "S-0290"
+
+[criterion]
+given = "fgraph tracker plan routed through tracker_said since S-0290, the case \"tracker\" of view_said in src/flowgraph/parser/views.py no longer reached, and TeamTracker defined in both tests/tracker/test_push_team.py and tests/tracker/test_plan_team.py"
+when = "fgraph tracker plan, with and without tracker.team set"
+then = "it prints as before, while views.py holds no tracker case and the fake tracker of tests/tracker/pushed.py reads a team, the two test modules defining none"

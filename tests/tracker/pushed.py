@@ -1,7 +1,8 @@
 """A record pushed to a fake tracker: a Feature, a started Story under it and a removed Bug.
 
 The fake of the port of the tracker records each counterpart it is asked to create and names
-them AB#1, AB#2 and on, in the order they come; no socket is opened.
+them AB#1, AB#2 and on, in the order they come, and each pull request it is asked to open; no
+socket is opened.
 """
 
 from dataclasses import dataclass, field
@@ -9,7 +10,15 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from flowgraph.cli import read_config
-from flowgraph.tracker.port import Counterpart, ExternalName, Port, Step, TrackerAccess
+from flowgraph.tracker.port import (
+    Active,
+    Counterpart,
+    ExternalName,
+    Port,
+    PullRequestAsked,
+    Step,
+    TrackerAccess,
+)
 from tests.functional.command import Outcome, fgraph
 
 AT = datetime(2026, 1, 1, 12, tzinfo=UTC)
@@ -52,11 +61,17 @@ class FakeTracker:
     created: list[Counterpart] = field(default_factory=list)
     stepped: list[Step] = field(default_factory=list)
     held: dict[str, tuple[str, frozenset[str]]] = field(default_factory=dict)
+    asked: list[PullRequestAsked] = field(default_factory=list)
 
     def open(self, access: TrackerAccess) -> Port:
-        """Open the tracker: the access is kept, and the create and the step of this fake given."""
+        """Open the tracker: the access is kept, and the calls of this fake given."""
         self.opened.append(access)
-        return Port(self.create, self.step)
+        return Port(self.create, self.step, self.open_pull_request)
+
+    def open_pull_request(self, asked: PullRequestAsked) -> Active:
+        """Keep the pull request asked; it is active, its id its place among those asked."""
+        self.asked.append(asked)
+        return Active(pull_request_url(asked, len(self.asked)))
 
     def step(self, each: Step) -> None:
         """Keep the state and the tags of the name; a write is recorded only when they differ."""
@@ -72,6 +87,15 @@ class FakeTracker:
         """Keep the counterpart; its name is AB# and its place among those created."""
         self.created.append(counterpart)
         return ExternalName(f"AB#{len(self.created)}")
+
+
+def pull_request_url(asked: PullRequestAsked, number: int) -> str:
+    """The url of the pull request of that id in the repository asked, as Azure DevOps gives it."""
+    where = asked.repository
+    return (
+        f"https://dev.azure.com/{where.organization}/{where.project}/_git/{where.name}"
+        f"/pullrequest/{number}"
+    )
 
 
 def run(argv: list[str], cwd: Path, tracker: FakeTracker) -> Outcome:

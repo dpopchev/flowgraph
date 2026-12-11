@@ -34,6 +34,7 @@ from dataclasses import replace
 from functools import partial
 from pathlib import Path
 
+from flowgraph.command import land_pull
 from flowgraph.command.land_checks import (
     Landing,
     branch_to_land,
@@ -64,6 +65,7 @@ from flowgraph.record import (
     Now,
 )
 from flowgraph.store.store import Store
+from flowgraph.tracker.port import OpenTracker
 from flowgraph.work_item import work_item_id_text
 
 
@@ -77,6 +79,8 @@ def land_item(
     config: Config,
     run_gate: RunGate,
     decision: Decision | None = None,
+    *,
+    open_tracker: OpenTracker | None = None,
 ) -> Said:
     """Land the started work item of that id on main, by the merge of the configuration.
 
@@ -113,7 +117,9 @@ def land_item(
     criterion, the When and the Then or the expected of a Bug, and nothing for a Spike. Through a
     pull request, while main lacks the branch, the merge held is checked and dropped, the branch
     is pushed to the remote main tracks and the pull request to open is named, with nothing
-    merged, written or removed. Run once main holds the branch, it lands as one taken up.
+    merged, written or removed; with the tracker set and open_tracker given, the pull request is
+    opened in it (`flowgraph.command.land_pull`). Run once main holds the branch, it lands as one
+    taken up.
     The install of the delivery, when it names one, is run through run_gate before the last push of
     main, once the work item is completed and its worktree removed: its line ends the output, a
     failure leaves the landing whole with the status 2 and a warning.
@@ -149,7 +155,7 @@ def land_item(
     except MergeConflictError as conflict:
         raise GitError(f"{text} cannot land: {conflict}") from conflict
     if sha is None:
-        return Said(delivery.requested(text, branch, work_tree))
+        return Said(land_pull.requested(item_id, branch, landing, config.tracker, open_tracker))
     run = run_line(store.load_work_item(item_id).criterion)
     at_merge = delivery.pushed_at_merge(text, sha, work_tree) if config.delivery.push else ""
     at_merge += tag_at_merge(item_id, sha, decision, landing, config)

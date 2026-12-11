@@ -1,4 +1,5 @@
-"""The port of the tracker: what a counterpart is created with, and the callables that create it.
+"""The port of the tracker: what a counterpart is created with, and the callables that create it,
+and what a pull request is opened with, and the callable that opens it.
 
 Data and named aliases alone: the adapter behind them is wired at the entry point, and a test
 gives a fake that keeps to the behaviour each alias lists.
@@ -12,11 +13,15 @@ from flowgraph.record.config import ConfigError
 from flowgraph.record.config_file import TrackerName
 
 __all__ = [
+    "Active",
     "Counterpart",
     "CreateCounterpart",
     "ExternalName",
+    "OpenPullRequest",
     "OpenTracker",
     "Port",
+    "PullRequestAsked",
+    "Repository",
     "Step",
     "StepCounterpart",
     "TokenRefusedError",
@@ -87,11 +92,54 @@ StepCounterpart = Callable[[Step], None]
 
 
 @dataclass(frozen=True)
+class Repository:
+    """The git repository of Azure DevOps a pull request is opened in: the organization and the
+    project it is in, and its name."""
+
+    organization: str
+    project: str
+    name: str
+
+
+@dataclass(frozen=True)
+class PullRequestAsked:
+    """What a pull request is opened with: the repository, the branch it merges and the branch
+    it merges into, each by its name, its title, and the external name of the counterpart it is
+    linked to."""
+
+    repository: Repository
+    source: str
+    target: str
+    title: str
+    linked: ExternalName
+
+
+@dataclass(frozen=True)
+class Active:
+    """A pull request open in the tracker, waiting for its merge: its url."""
+
+    url: str
+
+
+# Open the pull request asked, never set to complete itself nor to move the counterpart at its
+# merge, and return it. Raises TokenRefusedError when the tracker refuses the token, TrackerError
+# when it refuses or fails otherwise.
+OpenPullRequest = Callable[[PullRequestAsked], Active]
+
+
+def _opens_none(asked: PullRequestAsked) -> Active:
+    """The open of a pull request in a tracker that opens none: a refusal (exit 2)."""
+    raise TrackerError(f"the tracker opens no pull request for {asked.source}")
+
+
+@dataclass(frozen=True)
 class Port:
-    """What an open tracker gives: the creation of a counterpart and the step of one."""
+    """What an open tracker gives: the creation of a counterpart, the step of one and the open
+    of a pull request."""
 
     create: CreateCounterpart
     step: StepCounterpart
+    open_pull_request: OpenPullRequest = _opens_none
 
 
 # Open the tracker the access names: its port. Raises TrackerError when it cannot be opened.

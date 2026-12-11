@@ -75,6 +75,9 @@ class LandingSteps:
     """behind_main(branch, inside) -> the files main changed since the branch left it, outside
     the directory `inside` and whose content on main differs from the branch's, so its own
     squash lists none | []."""
+    remote_url: Callable[[str], str] = _lands_nothing
+    """remote_url(beside) -> the url of the remote `beside` tracks, as git has it | raises
+    GitError("<beside> tracks no branch of a remote to push to")."""
 
 
 # The steps of a landing in a work tree built without them: each one refuses, as no such work

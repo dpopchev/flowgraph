@@ -12,6 +12,7 @@ from flowgraph.development.commit import OpenGit, Said
 from flowgraph.parser.stated import decision_given
 from flowgraph.record import Config, Now
 from flowgraph.store.store import Store
+from flowgraph.tracker.port import OpenTracker
 
 
 def land_said(
@@ -23,9 +24,22 @@ def land_said(
     config: Config,
     run_gate: RunGate,
     cwd: Path,
+    open_tracker: OpenTracker,
 ) -> Said:
-    """Land the work item the arguments name, with the decision they give; raises its refusal."""
+    """Land the work item the arguments name, with the decision they give; raises its refusal.
+
+    A pull request is opened in the tracker open_tracker opens, when the configuration sets one.
+    """
     decision = decision_given(args, store, cwd, open_git)
     return land_item(
-        args.id, args.message, store, now, record, open_git, config, run_gate, decision
+        args.id,
+        args.message,
+        store,
+        now,
+        record,
+        open_git,
+        config,
+        run_gate,
+        decision,
+        open_tracker=open_tracker,
     )

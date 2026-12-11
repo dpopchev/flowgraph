@@ -30,6 +30,8 @@ from flowgraph.development.work_tree import WorkTree
 
 Tree = Mapping[str, bytes]
 ORIGIN = "origin"
+# The url of the origin a test gives the repository, unless it gives its own.
+ORIGIN_URL = "https://dev.azure.com/org/Proj/_git/project"
 TAGGED = datetime(2026, 1, 1, tzinfo=UTC)
 
 
@@ -55,10 +57,12 @@ class Tag:
 
 @dataclass
 class Origin:
-    """The remote of the repository: its branches and its tags, each at a commit of the fake."""
+    """The remote of the repository: its branches and its tags, each at a commit of the fake,
+    and its url."""
 
     heads: dict[str, str] = field(default_factory=dict)
     tags: dict[str, Tag] = field(default_factory=dict)
+    url: str = ORIGIN_URL
 
 
 def differs(before: Tree, now: Tree) -> list[str]:
@@ -410,6 +414,10 @@ class FakeGit:
         self.remote().heads[branch] = self.heads[branch]
         return ORIGIN
 
+    def remote_url(self, beside: str) -> str:
+        self.upstream(beside)
+        return self.remote().url
+
     def make_tag(self, tag: str, message: str, branch: str) -> str:
         self.tag(tag, branch, message)
         return self.tags[tag].sha[:7]
@@ -459,6 +467,7 @@ class FakeGit:
                 upstream=self.upstream,
                 publish=self.push,
                 behind_main=self.behind_main,
+                remote_url=self.remote_url,
             ),
             release=ReleaseSteps(
                 find_tags=lambda like: sorted(name for name in self.tags if fnmatch(name, like)),

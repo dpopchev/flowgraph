@@ -3185,6 +3185,22 @@ fgraph land S-0001
 # run: a Story is added -> fgraph status lists it under Backlog
 ```
 
+With the tracker named (`[tracker] name = "azure-devops"`) and the work item
+pushed to it, the first run opens the pull request in the repository of Azure
+DevOps the remote of `main` is (its url read from git), from the branch to
+`main`, titled with the id and the title of the work item and linked to its
+counterpart. It is never set to complete itself, nor to move the counterpart
+at its merge, since fgraph moves it. The counterpart, the token and the
+repository are read before the branch is pushed, so a refusal of any of them
+pushes nothing:
+
+```sh
+fgraph land S-0001
+# pushed wi/S-0001-raise-the-stories-fgraph to origin
+# opened its pull request: https://dev.azure.com/org/Proj/_git/project/pullrequest/1
+# S-0001 is not completed: it waits for the merge of its pull request -- run fgraph land S-0001 again once it is merged
+```
+
 The message goes with the commit a landing makes. A landing by `merge-commit`
 or `squash` exits 2 without `--message`, and one by `fast-forward` or
 `pull-request` exits 2 with it, each naming the key:

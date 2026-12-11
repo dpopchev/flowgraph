@@ -230,8 +230,8 @@ def command_said(
         case "commit":
             return commit_task(args.id, args.message, store, record, open_git)
         case "land":
-            landed = land_said(args, store, now, record, open_git, config, run_gate, cwd)
-            return followed(before, store, config.tracker, open_tracker, landed)
+            landing = (store, now, record, open_git, config, run_gate, cwd, open_tracker)
+            return followed(before, store, config.tracker, open_tracker, land_said(args, *landing))
         case "release":
             return release_trunk(args.version, store, record, open_git, config, run_step=run_gate)
         case "sync":

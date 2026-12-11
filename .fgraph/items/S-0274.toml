@@ -48,3 +48,12 @@ description = "It changes src/flowgraph/parser/add.py (a required exclusive grou
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_spike_options_added.py tests/parser/test_add_spike_options.py && uv run pytest -q -p no:cacheprovider tests/parser && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "fgraph add spike TITLE --option A --option B --measure M adds the Spike; --option with --hypothesis exits 2 with \"argument --option: not allowed with argument --hypothesis\"; one option exits 2 with \"a comparison takes 2 options or more, not 1\"; no measure exits 2 with \"a comparison takes 1 measure or more, not 0\"; an option twice exits 2; --measure with --hypothesis exits 2; each refusal adds nothing"
 created = 2026-12-11 04:40:14+00:00
+
+[[tasks]]
+id = "T-1478"
+state = "backlog"
+title = "Print the options and measures of a Spike at fgraph show and fgraph brief -> option N and measure N lines, criterion options and measures in the JSON"
+description = "It changes src/flowgraph/status/show.py, src/flowgraph/status/show_document.py, src/flowgraph/brief/document.py, tests/functional/test_spike_options_shown.py (new; the Given / When / Then of S-0274) and the tests that pin the criterion keys: tests/brief/test_document.py, tests/functional/test_show_json.py, tests/status/test_criterion_unchanged.py and tests/status/test_show_document.py (9 cases failed in the sample for the two new keys). If src/flowgraph/work_item/views.py lists the criterion parts for show and brief (CRITERION_PARTS), it is named here too. B-0143#2 holds: one line per option and per measure. The first command exits 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_spike_options_shown.py && uv run pytest -q -p no:cacheprovider tests/brief tests/status tests/functional/test_show_json.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
+expected_output = "fgraph show and fgraph brief of a Spike of options print one option N line per option and one measure N line per measure and no hypothesis line, and on a completed one its decision and answer first; the JSON criterion of show and brief holds options and measures as lists, null for every other form; tests/functional/test_spike_options_shown.py passes"
+created = 2026-12-11 04:40:20+00:00

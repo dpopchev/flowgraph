@@ -93,7 +93,7 @@ commit = "89e026d768fdd9bb9925c0f09ff9f6e92f4afe34"
 id = "T-1638"
 state = "blocked"
 title = "Hold that an added line lists nothing the second time and the push creates no second counterpart -> a guard test"
-description = "It changes tests/tracker/test_pull_new_added.py (new) alone, with the fake tracker of tests/tracker/pushed.py and a counterpart in To Do. A guard: T2 to T5 make it hold, and a commit of tests alone cannot show red. From the draft of sonnet-s0287: it passed under the sample after T2 to T5."
+description = "It changes tests/tracker/test_pull_new_added.py (new: the printed add line run, the second pull says in step, the head of main unchanged, the next push creates nothing) and tests/mcp/tools/test_listed_size.py (the comment line T-1634 committed at 109 characters wrapped onto two, so make check passes lint). A guard: the behavior is made by T-1634 to T-1637."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_new_added.py"
 guard = true
 expected_output = "after the printed add line is run with its TODO parts filled, a second fgraph tracker pull prints \"the record and the tracker are in step\", fgraph tracker push creates no counterpart for that item, and the pull leaves the checkout and the record unchanged"
@@ -144,3 +144,8 @@ supersedes = [
 kind = "deviation"
 text = "T-1633 is removed and re-added with a check that runs the add tests that exist: its check named tests/functional/test_add.py, which does not exist, and a started Task's check cannot be amended. The work is the same. Decided by the coordinator on 2026-12-12 under F-0052#3."
 noted = 2026-12-11 23:44:46+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1638 also names tests/mcp/tools/test_listed_size.py: T-1634 committed a 109-character comment there (E501), and no remaining Task named the file, so make check failed at lint before the last commit. Wrapping the comment changes no behavior. Decided by the coordinator on 2026-12-12 under F-0052#3, on the block of lane sonnet-s0287."
+noted = 2026-12-11 23:55:55+00:00

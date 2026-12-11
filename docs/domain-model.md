@@ -167,8 +167,10 @@ given with --check COMMAND`. An add with no `--guard` whose brief (title, output
 description) names only files under `development.test_paths` warns on stderr and names `fgraph amend T-0001 --guard`: the red proof takes those files from the commit given, so the check cannot show
 red at `fgraph complete` (`src/flowgraph/parser/unguarded.py`). Every move carries the kind
 of the check, and an amend keeps it. `fgraph show` lists `guard yes` under a guard, and its JSON and
-the JSON of the brief give `guard`. There is no way yet to make a written Task a
-guard, or a guard no longer one.
+the JSON of the brief give `guard`. A Task in Backlog is made a guard with
+`fgraph amend T-nnnn --guard` (B-0156), or with the tool amend of fgraph mcp
+given `guard` true (S-0288); its check is needed, and an amend keeps the kind of
+the check it holds.
 
 A Story, a Bug, an Upkeep and a Spike carry a complexity: `low`, `medium` or
 `high`, none when it is left out, the reading of S-0112. It is set by `fgraph

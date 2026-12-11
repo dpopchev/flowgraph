@@ -74,13 +74,15 @@ commit = "3c6824861f98c58c314966803420586e28458c07"
 
 [[tasks]]
 id = "T-1479"
-state = "started"
+state = "completed"
 title = "Warn at the completion of a Spike of options -> fgraph land and fgraph complete print the not implemented warning of the unchecked answer and exit 0"
 description = "It changes src/flowgraph/criterion/comparison.py (the text UNCHECKED), src/flowgraph/criterion/parts.py (unchecked: an exhaustive match giving the line through not_implemented of src/flowgraph/criterion/warn.py for a Chosen, nothing otherwise), src/flowgraph/criterion/__init__.py, src/flowgraph/item/moves.py (complete_item appends the line; 241 lines in the sample) and tests/functional/test_spike_options_warn.py (new, on the fake git as tests/functional/test_mcp_land_spike.py). The first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_spike_options_warn.py && uv run pytest -q -p no:cacheprovider tests/criterion tests/item && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "fgraph complete and fgraph land of a Spike of options complete it with the word given and print \"[WARN] not implemented yet: the refusal of an answer that is none of the options of a Spike\" after their completed or landed line, exit 0; tests/functional/test_spike_options_warn.py passes"
 created = 2026-12-11 04:40:25+00:00
 started = 2026-12-11 06:16:36+00:00
+completed = 2026-12-11 06:24:05+00:00
+commit = "2c5d2f1b960fe33012195f1ddf6be3c732575de2"
 
 [[tasks]]
 id = "T-1480"

@@ -36,3 +36,13 @@ description = "It changes docs/reference.md (the plan paragraph and the tracker.
 check = "bash -c 'grep -q \"backlogIteration.path\" docs/reference.md && grep -q \"default iteration\" docs/domain-model.md'"
 expected_output = "the tracker.team and plan paragraphs of docs/reference.md and the tracker section of docs/domain-model.md say a team with no current iteration gives its default iteration (defaultIteration.path, then backlogIteration.path); the plan's source line is unchanged"
 created = 2026-12-11 23:49:14+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The iteration of a counterpart is, in order: a set tracker.iteration, the team's current iteration, the defaultIteration of the team's settings, its backlogIteration, none. The settings are read only when the team has no current iteration, and plan prints the same source \"(tracker.team TEAM)\" for a default as for a current one. Why: defaultIteration is where Azure DevOps puts an item created on the team's board; the current iteration keeps first as S-0290 agreed; one source word keeps the plan line short, the doc saying which comes first. Not taken: the default before the current one, which would change S-0290's agreed criterion and stays open for the developer (S-0292's description); a separate source word for the default. B-0168's expected (no current iteration gives none) now holds only when the settings give neither field. Decided by the coordinator on 2026-12-12 under F-0052#3, from the draft of haiku-s0292."
+noted = 2026-12-11 23:49:17+00:00
+about = [
+    "tracker",
+    "team",
+    "iteration",
+]

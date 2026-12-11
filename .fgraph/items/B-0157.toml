@@ -1,5 +1,5 @@
 id = "B-0157"
-state = "backlog"
+state = "started"
 title = "Cut the warnings of fgraph add task that name remove then add --guard alone as the way to make a Task a guard from every one to none"
 about = [
     "task",
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 13:01:21+00:00
+started = 2026-12-11 13:06:19+00:00
+agent = "haiku-b0157"
 filed_during = "B-0156"
 
 [criterion]

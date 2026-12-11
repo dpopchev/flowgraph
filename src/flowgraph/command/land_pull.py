@@ -22,6 +22,7 @@ from flowgraph.development.way import LandError
 from flowgraph.record import Config, Merge
 from flowgraph.record.tracker import Tracker
 from flowgraph.tracker.port import (
+    Abandoned,
     Active,
     Completed,
     ExternalName,
@@ -110,10 +111,18 @@ def found(branch: str, tracked: Tracked | None) -> PullRequest | None:
 
 
 def waiting(text: str, pull: PullRequest | None) -> str | None:
-    """The line of a landing whose pull request is open; None for any other."""
+    """The line of a landing whose pull request is open; None for one merged or none.
+
+    Raises LandError naming a pull request abandoned, which is reactivated, never replaced.
+    """
     match pull:
         case Active(url):
             return f"its pull request {url} is open: {text} waits for its merge\n"
+        case Abandoned(url):
+            raise LandError(
+                f"{text} cannot land: its pull request {url} is abandoned"
+                f" -- reactivate it and run fgraph land {text} again"
+            )
         case None | Completed():
             return None
         case _ as unreachable:
@@ -135,7 +144,7 @@ def merged_at(text: str, pull: PullRequest | None, work_tree: WorkTree) -> str |
                     f" request {url}, once caught up with its remote"
                 )
             return work_tree.short_sha(commit)
-        case None | Active():
+        case None | Active() | Abandoned():
             return None
         case _ as unreachable:
             assert_never(unreachable)

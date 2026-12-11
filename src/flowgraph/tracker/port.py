@@ -13,6 +13,7 @@ from flowgraph.record.config import ConfigError
 from flowgraph.record.config_file import TrackerName
 
 __all__ = [
+    "Abandoned",
     "Active",
     "Completed",
     "Counterpart",
@@ -138,8 +139,15 @@ class Completed:
     merge_commit: str
 
 
+@dataclass(frozen=True)
+class Abandoned:
+    """A pull request abandoned in the tracker, which may be reactivated there: its url."""
+
+    url: str
+
+
 # A pull request of a branch as the tracker holds it, by its state.
-PullRequest = Active | Completed
+PullRequest = Active | Completed | Abandoned
 
 # Find the latest pull request from the branch, by its name, in the repository: none when there
 # is none. Raises TokenRefusedError when the tracker refuses the token, TrackerError when it

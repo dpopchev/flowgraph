@@ -3211,6 +3211,15 @@ fgraph land S-0001
 # its pull request https://dev.azure.com/org/Proj/_git/project/pullrequest/1 is open: S-0001 waits for its merge
 ```
 
+A pull request abandoned in the tracker is never replaced by a new one: the
+landing exits 2 naming it, with nothing merged, pushed or written, and the
+work item stays in progress until it is reactivated there:
+
+```sh
+fgraph land S-0001
+# fgraph: error: S-0001 cannot land: its pull request https://dev.azure.com/org/Proj/_git/project/pullrequest/1 is abandoned -- reactivate it and run fgraph land S-0001 again
+```
+
 Run once the pull request is merged in the tracker, the landing fetches
 `main` from the remote it tracks and fast-forwards it there, checks the work
 item completes, then completes it at the short sha of the merge commit of the

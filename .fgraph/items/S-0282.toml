@@ -1,5 +1,5 @@
 id = "S-0282"
-state = "started"
+state = "completed"
 title = "Raise what a landing under development.merge pull-request does on Azure DevOps from publishing the branch to opening the pull request and completing the work item once it is merged"
 description = "Today the landing under pull-request pushes the branch and prints a gh pr create line, opens nothing and never waits (src/flowgraph/development/delivery.py); a rerun after main holds the merge lands it as taken up, which the third rule keeps. From board 1: the pull request is never set to complete itself when it is created, and the tracker is told not to move the counterpart at the merge, since fgraph moves it."
 parent = "F-0051"
@@ -14,7 +14,9 @@ about = [
 complexity = "high"
 created = 2026-12-11 11:23:14+00:00
 started = 2026-12-11 18:03:20+00:00
+completed = 2026-12-11 18:22:50+00:00
 agent = "opus-s0282"
+commit = "b555f1f4b"
 depends_on = [
     "S-0281",
 ]

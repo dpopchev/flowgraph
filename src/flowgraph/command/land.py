@@ -119,8 +119,10 @@ def land_item(
     is pushed to the remote main tracks and the pull request to open is named, with nothing
     merged, written or removed; with the tracker set and open_tracker given, the pull request is
     opened in it (`flowgraph.command.land_pull`), and a pull request open there, read before any
-    merge, is said with nothing merged or pushed. Run once main holds the branch, it lands as one
-    taken up.
+    merge, is said with nothing merged or pushed; one merged there catches main up with the
+    remote it tracks and completes the work item at the short sha of its merge commit, checked to
+    complete and with no gate run, refused when main does not hold it. Run once main holds the
+    branch, it lands as one taken up.
     The install of the delivery, when it names one, is run through run_gate before the last push of
     main, once the work item is completed and its worktree removed: its line ends the output, a
     failure leaves the landing whole with the status 2 and a warning.
@@ -149,18 +151,23 @@ def land_item(
     check_checkout_clean(text, record, open_git)
     landing = Landing(store, now, work_tree)
     tracked = land_pull.tracked(item_id, landing, config, open_tracker)
-    waits = land_pull.waiting(text, branch, tracked)
+    pull = land_pull.found(branch, tracked)
+    waits = land_pull.waiting(text, pull)
     if waits is not None:
         return Said(waits)
-    check_holds_main(text, branch, record, config, work_tree)
-    completes = partial(check_completes, item_id, decision, landing)
-    passes = partial(check_gate, text, config.development.gate, work_tree.path, run_gate)
-    try:
-        sha = merged_by(way, text, branch, work_tree, partial(check_lands, completes, passes))
-    except MergeConflictError as conflict:
-        raise GitError(f"{text} cannot land: {conflict}") from conflict
-    if sha is None:
-        return Said(land_pull.requested(text, branch, landing, tracked))
+    sha = land_pull.merged_at(text, pull, work_tree)
+    if sha is not None:
+        check_completes(item_id, decision, landing)
+    else:
+        check_holds_main(text, branch, record, config, work_tree)
+        completes = partial(check_completes, item_id, decision, landing)
+        passes = partial(check_gate, text, config.development.gate, work_tree.path, run_gate)
+        try:
+            sha = merged_by(way, text, branch, work_tree, partial(check_lands, completes, passes))
+        except MergeConflictError as conflict:
+            raise GitError(f"{text} cannot land: {conflict}") from conflict
+        if sha is None:
+            return Said(land_pull.requested(text, branch, landing, tracked))
     run = run_line(store.load_work_item(item_id).criterion)
     at_merge = delivery.pushed_at_merge(text, sha, work_tree) if config.delivery.push else ""
     at_merge += tag_at_merge(item_id, sha, decision, landing, config)

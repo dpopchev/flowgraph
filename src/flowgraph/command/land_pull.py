@@ -3,7 +3,8 @@
 Under `[development] merge = "pull-request"` with the tracker set, the merge of the pull request
 in the tracker is the approval (S-0282#1): the first landing publishes the branch and opens its
 pull request, linked to the counterpart of the work item, and the work item stays in progress;
-run again while it is open, it says so and opens none. Without a tracker, the branch is
+run again while it is open, it says so and opens none; run once it is merged, main is caught up
+with its remote and the work item lands at the merge commit. Without a tracker, the branch is
 published and the command that opens it is named (`flowgraph.development.delivery`).
 """
 
@@ -15,15 +16,18 @@ from typing import assert_never
 from flowgraph.command.land_checks import Landing
 from flowgraph.development import delivery
 from flowgraph.development.branch import MAIN
+from flowgraph.development.commit import WorkTree
 from flowgraph.development.git_command import GitError
 from flowgraph.development.way import LandError
 from flowgraph.record import Config, Merge
 from flowgraph.record.tracker import Tracker
 from flowgraph.tracker.port import (
     Active,
+    Completed,
     ExternalName,
     OpenTracker,
     Port,
+    PullRequest,
     PullRequestAsked,
     Repository,
     TokenRefusedError,
@@ -95,19 +99,44 @@ def _called[T](tracked: Tracked, call: Callable[[], T]) -> T:
         raise token_refused(refused, tracked.tracker) from refused
 
 
-def waiting(text: str, branch: str, tracked: Tracked | None) -> str | None:
-    """The line of a landing whose pull request is open; None when it has none, or no tracker.
+def found(branch: str, tracked: Tracked | None) -> PullRequest | None:
+    """The latest pull request of the branch in the tracker; None when it has none, or no tracker.
 
     Raises TrackerError when the tracker refuses the find, a token refused naming its key.
     """
     if tracked is None:
         return None
-    find = partial(tracked.port.find_pull_request, tracked.repository, branch)
-    match _called(tracked, find):
-        case None:
-            return None
+    return _called(tracked, partial(tracked.port.find_pull_request, tracked.repository, branch))
+
+
+def waiting(text: str, pull: PullRequest | None) -> str | None:
+    """The line of a landing whose pull request is open; None for any other."""
+    match pull:
         case Active(url):
             return f"its pull request {url} is open: {text} waits for its merge\n"
+        case None | Completed():
+            return None
+        case _ as unreachable:
+            assert_never(unreachable)
+
+
+def merged_at(text: str, pull: PullRequest | None, work_tree: WorkTree) -> str | None:
+    """The short sha of the merge commit of a pull request merged, main caught up to hold it.
+
+    None, with nothing fetched, for a pull request that is not merged or none. Raises GitError
+    when git refuses the catch up, and LandError when main, caught up, does not hold the commit.
+    """
+    match pull:
+        case Completed(url, commit):
+            work_tree.landing.catch_up(MAIN)
+            if not work_tree.holds_in(MAIN, commit):
+                raise LandError(
+                    f"{text} cannot land: {MAIN} does not hold {commit}, the merge of its pull"
+                    f" request {url}, once caught up with its remote"
+                )
+            return work_tree.short_sha(commit)
+        case None | Active():
+            return None
         case _ as unreachable:
             assert_never(unreachable)
 

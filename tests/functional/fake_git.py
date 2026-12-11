@@ -414,6 +414,10 @@ class FakeGit:
         self.remote().heads[branch] = self.heads[branch]
         return ORIGIN
 
+    def catch_up(self, top: Path, branch: str) -> str:
+        self.upstream(branch)
+        return self.fast_forward(top, branch, self.remote().heads[branch])
+
     def remote_url(self, beside: str) -> str:
         self.upstream(beside)
         return self.remote().url
@@ -468,6 +472,7 @@ class FakeGit:
                 publish=self.push,
                 behind_main=self.behind_main,
                 remote_url=self.remote_url,
+                catch_up=partial(self.catch_up, top),
             ),
             release=ReleaseSteps(
                 find_tags=lambda like: sorted(name for name in self.tags if fnmatch(name, like)),

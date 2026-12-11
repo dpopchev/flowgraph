@@ -171,6 +171,7 @@ def open_git(directory: Path) -> WorkTree | None:
             upstream=partial(git.upstream_of, top),
             publish=partial(pull_git.push_beside, top),
             behind_main=partial(behind_main, top),
+            catch_up=partial(pull_git.catch_up, top),
         ),
         release=ReleaseSteps(
             find_tags=partial(tag_git.tags_like, top),

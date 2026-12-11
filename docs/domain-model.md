@@ -4552,7 +4552,11 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   is taken up as any landing: it completes the work item at the commit
   `main` is on, commits the record on `main`, removes the worktree and
   deletes the branch as an unmerged one, since the host may rebase or squash
-  it. fgraph fetches nothing. A `main` that tracks no branch of a remote is
+  it. With no tracker named, fgraph fetches nothing; with one, a pull request
+  the tracker answers merged has `main` fetched and fast-forwarded to its
+  remote (`catch_up`, `src/flowgraph/development/pull_git.py`), and the work
+  item completed at the short sha of its merge commit, refused when `main`
+  does not hold it. A `main` that tracks no branch of a remote is
   refused by git's own words with `-- <branch> is not pushed, <id> is not
   landed`. With the tracker named and `fgraph land` given its port
   (`src/flowgraph/command/land_pull.py`), the first run reads the external

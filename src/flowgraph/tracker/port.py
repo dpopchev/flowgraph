@@ -14,6 +14,7 @@ from flowgraph.record.config_file import TrackerName
 
 __all__ = [
     "Active",
+    "Completed",
     "Counterpart",
     "CreateCounterpart",
     "ExternalName",
@@ -129,8 +130,16 @@ class Active:
 OpenPullRequest = Callable[[PullRequestAsked], Active]
 
 
+@dataclass(frozen=True)
+class Completed:
+    """A pull request the tracker merged: its url, and the full sha of its merge commit."""
+
+    url: str
+    merge_commit: str
+
+
 # A pull request of a branch as the tracker holds it, by its state.
-PullRequest = Active
+PullRequest = Active | Completed
 
 # Find the latest pull request from the branch, by its name, in the repository: none when there
 # is none. Raises TokenRefusedError when the tracker refuses the token, TrackerError when it

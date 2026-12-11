@@ -3169,7 +3169,8 @@ With `merge = "pull-request"` the landing is left to a pull request on the
 host of the remote. The first run checks the merge as any way does -- the
 Tasks completed, the gate -- drops it, pushes the branch to the remote `main`
 tracks and names the command that opens its pull request: nothing is merged,
-written or removed. fgraph opens no pull request and fetches nothing. Once
+written or removed. With no tracker named, fgraph opens no pull request and
+fetches nothing. Once
 the pull request is merged and `main` pulled, the same command completes the
 Story at the commit `main` is on and removes the worktree and the branch:
 
@@ -3208,6 +3209,20 @@ no merge, pushes nothing and exits 0 with the work item in progress:
 ```sh
 fgraph land S-0001
 # its pull request https://dev.azure.com/org/Proj/_git/project/pullrequest/1 is open: S-0001 waits for its merge
+```
+
+Run once the pull request is merged in the tracker, the landing fetches
+`main` from the remote it tracks and fast-forwards it there, checks the work
+item completes, then completes it at the short sha of the merge commit of the
+pull request, removes the worktree and the branch, and steps the counterpart to
+the completed state. No gate runs then, since the merge is made. A `main` that
+holds a commit its remote lacks is refused by git's own words, and one that,
+caught up, does not hold the merge commit exits 2 naming it:
+
+```sh
+fgraph land S-0001
+# landed S-0001 at 5d1c0b2
+# run: a Story is added -> fgraph status lists it under Backlog
 ```
 
 The message goes with the commit a landing makes. A landing by `merge-commit`

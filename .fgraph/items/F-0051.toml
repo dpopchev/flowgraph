@@ -36,3 +36,11 @@ mark = "open"
 about = [
     "tracker",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "F-0051 is started on the word of the developer of 2026-12-11 (start f51), with no /goal line pasted: its first work item S-0279 is handed to a lane, and the re-aim after each landing stays the developer's. Why: the developer asked for a run of the Backlog one by one with no goal (inbox note 2026-12-11-flowgraph-feature-without-goal.md sent to ~/.claude). Not taken: waiting for the paste."
+noted = 2026-12-11 14:08:01+00:00
+about = [
+    "tracker",
+]

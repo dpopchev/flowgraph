@@ -123,3 +123,8 @@ about = [
     "option",
     "mcp-server",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "The plan of F-0049 grows by three work items, on the word of the developer of 2026-12-11 (both): U-0097 and S-0274 are interim leaves of S-0259, which lands last with its Given and When rewritten to be runnable and its complexity cut from high to low; U-0098 frees the characters of the listed tools before S-0258, whose 10 trims of guidance text were not taken; S-0275 is filed standalone for the test of a Bug on the tools. The terms option and measure are added, each part-of spike."
+noted = 2026-12-11 04:42:26+00:00

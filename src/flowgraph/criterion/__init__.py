@@ -22,6 +22,12 @@ from flowgraph.criterion.evidence import (
     make_commit,
 )
 from flowgraph.criterion.failing import Failing, FailingTestError, make_failing
+from flowgraph.criterion.invariants import (
+    LEAST_INVARIANTS,
+    Invariants,
+    InvariantsError,
+    make_invariants,
+)
 from flowgraph.criterion.model import (
     NO_REPLY,
     STATES,
@@ -48,18 +54,17 @@ from flowgraph.criterion.model import (
 )
 from flowgraph.criterion.parts import (
     criterion_compared,
+    criterion_invariants,
     criterion_parts,
-    criterion_rules,
 )
-from flowgraph.criterion.rules import LEAST_RULES, Rules, RulesError, make_rules
 from flowgraph.criterion.run import run_line
 from flowgraph.criterion.warn import not_implemented
 
 __all__ = [
     "LEAST_CASES",
+    "LEAST_INVARIANTS",
     "LEAST_MEASURES",
     "LEAST_OPTIONS",
-    "LEAST_RULES",
     "NO_COMMIT",
     "NO_REPLY",
     "STATES",
@@ -83,19 +88,19 @@ __all__ = [
     "Failing",
     "FailingTestError",
     "Hypothesis",
+    "Invariants",
+    "InvariantsError",
     "NoCommit",
     "NoReply",
     "OpenCriterion",
     "Replied",
     "Reply",
     "Reproduced",
-    "Rules",
-    "RulesError",
     "Scenario",
     "answered_before",
     "criterion_compared",
+    "criterion_invariants",
     "criterion_parts",
-    "criterion_rules",
     "evidence_text",
     "evidence_written",
     "make_cases",
@@ -105,8 +110,8 @@ __all__ = [
     "make_defect",
     "make_failing",
     "make_hypothesis",
+    "make_invariants",
     "make_reproduced",
-    "make_rules",
     "make_scenario",
     "not_implemented",
     "run_line",

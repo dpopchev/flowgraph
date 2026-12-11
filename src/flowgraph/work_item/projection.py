@@ -10,8 +10,8 @@ from flowgraph.criterion import (
     Cases,
     Criterion,
     criterion_compared,
+    criterion_invariants,
     criterion_parts,
-    criterion_rules,
 )
 from flowgraph.knowledge import knowledge_row
 from flowgraph.parent import parent_text, realizes_number
@@ -117,8 +117,8 @@ def _case_rows(criterion: Criterion) -> list[CaseRow] | None:
 
 
 def work_item_detail(item: WorkItemState) -> WorkItemDetail:
-    """The work item with its criterion and its Tasks as the plain data a view reads; its rules
-    none where it states no rules, its options and measures none where it compares none."""
+    """The work item with its criterion and its Tasks as the plain data a view reads; its
+    invariants none where it states none, its options and measures none where it compares none."""
     block_reason, waiting_on = block_of(item)
     compared = criterion_compared(item.criterion)
     return WorkItemDetail(
@@ -145,7 +145,7 @@ def work_item_detail(item: WorkItemState) -> WorkItemDetail:
         amended_by=[],
         verified=_verified_row(item),
         progress=[progress_row(line) for line in item.progress],
-        rules=criterion_rules(item.criterion) or None,
+        invariants=criterion_invariants(item.criterion) or None,
         cases=_case_rows(item.criterion),
         options=compared.get("options"),
         measures=compared.get("measures"),

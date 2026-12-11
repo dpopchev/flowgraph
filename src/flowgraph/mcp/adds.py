@@ -38,12 +38,12 @@ class _Piece(_Item):
 
 
 class _Scenario(_Piece):
-    """A Story or an Upkeep: its Given and When, then its Then as one state, rules or cases."""
+    """A Story or an Upkeep: its Given and When, then its Then as one state, invariants or cases."""
 
     given: str = Field(description=STATE)
     when: str = Field(description="the action")
     then: str | None = Field(default=None, description="the expected state")
-    rule: list[str] = Field(default_factory=list, description="a rule, in place of then")
+    invariant: list[str] = Field(default_factory=list, description="an invariant, in place of then")
     case: list[str] = Field(default_factory=list, description="INPUT=>OUTPUT, in place of then")
 
 

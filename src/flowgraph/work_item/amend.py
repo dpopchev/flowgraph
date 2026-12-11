@@ -55,7 +55,7 @@ class Amendment:
     given: str | None = None
     when: str | None = None
     then: str | None = None
-    rules: tuple[str, ...] | None = None
+    invariants: tuple[str, ...] | None = None
     cases: tuple[tuple[str, str], ...] | None = None
     observed: str | None = None
     expected: str | None = None

@@ -900,38 +900,45 @@ fgraph status
 # Completed (0)
 ```
 
-A Story may state its Then as rules instead, each a `--rule` that holds after
-the When, given once per rule, two or more (S-0251). Exactly one of `--then` and
-`--rule` is given:
+A Story may state its Then as invariants instead, each an `--invariant` that
+holds after the When, given once per invariant, two or more (S-0251, S-0278).
+Exactly one of `--then` and `--invariant` is given:
 
 ```sh
 fgraph add story "Raise the forms of a Then from one to two" \
   --given "a record with no items" \
-  --when "a Story is added with its rules" \
-  --rule "fgraph show prints each rule on a line of its own" \
-  --rule "the JSON holds the rules as a list"
+  --when "a Story is added with its invariants" \
+  --invariant "fgraph show prints each invariant on a line of its own" \
+  --invariant "the JSON holds the invariants as a list"
 # added S-0002
 
-fgraph add story "a title" --given G --when W --then T --rule R
-# fgraph add story: error: argument --rule: not allowed with argument --then
+fgraph add story "a title" --given G --when W --then T --invariant I
+# fgraph add story: error: argument --invariant: not allowed with argument --then
 
 fgraph add story "a title" --given G --when W
-# fgraph add story: error: one of the arguments --then --rule --case is required
+# fgraph add story: error: one of the arguments --then --invariant --case is required
+
+fgraph add story "a title" --given G --when W --invariant I
+# fgraph: error: a Then stated in invariants takes 2 invariants or more, not 1
+
+fgraph add story "a title" --given G --when W --invariant I --invariant " "
+# fgraph: error: invariant 2 is empty
 
 fgraph add story "a title" --given G --when W --rule R
-# fgraph: error: a Then stated in rules takes 2 rules or more, not 1
-
-fgraph add story "a title" --given G --when W --rule R --rule " "
-# fgraph: error: rule 2 is empty
+# fgraph add story: error: --rule is renamed --invariant
 ```
 
-Each exits 2 and adds nothing. An Upkeep takes the forms of a Story: one of
-`--then`, `--rule` or `--case`, given as for a Story.
+Each exits 2 and adds nothing. `--rule`, the name of the option before S-0278,
+is refused as renamed to `--invariant` on `add story`, `add upkeep` and
+`amend`, and is not kept as an alias; a work item file that holds the key
+`rules` in its criterion is still read, and written back with the key
+`invariants`. An Upkeep takes the forms of a Story: one of `--then`,
+`--invariant` or `--case`, given as for a Story.
 
 A Story may state its Then as cases too, each a `--case 'INPUT=>OUTPUT'` with
 the input and its output, split at the first `=>`, given once per case, two or
-more (S-0252). Exactly one of `--then`, `--rule` and `--case` is given, the
-usage reads `(--then STATE | --rule RULE | --case INPUT=>OUTPUT)`, and an input
+more (S-0252). Exactly one of `--then`, `--invariant` and `--case` is given, the
+usage reads `(--then STATE | --invariant INVARIANT | --case INPUT=>OUTPUT)`, and an input
 or an output holds one line:
 
 ```sh
@@ -951,8 +958,8 @@ fgraph add story "a title" --given G --when W --case "a=>b"
 fgraph add story "a title" --given G --when W --case "a=>b" --case "c=> "
 # fgraph: error: case 2 output is empty
 
-fgraph add story "a title" --given G --when W --rule R --case "a=>b"
-# fgraph add story: error: argument --case: not allowed with argument --rule
+fgraph add story "a title" --given G --when W --invariant I --case "a=>b"
+# fgraph add story: error: argument --case: not allowed with argument --invariant
 ```
 
 Each exits 2 and adds nothing. `fgraph show` and `fgraph brief` print each case
@@ -971,30 +978,30 @@ fgraph show S-0003
 # Tasks (0)
 ```
 
-`fgraph show` and `fgraph brief` print the Given, the When and each rule on a
-line of its own, a rule of several lines under the column of its first value;
-with `--format json` the `criterion` holds `rules` as a list of texts, `null`
-for every other form:
+`fgraph show` and `fgraph brief` print the Given, the When and each invariant
+on a line of its own, an invariant of several lines under the column of its
+first value; with `--format json` the `criterion` holds `invariants` as a list
+of texts, `null` for every other form:
 
 ```sh
 fgraph show S-0002
 # S-0002  Raise the forms of a Then from one to two
 #   bucket       backlog
 #   given        a record with no items
-#   when         a Story is added with its rules
-#   rule 1       fgraph show prints each rule on a line of its own
-#   rule 2       the JSON holds the rules as a list
+#   when         a Story is added with its invariants
+#   invariant 1  fgraph show prints each invariant on a line of its own
+#   invariant 2  the JSON holds the invariants as a list
 # Tasks (0)
 ```
 
 `fgraph amend` rewrites the Then of a Story or an Upkeep in Backlog between its
-forms (S-0257): `--rule`, once per rule, or `--case 'INPUT=>OUTPUT'`, once per
-case, two or more, in place of the Then it had, and `--then` turns rules or
-cases back into one state. The Given and the When stay, and `fgraph show` prints
+forms (S-0257): `--invariant`, once per invariant, or `--case 'INPUT=>OUTPUT'`,
+once per case, two or more, in place of the Then it had, and `--then` turns
+invariants or cases back into one state. The Given and the When stay, and `fgraph show` prints
 the form last given. A started one takes them with `--deviation`, as any amend:
 
 ```sh
-fgraph amend S-0002 --rule "the first rule" --rule "the second rule"
+fgraph amend S-0002 --invariant "the first invariant" --invariant "the second invariant"
 # amended S-0002
 
 fgraph amend S-0002 --case "a=>b" --case "c=>d"
@@ -1003,18 +1010,21 @@ fgraph amend S-0002 --case "a=>b" --case "c=>d"
 fgraph amend S-0002 --then "one state"
 # amended S-0002
 
-fgraph amend S-0002 --then T --rule R
-# fgraph amend: error: argument --rule: not allowed with argument --then
+fgraph amend S-0002 --then T --invariant I
+# fgraph amend: error: argument --invariant: not allowed with argument --then
+
+fgraph amend S-0002 --invariant I
+# fgraph: error: a Then stated in invariants takes 2 invariants or more, not 1
+
+fgraph amend B-0001 --invariant I1 --invariant I2
+# fgraph: error: B-0001 has no invariants: it states what is observed and expected, its steps and what it was seen on
 
 fgraph amend S-0002 --rule R
-# fgraph: error: a Then stated in rules takes 2 rules or more, not 1
-
-fgraph amend B-0001 --rule R1 --rule R2
-# fgraph: error: B-0001 has no rules: it states what is observed and expected, its steps and what it was seen on
+# fgraph amend: error: --rule is renamed --invariant
 ```
 
 Each refusal exits 2 and amends nothing; a Bug, a Spike, a Feature or a Task is
-refused `--rule` and `--case` naming the part.
+refused `--invariant` and `--case` naming the part.
 
 fgraph prints the four buckets in kebab case -- backlog, in-progress, completed, removed -- in
 every text and every JSON document, the developer's decision of 2026-11-23 (S-0137); this
@@ -2776,9 +2786,9 @@ fgraph show S-0001
 # ...
 ```
 
-A no on a Story stated in rules (`--rule`) keeps the answer no and files a Bug
-that amends the Story: its observed is the text, its expected the rules one per
-line in their order, its steps the When, seen on the commit the Story landed at.
+A no on a Story stated in invariants (`--invariant`) keeps the answer no and
+files a Bug that amends the Story: its observed is the text, its expected the
+invariants one per line in their order, its steps the When, seen on the commit the Story landed at.
 It prints the Bug after the answer and exits 0:
 
 ```sh
@@ -2928,8 +2938,8 @@ fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 
 The lines after the first name the criterion of the Story, to run on `main` at
 the commit named above it: a Story stated as one Then prints its When and its
-Then, as `run: <when> -> <then>`; a Story stated in rules prints one line per
-rule, `run: <when> -> <rule>`, and a Story stated in cases one line per case,
+Then, as `run: <when> -> <then>`; a Story stated in invariants prints one line
+per invariant, `run: <when> -> <invariant>`, and a Story stated in cases one line per case,
 `run: <when> with <input> -> <output>`. `fgraph verify S-0001 --yes` or
 `fgraph verify S-0001 --no` keeps the answer. A Bug prints its expected alone,
 as `run: <expected>`; a Spike lands with its answer and prints no such line; a
@@ -3059,7 +3069,7 @@ back.
 
 An Upkeep is work that keeps a behavior and changes the inside, such as a
 split of a module. Its criterion is a Given / When whose When already runs,
-and its Then, one state or as rules or as cases, says it still holds. Its id
+and its Then, one state or as invariants or as cases, says it still holds. Its id
 counts on its own, `U-0001`:
 
 ```sh

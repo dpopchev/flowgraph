@@ -1,4 +1,4 @@
-"""The rules and cases of add_story, add_upkeep and amend: one --rule or --case per value."""
+"""The invariants and cases of add_story, add_upkeep and amend: one --invariant or --case each."""
 
 from typing import Any
 
@@ -12,7 +12,7 @@ pytestmark = pytest.mark.view
 
 DIRECTORY = "/src/project"
 GIVEN = {"given": "a state", "when": "an action"}
-RULES = ["a rule", "another rule"]
+INVARIANTS = ["an invariant", "another invariant"]
 CASES = ["an input=>an output", "a second=>one"]
 
 
@@ -26,14 +26,14 @@ def argv(tools: tuple[Tool[Any], ...], name: str, /, **arguments: Any) -> list[s
     return command_of(tool(tools, name), {"directory": DIRECTORY, **arguments}).argv
 
 
-def test_a_story_given_rules_runs_one_rule_option_per_rule() -> None:
-    assert argv(ADD_TOOLS, "add_story", title="a title", rule=RULES, **GIVEN) == [
+def test_a_story_given_invariants_runs_one_invariant_option_per_invariant() -> None:
+    assert argv(ADD_TOOLS, "add_story", title="a title", invariant=INVARIANTS, **GIVEN) == [
         "add",
         "story",
         "--given=a state",
         "--when=an action",
-        "--rule=a rule",
-        "--rule=another rule",
+        "--invariant=an invariant",
+        "--invariant=another invariant",
         "--",
         "a title",
     ]
@@ -71,12 +71,12 @@ def test_a_story_given_no_then_runs_no_then_option() -> None:
     )
 
 
-def test_an_amend_given_rules_runs_one_rule_option_per_rule() -> None:
-    assert argv(PLANNING_TOOLS, "amend", id="S-0001", rule=RULES) == [
+def test_an_amend_given_invariants_runs_one_invariant_option_per_invariant() -> None:
+    assert argv(PLANNING_TOOLS, "amend", id="S-0001", invariant=INVARIANTS) == [
         "amend",
         "S-0001",
-        "--rule=a rule",
-        "--rule=another rule",
+        "--invariant=an invariant",
+        "--invariant=another invariant",
     ]
 
 

@@ -8,7 +8,7 @@ from flowgraph.criterion.blank import said
 from flowgraph.criterion.cases import Cases
 from flowgraph.criterion.comparison import Chosen, Comparison, options_listed
 from flowgraph.criterion.failing import Failing
-from flowgraph.criterion.rules import Rules
+from flowgraph.criterion.invariants import Invariants
 
 
 @dataclass(frozen=True)
@@ -92,7 +92,7 @@ class Answer:
 # The criterion of a work item: the one its kind takes, a hypothesis answered once completed.
 Criterion = (
     Scenario
-    | Rules
+    | Invariants
     | Cases
     | Defect
     | Reproduced
@@ -104,12 +104,14 @@ Criterion = (
 )
 
 # The criterion of a work item not completed: the one its kind takes, never yet answered.
-OpenCriterion = Scenario | Rules | Cases | Defect | Reproduced | Failing | Hypothesis | Comparison
+OpenCriterion = (
+    Scenario | Invariants | Cases | Defect | Reproduced | Failing | Hypothesis | Comparison
+)
 
 # What a criterion of each form states, as a refusal words it.
 STATES: Mapping[type[Criterion], str] = {
     Scenario: "a Given / When / Then",
-    Rules: "a Given / When and its rules",
+    Invariants: "a Given / When and its invariants",
     Cases: "a Given / When and its cases",
     Defect: "what is observed and expected",
     Reproduced: "what is observed and expected, its steps and what it was seen on",
@@ -222,7 +224,7 @@ def settled(criterion: Criterion, decision: Decision | None, named: str) -> Crit
                     )
         case (
             Scenario()
-            | Rules()
+            | Invariants()
             | Cases()
             | Defect()
             | Reproduced()

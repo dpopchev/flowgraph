@@ -11,8 +11,8 @@ from flowgraph.criterion import (
     Criterion,
     EmptyPartError,
     Scenario,
+    criterion_invariants,
     criterion_parts,
-    criterion_rules,
     make_cases,
     make_defect,
     make_scenario,
@@ -90,8 +90,8 @@ def test_the_parts_of_cases_are_its_given_and_its_when() -> None:
     assert criterion_parts(CASES) == {"given": "a state", "when": "an action"}
 
 
-def test_the_rules_of_cases_are_none() -> None:
-    assert criterion_rules(CASES) == []
+def test_the_invariants_of_cases_are_none() -> None:
+    assert criterion_invariants(CASES) == []
 
 
 @pytest.mark.parametrize(

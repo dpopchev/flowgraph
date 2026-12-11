@@ -14,16 +14,16 @@ from flowgraph.criterion import (
     Defect,
     Failing,
     Hypothesis,
+    Invariants,
     Reproduced,
-    Rules,
     Scenario,
     make_cases,
     make_comparison,
     make_defect,
     make_failing,
     make_hypothesis,
+    make_invariants,
     make_reproduced,
-    make_rules,
     make_scenario,
 )
 
@@ -38,7 +38,7 @@ class CriterionParts(Protocol):
     @property
     def then(self) -> str | None: ...
     @property
-    def rules(self) -> tuple[str, ...] | None: ...
+    def invariants(self) -> tuple[str, ...] | None: ...
     @property
     def cases(self) -> tuple[tuple[str, str], ...] | None: ...
     @property
@@ -61,7 +61,7 @@ class CriterionParts(Protocol):
 
 # The parts of an amendment that belong to each form of criterion a work item in Backlog states.
 PARTS: Mapping[tuple[type[Criterion], ...], tuple[str, ...]] = {
-    (Scenario, Rules, Cases): ("given", "when", "then"),
+    (Scenario, Invariants, Cases): ("given", "when", "then"),
     (Defect, Reproduced, Failing): ("observed", "expected", "steps", "seen_on"),
     (Failing,): ("test",),
     (Hypothesis, Comparison): ("hypothesis", "options", "measures"),
@@ -83,24 +83,24 @@ def listed(parts: tuple[str, ...]) -> str:
     return f"{', '.join(first)} or {last}" if first else last
 
 
-def _then_amended(was: Scenario | Rules | Cases, amendment: CriterionParts) -> Criterion:
+def _then_amended(was: Scenario | Invariants | Cases, amendment: CriterionParts) -> Criterion:
     """The criterion of a Story or an Upkeep with its given, when and Then rewritten as named.
 
-    The Then stays in the form it had unless the amendment gives one state, rules or cases.
+    The Then stays in the form it had unless the amendment gives one state, invariants or cases.
     """
     given = kept(amendment.given, was.given)
     when = kept(amendment.when, was.when)
     if amendment.then is not None:
         return make_scenario(given, when, amendment.then)
-    if amendment.rules is not None:
-        return make_rules(given, when, amendment.rules)
+    if amendment.invariants is not None:
+        return make_invariants(given, when, amendment.invariants)
     if amendment.cases is not None:
         return make_cases(given, when, amendment.cases)
     match was:
         case Scenario():
             return make_scenario(given, when, was.then)
-        case Rules():
-            return make_rules(given, when, was.rules)
+        case Invariants():
+            return make_invariants(given, when, was.invariants)
         case Cases():
             return make_cases(given, when, [(each.input, each.output) for each in was.cases])
         case _ as unreachable:
@@ -132,7 +132,7 @@ def _spike_amended(was: Hypothesis | Comparison, amendment: CriterionParts) -> C
 def amended_criterion(named: str, was: Criterion, amendment: CriterionParts) -> Criterion:
     """The criterion with the parts the amendment names rewritten.
 
-    Rules and Cases keep theirs when the given or the when is rewritten, and turn back into one
+    Invariants and Cases keep theirs when the given or the when is rewritten, and turn back into one
     state when the then is; a comparison turns into a question when the hypothesis is. Raises
     NoSuchPartError when it names a part of another form of criterion or the criterion is
     answered, and EmptyPartError when a part is blank.
@@ -141,12 +141,14 @@ def amended_criterion(named: str, was: Criterion, amendment: CriterionParts) -> 
         foreign = not isinstance(was, form)
         if foreign and any(getattr(amendment, part) is not None for part in parts):
             raise NoSuchPartError(f"{named} has no {listed(parts)}: it states {STATES[type(was)]}")
-    if not isinstance(was, Scenario | Rules | Cases):
-        stated = tuple(part for part in ("rules", "cases") if getattr(amendment, part) is not None)
+    if not isinstance(was, Scenario | Invariants | Cases):
+        stated = tuple(
+            part for part in ("invariants", "cases") if getattr(amendment, part) is not None
+        )
         if stated:
             raise NoSuchPartError(f"{named} has no {listed(stated)}: it states {STATES[type(was)]}")
     match was:
-        case Scenario() | Rules() | Cases():
+        case Scenario() | Invariants() | Cases():
             return _then_amended(was, amendment)
         case Defect():
             observed = kept(amendment.observed, was.observed)

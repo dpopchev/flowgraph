@@ -5,6 +5,7 @@ from typing import assert_never
 from flowgraph.criterion.cases import Cases
 from flowgraph.criterion.comparison import Chosen, Comparison
 from flowgraph.criterion.failing import Failing
+from flowgraph.criterion.invariants import Invariants
 from flowgraph.criterion.model import (
     Answer,
     Criterion,
@@ -14,7 +15,6 @@ from flowgraph.criterion.model import (
     Reproduced,
     Scenario,
 )
-from flowgraph.criterion.rules import Rules
 
 
 def criterion_parts(criterion: Criterion) -> dict[str, str]:
@@ -22,7 +22,7 @@ def criterion_parts(criterion: Criterion) -> dict[str, str]:
     match criterion:
         case Scenario():
             return {"given": criterion.given, "when": criterion.when, "then": criterion.then}
-        case Rules() | Cases():
+        case Invariants() | Cases():
             return {"given": criterion.given, "when": criterion.when}
         case Defect():
             return {"observed": criterion.observed, "expected": criterion.expected}
@@ -55,11 +55,11 @@ def criterion_parts(criterion: Criterion) -> dict[str, str]:
             assert_never(unreachable)
 
 
-def criterion_rules(criterion: Criterion) -> list[str]:
-    """The rules of a Then stated in rules, in order; none for every other form."""
+def criterion_invariants(criterion: Criterion) -> list[str]:
+    """The invariants of a Then stated in invariants, in order; none for every other form."""
     match criterion:
-        case Rules():
-            return list(criterion.rules)
+        case Invariants():
+            return list(criterion.invariants)
         case (
             Scenario()
             | Cases()
@@ -84,7 +84,7 @@ def criterion_compared(criterion: Criterion) -> dict[str, list[str]]:
             return {"options": list(criterion.options), "measures": list(criterion.measures)}
         case (
             Scenario()
-            | Rules()
+            | Invariants()
             | Cases()
             | Defect()
             | Reproduced()

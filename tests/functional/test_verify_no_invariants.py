@@ -1,7 +1,7 @@
-"""A no of fgraph verify on a Story stated in rules: kept, with the Bug it files amending the Story.
+"""A no of fgraph verify on a Story stated in invariants: kept, with the Bug it files.
 
-On a record with a completed Story stated in rules, `fgraph verify S-0001 --no` exits 0, prints
-the answer then the Bug it files, and keeps the answer no. Run end to end on a record in a
+On a record with a completed Story stated in invariants, `fgraph verify S-0001 --no` exits 0,
+prints the answer then the Bug it files, and keeps the answer no. Run end to end on a record in a
 temporary directory.
 """
 
@@ -20,15 +20,15 @@ ADD_STORY = [
     "story",
     "a title",
     *("--given", "a state", "--when", "an action"),
-    *("--rule", "one rule", "--rule", "another rule"),
+    *("--invariant", "one invariant", "--invariant", "another invariant"),
 ]
 STANDING_ALONE: tuple[Argv, ...] = (ADD_STORY, ADD_TASK, ["start", "S-0001"], *COMPLETIONS)
 
 
-class TestACompletedStoryStatedInRulesVerifiedNo:
+class TestACompletedStoryStatedInInvariantsVerifiedNo:
     @pytest.fixture
     def verified(self, tmp_path: Path) -> Outcome:
-        """The outcome of a no on a Story stated in rules that stands alone, completed."""
+        """The outcome of a no on a Story stated in invariants that stands alone, completed."""
         runs(tmp_path, *STANDING_ALONE)
         return fgraph(["verify", "S-0001", "--no", TEXT], tmp_path)
 

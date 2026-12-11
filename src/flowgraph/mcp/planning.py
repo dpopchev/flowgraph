@@ -28,7 +28,9 @@ class AmendArguments(ItemArguments):
     given: str | None = Field(default=None, description="the initial state")
     when: str | None = Field(default=None, description="the action")
     then: str | None = Field(default=None, description="the expected state")
-    rule: list[str] = Field(default_factory=list, description="a rule of a Story, in place of then")
+    invariant: list[str] = Field(
+        default_factory=list, description="an invariant of a Story, in place of then"
+    )
     case: list[str] = Field(
         default_factory=list, description="INPUT=>OUTPUT of a Story, in place of then"
     )

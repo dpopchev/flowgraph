@@ -4,6 +4,7 @@ import argparse
 
 from flowgraph.parser.base import Commands, new_command
 from flowgraph.parser.case import case_split
+from flowgraph.parser.renamed import refuse_renamed
 
 # The options of amend, by the name of their destination, that a term is not amended by.
 BESIDE_MEANS = (
@@ -16,7 +17,7 @@ BESIDE_MEANS = (
     "given",
     "when",
     "then",
-    "rule",
+    "invariant",
     "case",
     "observed",
     "expected",
@@ -66,15 +67,17 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
     )
     amend.add_argument("--given", metavar="STATE", help="the initial state")
     amend.add_argument("--when", metavar="ACTION", help="the action")
+    refuse_renamed(amend, "--rule", "--invariant")
     then = amend.add_mutually_exclusive_group()
     then.add_argument(
-        "--then", metavar="STATE", help="the expected state; turns rules or cases back"
+        "--then", metavar="STATE", help="the expected state; turns invariants or cases back"
     )
     then.add_argument(
-        "--rule",
+        "--invariant",
         action="append",
-        metavar="RULE",
-        help="a rule that holds after the action, in place of the Then; once per rule, 2 or more",
+        metavar="INVARIANT",
+        help="an invariant that holds after the action, in place of the Then; once per "
+        "invariant, 2 or more",
     )
     then.add_argument(
         "--case",

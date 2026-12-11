@@ -18,8 +18,8 @@ from flowgraph.criterion import (
     Defect,
     Failing,
     Hypothesis,
+    Invariants,
     Reproduced,
-    Rules,
     Scenario,
     evidence_text,
     make_defect,
@@ -62,16 +62,16 @@ def verify_work_item(
 
 
 def _expected_of(item: CompletedWorkItem) -> str:
-    """What the Bug a no files expects: the Then of a Story or an Upkeep, the rules of a Then
-    stated in rules or its cases as `input => output`, one a line, the expected of a Bug.
+    """What the Bug a no files expects: the Then of a Story or an Upkeep, the invariants of a
+    Then stated in invariants or its cases as `input => output`, one a line, the expected of a Bug.
 
     Raises NotVerifiableError for a Spike, which takes no answer of a closing.
     """
     match item.criterion:
         case Scenario():
             return item.criterion.then
-        case Rules():
-            return "\n".join(item.criterion.rules)
+        case Invariants():
+            return "\n".join(item.criterion.invariants)
         case Cases():
             return "\n".join(f"{each.input} => {each.output}" for each in item.criterion.cases)
         case Defect() | Reproduced() | Failing():
@@ -85,16 +85,15 @@ def _expected_of(item: CompletedWorkItem) -> str:
 def _bug_criterion(item: CompletedWorkItem, text: str) -> Defect | Reproduced | Failing:
     """The criterion of the Bug a no on the item files: what the no observed, with its steps and
     what it was seen on when the item holds a commit, its steps the When of a Story or Upkeep, of a
-    Story stated in rules or cases, the steps of a Bug, seen on its commit, a Bug with a test keeps
-    its test; else what it expected
-    alone, a Defect.
+    Story stated in invariants or cases, the steps of a Bug, seen on its commit, a Bug with a test
+    keeps its test; else what it expected alone, a Defect.
 
     Raises NotVerifiableError for a Spike, which takes no answer of a closing.
     """
     match item.criterion, item.commit:
         case Scenario() as criterion, Commit() as commit:
             return make_reproduced(text, criterion.then, criterion.when, evidence_text(commit))
-        case (Rules() | Cases()) as criterion, Commit() as commit:
+        case (Invariants() | Cases()) as criterion, Commit() as commit:
             return make_reproduced(text, _expected_of(item), criterion.when, evidence_text(commit))
         case Reproduced() as criterion, Commit() as commit:
             return make_reproduced(text, criterion.expected, criterion.steps, evidence_text(commit))

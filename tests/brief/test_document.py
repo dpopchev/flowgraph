@@ -152,7 +152,7 @@ def test_the_criterion_of_a_story_holds_its_given_when_then_and_null_for_the_res
         "given": "a",
         "hypothesis": None,
         "observed": None,
-        "rules": None,
+        "invariants": None,
         "cases": None,
         "seen_on": None,
         "test": None,

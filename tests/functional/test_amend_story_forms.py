@@ -1,9 +1,9 @@
 """The criterion of S-0257: fgraph amend rewrites the Then of a Story in Backlog between its forms.
 
---rule rewrites it to rules, --case to cases and --then turns it back to one state; the Given and
-the When stay, and fgraph show prints the form last given. Exactly one of the three is given, and
-a Bug, a Spike or a Feature is refused them naming the part. Run end to end on a record in a
-temporary directory, through the file adapters.
+--invariant rewrites it to invariants, --case to cases and --then turns it back to one state; the
+Given and the When stay, and fgraph show prints the form last given. Exactly one of the three is
+given, and a Bug, a Spike or a Feature is refused them naming the part. Run end to end on a record
+in a temporary directory, through the file adapters.
 """
 
 from pathlib import Path
@@ -21,15 +21,17 @@ ADD_BUG = [
 ]
 ADD_SPIKE = ["add", "spike", "a title", "--hypothesis", "is it so?"]
 ADD_FEATURE = ["add", "feature", "a feature", "--criterion", "one"]
-RULES = ["amend", "S-0001", "--rule", "one rule", "--rule", "another rule"]
+INVARIANTS = [
+    *("amend", "S-0001", "--invariant", "one invariant", "--invariant", "another invariant"),
+]
 CASES = ["amend", "S-0001", "--case", "one in=>one out", "--case", "an in=>an out"]
 THEN = ["amend", "S-0001", "--then", "a new state"]
 SHOW = ["show", "S-0001"]
-SHOWN_RULES = (
+SHOWN_INVARIANTS = (
     "  given        a state\n"
     "  when         an action\n"
-    "  rule 1       one rule\n"
-    "  rule 2       another rule\n"
+    "  invariant 1  one invariant\n"
+    "  invariant 2  another invariant\n"
 )
 SHOWN_CASES = (
     "  given        a state\n"
@@ -50,40 +52,40 @@ def refusal(outcome: Outcome) -> tuple[int, str]:
     return outcome.status, outcome.err.splitlines()[-1]
 
 
-def test_rule_rewrites_the_then_to_rules_with_the_given_and_the_when_kept(tmp_path: Path) -> None:
-    assert SHOWN_RULES in shown(tmp_path, RULES)
+def test_invariant_rewrites_the_then_with_the_given_and_the_when_kept(tmp_path: Path) -> None:
+    assert SHOWN_INVARIANTS in shown(tmp_path, INVARIANTS)
 
 
 def test_case_rewrites_the_then_to_cases_with_the_given_and_the_when_kept(tmp_path: Path) -> None:
     assert SHOWN_CASES in shown(tmp_path, CASES)
 
 
-def test_then_turns_rules_back_into_one_state(tmp_path: Path) -> None:
-    assert SHOWN_THEN in shown(tmp_path, RULES, THEN)
+def test_then_turns_invariants_back_into_one_state(tmp_path: Path) -> None:
+    assert SHOWN_THEN in shown(tmp_path, INVARIANTS, THEN)
 
 
 def test_then_turns_cases_back_into_one_state(tmp_path: Path) -> None:
     assert SHOWN_THEN in shown(tmp_path, CASES, THEN)
 
 
-def test_rules_are_rewritten_to_cases(tmp_path: Path) -> None:
-    assert SHOWN_CASES in shown(tmp_path, RULES, CASES)
+def test_invariants_are_rewritten_to_cases(tmp_path: Path) -> None:
+    assert SHOWN_CASES in shown(tmp_path, INVARIANTS, CASES)
 
 
 def test_the_amend_names_the_work_item(tmp_path: Path) -> None:
-    assert runs(tmp_path, ADD_STORY, RULES).out == "amended S-0001\n"
+    assert runs(tmp_path, ADD_STORY, INVARIANTS).out == "amended S-0001\n"
 
 
-def test_then_beside_rule_is_refused_with_exit_2(tmp_path: Path) -> None:
-    assert runs(tmp_path, ADD_STORY, [*RULES, "--then", "x"]).status == 2
+def test_then_beside_invariant_is_refused_with_exit_2(tmp_path: Path) -> None:
+    assert runs(tmp_path, ADD_STORY, [*INVARIANTS, "--then", "x"]).status == 2
 
 
-def test_rule_beside_case_is_refused_with_exit_2(tmp_path: Path) -> None:
-    assert runs(tmp_path, ADD_STORY, [*RULES, "--case", "a=>b"]).status == 2
+def test_invariant_beside_case_is_refused_with_exit_2(tmp_path: Path) -> None:
+    assert runs(tmp_path, ADD_STORY, [*INVARIANTS, "--case", "a=>b"]).status == 2
 
 
-def test_one_rule_is_refused(tmp_path: Path) -> None:
-    amend = ["amend", "S-0001", "--rule", "alone"]
+def test_one_invariant_is_refused(tmp_path: Path) -> None:
+    amend = ["amend", "S-0001", "--invariant", "alone"]
     assert runs(tmp_path, ADD_STORY, amend).status == 2
 
 
@@ -95,14 +97,14 @@ def test_one_case_is_refused(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     ("add", "item", "option", "kind"),
     [
-        (ADD_BUG, "B-0001", "--rule", "rules"),
+        (ADD_BUG, "B-0001", "--invariant", "invariants"),
         (ADD_BUG, "B-0001", "--case", "cases"),
-        (ADD_SPIKE, "Q-0001", "--rule", "rules"),
+        (ADD_SPIKE, "Q-0001", "--invariant", "invariants"),
         (ADD_FEATURE, "F-0001", "--case", "cases"),
     ],
-    ids=["bug-rule", "bug-case", "spike-rule", "feature-case"],
+    ids=["bug-invariant", "bug-case", "spike-invariant", "feature-case"],
 )
-def test_rules_or_cases_of_another_kind_are_refused_naming_the_part(
+def test_invariants_or_cases_of_another_kind_are_refused_naming_the_part(
     add: list[str], item: str, option: str, kind: str, tmp_path: Path
 ) -> None:
     two = [

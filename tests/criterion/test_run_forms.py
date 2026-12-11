@@ -1,18 +1,20 @@
-"""The run lines of a Then stated in rules, one per rule, and in cases, one per case."""
+"""The run lines of a Then stated in invariants, one per invariant, and in cases, one per case."""
 
 import pytest
 
-from flowgraph.criterion import make_cases, make_rules, run_line
+from flowgraph.criterion import make_cases, make_invariants, run_line
 
 pytestmark = pytest.mark.model
 
-RULES = make_rules("a state", "an action", ["one rule", "another rule"])
+INVARIANTS = make_invariants("a state", "an action", ["one invariant", "another invariant"])
 PAIRS = [("one input", "one output"), ("another input", "another output")]
 CASES = make_cases("a state", "an action", PAIRS)
 
 
-def test_a_then_in_rules_is_run_as_one_line_per_rule() -> None:
-    assert run_line(RULES) == "run: an action -> one rule\nrun: an action -> another rule\n"
+def test_a_then_in_invariants_is_run_as_one_line_per_invariant() -> None:
+    assert run_line(INVARIANTS) == (
+        "run: an action -> one invariant\nrun: an action -> another invariant\n"
+    )
 
 
 def test_a_then_in_cases_is_run_as_one_line_per_case() -> None:
@@ -22,10 +24,12 @@ def test_a_then_in_cases_is_run_as_one_line_per_case() -> None:
     )
 
 
-def test_a_rule_over_two_lines_is_printed_on_one_line() -> None:
-    rules = make_rules("a state", "an action", ["one rule\n  over two lines", "another rule"])
-    assert run_line(rules) == (
-        "run: an action -> one rule over two lines\nrun: an action -> another rule\n"
+def test_an_invariant_over_two_lines_is_printed_on_one_line() -> None:
+    invariants = make_invariants(
+        "a state", "an action", ["one invariant\n  over two lines", "another invariant"]
+    )
+    assert run_line(invariants) == (
+        "run: an action -> one invariant over two lines\nrun: an action -> another invariant\n"
     )
 
 
@@ -34,5 +38,5 @@ def test_a_case_output_with_a_tab_is_printed_on_one_line() -> None:
     assert run_line(cases).splitlines()[0] == "run: an action with one input -> one output"
 
 
-def test_each_run_line_of_rules_ends_with_one_newline() -> None:
-    assert run_line(RULES).count("\n") == 2
+def test_each_run_line_of_invariants_ends_with_one_newline() -> None:
+    assert run_line(INVARIANTS).count("\n") == 2

@@ -15,15 +15,15 @@ class CriterionFile(BaseModel):
     then: str
 
 
-class RulesFile(BaseModel):
-    """The criterion table of the file of a Story whose Then is stated as rules: its Given, its
-    When and its rules, a key no other table holds."""
+class InvariantsFile(BaseModel):
+    """The criterion table of the file of a Story whose Then is stated as invariants: its Given,
+    its When and its invariants, a key no other table holds; the key rules is still read."""
 
     model_config = ConfigDict(extra="forbid")
 
     given: str
     when: str
-    rules: list[str] = Field(validation_alias=AliasChoices("rules", "invariants"))
+    invariants: list[str] = Field(validation_alias=AliasChoices("invariants", "rules"))
 
 
 class CaseFile(BaseModel):
@@ -125,7 +125,7 @@ class ChosenFile(BaseModel):
 # The criterion table of a work item file, in the form its kind takes.
 AnyCriterionFile = (
     CriterionFile
-    | RulesFile
+    | InvariantsFile
     | CasesFile
     | DefectFile
     | ReproducedFile

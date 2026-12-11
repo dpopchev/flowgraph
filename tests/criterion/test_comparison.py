@@ -14,8 +14,8 @@ from flowgraph.criterion import (
     EmptyPartError,
     Hypothesis,
     criterion_compared,
+    criterion_invariants,
     criterion_parts,
-    criterion_rules,
     make_comparison,
     make_decision,
     make_hypothesis,
@@ -167,8 +167,8 @@ def test_every_other_form_has_nothing_compared(criterion: Criterion) -> None:
 
 
 @pytest.mark.parametrize("criterion", [COMPARISON, CHOSEN], ids=["comparison", "chosen"])
-def test_a_comparison_has_no_rules(criterion: Criterion) -> None:
-    assert criterion_rules(criterion) == []
+def test_a_comparison_has_no_invariants(criterion: Criterion) -> None:
+    assert criterion_invariants(criterion) == []
 
 
 @pytest.mark.parametrize("criterion", [COMPARISON, CHOSEN], ids=["comparison", "chosen"])

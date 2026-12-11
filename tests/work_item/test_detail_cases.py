@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from flowgraph.criterion import make_cases, make_rules
+from flowgraph.criterion import make_cases, make_invariants
 from flowgraph.story import make_story_id
 from flowgraph.work_item import (
     make_work_item,
@@ -24,8 +24,12 @@ CASES = make_work_item(
     "",
     CREATED,
 )
-RULES = make_work_item(
-    ONE, "a title", make_rules("a state", "an action", ["one rule", "another"]), "", CREATED
+INVARIANTS = make_work_item(
+    ONE,
+    "a title",
+    make_invariants("a state", "an action", ["one invariant", "another"]),
+    "",
+    CREATED,
 )
 ROWS = [CaseRow("one input", "one output"), CaseRow("an input", "an output")]
 
@@ -41,9 +45,9 @@ def test_the_detail_read_from_the_file_holds_the_same_cases(tmp_path: Path) -> N
     assert read_work_item_detail(tmp_path, ONE) == work_item_detail(CASES)
 
 
-def test_the_detail_of_a_story_of_rules_holds_no_cases(tmp_path: Path) -> None:
-    write_work_item(tmp_path, RULES)
-    assert (work_item_detail(RULES).cases, read_work_item_detail(tmp_path, ONE).cases) == (
+def test_the_detail_of_a_story_of_invariants_holds_no_cases(tmp_path: Path) -> None:
+    write_work_item(tmp_path, INVARIANTS)
+    assert (work_item_detail(INVARIANTS).cases, read_work_item_detail(tmp_path, ONE).cases) == (
         None,
         None,
     )

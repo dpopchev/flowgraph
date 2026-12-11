@@ -1,3 +1,6 @@
 name = "drift"
 meaning = "A difference between an item and its counterpart that was made in the tracker since the record last wrote it."
 added = 2026-12-11 11:31:12.768285+00:00
+part_of = [
+    "tracker",
+]

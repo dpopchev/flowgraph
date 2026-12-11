@@ -122,3 +122,14 @@ about = [
     "form",
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The incomplete list of tests of T-1441 needs no more work: S-0251 landed at 245031a4 and was verified yes. Settled on the word of the developer of 2026-12-11 (close)."
+noted = 2026-12-11 06:53:22+00:00
+about = [
+    "task",
+]
+supersedes = [
+    "S-0251#1",
+]

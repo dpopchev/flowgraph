@@ -100,7 +100,7 @@ commit = "c62bb46e074b2cfd667f27fb257bde3c3293673f"
 
 [[tasks]]
 id = "T-1566"
-state = "started"
+state = "completed"
 title = "Add tests/tracker/test_move_steps.py -> every move and failure case of S-0281 is held by a test"
 description = "It changes tests/tracker/test_move_steps.py alone (new). A guard: its file is a test alone. The drafter names the move in a worktree as the risk to test first: the rows must be read and the names written through the store that composes main and the worktrees. A failing case there is a finding for the coordinator, not a change to src."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_move_steps.py"
@@ -108,6 +108,8 @@ guard = true
 expected_output = "tests/tracker/test_move_steps.py holds a case each for block (the blocked tag added), unblock (the tag removed), land, remove, the Feature cascade (the first start steps the Feature, a Feature removed steps its work items), a move run in the worktree of its item, a missing or refused token giving the [WARN] with exit 0, a move then the next fgraph tracker push bringing it in step, and no call in the no-table case"
 created = 2026-12-11 17:27:35+00:00
 started = 2026-12-11 17:35:22+00:00
+completed = 2026-12-11 17:40:13+00:00
+commit = "e9093df836cca4edd04b1d6e5e6ec21fae4bb5ec"
 
 [[tasks]]
 id = "T-1567"

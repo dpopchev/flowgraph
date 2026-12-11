@@ -1,5 +1,5 @@
 id = "B-0147"
-state = "started"
+state = "completed"
 title = "Cut the landings whose failed push leaves the record files of the landing rolled back and uncommitted in the checkout from seen once to none"
 description = "Filed on the word of the developer of 2026-12-11 (restore): the coordinator restored both files with git restore to the committed record, pushed main by hand and ran make wheel install. Not checked: whether the rollback came from fgraph land after the failed push or from another writer of the checkout at that time (lane haiku-u0098 was still running background work, in its own worktree). The first landing of S-0270 met the same DNS failure on 2026-12-10, and a re-run of land pushed it then, its branch still present; whether its record was rolled back too was not looked at."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-11 05:51:28+00:00
 started = 2026-12-11 06:58:56+00:00
+completed = 2026-12-11 07:08:42+00:00
 agent = "sonnet-b0147"
+commit = "4345e6f6"
 filed_during = "U-0098"
 
 [criterion]

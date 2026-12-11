@@ -20,6 +20,11 @@ depends_on = [
 ]
 filed_during = "S-0279"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on main at 67b6aefa5, fgraph installed from it, in a throwaway record (git init, fgraph init): fgraph config set of a blank value exits 2 for each key, printing tracker.type-story \"it takes a type name\", state-backlog \"a state name\", tag-blocked \"a tag\", area \"an area path\", iteration \"an iteration path\", organization \"an organization name\", project \"a project name\", token-file \"a path\"; tracker.name keeps \"it takes azure-devops\". No key says \"a command line\"."
+on = 2026-12-11 21:00:18+00:00
+
 [criterion]
 observed = "fgraph config set tracker.type-story \"\" (and every tracker.type-, tracker.state-, tracker.tag- key, tracker.area and tracker.iteration) exits non-zero with the generic text \"tracker.type-story is \"\": it takes a command line\"; tracker.name is refused with a text fitted to it."
 expected = "A blank value of each tracker key is refused with a text that names what it takes: a type name, a state name, a tag, an area path or an iteration path."

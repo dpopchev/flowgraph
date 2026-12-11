@@ -23,16 +23,13 @@ then = "the same external name is printed as before, while the states of a work 
 
 [[tasks]]
 id = "T-1629"
-state = "blocked"
+state = "started"
 title = "Move ExternalName and make_external_name to src/flowgraph/work_item/external_name.py -> one type, item/external.py gone"
 description = "It changes src/flowgraph/work_item/external_name.py (new, moved from src/flowgraph/item/external.py), src/flowgraph/item/external.py (removed), src/flowgraph/tracker/port.py (the import), src/flowgraph/tracker/port_text.py (the import), src/flowgraph/tracker/port_pull.py (the import, since U-0113 moved the pull-request types there), tests/work_item/test_work_item_external.py (its import) and tests/work_item/test_external_name_home.py (new, docstrings under 100 characters). From the draft of haiku-u0107 at 14985f5ff: the check exited 2 on main; full suite under the sample passed."
 check = "uv run pytest -q -p no:cacheprovider tests/work_item/test_external_name_home.py tests/test_subpackage_imports.py"
 expected_output = "src/flowgraph/work_item/external_name.py holds ExternalName, ExternalNameError and make_external_name; src/flowgraph/item/external.py no longer exists; port.py and port_text.py import from the new module; the port's ExternalName is the work_item one; a blank name raises ExternalNameError"
 created = 2026-12-11 22:57:19+00:00
 started = 2026-12-11 23:22:17+00:00
-since = 2026-12-11 23:22:22+00:00
-reason = "src/flowgraph/tracker/port_pull.py line 10 imports ExternalName from flowgraph.item.external, and T-1629 does not name it (its description names port.py, port_text.py, tests/work_item/test_work_item_external.py and the new test). Removing src/flowgraph/item/external.py breaks that import; the Task cannot finish inside its named files. Unnamed importer also found by grep: src/flowgraph/tracker/port_pull.py:10 only."
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1630"

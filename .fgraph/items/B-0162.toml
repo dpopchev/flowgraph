@@ -9,3 +9,14 @@ observed = "Invariants 2 and 3 fail against Azure DevOps (runner opus-s0280, fgr
 expected = "Each Feature and work item has one counterpart of the mapped type, state and tags, in the area and the iteration the configuration names, a work item under the counterpart of its Feature.\nEach item keeps its id, and fgraph show ID prints its external name, as AB#123, which its file holds.\nA second run sends no write to the tracker and changes no file.\nA token that is missing or refused exits 2 naming where it is read, changes no item file, and its value is never printed nor written."
 steps = "These steps need a real Azure DevOps project and a token of Work Items scope, so they cannot run in an empty repository alone; ORG, PROJECT, AREA and TOKEN_FILE stand for them.\nexport GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.invalid\ngit init -q -b main . && fgraph init && fgraph config set development.enabled true\nfgraph add feature \"F\" --criterion c && fgraph add story \"S\" --parent F-0001 --realizes 1 --given g --when w --then t --complexity low && fgraph add task \"t\" --parent S-0001 --output o --check true\nfor k in name=azure-devops organization=ORG project=PROJECT area=AREA iteration=AREA type-feature=Epic type-story=Issue tag-story=story state-backlog=\"To Do\" state-in-progress=Doing state-completed=Done state-removed=Removed token-file=TOKEN_FILE; do fgraph config set tracker.${k%%=*} \"${k#*=}\"; done\nfgraph start F-0001\nfgraph tracker push\nfgraph show S-0001\nfgraph tracker push"
 seen_on = "fgraph 0.55.0 (main at 3894559c2)"
+
+[[knowledge]]
+kind = "finding"
+text = "Likely cause, not yet tested: fgraph tracker push run on main writes each external name through the store of main, which refuses the file of a started work item because its Tasks are written in its worktree; the refusal comes after the counterparts are created, so the names are lost and T-1549's keeping of names on a tracker failure does not cover it. The fakes of S-0280 pushed before any start, and the S-0281 run against Azure DevOps pushed before the start too, which is why neither met it. A fix also has to stop the push from creating before it knows each name can be written."
+noted = 2026-12-11 19:55:29+00:00
+mark = "open"
+about = [
+    "tracker",
+    "external-name",
+    "worktree",
+]

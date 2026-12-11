@@ -1,6 +1,12 @@
 id = "B-0161"
 state = "backlog"
-title = "No at the verify of S-0281: Cut the commands it takes to bring a counterpart in step after a move of its work item from one to none"
+title = "Cut the counterparts that keep the blocked tag after fgraph unblock from every one to none"
+about = [
+    "tracker",
+    "counterpart",
+    "blocked",
+]
+complexity = "low"
 created = 2026-12-11 19:54:50+00:00
 amends = "S-0281"
 

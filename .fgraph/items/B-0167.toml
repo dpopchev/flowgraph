@@ -24,3 +24,13 @@ description = "It changes src/flowgraph/development/git_command.py (_has_identit
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_last.py::test_a_push_refused_for_no_identity_creates_nothing_in_the_tracker"
 expected_output = "on the fake git refusing commits for no identity, fgraph tracker push exits 2 printing \"fgraph: error: git has no identity to commit with: set user.name and user.email\" and the fake tracker created nothing; a push with every row named makes no identity check; a push with an identity behaves as before"
 created = 2026-12-11 23:48:49+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Left out of B-0167 by the draft of haiku-b0167 (read in the code, not run): a push whose rows are all named but whose counterparts need a step still writes the tracker before a refused commit, and whether a step is due is known only after the read; fgraph tracker pull under resolution record puts counterparts back (put_back in src/flowgraph/command/tracker_pull.py) before its main commit, so a refused pull leaves the tracker reverted and exits 2, creating nothing and so not repeating as a push did. A step back or a put-back sent twice does no harm, so neither is filed now; for the close of F-0052. The moves send their step after the command's commit and are not affected."
+noted = 2026-12-11 23:48:50+00:00
+mark = "open"
+about = [
+    "tracker",
+    "counterpart",
+]

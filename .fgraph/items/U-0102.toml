@@ -18,6 +18,11 @@ progress = [
 ]
 filed_during = "S-0278"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-u0102 on main at d1ccae72 in a throwaway record: S-0001 and S-0002 added with --given G --when W --rule R1 --rule R2, the item file of S-0002 changed in the scratch record from rules = [ to invariants = [ and committed; fgraph show S-0001 and fgraph show S-0002 both exit 0 and print bucket backlog, given G, when W, rule 1 R1, rule 2 R2, Tasks (0); a diff of the two outputs differs only in the header line. Class CONFIRMS."
+on = 2026-12-11 07:37:29+00:00
+
 [criterion]
 given = "A record with a Story whose item file holds the key rules, and an item file written by hand that holds the key invariants in its place"
 when = "fgraph show of each is run"

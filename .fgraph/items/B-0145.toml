@@ -1,5 +1,5 @@
 id = "B-0145"
-state = "started"
+state = "completed"
 title = "Cut the live lines about a term that fgraph about TERM --through lists and fgraph about TERM OTHER --through leaves out from every unmarked one to none"
 description = "Seen by drafter haiku-q0011 on 2026-12-10 in a throwaway record; not reproduced by the coordinator. The read of several ids keeps the lines marked standing alone (src/flowgraph/about/several.py:100-103), while the read of one term (src/flowgraph/about/through.py, src/flowgraph/about/term.py, S-0266) keeps every live line. Which of the two is right, standing alone under Governed by (B-0115#2 rules that for a file) or every live line, is left to its draft; Q-0011 settles the direction of the walk, not this filter."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-10 16:11:18+00:00
 started = 2026-12-11 07:18:26+00:00
+completed = 2026-12-11 07:26:55+00:00
 agent = "haiku-b0145"
+commit = "7e51bfab"
 filed_during = "Q-0011"
 
 [criterion]

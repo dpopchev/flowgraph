@@ -1993,6 +1993,7 @@ fgraph config show
 # status.completed = 5
 # status.removed = 5
 # watch.buckets = "backlog, in-progress, completed, removed"
+# time.zone = none
 ```
 
 `none` is how a key that holds no value is listed: `parallel` without a
@@ -2017,6 +2018,11 @@ lists every line of every bucket and `--backlog` the whole Backlog.
 `in-progress`, `completed` and `removed`, in the order of the flow whatever the
 order written; left out it names the four, and `fgraph status` lists every
 bucket whatever it says.
+
+`time.zone` names the zone every time `fgraph` prints in text is shown in, an
+IANA name as `Europe/Sofia`; left out it is none, and every time is in UTC.
+`fgraph config set time.zone Europe/Sofia` sets it, and a name that is no zone
+exits 2 naming `time.zone`. Times stay stored in UTC.
 
 `development.mode` is where a work item is developed: `branch`, the default, or
 `trunk`, for a repository whose work tree is the live artifact. On the trunk a
@@ -2072,6 +2078,7 @@ fgraph config show
 # status.completed = 5
 # status.removed = 5
 # watch.buckets = "backlog, in-progress, completed, removed"
+# time.zone = none
 ```
 
 VALUE is a text, read by what its key takes and never guessed from the text,
@@ -2103,6 +2110,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `status.completed`     | a whole number of 1 or more, or `all`                      | `fgraph config set status.completed 10`           |
 | `status.removed`       | a whole number of 1 or more, or `all`                      | `fgraph config set status.removed 5`              |
 | `watch.buckets`        | the buckets to show, separated by commas                   | `fgraph config set watch.buckets "backlog, in-progress"` |
+| `time.zone`            | an IANA time zone name, as `Europe/Sofia`                  | `fgraph config set time.zone Europe/Sofia`        |
 
 The whole file is read back as a configuration before it replaces the one in
 the record. A key the configuration does not have, a value the key does not
@@ -4009,13 +4017,16 @@ fgraph watch --count 1
 ```
 
 The count is that of every work item, under a Feature or standing alone, a
-removed one not held; the time is the one the clock of the run gives, in UTC.
+removed one not held; the time is the one the clock of the run gives, in the zone `time.zone`
+names with its offset (`2026-01-02 01:30:00+02:00`), in UTC (`+00:00`) left out.
 `fgraph status` prints no such line and its JSON holds no such key.
 The `record:` line is cut to the width as any other line (S-0201).
 
-Every other time that fgraph prints in text is a day, and it is a
-day in UTC followed by UTC, as 2026-01-01 UTC: so it is in `show`,
-`knowledge`, `about` and `brief`. The times of the JSON hold +00:00 (S-0197).
+Every other time that fgraph prints in text is a day: with `time.zone` left
+out, the day in UTC followed by UTC, as 2026-01-01 UTC (S-0197); set, the day
+in the zone said by its abbreviation, as 2026-01-02 EET, and in summer
+2026-07-02 EEST (S-0277). So it is in `show`, `knowledge`, `about`, `brief`
+and `context`. The times of the JSON hold +00:00 whatever the zone.
 
 A frame shows the buckets `watch.buckets` names.
 

@@ -20,10 +20,12 @@ then = "Both are shown with the same Given, When and one line per text, and the 
 
 [[tasks]]
 id = "T-1500"
-state = "started"
+state = "completed"
 title = "Read the key invariants beside rules in the criterion table of an item file -> a Story file holding invariants read as its rules"
 description = "It changes src/flowgraph/held/criterion_file.py (the field of RulesFile read under both keys) and tests/held/test_rules_file.py (one test). No doc changes: docs/domain-model.md is S-0278's. The sample failed only the new test at the parent (1 failed, 5 passed), and the full suite passed after (8812). From the draft of sonnet-s0278."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/held/test_rules_file.py && uv run pytest -q -p no:cacheprovider tests/held tests/work_item && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "The criterion table of a Story or Upkeep stated in rules accepts the key invariants as well as rules (the field of RulesFile under AliasChoices(\"rules\", \"invariants\")); the key written stays rules; tests/held/test_rules_file.py holds a test that rewrites rules = [ to invariants = [ and reads back equal"
 created = 2026-12-11 07:24:47+00:00
 started = 2026-12-11 07:27:42+00:00
+completed = 2026-12-11 07:32:58+00:00
+commit = "67edf74b9ac008823bd92e4d210499cd617d6ed1"

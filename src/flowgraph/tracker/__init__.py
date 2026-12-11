@@ -12,15 +12,17 @@ from flowgraph.record.tracker import Tracker
 from flowgraph.status import rows_by_id
 from flowgraph.store.store import Store
 from flowgraph.tracker.plan import KINDS, PlanRow, plan_text
-from flowgraph.tracker.port import ExternalName, OpenTracker, TrackerError
+from flowgraph.tracker.port import ExternalName, OpenTracker, TokenRefusedError, TrackerError
 from flowgraph.tracker.push import (
     PushRow,
     ToCreate,
     named_under,
     names_held,
     to_create,
+    token_refused,
     tracker_access,
 )
+from flowgraph.tracker.token import read_token
 from flowgraph.work_item.external import named_work_item
 
 # The message of the commit of the names a push keeps.
@@ -106,17 +108,21 @@ def push_written(store: Store, tracker: Tracker, open_tracker: OpenTracker) -> P
     Feature, the name it holds or the one just given. An item that has a name is skipped. Each
     item created is saved with its external name; what the write says is a line per counterpart,
     its id and its name. A TrackerError of the tracker ends the push: the names got before it
-    are kept and the failure is given back with them. Raises ConfigError as the plan does
-    before the tracker is opened, so nothing is sent then.
+    are kept and the failure is given back with them, a refused token naming the key and the
+    file it was read from. The token is read from the file tracker.token-file names. Raises
+    ConfigError as the plan does, and TokenMissingError, before the tracker is opened, so
+    nothing is sent then.
     """
     rows = push_rows(store)
     creating = to_create(rows, tracker)
-    create = open_tracker(tracker_access(tracker))
+    create = open_tracker(tracker_access(tracker, read_token))
     names = names_held(rows)
     created: dict[str, ExternalName] = {}
     for each in creating:
         try:
             name = create(named_under(each, names))
+        except TokenRefusedError as refused:
+            return _pushed(created, token_refused(refused, tracker))
         except TrackerError as failure:
             return _pushed(created, failure)
         names[each.id] = created[each.id] = name

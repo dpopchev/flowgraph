@@ -5,7 +5,7 @@ gives a fake that keeps to the behaviour each alias lists.
 """
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from flowgraph.item.external import ExternalName
 from flowgraph.record.config import ConfigError
@@ -16,6 +16,7 @@ __all__ = [
     "CreateCounterpart",
     "ExternalName",
     "OpenTracker",
+    "TokenRefusedError",
     "TrackerAccess",
     "TrackerError",
 ]
@@ -38,20 +39,29 @@ class Counterpart:
 
 @dataclass(frozen=True)
 class TrackerAccess:
-    """What the tracker is opened with: the tracker the record names, and the organization and
-    the project of it the counterparts are in."""
+    """What the tracker is opened with: the tracker the record names, the organization and the
+    project of it the counterparts are in, and the token it is opened with.
+
+    The token is kept out of the repr and the equality of the access, so neither shows it.
+    """
 
     name: TrackerName
     organization: str
     project: str
+    token: str = field(default="", repr=False, compare=False)
 
 
 class TrackerError(ConfigError):
     """A call the tracker refused or that failed, said as a refusal of the push (exit 2)."""
 
 
+class TokenRefusedError(TrackerError):
+    """A token the tracker refused; its message never holds the token."""
+
+
 # Create the counterpart in its state, under its parent when it names one, and return the
-# external name the tracker gave it. Raises TrackerError when the tracker refuses or fails.
+# external name the tracker gave it. Raises TokenRefusedError when the tracker refuses the
+# token, TrackerError when it refuses or fails otherwise.
 CreateCounterpart = Callable[[Counterpart], ExternalName]
 
 # Open the tracker the access names: the callable that creates a counterpart in it. Raises

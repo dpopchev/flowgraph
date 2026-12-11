@@ -728,7 +728,7 @@ The tool add_task takes guard, true for a Task whose check is meant to pass on i
 A session closes and configures a record with no shell: release tags the head of main with its next
 version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the
 configuration and config_set sets one key, each called on main.
-config_set refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install and development.lint, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
+config_set refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint and tracker.token-file, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
 An agent reads and relates the terms of the record through the tools terms and relate: terms gives
 the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, or with remove takes that relation back, on main
 alone; a term itself is added with the tool add_term, and its meaning is changed in place with the tool amend, which takes means on a term as fgraph amend TERM --means does. It takes name on a term as fgraph amend TERM --name does: the name of a term is changed, everything about it following. The tool terms takes names, a list of text that is empty by default: with names it answers the JSON of only those terms, as fgraph terms --format json NAME... prints it, and a name that is no term is a tool error.
@@ -2037,6 +2037,7 @@ fgraph config show
 # tracker.iteration = none
 # tracker.organization = none
 # tracker.project = none
+# tracker.token-file = none
 ```
 
 `none` is how a key that holds no value is listed: `parallel` without a
@@ -2109,7 +2110,9 @@ refuses an unset one; the push does.
 
 `tracker.organization` and `tracker.project` name the organization of Azure
 DevOps and the project of it the counterparts are in; the plan does not read
-them.
+them. `tracker.token-file` names the file the token of the tracker is read
+from, `~` expanded; it is the developer's to set, so config_set of fgraph mcp
+refuses it, and the token is never printed nor kept in the record.
 
 `tracker.type-feature`, `-story`, `-bug`, `-spike` and `-upkeep` name the type
 the counterpart of an item of that kind takes in the tracker, as `Epic` for a
@@ -2151,8 +2154,10 @@ a work item added later is created under the name its Feature holds.
 It refuses as the plan refuses, before any call to the tracker: a kind with no
 type or a bucket with no state exits 2 naming its key, and nothing is sent;
 then so does the first of `tracker.organization`, `tracker.project`,
-`tracker.area` and `tracker.iteration` left unset, with no line printed. It
-takes the lock of the record; the plan does not.
+`tracker.area` and `tracker.iteration` left unset, with no line printed; then
+`tracker.token-file` unset, or naming a file missing or empty, exits 2 naming
+the key and the path. A token the tracker refuses exits 2 naming the key and
+the path too; no item file changes and no commit is made. It takes the lock of the record; the plan does not.
 
 `development.mode` is where a work item is developed: `branch`, the default, or
 `trunk`, for a repository whose work tree is the live artifact. On the trunk a
@@ -2228,6 +2233,7 @@ fgraph config show
 # tracker.iteration = none
 # tracker.organization = none
 # tracker.project = none
+# tracker.token-file = none
 ```
 
 VALUE is a text, read by what its key takes and never guessed from the text,
@@ -2279,6 +2285,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `tracker.iteration` | an iteration path of the tracker | `fgraph config set tracker.iteration "Sprint 1"` |
 | `tracker.organization` | an organization of Azure DevOps | `fgraph config set tracker.organization org` |
 | `tracker.project` | a project of that organization | `fgraph config set tracker.project Proj` |
+| `tracker.token-file` | a path of a file holding the token | `fgraph config set tracker.token-file ~/.azure-pat` |
 
 The whole file is read back as a configuration before it replaces the one in
 the record. A key the configuration does not have, a value the key does not

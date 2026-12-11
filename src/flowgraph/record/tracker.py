@@ -21,6 +21,7 @@ class Tracker:
     iteration: str | None
     organization: str | None = None
     project: str | None = None
+    token_file: str | None = None
 
 
 def make_tracker(table: TrackerTable) -> Tracker:
@@ -54,4 +55,5 @@ def make_tracker(table: TrackerTable) -> Tracker:
         iteration=table.iteration,
         organization=table.organization,
         project=table.project,
+        token_file=table.token_file,
     )

@@ -15,7 +15,7 @@ from tests.functional.command import Outcome, fgraph
 AT = datetime(2026, 1, 1, 12, tzinfo=UTC)
 
 # The tracker table of the record: every kind and bucket mapped, a tag for a Story alone, the
-# area, the iteration, the organization and the project set.
+# area, the iteration, the organization and the project set; recorded adds the token file.
 MAPPING = (
     "[tracker]\n"
     'name = "azure-devops"\n'
@@ -26,6 +26,9 @@ MAPPING = (
     'area = "Proj"\niteration = "Proj\\\\Sprint 1"\n'
     'organization = "org"\nproject = "Proj"\n'
 )
+
+# The token a test writes to its token file: a made-up value, never one of a tracker.
+TOKEN = "made-up-token-0123456789"
 
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 SETUP = (
@@ -72,13 +75,21 @@ def run(argv: list[str], cwd: Path, tracker: FakeTracker) -> Outcome:
     )
 
 
-def recorded(cwd: Path, mapping: str = MAPPING) -> FakeTracker:
+def token_line(cwd: Path, token: str = TOKEN) -> str:
+    """Write the token to a file in cwd: the line of the tracker table that names that file."""
+    (cwd / "token.txt").write_text(token + "\n", encoding="utf-8")
+    return f'"token-file" = "{cwd / "token.txt"}"\n'
+
+
+def recorded(cwd: Path, mapping: str = MAPPING, token: str | None = TOKEN) -> FakeTracker:
     """A record in cwd with a Feature, a started Story and a removed Bug, the mapping set.
 
-    Returns the fake tracker the record is run with; it has created nothing yet.
+    The token is written to a file in cwd that the mapping names, unless it is none. Returns the
+    fake tracker the record is run with; it has created nothing yet.
     """
     tracker = FakeTracker()
     for argv in SETUP:
         run(argv, cwd, tracker)
-    (cwd / ".fgraph" / "config.toml").write_text(mapping, encoding="utf-8")
+    named = "" if token is None else token_line(cwd, token)
+    (cwd / ".fgraph" / "config.toml").write_text(mapping + named, encoding="utf-8")
     return tracker

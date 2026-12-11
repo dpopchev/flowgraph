@@ -5,8 +5,9 @@ configuration, and says what each counterpart is created with. It refuses as the
 before anything is sent, and makes no call itself.
 """
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, replace
+from pathlib import Path
 
 from flowgraph.record.config import ConfigError
 from flowgraph.record.config_key import (
@@ -15,10 +16,14 @@ from flowgraph.record.config_key import (
     TRACKER_NAME,
     TRACKER_ORGANIZATION,
     TRACKER_PROJECT,
+    TRACKER_TOKEN_FILE,
 )
 from flowgraph.record.tracker import Tracker
 from flowgraph.tracker.plan import PlanRow, plan_text
-from flowgraph.tracker.port import Counterpart, ExternalName, TrackerAccess
+from flowgraph.tracker.port import Counterpart, ExternalName, TokenRefusedError, TrackerAccess
+
+# Read the token the file holds; raises TrackerError naming the file when it holds none.
+ReadToken = Callable[[Path], str]
 
 
 @dataclass(frozen=True)
@@ -78,16 +83,24 @@ def place_of(tracker: Tracker) -> Place:
     )
 
 
-def tracker_access(tracker: Tracker) -> TrackerAccess:
-    """What the tracker of the record is opened with.
+def tracker_access(tracker: Tracker, read_token: ReadToken) -> TrackerAccess:
+    """What the tracker of the record is opened with, its token read through read_token.
 
-    Raises ConfigError naming the key to set when the record names no tracker, or as place_of
-    does.
+    Raises ConfigError naming the key to set when the record names no tracker, as place_of
+    does, or naming tracker.token-file when it is unset; read_token raises for its file.
     """
     if tracker.name is None:
         raise ConfigError(f"no tracker is set: set {TRACKER_NAME} with fgraph config set")
     place = place_of(tracker)
-    return TrackerAccess(tracker.name, place.organization, place.project)
+    path = Path(_set(tracker.token_file, TRACKER_TOKEN_FILE))
+    return TrackerAccess(tracker.name, place.organization, place.project, read_token(path))
+
+
+def token_refused(refused: TokenRefusedError, tracker: Tracker) -> TokenRefusedError:
+    """The refusal of the token, naming the key and the file it was read from."""
+    return TokenRefusedError(
+        f"the token read from {tracker.token_file} ({TRACKER_TOKEN_FILE}) is refused: {refused}"
+    )
 
 
 def names_held(rows: Iterable[PushRow]) -> dict[str, ExternalName]:

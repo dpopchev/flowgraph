@@ -24,3 +24,12 @@ description = "It changes src/flowgraph/item/amend.py (ONLY_A_TASK, near line 14
 check = "bash -c 'grep -q \"its check, its guard and its description\" src/flowgraph/item/amend.py && uv run pytest -q -p no:cacheprovider tests/item/test_amend_task_item.py tests/functional/test_amend_task.py tests/functional/test_amend_work_item.py && uv run ruff check src tests && uv run ruff format --check src tests'"
 expected_output = "the refusal reads \"a Task is amended by its title, its output, its check, its guard and its description\"; the tests that pin it read the same text"
 created = 2026-12-11 13:21:03+00:00
+
+[[tasks]]
+id = "T-1535"
+state = "backlog"
+title = "Word the Task refusal quoted in docs/domain-model.md -> it lists guard among the parts a Task is amended by"
+description = "It changes docs/domain-model.md alone, the quote near lines 791-792, rewrapped by hand. No test reads it. From the draft of haiku-b0158: the check exited 1 on main and 0 after the edit."
+check = "bash -c 'grep -q \"its check, its guard and its description\" docs/domain-model.md'"
+expected_output = "docs/domain-model.md, at its quote of the refusal near lines 791-792, reads \"its title, its output, its check, its guard and its description\""
+created = 2026-12-11 13:21:04+00:00

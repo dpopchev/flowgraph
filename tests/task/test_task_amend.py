@@ -142,3 +142,8 @@ def test_an_output_or_a_check_given_to_a_started_or_blocked_task_is_refused(
 ) -> None:
     with pytest.raises((StartedAlreadyError, BlockedError), match=BACKLOG_ALONE):
         amended(task, amendment)
+
+
+def test_a_guard_given_to_a_task_in_backlog_makes_its_check_a_guard() -> None:
+    task = make_task(ID, "a task", "an output", "", CREATED, "make test")
+    assert amended(task, TaskAmendment(guard=True)).check == Guard("make test")

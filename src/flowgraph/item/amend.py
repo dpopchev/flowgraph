@@ -14,7 +14,7 @@ from flowgraph.work_item import Amendment, NoSuchPartError, work_item_id_text
 ONLY_A_TASK = "a Task is amended by its title, its output, its check and its description"
 
 # The parts of an amend that are a Task's.
-TASK_PARTS = ("title", "description", "output", "check")
+TASK_PARTS = ("title", "description", "output", "check", "guard")
 
 
 def _of_task(named: str, parts: Amendment, criteria: Sequence[str] | None) -> TaskAmendment:
@@ -30,7 +30,7 @@ def _of_task(named: str, parts: Amendment, criteria: Sequence[str] | None) -> Ta
     ]
     if foreign:
         raise NoSuchPartError(f"{named} has no {', '.join(foreign)}: {ONLY_A_TASK}")
-    return TaskAmendment(parts.title, parts.output, parts.check, parts.description)
+    return TaskAmendment(parts.title, parts.output, parts.check, parts.description, parts.guard)
 
 
 def amend_task_item(

@@ -52,6 +52,7 @@ class Amendment:
 
     title: str | None = None
     description: str | None = None
+    guard: bool | None = None
     given: str | None = None
     when: str | None = None
     then: str | None = None
@@ -84,7 +85,7 @@ CheckRealizes = Callable[[Parent, Realizes], None]
 
 
 # The parts of an amendment that only a Task states.
-TASK_PARTS = ("output", "check")
+TASK_PARTS = ("output", "check", "guard")
 
 
 class NoPartError(ValueError):

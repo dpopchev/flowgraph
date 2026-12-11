@@ -12,6 +12,7 @@ BESIDE_MEANS = (
     "description",
     "output",
     "check",
+    "guard",
     "complexity",
     "criterion",
     "given",
@@ -57,6 +58,13 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
         "--check",
         metavar="COMMAND",
         help="the command that checks it, of a Task; refused with the development off",
+    )
+    amend.add_argument(
+        "--guard",
+        action="store_const",
+        const=True,
+        default=None,
+        help="the check is meant to pass on its first run, of a Task in Backlog",
     )
     amend.add_argument("--complexity", metavar="WORD", help="low, medium or high, in Backlog alone")
     amend.add_argument(

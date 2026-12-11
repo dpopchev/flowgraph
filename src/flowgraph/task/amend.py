@@ -32,6 +32,7 @@ class TaskAmendment:
     expected_output: str | None = None
     check: str | None = None
     description: str | None = None
+    guard: bool | None = None
 
 
 def _given[T](part: T | None, was: T) -> T:
@@ -47,7 +48,7 @@ def _description(amendment: TaskAmendment, was: str) -> str:
 
 def _backlog_alone(amendment: TaskAmendment) -> bool:
     """True when the amendment names a part that only a Task in Backlog takes."""
-    parts = (amendment.title, amendment.expected_output, amendment.check)
+    parts = (amendment.title, amendment.expected_output, amendment.check, amendment.guard)
     return any(part is not None for part in parts)
 
 
@@ -69,7 +70,7 @@ def amended(task: TaskState, amendment: TaskAmendment) -> Task | StartedTask | B
                 _description(amendment, task.description),
                 task.created,
                 _given(amendment.check, check_command(task.check)),
-                is_guard(task.check),
+                is_guard(task.check) if amendment.guard is None else amendment.guard,
             )
         case StartedTask():
             if _backlog_alone(amendment):

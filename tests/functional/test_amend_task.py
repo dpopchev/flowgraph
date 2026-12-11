@@ -37,7 +37,7 @@ SHOW = ["show", "S-0001"]
 AMEND_FIRST = ["amend", "T-0001", "--title", "a new title"]
 ALONE = "its title, its output and its check are amended in Backlog alone"
 AMEND_SECOND = ["amend", "T-0002", "--title", "a new title"]
-ONLY_A_TASK = "a Task is amended by its title, its output, its check and its description"
+ONLY_A_TASK = "a Task is amended by its title, its output, its check, its guard and its description"
 ON = "[development]\nenabled = true\n"
 WITH_CHECKS = [
     ADD_STORY,

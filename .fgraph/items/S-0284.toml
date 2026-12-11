@@ -40,13 +40,15 @@ commit = "65c80489aed0ea13e91159d8dcdda0081267f778"
 
 [[tasks]]
 id = "T-1593"
-state = "started"
+state = "completed"
 title = "Add the pure drift of the counterparts -> one line per difference and the new items"
 description = "It changes src/flowgraph/tracker/drift.py (new) and tests/tracker/test_drift.py (new: title, description and state each differ; a tracker value equal to the last written is no drift; a counterpart with no title kept is compared with the record; a new item; nothing changed). From the draft of sonnet-s0284: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_drift.py"
 expected_output = "src/flowgraph/tracker/drift.py holds Drift(id, name, field, record, tracker, by, at), New(name, title), drifts_of(rows, last, seen, tracker) and drift_text: the title, the description (compared as plain text, tags stripped, entities unescaped, white space collapsed) and the state (mapped through tracker states) are a drift only when the tracker value differs from the record and from the value last written; a Seen no item names is new; one tab-separated line per drift (id, external name, field, record, tracker, by, at), \"NAME  new  TITLE\" for a new one, \"the record and the tracker are in step\" with none; time in the time.zone of the record"
 created = 2026-12-11 21:05:05+00:00
 started = 2026-12-11 21:07:23+00:00
+completed = 2026-12-11 21:09:39+00:00
+commit = "28d3a02c55af9e587c5c2c514871090bcbb4ec04"
 
 [[tasks]]
 id = "T-1594"

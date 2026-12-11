@@ -1,5 +1,5 @@
 id = "B-0166"
-state = "started"
+state = "completed"
 title = "Cut the last-written files fgraph tracker push leaves modified after a push that failed at its commit from every one to none"
 description = "From the draft of haiku-b0165 on 2026-12-12, the same shape as B-0165 in the push. A push that fails at its first create keeps no names (S-0280), so the write that matters is one after counterparts were created. Its first Task reproduces it with the fake git refusing its commits; if it does not reproduce, it is removed with that run as its reason."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-11 22:43:42+00:00
 started = 2026-12-11 23:11:17+00:00
+completed = 2026-12-11 23:18:50+00:00
 agent = "haiku-b0166"
+commit = "d916119c4"
 depends_on = [
     "B-0165",
 ]

@@ -17,8 +17,18 @@ depends_on = [
 [criterion]
 given = "a started work item with every Task completed, development.merge = pull-request, development.approver = agent, and the tracker set"
 when = "fgraph land ID"
-rules = [
+invariants = [
     "One run opens the pull request, approves it as the owner of the token, completes it, and completes the work item at the merge commit.",
     "Where a policy of the repository refuses the approval or the completion, the run says which, leaves the pull request open and waits for the merge as S-0282 does.",
     "A gate that fails approves nothing and leaves the pull request open.",
+]
+
+[[knowledge]]
+kind = "decision"
+text = "Under development.approver = agent with a tracker set and merge pull-request, a rerun of fgraph land on a pull request still open runs the gate, approves it as the owner of the token and completes it again, so a refused vote or a completion not yet merged never leaves the landing waiting for good. S-0283 is worked as five Tasks from the draft of sonnet-s0283 on 3df64b452: the open, approve, complete and land in one run; the Azure DevOps calls (connectionData for the identity, the vote of 10, the completion with no merge strategy so the repository default decides); a policy refusal named and waited on with exit 0; the rerun under agent; a guard that a failing gate opens and approves nothing. This overrides board 1's line that the agent never votes on its own pull request, on the word of the developer of 2026-12-11. Not taken: a rerun under agent that only waits. Decided by the developer on 2026-12-11 (retry)."
+noted = 2026-12-11 19:25:03+00:00
+about = [
+    "landing",
+    "pull-request",
+    "tracker",
 ]

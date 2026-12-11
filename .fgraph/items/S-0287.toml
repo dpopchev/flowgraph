@@ -64,6 +64,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_new_lines.py"
 expected_output = "kind_of(type, tags, tracker), add_line(kind, new) and new_text(found, tracker) of src/flowgraph/tracker/new_lines.py; New of src/flowgraph/tracker/drift.py also holds type, tags and description, filled by drifts_of; the test covers a type of one kind, a type shared by four kinds told apart by its tag, the Story fallback (no tag, two tags), an unmapped type, the add line of each of the five kinds with TODO parts, a title with a quote or a dash, and an HTML description"
 created = 2026-12-11 23:19:49+00:00
 
+[[tasks]]
+id = "T-1637"
+state = "backlog"
+title = "Print the new counterparts in fgraph tracker pull -> one line each with its add line, under every resolution and with ids"
+description = "It changes src/flowgraph/tracker/pull.py (pull_text gains the listed lines), src/flowgraph/tracker/new_lines.py (the removed state left out), src/flowgraph/command/tracker_pull.py (pull_said: the import, listed = new_text(...), the two pull_text calls), src/flowgraph/parser/tracker.py (the pull help: each item tagged tracker.tag-new that no item names, with its add line, nothing written), tests/tracker/test_pull_new.py (new), tests/parser/test_help.py (only if it pins the pull help), docs/reference.md (the pull paragraph, which now says a new item is left to fgraph tracker drift, and a paragraph on the line, the kind rule and the tag rule), docs/domain-model.md (the pull bullets) and README.md (the pull row). From the draft of sonnet-s0287: the check exited 4 on main."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_new.py"
+expected_output = "fgraph tracker pull with a counterpart tagged fgraph, no item naming it, type Issue and tag story prints \"AB#9	new	Made by hand	fgraph add story --given TODO --when TODO --then TODO --description 'what it is' --external-name 'AB#9' -- 'Made by hand'\" after the other lines, the same under ask, tracker and record and with ids; an item the record names, an untagged one and one in tracker.state-removed are not listed; nothing is written nor committed when only new items exist; in step prints only when nothing is listed; a tracker not reached exits 2"
+created = 2026-12-11 23:19:50+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "For the draft of S-0287, from lane sonnet-q0013 on 2026-12-11: (1) the kind read back from a type is ambiguous where two kinds share one (Story and Upkeep as Issue under Q-0014#3): settle it by the kind tag (tracker.tag-KIND), else print a Story line; (2) fgraph add takes no --external-name today (src/flowgraph/parser/add.py, src/flowgraph/mcp/adds.py), and without it the next push creates the counterpart again (src/flowgraph/tracker/push.py creates one for every item with no external name); (3) the Azure DevOps adapter reads no description; (4) whether the Basic GF Issue has an acceptance-criteria field is not confirmed and needs one look at an Issue."

@@ -13,3 +13,12 @@ observed = "On a record whose completed work items since the last v* tag are Bug
 expected = "The release names the computed version, the bump, and the ids and kinds of the items that raise it, before any tag is made, and tags only once the bump is confirmed or given as --patch or --minor; --version keeps working as the full override."
 steps = "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.invalid\nfgraph seed d --landed 1\ncd d\ngit tag v0.1.0\nfgraph add bug \"b\" --observed o --expected e --steps s --seen-on v --complexity low\nfgraph add task \"t\" --parent B-0001 --output o --check \"test -f done\"\nfgraph start B-0001\n(in the worktree of B-0001) touch done; fgraph start T-0001; fgraph commit T-0001 --message \"fix: b (B-0001, T-0001)\"; fgraph complete T-0001 --commit HEAD\nfgraph land B-0001 --message \"fix: b (B-0001)\"\nfgraph verify B-0001 --yes ran\nfgraph release"
 seen_on = "fgraph 0.54.0, in the record of myclaude"
+
+[[knowledge]]
+kind = "finding"
+text = "The form of the choice of bump is open, for the developer when B-0160 is ordered: (a) fgraph release prints the computed version and stops, and a second call with --patch, --minor or --yes tags it; (b) --patch and --minor taken up front, no flag keeping today's computation; (c) a field on a Bug saying whether it changed a behavior, a Bug raising a minor only when it did. Also open: whether a Bug raises a minor at all in a repository of text. The proposed term bump (which part of the version a release raises) waits on a Spike or the developer's word. From the inbox note of the myclaude session, 2026-12-11."
+noted = 2026-12-11 15:29:29+00:00
+mark = "open"
+about = [
+    "release",
+]

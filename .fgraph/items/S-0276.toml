@@ -34,3 +34,12 @@ description = "It changes src/flowgraph/mcp/adds.py (SpikeArguments gains option
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/adds/test_add_tools.py tests/mcp/tools/test_listed_size.py && uv run pytest -q -p no:cacheprovider tests/mcp && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "add_spike called with option [\"A\",\"B\"] and measure [\"M\"] builds the argv add spike --option=A --option=B --measure=M -- TITLE, its hypothesis optional; tests/mcp/adds/test_add_tools.py holds that case; the compact tools array stays at or under 18697"
 created = 2026-12-11 07:57:25+00:00
+
+[[tasks]]
+id = "T-1509"
+state = "backlog"
+title = "Add option and measure to the tool amend of fgraph mcp -> a Spike is stated as options through fgraph mcp"
+description = "It changes src/flowgraph/mcp/planning.py (AmendArguments gains option and measure after hypothesis, no descriptions), tests/mcp/planning/test_amend_spike_options.py (new: the argv and one run through the CLI) and docs/reference.md (the paragraph near line 721 on what the tool amend takes). After the first Task. The array was 18661 in the sample with both tools; S-0278 later adds about 33. The first command exits 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/planning/test_amend_spike_options.py tests/mcp/tools/test_listed_size.py && uv run pytest -q -p no:cacheprovider tests/mcp && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
+expected_output = "amend called with option [\"A\",\"B\"] and measure [\"M\"] builds the argv amend ID --option=A --option=B --measure=M, and a run of it on a Spike of yes or no in Backlog states it as options; tests/mcp/planning/test_amend_spike_options.py holds both cases; the compact tools array stays at or under 18697"
+created = 2026-12-11 07:57:27+00:00

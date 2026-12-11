@@ -10,8 +10,8 @@ OUT = "added T-0007 to S-0250\n"
 LINE = (
     "fgraph: warning: T-0007 cannot show red at fgraph complete: its description names only files "
     "under development.test_paths, and the red proof takes every file under development.test_paths "
-    "from the commit given; if its check is meant to pass on its first run, remove T-0007 and "
-    "add it again with fgraph add task --guard\n"
+    "from the commit given; if its check is meant to pass on its first run, make it a guard with "
+    "fgraph amend T-0007 --guard\n"
 )
 TESTS = ("tests/",)
 NONE = "an output with no path"

@@ -32,10 +32,12 @@ commit = "6643aff7e2ac579b451e444e09815646d2cdb156"
 
 [[tasks]]
 id = "T-1474"
-state = "started"
+state = "completed"
 title = "Widen the answer of the tool land of fgraph mcp -> any word passed on as --answer for fgraph land to check"
 description = "It changes src/flowgraph/mcp/closing.py (answer: str | None = None, no description: with one the array reached 18714 over its ceiling 18697; without it the yes and no enum goes and the array shrinks) and tests/mcp/closing/test_closing_tools.py (one new test). Worked after the first Task. The first command exits 5 on main (no test so named)."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/closing/test_closing_tools.py -k word && uv run pytest -q -p no:cacheprovider tests/mcp && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright'"
 expected_output = "The answer of LandArguments in src/flowgraph/mcp/closing.py is a str or none, with no Field description; tests/mcp/closing/test_closing_tools.py holds a test, its name holding word, that a land given a word other than yes or no runs fgraph land with it as --answer; the compact tools array stays within its ceiling"
 created = 2026-12-11 04:39:23+00:00
 started = 2026-12-11 04:54:01+00:00
+completed = 2026-12-11 05:03:47+00:00
+commit = "6c29d7a9f49c884e051f3c17a98d2d5ebe8f80ef"

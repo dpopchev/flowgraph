@@ -1,6 +1,6 @@
 id = "U-0098"
 state = "backlog"
-title = "Cut the characters of the tools fgraph mcp lists by the additionalProperties key of every schema, an unknown argument still refused"
+title = "Cut the characters of the compact tools array fgraph mcp lists from 18692 to 17735 by the false additionalProperties key of every schema, an unknown argument still refused"
 description = "Filed on the word of the developer of 2026-12-11 (both), so S-0258 can add the rules and cases arguments (+505 characters) under the ceiling 18697 of tests/mcp/tools/test_listed_size.py, never raised, without trimming guidance text. From the draft of haiku-s0258 at 9f8e11ab: the array is 18692; the key is on all 33 tools, 957 characters. A step: the refusal of an unknown argument is the behavior that holds; if the server refuses it only through the listed schema, the Upkeep keeps the refusal in the server first. Its Tasks are drafted by the drafter."
 parent = "F-0049"
 about = [

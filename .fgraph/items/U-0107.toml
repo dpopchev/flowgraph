@@ -21,6 +21,11 @@ depends_on = [
 ]
 filed_during = "S-0280"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on main at 6154494e2 (U-0107 landed at ec61b2016), fgraph installed from it: src/flowgraph/item/external.py is gone; flowgraph.tracker.port.ExternalName is flowgraph.work_item.external_name.ExternalName (True); the external_name of WorkItem is typed flowgraph.work_item.external_name.ExternalName | None; tests/test_subpackage_imports.py and tests/tracker/test_push_names.py: 7 passed. The push and show of an external name are held by the tracker tests, green in the gate (make check 9534 passed at the landing); no Azure DevOps run, the step changing no text a push sends or a show prints."
+on = 2026-12-11 23:32:34+00:00
+
 [criterion]
 given = "ExternalName, make_external_name and ExternalNameError in src/flowgraph/item/external.py, re-exported by src/flowgraph/tracker/port.py, and the states of a work item and of a Feature holding external_name as str | None"
 when = "fgraph tracker push, then fgraph show ID of an item it named"

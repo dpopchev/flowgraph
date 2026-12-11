@@ -23,13 +23,15 @@ seen_on = "fgraph 0.51.0"
 
 [[tasks]]
 id = "T-1516"
-state = "started"
+state = "completed"
 title = "Add the Spike fields to the tool complete of fgraph mcp -> its schema takes decision, answer, about and governs"
 description = "It changes src/flowgraph/mcp/moves.py (CompleteArguments: decision, answer, about and governs, as fgraph complete --help prints them, no description). The compact tools array grows, so tests/mcp/tools/test_listed_size.py::test_the_compact_tools_array_is_within_its_ceiling fails until the guard Task raises CEILING, per B-0154#2. No doc shows the schema of complete. From the draft of haiku-b0152 at d409786f0: the check exited 1 on main and 0 with the sample edit; suite 1 failed (that size test), 8876 passed. Restored to this draft on the word of the developer of 2026-12-11 (mine, continue), after another session rewrote it to cut descriptions under the old ceiling."
 check = "uv run python -c 'import sys; from flowgraph.mcp.moves import MOVE_TOOLS; from flowgraph.mcp.tools import tool_listed; complete = next(t for t in MOVE_TOOLS if t.name == \"complete\"); props = tool_listed(complete)[\"inputSchema\"][\"properties\"]; sys.exit(0 if {\"decision\", \"answer\", \"about\", \"governs\"} <= set(props) else 1)'"
 expected_output = "the tools/list schema of complete has properties decision, answer, about and governs beside directory, id and commit"
 created = 2026-12-11 11:42:36+00:00
 started = 2026-12-11 12:30:31+00:00
+completed = 2026-12-11 12:30:53+00:00
+commit = "d6017657b1f8c839c2d354287a6ab507005c2328"
 
 [[tasks]]
 id = "T-1517"

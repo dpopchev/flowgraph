@@ -11,7 +11,7 @@ about = [
 complexity = "low"
 created = 2026-12-11 11:25:51+00:00
 started = 2026-12-11 12:13:30+00:00
-agent = "haiku-b0154"
+agent = "sonnet-b0154"
 
 [criterion]
 observed = "In the schema of the tool add_spike of fgraph mcp the description of the tool reads \"Add a Spike with its hypothesis, on main\" and that of hypothesis \"a yes/no question\", while the tool takes option and measure, which hold no description, and requires neither hypothesis."

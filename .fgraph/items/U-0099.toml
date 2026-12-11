@@ -14,3 +14,12 @@ filed_during = "S-0274"
 given = "A record whose item file of a completed Spike holds a verified table, once for a Spike of yes or no and once for a Spike of options"
 when = "fgraph show of each Spike is run"
 then = "Each file is refused, exit 2, with the same kind of line naming the file and its closing, before and after the change"
+
+[[tasks]]
+id = "T-1506"
+state = "backlog"
+title = "Refuse the verified table of a completed Spike of options on read as that of a Spike of yes or no is -> the file is refused naming the file and its closing"
+description = "It changes src/flowgraph/work_item/primitives.py (Chosen imported from flowgraph.criterion; the test near line 151 of _verified becomes isinstance(done.criterion, Answer | Chosen); 236 lines) and tests/work_item/test_options_spike_closing.py (new, edge marker: writes a completed Spike of options with write_work_item, appends the verified table as tests/work_item/test_work_item_verify.py does, asserts read_work_item raises WorkItemFileError with the whole line, file PR-0001.toml). Today the Chosen passes the test and verified_work_item of src/flowgraph/work_item/moves.py raises NotVerifiableError \"... is a Spike: fgraph verify takes a completed Story, Bug or Upkeep\". No doc shows the line. From the draft of haiku-u0099: the new test failed at the parent (1 failed), the suite passed after (8823). The first command exits 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/work_item/test_options_spike_closing.py && uv run pytest -q -p no:cacheprovider tests/work_item && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
+expected_output = "A file of a completed Spike of options holding a verified table is refused on read with the WorkItemFileError \"FILE holds no KIND: a Spike holds no answer of a closing: fgraph verify takes none\", the same line as a Spike of yes or no; tests/work_item/test_options_spike_closing.py holds that case, matching the whole line"
+created = 2026-12-11 07:42:51+00:00

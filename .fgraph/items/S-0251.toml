@@ -133,3 +133,14 @@ about = [
 supersedes = [
     "S-0251#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The proposed term rule is settled by Q-0012 (answer no): the term is invariant, part-of criterion, and the rename of the Then stated in rules is filed as a Story."
+noted = 2026-12-11 07:04:37+00:00
+about = [
+    "criterion",
+]
+supersedes = [
+    "S-0251#2",
+]

@@ -32,13 +32,14 @@ invariants = [
 
 [[tasks]]
 id = "T-1633"
-state = "started"
+state = "removed"
 title = "Move the add of a work item out of src/flowgraph/parser/command.py -> src/flowgraph/parser/added.py holds item_added, the add unchanged"
 description = "It changes src/flowgraph/parser/command.py (at 249 of 250 lines) and src/flowgraph/parser/added.py (new). A refactoring under green that makes room for T2 and T3. From the draft of sonnet-s0287: the sample left command.py at 218 lines; the check exits 1 on main. If tests/functional/test_add.py does not exist, the lane names the add tests it ran and keeps the check's file test."
 check = "bash -c 'test -f src/flowgraph/parser/added.py && test \"$(wc -l < src/flowgraph/parser/command.py)\" -le 225 && uv run pytest -q -p no:cacheprovider tests/functional/test_add.py'"
 expected_output = "item_added(args, store, now) of src/flowgraph/parser/added.py holds the body of case \"add\" for the four work item kinds; command.py calls it and drops the imports only the add used; the add behaves as before"
 created = 2026-12-11 23:19:45+00:00
-started = 2026-12-11 23:43:29+00:00
+removed = 2026-12-11 23:44:43+00:00
+reason = "Its check named tests/functional/test_add.py, which does not exist (a coordinator's mistake in writing it), so it could never pass; a started Task's check cannot be amended, so it is re-added with the add tests that exist. Removed by the coordinator on 2026-12-12 under F-0052#3, on the block of lane sonnet-s0287; its work, uncommitted in the worktree, is kept for the new Task."
 
 [[tasks]]
 id = "T-1634"

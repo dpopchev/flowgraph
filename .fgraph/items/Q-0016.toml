@@ -1,5 +1,5 @@
 id = "Q-0016"
-state = "started"
+state = "completed"
 title = "Decide whether a pull-request landing with no tracker, run again after the host merged, is refused when main also took commits outside the record"
 description = "Raised by lane opus-s0282, ASSUMED and not run: the tracker path of S-0282 skips that check once the pull request is answered completed, the path with no tracker does not. Smallest check: in a copy of tests/functional/test_land_pull_request.py, add a commit on origin main changing a file outside .fgraph before merge_on_origin, pull, and run fgraph land again. Seen on fgraph 0.55.0 at 1d1d59dab.\nfalsified by: the landing completes at the merge commit.\nbudget: one test run, 30 minutes."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-11 18:21:30+00:00
 started = 2026-12-11 21:17:29+00:00
+completed = 2026-12-11 21:25:36+00:00
 agent = "sonnet-q0016"
+commit = "d77d3b922"
 depends_on = [
     "S-0282",
 ]
@@ -17,6 +19,8 @@ filed_during = "S-0282"
 
 [criterion]
 hypothesis = "Does fgraph land under development.merge pull-request with no tracker set, run again after the host merged the pull request, refuse through check_holds_main of src/flowgraph/development/land_behind.py when main also took a commit outside .fgraph after the branch was cut?"
+decision = "Yes: fgraph land under development.merge pull-request with no tracker, run again after the host merged, is refused by check_holds_main (\"its branch lacks what main changed since outside the record: run fgraph sync\") when main also took a commit outside .fgraph after the branch was cut; with no tracker merged_at returns None, so the check runs before merged_by sees the merge. Seen by lane sonnet-q0016 on 2026-12-11 on the fake git of tests/functional/fake_git.py, not on real git; filed as a Bug with its test case."
+answer = "yes"
 
 [[tasks]]
 id = "T-1579"
@@ -29,6 +33,12 @@ created = 2026-12-11 18:21:40+00:00
 started = 2026-12-11 21:18:09+00:00
 completed = 2026-12-11 21:18:30+00:00
 commit = "30bd58d4a"
+
+[[knowledge]]
+kind = "decision"
+text = "Yes: fgraph land under development.merge pull-request with no tracker, run again after the host merged, is refused by check_holds_main (\"its branch lacks what main changed since outside the record: run fgraph sync\") when main also took a commit outside .fgraph after the branch was cut; with no tracker merged_at returns None, so the check runs before merged_by sees the merge. Seen by lane sonnet-q0016 on 2026-12-11 on the fake git of tests/functional/fake_git.py, not on real git; filed as a Bug with its test case. (answer yes)"
+noted = 2026-12-11 21:25:36+00:00
+mark = "standing"
 
 [[progress]]
 text = "Proposed answer: yes. A pull-request landing with no tracker, run again after the host merged, is refused by check_holds_main when main also took a commit outside .fgraph after the branch was cut, though the pull request is merged (prediction confirmed, not falsified). Test as run: a copy of tests/functional/test_land_pull_request.py, outside the repository, with one case added: fgraph land (pushes the branch), a commit adding other.txt on origin main, pull, merge_on_origin(BRANCH), pull, fgraph land again; run with PYTHONPATH=<worktree> uv run pytest --rootdir=<worktree> -c pyproject.toml <copy> -k q0016 -s: 15 passed; the case printed Outcome(status=2, out='', err='... fgraph: error: S-0001 cannot land: its branch lacks what main changed since outside the record: run fgraph sync in <worktree> first'), no landed line. Cause read in src/flowgraph/command/land.py: with no tracker pull is None, so merged_at returns None and check_holds_main runs before merged_by recognises the merge. Seen on the fake of git (tests/functional/fake_git.py), not on real git. Bug steps from an empty repository: init a repo with an origin, .fgraph and [development] enabled = true, merge = \"pull-request\"; add and start a Story with a Task, complete the Task on its worktree branch; fgraph land S-nnnn (pushes); on the origin commit a change to a file outside .fgraph on main, merge the branch into main with a merge commit, pull main in the checkout; fgraph land S-nnnn. Observed: exit 2 and the sync refusal line; expected: exit 0 and landed S-nnnn at the merge commit. Test case to add: tests/functional/test_land_pull_request.py::TestALandingRunAgainOnceThePullRequestIsMerged::test_land_completes_when_main_also_took_a_file_outside_the_record."

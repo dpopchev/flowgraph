@@ -45,3 +45,15 @@ noted = 2026-12-11 14:08:01+00:00
 about = [
     "tracker",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Answered by the developer on 2026-12-11: a test organization of Azure DevOps exists that the criterion runs may write to, and its personal access token is a file outside this repository (mode 600; its path is kept in the session's memory, never in the record), so the token is read from a file a configuration key names. Still open: the names of the organization and the project for the criterion runs of S-0280 on. Still assumed and not asked: the area and the iteration are one value each for the whole record (tracker.area, tracker.iteration), never per item."
+noted = 2026-12-11 15:02:20+00:00
+mark = "open"
+about = [
+    "tracker",
+]
+supersedes = [
+    "F-0051#2",
+]

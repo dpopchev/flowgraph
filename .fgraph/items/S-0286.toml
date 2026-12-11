@@ -26,6 +26,15 @@ invariants = [
     "The counterpart moved to its completed state is listed as a drift the record cannot take, then put back or kept by its resolution, and its item is unchanged.",
 ]
 
+[[tasks]]
+id = "T-1624"
+state = "backlog"
+title = "Keep the blocked flag in .fgraph/tracker-last.toml -> a push writes blocked = \"yes\" or \"no\" beside the state of each counterpart it steps"
+description = "It changes src/flowgraph/tracker/last.py (flag(blocked), docstring and the Last comment), src/flowgraph/tracker/__init__.py (push_written keeps blocked beside the state), tests/tracker/test_push_last.py (the expected dict gains blocked; the new test), tests/tracker/test_pull_command.py (two expected fragments gain blocked = \"no\"), docs/reference.md (the paragraph on what the push keeps) and docs/domain-model.md (the bullet on .fgraph/tracker-last.toml). Keep B-0165's restore around the main commit. From the draft of opus-s0286: the check exited 4 on main; under the sample three tests failed, all named here."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_last.py::test_a_blocked_item_is_kept_blocked"
+expected_output = "after fgraph tracker push every table of .fgraph/tracker-last.toml holds blocked, \"no\", or \"yes\" for a blocked item; no command prints different text"
+created = 2026-12-11 22:53:34+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "S-0286 is worked as five Tasks from the draft of opus-s0286 at 9e87828fc. Who and when come from System.ChangedBy and System.ChangedDate of the read the pull already makes (the reason reads \"AB#3 was moved to Removed in the tracker by NAME at TIME\" or \"AB#2 was tagged blocked in the tracker by NAME at TIME\", waiting on \"the tracker\", times in time.zone). .fgraph/tracker-last.toml keeps blocked = \"yes\" or \"no\", so a blocked drift is a tag that differs from the record and from the kept flag; the blocked tag becomes the one tag that is a drift. A removal goes through remove_named on main (a Feature only when the record lets it go), a block or an unblock through block_named and unblock_named in the worktree that writes the item; removals and blocks are taken under every resolution, and with ids given the moves of items not named are listed as asked. A state the record cannot take, as Done, is listed under ask and tracker and put back by a step under record. A removal made by a person in the tracker is taken without a halt: the person made the decision there, and the developer agreed this Story with F-0052 on 2026-12-11. Why: no new call nor Port field; the kept flag tells a block made in the record from one made in the tracker. Not taken: the updates api per item (one call each, never run against Azure DevOps); the tag alone (a record block whose step failed would be unblocked); unblocking a Feature (it starts its next work item, which S-0286 excludes). Known limits, kept as they are: ChangedBy names whoever last changed any field; a state kept under tracker or ask is stepped back by the next push or move; counterparts pushed before this Story carry no kept flag until the next push. Decided by the coordinator on 2026-12-12 under F-0052#3."

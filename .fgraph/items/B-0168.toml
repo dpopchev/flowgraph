@@ -1,0 +1,11 @@
+id = "B-0168"
+state = "backlog"
+title = "No at the verify of S-0290: Raise the keys of the tracker table from no team to tracker.team, the Azure DevOps team whose board shows the counterparts"
+created = 2026-12-11 23:23:18+00:00
+amends = "S-0290"
+
+[criterion]
+observed = "Run by runner sonnet-s0290 on main at 7ea8fb547 against DPS-Productlines / platform-engineering with tracker.team validator-tech-enablement_team and tracker.area and tracker.iteration unset: fgraph tracker plan exited 2 printing \"fgraph: error: GET https://dev.azure.com/DPS-Productlines/platform-engineering/validator-tech-enablement_team/_apis/work/teamsettings/iterations?$timeframe=current&api-version=7.1 returned 404\" and no row nor source line, while teamfieldvalues answered 200 with defaultValue platform-engineering\\validator-tech-enablement; the team has no iteration (the unfiltered list answers count 0, the current one 404 \"No current iteration was found. No iteration contains today's date.\"). With tracker.area set the plan failed the same way, so the set key was not seen winning. With the token file missing the plan exited 2 naming tracker.token-file, as S-0290#3 says. Fails: a team with no current iteration is no refusal of the plan; S-0290#3 says a value the team gives none for prints as a dash with its source."
+expected = "fgraph config show lists tracker.team; with tracker.area and tracker.iteration unset, fgraph tracker plan shows the area and the iteration of each item as the team's default area and its current iteration, read from Azure DevOps; a set tracker.area or tracker.iteration wins over the team"
+steps = "fgraph config set tracker.team validator-tech-enablement_team, then fgraph tracker plan"
+seen_on = "7ea8fb547"

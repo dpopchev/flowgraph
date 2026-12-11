@@ -247,3 +247,15 @@ about = [
     "tracker",
     "token",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as Q-0017 at the close of F-0051, on the word of the developer of 2026-12-11 (close): the criterion run of S-0280 against Azure DevOps waits there for a token that is not expired."
+noted = 2026-12-11 19:47:46+00:00
+about = [
+    "tracker",
+    "token",
+]
+supersedes = [
+    "S-0280#4",
+]

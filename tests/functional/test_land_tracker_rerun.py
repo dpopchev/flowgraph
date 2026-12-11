@@ -14,7 +14,7 @@ from flowgraph.cli import read_config
 from flowgraph.development.commit import OpenGit, WorkTree
 from tests.functional.command import Outcome, fgraph_on_fake
 from tests.functional.fake_git import FakeGit, refuses
-from tests.functional.test_land_tracker_open import LAND, URL, fgraph, pushed
+from tests.tracker.landing import LAND, URL, fgraph, pushed
 from tests.tracker.pushed import FakeTracker
 
 pytestmark = pytest.mark.functional

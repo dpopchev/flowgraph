@@ -1,0 +1,21 @@
+id = "S-0291"
+state = "backlog"
+title = "Raise the tracker commands that take the team's area and iteration from plan and push alone to drift, pull and the moves too"
+description = "From the draft of sonnet-s0290 on 2026-12-12: drift and pull (src/flowgraph/tracker/said.py, src/flowgraph/command/tracker_pull.py) read under place_of(...).area, and followed and src/flowgraph/command/land_pull.py call tracker_access, which calls place_of; with the team set and tracker.area unset they would still refuse, since S-0290#2 names plan and push alone."
+about = [
+    "tracker",
+    "team",
+    "area",
+    "iteration",
+]
+complexity = "medium"
+created = 2026-12-11 22:45:44+00:00
+depends_on = [
+    "S-0290",
+]
+filed_during = "S-0290"
+
+[criterion]
+given = "a record with tracker.team set, tracker.area and tracker.iteration unset, and its counterparts pushed into the team's area and iteration"
+when = "fgraph tracker drift, then fgraph tracker pull, then fgraph block of a started work item"
+then = "each reads the counterparts in the team's area and iteration as push placed them, and none refuses for tracker.area or tracker.iteration being unset"

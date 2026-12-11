@@ -59,7 +59,7 @@ reason = "Filed again as a guard on the word of the developer of 2026-12-11 (rai
 
 [[tasks]]
 id = "T-1528"
-state = "started"
+state = "completed"
 title = "Raise the ceiling of the compact tools array of fgraph mcp to its size with the fields of complete -> the size test passes"
 description = "It changes tests/mcp/tools/test_listed_size.py (CEILING and its comment), per B-0154#2, measured on the main B-0151 left (0d733d589) plus the two earlier Tasks. A guard: its file is a test alone, so fgraph complete cannot show it red. In place of T-1518."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_size.py::test_the_compact_tools_array_is_within_its_ceiling"
@@ -67,6 +67,8 @@ guard = true
 expected_output = "CEILING in tests/mcp/tools/test_listed_size.py is the size of the compact tools array measured on the branch after the two earlier Tasks, and the size test passes"
 created = 2026-12-11 12:30:07+00:00
 started = 2026-12-11 12:31:11+00:00
+completed = 2026-12-11 12:33:22+00:00
+commit = "6a21d96320d602a0eca7b8d178ae13261cfa8099"
 
 [[knowledge]]
 kind = "finding"

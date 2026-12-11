@@ -51,6 +51,15 @@ check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/tracker/test_push_l
 expected_output = "after fgraph tracker push, .fgraph/tracker-last.toml holds title (as created) and state (of the last step) under each external name, committed in the push commit, also when a push fails midway; a second push changes no file and makes no commit; a corrupt file is refused with a ConfigError naming it"
 created = 2026-12-11 21:05:06+00:00
 
+[[tasks]]
+id = "T-1595"
+state = "backlog"
+title = "Add the action drift to fgraph tracker -> one line per drift, new items listed, in step exits 0, a tracker not reached exits 2"
+description = "It changes src/flowgraph/parser/tracker.py (the action drift), src/flowgraph/parser/command.py (one case and the import of drift_said; 246 to 248 lines), src/flowgraph/tracker/said.py (drift_said), tests/tracker/test_drift_command.py (new, on the FakeTracker), tests/parser/test_help.py (the pair tracker drift), tests/tracker/pushed.py, docs/reference.md (a tracker drift section after tracker push), docs/domain-model.md (the drift, the file, the rule of S-0284#1) and README.md (the tracker row and the tracker/ row). From the draft of sonnet-s0284: the check exited 4 on main; under the sample 1 failed, tests/parser/test_help.py::test_every_command_kind_under_add_and_action_under_config_has_its_help."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/tracker/test_drift_command.py tests/parser/test_help.py && uv run pytest -q -p no:cacheprovider tests/tracker tests/parser tests/functional'"
+expected_output = "fgraph tracker drift runs on main alone (check_on_main), reads the rows, .fgraph/tracker-last.toml and port.read_all of tracker.area, prints drift_text and exits 0; a TrackerError, a refused token or an unset key exits 2 with no write; it takes no lock and makes no commit"
+created = 2026-12-11 21:05:07+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "What fgraph tracker push last wrote of each counterpart is kept in one tracked file, .fgraph/tracker-last.toml, a table per external name with the title it was created with and the state of its last step, committed in the push commit; a drift is a tracker value that differs both from what the record implies now and from what was last written, so a move of the record not yet pushed is no drift. Why: it needs no new key of an item file (S-0251#3), no commit in the worktree of each started item (B-0162#3), and no change to src/flowgraph/store/store.py at 247 of 250 lines. Not taken: a revision number beside external_name in the item file (every view changes, every push commits in every started worktree, and a revision cannot say which field changed); no stored state (a record title amended after the push reads as drift forever). Tags are left out of the drift, since a step keeps the tags people add. Decided by the coordinator on 2026-12-11 under F-0052#3, from the draft of sonnet-s0284 at 5960707fc."

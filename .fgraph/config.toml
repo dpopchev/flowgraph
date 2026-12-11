@@ -19,6 +19,12 @@ driver = "agent"
 # branch_max = none
 # Who approves a landing: agent, or developer (fgraph land --approved).
 # approver = "agent"
+# The paths of the tests, separated by commas, a Task's red takes.
+# test_paths = "tests/"
+# The paths two started items may both name, separated by commas.
+# shared_paths = "README.md, docs/"
+# The command line a completion runs on a Task's files; none until set with fgraph config set.
+# lint = none
 
 [delivery]
 # Push main once a landing is whole.
@@ -53,3 +59,7 @@ backlog = 5
 # [watch]
 # The buckets a frame of watch shows, separated by commas.
 # buckets = "backlog, in-progress, completed, removed"
+
+[time]
+# The IANA zone every time is shown in, as Europe/Sofia; none until set with fgraph config set.
+zone = "Europe/Sofia"

@@ -27,9 +27,10 @@ measures = [
 
 [[tasks]]
 id = "T-1596"
-state = "backlog"
+state = "started"
 title = "Note the proposed answer of Q-0013 with the comparison that shows it -> a progress note starting with Proposed answer"
 check = "bash -c 'fgraph show Q-0013 --format json | jq -e \".progress[] | select(.text | startswith(\\\"Proposed answer: \\\"))\"'"
 guard = true
 expected_output = "a progress note on Q-0013 starting \"Proposed answer: \" naming one of its three options, with each option compared on the three measures (no invalid item in the record, the steps left to the developer per item, the files of fgraph changed) and the Then it gives the Story of criterion 4 of F-0052 (S-0287)"
 created = 2026-12-11 21:05:31+00:00
+started = 2026-12-11 21:07:00+00:00

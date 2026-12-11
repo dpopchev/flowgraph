@@ -40,13 +40,15 @@ commit = "82077343a05d020ff45336c8a951f066109141ba"
 
 [[tasks]]
 id = "T-1607"
-state = "started"
+state = "completed"
 title = "Add the write of the text of a counterpart to the tracker port -> the Azure DevOps adapter puts a title and a description back in one PATCH"
 description = "It changes src/flowgraph/tracker/port_text.py (new), src/flowgraph/tracker/port.py (import, __all__, the field; 241 to 245 lines), src/flowgraph/tracker/azure_text.py (new), src/flowgraph/tracker/azure_send.py, tests/tracker/test_azure_text.py (new, a fake send, no socket, no token) and tests/tracker/pushed.py (FakeTracker gains texts and write_text, recorded in calls, can raise from refuses). From the draft of opus-s0285: the check exited 4 on main; no test failed under the sample."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_text.py && uv run pytest -q -p no:cacheprovider tests/tracker'"
 expected_output = "Text(name, title, description), WriteText and a refusing writes_none in src/flowgraph/tracker/port_text.py; Port gains write_text; texted_by(send, access) sends one PATCH of System.Title and System.Description (HTML-escaped, a new line as br), api 7.1; 401 or 203 raises TokenRefusedError, any other failure TrackerError; open_azure passes it to Port"
 created = 2026-12-11 21:46:49+00:00
 started = 2026-12-11 22:12:07+00:00
+completed = 2026-12-11 22:15:02+00:00
+commit = "175d6931b56881a66e0c3f69c8a5919ea6c23478"
 
 [[tasks]]
 id = "T-1608"

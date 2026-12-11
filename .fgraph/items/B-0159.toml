@@ -23,10 +23,12 @@ seen_on = "wi/S-0279 of flowgraph before its landing (fgraph 0.54.0 plus T-1536 
 
 [[tasks]]
 id = "T-1590"
-state = "started"
+state = "completed"
 title = "Name what the tracker keys take in their refusals -> a blank value of each tracker key but tracker.name is refused naming what it takes"
 description = "It changes src/flowgraph/record/config_refusal.py (seven constants beside _PATH and twenty entries in _TAKES_BY_KEY; token-file takes _PATH; tracker.name left to _WORDS) and tests/record/config/test_config_tracker_blank.py (new, one parametrized test over the 20 keys, one assert on the whole refusal line). No doc shows the refusal text of a tracker key. From the draft of haiku-b0159 at b81eb6602: reproduced on fgraph 0.55.0 (tracker.type-story, state-backlog, tag-blocked, area, organization and token-file each exit 2 with \"it takes a command line\"); the check exited 4 on main and 1 with the test alone (20 failed); sample full suite 9274 passed."
 check = "uv run pytest -q -p no:cacheprovider tests/record/config/test_config_tracker_blank.py"
 expected_output = "fgraph config set of a blank value for each of the 20 tracker keys (type-feature, type-story, type-bug, type-spike, type-upkeep, state-backlog, state-in-progress, state-completed, state-removed, tag-feature, tag-story, tag-bug, tag-spike, tag-upkeep, tag-blocked, area, iteration, organization, project, token-file) exits 2 with \"tracker.KEY is \"\": it takes WHAT\", WHAT being a type name, a state name, a tag, an area path, an iteration path, an organization name, a project name, or a path for token-file; tracker.name keeps \"it takes azure-devops\""
 created = 2026-12-11 20:54:08+00:00
 started = 2026-12-11 20:54:45+00:00
+completed = 2026-12-11 20:58:05+00:00
+commit = "1cce130d68e053db628c561ec74f85bceeb4a9be"

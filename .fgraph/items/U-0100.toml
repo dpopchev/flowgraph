@@ -19,9 +19,12 @@ then = "The filed Bug keeps the test, as before the change, and the paragraph sa
 
 [[tasks]]
 id = "T-1505"
-state = "backlog"
+state = "completed"
 title = "Correct the paragraph of the no at fgraph verify in docs/domain-model.md -> it says a Bug with a test keeps that test"
 description = "It changes docs/domain-model.md alone, the paragraph of the no at fgraph verify near lines 921-926: \"An item completed with no commit, or a Bug with no steps of its own, files a Bug of the first form, a Defect, with neither.\" is narrowed to an item completed with no commit, and a sentence is added that a Bug stated with a test (--test), completed with a commit, files a Bug with the same test, seen on that commit, as docs/reference.md near lines 3137-3140 says. Seen by drafter haiku-u0100 on fgraph 0.50.0: verify --no of such a Bug printed \"added B-0003 amending B-0001\", and show B-0003 listed the test and seen on the commit. No test reads the text of the file. The check exits 1 on main."
 check = "bash -c 'grep -q \"files a Bug with the same test\" docs/domain-model.md'"
 expected_output = "docs/domain-model.md says that a no at fgraph verify of a Bug stated with a test, completed with a commit, files a Bug with the same test, seen on that commit; the sentence on the Defect with neither names an item completed with no commit alone"
 created = 2026-12-11 07:40:50+00:00
+started = 2026-12-11 07:41:10+00:00
+completed = 2026-12-11 07:43:38+00:00
+commit = "6e3fc26238eb642182aa627bf716dd5fe3ceab2e"

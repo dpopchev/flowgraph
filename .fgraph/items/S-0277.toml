@@ -67,16 +67,13 @@ commit = "b286d4f997b185c1246921b96487266786d5def3"
 
 [[tasks]]
 id = "T-1497"
-state = "blocked"
+state = "started"
 title = "Print the days of knowledge, about and context in the zone of the configuration -> knowledge and about say 2026-01-02 EET under time.zone = Europe/Sofia"
 description = "Red first: a Sofia case in tests/knowledge/test_knowledge_text.py (new: the path named at the filing did not exist; the existing tests/across/test_knowledge_text.py is not changed) and in tests/about/test_about_text.py, then remove marks (5)(6), see them fail, then change the renderers. Files changed (find each site by grep -rn utc_day src, never by line number): src/flowgraph/across/knowledge_list.py (WARNING: 250 lines today; move a helper into the new src/flowgraph/across/knowledge_day.py to make room, or make lines fails), src/flowgraph/across/knowledge_day.py (new, only if needed), src/flowgraph/across/knowledge_governed.py, src/flowgraph/across/knowledge_document.py (knowledge_output), src/flowgraph/across/knowledge_unreached.py, src/flowgraph/across/term_item.py (term_head takes zone and passes it to _head_text, so about TERM prints its added day in the zone; widened on the word of the developer of 2026-12-11, widen), src/flowgraph/about/text.py, src/flowgraph/about/touched.py, src/flowgraph/about/term.py, src/flowgraph/about/rules.py, src/flowgraph/about/view.py, src/flowgraph/about/through.py, src/flowgraph/about/several.py, src/flowgraph/context/read.py, src/flowgraph/parser/views.py (knowledge, about, context cases), tests/knowledge/test_knowledge_text.py, tests/about/test_about_text.py, tests/functional/test_time_zone.py (remove marks 5 and 6 only). fgraph context cuts a line to 150 characters; EEST is one character longer than UTC: run tests/context and tests/functional/test_context*.py, and if one fails, stop and say which. A test this list does not name that fails is not edited: block the Task waiting on coordinator and name it. Out of bounds: src/flowgraph/brief/, src/flowgraph/status/, docs/, README.md."
 check = "grep -c '^@XFAIL' tests/functional/test_time_zone.py | grep -qx 1 && uv run pytest tests -q -p no:cacheprovider && make lines && uv run pyright"
 expected_output = "knowledge_text, governed_text, item_text, term_about_text, touched_text, the rules text and the knowledge lines of fgraph context take zone: tzinfo = UTC and print zoned_day; the knowledge, about and context cases of src/flowgraph/parser/views.py pass config.time.zone; the marks of tests (5) and (6) of tests/functional/test_time_zone.py are gone; the whole suite is green"
 created = 2026-12-11 07:24:21+00:00
 started = 2026-12-11 08:11:44+00:00
-since = 2026-12-11 08:17:32+00:00
-reason = "src/flowgraph/across/term_item.py is not named by T-1497 (it is by T-1496, closed): fgraph about TERM prints its head through term_head there, whose day added needs a zone parameter (term_head(name, store, zone=UTC), one line plus passing zone to _head_text, already zoned by T-1496). Without it about of a term keeps 'added' in UTC. Work is done and green in the worktree otherwise; commit refused only on that file. Also: tests/knowledge/test_knowledge_text.py named by the brief did not exist (the existing one is tests/across/test_knowledge_text.py), I created it new. Please add term_item.py to T-1497 or say to take the change back."
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1498"

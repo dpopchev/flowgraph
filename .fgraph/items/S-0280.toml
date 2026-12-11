@@ -69,16 +69,13 @@ commit = "472258e5f1826f648bb4f7406c4780387a5edd4c"
 
 [[tasks]]
 id = "T-1547"
-state = "blocked"
+state = "started"
 title = "Keep the external name in the file of a Feature -> fgraph show F-0001 prints external name AB#6, its JSON holds external_name, and every move keeps it"
 description = "It changes src/flowgraph/feature/held_file.py, src/flowgraph/feature/state.py (the five states and parts_of), src/flowgraph/feature/file.py, src/flowgraph/feature/views.py, src/flowgraph/status/show.py, src/flowgraph/status/show_document.py, tests/feature/test_feature_external.py (new), tests/status/test_show_document.py and docs/domain-model.md (Show as JSON, the Feature from 12 to 13 keys). From the draft of opus-s0280: the check exited 5 on main."
 check = "bash -c 'export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t; R=$(pwd); d=$(mktemp -d); cd $d; git init -q; f=\"uv run --project $R fgraph\"; $f init >/dev/null; $f add feature \"F one\" --criterion c >/dev/null 2>&1; $f add story \"S one\" --parent F-0001 --realizes 1 --given g --when w --invariant a --invariant b >/dev/null 2>&1 || exit 3; $f add task \"Do x\" --parent S-0001 --output o >/dev/null || exit 4; sed -i \"2i external_name = \\\"AB#6\\\"\" .fgraph/items/F-0001.toml; $f show F-0001 >o 2>e || exit 5; grep -qP \"^  external name +AB#6$\" o || exit 6; $f show F-0001 --format json | grep -qF \"\\\"external_name\\\": \\\"AB#6\\\"\" || exit 7; $f amend F-0001 --title \"F two\" >/dev/null || exit 8; $f start F-0001 >/dev/null || exit 9; grep -qF \"external_name = \\\"AB#6\\\"\" .fgraph/items/F-0001.toml'"
 expected_output = "a Feature file takes the top-level key external_name; fgraph show F-0001 prints \"  external name AB#6\" only when it has one; the show JSON gains external_name; an amend and a start keep it"
 created = 2026-12-11 15:08:10+00:00
 started = 2026-12-11 15:29:32+00:00
-since = 2026-12-11 15:34:51+00:00
-reason = "parts_of of src/flowgraph/feature/state.py carries external_name (the description names it), which fails tests/feature/test_feature_parts.py (2 tests: PARTS lacks the key; pyright too), a file the brief does not name. A NotRequired key cannot pass both its tests (test_feature_parts_names_the_fields_all_five_states_share wants every shared field required). Fix: name tests/feature/test_feature_parts.py in T-1547 and add external_name=None to its PARTS (probed outside the worktree: 3 passed). Every other part of T-1547 is done uncommitted in the worktree; its check exits 0."
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1548"

@@ -1,5 +1,5 @@
 id = "U-0116"
-state = "started"
+state = "completed"
 title = "Keep the refusal of a blank tracker.team held by tests/record/config/test_config_tracker_blank.py beside the other tracker keys"
 description = "From lane sonnet-s0290 on 2026-12-12 (its finding 1): T-1620 did not name the file."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-11 23:21:34+00:00
 started = 2026-12-11 23:32:40+00:00
+completed = 2026-12-11 23:36:14+00:00
 agent = "haiku-u0116"
+commit = "87641c6da"
 filed_during = "S-0290"
 
 [criterion]

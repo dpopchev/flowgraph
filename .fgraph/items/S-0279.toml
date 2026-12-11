@@ -115,13 +115,15 @@ waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1543"
-state = "started"
+state = "completed"
 title = "Move the tracker keys out of config.py and record_setting.py into modules of their own -> no module of src above 250 lines, behavior unchanged"
 description = "It changes src/flowgraph/record/config.py (304 lines: the Tracker dataclass, _make_tracker and the tracker key helpers tracker_type, tracker_state, tracker_tag, TRACKER_KINDS and TRACKER_BUCKETS move out), src/flowgraph/record/tracker.py (new), src/flowgraph/record/config_file.py (TrackerTable may move with them), src/flowgraph/across/record_setting.py (256 lines: the tracker Keys of KEYS move out), src/flowgraph/across/tracker_keys.py (new), and the modules that import those names: src/flowgraph/tracker/plan.py, src/flowgraph/tracker/__init__.py, tests/record/config/test_config.py and tests/tracker/test_plan.py. No behavior changes: a refactoring under green. Found by lane sonnet-s0279: make check stopped at the lines gate (MAX_LINES 250 of mk/python.mk) before the commit of T-1542, after T-1536 to T-1541 grew both files."
 check = "bash -c 'make lines && uv run pytest -q -p no:cacheprovider tests/record tests/across tests/tracker tests/functional/test_config_command.py tests/functional/test_status_configured.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright'"
 expected_output = "src/flowgraph/record/tracker.py holds the Tracker data, its smart constructor and the tracker key helpers, imported by src/flowgraph/record/config.py; src/flowgraph/across/tracker_keys.py holds the tracker entries of KEYS, imported by src/flowgraph/across/record_setting.py; make lines passes and the tests of config, setting and plan pass unchanged"
 created = 2026-12-11 14:28:30+00:00
 started = 2026-12-11 14:28:54+00:00
+completed = 2026-12-11 14:33:20+00:00
+commit = "da63ba4c1ffa76b1f1ec648513b75cf075b1d78e"
 
 [[knowledge]]
 kind = "decision"

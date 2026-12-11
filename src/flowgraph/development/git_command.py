@@ -24,8 +24,9 @@ IDENTITY_COMMANDS = ("commit", "tag")
 IDENTITY_VARIABLES = ("GIT_AUTHOR_IDENT", "GIT_COMMITTER_IDENT")
 
 
-def _has_identity(work_tree: Path) -> bool:
-    """Whether git has both identities, as git var of each says, in the work tree."""
+def has_identity(work_tree: Path) -> bool:
+    """Whether git has both identities, as git var of each says, in the work tree; what a commit
+    of the work tree is made under."""
     return all(
         subprocess.run(
             ["git", "var", variable], cwd=work_tree, capture_output=True, text=True
@@ -52,7 +53,7 @@ def run_git(work_tree: Path, *args: str, stdin: str = "") -> str:
             input=stdin,
         )
     except subprocess.CalledProcessError as error:
-        if args and args[0] in IDENTITY_COMMANDS and not _has_identity(work_tree):
+        if args and args[0] in IDENTITY_COMMANDS and not has_identity(work_tree):
             raise GitError(NO_IDENTITY) from error
         command = " ".join(["git", *args])
         raise GitError(f"{command} failed: {error.stderr.strip()}") from error

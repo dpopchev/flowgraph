@@ -4,8 +4,9 @@ counterparts brought in step, and the warning of a tracker not reached."""
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from flowgraph.development.commit import OpenGit, Said, commit_written
+from flowgraph.development.commit import OpenGit, Said, commit_written, kept_in
 from flowgraph.development.git import GitError
+from flowgraph.development.git_command import NO_IDENTITY
 from flowgraph.development.on_main import check_on_main
 from flowgraph.development.worktrees import written_in
 from flowgraph.item.commands import Written
@@ -42,6 +43,21 @@ def _written_in(store: Store, record: Path, open_git: OpenGit) -> dict[str, Path
     return places
 
 
+def _refuse_no_identity(store: Store, config: Config, record: Path, open_git: OpenGit) -> None:
+    """Raise the GitError of a commit git would refuse for no identity, before any create.
+
+    Only where a counterpart is to be created and the names would be committed: commits on and
+    a work tree that keeps the record. Its line is the one a refused commit gives.
+    """
+    work_tree = kept_in(record, open_git)
+    if work_tree is None or not config.git.commit:
+        return
+    if all(row.external_name for row in push_rows(store)):
+        return
+    if not work_tree.identity_known():
+        raise GitError(NO_IDENTITY)
+
+
 def push_said(
     store: Store,
     config: Config,
@@ -58,8 +74,11 @@ def push_said(
     midway, the names got before are committed, then its failure is raised, so the restore of a
     refusal does not take them back. Off main it raises NotOnMainError naming main, as fgraph
     release does, before the tracker is opened, so nothing is created and nothing committed.
+    Where a counterpart is to be created and git has no identity, it raises GitError with the
+    line of a refused commit before any create, so nothing is created either.
     """
     check_on_main("fgraph tracker push", "runs", record, open_git)
+    _refuse_no_identity(store, config, record, open_git)
     kept = read_last(record)
     places = _written_in(store, record, open_git)
     elsewhere = {each: open_store(where) for each, where in places.items()}

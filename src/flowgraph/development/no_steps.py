@@ -92,3 +92,8 @@ def holds_no_branch(branch: str) -> bool:
 def merges_nothing(branch: str, message: str) -> list[str]:
     """The `merge_branch` of a work tree built without it: nothing merges, no file conflicts."""
     return []
+
+
+def knows_identity() -> bool:
+    """The `identity_known` of a work tree built without it: git has an identity there."""
+    return True

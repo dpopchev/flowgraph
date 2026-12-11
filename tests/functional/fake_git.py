@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Any, NoReturn
 
 from flowgraph.development.commit import OpenGit
-from flowgraph.development.git_command import GitError, MergeConflictError
+from flowgraph.development.git_command import NO_IDENTITY, GitError, MergeConflictError
 from flowgraph.development.ignore_git import IgnoreRule
 from flowgraph.development.steps import LandingSteps, ReleaseSteps
 from flowgraph.development.work_tree import WorkTree
@@ -498,6 +498,7 @@ class FakeGit:
             short_sha=partial(self.short_sha, top),
             tracked_changes=partial(self.tracked_changes, top),
             holds_branch=lambda branch: self.holds(self.worktrees[top], self.at(branch).sha),
+            identity_known=lambda: self.refusing_commits != NO_IDENTITY,
             merge_branch=partial(self.merge_branch, top),
         )
 

@@ -86,3 +86,10 @@ def test_a_push_refused_at_its_commit_leaves_no_last_written(repo: FakeGit) -> N
     repo.refusing_commits = NO_IDENTITY
     outcome = run(PUSH, repo, FakeTracker())
     assert (outcome.status, (repo.checkout / LAST).exists()) == (2, False)
+
+
+def test_a_push_refused_for_no_identity_creates_nothing_in_the_tracker(repo: FakeGit) -> None:
+    repo.refusing_commits = NO_IDENTITY
+    tracker = FakeTracker()
+    outcome = run(PUSH, repo, tracker)
+    assert (outcome.status, NO_IDENTITY in outcome.err, tracker.created) == (2, True, [])

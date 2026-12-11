@@ -17,6 +17,7 @@ class Tracker:
     types: Mapping[str, str]
     states: Mapping[str, str]
     tags: Mapping[str, str]
+    tag_blocked: str
     area: str | None
     iteration: str | None
     organization: str | None = None
@@ -51,6 +52,7 @@ def make_tracker(table: TrackerTable) -> Tracker:
         types={kind: kept for kind, kept in types.items() if kept is not None},
         states={bucket: kept for bucket, kept in states.items() if kept is not None},
         tags={kind: kept for kind, kept in tags.items() if kept is not None},
+        tag_blocked=table.tag_blocked,
         area=table.area,
         iteration=table.iteration,
         organization=table.organization,

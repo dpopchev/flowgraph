@@ -2033,6 +2033,7 @@ fgraph config show
 # tracker.tag-bug = none
 # tracker.tag-spike = none
 # tracker.tag-upkeep = none
+# tracker.tag-blocked = "blocked"
 # tracker.area = none
 # tracker.iteration = none
 # tracker.organization = none
@@ -2229,6 +2230,7 @@ fgraph config show
 # tracker.tag-bug = none
 # tracker.tag-spike = none
 # tracker.tag-upkeep = none
+# tracker.tag-blocked = "blocked"
 # tracker.area = none
 # tracker.iteration = none
 # tracker.organization = none
@@ -2281,6 +2283,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `tracker.tag-bug` | a tag of the tracker | `fgraph config set tracker.tag-bug bug` |
 | `tracker.tag-spike` | a tag of the tracker | `fgraph config set tracker.tag-spike spike` |
 | `tracker.tag-upkeep` | a tag of the tracker | `fgraph config set tracker.tag-upkeep upkeep` |
+| `tracker.tag-blocked` | the tag of a blocked counterpart, `blocked` unless set | `fgraph config set tracker.tag-blocked stuck` |
 | `tracker.area` | an area path of the tracker | `fgraph config set tracker.area Proj` |
 | `tracker.iteration` | an iteration path of the tracker | `fgraph config set tracker.iteration "Sprint 1"` |
 | `tracker.organization` | an organization of Azure DevOps | `fgraph config set tracker.organization org` |

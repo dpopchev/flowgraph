@@ -101,7 +101,7 @@ def from_heading(out: str, heading: str, to: str | None = None) -> list[str]:
 class TestConfigShow:
     def test_config_show_lists_the_status_watch_time_and_tracker_keys(self, tmp_path: Path) -> None:
         shown = after(tmp_path, [], None, ["config", "show"])
-        assert shown.out.splitlines()[-26:] == [
+        assert shown.out.splitlines()[-27:] == [
             "status.backlog = 1",
             'status.in-progress = "all"',
             "status.completed = 5",
@@ -123,6 +123,7 @@ class TestConfigShow:
             "tracker.tag-bug = none",
             "tracker.tag-spike = none",
             "tracker.tag-upkeep = none",
+            'tracker.tag-blocked = "blocked"',
             "tracker.area = none",
             "tracker.iteration = none",
             "tracker.organization = none",

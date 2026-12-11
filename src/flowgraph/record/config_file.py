@@ -103,6 +103,8 @@ class TrackerTable(_Table):
     tag_bug: str | None = Field(default=None, alias="tag-bug", pattern=r"\S")
     tag_spike: str | None = Field(default=None, alias="tag-spike", pattern=r"\S")
     tag_upkeep: str | None = Field(default=None, alias="tag-upkeep", pattern=r"\S")
+    # A text that holds a character other than a blank: the tag of a blocked counterpart.
+    tag_blocked: str = Field(default="blocked", alias="tag-blocked", pattern=r"\S")
 
 
 class ConfigFile(_Table):

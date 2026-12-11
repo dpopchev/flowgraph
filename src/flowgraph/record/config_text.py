@@ -56,6 +56,7 @@ PURPOSE: Mapping[str, str] = {
     "tracker.tag-bug": f"The tag of the counterpart of a Bug{_UNSET}.",
     "tracker.tag-spike": f"The tag of the counterpart of a Spike{_UNSET}.",
     "tracker.tag-upkeep": f"The tag of the counterpart of an Upkeep{_UNSET}.",
+    "tracker.tag-blocked": "The tag a blocked counterpart carries.",
     "tracker.area": f"The area path every counterpart is put in{_UNSET}.",
     "tracker.iteration": f"The iteration path every counterpart is put in{_UNSET}.",
     "tracker.organization": f"The organization of Azure DevOps of the counterparts{_UNSET}.",

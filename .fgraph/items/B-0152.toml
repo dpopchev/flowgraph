@@ -104,3 +104,8 @@ supersedes = [
 kind = "deviation"
 text = "T-1518 is removed and the same Task filed again as a guard, since a Task that changes only a test file cannot show red at fgraph complete (B-0154#2, B-0156). On the word of the developer of 2026-12-11 (raise, guard)."
 noted = 2026-12-11 12:30:08+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1516 and T-1517 are completed at one commit, d6017657: lane haiku-b0152 wrote the schema fields and the argv of complete in one edit. fgraph complete accepted T-1517 at that commit, its check failing at the parent and passing there; the check and output of neither Task changed. Decided by the coordinator on 2026-12-11."
+noted = 2026-12-11 12:33:55+00:00

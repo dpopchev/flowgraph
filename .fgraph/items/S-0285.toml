@@ -28,12 +28,13 @@ invariants = [
 
 [[tasks]]
 id = "T-1606"
-state = "backlog"
+state = "started"
 title = "Add the held key tracker.resolution-text -> config show lists it at ask, config set takes record, tracker or ask, and the tool config_set refuses it"
 description = "It changes src/flowgraph/record/config_file.py (Resolution StrEnum RECORD, TRACKER, ASK; TrackerTable.resolution_text, alias resolution-text, default ASK), src/flowgraph/record/tracker.py (Tracker.resolution_text set in make_tracker), src/flowgraph/record/config_key.py (TRACKER_RESOLUTION_TEXT), src/flowgraph/record/config_text.py (its PURPOSE), src/flowgraph/record/config_refusal.py (_WORDS, _one_of(Resolution)), src/flowgraph/across/tracker_keys.py (after token-file), src/flowgraph/mcp/record.py (HeldKey gains the key), tests/record/config/test_config_resolution.py (new, the held refusal of the tool included), tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py (the listing line), docs/reference.md (the two config blocks near 2042 and 2307, the key table near 2360, the held keys near 732) and docs/domain-model.md (the key list near 4194, the held keys near 1678). From the draft of opus-s0285 at 633e01019: the check exited 4 on main; under the sample the four listing tests failed."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/record/config/test_config_resolution.py && uv run pytest -q -p no:cacheprovider tests/record tests/across tests/functional tests/mcp'"
 expected_output = "fgraph config show prints tracker.resolution-text = \"ask\" after tracker.token-file; fgraph config set tracker.resolution-text tracker writes it; a word such as maybe exits 2 with \"tracker.resolution-text is \"maybe\": it takes record, tracker or ask\"; Tracker.resolution_text holds a Resolution; the tool config_set of fgraph mcp refuses the key as held"
 created = 2026-12-11 21:46:48+00:00
+started = 2026-12-11 22:02:45+00:00
 
 [[tasks]]
 id = "T-1607"

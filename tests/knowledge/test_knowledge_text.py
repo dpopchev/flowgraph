@@ -20,6 +20,6 @@ def test_an_entry_noted_late_in_utc_is_listed_on_the_next_day_in_sofia() -> None
     )
 
 
-def test_an_entry_noted_late_in_utc_is_listed_on_its_utc_day_with_no_zone() -> None:
+def test_an_entry_noted_late_in_utc_is_listed_on_its_day_in_utc_with_no_zone() -> None:
     entry = KnowledgeEntry("S-0001", "finding", LATE, "a text")
     assert knowledge_text([entry], None, None) == "2026-01-01 UTC  finding  S-0001  a text\n"

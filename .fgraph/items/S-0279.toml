@@ -41,13 +41,15 @@ commit = "5f8d75bb4cc1ea7ec9e7f2b9ee855b5eb1341eef"
 
 [[tasks]]
 id = "T-1537"
-state = "started"
+state = "completed"
 title = "Add the keys tracker.type-feature, -story, -bug, -spike and -upkeep -> fgraph config sets, lists and unsets each"
 description = "It changes src/flowgraph/record/config_file.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config.py, src/flowgraph/record/config_text.py, src/flowgraph/across/record_setting.py (KEYS), tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, tests/record/config/test_config.py, docs/reference.md (listings and key table) and docs/domain-model.md (key list). Flat keys, per S-0279#1: no change to with_setting or without_setting. A type name is free text, never checked. From the draft of sonnet-s0279: the nested form of this check exited 4 on main (no such key)."
 check = "bash -c 'export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t; R=$(pwd); d=$(mktemp -d); cd $d; git init -q; f=\"uv run --project $R fgraph\"; $f init >/dev/null || exit 3; $f config set tracker.type-feature Epic >/dev/null || exit 4; $f config show | grep -qF \"tracker.type-feature = \\\"Epic\\\"\" || exit 5; $f config set tracker.type-upkeep x >/dev/null || exit 6; $f config unset tracker.type-upkeep >/dev/null || exit 7; $f config show | grep -qF \"tracker.type-upkeep = none\"'"
 expected_output = "fgraph config set tracker.type-feature Epic is kept and fgraph config show lists tracker.type-feature = \"Epic\"; fgraph config unset tracker.type-upkeep returns it to none"
 created = 2026-12-11 13:46:29+00:00
 started = 2026-12-11 14:12:51+00:00
+completed = 2026-12-11 14:16:13+00:00
+commit = "8261dca30480f1d98715e66426f3e273c40f9d84"
 
 [[tasks]]
 id = "T-1538"

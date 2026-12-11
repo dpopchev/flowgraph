@@ -2271,7 +2271,7 @@ put back to the title and the description of its item, one write of the two
 fields. Under either, `.fgraph/tracker-last.toml` keeps the `title` and the
 `description` last written, in one commit with the item files, kept also when a
 put back fails midway; that failure then exits 2 naming the counterparts put
-back. Under `ask` nothing is written, the drifts are listed, and `fgraph tracker
+back. A commit git refuses puts the file back as it was, so the drift stays listed. Under `ask` nothing is written, the drifts are listed, and `fgraph tracker
 push`, which writes no title or description of a counterpart once created,
 leaves them alone until they are answered. A state drift and a new item are
 left to `fgraph tracker drift`.

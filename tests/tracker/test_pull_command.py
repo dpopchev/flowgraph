@@ -12,6 +12,7 @@ from typing import Any
 import pytest
 
 from flowgraph.cli import read_config
+from flowgraph.development.git_command import NO_IDENTITY
 from flowgraph.tracker.port import (
     ExternalName,
     Seen,
@@ -257,3 +258,11 @@ def test_a_put_back_that_fails_midway_keeps_the_last_written_of_the_first(
     held = (repo.checkout / LAST_FILE).read_text(encoding="utf-8")
     kept = ('["AB#3"]\ndescription = ""' in held, '["AB#4"]\ndescription' in held)
     assert (outcome.status, *kept) == (2, True, False)
+
+
+def test_a_pull_refused_at_its_commit_leaves_the_last_written_as_it_was(tmp_path: Path) -> None:
+    repo = pushed(tmp_path, "tracker")
+    before = (repo.checkout / LAST_FILE).read_bytes()
+    repo.refusing_commits = NO_IDENTITY
+    outcome = run(PULL, repo, FakeTracker(seen=EDITED))
+    assert (outcome.status, (repo.checkout / LAST_FILE).read_bytes() == before) == (2, True)

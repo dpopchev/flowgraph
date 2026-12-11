@@ -19,6 +19,11 @@ depends_on = [
 ]
 filed_during = "B-0165"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0166 on main at d916119c4 against DPS-Productlines / platform-engineering (probe 200): a record with a Feature and a Story, fgraph tracker push run with no git identity (identity variables unset, HOME and XDG_CONFIG_HOME empty, GIT_CONFIG_NOSYSTEM=1) exited 2 printing \"fgraph: error: git has no identity to commit with: set user.name and user.email\"; git status --short after it printed nothing, so no last-written file was left written. The record was made with fgraph init -d, which keeps it at the path given rather than under .fgraph/; an untracked or modified last-written file would show in git status either way. The fake-git test of T-1632 holds the .fgraph/ layout. The push created AB#3941 and AB#3942 before its commit; both set to Removed."
+on = 2026-12-11 23:22:37+00:00
+
 [criterion]
 observed = "fgraph tracker push refused at its commit (git with no identity) exits 2 and leaves .fgraph/tracker-last.toml written in the checkout (absent before the push, present after), as push_said of src/flowgraph/tracker/said.py writes it before commit_written; reproduced by drafter haiku-b0166 on the fake git: assert (2, True) == (2, False)."
 expected = "a push that fails at its commit leaves .fgraph/tracker-last.toml as it was (git status shows no change to it)."

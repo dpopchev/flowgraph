@@ -1,0 +1,24 @@
+id = "Q-0013"
+state = "backlog"
+title = "Decide how an item created in the tracker enters the Backlog of the record, when a Story needs its Given, When and Then"
+description = "An item of Azure DevOps holds a title, a description and, in some processes, acceptance criteria; fgraph add story refuses a Story without its Given and When, and a Bug without its observed, expected and seen on. The decision states the Then of the Story of criterion 4 of F-0052, which is amended from it before it starts.\nfalsified by: no option keeps every item of the record valid.\nbudget: one session."
+parent = "F-0052"
+about = [
+    "tracker",
+    "backlog",
+    "criterion",
+]
+complexity = "medium"
+created = 2026-12-11 11:31:57+00:00
+
+[criterion]
+options = [
+    "Its criterion is read from the acceptance criteria of the item of the tracker, and the item is refused with a line when they do not parse.",
+    "It enters as a new unshaped kind of item that waits in the Backlog to be stated.",
+    "It is listed with a ready fgraph add line and never added by fgraph.",
+]
+measures = [
+    "No invalid item in the record.",
+    "The steps left to the developer per item.",
+    "The files of fgraph changed.",
+]

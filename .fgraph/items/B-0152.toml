@@ -33,3 +33,12 @@ description = "It changes src/flowgraph/mcp/moves.py (_complete builds the argv 
 check = "uv run python -c 'import sys; from flowgraph.mcp.moves import MOVE_TOOLS; from flowgraph.mcp.tools import command_of; complete = next(t for t in MOVE_TOOLS if t.name == \"complete\"); args = {\"directory\": \"/src/project\", \"id\": \"Q-0001\", \"commit\": \"3e9ae5c\", \"decision\": \"no: one file is too big\", \"answer\": \"no\", \"about\": [\"record\"], \"governs\": [\"src/x.py\"]}; want = [\"complete\", \"Q-0001\", \"--commit=3e9ae5c\", \"--decision=no: one file is too big\", \"--answer=no\", \"--about=record\", \"--governs=src/x.py\"]; sys.exit(0 if command_of(complete, args).argv == want else 1)'"
 expected_output = "a call of complete with decision, answer, about and governs runs complete Q-0001 --commit=3e9ae5c --decision=... --answer=no --about=record --governs=src/x.py"
 created = 2026-12-11 11:42:40+00:00
+
+[[tasks]]
+id = "T-1518"
+state = "backlog"
+title = "Raise the ceiling of the compact tools array of fgraph mcp to its size with the fields of complete -> the size test passes"
+description = "It changes tests/mcp/tools/test_listed_size.py (CEILING and its comment). The check fails at its start because the two earlier Tasks grew the array; it is not a guard. B-0151, B-0154 and B-0150 move the same CEILING line, so each is measured on the main the earlier landing left. From the draft of haiku-b0152 at d409786f0: assert 19047 <= 18697 before, pass after."
+check = "uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_size.py::test_the_compact_tools_array_is_within_its_ceiling"
+expected_output = "CEILING in tests/mcp/tools/test_listed_size.py is the size of the compact tools array measured on the branch with the two earlier Tasks (19047 in the draft's sample; measured again from the text written), and the size test passes"
+created = 2026-12-11 11:42:45+00:00

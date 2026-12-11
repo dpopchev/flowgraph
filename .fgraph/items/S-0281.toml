@@ -69,6 +69,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_step.py te
 expected_output = "after the creates, push_written steps every named item through port.step; the output and the commit are unchanged (a second run prints nothing, exits 0, commits nothing and the fake records no write); a TrackerError of a step ends the push with exit 2 as a create does, the names got kept"
 created = 2026-12-11 17:27:33+00:00
 
+[[tasks]]
+id = "T-1565"
+state = "backlog"
+title = "Bring the counterpart in step after a move of its work item -> the record is committed first, then the tracker; a failure is one [WARN] line with exit 0; no tracker table makes no call"
+description = "It changes src/flowgraph/tracker/said.py, src/flowgraph/parser/command.py (two or three lines), tests/tracker/test_move_step.py (new: the start of a pushed item steps its counterpart to the mapped state; a failing fake gives the [WARN] with exit 0 and the move committed; a record with no tracker table opens no tracker) and docs/reference.md (a paragraph on a move bringing its counterpart in step, with the [WARN] line). src/flowgraph/cli.py and src/flowgraph/entry.py are not changed. From the draft of sonnet-s0281: the check exited 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/tracker/test_move_step.py && make lines'"
+expected_output = "follow(...) of src/flowgraph/tracker/said.py reads the rows before the move, steps the changes after the commit, and appends \"[WARN] tracker not reached: IDS -- fgraph tracker push brings them in step: REASON\" to the warning with the status unchanged; command_said calls it for start, block, unblock, complete, land and remove; the reason never holds the token; with tracker.name unset the rows are not read and no tracker is opened"
+created = 2026-12-11 17:27:34+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "S-0281 is worked as seven Tasks from the draft of sonnet-s0281 on 8a39b0798: the push case moved out of src/flowgraph/parser/command.py, the key tracker.tag-blocked with the default blocked (so invariant 1 holds with no setup), a step on the port that reads the counterpart and writes only the state or tags that differ (the kind tag and the blocked tag alone; a tag a person put on it is kept), the items to step chosen by comparing the rows before and after a move, fgraph tracker push stepping the named items (a second run still writes nothing), and the moves start, block, unblock, complete, land and remove stepping after the commit, a failure one [WARN] line with exit 0, no tracker table no call; a guard Task holds the other moves and the failure cases. Not taken: an unset default of tracker.tag-blocked as the other tag keys have. Decided by the developer on 2026-12-11 (go)."

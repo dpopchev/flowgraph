@@ -1,5 +1,5 @@
 id = "Q-0016"
-state = "backlog"
+state = "started"
 title = "Decide whether a pull-request landing with no tracker, run again after the host merged, is refused when main also took commits outside the record"
 description = "Raised by lane opus-s0282, ASSUMED and not run: the tracker path of S-0282 skips that check once the pull request is answered completed, the path with no tracker does not. Smallest check: in a copy of tests/functional/test_land_pull_request.py, add a commit on origin main changing a file outside .fgraph before merge_on_origin, pull, and run fgraph land again. Seen on fgraph 0.55.0 at 1d1d59dab.\nfalsified by: the landing completes at the merge commit.\nbudget: one test run, 30 minutes."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 18:21:30+00:00
+started = 2026-12-11 21:17:29+00:00
+agent = "sonnet-q0016"
 depends_on = [
     "S-0282",
 ]

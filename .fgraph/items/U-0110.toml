@@ -1,5 +1,5 @@
 id = "U-0110"
-state = "started"
+state = "completed"
 title = "Keep docs/domain-model.md in step with fgraph amend --guard, near its lines 164-171 that say no written Task can yet be made a guard"
 description = "Seen by drafter sonnet-s0288 at ec09a17ff: the line went stale with B-0156."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-11 21:28:29+00:00
 started = 2026-12-11 21:36:24+00:00
+completed = 2026-12-11 21:39:51+00:00
 agent = "haiku-u0110"
+commit = "77d820dfa"
 depends_on = [
     "S-0288",
 ]

@@ -90,3 +90,8 @@ about = [
 supersedes = [
     "B-0152#2",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1518 is removed and the same Task filed again as a guard, since a Task that changes only a test file cannot show red at fgraph complete (B-0154#2, B-0156). On the word of the developer of 2026-12-11 (raise, guard)."
+noted = 2026-12-11 12:30:08+00:00

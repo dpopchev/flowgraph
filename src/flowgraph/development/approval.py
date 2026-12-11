@@ -1,7 +1,8 @@
 """Who approves a landing: `[development] approver` of the configuration.
 
 Under developer a landing waits for the developer, who tells fgraph by the flag --approved of
-fgraph land; the flag is the word, and nothing of it is written in the record.
+fgraph land; the flag is the word, and nothing of it is written in the record. Under the merge
+pull-request with a tracker set, the merge of the pull request in the tracker is the word instead.
 """
 
 from typing import assert_never
@@ -9,7 +10,7 @@ from typing import assert_never
 from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.record import Config
 from flowgraph.record.config import DEVELOPMENT_APPROVER
-from flowgraph.record.layers import Approver, branched
+from flowgraph.record.layers import Approver, Merge, branched
 from flowgraph.work_item import WorkItemIdError, work_item_id_text
 
 # The refusal of a landing held for the developer, with the id of the work item in both places.
@@ -30,11 +31,14 @@ def check_approved(item: str, approved: bool, config: Config) -> None:
 
     Nothing is read from the record or from git: the flag, the development, the approver and the
     text of the item decide it, in that order. The development off and the trunk are left to the
-    landing, which refuses them in its own words.
+    landing, which refuses them in its own words; a pull request with a tracker set waits for its
+    merge there, which is the approval.
     """
     if approved:
         return
     if not branched(config.development):
+        return
+    if config.development.merge is Merge.PULL_REQUEST and config.tracker.name is not None:
         return
     match config.development.approver:
         case Approver.AGENT:

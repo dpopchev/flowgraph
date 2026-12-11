@@ -239,7 +239,7 @@ def command_said(
             return release_trunk(args.version, *kept, **flags)
         case "sync":
             return sync_branch(record, open_git, config)
-        case "tracker" if args.action != "plan":
+        case "tracker":
             return tracker_said(args, store, config, open_tracker, record, open_git, now)
         case "status":
             limit = start_limit_of(config)

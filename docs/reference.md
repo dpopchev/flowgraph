@@ -2086,8 +2086,9 @@ exits 2 naming `time.zone`. Times stay stored in UTC.
 `tracker.name` names the tracker the record mirrors its items in, `azure-devops`
 alone; left out it is none, and no tracker is set. `fgraph tracker plan` prints,
 one line per Feature and work item, its id and what its counterpart in the tracker
-would take, and makes no call to the tracker and reads no token. With no tracker
-set it exits 2 naming `tracker.name`, and prints no line:
+would take, and makes no call to the tracker and reads no token unless
+`tracker.team` is set and `tracker.area` or `tracker.iteration` is unset. With no
+tracker set it exits 2 naming `tracker.name`, and prints no line:
 
 ```sh
 fgraph tracker plan
@@ -2100,6 +2101,21 @@ fgraph config set tracker.type-story Issue
 fgraph tracker plan
 # F-0001	Epic	To Do	-	Proj	Sprint 1
 # S-0001	Issue	Doing	story	Proj	Sprint 1
+```
+
+With `tracker.team` set and `tracker.area` or `tracker.iteration` unset, the plan
+reads the team's default area and current iteration, shows them in those
+columns, and ends with a line each saying where the value came from, `(tracker.area)`
+for a key that is set, which wins, or `(tracker.team NAME)` for the team; a value
+the team gives none for is printed as `-`. It then needs the token as a push does
+and exits 2 naming `tracker.token-file` when none can be read, printing no line:
+
+```sh
+fgraph config set tracker.team my-team
+fgraph tracker plan
+# F-0001	Epic	To Do	-	Proj\Team	Proj\Sprint 4
+# area: Proj\Team (tracker.team my-team)
+# iteration: Proj\Sprint 4 (tracker.team my-team)
 ```
 
 The Features come first, then the work items by id; the columns are separated by

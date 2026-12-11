@@ -54,3 +54,19 @@ def resolved(tracker: Tracker, read_team: ReadTeam) -> Resolved:
         _source(tracker.area, TRACKER_AREA, given.area, team),
         _source(tracker.iteration, TRACKER_ITERATION, given.iteration, team),
     )
+
+
+def source_lines(done: Resolved) -> str:
+    """The lines that say where the area and the iteration of a plan came from, after its rows.
+
+    Empty when no team is set, or when both keys are set so the team was not read; a value the
+    team gave none for is printed as `-`.
+    """
+    team = done.tracker.team
+    if team is None or (done.area_from, done.iteration_from) == (TRACKER_AREA, TRACKER_ITERATION):
+        return ""
+    unset = f"tracker.team {team}"
+    return (
+        f"# area: {done.tracker.area or '-'} ({done.area_from or unset})\n"
+        f"# iteration: {done.tracker.iteration or '-'} ({done.iteration_from or unset})\n"
+    )

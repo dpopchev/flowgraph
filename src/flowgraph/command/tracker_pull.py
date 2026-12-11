@@ -15,6 +15,7 @@ from pathlib import Path
 from flowgraph.across.feature_item import is_feature_id
 from flowgraph.command.amend import amend_named
 from flowgraph.command.tracker_moved import blocked_in, put_back, removed_on_main
+from flowgraph.command.tracker_plan import plan_said
 from flowgraph.development.commit import OpenGit, Said, commit_written
 from flowgraph.development.git import GitError
 from flowgraph.development.on_main import check_on_main
@@ -199,7 +200,9 @@ def tracker_said(
     open_git: OpenGit,
     now: Now,
 ) -> Said:
-    """Run the action of fgraph tracker that reaches the tracker: push, drift or pull."""
+    """Run the action of fgraph tracker that may reach the tracker: plan, push, drift or pull."""
+    if args.action == "plan":
+        return plan_said(store, config, open_tracker)
     if args.action == "push":
         return push_said(store, config, open_tracker, record, open_git)
     if args.action == "drift":

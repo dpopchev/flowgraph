@@ -88,7 +88,7 @@ criteria, terms, lines and files) and the typed edges of the whole record as JSO
 | the scope of a path             | `fgraph scope` exits 0 if the brief names a path, else 1 |
 | the /goal line of Features      | `fgraph goal ID [ID ...]` prints it, for a developer     |
 | the export of the record        | `fgraph graph` prints its nodes and edges as JSON        |
-| the counterparts in a tracker   | `fgraph tracker plan` prints one line per item, no call  |
+| the counterparts in a tracker   | `fgraph tracker plan` prints one line per item, no call unless tracker.team is set  |
 |                                 | `fgraph tracker push` creates them and brings them in step |
 | the changes made in the tracker | `fgraph tracker drift` prints one line per drift and per item tagged fgraph that no record item names, writes nothing |
 |                                 | `fgraph tracker pull` takes an edited title and description, puts them back or lists them, by `tracker.resolution-text`; removes an item moved to the removed state and blocks or unblocks a started one by its blocked tag, naming who and when; puts back or lists any other state |

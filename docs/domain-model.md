@@ -3235,7 +3235,12 @@ and its merge tool.
   `flowgraph.tracker.azure_team`), before any create, and fills what is unset
   through `flowgraph.tracker.team.resolved`; a set key wins, and with no team,
   or both keys set, no call is made. A team that gives none for an unset key
-  refuses the push naming the key and the team.
+  refuses the push naming the key and the team. `fgraph tracker plan` reads the
+  team the same way, through `flowgraph.command.tracker_plan.plan_said`, only
+  when `tracker.team` is set and a key is unset: it prints the rows with the
+  resolved values, then `# area: VALUE (tracker.team NAME)` or `(tracker.area)`
+  and the same for the iteration, and with no token exits 2 naming
+  `tracker.token-file`; it takes no lock.
 - A drift is a change made in the tracker since the record last wrote a
   counterpart: a title, a description or a state of it that differs both from
   what its item implies now and from what `.fgraph/tracker-last.toml` holds

@@ -15,6 +15,7 @@ from enum import Enum
 from typing import assert_never
 
 from flowgraph.across.held_value import board, bump, command, install, most
+from flowgraph.across.tracker_keys import TRACKER_SETTINGS
 from flowgraph.item.commands import Written
 from flowgraph.record.archive import ARCHIVE_BOARD
 from flowgraph.record.config import (
@@ -124,6 +125,10 @@ KEYS = (
     Key(STATUS_REMOVED, Takes.COUNT, lambda config: listed_text(config.status.removed)),
     Key(WATCH_BUCKETS, Takes.TEXT, lambda config: buckets_text(config.watch)),
     Key(TIME_ZONE, Takes.TEXT, lambda config: config.time.name),
+    *(
+        Key(name, Takes.TEXT, lambda config, held=held: held(config.tracker))
+        for name, held in TRACKER_SETTINGS
+    ),
 )
 
 

@@ -2008,6 +2008,23 @@ fgraph config show
 # status.removed = 5
 # watch.buckets = "backlog, in-progress, completed, removed"
 # time.zone = none
+# tracker.name = none
+# tracker.type-feature = none
+# tracker.type-story = none
+# tracker.type-bug = none
+# tracker.type-spike = none
+# tracker.type-upkeep = none
+# tracker.state-backlog = none
+# tracker.state-in-progress = none
+# tracker.state-completed = none
+# tracker.state-removed = none
+# tracker.tag-feature = none
+# tracker.tag-story = none
+# tracker.tag-bug = none
+# tracker.tag-spike = none
+# tracker.tag-upkeep = none
+# tracker.area = none
+# tracker.iteration = none
 ```
 
 `none` is how a key that holds no value is listed: `parallel` without a
@@ -2037,6 +2054,50 @@ bucket whatever it says.
 IANA name as `Europe/Sofia`; left out it is none, and every time is in UTC.
 `fgraph config set time.zone Europe/Sofia` sets it, and a name that is no zone
 exits 2 naming `time.zone`. Times stay stored in UTC.
+
+`tracker.name` names the tracker the record mirrors its items in, `azure-devops`
+alone; left out it is none, and no tracker is set. `fgraph tracker plan` prints,
+one line per Feature and work item, its id and what its counterpart in the tracker
+would take, and makes no call to the tracker and reads no token. With no tracker
+set it exits 2 naming `tracker.name`, and prints no line:
+
+```sh
+fgraph tracker plan
+# fgraph: error: no tracker is set: set tracker.name with fgraph config set
+fgraph config set tracker.name azure-devops
+fgraph tracker plan
+# fgraph: error: no type is set for F-0001, a feature: set tracker.type-feature
+fgraph config set tracker.type-feature Epic
+fgraph config set tracker.type-story Issue
+fgraph tracker plan
+# F-0001	Epic	To Do	-	Proj	Sprint 1
+# S-0001	Issue	Doing	story	Proj	Sprint 1
+```
+
+The Features come first, then the work items by id; the columns are separated by
+a tab, the second the type under `tracker.type-KIND`. A kind of the record with
+no type refuses the whole plan: exit 2 naming its key, and no line printed.
+
+`tracker.state-backlog`, `-in-progress`, `-completed` and `-removed` name the
+state of the counterpart of an item in each bucket, as `To Do`, `Doing`, `Done`
+and `Removed`; a blocked item is in `in-progress`. The third column of the plan
+is that state, and a bucket the plan needs with no state refuses it as an
+unmapped kind does, naming `tracker.state-BUCKET`.
+
+`tracker.tag-feature`, `-story`, `-bug`, `-spike` and `-upkeep` name the tag
+the counterpart of an item of that kind carries, as `story` for a Story. The
+fourth column of the plan is that tag, and `-` when the key is unset: an unset
+tag is never refused.
+
+`tracker.area` and `tracker.iteration` name the area path and the iteration path
+every counterpart of the record is put in, one value each for the whole record,
+as `Proj` and `Sprint 1`. They are the fifth and sixth columns of the plan, `-`
+when unset, and an unset one is never refused.
+
+`tracker.type-feature`, `-story`, `-bug`, `-spike` and `-upkeep` name the type
+the counterpart of an item of that kind takes in the tracker, as `Epic` for a
+Feature and `Issue` for a Story; each is a free text, never checked, and none
+when unset. `fgraph config unset tracker.type-upkeep` returns one to none.
 
 `development.mode` is where a work item is developed: `branch`, the default, or
 `trunk`, for a repository whose work tree is the live artifact. On the trunk a
@@ -2093,6 +2154,23 @@ fgraph config show
 # status.removed = 5
 # watch.buckets = "backlog, in-progress, completed, removed"
 # time.zone = none
+# tracker.name = none
+# tracker.type-feature = none
+# tracker.type-story = none
+# tracker.type-bug = none
+# tracker.type-spike = none
+# tracker.type-upkeep = none
+# tracker.state-backlog = none
+# tracker.state-in-progress = none
+# tracker.state-completed = none
+# tracker.state-removed = none
+# tracker.tag-feature = none
+# tracker.tag-story = none
+# tracker.tag-bug = none
+# tracker.tag-spike = none
+# tracker.tag-upkeep = none
+# tracker.area = none
+# tracker.iteration = none
 ```
 
 VALUE is a text, read by what its key takes and never guessed from the text,
@@ -2125,6 +2203,23 @@ so `fgraph config set development.gate true` names the command `true`:
 | `status.removed`       | a whole number of 1 or more, or `all`                      | `fgraph config set status.removed 5`              |
 | `watch.buckets`        | the buckets to show, separated by commas                   | `fgraph config set watch.buckets "backlog, in-progress"` |
 | `time.zone`            | an IANA time zone name, as `Europe/Sofia`                  | `fgraph config set time.zone Europe/Sofia`        |
+| `tracker.name`         | `azure-devops`                                             | `fgraph config set tracker.name azure-devops`     |
+| `tracker.type-feature` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-feature Epic` |
+| `tracker.type-story` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-story Issue` |
+| `tracker.type-bug` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-bug Issue` |
+| `tracker.type-spike` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-spike Issue` |
+| `tracker.type-upkeep` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-upkeep Issue` |
+| `tracker.state-backlog` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-backlog "To Do"` |
+| `tracker.state-in-progress` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-in-progress "To Do"` |
+| `tracker.state-completed` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-completed "To Do"` |
+| `tracker.state-removed` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-removed "To Do"` |
+| `tracker.tag-feature` | a tag of the tracker | `fgraph config set tracker.tag-feature feature` |
+| `tracker.tag-story` | a tag of the tracker | `fgraph config set tracker.tag-story story` |
+| `tracker.tag-bug` | a tag of the tracker | `fgraph config set tracker.tag-bug bug` |
+| `tracker.tag-spike` | a tag of the tracker | `fgraph config set tracker.tag-spike spike` |
+| `tracker.tag-upkeep` | a tag of the tracker | `fgraph config set tracker.tag-upkeep upkeep` |
+| `tracker.area` | an area path of the tracker | `fgraph config set tracker.area Proj` |
+| `tracker.iteration` | an iteration path of the tracker | `fgraph config set tracker.iteration "Sprint 1"` |
 
 The whole file is read back as a configuration before it replaces the one in
 the record. A key the configuration does not have, a value the key does not

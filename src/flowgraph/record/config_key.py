@@ -36,6 +36,39 @@ DEVELOPMENT_SHARED_PATHS = "development.shared_paths"
 # The key of the command a completion runs on the files of its Task, as a refusal names it.
 DEVELOPMENT_LINT = "development.lint"
 
+# The key that names the tracker the record mirrors its items in, as a refusal names it.
+TRACKER_NAME = "tracker.name"
+
+# The kinds of item of the record the tracker holds a counterpart of, as a key names each.
+TRACKER_KINDS = ("feature", "story", "bug", "spike", "upkeep")
+
+
+def tracker_type(kind: str) -> str:
+    """The key that names the type of the counterpart of an item of that kind."""
+    return f"tracker.type-{kind}"
+
+
+def tracker_tag(kind: str) -> str:
+    """The key that names the tag of the counterpart of an item of that kind."""
+    return f"tracker.tag-{kind}"
+
+
+# The key of the area path every counterpart of the record is put in.
+TRACKER_AREA = "tracker.area"
+
+# The key of the iteration path every counterpart of the record is put in.
+TRACKER_ITERATION = "tracker.iteration"
+
+
+# The buckets of the flow a counterpart is in, as a key names each.
+TRACKER_BUCKETS = ("backlog", "in-progress", "completed", "removed")
+
+
+def tracker_state(bucket: str) -> str:
+    """The key that names the state of the counterpart of an item in that bucket."""
+    return f"tracker.state-{bucket}"
+
+
 # The key that turns the commits of the record off, as a refusal names it.
 GIT_COMMIT = "git.commit"
 

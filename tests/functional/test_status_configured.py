@@ -99,15 +99,32 @@ def from_heading(out: str, heading: str, to: str | None = None) -> list[str]:
 
 
 class TestConfigShow:
-    def test_config_show_lists_the_status_watch_and_time_keys(self, tmp_path: Path) -> None:
+    def test_config_show_lists_the_status_watch_time_and_tracker_keys(self, tmp_path: Path) -> None:
         shown = after(tmp_path, [], None, ["config", "show"])
-        assert shown.out.splitlines()[-6:] == [
+        assert shown.out.splitlines()[-23:] == [
             "status.backlog = 1",
             'status.in-progress = "all"',
             "status.completed = 5",
             "status.removed = 5",
             'watch.buckets = "backlog, in-progress, completed, removed"',
             "time.zone = none",
+            "tracker.name = none",
+            "tracker.type-feature = none",
+            "tracker.type-story = none",
+            "tracker.type-bug = none",
+            "tracker.type-spike = none",
+            "tracker.type-upkeep = none",
+            "tracker.state-backlog = none",
+            "tracker.state-in-progress = none",
+            "tracker.state-completed = none",
+            "tracker.state-removed = none",
+            "tracker.tag-feature = none",
+            "tracker.tag-story = none",
+            "tracker.tag-bug = none",
+            "tracker.tag-spike = none",
+            "tracker.tag-upkeep = none",
+            "tracker.area = none",
+            "tracker.iteration = none",
         ]
 
 

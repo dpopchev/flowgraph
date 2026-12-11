@@ -30,9 +30,8 @@ alone too) or never, `none`, the default. `[archive] board` is the path of the `
 board 1 the record points at, with no default, so left out the record points at none. `[limits]
 started` and `agent` limit the work items started and the work items an agent holds. Each layer
 is a value (`flowgraph.record.layers`). `[status]` sets how many lines each bucket lists and
-`[watch] buckets` the buckets a frame of watch shows (`flowgraph.record.listing`). What a file
-refused says is `flowgraph.record.config_refusal`, and the tables of the file are
-`flowgraph.record.config_file`.
+`[watch] buckets` the buckets a frame of watch shows (`flowgraph.record.listing`).
+Refusals are `config_refusal`, the file tables `config_file`, `[tracker]` `tracker` (all record).
 """
 
 import tomllib
@@ -71,6 +70,7 @@ from flowgraph.record.listing import (
     make_watch_shows,
 )
 from flowgraph.record.time_zone import TimeZone, make_time_zone
+from flowgraph.record.tracker import Tracker, make_tracker
 
 # The dotted names of the keys, offered here as the importers name them; defined in config_key.
 DELIVERY_BUMP = config_key.DELIVERY_BUMP
@@ -106,6 +106,7 @@ class Config:
     status: StatusLists
     watch: WatchShows
     time: TimeZone
+    tracker: Tracker
 
 
 # The configuration of the record in that directory; the defaults when it holds no config.toml.
@@ -188,6 +189,7 @@ def make_config(text: str) -> Config:
         status=make_status_lists(held.status),
         watch=make_watch_shows(held.watch),
         time=make_time_zone(held.time),
+        tracker=make_tracker(held.tracker),
     )
 
 

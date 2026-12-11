@@ -1,0 +1,34 @@
+"""The tracker keys of the configuration: each dotted name with how it reads the tracker table.
+
+Split from `flowgraph.across.record_setting`, which lists them among every key.
+"""
+
+from collections.abc import Callable
+
+from flowgraph.record.config_key import (
+    TRACKER_AREA,
+    TRACKER_BUCKETS,
+    TRACKER_ITERATION,
+    TRACKER_KINDS,
+    TRACKER_NAME,
+    tracker_state,
+    tracker_tag,
+    tracker_type,
+)
+from flowgraph.record.tracker import Tracker
+
+# The value a tracker holds under a key, None when it holds none.
+Held = Callable[[Tracker], str | None]
+
+# Every tracker key in the order it is listed, with how it reads the tracker.
+TRACKER_SETTINGS: tuple[tuple[str, Held], ...] = (
+    (TRACKER_NAME, lambda tracker: None if tracker.name is None else tracker.name.value),
+    *((tracker_type(kind), lambda t, kind=kind: t.types.get(kind)) for kind in TRACKER_KINDS),
+    *(
+        (tracker_state(bucket), lambda t, bucket=bucket: t.states.get(bucket))
+        for bucket in TRACKER_BUCKETS
+    ),
+    *((tracker_tag(kind), lambda t, kind=kind: t.tags.get(kind)) for kind in TRACKER_KINDS),
+    (TRACKER_AREA, lambda tracker: tracker.area),
+    (TRACKER_ITERATION, lambda tracker: tracker.iteration),
+)

@@ -22,6 +22,7 @@ READS = (
     "scope",
     "context",
     "shortfall",
+    "tracker",
     "mcp",
 )
 

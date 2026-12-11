@@ -29,67 +29,100 @@ invariants = [
 
 [[tasks]]
 id = "T-1536"
-state = "backlog"
+state = "completed"
 title = "Add the command fgraph tracker plan and the key tracker.name -> the plan prints one line per Feature and work item, starting with its id"
 description = "It changes src/flowgraph/record/config_file.py (a new [tracker] table with name, which takes azure-devops alone), src/flowgraph/record/config_key.py, src/flowgraph/record/config.py, src/flowgraph/record/config_text.py (its PURPOSE line), src/flowgraph/record/config_refusal.py, src/flowgraph/across/record_setting.py (KEYS), src/flowgraph/parser/tracker.py (new), src/flowgraph/parser/arguments.py, src/flowgraph/parser/locked.py (READS), src/flowgraph/parser/views.py, src/flowgraph/tracker/__init__.py and src/flowgraph/tracker/plan.py (new package), tests/tracker/test_plan.py (new), tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, tests/parser/test_help.py, docs/reference.md (the config show listings near lines 1985 and 2089, the key table near 2121, a section for fgraph tracker plan), docs/domain-model.md (the key list near 4173) and README.md (a command row and tracker/ in the package table). From the draft of sonnet-s0279 at 9043caf59: the check exited 4 on main; a sample with the key and a stub command failed 5 tests (the three listings of config show, test_config_show_lists_the_status_watch_and_time_keys and test_every_command_kind_under_add_and_action_under_config_has_its_help), 8888 passed."
 check = "bash -c 'export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t; R=$(pwd); d=$(mktemp -d); cd $d; git init -q; f=\"uv run --project $R fgraph\"; $f init >/dev/null && $f add feature \"F one\" --criterion \"c\" >/dev/null || exit 3; $f tracker plan >out 2>err; test $? -eq 2 && grep -q \"tracker.name\" err || exit 4; $f config set tracker.name azure-devops >/dev/null || exit 5; $f tracker plan | grep -q \"^F-0001\"'"
 expected_output = "with tracker.name unset, fgraph tracker plan exits 2 with a line naming tracker.name; with tracker.name = azure-devops, it prints one line per Feature and work item starting with its id (F-0001 first); no network call, no token read"
 created = 2026-12-11 13:46:28+00:00
+started = 2026-12-11 14:08:23+00:00
+completed = 2026-12-11 14:12:49+00:00
+commit = "5f8d75bb4cc1ea7ec9e7f2b9ee855b5eb1341eef"
 
 [[tasks]]
 id = "T-1537"
-state = "backlog"
+state = "completed"
 title = "Add the keys tracker.type-feature, -story, -bug, -spike and -upkeep -> fgraph config sets, lists and unsets each"
 description = "It changes src/flowgraph/record/config_file.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config.py, src/flowgraph/record/config_text.py, src/flowgraph/across/record_setting.py (KEYS), tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, tests/record/config/test_config.py, docs/reference.md (listings and key table) and docs/domain-model.md (key list). Flat keys, per S-0279#1: no change to with_setting or without_setting. A type name is free text, never checked. From the draft of sonnet-s0279: the nested form of this check exited 4 on main (no such key)."
 check = "bash -c 'export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t; R=$(pwd); d=$(mktemp -d); cd $d; git init -q; f=\"uv run --project $R fgraph\"; $f init >/dev/null || exit 3; $f config set tracker.type-feature Epic >/dev/null || exit 4; $f config show | grep -qF \"tracker.type-feature = \\\"Epic\\\"\" || exit 5; $f config set tracker.type-upkeep x >/dev/null || exit 6; $f config unset tracker.type-upkeep >/dev/null || exit 7; $f config show | grep -qF \"tracker.type-upkeep = none\"'"
 expected_output = "fgraph config set tracker.type-feature Epic is kept and fgraph config show lists tracker.type-feature = \"Epic\"; fgraph config unset tracker.type-upkeep returns it to none"
 created = 2026-12-11 13:46:29+00:00
+started = 2026-12-11 14:12:51+00:00
+completed = 2026-12-11 14:16:13+00:00
+commit = "8261dca30480f1d98715e66426f3e273c40f9d84"
 
 [[tasks]]
 id = "T-1538"
-state = "backlog"
+state = "completed"
 title = "Print the type in fgraph tracker plan and refuse an unmapped kind -> F-0001 then Epic; a kind with no type exits 2 naming its key and prints no line"
 description = "It changes src/flowgraph/tracker/plan.py, src/flowgraph/parser/views.py, tests/tracker/test_plan.py and docs/reference.md (the plan section and its example). From the draft of sonnet-s0279: the check exited 4 on main."
 check = "bash -c 'export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t; R=$(pwd); d=$(mktemp -d); cd $d; git init -q; f=\"uv run --project $R fgraph\"; $f init >/dev/null; $f add feature \"F one\" --criterion c >/dev/null; $f add story \"S one\" --parent F-0001 --realizes 1 --given g --when w --invariant a --invariant b >/dev/null || exit 3; $f config set tracker.name azure-devops >/dev/null || exit 4; $f tracker plan >o 2>e; test $? -eq 2 || exit 5; test ! -s o || exit 6; grep -qF tracker.type-feature e || exit 7; $f config set tracker.type-feature Epic >/dev/null || exit 8; $f tracker plan >o 2>e; test $? -eq 2 || exit 9; grep -qF tracker.type-story e || exit 10; $f config set tracker.type-story Issue >/dev/null || exit 11; $f tracker plan >o || exit 12; grep -qP \"^F-0001\\tEpic\" o && grep -qP \"^S-0001\\tIssue\" o'"
 expected_output = "the second column of each line is the type under tracker.type-KIND; a kind of the record with no type refuses the whole plan with exit 2 naming its key, stdout empty"
 created = 2026-12-11 13:46:30+00:00
+started = 2026-12-11 14:16:14+00:00
+completed = 2026-12-11 14:17:46+00:00
+commit = "d6d9ab59813f57cc2a4936a6d9d685e13bc0710d"
 
 [[tasks]]
 id = "T-1539"
-state = "backlog"
+state = "completed"
 title = "Add the keys tracker.state-backlog, -in-progress, -completed and -removed and print the state -> a bucket with no state exits 2 naming its key"
 description = "It changes src/flowgraph/record/config_file.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config.py, src/flowgraph/record/config_text.py, src/flowgraph/across/record_setting.py, src/flowgraph/tracker/plan.py, tests/tracker/test_plan.py (a started Story and a removed Bug among its cases), tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, docs/reference.md and docs/domain-model.md. From the draft of sonnet-s0279: the check failed on main."
 check = "bash -c 'export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t; R=$(pwd); d=$(mktemp -d); cd $d; git init -q; f=\"uv run --project $R fgraph\"; $f init >/dev/null; $f add feature \"F one\" --criterion c >/dev/null; $f add story \"S one\" --parent F-0001 --realizes 1 --given g --when w --invariant a --invariant b >/dev/null || exit 3; $f config set tracker.name azure-devops >/dev/null; $f config set tracker.type-feature Epic >/dev/null; $f config set tracker.type-story Issue >/dev/null; $f tracker plan >o 2>e; test $? -eq 2 || exit 4; test ! -s o || exit 5; grep -qF tracker.state-backlog e || exit 6; for b in backlog in-progress completed removed; do $f config set tracker.state-$b \"State $b\" >/dev/null || exit 7; done; $f tracker plan >o || exit 8; grep -qP \"^F-0001\\tEpic\\tState backlog\" o && grep -qP \"^S-0001\\tIssue\\tState backlog\" o'"
 expected_output = "the third column is the state of the item's bucket under tracker.state-BUCKET (a blocked item is in in-progress); a bucket the plan needs with no state refuses the plan with exit 2 naming its key, stdout empty"
 created = 2026-12-11 13:46:32+00:00
+started = 2026-12-11 14:17:47+00:00
+completed = 2026-12-11 14:20:26+00:00
+commit = "fd45e43063a75e5d700f68465f8b3b14985ad430"
 
 [[tasks]]
 id = "T-1540"
-state = "backlog"
+state = "completed"
 title = "Add the keys tracker.tag-feature, -story, -bug, -spike and -upkeep and print the tags -> a kind with no tag prints -"
 description = "It changes src/flowgraph/record/config_file.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config.py, src/flowgraph/record/config_text.py, src/flowgraph/across/record_setting.py, src/flowgraph/tracker/plan.py, tests/tracker/test_plan.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, docs/reference.md and docs/domain-model.md. From the draft of sonnet-s0279: the check failed on main."
 check = "bash -c 'export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t; R=$(pwd); d=$(mktemp -d); cd $d; git init -q; f=\"uv run --project $R fgraph\"; $f init >/dev/null; $f add feature \"F one\" --criterion c >/dev/null; $f add story \"S one\" --parent F-0001 --realizes 1 --given g --when w --invariant a --invariant b >/dev/null || exit 3; $f config set tracker.name azure-devops >/dev/null; $f config set tracker.type-feature Epic >/dev/null; $f config set tracker.type-story Issue >/dev/null; for b in backlog in-progress completed removed; do $f config set tracker.state-$b \"State $b\" >/dev/null; done; $f tracker plan >o || exit 4; grep -qP \"^S-0001\\tIssue\\tState backlog\\t-\" o || exit 5; $f config set tracker.tag-story story >/dev/null || exit 6; $f tracker plan >o || exit 7; grep -qP \"^S-0001\\tIssue\\tState backlog\\tstory\" o && grep -qP \"^F-0001\\tEpic\\tState backlog\\t-\" o'"
 expected_output = "the fourth column is the tag under tracker.tag-KIND, or - when it is unset; an unset tag is never refused"
 created = 2026-12-11 13:46:33+00:00
+started = 2026-12-11 14:20:27+00:00
+completed = 2026-12-11 14:23:01+00:00
+commit = "daac72e55a8002c86a199bbf390f2cd43922c8ad"
 
 [[tasks]]
 id = "T-1541"
-state = "backlog"
+state = "completed"
 title = "Add the keys tracker.area and tracker.iteration and print them -> the last two columns are the area and the iteration, - when unset"
 description = "It changes src/flowgraph/record/config_file.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config.py, src/flowgraph/record/config_text.py, src/flowgraph/across/record_setting.py, src/flowgraph/tracker/plan.py, tests/tracker/test_plan.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, docs/reference.md and docs/domain-model.md. From the draft of sonnet-s0279: the check exited 4 on main (tracker.area is no key of the configuration)."
 check = "bash -c 'export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t; R=$(pwd); d=$(mktemp -d); cd $d; git init -q; f=\"uv run --project $R fgraph\"; $f init >/dev/null; $f add feature \"F one\" --criterion c >/dev/null; $f add story \"S one\" --parent F-0001 --realizes 1 --given g --when w --invariant a --invariant b >/dev/null || exit 3; $f config set tracker.name azure-devops >/dev/null; $f config set tracker.type-feature Epic >/dev/null; $f config set tracker.type-story Issue >/dev/null; for b in backlog in-progress completed removed; do $f config set tracker.state-$b \"State $b\" >/dev/null; done; $f config set tracker.tag-story story >/dev/null; $f tracker plan >o || exit 4; grep -qP \"^S-0001\\tIssue\\tState backlog\\tstory\\t-\\t-$\" o || exit 5; $f config set tracker.area Proj >/dev/null || exit 6; $f config set tracker.iteration \"Sprint 1\" >/dev/null || exit 7; $f tracker plan >o || exit 8; grep -qP \"^S-0001\\tIssue\\tState backlog\\tstory\\tProj\\tSprint 1$\" o'"
 expected_output = "the fifth and sixth columns are tracker.area and tracker.iteration, one value each for the whole record, - when unset"
 created = 2026-12-11 13:46:34+00:00
+started = 2026-12-11 14:23:04+00:00
+completed = 2026-12-11 14:26:06+00:00
+commit = "e025630c31da301f1a9505cb5e0a182b90d62dd2"
 
 [[tasks]]
 id = "T-1542"
-state = "backlog"
+state = "completed"
 title = "Add tests/tracker/test_plan_offline.py -> fgraph tracker plan makes no network call and reads no token"
 description = "It changes tests/tracker/test_plan_offline.py alone (new). A guard: its file is a test alone, so fgraph complete cannot show it red; it goes last so it holds the plan of the six earlier Tasks."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_plan_offline.py"
 guard = true
 expected_output = "tests/tracker/test_plan_offline.py runs the plan with socket patched to raise and AZURE_DEVOPS_TOKEN, AZURE_DEVOPS_EXT_PAT and SYSTEM_ACCESSTOKEN unset, and asserts the output is the same"
 created = 2026-12-11 13:46:35+00:00
+started = 2026-12-11 14:26:08+00:00
+completed = 2026-12-11 14:36:00+00:00
+commit = "56eb9ce4e94f81e7ec3fefc76bdc3eaf026a7ddf"
+
+[[tasks]]
+id = "T-1543"
+state = "completed"
+title = "Move the tracker keys out of config.py and record_setting.py into modules of their own -> no module of src above 250 lines, behavior unchanged"
+description = "It changes src/flowgraph/record/config.py (304 lines: the Tracker dataclass, _make_tracker and the tracker key helpers tracker_type, tracker_state, tracker_tag, TRACKER_KINDS and TRACKER_BUCKETS move out), src/flowgraph/record/tracker.py (new), src/flowgraph/record/config_file.py (TrackerTable may move with them), src/flowgraph/across/record_setting.py (256 lines: the tracker Keys of KEYS move out), src/flowgraph/across/tracker_keys.py (new), and the modules that import those names: src/flowgraph/tracker/plan.py, src/flowgraph/tracker/__init__.py, tests/record/config/test_config.py and tests/tracker/test_plan.py. No behavior changes: a refactoring under green. Found by lane sonnet-s0279: make check stopped at the lines gate (MAX_LINES 250 of mk/python.mk) before the commit of T-1542, after T-1536 to T-1541 grew both files."
+check = "bash -c 'make lines && uv run pytest -q -p no:cacheprovider tests/record tests/across tests/tracker tests/functional/test_config_command.py tests/functional/test_status_configured.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright'"
+expected_output = "src/flowgraph/record/tracker.py holds the Tracker data, its smart constructor and the tracker key helpers, imported by src/flowgraph/record/config.py; src/flowgraph/across/tracker_keys.py holds the tracker entries of KEYS, imported by src/flowgraph/across/record_setting.py; make lines passes and the tests of config, setting and plan pass unchanged"
+created = 2026-12-11 14:28:30+00:00
+started = 2026-12-11 14:28:54+00:00
+completed = 2026-12-11 14:33:20+00:00
+commit = "da63ba4c1ffa76b1f1ec648513b75cf075b1d78e"
 
 [[knowledge]]
 kind = "decision"
@@ -100,3 +133,8 @@ about = [
     "mapping",
     "configuration",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1543 is added and worked before the guard T-1542: it moves the tracker keys out of src/flowgraph/record/config.py (304 lines) and src/flowgraph/across/record_setting.py (256 lines), which T-1536 to T-1541 left above the 250 lines of make lines, so the gate refused the last commit. The behavior and the criterion of S-0279 are unchanged. Decided by the coordinator on 2026-12-11."
+noted = 2026-12-11 14:28:44+00:00

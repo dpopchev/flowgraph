@@ -85,7 +85,24 @@ def test_show_lists_every_key_at_its_default_on_a_record_without_a_config_file(
         "status.completed = 5\n"
         "status.removed = 5\n"
         'watch.buckets = "backlog, in-progress, completed, removed"\n'
-        "time.zone = none\n",
+        "time.zone = none\n"
+        "tracker.name = none\n"
+        "tracker.type-feature = none\n"
+        "tracker.type-story = none\n"
+        "tracker.type-bug = none\n"
+        "tracker.type-spike = none\n"
+        "tracker.type-upkeep = none\n"
+        "tracker.state-backlog = none\n"
+        "tracker.state-in-progress = none\n"
+        "tracker.state-completed = none\n"
+        "tracker.state-removed = none\n"
+        "tracker.tag-feature = none\n"
+        "tracker.tag-story = none\n"
+        "tracker.tag-bug = none\n"
+        "tracker.tag-spike = none\n"
+        "tracker.tag-upkeep = none\n"
+        "tracker.area = none\n"
+        "tracker.iteration = none\n",
         "",
     )
 

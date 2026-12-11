@@ -4,6 +4,8 @@ Strict, so no value is read as another type; `flowgraph.record.config` builds th
 of it.
 """
 
+from enum import StrEnum
+
 from pydantic import BaseModel, ConfigDict, Field
 
 from flowgraph.record.archive import ArchiveTable
@@ -65,6 +67,39 @@ class _DeliveryTable(_Table):
     install: str | None = Field(default=None, pattern=r"\S")
 
 
+class TrackerName(StrEnum):
+    """The trackers a record may name: each is its word in the file."""
+
+    AZURE_DEVOPS = "azure-devops"
+
+
+class TrackerTable(_Table):
+    """What `[tracker]` holds; a key left out is none, which is no tracker set."""
+
+    # Not strict, so that the word of the file is read as the tracker it names.
+    name: TrackerName | None = Field(default=None, strict=False)
+    # A text that holds a character other than a blank: the type of the counterpart of a kind.
+    type_feature: str | None = Field(default=None, alias="type-feature", pattern=r"\S")
+    type_story: str | None = Field(default=None, alias="type-story", pattern=r"\S")
+    type_bug: str | None = Field(default=None, alias="type-bug", pattern=r"\S")
+    type_spike: str | None = Field(default=None, alias="type-spike", pattern=r"\S")
+    type_upkeep: str | None = Field(default=None, alias="type-upkeep", pattern=r"\S")
+    # A text that holds a character other than a blank: the state of the counterpart of a bucket.
+    state_backlog: str | None = Field(default=None, alias="state-backlog", pattern=r"\S")
+    state_in_progress: str | None = Field(default=None, alias="state-in-progress", pattern=r"\S")
+    state_completed: str | None = Field(default=None, alias="state-completed", pattern=r"\S")
+    state_removed: str | None = Field(default=None, alias="state-removed", pattern=r"\S")
+    # A text that holds a character other than a blank: the area and the iteration of the record.
+    area: str | None = Field(default=None, pattern=r"\S")
+    iteration: str | None = Field(default=None, pattern=r"\S")
+    # A text that holds a character other than a blank: the tag of the counterpart of a kind.
+    tag_feature: str | None = Field(default=None, alias="tag-feature", pattern=r"\S")
+    tag_story: str | None = Field(default=None, alias="tag-story", pattern=r"\S")
+    tag_bug: str | None = Field(default=None, alias="tag-bug", pattern=r"\S")
+    tag_spike: str | None = Field(default=None, alias="tag-spike", pattern=r"\S")
+    tag_upkeep: str | None = Field(default=None, alias="tag-upkeep", pattern=r"\S")
+
+
 class ConfigFile(_Table):
     """What the file holds: a table per layer; a table left out holds its defaults."""
 
@@ -76,3 +111,4 @@ class ConfigFile(_Table):
     status: StatusTable = StatusTable()
     watch: WatchTable = WatchTable()
     time: TimeTable = TimeTable()
+    tracker: TrackerTable = TrackerTable()

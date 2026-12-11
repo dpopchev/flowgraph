@@ -114,12 +114,13 @@ waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1567"
-state = "backlog"
+state = "started"
 title = "Sort the import of TRACKER_TAG_BLOCKED in src/flowgraph/across/tracker_keys.py -> ruff passes on the file"
 description = "It changes src/flowgraph/across/tracker_keys.py alone: the order of one import that T-1561 left unsorted, found by make check before the commit of T-1566 (ruff I001), the case B-0127 holds. Worked before T-1566."
 check = "uv run ruff check src/flowgraph/across/tracker_keys.py"
 expected_output = "src/flowgraph/across/tracker_keys.py imports TRACKER_TAG_BLOCKED in the order ruff wants (after TRACKER_PROJECT), so ruff check reports no I001 there"
 created = 2026-12-11 17:38:32+00:00
+started = 2026-12-11 17:38:41+00:00
 
 [[knowledge]]
 kind = "decision"

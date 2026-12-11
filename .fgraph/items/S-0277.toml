@@ -13,3 +13,15 @@ amends = "S-0197"
 given = "a record whose configuration sets time.zone = \"Europe/Sofia\""
 when = "the developer reads a time fgraph prints in text: a day of show, knowledge, about or brief, or the head of a frame of watch"
 then = "each time is in Europe/Sofia and says so (2026-12-11 EET; the frame of watch with +02:00); with time.zone unset every time stays in UTC as S-0197 prints it; fgraph config set time.zone with a name that is not a zone is refused with exit 2"
+
+[[knowledge]]
+kind = "decision"
+text = "Every time a text renderer of fgraph prints is shown in the zone the configuration key time.zone names (an IANA name, as Europe/Sofia), said by its abbreviation (2026-12-11 EET), the frame of watch with its offset; with time.zone unset it stays the day in UTC followed by UTC, as S-0197#3 ruled. Times stay stored in UTC and the JSON keeps +00:00, since other tools read it. Not taken: JSON times converted to the configured zone too. Decided by the developer on 2026-12-11 (file), in place of S-0197#3."
+noted = 2026-12-11 06:56:41+00:00
+mark = "standing"
+about = [
+    "configuration",
+]
+supersedes = [
+    "S-0197#3",
+]

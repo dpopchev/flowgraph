@@ -1,5 +1,5 @@
 id = "U-0100"
-state = "started"
+state = "completed"
 title = "Keep docs/domain-model.md in step with the no at fgraph verify of a Bug stated with a test, which files a Bug keeping that test"
 description = "From S-0260#1 (lane sonnet-s0260): docs/domain-model.md near lines 918-925 does not say that the no at verify of a Bug stated with a test files a Bug keeping that test; docs/reference.md does. Filed on the word of the developer of 2026-12-11 (close). Its one Task changes docs/domain-model.md."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-11 06:53:23+00:00
 started = 2026-12-11 07:40:52+00:00
+completed = 2026-12-11 07:45:53+00:00
 agent = "haiku-u0100"
+commit = "0a179205a"
 filed_during = "S-0260"
 
 [criterion]

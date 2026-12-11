@@ -50,3 +50,13 @@ about = [
     "task",
     "guard",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Seen once on 2026-12-11 by lane haiku-b0157: the tool complete of fgraph mcp 0.51.0, run while fgraph 0.53.0 was installed, refused T-1532 with \"its check ... exited with status 2\", while the same check exited 0 in the worktree and fgraph complete T-1532 --commit d651e5d7 from the command line completed it. Inferred, not tested: the server not reconnected after the release. Filed as a Bug if it is seen again after a reconnect."
+noted = 2026-12-11 13:11:37+00:00
+mark = "open"
+about = [
+    "mcp-server",
+    "check",
+]

@@ -1,0 +1,3 @@
+name = "tracker"
+meaning = "The external system that holds a counterpart of each Feature and work item of a record, named by the tracker table of the configuration."
+added = 2026-12-11 11:21:53.592172+00:00

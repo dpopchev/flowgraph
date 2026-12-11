@@ -61,6 +61,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker
 expected_output = "in a record pushed to the fake tracker with merge pull-request, fgraph land S-0001 holds, checks and drops the merge, publishes the branch, asks the fake once to open a pull request (repository from the origin url, source the wi/ branch, target main, title ID and title, the external name linked), prints \"pushed BRANCH to origin\", \"opened its pull request: URL\" and \"S-0001 is not completed: it waits for the merge of its pull request -- run fgraph land S-0001 again once it is merged\", exits 0, S-0001 in progress; the tracker is opened, the counterpart and the repository read before the branch is published"
 created = 2026-12-11 18:03:03+00:00
 
+[[tasks]]
+id = "T-1572"
+state = "backlog"
+title = "Read the pull request of the branch before opening one -> a rerun while it is open opens none and says it waits"
+description = "It changes src/flowgraph/tracker/port.py (FindPullRequest, the PullRequest sum, the Port field), src/flowgraph/command/land_pull.py, src/flowgraph/command/land.py (the read before check_holds_main and merged_by), tests/tracker/pushed.py, tests/functional/test_land_tracker_rerun.py (new) and docs/reference.md. From the draft of opus-s0282: the check exited 4 on main."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_rerun.py"
+expected_output = "Port.find_pull_request(repository, branch) returns the latest pull request or none; a second fgraph land S-0001 exits 0 with the fake still holding one pull request, prints \"its pull request URL is open: S-0001 waits for its merge\", holds no merge, pushes nothing, S-0001 in progress"
+created = 2026-12-11 18:03:04+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "Under development.merge = pull-request with tracker.name set, the merge of the pull request in Azure DevOps is the approval of the developer: fgraph land opens it, waits, and completes the work item once it is merged, with no --approved, while every other combination under development.approver = developer keeps the refusal that asks for --approved. Why: the developer approves once, where they merge, and the criterion of S-0282 runs as written. Not taken: fgraph land ID --approved to open the pull request (two approvals). S-0282 is worked as ten Tasks from the draft of opus-s0282 on c04dc2fc6: this exception, two splits for make lines, the open, the rerun while open, the completion after the merge at its merge commit with main caught up, the refusal of an abandoned one, the Azure DevOps calls, the repository read from the remote (no key), and a guard of the refusals. A pull request is titled ID and title; a rerun while open pushes nothing; an abandoned one is reactivated, never replaced; an item with no external name is refused. The term repository is added. Decided by the developer on 2026-12-11 (merge approves)."

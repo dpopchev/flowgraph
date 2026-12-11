@@ -65,6 +65,15 @@ check = "bash -c 'export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NA
 expected_output = "a Feature file takes the top-level key external_name; fgraph show F-0001 prints \"  external name AB#6\" only when it has one; the show JSON gains external_name; an amend and a start keep it"
 created = 2026-12-11 15:08:10+00:00
 
+[[tasks]]
+id = "T-1548"
+state = "backlog"
+title = "Keep the external name of each counterpart fgraph tracker push creates -> its item file holds it, fgraph show prints it, and the push is one commit of the record"
+description = "It changes src/flowgraph/tracker/push.py, src/flowgraph/tracker/__init__.py, src/flowgraph/work_item/ports.py or src/flowgraph/work_item/external.py (new; the change function that names a work item), src/flowgraph/feature/state.py (naming a Feature), src/flowgraph/parser/command.py (the commit, through commit_written), tests/tracker/test_push_names.py (new) and docs/reference.md (the push section). From the draft of opus-s0280: the check exited 4 on main."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_names.py"
+expected_output = "after a push on the fake, fgraph show S-0001 and F-0001 print the names the fake gave, the files hold external_name, and one commit holds the files"
+created = 2026-12-11 15:08:13+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "S-0280 is fgraph tracker push, worked as ten Tasks from the draft of opus-s0280 on 8c454f885: the push over an injected port against a fake, a refactoring of src/flowgraph/work_item/model.py for room, external_name kept in the files of a work item and of a Feature (fgraph show prints it on its own line, external name AB#7), the names written in one commit, a second run sending nothing, a push that fails midway keeping and committing the names it got so no counterpart is made twice, the keys tracker.organization and tracker.project, the key tracker.token-file (held from config_set of fgraph mcp; the token read from that file alone), and the Azure DevOps adapter over urllib, REST api 7.1. A push creates a counterpart only for an item with no external name (bringing one in step is S-0281's); an unset organization, project, area or iteration refuses the push with exit 2 naming its key; an unset tag sends none; area and iteration paths take the backslash form of Azure DevOps. The terms token and organization are added; the project of Azure DevOps takes no term. Not taken: a token from an environment variable, a refusal of a token file inside the repository. Decided by the developer on 2026-12-11 (go)."

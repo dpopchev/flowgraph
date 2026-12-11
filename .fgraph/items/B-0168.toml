@@ -18,6 +18,11 @@ progress = [
 ]
 amends = "S-0290"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0168 on main at 6154494e2 against DPS-Productlines / platform-engineering with tracker.team validator-tech-enablement_team (a team with no iteration), tracker.area and tracker.iteration unset: (1) fgraph tracker plan exited 0 printing \"F-0001 Epic To Do - platform-engineering\\validator-tech-enablement -\", the S-0001 row alike, \"# area: platform-engineering\\validator-tech-enablement (tracker.team validator-tech-enablement_team)\" and \"# iteration: - (tracker.team validator-tech-enablement_team)\", no 404; (2) with tracker.area set, plan exited 0 with \"# area: platform-engineering\\validator-tech-enablement (tracker.area)\"; (3) fgraph tracker push exited 2 printing \"fgraph: error: the push needs tracker.iteration: set it with fgraph config set, or give the team validator-tech-enablement_team one\", and a WIQL on the area found no counterpart of the run. This also holds S-0290's criterion for the team's area and a set key winning."
+on = 2026-12-11 23:33:38+00:00
+
 [criterion]
 observed = "With tracker.team set to a team that has no iteration and tracker.iteration unset, fgraph tracker plan exits 2 printing \"fgraph: error: GET https://dev.azure.com/ORG/PROJECT/TEAM/_apis/work/teamsettings/iterations?$timeframe=current&api-version=7.1 returned 404\" and no row, even with tracker.area set; Azure DevOps answers that 404 with \"No current iteration was found. No iteration contains today's date.\""
 expected = "a team with no current iteration gives no iteration: fgraph tracker plan prints its rows with the iteration as \"-\" and \"# iteration: - (tracker.team TEAM)\", and fgraph tracker push refuses before any create naming tracker.iteration and the team (S-0290#3); a set tracker.area still shows with \"(tracker.area)\"."

@@ -31,12 +31,13 @@ commit = "d651e5d76a740787ad11347c7f7889c0f13b06fc"
 
 [[tasks]]
 id = "T-1533"
-state = "backlog"
+state = "started"
 title = "Name fgraph amend in the prose of the add warning in the docs -> both describe it as naming fgraph amend T-0001 --guard"
 description = "It changes docs/reference.md and docs/domain-model.md, the prose of the add warning alone. No test reads these lines. From the draft of haiku-b0157: the check exited 1 on main."
 check = "bash -c 'grep -q \"names \\`fgraph amend T-0001 --guard\\`\" docs/reference.md && grep -q \"names \\`fgraph amend T-0001 --guard\\`\" docs/domain-model.md'"
 expected_output = "docs/reference.md (near lines 1083-1084) and docs/domain-model.md (near lines 166-169) describe the warning of fgraph add task as naming `fgraph amend T-0001 --guard`"
 created = 2026-12-11 13:06:16+00:00
+started = 2026-12-11 13:07:55+00:00
 
 [[knowledge]]
 kind = "finding"

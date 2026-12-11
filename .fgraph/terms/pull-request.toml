@@ -1,3 +1,6 @@
 name = "pull-request"
 meaning = "The request to merge the branch of a work item into main on the host of the repository."
 added = 2026-12-11 11:22:03.535505+00:00
+part_of = [
+    "landing",
+]

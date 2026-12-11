@@ -66,12 +66,13 @@ commit = "43a9621dd7ee12da67386c8d2f4ae275f39d55f5"
 
 [[tasks]]
 id = "T-1627"
-state = "backlog"
+state = "started"
 title = "Block the started work item whose counterpart was tagged blocked, and unblock it when the tag is taken off -> fgraph tracker pull prints blocked, then unblocked at the next pull"
 description = "It changes src/flowgraph/tracker/pull_moves.py (Blocking, WAITING_ON, block_reason, the blocked branch of _taken; a removal wins over a block), src/flowgraph/command/tracker_moved.py (blocked_in), src/flowgraph/command/tracker_pull.py (_places takes ids; blocks committed in the worktree with the text taken), tests/tracker/test_pull_blocked.py (new), docs/reference.md and docs/domain-model.md (the pull text). From the draft of opus-s0286: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_blocked.py"
 expected_output = "fgraph tracker pull prints \"S-0001	AB#2	blocked	blocked\" and fgraph show S-0001 prints the reason \"AB#2 was tagged blocked in the tracker by Ada at 2026-12-11 10:00\" and waiting on \"the tracker\", the block one commit of its wi/ branch; with the tag taken off the next pull prints \"S-0001	AB#2	unblocked	blocked\"; a block made in the record with no tag gives in step and stays blocked; a Backlog item tagged blocked is listed as a drift"
 created = 2026-12-11 22:53:37+00:00
+started = 2026-12-11 22:59:43+00:00
 
 [[tasks]]
 id = "T-1628"

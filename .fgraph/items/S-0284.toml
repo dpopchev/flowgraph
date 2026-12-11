@@ -34,3 +34,13 @@ about = [
     "drift",
     "counterpart",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Limits of S-0284#1, from the draft of sonnet-s0284: (1) fgraph start, land and the other moves step the tracker after their commit and do not refresh .fgraph/tracker-last.toml, so a tracker edit back to an older state kept there is masked until the next push (S-0285 may refine it); (2) a counterpart created before S-0284 lands has no title kept, is compared with the record title alone, and gets its state kept at the first push after the landing; (3) unseen until a run against Azure DevOps: whether a description edited by hand comes back as HTML that the plain-text compare treats as equal, whether WIQL UNDER returns the counterparts of sub-areas, whether Azure DevOps rewrites a title or a state after a push (a false drift)."
+noted = 2026-12-11 21:04:44+00:00
+mark = "open"
+about = [
+    "tracker",
+    "drift",
+]

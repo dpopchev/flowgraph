@@ -14,3 +14,13 @@ observed = "The schema of the tool land of fgraph mcp takes answer, decision, di
 expected = "The tool land takes approved, as fgraph land --approved does."
 steps = "No command of fgraph prints the schema of a tool: it is read from the answer of the server fgraph mcp to a tools/list request, as the client of a session reads it. In that answer, read the properties of the tool land beside the options fgraph land --help prints."
 seen_on = "fgraph 0.51.0"
+
+[[knowledge]]
+kind = "finding"
+text = "Not decided, and the developer's, when B-0150 is ordered: whether the tool land of fgraph mcp leaves approved out on purpose, so that an agent cannot give the approval of the developer through it, or by omission. An unknown of the inbox note 2026-12-11-claude-mcp-tool-flags.md, as its sender wrote it. It bears on S-0283 of F-0051, where the agent approves a pull request for the developer."
+noted = 2026-12-11 11:25:25+00:00
+mark = "open"
+about = [
+    "mcp-server",
+    "landing",
+]

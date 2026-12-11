@@ -39,13 +39,15 @@ commit = "870b95f32be3838fcaeb51f1fe4389c0abc9c362"
 
 [[tasks]]
 id = "T-1581"
-state = "started"
+state = "completed"
 title = "Add the identity, the vote and the completion to the Azure DevOps adapter -> open_azure approves a pull request as the owner of the token and completes it over REST api 7.1"
 description = "It changes src/flowgraph/tracker/azure_pull.py, src/flowgraph/tracker/azure_send.py (open_azure wiring) and tests/tracker/test_azure_approve.py (new, a faked send). The api-version of connectionData is unverified (7.1-preview.1 proposed). From the draft of sonnet-s0283: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_approve.py"
 expected_output = "src/flowgraph/tracker/azure_pull.py builds a GET of HOST/org/_apis/connectionData reading authenticatedUser.id, a PUT of .../pullrequests/ID/reviewers/USER with {\"vote\": 10}, and a PATCH of .../pullrequests/ID with status completed, lastMergeSourceCommit and completionOptions.transitionWorkItems false, no mergeStrategy; open_azure puts them on the Port; 401, 203 or an answer that is no JSON raises TokenRefusedError; the token is in no request text, message or repr"
 created = 2026-12-11 19:25:10+00:00
 started = 2026-12-11 19:27:35+00:00
+completed = 2026-12-11 19:28:21+00:00
+commit = "fba06cacdf614c2aac071e5577c566cbf5c1caae"
 
 [[tasks]]
 id = "T-1582"

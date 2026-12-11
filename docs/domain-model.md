@@ -789,7 +789,7 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   `T-0001 is started: its title, its output and its check are amended in Backlog alone`;
   a completed Task stays refused, `T-0001 is completed already`. A part that is no part
   of a Task is refused naming it, `T-0001 has no then: a Task is amended by
-  its title, its output, its check and its description`, and `--output` or
+  its title, its output, its check, its guard and its description`, and `--output` or
   `--check` given to a work item the other way round, `S-0001 has no output:
   only a Task states them`. An amendment that names no part is refused, `amend
   rewrites no part of T-0002: name one`. Nothing is written then.

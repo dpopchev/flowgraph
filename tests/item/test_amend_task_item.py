@@ -48,7 +48,7 @@ STARTED = started_task(
     BEGUN,
 )
 LINE = make_knowledge_line(DEVIATION, "the description names one more file", BEGUN)
-ONLY_A_TASK = "a Task is amended by its title, its output, its check and its description"
+ONLY_A_TASK = "a Task is amended by its title, its output, its check, its guard and its description"
 
 
 def never(*_: object) -> Never:

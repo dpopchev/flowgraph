@@ -1,0 +1,15 @@
+id = "U-0101"
+state = "backlog"
+title = "Keep docs/reference.md in step with the reads of a term going up, near its line 424 on the term read of fgraph knowledge and fgraph about --through"
+description = "From the hand-back of lane sonnet-s0273 of 2026-12-11: docs/reference.md near line 424 still says \"the lines about it and about the terms under it, as fgraph about TERM walks them\", wrong since Q-0011#2 and S-0273; T-1451 named other lines of that file. Its one Task changes docs/reference.md."
+about = [
+    "term",
+]
+complexity = "low"
+created = 2026-12-11 07:10:19+00:00
+filed_during = "S-0273"
+
+[criterion]
+given = "A record where a term lane is part-of gate, each with a line about it"
+when = "fgraph about lane is run, and the prose of docs/reference.md on the term read of fgraph knowledge and fgraph about --through is read"
+then = "fgraph about lane lists the line of gate, as after S-0273, and the prose says the lines of a term are those about it and about the terms above it, with no line saying it walks the terms under it"

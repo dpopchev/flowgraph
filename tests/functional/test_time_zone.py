@@ -83,7 +83,6 @@ def test_brief_lists_the_day_in_the_zone(tmp_path: Path) -> None:
     assert "2026-01-02 EET" in run(["brief", "S-0001"], zoned(tmp_path)).out
 
 
-@XFAIL
 def test_watch_heads_the_frame_with_the_offset(tmp_path: Path) -> None:
     run(SET_ZONE, tmp_path)
     assert run(["watch", "--count", "1"], tmp_path).out.startswith(

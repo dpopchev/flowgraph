@@ -7,7 +7,7 @@ items.
 """
 
 from collections.abc import Collection, Iterable, Mapping
-from datetime import datetime
+from datetime import UTC, datetime, tzinfo
 from pathlib import Path
 
 from flowgraph.feature import FeatureRow
@@ -131,6 +131,7 @@ def watch_item(
     record: Path,
     board: bool = False,
     width: int | None = None,
+    zone: tzinfo = UTC,
 ) -> str:
     """The text of a frame of watch: its head, then the items of the buckets named.
 
@@ -138,7 +139,7 @@ def watch_item(
     reads, then the buckets the configuration names, which status does not (S-0105, S-0136,
     S-0201). The progress counts the whole record whatever the buckets shown; the rows are read
     once. With board the text is the columns of the board on that width, not the list; the
-    buckets named do not choose its columns.
+    buckets named do not choose its columns. The time of the head is shown in the zone.
     """
     rows = status_rows(store, limit)
     inbox = store.find_inbox()
@@ -147,7 +148,7 @@ def watch_item(
         if board
         else status_text(rows, tops, buckets, inbox=inbox, started_most=limit.started_most)
     )
-    return frame_head(record_progress(rows), at, record) + text
+    return frame_head(record_progress(rows), at, record, zone) + text
 
 
 def status_output(

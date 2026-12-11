@@ -46,7 +46,9 @@ def watch_frames(
 
     def read_frame() -> str:
         columns = width()
-        frame = watch_item(store, tops, limit, shown, now(), record, args.board, columns)
+        frame = watch_item(
+            store, tops, limit, shown, now(), record, args.board, columns, config.time.zone
+        )
         return framed(frame, columns, height())
 
     watch(read_frame, write, wait, pace)

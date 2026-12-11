@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "S-0279"
 
+[verified]
+answer = "yes"
+text = "On main at 66e5e8c7f, tests/across/test_every_key_listed.py: 46 passed (every key of ConfigFile in KEYS), and the lane's make check before the landing 9300 passed. With a key left out of KEYS the suite fails naming it: lane haiku-u0105, DEVELOPMENT_LINT removed from KEYS, exactly one case failed, test_the_key_is_one_of_the_keys_show_config_lists[development.lint]; drafter haiku-u0105, a sample key added to ConfigFile, exactly one failed, [development.sample_key]. Both edits reverted, never committed."
+on = 2026-12-11 21:04:42+00:00
+
 [criterion]
 given = "the keys of ConfigFile in src/flowgraph/record/config_file.py, each with its PURPOSE line, and the listing KEYS of src/flowgraph/across/record_setting.py"
 when = "make test runs on a tree where a key of ConfigFile is missing from KEYS"

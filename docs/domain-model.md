@@ -3228,6 +3228,14 @@ and its merge tool.
   commit beside the files of the items that were named. It is no key of an
   item file, so no view of a work item changes; a counterpart created before
   the file has no title kept and is compared with the title of the record.
+- The key `tracker.team` names the Azure DevOps team whose board shows the
+  counterparts (S-0290). A push with it set and `tracker.area` or
+  `tracker.iteration` unset reads the team's default area and current iteration
+  once through `Port.read_team` (`flowgraph.tracker.port_team`, the adapter
+  `flowgraph.tracker.azure_team`), before any create, and fills what is unset
+  through `flowgraph.tracker.team.resolved`; a set key wins, and with no team,
+  or both keys set, no call is made. A team that gives none for an unset key
+  refuses the push naming the key and the team.
 - A drift is a change made in the tracker since the record last wrote a
   counterpart: a title, a description or a state of it that differs both from
   what its item implies now and from what `.fgraph/tracker-last.toml` holds

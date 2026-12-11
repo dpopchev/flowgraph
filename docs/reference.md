@@ -2121,7 +2121,16 @@ tag is never refused.
 every counterpart of the record is put in, one value each for the whole record,
 as `Proj` and `Proj\Sprint 1`, in the backslash form of Azure DevOps. They are
 the fifth and sixth columns of the plan, `-` when unset, and the plan never
-refuses an unset one; the push does.
+refuses an unset one; the push does, unless `tracker.team` is set.
+
+`tracker.team` names the Azure DevOps team whose board shows the counterparts,
+as `my-project_team`. With it set, a push reads the team's default area and its
+current iteration, two reads made once and before any counterpart is created,
+and puts the counterparts there wherever `tracker.area` or `tracker.iteration`
+is unset; a key that is set wins. With both keys set, or with no team, nothing
+is read. A team that gives no area or no iteration for a key left unset refuses
+the push, exit 2, naming the key and the team. `tracker.team` is a free text,
+none when unset; an agent may set it, as `tracker.tag-new`.
 
 `tracker.organization` and `tracker.project` name the organization of Azure
 DevOps and the project of it the counterparts are in; the plan does not read

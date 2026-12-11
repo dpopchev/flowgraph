@@ -84,17 +84,27 @@ def place_of(tracker: Tracker) -> Place:
     )
 
 
-def tracker_access(tracker: Tracker, read_token: ReadToken) -> TrackerAccess:
+def access_of(tracker: Tracker, read_token: ReadToken) -> TrackerAccess:
     """What the tracker of the record is opened with, its token read through read_token.
 
-    Raises ConfigError naming the key to set when the record names no tracker, as place_of
-    does, or naming tracker.token-file when it is unset; read_token raises for its file.
+    Needs only the organization, the project and the token file: the area and the iteration may
+    still come from the team. Raises ConfigError naming the key to set when the record names no
+    tracker, or the organization, the project or tracker.token-file is unset; read_token raises
+    for its file.
     """
     if tracker.name is None:
         raise ConfigError(f"no tracker is set: set {TRACKER_NAME} with fgraph config set")
-    place = place_of(tracker)
+    organization = _set(tracker.organization, TRACKER_ORGANIZATION)
+    project = _set(tracker.project, TRACKER_PROJECT)
     path = Path(_set(tracker.token_file, TRACKER_TOKEN_FILE))
-    return TrackerAccess(tracker.name, place.organization, place.project, read_token(path))
+    return TrackerAccess(tracker.name, organization, project, read_token(path))
+
+
+def tracker_access(tracker: Tracker, read_token: ReadToken) -> TrackerAccess:
+    """What the tracker of the record is opened with, as access_of, once the area and the
+    iteration are set too: raises ConfigError naming the first key unset, as place_of does."""
+    place_of(tracker)
+    return access_of(tracker, read_token)
 
 
 def token_refused(refused: TokenRefusedError, tracker: Tracker) -> TokenRefusedError:

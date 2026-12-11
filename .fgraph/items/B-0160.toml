@@ -22,3 +22,14 @@ mark = "open"
 about = [
     "release",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "B-0160 takes form (a): fgraph release with no flag prints the computed version with why (the items that raise it) and the flags that tag it, then stops with no tag and no push; a second call with --yes tags the computed version, --patch or --minor tags that bump instead, and --version keeps its meaning. Why: only (a) shows the bump before anything that cannot be undone, which is what the Bug asks; the computation itself is kept, so a Bug in a repository of text still raises a minor unless --patch is given. Not taken: (b) flags up front with no flag tagging at once (the Bug again on every plain call); (c) a new field on a Bug (a new key of an item file, S-0251#3, for a choice one flag already gives). The term bump is not added: the line says version, minor and patch. Decided by the coordinator on 2026-12-11 under F-0052#3."
+noted = 2026-12-11 21:18:23+00:00
+about = [
+    "release",
+]
+supersedes = [
+    "B-0160#1",
+]

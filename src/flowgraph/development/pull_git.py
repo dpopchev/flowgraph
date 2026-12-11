@@ -1,5 +1,6 @@
-"""The git steps of a landing through a pull request: the branch of the work item pushed, and
-main caught up with its remote once the pull request is merged there."""
+"""The git steps of a landing through a pull request: the url of the remote main tracks read, the
+branch of the work item pushed, and main caught up with its remote once the pull request is
+merged there."""
 
 from pathlib import Path
 
@@ -29,3 +30,12 @@ def catch_up(work_tree: Path, branch: str) -> str:
     run_git(work_tree, "fetch", "--quiet", remote, ref)
     run_git(work_tree, "merge", "--quiet", "--ff-only", "FETCH_HEAD")
     return run_git(work_tree, "rev-parse", "--short", "HEAD")
+
+
+def remote_url(work_tree: Path, beside: str) -> str:
+    """Adapter: the url of the remote the branch tracks, as `git remote get-url` gives it.
+
+    Raises GitError when the branch tracks none, and naming the command when git refuses it.
+    """
+    remote, _ = upstream_of(work_tree, beside)
+    return run_git(work_tree, "remote", "get-url", remote)

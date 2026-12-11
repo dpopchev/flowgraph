@@ -42,3 +42,23 @@ def test_a_url_refused_is_said_without_its_user_part() -> None:
 def test_an_https_url_of_azure_devops_with_no_repository_is_refused() -> None:
     with pytest.raises(TrackerError):
         repository_of("https://dev.azure.com/org/Proj")
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "git@ssh.dev.azure.com:v3/org/Proj/repo",
+        "ssh://git@ssh.dev.azure.com/v3/org/Proj/repo",
+        "https://org.visualstudio.com/Proj/_git/repo",
+        "https://org@org.visualstudio.com/Proj/_git/repo",
+        "https://org.visualstudio.com/DefaultCollection/Proj/_git/repo",
+    ],
+    ids=["ssh-scp", "ssh-url", "visualstudio", "visualstudio-user", "visualstudio-collection"],
+)
+def test_the_ssh_and_visualstudio_forms_give_the_same_repository(url: str) -> None:
+    assert repository_of(url) == REPOSITORY
+
+
+def test_an_ssh_url_of_another_host_is_refused() -> None:
+    with pytest.raises(TrackerError):
+        repository_of("git@github.com:org/repo.git")

@@ -42,3 +42,12 @@ description = "It changes tests/mcp/tools/test_listed_size.py (CEILING and its c
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_size.py::test_the_compact_tools_array_is_within_its_ceiling"
 expected_output = "CEILING in tests/mcp/tools/test_listed_size.py is the size of the compact tools array measured on the branch with the two earlier Tasks (19047 in the draft's sample; measured again from the text written), and the size test passes"
 created = 2026-12-11 11:42:45+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The steps of B-0152, and those of B-0150, B-0151 and B-0154, say no command prints the schema of a tool, but one pipeline does: printf the JSON-RPC lines initialize, notifications/initialized and tools/list into fgraph mcp, then jq -c '.result.tools[] | select(.name==\"complete\") | .inputSchema.properties | keys', which printed [\"commit\",\"directory\",\"id\"] on fgraph 0.51.0. Why it matters: rules/planning.md wants steps as a recipe that runs, and the criterion run of each of the four bugs can use it. Not taken: amending the steps, which changes a criterion and is the developer's call. Seen by drafter haiku-b0152 on 2026-12-11."
+noted = 2026-12-11 11:43:04+00:00
+mark = "open"
+about = [
+    "mcp-server",
+]

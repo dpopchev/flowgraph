@@ -774,7 +774,11 @@ def test_a_first_push_git_refuses_saves_nothing() -> None:
 
 def test_a_second_push_git_refuses_says_the_work_item_is_landed_and_main_is_not_pushed() -> None:
     with pytest.raises(
-        GitError, match=r"^git failed: refused -- S-0001 is landed at 3e9ae5c, main is not pushed$"
+        GitError,
+        match=(
+            r"^git failed: refused -- S-0001 is landed at 3e9ae5c, main is not pushed"
+            r" -- run git push origin refs/heads/main:refs/heads/main$"
+        ),
     ):
         land(READY, refusing_the_second_push([]), config=PUSHED)
 

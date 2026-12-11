@@ -34,13 +34,14 @@ def check_main_tracked(item: str, work_tree: WorkTree) -> None:
 def pushed(item: str, sha: str, work_tree: WorkTree) -> None:
     """Push main once the landing is whole, to carry the write that completes the work item.
 
-    Raises GitError saying the work item is landed and main is not pushed when git refuses it.
+    Raises GitError saying the work item is landed and main is not pushed, and the command that
+    pushes main by hand, when git refuses it.
     """
     try:
         work_tree.landing.push(MAIN)
     except GitError as error:
         landed = f"{item} is landed at {sha}, {MAIN} is not pushed"
-        raise GitError(f"{error} -- {landed}") from error
+        raise GitError(f"{error} -- {landed} -- {_push_by_hand(work_tree)}") from error
 
 
 def pushed_at_merge(item: str, sha: str, work_tree: WorkTree) -> str:
@@ -85,6 +86,12 @@ def requested(item: str, branch: str, work_tree: WorkTree) -> str:
         f"open its pull request: gh pr create --base {MAIN} --head {branch}\n"
         f"{item} is not completed: {again}\n"
     )
+
+
+def _push_by_hand(work_tree: WorkTree) -> str:
+    """The command that pushes main to the branch it tracks, the remote and ref read from git."""
+    remote, ref = work_tree.landing.upstream(MAIN)
+    return f"run git push {remote} refs/heads/{MAIN}:{ref}"
 
 
 def _merged(item: str, sha: str) -> str:

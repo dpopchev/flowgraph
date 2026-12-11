@@ -4584,8 +4584,9 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   landing as it is, the reading of the agent for S-0090: `main` merged, the
   work item completed and committed, the worktree and the branch removed, the
   next work item started with its branch. It exits 2 naming the git command
-  and its error, then `-- <id> is landed at <sha>, main is not pushed`; the
-  push is left to the developer.
+  and its error, then `-- <id> is landed at <sha>, main is not pushed -- run git push
+  <remote> refs/heads/main:<ref>`, the remote and ref `main` tracks; the push is
+  left to the developer.
 - A landing is taken up when the branch of the work item brings no change to
   `main`, merged by hand or by a landing that stopped after its merge, by
   each way of merging: merge-commit, squash, fast-forward or pull-request.

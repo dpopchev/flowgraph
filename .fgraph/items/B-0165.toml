@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "S-0285"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0165 on main at 2480f381f against DPS-Productlines / platform-engineering (probe 200), resolution tracker, the title of AB#3935 edited by a PATCH: fgraph tracker pull with no git identity (identity variables unset, HOME and XDG_CONFIG_HOME an empty directory, GIT_CONFIG_NOSYSTEM=1) exited 2 printing \"fgraph: error: git has no identity to commit with: set user.name and user.email\"; git status --short printed nothing and the sha256 of .fgraph/tracker-last.toml matched its value before the pull; with the identity back fgraph tracker drift listed the title and description drift of S-0001. AB#3934 to AB#3936 set to Removed."
+on = 2026-12-11 22:53:01+00:00
+
 [criterion]
 observed = "fgraph tracker pull under resolution tracker, with git having no identity, exits 2 printing \"fgraph: error: git has no identity to commit with: set user.name and user.email\" and changes no item file, but leaves .fgraph/tracker-last.toml modified with the tracker's new title and description; fgraph tracker drift then lists no drift for that item, though the item still holds its old title and description."
 expected = "a pull that fails before its commit leaves .fgraph/tracker-last.toml as it was (git status clean), so fgraph tracker drift still lists the title and the description drift of the item."

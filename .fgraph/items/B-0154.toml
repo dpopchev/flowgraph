@@ -26,6 +26,15 @@ check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/adds/test_add_t
 expected_output = "The tool add_spike of fgraph mcp lists with the description \"Add a Spike on main: a hypothesis answered yes or no, or options compared on measures and answered by one of them\"; none of its properties hypothesis, option and measure carries a description; the shared relation descriptions read parent \"its Feature\", realizes \"its criterion, from 1\", depends_on \"an item it waits for\", filed_during \"the item it was found during\", amends \"the completed item it changes\"; the compact tools array is at or under 18697 (18597 in the sample)"
 created = 2026-12-11 11:51:27+00:00
 
+[[tasks]]
+id = "T-1523"
+state = "backlog"
+title = "Name both forms of a Spike in the description of the tool add_spike -> the tool names a yes/no hypothesis and options compared on measures"
+description = "It changes src/flowgraph/mcp/adds.py (the Tool entry of add_spike, near line 184: \"Add a Spike with its hypothesis, on main\" becomes \"Add a Spike with its hypothesis answered yes or no, or its options compared on measures, on main\") and tests/mcp/tools/test_listed_size.py (CEILING raised to the compact size this gives, 18750 in the draft, measured again from the text written), per B-0154#2. No doc shows the description. From the draft of haiku-b0154 at d409786f0: the first command exited 1 on main and 0 after."
+check = "uv run python -c 'import ast, sys; t = ast.parse(open(\"src/flowgraph/mcp/adds.py\").read()); d = next(n.args[1].value for n in ast.walk(t) if isinstance(n, ast.Call) and getattr(n.func, \"id\", \"\") == \"Tool\" and n.args and getattr(n.args[0], \"value\", \"\") == \"add_spike\"); sys.exit(0 if all(w in d for w in (\"yes or no\", \"option\", \"measure\")) else 1)' && uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_size.py"
+expected_output = "the description of the tool add_spike in tools/list names both forms of a Spike, a hypothesis answered yes or no and options compared on measures; the size test passes with CEILING raised to the measured size"
+created = 2026-12-11 12:13:13+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "B-0154, B-0151 and B-0152 each raise CEILING of tests/mcp/tools/test_listed_size.py by the size of the compact tools array they measure, on the main the earlier landing left; they land one after another. Why: each adds to a tool only what its command already takes, the case S-0230#3 and B-0143#3 raised the ceiling for. Not taken: freeing the characters by shortening other descriptions, as S-0267#1 did. The CEILING Task of B-0152 (T-1518) is filed again as a guard, since a Task that changes only a test file cannot show red at fgraph complete. Decided by the developer on 2026-12-11 (raise, guard)."

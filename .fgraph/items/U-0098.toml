@@ -55,7 +55,7 @@ reason = "Filed without --guard: its description names only tests/mcp/tools/test
 
 [[tasks]]
 id = "T-1488"
-state = "started"
+state = "completed"
 title = "Pin the compact tools array -> at least 900 characters under its baseline of 18692"
 description = "A guard, in place of the removed T-1487: it changes tests/mcp/tools/test_listed_size.py alone (one test appended), worked after the key is dropped, which makes it pass (17735 in the sample of haiku-u0098)."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider \"tests/mcp/tools/test_listed_size.py::test_the_compact_tools_array_is_900_characters_shorter_than_before\"'"
@@ -63,6 +63,8 @@ guard = true
 expected_output = "tests/mcp/tools/test_listed_size.py holds test_the_compact_tools_array_is_900_characters_shorter_than_before, which asserts the compact JSON of the listed array is at most 17792; the ceiling 18697 stays"
 created = 2026-12-11 04:59:56+00:00
 started = 2026-12-11 05:26:45+00:00
+completed = 2026-12-11 05:40:33+00:00
+commit = "6d24ed52b7328d1afbe152418be966b9c521645f"
 
 [[knowledge]]
 kind = "finding"

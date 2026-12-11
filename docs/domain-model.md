@@ -4566,7 +4566,9 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   refused by git's own words with `-- <branch> is not pushed, <id> is not
   landed`. With the tracker named and `fgraph land` given its port
   (`src/flowgraph/command/land_pull.py`), the first run reads the external
-  name of the work item, refused with `fgraph tracker push` named when it has
+  name of the work item where its Tasks are written, the file its worktree
+  holds when it has one, so a work item pushed after its start is linked
+  (B-0162), refused with `fgraph tracker push` named when it has
   none, opens the tracker, reads the repository from the url of the remote
   `main` tracks (`src/flowgraph/tracker/repository.py`), then pushes the branch
   and opens one pull request through `Port.open_pull_request`, linked to the

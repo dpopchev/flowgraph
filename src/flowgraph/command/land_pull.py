@@ -82,9 +82,11 @@ def tracked(
 
     None unless the merge is pull-request, the tracker is set and open_tracker is given. The
     counterpart, the token, the tracker and the repository are read here, before anything is
-    merged or published. Raises LandError for a work item with no counterpart, ConfigError for a
-    key of the tracker unset or a token file missing, TrackerError for a tracker that cannot be
-    opened or a remote of no repository of Azure DevOps, GitError for a main that tracks none.
+    merged or published; the name of the counterpart is read where the Tasks of the work item
+    are written, its worktree when it has one (B-0162). Raises LandError for a work item with
+    no counterpart, ConfigError for a key of the tracker unset or a token file missing,
+    TrackerError for a tracker that cannot be opened or a remote of no repository of Azure
+    DevOps, GitError for a main that tracks none.
     """
     tracker = config.tracker
     if config.development.merge is not Merge.PULL_REQUEST or tracker.name is None:
@@ -92,7 +94,7 @@ def tracked(
     if open_tracker is None:
         return None
     text = work_item_id_text(item_id)
-    item = landing.store.load_work_item(item_id)
+    item = (landing.store.load_written or landing.store.load_work_item)(item_id)
     linked = _linked(text, item.external_name)
     port = open_tracker(tracker_access(tracker, read_token))
     repository = repository_of(landing.work_tree.landing.remote_url(MAIN))

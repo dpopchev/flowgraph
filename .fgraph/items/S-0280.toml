@@ -26,6 +26,11 @@ depends_on = [
     "S-0278",
 ]
 
+[verified]
+answer = "no"
+text = "Invariants 2 and 3 fail against Azure DevOps (runner opus-s0280, fgraph 0.55.0 installed from main at 3894559c2, organization DPS-Productlines, 2026-12-11), in a record with F-0001 and S-0001 started and B-0001 removed: fgraph tracker push exited 2 with \"fgraph: error: S-0001 is started: its Tasks are written in its worktree, ...\" after creating AB#3897 (Epic, Doing), AB#3898 (Issue, Removed, under 3897) and AB#3899 (Issue, Doing, tag story, under 3897), all in area and iteration platform-engineering\\validator-tech-enablement, so invariant 1 held as far as the tracker shows; but no external_name was written and no commit made, so fgraph show printed no external name line (invariant 2), and a second push exited 2 the same way and created three more counterparts, AB#3900 to AB#3902 (invariant 3). Invariant 4 held: a missing token file exited 2 naming the key and the path, no work item created, the token in none of 168 files. All six counterparts are set to Removed."
+on = 2026-12-11 19:55:15+00:00
+
 [criterion]
 given = "the record and the tracker table of S-0279, a personal access token of Azure DevOps where the configuration names it, and no counterpart yet"
 when = "fgraph tracker push"

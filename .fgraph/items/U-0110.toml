@@ -19,6 +19,11 @@ depends_on = [
 ]
 filed_during = "S-0288"
 
+[verified]
+answer = "yes"
+text = "On main at 77d820dfa, docs/domain-model.md line 171 reads \"fgraph amend T-nnnn --guard (B-0156), or with the tool amend of fgraph mcp\" given guard true (S-0288), its check needed; grep finds no \"no way yet to make a written Task a guard\". The clause on making a guard a plain Task again was dropped and is filed as U-0111."
+on = 2026-12-11 21:40:14+00:00
+
 [criterion]
 given = "docs/domain-model.md lines 164-171 saying \"There is no way yet to make a written Task a guard\", while fgraph amend T-nnnn --guard makes one since B-0156 (docs/reference.md line 1091)"
 when = "a reader looks up how a Task in Backlog is made a guard in docs/domain-model.md"

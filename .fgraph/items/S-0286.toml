@@ -30,13 +30,15 @@ invariants = [
 
 [[tasks]]
 id = "T-1624"
-state = "started"
+state = "completed"
 title = "Keep the blocked flag in .fgraph/tracker-last.toml -> a push writes blocked = \"yes\" or \"no\" beside the state of each counterpart it steps"
 description = "It changes src/flowgraph/tracker/last.py (flag(blocked), docstring and the Last comment), src/flowgraph/tracker/__init__.py (push_written keeps blocked beside the state), tests/tracker/test_push_last.py (the expected dict gains blocked; the new test), tests/tracker/test_pull_command.py (two expected fragments gain blocked = \"no\"), docs/reference.md (the paragraph on what the push keeps) and docs/domain-model.md (the bullet on .fgraph/tracker-last.toml). Keep B-0165's restore around the main commit. From the draft of opus-s0286: the check exited 4 on main; under the sample three tests failed, all named here."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_last.py::test_a_blocked_item_is_kept_blocked"
 expected_output = "after fgraph tracker push every table of .fgraph/tracker-last.toml holds blocked, \"no\", or \"yes\" for a blocked item; no command prints different text"
 created = 2026-12-11 22:53:34+00:00
 started = 2026-12-11 22:54:18+00:00
+completed = 2026-12-11 22:55:09+00:00
+commit = "5dc663cdb4964fd46bbcdabfe114e9eafaff9f26"
 
 [[tasks]]
 id = "T-1625"

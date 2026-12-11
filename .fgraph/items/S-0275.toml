@@ -21,6 +21,11 @@ depends_on = [
 ]
 filed_during = "S-0258"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0275 through fgraph mcp served from main at 7ffdfa9e over stdio in a throwaway record: add_bug with observed O, expected E, seen_on V, test tests/x.py::test_y answered \"added B-0001\" and the about-no-term warning; amend B-0001 with test tests/x.py::test_z answered \"amended B-0001\"; show held criterion.test \"tests/x.py::test_z\", steps null, the same JSON as the CLI fgraph show B-0001 --format json (compared by eye); add_bug with steps and test isError \"fgraph add bug: error: argument --test: not allowed with argument --steps\"; with neither isError \"fgraph add bug: error: one of the arguments --steps --test is required\". Class CONFIRMS."
+on = 2026-12-11 06:52:05+00:00
+
 [criterion]
 given = "A record served by fgraph mcp, where the tool add_bug requires steps and the tool amend takes no test"
 when = "The tool add_bug is called with observed, expected, seen_on and test tests/x.py::test_y, then the tool amend of that Bug with another test, then the tool show of it"

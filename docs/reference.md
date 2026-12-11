@@ -3226,9 +3226,17 @@ fgraph land Q-0002 --message "feat: land Q-0002" \
 # landed Q-0002 at 4e1c9a2
 ```
 
-`fgraph amend Q-0002 --hypothesis "..."` turns a Spike of options in Backlog into a question;
-a part of another form, as `--given`, exits 2 (`Q-0002 has no given, when or then: it states
-options compared on measures`). The item file keeps them as `options` and `measures` in its
+`fgraph amend Q-0002 --hypothesis "..."` turns a Spike of options in Backlog into a question,
+and `fgraph amend Q-0001 --option A --option B --measure M` states a Spike of yes or no in
+Backlog as options, the options and measures given replacing those it had; `--measure` alone on
+a Spike of options replaces its measures. Three refusals exit 2 and change nothing: `--option`
+with no measure on a question (`a comparison takes 1 measure or more, not 0`), `--hypothesis`
+beside `--option` or `--measure` (`--hypothesis is amended alone: not with --option or
+--measure`) and `--measure` alone on a question (`--measure goes with --option, not
+--hypothesis`); a Story or an Upkeep given a part of a Spike exits 2 (`S-0001 has no
+hypothesis, options or measures: it states a Given / When / Then`), `--option` and `--measure`
+beside `--means` too, and a part of another form, as `--given`, exits 2 (`Q-0002 has no given,
+when or then: it states options compared on measures`). The item file keeps them as `options` and `measures` in its
 criterion table, and a completed one its `decision` and `answer` beside them.
 
 The prefix `Q` is the developer's choice of 2026-11-21; until then a Spike

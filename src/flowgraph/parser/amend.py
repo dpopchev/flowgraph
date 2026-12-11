@@ -24,6 +24,8 @@ BESIDE_MEANS = (
     "seen_on",
     "test",
     "hypothesis",
+    "option",
+    "measure",
     "parent",
     "realizes",
     "depends_on",
@@ -99,6 +101,18 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
         help="the id of the test that fails, PATH::NAME on one line, of a Bug filed with one",
     )
     amend.add_argument("--hypothesis", metavar="TEXT", help="the question, of a Spike")
+    amend.add_argument(
+        "--option",
+        action="append",
+        metavar="TEXT",
+        help="an option of a Spike, once per option, 2 or more, in place of its question",
+    )
+    amend.add_argument(
+        "--measure",
+        action="append",
+        metavar="TEXT",
+        help="what its options are compared on, once per measure, 1 or more",
+    )
     amend.add_argument(
         "--parent", metavar="ID", help="the Feature to put it under, or none to stand alone"
     )

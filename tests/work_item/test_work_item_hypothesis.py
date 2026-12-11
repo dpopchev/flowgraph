@@ -129,7 +129,7 @@ def test_a_part_of_a_given_when_then_is_refused_on_a_hypothesis() -> None:
 def test_a_hypothesis_is_refused_on_a_given_when_then() -> None:
     with pytest.raises(
         NoSuchPartError,
-        match=r"^CH-0001 has no hypothesis: it states a Given / When / Then$",
+        match=r"^CH-0001 has no hypothesis, options or measures: it states a Given / When / Then$",
     ):
         amended_work_item(PLAIN, Amendment(hypothesis="Can it?"))
 

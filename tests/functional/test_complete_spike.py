@@ -94,7 +94,7 @@ def test_the_hypothesis_of_a_spike_is_amended(tmp_path: Path) -> None:
         ),
         (
             [ADD_STORY, ["amend", "S-0001", "--hypothesis", "Can it?"]],
-            "S-0001 has no hypothesis: it states a Given / When / Then",
+            "S-0001 has no hypothesis, options or measures: it states a Given / When / Then",
         ),
         (
             [ADD_SPIKE, ["amend", "Q-0001", "--given", "a state"]],

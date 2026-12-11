@@ -9,6 +9,7 @@ from flowgraph.criterion import (
     Cases,
     Chosen,
     Comparison,
+    ComparisonError,
     Criterion,
     Defect,
     Failing,
@@ -17,6 +18,7 @@ from flowgraph.criterion import (
     Rules,
     Scenario,
     make_cases,
+    make_comparison,
     make_defect,
     make_failing,
     make_hypothesis,
@@ -50,6 +52,10 @@ class CriterionParts(Protocol):
     @property
     def hypothesis(self) -> str | None: ...
     @property
+    def options(self) -> tuple[str, ...] | None: ...
+    @property
+    def measures(self) -> tuple[str, ...] | None: ...
+    @property
     def test(self) -> str | None: ...
 
 
@@ -58,7 +64,7 @@ PARTS: Mapping[tuple[type[Criterion], ...], tuple[str, ...]] = {
     (Scenario, Rules, Cases): ("given", "when", "then"),
     (Defect, Reproduced, Failing): ("observed", "expected", "steps", "seen_on"),
     (Failing,): ("test",),
-    (Hypothesis, Comparison): ("hypothesis",),
+    (Hypothesis, Comparison): ("hypothesis", "options", "measures"),
 }
 
 
@@ -99,6 +105,28 @@ def _then_amended(was: Scenario | Rules | Cases, amendment: CriterionParts) -> C
             return make_cases(given, when, [(each.input, each.output) for each in was.cases])
         case _ as unreachable:
             assert_never(unreachable)
+
+
+def _spike_amended(was: Hypothesis | Comparison, amendment: CriterionParts) -> Criterion:
+    """The criterion of a Spike with its question rewritten, or stated as options and measures.
+
+    The hypothesis is amended alone; options and measures given replace those it had, and a
+    question given options needs measures too. Raises NoSuchPartError when the hypothesis is
+    given beside them and ComparisonError when --measure is given to a question alone or the
+    comparison is malformed.
+    """
+    options, measures = amendment.options, amendment.measures
+    if amendment.hypothesis is not None:
+        if options is not None or measures is not None:
+            raise NoSuchPartError("--hypothesis is amended alone: not with --option or --measure")
+        return make_hypothesis(amendment.hypothesis)
+    match was:
+        case Hypothesis():
+            if options is None and measures is not None:
+                raise ComparisonError("--measure goes with --option, not --hypothesis")
+            return was if options is None else make_comparison(options, measures or [])
+        case Comparison():
+            return make_comparison(kept(options, was.options), kept(measures, was.measures))
 
 
 def amended_criterion(named: str, was: Criterion, amendment: CriterionParts) -> Criterion:
@@ -147,12 +175,8 @@ def amended_criterion(named: str, was: Criterion, amendment: CriterionParts) -> 
                 kept(amendment.test, was.test),
                 kept(amendment.seen_on, was.seen_on),
             )
-        case Hypothesis():
-            return make_hypothesis(kept(amendment.hypothesis, was.question))
-        case Comparison():
-            if amendment.hypothesis is None:
-                return was
-            return make_hypothesis(amendment.hypothesis)
+        case Hypothesis() | Comparison():
+            return _spike_amended(was, amendment)
         case Answer() | Chosen():
             raise NoSuchPartError(f"{named} is answered: its hypothesis is not amended")
         case _ as unreachable:

@@ -15,6 +15,15 @@ expected = "The tool land takes approved, as fgraph land --approved does."
 steps = "No command of fgraph prints the schema of a tool: it is read from the answer of the server fgraph mcp to a tools/list request, as the client of a session reads it. In that answer, read the properties of the tool land beside the options fgraph land --help prints."
 seen_on = "fgraph 0.51.0"
 
+[[tasks]]
+id = "T-1520"
+state = "backlog"
+title = "Add approved to the tool land of fgraph mcp -> a land given approved runs fgraph land --approved"
+description = "It changes src/flowgraph/mcp/closing.py (approved on the land arguments, no description; its module docstring, which said no tool takes the approval, rewritten; \"the commit message; \" cut from the description of message), tests/mcp/closing/test_closing_tools.py (test_a_land_given_the_approval_is_refused replaced by the two named tests), tests/functional/test_mcp_closing.py (test_no_tool_takes_the_approval_of_a_landing replaced by test_the_tool_land_alone_takes_the_approval_of_a_landing), docs/agents.md (the line \"No tool takes the approval of a landing (S-0160)\"), docs/domain-model.md (the S-0160 passage and the list of land arguments) and docs/reference.md (near line 709 and near 3024, \"since no tool takes --approved\"). Settled by B-0150#2. After B-0154 and B-0152 (shared docs and budget): the array +10 net. From the stacked draft of sonnet-b0150 at 7b056bd50: the two replaced tests were the only ones broken, 8881 passed after; the first command exits 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/closing/test_closing_tools.py::test_a_land_given_the_approval_gives_a_bare_approved tests/mcp/closing/test_closing_tools.py::test_a_land_given_no_approval_gives_none tests/functional/test_mcp_closing.py::test_the_tool_land_alone_takes_the_approval_of_a_landing tests/mcp/tools/test_listed_size.py && uv run pytest -q -p no:cacheprovider tests/mcp tests/functional/test_mcp_closing.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
+expected_output = "The schema of the tool land lists approved as a boolean; a call with approved true runs land S-0001 --approved, with none or false the argv is unchanged; the docs no longer say no tool takes the approval; the compact tools array is at or under 18697"
+created = 2026-12-11 11:51:28+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Not decided, and the developer's, when B-0150 is ordered: whether the tool land of fgraph mcp leaves approved out on purpose, so that an agent cannot give the approval of the developer through it, or by omission. An unknown of the inbox note 2026-12-11-claude-mcp-tool-flags.md, as its sender wrote it. It bears on S-0283 of F-0051, where the agent approves a pull request for the developer."

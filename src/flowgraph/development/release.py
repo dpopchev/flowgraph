@@ -3,7 +3,9 @@
 `fgraph release` takes the git steps a developer ran by hand: the tag of the release and its
 push. The version is the next minor when a Story or a Bug was completed since the last v* tag,
 else the next patch, and v0.1.0 when there is no tag (flowgraph.development.version); one asked
-for by --version is tagged in its place. A tag is never moved or deleted: one that exists is
+for by --version is tagged in its place. With none of --yes, --patch, --minor and --version the
+release only prints its plan and tags nothing; --yes tags the version computed, --patch or
+--minor the next of that bump. A tag is never moved or deleted: one that exists is
 refused, and so is a release with nothing completed since the last tag, and one while a Story, a
 Bug or an Upkeep completed since it holds no answer of `fgraph verify`, each one named.
 
@@ -32,12 +34,10 @@ the commit of the landing, as a landing taken up finds, is the tag of it and is 
 It asks no answer of `fgraph verify`.
 """
 
-from collections.abc import Iterator
 from dataclasses import replace
 from pathlib import Path
 from typing import assert_never
 
-from flowgraph.criterion import Hypothesis
 from flowgraph.development.branch import MAIN
 from flowgraph.development.bump import BumpError, Committed, bump_release, bump_said, no_step
 from flowgraph.development.commit import OpenGit, ReleaseSteps, Said, WorkTree
@@ -45,11 +45,11 @@ from flowgraph.development.gate import RunGate
 from flowgraph.development.git import GitError
 from flowgraph.development.on_main import check_on_main
 from flowgraph.development.release_install import installed_at_release
+from flowgraph.development.release_since import completed_since, kinds_since, plan, unverified_ids
 from flowgraph.development.version import (
     Bump,
     Version,
     bump_of,
-    is_released,
     last_version,
     make_version,
     next_version,
@@ -57,14 +57,11 @@ from flowgraph.development.version import (
 )
 from flowgraph.record import Config
 from flowgraph.record.layers import TagAt
-from flowgraph.store.store import KINDS, Store
-from flowgraph.work_item import Kind, WorkItemRow
+from flowgraph.store.store import Store
+from flowgraph.work_item import Kind
 
 # The tags a release reads and makes.
 RELEASE_TAGS = "v*"
-
-# The state a row of a completed work item is in.
-COMPLETED = "completed"
 
 
 class ReleaseError(Exception):
@@ -74,43 +71,6 @@ class ReleaseError(Exception):
 
 class UnverifiedError(ReleaseError):
     """A release refused while a work item completed since the last tag holds no answer."""
-
-
-def _completed_kinds(store: Store) -> Iterator[tuple[Kind, WorkItemRow]]:
-    """The kind and the row of each completed work item of the record."""
-    for kind in KINDS:
-        for row in store.find_work_item_rows(kind):
-            if row.state == COMPLETED and row.completed is not None:
-                yield kind, row
-
-
-def _completed_since(
-    store: Store, last: Version | None, steps: ReleaseSteps
-) -> list[tuple[Kind, WorkItemRow]]:
-    """The kind and the row of the work items completed since the last tag; all without one."""
-    completed = list(_completed_kinds(store))
-    if last is None:
-        return completed
-    tag = version_text(last)
-    tagged = steps.tagged_at(tag)
-    return [
-        (kind, row)
-        for kind, row in completed
-        if row.completed is not None
-        if not is_released(
-            steps.holds_commit(tag, row.commit) if row.commit else None, row.completed, tagged
-        )
-    ]
-
-
-def _kinds_since(store: Store, last: Version | None, steps: ReleaseSteps) -> list[Kind]:
-    """The kinds of the work items completed since the last tag; every completed one without it."""
-    return [kind for kind, _ in _completed_since(store, last, steps)]
-
-
-def _unverified(since: list[tuple[Kind, WorkItemRow]]) -> list[str]:
-    """The ids of the work items that take an answer of their closing and hold none, as read."""
-    return [row.id for kind, row in since if Hypothesis not in kind.takes and not row.verified]
 
 
 def _nothing_since(last: Version | None) -> str:
@@ -166,12 +126,17 @@ def release_trunk(
     open_git: OpenGit,
     config: Config,
     *,
+    bump_asked: Bump | None = None,
+    yes: bool = False,
     run_step: RunGate = no_step,
 ) -> Said:
     """Tag the head of main with its next version, annotated; what fgraph says of the release.
 
-    The version asked for is tagged in place of the next one. Raises ReleaseError when the record
-    is outside a git work tree, when the version asked for is tagged already, when nothing is
+    The version asked for is tagged in place of the next one, and so is the next one of the bump
+    asked for; with none of them and no `yes`, the plan is returned: the version, why and the
+    flags that tag it, the refusals made first, nothing tagged, bumped, installed or pushed.
+    Raises ReleaseError when the record is outside a git work tree, when the version asked for is
+    tagged already, when nothing is
     completed since the last tag and, as UnverifiedError, when a Story, a Bug or an Upkeep
     completed since it holds no answer of `fgraph verify`, a version asked for included;
     VersionError when the version asked for is none;
@@ -195,13 +160,18 @@ def release_trunk(
     if named is not None and version_text(named) in tags:
         tagged = f"{version_text(named)} is tagged already: a tag is never moved or deleted"
         raise ReleaseError(f"{tagged} -- name another with --version")
-    since = _completed_since(store, last, steps)
+    since = completed_since(store, last, steps)
     bump = bump_of([kind for kind, _ in since])
     if bump is None:
         raise ReleaseError(_nothing_since(last))
-    if unverified := _unverified(since):
+    if unverified := unverified_ids(since):
         raise UnverifiedError(_not_verified(unverified, last))
-    tag = version_text(next_version(last, bump) if named is None else named)
+    if named is None and bump_asked is None and not yes:
+        return plan(version_text(next_version(last, bump)), bump, since)
+    if named is None:
+        tag = version_text(next_version(last, bump_asked or bump))
+    else:
+        tag = version_text(named)
     bumped = _bumped(work_tree, tag, config, run_step)
     sha = steps.make_tag(tag, f"release {tag}", MAIN)
     lines = f"{bumped}tagged {tag} at {sha}\n{_pushed_tag(steps, tag, sha, config)}"
@@ -239,7 +209,7 @@ def release_landing(kind: Kind, sha: str, store: Store, steps: ReleaseSteps, con
     if last is not None and steps.holds_commit(version_text(last), sha):
         tag, at = version_text(last), sha
     else:
-        bump = bump_of([*_kinds_since(store, last, steps), kind])
+        bump = bump_of([*kinds_since(store, last, steps), kind])
         tag = version_text(next_version(last, bump or Bump.PATCH))
         try:
             at = steps.make_tag(tag, f"release {tag}", MAIN)

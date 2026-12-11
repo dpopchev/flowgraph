@@ -121,6 +121,7 @@ class World:
             RECORD,
             lambda _: tree,
             config,
+            yes=True,
             run_step=self.run,
         )
 

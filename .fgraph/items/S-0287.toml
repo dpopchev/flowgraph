@@ -89,13 +89,15 @@ created = 2026-12-11 23:19:51+00:00
 
 [[tasks]]
 id = "T-1644"
-state = "started"
+state = "completed"
 title = "Move the add of a work item out of src/flowgraph/parser/command.py -> src/flowgraph/parser/added.py holds item_added, the add unchanged"
 description = "It changes src/flowgraph/parser/command.py and src/flowgraph/parser/added.py (new). A refactoring under green that makes room for the add of --external-name. Re-added in place of T-1633, whose check named a test file that does not exist; the check exits 1 on the branch head while added.py is missing."
 check = "bash -c 'test -f src/flowgraph/parser/added.py && test \"$(wc -l < src/flowgraph/parser/command.py)\" -le 225 && uv run pytest -q -p no:cacheprovider tests/functional/test_add_story.py tests/functional/test_add_upkeep.py tests/functional/test_add_task.py tests/parser'"
 expected_output = "item_added(args, store, now) of src/flowgraph/parser/added.py holds the body of case \"add\" for the four work item kinds; command.py calls it, drops the imports only the add used and holds at most 225 lines; the add behaves as before"
 created = 2026-12-11 23:44:45+00:00
 started = 2026-12-11 23:44:52+00:00
+completed = 2026-12-11 23:45:32+00:00
+commit = "809284d332bd63705716ee787534598d0080d234"
 
 [[knowledge]]
 kind = "finding"

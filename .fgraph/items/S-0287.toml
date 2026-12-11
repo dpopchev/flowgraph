@@ -55,12 +55,13 @@ commit = "57843b87fe38dbaff3e4fde25c5712490aaea929"
 
 [[tasks]]
 id = "T-1635"
-state = "backlog"
+state = "started"
 title = "Refuse a blank --external-name and one another item holds -> fgraph add exits 2 naming the holder"
 description = "It changes src/flowgraph/across/external_asked.py (new: external_name_asked(text, store) and ExternalNameHeldError, reading the names held by the work items and the Features), src/flowgraph/parser/refusals.py (the two errors), src/flowgraph/parser/added.py, src/flowgraph/parser/command.py (the feature case), tests/functional/test_add_external_name_held.py (new) and docs/reference.md (the external name paragraph). From the draft of sonnet-s0287: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_add_external_name_held.py"
 expected_output = "a blank name exits 2 with \"an external name is never blank\"; a name a work item or a Feature holds, in any bucket, exits 2 with \"AB#7 is already the external name of S-0001\"; no item is added; for add story, upkeep, bug, spike and feature"
 created = 2026-12-11 23:19:48+00:00
+started = 2026-12-11 23:47:18+00:00
 
 [[tasks]]
 id = "T-1636"

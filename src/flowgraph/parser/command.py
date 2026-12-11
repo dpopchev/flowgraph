@@ -23,7 +23,6 @@ from flowgraph.across.term_amend import amend_term_item, is_term_id
 from flowgraph.across.term_item import add_term_item, relate_term_item
 from flowgraph.command.amend import amend_named
 from flowgraph.command.block import block_named, unblock_named
-from flowgraph.command.land import land_item
 from flowgraph.command.note import note_named
 from flowgraph.command.react import reacted
 from flowgraph.command.remove import remove_named
@@ -43,6 +42,7 @@ from flowgraph.knowledge import DECISION, DEVIATION, FINDING, make_mark
 from flowgraph.parent import NO_CRITERION, realizes_asked
 from flowgraph.parser.amend import means_beside
 from flowgraph.parser.checks import check_command
+from flowgraph.parser.land import land_said
 from flowgraph.parser.start import start_named
 from flowgraph.parser.stated import (
     amendment_given,
@@ -230,10 +230,7 @@ def command_said(
         case "commit":
             return commit_task(args.id, args.message, store, record, open_git)
         case "land":
-            decision = decision_given(args, store, cwd, open_git)
-            landed = land_item(
-                args.id, args.message, store, now, record, open_git, config, run_gate, decision
-            )
+            landed = land_said(args, store, now, record, open_git, config, run_gate, cwd)
             return followed(before, store, config.tracker, open_tracker, landed)
         case "release":
             return release_trunk(args.version, store, record, open_git, config, run_step=run_gate)

@@ -8,9 +8,11 @@ from flowgraph.across.knowledge_governed import governs_asked
 from flowgraph.across.relation_depends import depends_asked
 from flowgraph.across.term_about import about_asked
 from flowgraph.criterion import (
+    ComparisonError,
     Decision,
     OpenCriterion,
     make_cases,
+    make_comparison,
     make_decision,
     make_failing,
     make_hypothesis,
@@ -29,17 +31,22 @@ from flowgraph.work_item import Amendment, make_complexity
 def criterion_added(args: argparse.Namespace) -> OpenCriterion:
     """The criterion the arguments of an add state, in the form the kind added takes.
 
-    A Story given --rule states its Then in rules, one given --case in cases. Raises
-    EmptyPartError naming the first part that is blank, FailingTestError when a Bug's --test is
-    not PATH::NAME on one line, and RulesError or CasesError when fewer rules or cases are given
-    than the Then takes.
+    A Story given --rule states its Then in rules, one given --case in cases; a Spike given
+    --option compares its options on its measures. Raises EmptyPartError naming the first part
+    that is blank, FailingTestError when a Bug's --test is not PATH::NAME on one line, RulesError
+    or CasesError when fewer rules or cases are given than the Then takes, and ComparisonError
+    when a Spike's options or measures are malformed or --measure is given with --hypothesis.
     """
     match args.kind:
         case "bug":
             if args.test is not None:
                 return make_failing(args.observed, args.expected, args.test, args.seen_on)
             return make_reproduced(args.observed, args.expected, args.steps, args.seen_on)
+        case "spike" if args.option is not None:
+            return make_comparison(args.option, args.measure or [])
         case "spike":
+            if args.measure is not None:
+                raise ComparisonError("--measure goes with --option, not --hypothesis")
             return make_hypothesis(args.hypothesis)
         case "story" | "upkeep" if args.rule is not None:
             return make_rules(args.given, args.when, args.rule)

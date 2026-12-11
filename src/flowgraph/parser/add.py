@@ -87,9 +87,24 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
     bug.add_argument(
         "--seen-on", required=True, metavar="TEXT", help="what it was seen on, as a version"
     )
-    spike = new_command(kinds, "spike", "a question to answer, with its hypothesis")
+    spike = new_command(
+        kinds, "spike", "a question to answer, with its hypothesis or the options it compares"
+    )
     spike.add_argument("title", metavar="TITLE", help="what is settled once it is completed")
-    spike.add_argument("--hypothesis", required=True, metavar="TEXT", help="a yes/no question")
+    question = spike.add_mutually_exclusive_group(required=True)
+    question.add_argument("--hypothesis", metavar="TEXT", help="a yes/no question")
+    question.add_argument(
+        "--option",
+        action="append",
+        metavar="TEXT",
+        help="an option compared, in place of --hypothesis; once per option, 2 or more",
+    )
+    spike.add_argument(
+        "--measure",
+        action="append",
+        metavar="TEXT",
+        help="what the options are compared on, with --option; once per measure, 1 or more",
+    )
     for kind in (story, upkeep, bug, spike):
         kind.add_argument(
             "--parent", metavar="ID", help="the Feature it is under; it stands alone without one"

@@ -3179,6 +3179,47 @@ With the development off a Spike is completed with its decision and no
 commit, as any other kind is. `fgraph amend Q-0001 --hypothesis "..."` rewrites the hypothesis while
 the Spike is in Backlog. A Spike is kept as `items/Q-0001.toml`.
 
+A Spike states its question in one of two forms, `--hypothesis TEXT | --option TEXT`, exactly
+one given: a yes/no question, or the options it compares, `--option` once per option, 2 or
+more, each on one line and given once, on the measures they are compared on, `--measure`
+once per measure, 1 or more, each on one line:
+
+```sh
+fgraph add spike "Choose the store of the record" \
+  --option "one file per item" --option "one database" --measure "the size of a diff"
+# added Q-0002
+
+fgraph show Q-0002
+# Q-0002  Choose the store of the record
+#   bucket       backlog
+#   option 1     one file per item
+#   option 2     one database
+#   measure 1    the size of a diff
+# Tasks (0)
+```
+
+Each refusal exits 2 and adds nothing: one option (`a comparison takes 2 options or more,
+not 1`), no measure (`a comparison takes 1 measure or more, not 0`), an option given twice
+(`option 2 repeats option 1: 'A'`), `--option` beside `--hypothesis` (`argument --option: not
+allowed with argument --hypothesis`), `--measure` beside `--hypothesis` (`--measure goes with
+--option, not --hypothesis`), a blank one (`option 2 is empty`) and one of several lines
+(`option 1 takes one line`). `fgraph show` and `fgraph brief` print one `option N` line per
+option and one `measure N` line per measure, and no hypothesis line; a completed one prints its
+`decision` and `answer` first. With `--format json` the criterion holds `options` and
+`measures` as lists, null for every other form. A Spike of options is completed with
+`--decision` and `--answer` as one of a question is, the answer the word given; until S-0259
+lands that word is not checked against the options, and `fgraph complete` and `fgraph land`
+print, after their `completed` or `landed` line and exiting 0:
+
+```text
+[WARN] not implemented yet: the refusal of an answer that is none of the options of a Spike
+```
+
+`fgraph amend Q-0002 --hypothesis "..."` turns a Spike of options in Backlog into a question;
+a part of another form, as `--given`, exits 2 (`Q-0002 has no given, when or then: it states
+options compared on measures`). The item file keeps them as `options` and `measures` in its
+criterion table, and a completed one its `decision` and `answer` beside them.
+
 The prefix `Q` is the developer's choice of 2026-11-21; until then a Spike
 was written `SP-0001`. `fgraph` reads `Q` alone: an `items/SP-0001.toml` of
 an older record is left alone as a file of a prefix no kind knows, neither

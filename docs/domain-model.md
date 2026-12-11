@@ -82,7 +82,7 @@ work ends in.
 | `Story` | exactly one | Given (initial state), When (action), Then (expected state) |
 | `Bug` | exactly one | Observed (what happens), Expected (what we wish to see), Steps (the commands that reproduce it from an empty repository) and Seen on (what it was seen on, as a version); a Bug filed before holds the first two alone |
 | `Upkeep` | exactly one | Given / When, where the When already runs, and a Then, one state or as rules or as cases, says it still holds |
-| `Spike` | exactly one | a hypothesis, as a yes/no question |
+| `Spike` | exactly one | a hypothesis, as a yes/no question, or a `Comparison`, two options or more compared on one measure or more, answered by the word given (`Chosen`) |
 | `Task` | exactly one | Expected output: an artifact created, or a content change in a named artifact |
 
 One example per kind:
@@ -3310,6 +3310,14 @@ and its merge tool.
   not the `Verdict` of `fgraph verify`, which answers the closing of a Story, a
   Bug or an Upkeep and refuses a Spike. That the hypothesis reads as a yes/no
   question is not checked.
+- A Spike stated as options (`fgraph add spike --option --measure`, S-0274) keeps
+  `options` and `measures`, two lists, in its criterion table in place of `hypothesis`,
+  read as a `ComparisonFile`; once completed its `decision` and `answer` sit beside them,
+  read as a `ChosenFile`, the answer any word. The key sets tell the forms apart, extra keys
+  are refused, and a table of one option, no measure or an option twice is refused naming
+  the file when it is read (`ComparisonError`). The view of a work item holds `options` and
+  `measures`, none for every other form, filled through `criterion_compared` of
+  `src/flowgraph/criterion/parts.py`.
 - The Story, the Upkeep, the Bug and the Spike share one work item
   (`src/flowgraph/work_item/`): its state types (`WorkItem`,
   `StartedWorkItem`, `BlockedWorkItem`, `CompletedWorkItem`, `RemovedWorkItem`),
@@ -3328,7 +3336,13 @@ and its merge tool.
   test that fails in place of its steps (`src/flowgraph/criterion/failing.py`, built only by
   `make_failing`); or a `Hypothesis`, which its
   completion turns into an `Answer`, the hypothesis with its decision and its
-  yes or no. Each
+  yes or no, or a `Comparison`, the options a Spike compares on its measures
+  (`src/flowgraph/criterion/comparison.py`, built only by `make_comparison`), which its
+  completion turns into a `Chosen`, the options and measures with its decision and the
+  word given as its answer, not yet checked against the options (`unchecked` of
+  `src/flowgraph/criterion/parts.py` gives the warning). `criterion_parts`,
+  `criterion_rules` and `criterion_compared` read a criterion by name in
+  `src/flowgraph/criterion/parts.py`. Each
   kind keeps only its kind, its id functions and those names; the kinds are
   listed once, in `src/flowgraph/store/store.py`.
 - An amend rewrites the parts of the criterion the work item has: `--given`,

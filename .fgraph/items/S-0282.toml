@@ -79,13 +79,15 @@ commit = "1c9b828891ba24de5e7ceb11fcd5555b05cc97c4"
 
 [[tasks]]
 id = "T-1572"
-state = "started"
+state = "completed"
 title = "Read the pull request of the branch before opening one -> a rerun while it is open opens none and says it waits"
 description = "It changes src/flowgraph/tracker/port.py (FindPullRequest, the PullRequest sum, the Port field), src/flowgraph/command/land_pull.py, src/flowgraph/command/land.py (the read before check_holds_main and merged_by), tests/tracker/pushed.py, tests/functional/test_land_tracker_rerun.py (new) and docs/reference.md. From the draft of opus-s0282: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_rerun.py"
 expected_output = "Port.find_pull_request(repository, branch) returns the latest pull request or none; a second fgraph land S-0001 exits 0 with the fake still holding one pull request, prints \"its pull request URL is open: S-0001 waits for its merge\", holds no merge, pushes nothing, S-0001 in progress"
 created = 2026-12-11 18:03:04+00:00
 started = 2026-12-11 18:10:47+00:00
+completed = 2026-12-11 18:12:54+00:00
+commit = "afe06c86f9e7148f858c277891367f3ee9a8b371"
 
 [[tasks]]
 id = "T-1573"

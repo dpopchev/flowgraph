@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from tests.functional.fake_git import FakeGit
-from tests.functional.test_land_tracker_open import (
+from tests.tracker.landing import (
     ADD_STORY,
     ADD_TASK,
     DEVELOPMENT,

@@ -13,7 +13,7 @@ from flowgraph.tracker.port import PolicyRefusedError, TokenRefusedError
 from tests.functional.command import Outcome
 from tests.functional.fake_git import FakeGit
 from tests.functional.test_land_tracker_approve import _under_agent
-from tests.functional.test_land_tracker_open import BRANCH, LAND, OPENED, URL, fgraph, pushed
+from tests.tracker.landing import BRANCH, LAND, OPENED, URL, fgraph, pushed
 from tests.tracker.pushed import FakeTracker
 
 pytestmark = pytest.mark.functional

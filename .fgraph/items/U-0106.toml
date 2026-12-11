@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "S-0280"
 
+[verified]
+answer = "yes"
+text = "On main at 86e5bfcca: make -n test prints the pytest call with -m \"not integration\"; pytest --collect-only -m \"not integration\" printed \"9320/9322 tests collected (2 deselected)\", the 2 being tests/tracker/test_azure_integration.py; the gate of the landing (make check) passed, and the lane's make check printed 9320 passed, the count before less the 2."
+on = 2026-12-11 21:16:08+00:00
+
 [criterion]
 given = "a test marked integration in tests/, and the marker declared in pyproject.toml as \"the real external system; never in make test or make check\""
 when = "make test"

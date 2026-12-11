@@ -49,12 +49,13 @@ commit = "858e378c13bb0c1d5ad0377b64f62f62a78da51f"
 
 [[tasks]]
 id = "T-1622"
-state = "backlog"
+state = "started"
 title = "Resolve the team in fgraph tracker push -> counterparts go to the team's area and iteration where those keys are unset, a set key winning"
 description = "It changes src/flowgraph/tracker/team.py (new), src/flowgraph/tracker/push.py, src/flowgraph/tracker/__init__.py (push_written), tests/tracker/test_push_team.py (new: the team's values carried, a set key winning, one read per push, none when both keys are set), tests/tracker/test_push_refused.py (where it asserts the unset-area refusal), docs/reference.md (the push paragraph on the first unset key) and docs/domain-model.md (the tracker section). From the draft of sonnet-s0290: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_team.py"
 expected_output = "resolved(tracker, read_team) of src/flowgraph/tracker/team.py fills an unset area or iteration from the team and names the source of each (tracker.area or tracker.team NAME), reading the team only when tracker.team is set and a key is unset; access_of(tracker, read_token) in push.py needs only the organization, the project and the token file; push_written resolves before any create; an area or iteration unset that the team gives none for refuses naming the key and the team; with the team unset the refusals are as before"
 created = 2026-12-11 22:46:17+00:00
+started = 2026-12-11 23:11:11+00:00
 
 [[tasks]]
 id = "T-1623"

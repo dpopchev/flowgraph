@@ -1471,8 +1471,9 @@ documents are written by `work_item_json` and `feature_json` of
 `src/flowgraph/across/term_document.py`. `noted`, `on` and `added` are the full ISO time. A write
 and a refusal stay one line, never JSON (the decision of F-0018).
 
-- Work item (27 keys): `about`, `agent`, `amended_by`, `amends`, `bucket`, `commit`,
-  `complexity`, `criterion`, `depends_on`, `description`, `filed_during`, `filed_here`,
+- Work item (28 keys): `about`, `agent`, `amended_by`, `amends`, `bucket`, `commit`,
+  `complexity`, `criterion`, `depends_on`, `description`, `external_name` (the name of its
+  counterpart in the tracker, `null` before it has one), `filed_during`, `filed_here`,
   `id`, `kind`, `knowledge`, `parent`, `progress`, `realized`, `realizes`, `reason`,
   `state`, `superseded_by`, `supersedes`, `tasks`, `title`, `verified`, `waiting_on`.
   The `criterion` holds eleven parts, `answer`, `decision`, `expected`, `given`,

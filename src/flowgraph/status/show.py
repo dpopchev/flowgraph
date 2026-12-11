@@ -124,7 +124,8 @@ def show_text(detail: StoryDetail | UpkeepDetail, zone: tzinfo = UTC) -> str:
     knowledge lines under Progress (n), each with its day and its text, in the order noted;
     there is no heading without one.
     The terms the item is about are listed after its description, only when there are some, and
-    its complexity after them, only when it has one. Every day is in the zone.
+    its complexity after them, only when it has one. Every day is in the zone. The external name
+    of its counterpart in the tracker follows its bucket, only when it has one.
     """
     bucket = next(name for name, states in BUCKETS if detail.state in states)
     under = [f"  parent       {detail.parent}\n"] if detail.parent else []
@@ -154,9 +155,11 @@ def show_text(detail: StoryDetail | UpkeepDetail, zone: tzinfo = UTC) -> str:
     about = [f"  about        {', '.join(detail.about)}\n"] if detail.about else []
     rated = [f"  complexity   {detail.complexity}\n"] if detail.complexity else []
     stated = {part.replace("_", " "): text for part, text in criterion_stated(detail).items()}
+    named = [] if detail.external_name is None else [f"  external name {detail.external_name}\n"]
     lines = [
         f"{detail.id}  {detail.title}\n",
         f"  bucket       {bucket}{', blocked' if detail.waiting_on else ''}\n",
+        *named,
         *under,
         *realizes,
         *depends,

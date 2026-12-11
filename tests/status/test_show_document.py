@@ -112,6 +112,7 @@ def test_the_top_level_keys_of_a_work_item_are_the_contract() -> None:
         "depends_on",
         "description",
         "done",
+        "external_name",
         "filed_during",
         "filed_here",
         "id",
@@ -275,6 +276,7 @@ def test_a_story_holds_the_criterion_it_realizes() -> None:
         "commit",
         "complexity",
         "description",
+        "external_name",
         "filed_during",
         "parent",
         "realized",
@@ -287,6 +289,11 @@ def test_a_story_holds_the_criterion_it_realizes() -> None:
 )
 def test_a_bare_story_holds_null_for_what_it_has_not(key: str) -> None:
     assert bare()[key] is None
+
+
+def test_a_named_story_holds_its_external_name() -> None:
+    named = json.loads(work_item_json(replace(BARE, external_name="AB#7")))
+    assert named["external_name"] == "AB#7"
 
 
 @pytest.mark.parametrize(

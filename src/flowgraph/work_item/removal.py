@@ -121,6 +121,7 @@ def _gone(
         item.about,
         realizes=item.realizes,
         progress=item.progress,
+        external_name=item.external_name,
     )
 
 

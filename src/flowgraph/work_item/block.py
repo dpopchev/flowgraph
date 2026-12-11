@@ -53,6 +53,7 @@ def blocked_work_item(
                 relations=item.relations,
                 about=item.about,
                 progress=item.progress,
+                external_name=item.external_name,
             )
         case WorkItem() | BlockedWorkItem() | CompletedWorkItem() | RemovedWorkItem():
             raise work_item_refusal(Move.BLOCK, item)
@@ -84,6 +85,7 @@ def unblocked_work_item(item: WorkItemState) -> StartedWorkItem:
                 relations=item.relations,
                 about=item.about,
                 progress=item.progress,
+                external_name=item.external_name,
             )
         case WorkItem() | StartedWorkItem() | CompletedWorkItem() | RemovedWorkItem():
             raise work_item_refusal(Move.UNBLOCK, item)

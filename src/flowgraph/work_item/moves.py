@@ -82,6 +82,7 @@ def started_work_item(item: WorkItemState, on: datetime) -> StartedWorkItem:
                 item.about,
                 realizes=item.realizes,
                 progress=item.progress,
+                external_name=item.external_name,
             )
         case StartedWorkItem():
             name = agent_text(item)
@@ -132,6 +133,7 @@ def completed_work_item(
                 about=item.about,
                 realizes=item.realizes,
                 progress=item.progress,
+                external_name=item.external_name,
             )
         case WorkItem() | BlockedWorkItem() | CompletedWorkItem() | RemovedWorkItem():
             raise work_item_refusal(Move.COMPLETE, item)

@@ -4,7 +4,8 @@ The kind is a value the id carries, so one set of states and moves serves the St
 Upkeep and every kind that shares their Given / When / Then. The kind and the id are in
 flowgraph.work_item.id, the moves between the states in flowgraph.work_item.moves, the
 names the record writes them by in flowgraph.work_item.state, and the callables that read and
-write a work item in flowgraph.work_item.ports.
+write a work item in flowgraph.work_item.ports. Each state keeps the external name of its
+counterpart in the tracker, none before it has one.
 """
 
 from collections.abc import Iterable
@@ -25,18 +26,10 @@ from flowgraph.relation import Relations, make_relations
 from flowgraph.task import CompletedTask, RemovedTask, StartedTasks, Task, task_of
 from flowgraph.work_item.agent import NO_AGENT, Handed
 from flowgraph.work_item.complexity import Complexity
-from flowgraph.work_item.errors import (
-    RemovedAlreadyError as RemovedAlreadyError,
-)
-from flowgraph.work_item.errors import (
-    WorkItemFileError as WorkItemFileError,
-)
-from flowgraph.work_item.errors import (
-    WorkItemMismatchError as WorkItemMismatchError,
-)
-from flowgraph.work_item.errors import (
-    WorkItemNotFoundError as WorkItemNotFoundError,
-)
+from flowgraph.work_item.errors import RemovedAlreadyError as RemovedAlreadyError
+from flowgraph.work_item.errors import WorkItemFileError as WorkItemFileError
+from flowgraph.work_item.errors import WorkItemMismatchError as WorkItemMismatchError
+from flowgraph.work_item.errors import WorkItemNotFoundError as WorkItemNotFoundError
 from flowgraph.work_item.id import NO_SUCCESSOR, Successor, WorkItemId
 from flowgraph.work_item.progress import ProgressLine
 from flowgraph.work_item.verification import NO_VERIFICATION, Closing
@@ -62,6 +55,7 @@ class WorkItem:
     relations: Relations[WorkItemId] = NO_RELATIONS
     about: tuple[str, ...] = ()
     progress: tuple[ProgressLine, ...] = ()
+    external_name: str | None = field(default=None, kw_only=True)
 
 
 @dataclass(frozen=True)
@@ -83,6 +77,7 @@ class StartedWorkItem:
     relations: Relations[WorkItemId] = NO_RELATIONS
     about: tuple[str, ...] = ()
     progress: tuple[ProgressLine, ...] = ()
+    external_name: str | None = field(default=None, kw_only=True)
 
 
 @dataclass(frozen=True)
@@ -107,6 +102,7 @@ class BlockedWorkItem:
     relations: Relations[WorkItemId] = NO_RELATIONS
     about: tuple[str, ...] = ()
     progress: tuple[ProgressLine, ...] = ()
+    external_name: str | None = field(default=None, kw_only=True)
 
 
 @dataclass(frozen=True)
@@ -134,6 +130,7 @@ class CompletedWorkItem:
     about: tuple[str, ...] = ()
     verified: Closing = NO_VERIFICATION
     progress: tuple[ProgressLine, ...] = ()
+    external_name: str | None = field(default=None, kw_only=True)
 
 
 @dataclass(frozen=True)
@@ -160,6 +157,7 @@ class RemovedWorkItem:
     superseded_by: Successor = NO_SUCCESSOR
     about: tuple[str, ...] = ()
     progress: tuple[ProgressLine, ...] = ()
+    external_name: str | None = field(default=None, kw_only=True)
 
 
 # A work item that still takes Tasks: in Backlog, started or blocked.

@@ -57,7 +57,8 @@ class WorkItemRow:
     branch is older than, as `development.branch_max` writes it, is set by the store that reads
     the clock and empty where no age is set. The terms it is about are as written, empty for none.
     Its started time stays once completed. Its times of the flow are set by the store that reads
-    the clock, none where it sets none.
+    the clock, none where it sets none. Its external name, the name of its counterpart in the
+    tracker, is none before it has one.
     """
 
     id: str
@@ -87,6 +88,7 @@ class WorkItemRow:
     started_days: int | None = field(default=None, kw_only=True)
     flow: FlowTimes | None = field(default=None, kw_only=True)
     about: list[str] = field(default_factory=list[str], kw_only=True)
+    external_name: str | None = field(default=None, kw_only=True)
 
 
 @dataclass
@@ -98,7 +100,8 @@ class WorkItemDetail:
     what it waits on while it is blocked; its reason alone once it is removed; both empty
     otherwise. What it realizes is the place of the criterion of its Feature, and what is
     realized the text of that criterion, set by the view that reads the Feature: empty where it
-    is not read or the Feature has none of that number.
+    is not read or the Feature has none of that number. Its external name is none before it has
+    one.
     """
 
     id: str
@@ -140,6 +143,7 @@ class WorkItemDetail:
     about: list[str] = field(default_factory=list[str])
     verified: VerifiedRow | None = None
     progress: list[ProgressRow] = field(default_factory=list[ProgressRow])
+    external_name: str | None = None
 
 
 CRITERION_PARTS = (

@@ -194,6 +194,16 @@ fgraph add story "Hold" --given a --when b --then c --complexity huge
 # fgraph: error: --complexity 'huge' is none of low, medium, high
 ```
 
+A work item that has a counterpart in the tracker keeps its external name, the
+name the tracker gave the counterpart, as the key `external_name` of its file,
+beside its id. Every move keeps it. `fgraph show` lists it after the bucket,
+only when there is one, and `fgraph show --format json` holds `external_name`,
+the name or `null`:
+
+```sh
+fgraph show S-0001          # the line: external name AB#7
+```
+
 `fgraph about` lists every link of an item in one view, each relation under a
 heading with its count and each linked item on a line of its id, its bucket and
 its title. A work item with a Feature, a work item it depends on, one filed

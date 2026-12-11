@@ -1,0 +1,19 @@
+id = "U-0109"
+state = "backlog"
+title = "Keep the shared setup of the landing tests through a tracker in tests/tracker/pushed.py, not in a test module"
+description = "From lane opus-s0282 on S-0282: no Task named a helper file for the setup."
+about = [
+    "landing",
+    "pull-request",
+]
+complexity = "low"
+created = 2026-12-11 18:21:31+00:00
+depends_on = [
+    "S-0282",
+]
+filed_during = "S-0282"
+
+[criterion]
+given = "tests/functional/test_land_tracker_rerun.py, test_land_tracker_merged.py, test_land_tracker_abandoned.py and test_land_tracker_refusals.py importing pushed, fgraph and constants from the test module tests/functional/test_land_tracker_open.py"
+when = "make test"
+then = "the same tests pass, each importing the shared setup from tests/tracker/pushed.py (or a helper beside it) and none from another test module"

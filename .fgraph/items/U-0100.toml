@@ -1,0 +1,16 @@
+id = "U-0100"
+state = "backlog"
+title = "Keep docs/domain-model.md in step with the no at fgraph verify of a Bug stated with a test, which files a Bug keeping that test"
+description = "From S-0260#1 (lane sonnet-s0260): docs/domain-model.md near lines 918-925 does not say that the no at verify of a Bug stated with a test files a Bug keeping that test; docs/reference.md does. Filed on the word of the developer of 2026-12-11 (close). Its one Task changes docs/domain-model.md."
+about = [
+    "bug",
+    "form",
+]
+complexity = "low"
+created = 2026-12-11 06:53:23+00:00
+filed_during = "S-0260"
+
+[criterion]
+given = "A record holding a completed Bug added with --test tests/x.py::test_y"
+when = "fgraph verify B-0001 --no TEXT is run, then fgraph show of the Bug it files, and the paragraph of docs/domain-model.md on the no at verify is read"
+then = "The filed Bug keeps the test, as before the change, and the paragraph says so as docs/reference.md does"

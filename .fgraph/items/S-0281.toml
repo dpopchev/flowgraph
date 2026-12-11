@@ -40,13 +40,15 @@ commit = "52d7a0fa9469932de4c91e242d867387393b4e99"
 
 [[tasks]]
 id = "T-1561"
-state = "started"
+state = "completed"
 title = "Add the key tracker.tag-blocked, by default blocked -> fgraph config show lists it and the Tracker carries it"
 description = "It changes src/flowgraph/record/config_file.py (field tag_blocked, alias tag-blocked, pattern \\S, default blocked), src/flowgraph/record/config_key.py (TRACKER_TAG_BLOCKED), src/flowgraph/record/config_text.py, src/flowgraph/record/tracker.py (Tracker.tag_blocked, make_tracker), src/flowgraph/across/tracker_keys.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, docs/reference.md (the two config show listings and the key table) and docs/domain-model.md (the key list). src/flowgraph/record/config.py is not changed. From the draft of sonnet-s0281: the check exited 1 on main; sample failed the four listing tests of config show, 9091 passed; make lines passed."
 check = "bash -c 'uv run fgraph config show | grep -qF tracker.tag-blocked && uv run pytest -q -p no:cacheprovider tests/across/test_show_config.py tests/functional/test_config_command.py tests/functional/test_status_configured.py'"
 expected_output = "tracker.tag-blocked is read, listed by fgraph config show at its default blocked, settable and unsettable back to blocked; Tracker.tag_blocked carries it"
 created = 2026-12-11 17:27:30+00:00
 started = 2026-12-11 17:28:19+00:00
+completed = 2026-12-11 17:29:17+00:00
+commit = "f23f3dd3a3f835227133756a11487c2955c06fcc"
 
 [[tasks]]
 id = "T-1562"

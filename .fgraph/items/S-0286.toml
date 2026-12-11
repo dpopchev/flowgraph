@@ -54,12 +54,13 @@ commit = "1d59a6dffda964438442388088bde6f49ef806ef"
 
 [[tasks]]
 id = "T-1626"
-state = "backlog"
+state = "started"
 title = "Remove the item whose counterpart was moved to the removed state -> fgraph tracker pull prints \"S-0002	AB#3	removed	state\" and the item is removed with who and when"
 description = "It changes src/flowgraph/tracker/pull_moves.py (new, pure: Removal, Moves, MOVED_FIELDS, moves_of, _removable over push_rows, removal_reason, moves_last, moves_lines, with_moves), src/flowgraph/tracker/pull.py (pull_text takes the moved lines first), src/flowgraph/command/tracker_moved.py (new: removed_on_main through remove_named then reacted), src/flowgraph/command/tracker_pull.py (pull_said: moves after drifts_of, text drifts of removed items dropped, branch_removed after the main commit), src/flowgraph/parser/tracker.py (the help of pull), tests/tracker/moved.py (new helper), tests/tracker/test_pull_removed.py (new), docs/reference.md and docs/domain-model.md (the pull text). From the draft of opus-s0286: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_removed.py"
 expected_output = "a Backlog item is removed on main in one commit with .fgraph/tracker-last.toml, its reason \"AB#3 was moved to Removed in the tracker by Ada at 2026-12-11 10:00\"; a started work item is removed on main with the branch line of fgraph remove; a second pull says in step; with S-0001 --resolution tracker the removal of S-0002 is listed as asked and S-0002 stays in Backlog"
 created = 2026-12-11 22:53:36+00:00
+started = 2026-12-11 22:57:13+00:00
 
 [[tasks]]
 id = "T-1627"

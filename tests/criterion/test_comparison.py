@@ -41,6 +41,10 @@ pytestmark = pytest.mark.model
 
 CREATED = datetime(2026, 1, 1, 12, 30, 15, tzinfo=UTC)
 COMPARISON = make_comparison(["one way", "another way"], ["its cost"])
+NAMED_OPTIONS = (
+    r"^Q-0001 is completed with one of its options as its answer: "
+    r'"one way", "another way"$'
+)
 CHOSEN = Chosen(("one way", "another way"), ("its cost",), "take one way", "one way")
 TASK = make_task(make_task_id(1), "a task title", "an output", "", CREATED)
 
@@ -100,12 +104,20 @@ def test_a_spike_takes_a_comparison() -> None:
     assert make_spike(make_spike_id(1), "a title", COMPARISON, "", CREATED).criterion == COMPARISON
 
 
-@pytest.mark.parametrize("answer", ["one way", "no option of it"])
-def test_settled_chooses_the_word_given_unchecked(answer: str) -> None:
+@pytest.mark.parametrize("answer", ["one way", "another way"])
+def test_settled_chooses_the_option_given_as_the_answer(answer: str) -> None:
     decision = make_decision("take it", answer)
     assert settled(COMPARISON, decision, "Q-0001") == Chosen(
         ("one way", "another way"), ("its cost",), "take it", answer
     )
+
+
+def test_settled_refuses_a_word_that_is_no_option_naming_the_options() -> None:
+    with pytest.raises(
+        DecisionError,
+        match=NAMED_OPTIONS,
+    ):
+        settled(COMPARISON, make_decision("take it", "no option of it"), "Q-0001")
 
 
 def test_settled_refuses_a_comparison_without_its_decision() -> None:
@@ -118,7 +130,8 @@ def test_settled_refuses_a_comparison_without_its_decision() -> None:
 
 def test_settled_refuses_a_comparison_without_its_answer() -> None:
     with pytest.raises(
-        DecisionError, match=r"^Q-0001 is completed with its answer: one of its options$"
+        DecisionError,
+        match=NAMED_OPTIONS,
     ):
         settled(COMPARISON, make_decision("take it", None), "Q-0001")
 

@@ -6,7 +6,7 @@ from typing import Literal, assert_never
 
 from flowgraph.criterion.blank import said
 from flowgraph.criterion.cases import Cases
-from flowgraph.criterion.comparison import Chosen, Comparison
+from flowgraph.criterion.comparison import Chosen, Comparison, options_listed
 from flowgraph.criterion.failing import Failing
 from flowgraph.criterion.rules import Rules
 
@@ -195,9 +195,10 @@ def settled(criterion: Criterion, decision: Decision | None, named: str) -> Crit
     """The criterion as the completion of its work item leaves it, for the item of that name.
 
     A hypothesis is answered by the decision and its yes or no, a comparison by the decision and
-    the word given, unchecked; every other criterion stays as it is. Raises DecisionError when a
-    hypothesis or a comparison is given no decision or no answer, or another criterion is given
-    a decision, and EmptyPartError when the decision is blank.
+    the one of its options given as the answer; every other criterion stays as it is. Raises
+    DecisionError when a hypothesis or a comparison is given no decision, a comparison is given
+    no answer or an answer that is none of its options, or another criterion is given a decision,
+    and EmptyPartError when the decision is blank.
     """
     match criterion:
         case Hypothesis():
@@ -212,12 +213,13 @@ def settled(criterion: Criterion, decision: Decision | None, named: str) -> Crit
             given = _decided(criterion, decision, named)
             text = said("decision", given.text)
             match given.answer:
-                case NoReply():
-                    raise DecisionError(f"{named} is completed with its answer: one of its options")
-                case str() as word:
+                case str() as word if word in criterion.options:
                     return Chosen(criterion.options, criterion.measures, text, word)
-                case _ as unreachable:
-                    assert_never(unreachable)
+                case _:
+                    listed = options_listed(criterion.options)
+                    raise DecisionError(
+                        f"{named} is completed with one of its options as its answer: {listed}"
+                    )
         case (
             Scenario()
             | Rules()

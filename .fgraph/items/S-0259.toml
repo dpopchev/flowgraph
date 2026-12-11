@@ -1,5 +1,5 @@
 id = "S-0259"
-state = "backlog"
+state = "started"
 title = "Raise the forms the hypothesis of a Spike is stated in from a yes or no question to a question or a comparison of options"
 description = "Added on the word of the developer of 2026-12-10 (widen and file); broken down on the word of the developer of 2026-12-11 (both), from the draft of opus-s0259: U-0097 moves the check of the answer to the Spike, S-0274 adds and shows a Spike of options with a warning at its completion, and S-0259 lands last with the refusal of a word that is none of the options. Its Given and When were rewritten so they can be run once S-0274 lands, the wrong word tried first, since a completed Spike cannot show the refusal. Options through fgraph amend and the tool add_spike of fgraph mcp are not in it (F-0049 open finding). Refusal line: Q-0001 is completed with one of its options as its answer: \"one file\", \"one table\"."
 parent = "F-0049"
@@ -12,6 +12,7 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-10 08:00:14+00:00
+started = 2026-12-11 06:30:27+00:00
 depends_on = [
     "S-0274",
 ]

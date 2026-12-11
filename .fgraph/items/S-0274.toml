@@ -1,5 +1,5 @@
 id = "S-0274"
-state = "started"
+state = "completed"
 title = "Raise the forms fgraph add spike states a Spike in from a yes or no question to a question or options compared on measures"
 description = "The second interim leaf of S-0259 (F-0049#4 (e)), from the draft of opus-s0259 of 2026-12-10, filed on the word of the developer of 2026-12-11 (both). Governed by B-0143#2 (src/flowgraph/status/show.py): each option and measure is one line. Until S-0259 lands, fgraph land and fgraph complete of a Spike of options take the word given unchecked, print [WARN] not implemented yet: the refusal of an answer that is none of the options of a Spike, and exit 0; amend --hypothesis turns it into a yes or no question; the tool add_spike is unchanged (F-0049 open finding). File keys: options, measures; once completed, decision and answer beside them."
 parent = "F-0049"
@@ -13,7 +13,9 @@ about = [
 complexity = "high"
 created = 2026-12-11 04:39:28+00:00
 started = 2026-12-11 05:08:44+00:00
+completed = 2026-12-11 06:30:27+00:00
 agent = "opus-s0274"
+commit = "3c313b0b"
 depends_on = [
     "U-0097",
 ]

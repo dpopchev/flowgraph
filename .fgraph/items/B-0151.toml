@@ -13,6 +13,9 @@ started = 2026-12-11 12:24:44+00:00
 completed = 2026-12-11 12:29:39+00:00
 agent = "haiku-b0151"
 commit = "0d733d589"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-11 12:29:40+00:00 },
+]
 
 [criterion]
 observed = "The schema of the tool land of fgraph mcp takes answer, decision, directory, id and message alone: no about and no governs, so the decision of a Spike landed through it names no term and governs no file."

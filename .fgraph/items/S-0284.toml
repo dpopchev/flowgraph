@@ -28,12 +28,13 @@ invariants = [
 
 [[tasks]]
 id = "T-1592"
-state = "backlog"
+state = "started"
 title = "Add the read of the counterparts to the tracker port -> the Azure DevOps adapter lists every item under the area as Seen"
 description = "It changes src/flowgraph/tracker/port.py, src/flowgraph/tracker/azure_read.py (new), src/flowgraph/tracker/azure_send.py, src/flowgraph/tracker/__init__.py (exports), tests/tracker/test_azure_read.py (new, a fake send, no socket, no token) and tests/tracker/pushed.py (FakeTracker gains seen and a read_all that returns it, records its calls and can raise from refuses). From the draft of sonnet-s0284 at 5960707fc: the check exited 4 on main; no test failed under the sample."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_read.py && uv run pytest -q -p no:cacheprovider tests/tracker'"
 expected_output = "src/flowgraph/tracker/port.py holds the frozen dataclass Seen(name, type, title, description, state, tags, area, changed_by, changed_at), ReadCounterparts and a field read_all of Port defaulting to a refusing reader; src/flowgraph/tracker/azure_read.py holds read_by(send, access): a WIQL POST for [System.AreaPath] UNDER the area, then the fields by workitemsbatch in batches of 200, api 7.1, System.ChangedBy read as displayName, System.ChangedDate as ISO text; 401 or 203 raises TokenRefusedError, any other failure TrackerError; open_azure passes it to Port"
 created = 2026-12-11 21:05:04+00:00
+started = 2026-12-11 21:05:36+00:00
 
 [[tasks]]
 id = "T-1593"

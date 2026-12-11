@@ -164,8 +164,7 @@ with the development off, as `NoCommit` is of a completion without a commit.
 on its first run, added with `fgraph add task --check COMMAND --guard`. `--guard`
 with no `--check` is refused, `GuardError`: `a guard needs its check: --guard is
 given with --check COMMAND`. An add with no `--guard` whose brief (title, output and
-description) names only files under `development.test_paths` warns on stderr, naming
-`--guard`: the red proof takes those files from the commit given, so the check cannot show
+description) names only files under `development.test_paths` warns on stderr and names `fgraph amend T-0001 --guard`: the red proof takes those files from the commit given, so the check cannot show
 red at `fgraph complete` (`src/flowgraph/parser/unguarded.py`). Every move carries the kind
 of the check, and an amend keeps it. `fgraph show` lists `guard yes` under a guard, and its JSON and
 the JSON of the brief give `guard`. There is no way yet to make a written Task a

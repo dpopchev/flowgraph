@@ -1079,8 +1079,7 @@ to pass on its first run, so `fgraph complete` asks no red of it, and `fgraph
 show` lists `guard yes` under it: `fgraph add task "Keep make check green"
 --parent S-0001 --output "..." --check "make check" --guard`; `--guard` with no
 check is refused. `fgraph amend T-0001 --guard` makes the check of a Task in Backlog a guard, and left out the kind of its check is kept. An add of a Task with no `--guard` whose title, output and description
-name only files under `development.test_paths` (`tests/` by default) warns on stderr and
-names `--guard`: the red proof takes those files from the commit given, so the check cannot
+name only files under `development.test_paths` (`tests/` by default) warns on stderr and names `fgraph amend T-0001 --guard`: the red proof takes those files from the commit given, so the check cannot
 show red at `fgraph complete`. A Task added before holds no check and is read, started
 and completed as it was. `fgraph complete` of a Task that holds a check runs it,
 in the worktree of its work item, and writes what it prints as it prints it. A

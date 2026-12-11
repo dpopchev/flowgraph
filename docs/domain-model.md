@@ -1106,8 +1106,8 @@ its count and each linked item is one line, its id, its bucket and its title.
   about is said so in one line, exit 0. `--format json` prints `governed_by`, `items`,
   `kind` (`term`), `name` and `terms`. It is read by `term_rules` of
   `src/flowgraph/about/term.py` and asked through `src/flowgraph/about/through.py`. It walks
-  up, where several ids (`src/flowgraph/about/several.py`) and `fgraph about TERM` read a
-  term down: two reads of the lines of a term in opposite directions (S-0266#1).
+  up, as several ids (`src/flowgraph/about/several.py`) and `fgraph about TERM` do: the
+  three reads of the lines of a term go the same way (S-0273).
 - The bound of the five questions (U-0041) is measured by `make bench`
   (`tests/bench/questions.py`, the target in `mk/python.mk`) on a synthetic record of
   1,500 files, a hundred runs each in one process: the medians of the run of 2026-12-01

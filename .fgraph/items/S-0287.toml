@@ -120,3 +120,8 @@ about = [
 supersedes = [
     "S-0287#1",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1633 is removed and re-added with a check that runs the add tests that exist: its check named tests/functional/test_add.py, which does not exist, and a started Task's check cannot be amended. The work is the same. Decided by the coordinator on 2026-12-12 under F-0052#3."
+noted = 2026-12-11 23:44:46+00:00

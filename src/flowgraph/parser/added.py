@@ -2,6 +2,7 @@
 
 import argparse
 
+from flowgraph.across.external_asked import external_name_asked
 from flowgraph.across.feature_item import parent_named
 from flowgraph.across.relation_depends import amends_asked, depends_asked, filed_during_asked
 from flowgraph.across.term_about import about_asked
@@ -11,7 +12,6 @@ from flowgraph.parser.stated import criterion_added
 from flowgraph.record import Now
 from flowgraph.store.store import Store
 from flowgraph.work_item import Complexity, make_complexity
-from flowgraph.work_item.external_name import ExternalName, make_external_name
 
 
 def _complexity_asked(word: str | None) -> Complexity | None:
@@ -20,14 +20,6 @@ def _complexity_asked(word: str | None) -> Complexity | None:
     Raises ComplexityError naming the three words when it is none of them.
     """
     return None if word is None else make_complexity(word)
-
-
-def external_name_asked(text: str | None) -> ExternalName | None:
-    """The external name the option writes; None when it is not given.
-
-    Raises ExternalNameError when the text is blank.
-    """
-    return None if text is None else make_external_name(text)
 
 
 def item_added(args: argparse.Namespace, store: Store, now: Now) -> Written:
@@ -56,5 +48,5 @@ def item_added(args: argparse.Namespace, store: Store, now: Now) -> Written:
         about,
         _complexity_asked(args.complexity),
         realizes_asked(args.realizes) or NO_CRITERION,
-        external_name_asked(args.external_name),
+        external_name_asked(args.external_name, store),
     )

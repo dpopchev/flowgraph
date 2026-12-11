@@ -207,7 +207,9 @@ fgraph show S-0001          # the line: external name AB#7
 An item made by hand in the tracker takes its name at the add: `fgraph add story`,
 `upkeep`, `bug`, `spike` and `feature` take `--external-name NAME` (the tools of
 fgraph mcp the field `external_name`), once, at the add; `fgraph add task` and
-`fgraph add term` take none:
+`fgraph add term` take none. A blank name exits 2 with `an external name is
+never blank`, and a name another work item or Feature holds, in any bucket, exits 2
+with `AB#7 is already the external name of S-0001`; nothing is added:
 
 ```sh
 fgraph add story "Made by hand" --given a --when b --then c --external-name AB#7

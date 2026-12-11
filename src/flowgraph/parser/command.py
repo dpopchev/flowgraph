@@ -8,6 +8,7 @@ import argparse
 from functools import partial
 from pathlib import Path
 
+from flowgraph.across.external_asked import external_name_asked
 from flowgraph.across.feature_item import (
     add_feature_item,
     complete_feature_item,
@@ -38,7 +39,7 @@ from flowgraph.item.hand import hand_item
 from flowgraph.item.moves import complete_item, start_item
 from flowgraph.item.progress import note_progress
 from flowgraph.knowledge import DECISION, DEVIATION, FINDING, make_mark
-from flowgraph.parser.added import external_name_asked, item_added
+from flowgraph.parser.added import item_added
 from flowgraph.parser.amend import means_beside
 from flowgraph.parser.checks import check_command
 from flowgraph.parser.land import land_said
@@ -81,7 +82,7 @@ def _written(
             return relate_term_item(args.first, args.kind, args.second, store, args.remove)
         case "add" if args.kind == "feature":
             about = about_asked(args.about, store) or ()
-            named = external_name_asked(args.external_name)
+            named = external_name_asked(args.external_name, store)
             made = (args.title, args.criterion, args.description, store, now, about, named)
             return add_feature_item(*made)
         case "add":

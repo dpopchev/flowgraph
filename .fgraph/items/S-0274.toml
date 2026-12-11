@@ -38,13 +38,15 @@ commit = "80299d86d19c8818f74175e4e37879adf7e264a2"
 
 [[tasks]]
 id = "T-1476"
-state = "started"
+state = "completed"
 title = "Hold a Spike of options in its item file -> criterion tables of options and measures, read into the view of a work item"
 description = "It changes src/flowgraph/held/criterion_file.py (made by S-0260; ComparisonFile and ChosenFile join AnyCriterionFile), src/flowgraph/held/file.py (criterion_held builds with make_comparison, decision_held reads ChosenFile, criterion_primitives writes options and measures; if it passes 250 lines, UnwritableTextError, texts_of and write_checked move to src/flowgraph/held/write.py), src/flowgraph/held/write.py (new, only if needed), src/flowgraph/held/__init__.py, src/flowgraph/work_item/views.py (options and measures after the last criterion field), src/flowgraph/work_item/projection.py (fills them through criterion_compared), src/flowgraph/work_item/file.py (ComparisonError joins the refusals that name the file), tests/held/test_comparison_file.py (new) and tests/work_item/test_detail_options.py (new). The view is in the same Task as the file form (S-0251#3). The first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/held/test_comparison_file.py tests/work_item/test_detail_options.py && uv run pytest -q -p no:cacheprovider tests/held tests/work_item tests/criterion && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "ComparisonFile (options, measures) and ChosenFile (options, measures, decision, answer), extra keys forbidden, are in AnyCriterionFile and read and written; the view of a work item holds options and measures, none for every other form; tests/held/test_comparison_file.py and tests/work_item/test_detail_options.py pass"
 created = 2026-12-11 04:40:09+00:00
 started = 2026-12-11 05:29:32+00:00
+completed = 2026-12-11 05:50:26+00:00
+commit = "b9983d0b274bf9df4d3fbb7c49a29dc5515d488c"
 
 [[tasks]]
 id = "T-1477"

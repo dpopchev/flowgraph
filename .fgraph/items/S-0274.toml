@@ -26,13 +26,15 @@ then = "The Spike is added, fgraph show and fgraph brief print option 1 A, optio
 
 [[tasks]]
 id = "T-1475"
-state = "started"
+state = "completed"
 title = "Add the Comparison form of the hypothesis of a Spike -> options and measures built by make_comparison, answered by the word given, every match of a criterion taking it"
 description = "It changes src/flowgraph/criterion/comparison.py (new), src/flowgraph/criterion/parts.py (new; criterion_parts and criterion_rules move here so src/flowgraph/criterion/model.py stays under 250), src/flowgraph/criterion/model.py (Criterion and OpenCriterion take Comparison, Criterion takes Chosen, STATES both; settled of a Comparison needs the decision, refuses no answer with \"Q-0001 is completed with its answer: one of its options\", keeps the word unchecked), src/flowgraph/criterion/__init__.py, src/flowgraph/criterion/run.py (no run line for either), src/flowgraph/work_item/verify.py (a Spike of either form takes no closing), src/flowgraph/work_item/moves.py (verified_work_item refuses a Chosen), src/flowgraph/work_item/amend_criterion.py (PARTS gives hypothesis to Hypothesis and Comparison; --hypothesis turns a Comparison into a question; a Chosen refused as an Answer), src/flowgraph/spike/model.py and tests/criterion/test_comparison.py (new). S-0260 added the form Failing to the same matches after the sample: read them as they are. The first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/criterion/test_comparison.py && uv run pytest -q -p no:cacheprovider tests/criterion tests/work_item tests/spike && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "src/flowgraph/criterion/comparison.py holds Comparison, Chosen, ComparisonError, LEAST_OPTIONS 2, LEAST_MEASURES 1 and make_comparison, which refuses a blank part (option N is empty, measure N is empty), a part of several lines, an option given twice, fewer than 2 options and no measure; src/flowgraph/criterion/parts.py holds criterion_parts, criterion_rules and criterion_compared; the Spike kind takes Comparison; tests/criterion/test_comparison.py passes"
 created = 2026-12-11 04:40:03+00:00
 started = 2026-12-11 05:10:04+00:00
+completed = 2026-12-11 05:29:27+00:00
+commit = "80299d86d19c8818f74175e4e37879adf7e264a2"
 
 [[tasks]]
 id = "T-1476"

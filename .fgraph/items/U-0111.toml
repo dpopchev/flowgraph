@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "U-0110"
 
+[verified]
+answer = "yes"
+text = "On main at 053f955f7, docs/domain-model.md lines 173-174 read \"There is no way yet to make a guard a plain Task again: the Task is removed and added anew.\", right after the sentence naming fgraph amend T-nnnn --guard; fgraph amend --help lists --guard and nothing that clears it."
+on = 2026-12-11 21:46:15+00:00
+
 [criterion]
 given = "docs/domain-model.md near lines 167-173 naming how a Task is made a guard, the clause that a guard cannot be made no longer one dropped by U-0110, and fgraph amend taking --guard with no way to clear it (fgraph amend --help)"
 when = "a reader looks up in docs/domain-model.md whether a guard can be made a plain Task again"

@@ -18,13 +18,15 @@ hypothesis = "Does the project of the developer's test organization of Azure Dev
 
 [[tasks]]
 id = "T-1554"
-state = "started"
+state = "completed"
 title = "Note the proposed answer of Q-0014 with the calls that show it -> a progress note starting with Proposed answer"
 check = "bash -c 'fgraph show Q-0014 --format json | jq -e \".progress[] | select(.text | startswith(\\\"Proposed answer: \\\"))\"'"
 guard = true
 expected_output = "a progress note on Q-0014 starting \"Proposed answer: \" with the decision and, per mapped type and state, the status the PATCH answered"
 created = 2026-12-11 15:08:52+00:00
 started = 2026-12-11 20:42:09+00:00
+completed = 2026-12-11 20:43:07+00:00
+commit = "1e3c7025bc986885b9da897a19598773e2b8fdfc"
 
 [[knowledge]]
 kind = "finding"

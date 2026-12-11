@@ -32,16 +32,13 @@ invariants = [
 
 [[tasks]]
 id = "T-1633"
-state = "blocked"
+state = "started"
 title = "Move the add of a work item out of src/flowgraph/parser/command.py -> src/flowgraph/parser/added.py holds item_added, the add unchanged"
 description = "It changes src/flowgraph/parser/command.py (at 249 of 250 lines) and src/flowgraph/parser/added.py (new). A refactoring under green that makes room for T2 and T3. From the draft of sonnet-s0287: the sample left command.py at 218 lines; the check exits 1 on main. If tests/functional/test_add.py does not exist, the lane names the add tests it ran and keeps the check's file test."
 check = "bash -c 'test -f src/flowgraph/parser/added.py && test \"$(wc -l < src/flowgraph/parser/command.py)\" -le 225 && uv run pytest -q -p no:cacheprovider tests/functional/test_add.py'"
 expected_output = "item_added(args, store, now) of src/flowgraph/parser/added.py holds the body of case \"add\" for the four work item kinds; command.py calls it and drops the imports only the add used; the add behaves as before"
 created = 2026-12-11 23:19:45+00:00
 started = 2026-12-11 23:43:29+00:00
-since = 2026-12-11 23:44:00+00:00
-reason = "the check runs pytest on tests/functional/test_add.py, which does not exist (exit 4, file not found); the refactor is made and uncommitted (added.py, command.py at 212 lines, 406 add and parser tests pass) but the frozen check cannot exit 0 without that file, which the Task does not name"
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1634"

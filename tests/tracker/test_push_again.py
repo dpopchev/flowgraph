@@ -7,7 +7,7 @@ import pytest
 from flowgraph.cli import read_config
 from tests.functional.command import Outcome, fgraph_on_fake
 from tests.functional.fake_git import FakeGit
-from tests.tracker.pushed import AT, CRITERION, MAPPING, SETUP, FakeTracker
+from tests.tracker.pushed import AT, CRITERION, MAPPING, SETUP, FakeTracker, token_line
 
 pytestmark = pytest.mark.command
 
@@ -27,7 +27,9 @@ def repo(tmp_path: Path) -> FakeGit:
     made = FakeGit(tmp_path / "project")
     for argv in SETUP:
         run(argv, made, FakeTracker())
-    (made.checkout / ".fgraph" / "config.toml").write_text(MAPPING, encoding="utf-8")
+    (made.checkout / ".fgraph" / "config.toml").write_text(
+        MAPPING + token_line(made.checkout), encoding="utf-8"
+    )
     made.commit_all(made.checkout, "chore: map the tracker")
     run(PUSH, made, FakeTracker())
     return made

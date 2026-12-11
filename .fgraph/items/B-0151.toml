@@ -17,6 +17,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-11 12:29:40+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0151 on main at 0d733d589, fgraph installed from that landing: tools/list from fgraph mcp gives land the properties directory, id, message, decision, answer (strings) and about, governs (arrays of strings), and no approved; fgraph land --help exit 0 lists --about TERM and --governs PATH (and --approved, on the command line alone, B-0150#3)."
+on = 2026-12-11 12:30:18+00:00
+
 [criterion]
 observed = "The schema of the tool land of fgraph mcp takes answer, decision, directory, id and message alone: no about and no governs, so the decision of a Spike landed through it names no term and governs no file."
 expected = "The tool land takes about and governs, as fgraph land --about TERM --governs PATH does."

@@ -1,0 +1,23 @@
+id = "S-0274"
+state = "backlog"
+title = "Raise the forms fgraph add spike states a Spike in from a yes or no question to a question or options compared on measures"
+description = "The second interim leaf of S-0259 (F-0049#4 (e)), from the draft of opus-s0259 of 2026-12-10, filed on the word of the developer of 2026-12-11 (both). Governed by B-0143#2 (src/flowgraph/status/show.py): each option and measure is one line. Until S-0259 lands, fgraph land and fgraph complete of a Spike of options take the word given unchecked, print [WARN] not implemented yet: the refusal of an answer that is none of the options of a Spike, and exit 0; amend --hypothesis turns it into a yes or no question; the tool add_spike is unchanged (F-0049 open finding). File keys: options, measures; once completed, decision and answer beside them."
+parent = "F-0049"
+about = [
+    "spike",
+    "form",
+    "criterion",
+    "option",
+    "measure",
+]
+complexity = "high"
+created = 2026-12-11 04:39:28+00:00
+depends_on = [
+    "U-0097",
+]
+filed_during = "S-0259"
+
+[criterion]
+given = "A record with the development on, where fgraph add spike takes --hypothesis alone"
+when = "fgraph add spike TITLE --option A --option B --measure M is run, then fgraph show of the Spike as text and with --format json, then fgraph brief of it, then fgraph add spike TITLE --option A --measure M"
+then = "The Spike is added, fgraph show and fgraph brief print option 1 A, option 2 B and measure 1 M with no hypothesis line, the JSON criterion holds options and measures as lists, null for every other form, and the add of one option exits 2 and adds nothing"

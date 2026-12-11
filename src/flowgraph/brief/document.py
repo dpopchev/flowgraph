@@ -65,10 +65,16 @@ def _task(task: TaskRow) -> Part:
 
 
 def _criterion(detail: WorkItemDetail) -> Part:
-    """The parts of the criterion of every kind, its rules and its cases among them; those
-    its kind does not state are null."""
+    """The parts of the criterion of every kind, its rules, its cases, its options and its
+    measures among them; those its kind does not state are null."""
     stated = {part: text or None for part, text in criterion_stated(detail).items()}
-    return {**stated, "rules": detail.rules, "cases": cases_stated(detail)}
+    return {
+        **stated,
+        "rules": detail.rules,
+        "cases": cases_stated(detail),
+        "options": detail.options,
+        "measures": detail.measures,
+    }
 
 
 def _feature(feature: FeatureBrief | None) -> Part | None:

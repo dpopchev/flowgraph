@@ -51,6 +51,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_step.py"
 expected_output = "Port(create, step) and Step(name, state, kind_tag, blocked_tag, blocked) in src/flowgraph/tracker/port.py; stepped_by(send, access) of src/flowgraph/tracker/azure_step.py makes a GET, then a PATCH of System.State and/or System.Tags only when they differ, tags compared as a set split on ; and only the kind tag and the blocked tag managed; 401, 203 or an answer that is no JSON raises TokenRefusedError, any other failure TrackerError, no message holding the token; open_azure returns a Port; a GET carries no body"
 created = 2026-12-11 17:27:31+00:00
 
+[[tasks]]
+id = "T-1563"
+state = "backlog"
+title = "Add the blocked flag to the rows of the push and the pure choice of the steps -> steps_of names the items to bring in step"
+description = "It changes src/flowgraph/tracker/step.py (new), src/flowgraph/tracker/push.py (the blocked field only), src/flowgraph/tracker/__init__.py (push_rows) and tests/tracker/test_step.py (new). From the draft of sonnet-s0281: the check exited 4 on main."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_step.py"
+expected_output = "PushRow.blocked (true for a blocked work item or Feature) filled by push_rows; steps_of(before_rows, after_rows, tracker) of src/flowgraph/tracker/step.py returns a Step per item with an external name whose bucket or blocked flag changed, steps_of(None, rows, tracker) every named item; an unmapped type or state raises ConfigError as the plan does"
+created = 2026-12-11 17:27:32+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "S-0281 is worked as seven Tasks from the draft of sonnet-s0281 on 8a39b0798: the push case moved out of src/flowgraph/parser/command.py, the key tracker.tag-blocked with the default blocked (so invariant 1 holds with no setup), a step on the port that reads the counterpart and writes only the state or tags that differ (the kind tag and the blocked tag alone; a tag a person put on it is kept), the items to step chosen by comparing the rows before and after a move, fgraph tracker push stepping the named items (a second run still writes nothing), and the moves start, block, unblock, complete, land and remove stepping after the commit, a failure one [WARN] line with exit 0, no tracker table no call; a guard Task holds the other moves and the failure cases. Not taken: an unset default of tracker.tag-blocked as the other tag keys have. Decided by the developer on 2026-12-11 (go)."

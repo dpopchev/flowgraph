@@ -4571,6 +4571,9 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   (`Port.complete_pull_request`), reads it again, and, merged, goes on to
   complete the work item at its merge commit, saying `approved its pull
   request` and `completed its pull request` after the open lines.
+  Run again while the pull request is open, under agent it is neither
+  published nor opened again but approved and completed under the gate
+  (S-0283#1); under developer it only waits.
 - The gate of the record, when `[development] gate` names one, is a step of
   every way, run on the merge held once the work item is checked to
   complete: before the commit of a `merge-commit` or a `squash`, and before

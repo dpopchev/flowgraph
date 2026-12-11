@@ -118,12 +118,15 @@ def found(branch: str, tracked: Tracked | None) -> PullRequest | None:
     return _called(tracked, partial(tracked.port.find_pull_request, tracked.repository, branch))
 
 
-def waiting(text: str, pull: PullRequest | None) -> str | None:
-    """The line of a landing whose pull request is open; None for one merged or none.
+def waiting(text: str, pull: PullRequest | None, approves: bool = False) -> str | None:
+    """The line of a landing whose pull request is open; None for one merged or none, and for
+    one open under approver agent, which the landing goes on to approve and complete.
 
     Raises LandError naming a pull request abandoned, which is reactivated, never replaced.
     """
     match pull:
+        case Active(_, _, _) if approves:
+            return None
         case Active(url, _, _):
             return f"its pull request {url} is open: {text} waits for its merge\n"
         case Abandoned(url):
@@ -170,23 +173,27 @@ def _published(text: str, branch: str, landing: Landing) -> str:
 
 
 def requested(
-    text: str, branch: str, landing: Landing, tracked: Tracked | None
+    text: str, branch: str, landing: Landing, tracked: Tracked | None, pull: PullRequest | None
 ) -> tuple[str, PullRequest | None]:
     """Publish the branch of a landing through a pull request while main lacks it; its lines and
     the pull request as the tracker holds it once they are said, none without a tracker.
 
     In the tracker, its pull request is opened from the branch to main once it is published;
-    under approver agent it is then approved and completed, and read again. Without a tracker,
+    under approver agent it is then approved and completed, and read again; one already open
+    there is neither published nor opened again, but approved and completed. Without a tracker,
     the command that opens it is named, as delivery.requested does. Raises GitError as
     _published, and TrackerError when the tracker refuses a call, its token refused naming its
     key.
     """
     if tracked is None:
         return delivery.requested(text, branch, landing.work_tree), None
-    remote = _published(text, branch, landing)
-    asked = PullRequestAsked(tracked.repository, branch, MAIN, tracked.title, tracked.linked)
-    active = _called(tracked, partial(tracked.port.open_pull_request, asked))
-    lines = f"pushed {branch} to {remote}\nopened its pull request: {active.url}\n"
+    if isinstance(pull, Active):
+        active, lines = pull, ""
+    else:
+        remote = _published(text, branch, landing)
+        asked = PullRequestAsked(tracked.repository, branch, MAIN, tracked.title, tracked.linked)
+        active = _called(tracked, partial(tracked.port.open_pull_request, asked))
+        lines = f"pushed {branch} to {remote}\nopened its pull request: {active.url}\n"
     if not tracked.approves:
         return lines + WAITS.format(id=text), None
     said, done = approved(active, tracked)

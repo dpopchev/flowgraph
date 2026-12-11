@@ -152,7 +152,7 @@ def land_item(
     landing = Landing(store, now, work_tree)
     tracked = land_pull.tracked(item_id, landing, config, open_tracker)
     pull = land_pull.found(branch, tracked)
-    waits = land_pull.waiting(text, pull)
+    waits = land_pull.waiting(text, pull, tracked is not None and tracked.approves)
     if waits is not None:
         return Said(waits)
     sha = land_pull.merged_at(text, pull, work_tree)
@@ -168,7 +168,7 @@ def land_item(
         except MergeConflictError as conflict:
             raise GitError(f"{text} cannot land: {conflict}") from conflict
         if sha is None:
-            opened, pull = land_pull.requested(text, branch, landing, tracked)
+            opened, pull = land_pull.requested(text, branch, landing, tracked, pull)
             sha = land_pull.merged_at(text, pull, work_tree)
             if sha is None:
                 return Said(opened)

@@ -3305,6 +3305,13 @@ completion not yet merged at the re-read says so and waits too:
 
 A token the tracker refuses at either call exits 2 naming the key.
 
+Run again while its pull request is still open, under `approver = "agent"` the
+landing runs the gate, pushes nothing, opens no second pull request, approves
+it, completes it and lands as above, so a refused vote or a completion not yet
+merged never leaves it waiting for good; a gate that fails asks for neither and
+leaves the pull request open. Under `approver = "developer"` it only says it
+waits.
+
 Every other rule of a landing holds for each way: what it refuses, that
 nothing is merged then, and the commit of the record after it.
 

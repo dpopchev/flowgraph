@@ -20,7 +20,7 @@ then = "it exits 2 naming tracker.team and \"a team name\" as before, and the bl
 
 [[tasks]]
 id = "T-1639"
-state = "started"
+state = "completed"
 title = "List tracker.team in the blank-value test of the tracker keys -> the case of a blank team is held"
 description = "It changes tests/record/config/test_config_tracker_blank.py alone: one parametrize row. A guard, since the refusal already holds on main at 7ea8fb547 and a commit of tests alone cannot show red. Written by the coordinator from lane sonnet-s0290's finding."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/record/config/test_config_tracker_blank.py -k team | grep -q \"passed\"'"
@@ -28,3 +28,5 @@ guard = true
 expected_output = "the parametrized cases of tests/record/config/test_config_tracker_blank.py hold (\"team\", \"a team name\"), and the test of that case passes"
 created = 2026-12-11 23:21:52+00:00
 started = 2026-12-11 23:32:56+00:00
+completed = 2026-12-11 23:34:49+00:00
+commit = "72c372f3e421fb5b0fa8b6bb5808b38c03bbe7d7"

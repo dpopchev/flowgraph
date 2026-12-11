@@ -22,10 +22,11 @@ then = "the same tests pass, each importing the shared setup from tests/tracker/
 
 [[tasks]]
 id = "T-1611"
-state = "backlog"
+state = "started"
 title = "Move the shared setup of the landing tests into tests/tracker/landing.py -> no test module imports from another"
 description = "It changes tests/tracker/landing.py (new: TITLE, CRITERION, ADD_STORY, ADD_TASK, WORKTREE, DEVELOPMENT, PULL, BRANCH, LAND, URL, OPENED, fgraph and pushed, moved unchanged), tests/functional/test_land_tracker_open.py (the setup removed, imported from tests.tracker.landing), and the import line of tests/functional/test_land_tracker_abandoned.py, tests/functional/test_land_tracker_agent_gate.py, tests/functional/test_land_tracker_agent_rerun.py, tests/functional/test_land_tracker_approve.py, tests/functional/test_land_tracker_merged.py, tests/functional/test_land_tracker_policy.py, tests/functional/test_land_tracker_refusals.py, tests/functional/test_land_tracker_rerun.py and tests/tracker/test_land_pull_named.py. A guard: it changes tests alone. From the draft of haiku-u0109 at 79a153b9a: the check exited 1 on main (nine importers); 48 passed on the sample; make test 9351 passed."
 check = "bash -c '! grep -rq --include=\"*.py\" \"from tests.functional.test_land_tracker_open\" tests && uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_open.py tests/functional/test_land_tracker_rerun.py tests/functional/test_land_tracker_merged.py tests/functional/test_land_tracker_abandoned.py tests/functional/test_land_tracker_refusals.py tests/functional/test_land_tracker_policy.py tests/functional/test_land_tracker_agent_rerun.py tests/functional/test_land_tracker_agent_gate.py tests/functional/test_land_tracker_approve.py tests/tracker/test_land_pull_named.py'"
 guard = true
 expected_output = "tests/tracker/landing.py holds the constants and the functions fgraph and pushed that tests/functional/test_land_tracker_open.py held; no module under tests imports from tests.functional.test_land_tracker_open; the ten landing modules pass"
 created = 2026-12-11 21:52:46+00:00
+started = 2026-12-11 21:53:12+00:00

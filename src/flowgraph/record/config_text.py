@@ -64,6 +64,7 @@ PURPOSE: Mapping[str, str] = {
     "tracker.project": f"The project of that organization the counterparts are in{_UNSET}.",
     "tracker.token-file": f"The file the token of the tracker is read from{_UNSET}.",
     "tracker.resolution-text": "What a pull does with an edited text: record, tracker or ask.",
+    "tracker.team": f"The Azure DevOps team whose board shows the counterparts{_UNSET}.",
     "time.zone": f"The IANA zone every time is shown in, as Europe/Sofia{_UNSET}.",
 }
 

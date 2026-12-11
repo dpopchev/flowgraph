@@ -123,6 +123,8 @@ class TrackerTable(_Table):
     resolution_text: Resolution = Field(
         default=Resolution.ASK, alias="resolution-text", strict=False
     )
+    # A text that holds a character other than a blank: the team whose board shows them.
+    team: str | None = Field(default=None, pattern=r"\S")
 
 
 class ConfigFile(_Table):

@@ -2052,6 +2052,7 @@ fgraph config show
 # tracker.project = none
 # tracker.token-file = none
 # tracker.resolution-text = "ask"
+# tracker.team = none
 ```
 
 `none` is how a key that holds no value is listed: `parallel` without a
@@ -2406,6 +2407,7 @@ fgraph config show
 # tracker.project = none
 # tracker.token-file = none
 # tracker.resolution-text = "ask"
+# tracker.team = none
 ```
 
 VALUE is a text, read by what its key takes and never guessed from the text,
@@ -2461,6 +2463,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `tracker.project` | a project of that organization | `fgraph config set tracker.project Proj` |
 | `tracker.token-file` | a path of a file holding the token | `fgraph config set tracker.token-file ~/.azure-pat` |
 | `tracker.resolution-text` | what fgraph tracker pull does with a title or a description edited in the tracker: `record` (put the counterpart back), `tracker` (take it into the item) or `ask` (list it), `ask` unless set | `fgraph config set tracker.resolution-text tracker` |
+| `tracker.team` | the Azure DevOps team whose board shows the counterparts | `fgraph config set tracker.team my-team` |
 
 The whole file is read back as a configuration before it replaces the one in
 the record. A key the configuration does not have, a value the key does not

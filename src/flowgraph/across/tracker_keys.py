@@ -16,6 +16,7 @@ from flowgraph.record.config_key import (
     TRACKER_RESOLUTION_TEXT,
     TRACKER_TAG_BLOCKED,
     TRACKER_TAG_NEW,
+    TRACKER_TEAM,
     TRACKER_TOKEN_FILE,
     tracker_state,
     tracker_tag,
@@ -43,4 +44,5 @@ TRACKER_SETTINGS: tuple[tuple[str, Held], ...] = (
     (TRACKER_PROJECT, lambda tracker: tracker.project),
     (TRACKER_TOKEN_FILE, lambda tracker: tracker.token_file),
     (TRACKER_RESOLUTION_TEXT, lambda tracker: tracker.resolution_text.value),
+    (TRACKER_TEAM, lambda tracker: tracker.team),
 )

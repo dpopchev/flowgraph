@@ -25,6 +25,7 @@ class Tracker:
     token_file: str | None = None
     tag_new: str = "fgraph"
     resolution_text: Resolution = Resolution.ASK
+    team: str | None = None
 
 
 def make_tracker(table: TrackerTable) -> Tracker:
@@ -62,4 +63,5 @@ def make_tracker(table: TrackerTable) -> Tracker:
         token_file=table.token_file,
         tag_new=table.tag_new,
         resolution_text=table.resolution_text,
+        team=table.team,
     )

@@ -60,6 +60,7 @@ _AREA = "an area path"
 _ITERATION = "an iteration path"
 _ORGANIZATION = "an organization name"
 _PROJECT = "a project name"
+_TEAM = "a team name"
 
 # What the test paths take, whether its value is no text or a blank one.
 _PATHS = "paths separated by commas"
@@ -92,6 +93,7 @@ _TAKES_BY_KEY = {
     "tracker.organization": _ORGANIZATION,
     "tracker.project": _PROJECT,
     "tracker.token-file": _PATH,
+    "tracker.team": _TEAM,
     **TAKES,
     **TIME_TAKES,
 }

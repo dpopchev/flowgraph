@@ -41,7 +41,7 @@ def test_a_word_no_resolution_names_is_refused_saying_what_it_takes() -> None:
 
 @pytest.mark.view
 def test_the_key_is_listed_last_at_ask() -> None:
-    assert show_config(make_config("")).splitlines()[-1] == 'tracker.resolution-text = "ask"'
+    assert show_config(make_config("")).splitlines()[-2] == 'tracker.resolution-text = "ask"'
 
 
 @pytest.mark.view

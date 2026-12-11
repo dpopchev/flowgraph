@@ -1,5 +1,5 @@
 id = "B-0163"
-state = "started"
+state = "completed"
 title = "Cut the pull-request landings with no tracker refused after the host merged, when main took a commit outside the record, from every one to none"
 description = "From Q-0016 (decision of its landing): with no tracker, merged_at of src/flowgraph/command/land.py returns None, so check_holds_main of src/flowgraph/development/land_behind.py runs before merged_by sees the merge. Seen on the fake git by sonnet-q0016 and on real git by drafter sonnet-b0163 on 2026-12-11 (exit 2 and the sync refusal at 0.55.0, 79a153b9a). The test case is tests/functional/test_land_pull_request.py::TestALandingRunAgainOnceThePullRequestIsMerged::test_land_completes_when_main_also_took_a_file_outside_the_record."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-11 21:27:00+00:00
 started = 2026-12-11 21:59:44+00:00
+completed = 2026-12-11 22:06:33+00:00
 agent = "sonnet-b0163"
+commit = "131a88ec6"
 filed_during = "Q-0016"
 amends = "S-0282"
 

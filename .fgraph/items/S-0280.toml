@@ -152,16 +152,14 @@ commit = "e4de9e0665c76bdacf38dc3598f6241b648c0994"
 
 [[tasks]]
 id = "T-1555"
-state = "blocked"
+state = "removed"
 title = "Add external_name to PARTS of tests/feature/test_feature_parts.py -> the parts tests and pyright pass with the new key of a Feature"
 description = "It changes tests/feature/test_feature_parts.py alone: one line in PARTS. Worked right after T-1547, whose commit leaves 2 tests of the file failing and a reportCallIssue of pyright, since parts_of of src/flowgraph/feature/state.py gains external_name and the test requires every shared field as a required key. Found by lane opus-s0280: the brief of T-1547 did not name the file."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/feature/test_feature_parts.py && uv run pyright tests/feature/test_feature_parts.py'"
 expected_output = "PARTS of tests/feature/test_feature_parts.py holds external_name=None, so the tests of the file pass and pyright reports no error there, after T-1547 put external_name into parts_of"
 created = 2026-12-11 15:35:47+00:00
-started = 2026-12-11 15:36:36+00:00
-since = 2026-12-11 15:37:24+00:00
-reason = "complete refused: its check exits 0 before its first work commit c8dabbac2, since the red run takes the test files from the commit and T-1555 changes a test file alone. fgraph names the fix: remove T-1555 and add it again with --guard (its work is committed at c8dabbac2; its check exits 0 there)."
-waiting_on = "coordinator"
+removed = 2026-12-11 16:53:00+00:00
+reason = "Re-added as a guard on the word of the developer of 2026-12-11 (guard): its work, committed at c8dabbac2, changes tests/feature/test_feature_parts.py alone, so fgraph complete refuses it as no guard."
 
 [[tasks]]
 id = "T-1556"

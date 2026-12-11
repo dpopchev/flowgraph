@@ -43,9 +43,10 @@ commit = "db2dc5456aa048b1edf297958838f752877826ed"
 
 [[tasks]]
 id = "T-1453"
-state = "backlog"
+state = "started"
 title = "Delete terms_under and its tests -> no module, test or doc names terms_under"
 description = "It changes src/flowgraph/about/view.py (terms_under removed, near lines 100-111, and the Mapping import if unused), src/flowgraph/about/__init__.py (the export), src/flowgraph/across/term_reach.py (its docstring, line 4), tests/term/test_terms_under.py (deleted) and docs/domain-model.md (near line 1091). The grep keeps to .py and .md files so a stale compiled file does not hold it red. From the draft of sonnet-s0273; the first command exits 1 on main."
 check = "bash -c '! grep -rq --include=\"*.py\" --include=\"*.md\" terms_under src tests docs && uv run ruff check src tests && uv run pyright'"
 expected_output = "terms_under and its export are gone, tests/term/test_terms_under.py is deleted, and no .py or .md file of src, tests or docs names terms_under"
 created = 2026-12-10 17:12:08+00:00
+started = 2026-12-11 07:03:08+00:00

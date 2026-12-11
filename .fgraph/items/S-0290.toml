@@ -16,7 +16,7 @@ filed_during = "S-0280"
 [criterion]
 given = "a record with the tracker table of S-0279 and S-0280, and the team validator-tech-enablement_team of the project platform-engineering"
 when = "fgraph config set tracker.team validator-tech-enablement_team, then fgraph tracker plan"
-then = "fgraph config show lists tracker.team and fgraph tracker plan shows the team, as the form F-0051 leaves open (see the open finding)"
+then = "fgraph config show lists tracker.team; with tracker.area and tracker.iteration unset, fgraph tracker plan shows the area and the iteration of each item as the team's default area and its current iteration, read from Azure DevOps; a set tracker.area or tracker.iteration wins over the team"
 
 [[knowledge]]
 kind = "finding"

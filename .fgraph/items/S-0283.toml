@@ -32,3 +32,14 @@ about = [
     "pull-request",
     "tracker",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Not settled until a run on the organization of F-0051#5 with a token of Code (Read and write) scope, from the draft of sonnet-s0283: whether the vote of the author's own token counts under the branch policy; which statuses a policy refusal of the vote or the completion gives (400, 403 and 409 are assumed); whether the completion is merged within the call or after a queue, which may need a bounded poll; whether lastMergeSourceCommit is always in the answer of the open; whether connectionData takes api-version 7.1 or 7.1-preview.1."
+noted = 2026-12-11 19:25:06+00:00
+mark = "open"
+about = [
+    "pull-request",
+    "tracker",
+    "token",
+]

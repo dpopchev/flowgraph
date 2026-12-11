@@ -28,3 +28,13 @@ description = "It changes src/flowgraph/mcp/adds.py (rule and case on _Scenario;
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/adds/test_add_rules_cases.py tests/mcp/tools/test_listed_size.py && uv run pytest -q -p no:cacheprovider tests/mcp && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "add_story and add_upkeep (through _Scenario) and amend of fgraph mcp take rule and case as lists of strings, a case as IN=>OUT; each call's argv carries one --rule= per rule and one --case= per case; then is optional on add_story and add_upkeep, the one-of-three refused by the command; the compact tools array is at or under 18697"
 created = 2026-12-11 04:41:51+00:00
+
+[[tasks]]
+id = "T-1484"
+state = "backlog"
+title = "Test the rules and cases of add_story, add_upkeep and amend through fgraph mcp -> the tools and show answer as the command does"
+description = "A guard: it changes tests/functional/test_mcp_rules_cases.py alone (new), worked after the first Task."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_rules_cases.py'"
+guard = true
+expected_output = "tests/functional/test_mcp_rules_cases.py runs the tools through the served server on a temporary record: add_story with rules, then show lists them; add_upkeep with cases lists them; amend of a Story in Backlog with rules; a call with then and rule is refused with the command's last line"
+created = 2026-12-11 04:41:55+00:00

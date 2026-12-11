@@ -107,3 +107,9 @@ about = [
 supersedes = [
     "S-0197#3",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The unit cases of zoned_day (T-1496) and the Sofia cases of T-1497 were written after the code and never seen red on a stub; the red of each Task was a mark of tests/functional/test_time_zone.py (T-1493) taken off. Reported by lane sonnet-s0277 on 2026-12-11. The brief of T-1497 also named tests/knowledge/test_knowledge_text.py, which did not exist (the existing file is tests/across/test_knowledge_text.py): the lane created it new with two Sofia cases. Not taken: rewriting the tests red now. For the developer to settle at the close."
+noted = 2026-12-11 08:18:18+00:00
+mark = "open"

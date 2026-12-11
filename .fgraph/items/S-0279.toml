@@ -1,0 +1,23 @@
+id = "S-0279"
+state = "backlog"
+title = "Raise what fgraph says of the counterpart of each item in the tracker from nothing to its type, state, tags, area and iteration under the mapping"
+description = "The skeleton of F-0051: the tracker table and its mapping are read and shown end to end before anything is sent. The keys are set with fgraph config set, one dotted key per value, since a key holds a scalar (as tracker.types.feature, tracker.tags.story, tracker.states.in-progress, tracker.area, tracker.iteration). The names of the keys are the Tasks' to settle."
+parent = "F-0051"
+realizes = 1
+about = [
+    "tracker",
+    "mapping",
+    "configuration",
+]
+complexity = "medium"
+created = 2026-12-11 11:22:48+00:00
+
+[criterion]
+given = "a record with a Feature, a started Story and a removed Bug, and a tracker table of the configuration that names Azure DevOps, an area, an iteration and a mapping (a Feature as an Epic, a Story as an Issue tagged story, the four buckets as To Do, Doing, Done and Removed)"
+when = "fgraph tracker plan"
+rules = [
+    "It prints one line per Feature and work item: its id, then the type, the state, the tags, the area and the iteration its counterpart would take under the mapping.",
+    "A kind of item or a bucket the mapping does not name is refused with exit 2 naming the key to set, and no line of a plan is printed.",
+    "No network call is made and no token is read.",
+    "With no tracker table it exits 2, says no tracker is set and names the keys to set.",
+]

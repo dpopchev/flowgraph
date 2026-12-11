@@ -1,0 +1,18 @@
+id = "U-0108"
+state = "backlog"
+title = "Keep the tracker refusals exiting 2 through REFUSED of parser/refusals.py, not as kinds of ConfigError"
+description = "From lane opus-s0280 on S-0280: no Task of S-0280 named src/flowgraph/parser/refusals.py."
+about = [
+    "tracker",
+]
+complexity = "low"
+created = 2026-12-11 15:35:55+00:00
+depends_on = [
+    "S-0280",
+]
+filed_during = "S-0280"
+
+[criterion]
+given = "TrackerError of src/flowgraph/tracker/port.py subclassing ConfigError so a tracker refusal exits 2, since REFUSED of src/flowgraph/parser/refusals.py does not list it"
+when = "fgraph tracker push against a tracker that refuses"
+then = "it exits 2 with the same lines as before, TrackerError and TokenMissingError are listed in REFUSED, and neither is a kind of ConfigError"

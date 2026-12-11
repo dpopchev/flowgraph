@@ -1,5 +1,5 @@
 id = "B-0156"
-state = "started"
+state = "completed"
 title = "Cut the Tasks of a work item in Backlog that cannot be made a guard before the item starts from every one to none"
 about = [
     "task",
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-11 12:13:12+00:00
 started = 2026-12-11 12:55:25+00:00
+completed = 2026-12-11 13:00:39+00:00
 agent = "haiku-b0156"
+commit = "858c5f9cc"
 filed_during = "B-0152"
 
 [criterion]

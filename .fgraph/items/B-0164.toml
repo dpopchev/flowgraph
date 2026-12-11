@@ -16,3 +16,13 @@ observed = "exit 0 and 636 lines, each \"AB#n<TAB>new<TAB>TITLE\" for a work ite
 expected = "exit 0 and the one line \"the record and the tracker are in step\""
 steps = "Cannot be written from an empty repository alone: it needs an Azure DevOps project whose configured area already holds work items no record made. With one: git init, fgraph init, fgraph config set the tracker keys (name, organization, project, area, iteration, the mapping, token-file), fgraph add feature and story, fgraph tracker push, then fgraph tracker drift with nothing changed in the tracker."
 seen_on = "0.55.0"
+
+[[knowledge]]
+kind = "finding"
+text = "Ways to tell an item made for the record from the team's own, for the draft of B-0164 (decided by the coordinator then, under F-0052#3): (a) new means created after the first push of the record, its date kept in .fgraph/tracker-last.toml (S-0284#1); (b) new means carrying a tag the configuration names (a key tracker.tag-new), so a person opts an item in; (c) the area is the record's own, and a shared area is refused with a line. It shapes S-0287 too, since fgraph tracker pull lists the same new items (Q-0013#2). Seen by runner sonnet-s0284 on 2026-12-11: about 630 items of the team in the area."
+noted = 2026-12-11 21:34:24+00:00
+mark = "open"
+about = [
+    "tracker",
+    "drift",
+]

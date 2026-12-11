@@ -32,7 +32,7 @@ from flowgraph.record.config import (
     read_settings,
     write_settings,
 )
-from flowgraph.record.journal import Change, changed_files, noted, restore
+from flowgraph.record.journal import Change, changed_files, forget, noted, restore
 from flowgraph.record.location import ITEMS
 from flowgraph.record.parse_memo import Parse
 from flowgraph.spike import SPIKE
@@ -82,6 +82,9 @@ FindChangedFiles = Callable[[], list[Path]]
 
 # Put every file written since the store was opened back as it was before.
 RestoreFiles = Callable[[], object]
+
+# Clear what was written, so a later restore touches no file committed since.
+ForgetFiles = Callable[[], object]
 
 # True when the record holds a config.toml or an items directory; raises nothing.
 HoldsRecord = Callable[[], bool]
@@ -158,6 +161,7 @@ class Store:
     save_settings: SaveSettings = _take_no_settings
     load_written: LoadWorkItem | None = None
     holds_record: HoldsRecord = _holds_any
+    forget_files: ForgetFiles = object
     find_inbox: FindInbox = list
 
 
@@ -232,6 +236,7 @@ def open_files(record: Path, parse: Parse = tomllib.loads) -> Store:
         save_queue=save_queue,
         find_changed_files=lambda: changed_files(journal),
         restore_files=lambda: restore(journal),
+        forget_files=lambda: forget(journal),
         features=features,
         terms=terms,
         releases=ReleaseStore(partial(read_install, record, parse=parse), save_install),

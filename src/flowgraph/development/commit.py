@@ -117,6 +117,7 @@ def commit_written(
         except GitError:
             store.restore_files()
             raise
+        store.forget_files()
     if to_branch is None:
         return Said(written.out, warning)
     return Said(written.out + branch_started(to_branch, work_tree, at), warning)

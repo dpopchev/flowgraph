@@ -44,3 +44,9 @@ def restore(journal: Iterable[Change]) -> None:
             change.file.unlink(missing_ok=True)
         else:
             change.file.write_bytes(change.before)
+
+
+def forget(journal: list[Change]) -> list[Change]:
+    """Adapter: the journal emptied, once its files are committed and no write is to be undone."""
+    journal.clear()
+    return journal

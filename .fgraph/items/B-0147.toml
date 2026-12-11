@@ -14,19 +14,22 @@ agent = "sonnet-b0147"
 filed_during = "U-0098"
 
 [criterion]
-observed = "fgraph land U-0098 --message M, with delivery.push true and github.com not resolving, printed \"fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: ssh: Could not resolve hostname github.com: No address associated with hostname\" and \"-- U-0098 is landed at 02d85c2c, main is not pushed\", exit 0. main held the merge 02d85c2c, the record commit \"fgraph: complete U-0098 and start S-0258 in the record\" and \"fgraph: note the install of U-0098\". git status --short then printed \" M .fgraph/items/S-0258.toml\" and \" M .fgraph/items/U-0098.toml\": the uncommitted diff put U-0098 back to state started with no completed, commit or install note, and S-0258 back to backlog, so fgraph show U-0098 printed in-progress. A second fgraph land U-0098 exited 2 with \"U-0098 has no branch wi/U-0098-* to land\"."
+observed = "fgraph land U-0098 --message M, with delivery.push true and github.com not resolving, printed \"fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: ssh: Could not resolve hostname github.com: No address associated with hostname\" and \"-- U-0098 is landed at 02d85c2c, main is not pushed\", exit 2. main held the merge 02d85c2c, the record commit \"fgraph: complete U-0098 and start S-0258 in the record\" and \"fgraph: note the install of U-0098\". git status --short then printed \" M .fgraph/items/S-0258.toml\" and \" M .fgraph/items/U-0098.toml\": the uncommitted diff put U-0098 back to state started with no completed, commit or install note, and S-0258 back to backlog, so fgraph show U-0098 printed in-progress. A second fgraph land U-0098 exited 2 with \"U-0098 has no branch wi/U-0098-* to land\"."
 expected = "A landing whose push fails leaves the checkout clean, its record files as the record commit wrote them, so fgraph show prints the landed item completed at its merge; it says main is not pushed and how to push it."
 steps = "With GIT_AUTHOR_NAME, GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME and GIT_COMMITTER_EMAIL set: git init -b main r; cd r; fgraph init; fgraph config set development.enabled true; fgraph config set development.gate true; fgraph config set delivery.push true; git commit the record; git init --bare ../remote.git; git remote add origin ../remote.git; git push -u origin main; put a pre-receive hook in ../remote.git that exits 0 on its first push and 1 on every later one; fgraph add story A --given G --when W --then T; fgraph add task T --parent S-0001 --output O --check \"test -f a.txt\" --description \"It changes a.txt\"; fgraph start S-0001; in its worktree fgraph start T-0001, write a.txt, fgraph commit T-0001 --message \"feat: a\", fgraph complete T-0001 --commit SHA; back in r, fgraph land S-0001 --message M; git status --short; fgraph show S-0001."
 seen_on = "fgraph 0.48.0 at 2fef91e4, landing U-0098 on 2026-12-11"
 
 [[tasks]]
 id = "T-1491"
-state = "backlog"
+state = "completed"
 title = "Drop the journal of the store after a commit of the record -> a refused later step of a landing puts back nothing committed"
 description = "It changes src/flowgraph/record/journal.py (new forget, which clears the journal), src/flowgraph/store/store.py (ForgetFiles, a field forget_files defaulting to object after restore_files, wired to forget of the journal; 247 lines in the sample, MAX_LINES 250), src/flowgraph/development/commit.py (store.forget_files() after a successful commit_files) and tests/functional/test_land_last_push_refused.py (new; reuses LAND, PUSH, DEVELOPMENT, fgraph and ready of tests/functional/test_land_push_refused.py; wraps repo.push so its second call sets repo.refusing). Cause, from drafter sonnet-b0147: src/flowgraph/cli.py near line 223 calls store.restore_files() on any refused error, and the journal of src/flowgraph/record/journal.py was never cleared after the commit. The sample failed the new test before the edit with ['.fgraph/items/S-0001.toml'] != [] and passed the full suite after (8813). The first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_land_last_push_refused.py && uv run pytest -q -p no:cacheprovider tests/store tests/record tests/development tests/functional/test_land_push_refused.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "A commit of the record empties the journal of the store, so restore_files after a refused last push, a failed removal of the branch or worktree, or a failed install touches no committed file; tests/functional/test_land_last_push_refused.py lands a Story on the fake git whose origin takes the first push and refuses the second, and asserts exit 2 and no uncommitted file in the checkout"
 created = 2026-12-11 06:58:51+00:00
+started = 2026-12-11 06:59:10+00:00
+completed = 2026-12-11 07:04:32+00:00
+commit = "2286375c4355afa30a7858da44fb0410b3f2c9c1"
 
 [[knowledge]]
 kind = "finding"
@@ -37,3 +40,8 @@ about = [
     "landing",
     "record",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "The observed said exit 0: that was the status of the pipe through tail the coordinator ran the landing in, not of fgraph land, which exits 2 (drafter sonnet-b0147 saw exit 2 in its reproduction). Corrected to exit 2 on the word of the developer of 2026-12-11 (fix-observed); nothing else changed."
+noted = 2026-12-11 07:01:13+00:00

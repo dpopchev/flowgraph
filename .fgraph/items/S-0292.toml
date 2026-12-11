@@ -27,3 +27,12 @@ description = "It changes src/flowgraph/tracker/azure_team.py (a url helper, the
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_team_default_iteration.py tests/tracker/test_azure_team.py tests/tracker/test_team_no_iteration.py"
 expected_output = "with a current iteration team_read_by sends no settings GET and gives its path; with none (a 404 or an empty list) it sends one GET of {org}/{project}/{team}/_apis/work/teamsettings?api-version=7.1 and gives defaultIteration.path, else backlogIteration.path, else None; the team quoted; a 401 or 203 raises TokenRefusedError and any other failure TrackerError"
 created = 2026-12-11 23:49:13+00:00
+
+[[tasks]]
+id = "T-1647"
+state = "backlog"
+title = "Document the team's default iteration -> docs/reference.md and docs/domain-model.md name the default iteration, then the backlog iteration, for a team with no current one"
+description = "It changes docs/reference.md (the plan paragraph and the tracker.team paragraph) and docs/domain-model.md (the tracker section on the team's default area and current iteration). From the draft of haiku-s0292: the check exits 1 on main."
+check = "bash -c 'grep -q \"backlogIteration.path\" docs/reference.md && grep -q \"default iteration\" docs/domain-model.md'"
+expected_output = "the tracker.team and plan paragraphs of docs/reference.md and the tracker section of docs/domain-model.md say a team with no current iteration gives its default iteration (defaultIteration.path, then backlogIteration.path); the plan's source line is unchanged"
+created = 2026-12-11 23:49:14+00:00

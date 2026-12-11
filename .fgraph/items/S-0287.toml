@@ -73,6 +73,16 @@ check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_new.py"
 expected_output = "fgraph tracker pull with a counterpart tagged fgraph, no item naming it, type Issue and tag story prints \"AB#9	new	Made by hand	fgraph add story --given TODO --when TODO --then TODO --description 'what it is' --external-name 'AB#9' -- 'Made by hand'\" after the other lines, the same under ask, tracker and record and with ids; an item the record names, an untagged one and one in tracker.state-removed are not listed; nothing is written nor committed when only new items exist; in step prints only when nothing is listed; a tracker not reached exits 2"
 created = 2026-12-11 23:19:50+00:00
 
+[[tasks]]
+id = "T-1638"
+state = "backlog"
+title = "Hold that an added line lists nothing the second time and the push creates no second counterpart -> a guard test"
+description = "It changes tests/tracker/test_pull_new_added.py (new) alone, with the fake tracker of tests/tracker/pushed.py and a counterpart in To Do. A guard: T2 to T5 make it hold, and a commit of tests alone cannot show red. From the draft of sonnet-s0287: it passed under the sample after T2 to T5."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_new_added.py"
+guard = true
+expected_output = "after the printed add line is run with its TODO parts filled, a second fgraph tracker pull prints \"the record and the tracker are in step\", fgraph tracker push creates no counterpart for that item, and the pull leaves the checkout and the record unchanged"
+created = 2026-12-11 23:19:51+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "For the draft of S-0287, from lane sonnet-q0013 on 2026-12-11: (1) the kind read back from a type is ambiguous where two kinds share one (Story and Upkeep as Issue under Q-0014#3): settle it by the kind tag (tracker.tag-KIND), else print a Story line; (2) fgraph add takes no --external-name today (src/flowgraph/parser/add.py, src/flowgraph/mcp/adds.py), and without it the next push creates the counterpart again (src/flowgraph/tracker/push.py creates one for every item with no external name); (3) the Azure DevOps adapter reads no description; (4) whether the Basic GF Issue has an acceptance-criteria field is not confirmed and needs one look at an Issue."

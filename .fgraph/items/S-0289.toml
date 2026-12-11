@@ -31,12 +31,13 @@ commit = "e49767911e53aed4cf5655bc776cc78adc28f877"
 
 [[tasks]]
 id = "T-1615"
-state = "backlog"
+state = "started"
 title = "Say the reason of a refused token -> a 401 or 203 carrying the X-TFS-ServiceError header says the reason after its status"
 description = "It changes src/flowgraph/tracker/azure.py (read(): the refused branch appends the decoded reason, unquote of urllib.parse) and tests/tracker/test_azure_refusal.py (the read cases on 401 and 203, and one with no header). No doc shows the refusal text. From the draft of haiku-s0289: on main 3 of its 4 cases fail."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_refusal.py"
 expected_output = "the TokenRefusedError of a 401 or 203 with the header reads \"METHOD URL returned 401: The Personal Access Token used has expired.\" (the header decoded); with no header the message is as before; push, drift and the moves print it through the existing \"the token read from PATH (tracker.token-file) is refused: ...\" line"
 created = 2026-12-11 22:09:18+00:00
+started = 2026-12-11 22:31:28+00:00
 
 [[knowledge]]
 kind = "decision"

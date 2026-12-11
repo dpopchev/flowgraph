@@ -1,0 +1,25 @@
+id = "S-0284"
+state = "backlog"
+title = "Raise what fgraph says of the changes made in the tracker since its last push from nothing to one line per drift"
+description = "The skeleton of F-0052: the drift is read and shown end to end before anything is taken. To tell a change made in the tracker from a move of the record not yet pushed, fgraph keeps what it last wrote of each counterpart; where it is kept is the Tasks' to settle, with S-0251#3 in mind (a new key of an item file reaches the view of a work item first)."
+parent = "F-0052"
+realizes = 1
+about = [
+    "tracker",
+    "drift",
+]
+complexity = "medium"
+created = 2026-12-11 11:31:36+00:00
+depends_on = [
+    "S-0280",
+]
+
+[criterion]
+given = "a record pushed with fgraph tracker push, then in Azure DevOps the title of one counterpart edited, the state of another moved and one item created by hand"
+when = "fgraph tracker drift"
+rules = [
+    "It prints one line per drift: the id of the item, its external name, what differs, the value of the record, the value of the tracker, who changed it there and when.",
+    "An item of the tracker under the configured area with no item in the record is listed as new, with its external name and its title.",
+    "With nothing changed in the tracker it says the record and the tracker are in step and exits 0.",
+    "It writes nothing, in the record or in the tracker, and a tracker not reached exits 2.",
+]

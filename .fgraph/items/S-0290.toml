@@ -1,0 +1,19 @@
+id = "S-0290"
+state = "backlog"
+title = "Raise the keys of the tracker table from no team to tracker.team, the Azure DevOps team whose board shows the counterparts"
+description = "Asked by the developer on 2026-12-11 during the criterion run of S-0280 (\"make the team as well a config\"), giving the board https://dev.azure.com/DPS-Productlines/platform-engineering/_boards/board/t/validator-tech-enablement_team/Epics."
+about = [
+    "tracker",
+    "configuration",
+]
+complexity = "medium"
+created = 2026-12-11 17:20:58+00:00
+depends_on = [
+    "S-0280",
+]
+filed_during = "S-0280"
+
+[criterion]
+given = "a record with the tracker table of S-0279 and S-0280, and the team validator-tech-enablement_team of the project platform-engineering"
+when = "fgraph config set tracker.team validator-tech-enablement_team, then fgraph tracker plan"
+then = "fgraph config show lists tracker.team and fgraph tracker plan shows the team, as the form F-0051 leaves open (see the open finding)"

@@ -24,3 +24,13 @@ invariants = [
     "No network call is made and no token is read.",
     "With no tracker table it exits 2, says no tracker is set and names the keys to set.",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "S-0279 is the command fgraph tracker plan, worked as seven Tasks from the draft of sonnet-s0279 on 9043caf59: tracker.name, then the type, state, tags, area and iteration columns, then a guard that the plan makes no network call and reads no token. The keys are flat in a [tracker] table (tracker.name, tracker.type-KIND, tracker.state-BUCKET, tracker.tag-KIND, tracker.area, tracker.iteration), so fgraph config needs no dotted keys; an unmapped kind or bucket refuses the plan with exit 2 naming its key, while an unset tag, area or iteration prints -, refusing it being S-0280's when something is sent. Not taken: nested keys (tracker.types.feature), and a tool of fgraph mcp for the plan. The terms counterpart, area and iteration are added. Decided by the developer on 2026-12-11 (go); this replaces the word of F-0051#1 not to start the implementation (continue with f51)."
+noted = 2026-12-11 13:45:47+00:00
+about = [
+    "tracker",
+    "mapping",
+    "configuration",
+]

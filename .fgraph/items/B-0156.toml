@@ -14,3 +14,12 @@ observed = "fgraph add task warns that T-0001 cannot show red at fgraph complete
 expected = "A Task of a work item in Backlog can be made a guard before the work item starts: either fgraph amend T-nnnn --guard, or fgraph remove T-nnnn followed by fgraph add task --guard."
 steps = "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.invalid\ngit init -q -b main .\nfgraph init\nfgraph config set development.enabled true\nfgraph add bug \"a bug\" --observed x --expected y --steps \"fgraph init\" --seen-on \"fgraph 0.52.0\" --complexity low\nfgraph add task \"Add a test -> it exists\" --parent B-0001 --output \"tests/test_a.py exists\" --check \"test -f tests/test_a.py\" --description \"It changes tests/test_a.py alone.\"\nfgraph amend T-0001 --guard\nfgraph remove T-0001 --reason x"
 seen_on = "fgraph 0.52.0"
+
+[[tasks]]
+id = "T-1529"
+state = "backlog"
+title = "Add the guard part to the amend of a Task -> amend of a Task in Backlog takes --guard"
+description = "It changes src/flowgraph/task/amend.py (TaskAmendment and amended take guard; None keeps the kind of the check; guard among the parts a Task in Backlog alone takes), src/flowgraph/work_item/amend.py (Amendment: guard), src/flowgraph/parser/stated.py (amendment_given: guard from args.guard), src/flowgraph/item/amend.py (TASK_PARTS and _of_task pass guard), src/flowgraph/parser/amend.py (the option --guard, store_const with default None, listed in BESIDE_MEANS, so the term path of amend is not refused) and tests/task/test_task_amend.py (one test). No doc holds the help of amend. The tool amend of fgraph mcp is left to its own Story. From the draft of haiku-b0156 at fc71376e5: the test failed at the parent (TypeError: unexpected keyword argument guard) and passed with the sample edit; suite 8887 passed once --guard defaulted to None (a store_true default broke 27 term amend tests). Sample patch kept at /tmp/claude-1000/s/660220019140/scratchpad/b0156-sample.patch."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/task/test_task_amend.py::test_a_guard_given_to_a_task_in_backlog_makes_its_check_a_guard && uv run ruff check src tests && uv run ruff format --check src tests && make lines'"
+expected_output = "fgraph amend T-nnnn --guard on a Task in Backlog makes its check a guard, which fgraph show lists as guard yes; left out, the kind of the check is kept; tests/task/test_task_amend.py holds the case"
+created = 2026-12-11 12:55:20+00:00

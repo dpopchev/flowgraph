@@ -10,6 +10,9 @@ from flowgraph.tracker.azure import API, HOST, AzureRequest, Send, read
 from flowgraph.tracker.port import TrackerAccess
 from flowgraph.tracker.port_team import ReadTeam, TeamDefaults
 
+# The answer of Azure DevOps to a current iteration read of a team that has none.
+NOT_FOUND = 404
+
 
 def _get(access: TrackerAccess, team: str, path: str) -> AzureRequest:
     """The GET of a team setting of the project, the name of the team quoted."""
@@ -30,10 +33,19 @@ def _current(got: Mapping[str, object]) -> str | None:
     return _text(first, "path") if isinstance(first, dict) else None
 
 
+def _current_of(send: Send, request: AzureRequest) -> str | None:
+    """The current iteration of the team: none on the 404 of a team with no current iteration."""
+    answer = send(request)
+    if answer.status == NOT_FOUND:
+        return None
+    return _current(read(request, answer))
+
+
 def team_read_by(send: Send, access: TrackerAccess) -> ReadTeam:
     """The callable that reads the defaults of a team through send, two GETs.
 
-    Raises TokenRefusedError on 401 or 203, TrackerError on any other failure.
+    A 404 of the current iteration is a team with none, read as none. Raises TokenRefusedError
+    on 401 or 203, TrackerError on any other failure.
     """
 
     def read_team(team: str) -> TeamDefaults:
@@ -41,7 +53,7 @@ def team_read_by(send: Send, access: TrackerAccess) -> ReadTeam:
         iteration = _get(access, team, f"iterations?$timeframe=current&{API}")
         return TeamDefaults(
             _text(read(area, send(area)), "defaultValue"),
-            _current(read(iteration, send(iteration))),
+            _current_of(send, iteration),
         )
 
     return read_team

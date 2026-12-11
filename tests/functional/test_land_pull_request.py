@@ -188,6 +188,18 @@ class TestALandingRunAgainOnceThePullRequestIsMerged:
             "Merge pull request"
         ]
 
+    def test_land_completes_when_main_also_took_a_file_outside_the_record(
+        self, checkout: Path, origin: FakeGit
+    ) -> None:
+        fgraph(LAND, checkout, origin)
+        origin.commit_on_origin("other.txt", "another change\n", "feat: another change")
+        origin.merge_on_origin(BRANCH, "Merge pull request")
+        origin.pull(checkout)
+        at = origin.at("main").sha[:7]
+        assert fgraph(LAND, checkout, origin) == Outcome(
+            0, f"landed S-0001 at {at}\nrun: an action -> another\n", ""
+        )
+
 
 def test_a_land_through_a_pull_request_with_a_message_exits_with_two_naming_the_key(
     checkout: Path, origin: FakeGit

@@ -22,18 +22,24 @@ seen_on = "0.55.0"
 
 [[tasks]]
 id = "T-1612"
-state = "backlog"
+state = "completed"
 title = "Skip the refusal of check_holds_main for a branch main holds -> a pull-request landing with no tracker, run again after the host merged with main changed outside the record, completes at the merge commit"
 description = "It changes src/flowgraph/development/land_behind.py (check_holds_main returns when work_tree.holds_branch(branch), before behind_main; its docstrings), tests/functional/test_land_pull_request.py (the method test_land_completes_when_main_also_took_a_file_outside_the_record of TestALandingRunAgainOnceThePullRequestIsMerged) and tests/functional/fake_git.py (FakeGit.commit_on_origin(name, content, message)). From the draft of sonnet-b0163 at 79a153b9a: the check exited 4 on main and 1 with the test alone; the sample landed on the fake and on real git; full suite 9352 passed."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_pull_request.py::TestALandingRunAgainOnceThePullRequestIsMerged::test_land_completes_when_main_also_took_a_file_outside_the_record"
 expected_output = "under development.merge pull-request with no tracker, fgraph land S-0001 run again after main took other.txt and the host merged the branch exits 0 printing \"landed S-0001 at SHA\" with SHA the merge commit; a branch main lacks is still refused"
 created = 2026-12-11 21:56:07+00:00
+started = 2026-12-11 22:01:37+00:00
+completed = 2026-12-11 22:02:25+00:00
+commit = "e7255d263f9c1b81bf4b62982b785e49ac370d07"
 
 [[tasks]]
 id = "T-1613"
-state = "backlog"
+state = "completed"
 title = "Say in the docs that a landing run again once main holds the branch is not refused for what main changed outside the record -> docs/reference.md and docs/domain-model.md state it"
 description = "It changes docs/reference.md and docs/domain-model.md alone. From the draft of sonnet-b0163: the check exited 1 on main."
 check = "bash -c 'grep -q \"holds the branch already, it is never refused\" docs/reference.md && grep -q \"holds the branch already, it is never refused\" docs/domain-model.md'"
 expected_output = "docs/reference.md (near the paragraph on the refusal with no gate, about line 1672, and the pull-request section near line 3215) and docs/domain-model.md (the bullet near line 4606) each hold the phrase of the check, citing B-0163"
 created = 2026-12-11 21:56:12+00:00
+started = 2026-12-11 22:02:27+00:00
+completed = 2026-12-11 22:04:25+00:00
+commit = "5a76a613877e3190c665fd731e10ef9eaa4c7d14"

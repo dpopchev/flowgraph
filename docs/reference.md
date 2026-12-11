@@ -1676,7 +1676,9 @@ fgraph land S-0002 --message "feat: land another Story"
 # fgraph: error: S-0002 cannot land: its branch lacks what main changed since outside the record: run fgraph sync in <its worktree> first
 ```
 
-Nothing is merged then: the Story stays started, with its branch and its
+A landing run again once `main` holds the branch already, it is never refused
+for what `main` changed outside the record (B-0163), as after the host merged a
+pull request. Nothing is merged then: the Story stays started, with its branch and its
 worktree, to be fixed there and landed again. A gate that passes lands as the
 landing is shown further down. The Tasks completed stay the first rule of a
 landing: a Story with a Task to complete is refused for it, and its gate is
@@ -3230,7 +3232,10 @@ With `merge = "pull-request"` the landing is left to a pull request on the
 host of the remote. The first run checks the merge as any way does -- the
 Tasks completed, the gate -- drops it, pushes the branch to the remote `main`
 tracks and names the command that opens its pull request: nothing is merged,
-written or removed. With no tracker named, fgraph opens no pull request and
+written or removed.
+A landing run again once `main`
+holds the branch already, it is never refused for what `main` changed outside the
+record (B-0163). With no tracker named, fgraph opens no pull request and
 fetches nothing. Once
 the pull request is merged and `main` pulled, the same command completes the
 Story at the commit `main` is on and removes the worktree and the branch:

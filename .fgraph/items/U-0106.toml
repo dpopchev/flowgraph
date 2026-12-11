@@ -18,12 +18,15 @@ then = "the test marked integration is deselected and every other test runs as b
 
 [[tasks]]
 id = "T-1597"
-state = "backlog"
+state = "completed"
 title = "Pass -m \"not integration\" to the test target of mk/python.mk -> make test deselects the tests marked integration"
 description = "It changes mk/python.mk alone, the recipe line of the target test. pyproject.toml already declares the marker; no doc shows the pytest call of the target. From the draft of haiku-u0106 at 04f2a66a6: the check exited 1 on main and 0 on the sample; make test 9320 passed on the sample; collection with -m gives 9320 of 9322 (2 deselected)."
 check = "bash -c 'make -n test | grep -qE -- \"-m \\\"not integration\\\"\"'"
 expected_output = "make -n test prints a pytest call carrying -m \"not integration\"; make test collects the suite less the 2 items of tests/tracker/test_azure_integration.py, every other test as before"
 created = 2026-12-11 21:10:09+00:00
+started = 2026-12-11 21:10:22+00:00
+completed = 2026-12-11 21:12:58+00:00
+commit = "941d5dc9057c6604cf9c171c07c9851a22076127"
 
 [[knowledge]]
 kind = "decision"

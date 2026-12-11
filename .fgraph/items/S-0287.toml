@@ -28,6 +28,15 @@ invariants = [
     "Once the printed fgraph add line is run with its TODO parts filled, a second fgraph tracker pull lists nothing for that item and the next fgraph tracker push creates no second counterpart.",
 ]
 
+[[tasks]]
+id = "T-1633"
+state = "backlog"
+title = "Move the add of a work item out of src/flowgraph/parser/command.py -> src/flowgraph/parser/added.py holds item_added, the add unchanged"
+description = "It changes src/flowgraph/parser/command.py (at 249 of 250 lines) and src/flowgraph/parser/added.py (new). A refactoring under green that makes room for T2 and T3. From the draft of sonnet-s0287: the sample left command.py at 218 lines; the check exits 1 on main. If tests/functional/test_add.py does not exist, the lane names the add tests it ran and keeps the check's file test."
+check = "bash -c 'test -f src/flowgraph/parser/added.py && test \"$(wc -l < src/flowgraph/parser/command.py)\" -le 225 && uv run pytest -q -p no:cacheprovider tests/functional/test_add.py'"
+expected_output = "item_added(args, store, now) of src/flowgraph/parser/added.py holds the body of case \"add\" for the four work item kinds; command.py calls it and drops the imports only the add used; the add behaves as before"
+created = 2026-12-11 23:19:45+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "For the draft of S-0287, from lane sonnet-q0013 on 2026-12-11: (1) the kind read back from a type is ambiguous where two kinds share one (Story and Upkeep as Issue under Q-0014#3): settle it by the kind tag (tracker.tag-KIND), else print a Story line; (2) fgraph add takes no --external-name today (src/flowgraph/parser/add.py, src/flowgraph/mcp/adds.py), and without it the next push creates the counterpart again (src/flowgraph/tracker/push.py creates one for every item with no external name); (3) the Azure DevOps adapter reads no description; (4) whether the Basic GF Issue has an acceptance-criteria field is not confirmed and needs one look at an Issue."

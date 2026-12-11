@@ -30,29 +30,31 @@ pushed under `[delivery] push`. A tag or its push that fails leaves the work ite
 merged, as the first push does, and `fgraph land` run again takes it up.
 """
 
-from collections.abc import Sequence
-from dataclasses import dataclass, replace
+from dataclasses import replace
 from functools import partial
 from pathlib import Path
 
-from flowgraph import work_item
-from flowgraph.command.complete import completed_with
+from flowgraph.command.land_checks import (
+    Landing,
+    branch_to_land,
+    check_completes,
+    check_lands,
+    tag_at_merge,
+    without_branch,
+)
 from flowgraph.command.land_install import installed_at_end
 from flowgraph.command.react import reacted
-from flowgraph.criterion import Decision, make_commit, run_line
+from flowgraph.criterion import Decision, run_line
 from flowgraph.development import delivery
 from flowgraph.development.branch import MAIN
-from flowgraph.development.commit import OpenGit, Said, WorkTree, branch_started, commit_written
+from flowgraph.development.commit import OpenGit, Said, branch_started, commit_written
 from flowgraph.development.gate import RunGate, check_gate
 from flowgraph.development.git_command import GitError, MergeConflictError
 from flowgraph.development.land_behind import check_holds_main
 from flowgraph.development.land_clean import check_checkout_clean
-from flowgraph.development.release import release_landing, tags_landing
-from flowgraph.development.way import Check, LandError, make_way, merged_by, removed_by
-from flowgraph.feature import CompletedFeature
-from flowgraph.item.commands import ToBranch, parse_work_item_id_of_any_kind
+from flowgraph.development.way import LandError, make_way, merged_by, removed_by
+from flowgraph.item.commands import parse_work_item_id_of_any_kind
 from flowgraph.item.moves import complete_item
-from flowgraph.parent import Standalone
 from flowgraph.record import (
     DEVELOPMENT_ENABLED,
     DEVELOPMENT_MODE,
@@ -62,82 +64,7 @@ from flowgraph.record import (
     Now,
 )
 from flowgraph.store.store import Store
-from flowgraph.work_item import WorkItemId, work_item_id_text
-
-# A commit that stands for the merge commit while the complete is only checked.
-UNMERGED = make_commit("0000000")
-
-
-@dataclass(frozen=True)
-class Landing:
-    """What a landing works on: the store of the record, the clock and the git work tree."""
-
-    store: Store
-    now: Now
-    work_tree: WorkTree
-
-
-def _branch_to_land(item: str, found: Sequence[str]) -> str:
-    """The one branch of the work item among those found; raises LandError for none or several."""
-    if not found:
-        raise LandError(f"{item} has no branch wi/{item}-* to land")
-    if len(found) > 1:
-        raise LandError(f"{item} has several branches to land: {', '.join(found)}")
-    return found[0]
-
-
-def _completed_feature(
-    item_id: WorkItemId, decision: Decision | None, landing: Landing
-) -> CompletedFeature | None:
-    """The Feature the completion of the work item completes as the merge brought it, if any.
-
-    Raises the refusal of the complete when the work item cannot complete.
-    """
-    merged = landing.store.load_work_item(item_id)
-    done = work_item.completed_work_item(merged, landing.now(), UNMERGED, decision)
-    return completed_with(done, landing.store)
-
-
-def _check_completes(item_id: WorkItemId, decision: Decision | None, landing: Landing) -> None:
-    """Check that the work item can complete as the merge held brought it; raises its refusal.
-
-    The Feature it is under is read too, as its completion reads it after main has moved: one
-    the record does not hold raises FeatureNotFoundError while the merge can still be dropped.
-    """
-    _completed_feature(item_id, decision, landing)
-
-
-def _tag_at_merge(
-    item_id: WorkItemId, sha: str, decision: Decision | None, landing: Landing, config: Config
-) -> str:
-    """The lines of the tag a landing makes once merged, before the write that completes.
-
-    What it tags is `tags_landing`: under `delivery.tag` feature-close the completion that will
-    complete a Feature, under close a work item standing alone too; no line is said otherwise.
-    """
-    closes = _completed_feature(item_id, decision, landing) is not None
-    alone = isinstance(landing.store.load_work_item(item_id).parent, Standalone)
-    if not tags_landing(config.delivery.tag, alone, closes):
-        return ""
-    tag = partial(release_landing, item_id.kind, sha, landing.store, landing.work_tree.release)
-    return delivery.tagged_at_merge(work_item_id_text(item_id), sha, partial(tag, config))
-
-
-def _check_lands(completes: Check, passes: Check) -> None:
-    """Check the merge held: the work item completes as it is brought, then the gate passes.
-
-    The Tasks completed stay the first rule: a gate is not run for a work item that cannot
-    complete. Raises the refusal of the first that fails.
-    """
-    completes()
-    passes()
-
-
-def _without_branch(started: ToBranch | None) -> str:
-    """What a removal refused adds of the next work item the landing started: it has no branch."""
-    if started is None:
-        return ""
-    return f"; {work_item_id_text(started.item)} is started, its branch is not"
+from flowgraph.work_item import work_item_id_text
 
 
 def land_item(
@@ -211,21 +138,21 @@ def land_item(
         raise LandError(f"{text} lands on {MAIN}: {work_tree.path} is on {on or 'no branch'}")
     if config.delivery.push:
         delivery.check_main_tracked(text, work_tree)
-    branch = _branch_to_land(text, work_tree.find_branches(f"wi/{text}-*"))
+    branch = branch_to_land(text, work_tree.find_branches(f"wi/{text}-*"))
     check_checkout_clean(text, record, open_git)
     check_holds_main(text, branch, record, config, work_tree)
     landing = Landing(store, now, work_tree)
-    completes = partial(_check_completes, item_id, decision, landing)
+    completes = partial(check_completes, item_id, decision, landing)
     passes = partial(check_gate, text, config.development.gate, work_tree.path, run_gate)
     try:
-        sha = merged_by(way, text, branch, work_tree, partial(_check_lands, completes, passes))
+        sha = merged_by(way, text, branch, work_tree, partial(check_lands, completes, passes))
     except MergeConflictError as conflict:
         raise GitError(f"{text} cannot land: {conflict}") from conflict
     if sha is None:
         return Said(delivery.requested(text, branch, work_tree))
     run = run_line(store.load_work_item(item_id).criterion)
     at_merge = delivery.pushed_at_merge(text, sha, work_tree) if config.delivery.push else ""
-    at_merge += _tag_at_merge(item_id, sha, decision, landing, config)
+    at_merge += tag_at_merge(item_id, sha, decision, landing, config)
     written = reacted(complete_item(text, sha, store, now, config, decision), store, now, config)
     # The branch of the next work item is made last, once the landing is whole.
     unbranched = replace(written, branch=None)
@@ -237,7 +164,7 @@ def land_item(
         removed_by(way, work_tree, branch)
     except GitError as error:
         landed = f"{text} is landed at {sha}, its worktree and its branch are not removed"
-        raise GitError(f"{error} -- {landed}{_without_branch(written.branch)}") from error
+        raise GitError(f"{error} -- {landed}{without_branch(written.branch)}") from error
     # What the complete says after the line of the work item: the Feature completed with it,
     # or the next work item of the Feature, started or not.
     _, _, with_it = written.out.partition("\n")

@@ -1,5 +1,5 @@
 id = "U-0106"
-state = "started"
+state = "completed"
 title = "Keep the tests marked integration out of make test and make check, as the marker of pyproject.toml says"
 description = "From the draft of opus-s0280 on main at 8c454f885: the test target of mk/python.mk passes no -m \"not integration\" and tests/conftest.py deselects nothing; no test carries the marker today, so nothing fails yet. T-1553 of S-0280 adds the first integration test, which skips itself without its variables."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-11 15:08:46+00:00
 started = 2026-12-11 21:10:12+00:00
+completed = 2026-12-11 21:14:51+00:00
 agent = "haiku-u0106"
+commit = "86e5bfcca"
 filed_during = "S-0280"
 
 [criterion]

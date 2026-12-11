@@ -74,7 +74,12 @@ def _drifts_of_row(
     # field, its value in the record, its value in the tracker, what was last written of it
     fields = [
         ("title", row.title, seen.title, written.get("title")),
-        ("description", plain(row.description), plain(seen.description), ""),
+        (
+            "description",
+            plain(row.description),
+            plain(seen.description),
+            plain(written.get("description", "")),
+        ),
     ]
     if state is not None:
         fields.append(("state", state, seen.state, written.get("state")))
@@ -95,8 +100,8 @@ def drifts_of(
 
     A title, a description or a state is a drift only when the tracker value differs from what
     the record implies now and from what was last written under the external name; a
-    description compares as plain text and a push writes none, so an empty one is no drift. A
-    counterpart with nothing kept is compared with the record alone.
+    description compares as plain text, and with none kept an empty one is no drift, since a
+    push writes none. A counterpart with nothing kept is compared with the record alone.
     Tags are no drift. A counterpart no item names is new only when its tags, split on ";", hold
     the tag-new of the tracker whole.
     """

@@ -20,10 +20,12 @@ seen_on = "fgraph 0.51.0 at c1fbaa0d0"
 
 [[tasks]]
 id = "T-1522"
-state = "started"
+state = "completed"
 title = "Rewrite the help line of --decision in fgraph land and fgraph complete -> it says what answers its hypothesis or options, of a Spike"
 description = "It changes src/flowgraph/parser/item_commands.py (line 26, the help of --decision in _add_decision, shared by complete and land: \"what answers the hypothesis, of a Spike\" becomes \"what answers its hypothesis or options, of a Spike\"; 247 lines, unchanged) and tests/parser/test_decision_help.py (new, the shape of tests/parser/test_answer_help.py: the help of land and of complete through build_command_line, the new line in each and the old one gone). No doc shows the line; no file of src/flowgraph/mcp is changed; remove takes no --decision. From the draft of haiku-b0155 at 13c50a83b: the check exited 4 on main and 0 after; suite 8885 passed. The wording keeps the line within the 100 characters of ruff format."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/parser/test_decision_help.py && for c in land complete; do uv run fgraph $c --help | tr -s \"[:space:]\" \" \" | grep -qF -- \"--decision TEXT what answers its hypothesis or options, of a Spike\" || exit 1; done && uv run ruff check src tests && uv run ruff format --check src tests && make lines'"
 expected_output = "fgraph land --help and fgraph complete --help each print \"--decision TEXT  what answers its hypothesis or options, of a Spike\" and exit 0; no line of either says \"what answers the hypothesis, of a Spike\"; tests/parser/test_decision_help.py holds both"
 created = 2026-12-11 11:53:43+00:00
 started = 2026-12-11 11:53:59+00:00
+completed = 2026-12-11 11:54:34+00:00
+commit = "03aef4a9970a8b766241743733e63f1eb5c53200"

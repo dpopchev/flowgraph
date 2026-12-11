@@ -13,8 +13,8 @@ from flowgraph.development.named_files import OUT_OF_BOUNDS, path_words
 LINE = (
     "fgraph: warning: {task} cannot show red at fgraph complete: its description names only files "
     "under development.test_paths, and the red proof takes every file under development.test_paths "
-    "from the commit given; if its check is meant to pass on its first run, remove {task} and "
-    "add it again with fgraph add task --guard\n"
+    "from the commit given; if its check is meant to pass on its first run, make it a guard with "
+    "fgraph amend {task} --guard\n"
 )
 
 

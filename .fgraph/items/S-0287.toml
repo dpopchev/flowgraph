@@ -37,6 +37,15 @@ check = "bash -c 'test -f src/flowgraph/parser/added.py && test \"$(wc -l < src/
 expected_output = "item_added(args, store, now) of src/flowgraph/parser/added.py holds the body of case \"add\" for the four work item kinds; command.py calls it and drops the imports only the add used; the add behaves as before"
 created = 2026-12-11 23:19:45+00:00
 
+[[tasks]]
+id = "T-1634"
+state = "backlog"
+title = "Add --external-name to fgraph add story, upkeep, bug, spike and feature -> the item file holds the name"
+description = "It changes src/flowgraph/parser/add.py (the option on the five kinds), src/flowgraph/mcp/adds.py (external_name in _Piece and FeatureArguments, no description), src/flowgraph/parser/added.py, src/flowgraph/parser/command.py (the feature case), src/flowgraph/item/commands.py (add_item, one parameter and one call line, the file at 249 lines), src/flowgraph/work_item/commands.py, src/flowgraph/work_item/model.py (make_work_item), src/flowgraph/feature/state.py (make_feature), src/flowgraph/feature/model.py (add_feature), src/flowgraph/across/feature_item.py (add_feature_item), tests/functional/test_add_external_name.py (new), tests/mcp/tools/test_listed_size.py (CEILING raised to the measured size, a comment line naming S-0287), docs/reference.md (the external name paragraph and the add section) and docs/domain-model.md (the external_name mentions). From the draft of sonnet-s0287: the check exited 4 on main; under the sample the ceiling test failed (19478 against 19308)."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_add_external_name.py"
+expected_output = "fgraph add story T --given a --when b --then c --external-name AB#7 prints added S-0001 and fgraph show S-0001 prints its external name AB#7; the same for upkeep, bug, spike and feature, and for the mcp add tools by the field external_name; task and term take none"
+created = 2026-12-11 23:19:47+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "For the draft of S-0287, from lane sonnet-q0013 on 2026-12-11: (1) the kind read back from a type is ambiguous where two kinds share one (Story and Upkeep as Issue under Q-0014#3): settle it by the kind tag (tracker.tag-KIND), else print a Story line; (2) fgraph add takes no --external-name today (src/flowgraph/parser/add.py, src/flowgraph/mcp/adds.py), and without it the next push creates the counterpart again (src/flowgraph/tracker/push.py creates one for every item with no external name); (3) the Azure DevOps adapter reads no description; (4) whether the Basic GF Issue has an acceptance-criteria field is not confirmed and needs one look at an Issue."

@@ -30,13 +30,15 @@ created = 2026-12-11 11:51:27+00:00
 
 [[tasks]]
 id = "T-1523"
-state = "started"
+state = "completed"
 title = "Name both forms of a Spike in the description of the tool add_spike -> the tool names a yes/no hypothesis and options compared on measures"
 description = "It changes src/flowgraph/mcp/adds.py (the Tool entry of add_spike, near line 184: \"Add a Spike with its hypothesis, on main\" becomes \"Add a Spike with its hypothesis answered yes or no, or its options compared on measures, on main\") and tests/mcp/tools/test_listed_size.py (CEILING raised to the compact size this gives, 18750 in the draft, measured again from the text written), per B-0154#2. No doc shows the description. From the draft of haiku-b0154 at d409786f0: the first command exited 1 on main and 0 after."
 check = "uv run python -c 'import ast, sys; t = ast.parse(open(\"src/flowgraph/mcp/adds.py\").read()); d = next(n.args[1].value for n in ast.walk(t) if isinstance(n, ast.Call) and getattr(n.func, \"id\", \"\") == \"Tool\" and n.args and getattr(n.args[0], \"value\", \"\") == \"add_spike\"); sys.exit(0 if all(w in d for w in (\"yes or no\", \"option\", \"measure\")) else 1)' && uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_size.py"
 expected_output = "the description of the tool add_spike in tools/list names both forms of a Spike, a hypothesis answered yes or no and options compared on measures; the size test passes with CEILING raised to the measured size"
 created = 2026-12-11 12:13:13+00:00
 started = 2026-12-11 12:13:44+00:00
+completed = 2026-12-11 12:14:14+00:00
+commit = "148f5a343163f22eb9119bd4664ed538e3496401"
 
 [[tasks]]
 id = "T-1524"

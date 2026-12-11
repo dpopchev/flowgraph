@@ -43,13 +43,15 @@ commit = "86f60150666c9359f532f84d5cf02c1cef320b08"
 
 [[tasks]]
 id = "T-1526"
-state = "started"
+state = "completed"
 title = "Tell in the reference that the tool land takes about and governs -> docs/reference.md says so beside the tool add_spike"
 description = "It changes docs/reference.md alone. From the draft of haiku-b0151 at d409786f0: the check exited 1 on main."
 check = "grep -q \"the tool land takes about\" docs/reference.md"
 expected_output = "docs/reference.md holds a sentence, after the one on the tool add_spike (near line 716), saying the tool land takes about and governs, each a list, as fgraph land does"
 created = 2026-12-11 12:13:15+00:00
 started = 2026-12-11 12:25:55+00:00
+completed = 2026-12-11 12:27:43+00:00
+commit = "bb830c202b89b9f20ff17483f32dfe2771edd459"
 
 [[knowledge]]
 kind = "deviation"

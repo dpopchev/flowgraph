@@ -12,12 +12,10 @@ from flowgraph.across.feature_item import (
     add_feature_item,
     complete_feature_item,
     is_feature_id,
-    parent_named,
 )
 from flowgraph.across.knowledge_governed import governs_asked
 from flowgraph.across.knowledge_supersede import supersedes_asked
 from flowgraph.across.record_setting import set_setting, show_config, unset_setting
-from flowgraph.across.relation_depends import amends_asked, depends_asked, filed_during_asked
 from flowgraph.across.term_about import about_asked
 from flowgraph.across.term_amend import amend_term_item, is_term_id
 from flowgraph.across.term_item import add_term_item, relate_term_item
@@ -35,22 +33,17 @@ from flowgraph.development.commit_task import commit_task
 from flowgraph.development.release import release_trunk
 from flowgraph.development.remove_started import branch_removed
 from flowgraph.development.sync import sync_branch
-from flowgraph.item.commands import Written, add_item, kind_named, reorder_item, write_task
+from flowgraph.item.commands import Written, reorder_item, write_task
 from flowgraph.item.hand import hand_item
 from flowgraph.item.moves import complete_item, start_item
 from flowgraph.item.progress import note_progress
 from flowgraph.knowledge import DECISION, DEVIATION, FINDING, make_mark
-from flowgraph.parent import NO_CRITERION, realizes_asked
+from flowgraph.parser.added import item_added
 from flowgraph.parser.amend import means_beside
 from flowgraph.parser.checks import check_command
 from flowgraph.parser.land import land_said
 from flowgraph.parser.start import start_named
-from flowgraph.parser.stated import (
-    amendment_given,
-    criterion_added,
-    decision_given,
-    deviation_given,
-)
+from flowgraph.parser.stated import amendment_given, decision_given, deviation_given
 from flowgraph.parser.views import view_said
 from flowgraph.record import Config, Now
 from flowgraph.status import status_output, tops_asked, tops_of
@@ -60,15 +53,6 @@ from flowgraph.status.top import top_to_start
 from flowgraph.store.store import Store
 from flowgraph.tracker.port import OpenTracker
 from flowgraph.tracker.said import before_move, followed
-from flowgraph.work_item import Complexity, make_complexity
-
-
-def _complexity_asked(word: str | None) -> Complexity | None:
-    """The complexity the option names; None when it is not given.
-
-    Raises ComplexityError naming the three words when it is none of them.
-    """
-    return None if word is None else make_complexity(word)
 
 
 def _written(
@@ -99,28 +83,7 @@ def _written(
             about = about_asked(args.about, store) or ()
             return add_feature_item(args.title, args.criterion, args.description, store, now, about)
         case "add":
-            kind = kind_named(args.kind)
-            under = parent_named(args.parent, store)
-            criterion = criterion_added(args)
-            depends_on = depends_asked(args.depends_on, None, store) or ()
-            filed_during = filed_during_asked(args.filed_during, store)
-            amends = amends_asked(args.amends, store)
-            about = about_asked(args.about, store) or ()
-            return add_item(
-                kind,
-                args.title,
-                criterion,
-                args.description,
-                store,
-                now,
-                under,
-                depends_on,
-                filed_during,
-                amends,
-                about,
-                _complexity_asked(args.complexity),
-                realizes_asked(args.realizes) or NO_CRITERION,
-            )
+            return item_added(args, store, now)
         case "amend" if is_term_id(args.id):
             return amend_term_item(args.id, args.means, means_beside(args), store, args.name)
         case "amend":

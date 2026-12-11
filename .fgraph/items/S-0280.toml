@@ -1,5 +1,5 @@
 id = "S-0280"
-state = "started"
+state = "completed"
 title = "Raise the items of a record that have a counterpart in Azure DevOps from none to every Feature and work item, each showing its external name"
 description = "The external name is a new attribute of an item file: by S-0251#3 a new key breaks every command until the view of a work item takes it, so the Tasks take the view and the projection before the file. It waits for S-0278, which rewrites the item file and its views. An item already in progress, completed or removed at its first push takes its mapped state in that same run. The token is read from the file outside the tracked tree or the environment variable the configuration names; the key that names it is one the tool config_set of fgraph mcp refuses."
 parent = "F-0051"
@@ -15,7 +15,9 @@ about = [
 complexity = "high"
 created = 2026-12-11 11:22:58+00:00
 started = 2026-12-11 15:08:54+00:00
+completed = 2026-12-11 16:56:44+00:00
 agent = "opus-s0280"
+commit = "da94ccf8b"
 depends_on = [
     "S-0279",
     "S-0278",

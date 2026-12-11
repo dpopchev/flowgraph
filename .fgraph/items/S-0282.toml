@@ -224,3 +224,15 @@ about = [
 supersedes = [
     "S-0282#2",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The proposed term catch-up is filed as Q-0015, whose decision makes it a term or not; settled at the close of F-0051 on 2026-12-11 (close)."
+noted = 2026-12-11 19:47:58+00:00
+about = [
+    "landing",
+    "pull-request",
+]
+supersedes = [
+    "S-0282#3",
+]

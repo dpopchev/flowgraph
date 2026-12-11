@@ -54,3 +54,14 @@ about = [
     "external-name",
     "worktree",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Left open by the draft of opus-b0162, out of the three Tasks of B-0162: (1) the push holds the lock of main's record alone while it writes and commits in a worktree where a lane may run, and a GitError there makes commit_written restore the worktree file and the cli restore main's, so the names of counterparts already created are lost, B-0162 again through git (T-1549 keeps names on a tracker failure alone); (2) a started item whose worktree record holds no file of it makes load_work_item raise after the create; (3) fgraph show F-0001 run in a worktree shows no name for a Feature named after the branch was made, since it reads the branch's copy."
+noted = 2026-12-11 20:20:44+00:00
+mark = "open"
+about = [
+    "tracker",
+    "external-name",
+    "worktree",
+]

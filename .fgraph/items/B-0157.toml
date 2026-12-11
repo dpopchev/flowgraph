@@ -19,12 +19,13 @@ seen_on = "fgraph 0.52.0 (main at 858c5f9cc)"
 
 [[tasks]]
 id = "T-1532"
-state = "backlog"
+state = "started"
 title = "Name fgraph amend in the warning of fgraph add task -> it says make it a guard with fgraph amend T-nnnn --guard, and no remove"
 description = "It changes src/flowgraph/parser/unguarded.py (the text LINE: \"remove {task} and add it again with fgraph add task --guard\" becomes \"make it a guard with fgraph amend {task} --guard\") and tests/parser/test_unguarded.py (the LINE it pins). The start warning of src/flowgraph/development/task_started.py and the complete refusal of src/flowgraph/development/task_red.py are left as they are (B-0157#1). From the draft of haiku-b0157 at dfc3b201b: the grep exited 1 on main; under the sample edit the six tests of tests/parser/test_unguarded.py failed until their pinned text changed, 8881 passed besides."
 check = "bash -c 'grep -q \"fgraph amend {task} --guard\" src/flowgraph/parser/unguarded.py && ! grep -q \"remove {task}\" src/flowgraph/parser/unguarded.py && uv run pytest -q -p no:cacheprovider tests/parser/test_unguarded.py && uv run ruff check src tests && uv run ruff format --check src tests'"
 expected_output = "the warning fgraph add task prints for a Task whose description names only files under development.test_paths ends \"if its check is meant to pass on its first run, make it a guard with fgraph amend T-nnnn --guard\" and names no remove; tests/parser/test_unguarded.py pins the new text"
 created = 2026-12-11 13:06:14+00:00
+started = 2026-12-11 13:06:46+00:00
 
 [[tasks]]
 id = "T-1533"

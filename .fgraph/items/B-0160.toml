@@ -11,6 +11,9 @@ started = 2026-12-11 21:34:58+00:00
 completed = 2026-12-11 22:01:33+00:00
 agent = "sonnet-b0160"
 commit = "f9a929caf"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-11 22:01:34+00:00 },
+]
 
 [criterion]
 observed = "On a record whose completed work items since the last v* tag are Bugs alone, fgraph release with no --version prints \"tagged vX.(Y+1).0\" and \"pushed vX.(Y+1).0 to origin\", with no step where a patch can be chosen: in myclaude five Bugs that fixed only text since v2.34.0 were tagged and pushed as v2.35.0 (MINOR_KINDS = {STORY, BUG} of src/flowgraph/development/version.py, bump_of reads only the kinds)."

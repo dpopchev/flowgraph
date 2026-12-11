@@ -20,9 +20,12 @@ then = "the pull behaves as before and its help also names the block and the unb
 
 [[tasks]]
 id = "T-1631"
-state = "backlog"
+state = "completed"
 title = "Name the block and the unblock by the blocked tag in the help of fgraph tracker pull -> fgraph tracker --help says it"
 description = "It changes the help of pull in src/flowgraph/parser/tracker.py alone, and tests/parser/test_help.py only if it pins that text. Written by the coordinator from the help on main at d5dd3870d: the check exits 1 there."
 check = "bash -c 'uv run fgraph tracker --help | tr -s \" \\n\" \" \" | grep -q \"tagged blocked\"'"
 expected_output = "the pull line of fgraph tracker --help also says that a started work item whose counterpart was tagged blocked is blocked, naming who and when, and is unblocked once the tag is taken off; one line is printed per item blocked or unblocked; the pull behaves as before"
 created = 2026-12-11 23:07:25+00:00
+started = 2026-12-11 23:08:15+00:00
+completed = 2026-12-11 23:11:32+00:00
+commit = "f912f8d0139b0fb96625dd0b5bd352987ef07251"

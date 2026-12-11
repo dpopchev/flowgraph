@@ -1,3 +1,6 @@
 name = "catch-up"
 meaning = "The fetch of main from the remote it tracks and its fast-forward to that remote."
 added = 2026-12-11 21:22:36.974531+00:00
+part_of = [
+    "landing",
+]

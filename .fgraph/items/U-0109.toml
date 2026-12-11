@@ -20,6 +20,11 @@ depends_on = [
 ]
 filed_during = "S-0282"
 
+[verified]
+answer = "yes"
+text = "On main at da117a195: grep over tests for \"from tests.functional.test_land_tracker_open\" finds no module (exit 1); the ten landing modules, which now import their setup from tests/tracker/landing.py, 48 passed; the gate of the landing (make check) passed, the lane's 9362 passed."
+on = 2026-12-11 21:59:43+00:00
+
 [criterion]
 given = "tests/functional/test_land_tracker_rerun.py, test_land_tracker_merged.py, test_land_tracker_abandoned.py and test_land_tracker_refusals.py importing pushed, fgraph and constants from the test module tests/functional/test_land_tracker_open.py"
 when = "make test"

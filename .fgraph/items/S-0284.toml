@@ -64,13 +64,15 @@ commit = "208e5c6acd189eea44c5b3c98a66df718be9a226"
 
 [[tasks]]
 id = "T-1595"
-state = "started"
+state = "completed"
 title = "Add the action drift to fgraph tracker -> one line per drift, new items listed, in step exits 0, a tracker not reached exits 2"
 description = "It changes src/flowgraph/parser/tracker.py (the action drift), src/flowgraph/parser/command.py (one case and the import of drift_said; 246 to 248 lines), src/flowgraph/tracker/said.py (drift_said), tests/tracker/test_drift_command.py (new, on the FakeTracker), tests/parser/test_help.py (the pair tracker drift), tests/tracker/pushed.py, docs/reference.md (a tracker drift section after tracker push), docs/domain-model.md (the drift, the file, the rule of S-0284#1) and README.md (the tracker row and the tracker/ row). From the draft of sonnet-s0284: the check exited 4 on main; under the sample 1 failed, tests/parser/test_help.py::test_every_command_kind_under_add_and_action_under_config_has_its_help."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/tracker/test_drift_command.py tests/parser/test_help.py && uv run pytest -q -p no:cacheprovider tests/tracker tests/parser tests/functional'"
 expected_output = "fgraph tracker drift runs on main alone (check_on_main), reads the rows, .fgraph/tracker-last.toml and port.read_all of tracker.area, prints drift_text and exits 0; a TrackerError, a refused token or an unset key exits 2 with no write; it takes no lock and makes no commit"
 created = 2026-12-11 21:05:07+00:00
 started = 2026-12-11 21:17:27+00:00
+completed = 2026-12-11 21:28:20+00:00
+commit = "8a0a4cc2672353269627c8a6b27d5b4059efba23"
 
 [[knowledge]]
 kind = "decision"

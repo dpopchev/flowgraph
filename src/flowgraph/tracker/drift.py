@@ -61,6 +61,11 @@ def _differs(record: str, tracker: str, written: str | None) -> bool:
     return tracker != record and tracker != written
 
 
+def _tags(tags: str) -> list[str]:
+    """The entries of a tags text as the tracker keeps it, split on ";" and stripped."""
+    return [each.strip() for each in tags.split(";")]
+
+
 def _drifts_of_row(
     row: DriftRow, written: Mapping[str, str], seen: Seen, tracker: Tracker
 ) -> list[Drift]:
@@ -91,7 +96,9 @@ def drifts_of(
     A title, a description or a state is a drift only when the tracker value differs from what
     the record implies now and from what was last written under the external name; a
     description compares as plain text and a push writes none, so an empty one is no drift. A
-    counterpart with nothing kept is compared with the record alone. Tags are no drift.
+    counterpart with nothing kept is compared with the record alone.
+    Tags are no drift. A counterpart no item names is new only when its tags, split on ";", hold
+    the tag-new of the tracker whole.
     """
     by_name = {str(each.name): each for each in seen}
     named = {row.name for row in rows}
@@ -99,7 +106,11 @@ def drifts_of(
     for row in sorted(rows, key=lambda each: each.id):
         if row.name in by_name:
             drifts.extend(_drifts_of_row(row, last.get(row.name, {}), by_name[row.name], tracker))
-    drifts.extend(New(name, each.title) for name, each in by_name.items() if name not in named)
+    drifts.extend(
+        New(name, each.title)
+        for name, each in by_name.items()
+        if name not in named and tracker.tag_new in _tags(each.tags)
+    )
     return tuple(drifts)
 
 

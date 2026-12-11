@@ -24,9 +24,9 @@ def run(argv: list[str], repo: FakeGit, tracker: FakeTracker) -> Outcome:
     )
 
 
-def seen(name: str, title: str, state: str) -> Seen:
+def seen(name: str, title: str, state: str, tags: str = "") -> Seen:
     """What the tracker holds of a counterpart, last changed by Ada."""
-    return Seen(ExternalName(name), "Issue", title, "", state, "", "Proj", "Ada", WHEN)
+    return Seen(ExternalName(name), "Issue", title, "", state, tags, "Proj", "Ada", WHEN)
 
 
 # What the push left in the tracker: the Feature and the Story in progress, the Bug removed.
@@ -56,13 +56,22 @@ def test_a_drift_is_one_line_each_and_a_new_item_is_listed(repo: FakeGit) -> Non
         seen("AB#1", "A feature", "To Do"),
         seen("AB#2", "A bug", "Removed"),
         seen("AB#3", "Edited by hand", "Doing"),
-        seen("AB#9", "Made by hand", "To Do"),
+        seen("AB#9", "Made by hand", "To Do", "fgraph"),
+        seen("AB#10", "Made by a colleague", "To Do"),
+        seen("AB#11", "Made for another", "To Do", "other"),
     )
     assert run(DRIFT, repo, FakeTracker(seen=now)).out == (
         "F-0001\tAB#1\tstate\tDoing\tTo Do\tAda\t2026-12-11 10:00\n"
         "S-0001\tAB#3\ttitle\tA story\tEdited by hand\tAda\t2026-12-11 10:00\n"
         "AB#9\tnew\tMade by hand\n"
     )
+
+
+@pytest.mark.parametrize("tags", ["fgraph2", "FGraph", "a; fgraph; b"])
+def test_an_item_is_new_only_when_a_tag_is_the_whole_value(repo: FakeGit, tags: str) -> None:
+    now = (*IN_STEP, seen("AB#9", "Made by hand", "To Do", tags))
+    listed = "AB#9\tnew\tMade by hand\n" in run(DRIFT, repo, FakeTracker(seen=now)).out
+    assert listed is (tags == "a; fgraph; b")
 
 
 def test_nothing_changed_says_they_are_in_step_and_exits_0(repo: FakeGit) -> None:

@@ -56,6 +56,9 @@ def tracker_tag(kind: str) -> str:
 # The key of the tag a blocked counterpart carries.
 TRACKER_TAG_BLOCKED = "tracker.tag-blocked"
 
+# The key of the tag an item of the tracker with no counterpart carries to be listed as new.
+TRACKER_TAG_NEW = "tracker.tag-new"
+
 # The key of the area path every counterpart of the record is put in.
 TRACKER_AREA = "tracker.area"
 

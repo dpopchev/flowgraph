@@ -23,6 +23,7 @@ class Tracker:
     organization: str | None = None
     project: str | None = None
     token_file: str | None = None
+    tag_new: str = "fgraph"
 
 
 def make_tracker(table: TrackerTable) -> Tracker:
@@ -58,4 +59,5 @@ def make_tracker(table: TrackerTable) -> Tracker:
         organization=table.organization,
         project=table.project,
         token_file=table.token_file,
+        tag_new=table.tag_new,
     )

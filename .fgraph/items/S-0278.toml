@@ -21,6 +21,11 @@ depends_on = [
 ]
 filed_during = "Q-0012"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0278 on main at f80019e61 in a throwaway record whose S-0001 was added with --rule R1 --rule R2 by the code of b6f0d0c51 (its file holding rules = [): add story T --given G --when W --invariant A --invariant B exit 0, \"added S-0002\"; show S-0001 printed \"invariant 1  R1\", \"invariant 2  R2\"; show S-0002 printed \"invariant 1  A\", \"invariant 2  B\"; show S-0002 --format json held criterion.invariants [\"A\",\"B\"] and no rules key; S-0001.toml kept rules = [ at line 9, git diff empty; add story U ... --rule R1 --rule R2 exit 2, \"fgraph add story: error: --rule is renamed --invariant\". Class CONFIRMS."
+on = 2026-12-11 11:25:57+00:00
+
 [criterion]
 given = "A record holding a Story written with --rule before the change, its item file holding rules"
 when = "fgraph add story TITLE --given G --when W --invariant A --invariant B is run, then fgraph show of it and of the earlier Story, then fgraph add story with --rule"

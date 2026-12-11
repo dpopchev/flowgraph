@@ -1,0 +1,16 @@
+id = "S-0289"
+state = "backlog"
+title = "Raise what fgraph tracker push says of a refused token from the status alone to the reason Azure DevOps gives, as an expired token"
+description = "Seen on 2026-12-11 in the criterion runs of S-0280: fgraph printed \"is refused: POST ... returned 401\" for an expired token, and only az devops with the same token named the cause; three runs and two probes went to finding it. The reason is in the answer Azure DevOps sends with the 401 (az reads it from there)."
+about = [
+    "tracker",
+    "token",
+]
+complexity = "low"
+created = 2026-12-11 17:20:03+00:00
+filed_during = "S-0280"
+
+[criterion]
+given = "a record set up for fgraph tracker push whose tracker.token-file holds an expired personal access token"
+when = "fgraph tracker push"
+then = "it exits 2 naming tracker.token-file and its path, and says the token has expired, as the reason Azure DevOps gives (az devops prints \"The Personal Access Token used has expired.\"); the token value is never printed"

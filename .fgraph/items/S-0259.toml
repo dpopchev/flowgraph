@@ -23,6 +23,11 @@ depends_on = [
     "S-0274",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0259 on main at 31bd2983 in a throwaway record (development on, gate true, push off), Spike Q-0001 added with --option \"one file\" --option \"one table\" --measure M, started, its guard Task completed: fgraph land Q-0001 --message T --decision D --answer maybe exit 2 'fgraph: error: Q-0001 is completed with one of its options as its answer: \"one file\", \"one table\"', main's HEAD unchanged and Q-0001 still in progress; --answer \"one file\" exit 0 \"landed Q-0001 at a32ebfe\", Q-0001 completed; fgraph knowledge listed \"decision  Q-0001#1  D (answer one file)  (standing)\". Class CONFIRMS."
+on = 2026-12-11 06:51:35+00:00
+
 [criterion]
 given = "A record with the development on that holds a started Spike added with --option \"one file\" --option \"one table\" --measure M, its Task completed"
 when = "fgraph land Q-0001 --message T --decision D --answer maybe is run, then the same with --answer \"one file\", then fgraph knowledge"

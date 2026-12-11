@@ -24,6 +24,11 @@ depends_on = [
 ]
 filed_during = "S-0259"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0274 on main at 3c313b0b in a throwaway record (development on): fgraph add spike \"Pick one\" --option A --option B --measure M exit 0 \"added Q-0001\"; fgraph show Q-0001 printed option 1 A, option 2 B, measure 1 M and no hypothesis line; fgraph brief printed the same lines; show --format json held criterion.options [\"A\",\"B\"], criterion.measures [\"M\"], and null for answer, cases, decision, expected, given, hypothesis, observed, rules, seen_on, steps, test, then and when; fgraph add spike \"Pick two\" --option A --measure M exit 2 \"fgraph: error: a comparison takes 2 options or more, not 1\", and show Q-0002 exit 2 \"no Spike Q-0002 in the record\". Class CONFIRMS."
+on = 2026-12-11 06:31:13+00:00
+
 [criterion]
 given = "A record with the development on, where fgraph add spike takes --hypothesis alone"
 when = "fgraph add spike TITLE --option A --option B --measure M is run, then fgraph show of the Spike as text and with --format json, then fgraph brief of it, then fgraph add spike TITLE --option A --measure M"

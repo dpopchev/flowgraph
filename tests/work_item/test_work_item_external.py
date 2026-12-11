@@ -7,7 +7,6 @@ from pathlib import Path
 import pytest
 
 from flowgraph.criterion import make_commit, make_scenario
-from flowgraph.item.external import ExternalNameError, make_external_name
 from flowgraph.task import make_task, make_task_id
 from flowgraph.work_item import (
     WorkItemFileError,
@@ -30,6 +29,7 @@ from flowgraph.work_item import (
     write_work_item,
 )
 from flowgraph.work_item.amend import Amendment, amended_work_item
+from flowgraph.work_item.external_name import ExternalNameError, make_external_name
 
 pytestmark = pytest.mark.edge
 

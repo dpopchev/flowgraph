@@ -7,7 +7,7 @@ Data and aliases alone, imported back by flowgraph.tracker.port, which keeps the
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from flowgraph.item.external import ExternalName
+from flowgraph.work_item.external_name import ExternalName
 
 
 @dataclass(frozen=True)

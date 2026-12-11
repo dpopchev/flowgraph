@@ -1,6 +1,7 @@
 """The external name of an item: the name its tracker gives its counterpart, as AB#123.
 
-Kept on a work item and a Feature beside its id, as the text their files hold.
+The one ExternalName type, held by the states of a work item and of a Feature and by the tracker
+port. Kept on a work item and a Feature beside its id, as the text their files hold.
 """
 
 from typing import NewType

@@ -1,0 +1,3 @@
+name = "token"
+meaning = "The personal access token of Azure DevOps that fgraph tracker push reads from the file tracker.token-file names; never written in the record nor printed."
+added = 2026-12-11 15:06:50.314142+00:00

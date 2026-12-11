@@ -76,7 +76,7 @@ class SpikeArguments(_Piece):
     The two lists carry no description: the tools array holds a ceiling of its size.
     """
 
-    hypothesis: str | None = Field(default=None, description="a yes/no question")
+    hypothesis: str | None = Field(default=None, description="a yes/no question, one of the two forms of a Spike")
     option: list[str] = Field(default_factory=list)
     measure: list[str] = Field(default_factory=list)
 

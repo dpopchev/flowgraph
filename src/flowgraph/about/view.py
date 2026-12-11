@@ -10,6 +10,7 @@ each term it is part of or a kind of, and those above them, to any depth.
 """
 
 from collections.abc import Sequence
+from datetime import UTC, tzinfo
 from pathlib import Path
 from typing import assert_never
 
@@ -198,13 +199,20 @@ def about_links(item: str, store: Store, directory: Path, open_git: OpenGit, rec
 
 
 def about_item(
-    item: str, store: Store, directory: Path, open_git: OpenGit, record: Path, format_: str = TEXT
+    item: str,
+    store: Store,
+    directory: Path,
+    open_git: OpenGit,
+    record: Path,
+    format_: str = TEXT,
+    zone: tzinfo = UTC,
 ) -> str:
     """What fgraph about gives of what is named: a work item, a Feature, a term or a file.
 
     The links of `about_links`, as JSON or worded as text, a term after its head, the words of
     `fgraph show`. The format is text or json, chosen first: raises AboutFormatError naming both
-    for another, before anything is read. Raises what `about_links` raises.
+    for another, before anything is read. Raises what `about_links` raises. The days of the text
+    are in the zone.
     """
     chosen = chosen_about_format(format_)
     links = about_links(item, store, directory, open_git, record)
@@ -212,10 +220,10 @@ def about_item(
         return about_json(links)
     match links:
         case ItemLinks():
-            return item_text(links)
+            return item_text(links, zone)
         case TermLinks():
-            return term_head(links.name, store) + term_about_text(links)
+            return term_head(links.name, store, zone) + term_about_text(links, zone)
         case FileLinks():
-            return file_text(links)
+            return file_text(links, zone)
         case _ as unreachable:
             assert_never(unreachable)

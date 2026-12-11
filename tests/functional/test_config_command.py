@@ -84,7 +84,8 @@ def test_show_lists_every_key_at_its_default_on_a_record_without_a_config_file(
         'status.in-progress = "all"\n'
         "status.completed = 5\n"
         "status.removed = 5\n"
-        'watch.buckets = "backlog, in-progress, completed, removed"\n',
+        'watch.buckets = "backlog, in-progress, completed, removed"\n'
+        "time.zone = none\n",
         "",
     )
 

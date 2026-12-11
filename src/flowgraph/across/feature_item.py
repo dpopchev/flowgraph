@@ -6,6 +6,7 @@ Each runs on the store of a record, as the commands of a work item do (`flowgrap
 import re
 from collections.abc import Iterable
 from dataclasses import replace
+from datetime import UTC, tzinfo
 from typing import assert_never
 
 from flowgraph.across.done_item import DoneOf, no_done
@@ -107,12 +108,13 @@ def add_feature_item(
     return Written(f"added {text}\n", MESSAGE.format(f"add {text}"))
 
 
-def show_feature_item(feature: str, store: Store, format_: str = TEXT) -> str:
+def show_feature_item(feature: str, store: Store, format_: str = TEXT, zone: tzinfo = UTC) -> str:
     """The text of the Feature of that id: its criteria, then its work items with their buckets.
 
     Its bucket is that of its own state over the states of those work items, as a list shows
     it. They are listed by kind and number, those in Backlog among them in the order the queue
-    gives: the one they start in. The format is json for its JSON document, else its text.
+    gives: the one they start in. The format is json for its JSON document, else its text, whose
+    days are in the zone.
     Raises FeatureIdError when the text is no Feature id and FeatureNotFoundError when the
     record holds no such Feature.
     """
@@ -125,7 +127,7 @@ def show_feature_item(feature: str, store: Store, format_: str = TEXT) -> str:
     bucket = feature_bucket(shown, [row.state for row in rows])
     if format_ == JSON:
         return feature_json(detail, rows, bucket)
-    return feature_text(detail, rows, bucket)
+    return feature_text(detail, rows, bucket, zone)
 
 
 def _shown_id(item: str) -> Placed:
@@ -136,7 +138,7 @@ def _shown_id(item: str) -> Placed:
         raise ItemIdError(f"{error} nor the name of a term") from None
 
 
-def show_task_item(task_id: TaskId, store: Store, format_: str = TEXT) -> str:
+def show_task_item(task_id: TaskId, store: Store, format_: str = TEXT, zone: tzinfo = UTC) -> str:
     """The text or JSON of the Task of that id, shown with the work item that holds it.
 
     Raises TaskNotFoundError when the record holds no Task of that id.
@@ -144,10 +146,16 @@ def show_task_item(task_id: TaskId, store: Store, format_: str = TEXT) -> str:
     holder = load_holder(store)(task_id)
     work_item = store.find_work_item_detail(holder.id)
     task = next(row for row in work_item.tasks if row.id == task_id_text(task_id))
-    return task_json(work_item, task) if format_ == JSON else task_text(work_item, task)
+    return task_json(work_item, task) if format_ == JSON else task_text(work_item, task, zone)
 
 
-def show_any_item(item: str, store: Store, format_: str = TEXT, done_of: DoneOf = no_done) -> str:
+def show_any_item(
+    item: str,
+    store: Store,
+    format_: str = TEXT,
+    done_of: DoneOf = no_done,
+    zone: tzinfo = UTC,
+) -> str:
     """What fgraph show gives of the term of that name, the Task or work item or Feature of that id.
 
     The format is text or json, chosen first, before anything is read. Raises ShowFormatError
@@ -155,24 +163,25 @@ def show_any_item(item: str, store: Store, format_: str = TEXT, done_of: DoneOf 
     FeatureIdError for a Feature id below 1, ItemIdError for a text that is neither, the refusal
     of the record for an id it holds no item of, and TaskNotFoundError for a Task id it holds no
     Task of. ItemIdError says the term too. A completed work item in text ends with the block of
-    its steps of done, which `done_of` gives; a Feature, a Task and the rest show none.
+    its steps of done, which `done_of` gives; a Feature, a Task and the rest show none. The days
+    of the text are in the zone.
     """
     chosen = chosen_show_format(format_)
     if is_term_name(item):
         shown = term_shown(item, store)
-        return term_json(shown) if chosen == JSON else term_text(shown)
+        return term_json(shown) if chosen == JSON else term_text(shown, zone)
     spelled = id_spelled(item)
     if is_task_id(spelled):
-        return show_task_item(parse_task_id(spelled), store, chosen)
+        return show_task_item(parse_task_id(spelled), store, chosen, zone)
     match _shown_id(item):
         case FeatureId():
-            return show_feature_item(item, store, chosen)
+            return show_feature_item(item, store, chosen, zone)
         case WorkItemId() as work_item:
             detail = bucketed(store.find_work_item_detail(work_item), store)
             steps = done_of(detail) if detail.state == COMPLETED else None
             if chosen == JSON:
                 return work_item_json(detail, steps)
-            return show_text(detail) + ("" if steps is None else done_text(steps))
+            return show_text(detail, zone) + ("" if steps is None else done_text(steps))
         case _ as unreachable:
             assert_never(unreachable)
 

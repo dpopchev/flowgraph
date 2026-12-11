@@ -7,6 +7,7 @@ settled as B-0115#4 reads them. A pure core: it reads plain data and changes not
 import json
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
+from datetime import UTC, tzinfo
 
 from flowgraph.about.document import entry_part
 from flowgraph.about.rules import RuleTerm
@@ -14,7 +15,7 @@ from flowgraph.about.touched import bucket_of
 from flowgraph.across.knowledge_list import KnowledgeEntry, newest_first
 from flowgraph.across.term_reach import IS_A_EDGE, PART_OF_EDGE
 from flowgraph.brief.model import named_paths
-from flowgraph.knowledge import mark_text, utc_day
+from flowgraph.knowledge import mark_text, zoned_day
 from flowgraph.status.buckets import BACKLOG_BUCKET, IN_PROGRESS_BUCKET
 from flowgraph.term.model import Term
 from flowgraph.work_item import WorkItemRow
@@ -100,11 +101,14 @@ def term_rules(
     return TermRules(name, lines, above, term_items(name, governs, rows))
 
 
-def term_text(rules: TermRules) -> str:
-    """The rules as text: the lines, the terms above, the work items; one line for none."""
+def term_text(rules: TermRules, zone: tzinfo = UTC) -> str:
+    """The rules as text: the lines, the terms above, the work items; one line for none.
+
+    The day of a line is in the zone.
+    """
     if not rules.governed_by and not rules.items:
         return f"no live line of the record is about {rules.name}\n"
-    lines = "".join(_line_text(entry) for entry in rules.governed_by)
+    lines = "".join(_line_text(entry, zone) for entry in rules.governed_by)
     terms = "".join(
         f"  {each.name}  {each.meaning}  ({each.source} {each.relation} {each.name})\n"
         for each in rules.terms
@@ -119,11 +123,11 @@ def term_text(rules: TermRules) -> str:
     )
 
 
-def _line_text(entry: KnowledgeEntry) -> str:
+def _line_text(entry: KnowledgeEntry, zone: tzinfo) -> str:
     """A line with its kind, day, ref, text, mark and the files it governs, in one row."""
     governs = f"  (governs {', '.join(entry.governs)})" if entry.governs else ""
     return (
-        f"  {entry.kind}  {utc_day(entry.noted)}  {entry.ref or entry.item}  {entry.text}"
+        f"  {entry.kind}  {zoned_day(entry.noted, zone)}  {entry.ref or entry.item}  {entry.text}"
         f"{mark_text(entry.mark)}{governs}\n"
     )
 

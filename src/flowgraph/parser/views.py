@@ -69,6 +69,7 @@ def view_said(
                     args.live,
                     args.unreached,
                     args.mark,
+                    config.time.zone,
                 )
             )
         case "terms":
@@ -79,13 +80,25 @@ def view_said(
             if len(args.id) > 1:
                 if not args.through:
                     raise AboutThroughError(SEVERAL_THROUGH)
-                return Said(several_about(args.id, store, cwd, open_git, args.format))
+                return Said(
+                    several_about(args.id, store, cwd, open_git, args.format, config.time.zone)
+                )
             if args.through:
-                return Said(through_item(args.id[0], store, cwd, open_git, args.format))
-            return Said(about_item(args.id[0], store, cwd, open_git, record, args.format))
+                return Said(
+                    through_item(args.id[0], store, cwd, open_git, args.format, config.time.zone)
+                )
+            return Said(
+                about_item(args.id[0], store, cwd, open_git, record, args.format, config.time.zone)
+            )
         case "brief":
             return brief_output(
-                args.id, args.format, store, record, open_git, not_named=args.not_named
+                args.id,
+                args.format,
+                store,
+                record,
+                open_git,
+                not_named=args.not_named,
+                zone=config.time.zone,
             )
         case "goal":
             return Said(goal_output(args.id, args.hours, store, config.development))
@@ -94,7 +107,13 @@ def view_said(
             return path_scope(args.path, cwd, store, record, open_git, branches)
         case "context":
             return Said(
-                context_output(args.budget, store, tops_of(config.status), start_limit_of(config))
+                context_output(
+                    args.budget,
+                    store,
+                    tops_of(config.status),
+                    start_limit_of(config),
+                    config.time.zone,
+                )
             )
         case "shortfall":
             root = tree_root(record, open_git)
@@ -112,10 +131,10 @@ def view_said(
             )
         case "show":
             if "#" in args.id:
-                return Said(line_shown(args.id, store, args.format))
+                return Said(line_shown(args.id, store, args.format, config.time.zone))
             if not holds_task(args.id, store):
                 check_archived(args.id, config.archive, record)
             done = done_of(config, open_git, record, store.releases.find_install)
-            return Said(show_any_item(args.id, store, args.format, done))
+            return Said(show_any_item(args.id, store, args.format, done, config.time.zone))
         case _:
             return None

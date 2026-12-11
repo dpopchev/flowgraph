@@ -1,5 +1,6 @@
 """The brief of a work item, read from the record and from git: the shell of the brief."""
 
+from datetime import UTC, tzinfo
 from pathlib import Path
 
 from flowgraph.across.knowledge_list import collected, newest_first
@@ -104,6 +105,7 @@ def brief_output(
     open_git: OpenGit,
     *,
     not_named: bool = False,
+    zone: tzinfo = UTC,
 ) -> Said:
     """The brief of the work item of that id in that format, text or JSON.
 
@@ -112,7 +114,7 @@ def brief_output(
     same format, and the checkout of main's dirty files are said as the warning (B-0051). Raises
     BriefFormatError naming both formats when it is neither, the refusals of `brief_of` and, with
     not_named, NotNamedError of `not_named_of`: no started Task, or a record outside a git work
-    tree. Nothing is written.
+    tree. Nothing is written. The days of the text are in the zone.
     """
     chosen = chosen_brief_format(format_)
     brief = brief_of(item, store, record, open_git)
@@ -121,4 +123,4 @@ def brief_output(
             not_named_document(not_named_of(brief, record, open_git), chosen),
             dirty_checkout_document(dirty_checkout_of(brief, record, open_git)),
         )
-    return Said(brief_json(brief) if chosen == JSON else brief_text(brief))
+    return Said(brief_json(brief) if chosen == JSON else brief_text(brief, zone))

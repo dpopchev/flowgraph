@@ -70,6 +70,7 @@ from flowgraph.record.listing import (
     make_status_lists,
     make_watch_shows,
 )
+from flowgraph.record.time_zone import TimeZone, make_time_zone
 
 # The dotted names of the keys, offered here as the importers name them; defined in config_key.
 DELIVERY_BUMP = config_key.DELIVERY_BUMP
@@ -104,6 +105,7 @@ class Config:
     limits: Limits
     status: StatusLists
     watch: WatchShows
+    time: TimeZone
 
 
 # The configuration of the record in that directory; the defaults when it holds no config.toml.
@@ -185,6 +187,7 @@ def make_config(text: str) -> Config:
         limits=make_limits(held.limits),
         status=make_status_lists(held.status),
         watch=make_watch_shows(held.watch),
+        time=make_time_zone(held.time),
     )
 
 

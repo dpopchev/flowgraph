@@ -54,6 +54,7 @@ from flowgraph.record.listing import (
     buckets_text,
     listed_text,
 )
+from flowgraph.record.time_zone import TIME_ZONE
 
 # How a key that holds no value is listed: no value of the file.
 NONE = "none"
@@ -122,6 +123,7 @@ KEYS = (
     Key(STATUS_COMPLETED, Takes.COUNT, lambda config: listed_text(config.status.completed)),
     Key(STATUS_REMOVED, Takes.COUNT, lambda config: listed_text(config.status.removed)),
     Key(WATCH_BUCKETS, Takes.TEXT, lambda config: buckets_text(config.watch)),
+    Key(TIME_ZONE, Takes.TEXT, lambda config: config.time.name),
 )
 
 

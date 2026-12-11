@@ -7,6 +7,7 @@ runs on one record print the same bytes.
 
 import json
 from collections.abc import Iterable
+from datetime import UTC, tzinfo
 from typing import Any
 
 from flowgraph.across.knowledge_list import KnowledgeEntry, listed_knowledge, show_knowledge
@@ -57,19 +58,23 @@ def knowledge_output(
     live: bool = False,
     unreached: bool = False,
     mark: str | None = None,
+    zone: tzinfo = UTC,
 ) -> str:
     """The output of fgraph knowledge in the format asked for: the same lines in either format.
 
     Raises KnowledgeFormatError before the record is read when the format is neither, and the
     refusals of listed_knowledge; nothing is written. With unreached the entries are the live
-    standing lines of finished items that govern no file and are about no term.
+    standing lines of finished items that govern no file and are about no term. The days of the
+    text are in the zone.
     """
     chosen = chosen_knowledge_format(format_)
     if unreached:
         found = unreached_entries(
             listed_knowledge(kind, about, store, search, True, mark), pending_items(store)
         )
-        return knowledge_json(found) if chosen == JSON else unreached_text(found, kind, search)
+        return (
+            knowledge_json(found) if chosen == JSON else unreached_text(found, kind, search, zone)
+        )
     if chosen == JSON:
         return knowledge_json(listed_knowledge(kind, about, store, search, live, mark))
-    return show_knowledge(kind, about, store, search, live, mark)
+    return show_knowledge(kind, about, store, search, live, mark, zone)

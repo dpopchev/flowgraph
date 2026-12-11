@@ -5,13 +5,13 @@ Each runs on the store of a record, as the commands of a work item do (`flowgrap
 
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
-from datetime import datetime
+from datetime import UTC, datetime, tzinfo
 
 from flowgraph.across.knowledge_list import KnowledgeEntry, collected, newest_first
 from flowgraph.feature import feature_detail
 from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.id import id_spelled
-from flowgraph.knowledge import utc_day
+from flowgraph.knowledge import zoned_day
 from flowgraph.parent import parse_feature_id
 from flowgraph.record import Now
 from flowgraph.relation import Standing, closes_cycle
@@ -108,7 +108,7 @@ def term_shown(name: str, store: Store) -> TermShown:
     )
 
 
-def _head_text(shown: TermShown) -> str:
+def _head_text(shown: TermShown, zone: tzinfo = UTC) -> str:
     """The head of the text of a term: its meaning, its relations, its day added."""
     relations = [
         ("is a", ", ".join(shown.is_a)),
@@ -117,23 +117,24 @@ def _head_text(shown: TermShown) -> str:
         ("parts", ", ".join(shown.parts)),
     ]
     lines = "".join(f"  {label}  {named}\n" for label, named in relations if named)
-    added = utc_day(shown.added)
+    added = zoned_day(shown.added, zone)
     return f"{shown.name}\n  means  {shown.meaning}\n{lines}  added  {added}\n"
 
 
-def term_text(shown: TermShown) -> str:
+def term_text(shown: TermShown, zone: tzinfo = UTC) -> str:
     """The text of the term: its head, then the items and the knowledge lines about it.
 
-    The lines are the newest first, each with the id of its item. Nothing is listed for none.
+    The lines are the newest first, each with the id of its item; the days are in the zone.
+    Nothing is listed for none.
     """
     items = ", ".join(shown.items)
     heading = "  knowledge\n" if shown.knowledge else ""
-    return _head_text(shown) + "".join(
+    return _head_text(shown, zone) + "".join(
         [
             f"  items  {items}\n" if items else "",
             heading,
             *(
-                f"    {line.item}  {line.kind}  {utc_day(line.noted)}  {line.text}\n"
+                f"    {line.item}  {line.kind}  {zoned_day(line.noted, zone)}  {line.text}\n"
                 for line in shown.knowledge
             ),
         ]
@@ -188,18 +189,18 @@ def items_about(name: str, store: Store) -> list[str]:
     return [detail.id for detail in [*details, *features] if name in detail.about]
 
 
-def term_head(name: str, store: Store) -> str:
+def term_head(name: str, store: Store, zone: tzinfo = UTC) -> str:
     """The head of the text of the term of that name: its meaning, its relations, its day added.
 
     Raises TermNotFoundError when the record holds no such term.
     """
-    return _head_text(_head_of(name, store))
+    return _head_text(_head_of(name, store), zone)
 
 
-def show_term(name: str, store: Store) -> str:
+def show_term(name: str, store: Store, zone: tzinfo = UTC) -> str:
     """The text of the term of that name: its meaning and the day it was added.
 
     The items and the knowledge lines about it follow its relations, read from the record.
     Raises TermNotFoundError when the record holds no such term.
     """
-    return term_text(term_shown(name, store))
+    return term_text(term_shown(name, store), zone)

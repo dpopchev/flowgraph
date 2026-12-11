@@ -1,13 +1,18 @@
 """The text of the links fgraph about lists: pure, words what `about/links.py` holds (S-0156)."""
 
+from datetime import UTC, tzinfo
+
 from flowgraph.about.links import FileLinks, ItemLinks, TermLinks, Touching
 from flowgraph.across.knowledge_governed import governed_text
 from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.knowledge import KnowledgeRow, line_ref, line_text, superseded_text
 
 
-def item_text(links: ItemLinks) -> str:
-    """The id and the title, then each heading that holds a line, with its count."""
+def item_text(links: ItemLinks, zone: tzinfo = UTC) -> str:
+    """The id and the title, then each heading that holds a line, with its count.
+
+    The day of a line is in the zone.
+    """
     sections = [
         *(
             (heading, [f"{each.id}  {each.bucket}  {each.title}" for each in held])
@@ -17,7 +22,7 @@ def item_text(links: ItemLinks) -> str:
         (
             "knowledge",
             [
-                f"{line_text(links.id, place, row)}{superseded_text(row.superseded_by)}"
+                f"{line_text(links.id, place, row, zone)}{superseded_text(row.superseded_by)}"
                 for place, row in enumerate(links.knowledge, 1)
             ],
         ),
@@ -29,10 +34,15 @@ def item_text(links: ItemLinks) -> str:
     )
 
 
-def term_about_text(links: TermLinks) -> str:
-    """The items line and the knowledge lines of a term, each left out for none."""
+def term_about_text(links: TermLinks, zone: tzinfo = UTC) -> str:
+    """The items line and the knowledge lines of a term, each left out for none.
+
+    The day of a line is in the zone.
+    """
     items = [f"{each.id}{_via(each.via)}" for each in links.items]
-    knowledge = [f"    {_entry_text(line.entry)}{_via(line.via)}\n" for line in links.knowledge]
+    knowledge = [
+        f"    {_entry_text(line.entry, zone)}{_via(line.via)}\n" for line in links.knowledge
+    ]
     return (
         (f"  items  {', '.join(items)}\n" if items else "")
         + ("  knowledge\n" if knowledge else "")
@@ -50,10 +60,13 @@ def _carried(links: TermLinks) -> str:
     )
 
 
-def file_text(links: FileLinks) -> str:
-    """The lines that govern the file, then the items that touched it, or one line for none."""
+def file_text(links: FileLinks, zone: tzinfo = UTC) -> str:
+    """The lines that govern the file, then the items that touched it, or one line for none.
+
+    The day of a line is in the zone.
+    """
     lines = (
-        governed_text(links.governed_by)
+        governed_text(links.governed_by, zone)
         + "".join(_touching(each) for each in links.touched_by)
         + _carried_terms(links)
     )
@@ -69,7 +82,7 @@ def _carried_terms(links: FileLinks) -> str:
     )
 
 
-def _entry_text(entry: KnowledgeEntry) -> str:
+def _entry_text(entry: KnowledgeEntry, zone: tzinfo) -> str:
     """The line of an entry as line_text words it; a Spike decision, with no ref, lists its item."""
     row = KnowledgeRow(
         entry.kind,
@@ -82,8 +95,8 @@ def _entry_text(entry: KnowledgeEntry) -> str:
     )
     item, _, place = entry.ref.partition("#")
     if place:
-        return line_text(item, int(place), row)
-    return line_text(entry.item, 1, row).replace(line_ref(entry.item, 1), entry.item, 1)
+        return line_text(item, int(place), row, zone)
+    return line_text(entry.item, 1, row, zone).replace(line_ref(entry.item, 1), entry.item, 1)
 
 
 def _via(via: str) -> str:

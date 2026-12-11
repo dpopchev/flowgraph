@@ -101,12 +101,13 @@ def from_heading(out: str, heading: str, to: str | None = None) -> list[str]:
 class TestConfigShow:
     def test_config_show_lists_the_five_keys(self, tmp_path: Path) -> None:
         shown = after(tmp_path, [], None, ["config", "show"])
-        assert shown.out.splitlines()[-5:] == [
+        assert shown.out.splitlines()[-6:] == [
             "status.backlog = 1",
             'status.in-progress = "all"',
             "status.completed = 5",
             "status.removed = 5",
             'watch.buckets = "backlog, in-progress, completed, removed"',
+            "time.zone = none",
         ]
 
 

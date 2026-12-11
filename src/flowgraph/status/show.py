@@ -1,9 +1,10 @@
 """The text fgraph writes for one item whole: a work item with its Tasks, or a Feature."""
 
 from collections.abc import Iterable, Sequence
+from datetime import UTC, tzinfo
 
 from flowgraph.feature import CriterionRow, FeatureDetail, criteria_rows
-from flowgraph.knowledge import KnowledgeRow, line_text, superseded_text, utc_day
+from flowgraph.knowledge import KnowledgeRow, line_text, superseded_text, zoned_day
 from flowgraph.status.buckets import BUCKETS
 from flowgraph.status.field import field_line
 from flowgraph.status.show_task import task_rows
@@ -13,7 +14,7 @@ from flowgraph.work_item import ProgressRow
 from flowgraph.work_item.views import criterion_stated
 
 
-def _knowledge_lines(item: str, knowledge: Sequence[KnowledgeRow]) -> list[str]:
+def _knowledge_lines(item: str, knowledge: Sequence[KnowledgeRow], zone: tzinfo = UTC) -> list[str]:
     """The knowledge lines of the item under their heading, each with its kind, date, ref, text.
 
     A line lists its mark, when it has one, before its terms; a superseded line ends with the
@@ -26,13 +27,13 @@ def _knowledge_lines(item: str, knowledge: Sequence[KnowledgeRow]) -> list[str]:
     return [
         f"Knowledge ({len(knowledge)})\n",
         *(
-            f"  {line_text(item, place, line)}{superseded_text(line.superseded_by)}\n"
+            f"  {line_text(item, place, line, zone)}{superseded_text(line.superseded_by)}\n"
             for place, line in enumerate(knowledge, 1)
         ),
     ]
 
 
-def _progress_lines(progress: Sequence[ProgressRow]) -> list[str]:
+def _progress_lines(progress: Sequence[ProgressRow], zone: tzinfo = UTC) -> list[str]:
     """The progress lines of the work item itself under their heading, each with its date.
 
     The lines of a Task are listed under that Task; there is no heading without a line.
@@ -42,7 +43,7 @@ def _progress_lines(progress: Sequence[ProgressRow]) -> list[str]:
         return []
     return [
         f"Progress ({len(own)})\n",
-        *(f"  {utc_day(line.noted)}  {line.text}\n" for line in own),
+        *(f"  {zoned_day(line.noted, zone)}  {line.text}\n" for line in own),
     ]
 
 
@@ -63,14 +64,20 @@ def _criteria_lines(criteria: Sequence[CriterionRow]) -> list[str]:
     return lines
 
 
-def feature_text(detail: FeatureDetail, rows: Iterable[StoryRow | UpkeepRow], bucket: str) -> str:
+def feature_text(
+    detail: FeatureDetail,
+    rows: Iterable[StoryRow | UpkeepRow],
+    bucket: str,
+    zone: tzinfo = UTC,
+) -> str:
     """The Feature with its bucket, its criteria, then its work items with their buckets.
 
     The bucket of a Feature is read from its state and its work items, so it is given; a
     commit and a description are listed only when there is one. A blocked Feature is listed in
     its bucket as blocked, with its reason and what it waits on; a removed one with its reason.
     Its criteria are listed as met k of n once a work item names one, each with the work items
-    that realize it; met is a completed one, and a removed one is not counted.
+    that realize it; met is a completed one, and a removed one is not counted. The days of its
+    knowledge lines are in the zone.
     """
     listed = list(rows)
     committed = [f"  commit       {detail.commit}\n"] if detail.commit else []
@@ -92,10 +99,10 @@ def feature_text(detail: FeatureDetail, rows: Iterable[StoryRow | UpkeepRow], bu
     for row in listed:
         held_in = next(name for name, states in BUCKETS if row.state in states)
         lines.append(f"  {row.id}  {row.title}  {held_in}\n")
-    return "".join([*lines, *_knowledge_lines(detail.id, detail.knowledge)])
+    return "".join([*lines, *_knowledge_lines(detail.id, detail.knowledge, zone)])
 
 
-def show_text(detail: StoryDetail | UpkeepDetail) -> str:
+def show_text(detail: StoryDetail | UpkeepDetail, zone: tzinfo = UTC) -> str:
     """The work item with its bucket and its criterion, then its Tasks, one fact per line.
 
     The criterion is listed by the parts its kind states: a Given / When / Then, what is
@@ -117,7 +124,7 @@ def show_text(detail: StoryDetail | UpkeepDetail) -> str:
     knowledge lines under Progress (n), each with its day and its text, in the order noted;
     there is no heading without one.
     The terms the item is about are listed after its description, only when there are some, and
-    its complexity after them, only when it has one.
+    its complexity after them, only when it has one. Every day is in the zone.
     """
     bucket = next(name for name, states in BUCKETS if detail.state in states)
     under = [f"  parent       {detail.parent}\n"] if detail.parent else []
@@ -136,7 +143,7 @@ def show_text(detail: StoryDetail | UpkeepDetail) -> str:
     handed = [f"  agent        {detail.agent}\n"] if detail.agent else []
     committed = [f"  commit       {detail.commit}\n"] if detail.commit else []
     answer = detail.verified
-    day = None if answer is None else utc_day(answer.on)
+    day = None if answer is None else zoned_day(answer.on, zone)
     verified = [] if answer is None else [f"  verified     {answer.answer}  {day}  {answer.text}\n"]
     removed = [f"  reason       {detail.reason}\n"] if detail.reason else []
     waited = [f"  waiting on   {detail.waiting_on}\n"] if detail.waiting_on else []
@@ -181,8 +188,12 @@ def show_text(detail: StoryDetail | UpkeepDetail) -> str:
         lines.append(f"  {task.id}  {task.title}\n")
         lines.extend(
             field_line(label, value, width=17, indent=4)
-            for label, value in task_rows(task, detail.progress)
+            for label, value in task_rows(task, detail.progress, zone)
         )
     return "".join(
-        [*lines, *_knowledge_lines(detail.id, detail.knowledge), *_progress_lines(detail.progress)]
+        [
+            *lines,
+            *_knowledge_lines(detail.id, detail.knowledge, zone),
+            *_progress_lines(detail.progress, zone),
+        ]
     )

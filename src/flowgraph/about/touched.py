@@ -7,11 +7,12 @@ It reads plain data and changes nothing.
 import json
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
+from datetime import UTC, tzinfo
 
 from flowgraph.about.document import entry_part
 from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.brief.model import named_paths
-from flowgraph.knowledge import utc_day
+from flowgraph.knowledge import zoned_day
 from flowgraph.status import BUCKETS
 from flowgraph.work_item import IN_PROGRESS, WorkItemRow
 
@@ -56,16 +57,19 @@ def line_touched(
     return LineTouched(line, superseded_by, started)
 
 
-def touched_text(touched: LineTouched) -> str:
+def touched_text(touched: LineTouched, zone: tzinfo = UTC) -> str:
     """The line, then what supersedes it, the files it governs and the work items on them.
 
-    A heading with nothing under it is left out.
+    A heading with nothing under it is left out. The day of a line is in the zone.
     """
     line = touched.line
     parts: list[tuple[str, list[str]]] = [
         (
             "superseded by",
-            [f"{each.ref}  {utc_day(each.noted)}  {each.text}" for each in touched.superseded_by],
+            [
+                f"{each.ref}  {zoned_day(each.noted, zone)}  {each.text}"
+                for each in touched.superseded_by
+            ],
         ),
         ("governs", list(line.governs)),
         (

@@ -2,6 +2,7 @@
 
 from datetime import UTC, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pytest
 
@@ -136,3 +137,12 @@ def test_a_line_superseded_since_the_start_is_listed_right_after_governed_by() -
 
 def test_a_brief_with_no_line_superseded_prints_no_section() -> None:
     assert "Superseded" not in brief_text(BARE)
+
+
+def test_the_day_of_a_line_of_the_feature_is_in_the_zone_given() -> None:
+    late = datetime(2026, 1, 1, 23, 30, tzinfo=UTC)
+    feature = FeatureBrief(
+        "F-0001", "in-progress", "a feature", "", (KnowledgeRow("decision", late, "one gate"),)
+    )
+    shown = brief_text(Brief(DETAIL, None, None, feature, (), ()), ZoneInfo("Europe/Sofia"))
+    assert "decision  2026-01-02 EET  F-0001#1" in shown

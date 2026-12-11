@@ -1,5 +1,7 @@
 """The context of a session start, read from the record: the shell of the context."""
 
+from datetime import UTC, tzinfo
+
 from flowgraph.across.knowledge_list import KnowledgeEntry, knowledge_text, listed_knowledge
 from flowgraph.context.model import make_budget, session_text
 from flowgraph.context.sentence import first_sentence
@@ -35,19 +37,22 @@ def standing_line(entry: KnowledgeEntry) -> str:
     return f"{entry.ref}  {files}  {terms}  {first_sentence(entry.text)}\n"
 
 
-def context_output(budget: str, store: Store, tops: Tops, limit: StartLimit) -> str:
+def context_output(
+    budget: str, store: Store, tops: Tops, limit: StartLimit, zone: tzinfo = UTC
+) -> str:
     """The status, the term names, the standing lines and the open questions, under the budget.
 
     The term names are sorted by name, the project ones apart from the process ones; the standing
     lines and the open questions are newest first. Raises ContextBudgetError for a budget that is
-    no whole number of 1 or more, or under the status headers and the closing lines; a status
+    no whole number of 1 or more, or under the status headers and the closing lines; the day of
+    an open question is in the zone; a status
     longer than the budget is cut to its headers and the item lines that fit; nothing is written.
     """
     bound = make_budget(budget)
     live = listed_knowledge(None, None, store, None, True)
     opened = [entry for entry in live if entry.mark == "open"]
     standing = [entry for entry in live if entry.mark == "standing"]
-    questions = [cut_question(knowledge_text([entry], None, None)) for entry in opened]
+    questions = [cut_question(knowledge_text([entry], None, None, zone=zone)) for entry in opened]
     names = sorted(store.terms.find_term_names())
     project = [name for name in names if term_of(name) is TermOf.PROJECT]
     process = [name for name in names if term_of(name) is TermOf.PROCESS]

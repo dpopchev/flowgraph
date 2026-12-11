@@ -10,6 +10,7 @@ from flowgraph.record.archive import ArchiveTable
 from flowgraph.record.layers import Approver, Driver, Merge, Mode, TagAt
 from flowgraph.record.limits import LimitsTable
 from flowgraph.record.listing import StatusTable, WatchTable
+from flowgraph.record.time_zone import TimeTable
 
 
 class _Table(BaseModel):
@@ -74,3 +75,4 @@ class ConfigFile(_Table):
     limits: LimitsTable = LimitsTable()
     status: StatusTable = StatusTable()
     watch: WatchTable = WatchTable()
+    time: TimeTable = TimeTable()

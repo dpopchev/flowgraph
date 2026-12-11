@@ -6,13 +6,14 @@ written. A line that governs a folder governs every path under it (governs_path)
 """
 
 from collections.abc import Collection, Sequence
+from datetime import UTC, tzinfo
 from pathlib import Path
 
 from flowgraph.across.knowledge_list import KnowledgeEntry, collected, newest_first
 from flowgraph.across.knowledge_settled import settled
 from flowgraph.criterion import said
 from flowgraph.development.commit import OpenGit, WorkTree
-from flowgraph.knowledge import mark_text, utc_day
+from flowgraph.knowledge import mark_text, zoned_day
 from flowgraph.store.store import Store
 
 
@@ -74,15 +75,16 @@ def governing(
     return [entry for entry in newest_first(lines, None) if governed_by(entry, named)]
 
 
-def governed_text(entries: Sequence[KnowledgeEntry]) -> str:
+def governed_text(entries: Sequence[KnowledgeEntry], zone: tzinfo = UTC) -> str:
     """The lines under their heading, Governed by, each with its kind, day, ref and text, then mark.
 
-    A line with no ref, the decision of a Spike, lists its item. Empty for none.
+    A line with no ref, the decision of a Spike, lists its item; its day is in the zone. Empty for
+    none.
     """
     if not entries:
         return ""
     return "Governed by\n" + "".join(
-        f"  {entry.kind}  {utc_day(entry.noted)}  {entry.ref or entry.item}  {entry.text}"
+        f"  {entry.kind}  {zoned_day(entry.noted, zone)}  {entry.ref or entry.item}  {entry.text}"
         f"{mark_text(entry.mark)}\n"
         for entry in entries
     )

@@ -44,10 +44,16 @@ def held(repo: FakeGit) -> dict[str, dict[str, str]]:
 def test_the_file_holds_the_title_and_the_state_under_each_external_name(repo: FakeGit) -> None:
     run(PUSH, repo, FakeTracker())
     assert held(repo) == {
-        "AB#1": {"title": "A feature", "state": "Doing"},
-        "AB#2": {"title": "A bug", "state": "Removed"},
-        "AB#3": {"title": "A story", "state": "Doing"},
+        "AB#1": {"title": "A feature", "state": "Doing", "blocked": "no"},
+        "AB#2": {"title": "A bug", "state": "Removed", "blocked": "no"},
+        "AB#3": {"title": "A story", "state": "Doing", "blocked": "no"},
     }
+
+
+def test_a_blocked_item_is_kept_blocked(repo: FakeGit) -> None:
+    run(["block", "S-0001", "--reason", "a reason", "--waiting-on", "Ada"], repo, FakeTracker())
+    run(PUSH, repo, FakeTracker())
+    assert held(repo)["AB#3"]["blocked"] == "yes"
 
 
 def test_the_file_is_committed_in_the_push_commit(repo: FakeGit) -> None:

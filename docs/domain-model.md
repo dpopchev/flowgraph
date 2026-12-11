@@ -3223,8 +3223,9 @@ and its merge tool.
   so the push is never refused after its counterparts are created.
 - What `fgraph tracker push` last wrote of each counterpart is kept in
   `.fgraph/tracker-last.toml` (S-0284#1): a table per external name with the
-  title it was created with and the state of its last step, committed in the
-  push commit beside the files of the items that were named. It is no key of an
+  title it was created with, the state of its last step and `blocked`, `yes` or
+  `no`, whether its item was blocked then (S-0286), committed in the push
+  commit beside the files of the items that were named. It is no key of an
   item file, so no view of a work item changes; a counterpart created before
   the file has no title kept and is compared with the title of the record.
 - A drift is a change made in the tracker since the record last wrote a

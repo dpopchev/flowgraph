@@ -2152,8 +2152,9 @@ record.
 
 The push also keeps what it last wrote of each counterpart in
 `.fgraph/tracker-last.toml`, a table per external name holding the `title` the
-counterpart was created with and the `state` of its last step, committed in the
-same commit, also when a push fails midway. A second push changes no file and
+counterpart was created with, the `state` of its last step and `blocked`, `"yes"`
+or `"no"`, whether its item was blocked then, committed in the same commit, also
+when a push fails midway. A second push changes no file and
 makes no commit; a file that is no TOML is refused with exit 2 naming it.
 
 A started work item has its Tasks written in its worktree, so its name is

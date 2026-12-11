@@ -1,8 +1,8 @@
 """What fgraph tracker push last wrote of each counterpart, kept in .fgraph/tracker-last.toml.
 
-A table per external name holds the title the counterpart was created with and the state of its
-last step; the file is committed in the push commit, so a drift is told from a move of the record
-not yet pushed.
+A table per external name holds the title the counterpart was created with, the state of its
+last step and whether it was blocked then, yes or no; the file is committed in the push commit,
+so a drift is told from a move of the record not yet pushed.
 """
 
 import tomllib
@@ -15,7 +15,7 @@ from flowgraph.record.config import ConfigError
 # The file of the record, relative to it.
 LAST = "tracker-last.toml"
 
-# The fields kept of a counterpart, by its external name: title and state, as text.
+# The fields kept of a counterpart, by its external name: title, state, blocked, as text.
 Last = dict[str, dict[str, str]]
 
 
@@ -37,6 +37,11 @@ def read_last(record: Path) -> Last:
     ):
         raise ConfigError(f"{path} holds a table that is no title and state as text")
     return {name: dict(table) for name, table in held.items()}
+
+
+def flag(blocked: bool) -> str:
+    """The text a blocked flag is kept and listed as: yes or no."""
+    return "yes" if blocked else "no"
 
 
 def merged(before: Last, written: Last) -> Last:

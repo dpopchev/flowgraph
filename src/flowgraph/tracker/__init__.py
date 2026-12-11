@@ -12,7 +12,7 @@ from flowgraph.parent import parse_feature_id
 from flowgraph.record.tracker import Tracker
 from flowgraph.status import rows_by_id
 from flowgraph.store.store import Store
-from flowgraph.tracker.last import Last
+from flowgraph.tracker.last import Last, flag
 from flowgraph.tracker.plan import KINDS, PlanRow, plan_text
 from flowgraph.tracker.port import ExternalName, OpenTracker, TokenRefusedError, TrackerError
 from flowgraph.tracker.push import (
@@ -163,7 +163,8 @@ def push_written(
     try:
         for each_step in steps_of(None, named, tracker):
             port.step(each_step)
-            last.setdefault(each_step.name, {})["state"] = each_step.state
+            kept = {"state": each_step.state, "blocked": flag(each_step.blocked)}
+            last.setdefault(each_step.name, {}).update(kept)
     except TokenRefusedError as refused:
         return _pushed(created, last, token_refused(refused, tracker))
     except TrackerError as failure:

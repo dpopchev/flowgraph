@@ -19,3 +19,11 @@ description = "It changes src/flowgraph/work_item/file.py: read_named (near line
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_show_spike_verified_table.py && uv run pytest -q -p no:cacheprovider tests/work_item tests/status && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "With the verified table of a Story copied into the file of a completed Spike of yes or no, and into that of a completed Spike of options, fgraph show Q-0001 exits 2 and its last error line ends \"Q-0001.toml holds no Spike: a Spike holds no answer of a closing: fgraph verify takes none\"; tests/functional/test_show_spike_verified_table.py holds both cases"
 created = 2026-12-11 08:01:54+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The refusal of a verified table in the file of a completed Spike was reached only by read_work_item, never by the readers of fgraph show, status and about: read_work_item_detail of src/flowgraph/work_item/detail_file.py and read_work_item_rows of src/flowgraph/work_item/file.py take the table off the validated file and never call _verified of src/flowgraph/work_item/primitives.py, for a Spike of yes or no as for one of options, so the unit test of U-0099 passed while the CLI showed the table. Traced by drafter sonnet-b0149 on main at 14dae6e39, fgraph 0.50.0."
+noted = 2026-12-11 08:01:56+00:00
+about = [
+    "spike",
+]

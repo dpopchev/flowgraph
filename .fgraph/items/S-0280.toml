@@ -201,13 +201,14 @@ commit = "c8dabbac2"
 
 [[tasks]]
 id = "T-1559"
-state = "backlog"
+state = "started"
 title = "Skip in fgraph tracker push every item that already has an external name -> a second run sends no write, prints no line and changes no file"
 description = "It changes tests/tracker/test_push_again.py (new) and docs/reference.md (the push section). A guard: the skip is already made by T-1548 and T-1549, so the test holds it. Re-added in place of T-1550 on the word of the developer of 2026-12-11 (guard); its work is at 021b0f299."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_again.py"
 guard = true
 expected_output = "a second run against a recording fake makes zero calls, prints nothing, exits 0 and changes no file nor commit; a work item added after the first run is created under the existing name of its Feature; the push section of the reference says so"
 created = 2026-12-11 16:54:01+00:00
+started = 2026-12-11 16:54:13+00:00
 
 [[knowledge]]
 kind = "decision"

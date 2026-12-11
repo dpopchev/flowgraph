@@ -1,5 +1,5 @@
 id = "Q-0012"
-state = "backlog"
+state = "started"
 title = "Settle whether rule is a term of the record, as one text of a Then stated in rules"
 description = "Proposed by lane opus-s0251 in the terms line of its hand-back of 2026-12-10, kept as an open finding on S-0251. The word rule is also used in the record for a standing line that rules a file (\"a decision that rules a file\") and in the docs for rules of fgraph; the Spike says whether the two meanings collide and, if yes, what the term is named."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-10 19:38:28+00:00
+started = 2026-12-11 06:54:13+00:00
+agent = "haiku-q0012"
 filed_during = "S-0251"
 
 [criterion]

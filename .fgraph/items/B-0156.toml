@@ -31,9 +31,10 @@ commit = "b127f3783024734eca61f819514f59ecad4bbf53"
 
 [[tasks]]
 id = "T-1530"
-state = "backlog"
+state = "started"
 title = "Document the guard part of amend -> docs/reference.md names amend --guard of a Task in Backlog"
 description = "It changes docs/reference.md alone. From the draft of haiku-b0156: the check exited 1 at the parent."
 check = "grep -q 'amend T-0001 --guard' docs/reference.md"
 expected_output = "the paragraph of docs/reference.md on fgraph add task --guard (near line 1076) also says that fgraph amend T-0001 --guard makes the check of a Task in Backlog a guard"
 created = 2026-12-11 12:55:21+00:00
+started = 2026-12-11 12:56:43+00:00

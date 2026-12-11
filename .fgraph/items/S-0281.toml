@@ -52,12 +52,13 @@ commit = "f23f3dd3a3f835227133756a11487c2955c06fcc"
 
 [[tasks]]
 id = "T-1562"
-state = "backlog"
+state = "started"
 title = "Add the step to the tracker port and to the Azure DevOps adapter -> a step reads the counterpart and writes only the fields that differ"
 description = "It changes src/flowgraph/tracker/port.py, src/flowgraph/tracker/azure_step.py (new), src/flowgraph/tracker/azure.py (_read, _items and _number made public, no net growth), src/flowgraph/tracker/azure_send.py (open_azure returns a Port; a GET carries no body), src/flowgraph/tracker/__init__.py (open_tracker(...).create), tests/tracker/pushed.py (the fake's open returns Port(self.create, self.step); step keeps the state and tags per name and records a write only when they differ), tests/tracker/test_azure_step.py (new, a faked send) and tests/tracker/test_azure_integration.py (a skipped case: a step on the counterpart it creates, deleted after). From the draft of sonnet-s0281: the check exited 4 on main; a Port with the fake unchanged failed 17 and errored 5 in tests/tracker, fixed by the change of tests/tracker/pushed.py."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_step.py"
 expected_output = "Port(create, step) and Step(name, state, kind_tag, blocked_tag, blocked) in src/flowgraph/tracker/port.py; stepped_by(send, access) of src/flowgraph/tracker/azure_step.py makes a GET, then a PATCH of System.State and/or System.Tags only when they differ, tags compared as a set split on ; and only the kind tag and the blocked tag managed; 401, 203 or an answer that is no JSON raises TokenRefusedError, any other failure TrackerError, no message holding the token; open_azure returns a Port; a GET carries no body"
 created = 2026-12-11 17:27:31+00:00
+started = 2026-12-11 17:29:19+00:00
 
 [[tasks]]
 id = "T-1563"

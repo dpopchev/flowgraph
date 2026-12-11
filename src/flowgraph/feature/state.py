@@ -16,6 +16,7 @@ from flowgraph.knowledge import KnowledgeLine
 from flowgraph.parent import FeatureId, feature_id_text
 from flowgraph.task import StateName
 from flowgraph.work_item import RemovedAlreadyError
+from flowgraph.work_item.external_name import ExternalName
 
 # The states of a Feature as the record writes them; a file without the line reads as in Backlog.
 IN_BACKLOG: Final = StateName.BACKLOG
@@ -36,7 +37,7 @@ class Feature:
     created: datetime
     knowledge: tuple[KnowledgeLine, ...] = ()
     about: tuple[str, ...] = ()
-    external_name: str | None = None
+    external_name: ExternalName | None = None
 
 
 @dataclass(frozen=True)
@@ -51,7 +52,7 @@ class StartedFeature:
     started: datetime
     knowledge: tuple[KnowledgeLine, ...] = ()
     about: tuple[str, ...] = ()
-    external_name: str | None = None
+    external_name: ExternalName | None = None
 
 
 @dataclass(frozen=True)
@@ -69,7 +70,7 @@ class BlockedFeature:
     waiting_on: str
     knowledge: tuple[KnowledgeLine, ...] = ()
     about: tuple[str, ...] = ()
-    external_name: str | None = None
+    external_name: ExternalName | None = None
 
 
 @dataclass(frozen=True)
@@ -86,7 +87,7 @@ class CompletedFeature:
     commit: Evidence
     knowledge: tuple[KnowledgeLine, ...] = ()
     about: tuple[str, ...] = ()
-    external_name: str | None = None
+    external_name: ExternalName | None = None
 
 
 @dataclass(frozen=True)
@@ -102,7 +103,7 @@ class RemovedFeature:
     reason: str
     knowledge: tuple[KnowledgeLine, ...] = ()
     about: tuple[str, ...] = ()
-    external_name: str | None = None
+    external_name: ExternalName | None = None
 
 
 # A Feature in any of its states, as the record keeps it.
@@ -119,7 +120,7 @@ class FeatureParts(TypedDict):
     created: datetime
     knowledge: tuple[KnowledgeLine, ...]
     about: tuple[str, ...]
-    external_name: str | None
+    external_name: ExternalName | None
 
 
 def parts_of(feature: FeatureState) -> FeatureParts:
@@ -177,7 +178,7 @@ def noted_feature[F: FeatureState](feature: F, line: KnowledgeLine) -> F:
     return replace(feature, knowledge=(*feature.knowledge, line))
 
 
-def named_feature[F: FeatureState](feature: F, name: str) -> F:
+def named_feature[F: FeatureState](feature: F, name: ExternalName) -> F:
     """The Feature, in whatever state, holding the name the tracker gave its counterpart."""
     return replace(feature, external_name=name)
 

@@ -38,6 +38,7 @@ from flowgraph.task import (
     TaskNotFoundError,
 )
 from flowgraph.work_item.agent import AgentError
+from flowgraph.work_item.external_name import held_external_name_or_none
 from flowgraph.work_item.held_file import (
     HELD_ITEM,
     BlockedItemFile,
@@ -182,7 +183,7 @@ def read_work_item_rows(
             amends=held.amends,
             verified=_answer_held(held),
             about=held.about,
-            external_name=held.external_name,
+            external_name=held_external_name_or_none(held.external_name),
         )
         for held in files_of(record, kind, parse)
     ]

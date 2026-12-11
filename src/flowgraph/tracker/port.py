@@ -8,7 +8,6 @@ gives a fake that keeps to the behaviour each alias lists.
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from flowgraph.item.external import ExternalName
 from flowgraph.record.config_file import TrackerName
 from flowgraph.tracker.port_pull import (
     Abandoned,
@@ -24,6 +23,7 @@ from flowgraph.tracker.port_pull import (
 )
 from flowgraph.tracker.port_team import ReadTeam, TeamDefaults
 from flowgraph.tracker.port_text import Text, WriteText
+from flowgraph.work_item.external_name import ExternalName
 
 __all__ = [
     "Abandoned",

@@ -30,6 +30,7 @@ from flowgraph.work_item.errors import RemovedAlreadyError as RemovedAlreadyErro
 from flowgraph.work_item.errors import WorkItemFileError as WorkItemFileError
 from flowgraph.work_item.errors import WorkItemMismatchError as WorkItemMismatchError
 from flowgraph.work_item.errors import WorkItemNotFoundError as WorkItemNotFoundError
+from flowgraph.work_item.external_name import ExternalName
 from flowgraph.work_item.id import NO_SUCCESSOR, Successor, WorkItemId
 from flowgraph.work_item.progress import ProgressLine
 from flowgraph.work_item.verification import NO_VERIFICATION, Closing
@@ -55,7 +56,7 @@ class WorkItem:
     relations: Relations[WorkItemId] = NO_RELATIONS
     about: tuple[str, ...] = ()
     progress: tuple[ProgressLine, ...] = ()
-    external_name: str | None = field(default=None, kw_only=True)
+    external_name: ExternalName | None = field(default=None, kw_only=True)
 
 
 @dataclass(frozen=True)
@@ -77,7 +78,7 @@ class StartedWorkItem:
     relations: Relations[WorkItemId] = NO_RELATIONS
     about: tuple[str, ...] = ()
     progress: tuple[ProgressLine, ...] = ()
-    external_name: str | None = field(default=None, kw_only=True)
+    external_name: ExternalName | None = field(default=None, kw_only=True)
 
 
 @dataclass(frozen=True)
@@ -102,7 +103,7 @@ class BlockedWorkItem:
     relations: Relations[WorkItemId] = NO_RELATIONS
     about: tuple[str, ...] = ()
     progress: tuple[ProgressLine, ...] = ()
-    external_name: str | None = field(default=None, kw_only=True)
+    external_name: ExternalName | None = field(default=None, kw_only=True)
 
 
 @dataclass(frozen=True)
@@ -130,7 +131,7 @@ class CompletedWorkItem:
     about: tuple[str, ...] = ()
     verified: Closing = NO_VERIFICATION
     progress: tuple[ProgressLine, ...] = ()
-    external_name: str | None = field(default=None, kw_only=True)
+    external_name: ExternalName | None = field(default=None, kw_only=True)
 
 
 @dataclass(frozen=True)
@@ -157,7 +158,7 @@ class RemovedWorkItem:
     superseded_by: Successor = NO_SUCCESSOR
     about: tuple[str, ...] = ()
     progress: tuple[ProgressLine, ...] = ()
-    external_name: str | None = field(default=None, kw_only=True)
+    external_name: ExternalName | None = field(default=None, kw_only=True)
 
 
 # A work item that still takes Tasks: in Backlog, started or blocked.

@@ -29,6 +29,7 @@ from flowgraph.tracker.step import steps_of
 from flowgraph.tracker.team import resolved
 from flowgraph.tracker.token import read_token
 from flowgraph.work_item.external import named_work_item
+from flowgraph.work_item.external_name import held_external_name
 
 # The message of the commit of the names a push keeps.
 MESSAGE = "chore: keep the external names of the counterparts pushed"
@@ -48,9 +49,13 @@ def plan_output(store: Store, tracker: Tracker) -> str:
     return plan_text(rows, tracker)
 
 
-def _external_names(store: Store) -> dict[str, str]:
+def _external_names(store: Store) -> dict[str, ExternalName]:
     """The external name of every Feature and work item that has one, under its id."""
-    names = {row.id: row.external_name for row in rows_by_id(store).values() if row.external_name}
+    names = {
+        row.id: held_external_name(row.external_name)
+        for row in rows_by_id(store).values()
+        if row.external_name
+    }
     for text in store.features.find_feature_ids():
         held = store.features.load_feature(parse_feature_id(text)).external_name
         if held is not None:

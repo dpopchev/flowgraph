@@ -51,6 +51,7 @@ from flowgraph.held.file_refusal import file_refusal
 from flowgraph.parent import FeatureId, FeatureIdError, feature_id_text, parse_feature_id
 from flowgraph.record import ITEMS
 from flowgraph.record.parse_memo import Parse
+from flowgraph.work_item.external_name import held_external_name_or_none
 
 
 class FeatureNotFoundError(Exception):
@@ -95,7 +96,10 @@ def _read_file(path: Path, parse: Parse) -> FeatureState:
         built = _built(held, commit)
         lines = tuple(knowledge_held(line) for line in held.knowledge)
         return replace(
-            built, knowledge=lines, about=tuple(held.about), external_name=held.external_name
+            built,
+            knowledge=lines,
+            about=tuple(held.about),
+            external_name=held_external_name_or_none(held.external_name),
         )
     except (EmptyPartError, NoCriterionError, FeatureIdError) as error:
         raise FeatureFileError(f"{path} holds no Feature: {error}") from error

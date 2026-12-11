@@ -10,6 +10,7 @@ from flowgraph.held import task_row
 from flowgraph.held.criterion_file import AnyCriterionFile, CasesFile
 from flowgraph.knowledge import KnowledgeRow
 from flowgraph.record.parse_memo import Parse
+from flowgraph.work_item.external_name import held_external_name_or_none
 from flowgraph.work_item.file import files_of, held_path, read_named
 from flowgraph.work_item.held_file import (
     agent_held,
@@ -74,7 +75,7 @@ def read_work_item_detail(
         amends=held.amends,
         verified=None if answer is None else VerifiedRow(answer.answer, answer.text, answer.on),
         progress=[ProgressRow(line.noted, line.text, line.task) for line in held.progress],
-        external_name=held.external_name,
+        external_name=held_external_name_or_none(held.external_name),
         **held.criterion.model_dump(exclude={"cases"}),
         cases=_case_rows(held.criterion),
     )

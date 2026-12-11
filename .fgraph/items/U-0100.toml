@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "S-0260"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-u0100 (spawned under the name haiku-u0100 by mistake) on main at 0a179205a in a throwaway record: fgraph verify B-0001 --no \"it fails\" of a Bug added with --test tests/x.py::test_y and completed at a commit exit 0, printed \"added B-0002 amending B-0001\"; fgraph show B-0002 lists test tests/x.py::test_y and seen on 090f9d13, the completion commit; grep -n \"files a Bug with the same test\" docs/domain-model.md printed line 926. The wording beside docs/reference.md was not compared by the runner. Class CONFIRMS."
+on = 2026-12-11 07:46:40+00:00
+
 [criterion]
 given = "A record holding a completed Bug added with --test tests/x.py::test_y"
 when = "fgraph verify B-0001 --no TEXT is run, then fgraph show of the Bug it files, and the paragraph of docs/domain-model.md on the no at verify is read"

@@ -2242,6 +2242,44 @@ then so does the first of `tracker.organization`, `tracker.project`,
 the key and the path. A token the tracker refuses exits 2 naming the key and
 the path too; no item file changes and no commit is made. It takes the lock of the record; the plan does not.
 
+`fgraph tracker pull` resolves each title and description edited in the
+tracker, the drifts `fgraph tracker drift` lists of those two fields, by
+`tracker.resolution-text`: `ask` by default, `tracker` or `record`. It reads
+the counterparts before any write, then prints one tab-separated line per item
+taken or put back -- the id, the external name, `taken` or `put back`, and the
+fields -- then the line of `fgraph tracker drift` of each drift asked, or
+`the record and the tracker are in step` with none:
+
+```sh
+fgraph config set tracker.resolution-text tracker
+fgraph tracker pull
+# S-0001	AB#3	taken	title, description
+# S-0002	AB#4	taken	title
+```
+
+Under `tracker` the item takes the title and the description of its
+counterpart and keeps its id and its bucket; a description is taken as plain
+text, `br`, `/p` and `/div` read as line ends. An item in Backlog is amended as
+`fgraph amend` does; a started one with a deviation naming the counterpart,
+who changed it there and when, in the zone of `time.zone`; a started work item
+whose Tasks are written in its worktree is amended there, one commit of its
+branch, as the push writes its external name. A completed or removed item keeps
+its text, and its drift is listed as asked. Under `record` each counterpart is
+put back to the title and the description of its item, one write of the two
+fields. Under either, `.fgraph/tracker-last.toml` keeps the `title` and the
+`description` last written, in one commit with the item files, kept also when a
+put back fails midway; that failure then exits 2 naming the counterparts put
+back. Under `ask` nothing is written, the drifts are listed, and `fgraph tracker
+push`, which writes no title or description of a counterpart once created,
+leaves them alone until they are answered. A state drift and a new item are
+left to `fgraph tracker drift`.
+
+It runs on `main` alone and takes the lock of the record. A key it needs unset,
+a token refused or a tracker not reached exits 2, with no item file changed.
+`tracker.resolution-text` is the developer's to set: the tool `config_set` of
+`fgraph mcp` refuses it, since under `record` fgraph overwrites a text other
+people wrote in the team's tracker.
+
 `development.mode` is where a work item is developed: `branch`, the default, or
 `trunk`, for a repository whose work tree is the live artifact. On the trunk a
 start is committed on `main` and makes no branch and no worktree, one work item

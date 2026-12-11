@@ -31,9 +31,9 @@ def takes_lock(args: argparse.Namespace) -> bool:
     """Whether the command the arguments name writes, so takes the lock of its record.
 
     False for no command, for a command of READS and for config show; true for every other,
-    and for tracker push, the one action of a command of READS that writes.
+    and for tracker push and pull, the actions of a command of READS that write.
     """
-    if args.command == "tracker" and getattr(args, "action", None) == "push":
+    if args.command == "tracker" and getattr(args, "action", None) in ("push", "pull"):
         return True
     if args.command is None or args.command in READS:
         return False

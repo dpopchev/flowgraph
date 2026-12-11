@@ -3234,6 +3234,18 @@ and its merge tool.
   the area that no item names and that carries the tag `tracker.tag-new` names
   (by default `fgraph`, matched whole) as new, and writes nothing; a person
   opts an item in by tagging it (B-0164#2).
+- A drift of a title or a description is resolved by `fgraph tracker pull`
+  under the resolution `tracker.resolution-text` names (S-0285#1): `tracker`,
+  the item takes the text of its counterpart, a started one with a deviation, a
+  started work item in the file its worktree holds as the push writes its name
+  (B-0162#3), a completed or removed one asked; `record`, the counterpart is
+  put back through the `write_text` of the port; `ask`, the default, nothing is
+  written and the drift is listed, and the push, which writes no text of a
+  counterpart once created, leaves it alone. The resolution is a `StrEnum`,
+  `Resolution`, beside the tracker table, and a key the tool `config_set`
+  refuses. After a pull under `tracker` or `record`, `.fgraph/tracker-last.toml`
+  holds the `description` last written of each counterpart beside its title,
+  committed with the item files, and a description equal to it is no drift.
 - A completed item is kept as `state = "completed"` with its `started` and
   `completed` times and its `commit` sha. A started Story's file may hold
   completed and removed Tasks; a completed Story's file holds only completed

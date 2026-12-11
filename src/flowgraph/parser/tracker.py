@@ -1,4 +1,4 @@
-"""The parser of tracker: the actions that plan the record, push it and tell its drift."""
+"""The parser of tracker: the actions that plan the record, push it, tell its drift and pull it."""
 
 import argparse
 
@@ -10,7 +10,7 @@ def tracker_command(
 ) -> tuple[argparse.ArgumentParser, dict[str, argparse.ArgumentParser]]:
     """The parser of tracker, and of each action it takes under its name."""
     tracker = new_command(
-        commands, "tracker", "plan and push the counterparts of the record in its tracker"
+        commands, "tracker", "plan, push and pull the counterparts of the record in its tracker"
     )
     actions = tracker.add_subparsers(dest="action", metavar="ACTION", required=True)
     plan = new_command(
@@ -33,4 +33,12 @@ def tracker_command(
         "external name, the field, its value in the record and in the tracker, who changed it "
         "and when, and each counterpart no item names as new; nothing is written",
     )
-    return tracker, {"plan": plan, "push": push, "drift": drift}
+    pull = new_command(
+        actions,
+        "pull",
+        "resolve each title and description edited in the tracker since the last push by "
+        "tracker.resolution-text: under tracker the item takes them, under record the "
+        "counterpart is put back, under ask the drift is listed and nothing is written; print "
+        "one line per item taken or put back, then each drift asked",
+    )
+    return tracker, {"plan": plan, "push": push, "drift": drift, "pull": pull}

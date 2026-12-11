@@ -35,3 +35,8 @@ def test_a_command_that_writes_takes_the_lock(command: str) -> None:
 @pytest.mark.parametrize("action", ["set", "unset"])
 def test_config_that_sets_a_key_takes_the_lock(action: str) -> None:
     assert takes_lock(argparse.Namespace(command="config", action=action)) is True
+
+
+@pytest.mark.parametrize("action", ["push", "pull"])
+def test_a_tracker_action_that_writes_takes_the_lock(action: str) -> None:
+    assert takes_lock(argparse.Namespace(command="tracker", action=action)) is True

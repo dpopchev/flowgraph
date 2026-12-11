@@ -11,7 +11,8 @@ from flowgraph.tracker.azure import (
     created_by,
     request_json,
 )
-from flowgraph.tracker.port import CreateCounterpart, TrackerAccess, TrackerError
+from flowgraph.tracker.azure_step import stepped_by
+from flowgraph.tracker.port import Port, TrackerAccess, TrackerError
 
 # The seconds a call waits for its answer.
 TIMEOUT = 60
@@ -27,7 +28,10 @@ def sender(token: str) -> Send:
 
     def send(request: AzureRequest) -> Answer:
         http = urllib.request.Request(
-            request.url, data=request_json(request), method=request.method, headers=headers
+            request.url,
+            data=request_json(request) if request.body else None,
+            method=request.method,
+            headers=headers,
         )
         try:
             with urllib.request.urlopen(http, timeout=TIMEOUT) as response:
@@ -40,6 +44,7 @@ def sender(token: str) -> Send:
     return send
 
 
-def open_azure(access: TrackerAccess) -> CreateCounterpart:
-    """Adapter: the creation of counterparts in the project of Azure DevOps the access names."""
-    return created_by(sender(access.token), access)
+def open_azure(access: TrackerAccess) -> Port:
+    """Adapter: the port to the project of Azure DevOps the access names."""
+    send = sender(access.token)
+    return Port(created_by(send, access), stepped_by(send, access))

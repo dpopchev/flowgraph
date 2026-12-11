@@ -115,7 +115,7 @@ def push_written(store: Store, tracker: Tracker, open_tracker: OpenTracker) -> P
     """
     rows = push_rows(store)
     creating = to_create(rows, tracker)
-    create = open_tracker(tracker_access(tracker, read_token))
+    create = open_tracker(tracker_access(tracker, read_token)).create
     names = names_held(rows)
     created: dict[str, ExternalName] = {}
     for each in creating:

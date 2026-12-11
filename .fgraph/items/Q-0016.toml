@@ -15,3 +15,12 @@ filed_during = "S-0282"
 
 [criterion]
 hypothesis = "Does fgraph land under development.merge pull-request with no tracker set, run again after the host merged the pull request, refuse through check_holds_main of src/flowgraph/development/land_behind.py when main also took a commit outside .fgraph after the branch was cut?"
+
+[[tasks]]
+id = "T-1579"
+state = "backlog"
+title = "Note the proposed answer of Q-0016 with the run that shows it -> a progress note starting with Proposed answer"
+check = "bash -c 'fgraph show Q-0016 --format json | jq -e \".progress[] | select(.text | startswith(\\\"Proposed answer: \\\"))\"'"
+guard = true
+expected_output = "a progress note on Q-0016 starting \"Proposed answer: \" with the decision and what the run printed"
+created = 2026-12-11 18:21:40+00:00

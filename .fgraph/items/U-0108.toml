@@ -16,3 +16,12 @@ filed_during = "S-0280"
 given = "TrackerError of src/flowgraph/tracker/port.py subclassing ConfigError so a tracker refusal exits 2, since REFUSED of src/flowgraph/parser/refusals.py does not list it"
 when = "fgraph tracker push against a tracker that refuses"
 then = "it exits 2 with the same lines as before, TrackerError and TokenMissingError are listed in REFUSED, and neither is a kind of ConfigError"
+
+[[tasks]]
+id = "T-1616"
+state = "backlog"
+title = "Move the tracker refusals out of ConfigError into REFUSED of the parser -> TrackerError and TokenMissingError are listed in REFUSED, none a kind of ConfigError, and a move's tracker failure still warns"
+description = "It changes src/flowgraph/tracker/port.py, src/flowgraph/tracker/said.py (the import and the except of followed), src/flowgraph/parser/refusals.py and tests/parser/test_tracker_refusals.py (new: REFUSED holds TrackerError and TokenMissingError; TokenRefusedError and PolicyRefusedError are kinds of REFUSED; none of the four is a ConfigError). From the draft of haiku-u0108 at 5449bd131: the check exited 4 on main, 1 with the new test alone (6 failed); full suite under the sample 9387 passed; without the said.py change three move tests fail."
+check = "uv run pytest -q -p no:cacheprovider tests/parser/test_tracker_refusals.py tests/tracker/test_move_step.py tests/tracker/test_move_steps.py"
+expected_output = "TrackerError subclasses Exception, not ConfigError; src/flowgraph/tracker/port.py drops its ConfigError import; REFUSED of src/flowgraph/parser/refusals.py lists TrackerError and TokenMissingError; followed() of src/flowgraph/tracker/said.py catches ConfigError and TrackerError, so a move whose tracker fails still exits 0 with one [WARN]; every tracker refusal still exits 2 with the same lines"
+created = 2026-12-11 22:13:59+00:00

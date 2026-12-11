@@ -30,6 +30,7 @@ pytestmark = pytest.mark.edge
         ("iteration", "an iteration path"),
         ("organization", "an organization name"),
         ("project", "a project name"),
+        ("team", "a team name"),
         ("token-file", "a path"),
     ],
 )

@@ -54,3 +54,13 @@ mark = "open"
 about = [
     "mcp-server",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "T-1517 and T-1518 are to be removed once B-0152 starts, before its lane is spawned: T-1516 is amended into the one Task of the stacked draft of sonnet-b0150, which fits the compact tools array under its ceiling of 18697 by cutting three descriptions, and T-1518 raised that ceiling to about 19047. fgraph remove refuses a Task while its work item is in Backlog. On the word of the developer of 2026-12-11 (replace), noted by the coordinator."
+noted = 2026-12-11 12:12:17+00:00
+mark = "open"
+about = [
+    "task",
+    "mcp-server",
+]

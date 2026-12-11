@@ -23,6 +23,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/functional/test_release_plan
 expected_output = "fgraph release with no flag prints \"next vX.Y.Z (minor: B-0001, B-0002 are Bugs); tag with --yes, --patch, --minor or --version\" and exits 0 with no tag, no delivery.bump run, no install and no push; --yes tags the computed version, --patch or --minor that bump, --version keeps its meaning; the four flags exclude each other; the refusals (nothing completed, unverified, tag exists) still exit 2"
 created = 2026-12-11 21:34:53+00:00
 
+[[tasks]]
+id = "T-1600"
+state = "backlog"
+title = "Add yes, patch and minor to the tool release of fgraph mcp -> the tool takes what the command takes"
+description = "It changes src/flowgraph/mcp/record.py, tests/mcp/record/test_record_tools.py (test_a_release_of_a_bump_gives_the_flag, one per flag), tests/functional/test_mcp_record.py (test_release_answers_the_tag_and_the_commit_it_tags and test_a_refused_release_holds_its_one_line take yes; a flagged case of the CLI against tool pair) and tests/mcp/tools/test_listed_size.py (CEILING from 19122 to the size measured, with its comment line). From the draft of sonnet-b0160: the check exited 5 on main (no test selected)."
+check = "uv run pytest -q -p no:cacheprovider tests/mcp/record/test_record_tools.py -k a_release_of_a_bump"
+expected_output = "ReleaseArguments holds yes, patch and minor (bool, default false); the tool runs release --yes, --patch or --minor; the compact tools array stays within CEILING raised to what it measures, under B-0154#2"
+created = 2026-12-11 21:34:54+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The form of the choice of bump is open, for the developer when B-0160 is ordered: (a) fgraph release prints the computed version and stops, and a second call with --patch, --minor or --yes tags it; (b) --patch and --minor taken up front, no flag keeping today's computation; (c) a field on a Bug saying whether it changed a behavior, a Bug raising a minor only when it did. Also open: whether a Bug raises a minor at all in a repository of text. The proposed term bump (which part of the version a release raises) waits on a Spike or the developer's word. From the inbox note of the myclaude session, 2026-12-11."

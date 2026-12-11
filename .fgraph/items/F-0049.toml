@@ -112,3 +112,14 @@ about = [
 supersedes = [
     "F-0049#7",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "No filed item lets fgraph amend or the tool add_spike of fgraph mcp state a Spike as options: S-0259's description named both as leaves, and its breakdown drafts only amend --hypothesis turning a Spike of options back into a question; no criterion of F-0049 names them. To be settled at the close of F-0049, by filing an item or keeping it. Also the meaning of the term spike (completed when the decision and the yes or no are written) is out of date once S-0274 lands, and skills/fgraph/SKILL.md of ~/.claude says --answer yes|no. From the draft of opus-s0259 of 2026-12-10, noted by the coordinator."
+noted = 2026-12-11 04:42:21+00:00
+mark = "open"
+about = [
+    "spike",
+    "option",
+    "mcp-server",
+]

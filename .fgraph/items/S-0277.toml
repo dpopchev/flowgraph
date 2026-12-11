@@ -55,12 +55,13 @@ commit = "1bdbb362ab3fbbb2c8564ef2e75e832318a1a3b8"
 
 [[tasks]]
 id = "T-1496"
-state = "backlog"
+state = "started"
 title = "Add zoned_day and print the days of show in the zone of the configuration -> show says 2026-01-02 EET under time.zone = Europe/Sofia"
 description = "Every renderer gains zone: tzinfo = UTC as its last parameter, so the output with the key unset stays byte for byte. Red first: tests/knowledge/test_knowledge_zoned_day.py (new; one assert each: UTC gives 2026-01-01 UTC, Europe/Sofia winter gives 2026-01-02 EET, summer gives 2026-07-02 EEST, 23:30 at -02:00 in UTC gives the next day) seen failing on a stub, then remove marks (2)(3)(4) and see them fail under the stub. Files changed (find each site by grep -n utc_day on the file, never by line number): src/flowgraph/knowledge/day.py, src/flowgraph/knowledge/__init__.py, src/flowgraph/knowledge/line_text.py (zone parameter; line_text also serves brief and about, defaulted), src/flowgraph/status/show.py (three sites), src/flowgraph/status/show_task.py, src/flowgraph/across/feature_item.py (show_any_item, show_task_item), src/flowgraph/across/term_item.py (term_text, _head_text: the day added and the knowledge lines), src/flowgraph/about/line.py (line_shown, the day of show ID#N), src/flowgraph/parser/views.py (passes config.time.zone in the show case), tests/knowledge/test_knowledge_zoned_day.py, tests/functional/test_time_zone.py (remove marks 2, 3, 4 only). No existing test is expected to change. A test that fails is not edited: block the Task waiting on coordinator and name it. Out of bounds: the knowledge, about, brief and context renderers, docs/, README.md."
 check = "grep -c '^@XFAIL' tests/functional/test_time_zone.py | grep -qx 3 && uv run pytest tests -q -p no:cacheprovider && make lines && uv run pyright"
 expected_output = "src/flowgraph/knowledge/day.py holds zoned_day(at, zone: tzinfo = UTC) -> '2026-01-02 EET' (the day of at in zone then its tzname), exported by name from src/flowgraph/knowledge/__init__.py; show of a work item, a Task, a Feature, a line (show ID#N) and a term print it in config.time.zone; the marks of tests (2), (3) and (4) of tests/functional/test_time_zone.py are gone; utc_day stays; the whole suite is green"
 created = 2026-12-11 07:24:12+00:00
+started = 2026-12-11 08:00:14+00:00
 
 [[tasks]]
 id = "T-1497"

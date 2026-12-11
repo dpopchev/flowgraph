@@ -60,7 +60,13 @@ class BugArguments(_Piece):
 
     observed: str = Field(description="what happens")
     expected: str = Field(description="what we wish to see")
-    steps: str = Field(description="the commands that reproduce it from an empty repository")
+    steps: str | None = Field(
+        default=None,
+        description="the commands that reproduce it from an empty repository, or test",
+    )
+    test: str | None = Field(
+        default=None, description="the failing test as PATH::NAME, in place of steps"
+    )
     seen_on: str = Field(description="the version it was seen on")
 
 

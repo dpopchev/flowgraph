@@ -32,6 +32,7 @@ class AmendArguments(ItemArguments):
     case: list[str] = Field(
         default_factory=list, description="INPUT=>OUTPUT of a Story, in place of then"
     )
+    test: str | None = Field(default=None, description="the failing test as PATH::NAME, of a Bug")
     observed: str | None = Field(default=None, description="what happens, of a Bug")
     expected: str | None = Field(default=None, description="what we wish to see, of a Bug")
     steps: str | None = Field(

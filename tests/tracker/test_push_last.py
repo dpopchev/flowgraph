@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from flowgraph.cli import read_config
+from flowgraph.development.git_command import NO_IDENTITY
 from tests.functional.command import Outcome, fgraph_on_fake
 from tests.functional.fake_git import FakeGit
 from tests.tracker.pushed import AT, MAPPING, SETUP, FakeTracker, token_line
@@ -79,3 +80,9 @@ def test_a_corrupt_file_is_refused_naming_it(repo: FakeGit) -> None:
     (repo.checkout / LAST).write_text("not [ toml", encoding="utf-8")
     outcome = run(PUSH, repo, FakeTracker())
     assert (outcome.status, "tracker-last.toml" in outcome.err) == (2, True)
+
+
+def test_a_push_refused_at_its_commit_leaves_no_last_written(repo: FakeGit) -> None:
+    repo.refusing_commits = NO_IDENTITY
+    outcome = run(PUSH, repo, FakeTracker())
+    assert (outcome.status, (repo.checkout / LAST).exists()) == (2, False)

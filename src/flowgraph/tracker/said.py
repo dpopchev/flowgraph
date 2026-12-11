@@ -5,6 +5,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from flowgraph.development.commit import OpenGit, Said, commit_written
+from flowgraph.development.git import GitError
 from flowgraph.development.on_main import check_on_main
 from flowgraph.development.worktrees import written_in
 from flowgraph.item.commands import Written
@@ -17,7 +18,7 @@ from flowgraph.record.tracker import Tracker
 from flowgraph.store.store import OpenStore, Store, open_files
 from flowgraph.tracker import MESSAGE, push_rows, push_written
 from flowgraph.tracker.drift import DriftRow, drift_text, drifts_of
-from flowgraph.tracker.last import LAST, merged, read_last, write_last
+from flowgraph.tracker.last import LAST, merged, read_last, read_last_text, restore_last, write_last
 from flowgraph.tracker.port import OpenTracker, TokenRefusedError, TrackerError
 from flowgraph.tracker.push import PushRow, place_of, token_refused, tracker_access
 from flowgraph.tracker.step import steps_of
@@ -65,9 +66,14 @@ def push_said(
     pushed = push_written(store, config.tracker, open_tracker, elsewhere)
     for each, where in places.items():
         commit_written(Written("", MESSAGE), elsewhere[each], where, open_git, config)
+    last_text = read_last_text(record)
     write_last(record, merged(kept, pushed.last))
     also = replace(pushed.written, also=(LAST,))
-    said = commit_written(also, store, record, open_git, config)
+    try:
+        said = commit_written(also, store, record, open_git, config)
+    except GitError:
+        restore_last(record, last_text)
+        raise
     if pushed.failure is not None:
         raise pushed.failure
     return said

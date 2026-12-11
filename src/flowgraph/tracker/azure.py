@@ -59,12 +59,12 @@ class Answer:
 Send = Callable[[AzureRequest], Answer]
 
 
-def _items(access: TrackerAccess) -> str:
+def items(access: TrackerAccess) -> str:
     """The url of the work items of the project the access names."""
     return f"{HOST}/{access.organization}/{access.project}/_apis/wit/workitems"
 
 
-def _number(name: ExternalName) -> str:
+def number(name: ExternalName) -> str:
     """The id of the work item an external name says: AB#12 gives 12."""
     return name.removeprefix(PREFIX)
 
@@ -79,15 +79,15 @@ def create_request(access: TrackerAccess, counterpart: Counterpart) -> AzureRequ
     if counterpart.tags is not None:
         body.append(PatchOp("add", "/fields/System.Tags", counterpart.tags))
     if counterpart.parent is not None:
-        url = f"{HOST}/{access.organization}/_apis/wit/workItems/{_number(counterpart.parent)}"
+        url = f"{HOST}/{access.organization}/_apis/wit/workItems/{number(counterpart.parent)}"
         body.append(PatchOp("add", "/relations/-", {"rel": PARENT, "url": url}))
-    return AzureRequest("POST", f"{_items(access)}/${counterpart.type}?{API}", tuple(body))
+    return AzureRequest("POST", f"{items(access)}/${counterpart.type}?{API}", tuple(body))
 
 
 def state_request(access: TrackerAccess, item: int, state: str) -> AzureRequest:
     """The PATCH that moves the work item to the state."""
     body = (PatchOp("add", "/fields/System.State", state),)
-    return AzureRequest("PATCH", f"{_items(access)}/{item}?{API}", body)
+    return AzureRequest("PATCH", f"{items(access)}/{item}?{API}", body)
 
 
 def request_json(request: AzureRequest) -> bytes:
@@ -101,7 +101,7 @@ def basic_header(token: str) -> str:
     return "Basic " + base64.b64encode(f":{token}".encode()).decode("ascii")
 
 
-def _read(request: AzureRequest, answer: Answer) -> Mapping[str, object]:
+def read(request: AzureRequest, answer: Answer) -> Mapping[str, object]:
     """The JSON object of a 2xx answer.
 
     Raises TokenRefusedError on 401, 203 or an answer that is no JSON object, and TrackerError
@@ -113,18 +113,18 @@ def _read(request: AzureRequest, answer: Answer) -> Mapping[str, object]:
     if not 200 <= answer.status < 300:
         raise TrackerError(said)
     try:
-        read = json.loads(answer.body)
+        got = json.loads(answer.body)
     except ValueError as error:
         raise TokenRefusedError(f"{said} with no JSON, as a sign-in page") from error
-    if not isinstance(read, dict):
+    if not isinstance(got, dict):
         raise TokenRefusedError(f"{said} with no JSON object")
-    return read
+    return got
 
 
 def _written(send: Send, request: AzureRequest) -> tuple[int, object]:
     """The id and the state of the work item the request writes."""
-    read = _read(request, send(request))
-    item, fields = read.get("id"), read.get("fields")
+    got = read(request, send(request))
+    item, fields = got.get("id"), got.get("fields")
     if not isinstance(item, int):
         raise TrackerError(f"{request.method} {request.url} answered no id")
     return item, fields.get("System.State") if isinstance(fields, dict) else None

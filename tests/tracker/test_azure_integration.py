@@ -14,7 +14,8 @@ import pytest
 from flowgraph.record.config_file import TrackerName
 from flowgraph.tracker.azure import API, AzureRequest, created_by
 from flowgraph.tracker.azure_send import sender
-from flowgraph.tracker.port import Counterpart, ExternalName, TrackerAccess
+from flowgraph.tracker.azure_step import stepped_by
+from flowgraph.tracker.port import Counterpart, ExternalName, Step, TrackerAccess
 from flowgraph.tracker.token import read_token
 
 pytestmark = [
@@ -58,3 +59,11 @@ def created(access: TrackerAccess) -> Iterator[ExternalName]:
 
 def test_a_counterpart_created_is_named_by_its_id(created: ExternalName) -> None:
     assert created.removeprefix("AB#").isdigit()
+
+
+def test_a_step_on_the_counterpart_created_is_written_once(
+    created: ExternalName, access: TrackerAccess
+) -> None:
+    step = stepped_by(sender(access.token), access)
+    step(Step(created, "Doing", None, "blocked", True))
+    step(Step(created, "Doing", None, "blocked", True))

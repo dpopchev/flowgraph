@@ -89,7 +89,7 @@ criteria, terms, lines and files) and the typed edges of the whole record as JSO
 | the /goal line of Features      | `fgraph goal ID [ID ...]` prints it, for a developer     |
 | the export of the record        | `fgraph graph` prints its nodes and edges as JSON        |
 | the counterparts in a tracker   | `fgraph tracker plan` prints one line per item, no call  |
-|                                 | `fgraph tracker push` creates them, Features first       |
+|                                 | `fgraph tracker push` creates them and brings them in step |
 | the tools of an agent session   | `fgraph mcp` serves them over stdio, no shell            |
 | the ontology                    | started: terms, related by is-a and part-of              |
 | flowgraph tracking its own work | its Stories are in `.fgraph/` since 0.4.0                |

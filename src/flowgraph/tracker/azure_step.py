@@ -1,0 +1,71 @@
+"""Azure DevOps: the step of a counterpart, a read then a write of only what differs.
+
+Pure but for the injected send; no message built here holds the token.
+"""
+
+from flowgraph.tracker.azure import (
+    API,
+    AzureRequest,
+    PatchOp,
+    Send,
+    items,
+    number,
+    read,
+)
+from flowgraph.tracker.port import ExternalName, Step, StepCounterpart, TrackerAccess
+
+# What a list of tags is joined and split on in Azure DevOps.
+SEPARATOR = ";"
+
+
+def _tags(text: object) -> list[str]:
+    """The tags a System.Tags field holds, in order, blanks cut."""
+    if not isinstance(text, str):
+        return []
+    return [tag for tag in (each.strip() for each in text.split(SEPARATOR)) if tag]
+
+
+def tags_wanted(held: list[str], step: Step) -> list[str]:
+    """The tags the counterpart carries after the step: the kind tag and the blocked tag as the
+    step says, every other tag it holds kept in its place."""
+    managed = {tag for tag in (step.kind_tag, step.blocked_tag) if tag is not None}
+    kept = [tag for tag in held if tag not in managed]
+    wanted = [step.kind_tag] if step.kind_tag is not None else []
+    if step.blocked:
+        wanted.append(step.blocked_tag)
+    return [*kept, *(tag for tag in wanted if tag not in kept)]
+
+
+def get_request(access: TrackerAccess, name: ExternalName) -> AzureRequest:
+    """The GET that reads the counterpart; it carries no body."""
+    return AzureRequest("GET", f"{items(access)}/{number(name)}?{API}", ())
+
+
+def _write(access: TrackerAccess, name: ExternalName, ops: tuple[PatchOp, ...]) -> AzureRequest:
+    """The PATCH that writes the fields of the counterpart."""
+    return AzureRequest("PATCH", f"{items(access)}/{number(name)}?{API}", ops)
+
+
+def stepped_by(send: Send, access: TrackerAccess) -> StepCounterpart:
+    """The callable that brings a counterpart to its step through send.
+
+    A GET reads the state and the tags; a PATCH of System.State and/or System.Tags follows only
+    when they differ, the tags compared as a set.
+    """
+
+    def step(each: Step) -> None:
+        got = get_request(access, each.name)
+        fields = read(got, send(got)).get("fields")
+        held = fields if isinstance(fields, dict) else {}
+        tags = _tags(held.get("System.Tags"))
+        wanted = tags_wanted(tags, each)
+        ops: list[PatchOp] = []
+        if held.get("System.State") != each.state:
+            ops.append(PatchOp("add", "/fields/System.State", each.state))
+        if set(wanted) != set(tags):
+            ops.append(PatchOp("add", "/fields/System.Tags", f"{SEPARATOR} ".join(wanted)))
+        if ops:
+            sent = _write(access, each.name, tuple(ops))
+            read(sent, send(sent))
+
+    return step

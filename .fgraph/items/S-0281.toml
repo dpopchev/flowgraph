@@ -28,67 +28,100 @@ invariants = [
 
 [[tasks]]
 id = "T-1560"
-state = "backlog"
+state = "completed"
 title = "Move the tracker push case out of src/flowgraph/parser/command.py -> command.py at 241 lines or fewer, the push unchanged"
 description = "It changes src/flowgraph/parser/command.py (245 lines) and src/flowgraph/tracker/said.py (new). A refactoring under green, giving room for the follow of T-F. From the draft of sonnet-s0281 at 8a39b0798: the check exited 1 on main."
 check = "bash -c 'test \"$(wc -l < src/flowgraph/parser/command.py)\" -le 241 && test -f src/flowgraph/tracker/said.py && uv run pytest -q -p no:cacheprovider tests/tracker'"
 expected_output = "src/flowgraph/tracker/said.py holds push_said(store, config, open_tracker, record, open_git), the body of the case \"tracker\" push (push, commit, raise the failure), called by src/flowgraph/parser/command.py; the tracker tests pass unchanged"
 created = 2026-12-11 17:27:29+00:00
+started = 2026-12-11 17:27:53+00:00
+completed = 2026-12-11 17:28:18+00:00
+commit = "52d7a0fa9469932de4c91e242d867387393b4e99"
 
 [[tasks]]
 id = "T-1561"
-state = "backlog"
+state = "completed"
 title = "Add the key tracker.tag-blocked, by default blocked -> fgraph config show lists it and the Tracker carries it"
 description = "It changes src/flowgraph/record/config_file.py (field tag_blocked, alias tag-blocked, pattern \\S, default blocked), src/flowgraph/record/config_key.py (TRACKER_TAG_BLOCKED), src/flowgraph/record/config_text.py, src/flowgraph/record/tracker.py (Tracker.tag_blocked, make_tracker), src/flowgraph/across/tracker_keys.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, docs/reference.md (the two config show listings and the key table) and docs/domain-model.md (the key list). src/flowgraph/record/config.py is not changed. From the draft of sonnet-s0281: the check exited 1 on main; sample failed the four listing tests of config show, 9091 passed; make lines passed."
 check = "bash -c 'uv run fgraph config show | grep -qF tracker.tag-blocked && uv run pytest -q -p no:cacheprovider tests/across/test_show_config.py tests/functional/test_config_command.py tests/functional/test_status_configured.py'"
 expected_output = "tracker.tag-blocked is read, listed by fgraph config show at its default blocked, settable and unsettable back to blocked; Tracker.tag_blocked carries it"
 created = 2026-12-11 17:27:30+00:00
+started = 2026-12-11 17:28:19+00:00
+completed = 2026-12-11 17:29:17+00:00
+commit = "f23f3dd3a3f835227133756a11487c2955c06fcc"
 
 [[tasks]]
 id = "T-1562"
-state = "backlog"
+state = "completed"
 title = "Add the step to the tracker port and to the Azure DevOps adapter -> a step reads the counterpart and writes only the fields that differ"
 description = "It changes src/flowgraph/tracker/port.py, src/flowgraph/tracker/azure_step.py (new), src/flowgraph/tracker/azure.py (_read, _items and _number made public, no net growth), src/flowgraph/tracker/azure_send.py (open_azure returns a Port; a GET carries no body), src/flowgraph/tracker/__init__.py (open_tracker(...).create), tests/tracker/pushed.py (the fake's open returns Port(self.create, self.step); step keeps the state and tags per name and records a write only when they differ), tests/tracker/test_azure_step.py (new, a faked send) and tests/tracker/test_azure_integration.py (a skipped case: a step on the counterpart it creates, deleted after). From the draft of sonnet-s0281: the check exited 4 on main; a Port with the fake unchanged failed 17 and errored 5 in tests/tracker, fixed by the change of tests/tracker/pushed.py."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_step.py"
 expected_output = "Port(create, step) and Step(name, state, kind_tag, blocked_tag, blocked) in src/flowgraph/tracker/port.py; stepped_by(send, access) of src/flowgraph/tracker/azure_step.py makes a GET, then a PATCH of System.State and/or System.Tags only when they differ, tags compared as a set split on ; and only the kind tag and the blocked tag managed; 401, 203 or an answer that is no JSON raises TokenRefusedError, any other failure TrackerError, no message holding the token; open_azure returns a Port; a GET carries no body"
 created = 2026-12-11 17:27:31+00:00
+started = 2026-12-11 17:29:19+00:00
+completed = 2026-12-11 17:30:42+00:00
+commit = "bdbbb33d1ffcd2c7bed93737e6288e5f69705d43"
 
 [[tasks]]
 id = "T-1563"
-state = "backlog"
+state = "completed"
 title = "Add the blocked flag to the rows of the push and the pure choice of the steps -> steps_of names the items to bring in step"
 description = "It changes src/flowgraph/tracker/step.py (new), src/flowgraph/tracker/push.py (the blocked field only), src/flowgraph/tracker/__init__.py (push_rows) and tests/tracker/test_step.py (new). From the draft of sonnet-s0281: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_step.py"
 expected_output = "PushRow.blocked (true for a blocked work item or Feature) filled by push_rows; steps_of(before_rows, after_rows, tracker) of src/flowgraph/tracker/step.py returns a Step per item with an external name whose bucket or blocked flag changed, steps_of(None, rows, tracker) every named item; an unmapped type or state raises ConfigError as the plan does"
 created = 2026-12-11 17:27:32+00:00
+started = 2026-12-11 17:30:43+00:00
+completed = 2026-12-11 17:31:35+00:00
+commit = "6fa53531f2a892457622202b0e895cad9aea3399"
 
 [[tasks]]
 id = "T-1564"
-state = "backlog"
+state = "completed"
 title = "Bring the counterparts of the named items in step in fgraph tracker push -> a push after a move sends the state, and a second push sends no write"
 description = "It changes src/flowgraph/tracker/__init__.py, src/flowgraph/tracker/said.py, src/flowgraph/parser/tracker.py (the push help text, where it says creates alone), docs/reference.md (the push section: a push brings an existing counterpart in step), README.md (the tracker push row), tests/tracker/test_push_step.py (new) and tests/tracker/test_push_again.py (an assertion that the fake records no write). From the draft of sonnet-s0281: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_step.py tests/tracker/test_push_again.py"
 expected_output = "after the creates, push_written steps every named item through port.step; the output and the commit are unchanged (a second run prints nothing, exits 0, commits nothing and the fake records no write); a TrackerError of a step ends the push with exit 2 as a create does, the names got kept"
 created = 2026-12-11 17:27:33+00:00
+started = 2026-12-11 17:31:36+00:00
+completed = 2026-12-11 17:32:46+00:00
+commit = "d48e49d05f0a198a02e588f72903f2ef56cfb313"
 
 [[tasks]]
 id = "T-1565"
-state = "backlog"
+state = "completed"
 title = "Bring the counterpart in step after a move of its work item -> the record is committed first, then the tracker; a failure is one [WARN] line with exit 0; no tracker table makes no call"
 description = "It changes src/flowgraph/tracker/said.py, src/flowgraph/parser/command.py (two or three lines), tests/tracker/test_move_step.py (new: the start of a pushed item steps its counterpart to the mapped state; a failing fake gives the [WARN] with exit 0 and the move committed; a record with no tracker table opens no tracker) and docs/reference.md (a paragraph on a move bringing its counterpart in step, with the [WARN] line). src/flowgraph/cli.py and src/flowgraph/entry.py are not changed. From the draft of sonnet-s0281: the check exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/tracker/test_move_step.py && make lines'"
 expected_output = "follow(...) of src/flowgraph/tracker/said.py reads the rows before the move, steps the changes after the commit, and appends \"[WARN] tracker not reached: IDS -- fgraph tracker push brings them in step: REASON\" to the warning with the status unchanged; command_said calls it for start, block, unblock, complete, land and remove; the reason never holds the token; with tracker.name unset the rows are not read and no tracker is opened"
 created = 2026-12-11 17:27:34+00:00
+started = 2026-12-11 17:32:47+00:00
+completed = 2026-12-11 17:35:21+00:00
+commit = "c62bb46e074b2cfd667f27fb257bde3c3293673f"
 
 [[tasks]]
 id = "T-1566"
-state = "backlog"
+state = "completed"
 title = "Add tests/tracker/test_move_steps.py -> every move and failure case of S-0281 is held by a test"
 description = "It changes tests/tracker/test_move_steps.py alone (new). A guard: its file is a test alone. The drafter names the move in a worktree as the risk to test first: the rows must be read and the names written through the store that composes main and the worktrees. A failing case there is a finding for the coordinator, not a change to src."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_move_steps.py"
 guard = true
 expected_output = "tests/tracker/test_move_steps.py holds a case each for block (the blocked tag added), unblock (the tag removed), land, remove, the Feature cascade (the first start steps the Feature, a Feature removed steps its work items), a move run in the worktree of its item, a missing or refused token giving the [WARN] with exit 0, a move then the next fgraph tracker push bringing it in step, and no call in the no-table case"
 created = 2026-12-11 17:27:35+00:00
+started = 2026-12-11 17:35:22+00:00
+completed = 2026-12-11 17:40:13+00:00
+commit = "e9093df836cca4edd04b1d6e5e6ec21fae4bb5ec"
+
+[[tasks]]
+id = "T-1567"
+state = "completed"
+title = "Sort the import of TRACKER_TAG_BLOCKED in src/flowgraph/across/tracker_keys.py -> ruff passes on the file"
+description = "It changes src/flowgraph/across/tracker_keys.py alone: the order of one import that T-1561 left unsorted, found by make check before the commit of T-1566 (ruff I001), the case B-0127 holds. Worked before T-1566."
+check = "uv run ruff check src/flowgraph/across/tracker_keys.py"
+expected_output = "src/flowgraph/across/tracker_keys.py imports TRACKER_TAG_BLOCKED in the order ruff wants (after TRACKER_PROJECT), so ruff check reports no I001 there"
+created = 2026-12-11 17:38:32+00:00
+started = 2026-12-11 17:38:41+00:00
+completed = 2026-12-11 17:38:53+00:00
+commit = "635aaa4cecf63517fa7a0ea8684682a1660b09dc"
 
 [[knowledge]]
 kind = "decision"
@@ -99,3 +132,8 @@ about = [
     "counterpart",
     "blocked",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "A Task is added and worked before the guard T-1566: it sorts one import in src/flowgraph/across/tracker_keys.py, which T-1561 left failing ruff (I001) and which make check found only at the last Task, as B-0127 holds. The behavior and the criterion of S-0281 are unchanged. Decided by the coordinator on 2026-12-11."
+noted = 2026-12-11 17:38:33+00:00

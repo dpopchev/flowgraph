@@ -53,6 +53,9 @@ def tracker_tag(kind: str) -> str:
     return f"tracker.tag-{kind}"
 
 
+# The key of the tag a blocked counterpart carries.
+TRACKER_TAG_BLOCKED = "tracker.tag-blocked"
+
 # The key of the area path every counterpart of the record is put in.
 TRACKER_AREA = "tracker.area"
 

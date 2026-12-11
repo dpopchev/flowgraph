@@ -1,8 +1,9 @@
 """The tracker a record mirrors its items in: the plan of their counterparts, and their push."""
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
+from flowgraph.feature import BlockedFeature
 from flowgraph.feature.state import named_feature
 from flowgraph.graph import nodes_and_edges
 from flowgraph.item.commands import Written
@@ -22,6 +23,7 @@ from flowgraph.tracker.push import (
     token_refused,
     tracker_access,
 )
+from flowgraph.tracker.step import steps_of
 from flowgraph.tracker.token import read_token
 from flowgraph.work_item.external import named_work_item
 
@@ -53,11 +55,20 @@ def _external_names(store: Store) -> dict[str, str]:
     return names
 
 
+def _blocked_ids(store: Store) -> frozenset[str]:
+    """The id of every work item and Feature that is blocked."""
+    blocked = {row.id for row in rows_by_id(store).values() if row.state == "blocked"}
+    for text in store.features.find_feature_ids():
+        if isinstance(store.features.load_feature(parse_feature_id(text)), BlockedFeature):
+            blocked.add(text)
+    return frozenset(blocked)
+
+
 def push_rows(store: Store) -> list[PushRow]:
     """Every Feature and work item of the record as a row of the push, in no order."""
     nodes, edges = nodes_and_edges(store)
     under = {start: end for kind, start, end in edges if kind == "under"}
-    names = _external_names(store)
+    names, blocked = _external_names(store), _blocked_ids(store)
     return [
         PushRow(
             str(node["id"]),
@@ -66,6 +77,7 @@ def push_rows(store: Store) -> list[PushRow]:
             str(node["title"]),
             under.get(str(node["id"])),
             names.get(str(node["id"])),
+            str(node["id"]) in blocked,
         )
         for node in nodes
         if node["kind"] in KINDS
@@ -111,22 +123,32 @@ def push_written(store: Store, tracker: Tracker, open_tracker: OpenTracker) -> P
     are kept and the failure is given back with them, a refused token naming the key and the
     file it was read from. The token is read from the file tracker.token-file names. Raises
     ConfigError as the plan does, and TokenMissingError, before the tracker is opened, so
-    nothing is sent then.
+    nothing is sent then. Once every counterpart is created, each named item is brought in step
+    through the port: its counterpart is read and written only where its state or its tags
+    differ, so a second push writes nothing; a failure of a step ends the push as a create's.
     """
     rows = push_rows(store)
     creating = to_create(rows, tracker)
-    create = open_tracker(tracker_access(tracker, read_token))
+    port = open_tracker(tracker_access(tracker, read_token))
     names = names_held(rows)
     created: dict[str, ExternalName] = {}
     for each in creating:
         try:
-            name = create(named_under(each, names))
+            name = port.create(named_under(each, names))
         except TokenRefusedError as refused:
             return _pushed(created, token_refused(refused, tracker))
         except TrackerError as failure:
             return _pushed(created, failure)
         names[each.id] = created[each.id] = name
         _keep_name(store, each, name)
+    named = [replace(row, external_name=names.get(row.id)) for row in rows]
+    try:
+        for each_step in steps_of(None, named, tracker):
+            port.step(each_step)
+    except TokenRefusedError as refused:
+        return _pushed(created, token_refused(refused, tracker))
+    except TrackerError as failure:
+        return _pushed(created, failure)
     return _pushed(created)
 
 

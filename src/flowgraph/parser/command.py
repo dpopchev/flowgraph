@@ -57,8 +57,8 @@ from flowgraph.status.next import start_limit, start_limit_of
 from flowgraph.status.terminal import Width
 from flowgraph.status.top import top_to_start
 from flowgraph.store.store import Store
-from flowgraph.tracker import push_written
 from flowgraph.tracker.port import OpenTracker
+from flowgraph.tracker.said import before_move, followed, push_said
 from flowgraph.work_item import Complexity, make_complexity
 
 
@@ -206,11 +206,18 @@ def command_said(
     """
     args = start_named(args, partial(top_to_start, store, start_limit(config.development)))
     check_command(args, store, record, open_git, config, cwd, run_check, run_red)
+    before = before_move(args.command, store, config.tracker)
     written = _written(args, store, now, config, cwd, open_git)
     if written is not None:
         written = reacted(written, store, now, config)
-        said = commit_written(written, store, record, open_git, config)
-        return branch_removed(written, said, record, open_git, config)
+        said = branch_removed(
+            written,
+            commit_written(written, store, record, open_git, config),
+            record,
+            open_git,
+            config,
+        )
+        return followed(before, store, config.tracker, open_tracker, said)
     match args.command:
         case "config" if args.action == "set":
             done = set_setting(args.key, args.value, store.load_settings, store.save_settings)
@@ -224,19 +231,16 @@ def command_said(
             return commit_task(args.id, args.message, store, record, open_git)
         case "land":
             decision = decision_given(args, store, cwd, open_git)
-            return land_item(
+            landed = land_item(
                 args.id, args.message, store, now, record, open_git, config, run_gate, decision
             )
+            return followed(before, store, config.tracker, open_tracker, landed)
         case "release":
             return release_trunk(args.version, store, record, open_git, config, run_step=run_gate)
         case "sync":
             return sync_branch(record, open_git, config)
         case "tracker" if args.action == "push":
-            pushed = push_written(store, config.tracker, open_tracker)
-            said = commit_written(pushed.written, store, record, open_git, config)
-            if pushed.failure is not None:
-                raise pushed.failure
-            return said
+            return push_said(store, config, open_tracker, record, open_git)
         case "status":
             limit = start_limit_of(config)
             tops = tops_asked(tops_of(config.status), every=args.all, backlog=args.backlog)

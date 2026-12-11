@@ -13,6 +13,7 @@ from flowgraph.record.config_key import (
     TRACKER_NAME,
     TRACKER_ORGANIZATION,
     TRACKER_PROJECT,
+    TRACKER_TAG_BLOCKED,
     TRACKER_TOKEN_FILE,
     tracker_state,
     tracker_tag,
@@ -32,6 +33,7 @@ TRACKER_SETTINGS: tuple[tuple[str, Held], ...] = (
         for bucket in TRACKER_BUCKETS
     ),
     *((tracker_tag(kind), lambda t, kind=kind: t.tags.get(kind)) for kind in TRACKER_KINDS),
+    (TRACKER_TAG_BLOCKED, lambda tracker: tracker.tag_blocked),
     (TRACKER_AREA, lambda tracker: tracker.area),
     (TRACKER_ITERATION, lambda tracker: tracker.iteration),
     (TRACKER_ORGANIZATION, lambda tracker: tracker.organization),

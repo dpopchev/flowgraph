@@ -9,7 +9,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from flowgraph.cli import read_config
-from flowgraph.tracker.port import Counterpart, CreateCounterpart, ExternalName, TrackerAccess
+from flowgraph.tracker.port import Counterpart, ExternalName, Port, Step, TrackerAccess
 from tests.functional.command import Outcome, fgraph
 
 AT = datetime(2026, 1, 1, 12, tzinfo=UTC)
@@ -50,11 +50,23 @@ class FakeTracker:
 
     opened: list[TrackerAccess] = field(default_factory=list)
     created: list[Counterpart] = field(default_factory=list)
+    stepped: list[Step] = field(default_factory=list)
+    held: dict[str, tuple[str, frozenset[str]]] = field(default_factory=dict)
 
-    def open(self, access: TrackerAccess) -> CreateCounterpart:
-        """Open the tracker: the access is kept, and the create of this fake given back."""
+    def open(self, access: TrackerAccess) -> Port:
+        """Open the tracker: the access is kept, and the create and the step of this fake given."""
         self.opened.append(access)
-        return self.create
+        return Port(self.create, self.step)
+
+    def step(self, each: Step) -> None:
+        """Keep the state and the tags of the name; a write is recorded only when they differ."""
+        before = self.held.get(each.name, ("", frozenset[str]()))
+        tags = {tag for tag in (each.kind_tag,) if tag is not None}
+        tags |= {each.blocked_tag} if each.blocked else set()
+        after = (each.state, frozenset(tags))
+        if after != before:
+            self.stepped.append(each)
+            self.held[each.name] = after
 
     def create(self, counterpart: Counterpart) -> ExternalName:
         """Keep the counterpart; its name is AB# and its place among those created."""

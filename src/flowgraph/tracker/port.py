@@ -16,6 +16,9 @@ __all__ = [
     "CreateCounterpart",
     "ExternalName",
     "OpenTracker",
+    "Port",
+    "Step",
+    "StepCounterpart",
     "TokenRefusedError",
     "TrackerAccess",
     "TrackerError",
@@ -64,6 +67,32 @@ class TokenRefusedError(TrackerError):
 # token, TrackerError when it refuses or fails otherwise.
 CreateCounterpart = Callable[[Counterpart], ExternalName]
 
-# Open the tracker the access names: the callable that creates a counterpart in it. Raises
-# TrackerError when it cannot be opened.
-OpenTracker = Callable[[TrackerAccess], CreateCounterpart]
+
+@dataclass(frozen=True)
+class Step:
+    """What the counterpart of an item is brought to: its state, the tag of its kind (none when
+    the kind has none), the tag of a blocked counterpart and whether the item is blocked."""
+
+    name: ExternalName
+    state: str
+    kind_tag: str | None
+    blocked_tag: str
+    blocked: bool
+
+
+# Bring the counterpart the step names to its state and tags: read it, write only what differs,
+# and keep any other tag it holds. Raises TokenRefusedError when the tracker refuses the token,
+# TrackerError when it refuses or fails otherwise.
+StepCounterpart = Callable[[Step], None]
+
+
+@dataclass(frozen=True)
+class Port:
+    """What an open tracker gives: the creation of a counterpart and the step of one."""
+
+    create: CreateCounterpart
+    step: StepCounterpart
+
+
+# Open the tracker the access names: its port. Raises TrackerError when it cannot be opened.
+OpenTracker = Callable[[TrackerAccess], Port]

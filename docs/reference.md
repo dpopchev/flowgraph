@@ -2033,6 +2033,7 @@ fgraph config show
 # tracker.tag-bug = none
 # tracker.tag-spike = none
 # tracker.tag-upkeep = none
+# tracker.tag-blocked = "blocked"
 # tracker.area = none
 # tracker.iteration = none
 # tracker.organization = none
@@ -2147,9 +2148,31 @@ fgraph tracker push
 # fgraph: error: POST https://dev.azure.com/org/P/_apis/wit/workitems/$Issue returned 503 -- the names of the counterparts created are kept: F-0001
 ```
 
-An item that has an external name has its counterpart already and is skipped,
-so a second run creates nothing, prints nothing, exits 0 and makes no commit;
-a work item added later is created under the name its Feature holds.
+An item that has an external name has its counterpart already: a push brings it
+in step, reading the counterpart and writing its state, or its kind tag and its
+blocked tag (`tracker.tag-blocked`), only where they differ and keeping any tag
+a person put on it. So after a move of an item a push sends its state, and a
+second run creates nothing, writes nothing, prints nothing, exits 0 and makes
+no commit; a work item added later is created under the name its Feature holds.
+A failure of the tracker while bringing a counterpart in step ends the push with
+exit 2 as a failed create does.
+
+A move of a work item, `fgraph start`, `block`, `unblock`, `complete`, `land` or
+`remove`, brings its counterpart in step in the same run, after the move is
+written and committed: the counterpart takes the state the mapping gives the
+bucket of the item, a blocked item as the tag `tracker.tag-blocked` (by default
+`blocked`) on it; a Feature that a move starts, completes or removes is brought
+in step too. The tracker is never allowed to undo the move: when it is not
+reached, or the token or the mapping is refused, the move stands, the command
+exits 0 and one line on the error output names the items left behind, and the
+next `fgraph tracker push` brings them in step:
+
+```sh
+fgraph start S-0002
+# [WARN] tracker not reached: S-0002 -- fgraph tracker push brings them in step: PATCH ... returned 503
+```
+
+A record with no `tracker.name` makes no call.
 
 It refuses as the plan refuses, before any call to the tracker: a kind with no
 type or a bucket with no state exits 2 naming its key, and nothing is sent;
@@ -2229,6 +2252,7 @@ fgraph config show
 # tracker.tag-bug = none
 # tracker.tag-spike = none
 # tracker.tag-upkeep = none
+# tracker.tag-blocked = "blocked"
 # tracker.area = none
 # tracker.iteration = none
 # tracker.organization = none
@@ -2281,6 +2305,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `tracker.tag-bug` | a tag of the tracker | `fgraph config set tracker.tag-bug bug` |
 | `tracker.tag-spike` | a tag of the tracker | `fgraph config set tracker.tag-spike spike` |
 | `tracker.tag-upkeep` | a tag of the tracker | `fgraph config set tracker.tag-upkeep upkeep` |
+| `tracker.tag-blocked` | the tag of a blocked counterpart, `blocked` unless set | `fgraph config set tracker.tag-blocked stuck` |
 | `tracker.area` | an area path of the tracker | `fgraph config set tracker.area Proj` |
 | `tracker.iteration` | an iteration path of the tracker | `fgraph config set tracker.iteration "Sprint 1"` |
 | `tracker.organization` | an organization of Azure DevOps | `fgraph config set tracker.organization org` |

@@ -1,7 +1,7 @@
 """The tracker a record mirrors its items in: the plan of their counterparts, and their push."""
 
 from collections.abc import Mapping
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 
 from flowgraph.feature import BlockedFeature
 from flowgraph.feature.state import named_feature
@@ -12,6 +12,7 @@ from flowgraph.parent import parse_feature_id
 from flowgraph.record.tracker import Tracker
 from flowgraph.status import rows_by_id
 from flowgraph.store.store import Store
+from flowgraph.tracker.last import Last
 from flowgraph.tracker.plan import KINDS, PlanRow, plan_text
 from flowgraph.tracker.port import ExternalName, OpenTracker, TokenRefusedError, TrackerError
 from flowgraph.tracker.push import (
@@ -108,16 +109,20 @@ class Pushed:
 
     written: Written
     failure: TrackerError | None = None
+    last: Last = field(default_factory=dict)
 
 
-def _pushed(created: Mapping[str, ExternalName], failure: TrackerError | None = None) -> Pushed:
-    """The write of the names created, a line each, and the failure, naming what was kept."""
+def _pushed(
+    created: Mapping[str, ExternalName], last: Last, failure: TrackerError | None = None
+) -> Pushed:
+    """The write of the names created, a line each, what was last written of each counterpart
+    and the failure, naming what was kept."""
     out = "".join(f"{item}\t{name}\n" for item, name in created.items())
     if failure is None:
-        return Pushed(Written(out, MESSAGE))
+        return Pushed(Written(out, MESSAGE), None, last)
     kept = ", ".join(created) or "none"
     told = TrackerError(f"{failure} -- the names of the counterparts created are kept: {kept}")
-    return Pushed(Written(out, MESSAGE), told)
+    return Pushed(Written(out, MESSAGE), told, last)
 
 
 def push_written(
@@ -143,24 +148,27 @@ def push_written(
     port = open_tracker(tracker_access(tracker, read_token))
     names = names_held(rows)
     created: dict[str, ExternalName] = {}
+    last: Last = {}
     for each in creating:
         try:
             name = port.create(named_under(each, names))
         except TokenRefusedError as refused:
-            return _pushed(created, token_refused(refused, tracker))
+            return _pushed(created, last, token_refused(refused, tracker))
         except TrackerError as failure:
-            return _pushed(created, failure)
+            return _pushed(created, last, failure)
         names[each.id] = created[each.id] = name
+        last[name] = {"title": each.counterpart.title, "state": each.counterpart.state}
         _keep_name(store, elsewhere, each, name)
     named = [replace(row, external_name=names.get(row.id)) for row in rows]
     try:
         for each_step in steps_of(None, named, tracker):
             port.step(each_step)
+            last.setdefault(each_step.name, {})["state"] = each_step.state
     except TokenRefusedError as refused:
-        return _pushed(created, token_refused(refused, tracker))
+        return _pushed(created, last, token_refused(refused, tracker))
     except TrackerError as failure:
-        return _pushed(created, failure)
-    return _pushed(created)
+        return _pushed(created, last, failure)
+    return _pushed(created, last)
 
 
 __all__ = ["KINDS", "PlanRow", "Pushed", "plan_output", "plan_text", "push_written"]

@@ -2137,6 +2137,12 @@ Each item created keeps that name as its external name, which `fgraph show`
 lists, and the push commits the files of those items in one commit of the
 record.
 
+The push also keeps what it last wrote of each counterpart in
+`.fgraph/tracker-last.toml`, a table per external name holding the `title` the
+counterpart was created with and the `state` of its last step, committed in the
+same commit, also when a push fails midway. A second push changes no file and
+makes no commit; a file that is no TOML is refused with exit 2 naming it.
+
 A started work item has its Tasks written in its worktree, so its name is
 written in the file that worktree holds, one commit of its branch made before
 the commit of main (B-0162): `fgraph show S-0001` prints `external name AB#2` on

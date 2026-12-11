@@ -60,7 +60,11 @@ def test_a_push_the_tracker_fails_names_the_failure(repo: FakeGit) -> None:
 def test_the_names_got_before_the_failure_are_committed(repo: FakeGit) -> None:
     run(PUSH, repo, FailingTracker())
     head = repo.subjects("main")[-1][0]
-    assert sorted(repo.files_of(head) or []) == [f"{ITEMS}/B-0001.toml", f"{ITEMS}/F-0001.toml"]
+    assert sorted(repo.files_of(head) or []) == [
+        f"{ITEMS}/B-0001.toml",
+        f"{ITEMS}/F-0001.toml",
+        ".fgraph/tracker-last.toml",
+    ]
 
 
 def test_the_file_of_an_item_created_before_the_failure_holds_its_name(repo: FakeGit) -> None:

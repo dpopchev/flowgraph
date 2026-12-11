@@ -15,6 +15,7 @@ from flowgraph.record.listing import Bucket
 from flowgraph.record.tracker import Tracker
 from flowgraph.store.store import OpenStore, Store, open_files
 from flowgraph.tracker import MESSAGE, push_rows, push_written
+from flowgraph.tracker.last import LAST, merged, read_last, write_last
 from flowgraph.tracker.port import OpenTracker
 from flowgraph.tracker.push import PushRow, tracker_access
 from flowgraph.tracker.step import steps_of
@@ -56,12 +57,15 @@ def push_said(
     release does, before the tracker is opened, so nothing is created and nothing committed.
     """
     check_on_main("fgraph tracker push", "runs", record, open_git)
+    kept = read_last(record)
     places = _written_in(store, record, open_git)
     elsewhere = {each: open_store(where) for each, where in places.items()}
     pushed = push_written(store, config.tracker, open_tracker, elsewhere)
     for each, where in places.items():
         commit_written(Written("", MESSAGE), elsewhere[each], where, open_git, config)
-    said = commit_written(pushed.written, store, record, open_git, config)
+    write_last(record, merged(kept, pushed.last))
+    also = replace(pushed.written, also=(LAST,))
+    said = commit_written(also, store, record, open_git, config)
     if pushed.failure is not None:
         raise pushed.failure
     return said

@@ -1,0 +1,53 @@
+"""What fgraph tracker push last wrote of each counterpart, kept in .fgraph/tracker-last.toml.
+
+A table per external name holds the title the counterpart was created with and the state of its
+last step; the file is committed in the push commit, so a drift is told from a move of the record
+not yet pushed.
+"""
+
+import tomllib
+from pathlib import Path
+
+import tomli_w
+
+from flowgraph.record.config import ConfigError
+
+# The file of the record, relative to it.
+LAST = "tracker-last.toml"
+
+# The fields kept of a counterpart, by its external name: title and state, as text.
+Last = dict[str, dict[str, str]]
+
+
+def read_last(record: Path) -> Last:
+    """Adapter: the fields kept of each counterpart; none when the file is not there.
+
+    Raises ConfigError naming the file when it is no TOML or a table of it holds no text.
+    """
+    path = record / LAST
+    if not path.is_file():
+        return {}
+    try:
+        held = tomllib.loads(path.read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError) as error:
+        raise ConfigError(f"{path} cannot be read: {error}") from error
+    if not all(
+        isinstance(table, dict) and all(isinstance(value, str) for value in table.values())
+        for table in held.values()
+    ):
+        raise ConfigError(f"{path} holds a table that is no title and state as text")
+    return {name: dict(table) for name, table in held.items()}
+
+
+def merged(before: Last, written: Last) -> Last:
+    """The fields kept, those written laid over those kept, name by name."""
+    return {name: {**before.get(name, {}), **written.get(name, {})} for name in {*before, *written}}
+
+
+def write_last(record: Path, last: Last) -> None:
+    """Adapter: write the file, its names sorted; a file already holding the same is left as it
+    is, so a second push changes none."""
+    text = tomli_w.dumps({name: dict(sorted(last[name].items())) for name in sorted(last)})
+    path = record / LAST
+    if not path.is_file() or path.read_text(encoding="utf-8") != text:
+        path.write_text(text, encoding="utf-8")

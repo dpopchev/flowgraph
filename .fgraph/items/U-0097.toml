@@ -15,3 +15,12 @@ filed_during = "S-0259"
 given = "A record with the development on that holds a started Spike stated as a yes or no question, its Task completed"
 when = "fgraph land Q-0001 --message M --decision D --answer maybe is run, then the same with --answer yes"
 then = "The first landing exits 2 with a line that names yes and no and leaves the Spike in progress, and the second lands it with yes as its answer"
+
+[[tasks]]
+id = "T-1473"
+state = "backlog"
+title = "Move the check of the answer of a Spike from the parser to settled -> a word other than yes or no refused by the Spike, the parser keeping any word"
+description = "It changes src/flowgraph/criterion/model.py (the answer of Decision is the word given, a str or NO_REPLY; settled matches yes or no and else raises DecisionError; Answer keeps Reply), src/flowgraph/parser/item_commands.py (ANSWERS removed, --answer metavar WORD; 247 lines in the sample), tests/criterion/test_settled_word.py (new; its words typed as Reply), tests/parser/test_complete_answer.py (its refusal test becomes a test that the parser keeps maybe) and docs/domain-model.md (the paragraph beside the Spike file says Decision carries the word, checked when the Spike completes). The usage line becomes [--answer WORD]. S-0260 changed src/flowgraph/criterion/model.py after the sample: read it as it is. From the draft of opus-s0259; the first command exits 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/criterion/test_settled_word.py && uv run pytest -q -p no:cacheprovider tests/criterion tests/parser && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
+expected_output = "make_decision of src/flowgraph/criterion/model.py takes the word of --answer and settled refuses any word other than yes or no with \"Q-0001 is completed with its answer: yes or no\"; --answer of fgraph land and fgraph complete takes any WORD; tests/criterion/test_settled_word.py holds the refusal of maybe and the two answers"
+created = 2026-12-11 04:39:18+00:00

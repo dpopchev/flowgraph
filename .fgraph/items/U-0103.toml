@@ -13,6 +13,11 @@ progress = [
 ]
 filed_during = "S-0277"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-u0103 in a plain clone of main at b6f0d0c51: make check exit 0, \"8871 passed in 61.28s\", \"[DONE] all checks passed\"; grep -n \"def test_config_show\" tests/functional/test_status_configured.py printed \"102:    def test_config_show_lists_the_status_watch_and_time_keys(self, tmp_path: Path) -> None:\", no count in the name. Class CONFIRMS."
+on = 2026-12-11 11:12:00+00:00
+
 [criterion]
 given = "tests/functional/test_status_configured.py, whose test_config_show_lists_the_five_keys reads the last six lines of fgraph config show since S-0277 added time.zone"
 when = "make check runs"

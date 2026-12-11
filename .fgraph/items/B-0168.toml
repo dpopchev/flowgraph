@@ -21,10 +21,12 @@ seen_on = "0.55.0 at 7ea8fb547"
 
 [[tasks]]
 id = "T-1640"
-state = "started"
+state = "completed"
 title = "Read a 404 of the current iteration of a team as no iteration -> plan prints a dash with its source and push refuses naming tracker.iteration and the team"
 description = "It changes src/flowgraph/tracker/azure_team.py and tests/tracker/test_team_no_iteration.py (new: the adapter with a faked send answering 404 \"No current iteration was found\", the plan and the push through the fake tracker reading a team with no iteration; written first and seen red). If the plan or push code needs a change to print the dash or refuse, src/flowgraph/tracker/team.py is named here too; any other file is a finding. Written by the coordinator from the run of S-0290 on 2026-12-12."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_team_no_iteration.py"
 expected_output = "team_read_by of src/flowgraph/tracker/azure_team.py gives TeamDefaults with iteration None when the current-iteration GET answers 404, any other failure raising as before; with a faked send answering that 404, fgraph tracker plan with tracker.team set and tracker.iteration unset exits 0 printing its rows with the iteration \"-\" and \"# iteration: - (tracker.team TEAM)\", a set tracker.area showing with \"(tracker.area)\"; fgraph tracker push refuses before any create naming tracker.iteration and the team"
 created = 2026-12-11 23:23:49+00:00
 started = 2026-12-11 23:24:51+00:00
+completed = 2026-12-11 23:27:33+00:00
+commit = "7b751dd68603ae859f2715aedc739c58ef16a22d"

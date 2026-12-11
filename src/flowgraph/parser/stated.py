@@ -91,6 +91,7 @@ def amendment_given(args: argparse.Namespace, amended: str | None, store: Store)
     return Amendment(
         title=args.title,
         description=args.description,
+        guard=args.guard,
         given=args.given,
         when=args.when,
         then=args.then,

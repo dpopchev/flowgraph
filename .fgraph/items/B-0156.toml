@@ -19,18 +19,24 @@ seen_on = "fgraph 0.52.0"
 
 [[tasks]]
 id = "T-1529"
-state = "backlog"
+state = "completed"
 title = "Add the guard part to the amend of a Task -> amend of a Task in Backlog takes --guard"
 description = "It changes src/flowgraph/task/amend.py (TaskAmendment and amended take guard; None keeps the kind of the check; guard among the parts a Task in Backlog alone takes), src/flowgraph/work_item/amend.py (Amendment: guard), src/flowgraph/parser/stated.py (amendment_given: guard from args.guard), src/flowgraph/item/amend.py (TASK_PARTS and _of_task pass guard), src/flowgraph/parser/amend.py (the option --guard, store_const with default None, listed in BESIDE_MEANS, so the term path of amend is not refused) and tests/task/test_task_amend.py (one test). No doc holds the help of amend. The tool amend of fgraph mcp is left to its own Story. From the draft of haiku-b0156 at fc71376e5: the test failed at the parent (TypeError: unexpected keyword argument guard) and passed with the sample edit; suite 8887 passed once --guard defaulted to None (a store_true default broke 27 term amend tests). Sample patch kept at /tmp/claude-1000/s/660220019140/scratchpad/b0156-sample.patch."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/task/test_task_amend.py::test_a_guard_given_to_a_task_in_backlog_makes_its_check_a_guard && uv run ruff check src tests && uv run ruff format --check src tests && make lines'"
 expected_output = "fgraph amend T-nnnn --guard on a Task in Backlog makes its check a guard, which fgraph show lists as guard yes; left out, the kind of the check is kept; tests/task/test_task_amend.py holds the case"
 created = 2026-12-11 12:55:20+00:00
+started = 2026-12-11 12:55:40+00:00
+completed = 2026-12-11 12:56:39+00:00
+commit = "b127f3783024734eca61f819514f59ecad4bbf53"
 
 [[tasks]]
 id = "T-1530"
-state = "backlog"
+state = "completed"
 title = "Document the guard part of amend -> docs/reference.md names amend --guard of a Task in Backlog"
 description = "It changes docs/reference.md alone. From the draft of haiku-b0156: the check exited 1 at the parent."
 check = "grep -q 'amend T-0001 --guard' docs/reference.md"
 expected_output = "the paragraph of docs/reference.md on fgraph add task --guard (near line 1076) also says that fgraph amend T-0001 --guard makes the check of a Task in Backlog a guard"
 created = 2026-12-11 12:55:21+00:00
+started = 2026-12-11 12:56:43+00:00
+completed = 2026-12-11 12:58:39+00:00
+commit = "8a959278420db95063657002979009aa176a6422"

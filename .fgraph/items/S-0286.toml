@@ -24,6 +24,11 @@ depends_on = [
     "S-0281",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner opus-s0286 on main at d5dd3870d against DPS-Productlines / platform-engineering (probe 200), a record with development on, S-0001 started, pushed as AB#3937 to AB#3940, then a person's PATCH: AB#3939 Removed, AB#3938 tagged \"story; blocked\", AB#3940 Done. (1) pull under ask exited 0 printing \"S-0002 AB#3939 removed state\": S-0002 removed with reason \"AB#3939 was moved to Removed in the tracker by Popchev, Dimitar at 2026-12-11 23:09\"; (2) same pull printed \"S-0001 AB#3938 blocked blocked\": S-0001 in-progress, blocked, reason \"AB#3938 was tagged blocked in the tracker by Popchev, Dimitar at 2026-12-11 23:09\", waiting on the tracker, one commit of wi/S-0001; the tag taken off, a second pull printed \"S-0001 AB#3938 unblocked blocked\" and S-0001 is unblocked; (3) \"S-0003 AB#3940 state To Do Done Popchev, Dimitar 2026-12-11 23:09\" listed under ask, S-0003 unchanged, no write to the tracker (revs unchanged); under record a pull printed \"S-0003 AB#3940 put back state\", GET showed rev 3 To Do, S-0003 unchanged. Token in none of 216 files. AB#3937 to AB#3940 set to Removed."
+on = 2026-12-11 23:11:36+00:00
+
 [criterion]
 given = "a pushed record with a started work item, then in Azure DevOps one counterpart moved to its removed state, the counterpart of the started work item tagged blocked, and one counterpart moved to its completed state"
 when = "fgraph tracker pull"

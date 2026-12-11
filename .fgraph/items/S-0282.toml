@@ -139,7 +139,7 @@ commit = "4705b137df130f6820c8643b41404e57dcfdcc48"
 
 [[tasks]]
 id = "T-1577"
-state = "started"
+state = "completed"
 title = "Add tests/functional/test_land_tracker_refusals.py -> each refusal of a landing through the tracker is held by a test"
 description = "It changes tests/functional/test_land_tracker_refusals.py alone (new). A guard: its file is a test alone; the refusals are made by the open Task. A failing case is a finding for the coordinator, not a change to src."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_refusals.py"
@@ -147,6 +147,8 @@ guard = true
 expected_output = "one case each: a work item with no external name exits 2 naming fgraph tracker push, the branch not pushed; a remote not of Azure DevOps exits 2 with the url said without its user part, not pushed; a missing token file exits 2 naming tracker.token-file, not pushed; the fake refusing the open exits 2, the item in progress; no tracker set keeps the gh pr create lines"
 created = 2026-12-11 18:03:08+00:00
 started = 2026-12-11 18:18:51+00:00
+completed = 2026-12-11 18:20:44+00:00
+commit = "1d1d59dab73f084f14f98ec6d35dbc579d812ce0"
 
 [[knowledge]]
 kind = "decision"

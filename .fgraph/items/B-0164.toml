@@ -21,13 +21,15 @@ seen_on = "0.55.0"
 
 [[tasks]]
 id = "T-1604"
-state = "started"
+state = "completed"
 title = "Add the key tracker.tag-new and the tag filter to the drift -> an item of the tracker with no counterpart is listed as new only when it carries the tag"
 description = "It changes src/flowgraph/record/config_file.py (TrackerTable.tag_new, alias tag-new, default fgraph, pattern \\S), src/flowgraph/record/config_key.py (TRACKER_TAG_NEW), src/flowgraph/record/tracker.py (Tracker.tag_new last with its default; make_tracker fills it), src/flowgraph/across/tracker_keys.py (after TRACKER_TAG_BLOCKED), src/flowgraph/record/config_text.py (its PURPOSE), src/flowgraph/record/config_refusal.py (_TAG), src/flowgraph/tracker/drift.py (_tags and the filter in drifts_of), tests/tracker/test_drift_command.py (seen takes tags; untagged and other-tagged not listed, in step exit 0; fgraph-tagged listed; fgraph2 and FGraph not matched), tests/tracker/test_drift.py (its seen takes tags; an untagged Seen is not new), tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py (the listing line) and tests/record/config/test_config_tracker_blank.py (tag-new). From the draft of sonnet-b0164 at cd7cd9bcd: under the src sample 6 failed (the four listings, test_drift.py::test_a_counterpart_no_item_names_is_new, test_drift_command.py::test_a_drift_is_one_line_each_and_a_new_item_is_listed); with the new tests on main 2 fail."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_drift_command.py tests/tracker/test_drift.py tests/across/test_show_config.py tests/functional/test_config_command.py tests/functional/test_status_configured.py tests/record/config/test_config_tracker_blank.py"
 expected_output = "fgraph tracker drift lists a Seen no item names as \"NAME<TAB>new<TAB>TITLE\" only when its tags, split on \";\" and stripped, hold the value of tracker.tag-new as a whole entry (exact, so FGraph and fgraph2 do not match fgraph); tracker.tag-new defaults to fgraph, is listed by fgraph config show after tracker.tag-blocked, and a blank is refused \"it takes a tag\"; with only the record's own counterparts unchanged drift prints \"the record and the tracker are in step\""
 created = 2026-12-11 21:42:51+00:00
 started = 2026-12-11 21:43:35+00:00
+completed = 2026-12-11 21:46:35+00:00
+commit = "a1bcec58423aa50d34169869bf317efb8737603e"
 
 [[tasks]]
 id = "T-1605"

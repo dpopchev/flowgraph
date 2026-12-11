@@ -15,3 +15,12 @@ observed = "fgraph tracker push with git having no identity creates each counter
 expected = "a push that cannot commit is refused before its first create, with the same no-identity line, and creates nothing in the tracker."
 steps = "In an empty throwaway repository with no git identity in its environment nor config: fgraph init; set the tracker keys (tracker.name azure-devops, organization, project, area, iteration, the type and state keys, tracker.token-file to a token accepted by a test project) and fgraph add feature with one story under it, each command with GIT_AUTHOR_* and GIT_COMMITTER_* set; fgraph tracker push with no identity variables (exit 2); query the tracker for the titles of the record (one counterpart each exists); fgraph tracker push with the identity variables set; query again (two counterparts each)."
 seen_on = "0.55.0 at d916119c4"
+
+[[tasks]]
+id = "T-1645"
+state = "backlog"
+title = "Refuse a push that cannot commit before its first create -> it exits 2 with the no-identity line and creates nothing in the tracker"
+description = "It changes src/flowgraph/development/git_command.py (_has_identity made public as has_identity), src/flowgraph/development/work_tree.py (the step identity_known bound in open_git), src/flowgraph/development/no_steps.py (knows_identity, the default), src/flowgraph/tracker/said.py (_refuse_no_identity after check_on_main in push_said, under the conditions commit_written commits under, when a create is due; its docstring), tests/functional/fake_git.py (identity_known of the fake), tests/tracker/test_push_last.py (the new test, written first and seen red) and docs/reference.md (one sentence after the paragraph on a failure of the tracker while bringing a counterpart in step). From the draft of haiku-b0167 at 865af4d8b, sample diff at /tmp/claude-1000/s/660220019140/scratchpad/B-0167-sample.diff: the check exited 1 on main; full suite under the sample 9548 passed."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_last.py::test_a_push_refused_for_no_identity_creates_nothing_in_the_tracker"
+expected_output = "on the fake git refusing commits for no identity, fgraph tracker push exits 2 printing \"fgraph: error: git has no identity to commit with: set user.name and user.email\" and the fake tracker created nothing; a push with every row named makes no identity check; a push with an identity behaves as before"
+created = 2026-12-11 23:48:49+00:00

@@ -17,3 +17,12 @@ filed_during = "S-0280"
 given = "ExternalName, make_external_name and ExternalNameError in src/flowgraph/item/external.py, re-exported by src/flowgraph/tracker/port.py, and the states of a work item and of a Feature holding external_name as str | None"
 when = "fgraph tracker push, then fgraph show ID of an item it named"
 then = "the same external name is printed as before, while the states of a work item and of a Feature and the tracker port hold the one ExternalName type of src/flowgraph/work_item/external_name.py, which work_item, feature, item and tracker all import without two subpackages importing each other, and src/flowgraph/item/external.py is gone"
+
+[[knowledge]]
+kind = "decision"
+text = "The one ExternalName type lives in src/flowgraph/work_item/external_name.py, with make_external_name, ExternalNameError and held_external_name; src/flowgraph/item/external.py is removed. Why: item, feature and tracker already import work_item, and work_item imports none of them, so a module there that imports nothing of flowgraph adds no pair of subpackages importing each other. The pattern \\S of the held files stays the check at the edge; a held name is wrapped by make_external_name after parse. Not taken: a top-level src/flowgraph/external_name.py beside cli.py; checking the names tracker code builds itself, which is no part of this step. U-0107 starts after S-0286, both changing src/flowgraph/tracker/__init__.py. The Given was amended: port.py already imported the type and defined none (drafter haiku-u0107). Decided by the coordinator on 2026-12-12 under F-0052#3."
+noted = 2026-12-11 22:57:18+00:00
+about = [
+    "external-name",
+    "tracker",
+]

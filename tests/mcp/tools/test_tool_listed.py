@@ -29,7 +29,7 @@ def test_the_schema_requires_the_directory() -> None:
 
 
 def test_the_schema_takes_no_other_argument() -> None:
-    assert tool_listed(STATUS)["inputSchema"]["additionalProperties"] is False
+    assert "additionalProperties" not in tool_listed(STATUS)["inputSchema"]
 
 
 def test_the_directory_is_a_string() -> None:

@@ -35,13 +35,15 @@ commit = "4a340c346c733177f954cf00f8dbd6475733c7e0"
 
 [[tasks]]
 id = "T-1630"
-state = "started"
+state = "completed"
 title = "Type the work item and Feature states with ExternalName -> each holds ExternalName | None, a held name made by make_external_name"
 description = "It changes src/flowgraph/work_item/external_name.py (held_external_name), src/flowgraph/work_item/model.py, src/flowgraph/work_item/views.py, src/flowgraph/feature/state.py, src/flowgraph/feature/views.py, src/flowgraph/work_item/primitives.py, src/flowgraph/work_item/detail_file.py, src/flowgraph/work_item/file.py, src/flowgraph/feature/file.py, src/flowgraph/work_item/external.py (named_work_item takes ExternalName), src/flowgraph/tracker/__init__.py (_external_names returns dict[str, ExternalName]) and tests/work_item/test_external_state_type.py (new: the work item and the Feature twin). The lane greps docs/domain-model.md and docs/reference.md for item/external before its commit and reports any line. From the draft of haiku-u0107: the check exited 2 on main; full suite and pyright clean under the sample."
 check = "uv run pytest -q -p no:cacheprovider tests/work_item/test_external_state_type.py"
 expected_output = "the external_name field of every work item state and Feature state is ExternalName | None (typing.get_type_hints of WorkItem and of a Feature state); held_external_name(text) of src/flowgraph/work_item/external_name.py wraps a held name, raising ExternalNameError on a blank one; fgraph show prints the name as before"
 created = 2026-12-11 22:57:21+00:00
 started = 2026-12-11 23:23:40+00:00
+completed = 2026-12-11 23:27:59+00:00
+commit = "650756c523a47569dcff4ea7b0a677f3a3e12b9b"
 
 [[knowledge]]
 kind = "decision"

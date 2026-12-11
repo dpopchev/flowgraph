@@ -50,10 +50,12 @@ class AzureRequest:
 
 @dataclass(frozen=True)
 class Answer:
-    """What Azure DevOps answered: the status and the bytes of the body."""
+    """What Azure DevOps answered: the status, the bytes of the body, and the reason it gave in
+    its X-TFS-ServiceError header as sent (url-encoded), empty when it gave none."""
 
     status: int
     body: bytes
+    service_error: str = ""
 
 
 # Send the request and give the answer, whatever its status. Raises TrackerError when no answer

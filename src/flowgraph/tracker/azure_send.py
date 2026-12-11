@@ -40,7 +40,8 @@ def sender(token: str) -> Send:
             with urllib.request.urlopen(http, timeout=TIMEOUT) as response:
                 return Answer(response.status, response.read())
         except urllib.error.HTTPError as error:
-            return Answer(error.code, error.read() if error.fp is not None else b"")
+            reason = error.headers.get("X-TFS-ServiceError", "") or ""
+            return Answer(error.code, error.read() if error.fp is not None else b"", reason)
         except (urllib.error.URLError, TimeoutError) as error:
             raise TrackerError(f"{request.method} {request.url} got no answer") from error
 

@@ -101,3 +101,15 @@ about = [
     "bug",
     "form",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The red of the Tasks of S-0260 is settled by the draft: drafter sonnet-s0260 saw each check fail on main, and the criterion run at 3c931c10 confirmed the behavior; the missing sentence of docs/domain-model.md is filed as U-0100. On the word of the developer of 2026-12-11 (close)."
+noted = 2026-12-11 06:53:38+00:00
+about = [
+    "bug",
+    "form",
+]
+supersedes = [
+    "S-0260#1",
+]

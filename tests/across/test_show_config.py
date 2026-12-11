@@ -61,6 +61,11 @@ def test_a_configuration_without_a_key_written_lists_every_key_at_its_default() 
         "tracker.state-in-progress = none\n"
         "tracker.state-completed = none\n"
         "tracker.state-removed = none\n"
+        "tracker.tag-feature = none\n"
+        "tracker.tag-story = none\n"
+        "tracker.tag-bug = none\n"
+        "tracker.tag-spike = none\n"
+        "tracker.tag-upkeep = none\n"
     )
 
 
@@ -101,6 +106,11 @@ def test_a_configuration_with_every_key_written_lists_each_as_the_file_writes_it
         "tracker.state-in-progress = none\n"
         "tracker.state-completed = none\n"
         "tracker.state-removed = none\n"
+        "tracker.tag-feature = none\n"
+        "tracker.tag-story = none\n"
+        "tracker.tag-bug = none\n"
+        "tracker.tag-spike = none\n"
+        "tracker.tag-upkeep = none\n"
     )
 
 

@@ -26,7 +26,7 @@ def test_the_plan_lists_the_features_first_then_the_work_items_by_id_with_their_
     tracker = make_config(NAMED + TYPES + STATES).tracker
     assert (
         plan_text(ROWS, tracker)
-        == "F-0001\tEpic\tTo Do\nB-0001\tBug\tRemoved\nS-0001\tIssue\tDoing\n"
+        == "F-0001\tEpic\tTo Do\t-\nB-0001\tBug\tRemoved\t-\nS-0001\tIssue\tDoing\t-\n"
     )
 
 
@@ -52,3 +52,10 @@ def test_a_bucket_with_no_state_is_refused_naming_its_key() -> None:
     ).tracker
     with pytest.raises(ConfigError, match=r"tracker\.state-in-progress"):
         plan_text(ROWS, tracker)
+
+
+def test_a_tag_set_for_a_kind_is_the_fourth_column_and_an_unset_one_is_a_dash() -> None:
+    tracker = make_config(NAMED + TYPES + STATES + '"tag-story" = "story"\n').tracker
+    assert plan_text(ROWS, tracker) == (
+        "F-0001\tEpic\tTo Do\t-\nB-0001\tBug\tRemoved\t-\nS-0001\tIssue\tDoing\tstory\n"
+    )

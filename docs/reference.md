@@ -2018,6 +2018,11 @@ fgraph config show
 # tracker.state-in-progress = none
 # tracker.state-completed = none
 # tracker.state-removed = none
+# tracker.tag-feature = none
+# tracker.tag-story = none
+# tracker.tag-bug = none
+# tracker.tag-spike = none
+# tracker.tag-upkeep = none
 ```
 
 `none` is how a key that holds no value is listed: `parallel` without a
@@ -2063,8 +2068,8 @@ fgraph tracker plan
 fgraph config set tracker.type-feature Epic
 fgraph config set tracker.type-story Issue
 fgraph tracker plan
-# F-0001	Epic	To Do
-# S-0001	Issue	Doing
+# F-0001	Epic	To Do	-
+# S-0001	Issue	Doing	story
 ```
 
 The Features come first, then the work items by id; the columns are separated by
@@ -2076,6 +2081,11 @@ state of the counterpart of an item in each bucket, as `To Do`, `Doing`, `Done`
 and `Removed`; a blocked item is in `in-progress`. The third column of the plan
 is that state, and a bucket the plan needs with no state refuses it as an
 unmapped kind does, naming `tracker.state-BUCKET`.
+
+`tracker.tag-feature`, `-story`, `-bug`, `-spike` and `-upkeep` name the tag
+the counterpart of an item of that kind carries, as `story` for a Story. The
+fourth column of the plan is that tag, and `-` when the key is unset: an unset
+tag is never refused.
 
 `tracker.type-feature`, `-story`, `-bug`, `-spike` and `-upkeep` name the type
 the counterpart of an item of that kind takes in the tracker, as `Epic` for a
@@ -2147,6 +2157,11 @@ fgraph config show
 # tracker.state-in-progress = none
 # tracker.state-completed = none
 # tracker.state-removed = none
+# tracker.tag-feature = none
+# tracker.tag-story = none
+# tracker.tag-bug = none
+# tracker.tag-spike = none
+# tracker.tag-upkeep = none
 ```
 
 VALUE is a text, read by what its key takes and never guessed from the text,
@@ -2189,6 +2204,11 @@ so `fgraph config set development.gate true` names the command `true`:
 | `tracker.state-in-progress` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-in-progress "To Do"` |
 | `tracker.state-completed` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-completed "To Do"` |
 | `tracker.state-removed` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-removed "To Do"` |
+| `tracker.tag-feature` | a tag of the tracker | `fgraph config set tracker.tag-feature feature` |
+| `tracker.tag-story` | a tag of the tracker | `fgraph config set tracker.tag-story story` |
+| `tracker.tag-bug` | a tag of the tracker | `fgraph config set tracker.tag-bug bug` |
+| `tracker.tag-spike` | a tag of the tracker | `fgraph config set tracker.tag-spike spike` |
+| `tracker.tag-upkeep` | a tag of the tracker | `fgraph config set tracker.tag-upkeep upkeep` |
 
 The whole file is read back as a configuration before it replaces the one in
 the record. A key the configuration does not have, a value the key does not

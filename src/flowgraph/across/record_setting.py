@@ -45,6 +45,7 @@ from flowgraph.record.config import (
     Settings,
     make_config,
     tracker_state,
+    tracker_tag,
     tracker_type,
 )
 from flowgraph.record.config_text import settings_text
@@ -147,6 +148,10 @@ KEYS = (
             lambda config, bucket=bucket: config.tracker.states.get(bucket),
         )
         for bucket in TRACKER_BUCKETS
+    ),
+    *(
+        Key(tracker_tag(kind), Takes.TEXT, lambda config, kind=kind: config.tracker.tags.get(kind))
+        for kind in TRACKER_KINDS
     ),
 )
 

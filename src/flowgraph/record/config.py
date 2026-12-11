@@ -95,6 +95,7 @@ TRACKER_BUCKETS = config_key.TRACKER_BUCKETS
 TRACKER_KINDS = config_key.TRACKER_KINDS
 TRACKER_NAME = config_key.TRACKER_NAME
 tracker_state = config_key.tracker_state
+tracker_tag = config_key.tracker_tag
 tracker_type = config_key.tracker_type
 
 # The file of the configuration inside a record.
@@ -108,6 +109,7 @@ class Tracker:
     name: TrackerName | None
     types: Mapping[str, str]
     states: Mapping[str, str]
+    tags: Mapping[str, str]
 
 
 @dataclass(frozen=True)
@@ -158,10 +160,18 @@ def _make_tracker(table: TrackerTable) -> Tracker:
         "completed": table.state_completed,
         "removed": table.state_removed,
     }
+    tags = {
+        "feature": table.tag_feature,
+        "story": table.tag_story,
+        "bug": table.tag_bug,
+        "spike": table.tag_spike,
+        "upkeep": table.tag_upkeep,
+    }
     return Tracker(
         name=table.name,
         types={kind: kept for kind, kept in types.items() if kept is not None},
         states={bucket: kept for bucket, kept in states.items() if kept is not None},
+        tags={kind: kept for kind, kept in tags.items() if kept is not None},
     )
 
 

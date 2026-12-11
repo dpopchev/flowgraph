@@ -48,6 +48,11 @@ def tracker_type(kind: str) -> str:
     return f"tracker.type-{kind}"
 
 
+def tracker_tag(kind: str) -> str:
+    """The key that names the tag of the counterpart of an item of that kind."""
+    return f"tracker.tag-{kind}"
+
+
 # The buckets of the flow a counterpart is in, as a key names each.
 TRACKER_BUCKETS = ("backlog", "in-progress", "completed", "removed")
 

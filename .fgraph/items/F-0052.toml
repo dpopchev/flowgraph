@@ -49,3 +49,12 @@ about = [
     "backlog",
     "feature",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "S-0287 is amended from the decision of Q-0013: fgraph tracker pull lists an item created in the tracker with a ready fgraph add line and never adds it, in place of putting it in the Backlog under an id of its own; its title and its Then (now four invariants) changed, as its description said they would. Criterion 4 of F-0052 holds in that the developer gets every such item into the Backlog with its external name by one command fgraph prints. Made by the coordinator on 2026-12-11 under F-0052#3."
+noted = 2026-12-11 21:10:01+00:00
+about = [
+    "tracker",
+    "backlog",
+]

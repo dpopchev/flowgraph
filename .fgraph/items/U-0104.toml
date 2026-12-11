@@ -1,0 +1,16 @@
+id = "U-0104"
+state = "backlog"
+title = "Keep the docstring of Amendment in src/flowgraph/work_item/amend.py in step with the Task parts it lists, guard among them"
+description = "From the hand-back of lane haiku-b0156: it added guard to TASK_PARTS so --guard given to a work item is refused, not silently ignored, and left the docstring of Amendment saying only output and check are Task parts."
+about = [
+    "task",
+    "guard",
+]
+complexity = "low"
+created = 2026-12-11 13:00:53+00:00
+filed_during = "B-0156"
+
+[criterion]
+given = "main after B-0156, where TASK_PARTS of src/flowgraph/work_item/amend.py holds guard beside output and check"
+when = "fgraph amend S-nnnn --guard is run on a Story in Backlog"
+then = "it is still refused as a part only a Task states, and the docstring of Amendment names guard among the Task parts"

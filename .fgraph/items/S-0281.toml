@@ -64,13 +64,15 @@ commit = "bdbbb33d1ffcd2c7bed93737e6288e5f69705d43"
 
 [[tasks]]
 id = "T-1563"
-state = "started"
+state = "completed"
 title = "Add the blocked flag to the rows of the push and the pure choice of the steps -> steps_of names the items to bring in step"
 description = "It changes src/flowgraph/tracker/step.py (new), src/flowgraph/tracker/push.py (the blocked field only), src/flowgraph/tracker/__init__.py (push_rows) and tests/tracker/test_step.py (new). From the draft of sonnet-s0281: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_step.py"
 expected_output = "PushRow.blocked (true for a blocked work item or Feature) filled by push_rows; steps_of(before_rows, after_rows, tracker) of src/flowgraph/tracker/step.py returns a Step per item with an external name whose bucket or blocked flag changed, steps_of(None, rows, tracker) every named item; an unmapped type or state raises ConfigError as the plan does"
 created = 2026-12-11 17:27:32+00:00
 started = 2026-12-11 17:30:43+00:00
+completed = 2026-12-11 17:31:35+00:00
+commit = "6fa53531f2a892457622202b0e895cad9aea3399"
 
 [[tasks]]
 id = "T-1564"

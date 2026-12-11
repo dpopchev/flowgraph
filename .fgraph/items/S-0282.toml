@@ -163,3 +163,13 @@ about = [
 governs = [
     "src/flowgraph/development/approval.py",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Three calls lane opus-s0282 made that the brief left open, for the developer to settle at the close of F-0051: a pull request the tracker answers completed runs no development.gate (the host made the merge; only check_completes runs); the description of the pull request equals its title; the find of a pull request targets main alone."
+noted = 2026-12-11 18:21:26+00:00
+mark = "open"
+about = [
+    "landing",
+    "pull-request",
+]

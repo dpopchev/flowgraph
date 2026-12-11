@@ -81,12 +81,13 @@ commit = "84f658015381ae8fa4565c3bfb3eb56d018a1136"
 
 [[tasks]]
 id = "T-1548"
-state = "backlog"
+state = "started"
 title = "Keep the external name of each counterpart fgraph tracker push creates -> its item file holds it, fgraph show prints it, and the push is one commit of the record"
 description = "It changes src/flowgraph/tracker/push.py, src/flowgraph/tracker/__init__.py, src/flowgraph/work_item/ports.py or src/flowgraph/work_item/external.py (new; the change function that names a work item), src/flowgraph/feature/state.py (naming a Feature), src/flowgraph/parser/command.py (the commit, through commit_written), tests/tracker/test_push_names.py (new) and docs/reference.md (the push section). From the draft of opus-s0280: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_names.py"
 expected_output = "after a push on the fake, fgraph show S-0001 and F-0001 print the names the fake gave, the files hold external_name, and one commit holds the files"
 created = 2026-12-11 15:08:13+00:00
+started = 2026-12-11 15:37:29+00:00
 
 [[tasks]]
 id = "T-1549"

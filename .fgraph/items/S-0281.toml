@@ -28,13 +28,15 @@ invariants = [
 
 [[tasks]]
 id = "T-1560"
-state = "started"
+state = "completed"
 title = "Move the tracker push case out of src/flowgraph/parser/command.py -> command.py at 241 lines or fewer, the push unchanged"
 description = "It changes src/flowgraph/parser/command.py (245 lines) and src/flowgraph/tracker/said.py (new). A refactoring under green, giving room for the follow of T-F. From the draft of sonnet-s0281 at 8a39b0798: the check exited 1 on main."
 check = "bash -c 'test \"$(wc -l < src/flowgraph/parser/command.py)\" -le 241 && test -f src/flowgraph/tracker/said.py && uv run pytest -q -p no:cacheprovider tests/tracker'"
 expected_output = "src/flowgraph/tracker/said.py holds push_said(store, config, open_tracker, record, open_git), the body of the case \"tracker\" push (push, commit, raise the failure), called by src/flowgraph/parser/command.py; the tracker tests pass unchanged"
 created = 2026-12-11 17:27:29+00:00
 started = 2026-12-11 17:27:53+00:00
+completed = 2026-12-11 17:28:18+00:00
+commit = "52d7a0fa9469932de4c91e242d867387393b4e99"
 
 [[tasks]]
 id = "T-1561"

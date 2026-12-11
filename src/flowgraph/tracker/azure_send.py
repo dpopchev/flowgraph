@@ -12,7 +12,7 @@ from flowgraph.tracker.azure import (
     created_by,
     request_json,
 )
-from flowgraph.tracker.azure_pull import found_by, opened_by
+from flowgraph.tracker.azure_pull import approved_by, completed_by, found_by, opened_by
 from flowgraph.tracker.azure_step import stepped_by
 from flowgraph.tracker.port import Port, TrackerAccess, TrackerError
 
@@ -48,4 +48,11 @@ def sender(token: str) -> Send:
 def open_azure(access: TrackerAccess) -> Port:
     """Adapter: the port to the project of Azure DevOps the access names."""
     send = sender(access.token)
-    return Port(created_by(send, access), stepped_by(send, access), opened_by(send), found_by(send))
+    return Port(
+        created_by(send, access),
+        stepped_by(send, access),
+        opened_by(send),
+        found_by(send),
+        approved_by(send),
+        completed_by(send),
+    )

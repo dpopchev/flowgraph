@@ -1,5 +1,8 @@
 """The tracker a record mirrors its items in: the plan of their counterparts, and their push."""
 
+from collections.abc import Mapping
+from dataclasses import dataclass
+
 from flowgraph.feature.state import named_feature
 from flowgraph.graph import nodes_and_edges
 from flowgraph.item.commands import Written
@@ -9,8 +12,15 @@ from flowgraph.record.tracker import Tracker
 from flowgraph.status import rows_by_id
 from flowgraph.store.store import Store
 from flowgraph.tracker.plan import KINDS, PlanRow, plan_text
-from flowgraph.tracker.port import ExternalName, OpenTracker
-from flowgraph.tracker.push import PushRow, ToCreate, named_under, to_create, tracker_access
+from flowgraph.tracker.port import ExternalName, OpenTracker, TrackerError
+from flowgraph.tracker.push import (
+    PushRow,
+    ToCreate,
+    named_under,
+    names_held,
+    to_create,
+    tracker_access,
+)
 from flowgraph.work_item.external import named_work_item
 
 # The message of the commit of the names a push keeps.
@@ -70,21 +80,48 @@ def _keep_name(store: Store, each: ToCreate, name: ExternalName) -> None:
     store.save_work_item(named_work_item(item, name))
 
 
-def push_written(store: Store, tracker: Tracker, open_tracker: OpenTracker) -> Written:
+@dataclass(frozen=True)
+class Pushed:
+    """What a push wrote, the names of the counterparts it created, and the failure of the
+    tracker that ended it early, none when every counterpart was created."""
+
+    written: Written
+    failure: TrackerError | None = None
+
+
+def _pushed(created: Mapping[str, ExternalName], failure: TrackerError | None = None) -> Pushed:
+    """The write of the names created, a line each, and the failure, naming what was kept."""
+    out = "".join(f"{item}\t{name}\n" for item, name in created.items())
+    if failure is None:
+        return Pushed(Written(out, MESSAGE))
+    kept = ", ".join(created) or "none"
+    told = TrackerError(f"{failure} -- the names of the counterparts created are kept: {kept}")
+    return Pushed(Written(out, MESSAGE), told)
+
+
+def push_written(store: Store, tracker: Tracker, open_tracker: OpenTracker) -> Pushed:
     """Create the counterpart of each Feature and work item, and keep its name on its item.
 
     The Features are created first, so a work item is created under the counterpart of its
-    Feature. Each item created is saved with its external name; what the write says is a line
-    per counterpart, its id and its name. Raises ConfigError as the plan does before the tracker
-    is opened, so nothing is sent then, and TrackerError when the tracker refuses or fails.
+    Feature, the name it holds or the one just given. An item that has a name is skipped. Each
+    item created is saved with its external name; what the write says is a line per counterpart,
+    its id and its name. A TrackerError of the tracker ends the push: the names got before it
+    are kept and the failure is given back with them. Raises ConfigError as the plan does
+    before the tracker is opened, so nothing is sent then.
     """
-    creating = to_create(push_rows(store), tracker)
+    rows = push_rows(store)
+    creating = to_create(rows, tracker)
     create = open_tracker(tracker_access(tracker))
-    names: dict[str, ExternalName] = {}
+    names = names_held(rows)
+    created: dict[str, ExternalName] = {}
     for each in creating:
-        names[each.id] = create(named_under(each, names))
-        _keep_name(store, each, names[each.id])
-    return Written("".join(f"{item}\t{name}\n" for item, name in names.items()), MESSAGE)
+        try:
+            name = create(named_under(each, names))
+        except TrackerError as failure:
+            return _pushed(created, failure)
+        names[each.id] = created[each.id] = name
+        _keep_name(store, each, name)
+    return _pushed(created)
 
 
-__all__ = ["KINDS", "PlanRow", "plan_output", "plan_text", "push_written"]
+__all__ = ["KINDS", "PlanRow", "Pushed", "plan_output", "plan_text", "push_written"]

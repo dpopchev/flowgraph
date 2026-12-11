@@ -50,15 +50,22 @@ def tracker_access(tracker: Tracker) -> TrackerAccess:
     return TrackerAccess(tracker.name)
 
 
+def names_held(rows: Iterable[PushRow]) -> dict[str, ExternalName]:
+    """The external name of each item that has one, under its id."""
+    return {row.id: ExternalName(row.external_name) for row in rows if row.external_name}
+
+
 def to_create(rows: Iterable[PushRow], tracker: Tracker) -> list[ToCreate]:
     """The counterparts to create, the Features first, then the work items by id.
 
+    An item that has an external name has its counterpart already, so none is created for it.
     Raises ConfigError as the plan does, naming the key to set, when the record names no
     tracker, or no type for the kind of an item, or no state for its bucket.
     """
     listed = list(rows)
     plan_text((PlanRow(row.id, row.kind, row.bucket) for row in listed), tracker)
-    ordered = sorted(listed, key=lambda row: (row.kind != "feature", row.id))
+    unnamed = [row for row in listed if row.external_name is None]
+    ordered = sorted(unnamed, key=lambda row: (row.kind != "feature", row.id))
     return [
         ToCreate(
             row.id,

@@ -2126,6 +2126,17 @@ Each item created keeps that name as its external name, which `fgraph show`
 lists, and the push commits the files of those items in one commit of the
 record.
 
+A tracker that refuses or fails midway ends the push with exit 2 naming the
+failure and the items whose names were kept: the names got before it are
+written and committed all the same, and the next run creates only the items
+left, under the names their Features already hold, so no counterpart is made
+twice:
+
+```sh
+fgraph tracker push
+# fgraph: error: POST https://dev.azure.com/org/P/_apis/wit/workitems/$Issue returned 503 -- the names of the counterparts created are kept: F-0001
+```
+
 It refuses as the plan refuses, before any call to the tracker: a kind with no
 type or a bucket with no state exits 2 naming its key, and nothing is sent. It
 takes the lock of the record; the plan does not.

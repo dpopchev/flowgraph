@@ -217,6 +217,16 @@ class FakeGit:
         origin.heads["main"] = sha
         return sha
 
+    def commit_on_origin(self, name: str, content: str, message: str) -> str:
+        """Commit the file on main on the origin, as another developer does; the sha."""
+        origin = self.remote()
+        head = self.commits[origin.heads["main"]]
+        tree = {**head.tree, name: content.encode()}
+        sha = hashlib.sha1(f"{len(self.commits)} {message}".encode()).hexdigest()
+        self.commits[sha] = Commit(sha, message, tree, (head.sha,), head.after | {head.sha})
+        origin.heads["main"] = sha
+        return sha
+
     def pull(self, top: Path) -> None:
         """Fast-forward the branch of the folder to where the origin holds it."""
         self.fast_forward(top, self.worktrees[top], self.remote().heads[self.worktrees[top]])

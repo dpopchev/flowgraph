@@ -91,7 +91,11 @@ def test_show_lists_every_key_at_its_default_on_a_record_without_a_config_file(
         "tracker.type-story = none\n"
         "tracker.type-bug = none\n"
         "tracker.type-spike = none\n"
-        "tracker.type-upkeep = none\n",
+        "tracker.type-upkeep = none\n"
+        "tracker.state-backlog = none\n"
+        "tracker.state-in-progress = none\n"
+        "tracker.state-completed = none\n"
+        "tracker.state-removed = none\n",
         "",
     )
 

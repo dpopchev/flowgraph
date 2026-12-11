@@ -84,6 +84,11 @@ class TrackerTable(_Table):
     type_bug: str | None = Field(default=None, alias="type-bug", pattern=r"\S")
     type_spike: str | None = Field(default=None, alias="type-spike", pattern=r"\S")
     type_upkeep: str | None = Field(default=None, alias="type-upkeep", pattern=r"\S")
+    # A text that holds a character other than a blank: the state of the counterpart of a bucket.
+    state_backlog: str | None = Field(default=None, alias="state-backlog", pattern=r"\S")
+    state_in_progress: str | None = Field(default=None, alias="state-in-progress", pattern=r"\S")
+    state_completed: str | None = Field(default=None, alias="state-completed", pattern=r"\S")
+    state_removed: str | None = Field(default=None, alias="state-removed", pattern=r"\S")
 
 
 class ConfigFile(_Table):

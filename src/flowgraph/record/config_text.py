@@ -47,6 +47,10 @@ PURPOSE: Mapping[str, str] = {
     "tracker.type-bug": f"The type of the counterpart of a Bug{_UNSET}.",
     "tracker.type-spike": f"The type of the counterpart of a Spike{_UNSET}.",
     "tracker.type-upkeep": f"The type of the counterpart of an Upkeep{_UNSET}.",
+    "tracker.state-backlog": f"The state of the counterpart of an item in backlog{_UNSET}.",
+    "tracker.state-in-progress": f"The state of the counterpart of an item in-progress{_UNSET}.",
+    "tracker.state-completed": f"The state of the counterpart of a completed item{_UNSET}.",
+    "tracker.state-removed": f"The state of the counterpart of a removed item{_UNSET}.",
     "time.zone": f"The IANA zone every time is shown in, as Europe/Sofia{_UNSET}.",
 }
 

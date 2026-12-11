@@ -57,6 +57,10 @@ def test_a_configuration_without_a_key_written_lists_every_key_at_its_default() 
         "tracker.type-bug = none\n"
         "tracker.type-spike = none\n"
         "tracker.type-upkeep = none\n"
+        "tracker.state-backlog = none\n"
+        "tracker.state-in-progress = none\n"
+        "tracker.state-completed = none\n"
+        "tracker.state-removed = none\n"
     )
 
 
@@ -93,6 +97,10 @@ def test_a_configuration_with_every_key_written_lists_each_as_the_file_writes_it
         "tracker.type-bug = none\n"
         "tracker.type-spike = none\n"
         "tracker.type-upkeep = none\n"
+        "tracker.state-backlog = none\n"
+        "tracker.state-in-progress = none\n"
+        "tracker.state-completed = none\n"
+        "tracker.state-removed = none\n"
     )
 
 

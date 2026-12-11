@@ -35,6 +35,7 @@ from flowgraph.record.config import (
     DEVELOPMENT_SHARED_PATHS,
     DEVELOPMENT_TEST_PATHS,
     GIT_COMMIT,
+    TRACKER_BUCKETS,
     TRACKER_KINDS,
     TRACKER_NAME,
     Config,
@@ -43,6 +44,7 @@ from flowgraph.record.config import (
     SaveSettings,
     Settings,
     make_config,
+    tracker_state,
     tracker_type,
 )
 from flowgraph.record.config_text import settings_text
@@ -137,6 +139,14 @@ KEYS = (
             tracker_type(kind), Takes.TEXT, lambda config, kind=kind: config.tracker.types.get(kind)
         )
         for kind in TRACKER_KINDS
+    ),
+    *(
+        Key(
+            tracker_state(bucket),
+            Takes.TEXT,
+            lambda config, bucket=bucket: config.tracker.states.get(bucket),
+        )
+        for bucket in TRACKER_BUCKETS
     ),
 )
 

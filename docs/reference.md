@@ -2014,6 +2014,10 @@ fgraph config show
 # tracker.type-bug = none
 # tracker.type-spike = none
 # tracker.type-upkeep = none
+# tracker.state-backlog = none
+# tracker.state-in-progress = none
+# tracker.state-completed = none
+# tracker.state-removed = none
 ```
 
 `none` is how a key that holds no value is listed: `parallel` without a
@@ -2059,13 +2063,19 @@ fgraph tracker plan
 fgraph config set tracker.type-feature Epic
 fgraph config set tracker.type-story Issue
 fgraph tracker plan
-# F-0001	Epic
-# S-0001	Issue
+# F-0001	Epic	To Do
+# S-0001	Issue	Doing
 ```
 
 The Features come first, then the work items by id; the columns are separated by
 a tab, the second the type under `tracker.type-KIND`. A kind of the record with
 no type refuses the whole plan: exit 2 naming its key, and no line printed.
+
+`tracker.state-backlog`, `-in-progress`, `-completed` and `-removed` name the
+state of the counterpart of an item in each bucket, as `To Do`, `Doing`, `Done`
+and `Removed`; a blocked item is in `in-progress`. The third column of the plan
+is that state, and a bucket the plan needs with no state refuses it as an
+unmapped kind does, naming `tracker.state-BUCKET`.
 
 `tracker.type-feature`, `-story`, `-bug`, `-spike` and `-upkeep` name the type
 the counterpart of an item of that kind takes in the tracker, as `Epic` for a
@@ -2133,6 +2143,10 @@ fgraph config show
 # tracker.type-bug = none
 # tracker.type-spike = none
 # tracker.type-upkeep = none
+# tracker.state-backlog = none
+# tracker.state-in-progress = none
+# tracker.state-completed = none
+# tracker.state-removed = none
 ```
 
 VALUE is a text, read by what its key takes and never guessed from the text,
@@ -2171,6 +2185,10 @@ so `fgraph config set development.gate true` names the command `true`:
 | `tracker.type-bug` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-bug Issue` |
 | `tracker.type-spike` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-spike Issue` |
 | `tracker.type-upkeep` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-upkeep Issue` |
+| `tracker.state-backlog` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-backlog "To Do"` |
+| `tracker.state-in-progress` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-in-progress "To Do"` |
+| `tracker.state-completed` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-completed "To Do"` |
+| `tracker.state-removed` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-removed "To Do"` |
 
 The whole file is read back as a configuration before it replaces the one in
 the record. A key the configuration does not have, a value the key does not

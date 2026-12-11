@@ -48,6 +48,15 @@ def tracker_type(kind: str) -> str:
     return f"tracker.type-{kind}"
 
 
+# The buckets of the flow a counterpart is in, as a key names each.
+TRACKER_BUCKETS = ("backlog", "in-progress", "completed", "removed")
+
+
+def tracker_state(bucket: str) -> str:
+    """The key that names the state of the counterpart of an item in that bucket."""
+    return f"tracker.state-{bucket}"
+
+
 # The key that turns the commits of the record off, as a refusal names it.
 GIT_COMMIT = "git.commit"
 

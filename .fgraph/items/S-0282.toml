@@ -115,12 +115,13 @@ commit = "41ef3a820c268db568bfe508ccde2610e8c5589f"
 
 [[tasks]]
 id = "T-1575"
-state = "backlog"
+state = "started"
 title = "Add the pull request calls to the Azure DevOps adapter -> open_azure creates and finds a pull request over REST api 7.1"
 description = "It changes src/flowgraph/tracker/azure_pull.py (new), src/flowgraph/tracker/azure.py (AzureRequest gains a JSON document body with a default, beside the JSON-patch one), src/flowgraph/tracker/azure_send.py (Content-Type application/json for a document; open_azure wiring) and tests/tracker/test_azure_pull.py (new, a faked send). Reference: board 1 at c43daacd of ~/.claude, skills/board/scripts/boardlib/, read with git show. From the draft of opus-s0282: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_pull.py"
 expected_output = "src/flowgraph/tracker/azure_pull.py builds the POST of a pull request (sourceRefName, targetRefName, title, description, workItemRefs, completionOptions.transitionWorkItems false, no autoCompleteSetBy) and the GET by source and target branch with status all, taking the highest pullRequestId as active, completed (with lastMergeCommit.commitId) or abandoned; the url is HOST/org/project/_git/repo/pullrequest/id; 401, 203 or an answer that is no JSON raises TokenRefusedError; open_azure puts both on the Port"
 created = 2026-12-11 18:03:06+00:00
+started = 2026-12-11 18:16:39+00:00
 
 [[tasks]]
 id = "T-1576"

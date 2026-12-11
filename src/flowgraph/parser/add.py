@@ -5,6 +5,7 @@ import argparse
 
 from flowgraph.parser.base import Commands, new_command
 from flowgraph.parser.case import case_split
+from flowgraph.parser.renamed import refuse_renamed
 
 
 def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
@@ -17,6 +18,7 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
     story.add_argument("title", metavar="TITLE", help="what is true once the Story is completed")
     story.add_argument("--given", required=True, metavar="STATE", help="the initial state")
     story.add_argument("--when", required=True, metavar="ACTION", help="the action")
+    refuse_renamed(story, "--rule", "--invariant")
     then = story.add_mutually_exclusive_group(required=True)
     then.add_argument("--then", metavar="STATE", help="the expected state")
     then.add_argument(
@@ -55,6 +57,7 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
     upkeep.add_argument("title", metavar="TITLE", help="what is true once it is completed")
     upkeep.add_argument("--given", required=True, metavar="STATE", help="the initial state")
     upkeep.add_argument("--when", required=True, metavar="ACTION", help="the action that runs")
+    refuse_renamed(upkeep, "--rule", "--invariant")
     then_upkeep = upkeep.add_mutually_exclusive_group(required=True)
     then_upkeep.add_argument("--then", metavar="STATE", help="what still holds")
     then_upkeep.add_argument(

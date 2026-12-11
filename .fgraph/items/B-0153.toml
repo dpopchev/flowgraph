@@ -1,5 +1,5 @@
 id = "B-0153"
-state = "backlog"
+state = "started"
 title = "Cut the help lines of --answer that say a Spike is answered yes or no alone, in fgraph land --help and fgraph complete --help, from two to none"
 description = "From the inbox note 2026-12-11-claude-mcp-tool-flags.md, sent by the coordinator session of ~/.claude on 2026-12-11; filed as its sender wrote it. fgraph 0.50.0 enforced the answer of a Spike with options by refusing any other answer (Finding S-0064#4 of ~/.claude, seen then in a throwaway repository, since removed). Run again on 2026-12-11 by the coordinator of this record on fgraph 0.51.0: both lines print as observed. The sender could not tell whether this help line was sent here before; the inbox held this one note on 2026-12-11."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 11:25:45+00:00
+started = 2026-12-11 11:35:58+00:00
+agent = "haiku-b0153"
 
 [criterion]
 observed = "fgraph land --help and fgraph complete --help both exit 0 and print the line \"--answer WORD    the yes or no of the hypothesis, of a Spike\"."

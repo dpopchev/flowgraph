@@ -21,13 +21,15 @@ seen_on = "fgraph 0.55.0 (main at 3894559c2)"
 
 [[tasks]]
 id = "T-1587"
-state = "started"
+state = "completed"
 title = "Write the external name of a started work item in the file its worktree holds, one commit of its branch -> a push of a record with a started Story exits 0, fgraph show prints the name, and a second push creates nothing"
 description = "It changes src/flowgraph/development/worktrees.py (written_in(record, open_git, item_id): the record of the worktree a started work item's Tasks are written in, None otherwise), src/flowgraph/tracker/__init__.py (push_written takes elsewhere, a mapping of item id to Store; _keep_name saves there), src/flowgraph/tracker/said.py (push_said opens the store of each unnamed started work item with a worktree, commits each in its worktree after the push, then main), tests/tracker/started.py (new helper), tests/tracker/test_push_started.py (new), docs/reference.md (the push section) and docs/domain-model.md (a bullet beside the S-0138 block and unblock one). From the draft of opus-b0162 at e5211780f: reproduced on the fake (exit 2 \"S-0001 is started: its Tasks are written in its worktree\", four counterparts after two pushes); the check exited 4 on main; 6 of its tests fail at the parent; sample full suite 9245 passed."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_started.py"
 expected_output = "on the fake git and tracker with F-0001 and S-0001 started, fgraph tracker push on main exits 0; fgraph show S-0001 prints \"  external name AB#2\" on main and in the worktree; the head of wi/S-0001-first holds external_name in .fgraph/items/S-0001.toml with nothing left uncommitted there; a second push creates no counterpart and moves neither main nor the branch; a block in the worktree after the push steps AB#2 as blocked; after the landing main's file holds the name"
 created = 2026-12-11 20:20:36+00:00
 started = 2026-12-11 20:22:53+00:00
+completed = 2026-12-11 20:26:01+00:00
+commit = "8f087f4dd7954f98014fe6cc7dde0a683e9a568d"
 
 [[tasks]]
 id = "T-1588"

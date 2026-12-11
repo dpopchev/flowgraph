@@ -1,0 +1,19 @@
+id = "F-0051"
+state = "backlog"
+title = "Raise the places a Feature and a work item of a record live, in one state, from the record alone to the record and its tracker"
+description = "The record stays the one source; the tracker is a mirror written one way, through a personal access token of Azure DevOps that is never written in the record nor printed. The one thing read back is whether a pull request is merged or abandoned. The mapping is configuration, since the process of an Azure DevOps project differs (a Feature as an Epic, a Story as an Issue tagged story); the area and the iteration of the counterparts are keys of the tracker table too. An item keeps its id; the name the tracker gives its counterpart is a new attribute of the item. The command is fgraph tracker, since fgraph sync already merges main into a branch. Takes up F-0007#1 (external sync is later).\n\nLeft out: Tasks as items of the tracker, changes made in the tracker read back into the record, a tracker other than Azure DevOps, pipelines and branch policies.\n\nFrom the audit of 2026-12-11 (subagent sonnet-adosync, read-only): board 1 held this sync in ~/.claude, whole at c43daacd (skills/board/scripts/boardlib/sync.py, azure.py, remote.py; the request builders of azure.py are a reference for the api calls, version 7.1, on urllib of the standard library); fgraph holds no tracker code, no HTTP dependency and no external field on an item."
+about = [
+    "tracker",
+    "external-name",
+    "mapping",
+    "configuration",
+    "landing",
+]
+created = 2026-12-11 11:22:37+00:00
+criteria = [
+    "The developer sees what each Feature and work item would be in the tracker under their mapping -- its type, state, tags, area and iteration -- before anything is sent.",
+    "Each Feature and work item has a counterpart in Azure DevOps of the mapped type, state and tags, in the area and the iteration the configuration names, and shows its external name beside its own id.",
+    "A move of a work item brings its counterpart in step with no further command, and a tracker that cannot be reached never stops the move.",
+    "A landing goes through a pull request on Azure DevOps that the developer merges, and the work item is completed once it is merged.",
+    "Under the agent as approver, a landing approves and completes its pull request for the developer in one run.",
+]

@@ -25,3 +25,14 @@ description = "It changes src/flowgraph/mcp/adds.py (the tool text of add_spike,
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/adds/test_add_tools.py::test_the_listed_add_spike_names_both_forms_of_a_spike_in_its_description_alone tests/mcp/tools/test_listed_size.py && uv run pytest -q -p no:cacheprovider tests/mcp && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "The tool add_spike of fgraph mcp lists with the description \"Add a Spike on main: a hypothesis answered yes or no, or options compared on measures and answered by one of them\"; none of its properties hypothesis, option and measure carries a description; the shared relation descriptions read parent \"its Feature\", realizes \"its criterion, from 1\", depends_on \"an item it waits for\", filed_during \"the item it was found during\", amends \"the completed item it changes\"; the compact tools array is at or under 18697 (18597 in the sample)"
 created = 2026-12-11 11:51:27+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "B-0154, B-0151 and B-0152 each raise CEILING of tests/mcp/tools/test_listed_size.py by the size of the compact tools array they measure, on the main the earlier landing left; they land one after another. Why: each adds to a tool only what its command already takes, the case S-0230#3 and B-0143#3 raised the ceiling for. Not taken: freeing the characters by shortening other descriptions, as S-0267#1 did. The CEILING Task of B-0152 (T-1518) is filed again as a guard, since a Task that changes only a test file cannot show red at fgraph complete. Decided by the developer on 2026-12-11 (raise, guard)."
+noted = 2026-12-11 12:12:29+00:00
+about = [
+    "mcp-server",
+]
+governs = [
+    "tests/mcp/tools/test_listed_size.py",
+]

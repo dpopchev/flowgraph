@@ -43,12 +43,13 @@ commit = "cb10f85ca1b39f50981c1b3ff37ffc14debc0de7"
 
 [[tasks]]
 id = "T-1495"
-state = "backlog"
+state = "started"
 title = "Print the head of a frame of watch in the zone of the configuration -> watch heads its frame 2026-01-02 01:30:00+02:00 under time.zone = Europe/Sofia"
 description = "Red first: a unit test of frame_head with Europe/Sofia in tests/status/test_frame_zone.py (new), then remove the mark of test (8), see both fail, then change the code: at.astimezone(zone).isoformat(sep=' ', timespec='seconds'). Files changed: src/flowgraph/status/frame.py, src/flowgraph/status/view.py (watch_item), src/flowgraph/watch_shell.py, tests/status/test_frame_zone.py, tests/functional/test_time_zone.py (remove mark 8 only). No existing test is expected to change: the zone defaults to UTC. A test that fails is not edited: block the Task waiting on coordinator and name it. Out of bounds: every other file of src/, docs/, README.md."
 check = "grep -c '^@XFAIL' tests/functional/test_time_zone.py | grep -qx 6 && uv run pytest tests -q -p no:cacheprovider && make lines && uv run pyright"
 expected_output = "frame_head of src/flowgraph/status/frame.py takes zone: tzinfo = UTC and prints the time converted to it; watch_item and watch_frames pass config.time.zone; with the key unset the head stays +00:00; the mark of test (8) of tests/functional/test_time_zone.py is gone; the whole suite is green"
 created = 2026-12-11 07:24:02+00:00
+started = 2026-12-11 07:49:03+00:00
 
 [[tasks]]
 id = "T-1496"

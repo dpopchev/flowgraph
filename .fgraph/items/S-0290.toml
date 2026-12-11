@@ -39,6 +39,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_team.py"
 expected_output = "src/flowgraph/tracker/port_team.py holds TeamDefaults(area, iteration) and ReadTeam; Port.read_team defaults to a stub raising TrackerError; team_read_by(send, access) of src/flowgraph/tracker/azure_team.py sends GET .../{team}/_apis/work/teamsettings/teamfieldvalues?api-version=7.1 (defaultValue) and GET .../{team}/_apis/work/teamsettings/iterations?$timeframe=current&api-version=7.1 (value[0].path), the team url-quoted, an empty answer giving None, a 401 or 203 raising TokenRefusedError; open_azure wires it"
 created = 2026-12-11 22:46:11+00:00
 
+[[tasks]]
+id = "T-1622"
+state = "backlog"
+title = "Resolve the team in fgraph tracker push -> counterparts go to the team's area and iteration where those keys are unset, a set key winning"
+description = "It changes src/flowgraph/tracker/team.py (new), src/flowgraph/tracker/push.py, src/flowgraph/tracker/__init__.py (push_written), tests/tracker/test_push_team.py (new: the team's values carried, a set key winning, one read per push, none when both keys are set), tests/tracker/test_push_refused.py (where it asserts the unset-area refusal), docs/reference.md (the push paragraph on the first unset key) and docs/domain-model.md (the tracker section). From the draft of sonnet-s0290: the check exited 4 on main."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_team.py"
+expected_output = "resolved(tracker, read_team) of src/flowgraph/tracker/team.py fills an unset area or iteration from the team and names the source of each (tracker.area or tracker.team NAME), reading the team only when tracker.team is set and a key is unset; access_of(tracker, read_token) in push.py needs only the organization, the project and the token file; push_written resolves before any create; an area or iteration unset that the team gives none for refuses naming the key and the team; with the team unset the refusals are as before"
+created = 2026-12-11 22:46:17+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The form of tracker.team is open, for the developer when S-0290 is ordered: (a) with tracker.area or tracker.iteration unset, a push takes the team's default area and current iteration from its team settings (two reads more per push), the coordinator's lead; (b) the key is only listed by fgraph config show and printed by fgraph tracker plan. A new term team (the Azure DevOps team whose board shows the counterparts, part-of tracker) waits on that answer."

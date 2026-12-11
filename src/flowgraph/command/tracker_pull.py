@@ -41,7 +41,7 @@ from flowgraph.tracker.last import (
 )
 from flowgraph.tracker.port import OpenTracker, Seen, TokenRefusedError
 from flowgraph.tracker.pull import Pulled, Taken, pull_text, pulled
-from flowgraph.tracker.pull_moves import moves_last, moves_lines, moves_of, with_moves
+from flowgraph.tracker.pull_moves import Blocking, moves_last, moves_lines, moves_of, with_moves
 from flowgraph.tracker.push import place_of, token_refused, tracker_access
 from flowgraph.tracker.said import drift_rows, drift_said, push_said
 from flowgraph.tracker.token import read_token
@@ -60,6 +60,13 @@ class Answer:
 
     ids: frozenset[str] = frozenset()
     resolution: Resolution | None = None
+
+
+def block_subject(each: Blocking) -> str:
+    """The message of the commit of a started work item's branch that blocks or unblocks it."""
+    if each.blocked:
+        return f"chore: block {each.id} tagged blocked in the tracker"
+    return f"chore: unblock {each.id}, its tag taken off in the tracker"
 
 
 def subject_of(pull: Pulled, removed: Iterable[str]) -> str:
@@ -184,8 +191,10 @@ def pull_said(
     for each in pull.taken:
         _take(each, each.id in started, elsewhere.get(each.id, store), now, zone)
     blocked_in(moves, elsewhere, store, now, config)
+    blocks = {each.id: each for each in moves.blocks}
     for each, where in places.items():
-        commit_written(Written("", PULLED), elsewhere[each], where, open_git, config)
+        message = block_subject(blocks[each]) if each in blocks else PULLED
+        commit_written(Written("", message), elsewhere[each], where, open_git, config)
     removals = removed_on_main(moves, store, now, config)
     done, stepped, failure = put_back(port, pull.put_back, moves.put_back, config.tracker)
     written: Last = {

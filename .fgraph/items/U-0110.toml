@@ -1,0 +1,18 @@
+id = "U-0110"
+state = "backlog"
+title = "Keep docs/domain-model.md in step with fgraph amend --guard, near its lines 164-171 that say no written Task can yet be made a guard"
+description = "Seen by drafter sonnet-s0288 at ec09a17ff: the line went stale with B-0156."
+about = [
+    "guard",
+]
+complexity = "low"
+created = 2026-12-11 21:28:29+00:00
+depends_on = [
+    "S-0288",
+]
+filed_during = "S-0288"
+
+[criterion]
+given = "docs/domain-model.md lines 164-171 saying \"There is no way yet to make a written Task a guard\", while fgraph amend T-nnnn --guard makes one since B-0156 (docs/reference.md line 1091)"
+when = "a reader looks up how a Task in Backlog is made a guard in docs/domain-model.md"
+then = "the lines name fgraph amend T-nnnn --guard (and the tool amend with guard once S-0288 lands), and no line says there is no way"

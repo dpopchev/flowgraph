@@ -17,10 +17,11 @@ hypothesis = "If rule means one text of a Then stated in rules, a statement that
 
 [[tasks]]
 id = "T-1458"
-state = "backlog"
+state = "started"
 title = "Write the progress note of Q-0012 with its proposed answer, decision and the uses of the word rule -> the note kept on the Spike"
 description = "Changes no file of the repository: the one Task of a Spike, a guard, completed at the commit of its progress note."
 check = "bash -c 'uv run fgraph show Q-0012 --format json | jq -e \".progress[] | select(.text | startswith(\\\"Proposed answer: \\\"))\"'"
 guard = true
 expected_output = "A note of kind progress on Q-0012, written in the worktree of the Spike, that opens with the proposed answer, yes or no, and holds each use of the word rule in src, the printed lines and the docs with its file and line, grouped by meaning, whether the meanings collide, and the term proposed with its meaning and relation, or none"
 created = 2026-12-10 19:38:41+00:00
+started = 2026-12-11 06:54:41+00:00

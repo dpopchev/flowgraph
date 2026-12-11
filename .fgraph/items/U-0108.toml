@@ -34,3 +34,11 @@ description = "It changes the docstrings of src/flowgraph/tracker/said.py and sr
 check = "bash -c '! grep -q \"token or the tracker refused\" src/flowgraph/tracker/said.py && ! grep -q \"ConfigError for a key of the tracker unset or a token file missing\" src/flowgraph/command/land_pull.py'"
 expected_output = "the docstrings of drift_said (src/flowgraph/tracker/said.py) and of the tracker open of the landing (src/flowgraph/command/land_pull.py) name TokenRefusedError, TrackerError and TokenMissingError"
 created = 2026-12-11 22:14:01+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "U-0108 starts after S-0285 lands, both changing src/flowgraph/tracker/port.py and src/flowgraph/tracker/said.py; its Then is kept as one state with three parts, the lines unchanged being held by the existing tracker and functional tests. The two catches of ValueError the draft did not read (src/flowgraph/across/knowledge_governed.py:29, src/flowgraph/development/task_check.py:65) are read by its lane before the commit, since a TrackerError stops being a ValueError. Decided by the coordinator on 2026-12-12 under F-0052#3, from the draft of haiku-u0108."
+noted = 2026-12-11 22:14:02+00:00
+about = [
+    "tracker",
+]

@@ -18,16 +18,13 @@ from flowgraph.term import KINDS
 # The seconds watch waits between two frames, unless others are given.
 EVERY = 5
 
-# The answers to a hypothesis a Spike is completed with.
-ANSWERS = ("yes", "no")
-
 
 def _add_decision(command: argparse.ArgumentParser, spike: bool = True) -> None:
     """Add the options of the decision of a Spike, or of the line a removal keeps."""
     add = command.add_argument
     if spike:
         add("--decision", metavar="TEXT", help="what answers the hypothesis, of a Spike")
-        add("--answer", choices=ANSWERS, help="the yes or no of the hypothesis, of a Spike")
+        add("--answer", metavar="WORD", help="the yes or no of the hypothesis, of a Spike")
     add("--about", action="append", metavar="TERM", help="a term the decision is about")
     add("--governs", action="append", metavar="PATH", help="a file the decision governs")
 

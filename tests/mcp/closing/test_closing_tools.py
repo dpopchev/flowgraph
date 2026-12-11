@@ -47,6 +47,10 @@ def test_a_land_with_a_decision_and_an_answer_gives_them() -> None:
     ]
 
 
+def test_a_land_with_a_word_other_than_yes_or_no_passes_it_as_the_answer() -> None:
+    assert argv("land", id="S-0001", answer="maybe") == ["land", "S-0001", "--answer=maybe"]
+
+
 def test_a_land_given_the_approval_is_refused() -> None:
     message = "^the arguments of land are refused: approved: Extra inputs are not permitted$"
     with pytest.raises(ToolArgumentsError, match=message):

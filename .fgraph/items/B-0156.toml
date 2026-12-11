@@ -10,7 +10,7 @@ created = 2026-12-11 12:13:12+00:00
 filed_during = "B-0152"
 
 [criterion]
-observed = "fgraph remove T-1518 --reason TEXT exits non-zero and prints \"fgraph: error: T-1518 cannot be removed: B-0152 is in Backlog\"; fgraph amend has no --guard, so a Task that fgraph add task warned cannot show red at fgraph complete stays as filed until its work item starts."
+observed = "fgraph add task warns that T-0001 cannot show red at fgraph complete and says to remove it and add it again with --guard; fgraph amend T-0001 --guard exits 2 with \"fgraph: error: unrecognized arguments: --guard\"; fgraph remove T-0001 --reason x exits 2 with \"fgraph: error: T-0001 cannot be removed: B-0001 is in Backlog\". Nothing is written."
 expected = "A Task of a work item in Backlog can be made a guard before the work item starts: either fgraph amend T-nnnn --guard, or fgraph remove T-nnnn followed by fgraph add task --guard."
-steps = "Not written as commands: not yet run from an empty repository. Seen in this record: fgraph add task naming only tests/mcp/tools/test_listed_size.py printed the warning that it cannot show red and named remove then add --guard as the way out; fgraph remove of that Task then refused it because its work item is in Backlog, and fgraph amend --help lists no --guard."
-seen_on = "fgraph 0.51.0"
+steps = "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.invalid\ngit init -q -b main .\nfgraph init\nfgraph config set development.enabled true\nfgraph add bug \"a bug\" --observed x --expected y --steps \"fgraph init\" --seen-on \"fgraph 0.52.0\" --complexity low\nfgraph add task \"Add a test -> it exists\" --parent B-0001 --output \"tests/test_a.py exists\" --check \"test -f tests/test_a.py\" --description \"It changes tests/test_a.py alone.\"\nfgraph amend T-0001 --guard\nfgraph remove T-0001 --reason x"
+seen_on = "fgraph 0.52.0"

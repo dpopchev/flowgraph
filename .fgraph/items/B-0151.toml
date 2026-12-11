@@ -9,6 +9,10 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 11:25:31+00:00
+depends_on = [
+    "B-0154",
+    "B-0150",
+]
 
 [criterion]
 observed = "The schema of the tool land of fgraph mcp takes answer, decision, directory, id and message alone: no about and no governs, so the decision of a Spike landed through it names no term and governs no file."

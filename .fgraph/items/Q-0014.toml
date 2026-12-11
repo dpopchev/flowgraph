@@ -48,6 +48,19 @@ text = "The project platform-engineering of DPS-Productlines takes To Do, Doing,
 noted = 2026-12-11 20:45:36+00:00
 mark = "standing"
 
+[[knowledge]]
+kind = "decision"
+text = "The criterion runs against DPS-Productlines map a Feature to Epic, every work item to Issue, and the buckets backlog, in-progress, completed and removed to To Do, Doing, Done and Removed: the project platform-engineering takes each of the four states for both types by a PATCH of System.State (Q-0014, ten calls, 2026-12-11). Not taken: the type Task, never probed. Decided at the landing of Q-0014 by the coordinator on the run of lane haiku-q0014."
+noted = 2026-12-11 20:45:55+00:00
+mark = "standing"
+about = [
+    "tracker",
+    "mapping",
+]
+supersedes = [
+    "Q-0014#1",
+]
+
 [[progress]]
 text = "Proposed answer: yes. Decision: the project DPS-Productlines/platform-engineering takes To Do, Doing, Done and Removed for both Epic and Issue, so the Removed mapping of S-0279 holds for these two types; Task and the Bug, Spike and Upkeep mapping were not probed. Calls, 10 of 10 budget, all status 200 with the state read back: POST Epic 3909; PATCH Epic 3909 Doing 200 read Doing; Done 200 read Done; To Do 200 read To Do; Removed 200 read Removed; POST Issue 3910; PATCH Issue 3910 Doing 200 read Doing; Done 200 read Done; To Do 200 read To Do; Removed 200 read Removed. Both probe items are left in Removed. Prediction (a 400 on any of the eight PATCHes falsifies it) was not met, so no 400 was seen. Finding: the probe script could not be written to the scratchpad because the write guard refused a path outside the worktree; it ran from python3 stdin, reading the token inside the script only. Q-0014#1 stays open until the developer confirms the decision."
 noted = 2026-12-11 20:42:46+00:00

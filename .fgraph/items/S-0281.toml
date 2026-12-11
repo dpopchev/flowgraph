@@ -112,6 +112,15 @@ since = 2026-12-11 17:38:06+00:00
 reason = "make check fails on lint alone (ruff I001): the import of TRACKER_TAG_BLOCKED in src/flowgraph/across/tracker_keys.py (output of T-1561) is out of order; no open Task names that file, so fgraph commit refuses it. tests/tracker/test_move_steps.py is written, uncommitted, 11 passed; pyright and the 9131-test suite pass. Fix: move TRACKER_TAG_BLOCKED after TRACKER_PROJECT in that import (uv run ruff check --fix), then commit T-1566."
 waiting_on = "coordinator"
 
+[[tasks]]
+id = "T-1567"
+state = "backlog"
+title = "Sort the import of TRACKER_TAG_BLOCKED in src/flowgraph/across/tracker_keys.py -> ruff passes on the file"
+description = "It changes src/flowgraph/across/tracker_keys.py alone: the order of one import that T-1561 left unsorted, found by make check before the commit of T-1566 (ruff I001), the case B-0127 holds. Worked before T-1566."
+check = "uv run ruff check src/flowgraph/across/tracker_keys.py"
+expected_output = "src/flowgraph/across/tracker_keys.py imports TRACKER_TAG_BLOCKED in the order ruff wants (after TRACKER_PROJECT), so ruff check reports no I001 there"
+created = 2026-12-11 17:38:32+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "S-0281 is worked as seven Tasks from the draft of sonnet-s0281 on 8a39b0798: the push case moved out of src/flowgraph/parser/command.py, the key tracker.tag-blocked with the default blocked (so invariant 1 holds with no setup), a step on the port that reads the counterpart and writes only the state or tags that differ (the kind tag and the blocked tag alone; a tag a person put on it is kept), the items to step chosen by comparing the rows before and after a move, fgraph tracker push stepping the named items (a second run still writes nothing), and the moves start, block, unblock, complete, land and remove stepping after the commit, a failure one [WARN] line with exit 0, no tracker table no call; a guard Task holds the other moves and the failure cases. Not taken: an unset default of tracker.tag-blocked as the other tag keys have. Decided by the developer on 2026-12-11 (go)."

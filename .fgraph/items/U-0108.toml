@@ -1,5 +1,5 @@
 id = "U-0108"
-state = "started"
+state = "completed"
 title = "Keep the tracker refusals exiting 2 through REFUSED of parser/refusals.py, not as kinds of ConfigError"
 description = "From lane opus-s0280 on S-0280: no Task of S-0280 named src/flowgraph/parser/refusals.py."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-11 15:35:55+00:00
 started = 2026-12-11 22:30:05+00:00
+completed = 2026-12-11 22:39:00+00:00
 agent = "haiku-u0108"
+commit = "9a80eb3f4"
 depends_on = [
     "S-0280",
 ]

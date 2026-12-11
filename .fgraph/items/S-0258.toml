@@ -12,6 +12,7 @@ about = [
 complexity = "low"
 created = 2026-12-10 07:53:11+00:00
 started = 2026-12-11 05:48:23+00:00
+agent = "haiku-s0258"
 depends_on = [
     "U-0098",
 ]

@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "S-0280"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0289 on main at 57fc39531 (fgraph installed from it), a throwaway record pushed to DPS-Productlines / platform-engineering with tracker.token-file the expired token of the developer's validator repository: fgraph tracker push exited 2 printing \"fgraph: error: the token read from /home/dimitar/projects/validator-tech-enablement/validator/local/azure/devops.pat (tracker.token-file) is refused: POST https://dev.azure.com/DPS-Productlines/platform-engineering/_apis/wit/workitems/$Epic?api-version=7.1 returned 401: Access Denied: The Personal Access Token used has expired. -- the names of the counterparts created are kept: none\"; no counterpart made; the token in none of 125 files of the run, the file read by fgraph alone. The X-TFS-ServiceError header carried the reason, so no read of the body is needed (S-0289#1)."
+on = 2026-12-11 22:40:10+00:00
+
 [criterion]
 given = "a record set up for fgraph tracker push whose tracker.token-file holds an expired personal access token"
 when = "fgraph tracker push"

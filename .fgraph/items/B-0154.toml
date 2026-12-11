@@ -88,3 +88,8 @@ governs = [
 supersedes = [
     "B-0154#1",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1519, filed by another coordinator session against B-0154#2, is removed, and a Task wrapping the three lines over 100 characters that T-1523 and T-1524 committed is added, since fgraph commit refuses a completed Task. On the word of the developer of 2026-12-11 (mine): this session works B-0154, B-0151 and B-0152."
+noted = 2026-12-11 12:19:20+00:00

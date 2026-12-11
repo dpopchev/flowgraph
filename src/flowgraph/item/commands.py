@@ -30,6 +30,7 @@ from flowgraph.store.queue import placed_text, reorder
 from flowgraph.store.store import Store
 from flowgraph.task import task_id_text
 from flowgraph.work_item import Complexity, Kind, WorkItemId, work_item_id_text
+from flowgraph.work_item.external_name import ExternalName
 from flowgraph.work_item.slug import Slug
 
 # The ids of an item live in id.py and the listing of the status in flowgraph.status; both stay
@@ -119,6 +120,7 @@ def add_item(
     about: tuple[str, ...] = (),
     complexity: Complexity | None = None,
     realizes: Realizes = NO_CRITERION,
+    external_name: ExternalName | None = None,
 ) -> Written:
     """Add a work item of that kind with its criterion; what the write says.
 
@@ -145,6 +147,7 @@ def add_item(
         about=about,
         complexity=complexity,
         realizes=realizes,
+        external_name=external_name,
     )
     text = work_item_id_text(added)
     return Written(f"added {text}\n", MESSAGE.format(f"add {text}"))

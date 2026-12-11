@@ -159,6 +159,7 @@ def make_feature(
     description: str,
     created: datetime,
     about: tuple[str, ...] = (),
+    external_name: ExternalName | None = None,
 ) -> Feature:
     """A Feature with its criteria, its created time kept to the second, about those terms.
 
@@ -170,7 +171,16 @@ def make_feature(
         raise NoCriterionError("a Feature states at least one criterion")
     to_the_second = created.replace(microsecond=0)
     titled = said("title", title)
-    return Feature(feature_id, titled, description, stated, to_the_second, (), about)
+    return Feature(
+        feature_id,
+        titled,
+        description,
+        stated,
+        to_the_second,
+        (),
+        about,
+        external_name,
+    )
 
 
 def noted_feature[F: FeatureState](feature: F, line: KnowledgeLine) -> F:

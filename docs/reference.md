@@ -204,6 +204,16 @@ the name or `null`:
 fgraph show S-0001          # the line: external name AB#7
 ```
 
+An item made by hand in the tracker takes its name at the add: `fgraph add story`,
+`upkeep`, `bug`, `spike` and `feature` take `--external-name NAME` (the tools of
+fgraph mcp the field `external_name`), once, at the add; `fgraph add task` and
+`fgraph add term` take none:
+
+```sh
+fgraph add story "Made by hand" --given a --when b --then c --external-name AB#7
+fgraph show S-0001          # the line: external name AB#7
+```
+
 `fgraph about` lists every link of an item in one view, each relation under a
 heading with its count and each linked item on a line of its id, its bucket and
 its title. A work item with a Feature, a work item it depends on, one filed

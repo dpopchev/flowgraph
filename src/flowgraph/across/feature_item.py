@@ -68,6 +68,7 @@ from flowgraph.store.store import Store
 from flowgraph.task import TaskId, completed_already, parse_task_id, task_id_text
 from flowgraph.term import is_term_name
 from flowgraph.work_item import WorkItemId, WorkItemRow
+from flowgraph.work_item.external_name import ExternalName
 
 
 class OpenWorkItemError(ValueError):
@@ -89,6 +90,7 @@ def add_feature_item(
     store: Store,
     now: Now,
     about: tuple[str, ...] = (),
+    external_name: ExternalName | None = None,
 ) -> Written:
     """Add a Feature with its criteria, about the terms given; what the write says.
 
@@ -103,6 +105,7 @@ def add_feature_item(
         save_feature=store.features.save_feature,
         now=now,
         about=about,
+        external_name=external_name,
     )
     text = feature_id_text(added)
     return Written(f"added {text}\n", MESSAGE.format(f"add {text}"))

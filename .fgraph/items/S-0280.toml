@@ -142,12 +142,13 @@ commit = "cadc5a15f8407b65756d6271b0b7eab7718dfc3b"
 
 [[tasks]]
 id = "T-1553"
-state = "backlog"
+state = "started"
 title = "Add the Azure DevOps adapter over urllib, REST api 7.1, and wire it into entry.py -> the real fgraph tracker push writes to the organization and project the configuration names"
 description = "It changes src/flowgraph/tracker/azure.py (new, pure), src/flowgraph/tracker/azure_send.py (new, the urllib shell), src/flowgraph/entry.py, tests/tracker/test_azure_requests.py (new) and tests/tracker/test_azure_integration.py (new, marked integration, skipped unless FGRAPH_TRACKER_ORGANIZATION, FGRAPH_TRACKER_PROJECT and FGRAPH_TRACKER_TOKEN_FILE are set; it deletes what it creates). Reference: ~/.claude at c43daacd, skills/board/scripts/boardlib/azure.py (ado_create, ado_state) and remote.py (ado_sender), read with git show. From the draft of opus-s0280: the check exited 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_requests.py && grep -q \"open_tracker=\" src/flowgraph/entry.py'"
 expected_output = "pure request builders tested without the network: the POST of a work item of a type as application/json-patch+json with System.Title, System.AreaPath, System.IterationPath, System.Tags and the parent relation System.LinkTypes.Hierarchy-Reverse; a PATCH of System.State when the answer's state is not the mapped one; the answer's id read as AB#id; the Basic header from the token; 401, 203 or an answer that is no JSON raises TokenRefusedError, any other status not 2xx raises TrackerError naming the method, the url and the status, never the header; entry.py binds open_tracker"
 created = 2026-12-11 15:08:24+00:00
+started = 2026-12-11 16:02:29+00:00
 
 [[tasks]]
 id = "T-1555"

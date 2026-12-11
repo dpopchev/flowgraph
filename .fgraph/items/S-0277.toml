@@ -31,12 +31,13 @@ commit = "90efb92ebffa38db38ac23d0993ce961f9a47f0c"
 
 [[tasks]]
 id = "T-1494"
-state = "backlog"
+state = "started"
 title = "Add the configuration key time.zone -> a record whose config sets time.zone = \"Europe/Sofia\" reads it, lists it, and refuses a name that is no zone with exit 2"
 description = "A new table [time] with key zone, default none = UTC, listed last, after watch.buckets. Standard-library zoneinfo, no tzdata dependency. Red first: tests/record/config/test_time_zone.py (new unit tests: Europe/Sofia read as a tzinfo, unset is UTC, NOT-A-ZONE and ../x refused), then remove the mark of test (1). Files changed: src/flowgraph/record/time_zone.py (new: the strict closed model of the table with zone: str | None and a validator building ZoneInfo, catching ValueError and ZoneInfoNotFoundError; the key TIME_ZONE = \"time.zone\"; its TAKES entry; the value with the tzinfo and the name as written), src/flowgraph/record/config_file.py (the table time), src/flowgraph/record/config.py (WARNING: 245 lines of the 250 make lines allows; add only the import, the field and one line in make_config, everything else in time_zone.py), src/flowgraph/record/config_key.py, src/flowgraph/record/config_refusal.py (merge the new TAKES into _TAKES_BY_KEY), src/flowgraph/record/config_text.py (PURPOSE line), src/flowgraph/across/record_setting.py (a Key, Takes.TEXT, listed as none when unset), src/flowgraph/record/__init__.py if it re-exports Config values, tests/record/config/test_time_zone.py, tests/functional/test_time_zone.py (remove the first mark only). Existing tests whose expected key listing gains the time.zone = none line (and the template its # time.zone = none block), edited only there: tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py. A test this list does not name that fails is not edited: block the Task waiting on coordinator and name it. Out of bounds: docs/, README.md, every renderer."
 check = "grep -c '^@XFAIL' tests/functional/test_time_zone.py | grep -qx 7 && uv run pytest tests -q -p no:cacheprovider && make lines && uv run pyright"
 expected_output = "fgraph config show lists time.zone = none and, once set, time.zone = \"Europe/Sofia\"; fgraph config set time.zone NOT-A-ZONE exits 2 naming time.zone and what it takes (an IANA time zone name, as Europe/Sofia); Config.time holds the zone as a tzinfo, UTC when unset; the mark of test (1) of tests/functional/test_time_zone.py is gone; the whole suite is green"
 created = 2026-12-11 07:23:56+00:00
+started = 2026-12-11 07:26:10+00:00
 
 [[tasks]]
 id = "T-1495"

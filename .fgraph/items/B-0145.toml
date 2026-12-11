@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "Q-0011"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0145 on main at 7e51bfab with the steps of B-0145 in a throwaway record (terms lane and gate, S-0001 about lane with the decision \"Lane lines open.\" of no mark): fgraph about lane --through exit 0 listed S-0001#1 under Governed by; fgraph about lane gate --through exit 0 listed \"S-0001#1 decision Lane lines open. (about lane)\" under Governed by; fgraph about gate lane --through the same; no \"no live standing line\" message. Class CONFIRMS."
+on = 2026-12-11 07:28:00+00:00
+
 [criterion]
 observed = "fgraph about lane --through lists S-0001#1, the unmarked decision about lane, and exits 0; fgraph about lane gate --through leaves S-0001#1 out and exits 0"
 expected = "fgraph about lane --through and fgraph about lane gate --through list the same lines about lane: both list S-0001#1, or neither does"

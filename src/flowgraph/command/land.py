@@ -118,7 +118,8 @@ def land_item(
     pull request, while main lacks the branch, the merge held is checked and dropped, the branch
     is pushed to the remote main tracks and the pull request to open is named, with nothing
     merged, written or removed; with the tracker set and open_tracker given, the pull request is
-    opened in it (`flowgraph.command.land_pull`). Run once main holds the branch, it lands as one
+    opened in it (`flowgraph.command.land_pull`), and a pull request open there, read before any
+    merge, is said with nothing merged or pushed. Run once main holds the branch, it lands as one
     taken up.
     The install of the delivery, when it names one, is run through run_gate before the last push of
     main, once the work item is completed and its worktree removed: its line ends the output, a
@@ -146,8 +147,12 @@ def land_item(
         delivery.check_main_tracked(text, work_tree)
     branch = branch_to_land(text, work_tree.find_branches(f"wi/{text}-*"))
     check_checkout_clean(text, record, open_git)
-    check_holds_main(text, branch, record, config, work_tree)
     landing = Landing(store, now, work_tree)
+    tracked = land_pull.tracked(item_id, landing, config, open_tracker)
+    waits = land_pull.waiting(text, branch, tracked)
+    if waits is not None:
+        return Said(waits)
+    check_holds_main(text, branch, record, config, work_tree)
     completes = partial(check_completes, item_id, decision, landing)
     passes = partial(check_gate, text, config.development.gate, work_tree.path, run_gate)
     try:
@@ -155,7 +160,7 @@ def land_item(
     except MergeConflictError as conflict:
         raise GitError(f"{text} cannot land: {conflict}") from conflict
     if sha is None:
-        return Said(land_pull.requested(item_id, branch, landing, config.tracker, open_tracker))
+        return Said(land_pull.requested(text, branch, landing, tracked))
     run = run_line(store.load_work_item(item_id).criterion)
     at_merge = delivery.pushed_at_merge(text, sha, work_tree) if config.delivery.push else ""
     at_merge += tag_at_merge(item_id, sha, decision, landing, config)

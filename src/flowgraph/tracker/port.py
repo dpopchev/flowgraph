@@ -17,9 +17,11 @@ __all__ = [
     "Counterpart",
     "CreateCounterpart",
     "ExternalName",
+    "FindPullRequest",
     "OpenPullRequest",
     "OpenTracker",
     "Port",
+    "PullRequest",
     "PullRequestAsked",
     "Repository",
     "Step",
@@ -127,19 +129,34 @@ class Active:
 OpenPullRequest = Callable[[PullRequestAsked], Active]
 
 
+# A pull request of a branch as the tracker holds it, by its state.
+PullRequest = Active
+
+# Find the latest pull request from the branch, by its name, in the repository: none when there
+# is none. Raises TokenRefusedError when the tracker refuses the token, TrackerError when it
+# refuses or fails otherwise.
+FindPullRequest = Callable[[Repository, str], PullRequest | None]
+
+
 def _opens_none(asked: PullRequestAsked) -> Active:
     """The open of a pull request in a tracker that opens none: a refusal (exit 2)."""
     raise TrackerError(f"the tracker opens no pull request for {asked.source}")
 
 
+def _finds_none(repository: Repository, branch: str) -> PullRequest | None:
+    """The find of a pull request in a tracker that holds none: a refusal (exit 2)."""
+    raise TrackerError(f"the tracker finds no pull request of {branch} in {repository.name}")
+
+
 @dataclass(frozen=True)
 class Port:
-    """What an open tracker gives: the creation of a counterpart, the step of one and the open
-    of a pull request."""
+    """What an open tracker gives: the creation of a counterpart, the step of one, and the open
+    and the find of a pull request."""
 
     create: CreateCounterpart
     step: StepCounterpart
     open_pull_request: OpenPullRequest = _opens_none
+    find_pull_request: FindPullRequest = _finds_none
 
 
 # Open the tracker the access names: its port. Raises TrackerError when it cannot be opened.

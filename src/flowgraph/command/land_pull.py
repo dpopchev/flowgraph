@@ -2,21 +2,30 @@
 
 Under `[development] merge = "pull-request"` with the tracker set, the merge of the pull request
 in the tracker is the approval (S-0282#1): the first landing publishes the branch and opens its
-pull request, linked to the counterpart of the work item, and the work item stays in progress.
-Without a tracker, the branch is published and the command that opens it is named
-(`flowgraph.development.delivery`).
+pull request, linked to the counterpart of the work item, and the work item stays in progress;
+run again while it is open, it says so and opens none. Without a tracker, the branch is
+published and the command that opens it is named (`flowgraph.development.delivery`).
 """
+
+from collections.abc import Callable
+from dataclasses import dataclass
+from functools import partial
+from typing import assert_never
 
 from flowgraph.command.land_checks import Landing
 from flowgraph.development import delivery
 from flowgraph.development.branch import MAIN
 from flowgraph.development.git_command import GitError
 from flowgraph.development.way import LandError
+from flowgraph.record import Config, Merge
 from flowgraph.record.tracker import Tracker
 from flowgraph.tracker.port import (
+    Active,
     ExternalName,
     OpenTracker,
+    Port,
     PullRequestAsked,
+    Repository,
     TokenRefusedError,
 )
 from flowgraph.tracker.push import token_refused, tracker_access
@@ -24,11 +33,24 @@ from flowgraph.tracker.repository import repository_of
 from flowgraph.tracker.token import read_token
 from flowgraph.work_item import WorkItemId, work_item_id_text
 
-# What a landing that opened its pull request, or found it open, says of the work item.
+# What a landing that opened its pull request says of the work item.
 WAITS = (
     "{id} is not completed: it waits for the merge of its pull request"
     " -- run fgraph land {id} again once it is merged\n"
 )
+
+
+@dataclass(frozen=True)
+class Tracked:
+    """A landing through a pull request in the tracker: the tracker table, its port opened, the
+    repository of the remote main tracks, and the title of the pull request and the external
+    name of the counterpart it is linked to."""
+
+    tracker: Tracker
+    port: Port
+    repository: Repository
+    title: str
+    linked: ExternalName
 
 
 def _linked(text: str, name: str | None) -> ExternalName:
@@ -39,6 +61,55 @@ def _linked(text: str, name: str | None) -> ExternalName:
             f" -- run fgraph tracker push first"
         )
     return ExternalName(name)
+
+
+def tracked(
+    item_id: WorkItemId, landing: Landing, config: Config, open_tracker: OpenTracker | None
+) -> Tracked | None:
+    """The tracker a landing through a pull request opens it in; None when it opens none there.
+
+    None unless the merge is pull-request, the tracker is set and open_tracker is given. The
+    counterpart, the token, the tracker and the repository are read here, before anything is
+    merged or published. Raises LandError for a work item with no counterpart, ConfigError for a
+    key of the tracker unset or a token file missing, TrackerError for a tracker that cannot be
+    opened or a remote of no repository of Azure DevOps, GitError for a main that tracks none.
+    """
+    tracker = config.tracker
+    if config.development.merge is not Merge.PULL_REQUEST or tracker.name is None:
+        return None
+    if open_tracker is None:
+        return None
+    text = work_item_id_text(item_id)
+    item = landing.store.load_work_item(item_id)
+    linked = _linked(text, item.external_name)
+    port = open_tracker(tracker_access(tracker, read_token))
+    repository = repository_of(landing.work_tree.landing.remote_url(MAIN))
+    return Tracked(tracker, port, repository, f"{text} {item.title}", linked)
+
+
+def _called[T](tracked: Tracked, call: Callable[[], T]) -> T:
+    """What the call of the tracker answers; a token it refuses is said naming its key and file."""
+    try:
+        return call()
+    except TokenRefusedError as refused:
+        raise token_refused(refused, tracked.tracker) from refused
+
+
+def waiting(text: str, branch: str, tracked: Tracked | None) -> str | None:
+    """The line of a landing whose pull request is open; None when it has none, or no tracker.
+
+    Raises TrackerError when the tracker refuses the find, a token refused naming its key.
+    """
+    if tracked is None:
+        return None
+    find = partial(tracked.port.find_pull_request, tracked.repository, branch)
+    match _called(tracked, find):
+        case None:
+            return None
+        case Active(url):
+            return f"its pull request {url} is open: {text} waits for its merge\n"
+        case _ as unreachable:
+            assert_never(unreachable)
 
 
 def _published(text: str, branch: str, landing: Landing) -> str:
@@ -52,45 +123,18 @@ def _published(text: str, branch: str, landing: Landing) -> str:
         raise GitError(f"{error} -- {branch} is not pushed, {text} is not landed") from error
 
 
-def _opened(
-    item_id: WorkItemId, branch: str, landing: Landing, tracker: Tracker, open_tracker: OpenTracker
-) -> str:
-    """Publish the branch and open its pull request in the tracker; the lines it says.
+def requested(text: str, branch: str, landing: Landing, tracked: Tracked | None) -> str:
+    """Publish the branch of a landing through a pull request while main lacks it; its lines.
 
-    The counterpart, the token, the tracker and the repository are read before the branch is
-    published, so a refusal of any leaves it where it was. Raises LandError for a work item with
-    no counterpart, ConfigError for a key of the tracker unset or a token file missing,
-    TrackerError for a remote of no repository of Azure DevOps or a tracker that refuses, its
-    token refused naming the key and the file, and GitError as _published.
+    In the tracker, its pull request is opened from the branch to main once it is published;
+    without one, the command that opens it is named, as delivery.requested does. Raises GitError
+    as _published, and TrackerError when the tracker refuses the open, its token refused naming
+    its key.
     """
-    text = work_item_id_text(item_id)
-    item = landing.store.load_work_item(item_id)
-    linked = _linked(text, item.external_name)
-    port = open_tracker(tracker_access(tracker, read_token))
-    repository = repository_of(landing.work_tree.landing.remote_url(MAIN))
+    if tracked is None:
+        return delivery.requested(text, branch, landing.work_tree)
     remote = _published(text, branch, landing)
-    asked = PullRequestAsked(repository, branch, MAIN, f"{text} {item.title}", linked)
-    try:
-        active = port.open_pull_request(asked)
-    except TokenRefusedError as refused:
-        raise token_refused(refused, tracker) from refused
-    return f"pushed {branch} to {remote}\nopened its pull request: {active.url}\n" + WAITS.format(
-        id=text
-    )
-
-
-def requested(
-    item_id: WorkItemId,
-    branch: str,
-    landing: Landing,
-    tracker: Tracker,
-    open_tracker: OpenTracker | None,
-) -> str:
-    """The lines of a landing through a pull request while main lacks the branch.
-
-    With the tracker set and given, its pull request is opened (_opened); otherwise the branch
-    is published and the command that opens it is named, as delivery.requested does.
-    """
-    if open_tracker is None or tracker.name is None:
-        return delivery.requested(work_item_id_text(item_id), branch, landing.work_tree)
-    return _opened(item_id, branch, landing, tracker, open_tracker)
+    asked = PullRequestAsked(tracked.repository, branch, MAIN, tracked.title, tracked.linked)
+    active = _called(tracked, partial(tracked.port.open_pull_request, asked))
+    opened = f"pushed {branch} to {remote}\nopened its pull request: {active.url}\n"
+    return opened + WAITS.format(id=text)

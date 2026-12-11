@@ -3201,6 +3201,15 @@ fgraph land S-0001
 # S-0001 is not completed: it waits for the merge of its pull request -- run fgraph land S-0001 again once it is merged
 ```
 
+Each run reads the latest pull request of the branch first, before anything
+is merged. Run again while it is open, the landing opens no second one, holds
+no merge, pushes nothing and exits 0 with the work item in progress:
+
+```sh
+fgraph land S-0001
+# its pull request https://dev.azure.com/org/Proj/_git/project/pullrequest/1 is open: S-0001 waits for its merge
+```
+
 The message goes with the commit a landing makes. A landing by `merge-commit`
 or `squash` exits 2 without `--message`, and one by `fast-forward` or
 `pull-request` exits 2 with it, each naming the key:

@@ -15,7 +15,9 @@ from flowgraph.tracker.port import (
     Counterpart,
     ExternalName,
     Port,
+    PullRequest,
     PullRequestAsked,
+    Repository,
     Step,
     TrackerAccess,
 )
@@ -62,16 +64,28 @@ class FakeTracker:
     stepped: list[Step] = field(default_factory=list)
     held: dict[str, tuple[str, frozenset[str]]] = field(default_factory=dict)
     asked: list[PullRequestAsked] = field(default_factory=list)
+    pulls: list[PullRequest] = field(default_factory=list)
+    """The state of each pull request asked, in the same order; a test may set one."""
 
     def open(self, access: TrackerAccess) -> Port:
         """Open the tracker: the access is kept, and the calls of this fake given."""
         self.opened.append(access)
-        return Port(self.create, self.step, self.open_pull_request)
+        return Port(self.create, self.step, self.open_pull_request, self.find_pull_request)
 
     def open_pull_request(self, asked: PullRequestAsked) -> Active:
         """Keep the pull request asked; it is active, its id its place among those asked."""
         self.asked.append(asked)
+        self.pulls.append(Active(pull_request_url(asked, len(self.asked))))
         return Active(pull_request_url(asked, len(self.asked)))
+
+    def find_pull_request(self, repository: Repository, branch: str) -> PullRequest | None:
+        """The state of the latest pull request asked from the branch in the repository."""
+        found = [
+            pull
+            for asked, pull in zip(self.asked, self.pulls, strict=True)
+            if asked.repository == repository and asked.source == branch
+        ]
+        return found[-1] if found else None
 
     def step(self, each: Step) -> None:
         """Keep the state and the tags of the name; a write is recorded only when they differ."""

@@ -36,3 +36,13 @@ about = [
     "resolution",
     "configuration",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "From the draft of opus-s0285: (1) the description's premise that fgraph tracker push overwrites a text edited in the tracker is wrong on 0.55.0: a push writes a title at creation only and a step PATCHes System.State and System.Tags alone (src/flowgraph/tracker/azure_step.py), so invariant 3 already holds and its test is a guard; (2) B-0162#2(1) applies to the pull too (a commit in a worktree under the lock of main's record alone); (3) unseen until a run against Azure DevOps: what a description edited in the rich editor gives the record (lists, links, nested div), and System.ChangedBy names the last changer of any field, not of the title; (4) S-0284#1 and S-0284#3 say no description is written: after S-0285 the file holds it, so they are superseded at its landing; (5) the pull of S-0285 and the listing of new items of S-0287 (Q-0013#2) are one action, fgraph tracker pull, which S-0287 extends."
+noted = 2026-12-11 21:46:19+00:00
+mark = "open"
+about = [
+    "tracker",
+    "drift",
+]

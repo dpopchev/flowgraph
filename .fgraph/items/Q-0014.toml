@@ -1,5 +1,5 @@
 id = "Q-0014"
-state = "backlog"
+state = "started"
 title = "Decide whether the project of the test organization takes every mapped state of each mapped type"
 description = "From the draft of opus-s0280: the Basic process holds To Do, Doing and Done and, as far as known, no Removed, while the run of S-0279 mapped removed to Removed. It decides the Given of the criterion run of S-0280, not its code. It needs the token, so it is answered by the developer or by the integration test of T-1553, never by an agent without the token file.\nfalsified by: a 400 answer to the PATCH of any mapped state.\nbudget: 10 calls."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 15:08:43+00:00
+started = 2026-12-11 20:41:43+00:00
+agent = "haiku-q0014"
 filed_during = "S-0280"
 
 [criterion]

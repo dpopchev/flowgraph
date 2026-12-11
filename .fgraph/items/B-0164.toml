@@ -70,3 +70,20 @@ about = [
 supersedes = [
     "B-0164#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "An item of the tracker that no item of the record names is listed as new by fgraph only when its tags, split on \";\" and stripped, hold the value of tracker.tag-new (fgraph by default) as a whole entry, case kept as Azure DevOps keeps it; fgraph tracker pull of S-0287 lists new items by the same rule. Why: the configured area is the team's live area (about 630 items on 2026-12-11), and a person opts an item in by one tag. Not taken: created after the first push; refusing a shared area. Ruled at the landing of B-0164 on 2026-12-11 by the coordinator under F-0052#3."
+noted = 2026-12-11 21:52:18+00:00
+mark = "standing"
+about = [
+    "tracker",
+    "drift",
+    "configuration",
+]
+governs = [
+    "src/flowgraph/tracker/drift.py",
+]
+supersedes = [
+    "B-0164#2",
+]

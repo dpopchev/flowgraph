@@ -42,13 +42,15 @@ commit = "5dc663cdb4964fd46bbcdabfe114e9eafaff9f26"
 
 [[tasks]]
 id = "T-1625"
-state = "started"
+state = "completed"
 title = "List the blocked tag put on or taken off in the tracker as a drift -> fgraph tracker drift prints the blocked field, and nothing for a block made in the record"
 description = "It changes src/flowgraph/tracker/drift.py (DriftRow.blocked, the blocked field in _drifts_of_row by the tag rule of B-0164#3 and the kept flag, _time made public as shown_at, the docstring of drifts_of), src/flowgraph/tracker/said.py (drift_rows(store) passing row.blocked, used by drift_said), src/flowgraph/command/tracker_pull.py (_rows removed, drift_rows used), tests/tracker/test_drift_blocked.py (new), docs/reference.md (the fgraph tracker drift paragraph) and docs/domain-model.md (the drift bullet). From the draft of opus-s0286: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_drift_blocked.py"
 expected_output = "fgraph tracker drift prints \"S-0001	AB#3	blocked	no	yes	Ada	2026-12-11 10:00\" for a tag a person put on; a tag that only contains the word (blocked-later), or a record block with or without its tag, gives \"the record and the tracker are in step\""
 created = 2026-12-11 22:53:35+00:00
 started = 2026-12-11 22:55:14+00:00
+completed = 2026-12-11 22:57:07+00:00
+commit = "1d59a6dffda964438442388088bde6f49ef806ef"
 
 [[tasks]]
 id = "T-1626"

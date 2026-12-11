@@ -80,6 +80,10 @@ class CompleteArguments(ItemArguments):
     commit: str | None = Field(
         default=None, description="the commit of its work; needed with the development on"
     )
+    decision: str | None = None
+    answer: str | None = None
+    about: list[str] = Field(default_factory=list)
+    governs: list[str] = Field(default_factory=list)
 
 
 def _start(given: StartArguments) -> list[str]:
@@ -123,6 +127,10 @@ def _complete(given: CompleteArguments) -> list[str]:
         "complete",
         given.id,
         *([f"--commit={given.commit}"] if given.commit is not None else []),
+        *([f"--decision={given.decision}"] if given.decision is not None else []),
+        *([f"--answer={given.answer}"] if given.answer is not None else []),
+        *[f"--about={term}" for term in given.about],
+        *[f"--governs={path}" for path in given.governs],
     ]
 
 

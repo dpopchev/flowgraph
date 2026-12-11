@@ -1,0 +1,17 @@
+id = "U-0097"
+state = "backlog"
+title = "Keep the refusal of an answer other than yes or no at fgraph land and fgraph complete of a Spike, with the check moved from the parser to the Spike"
+description = "The first interim leaf of S-0259 (F-0049#4 (e)), from the draft of opus-s0259 of 2026-12-10, filed on the word of the developer of 2026-12-11 (both). A step: the refusal holds before and after; today argparse prints invalid choice 'maybe' (choose from 'yes', 'no'), after it the Spike prints Q-0001 is completed with its answer: yes or no. So the answer can later be an option of a Spike stated as a comparison."
+parent = "F-0049"
+about = [
+    "spike",
+    "landing",
+]
+complexity = "low"
+created = 2026-12-11 04:38:58+00:00
+filed_during = "S-0259"
+
+[criterion]
+given = "A record with the development on that holds a started Spike stated as a yes or no question, its Task completed"
+when = "fgraph land Q-0001 --message M --decision D --answer maybe is run, then the same with --answer yes"
+then = "The first landing exits 2 with a line that names yes and no and leaves the Spike in progress, and the second lands it with yes as its answer"

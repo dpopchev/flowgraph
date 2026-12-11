@@ -64,12 +64,13 @@ commit = "53a049d358294c0e82d03632a28665471d5f749c"
 
 [[tasks]]
 id = "T-1609"
-state = "backlog"
+state = "started"
 title = "Add the action pull to fgraph tracker -> under tracker the item takes the text, under record the counterpart is put back, under ask it is listed and a push leaves it alone, a tracker not reached exits 2"
 description = "It changes src/flowgraph/parser/tracker.py (the action pull), src/flowgraph/parser/command.py (the push and drift cases become one case tracker_said for every action but plan; 248 to 247 lines), src/flowgraph/parser/locked.py (pull takes the lock), src/flowgraph/command/tracker_pull.py (new: pull_said and tracker_said), src/flowgraph/tracker/said.py (_described made public as described), tests/tracker/test_pull_command.py (new), tests/tracker/test_pull_started.py (new, with tests/tracker/started.py), tests/parser/test_help.py (the pair tracker pull), tests/parser/test_locked.py (pull locks), docs/reference.md (a tracker pull section after tracker drift), docs/domain-model.md (the pull, the resolution, the file holding description) and README.md (the tracker rows and the tracker/ row). From the draft of opus-s0285: the check exited 4 on main; under the sample tests/parser/test_help.py::test_every_command_kind_under_add_and_action_under_config_has_its_help failed."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_command.py tests/tracker/test_pull_started.py tests/parser/test_help.py && uv run pytest -q -p no:cacheprovider tests/tracker tests/parser tests/functional tests/test_subpackage_imports.py'"
 expected_output = "fgraph tracker pull runs on main alone, takes the lock and reads the counterparts before any write; under tracker it amends each backlog or started item, Feature included, keeping its id and bucket, a started item with a deviation naming the counterpart, who and when (time in time.zone), a started work item with a worktree in that worktree as one commit of its branch; under record it puts each counterpart back by write_text; under ask it writes nothing and a later push sends no text write while drift still lists it; under tracker or record .fgraph/tracker-last.toml gets title and description in one commit with the item files, kept also when a put-back fails midway; a TrackerError, a refused token or an unset key exits 2 with no item file changed; off main exits 2"
 created = 2026-12-11 21:46:55+00:00
+started = 2026-12-11 22:16:41+00:00
 
 [[tasks]]
 id = "T-1610"

@@ -177,6 +177,11 @@ def noted_feature[F: FeatureState](feature: F, line: KnowledgeLine) -> F:
     return replace(feature, knowledge=(*feature.knowledge, line))
 
 
+def named_feature[F: FeatureState](feature: F, name: str) -> F:
+    """The Feature, in whatever state, holding the name the tracker gave its counterpart."""
+    return replace(feature, external_name=name)
+
+
 def commit_sha(feature: FeatureState) -> str:
     """The sha of the commit of a completed Feature; empty for one that has none."""
     match feature:

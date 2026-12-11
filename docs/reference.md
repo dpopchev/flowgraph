@@ -2122,6 +2122,10 @@ fgraph tracker push
 # S-0001	AB#2
 ```
 
+Each item created keeps that name as its external name, which `fgraph show`
+lists, and the push commits the files of those items in one commit of the
+record.
+
 It refuses as the plan refuses, before any call to the tracker: a kind with no
 type or a bucket with no state exits 2 naming its key, and nothing is sent. It
 takes the lock of the record; the plan does not.

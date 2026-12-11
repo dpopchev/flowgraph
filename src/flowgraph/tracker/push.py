@@ -17,22 +17,25 @@ from flowgraph.tracker.port import Counterpart, ExternalName, TrackerAccess
 
 @dataclass(frozen=True)
 class PushRow:
-    """An item of the record the push covers: its id, kind, bucket and title, and the id of the
-    Feature it is under, none for a Feature or a work item under none."""
+    """An item of the record the push covers: its id, kind, bucket and title, the id of the
+    Feature it is under, none for a Feature or a work item under none, and the external name of
+    its counterpart, none before it has one."""
 
     id: str
     kind: str
     bucket: str | None
     title: str
     under: str | None
+    external_name: str | None = None
 
 
 @dataclass(frozen=True)
 class ToCreate:
-    """A counterpart to create: the id of its item, the id of the Feature whose counterpart is
-    its parent, and what it is created with, its parent not yet named."""
+    """A counterpart to create: the id and the kind of its item, the id of the Feature whose
+    counterpart is its parent, and what it is created with, its parent not yet named."""
 
     id: str
+    kind: str
     under: str | None
     counterpart: Counterpart
 
@@ -59,6 +62,7 @@ def to_create(rows: Iterable[PushRow], tracker: Tracker) -> list[ToCreate]:
     return [
         ToCreate(
             row.id,
+            row.kind,
             row.under,
             Counterpart(
                 row.title,

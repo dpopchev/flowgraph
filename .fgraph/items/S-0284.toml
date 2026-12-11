@@ -28,39 +28,51 @@ invariants = [
 
 [[tasks]]
 id = "T-1592"
-state = "backlog"
+state = "completed"
 title = "Add the read of the counterparts to the tracker port -> the Azure DevOps adapter lists every item under the area as Seen"
 description = "It changes src/flowgraph/tracker/port.py, src/flowgraph/tracker/azure_read.py (new), src/flowgraph/tracker/azure_send.py, src/flowgraph/tracker/__init__.py (exports), tests/tracker/test_azure_read.py (new, a fake send, no socket, no token) and tests/tracker/pushed.py (FakeTracker gains seen and a read_all that returns it, records its calls and can raise from refuses). From the draft of sonnet-s0284 at 5960707fc: the check exited 4 on main; no test failed under the sample."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_read.py && uv run pytest -q -p no:cacheprovider tests/tracker'"
 expected_output = "src/flowgraph/tracker/port.py holds the frozen dataclass Seen(name, type, title, description, state, tags, area, changed_by, changed_at), ReadCounterparts and a field read_all of Port defaulting to a refusing reader; src/flowgraph/tracker/azure_read.py holds read_by(send, access): a WIQL POST for [System.AreaPath] UNDER the area, then the fields by workitemsbatch in batches of 200, api 7.1, System.ChangedBy read as displayName, System.ChangedDate as ISO text; 401 or 203 raises TokenRefusedError, any other failure TrackerError; open_azure passes it to Port"
 created = 2026-12-11 21:05:04+00:00
+started = 2026-12-11 21:05:36+00:00
+completed = 2026-12-11 21:07:20+00:00
+commit = "65c80489aed0ea13e91159d8dcdda0081267f778"
 
 [[tasks]]
 id = "T-1593"
-state = "backlog"
+state = "completed"
 title = "Add the pure drift of the counterparts -> one line per difference and the new items"
 description = "It changes src/flowgraph/tracker/drift.py (new) and tests/tracker/test_drift.py (new: title, description and state each differ; a tracker value equal to the last written is no drift; a counterpart with no title kept is compared with the record; a new item; nothing changed). From the draft of sonnet-s0284: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_drift.py"
 expected_output = "src/flowgraph/tracker/drift.py holds Drift(id, name, field, record, tracker, by, at), New(name, title), drifts_of(rows, last, seen, tracker) and drift_text: the title, the description (compared as plain text, tags stripped, entities unescaped, white space collapsed) and the state (mapped through tracker states) are a drift only when the tracker value differs from the record and from the value last written; a Seen no item names is new; one tab-separated line per drift (id, external name, field, record, tracker, by, at), \"NAME  new  TITLE\" for a new one, \"the record and the tracker are in step\" with none; time in the time.zone of the record"
 created = 2026-12-11 21:05:05+00:00
+started = 2026-12-11 21:07:23+00:00
+completed = 2026-12-11 21:09:39+00:00
+commit = "28d3a02c55af9e587c5c2c514871090bcbb4ec04"
 
 [[tasks]]
 id = "T-1594"
-state = "backlog"
+state = "completed"
 title = "Keep what fgraph tracker push last wrote in .fgraph/tracker-last.toml -> the push commits it and a second push changes no file"
 description = "It changes src/flowgraph/tracker/last.py (new: LAST, Last, read_last, write_last), src/flowgraph/tracker/__init__.py (Pushed gains last, filled at each create and step), src/flowgraph/tracker/said.py (push_said writes the file and passes also=(LAST,) to commit_written), tests/tracker/test_push_last.py (new), tests/tracker/test_push_names.py and tests/tracker/test_push_partial.py (the files of the commit), docs/reference.md (the tracker push section names the file) and docs/domain-model.md (the file beside the external name). From the draft of sonnet-s0284: the check exited 4 on main; under the sample 2 failed, test_push_names.py::test_the_push_is_one_commit_of_the_files_it_named and test_push_partial.py::test_the_names_got_before_the_failure_are_committed."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/tracker/test_push_last.py && uv run pytest -q -p no:cacheprovider tests/tracker tests/functional'"
 expected_output = "after fgraph tracker push, .fgraph/tracker-last.toml holds title (as created) and state (of the last step) under each external name, committed in the push commit, also when a push fails midway; a second push changes no file and makes no commit; a corrupt file is refused with a ConfigError naming it"
 created = 2026-12-11 21:05:06+00:00
+started = 2026-12-11 21:09:40+00:00
+completed = 2026-12-11 21:17:24+00:00
+commit = "208e5c6acd189eea44c5b3c98a66df718be9a226"
 
 [[tasks]]
 id = "T-1595"
-state = "backlog"
+state = "completed"
 title = "Add the action drift to fgraph tracker -> one line per drift, new items listed, in step exits 0, a tracker not reached exits 2"
 description = "It changes src/flowgraph/parser/tracker.py (the action drift), src/flowgraph/parser/command.py (one case and the import of drift_said; 246 to 248 lines), src/flowgraph/tracker/said.py (drift_said), tests/tracker/test_drift_command.py (new, on the FakeTracker), tests/parser/test_help.py (the pair tracker drift), tests/tracker/pushed.py, docs/reference.md (a tracker drift section after tracker push), docs/domain-model.md (the drift, the file, the rule of S-0284#1) and README.md (the tracker row and the tracker/ row). From the draft of sonnet-s0284: the check exited 4 on main; under the sample 1 failed, tests/parser/test_help.py::test_every_command_kind_under_add_and_action_under_config_has_its_help."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/tracker/test_drift_command.py tests/parser/test_help.py && uv run pytest -q -p no:cacheprovider tests/tracker tests/parser tests/functional'"
 expected_output = "fgraph tracker drift runs on main alone (check_on_main), reads the rows, .fgraph/tracker-last.toml and port.read_all of tracker.area, prints drift_text and exits 0; a TrackerError, a refused token or an unset key exits 2 with no write; it takes no lock and makes no commit"
 created = 2026-12-11 21:05:07+00:00
+started = 2026-12-11 21:17:27+00:00
+completed = 2026-12-11 21:28:20+00:00
+commit = "8a0a4cc2672353269627c8a6b27d5b4059efba23"
 
 [[knowledge]]
 kind = "decision"

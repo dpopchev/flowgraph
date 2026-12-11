@@ -9,14 +9,17 @@ from flowgraph.development.on_main import check_on_main
 from flowgraph.development.worktrees import written_in
 from flowgraph.item.commands import Written
 from flowgraph.item.id import parse_work_item_id_of_any_kind
+from flowgraph.parent import parse_feature_id
 from flowgraph.record import Config
 from flowgraph.record.config import ConfigError
 from flowgraph.record.listing import Bucket
 from flowgraph.record.tracker import Tracker
 from flowgraph.store.store import OpenStore, Store, open_files
 from flowgraph.tracker import MESSAGE, push_rows, push_written
-from flowgraph.tracker.port import OpenTracker
-from flowgraph.tracker.push import PushRow, tracker_access
+from flowgraph.tracker.drift import DriftRow, drift_text, drifts_of
+from flowgraph.tracker.last import LAST, merged, read_last, write_last
+from flowgraph.tracker.port import OpenTracker, TokenRefusedError
+from flowgraph.tracker.push import PushRow, place_of, token_refused, tracker_access
 from flowgraph.tracker.step import steps_of
 from flowgraph.tracker.token import read_token
 
@@ -56,15 +59,51 @@ def push_said(
     release does, before the tracker is opened, so nothing is created and nothing committed.
     """
     check_on_main("fgraph tracker push", "runs", record, open_git)
+    kept = read_last(record)
     places = _written_in(store, record, open_git)
     elsewhere = {each: open_store(where) for each, where in places.items()}
     pushed = push_written(store, config.tracker, open_tracker, elsewhere)
     for each, where in places.items():
         commit_written(Written("", MESSAGE), elsewhere[each], where, open_git, config)
-    said = commit_written(pushed.written, store, record, open_git, config)
+    write_last(record, merged(kept, pushed.last))
+    also = replace(pushed.written, also=(LAST,))
+    said = commit_written(also, store, record, open_git, config)
     if pushed.failure is not None:
         raise pushed.failure
     return said
+
+
+def _described(store: Store, row: PushRow) -> str:
+    """The description of the Feature or work item the row is."""
+    if row.kind == "feature":
+        return store.features.load_feature(parse_feature_id(row.id)).description
+    return store.load_work_item(parse_work_item_id_of_any_kind(row.id)).description
+
+
+def drift_said(
+    store: Store, config: Config, open_tracker: OpenTracker, record: Path, open_git: OpenGit
+) -> Said:
+    """Say what was changed in the tracker since the record last wrote it, one line per drift.
+
+    Reads the counterparts under tracker.area through the tracker open_tracker opens and
+    compares them with the items that name them and with what the push last kept. It writes
+    nothing and takes no lock. Off main it raises NotOnMainError, as the push does. Raises
+    ConfigError naming the key a read needs unset, or the token or the tracker refused.
+    """
+    check_on_main("fgraph tracker drift", "runs", record, open_git)
+    kept = read_last(record)
+    access = tracker_access(config.tracker, read_token)
+    try:
+        seen = open_tracker(access).read_all(place_of(config.tracker).area)
+    except TokenRefusedError as refused:
+        raise token_refused(refused, config.tracker) from refused
+    rows = [
+        DriftRow(row.id, row.external_name, row.title, _described(store, row), row.bucket)
+        for row in push_rows(store)
+        if row.external_name
+    ]
+    found = drifts_of(rows, kept, seen, config.tracker)
+    return Said(drift_text(found, config.time.zone))
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,136 @@
+"""The drift of the counterparts: what was changed in the tracker since the record last wrote it.
+
+Pure: the rows of the record, what a push last wrote and what the tracker holds now are given,
+the drifts come back as data and as text; nothing is read or written here.
+"""
+
+import html
+import re
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass
+from datetime import datetime, tzinfo
+
+from flowgraph.record.tracker import Tracker
+from flowgraph.tracker.port import Seen
+
+IN_STEP = "the record and the tracker are in step\n"
+_TAGS = re.compile(r"<[^>]*>")
+
+
+@dataclass(frozen=True)
+class DriftRow:
+    """An item of the record that has a counterpart: its id, the external name, its title, its
+    description and its bucket, none or a name of a bucket."""
+
+    id: str
+    name: str
+    title: str
+    description: str
+    bucket: str | None
+
+
+@dataclass(frozen=True)
+class Drift:
+    """One field of a counterpart changed in the tracker: the item and its external name, the
+    field, its value in the record and in the tracker, and who changed it there and when."""
+
+    id: str
+    name: str
+    field: str
+    record: str
+    tracker: str
+    by: str
+    at: str
+
+
+@dataclass(frozen=True)
+class New:
+    """A counterpart under the area that no item of the record names: its name and title."""
+
+    name: str
+    title: str
+
+
+def plain(text: str) -> str:
+    """The text with its tags stripped, its entities unescaped and its white space collapsed."""
+    return " ".join(html.unescape(_TAGS.sub(" ", text)).split())
+
+
+def _differs(record: str, tracker: str, written: str | None) -> bool:
+    """Whether the tracker value differs from the record and from what was last written."""
+    return tracker != record and tracker != written
+
+
+def _drifts_of_row(
+    row: DriftRow, written: Mapping[str, str], seen: Seen, tracker: Tracker
+) -> list[Drift]:
+    """The fields of one counterpart changed in the tracker: title, description, state."""
+    state = tracker.states.get(str(row.bucket))
+    # field, its value in the record, its value in the tracker, what was last written of it
+    fields = [
+        ("title", row.title, seen.title, written.get("title")),
+        ("description", plain(row.description), plain(seen.description), ""),
+    ]
+    if state is not None:
+        fields.append(("state", state, seen.state, written.get("state")))
+    return [
+        Drift(row.id, row.name, name, record, held, seen.changed_by, seen.changed_at)
+        for name, record, held, last in fields
+        if _differs(record, held, last)
+    ]
+
+
+def drifts_of(
+    rows: Sequence[DriftRow],
+    last: Mapping[str, Mapping[str, str]],
+    seen: Iterable[Seen],
+    tracker: Tracker,
+) -> tuple[Drift | New, ...]:
+    """The drifts of the counterparts, by item id, then the counterparts no item names.
+
+    A title, a description or a state is a drift only when the tracker value differs from what
+    the record implies now and from what was last written under the external name; a
+    description compares as plain text and a push writes none, so an empty one is no drift. A
+    counterpart with nothing kept is compared with the record alone. Tags are no drift.
+    """
+    by_name = {str(each.name): each for each in seen}
+    named = {row.name for row in rows}
+    drifts: list[Drift | New] = []
+    for row in sorted(rows, key=lambda each: each.id):
+        if row.name in by_name:
+            drifts.extend(_drifts_of_row(row, last.get(row.name, {}), by_name[row.name], tracker))
+    drifts.extend(New(name, each.title) for name, each in by_name.items() if name not in named)
+    return tuple(drifts)
+
+
+def _time(at: str, zone: tzinfo) -> str:
+    """The ISO time as day and minute in the zone; text that is no time is shown as given."""
+    try:
+        return datetime.fromisoformat(at).astimezone(zone).strftime("%Y-%m-%d %H:%M")
+    except ValueError:
+        return at
+
+
+def drift_text(found: Sequence[Drift | New], zone: tzinfo) -> str:
+    """One tab-separated line per drift: id, external name, field, record, tracker, by, at; a new
+    item is its name, new and its title; none says the record and the tracker are in step."""
+    if not found:
+        return IN_STEP
+    lines = [
+        f"{each.name}\tnew\t{each.title}\n"
+        if isinstance(each, New)
+        else "\t".join(
+            (
+                each.id,
+                each.name,
+                each.field,
+                each.record,
+                each.tracker,
+                each.by,
+                _time(each.at, zone),
+            )
+        )
+        + "\n"
+        for each in found
+    ]
+    return "".join(lines)

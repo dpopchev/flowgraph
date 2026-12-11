@@ -60,5 +60,10 @@ def test_the_push_is_one_commit_of_the_files_it_named(repo: FakeGit) -> None:
     head = repo.subjects("main")[-1][0]
     assert (len(repo.subjects("main")) - before, sorted(repo.files_of(head) or [])) == (
         1,
-        [f"{ITEMS}/B-0001.toml", f"{ITEMS}/F-0001.toml", f"{ITEMS}/S-0001.toml"],
+        [
+            f"{ITEMS}/B-0001.toml",
+            f"{ITEMS}/F-0001.toml",
+            f"{ITEMS}/S-0001.toml",
+            ".fgraph/tracker-last.toml",
+        ],
     )

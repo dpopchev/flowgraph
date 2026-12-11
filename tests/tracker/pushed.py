@@ -20,6 +20,7 @@ from flowgraph.tracker.port import (
     PullRequest,
     PullRequestAsked,
     Repository,
+    Seen,
     Step,
     TrackerAccess,
     TrackerError,
@@ -75,6 +76,8 @@ class FakeTracker:
     """The approvals and completions asked, in order, as "approve" and "complete"."""
     refuses: dict[str, TrackerError] = field(default_factory=dict)
     """The error each call, named as in calls, raises instead of being kept."""
+    seen: tuple[Seen, ...] = ()
+    """The counterparts the tracker holds now, as read_all gives them; a test sets them."""
     merges: Callable[[PullRequestAsked], str] | None = None
     """What merges a pull request on the origin when it is completed: gives the merge commit."""
 
@@ -88,7 +91,14 @@ class FakeTracker:
             self.find_pull_request,
             self.approve_pull_request,
             self.complete_pull_request,
+            self.read_all,
         )
+
+    def read_all(self, area: str) -> tuple[Seen, ...]:
+        """The counterparts seen; the read is recorded as "read", and may be refused."""
+        self._raise("read")
+        self.calls.append("read")
+        return self.seen
 
     def _raise(self, call: str) -> None:
         """Raise the error the test set for the call, if any."""

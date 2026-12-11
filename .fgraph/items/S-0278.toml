@@ -1,5 +1,5 @@
 id = "S-0278"
-state = "started"
+state = "completed"
 title = "Raise the Then stated as statements that hold after the When from rules to invariants, in fgraph add, amend, show, brief, land, verify and the tools of fgraph mcp"
 description = "From the decision of Q-0012 (answer no) on the word of the developer of 2026-12-11 (invariant). Renamed: the option --rule of fgraph add story, add upkeep and amend to --invariant; the item file key rules to invariants, the key rules still read; the show and brief lines rule N to invariant N; the JSON criterion.rules to criterion.invariants; the run lines and the Bug of a no; the argument rule of the tools add_story, add_upkeep and amend of fgraph mcp to invariant, under the ceiling 18697 of tests/mcp/tools/test_listed_size.py, never raised; the docs. The module src/flowgraph/criterion/rules.py and its names follow, so a module matches the term by its name (Q-0010#3). Routine calls of the coordinator, open to the developer: --rule is refused, not kept as an alias; a file with rules is still read. Its Tasks are drafted by the drafter; it is likely broken down into a step that reads both keys first."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-11 07:04:53+00:00
 started = 2026-12-11 11:01:45+00:00
+completed = 2026-12-11 11:25:10+00:00
 agent = "sonnet-s0278"
+commit = "f80019e61"
 depends_on = [
     "U-0102",
 ]

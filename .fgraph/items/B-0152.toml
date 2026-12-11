@@ -1,0 +1,17 @@
+id = "B-0152"
+state = "backlog"
+title = "Cut the Spikes the tool complete of fgraph mcp cannot complete with their decision and answer from every one to none"
+description = "From the inbox note 2026-12-11-claude-mcp-tool-flags.md, sent by the coordinator session of ~/.claude on 2026-12-11 after a read-only audit of its text against fgraph 0.51.0; filed as its sender wrote it. Read by a session that completes a Spike with the development off. Read again on 2026-12-11 by the coordinator of this record from the schema the server of fgraph 0.51.0 serves: it holds."
+about = [
+    "mcp-server",
+    "spike",
+    "completed",
+]
+complexity = "low"
+created = 2026-12-11 11:25:38+00:00
+
+[criterion]
+observed = "The schema of the tool complete of fgraph mcp takes commit, directory and id alone, so a Spike cannot be completed through it with its decision and its answer."
+expected = "The tool complete takes decision, answer, about and governs, as fgraph complete --decision TEXT --answer WORD --about TERM --governs PATH does."
+steps = "No command of fgraph prints the schema of a tool: it is read from the answer of the server fgraph mcp to a tools/list request, as the client of a session reads it. In that answer, read the properties of the tool complete beside the options fgraph complete --help prints."
+seen_on = "fgraph 0.51.0"

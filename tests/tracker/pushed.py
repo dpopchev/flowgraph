@@ -26,6 +26,7 @@ from flowgraph.tracker.port import (
     TrackerAccess,
     TrackerError,
 )
+from flowgraph.tracker.port_team import TeamDefaults
 from tests.functional.command import Outcome, fgraph
 
 AT = datetime(2026, 1, 1, 12, tzinfo=UTC)
@@ -84,6 +85,12 @@ class FakeTracker:
     """What merges a pull request on the origin when it is completed: gives the merge commit."""
     texts: list[Text] = field(default_factory=list)
     """Each text a counterpart is put back to, in order."""
+    gives: TeamDefaults = field(default_factory=lambda: TeamDefaults(None, None))
+    """The defaults the team read gives; a team giving none unless a test gives some."""
+    read: list[str] = field(default_factory=list)
+    """Each team the team read is asked for, in order."""
+    failure: TrackerError | None = None
+    """The error the team read raises instead of giving the defaults, when set."""
 
     def open(self, access: TrackerAccess) -> Port:
         """Open the tracker: the access is kept, and the calls of this fake given."""
@@ -97,7 +104,15 @@ class FakeTracker:
             self.complete_pull_request,
             self.read_all,
             self.write_text,
+            read_team=self.read_team,
         )
+
+    def read_team(self, team: str) -> TeamDefaults:
+        """Keep the team asked for and give its defaults, or raise the failure the test set."""
+        self.read.append(team)
+        if self.failure is not None:
+            raise self.failure
+        return self.gives
 
     def write_text(self, text: Text) -> None:
         """Keep the text; the write is recorded as "write_text", and may be refused."""

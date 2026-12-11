@@ -192,3 +192,12 @@ noted = 2026-12-11 11:03:00+00:00
 supersedes = [
     "S-0277#4",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A check of a Task that greps src or tests for a word passes --include='*.py' (or names the files), so bytecode under __pycache__ never reads as a match. Why: grep -r reads the .pyc files a run leaves, and a stale one of a deleted module failed the check of T-1498 of S-0277 while the sources held no match, as T-0788 of U-0032 had shown (U-0033#3). Not taken: cleaning __pycache__ before each check. Decided by the developer on 2026-12-11 (settle, reconnect)."
+noted = 2026-12-11 11:03:01+00:00
+mark = "standing"
+about = [
+    "check",
+]

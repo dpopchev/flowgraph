@@ -23,3 +23,11 @@ check = "uv run pytest -q -p no:cacheprovider tests/across/test_every_key_listed
 guard = true
 expected_output = "tests/across/test_every_key_listed.py, parametrized over every dotted key of ConfigFile (table name and the alias or name of the field) with the key as its test id, asserts the key is one of the names of KEYS; it passes with every key listed (46 on main) and fails naming a key left out"
 created = 2026-12-11 20:57:41+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "U-0105 is worked as one guard Task, a test over every key of ConfigFile, and changes no source: the draft of haiku-u0105 at b81eb6602 found all 46 keys already listed in KEYS, so the step is only the test that keeps it so. Why: the Then asks that a key left out fail the suite, which a test alone gives. Not taken: deriving KEYS from ConfigFile (a source change the Then does not ask for). Decided by the coordinator on 2026-12-11 under F-0052#3."
+noted = 2026-12-11 20:57:43+00:00
+about = [
+    "configuration",
+]

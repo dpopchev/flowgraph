@@ -61,3 +61,12 @@ created = 2026-12-11 07:24:52+00:00
 started = 2026-12-11 11:20:31+00:00
 completed = 2026-12-11 11:23:24+00:00
 commit = "14b72a0d0cfcba08db8adb2d1dac0a6856cc0e19"
+
+[[knowledge]]
+kind = "finding"
+text = "The red of T-1501 was not seen by its lane before the src edit: lane sonnet-s0278 made the eight git mv of the test files first and kept no failing run; fgraph complete accepted the Task, its check exiting 4 at the parent where the named test files do not exist, as drafter sonnet-s0278 saw at 07ab63489 (54 failed and 7 collection errors with the src edit alone). The red of T-1502 (3 failed) and T-1503 (exit 1) was seen. Reported by the lane at the hand-back of 2026-12-11."
+noted = 2026-12-11 11:25:31+00:00
+about = [
+    "task",
+    "invariant",
+]

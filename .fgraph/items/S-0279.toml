@@ -18,6 +18,9 @@ started = 2026-12-11 14:08:02+00:00
 completed = 2026-12-11 14:38:28+00:00
 agent = "sonnet-s0279"
 commit = "3a0d9a4c5"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-11 14:38:30+00:00 },
+]
 
 [criterion]
 given = "a record with a Feature, a started Story and a removed Bug, and a tracker table of the configuration that names Azure DevOps, an area, an iteration and a mapping (a Feature as an Epic, a Story as an Issue tagged story, the four buckets as To Do, Doing, Done and Removed)"

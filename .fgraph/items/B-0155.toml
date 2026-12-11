@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "B-0153"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0155 on main at 3ca52b777, fgraph installed from that landing: fgraph land --help exit 0 and fgraph complete --help exit 0, each printing \"--decision TEXT  what answers its hypothesis or options, of a Spike\"; neither prints \"what answers the hypothesis, of a Spike\". Outputs kept in the session scratchpad run-b0155."
+on = 2026-12-11 11:58:51+00:00
+
 [criterion]
 observed = "fgraph land --help and fgraph complete --help both exit 0 and print the --decision line \"what answers the hypothesis, of a Spike\", while a Spike filed with options has no hypothesis and its decision answers which option is taken."
 expected = "The --decision line of both helps says what answers the Spike, a hypothesis or its options, and names no hypothesis alone."

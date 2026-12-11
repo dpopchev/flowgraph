@@ -106,6 +106,16 @@ check = "uv run pytest -q -p no:cacheprovider tests/development/git/test_remote_
 expected_output = "remote_url(work_tree, beside) of src/flowgraph/development/pull_git.py runs git remote get-url on the remote beside tracks, raising GitError when it tracks none; repository_of reads the ssh v3 and visualstudio.com forms too"
 created = 2026-12-11 18:03:07+00:00
 
+[[tasks]]
+id = "T-1577"
+state = "backlog"
+title = "Add tests/functional/test_land_tracker_refusals.py -> each refusal of a landing through the tracker is held by a test"
+description = "It changes tests/functional/test_land_tracker_refusals.py alone (new). A guard: its file is a test alone; the refusals are made by the open Task. A failing case is a finding for the coordinator, not a change to src."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_refusals.py"
+guard = true
+expected_output = "one case each: a work item with no external name exits 2 naming fgraph tracker push, the branch not pushed; a remote not of Azure DevOps exits 2 with the url said without its user part, not pushed; a missing token file exits 2 naming tracker.token-file, not pushed; the fake refusing the open exits 2, the item in progress; no tracker set keeps the gh pr create lines"
+created = 2026-12-11 18:03:08+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "Under development.merge = pull-request with tracker.name set, the merge of the pull request in Azure DevOps is the approval of the developer: fgraph land opens it, waits, and completes the work item once it is merged, with no --approved, while every other combination under development.approver = developer keeps the refusal that asks for --approved. Why: the developer approves once, where they merge, and the criterion of S-0282 runs as written. Not taken: fgraph land ID --approved to open the pull request (two approvals). S-0282 is worked as ten Tasks from the draft of opus-s0282 on c04dc2fc6: this exception, two splits for make lines, the open, the rerun while open, the completion after the merge at its merge commit with main caught up, the refusal of an abandoned one, the Azure DevOps calls, the repository read from the remote (no key), and a guard of the refusals. A pull request is titled ID and title; a rerun while open pushes nothing; an abandoned one is reactivated, never replaced; an item with no external name is refused. The term repository is added. Decided by the developer on 2026-12-11 (merge approves)."

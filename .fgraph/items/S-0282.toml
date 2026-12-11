@@ -43,12 +43,13 @@ commit = "362d32163b55a19497e54275a19b57041732c56e"
 
 [[tasks]]
 id = "T-1569"
-state = "backlog"
+state = "started"
 title = "Move the land case out of src/flowgraph/parser/command.py -> command.py at 246 lines or fewer, the landing unchanged"
 description = "It changes src/flowgraph/parser/command.py (249 lines) and src/flowgraph/parser/land.py (new). A refactoring under green. From the draft of opus-s0282: the check exited 1 on main and passed on the sample; make test 9133 passed."
 check = "bash -c 'test \"$(wc -l < src/flowgraph/parser/command.py)\" -le 246 && test -f src/flowgraph/parser/land.py && uv run pytest -q -p no:cacheprovider tests/command/test_land.py tests/functional/test_land_pull_request.py'"
 expected_output = "src/flowgraph/parser/land.py holds land_said(args, store, now, record, open_git, config, run_gate, cwd), calling decision_given then land_item; the case land of command_said calls it and passes the result to followed"
 created = 2026-12-11 18:03:01+00:00
+started = 2026-12-11 18:04:27+00:00
 
 [[tasks]]
 id = "T-1570"

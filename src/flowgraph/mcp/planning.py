@@ -57,6 +57,7 @@ class AmendArguments(ItemArguments):
         default=None,
         description="the change to what a started item was agreed to do; needed once started",
     )
+    guard: bool = Field(default=False, description="the Task is a guard, in Backlog")
 
 
 class RemoveArguments(ItemArguments):
@@ -76,12 +77,16 @@ class ReorderArguments(ItemArguments):
 
 
 def _options(given: ItemArguments) -> list[str]:
-    """Each option set, in field order: a list once per value, none when unset or empty."""
+    """Each option set, in field order: a list once per value, none when unset or empty; a true
+    boolean is the bare option, a false one none."""
     argv: list[str] = []
     for name in type(given).model_fields:
         if name in ("directory", "id"):
             continue
         value = getattr(given, name)
+        if isinstance(value, bool):
+            argv += [f"--{name.replace('_', '-')}"] if value else []
+            continue
         values = value if isinstance(value, list) else [] if value is None else [value]
         argv += [f"--{name.replace('_', '-')}={each}" for each in values]
     return argv

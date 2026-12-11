@@ -725,6 +725,7 @@ The tool amend takes option and measure, each a list, as fgraph amend does (S-02
 The tool add_spike takes option and measure, each a list, as fgraph add spike does (S-0276): its hypothesis or its options, with the measures they are compared on.
 Also, the tool land takes about and governs, each a list, as fgraph land does: the terms and the files the decision of a Spike is kept about and governs.
 The tool add_task takes guard, true for a Task whose check is meant to pass on its first run, as fgraph add task --guard does (S-0206).
+The tool amend takes guard too, true to make the check of a Task in Backlog a guard, as fgraph amend --guard does (S-0288).
 A session closes and configures a record with no shell: release tags the head of main with its next
 version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the
 configuration and config_set sets one key, each called on main.

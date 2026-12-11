@@ -1,0 +1,16 @@
+id = "U-0112"
+state = "backlog"
+title = "Keep the commit of fgraph tracker pull saying put back for a counterpart put back, not take"
+description = "Seen by runner opus-s0285 on 2026-12-12 against Azure DevOps (run 2): a put-back committed .fgraph/tracker-last.toml alone with the subject \"fgraph: take the text of the counterparts edited in the tracker\"."
+about = [
+    "tracker",
+    "resolution",
+]
+complexity = "low"
+created = 2026-12-11 22:36:40+00:00
+filed_during = "S-0285"
+
+[criterion]
+given = "a pushed record whose counterpart's title was edited in the tracker, under tracker.resolution-text record"
+when = "fgraph tracker pull"
+then = "the counterpart is put back as before and the commit fgraph writes is \"fgraph: put back the text of the counterparts edited in the tracker\", while a pull that takes keeps \"fgraph: take the text of the counterparts edited in the tracker\""

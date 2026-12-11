@@ -164,13 +164,14 @@ waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1556"
-state = "backlog"
+state = "started"
 title = "Write a token file in the push tests that predate tracker.token-file -> tests/tracker/test_push_names.py, test_push_partial.py and test_push_again.py pass again"
 description = "It changes tests/tracker/test_push_names.py, tests/tracker/test_push_partial.py and tests/tracker/test_push_again.py alone, one line each. Worked right after T-1552, whose commit leaves their 10 tests failing, since they write no tracker.token-file and the push now refuses with exit 2 naming it. A guard: its commit changes tests alone. Found by lane opus-s0280: the brief of T-1552 did not name the three files."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_names.py tests/tracker/test_push_partial.py tests/tracker/test_push_again.py"
 guard = true
 expected_output = "tests/tracker/test_push_names.py, tests/tracker/test_push_partial.py and tests/tracker/test_push_again.py each write MAPPING with token_line(made.checkout) of tests/tracker/pushed.py, so their 10 tests pass once T-1552 refuses a push with no tracker.token-file"
 created = 2026-12-11 16:01:16+00:00
+started = 2026-12-11 16:02:11+00:00
 
 [[knowledge]]
 kind = "decision"

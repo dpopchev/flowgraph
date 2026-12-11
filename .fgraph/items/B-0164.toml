@@ -1,5 +1,5 @@
 id = "B-0164"
-state = "backlog"
+state = "started"
 title = "Cut the items of others in a shared area that fgraph tracker drift lists as new from every one to none"
 parent = "F-0052"
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-11 21:34:03+00:00
+started = 2026-12-11 21:43:01+00:00
+agent = "sonnet-b0164"
 amends = "S-0284"
 
 [criterion]

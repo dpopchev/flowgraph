@@ -31,13 +31,15 @@ commit = "64c0bd69ab22efda6379e7b40fd4d178967fedef"
 
 [[tasks]]
 id = "T-1642"
-state = "started"
+state = "completed"
 title = "Name the block and the unblock of a started work item in the subject of its commit on its wi/ branch -> blocked or unblocked, not take"
 description = "It changes src/flowgraph/command/tracker_pull.py (the loop over the places of pull_said: each worktree commit takes the block or unblock subject of its item, else PULLED) and tests/tracker/test_pull_block_subject.py (new: the block and the unblock). From the draft of haiku-u0112: the check exited 1 on main for the block; the unblock case is added here."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_block_subject.py"
 expected_output = "after a pull that blocks S-0001 the last commit of its wi/ branch reads \"fgraph: block S-0001 tagged blocked in the tracker\"; after the pull that unblocks it, \"fgraph: unblock S-0001, its tag taken off in the tracker\"; a started item whose text is taken keeps the take subject"
 created = 2026-12-11 23:32:37+00:00
 started = 2026-12-11 23:36:19+00:00
+completed = 2026-12-11 23:38:53+00:00
+commit = "46cd693f424279db2a5c97e2500d2dac675f48df"
 
 [[knowledge]]
 kind = "decision"

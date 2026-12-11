@@ -1,0 +1,12 @@
+id = "U-0103"
+state = "backlog"
+title = "Keep the name of test_config_show_lists_the_five_keys in step with the six lines of fgraph config show it reads"
+description = "Seen by lane sonnet-s0277 on 2026-12-11 under T-1494: the test sliced the last 5 lines of config show; the lane changed it to 6 within the file the brief named, leaving its name (five keys) wrong."
+complexity = "low"
+created = 2026-12-11 08:18:11+00:00
+filed_during = "S-0277"
+
+[criterion]
+given = "tests/functional/test_status_configured.py, whose test_config_show_lists_the_five_keys reads the last six lines of fgraph config show since S-0277 added time.zone"
+when = "make check runs"
+then = "it passes, and the name of that test says the keys it reads, with no count that the listing no longer holds"

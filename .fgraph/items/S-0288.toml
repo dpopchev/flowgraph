@@ -1,0 +1,20 @@
+id = "S-0288"
+state = "backlog"
+title = "Raise the ways a Task in Backlog is made a guard from fgraph amend --guard alone to the tool amend of fgraph mcp too"
+description = "From the draft of haiku-b0156: _options of src/flowgraph/mcp/planning.py renders no boolean as a bare flag, so the tool amend cannot pass --guard. Filed on the word of the developer of 2026-12-11 (go). The size of the tools array follows B-0154#2."
+about = [
+    "mcp-server",
+    "task",
+    "guard",
+]
+complexity = "low"
+created = 2026-12-11 12:55:22+00:00
+depends_on = [
+    "B-0156",
+]
+filed_during = "B-0156"
+
+[criterion]
+given = "a record with a work item in Backlog holding a Task that is not a guard, and fgraph amend --guard landed by B-0156"
+when = "a session calls the tool amend of fgraph mcp with the id of that Task and guard true"
+then = "fgraph show of the Task lists guard yes, as fgraph amend T-nnnn --guard gives it"

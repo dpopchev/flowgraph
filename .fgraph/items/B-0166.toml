@@ -22,10 +22,12 @@ seen_on = "0.55.0 at 14985f5ff"
 
 [[tasks]]
 id = "T-1632"
-state = "started"
+state = "completed"
 title = "Restore .fgraph/tracker-last.toml when a push is refused at its commit -> a refused push leaves the file as it was"
 description = "It changes src/flowgraph/tracker/said.py (import of GitError, read_last_text and restore_last; the try around commit_written in push_said; followed writes no file and is unchanged) and tests/tracker/test_push_last.py (the new test, written first and seen red). No printed text changes. From the draft of haiku-b0166 at d5dd3870d: the check exited 1 on main; full suite under the sample 9492 passed. The rule is B-0165#1."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_last.py::test_a_push_refused_at_its_commit_leaves_no_last_written"
 expected_output = "push_said reads the text of the last-written file before write_last and, when commit_written raises GitError, puts it back (or removes it when there was none) and re-raises; test_a_push_refused_at_its_commit_leaves_no_last_written (the repo fixture refusing commits for no identity, a push creating AB#1 to AB#3) sees status 2 and no file"
 created = 2026-12-11 23:11:14+00:00
 started = 2026-12-11 23:13:44+00:00
+completed = 2026-12-11 23:16:47+00:00
+commit = "9f3665fd6de9f0340007c08b6583e62fa02ba3a0"

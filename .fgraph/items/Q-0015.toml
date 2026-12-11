@@ -20,9 +20,10 @@ hypothesis = "If catch-up means main fetched from the remote it tracks and fast-
 
 [[tasks]]
 id = "T-1578"
-state = "backlog"
+state = "started"
 title = "Note the proposed answer of Q-0015 with the reads that show it -> a progress note starting with Proposed answer"
 check = "bash -c 'fgraph show Q-0015 --format json | jq -e \".progress[] | select(.text | startswith(\\\"Proposed answer: \\\"))\"'"
 guard = true
 expected_output = "a progress note on Q-0015 starting \"Proposed answer: \" with the decision and the uses of the word found"
 created = 2026-12-11 18:21:38+00:00
+started = 2026-12-11 21:18:03+00:00

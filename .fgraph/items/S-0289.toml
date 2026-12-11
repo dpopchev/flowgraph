@@ -1,5 +1,5 @@
 id = "S-0289"
-state = "started"
+state = "completed"
 title = "Raise what fgraph tracker push says of a refused token from the status alone to the reason Azure DevOps gives, as an expired token"
 description = "Seen on 2026-12-11 in the criterion runs of S-0280: fgraph printed \"is refused: POST ... returned 401\" for an expired token, and only az devops with the same token named the cause; three runs and two probes went to finding it. The reason is in the answer Azure DevOps sends with the 401 (az reads it from there)."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-11 17:20:03+00:00
 started = 2026-12-11 22:30:07+00:00
+completed = 2026-12-11 22:35:55+00:00
 agent = "haiku-s0289"
+commit = "57fc39531"
 filed_during = "S-0280"
 
 [criterion]

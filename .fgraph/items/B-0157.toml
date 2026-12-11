@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "B-0156"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0157 on main at 06b960a83 and later, fgraph installed from that landing, the steps of B-0157 in an empty throwaway repository: fgraph add task exit 0 printed \"fgraph: warning: T-0001 cannot show red at fgraph complete: its description names only files under development.test_paths, and the red proof takes every file under development.test_paths from the commit given; if its check is meant to pass on its first run, make it a guard with fgraph amend T-0001 --guard\"; no remove is named."
+on = 2026-12-11 13:15:14+00:00
+
 [criterion]
 observed = "fgraph add task of a Task naming only files under development.test_paths exits 0 and warns \"T-0001 cannot show red at fgraph complete: ... if its check is meant to pass on its first run, remove T-0001 and add it again with fgraph add task --guard\", which fgraph remove refuses while B-0001 is in Backlog; it does not name fgraph amend T-0001 --guard."
 expected = "The warning names fgraph amend T-0001 --guard as the way to make the Task a guard."

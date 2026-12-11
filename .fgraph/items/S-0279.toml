@@ -77,13 +77,15 @@ commit = "fd45e43063a75e5d700f68465f8b3b14985ad430"
 
 [[tasks]]
 id = "T-1540"
-state = "started"
+state = "completed"
 title = "Add the keys tracker.tag-feature, -story, -bug, -spike and -upkeep and print the tags -> a kind with no tag prints -"
 description = "It changes src/flowgraph/record/config_file.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config.py, src/flowgraph/record/config_text.py, src/flowgraph/across/record_setting.py, src/flowgraph/tracker/plan.py, tests/tracker/test_plan.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, docs/reference.md and docs/domain-model.md. From the draft of sonnet-s0279: the check failed on main."
 check = "bash -c 'export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t; R=$(pwd); d=$(mktemp -d); cd $d; git init -q; f=\"uv run --project $R fgraph\"; $f init >/dev/null; $f add feature \"F one\" --criterion c >/dev/null; $f add story \"S one\" --parent F-0001 --realizes 1 --given g --when w --invariant a --invariant b >/dev/null || exit 3; $f config set tracker.name azure-devops >/dev/null; $f config set tracker.type-feature Epic >/dev/null; $f config set tracker.type-story Issue >/dev/null; for b in backlog in-progress completed removed; do $f config set tracker.state-$b \"State $b\" >/dev/null; done; $f tracker plan >o || exit 4; grep -qP \"^S-0001\\tIssue\\tState backlog\\t-\" o || exit 5; $f config set tracker.tag-story story >/dev/null || exit 6; $f tracker plan >o || exit 7; grep -qP \"^S-0001\\tIssue\\tState backlog\\tstory\" o && grep -qP \"^F-0001\\tEpic\\tState backlog\\t-\" o'"
 expected_output = "the fourth column is the tag under tracker.tag-KIND, or - when it is unset; an unset tag is never refused"
 created = 2026-12-11 13:46:33+00:00
 started = 2026-12-11 14:20:27+00:00
+completed = 2026-12-11 14:23:01+00:00
+commit = "daac72e55a8002c86a199bbf390f2cd43922c8ad"
 
 [[tasks]]
 id = "T-1541"

@@ -33,12 +33,13 @@ commit = "8f087f4dd7954f98014fe6cc7dde0a683e9a568d"
 
 [[tasks]]
 id = "T-1588"
-state = "backlog"
+state = "started"
 title = "Refuse fgraph tracker push off main before the tracker is opened -> run in the worktree of a work item it exits 2 naming main, creates no counterpart and makes no commit"
 description = "It changes src/flowgraph/tracker/said.py (check_on_main as the first line of push_said, as fgraph release does), tests/tracker/test_push_off_main.py (new, importing tests/tracker/started.py) and docs/reference.md (the refusal in the push section). Found by opus-b0162 on the fake at e5211780f: a push in a worktree created a counterpart, then refused with \"F-0001 is not written here\", and each later push created it again. The check exited 4 on main; 3 of its 5 tests fail at the parent."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_off_main.py"
 expected_output = "a push run in the worktree of S-0001 exits 2 with \"fgraph tracker push runs on main, in CHECKOUT: WORKTREE is on wi/S-0001-first\", opens no tracker, creates nothing and moves no head"
 created = 2026-12-11 20:20:39+00:00
+started = 2026-12-11 20:26:04+00:00
 
 [[tasks]]
 id = "T-1589"

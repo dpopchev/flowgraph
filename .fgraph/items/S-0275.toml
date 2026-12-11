@@ -35,10 +35,11 @@ commit = "955012743fe40b448c4fbd79b9f98b1ed983d303"
 
 [[tasks]]
 id = "T-1490"
-state = "backlog"
+state = "started"
 title = "Test the test of a Bug through fgraph mcp -> add_bug, amend and show answer as the command does"
 description = "A guard: it changes tests/functional/test_mcp_bug_test.py alone (new), worked after the first Task."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_bug_test.py'"
 guard = true
 expected_output = "tests/functional/test_mcp_bug_test.py serves the tools on a temporary record: add_bug with test answers added B-0001; amend with test answers amended B-0001; show holds the amended test and equals the command's show --format json; add_bug with steps and test, and with neither, are tool errors with the command's last stderr line"
 created = 2026-12-11 06:38:58+00:00
+started = 2026-12-11 06:44:24+00:00

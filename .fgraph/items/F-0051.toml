@@ -17,3 +17,13 @@ criteria = [
     "A landing goes through a pull request on Azure DevOps that the developer merges, and the work item is completed once it is merged.",
     "Under the agent as approver, a landing approves and completes its pull request for the developer in one run.",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The record is the one source and the tracker a mirror written one way: fgraph writes the counterparts in Azure DevOps and reads back only whether a pull request is merged or abandoned. Why: a fact of the record is written once (F-0050#2), and a move must not depend on the network. The mapping of kinds, tags and the four buckets is configuration, with the area and the iteration of the counterparts, which the developer added; an item keeps its id and holds its external name as a new attribute. Not taken: the two-way sync of board 1 (1,736 lines, with conflict rules and a snapshot made by hand), filed as a Spike if changes made in the tracker must come back. F-0051 and S-0279 to S-0283 are filed in the Backlog and not started, with no Task drafted. Decided by the developer on 2026-12-11 (add also area and iteration; after this add it the backlog and do not start implementaion), on the tree the coordinator showed."
+noted = 2026-12-11 11:23:27+00:00
+about = [
+    "tracker",
+    "mapping",
+    "external-name",
+]

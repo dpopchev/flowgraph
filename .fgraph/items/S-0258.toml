@@ -1,5 +1,5 @@
 id = "S-0258"
-state = "started"
+state = "completed"
 title = "Raise the tools of fgraph mcp that take a Then stated in rules or cases from none to three"
 description = "The arguments of the tools are written by hand, apart from the parser: src/flowgraph/mcp/adds.py:40-53 for add_story and add_upkeep, src/flowgraph/mcp/planning.py:21-45 for amend; each tool builds an argv and runs the command (read by sonnet-criterionforms). The size of the tools list is pinned under a ceiling by U-0094#1. Until this lands a work item stated in rules or cases is filed with the command, not with the tools."
 parent = "F-0049"
@@ -12,7 +12,9 @@ about = [
 complexity = "low"
 created = 2026-12-10 07:53:11+00:00
 started = 2026-12-11 05:48:23+00:00
+completed = 2026-12-11 06:26:26+00:00
 agent = "haiku-s0258"
+commit = "05340fae"
 depends_on = [
     "U-0098",
 ]

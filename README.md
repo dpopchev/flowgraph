@@ -26,8 +26,8 @@ itself. A record is layered by its configuration, `.fgraph/config.toml`: it
 turns the commits of the record off, and once it turns the development on,
 starting a work item also checks out its branch in a worktree of its own,
 completing an item names the commit that holds its work, and `fgraph land`
-lands it. `fgraph release` tags `main` with its next `v*` version, from the
-work completed since the last one; with `delivery.bump` set to a command that
+lands it. `fgraph release` prints the next `v*` version of `main`, from the
+work completed since the last one, and why; `--yes`, `--patch`, `--minor` or `--version` tag it; with `delivery.bump` set to a command that
 takes `{version}`, it runs the command and commits what it changed first, so
 the tag sits on the commit that names the version. With `delivery.install` set
 to a command, a landing and a release each end by running it, and a failure
@@ -81,7 +81,7 @@ criteria, terms, lines and files) and the typed edges of the whole record as JSO
 |                                 | `--no` keeps the no and files a Bug that amends it       |
 | the development                 | once enabled: start branches, `fgraph land` lands        |
 | the commits of main in a branch | `fgraph sync` merges `main` into a started branch        |
-| the release of the trunk        | `fgraph release` tags `main` with its next `v*` version  |
+| the release of the trunk        | `fgraph release` prints the next `v*`; `--yes` or `--minor` tags |
 | the links of an item            | `fgraph about` lists every relation, both sides, by id   |
 | the brief of a work item        | `fgraph brief` prints it whole, as text or as JSON       |
 | the commit of a Task            | `fgraph commit` commits the files its brief names        |

@@ -109,7 +109,7 @@ class TestAReleaseThatInstalls:
         land(repo, item)
         fgraph(["verify", item, "--yes", "it holds"], repo.checkout, repo)
         (repo.checkout / "INSTALLED").unlink()
-        return fgraph(["release"], repo.checkout, repo)
+        return fgraph(["release", "--yes"], repo.checkout, repo)
 
     def test_the_tag_exists(self, released: Outcome, started: tuple[FakeGit, str]) -> None:
         assert version_tags(started[0]) == ["v0.1.0", "v0.2.0"]
@@ -152,7 +152,7 @@ class TestAnInstallThatFails:
     ) -> None:
         _, repo, item = landed
         fgraph(["verify", item, "--yes", "it holds"], repo.checkout, repo)
-        released = fgraph(["release"], repo.checkout, repo)
+        released = fgraph(["release", "--yes"], repo.checkout, repo)
         assert (released.status, version_tags(repo)) == (2, ["v0.1.0", "v0.2.0"])
 
     def test_the_release_warns_that_the_tag_stands(
@@ -160,7 +160,7 @@ class TestAnInstallThatFails:
     ) -> None:
         _, repo, item = landed
         fgraph(["verify", item, "--yes", "it holds"], repo.checkout, repo)
-        released = fgraph(["release"], repo.checkout, repo)
+        released = fgraph(["release", "--yes"], repo.checkout, repo)
         assert released.err.endswith(" -- the tag stands\n")
 
 

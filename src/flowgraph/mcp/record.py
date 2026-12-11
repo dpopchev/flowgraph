@@ -46,12 +46,15 @@ HELD = "refused: {key} is the developer's to set; run `fgraph config set {key} V
 
 
 class ReleaseArguments(ToolArguments):
-    """The arguments of release: the version to tag, when it is not the next one."""
+    """The arguments of release: the version to tag, or the flag that tags the next one."""
 
     version: str | None = Field(
         default=None,
-        description="the version to tag, as v1.0.0; the next one by default",
+        description="the version to tag, as v1.0.0",
     )
+    yes: bool = Field(default=False, description="tag the computed version")
+    patch: bool = Field(default=False, description="tag the next patch")
+    minor: bool = Field(default=False, description="tag the next minor")
 
 
 class GoalArguments(ToolArguments):
@@ -71,7 +74,12 @@ class ConfigSetArguments(ToolArguments):
 
 
 def _release(given: ReleaseArguments) -> list[str]:
-    return ["release", *([f"--version={given.version}"] if given.version is not None else [])]
+    flags = [f"--{flag}" for flag in ("yes", "patch", "minor") if getattr(given, flag)]
+    return [
+        "release",
+        *([f"--version={given.version}"] if given.version is not None else []),
+        *flags,
+    ]
 
 
 def _goal(given: GoalArguments) -> list[str]:
@@ -91,7 +99,7 @@ def _config_set(given: ConfigSetArguments) -> list[str]:
 RECORD_TOOLS = (
     Tool(
         "release",
-        "Tag the head of main with its next version, or the one given",
+        "Print the next version of main with why; tag it with yes, patch, minor or version",
         ReleaseArguments,
         _release,
     ),

@@ -1745,8 +1745,10 @@ command that pushes `main` to the branch it tracks.
 It is a step of a landing, so it pushes nothing with the development off,
 where it is held as written and the landing is refused as above.
 
-`fgraph release` tags the trunk: it makes an annotated `v*` tag on the head of
-`main`, in the checkout of `main`, and prints it. The version is the next
+`fgraph release` tags the trunk: with `--yes`, `--patch`, `--minor` or
+`--version` it makes an annotated `v*` tag on the head of `main`, in the
+checkout of `main`, and prints it; with none of them it prints the plan and
+tags nothing. The version is the next
 minor when a Story or a Bug was completed since the last `v*` tag, else the
 next patch, and `v0.1.0` when the repository holds no `v*` tag yet:
 
@@ -1759,6 +1761,9 @@ fgraph verify S-0002 --yes "make check: all checks passed"
 # verified S-0002
 
 fgraph release
+# next v0.2.0 (minor: S-0002 is a Story); tag with --yes, --patch, --minor or --version
+
+fgraph release --yes
 # tagged v0.2.0 at 3becb1b
 
 git tag -n1
@@ -1771,8 +1776,11 @@ after `v0.2.0`. A work item is completed since the last tag unless that tag
 holds the commit it is completed at, so one landed just before the tag is
 never counted again; one that names no commit, as one completed with the
 development off, is taken by its completed time against the time of the tag.
+The plan names the version, the bump and the items that raise it, and exits 0
+with no tag, no `delivery.bump` run, no install and no push. `--yes` tags the
+version it printed, `--patch` or `--minor` the next of that bump instead, and
 `--version` names the version in place of the next one, as `--version v1.0.0`
-for a major.
+for a major; the four exclude each other.
 
 A tag is never moved or deleted: a version that is tagged already is refused,
 and so is a release with nothing completed since the last tag, and one while a
@@ -1782,13 +1790,13 @@ and tags nothing, and so does a release run off the checkout of `main`, as a
 start is:
 
 ```sh
-fgraph release
+fgraph release --yes
 # fgraph: error: nothing is completed since v0.2.1: no release -- complete a work item first
 
 fgraph release --version v0.2.1
 # fgraph: error: v0.2.1 is tagged already: a tag is never moved or deleted -- name another with --version
 
-fgraph release
+fgraph release --yes
 # fgraph: error: S-0003 not verified since v0.2.1: no release -- run fgraph verify on each first
 ```
 
@@ -1842,7 +1850,7 @@ bump = "printf '%s\\n' {version} > VERSION"
 ```
 
 ```sh
-fgraph release
+fgraph release --yes
 # bumped to 0.2.0 at 3becb1b
 # tagged v0.2.0 at 3becb1b
 ```
@@ -1881,7 +1889,7 @@ fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 ```
 
 ```sh
-fgraph release
+fgraph release --yes
 # tagged v0.2.0 at 3becb1b
 # installed: make install passed
 ```

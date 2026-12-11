@@ -108,7 +108,7 @@ def test_the_record_is_yes_once_verify_answered_yes(checkout: Path, repo: FakeGi
 
 def test_after_the_release_tagged_is_yes_with_its_tag(checkout: Path, repo: FakeGit) -> None:
     run(["verify", "S-0001", "--yes", "it holds"], checkout, repo)
-    run(["release"], checkout, repo)
+    run(["release", "--yes"], checkout, repo)
     assert shown(checkout, repo)["tagged"] == ("yes", "v0.1.0")
 
 

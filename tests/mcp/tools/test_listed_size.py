@@ -14,7 +14,8 @@ pytestmark = pytest.mark.view
 # 18887 with the about and governs of the tool land, B-0151
 # 19047 with the Spike fields of the tool complete, B-0152
 # 19122 with the guard of the tool amend, S-0288
-CEILING = 19122
+# 19308 with the yes, patch and minor of the tool release, B-0160
+CEILING = 19308
 
 
 def test_the_compact_tools_array_is_within_its_ceiling() -> None:

@@ -3,6 +3,7 @@
 import argparse
 
 from flowgraph.about import document as about_document
+from flowgraph.development.version import Bump
 from flowgraph.graph import JSON
 from flowgraph.parser.amend import amend_command
 from flowgraph.parser.base import Commands, new_command
@@ -142,11 +143,12 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
     release = new_command(
         commands, "release", "tag the head of main with its next v* version, annotated"
     )
-    release.add_argument(
-        "--version",
-        metavar="VERSION",
-        help="the version to tag, as v1.0.0, instead of the next one the completed work names",
-    )
+    tags = release.add_mutually_exclusive_group()
+    tags.add_argument("--version", metavar="VERSION", help="the version to tag, as v1.0.0")
+    tags.add_argument("--yes", action="store_true", help="tag the version the plan printed")
+    for bump in Bump:
+        flag, nxt = f"--{bump.value}", f"tag the next {bump.value} version"
+        tags.add_argument(flag, dest="bump", action="store_const", const=bump, help=nxt)
     knowledge = knowledge_command(commands)
     terms = terms_command(commands)
     graph = new_command(commands, "graph", "print the nodes and typed edges of the record")

@@ -117,8 +117,10 @@ class World:
     def released(self, config: Config, runs: bool = True) -> Said:
         tree = self.tree()
         if runs:
-            return release_trunk(None, store(), RECORD, lambda _: tree, config, run_step=self.run)
-        return release_trunk(None, store(), RECORD, lambda _: tree, config)
+            return release_trunk(
+                None, store(), RECORD, lambda _: tree, config, yes=True, run_step=self.run
+            )
+        return release_trunk(None, store(), RECORD, lambda _: tree, config, yes=True)
 
     def kinds(self) -> list[str]:
         return [step[0] for step in self.steps]
@@ -195,5 +197,7 @@ def test_a_push_of_main_git_refuses_makes_no_tag() -> None:
     tree = world.tree()
     tree = replace(tree, landing=replace(tree.landing, push=refuse))
     with pytest.raises(GitError, match="main is not pushed"):
-        release_trunk(None, store(), RECORD, lambda _: tree, BUMPED_PUSHED, run_step=world.run)
+        release_trunk(
+            None, store(), RECORD, lambda _: tree, BUMPED_PUSHED, yes=True, run_step=world.run
+        )
     assert "tag" not in world.kinds()

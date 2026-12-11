@@ -80,7 +80,7 @@ def bumped(tmp_path: Path) -> FakeGit:
 class TestAReleaseThatBumpsTheVersion:
     @pytest.fixture
     def released(self, bumped: FakeGit) -> Outcome:
-        return fgraph(["release"], bumped.checkout, bumped)
+        return fgraph(["release", "--yes"], bumped.checkout, bumped)
 
     def test_the_tag_exists(self, released: Outcome, bumped: FakeGit) -> None:
         assert version_tags(bumped) == ["v0.1.0", "v0.2.0"]
@@ -107,7 +107,7 @@ class TestAReleaseWhoseBumpCommandFails:
     def refused(self, tmp_path: Path) -> tuple[Outcome, FakeGit]:
         repo = project(tmp_path, '[delivery]\nbump = "exit 3 # {version}"\n')
         land(repo, ADD_STORY)
-        return fgraph(["release"], repo.checkout, repo), repo
+        return fgraph(["release", "--yes"], repo.checkout, repo), repo
 
     def test_release_exits_with_two(self, refused: tuple[Outcome, FakeGit]) -> None:
         assert refused[0].status == 2
@@ -126,19 +126,19 @@ def test_a_failed_bump_makes_no_commit(tmp_path: Path) -> None:
     repo = project(tmp_path, '[delivery]\nbump = "exit 3 # {version}"\n')
     land(repo, ADD_STORY)
     before = repo.heads["main"]
-    fgraph(["release"], repo.checkout, repo)
+    fgraph(["release", "--yes"], repo.checkout, repo)
     assert repo.heads["main"] == before
 
 
 def test_a_release_with_the_bump_unset_tags_the_head_of_main(tmp_path: Path) -> None:
     repo = project(tmp_path, "")
     land(repo, ADD_STORY)
-    fgraph(["release"], repo.checkout, repo)
+    fgraph(["release", "--yes"], repo.checkout, repo)
     assert repo.tags["v0.2.0"].sha == repo.heads["main"]
 
 
 def test_a_release_with_the_bump_unset_leaves_the_file_as_it_is(tmp_path: Path) -> None:
     repo = project(tmp_path, "")
     land(repo, ADD_STORY)
-    fgraph(["release"], repo.checkout, repo)
+    fgraph(["release", "--yes"], repo.checkout, repo)
     assert under(repo, "v0.2.0") == b"0.1.0\n"

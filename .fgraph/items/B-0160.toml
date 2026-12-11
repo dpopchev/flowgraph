@@ -18,30 +18,39 @@ seen_on = "0.55.0"
 
 [[tasks]]
 id = "T-1599"
-state = "backlog"
+state = "completed"
 title = "Add the plan and the flags --yes, --patch, --minor to fgraph release -> a plain call prints the computed version and tags nothing"
-description = "It changes src/flowgraph/development/release.py (release_trunk takes bump_asked and yes; the plan is returned after the refusals and before the bump and the tag), src/flowgraph/parser/item_commands.py (a group --version, --yes, --patch, --minor), src/flowgraph/parser/command.py (the flags to bump_asked and yes), tests/functional/test_release_plan.py (new), and the release tests that call a plain release, each given --yes or yes=True: tests/development/release/test_release.py, tests/development/release/test_release_bump.py, tests/development/release/test_release_install.py, tests/development/release/test_release_note.py, tests/functional/test_release.py, tests/functional/test_release_bump.py, tests/functional/test_install.py, tests/functional/test_release_verified.py, tests/functional/test_show_done.py, tests/functional/test_show_release_install.py and tests/functional/test_command_help.py. From the draft of sonnet-b0160 at ec09a17ff: reproduced (plain release tagged and pushed v0.2.0 for a Bug alone); the check exited 4 on main; 66 of these tests failed under the sample."
+description = "It changes src/flowgraph/development/release.py (release_trunk takes bump_asked and yes; the plan is returned after the refusals and before the bump and the tag), src/flowgraph/development/release_since.py (new: completed_kinds, completed_since, kinds_since, unverified_ids and the plan and kinds_said helpers moved out of release.py, which make lines holds to 250 lines), src/flowgraph/parser/item_commands.py (a group --version, --yes, --patch, --minor), src/flowgraph/parser/command.py (the flags to bump_asked and yes), tests/functional/test_release_plan.py (new), and the release tests that call a plain release, each given --yes or yes=True: tests/development/release/test_release.py, tests/development/release/test_release_bump.py, tests/development/release/test_release_install.py, tests/development/release/test_release_note.py, tests/functional/test_release.py, tests/functional/test_release_bump.py, tests/functional/test_install.py, tests/functional/test_release_verified.py, tests/functional/test_show_done.py, tests/functional/test_show_release_install.py and tests/functional/test_command_help.py. From the draft of sonnet-b0160 at ec09a17ff: reproduced (plain release tagged and pushed v0.2.0 for a Bug alone); the check exited 4 on main; 66 of these tests failed under the sample."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_release_plan.py"
 expected_output = "fgraph release with no flag prints \"next vX.Y.Z (minor: B-0001, B-0002 are Bugs); tag with --yes, --patch, --minor or --version\" and exits 0 with no tag, no delivery.bump run, no install and no push; --yes tags the computed version, --patch or --minor that bump, --version keeps its meaning; the four flags exclude each other; the refusals (nothing completed, unverified, tag exists) still exit 2"
 created = 2026-12-11 21:34:53+00:00
+started = 2026-12-11 21:35:37+00:00
+completed = 2026-12-11 21:54:15+00:00
+commit = "09ee845fbf7a58ab4a8be9f342b8d89d79e04103"
 
 [[tasks]]
 id = "T-1600"
-state = "backlog"
+state = "completed"
 title = "Add yes, patch and minor to the tool release of fgraph mcp -> the tool takes what the command takes"
 description = "It changes src/flowgraph/mcp/record.py, tests/mcp/record/test_record_tools.py (test_a_release_of_a_bump_gives_the_flag, one per flag), tests/functional/test_mcp_record.py (test_release_answers_the_tag_and_the_commit_it_tags and test_a_refused_release_holds_its_one_line take yes; a flagged case of the CLI against tool pair) and tests/mcp/tools/test_listed_size.py (CEILING from 19122 to the size measured, with its comment line). From the draft of sonnet-b0160: the check exited 5 on main (no test selected)."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/record/test_record_tools.py -k a_release_of_a_bump"
 expected_output = "ReleaseArguments holds yes, patch and minor (bool, default false); the tool runs release --yes, --patch or --minor; the compact tools array stays within CEILING raised to what it measures, under B-0154#2"
 created = 2026-12-11 21:34:54+00:00
+started = 2026-12-11 21:54:16+00:00
+completed = 2026-12-11 21:55:45+00:00
+commit = "41f24791670bedc5bdff80a56455ce398ff9e859"
 
 [[tasks]]
 id = "T-1601"
-state = "backlog"
+state = "completed"
 title = "Update the docs of fgraph release -> they show the plan, then the tag with --yes, --patch or --minor"
 description = "It changes README.md (lines 29 and 84), docs/reference.md (the release section near 1747-1823 and its examples at 1760, 1805, 1844, 1883 and 1916, the mentions at 813, 1899, 1930 and 2147), docs/domain-model.md (1672-1676, 4089, the section near 4686-4784, the row at 5062) and docs/agents.md (line 67, the tool description). From the draft of sonnet-b0160: the check exited 1 on main. The lines outside the repository that say how to release (~/.claude/skills/fgraph/SKILL.md, Land and close and the close row; ~/.claude/rules/planning.md, Release) are sent to the ~/.claude session as an inbox note, never edited here."
 check = "bash -c 'grep -q -e \"--minor\" README.md && grep -q -e \"--minor\" docs/reference.md && grep -q -e \"--minor\" docs/domain-model.md && grep -q -e \"--minor\" docs/agents.md'"
 expected_output = "each doc that shows fgraph release says a plain call prints the computed version and its reasons and stops, and that --yes, --patch, --minor and --version tag; its examples show the plan line, then the call that tags"
 created = 2026-12-11 21:34:55+00:00
+started = 2026-12-11 21:55:49+00:00
+completed = 2026-12-11 21:59:38+00:00
+commit = "e5907f022678d95201dace1d7e2fdf7fa2038b3c"
 
 [[knowledge]]
 kind = "finding"
@@ -62,3 +71,8 @@ about = [
 supersedes = [
     "B-0160#1",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1599 names src/flowgraph/development/release_since.py, a new module: with the plan release.py grows from 248 to 280 lines past make lines' 250, so the reads of what was completed since the last tag move out (release.py 218, release_since.py 76). Not taken: cutting the module docstring of release.py. The check is unchanged. Decided by the coordinator on 2026-12-11 under F-0052#3, on the block of lane sonnet-b0160."
+noted = 2026-12-11 21:53:43+00:00

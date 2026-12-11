@@ -109,7 +109,9 @@ class World:
 
     def released(self, config: Config) -> None:
         tree = self.tree()
-        release_trunk(None, self.store(), RECORD, lambda _: tree, config, run_step=self.run)
+        release_trunk(
+            None, self.store(), RECORD, lambda _: tree, config, yes=True, run_step=self.run
+        )
 
 
 def test_a_passed_install_is_saved_under_the_tag() -> None:

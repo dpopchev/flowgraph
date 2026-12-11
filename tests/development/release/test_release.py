@@ -119,7 +119,7 @@ def released(
     config: Config = OFF,
 ) -> Said:
     """Release the trunk of the record holding the rows in the work tree."""
-    return release_trunk(asked, store(rows), RECORD, lambda _: tree, config)
+    return release_trunk(asked, store(rows), RECORD, lambda _: tree, config, yes=True)
 
 
 class TestAStoryCompletedSinceTheLastTag:

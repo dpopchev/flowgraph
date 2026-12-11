@@ -1486,7 +1486,8 @@ and a refusal stay one line, never JSON (the decision of F-0018).
   holds `about`, `governs`, `kind`, `mark`, `noted`, `superseded_by` (the refs that
   supersede it), `supersedes` and `text`. `verified` holds `answer`, `on` and `text`, or
   is `null`. `progress` holds the lines of the work item itself, each `noted` and `text`.
-- Feature (12 keys): `about`, `bucket`, `commit`, `criteria`, `description`, `id`,
+- Feature (13 keys): `about`, `bucket`, `commit`, `criteria`, `description`,
+  `external_name` (as a work item's), `id`,
   `kind`, `knowledge`, `reason`, `title`, `waiting_on`, `work_items`. `criteria` holds
   `met`, `number`, `realized_by` and `text`; `work_items` holds `bucket`, `id` and
   `title`; its knowledge lines are those of a work item.

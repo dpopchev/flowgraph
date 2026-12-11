@@ -94,7 +94,9 @@ def _read_file(path: Path, parse: Parse) -> FeatureState:
     try:
         built = _built(held, commit)
         lines = tuple(knowledge_held(line) for line in held.knowledge)
-        return replace(built, knowledge=lines, about=tuple(held.about))
+        return replace(
+            built, knowledge=lines, about=tuple(held.about), external_name=held.external_name
+        )
     except (EmptyPartError, NoCriterionError, FeatureIdError) as error:
         raise FeatureFileError(f"{path} holds no Feature: {error}") from error
 
@@ -175,8 +177,10 @@ def write_feature(record: Path, feature: FeatureState) -> None:
     lines = [knowledge_primitives(line) for line in feature.knowledge]
     knowledge = {"knowledge": lines} if lines else {}
     about = {"about": list(feature.about)} if feature.about else {}
+    named = {} if feature.external_name is None else {"external_name": feature.external_name}
     primitives = {
         "id": feature_id_text(feature.id),
+        **named,
         "state": state_name(feature),
         "title": feature.title,
         **described,

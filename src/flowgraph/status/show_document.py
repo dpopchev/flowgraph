@@ -170,6 +170,7 @@ def feature_json(detail: FeatureDetail, rows: Iterable[WorkItemRow], bucket: str
                 for row in criteria_rows(detail.criteria, listed)
             ],
             "description": detail.description or None,
+            "external_name": detail.external_name,
             "id": detail.id,
             "kind": "feature",
             "knowledge": with_refs(detail.id, [_line(line) for line in detail.knowledge]),

@@ -2,7 +2,8 @@
 
 A Feature is to its work items what a work item is to its Tasks: its state is its own, each a
 type that carries what it needs and nothing else, and a move returns the Feature in its next
-state (`flowgraph.feature.moves`). Removed stands apart from the flow.
+state (`flowgraph.feature.moves`). Removed stands apart from the flow. Each state keeps the
+external name of its counterpart in the tracker, none before it has one.
 """
 
 from collections.abc import Iterable
@@ -35,6 +36,7 @@ class Feature:
     created: datetime
     knowledge: tuple[KnowledgeLine, ...] = ()
     about: tuple[str, ...] = ()
+    external_name: str | None = None
 
 
 @dataclass(frozen=True)
@@ -49,6 +51,7 @@ class StartedFeature:
     started: datetime
     knowledge: tuple[KnowledgeLine, ...] = ()
     about: tuple[str, ...] = ()
+    external_name: str | None = None
 
 
 @dataclass(frozen=True)
@@ -66,6 +69,7 @@ class BlockedFeature:
     waiting_on: str
     knowledge: tuple[KnowledgeLine, ...] = ()
     about: tuple[str, ...] = ()
+    external_name: str | None = None
 
 
 @dataclass(frozen=True)
@@ -82,6 +86,7 @@ class CompletedFeature:
     commit: Evidence
     knowledge: tuple[KnowledgeLine, ...] = ()
     about: tuple[str, ...] = ()
+    external_name: str | None = None
 
 
 @dataclass(frozen=True)
@@ -97,6 +102,7 @@ class RemovedFeature:
     reason: str
     knowledge: tuple[KnowledgeLine, ...] = ()
     about: tuple[str, ...] = ()
+    external_name: str | None = None
 
 
 # A Feature in any of its states, as the record keeps it.
@@ -113,6 +119,7 @@ class FeatureParts(TypedDict):
     created: datetime
     knowledge: tuple[KnowledgeLine, ...]
     about: tuple[str, ...]
+    external_name: str | None
 
 
 def parts_of(feature: FeatureState) -> FeatureParts:
@@ -125,6 +132,7 @@ def parts_of(feature: FeatureState) -> FeatureParts:
         created=feature.created,
         knowledge=feature.knowledge,
         about=feature.about,
+        external_name=feature.external_name,
     )
 
 

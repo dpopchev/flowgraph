@@ -320,6 +320,7 @@ def test_the_top_level_keys_of_a_feature_are_the_contract() -> None:
         "commit",
         "criteria",
         "description",
+        "external_name",
         "id",
         "kind",
         "knowledge",
@@ -357,9 +358,14 @@ def test_a_blocked_feature_holds_its_reason_and_what_it_waits_on(key: str, value
     assert json.loads(feature_json(BLOCKED_FEATURE, [], "in-progress"))[key] == value
 
 
-@pytest.mark.parametrize("key", ["commit", "description", "reason", "waiting_on"])
+@pytest.mark.parametrize("key", ["commit", "description", "external_name", "reason", "waiting_on"])
 def test_a_bare_feature_holds_null_for_what_it_has_not(key: str) -> None:
     assert bare_feature()[key] is None
+
+
+def test_a_named_feature_holds_its_external_name() -> None:
+    named = json.loads(feature_json(replace(BARE_FEATURE, external_name="AB#6"), [], "backlog"))
+    assert named["external_name"] == "AB#6"
 
 
 def test_the_text_of_a_feature_is_canonical() -> None:

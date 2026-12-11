@@ -14,9 +14,11 @@ from pathlib import Path
 
 from flowgraph.across.feature_item import is_feature_id
 from flowgraph.command.amend import amend_named
+from flowgraph.command.tracker_moved import removed_on_main
 from flowgraph.development.commit import OpenGit, Said, commit_written
 from flowgraph.development.git import GitError
 from flowgraph.development.on_main import check_on_main
+from flowgraph.development.remove_started import branch_removed
 from flowgraph.development.worktrees import written_in
 from flowgraph.item.commands import Written
 from flowgraph.item.id import parse_work_item_id_of_any_kind
@@ -26,6 +28,7 @@ from flowgraph.record.config_file import Resolution
 from flowgraph.record.listing import Bucket
 from flowgraph.record.tracker import Tracker
 from flowgraph.store.store import OpenStore, Store, open_files
+from flowgraph.tracker import push_rows
 from flowgraph.tracker.drift import Drift, DriftRow, New, drifts_of, shown_at
 from flowgraph.tracker.last import (
     LAST,
@@ -46,6 +49,7 @@ from flowgraph.tracker.port import (
     TrackerError,
 )
 from flowgraph.tracker.pull import Pulled, PutBack, Taken, pull_text, pulled
+from flowgraph.tracker.pull_moves import moves_last, moves_lines, moves_of, with_moves
 from flowgraph.tracker.push import place_of, token_refused, tracker_access
 from flowgraph.tracker.said import drift_rows, drift_said, push_said
 from flowgraph.tracker.token import read_token
@@ -178,34 +182,36 @@ def pull_said(
     rows = drift_rows(store)
     found = drifts_of(rows, kept, seen, config.tracker)
     resolution = answer.resolution or config.tracker.resolution_text
-    pull = answered(found, rows, seen, resolution, answer.ids)
-    if not pull.taken and not pull.put_back:
-        return Said(pull_text(pull, config.time.zone))
+    moves = moves_of(found, push_rows(store), config.tracker, answer.ids)
+    gone = {each.id for each in moves.removed}
+    texts = [each for each in found if isinstance(each, New) or each.id not in gone]
+    pull = with_moves(answered(texts, rows, seen, resolution, answer.ids), moves)
+    zone = config.time.zone
+    if not (pull.taken or pull.put_back or moves.removed):
+        return Said(pull_text(pull, zone))
     places = _places(pull.taken, record, open_git)
     elsewhere = {each: open_store(where) for each, where in places.items()}
     started = {row.id for row in rows if row.bucket == Bucket.IN_PROGRESS.value}
     for each in pull.taken:
-        _take(each, each.id in started, elsewhere.get(each.id, store), now, config.time.zone)
+        _take(each, each.id in started, elsewhere.get(each.id, store), now, zone)
     for each, where in places.items():
         commit_written(Written("", PULLED), elsewhere[each], where, open_git, config)
+    removals = removed_on_main(moves, store, now, config)
     done, failure = _put_back(port, pull.put_back, config.tracker)
     written: Last = {
         each.name: {"title": each.title, "description": each.description}
         for each in (*pull.taken, *done)
     }
     last_text = read_last_text(record)
-    write_last(record, merged(kept, written))
+    write_last(record, merged(kept, merged(written, moves_last(moves))))
+    text = pull_text(pull, zone, moves_lines(moves))
     try:
-        said = commit_written(
-            Written(pull_text(pull, config.time.zone), PULLED, also=(LAST,)),
-            store,
-            record,
-            open_git,
-            config,
-        )
+        said = commit_written(Written(text, PULLED, also=(LAST,)), store, record, open_git, config)
     except GitError:
         restore_last(record, last_text)
         raise
+    for each in removals:
+        said = branch_removed(each, said, record, open_git, config)
     if failure is not None:
         raise _failed(failure, done)
     return said

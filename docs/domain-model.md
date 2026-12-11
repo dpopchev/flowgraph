@@ -3249,6 +3249,14 @@ and its merge tool.
   refuses. After a pull under `tracker` or `record`, `.fgraph/tracker-last.toml`
   holds the `description` last written of each counterpart beside its title,
   committed with the item files, and a description equal to it is no drift.
+- A drift of a state is a move of the item, never a text (S-0286#1): a
+  counterpart moved to the removed state removes its item under every
+  resolution, through `remove_named` on `main` as `fgraph remove` does, its
+  reason naming the counterpart, who moved it (`System.ChangedBy`) and when
+  (`System.ChangedDate`, in `time.zone`); the item is in Backlog or started, or
+  a Feature the record lets go. The pure part is `flowgraph.tracker.pull_moves`,
+  the shell `flowgraph.command.tracker_moved`. Any other state, and a removal
+  of an item not named when ids are given, is listed as asked.
 - A completed item is kept as `state = "completed"` with its `started` and
   `completed` times and its `commit` sha. A started Story's file may hold
   completed and removed Tasks; a completed Story's file holds only completed

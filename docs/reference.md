@@ -2277,8 +2277,19 @@ fields. Under either, `.fgraph/tracker-last.toml` keeps the `title` and the
 put back fails midway; that failure then exits 2 naming the counterparts put
 back. A commit git refuses puts the file back as it was, so the drift stays listed. Under `ask` nothing is written, the drifts are listed, and `fgraph tracker
 push`, which writes no title or description of a counterpart once created,
-leaves them alone until they are answered. A state drift and a new item are
-left to `fgraph tracker drift`.
+leaves them alone until they are answered. A new item is left to `fgraph
+tracker drift`.
+
+A counterpart moved to the state `tracker.state-removed` names removes its item
+under every resolution, on `main`, as `fgraph remove` does, in the same commit
+as `.fgraph/tracker-last.toml`: an item in Backlog, a started work item, whose
+branch then goes or is left as `fgraph remove` says it, or a Feature the record
+lets go with its work items in Backlog. Its reason names the counterpart, who
+moved it and when, `AB#3 was moved to Removed in the tracker by Ada at
+2026-12-11 10:00`, and the pull prints `S-0002	AB#3	removed	state`; a drift of
+the text of that item is dropped. With ids given, the removal of an item not
+named is listed as asked and the item stays as it is; any other state is listed
+as asked (S-0286).
 
 A drift is answered item by item: `fgraph tracker pull ID ... --resolution
 tracker|record` answers the drifts of the items given alone, by the resolution

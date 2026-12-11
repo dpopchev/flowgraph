@@ -1,0 +1,16 @@
+id = "U-0113"
+state = "backlog"
+title = "Keep src/flowgraph/tracker/port.py under 190 lines with the pull-request types in their own module, every name still imported from it"
+description = "From the draft of sonnet-s0290 on 2026-12-12: its Task 1, made a work item of its own so that S-0286, S-0290 and U-0107 all start from the split. The four refusing stubs stay in port.py, since port_pull.py cannot import TrackerError from port.py without the cycle of S-0285#5."
+about = [
+    "tracker",
+    "pull-request",
+]
+complexity = "low"
+created = 2026-12-11 22:45:08+00:00
+filed_during = "S-0290"
+
+[criterion]
+given = "src/flowgraph/tracker/port.py at 249 of the 250 lines make lines allows (S-0285#5), and S-0286, S-0290 and U-0107 each needing room in it"
+when = "make check, and fgraph land of a work item through a pull request against the fake tracker"
+then = "make check passes as before, port.py holds at most 190 lines and every name of its __all__ is still imported from flowgraph.tracker.port, the pull-request types living in src/flowgraph/tracker/port_pull.py"

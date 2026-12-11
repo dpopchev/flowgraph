@@ -1,3 +1,6 @@
 name = "iteration"
 meaning = "The Azure DevOps iteration path every counterpart of a record is put in, set by tracker.iteration."
 added = 2026-12-11 13:45:33.898082+00:00
+part_of = [
+    "mapping",
+]

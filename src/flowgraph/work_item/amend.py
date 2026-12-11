@@ -46,8 +46,8 @@ class Amendment:
     replace those it had; none given takes them all away. The terms it is about replace those it
     had too, none given as well. The complexity given replaces the one it had; none given keeps it.
     The criterion it realizes given replaces the one it had, NO_CRITERION takes it away and none
-    given keeps it, unless the parent changes, which drops it. The output and the check are the
-    parts of a Task, which fgraph amend takes too; a work item refuses them.
+    given keeps it, unless the parent changes, which drops it. The output, the check and the
+    guard are the parts of a Task, which fgraph amend takes too; a work item refuses them.
     """
 
     title: str | None = None

@@ -8,6 +8,9 @@ about = [
     "tracker",
     "external-name",
     "work-item",
+    "counterpart",
+    "token",
+    "organization",
 ]
 complexity = "high"
 created = 2026-12-11 11:22:58+00:00
@@ -19,7 +22,7 @@ depends_on = [
 [criterion]
 given = "the record and the tracker table of S-0279, a personal access token of Azure DevOps where the configuration names it, and no counterpart yet"
 when = "fgraph tracker push"
-rules = [
+invariants = [
     "Each Feature and work item has one counterpart of the mapped type, state and tags, in the area and the iteration the configuration names, a work item under the counterpart of its Feature.",
     "Each item keeps its id, and fgraph show ID prints its external name, as AB#123, which its file holds.",
     "A second run sends no write to the tracker and changes no file.",

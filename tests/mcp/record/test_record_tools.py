@@ -35,6 +35,11 @@ def test_a_release_of_a_version_gives_it() -> None:
     assert argv("release", version="v1.0.0") == ["release", "--version=v1.0.0"]
 
 
+@pytest.mark.parametrize("flag", ["yes", "patch", "minor"])
+def test_a_release_of_a_bump_gives_the_flag(flag: str) -> None:
+    assert argv("release", **{flag: True}) == ["release", f"--{flag}"]
+
+
 def test_a_goal_runs_goal_of_the_id() -> None:
     assert argv("goal", id=["F-0001"]) == ["goal", "F-0001"]
 

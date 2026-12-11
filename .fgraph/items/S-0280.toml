@@ -105,16 +105,14 @@ commit = "68bf5a676fde09b36f1aec99eb1e8ee491a2b92a"
 
 [[tasks]]
 id = "T-1550"
-state = "blocked"
+state = "removed"
 title = "Skip in fgraph tracker push every item that already has an external name -> a second run sends no write, prints no line and changes no file"
 description = "It changes src/flowgraph/tracker/push.py, tests/tracker/test_push_again.py (new) and docs/reference.md. From the draft of opus-s0280: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_again.py"
 expected_output = "a second run against a recording fake makes zero calls, prints nothing, exits 0 and changes no file nor commit; a work item added after the first run is created under the existing name of its Feature"
 created = 2026-12-11 15:08:17+00:00
-started = 2026-12-11 15:51:54+00:00
-since = 2026-12-11 15:52:31+00:00
-reason = "complete refused: the check exits 0 before its work commit 021b0f299 (tests/tracker/test_push_again.py and the docs line alone). The skip of named items and the seeding of a Feature's held name landed in T-1549 (68bf5a676), because T-1549's own expected output (the next run creates only the items left, no counterpart twice) needs both. Fix: remove T-1550 and add it again with --guard; its work is committed at 021b0f299 and its check exits 0 there."
-waiting_on = "coordinator"
+removed = 2026-12-11 16:52:57+00:00
+reason = "Re-added as a guard on the word of the developer of 2026-12-11 (guard): its work, committed at 021b0f299, changes tests alone, since T-1548 and T-1549 already skip a named item, so fgraph complete refuses it as no guard."
 
 [[tasks]]
 id = "T-1551"

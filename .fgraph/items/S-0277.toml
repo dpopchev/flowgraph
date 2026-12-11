@@ -184,3 +184,11 @@ noted = 2026-12-11 11:02:58+00:00
 supersedes = [
     "S-0277#2",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "S-0277#4 settled, nothing filed: the refusal of the commit of a Task while files of another Task sit uncommitted is the behavior B-0071 expects (completed and verified on 2026-12-05: the commit of one Task holds no change of another), so a Task worked out of order costs setting the other's changes aside; the failed first check of T-1498 is the known read of grep -r over __pycache__ bytecode (U-0033#3), which the lane cleared by deleting the __pycache__ folders. Not taken: a Bug on either. Settled on the word of the developer of 2026-12-11 (settle, reconnect)."
+noted = 2026-12-11 11:03:00+00:00
+supersedes = [
+    "S-0277#4",
+]

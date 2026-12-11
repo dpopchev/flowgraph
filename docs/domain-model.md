@@ -982,12 +982,12 @@ its count and each linked item is one line, its id, its bucket and its title.
 - An id that `fgraph show` refuses is refused in the same words, exit 2.
 - A term name is taken as `fgraph show` takes it, and the term lists its meaning and
   relations as `show` does, then the items and the knowledge lines about it and about
-  every term under it. The walk follows both relations, `is-a` and `part-of`, from the
-  term to the terms that name it: the parts of it and the kinds of it, and those under
-  them, to any depth, nearest first. It ends on a term already reached, so a cycle ends
-  it. A line or an item reached through another term is marked with that term, `(via
-  lane)`; each is listed once, under the nearest term, so one about the named term
-  itself is never marked. A word that is no id, no term of the record and no file is refused,
+  every term above it. The walk follows both relations, `is-a` and `part-of`, from the
+  term to the terms it names: the wholes it is part of and the kinds it is, and those
+  above them, to any depth, nearest first. It ends on a term already reached, so a cycle
+  ends it. A line or an item reached through another term is marked with that term, `(via
+  gate)`; each is listed once, under the nearest term, so one about the named term
+  itself is never marked. A term lists none of what is about a term under it. A word that is no id, no term of the record and no file is refused,
   exit 2, naming the three. This is what a term as a node answers and a tag could not: a
   tag is matched by its own name, a relation to the whole is not followed.
   A term also lists, under `files (N)`, the files it carries (S-0233): inferred, never
@@ -1054,7 +1054,7 @@ its count and each linked item is one line, its id, its bucket and its title.
   `id`, `kind` feature, `title`, `work_items`, `terms` and `knowledge`. A term holds
   `name`, `kind` term, `meaning`, `added`, `is_a`, `part_of`, `kinds`, `parts`, `items`
   (`id` and `via`), `knowledge` (the keys of a line of `fgraph knowledge --format
-  json`, and `via`), `via` null for what is about the term itself and the term under
+  json`, and `via`), `via` null for what is about the term itself and the term above
   it otherwise, and `files` (`path` and `items`, a list of ids), `[]` for none. A file holds `path` as given, `kind` file, `governed_by` (the lines that
   govern it, as `fgraph knowledge --format json` lists one), `touched_by` (`id`,
   `commit` -- null when only a Task touched it -- `title` and `tasks` with `id`, `commit`

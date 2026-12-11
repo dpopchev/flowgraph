@@ -5,8 +5,8 @@ work items it depends on and those that depend on it, the one it was filed durin
 during it, what it supersedes and what supersedes it, what it amends and what amends it, its terms
 and its knowledge lines; a Feature lists its work items, its terms and its knowledge lines. Every
 other side of a relation is derived from the record, as `fgraph show` derives it. A term lists its
-meaning and relations as `fgraph show` does, then what is about it and about every term under it:
-each term that is part of it or is a kind of it, and those under them, to any depth.
+meaning and relations as `fgraph show` does, then what is about it and about every term above it:
+each term it is part of or a kind of, and those above them, to any depth.
 """
 
 from collections.abc import Mapping, Sequence
@@ -25,6 +25,7 @@ from flowgraph.about.links import (
     ReachedLine,
     TermLinks,
 )
+from flowgraph.about.term import terms_above
 from flowgraph.about.text import file_text, item_text, term_about_text
 from flowgraph.across.knowledge_list import collected, newest_first
 from flowgraph.across.knowledge_supersede import superseded_rows
@@ -114,20 +115,20 @@ def terms_under(name: str, over: Mapping[str, tuple[str, ...]]) -> list[str]:
 def _term_links(
     name: str, store: Store, directory: Path, open_git: OpenGit, record: Path
 ) -> TermLinks:
-    """A term: its head, then the items and knowledge lines about it and under it, its files.
+    """A term: its head, then the items and knowledge lines about it and above it, its files.
 
     The head is read as `term_head` reads it; the files are those of the completed items about
     the term itself (S-0233). Raises TermNotFoundError for a term the record holds none of.
     """
     term = store.terms.load_term(name)
     held = {each: store.terms.load_term(each) for each in store.terms.find_term_names()}
-    under = terms_under(name, {each: (*one.is_a, *one.part_of) for each, one in held.items()})
+    above = [each.name for each in terms_above(name, held)]
     lines = collected(store)
     seen_items: set[str] = set()
     seen_lines: set[int] = set()
     items: list[Reached] = []
     knowledge: list[ReachedLine] = []
-    for each in [name, *under]:
+    for each in [name, *above]:
         via = "" if each == name else each
         for id_ in items_about(each, store):
             if id_ not in seen_items:

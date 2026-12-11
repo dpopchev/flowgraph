@@ -38,7 +38,7 @@ class ItemLinks:
 
 @dataclass(frozen=True)
 class Reached:
-    """A work item or a Feature about a term, with the term under it it was reached through.
+    """A work item or a Feature about a term, with the term above it it was reached through.
 
     `via` is empty for the term itself.
     """
@@ -49,7 +49,7 @@ class Reached:
 
 @dataclass(frozen=True)
 class ReachedLine:
-    """A knowledge line about a term, with the term under it it was reached through.
+    """A knowledge line about a term, with the term above it it was reached through.
 
     `via` is empty for the term itself.
     """
@@ -76,7 +76,7 @@ class CarriedTerm:
 
 @dataclass
 class TermLinks:
-    """A term with its head and what is about it and about every term under it."""
+    """A term with its head and what is about it and about every term above it."""
 
     name: str
     meaning: str

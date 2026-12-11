@@ -1,6 +1,13 @@
 id = "B-0162"
 state = "backlog"
-title = "No at the verify of S-0280: Raise the items of a record that have a counterpart in Azure DevOps from none to every Feature and work item, each showing its external name"
+title = "Cut the counterparts fgraph tracker push creates twice when the record holds a started work item from every one to none"
+about = [
+    "tracker",
+    "external-name",
+    "counterpart",
+    "worktree",
+]
+complexity = "high"
 created = 2026-12-11 19:55:15+00:00
 amends = "S-0280"
 

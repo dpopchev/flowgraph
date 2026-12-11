@@ -89,6 +89,9 @@ class TrackerTable(_Table):
     state_in_progress: str | None = Field(default=None, alias="state-in-progress", pattern=r"\S")
     state_completed: str | None = Field(default=None, alias="state-completed", pattern=r"\S")
     state_removed: str | None = Field(default=None, alias="state-removed", pattern=r"\S")
+    # A text that holds a character other than a blank: the area and the iteration of the record.
+    area: str | None = Field(default=None, pattern=r"\S")
+    iteration: str | None = Field(default=None, pattern=r"\S")
     # A text that holds a character other than a blank: the tag of the counterpart of a kind.
     tag_feature: str | None = Field(default=None, alias="tag-feature", pattern=r"\S")
     tag_story: str | None = Field(default=None, alias="tag-story", pattern=r"\S")

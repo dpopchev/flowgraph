@@ -26,7 +26,7 @@ class PlanRow:
 
 
 def _line(row: PlanRow, tracker: Tracker) -> str:
-    """The line of an item: its id, its type, its state and its tags, a tab between.
+    """The line of an item: its id, type, state, tag, area and iteration, a tab between.
 
     Raises ConfigError naming the key to set when its kind has no type or its bucket no state.
     """
@@ -41,7 +41,15 @@ def _line(row: PlanRow, tracker: Tracker) -> str:
             f"no state is set for {row.id}, in {row.bucket}: set {tracker_state(row.bucket)}"
         )
     type_, state = tracker.types[row.kind], tracker.states[row.bucket]
-    return f"{row.id}\t{type_}\t{state}\t{tracker.tags.get(row.kind, UNSET)}\n"
+    columns = (
+        row.id,
+        type_,
+        state,
+        tracker.tags.get(row.kind, UNSET),
+        tracker.area or UNSET,
+        tracker.iteration or UNSET,
+    )
+    return "\t".join(columns) + "\n"
 
 
 def plan_text(rows: Iterable[PlanRow], tracker: Tracker) -> str:

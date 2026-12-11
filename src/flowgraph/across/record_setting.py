@@ -35,7 +35,9 @@ from flowgraph.record.config import (
     DEVELOPMENT_SHARED_PATHS,
     DEVELOPMENT_TEST_PATHS,
     GIT_COMMIT,
+    TRACKER_AREA,
     TRACKER_BUCKETS,
+    TRACKER_ITERATION,
     TRACKER_KINDS,
     TRACKER_NAME,
     Config,
@@ -153,6 +155,8 @@ KEYS = (
         Key(tracker_tag(kind), Takes.TEXT, lambda config, kind=kind: config.tracker.tags.get(kind))
         for kind in TRACKER_KINDS
     ),
+    Key(TRACKER_AREA, Takes.TEXT, lambda config: config.tracker.area),
+    Key(TRACKER_ITERATION, Takes.TEXT, lambda config: config.tracker.iteration),
 )
 
 

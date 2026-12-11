@@ -2023,6 +2023,8 @@ fgraph config show
 # tracker.tag-bug = none
 # tracker.tag-spike = none
 # tracker.tag-upkeep = none
+# tracker.area = none
+# tracker.iteration = none
 ```
 
 `none` is how a key that holds no value is listed: `parallel` without a
@@ -2068,8 +2070,8 @@ fgraph tracker plan
 fgraph config set tracker.type-feature Epic
 fgraph config set tracker.type-story Issue
 fgraph tracker plan
-# F-0001	Epic	To Do	-
-# S-0001	Issue	Doing	story
+# F-0001	Epic	To Do	-	Proj	Sprint 1
+# S-0001	Issue	Doing	story	Proj	Sprint 1
 ```
 
 The Features come first, then the work items by id; the columns are separated by
@@ -2086,6 +2088,11 @@ unmapped kind does, naming `tracker.state-BUCKET`.
 the counterpart of an item of that kind carries, as `story` for a Story. The
 fourth column of the plan is that tag, and `-` when the key is unset: an unset
 tag is never refused.
+
+`tracker.area` and `tracker.iteration` name the area path and the iteration path
+every counterpart of the record is put in, one value each for the whole record,
+as `Proj` and `Sprint 1`. They are the fifth and sixth columns of the plan, `-`
+when unset, and an unset one is never refused.
 
 `tracker.type-feature`, `-story`, `-bug`, `-spike` and `-upkeep` name the type
 the counterpart of an item of that kind takes in the tracker, as `Epic` for a
@@ -2162,6 +2169,8 @@ fgraph config show
 # tracker.tag-bug = none
 # tracker.tag-spike = none
 # tracker.tag-upkeep = none
+# tracker.area = none
+# tracker.iteration = none
 ```
 
 VALUE is a text, read by what its key takes and never guessed from the text,
@@ -2209,6 +2218,8 @@ so `fgraph config set development.gate true` names the command `true`:
 | `tracker.tag-bug` | a tag of the tracker | `fgraph config set tracker.tag-bug bug` |
 | `tracker.tag-spike` | a tag of the tracker | `fgraph config set tracker.tag-spike spike` |
 | `tracker.tag-upkeep` | a tag of the tracker | `fgraph config set tracker.tag-upkeep upkeep` |
+| `tracker.area` | an area path of the tracker | `fgraph config set tracker.area Proj` |
+| `tracker.iteration` | an iteration path of the tracker | `fgraph config set tracker.iteration "Sprint 1"` |
 
 The whole file is read back as a configuration before it replaces the one in
 the record. A key the configuration does not have, a value the key does not

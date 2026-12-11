@@ -24,9 +24,10 @@ TYPES = '"type-feature" = "Epic"\n"type-story" = "Issue"\n"type-bug" = "Bug"\n'
 
 def test_the_plan_lists_the_features_first_then_the_work_items_by_id_with_their_types() -> None:
     tracker = make_config(NAMED + TYPES + STATES).tracker
-    assert (
-        plan_text(ROWS, tracker)
-        == "F-0001\tEpic\tTo Do\t-\nB-0001\tBug\tRemoved\t-\nS-0001\tIssue\tDoing\t-\n"
+    assert plan_text(ROWS, tracker) == (
+        "F-0001\tEpic\tTo Do\t-\t-\t-\n"
+        "B-0001\tBug\tRemoved\t-\t-\t-\n"
+        "S-0001\tIssue\tDoing\t-\t-\t-\n"
     )
 
 
@@ -57,5 +58,14 @@ def test_a_bucket_with_no_state_is_refused_naming_its_key() -> None:
 def test_a_tag_set_for_a_kind_is_the_fourth_column_and_an_unset_one_is_a_dash() -> None:
     tracker = make_config(NAMED + TYPES + STATES + '"tag-story" = "story"\n').tracker
     assert plan_text(ROWS, tracker) == (
-        "F-0001\tEpic\tTo Do\t-\nB-0001\tBug\tRemoved\t-\nS-0001\tIssue\tDoing\tstory\n"
+        "F-0001\tEpic\tTo Do\t-\t-\t-\n"
+        "B-0001\tBug\tRemoved\t-\t-\t-\n"
+        "S-0001\tIssue\tDoing\tstory\t-\t-\n"
     )
+
+
+def test_the_area_and_the_iteration_are_the_last_columns_of_every_line() -> None:
+    tracker = make_config(
+        NAMED + TYPES + STATES + '"area" = "Proj"\n"iteration" = "Sprint 1"\n'
+    ).tracker
+    assert plan_text(ROWS[:1], tracker) == "S-0001\tIssue\tDoing\t-\tProj\tSprint 1\n"

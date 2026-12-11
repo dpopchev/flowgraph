@@ -91,7 +91,9 @@ DEVELOPMENT_PARALLEL = config_key.DEVELOPMENT_PARALLEL
 DEVELOPMENT_SHARED_PATHS = config_key.DEVELOPMENT_SHARED_PATHS
 DEVELOPMENT_TEST_PATHS = config_key.DEVELOPMENT_TEST_PATHS
 GIT_COMMIT = config_key.GIT_COMMIT
+TRACKER_AREA = config_key.TRACKER_AREA
 TRACKER_BUCKETS = config_key.TRACKER_BUCKETS
+TRACKER_ITERATION = config_key.TRACKER_ITERATION
 TRACKER_KINDS = config_key.TRACKER_KINDS
 TRACKER_NAME = config_key.TRACKER_NAME
 tracker_state = config_key.tracker_state
@@ -110,6 +112,8 @@ class Tracker:
     types: Mapping[str, str]
     states: Mapping[str, str]
     tags: Mapping[str, str]
+    area: str | None
+    iteration: str | None
 
 
 @dataclass(frozen=True)
@@ -172,6 +176,8 @@ def _make_tracker(table: TrackerTable) -> Tracker:
         types={kind: kept for kind, kept in types.items() if kept is not None},
         states={bucket: kept for bucket, kept in states.items() if kept is not None},
         tags={kind: kept for kind, kept in tags.items() if kept is not None},
+        area=table.area,
+        iteration=table.iteration,
     )
 
 

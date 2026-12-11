@@ -25,39 +25,51 @@ then = "fgraph config show lists tracker.team; with tracker.area and tracker.ite
 
 [[tasks]]
 id = "T-1620"
-state = "backlog"
+state = "completed"
 title = "Add the key tracker.team -> fgraph config show lists it last, settable, a blank value refused"
 description = "It changes src/flowgraph/record/config_key.py (TRACKER_TEAM), src/flowgraph/record/config_file.py (TrackerTable.team, pattern \\S), src/flowgraph/record/tracker.py (Tracker.team, make_tracker), src/flowgraph/across/tracker_keys.py, src/flowgraph/record/config_text.py (PURPOSE), src/flowgraph/record/config_refusal.py (a team name), tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, tests/record/config/test_config_resolution.py (test_the_key_is_listed_last_at_ask: tracker.team is now last), docs/reference.md (the key table and both config listings) and docs/domain-model.md (the key list). From the draft of sonnet-s0290: the check exited 1 on main; under the sample the five listing tests named failed, 9463 passed."
 check = "bash -c 'uv run fgraph config show | grep -q \"^tracker.team = none\"'"
 expected_output = "fgraph config show lists \"tracker.team = none\" after tracker.resolution-text; fgraph config set tracker.team NAME stores it and a blank value is refused naming tracker.team as \"a team name\"; Tracker.team carries it; not a held key"
 created = 2026-12-11 22:46:07+00:00
+started = 2026-12-11 23:08:19+00:00
+completed = 2026-12-11 23:09:50+00:00
+commit = "7e08ba7e7ab0ffbb5595b4c974a09da438f1e44b"
 
 [[tasks]]
 id = "T-1621"
-state = "backlog"
+state = "completed"
 title = "Add read_team to the tracker port and its Azure DevOps adapter -> Port.read_team gives the team's default area and current iteration"
 description = "It changes src/flowgraph/tracker/port.py (the import, __all__, the stub _reads_no_team, the Port field), src/flowgraph/tracker/port_team.py (new), src/flowgraph/tracker/azure_team.py (new), src/flowgraph/tracker/azure_send.py (open_azure) and tests/tracker/test_azure_team.py (new, a faked send asserting both urls). From the draft of sonnet-s0290: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_team.py"
 expected_output = "src/flowgraph/tracker/port_team.py holds TeamDefaults(area, iteration) and ReadTeam; Port.read_team defaults to a stub raising TrackerError; team_read_by(send, access) of src/flowgraph/tracker/azure_team.py sends GET .../{team}/_apis/work/teamsettings/teamfieldvalues?api-version=7.1 (defaultValue) and GET .../{team}/_apis/work/teamsettings/iterations?$timeframe=current&api-version=7.1 (value[0].path), the team url-quoted, an empty answer giving None, a 401 or 203 raising TokenRefusedError; open_azure wires it"
 created = 2026-12-11 22:46:11+00:00
+started = 2026-12-11 23:09:54+00:00
+completed = 2026-12-11 23:11:07+00:00
+commit = "858e378c13bb0c1d5ad0377b64f62f62a78da51f"
 
 [[tasks]]
 id = "T-1622"
-state = "backlog"
+state = "completed"
 title = "Resolve the team in fgraph tracker push -> counterparts go to the team's area and iteration where those keys are unset, a set key winning"
 description = "It changes src/flowgraph/tracker/team.py (new), src/flowgraph/tracker/push.py, src/flowgraph/tracker/__init__.py (push_written), tests/tracker/test_push_team.py (new: the team's values carried, a set key winning, one read per push, none when both keys are set), tests/tracker/test_push_refused.py (where it asserts the unset-area refusal), docs/reference.md (the push paragraph on the first unset key) and docs/domain-model.md (the tracker section). From the draft of sonnet-s0290: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_team.py"
 expected_output = "resolved(tracker, read_team) of src/flowgraph/tracker/team.py fills an unset area or iteration from the team and names the source of each (tracker.area or tracker.team NAME), reading the team only when tracker.team is set and a key is unset; access_of(tracker, read_token) in push.py needs only the organization, the project and the token file; push_written resolves before any create; an area or iteration unset that the team gives none for refuses naming the key and the team; with the team unset the refusals are as before"
 created = 2026-12-11 22:46:17+00:00
+started = 2026-12-11 23:11:11+00:00
+completed = 2026-12-11 23:13:41+00:00
+commit = "4ff47a4a563531e67693a9a4f3003939497bfb51"
 
 [[tasks]]
 id = "T-1623"
-state = "backlog"
+state = "completed"
 title = "Route fgraph tracker plan through the team -> with the team set and a key unset, plan shows the team's area and iteration and where each came from"
 description = "It changes src/flowgraph/command/tracker_plan.py (new), src/flowgraph/command/tracker_pull.py (tracker_said, two lines), src/flowgraph/parser/command.py (the one line case \"tracker\" if args.action != \"plan\", in place, the file being at 249 lines), src/flowgraph/tracker/team.py (the source lines), tests/tracker/test_plan_team.py (new, four runs), docs/reference.md (plan makes no call unless tracker.team is set; the example block), README.md (the plan line) and docs/domain-model.md (the tracker section). From the draft of sonnet-s0290: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_plan_team.py tests/tracker/test_plan_offline.py"
 expected_output = "src/flowgraph/command/tracker_plan.py holds plan_said(store, config, open_tracker); with tracker.team set and a key unset fgraph tracker plan prints the rows with the resolved values then \"# area: VALUE (tracker.team NAME)\" or \"(tracker.area)\" and the same for iteration; with no token it exits 2 naming tracker.token-file and prints no line; with the team unset it makes no call and prints as before; it takes no lock"
 created = 2026-12-11 22:46:21+00:00
+started = 2026-12-11 23:13:49+00:00
+completed = 2026-12-11 23:19:03+00:00
+commit = "8cd977755248a269b4f748a92740aacfce531446"
 
 [[knowledge]]
 kind = "finding"

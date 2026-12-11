@@ -22,6 +22,7 @@ from flowgraph.tracker.port_pull import (
     PullRequestAsked,
     Repository,
 )
+from flowgraph.tracker.port_team import ReadTeam, TeamDefaults
 from flowgraph.tracker.port_text import Text, WriteText
 
 __all__ = [
@@ -41,10 +42,12 @@ __all__ = [
     "PullRequest",
     "PullRequestAsked",
     "ReadCounterparts",
+    "ReadTeam",
     "Repository",
     "Seen",
     "Step",
     "StepCounterpart",
+    "TeamDefaults",
     "Text",
     "TokenRefusedError",
     "TrackerAccess",
@@ -170,10 +173,16 @@ def _writes_none(text: Text) -> None:
     raise TrackerError(f"the tracker writes no text of {text.name}")
 
 
+def _reads_no_team(team: str) -> TeamDefaults:
+    """The read of a team in a tracker that reads none: a refusal (exit 2)."""
+    raise TrackerError(f"the tracker reads no team {team}")
+
+
 @dataclass(frozen=True)
 class Port:
     """What an open tracker gives: the creation of a counterpart, the step of one, the open, the
-    find, the approval and the completion of a pull request, the read of all, the text write."""
+    find, the approval and the completion of a pull request, the read of all, the text write,
+    the read of a team."""
 
     create: CreateCounterpart
     step: StepCounterpart
@@ -183,6 +192,7 @@ class Port:
     complete_pull_request: CompletePullRequest = _completes_none
     read_all: ReadCounterparts = _reads_none
     write_text: WriteText = _writes_none
+    read_team: ReadTeam = _reads_no_team
 
 
 # Open the tracker the access names: its port. Raises TrackerError when it cannot be opened.

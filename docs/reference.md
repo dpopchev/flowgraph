@@ -2052,6 +2052,7 @@ fgraph config show
 # tracker.project = none
 # tracker.token-file = none
 # tracker.resolution-text = "ask"
+# tracker.team = none
 ```
 
 `none` is how a key that holds no value is listed: `parallel` without a
@@ -2085,8 +2086,9 @@ exits 2 naming `time.zone`. Times stay stored in UTC.
 `tracker.name` names the tracker the record mirrors its items in, `azure-devops`
 alone; left out it is none, and no tracker is set. `fgraph tracker plan` prints,
 one line per Feature and work item, its id and what its counterpart in the tracker
-would take, and makes no call to the tracker and reads no token. With no tracker
-set it exits 2 naming `tracker.name`, and prints no line:
+would take, and makes no call to the tracker and reads no token unless
+`tracker.team` is set and `tracker.area` or `tracker.iteration` is unset. With no
+tracker set it exits 2 naming `tracker.name`, and prints no line:
 
 ```sh
 fgraph tracker plan
@@ -2099,6 +2101,21 @@ fgraph config set tracker.type-story Issue
 fgraph tracker plan
 # F-0001	Epic	To Do	-	Proj	Sprint 1
 # S-0001	Issue	Doing	story	Proj	Sprint 1
+```
+
+With `tracker.team` set and `tracker.area` or `tracker.iteration` unset, the plan
+reads the team's default area and current iteration, shows them in those
+columns, and ends with a line each saying where the value came from, `(tracker.area)`
+for a key that is set, which wins, or `(tracker.team NAME)` for the team; a value
+the team gives none for is printed as `-`. It then needs the token as a push does
+and exits 2 naming `tracker.token-file` when none can be read, printing no line:
+
+```sh
+fgraph config set tracker.team my-team
+fgraph tracker plan
+# F-0001	Epic	To Do	-	Proj\Team	Proj\Sprint 4
+# area: Proj\Team (tracker.team my-team)
+# iteration: Proj\Sprint 4 (tracker.team my-team)
 ```
 
 The Features come first, then the work items by id; the columns are separated by
@@ -2120,7 +2137,16 @@ tag is never refused.
 every counterpart of the record is put in, one value each for the whole record,
 as `Proj` and `Proj\Sprint 1`, in the backslash form of Azure DevOps. They are
 the fifth and sixth columns of the plan, `-` when unset, and the plan never
-refuses an unset one; the push does.
+refuses an unset one; the push does, unless `tracker.team` is set.
+
+`tracker.team` names the Azure DevOps team whose board shows the counterparts,
+as `my-project_team`. With it set, a push reads the team's default area and its
+current iteration, two reads made once and before any counterpart is created,
+and puts the counterparts there wherever `tracker.area` or `tracker.iteration`
+is unset; a key that is set wins. With both keys set, or with no team, nothing
+is read. A team that gives no area or no iteration for a key left unset refuses
+the push, exit 2, naming the key and the team. `tracker.team` is a free text,
+none when unset; an agent may set it, as `tracker.tag-new`.
 
 `tracker.organization` and `tracker.project` name the organization of Azure
 DevOps and the project of it the counterparts are in; the plan does not read
@@ -2406,6 +2432,7 @@ fgraph config show
 # tracker.project = none
 # tracker.token-file = none
 # tracker.resolution-text = "ask"
+# tracker.team = none
 ```
 
 VALUE is a text, read by what its key takes and never guessed from the text,
@@ -2461,6 +2488,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `tracker.project` | a project of that organization | `fgraph config set tracker.project Proj` |
 | `tracker.token-file` | a path of a file holding the token | `fgraph config set tracker.token-file ~/.azure-pat` |
 | `tracker.resolution-text` | what fgraph tracker pull does with a title or a description edited in the tracker: `record` (put the counterpart back), `tracker` (take it into the item) or `ask` (list it), `ask` unless set | `fgraph config set tracker.resolution-text tracker` |
+| `tracker.team` | the Azure DevOps team whose board shows the counterparts | `fgraph config set tracker.team my-team` |
 
 The whole file is read back as a configuration before it replaces the one in
 the record. A key the configuration does not have, a value the key does not

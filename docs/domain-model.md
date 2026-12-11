@@ -3228,6 +3228,19 @@ and its merge tool.
   commit beside the files of the items that were named. It is no key of an
   item file, so no view of a work item changes; a counterpart created before
   the file has no title kept and is compared with the title of the record.
+- The key `tracker.team` names the Azure DevOps team whose board shows the
+  counterparts (S-0290). A push with it set and `tracker.area` or
+  `tracker.iteration` unset reads the team's default area and current iteration
+  once through `Port.read_team` (`flowgraph.tracker.port_team`, the adapter
+  `flowgraph.tracker.azure_team`), before any create, and fills what is unset
+  through `flowgraph.tracker.team.resolved`; a set key wins, and with no team,
+  or both keys set, no call is made. A team that gives none for an unset key
+  refuses the push naming the key and the team. `fgraph tracker plan` reads the
+  team the same way, through `flowgraph.command.tracker_plan.plan_said`, only
+  when `tracker.team` is set and a key is unset: it prints the rows with the
+  resolved values, then `# area: VALUE (tracker.team NAME)` or `(tracker.area)`
+  and the same for the iteration, and with no token exits 2 naming
+  `tracker.token-file`; it takes no lock.
 - A drift is a change made in the tracker since the record last wrote a
   counterpart: a title, a description or a state of it that differs both from
   what its item implies now and from what `.fgraph/tracker-last.toml` holds
@@ -4225,7 +4238,7 @@ development too.
   `development.test_paths`, `development.shared_paths`, `development.lint`,
   `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `archive.board`, `status.backlog`,
   `status.in-progress`, `status.completed`, `status.removed`,
-  `watch.buckets`, `time.zone`, `tracker.name` and the five `tracker.type-KIND`, the four `tracker.state-BUCKET`, the five `tracker.tag-KIND`, `tracker.tag-blocked` (by default `blocked`), `tracker.tag-new` (by default `fgraph`), `tracker.area`, `tracker.iteration`, `tracker.organization`, `tracker.project`, `tracker.token-file`, `tracker.resolution-text` (by default `ask`), each named dotted, its
+  `watch.buckets`, `time.zone`, `tracker.name` and the five `tracker.type-KIND`, the four `tracker.state-BUCKET`, the five `tracker.tag-KIND`, `tracker.tag-blocked` (by default `blocked`), `tracker.tag-new` (by default `fgraph`), `tracker.area`, `tracker.iteration`, `tracker.organization`, `tracker.project`, `tracker.token-file`, `tracker.resolution-text` (by default `ask`), `tracker.team`, each named dotted, its
   table and its key. The record of flowgraph holds
   `[development] enabled = true`, no `parallel`, no `merge` and no `gate`.
 - The configuration is shown and set through `fgraph config`, the reading of

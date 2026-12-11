@@ -9,22 +9,24 @@ from flowgraph.graph import nodes_and_edges
 from flowgraph.item.commands import Written
 from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.parent import parse_feature_id
+from flowgraph.record.config import ConfigError
 from flowgraph.record.tracker import Tracker
 from flowgraph.status import rows_by_id
 from flowgraph.store.store import Store
 from flowgraph.tracker.last import Last, flag
 from flowgraph.tracker.plan import KINDS, PlanRow, plan_text
-from flowgraph.tracker.port import ExternalName, OpenTracker, TokenRefusedError, TrackerError
+from flowgraph.tracker.port import ExternalName, OpenTracker, Port, TokenRefusedError, TrackerError
 from flowgraph.tracker.push import (
     PushRow,
     ToCreate,
+    access_of,
     named_under,
     names_held,
     to_create,
     token_refused,
-    tracker_access,
 )
 from flowgraph.tracker.step import steps_of
+from flowgraph.tracker.team import resolved
 from flowgraph.tracker.token import read_token
 from flowgraph.work_item.external import named_work_item
 
@@ -137,15 +139,37 @@ def push_written(
     line per counterpart, its id and its name. A TrackerError of the tracker ends the push: the
     names got before it are kept and the failure is given back with them, a refused token
     naming the key and the file it was read from. The token is read from the file
-    tracker.token-file names. Raises ConfigError as the plan does, and TokenMissingError, before
-    the tracker is opened, so nothing is sent then. Once every counterpart is created, each
+    tracker.token-file names. An unset area or iteration is the team's when tracker.team is set,
+    read once before any create. Raises ConfigError as the plan does, and TokenMissingError,
+    before the tracker is opened, so nothing is sent then. Once every counterpart is created, each
     named item is brought in step through the port: its counterpart is read and written only
     where its state or its tags differ, so a second push writes nothing; a failure of a step
     ends the push as a create's.
     """
     rows = push_rows(store)
-    creating = to_create(rows, tracker)
-    port = open_tracker(tracker_access(tracker, read_token))
+    plan_text((PlanRow(row.id, row.kind, row.bucket) for row in rows), tracker)
+    opened: list[Port] = []
+
+    def port_of() -> Port:
+        """The port of the tracker, opened at the first call and kept."""
+        if not opened:
+            opened.append(open_tracker(access_of(tracker, read_token)))
+        return opened[0]
+
+    try:
+        fixed = resolved(tracker, lambda team: port_of().read_team(team))
+    except TokenRefusedError as refused:
+        return _pushed({}, {}, token_refused(refused, tracker))
+    except TrackerError as failure:
+        return _pushed({}, {}, failure)
+    if fixed.missing():
+        keys = " and ".join(fixed.missing())
+        raise ConfigError(
+            f"the push needs {keys}: set it with fgraph config set, "
+            f"or give the team {tracker.team} one"
+        )
+    creating = to_create(rows, fixed.tracker)
+    port = port_of()
     names = names_held(rows)
     created: dict[str, ExternalName] = {}
     last: Last = {}

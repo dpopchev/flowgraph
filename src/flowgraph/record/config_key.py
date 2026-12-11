@@ -77,6 +77,9 @@ TRACKER_TOKEN_FILE = "tracker.token-file"
 # The key of how a pull resolves an edit of a title or a description; the developer's to set.
 TRACKER_RESOLUTION_TEXT = "tracker.resolution-text"
 
+# The key of the Azure DevOps team whose board shows the counterparts of the record.
+TRACKER_TEAM = "tracker.team"
+
 
 # The buckets of the flow a counterpart is in, as a key names each.
 TRACKER_BUCKETS = ("backlog", "in-progress", "completed", "removed")

@@ -15,6 +15,7 @@ from flowgraph.tracker.azure import (
 from flowgraph.tracker.azure_pull import approved_by, completed_by, found_by, opened_by
 from flowgraph.tracker.azure_read import read_by
 from flowgraph.tracker.azure_step import stepped_by
+from flowgraph.tracker.azure_team import team_read_by
 from flowgraph.tracker.azure_text import texted_by
 from flowgraph.tracker.port import Port, TrackerAccess, TrackerError
 
@@ -60,4 +61,5 @@ def open_azure(access: TrackerAccess) -> Port:
         completed_by(send),
         read_by(send, access),
         texted_by(send, access),
+        team_read_by(send, access),
     )

@@ -1,5 +1,5 @@
 id = "U-0115"
-state = "backlog"
+state = "started"
 title = "Keep the tracker code free of the plan case left unreached in src/flowgraph/parser/views.py and of the team fake written twice in the tests"
 description = "From lane sonnet-s0290 on 2026-12-12 (its findings 2 and 3)."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 23:21:33+00:00
+started = 2026-12-11 23:36:36+00:00
+agent = "haiku-u0115"
 filed_during = "S-0290"
 
 [criterion]

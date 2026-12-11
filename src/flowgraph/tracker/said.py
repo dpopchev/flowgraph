@@ -5,11 +5,15 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from flowgraph.development.commit import OpenGit, Said, commit_written
+from flowgraph.development.worktrees import written_in
+from flowgraph.item.commands import Written
+from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.record import Config
 from flowgraph.record.config import ConfigError
+from flowgraph.record.listing import Bucket
 from flowgraph.record.tracker import Tracker
-from flowgraph.store.store import Store
-from flowgraph.tracker import push_rows, push_written
+from flowgraph.store.store import OpenStore, Store, open_files
+from flowgraph.tracker import MESSAGE, push_rows, push_written
 from flowgraph.tracker.port import OpenTracker
 from flowgraph.tracker.push import PushRow, tracker_access
 from flowgraph.tracker.step import steps_of
@@ -19,15 +23,41 @@ from flowgraph.tracker.token import read_token
 MOVES = frozenset({"start", "block", "unblock", "complete", "land", "remove"})
 
 
+def _written_in(store: Store, record: Path, open_git: OpenGit) -> dict[str, Path]:
+    """The record of its worktree under the id of each unnamed started work item whose Tasks
+    are written there."""
+    places: dict[str, Path] = {}
+    for row in push_rows(store):
+        started = row.kind != "feature" and row.bucket == Bucket.IN_PROGRESS.value
+        if not started or row.external_name is not None:
+            continue
+        where = written_in(record, open_git, parse_work_item_id_of_any_kind(row.id))
+        if where is not None:
+            places[row.id] = where
+    return places
+
+
 def push_said(
-    store: Store, config: Config, open_tracker: OpenTracker, record: Path, open_git: OpenGit
+    store: Store,
+    config: Config,
+    open_tracker: OpenTracker,
+    record: Path,
+    open_git: OpenGit,
+    open_store: OpenStore = open_files,
 ) -> Said:
     """Push the counterparts, commit the names they were given and say the lines of the push.
 
-    When the tracker fails midway, the names got before are committed, then its failure is
-    raised, so the restore of a refusal does not take them back.
+    The name of a started work item whose Tasks are written in its worktree is written in the
+    file that worktree holds, opened by open_store, and committed there, one commit of its
+    branch, before the names of main are; the landing brings it to main. When the tracker fails
+    midway, the names got before are committed, then its failure is raised, so the restore of a
+    refusal does not take them back.
     """
-    pushed = push_written(store, config.tracker, open_tracker)
+    places = _written_in(store, record, open_git)
+    elsewhere = {each: open_store(where) for each, where in places.items()}
+    pushed = push_written(store, config.tracker, open_tracker, elsewhere)
+    for each, where in places.items():
+        commit_written(Written("", MESSAGE), elsewhere[each], where, open_git, config)
     said = commit_written(pushed.written, store, record, open_git, config)
     if pushed.failure is not None:
         raise pushed.failure

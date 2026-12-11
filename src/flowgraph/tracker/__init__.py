@@ -84,14 +84,21 @@ def push_rows(store: Store) -> list[PushRow]:
     ]
 
 
-def _keep_name(store: Store, each: ToCreate, name: ExternalName) -> None:
-    """Save the item of the counterpart created, holding the name the tracker gave it."""
+def _keep_name(
+    store: Store, elsewhere: Mapping[str, Store], each: ToCreate, name: ExternalName
+) -> None:
+    """Save the item of the counterpart created, holding the name the tracker gave it.
+
+    A work item elsewhere holds under its id is loaded from and saved to the store it gives, the
+    record of the worktree its Tasks are written in; any other item to the store of the record.
+    """
     if each.kind == "feature":
         feature = store.features.load_feature(parse_feature_id(each.id))
         store.features.save_feature(named_feature(feature, name))
         return
-    item = store.load_work_item(parse_work_item_id_of_any_kind(each.id))
-    store.save_work_item(named_work_item(item, name))
+    held = elsewhere.get(each.id, store)
+    item = held.load_work_item(parse_work_item_id_of_any_kind(each.id))
+    held.save_work_item(named_work_item(item, name))
 
 
 @dataclass(frozen=True)
@@ -113,19 +120,23 @@ def _pushed(created: Mapping[str, ExternalName], failure: TrackerError | None = 
     return Pushed(Written(out, MESSAGE), told)
 
 
-def push_written(store: Store, tracker: Tracker, open_tracker: OpenTracker) -> Pushed:
+def push_written(
+    store: Store, tracker: Tracker, open_tracker: OpenTracker, elsewhere: Mapping[str, Store]
+) -> Pushed:
     """Create the counterpart of each Feature and work item, and keep its name on its item.
 
     The Features are created first, so a work item is created under the counterpart of its
     Feature, the name it holds or the one just given. An item that has a name is skipped. Each
-    item created is saved with its external name; what the write says is a line per counterpart,
-    its id and its name. A TrackerError of the tracker ends the push: the names got before it
-    are kept and the failure is given back with them, a refused token naming the key and the
-    file it was read from. The token is read from the file tracker.token-file names. Raises
-    ConfigError as the plan does, and TokenMissingError, before the tracker is opened, so
-    nothing is sent then. Once every counterpart is created, each named item is brought in step
-    through the port: its counterpart is read and written only where its state or its tags
-    differ, so a second push writes nothing; a failure of a step ends the push as a create's.
+    item created is saved with its external name, a work item elsewhere holds in the store it
+    gives under its id, the record of the worktree of a started one; what the write says is a
+    line per counterpart, its id and its name. A TrackerError of the tracker ends the push: the
+    names got before it are kept and the failure is given back with them, a refused token
+    naming the key and the file it was read from. The token is read from the file
+    tracker.token-file names. Raises ConfigError as the plan does, and TokenMissingError, before
+    the tracker is opened, so nothing is sent then. Once every counterpart is created, each
+    named item is brought in step through the port: its counterpart is read and written only
+    where its state or its tags differ, so a second push writes nothing; a failure of a step
+    ends the push as a create's.
     """
     rows = push_rows(store)
     creating = to_create(rows, tracker)
@@ -140,7 +151,7 @@ def push_written(store: Store, tracker: Tracker, open_tracker: OpenTracker) -> P
         except TrackerError as failure:
             return _pushed(created, failure)
         names[each.id] = created[each.id] = name
-        _keep_name(store, each, name)
+        _keep_name(store, elsewhere, each, name)
     named = [replace(row, external_name=names.get(row.id)) for row in rows]
     try:
         for each_step in steps_of(None, named, tracker):

@@ -2137,6 +2137,13 @@ Each item created keeps that name as its external name, which `fgraph show`
 lists, and the push commits the files of those items in one commit of the
 record.
 
+A started work item has its Tasks written in its worktree, so its name is
+written in the file that worktree holds, one commit of its branch made before
+the commit of main (B-0162): `fgraph show S-0001` prints `external name AB#2` on
+`main` and in the worktree, a second push creates nothing and moves neither
+`main` nor the branch, a move in the worktree brings the counterpart in step,
+and the landing brings the name to the file of `main`.
+
 A tracker that refuses or fails midway ends the push with exit 2 naming the
 failure and the items whose names were kept: the names got before it are
 written and committed all the same, and the next run creates only the items

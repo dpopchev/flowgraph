@@ -16,3 +16,18 @@ criteria = [
     "A counterpart removed or tagged blocked in the tracker removes or blocks its item, with who made the change and when; a state change the record cannot take is listed and put back or kept by its resolution.",
     "An item created in the tracker enters the Backlog of the record with its external name.",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The sync of a record with its tracker is two-way, built in two Features: F-0051 writes the counterparts one way, and F-0052 brings back the changes made in the tracker that leave a valid item in the record -- an edit of a title or a description, a removal, a block and a new item -- each kind of drift by the resolution the configuration names (the record, the tracker, or ask). Why: the developer asked for it, and a move of fgraph carries what only the work can give, so a start or a completion made in the tracker is listed as a drift and never applied. Kept from F-0051#1: a move never depends on the network; the mapping of kinds, tags and the four buckets is configuration, with the area and the iteration of the counterparts; an item keeps its id and holds its external name as a new attribute. Not taken: starts and completions applied from the tracker, which would need a Spike first (a completed item with no commit is refused today). F-0052, Q-0013 and S-0284 to S-0287 are filed in the Backlog and not started, with no Task drafted. Decided by the developer on 2026-12-11 (make another feature allowing two way sync; file but do not start anything), on the tree the coordinator showed, in place of F-0051#1."
+noted = 2026-12-11 11:32:13+00:00
+about = [
+    "tracker",
+    "drift",
+    "resolution",
+    "mapping",
+    "external-name",
+]
+supersedes = [
+    "F-0051#1",
+]

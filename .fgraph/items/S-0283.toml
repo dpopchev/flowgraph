@@ -1,0 +1,24 @@
+id = "S-0283"
+state = "backlog"
+title = "Cut the hand steps between fgraph land and a merged pull request under the agent as approver from two (approve, complete) to none"
+description = "The approval is given on behalf of the developer, with their token, as the developer asked on 2026-12-11. Azure DevOps can refuse an approval by the author of a pull request under a branch policy; the second rule is that case."
+parent = "F-0051"
+realizes = 5
+about = [
+    "landing",
+    "pull-request",
+]
+complexity = "medium"
+created = 2026-12-11 11:23:20+00:00
+depends_on = [
+    "S-0282",
+]
+
+[criterion]
+given = "a started work item with every Task completed, development.merge = pull-request, development.approver = agent, and the tracker set"
+when = "fgraph land ID"
+rules = [
+    "One run opens the pull request, approves it as the owner of the token, completes it, and completes the work item at the merge commit.",
+    "Where a policy of the repository refuses the approval or the completion, the run says which, leaves the pull request open and waits for the merge as S-0282 does.",
+    "A gate that fails approves nothing and leaves the pull request open.",
+]

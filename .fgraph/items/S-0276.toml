@@ -1,0 +1,18 @@
+id = "S-0276"
+state = "backlog"
+title = "Raise the ways a Spike is stated as options from fgraph add spike alone to fgraph amend and the tools add_spike and amend of fgraph mcp too"
+description = "From F-0049#9, filed on the word of the developer of 2026-12-11 (close): S-0274 and S-0259 gave the options to fgraph add spike alone; amend --hypothesis turns a Spike of options back into a question. The compact tools array ceiling 18697 of tests/mcp/tools/test_listed_size.py is never raised (18464 after S-0275). The meaning of the term spike still says yes or no: amend it with this Story. Its Tasks are drafted by the drafter."
+about = [
+    "spike",
+    "option",
+    "measure",
+    "mcp-server",
+]
+complexity = "medium"
+created = 2026-12-11 06:53:23+00:00
+filed_during = "S-0259"
+
+[criterion]
+given = "A record served by fgraph mcp, where only fgraph add spike takes --option and --measure"
+when = "fgraph amend Q-0001 --option A --option B --measure M is run on a Spike of yes or no in Backlog, then the tool add_spike is called with options and measures, then fgraph show of each"
+then = "Both Spikes are stated as options, and fgraph show prints their options and measures as it prints those of a Spike added with fgraph add spike --option"

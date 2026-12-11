@@ -1,3 +1,6 @@
 name = "organization"
 meaning = "The Azure DevOps organization the counterparts of a record are in, set by tracker.organization."
 added = 2026-12-11 15:06:52.384009+00:00
+part_of = [
+    "tracker",
+]

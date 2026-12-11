@@ -67,13 +67,15 @@ commit = "aed7bf38a6a0fa8a3a23a3c2f82f8b90f04f9948"
 
 [[tasks]]
 id = "T-1636"
-state = "started"
+state = "completed"
 title = "Read the kind back from the type and the kind tag -> src/flowgraph/tracker/new_lines.py gives the add line of each new counterpart"
 description = "It changes src/flowgraph/tracker/new_lines.py (new), src/flowgraph/tracker/drift.py (New and the line of drifts_of that builds it), tests/tracker/test_new_lines.py (new) and tests/tracker/test_drift.py (the assertion of test_a_counterpart_no_item_names_is_new). fgraph tracker drift prints the same text. From the draft of sonnet-s0287: the check exited 4 on main; under the sample test_a_counterpart_no_item_names_is_new failed."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_new_lines.py"
 expected_output = "kind_of(type, tags, tracker), add_line(kind, new) and new_text(found, tracker) of src/flowgraph/tracker/new_lines.py; New of src/flowgraph/tracker/drift.py also holds type, tags and description, filled by drifts_of; the test covers a type of one kind, a type shared by four kinds told apart by its tag, the Story fallback (no tag, two tags), an unmapped type, the add line of each of the five kinds with TODO parts, a title with a quote or a dash, and an HTML description"
 created = 2026-12-11 23:19:49+00:00
 started = 2026-12-11 23:48:24+00:00
+completed = 2026-12-11 23:50:03+00:00
+commit = "3e9c032ea11ccd1462c058dad23492623b91a454"
 
 [[tasks]]
 id = "T-1637"

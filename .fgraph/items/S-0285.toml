@@ -1,5 +1,5 @@
 id = "S-0285"
-state = "started"
+state = "completed"
 title = "Raise the edits of a title or a description made in the tracker that reach the item of the record from none to every one its resolution takes"
 description = "The first change that comes back from the tracker. Until this Story lands, fgraph tracker push of F-0051 overwrites a text edited in the tracker; from it on, a drift under ask is safe from the push and from the moves that push (S-0281). How a drift under ask is answered, by an option of fgraph tracker pull or by setting the resolution, is the Tasks' to settle."
 parent = "F-0052"
@@ -12,6 +12,8 @@ about = [
 complexity = "high"
 created = 2026-12-11 11:31:44+00:00
 started = 2026-12-11 21:52:13+00:00
+completed = 2026-12-11 22:29:39+00:00
+commit = "72e47ae73"
 depends_on = [
     "S-0284",
 ]

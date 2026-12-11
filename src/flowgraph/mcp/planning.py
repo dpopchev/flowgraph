@@ -41,6 +41,8 @@ class AmendArguments(ItemArguments):
     )
     seen_on: str | None = Field(default=None, description="the version it was seen on, of a Bug")
     hypothesis: str | None = Field(default=None, description="the question, of a Spike")
+    option: list[str] = Field(default_factory=list)
+    measure: list[str] = Field(default_factory=list)
     parent: str | None = Field(default=None, description="the Feature to put it under, or none")
     realizes: str | None = Field(default=None, description="the criterion it realizes: N or none")
     depends_on: list[str] = Field(

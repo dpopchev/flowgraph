@@ -1,0 +1,19 @@
+id = "U-0107"
+state = "backlog"
+title = "Keep one ExternalName type that the states of a work item and a Feature and the tracker port all hold"
+description = "From lane opus-s0280 on S-0280: flowgraph.item imports work_item and feature, so an import of item/external.py from either would be refused by tests/test_subpackage_imports.py::test_no_two_subpackages_import_each_other; the held files refuse a blank name with the pattern \\S meanwhile."
+about = [
+    "external-name",
+    "tracker",
+]
+complexity = "low"
+created = 2026-12-11 15:35:52+00:00
+depends_on = [
+    "S-0280",
+]
+filed_during = "S-0280"
+
+[criterion]
+given = "ExternalName, make_external_name and ExternalNameError in src/flowgraph/item/external.py, the states of a work item and of a Feature holding external_name as str | None, and src/flowgraph/tracker/port.py defining its own ExternalName"
+when = "fgraph tracker push, then fgraph show ID of an item it named"
+then = "the same external name is printed as before, while the states and the port hold the one ExternalName type from a module that work_item and feature may import without two subpackages importing each other"

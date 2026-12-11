@@ -31,13 +31,15 @@ reason = "Filed by another coordinator session from the stacked draft of sonnet-
 
 [[tasks]]
 id = "T-1525"
-state = "started"
+state = "completed"
 title = "Add about and governs to the tool land of fgraph mcp -> the tool takes them and passes them as fgraph land does"
 description = "It changes src/flowgraph/mcp/closing.py (LandArguments gains about and governs, lists of strings, no description; _land passes each as --about=TERM and --governs=PATH, as the tool note of src/flowgraph/mcp/moves.py does), tests/mcp/closing/test_closing_tools.py (the argv of land with about and governs) and tests/mcp/tools/test_listed_size.py (CEILING raised to the measured size, per B-0154#2; the draft measured 18887 from 18694 on d409786f0, before B-0154). The module docstring of closing.py keeps the no-approval rule of F-0022, kept by B-0150#3. From the draft of haiku-b0151 at d409786f0: the schema check exited 1 on main and 0 with the sample edit; suite 1 failed (the size test), 8876 passed."
 check = "uv run python -c 'import sys; from flowgraph.mcp.closing import CLOSING_TOOLS; from flowgraph.mcp.tools import command_of, tool_listed; land = next(t for t in CLOSING_TOOLS if t.name == \"land\"); props = tool_listed(land)[\"inputSchema\"][\"properties\"]; argv = command_of(land, {\"directory\": \"/src/project\", \"id\": \"Q-0001\", \"about\": [\"record\"], \"governs\": [\"src/x.py\"]}).argv; sys.exit(0 if {\"about\", \"governs\"} <= set(props) and \"--about=record\" in argv and \"--governs=src/x.py\" in argv else 1)' && uv run pytest -q -p no:cacheprovider tests/mcp/closing/test_closing_tools.py tests/mcp/tools/test_listed_size.py"
 expected_output = "the tools/list schema of land has about and governs, each a list of strings; a call with about [\"record\"] and governs [\"src/x.py\"] runs land with --about=record and --governs=src/x.py; the size test passes with CEILING raised to the measured size"
 created = 2026-12-11 12:13:15+00:00
 started = 2026-12-11 12:25:06+00:00
+completed = 2026-12-11 12:25:50+00:00
+commit = "86f60150666c9359f532f84d5cf02c1cef320b08"
 
 [[tasks]]
 id = "T-1526"

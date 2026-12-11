@@ -1,0 +1,16 @@
+id = "B-0156"
+state = "backlog"
+title = "Cut the Tasks of a work item in Backlog that cannot be made a guard before the item starts from every one to none"
+about = [
+    "task",
+    "guard",
+]
+complexity = "low"
+created = 2026-12-11 12:13:12+00:00
+filed_during = "B-0152"
+
+[criterion]
+observed = "fgraph remove T-1518 --reason TEXT exits non-zero and prints \"fgraph: error: T-1518 cannot be removed: B-0152 is in Backlog\"; fgraph amend has no --guard, so a Task that fgraph add task warned cannot show red at fgraph complete stays as filed until its work item starts."
+expected = "A Task of a work item in Backlog can be made a guard before the work item starts: either fgraph amend T-nnnn --guard, or fgraph remove T-nnnn followed by fgraph add task --guard."
+steps = "Not written as commands: not yet run from an empty repository. Seen in this record: fgraph add task naming only tests/mcp/tools/test_listed_size.py printed the warning that it cannot show red and named remove then add --guard as the way out; fgraph remove of that Task then refused it because its work item is in Backlog, and fgraph amend --help lists no --guard."
+seen_on = "fgraph 0.51.0"

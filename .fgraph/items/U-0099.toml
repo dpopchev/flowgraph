@@ -1,0 +1,16 @@
+id = "U-0099"
+state = "backlog"
+title = "Keep the refusal of a Spike file that holds a closing, with the refusal of a completed Spike of options read by the criterion as for a Spike of yes or no"
+description = "From the hand-back of lane opus-s0274 of 2026-12-11, read and not run: src/flowgraph/work_item/primitives.py near line 151 refuses the closing of a Spike file only through isinstance(done.criterion, Answer), so a completed Spike of options (a Chosen) holding a verified table is refused later, through verified_work_item, with NotVerifiableError in place of the CriterionError a Spike of yes or no gets. Still refused, with another message. primitives.py was not named by S-0274. Its Tasks are drafted by the drafter."
+about = [
+    "spike",
+    "record",
+]
+complexity = "low"
+created = 2026-12-11 06:28:47+00:00
+filed_during = "S-0274"
+
+[criterion]
+given = "A record whose item file of a completed Spike holds a verified table, once for a Spike of yes or no and once for a Spike of options"
+when = "fgraph show of each Spike is run"
+then = "Each file is refused, exit 2, with the same kind of line naming the file and its closing, before and after the change"

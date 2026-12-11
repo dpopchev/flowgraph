@@ -11,7 +11,8 @@ from flowgraph.mcp.tools import tool_listed
 pytestmark = pytest.mark.view
 
 # 18649 of S-0230 and the 48 characters of the phrase of steps, B-0143; 18783 with B-0154
-CEILING = 18783
+# 18887 with the about and governs of the tool land, B-0151
+CEILING = 18887
 
 
 def test_the_compact_tools_array_is_within_its_ceiling() -> None:

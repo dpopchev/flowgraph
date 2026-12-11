@@ -27,7 +27,6 @@ from flowgraph.status import tops_of
 from flowgraph.status.next import start_limit_of
 from flowgraph.store.store import Store
 from flowgraph.task import TaskNotFoundError, parse_task_id
-from flowgraph.tracker import plan_output
 
 
 def holds_task(text: str, store: Store) -> bool:
@@ -130,8 +129,6 @@ def view_said(
                     modules=modules_on(root),
                 )
             )
-        case "tracker":
-            return Said(plan_output(store, config.tracker))
         case "show":
             if "#" in args.id:
                 return Said(line_shown(args.id, store, args.format, config.time.zone))

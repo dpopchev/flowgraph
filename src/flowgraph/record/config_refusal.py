@@ -51,6 +51,15 @@ _WORDS = {
 # What the archive board takes, whether its value is no text or a blank one.
 _PATH = "a path"
 
+# What the tracker keys take, whether their value is no text or a blank one.
+_TYPE = "a type name"
+_STATE = "a state name"
+_TAG = "a tag"
+_AREA = "an area path"
+_ITERATION = "an iteration path"
+_ORGANIZATION = "an organization name"
+_PROJECT = "a project name"
+
 # What the test paths take, whether its value is no text or a blank one.
 _PATHS = "paths separated by commas"
 
@@ -61,6 +70,26 @@ _TAKES_BY_KEY = {
     "development.shared_paths": _PATHS,
     "development.branch_max": "a whole number of days of 1 or more, as 1d",
     "delivery.bump": "a command line that holds {version}",
+    "tracker.type-feature": _TYPE,
+    "tracker.type-story": _TYPE,
+    "tracker.type-bug": _TYPE,
+    "tracker.type-spike": _TYPE,
+    "tracker.type-upkeep": _TYPE,
+    "tracker.state-backlog": _STATE,
+    "tracker.state-in-progress": _STATE,
+    "tracker.state-completed": _STATE,
+    "tracker.state-removed": _STATE,
+    "tracker.tag-feature": _TAG,
+    "tracker.tag-story": _TAG,
+    "tracker.tag-bug": _TAG,
+    "tracker.tag-spike": _TAG,
+    "tracker.tag-upkeep": _TAG,
+    "tracker.tag-blocked": _TAG,
+    "tracker.area": _AREA,
+    "tracker.iteration": _ITERATION,
+    "tracker.organization": _ORGANIZATION,
+    "tracker.project": _PROJECT,
+    "tracker.token-file": _PATH,
     **TAKES,
     **TIME_TAKES,
 }

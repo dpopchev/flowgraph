@@ -35,13 +35,15 @@ commit = "d6017657b1f8c839c2d354287a6ab507005c2328"
 
 [[tasks]]
 id = "T-1517"
-state = "started"
+state = "completed"
 title = "Pass the Spike fields of the tool complete to its command -> the argv of complete gives --decision, --answer, --about and --governs"
 description = "It changes src/flowgraph/mcp/moves.py (_complete builds the argv with --decision, --answer, --about and --governs, each given only when its argument is). From the draft of haiku-b0152 at d409786f0: the check exited 1 on main and 0 with the sample edit."
 check = "uv run python -c 'import sys; from flowgraph.mcp.moves import MOVE_TOOLS; from flowgraph.mcp.tools import command_of; complete = next(t for t in MOVE_TOOLS if t.name == \"complete\"); args = {\"directory\": \"/src/project\", \"id\": \"Q-0001\", \"commit\": \"3e9ae5c\", \"decision\": \"no: one file is too big\", \"answer\": \"no\", \"about\": [\"record\"], \"governs\": [\"src/x.py\"]}; want = [\"complete\", \"Q-0001\", \"--commit=3e9ae5c\", \"--decision=no: one file is too big\", \"--answer=no\", \"--about=record\", \"--governs=src/x.py\"]; sys.exit(0 if command_of(complete, args).argv == want else 1)'"
 expected_output = "a call of complete with decision, answer, about and governs runs complete Q-0001 --commit=3e9ae5c --decision=... --answer=no --about=record --governs=src/x.py"
 created = 2026-12-11 11:42:40+00:00
 started = 2026-12-11 12:30:58+00:00
+completed = 2026-12-11 12:33:50+00:00
+commit = "d6017657b1f8c839c2d354287a6ab507005c2328"
 
 [[tasks]]
 id = "T-1518"

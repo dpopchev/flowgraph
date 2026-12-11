@@ -31,10 +31,7 @@ board 1 the record points at, with no default, so left out the record points at 
 started` and `agent` limit the work items started and the work items an agent holds. Each layer
 is a value (`flowgraph.record.layers`). `[status]` sets how many lines each bucket lists and
 `[watch] buckets` the buckets a frame of watch shows (`flowgraph.record.listing`).
-`[tracker] name` names the tracker the record mirrors its items in, `azure-devops`, with no
-default: left out no tracker is set, and `fgraph tracker plan` says so. What a file
-refused says is `flowgraph.record.config_refusal`, and the tables of the file are
-`flowgraph.record.config_file`.
+Refusals are `config_refusal`, the file tables `config_file`, `[tracker]` `tracker` (all record).
 """
 
 import tomllib
@@ -46,7 +43,7 @@ from pydantic import ValidationError
 
 import flowgraph.record.config_key as config_key
 from flowgraph.record.archive import Archive, make_archive
-from flowgraph.record.config_file import ConfigFile, TrackerName, TrackerTable
+from flowgraph.record.config_file import ConfigFile
 from flowgraph.record.config_refusal import refusal
 from flowgraph.record.config_text import settings_text
 from flowgraph.record.layers import (
@@ -73,6 +70,7 @@ from flowgraph.record.listing import (
     make_watch_shows,
 )
 from flowgraph.record.time_zone import TimeZone, make_time_zone
+from flowgraph.record.tracker import Tracker, make_tracker
 
 # The dotted names of the keys, offered here as the importers name them; defined in config_key.
 DELIVERY_BUMP = config_key.DELIVERY_BUMP
@@ -91,29 +89,9 @@ DEVELOPMENT_PARALLEL = config_key.DEVELOPMENT_PARALLEL
 DEVELOPMENT_SHARED_PATHS = config_key.DEVELOPMENT_SHARED_PATHS
 DEVELOPMENT_TEST_PATHS = config_key.DEVELOPMENT_TEST_PATHS
 GIT_COMMIT = config_key.GIT_COMMIT
-TRACKER_AREA = config_key.TRACKER_AREA
-TRACKER_BUCKETS = config_key.TRACKER_BUCKETS
-TRACKER_ITERATION = config_key.TRACKER_ITERATION
-TRACKER_KINDS = config_key.TRACKER_KINDS
-TRACKER_NAME = config_key.TRACKER_NAME
-tracker_state = config_key.tracker_state
-tracker_tag = config_key.tracker_tag
-tracker_type = config_key.tracker_type
 
 # The file of the configuration inside a record.
 CONFIG = "config.toml"
-
-
-@dataclass(frozen=True)
-class Tracker:
-    """The tracker table of the configuration: the tracker the record names, none when unset."""
-
-    name: TrackerName | None
-    types: Mapping[str, str]
-    states: Mapping[str, str]
-    tags: Mapping[str, str]
-    area: str | None
-    iteration: str | None
 
 
 @dataclass(frozen=True)
@@ -147,38 +125,6 @@ SaveSettings = Callable[[Settings], None]
 
 class ConfigError(ValueError):
     """A config.toml that holds no configuration; names the table or the key refused."""
-
-
-def _make_tracker(table: TrackerTable) -> Tracker:
-    """The tracker of the table: its name, and the type of each kind that has one."""
-    types = {
-        "feature": table.type_feature,
-        "story": table.type_story,
-        "bug": table.type_bug,
-        "spike": table.type_spike,
-        "upkeep": table.type_upkeep,
-    }
-    states = {
-        "backlog": table.state_backlog,
-        "in-progress": table.state_in_progress,
-        "completed": table.state_completed,
-        "removed": table.state_removed,
-    }
-    tags = {
-        "feature": table.tag_feature,
-        "story": table.tag_story,
-        "bug": table.tag_bug,
-        "spike": table.tag_spike,
-        "upkeep": table.tag_upkeep,
-    }
-    return Tracker(
-        name=table.name,
-        types={kind: kept for kind, kept in types.items() if kept is not None},
-        states={bucket: kept for bucket, kept in states.items() if kept is not None},
-        tags={kind: kept for kind, kept in tags.items() if kept is not None},
-        area=table.area,
-        iteration=table.iteration,
-    )
 
 
 def make_config(text: str) -> Config:
@@ -243,7 +189,7 @@ def make_config(text: str) -> Config:
         status=make_status_lists(held.status),
         watch=make_watch_shows(held.watch),
         time=make_time_zone(held.time),
-        tracker=_make_tracker(held.tracker),
+        tracker=make_tracker(held.tracker),
     )
 
 

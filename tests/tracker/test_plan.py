@@ -2,7 +2,8 @@
 
 import pytest
 
-from flowgraph.record.config import TRACKER_NAME, ConfigError, make_config
+from flowgraph.record.config import ConfigError, make_config
+from flowgraph.record.config_key import TRACKER_NAME
 from flowgraph.tracker.plan import PlanRow, plan_text
 
 pytestmark = pytest.mark.model

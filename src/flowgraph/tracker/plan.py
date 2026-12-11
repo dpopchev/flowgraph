@@ -7,7 +7,9 @@ configuration, and says what each counterpart would be. It makes no call and rea
 from collections.abc import Iterable
 from dataclasses import dataclass
 
-from flowgraph.record.config import TRACKER_NAME, ConfigError, Tracker, tracker_state, tracker_type
+from flowgraph.record.config import ConfigError
+from flowgraph.record.config_key import TRACKER_NAME, tracker_state, tracker_type
+from flowgraph.record.tracker import Tracker
 
 # What a column holds when its key is unset.
 UNSET = "-"

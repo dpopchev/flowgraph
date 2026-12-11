@@ -1,7 +1,7 @@
 """The tracker a record mirrors its items in: the plan of their counterparts."""
 
 from flowgraph.graph import nodes_and_edges
-from flowgraph.record.config import Tracker
+from flowgraph.record.tracker import Tracker
 from flowgraph.store.store import Store
 from flowgraph.tracker.plan import KINDS, PlanRow, plan_text
 

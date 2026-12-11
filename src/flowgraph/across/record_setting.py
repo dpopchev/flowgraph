@@ -15,6 +15,7 @@ from enum import Enum
 from typing import assert_never
 
 from flowgraph.across.held_value import board, bump, command, install, most
+from flowgraph.across.tracker_keys import TRACKER_SETTINGS
 from flowgraph.item.commands import Written
 from flowgraph.record.archive import ARCHIVE_BOARD
 from flowgraph.record.config import (
@@ -35,20 +36,12 @@ from flowgraph.record.config import (
     DEVELOPMENT_SHARED_PATHS,
     DEVELOPMENT_TEST_PATHS,
     GIT_COMMIT,
-    TRACKER_AREA,
-    TRACKER_BUCKETS,
-    TRACKER_ITERATION,
-    TRACKER_KINDS,
-    TRACKER_NAME,
     Config,
     ConfigError,
     LoadSettings,
     SaveSettings,
     Settings,
     make_config,
-    tracker_state,
-    tracker_tag,
-    tracker_type,
 )
 from flowgraph.record.config_text import settings_text
 from flowgraph.record.layers import age_text
@@ -132,31 +125,10 @@ KEYS = (
     Key(STATUS_REMOVED, Takes.COUNT, lambda config: listed_text(config.status.removed)),
     Key(WATCH_BUCKETS, Takes.TEXT, lambda config: buckets_text(config.watch)),
     Key(TIME_ZONE, Takes.TEXT, lambda config: config.time.name),
-    Key(
-        TRACKER_NAME,
-        Takes.TEXT,
-        lambda config: None if config.tracker.name is None else config.tracker.name.value,
-    ),
     *(
-        Key(
-            tracker_type(kind), Takes.TEXT, lambda config, kind=kind: config.tracker.types.get(kind)
-        )
-        for kind in TRACKER_KINDS
+        Key(name, Takes.TEXT, lambda config, held=held: held(config.tracker))
+        for name, held in TRACKER_SETTINGS
     ),
-    *(
-        Key(
-            tracker_state(bucket),
-            Takes.TEXT,
-            lambda config, bucket=bucket: config.tracker.states.get(bucket),
-        )
-        for bucket in TRACKER_BUCKETS
-    ),
-    *(
-        Key(tracker_tag(kind), Takes.TEXT, lambda config, kind=kind: config.tracker.tags.get(kind))
-        for kind in TRACKER_KINDS
-    ),
-    Key(TRACKER_AREA, Takes.TEXT, lambda config: config.tracker.area),
-    Key(TRACKER_ITERATION, Takes.TEXT, lambda config: config.tracker.iteration),
 )
 
 

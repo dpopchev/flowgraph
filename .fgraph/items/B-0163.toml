@@ -53,3 +53,16 @@ created = 2026-12-11 21:56:12+00:00
 started = 2026-12-11 22:02:27+00:00
 completed = 2026-12-11 22:04:25+00:00
 commit = "5a76a613877e3190c665fd731e10ef9eaa4c7d14"
+
+[[knowledge]]
+kind = "decision"
+text = "With no gate set, a landing is refused for what main changed outside the record only while main lacks the branch: a branch main holds already (the host merged its pull request) is taken up and never refused. Why: what main took besides the merge is no lack of the branch (B-0163, seen on the fake and on real git). Not taken: a fetch of the tracker's answer when no tracker is set. Ruled at the landing of B-0163 on 2026-12-12 by the coordinator under F-0052#3."
+noted = 2026-12-11 22:08:14+00:00
+mark = "standing"
+about = [
+    "landing",
+    "pull-request",
+]
+governs = [
+    "src/flowgraph/development/land_behind.py",
+]

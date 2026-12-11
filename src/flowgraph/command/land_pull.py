@@ -84,9 +84,9 @@ def tracked(
     counterpart, the token, the tracker and the repository are read here, before anything is
     merged or published; the name of the counterpart is read where the Tasks of the work item
     are written, its worktree when it has one (B-0162). Raises LandError for a work item with
-    no counterpart, ConfigError for a key of the tracker unset or a token file missing,
-    TrackerError for a tracker that cannot be opened or a remote of no repository of Azure
-    DevOps, GitError for a main that tracks none.
+    no counterpart, ConfigError for a key of the tracker unset, TokenMissingError for a token
+    file missing, TrackerError for a tracker that cannot be opened or a remote of no repository
+    of Azure DevOps, GitError for a main that tracks none.
     """
     tracker = config.tracker
     if config.development.merge is not Merge.PULL_REQUEST or tracker.name is None:

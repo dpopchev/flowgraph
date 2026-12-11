@@ -22,3 +22,13 @@ check = "bash -c 'fgraph show Q-0014 --format json | jq -e \".progress[] | selec
 guard = true
 expected_output = "a progress note on Q-0014 starting \"Proposed answer: \" with the decision and, per mapped type and state, the status the PATCH answered"
 created = 2026-12-11 15:08:52+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The board 1 configuration of the developer's validator repository (its .board/board.toml, read on 2026-12-11) says its Azure DevOps project runs the process \"Basic GF\", read there on 2026-10-02: the types Epic, Issue and Task, the states To Do, Doing, Done and Removed, Removed a custom state of the Removed category; so a Bug, a Spike and an Upkeep need one of those three types. This is a comment of that file, not a call of the api, so Q-0014 stays open until a PATCH to each state is seen."
+noted = 2026-12-11 15:46:13+00:00
+mark = "open"
+about = [
+    "tracker",
+    "mapping",
+]

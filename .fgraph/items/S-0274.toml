@@ -39,3 +39,12 @@ description = "It changes src/flowgraph/held/criterion_file.py (made by S-0260; 
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/held/test_comparison_file.py tests/work_item/test_detail_options.py && uv run pytest -q -p no:cacheprovider tests/held tests/work_item tests/criterion && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "ComparisonFile (options, measures) and ChosenFile (options, measures, decision, answer), extra keys forbidden, are in AnyCriterionFile and read and written; the view of a work item holds options and measures, none for every other form; tests/held/test_comparison_file.py and tests/work_item/test_detail_options.py pass"
 created = 2026-12-11 04:40:09+00:00
+
+[[tasks]]
+id = "T-1477"
+state = "backlog"
+title = "Take --option and --measure at fgraph add spike -> a Spike stated as options on measures added, a malformed one refused with exit 2"
+description = "It changes src/flowgraph/parser/add.py (a required exclusive group of --hypothesis and --option, --option and --measure appended; the help of the spike command says a question to answer, with its hypothesis or the options it compares), src/flowgraph/parser/stated.py (criterion_added builds make_comparison when --option is given; --measure with --hypothesis raises ComparisonError), src/flowgraph/parser/refusals.py (ComparisonError exits 2), tests/parser/test_add_spike_options.py (new) and tests/functional/test_spike_options_added.py (new). The tool add_spike is unchanged. The first command exits 4 on main."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_spike_options_added.py tests/parser/test_add_spike_options.py && uv run pytest -q -p no:cacheprovider tests/parser && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
+expected_output = "fgraph add spike TITLE --option A --option B --measure M adds the Spike; --option with --hypothesis exits 2 with \"argument --option: not allowed with argument --hypothesis\"; one option exits 2 with \"a comparison takes 2 options or more, not 1\"; no measure exits 2 with \"a comparison takes 1 measure or more, not 0\"; an option twice exits 2; --measure with --hypothesis exits 2; each refusal adds nothing"
+created = 2026-12-11 04:40:14+00:00

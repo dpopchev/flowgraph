@@ -1,0 +1,17 @@
+id = "B-0158"
+state = "backlog"
+title = "Cut the parts of a Task the refusal of fgraph amend names that leave out guard from every refusal to none"
+description = "Found by drafter haiku-u0104 on 2026-12-11, run in a record made by fgraph seed with the same story, task and amend; ONLY_A_TASK in src/flowgraph/item/amend.py near line 14 holds the text."
+about = [
+    "task",
+    "guard",
+]
+complexity = "low"
+created = 2026-12-11 13:05:25+00:00
+filed_during = "U-0104"
+
+[criterion]
+observed = "fgraph amend T-0001 --then x exits 2 and prints \"fgraph: error: T-0001 has no then: a Task is amended by its title, its output, its check and its description\", naming no guard, though fgraph amend T-0001 --guard is taken since B-0156."
+expected = "The refusal names guard among the parts a Task is amended by: its title, its output, its check, its guard and its description; docs/domain-model.md, which quotes it near line 795, says the same."
+steps = "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.invalid\ngit init -q -b main .\nfgraph init\nfgraph config set development.enabled true\nfgraph add story \"S\" --given a --when b --then c --complexity low\nfgraph add task \"T\" --parent S-0001 --output x --check true --guard\nfgraph amend T-0001 --then x"
+seen_on = "fgraph 0.53.0 (main at dfc3b201b)"

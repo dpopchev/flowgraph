@@ -63,13 +63,15 @@ commit = "745c1f91827e0d264ffcfa208d983dd72e44d39f"
 
 [[tasks]]
 id = "T-1583"
-state = "started"
+state = "completed"
 title = "Run the gate, the approval and the completion for a pull request already open under approver agent -> a rerun finishes the landing, and a failing gate leaves it open"
 description = "It changes src/flowgraph/command/land_pull.py (waiting takes approves; requested skips the publish and the open for an Active pull request), src/flowgraph/command/land.py, tests/functional/test_land_tracker_agent_rerun.py (new; the gate failing through the injected run_check with development.gate set), docs/reference.md (the rerun paragraph) and docs/domain-model.md (the pull-request bullet, where it says a rerun only waits). Per decision S-0283#1 (retry). From the draft of sonnet-s0283: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_agent_rerun.py tests/functional/test_land_tracker_rerun.py"
 expected_output = "with an Active pull request and approver agent, fgraph land S-0001 checks holds_main and merges under the gate while held, pushes nothing, opens no second pull request, approves, completes, re-reads and lands as the first Task does; a failing gate exits as a gate failure does with no approve or complete asked, the pull request Active, S-0001 in progress; under approver developer the rerun says it waits as in S-0282"
 created = 2026-12-11 19:25:15+00:00
 started = 2026-12-11 19:29:31+00:00
+completed = 2026-12-11 19:30:36+00:00
+commit = "b12e38442485bb3fd14b21835aacf5d6cb835bda"
 
 [[tasks]]
 id = "T-1584"

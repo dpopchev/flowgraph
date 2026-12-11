@@ -1,5 +1,5 @@
 id = "B-0159"
-state = "backlog"
+state = "started"
 title = "Cut the tracker keys whose blank value fgraph config set refuses as taking a command line from every key but tracker.name to none"
 description = "From the hand-back of lane sonnet-s0279: _TAKES_BY_KEY of src/flowgraph/record/config_refusal.py names tracker.name alone; T-1537 to T-1541 did not name that file."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 14:28:35+00:00
+started = 2026-12-11 20:54:17+00:00
+agent = "haiku-b0159"
 depends_on = [
     "S-0279",
 ]

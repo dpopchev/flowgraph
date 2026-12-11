@@ -86,6 +86,8 @@ class TestTheStoryAsJson:
             "cases": None,
             "seen_on": None,
             "test": None,
+            "options": None,
+            "measures": None,
             "steps": None,
             "then": "another",
             "when": "an action",

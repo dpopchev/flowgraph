@@ -6,7 +6,13 @@ The commands that move a work item are in flowgraph.work_item.commands.
 from datetime import datetime
 from typing import assert_never
 
-from flowgraph.criterion import Cases, Criterion, criterion_parts, criterion_rules
+from flowgraph.criterion import (
+    Cases,
+    Criterion,
+    criterion_compared,
+    criterion_parts,
+    criterion_rules,
+)
 from flowgraph.knowledge import knowledge_row
 from flowgraph.parent import parent_text, realizes_number
 from flowgraph.task import row_of
@@ -112,8 +118,9 @@ def _case_rows(criterion: Criterion) -> list[CaseRow] | None:
 
 def work_item_detail(item: WorkItemState) -> WorkItemDetail:
     """The work item with its criterion and its Tasks as the plain data a view reads; its rules
-    none where it states no rules."""
+    none where it states no rules, its options and measures none where it compares none."""
     block_reason, waiting_on = block_of(item)
+    compared = criterion_compared(item.criterion)
     return WorkItemDetail(
         id=work_item_id_text(item.id),
         title=item.title,
@@ -140,5 +147,7 @@ def work_item_detail(item: WorkItemState) -> WorkItemDetail:
         progress=[progress_row(line) for line in item.progress],
         rules=criterion_rules(item.criterion) or None,
         cases=_case_rows(item.criterion),
+        options=compared.get("options"),
+        measures=compared.get("measures"),
         **criterion_parts(item.criterion),
     )

@@ -19,9 +19,11 @@ from flowgraph.criterion import (
     Evidence,
     NoCommit,
     OpenCriterion,
+    criterion_compared,
     criterion_parts,
     criterion_rules,
     make_cases,
+    make_comparison,
     make_defect,
     make_failing,
     make_hypothesis,
@@ -33,6 +35,8 @@ from flowgraph.held.criterion_file import (
     AnswerFile,
     AnyCriterionFile,
     CasesFile,
+    ChosenFile,
+    ComparisonFile,
     CriterionFile,
     DefectFile,
     FailingFile,
@@ -43,9 +47,10 @@ from flowgraph.held.criterion_file import (
 
 
 def criterion_primitives(criterion: Criterion) -> dict[str, object]:
-    """The criterion as the primitives its table holds: its parts, and its rules or cases."""
+    """The criterion as the primitives its table holds: its parts, its rules or cases, and its
+    options and measures."""
     rules = criterion_rules(criterion)
-    held: dict[str, object] = {**criterion_parts(criterion)}
+    held: dict[str, object] = {**criterion_parts(criterion), **criterion_compared(criterion)}
     if rules:
         held["rules"] = rules
     if isinstance(criterion, Cases):
@@ -76,6 +81,8 @@ def criterion_held(held: AnyCriterionFile) -> OpenCriterion:
             return make_failing(held.observed, held.expected, held.test, held.seen_on)
         case HypothesisFile() | AnswerFile():
             return make_hypothesis(held.hypothesis)
+        case ComparisonFile() | ChosenFile():
+            return make_comparison(held.options, held.measures)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -88,6 +95,8 @@ def decision_held(held: AnyCriterionFile) -> Decision | None:
     match held:
         case AnswerFile():
             return Decision(held.decision, NO_REPLY if held.answer is None else held.answer)
+        case ChosenFile():
+            return Decision(held.decision, held.answer)
         case (
             CriterionFile()
             | RulesFile()
@@ -96,6 +105,7 @@ def decision_held(held: AnyCriterionFile) -> Decision | None:
             | ReproducedFile()
             | FailingFile()
             | HypothesisFile()
+            | ComparisonFile()
         ):
             return None
         case _ as unreachable:

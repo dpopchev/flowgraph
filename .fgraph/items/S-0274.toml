@@ -26,54 +26,72 @@ then = "The Spike is added, fgraph show and fgraph brief print option 1 A, optio
 
 [[tasks]]
 id = "T-1475"
-state = "backlog"
+state = "completed"
 title = "Add the Comparison form of the hypothesis of a Spike -> options and measures built by make_comparison, answered by the word given, every match of a criterion taking it"
 description = "It changes src/flowgraph/criterion/comparison.py (new), src/flowgraph/criterion/parts.py (new; criterion_parts and criterion_rules move here so src/flowgraph/criterion/model.py stays under 250), src/flowgraph/criterion/model.py (Criterion and OpenCriterion take Comparison, Criterion takes Chosen, STATES both; settled of a Comparison needs the decision, refuses no answer with \"Q-0001 is completed with its answer: one of its options\", keeps the word unchecked), src/flowgraph/criterion/__init__.py, src/flowgraph/criterion/run.py (no run line for either), src/flowgraph/work_item/verify.py (a Spike of either form takes no closing), src/flowgraph/work_item/moves.py (verified_work_item refuses a Chosen), src/flowgraph/work_item/amend_criterion.py (PARTS gives hypothesis to Hypothesis and Comparison; --hypothesis turns a Comparison into a question; a Chosen refused as an Answer), src/flowgraph/spike/model.py and tests/criterion/test_comparison.py (new). S-0260 added the form Failing to the same matches after the sample: read them as they are. The first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/criterion/test_comparison.py && uv run pytest -q -p no:cacheprovider tests/criterion tests/work_item tests/spike && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "src/flowgraph/criterion/comparison.py holds Comparison, Chosen, ComparisonError, LEAST_OPTIONS 2, LEAST_MEASURES 1 and make_comparison, which refuses a blank part (option N is empty, measure N is empty), a part of several lines, an option given twice, fewer than 2 options and no measure; src/flowgraph/criterion/parts.py holds criterion_parts, criterion_rules and criterion_compared; the Spike kind takes Comparison; tests/criterion/test_comparison.py passes"
 created = 2026-12-11 04:40:03+00:00
+started = 2026-12-11 05:10:04+00:00
+completed = 2026-12-11 05:29:27+00:00
+commit = "80299d86d19c8818f74175e4e37879adf7e264a2"
 
 [[tasks]]
 id = "T-1476"
-state = "backlog"
+state = "completed"
 title = "Hold a Spike of options in its item file -> criterion tables of options and measures, read into the view of a work item"
 description = "It changes src/flowgraph/held/criterion_file.py (made by S-0260; ComparisonFile and ChosenFile join AnyCriterionFile), src/flowgraph/held/file.py (criterion_held builds with make_comparison, decision_held reads ChosenFile, criterion_primitives writes options and measures; if it passes 250 lines, UnwritableTextError, texts_of and write_checked move to src/flowgraph/held/write.py), src/flowgraph/held/write.py (new, only if needed), src/flowgraph/held/__init__.py, src/flowgraph/work_item/views.py (options and measures after the last criterion field), src/flowgraph/work_item/projection.py (fills them through criterion_compared), src/flowgraph/work_item/file.py (ComparisonError joins the refusals that name the file), tests/held/test_comparison_file.py (new) and tests/work_item/test_detail_options.py (new). The view is in the same Task as the file form (S-0251#3). The first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/held/test_comparison_file.py tests/work_item/test_detail_options.py && uv run pytest -q -p no:cacheprovider tests/held tests/work_item tests/criterion && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "ComparisonFile (options, measures) and ChosenFile (options, measures, decision, answer), extra keys forbidden, are in AnyCriterionFile and read and written; the view of a work item holds options and measures, none for every other form; tests/held/test_comparison_file.py and tests/work_item/test_detail_options.py pass"
 created = 2026-12-11 04:40:09+00:00
+started = 2026-12-11 05:29:32+00:00
+completed = 2026-12-11 05:50:26+00:00
+commit = "b9983d0b274bf9df4d3fbb7c49a29dc5515d488c"
 
 [[tasks]]
 id = "T-1477"
-state = "backlog"
+state = "completed"
 title = "Take --option and --measure at fgraph add spike -> a Spike stated as options on measures added, a malformed one refused with exit 2"
 description = "It changes src/flowgraph/parser/add.py (a required exclusive group of --hypothesis and --option, --option and --measure appended; the help of the spike command says a question to answer, with its hypothesis or the options it compares), src/flowgraph/parser/stated.py (criterion_added builds make_comparison when --option is given; --measure with --hypothesis raises ComparisonError), src/flowgraph/parser/refusals.py (ComparisonError exits 2), tests/parser/test_add_spike_options.py (new) and tests/functional/test_spike_options_added.py (new). The tool add_spike is unchanged. The first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_spike_options_added.py tests/parser/test_add_spike_options.py && uv run pytest -q -p no:cacheprovider tests/parser && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "fgraph add spike TITLE --option A --option B --measure M adds the Spike; --option with --hypothesis exits 2 with \"argument --option: not allowed with argument --hypothesis\"; one option exits 2 with \"a comparison takes 2 options or more, not 1\"; no measure exits 2 with \"a comparison takes 1 measure or more, not 0\"; an option twice exits 2; --measure with --hypothesis exits 2; each refusal adds nothing"
 created = 2026-12-11 04:40:14+00:00
+started = 2026-12-11 05:50:30+00:00
+completed = 2026-12-11 06:03:20+00:00
+commit = "b4b2e6fcb2f0ec58d82eac0984bb8e09e0b4251f"
 
 [[tasks]]
 id = "T-1478"
-state = "backlog"
+state = "completed"
 title = "Print the options and measures of a Spike at fgraph show and fgraph brief -> option N and measure N lines, criterion options and measures in the JSON"
 description = "It changes src/flowgraph/status/show.py, src/flowgraph/status/show_document.py, src/flowgraph/brief/document.py, tests/functional/test_spike_options_shown.py (new; the Given / When / Then of S-0274) and the tests that pin the criterion keys: tests/brief/test_document.py, tests/functional/test_show_json.py, tests/status/test_criterion_unchanged.py and tests/status/test_show_document.py (9 cases failed in the sample for the two new keys). If src/flowgraph/work_item/views.py lists the criterion parts for show and brief (CRITERION_PARTS), it is named here too. B-0143#2 holds: one line per option and per measure. The first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_spike_options_shown.py && uv run pytest -q -p no:cacheprovider tests/brief tests/status tests/functional/test_show_json.py && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "fgraph show and fgraph brief of a Spike of options print one option N line per option and one measure N line per measure and no hypothesis line, and on a completed one its decision and answer first; the JSON criterion of show and brief holds options and measures as lists, null for every other form; tests/functional/test_spike_options_shown.py passes"
 created = 2026-12-11 04:40:20+00:00
+started = 2026-12-11 06:03:37+00:00
+completed = 2026-12-11 06:16:32+00:00
+commit = "3c6824861f98c58c314966803420586e28458c07"
 
 [[tasks]]
 id = "T-1479"
-state = "backlog"
+state = "completed"
 title = "Warn at the completion of a Spike of options -> fgraph land and fgraph complete print the not implemented warning of the unchecked answer and exit 0"
 description = "It changes src/flowgraph/criterion/comparison.py (the text UNCHECKED), src/flowgraph/criterion/parts.py (unchecked: an exhaustive match giving the line through not_implemented of src/flowgraph/criterion/warn.py for a Chosen, nothing otherwise), src/flowgraph/criterion/__init__.py, src/flowgraph/item/moves.py (complete_item appends the line; 241 lines in the sample) and tests/functional/test_spike_options_warn.py (new, on the fake git as tests/functional/test_mcp_land_spike.py). The first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_spike_options_warn.py && uv run pytest -q -p no:cacheprovider tests/criterion tests/item && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "fgraph complete and fgraph land of a Spike of options complete it with the word given and print \"[WARN] not implemented yet: the refusal of an answer that is none of the options of a Spike\" after their completed or landed line, exit 0; tests/functional/test_spike_options_warn.py passes"
 created = 2026-12-11 04:40:25+00:00
+started = 2026-12-11 06:16:36+00:00
+completed = 2026-12-11 06:24:05+00:00
+commit = "2c5d2f1b960fe33012195f1ddf6be3c732575de2"
 
 [[tasks]]
 id = "T-1480"
-state = "backlog"
+state = "completed"
 title = "Write the Spike of options in the docs -> docs/reference.md and docs/domain-model.md name --option, --measure, the file keys and the warning"
 description = "It changes docs/reference.md and docs/domain-model.md. Worked last. The line numbers of the draft moved with S-0257 and S-0260. The check exits 1 on main."
 check = "bash -c \"grep -qF -- '--measure' docs/reference.md && grep -qF ComparisonFile docs/domain-model.md\""
 expected_output = "docs/reference.md, in its Spike section, shows the add with options, its refusals, show text and JSON, the warning and amend --hypothesis; docs/domain-model.md names Comparison, Chosen, ComparisonFile, ChosenFile and the new modules in its criterion table, Spike file paragraph and kinds paragraph"
 created = 2026-12-11 04:40:30+00:00
+started = 2026-12-11 06:24:10+00:00
+completed = 2026-12-11 06:28:09+00:00
+commit = "1d3cb25a703525a95e42aa027f49f2730b9339a0"

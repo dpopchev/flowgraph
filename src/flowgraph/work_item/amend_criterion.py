@@ -7,6 +7,8 @@ from flowgraph.criterion import (
     STATES,
     Answer,
     Cases,
+    Chosen,
+    Comparison,
     Criterion,
     Defect,
     Failing,
@@ -56,7 +58,7 @@ PARTS: Mapping[tuple[type[Criterion], ...], tuple[str, ...]] = {
     (Scenario, Rules, Cases): ("given", "when", "then"),
     (Defect, Reproduced, Failing): ("observed", "expected", "steps", "seen_on"),
     (Failing,): ("test",),
-    (Hypothesis,): ("hypothesis",),
+    (Hypothesis, Comparison): ("hypothesis",),
 }
 
 
@@ -103,8 +105,9 @@ def amended_criterion(named: str, was: Criterion, amendment: CriterionParts) -> 
     """The criterion with the parts the amendment names rewritten.
 
     Rules and Cases keep theirs when the given or the when is rewritten, and turn back into one
-    state when the then is. Raises NoSuchPartError when it names a part of another form of criterion
-    and EmptyPartError when a part is blank.
+    state when the then is; a comparison turns into a question when the hypothesis is. Raises
+    NoSuchPartError when it names a part of another form of criterion or the criterion is
+    answered, and EmptyPartError when a part is blank.
     """
     for form, parts in PARTS.items():
         foreign = not isinstance(was, form)
@@ -146,7 +149,11 @@ def amended_criterion(named: str, was: Criterion, amendment: CriterionParts) -> 
             )
         case Hypothesis():
             return make_hypothesis(kept(amendment.hypothesis, was.question))
-        case Answer():
+        case Comparison():
+            if amendment.hypothesis is None:
+                return was
+            return make_hypothesis(amendment.hypothesis)
+        case Answer() | Chosen():
             raise NoSuchPartError(f"{named} is answered: its hypothesis is not amended")
         case _ as unreachable:
             assert_never(unreachable)

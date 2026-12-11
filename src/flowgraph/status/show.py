@@ -173,6 +173,8 @@ def show_text(detail: StoryDetail | UpkeepDetail) -> str:
             field_line(f"case {n}", f"{each.input} => {each.output}")
             for n, each in enumerate(detail.cases or [], start=1)
         ),
+        *(field_line(f"option {n}", each) for n, each in enumerate(detail.options or [], 1)),
+        *(field_line(f"measure {n}", each) for n, each in enumerate(detail.measures or [], 1)),
         f"Tasks ({len(detail.tasks)})\n",
     ]
     for task in detail.tasks:

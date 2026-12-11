@@ -3,6 +3,7 @@
 from typing import assert_never
 
 from flowgraph.criterion.cases import Cases
+from flowgraph.criterion.comparison import Chosen, Comparison
 from flowgraph.criterion.failing import Failing
 from flowgraph.criterion.model import Answer, Criterion, Defect, Hypothesis, Reproduced, Scenario
 from flowgraph.criterion.rules import Rules
@@ -21,7 +22,7 @@ def run_line(criterion: Criterion) -> str:
 
     A Scenario is run as its When and its Then, a Bug as its expected; Rules have one line per
     rule, `run: WHEN -> RULE`, and Cases one per case, `run: WHEN with INPUT -> OUTPUT`; a
-    hypothesis has none.
+    hypothesis and a comparison have none.
     """
     match criterion:
         case Scenario():
@@ -39,7 +40,7 @@ def run_line(criterion: Criterion) -> str:
             )
         case Defect() | Reproduced() | Failing():
             return f"{RUN}{_on_one_line(criterion.expected)}\n"
-        case Hypothesis() | Answer():
+        case Hypothesis() | Answer() | Comparison() | Chosen():
             return ""
         case _ as unreachable:
             assert_never(unreachable)

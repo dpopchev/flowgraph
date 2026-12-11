@@ -2,6 +2,14 @@
 
 from flowgraph.criterion.blank import EmptyPartError, said
 from flowgraph.criterion.cases import LEAST_CASES, Case, Cases, CasesError, make_cases
+from flowgraph.criterion.comparison import (
+    LEAST_MEASURES,
+    LEAST_OPTIONS,
+    Chosen,
+    Comparison,
+    ComparisonError,
+    make_comparison,
+)
 from flowgraph.criterion.evidence import (
     NO_COMMIT,
     Commit,
@@ -31,8 +39,6 @@ from flowgraph.criterion.model import (
     Reproduced,
     Scenario,
     answered_before,
-    criterion_parts,
-    criterion_rules,
     make_decision,
     make_defect,
     make_hypothesis,
@@ -40,12 +46,20 @@ from flowgraph.criterion.model import (
     make_scenario,
     settled,
 )
+from flowgraph.criterion.parts import (
+    criterion_compared,
+    criterion_parts,
+    criterion_rules,
+    unchecked,
+)
 from flowgraph.criterion.rules import LEAST_RULES, Rules, RulesError, make_rules
 from flowgraph.criterion.run import run_line
 from flowgraph.criterion.warn import not_implemented
 
 __all__ = [
     "LEAST_CASES",
+    "LEAST_MEASURES",
+    "LEAST_OPTIONS",
     "LEAST_RULES",
     "NO_COMMIT",
     "NO_REPLY",
@@ -54,9 +68,12 @@ __all__ = [
     "Case",
     "Cases",
     "CasesError",
+    "Chosen",
     "Commit",
     "CommitError",
     "CommitNeededError",
+    "Comparison",
+    "ComparisonError",
     "Criterion",
     "CriterionError",
     "Decision",
@@ -77,12 +94,14 @@ __all__ = [
     "RulesError",
     "Scenario",
     "answered_before",
+    "criterion_compared",
     "criterion_parts",
     "criterion_rules",
     "evidence_text",
     "evidence_written",
     "make_cases",
     "make_commit",
+    "make_comparison",
     "make_decision",
     "make_defect",
     "make_failing",
@@ -94,4 +113,5 @@ __all__ = [
     "run_line",
     "said",
     "settled",
+    "unchecked",
 ]

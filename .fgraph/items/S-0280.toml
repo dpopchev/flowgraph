@@ -163,6 +163,16 @@ since = 2026-12-11 15:37:24+00:00
 reason = "complete refused: its check exits 0 before its first work commit c8dabbac2, since the red run takes the test files from the commit and T-1555 changes a test file alone. fgraph names the fix: remove T-1555 and add it again with --guard (its work is committed at c8dabbac2; its check exits 0 there)."
 waiting_on = "coordinator"
 
+[[tasks]]
+id = "T-1556"
+state = "backlog"
+title = "Write a token file in the push tests that predate tracker.token-file -> tests/tracker/test_push_names.py, test_push_partial.py and test_push_again.py pass again"
+description = "It changes tests/tracker/test_push_names.py, tests/tracker/test_push_partial.py and tests/tracker/test_push_again.py alone, one line each. Worked right after T-1552, whose commit leaves their 10 tests failing, since they write no tracker.token-file and the push now refuses with exit 2 naming it. A guard: its commit changes tests alone. Found by lane opus-s0280: the brief of T-1552 did not name the three files."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_names.py tests/tracker/test_push_partial.py tests/tracker/test_push_again.py"
+guard = true
+expected_output = "tests/tracker/test_push_names.py, tests/tracker/test_push_partial.py and tests/tracker/test_push_again.py each write MAPPING with token_line(made.checkout) of tests/tracker/pushed.py, so their 10 tests pass once T-1552 refuses a push with no tracker.token-file"
+created = 2026-12-11 16:01:16+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "S-0280 is fgraph tracker push, worked as ten Tasks from the draft of opus-s0280 on 8c454f885: the push over an injected port against a fake, a refactoring of src/flowgraph/work_item/model.py for room, external_name kept in the files of a work item and of a Feature (fgraph show prints it on its own line, external name AB#7), the names written in one commit, a second run sending nothing, a push that fails midway keeping and committing the names it got so no counterpart is made twice, the keys tracker.organization and tracker.project, the key tracker.token-file (held from config_set of fgraph mcp; the token read from that file alone), and the Azure DevOps adapter over urllib, REST api 7.1. A push creates a counterpart only for an item with no external name (bringing one in step is S-0281's); an unset organization, project, area or iteration refuses the push with exit 2 naming its key; an unset tag sends none; area and iteration paths take the backslash form of Azure DevOps. The terms token and organization are added; the project of Azure DevOps takes no term. Not taken: a token from an environment variable, a refusal of a token file inside the repository. Decided by the developer on 2026-12-11 (go)."

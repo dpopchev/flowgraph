@@ -101,6 +101,27 @@ def read_record(command: str | None, located: Path, open_git: OpenGit) -> Path:
     return record_of_main(located, open_git) or located
 
 
+def _inside(record: Path, open_git: OpenGit) -> Path | None:
+    """The path of the record inside its work tree; None where the record reads itself."""
+    work_tree = kept_in(record, open_git)
+    if work_tree is None or scope_of(work_tree.current_branch()) is not None:
+        return None
+    return record.resolve().relative_to(work_tree.path.resolve())
+
+
+def written_in(record: Path, open_git: OpenGit, item_id: WorkItemId) -> Path | None:
+    """The record of the worktree the Tasks of a started work item are written in.
+
+    It is the directory at the place the record has in its own work tree, inside the worktree of
+    the branch `wi/<id>-*` of the work item. None for a work item without such a worktree,
+    outside a git work tree, for a record git ignores, and in a work tree on the branch of a
+    work item, which reads its own record.
+    """
+    inside = _inside(record, open_git)
+    worktree = None if inside is None else worktree_of_item(record, open_git, item_id)
+    return None if inside is None or worktree is None else worktree / inside
+
+
 def across_worktrees(store: Store, record: Path, open_git: OpenGit, open_store: OpenStore) -> Store:
     """The store whose Task ids are those of the record of every worktree of the repository.
 
@@ -132,11 +153,7 @@ def across_worktrees(store: Store, record: Path, open_git: OpenGit, open_store: 
         return [*store.find_task_ids(), *elsewhere]
 
     def inside_work_tree() -> Path | None:
-        """The path of the record inside its work tree; None where the record reads itself."""
-        work_tree = kept_in(record, open_git)
-        if work_tree is None or scope_of(work_tree.current_branch()) is not None:
-            return None
-        return record.resolve().relative_to(work_tree.path.resolve())
+        return _inside(record, open_git)
 
     def where_written(row: WorkItemRow, kind: Kind, inside: Path) -> WorkItemRow:
         worktree = worktree_of_item(record, open_git, parse_work_item_id(kind, row.id))
@@ -166,12 +183,11 @@ def across_worktrees(store: Store, record: Path, open_git: OpenGit, open_store: 
             return detail
 
     def load_written(item_id: WorkItemId) -> WorkItemState:
-        inside = inside_work_tree()
-        worktree = None if inside is None else worktree_of_item(record, open_git, item_id)
-        if inside is None or worktree is None:
+        held = written_in(record, open_git, item_id)
+        if held is None:
             return store.load_work_item(item_id)
         try:
-            return open_store(worktree / inside).load_work_item(item_id)
+            return open_store(held).load_work_item(item_id)
         except WorkItemNotFoundError:
             return store.load_work_item(item_id)
 

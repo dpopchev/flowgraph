@@ -21,30 +21,39 @@ seen_on = "fgraph 0.55.0 (main at 3894559c2)"
 
 [[tasks]]
 id = "T-1587"
-state = "backlog"
+state = "completed"
 title = "Write the external name of a started work item in the file its worktree holds, one commit of its branch -> a push of a record with a started Story exits 0, fgraph show prints the name, and a second push creates nothing"
 description = "It changes src/flowgraph/development/worktrees.py (written_in(record, open_git, item_id): the record of the worktree a started work item's Tasks are written in, None otherwise), src/flowgraph/tracker/__init__.py (push_written takes elsewhere, a mapping of item id to Store; _keep_name saves there), src/flowgraph/tracker/said.py (push_said opens the store of each unnamed started work item with a worktree, commits each in its worktree after the push, then main), tests/tracker/started.py (new helper), tests/tracker/test_push_started.py (new), docs/reference.md (the push section) and docs/domain-model.md (a bullet beside the S-0138 block and unblock one). From the draft of opus-b0162 at e5211780f: reproduced on the fake (exit 2 \"S-0001 is started: its Tasks are written in its worktree\", four counterparts after two pushes); the check exited 4 on main; 6 of its tests fail at the parent; sample full suite 9245 passed."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_started.py"
 expected_output = "on the fake git and tracker with F-0001 and S-0001 started, fgraph tracker push on main exits 0; fgraph show S-0001 prints \"  external name AB#2\" on main and in the worktree; the head of wi/S-0001-first holds external_name in .fgraph/items/S-0001.toml with nothing left uncommitted there; a second push creates no counterpart and moves neither main nor the branch; a block in the worktree after the push steps AB#2 as blocked; after the landing main's file holds the name"
 created = 2026-12-11 20:20:36+00:00
+started = 2026-12-11 20:22:53+00:00
+completed = 2026-12-11 20:26:01+00:00
+commit = "8f087f4dd7954f98014fe6cc7dde0a683e9a568d"
 
 [[tasks]]
 id = "T-1588"
-state = "backlog"
+state = "completed"
 title = "Refuse fgraph tracker push off main before the tracker is opened -> run in the worktree of a work item it exits 2 naming main, creates no counterpart and makes no commit"
 description = "It changes src/flowgraph/tracker/said.py (check_on_main as the first line of push_said, as fgraph release does), tests/tracker/test_push_off_main.py (new, importing tests/tracker/started.py) and docs/reference.md (the refusal in the push section). Found by opus-b0162 on the fake at e5211780f: a push in a worktree created a counterpart, then refused with \"F-0001 is not written here\", and each later push created it again. The check exited 4 on main; 3 of its 5 tests fail at the parent."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_off_main.py"
 expected_output = "a push run in the worktree of S-0001 exits 2 with \"fgraph tracker push runs on main, in CHECKOUT: WORKTREE is on wi/S-0001-first\", opens no tracker, creates nothing and moves no head"
 created = 2026-12-11 20:20:39+00:00
+started = 2026-12-11 20:26:04+00:00
+completed = 2026-12-11 20:27:08+00:00
+commit = "f0a1a1a6d782ff3171f6a1b2565ff4380dc4b3fa"
 
 [[tasks]]
 id = "T-1589"
-state = "backlog"
+state = "completed"
 title = "Read the external name a landing through a pull request links where the Tasks of its work item are written -> a Story pushed after its start opens its pull request"
 description = "It changes src/flowgraph/command/land_pull.py (tracked() loads the item with landing.store.load_written or landing.store.load_work_item), tests/tracker/test_land_pull_named.py (new) and docs/domain-model.md (the line on the external name the first run reads). The check exited 4 on main; its one test fails at the parent; sample of all three Tasks, full suite 9252 passed."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_land_pull_named.py"
 expected_output = "with merge pull-request and approver developer, fgraph start S-0001, then fgraph tracker push, the work, then fgraph land S-0001 exits 0 and prints the OPENED lines of tests/functional/test_land_tracker_open.py, not \"it has no counterpart in the tracker\""
 created = 2026-12-11 20:20:42+00:00
+started = 2026-12-11 20:27:11+00:00
+completed = 2026-12-11 20:31:37+00:00
+commit = "b9c8bcc18b2c1419eb51cd876b09ae3fac586143"
 
 [[knowledge]]
 kind = "finding"

@@ -3212,6 +3212,12 @@ and its merge tool.
   cannot be removed: S-0001 is blocked`. Its own remove is no longer refused: it is removed on main as
   a started one is (S-0148, below). `fgraph block` still takes a Task and a
   Feature, as before.
+- The external name of a started or blocked work item whose Tasks are written
+  in its worktree is written by `fgraph tracker push` in the file that
+  worktree holds, one commit of its branch (B-0162): the store of main reads
+  it there, as it reads the row and the detail of the work item, and the
+  landing brings it to the file of `main`. Its file on `main` is not written,
+  so the push is never refused after its counterparts are created.
 - A completed item is kept as `state = "completed"` with its `started` and
   `completed` times and its `commit` sha. A started Story's file may hold
   completed and removed Tasks; a completed Story's file holds only completed
@@ -4560,7 +4566,9 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   refused by git's own words with `-- <branch> is not pushed, <id> is not
   landed`. With the tracker named and `fgraph land` given its port
   (`src/flowgraph/command/land_pull.py`), the first run reads the external
-  name of the work item, refused with `fgraph tracker push` named when it has
+  name of the work item where its Tasks are written, the file its worktree
+  holds when it has one, so a work item pushed after its start is linked
+  (B-0162), refused with `fgraph tracker push` named when it has
   none, opens the tracker, reads the repository from the url of the remote
   `main` tracks (`src/flowgraph/tracker/repository.py`), then pushes the branch
   and opens one pull request through `Port.open_pull_request`, linked to the

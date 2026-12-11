@@ -8,6 +8,7 @@ from enum import Enum
 
 from pydantic import ValidationError
 
+from flowgraph.record.config_file import TrackerName
 from flowgraph.record.layers import Approver, Driver, Merge, Mode, TagAt
 from flowgraph.record.listing import TAKES
 from flowgraph.record.time_zone import TAKES as TIME_TAKES
@@ -22,6 +23,8 @@ _COMMAND = "a command line"
 def _one_of(words: type[Enum]) -> str:
     """What a key of words takes: each word of the enum, the last after an `or`."""
     named = [str(word.value) for word in words]
+    if len(named) == 1:
+        return named[0]
     return f"{', '.join(named[:-1])} or {named[-1]}"
 
 
@@ -42,6 +45,7 @@ _WORDS = {
     "development.mode": _one_of(Mode),
     "delivery.tag": _one_of(TagAt),
     "development.approver": _one_of(Approver),
+    "tracker.name": _one_of(TrackerName),
 }
 
 # What the archive board takes, whether its value is no text or a blank one.

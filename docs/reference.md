@@ -2008,6 +2008,7 @@ fgraph config show
 # status.removed = 5
 # watch.buckets = "backlog, in-progress, completed, removed"
 # time.zone = none
+# tracker.name = none
 ```
 
 `none` is how a key that holds no value is listed: `parallel` without a
@@ -2037,6 +2038,23 @@ bucket whatever it says.
 IANA name as `Europe/Sofia`; left out it is none, and every time is in UTC.
 `fgraph config set time.zone Europe/Sofia` sets it, and a name that is no zone
 exits 2 naming `time.zone`. Times stay stored in UTC.
+
+`tracker.name` names the tracker the record mirrors its items in, `azure-devops`
+alone; left out it is none, and no tracker is set. `fgraph tracker plan` prints,
+one line per Feature and work item, its id and what its counterpart in the tracker
+would take, and makes no call to the tracker and reads no token. With no tracker
+set it exits 2 naming `tracker.name`, and prints no line:
+
+```sh
+fgraph tracker plan
+# fgraph: error: no tracker is set: set tracker.name with fgraph config set
+fgraph config set tracker.name azure-devops
+fgraph tracker plan
+# F-0001
+# S-0001
+```
+
+The Features come first, then the work items by id.
 
 `development.mode` is where a work item is developed: `branch`, the default, or
 `trunk`, for a repository whose work tree is the live artifact. On the trunk a
@@ -2093,6 +2111,7 @@ fgraph config show
 # status.removed = 5
 # watch.buckets = "backlog, in-progress, completed, removed"
 # time.zone = none
+# tracker.name = none
 ```
 
 VALUE is a text, read by what its key takes and never guessed from the text,
@@ -2125,6 +2144,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `status.removed`       | a whole number of 1 or more, or `all`                      | `fgraph config set status.removed 5`              |
 | `watch.buckets`        | the buckets to show, separated by commas                   | `fgraph config set watch.buckets "backlog, in-progress"` |
 | `time.zone`            | an IANA time zone name, as `Europe/Sofia`                  | `fgraph config set time.zone Europe/Sofia`        |
+| `tracker.name`         | `azure-devops`                                             | `fgraph config set tracker.name azure-devops`     |
 
 The whole file is read back as a configuration before it replaces the one in
 the record. A key the configuration does not have, a value the key does not

@@ -4,6 +4,8 @@ Strict, so no value is read as another type; `flowgraph.record.config` builds th
 of it.
 """
 
+from enum import StrEnum
+
 from pydantic import BaseModel, ConfigDict, Field
 
 from flowgraph.record.archive import ArchiveTable
@@ -65,6 +67,19 @@ class _DeliveryTable(_Table):
     install: str | None = Field(default=None, pattern=r"\S")
 
 
+class TrackerName(StrEnum):
+    """The trackers a record may name: each is its word in the file."""
+
+    AZURE_DEVOPS = "azure-devops"
+
+
+class _TrackerTable(_Table):
+    """What `[tracker]` holds; a key left out is none, which is no tracker set."""
+
+    # Not strict, so that the word of the file is read as the tracker it names.
+    name: TrackerName | None = Field(default=None, strict=False)
+
+
 class ConfigFile(_Table):
     """What the file holds: a table per layer; a table left out holds its defaults."""
 
@@ -76,3 +91,4 @@ class ConfigFile(_Table):
     status: StatusTable = StatusTable()
     watch: WatchTable = WatchTable()
     time: TimeTable = TimeTable()
+    tracker: _TrackerTable = _TrackerTable()

@@ -36,6 +36,9 @@ DEVELOPMENT_SHARED_PATHS = "development.shared_paths"
 # The key of the command a completion runs on the files of its Task, as a refusal names it.
 DEVELOPMENT_LINT = "development.lint"
 
+# The key that names the tracker the record mirrors its items in, as a refusal names it.
+TRACKER_NAME = "tracker.name"
+
 # The key that turns the commits of the record off, as a refusal names it.
 GIT_COMMIT = "git.commit"
 

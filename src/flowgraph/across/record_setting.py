@@ -35,6 +35,7 @@ from flowgraph.record.config import (
     DEVELOPMENT_SHARED_PATHS,
     DEVELOPMENT_TEST_PATHS,
     GIT_COMMIT,
+    TRACKER_NAME,
     Config,
     ConfigError,
     LoadSettings,
@@ -124,6 +125,11 @@ KEYS = (
     Key(STATUS_REMOVED, Takes.COUNT, lambda config: listed_text(config.status.removed)),
     Key(WATCH_BUCKETS, Takes.TEXT, lambda config: buckets_text(config.watch)),
     Key(TIME_ZONE, Takes.TEXT, lambda config: config.time.name),
+    Key(
+        TRACKER_NAME,
+        Takes.TEXT,
+        lambda config: None if config.tracker.name is None else config.tracker.name.value,
+    ),
 )
 
 

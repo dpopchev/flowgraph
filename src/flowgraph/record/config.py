@@ -30,7 +30,9 @@ alone too) or never, `none`, the default. `[archive] board` is the path of the `
 board 1 the record points at, with no default, so left out the record points at none. `[limits]
 started` and `agent` limit the work items started and the work items an agent holds. Each layer
 is a value (`flowgraph.record.layers`). `[status]` sets how many lines each bucket lists and
-`[watch] buckets` the buckets a frame of watch shows (`flowgraph.record.listing`). What a file
+`[watch] buckets` the buckets a frame of watch shows (`flowgraph.record.listing`).
+`[tracker] name` names the tracker the record mirrors its items in, `azure-devops`, with no
+default: left out no tracker is set, and `fgraph tracker plan` says so. What a file
 refused says is `flowgraph.record.config_refusal`, and the tables of the file are
 `flowgraph.record.config_file`.
 """
@@ -44,7 +46,7 @@ from pydantic import ValidationError
 
 import flowgraph.record.config_key as config_key
 from flowgraph.record.archive import Archive, make_archive
-from flowgraph.record.config_file import ConfigFile
+from flowgraph.record.config_file import ConfigFile, TrackerName
 from flowgraph.record.config_refusal import refusal
 from flowgraph.record.config_text import settings_text
 from flowgraph.record.layers import (
@@ -89,9 +91,17 @@ DEVELOPMENT_PARALLEL = config_key.DEVELOPMENT_PARALLEL
 DEVELOPMENT_SHARED_PATHS = config_key.DEVELOPMENT_SHARED_PATHS
 DEVELOPMENT_TEST_PATHS = config_key.DEVELOPMENT_TEST_PATHS
 GIT_COMMIT = config_key.GIT_COMMIT
+TRACKER_NAME = config_key.TRACKER_NAME
 
 # The file of the configuration inside a record.
 CONFIG = "config.toml"
+
+
+@dataclass(frozen=True)
+class Tracker:
+    """The tracker table of the configuration: the tracker the record names, none when unset."""
+
+    name: TrackerName | None
 
 
 @dataclass(frozen=True)
@@ -106,6 +116,7 @@ class Config:
     status: StatusLists
     watch: WatchShows
     time: TimeZone
+    tracker: Tracker
 
 
 # The configuration of the record in that directory; the defaults when it holds no config.toml.
@@ -188,6 +199,7 @@ def make_config(text: str) -> Config:
         status=make_status_lists(held.status),
         watch=make_watch_shows(held.watch),
         time=make_time_zone(held.time),
+        tracker=Tracker(name=held.tracker.name),
     )
 
 

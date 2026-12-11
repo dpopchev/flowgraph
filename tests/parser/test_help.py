@@ -139,6 +139,7 @@ def test_every_command_kind_under_add_and_action_under_config_has_its_help() -> 
             ("sync",),
             ("terms",),
             ("tracker",),
+            ("tracker", "drift"),
             ("tracker", "plan"),
             ("tracker", "push"),
             ("unblock",),

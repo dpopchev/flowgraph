@@ -58,7 +58,7 @@ from flowgraph.status.terminal import Width
 from flowgraph.status.top import top_to_start
 from flowgraph.store.store import Store
 from flowgraph.tracker.port import OpenTracker
-from flowgraph.tracker.said import before_move, followed, push_said
+from flowgraph.tracker.said import before_move, drift_said, followed, push_said
 from flowgraph.work_item import Complexity, make_complexity
 
 
@@ -238,6 +238,8 @@ def command_said(
             return sync_branch(record, open_git, config)
         case "tracker" if args.action == "push":
             return push_said(store, config, open_tracker, record, open_git)
+        case "tracker" if args.action == "drift":
+            return drift_said(store, config, open_tracker, record, open_git)
         case "status":
             limit = start_limit_of(config)
             tops = tops_asked(tops_of(config.status), every=args.all, backlog=args.backlog)

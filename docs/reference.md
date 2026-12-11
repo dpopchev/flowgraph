@@ -2196,6 +2196,30 @@ fgraph start S-0002
 
 A record with no `tracker.name` makes no call.
 
+`fgraph tracker drift` prints what was changed in the tracker since the record
+last wrote it, one tab-separated line per drift: the id of the item, its
+external name, the field (`title`, `description` or `state`), its value in the
+record, its value in the tracker, who changed it there and when, the time in
+the zone of `time.zone`. A counterpart under `tracker.area` that no item names
+is listed as `NAME`, a tab, `new`, a tab and its title:
+
+```sh
+fgraph tracker drift
+# S-0002	AB#2	title	Export CSV	Export the CSV	Ada	2026-12-11 12:00
+# F-0001	AB#1	state	Doing	To Do	Ada	2026-12-11 12:05
+# AB#9	new	Made by hand
+```
+
+A value of the tracker is a drift only when it differs from what the record
+implies now and from what `fgraph tracker push` last wrote of it
+(`.fgraph/tracker-last.toml`), so a move of the record not yet pushed is none;
+a description is compared as plain text, its tags stripped, and tags are never
+a drift. With nothing changed it prints `the record and the tracker are in step`
+and exits 0. It writes nothing, in the record or in the tracker, takes no lock
+and makes no commit; it runs on `main` alone, as the push does, and exits 2
+naming the key or the failure when a key it needs is unset, the token is
+refused or the tracker is not reached.
+
 It refuses as the plan refuses, before any call to the tracker: a kind with no
 type or a bucket with no state exits 2 naming its key, and nothing is sent;
 then so does the first of `tracker.organization`, `tracker.project`,

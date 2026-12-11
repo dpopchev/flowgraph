@@ -3224,6 +3224,11 @@ and its merge tool.
   push commit beside the files of the items that were named. It is no key of an
   item file, so no view of a work item changes; a counterpart created before
   the file has no title kept and is compared with the title of the record.
+- A drift is a change made in the tracker since the record last wrote a
+  counterpart: a title, a description or a state of it that differs both from
+  what its item implies now and from what `.fgraph/tracker-last.toml` holds
+  (S-0284#1). `fgraph tracker drift` lists each one, and each counterpart under
+  the area that no item names as new, and writes nothing.
 - A completed item is kept as `state = "completed"` with its `started` and
   `completed` times and its `commit` sha. A started Story's file may hold
   completed and removed Tasks; a completed Story's file holds only completed

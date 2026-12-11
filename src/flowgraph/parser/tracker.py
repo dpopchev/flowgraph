@@ -1,4 +1,4 @@
-"""The parser of tracker: the actions that plan the record in its tracker and push it there."""
+"""The parser of tracker: the actions that plan the record, push it and tell its drift."""
 
 import argparse
 
@@ -26,4 +26,11 @@ def tracker_command(
         "first, and bring each counterpart in step with its item; print one line per "
         "counterpart created: its id, then its external name",
     )
-    return tracker, {"plan": plan, "push": push}
+    drift = new_command(
+        actions,
+        "drift",
+        "print one line per change made in the tracker since the last push: the item, its "
+        "external name, the field, its value in the record and in the tracker, who changed it "
+        "and when, and each counterpart no item names as new; nothing is written",
+    )
+    return tracker, {"plan": plan, "push": push, "drift": drift}

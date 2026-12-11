@@ -170,7 +170,8 @@ of the check, and an amend keeps it. `fgraph show` lists `guard yes` under a gua
 the JSON of the brief give `guard`. A Task in Backlog is made a guard with
 `fgraph amend T-nnnn --guard` (B-0156), or with the tool amend of fgraph mcp
 given `guard` true (S-0288); its check is needed, and an amend keeps the kind of
-the check it holds.
+the check it holds. There is no way yet to make a guard a plain Task again:
+the Task is removed and added anew.
 
 A Story, a Bug, an Upkeep and a Spike carry a complexity: `low`, `medium` or
 `high`, none when it is left out, the reading of S-0112. It is set by `fgraph

@@ -150,3 +150,13 @@ mark = "open"
 about = [
     "tracker",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The plain text fgraph tracker pull takes from an HTML description loses structure: div and br become line breaks and &amp; is unescaped, but list items are joined on one line with no break at li, ul or before p, and a link keeps its text and loses its url. Seen by runner opus-s0285 on 2026-12-12 against Azure DevOps (AB#3923). Not filed as a work item: whether a description is kept as plain text or as Markdown is a choice for the developer at the close of F-0052."
+noted = 2026-12-11 22:36:43+00:00
+mark = "open"
+about = [
+    "tracker",
+    "drift",
+]

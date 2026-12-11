@@ -22,6 +22,11 @@ depends_on = [
     "U-0098",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0258 through fgraph mcp served from main at 05340fae over stdio JSON-RPC in a throwaway record: add_story with given G, when W, rule [\"R1\",\"R2\"] answered \"added S-0001\" and the about-no-term warning, as the CLI; add_upkeep with case [\"a=>b\",\"c=>d\"] answered \"added U-0001\"; amend of S-0002 (added with then T) with rule [\"X\",\"Y\"] answered \"amended S-0002\"; none isError. Tool show: S-0001 criterion.rules [\"R1\",\"R2\"]; U-0001 criterion.cases [{\"input\":\"a\",\"output\":\"b\"},{\"input\":\"c\",\"output\":\"d\"}]; S-0002 criterion.rules [\"X\",\"Y\"]; the CLI fgraph show printed the same rules and cases as text. Class CONFIRMS."
+on = 2026-12-11 06:28:00+00:00
+
 [criterion]
 given = "A record served by fgraph mcp, where the tools add_story, add_upkeep and amend take then alone for the Then"
 when = "The tool add_story is called with given, when and a list of rules, the tool add_upkeep with given, when and a list of cases, and the tool amend with a list of rules on a Story in Backlog, then the tool show on each"

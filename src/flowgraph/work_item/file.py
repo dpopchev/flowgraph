@@ -24,6 +24,7 @@ from flowgraph.criterion import (
     RulesError,
 )
 from flowgraph.held import NoOffsetError, task_row, write_checked
+from flowgraph.held.criterion_file import AnswerFile, ChosenFile
 from flowgraph.held.file_refusal import file_refusal
 from flowgraph.parent import FeatureIdError, RealizesError
 from flowgraph.record import ITEMS
@@ -97,6 +98,15 @@ def read_named(path: Path, kind: Kind, parse: Parse = tomllib.loads) -> HeldItem
     if held.id != path.stem:
         raise WorkItemFileError(
             f"{path} holds no {kind.noun}: its id is {held.id}, not {path.stem}"
+        )
+    if (
+        isinstance(held, CompletedItemFile)
+        and held.verified is not None
+        and isinstance(held.criterion, AnswerFile | ChosenFile)
+    ):
+        raise WorkItemFileError(
+            f"{path} holds no {kind.noun}: "
+            "a Spike holds no answer of a closing: fgraph verify takes none"
         )
     return held
 

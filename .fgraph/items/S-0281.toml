@@ -76,12 +76,13 @@ commit = "6fa53531f2a892457622202b0e895cad9aea3399"
 
 [[tasks]]
 id = "T-1564"
-state = "backlog"
+state = "started"
 title = "Bring the counterparts of the named items in step in fgraph tracker push -> a push after a move sends the state, and a second push sends no write"
 description = "It changes src/flowgraph/tracker/__init__.py, src/flowgraph/tracker/said.py, src/flowgraph/parser/tracker.py (the push help text, where it says creates alone), docs/reference.md (the push section: a push brings an existing counterpart in step), README.md (the tracker push row), tests/tracker/test_push_step.py (new) and tests/tracker/test_push_again.py (an assertion that the fake records no write). From the draft of sonnet-s0281: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_push_step.py tests/tracker/test_push_again.py"
 expected_output = "after the creates, push_written steps every named item through port.step; the output and the commit are unchanged (a second run prints nothing, exits 0, commits nothing and the fake records no write); a TrackerError of a step ends the push with exit 2 as a create does, the names got kept"
 created = 2026-12-11 17:27:33+00:00
+started = 2026-12-11 17:31:36+00:00
 
 [[tasks]]
 id = "T-1565"

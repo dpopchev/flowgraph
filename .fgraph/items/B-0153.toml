@@ -19,9 +19,12 @@ seen_on = "fgraph 0.51.0"
 
 [[tasks]]
 id = "T-1515"
-state = "backlog"
+state = "completed"
 title = "Rewrite the help line of --answer in fgraph land and fgraph complete -> it says the yes or no of a hypothesis, or one of its options"
 description = "It changes src/flowgraph/parser/item_commands.py (line 27, the help of --answer in _add_decision, shared by complete and land: \"the yes or no of the hypothesis, of a Spike\" becomes \"the yes or no of a hypothesis, or one of its options\"; 247 lines) and tests/parser/test_answer_help.py (new: the help of land and of complete through build_command_line, the new line in each and the old one gone). No doc shows the line; no file of src/flowgraph/mcp is changed. From the draft of haiku-b0153 at c1fbaa0d0: the help check exited 1 on main and 0 after, the suite passed (8881). The first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/parser/test_answer_help.py && for c in land complete; do uv run fgraph $c --help | tr -s \"[:space:]\" \" \" | grep -qF -- \"--answer WORD the yes or no of a hypothesis, or one of its options\" || exit 1; done && uv run ruff check src tests && uv run ruff format --check src tests && make lines'"
 expected_output = "fgraph land --help and fgraph complete --help each print \"--answer WORD    the yes or no of a hypothesis, or one of its options\" and exit 0; no line of either says the yes or no of the hypothesis alone; tests/parser/test_answer_help.py holds both"
 created = 2026-12-11 11:35:09+00:00
+started = 2026-12-11 11:36:23+00:00
+completed = 2026-12-11 11:44:59+00:00
+commit = "456634e635b627859adc2ec48817b4553cb6b23d"

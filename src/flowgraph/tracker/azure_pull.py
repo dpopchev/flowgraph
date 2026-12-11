@@ -72,6 +72,17 @@ def _id_of(request: AzureRequest, held: Mapping[str, object]) -> int:
     return pull_request_id
 
 
+def _active(request: AzureRequest, repository: Repository, held: Mapping[str, object]) -> Active:
+    """The pull request held as active, with its number and its last source commit; raises
+    TrackerError naming the call when the answer has no lastMergeSourceCommit."""
+    number_of = _id_of(request, held)
+    source = held.get("lastMergeSourceCommit")
+    commit = source.get("commitId") if isinstance(source, dict) else None
+    if not isinstance(commit, str):
+        raise TrackerError(f"{request.method} {request.url} answered no lastMergeSourceCommit")
+    return Active(pull_request_url(repository, number_of), number_of, commit)
+
+
 def _state_of(
     request: AzureRequest, repository: Repository, held: Mapping[str, object]
 ) -> PullRequest:
@@ -80,7 +91,7 @@ def _state_of(
     url = pull_request_url(repository, _id_of(request, held))
     status = held.get("status")
     if status == "active":
-        return Active(url)
+        return _active(request, repository, held)
     if status == "abandoned":
         return Abandoned(url)
     merge = held.get("lastMergeCommit")
@@ -100,7 +111,7 @@ def opened_by(send: Send) -> OpenPullRequest:
     def open_pull_request(asked: PullRequestAsked) -> Active:
         request = open_request(asked)
         held = read(request, send(request))
-        return Active(pull_request_url(asked.repository, _id_of(request, held)))
+        return _active(request, asked.repository, held)
 
     return open_pull_request
 

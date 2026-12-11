@@ -3277,6 +3277,21 @@ of the developer: the landing is not held and takes no `--approved`, since it
 opens the pull request and completes the work item only once it is merged.
 Every other combination under `approver = "developer"` is held as above.
 
+Under `approver = "agent"` with the tracker named, one `fgraph land` opens the
+pull request, approves it as the owner of the token, completes it, reads it
+again as merged and completes the work item at its merge commit, with no hand
+step:
+
+```sh
+fgraph land S-0001
+# pushed wi/S-0001-raise-the-stories-fgraph to origin
+# opened its pull request: https://dev.azure.com/org/Proj/_git/project/pullrequest/1
+# approved its pull request
+# completed its pull request
+# landed S-0001 at 5d1c0b2
+# run: a Story is added -> fgraph status lists it under Backlog
+```
+
 Every other rule of a landing holds for each way: what it refuses, that
 nothing is merged then, and the commit of the record after it.
 

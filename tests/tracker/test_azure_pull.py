@@ -35,6 +35,9 @@ FOUND = (
 WEB = "https://dev.azure.com/org/My%20Proj/_git/repo/pullrequest"
 
 
+ACTIVE5 = {"pullRequestId": 5, "lastMergeSourceCommit": {"commitId": "ab12"}}
+
+
 def json_answer(value: object, status: int = 200) -> Answer:
     """The answer of Azure DevOps holding the value as JSON."""
     return Answer(status, json.dumps(value).encode())
@@ -72,7 +75,7 @@ def found(answer: Answer) -> object:
 class TestTheOpenOfAPullRequest:
     @pytest.fixture
     def sent(self) -> AzureRequest:
-        return opened(json_answer({"pullRequestId": 5}))[1].sent[0]
+        return opened(json_answer(ACTIVE5))[1].sent[0]
 
     def test_it_is_a_post_to_the_pull_requests_of_the_repository(self, sent: AzureRequest) -> None:
         assert (sent.method, sent.url) == ("POST", f"{API}?api-version=7.1")
@@ -91,7 +94,7 @@ class TestTheOpenOfAPullRequest:
 
 
 def test_an_open_answers_the_pull_request_active_at_its_url() -> None:
-    assert opened(json_answer({"pullRequestId": 5}))[0] == Active(f"{WEB}/5")
+    assert opened(json_answer(ACTIVE5))[0] == Active(f"{WEB}/5", 5, "ab12")
 
 
 def test_an_open_answered_with_no_id_raises() -> None:
@@ -110,8 +113,9 @@ def test_a_find_of_none_answers_none() -> None:
 
 
 def test_a_find_takes_the_highest_id_as_the_latest() -> None:
-    pulls = ({"pullRequestId": 3, "status": "active"}, {"pullRequestId": 1, "status": "abandoned"})
-    assert found(listed(*pulls)) == Active(f"{WEB}/3")
+    active = {**ACTIVE5, "pullRequestId": 3, "status": "active"}
+    pulls = (active, {"pullRequestId": 1, "status": "abandoned"})
+    assert found(listed(*pulls)) == Active(f"{WEB}/3", 3, "ab12")
 
 
 def test_a_find_of_a_completed_one_answers_its_merge_commit() -> None:
@@ -155,3 +159,8 @@ def test_open_azure_gives_the_open_and_the_find_of_a_pull_request() -> None:
     port = open_azure(ACCESS)
     names = (port.open_pull_request.__name__, port.find_pull_request.__name__)
     assert names == ("open_pull_request", "find_pull_request")
+
+
+def test_an_active_pull_request_with_no_source_commit_raises() -> None:
+    with pytest.raises(TrackerError):
+        found(listed({"pullRequestId": 3, "status": "active"}))

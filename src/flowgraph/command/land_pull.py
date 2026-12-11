@@ -20,6 +20,7 @@ from flowgraph.development.commit import WorkTree
 from flowgraph.development.git_command import GitError
 from flowgraph.development.way import LandError
 from flowgraph.record import Config, Merge
+from flowgraph.record.layers import Approver
 from flowgraph.record.tracker import Tracker
 from flowgraph.tracker.port import (
     Abandoned,
@@ -56,6 +57,8 @@ class Tracked:
     repository: Repository
     title: str
     linked: ExternalName
+    approves: bool = False
+    """Whether the landing approves and completes its pull request, under approver agent."""
 
 
 def _linked(text: str, name: str | None) -> ExternalName:
@@ -89,7 +92,8 @@ def tracked(
     linked = _linked(text, item.external_name)
     port = open_tracker(tracker_access(tracker, read_token))
     repository = repository_of(landing.work_tree.landing.remote_url(MAIN))
-    return Tracked(tracker, port, repository, f"{text} {item.title}", linked)
+    approves = config.development.approver is Approver.AGENT
+    return Tracked(tracker, port, repository, f"{text} {item.title}", linked, approves)
 
 
 def _called[T](tracked: Tracked, call: Callable[[], T]) -> T:
@@ -116,7 +120,7 @@ def waiting(text: str, pull: PullRequest | None) -> str | None:
     Raises LandError naming a pull request abandoned, which is reactivated, never replaced.
     """
     match pull:
-        case Active(url):
+        case Active(url, _, _):
             return f"its pull request {url} is open: {text} waits for its merge\n"
         case Abandoned(url):
             raise LandError(
@@ -161,18 +165,39 @@ def _published(text: str, branch: str, landing: Landing) -> str:
         raise GitError(f"{error} -- {branch} is not pushed, {text} is not landed") from error
 
 
-def requested(text: str, branch: str, landing: Landing, tracked: Tracked | None) -> str:
-    """Publish the branch of a landing through a pull request while main lacks it; its lines.
+def requested(
+    text: str, branch: str, landing: Landing, tracked: Tracked | None
+) -> tuple[str, PullRequest | None]:
+    """Publish the branch of a landing through a pull request while main lacks it; its lines and
+    the pull request as the tracker holds it once they are said, none without a tracker.
 
     In the tracker, its pull request is opened from the branch to main once it is published;
-    without one, the command that opens it is named, as delivery.requested does. Raises GitError
-    as _published, and TrackerError when the tracker refuses the open, its token refused naming
-    its key.
+    under approver agent it is then approved and completed, and read again. Without a tracker,
+    the command that opens it is named, as delivery.requested does. Raises GitError as
+    _published, and TrackerError when the tracker refuses a call, its token refused naming its
+    key.
     """
     if tracked is None:
-        return delivery.requested(text, branch, landing.work_tree)
+        return delivery.requested(text, branch, landing.work_tree), None
     remote = _published(text, branch, landing)
     asked = PullRequestAsked(tracked.repository, branch, MAIN, tracked.title, tracked.linked)
     active = _called(tracked, partial(tracked.port.open_pull_request, asked))
-    opened = f"pushed {branch} to {remote}\nopened its pull request: {active.url}\n"
-    return opened + WAITS.format(id=text)
+    lines = f"pushed {branch} to {remote}\nopened its pull request: {active.url}\n"
+    if not tracked.approves:
+        return lines + WAITS.format(id=text), None
+    lines += approved(active, tracked)
+    pull = found(branch, tracked)
+    if isinstance(pull, Completed):
+        return lines, pull
+    return lines + WAITS.format(id=text), pull
+
+
+def approved(active: Active, tracked: Tracked) -> str:
+    """Approve the pull request as the owner of the token, then complete it; the lines said.
+
+    Raises TrackerError when the tracker refuses a call, its token refused naming its key.
+    """
+    repository = tracked.repository
+    _called(tracked, partial(tracked.port.approve_pull_request, repository, active))
+    _called(tracked, partial(tracked.port.complete_pull_request, repository, active))
+    return "approved its pull request\ncompleted its pull request\n"

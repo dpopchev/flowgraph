@@ -1,3 +1,6 @@
 name = "repository"
 meaning = "The git repository of Azure DevOps a pull request is opened in, read from the url of the remote main tracks."
 added = 2026-12-11 18:02:58.510788+00:00
+part_of = [
+    "organization",
+]

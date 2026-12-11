@@ -26,3 +26,16 @@ about = [
     "counterpart",
     "blocked",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The cause of B-0161: Azure DevOps merges the tags a PATCH op add of System.Tags sends with the tags the item holds, so a tag left out is kept; op replace sets them. Seen on 2026-12-11 by probe sonnet-b0161 on DPS-Productlines (work item 3903, now Removed): tagged \"blocked; story\", op add \"story\" left \"blocked; story\", op replace \"story\" left \"story\". Not tested: op replace on an item with no tags yet. The offline cause found nothing (src/flowgraph/tracker/azure_step.py splits and compares tags right); followed catching ConfigError alone stays unconfirmed."
+noted = 2026-12-11 20:07:46+00:00
+about = [
+    "tracker",
+    "counterpart",
+    "blocked",
+]
+supersedes = [
+    "B-0161#1",
+]

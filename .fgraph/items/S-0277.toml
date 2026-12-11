@@ -112,13 +112,14 @@ reason = "filed without --guard by the coordinator: it changes only a file under
 
 [[tasks]]
 id = "T-1512"
-state = "backlog"
+state = "started"
 title = "Rename test_show_lists_the_utc_day_of_a_note_made_at_another_offset of tests/functional/test_dates_utc.py -> no test name there holds utc_day"
 description = "Changes the output of T-1079 of S-0197 (closed), on the word of the developer of 2026-12-11 (task, readd): a rename only, so that the check of T-1498 (! grep -rq utc_day src tests) can pass once utc_day is deleted. In place of T-1511, removed for having been filed without --guard. Worked before T-1498 is completed; the uncommitted files of T-1498 in the worktree are not part of this Task and are not committed with it. Files changed: tests/functional/test_dates_utc.py (the one test name, no other line). Out of bounds: every other file."
 check = "! grep -q utc_day tests/functional/test_dates_utc.py && uv run pytest tests/functional/test_dates_utc.py -q -p no:cacheprovider"
 guard = true
 expected_output = "changed: tests/functional/test_dates_utc.py, its test test_show_lists_the_utc_day_of_a_note_made_at_another_offset renamed test_show_lists_the_day_in_utc_of_a_note_made_at_another_offset, its body unchanged; the file holds no word utc_day and its tests pass"
 created = 2026-12-11 08:34:50+00:00
+started = 2026-12-11 08:34:55+00:00
 
 [[knowledge]]
 kind = "decision"

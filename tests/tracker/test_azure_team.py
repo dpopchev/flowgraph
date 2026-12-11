@@ -55,7 +55,7 @@ def test_the_two_urls_are_those_of_the_team_with_its_name_quoted() -> None:
 
 
 def test_an_empty_answer_gives_none_for_that_value() -> None:
-    got, _ = read([json_answer({}), json_answer({"value": []})])
+    got, _ = read([json_answer({}), json_answer({"value": []}), json_answer({})])
     assert got == TeamDefaults(None, None)
 
 

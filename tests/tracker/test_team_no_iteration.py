@@ -47,7 +47,8 @@ class FakeSend:
 
 def read_iteration(answer: Answer) -> TeamDefaults:
     """Read the defaults of the team `my team`, the area answered and the iteration as given."""
-    send = FakeSend([Answer(200, json.dumps(AREA).encode()), answer])
+    settings = Answer(200, b"{}")
+    send = FakeSend([Answer(200, json.dumps(AREA).encode()), answer, settings])
     return team_read_by(send, ACCESS)("my team")
 
 

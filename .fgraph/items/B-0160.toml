@@ -30,13 +30,15 @@ commit = "09ee845fbf7a58ab4a8be9f342b8d89d79e04103"
 
 [[tasks]]
 id = "T-1600"
-state = "started"
+state = "completed"
 title = "Add yes, patch and minor to the tool release of fgraph mcp -> the tool takes what the command takes"
 description = "It changes src/flowgraph/mcp/record.py, tests/mcp/record/test_record_tools.py (test_a_release_of_a_bump_gives_the_flag, one per flag), tests/functional/test_mcp_record.py (test_release_answers_the_tag_and_the_commit_it_tags and test_a_refused_release_holds_its_one_line take yes; a flagged case of the CLI against tool pair) and tests/mcp/tools/test_listed_size.py (CEILING from 19122 to the size measured, with its comment line). From the draft of sonnet-b0160: the check exited 5 on main (no test selected)."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/record/test_record_tools.py -k a_release_of_a_bump"
 expected_output = "ReleaseArguments holds yes, patch and minor (bool, default false); the tool runs release --yes, --patch or --minor; the compact tools array stays within CEILING raised to what it measures, under B-0154#2"
 created = 2026-12-11 21:34:54+00:00
 started = 2026-12-11 21:54:16+00:00
+completed = 2026-12-11 21:55:45+00:00
+commit = "41f24791670bedc5bdff80a56455ce398ff9e859"
 
 [[tasks]]
 id = "T-1601"

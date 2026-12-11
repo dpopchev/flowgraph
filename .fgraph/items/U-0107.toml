@@ -1,5 +1,5 @@
 id = "U-0107"
-state = "backlog"
+state = "started"
 title = "Keep one ExternalName type that the states of a work item and a Feature and the tracker port all hold"
 description = "From lane opus-s0280 on S-0280: flowgraph.item imports work_item and feature, so an import of item/external.py from either would be refused by tests/test_subpackage_imports.py::test_no_two_subpackages_import_each_other; the held files refuse a blank name with the pattern \\S meanwhile."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 15:35:52+00:00
+started = 2026-12-11 23:21:51+00:00
+agent = "haiku-u0107"
 depends_on = [
     "S-0286",
     "S-0290",

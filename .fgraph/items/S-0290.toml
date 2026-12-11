@@ -21,6 +21,15 @@ given = "a record with the tracker table of S-0279 and S-0280, and the team vali
 when = "fgraph config set tracker.team validator-tech-enablement_team, then fgraph tracker plan"
 then = "fgraph config show lists tracker.team; with tracker.area and tracker.iteration unset, fgraph tracker plan shows the area and the iteration of each item as the team's default area and its current iteration, read from Azure DevOps; a set tracker.area or tracker.iteration wins over the team"
 
+[[tasks]]
+id = "T-1620"
+state = "backlog"
+title = "Add the key tracker.team -> fgraph config show lists it last, settable, a blank value refused"
+description = "It changes src/flowgraph/record/config_key.py (TRACKER_TEAM), src/flowgraph/record/config_file.py (TrackerTable.team, pattern \\S), src/flowgraph/record/tracker.py (Tracker.team, make_tracker), src/flowgraph/across/tracker_keys.py, src/flowgraph/record/config_text.py (PURPOSE), src/flowgraph/record/config_refusal.py (a team name), tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, tests/record/config/test_config_resolution.py (test_the_key_is_listed_last_at_ask: tracker.team is now last), docs/reference.md (the key table and both config listings) and docs/domain-model.md (the key list). From the draft of sonnet-s0290: the check exited 1 on main; under the sample the five listing tests named failed, 9463 passed."
+check = "bash -c 'uv run fgraph config show | grep -q \"^tracker.team = none\"'"
+expected_output = "fgraph config show lists \"tracker.team = none\" after tracker.resolution-text; fgraph config set tracker.team NAME stores it and a blank value is refused naming tracker.team as \"a team name\"; Tracker.team carries it; not a held key"
+created = 2026-12-11 22:46:07+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The form of tracker.team is open, for the developer when S-0290 is ordered: (a) with tracker.area or tracker.iteration unset, a push takes the team's default area and current iteration from its team settings (two reads more per push), the coordinator's lead; (b) the key is only listed by fgraph config show and printed by fgraph tracker plan. A new term team (the Azure DevOps team whose board shows the counterparts, part-of tracker) waits on that answer."

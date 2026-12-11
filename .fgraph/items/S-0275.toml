@@ -27,3 +27,13 @@ description = "It changes src/flowgraph/mcp/adds.py (BugArguments: steps a str o
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/adds/test_add_bug_test.py tests/mcp/planning/test_amend_test.py tests/mcp/tools/test_listed_size.py && uv run pytest -q -p no:cacheprovider tests/mcp && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "The tool add_bug of fgraph mcp takes test beside steps, steps optional, the argv carrying --test=PATH::NAME and no --steps, both or neither refused by the command as the tool error; the tool amend takes test; the compact tools array is at or under 18697"
 created = 2026-12-11 06:38:56+00:00
+
+[[tasks]]
+id = "T-1490"
+state = "backlog"
+title = "Test the test of a Bug through fgraph mcp -> add_bug, amend and show answer as the command does"
+description = "A guard: it changes tests/functional/test_mcp_bug_test.py alone (new), worked after the first Task."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_bug_test.py'"
+guard = true
+expected_output = "tests/functional/test_mcp_bug_test.py serves the tools on a temporary record: add_bug with test answers added B-0001; amend with test answers amended B-0001; show holds the amended test and equals the command's show --format json; add_bug with steps and test, and with neither, are tool errors with the command's last stderr line"
+created = 2026-12-11 06:38:58+00:00

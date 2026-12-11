@@ -14,3 +14,12 @@ filed_during = "S-0280"
 given = "a record set up for fgraph tracker push whose tracker.token-file holds an expired personal access token"
 when = "fgraph tracker push"
 then = "it exits 2 naming tracker.token-file and its path, and says the token has expired, as the reason Azure DevOps gives (az devops prints \"The Personal Access Token used has expired.\"); the token value is never printed"
+
+[[tasks]]
+id = "T-1614"
+state = "backlog"
+title = "Keep the service error of a refused answer -> the send gives the X-TFS-ServiceError header of a 401 as Answer.service_error"
+description = "It changes src/flowgraph/tracker/azure.py (the field of Answer and its docstring), src/flowgraph/tracker/azure_send.py (the except HTTPError branch of sender(), two lines) and tests/tracker/test_azure_refusal.py (new, the sender test). From the draft of haiku-s0289 at 5449bd131: the check exited 1 on main; full suite under the sample 9381 passed."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_refusal.py::test_the_sender_keeps_the_service_error_of_a_401"
+expected_output = "Answer gains service_error (the header as sent, url-encoded, empty when none); sender() reads X-TFS-ServiceError on an HTTPError; a fake urlopen raising HTTPError 401 with that header gives answer.service_error equal to the encoded text"
+created = 2026-12-11 22:09:12+00:00

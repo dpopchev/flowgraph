@@ -18,8 +18,18 @@ depends_on = [
 [criterion]
 given = "a record whose Features and work items each hold an external name, pushed with fgraph tracker push"
 when = "a move of a work item: fgraph start, fgraph block, fgraph unblock, fgraph land or fgraph remove"
-rules = [
+invariants = [
     "The counterpart takes the state the mapping gives the bucket of the item in the same run, a blocked item as a tag on its counterpart.",
     "With the tracker not reached the move stands and exits 0, one [WARN] line names the item left behind, and the next fgraph tracker push brings it in step.",
     "A record with no tracker table makes no call.",
+]
+
+[[knowledge]]
+kind = "decision"
+text = "S-0281 is worked as seven Tasks from the draft of sonnet-s0281 on 8a39b0798: the push case moved out of src/flowgraph/parser/command.py, the key tracker.tag-blocked with the default blocked (so invariant 1 holds with no setup), a step on the port that reads the counterpart and writes only the state or tags that differ (the kind tag and the blocked tag alone; a tag a person put on it is kept), the items to step chosen by comparing the rows before and after a move, fgraph tracker push stepping the named items (a second run still writes nothing), and the moves start, block, unblock, complete, land and remove stepping after the commit, a failure one [WARN] line with exit 0, no tracker table no call; a guard Task holds the other moves and the failure cases. Not taken: an unset default of tracker.tag-blocked as the other tag keys have. Decided by the developer on 2026-12-11 (go)."
+noted = 2026-12-11 17:27:29+00:00
+about = [
+    "tracker",
+    "counterpart",
+    "blocked",
 ]

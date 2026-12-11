@@ -1,0 +1,19 @@
+id = "B-0163"
+state = "backlog"
+title = "Cut the pull-request landings with no tracker refused after the host merged, when main took a commit outside the record, from every one to none"
+description = "From Q-0016 (decision of its landing): with no tracker, merged_at of src/flowgraph/command/land.py returns None, so check_holds_main of src/flowgraph/development/land_behind.py runs before merged_by sees the merge. The test case to add is tests/functional/test_land_pull_request.py::TestALandingRunAgainOnceThePullRequestIsMerged::test_land_completes_when_main_also_took_a_file_outside_the_record (a commit adding other.txt on origin main before merge_on_origin); the case as run by sonnet-q0016 is in its progress note on Q-0016. Seen on the fake git only, not on real git."
+about = [
+    "landing",
+    "pull-request",
+    "catch-up",
+]
+complexity = "medium"
+created = 2026-12-11 21:27:00+00:00
+filed_during = "Q-0016"
+amends = "S-0282"
+
+[criterion]
+observed = "fgraph land S-0001, run again after the host merged the pull request, exits 2 printing \"fgraph: error: S-0001 cannot land: its branch lacks what main changed since outside the record: run fgraph sync in WORKTREE first\", and prints no landed line; seen on the fake git of tests/functional/fake_git.py"
+expected = "it exits 0 printing \"landed S-0001 at SHA\" with SHA the merge commit of the host, the work item completed at it"
+steps = "git init a repository with a bare origin; fgraph init; fgraph config set development.enabled true; fgraph config set development.merge pull-request; fgraph add story with a Task; fgraph start S-0001; in its worktree make the Task's change, fgraph commit, fgraph complete; in the checkout fgraph land S-0001 (pushes the branch); on origin commit a new file other.txt on main, then merge wi/S-0001-* into main with a merge commit; git pull in the checkout; fgraph land S-0001"
+seen_on = "0.55.0"

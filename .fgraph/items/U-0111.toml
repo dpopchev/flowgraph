@@ -1,5 +1,5 @@
 id = "U-0111"
-state = "backlog"
+state = "started"
 title = "Keep docs/domain-model.md saying that a guard is not made a plain Task again, near the lines U-0110 rewrote"
 description = "Lane haiku-u0110 dropped the clause \"or a guard no longer one\" with the stale sentence, though it is still true: fgraph amend --help at 0.55.0 lists --guard and nothing that clears it."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 21:39:56+00:00
+started = 2026-12-11 21:40:18+00:00
+agent = "haiku-u0111"
 filed_during = "U-0110"
 
 [criterion]

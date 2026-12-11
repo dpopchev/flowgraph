@@ -1,5 +1,5 @@
 id = "B-0152"
-state = "started"
+state = "completed"
 title = "Cut the Spikes the tool complete of fgraph mcp cannot complete with their decision and answer from every one to none"
 description = "From the inbox note 2026-12-11-claude-mcp-tool-flags.md, sent by the coordinator session of ~/.claude on 2026-12-11 after a read-only audit of its text against fgraph 0.51.0; filed as its sender wrote it. Read by a session that completes a Spike with the development off. Read again on 2026-12-11 by the coordinator of this record from the schema the server of fgraph 0.51.0 serves: it holds."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-11 11:25:38+00:00
 started = 2026-12-11 12:29:57+00:00
+completed = 2026-12-11 12:35:40+00:00
 agent = "haiku-b0152"
+commit = "cd764bbf2"
 depends_on = [
     "B-0154",
 ]

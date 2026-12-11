@@ -19,6 +19,11 @@ depends_on = [
 ]
 filed_during = "S-0280"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on main at 9a80eb3f4, fgraph installed from it: TrackerError and TokenMissingError are in REFUSED (True True); TrackerError, TokenRefusedError and TokenMissingError are kinds of ConfigError: False False False; in a throwaway record with the tracker keys set and tracker.token-file naming a missing file, fgraph tracker push exited 2 with the usage line and \"fgraph: error: tracker.token-file names .../none.pat, which cannot be read (No such file or directory): no token is read\", the same lines as before. The move that warns on a tracker failure is held by tests/tracker/test_move_step.py and test_move_steps.py, green in the gate."
+on = 2026-12-11 22:39:25+00:00
+
 [criterion]
 given = "TrackerError of src/flowgraph/tracker/port.py subclassing ConfigError so a tracker refusal exits 2, since REFUSED of src/flowgraph/parser/refusals.py does not list it"
 when = "fgraph tracker push against a tracker that refuses"

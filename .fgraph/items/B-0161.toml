@@ -17,6 +17,11 @@ progress = [
 ]
 amends = "S-0281"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0161 on main at 2ccb2c480, fgraph installed from it, against DPS-Productlines (probe 200): after fgraph tracker push and fgraph start F-0001, AB#3905 Issue Doing \"story\", AB#3904 Epic Doing; after fgraph block S-0001, Doing \"blocked; story\"; after fgraph unblock S-0001, Doing \"story\"; after its Task completed and fgraph land S-0001, Done \"story\" and the Epic Done; every move exited 0 with no [WARN] line; both counterparts set to Removed."
+on = 2026-12-11 20:18:44+00:00
+
 [criterion]
 observed = "Invariant 1 fails against Azure DevOps (runner sonnet-s0281, fgraph 0.55.0 installed, main at 3894559c2, organization DPS-Productlines, 2026-12-11): fgraph block S-0001 set its counterpart AB#3895 to Doing with tags \"blocked; story\", but fgraph unblock S-0001 left the tags \"blocked; story\", and after fgraph land S-0001 it was Done with \"blocked; story\" still; expected the tag blocked removed at the unblock. Every state held: the Epic AB#3894 Doing, AB#3895 Doing then Done, AB#3896 To Do, Doing at its auto-start, Removed at fgraph remove; no [WARN] line. Invariants 2 and 3 held on main at b81d94ab3. The three counterparts are set to Removed."
 expected = "The counterpart takes the state the mapping gives the bucket of the item in the same run, a blocked item as a tag on its counterpart.\nWith the tracker not reached the move stands and exits 0, one [WARN] line names the item left behind, and the next fgraph tracker push brings it in step.\nA record with no tracker table makes no call."

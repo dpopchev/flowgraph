@@ -237,3 +237,13 @@ noted = 2026-12-11 15:35:50+00:00
 kind = "deviation"
 text = "A guard Task is added and worked right after T-1552: it writes a token file in tests/tracker/test_push_names.py, tests/tracker/test_push_partial.py and tests/tracker/test_push_again.py, which T-1552 did not name and whose 10 tests fail once a push needs tracker.token-file. The behavior and the criterion of S-0280 are unchanged. Decided by the coordinator on 2026-12-11."
 noted = 2026-12-11 16:01:17+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The criterion run of S-0280 on main at da94ccf8b (runner opus-s0280, 2026-12-11) is inconclusive for invariants 1 to 3: Azure DevOps refuses the token of F-0051#4 itself with 401 (the POST of an Epic, and a GET of the project platform-engineering and of the type Epic alike), so no counterpart was created and nothing needed setting to Removed; fgraph exited 2 with \"the token read from ... (tracker.token-file) is refused: POST .../workitems/$Epic?api-version=7.1 returned 401 -- the names of the counterparts created are kept: none\". Invariant 4 held: a missing file and a dummy token (203) each exited 2 naming the key or path, HEAD unchanged, the dummy value found in no output nor in .fgraph. S-0280 stays unverified until the run is made again with a token that GET _apis/projects/platform-engineering answers with 200."
+noted = 2026-12-11 17:00:29+00:00
+mark = "open"
+about = [
+    "tracker",
+    "token",
+]

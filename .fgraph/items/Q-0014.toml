@@ -13,3 +13,12 @@ filed_during = "S-0280"
 
 [criterion]
 hypothesis = "Does the project of the developer's test organization of Azure DevOps hold, for each mapped type, every mapped state, and does REST api 7.1 take a PATCH of System.State from a new item's first state to each of them?"
+
+[[tasks]]
+id = "T-1554"
+state = "backlog"
+title = "Note the proposed answer of Q-0014 with the calls that show it -> a progress note starting with Proposed answer"
+check = "bash -c 'fgraph show Q-0014 --format json | jq -e \".progress[] | select(.text | startswith(\\\"Proposed answer: \\\"))\"'"
+guard = true
+expected_output = "a progress note on Q-0014 starting \"Proposed answer: \" with the decision and, per mapped type and state, the status the PATCH answered"
+created = 2026-12-11 15:08:52+00:00

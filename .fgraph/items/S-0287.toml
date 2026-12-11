@@ -25,3 +25,14 @@ invariants = [
     "It writes nothing, in the record or in the tracker, and a tracker not reached exits 2.",
     "Once the printed fgraph add line is run with its TODO parts filled, a second fgraph tracker pull lists nothing for that item and the next fgraph tracker push creates no second counterpart.",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "For the draft of S-0287, from lane sonnet-q0013 on 2026-12-11: (1) the kind read back from a type is ambiguous where two kinds share one (Story and Upkeep as Issue under Q-0014#3): settle it by the kind tag (tracker.tag-KIND), else print a Story line; (2) fgraph add takes no --external-name today (src/flowgraph/parser/add.py, src/flowgraph/mcp/adds.py), and without it the next push creates the counterpart again (src/flowgraph/tracker/push.py creates one for every item with no external name); (3) the Azure DevOps adapter reads no description; (4) whether the Basic GF Issue has an acceptance-criteria field is not confirmed and needs one look at an Issue."
+noted = 2026-12-11 21:10:00+00:00
+mark = "open"
+about = [
+    "tracker",
+    "mapping",
+    "external-name",
+]

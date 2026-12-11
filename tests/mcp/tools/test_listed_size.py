@@ -10,7 +10,7 @@ from flowgraph.mcp.tools import tool_listed
 
 pytestmark = pytest.mark.view
 
-CEILING = 18697  # 18649 of S-0230 and the 48 characters of the phrase of steps, B-0143
+CEILING = 18750  # 18649 of S-0230 and the 48 characters of the phrase of steps, B-0143; 18750 with the spike form of B-0154
 
 
 def test_the_compact_tools_array_is_within_its_ceiling() -> None:

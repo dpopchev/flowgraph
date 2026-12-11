@@ -181,7 +181,12 @@ ADD_TOOLS = (
         _upkeep,
     ),
     Tool("add_bug", "Add a Bug with its observed and expected, on main", BugArguments, _bug),
-    Tool("add_spike", "Add a Spike with its hypothesis, on main", SpikeArguments, _spike),
+    Tool(
+        "add_spike",
+        "Add a Spike with its hypothesis answered yes or no, or its options compared on measures, on main",
+        SpikeArguments,
+        _spike,
+    ),
     Tool(
         "add_task",
         "Add a Task with its expected output, in the worktree of a started work item, else on main",

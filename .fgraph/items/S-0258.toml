@@ -12,6 +12,7 @@ about = [
 complexity = "low"
 created = 2026-12-10 07:53:11+00:00
 started = 2026-12-11 05:48:23+00:00
+agent = "haiku-s0258"
 depends_on = [
     "U-0098",
 ]
@@ -23,19 +24,30 @@ then = "Each call answers as the command of fgraph does, and the tool show holds
 
 [[tasks]]
 id = "T-1483"
-state = "backlog"
+state = "completed"
 title = "Add the rule and case arguments of add_story, add_upkeep and amend -> the three tools take rules or cases in place of the Then"
-description = "It changes src/flowgraph/mcp/adds.py (rule and case on _Scenario; then a str or None), src/flowgraph/mcp/planning.py (rule and case on AmendArguments) and tests/mcp/adds/test_add_rules_cases.py (new). No guidance text is trimmed: U-0098 frees the room first. tests/mcp/tools/test_listed_size.py is not changed. A case object form is not taken: a string costs fewer characters and is the CLI's spelling. From the draft of haiku-s0258 at 9f8e11ab (+505 characters for the arguments, the suite failing only the ceiling); the first command exits 4 on main."
+description = "It changes src/flowgraph/mcp/adds.py (rule and case on _Scenario; then a str or None), src/flowgraph/mcp/planning.py (rule and case on AmendArguments), tests/mcp/adds/test_add_rules_cases.py (new) and tests/mcp/tools/test_listed_size.py (its test test_the_compact_tools_array_is_900_characters_shorter_than_before, the output of T-1488 of U-0098, is removed; the ceiling 18697 test stays and is not raised). No guidance text is trimmed: U-0098 freed the room (17715). A case object form is not taken: a string costs fewer characters and is the CLI's spelling. From the draft of haiku-s0258 at 9f8e11ab; the first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/adds/test_add_rules_cases.py tests/mcp/tools/test_listed_size.py && uv run pytest -q -p no:cacheprovider tests/mcp && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "add_story and add_upkeep (through _Scenario) and amend of fgraph mcp take rule and case as lists of strings, a case as IN=>OUT; each call's argv carries one --rule= per rule and one --case= per case; then is optional on add_story and add_upkeep, the one-of-three refused by the command; the compact tools array is at or under 18697"
 created = 2026-12-11 04:41:51+00:00
+started = 2026-12-11 05:52:50+00:00
+completed = 2026-12-11 06:12:31+00:00
+commit = "112f573f6850420a51fdec42f047c9b44c9fd6a7"
 
 [[tasks]]
 id = "T-1484"
-state = "backlog"
+state = "completed"
 title = "Test the rules and cases of add_story, add_upkeep and amend through fgraph mcp -> the tools and show answer as the command does"
 description = "A guard: it changes tests/functional/test_mcp_rules_cases.py alone (new), worked after the first Task."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_rules_cases.py'"
 guard = true
 expected_output = "tests/functional/test_mcp_rules_cases.py runs the tools through the served server on a temporary record: add_story with rules, then show lists them; add_upkeep with cases lists them; amend of a Story in Backlog with rules; a call with then and rule is refused with the command's last line"
 created = 2026-12-11 04:41:55+00:00
+started = 2026-12-11 06:14:16+00:00
+completed = 2026-12-11 06:24:08+00:00
+commit = "56d0dc69c3efe958e47aedbbf0d6b5aa6bcdc096"
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1483 names tests/mcp/tools/test_listed_size.py too and removes its test that the compact tools array is at most 17792: that line, written by T-1488 of U-0098, pinned the cut as a lower ceiling than 18697, and the rule and case arguments bring the array to 18290, under 18697 and over 17792 (lane haiku-s0258, nothing committed). On the word of the developer of 2026-12-11 (fold); the check and the expected output are unchanged."
+noted = 2026-12-11 06:03:24+00:00

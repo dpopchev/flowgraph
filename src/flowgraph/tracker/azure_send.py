@@ -13,6 +13,7 @@ from flowgraph.tracker.azure import (
     request_json,
 )
 from flowgraph.tracker.azure_pull import approved_by, completed_by, found_by, opened_by
+from flowgraph.tracker.azure_read import read_by
 from flowgraph.tracker.azure_step import stepped_by
 from flowgraph.tracker.port import Port, TrackerAccess, TrackerError
 
@@ -55,4 +56,5 @@ def open_azure(access: TrackerAccess) -> Port:
         found_by(send),
         approved_by(send),
         completed_by(send),
+        read_by(send, access),
     )

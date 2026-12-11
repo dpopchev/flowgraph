@@ -28,7 +28,9 @@ __all__ = [
     "Port",
     "PullRequest",
     "PullRequestAsked",
+    "ReadCounterparts",
     "Repository",
+    "Seen",
     "Step",
     "StepCounterpart",
     "TokenRefusedError",
@@ -196,6 +198,32 @@ def _completes_none(repository: Repository, active: Active) -> None:
 
 
 @dataclass(frozen=True)
+class Seen:
+    """A counterpart as the tracker holds it now: its name, type, title, description, state,
+    tags and area, all as text, and who changed it last and when, as the tracker says them."""
+
+    name: ExternalName
+    type: str
+    title: str
+    description: str
+    state: str
+    tags: str
+    area: str
+    changed_by: str
+    changed_at: str
+
+
+# Read every counterpart under the area, in no order. Raises TokenRefusedError when the tracker
+# refuses the token, TrackerError when it refuses or fails otherwise.
+ReadCounterparts = Callable[[str], tuple[Seen, ...]]
+
+
+def _reads_none(area: str) -> tuple[Seen, ...]:
+    """The read of the counterparts in a tracker that reads none: a refusal (exit 2)."""
+    raise TrackerError(f"the tracker reads no counterpart under {area}")
+
+
+@dataclass(frozen=True)
 class Port:
     """What an open tracker gives: the creation of a counterpart, the step of one, and the open,
     the find, the approval and the completion of a pull request."""
@@ -206,6 +234,7 @@ class Port:
     find_pull_request: FindPullRequest = _finds_none
     approve_pull_request: ApprovePullRequest = _approves_none
     complete_pull_request: CompletePullRequest = _completes_none
+    read_all: ReadCounterparts = _reads_none
 
 
 # Open the tracker the access names: its port. Raises TrackerError when it cannot be opened.

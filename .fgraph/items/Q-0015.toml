@@ -1,5 +1,5 @@
 id = "Q-0015"
-state = "backlog"
+state = "started"
 title = "Decide whether catch-up is a term of the record"
 description = "Proposed by lane opus-s0282 in the hand-back of S-0282.\nfalsified by: the word used for another move, or an existing term (landing, pull-request) already meaning it.\nbudget: one read of the code and docs, 15 minutes."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 18:21:29+00:00
+started = 2026-12-11 21:17:26+00:00
+agent = "haiku-q0015"
 depends_on = [
     "S-0282",
 ]

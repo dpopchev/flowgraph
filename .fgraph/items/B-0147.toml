@@ -16,3 +16,13 @@ observed = "fgraph land U-0098 --message M, with delivery.push true and github.c
 expected = "A landing whose push fails leaves the checkout clean, its record files as the record commit wrote them, so fgraph show prints the landed item completed at its merge; it says main is not pushed and how to push it."
 steps = "git init r; cd r; set GIT_AUTHOR_NAME, GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME and GIT_COMMITTER_EMAIL in the environment; fgraph init; fgraph config set development.enabled true; fgraph config set development.gate true; fgraph config set delivery.push true; git remote add origin /nonexistent/remote.git; fgraph add story A --given G --when W --then T; fgraph add task T --parent S-0001 --output O --check false --description \"It changes a.txt\"; fgraph start S-0001; in its worktree fgraph start T-0001, write a.txt, fgraph commit T-0001 --message \"feat: a\", then make the check pass and fgraph complete T-0001 --commit SHA; back in r, fgraph land S-0001 --message M; git status --short; fgraph show S-0001. Not run as written: the failure was seen with a push refused by DNS, not by a missing remote, so these steps may not reproduce it."
 seen_on = "fgraph 0.48.0 at 2fef91e4, landing U-0098 on 2026-12-11"
+
+[[knowledge]]
+kind = "finding"
+text = "During the landing of U-0098 the main checkout held uncommitted changes to src/flowgraph/mcp/tools.py, tests/mcp/tools/ and .fgraph/items/U-0098.toml, seen by the commit hook of lane opus-s0274 in another worktree. So files of the landing sat uncommitted in the checkout while it ran, which fits a landing that writes and then puts back the record files when its push fails. Reported by lane opus-s0274 on 2026-12-11, not run again."
+noted = 2026-12-11 06:28:49+00:00
+mark = "open"
+about = [
+    "landing",
+    "record",
+]

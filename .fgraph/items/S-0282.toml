@@ -199,3 +199,16 @@ about = [
     "token",
     "pull-request",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as Q-0017 at the close of F-0051, on the word of the developer of 2026-12-11 (close): the criterion run of S-0282 against Azure DevOps waits there."
+noted = 2026-12-11 19:47:51+00:00
+about = [
+    "tracker",
+    "token",
+    "pull-request",
+]
+supersedes = [
+    "S-0282#4",
+]

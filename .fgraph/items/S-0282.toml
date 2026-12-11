@@ -70,6 +70,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker
 expected_output = "Port.find_pull_request(repository, branch) returns the latest pull request or none; a second fgraph land S-0001 exits 0 with the fake still holding one pull request, prints \"its pull request URL is open: S-0001 waits for its merge\", holds no merge, pushes nothing, S-0001 in progress"
 created = 2026-12-11 18:03:04+00:00
 
+[[tasks]]
+id = "T-1573"
+state = "backlog"
+title = "Complete a landing whose pull request is merged at its merge commit -> main caught up from its remote, the work item completed there, its counterpart stepped to completed"
+description = "It changes src/flowgraph/tracker/port.py (Completed), src/flowgraph/development/steps.py (LandingSteps.catch_up), src/flowgraph/development/pull_git.py (catch_up: git fetch of the upstream, then git merge --ff-only, returning the short sha), src/flowgraph/development/work_tree.py (wiring), src/flowgraph/command/land_pull.py, src/flowgraph/command/land.py (the sha completed is the short sha of the merge commit, refused when main does not hold it), tests/functional/fake_git.py (catch_up), tests/tracker/pushed.py, tests/functional/test_land_tracker_merged.py (new), tests/development/git/test_pull_git.py (an edge case of catch_up against a bare origin), docs/reference.md and docs/domain-model.md (both say fgraph fetches nothing). From the draft of opus-s0282: the check exited 4 on main."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_merged.py tests/development/git/test_pull_git.py"
+expected_output = "with the fake's pull request completed at the sha origin.merge_on_origin returns, fgraph land S-0001 fast-forwards main to the origin, prints \"landed S-0001 at SHORT\" and the run line, completes S-0001 at that sha, removes the branch and the worktree, and the fake holds one step of the counterpart at Done"
+created = 2026-12-11 18:03:04+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "Under development.merge = pull-request with tracker.name set, the merge of the pull request in Azure DevOps is the approval of the developer: fgraph land opens it, waits, and completes the work item once it is merged, with no --approved, while every other combination under development.approver = developer keeps the refusal that asks for --approved. Why: the developer approves once, where they merge, and the criterion of S-0282 runs as written. Not taken: fgraph land ID --approved to open the pull request (two approvals). S-0282 is worked as ten Tasks from the draft of opus-s0282 on c04dc2fc6: this exception, two splits for make lines, the open, the rerun while open, the completion after the merge at its merge commit with main caught up, the refusal of an abandoned one, the Azure DevOps calls, the repository read from the remote (no key), and a guard of the refusals. A pull request is titled ID and title; a rerun while open pushes nothing; an abandoned one is reactivated, never replaced; an item with no external name is refused. The term repository is added. Decided by the developer on 2026-12-11 (merge approves)."

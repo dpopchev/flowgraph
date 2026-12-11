@@ -52,13 +52,15 @@ commit = "175d6931b56881a66e0c3f69c8a5919ea6c23478"
 
 [[tasks]]
 id = "T-1608"
-state = "started"
+state = "completed"
 title = "Add the pure pull of the text drifts -> each item's title and description drift becomes taken, put back or asked by the resolution"
 description = "It changes src/flowgraph/tracker/pull.py (new), src/flowgraph/tracker/drift.py (the description last written in place of the empty text), tests/tracker/test_pull.py (new: tracker, record and ask; a completed item under tracker; title alone; an HTML description; none) and tests/tracker/test_drift.py (a description last written is no drift). From the draft of opus-s0285: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull.py"
 expected_output = "src/flowgraph/tracker/pull.py holds Taken, PutBack, Pulled, pulled(found, rows, seen, resolution) and pull_text(found, zone): title and description drifts only, one per item; under tracker a completed or removed item comes back asked; one tab-separated line per item \"ID NAME taken|put back FIELDS\", the drift lines for those asked, the in-step line when none; taken_text reads br, /p and /div as line breaks then strips tags; drift.py compares a description with the one last written"
 created = 2026-12-11 21:46:51+00:00
 started = 2026-12-11 22:15:06+00:00
+completed = 2026-12-11 22:16:37+00:00
+commit = "53a049d358294c0e82d03632a28665471d5f749c"
 
 [[tasks]]
 id = "T-1609"

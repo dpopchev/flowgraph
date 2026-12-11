@@ -14,3 +14,13 @@ filed_during = "S-0258"
 given = "A record served by fgraph mcp, whose listed tool schemas each carry \"additionalProperties\": false"
 when = "tools/list is asked, then a tool is called with an argument it does not take"
 then = "No listed schema holds additionalProperties, the compact tools array is at least 900 characters shorter than before, and the call with the unknown argument is still refused as before"
+
+[[tasks]]
+id = "T-1485"
+state = "backlog"
+title = "Pin the refusal of an unknown argument -> the server refuses it with the same tool error"
+description = "A guard: it pins the refusal of today, made by ToolArguments with extra forbid in src/flowgraph/mcp/tools.py, not by the listed schema. It creates tests/mcp/tools/test_refusal_unknown.py alone. Worked first, so the refusal is pinned before the key goes. From the draft of haiku-u0098 at 2e41d83b, whose probe through uv run fgraph mcp gave that line before and after the sample edit."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_refusal_unknown.py'"
+guard = true
+expected_output = "tests/mcp/tools/test_refusal_unknown.py: replied() of a tools/call of status with the argument bogus answers the tool error \"the arguments of status are refused: bogus: Extra inputs are not permitted\", isError true, and the run is never called"
+created = 2026-12-11 04:54:05+00:00

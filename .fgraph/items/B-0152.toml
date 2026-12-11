@@ -41,12 +41,14 @@ created = 2026-12-11 11:42:40+00:00
 
 [[tasks]]
 id = "T-1518"
-state = "backlog"
+state = "removed"
 title = "Raise the ceiling of the compact tools array of fgraph mcp to its size with the fields of complete -> the size test passes"
 description = "It changes tests/mcp/tools/test_listed_size.py (CEILING and its comment). The check fails at its start because the two earlier Tasks grew the array; it is not a guard. B-0151, B-0154 and B-0150 move the same CEILING line, so each is measured on the main the earlier landing left. From the draft of haiku-b0152 at d409786f0: assert 19047 <= 18697 before, pass after."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_listed_size.py::test_the_compact_tools_array_is_within_its_ceiling"
 expected_output = "CEILING in tests/mcp/tools/test_listed_size.py is the size of the compact tools array measured on the branch with the two earlier Tasks (19047 in the draft's sample; measured again from the text written), and the size test passes"
 created = 2026-12-11 11:42:45+00:00
+removed = 2026-12-11 12:30:06+00:00
+reason = "Filed again as a guard on the word of the developer of 2026-12-11 (raise, guard; B-0154#2): a Task that changes only tests/mcp/tools/test_listed_size.py cannot show red at fgraph complete, as fgraph warned at its add."
 
 [[knowledge]]
 kind = "finding"

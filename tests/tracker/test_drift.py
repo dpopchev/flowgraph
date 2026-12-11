@@ -26,10 +26,11 @@ def seen(
     state: str = "Doing",
     description: str = "<div>text</div>",
     name: ExternalName = NAME,
+    tags: str = "story",
 ) -> Seen:
     """What the tracker holds of a counterpart, changed by Ada."""
     return Seen(
-        name, "Issue", title, description, state, "story", "Proj", "Ada", "2026-12-11T10:00:00Z"
+        name, "Issue", title, description, state, tags, "Proj", "Ada", "2026-12-11T10:00:00Z"
     )
 
 
@@ -81,8 +82,13 @@ def test_a_counterpart_with_no_title_kept_is_compared_with_the_record() -> None:
 
 
 def test_a_counterpart_no_item_names_is_new() -> None:
-    other = seen(name=ExternalName("AB#9"), title="By hand")
+    other = seen(name=ExternalName("AB#9"), title="By hand", tags="x; fgraph")
     assert found(ROW, None, seen(), other) == (New("AB#9", "By hand"),)
+
+
+def test_an_item_of_the_tracker_with_no_tag_new_is_not_new() -> None:
+    other = seen(name=ExternalName("AB#9"), title="By hand", tags="")
+    assert found(ROW, None, seen(), other) == ()
 
 
 def test_nothing_changed_says_they_are_in_step() -> None:

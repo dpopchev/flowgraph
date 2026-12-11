@@ -85,6 +85,7 @@ _TAKES_BY_KEY = {
     "tracker.tag-spike": _TAG,
     "tracker.tag-upkeep": _TAG,
     "tracker.tag-blocked": _TAG,
+    "tracker.tag-new": _TAG,
     "tracker.area": _AREA,
     "tracker.iteration": _ITERATION,
     "tracker.organization": _ORGANIZATION,

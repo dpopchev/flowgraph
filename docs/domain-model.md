@@ -3231,7 +3231,9 @@ and its merge tool.
   counterpart: a title, a description or a state of it that differs both from
   what its item implies now and from what `.fgraph/tracker-last.toml` holds
   (S-0284#1). `fgraph tracker drift` lists each one, and each counterpart under
-  the area that no item names as new, and writes nothing.
+  the area that no item names and that carries the tag `tracker.tag-new` names
+  (by default `fgraph`, matched whole) as new, and writes nothing; a person
+  opts an item in by tagging it (B-0164#2).
 - A completed item is kept as `state = "completed"` with its `started` and
   `completed` times and its `commit` sha. A started Story's file may hold
   completed and removed Tasks; a completed Story's file holds only completed
@@ -4194,7 +4196,7 @@ development too.
   `development.test_paths`, `development.shared_paths`, `development.lint`,
   `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `archive.board`, `status.backlog`,
   `status.in-progress`, `status.completed`, `status.removed`,
-  `watch.buckets`, `time.zone`, `tracker.name` and the five `tracker.type-KIND`, the four `tracker.state-BUCKET`, the five `tracker.tag-KIND`, `tracker.tag-blocked` (by default `blocked`), `tracker.area`, `tracker.iteration`, `tracker.organization`, `tracker.project`, `tracker.token-file`, each named dotted, its
+  `watch.buckets`, `time.zone`, `tracker.name` and the five `tracker.type-KIND`, the four `tracker.state-BUCKET`, the five `tracker.tag-KIND`, `tracker.tag-blocked` (by default `blocked`), `tracker.tag-new` (by default `fgraph`), `tracker.area`, `tracker.iteration`, `tracker.organization`, `tracker.project`, `tracker.token-file`, each named dotted, its
   table and its key. The record of flowgraph holds
   `[development] enabled = true`, no `parallel`, no `merge` and no `gate`.
 - The configuration is shown and set through `fgraph config`, the reading of

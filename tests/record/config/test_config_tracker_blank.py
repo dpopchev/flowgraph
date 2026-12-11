@@ -25,6 +25,7 @@ pytestmark = pytest.mark.edge
         ("tag-spike", "a tag"),
         ("tag-upkeep", "a tag"),
         ("tag-blocked", "a tag"),
+        ("tag-new", "a tag"),
         ("area", "an area path"),
         ("iteration", "an iteration path"),
         ("organization", "an organization name"),

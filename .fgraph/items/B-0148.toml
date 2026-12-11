@@ -18,3 +18,13 @@ description = "It changes src/flowgraph/development/delivery.py (pushed appends 
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_land_last_push_refused.py && uv run pytest -q -p no:cacheprovider tests/command/test_land.py tests/command/test_land_tag.py && grep -q \"main is not pushed -- run git push\" docs/reference.md && grep -q \"main is not pushed -- run git push\" docs/domain-model.md && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "The error of a landing whose last push git refuses, exit 2, ends \"-- S-0001 is landed at SHA, main is not pushed -- run git push REMOTE refs/heads/main:REF\", the remote and ref those main tracks; the refusal of the first push and the tag text stay as they are"
 created = 2026-12-11 07:25:20+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "fgraph release has the same gap as B-0148: a refused push of main says main is not pushed and names no command (src/flowgraph/development/release.py near line 158, src/flowgraph/development/release_install.py near line 48). Not in B-0148, whose Task changes the last push of a landing alone. From the draft of haiku-b0148 of 2026-12-11, read and not run."
+noted = 2026-12-11 07:25:21+00:00
+mark = "open"
+about = [
+    "release",
+    "delivery",
+]

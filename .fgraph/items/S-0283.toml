@@ -51,13 +51,15 @@ commit = "fba06cacdf614c2aac071e5577c566cbf5c1caae"
 
 [[tasks]]
 id = "T-1582"
-state = "started"
+state = "completed"
 title = "Say a refused approval or a refused completion by name and wait -> exit 0, the pull request open, the work item in progress"
 description = "It changes src/flowgraph/tracker/port.py, src/flowgraph/tracker/azure_pull.py, src/flowgraph/command/land_pull.py, src/flowgraph/command/land.py (its docstring if needed), tests/tracker/pushed.py (the fake can raise at each call), tests/tracker/test_azure_approve.py (the status cases), tests/functional/test_land_tracker_policy.py (new) and docs/reference.md (the three lines). From the draft of sonnet-s0283: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_tracker_policy.py tests/tracker/test_azure_approve.py"
 expected_output = "PolicyRefusedError(TrackerError) in port.py; a refused vote prints \"its approval was refused by a policy of the repository: MESSAGE\", tries no completion, prints the S-0282 wait line, exits 0, S-0001 in progress; a refused completion the same with \"its completion was refused ...\"; a completion not merged at the re-read prints \"its completion is not yet merged: the pull request URL is open\" and waits; a TokenRefusedError at either call is exit 2 naming the key; the adapter raises PolicyRefusedError on 400, 403 and 409 of the vote or the completion"
 created = 2026-12-11 19:25:13+00:00
 started = 2026-12-11 19:28:23+00:00
+completed = 2026-12-11 19:29:28+00:00
+commit = "745c1f91827e0d264ffcfa208d983dd72e44d39f"
 
 [[tasks]]
 id = "T-1583"

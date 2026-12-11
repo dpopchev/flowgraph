@@ -1,0 +1,20 @@
+id = "S-0275"
+state = "backlog"
+title = "Raise the tools of fgraph mcp that take the id of a failing test of a Bug from none to two: add_bug and amend"
+description = "Filed on the word of the developer of 2026-12-11 (both), from F-0049#7 and the draft of haiku-s0258: S-0260 gave the CLI --test, and no item gave it to the tools. Standalone, since criterion 10 of F-0049 is realized by S-0260. The compact tools array ceiling 18697 of tests/mcp/tools/test_listed_size.py is never raised: it is drafted after S-0258 lands, against the room then left. Its Tasks are drafted by the drafter."
+about = [
+    "mcp-server",
+    "bug",
+    "form",
+]
+complexity = "low"
+created = 2026-12-11 04:42:00+00:00
+depends_on = [
+    "S-0258",
+]
+filed_during = "S-0258"
+
+[criterion]
+given = "A record served by fgraph mcp, where the tool add_bug requires steps and the tool amend takes no test"
+when = "The tool add_bug is called with observed, expected, seen_on and test tests/x.py::test_y, then the tool amend of that Bug with another test, then the tool show of it"
+then = "Each call answers as fgraph add bug --test and fgraph amend --test do, and the tool show holds the test of the Bug"

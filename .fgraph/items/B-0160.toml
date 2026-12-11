@@ -42,12 +42,13 @@ commit = "41f24791670bedc5bdff80a56455ce398ff9e859"
 
 [[tasks]]
 id = "T-1601"
-state = "backlog"
+state = "started"
 title = "Update the docs of fgraph release -> they show the plan, then the tag with --yes, --patch or --minor"
 description = "It changes README.md (lines 29 and 84), docs/reference.md (the release section near 1747-1823 and its examples at 1760, 1805, 1844, 1883 and 1916, the mentions at 813, 1899, 1930 and 2147), docs/domain-model.md (1672-1676, 4089, the section near 4686-4784, the row at 5062) and docs/agents.md (line 67, the tool description). From the draft of sonnet-b0160: the check exited 1 on main. The lines outside the repository that say how to release (~/.claude/skills/fgraph/SKILL.md, Land and close and the close row; ~/.claude/rules/planning.md, Release) are sent to the ~/.claude session as an inbox note, never edited here."
 check = "bash -c 'grep -q -e \"--minor\" README.md && grep -q -e \"--minor\" docs/reference.md && grep -q -e \"--minor\" docs/domain-model.md && grep -q -e \"--minor\" docs/agents.md'"
 expected_output = "each doc that shows fgraph release says a plain call prints the computed version and its reasons and stops, and that --yes, --patch, --minor and --version tag; its examples show the plan line, then the call that tags"
 created = 2026-12-11 21:34:55+00:00
+started = 2026-12-11 21:55:49+00:00
 
 [[knowledge]]
 kind = "finding"

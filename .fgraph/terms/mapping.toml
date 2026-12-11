@@ -1,3 +1,6 @@
 name = "mapping"
 meaning = "The part of the tracker table that gives, for each kind of item and each bucket, the type, state and tags of its counterpart."
 added = 2026-12-11 11:21:59.650571+00:00
+part_of = [
+    "tracker",
+]

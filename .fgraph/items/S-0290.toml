@@ -37,12 +37,13 @@ commit = "7e08ba7e7ab0ffbb5595b4c974a09da438f1e44b"
 
 [[tasks]]
 id = "T-1621"
-state = "backlog"
+state = "started"
 title = "Add read_team to the tracker port and its Azure DevOps adapter -> Port.read_team gives the team's default area and current iteration"
 description = "It changes src/flowgraph/tracker/port.py (the import, __all__, the stub _reads_no_team, the Port field), src/flowgraph/tracker/port_team.py (new), src/flowgraph/tracker/azure_team.py (new), src/flowgraph/tracker/azure_send.py (open_azure) and tests/tracker/test_azure_team.py (new, a faked send asserting both urls). From the draft of sonnet-s0290: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_team.py"
 expected_output = "src/flowgraph/tracker/port_team.py holds TeamDefaults(area, iteration) and ReadTeam; Port.read_team defaults to a stub raising TrackerError; team_read_by(send, access) of src/flowgraph/tracker/azure_team.py sends GET .../{team}/_apis/work/teamsettings/teamfieldvalues?api-version=7.1 (defaultValue) and GET .../{team}/_apis/work/teamsettings/iterations?$timeframe=current&api-version=7.1 (value[0].path), the team url-quoted, an empty answer giving None, a 401 or 203 raising TokenRefusedError; open_azure wires it"
 created = 2026-12-11 22:46:11+00:00
+started = 2026-12-11 23:09:54+00:00
 
 [[tasks]]
 id = "T-1622"

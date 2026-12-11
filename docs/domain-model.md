@@ -1089,7 +1089,7 @@ its count and each linked item is one line, its id, its bucket and its title.
   first, as the brief reads them, and under `Terms` every term those lines are about, then
   every term those are a kind of or part of, to any depth, nearest first, each with its
   meaning and its edge, spelled as `fgraph graph` spells its edges: `(S-0001#2 about gate)`
-  or `(gate part of lane)`. The walk goes up, where `fgraph about` of a term goes down. A
+  or `(gate part of lane)`. The walk goes up, as `fgraph about` of a term goes. A
   file no live line governs is said so in one line, exit 0; a word that is none of an id,
   a ref, a term and a file is refused, exit 2, in the one line above. A file is read from the disk or from the lines that govern it, never
   from git. `--format json` prints `governed_by` (the nine keys of a line), `kind`

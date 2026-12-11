@@ -9,7 +9,7 @@ meaning and relations as `fgraph show` does, then what is about it and about eve
 each term it is part of or a kind of, and those above them, to any depth.
 """
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Sequence
 from pathlib import Path
 from typing import assert_never
 
@@ -96,20 +96,6 @@ def _feature_links(detail: FeatureDetail, feature: FeatureId, store: Store) -> I
     return ItemLinks(
         feature_id_text(feature), detail.title, links, _terms(detail.about, store), knowledge
     )
-
-
-def terms_under(name: str, over: Mapping[str, tuple[str, ...]]) -> list[str]:
-    """The terms under that term, nearest first: each that names it, then those that name those.
-
-    `over` gives each term the names it is part of or a kind of. A term is listed once, and the
-    walk ends on a term already reached, so a cycle ends it.
-    """
-    reached = [name]
-    for each in reached:
-        reached.extend(
-            under for under, names in over.items() if each in names and under not in reached
-        )
-    return reached[1:]
 
 
 def _term_links(

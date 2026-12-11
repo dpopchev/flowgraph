@@ -142,3 +142,15 @@ about = [
 supersedes = [
     "F-0049#6",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A Spike stated as options through fgraph amend and the tools add_spike and amend is filed as Story S-0276, with the meaning of the term spike; the skill fgraph of ~/.claude is sent an inbox note. On the word of the developer of 2026-12-11 (close)."
+noted = 2026-12-11 06:53:39+00:00
+about = [
+    "spike",
+    "option",
+]
+supersedes = [
+    "F-0049#9",
+]

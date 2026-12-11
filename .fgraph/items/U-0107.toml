@@ -25,7 +25,7 @@ then = "the same external name is printed as before, while the states of a work 
 id = "T-1629"
 state = "blocked"
 title = "Move ExternalName and make_external_name to src/flowgraph/work_item/external_name.py -> one type, item/external.py gone"
-description = "It changes src/flowgraph/work_item/external_name.py (new, moved from src/flowgraph/item/external.py), src/flowgraph/item/external.py (removed), src/flowgraph/tracker/port.py (the import), src/flowgraph/tracker/port_text.py (the import), tests/work_item/test_work_item_external.py (its import) and tests/work_item/test_external_name_home.py (new, docstrings under 100 characters). From the draft of haiku-u0107 at 14985f5ff: the check exited 2 on main; full suite under the sample passed."
+description = "It changes src/flowgraph/work_item/external_name.py (new, moved from src/flowgraph/item/external.py), src/flowgraph/item/external.py (removed), src/flowgraph/tracker/port.py (the import), src/flowgraph/tracker/port_text.py (the import), src/flowgraph/tracker/port_pull.py (the import, since U-0113 moved the pull-request types there), tests/work_item/test_work_item_external.py (its import) and tests/work_item/test_external_name_home.py (new, docstrings under 100 characters). From the draft of haiku-u0107 at 14985f5ff: the check exited 2 on main; full suite under the sample passed."
 check = "uv run pytest -q -p no:cacheprovider tests/work_item/test_external_name_home.py tests/test_subpackage_imports.py"
 expected_output = "src/flowgraph/work_item/external_name.py holds ExternalName, ExternalNameError and make_external_name; src/flowgraph/item/external.py no longer exists; port.py and port_text.py import from the new module; the port's ExternalName is the work_item one; a blank name raises ExternalNameError"
 created = 2026-12-11 22:57:19+00:00
@@ -51,3 +51,8 @@ about = [
     "external-name",
     "tracker",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1629 names src/flowgraph/tracker/port_pull.py: U-0113 moved the pull-request types there after the draft, and its import of ExternalName from flowgraph.item.external breaks once that module is removed. One import line; the check is unchanged. Decided by the coordinator on 2026-12-12 under F-0052#3, on the block of lane haiku-u0107."
+noted = 2026-12-11 23:22:51+00:00

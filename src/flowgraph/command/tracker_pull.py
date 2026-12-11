@@ -41,14 +41,16 @@ from flowgraph.tracker.last import (
 )
 from flowgraph.tracker.port import OpenTracker, Seen, TokenRefusedError
 from flowgraph.tracker.pull import Pulled, Taken, pull_text, pulled
-from flowgraph.tracker.pull_moves import moves_last, moves_lines, moves_of, with_moves
+from flowgraph.tracker.pull_moves import Blocking, moves_last, moves_lines, moves_of, with_moves
 from flowgraph.tracker.push import place_of, token_refused, tracker_access
 from flowgraph.tracker.said import drift_rows, drift_said, push_said
 from flowgraph.tracker.token import read_token
 from flowgraph.work_item import Amendment
 
-# The message of the commits of a pull, typed fgraph when every file is under the record.
-PULLED = "chore: take the text of the counterparts edited in the tracker"
+# What the commits of a pull say they did, typed fgraph when every file is under the record.
+TAKEN = "take the text of the counterparts edited in the tracker"
+PUT_BACK = "put back the text of the counterparts edited in the tracker"
+PULLED = f"chore: {TAKEN}"
 
 
 @dataclass(frozen=True)
@@ -58,6 +60,27 @@ class Answer:
 
     ids: frozenset[str] = frozenset()
     resolution: Resolution | None = None
+
+
+def block_subject(each: Blocking) -> str:
+    """The message of the commit of a started work item's branch that blocks or unblocks it."""
+    if each.blocked:
+        return f"chore: block {each.id} tagged blocked in the tracker"
+    return f"chore: unblock {each.id}, its tag taken off in the tracker"
+
+
+def subject_of(pull: Pulled, removed: Iterable[str]) -> str:
+    """The message of the main commit of a pull: each kind it did named once, the kinds joined
+    by "; ", the take subject when none is named."""
+    kinds = []
+    if pull.taken:
+        kinds.append(TAKEN)
+    if pull.put_back:
+        kinds.append(PUT_BACK)
+    names = ", ".join(removed)
+    if names:
+        kinds.append(f"remove {names} removed in the tracker")
+    return f"chore: {'; '.join(kinds) or TAKEN}"
 
 
 def deviation_text(each: Taken, zone: tzinfo) -> str:
@@ -168,8 +191,10 @@ def pull_said(
     for each in pull.taken:
         _take(each, each.id in started, elsewhere.get(each.id, store), now, zone)
     blocked_in(moves, elsewhere, store, now, config)
+    blocks = {each.id: each for each in moves.blocks}
     for each, where in places.items():
-        commit_written(Written("", PULLED), elsewhere[each], where, open_git, config)
+        message = block_subject(blocks[each]) if each in blocks else PULLED
+        commit_written(Written("", message), elsewhere[each], where, open_git, config)
     removals = removed_on_main(moves, store, now, config)
     done, stepped, failure = put_back(port, pull.put_back, moves.put_back, config.tracker)
     written: Last = {
@@ -180,7 +205,8 @@ def pull_said(
     write_last(record, merged(kept, merged(written, moves_last(moves, stepped))))
     text = pull_text(pull, zone, moves_lines(moves, stepped))
     try:
-        said = commit_written(Written(text, PULLED, also=(LAST,)), store, record, open_git, config)
+        message = subject_of(pull, [each.id for each in moves.removed])
+        said = commit_written(Written(text, message, also=(LAST,)), store, record, open_git, config)
     except GitError:
         restore_last(record, last_text)
         raise

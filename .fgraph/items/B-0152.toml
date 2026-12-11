@@ -20,6 +20,11 @@ depends_on = [
     "B-0154",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0152 on main at cd764bbf2, fgraph installed from that landing: tools/list from fgraph mcp gives complete the properties directory, id, commit, decision, answer (strings) and about, governs (arrays of strings); fgraph complete --help exit 0 lists --commit SHA, --decision TEXT, --answer WORD, --about TERM and --governs PATH."
+on = 2026-12-11 12:36:15+00:00
+
 [criterion]
 observed = "The schema of the tool complete of fgraph mcp takes commit, directory and id alone, so a Spike cannot be completed through it with its decision and its answer."
 expected = "The tool complete takes decision, answer, about and governs, as fgraph complete --decision TEXT --answer WORD --about TERM --governs PATH does."

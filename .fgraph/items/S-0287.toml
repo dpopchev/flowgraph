@@ -46,6 +46,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/functional/test_add_external
 expected_output = "fgraph add story T --given a --when b --then c --external-name AB#7 prints added S-0001 and fgraph show S-0001 prints its external name AB#7; the same for upkeep, bug, spike and feature, and for the mcp add tools by the field external_name; task and term take none"
 created = 2026-12-11 23:19:47+00:00
 
+[[tasks]]
+id = "T-1635"
+state = "backlog"
+title = "Refuse a blank --external-name and one another item holds -> fgraph add exits 2 naming the holder"
+description = "It changes src/flowgraph/across/external_asked.py (new: external_name_asked(text, store) and ExternalNameHeldError, reading the names held by the work items and the Features), src/flowgraph/parser/refusals.py (the two errors), src/flowgraph/parser/added.py, src/flowgraph/parser/command.py (the feature case), tests/functional/test_add_external_name_held.py (new) and docs/reference.md (the external name paragraph). From the draft of sonnet-s0287: the check exited 4 on main."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_add_external_name_held.py"
+expected_output = "a blank name exits 2 with \"an external name is never blank\"; a name a work item or a Feature holds, in any bucket, exits 2 with \"AB#7 is already the external name of S-0001\"; no item is added; for add story, upkeep, bug, spike and feature"
+created = 2026-12-11 23:19:48+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "For the draft of S-0287, from lane sonnet-q0013 on 2026-12-11: (1) the kind read back from a type is ambiguous where two kinds share one (Story and Upkeep as Issue under Q-0014#3): settle it by the kind tag (tracker.tag-KIND), else print a Story line; (2) fgraph add takes no --external-name today (src/flowgraph/parser/add.py, src/flowgraph/mcp/adds.py), and without it the next push creates the counterpart again (src/flowgraph/tracker/push.py creates one for every item with no external name); (3) the Azure DevOps adapter reads no description; (4) whether the Basic GF Issue has an acceptance-criteria field is not confirmed and needs one look at an Issue."

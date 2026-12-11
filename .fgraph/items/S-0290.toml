@@ -17,3 +17,13 @@ filed_during = "S-0280"
 given = "a record with the tracker table of S-0279 and S-0280, and the team validator-tech-enablement_team of the project platform-engineering"
 when = "fgraph config set tracker.team validator-tech-enablement_team, then fgraph tracker plan"
 then = "fgraph config show lists tracker.team and fgraph tracker plan shows the team, as the form F-0051 leaves open (see the open finding)"
+
+[[knowledge]]
+kind = "finding"
+text = "The form of tracker.team is open, for the developer when S-0290 is ordered: (a) with tracker.area or tracker.iteration unset, a push takes the team's default area and current iteration from its team settings (two reads more per push), the coordinator's lead; (b) the key is only listed by fgraph config show and printed by fgraph tracker plan. A new term team (the Azure DevOps team whose board shows the counterparts, part-of tracker) waits on that answer."
+noted = 2026-12-11 17:21:09+00:00
+mark = "open"
+about = [
+    "tracker",
+    "configuration",
+]

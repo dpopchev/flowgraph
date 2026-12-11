@@ -188,7 +188,7 @@ reason = "Filed by the coordinator without docs/reference.md, which its commit 0
 
 [[tasks]]
 id = "T-1558"
-state = "started"
+state = "completed"
 title = "Add external_name to PARTS of tests/feature/test_feature_parts.py -> the parts tests and pyright pass with the new key of a Feature"
 description = "It changes tests/feature/test_feature_parts.py alone: one line in PARTS. A guard: its commit changes a test alone. Re-added in place of T-1555 on the word of the developer of 2026-12-11 (guard); its work is at c8dabbac2."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/feature/test_feature_parts.py && uv run pyright tests/feature/test_feature_parts.py'"
@@ -196,6 +196,8 @@ guard = true
 expected_output = "PARTS of tests/feature/test_feature_parts.py holds external_name=None, so the tests of the file pass and pyright reports no error there"
 created = 2026-12-11 16:53:14+00:00
 started = 2026-12-11 16:53:45+00:00
+completed = 2026-12-11 16:54:08+00:00
+commit = "c8dabbac2"
 
 [[tasks]]
 id = "T-1559"

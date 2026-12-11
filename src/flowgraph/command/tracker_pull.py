@@ -9,7 +9,7 @@ importing command/ would make the two subpackages import each other.
 import argparse
 from collections.abc import Collection, Iterable
 from dataclasses import dataclass
-from datetime import datetime, tzinfo
+from datetime import tzinfo
 from pathlib import Path
 
 from flowgraph.across.feature_item import is_feature_id
@@ -26,8 +26,7 @@ from flowgraph.record.config_file import Resolution
 from flowgraph.record.listing import Bucket
 from flowgraph.record.tracker import Tracker
 from flowgraph.store.store import OpenStore, Store, open_files
-from flowgraph.tracker import push_rows
-from flowgraph.tracker.drift import Drift, DriftRow, New, drifts_of
+from flowgraph.tracker.drift import Drift, DriftRow, New, drifts_of, shown_at
 from flowgraph.tracker.last import (
     LAST,
     Last,
@@ -48,7 +47,7 @@ from flowgraph.tracker.port import (
 )
 from flowgraph.tracker.pull import Pulled, PutBack, Taken, pull_text, pulled
 from flowgraph.tracker.push import place_of, token_refused, tracker_access
-from flowgraph.tracker.said import described, drift_said, push_said
+from flowgraph.tracker.said import drift_rows, drift_said, push_said
 from flowgraph.tracker.token import read_token
 from flowgraph.work_item import Amendment
 
@@ -65,14 +64,6 @@ class Answer:
     resolution: Resolution | None = None
 
 
-def _shown_at(at: str, zone: tzinfo) -> str:
-    """The ISO time as day and minute in the zone; text that is no time is shown as given."""
-    try:
-        return datetime.fromisoformat(at).astimezone(zone).strftime("%Y-%m-%d %H:%M")
-    except ValueError:
-        return at
-
-
 def deviation_text(each: Taken, zone: tzinfo) -> str:
     """The deviation of a started item that takes its text: the fields, the counterpart, who
     changed them there and when, in the zone."""
@@ -80,7 +71,7 @@ def deviation_text(each: Taken, zone: tzinfo) -> str:
     verb, them = ("are", "them") if len(each.fields) > 1 else ("is", "it")
     return (
         f"The {fields} of {each.id} {verb} taken from {each.name} by fgraph tracker pull, as "
-        f"{each.by} changed {them} in the tracker at {_shown_at(each.at, zone)}."
+        f"{each.by} changed {them} in the tracker at {shown_at(each.at, zone)}."
     )
 
 
@@ -136,15 +127,6 @@ def _failed(failure: TrackerError, done: Iterable[PutBack]) -> TrackerError:
     return TrackerError(f"{failure} -- the text of the counterparts put back is kept: {kept}")
 
 
-def _rows(store: Store) -> list[DriftRow]:
-    """Every Feature and work item that names its counterpart, as a row of the drift."""
-    return [
-        DriftRow(row.id, row.external_name, row.title, described(store, row), row.bucket)
-        for row in push_rows(store)
-        if row.external_name
-    ]
-
-
 def answered(
     found: Iterable[Drift | New],
     rows: Iterable[DriftRow],
@@ -193,7 +175,7 @@ def pull_said(
         seen = port.read_all(place_of(config.tracker).area)
     except TokenRefusedError as refused:
         raise token_refused(refused, config.tracker) from refused
-    rows = _rows(store)
+    rows = drift_rows(store)
     found = drifts_of(rows, kept, seen, config.tracker)
     resolution = answer.resolution or config.tracker.resolution_text
     pull = answered(found, rows, seen, resolution, answer.ids)

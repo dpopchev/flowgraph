@@ -80,6 +80,17 @@ def described(store: Store, row: PushRow) -> str:
     return store.load_work_item(parse_work_item_id_of_any_kind(row.id)).description
 
 
+def drift_rows(store: Store) -> list[DriftRow]:
+    """Every Feature and work item that names its counterpart, as a row of the drift."""
+    return [
+        DriftRow(
+            row.id, row.external_name, row.title, described(store, row), row.bucket, row.blocked
+        )
+        for row in push_rows(store)
+        if row.external_name
+    ]
+
+
 def drift_said(
     store: Store, config: Config, open_tracker: OpenTracker, record: Path, open_git: OpenGit
 ) -> Said:
@@ -98,12 +109,7 @@ def drift_said(
         seen = open_tracker(access).read_all(place_of(config.tracker).area)
     except TokenRefusedError as refused:
         raise token_refused(refused, config.tracker) from refused
-    rows = [
-        DriftRow(row.id, row.external_name, row.title, described(store, row), row.bucket)
-        for row in push_rows(store)
-        if row.external_name
-    ]
-    found = drifts_of(rows, kept, seen, config.tracker)
+    found = drifts_of(drift_rows(store), kept, seen, config.tracker)
     return Said(drift_text(found, config.time.zone))
 
 

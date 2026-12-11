@@ -2230,8 +2230,11 @@ fgraph tracker drift
 A value of the tracker is a drift only when it differs from what the record
 implies now and from what `fgraph tracker push` last wrote of it
 (`.fgraph/tracker-last.toml`), so a move of the record not yet pushed is none;
-a description is compared as plain text, its tags stripped, and tags are never
-a drift. With nothing changed it prints `the record and the tracker are in step`
+a description is compared as plain text, its tags stripped. Of the tags, only
+the one `tracker.tag-blocked` names is a drift, listed as the field `blocked`,
+`no` then `yes` for the tag a person put on, the entries split on `;` and
+matched whole, so `blocked-later` is none; a block made in the record, its tag put on or not yet, is none, since
+`.fgraph/tracker-last.toml` keeps the flag last pushed (S-0286). With nothing changed it prints `the record and the tracker are in step`
 and exits 0. It writes nothing, in the record or in the tracker, takes no lock
 and makes no commit; it runs on `main` alone, as the push does, and exits 2
 naming the key or the failure when a key it needs is unset, the token is

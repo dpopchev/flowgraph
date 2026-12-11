@@ -13,3 +13,12 @@ filed_during = "U-0110"
 given = "docs/domain-model.md near lines 167-173 naming how a Task is made a guard, the clause that a guard cannot be made no longer one dropped by U-0110, and fgraph amend taking --guard with no way to clear it (fgraph amend --help)"
 when = "a reader looks up in docs/domain-model.md whether a guard can be made a plain Task again"
 then = "the paragraph says there is no way yet to make a guard a plain Task again (a Task is removed and added anew), as fgraph amend --help shows"
+
+[[tasks]]
+id = "T-1603"
+state = "backlog"
+title = "Add to docs/domain-model.md that a guard is not made a plain Task again -> the paragraph near line 171 says so"
+description = "It changes docs/domain-model.md alone, one sentence after the one naming fgraph amend T-nnnn --guard. fgraph amend --help at 0.55.0 lists --guard and nothing that clears it."
+check = "grep -q -e \"no way yet to make a guard a plain Task again\" docs/domain-model.md"
+expected_output = "the paragraph of docs/domain-model.md near line 171 ends with a sentence saying there is no way yet to make a guard a plain Task again; the Task is removed and added anew"
+created = 2026-12-11 21:40:16+00:00

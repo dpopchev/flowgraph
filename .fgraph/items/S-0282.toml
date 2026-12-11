@@ -97,6 +97,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_pull.py"
 expected_output = "src/flowgraph/tracker/azure_pull.py builds the POST of a pull request (sourceRefName, targetRefName, title, description, workItemRefs, completionOptions.transitionWorkItems false, no autoCompleteSetBy) and the GET by source and target branch with status all, taking the highest pullRequestId as active, completed (with lastMergeCommit.commitId) or abandoned; the url is HOST/org/project/_git/repo/pullrequest/id; 401, 203 or an answer that is no JSON raises TokenRefusedError; open_azure puts both on the Port"
 created = 2026-12-11 18:03:06+00:00
 
+[[tasks]]
+id = "T-1576"
+state = "backlog"
+title = "Read the repository of the pull request from the remote with git -> the url of the remote main tracks, in the https, ssh and visualstudio.com forms"
+description = "It changes src/flowgraph/development/pull_git.py, src/flowgraph/development/work_tree.py (wiring), src/flowgraph/tracker/repository.py, tests/development/git/test_remote_url.py (new, edge: real git with a bare origin) and tests/tracker/test_repository.py. From the draft of opus-s0282: the check exited 4 on main."
+check = "uv run pytest -q -p no:cacheprovider tests/development/git/test_remote_url.py tests/tracker/test_repository.py"
+expected_output = "remote_url(work_tree, beside) of src/flowgraph/development/pull_git.py runs git remote get-url on the remote beside tracks, raising GitError when it tracks none; repository_of reads the ssh v3 and visualstudio.com forms too"
+created = 2026-12-11 18:03:07+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "Under development.merge = pull-request with tracker.name set, the merge of the pull request in Azure DevOps is the approval of the developer: fgraph land opens it, waits, and completes the work item once it is merged, with no --approved, while every other combination under development.approver = developer keeps the refusal that asks for --approved. Why: the developer approves once, where they merge, and the criterion of S-0282 runs as written. Not taken: fgraph land ID --approved to open the pull request (two approvals). S-0282 is worked as ten Tasks from the draft of opus-s0282 on c04dc2fc6: this exception, two splits for make lines, the open, the rerun while open, the completion after the merge at its merge commit with main caught up, the refusal of an abandoned one, the Azure DevOps calls, the repository read from the remote (no key), and a guard of the refusals. A pull request is titled ID and title; a rerun while open pushes nothing; an abandoned one is reactivated, never replaced; an item with no external name is refused. The term repository is added. Decided by the developer on 2026-12-11 (merge approves)."

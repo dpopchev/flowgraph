@@ -19,10 +19,12 @@ then = "it is still refused as a part only a Task states, and the docstring of A
 
 [[tasks]]
 id = "T-1531"
-state = "started"
+state = "completed"
 title = "Name guard in the docstring of Amendment -> the Task parts it lists are output, check and guard"
 description = "It changes src/flowgraph/work_item/amend.py alone: the last paragraph of the docstring of Amendment, \"The output and the check are the parts of a Task\" becoming \"The output, the check and the guard are the parts of a Task\", rewrapped within 100 columns. No command prints the docstring and no test reads it. From the draft of haiku-u0104 at dfc3b201b: the docstring read exited 1 on main and 0 on a scratch copy with the edit; the When printed \"fgraph: error: S-0001 has no guard: only a Task states them\", exit 2."
 check = "uv run python -c 'import ast; m = ast.parse(open(\"src/flowgraph/work_item/amend.py\").read()); c = next(n for n in m.body if isinstance(n, ast.ClassDef) and n.name == \"Amendment\"); s = \" \".join(ast.get_docstring(c).split()); parts = [x for x in s.split(\". \") if \"parts of a Task\" in x]; raise SystemExit(0 if parts and \"guard\" in parts[0] else 1)' && uv run ruff check src/flowgraph/work_item/amend.py && uv run ruff format --check src/flowgraph/work_item/amend.py"
 expected_output = "the docstring of class Amendment in src/flowgraph/work_item/amend.py names guard among the parts of a Task, beside output and check, as TASK_PARTS of the same file does"
 created = 2026-12-11 13:05:24+00:00
 started = 2026-12-11 13:05:41+00:00
+completed = 2026-12-11 13:11:11+00:00
+commit = "028727ecad78caf45d01fd72287cf1e7f5f3856d"

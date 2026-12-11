@@ -1,0 +1,17 @@
+id = "B-0165"
+state = "backlog"
+title = "Cut the drifts fgraph tracker drift stops listing after a fgraph tracker pull that failed at its commit from every one to none"
+description = "Seen by runner opus-s0285 on 2026-12-12 (its run 1a, diff kept at /tmp/claude-1000/s/660220019140/scratchpad/run-s0285/pull1-attempt-a.diff). The last-written file is the baseline of a drift (S-0285#4), so a write of it that is not committed hides the drift."
+about = [
+    "tracker",
+    "drift",
+]
+complexity = "low"
+created = 2026-12-11 22:36:37+00:00
+filed_during = "S-0285"
+
+[criterion]
+observed = "fgraph tracker pull under resolution tracker, with git having no identity, exits 2 printing \"fgraph: error: git has no identity to commit with: set user.name and user.email\" and changes no item file, but leaves .fgraph/tracker-last.toml modified with the tracker's new title and description; fgraph tracker drift then lists no drift for that item, though the item still holds its old title and description."
+expected = "a pull that fails before its commit leaves .fgraph/tracker-last.toml as it was (git status clean), so fgraph tracker drift still lists the title and the description drift of the item."
+steps = "In an empty throwaway repository with no git identity in its environment nor config: fgraph init; set tracker.name azure-devops, tracker.organization, tracker.project, tracker.area, tracker.iteration, the type and state keys and tracker.token-file to a token accepted by a test project; fgraph add feature and one story under it; fgraph tracker push with GIT_AUTHOR_* and GIT_COMMITTER_* set for that one command; in the tracker change the title of the story's counterpart; fgraph config set tracker.resolution-text tracker (with the identity variables); fgraph tracker pull with no identity variables (exit 2); git status --short (shows .fgraph/tracker-last.toml modified); fgraph tracker drift (no line for the story)."
+seen_on = "0.55.0 at 72e47ae73"

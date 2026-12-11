@@ -173,3 +173,13 @@ about = [
     "landing",
     "pull-request",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "catch-up -- main fetched from the remote it tracks and fast-forwarded there, once the tracker answers the pull request merged (proposed by lane opus-s0282)."
+noted = 2026-12-11 18:21:27+00:00
+mark = "open"
+about = [
+    "landing",
+    "pull-request",
+]

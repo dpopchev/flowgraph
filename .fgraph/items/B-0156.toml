@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "B-0152"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0156 on main at 858c5f9cc, fgraph installed from that landing, in an empty throwaway repository: the steps of B-0156 up to fgraph add task, then fgraph amend T-0001 --guard printed \"amended T-0001 of B-0001\", exit 0, and fgraph show T-0001 listed \"guard yes\" with B-0001 in Backlog."
+on = 2026-12-11 13:01:20+00:00
+
 [criterion]
 observed = "fgraph add task warns that T-0001 cannot show red at fgraph complete and says to remove it and add it again with --guard; fgraph amend T-0001 --guard exits 2 with \"fgraph: error: unrecognized arguments: --guard\"; fgraph remove T-0001 --reason x exits 2 with \"fgraph: error: T-0001 cannot be removed: B-0001 is in Backlog\". Nothing is written."
 expected = "A Task of a work item in Backlog can be made a guard before the work item starts: either fgraph amend T-nnnn --guard, or fgraph remove T-nnnn followed by fgraph add task --guard."

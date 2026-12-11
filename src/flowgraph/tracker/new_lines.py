@@ -1,0 +1,65 @@
+"""The line of a counterpart no item of the record names: its kind read back, its add line.
+
+Pure: the new items and the tracker table are given, the text comes back; nothing is written.
+"""
+
+import shlex
+from collections.abc import Iterable
+
+from flowgraph.record.tracker import Tracker
+from flowgraph.tracker.drift import Drift, New
+from flowgraph.tracker.pull import taken_text
+
+# The parts of the criterion of each kind an add takes, each left as TODO in the line.
+_PARTS = {
+    "story": ("given", "when", "then"),
+    "upkeep": ("given", "when", "then"),
+    "bug": ("observed", "expected", "steps", "seen-on"),
+    "spike": ("hypothesis",),
+    "feature": ("criterion",),
+}
+FALLBACK = "story"
+
+
+def _tags(tags: str) -> list[str]:
+    """The entries of a tags text, split on ";" and stripped."""
+    return [each.strip() for each in tags.split(";")]
+
+
+def kind_of(type_: str, tags: str, tracker: Tracker) -> str | None:
+    """The kind of the item a counterpart of that type and tags raises; None for an unmapped type.
+
+    A type the mapping gives one kind is that kind; one shared by several is the one whose kind
+    tag (tracker.tag-KIND) the tags hold alone, else a Story.
+    """
+    mapped = [kind for kind, held in tracker.types.items() if held == type_]
+    if len(mapped) <= 1:
+        return mapped[0] if mapped else None
+    held = _tags(tags)
+    told = [kind for kind in mapped if tracker.tags.get(kind) in held]
+    return told[0] if len(told) == 1 else FALLBACK
+
+
+def add_line(kind: str, new: New) -> str:
+    """The fgraph add line of the kind that raises the new item: the parts of its criterion as
+    TODO, its plain description, its external name and its title, each argument quoted."""
+    parts = " ".join(f"--{part} TODO" for part in _PARTS[kind])
+    description = shlex.quote(taken_text(new.description))
+    name = shlex.quote(new.name)
+    return (
+        f"fgraph add {kind} {parts} --description {description} --external-name {name} "
+        f"-- {shlex.quote(new.title)}"
+    )
+
+
+def new_text(found: Iterable[Drift | New], tracker: Tracker) -> str:
+    """One line per new item among the drifts found: its name, new, its title and its add line,
+    tab-separated; an unmapped type gives the line with no add line."""
+    lines = []
+    for each in found:
+        if not isinstance(each, New):
+            continue
+        kind = kind_of(each.type, each.tags, tracker)
+        line = [each.name, "new", each.title]
+        lines.append("\t".join(line if kind is None else [*line, add_line(kind, each)]) + "\n")
+    return "".join(lines)

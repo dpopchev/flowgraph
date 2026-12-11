@@ -89,7 +89,9 @@ def test_a_counterpart_with_no_title_kept_is_compared_with_the_record() -> None:
 
 def test_a_counterpart_no_item_names_is_new() -> None:
     other = seen(name=ExternalName("AB#9"), title="By hand", tags="x; fgraph")
-    assert found(ROW, None, seen(), other) == (New("AB#9", "By hand"),)
+    assert found(ROW, None, seen(), other) == (
+        New("AB#9", "By hand", "Issue", "x; fgraph", "<div>text</div>"),
+    )
 
 
 def test_an_item_of_the_tracker_with_no_tag_new_is_not_new() -> None:

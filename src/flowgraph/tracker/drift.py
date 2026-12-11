@@ -47,10 +47,14 @@ class Drift:
 
 @dataclass(frozen=True)
 class New:
-    """A counterpart under the area that no item of the record names: its name and title."""
+    """A counterpart under the area that no item of the record names: its name, title, type,
+    tags and description, as the tracker holds them."""
 
     name: str
     title: str
+    type: str = ""
+    tags: str = ""
+    description: str = ""
 
 
 def plain(text: str) -> str:
@@ -117,7 +121,7 @@ def drifts_of(
         if row.name in by_name:
             drifts.extend(_drifts_of_row(row, last.get(row.name, {}), by_name[row.name], tracker))
     drifts.extend(
-        New(name, each.title)
+        New(name, each.title, each.type, each.tags, each.description)
         for name, each in by_name.items()
         if name not in named and tracker.tag_new in _tags(each.tags)
     )

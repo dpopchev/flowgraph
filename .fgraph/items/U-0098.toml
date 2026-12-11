@@ -38,12 +38,14 @@ created = 2026-12-11 04:54:08+00:00
 
 [[tasks]]
 id = "T-1487"
-state = "backlog"
+state = "removed"
 title = "Pin the compact tools array -> at least 900 characters under its baseline of 18692"
 description = "It changes tests/mcp/tools/test_listed_size.py (one test appended). Worked after the key is dropped, which makes it pass (17735 in the sample). A guard is not needed: at its parent the test is absent, exit 4."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider \"tests/mcp/tools/test_listed_size.py::test_the_compact_tools_array_is_900_characters_shorter_than_before\"'"
 expected_output = "tests/mcp/tools/test_listed_size.py holds test_the_compact_tools_array_is_900_characters_shorter_than_before, which asserts the compact JSON of the listed array is at most 17792; the ceiling 18697 stays"
 created = 2026-12-11 04:54:13+00:00
+removed = 2026-12-11 05:08:53+00:00
+reason = "Filed without --guard: its description names only tests/mcp/tools/test_listed_size.py, under development.test_paths, so fgraph complete cannot show its red (the warning printed at its add). T-1488 is the same Task added as a guard. Removed on the word of the developer of 2026-12-11 (refile), once U-0098 started, as U-0098's open finding says."
 
 [[tasks]]
 id = "T-1488"

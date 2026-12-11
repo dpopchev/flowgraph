@@ -1,7 +1,7 @@
 id = "S-0259"
 state = "backlog"
 title = "Raise the forms the hypothesis of a Spike is stated in from a yes or no question to a question or a comparison of options"
-description = "Added on the word of the developer of 2026-12-10 (widen and file). A Spike stated as a question is added, shown and landed with yes or no as before. Exactly one of --hypothesis and the options with their measures is given; at least two options and one measure. From the hand-back of sonnet-criterionforms, read and not run, the yes or no is read at src/flowgraph/criterion/model.py:44-80, src/flowgraph/parser/item_commands.py:21 and :85-111, src/flowgraph/held/file.py:79-90 and :164-174, src/flowgraph/work_item/primitives.py:149-166, src/flowgraph/across/knowledge_list.py:106-112 and the show and brief. The criterion is likely too big for one iteration: at the draft it is broken down into interim leaves, the add and the show first, then the landing, then fgraph complete, fgraph amend and the tools add_spike and amend of fgraph mcp. Not checked: the hand-back reads that the tool land of fgraph mcp takes no decision and no answer (src/flowgraph/mcp/closing.py:20-24). Complexity high is the estimate of the coordinator."
+description = "Added on the word of the developer of 2026-12-10 (widen and file); broken down on the word of the developer of 2026-12-11 (both), from the draft of opus-s0259: U-0097 moves the check of the answer to the Spike, S-0274 adds and shows a Spike of options with a warning at its completion, and S-0259 lands last with the refusal of a word that is none of the options. Its Given and When were rewritten so they can be run once S-0274 lands, the wrong word tried first, since a completed Spike cannot show the refusal. Options through fgraph amend and the tool add_spike of fgraph mcp are not in it (F-0049 open finding). Refusal line: Q-0001 is completed with one of its options as its answer: \"one file\", \"one table\"."
 parent = "F-0049"
 realizes = 9
 about = [
@@ -19,4 +19,4 @@ depends_on = [
 [criterion]
 given = "A record with the development on that holds a started Spike added with --option \"one file\" --option \"one table\" --measure M, its Task completed"
 when = "fgraph land Q-0001 --message T --decision D --answer maybe is run, then the same with --answer \"one file\", then fgraph knowledge"
-then = "The Spike is added and shown with its options and its measures, the landing with one of its options completes it with that option as its answer, and the landing with any other word is refused with a line that names the options"
+then = "The landing with maybe exits 2 with a line that names the options and leaves the Spike in progress, the landing with \"one file\" completes it with that option as its answer, and fgraph knowledge lists its decision with the answer one file"

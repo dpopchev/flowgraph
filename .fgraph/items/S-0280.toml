@@ -45,12 +45,13 @@ commit = "a14c805a8b196fbd0e06f45f2e6f440be3bffaab"
 
 [[tasks]]
 id = "T-1545"
-state = "backlog"
+state = "started"
 title = "Move the port aliases FindWorkItemRows, FindTaskIds, LoadWorkItem and SaveWorkItem out of model.py into ports.py -> model.py at 240 lines or fewer, behavior unchanged"
 description = "It changes src/flowgraph/work_item/model.py (249 lines), src/flowgraph/work_item/ports.py (new) and the modules that import those aliases from model: src/flowgraph/work_item/__init__.py, src/flowgraph/work_item/block.py, src/flowgraph/work_item/verify.py, src/flowgraph/work_item/handed.py, src/flowgraph/work_item/task_commands.py and src/flowgraph/work_item/commands.py. A refactoring under green, giving the external name room on the five states of T3. From the draft of opus-s0280: the check exited 1 on main."
 check = "bash -c 'test $(wc -l < src/flowgraph/work_item/model.py) -le 240 && make lines && uv run pytest -q -p no:cacheprovider tests/work_item tests/story tests/upkeep tests/bug tests/spike'"
 expected_output = "src/flowgraph/work_item/model.py at 240 lines or fewer, the four aliases in src/flowgraph/work_item/ports.py; make lines passes and the work item tests pass unchanged"
 created = 2026-12-11 15:08:06+00:00
+started = 2026-12-11 15:18:11+00:00
 
 [[tasks]]
 id = "T-1546"

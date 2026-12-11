@@ -20,12 +20,14 @@ seen_on = "fgraph 0.51.0"
 
 [[tasks]]
 id = "T-1521"
-state = "backlog"
+state = "removed"
 title = "Add about and governs to the tool land of fgraph mcp -> a land of a Spike gives --about and --governs"
 description = "It changes src/flowgraph/mcp/closing.py (about and governs on the land arguments, no description; the description of text in verify, \"what its criterion printed\", cut), tests/mcp/closing/test_closing_tools.py (the new test), docs/domain-model.md (the list of land arguments) and docs/reference.md (the line on the tools complete and land, which then says they take decision, answer, about and governs). Worked last of the four: it adds 105 characters and cuts 40, the rest paid by the room B-0154 leaves; if that room is not there, cut the description of answer in verify or the shared description of id in src/flowgraph/mcp/moves.py, never raise the ceiling. From the stacked draft of sonnet-b0150 at 7b056bd50: 8881 passed; the first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/closing/test_closing_tools.py::test_a_land_of_a_spike_gives_its_terms_and_files_once_each tests/mcp/tools/test_listed_size.py && uv run pytest -q -p no:cacheprovider tests/mcp && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "The schema of the tool land lists about and governs as lists of strings; a call runs land Q-0001 --decision=no --answer=no --about=gate --about=lint --governs=a.py; the compact tools array is at or under 18697 (18661 in the stacked sample)"
 created = 2026-12-11 11:51:29+00:00
+removed = 2026-12-11 12:24:50+00:00
+reason = "Filed by another coordinator session from the stacked draft of sonnet-b0150, against B-0154#2 (never raise CEILING, cut other descriptions); its behavior is T-1525 and T-1526. Removed on the word of the developer of 2026-12-11 (mine, continue with the bugs)."
 
 [[tasks]]
 id = "T-1525"

@@ -19,6 +19,11 @@ progress = [
 filed_during = "Q-0016"
 amends = "S-0282"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0163 on main at 131a88ec6, fgraph installed from it, on real git with a bare origin and no tracker, by the steps of B-0163: the first fgraph land pushed the branch and held S-0001; after another commit on origin main and a git merge --no-ff of the branch there, then git pull --ff-only, fgraph land S-0001 exited 0 printing \"landed S-0001 at f65698d\", f65698d being git rev-parse --short origin/main, the merge commit; fgraph status lists S-0001 completed at f65698d."
+on = 2026-12-11 22:08:13+00:00
+
 [criterion]
 observed = "fgraph land S-0001, run again after the host merged the pull request, exits 2 printing \"fgraph: error: S-0001 cannot land: its branch lacks what main changed since outside the record: run fgraph sync in WORKTREE first\", and prints no landed line; seen on the fake git of tests/functional/fake_git.py"
 expected = "it exits 0 printing \"landed S-0001 at SHA\" with SHA the merge commit of the host, the work item completed at it"

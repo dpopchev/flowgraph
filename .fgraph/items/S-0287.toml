@@ -91,7 +91,7 @@ commit = "89e026d768fdd9bb9925c0f09ff9f6e92f4afe34"
 
 [[tasks]]
 id = "T-1638"
-state = "started"
+state = "completed"
 title = "Hold that an added line lists nothing the second time and the push creates no second counterpart -> a guard test"
 description = "It changes tests/tracker/test_pull_new_added.py (new: the printed add line run, the second pull says in step, the head of main unchanged, the next push creates nothing) and tests/mcp/tools/test_listed_size.py (the comment line T-1634 committed at 109 characters wrapped onto two, so make check passes lint). A guard: the behavior is made by T-1634 to T-1637."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_new_added.py"
@@ -99,6 +99,8 @@ guard = true
 expected_output = "after the printed add line is run with its TODO parts filled, a second fgraph tracker pull prints \"the record and the tracker are in step\", fgraph tracker push creates no counterpart for that item, and the pull leaves the checkout and the record unchanged"
 created = 2026-12-11 23:19:51+00:00
 started = 2026-12-11 23:52:22+00:00
+completed = 2026-12-11 23:58:13+00:00
+commit = "6a7f60327d064c2df47406f5c449d43de7230dc8"
 
 [[tasks]]
 id = "T-1644"

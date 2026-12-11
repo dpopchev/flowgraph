@@ -20,9 +20,10 @@ seen_on = "0.55.0 at 72e47ae73"
 
 [[tasks]]
 id = "T-1618"
-state = "backlog"
+state = "started"
 title = "Restore the last-written file on a pull commit git refuses -> a refused pull leaves .fgraph/tracker-last.toml as it was"
 description = "It changes src/flowgraph/tracker/last.py (read_last_text and restore_last, write_last unchanged), src/flowgraph/command/tracker_pull.py (import of GitError, the try around commit_written in pull_said, its docstring; PULLED untouched), tests/tracker/test_pull_command.py (the new test, written first and seen red) and docs/reference.md (one sentence in the paragraph on .fgraph/tracker-last.toml under pull). From the draft of haiku-b0165 at 14985f5ff: the test fails on main with (2, False) == (2, True); full suite under the sample 9463 passed. One Task, not a test Task then a fix Task, since a Task whose commit changes tests alone is refused as no guard."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_command.py::test_a_pull_refused_at_its_commit_leaves_the_last_written_as_it_was"
 expected_output = "pull_said reads the text of the last-written file before write_last and, when commit_written raises GitError, puts that text back (or removes the file when there was none) and re-raises; the test test_a_pull_refused_at_its_commit_leaves_the_last_written_as_it_was (fake git refusing its commits for no identity, the fake tracker with an edited title) sees status 2 and the file unchanged"
 created = 2026-12-11 22:43:39+00:00
+started = 2026-12-11 22:44:09+00:00

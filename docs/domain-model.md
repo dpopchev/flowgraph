@@ -921,8 +921,10 @@ take none.
   the next Bug id, its observed the text, its expected the Then of a Story or
   an Upkeep or the expected of a Bug. On an item completed with a commit it also
   holds its steps, the When of a Story or an Upkeep or the steps of a Bug, and its
-  seen on, that commit: a `Reproduced`. An item completed with no commit, or a Bug
-  with no steps of its own, files a Bug of the first form, a `Defect`, with neither.
+  seen on, that commit: a `Reproduced`. An item completed with no commit alone files
+  a Bug of the first form, a `Defect`, with neither. A Bug stated with a test
+  (`--test`), completed with a commit, files a Bug with the same test, seen on
+  that commit.
   Its title is `No at the verify of ID:` and the title of the work item. It joins the Feature of the work item while that
   Feature is not completed, by the rules of an add, else it stands alone.
 - No move goes backwards: the work item stays Completed with its answer, and

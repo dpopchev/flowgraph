@@ -23,9 +23,12 @@ then = "fgraph show of the Task lists guard yes, as fgraph amend T-nnnn --guard 
 
 [[tasks]]
 id = "T-1598"
-state = "backlog"
+state = "completed"
 title = "Add guard to the tool amend of fgraph mcp -> a call with guard true runs fgraph amend ID --guard"
 description = "It changes src/flowgraph/mcp/planning.py (the field guard after check; _options gives a bare --guard for a true boolean and nothing for false), tests/mcp/planning/test_amend_guard.py (new, helpers as tests/mcp/planning/test_amend_test.py), tests/mcp/tools/test_listed_size.py (CEILING 19047 to the size measured, 19143 in the sample, with its comment line, under B-0154#2) and docs/reference.md (after the sentence on add_task and guard: the tool amend takes guard, as fgraph amend --guard does). From the draft of sonnet-s0288 at ec09a17ff: under the sample with CEILING unchanged, test_listed_size.py::test_the_compact_tools_array_is_within_its_ceiling failed (19143 > 19047); with it raised, the full suite 9320 passed."
 check = "uv run pytest -q -p no:cacheprovider tests/mcp/planning/test_amend_guard.py tests/mcp/tools/test_listed_size.py"
 expected_output = "AmendArguments of src/flowgraph/mcp/planning.py has a boolean guard (default false); a call with guard true gives the argv [\"amend\", \"T-0001\", \"--guard\"], with guard false no option; CEILING of tests/mcp/tools/test_listed_size.py raised to the compact size measured"
 created = 2026-12-11 21:28:21+00:00
+started = 2026-12-11 21:28:42+00:00
+completed = 2026-12-11 21:32:04+00:00
+commit = "5111d775c57667d380d6b1bd3d85d465ad3f1e59"

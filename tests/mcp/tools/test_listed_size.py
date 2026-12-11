@@ -13,7 +13,8 @@ pytestmark = pytest.mark.view
 # 18649 of S-0230 and the 48 characters of the phrase of steps, B-0143; 18783 with B-0154
 # 18887 with the about and governs of the tool land, B-0151
 # 19047 with the Spike fields of the tool complete, B-0152
-CEILING = 19047
+# 19122 with the guard of the tool amend, S-0288
+CEILING = 19122
 
 
 def test_the_compact_tools_array_is_within_its_ceiling() -> None:

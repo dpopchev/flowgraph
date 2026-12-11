@@ -130,3 +130,15 @@ about = [
 kind = "deviation"
 text = "The plan of F-0049 grows by three work items, on the word of the developer of 2026-12-11 (both): U-0097 and S-0274 are interim leaves of S-0259, which lands last with its Given and When rewritten to be runnable and its complexity cut from high to low; U-0098 frees the characters of the listed tools before S-0258, whose 10 trims of guidance text were not taken; S-0275 is filed standalone for the test of a Bug on the tools. The terms option and measure are added, each part-of spike."
 noted = 2026-12-11 04:42:26+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The wrong item ids in the warnings of S-0251 and S-0252 are gone: S-0255 and S-0256 removed the warnings, and grep -rn \"until S-025\" src docs tests found nothing at the close of F-0049. Settled on the word of the developer of 2026-12-11 (close)."
+noted = 2026-12-11 06:53:21+00:00
+about = [
+    "criterion",
+    "form",
+]
+supersedes = [
+    "F-0049#6",
+]

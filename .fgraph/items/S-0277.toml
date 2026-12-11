@@ -18,13 +18,14 @@ then = "each time is in Europe/Sofia and says so (2026-12-11 EET; the frame of w
 
 [[tasks]]
 id = "T-1493"
-state = "backlog"
+state = "started"
 title = "Add tests/functional/test_time_zone.py, failing on the criterion of S-0277: a time fgraph prints in text is in the zone time.zone names"
 description = "One new file, tests/functional/test_time_zone.py, no source change. Model: tests/functional/test_dates_utc.py (its fgraph helper on a faked Store, the NOW override); pytestmark = pytest.mark.functional; one assert per test. Clock NOW = 2026-01-01 23:30 UTC, so Europe/Sofia is 2026-01-02 01:30 EET. Each red test runs after fgraph config set time.zone Europe/Sofia unless it says otherwise, in this order: (1) test_a_name_that_is_no_zone_is_refused: config set time.zone NOT-A-ZONE exits 2 and names time.zone on stderr; (2) test_show_lists_the_day_in_the_zone: show ends '  finding  2026-01-02 EET  S-0001#1  the file holds it\\n' (read the present show line of test_dates_utc.py for the exact shape and follow it); (3) test_show_says_the_summer_abbreviation: clock 2026-07-01 23:30 UTC gives '2026-07-02 EEST'; (4) test_a_term_shows_the_day_added_in_the_zone: '  added  2026-01-02 EET\\n'; (5) test_knowledge_lists_the_day_in_the_zone: the knowledge line starts '2026-01-02 EET  finding  S-0001#1  the file holds it'; (6) test_about_lists_the_day_in_the_zone: the day of the line in about S-0001 is 2026-01-02 EET; (7) test_brief_lists_the_day_in_the_zone: the same in brief S-0001; (8) test_watch_heads_the_frame_with_the_offset: watch --count 1 starts '0/1 W  2026-01-02 01:30:00+02:00\\n'. Three more, no mark, passing at once: show --format json holds \"noted\": \"2026-01-01T23:30:00+00:00\" with the zone set; config unset time.zone brings back '2026-01-01 UTC' in show (if unset cannot run before T2, set the key in the record's config file directly and read it back); the watch head is +00:00 with the zone unset. See each marked test fail under --runxfail on the missing zone. Marks come off: (1) in the configuration Task, (8) in the watch Task, (2)(3)(4) in the show Task, (5)(6) in the knowledge and about Task, (7) in the brief Task. Out of bounds: every file of src/, every other test file, README.md, docs/."
 check = "uv run pytest tests/functional/test_time_zone.py -q -p no:cacheprovider && grep -c '^@XFAIL' tests/functional/test_time_zone.py | grep -qx 8"
 guard = true
 expected_output = "created: tests/functional/test_time_zone.py holds 8 red tests, each under its own strict xfail line beginning with @XFAIL (XFAIL = pytest.mark.xfail(strict=True, reason='S-0277: a time fgraph prints says UTC alone')), and 3 tests that pass at once: JSON keeps +00:00 with the zone set, config unset time.zone brings back the UTC day, the watch head is +00:00 with the zone unset"
 created = 2026-12-11 07:23:46+00:00
+started = 2026-12-11 07:25:06+00:00
 
 [[tasks]]
 id = "T-1494"

@@ -57,7 +57,8 @@ class Ran:
 
 
 def _lean(schema: Any, *, root: bool = False) -> Any:
-    """The JSON Schema without title, default, model docstring or a null branch of anyOf."""
+    """The JSON Schema without title, default, model docstring, a null branch of anyOf or a false
+    additionalProperties: the server's own check refuses an unknown argument all the same."""
     if isinstance(schema, list):
         return [_lean(item) for item in schema]
     if not isinstance(schema, dict):
@@ -65,7 +66,9 @@ def _lean(schema: Any, *, root: bool = False) -> Any:
     node = {
         key: (_lean_named(value) if key in ("properties", "$defs") else _lean(value))
         for key, value in schema.items()
-        if key not in ("title", "default") and not (root and key == "description")
+        if key not in ("title", "default")
+        and not (root and key == "description")
+        and not (key == "additionalProperties" and value is False)
     }
     branches = node.get("anyOf")
     if isinstance(branches, list):

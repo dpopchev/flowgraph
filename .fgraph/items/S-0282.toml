@@ -31,12 +31,13 @@ invariants = [
 
 [[tasks]]
 id = "T-1568"
-state = "backlog"
+state = "started"
 title = "Let a landing through a pull request with a tracker set go on without --approved -> check_approved passes it under approver developer"
 description = "It changes src/flowgraph/development/approval.py, tests/development/approval/test_approval_pull_request.py (new) and docs/reference.md (the approval paragraph that shows the HELD line). Per the standing decision of S-0282 (merge approves). From the draft of opus-s0282 at c04dc2fc6: the check exited 4 on main; reproduced that fgraph land under approver developer and pull-request exits 2 with the HELD line."
 check = "uv run pytest -q -p no:cacheprovider tests/development/approval/test_approval_pull_request.py"
 expected_output = "under development.merge = pull-request with tracker.name set, check_approved returns; every other combination under development.approver = developer keeps the HELD refusal"
 created = 2026-12-11 18:03:00+00:00
+started = 2026-12-11 18:03:51+00:00
 
 [[tasks]]
 id = "T-1569"

@@ -1,0 +1,3 @@
+name = "external-name"
+meaning = "The name the tracker gives the counterpart of an item, as AB#123, kept on the item beside its id."
+added = 2026-12-11 11:21:56.523484+00:00

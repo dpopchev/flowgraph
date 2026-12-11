@@ -66,3 +66,13 @@ noted = 2026-12-11 21:52:57+00:00
 about = [
     "lane",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "S-0290 was answered no on its first run: a team with no current iteration made the plan exit 2 with a raw 404. B-0168 fixes that within S-0290's criterion (no current iteration gives none); a fallback to the team's default iteration is a new Story, S-0292, rather than a change to S-0290's criterion, which names the current iteration and would be a halt to change. Why: the developer's own team has no iteration, so without S-0292 tracker.iteration stays set by hand. Not taken: changing S-0290's Then. Decided by the coordinator on 2026-12-12 under F-0052#3."
+noted = 2026-12-11 23:23:38+00:00
+about = [
+    "tracker",
+    "team",
+    "iteration",
+]

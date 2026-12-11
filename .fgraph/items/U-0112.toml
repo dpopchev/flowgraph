@@ -19,13 +19,15 @@ then = "the pull behaves as before and the commit fgraph writes names what it di
 
 [[tasks]]
 id = "T-1641"
-state = "started"
+state = "completed"
 title = "Name each change of fgraph tracker pull in the subject of its commit on main -> take, put back, remove and block each named"
 description = "It changes src/flowgraph/command/tracker_pull.py (constants beside PULLED, block_subject and subject_of, their imports, the subject of the main commit of pull_said, B-0165's restore kept) and tests/tracker/test_pull_subject.py (new, four tests on the fakes of tests/tracker/moved.py, reading FakeGit.subjects). From the draft of haiku-u0112 at 7ea8fb547: the check exited 1 on main (three of four fail, the take case passing as a guard of the kept subject); full suite under the sample 9522 passed."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_subject.py"
 expected_output = "the last commit on main after a pull that takes text keeps \"fgraph: take the text of the counterparts edited in the tracker\"; after a put-back of text it reads \"fgraph: put back the text of the counterparts edited in the tracker\"; after a removal \"fgraph: remove S-0002 removed in the tracker\"; a pull doing several kinds joins them with \"; \""
 created = 2026-12-11 23:32:36+00:00
 started = 2026-12-11 23:33:04+00:00
+completed = 2026-12-11 23:34:59+00:00
+commit = "64c0bd69ab22efda6379e7b40fd4d178967fedef"
 
 [[tasks]]
 id = "T-1642"

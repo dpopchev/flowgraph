@@ -18,7 +18,7 @@ then = "a test fails naming the key that fgraph config show would leave out; wit
 
 [[tasks]]
 id = "T-1591"
-state = "started"
+state = "completed"
 title = "Add a guard test -> every key of the configuration file is listed by fgraph config show, a key left out failing the suite"
 description = "It changes tests/across/test_every_key_listed.py (new, marker view as tests/across/test_show_config.py) alone. A guard: on main every key of ConfigFile is already in KEYS of src/flowgraph/across/record_setting.py, so the test passes on its first run. From the draft of haiku-u0105 at b81eb6602: 46 passed; with a sample key added to _DevelopmentTable and its PURPOSE line, exactly one test failed, its id development.sample_key; make test 9300 passed."
 check = "uv run pytest -q -p no:cacheprovider tests/across/test_every_key_listed.py"
@@ -26,6 +26,8 @@ guard = true
 expected_output = "tests/across/test_every_key_listed.py, parametrized over every dotted key of ConfigFile (table name and the alias or name of the field) with the key as its test id, asserts the key is one of the names of KEYS; it passes with every key listed (46 on main) and fails naming a key left out"
 created = 2026-12-11 20:57:41+00:00
 started = 2026-12-11 20:57:57+00:00
+completed = 2026-12-11 21:00:10+00:00
+commit = "407f4b46f718c029a2c4a24cee2ba34318b145a3"
 
 [[knowledge]]
 kind = "decision"

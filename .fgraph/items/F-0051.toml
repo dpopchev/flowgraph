@@ -57,3 +57,17 @@ about = [
 supersedes = [
     "F-0051#2",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The criterion runs of F-0051 that write to Azure DevOps use the organization DPS-Productlines, the project platform-engineering, and the area and the iteration platform-engineering\\validator-tech-enablement, as the board 1 configuration of the developer's validator repository names them, with the token file of F-0051#4 (path kept in the session's memory); each counterpart a run creates is set to Removed after it. Not taken: a child area for the tests, a separate test project. Still assumed: one area and one iteration for the whole record. Decided by the developer on 2026-12-11 (here)."
+noted = 2026-12-11 15:48:30+00:00
+about = [
+    "tracker",
+    "organization",
+    "area",
+    "iteration",
+]
+supersedes = [
+    "F-0051#4",
+]

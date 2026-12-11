@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "S-0258"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-u0098 through fgraph mcp served in throwaway records, initialize, tools/list, then tools/call status with directory and bogus 1: on a clone at 29aa2736 (02d85c2c^1) 33 tools, compact array 18672, additionalProperties on 33; on a clone at 02d85c2c 33 tools, compact array 17715, additionalProperties on 0; both refused the call with \"the arguments of status are refused: bogus: Extra inputs are not permitted\", isError true. Cut 957 characters. The baseline was 18672 after U-0097, not the 18692 of the title. Class CONFIRMS."
+on = 2026-12-11 05:52:59+00:00
+
 [criterion]
 given = "A record served by fgraph mcp, whose listed tool schemas each carry \"additionalProperties\": false"
 when = "tools/list is asked, then a tool is called with an argument it does not take"

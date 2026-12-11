@@ -18,6 +18,11 @@ progress = [
 ]
 filed_during = "S-0259"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-u0097 on main at 2fef91e4 in a throwaway record (development on, gate true, push off), Spike Q-0001 started with its Task completed: fgraph land Q-0001 --message M --decision D --answer maybe exit 2 \"fgraph: error: Q-0001 is completed with its answer: yes or no\", Q-0001 still in-progress and main unchanged (head 41e30d3); the same with --answer yes exit 0 \"landed Q-0001 at 988811e\", Q-0001 completed with decision D, answer yes. Setup: the runner amended T-0001 to name its test file before its commit, unrelated to U-0097. Class CONFIRMS."
+on = 2026-12-11 05:11:52+00:00
+
 [criterion]
 given = "A record with the development on that holds a started Spike stated as a yes or no question, its Task completed"
 when = "fgraph land Q-0001 --message M --decision D --answer maybe is run, then the same with --answer yes"

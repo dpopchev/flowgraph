@@ -78,13 +78,15 @@ commit = "81d23a953e0e5a3ba29abeb6f6b48d8bc47d219f"
 
 [[tasks]]
 id = "T-1628"
-state = "started"
+state = "completed"
 title = "List a state the record cannot take, as a counterpart moved to its completed state, and put it back or keep it by its resolution -> the item unchanged under every resolution"
 description = "It changes src/flowgraph/tracker/pull_moves.py (StepBack, Moves.put_back, _step through steps_of, the record and asked branches), src/flowgraph/command/tracker_moved.py (put_back: the text put-backs then the steps, taking in _put_back and _failed from tracker_pull.py), src/flowgraph/command/tracker_pull.py, tests/tracker/test_pull_state.py (new), docs/reference.md, docs/domain-model.md and README.md (the fgraph tracker pull row). From the draft of opus-s0286: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_state.py"
 expected_output = "under ask and tracker fgraph tracker pull lists \"S-0002	AB#3	state	To Do	Done	Ada	2026-12-11 10:00\" and commits nothing under ask; under record it prints \"S-0002	AB#3	put back	state\", the fake tracker records the step back to To Do and the kept state is refreshed; fgraph show S-0002 is the same before and after under all three"
 created = 2026-12-11 22:53:38+00:00
 started = 2026-12-11 23:01:39+00:00
+completed = 2026-12-11 23:05:19+00:00
+commit = "d418e338fbe5199be15305d1b71343393900516a"
 
 [[knowledge]]
 kind = "decision"

@@ -1,5 +1,5 @@
 id = "U-0109"
-state = "backlog"
+state = "started"
 title = "Keep the shared setup of the landing tests through a tracker in tests/tracker/pushed.py, not in a test module"
 description = "From lane opus-s0282 on S-0282: no Task named a helper file for the setup."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 18:21:31+00:00
+started = 2026-12-11 21:52:49+00:00
+agent = "haiku-u0109"
 depends_on = [
     "S-0282",
 ]

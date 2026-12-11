@@ -8,6 +8,10 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 11:25:21+00:00
+depends_on = [
+    "B-0154",
+    "B-0152",
+]
 
 [criterion]
 observed = "The schema of the tool land of fgraph mcp takes answer, decision, directory, id and message alone, so the approval of a landing under development.approver = developer cannot be given through it."

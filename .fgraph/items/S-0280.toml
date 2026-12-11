@@ -188,3 +188,8 @@ about = [
 kind = "deviation"
 text = "A Task is added and worked right after T-1547: it adds external_name to PARTS of tests/feature/test_feature_parts.py, a file T-1547 did not name, whose two tests and pyright fail once parts_of carries the key. The behavior and the criterion of S-0280 are unchanged. Decided by the coordinator on 2026-12-11."
 noted = 2026-12-11 15:35:50+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "A guard Task is added and worked right after T-1552: it writes a token file in tests/tracker/test_push_names.py, tests/tracker/test_push_partial.py and tests/tracker/test_push_again.py, which T-1552 did not name and whose 10 tests fail once a push needs tracker.token-file. The behavior and the criterion of S-0280 are unchanged. Decided by the coordinator on 2026-12-11."
+noted = 2026-12-11 16:01:17+00:00

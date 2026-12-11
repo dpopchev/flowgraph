@@ -1,5 +1,5 @@
 id = "S-0283"
-state = "started"
+state = "completed"
 title = "Cut the hand steps between fgraph land and a merged pull request under the agent as approver from two (approve, complete) to none"
 description = "The approval is given on behalf of the developer, with their token, as the developer asked on 2026-12-11. Azure DevOps can refuse an approval by the author of a pull request under a branch policy; the second rule is that case."
 parent = "F-0051"
@@ -11,7 +11,9 @@ about = [
 complexity = "medium"
 created = 2026-12-11 11:23:20+00:00
 started = 2026-12-11 19:25:22+00:00
+completed = 2026-12-11 19:37:05+00:00
 agent = "sonnet-s0283"
+commit = "3894559c2"
 depends_on = [
     "S-0282",
 ]

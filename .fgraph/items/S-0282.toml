@@ -55,13 +55,15 @@ commit = "57a3ea7d1faa678dd3344408e1b5e5dcf4c4f9fd"
 
 [[tasks]]
 id = "T-1570"
-state = "started"
+state = "completed"
 title = "Move the checks and the tag of a landing out of src/flowgraph/command/land.py -> land.py at 185 lines or fewer, the landing unchanged"
 description = "It changes src/flowgraph/command/land.py (250 lines) and src/flowgraph/command/land_checks.py (new). A refactoring under green. From the draft of opus-s0282: the check exited 1 on main and passed on the sample."
 check = "bash -c 'test \"$(wc -l < src/flowgraph/command/land.py)\" -le 185 && test -f src/flowgraph/command/land_checks.py && uv run pytest -q -p no:cacheprovider tests/command/test_land.py tests/command/test_land_tag.py tests/development/land'"
 expected_output = "src/flowgraph/command/land_checks.py holds UNMERGED, Landing, branch_to_land, completed_feature, check_completes, tag_at_merge, check_lands and without_branch, public, imported by src/flowgraph/command/land.py"
 created = 2026-12-11 18:03:02+00:00
 started = 2026-12-11 18:05:06+00:00
+completed = 2026-12-11 18:05:48+00:00
+commit = "b5d86827b5789b280eeb896795a1be598a3db42b"
 
 [[tasks]]
 id = "T-1571"

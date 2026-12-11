@@ -15,3 +15,12 @@ filed_during = "S-0283"
 
 [criterion]
 hypothesis = "With a token of Work Items and Code (Read and write) scope that GET _apis/projects/platform-engineering answers with 200, do the criteria of S-0280, S-0281 (invariant 1), S-0282 and S-0283 hold against the organization DPS-Productlines of F-0051#5, each counterpart and pull request a run creates set to Removed or abandoned after it?"
+
+[[tasks]]
+id = "T-1585"
+state = "backlog"
+title = "Note the proposed answer of Q-0017 with the runs that show it -> a progress note starting with Proposed answer"
+check = "bash -c 'fgraph show Q-0017 --format json | jq -e \".progress[] | select(.text | startswith(\\\"Proposed answer: \\\"))\"'"
+guard = true
+expected_output = "a progress note on Q-0017 starting \"Proposed answer: \" with the decision, each invariant of S-0280 to S-0283 and what its run printed, and the answers to the five questions of S-0283#2"
+created = 2026-12-11 19:47:43+00:00

@@ -52,3 +52,13 @@ check = "bash -c 'uv run pytest -q -p no:cacheprovider \"tests/mcp/tools/test_li
 guard = true
 expected_output = "tests/mcp/tools/test_listed_size.py holds test_the_compact_tools_array_is_900_characters_shorter_than_before, which asserts the compact JSON of the listed array is at most 17792; the ceiling 18697 stays"
 created = 2026-12-11 04:59:56+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "T-1487 is to be removed once U-0098 starts, before its lane is spawned: fgraph remove refused it while U-0098 is in Backlog (\"T-1487 cannot be removed: U-0098 is in Backlog\"); T-1488 is the same Task added as a guard. Removal on the word of the developer of 2026-12-11 (refile), noted by the coordinator."
+noted = 2026-12-11 05:00:08+00:00
+mark = "open"
+about = [
+    "task",
+    "guard",
+]

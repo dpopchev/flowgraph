@@ -1,0 +1,16 @@
+id = "B-0157"
+state = "backlog"
+title = "Cut the warnings of fgraph add task that name remove then add --guard alone as the way to make a Task a guard from every one to none"
+about = [
+    "task",
+    "guard",
+]
+complexity = "low"
+created = 2026-12-11 13:01:21+00:00
+filed_during = "B-0156"
+
+[criterion]
+observed = "fgraph add task of a Task naming only files under development.test_paths exits 0 and warns \"T-0001 cannot show red at fgraph complete: ... if its check is meant to pass on its first run, remove T-0001 and add it again with fgraph add task --guard\", which fgraph remove refuses while B-0001 is in Backlog; it does not name fgraph amend T-0001 --guard."
+expected = "The warning names fgraph amend T-0001 --guard as the way to make the Task a guard."
+steps = "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.invalid\ngit init -q -b main .\nfgraph init\nfgraph config set development.enabled true\nfgraph add bug \"a bug\" --observed x --expected y --steps \"fgraph init\" --seen-on \"fgraph 0.52.0\" --complexity low\nfgraph add task \"Add a test -> it exists\" --parent B-0001 --output \"tests/test_a.py exists\" --check \"test -f tests/test_a.py\" --description \"It changes tests/test_a.py alone.\""
+seen_on = "fgraph 0.52.0 (main at 858c5f9cc)"

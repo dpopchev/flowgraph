@@ -30,7 +30,7 @@ ReadToken = Callable[[Path], str]
 class PushRow:
     """An item of the record the push covers: its id, kind, bucket and title, the id of the
     Feature it is under, none for a Feature or a work item under none, and the external name of
-    its counterpart, none before it has one."""
+    its counterpart, none before it has one, and whether it is blocked."""
 
     id: str
     kind: str
@@ -38,6 +38,7 @@ class PushRow:
     title: str
     under: str | None
     external_name: str | None = None
+    blocked: bool = False
 
 
 @dataclass(frozen=True)

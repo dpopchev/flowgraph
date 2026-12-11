@@ -3,6 +3,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
 
+from flowgraph.feature import BlockedFeature
 from flowgraph.feature.state import named_feature
 from flowgraph.graph import nodes_and_edges
 from flowgraph.item.commands import Written
@@ -53,11 +54,20 @@ def _external_names(store: Store) -> dict[str, str]:
     return names
 
 
+def _blocked_ids(store: Store) -> frozenset[str]:
+    """The id of every work item and Feature that is blocked."""
+    blocked = {row.id for row in rows_by_id(store).values() if row.state == "blocked"}
+    for text in store.features.find_feature_ids():
+        if isinstance(store.features.load_feature(parse_feature_id(text)), BlockedFeature):
+            blocked.add(text)
+    return frozenset(blocked)
+
+
 def push_rows(store: Store) -> list[PushRow]:
     """Every Feature and work item of the record as a row of the push, in no order."""
     nodes, edges = nodes_and_edges(store)
     under = {start: end for kind, start, end in edges if kind == "under"}
-    names = _external_names(store)
+    names, blocked = _external_names(store), _blocked_ids(store)
     return [
         PushRow(
             str(node["id"]),
@@ -66,6 +76,7 @@ def push_rows(store: Store) -> list[PushRow]:
             str(node["title"]),
             under.get(str(node["id"])),
             names.get(str(node["id"])),
+            str(node["id"]) in blocked,
         )
         for node in nodes
         if node["kind"] in KINDS

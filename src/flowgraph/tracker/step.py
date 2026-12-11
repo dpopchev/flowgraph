@@ -1,0 +1,50 @@
+"""The steps of a move: which counterparts to bring in step, from the rows before and after it.
+
+Pure: the rows of the push are given, the steps come back; nothing is sent.
+"""
+
+from collections.abc import Sequence
+
+from flowgraph.record.tracker import Tracker
+from flowgraph.tracker.plan import PlanRow, plan_text
+from flowgraph.tracker.port import ExternalName, Step
+from flowgraph.tracker.push import PushRow
+
+
+def _changed(before: Sequence[PushRow] | None, after: Sequence[PushRow]) -> list[PushRow]:
+    """The rows with an external name that were not before, or whose bucket or blocked flag did
+    change; with no rows before, every row with an external name."""
+    held = {row.id: row for row in before or ()}
+    return [
+        row
+        for row in after
+        if row.external_name
+        and (
+            before is None
+            or row.id not in held
+            or (held[row.id].bucket, held[row.id].blocked) != (row.bucket, row.blocked)
+        )
+    ]
+
+
+def steps_of(
+    before: Sequence[PushRow] | None, after: Sequence[PushRow], tracker: Tracker
+) -> list[Step]:
+    """A Step per item that has an external name and whose bucket or blocked flag changed.
+
+    The Features come first, then the rest by id. With no rows before, every named item is
+    stepped. Raises ConfigError as the plan does when the record names no tracker, no type for
+    the kind of a changed item or no state for its bucket.
+    """
+    changed = sorted(_changed(before, after), key=lambda row: (row.kind != "feature", row.id))
+    plan_text((PlanRow(row.id, row.kind, row.bucket) for row in changed), tracker)
+    return [
+        Step(
+            ExternalName(str(row.external_name)),
+            tracker.states[str(row.bucket)],
+            tracker.tags.get(row.kind),
+            tracker.tag_blocked,
+            row.blocked,
+        )
+        for row in changed
+    ]

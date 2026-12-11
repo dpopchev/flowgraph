@@ -2315,8 +2315,26 @@ fields. Under either, `.fgraph/tracker-last.toml` keeps the `title` and the
 put back fails midway; that failure then exits 2 naming the counterparts put
 back. A commit git refuses puts the file back as it was, so the drift stays listed. Under `ask` nothing is written, the drifts are listed, and `fgraph tracker
 push`, which writes no title or description of a counterpart once created,
-leaves them alone until they are answered. A new item is left to `fgraph
-tracker drift`.
+leaves them alone until they are answered.
+
+Each counterpart under the area that no item names, tagged `tracker.tag-new` (by
+default `fgraph`, an entry matched whole), is listed after the other lines, under
+every resolution and with ids, and nothing is written for it: its external name,
+`new`, its title and a ready `fgraph add` line, tab-separated. The kind of the
+line is read from the type and the tags of the counterpart: a type the mapping
+gives to one kind is that kind; a type shared by several (`Issue`) is told apart
+by exactly one kind tag held (`tracker.tag-story` and the like), else it is a
+Story; a type no kind maps gives the line with no add line. A counterpart in the
+state `tracker.state-removed` names is not listed. The parts of the criterion are
+`TODO`, to fill before the line is run:
+
+```sh
+fgraph tracker pull
+# AB#9	new	Made by hand	fgraph add story --given TODO --when TODO --then TODO --description 'what it is' --external-name 'AB#9' -- 'Made by hand'
+```
+
+Once that line is run, the item names the counterpart, so the next pull lists
+nothing for it and the next push creates no second counterpart.
 
 A counterpart moved to the state `tracker.state-removed` names removes its item
 under every resolution, on `main`, as `fgraph remove` does, in the same commit

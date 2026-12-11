@@ -3262,6 +3262,12 @@ and its merge tool.
   refuses. After a pull under `tracker` or `record`, `.fgraph/tracker-last.toml`
   holds the `description` last written of each counterpart beside its title,
   committed with the item files, and a description equal to it is no drift.
+- `fgraph tracker pull` also lists, after its other lines and under every
+  resolution, each new counterpart (tagged `tracker.tag-new`, not in the removed
+  state) as its name, `new`, its title and a `fgraph add` line with
+  `--description` and `--external-name` and the parts of its criterion as
+  `TODO` (S-0287#2); the kind is read back from the type and the kind tag by
+  `flowgraph.tracker.new_lines`, the Story the fallback. It writes nothing.
 - A drift of a state is a move of the item, never a text (S-0286#1): a
   counterpart moved to the removed state removes its item under every
   resolution, through `remove_named` on `main` as `fgraph remove` does, its

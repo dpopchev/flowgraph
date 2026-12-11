@@ -4,10 +4,11 @@ Pure: the new items and the tracker table are given, the text comes back; nothin
 """
 
 import shlex
-from collections.abc import Iterable
+from collections.abc import Container, Iterable
 
 from flowgraph.record.tracker import Tracker
 from flowgraph.tracker.drift import Drift, New
+from flowgraph.tracker.port import Seen
 from flowgraph.tracker.pull import taken_text
 
 # The parts of the criterion of each kind an add takes, each left as TODO in the line.
@@ -52,12 +53,21 @@ def add_line(kind: str, new: New) -> str:
     )
 
 
-def new_text(found: Iterable[Drift | New], tracker: Tracker) -> str:
-    """One line per new item among the drifts found: its name, new, its title and its add line,
-    tab-separated; an unmapped type gives the line with no add line."""
+def removed_names(seen: Iterable[Seen], tracker: Tracker) -> frozenset[str]:
+    """The external name of each counterpart in the removed state of the tracker."""
+    removed = tracker.states.get("removed")
+    return frozenset(
+        str(each.name) for each in seen if removed is not None and each.state == removed
+    )
+
+
+def new_text(found: Iterable[Drift | New], tracker: Tracker, removed: Container[str] = ()) -> str:
+    """One line per new item among the drifts found, but a counterpart in the removed state:
+    its name, new, its title and its add line, tab-separated; an unmapped type gives the line
+    with no add line."""
     lines = []
     for each in found:
-        if not isinstance(each, New):
+        if not isinstance(each, New) or each.name in removed:
             continue
         kind = kind_of(each.type, each.tags, tracker)
         line = [each.name, "new", each.title]

@@ -45,12 +45,13 @@ commit = "f0a1a1a6d782ff3171f6a1b2565ff4380dc4b3fa"
 
 [[tasks]]
 id = "T-1589"
-state = "backlog"
+state = "started"
 title = "Read the external name a landing through a pull request links where the Tasks of its work item are written -> a Story pushed after its start opens its pull request"
 description = "It changes src/flowgraph/command/land_pull.py (tracked() loads the item with landing.store.load_written or landing.store.load_work_item), tests/tracker/test_land_pull_named.py (new) and docs/domain-model.md (the line on the external name the first run reads). The check exited 4 on main; its one test fails at the parent; sample of all three Tasks, full suite 9252 passed."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_land_pull_named.py"
 expected_output = "with merge pull-request and approver developer, fgraph start S-0001, then fgraph tracker push, the work, then fgraph land S-0001 exits 0 and prints the OPENED lines of tests/functional/test_land_tracker_open.py, not \"it has no counterpart in the tracker\""
 created = 2026-12-11 20:20:42+00:00
+started = 2026-12-11 20:27:11+00:00
 
 [[knowledge]]
 kind = "finding"

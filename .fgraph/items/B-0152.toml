@@ -9,6 +9,9 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 11:25:38+00:00
+depends_on = [
+    "B-0154",
+]
 
 [criterion]
 observed = "The schema of the tool complete of fgraph mcp takes commit, directory and id alone, so a Spike cannot be completed through it with its decision and its answer."

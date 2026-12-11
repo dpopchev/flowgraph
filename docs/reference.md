@@ -2157,6 +2157,23 @@ no commit; a work item added later is created under the name its Feature holds.
 A failure of the tracker while bringing a counterpart in step ends the push with
 exit 2 as a failed create does.
 
+A move of a work item, `fgraph start`, `block`, `unblock`, `complete`, `land` or
+`remove`, brings its counterpart in step in the same run, after the move is
+written and committed: the counterpart takes the state the mapping gives the
+bucket of the item, a blocked item as the tag `tracker.tag-blocked` (by default
+`blocked`) on it; a Feature that a move starts, completes or removes is brought
+in step too. The tracker is never allowed to undo the move: when it is not
+reached, or the token or the mapping is refused, the move stands, the command
+exits 0 and one line on the error output names the items left behind, and the
+next `fgraph tracker push` brings them in step:
+
+```sh
+fgraph start S-0002
+# [WARN] tracker not reached: S-0002 -- fgraph tracker push brings them in step: PATCH ... returned 503
+```
+
+A record with no `tracker.name` makes no call.
+
 It refuses as the plan refuses, before any call to the tracker: a kind with no
 type or a bucket with no state exits 2 naming its key, and nothing is sent;
 then so does the first of `tracker.organization`, `tracker.project`,

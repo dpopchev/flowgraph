@@ -34,9 +34,10 @@ commit = "e7255d263f9c1b81bf4b62982b785e49ac370d07"
 
 [[tasks]]
 id = "T-1613"
-state = "backlog"
+state = "started"
 title = "Say in the docs that a landing run again once main holds the branch is not refused for what main changed outside the record -> docs/reference.md and docs/domain-model.md state it"
 description = "It changes docs/reference.md and docs/domain-model.md alone. From the draft of sonnet-b0163: the check exited 1 on main."
 check = "bash -c 'grep -q \"holds the branch already, it is never refused\" docs/reference.md && grep -q \"holds the branch already, it is never refused\" docs/domain-model.md'"
 expected_output = "docs/reference.md (near the paragraph on the refusal with no gate, about line 1672, and the pull-request section near line 3215) and docs/domain-model.md (the bullet near line 4606) each hold the phrase of the check, citing B-0163"
 created = 2026-12-11 21:56:12+00:00
+started = 2026-12-11 22:02:27+00:00

@@ -1,0 +1,18 @@
+id = "U-0117"
+state = "backlog"
+title = "Keep the shared setup of the tracker pull tests in a helper module, not imported from one test module into another"
+description = "Found by lane sonnet-s0287 on 2026-12-12 (its finding 5); the same smell as U-0109."
+about = [
+    "tracker",
+]
+complexity = "low"
+created = 2026-12-11 23:55:58+00:00
+depends_on = [
+    "S-0287",
+]
+filed_during = "S-0287"
+
+[criterion]
+given = "tests/tracker/test_pull_new_added.py imports IN_STEP and made from the test module tests/tracker/test_pull_new.py"
+when = "uv run pytest -q tests/tracker"
+then = "the tests pass as before, and no module under tests/tracker imports a name from a test_*.py module; the shared names live in a helper module beside tests/tracker/pushed.py"

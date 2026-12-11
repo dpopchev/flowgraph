@@ -5,6 +5,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from flowgraph.development.commit import OpenGit, Said, commit_written
+from flowgraph.development.on_main import check_on_main
 from flowgraph.development.worktrees import written_in
 from flowgraph.item.commands import Written
 from flowgraph.item.id import parse_work_item_id_of_any_kind
@@ -51,8 +52,10 @@ def push_said(
     file that worktree holds, opened by open_store, and committed there, one commit of its
     branch, before the names of main are; the landing brings it to main. When the tracker fails
     midway, the names got before are committed, then its failure is raised, so the restore of a
-    refusal does not take them back.
+    refusal does not take them back. Off main it raises NotOnMainError naming main, as fgraph
+    release does, before the tracker is opened, so nothing is created and nothing committed.
     """
+    check_on_main("fgraph tracker push", "runs", record, open_git)
     places = _written_in(store, record, open_git)
     elsewhere = {each: open_store(where) for each, where in places.items()}
     pushed = push_written(store, config.tracker, open_tracker, elsewhere)

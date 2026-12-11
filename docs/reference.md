@@ -2144,6 +2144,15 @@ the commit of main (B-0162): `fgraph show S-0001` prints `external name AB#2` on
 `main` nor the branch, a move in the worktree brings the counterpart in step,
 and the landing brings the name to the file of `main`.
 
+The push runs on `main` alone, as `fgraph release` does: run in the worktree of
+a work item it exits 2 naming `main`, before the tracker is opened, so it
+creates no counterpart and makes no commit:
+
+```sh
+fgraph tracker push
+# fgraph: error: fgraph tracker push runs on main, in /src/project: /src/project.worktrees/S-0001-first is on wi/S-0001-first
+```
+
 A tracker that refuses or fails midway ends the push with exit 2 naming the
 failure and the items whose names were kept: the names got before it are
 written and committed all the same, and the next run creates only the items

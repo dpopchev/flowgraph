@@ -27,3 +27,12 @@ about = [
     "mapping",
     "external-name",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Two inputs of F-0051 asked of the developer on 2026-12-11 and not answered, to settle before S-0280 starts: (1) whether an organization and project of Azure DevOps exists that the criterion runs may write to; without one each Story from S-0280 on is verified against a local stand-in server alone, which needs a key for the base url of the tracker; (2) where the token is read from, a file under local/ as board 1 did or an environment variable; the Stories assume the configuration names either. Also assumed and not asked: the area and the iteration are one value each for the whole record (tracker.area, tracker.iteration), never per item."
+noted = 2026-12-11 11:23:32+00:00
+mark = "open"
+about = [
+    "tracker",
+]

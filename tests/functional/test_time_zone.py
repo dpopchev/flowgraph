@@ -14,8 +14,6 @@ from tests.functional.command import NOW, Outcome, fgraph
 
 pytestmark = pytest.mark.functional
 
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0277: a time fgraph prints says UTC alone")
-
 LATE = datetime(2026, 1, 1, 23, 30, tzinfo=UTC)
 SUMMER = datetime(2026, 7, 1, 23, 30, tzinfo=UTC)
 ADD_STORY = [
@@ -73,7 +71,6 @@ def test_about_lists_the_day_in_the_zone(tmp_path: Path) -> None:
     assert "2026-01-02 EET" in run(["about", "S-0001"], zoned(tmp_path)).out
 
 
-@XFAIL
 def test_brief_lists_the_day_in_the_zone(tmp_path: Path) -> None:
     assert "2026-01-02 EET" in run(["brief", "S-0001"], zoned(tmp_path)).out
 
@@ -92,7 +89,7 @@ def test_the_json_keeps_the_utc_time_with_the_zone_set(tmp_path: Path) -> None:
     )
 
 
-def test_unset_brings_back_the_utc_day(tmp_path: Path) -> None:
+def test_unset_brings_back_the_day_in_utc(tmp_path: Path) -> None:
     zoned(tmp_path)
     run(["config", "unset", "time.zone"], tmp_path)
     assert run(["show", "S-0001"], tmp_path).out.endswith(

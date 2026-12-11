@@ -92,7 +92,13 @@ def view_said(
             )
         case "brief":
             return brief_output(
-                args.id, args.format, store, record, open_git, not_named=args.not_named
+                args.id,
+                args.format,
+                store,
+                record,
+                open_git,
+                not_named=args.not_named,
+                zone=config.time.zone,
             )
         case "goal":
             return Said(goal_output(args.id, args.hours, store, config.development))

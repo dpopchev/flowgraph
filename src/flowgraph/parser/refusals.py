@@ -26,7 +26,7 @@ from flowgraph.criterion import (
     DecisionError,
     EmptyPartError,
     FailingTestError,
-    RulesError,
+    InvariantsError,
 )
 from flowgraph.development import GateError, GitError
 from flowgraph.development.approval import ApprovalError
@@ -156,7 +156,7 @@ REFUSED = (
     CommitTaskError,
     EmptyPartError,
     CriterionError,
-    RulesError,
+    InvariantsError,
     CasesError,
     FailingTestError,
     ComparisonError,

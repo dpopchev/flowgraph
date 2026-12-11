@@ -16,7 +16,7 @@ BESIDE_MEANS = (
     "given",
     "when",
     "then",
-    "rule",
+    "invariant",
     "case",
     "observed",
     "expected",
@@ -68,13 +68,14 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
     amend.add_argument("--when", metavar="ACTION", help="the action")
     then = amend.add_mutually_exclusive_group()
     then.add_argument(
-        "--then", metavar="STATE", help="the expected state; turns rules or cases back"
+        "--then", metavar="STATE", help="the expected state; turns invariants or cases back"
     )
     then.add_argument(
-        "--rule",
+        "--invariant",
         action="append",
-        metavar="RULE",
-        help="a rule that holds after the action, in place of the Then; once per rule, 2 or more",
+        metavar="INVARIANT",
+        help="an invariant that holds after the action, in place of the Then; once per "
+        "invariant, 2 or more",
     )
     then.add_argument(
         "--case",

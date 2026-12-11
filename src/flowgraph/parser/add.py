@@ -10,7 +10,9 @@ from flowgraph.parser.case import case_split
 def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
     """The parser of each kind of item `fgraph add` takes, under its name."""
     story = new_command(
-        kinds, "story", "new behavior, with its Given / When and its Then, its rules or its cases"
+        kinds,
+        "story",
+        "new behavior, with its Given / When and its Then, its invariants or its cases",
     )
     story.add_argument("title", metavar="TITLE", help="what is true once the Story is completed")
     story.add_argument("--given", required=True, metavar="STATE", help="the initial state")
@@ -18,10 +20,11 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
     then = story.add_mutually_exclusive_group(required=True)
     then.add_argument("--then", metavar="STATE", help="the expected state")
     then.add_argument(
-        "--rule",
+        "--invariant",
         action="append",
-        metavar="RULE",
-        help="a rule that holds after the action, in place of --then; once per rule, 2 or more",
+        metavar="INVARIANT",
+        help="an invariant that holds after the action, in place of --then; once per invariant, "
+        "2 or more",
     )
     then.add_argument(
         "--case",
@@ -55,10 +58,11 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
     then_upkeep = upkeep.add_mutually_exclusive_group(required=True)
     then_upkeep.add_argument("--then", metavar="STATE", help="what still holds")
     then_upkeep.add_argument(
-        "--rule",
+        "--invariant",
         action="append",
-        metavar="RULE",
-        help="a rule that holds after the action, in place of --then; once per rule, 2 or more",
+        metavar="INVARIANT",
+        help="an invariant that holds after the action, in place of --then; once per invariant, "
+        "2 or more",
     )
     then_upkeep.add_argument(
         "--case",

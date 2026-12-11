@@ -41,7 +41,7 @@ NONE: dict[str, str | None] = dict.fromkeys(
         "hypothesis",
         "decision",
         "answer",
-        "rules",
+        "invariants",
         "cases",
         "options",
         "measures",

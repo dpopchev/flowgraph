@@ -21,7 +21,7 @@ from flowgraph.criterion import (
     DecisionError,
     EmptyPartError,
     FailingTestError,
-    RulesError,
+    InvariantsError,
 )
 from flowgraph.held import NoOffsetError, task_row, write_checked
 from flowgraph.held.criterion_file import AnswerFile, ChosenFile
@@ -211,7 +211,7 @@ def read_work_item(
         TaskInProgressError,
         CriterionError,
         CasesError,
-        RulesError,
+        InvariantsError,
         DecisionError,
         FeatureIdError,
         RealizesError,

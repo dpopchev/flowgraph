@@ -5,8 +5,8 @@ from typing import assert_never
 from flowgraph.criterion.cases import Cases
 from flowgraph.criterion.comparison import Chosen, Comparison
 from flowgraph.criterion.failing import Failing
+from flowgraph.criterion.invariants import Invariants
 from flowgraph.criterion.model import Answer, Criterion, Defect, Hypothesis, Reproduced, Scenario
-from flowgraph.criterion.rules import Rules
 
 # The word a run line opens with, before the criterion to run.
 RUN = "run: "
@@ -20,17 +20,17 @@ def _on_one_line(text: str) -> str:
 def run_line(criterion: Criterion) -> str:
     """The run lines of the criterion, or the empty text for none.
 
-    A Scenario is run as its When and its Then, a Bug as its expected; Rules have one line per
-    rule, `run: WHEN -> RULE`, and Cases one per case, `run: WHEN with INPUT -> OUTPUT`; a
-    hypothesis and a comparison have none.
+    A Scenario is run as its When and its Then, a Bug as its expected; Invariants have one line
+    per invariant, `run: WHEN -> INVARIANT`, and Cases one per case, `run: WHEN with INPUT ->
+    OUTPUT`; a hypothesis and a comparison have none.
     """
     match criterion:
         case Scenario():
             return f"{RUN}{_on_one_line(criterion.when)} -> {_on_one_line(criterion.then)}\n"
-        case Rules():
+        case Invariants():
             return "".join(
-                f"{RUN}{_on_one_line(criterion.when)} -> {_on_one_line(rule)}\n"
-                for rule in criterion.rules
+                f"{RUN}{_on_one_line(criterion.when)} -> {_on_one_line(invariant)}\n"
+                for invariant in criterion.invariants
             )
         case Cases():
             return "".join(

@@ -175,7 +175,10 @@ def show_text(detail: StoryDetail | UpkeepDetail, zone: tzinfo = UTC) -> str:
         *about,
         *rated,
         *(field_line(part, text) for part, text in stated.items() if text),
-        *(field_line(f"rule {n}", rule) for n, rule in enumerate(detail.rules or [], start=1)),
+        *(
+            field_line(f"invariant {n}", invariant)
+            for n, invariant in enumerate(detail.invariants or [], start=1)
+        ),
         *(
             field_line(f"case {n}", f"{each.input} => {each.output}")
             for n, each in enumerate(detail.cases or [], start=1)

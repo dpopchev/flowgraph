@@ -1,4 +1,4 @@
-"""The option --rule of add story: exactly one of --then and --rule, and two rules or more."""
+"""The option --invariant of add story: one of --then and --invariant, two invariants or more."""
 
 import argparse
 from collections.abc import Sequence
@@ -8,7 +8,7 @@ from typing import Never
 import pytest
 
 from flowgraph.cli import Store
-from flowgraph.criterion import Rules
+from flowgraph.criterion import Invariants
 from flowgraph.parser.arguments import build_command_line
 from flowgraph.parser.stated import criterion_added
 from flowgraph.store.queue import make_queue
@@ -20,7 +20,7 @@ pytestmark = pytest.mark.edge
 
 CWD = Path("/work")
 BASE = ["add", "story", "a title", "--given", "a state", "--when", "an action"]
-TWO = ["--rule", "one rule", "--rule", "another rule"]
+TWO = ["--invariant", "one invariant", "--invariant", "another invariant"]
 
 
 def parsed(argv: list[str]) -> argparse.Namespace:
@@ -66,39 +66,46 @@ def refused(argv: list[str], capsys: pytest.CaptureFixture[str]) -> tuple[object
     return stopped.value.code, capsys.readouterr().err.splitlines()[-1]
 
 
-def test_two_rules_state_the_then_of_the_story_in_rules() -> None:
-    assert criterion_added(parsed([*BASE, *TWO])) == Rules(
-        "a state", "an action", ("one rule", "another rule")
+def test_two_invariants_state_the_then_of_the_story_in_invariants() -> None:
+    assert criterion_added(parsed([*BASE, *TWO])) == Invariants(
+        "a state", "an action", ("one invariant", "another invariant")
     )
 
 
-def test_a_story_of_two_rules_is_added() -> None:
+def test_a_story_of_two_invariants_is_added() -> None:
     outcome = added([*BASE, *TWO])
     assert (outcome.status, outcome.out) == (0, "added S-0001\n")
 
 
-def test_a_rule_beside_a_then_exits_2_naming_both(capsys: pytest.CaptureFixture[str]) -> None:
-    assert refused([*BASE, "--then", "another", "--rule", "one rule"], capsys) == (
+def test_an_invariant_beside_a_then_exits_2_naming_both(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    assert refused([*BASE, "--then", "another", "--invariant", "one invariant"], capsys) == (
         2,
-        "fgraph add story: error: argument --rule: not allowed with argument --then",
+        "fgraph add story: error: argument --invariant: not allowed with argument --then",
     )
 
 
-def test_neither_then_nor_rule_exits_2_naming_both(capsys: pytest.CaptureFixture[str]) -> None:
+def test_neither_then_nor_invariant_exits_2_naming_both(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
     assert refused(BASE, capsys) == (
         2,
-        "fgraph add story: error: one of the arguments --then --rule --case is required",
+        "fgraph add story: error: one of the arguments --then --invariant --case is required",
     )
 
 
-def test_one_rule_alone_exits_2_with_the_refusal_of_rules() -> None:
-    outcome = added([*BASE, "--rule", "one rule"])
+def test_one_invariant_alone_exits_2_with_the_refusal_of_invariants() -> None:
+    outcome = added([*BASE, "--invariant", "one invariant"])
     assert (outcome.status, outcome.err.splitlines()[-1]) == (
         2,
-        "fgraph: error: a Then stated in rules takes 2 rules or more, not 1",
+        "fgraph: error: a Then stated in invariants takes 2 invariants or more, not 1",
     )
 
 
-def test_a_blank_rule_exits_2_naming_its_number() -> None:
-    outcome = added([*BASE, "--rule", "one rule", "--rule", " "])
-    assert (outcome.status, outcome.err.splitlines()[-1]) == (2, "fgraph: error: rule 2 is empty")
+def test_a_blank_invariant_exits_2_naming_its_number() -> None:
+    outcome = added([*BASE, "--invariant", "one invariant", "--invariant", " "])
+    assert (outcome.status, outcome.err.splitlines()[-1]) == (
+        2,
+        "fgraph: error: invariant 2 is empty",
+    )

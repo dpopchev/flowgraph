@@ -1,4 +1,4 @@
-"""The option --case of add story: exactly one of --then, --rule and --case, two cases or more."""
+"""The option --case of add story: one of --then, --invariant and --case, two cases or more."""
 
 import argparse
 from collections.abc import Sequence
@@ -109,7 +109,7 @@ def test_one_case_alone_exits_2_with_the_least() -> None:
     )
 
 
-@pytest.mark.parametrize("other", [["--then", "another"], ["--rule", "one rule"]])
+@pytest.mark.parametrize("other", [["--then", "another"], ["--invariant", "one invariant"]])
 def test_a_case_beside_another_form_exits_2_naming_both(
     other: list[str], capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -120,5 +120,5 @@ def test_a_case_beside_another_form_exits_2_naming_both(
 def test_none_of_the_three_exits_2_naming_all(capsys: pytest.CaptureFixture[str]) -> None:
     assert refused(BASE, capsys) == (
         2,
-        "fgraph add story: error: one of the arguments --then --rule --case is required",
+        "fgraph add story: error: one of the arguments --then --invariant --case is required",
     )

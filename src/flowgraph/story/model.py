@@ -5,7 +5,7 @@ Each Story name stands for the name of the shared work item (`flowgraph.work_ite
 
 from collections.abc import Collection
 
-from flowgraph.criterion import Cases, Rules, Scenario
+from flowgraph.criterion import Cases, Invariants, Scenario
 from flowgraph.work_item import (
     CompletedWorkItem,
     FindWorkItemRows,
@@ -34,8 +34,8 @@ from flowgraph.work_item import (
     work_item_row,
 )
 
-# The kind of a Story: its Then is stated as one state, as rules or as cases.
-STORY = make_kind("Story", "a", "S", Scenario, Rules, Cases)
+# The kind of a Story: its Then is stated as one state, as invariants or as cases.
+STORY = make_kind("Story", "a", "S", Scenario, Invariants, Cases)
 
 StoryId = WorkItemId
 Story = WorkItem

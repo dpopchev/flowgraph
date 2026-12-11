@@ -93,8 +93,8 @@ class WorkItemRow:
 class WorkItemDetail:
     """One work item with its criterion and its Tasks as plain data, as a view reads it whole.
 
-    The parts of its criterion are those its kind states; the others are empty, its rules and its
-    cases none where it states none, and so its options and its measures. Its reason and
+    The parts of its criterion are those its kind states; the others are empty, its invariants and
+    its cases none where it states none, and so its options and its measures. Its reason and
     what it waits on while it is blocked; its reason alone once it is removed; both empty
     otherwise. What it realizes is the place of the criterion of its Feature, and what is
     realized the text of that criterion, set by the view that reads the Feature: empty where it
@@ -109,7 +109,7 @@ class WorkItemDetail:
     given: str = ""
     when: str = ""
     then: str = ""
-    rules: list[str] | None = None
+    invariants: list[str] | None = None
     cases: list[CaseRow] | None = None
     observed: str = ""
     expected: str = ""

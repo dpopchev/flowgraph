@@ -20,15 +20,15 @@ from flowgraph.criterion import (
     NoCommit,
     OpenCriterion,
     criterion_compared,
+    criterion_invariants,
     criterion_parts,
-    criterion_rules,
     make_cases,
     make_comparison,
     make_defect,
     make_failing,
     make_hypothesis,
+    make_invariants,
     make_reproduced,
-    make_rules,
     make_scenario,
 )
 from flowgraph.held.criterion_file import (
@@ -41,18 +41,18 @@ from flowgraph.held.criterion_file import (
     DefectFile,
     FailingFile,
     HypothesisFile,
+    InvariantsFile,
     ReproducedFile,
-    RulesFile,
 )
 
 
 def criterion_primitives(criterion: Criterion) -> dict[str, object]:
-    """The criterion as the primitives its table holds: its parts, its rules or cases, and its
-    options and measures."""
-    rules = criterion_rules(criterion)
+    """The criterion as the primitives its table holds: its parts, its invariants or cases, and
+    its options and measures."""
+    invariants = criterion_invariants(criterion)
     held: dict[str, object] = {**criterion_parts(criterion), **criterion_compared(criterion)}
-    if rules:
-        held["rules"] = rules
+    if invariants:
+        held["invariants"] = invariants
     if isinstance(criterion, Cases):
         held["cases"] = [{"input": each.input, "output": each.output} for each in criterion.cases]
     return held
@@ -67,8 +67,8 @@ def criterion_held(held: AnyCriterionFile) -> OpenCriterion:
     match held:
         case CriterionFile():
             return make_scenario(held.given, held.when, held.then)
-        case RulesFile():
-            return make_rules(held.given, held.when, held.rules)
+        case InvariantsFile():
+            return make_invariants(held.given, held.when, held.invariants)
         case CasesFile():
             return make_cases(
                 held.given, held.when, [(each.input, each.output) for each in held.cases]
@@ -99,7 +99,7 @@ def decision_held(held: AnyCriterionFile) -> Decision | None:
             return Decision(held.decision, held.answer)
         case (
             CriterionFile()
-            | RulesFile()
+            | InvariantsFile()
             | CasesFile()
             | DefectFile()
             | ReproducedFile()

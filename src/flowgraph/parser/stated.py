@@ -16,8 +16,8 @@ from flowgraph.criterion import (
     make_decision,
     make_failing,
     make_hypothesis,
+    make_invariants,
     make_reproduced,
-    make_rules,
     make_scenario,
 )
 from flowgraph.development.commit import OpenGit
@@ -31,11 +31,12 @@ from flowgraph.work_item import Amendment, make_complexity
 def criterion_added(args: argparse.Namespace) -> OpenCriterion:
     """The criterion the arguments of an add state, in the form the kind added takes.
 
-    A Story given --rule states its Then in rules, one given --case in cases; a Spike given
-    --option compares its options on its measures. Raises EmptyPartError naming the first part
-    that is blank, FailingTestError when a Bug's --test is not PATH::NAME on one line, RulesError
-    or CasesError when fewer rules or cases are given than the Then takes, and ComparisonError
-    when a Spike's options or measures are malformed or --measure is given with --hypothesis.
+    A Story given --invariant states its Then in invariants, one given --case in cases; a Spike
+    given --option compares its options on its measures. Raises EmptyPartError naming the first
+    part that is blank, FailingTestError when a Bug's --test is not PATH::NAME on one line,
+    InvariantsError or CasesError when fewer invariants or cases are given than the Then takes,
+    and ComparisonError when a Spike's options or measures are malformed or --measure is given
+    with --hypothesis.
     """
     match args.kind:
         case "bug":
@@ -48,8 +49,8 @@ def criterion_added(args: argparse.Namespace) -> OpenCriterion:
             if args.measure is not None:
                 raise ComparisonError("--measure goes with --option, not --hypothesis")
             return make_hypothesis(args.hypothesis)
-        case "story" | "upkeep" if args.rule is not None:
-            return make_rules(args.given, args.when, args.rule)
+        case "story" | "upkeep" if args.invariant is not None:
+            return make_invariants(args.given, args.when, args.invariant)
         case "story" | "upkeep" if args.case is not None:
             return make_cases(args.given, args.when, args.case)
         case _:
@@ -84,7 +85,7 @@ def deviation_given(args: argparse.Namespace, now: Now) -> KnowledgeLine | None:
 def amendment_given(args: argparse.Namespace, amended: str | None, store: Store) -> Amendment:
     """The parts of a work item, a Feature or a Task the arguments of an amend rewrite.
 
-    The Then is one state, or the rules or the cases given; amended is the work item whose
+    The Then is one state, or the invariants or the cases given; amended is the work item whose
     dependencies are rewritten, none for a Feature. Raises the refusals of the ids and terms read.
     """
     return Amendment(
@@ -93,7 +94,7 @@ def amendment_given(args: argparse.Namespace, amended: str | None, store: Store)
         given=args.given,
         when=args.when,
         then=args.then,
-        rules=None if args.rule is None else tuple(args.rule),
+        invariants=None if args.invariant is None else tuple(args.invariant),
         cases=None if args.case is None else tuple(args.case),
         observed=args.observed,
         expected=args.expected,

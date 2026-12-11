@@ -111,3 +111,14 @@ about = [
     "tracker",
     "token",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The criterion run of S-0283 on main at 3894559c2 is not made: each invariant approves or completes a pull request in Azure DevOps and the token is expired (S-0280#4); it waits with S-0280, S-0281 and S-0282 for a token of Work Items and Code (Read and write) scope. The lane's suite held the three invariants against a fake (make check 9237 passed at 624ec3367)."
+noted = 2026-12-11 19:37:25+00:00
+mark = "open"
+about = [
+    "tracker",
+    "token",
+    "pull-request",
+]

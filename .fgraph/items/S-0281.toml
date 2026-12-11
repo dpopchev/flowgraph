@@ -1,5 +1,5 @@
 id = "S-0281"
-state = "backlog"
+state = "started"
 title = "Cut the commands it takes to bring a counterpart in step after a move of its work item from one to none"
 description = "The baseline is one command, fgraph tracker push, after each move. A move never depends on the network: the write to the tracker comes after the record is written and never undoes it."
 parent = "F-0051"
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-11 11:23:06+00:00
+started = 2026-12-11 17:27:37+00:00
+agent = "sonnet-s0281"
 depends_on = [
     "S-0280",
 ]

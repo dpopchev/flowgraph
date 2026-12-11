@@ -130,3 +130,8 @@ about = [
     "counterpart",
     "blocked",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "A Task is added and worked before the guard T-1566: it sorts one import in src/flowgraph/across/tracker_keys.py, which T-1561 left failing ruff (I001) and which make check found only at the last Task, as B-0127 holds. The behavior and the criterion of S-0281 are unchanged. Decided by the coordinator on 2026-12-11."
+noted = 2026-12-11 17:38:33+00:00

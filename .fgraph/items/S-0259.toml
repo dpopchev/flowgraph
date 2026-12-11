@@ -5,18 +5,18 @@ description = "Added on the word of the developer of 2026-12-10 (widen and file)
 parent = "F-0049"
 realizes = 9
 about = [
-    "criterion",
-    "form",
     "spike",
+    "form",
+    "criterion",
+    "option",
 ]
-complexity = "high"
+complexity = "low"
 created = 2026-12-10 08:00:14+00:00
 depends_on = [
-    "S-0252",
-    "S-0262",
+    "S-0274",
 ]
 
 [criterion]
-given = "A record with the development on, where fgraph add spike takes --hypothesis alone and fgraph land of a Spike takes yes or no as its answer"
-when = "fgraph add spike TITLE with one --option per option and one --measure per measure is run, then fgraph show of the Spike, then fgraph land of it with its decision and one of its options as the answer, then with a word that is none of its options"
+given = "A record with the development on that holds a started Spike added with --option \"one file\" --option \"one table\" --measure M, its Task completed"
+when = "fgraph land Q-0001 --message T --decision D --answer maybe is run, then the same with --answer \"one file\", then fgraph knowledge"
 then = "The Spike is added and shown with its options and its measures, the landing with one of its options completes it with that option as its answer, and the landing with any other word is refused with a line that names the options"

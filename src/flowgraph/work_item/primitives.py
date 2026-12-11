@@ -32,6 +32,7 @@ from flowgraph.task import make_started_tasks
 from flowgraph.work_item.agent import agent_written
 from flowgraph.work_item.block import blocked_work_item
 from flowgraph.work_item.depends import id_held, relations_held, relations_primitives
+from flowgraph.work_item.external_name import held_external_name_or_none
 from flowgraph.work_item.handed import agent_text, handed_work_item
 from flowgraph.work_item.held_file import (
     BlockedItemFile,
@@ -206,7 +207,8 @@ def item_held(held: HeldItemFile, kind: Kind, kinds: Sequence[Kind] = ()) -> Wor
     item = replace(item, knowledge=tuple(knowledge_held(line) for line in held.knowledge))
     for line in held.progress:
         item = progressed_work_item(item, progress_held(line))
-    item = replace(item, relations=relations, external_name=held.external_name)
+    external = held_external_name_or_none(held.external_name)
+    item = replace(item, relations=relations, external_name=external)
     match held:
         case ItemFile():
             return item

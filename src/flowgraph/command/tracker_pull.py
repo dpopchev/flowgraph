@@ -15,6 +15,7 @@ from pathlib import Path
 from flowgraph.across.feature_item import is_feature_id
 from flowgraph.command.amend import amend_named
 from flowgraph.development.commit import OpenGit, Said, commit_written
+from flowgraph.development.git import GitError
 from flowgraph.development.on_main import check_on_main
 from flowgraph.development.worktrees import written_in
 from flowgraph.item.commands import Written
@@ -27,7 +28,15 @@ from flowgraph.record.tracker import Tracker
 from flowgraph.store.store import OpenStore, Store, open_files
 from flowgraph.tracker import push_rows
 from flowgraph.tracker.drift import Drift, DriftRow, New, drifts_of
-from flowgraph.tracker.last import LAST, Last, merged, read_last, write_last
+from flowgraph.tracker.last import (
+    LAST,
+    Last,
+    merged,
+    read_last,
+    read_last_text,
+    restore_last,
+    write_last,
+)
 from flowgraph.tracker.port import (
     ExternalName,
     OpenTracker,
@@ -173,8 +182,9 @@ def pull_said(
     in its worktree there, one commit of its branch; under record each counterpart is put back;
     under ask nothing is written. Under tracker and record the title and the description are kept
     as last written, in one commit with the item files, kept also when a put back fails midway,
-    whose failure is then raised. Off main it raises NotOnMainError; an unset key, a refused
-    token and a TrackerError of the read are raised before any write.
+    whose failure is then raised; a commit git refuses puts the file back as it was.
+    Off main it raises NotOnMainError; an unset key, a refused token and a TrackerError
+    of the read are raised before any write.
     """
     check_on_main("fgraph tracker pull", "runs", record, open_git)
     kept = read_last(record)
@@ -201,14 +211,19 @@ def pull_said(
         each.name: {"title": each.title, "description": each.description}
         for each in (*pull.taken, *done)
     }
+    last_text = read_last_text(record)
     write_last(record, merged(kept, written))
-    said = commit_written(
-        Written(pull_text(pull, config.time.zone), PULLED, also=(LAST,)),
-        store,
-        record,
-        open_git,
-        config,
-    )
+    try:
+        said = commit_written(
+            Written(pull_text(pull, config.time.zone), PULLED, also=(LAST,)),
+            store,
+            record,
+            open_git,
+            config,
+        )
+    except GitError:
+        restore_last(record, last_text)
+        raise
     if failure is not None:
         raise _failed(failure, done)
     return said

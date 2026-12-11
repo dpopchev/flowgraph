@@ -51,3 +51,18 @@ def write_last(record: Path, last: Last) -> None:
     path = record / LAST
     if not path.is_file() or path.read_text(encoding="utf-8") != text:
         path.write_text(text, encoding="utf-8")
+
+
+def read_last_text(record: Path) -> str | None:
+    """Adapter: the file as its text, as last written; None when it is not there."""
+    path = record / LAST
+    return path.read_text(encoding="utf-8") if path.is_file() else None
+
+
+def restore_last(record: Path, text: str | None) -> None:
+    """Adapter: put the file back to its text from read_last_text, or remove it when none."""
+    path = record / LAST
+    if text is None:
+        path.unlink(missing_ok=True)
+    else:
+        path.write_text(text, encoding="utf-8")

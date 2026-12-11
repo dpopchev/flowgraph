@@ -18,6 +18,11 @@ progress = [
 ]
 filed_during = "S-0290"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on main at 87641c6da, fgraph installed from it, in a throwaway record: fgraph config set tracker.team \" \" exited 2 printing \"fgraph: error: tracker.team is \" \": it takes a team name\"; tests/record/config/test_config_tracker_blank.py holds the team row between project and token-file (the check: 1 passed); make check passed at the landing."
+on = 2026-12-11 23:36:22+00:00
+
 [criterion]
 given = "fgraph config set tracker.team with a blank value refused naming \"a team name\" (S-0290), a case tests/record/config/test_config_tracker_blank.py does not list"
 when = "fgraph config set tracker.team \" \""

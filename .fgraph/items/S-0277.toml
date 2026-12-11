@@ -123,6 +123,16 @@ started = 2026-12-11 08:34:55+00:00
 completed = 2026-12-11 08:35:33+00:00
 commit = "f51ca9988da22db9b2960861f9d82bd19e19a2dc"
 
+[[tasks]]
+id = "T-1513"
+state = "backlog"
+title = "Rename test_an_entry_noted_late_in_utc_is_listed_on_its_utc_day_with_no_zone of tests/knowledge/test_knowledge_text.py -> no test name there holds utc_day"
+description = "Changes the output of T-1497 of S-0277 (completed), on the word of the developer of 2026-12-11 (task): a rename only, so that the check of T-1498 (! grep -rq utc_day src tests) can pass. Worked before T-1498 is completed; the uncommitted files of T-1498 in the worktree are not part of this Task and are not committed with it. Files changed: tests/knowledge/test_knowledge_text.py (the one test name, no other line). Out of bounds: every other file."
+check = "! grep -q utc_day tests/knowledge/test_knowledge_text.py && uv run pytest tests/knowledge/test_knowledge_text.py -q -p no:cacheprovider"
+guard = true
+expected_output = "changed: tests/knowledge/test_knowledge_text.py, its test test_an_entry_noted_late_in_utc_is_listed_on_its_utc_day_with_no_zone renamed test_an_entry_noted_late_in_utc_is_listed_on_its_day_in_utc_with_no_zone, its body unchanged; the file holds no word utc_day and its tests pass"
+created = 2026-12-11 08:40:03+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "Every time a text renderer of fgraph prints is shown in the zone the configuration key time.zone names (an IANA name, as Europe/Sofia), said by its abbreviation (2026-12-11 EET), the frame of watch with its offset; with time.zone unset it stays the day in UTC followed by UTC, as S-0197#3 ruled. Times stay stored in UTC and the JSON keeps +00:00, since other tools read it. Not taken: JSON times converted to the configured zone too. Decided by the developer on 2026-12-11 (file), in place of S-0197#3."

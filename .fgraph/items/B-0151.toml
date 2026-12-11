@@ -1,5 +1,5 @@
 id = "B-0151"
-state = "started"
+state = "completed"
 title = "Cut the Spikes whose decision the tool land of fgraph mcp cannot keep as a standing line about its terms and governing its files from every one to none"
 description = "From the inbox note 2026-12-11-claude-mcp-tool-flags.md, sent by the coordinator session of ~/.claude on 2026-12-11 after a read-only audit of its text against fgraph 0.51.0; filed as its sender wrote it. Read again on 2026-12-11 by the coordinator of this record from the schema the server of fgraph 0.51.0 serves: it holds. It names the same tool as B-0150."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-11 11:25:31+00:00
 started = 2026-12-11 12:24:44+00:00
+completed = 2026-12-11 12:29:39+00:00
 agent = "haiku-b0151"
+commit = "0d733d589"
 
 [criterion]
 observed = "The schema of the tool land of fgraph mcp takes answer, decision, directory, id and message alone: no about and no governs, so the decision of a Spike landed through it names no term and governs no file."

@@ -41,8 +41,10 @@ def tracker_command(
         "tracker.resolution-text: under tracker the item takes them, under record the "
         "counterpart is put back, under ask the drift is listed and nothing is written; remove "
         "each item whose counterpart was moved to the removed state, naming who moved it and "
-        "when, and list any other state as asked; print one line per item taken, put back or "
-        "removed, then each drift asked",
+        "when, and list any other state as asked; block each started work item whose "
+        "counterpart was tagged blocked, naming who tagged it and when, and unblock it once "
+        "the tag is taken off; print one line per item taken, put back, removed, blocked or "
+        "unblocked, then each drift asked",
     )
     pull.add_argument(
         "ids",

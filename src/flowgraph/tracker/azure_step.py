@@ -63,7 +63,10 @@ def stepped_by(send: Send, access: TrackerAccess) -> StepCounterpart:
         if held.get("System.State") != each.state:
             ops.append(PatchOp("add", "/fields/System.State", each.state))
         if set(wanted) != set(tags):
-            ops.append(PatchOp("add", "/fields/System.Tags", f"{SEPARATOR} ".join(wanted)))
+            # An add of System.Tags merges into the tags held, keeping a tag left out;
+            # a replace sets them.
+            verb = "replace" if "System.Tags" in held else "add"
+            ops.append(PatchOp(verb, "/fields/System.Tags", f"{SEPARATOR} ".join(wanted)))
         if ops:
             sent = _write(access, each.name, tuple(ops))
             read(sent, send(sent))

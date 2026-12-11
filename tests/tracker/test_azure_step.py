@@ -64,14 +64,23 @@ def test_a_counterpart_in_another_state_is_patched_in_its_state_alone() -> None:
 
 def test_a_blocked_item_adds_the_blocked_tag_and_keeps_the_tag_of_a_person() -> None:
     sent = run([got("Doing", "story; mine"), Answer(200, b"{}")], step(blocked=True)).sent[1]
-    assert [(op.path, op.value) for op in sent.body] == [
-        ("/fields/System.Tags", "mine; story; blocked")
+    assert [(op.op, op.path, op.value) for op in sent.body] == [
+        ("replace", "/fields/System.Tags", "mine; story; blocked")
     ]
 
 
 def test_an_unblocked_item_drops_the_blocked_tag_alone() -> None:
     sent = run([got("Doing", "blocked; mine; story"), Answer(200, b"{}")], step()).sent[1]
-    assert [(op.path, op.value) for op in sent.body] == [("/fields/System.Tags", "mine; story")]
+    assert [(op.op, op.path, op.value) for op in sent.body] == [
+        ("replace", "/fields/System.Tags", "mine; story")
+    ]
+
+
+def test_an_unblock_of_blocked_story_replaces_the_tags_so_the_blocked_tag_goes() -> None:
+    sent = run([got("Doing", "blocked; story"), Answer(200, b"{}")], step()).sent[1]
+    assert [(op.op, op.path, op.value) for op in sent.body] == [
+        ("replace", "/fields/System.Tags", "story")
+    ]
 
 
 def test_tags_in_another_order_are_in_step() -> None:
@@ -80,7 +89,16 @@ def test_tags_in_another_order_are_in_step() -> None:
 
 def test_a_counterpart_with_no_tags_gets_the_kind_tag() -> None:
     sent = run([got("Doing", None), Answer(200, b"{}")], step()).sent[1]
-    assert [(op.path, op.value) for op in sent.body] == [("/fields/System.Tags", "story")]
+    assert [(op.op, op.path, op.value) for op in sent.body] == [
+        ("add", "/fields/System.Tags", "story")
+    ]
+
+
+def test_a_blocked_counterpart_with_no_tags_gets_its_tags_by_add() -> None:
+    sent = run([got("Doing", None), Answer(200, b"{}")], step(blocked=True)).sent[1]
+    assert [(op.op, op.path, op.value) for op in sent.body] == [
+        ("add", "/fields/System.Tags", "story; blocked")
+    ]
 
 
 @pytest.mark.parametrize(

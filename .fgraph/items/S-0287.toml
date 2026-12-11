@@ -79,12 +79,13 @@ commit = "3e9c032ea11ccd1462c058dad23492623b91a454"
 
 [[tasks]]
 id = "T-1637"
-state = "backlog"
+state = "started"
 title = "Print the new counterparts in fgraph tracker pull -> one line each with its add line, under every resolution and with ids"
 description = "It changes src/flowgraph/tracker/pull.py (pull_text gains the listed lines), src/flowgraph/tracker/new_lines.py (the removed state left out), src/flowgraph/command/tracker_pull.py (pull_said: the import, listed = new_text(...), the two pull_text calls), src/flowgraph/parser/tracker.py (the pull help: each item tagged tracker.tag-new that no item names, with its add line, nothing written), tests/tracker/test_pull_new.py (new), tests/parser/test_help.py (only if it pins the pull help), docs/reference.md (the pull paragraph, which now says a new item is left to fgraph tracker drift, and a paragraph on the line, the kind rule and the tag rule), docs/domain-model.md (the pull bullets) and README.md (the pull row). From the draft of sonnet-s0287: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_new.py"
 expected_output = "fgraph tracker pull with a counterpart tagged fgraph, no item naming it, type Issue and tag story prints \"AB#9	new	Made by hand	fgraph add story --given TODO --when TODO --then TODO --description 'what it is' --external-name 'AB#9' -- 'Made by hand'\" after the other lines, the same under ask, tracker and record and with ids; an item the record names, an untagged one and one in tracker.state-removed are not listed; nothing is written nor committed when only new items exist; in step prints only when nothing is listed; a tracker not reached exits 2"
 created = 2026-12-11 23:19:50+00:00
+started = 2026-12-11 23:50:04+00:00
 
 [[tasks]]
 id = "T-1638"

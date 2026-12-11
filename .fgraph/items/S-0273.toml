@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "Q-0011"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0273 on main at d070d79a in a throwaway record, lane part-of gate, S-0001 about lane and S-0002 about gate, each with a standing decision about its term: fgraph about lane exit 0 listed S-0001#1 lane decision and S-0002#1 gate decision (via gate), items S-0001, S-0002 (via gate); fgraph about gate listed S-0002#1 alone, no line about lane; fgraph about lane gate --through and fgraph about lane --through both listed S-0002#1 and S-0001#1 under Governed by, differing only in the Terms section (the two-term read lists both terms, the one-term read lists gate). Class CONFIRMS."
+on = 2026-12-11 07:13:21+00:00
+
 [criterion]
 given = "A record with the terms gate and lane, lane related part-of gate, a standing line about gate and a standing line about lane"
 when = "fgraph about lane, fgraph about gate and fgraph about lane gate --through are run"

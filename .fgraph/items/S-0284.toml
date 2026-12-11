@@ -52,12 +52,13 @@ commit = "28d3a02c55af9e587c5c2c514871090bcbb4ec04"
 
 [[tasks]]
 id = "T-1594"
-state = "backlog"
+state = "started"
 title = "Keep what fgraph tracker push last wrote in .fgraph/tracker-last.toml -> the push commits it and a second push changes no file"
 description = "It changes src/flowgraph/tracker/last.py (new: LAST, Last, read_last, write_last), src/flowgraph/tracker/__init__.py (Pushed gains last, filled at each create and step), src/flowgraph/tracker/said.py (push_said writes the file and passes also=(LAST,) to commit_written), tests/tracker/test_push_last.py (new), tests/tracker/test_push_names.py and tests/tracker/test_push_partial.py (the files of the commit), docs/reference.md (the tracker push section names the file) and docs/domain-model.md (the file beside the external name). From the draft of sonnet-s0284: the check exited 4 on main; under the sample 2 failed, test_push_names.py::test_the_push_is_one_commit_of_the_files_it_named and test_push_partial.py::test_the_names_got_before_the_failure_are_committed."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/tracker/test_push_last.py && uv run pytest -q -p no:cacheprovider tests/tracker tests/functional'"
 expected_output = "after fgraph tracker push, .fgraph/tracker-last.toml holds title (as created) and state (of the last step) under each external name, committed in the push commit, also when a push fails midway; a second push changes no file and makes no commit; a corrupt file is refused with a ConfigError naming it"
 created = 2026-12-11 21:05:06+00:00
+started = 2026-12-11 21:09:40+00:00
 
 [[tasks]]
 id = "T-1595"

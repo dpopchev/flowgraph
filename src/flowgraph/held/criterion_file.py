@@ -100,6 +100,28 @@ class AnswerFile(BaseModel):
     answer: Literal["yes", "no"] | None = None
 
 
+class ComparisonFile(BaseModel):
+    """The criterion table of the file of a Spike stated as a comparison, not yet completed: its
+    options and its measures, keys no other table holds."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    options: list[str]
+    measures: list[str]
+
+
+class ChosenFile(BaseModel):
+    """The criterion table of the file of a completed Spike stated as a comparison: its options,
+    its measures, its decision and the answer, the word given."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    options: list[str]
+    measures: list[str]
+    decision: str
+    answer: str
+
+
 # The criterion table of a work item file, in the form its kind takes.
 AnyCriterionFile = (
     CriterionFile
@@ -110,4 +132,6 @@ AnyCriterionFile = (
     | FailingFile
     | HypothesisFile
     | AnswerFile
+    | ComparisonFile
+    | ChosenFile
 )

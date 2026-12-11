@@ -16,6 +16,7 @@ from pydantic import ValidationError
 from flowgraph.criterion import (
     CasesError,
     CommitError,
+    ComparisonError,
     CriterionError,
     DecisionError,
     EmptyPartError,
@@ -209,6 +210,7 @@ def read_work_item(
         RelationError,
         EmptyPartError,
         FailingTestError,
+        ComparisonError,
         GuardError,
         TaskIdError,
         TaskNotFoundError,

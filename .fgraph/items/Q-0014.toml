@@ -1,0 +1,15 @@
+id = "Q-0014"
+state = "backlog"
+title = "Decide whether the project of the test organization takes every mapped state of each mapped type"
+description = "From the draft of opus-s0280: the Basic process holds To Do, Doing and Done and, as far as known, no Removed, while the run of S-0279 mapped removed to Removed. It decides the Given of the criterion run of S-0280, not its code. It needs the token, so it is answered by the developer or by the integration test of T-1553, never by an agent without the token file.\nfalsified by: a 400 answer to the PATCH of any mapped state.\nbudget: 10 calls."
+about = [
+    "tracker",
+    "mapping",
+    "organization",
+]
+complexity = "low"
+created = 2026-12-11 15:08:43+00:00
+filed_during = "S-0280"
+
+[criterion]
+hypothesis = "Does the project of the developer's test organization of Azure DevOps hold, for each mapped type, every mapped state, and does REST api 7.1 take a PATCH of System.State from a new item's first state to each of them?"

@@ -57,12 +57,13 @@ commit = "74dfdd1517048775055f325651230c5223b7ba70"
 
 [[tasks]]
 id = "T-1546"
-state = "backlog"
+state = "started"
 title = "Keep the external name in the file of a work item -> fgraph show prints external name AB#7, its JSON holds external_name, and every move keeps it"
 description = "It changes src/flowgraph/item/external.py (new: ExternalName and its smart constructor, a non-blank text; the port of T1 imports it from here), src/flowgraph/work_item/held_file.py (244 lines), src/flowgraph/work_item/model.py, src/flowgraph/work_item/primitives.py, src/flowgraph/work_item/detail_file.py, src/flowgraph/work_item/views.py, src/flowgraph/work_item/projection.py, src/flowgraph/work_item/file.py (246 lines), the moves that rebuild a state field by field (src/flowgraph/work_item/moves.py, src/flowgraph/work_item/block.py, src/flowgraph/work_item/removal.py, src/flowgraph/work_item/amend.py), src/flowgraph/status/show.py, src/flowgraph/status/show_document.py, tests/work_item/test_work_item_external.py (new), tests/status/test_show_document.py, docs/domain-model.md (Show as JSON, the work item from 27 to 28 keys) and docs/reference.md (the show section). By S-0251#3 the view and the projection take the key with the file. From the draft of opus-s0280: the check exited 5 on main (the file refused); sample B failed test_the_top_level_keys_of_a_work_item_are_the_contract (and the Feature one, T4's)."
 check = "bash -c 'export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t; R=$(pwd); d=$(mktemp -d); cd $d; git init -q; f=\"uv run --project $R fgraph\"; $f init >/dev/null; $f add feature \"F one\" --criterion c >/dev/null 2>&1; $f add story \"S one\" --parent F-0001 --realizes 1 --given g --when w --invariant a --invariant b >/dev/null 2>&1 || exit 3; $f add task \"Do x\" --parent S-0001 --output o >/dev/null || exit 4; sed -i \"2i external_name = \\\"AB#7\\\"\" .fgraph/items/S-0001.toml; $f show S-0001 >o 2>e || exit 5; grep -qP \"^  external name +AB#7$\" o || exit 6; $f show S-0001 --format json | grep -qF \"\\\"external_name\\\": \\\"AB#7\\\"\" || exit 7; $f amend S-0001 --title \"S two\" >/dev/null || exit 8; $f start F-0001 >/dev/null || exit 9; grep -qF \"external_name = \\\"AB#7\\\"\" .fgraph/items/S-0001.toml'"
 expected_output = "a work item file takes the top-level key external_name; fgraph show prints the line \"  external name AB#7\" only when the item has one; the show JSON gains external_name (null when none); WorkItemRow carries it; an amend and a start keep it"
 created = 2026-12-11 15:08:08+00:00
+started = 2026-12-11 15:20:34+00:00
 
 [[tasks]]
 id = "T-1547"

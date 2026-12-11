@@ -31,3 +31,11 @@ about = [
 supersedes = [
     "F-0051#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "From 2026-12-11 the coordinator works the Backlog one item at a time, in the order fgraph gives (next_to_start first, then each item as it can start), drafting the Tasks of each before its start, landing, running its criterion and verifying, then taking the next with no halt for the re-aim; F-0052 is taken like any item when its turn comes. The other halts stand. Why: the developer asked to continue picking up from the backlog one by one. Decided by the developer on 2026-12-11."
+noted = 2026-12-11 20:42:00+00:00
+about = [
+    "backlog",
+]

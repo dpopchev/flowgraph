@@ -23,12 +23,13 @@ then = "Each call answers as fgraph add bug --test and fgraph amend --test do, a
 
 [[tasks]]
 id = "T-1489"
-state = "backlog"
+state = "started"
 title = "Add the test argument of add_bug and amend -> add_bug takes steps or test, amend takes test"
 description = "It changes src/flowgraph/mcp/adds.py (BugArguments: steps a str or None, its description gains \", or test\"; test a str or None), src/flowgraph/mcp/planning.py (AmendArguments: test a str or None, before observed), tests/mcp/adds/test_add_bug_test.py (new) and tests/mcp/planning/test_amend_test.py (new). No guidance text trimmed: the sample measured 18290 before, 18445 after. No doc shows the tool schema. From the draft of haiku-s0275 at cdd824ff, whose full suite passed 8812 on the sample; the first command exits 4 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/adds/test_add_bug_test.py tests/mcp/planning/test_amend_test.py tests/mcp/tools/test_listed_size.py && uv run pytest -q -p no:cacheprovider tests/mcp && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "The tool add_bug of fgraph mcp takes test beside steps, steps optional, the argv carrying --test=PATH::NAME and no --steps, both or neither refused by the command as the tool error; the tool amend takes test; the compact tools array is at or under 18697"
 created = 2026-12-11 06:38:56+00:00
+started = 2026-12-11 06:39:19+00:00
 
 [[tasks]]
 id = "T-1490"

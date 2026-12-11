@@ -1,0 +1,15 @@
+id = "U-0106"
+state = "backlog"
+title = "Keep the tests marked integration out of make test and make check, as the marker of pyproject.toml says"
+description = "From the draft of opus-s0280 on main at 8c454f885: the test target of mk/python.mk passes no -m \"not integration\" and tests/conftest.py deselects nothing; no test carries the marker today, so nothing fails yet. T-1553 of S-0280 adds the first integration test, which skips itself without its variables."
+about = [
+    "gate",
+]
+complexity = "low"
+created = 2026-12-11 15:08:46+00:00
+filed_during = "S-0280"
+
+[criterion]
+given = "a test marked integration in tests/, and the marker declared in pyproject.toml as \"the real external system; never in make test or make check\""
+when = "make test"
+then = "the test marked integration is deselected and every other test runs as before"

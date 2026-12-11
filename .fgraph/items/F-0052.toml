@@ -39,3 +39,12 @@ noted = 2026-12-11 20:42:00+00:00
 about = [
     "backlog",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "From 2026-12-11 the coordinator takes the whole Backlog one item at a time, F-0052 included and started on this word with no pasted goal line, and makes each decision the flow asks for itself (an agreement of a draft of Tasks, a choice a draft or a finding leaves open, the answer of a Spike), noting each as a decision line with why and what was not taken; the halts of the record stay halts only where an action cannot be undone outside the repository (a tag, a pull request merged in the team's repository, a removal the developer did not ask for). Why: the developer asked to continue picking from the Backlog, F-0052 included, and to document the decisions being made and why. Supersedes nothing; it widens the decision of 2026-12-11 on this Feature. Decided by the developer on 2026-12-11."
+noted = 2026-12-11 20:56:20+00:00
+about = [
+    "backlog",
+    "feature",
+]

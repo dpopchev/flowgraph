@@ -1,11 +1,12 @@
 id = "B-0149"
 state = "backlog"
 title = "No at the verify of U-0099: Keep the refusal of a Spike file that holds a closing, with the refusal of a completed Spike of options read by the criterion as for a Spike of yes or no"
+complexity = "low"
 created = 2026-12-11 07:55:05+00:00
 amends = "U-0099"
 
 [criterion]
 observed = "fgraph show of a completed Spike whose item file holds a verified table exits 0 and prints the table as a verification (\"verified yes 2026-12-11 UTC it printed ok\"), for a Spike of yes or no and for a Spike of options alike, so neither file is refused. Run by runner sonnet-u0099 on main at 87aaf8613 (fgraph 0.50.0) twice: run 1 with the development off, the Spikes completed with fgraph complete --answer and no commit; run 2 with the development on, Q-0001 landed --answer yes at 9ff2862 and Q-0002 (--option A --option B --measure M) landed --answer A at 8f271d7, the [verified] table of a Story verified yes copied by hand into each file and committed. The unit test of T-1506 (read_work_item raises WorkItemFileError) passes, so fgraph show reads these files by a path that does not reach _verified of src/flowgraph/work_item/primitives.py; not traced."
 expected = "Each file is refused, exit 2, with the same kind of line naming the file and its closing, before and after the change"
-steps = "git init r; cd r; set GIT_AUTHOR_NAME, GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME and GIT_COMMITTER_EMAIL in the environment; fgraph init; fgraph add spike \"Q\" --hypothesis \"H. Yes or no?\"; fgraph add story \"S\" --given G --when W --then T; fgraph complete Q-0001 --answer yes --decision D; fgraph complete S-0001; fgraph verify S-0001 --yes \"it printed ok\"; copy the [verified] table of .fgraph/items/S-0001.toml (its answer, text and on lines) into .fgraph/items/Q-0001.toml; git commit -am verified; fgraph show Q-0001; echo $?"
+steps = "git init r; cd r; set GIT_AUTHOR_NAME, GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME and GIT_COMMITTER_EMAIL in the environment; fgraph init; fgraph add story \"S\" --given G --when W --then T; fgraph add task \"t\" --parent S-0001 --output o; fgraph start S-0001; fgraph start T-0001; fgraph complete T-0001; fgraph complete S-0001; fgraph verify S-0001 --yes \"it printed ok\"; fgraph add spike \"Q\" --hypothesis \"H. Yes or no?\"; fgraph add task \"t\" --parent Q-0001 --output o; fgraph start Q-0001; fgraph start T-0002; fgraph complete T-0002; fgraph complete Q-0001 --answer yes --decision D; append the [verified] table of .fgraph/items/S-0001.toml (its header and its answer, text and on lines) to the end of .fgraph/items/Q-0001.toml; git commit -am verified; fgraph show Q-0001; echo $?"
 seen_on = "fgraph 0.50.0 at 9763b950e"

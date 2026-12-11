@@ -176,3 +176,11 @@ kind = "finding"
 text = "The commit of a Task is refused while files of a later Task of the same work item sit uncommitted in the worktree, so lane sonnet-s0277 set the T-1498 changes aside in a patch file to commit T-1512, then applied them again (2026-12-11). Also seen: the first commit of T-1498 failed its check and passed later in the same tree; the cause is not confirmed, and a likely one is a stale __pycache__ file of the deleted tests/knowledge/test_knowledge_day.py, which grep -rq utc_day tests reads as a match. For the developer to settle at the close: file each as a work item or keep it."
 noted = 2026-12-11 08:39:38+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "S-0277#2 settled and kept, nothing filed: the unit cases of zoned_day and the Sofia cases written after the code stand, since the functional tests of tests/functional/test_time_zone.py were seen red first (T-1493) and pin every printed time; the wrong path in the brief of T-1497 was met by creating tests/knowledge/test_knowledge_text.py, covered by the widening of T-1497. Not taken: rewriting the unit tests red now. Settled on the word of the developer of 2026-12-11 (settle, reconnect)."
+noted = 2026-12-11 11:02:58+00:00
+supersedes = [
+    "S-0277#2",
+]

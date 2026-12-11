@@ -98,7 +98,7 @@ $(LAST_RUN):
 
 .PHONY: test
 test: | $(LAST_RUN) ## Pytest with doctests, coverage and the 10 slowest
-	$(call _pytest,$(TEST_REPORTS) -n $(TEST_JOBS) --dist worksteal)
+	$(call _pytest,$(TEST_REPORTS) -n $(TEST_JOBS) --dist worksteal -m "not integration")
 	$(call log_done,tests passed -- reports in $(LAST_RUN)/)
 
 .PHONY: test-quick

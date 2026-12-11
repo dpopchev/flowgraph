@@ -1,5 +1,5 @@
 id = "B-0158"
-state = "backlog"
+state = "started"
 title = "Cut the parts of a Task the refusal of fgraph amend names that leave out guard from every refusal to none"
 description = "Found by drafter haiku-u0104 on 2026-12-11, run in a record made by fgraph seed with the same story, task and amend; ONLY_A_TASK in src/flowgraph/item/amend.py near line 14 holds the text."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 13:05:25+00:00
+started = 2026-12-11 13:21:05+00:00
+agent = "haiku-b0158"
 filed_during = "U-0104"
 
 [criterion]

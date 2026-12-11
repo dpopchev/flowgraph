@@ -18,6 +18,11 @@ progress = [
 ]
 filed_during = "U-0098"
 
+[verified]
+answer = "no"
+text = "Run by runner sonnet-b0147 on main at 5d2ef9ea with the steps of B-0147 (bare origin whose pre-receive hook takes the first push and refuses the later ones): fgraph land S-0001 --message M exit 2, \"fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: ... ! [remote rejected] main -> main (pre-receive hook declined) ... -- S-0001 is landed at 84cee8f, main is not pushed\"; git status --short printed nothing; fgraph show S-0001 printed bucket completed, commit 84cee8f. The checkout is clean and the record kept, but the expected also says the landing tells how to push main, and the message names no command for it beyond the failed push."
+on = 2026-12-11 07:09:54+00:00
+
 [criterion]
 observed = "fgraph land U-0098 --message M, with delivery.push true and github.com not resolving, printed \"fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: ssh: Could not resolve hostname github.com: No address associated with hostname\" and \"-- U-0098 is landed at 02d85c2c, main is not pushed\", exit 2. main held the merge 02d85c2c, the record commit \"fgraph: complete U-0098 and start S-0258 in the record\" and \"fgraph: note the install of U-0098\". git status --short then printed \" M .fgraph/items/S-0258.toml\" and \" M .fgraph/items/U-0098.toml\": the uncommitted diff put U-0098 back to state started with no completed, commit or install note, and S-0258 back to backlog, so fgraph show U-0098 printed in-progress. A second fgraph land U-0098 exited 2 with \"U-0098 has no branch wi/U-0098-* to land\"."
 expected = "A landing whose push fails leaves the checkout clean, its record files as the record commit wrote them, so fgraph show prints the landed item completed at its merge; it says main is not pushed and how to push it."

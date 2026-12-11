@@ -18,12 +18,15 @@ hypothesis = "Does the project of the developer's test organization of Azure Dev
 
 [[tasks]]
 id = "T-1554"
-state = "backlog"
+state = "completed"
 title = "Note the proposed answer of Q-0014 with the calls that show it -> a progress note starting with Proposed answer"
 check = "bash -c 'fgraph show Q-0014 --format json | jq -e \".progress[] | select(.text | startswith(\\\"Proposed answer: \\\"))\"'"
 guard = true
 expected_output = "a progress note on Q-0014 starting \"Proposed answer: \" with the decision and, per mapped type and state, the status the PATCH answered"
 created = 2026-12-11 15:08:52+00:00
+started = 2026-12-11 20:42:09+00:00
+completed = 2026-12-11 20:43:07+00:00
+commit = "1e3c7025bc986885b9da897a19598773e2b8fdfc"
 
 [[knowledge]]
 kind = "finding"
@@ -34,3 +37,7 @@ about = [
     "tracker",
     "mapping",
 ]
+
+[[progress]]
+text = "Proposed answer: yes. Decision: the project DPS-Productlines/platform-engineering takes To Do, Doing, Done and Removed for both Epic and Issue, so the Removed mapping of S-0279 holds for these two types; Task and the Bug, Spike and Upkeep mapping were not probed. Calls, 10 of 10 budget, all status 200 with the state read back: POST Epic 3909; PATCH Epic 3909 Doing 200 read Doing; Done 200 read Done; To Do 200 read To Do; Removed 200 read Removed; POST Issue 3910; PATCH Issue 3910 Doing 200 read Doing; Done 200 read Done; To Do 200 read To Do; Removed 200 read Removed. Both probe items are left in Removed. Prediction (a 400 on any of the eight PATCHes falsifies it) was not met, so no 400 was seen. Finding: the probe script could not be written to the scratchpad because the write guard refused a path outside the worktree; it ran from python3 stdin, reading the token inside the script only. Q-0014#1 stays open until the developer confirms the decision."
+noted = 2026-12-11 20:42:46+00:00

@@ -33,12 +33,13 @@ commit = "a1bcec58423aa50d34169869bf317efb8737603e"
 
 [[tasks]]
 id = "T-1605"
-state = "backlog"
+state = "started"
 title = "Name tracker.tag-new and the tag rule in the docs -> the docs show the key and say a new item needs the tag"
 description = "It changes docs/reference.md (listings near 2037 and 2302, the keys table near 2355, the drift section near 2200-2220), docs/domain-model.md (near 4194 and the drift bullet near 3227-3231) and README.md (the drift row near line 93). From the draft of sonnet-b0164: the check exited 1 on main."
 check = "bash -c \"grep -q 'tracker.tag-new' docs/reference.md && grep -q 'tracker.tag-new' docs/domain-model.md && grep -q 'tagged fgraph' README.md\""
 expected_output = "docs/reference.md lists tracker.tag-new in both show listings and the keys table, and its drift section says an item with no counterpart is listed as new only when it carries that tag, matched whole as Azure DevOps keeps tags (a; b), a person opting an item in by tagging it; docs/domain-model.md names the key and the rule (B-0164#2); README.md's drift row says per item tagged fgraph"
 created = 2026-12-11 21:42:56+00:00
+started = 2026-12-11 21:46:37+00:00
 
 [[knowledge]]
 kind = "finding"

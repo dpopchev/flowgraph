@@ -15,3 +15,12 @@ observed = "fgraph amend T-0001 --then x exits 2 and prints \"fgraph: error: T-0
 expected = "The refusal names guard among the parts a Task is amended by: its title, its output, its check, its guard and its description; docs/domain-model.md, which quotes it near line 795, says the same."
 steps = "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.invalid\ngit init -q -b main .\nfgraph init\nfgraph config set development.enabled true\nfgraph add story \"S\" --given a --when b --then c --complexity low\nfgraph add task \"T\" --parent S-0001 --output x --check true --guard\nfgraph amend T-0001 --then x"
 seen_on = "fgraph 0.53.0 (main at dfc3b201b)"
+
+[[tasks]]
+id = "T-1534"
+state = "backlog"
+title = "Word the refusal of the amend of a Task -> it lists guard among the parts a Task is amended by"
+description = "It changes src/flowgraph/item/amend.py (ONLY_A_TASK, near line 14), tests/item/test_amend_task_item.py (ONLY_A_TASK, near line 51), tests/functional/test_amend_task.py (ONLY_A_TASK, near line 40) and tests/functional/test_amend_work_item.py (the literal split over lines 112-113, the a-task case). docs/domain-model.md is the next Task's. From the draft of haiku-b0158 at fcb702e3c: the grep exited 1 on main; the source change alone failed 11 tests in those three files, which pass (59) once their pins change; suite 8887 on main."
+check = "bash -c 'grep -q \"its check, its guard and its description\" src/flowgraph/item/amend.py && uv run pytest -q -p no:cacheprovider tests/item/test_amend_task_item.py tests/functional/test_amend_task.py tests/functional/test_amend_work_item.py && uv run ruff check src tests && uv run ruff format --check src tests'"
+expected_output = "the refusal reads \"a Task is amended by its title, its output, its check, its guard and its description\"; the tests that pin it read the same text"
+created = 2026-12-11 13:21:03+00:00

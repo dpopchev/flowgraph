@@ -136,3 +136,12 @@ supersedes = [
     "S-0284#1",
     "S-0284#3",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "After S-0285, src/flowgraph/tracker/port.py is at 250 lines, MAX_LINES: the next field of Port needs a split first (U-0107 and U-0108 change it; U-0108 removes one line). The refusing default of write_text is _writes_none in port.py, since src/flowgraph/tracker/port_text.py cannot import TrackerError from port.py without an import cycle pyright refuses (a deviation from T-1607's expected output). Seen by lane opus-s0285 on 2026-12-12."
+noted = 2026-12-11 22:29:52+00:00
+mark = "open"
+about = [
+    "tracker",
+]

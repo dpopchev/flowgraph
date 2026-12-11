@@ -17,9 +17,20 @@ depends_on = [
 [criterion]
 given = "a record pushed with fgraph tracker push, then in Azure DevOps the title of one counterpart edited, the state of another moved and one item created by hand"
 when = "fgraph tracker drift"
-rules = [
+invariants = [
     "It prints one line per drift: the id of the item, its external name, what differs, the value of the record, the value of the tracker, who changed it there and when.",
     "An item of the tracker under the configured area with no item in the record is listed as new, with its external name and its title.",
     "With nothing changed in the tracker it says the record and the tracker are in step and exits 0.",
     "It writes nothing, in the record or in the tracker, and a tracker not reached exits 2.",
+]
+
+[[knowledge]]
+kind = "decision"
+text = "What fgraph tracker push last wrote of each counterpart is kept in one tracked file, .fgraph/tracker-last.toml, a table per external name with the title it was created with and the state of its last step, committed in the push commit; a drift is a tracker value that differs both from what the record implies now and from what was last written, so a move of the record not yet pushed is no drift. Why: it needs no new key of an item file (S-0251#3), no commit in the worktree of each started item (B-0162#3), and no change to src/flowgraph/store/store.py at 247 of 250 lines. Not taken: a revision number beside external_name in the item file (every view changes, every push commits in every started worktree, and a revision cannot say which field changed); no stored state (a record title amended after the push reads as drift forever). Tags are left out of the drift, since a step keeps the tags people add. Decided by the coordinator on 2026-12-11 under F-0052#3, from the draft of sonnet-s0284 at 5960707fc."
+noted = 2026-12-11 21:04:43+00:00
+mark = "standing"
+about = [
+    "tracker",
+    "drift",
+    "counterpart",
 ]

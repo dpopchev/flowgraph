@@ -70,6 +70,15 @@ check = "bash -c 'export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NA
 expected_output = "the fourth column is the tag under tracker.tag-KIND, or - when it is unset; an unset tag is never refused"
 created = 2026-12-11 13:46:33+00:00
 
+[[tasks]]
+id = "T-1541"
+state = "backlog"
+title = "Add the keys tracker.area and tracker.iteration and print them -> the last two columns are the area and the iteration, - when unset"
+description = "It changes src/flowgraph/record/config_file.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config.py, src/flowgraph/record/config_text.py, src/flowgraph/across/record_setting.py, src/flowgraph/tracker/plan.py, tests/tracker/test_plan.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, docs/reference.md and docs/domain-model.md. From the draft of sonnet-s0279: the check exited 4 on main (tracker.area is no key of the configuration)."
+check = "bash -c 'export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t; R=$(pwd); d=$(mktemp -d); cd $d; git init -q; f=\"uv run --project $R fgraph\"; $f init >/dev/null; $f add feature \"F one\" --criterion c >/dev/null; $f add story \"S one\" --parent F-0001 --realizes 1 --given g --when w --invariant a --invariant b >/dev/null || exit 3; $f config set tracker.name azure-devops >/dev/null; $f config set tracker.type-feature Epic >/dev/null; $f config set tracker.type-story Issue >/dev/null; for b in backlog in-progress completed removed; do $f config set tracker.state-$b \"State $b\" >/dev/null; done; $f config set tracker.tag-story story >/dev/null; $f tracker plan >o || exit 4; grep -qP \"^S-0001\\tIssue\\tState backlog\\tstory\\t-\\t-$\" o || exit 5; $f config set tracker.area Proj >/dev/null || exit 6; $f config set tracker.iteration \"Sprint 1\" >/dev/null || exit 7; $f tracker plan >o || exit 8; grep -qP \"^S-0001\\tIssue\\tState backlog\\tstory\\tProj\\tSprint 1$\" o'"
+expected_output = "the fifth and sixth columns are tracker.area and tracker.iteration, one value each for the whole record, - when unset"
+created = 2026-12-11 13:46:34+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "S-0279 is the command fgraph tracker plan, worked as seven Tasks from the draft of sonnet-s0279 on 9043caf59: tracker.name, then the type, state, tags, area and iteration columns, then a guard that the plan makes no network call and reads no token. The keys are flat in a [tracker] table (tracker.name, tracker.type-KIND, tracker.state-BUCKET, tracker.tag-KIND, tracker.area, tracker.iteration), so fgraph config needs no dotted keys; an unmapped kind or bucket refuses the plan with exit 2 naming its key, while an unset tag, area or iteration prints -, refusing it being S-0280's when something is sent. Not taken: nested keys (tracker.types.feature), and a tool of fgraph mcp for the plan. The terms counterpart, area and iteration are added. Decided by the developer on 2026-12-11 (go); this replaces the word of F-0051#1 not to start the implementation (continue with f51)."

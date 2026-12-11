@@ -18,7 +18,7 @@ from flowgraph.store.store import OpenStore, Store, open_files
 from flowgraph.tracker import MESSAGE, push_rows, push_written
 from flowgraph.tracker.drift import DriftRow, drift_text, drifts_of
 from flowgraph.tracker.last import LAST, merged, read_last, write_last
-from flowgraph.tracker.port import OpenTracker, TokenRefusedError
+from flowgraph.tracker.port import OpenTracker, TokenRefusedError, TrackerError
 from flowgraph.tracker.push import PushRow, place_of, token_refused, tracker_access
 from flowgraph.tracker.step import steps_of
 from flowgraph.tracker.token import read_token
@@ -88,7 +88,8 @@ def drift_said(
     Reads the counterparts under tracker.area through the tracker open_tracker opens and
     compares them with the items that name them and with what the push last kept. It writes
     nothing and takes no lock. Off main it raises NotOnMainError, as the push does. Raises
-    ConfigError naming the key a read needs unset, or the token or the tracker refused.
+    ConfigError naming the key a read needs unset, TokenMissingError for a token file missing,
+    TokenRefusedError when the tracker refuses the token, or TrackerError when it refuses or fails.
     """
     check_on_main("fgraph tracker drift", "runs", record, open_git)
     kept = read_last(record)
@@ -155,6 +156,6 @@ def followed(
             for step in steps:
                 port.step(step)
                 left.remove(ids[step.name])
-    except ConfigError as failure:
+    except (ConfigError, TrackerError) as failure:
         return replace(said, warning=said.warning + _not_reached(left, failure))
     return said

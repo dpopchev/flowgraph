@@ -86,6 +86,8 @@ from flowgraph.task import (
     TaskRemovedError,
 )
 from flowgraph.term import TermError, TermFileError, TermMismatchError, TermNotFoundError
+from flowgraph.tracker.port import TrackerError
+from flowgraph.tracker.token import TokenMissingError
 from flowgraph.work_item import (
     ComplexityError,
     DeviationError,
@@ -107,7 +109,8 @@ from flowgraph.work_item.slug import SlugError
 # that names nothing or closes a cycle when the record is read (S-0078), and making a record where
 # one is held or in no directory (S-0082), and a release refused or of a version that is none
 # (S-0091), and a text of a file of the record that UTF-8 cannot encode (B-0042),
-# and a write whose file reads back different, its file as it was (B-0039).
+# and a write whose file reads back different, its file as it was (B-0039), and a tracker call
+# refused or failed, or a token file missing, said as a refusal of the push (U-0108).
 REFUSED = (
     RecordHeldError,
     NoDirectoryError,
@@ -218,4 +221,6 @@ REFUSED = (
     TermNamedError,
     ProcessTermError,
     TermAboutStartedError,
+    TrackerError,
+    TokenMissingError,
 )

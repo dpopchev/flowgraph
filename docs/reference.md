@@ -2035,6 +2035,8 @@ fgraph config show
 # tracker.tag-upkeep = none
 # tracker.area = none
 # tracker.iteration = none
+# tracker.organization = none
+# tracker.project = none
 ```
 
 `none` is how a key that holds no value is listed: `parallel` without a
@@ -2101,8 +2103,13 @@ tag is never refused.
 
 `tracker.area` and `tracker.iteration` name the area path and the iteration path
 every counterpart of the record is put in, one value each for the whole record,
-as `Proj` and `Sprint 1`. They are the fifth and sixth columns of the plan, `-`
-when unset, and an unset one is never refused.
+as `Proj` and `Proj\Sprint 1`, in the backslash form of Azure DevOps. They are
+the fifth and sixth columns of the plan, `-` when unset, and the plan never
+refuses an unset one; the push does.
+
+`tracker.organization` and `tracker.project` name the organization of Azure
+DevOps and the project of it the counterparts are in; the plan does not read
+them.
 
 `tracker.type-feature`, `-story`, `-bug`, `-spike` and `-upkeep` name the type
 the counterpart of an item of that kind takes in the tracker, as `Epic` for a
@@ -2142,7 +2149,9 @@ so a second run creates nothing, prints nothing, exits 0 and makes no commit;
 a work item added later is created under the name its Feature holds.
 
 It refuses as the plan refuses, before any call to the tracker: a kind with no
-type or a bucket with no state exits 2 naming its key, and nothing is sent. It
+type or a bucket with no state exits 2 naming its key, and nothing is sent;
+then so does the first of `tracker.organization`, `tracker.project`,
+`tracker.area` and `tracker.iteration` left unset, with no line printed. It
 takes the lock of the record; the plan does not.
 
 `development.mode` is where a work item is developed: `branch`, the default, or
@@ -2217,6 +2226,8 @@ fgraph config show
 # tracker.tag-upkeep = none
 # tracker.area = none
 # tracker.iteration = none
+# tracker.organization = none
+# tracker.project = none
 ```
 
 VALUE is a text, read by what its key takes and never guessed from the text,
@@ -2266,6 +2277,8 @@ so `fgraph config set development.gate true` names the command `true`:
 | `tracker.tag-upkeep` | a tag of the tracker | `fgraph config set tracker.tag-upkeep upkeep` |
 | `tracker.area` | an area path of the tracker | `fgraph config set tracker.area Proj` |
 | `tracker.iteration` | an iteration path of the tracker | `fgraph config set tracker.iteration "Sprint 1"` |
+| `tracker.organization` | an organization of Azure DevOps | `fgraph config set tracker.organization org` |
+| `tracker.project` | a project of that organization | `fgraph config set tracker.project Proj` |
 
 The whole file is read back as a configuration before it replaces the one in
 the record. A key the configuration does not have, a value the key does not

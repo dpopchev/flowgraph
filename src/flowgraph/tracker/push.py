@@ -9,7 +9,13 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
 
 from flowgraph.record.config import ConfigError
-from flowgraph.record.config_key import TRACKER_NAME
+from flowgraph.record.config_key import (
+    TRACKER_AREA,
+    TRACKER_ITERATION,
+    TRACKER_NAME,
+    TRACKER_ORGANIZATION,
+    TRACKER_PROJECT,
+)
 from flowgraph.record.tracker import Tracker
 from flowgraph.tracker.plan import PlanRow, plan_text
 from flowgraph.tracker.port import Counterpart, ExternalName, TrackerAccess
@@ -40,14 +46,48 @@ class ToCreate:
     counterpart: Counterpart
 
 
+@dataclass(frozen=True)
+class Place:
+    """Where the counterparts of the record are: the organization and the project of the
+    tracker, and the area and the iteration in it, each set."""
+
+    organization: str
+    project: str
+    area: str
+    iteration: str
+
+
+def _set(value: str | None, key: str) -> str:
+    """The value of a key of the tracker table a push needs; raises ConfigError naming the key."""
+    if value is None:
+        raise ConfigError(f"the push needs {key}: set it with fgraph config set")
+    return value
+
+
+def place_of(tracker: Tracker) -> Place:
+    """Where the counterparts of the record are, as its tracker table sets it.
+
+    Raises ConfigError naming the first key unset, of the organization, the project, the area
+    and the iteration in that order.
+    """
+    return Place(
+        _set(tracker.organization, TRACKER_ORGANIZATION),
+        _set(tracker.project, TRACKER_PROJECT),
+        _set(tracker.area, TRACKER_AREA),
+        _set(tracker.iteration, TRACKER_ITERATION),
+    )
+
+
 def tracker_access(tracker: Tracker) -> TrackerAccess:
     """What the tracker of the record is opened with.
 
-    Raises ConfigError naming the key to set when the record names no tracker.
+    Raises ConfigError naming the key to set when the record names no tracker, or as place_of
+    does.
     """
     if tracker.name is None:
         raise ConfigError(f"no tracker is set: set {TRACKER_NAME} with fgraph config set")
-    return TrackerAccess(tracker.name)
+    place = place_of(tracker)
+    return TrackerAccess(tracker.name, place.organization, place.project)
 
 
 def names_held(rows: Iterable[PushRow]) -> dict[str, ExternalName]:
@@ -60,10 +100,12 @@ def to_create(rows: Iterable[PushRow], tracker: Tracker) -> list[ToCreate]:
 
     An item that has an external name has its counterpart already, so none is created for it.
     Raises ConfigError as the plan does, naming the key to set, when the record names no
-    tracker, or no type for the kind of an item, or no state for its bucket.
+    tracker, or no type for the kind of an item, or no state for its bucket, then as place_of
+    does.
     """
     listed = list(rows)
     plan_text((PlanRow(row.id, row.kind, row.bucket) for row in listed), tracker)
+    place = place_of(tracker)
     unnamed = [row for row in listed if row.external_name is None]
     ordered = sorted(unnamed, key=lambda row: (row.kind != "feature", row.id))
     return [
@@ -76,8 +118,8 @@ def to_create(rows: Iterable[PushRow], tracker: Tracker) -> list[ToCreate]:
                 tracker.types[row.kind],
                 tracker.states[str(row.bucket)],
                 tracker.tags.get(row.kind),
-                tracker.area,
-                tracker.iteration,
+                place.area,
+                place.iteration,
                 None,
             ),
         )

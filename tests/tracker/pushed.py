@@ -14,7 +14,8 @@ from tests.functional.command import Outcome, fgraph
 
 AT = datetime(2026, 1, 1, 12, tzinfo=UTC)
 
-# The tracker table of the record: every kind and bucket mapped, a tag for a Story alone.
+# The tracker table of the record: every kind and bucket mapped, a tag for a Story alone, the
+# area, the iteration, the organization and the project set.
 MAPPING = (
     "[tracker]\n"
     'name = "azure-devops"\n'
@@ -23,6 +24,7 @@ MAPPING = (
     '"state-completed" = "Done"\n"state-removed" = "Removed"\n'
     '"tag-story" = "story"\n'
     'area = "Proj"\niteration = "Proj\\\\Sprint 1"\n'
+    'organization = "org"\nproject = "Proj"\n'
 )
 
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")

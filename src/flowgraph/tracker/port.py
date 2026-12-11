@@ -6,13 +6,19 @@ gives a fake that keeps to the behaviour each alias lists.
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import NewType
 
+from flowgraph.item.external import ExternalName
 from flowgraph.record.config import ConfigError
 from flowgraph.record.config_file import TrackerName
 
-# The name the tracker gives the counterpart of an item, as AB#123.
-ExternalName = NewType("ExternalName", str)
+__all__ = [
+    "Counterpart",
+    "CreateCounterpart",
+    "ExternalName",
+    "OpenTracker",
+    "TrackerAccess",
+    "TrackerError",
+]
 
 
 @dataclass(frozen=True)
@@ -25,16 +31,19 @@ class Counterpart:
     type: str
     state: str
     tags: str | None
-    area: str | None
-    iteration: str | None
+    area: str
+    iteration: str
     parent: ExternalName | None
 
 
 @dataclass(frozen=True)
 class TrackerAccess:
-    """What the tracker is opened with: the tracker the record names."""
+    """What the tracker is opened with: the tracker the record names, and the organization and
+    the project of it the counterparts are in."""
 
     name: TrackerName
+    organization: str
+    project: str
 
 
 class TrackerError(ConfigError):

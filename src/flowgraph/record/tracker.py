@@ -19,6 +19,8 @@ class Tracker:
     tags: Mapping[str, str]
     area: str | None
     iteration: str | None
+    organization: str | None = None
+    project: str | None = None
 
 
 def make_tracker(table: TrackerTable) -> Tracker:
@@ -50,4 +52,6 @@ def make_tracker(table: TrackerTable) -> Tracker:
         tags={kind: kept for kind, kept in tags.items() if kept is not None},
         area=table.area,
         iteration=table.iteration,
+        organization=table.organization,
+        project=table.project,
     )

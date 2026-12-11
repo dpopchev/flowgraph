@@ -32,3 +32,12 @@ description = "It changes src/flowgraph/tracker/azure.py (read(): the refused br
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_refusal.py"
 expected_output = "the TokenRefusedError of a 401 or 203 with the header reads \"METHOD URL returned 401: The Personal Access Token used has expired.\" (the header decoded); with no header the message is as before; push, drift and the moves print it through the existing \"the token read from PATH (tracker.token-file) is refused: ...\" line"
 created = 2026-12-11 22:09:18+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "S-0289 reads the reason from the X-TFS-ServiceError header of the refused answer alone and starts after S-0285 lands, both changing src/flowgraph/tracker/azure_send.py. Its criterion runs against DPS-Productlines with the expired token the developer named first (/home/dimitar/projects/validator-tech-enablement/validator/local/azure/devops.pat, refused 401 on 2026-12-11 with \"has expired\" by az devops), read only inside python -I or by tracker.token-file. Why: the header is where az devops reads it; a read of the body waits on that run showing the header empty. Not taken: parsing the body too before it is seen needed. Decided by the coordinator on 2026-12-12 under F-0052#3."
+noted = 2026-12-11 22:09:23+00:00
+about = [
+    "tracker",
+    "token",
+]

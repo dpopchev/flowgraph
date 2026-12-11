@@ -15,12 +15,15 @@ seen_on = "4345e6f6"
 
 [[tasks]]
 id = "T-1504"
-state = "backlog"
+state = "completed"
 title = "Add the command that pushes main to the refusal of the last push of a landing -> the refusal ends with that command"
 description = "It changes src/flowgraph/development/delivery.py (pushed appends the clause, the remote and ref read through the step upstream of the landing in a new _push_by_hand; 99 lines), tests/functional/test_land_last_push_refused.py (a new test test_a_refused_last_push_ends_with_the_command_that_pushes_main on the fake git), tests/command/test_land.py and tests/command/test_land_tag.py (the matches of the two tests of a refused push of main gain the clause; they failed under the bare source edit), docs/reference.md (near line 1718) and docs/domain-model.md (near lines 4586-4587). src/flowgraph/command/land.py stays at 250 lines. From the draft of haiku-b0148 at 5440549f, whose real-git run printed \"-- S-0001 is landed at 23a5c8b, main is not pushed -- run git push origin refs/heads/main:refs/heads/main\", exit 2, and make check passed (8820). The first command exits 1 on main."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_land_last_push_refused.py && uv run pytest -q -p no:cacheprovider tests/command/test_land.py tests/command/test_land_tag.py && grep -q \"main is not pushed -- run git push\" docs/reference.md && grep -q \"main is not pushed -- run git push\" docs/domain-model.md && uv run ruff check src tests && uv run ruff format --check src tests && uv run pyright && make lines'"
 expected_output = "The error of a landing whose last push git refuses, exit 2, ends \"-- S-0001 is landed at SHA, main is not pushed -- run git push REMOTE refs/heads/main:REF\", the remote and ref those main tracks; the refusal of the first push and the tag text stay as they are"
 created = 2026-12-11 07:25:20+00:00
+started = 2026-12-11 07:27:46+00:00
+completed = 2026-12-11 07:35:03+00:00
+commit = "0d24f910dc3715aa478c705c966ee43ffbc89e66"
 
 [[knowledge]]
 kind = "finding"

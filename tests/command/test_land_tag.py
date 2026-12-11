@@ -265,6 +265,7 @@ def test_a_push_of_main_git_refuses_says_the_work_item_is_landed_and_main_not_pu
         land(refused, TAGGED_AND_PUSHED)
     assert str(error.value) == (
         f"git failed: refused -- S-0001 is landed at {MERGE}, main is not pushed"
+        " -- run git push origin refs/heads/main:refs/heads/main"
     )
 
 

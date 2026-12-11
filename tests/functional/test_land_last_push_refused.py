@@ -32,3 +32,11 @@ def test_a_refused_last_push_leaves_no_uncommitted_file(tmp_path: Path) -> None:
     refusing_second_push(repo)
     landed = fgraph(LAND, repo.checkout, repo)
     assert (landed.status, repo.uncommitted(repo.checkout)) == (2, [])
+
+
+def test_a_refused_last_push_ends_with_the_command_that_pushes_main(tmp_path: Path) -> None:
+    repo = ready(tmp_path, PUSH, DEVELOPMENT)
+    refusing_second_push(repo)
+    landed = fgraph(LAND, repo.checkout, repo)
+    said = "main is not pushed -- run git push origin refs/heads/main:refs/heads/main"
+    assert (landed.status, landed.err.strip().endswith(said)) == (2, True)

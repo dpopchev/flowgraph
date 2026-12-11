@@ -1715,8 +1715,9 @@ fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 ```
 
 The last push, once the Story is completed, refused leaves the landing whole,
-with the push left to you, `git push` once the remote is there; it exits 2
-ending `-- S-0001 is landed at 3e9ae5c, main is not pushed`.
+with the push left to you: it exits 2 ending `-- S-0001 is landed at 3e9ae5c,
+main is not pushed -- run git push origin refs/heads/main:refs/heads/main`, the
+command that pushes `main` to the branch it tracks.
 
 It is a step of a landing, so it pushes nothing with the development off,
 where it is held as written and the landing is refused as above.

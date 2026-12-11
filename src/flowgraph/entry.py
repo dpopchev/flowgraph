@@ -13,6 +13,7 @@ from flowgraph.command.seed import Edges, init_repository, listed, seeded
 from flowgraph.mcp.stdio import serve_stdio
 from flowgraph.record.lock import lock_files
 from flowgraph.status.terminal import terminal_height, terminal_width
+from flowgraph.tracker.azure_send import open_azure
 
 
 def main() -> None:
@@ -37,6 +38,7 @@ def main() -> None:
         find_named=record_named,
         lock_record=partial(lock_files, wait=time.sleep),
         version=partial(importlib.metadata.version, "flowgraph"),
+        open_tracker=open_azure,
     )
     sys.exit(
         fgraph(

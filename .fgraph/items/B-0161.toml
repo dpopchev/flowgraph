@@ -63,3 +63,16 @@ about = [
 supersedes = [
     "B-0161#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The tags of a counterpart in Azure DevOps are written with a PATCH op replace of System.Tags holding the full wanted string when the counterpart holds tags, and op add only when it holds none, since Azure DevOps merges the tags an op add sends with those it holds (B-0161#2). Not taken: op remove then add (two ops for one change). Ruled by the coordinator at the landing of B-0161 on 2026-12-11."
+noted = 2026-12-11 20:18:47+00:00
+mark = "standing"
+about = [
+    "tracker",
+    "counterpart",
+]
+governs = [
+    "src/flowgraph/tracker/azure_step.py",
+]

@@ -20,6 +20,11 @@ depends_on = [
 ]
 filed_during = "S-0287"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0169 on main at 42179e281 against DPS-Productlines / platform-engineering (probe 200), a throwaway record with F-0001 pushed as AB#3952 and two Issues made by REST tagged \"fgraph; story\", AB#3953 in To Do and AB#3954 in Removed: fgraph tracker drift exited 0 printing \"AB#3953 new B-0169 runner new item fgraph add story --given TODO --when TODO --then TODO --description '' --external-name 'AB#3953' -- 'B-0169 runner new item'\", and fgraph tracker pull printed the identical line; neither listed AB#3954 nor AB#3952; git status and HEAD unchanged across the drift. AB#3952 to AB#3954 set to Removed."
+on = 2026-12-12 00:20:03+00:00
+
 [criterion]
 observed = "On the branch of S-0287 (wi/S-0287-raise-the-items-created, fgraph 0.55.0+), fgraph tracker drift prints a counterpart created in the tracker and tagged tracker.tag-new as the 3-field line \"NAME<TAB>new<TAB>TITLE\", with no fgraph add line; fgraph tracker pull prints the add line for the same item through new_text of src/flowgraph/tracker/new_lines.py."
 expected = "fgraph tracker drift prints each new item with the same text fgraph tracker pull prints, its ready fgraph add line with --external-name, as S-0287#2 and the description of T-1636 say (\"drift prints the same text\")."

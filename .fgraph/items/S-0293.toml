@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "S-0285"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0293 on main at 9142b012f against DPS-Productlines / platform-engineering (probe 200), a throwaway record with F-0001 and S-0001 pushed as AB#3955 and AB#3956, AB#3956's System.Description set by REST to \"<div>Intro</div><ul><li>one</li><li>two</li></ul><p>See <a href=\"https://example.com/x\">the doc</a> &amp; more</p>\": fgraph tracker pull --resolution tracker S-0001 exited 0 printing \"S-0001 AB#3956 taken description\"; fgraph show S-0001 gave the description \"Intro\", a blank line, \"- one\", \"- two\", a blank line, \"See the doc (https://example.com/x) & more\"; a second pull printed \"the record and the tracker are in step\". AB#3955 and AB#3956 set to Removed."
+on = 2026-12-12 00:26:56+00:00
+
 [criterion]
 given = "a counterpart whose description, edited in the rich editor of Azure DevOps, holds a list of two items and a link"
 when = "fgraph tracker pull --resolution tracker"

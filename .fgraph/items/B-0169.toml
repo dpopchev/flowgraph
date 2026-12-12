@@ -1,5 +1,5 @@
 id = "B-0169"
-state = "backlog"
+state = "started"
 title = "Cut the new items fgraph tracker drift lists without the ready fgraph add line pull prints from every one to none"
 description = "Found by lane sonnet-s0287 on 2026-12-12: src/flowgraph/tracker/said.py (drift_said) was named by no Task of S-0287, so drift keeps the 3-field New branch of drift_text in src/flowgraph/tracker/drift.py, now used by drift_said and test_a_new_item_is_a_line_of_its_name_and_title alone. The fix has drift_said use new_text and removed_names as pull_said does, and drops or keeps the 3-field branch."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 23:55:57+00:00
+started = 2026-12-12 00:13:14+00:00
+agent = "haiku-b0169"
 depends_on = [
     "S-0287",
 ]

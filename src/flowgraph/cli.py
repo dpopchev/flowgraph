@@ -7,7 +7,6 @@ is run on the record by flowgraph.parser.command.
 import importlib
 from collections.abc import Callable, Sequence
 from contextlib import nullcontext
-from dataclasses import replace
 from functools import partial
 from pathlib import Path
 from typing import assert_never
@@ -15,12 +14,10 @@ from typing import assert_never
 from flowgraph.development import RunGate, run_gate, run_quiet
 from flowgraph.development.commit import OpenGit, open_git
 from flowgraph.development.config_git import record_named
-from flowgraph.development.task_started import passing_warning
 from flowgraph.development.worktrees import held_elsewhere, lock_across, read_record
 from flowgraph.graph.read import check_relations
 from flowgraph.mcp.stdio import Serve
 from flowgraph.parser import REFUSED, build_command_line, help_asked
-from flowgraph.parser.add_warnings import add_warnings
 from flowgraph.parser.command import command_said
 from flowgraph.parser.ids import ids_read
 from flowgraph.parser.init import init_record
@@ -59,6 +56,7 @@ from flowgraph.record import (
 from flowgraph.record.init import MakeDir, RemoveDir
 from flowgraph.record.lock import LockRecord
 from flowgraph.record.parse_memo import make_memo
+from flowgraph.said_warnings import with_warnings
 from flowgraph.status.flow_report import flow_output
 from flowgraph.status.terminal import Height, Width, no_terminal
 from flowgraph.status.watch import Wait
@@ -210,11 +208,7 @@ def run(
                 write(parser.format_help())
                 write(f"record: {path}\n")
                 return 0
-            if args.command == "add":
-                said = replace(said, warning=said.warning + add_warnings(args, config, said.out))
-            if args.command == "start":
-                warned = passing_warning(said.out, store, path, open_git, cwd, config, run_red)
-                said = replace(said, warning=said.warning + warned)
+            said = with_warnings(said, args, store, path, open_git, cwd, config, run_red)
             write(said.out)
             if said.warning:
                 write_error(said.warning)

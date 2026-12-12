@@ -1,0 +1,15 @@
+id = "U-0120"
+state = "backlog"
+title = "Keep a pytest run free of the warning that cache_dir is an unknown option"
+description = "Seen by drafter haiku-u0118 on 2026-12-12 at bf65b37b1: every run prints \"PytestConfigWarning: Unknown config option: cache_dir\", the \"1 warning\" of each test run this session."
+about = [
+    "gate",
+]
+complexity = "low"
+created = 2026-12-12 00:39:03+00:00
+filed_during = "U-0118"
+
+[criterion]
+given = "pyproject.toml sets cache_dir under [tool.pytest.ini_options]"
+when = "uv run pytest -q tests/functional"
+then = "the run prints no PytestConfigWarning, and the cache still lands where make test puts it"

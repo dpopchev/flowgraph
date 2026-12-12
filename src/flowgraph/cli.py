@@ -13,17 +13,10 @@ from pathlib import Path
 from typing import assert_never
 
 from flowgraph.development import RunGate, run_gate, run_quiet
-from flowgraph.development.branch_age import aged
 from flowgraph.development.commit import OpenGit, open_git
 from flowgraph.development.config_git import record_named
-from flowgraph.development.scope import scope_in, within, worktree_of_item
 from flowgraph.development.task_started import passing_warning
-from flowgraph.development.worktrees import (
-    across_worktrees,
-    held_elsewhere,
-    lock_across,
-    read_record,
-)
+from flowgraph.development.worktrees import held_elsewhere, lock_across, read_record
 from flowgraph.graph.read import check_relations
 from flowgraph.mcp.stdio import Serve
 from flowgraph.parser import REFUSED, build_command_line, help_asked
@@ -66,13 +59,11 @@ from flowgraph.record import (
 from flowgraph.record.init import MakeDir, RemoveDir
 from flowgraph.record.lock import LockRecord
 from flowgraph.record.parse_memo import make_memo
-from flowgraph.status.document import JSON
 from flowgraph.status.flow_report import flow_output
-from flowgraph.status.started_days import day_counted
 from flowgraph.status.terminal import Height, Width, no_terminal
-from flowgraph.status.timed import timed
 from flowgraph.status.watch import Wait
 from flowgraph.store.store import OpenStore, Store, open_files
+from flowgraph.store_views import composed, viewed
 from flowgraph.tracker.port import OpenTracker
 from flowgraph.watch_shell import Write, watch_frames
 
@@ -181,24 +172,14 @@ def run(
             return 2
         case Found(located) | Given(located):
             path = read_record(args.command, located, open_git)
-            store = within(
-                across_worktrees(open_store(path), path, open_git, open_store),
-                partial(scope_in, path, open_git),
-                partial(worktree_of_item, path, open_git),
-            )
+            store = composed(path, open_git, open_store)
             held = partial(held_elsewhere, path, open_git, open_store)
             adds_task = args.command == "add" and args.kind == "task"
             holding = lock_across(lock_record, path, open_git) if adds_task else lock_record(path)
             try:
                 with holding if takes_lock(args) else nullcontext():
                     config = load_config(path)
-                    store = aged(store, config.development, now)
-                    if args.command in ("status", "watch"):
-                        store = day_counted(store, config.limits.started, now)
-                    if args.command == "status" and (
-                        (args.format == JSON and not args.short) or args.times
-                    ):
-                        store = timed(store, now)
+                    store = viewed(store, args, config, now)
                     check_relations(path, store, held)
                     if args.command == "watch":
                         watch_frames(args, store, write, wait, width, height, config, now, path)

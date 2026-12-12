@@ -36,7 +36,7 @@ commit = "668f55c48e851064cdee85e7ad5e488a2afb2ba9"
 
 [[tasks]]
 id = "T-1660"
-state = "started"
+state = "completed"
 title = "Make the fake git catch up by a merge and hold the landing -> exit 0 with a local record commit kept"
 description = "A guard: its commit changes tests alone. It changes tests/functional/fake_git.py (FakeGit.catch_up, which dropped the local commit) and tests/functional/test_land_tracker_merged.py (the new test). From the draft of sonnet-b0173: 6 passed in that file under the sample."
 check = "uv run pytest -q tests/functional/test_land_tracker_merged.py::test_land_merges_the_origin_into_a_main_holding_a_record_commit_the_origin_lacks"
@@ -44,6 +44,8 @@ guard = true
 expected_output = "a functional test lands a pull request merged on the origin while main holds a record commit the origin lacks: exit 0, the local commit and the merge commit both held on main; FakeGit.catch_up fast-forwards when it can and merges otherwise"
 created = 2026-12-12 06:15:53+00:00
 started = 2026-12-12 08:17:33+00:00
+completed = 2026-12-12 08:17:48+00:00
+commit = "518303605499c1a12b0229ba7a99c7f9d60a5e93"
 
 [[tasks]]
 id = "T-1661"

@@ -1,5 +1,5 @@
 id = "U-0117"
-state = "backlog"
+state = "started"
 title = "Keep the shared setup of the tracker pull tests in a helper module, not imported from one test module into another"
 description = "Found by lane sonnet-s0287 on 2026-12-12 (its finding 5); the same smell as U-0109."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-11 23:55:58+00:00
+started = 2026-12-12 00:26:18+00:00
+agent = "haiku-u0117"
 depends_on = [
     "S-0287",
 ]

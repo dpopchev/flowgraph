@@ -22,6 +22,11 @@ depends_on = [
 ]
 filed_during = "S-0290"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0291 on main at ca4896462 against DPS-Productlines / platform-engineering (probe 200), a throwaway record with tracker.team validator-tech-enablement_team and tracker.area and tracker.iteration unset, F-0001, S-0001 and S-0002 pushed as AB#3957 to AB#3959, and an Issue AB#3960 made by REST tagged \"fgraph; story\": fgraph tracker drift and fgraph tracker pull each exited 0 printing \"AB#3960 new S-0291 REST-made issue fgraph add story ... --external-name 'AB#3960' -- 'S-0291 REST-made issue'\", refusing for neither key; fgraph start S-0002 exited 0 with no [WARN], AB#3959 read back Doing; fgraph block S-0002 --reason r --waiting-on developer (in its worktree) exited 0 with no [WARN], AB#3959 read back Doing with tags \"blocked; story\". AB#3957 to AB#3960 set to Removed."
+on = 2026-12-12 00:38:28+00:00
+
 [criterion]
 given = "a record with tracker.team set, tracker.area and tracker.iteration unset, and its counterparts pushed into the team's area and iteration"
 when = "fgraph tracker drift, then fgraph tracker pull, then fgraph block of a started work item"

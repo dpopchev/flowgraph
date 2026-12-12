@@ -15,3 +15,12 @@ observed = "On fgraph 0.55.0 (main at 50651a99d), fgraph start U-0117 exited 2: 
 expected = "A word with a glob character (*, ?, [) is not read as a file a Task names, so two items whose Tasks mention the same glob can be started side by side; a real path shared still refuses."
 steps = "git init -q r && cd r && fgraph init && fgraph config set development.enabled true && fgraph config set development.parallel 3 && fgraph add upkeep 'A' --given g --when w --then t --complexity low && fgraph add task 'Change a -> done' --parent U-0001 --output 'no test_*.py module imports another' --check true --description 'It changes a.py.' && fgraph add upkeep 'B' --given g --when w --then t --complexity low && fgraph add task 'Change b -> done' --parent U-0002 --output 'no test_*.py module imports another' --check true --description 'It changes b.py.' && fgraph start U-0001 && fgraph start U-0002   # the second start exits 2: \"U-0002 cannot start: its Tasks name test_*.py, which the Tasks of U-0001, started, name too: land U-0001 first\""
 seen_on = "0.55.0"
+
+[[tasks]]
+id = "T-1656"
+state = "backlog"
+title = "Exclude glob words from the file words of a Task -> two items mentioning one glob start side by side"
+description = "It changes src/flowgraph/work_item/paths.py (path_words leaves out a word holding a glob character; its docstring), tests/work_item/test_overlap_files.py (the new test: two work items whose Tasks mention one glob share no file) and docs/reference.md (the reading rule of a word naming a file near lines 1144-1148 and the start refusal near lines 1614-1615 name the glob rule). From the draft of haiku-b0171 at 6107d01d6: the check exited 1 on main; full suite under the sample 9628 passed. Every reader of path_words takes the change (start overlap, status, commit, complete, brief, about, the add warning)."
+check = "uv run pytest -q -p no:cacheprovider tests/work_item/test_overlap_files.py::test_a_glob_word_naming_a_pattern_shares_no_file_between_two_work_items"
+expected_output = "a word holding *, ? or [ is left out of the words a Task's text names, so fgraph start of a second work item whose Tasks mention the same glob passes, while a real shared path still refuses; the reference says so"
+created = 2026-12-12 00:37:47+00:00

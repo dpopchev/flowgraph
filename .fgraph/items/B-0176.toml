@@ -1,0 +1,17 @@
+id = "B-0176"
+state = "backlog"
+title = "Cut the removals made in the tracker that fgraph tracker push undoes before a pull takes them from every one to none"
+about = [
+    "tracker",
+    "drift",
+    "removed",
+]
+complexity = "medium"
+created = 2026-12-12 06:18:52+00:00
+filed_during = "Q-0017"
+
+[criterion]
+observed = "On fgraph 0.56.0 (runner sonnet-q0017, 2026-12-12, a clone of tech-base): AB#3961 to AB#3964, set to Removed in Azure DevOps after the Q-0017 runs while their items stayed completed or in progress in the record, read back Doing and Done after the next fgraph tracker push, which stepped them to the record's states."
+expected = "A push leaves a counterpart whose tracker state differs from both the record and the last-written value (a drift, S-0285#4 and S-0286#2) as it is and says so, so fgraph tracker pull can take or put back the removal under its resolution; it steps only counterparts the tracker has not changed since the last write."
+steps = "git init -q r && cd r && fgraph init && fgraph config set for the tracker keys && fgraph add story 'S' --given g --when w --then t --complexity low && fgraph tracker push && set the printed AB# to Removed by REST && fgraph tracker push && read its System.State by REST   # back to the mapped backlog state. A test with the fake tracker (a counterpart whose state differs from the last-written value) shows it."
+seen_on = "0.56.0"

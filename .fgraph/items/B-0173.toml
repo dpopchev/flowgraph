@@ -1,0 +1,17 @@
+id = "B-0173"
+state = "backlog"
+title = "Cut the pull-request landings refused with a raw git fast-forward error when main holds record commits its remote lacks from every one to none"
+about = [
+    "landing",
+    "pull-request",
+]
+complexity = "medium"
+created = 2026-12-12 06:08:06+00:00
+filed_during = "Q-0017"
+amends = "S-0282"
+
+[criterion]
+observed = "On fgraph 0.55.0 against tech-base, merge pull-request, delivery.push false: after the pull request of S-0001 was completed on the host, fgraph land S-0001 exited 2 printing \"git merge --quiet --ff-only FETCH_HEAD failed ... Not possible to fast-forward\", S-0001 in progress; local main held record commits (the start, a config set) its remote lacked. After origin/main was merged and delivery.push set true, the rerun landed."
+expected = "A landing through a pull request either brings main and its remote in step before it opens the pull request, or refuses before the open naming the cause (main holds commits its remote lacks) and the way out, never a raw git error after the merge."
+steps = "git init -q r && cd r && fgraph init && fgraph config set for the tracker keys, development.enabled true, development.merge pull-request, delivery.push false && git push origin main && fgraph add feature 'F' --criterion c && fgraph add story 'S' --parent F-0001 --given g --when w --then t --complexity low && fgraph add task 'Add a -> a.txt' --parent S-0001 --output a.txt --check 'test -f a.txt' --description 'It changes a.txt.' && fgraph tracker push && fgraph start F-0001 && (in the worktree) work and complete T-0001 && fgraph land S-0001 && complete the pull request on the host && fgraph land S-0001   # exits 2 with the ff-only error. A test with the fake git (a remote main behind local main) shows it without a host."
+seen_on = "0.55.0"

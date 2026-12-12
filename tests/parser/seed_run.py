@@ -1,5 +1,7 @@
 """The run of fgraph a seed test drives: entry.main in process, on real files and real git."""
 
+import contextlib
+import io
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -58,3 +60,30 @@ def git(cwd: Path, *args: str) -> str:
     """The output of the git command run in cwd, less its last newline; fails on a non-zero exit."""
     done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
     return done.stdout.removesuffix("\n")
+
+
+def ran(argv: list[str], cwd: Path) -> Outcome:
+    """Run `fgraph` with the arguments in cwd through entry.main, and take what it wrote."""
+    out, err = io.StringIO(), io.StringIO()
+    status = 0
+    with (
+        pytest.MonkeyPatch.context() as patch,
+        contextlib.redirect_stdout(out),
+        contextlib.redirect_stderr(err),
+    ):
+        patch.chdir(cwd)
+        patch.setattr(sys, "argv", ["fgraph", *argv])
+        try:
+            main()
+        except SystemExit as ended:
+            status = ended.code if isinstance(ended.code, int) else 2
+    return Outcome(status, out.getvalue(), err.getvalue())
+
+
+def seeded_in(tmp_path_factory: pytest.TempPathFactory, *options: str) -> tuple[Path, Outcome]:
+    """Seed a new directory under a fresh root with git left no identity; where and what it said."""
+    root = tmp_path_factory.mktemp("seed")
+    with pytest.MonkeyPatch.context() as patch:
+        no_identity(patch, root)
+        target = root / "seeded"
+        return target, ran(["seed", str(target), *options], root)

@@ -8,7 +8,7 @@ from flowgraph.status.under import in_show_order
 from flowgraph.store.queue import make_queue
 from flowgraph.story import make_story_id
 from flowgraph.work_item import WorkItemRow
-from tests.status.test_start_now import row
+from tests.status.start_now_rows import row
 
 pytestmark = pytest.mark.view
 

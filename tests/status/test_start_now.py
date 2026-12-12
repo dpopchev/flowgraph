@@ -1,7 +1,5 @@
 """The lines that can start now: the limit of the development, and the lines it leaves for later."""
 
-from datetime import UTC, datetime
-
 import pytest
 
 from flowgraph.feature import FeatureRow
@@ -15,8 +13,8 @@ from flowgraph.status.next import (
     start_now_ids,
     with_start_now,
 )
-from flowgraph.task import TaskRow
 from flowgraph.work_item import WorkItemRow
+from tests.status.start_now_rows import row
 
 pytestmark = pytest.mark.view
 
@@ -24,24 +22,6 @@ pytestmark = pytest.mark.view
 def with_next(lines):
     """The lines with the next to start flagged alone, as fgraph start takes it when off."""
     return with_start_now(lines, NextOnly(), 0)
-
-
-CREATED = datetime(2026, 1, 1, tzinfo=UTC)
-
-
-def row(
-    item: str, waits_for: list[str] | None = None, *, tasks: int = 1, complexity: str = ""
-) -> WorkItemRow:
-    """A work item in Backlog waiting for those ids, holding that many Tasks and a complexity."""
-    return WorkItemRow(
-        item,
-        "a title",
-        "backlog",
-        created=CREATED,
-        complexity=complexity,
-        waits_for=waits_for or [],
-        tasks=[TaskRow(f"T-{at:04}", "a task", "an output", "", "todo") for at in range(tasks)],
-    )
 
 
 def feature(item: str, held: int, work_items: list[WorkItemRow] | None = None) -> FeatureRow:

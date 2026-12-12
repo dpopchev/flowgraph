@@ -7,7 +7,7 @@ import pytest
 from flowgraph.across.feature_item import show_any_item
 from flowgraph.status.done import Answer, DoneStep, Step
 from flowgraph.status.show_document import JSON
-from tests.status.test_show_done import store
+from tests.status.show_done_store import store
 
 pytestmark = pytest.mark.view
 

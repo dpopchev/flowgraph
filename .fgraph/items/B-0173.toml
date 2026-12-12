@@ -56,3 +56,13 @@ about = [
     "pull-request",
     "catch-up",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Seen again on fgraph 0.56.0 with delivery.push true, by runner sonnet-q0017 on 2026-12-12 in a clone of tech-base: fgraph land S-0004 --approved after pull request 533 merged exited 2 with \"git merge --quiet --ff-only FETCH_HEAD failed ... Not possible to fast-forward\", since main held record commits fgraph wrote after the last push (config set, add, tracker push and pull); after git merge origin/main by hand the rerun landed at 4649cb8, the merge commit of 533. So the defect is not bound to delivery.push false; the merge of B-0173#1 covers both."
+noted = 2026-12-12 06:18:49+00:00
+about = [
+    "landing",
+    "pull-request",
+    "catch-up",
+]

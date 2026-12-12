@@ -2301,7 +2301,8 @@ the path too; no item file changes and no commit is made. It takes the lock of t
 `fgraph tracker pull` resolves each title and description edited in the
 tracker, the drifts `fgraph tracker drift` lists of those two fields, by
 `tracker.resolution-text`: `ask` by default, `tracker` or `record`. It reads
-the counterparts before any write, then prints one tab-separated line per item
+the counterparts before any write, under `tracker.area` or else the area of
+`tracker.team`, and refuses as the drift does when neither gives one, then prints one tab-separated line per item
 taken or put back -- the id, the external name, `taken` or `put back`, and the
 fields -- then the line of `fgraph tracker drift` of each drift asked, or
 `the record and the tracker are in step` with none:

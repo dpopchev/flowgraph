@@ -81,3 +81,10 @@ def test_a_team_giving_no_area_refuses_drift_naming_the_key_and_the_team(repo: F
         True,
         [],
     )
+
+
+def test_pull_reads_the_counterparts_under_the_area_of_the_team(repo: FakeGit) -> None:
+    team_only(repo)
+    held = FakeTracker(gives=GIVEN, seen=IN_STEP)
+    out = run(["tracker", "pull"], repo, held)
+    assert (out.status, held.areas, held.read) == (0, ["Proj\\Team Area"], ["my team"])

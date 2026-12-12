@@ -8,13 +8,12 @@ with its remote and the work item lands at the merge commit. Without a tracker, 
 published and the command that opens it is named (`flowgraph.development.delivery`).
 """
 
-from collections.abc import Callable
-from dataclasses import dataclass
 from datetime import timedelta
 from functools import partial
 from typing import assert_never
 
 from flowgraph.command.land_checks import Landing
+from flowgraph.command.land_tracked import Tracked, called
 from flowgraph.development import delivery
 from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import WorkTree
@@ -22,7 +21,6 @@ from flowgraph.development.git_command import GitError
 from flowgraph.development.way import LandError
 from flowgraph.record import Config, Merge, Now
 from flowgraph.record.layers import Approver
-from flowgraph.record.tracker import Tracker
 from flowgraph.status.watch import Wait
 from flowgraph.tracker.port import (
     Abandoned,
@@ -31,13 +29,10 @@ from flowgraph.tracker.port import (
     ExternalName,
     OpenTracker,
     PolicyRefusedError,
-    Port,
     PullRequest,
     PullRequestAsked,
-    Repository,
-    TokenRefusedError,
 )
-from flowgraph.tracker.push import access_of, token_refused
+from flowgraph.tracker.push import access_of
 from flowgraph.tracker.repository import repository_of
 from flowgraph.tracker.token import read_token
 from flowgraph.work_item import WorkItemId, work_item_id_text
@@ -54,21 +49,6 @@ WAITS = (
 # What a landing says of a pull request it completed, and of a policy that refused it.
 COMPLETED = "completed its pull request\n"
 REFUSED = "its {what} was refused by a policy of the repository: {message}\n"
-
-
-@dataclass(frozen=True)
-class Tracked:
-    """A landing through a pull request in the tracker: the tracker table, its port opened, the
-    repository of the remote main tracks, and the title of the pull request and the external
-    name of the counterpart it is linked to."""
-
-    tracker: Tracker
-    port: Port
-    repository: Repository
-    title: str
-    linked: ExternalName
-    approves: bool = False
-    """Whether the landing approves and completes its pull request, under approver agent."""
 
 
 def _linked(text: str, name: str | None) -> ExternalName:
@@ -108,14 +88,6 @@ def tracked(
     return Tracked(tracker, port, repository, f"{text} {item.title}", linked, approves)
 
 
-def _called[T](tracked: Tracked, call: Callable[[], T]) -> T:
-    """What the call of the tracker answers; a token it refuses is said naming its key and file."""
-    try:
-        return call()
-    except TokenRefusedError as refused:
-        raise token_refused(refused, tracked.tracker) from refused
-
-
 def found(branch: str, tracked: Tracked | None) -> PullRequest | None:
     """The latest pull request of the branch in the tracker; None when it has none, or no tracker.
 
@@ -123,7 +95,7 @@ def found(branch: str, tracked: Tracked | None) -> PullRequest | None:
     """
     if tracked is None:
         return None
-    return _called(tracked, partial(tracked.port.find_pull_request, tracked.repository, branch))
+    return called(tracked, partial(tracked.port.find_pull_request, tracked.repository, branch))
 
 
 def waiting(text: str, pull: PullRequest | None, approves: bool = False) -> str | None:
@@ -206,7 +178,7 @@ def requested(
 
     In the tracker, the pull request is opened once published; under approver agent it is then
     approved, completed and read again by settled. One already open is neither published nor
-    opened again. Raises GitError as _published, TrackerError as _called.
+    opened again. Raises GitError as _published, TrackerError as called.
     """
     if tracked is None:
         return delivery.requested(text, branch, landing.work_tree), None
@@ -215,7 +187,7 @@ def requested(
     else:
         remote = _published(text, branch, landing)
         asked = PullRequestAsked(tracked.repository, branch, MAIN, tracked.title, tracked.linked)
-        active = _called(tracked, partial(tracked.port.open_pull_request, asked))
+        active = called(tracked, partial(tracked.port.open_pull_request, asked))
         lines = f"pushed {branch} to {remote}\nopened its pull request: {active.url}\n"
     if not tracked.approves:
         return lines + WAITS.format(id=text), None
@@ -239,11 +211,11 @@ def approved(active: Active, tracked: Tracked) -> tuple[str, bool]:
     """
     repository = tracked.repository
     try:
-        _called(tracked, partial(tracked.port.approve_pull_request, repository, active))
+        called(tracked, partial(tracked.port.approve_pull_request, repository, active))
     except PolicyRefusedError as refused:
         return REFUSED.format(what="approval", message=refused), False
     try:
-        _called(tracked, partial(tracked.port.complete_pull_request, repository, active))
+        called(tracked, partial(tracked.port.complete_pull_request, repository, active))
     except PolicyRefusedError as refused:
         lines = "approved its pull request\n" + REFUSED.format(what="completion", message=refused)
         return lines, False

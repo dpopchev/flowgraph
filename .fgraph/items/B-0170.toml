@@ -1,11 +1,18 @@
 id = "B-0170"
 state = "backlog"
-title = "No at the verify of S-0292: Raise the iteration tracker.team gives from the current one alone to the team's default iteration when it has no current one"
+title = "Cut the pushes refused with a 400 when the team's default or backlog iteration is read without its project from every one to none"
+description = "The teamsettings answer gives a path relative to the project, starting with a backslash, where the current-iteration answer gives the full path. Cause inferred from the paths printed, not from the 400 body, which the runner did not capture."
+about = [
+    "tracker",
+    "team",
+    "iteration",
+]
+complexity = "low"
 created = 2026-12-12 00:06:51+00:00
 amends = "S-0292"
 
 [criterion]
-observed = "Run by runner haiku-s0292 on main at 492355b1c against DPS-Productlines / platform-engineering with tracker.team validator-tech-enablement_team (no current iteration; its settings give defaultIteration none and backlogIteration.path \"\\validator-tech-enablement\"), tracker.area and tracker.iteration unset: fgraph tracker plan exited 0 printing \"# iteration: \\validator-tech-enablement (tracker.team validator-tech-enablement_team)\", a path without the project segment; fgraph tracker push then exited 2, \"POST .../workitems/$Epic?api-version=7.1 returned 400 -- the names of the counterparts created are kept: none\", nothing created (WIQL). The rule that fails: push creates each counterpart in the team's default iteration. With tracker.iteration set to platform-engineering\\validator-tech-enablement, plan showed \"(tracker.iteration)\" and the push created AB#3947 and AB#3948 in it (set to Removed after)."
-expected = "plan shows the team's default iteration with \"(tracker.team TEAM)\" and push creates each counterpart in it, the current iteration still winning when the team has one and a set tracker.iteration winning over both"
-steps = "fgraph tracker plan, then fgraph tracker push"
-seen_on = "492355b1c"
+observed = "On main at 492355b1c, with tracker.team naming a team with no current iteration whose settings give defaultIteration none and backlogIteration.path \"\\validator-tech-enablement\", fgraph tracker plan prints \"# iteration: \\validator-tech-enablement (tracker.team TEAM)\" and fgraph tracker push exits 2: \"POST .../workitems/$Epic?api-version=7.1 returned 400 -- the names of the counterparts created are kept: none\"."
+expected = "The iteration read from the team's settings is the full path the work item takes, the project's name before it (platform-engineering\\validator-tech-enablement); plan prints that path and push creates each counterpart in it."
+steps = "git init -q r && cd r && fgraph init && fgraph add feature 'F' --criterion c && fgraph config set for the tracker keys of an Azure DevOps project P, tracker.team naming a team with no current iteration and no default iteration but a backlog iteration, tracker.area and tracker.iteration unset && fgraph tracker plan && fgraph tracker push   # plan prints \"# iteration: \\NAME (tracker.team TEAM)\", push exits 2 with a 400. Needs a real team and token; a test of team_read_by with a settings answer of backlogIteration.path \"\\NAME\" shows the path without P."
+seen_on = "0.55.0"

@@ -1,5 +1,5 @@
 id = "B-0172"
-state = "backlog"
+state = "started"
 title = "Cut the landings under approver agent that end not yet merged because Azure DevOps queues the completion from every one to none"
 about = [
     "landing",
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-12 06:07:47+00:00
+started = 2026-12-12 06:24:36+00:00
+agent = "haiku-b0172"
 amends = "S-0283"
 
 [criterion]

@@ -17,6 +17,11 @@ progress = [
 ]
 amends = "S-0283"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0172 on main at 3838a267f (fgraph installed from that landing) in a clone of tech-base of DPS-Productlines / platform-engineering, merge pull-request, approver agent, tracker.team set: one fgraph land S-0006 from the main checkout printed \"pushed wi/S-0006-a-file-e-exists to origin\", \"opened its pull request: .../pullrequest/534\", \"approved its pull request\", \"completed its pull request\", \"landed S-0006 at 4c88536\", \"run: file e is added -> e.txt exists\", \"pushed main to origin\", exit 0, no \"not yet merged\" line; 4c88536 is the lastMergeCommit of pull request 534 (completed); AB#3968 read Done, then set to Removed."
+on = 2026-12-12 06:39:42+00:00
+
 [criterion]
 observed = "On fgraph 0.55.0 against tech-base of DPS-Productlines / platform-engineering, merge pull-request, approver agent: fgraph land S-0003 printed the open lines, \"approved its pull request\", \"completed its pull request\", then \"its completion is not yet merged: ... is open\" and the wait line, exit 0; the completion PATCH answered mergeStatus queued and pull request 532 merged about 1 to 5 s later; a rerun landed S-0003 at f6aaba5."
 expected = "One fgraph land under approver agent opens, approves, completes and lands the work item at the merge commit: after the completion it re-reads the pull request for a bounded time (seconds) until it is merged, and only past that bound says it waits."

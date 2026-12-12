@@ -86,3 +86,16 @@ def test_the_counterpart_is_stepped_once_to_the_completed_state(
 ) -> None:
     done = [step.name for step in tracker.stepped if step.state == "Done"]
     assert done == ["AB#1"]
+
+
+def test_land_merges_the_origin_into_a_main_holding_a_record_commit_the_origin_lacks(
+    tmp_path: Path, repo: FakeGit, tracker: FakeTracker
+) -> None:
+    checkout = pushed(tmp_path, repo, tracker)
+    fgraph(LAND, checkout, repo, tracker)
+    (checkout / "record.txt").write_text("a record commit\n", encoding="utf-8")
+    local = repo.commit_all(checkout, "chore: a record commit", "record.txt")
+    merge = repo.merge_on_origin(BRANCH, "Merge pull request 1")
+    tracker.pulls[0] = Completed(URL, merge)
+    outcome = fgraph(LAND, checkout, repo, tracker)
+    assert (outcome.status, repo.holds("main", local), repo.holds("main", merge)) == (0, True, True)

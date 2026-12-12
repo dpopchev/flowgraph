@@ -8,9 +8,9 @@ import pytest
 
 from tests.functional.fake_git import FakeGit
 from tests.tracker.moved import now, pull, pushed
+from tests.tracker.pulled import IN_STEP, made
 from tests.tracker.pushed import FakeTracker
 from tests.tracker.started import PUSH, run
-from tests.tracker.test_pull_new import IN_STEP, made
 
 pytestmark = pytest.mark.command
 

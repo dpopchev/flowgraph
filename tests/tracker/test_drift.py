@@ -43,6 +43,15 @@ def found(
     return drifts_of([row], LAST if last is None else last, seen_now or (seen(),), TRACKER)
 
 
+def drifted(
+    row: DriftRow = ROW,
+    last: dict[str, dict[str, str]] | None = None,
+    *seen_now: Seen,
+) -> tuple[Drift, ...]:
+    """The drifts of one row, the new items left out, as drift_text takes them."""
+    return tuple(each for each in found(row, last, *seen_now) if isinstance(each, Drift))
+
+
 def test_a_title_edited_in_the_tracker_is_a_drift() -> None:
     assert found(ROW, None, seen("Edited")) == (
         Drift("S-0001", "AB#7", "title", "A story", "Edited", "Ada", "2026-12-11T10:00:00Z"),
@@ -100,13 +109,9 @@ def test_an_item_of_the_tracker_with_no_tag_new_is_not_new() -> None:
 
 
 def test_nothing_changed_says_they_are_in_step() -> None:
-    assert drift_text(found(), UTC) == "the record and the tracker are in step\n"
+    assert drift_text(drifted(), UTC) == "the record and the tracker are in step\n"
 
 
 def test_a_drift_is_a_tab_separated_line_in_the_zone() -> None:
-    line = drift_text(found(ROW, None, seen("Edited")), timezone(timedelta(hours=2)))
+    line = drift_text(drifted(ROW, None, seen("Edited")), timezone(timedelta(hours=2)))
     assert line == "S-0001\tAB#7\ttitle\tA story\tEdited\tAda\t2026-12-11 12:00\n"
-
-
-def test_a_new_item_is_a_line_of_its_name_and_title() -> None:
-    assert drift_text((New("AB#9", "By hand"),), UTC) == "AB#9\tnew\tBy hand\n"

@@ -136,15 +136,13 @@ def shown_at(at: str, zone: tzinfo) -> str:
         return at
 
 
-def drift_text(found: Sequence[Drift | New], zone: tzinfo) -> str:
-    """One tab-separated line per drift: id, external name, field, record, tracker, by, at; a new
-    item is its name, new and its title; none says the record and the tracker are in step."""
+def drift_text(found: Sequence[Drift], zone: tzinfo) -> str:
+    """One tab-separated line per drift: id, external name, field, record, tracker, by, at; none
+    says the record and the tracker are in step."""
     if not found:
         return IN_STEP
-    lines = [
-        f"{each.name}\tnew\t{each.title}\n"
-        if isinstance(each, New)
-        else "\t".join(
+    return "".join(
+        "\t".join(
             (
                 each.id,
                 each.name,
@@ -157,5 +155,4 @@ def drift_text(found: Sequence[Drift | New], zone: tzinfo) -> str:
         )
         + "\n"
         for each in found
-    ]
-    return "".join(lines)
+    )

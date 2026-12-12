@@ -63,14 +63,15 @@ def test_a_drift_is_one_line_each_and_a_new_item_is_listed(repo: FakeGit) -> Non
     assert run(DRIFT, repo, FakeTracker(seen=now)).out == (
         "F-0001\tAB#1\tstate\tDoing\tTo Do\tAda\t2026-12-11 10:00\n"
         "S-0001\tAB#3\ttitle\tA story\tEdited by hand\tAda\t2026-12-11 10:00\n"
-        "AB#9\tnew\tMade by hand\n"
+        "AB#9\tnew\tMade by hand\tfgraph add story --given TODO --when TODO --then TODO "
+        "--description '' --external-name 'AB#9' -- 'Made by hand'\n"
     )
 
 
 @pytest.mark.parametrize("tags", ["fgraph2", "FGraph", "a; fgraph; b"])
 def test_an_item_is_new_only_when_a_tag_is_the_whole_value(repo: FakeGit, tags: str) -> None:
     now = (*IN_STEP, seen("AB#9", "Made by hand", "To Do", tags))
-    listed = "AB#9\tnew\tMade by hand\n" in run(DRIFT, repo, FakeTracker(seen=now)).out
+    listed = "AB#9\tnew\tMade by hand\t" in run(DRIFT, repo, FakeTracker(seen=now)).out
     assert listed is (tags == "a; fgraph; b")
 
 
@@ -103,3 +104,27 @@ def test_an_unset_area_exits_2_naming_the_key_and_reads_nothing(repo: FakeGit) -
     tracker = FakeTracker(seen=IN_STEP)
     outcome = run(DRIFT, repo, tracker)
     assert (outcome.status, "tracker.area" in outcome.err, tracker.calls) == (2, True, [])
+
+
+def test_a_new_item_is_listed_with_the_add_line_pull_prints(repo: FakeGit) -> None:
+    made = Seen(
+        ExternalName("AB#9"),
+        "Issue",
+        "Made by hand",
+        "<div>what it is</div>",
+        "To Do",
+        "fgraph; story",
+        "Proj",
+        "Ada",
+        WHEN,
+    )
+    assert run(DRIFT, repo, FakeTracker(seen=(*IN_STEP, made))).out == (
+        "AB#9\tnew\tMade by hand\tfgraph add story --given TODO --when TODO --then TODO "
+        "--description 'what it is' --external-name 'AB#9' -- 'Made by hand'\n"
+    )
+
+
+def test_a_new_item_in_the_removed_state_is_not_listed(repo: FakeGit) -> None:
+    gone = seen("AB#9", "Made by hand", "Removed", "fgraph")
+    outcome = run(DRIFT, repo, FakeTracker(seen=(*IN_STEP, gone)))
+    assert outcome.out == "the record and the tracker are in step\n"

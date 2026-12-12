@@ -2259,16 +2259,18 @@ last wrote it, one tab-separated line per drift: the id of the item, its
 external name, the field (`title`, `description` or `state`), its value in the
 record, its value in the tracker, who changed it there and when, the time in
 the zone of `time.zone`. A counterpart under `tracker.area` that no item names
-is listed as `NAME`, a tab, `new`, a tab and its title only when it carries the
+is listed as `NAME`, a tab, `new`, a tab, its title, a tab and its `fgraph add`
+line, the line `fgraph tracker pull` prints for it, only when it carries the
 tag `tracker.tag-new` names (`fgraph` unless set), matched whole as Azure DevOps
-keeps tags (`a; b`), so `fgraph2` and `FGraph` do not match; a person opts an
-item in by tagging it, and the other items of a shared area are never listed:
+keeps tags (`a; b`), so `fgraph2` and `FGraph` do not match; a counterpart in
+the removed state is none; a person opts an item in by tagging it, and the
+other items of a shared area are never listed:
 
 ```sh
 fgraph tracker drift
 # S-0002	AB#2	title	Export CSV	Export the CSV	Ada	2026-12-11 12:00
 # F-0001	AB#1	state	Doing	To Do	Ada	2026-12-11 12:05
-# AB#9	new	Made by hand
+# AB#9	new	Made by hand	fgraph add story --given TODO --when TODO --then TODO --description 'what it is' --external-name 'AB#9' -- 'Made by hand'
 ```
 
 A value of the tracker is a drift only when it differs from what the record

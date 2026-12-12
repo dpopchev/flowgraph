@@ -166,7 +166,8 @@ ruff would rewrite fails `make check` by name; `make format` rewrites it.
 
 Each subpackage of `src/flowgraph/` holds one aggregate or one family of
 modules that sit beside the aggregates (`command/`, `across/`, `held/`,
-`store/`); `cli.py` is the one module beside them, the entrypoint.
+`store/`); `cli.py` is the one module beside them, the entrypoint, and
+`store_views.py` and `said_warnings.py` hold the parts it calls.
 
 | Subpackage     | Holds                                                                                       |
 | -------------- | ------------------------------------------------------------------------------------------- |

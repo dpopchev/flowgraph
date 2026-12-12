@@ -6,33 +6,18 @@ from pathlib import Path
 
 import pytest
 
-from flowgraph.tracker.port import ExternalName, Seen, TrackerError
+from flowgraph.tracker.port import TrackerError
 from tests.functional.fake_git import FakeGit
-from tests.tracker.moved import WHEN, now, pull, pushed
+from tests.tracker.moved import now, pull, pushed
+from tests.tracker.pulled import IN_STEP, made
 from tests.tracker.pushed import FakeTracker
 
 pytestmark = pytest.mark.command
 
-IN_STEP = "the record and the tracker are in step\n"
 LINE = (
     "AB#9\tnew\tMade by hand\tfgraph add story --given TODO --when TODO --then TODO "
     "--description 'what it is' --external-name 'AB#9' -- 'Made by hand'\n"
 )
-
-
-def made(tags: str = "fgraph; story", state: str = "To Do") -> Seen:
-    """A counterpart made by hand in the tracker, type Issue, last changed by Ada."""
-    return Seen(
-        ExternalName("AB#9"),
-        "Issue",
-        "Made by hand",
-        "<div>what it is</div>",
-        state,
-        tags,
-        "Proj",
-        "Ada",
-        WHEN,
-    )
 
 
 @pytest.fixture

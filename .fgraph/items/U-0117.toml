@@ -21,10 +21,13 @@ then = "the tests pass as before, and no module under tests/tracker imports a na
 
 [[tasks]]
 id = "T-1654"
-state = "backlog"
+state = "completed"
 title = "Move the shared names of the pull tests into tests/tracker/pulled.py -> no module under tests/tracker imports from a test module"
 description = "It changes tests/tracker/pulled.py (new: IN_STEP and made with their imports), tests/tracker/test_pull_new.py (the two names moved out, imported from tests.tracker.pulled) and tests/tracker/test_pull_new_added.py (its import from tests.tracker.pulled). A guard: its commit changes tests alone. pulled.py beside pushed.py, since the names belong to the pull, as U-0109 made tests/tracker/landing.py. From the draft of haiku-u0117 at bdc5f8160: the check exits 1 on main (test_pull_new_added.py:13) and 0 under the sample (362 passed)."
 check = "bash -c '! grep -rnE \"(from|import) (tests\\.tracker\\.|\\.)test_|from tests\\.tracker import test_\" tests/tracker && uv run pytest -q -p no:cacheprovider tests/tracker'"
 guard = true
 expected_output = "tests/tracker/pulled.py holds IN_STEP and made, moved unchanged; tests/tracker/test_pull_new.py and tests/tracker/test_pull_new_added.py import them from tests.tracker.pulled; no module under tests/tracker imports from another test module; the tests of tests/tracker pass as before"
 created = 2026-12-12 00:26:06+00:00
+started = 2026-12-12 00:26:40+00:00
+completed = 2026-12-12 00:31:52+00:00
+commit = "26c0c2031aa48b0c35cb7d3f434131563c09a3fb"

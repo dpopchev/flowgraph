@@ -78,9 +78,10 @@ commit = "075d18a9ed58f271a476952957456aa30ab3307f"
 
 [[tasks]]
 id = "T-1674"
-state = "backlog"
+state = "started"
 title = "Name src/flowgraph/store_views.py and src/flowgraph/said_warnings.py beside cli.py in README.md -> the README lists the modules beside the subpackages"
 description = "It changes README.md alone (near lines 168-169). From the draft of haiku-u0121: the check exits 1 on main."
 check = "bash -c 'grep -q \"store_views.py\" README.md && grep -q \"said_warnings.py\" README.md'"
 expected_output = "the README sentence that says cli.py is the one module beside the subpackages names store_views.py and said_warnings.py with it"
 created = 2026-12-12 06:55:01+00:00
+started = 2026-12-12 08:07:41+00:00

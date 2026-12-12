@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "B-0172"
 
+[verified]
+answer = "yes"
+text = "On main at 286c5c992: wc -l gives src/flowgraph/cli.py 226 and src/flowgraph/command/land_pull.py 223 lines (235 or fewer each); the cli.run docstring holds \"Status lines are cut to the terminal width, if any. A command that answers by its exit status, scope, ends with it\" and land_pull.requested holds \"Without a tracker, the command that opens it is named, as delivery.requested does\" (one match each); behavior unchanged by make check of the lane at bae261809 (9642 passed, all checks passed) and the landing's install passing."
+on = 2026-12-12 08:15:31+00:00
+
 [criterion]
 given = "main after B-0172, where src/flowgraph/cli.py and src/flowgraph/command/land_pull.py hold exactly 250 lines, the limit of make lines, after two docstring sentences were cut from cli.run and one from land_pull.requested to fit"
 when = "make check, and the landings and commands the two modules serve"

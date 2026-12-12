@@ -3473,12 +3473,14 @@ fgraph land S-0001
 ```
 
 Run once the pull request is merged in the tracker, the landing fetches
-`main` from the remote it tracks and fast-forwards it there, checks the work
-item completes, then completes it at the short sha of the merge commit of the
-pull request, removes the worktree and the branch, and steps the counterpart to
-the completed state. No gate runs then, since the merge is made. A `main` that
-holds a commit its remote lacks is refused by git's own words, and one that,
-caught up, does not hold the merge commit exits 2 naming it:
+`main` from the remote it tracks and merges the remote `main` into it, a
+fast-forward when it can be one, checks the work item completes, then completes
+it at the short sha of the merge commit of the pull request, removes the
+worktree and the branch, and steps the counterpart to the completed state. No
+gate runs then, since the merge is made. A `main` that holds a commit its
+remote lacks is merged, not refused; a conflict of that merge exits 2 naming
+the git command, `main` as it was. A `main` that, caught up, does not hold the
+merge commit exits 2 naming it:
 
 ```sh
 fgraph land S-0001

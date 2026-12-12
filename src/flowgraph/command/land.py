@@ -126,9 +126,10 @@ def land_item(
     merged, written or removed; with the tracker set and open_tracker given, the pull request is
     opened in it (`flowgraph.command.land_pull`), and a pull request open there, read before any
     merge, is said with nothing merged or pushed; one merged there catches main up with the
-    remote it tracks and completes the work item at the short sha of its merge commit, checked to
-    complete and with no gate run, refused when main does not hold it. Run once main holds the
-    branch, it lands as one taken up.
+    remote it tracks (the remote main merged into it, a fast-forward when it can be one, a
+    conflict exiting 2 naming the git command) and completes the work item at the short sha of
+    its merge commit, checked to complete and with no gate run, refused when main does not hold
+    it. Run once main holds the branch, it lands as one taken up.
     The install of the delivery, when it names one, is run through run_gate before the last push of
     main, once the work item is completed and its worktree removed: its line ends the output, a
     failure leaves the landing whole with the status 2 and a warning.

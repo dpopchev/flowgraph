@@ -38,6 +38,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_team_commands.p
 expected_output = "fgraph tracker pull with tracker.team set and area and iteration unset reads under the team's area once, takes no iteration, and refuses as drift does when no area results; its output is unchanged"
 created = 2026-12-12 00:25:35+00:00
 
+[[tasks]]
+id = "T-1653"
+state = "backlog"
+title = "Step the counterparts of a move and open a landing's pull request with no area or iteration -> followed and the landing open the port with access_of, tracker_access removed"
+description = "It changes src/flowgraph/tracker/said.py (followed through access_of; place_of no longer imported), src/flowgraph/command/land_pull.py (access_of), src/flowgraph/tracker/push.py (tracker_access deleted, the push_written docstring), tests/tracker/test_team_commands.py (the move and landing tests) and docs/reference.md (the moves and the landing need organization, project and the token file alone). From the draft of sonnet-s0291: the check exits 4 on main."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_team_commands.py::test_a_move_steps_its_counterpart_with_the_area_unset tests/tracker/test_team_commands.py::test_a_landing_opens_its_pull_request_with_the_area_unset"
+expected_output = "with tracker.team set and area and iteration unset, fgraph start S-0002 steps its counterpart with no [WARN] and no team read, and fgraph land of a pushed Story opens its pull request; nothing calls tracker_access, which is gone"
+created = 2026-12-12 00:25:36+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "S-0291 is three Tasks from the draft of sonnet-s0291: drift and pull read under tracker.area, else the team's area (area_under in src/flowgraph/tracker/team.py, one team read per run), and refuse naming tracker.area (and the team) when neither gives one; the moves and the pull-request landing open the port with access_of (organization, project, token) and read no area, iteration or team; tracker_access is removed. Why: drift and pull use the area alone and a step or a pull request goes by name, so none needs an iteration, and a move should make no extra GET. The Then's \"area and iteration\" holds as: none refuses for an unset tracker.iteration. Not taken: a team read without its iteration (one GET less per drift); a test of block (one followed path serves every move, start and the landing are tested). Decided by the coordinator on 2026-12-12 under F-0052#3."

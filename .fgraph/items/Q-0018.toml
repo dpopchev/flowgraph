@@ -1,5 +1,5 @@
 id = "Q-0018"
-state = "backlog"
+state = "started"
 title = "Decide whether default-iteration is a term of the record, part-of team"
 description = "Proposed by lane haiku-s0292 in its hand-back of S-0292 (S-0292 open finding).\nfalsified by: the word used in two senses, or iteration already covering it.\nbudget: one read of the three files, 15 minutes."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-12 00:03:18+00:00
+started = 2026-12-12 00:27:11+00:00
+agent = "haiku-q0018"
 filed_during = "S-0292"
 
 [criterion]

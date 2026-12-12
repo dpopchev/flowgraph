@@ -18,12 +18,13 @@ then = "every behavior and printed line is unchanged, both files hold 235 lines 
 
 [[tasks]]
 id = "T-1669"
-state = "backlog"
+state = "started"
 title = "Move Tracked and called of src/flowgraph/command/land_pull.py to src/flowgraph/command/land_tracked.py -> land_pull.py holds 235 lines or fewer"
 description = "It changes src/flowgraph/command/land_pull.py (Tracked and _called moved out, every _called renamed called, the docstring of requested included; the imports only they used dropped) and src/flowgraph/command/land_tracked.py (new). A refactoring under green; Q-0015#2 (catch_up) holds. From the draft of haiku-u0121 at bd525df1f: the check exits 1 on main, 0 on the sample (346 passed)."
 check = "bash -c 'test -f src/flowgraph/command/land_tracked.py && test \"$(wc -l < src/flowgraph/command/land_pull.py)\" -le 235 && uv run pytest -q tests/test_subpackage_imports.py tests/command/test_land.py tests/command/test_land_tag.py tests/development/land/test_land_install.py tests/development/approval/test_approval_pull_request.py tests/functional/test_land_*.py'"
 expected_output = "src/flowgraph/command/land_tracked.py defines the frozen dataclass Tracked and the public function called (the former _called); src/flowgraph/command/land_pull.py imports both and holds 235 lines or fewer; the landings behave as before"
 created = 2026-12-12 06:54:47+00:00
+started = 2026-12-12 06:55:21+00:00
 
 [[tasks]]
 id = "T-1670"

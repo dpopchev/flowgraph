@@ -24,13 +24,15 @@ seen_on = "0.56.0"
 
 [[tasks]]
 id = "T-1665"
-state = "started"
+state = "completed"
 title = "Leave a counterpart in an unaccepted state as it is in the Azure step -> stepped_by returns its state and sends no PATCH"
 description = "It changes src/flowgraph/tracker/port.py (Step gains accepted: tuple[str, ...] = (); StepCounterpart returns str | None, its comment), src/flowgraph/tracker/azure_step.py (stepped_by) and tests/tracker/test_azure_step.py (the test named by the check and test_a_counterpart_in_the_state_last_written_is_stepped). From the draft of sonnet-b0176 at f5aed6e95: the check exits 4 on main."
 check = "uv run pytest -q tests/tracker/test_azure_step.py::test_a_counterpart_in_a_state_no_step_accepts_is_read_and_left_as_it_is"
 expected_output = "with Step.accepted set and the counterpart held in a state outside it, stepped_by sends the GET alone and returns that state; in an accepted state, or with accepted empty, it PATCHes what differs and returns None"
 created = 2026-12-12 06:33:11+00:00
 started = 2026-12-12 06:39:46+00:00
+completed = 2026-12-12 06:40:22+00:00
+commit = "c44e9dea69972f6b814aa942b4111d05b9310aa4"
 
 [[tasks]]
 id = "T-1666"

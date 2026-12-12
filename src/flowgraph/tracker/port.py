@@ -108,19 +108,23 @@ CreateCounterpart = Callable[[Counterpart], ExternalName]
 @dataclass(frozen=True)
 class Step:
     """What the counterpart of an item is brought to: its state, the tag of its kind (none when
-    the kind has none), the tag of a blocked counterpart and whether the item is blocked."""
+    the kind has none), the tag of a blocked counterpart, whether the item is blocked and the
+    states besides its own the counterpart may hold and still be stepped, empty for any."""
 
     name: ExternalName
     state: str
     kind_tag: str | None
     blocked_tag: str
     blocked: bool
+    accepted: tuple[str, ...] = ()
 
 
 # Bring the counterpart the step names to its state and tags: read it, write only what differs,
-# and keep any other tag it holds. Raises TokenRefusedError when the tracker refuses the token,
-# TrackerError when it refuses or fails otherwise.
-StepCounterpart = Callable[[Step], None]
+# and keep any other tag it holds. With accepted set, a counterpart in a state neither the
+# step's nor an accepted one is read and left as it is, and that state is returned; else None.
+# Raises TokenRefusedError when the tracker refuses the token, TrackerError when it refuses or
+# fails otherwise.
+StepCounterpart = Callable[[Step], str | None]
 
 
 def _opens_none(asked: PullRequestAsked) -> Active:

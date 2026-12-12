@@ -50,17 +50,21 @@ def stepped_by(send: Send, access: TrackerAccess) -> StepCounterpart:
     """The callable that brings a counterpart to its step through send.
 
     A GET reads the state and the tags; a PATCH of System.State and/or System.Tags follows only
-    when they differ, the tags compared as a set.
+    when they differ, the tags compared as a set. A counterpart in a state outside the step's and
+    its accepted ones is left as it is: its state is returned and nothing is sent.
     """
 
-    def step(each: Step) -> None:
+    def step(each: Step) -> str | None:
         got = get_request(access, each.name)
         fields = read(got, send(got)).get("fields")
         held = fields if isinstance(fields, dict) else {}
+        state = held.get("System.State")
+        if each.accepted and state not in (each.state, *each.accepted):
+            return str(state)
         tags = _tags(held.get("System.Tags"))
         wanted = tags_wanted(tags, each)
         ops: list[PatchOp] = []
-        if held.get("System.State") != each.state:
+        if state != each.state:
             ops.append(PatchOp("add", "/fields/System.State", each.state))
         if set(wanted) != set(tags):
             # An add of System.Tags merges into the tags held, keeping a tag left out;
@@ -70,5 +74,6 @@ def stepped_by(send: Send, access: TrackerAccess) -> StepCounterpart:
         if ops:
             sent = _write(access, each.name, tuple(ops))
             read(sent, send(sent))
+        return None
 
     return step

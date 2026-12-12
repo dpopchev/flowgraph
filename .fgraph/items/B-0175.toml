@@ -1,0 +1,16 @@
+id = "B-0175"
+state = "backlog"
+title = "Cut the counterparts fgraph tracker push creates with no description while the item holds one from every one seen to none"
+about = [
+    "tracker",
+    "counterpart",
+]
+complexity = "low"
+created = 2026-12-12 06:18:51+00:00
+filed_during = "Q-0017"
+
+[criterion]
+observed = "On fgraph 0.56.0 (runner sonnet-q0017, 2026-12-12, a clone of tech-base): S-0004 with the description \"one item\" was pushed as AB#3966; a REST read of AB#3966's System.Description right after answered None; fgraph tracker drift later listed the record's value \"one item\" against the tracker's."
+expected = "A counterpart created by fgraph tracker push holds the description of its item, as description_html of src/flowgraph/tracker/azure_text.py writes it; or, where the push writes no description by design, the reference says so and drift does not list the first edit as a change from the record."
+steps = "git init -q r && cd r && fgraph init && fgraph config set for the tracker keys of an Azure DevOps project && fgraph add story 'S' --given g --when w --then t --description 'one item' --complexity low && fgraph tracker push && read System.Description of the printed AB# by REST   # None. Needs a real tracker and token; a test of the create request the adapter builds shows whether the description is sent. Not yet confirmed that the runner's read asked for the field."
+seen_on = "0.56.0"

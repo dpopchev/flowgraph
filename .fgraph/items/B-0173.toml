@@ -24,13 +24,15 @@ seen_on = "0.55.0"
 
 [[tasks]]
 id = "T-1659"
-state = "started"
+state = "completed"
 title = "Merge the remote main into main at the catch-up -> a main holding commits its remote lacks is caught up"
 description = "It changes src/flowgraph/development/pull_git.py (the merge line of catch_up, its docstrings, the imports), src/flowgraph/development/steps.py (the LandingSteps.catch_up docstring) and tests/development/git/test_pull_git.py (test_a_catch_up_of_a_main_ahead_of_the_origin_raises_naming_the_command replaced by three: the origin in HEAD, the local commit kept, a conflict raising naming git merge with HEAD and status unchanged). From the draft of sonnet-b0173 at 4dde84ca5: the check exits 1 on main; 9636 passed under the sample."
 check = "uv run pytest -q tests/development/git/test_pull_git.py::test_a_catch_up_of_a_main_holding_commits_the_origin_lacks_merges_the_origin_in"
 expected_output = "catch_up merges FETCH_HEAD, a fast-forward when it can be one and a merge commit otherwise; on a conflict it aborts the merge and raises GitError naming the git command, main as it was"
 created = 2026-12-12 06:15:51+00:00
 started = 2026-12-12 08:16:04+00:00
+completed = 2026-12-12 08:16:58+00:00
+commit = "668f55c48e851064cdee85e7ad5e488a2afb2ba9"
 
 [[tasks]]
 id = "T-1660"

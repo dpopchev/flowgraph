@@ -13,9 +13,7 @@ from flowgraph.cli import open_files
 from flowgraph.store.store import Store
 from flowgraph.work_item import WorkItemState
 from flowgraph.work_item.errors import WorkItemMismatchError
-from tests.functional.command import fgraph
-
-from .test_supersedes_cycle import files_of
+from tests.functional.command import fgraph, files_of
 
 pytestmark = pytest.mark.functional
 

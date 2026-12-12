@@ -6,67 +6,29 @@ are the real ones.
 """
 
 import json
-import re
 from pathlib import Path
 
 import pytest
 
-from flowgraph.development.gate import run_gate
-from tests.functional.command import Effects, Outcome, fgraph_on_fake
 from tests.functional.fake_git import FakeGit
+from tests.functional.land_setup import (
+    GATED_DEVELOPMENT,
+    INSTALLING,
+    LANDING,
+    landed,
+    run,
+    steps,
+)
 
 pytestmark = pytest.mark.functional
 
-EFFECTS: Effects = {"run_check": lambda command, directory: 0, "run_gate": run_gate}
-
-CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
-ADD_STORY = ["add", "story", "Raise the Stories fgraph lists from 0 to 1", *CRITERION]
-DEVELOPMENT = '[development]\nenabled = true\ngate = "true"\n'
-INSTALLING = '[delivery]\ninstall = "true"\n'
 PUSHING = "[delivery]\npush = true\n"
-LANDING = "feat: land S-0001"
-STEP = re.compile(r"^\s+(\w+)\s+(yes|no|off)(?:\s\s(.*))?$")
-
-
-def run(argv: list[str], cwd: Path, repo: FakeGit) -> Outcome:
-    """Run the command in cwd on the fake git, the gate and the install really run."""
-    return fgraph_on_fake(argv, cwd, repo, record=False, **EFFECTS)
 
 
 @pytest.fixture
 def repo(tmp_path: Path) -> FakeGit:
     """The repository of the test, its checkout of main at tmp_path / "project"."""
     return FakeGit(tmp_path / "project")
-
-
-def steps(shown: str) -> dict[str, tuple[str, str]]:
-    """The answer and the detail of each step the text lists under Done, by step."""
-    lines = shown.split("Done\n")[1].splitlines()
-    return {m[1]: (m[2], m[3] or "") for m in (STEP.fullmatch(line) for line in lines) if m}
-
-
-def landed(repo: FakeGit, delivery: str) -> Path:
-    """A checkout of main tracking an origin, a Story landed on it under that delivery.
-
-    The commit that sets the configuration is pushed; the landing is not, so the origin is behind.
-    """
-    checkout = repo.checkout
-    config = checkout / ".fgraph" / "config.toml"
-    config.parent.mkdir()
-    config.write_text(f"{DEVELOPMENT}{delivery}", encoding="utf-8")
-    repo.commit_all(checkout, "chore: set the configuration")
-    repo.track("main")
-    run(ADD_STORY, checkout, repo)
-    add_task = ["add", "task", "a task title", "--parent", "S-0001", "--output", "S-0001.txt"]
-    run([*add_task, "--check", "make test"], checkout, repo)
-    started = run(["start", "S-0001"], checkout, repo).out.splitlines()[-1]
-    worktree = Path(started.split(" in ", 1)[1])
-    run(["start", "T-0001"], worktree, repo)
-    (worktree / "S-0001.txt").write_text("the work\n", encoding="utf-8")
-    done = repo.commit_all(worktree, "feat: do the work", "S-0001.txt")
-    run(["complete", "T-0001", "--commit", done], worktree, repo)
-    run(["land", "S-0001", "--message", LANDING], checkout, repo)
-    return checkout
 
 
 @pytest.fixture
@@ -122,7 +84,7 @@ class TestAPushThatTheOriginIsBehind:
         """A Story landed under a delivery that pushes, set after the landing, none pushed."""
         checkout = landed(repo, INSTALLING)
         config = checkout / ".fgraph" / "config.toml"
-        config.write_text(f"{DEVELOPMENT}{PUSHING}", encoding="utf-8")
+        config.write_text(f"{GATED_DEVELOPMENT}{PUSHING}", encoding="utf-8")
         repo.commit_all(checkout, "chore: push", ".fgraph/config.toml")
         return checkout
 

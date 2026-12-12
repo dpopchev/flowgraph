@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from tests.functional.fake_git import FakeGit
-from tests.functional.test_land_push_refused import DEVELOPMENT, LAND, PUSH, fgraph, ready
+from tests.functional.land_setup import DEVELOPMENT, LAND, PUSH, fgraph, ready
 
 pytestmark = pytest.mark.functional
 

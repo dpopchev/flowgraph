@@ -229,3 +229,8 @@ def runs_ticking(cwd: Path, *argvs: Sequence[str], **effects: Unpack[Effects]) -
         for seconds, argv in enumerate(argvs)
     ]
     return outcomes[-1]
+
+
+def files_of(record: Path) -> dict[Path, str]:
+    """The text of every file of the record, by its path."""
+    return {path: path.read_text(encoding="utf-8") for path in record.rglob("*") if path.is_file()}

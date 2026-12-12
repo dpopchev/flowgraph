@@ -12,7 +12,7 @@ import pytest
 from flowgraph.cli import read_config
 from tests.functional.command import Outcome, fgraph_on_fake
 from tests.functional.fake_git import FakeGit
-from tests.functional.test_land_tracker_approve import AGENT, _under_agent
+from tests.functional.land_setup import AGENT, under_agent
 from tests.tracker.landing import BRANCH, LAND, WORKTREE, fgraph, pushed
 from tests.tracker.pushed import FakeTracker
 
@@ -35,7 +35,7 @@ def tracker() -> FakeTracker:
 def checkout(tmp_path: Path, repo: FakeGit, tracker: FakeTracker) -> Path:
     """The checkout ready to land under approver agent."""
     path = pushed(tmp_path, repo, tracker)
-    _under_agent(path, repo)
+    under_agent(path, repo)
     return path
 
 

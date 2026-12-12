@@ -10,30 +10,18 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from fnmatch import fnmatch
 from pathlib import Path
-from typing import Unpack
 
 import pytest
 
-from tests.functional.command import Effects, Outcome, fgraph_on_fake
+from tests.functional.command import Outcome
 from tests.functional.fake_git import FakeGit
+from tests.functional.land_setup import DEVELOPMENT, LAND, PUSH, fgraph, ready
 
 pytestmark = pytest.mark.functional
 
-UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
-
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
-CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
-ADD_STORY = ["add", "story", "Raise the Stories fgraph lists from 0 to 1", *CRITERION]
-ADD_TASK = [
-    *("add", "task", "a task title", "--parent", "S-0001"),
-    *("--output", "work.txt", "--check", "make test"),
-]
-LAND = ["land", "S-0001", "--message", "feat: land the first Story"]
 LAND_UNWORDED = ["land", "S-0001"]
 BRANCHES = "wi/S-0001-*"
-WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
-DEVELOPMENT = "[development]\nenabled = true\n"
-PUSH = "[delivery]\npush = true\n"
 WAYS = [
     ('[development]\nenabled = true\nmerge = "merge-commit"\n', LAND),
     ('[development]\nenabled = true\nmerge = "squash"\n', LAND),
@@ -42,38 +30,9 @@ WAYS = [
 WAY_IDS = ["merge-commit", "squash", "fast-forward"]
 
 
-def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit, **effects: Unpack[Effects]) -> Outcome:
-    """Run the command in cwd on the repository of the test, every check passing."""
-    return fgraph_on_fake(argv, cwd, repo, record=False, **{**UNCHECKED, **effects})
-
-
 def branches(repo: FakeGit) -> list[str]:
     """The branches of the Story S-0001 the repository holds."""
     return sorted(name for name in repo.heads if fnmatch(name, BRANCHES))
-
-
-def ready(tmp_path: Path, delivery: str, development: str = DEVELOPMENT) -> FakeGit:
-    """The repository whose main tracks the origin, a started Story ready to land.
-
-    The configuration, the development table and the delivery table, is committed and pushed
-    before the Story starts, so main holds no commit its branch lacks and a fast-forward lands.
-    The work of its one Task is committed on the worktree branch and the Task completed there.
-    """
-    repo = FakeGit(tmp_path / "project")
-    checkout = repo.checkout
-    config = checkout / ".fgraph" / "config.toml"
-    config.parent.mkdir()
-    config.write_text(f"{development}{delivery}", encoding="utf-8")
-    repo.commit_all(checkout, "chore: set the configuration")
-    repo.track("main")
-    for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
-        fgraph(argv, checkout, repo)
-    worktree = tmp_path / WORKTREE
-    fgraph(["start", "T-0001"], worktree, repo)
-    (worktree / "work.txt").write_text("the work of the Task\n", encoding="utf-8")
-    done = repo.commit_all(worktree, "feat: do the work of the Task")
-    fgraph(["complete", "T-0001", "--commit", done], worktree, repo)
-    return repo
 
 
 @dataclass(frozen=True)

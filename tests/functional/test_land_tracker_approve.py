@@ -13,10 +13,10 @@ import pytest
 
 from tests.functional.command import Outcome
 from tests.functional.fake_git import FakeGit
+from tests.functional.land_setup import under_agent
 from tests.tracker.landing import (
     BRANCH,
     LAND,
-    PULL,
     URL,
     WORKTREE,
     fgraph,
@@ -25,8 +25,6 @@ from tests.tracker.landing import (
 from tests.tracker.pushed import FakeTracker
 
 pytestmark = pytest.mark.functional
-
-AGENT = PULL.replace("developer", "agent")
 
 
 @dataclass(frozen=True)
@@ -49,17 +47,10 @@ def tracker(repo: FakeGit) -> FakeTracker:
     return FakeTracker(merges=lambda asked: repo.merge_on_origin(asked.source, "Merge pr 1"))
 
 
-def _under_agent(checkout: Path, repo: FakeGit) -> None:
-    config = checkout / ".fgraph" / "config.toml"
-    config.write_text(config.read_text("utf-8").replace(PULL, AGENT), encoding="utf-8")
-    repo.commit_all(checkout, "chore: the agent approves", ".fgraph/config.toml")
-    repo.track("main")
-
-
 @pytest.fixture
 def landed(tmp_path: Path, repo: FakeGit, tracker: FakeTracker) -> Landed:
     checkout = pushed(tmp_path, repo, tracker)
-    _under_agent(checkout, repo)
+    under_agent(checkout, repo)
     outcome = fgraph(LAND, checkout, repo, tracker)
     return Landed(outcome, repo.remote().heads["main"][:7])
 

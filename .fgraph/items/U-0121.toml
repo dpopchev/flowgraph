@@ -30,12 +30,13 @@ commit = "ecd1decc664cb48c52a60ea4330730cf3803b74a"
 
 [[tasks]]
 id = "T-1670"
-state = "backlog"
+state = "started"
 title = "Move the store composition and views of cli.run to src/flowgraph/store_views.py -> cli.py holds 235 lines or fewer"
 description = "It changes src/flowgraph/cli.py (the composition within, across_worktrees, scope_in, worktree_of_item and the views aged, day_counted, timed moved out, with the imports only they used) and src/flowgraph/store_views.py (new). A refactoring under green. From the draft of haiku-u0121: the check exits 1 on main, 0 on the sample (4391 passed, 2 skipped)."
 check = "bash -c 'test -f src/flowgraph/store_views.py && test \"$(wc -l < src/flowgraph/cli.py)\" -le 235 && uv run pytest -q tests/functional tests/tracker tests/parser tests/status/watch/test_pipe.py tests/record/test_parse_memo.py tests/test_conftest_process.py'"
 expected_output = "src/flowgraph/store_views.py defines composed(path, open_git, open_store) and viewed(store, args, config, now); src/flowgraph/cli.py calls them and holds 235 lines or fewer; every command prints as before"
 created = 2026-12-12 06:54:49+00:00
+started = 2026-12-12 06:57:24+00:00
 
 [[tasks]]
 id = "T-1671"

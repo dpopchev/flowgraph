@@ -8,7 +8,7 @@ from flowgraph.record.config_file import Resolution, TrackerName
 from flowgraph.record.tracker import Tracker
 from flowgraph.tracker.drift import Drift, DriftRow, drifts_of
 from flowgraph.tracker.port import ExternalName, Seen
-from flowgraph.tracker.pull import Pulled, PutBack, Taken, pull_text, pulled, taken_text
+from flowgraph.tracker.pull import Pulled, PutBack, Taken, pull_text, pulled
 
 pytestmark = pytest.mark.model
 
@@ -81,11 +81,6 @@ def test_a_title_edited_alone_keeps_the_description_of_the_item() -> None:
 
 def test_a_state_drift_is_left_to_the_drift() -> None:
     assert pull(Resolution.TRACKER, ROW, seen("A story", "text", "To Do")) == Pulled((), (), ())
-
-
-def test_an_html_description_is_taken_with_its_lines() -> None:
-    held = "<div>one &amp; <b>two</b></div><div>three<br>four</div><p>five</p>"
-    assert taken_text(held) == "one & two\nthree\nfour\nfive"
 
 
 def test_a_taken_and_a_put_back_item_are_one_line_each_with_the_fields() -> None:

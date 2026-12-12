@@ -75,6 +75,11 @@ def test_a_description_that_differs_in_markup_alone_is_no_drift() -> None:
     assert found(ROW, None, seen(description="<p>text</p>\n")) == ()
 
 
+def test_a_list_in_the_tracker_and_the_same_list_in_the_record_is_no_drift() -> None:
+    listed = DriftRow("S-0001", "AB#7", "A story", "- one\n- two", "in-progress")
+    assert found(listed, None, seen(description="<ul><li>one</li><li>two</li></ul>")) == ()
+
+
 def test_a_description_equal_to_the_one_last_written_is_no_drift() -> None:
     amended = DriftRow("S-0001", "AB#7", "A story", "amended", "in-progress")
     written = {"AB#7": {**LAST["AB#7"], "description": "text"}}

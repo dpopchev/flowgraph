@@ -2276,7 +2276,8 @@ fgraph tracker drift
 A value of the tracker is a drift only when it differs from what the record
 implies now and from what `fgraph tracker push` last wrote of it
 (`.fgraph/tracker-last.toml`), so a move of the record not yet pushed is none;
-a description is compared as plain text, its tags stripped. Of the tags, only
+a description is compared as the plain text a take makes of it (its lists and
+links kept, see below). Of the tags, only
 the one `tracker.tag-blocked` names is a drift, listed as the field `blocked`,
 `no` then `yes` for the tag a person put on, the entries split on `;` and
 matched whole, so `blocked-later` is none; a block made in the record, its tag put on or not yet, is none, since
@@ -2311,7 +2312,9 @@ fgraph tracker pull
 
 Under `tracker` the item takes the title and the description of its
 counterpart and keeps its id and its bucket; a description is taken as plain
-text, `br`, `/p` and `/div` read as line ends. An item in Backlog is amended as
+text, `br` and `/div` read as line ends, a `p` after a line as one blank line,
+each `li` of a `ul` or `ol` as a line starting `- `, and a link with an `href`
+as `text (url)`. An item in Backlog is amended as
 `fgraph amend` does; a started one with a deviation naming the counterpart,
 who changed it there and when, in the zone of `time.zone`; a started work item
 whose Tasks are written in its worktree is amended there, one commit of its

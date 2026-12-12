@@ -4,18 +4,16 @@ Pure: the rows of the record, what a push last wrote and what the tracker holds 
 the drifts come back as data and as text; nothing is read or written here.
 """
 
-import html
-import re
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime, tzinfo
 
 from flowgraph.record.tracker import Tracker
 from flowgraph.tracker.last import flag
+from flowgraph.tracker.plain_text import taken_text
 from flowgraph.tracker.port import Seen
 
 IN_STEP = "the record and the tracker are in step\n"
-_TAGS = re.compile(r"<[^>]*>")
 
 
 @dataclass(frozen=True)
@@ -58,8 +56,9 @@ class New:
 
 
 def plain(text: str) -> str:
-    """The text with its tags stripped, its entities unescaped and its white space collapsed."""
-    return " ".join(html.unescape(_TAGS.sub(" ", text)).split())
+    """The plain text a take makes of the text, on one line, so a description compares with what
+    a take makes of it and a drift line stays one line."""
+    return " ".join(taken_text(text).split())
 
 
 def _differs(record: str, tracker: str, written: str | None) -> bool:

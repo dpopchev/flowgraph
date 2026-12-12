@@ -8,8 +8,8 @@ from collections.abc import Container, Iterable
 
 from flowgraph.record.tracker import Tracker
 from flowgraph.tracker.drift import Drift, New
+from flowgraph.tracker.plain_text import taken_text
 from flowgraph.tracker.port import Seen
-from flowgraph.tracker.pull import taken_text
 
 # The parts of the criterion of each kind an add takes, each left as TODO in the line.
 _PARTS = {

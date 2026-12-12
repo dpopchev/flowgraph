@@ -24,6 +24,11 @@ depends_on = [
     "S-0281",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by lane sonnet-q0017 (Q-0017) on fgraph 0.55.0 against tech-base of DPS-Productlines / platform-engineering, merge pull-request, approver developer, delivery.push true: (1) fgraph land S-0001 printed \"pushed ...\", \"opened its pull request: .../pullrequest/530\" and the wait line, exit 0, 530 linked to AB#3962, AB#3962 still Doing; (2) a rerun printed \"its pull request .../530 is open: S-0001 waits for its merge\", exit 0, one pull request; (3) after 530 was completed on the host, fgraph land S-0001 printed \"landed S-0001 at 0d7ec3c\" (the lastMergeCommit of 530) and \"pushed main to origin\", exit 0, AB#3962 Done; (4) with pull request 531 abandoned, fgraph land S-0002 exited 2 printing \"S-0002 cannot land: its pull request .../531 is abandoned -- reactivate it and run fgraph land S-0002 again\". With delivery.push false the third landing failed on a raw git ff-only error: filed as B-0172."
+on = 2026-12-12 06:07:46+00:00
+
 [criterion]
 given = "a started work item with every Task completed, development.merge = pull-request, development.approver = developer, and the tracker set"
 when = "fgraph land ID"

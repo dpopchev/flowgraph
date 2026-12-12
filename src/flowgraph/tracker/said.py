@@ -12,13 +12,13 @@ from flowgraph.development.on_main import check_on_main
 from flowgraph.development.worktrees import written_in
 from flowgraph.item.commands import Written
 from flowgraph.item.id import parse_work_item_id_of_any_kind
-from flowgraph.parent import parse_feature_id
 from flowgraph.record import Config
 from flowgraph.record.config import ConfigError
 from flowgraph.record.listing import Bucket
 from flowgraph.record.tracker import Tracker
 from flowgraph.store.store import OpenStore, Store, open_files
 from flowgraph.tracker import MESSAGE, Left, push_rows, push_written
+from flowgraph.tracker.description import described
 from flowgraph.tracker.drift import IN_STEP, Drift, DriftRow, drift_text, drifts_of
 from flowgraph.tracker.last import (
     LAST,
@@ -118,18 +118,16 @@ def push_said(
     return replace(said, warning=said.warning + left_lines(pushed.left))
 
 
-def described(store: Store, row: PushRow) -> str:
-    """The description of the Feature or work item the row is."""
-    if row.kind == "feature":
-        return store.features.load_feature(parse_feature_id(row.id)).description
-    return store.load_work_item(parse_work_item_id_of_any_kind(row.id)).description
-
-
 def drift_rows(store: Store) -> list[DriftRow]:
     """Every Feature and work item that names its counterpart, as a row of the drift."""
     return [
         DriftRow(
-            row.id, row.external_name, row.title, described(store, row), row.bucket, row.blocked
+            row.id,
+            row.external_name,
+            row.title,
+            described(store, row.id, row.kind),
+            row.bucket,
+            row.blocked,
         )
         for row in push_rows(store)
         if row.external_name

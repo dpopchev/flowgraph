@@ -13,6 +13,7 @@ from flowgraph.record.config import ConfigError
 from flowgraph.record.tracker import Tracker
 from flowgraph.status import rows_by_id
 from flowgraph.store.store import Store
+from flowgraph.tracker.description import described
 from flowgraph.tracker.last import Last, flag, merged
 from flowgraph.tracker.plan import KINDS, PlanRow, plan_text
 from flowgraph.tracker.port import ExternalName, OpenTracker, Port, TokenRefusedError, TrackerError
@@ -72,13 +73,6 @@ def _blocked_ids(store: Store) -> frozenset[str]:
     return frozenset(blocked)
 
 
-def _described(store: Store, node_id: str, kind: str) -> str:
-    """The description of the Feature or work item of the id, as said.described reads it."""
-    if kind == "feature":
-        return store.features.load_feature(parse_feature_id(node_id)).description
-    return store.load_work_item(parse_work_item_id_of_any_kind(node_id)).description
-
-
 def push_rows(store: Store) -> list[PushRow]:
     """Every Feature and work item of the record as a row of the push, in no order."""
     nodes, edges = nodes_and_edges(store)
@@ -93,7 +87,7 @@ def push_rows(store: Store) -> list[PushRow]:
             under.get(str(node["id"])),
             names.get(str(node["id"])),
             str(node["id"]) in blocked,
-            _described(store, str(node["id"]), str(node["kind"])),
+            described(store, str(node["id"]), str(node["kind"])),
         )
         for node in nodes
         if node["kind"] in KINDS

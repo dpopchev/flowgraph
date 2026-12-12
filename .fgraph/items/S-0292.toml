@@ -21,6 +21,11 @@ depends_on = [
 ]
 filed_during = "S-0290"
 
+[verified]
+answer = "no"
+text = "Run by runner haiku-s0292 on main at 492355b1c against DPS-Productlines / platform-engineering with tracker.team validator-tech-enablement_team (no current iteration; its settings give defaultIteration none and backlogIteration.path \"\\validator-tech-enablement\"), tracker.area and tracker.iteration unset: fgraph tracker plan exited 0 printing \"# iteration: \\validator-tech-enablement (tracker.team validator-tech-enablement_team)\", a path without the project segment; fgraph tracker push then exited 2, \"POST .../workitems/$Epic?api-version=7.1 returned 400 -- the names of the counterparts created are kept: none\", nothing created (WIQL). The rule that fails: push creates each counterpart in the team's default iteration. With tracker.iteration set to platform-engineering\\validator-tech-enablement, plan showed \"(tracker.iteration)\" and the push created AB#3947 and AB#3948 in it (set to Removed after)."
+on = 2026-12-12 00:06:51+00:00
+
 [criterion]
 given = "a record with tracker.team set to a team that has a default iteration in its settings but no current iteration, and tracker.iteration unset"
 when = "fgraph tracker plan, then fgraph tracker push"

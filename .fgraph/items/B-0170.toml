@@ -1,0 +1,11 @@
+id = "B-0170"
+state = "backlog"
+title = "No at the verify of S-0292: Raise the iteration tracker.team gives from the current one alone to the team's default iteration when it has no current one"
+created = 2026-12-12 00:06:51+00:00
+amends = "S-0292"
+
+[criterion]
+observed = "Run by runner haiku-s0292 on main at 492355b1c against DPS-Productlines / platform-engineering with tracker.team validator-tech-enablement_team (no current iteration; its settings give defaultIteration none and backlogIteration.path \"\\validator-tech-enablement\"), tracker.area and tracker.iteration unset: fgraph tracker plan exited 0 printing \"# iteration: \\validator-tech-enablement (tracker.team validator-tech-enablement_team)\", a path without the project segment; fgraph tracker push then exited 2, \"POST .../workitems/$Epic?api-version=7.1 returned 400 -- the names of the counterparts created are kept: none\", nothing created (WIQL). The rule that fails: push creates each counterpart in the team's default iteration. With tracker.iteration set to platform-engineering\\validator-tech-enablement, plan showed \"(tracker.iteration)\" and the push created AB#3947 and AB#3948 in it (set to Removed after)."
+expected = "plan shows the team's default iteration with \"(tracker.team TEAM)\" and push creates each counterpart in it, the current iteration still winning when the team has one and a set tracker.iteration winning over both"
+steps = "fgraph tracker plan, then fgraph tracker push"
+seen_on = "492355b1c"

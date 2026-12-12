@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "U-0117"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on main at 0f2bafcbb, fgraph installed from it, in a throwaway repository with development enabled and parallel 3, three Upkeeps whose one Task each expects \"no test_*.py module imports another\": fgraph start U-0001 printed \"started U-0001\"; fgraph start U-0003 (its Task changes c.py) exited 0 printing its branch, the glob shared no file; fgraph start U-0002 (its Task changes a.py, as U-0001's) exited 2 printing \"U-0002 cannot start: its Tasks name a.py, which the Tasks of U-0001, started, name too: land U-0001 first\", a real shared path still refusing."
+on = 2026-12-12 00:42:36+00:00
+
 [criterion]
 observed = "On fgraph 0.55.0 (main at 50651a99d), fgraph start U-0117 exited 2: \"U-0117 cannot start: its Tasks name test_*.py, which the Tasks of S-0291, started, name too: land S-0291 first\". The two Tasks share no file: each only wrote the words \"a test_*.py module\" in its output or description. After the output of T-1654 was amended to say \"another test module\", the start passed."
 expected = "A word with a glob character (*, ?, [) is not read as a file a Task names, so two items whose Tasks mention the same glob can be started side by side; a real path shared still refuses."

@@ -1,0 +1,15 @@
+id = "U-0118"
+state = "backlog"
+title = "Keep the shared setup of the functional tests in a helper module, not imported from one test module into another"
+description = "Found by drafter haiku-u0117 on 2026-12-12; the same smell as U-0109 and U-0117, outside tests/tracker."
+about = [
+    "record",
+]
+complexity = "low"
+created = 2026-12-12 00:26:08+00:00
+filed_during = "U-0117"
+
+[criterion]
+given = "tests/functional/test_refused_restores.py imports files_of from the test module tests/functional/test_supersedes_cycle.py"
+when = "uv run pytest -q tests/functional"
+then = "the tests pass as before, and no module under tests/functional imports a name from a test_*.py module"

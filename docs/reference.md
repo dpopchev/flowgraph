@@ -1143,7 +1143,8 @@ fgraph complete T-0001 --commit 8c1d2e4
 The complete of a Task also reads the files its commit changed and refuses one
 the title, the output and the description of the Task do not name, by its path
 from the top of the repository or by a directory of two segments or more with a trailing slash (src/flowgraph/ names its files, src/ names none), a line
-number or a test name after a colon cut, so `src/a.py:12` names `src/a.py`; each text
+number or a test name after a colon cut, so `src/a.py:12` names `src/a.py`; a word holding `*`, `?` or `[` is a glob that names a kind of
+file, never one file, so it names none (`test_*.py` names no file, B-0171); each text
 is read up to the words `Out of bounds:` alone, so what a Task puts out of bounds after them
 names no file (B-0053), and `fgraph commit` and `fgraph brief --not-named` read the same; the
 files of the record are never asked; with the development off nothing is asked:
@@ -1613,7 +1614,8 @@ completion stands (further down).
 A start is refused as well when its Tasks
 name a file the Tasks of a started work item name, whatever its folder: a word
 with a slash or an extension: it exits 2 in one line naming the file and that
-work item, nothing started. A file under a path of `development.shared_paths`
+work item, nothing started. A glob word such as `test_*.py` names no file, so two work items
+whose Tasks name the same glob start side by side (B-0171). A file under a path of `development.shared_paths`
 (`README.md, docs/` by default) refuses nothing, every pair of work items names
 them (S-0168, B-0129):
 

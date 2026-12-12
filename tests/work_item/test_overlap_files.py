@@ -41,3 +41,9 @@ def test_a_shared_path_is_shared_by_none() -> None:
     mine = row("S-0002", "backlog", "changed: docs/a.md")
     other = row("S-0001", "started", "changed: docs/a.md")
     assert shared_files([other, mine], mine, SHARED) == []
+
+
+def test_a_glob_word_naming_a_pattern_shares_no_file_between_two_work_items() -> None:
+    mine = row("S-0002", "backlog", "a test_*.py module imports another")
+    other = row("S-0001", "started", "a test_*.py module imports another")
+    assert shared_files([other, mine], mine, SHARED) == []

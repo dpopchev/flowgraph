@@ -5,6 +5,7 @@ gives a fake and the shell in azure_send gives HTTPS. No message built here hold
 """
 
 import base64
+import html
 import json
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
@@ -74,12 +75,22 @@ def number(name: ExternalName) -> str:
     return name.removeprefix(PREFIX)
 
 
+def description_html(description: str) -> str:
+    """The description as Azure DevOps holds it: HTML-escaped, each new line a br.
+
+    >>> description_html("a < b\\nc")
+    'a &lt; b<br>c'
+    """
+    return html.escape(description, quote=False).replace("\n", "<br>")
+
+
 def create_request(access: TrackerAccess, counterpart: Counterpart) -> AzureRequest:
     """The POST that creates the counterpart, under its parent when it names one."""
     body = [
         PatchOp("add", "/fields/System.Title", counterpart.title),
         PatchOp("add", "/fields/System.AreaPath", counterpart.area),
         PatchOp("add", "/fields/System.IterationPath", counterpart.iteration),
+        PatchOp("add", "/fields/System.Description", description_html(counterpart.description)),
     ]
     if counterpart.tags is not None:
         body.append(PatchOp("add", "/fields/System.Tags", counterpart.tags))

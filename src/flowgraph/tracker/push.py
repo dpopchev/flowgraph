@@ -30,7 +30,7 @@ ReadToken = Callable[[Path], str]
 class PushRow:
     """An item of the record the push covers: its id, kind, bucket and title, the id of the
     Feature it is under, none for a Feature or a work item under none, and the external name of
-    its counterpart, none before it has one, and whether it is blocked."""
+    its counterpart, none before it has one, whether it is blocked, and its description."""
 
     id: str
     kind: str
@@ -39,6 +39,7 @@ class PushRow:
     under: str | None
     external_name: str | None = None
     blocked: bool = False
+    description: str = ""
 
 
 @dataclass(frozen=True)
@@ -138,6 +139,7 @@ def to_create(rows: Iterable[PushRow], tracker: Tracker) -> list[ToCreate]:
                 place.area,
                 place.iteration,
                 None,
+                row.description,
             ),
         )
         for row in ordered

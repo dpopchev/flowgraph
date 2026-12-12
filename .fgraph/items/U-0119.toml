@@ -7,11 +7,14 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-12 00:39:01+00:00
+depends_on = [
+    "U-0118",
+]
 filed_during = "U-0118"
 
 [criterion]
 given = "tests/command/test_feature_start_first.py, tests/status/test_start_now_first.py, tests/status/test_show_done_json.py and tests/parser/test_seed_finding.py each import names from another test module of their folder"
-when = "uv run pytest -q tests/command tests/status tests/parser"
+when = "uv run pytest -q tests"
 then = "the tests pass as before, and no module under tests imports a name from another test module"
 
 [[tasks]]

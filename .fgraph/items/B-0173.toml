@@ -25,6 +25,16 @@ check = "uv run pytest -q tests/development/git/test_pull_git.py::test_a_catch_u
 expected_output = "catch_up merges FETCH_HEAD, a fast-forward when it can be one and a merge commit otherwise; on a conflict it aborts the merge and raises GitError naming the git command, main as it was"
 created = 2026-12-12 06:15:51+00:00
 
+[[tasks]]
+id = "T-1660"
+state = "backlog"
+title = "Make the fake git catch up by a merge and hold the landing -> exit 0 with a local record commit kept"
+description = "A guard: its commit changes tests alone. It changes tests/functional/fake_git.py (FakeGit.catch_up, which dropped the local commit) and tests/functional/test_land_tracker_merged.py (the new test). From the draft of sonnet-b0173: 6 passed in that file under the sample."
+check = "uv run pytest -q tests/functional/test_land_tracker_merged.py::test_land_merges_the_origin_into_a_main_holding_a_record_commit_the_origin_lacks"
+guard = true
+expected_output = "a functional test lands a pull request merged on the origin while main holds a record commit the origin lacks: exit 0, the local commit and the merge commit both held on main; FakeGit.catch_up fast-forwards when it can and merges otherwise"
+created = 2026-12-12 06:15:53+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "After a pull request is merged on the host, the catch-up merges the remote main into main (a fast-forward when it can be one, else a local merge commit); a conflict aborts the merge and exits 2 naming the git command, main as it was. Why: with delivery.push false the start commit and any record commit after the fork never reach the remote, and a squash or rebase on the host always leaves main holding a commit the remote lacks, so a fast-forward alone refuses every such landing; the merge is clean since both sides hold the same record files (shown with real git by drafter sonnet-b0173). Not taken: refusing before the open, which makes delivery.push false unusable under pull-request; pushing main before the open, which contradicts delivery.push false and meets the host's policy on main. The meaning of catch-up is amended at the landing. Three Tasks; B-0173 starts after B-0172, which shares src/flowgraph/command/land_pull.py. Decided by the coordinator on 2026-12-12 under F-0052#3."

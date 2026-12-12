@@ -1,5 +1,5 @@
 id = "B-0174"
-state = "started"
+state = "completed"
 title = "Cut the warnings of fgraph start that a Task with a passing check will be refused, where fgraph complete then accepts it, from every one to none"
 about = [
     "task",
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-12 06:08:26+00:00
 started = 2026-12-12 06:19:12+00:00
+completed = 2026-12-12 06:24:04+00:00
 agent = "haiku-b0174"
+commit = "6db67e434"
 filed_during = "Q-0017"
 
 [criterion]

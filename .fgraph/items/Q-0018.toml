@@ -42,3 +42,7 @@ mark = "standing"
 [[progress]]
 text = "Proposed answer: no. Do not add default iteration as a term: it is one sense only, the Azure DevOps defaultIteration of a team's settings (then backlogIteration, a separate field), and the term iteration already covers it, the Azure DevOps iteration path a counterpart is put in. The source words current, default and backlog name where the path came from (plan prints \"(tracker.team TEAM)\" for each, S-0292#1), so they need no term of their own. Lines read, each in the worktree: src/flowgraph/tracker/azure_team.py:55 (_settings_iteration), :60-61 (defaultIteration, then backlogIteration), :68-69 (team_read_by docstring, current first, then default, then backlog); src/flowgraph/tracker/team.py:1 and :16-28 (area and iteration filled from the team, a set key winning), :55 and :71 (source line \"(tracker.team TEAM)\"); docs/reference.md:2159-2160 (defaultIteration.path, else backlogIteration.path); docs/domain-model.md:3235 (its default iteration, then its backlog iteration). Record: fgraph show iteration and fgraph show team (their knowledge lines), S-0292#2 (the finding), S-0292#1 (the decision), B-0170 (the backlog path fix). Finding for the coordinator, not changed here: the iteration term meaning says \"set by tracker.iteration\" and omits the team source that S-0290 added; a lane cannot add_term on a wi/ branch, so the coordinator decides whether to amend it. terms: none."
 noted = 2026-12-12 00:28:09+00:00
+
+[[progress]]
+text = "installed: make wheel install"
+noted = 2026-12-12 00:31:28+00:00

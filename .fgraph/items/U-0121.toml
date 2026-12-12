@@ -54,13 +54,15 @@ commit = "2b879f32d743dc502872ca6350268b8f7413d6d5"
 
 [[tasks]]
 id = "T-1672"
-state = "started"
+state = "completed"
 title = "Restore the two cut sentences of the docstring of run in src/flowgraph/cli.py -> it names the status line width and the command that answers by its exit status"
 description = "It changes src/flowgraph/cli.py alone, the docstring of run; the sentences are those of git show 3838a267f^:src/flowgraph/cli.py. From the draft of haiku-u0121: the check exits 1 on main, 0 on the sample (cli.py 230 lines)."
 check = "bash -c 'tr -s \" \\n\" \" \" < src/flowgraph/cli.py | grep -q \"Status lines are cut to the terminal width, if any. A command that answers by its exit status, scope, ends with it\" && test \"$(wc -l < src/flowgraph/cli.py)\" -le 235 && uv run pytest -q tests/functional tests/tracker tests/parser tests/status/watch/test_pipe.py tests/record/test_parse_memo.py tests/test_conftest_process.py'"
 expected_output = "the docstring of run in src/flowgraph/cli.py holds \"Status lines are cut to the terminal width, if any. A command that answers by its exit status, scope, ends with it\" again, rewrapped at 100 columns, and cli.py holds 235 lines or fewer"
 created = 2026-12-12 06:54:55+00:00
 started = 2026-12-12 07:51:46+00:00
+completed = 2026-12-12 08:05:40+00:00
+commit = "43458f055dcedef8ae70856603e29f17d9453310"
 
 [[tasks]]
 id = "T-1673"

@@ -160,3 +160,14 @@ about = [
     "tracker",
     "drift",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled at the close of F-0052: src/flowgraph/tracker/port.py is at 199 lines on main at 492355b1c, since U-0113 moved the pull-request types to src/flowgraph/tracker/port_pull.py and U-0107 the external-name type out; the _writes_none default stays, as built. Settled by the coordinator on 2026-12-12 under F-0052#3."
+noted = 2026-12-12 00:04:02+00:00
+about = [
+    "tracker",
+]
+supersedes = [
+    "S-0285#5",
+]

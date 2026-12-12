@@ -1,5 +1,5 @@
 id = "B-0175"
-state = "backlog"
+state = "started"
 title = "Cut the counterparts fgraph tracker push creates with no description while the item holds one from every one seen to none"
 about = [
     "tracker",
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-12 06:18:51+00:00
+started = 2026-12-12 06:31:13+00:00
+agent = "haiku-b0175"
 filed_during = "Q-0017"
 
 [criterion]

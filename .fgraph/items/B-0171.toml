@@ -20,12 +20,13 @@ seen_on = "0.55.0"
 
 [[tasks]]
 id = "T-1656"
-state = "backlog"
+state = "started"
 title = "Exclude glob words from the file words of a Task -> two items mentioning one glob start side by side"
 description = "It changes src/flowgraph/work_item/paths.py (path_words leaves out a word holding a glob character; its docstring), tests/work_item/test_overlap_files.py (the new test: two work items whose Tasks mention one glob share no file) and docs/reference.md (the reading rule of a word naming a file near lines 1144-1148 and the start refusal near lines 1614-1615 name the glob rule). From the draft of haiku-b0171 at 6107d01d6: the check exited 1 on main; full suite under the sample 9628 passed. Every reader of path_words takes the change (start overlap, status, commit, complete, brief, about, the add warning)."
 check = "uv run pytest -q -p no:cacheprovider tests/work_item/test_overlap_files.py::test_a_glob_word_naming_a_pattern_shares_no_file_between_two_work_items"
 expected_output = "a word holding *, ? or [ is left out of the words a Task's text names, so fgraph start of a second work item whose Tasks mention the same glob passes, while a real shared path still refuses; the reference says so"
 created = 2026-12-12 00:37:47+00:00
+started = 2026-12-12 00:38:03+00:00
 
 [[knowledge]]
 kind = "decision"

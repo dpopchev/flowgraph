@@ -19,9 +19,9 @@ from flowgraph.work_item import BlockedWorkItem
 # The warning of a start whose check exits 0 before any work.
 WARNING = (
     "fgraph: warning: {task} starts with its check already passing: {check} exits 0 before any "
-    "work, so fgraph complete refuses it unless it is a guard, when its commit changes no file "
-    "under development.test_paths; if it is one, remove {task} and add it again with fgraph add "
-    "task --guard\n"
+    "work, so fgraph complete refuses it when its commit changes no file under "
+    "development.test_paths; if the check is meant to pass on its first run, "
+    "remove {task} and add it again with fgraph add task --guard\n"
 )
 STARTED = "started T-"
 

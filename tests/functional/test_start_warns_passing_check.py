@@ -32,9 +32,9 @@ WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 ON = "[development]\nenabled = true\n"
 WARNING = (
     "fgraph: warning: T-0001 starts with its check already passing: make test exits 0 before any "
-    "work, so fgraph complete refuses it unless it is a guard, when its commit changes no file "
-    "under development.test_paths; if it is one, remove T-0001 and add it again with fgraph add "
-    "task --guard\n"
+    "work, so fgraph complete refuses it when its commit changes no file under "
+    "development.test_paths; if the check is meant to pass on its first run, "
+    "remove T-0001 and add it again with fgraph add task --guard\n"
 )
 
 
@@ -84,6 +84,9 @@ class TestAStartOfATaskWhoseCheckPasses:
 
     def test_the_warning_is_printed_on_stderr(self, started: Outcome) -> None:
         assert started.err == WARNING
+
+    def test_the_warning_names_the_refusal_of_complete(self, started: Outcome) -> None:
+        assert "fgraph complete refuses it when its commit changes no file" in started.err
 
     def test_the_stdout_line_is_unchanged(self, started: Outcome) -> None:
         assert started.out == "started T-0001 of S-0001\n"

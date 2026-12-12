@@ -13,6 +13,7 @@ from flowgraph.record import Now
 from flowgraph.work_item.agent import NO_AGENT, Handed
 from flowgraph.work_item.amend import Amendment, CheckMove, CheckRealizes, amended_work_item
 from flowgraph.work_item.complexity import Complexity
+from flowgraph.work_item.external_name import ExternalName
 from flowgraph.work_item.handed import handed_work_item
 from flowgraph.work_item.id import (
     Kind,
@@ -42,6 +43,7 @@ def add_work_item(
     about: tuple[str, ...] = (),
     complexity: Complexity | None = None,
     realizes: Realizes = NO_CRITERION,
+    external_name: ExternalName | None = None,
 ) -> WorkItemId:
     """Add a work item of that kind to Backlog under its next free id and return that id.
 
@@ -67,6 +69,7 @@ def add_work_item(
         about,
         complexity,
         realizes=realizes,
+        external_name=external_name,
     )
     save_work_item(item)
     return item.id

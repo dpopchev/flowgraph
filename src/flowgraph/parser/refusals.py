@@ -2,6 +2,7 @@
 
 from flowgraph.about.document import AboutFormatError
 from flowgraph.about.through import AboutThroughError
+from flowgraph.across.external_asked import ExternalNameHeldError
 from flowgraph.across.feature_item import OpenWorkItemError
 from flowgraph.across.knowledge_document import KnowledgeFormatError
 from flowgraph.across.knowledge_list import KindListedError
@@ -102,6 +103,7 @@ from flowgraph.work_item import (
     WorkItemNotFoundError,
 )
 from flowgraph.work_item.agent import AgentError
+from flowgraph.work_item.external_name import ExternalNameError
 from flowgraph.work_item.slug import SlugError
 
 # The refusals of a command, each written as a usage error; a git step refused among them, and
@@ -223,4 +225,6 @@ REFUSED = (
     TermAboutStartedError,
     TrackerError,
     TokenMissingError,
+    ExternalNameError,
+    ExternalNameHeldError,
 )

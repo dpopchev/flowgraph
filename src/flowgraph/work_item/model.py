@@ -181,6 +181,7 @@ def make_work_item(
     about: tuple[str, ...] = (),
     complexity: Complexity | None = None,
     realizes: Realizes = NO_CRITERION,
+    external_name: ExternalName | None = None,
 ) -> WorkItem:
     """A work item in Backlog, its created time kept to the second; it stands alone unless a
     Feature is named as its parent, depends on the work items given, is filed during the one given
@@ -212,6 +213,7 @@ def make_work_item(
         relations,
         about,
         realizes=realizes_under(realizes, parent),
+        external_name=external_name,
     )
 
 

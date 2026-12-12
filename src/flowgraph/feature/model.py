@@ -41,6 +41,7 @@ from flowgraph.feature.state import (
 from flowgraph.knowledge import UNMARKED, KnowledgeKind, Mark, make_knowledge_line
 from flowgraph.parent import FeatureId, make_feature_id, parse_feature_id
 from flowgraph.record import Now
+from flowgraph.work_item.external_name import ExternalName
 
 # The states of a Feature live in state.py, its moves in moves.py and its file in file.py; they
 # stay importable from here.
@@ -118,6 +119,7 @@ def add_feature(
     save_feature: SaveFeature,
     now: Now,
     about: tuple[str, ...] = (),
+    external_name: ExternalName | None = None,
 ) -> FeatureId:
     """Add a Feature under its next free id, about the terms given, and return that id.
 
@@ -125,6 +127,8 @@ def add_feature(
     states none; nothing is saved.
     """
     taken = [parse_feature_id(text) for text in find_feature_ids()]
-    feature = make_feature(next_feature_id(taken), title, criteria, description, now(), about)
+    feature = make_feature(
+        next_feature_id(taken), title, criteria, description, now(), about, external_name
+    )
     save_feature(feature)
     return feature.id

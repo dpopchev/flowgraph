@@ -39,6 +39,7 @@ from flowgraph.tracker.last import (
     restore_last,
     write_last,
 )
+from flowgraph.tracker.new_lines import new_text, removed_names
 from flowgraph.tracker.port import OpenTracker, Seen, TokenRefusedError
 from flowgraph.tracker.pull import Pulled, Taken, pull_text, pulled
 from flowgraph.tracker.pull_moves import Blocking, moves_last, moves_lines, moves_of, with_moves
@@ -182,8 +183,9 @@ def pull_said(
     texts = [each for each in found if isinstance(each, New) or each.id not in gone]
     pull = with_moves(answered(texts, rows, seen, resolution, answer.ids), moves)
     zone = config.time.zone
+    listed = new_text(found, config.tracker, removed_names(seen, config.tracker))
     if not (pull.taken or pull.put_back or moves.removed or moves.blocks or moves.put_back):
-        return Said(pull_text(pull, zone))
+        return Said(pull_text(pull, zone, listed=listed))
     ids = {*(each.id for each in pull.taken), *(each.id for each in moves.blocks)}
     places = _places(ids, record, open_git)
     elsewhere = {each: open_store(where) for each, where in places.items()}
@@ -203,7 +205,7 @@ def pull_said(
     }
     last_text = read_last_text(record)
     write_last(record, merged(kept, merged(written, moves_last(moves, stepped))))
-    text = pull_text(pull, zone, moves_lines(moves, stepped))
+    text = pull_text(pull, zone, moves_lines(moves, stepped), listed)
     try:
         message = subject_of(pull, [each.id for each in moves.removed])
         said = commit_written(Written(text, message, also=(LAST,)), store, record, open_git, config)

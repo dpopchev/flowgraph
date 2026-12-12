@@ -32,58 +32,87 @@ invariants = [
 
 [[tasks]]
 id = "T-1633"
-state = "backlog"
+state = "removed"
 title = "Move the add of a work item out of src/flowgraph/parser/command.py -> src/flowgraph/parser/added.py holds item_added, the add unchanged"
 description = "It changes src/flowgraph/parser/command.py (at 249 of 250 lines) and src/flowgraph/parser/added.py (new). A refactoring under green that makes room for T2 and T3. From the draft of sonnet-s0287: the sample left command.py at 218 lines; the check exits 1 on main. If tests/functional/test_add.py does not exist, the lane names the add tests it ran and keeps the check's file test."
 check = "bash -c 'test -f src/flowgraph/parser/added.py && test \"$(wc -l < src/flowgraph/parser/command.py)\" -le 225 && uv run pytest -q -p no:cacheprovider tests/functional/test_add.py'"
 expected_output = "item_added(args, store, now) of src/flowgraph/parser/added.py holds the body of case \"add\" for the four work item kinds; command.py calls it and drops the imports only the add used; the add behaves as before"
 created = 2026-12-11 23:19:45+00:00
+removed = 2026-12-11 23:44:43+00:00
+reason = "Its check named tests/functional/test_add.py, which does not exist (a coordinator's mistake in writing it), so it could never pass; a started Task's check cannot be amended, so it is re-added with the add tests that exist. Removed by the coordinator on 2026-12-12 under F-0052#3, on the block of lane sonnet-s0287; its work, uncommitted in the worktree, is kept for the new Task."
 
 [[tasks]]
 id = "T-1634"
-state = "backlog"
+state = "completed"
 title = "Add --external-name to fgraph add story, upkeep, bug, spike and feature -> the item file holds the name"
 description = "It changes src/flowgraph/parser/add.py (the option on the five kinds), src/flowgraph/mcp/adds.py (external_name in _Piece and FeatureArguments, no description), src/flowgraph/parser/added.py, src/flowgraph/parser/command.py (the feature case), src/flowgraph/item/commands.py (add_item, one parameter and one call line, the file at 249 lines), src/flowgraph/work_item/commands.py, src/flowgraph/work_item/model.py (make_work_item), src/flowgraph/feature/state.py (make_feature), src/flowgraph/feature/model.py (add_feature), src/flowgraph/across/feature_item.py (add_feature_item), tests/functional/test_add_external_name.py (new), tests/mcp/tools/test_listed_size.py (CEILING raised to the measured size, a comment line naming S-0287), docs/reference.md (the external name paragraph and the add section) and docs/domain-model.md (the external_name mentions). From the draft of sonnet-s0287: the check exited 4 on main; under the sample the ceiling test failed (19478 against 19308)."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_add_external_name.py"
 expected_output = "fgraph add story T --given a --when b --then c --external-name AB#7 prints added S-0001 and fgraph show S-0001 prints its external name AB#7; the same for upkeep, bug, spike and feature, and for the mcp add tools by the field external_name; task and term take none"
 created = 2026-12-11 23:19:47+00:00
+started = 2026-12-11 23:45:38+00:00
+completed = 2026-12-11 23:47:16+00:00
+commit = "57843b87fe38dbaff3e4fde25c5712490aaea929"
 
 [[tasks]]
 id = "T-1635"
-state = "backlog"
+state = "completed"
 title = "Refuse a blank --external-name and one another item holds -> fgraph add exits 2 naming the holder"
 description = "It changes src/flowgraph/across/external_asked.py (new: external_name_asked(text, store) and ExternalNameHeldError, reading the names held by the work items and the Features), src/flowgraph/parser/refusals.py (the two errors), src/flowgraph/parser/added.py, src/flowgraph/parser/command.py (the feature case), tests/functional/test_add_external_name_held.py (new) and docs/reference.md (the external name paragraph). From the draft of sonnet-s0287: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_add_external_name_held.py"
 expected_output = "a blank name exits 2 with \"an external name is never blank\"; a name a work item or a Feature holds, in any bucket, exits 2 with \"AB#7 is already the external name of S-0001\"; no item is added; for add story, upkeep, bug, spike and feature"
 created = 2026-12-11 23:19:48+00:00
+started = 2026-12-11 23:47:18+00:00
+completed = 2026-12-11 23:48:23+00:00
+commit = "aed7bf38a6a0fa8a3a23a3c2f82f8b90f04f9948"
 
 [[tasks]]
 id = "T-1636"
-state = "backlog"
+state = "completed"
 title = "Read the kind back from the type and the kind tag -> src/flowgraph/tracker/new_lines.py gives the add line of each new counterpart"
 description = "It changes src/flowgraph/tracker/new_lines.py (new), src/flowgraph/tracker/drift.py (New and the line of drifts_of that builds it), tests/tracker/test_new_lines.py (new) and tests/tracker/test_drift.py (the assertion of test_a_counterpart_no_item_names_is_new). fgraph tracker drift prints the same text. From the draft of sonnet-s0287: the check exited 4 on main; under the sample test_a_counterpart_no_item_names_is_new failed."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_new_lines.py"
 expected_output = "kind_of(type, tags, tracker), add_line(kind, new) and new_text(found, tracker) of src/flowgraph/tracker/new_lines.py; New of src/flowgraph/tracker/drift.py also holds type, tags and description, filled by drifts_of; the test covers a type of one kind, a type shared by four kinds told apart by its tag, the Story fallback (no tag, two tags), an unmapped type, the add line of each of the five kinds with TODO parts, a title with a quote or a dash, and an HTML description"
 created = 2026-12-11 23:19:49+00:00
+started = 2026-12-11 23:48:24+00:00
+completed = 2026-12-11 23:50:03+00:00
+commit = "3e9c032ea11ccd1462c058dad23492623b91a454"
 
 [[tasks]]
 id = "T-1637"
-state = "backlog"
+state = "completed"
 title = "Print the new counterparts in fgraph tracker pull -> one line each with its add line, under every resolution and with ids"
 description = "It changes src/flowgraph/tracker/pull.py (pull_text gains the listed lines), src/flowgraph/tracker/new_lines.py (the removed state left out), src/flowgraph/command/tracker_pull.py (pull_said: the import, listed = new_text(...), the two pull_text calls), src/flowgraph/parser/tracker.py (the pull help: each item tagged tracker.tag-new that no item names, with its add line, nothing written), tests/tracker/test_pull_new.py (new), tests/parser/test_help.py (only if it pins the pull help), docs/reference.md (the pull paragraph, which now says a new item is left to fgraph tracker drift, and a paragraph on the line, the kind rule and the tag rule), docs/domain-model.md (the pull bullets) and README.md (the pull row). From the draft of sonnet-s0287: the check exited 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_new.py"
 expected_output = "fgraph tracker pull with a counterpart tagged fgraph, no item naming it, type Issue and tag story prints \"AB#9	new	Made by hand	fgraph add story --given TODO --when TODO --then TODO --description 'what it is' --external-name 'AB#9' -- 'Made by hand'\" after the other lines, the same under ask, tracker and record and with ids; an item the record names, an untagged one and one in tracker.state-removed are not listed; nothing is written nor committed when only new items exist; in step prints only when nothing is listed; a tracker not reached exits 2"
 created = 2026-12-11 23:19:50+00:00
+started = 2026-12-11 23:50:04+00:00
+completed = 2026-12-11 23:52:21+00:00
+commit = "89e026d768fdd9bb9925c0f09ff9f6e92f4afe34"
 
 [[tasks]]
 id = "T-1638"
-state = "backlog"
+state = "completed"
 title = "Hold that an added line lists nothing the second time and the push creates no second counterpart -> a guard test"
-description = "It changes tests/tracker/test_pull_new_added.py (new) alone, with the fake tracker of tests/tracker/pushed.py and a counterpart in To Do. A guard: T2 to T5 make it hold, and a commit of tests alone cannot show red. From the draft of sonnet-s0287: it passed under the sample after T2 to T5."
+description = "It changes tests/tracker/test_pull_new_added.py (new: the printed add line run, the second pull says in step, the head of main unchanged, the next push creates nothing) and tests/mcp/tools/test_listed_size.py (the comment line T-1634 committed at 109 characters wrapped onto two, so make check passes lint). A guard: the behavior is made by T-1634 to T-1637."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_new_added.py"
 guard = true
 expected_output = "after the printed add line is run with its TODO parts filled, a second fgraph tracker pull prints \"the record and the tracker are in step\", fgraph tracker push creates no counterpart for that item, and the pull leaves the checkout and the record unchanged"
 created = 2026-12-11 23:19:51+00:00
+started = 2026-12-11 23:52:22+00:00
+completed = 2026-12-11 23:58:13+00:00
+commit = "6a7f60327d064c2df47406f5c449d43de7230dc8"
+
+[[tasks]]
+id = "T-1644"
+state = "completed"
+title = "Move the add of a work item out of src/flowgraph/parser/command.py -> src/flowgraph/parser/added.py holds item_added, the add unchanged"
+description = "It changes src/flowgraph/parser/command.py and src/flowgraph/parser/added.py (new). A refactoring under green that makes room for the add of --external-name. Re-added in place of T-1633, whose check named a test file that does not exist; the check exits 1 on the branch head while added.py is missing."
+check = "bash -c 'test -f src/flowgraph/parser/added.py && test \"$(wc -l < src/flowgraph/parser/command.py)\" -le 225 && uv run pytest -q -p no:cacheprovider tests/functional/test_add_story.py tests/functional/test_add_upkeep.py tests/functional/test_add_task.py tests/parser'"
+expected_output = "item_added(args, store, now) of src/flowgraph/parser/added.py holds the body of case \"add\" for the four work item kinds; command.py calls it, drops the imports only the add used and holds at most 225 lines; the add behaves as before"
+created = 2026-12-11 23:44:45+00:00
+started = 2026-12-11 23:44:52+00:00
+completed = 2026-12-11 23:45:32+00:00
+commit = "809284d332bd63705716ee787534598d0080d234"
 
 [[knowledge]]
 kind = "finding"
@@ -108,4 +137,23 @@ about = [
 ]
 supersedes = [
     "S-0287#1",
+]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1633 is removed and re-added with a check that runs the add tests that exist: its check named tests/functional/test_add.py, which does not exist, and a started Task's check cannot be amended. The work is the same. Decided by the coordinator on 2026-12-12 under F-0052#3."
+noted = 2026-12-11 23:44:46+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1638 also names tests/mcp/tools/test_listed_size.py: T-1634 committed a 109-character comment there (E501), and no remaining Task named the file, so make check failed at lint before the last commit. Wrapping the comment changes no behavior. Decided by the coordinator on 2026-12-12 under F-0052#3, on the block of lane sonnet-s0287."
+noted = 2026-12-11 23:55:55+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "S-0287 lands with fgraph tracker pull alone printing the add line of a new item; fgraph tracker drift keeping its 3-field line is filed as B-0169, to follow. Why: the criterion of S-0287 is the pull's listing, and no Task named src/flowgraph/tracker/said.py, so folding drift in would widen the item. Also as built by lane sonnet-s0287: New carries type, tags and description with the default \"\" so the existing drift test stays unchanged; the \"under ask\" case is the pull run with no --resolution, since the flag takes record or tracker alone. Not taken: a seventh Task on said.py within S-0287. Decided by the coordinator on 2026-12-12 under F-0052#3."
+noted = 2026-12-11 23:56:11+00:00
+about = [
+    "tracker",
+    "drift",
 ]

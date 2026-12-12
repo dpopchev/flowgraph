@@ -204,6 +204,18 @@ the name or `null`:
 fgraph show S-0001          # the line: external name AB#7
 ```
 
+An item made by hand in the tracker takes its name at the add: `fgraph add story`,
+`upkeep`, `bug`, `spike` and `feature` take `--external-name NAME` (the tools of
+fgraph mcp the field `external_name`), once, at the add; `fgraph add task` and
+`fgraph add term` take none. A blank name exits 2 with `an external name is
+never blank`, and a name another work item or Feature holds, in any bucket, exits 2
+with `AB#7 is already the external name of S-0001`; nothing is added:
+
+```sh
+fgraph add story "Made by hand" --given a --when b --then c --external-name AB#7
+fgraph show S-0001          # the line: external name AB#7
+```
+
 `fgraph about` lists every link of an item in one view, each relation under a
 heading with its count and each linked item on a line of its id, its bucket and
 its title. A work item with a Feature, a work item it depends on, one filed
@@ -2306,8 +2318,26 @@ fields. Under either, `.fgraph/tracker-last.toml` keeps the `title` and the
 put back fails midway; that failure then exits 2 naming the counterparts put
 back. A commit git refuses puts the file back as it was, so the drift stays listed. Under `ask` nothing is written, the drifts are listed, and `fgraph tracker
 push`, which writes no title or description of a counterpart once created,
-leaves them alone until they are answered. A new item is left to `fgraph
-tracker drift`.
+leaves them alone until they are answered.
+
+Each counterpart under the area that no item names, tagged `tracker.tag-new` (by
+default `fgraph`, an entry matched whole), is listed after the other lines, under
+every resolution and with ids, and nothing is written for it: its external name,
+`new`, its title and a ready `fgraph add` line, tab-separated. The kind of the
+line is read from the type and the tags of the counterpart: a type the mapping
+gives to one kind is that kind; a type shared by several (`Issue`) is told apart
+by exactly one kind tag held (`tracker.tag-story` and the like), else it is a
+Story; a type no kind maps gives the line with no add line. A counterpart in the
+state `tracker.state-removed` names is not listed. The parts of the criterion are
+`TODO`, to fill before the line is run:
+
+```sh
+fgraph tracker pull
+# AB#9	new	Made by hand	fgraph add story --given TODO --when TODO --then TODO --description 'what it is' --external-name 'AB#9' -- 'Made by hand'
+```
+
+Once that line is run, the item names the counterpart, so the next pull lists
+nothing for it and the next push creates no second counterpart.
 
 A counterpart moved to the state `tracker.state-removed` names removes its item
 under every resolution, on `main`, as `fgraph remove` does, in the same commit

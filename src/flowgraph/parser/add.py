@@ -166,6 +166,11 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
     }
     for kind in (story, upkeep, bug, spike, feature):
         kind.add_argument(
+            "--external-name",
+            metavar="NAME",
+            help="the name its counterpart in the tracker has, as AB#123; once, at the add",
+        )
+        kind.add_argument(
             "--about", action="append", metavar="TERM", help="a term it is about; once per term"
         )
     for kind in made.values():

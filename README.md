@@ -91,7 +91,7 @@ criteria, terms, lines and files) and the typed edges of the whole record as JSO
 | the counterparts in a tracker   | `fgraph tracker plan` prints one line per item, no call unless tracker.team is set  |
 |                                 | `fgraph tracker push` creates them and brings them in step |
 | the changes made in the tracker | `fgraph tracker drift` prints one line per drift and per item tagged fgraph that no record item names, writes nothing |
-|                                 | `fgraph tracker pull` takes an edited title and description, puts them back or lists them, by `tracker.resolution-text`; removes an item moved to the removed state and blocks or unblocks a started one by its blocked tag, naming who and when; puts back or lists any other state |
+|                                 | `fgraph tracker pull` takes an edited title and description, puts them back or lists them, by `tracker.resolution-text`; removes an item moved to the removed state and blocks or unblocks a started one by its blocked tag, naming who and when; puts back or lists any other state; lists each new item of the tracker with its `fgraph add` line, writing nothing |
 | the tools of an agent session   | `fgraph mcp` serves them over stdio, no shell            |
 | the ontology                    | started: terms, related by is-a and part-of              |
 | flowgraph tracking its own work | its Stories are in `.fgraph/` since 0.4.0                |

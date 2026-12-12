@@ -18,54 +18,77 @@ then = "every behavior and printed line is unchanged, both files hold 235 lines 
 
 [[tasks]]
 id = "T-1669"
-state = "backlog"
+state = "completed"
 title = "Move Tracked and called of src/flowgraph/command/land_pull.py to src/flowgraph/command/land_tracked.py -> land_pull.py holds 235 lines or fewer"
 description = "It changes src/flowgraph/command/land_pull.py (Tracked and _called moved out, every _called renamed called, the docstring of requested included; the imports only they used dropped) and src/flowgraph/command/land_tracked.py (new). A refactoring under green; Q-0015#2 (catch_up) holds. From the draft of haiku-u0121 at bd525df1f: the check exits 1 on main, 0 on the sample (346 passed)."
 check = "bash -c 'test -f src/flowgraph/command/land_tracked.py && test \"$(wc -l < src/flowgraph/command/land_pull.py)\" -le 235 && uv run pytest -q tests/test_subpackage_imports.py tests/command/test_land.py tests/command/test_land_tag.py tests/development/land/test_land_install.py tests/development/approval/test_approval_pull_request.py tests/functional/test_land_*.py'"
 expected_output = "src/flowgraph/command/land_tracked.py defines the frozen dataclass Tracked and the public function called (the former _called); src/flowgraph/command/land_pull.py imports both and holds 235 lines or fewer; the landings behave as before"
 created = 2026-12-12 06:54:47+00:00
+started = 2026-12-12 06:55:21+00:00
+completed = 2026-12-12 06:57:18+00:00
+commit = "ecd1decc664cb48c52a60ea4330730cf3803b74a"
 
 [[tasks]]
 id = "T-1670"
-state = "backlog"
+state = "completed"
 title = "Move the store composition and views of cli.run to src/flowgraph/store_views.py -> cli.py holds 235 lines or fewer"
 description = "It changes src/flowgraph/cli.py (the composition within, across_worktrees, scope_in, worktree_of_item and the views aged, day_counted, timed moved out, with the imports only they used) and src/flowgraph/store_views.py (new). A refactoring under green. From the draft of haiku-u0121: the check exits 1 on main, 0 on the sample (4391 passed, 2 skipped)."
 check = "bash -c 'test -f src/flowgraph/store_views.py && test \"$(wc -l < src/flowgraph/cli.py)\" -le 235 && uv run pytest -q tests/functional tests/tracker tests/parser tests/status/watch/test_pipe.py tests/record/test_parse_memo.py tests/test_conftest_process.py'"
 expected_output = "src/flowgraph/store_views.py defines composed(path, open_git, open_store) and viewed(store, args, config, now); src/flowgraph/cli.py calls them and holds 235 lines or fewer; every command prints as before"
 created = 2026-12-12 06:54:49+00:00
+started = 2026-12-12 06:57:24+00:00
+completed = 2026-12-12 07:06:26+00:00
+commit = "3371567d072060858275aa1a9ed71e126e59580a"
 
 [[tasks]]
 id = "T-1671"
-state = "backlog"
+state = "completed"
 title = "Move the warnings a command adds to its said from src/flowgraph/cli.py to src/flowgraph/said_warnings.py -> cli.py keeps 235 lines or fewer with the module beside it"
 description = "It changes src/flowgraph/cli.py (the add and start warning branches moved out, the imports replace, passing_warning and add_warnings dropped) and src/flowgraph/said_warnings.py (new). A refactoring under green. From the draft of haiku-u0121: the check exits 1 on main, 0 on the sample; cli.py is 229 lines after the three moves."
 check = "bash -c 'test -f src/flowgraph/said_warnings.py && test \"$(wc -l < src/flowgraph/cli.py)\" -le 235 && uv run pytest -q tests/functional tests/tracker tests/parser tests/status/watch/test_pipe.py tests/record/test_parse_memo.py tests/test_conftest_process.py'"
 expected_output = "src/flowgraph/said_warnings.py defines with_warnings(said, args, store, path, open_git, cwd, config, run_red) -> Said, carrying the add and start branches (add_warnings, passing_warning); src/flowgraph/cli.py calls it; every command prints as before"
 created = 2026-12-12 06:54:53+00:00
+started = 2026-12-12 07:09:16+00:00
+completed = 2026-12-12 07:51:38+00:00
+commit = "2b879f32d743dc502872ca6350268b8f7413d6d5"
 
 [[tasks]]
 id = "T-1672"
-state = "backlog"
+state = "completed"
 title = "Restore the two cut sentences of the docstring of run in src/flowgraph/cli.py -> it names the status line width and the command that answers by its exit status"
 description = "It changes src/flowgraph/cli.py alone, the docstring of run; the sentences are those of git show 3838a267f^:src/flowgraph/cli.py. From the draft of haiku-u0121: the check exits 1 on main, 0 on the sample (cli.py 230 lines)."
 check = "bash -c 'tr -s \" \\n\" \" \" < src/flowgraph/cli.py | grep -q \"Status lines are cut to the terminal width, if any. A command that answers by its exit status, scope, ends with it\" && test \"$(wc -l < src/flowgraph/cli.py)\" -le 235 && uv run pytest -q tests/functional tests/tracker tests/parser tests/status/watch/test_pipe.py tests/record/test_parse_memo.py tests/test_conftest_process.py'"
 expected_output = "the docstring of run in src/flowgraph/cli.py holds \"Status lines are cut to the terminal width, if any. A command that answers by its exit status, scope, ends with it\" again, rewrapped at 100 columns, and cli.py holds 235 lines or fewer"
 created = 2026-12-12 06:54:55+00:00
+started = 2026-12-12 07:51:46+00:00
+completed = 2026-12-12 08:05:40+00:00
+commit = "43458f055dcedef8ae70856603e29f17d9453310"
 
 [[tasks]]
 id = "T-1673"
-state = "backlog"
+state = "completed"
 title = "Restore the cut sentence of the docstring of requested in src/flowgraph/command/land_pull.py -> it names the command that opens the branch without a tracker"
 description = "It changes src/flowgraph/command/land_pull.py alone, the paragraph of requested rewrapped; the sentence is that of git show 3838a267f^:src/flowgraph/command/land_pull.py. From the draft of haiku-u0121: the check exits 1 on main, 0 on the sample (land_pull.py 223 lines)."
 check = "bash -c 'tr -s \" \\n\" \" \" < src/flowgraph/command/land_pull.py | grep -q \"Without a tracker, the command that opens it is named, as delivery.requested does\" && test \"$(wc -l < src/flowgraph/command/land_pull.py)\" -le 235 && uv run pytest -q tests/command/test_land.py tests/command/test_land_tag.py tests/development/land/test_land_install.py tests/development/approval/test_approval_pull_request.py tests/functional/test_land_*.py'"
 expected_output = "the docstring of requested in src/flowgraph/command/land_pull.py holds \"Without a tracker, the command that opens it is named, as delivery.requested does\" again, and land_pull.py holds 235 lines or fewer"
 created = 2026-12-12 06:54:56+00:00
+started = 2026-12-12 08:05:47+00:00
+completed = 2026-12-12 08:07:31+00:00
+commit = "075d18a9ed58f271a476952957456aa30ab3307f"
 
 [[tasks]]
 id = "T-1674"
-state = "backlog"
+state = "completed"
 title = "Name src/flowgraph/store_views.py and src/flowgraph/said_warnings.py beside cli.py in README.md -> the README lists the modules beside the subpackages"
 description = "It changes README.md alone (near lines 168-169). From the draft of haiku-u0121: the check exits 1 on main."
 check = "bash -c 'grep -q \"store_views.py\" README.md && grep -q \"said_warnings.py\" README.md'"
 expected_output = "the README sentence that says cli.py is the one module beside the subpackages names store_views.py and said_warnings.py with it"
 created = 2026-12-12 06:55:01+00:00
+started = 2026-12-12 08:07:41+00:00
+completed = 2026-12-12 08:08:08+00:00
+commit = "bae26180930ce858481eebe53170e92caeb5bb9d"
+
+[[knowledge]]
+kind = "deviation"
+text = "Lane haiku-u0121 saw T-1671 red before its edits but started it after writing them, and edited T-1672 and T-1673 before running their checks red, showing red only by the grep part on the committed file (exit 1). Accepted by the coordinator on 2026-12-12: each is a refactoring or a docstring restore under green, its check's grep or line count exits 1 on main, and make check passed at bae261809 (9642 passed); no behavior rests on an unseen red."
+noted = 2026-12-12 08:12:09+00:00

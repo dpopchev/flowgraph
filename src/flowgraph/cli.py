@@ -7,27 +7,17 @@ is run on the record by flowgraph.parser.command.
 import importlib
 from collections.abc import Callable, Sequence
 from contextlib import nullcontext
-from dataclasses import replace
 from functools import partial
 from pathlib import Path
 from typing import assert_never
 
 from flowgraph.development import RunGate, run_gate, run_quiet
-from flowgraph.development.branch_age import aged
 from flowgraph.development.commit import OpenGit, open_git
 from flowgraph.development.config_git import record_named
-from flowgraph.development.scope import scope_in, within, worktree_of_item
-from flowgraph.development.task_started import passing_warning
-from flowgraph.development.worktrees import (
-    across_worktrees,
-    held_elsewhere,
-    lock_across,
-    read_record,
-)
+from flowgraph.development.worktrees import held_elsewhere, lock_across, read_record
 from flowgraph.graph.read import check_relations
 from flowgraph.mcp.stdio import Serve
 from flowgraph.parser import REFUSED, build_command_line, help_asked
-from flowgraph.parser.add_warnings import add_warnings
 from flowgraph.parser.command import command_said
 from flowgraph.parser.ids import ids_read
 from flowgraph.parser.init import init_record
@@ -66,13 +56,12 @@ from flowgraph.record import (
 from flowgraph.record.init import MakeDir, RemoveDir
 from flowgraph.record.lock import LockRecord
 from flowgraph.record.parse_memo import make_memo
-from flowgraph.status.document import JSON
+from flowgraph.said_warnings import with_warnings
 from flowgraph.status.flow_report import flow_output
-from flowgraph.status.started_days import day_counted
 from flowgraph.status.terminal import Height, Width, no_terminal
-from flowgraph.status.timed import timed
 from flowgraph.status.watch import Wait
 from flowgraph.store.store import OpenStore, Store, open_files
+from flowgraph.store_views import composed, viewed
 from flowgraph.tracker.port import OpenTracker
 from flowgraph.watch_shell import Write, watch_frames
 
@@ -122,8 +111,9 @@ def run(
     remove_dir when git refuses its commit, and fails with 2 where one is held. Every other call
     fails with 2 when there is no record or a --dir holds none. A write finds the git work tree of
     the record through open_git and is committed there. Run in the worktree of a work item, status
-    and watch read the record of main; every other command reads the record it is run on. Watch
-    writes its frames as it goes, each cut to the terminal height too, and waits
+    and watch read the record of main; every other command reads the record it is run on. Status
+    lines are cut to the terminal width, if any. A command that answers by its exit status, scope,
+    ends with it. Watch writes its frames as it goes, each cut to the terminal height too, and waits
     between two by wait, which by default returns at once; it exits with 0 once its count is written
     or Ctrl-C ends it. Flow writes the work items completed per week and the cycle time of the last
     completed ones, read at the clock, and a count below 1 or another format fails with 2. The
@@ -181,24 +171,14 @@ def run(
             return 2
         case Found(located) | Given(located):
             path = read_record(args.command, located, open_git)
-            store = within(
-                across_worktrees(open_store(path), path, open_git, open_store),
-                partial(scope_in, path, open_git),
-                partial(worktree_of_item, path, open_git),
-            )
+            store = composed(path, open_git, open_store)
             held = partial(held_elsewhere, path, open_git, open_store)
             adds_task = args.command == "add" and args.kind == "task"
             holding = lock_across(lock_record, path, open_git) if adds_task else lock_record(path)
             try:
                 with holding if takes_lock(args) else nullcontext():
                     config = load_config(path)
-                    store = aged(store, config.development, now)
-                    if args.command in ("status", "watch"):
-                        store = day_counted(store, config.limits.started, now)
-                    if args.command == "status" and (
-                        (args.format == JSON and not args.short) or args.times
-                    ):
-                        store = timed(store, now)
+                    store = viewed(store, args, config, now)
                     check_relations(path, store, held)
                     if args.command == "watch":
                         watch_frames(args, store, write, wait, width, height, config, now, path)
@@ -229,11 +209,7 @@ def run(
                 write(parser.format_help())
                 write(f"record: {path}\n")
                 return 0
-            if args.command == "add":
-                said = replace(said, warning=said.warning + add_warnings(args, config, said.out))
-            if args.command == "start":
-                warned = passing_warning(said.out, store, path, open_git, cwd, config, run_red)
-                said = replace(said, warning=said.warning + warned)
+            said = with_warnings(said, args, store, path, open_git, cwd, config, run_red)
             write(said.out)
             if said.warning:
                 write_error(said.warning)

@@ -2104,7 +2104,7 @@ fgraph tracker plan
 ```
 
 With `tracker.team` set and `tracker.area` or `tracker.iteration` unset, the plan
-reads the team's default area and current iteration, shows them in those
+reads the team's default area and its iteration, shows them in those
 columns, and ends with a line each saying where the value came from, `(tracker.area)`
 for a key that is set, which wins, or `(tracker.team NAME)` for the team; a value
 the team gives none for is printed as `-`. It then needs the token as a push does
@@ -2141,11 +2141,14 @@ refuses an unset one; the push does, unless `tracker.team` is set.
 
 `tracker.team` names the Azure DevOps team whose board shows the counterparts,
 as `my-project_team`. With it set, a push reads the team's default area and its
-current iteration, two reads made once and before any counterpart is created,
-and puts the counterparts there wherever `tracker.area` or `tracker.iteration`
-is unset; a key that is set wins. With both keys set, or with no team, nothing
-is read. A team that gives no area or no iteration for a key left unset refuses
-the push, exit 2, naming the key and the team. `tracker.team` is a free text,
+iteration, before any counterpart is created, and puts the counterparts there
+wherever `tracker.area` or `tracker.iteration` is unset; a key that is set wins.
+The iteration is the team's current one; a team with none takes the
+`defaultIteration.path` of its settings (`GET {org}/{project}/{team}/_apis/work/teamsettings`),
+else the `backlogIteration.path` of them, and the settings are read only then.
+With both keys set, or with no team, nothing is read. A team that gives no area
+or no iteration for a key left unset refuses the push, exit 2, naming the key
+and the team. `tracker.team` is a free text,
 none when unset; an agent may set it, as `tracker.tag-new`.
 
 `tracker.organization` and `tracker.project` name the organization of Azure

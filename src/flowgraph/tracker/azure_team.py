@@ -33,6 +33,12 @@ def _current(got: Mapping[str, object]) -> str | None:
     return _text(first, "path") if isinstance(first, dict) else None
 
 
+def _path_of(got: Mapping[str, object], key: str) -> str | None:
+    """The path of the iteration the key holds, none when it holds none."""
+    value = got.get(key)
+    return _text(value, "path") if isinstance(value, dict) else None
+
+
 def _current_of(send: Send, request: AzureRequest) -> str | None:
     """The current iteration of the team: none on the 404 of a team with no current iteration."""
     answer = send(request)
@@ -41,19 +47,29 @@ def _current_of(send: Send, request: AzureRequest) -> str | None:
     return _current(read(request, answer))
 
 
-def team_read_by(send: Send, access: TrackerAccess) -> ReadTeam:
-    """The callable that reads the defaults of a team through send, two GETs.
+def _settings_iteration(send: Send, access: TrackerAccess, team: str) -> str | None:
+    """The default iteration of the team's settings, else its backlog iteration, none if neither."""
+    base = f"{HOST}/{access.organization}/{access.project}/{quote(team)}/_apis/work/teamsettings"
+    request = AzureRequest("GET", f"{base}?{API}", ())
+    got = read(request, send(request))
+    return _path_of(got, "defaultIteration") or _path_of(got, "backlogIteration")
 
-    A 404 of the current iteration is a team with none, read as none. Raises TokenRefusedError
-    on 401 or 203, TrackerError on any other failure.
+
+def team_read_by(send: Send, access: TrackerAccess) -> ReadTeam:
+    """The callable that reads the defaults of a team through send.
+
+    The current iteration is read first; only when the team has none (a 404 or an empty list)
+    the settings are read, for the default iteration, then the backlog iteration, none when both
+    are missing. Raises TokenRefusedError on 401 or 203, TrackerError on any other failure.
     """
 
     def read_team(team: str) -> TeamDefaults:
         area = _get(access, team, f"teamfieldvalues?{API}")
         iteration = _get(access, team, f"iterations?$timeframe=current&{API}")
-        return TeamDefaults(
-            _text(read(area, send(area)), "defaultValue"),
-            _current_of(send, iteration),
-        )
+        area_path = _text(read(area, send(area)), "defaultValue")
+        current = _current_of(send, iteration)
+        if current is None:
+            current = _settings_iteration(send, access, team)
+        return TeamDefaults(area_path, current)
 
     return read_team

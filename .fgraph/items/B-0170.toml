@@ -21,9 +21,17 @@ seen_on = "0.55.0"
 
 [[tasks]]
 id = "T-1648"
-state = "backlog"
+state = "completed"
 title = "Put the project before a settings iteration path that starts with a backslash -> team_read_by gives platform-engineering\\NAME for \"\\NAME\""
 description = "It changes src/flowgraph/tracker/azure_team.py (the read of the settings paths) and tests/tracker/test_team_default_iteration.py (new tests: test_a_settings_path_without_its_project_gets_the_project for the backlog and the default path, and a full path kept, written first and seen red). Written by the coordinator from the run of haiku-s0292 against Azure DevOps on 492355b1c: the settings gave backlogIteration.path \"\\validator-tech-enablement\" and the push got a 400."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_team_default_iteration.py"
 expected_output = "a defaultIteration.path or backlogIteration.path of the team's settings that starts with \"\\\" is given as the project name joined to it (\"\\validator-tech-enablement\" in project platform-engineering gives \"platform-engineering\\validator-tech-enablement\"); a path that already starts with the project is unchanged; the current iteration's path is unchanged"
 created = 2026-12-12 00:07:15+00:00
+started = 2026-12-12 00:07:36+00:00
+completed = 2026-12-12 00:11:02+00:00
+commit = "6ff0f210c81de4f3b8368d110c50299ccc6b4c47"
+
+[[knowledge]]
+kind = "deviation"
+text = "The check of T-1648 ran the whole test file, which passed on main before the new tests existed, so it was weaker than its expected output (a coordinator's mistake in writing it); lane haiku-b0170 saw the two new path tests red (\"2 failed, 7 passed\") before the change and green after (\"9 passed\"), and the kept-path test is a guard of the join. Accepted as built by the coordinator on 2026-12-12 under F-0052#3; a check names the new test by its node id from now on."
+noted = 2026-12-12 00:11:21+00:00

@@ -1,11 +1,17 @@
 id = "B-0172"
 state = "backlog"
-title = "No at the verify of S-0283: Cut the hand steps between fgraph land and a merged pull request under the agent as approver from two (approve, complete) to none"
+title = "Cut the landings under approver agent that end not yet merged because Azure DevOps queues the completion from every one to none"
+about = [
+    "landing",
+    "pull-request",
+    "tracker",
+]
+complexity = "low"
 created = 2026-12-12 06:07:47+00:00
 amends = "S-0283"
 
 [criterion]
-observed = "Run by lane sonnet-q0017 (Q-0017) on fgraph 0.55.0 against tech-base, merge pull-request, approver agent: rule 1 fails as written (one run): fgraph land S-0003 printed the open lines, \"approved its pull request\", \"completed its pull request\", then \"its completion is not yet merged: ... is open\" and the wait line, exit 0, because Azure DevOps answered the completion with mergeStatus queued and merged pull request 532 about 1 s later; a rerun printed \"landed S-0003 at f6aaba5\", AB#3964 Done. Rules 2 and 3 (a policy refusal, a failing gate) were not run: tech-base has no branch policy. The author's own vote was stored with 200."
-expected = "One run opens the pull request, approves it as the owner of the token, completes it, and completes the work item at the merge commit.\nWhere a policy of the repository refuses the approval or the completion, the run says which, leaves the pull request open and waits for the merge as S-0282 does.\nA gate that fails approves nothing and leaves the pull request open."
-steps = "fgraph land ID"
-seen_on = "3894559c2"
+observed = "On fgraph 0.55.0 against tech-base of DPS-Productlines / platform-engineering, merge pull-request, approver agent: fgraph land S-0003 printed the open lines, \"approved its pull request\", \"completed its pull request\", then \"its completion is not yet merged: ... is open\" and the wait line, exit 0; the completion PATCH answered mergeStatus queued and pull request 532 merged about 1 to 5 s later; a rerun landed S-0003 at f6aaba5."
+expected = "One fgraph land under approver agent opens, approves, completes and lands the work item at the merge commit: after the completion it re-reads the pull request for a bounded time (seconds) until it is merged, and only past that bound says it waits."
+steps = "git init -q r && cd r && fgraph init && fgraph config set for the tracker keys of an Azure DevOps project whose repository is the remote, development.enabled true, development.merge pull-request, development.approver agent, delivery.push true && git push origin main && fgraph add feature 'F' --criterion c && fgraph add story 'S' --parent F-0001 --given g --when w --then t --complexity low && fgraph add task 'Add a -> a.txt' --parent S-0001 --output a.txt --check 'test -f a.txt' --description 'It changes a.txt.' && fgraph tracker push && fgraph start F-0001 && (in the worktree) fgraph start T-0001, add a.txt, fgraph commit and fgraph complete && fgraph land S-0001   # prints \"its completion is not yet merged\" and exits 0. Needs a real repository and token: a test with a fake whose completion stays active for its first re-read shows it."
+seen_on = "0.55.0"

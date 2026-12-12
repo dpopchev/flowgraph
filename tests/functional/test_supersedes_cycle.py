@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.functional.command import fgraph
+from tests.functional.command import fgraph, files_of
 
 pytestmark = pytest.mark.functional
 
@@ -37,11 +37,6 @@ def broken(record: Path, name: str, edit: Callable[[str], str]) -> Path:
     path = record / name
     path.write_text(edit(path.read_text(encoding="utf-8")), encoding="utf-8")
     return path
-
-
-def files_of(record: Path) -> dict[Path, str]:
-    """The text of every file of the record, by its path."""
-    return {path: path.read_text(encoding="utf-8") for path in record.rglob("*") if path.is_file()}
 
 
 @pytest.fixture

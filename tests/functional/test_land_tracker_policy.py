@@ -12,7 +12,7 @@ import pytest
 from flowgraph.tracker.port import PolicyRefusedError, TokenRefusedError
 from tests.functional.command import Outcome
 from tests.functional.fake_git import FakeGit
-from tests.functional.test_land_tracker_approve import _under_agent
+from tests.functional.land_setup import under_agent
 from tests.tracker.landing import BRANCH, LAND, OPENED, URL, fgraph, pushed
 from tests.tracker.pushed import FakeTracker
 
@@ -31,7 +31,7 @@ def repo(tmp_path: Path) -> FakeGit:
 def land(tmp_path: Path, repo: FakeGit, tracker: FakeTracker) -> tuple[Outcome, Path]:
     """Land under approver agent on the tracker; the outcome and the checkout."""
     checkout = pushed(tmp_path, repo, tracker)
-    _under_agent(checkout, repo)
+    under_agent(checkout, repo)
     return fgraph(LAND, checkout, repo, tracker), checkout
 
 

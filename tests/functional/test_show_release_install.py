@@ -11,7 +11,7 @@ import pytest
 from flowgraph.development.gate import run_gate
 from tests.functional.command import Effects, Outcome, fgraph_on_fake
 from tests.functional.fake_git import FakeGit
-from tests.functional.test_show_done import ADD_STORY, DEVELOPMENT, INSTALLING, landed, steps
+from tests.functional.land_setup import ADD_STORY, GATED_DEVELOPMENT, INSTALLING, landed, steps
 
 pytestmark = pytest.mark.functional
 
@@ -33,7 +33,7 @@ def repo(tmp_path: Path) -> FakeGit:
 def set_delivery(checkout: Path, repo: FakeGit, delivery: str) -> None:
     """Set the delivery of the configuration and commit it."""
     config = checkout / ".fgraph" / "config.toml"
-    config.write_text(f"{DEVELOPMENT}{delivery}", encoding="utf-8")
+    config.write_text(f"{GATED_DEVELOPMENT}{delivery}", encoding="utf-8")
     repo.commit_all(checkout, "chore: set the delivery", ".fgraph/config.toml")
 
 

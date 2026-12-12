@@ -4,8 +4,9 @@ Under `[development] merge = "pull-request"` with the tracker set, the merge of 
 in the tracker is the approval (S-0282#1): the first landing publishes the branch and opens its
 pull request, linked to the counterpart of the work item, and the work item stays in progress;
 run again while it is open, it says so and opens none; run once it is merged, main is caught up
-with its remote and the work item lands at the merge commit. Without a tracker, the branch is
-published and the command that opens it is named (`flowgraph.development.delivery`).
+with its remote (the remote main merged into it) and the work item lands at the merge commit.
+Without a tracker, the branch is published and the command that opens it is named
+(`flowgraph.development.delivery`).
 """
 
 from datetime import timedelta
@@ -122,6 +123,8 @@ def waiting(text: str, pull: PullRequest | None, approves: bool = False) -> str 
 
 def merged_at(text: str, pull: PullRequest | None, work_tree: WorkTree) -> str | None:
     """The short sha of the merge commit of a pull request merged, main caught up to hold it.
+
+    Caught up means the remote main merged into main, a fast-forward when it can be one.
 
     None, with nothing fetched, for a pull request that is not merged or none. Raises GitError
     when git refuses the catch up, and LandError when main, caught up, does not hold the commit.

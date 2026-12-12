@@ -426,7 +426,13 @@ class FakeGit:
 
     def catch_up(self, top: Path, branch: str) -> str:
         self.upstream(branch)
-        return self.fast_forward(top, branch, self.remote().heads[branch])
+        theirs = self.commits[self.remote().heads[branch]]
+        ours = self.head(top)
+        if ours.sha == theirs.sha or ours.sha in theirs.after:
+            return self.fast_forward(top, branch, theirs.sha)
+        tree = self.merged_tree(ours, theirs, branch)
+        write_tree(top, ours.tree, tree)
+        return self.commit(top, f"Merge branch '{branch}' of {ORIGIN}", tree, theirs)[:7]
 
     def remote_url(self, beside: str) -> str:
         self.upstream(beside)

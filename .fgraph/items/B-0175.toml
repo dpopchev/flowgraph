@@ -19,12 +19,13 @@ seen_on = "0.56.0"
 
 [[tasks]]
 id = "T-1664"
-state = "backlog"
+state = "started"
 title = "Send the description in the create of a counterpart -> the create request holds System.Description of the item"
 description = "It changes src/flowgraph/tracker/port.py (Counterpart gains description: str = \"\" last), src/flowgraph/tracker/azure.py (description_html moved here, create_request adds the description op), src/flowgraph/tracker/azure_text.py (imports description_html from azure), src/flowgraph/tracker/push.py (PushRow gains description, to_create passes it), src/flowgraph/tracker/__init__.py (push_rows fills it, as said.described reads it), tests/tracker/test_azure_requests.py (the new test; the exact body of test_the_create_sets_the_title_the_area_the_iteration_and_the_tags gains the description op) and docs/reference.md (the push paragraph). From the draft of haiku-b0175 at f5aed6e95: the check exits 4 on main, 1 with the test alone; 9634 passed with the one updated test failing before its update."
 check = "uv run pytest -q tests/tracker/test_azure_requests.py::test_the_create_sends_the_description_of_the_counterpart"
 expected_output = "the POST that creates a counterpart carries an add of /fields/System.Description with the item's description as description_html writes it (HTML-escaped, each new line a br), an empty one as an empty string; the push paragraph of the reference names the description among what a push creates"
 created = 2026-12-12 06:31:07+00:00
+started = 2026-12-12 06:31:41+00:00
 
 [[knowledge]]
 kind = "decision"

@@ -25,3 +25,14 @@ about = [
     "drift",
     "counterpart",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Left by B-0176#1, from the draft of sonnet-b0176 (read in the code, not run): (1) a blocked tag put on or taken off in the tracker is still overwritten by a step, since only the state is judged; (2) a push or a move never writes the state it set into .fgraph/tracker-last.toml, so after a move reached and a later move not reached, fgraph tracker drift lists a false drift and the next push leaves that counterpart as it is (see S-0284#2). Each is filed as its own item when it is seen in a run."
+noted = 2026-12-12 06:33:09+00:00
+mark = "open"
+about = [
+    "tracker",
+    "drift",
+    "blocked",
+]

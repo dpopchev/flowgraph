@@ -241,3 +241,12 @@ about = [
 supersedes = [
     "S-0282#3",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Correction to the verification of S-0282 of 2026-12-12: the raw git fast-forward error seen with delivery.push false is filed as B-0173, not B-0172 (B-0172 is the queued completion of S-0283)."
+noted = 2026-12-12 06:08:13+00:00
+about = [
+    "landing",
+    "pull-request",
+]

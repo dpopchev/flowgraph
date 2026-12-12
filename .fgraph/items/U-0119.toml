@@ -1,5 +1,5 @@
 id = "U-0119"
-state = "backlog"
+state = "started"
 title = "Keep the shared setup of the command, status and parser tests in helper modules, not imported from one test module into another"
 description = "Found by drafter haiku-u0118 on 2026-12-12: the last four such imports in tests, after U-0109, U-0117 and U-0118. Its check can hold the rule for all of tests, so it does not come back."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-12 00:39:01+00:00
+started = 2026-12-12 00:50:51+00:00
+agent = "haiku-u0119"
 depends_on = [
     "U-0118",
 ]

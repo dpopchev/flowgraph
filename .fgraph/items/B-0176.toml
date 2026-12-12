@@ -36,13 +36,15 @@ commit = "c44e9dea69972f6b814aa942b4111d05b9310aa4"
 
 [[tasks]]
 id = "T-1666"
-state = "started"
+state = "completed"
 title = "Leave a counterpart changed in the tracker as it is in the push -> the push names it and writes nothing"
 description = "It changes src/flowgraph/tracker/step.py (steps_of takes last and fills accepted), src/flowgraph/tracker/__init__.py (Left, Pushed.left, push_written takes kept; its docstring), src/flowgraph/tracker/said.py (push_said passes kept, the warning names each left one), tests/tracker/test_push_drifted.py (new: a Guarding subclass of FakeTracker honours accepted; the test named by the check and test_a_push_still_steps_a_counterpart_in_the_state_last_written), tests/tracker/test_move_step.py, tests/tracker/test_move_steps.py and tests/tracker/test_push_step.py (their whole Step gains accepted) and docs/reference.md (the push paragraph of a counterpart in step, with the [WARN] line). tests/tracker/pushed.py is not changed. From the draft of sonnet-b0176: the check exits 4 on main; those three tests fail under the sample until updated."
 check = "uv run pytest -q tests/tracker/test_push_drifted.py::test_a_push_leaves_a_counterpart_removed_in_the_tracker_as_it_is"
 expected_output = "a push whose counterpart holds a state that is neither the last-written nor the one its item implies sends no write for it, prints \"[WARN] S-0001 AB#N left as it is: it is Removed in the tracker, the record implies Doing -- fgraph tracker pull resolves it\", exits 0 and keeps its last-written value; a counterpart in the last-written state is still stepped"
 created = 2026-12-12 06:33:13+00:00
 started = 2026-12-12 06:40:24+00:00
+completed = 2026-12-12 06:44:24+00:00
+commit = "c62a85f61ab02e36d95b92fccf5c65875d2ca96d"
 
 [[tasks]]
 id = "T-1667"

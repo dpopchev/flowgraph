@@ -1,0 +1,15 @@
+id = "U-0122"
+state = "backlog"
+title = "Keep the read of an item's description for the tracker in one function, not copied into src/flowgraph/tracker/__init__.py"
+description = "Found by lane haiku-b0175 on 2026-12-12."
+about = [
+    "tracker",
+]
+complexity = "low"
+created = 2026-12-12 06:39:09+00:00
+filed_during = "B-0175"
+
+[criterion]
+given = "main after B-0175, where push_rows of src/flowgraph/tracker/__init__.py reads a Feature's or a work item's description through a private _described, four lines copied from said.described of src/flowgraph/tracker/said.py, since __init__ cannot import said without a cycle"
+when = "fgraph tracker push, plan and the moves of a record with the tracker set"
+then = "every command prints and sends what it did before, and the description is read by one function both modules import"

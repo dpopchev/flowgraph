@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "Q-0017"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0175 on main at 298799b24 (fgraph installed from that landing) in a throwaway record against DPS-Productlines / platform-engineering with tracker.team set: fgraph add story 'S' --description 'one item', then fgraph tracker push printed \"S-0001 AB#3969\", exit 0; a REST read of AB#3969 gave System.Description \"one item\", System.State \"To Do\", System.Title \"S\"; fgraph tracker drift printed \"the record and the tracker are in step\", exit 0. AB#3969 set to Removed."
+on = 2026-12-12 06:40:36+00:00
+
 [criterion]
 observed = "On fgraph 0.56.0 (runner sonnet-q0017, 2026-12-12, a clone of tech-base): S-0004 with the description \"one item\" was pushed as AB#3966; a REST read of AB#3966's System.Description right after answered None; fgraph tracker drift later listed the record's value \"one item\" against the tracker's."
 expected = "A counterpart created by fgraph tracker push holds the description of its item, as description_html of src/flowgraph/tracker/azure_text.py writes it; or, where the push writes no description by design, the reference says so and drift does not list the first edit as a change from the record."

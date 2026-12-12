@@ -23,3 +23,13 @@ about = [
     "tracker",
     "counterpart",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Not shown by the draft of haiku-b0175: what fgraph tracker drift lists for a counterpart created with its description, since the last-written values a push keeps (src/flowgraph/tracker/last.py) hold the title and the state only; the criterion run of B-0175 against Azure DevOps reads drift after the push."
+noted = 2026-12-12 06:31:03+00:00
+mark = "open"
+about = [
+    "tracker",
+    "drift",
+]

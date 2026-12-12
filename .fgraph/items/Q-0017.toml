@@ -24,3 +24,13 @@ check = "bash -c 'fgraph show Q-0017 --format json | jq -e \".progress[] | selec
 guard = true
 expected_output = "a progress note on Q-0017 starting \"Proposed answer: \" with the decision, each invariant of S-0280 to S-0283 and what its run printed, and the answers to the five questions of S-0283#2"
 created = 2026-12-11 19:47:43+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The runs of Q-0017 that open, approve and complete pull requests use the repository tech-base of DPS-Productlines / platform-engineering, the area and iteration of F-0051#5; every test pull request is abandoned or merged and every counterpart set to Removed after. Why: the developer named it as the repository test pull requests may be opened and merged in. Not taken: the team's other repositories. Decided by the developer on 2026-12-12 (tech-base)."
+noted = 2026-12-12 06:00:22+00:00
+about = [
+    "pull-request",
+    "repository",
+    "tracker",
+]

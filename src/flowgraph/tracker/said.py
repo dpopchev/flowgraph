@@ -18,8 +18,9 @@ from flowgraph.record.listing import Bucket
 from flowgraph.record.tracker import Tracker
 from flowgraph.store.store import OpenStore, Store, open_files
 from flowgraph.tracker import MESSAGE, push_rows, push_written
-from flowgraph.tracker.drift import DriftRow, drift_text, drifts_of
+from flowgraph.tracker.drift import IN_STEP, Drift, DriftRow, drift_text, drifts_of
 from flowgraph.tracker.last import LAST, merged, read_last, read_last_text, restore_last, write_last
+from flowgraph.tracker.new_lines import new_text, removed_names
 from flowgraph.tracker.port import OpenTracker, TokenRefusedError, TrackerError
 from flowgraph.tracker.push import PushRow, place_of, token_refused, tracker_access
 from flowgraph.tracker.step import steps_of
@@ -135,7 +136,10 @@ def drift_said(
     except TokenRefusedError as refused:
         raise token_refused(refused, config.tracker) from refused
     found = drifts_of(drift_rows(store), kept, seen, config.tracker)
-    return Said(drift_text(found, config.time.zone))
+    drifts = [each for each in found if isinstance(each, Drift)]
+    listed = new_text(found, config.tracker, removed_names(seen, config.tracker))
+    text = (drift_text(drifts, config.time.zone) if drifts else "") + listed
+    return Said(text or IN_STEP)
 
 
 @dataclass(frozen=True)

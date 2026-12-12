@@ -23,9 +23,12 @@ seen_on = "0.55.0"
 
 [[tasks]]
 id = "T-1649"
-state = "backlog"
+state = "completed"
 title = "Print the add line of a new counterpart in fgraph tracker drift -> the text fgraph tracker pull prints"
 description = "It changes src/flowgraph/tracker/said.py (drift_said: drifts through drift_text, new rows through new_text with removed_names, the in-step line when both are empty), src/flowgraph/tracker/drift.py (drift_text takes Drift alone), tests/tracker/test_drift_command.py (the add-line test, a removed new counterpart not listed, two assertions rewritten), tests/tracker/test_drift.py (test_a_new_item_is_a_line_of_its_name_and_title removed, a helper drifted for pyright) and docs/reference.md (the drift paragraph and its example line). From the draft of haiku-b0169 at 12a444415, sample patch /tmp/claude-1000/s/660220019140/scratchpad/b0169-draft.patch: the check exited 4 on main, 1 with the test and no fix; full suite under the sample 9617 passed."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_drift_command.py::test_a_new_item_is_listed_with_the_add_line_pull_prints"
 expected_output = "fgraph tracker drift, for a counterpart tagged fgraph that no item names, prints \"AB#9<TAB>new<TAB>Made by hand<TAB>fgraph add story --given TODO --when TODO --then TODO --description 'what it is' --external-name 'AB#9' -- 'Made by hand'\", the line pull prints; a new counterpart in tracker.state-removed is not listed; drift_text takes drifts alone, its 3-field New branch dropped"
 created = 2026-12-12 00:13:13+00:00
+started = 2026-12-12 00:13:40+00:00
+completed = 2026-12-12 00:16:55+00:00
+commit = "21dc3e01f1a677915670f672506a7da97bb87894"

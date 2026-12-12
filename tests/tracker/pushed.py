@@ -83,6 +83,11 @@ class FakeTracker:
     """The counterparts the tracker holds now, as read_all gives them; a test sets them."""
     merges: Callable[[PullRequestAsked], str] | None = None
     """What merges a pull request on the origin when it is completed: gives the merge commit."""
+    lags: int = 0
+    """The reads a completed pull request answers still active before it reads merged, as a
+    completion Azure DevOps queues does; zero merges it at once."""
+    queued: dict[int, int] = field(default_factory=dict)
+    """The reads each completed pull request still answers active, by its number."""
     texts: list[Text] = field(default_factory=list)
     """Each text a counterpart is put back to, in order."""
     gives: TeamDefaults = field(default_factory=lambda: TeamDefaults(None, None))
@@ -148,6 +153,7 @@ class FakeTracker:
         if self.merges is not None:
             asked = self.asked[active.number - 1]
             self.pulls[active.number - 1] = Completed(active.url, self.merges(asked))
+            self.queued[active.number - 1] = self.lags
 
     def open_pull_request(self, asked: PullRequestAsked) -> Active:
         """Keep the pull request asked; it is active, its id its place among those asked."""
@@ -158,12 +164,18 @@ class FakeTracker:
 
     def find_pull_request(self, repository: Repository, branch: str) -> PullRequest | None:
         """The state of the latest pull request asked from the branch in the repository."""
-        found = [
-            pull
-            for asked, pull in zip(self.asked, self.pulls, strict=True)
+        numbers = [
+            index
+            for index, asked in enumerate(self.asked)
             if asked.repository == repository and asked.source == branch
         ]
-        return found[-1] if found else None
+        if not numbers:
+            return None
+        pull = self.pulls[numbers[-1]]
+        if isinstance(pull, Completed) and self.queued.get(numbers[-1], 0) > 0:
+            self.queued[numbers[-1]] -= 1
+            return Active(pull.url, numbers[-1] + 1, "c0ffee")
+        return pull
 
     def step(self, each: Step) -> None:
         """Keep the state and the tags of the name; a write is recorded only when they differ."""

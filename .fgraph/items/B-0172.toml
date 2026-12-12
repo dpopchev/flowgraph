@@ -20,12 +20,15 @@ seen_on = "0.55.0"
 
 [[tasks]]
 id = "T-1663"
-state = "backlog"
+state = "completed"
 title = "Wait for the merge of a completed pull request -> fgraph land lands once a queued completion merges, within 10 s of re-reads"
 description = "It changes src/flowgraph/command/land_pull.py (SETTLE_BOUND, SETTLE_INTERVAL, SETTLE_READS beside the landing; settled(branch, tracked, now, wait); requested takes now and wait and calls settled after the completion), src/flowgraph/command/land.py (land_item takes wait, a local no-op default since command may not import parser), src/flowgraph/parser/land.py (land_said passes wait), src/flowgraph/parser/command.py (command_said takes wait), src/flowgraph/cli.py (passes wait to command_said), tests/tracker/pushed.py (FakeTracker gains a queue of reads answered active after a completion), tests/functional/test_land_tracker_settle.py (new: a Clock fake moved by the waits, the test named by the check and test_land_waits_past_the_bound_for_a_completion_never_merged) and docs/reference.md (the approval paragraph of the pull-request landing). From the draft of haiku-b0172 at 4dde84ca5: the check exits 4 on main, 1 with the test alone; 9634 passed, 2 skipped under the sample."
 check = "uv run pytest -q tests/functional/test_land_tracker_settle.py::test_land_lands_once_the_completion_merges_a_queue_later"
 expected_output = "under development.approver = agent with the tracker set and merge pull-request, when the completion answers queued and the pull request merges up to 10 s later, one fgraph land re-reads it each second and lands at the merge commit: exit 0, \"completed its pull request\", \"landed S-0001 at SHA\", the run line, no \"not yet merged\" line; past 10 s or 10 reads it prints \"its completion is not yet merged: the pull request URL is open\" and the wait line, exit 0, as today"
 created = 2026-12-12 06:24:35+00:00
+started = 2026-12-12 06:25:00+00:00
+completed = 2026-12-12 06:32:50+00:00
+commit = "dd3fd48ea809ef56e580fe8ee586c565572c62c5"
 
 [[knowledge]]
 kind = "decision"

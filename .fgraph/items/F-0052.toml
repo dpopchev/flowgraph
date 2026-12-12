@@ -78,3 +78,12 @@ about = [
     "team",
     "iteration",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "At the close of F-0052 on 2026-12-12, its open findings are settled, filed or kept: S-0285#5 and S-0285#2 settled (S-0285#7, S-0285#8); S-0285#6 filed as S-0293 (S-0285#9); S-0284#2 kept open, since its limits (a move not refreshing .fgraph/tracker-last.toml; WIQL UNDER and sub-areas; a title rewritten by Azure DevOps after a push) were not seen in the six runs against Azure DevOps and file no work until one is. Its work items are all verified: S-0284, S-0285, S-0286, S-0287, U-0114, B-0164 and Q-0013. Decided by the coordinator under F-0052#3."
+noted = 2026-12-12 00:04:14+00:00
+about = [
+    "tracker",
+    "drift",
+]

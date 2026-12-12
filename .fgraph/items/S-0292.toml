@@ -59,3 +59,14 @@ about = [
     "team",
     "iteration",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "default-iteration -- the iteration a team's settings in Azure DevOps name as defaultIteration, where an item created on the team's board is put. Proposed by lane haiku-s0292 on 2026-12-12, not added as a term; Spike Q-0018 decides it."
+noted = 2026-12-12 00:03:17+00:00
+mark = "open"
+about = [
+    "tracker",
+    "team",
+    "iteration",
+]

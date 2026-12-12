@@ -57,3 +57,15 @@ about = [
     "tracker",
     "drift",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled by the criterion run of B-0175 on 2026-12-12: after a push that created AB#3969 with its description, fgraph tracker drift printed \"the record and the tracker are in step\", so the last-written values holding no description list no false drift for it."
+noted = 2026-12-12 06:40:38+00:00
+about = [
+    "tracker",
+    "drift",
+]
+supersedes = [
+    "B-0175#2",
+]

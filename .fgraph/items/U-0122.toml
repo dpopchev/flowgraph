@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "B-0175"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-u0122 on main at b259e655e: grep of the tracker package finds one definition, src/flowgraph/tracker/description.py:8 def described(store, node_id, kind), no _described; uv run pytest tests/tracker gave 380 passed, 2 skipped (the Azure integration tests); in a throwaway record with the tracker name, types and backlog state set, fgraph tracker plan printed \"F-0001 Feature New - p\\a p\\i\" and \"S-0001 User Story New - p\\a p\\i\", exit 0. The make check of the lane at 2872ea58c gave 9642 passed."
+on = 2026-12-12 07:02:31+00:00
+
 [criterion]
 given = "main after B-0175, where push_rows of src/flowgraph/tracker/__init__.py reads a Feature's or a work item's description through a private _described, four lines copied from said.described of src/flowgraph/tracker/said.py, since __init__ cannot import said without a cycle"
 when = "fgraph tracker push, plan and the moves of a record with the tracker set"

@@ -1,5 +1,5 @@
 id = "Q-0017"
-state = "backlog"
+state = "started"
 title = "Decide whether fgraph tracker push, the moves and the landings through a pull request hold against Azure DevOps itself"
 description = "The criterion runs of S-0280 to S-0283 were not made against Azure DevOps since the token was expired (S-0280#4, S-0281#3, S-0282#4, S-0283#3); each passed against a fake. The run also settles S-0283#2: whether the vote of the author's own token counts under the branch policy, which statuses a policy refusal gives (400, 403 and 409 assumed), whether a completion merges within the call or needs a bounded poll, whether lastMergeSourceCommit is always in the answer of the open, and whether connectionData takes api-version 7.1-preview.1. It needs a git repository of platform-engineering whose remote the checkout of the run tracks. A failing invariant is filed as a Bug of its Story. Filed at the close of F-0051 on the word of the developer of 2026-12-11 (close).\nfalsified by: any invariant of the four not holding against the organization.\nbudget: one runner per Story, 90 minutes in all."
 about = [
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-11 19:47:27+00:00
+started = 2026-12-12 06:00:31+00:00
+agent = "sonnet-q0017"
 filed_during = "S-0283"
 
 [criterion]

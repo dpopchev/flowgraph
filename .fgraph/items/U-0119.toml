@@ -19,6 +19,11 @@ depends_on = [
 ]
 filed_during = "U-0118"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on main at 0a9caead2: the grep of any import from a test module across tests found nothing, and uv run pytest -q tests printed \"9632 passed, 2 skipped in 89.29s\" (the two skipped are the Azure DevOps integration tests) with no warning."
+on = 2026-12-12 00:59:06+00:00
+
 [criterion]
 given = "tests/command/test_feature_start_first.py, tests/status/test_start_now_first.py, tests/status/test_show_done_json.py and tests/parser/test_seed_finding.py each import names from another test module of their folder"
 when = "uv run pytest -q tests"

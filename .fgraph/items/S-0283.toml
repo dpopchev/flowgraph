@@ -21,6 +21,11 @@ depends_on = [
     "S-0282",
 ]
 
+[verified]
+answer = "no"
+text = "Run by lane sonnet-q0017 (Q-0017) on fgraph 0.55.0 against tech-base, merge pull-request, approver agent: rule 1 fails as written (one run): fgraph land S-0003 printed the open lines, \"approved its pull request\", \"completed its pull request\", then \"its completion is not yet merged: ... is open\" and the wait line, exit 0, because Azure DevOps answered the completion with mergeStatus queued and merged pull request 532 about 1 s later; a rerun printed \"landed S-0003 at f6aaba5\", AB#3964 Done. Rules 2 and 3 (a policy refusal, a failing gate) were not run: tech-base has no branch policy. The author's own vote was stored with 200."
+on = 2026-12-12 06:07:47+00:00
+
 [criterion]
 given = "a started work item with every Task completed, development.merge = pull-request, development.approver = agent, and the tracker set"
 when = "fgraph land ID"

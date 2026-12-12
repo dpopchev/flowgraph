@@ -13,3 +13,13 @@ filed_during = "U-0118"
 given = "pyproject.toml sets cache_dir under [tool.pytest.ini_options]"
 when = "uv run pytest -q tests/functional"
 then = "the run prints no PytestConfigWarning, and the cache still lands where make test puts it"
+
+[[knowledge]]
+kind = "finding"
+text = "The premise of U-0120 is false, from the draft of haiku-u0120 on main at 25065e3c5 with pytest 9.2.0: a plain pytest run prints no PytestConfigWarning (uv run pytest -q tests/functional, 3618 passed, no warning), so its Then already holds; the warning comes only from runs with -p no:cacheprovider, which unregisters the cache_dir key pyproject.toml sets, and that flag is written in the checks of Tasks (the coordinator's and the drafters' this session among them). No change to pyproject.toml removes it while keeping the cache in local/cache/pytest. Its removal, or a rewrite to \"checks run without -p no:cacheprovider\", waits on the developer."
+noted = 2026-12-12 00:47:59+00:00
+mark = "open"
+about = [
+    "gate",
+    "check",
+]

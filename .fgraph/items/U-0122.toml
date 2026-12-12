@@ -1,5 +1,5 @@
 id = "U-0122"
-state = "started"
+state = "completed"
 title = "Keep the read of an item's description for the tracker in one function, not copied into src/flowgraph/tracker/__init__.py"
 description = "Found by lane haiku-b0175 on 2026-12-12."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-12 06:39:09+00:00
 started = 2026-12-12 06:54:15+00:00
+completed = 2026-12-12 07:00:58+00:00
 agent = "haiku-u0122"
+commit = "b259e655e"
 filed_during = "B-0175"
 
 [criterion]

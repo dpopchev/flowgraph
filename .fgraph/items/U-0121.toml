@@ -42,13 +42,15 @@ commit = "3371567d072060858275aa1a9ed71e126e59580a"
 
 [[tasks]]
 id = "T-1671"
-state = "started"
+state = "completed"
 title = "Move the warnings a command adds to its said from src/flowgraph/cli.py to src/flowgraph/said_warnings.py -> cli.py keeps 235 lines or fewer with the module beside it"
 description = "It changes src/flowgraph/cli.py (the add and start warning branches moved out, the imports replace, passing_warning and add_warnings dropped) and src/flowgraph/said_warnings.py (new). A refactoring under green. From the draft of haiku-u0121: the check exits 1 on main, 0 on the sample; cli.py is 229 lines after the three moves."
 check = "bash -c 'test -f src/flowgraph/said_warnings.py && test \"$(wc -l < src/flowgraph/cli.py)\" -le 235 && uv run pytest -q tests/functional tests/tracker tests/parser tests/status/watch/test_pipe.py tests/record/test_parse_memo.py tests/test_conftest_process.py'"
 expected_output = "src/flowgraph/said_warnings.py defines with_warnings(said, args, store, path, open_git, cwd, config, run_red) -> Said, carrying the add and start branches (add_warnings, passing_warning); src/flowgraph/cli.py calls it; every command prints as before"
 created = 2026-12-12 06:54:53+00:00
 started = 2026-12-12 07:09:16+00:00
+completed = 2026-12-12 07:51:38+00:00
+commit = "2b879f32d743dc502872ca6350268b8f7413d6d5"
 
 [[tasks]]
 id = "T-1672"

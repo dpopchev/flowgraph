@@ -2237,7 +2237,17 @@ a person put on it. So after a move of an item a push sends its state, and a
 second run creates nothing, writes nothing, prints nothing, exits 0 and makes
 no commit; a work item added later is created under the name its Feature holds.
 A failure of the tracker while bringing a counterpart in step ends the push with
-exit 2 as a failed create does.
+exit 2 as a failed create does. A counterpart whose state in the tracker is neither
+the one its item implies nor the one the push last wrote (a drift, as
+`fgraph tracker drift` lists it, for instance a removal made in the tracker) is left
+as it is: nothing is written to it, its last-written value is kept so it stays a drift
+for `fgraph tracker pull`, and one line on the error output names it, the exit staying 0:
+
+```sh
+fgraph tracker push
+# [WARN] S-0001 AB#3 left as it is: it is Removed in the tracker, the record implies Doing -- fgraph tracker pull resolves it
+```
+
 A push that would create a counterpart while git has no identity to commit with exits 2
 with the one line of a refused commit before it creates anything, so the tracker is left as it
 was.

@@ -1,6 +1,7 @@
 """The said of a tracker command and of a move that follows it: the writes committed, the
 counterparts brought in step, and the warning of a tracker not reached."""
 
+from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from pathlib import Path
 
@@ -17,7 +18,7 @@ from flowgraph.record.config import ConfigError
 from flowgraph.record.listing import Bucket
 from flowgraph.record.tracker import Tracker
 from flowgraph.store.store import OpenStore, Store, open_files
-from flowgraph.tracker import MESSAGE, push_rows, push_written
+from flowgraph.tracker import MESSAGE, Left, push_rows, push_written
 from flowgraph.tracker.drift import IN_STEP, Drift, DriftRow, drift_text, drifts_of
 from flowgraph.tracker.last import LAST, merged, read_last, read_last_text, restore_last, write_last
 from flowgraph.tracker.new_lines import new_text, removed_names
@@ -60,6 +61,15 @@ def _refuse_no_identity(store: Store, config: Config, record: Path, open_git: Op
         raise GitError(NO_IDENTITY)
 
 
+def left_lines(left: Sequence[Left]) -> str:
+    """The [WARN] line of each counterpart left as it is, in the order given."""
+    return "".join(
+        f"[WARN] {each.id} {each.name} left as it is: it is {each.held} in the tracker, "
+        f"the record implies {each.implied} -- fgraph tracker pull resolves it\n"
+        for each in left
+    )
+
+
 def push_said(
     store: Store,
     config: Config,
@@ -84,7 +94,7 @@ def push_said(
     kept = read_last(record)
     places = _written_in(store, record, open_git)
     elsewhere = {each: open_store(where) for each, where in places.items()}
-    pushed = push_written(store, config.tracker, open_tracker, elsewhere)
+    pushed = push_written(store, config.tracker, open_tracker, elsewhere, kept)
     for each, where in places.items():
         commit_written(Written("", MESSAGE), elsewhere[each], where, open_git, config)
     last_text = read_last_text(record)
@@ -97,7 +107,7 @@ def push_said(
         raise
     if pushed.failure is not None:
         raise pushed.failure
-    return said
+    return replace(said, warning=said.warning + left_lines(pushed.left))
 
 
 def described(store: Store, row: PushRow) -> str:

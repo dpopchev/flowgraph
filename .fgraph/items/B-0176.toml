@@ -1,5 +1,5 @@
 id = "B-0176"
-state = "started"
+state = "completed"
 title = "Cut the removals made in the tracker that fgraph tracker push undoes before a pull takes them from every one to none"
 about = [
     "tracker",
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-12 06:18:52+00:00
 started = 2026-12-12 06:39:24+00:00
+completed = 2026-12-12 06:51:28+00:00
 agent = "sonnet-b0176"
+commit = "43bf24aaf"
 depends_on = [
     "B-0172",
     "B-0175",

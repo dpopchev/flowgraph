@@ -18,6 +18,11 @@ progress = [
 ]
 amends = "S-0292"
 
+[verified]
+answer = "yes"
+text = "Run by runners haiku-b0170 on main at cbe5b342d against DPS-Productlines / platform-engineering, tracker.team validator-tech-enablement_team (no current or default iteration, backlogIteration.path \"\\validator-tech-enablement\"), area and iteration unset: fgraph tracker plan exited 0 printing \"# iteration: platform-engineering\\validator-tech-enablement (tracker.team validator-tech-enablement_team)\"; a first push created AB#3949 in that iteration, then got a 503 from Azure DevOps on the second create (an outage, the name kept); a rerun in a fresh record exited 0 printing \"F-0001 AB#3950\" and \"S-0001 AB#3951\", both read back with System.IterationPath platform-engineering\\validator-tech-enablement. AB#3949 to AB#3951 set to Removed."
+on = 2026-12-12 00:15:36+00:00
+
 [criterion]
 observed = "On main at 492355b1c, with tracker.team naming a team with no current iteration whose settings give defaultIteration none and backlogIteration.path \"\\validator-tech-enablement\", fgraph tracker plan prints \"# iteration: \\validator-tech-enablement (tracker.team TEAM)\" and fgraph tracker push exits 2: \"POST .../workitems/$Epic?api-version=7.1 returned 400 -- the names of the counterparts created are kept: none\"."
 expected = "The iteration read from the team's settings is the full path the work item takes, the project's name before it (platform-engineering\\validator-tech-enablement); plan prints that path and push creates each counterpart in it."

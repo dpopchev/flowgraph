@@ -29,6 +29,15 @@ check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_team_commands.p
 expected_output = "with tracker.team set and area and iteration unset, fgraph tracker drift reads under the team's area, reading the team once, and refuses for neither key; with no team, or a team giving no area, it exits 2 naming tracker.area and the team when set, reading nothing; with the area set no team is read"
 created = 2026-12-12 00:25:33+00:00
 
+[[tasks]]
+id = "T-1652"
+state = "backlog"
+title = "Read the area of the team in fgraph tracker pull -> pull reads under tracker.team's area when tracker.area is unset"
+description = "It changes src/flowgraph/command/tracker_pull.py (pull_said through access_of and area_under), tests/tracker/test_team_commands.py (the pull test) and docs/reference.md (the pull paragraph, where it says pull needs tracker.area). From the draft of sonnet-s0291: the check exits 4 on main."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_team_commands.py::test_pull_reads_the_counterparts_under_the_area_of_the_team"
+expected_output = "fgraph tracker pull with tracker.team set and area and iteration unset reads under the team's area once, takes no iteration, and refuses as drift does when no area results; its output is unchanged"
+created = 2026-12-12 00:25:35+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "S-0291 is three Tasks from the draft of sonnet-s0291: drift and pull read under tracker.area, else the team's area (area_under in src/flowgraph/tracker/team.py, one team read per run), and refuse naming tracker.area (and the team) when neither gives one; the moves and the pull-request landing open the port with access_of (organization, project, token) and read no area, iteration or team; tracker_access is removed. Why: drift and pull use the area alone and a step or a pull request goes by name, so none needs an iteration, and a move should make no extra GET. The Then's \"area and iteration\" holds as: none refuses for an unset tracker.iteration. Not taken: a team read without its iteration (one GET less per drift); a test of block (one followed path serves every move, start and the landing are tested). Decided by the coordinator on 2026-12-12 under F-0052#3."

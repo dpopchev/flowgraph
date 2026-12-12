@@ -20,12 +20,15 @@ hypothesis = "With a token of Work Items and Code (Read and write) scope that GE
 
 [[tasks]]
 id = "T-1585"
-state = "backlog"
+state = "completed"
 title = "Note the proposed answer of Q-0017 with the runs that show it -> a progress note starting with Proposed answer"
 check = "bash -c 'fgraph show Q-0017 --format json | jq -e \".progress[] | select(.text | startswith(\\\"Proposed answer: \\\"))\"'"
 guard = true
 expected_output = "a progress note on Q-0017 starting \"Proposed answer: \" with the decision, each invariant of S-0280 to S-0283 and what its run printed, and the answers to the five questions of S-0283#2"
 created = 2026-12-11 19:47:43+00:00
+started = 2026-12-12 06:01:07+00:00
+completed = 2026-12-12 06:05:41+00:00
+commit = "bcd02edb6"
 
 [[knowledge]]
 kind = "decision"
@@ -36,3 +39,7 @@ about = [
     "repository",
     "tracker",
 ]
+
+[[progress]]
+text = "Proposed answer: yes, with a caveat on two points. Run 2026-12-12 on DPS-Productlines / platform-engineering, repository tech-base (not empty: it held README.md; no policy of the organization is scoped to it), in a throwaway clone, fgraph 0.55.0 at main of the worktree, tracker set as Q-0014#3, development.merge pull-request. S-0280, S-0281 and their Bugs were verified against Azure DevOps since Q-0017 was filed (B-0161, B-0162, S-0287 and others) and are not rerun. S-0282 (approver developer): inv 1 holds -- fgraph land S-0001 printed \"pushed wi/S-0001-add-file-a to origin\", \"opened its pull request: .../pullrequest/530\", \"S-0001 is not completed: it waits for the merge ...\", exit 0; the pull request 530 holds the counterpart AB#3962 in workItemRefs and its work item has the ArtifactLink; the counterpart stayed Doing. Inv 2 holds -- the rerun printed \"its pull request .../530 is open: S-0001 waits for its merge\", exit 0, one pull request in the repository. Inv 3 holds -- after PATCH status completed by REST (lastMergeSourceCommit, transitionWorkItems false; answered 200 mergeStatus queued, completed within 5 s) the first fgraph land S-0001 exited 2 with the raw git error \"git merge --quiet --ff-only FETCH_HEAD failed ... Not possible to fast-forward\" because main of the clone held record commits not pushed (delivery.push was false); after merging origin/main into main and delivery.push true the rerun printed \"landed S-0001 at 0d7ec3c\" (the lastMergeCommit of pull request 530), \"pushed main to origin\", exit 0, and the counterpart AB#3962 was Done. Inv 4 holds -- S-0002 opened pull request 531, abandoned by REST (200), fgraph land S-0002 exited 2 with \"S-0002 cannot land: its pull request .../531 is abandoned -- reactivate it and run fgraph land S-0002 again\", the item stayed in progress, the counterpart Doing. S-0283 (approver agent), invariant 1 holds: one fgraph land S-0003 printed the open lines, \"approved its pull request\", \"completed its pull request\", then \"its completion is not yet merged: the pull request .../532 is open\" and the wait line, exit 0; the pull request was completed 1 s later (status completed, merge commit f6aaba5, vote 10 of the owner of the token recorded as reviewer, autoCompleteSetBy none); the rerun under agent ran the same ff-only catch-up, failed the same way (main held one unpushed record commit, the config set of approver), and after merging origin/main printed \"landed S-0003 at f6aaba5\", \"pushed main to origin\", exit 0, counterpart AB#3964 Done. So inv 1 holds in two runs, not in one: the completion is queued and not merged at the re-read. Inv 2 and 3 not run against the host: no policy applies to tech-base, so no refusal could be made. The five answers of S-0283#2: (1) the own vote of the author's token was accepted (PUT reviewers, vote 10 stored, 200); whether it counts under a branch policy is not shown, tech-base has none (the minimum-reviewer policy of another repository has creatorVoteCounts true). (2) status of a policy refusal: not observed, no policy applies; 400, 403 and 409 stay assumed. (3) the completion is queued within the call: the PATCH answered mergeStatus queued and the re-read of the same landing still saw the pull request active; it was completed within 1 s to 5 s, so one bounded poll or the rerun of S-0283#1 is needed. (4) lastMergeSourceCommit was present in the answer of the open for pull requests 530, 531 and 532 (3 of 3). (5) connectionData answered 400 for api-version 7.1 (\"The requested version 7.1 of the resource is under preview\") and 200 for 7.1-preview.1: the preview version is the one to take. Cleanup: counterparts AB#3961 (F-0001), AB#3962, AB#3963, AB#3964 set to Removed (200 each); pull requests 530 and 532 completed and merged into main of tech-base, 531 abandoned; none open; the remote branches wi/S-0001, S-0002, S-0003 remain. Caveat for the coordinator: the failure of land under pull-request when main of the clone is ahead of its remote is a finding to file."
+noted = 2026-12-12 06:05:31+00:00

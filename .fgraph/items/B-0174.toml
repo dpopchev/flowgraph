@@ -19,10 +19,12 @@ seen_on = "0.56.0"
 
 [[tasks]]
 id = "T-1662"
-state = "started"
+state = "completed"
 title = "Name the refusal of complete in the warning of fgraph start -> the warning says what complete will do"
 description = "It changes src/flowgraph/development/task_started.py (the WARNING text), tests/functional/test_start_warns_passing_check.py (its WARNING constant to the new text and the new test: \"unless it is a guard\" absent, \"refuses it when its commit changes no file under development.test_paths\" present) and docs/reference.md (the two quotes of the warning, near lines 819 and 2788). From the draft of haiku-b0174 at 4dde84ca5: the check exits 4 on main; 9634 passed under the sample."
 check = "uv run pytest -q tests/functional/test_start_warns_passing_check.py::TestAStartOfATaskWhoseCheckPasses::test_the_warning_names_the_refusal_of_complete"
 expected_output = "fgraph start of a Task whose check exits 0 before any work prints on stderr, exit 0 and stdout unchanged: \"fgraph: warning: T-0001 starts with its check already passing: CHECK exits 0 before any work, so fgraph complete refuses it when its commit changes no file under development.test_paths; if the check is meant to pass on its first run, remove T-0001 and add it again with fgraph add task --guard\""
 created = 2026-12-12 06:19:11+00:00
 started = 2026-12-12 06:19:29+00:00
+completed = 2026-12-12 06:22:16+00:00
+commit = "09cd7d2e1ddeb066c2ca7ddc1311f85730feffc7"

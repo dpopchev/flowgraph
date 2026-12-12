@@ -66,13 +66,15 @@ commit = "43458f055dcedef8ae70856603e29f17d9453310"
 
 [[tasks]]
 id = "T-1673"
-state = "started"
+state = "completed"
 title = "Restore the cut sentence of the docstring of requested in src/flowgraph/command/land_pull.py -> it names the command that opens the branch without a tracker"
 description = "It changes src/flowgraph/command/land_pull.py alone, the paragraph of requested rewrapped; the sentence is that of git show 3838a267f^:src/flowgraph/command/land_pull.py. From the draft of haiku-u0121: the check exits 1 on main, 0 on the sample (land_pull.py 223 lines)."
 check = "bash -c 'tr -s \" \\n\" \" \" < src/flowgraph/command/land_pull.py | grep -q \"Without a tracker, the command that opens it is named, as delivery.requested does\" && test \"$(wc -l < src/flowgraph/command/land_pull.py)\" -le 235 && uv run pytest -q tests/command/test_land.py tests/command/test_land_tag.py tests/development/land/test_land_install.py tests/development/approval/test_approval_pull_request.py tests/functional/test_land_*.py'"
 expected_output = "the docstring of requested in src/flowgraph/command/land_pull.py holds \"Without a tracker, the command that opens it is named, as delivery.requested does\" again, and land_pull.py holds 235 lines or fewer"
 created = 2026-12-12 06:54:56+00:00
 started = 2026-12-12 08:05:47+00:00
+completed = 2026-12-12 08:07:31+00:00
+commit = "075d18a9ed58f271a476952957456aa30ab3307f"
 
 [[tasks]]
 id = "T-1674"

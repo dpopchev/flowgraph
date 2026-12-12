@@ -83,3 +83,17 @@ about = [
     "pull-request",
     "catch-up",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The catch-up merges the remote main into main (git merge --no-edit FETCH_HEAD, a fast-forward when it can be one), keeping the record commits main holds that its remote lacks; a conflict runs git merge --abort and raises the GitError naming the command, main as it was. Why: B-0173 showed a pull-request landing refused by a raw fast-forward error whenever fgraph had written record commits on main after its last push, a rule nobody had written (B-0173#1). The meaning of catch-up is amended to say so. Not taken: refusing before the open, pushing main before it. Ruled at the landing of B-0173 at 8b6d34577 by the coordinator on 2026-12-12 under F-0052#3."
+noted = 2026-12-12 08:29:11+00:00
+mark = "standing"
+about = [
+    "catch-up",
+    "landing",
+    "pull-request",
+]
+governs = [
+    "src/flowgraph/development/pull_git.py",
+]

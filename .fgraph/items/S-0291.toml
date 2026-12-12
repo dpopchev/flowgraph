@@ -1,5 +1,5 @@
 id = "S-0291"
-state = "started"
+state = "completed"
 title = "Raise the tracker commands that take the team's area and iteration from plan and push alone to drift, pull and the moves too"
 description = "From the draft of sonnet-s0290 on 2026-12-12: drift and pull (src/flowgraph/tracker/said.py, src/flowgraph/command/tracker_pull.py) read under place_of(...).area, and followed and src/flowgraph/command/land_pull.py call tracker_access, which calls place_of; with the team set and tracker.area unset they would still refuse, since S-0290#2 names plan and push alone."
 about = [
@@ -11,7 +11,9 @@ about = [
 complexity = "medium"
 created = 2026-12-11 22:45:44+00:00
 started = 2026-12-12 00:25:39+00:00
+completed = 2026-12-12 00:35:43+00:00
 agent = "sonnet-s0291"
+commit = "ca4896462"
 depends_on = [
     "S-0290",
 ]

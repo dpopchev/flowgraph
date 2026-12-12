@@ -15,3 +15,13 @@ observed = "On fgraph 0.55.0 against tech-base of DPS-Productlines / platform-en
 expected = "One fgraph land under approver agent opens, approves, completes and lands the work item at the merge commit: after the completion it re-reads the pull request for a bounded time (seconds) until it is merged, and only past that bound says it waits."
 steps = "git init -q r && cd r && fgraph init && fgraph config set for the tracker keys of an Azure DevOps project whose repository is the remote, development.enabled true, development.merge pull-request, development.approver agent, delivery.push true && git push origin main && fgraph add feature 'F' --criterion c && fgraph add story 'S' --parent F-0001 --given g --when w --then t --complexity low && fgraph add task 'Add a -> a.txt' --parent S-0001 --output a.txt --check 'test -f a.txt' --description 'It changes a.txt.' && fgraph tracker push && fgraph start F-0001 && (in the worktree) fgraph start T-0001, add a.txt, fgraph commit and fgraph complete && fgraph land S-0001   # prints \"its completion is not yet merged\" and exits 0. Needs a real repository and token: a test with a fake whose completion stays active for its first re-read shows it."
 seen_on = "0.55.0"
+
+[[knowledge]]
+kind = "decision"
+text = "After a completion of the pull request under approver agent, fgraph land re-reads the pull request each second until it is merged, bounded by 10 s of the injected clock and by 10 reads, then lands at the merge commit; past the bound it says the completion is not yet merged and waits, as before. Why: Azure DevOps answers the completion with mergeStatus queued and merges 1 to 5 s later (Q-0017#2), so without the re-reads every agent landing needs a rerun; the bound and the interval are constants of the landing, since a host's queue is not a setting of a repository; the read count is kept beside the clock so a fake clock that never moves cannot hang a test (drafter haiku-b0172 saw the suite stall with the clock alone). Not taken: a configuration key for the bound, a clock-only bound. Decided by the coordinator on 2026-12-12 under F-0052#3."
+noted = 2026-12-12 06:24:34+00:00
+about = [
+    "landing",
+    "pull-request",
+    "tracker",
+]

@@ -19,12 +19,15 @@ then = "the description of the item holds each list item on a line of its own st
 
 [[tasks]]
 id = "T-1650"
-state = "backlog"
+state = "completed"
 title = "Add the list items, the paragraph breaks and the links to the plain text a pull takes -> each list item a line starting \"- \", each link as \"text (url)\""
 description = "It changes src/flowgraph/tracker/plain_text.py (new: taken_text), src/flowgraph/tracker/pull.py (taken_text and its regexes moved out, imported), src/flowgraph/tracker/drift.py (plain() through taken_text, its own tag regex dropped), src/flowgraph/tracker/new_lines.py (the import), tests/tracker/test_plain_text.py (new, one assert each), tests/tracker/test_pull.py (the taken_text import and test_an_html_description_is_taken_with_its_lines dropped, its case moved), tests/tracker/test_drift.py (a list is no drift) and docs/reference.md (the two lines on a description taken and compared as plain text). From the draft of haiku-s0293 at 12a444415: the check exited 4 on main; full suite under the sample 9623 passed. Waits on B-0169, which changes src/flowgraph/tracker/drift.py."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_plain_text.py"
 expected_output = "src/flowgraph/tracker/plain_text.py holds taken_text, moved from src/flowgraph/tracker/pull.py: a ul or ol of two li gives \"- one\\n- two\"; div and br give line ends as today; a p after a line gets a blank line before it; a link with href gives \"text (url)\"; an entity is unescaped; a text with no tag is unchanged; drift compares a list in the tracker and the same list in the record as no drift"
 created = 2026-12-12 00:13:15+00:00
+started = 2026-12-12 00:19:00+00:00
+completed = 2026-12-12 00:22:46+00:00
+commit = "3f843ab95bab85975ae81902ccd712eb66170760"
 
 [[knowledge]]
 kind = "decision"

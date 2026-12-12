@@ -5,8 +5,6 @@ Pure: the drifts found, the rows of the record and what the tracker holds now ar
 pull comes back as data and as text; nothing is read or written here.
 """
 
-import html
-import re
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import tzinfo
@@ -15,6 +13,7 @@ from typing import assert_never
 from flowgraph.record.config_file import Resolution
 from flowgraph.record.listing import Bucket
 from flowgraph.tracker.drift import IN_STEP, Drift, DriftRow, New, drift_text
+from flowgraph.tracker.plain_text import taken_text
 from flowgraph.tracker.port import Seen
 
 # The fields of a counterpart a pull resolves, in the order they are said.
@@ -22,10 +21,6 @@ TEXT_FIELDS = ("title", "description")
 
 # The buckets whose items keep their text: a drift of one is asked whatever the resolution.
 _CLOSED = frozenset({Bucket.COMPLETED.value, Bucket.REMOVED.value})
-
-# The tags that end a line of a description, as Azure DevOps writes it.
-_BREAKS = re.compile(r"<br\s*/?>|</p\s*>|</div\s*>", re.IGNORECASE)
-_TAGS = re.compile(r"<[^>]*>")
 
 
 @dataclass(frozen=True)
@@ -63,13 +58,6 @@ class Pulled:
     taken: tuple[Taken, ...]
     put_back: tuple[PutBack, ...]
     asked: tuple[Drift, ...]
-
-
-def taken_text(description: str) -> str:
-    """The plain text of a description of the tracker: br, /p and /div end a line, every other
-    tag is stripped, the entities are unescaped, each line stripped, blank ends cut."""
-    text = html.unescape(_TAGS.sub("", _BREAKS.sub("\n", description)))
-    return "\n".join(line.strip() for line in text.splitlines()).strip("\n")
 
 
 def pulled(

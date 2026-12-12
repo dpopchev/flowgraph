@@ -1,5 +1,5 @@
 id = "S-0287"
-state = "started"
+state = "completed"
 title = "Raise the items created in the tracker that fgraph lists with a ready fgraph add line from none to every one under the configured area, each with its external name"
 description = "Amended from the decision of Q-0013 (Q-0013#2) on 2026-12-11. Its Tasks, from the comparison of lane sonnet-q0013: fgraph add (and the add tools of fgraph mcp) takes --external-name first, then the Azure DevOps adapter reads the description; the kind of the item is the one whose type and tags the mapping gives, read backwards (see the open finding)."
 parent = "F-0052"
@@ -12,7 +12,9 @@ about = [
 complexity = "medium"
 created = 2026-12-11 11:32:03+00:00
 started = 2026-12-11 23:41:51+00:00
+completed = 2026-12-12 00:01:02+00:00
 agent = "sonnet-s0287"
+commit = "a8608e15c"
 depends_on = [
     "Q-0013",
     "S-0284",

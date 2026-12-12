@@ -1,5 +1,5 @@
 id = "F-0052"
-state = "started"
+state = "completed"
 title = "Raise the changes made in the tracker that reach the record from a merged pull request alone to edits of text, removals, blocks and new items"
 description = "The two-way sync of a record with Azure DevOps, in place of the one-way part of F-0051#1: a change made in the tracker comes back where it leaves a valid item in the record. Each kind of drift takes the resolution the configuration names for it: keep the value of the record, take that of the tracker, or ask; under ask, fgraph tracker push leaves that field alone until it is answered. It waits for S-0280 (the external names) and S-0281 (the moves that push) of F-0051. A Spike of this Feature decides how an item created in the tracker enters the Backlog, since a Story needs its Given, When and Then, before the Story of criterion 4 is stated in full.\n\nLeft out: a start or a completion made in the tracker (a completion holds its commit and a start its branch and Tasks, which the tracker cannot give), Tasks, comments and attachments, a tracker other than Azure DevOps.\n\nFrom the audit of 2026-12-11 (subagent sonnet-adosync): board 1 was two-way, whole at c43daacd of ~/.claude (skills/board/scripts/boardlib/sync.py: reconcile, then push), with a saved answer per kind of drift (local, backend or ask) and a snapshot of the tracker made by hand; a state drift was decided there, never applied as a move."
 about = [
@@ -11,6 +11,8 @@ about = [
 ]
 created = 2026-12-11 11:31:29+00:00
 started = 2026-12-11 21:05:08+00:00
+completed = 2026-12-12 00:01:02+00:00
+commit = "a8608e15c"
 criteria = [
     "The developer sees every difference made in the tracker since the last push -- a title, a description, a state, a new item -- before anything is taken.",
     "An edit of a title or a description made in the tracker reaches the item of the record, or is put back, by the resolution the configuration names for it.",

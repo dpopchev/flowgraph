@@ -62,7 +62,18 @@ def test_the_create_sets_the_title_the_area_the_iteration_and_the_tags() -> None
         PatchOp("add", "/fields/System.Title", "A story"),
         PatchOp("add", "/fields/System.AreaPath", "Proj"),
         PatchOp("add", "/fields/System.IterationPath", "Proj\\Sprint 1"),
+        PatchOp("add", "/fields/System.Description", ""),
         PatchOp("add", "/fields/System.Tags", "story"),
+    )
+
+
+def test_the_create_sends_the_description_of_the_counterpart() -> None:
+    described = Counterpart(
+        "A story", "Issue", "Doing", None, "Proj", "Proj\\Sprint 1", None, "a < b\nc"
+    )
+    assert (
+        PatchOp("add", "/fields/System.Description", "a &lt; b<br>c")
+        in create_request(ACCESS, described).body
     )
 
 

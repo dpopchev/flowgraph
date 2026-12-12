@@ -59,8 +59,8 @@ __all__ = [
 @dataclass(frozen=True)
 class Counterpart:
     """What the counterpart of an item is created with: its title, the mapped type, state and
-    tags, the area and the iteration of the record, and the name of its parent, none for a
-    Feature or a work item under no Feature."""
+    tags, the area and the iteration of the record, the name of its parent, none for a
+    Feature or a work item under no Feature, and its description as plain text, empty when none."""
 
     title: str
     type: str
@@ -69,6 +69,7 @@ class Counterpart:
     area: str
     iteration: str
     parent: ExternalName | None
+    description: str = ""
 
 
 @dataclass(frozen=True)

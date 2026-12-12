@@ -3,19 +3,17 @@
 Pure but for the injected send; no message built here holds the token.
 """
 
-import html
-
-from flowgraph.tracker.azure import API, AzureRequest, PatchOp, Send, items, number, read
+from flowgraph.tracker.azure import (
+    API,
+    AzureRequest,
+    PatchOp,
+    Send,
+    description_html,
+    items,
+    number,
+    read,
+)
 from flowgraph.tracker.port import Text, TrackerAccess, WriteText
-
-
-def description_html(description: str) -> str:
-    """The description as Azure DevOps holds it: HTML-escaped, each new line a br.
-
-    >>> description_html("a < b\\nc")
-    'a &lt; b<br>c'
-    """
-    return html.escape(description, quote=False).replace("\n", "<br>")
 
 
 def text_request(access: TrackerAccess, text: Text) -> AzureRequest:

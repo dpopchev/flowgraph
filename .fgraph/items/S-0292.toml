@@ -1,5 +1,5 @@
 id = "S-0292"
-state = "started"
+state = "completed"
 title = "Raise the iteration tracker.team gives from the current one alone to the team's default iteration when it has no current one"
 description = "From the criterion run of S-0290 on 2026-12-12: the developer's team validator-tech-enablement_team has no iteration at all, so the current iteration S-0290#2 reads never exists for it, and the developer's runs set the iteration to platform-engineering\\validator-tech-enablement by hand. The team settings (GET {team}/_apis/work/teamsettings) hold defaultIteration and backlogIteration, the ones Azure DevOps uses for an item created on the team's board. Whether the default iteration should come before the current one is left open for the developer: the criterion of S-0290 says current."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-11 23:23:37+00:00
 started = 2026-12-11 23:55:01+00:00
+completed = 2026-12-12 00:03:06+00:00
 agent = "haiku-s0292"
+commit = "492355b1c"
 depends_on = [
     "B-0168",
 ]

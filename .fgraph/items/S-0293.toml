@@ -23,3 +23,12 @@ description = "It changes src/flowgraph/tracker/plain_text.py (new: taken_text),
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_plain_text.py"
 expected_output = "src/flowgraph/tracker/plain_text.py holds taken_text, moved from src/flowgraph/tracker/pull.py: a ul or ol of two li gives \"- one\\n- two\"; div and br give line ends as today; a p after a line gets a blank line before it; a link with href gives \"text (url)\"; an entity is unescaped; a text with no tag is unchanged; drift compares a list in the tracker and the same list in the record as no drift"
 created = 2026-12-12 00:13:15+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "S-0293 is one Task from the draft of haiku-s0293: taken_text moves to src/flowgraph/tracker/plain_text.py; a p gets one blank line before it; an ol item takes \"- \" as a ul item does; a link with no href reads as its text; the add line of a new item and the drift compare take the same text. Why: one text for a description everywhere, else every pull after a take would list a list description again as a drift (plain of the HTML list differs from plain of the taken text, measured by the drafter). Not taken: numbered ol items; a line end without a blank before p. S-0293 starts after B-0169, which changes src/flowgraph/tracker/drift.py. Decided by the coordinator on 2026-12-12 under F-0052#3."
+noted = 2026-12-12 00:13:16+00:00
+about = [
+    "tracker",
+    "drift",
+]

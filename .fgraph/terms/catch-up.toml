@@ -1,5 +1,5 @@
 name = "catch-up"
-meaning = "The fetch of main from the remote it tracks and its fast-forward to that remote."
+meaning = "The fetch of main from the remote it tracks and the merge of that remote main into main, a fast-forward when it can be one."
 added = 2026-12-11 21:22:36.974531+00:00
 part_of = [
     "landing",

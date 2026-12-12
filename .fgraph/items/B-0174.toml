@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "Q-0017"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0174 on main at 6db67e434 (fgraph installed from that landing), the Bug's steps in a throwaway repository: fgraph start T-0001 exited 0 and warned \"T-0001 starts with its check already passing: test ! -f tests/new.txt || test -f b.txt exits 0 before any work, so fgraph complete refuses it when its commit changes no file under development.test_paths; if the check is meant to pass on its first run, remove T-0001 and add it again with fgraph add task --guard\", with no \"unless it is a guard\"; fgraph complete T-0001 --commit 9d9e3c0 (b.txt and tests/new.txt) printed \"completed T-0001 of U-0001\", exit 0, which the warning no longer contradicts."
+on = 2026-12-12 06:25:23+00:00
+
 [criterion]
 observed = "On fgraph 0.56.0: fgraph start T-0001 of a Task whose check passes before any work warns \"... so fgraph complete refuses it unless it is a guard, when its commit changes no file under development.test_paths; if it is one, remove T-0001 and add it again with fgraph add task --guard\"; then fgraph complete accepts it when its commit changes a file under development.test_paths (exit 0), which the warning's order of words reads as a refusal, and \"unless it is a guard\" is dead text, since a guard gets no warning."
 expected = "The warning of fgraph start says what fgraph complete will do: it warns of a refusal only where complete refuses, and otherwise says the check passes already with no red to prove."

@@ -75,3 +75,16 @@ about = [
     "team",
     "iteration",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled by Q-0018 on 2026-12-12: default-iteration is not a term, since iteration covers it; the meaning of iteration now names the team as its other source."
+noted = 2026-12-12 00:31:53+00:00
+about = [
+    "tracker",
+    "team",
+    "iteration",
+]
+supersedes = [
+    "S-0292#2",
+]

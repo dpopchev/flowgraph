@@ -21,10 +21,11 @@ then = "the tests pass as before, and no module under tests imports a name from 
 
 [[tasks]]
 id = "T-1658"
-state = "backlog"
+state = "started"
 title = "Move the shared names of the start, status and parser tests into helper modules -> no module under tests imports from another test module"
 description = "A guard: its commit changes tests alone. It changes tests/command/start_setup.py (new), tests/command/test_feature_start.py, tests/command/test_feature_start_first.py, tests/status/start_now_rows.py (new), tests/status/test_start_now.py, tests/status/test_start_now_first.py, tests/status/show_done_store.py (new), tests/status/test_show_done.py, tests/status/test_show_done_json.py, tests/parser/seed_run.py, tests/parser/test_seed_landed.py and tests/parser/test_seed_finding.py. Its grep covers the whole tests tree, so it holds only once U-0118 has removed the six imports under tests/functional; U-0119 waits on U-0118. From the draft of haiku-u0119 at 25065e3c5: 1326 passed under the sample, as on main."
 check = "bash -c '! grep -rnE \"(from|import) (tests\\.[a-z_.]*\\.|\\.)test_\" tests && uv run pytest -q -p no:cacheprovider tests/command tests/status tests/parser'"
 guard = true
 expected_output = "tests/command/start_setup.py, tests/status/start_now_rows.py and tests/status/show_done_store.py hold the names moved out of their test modules, tests/parser/seed_run.py gains ran and seeded_in; the four importing modules and the modules the names left import them from the helpers; no module under tests imports from another test module; tests/command, tests/status and tests/parser pass as before"
 created = 2026-12-12 00:46:49+00:00
+started = 2026-12-12 00:51:05+00:00

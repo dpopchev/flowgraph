@@ -22,8 +22,9 @@ from flowgraph.tracker.drift import IN_STEP, Drift, DriftRow, drift_text, drifts
 from flowgraph.tracker.last import LAST, merged, read_last, read_last_text, restore_last, write_last
 from flowgraph.tracker.new_lines import new_text, removed_names
 from flowgraph.tracker.port import OpenTracker, TokenRefusedError, TrackerError
-from flowgraph.tracker.push import PushRow, place_of, token_refused, tracker_access
+from flowgraph.tracker.push import PushRow, access_of, token_refused
 from flowgraph.tracker.step import steps_of
+from flowgraph.tracker.team import area_under
 from flowgraph.tracker.token import read_token
 
 # The commands that move a work item or a Feature, after which its counterpart is stepped.
@@ -122,17 +123,19 @@ def drift_said(
 ) -> Said:
     """Say what was changed in the tracker since the record last wrote it, one line per drift.
 
-    Reads the counterparts under tracker.area through the tracker open_tracker opens and
+    Reads the counterparts under tracker.area, else the area of tracker.team (read once),
+    through the tracker open_tracker opens and
     compares them with the items that name them and with what the push last kept. It writes
     nothing and takes no lock. Off main it raises NotOnMainError, as the push does. Raises
-    ConfigError naming the key a read needs unset, TokenMissingError for a token file missing,
+    ConfigError naming tracker.area (and the team) when neither gives one, or another key
+    unset, TokenMissingError for a token file missing,
     TokenRefusedError when the tracker refuses the token, or TrackerError when it refuses or fails.
     """
     check_on_main("fgraph tracker drift", "runs", record, open_git)
     kept = read_last(record)
-    access = tracker_access(config.tracker, read_token)
+    port = open_tracker(access_of(config.tracker, read_token))
     try:
-        seen = open_tracker(access).read_all(place_of(config.tracker).area)
+        seen = port.read_all(area_under(config.tracker, port.read_team))
     except TokenRefusedError as refused:
         raise token_refused(refused, config.tracker) from refused
     found = drifts_of(drift_rows(store), kept, seen, config.tracker)
@@ -187,7 +190,7 @@ def followed(
     try:
         steps = steps_of(before.rows, after, tracker)
         if steps:
-            port = open_tracker(tracker_access(tracker, read_token))
+            port = open_tracker(access_of(tracker, read_token))
             for step in steps:
                 port.step(step)
                 left.remove(ids[step.name])

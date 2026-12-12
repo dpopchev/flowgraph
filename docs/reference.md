@@ -2160,7 +2160,10 @@ The iteration is the team's current one; a team with none takes the
 else the `backlogIteration.path` of them, and the settings are read only then.
 With both keys set, or with no team, nothing is read. A team that gives no area
 or no iteration for a key left unset refuses the push, exit 2, naming the key
-and the team. `tracker.team` is a free text,
+and the team. `fgraph tracker drift` and `fgraph tracker pull` read the
+counterparts under `tracker.area`, else the team's area (the team read once, and
+only when the area is unset), and refuse, exit 2, naming `tracker.area` and the team
+when neither gives one; they need no iteration. `tracker.team` is a free text,
 none when unset; an agent may set it, as `tracker.tag-new`.
 
 `tracker.organization` and `tracker.project` name the organization of Azure
@@ -2245,7 +2248,9 @@ bucket of the item, a blocked item as the tag `tracker.tag-blocked` (by default
 in step too. The tracker is never allowed to undo the move: when it is not
 reached, or the token or the mapping is refused, the move stands, the command
 exits 0 and one line on the error output names the items left behind, and the
-next `fgraph tracker push` brings them in step:
+next `fgraph tracker push` brings them in step. A move needs `tracker.organization`,
+`tracker.project` and the token file alone, never `tracker.area`, `tracker.iteration` or
+`tracker.team`, and reads no team:
 
 ```sh
 fgraph start S-0002
@@ -2289,8 +2294,8 @@ refused or the tracker is not reached.
 
 It refuses as the plan refuses, before any call to the tracker: a kind with no
 type or a bucket with no state exits 2 naming its key, and nothing is sent;
-then so does the first of `tracker.organization`, `tracker.project`,
-`tracker.area` and `tracker.iteration` left unset, with no line printed; then
+then so does the first of `tracker.organization` and `tracker.project` left
+unset, and an area neither `tracker.area` nor the team gives, with no line printed; then
 `tracker.token-file` unset, or naming a file missing or empty, exits 2 naming
 the key and the path. A token the tracker refuses exits 2 naming the key and
 the path too; no item file changes and no commit is made. It takes the lock of the record; the plan does not.
@@ -2298,7 +2303,8 @@ the path too; no item file changes and no commit is made. It takes the lock of t
 `fgraph tracker pull` resolves each title and description edited in the
 tracker, the drifts `fgraph tracker drift` lists of those two fields, by
 `tracker.resolution-text`: `ask` by default, `tracker` or `record`. It reads
-the counterparts before any write, then prints one tab-separated line per item
+the counterparts before any write, under `tracker.area` or else the area of
+`tracker.team`, and refuses as the drift does when neither gives one, then prints one tab-separated line per item
 taken or put back -- the id, the external name, `taken` or `put back`, and the
 fields -- then the line of `fgraph tracker drift` of each drift asked, or
 `the record and the tracker are in step` with none:
@@ -3410,7 +3416,8 @@ fgraph land S-0001
 
 With the tracker named (`[tracker] name = "azure-devops"`) and the work item
 pushed to it, the first run opens the pull request in the repository of Azure
-DevOps the remote of `main` is (its url read from git), from the branch to
+DevOps the remote of `main` is (its url read from git), needing `tracker.organization`,
+`tracker.project` and the token file alone, from the branch to
 `main`, titled with the id and the title of the work item and linked to its
 counterpart. It is never set to complete itself, nor to move the counterpart
 at its merge, since fgraph moves it. The counterpart, the token and the

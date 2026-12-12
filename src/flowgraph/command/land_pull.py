@@ -35,7 +35,7 @@ from flowgraph.tracker.port import (
     Repository,
     TokenRefusedError,
 )
-from flowgraph.tracker.push import token_refused, tracker_access
+from flowgraph.tracker.push import access_of, token_refused
 from flowgraph.tracker.repository import repository_of
 from flowgraph.tracker.token import read_token
 from flowgraph.work_item import WorkItemId, work_item_id_text
@@ -96,7 +96,7 @@ def tracked(
     text = work_item_id_text(item_id)
     item = (landing.store.load_written or landing.store.load_work_item)(item_id)
     linked = _linked(text, item.external_name)
-    port = open_tracker(tracker_access(tracker, read_token))
+    port = open_tracker(access_of(tracker, read_token))
     repository = repository_of(landing.work_tree.landing.remote_url(MAIN))
     approves = config.development.approver is Approver.AGENT
     return Tracked(tracker, port, repository, f"{text} {item.title}", linked, approves)

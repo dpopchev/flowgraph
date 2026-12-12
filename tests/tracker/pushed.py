@@ -89,6 +89,8 @@ class FakeTracker:
     """The defaults the team read gives; a team giving none unless a test gives some."""
     read: list[str] = field(default_factory=list)
     """Each team the team read is asked for, in order."""
+    areas: list[str] = field(default_factory=list)
+    """Each area the counterparts are read under, in order."""
     failure: TrackerError | None = None
     """The error the team read raises instead of giving the defaults, when set."""
 
@@ -124,6 +126,7 @@ class FakeTracker:
         """The counterparts seen; the read is recorded as "read", and may be refused."""
         self._raise("read")
         self.calls.append("read")
+        self.areas.append(area)
         return self.seen
 
     def _raise(self, call: str) -> None:

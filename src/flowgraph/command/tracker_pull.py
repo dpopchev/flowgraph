@@ -43,8 +43,9 @@ from flowgraph.tracker.new_lines import new_text, removed_names
 from flowgraph.tracker.port import OpenTracker, Seen, TokenRefusedError
 from flowgraph.tracker.pull import Pulled, Taken, pull_text, pulled
 from flowgraph.tracker.pull_moves import Blocking, moves_last, moves_lines, moves_of, with_moves
-from flowgraph.tracker.push import place_of, token_refused, tracker_access
+from flowgraph.tracker.push import access_of, token_refused
 from flowgraph.tracker.said import drift_rows, drift_said, push_said
+from flowgraph.tracker.team import area_under
 from flowgraph.tracker.token import read_token
 from flowgraph.work_item import Amendment
 
@@ -165,14 +166,15 @@ def pull_said(
     Under every resolution a counterpart moved to the removed state removes its item on main,
     and the blocked tag blocks or unblocks a started work item where its Tasks are written; any
     other state or tag drift is put back under record and asked otherwise (pull_moves).
-    Off main it raises NotOnMainError; an unset key, a refused token and a TrackerError
-    of the read are raised before any write.
+    The counterparts are read under tracker.area, else the area of tracker.team, read once.
+    Off main it raises NotOnMainError; an unset key (tracker.area when neither it nor the team
+    gives one), a refused token and a TrackerError of the read are raised before any write.
     """
     check_on_main("fgraph tracker pull", "runs", record, open_git)
     kept = read_last(record)
-    port = open_tracker(tracker_access(config.tracker, read_token))
+    port = open_tracker(access_of(config.tracker, read_token))
     try:
-        seen = port.read_all(place_of(config.tracker).area)
+        seen = port.read_all(area_under(config.tracker, port.read_team))
     except TokenRefusedError as refused:
         raise token_refused(refused, config.tracker) from refused
     rows = drift_rows(store)

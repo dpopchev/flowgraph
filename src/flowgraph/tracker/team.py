@@ -6,6 +6,7 @@ a key is unset, so a record with both keys set, or with no team, makes no call.
 
 from dataclasses import dataclass, replace
 
+from flowgraph.record.config import ConfigError
 from flowgraph.record.config_key import TRACKER_AREA, TRACKER_ITERATION
 from flowgraph.record.tracker import Tracker
 from flowgraph.tracker.port_team import ReadTeam, TeamDefaults
@@ -54,6 +55,23 @@ def resolved(tracker: Tracker, read_team: ReadTeam) -> Resolved:
         _source(tracker.area, TRACKER_AREA, given.area, team),
         _source(tracker.iteration, TRACKER_ITERATION, given.iteration, team),
     )
+
+
+def area_under(tracker: Tracker, read_team: ReadTeam) -> str:
+    """The area the counterparts are read under: tracker.area, else the area of the team.
+
+    The team is read once, and only when the area is unset and tracker.team is set. Raises
+    ConfigError naming tracker.area, and the team when set, when neither gives one, and what
+    read_team raises.
+    """
+    if tracker.area is not None:
+        return tracker.area
+    team = tracker.team
+    given = read_team(team).area if team is not None else None
+    if given is None:
+        how = "" if team is None else f", or give the team {team} one"
+        raise ConfigError(f"the read needs {TRACKER_AREA}: set it with fgraph config set{how}")
+    return given
 
 
 def source_lines(done: Resolved) -> str:

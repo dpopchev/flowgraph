@@ -36,12 +36,13 @@ commit = "7614259abc568de83e4430de74868ee8ae110977"
 
 [[tasks]]
 id = "T-1652"
-state = "backlog"
+state = "started"
 title = "Read the area of the team in fgraph tracker pull -> pull reads under tracker.team's area when tracker.area is unset"
 description = "It changes src/flowgraph/command/tracker_pull.py (pull_said through access_of and area_under), tests/tracker/test_team_commands.py (the pull test) and docs/reference.md (the pull paragraph, where it says pull needs tracker.area). From the draft of sonnet-s0291: the check exits 4 on main."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_team_commands.py::test_pull_reads_the_counterparts_under_the_area_of_the_team"
 expected_output = "fgraph tracker pull with tracker.team set and area and iteration unset reads under the team's area once, takes no iteration, and refuses as drift does when no area results; its output is unchanged"
 created = 2026-12-12 00:25:35+00:00
+started = 2026-12-12 00:27:08+00:00
 
 [[tasks]]
 id = "T-1653"

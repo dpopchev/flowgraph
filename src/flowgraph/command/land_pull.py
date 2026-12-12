@@ -178,7 +178,8 @@ def requested(
 
     In the tracker, the pull request is opened once published; under approver agent it is then
     approved, completed and read again by settled. One already open is neither published nor
-    opened again. Raises GitError as _published, TrackerError as called.
+    opened again. Without a tracker, the command that opens it is named, as delivery.requested
+    does. Raises GitError as _published, TrackerError as called.
     """
     if tracked is None:
         return delivery.requested(text, branch, landing.work_tree), None

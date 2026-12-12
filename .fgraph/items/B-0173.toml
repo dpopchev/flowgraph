@@ -1,5 +1,5 @@
 id = "B-0173"
-state = "started"
+state = "completed"
 title = "Cut the pull-request landings refused with a raw git fast-forward error when main holds record commits its remote lacks from every one to none"
 about = [
     "landing",
@@ -8,7 +8,9 @@ about = [
 complexity = "medium"
 created = 2026-12-12 06:08:06+00:00
 started = 2026-12-12 08:15:33+00:00
+completed = 2026-12-12 08:28:34+00:00
 agent = "sonnet-b0173"
+commit = "8b6d34577"
 depends_on = [
     "B-0172",
     "U-0121",

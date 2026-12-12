@@ -25,6 +25,15 @@ check = "uv run pytest -q tests/tracker/test_azure_step.py::test_a_counterpart_i
 expected_output = "with Step.accepted set and the counterpart held in a state outside it, stepped_by sends the GET alone and returns that state; in an accepted state, or with accepted empty, it PATCHes what differs and returns None"
 created = 2026-12-12 06:33:11+00:00
 
+[[tasks]]
+id = "T-1666"
+state = "backlog"
+title = "Leave a counterpart changed in the tracker as it is in the push -> the push names it and writes nothing"
+description = "It changes src/flowgraph/tracker/step.py (steps_of takes last and fills accepted), src/flowgraph/tracker/__init__.py (Left, Pushed.left, push_written takes kept; its docstring), src/flowgraph/tracker/said.py (push_said passes kept, the warning names each left one), tests/tracker/test_push_drifted.py (new: a Guarding subclass of FakeTracker honours accepted; the test named by the check and test_a_push_still_steps_a_counterpart_in_the_state_last_written), tests/tracker/test_move_step.py, tests/tracker/test_move_steps.py and tests/tracker/test_push_step.py (their whole Step gains accepted) and docs/reference.md (the push paragraph of a counterpart in step, with the [WARN] line). tests/tracker/pushed.py is not changed. From the draft of sonnet-b0176: the check exits 4 on main; those three tests fail under the sample until updated."
+check = "uv run pytest -q tests/tracker/test_push_drifted.py::test_a_push_leaves_a_counterpart_removed_in_the_tracker_as_it_is"
+expected_output = "a push whose counterpart holds a state that is neither the last-written nor the one its item implies sends no write for it, prints \"[WARN] S-0001 AB#N left as it is: it is Removed in the tracker, the record implies Doing -- fgraph tracker pull resolves it\", exits 0 and keeps its last-written value; a counterpart in the last-written state is still stepped"
+created = 2026-12-12 06:33:13+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "A push and a move step a counterpart only while its tracker state is one they accept: the state the item implies now, the last-written state, and for a move the state the item implied before it; a counterpart in any other state is left as it is, named by one [WARN] line (\"S-0001 AB#3 left as it is: it is Removed in the tracker, the record implies Doing -- fgraph tracker pull resolves it\"), exit 0, its last-written value untouched so fgraph tracker drift lists it. The adapter decides on the GET it already makes (Step.accepted; empty keeps the put-back of fgraph tracker pull writing always). Why: a removal or other state change made in the tracker was undone by the next push or move, while S-0285#4 makes it a drift for pull to resolve; the move's earlier state is accepted since a move does not refresh .fgraph/tracker-last.toml. Not taken: the push alone, which leaves the moves undoing it (option b of drafter sonnet-b0176). Only the state is judged; the blocked tag is not. Three Tasks; T-3 changes src/flowgraph/parser/command.py, so B-0176 starts after B-0172 and B-0175, which share files with it. Decided by the coordinator on 2026-12-12 under F-0052#3."

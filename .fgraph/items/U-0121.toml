@@ -1,0 +1,15 @@
+id = "U-0121"
+state = "backlog"
+title = "Keep src/flowgraph/cli.py and src/flowgraph/command/land_pull.py below the line limit with their docstrings whole"
+description = "Found by lane haiku-b0172 on 2026-12-12: to fit the settle of B-0172 it cut from cli.run \"Status lines are cut to the terminal width, if any\" and \"A command that answers by its exit status, scope, ends with it\", and from land_pull.requested \"Without a tracker, the command that opens it is named, as delivery.requested does\". B-0173 (land_pull.py docstrings) and B-0176 wait for room in these files."
+about = [
+    "landing",
+]
+complexity = "low"
+created = 2026-12-12 06:36:17+00:00
+filed_during = "B-0172"
+
+[criterion]
+given = "main after B-0172, where src/flowgraph/cli.py and src/flowgraph/command/land_pull.py hold exactly 250 lines, the limit of make lines, after two docstring sentences were cut from cli.run and one from land_pull.requested to fit"
+when = "make check, and the landings and commands the two modules serve"
+then = "every behavior and printed line is unchanged, both files hold 235 lines or fewer, and the three cut sentences are back in their docstrings"

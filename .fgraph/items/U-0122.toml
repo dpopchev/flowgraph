@@ -18,9 +18,10 @@ then = "every command prints and sends what it did before, and the description i
 
 [[tasks]]
 id = "T-1668"
-state = "backlog"
+state = "started"
 title = "Move the read of an item's description into one function of src/flowgraph/tracker/description.py -> push_rows and drift_rows both call it, no copy left"
 description = "It changes src/flowgraph/tracker/description.py (new; imports flowgraph.item.id, flowgraph.parent and flowgraph.store.store alone), src/flowgraph/tracker/__init__.py (removes _described, imports described, push_rows calls it) and src/flowgraph/tracker/said.py (removes described(store, row) and the unused import of parse_feature_id, imports described, drift_rows calls it one argument per line as ruff format writes it). A refactoring under green. From the draft of haiku-u0122 at 2340ae833: the check exits 1 on main and 0 on the sample (383 passed, 2 skipped)."
 check = "bash -c '! grep -q \"def _described(\" src/flowgraph/tracker/__init__.py && ! grep -q \"def described(\" src/flowgraph/tracker/said.py && uv run pytest -q tests/tracker tests/test_subpackage_imports.py'"
 expected_output = "src/flowgraph/tracker/description.py defines described(store, node_id, kind), the description of the Feature or work item of the id; src/flowgraph/tracker/__init__.py holds no _described and imports it; src/flowgraph/tracker/said.py holds no described(store, row) and drift_rows calls the new function; every command prints as before"
 created = 2026-12-12 06:54:13+00:00
+started = 2026-12-12 06:54:58+00:00

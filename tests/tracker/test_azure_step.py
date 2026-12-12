@@ -21,9 +21,14 @@ URL = "https://dev.azure.com/org/Proj/_apis/wit/workitems/12?api-version=7.1"
 NAME = ExternalName("AB#12")
 
 
-def step(state: str = "Doing", blocked: bool = False, kind: str | None = "story") -> Step:
+def step(
+    state: str = "Doing",
+    blocked: bool = False,
+    kind: str | None = "story",
+    accepted: tuple[str, ...] = (),
+) -> Step:
     """A step of the counterpart AB#12."""
-    return Step(NAME, state, kind, "blocked", blocked)
+    return Step(NAME, state, kind, "blocked", blocked, accepted)
 
 
 def got(state: str, tags: str | None) -> Answer:
@@ -50,6 +55,18 @@ def run(answers: list[Answer], each: Step) -> FakeSend:
     send = FakeSend(answers)
     stepped_by(send, ACCESS)(each)
     return send
+
+
+def test_a_counterpart_in_a_state_no_step_accepts_is_read_and_left_as_it_is() -> None:
+    send = FakeSend([got("Removed", "story")])
+    left = stepped_by(send, ACCESS)(step(accepted=("Doing", "To Do")))
+    assert (left, [each.method for each in send.sent]) == ("Removed", ["GET"])
+
+
+def test_a_counterpart_in_the_state_last_written_is_stepped() -> None:
+    send = FakeSend([got("To Do", "story"), Answer(200, b"{}")])
+    left = stepped_by(send, ACCESS)(step(accepted=("Doing", "To Do")))
+    assert (left, [each.method for each in send.sent]) == (None, ["GET", "PATCH"])
 
 
 def test_a_counterpart_in_step_is_read_and_never_written() -> None:

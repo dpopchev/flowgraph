@@ -6,6 +6,7 @@ Pure: the rows of the push are given, the steps come back; nothing is sent.
 from collections.abc import Sequence
 
 from flowgraph.record.tracker import Tracker
+from flowgraph.tracker.last import Last
 from flowgraph.tracker.plan import PlanRow, plan_text
 from flowgraph.tracker.port import ExternalName, Step
 from flowgraph.tracker.push import PushRow
@@ -27,14 +28,25 @@ def _changed(before: Sequence[PushRow] | None, after: Sequence[PushRow]) -> list
     ]
 
 
+def _accepted(row: PushRow, last: Last) -> tuple[str, ...]:
+    """The states besides its own a counterpart may hold and still be stepped: the one last
+    written; none when it is not known."""
+    state = last.get(str(row.external_name), {}).get("state")
+    return () if state is None else (state,)
+
+
 def steps_of(
-    before: Sequence[PushRow] | None, after: Sequence[PushRow], tracker: Tracker
+    before: Sequence[PushRow] | None,
+    after: Sequence[PushRow],
+    tracker: Tracker,
+    last: Last | None = None,
 ) -> list[Step]:
     """A Step per item that has an external name and whose bucket or blocked flag changed.
 
     The Features come first, then the rest by id. With no rows before, every named item is
     stepped. Raises ConfigError as the plan does when the record names no tracker, no type for
-    the kind of a changed item or no state for its bucket.
+    the kind of a changed item or no state for its bucket. Each step accepts the state last
+    written of its counterpart, as last gives it.
     """
     changed = sorted(_changed(before, after), key=lambda row: (row.kind != "feature", row.id))
     plan_text((PlanRow(row.id, row.kind, row.bucket) for row in changed), tracker)
@@ -45,6 +57,7 @@ def steps_of(
             tracker.tags.get(row.kind),
             tracker.tag_blocked,
             row.blocked,
+            _accepted(row, last or {}),
         )
         for row in changed
     ]

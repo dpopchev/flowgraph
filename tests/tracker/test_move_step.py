@@ -59,7 +59,9 @@ def test_the_start_of_a_pushed_item_steps_its_counterpart_to_the_mapped_state(
     repo: FakeGit, pushed: FakeTracker
 ) -> None:
     run(["start", "S-0002"], repo, pushed)
-    assert pushed.stepped[-1] == Step(ExternalName("AB#4"), "Doing", "story", "blocked", False)
+    assert pushed.stepped[-1] == Step(
+        ExternalName("AB#4"), "Doing", "story", "blocked", False, ("To Do",)
+    )
 
 
 def test_a_move_the_tracker_does_not_reach_exits_0_with_one_warning(

@@ -22,7 +22,7 @@ from flowgraph.tracker.drift import IN_STEP, Drift, DriftRow, drift_text, drifts
 from flowgraph.tracker.last import LAST, merged, read_last, read_last_text, restore_last, write_last
 from flowgraph.tracker.new_lines import new_text, removed_names
 from flowgraph.tracker.port import OpenTracker, TokenRefusedError, TrackerError
-from flowgraph.tracker.push import PushRow, access_of, token_refused, tracker_access
+from flowgraph.tracker.push import PushRow, access_of, token_refused
 from flowgraph.tracker.step import steps_of
 from flowgraph.tracker.team import area_under
 from flowgraph.tracker.token import read_token
@@ -190,7 +190,7 @@ def followed(
     try:
         steps = steps_of(before.rows, after, tracker)
         if steps:
-            port = open_tracker(tracker_access(tracker, read_token))
+            port = open_tracker(access_of(tracker, read_token))
             for step in steps:
                 port.step(step)
                 left.remove(ids[step.name])

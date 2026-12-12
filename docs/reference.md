@@ -2248,7 +2248,9 @@ bucket of the item, a blocked item as the tag `tracker.tag-blocked` (by default
 in step too. The tracker is never allowed to undo the move: when it is not
 reached, or the token or the mapping is refused, the move stands, the command
 exits 0 and one line on the error output names the items left behind, and the
-next `fgraph tracker push` brings them in step:
+next `fgraph tracker push` brings them in step. A move needs `tracker.organization`,
+`tracker.project` and the token file alone, never `tracker.area`, `tracker.iteration` or
+`tracker.team`, and reads no team:
 
 ```sh
 fgraph start S-0002
@@ -3414,7 +3416,8 @@ fgraph land S-0001
 
 With the tracker named (`[tracker] name = "azure-devops"`) and the work item
 pushed to it, the first run opens the pull request in the repository of Azure
-DevOps the remote of `main` is (its url read from git), from the branch to
+DevOps the remote of `main` is (its url read from git), needing `tracker.organization`,
+`tracker.project` and the token file alone, from the branch to
 `main`, titled with the id and the title of the work item and linked to its
 counterpart. It is never set to complete itself, nor to move the counterpart
 at its merge, since fgraph moves it. The counterpart, the token and the

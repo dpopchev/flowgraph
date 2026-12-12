@@ -100,13 +100,6 @@ def access_of(tracker: Tracker, read_token: ReadToken) -> TrackerAccess:
     return TrackerAccess(tracker.name, organization, project, read_token(path))
 
 
-def tracker_access(tracker: Tracker, read_token: ReadToken) -> TrackerAccess:
-    """What the tracker of the record is opened with, as access_of, once the area and the
-    iteration are set too: raises ConfigError naming the first key unset, as place_of does."""
-    place_of(tracker)
-    return access_of(tracker, read_token)
-
-
 def token_refused(refused: TokenRefusedError, tracker: Tracker) -> TokenRefusedError:
     """The refusal of the token, naming the key and the file it was read from."""
     return TokenRefusedError(

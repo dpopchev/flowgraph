@@ -21,6 +21,11 @@ depends_on = [
 ]
 filed_during = "Q-0017"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0176 on main at 43bf24aaf (fgraph installed from that landing) in a throwaway record against DPS-Productlines / platform-engineering, tracker.team set: after AB#3970 was set to Removed by REST, a second fgraph tracker push printed \"[WARN] S-0001 AB#3970 left as it is: it is Removed in the tracker, the record implies To Do -- fgraph tracker pull resolves it\", exit 0, and 3970 read Removed; after AB#3971 (S-0002 started, Doing) was set to Removed, fgraph block S-0002 printed \"blocked S-0002\" and the same [WARN] line for AB#3971 with \"the record implies Doing\", exit 0, the block stood and 3971 read Removed; fgraph tracker drift listed both state drifts. Both left Removed."
+on = 2026-12-12 06:53:30+00:00
+
 [criterion]
 observed = "On fgraph 0.56.0 (runner sonnet-q0017, 2026-12-12, a clone of tech-base): AB#3961 to AB#3964, set to Removed in Azure DevOps after the Q-0017 runs while their items stayed completed or in progress in the record, read back Doing and Done after the next fgraph tracker push, which stepped them to the record's states."
 expected = "A push leaves a counterpart whose tracker state differs from both the record and the last-written value (a drift, S-0285#4 and S-0286#2) as it is and says so, so fgraph tracker pull can take or put back the removal under its resolution; it steps only counterparts the tracker has not changed since the last write."

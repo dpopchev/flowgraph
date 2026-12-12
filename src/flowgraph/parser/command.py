@@ -51,6 +51,7 @@ from flowgraph.status import status_output, tops_asked, tops_of
 from flowgraph.status.next import start_limit, start_limit_of
 from flowgraph.status.terminal import Width
 from flowgraph.status.top import top_to_start
+from flowgraph.status.watch import Wait
 from flowgraph.store.store import Store
 from flowgraph.tracker.port import OpenTracker
 from flowgraph.tracker.said import before_move, followed
@@ -152,6 +153,7 @@ def command_said(
     run_check: RunGate,
     run_red: RunGate,
     open_tracker: OpenTracker,
+    wait: Wait,
 ) -> Said | None:
     """Run the command the arguments name on the record; None when they name none.
 
@@ -197,7 +199,7 @@ def command_said(
         case "commit":
             return commit_task(args.id, args.message, store, record, open_git)
         case "land":
-            landing = (store, now, record, open_git, config, run_gate, cwd, open_tracker)
+            landing = (store, now, record, open_git, config, run_gate, cwd, open_tracker, wait)
             return followed(before, store, config.tracker, open_tracker, land_said(args, *landing))
         case "release":
             kept = (store, record, open_git, config)

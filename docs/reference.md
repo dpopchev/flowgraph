@@ -3525,8 +3525,11 @@ fgraph land S-0001
 
 Where a policy of the repository refuses the vote or the completion (a status
 400, 403 or 409), the landing says which, leaves the pull request open and
-waits for the merge as above, exit 0 with the work item in progress; a
-completion not yet merged at the re-read says so and waits too:
+waits for the merge as above, exit 0 with the work item in progress. A
+completion the tracker queues merges a few seconds later, so after a completion
+the landing re-reads the pull request each second until it is merged, for at
+most 10 s and 10 reads, and lands at the merge commit; a completion not yet
+merged after those re-reads says so and waits too:
 
 ```sh
 # its approval was refused by a policy of the repository: MESSAGE

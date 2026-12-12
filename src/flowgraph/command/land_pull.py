@@ -10,6 +10,7 @@ published and the command that opens it is named (`flowgraph.development.deliver
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import timedelta
 from functools import partial
 from typing import assert_never
 
@@ -19,9 +20,10 @@ from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import WorkTree
 from flowgraph.development.git_command import GitError
 from flowgraph.development.way import LandError
-from flowgraph.record import Config, Merge
+from flowgraph.record import Config, Merge, Now
 from flowgraph.record.layers import Approver
 from flowgraph.record.tracker import Tracker
+from flowgraph.status.watch import Wait
 from flowgraph.tracker.port import (
     Abandoned,
     Active,
@@ -39,6 +41,10 @@ from flowgraph.tracker.push import access_of, token_refused
 from flowgraph.tracker.repository import repository_of
 from flowgraph.tracker.token import read_token
 from flowgraph.work_item import WorkItemId, work_item_id_text
+
+SETTLE_BOUND = 10
+SETTLE_INTERVAL = 1
+SETTLE_READS = 10
 
 # What a landing that opened its pull request says of the work item.
 WAITS = (
@@ -174,18 +180,33 @@ def _published(text: str, branch: str, landing: Landing) -> str:
         raise GitError(f"{error} -- {branch} is not pushed, {text} is not landed") from error
 
 
+def settled(branch: str, tracked: Tracked, now: Now, wait: Wait) -> PullRequest | None:
+    """The pull request read again each SETTLE_INTERVAL of wait until merged; the last read."""
+    start = now()
+    pull = found(branch, tracked)
+    for _ in range(SETTLE_READS - 1):
+        if isinstance(pull, Completed) or now() - start >= timedelta(seconds=SETTLE_BOUND):
+            break
+        wait(SETTLE_INTERVAL)
+        pull = found(branch, tracked)
+    return pull
+
+
 def requested(
-    text: str, branch: str, landing: Landing, tracked: Tracked | None, pull: PullRequest | None
+    text: str,
+    branch: str,
+    landing: Landing,
+    tracked: Tracked | None,
+    pull: PullRequest | None,
+    now: Now,
+    wait: Wait,
 ) -> tuple[str, PullRequest | None]:
     """Publish the branch of a landing through a pull request while main lacks it; its lines and
-    the pull request as the tracker holds it once they are said, none without a tracker.
+    the pull request as the tracker holds it, none without a tracker.
 
-    In the tracker, its pull request is opened from the branch to main once it is published;
-    under approver agent it is then approved and completed, and read again; one already open
-    there is neither published nor opened again, but approved and completed. Without a tracker,
-    the command that opens it is named, as delivery.requested does. Raises GitError as
-    _published, and TrackerError when the tracker refuses a call, its token refused naming its
-    key.
+    In the tracker, the pull request is opened once published; under approver agent it is then
+    approved, completed and read again by settled. One already open is neither published nor
+    opened again. Raises GitError as _published, TrackerError as _called.
     """
     if tracked is None:
         return delivery.requested(text, branch, landing.work_tree), None
@@ -202,7 +223,7 @@ def requested(
     lines += said
     if not done:
         return lines + WAITS.format(id=text), None
-    pull = found(branch, tracked)
+    pull = settled(branch, tracked, now, wait)
     if isinstance(pull, Completed):
         return lines, pull
     unmerged = f"its completion is not yet merged: the pull request {active.url} is open\n"

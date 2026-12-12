@@ -122,9 +122,8 @@ def run(
     remove_dir when git refuses its commit, and fails with 2 where one is held. Every other call
     fails with 2 when there is no record or a --dir holds none. A write finds the git work tree of
     the record through open_git and is committed there. Run in the worktree of a work item, status
-    and watch read the record of main; every other command reads the record it is run on. Status
-    lines are cut to the terminal width, if any. A command that answers by its exit status, scope,
-    ends with it. Watch writes its frames as it goes, each cut to the terminal height too, and waits
+    and watch read the record of main; every other command reads the record it is run on. Watch
+    writes its frames as it goes, each cut to the terminal height too, and waits
     between two by wait, which by default returns at once; it exits with 0 once its count is written
     or Ctrl-C ends it. Flow writes the work items completed per week and the cycle time of the last
     completed ones, read at the clock, and a count below 1 or another format fails with 2. The
@@ -220,6 +219,7 @@ def run(
                         run_check,
                         run_red,
                         open_tracker,
+                        wait,
                     )
             except REFUSED as error:
                 store.restore_files()

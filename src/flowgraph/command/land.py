@@ -64,9 +64,14 @@ from flowgraph.record import (
     Mode,
     Now,
 )
+from flowgraph.status.watch import Wait
 from flowgraph.store.store import Store
 from flowgraph.tracker.port import OpenTracker
 from flowgraph.work_item import work_item_id_text
+
+
+def _no_wait(seconds: float) -> None:
+    """Return at once: a landing waits for nothing unless the caller gives it a wait."""
 
 
 def land_item(
@@ -81,6 +86,7 @@ def land_item(
     decision: Decision | None = None,
     *,
     open_tracker: OpenTracker | None = None,
+    wait: Wait = _no_wait,
 ) -> Said:
     """Land the started work item of that id on main, by the merge of the configuration.
 
@@ -168,7 +174,7 @@ def land_item(
         except MergeConflictError as conflict:
             raise GitError(f"{text} cannot land: {conflict}") from conflict
         if sha is None:
-            opened, pull = land_pull.requested(text, branch, landing, tracked, pull)
+            opened, pull = land_pull.requested(text, branch, landing, tracked, pull, now, wait)
             sha = land_pull.merged_at(text, pull, work_tree)
             if sha is None:
                 return Said(opened)

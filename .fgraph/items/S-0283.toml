@@ -141,3 +141,13 @@ supersedes = [
     "S-0283#2",
     "S-0283#3",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Rules 2 and 3 of S-0283 (a policy refusal of the vote or the completion, named and waited on; a failing gate approving nothing) and the refusal statuses (400, 403, 409 assumed) are not run against Azure DevOps: tech-base has no branch policy (Q-0017). They need a repository of platform-engineering with a minimum-reviewer or build policy on main, which the developer names; until then they hold against the fake alone."
+noted = 2026-12-12 06:08:06+00:00
+mark = "open"
+about = [
+    "pull-request",
+    "tracker",
+]

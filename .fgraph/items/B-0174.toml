@@ -1,0 +1,16 @@
+id = "B-0174"
+state = "backlog"
+title = "Cut the warnings of fgraph start that a Task with a passing check will be refused, where fgraph complete then accepts it, from every one to none"
+about = [
+    "task",
+    "check",
+]
+complexity = "low"
+created = 2026-12-12 06:08:26+00:00
+filed_during = "Q-0017"
+
+[criterion]
+observed = "On fgraph 0.55.0 (lane sonnet-q0017, 2026-12-12): fgraph start of a Task whose check already passed warned that it \"starts with its check already passing\" and would be refused; fgraph complete then accepted it, since its commit changed no file under development.test_paths."
+expected = "The warning of fgraph start says what fgraph complete will do: it warns of a refusal only where complete refuses, and otherwise says the check passes already with no red to prove."
+steps = "git init -q r && cd r && fgraph init && fgraph config set development.enabled true && fgraph add upkeep 'A' --given g --when w --then t --complexity low && fgraph add task 'Add a -> a.txt' --parent U-0001 --output a.txt --check true --description 'It changes a.txt.' && fgraph start U-0001 && (in the worktree) fgraph start T-0001   # warns of a refusal; then add a.txt, fgraph commit and fgraph complete T-0001 --commit SHA, which exits 0"
+seen_on = "0.55.0"

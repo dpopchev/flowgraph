@@ -1,0 +1,15 @@
+id = "Q-0018"
+state = "backlog"
+title = "Decide whether default-iteration is a term of the record, part-of team"
+description = "Proposed by lane haiku-s0292 in its hand-back of S-0292 (S-0292 open finding).\nfalsified by: the word used in two senses, or iteration already covering it.\nbudget: one read of the three files, 15 minutes."
+about = [
+    "tracker",
+    "team",
+    "iteration",
+]
+complexity = "low"
+created = 2026-12-12 00:03:18+00:00
+filed_during = "S-0292"
+
+[criterion]
+hypothesis = "If default-iteration means the iteration a team's settings in Azure DevOps name as defaultIteration, where an item created on the team's board is put, then src/flowgraph/tracker/azure_team.py, docs/reference.md and docs/domain-model.md use it in that one sense after S-0292, and no existing term (iteration, team) already says it."

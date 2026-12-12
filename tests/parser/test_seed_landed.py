@@ -1,43 +1,12 @@
 """fgraph seed DIR --landed N: N Stories worked in trunk mode, completed and verified."""
 
-import contextlib
-import io
-import sys
 from pathlib import Path
 
 import pytest
 
-from flowgraph.entry import main
-from tests.parser.seed_run import Outcome, git, no_identity
+from tests.parser.seed_run import Outcome, git, ran, seeded_in
 
 pytestmark = pytest.mark.edge
-
-
-def ran(argv: list[str], cwd: Path) -> Outcome:
-    """Run `fgraph` with the arguments in cwd through entry.main, and take what it wrote."""
-    out, err = io.StringIO(), io.StringIO()
-    status = 0
-    with (
-        pytest.MonkeyPatch.context() as patch,
-        contextlib.redirect_stdout(out),
-        contextlib.redirect_stderr(err),
-    ):
-        patch.chdir(cwd)
-        patch.setattr(sys, "argv", ["fgraph", *argv])
-        try:
-            main()
-        except SystemExit as ended:
-            status = ended.code if isinstance(ended.code, int) else 2
-    return Outcome(status, out.getvalue(), err.getvalue())
-
-
-def seeded_in(tmp_path_factory: pytest.TempPathFactory, *options: str) -> tuple[Path, Outcome]:
-    """Seed a new directory under a fresh root with git left no identity; where and what it said."""
-    root = tmp_path_factory.mktemp("seed")
-    with pytest.MonkeyPatch.context() as patch:
-        no_identity(patch, root)
-        target = root / "seeded"
-        return target, ran(["seed", str(target), *options], root)
 
 
 class TestTwoLanded:

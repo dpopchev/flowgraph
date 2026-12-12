@@ -9,7 +9,7 @@ from flowgraph.command.start import check_planned, first_unplanned
 from flowgraph.development.driver import NoComplexityError
 from flowgraph.store.queue import make_queue
 from flowgraph.task import NoTaskError
-from tests.command.test_feature_start import (
+from tests.command.start_setup import (
     DEVELOPED,
     F1,
     S1,

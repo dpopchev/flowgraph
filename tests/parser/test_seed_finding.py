@@ -4,8 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.parser.seed_run import Outcome, git
-from tests.parser.test_seed_landed import ran, seeded_in
+from tests.parser.seed_run import Outcome, git, ran, seeded_in
 
 pytestmark = pytest.mark.edge
 

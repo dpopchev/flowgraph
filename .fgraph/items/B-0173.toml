@@ -49,12 +49,13 @@ commit = "518303605499c1a12b0229ba7a99c7f9d60a5e93"
 
 [[tasks]]
 id = "T-1661"
-state = "backlog"
+state = "started"
 title = "Say in the docs that a catch-up merges -> the reference and the domain model no longer say it only fast-forwards"
 description = "It changes docs/reference.md (the paragraph on a run once the pull request is merged, near line 3454), docs/domain-model.md (near lines 4629-4633), src/flowgraph/command/land.py (the docstring near lines 121-125) and src/flowgraph/command/land_pull.py (the module docstring and the merged_at docstring; no line of requested, which B-0172 changes). From the draft of sonnet-b0173: the check exits 1 on main."
 check = "bash -c '! grep -q \"fast-forwards it there\" docs/reference.md && ! grep -q \"fast-forwarded to its\" docs/domain-model.md'"
 expected_output = "docs/reference.md and docs/domain-model.md say the catch-up fetches main and merges the remote main into it, a fast-forward when it can be one, a main holding commits its remote lacks merged rather than refused, a conflict exiting 2 naming the git command with main as it was; the docstrings of the landing say the same"
 created = 2026-12-12 06:15:56+00:00
+started = 2026-12-12 08:17:51+00:00
 
 [[knowledge]]
 kind = "decision"

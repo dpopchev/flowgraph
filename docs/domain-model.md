@@ -3241,7 +3241,11 @@ and its merge tool.
   when `tracker.team` is set and a key is unset: it prints the rows with the
   resolved values, then `# area: VALUE (tracker.team NAME)` or `(tracker.area)`
   and the same for the iteration, and with no token exits 2 naming
-  `tracker.token-file`; it takes no lock.
+  `tracker.token-file`; it takes no lock. `fgraph tracker drift` reads the
+  counterparts under `tracker.area`, else the team's area, through
+  `flowgraph.tracker.team.area_under` (the team read once, and only then), and
+  refuses naming `tracker.area` and the team when neither gives one; it needs
+  no iteration (S-0291#1).
 - A drift is a change made in the tracker since the record last wrote a
   counterpart: a title, a description or a state of it that differs both from
   what its item implies now and from what `.fgraph/tracker-last.toml` holds

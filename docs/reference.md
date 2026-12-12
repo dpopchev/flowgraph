@@ -2160,7 +2160,10 @@ The iteration is the team's current one; a team with none takes the
 else the `backlogIteration.path` of them, and the settings are read only then.
 With both keys set, or with no team, nothing is read. A team that gives no area
 or no iteration for a key left unset refuses the push, exit 2, naming the key
-and the team. `tracker.team` is a free text,
+and the team. `fgraph tracker drift` and `fgraph tracker pull` read the
+counterparts under `tracker.area`, else the team's area (the team read once, and
+only when the area is unset), and refuse, exit 2, naming `tracker.area` and the team
+when neither gives one; they need no iteration. `tracker.team` is a free text,
 none when unset; an agent may set it, as `tracker.tag-new`.
 
 `tracker.organization` and `tracker.project` name the organization of Azure
@@ -2289,8 +2292,8 @@ refused or the tracker is not reached.
 
 It refuses as the plan refuses, before any call to the tracker: a kind with no
 type or a bucket with no state exits 2 naming its key, and nothing is sent;
-then so does the first of `tracker.organization`, `tracker.project`,
-`tracker.area` and `tracker.iteration` left unset, with no line printed; then
+then so does the first of `tracker.organization` and `tracker.project` left
+unset, and an area neither `tracker.area` nor the team gives, with no line printed; then
 `tracker.token-file` unset, or naming a file missing or empty, exits 2 naming
 the key and the path. A token the tracker refuses exits 2 naming the key and
 the path too; no item file changes and no commit is made. It takes the lock of the record; the plan does not.

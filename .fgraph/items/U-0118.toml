@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "U-0117"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on main at 7e3e89365: the grep of any import from a test module under tests/functional found nothing, and uv run pytest -q tests/functional printed \"3618 passed in 65.75s\" with no warning."
+on = 2026-12-12 00:50:50+00:00
+
 [criterion]
 given = "tests/functional/test_refused_restores.py imports files_of from the test module tests/functional/test_supersedes_cycle.py"
 when = "uv run pytest -q tests/functional"

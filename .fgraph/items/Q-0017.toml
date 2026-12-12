@@ -20,12 +20,13 @@ hypothesis = "With a token of Work Items and Code (Read and write) scope that GE
 
 [[tasks]]
 id = "T-1585"
-state = "backlog"
+state = "started"
 title = "Note the proposed answer of Q-0017 with the runs that show it -> a progress note starting with Proposed answer"
 check = "bash -c 'fgraph show Q-0017 --format json | jq -e \".progress[] | select(.text | startswith(\\\"Proposed answer: \\\"))\"'"
 guard = true
 expected_output = "a progress note on Q-0017 starting \"Proposed answer: \" with the decision, each invariant of S-0280 to S-0283 and what its run printed, and the answers to the five questions of S-0283#2"
 created = 2026-12-11 19:47:43+00:00
+started = 2026-12-12 06:01:07+00:00
 
 [[knowledge]]
 kind = "decision"

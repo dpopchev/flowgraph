@@ -1,5 +1,5 @@
 id = "B-0170"
-state = "backlog"
+state = "started"
 title = "Cut the pushes refused with a 400 when the team's default or backlog iteration is read without its project from every one to none"
 description = "The teamsettings answer gives a path relative to the project, starting with a backslash, where the current-iteration answer gives the full path. Cause inferred from the paths printed, not from the 400 body, which the runner did not capture."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-12 00:06:51+00:00
+started = 2026-12-12 00:07:16+00:00
+agent = "haiku-b0170"
 amends = "S-0292"
 
 [criterion]

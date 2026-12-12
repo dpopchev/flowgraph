@@ -40,7 +40,9 @@ def test_a_push_after_a_start_sends_the_state_of_its_bucket(repo: FakeGit) -> No
     run(PUSH, repo, first)
     run(["block", "S-0001", "--reason", "stuck", "--waiting-on", "me"], repo, first)
     run(PUSH, repo, first)
-    assert first.stepped[-1] == Step(ExternalName("AB#3"), "Doing", "story", "blocked", True)
+    assert first.stepped[-1] == Step(
+        ExternalName("AB#3"), "Doing", "story", "blocked", True, ("Doing",)
+    )
 
 
 class FailingStep(FakeTracker):

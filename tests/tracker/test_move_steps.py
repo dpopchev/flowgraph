@@ -100,7 +100,9 @@ def test_the_first_start_steps_the_feature_and_the_story(
 def test_a_block_adds_the_blocked_tag(repo: FakeGit, pushed: FakeTracker) -> None:
     worktree = started(repo, pushed)
     run(BLOCK, worktree, repo, pushed)
-    assert step_of("AB#2", pushed) == Step(ExternalName("AB#2"), "Doing", "story", "blocked", True)
+    assert step_of("AB#2", pushed) == Step(
+        ExternalName("AB#2"), "Doing", "story", "blocked", True, ("To Do", "Doing")
+    )
 
 
 def test_an_unblock_removes_the_blocked_tag(repo: FakeGit, pushed: FakeTracker) -> None:

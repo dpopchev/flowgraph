@@ -2,7 +2,7 @@
 counterparts brought in step, and the warning of a tracker not reached."""
 
 from collections.abc import Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from flowgraph.development.commit import OpenGit, Said, commit_written, kept_in
@@ -20,7 +20,15 @@ from flowgraph.record.tracker import Tracker
 from flowgraph.store.store import OpenStore, Store, open_files
 from flowgraph.tracker import MESSAGE, Left, push_rows, push_written
 from flowgraph.tracker.drift import IN_STEP, Drift, DriftRow, drift_text, drifts_of
-from flowgraph.tracker.last import LAST, merged, read_last, read_last_text, restore_last, write_last
+from flowgraph.tracker.last import (
+    LAST,
+    Last,
+    merged,
+    read_last,
+    read_last_text,
+    restore_last,
+    write_last,
+)
 from flowgraph.tracker.new_lines import new_text, removed_names
 from flowgraph.tracker.port import OpenTracker, TokenRefusedError, TrackerError
 from flowgraph.tracker.push import PushRow, access_of, token_refused
@@ -157,17 +165,18 @@ def drift_said(
 
 @dataclass(frozen=True)
 class Before:
-    """The rows of the push as they stood before a move."""
+    """The rows of the push as they stood before a move, and what the push last wrote."""
 
     rows: list[PushRow]
+    last: Last = field(default_factory=dict)
 
 
-def before_move(command: str, store: Store, tracker: Tracker) -> Before | None:
-    """The rows before the move the command makes; None when it is no move or no tracker is set,
-    and then none is read."""
+def before_move(command: str, store: Store, tracker: Tracker, record: Path) -> Before | None:
+    """The rows before the move the command makes and the last-written values of the record;
+    None when it is no move or no tracker is set, and then none is read."""
     if command not in MOVES or tracker.name is None:
         return None
-    return Before(push_rows(store))
+    return Before(push_rows(store), read_last(record))
 
 
 def _not_reached(ids: list[str], reason: object) -> str:
@@ -186,6 +195,8 @@ def followed(
     The items whose bucket or blocked flag the move changed are stepped through the tracker
     open_tracker opens. A failure, of the token, the mapping or the tracker, leaves the move as
     it stands, its status as it is, and adds one [WARN] line naming the items left behind.
+    A counterpart whose state is neither the one its item implies, the last-written one nor the
+    one its item implied before the move is left as it is, named by a [WARN] line of its own.
     """
     if before is None:
         return said
@@ -197,13 +208,20 @@ def followed(
         for row in after
         if row.external_name and held.get(row.id) != (row.bucket, row.blocked)
     )
+    earlier = {row.id: tracker.states.get(str(row.bucket)) for row in before.rows}
+    kept: list[Left] = []
     try:
-        steps = steps_of(before.rows, after, tracker)
+        steps = steps_of(before.rows, after, tracker, before.last)
         if steps:
             port = open_tracker(access_of(tracker, read_token))
             for step in steps:
-                port.step(step)
+                state = earlier.get(ids[step.name])
+                accepted = (*step.accepted, *(() if state is None else (state,)))
+                held = port.step(replace(step, accepted=tuple(dict.fromkeys(accepted))))
                 left.remove(ids[step.name])
+                if held is not None:
+                    kept.append(Left(ids[step.name], step.name, held, step.state))
     except (ConfigError, TrackerError) as failure:
-        return replace(said, warning=said.warning + _not_reached(left, failure))
-    return said
+        warning = said.warning + left_lines(kept) + _not_reached(left, failure)
+        return replace(said, warning=warning)
+    return replace(said, warning=said.warning + left_lines(kept))

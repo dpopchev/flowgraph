@@ -70,3 +70,16 @@ def test_a_push_still_steps_a_counterpart_in_the_state_last_written(repo: FakeGi
     run(["remove", "S-0001", "--reason", "not wanted"], repo, FakeTracker())
     run(PUSH, repo, tracker)
     assert tracker.held[STORY][0] == "Removed"
+
+
+def test_a_move_leaves_a_counterpart_removed_in_the_tracker_as_it_is(repo: FakeGit) -> None:
+    tracker = Guarding()
+    run(PUSH, repo, tracker)
+    tracker.held[STORY] = ("Removed", frozenset({"story"}))
+    done = run(["block", "S-0001", "--reason", "stuck", "--waiting-on", "me"], repo, tracker)
+    assert (done.status, done.err, tracker.held[STORY][0]) == (
+        0,
+        "[WARN] S-0001 AB#3 left as it is: it is Removed in the tracker, "
+        "the record implies Doing -- fgraph tracker pull resolves it\n",
+        "Removed",
+    )

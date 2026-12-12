@@ -2269,6 +2269,17 @@ fgraph start S-0002
 # [WARN] tracker not reached: S-0002 -- fgraph tracker push brings them in step: PATCH ... returned 503
 ```
 
+A move steps a counterpart only while its state in the tracker is the one its item
+implies now, the one the push last wrote or the one it implied before the move; a
+counterpart in any other state, a removal made in the tracker for instance, is left
+as it is: nothing is written to it, the move stands, the exit stays 0 and one line
+names it, so `fgraph tracker pull` resolves it:
+
+```sh
+fgraph block S-0001 --reason stuck --waiting-on me
+# [WARN] S-0001 AB#3 left as it is: it is Removed in the tracker, the record implies Doing -- fgraph tracker pull resolves it
+```
+
 A record with no `tracker.name` makes no call.
 
 `fgraph tracker drift` prints what was changed in the tracker since the record

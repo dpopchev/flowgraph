@@ -175,7 +175,7 @@ def command_said(
     """
     args = start_named(args, partial(top_to_start, store, start_limit(config.development)))
     check_command(args, store, record, open_git, config, cwd, run_check, run_red)
-    before = before_move(args.command, store, config.tracker)
+    before = before_move(args.command, store, config.tracker, record)
     written = _written(args, store, now, config, cwd, open_git)
     if written is not None:
         written = reacted(written, store, now, config)

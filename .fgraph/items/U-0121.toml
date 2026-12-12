@@ -87,3 +87,8 @@ created = 2026-12-12 06:55:01+00:00
 started = 2026-12-12 08:07:41+00:00
 completed = 2026-12-12 08:08:08+00:00
 commit = "bae26180930ce858481eebe53170e92caeb5bb9d"
+
+[[knowledge]]
+kind = "deviation"
+text = "Lane haiku-u0121 saw T-1671 red before its edits but started it after writing them, and edited T-1672 and T-1673 before running their checks red, showing red only by the grep part on the committed file (exit 1). Accepted by the coordinator on 2026-12-12: each is a refactoring or a docstring restore under green, its check's grep or line count exits 1 on main, and make check passed at bae261809 (9642 passed); no behavior rests on an unseen red."
+noted = 2026-12-12 08:12:09+00:00

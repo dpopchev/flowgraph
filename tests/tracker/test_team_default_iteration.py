@@ -84,3 +84,18 @@ def test_the_default_iteration_wins_over_the_backlog_iteration() -> None:
 def test_neither_field_of_the_settings_gives_none() -> None:
     got, _ = read([json_answer(AREA), json_answer(NO_CURRENT), json_answer({})])
     assert got.iteration is None
+
+
+@pytest.mark.parametrize("key", ["defaultIteration", "backlogIteration"])
+def test_a_settings_path_without_its_project_gets_the_project(key: str) -> None:
+    got, _ = read(
+        [json_answer(AREA), json_answer(NO_CURRENT), json_answer({key: {"path": "\\Sprint X"}})]
+    )
+    assert got.iteration == "Proj\\Sprint X"
+
+
+def test_a_settings_path_that_starts_with_the_project_is_kept() -> None:
+    got, _ = read(
+        [json_answer(AREA), json_answer(NO_CURRENT), json_answer({"defaultIteration": DEFAULT})]
+    )
+    assert got.iteration == "Proj\\Default"

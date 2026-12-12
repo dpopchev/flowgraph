@@ -33,10 +33,15 @@ def _current(got: Mapping[str, object]) -> str | None:
     return _text(first, "path") if isinstance(first, dict) else None
 
 
-def _path_of(got: Mapping[str, object], key: str) -> str | None:
-    """The path of the iteration the key holds, none when it holds none."""
+def _path_of(got: Mapping[str, object], key: str, project: str) -> str | None:
+    """The path of the iteration the key holds, none when it holds none.
+
+    The settings give a path relative to the project, starting with a backslash; the project
+    name is put before it, so the path is the full one the current iteration gives.
+    """
     value = got.get(key)
-    return _text(value, "path") if isinstance(value, dict) else None
+    path = _text(value, "path") if isinstance(value, dict) else None
+    return f"{project}{path}" if path is not None and path.startswith("\\") else path
 
 
 def _current_of(send: Send, request: AzureRequest) -> str | None:
@@ -52,7 +57,9 @@ def _settings_iteration(send: Send, access: TrackerAccess, team: str) -> str | N
     base = f"{HOST}/{access.organization}/{access.project}/{quote(team)}/_apis/work/teamsettings"
     request = AzureRequest("GET", f"{base}?{API}", ())
     got = read(request, send(request))
-    return _path_of(got, "defaultIteration") or _path_of(got, "backlogIteration")
+    return _path_of(got, "defaultIteration", access.project) or _path_of(
+        got, "backlogIteration", access.project
+    )
 
 
 def team_read_by(send: Send, access: TrackerAccess) -> ReadTeam:

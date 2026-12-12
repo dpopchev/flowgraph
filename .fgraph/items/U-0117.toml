@@ -19,6 +19,11 @@ depends_on = [
 ]
 filed_during = "S-0287"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on main at ca4896462 (after U-0117 landed at 5c916e087): the grep of any import from a test module under tests/tracker found nothing, and uv run pytest -q tests/tracker printed \"374 passed, 2 skipped\"; IN_STEP and made live in tests/tracker/pulled.py."
+on = 2026-12-12 00:36:11+00:00
+
 [criterion]
 given = "tests/tracker/test_pull_new_added.py imports IN_STEP and made from the test module tests/tracker/test_pull_new.py"
 when = "uv run pytest -q tests/tracker"

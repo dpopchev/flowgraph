@@ -25,6 +25,11 @@ depends_on = [
     "U-0107",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0287 on main at a8608e15c against DPS-Productlines / platform-engineering (probe 200), a throwaway record with F-0001 pushed as AB#3945 and an Issue AB#3946 \"S-0287 runner new item\" created by REST, tagged \"fgraph; story\": (1) fgraph tracker pull exited 0 printing \"AB#3946 new S-0287 runner new item fgraph add story --given TODO --when TODO --then TODO --description '' --external-name 'AB#3946' -- 'S-0287 runner new item'\"; (2) AB#3945, named by the record, not listed; (3) git status and HEAD unchanged and AB#3946 at the same rev after that pull; with a dummy token the pull exited 2, \"the token ... is refused: POST .../wiql?api-version=7.1 returned 203\"; (4) the add line run with its parts filled printed \"added S-0001\", a second pull printed \"the record and the tracker are in step\", the push printed nothing, and a WIQL found one counterpart of the title. AB#3945 and AB#3946 set to Removed."
+on = 2026-12-12 00:03:30+00:00
+
 [criterion]
 given = "a pushed record and one item created by hand in Azure DevOps under the configured area, of a type the mapping names, with no counterpart in the record"
 when = "fgraph tracker pull"

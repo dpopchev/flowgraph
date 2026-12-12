@@ -1,5 +1,5 @@
 id = "S-0293"
-state = "backlog"
+state = "started"
 title = "Raise the structure an HTML description keeps in the plain text fgraph tracker pull takes from none to a line per list item and the url of each link"
 description = "From S-0285#6, settled at the close of F-0052 by the coordinator under F-0052#3: the description stays plain text (not Markdown), since the record and fgraph show print plain text and a pushed description is written as is; only the structure lost today is kept. Seen by runner opus-s0285 on AB#3923."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-12 00:04:04+00:00
+started = 2026-12-12 00:18:44+00:00
+agent = "haiku-s0293"
 filed_during = "S-0285"
 
 [criterion]

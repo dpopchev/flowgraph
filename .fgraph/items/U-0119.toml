@@ -1,0 +1,15 @@
+id = "U-0119"
+state = "backlog"
+title = "Keep the shared setup of the command, status and parser tests in helper modules, not imported from one test module into another"
+description = "Found by drafter haiku-u0118 on 2026-12-12: the last four such imports in tests, after U-0109, U-0117 and U-0118. Its check can hold the rule for all of tests, so it does not come back."
+about = [
+    "record",
+]
+complexity = "low"
+created = 2026-12-12 00:39:01+00:00
+filed_during = "U-0118"
+
+[criterion]
+given = "tests/command/test_feature_start_first.py, tests/status/test_start_now_first.py, tests/status/test_show_done_json.py and tests/parser/test_seed_finding.py each import names from another test module of their folder"
+when = "uv run pytest -q tests/command tests/status tests/parser"
+then = "the tests pass as before, and no module under tests imports a name from another test module"

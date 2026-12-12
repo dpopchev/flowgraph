@@ -1,5 +1,5 @@
 id = "U-0120"
-state = "backlog"
+state = "removed"
 title = "Keep a pytest run free of the warning that cache_dir is an unknown option"
 description = "Seen by drafter haiku-u0118 on 2026-12-12 at bf65b37b1: every run prints \"PytestConfigWarning: Unknown config option: cache_dir\", the \"1 warning\" of each test run this session."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-12 00:39:03+00:00
+removed = 2026-12-12 05:58:45+00:00
+reason = "Filed on a false premise (U-0120#1): a plain pytest run prints no PytestConfigWarning on main (3618 and 9632 passed with no warning on 2026-12-12), so its Then already holds; the warning comes only from -p no:cacheprovider in a Task's check, which the coordinator and its drafters write no more from 2026-12-12. Removed on the word of the developer of 2026-12-12 (remove-and-repo)."
 filed_during = "U-0118"
 
 [criterion]

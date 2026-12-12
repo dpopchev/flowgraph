@@ -80,9 +80,9 @@ class LandingSteps:
     GitError("<beside> tracks no branch of a remote to push to")."""
     catch_up: Callable[[str], str] = _lands_nothing
     """catch_up(branch) -> the short sha the branch is then on, fetched from the branch it tracks
-    on its remote and fast-forwarded to it | raises GitError("<branch> tracks no branch of a
-    remote to push to") | refuses: the remote cannot be reached, or the branch holds a commit
-    the remote lacks; the branch stays where it was."""
+    on its remote and merged into it, a fast-forward when it can be one | raises
+    GitError("<branch> tracks no branch of a remote to push to") | refuses: the remote cannot be
+    reached, or the merge conflicts (aborted); the branch stays where it was."""
 
 
 # The steps of a landing in a work tree built without them: each one refuses, as no such work

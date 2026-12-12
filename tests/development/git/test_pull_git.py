@@ -157,13 +157,36 @@ def test_a_catch_up_of_a_main_that_tracks_no_branch_raises_naming_it(checkout: P
         catch_up(checkout, "main")
 
 
-def test_a_catch_up_of_a_main_ahead_of_the_origin_raises_naming_the_command(
+def test_a_catch_up_of_a_main_holding_commits_the_origin_lacks_merges_the_origin_in(
+    tracking: Path, origin: Path, tmp_path: Path
+) -> None:
+    merged = merged_on_origin(tmp_path, origin)
+    commit(tracking, "ahead.txt")
+    catch_up(tracking, "main")
+    assert git(tracking, "merge-base", "--is-ancestor", merged, "HEAD") == ""
+
+
+def test_a_catch_up_of_a_main_holding_commits_the_origin_lacks_keeps_them(
     tracking: Path, origin: Path, tmp_path: Path
 ) -> None:
     merged_on_origin(tmp_path, origin)
     commit(tracking, "ahead.txt")
+    before = git(tracking, "rev-parse", "HEAD")
+    catch_up(tracking, "main")
+    assert git(tracking, "merge-base", "--is-ancestor", before, "HEAD") == ""
+
+
+def test_a_catch_up_conflicting_with_the_origin_raises_naming_the_command_main_as_it_was(
+    tracking: Path, origin: Path, tmp_path: Path
+) -> None:
+    merged_on_origin(tmp_path, origin)
+    (tracking / "merged.txt").write_text("other\n", encoding="utf-8")
+    git(tracking, "add", "merged.txt")
+    git(tracking, "commit", "--quiet", "--message", "write merged.txt")
+    before = git(tracking, "rev-parse", "HEAD")
     with pytest.raises(GitError, match=r"^git merge "):
         catch_up(tracking, "main")
+    assert git(tracking, "rev-parse", "HEAD") == before
 
 
 def test_the_work_tree_of_open_git_catches_up_through_catch_up(

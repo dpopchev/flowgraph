@@ -1,5 +1,5 @@
 id = "B-0171"
-state = "started"
+state = "completed"
 title = "Cut the starts refused because two Tasks share a glob such as test_*.py written in their text from every one to none"
 description = "Seen by the coordinator on 2026-12-12. The steps are written from the refusal seen, not yet run in a throwaway repository; the first Task reproduces them."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-12 00:26:32+00:00
 started = 2026-12-12 00:37:49+00:00
+completed = 2026-12-12 00:42:17+00:00
 agent = "haiku-b0171"
+commit = "0f2bafcbb"
 filed_during = "U-0117"
 
 [criterion]

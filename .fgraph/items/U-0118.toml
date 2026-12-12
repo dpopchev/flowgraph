@@ -18,7 +18,7 @@ then = "the tests pass as before, and no module under tests/functional imports a
 
 [[tasks]]
 id = "T-1657"
-state = "started"
+state = "completed"
 title = "Move the shared setup of the functional tests into helper modules -> no module under tests/functional imports from another test module"
 description = "A guard: its commit changes tests alone. It changes tests/functional/land_setup.py (new), tests/functional/command.py (files_of at its end), tests/functional/test_supersedes_cycle.py, tests/functional/test_refused_restores.py, tests/functional/test_land_push_refused.py, tests/functional/test_land_last_push_refused.py, tests/functional/test_show_done.py, tests/functional/test_show_release_install.py, tests/functional/test_land_tracker_approve.py, tests/functional/test_land_tracker_policy.py, tests/functional/test_land_tracker_agent_rerun.py and tests/functional/test_land_tracker_agent_gate.py (each imports the moved names from the helper). land_setup.py takes PULL from tests/tracker/landing.py, read only. From the draft of haiku-u0118 at bf65b37b1: the check exits 1 on main (six imports) and 0 under the sample (3618 passed)."
 check = "bash -c '! grep -rnE \"(from|import) (tests\\.functional\\.|\\.)test_\" tests/functional && uv run pytest -q -p no:cacheprovider tests/functional'"
@@ -26,3 +26,5 @@ guard = true
 expected_output = "tests/functional/land_setup.py holds the setup the landing, show and agent tests share, moved unchanged (the DEVELOPMENT of tests/functional/test_show_done.py as GATED_DEVELOPMENT, _under_agent as under_agent); tests/functional/command.py holds files_of; no module under tests/functional imports from another test module; the functional tests pass as before"
 created = 2026-12-12 00:39:00+00:00
 started = 2026-12-12 00:39:21+00:00
+completed = 2026-12-12 00:47:58+00:00
+commit = "6e5a828f29ac759edc45a5c091cdf08740b54059"

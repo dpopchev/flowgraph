@@ -16,3 +16,12 @@ observed = "On main at 492355b1c, with tracker.team naming a team with no curren
 expected = "The iteration read from the team's settings is the full path the work item takes, the project's name before it (platform-engineering\\validator-tech-enablement); plan prints that path and push creates each counterpart in it."
 steps = "git init -q r && cd r && fgraph init && fgraph add feature 'F' --criterion c && fgraph config set for the tracker keys of an Azure DevOps project P, tracker.team naming a team with no current iteration and no default iteration but a backlog iteration, tracker.area and tracker.iteration unset && fgraph tracker plan && fgraph tracker push   # plan prints \"# iteration: \\NAME (tracker.team TEAM)\", push exits 2 with a 400. Needs a real team and token; a test of team_read_by with a settings answer of backlogIteration.path \"\\NAME\" shows the path without P."
 seen_on = "0.55.0"
+
+[[tasks]]
+id = "T-1648"
+state = "backlog"
+title = "Put the project before a settings iteration path that starts with a backslash -> team_read_by gives platform-engineering\\NAME for \"\\NAME\""
+description = "It changes src/flowgraph/tracker/azure_team.py (the read of the settings paths) and tests/tracker/test_team_default_iteration.py (new tests: test_a_settings_path_without_its_project_gets_the_project for the backlog and the default path, and a full path kept, written first and seen red). Written by the coordinator from the run of haiku-s0292 against Azure DevOps on 492355b1c: the settings gave backlogIteration.path \"\\validator-tech-enablement\" and the push got a 400."
+check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_team_default_iteration.py"
+expected_output = "a defaultIteration.path or backlogIteration.path of the team's settings that starts with \"\\\" is given as the project name joined to it (\"\\validator-tech-enablement\" in project platform-engineering gives \"platform-engineering\\validator-tech-enablement\"); a path that already starts with the project is unchanged; the current iteration's path is unchanged"
+created = 2026-12-12 00:07:15+00:00

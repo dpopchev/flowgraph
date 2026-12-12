@@ -18,10 +18,11 @@ hypothesis = "If default-iteration means the iteration a team's settings in Azur
 
 [[tasks]]
 id = "T-1655"
-state = "backlog"
+state = "started"
 title = "Note the proposed answer of Q-0018 with the reads that show it -> a progress note starting with Proposed answer"
 description = "A guard: its commit writes the record alone. The reads are of the tracker code, the reference and the domain model as S-0292 and B-0170 left them, and of fgraph show iteration and fgraph show team."
 check = "bash -c 'fgraph show Q-0018 --format json | jq -e \".progress[] | select(.text | startswith(\\\"Proposed answer: \\\"))\"'"
 guard = true
 expected_output = "a progress note on Q-0018 starting \"Proposed answer: \" with yes or no, the decision, and the lines read for each sense of default iteration and of iteration"
 created = 2026-12-12 00:27:07+00:00
+started = 2026-12-12 00:27:25+00:00

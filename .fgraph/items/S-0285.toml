@@ -171,3 +171,15 @@ about = [
 supersedes = [
     "S-0285#5",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled at the close of F-0052: (1) held, the push writes a title at creation alone, as S-0285's guard shows; (2) the pull under the lock of main's record stays open as B-0162#2, its one home; (3) the rich editor was seen by runner opus-s0285 against Azure DevOps (S-0285#6), and the changer of a field is read as built; (4) S-0284#1 and S-0284#3 are no longer live; (5) S-0287 extended fgraph tracker pull, verified on 2026-12-12. Settled by the coordinator on 2026-12-12 under F-0052#3."
+noted = 2026-12-12 00:04:03+00:00
+about = [
+    "tracker",
+    "drift",
+]
+supersedes = [
+    "S-0285#2",
+]

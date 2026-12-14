@@ -143,7 +143,8 @@ the item and the amend that tags it (S-0215); `fgraph shortfall` lists every ite
 no `--about`. An add of a Task whose description names a bare file after the first of a group, as
 `Changes tests/item/a.py, b.py`, writes one line on stderr per bare name, naming it and the path it
 means: `fgraph: warning: T-0001: b.py names no file: write its path from the repository root, as
-tests/item/b.py` (S-0300). An add of a term of the process (`fgraph add term gate`, a name of the process)
+tests/item/b.py` (S-0300). An add of a Task whose title opens with `Handle`, `Update` or `Work on`
+writes one line on stderr naming that verb and asking for the verb of the change in its place: `fgraph: warning: T-0001: the title opens with Update, which names no change: write the verb of the change in its place, as Add or Change` (S-0301). An add of a term of the process (`fgraph add term gate`, a name of the process)
 is taken and writes one line on stderr, naming it and saying what it cannot be
 (`fgraph: warning: gate is a term of the process: it cannot be removed, renamed or amended, so
 the meaning given with --means stays`, B-0136). A term of the project is never warned.

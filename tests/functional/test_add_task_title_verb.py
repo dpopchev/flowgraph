@@ -48,7 +48,6 @@ def add_task(record: Path, title: str) -> tuple[int, str, str]:
     return done.status, done.out, done.err
 
 
-@pytest.mark.xfail(strict=True, reason="S-0301: the warning is wired in T-1729")
 def test_a_title_opening_with_update_is_added_with_a_line_naming_the_verb(record: Path) -> None:
     status, out, err = add_task(record, "Update the reader of the record")
     assert (status, out) == (0, "added T-0001 to S-0001\n")

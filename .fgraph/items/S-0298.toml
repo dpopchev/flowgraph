@@ -38,6 +38,15 @@ check = "uv run pytest -q tests/about/test_model.py"
 expected_output = "src/flowgraph/about/model.py holds the frozen ModelMember (name, value, none when the value is no literal) and ModelType gains members, a tuple of ModelMember empty by default, filled for a class it knows as an Enum by the rules of the open Finding of S-0298; tests/about/test_model.py pins it."
 created = 2026-12-14 10:50:40+00:00
 
+[[tasks]]
+id = "T-1708"
+state = "backlog"
+title = "Show the members of an Enum in the text and the JSON of a term -> fgraph about of a term prints each member under its type and its JSON holds members on each type"
+description = "Changes src/flowgraph/about/text.py, src/flowgraph/about/document.py, tests/about/test_model_text.py, tests/functional/test_about_model.py and tests/functional/test_about_enum.py. The two tests that pin the JSON of the model of S-0294 exactly gain \"members\": [] on each type, and nothing else of them changes: the test of the JSON in tests/about/test_model_text.py and the constant TYPES in tests/functional/test_about_model.py; tests/about/test_model_text.py gains a test that a member prints its name and its value under its Enum. The xfail mark leaves tests/functional/test_about_enum.py in the same commit, and nothing it asserts is weakened. The description of the tool about is not changed, so the ceiling of the tools array does not move. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit.\nOut of bounds: src/flowgraph/about/model.py, done by the Task before; src/flowgraph/mcp/reads.py; src/flowgraph/cli.py; the docs."
+check = "uv run pytest -q --runxfail tests/functional/test_about_enum.py tests/about/test_model_text.py"
+expected_output = "fgraph about of a term prints, under each Enum of its model, one line \"NAME = VALUE\" per member (the name alone for a value that is no literal) before the fields of the type, and its --format json holds the key members, a list of name and value, on every type, empty for none; the text of a term with no Enum is unchanged; tests/functional/test_about_enum.py holds no xfail mark and passes."
+created = 2026-12-14 10:50:41+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "The members of an Enum are a key of their own on each type of the model of a term, members, a list of name and value, empty for a class that is no Enum; the text prints each as \"NAME = VALUE\" under its type, before its fields, and the name alone when the value is no literal. Why: a member's value is not a type, so as a field with the value for annotation it would read as a field typed by the value; and a member stays with its Enum. Its cost: every type of the JSON of S-0294 gains \"members\": [], and two tests that pin that JSON gain the key. The Given was amended to hold an Enum with no member, since its third invariant could not be seen under a Given with one Enum of two members. Not taken: members as fields, a list per module. Decided by the developer on 2026-12-14 (go), from the draft of haiku-s0298."

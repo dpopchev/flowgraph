@@ -81,12 +81,13 @@ commit = "b6bb65d2f649523a4c703222de6995c4ddbe4d6c"
 
 [[tasks]]
 id = "T-1793"
-state = "backlog"
+state = "started"
 title = "Write the rule of a Task title into the domain model"
 description = "Changes docs/domain-model.md alone, near its lines 43, 58-72 and 114-116. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. Its rows on the outcome of a Story, its lines on the arrow of a check and its kept question near its end stay as they are. If the check already passes before the edit, block this Task waiting on coordinator. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"an action verb and its work object, with no arrow or target state\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md states the title of a Task as \"an action verb and its work object, with no arrow or target state\" in its row of the forms, its paragraph and block on the form of a Task title, its table of what a Task ends in, now headed by the result written in --output, and its bullet on a Task being done or not done; it says the outcome form is the developer's of 2026-11-20 and the form of a Task title of 2026-12-14 (S-0301#3); the old form is gone from it."
 created = 2026-12-14 22:51:47+00:00
+started = 2026-12-14 23:00:13+00:00
 
 [[knowledge]]
 kind = "finding"

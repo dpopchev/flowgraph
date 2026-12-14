@@ -11,6 +11,6 @@ created = 2026-12-14 09:07:09+00:00
 
 [criterion]
 observed = "Exit 0. The help of the command says \"--approved the developer approved the landing\" and nothing of where the approval can be given; the description of the tool land of fgraph mcp does not say that it takes no approval."
-expected = "Exit 0. The help of the command and the description of the tool land both say that the approval of a landing is given on the command line alone."
+expected = "Exit 0. The help of the command and the description of the tool land both say that the approval of a landing is given on the command line alone, or by the merge of a pull request."
 steps = "fgraph land --help"
 seen_on = "fgraph 0.57.0"

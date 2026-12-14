@@ -1,5 +1,5 @@
 id = "S-0298"
-state = "started"
+state = "completed"
 title = "A developer reads the members of an Enum in the model of a term from fgraph about TERM"
 description = "Filed from the first assumption of S-0294#1 on the word of the developer of 2026-12-14 (go), at the close of F-0053: the model of a term lists the annotated names of a class alone, so an Enum, which the modeling of the developer uses for a closed set of words of the domain, is listed with no member and its words are missing from the read. The types are read as S-0294 reads them and nothing is stored (the decision of Q-0019). How a class is known to be an Enum from its source, and whether a member is a field of the JSON or a list of its own, is for its drafter, who says what the choice changes in the JSON of S-0294. Left out: a field set in a method, the init module of a package, the value of a member that is not a literal."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-14 09:03:58+00:00
 started = 2026-12-14 10:50:47+00:00
+completed = 2026-12-14 11:09:43+00:00
 agent = "haiku-s0298"
+commit = "fcde7dd5b"
 filed_during = "S-0294"
 
 [criterion]

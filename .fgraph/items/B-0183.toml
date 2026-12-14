@@ -15,3 +15,9 @@ observed = "fgraph complete of a started guard Task whose expected output holds 
 expected = "not decided by the sender, one of two: fgraph complete completes the Task at that commit; or it refuses with a line that names the word wi/ as the path it read (the open Finding of this Bug holds the choice)"
 steps = "fgraph init; fgraph config set development.enabled true; fgraph add spike with one guard Task whose expected output holds the word wi/; fgraph start the Spike, then fgraph start the Task in its worktree; fgraph note the Spike --progress \"Proposed answer: x\"; fgraph complete the Task --commit SHA of that note"
 seen_on = "0.58.0"
+
+[[knowledge]]
+kind = "finding"
+text = "The fix of B-0183 is not decided, for the developer when it is ordered: the refusal prints the words it read as paths; or a one-segment directory word such as wi/ is not read as a path; or a guard Task is exempt at a commit of the record alone; or fgraph add task warns. Also open: whether fgraph amend of a started Task takes its expected output with a deviation, as it takes its description. The answer of Q-0021 bears on it: under the option built-in check the Task of a Spike gets its check from fgraph and names no path."
+noted = 2026-12-14 11:32:36+00:00
+mark = "open"

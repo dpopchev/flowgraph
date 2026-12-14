@@ -1,5 +1,5 @@
 id = "S-0308"
-state = "backlog"
+state = "started"
 title = "A developer puts a term of their own on the side of the process"
 description = "Replaces S-0193#2 (the 22 names in the code are all that says the side): a project words its own process (a sprint, a review) and flowgraph itself holds words of its process that are none of the 22 (lane, runner, guard and the like), all listed under project today. How the side is kept is the draft's; S-0193#1 names the cost of a mark in the file. Left out: fgraph add term --side; setting the side of the words of flowgraph, the developer's per term. Its Tasks are drafted before its start, against the main S-0307 leaves."
 parent = "F-0054"
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-14 11:34:31+00:00
+started = 2026-12-14 21:29:38+00:00
+agent = "sonnet-s0308"
 
 [criterion]
 given = "a record holding a term of the project whose name is none of the 22 of the process"

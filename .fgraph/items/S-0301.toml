@@ -20,7 +20,7 @@ invariants = [
 
 [[tasks]]
 id = "T-1727"
-state = "started"
+state = "completed"
 title = "Write the criterion test of S-0301"
 description = "Changes tests/functional/test_add_task_title_verb.py alone, a new file in the style of tests/functional/test_add_task_unguarded.py, run in process through tests/functional/command.py. Run it once with --runxfail before the commit and see the marked test fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_add_task_title_verb.py"
@@ -28,6 +28,8 @@ guard = true
 expected_output = "tests/functional/test_add_task_title_verb.py with two tests run in process on a record with a Story: a title opening with Update is added, exit 0, with a line on stderr naming that verb, marked pytest.mark.xfail(strict=True); a title opening with Updates is added, exit 0, with no such line, unmarked."
 created = 2026-12-14 16:52:46+00:00
 started = 2026-12-14 17:11:18+00:00
+completed = 2026-12-14 17:13:47+00:00
+commit = "0a1356ce29a00e397187ad4c0879cda17ab24853"
 
 [[tasks]]
 id = "T-1728"

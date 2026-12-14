@@ -1,5 +1,5 @@
 id = "B-0177"
-state = "backlog"
+state = "started"
 title = "Cut the refusals of fgraph -d that do not name the record folder inside the folder given from every one to none"
 description = "Filed from Q-0020#2 on the word of the developer of 2026-12-14 (go), at the close of F-0053: fgraph seed prints the folder it built, a reader passes that folder to -d, and the refusal does not say that the record is the .fgraph folder inside it. Seen first by lane haiku-q0020 and run again that day by subagent haiku-s0294 in a throwaway folder, where fgraph -d of the .fgraph folder inside exited 0 and printed the status. The expected keeps the refusal and adds where the record is, only when the folder given holds a record folder; whether the folder is printed as given or whole is for its drafter, who amends the expected in the Backlog if the code prints it whole. Not taken: fgraph -d taking the folder above a record, and fgraph seed printing the record folder, each a change of what a command accepts or prints today."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-14 09:04:15+00:00
+started = 2026-12-14 11:10:09+00:00
+agent = "haiku-b0177"
 filed_during = "Q-0020"
 
 [criterion]

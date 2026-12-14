@@ -18,9 +18,10 @@ seen_on = "9a4bad6e7"
 
 [[tasks]]
 id = "T-1730"
-state = "backlog"
+state = "started"
 title = "Change the marker line of make check to hash untracked files"
 description = "Changes mk/aggregates.mk (the one marker line of the recipe of check, copied from /home/dimitar/.claude/skills/bootstrap-project/assets/mk/aggregates.mk line 18, read there and never written) and tests/development/gate/test_check_marker.py (the digest its tests compare with gains git ls-files -o --exclude-standard -z piped to git hash-object; a new test writes an untracked file, passes make check, asserts the marker equals the digest, rewrites the file and asserts it no longer does). The check passes before the edit, since the file exists: write the new test first and see the check fail, then change the line. Run make check with PYTHONDONTWRITEBYTECODE=1 after the last edit and before the commit.\nOut of bounds: every other file under mk, the Makefile, src, the docs, and everything under ~/.claude."
 check = "uv run pytest -q tests/development/gate/test_check_marker.py"
 expected_output = "mk/aggregates.mk writes the marker as the sha256 of git diff HEAD, git status --porcelain and git hash-object of each untracked file not ignored, as the template of ~/.claude does at its line 18; tests/development/gate/test_check_marker.py computes the digest the same way and holds a test that an untracked file whose content changes after a passing make check no longer matches the marker; its tests pass."
 created = 2026-12-14 17:00:29+00:00
+started = 2026-12-14 17:00:58+00:00

@@ -10,6 +10,7 @@ about = [
 complexity = "medium"
 created = 2026-12-14 11:34:33+00:00
 started = 2026-12-14 21:45:04+00:00
+agent = "sonnet-q0022"
 
 [criterion]
 options = [

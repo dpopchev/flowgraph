@@ -58,12 +58,13 @@ commit = "02a9af8a3849439391c7d5a5295d1b8dcfe78794"
 
 [[tasks]]
 id = "T-1717"
-state = "backlog"
+state = "started"
 title = "Write the two lines of a Spike in the reference -> docs/reference.md names falsified by: and budget: and its examples carry them"
 description = "Changes docs/reference.md alone: the drafter found the section of the Spike near its line 3831 and the examples near its lines 3820 and 3863. Plain ASCII, wrapped as the lines around it.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"falsified by:\" -- docs/reference.md"
 expected_output = "docs/reference.md, in its section on the Spike, says that its description holds a line falsified by: and a line budget:, how each is recognised and that an add without one is refused; its examples of fgraph add spike carry a description with both lines."
 created = 2026-12-14 11:33:17+00:00
+started = 2026-12-14 12:03:48+00:00
 
 [[knowledge]]
 kind = "finding"

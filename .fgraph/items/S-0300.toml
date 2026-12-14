@@ -14,6 +14,16 @@ given = "a record with a Story"
 when = "the developer runs fgraph add task with the description \"Changes tests/item/a.py, b.py\""
 then = "a line says that b.py names no file and gives the path to write from the repository root, tests/item/b.py"
 
+[[tasks]]
+id = "T-1724"
+state = "backlog"
+title = "Write the criterion of S-0300 as a strict xfail test -> tests/functional/test_add_task_bare_name.py pins the warning of a bare name"
+description = "Changes tests/functional/test_add_task_bare_name.py alone, a new file in the style of tests/functional/test_add_task_unguarded.py, run in process through tests/functional/command.py. Run it once with --runxfail before the commit and see it fail.\nOut of bounds: every file under src and docs, and every other test file."
+check = "uv run pytest -q tests/functional/test_add_task_bare_name.py"
+guard = true
+expected_output = "tests/functional/test_add_task_bare_name.py, one test marked pytest.mark.xfail(strict=True) that adds, in process on a record in tmp_path, a Story then a Task whose description is \"Changes tests/item/a.py, b.py\", and asserts exit 0, \"added T-0001 to S-0001\" on stdout, and \"b.py names no file\" and \"tests/item/b.py\" on stderr."
+created = 2026-12-14 16:16:30+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "How a bare file name in the description of a Task is told is not decided: the inbox note of 2026-12-14 that S-0300 is filed from offers a refusal at fgraph add task, exit 2, with \"b.py names no file: write every path from the repository root (tests/item/b.py)\", or the add made, exit 0, with a warning line that names b.py, and names a warning of fgraph brief beside them. The developer decides when the item is ordered; the Then of S-0300 holds under each. Not chosen by the coordinator."

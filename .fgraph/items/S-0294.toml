@@ -96,7 +96,7 @@ commit = "d4ea7b13c642faead7ecfa4ee21d141a3113ceb6"
 
 [[tasks]]
 id = "T-1683"
-state = "blocked"
+state = "started"
 title = "Remove the xfail mark of the criterion of S-0294 -> tests/functional/test_about_model.py runs green"
 description = "Changes tests/functional/test_about_model.py alone: the mark is removed and nothing of what the test asserts is weakened. A part of the test that does not pass is a defect of an earlier Task of S-0294 and is reported in the hand-back, never fixed by editing the assert. It is the last Task of S-0294, so the gate of the landing finds no criterion mark left; make check is run before its commit.\nOut of bounds: every file under src and docs."
 check = "uv run pytest --runxfail -q tests/functional/test_about_model.py && ! grep -q 'xfail' tests/functional/test_about_model.py"
@@ -104,9 +104,6 @@ guard = true
 expected_output = "tests/functional/test_about_model.py without its xfail mark, passing: the Given, the When and the four invariants of S-0294 hold end to end, in the text, the JSON and the tool about."
 created = 2026-12-14 07:20:49+00:00
 started = 2026-12-14 07:35:59+00:00
-since = 2026-12-14 07:45:05+00:00
-reason = "paused: T-1684 must start first (fgraph allows one started Task); resumes after T-1684 completes"
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1684"

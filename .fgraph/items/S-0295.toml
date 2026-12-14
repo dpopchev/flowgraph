@@ -49,13 +49,15 @@ commit = "1ea3689b376cbb22b013a759a9ae278bbbb1be58"
 
 [[tasks]]
 id = "T-1687"
-state = "started"
+state = "completed"
 title = "Read the files of a term with one git read -> fgraph about TERM asks git once, not once per commit"
 description = "Changes src/flowgraph/about/carried.py and tests/functional/test_about_term_reads.py (new). In src/flowgraph/about/carried.py the shell that reads the files of a term asks the work tree once for the files of all the commits, as fgraph about of a file does since B-0139, and hands the pure function its answers; the pure function keeps its signature. The new test builds four completed Stories about one term, each with a Task and a commit, runs fgraph about of the term, and asserts one read on the fake git and the same four ids and files listed as today. This is the read B-0139#1 left for when a term's read is seen slow: the movement of a term reads the files of a term on every run, and without it the cost is one git process per commit of the term.\nOut of bounds: the pure function of the files of a term and the read of the files of a file; what fgraph about of a term prints."
 check = "uv run pytest -q tests/functional/test_about_term_reads.py"
 expected_output = "A change in src/flowgraph/about/carried.py: the files of a term are read from the commits of the completed work items about it with one read of the files of several commits; fgraph about TERM lists the same files and ids as before."
 created = 2026-12-14 08:05:44+00:00
 started = 2026-12-14 08:11:32+00:00
+completed = 2026-12-14 08:12:44+00:00
+commit = "8f51ea862d15a308507178b4f9fdfa6f280ca8b0"
 
 [[tasks]]
 id = "T-1688"

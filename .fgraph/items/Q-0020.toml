@@ -15,7 +15,7 @@ hypothesis = "if a cycle across is-a and part-of between terms makes a read of t
 
 [[tasks]]
 id = "T-1676"
-state = "started"
+state = "completed"
 title = "Probe the three reads on a mixed cycle -> a progress note on Q-0020 that opens with its proposed answer"
 description = "Read-only on every tracked file: the one write is the progress note, made in the worktree of Q-0020 with the tool note, kind progress. In the untracked scratch folder, make a record with fgraph seed, add three terms, relate the first is-a the second and the second part-of the first, leave the third unrelated, add one work item about each term and note one standing line about each. Run fgraph about of each term with --through, fgraph graph and fgraph shortfall once each, with a time limit so a read that does not end is seen, and read each output for a term or a line listed twice. The identity of a commit in the seeded record comes from the environment of the run, never from git config."
 check = "uv run fgraph show Q-0020 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'"
@@ -23,6 +23,8 @@ guard = true
 expected_output = "A progress note on Q-0020 whose text starts with \"Proposed answer: yes\" or \"Proposed answer: no\", then the proposed decision, then each command run with its exit status and the lines that show a term or a line listed once or twice."
 created = 2026-12-14 06:54:38+00:00
 started = 2026-12-14 06:55:24+00:00
+completed = 2026-12-14 06:56:42+00:00
+commit = "517457bce5e6335fa72841fa74ed2f4659ff4d0e"
 
 [[progress]]
 text = "Proposed answer: no. The mixed cycle is allowed and no read of the record is wrong on it: the three reads end, and each lists every term and every line once.\n\nProposed decision: keep the mixed cycle (mix-one is-a mix-two, mix-two part-of mix-one) as allowed, as a standing line for the coordinator to note; file no Bug.\n\nProbe, on a seeded record (local/scratch/q20/rec, untracked, fgraph 0.57.0 run from this worktree), terms mix-one, mix-two, mix-three (mix-three outside the cycle), one work item and one standing line per term. fgraph relate exit 0 for both edges.\n\n1. timeout 60 fgraph -d .../.fgraph about mix-one --through: exit=0. Terms: mix-two once. Lines: S-0002#1 once, S-0001#1 once.\n2. timeout 60 fgraph -d .../.fgraph about mix-two --through: exit=0. Terms: mix-one once. Lines: S-0002#1 once, S-0001#1 once.\n3. timeout 60 fgraph -d .../.fgraph about mix-three --through: exit=0. Lines: S-0003#1 once. No term reached.\n4. timeout 60 fgraph -d .../.fgraph graph: exit=0. Nodes: each of the 3 terms once, each of the 3 work items once, each of the 3 standing lines once. Edges: is a mix-one -> mix-two and part of mix-two -> mix-one, once each.\n5. timeout 60 fgraph -d .../.fgraph shortfall: exit=0. All seven kinds print (0); no term or line listed.\n\nFalsifier not met: no read timed out (exit 124), none exited non-zero, none listed a term or a line twice."

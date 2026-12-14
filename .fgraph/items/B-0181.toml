@@ -32,9 +32,10 @@ commit = "5cf03040e777e0b0ad85666f0f1ec473b55df31b"
 
 [[tasks]]
 id = "T-1719"
-state = "backlog"
+state = "started"
 title = "Say what a guard Task changes in the helps of commit and complete -> fgraph commit --help and fgraph complete --help print it"
 description = "Changes src/flowgraph/parser/commit.py (the help of ID), src/flowgraph/parser/item_commands.py (the help of --commit of complete, its present text kept as the prefix tests/parser/test_complete.py pins) and tests/functional/test_guard_task_helps.py (the xfail mark removed in this same commit). The tool descriptions of commit and complete in fgraph mcp are not changed, so the ceiling of the listed tools stays 19550. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit.\nOut of bounds: src/flowgraph/cli.py, src/flowgraph/mcp/moves.py, src/flowgraph/parser/add.py, src/flowgraph/parser/added.py, src/flowgraph/parser/refusals.py, tests/parser/test_complete.py, docs."
 check = "uv run pytest -q --runxfail tests/functional/test_guard_task_helps.py"
 expected_output = "The help of the id of fgraph commit says \"fgraph refuses a Task that changes no file\"; the help of --commit of fgraph complete keeps its text and adds \"the red proof takes the files under development.test_paths from the commit given; a guard Task that changes no file is completed at a commit that changes no file outside the record\"; tests/functional/test_guard_task_helps.py holds no xfail mark and passes."
 created = 2026-12-14 11:58:47+00:00
+started = 2026-12-14 12:54:49+00:00

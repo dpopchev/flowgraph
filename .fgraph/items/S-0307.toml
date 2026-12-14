@@ -70,12 +70,13 @@ commit = "17fc236fb9634332571a85dd4307391edb02a3ea"
 
 [[tasks]]
 id = "T-1765"
-state = "backlog"
+state = "started"
 title = "Write the side of a term into the domain model"
 description = "Changes docs/domain-model.md alone, near its lines 1367-1368. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"is_a, part_of and side\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, where it lists the keys of the JSON of fgraph terms, lists them as name, means, \"is_a, part_of and side\", and says that the side is read from the name and stored nowhere."
 created = 2026-12-14 21:09:07+00:00
+started = 2026-12-14 21:14:39+00:00
 
 [[knowledge]]
 kind = "finding"

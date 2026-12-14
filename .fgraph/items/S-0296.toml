@@ -37,12 +37,13 @@ commit = "c0033d7c4f806bef5fe569b3b87eb15c505a666c"
 
 [[tasks]]
 id = "T-1692"
-state = "backlog"
+state = "started"
 title = "Write the diagram of the terms -> terms_mermaid returns the flowchart text of the terms named"
 description = "Changes src/flowgraph/across/term_mermaid.py and tests/across/test_term_mermaid.py, both new. terms_mermaid reads the terms as the list of fgraph terms reads them, the names given narrowing them the same way, and returns text that ends with a newline: the line \"flowchart TD\"; one node line per term, sorted by name, two spaces, the id t_ and the name with each - written _, then the name in quotes in square brackets; one edge line per relation whose two ends are drawn, sorted by the name of its source, then its kind with is-a before part-of, then its target, written SOURCE -->|KIND| TARGET with the two ids. The prefix keeps a word of Mermaid out of an id, and a name holds no underscore, so two names never share an id. A record with no term gives \"flowchart TD\" alone. Tests, each seen failing first: the three terms of the criterion, the exact text; no term; one name given, its node alone and no edge; two names given with the edge between them; a term with both an is-a and a part-of, the order of its edges.\nOut of bounds: the format is not wired here; the documents of the terms, the parser and the command line are not changed."
 check = "uv run pytest -q tests/across/test_term_mermaid.py"
 expected_output = "The module src/flowgraph/across/term_mermaid.py with terms_mermaid(store, names), which returns the Mermaid flowchart of the terms of the record, or of the terms named, and its tests in tests/across/test_term_mermaid.py."
 created = 2026-12-14 08:33:21+00:00
+started = 2026-12-14 08:34:56+00:00
 
 [[tasks]]
 id = "T-1693"

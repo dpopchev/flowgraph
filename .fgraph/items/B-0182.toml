@@ -24,3 +24,12 @@ check = "uv run pytest -q tests/functional/test_term_help.py"
 guard = true
 expected_output = "tests/functional/test_term_help.py, two tests marked pytest.mark.xfail(strict=True), one running fgraph add term --help and one fgraph relate --help in process with no record, each asserting exit 0 and a text that says it is written on main alone and that the branch of a work item refuses it."
 created = 2026-12-14 13:01:18+00:00
+
+[[tasks]]
+id = "T-1723"
+state = "backlog"
+title = "Say in the helps of add term and relate where a term and a relation are written -> both name main alone and the branch of a work item that refuses them"
+description = "Changes src/flowgraph/parser/base.py (new_command takes a description and hands it to the subparser), src/flowgraph/parser/add.py (the command term passes its description), src/flowgraph/parser/item_commands.py (the command relate passes its description) and tests/functional/test_term_help.py (the xfail marks removed in this same commit). The refusal itself, raised in src/flowgraph/development/scope.py for a branch named for a work item, is not changed; the helps describe what fgraph does today. The tool descriptions of add_term and relate are not changed, so the ceiling of the listed tools stays. Run make check with PYTHONDONTWRITEBYTECODE=1 after the last edit and before the commit.\nOut of bounds: src/flowgraph/cli.py, src/flowgraph/development/scope.py, src/flowgraph/mcp/adds.py, src/flowgraph/mcp/terms.py, docs, every other test file."
+check = "uv run pytest -q --runxfail tests/functional/test_term_help.py"
+expected_output = "fgraph add term --help and fgraph relate --help each exit 0 and print a description saying that a term, or a relation, is written on main alone and that a call on the branch of a work item, wi/ID-slug, is refused; tests/functional/test_term_help.py holds no xfail mark and passes."
+created = 2026-12-14 13:01:21+00:00

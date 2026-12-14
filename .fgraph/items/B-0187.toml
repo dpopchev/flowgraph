@@ -14,3 +14,9 @@ observed = "fgraph add task --help exits 0 and describes the title as \"a verb, 
 expected = "fgraph add task --help exits 0 and describes the title as an action verb and its work object, and says that the result is written in --output"
 steps = "fgraph add task --help"
 seen_on = "9a4bad6e7"
+
+[[knowledge]]
+kind = "finding"
+text = "Also stating the old form, from the note of the session of ~/.claude of 2026-12-14 (its S-0069) and the schema of the tool: the tool add_task of fgraph mcp describes its title as \"what is true once done\", the words every add tool uses, while S-0301#3 makes the title of a Task an action verb and its work object. Not in the steps of B-0187, which run the command line alone: its drafter says whether the tool description joins this Bug (the ceiling of tests/mcp/tools/test_listed_size.py then moves by the size measured, B-0154#2) or is filed on its own."
+noted = 2026-12-14 17:28:00+00:00
+mark = "open"

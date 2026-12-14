@@ -9,7 +9,6 @@ from tests.functional.command import fgraph
 pytestmark = pytest.mark.functional
 
 
-@pytest.mark.xfail(strict=True)
 def test_the_help_of_the_title_of_a_task_states_the_rule(tmp_path: Path) -> None:
     outcome = fgraph(["add", "task", "--help"], tmp_path)
     help_text = " ".join(outcome.out.split())
@@ -17,7 +16,6 @@ def test_the_help_of_the_title_of_a_task_states_the_rule(tmp_path: Path) -> None
     assert (outcome.status, rule in help_text) == (0, True)
 
 
-@pytest.mark.xfail(strict=True)
 def test_the_help_of_output_says_the_result_is_written_once_here(tmp_path: Path) -> None:
     outcome = fgraph(["add", "task", "--help"], tmp_path)
     help_text = " ".join(outcome.out.split())

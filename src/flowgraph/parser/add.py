@@ -36,11 +36,21 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
         help="a case, an input and its output, in place of --then; once per case, 2 or more",
     )
     task = new_command(kinds, "task", "a deliverable of a work item, with its output")
-    task.add_argument("title", metavar="TITLE", help="a verb, the artifact and its target state")
+    task.add_argument(
+        "title",
+        metavar="TITLE",
+        help="an action verb and its work object, with no arrow or target state; "
+        "its result is written in --output",
+    )
     task.add_argument(
         "--parent", required=True, metavar="ID", help="the work item it is written for"
     )
-    task.add_argument("--output", required=True, metavar="TEXT", help="the expected output")
+    task.add_argument(
+        "--output",
+        required=True,
+        metavar="TEXT",
+        help="the expected output: the result of the Task, written once here",
+    )
     task.add_argument(
         "--check",
         metavar="COMMAND",

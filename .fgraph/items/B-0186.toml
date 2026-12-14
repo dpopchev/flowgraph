@@ -35,3 +35,12 @@ description = "Changes src/flowgraph/tracker/new_lines.py (the description of th
 check = "uv run pytest -q --runxfail tests/functional/test_printed_spike_line.py"
 expected_output = "The add line fgraph tracker drift and fgraph tracker pull print for a counterpart of the kind spike holds, in its --description, the text of the counterpart then each of the lines \"falsified by:\" and \"budget:\" the text lacks, with no text after the colon and no TODO, so fgraph add spike refuses the line as printed with the line that says how to write them, and takes it once they are filled in; a text holding both lines is printed as today; the lines of the other kinds are unchanged. tests/functional/test_printed_spike_line.py holds no xfail mark and passes."
 created = 2026-12-14 22:36:07+00:00
+
+[[tasks]]
+id = "T-1786"
+state = "backlog"
+title = "Write the lines of a Spike's add line into the reference"
+description = "Changes docs/reference.md alone, near its lines 2555-2556. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
+check = "git grep -q -F \"with no text after the colon\" -- docs/reference.md"
+expected_output = "docs/reference.md, after its sentence on the parts of the criterion printed as TODO, says that the add line of a Spike ends its description with the lines falsified by: and budget: its text lacks, each \"with no text after the colon\", to fill before the line is run, and that fgraph add spike refuses the line until then."
+created = 2026-12-14 22:36:08+00:00

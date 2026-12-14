@@ -24,7 +24,7 @@ invariants = [
 
 [[tasks]]
 id = "T-1757"
-state = "started"
+state = "completed"
 title = "Write the criterion test of S-0306"
 description = "Changes tests/functional/test_amend_spike_description.py alone, a new file run in process through tests/functional/command.py. The lines of the add are those of src/flowgraph/spike/description.py. Run it once with --runxfail before the commit and see the marked cases fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_amend_spike_description.py"
@@ -32,6 +32,8 @@ guard = true
 expected_output = "tests/functional/test_amend_spike_description.py, run in process on a record with a Spike in Backlog added with both lines: fgraph amend Q-0001 --description with a text lacking budget:, lacking falsified by:, lacking both, and a blank one each exits 2 with the last line the refusal fgraph add spike gives for that lack, word for word, and fgraph show of the Spike reads the same before and after, these cases marked pytest.mark.xfail(strict=True); a description holding both lines exits 0, \"amended Q-0001\", and is shown, unmarked since it holds today."
 created = 2026-12-14 20:51:01+00:00
 started = 2026-12-14 20:51:34+00:00
+completed = 2026-12-14 20:53:07+00:00
+commit = "8daf0d0ec687d62471446e7e0752e3ad956551fa"
 
 [[tasks]]
 id = "T-1758"

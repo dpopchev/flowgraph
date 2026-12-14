@@ -16,3 +16,12 @@ invariants = [
     "a title that opens with Handle, Update or Work on is named with the verb it opens with",
     "a title of the form that opens with another verb is added with no such line, exit 0",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "How a Task title that is not of the form is told is not decided: the inbox note of 2026-12-14 that S-0301 is filed from offers a refusal at fgraph add task or a warning. The developer decides when the item is ordered; the invariants of S-0301 say the title is named and hold under each. Not chosen by the coordinator."
+noted = 2026-12-14 09:08:04+00:00
+mark = "open"
+about = [
+    "task",
+]

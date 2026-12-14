@@ -58,12 +58,13 @@ commit = "d828eb16b717266230e864c3e37923c188e5c762"
 
 [[tasks]]
 id = "T-1787"
-state = "backlog"
+state = "started"
 title = "Write the lines of a Spike's add line into the domain model"
 description = "Changes docs/domain-model.md alone, near its lines 3311-3316. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"with no text after the colon\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, in its lines on the add lines fgraph tracker pull lists, says that the add line of a Spike ends its description with the lines falsified by: and budget: its text lacks, each \"with no text after the colon\"."
 created = 2026-12-14 22:36:08+00:00
+started = 2026-12-14 22:45:09+00:00
 
 [[knowledge]]
 kind = "finding"

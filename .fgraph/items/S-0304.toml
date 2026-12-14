@@ -23,13 +23,14 @@ invariants = [
 
 [[tasks]]
 id = "T-1748"
-state = "backlog"
+state = "started"
 title = "Write the criterion test of S-0304"
 description = "Changes tests/functional/test_shortfall_parts.py alone, a new file run in process through tests/functional/command.py. Run it once with --runxfail before the commit and see the two marked tests fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_shortfall_parts.py"
 guard = true
 expected_output = "tests/functional/test_shortfall_parts.py, run in process on a record built as the Given says with src/order.py, the subjects of term-no-module read from fgraph shortfall --format json, five tests: order-line is not listed and line-note, part of order-line part of order, is not listed, each marked pytest.mark.xfail(strict=True); order is not listed, order-tag stays listed and note stays listed, unmarked since they hold today."
 created = 2026-12-14 19:54:29+00:00
+started = 2026-12-14 20:21:54+00:00
 
 [[tasks]]
 id = "T-1749"

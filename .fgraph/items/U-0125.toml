@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "S-0299"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-u0125 on 2026-12-14 in a plain clone of main at 0895d3bb4 with README.md edited. (a) make check: exit 0, \"9768 passed\", \"[DONE] all checks passed\"; .git/check-passed held 5912df39b39adad735261bd7037e8171c7f7fbf3307639d28e61c1131b13e1eb, equal to the sha256 of git diff HEAD then git status --porcelain. (b) PYTEST_ADDOPTS=--no-such-flag make check, the tree unchanged: exit 2, \"make: *** [mk/python.mk:101: test] Error 4\"; the marker absent, though (a) had left it. (c) make check: exit 0, marker equal to the digest 5912df39...; after one more line appended to README.md the digest was 090e0c09... and the marker still 5912df39..., no match. The commit half of the invariants is the hook's, seen live on 2026-12-14: the last commits of U-0125 (T-1721 at 51f19cd15) and of S-0299 (T-1717 at a75da0c8f) went through the commit hook after a passing make check, and T-1717 had been refused before U-0125 landed. Invariants 1, 2 and 3 held for a tracked file; an untracked file's edit is not seen by the digest (U-0125#1)."
+on = 2026-12-14 12:52:45+00:00
+
 [criterion]
 given = "the worktree of a started work item whose last open Task is edited, its check green"
 when = "the lane runs make check in that worktree, then the tool commit of fgraph for that Task"

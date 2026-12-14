@@ -1,5 +1,5 @@
 id = "S-0301"
-state = "started"
+state = "completed"
 title = "A developer is told when the title of a Task opens with a verb that names no change"
 description = "Filed from an inbox note of the session of the instructions of the developer, of 2026-12-14 (align fgraph), its fifth output wanted, and rewritten on 2026-12-14 by the decision S-0301#3: the title of a Task is an action verb and its work object, and its result is written once, in its expected output, so no arrow is asked of a title and fgraph checks only the verbs that name no change: Handle, Update and Work on. Told by a warning, exit 0, never a refusal (S-0301#2, kept in S-0301#3). fgraph amend of a title stays silent; the Tasks the record already holds are not rechecked."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-14 09:07:49+00:00
 started = 2026-12-14 17:10:50+00:00
+completed = 2026-12-14 17:27:22+00:00
 agent = "haiku-s0301"
+commit = "85ef189a0"
 
 [criterion]
 given = "a record with a Story"

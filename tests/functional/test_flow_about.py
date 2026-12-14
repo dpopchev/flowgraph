@@ -98,23 +98,17 @@ def flow(record: tuple[Path, FakeGit], *argv: str) -> Outcome:
     return fgraph_on_fake(["flow", *argv], top, repo, NOW)
 
 
-MARK = pytest.mark.xfail(strict=True, reason="fgraph flow takes no --about until T-1690")
-
-
-@MARK
 def test_the_text_counts_the_weeks_and_lists_the_bugs_and_the_work_that_can_start(
     record: tuple[Path, FakeGit],
 ) -> None:
     assert flow(record, "--about", "shipment", "--weeks", "3").out == TEXT
 
 
-@MARK
 def test_the_document_holds_the_same_counts_and_ids(record: tuple[Path, FakeGit]) -> None:
     out = flow(record, "--about", "shipment", "--weeks", "3", "--format", "json").out
     assert json.loads(out) == DOCUMENT
 
 
-@MARK
 def test_a_name_that_is_no_term_exits_two_and_is_named(record: tuple[Path, FakeGit]) -> None:
     refused = flow(record, "--about", "nope")
     assert (refused.status, "nope" in refused.err) == (2, True)

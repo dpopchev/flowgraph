@@ -1,0 +1,16 @@
+id = "B-0189"
+state = "backlog"
+title = "Cut the Task titles fgraph seed writes with an arrow and a target state from every one to none"
+description = "Found by the draft of B-0187 on 2026-12-15: beside the help and the docs, which B-0187 covers, the code of fgraph itself writes a Task title in the old form, against the standing decision S-0301#3. It is one line of src/flowgraph/command/seed.py, a module that stands at 250 lines, the limit; the draft's sample kept it at 250 and make check passed; no doc shows the title and no test pins \"-> committed\". Filed on its own and not folded into B-0187, whose steps and expected name the help of fgraph add task alone. Its Tasks are drafted before its start; the drafter runs the steps and makes the observed exact."
+about = [
+    "task",
+]
+complexity = "low"
+created = 2026-12-14 22:51:11+00:00
+filed_during = "B-0187"
+
+[criterion]
+observed = "fgraph seed exits 0 and gives each Task it adds the title \"Write NAME -> committed\", NAME the file the Task writes: an arrow and a target state in the title of a Task. Read in the code on main at 4ff0efd4d by drafter haiku-b0187 (src/flowgraph/command/seed.py line 158), not run: the exact lines fgraph show prints are for its drafter to run and write here."
+expected = "fgraph seed exits 0 and gives each Task it adds the title \"Write NAME\", an action verb and its work object with no arrow, its result in its expected output; fgraph show of that Task prints no \" -> \" in its title line."
+steps = "fgraph seed work --landed 1\nfgraph -d work show T-0001"
+seen_on = "0.58.0"

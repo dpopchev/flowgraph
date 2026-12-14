@@ -48,3 +48,12 @@ description = "Changes src/flowgraph/development/spike_task.py (new: the check b
 check = "uv run pytest -q --runxfail tests/functional/test_spike_task_built.py"
 expected_output = "With the development on, fgraph add task on a Spike with no --check adds the Task as a guard, with or without --guard, its check the read of the progress entries of that Spike for one that starts with \"Proposed answer: \", built from the id of the Spike; any add of a Task on a Spike that holds a Task not removed is refused, exit 2, nothing added, with \"Q-0001 holds its one Task, T-0001: a Spike holds one Task\"; a --check given on the first Task of a Spike is taken as today; a Task of a Story with no --check is refused as today; with the development off nothing changes. tests/functional/test_spike_task_built.py holds no xfail mark and passes."
 created = 2026-12-14 22:14:33+00:00
+
+[[tasks]]
+id = "T-1782"
+state = "backlog"
+title = "Write the one Task of a Spike into the reference"
+description = "Changes docs/reference.md alone, near its lines 862 and 1212. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
+check = "git grep -q -F \"a Spike holds one Task\" -- docs/reference.md"
+expected_output = "docs/reference.md, in its paragraph on adding a Task with --check and in its line on the tool add_task, says that \"a Spike holds one Task\": added with no --check it is a guard whose check fgraph builds, the built check shown, it needs jq on the machine, and a second Task is refused with its line."
+created = 2026-12-14 22:14:34+00:00

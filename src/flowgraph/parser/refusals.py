@@ -29,6 +29,7 @@ from flowgraph.criterion import (
     FailingTestError,
     InvariantsError,
 )
+from flowgraph.criterion.seen_on import SeenOnError
 from flowgraph.development import GateError, GitError
 from flowgraph.development.approval import ApprovalError
 from flowgraph.development.commit_held import CommitNotHeldError
@@ -165,6 +166,7 @@ REFUSED = (
     InvariantsError,
     CasesError,
     FailingTestError,
+    SeenOnError,
     ComparisonError,
     DecisionError,
     NoPartError,

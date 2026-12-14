@@ -41,7 +41,9 @@ class AmendArguments(ItemArguments):
         default=None,
         description="the commands that reproduce it from an empty repository, of a Bug",
     )
-    seen_on: str | None = Field(default=None, description="the version it was seen on, of a Bug")
+    seen_on: str | None = Field(
+        default=None, description="a version or a commit sha it was seen on, of a Bug"
+    )
     hypothesis: str | None = Field(default=None, description="the question, of a Spike")
     option: list[str] = Field(default_factory=list)
     measure: list[str] = Field(default_factory=list)

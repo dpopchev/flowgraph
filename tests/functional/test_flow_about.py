@@ -83,8 +83,8 @@ def record(tmp_path: Path) -> tuple[Path, FakeGit]:
     repo.dated(repo.commit_all(top, "fix: a.py", "a.py"), NOW - 16 * DAY)
     for argv in (
         ["add", "story", "Story 4", *CRITERION, "--about", "shipment"],
-        ["add", "bug", "Bug 1", *BUG, "--steps", "run it", "--seen-on", "a commit", *ABOUT],
-        ["add", "bug", "Bug 2", *BUG, "--steps", "run it", "--seen-on", "a commit", *ABOUT],
+        ["add", "bug", "Bug 1", *BUG, "--steps", "run it", "--seen-on", "0123abc", *ABOUT],
+        ["add", "bug", "Bug 2", *BUG, "--steps", "run it", "--seen-on", "0123abc", *ABOUT],
         ["add", "task", "Task 4", "--parent", "B-0002", "--output", "an output"],
         ["start", "B-0002"],
     ):

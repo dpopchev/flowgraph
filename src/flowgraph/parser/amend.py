@@ -104,7 +104,8 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
     amend.add_argument(
         "--seen-on",
         metavar="TEXT",
-        help="what it was seen on, of a Bug; with --steps for one filed before",
+        help="what it was seen on, of a Bug: a version (0.58.0, v0.58.0 or fgraph 0.58.0) or a "
+        "commit sha of 7 to 40 hex digits; with --steps for one filed before",
     )
     amend.add_argument(
         "--test",

@@ -13,7 +13,7 @@ from tests.functional.command import Session, fgraph
 
 pytestmark = pytest.mark.functional
 
-BUG = {"title": "a bug title", "observed": "O", "expected": "E", "seen_on": "v1"}
+BUG = {"title": "a bug title", "observed": "O", "expected": "E", "seen_on": "0.58.0"}
 TEST = "tests/x.py::test_y"
 AMENDED = "tests/x.py::test_z"
 REFUSED_ARGV = ["add", "bug", "a bug title", "--observed", "O", "--expected", "E"]
@@ -69,7 +69,7 @@ def test_add_bug_with_steps_and_a_test_is_a_tool_error(served: dict[str, Any]) -
 def test_add_bug_with_steps_and_a_test_holds_the_last_line_of_the_command(
     served: dict[str, Any], capsys: pytest.CaptureFixture[str]
 ) -> None:
-    both = [*REFUSED_ARGV, "--steps", "fgraph init", "--test", TEST, "--seen-on", "v1"]
+    both = [*REFUSED_ARGV, "--steps", "fgraph init", "--test", TEST, "--seen-on", "0.58.0"]
     fgraph(both, served["root"])
     assert text(served["both"]) == capsys.readouterr().err.splitlines()[-1]
 
@@ -81,6 +81,6 @@ def test_add_bug_with_neither_steps_nor_a_test_is_a_tool_error(served: dict[str,
 def test_add_bug_with_neither_holds_the_last_line_of_the_command(
     served: dict[str, Any], capsys: pytest.CaptureFixture[str]
 ) -> None:
-    neither = [*REFUSED_ARGV, "--seen-on", "v1"]
+    neither = [*REFUSED_ARGV, "--seen-on", "0.58.0"]
     fgraph(neither, served["root"])
     assert text(served["neither"]) == capsys.readouterr().err.splitlines()[-1]

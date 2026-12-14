@@ -29,7 +29,7 @@ BEFORE = make_work_item(
 HOLDING = make_work_item(
     make_work_item_id(BUG, 1),
     "t",
-    make_reproduced("it fails", "it works", "run it", "v1"),
+    make_reproduced("it fails", "it works", "run it", "0.58.0"),
     "",
     CREATED,
 )
@@ -39,12 +39,12 @@ STORY_ITEM = make_work_item(
 
 
 def test_a_bug_filed_before_given_both_becomes_a_reproduced() -> None:
-    amended = amended_work_item(BEFORE, Amendment(steps="run it", seen_on="v1"))
-    assert amended.criterion == Reproduced("it fails", "it works", "run it", "v1")
+    amended = amended_work_item(BEFORE, Amendment(steps="run it", seen_on="0.58.0"))
+    assert amended.criterion == Reproduced("it fails", "it works", "run it", "0.58.0")
 
 
 @pytest.mark.parametrize(
-    "amendment", [Amendment(steps="run it"), Amendment(seen_on="v1")], ids=["steps", "seen_on"]
+    "amendment", [Amendment(steps="run it"), Amendment(seen_on="0.58.0")], ids=["steps", "seen_on"]
 )
 def test_a_bug_filed_before_given_one_alone_is_refused(amendment: Amendment) -> None:
     with pytest.raises(
@@ -55,18 +55,18 @@ def test_a_bug_filed_before_given_one_alone_is_refused(amendment: Amendment) -> 
 
 
 def test_a_reproduced_given_seen_on_alone_keeps_its_steps() -> None:
-    amended = amended_work_item(HOLDING, Amendment(seen_on="v2"))
-    assert amended.criterion == Reproduced("it fails", "it works", "run it", "v2")
+    amended = amended_work_item(HOLDING, Amendment(seen_on="0.58.1"))
+    assert amended.criterion == Reproduced("it fails", "it works", "run it", "0.58.1")
 
 
 def test_a_reproduced_given_steps_alone_keeps_what_it_was_seen_on() -> None:
     amended = amended_work_item(HOLDING, Amendment(steps="run that"))
-    assert amended.criterion == Reproduced("it fails", "it works", "run that", "v1")
+    assert amended.criterion == Reproduced("it fails", "it works", "run that", "0.58.0")
 
 
 def test_a_reproduced_given_expected_alone_keeps_both() -> None:
     amended = amended_work_item(HOLDING, Amendment(expected="it works well"))
-    assert amended.criterion == Reproduced("it fails", "it works well", "run it", "v1")
+    assert amended.criterion == Reproduced("it fails", "it works well", "run it", "0.58.0")
 
 
 def test_a_blank_steps_is_not_amended_in() -> None:
@@ -82,4 +82,4 @@ def test_a_story_refuses_both_options() -> None:
             r"it states a Given / When / Then$"
         ),
     ):
-        amended_work_item(STORY_ITEM, Amendment(steps="run it", seen_on="v1"))
+        amended_work_item(STORY_ITEM, Amendment(steps="run it", seen_on="0.58.0"))

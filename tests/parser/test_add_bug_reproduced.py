@@ -4,7 +4,8 @@ import argparse
 
 import pytest
 
-from flowgraph.criterion import EmptyPartError, Reproduced
+from flowgraph.criterion import Reproduced
+from flowgraph.criterion.seen_on import SeenOnError
 from flowgraph.parser.arguments import build_command_line
 from flowgraph.parser.stated import criterion_added
 
@@ -43,10 +44,14 @@ def test_an_add_with_both_files_a_reproduced() -> None:
     )
 
 
-@pytest.mark.parametrize(
-    ("steps", "seen_on", "part"), [(" ", "v", "steps"), ("s", "\n", "seen_on")]
-)
-def test_a_blank_text_is_refused_naming_the_part(steps: str, seen_on: str, part: str) -> None:
+@pytest.mark.parametrize(("steps", "seen_on"), [(" ", "v"), ("s", "\n")])
+def test_a_seen_on_that_is_no_form_is_refused_with_the_line_of_the_two_forms(
+    steps: str, seen_on: str
+) -> None:
     args = parsed([*BASE, "--steps", steps, "--seen-on", seen_on])
-    with pytest.raises(EmptyPartError, match=rf"^{part} is empty$"):
+    with pytest.raises(SeenOnError) as refused:
         criterion_added(args)
+    assert str(refused.value) == (
+        "--seen-on takes a version (0.58.0, v0.58.0 or fgraph 0.58.0) or a commit sha of 7 to 40 "
+        f"hex digits, not '{seen_on}'"
+    )

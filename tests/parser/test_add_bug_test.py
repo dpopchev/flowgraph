@@ -10,7 +10,7 @@ from flowgraph.parser.stated import criterion_added
 
 pytestmark = pytest.mark.edge
 
-BASE = ["add", "bug", "a title", "--observed", "o", "--expected", "e", "--seen-on", "v1"]
+BASE = ["add", "bug", "a title", "--observed", "o", "--expected", "e", "--seen-on", "0.58.0"]
 
 
 def parsed(argv: list[str]) -> argparse.Namespace:
@@ -20,7 +20,7 @@ def parsed(argv: list[str]) -> argparse.Namespace:
 
 def test_an_add_with_a_test_files_a_failing() -> None:
     args = parsed([*BASE, "--test", "tests/x.py::test_y"])
-    assert criterion_added(args) == Failing("o", "e", "tests/x.py::test_y", "v1")
+    assert criterion_added(args) == Failing("o", "e", "tests/x.py::test_y", "0.58.0")
 
 
 def test_an_add_with_steps_and_a_test_exits_2_naming_both(

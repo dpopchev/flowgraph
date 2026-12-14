@@ -19,3 +19,13 @@ invariants = [
     "OrderLine, whose name read as words joined by - is a term, is not listed",
     "a module that is not valid Python is skipped, exit 0",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The kind of S-0297 as written lists 447 types on the record of flowgraph, too long to read: measured by drafter sonnet-s0297 on 2026-12-14 on main at 81cabdb27, before any Task, as the description of S-0297 asked. Its probe read the top-level classes of the Python modules under src: 457 classes in 167 modules, none invalid; 19 named by a term by an exact match of the name read as words, 438 not, of which 129 are error classes, 18 Enum subclasses and 291 the rest; a sample build of the kind in a clone since removed printed \"type-no-term (447)\" (project terms, the shipped name rule) and 891 lines for the whole of fgraph shortfall, more than every other kind together. Narrowings counted on the 438, none chosen: (A) the classes that derive from an exception or end in Error left out, 309; (B) A and the Enum subclasses left out, 291; (C) only the types of a module or folder named after a term, 277; (D) A and C together, 188; (E) only the types of the modules no term names, 161; (F) only the types of the 24 packages named after no term, 395, or 279 without errors. Each narrowing adds a rule to the invariants of S-0297, a change of its criterion for the developer. Also found: the reader of types of S-0294 cannot be imported by the shortfall package, the about package importing it already, so the draft moves it to a package of its own; the draft holds five Tasks, its wiring changing 35 existing tests that pin the list of the kinds and the size of the tools array (19478 to 19489). No Task is filed: the developer decides first whether the kind is narrowed, kept as written or removed."
+noted = 2026-12-14 08:56:34+00:00
+mark = "open"
+about = [
+    "term",
+    "model",
+]

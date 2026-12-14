@@ -1,5 +1,5 @@
 id = "S-0303"
-state = "started"
+state = "completed"
 title = "fgraph commit refuses the last open Task of a work item until the gate has passed on its tree"
 description = "Filed as written from the inbox note of the session of ~/.claude of 2026-12-14 (its Bug B-0173): the rule that make check runs once per work item on its last Task, before that Task's commit (B-0166#3 of ~/.claude), did not hold when only written in the lane's instructions (5 of 8 lanes, and one more on 2026-12-14, ran it after the last commit). ~/.claude now enforces it by a hook on the tool commit and a marker make check leaves in the git dir; fgraph commit typed in Bash and other clients are not covered. Constraint: the gate is the one development.gate names, run on the worktree as it is at the commit."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-14 11:32:19+00:00
 started = 2026-12-14 19:22:05+00:00
+completed = 2026-12-14 19:47:51+00:00
 agent = "sonnet-s0303"
+commit = "9a934ecaf"
 
 [criterion]
 given = "a started work item with one open Task, its check green, and a gate named by development.gate"

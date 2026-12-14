@@ -21,7 +21,7 @@ invariants = [
 
 [[tasks]]
 id = "T-1731"
-state = "started"
+state = "completed"
 title = "Write the criterion test of S-0302"
 description = "Changes tests/functional/test_bug_seen_on_form.py alone, a new file run in process through tests/functional/command.py. Run it once with --runxfail before the commit and see the marked tests fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_bug_seen_on_form.py"
@@ -29,6 +29,8 @@ guard = true
 expected_output = "tests/functional/test_bug_seen_on_form.py, run in process on a record: fgraph add bug with a seen on of 0.58.0, v0.58.0, \"fgraph 0.58.0\", a sha of 7 and one of 40 hex digits is added, exit 0, unmarked since it holds today; with \"a commit\", 0.58, a sha of 6 hex digits, an upper-case sha, a version with text around it, or a blank, it exits 2 with a last line that names a version and a commit sha and nothing is added, marked pytest.mark.xfail(strict=True); fgraph amend of the seen on of a Bug in the Backlog takes and refuses the same, marked pytest.mark.xfail(strict=True)."
 created = 2026-12-14 18:29:01+00:00
 started = 2026-12-14 18:29:53+00:00
+completed = 2026-12-14 18:31:18+00:00
+commit = "68cce16fff6d2a4572ee6191eac4501c2f0898a9"
 
 [[tasks]]
 id = "T-1732"

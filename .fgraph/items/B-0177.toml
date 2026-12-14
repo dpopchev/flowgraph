@@ -19,7 +19,7 @@ seen_on = "fgraph 0.57.0"
 
 [[tasks]]
 id = "T-1710"
-state = "started"
+state = "completed"
 title = "Write the steps of B-0177 as a strict xfail test -> tests/functional/test_dir_names_record_inside.py pins the refusal that names the record inside"
 description = "Changes tests/functional/test_dir_names_record_inside.py alone, a new file. The steps of B-0177 run fgraph seed, which a test may not run as a process (the conftest of the tests refuses an fgraph process outside its process tests), so the test builds the record folder by writing its config.toml and runs the command in process, as tests/functional/test_dir_no_record.py does. Run it once with --runxfail before the commit and see it fail.\nOut of bounds: every file under src and docs, tests/conftest.py, and every other test file."
 check = "uv run pytest -q tests/functional/test_dir_names_record_inside.py"
@@ -27,6 +27,8 @@ guard = true
 expected_output = "The functional test tests/functional/test_dir_names_record_inside.py, one test marked pytest.mark.xfail(strict=True), that builds a folder holding a record folder .fgraph with its config.toml, runs fgraph -d of the folder status in process, and asserts exit 2, no file changed, and a last line \"fgraph: error: --dir DIR holds no record: no config.toml and no items in it; its record is DIR/.fgraph\", the folder written as it was given."
 created = 2026-12-14 11:01:20+00:00
 started = 2026-12-14 11:10:31+00:00
+completed = 2026-12-14 11:11:22+00:00
+commit = "93fd1395ea40b162c6cb8d5fa8a6909da0f6a65f"
 
 [[tasks]]
 id = "T-1711"

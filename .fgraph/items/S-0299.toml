@@ -15,6 +15,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-14 12:52:40+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0299 on 2026-12-14 on main after ad649fe93, in a throwaway record made by fgraph init. fgraph add spike \"A\" --hypothesis \"if x then y\" --description \"Compare two parsers.\": exit 2, \"fgraph: error: a Spike's --description has no falsified by: line and no budget: line; give each on its own line, as falsified by: what would show the hypothesis wrong / budget: the time or the runs the test takes\", 0 items. With --description \"falsified by: y is not seen\": exit 2, \"fgraph: error: a Spike's --description has no budget: line; give each on its own line, as budget: the time or the runs the test takes\", 0 items. With no --description: exit 2, the same line as the first, 0 items. fgraph add spike \"B\" with the two lines \"falsified by: y is not seen\" and \"budget: one run\": exit 0, \"added Q-0001\", 1 item. Invariants 1 and 2 held, one run each."
+on = 2026-12-14 12:53:56+00:00
+
 [criterion]
 given = "a record"
 when = "the developer runs fgraph add spike with a hypothesis and a description"

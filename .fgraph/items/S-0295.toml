@@ -24,7 +24,7 @@ invariants = [
 
 [[tasks]]
 id = "T-1685"
-state = "started"
+state = "completed"
 title = "Write the criterion of S-0295 as a strict xfail test -> tests/functional/test_flow_about.py holds its Given, When and four invariants"
 description = "Changes tests/functional/test_flow_about.py (new) and tests/functional/fake_git.py. In tests/functional/fake_git.py the fake gains dates, a dict of sha to datetime, and a helper dated(sha, when); nothing reads them yet. The test builds at a fixed clock: a term; two completed Stories about it whose commits changed one file each, dated in different weeks; one commit of no item of the term that changed one of those files, dated; one open Bug about it in the Backlog and one started; a Story about it in the Backlog that can start; one completed Story about another term. Invariant 1: with --weeks 3, the counts per week of the work items completed about the term and of the commits that changed its files, in the text and in --format json. Invariant 2: the ids of the two open Bugs and of the Story that can start. Invariant 3: --about of a name that is no term exits 2 and the error line names it. Invariant 4: fgraph flow with no --about prints the text and the JSON it prints today, asserted outside the mark or with a positive assert so the strict mark holds. The mark stays on until the last Task of S-0295 removes it.\nOut of bounds: every file under src."
 check = "uv run pytest -q tests/functional/test_flow_about.py"
@@ -32,6 +32,8 @@ guard = true
 expected_output = "The functional test tests/functional/test_flow_about.py, its tests marked pytest.mark.xfail(strict=True), that runs fgraph flow --about on the fake git at a fixed clock and asserts the four invariants of S-0295; the fake git of tests/functional/fake_git.py holds a date per commit."
 created = 2026-12-14 08:05:27+00:00
 started = 2026-12-14 08:06:59+00:00
+completed = 2026-12-14 08:09:38+00:00
+commit = "232c29311555d0baaa72b56bc1b2611f90b0798d"
 
 [[tasks]]
 id = "T-1686"

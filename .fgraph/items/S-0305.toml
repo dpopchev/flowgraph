@@ -10,6 +10,6 @@ complexity = "medium"
 created = 2026-12-14 11:32:25+00:00
 
 [criterion]
-given = "a record with the term order and the term order-line related part-of order, and a module order.py defining the types Order and OrderLine"
+given = "a record with the term order and the term order-line related part-of order, and a module src/order.py defining the types Order and OrderLine"
 when = "the developer runs fgraph about order-line"
-then = "its model lists the type OrderLine with its path order.py, read from the module of its whole, exit 0"
+then = "its model lists the type OrderLine with its path src/order.py, read from the module of its whole, exit 0"

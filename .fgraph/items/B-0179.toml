@@ -10,6 +10,6 @@ created = 2026-12-14 09:07:08+00:00
 
 [criterion]
 observed = "Exit 0. The help says nothing of what a landing prints or does after the merge."
-expected = "Exit 0. The help says that a landing prints \"landed ID at SHA\", then \"run: WHEN -> THEN\", then starts the next work item that can start."
+expected = "Exit 0. The help says that a landing prints \"landed ID at SHA\", then \"run: WHEN -> THEN\" for its criterion, then starts the next work item of the Feature the landed one is under, or prints \"not started: WHY\" when that one cannot start; and that it then prints what the delivery did, \"pushed main to REMOTE\", \"tagged TAG at SHA\" and \"installed: CMD passed\", each under its key."
 steps = "fgraph land --help"
 seen_on = "fgraph 0.57.0"

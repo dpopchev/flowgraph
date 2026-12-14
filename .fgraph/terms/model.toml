@@ -1,3 +1,6 @@
 name = "model"
 meaning = "The types of the code of the module or package named after a term, each with its bases and fields, read from the code and never stored."
 added = 2026-12-14 07:11:02.701094+00:00
+part_of = [
+    "term",
+]

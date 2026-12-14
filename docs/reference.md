@@ -612,8 +612,14 @@ paths of a named `git mv`, so the brief names both paths of a rename (B-0062). I
 not complete the Task. It commits every changed file that its brief names, whatever the title or expected output of another open Task of the work item names, with no warning about another Task's file (B-0133); a changed file its brief does not name is refused (B-0098). It runs the check of the Task first, in the worktree of the work item, files not committed
 included, and a check that exits with another status than 0 refuses the commit, exit 2, with
 `T-0001 cannot commit: its check "<command>" exited with status <n>` (B-0093); a Task with no
-check runs none. A changed file the brief does not name refuses the whole commit, exit 2,
-and nothing is committed:
+check runs none. The commit of the last open Task of a work item, every other Task of it
+completed or removed, then runs the gate of `development.gate` in the worktree, after the check
+of the Task, and a gate that exits with another status than 0 refuses the commit, exit 2, with
+`T-0001 cannot commit: it is the last open Task of S-0001 and its gate development.gate =
+"<command>" exited with status <n> -- nothing is committed`. No gate is run with another Task
+open, with no gate set, with the development off or with the work item blocked; `fgraph land`
+keeps its own run of the gate. A changed file the brief does not name refuses the whole commit,
+exit 2, and nothing is committed:
 
 ```sh
 fgraph commit T-0001 --message 'fix: name the gate'

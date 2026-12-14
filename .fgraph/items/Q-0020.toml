@@ -48,6 +48,17 @@ about = [
     "record",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "The question of Q-0020#2 is filed as B-0177 and is no longer open: the refusal of fgraph -d of a folder that holds a record folder is to name that folder, decided by the developer on 2026-12-14 (go) from the recommendation of the coordinator. Run again that day by subagent haiku-s0294 on fgraph 0.57.0: fgraph seed of a new folder exit 0, fgraph -d of that folder exit 2 with \"holds no record: no config.toml and no items in it\", fgraph -d of the .fgraph inside exit 0."
+noted = 2026-12-14 09:04:20+00:00
+about = [
+    "record",
+]
+supersedes = [
+    "Q-0020#2",
+]
+
 [[progress]]
 text = "Proposed answer: no. The mixed cycle is allowed and no read of the record is wrong on it: the three reads end, and each lists every term and every line once.\n\nProposed decision: keep the mixed cycle (mix-one is-a mix-two, mix-two part-of mix-one) as allowed, as a standing line for the coordinator to note; file no Bug.\n\nProbe, on a seeded record (local/scratch/q20/rec, untracked, fgraph 0.57.0 run from this worktree), terms mix-one, mix-two, mix-three (mix-three outside the cycle), one work item and one standing line per term. fgraph relate exit 0 for both edges.\n\n1. timeout 60 fgraph -d .../.fgraph about mix-one --through: exit=0. Terms: mix-two once. Lines: S-0002#1 once, S-0001#1 once.\n2. timeout 60 fgraph -d .../.fgraph about mix-two --through: exit=0. Terms: mix-one once. Lines: S-0002#1 once, S-0001#1 once.\n3. timeout 60 fgraph -d .../.fgraph about mix-three --through: exit=0. Lines: S-0003#1 once. No term reached.\n4. timeout 60 fgraph -d .../.fgraph graph: exit=0. Nodes: each of the 3 terms once, each of the 3 work items once, each of the 3 standing lines once. Edges: is a mix-one -> mix-two and part of mix-two -> mix-one, once each.\n5. timeout 60 fgraph -d .../.fgraph shortfall: exit=0. All seven kinds print (0); no term or line listed.\n\nFalsifier not met: no read timed out (exit 124), none exited non-zero, none listed a term or a line twice."
 noted = 2026-12-14 06:56:33+00:00

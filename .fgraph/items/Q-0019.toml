@@ -21,3 +21,13 @@ measures = [
     "what is written by hand for each term",
     "files of the package changed, estimated from the code",
 ]
+
+[[tasks]]
+id = "T-1675"
+state = "backlog"
+title = "Write the comparison of Q-0019 -> a progress note on Q-0019 that opens with its proposed answer"
+description = "Read-only on every tracked file: the one write is the progress note, made in the worktree of Q-0019 with the tool note, kind progress. For each option, answer the five questions of the description of Q-0019 from a read of the record of flowgraph and of one seeded record made with fgraph seed in the untracked scratch folder, and write down which read answered which question. For the second and third options, sketch what a read would print on the seeded record and estimate from the code the files of the package it would change; build nothing. Count for each option the facts it keeps in two homes and what a term asks to be written by hand. State which standing line, if any, the proposed option would supersede. At the budget with no option ahead of the glossary, the note says so and proposes glossary."
+check = "uv run fgraph show Q-0019 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'"
+guard = true
+expected_output = "A progress note on Q-0019 whose text starts with \"Proposed answer: \" and one of its three options, then the proposed decision, then one row per option with its value on each of the four measures and the run or the read that shows it."
+created = 2026-12-14 06:54:37+00:00

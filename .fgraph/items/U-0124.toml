@@ -19,22 +19,28 @@ then = "the run prints what it printed before the change and starts at most 10 g
 
 [[tasks]]
 id = "T-1704"
-state = "backlog"
+state = "completed"
 title = "Write the count of the asks that locate the record as a strict xfail test -> tests/functional/test_locate_reads.py holds it"
 description = "Changes tests/functional/fake_git.py and tests/functional/test_locate_reads.py (new). Why: no test counts the asks of the port of git, and an Upkeep lands with its count pinned; the behavior of locating the record on main, in a worktree, with -d, from a subfolder and with an ignored record is already pinned by existing tests the drafter named in U-0124#1's draft. The list locates is added beside the counters the fake already keeps, which stay as they are. Run the test once without the mark before committing and quote the count each run makes at the parent: it must be above 10, or the test pins nothing.\nOut of bounds: every file under src; the existing assertions of tests/functional/fake_git.py and its other counters."
 check = "uv run pytest -q tests/functional/test_locate_reads.py"
 guard = true
 expected_output = "The fake git of tests/functional/fake_git.py records one entry per ask of open_git, current_branch, ignores, find_branches, find_worktree and find_worktrees in a list locates; the test tests/functional/test_locate_reads.py, marked pytest.mark.xfail(strict=True), builds a repository on main with 12 terms and 3 Stories started in their worktrees, runs fgraph flow --about TERM --weeks 4 and fgraph status on the fake, and asserts the output each printed and that locates holds at most 10 entries per run."
 created = 2026-12-14 10:13:28+00:00
+started = 2026-12-14 10:17:42+00:00
+completed = 2026-12-14 10:19:58+00:00
+commit = "30405ce827fe0f4cab206a85e70cb0648b2b8d60"
 
 [[tasks]]
 id = "T-1705"
-state = "backlog"
+state = "completed"
 title = "Remember the answers of one open_git for one run -> a run asks git once for the work tree of a directory, its branch, its ignore, its branches and its worktrees"
-description = "Changes src/flowgraph/development/remembered_git.py (new), src/flowgraph/store_views.py, tests/development/commit/test_remembered_git.py (new) and tests/functional/test_locate_reads.py (the xfail mark removed). The memo lives one run, one call of the composition of the stores, and no git command changes. The unit tests: one directory asked twice opens once; a read is answered once per arguments; adding a worktree forgets what was kept, so a branch read after it sees the new worktree; a directory with no work tree is kept as none; two directories are kept apart. Before writing, read the path of a landing (the merge, the removal of a worktree, the steps after it) and of fgraph start, and say in the hand-back whether a read after one of them could get a stale answer from the memo; if one could, forget the memo there too only if the file is named here, else block this Task waiting on coordinator with the line. If the count of the guard with 3 started Stories on their own branches stays above 10 after the memo, block this Task waiting on coordinator with the count by ask, and do not shrink the test. Type the forget callback with a Callable, no type ignore. Run make check before the commit.\nOut of bounds: src/flowgraph/cli.py (248 lines, not grown); src/flowgraph/development/git.py and the adapters of git; src/flowgraph/development/worktrees.py; what any command prints."
+description = "Changes src/flowgraph/development/remembered_git.py (new), src/flowgraph/store_views.py, tests/development/commit/test_remembered_git.py (new) and tests/functional/test_locate_reads.py (the xfail mark removed). The memo lives one run, one call of the composition of the stores, and no git command changes. It keeps the work tree per directory, none included, and answers current_branch and ignores once per arguments; it answers every find_branches(pattern) of one work tree from a single listing of all its branches, filtered by the pattern, and every find_worktree(branch) from a single find_worktrees, so the asks no longer grow with the number of started items; adding a worktree forgets what was kept. The unit tests: one directory asked twice opens once; a read is answered once; two patterns are answered from one listing and match what the port answers for each; two branches are answered from one list of worktrees; adding a worktree forgets what was kept, so a branch read after it sees the new worktree; a directory with no work tree is kept as none; two directories are kept apart. A pattern the filter cannot answer as git would (a character class, a double star) is passed to the port as it is, never guessed. The paths of a landing and of a start were read by the lane and use the raw open_git, which the memo does not wrap, so no stale answer reaches a read. If the count of the guard with 3 started Stories on their own branches stays above 10 after this, block this Task waiting on coordinator with the count by ask, and do not shrink the test. Type the forget callback with a Callable, no type ignore. Run make check before the commit.\nOut of bounds: src/flowgraph/cli.py (248 lines, not grown); src/flowgraph/development/git.py and the adapters of git; src/flowgraph/development/worktrees.py; what any command prints."
 check = "uv run pytest -q --runxfail tests/functional/test_locate_reads.py tests/development/commit/test_remembered_git.py"
 expected_output = "The module src/flowgraph/development/remembered_git.py holds remembered(open_git), which returns the same work tree for one directory and answers current_branch, find_branches, find_worktree, find_worktrees and ignores once per arguments, and forgets them when a worktree is added; the composition of the stores wraps its open_git with it; tests/development/commit/test_remembered_git.py pins it; tests/functional/test_locate_reads.py holds no xfail mark and passes."
 created = 2026-12-14 10:13:30+00:00
+started = 2026-12-14 10:19:59+00:00
+completed = 2026-12-14 10:34:02+00:00
+commit = "88ab93df7d330452a4818fe9d54c72c546c330a7"
 
 [[knowledge]]
 kind = "finding"
@@ -45,3 +51,8 @@ about = [
     "worktree",
     "term",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1705 answers find_branches and find_worktree from one listing each instead of once per arguments: with the memo per arguments the guard counted 11 asks for fgraph flow --about and 12 for fgraph status, 3 started Stories on their own branches, one find_branches and one find_worktree per started item (lane sonnet-u0124, 2026-12-14). Its check, its files and the target of U-0124 are unchanged; the how of the memo changes, within the file the Task names. Decided by the coordinator under the word of the developer of 2026-12-14 to go through the Backlog one item at a time."
+noted = 2026-12-14 10:26:39+00:00

@@ -120,6 +120,9 @@ class FakeGit:
     """The time of each commit a test dated, by its sha; a commit not dated has none."""
     since_reads: list[datetime] = field(default_factory=list)
     """The time each read of the commits since a time asked for, one entry per git command."""
+    locates: list[str] = field(default_factory=list)
+    """The name of each ask that locates the record or the work tree: open_git, current_branch,
+    ignores, find_branches, find_worktree, find_worktrees; one entry per ask."""
 
     def __post_init__(self) -> None:
         self.checkout.mkdir(parents=True, exist_ok=True)
@@ -296,6 +299,7 @@ class FakeGit:
         write_tree(path, {}, commit.tree)
 
     def find_worktree(self, branch: str) -> Path | None:
+        self.locates.append("find_worktree")
         return next((path for path, on in self.worktrees.items() if on == branch), None)
 
     def uncommitted(self, top: Path) -> list[str]:
@@ -472,6 +476,7 @@ class FakeGit:
 
     def open_git(self, directory: Path) -> WorkTree | None:
         """The OpenGit of the repository: the work tree the directory is inside, or None."""
+        self.locates.append("open_git")
         inside = [path for path in (directory, *directory.parents) if path in self.worktrees]
         if not inside:
             return None
@@ -480,11 +485,13 @@ class FakeGit:
             path=top,
             commit_files=partial(self.commit_files, top),
             add_worktree=partial(self.add_worktree, top),
-            current_branch=lambda: self.worktrees[top],
-            find_branches=lambda like: sorted(name for name in self.heads if fnmatch(name, like)),
+            current_branch=lambda: self.located("current_branch", self.worktrees[top]),
+            find_branches=lambda like: self.located(
+                "find_branches", sorted(name for name in self.heads if fnmatch(name, like))
+            ),
             find_worktree=self.find_worktree,
-            find_worktrees=lambda: list(self.worktrees),
-            ignores=lambda path: self.ignore_rule(top, path) is not None,
+            find_worktrees=lambda: self.located("find_worktrees", list(self.worktrees)),
+            ignores=lambda path: self.located("ignores", self.ignore_rule(top, path) is not None),
             ignore_rule=partial(self.ignore_rule, top),
             checked_out_at=self.checked_out_at,
             checked_out_with_tests=self.checked_out_with_tests,
@@ -529,6 +536,11 @@ class FakeGit:
             identity_known=lambda: self.refusing_commits != NO_IDENTITY,
             merge_branch=partial(self.merge_branch, top),
         )
+
+    def located[T](self, ask: str, answer: T) -> T:
+        """The answer, after noting the ask in locates."""
+        self.locates.append(ask)
+        return answer
 
     def open_git_but(self, **steps: Callable[..., Any]) -> OpenGit:
         """The open_git of the repository with the steps given in place of its own, by field."""

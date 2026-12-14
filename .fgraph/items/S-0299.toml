@@ -20,7 +20,7 @@ invariants = [
 
 [[tasks]]
 id = "T-1714"
-state = "started"
+state = "completed"
 title = "Write the criterion of S-0299 as a functional test -> tests/functional/test_spike_description_lines.py pins the refusal and the add"
 description = "Changes tests/functional/test_spike_description_lines.py alone, a new file; in process, as the other functional tests. Run it once with --runxfail before the commit and see the refusal tests fail (the drafter saw 3 failed, 1 passed).\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_spike_description_lines.py"
@@ -28,6 +28,8 @@ guard = true
 expected_output = "tests/functional/test_spike_description_lines.py, its tests of the refusal (a Spike's description without falsified by:, without budget:, and with neither) marked pytest.mark.xfail(strict=True), its test of a Spike added with both lines plain, since it holds today."
 created = 2026-12-14 11:33:10+00:00
 started = 2026-12-14 11:45:51+00:00
+completed = 2026-12-14 11:46:39+00:00
+commit = "1df4b6d8353dba5bb310937bf190794ca2b84974"
 
 [[tasks]]
 id = "T-1715"

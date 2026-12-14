@@ -24,7 +24,7 @@ invariants = [
 
 [[tasks]]
 id = "T-1779"
-state = "started"
+state = "completed"
 title = "Write the criterion test of S-0311"
 description = "Changes tests/functional/test_spike_task_built.py alone, a new file run in process through tests/functional/command.py and tests/functional/fake_git.py, built as tests/functional/test_complete_guard_brief_words.py is. The check it expects, word for word: fgraph show Q-0001 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'. Run it once with --runxfail before the commit and see the two marked tests fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_spike_task_built.py"
@@ -32,6 +32,8 @@ guard = true
 expected_output = "tests/functional/test_spike_task_built.py, run in process on a record with the development on and a Spike in Backlog with no Task, two tests marked pytest.mark.xfail(strict=True): fgraph add task with a title, --parent Q-0001 and --output, with no --check, exits 0 with \"added T-0001 to Q-0001\", and fgraph show T-0001 --format json reads guard true and the check that reads the progress entries of Q-0001 for one that starts with \"Proposed answer: \"; a second fgraph add task on that Spike exits 2 with the last line \"fgraph: error: Q-0001 holds its one Task, T-0001: a Spike holds one Task\" and the Spike still holds one Task. One unmarked test that holds today: a Task of a Story added with no --check is refused with the line fgraph gives today."
 created = 2026-12-14 22:14:31+00:00
 started = 2026-12-14 22:15:06+00:00
+completed = 2026-12-14 22:15:36+00:00
+commit = "cea025554953479607bb27706e1ecf23b77bc662"
 
 [[tasks]]
 id = "T-1780"

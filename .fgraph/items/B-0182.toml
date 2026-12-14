@@ -12,6 +12,9 @@ started = 2026-12-14 13:46:36+00:00
 completed = 2026-12-14 16:07:59+00:00
 agent = "haiku-b0182"
 commit = "f68f5065d"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-14 16:08:03+00:00 },
+]
 
 [criterion]
 observed = "Each exits 0. Neither help says where a term or a relation may be written."

@@ -42,3 +42,13 @@ description = "Changes src/flowgraph/parser/land_command.py and tests/functional
 check = "uv run pytest -q --runxfail tests/functional/test_land_help_pull_request.py"
 expected_output = "fgraph land --help prints a description that holds the six phrases of the criterion test, exit 0, and tests/functional/test_land_help_pull_request.py holds no xfail mark and passes."
 created = 2026-12-14 09:33:10+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The expected of B-0178, B-0179 and B-0180 were amended before their first Task, each holding one claim of the inbox note that the code does not make; agreed by the developer on 2026-12-14 (go) with their seven Tasks. From the drafts of haiku-b0178, haiku-b0179 and haiku-b0180 on main at 4eaf10ebe, fgraph 0.58.0, each claim read in the code and none run against a tracker: (1) a landing through a pull request does not refuse --approved, the option is parsed and the hold is skipped, so the help says no --approved is needed; its three waiting lines print under development.approver = developer alone, and its exit status while it waits is 0, read and not run; (2) a landing starts the first work item in the Backlog of the Feature the landed one is under, or prints \"not started: WHY\", and starts nothing after a standalone item, so \"the next work item that can start\" is not what it does; (3) the approval is also the merge of a pull request on that path, so \"on the command line alone\" takes that exception. Decided with them: B-0178 lands first and moves the parser of land to a module of its own, the parser of the item commands standing at 249 of 250 lines; B-0179 also names the push, tag and install lines with their keys. Left out and open: a rerun while the pull request is still open prints \"its pull request URL is open: ID waits for its merge\", which no help says; the reference of the docs says such a landing \"takes no --approved\", the wording (1) corrects in the help alone; no drafter ran make check, the type check or the three changes together."
+noted = 2026-12-14 09:33:50+00:00
+mark = "open"
+about = [
+    "landing",
+    "pull-request",
+]

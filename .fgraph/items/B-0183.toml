@@ -62,6 +62,15 @@ check = "git grep -q \"reads as paths: \" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md says, in its paragraph on the files a commit must change at fgraph complete, that the refusal names the words read as paths, with the words \"reads as paths: \"; that the add of a guard Task of a Spike warns of such a word; and, where it says what of a started Task is amended, that its expected output is amended with a deviation while its title and its check are amended in Backlog alone."
 created = 2026-12-14 19:50:03+00:00
 
+[[tasks]]
+id = "T-1747"
+state = "backlog"
+title = "Write the words of the refusal and the amend of an output into the reference"
+description = "Changes docs/reference.md alone, near its lines 626-628, its paragraph on the lines an add writes on stderr, and its paragraph on fgraph amend of a started Task. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
+check = "git grep -q \"reads as paths: \" -- docs/reference.md"
+expected_output = "docs/reference.md shows the refusal line of fgraph complete with its ending \"; its brief reads as paths: WORDS\", names the warning fgraph add task writes for a guard Task of a Spike among the lines an add writes on stderr, and says under fgraph amend that the expected output of a started Task is amended with --deviation while its title and its check are amended in Backlog alone."
+created = 2026-12-14 19:50:06+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The fix of B-0183 is not decided, for the developer when it is ordered: the refusal prints the words it read as paths; or a one-segment directory word such as wi/ is not read as a path; or a guard Task is exempt at a commit of the record alone; or fgraph add task warns. Also open: whether fgraph amend of a started Task takes its expected output with a deviation, as it takes its description. The answer of Q-0021 bears on it: under the option built-in check the Task of a Spike gets its check from fgraph and names no path."

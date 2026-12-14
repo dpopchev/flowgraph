@@ -90,8 +90,8 @@ def _term_no_module(
 def _package_no_term(
     store: Store, exists: Exists, listing: Listing, modules: Modules
 ) -> list[Finding]:
-    """The packages named after no project term; no module known, nothing is listed."""
-    return packages_no_term([name for name, _ in _project_terms(store)], modules)
+    """The packages named after no term of the record, either side; no module known, none listed."""
+    return packages_no_term(store.terms.find_term_names(), modules)
 
 
 def _path_gone(store: Store, exists: Exists, renamed: Renamed) -> list[Finding]:

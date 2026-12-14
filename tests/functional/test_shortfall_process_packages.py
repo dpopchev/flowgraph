@@ -26,14 +26,12 @@ def packages_listed(cwd: Path) -> list[object]:
     return [each["subject"] for each in found]
 
 
-@pytest.mark.xfail(strict=True, reason="B-0184: the process terms are not given to the kind")
 def test_a_package_named_after_a_term_of_the_process_is_not_listed(tmp_path: Path) -> None:
     fgraph(["add", "term", "story", "--means", "a unit of new behavior"], tmp_path)
     package_at(tmp_path, "story")
     assert "story" not in packages_listed(tmp_path)
 
 
-@pytest.mark.xfail(strict=True, reason="B-0184: the process terms are not given to the kind")
 def test_a_package_named_after_a_term_put_on_the_process_is_not_listed(tmp_path: Path) -> None:
     fgraph(["add", "term", "gadget", "--means", "a small device"], tmp_path)
     fgraph(["amend", "gadget", "--side", "process"], tmp_path)

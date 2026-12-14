@@ -1,0 +1,21 @@
+id = "Q-0021"
+state = "backlog"
+title = "Settled: how fgraph makes or enforces the one Task of a Spike"
+description = "Filed from an inbox note of the session of the instructions of the developer, of 2026-12-14 (align fgraph), its first unknown and its second output wanted, as written: a Spike's one Task, enforced or made by fgraph. Today the instructions tell every repository to add that Task as a guard whose check reads the progress entries of the Spike for a line that starts with \"Proposed answer: \", and whose text names no path, since fgraph complete reads a named path as a file the commit must change; the note says the model of the spike kind declares the kind only. The two options are the note's, not decided there; the two measures and the two lines below are the coordinator's, the note giving none.\nfalsified by: neither option removes a rule from the instructions: each still needs the same lines written for every repository; the answer is then that the Task stays as it is.\nbudget: one read of the code of fgraph complete and of the spike kind, and one seeded record per option.\nHalt at the landing: the developer picks the option; the lane proposes it."
+about = [
+    "spike",
+    "task",
+    "guard",
+]
+complexity = "low"
+created = 2026-12-14 09:07:42+00:00
+
+[criterion]
+options = [
+    "built-in check: fgraph provides the check of the one Task of a Spike",
+    "flag: fgraph add task takes a flag that makes a progress-only Task",
+]
+measures = [
+    "rules about the Task of a Spike that the instructions of the developer still have to state for every repository",
+    "files of the package changed, estimated from the code",
+]

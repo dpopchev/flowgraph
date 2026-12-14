@@ -1007,6 +1007,8 @@ its count and each linked item is one line, its id, its bucket and its title.
   It is derived from the code and nothing is stored. It reads Python types alone
   (`src/flowgraph/about/model.py`), a relation of two words showing as a field. The module
   is matched by the name rule of `fgraph shortfall`.
+  A term that is part of another is also read from the modules of its part-of ancestors
+  (S-0305): only the types named after it are listed, each line marked "(via WHOLE)".
   Left out: a field set in a method, a type defined only in the init module of a package,
   and a type whose name matches a term while its module is named after another. A module
   that is not valid Python is left out and named on the error stream.

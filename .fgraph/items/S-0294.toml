@@ -16,6 +16,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-14 07:52:10+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "verified: at 98ffba5cb on main (checkout head ebeacf2e2, fgraph 0.57.0), by runner sonnet-s0294 on 2026-12-14 in a throwaway repository of its own, committed and clean, holding the terms order, widget and broken, a module order with class Base (ident: int) and class Order(Base) (customer: str, lines: list[str], total: float = 0.0), and a module broken holding \"def (\". Invariant 1: fgraph about order exit 0, the text printed model (2) with Base and its field ident: int, Order(Base) and its fields customer: str, lines: list[str], total: float, each with the path of the module; --format json exit 0 with model holding that path and the two types, bases and fields as name and annotation; the tool about of fgraph mcp answered text byte-equal to the JSON of the command. Invariant 2: fgraph about widget exit 0, no model section, nothing on the error stream, \"model\": [] in the JSON. Invariant 3: fgraph about broken exit 0, no model, and on the error stream \"fgraph: warning: src/broken.py is not valid Python: left out of the model of broken\". Invariant 4: git status empty before and after the reads of order (text and JSON), broken and widget, the md5 listing of every file outside .git identical, no __pycache__ made. One run per invariant, none retried. The tool about takes directory and id alone, a format argument refused."
+on = 2026-12-14 07:53:49+00:00
+
 [criterion]
 given = "a repository whose record holds the term order and whose code holds a Python module named after it that defines two types, one a kind of the other"
 when = "the developer runs fgraph about order"

@@ -4784,10 +4784,12 @@ fgraph show S-0002
 
 `--title`, `--description`, `--given` and `--when` rewrite the other parts,
 several in one call when given together; `--description ""` clears the
-description. An amend exits 2 and names why when it names no part, when the
-title or a part of the criterion is blank, when the work item is completed or
-removed already, or started and given no deviation, or when the record does not
-hold it.
+description, but amend refuses a Spike's description without
+its `falsified by:` and `budget:` lines, a blank one included: exit 2, nothing
+written, with the line `fgraph add spike` gives. An amend exits 2 and names
+why when it names no part, when the title or a part of the criterion is
+blank, when the work item is completed or removed already, or started and
+given no deviation, or when the record does not hold it.
 
 Once started, or blocked, a work item is amended with `--deviation TEXT`, the
 change to what it was agreed to do: the part is rewritten and the text kept as

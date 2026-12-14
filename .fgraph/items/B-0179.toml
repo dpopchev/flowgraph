@@ -15,6 +15,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-14 09:53:30+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0179 on 2026-12-14 on main at aed8843ba, after 867415fd1 (fgraph 0.58.0), one run of the steps as written, fgraph land --help from an empty directory with no record: exit=0. The help printed, after the paragraph of B-0178: \"A landing prints \"landed ID at SHA\", then \"run: WHEN -> THEN\" for the criterion to run on main at that commit: one line per invariant, a case reading \"run: WHEN with INPUT -> OUTPUT\", the expected of a Bug, nothing for a Spike. Then it starts the next work item of the Feature the landed one is under, or prints \"not started: WHY\" when that one cannot start. Then it prints what the delivery did: \"pushed main to REMOTE\" under delivery.push, \"tagged TAG at SHA\" under delivery.tag, \"installed: CMD passed\" under delivery.install.\" Every phrase of the expected and the three keys found on the help joined on whitespace; the sentence on the next work item read by the coordinator in the verbatim copy. Left out of the help by the lane because the code does not print them: a line for the final push of main, and the installed line when the install fails, which warns instead."
+on = 2026-12-14 09:54:15+00:00
+
 [criterion]
 observed = "Exit 0. The help says nothing of what a landing prints or does after the merge."
 expected = "Exit 0. The help says that a landing prints \"landed ID at SHA\", then \"run: WHEN -> THEN\" for its criterion, then starts the next work item of the Feature the landed one is under, or prints \"not started: WHY\" when that one cannot start; and that it then prints what the delivery did, \"pushed main to REMOTE\", \"tagged TAG at SHA\" and \"installed: CMD passed\", each under its key."

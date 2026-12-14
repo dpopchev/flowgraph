@@ -30,10 +30,21 @@ from flowgraph.development.task_red import check_task_red
 from flowgraph.development.task_run import check_task_run
 from flowgraph.development.task_scope import check_task_in_worktree
 from flowgraph.item.id import is_task_id
+from flowgraph.parser.amend import means_beside
 from flowgraph.record import CONFIG, Config
 from flowgraph.store.store import Store
 from flowgraph.work_item import NoSuchPartError
 from flowgraph.work_item.agent import check_agent_taken
+from flowgraph.work_item.amend_criterion import listed
+
+
+def check_side_alone(args: argparse.Namespace) -> None:
+    """Raise NoSuchPartError for a --side on the id of an item or given beside another part."""
+    if not is_term_id(args.id):
+        raise NoSuchPartError(f"{args.id} has no side: only a term is put on a side by it")
+    beside = (*(("--means",) if args.means is not None else ()), *means_beside(args))
+    if beside:
+        raise NoSuchPartError(f"{args.id} has no {listed(beside)}: --side is given alone")
 
 
 def check_command(
@@ -97,6 +108,8 @@ def check_command(
         raise NoSuchPartError(f"{args.id} has no means: only a term is amended by it")
     if args.command == "amend" and args.name is not None and not is_term_id(args.id):
         raise NoSuchPartError(f"{args.id} has no name: only a term is renamed by it")
+    if args.command == "amend" and args.side is not None:
+        check_side_alone(args)
     if args.command == "hand":
         check_agent_taken(args.id, args.agent, config.development.enabled, record / CONFIG)
         check_agent_limit(args.id, args.agent, store.find_work_item_rows, config)

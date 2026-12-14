@@ -98,7 +98,10 @@ def rename_term_item(old: str, new: str, beside: Sequence[str], store: Store) ->
     if new in names:
         raise TermExistsError(f"the record holds the term {new!r} already")
     renamed = replace(
-        make_term(new, term.meaning, term.added), is_a=term.is_a, part_of=term.part_of
+        make_term(new, term.meaning, term.added),
+        is_a=term.is_a,
+        part_of=term.part_of,
+        side=term.side,
     )
     if id_spelled(new) != new:
         raise TermError(f"{new!r} reads as the id {id_spelled(new)}: a term name is no id")

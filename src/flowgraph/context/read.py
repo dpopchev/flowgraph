@@ -54,8 +54,9 @@ def context_output(
     standing = [entry for entry in live if entry.mark == "standing"]
     questions = [cut_question(knowledge_text([entry], None, None, zone=zone)) for entry in opened]
     names = sorted(store.terms.find_term_names())
-    project = [name for name in names if term_of(name) is TermOf.PROJECT]
-    process = [name for name in names if term_of(name) is TermOf.PROCESS]
+    sides = {name: term_of(name, store.terms.load_term(name).side) for name in names}
+    project = [name for name in names if sides[name] is TermOf.PROJECT]
+    process = [name for name in names if sides[name] is TermOf.PROCESS]
     return session_text(
         status_item(store, tops, limit),
         project,

@@ -55,6 +55,7 @@ class AmendArguments(ItemArguments):
     about: list[str] = Field(default_factory=list, description="a term it is about" + NONE)
     means: str | None = Field(default=None, description="the new meaning of a term")
     name: str | None = Field(default=None, description="the new name of a term")
+    side: str | None = Field(default=None, description="project or process")
     deviation: str | None = Field(
         default=None,
         description="the change to what a started item was agreed to do; needed once started",

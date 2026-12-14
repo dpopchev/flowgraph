@@ -12,8 +12,9 @@ def terms_nothing_is_about(store: Store) -> list[Finding]:
     _, edges = nodes_and_edges(store)
     named = {end for kind, _, end in edges if kind == "about"}
     named |= {term for entry in collected(store) for term in entry.about}
+    held = [store.terms.load_term(name) for name in sorted(store.terms.find_term_names())]
     return [
-        Finding(name, None, store.terms.load_term(name).meaning)
-        for name in sorted(store.terms.find_term_names())
-        if term_of(name) is TermOf.PROJECT and name not in named
+        Finding(term.name, None, term.meaning)
+        for term in held
+        if term_of(term.name, term.side) is TermOf.PROJECT and term.name not in named
     ]

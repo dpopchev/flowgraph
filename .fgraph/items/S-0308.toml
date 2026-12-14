@@ -25,86 +25,113 @@ invariants = [
 
 [[tasks]]
 id = "T-1766"
-state = "backlog"
+state = "completed"
 title = "Write the criterion test of S-0308"
 description = "Changes tests/functional/test_term_side_put.py alone, a new file run in process through tests/functional/command.py, its fixture and helpers as those of tests/functional/test_term_amend.py. Each refusal is pinned by its line, never by its exit status alone, since argparse refuses the unknown flag with exit 2 today. Run it once with --runxfail before the commit and see the six fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_term_side_put.py"
 guard = true
 expected_output = "tests/functional/test_term_side_put.py, run in process on a record with the term sprint, of the project, and the term gate, of the process, six tests each marked pytest.mark.xfail(strict=True): after fgraph amend sprint --side process, exit 0, fgraph terms lists sprint under process; after --side project it is listed under project again; a term put on process is still amended, renamed and removed, each exit 0; a term put on process and renamed stays under process; fgraph amend gate --side project exits 2 with the last line \"fgraph: error: gate cannot be put on a side: it is a term of the process\" and the head of the repository unchanged; on the branch of a work item the command exits 2 with the last line \"fgraph: error: sprint is not put on a side here: the branch wi/S-0001-the-title writes S-0001 alone\"."
 created = 2026-12-14 21:29:28+00:00
+started = 2026-12-14 21:30:11+00:00
+completed = 2026-12-14 21:31:05+00:00
+commit = "9a6da668828b9fad0c4541ab727c1ae01b84852b"
 
 [[tasks]]
 id = "T-1767"
-state = "backlog"
+state = "completed"
 title = "Raise the ceiling of the listed tools by the measured sixty characters"
 description = "Changes tests/mcp/tools/test_listed_size.py alone, as the standing line B-0154#2 rules: the ceiling is raised by the measured size, 19584 to 19644, in a Task that changes only that file. The sixty characters are those of the argument side of the tool amend with the description \"project or process\", measured by the draft of sonnet-s0308 on a base of 19578.\nOut of bounds: every tool description, every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/mcp/tools/test_listed_size.py"
 guard = true
 expected_output = "CEILING of tests/mcp/tools/test_listed_size.py is 19644, with a comment line that says \"19644 with the side of the tool amend, S-0308\"; the test passes."
 created = 2026-12-14 21:29:29+00:00
+started = 2026-12-14 21:31:08+00:00
+completed = 2026-12-14 21:31:24+00:00
+commit = "807fc22c646fa92f2d5995894c69f51fbb007b88"
 
 [[tasks]]
 id = "T-1768"
-state = "backlog"
+state = "completed"
 title = "Keep the side of a term in its file"
 description = "Changes src/flowgraph/term/model.py (the field side of a term, read from and written to its file), src/flowgraph/term/process.py (term_of takes the side held, the project by default, so every call of today stays valid; its docstrings no longer say that nothing in the file says the side) and tests/term/test_term_side.py (new: the side written for the process, read back whole, no key written for the project, a file with no key read as the project, a file with side = \"x\" refused naming the file, one of the 22 names of the process whatever its file says, a name that is none of them taking the side held). The cases are written first and seen failing. Nothing reads the stored side until the next Task. Lines at most 100 characters; a module at most 250 lines.\nOut of bounds: every file under src/flowgraph/across, src/flowgraph/context, src/flowgraph/shortfall, src/flowgraph/parser and src/flowgraph/mcp, the docs, and every other test file."
 check = "uv run pytest -q tests/term/test_term_side.py"
 expected_output = "A term holds its side, a TermOf, the project by default; its file holds the key side = \"process\" for a term of the process and no key for one of the project; a file with no key, or with side = \"project\", reads as of the project, so no file of a record changes; a file with another side is refused naming the file; term_of of src/flowgraph/term/process.py answers the process for one of the 22 names whatever is held, and else the side held. tests/term/test_term_side.py holds its cases, passing."
 created = 2026-12-14 21:29:30+00:00
+started = 2026-12-14 21:31:25+00:00
+completed = 2026-12-14 21:32:36+00:00
+commit = "82a957b05c80e2de08824812869de386a6110c90"
 
 [[tasks]]
 id = "T-1769"
-state = "backlog"
+state = "completed"
 title = "Read the stored side of a term in every list of terms"
 description = "Changes src/flowgraph/across/term_item.py (the text of fgraph terms groups by the side of the term, not of its name), src/flowgraph/across/term_document.py (the side of the JSON, landed with S-0307, is that of the term; the draft did not sample this file), src/flowgraph/context/read.py, src/flowgraph/shortfall/terms.py and src/flowgraph/shortfall/document.py (each reads the side of the terms held, not of their names) and tests/functional/test_term_side_read.py (new, run in process through tests/functional/command.py on a record whose term file is written with the key, since no command writes it until a later Task). The cases are written first and seen failing. src/flowgraph/context/read.py is governed by S-0261#1, which this change does not touch. Lines at most 100 characters; a module at most 250 lines.\nOut of bounds: every file under src/flowgraph/term, src/flowgraph/parser and src/flowgraph/mcp, src/flowgraph/across/term_amend.py, the docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_term_side_read.py"
 expected_output = "On a record whose term file of sprint holds side = \"process\": fgraph terms lists sprint under process; fgraph terms --format json gives it \"side\": \"process\"; fgraph context lists it on its line process:; fgraph shortfall leaves it out of term-nothing-is-about and of term-no-module, as it leaves the 22 names out. tests/functional/test_term_side_read.py holds these four cases, passing."
 created = 2026-12-14 21:29:31+00:00
+started = 2026-12-14 21:32:37+00:00
+completed = 2026-12-14 21:33:47+00:00
+commit = "def629fe78ee67285e638e766b31cf7835bbc257"
 
 [[tasks]]
 id = "T-1770"
-state = "backlog"
+state = "completed"
 title = "Add the move of a term to a side in the store of a record"
 description = "Changes src/flowgraph/across/term_amend.py (the move, and the amend of a term taking a side; the refusal of an amend of one of the 22 names stays by the name alone, so a term of the developer's own on the side of the process is still amended, renamed and removed), src/flowgraph/across/term_rename.py (the renamed term takes the side of the old one: without it a term put on the process goes back to the project at its rename) and tests/across/test_term_side_put.py (new). The cases are written first and seen failing. src/flowgraph/across/term_remove.py is not changed. Nothing calls the move until the next Task. Lines at most 100 characters; a module at most 250 lines.\nOut of bounds: every file under src/flowgraph/parser, src/flowgraph/mcp, src/flowgraph/development and src/flowgraph/term, the docs, and every other test file."
 check = "uv run pytest -q tests/across/test_term_side_put.py"
 expected_output = "A function of src/flowgraph/across/term_amend.py puts a term of the record on a side and saves it; it refuses one of the 22 names of the process, either side, with \"NAME cannot be put on a side: it is a term of the process\", and a term already on the side given with \"NAME is of the process already\" or \"NAME is of the project already\"; a renamed term keeps its side. tests/across/test_term_side_put.py holds its cases, passing."
 created = 2026-12-14 21:29:31+00:00
+started = 2026-12-14 21:33:48+00:00
+completed = 2026-12-14 21:34:52+00:00
+commit = "01384e648cc62606744f18cccf88a48950a5fbeb"
 
 [[tasks]]
 id = "T-1771"
-state = "backlog"
+state = "completed"
 title = "Add the option --side to fgraph amend and to the tool amend"
 description = "Changes src/flowgraph/parser/amend.py (the option --side, its choices project and process), src/flowgraph/parser/command.py (the amend of a term passes the side), src/flowgraph/parser/checks.py (the refusal of --side on the id of an item, \"S-0001 has no side: only a term is put on a side by it\", and of --side beside another part, \"sprint has no --means: --side is given alone\", worded as the lines of --means and --name beside it are), src/flowgraph/development/scope.py (on the branch of a work item, \"sprint is not put on a side here: the branch wi/S-0001-the-title writes S-0001 alone\"; the refusal itself stays, B-0075#3), src/flowgraph/mcp/planning.py (the argument side of the tool amend, described \"project or process\", those words exactly, so the listed tools measure at most 19644), tests/functional/test_term_side_put.py (the six xfail marks removed in this same commit, and a case for each refusal the six do not hold) and tests/mcp/tools/test_amend_side.py (new: the tool amend passes the side to the command). Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name, the ceiling of the listed tools included, is a block waiting on coordinator, with its id and the size measured. Lines at most 100 characters; a module at most 250 lines.\nOut of bounds: every file under src/flowgraph/term and src/flowgraph/across, tests/mcp/tools/test_listed_size.py, src/flowgraph/cli.py, the docs."
 check = "uv run pytest -q --runxfail tests/functional/test_term_side_put.py"
 expected_output = "fgraph amend TERM --side process prints \"put TERM on the side of the process\", exit 0, in a commit of the term file alone, and --side project puts it back; one of the 22 names, a term on that side already, --side beside another part of the amend, --side on the id of an item and a call on the branch of a work item are each refused, exit 2, nothing written, with one line; the tool amend takes side, its description \"project or process\"; tests/functional/test_term_side_put.py holds no xfail mark and passes."
 created = 2026-12-14 21:29:32+00:00
+started = 2026-12-14 21:34:53+00:00
+completed = 2026-12-14 21:39:12+00:00
+commit = "f5d30d808fd16135480c2d445e16964312e63142"
 
 [[tasks]]
 id = "T-1772"
-state = "backlog"
+state = "completed"
 title = "Write the move of a term to a side into the reference"
 description = "Changes docs/reference.md alone, near its lines 21-24, 129-144 and 848. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"fgraph amend widget --side process\" -- docs/reference.md"
 expected_output = "docs/reference.md, after its paragraph on the rename of a term, holds the example \"fgraph amend widget --side process\", what it prints, how it is taken back, and each refusal with its line; where it says the side of the JSON of fgraph terms is read from the name alone it says the process for the 22 names and for a term put there, else the project; its line on the tool amend names side."
 created = 2026-12-14 21:29:33+00:00
+started = 2026-12-14 21:39:13+00:00
+completed = 2026-12-14 21:39:37+00:00
+commit = "afdf59e251d10091d2b163d9d9a82205c7649668"
 
 [[tasks]]
 id = "T-1773"
-state = "backlog"
+state = "completed"
 title = "Write the side of the tool amend into the agents doc"
 description = "Changes docs/agents.md alone, near its line 64. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"or, with side, the side of a term\" -- docs/agents.md"
 expected_output = "docs/agents.md, in its line on the tool amend, says that it changes \"or, with side, the side of a term\", project or process."
 created = 2026-12-14 21:29:34+00:00
+started = 2026-12-14 21:39:38+00:00
+completed = 2026-12-14 21:39:51+00:00
+commit = "a7f6f4131b198ff04f7eb3b78199d27e05b57406"
 
 [[tasks]]
 id = "T-1774"
-state = "backlog"
+state = "completed"
 title = "Write the stored side of a term into the domain model"
 description = "Changes docs/domain-model.md alone, near its lines 1359-1376 and 1402-1404. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"fgraph amend NAME --side process\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md lists side among the keys of a term file, written for the process alone; says that the side of a term is the process for the 22 names and for a term put there with \"fgraph amend NAME --side process\", else the project, in place of \"stored nowhere\"; and names the wording of the refusal on the branch of a work item."
 created = 2026-12-14 21:29:34+00:00
+started = 2026-12-14 21:39:52+00:00
+completed = 2026-12-14 21:42:42+00:00
+commit = "57b8c146466a424677fbf3b0be8521e76c4ad76f"
 
 [[knowledge]]
 kind = "finding"

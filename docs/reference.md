@@ -20,8 +20,9 @@ fgraph show S-0001#1        # the knowledge line of that ref, whole, with what s
 
 `fgraph terms --format json` prints the same terms as one JSON list ordered by name, each with
 name, means, is_a, part_of and side. is_a and part_of hold the terms it is a kind of and part of,
-[] for none. side is "project" or "process", read from the name alone: "process" for the 22 names
-the process of fgraph holds, "project" for every other term. A record with no term prints [].
+[] for none. side is "project" or "process": "process" for the 22 names the process of fgraph
+holds and for a term put there with `fgraph amend TERM --side process`, "project" for every other
+term. A record with no term prints [].
 
 `fgraph terms --format mermaid` draws the same terms as a Mermaid flowchart. For the three terms
 invoice, credit-note (a kind of invoice) and invoice-line (part of invoice) it prints:
@@ -142,6 +143,26 @@ writing nothing for a term of the process, old or new, a term the record lacks, 
 record holds already or that is no term name, a started or blocked work item or Feature about the
 term or holding a line about it (its file on its branch would conflict at the landing), another
 option beside `--name` and `--name` on the id of a work item, a Feature or a Task.
+
+A term of the project is put on the side of the process, and back, with `fgraph amend` and
+`--side`:
+
+```sh
+fgraph amend widget --side process
+fgraph amend widget --side project
+```
+
+The first prints `put widget on the side of the process`, and `fgraph terms` then lists it under
+`process`; the second takes it back and prints `put widget on the side of the project`. The side is
+kept in the file of the term as `side = "process"`, written for the process alone, and the commit
+says `put term widget on the side of the process`. A term put on the process is still amended,
+renamed and removed, and a rename keeps its side. It is written on `main` alone, and exits 2
+writing nothing, with one line each: `gate cannot be put on a side: it is a term of the process`
+for one of the 22 names, either side; `widget is of the process already` (or `of the project`) for
+a term on that side already; `widget has no --means: --side is given alone` for another part of
+the amend beside `--side`; `S-0001 has no side: only a term is put on a side by it` for the id of
+an item; and `widget is not put on a side here: the branch wi/S-0001-the-title writes S-0001
+alone` on the branch of a work item.
 
 An add of a Story, an Upkeep, a Bug, a Spike or a Feature given no `--about` still
 exits 0 and prints its `added ID` line alone on stdout. On stderr it writes one line,
@@ -846,7 +867,7 @@ configuration and config_set sets one key, each called on main.
 config_set refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file and tracker.resolution-text, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
 An agent reads and relates the terms of the record through the tools terms and relate: terms gives
 the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, or with remove takes that relation back, on main
-alone; a term itself is added with the tool add_term, and its meaning is changed in place with the tool amend, which takes means on a term as fgraph amend TERM --means does. It takes name on a term as fgraph amend TERM --name does: the name of a term is changed, everything about it following. The tool terms takes names, a list of text that is empty by default: with names it answers the JSON of only those terms, as fgraph terms --format json NAME... prints it, and a name that is no term is a tool error.
+alone; a term itself is added with the tool add_term, and its meaning is changed in place with the tool amend, which takes means on a term as fgraph amend TERM --means does. It takes name on a term as fgraph amend TERM --name does: the name of a term is changed, everything about it following. It takes side on a term, project or process, as fgraph amend TERM --side does. The tool terms takes names, a list of text that is empty by default: with names it answers the JSON of only those terms, as fgraph terms --format json NAME... prints it, and a name that is no term is a tool error.
 
 ```sh
 claude mcp add fgraph -- fgraph mcp

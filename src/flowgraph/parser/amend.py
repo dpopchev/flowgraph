@@ -151,6 +151,11 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
         "--name", metavar="TERM", help="the new name of a term, everything about it following"
     )
     amend.add_argument(
+        "--side",
+        choices=("project", "process"),
+        help="the side to put a term on, given alone: project or process",
+    )
+    amend.add_argument(
         "--deviation",
         metavar="TEXT",
         help="the change to what a started item was agreed to do; needed to amend one once"

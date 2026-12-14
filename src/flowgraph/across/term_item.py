@@ -156,13 +156,13 @@ def terms_text(store: Store, names: Sequence[str] = ()) -> str:
 
     Each group is under 'project (N)' or 'process (N)', each term two columns in by name with its
     meaning; a group with no term is left out, and one line says so for none. The side of a term
-    is term_of its name, read at each listing and kept nowhere. The names alone, when given.
+    is term_of its name and the side its file says. The names alone, when given.
     """
     terms = terms_held(store, names)
     if not terms:
         return "no terms in the record\n"
     groups = (
-        (side, [term for term in terms if term_of(term.name) is side])
+        (side, [term for term in terms if term_of(term.name, term.side) is side])
         for side in (TermOf.PROJECT, TermOf.PROCESS)
     )
     return "".join(

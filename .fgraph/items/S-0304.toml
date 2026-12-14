@@ -16,6 +16,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-14 20:36:07+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0304 on 2026-12-14 on main after 6eb4aa5cf, in a throwaway record with the terms order, order-line, order-tag, line-note and note, order-line and order-tag part-of order, line-note part-of order-line, and src/order.py defining Order, OrderLine and LineNote. fgraph shortfall, exit 0, prints \"term-no-module (2)\" with \"note  the note\" and \"order-tag  the order-tag\" alone; fgraph shortfall --format json, exit 0, holds under the kind term-no-module the subjects note and order-tag alone. Invariant 1: order and order-line not listed. Invariant 2: line-note, part of order-line part of order, not listed. Invariant 3: order-tag listed. Invariant 4: note listed. The other kinds of that record: term-nothing-is-about (5), the rest 0."
+on = 2026-12-14 20:37:33+00:00
+
 [criterion]
 given = "a record with the term order, the terms order-line and order-tag each related part-of order, the term line-note related part-of order-line, and the term note related to no term, and a module src/order.py defining the types Order, OrderLine and LineNote and no module named after note"
 when = "the developer runs fgraph shortfall"

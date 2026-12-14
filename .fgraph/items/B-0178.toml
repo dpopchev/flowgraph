@@ -1,0 +1,16 @@
+id = "B-0178"
+state = "backlog"
+title = "Cut what a landing through a pull request does that fgraph land --help does not say from every line to none"
+description = "Filed as written from an inbox note of the session of the instructions of the developer, of 2026-12-14 (align fgraph), first of its five lines of what is broken today. Its premise: the developer split the work that day, the instructions configure the steps of an agent session and fgraph is the mechanism, so where the instructions explain a mechanic because the help is silent, the help says it and the instructions cite it. The note says the behavior is told today only by the opening lines of the module of a landing through a pull request and by S-0282#1, from a read of fgraph 0.57.0 not run by this session. Constraint of the note: the help describes what fgraph does today, and no behavior changes with it."
+about = [
+    "landing",
+    "pull-request",
+]
+complexity = "low"
+created = 2026-12-14 09:07:06+00:00
+
+[criterion]
+observed = "Exit 0. The help lists --message, --approved, --decision, --answer, --about and --governs and says nothing of a landing under development.merge = pull-request with tracker.name set."
+expected = "Exit 0. The help also says that under development.merge = pull-request with tracker.name set the landing takes no --approved, the lines it prints while it waits (\"pushed BRANCH to REMOTE\", \"opened its pull request: URL\", \"ID is not completed: it waits for the merge of its pull request -- run fgraph land ID again once it is merged\"), its exit status while it waits, and that the rerun after the merge completes the item."
+steps = "fgraph land --help"
+seen_on = "fgraph 0.57.0"

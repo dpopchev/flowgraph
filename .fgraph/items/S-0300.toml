@@ -1,0 +1,15 @@
+id = "S-0300"
+state = "backlog"
+title = "A developer is told when the description of a Task names a bare file after the first of a group"
+description = "Filed as written from an inbox note of the session of the instructions of the developer, of 2026-12-14 (align fgraph), its fourth output wanted: fgraph brief and fgraph commit read only a path as naming a file, so a bare name after the first of a group names none, and the rule lives today in the prose of the instructions alone; the note counts the form in about 1 Task in 50. Its example: fgraph add task \"Add the cases -> two cases pass\" --parent S-0001 --description \"Changes tests/item/a.py, b.py\" --check \"pytest -q tests/item\". Whether the add is refused, exit 2, or made with the line as a warning, or the line is printed by fgraph brief, is not decided: the open Finding of this item, decided by the developer when it is ordered. Constraint of the note: a new refusal prints the line that fixes it."
+about = [
+    "task",
+    "brief",
+]
+complexity = "low"
+created = 2026-12-14 09:07:47+00:00
+
+[criterion]
+given = "a record with a Story"
+when = "the developer runs fgraph add task with the description \"Changes tests/item/a.py, b.py\""
+then = "a line says that b.py names no file and gives the path to write from the repository root, tests/item/b.py"

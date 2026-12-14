@@ -54,7 +54,6 @@ def turned_on(repo: FakeGit) -> Path:
     return checkout
 
 
-@pytest.mark.xfail(strict=True, reason="S-0311: the check of a Spike's Task is not built yet")
 def test_a_spike_task_added_with_no_check_is_a_guard_with_the_built_check(repo: FakeGit) -> None:
     checkout = turned_on(repo)
     fgraph(ADD_SPIKE, checkout, repo)
@@ -68,7 +67,6 @@ def test_a_spike_task_added_with_no_check_is_a_guard_with_the_built_check(repo: 
     )
 
 
-@pytest.mark.xfail(strict=True, reason="S-0311: a second Task of a Spike is not refused yet")
 def test_a_second_task_of_a_spike_is_refused_and_nothing_is_added(repo: FakeGit) -> None:
     checkout = turned_on(repo)
     fgraph(ADD_SPIKE, checkout, repo)
@@ -76,6 +74,17 @@ def test_a_second_task_of_a_spike_is_refused_and_nothing_is_added(repo: FakeGit)
     refused = fgraph([*ADD_TASK, *OUTPUT], checkout, repo)
     spike = json.loads(fgraph(["show", "Q-0001", "--format", "json"], checkout, repo).out)
     assert (refused.status, refused.err.splitlines()[-1:], len(spike["tasks"])) == (2, [SECOND], 1)
+
+
+def test_a_spike_task_is_added_again_once_the_first_is_removed(repo: FakeGit) -> None:
+    checkout = turned_on(repo)
+    fgraph(ADD_SPIKE, checkout, repo)
+    fgraph([*ADD_TASK, *OUTPUT], checkout, repo)
+    fgraph(["start", "Q-0001"], checkout, repo)
+    worktree = checkout.parent / "project.worktrees" / "Q-0001-settle-the-probe"
+    removed = fgraph(["remove", "T-0001", "--reason", "a wrong brief"], worktree, repo)
+    again = fgraph([*ADD_TASK, *OUTPUT], worktree, repo)
+    assert (removed.status, again.status, again.out) == (0, 0, "added T-0002 to Q-0001\n")
 
 
 def test_a_story_task_added_with_no_check_is_refused_as_today(repo: FakeGit) -> None:

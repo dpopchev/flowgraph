@@ -102,7 +102,7 @@ class TaskArguments(_Item):
     output: str = Field(description="the expected output")
     check: str | None = Field(
         default=None,
-        description="the command that checks it; needed with the development on",
+        description="the command that checks it; needed with the development on, not for a Spike's",
     )
     description: str | None = None
     guard: bool = Field(

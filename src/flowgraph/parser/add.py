@@ -44,7 +44,8 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
     task.add_argument(
         "--check",
         metavar="COMMAND",
-        help="the command that checks the Task; needed with the development on, refused off",
+        help="the command that checks the Task; needed with the development on, refused off,"
+        " not for the Task of a Spike",
     )
     task.add_argument(
         "--guard",

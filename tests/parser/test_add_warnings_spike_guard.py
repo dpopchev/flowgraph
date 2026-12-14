@@ -36,6 +36,21 @@ def test_a_guard_of_a_spike_whose_output_holds_a_slash_word_warns() -> None:
     assert warned() == LINE.format(words="wi/")
 
 
+def test_a_built_guard_of_a_spike_whose_output_holds_a_slash_word_warns() -> None:
+    args = argparse.Namespace(
+        kind="task",
+        title="a title",
+        output="written in wi/",
+        description="",
+        guard=False,
+        check=None,
+        parent="Q-0001",
+        about=None,
+    )
+    warned_of = add_warnings(args, ON, "added T-0001 to Q-0001\n", Path("."))
+    assert warned_of == LINE.format(words="wi/")
+
+
 def test_the_words_are_sorted_and_joined() -> None:
     assert warned(output="in wi/ and src/a.py") == LINE.format(words="src/a.py, wi/")
 

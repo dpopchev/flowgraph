@@ -342,6 +342,24 @@ fgraph about order
 #       lines: list[Line]
 ```
 
+A term that is part of another is also read from the modules of its part-of
+ancestors, nearest first, to any depth (a kind of is not followed). Only the
+types named after the term are listed, by the name rule above, never the other
+types of the whole. Each such line of the text ends "(via WHOLE)", the whole the
+module is named after, and each entry of `model` in the JSON holds `via`, null
+for the module of the term itself. A part with a module of its own lists that
+module first. A part whose type is in no module of its wholes prints no model.
+The path is read from the root of the repository, under `src/`:
+
+```sh
+fgraph about order-line
+# order-line
+#   means  one item of an order
+#   model (1)
+#     OrderLine  src/order.py  (via order)
+#       quantity: int
+```
+
 A module that is not valid Python is left out of the model and named on the
 error stream, the exit status staying 0:
 

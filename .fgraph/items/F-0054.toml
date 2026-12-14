@@ -1,5 +1,5 @@
 id = "F-0054"
-state = "backlog"
+state = "started"
 title = "A developer keeps the domain of a project apart from the process that builds it, in its terms and in every read of them"
 description = "Filed on the word of the developer of 2026-12-14 (split, then agree), from the review of subagent opus-review on main at b0aa36fc1: the side of a term is today the name alone (the 22 of src/flowgraph/term/process.py), no term file says it, fgraph terms --format json and the tool terms do not give it, and fgraph knowledge, fgraph about, fgraph brief and fgraph graph neither group nor filter by it. A Spike under this Feature decides what says the side of a knowledge line before the reads of lines are built, since a rule of the domain (Q-0020#1) and a note on a plan (S-0229#6) are both about term alone. Replaces S-0193#2 once its second criterion lands. Left out: fgraph context and fgraph brief grouping their lines by side; fgraph add term --side; which words of flowgraph itself (lane, runner, guard and the like) move to the side of the process, set by the developer per term; anything a term declares beyond its glossary entry, which Q-0019#2 rules."
 about = [
@@ -9,6 +9,7 @@ about = [
     "graph",
 ]
 created = 2026-12-14 11:34:13+00:00
+started = 2026-12-14 21:09:10+00:00
 criteria = [
     "A developer reads the side of each term, project or process, from fgraph terms --format json and from the tool terms.",
     "A developer puts a term of their own on the side of the process and back, while the 22 names of the process stay on theirs.",

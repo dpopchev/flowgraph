@@ -11,6 +11,9 @@ started = 2026-12-14 21:53:09+00:00
 completed = 2026-12-14 22:03:03+00:00
 agent = "haiku-b0184"
 commit = "7c16487b3"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-14 22:03:03+00:00 },
+]
 
 [criterion]
 observed = "fgraph shortfall exits 0 and prints, as its last two lines, \"package-no-term (1)\" and \"  story\". On the record of flowgraph at b0aa36fc1 the kind lists 24 packages, 11 of them named after a term of the process: bug, criterion, development, feature, record, spike, story, task, term, upkeep, work_item."

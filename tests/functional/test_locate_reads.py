@@ -3,7 +3,7 @@
 Run end to end on the fake of the port of git, tests/functional/fake_git.py, which lists each ask
 that locates (open_git, current_branch, ignores, find_branches, find_worktree, find_worktrees)
 in `locates`. The repository holds 12 terms and 3 Stories about them, each started on its own
-worktree; the run is on the checkout of main. Marked xfail until the asks are remembered.
+worktree; the run is on the checkout of main.
 """
 
 from pathlib import Path
@@ -13,10 +13,7 @@ import pytest
 from tests.functional.command import fgraph_on_fake
 from tests.functional.fake_git import FakeGit
 
-pytestmark = [
-    pytest.mark.functional,
-    pytest.mark.xfail(strict=True, reason="each read of a term locates the record again"),
-]
+pytestmark = pytest.mark.functional
 
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 TERMS = 12

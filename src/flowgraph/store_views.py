@@ -6,6 +6,7 @@ from pathlib import Path
 
 from flowgraph.development.branch_age import aged
 from flowgraph.development.commit import OpenGit
+from flowgraph.development.remembered_git import remembered
 from flowgraph.development.scope import scope_in, within, worktree_of_item
 from flowgraph.development.worktrees import across_worktrees
 from flowgraph.record import Config, Now
@@ -17,6 +18,7 @@ from flowgraph.store.store import OpenStore, Store
 
 def composed(path: Path, open_git: OpenGit, open_store: OpenStore) -> Store:
     """The store of the record at path, across its worktrees and scoped to the work they hold."""
+    open_git = remembered(open_git)
     return within(
         across_worktrees(open_store(path), path, open_git, open_store),
         partial(scope_in, path, open_git),

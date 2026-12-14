@@ -1,0 +1,15 @@
+id = "S-0305"
+state = "backlog"
+title = "A developer reads the types of a part-of term found in the module of its whole from fgraph about TERM"
+description = "Filed as written from the second output of the inbox note of the session of ~/.claude of 2026-12-14 on part-of terms (the read of a term that lists its types), split from the Story on fgraph shortfall on its When. Constraint: nothing is stored on a term (F-0050#2)."
+about = [
+    "term",
+    "model",
+]
+complexity = "medium"
+created = 2026-12-14 11:32:25+00:00
+
+[criterion]
+given = "a record with the term order and the term order-line related part-of order, and a module order.py defining the types Order and OrderLine"
+when = "the developer runs fgraph about order-line"
+then = "its model lists the type OrderLine with its path order.py, read from the module of its whole, exit 0"

@@ -67,13 +67,15 @@ commit = "47864d26dc3e549b8b814e37cc160f4a8a3d1f34"
 
 [[tasks]]
 id = "T-1756"
-state = "started"
+state = "completed"
 title = "Write the model of a part into the reference"
 description = "Changes docs/reference.md alone, near its lines 297-312. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"(via WHOLE)\" -- docs/reference.md"
 expected_output = "docs/reference.md, after its paragraphs on the model of a term in fgraph about, says that a term that is part of another is also read from the modules of its part-of ancestors, nearest first to any depth; that only the types named after the term are listed; that each such line of the text ends \"(via WHOLE)\" and each entry of model in the JSON holds via, null for the module of the term itself; with an example of fgraph about order-line."
 created = 2026-12-14 20:37:04+00:00
 started = 2026-12-14 20:44:14+00:00
+completed = 2026-12-14 20:47:42+00:00
+commit = "62d54db3fce14054cb838bbde278d8a8166853a1"
 
 [[knowledge]]
 kind = "decision"

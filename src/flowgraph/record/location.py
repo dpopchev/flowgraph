@@ -92,9 +92,11 @@ def locate(
     return NotFound(cwd, NAMES)
 
 
-def why_no_record(path: Path) -> str:
-    """The words after `fgraph: error:` for a --dir that holds no record."""
-    return f"--dir {path} holds no record: no config.toml and no items in it"
+def why_no_record(path: Path, is_dir: IsDir) -> str:
+    """The words after `fgraph: error:` for a --dir that holds no record, naming one inside it."""
+    words = f"--dir {path} holds no record: no config.toml and no items in it"
+    inside = path / NAMES[0]
+    return f"{words}; its record is {inside}" if is_dir(inside) else words
 
 
 def why_missing(missing: Missing) -> str:

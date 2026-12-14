@@ -55,7 +55,6 @@ class TestStatusGivenADirectoryThatHoldsTheRecordInItsDotDirectory:
     def test_exits_with_two(self, status: Outcome) -> None:
         assert status.status == 2
 
-    @pytest.mark.xfail(strict=True, reason="B-0177: the refusal does not name the record inside")
     def test_names_the_record_inside_in_its_last_line(self, status: Outcome, target: Path) -> None:
         expected = (
             f"fgraph: error: --dir {target} holds no record: no config.toml and no items in it; "

@@ -189,7 +189,7 @@ def run(
         return serve()
     match locate(cwd, args.dir, is_dir, find_named):
         case Given(located) if not open_store(located).holds_record():
-            write_error(f"{parser.format_usage()}fgraph: error: {why_no_record(located)}\n")
+            write_error(f"{parser.format_usage()}fgraph: error: {why_no_record(located, is_dir)}\n")
             return 2
         case Found(located) | Given(located):
             path = read_record(args.command, located, open_git)

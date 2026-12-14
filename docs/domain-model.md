@@ -1230,9 +1230,15 @@ T-0001 of S-0001 at <sha>`, the sha `fgraph complete T-0001 --commit` takes, and
 the Task; it writes no file of the record and takes its lock; it is not conditioned on
 `development.enabled`. It runs the check of the Task first, `check_task_run` of
 `src/flowgraph/development/task_run.py` with the verb commit, as the complete does (B-0093); a
-Task with no check runs none. Refused, exit 2, nothing committed: the check of the Task exiting
+Task with no check runs none. The commit of the last open Task of a work item, every other Task of
+it completed or removed, then runs the gate of `development.gate` in the worktree of the work item
+(`check_commit_gate` of `src/flowgraph/development/commit_gate.py`, S-0303#2); none is run with
+another Task open, no gate set, the development off or the work item blocked, and `fgraph land`
+keeps its own run of the gate. Refused, exit 2, nothing committed: the check of the Task exiting
 with another status than 0, with `T-0001 cannot commit: its check "<command>" exited with status
-<n>`; a changed file the brief does not
+<n>`; the gate exiting with another status than 0, with `T-0001 cannot commit:
+it is the last open Task of S-0001 and its gate development.gate = "<command>" exited with
+status <n> -- nothing is committed`; a changed file the brief does not
 name, by `files_not_named`, the whole commit, with `T-0001 cannot commit: its brief does not name
 other.txt -- nothing is committed; take each back or have the brief name it`; nothing changed,
 with `T-0001 has nothing to commit: no file is changed in <top>`; a Task that is not started or

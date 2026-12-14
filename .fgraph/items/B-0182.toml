@@ -33,3 +33,8 @@ description = "Changes src/flowgraph/parser/base.py (new_command takes a descrip
 check = "uv run pytest -q --runxfail tests/functional/test_term_help.py"
 expected_output = "fgraph add term --help and fgraph relate --help each exit 0 and print a description saying that a term, or a relation, is written on main alone and that a call on the branch of a work item, wi/ID-slug, is refused; tests/functional/test_term_help.py holds no xfail mark and passes."
 created = 2026-12-14 13:01:21+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The expected of B-0182 was narrowed from \"a call on a wi/ branch is refused\" to the branch of a work item, wi/ID-slug, before its first Task, so the help says what fgraph does. The draft of haiku-b0182 on main at 9115f8843, in a throwaway record: on a branch wi/probe fgraph add term and fgraph relate exit 0; on wi/S-0001-probe both exit 2 with \"delta is not added here: the branch wi/S-0001-probe writes S-0001 alone\" (src/flowgraph/development/scope.py, the branch pattern at line 36, the refusal at line 170). Not taken: keeping the wider wording, which would promise a refusal fgraph does not make. Decided by the developer on 2026-12-14 (narrow)."
+noted = 2026-12-14 13:46:34+00:00

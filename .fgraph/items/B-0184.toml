@@ -1,0 +1,15 @@
+id = "B-0184"
+state = "backlog"
+title = "Cut the packages fgraph shortfall lists as named by no term although a term of the process names them from 11 to none"
+description = "Found by the review of 2026-12-14 on main at b0aa36fc1 and reproduced that day by subagent haiku-f0054 in a throwaway repository, the git identity of its commit taken from the environment of the run; its control, a term of the project named widget with a package src/app/widget, is not listed under package-no-term. Filed beside F-0054 on the word of the developer of 2026-12-14 (agree). The other kinds of fgraph shortfall stay as S-0244#1 rules them: the terms of the process are left out of term-nothing-is-about and of term-no-module. Its Tasks are drafted before its start."
+about = [
+    "term",
+]
+complexity = "low"
+created = 2026-12-14 11:36:08+00:00
+
+[criterion]
+observed = "fgraph shortfall exits 0 and prints, as its last two lines, \"package-no-term (1)\" and \"  story\". On the record of flowgraph at b0aa36fc1 the kind lists 24 packages, 11 of them named after a term of the process: bug, criterion, development, feature, record, spike, story, task, term, upkeep, work_item."
+expected = "fgraph shortfall exits 0 and prints \"package-no-term (0)\" as its last line, with no line \"  story\" under it: a package a term of the process names is not listed."
+steps = "git init -q .\nfgraph init\nfgraph add term story --means \"a unit of new behavior\"\nmkdir -p src/app/story\n: > src/app/story/__init__.py\ngit add src/app/story/__init__.py\ngit commit -q -m \"probe: add story package\"\nfgraph shortfall"
+seen_on = "fgraph 0.58.0"

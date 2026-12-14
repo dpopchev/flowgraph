@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "S-0295"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-u0124 on 2026-12-14 on the record of flowgraph, read only, from the checkout on main at 05c146972 with 1 worktree and no started item, fgraph flow --about term --weeks 4 with a shim first on PATH that logged each git process, once with the fgraph of main after 346d866e5 and once with a clone at its first parent f504e2589. Before: exit 0, 191 git processes (rev-parse 64, check-ignore 62, branch 62, log 2, cat-file 1), 188 beside the 3 reads. After: exit 0, 8 git processes (rev-parse 3, log 2, cat-file 1, check-ignore 1, branch 1), 5 beside the 3 reads, at most 10 as the Then asks. The two outputs are identical by cmp, the first line \"term term, last 4 weeks\". The before count is not the 272 of the title: that was a run in the worktree of a started item, and this record had none started at the run (241 counted by the drafter with one); the count after holds a part that grows by one find_worktree per started item on its own branch (U-0124#3), pinned at 9 and 10 for 3 started items by tests/functional/test_locate_reads.py."
+on = 2026-12-14 10:38:07+00:00
+
 [criterion]
 given = "the record of flowgraph on main, with its work items, terms and the worktrees of its started work items"
 when = "the developer runs fgraph flow --about term --weeks 4 with a shim on the path that logs each git process"

@@ -16,6 +16,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-14 10:02:51+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0180 on 2026-12-14 on main at 1eb7216c4, after 879fc59d3 (fgraph 0.58.0), from an empty directory with no record. fgraph land --help: exit=0, its --approved line reads \"the developer approved the landing, given on the command line alone or by the merge of a pull request: needed under development.approver = developer\". The description of the tool land, printed from the closing tools of fgraph mcp: exit=0, \"Land a work item on main; approval is given on the command line alone, or by a pull request's merge\". Both hold \"given on the command line alone\" and \"pull request\". The tool land still takes no approval: no behavior changed."
+on = 2026-12-14 10:03:54+00:00
+
 [criterion]
 observed = "Exit 0. The help of the command says \"--approved the developer approved the landing\" and nothing of where the approval can be given; the description of the tool land of fgraph mcp does not say that it takes no approval."
 expected = "Exit 0. The help of the command and the description of the tool land both say that the approval of a landing is given on the command line alone, or by the merge of a pull request."

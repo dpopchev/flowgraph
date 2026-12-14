@@ -1,0 +1,17 @@
+id = "S-0299"
+state = "backlog"
+title = "fgraph add spike refuses a description without its falsified by: and budget: lines"
+description = "Filed as written from an inbox note of the session of the instructions of the developer, of 2026-12-14 (align fgraph), its third output wanted: the instructions require both lines of every Spike in every repository, and today --description is free text, optional. The example of the note: fgraph add spike \"Pick the parser\" --hypothesis \"if X then Y\" --description \"Compare two parsers.\" is refused, exit 2, with \"S-nnnn has no falsified by: or budget: line in its description\" (the id form is the note's; a Spike is Q-nnnn, and nothing is added, so its drafter words the line). Constraint of the note: a new refusal prints the line that fixes it, as the refusal of an item with no complexity does. Not said by the note and left to its drafter, reported before its lane starts: a Spike added with no description at all, a Spike with options, the tool add_spike of fgraph mcp, and fgraph amend of a description."
+about = [
+    "spike",
+]
+complexity = "low"
+created = 2026-12-14 09:07:44+00:00
+
+[criterion]
+given = "a record"
+when = "the developer runs fgraph add spike with a hypothesis and a description"
+invariants = [
+    "a description that holds no falsified by: line or no budget: line is refused, exit 2, with a line that names what is missing and how to write it, and nothing is added",
+    "a description that holds both lines is added, exit 0",
+]

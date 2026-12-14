@@ -57,13 +57,16 @@ commit = "48533341c014abed148fbf3319b1396acfe56168"
 
 [[tasks]]
 id = "T-1745"
-state = "started"
+state = "blocked"
 title = "Take the expected output of a started Task with a deviation"
 description = "Changes src/flowgraph/task/amend.py (a started Task takes its expected output with the deviation; the refusal of a title or a check names the two parts left), tests/task/test_task_amend.py and tests/functional/test_amend_started_task.py (their case of an output given to a started Task becomes the case taken with a deviation and refused without one; the cases of the title and the check expect the new line) and tests/functional/test_complete_guard_brief_words.py (the last xfail mark removed in this same commit). A blocked Task is left as it is today. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id. Lines at most 100 characters.\nOut of bounds: every other file under src and docs, and every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_complete_guard_brief_words.py -k amended_then_completed"
 expected_output = "fgraph amend T-nnnn --output TEXT --deviation TEXT of a started Task exits 0 and prints \"amended T-nnnn of ID\", the output changed and the deviation kept as for a description; without --deviation it is refused as an amend of a started Task's description is; the title and the check of a started Task stay refused, with a line that names those two parts; the test selected by -k amended_then_completed in tests/functional/test_complete_guard_brief_words.py holds no xfail mark and passes."
 created = 2026-12-14 19:49:59+00:00
 started = 2026-12-14 19:57:32+00:00
+since = 2026-12-14 20:04:16+00:00
+reason = "make check (PYTHONDONTWRITEBYTECODE=1) fails on 2 tests the Task does not name, both expecting the old started-Task line \"its title, its output and its check are amended in Backlog alone\": tests/work_item/test_work_item_task_amend.py::test_the_started_task_of_a_started_work_item_is_refused and tests/functional/test_amend_task.py::test_a_task_that_is_not_in_backlog_is_refused_naming_its_state[started]. They need the new line \"its title and its check are amended in Backlog alone\" (started only). Work is done and uncommitted in the worktree: src/flowgraph/task/amend.py, tests/task/test_task_amend.py, tests/functional/test_amend_started_task.py, tests/functional/test_complete_guard_brief_words.py; the Task check passes. Add the two files to T-1745 (or a Task) so they can be updated."
+waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1746"

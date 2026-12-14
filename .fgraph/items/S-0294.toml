@@ -18,3 +18,13 @@ invariants = [
     "a module that is not valid Python is left out and named on the error stream, exit 0",
     "the read writes nothing: the record and the work tree are as before",
 ]
+
+[[tasks]]
+id = "T-1677"
+state = "backlog"
+title = "Write the criterion of S-0294 as a strict xfail test -> tests/functional/test_about_model.py holds its Given, When and four invariants"
+description = "Changes tests/functional/test_about_model.py alone, a new file. Setup in tmp_path: a record that holds the term order, and a Python module named order under a package of src that defines class Entity and class Order(Entity), Order with the annotated fields total: int and lines: list[Line]. Invariant 1: fgraph about order exits 0 and lists both types, the base Entity, the two fields with their annotations, in the text and in --format json, and the tool about of fgraph mcp answers the same JSON as the command. Invariant 2: a term no module is named after exits 0 with no model section in the text and an empty model list in the JSON. Invariant 3: with a second matched module that is not valid Python, exit 0, the other types still listed, the path of the broken module named on the error stream. Invariant 4: the files of tmp_path, the record included, are the same before and after the read. The mark stays on until the last Task of S-0294 removes it; under the mark the test is collected and reported xfailed.\nOut of bounds: every file under src; the helpers of the functional tests are used as they are."
+check = "uv run pytest -q tests/functional/test_about_model.py"
+guard = true
+expected_output = "The functional test tests/functional/test_about_model.py, marked pytest.mark.xfail(strict=True), that runs fgraph about order on a record of its own and asserts the four invariants of S-0294."
+created = 2026-12-14 07:19:58+00:00

@@ -36,13 +36,16 @@ commit = "3aa806fbda64742835d35bb3d9d50dd24f1e82d3"
 
 [[tasks]]
 id = "T-1707"
-state = "started"
+state = "blocked"
 title = "Add the members of an Enum to the reader of the model -> types_of lists each member of an Enum with the text of its literal value"
 description = "Changes src/flowgraph/about/model.py (45 lines, about 105 after) and tests/about/test_model.py. The reader stays pure: it reads one source and no other file. The new tests: an Enum lists each member by name and the text of its literal value; an Enum with no member lists none; a member whose value is no literal has no value; an Enum is known by a base named as the enum module writes it, bare or as enum.X; an Enum imported under another name is an Enum; a subclass of a local Enum is an Enum; a class that is no Enum has no member; a name starting with an underscore is no member. The default of members keeps every existing constructor of ModelType valid.\nOut of bounds: src/flowgraph/about/text.py, src/flowgraph/about/document.py and every other file."
 check = "uv run pytest -q tests/about/test_model.py"
 expected_output = "src/flowgraph/about/model.py holds the frozen ModelMember (name, value, none when the value is no literal) and ModelType gains members, a tuple of ModelMember empty by default, filled for a class it knows as an Enum by the rules of the open Finding of S-0298; tests/about/test_model.py pins it."
 created = 2026-12-14 10:50:40+00:00
 started = 2026-12-14 10:52:13+00:00
+since = 2026-12-14 10:52:24+00:00
+reason = "Red not reachable: the check `uv run pytest -q tests/about/test_model.py` exits 0 before any edit (the existing 8 tests pass; the new tests the description names are not in the file yet), so a check that already passes is not a completion. The Task is not a guard; the check is frozen and names the file the new tests go into, so the coordinator decides whether the Task is re-added with --guard or its check is re-aimed at the new tests (e.g. a test id of the ModelMember case). Nothing was edited for T-1707; T-1706 is completed at 3aa806fbda64742835d35bb3d9d50dd24f1e82d3."
+waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1708"

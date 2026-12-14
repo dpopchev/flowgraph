@@ -1,0 +1,21 @@
+id = "S-0310"
+state = "backlog"
+title = "A developer reads the side of each term and line from fgraph graph"
+description = "The side of a term is what S-0308 leaves, that of a line what Q-0022 decides; this Story waits for both. Left out: a graph of one side printed alone, filed if reading the side off the nodes is not enough. Its Tasks are drafted before its start."
+parent = "F-0054"
+realizes = 4
+about = [
+    "graph",
+    "side",
+]
+complexity = "low"
+created = 2026-12-14 11:34:50+00:00
+depends_on = [
+    "S-0308",
+    "Q-0022",
+]
+
+[criterion]
+given = "a record holding a term and a knowledge line of each side"
+when = "the developer runs fgraph graph --format json"
+then = "each term node and each line node holds its side, so an edge whose two ends differ in side is one that crosses from the process to the project"

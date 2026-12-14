@@ -58,6 +58,7 @@ from flowgraph.status.terminal import Width
 from flowgraph.status.top import top_to_start
 from flowgraph.status.watch import Wait
 from flowgraph.store.store import Store
+from flowgraph.term.process import TermOf
 from flowgraph.tracker.port import OpenTracker
 from flowgraph.tracker.said import before_move, followed
 
@@ -94,7 +95,8 @@ def _written(
         case "add":
             return item_added(args, store, now)
         case "amend" if is_term_id(args.id):
-            return amend_term_item(args.id, args.means, means_beside(args), store, args.name)
+            side = None if args.side is None else TermOf(args.side)
+            return amend_term_item(args.id, args.means, means_beside(args), store, args.name, side)
         case "amend":
             amend_description_checked(args)
             amended = None if is_feature_id(args.id) else args.id

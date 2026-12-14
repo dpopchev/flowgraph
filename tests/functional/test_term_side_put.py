@@ -64,20 +64,17 @@ def checkout(repo: FakeGit) -> Path:
     return path
 
 
-@pytest.mark.xfail(strict=True, reason="S-0308: --side is not yet an option of amend")
 def test_a_term_put_on_the_process_is_listed_under_it(checkout: Path, repo: FakeGit) -> None:
     outcome = fgraph(PUT, checkout, repo)
     assert (outcome.status, side_of_sprint(checkout, repo)) == (0, "process")
 
 
-@pytest.mark.xfail(strict=True, reason="S-0308: --side is not yet an option of amend")
 def test_a_term_put_back_is_listed_under_the_project(checkout: Path, repo: FakeGit) -> None:
     fgraph(PUT, checkout, repo)
     outcome = fgraph(BACK, checkout, repo)
     assert (outcome.status, side_of_sprint(checkout, repo)) == (0, "project")
 
 
-@pytest.mark.xfail(strict=True, reason="S-0308: --side is not yet an option of amend")
 def test_a_term_put_on_the_process_is_still_amended_renamed_and_removed(
     checkout: Path, repo: FakeGit
 ) -> None:
@@ -90,7 +87,6 @@ def test_a_term_put_on_the_process_is_still_amended_renamed_and_removed(
     assert statuses == (0, 0, 0, 0)
 
 
-@pytest.mark.xfail(strict=True, reason="S-0308: --side is not yet an option of amend")
 def test_a_term_put_on_the_process_and_renamed_stays_under_it(
     checkout: Path, repo: FakeGit
 ) -> None:
@@ -100,7 +96,6 @@ def test_a_term_put_on_the_process_and_renamed_stays_under_it(
     assert listed.split("process (")[1].count("cycle") == 1
 
 
-@pytest.mark.xfail(strict=True, reason="S-0308: --side is not yet an option of amend")
 def test_one_of_the_22_names_is_refused_and_nothing_is_written(
     checkout: Path, repo: FakeGit
 ) -> None:
@@ -112,7 +107,59 @@ def test_one_of_the_22_names_is_refused_and_nothing_is_written(
     )
 
 
-@pytest.mark.xfail(strict=True, reason="S-0308: --side is not yet an option of amend")
+def test_the_move_says_what_was_done_and_commits_the_term_file_alone(
+    checkout: Path, repo: FakeGit
+) -> None:
+    outcome = fgraph(PUT, checkout, repo)
+    assert (
+        outcome.out,
+        repo.head(checkout).message,
+        repo.changed_files(repo.head(checkout).sha),
+    ) == (
+        "put sprint on the side of the process\n",
+        "fgraph: put term sprint on the side of the process in the record",
+        [".fgraph/terms/sprint.toml"],
+    )
+
+
+@pytest.mark.parametrize(
+    ("argv", "said"),
+    [
+        (
+            [*PUT, "--means", "x"],
+            "fgraph: error: sprint has no --means: --side is given alone",
+        ),
+        (
+            [*PUT, "--name", "cycle"],
+            "fgraph: error: sprint has no --name: --side is given alone",
+        ),
+        (
+            ["amend", "S-0001", "--side", "process"],
+            "fgraph: error: S-0001 has no side: only a term is put on a side by it",
+        ),
+    ],
+    ids=["beside-means", "beside-name", "item"],
+)
+def test_a_side_given_beside_another_part_or_on_an_item_is_refused(
+    checkout: Path, repo: FakeGit, argv: list[str], said: str
+) -> None:
+    head = repo.head(checkout).sha
+    outcome = fgraph(argv, checkout, repo)
+    assert (last_error(outcome), repo.head(checkout).sha) == ((2, said), head)
+
+
+def test_a_term_on_the_side_already_is_refused_and_nothing_is_written(
+    checkout: Path, repo: FakeGit
+) -> None:
+    fgraph(PUT, checkout, repo)
+    head = repo.head(checkout).sha
+    outcome = fgraph(PUT, checkout, repo)
+    assert (last_error(outcome), repo.head(checkout).sha) == (
+        (2, "fgraph: error: sprint is of the process already"),
+        head,
+    )
+
+
 def test_a_branch_of_a_work_item_refuses_it(checkout: Path, repo: FakeGit, tmp_path: Path) -> None:
     fgraph(["add", "story", "the title", *CRITERION], checkout, repo)
     task = ["add", "task", "a task", "--parent", "S-0001", "--output", "o", "--check", "make"]

@@ -166,7 +166,16 @@ def within(store: Store, find_scope: FindScope, find_worktree: FindItemWorktree)
         if scope is not None:
             held = term.name in store.terms.find_term_names()
             changed = held and store.terms.load_term(term.name).meaning != term.meaning
-            what = "amended" if changed else "related" if held else "added"
+            sided = held and store.terms.load_term(term.name).side is not term.side
+            what = (
+                "amended"
+                if changed
+                else "put on a side"
+                if sided
+                else "related"
+                if held
+                else "added"
+            )
             raise OutOfScopeError(f"{term.name} is not {what} here: {_alone(scope)}")
         store.terms.save_term(term)
 

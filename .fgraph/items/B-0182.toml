@@ -32,13 +32,15 @@ commit = "2a8c7d0001e95ad4fae291e4f93c8a91953ce887"
 
 [[tasks]]
 id = "T-1723"
-state = "started"
+state = "completed"
 title = "Say in the helps of add term and relate where a term and a relation are written -> both name main alone and the branch of a work item that refuses them"
 description = "Changes src/flowgraph/parser/base.py (new_command takes a description and hands it to the subparser), src/flowgraph/parser/add.py (the command term passes its description), src/flowgraph/parser/item_commands.py (the command relate passes its description) and tests/functional/test_term_help.py (the xfail marks removed in this same commit). The refusal itself, raised in src/flowgraph/development/scope.py for a branch named for a work item, is not changed; the helps describe what fgraph does today. The tool descriptions of add_term and relate are not changed, so the ceiling of the listed tools stays. Run make check with PYTHONDONTWRITEBYTECODE=1 after the last edit and before the commit.\nOut of bounds: src/flowgraph/cli.py, src/flowgraph/development/scope.py, src/flowgraph/mcp/adds.py, src/flowgraph/mcp/terms.py, docs, every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_term_help.py"
 expected_output = "fgraph add term --help and fgraph relate --help each exit 0 and print a description saying that a term, or a relation, is written on main alone and that a call on the branch of a work item, wi/ID-slug, is refused; tests/functional/test_term_help.py holds no xfail mark and passes."
 created = 2026-12-14 13:01:21+00:00
 started = 2026-12-14 15:52:23+00:00
+completed = 2026-12-14 16:00:18+00:00
+commit = "2859d57a2071e536e4ce966b769d84562e1e4613"
 
 [[knowledge]]
 kind = "finding"

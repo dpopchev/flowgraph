@@ -30,3 +30,13 @@ check = "uv run pytest -q tests/functional/test_term_side_put.py"
 guard = true
 expected_output = "tests/functional/test_term_side_put.py, run in process on a record with the term sprint, of the project, and the term gate, of the process, six tests each marked pytest.mark.xfail(strict=True): after fgraph amend sprint --side process, exit 0, fgraph terms lists sprint under process; after --side project it is listed under project again; a term put on process is still amended, renamed and removed, each exit 0; a term put on process and renamed stays under process; fgraph amend gate --side project exits 2 with the last line \"fgraph: error: gate cannot be put on a side: it is a term of the process\" and the head of the repository unchanged; on the branch of a work item the command exits 2 with the last line \"fgraph: error: sprint is not put on a side here: the branch wi/S-0001-the-title writes S-0001 alone\"."
 created = 2026-12-14 21:29:28+00:00
+
+[[tasks]]
+id = "T-1767"
+state = "backlog"
+title = "Raise the ceiling of the listed tools by the measured sixty characters"
+description = "Changes tests/mcp/tools/test_listed_size.py alone, as the standing line B-0154#2 rules: the ceiling is raised by the measured size, 19584 to 19644, in a Task that changes only that file. The sixty characters are those of the argument side of the tool amend with the description \"project or process\", measured by the draft of sonnet-s0308 on a base of 19578.\nOut of bounds: every tool description, every file under src and docs, and every other test file."
+check = "uv run pytest -q tests/mcp/tools/test_listed_size.py"
+guard = true
+expected_output = "CEILING of tests/mcp/tools/test_listed_size.py is 19644, with a comment line that says \"19644 with the side of the tool amend, S-0308\"; the test passes."
+created = 2026-12-14 21:29:29+00:00

@@ -62,3 +62,13 @@ description = "Changes docs/domain-model.md alone, near its lines 1367-1368. Pla
 check = "git grep -q -F \"is_a, part_of and side\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, where it lists the keys of the JSON of fgraph terms, lists them as name, means, \"is_a, part_of and side\", and says that the side is read from the name and stored nowhere."
 created = 2026-12-14 21:09:07+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "What the draft of haiku-s0307 on 2026-12-14 (main at d9657c187, fgraph 0.58.0) found and chose for S-0307, agreed by the coordinator and reviewed by the developer at the close of F-0054. Today fgraph terms --format json and the tool terms answer the same list byte for byte, each entry holding name, means, is_a and part_of alone; the text of fgraph terms already groups by side. The key is side, its values project and process, those of TermOf of src/flowgraph/term/process.py; the text of fgraph terms is unchanged; the criterion test checks both the command and the tool terms, since the first criterion of F-0054 names both. The ceiling of the listed tools is raised from 19578 to 19584 in its own guard Task, as B-0154#2 rules, the six characters measured. A term of the process is in a record only once a developer adds it: nothing seeds the 22 names. The 22 names are also read by the refusals of fgraph amend, remove and rename of a term and by the warning of fgraph add term, so the sentence of the description of F-0054 that names fgraph terms, fgraph context and fgraph shortfall alone is incomplete; S-0308 meets those four when it lets a term change side. The sample: 3 tests fail on the edit alone (the two that pin the keys and the ceiling), 9930 passed with the Tasks applied. Not tried by the draft: make check with its lint and type gates, the doc checks after an edit."
+noted = 2026-12-14 21:09:07+00:00
+mark = "open"
+about = [
+    "term",
+    "side",
+]

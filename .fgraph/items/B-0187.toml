@@ -1,5 +1,5 @@
 id = "B-0187"
-state = "backlog"
+state = "started"
 title = "Cut the help and the docs of fgraph that state the title of a Task as a verb, an artifact and its target state from every one to none"
 description = "Filed from the decision S-0301#3 of 2026-12-14: the title of a Task is an action verb and its work object, its result written once in its expected output. The draft of haiku-s0301 found the old form stated in src/flowgraph/parser/add.py (line 39, the help of the title), docs/domain-model.md (lines 38-50 and 114) and docs/reference.md (lines 977-978 and 1128); its drafter confirms each and lists any other. The rule itself is the Task row of the planning rules of ~/.claude, sent there as a note on 2026-12-14; ordered by the developer once that row is changed, so the two say the same."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-14 16:59:34+00:00
+started = 2026-12-14 22:53:58+00:00
+agent = "haiku-b0187"
 filed_during = "S-0301"
 
 [criterion]

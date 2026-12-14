@@ -13,3 +13,13 @@ created = 2026-12-14 09:07:47+00:00
 given = "a record with a Story"
 when = "the developer runs fgraph add task with the description \"Changes tests/item/a.py, b.py\""
 then = "a line says that b.py names no file and gives the path to write from the repository root, tests/item/b.py"
+
+[[knowledge]]
+kind = "finding"
+text = "How a bare file name in the description of a Task is told is not decided: the inbox note of 2026-12-14 that S-0300 is filed from offers a refusal at fgraph add task, exit 2, with \"b.py names no file: write every path from the repository root (tests/item/b.py)\", or the add made, exit 0, with a warning line that names b.py, and names a warning of fgraph brief beside them. The developer decides when the item is ordered; the Then of S-0300 holds under each. Not chosen by the coordinator."
+noted = 2026-12-14 09:08:02+00:00
+mark = "open"
+about = [
+    "task",
+    "brief",
+]

@@ -29,3 +29,12 @@ check = "uv run pytest -q tests/functional/test_flow_about.py"
 guard = true
 expected_output = "The functional test tests/functional/test_flow_about.py, its tests marked pytest.mark.xfail(strict=True), that runs fgraph flow --about on the fake git at a fixed clock and asserts the four invariants of S-0295; the fake git of tests/functional/fake_git.py holds a date per commit."
 created = 2026-12-14 08:05:27+00:00
+
+[[tasks]]
+id = "T-1686"
+state = "backlog"
+title = "Add the read of the commits since a time -> the work tree answers the time and the files of each commit in one git command"
+description = "Changes src/flowgraph/development/since_git.py (new), src/flowgraph/development/no_steps.py, src/flowgraph/development/work_tree.py, tests/functional/fake_git.py and tests/development/commit/test_changed_since.py (new). src/flowgraph/development/since_git.py holds the adapter: one run of git log bounded by the time asked, first parent, the names of the files, the committer time, parsed into a list of (datetime, list of paths). src/flowgraph/development/no_steps.py gains the answer of a work tree with no git, an empty list. src/flowgraph/development/work_tree.py (202 lines) gains the field changes_since and its binding. tests/functional/fake_git.py gains the method that answers from dates, counts its reads, and is bound where the fake is opened. tests/development/commit/test_changed_since.py runs real git in tmp_path with the identity and the committer dates given by the environment of each commit, never by git config: two commits dated apart, a merge, a commit before the time asked, an empty repository. Each test is seen failing first.\nOut of bounds: the commands, the parser and the status package; the read of the files of one commit stays as it is."
+check = "uv run pytest -q tests/development/commit/test_changed_since.py"
+expected_output = "The work tree answers changes_since(since): for each commit of the history of HEAD committed at or after since, its committer time in UTC and the files it changed, a merge by what it brought to its first parent, read with one git command; with no git it answers an empty list; the fake git answers it from its dates and counts its reads."
+created = 2026-12-14 08:05:36+00:00

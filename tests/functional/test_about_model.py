@@ -12,10 +12,7 @@ import pytest
 
 from tests.functional.command import Outcome, Session, fgraph, files_of
 
-pytestmark = [
-    pytest.mark.functional,
-    pytest.mark.xfail(strict=True, reason="S-0294: the model of a term is not read yet"),
-]
+pytestmark = pytest.mark.functional
 
 ORDER = ["add", "term", "order", "--means", "a request to buy"]
 WIDGET = ["add", "term", "widget", "--means", "a part that holds"]

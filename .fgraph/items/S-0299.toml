@@ -44,3 +44,12 @@ description = "Changes src/flowgraph/spike/description.py (new: the read of the 
 check = "uv run pytest -q --runxfail tests/functional/test_spike_description_lines.py"
 expected_output = "fgraph add spike, and the tool add_spike, with a description lacking either line, or with no description, exits 2 with one line naming each missing line and showing how to write it, and adds nothing; with both lines it adds the Spike as today; the help of --description of fgraph add spike names the two lines; tests/functional/test_spike_description_lines.py holds no xfail mark and passes."
 created = 2026-12-14 11:33:15+00:00
+
+[[tasks]]
+id = "T-1717"
+state = "backlog"
+title = "Write the two lines of a Spike in the reference -> docs/reference.md names falsified by: and budget: and its examples carry them"
+description = "Changes docs/reference.md alone: the drafter found the section of the Spike near its line 3831 and the examples near its lines 3820 and 3863. Plain ASCII, wrapped as the lines around it.\nOut of bounds: every file under src and tests, and every other doc."
+check = "git grep -q -F \"falsified by:\" -- docs/reference.md"
+expected_output = "docs/reference.md, in its section on the Spike, says that its description holds a line falsified by: and a line budget:, how each is recognised and that an add without one is refused; its examples of fgraph add spike carry a description with both lines."
+created = 2026-12-14 11:33:17+00:00

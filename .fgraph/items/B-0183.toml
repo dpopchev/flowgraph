@@ -57,13 +57,15 @@ commit = "48533341c014abed148fbf3319b1396acfe56168"
 
 [[tasks]]
 id = "T-1745"
-state = "started"
+state = "completed"
 title = "Take the expected output of a started Task with a deviation"
 description = "Changes src/flowgraph/task/amend.py (a started Task takes its expected output with the deviation; the refusal of a title or a check names the two parts left), tests/task/test_task_amend.py and tests/functional/test_amend_started_task.py (their case of an output given to a started Task becomes the case taken with a deviation and refused without one; the cases of the title and the check expect the new line), tests/work_item/test_work_item_task_amend.py and tests/functional/test_amend_task.py (the started case of each expects the new line of the two parts; the blocked case keeps the line of the three parts; nothing else asserted anew) and tests/functional/test_complete_guard_brief_words.py (the last xfail mark removed in this same commit). A blocked Task is left as it is today. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id. Lines at most 100 characters.\nOut of bounds: every other file under src and docs, and every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_complete_guard_brief_words.py -k amended_then_completed"
 expected_output = "fgraph amend T-nnnn --output TEXT --deviation TEXT of a started Task exits 0 and prints \"amended T-nnnn of ID\", the output changed and the deviation kept as for a description; without --deviation it is refused as an amend of a started Task's description is; the title and the check of a started Task stay refused, with a line that names those two parts; the test selected by -k amended_then_completed in tests/functional/test_complete_guard_brief_words.py holds no xfail mark and passes."
 created = 2026-12-14 19:49:59+00:00
 started = 2026-12-14 19:57:32+00:00
+completed = 2026-12-14 20:10:41+00:00
+commit = "fde8de194dcd541f52718d062c1aefa172c7b803"
 
 [[tasks]]
 id = "T-1746"

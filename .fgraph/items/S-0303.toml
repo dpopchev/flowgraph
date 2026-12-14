@@ -22,40 +22,52 @@ invariants = [
 
 [[tasks]]
 id = "T-1738"
-state = "backlog"
+state = "completed"
 title = "Write the criterion test of S-0303"
 description = "Changes tests/functional/test_commit_last_task_gate.py alone, a new file run in process through tests/functional/command.py and tests/functional/fake_git.py. Each test asserts how often the gate was asked, so each fails today. Run it once with --runxfail before the commit and see the three tests fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_commit_last_task_gate.py"
 guard = true
 expected_output = "tests/functional/test_commit_last_task_gate.py with three tests run in process, the gate a fake that records its calls and the Task's check green, all marked pytest.mark.xfail(strict=True): with the last open Task and a gate that exits 3, fgraph commit exits 2 with the last line 'fgraph: error: T-0001 cannot commit: it is the last open Task of S-0001 and its gate development.gate = \"make check\" exited with status 3 -- nothing is committed' and the head of the branch unchanged; with a gate that exits 1 then 0, the first commit exits 2 and the same command then exits 0, the gate run twice in the worktree; with two Tasks, the commit of the first exits 0 with the gate never asked, and the commit of the second, once the first is completed, asks it once."
 created = 2026-12-14 19:21:52+00:00
+started = 2026-12-14 19:22:45+00:00
+completed = 2026-12-14 19:24:35+00:00
+commit = "86f7ef12c81329c5690bfd1b2b8c40c37ee10935"
 
 [[tasks]]
 id = "T-1739"
-state = "backlog"
+state = "completed"
 title = "Run the gate at the commit of the last open Task"
 description = "Changes src/flowgraph/development/commit_gate.py (new: the check that returns unless the development is enabled and a gate is set, unless the Task is started and every other Task of its work item is completed or removed, and unless the work item is not blocked; else it runs the gate through the injected gate runner in the worktree of the work item and raises the refusal on a non-zero status), src/flowgraph/parser/checks.py (check_command takes the gate runner and calls the new check right after the run of the Task's own check, so a red check is said before the gate is waited for), src/flowgraph/parser/command.py (passes the gate runner to check_command), tests/functional/test_land_conflict_named.py (its fixture gives a gate runner that returns 0: its last Task is committed under a gate) and tests/functional/test_commit_last_task_gate.py (the xfail mark removed in this same commit). fgraph land keeps its own run of the gate, unchanged (S-0303#2). Write a unit test only where the functional test does not reach a branch, in tests/development/test_commit_gate.py (new). Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id. Lines at most 100 characters; a module at most 250 lines.\nOut of bounds: src/flowgraph/cli.py, src/flowgraph/command/land.py, src/flowgraph/mcp/moves.py and every tool description, src/flowgraph/parser/commit.py, tests/mcp/tools/test_listed_size.py, the docs."
 check = "uv run pytest -q --runxfail tests/functional/test_commit_last_task_gate.py"
 expected_output = "fgraph commit of the one Task still open of its work item, and the tool commit, run the gate of development.gate in the worktree of the work item after the Task's own check, and while it exits non-zero refuse with exit 2 and 'T-nnnn cannot commit: it is the last open Task of S-nnnn and its gate development.gate = \"COMMAND\" exited with status N -- nothing is committed', no commit made; with another Task open, no gate, or the development off, no gate is run; tests/functional/test_commit_last_task_gate.py holds no xfail mark and passes."
 created = 2026-12-14 19:21:55+00:00
+started = 2026-12-14 19:24:38+00:00
+completed = 2026-12-14 19:34:32+00:00
+commit = "33561a70e5e495802e248ac53b2d309b2878010f"
 
 [[tasks]]
 id = "T-1740"
-state = "backlog"
+state = "completed"
 title = "Write the gate of the last commit into the domain model"
 description = "Changes docs/domain-model.md alone, in its paragraph on the commit of a Task, near its lines 1223-1240. Plain ASCII, wrapped as the lines around it. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q \"it is the last open Task of\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, where it lists what fgraph commit refuses, says that the commit of the last open Task of a work item runs the gate of development.gate after the Task's check and is refused while it exits non-zero, with the words \"it is the last open Task of\", and that fgraph land keeps its own run."
 created = 2026-12-14 19:21:58+00:00
+started = 2026-12-14 19:34:33+00:00
+completed = 2026-12-14 19:35:14+00:00
+commit = "f5e96ca4a4c8c8816ea6d0c2ed590289e4c0feb7"
 
 [[tasks]]
 id = "T-1741"
-state = "backlog"
+state = "completed"
 title = "Write the gate of the last commit into the reference"
 description = "Changes docs/reference.md alone, in its paragraph on fgraph commit, near its lines 608-640. Plain ASCII, wrapped as the lines around it. If the check already passes before the edit, block this Task waiting on coordinator. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q \"it is the last open Task of\" -- docs/reference.md"
 expected_output = "docs/reference.md, in its section on fgraph commit, says that the commit of the last open Task of a work item runs the gate of development.gate in the worktree after the Task's own check, shows the refusal line 'T-nnnn cannot commit: it is the last open Task of S-nnnn and its gate development.gate = \"COMMAND\" exited with status N -- nothing is committed', says when no gate is run (another Task open, no gate, the development off) and that fgraph land keeps its own run."
 created = 2026-12-14 19:22:00+00:00
+started = 2026-12-14 19:35:16+00:00
+completed = 2026-12-14 19:42:53+00:00
+commit = "dd1c05896c6af05d83b63dea8d638492cc57d6b9"
 
 [[knowledge]]
 kind = "finding"

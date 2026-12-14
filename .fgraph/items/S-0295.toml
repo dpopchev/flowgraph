@@ -1,0 +1,21 @@
+id = "S-0295"
+state = "backlog"
+title = "A developer reads the movement of one term from fgraph flow"
+description = "A developer who asks how much a domain word moves reads today the counts of the whole record alone (fgraph flow) and the files and the open work of a term without a count (fgraph about TERM, with --through). The files of a term are those fgraph about of the term lists, as S-0233#6 reads them: the files the commits of the completed work items directly about it changed; a commit that changed one of them counts in the week of its date. An open Bug is one in the Backlog or in progress; the work that can start is read as fgraph status reads it. Both the text and --format json hold the counts. Left out: the terms below the one asked, a count per file, a threshold or a warning on a count."
+parent = "F-0053"
+realizes = 1
+about = [
+    "term",
+]
+complexity = "medium"
+created = 2026-12-14 07:57:23+00:00
+
+[criterion]
+given = "a record with a term, completed work items about it whose commits changed files, an open Bug about it and a Story about it in the Backlog that can start"
+when = "the developer runs fgraph flow --about TERM"
+invariants = [
+    "the answer counts, per week of the weeks asked, the work items completed about the term and the commits that changed the files of the term",
+    "the answer lists the open Bugs about the term and the work items about it that can start, each by its id",
+    "a name that is no term is refused, exit 2, naming it",
+    "with no --about the answer of fgraph flow is what it is today",
+]

@@ -1,3 +1,6 @@
 name = "side"
 meaning = "What a term is of: the project, the domain of what the repository builds, or the process, the way it is built."
 added = 2026-12-14 11:34:02.851012+00:00
+part_of = [
+    "term",
+]

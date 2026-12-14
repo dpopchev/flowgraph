@@ -1355,7 +1355,8 @@ a term of the process (S-0216).
   a `wi/` branch, for a term of the process old or new, for a NEW the record holds or that is no
   term name, and while a started or blocked item is about OLD or holds a line about it.
 - One file per term, `terms/gate.toml` in the record, with `name`, `meaning` and
-  `added`. It is written beside its path and read back whole before it replaces
+  `added`, and `side = "process"` for a term put on the process, written for the process alone
+  (S-0308). It is written beside its path and read back whole before it replaces
   it, and a file that holds no term is refused when read, naming the file.
 - `fgraph add term NAME --means TEXT` adds it as one write and one commit, `fgraph:
   add term gate in the record`, and says `added gate`. The name of a term the record
@@ -1365,14 +1366,21 @@ a term of the process (S-0216).
   `project (N)` then `process (N)`, each term two columns in by name with its
   meaning, a group that holds none left out, or says in one line that the record
   holds none; `fgraph terms --format json` lists them as one JSON list by name, each
-  with name, means, is_a, part_of and side, [] for none; the side is read from the name and
-  stored nowhere, `project` or `process`; `fgraph terms --format mermaid` draws them as a
+  with name, means, is_a, part_of and side, [] for none; the side is `process` for
+  the 22 names and for a term put there with `fgraph amend NAME --side process`, else
+  `project`; `fgraph terms --format mermaid` draws them as a
   Mermaid flowchart (S-0296), and any format that is none of text, json and mermaid is refused,
   naming the three. `fgraph show NAME` prints the term with its meaning; a name
   that is no term of the record is refused.
 - The terms of the process are the 22 names PROCESS of
   `src/flowgraph/term/process.py` holds, the ones the record of flowgraph words;
-  `term_of` says the side of a name, of the project for any other. The meaning of
+  `term_of` says the side of a name, the side its file holds for any other, the project when it
+  holds none. `fgraph amend NAME --side process` puts a term on the process and `--side project`
+  takes it back; it is refused, exit 2 and nothing written, for one of the 22 names, for a
+  term on that side already, beside another part of the amend, on the id of an item, and on a
+  `wi/` branch with `NAME is not put on a side here: the branch wi/S-0001-a-slug writes
+  S-0001 alone`. A term put on the process is still amended, renamed and removed, and a
+  rename keeps its side. The meaning of
   each stays in the record of the project; `fgraph init` adds none; `fgraph show`,
   `fgraph brief`, `fgraph about` and `fgraph graph` list a term as before (S-0193).
 - A term is written on `main` alone, the developer's decision of 2026-11-22. On

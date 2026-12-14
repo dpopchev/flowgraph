@@ -1,0 +1,18 @@
+id = "B-0186"
+state = "backlog"
+title = "Cut the add lines fgraph tracker prints for a Spike counterpart that fgraph add spike refuses from every one to none"
+description = "Filed from the open finding S-0299#1 once S-0299 landed at ad649fe93, which made the printed line refused. A TODO placeholder after falsified by: and budget: would pass the refusal, which reads only non-blank text after each colon, so it is no fix on its own."
+about = [
+    "tracker",
+    "counterpart",
+    "spike",
+]
+complexity = "low"
+created = 2026-12-14 12:53:16+00:00
+filed_during = "S-0299"
+
+[criterion]
+observed = "the add line that src/flowgraph/tracker/new_lines.py add_line (lines 44-53 at 31b3f51d0) prints for a counterpart of the kind spike reads \"fgraph add spike --hypothesis TODO --description TEXT\", TEXT the counterpart's text; run as printed, fgraph add spike exits 2 with the refusal of S-0299 unless TEXT holds a falsified by: line and a budget: line"
+expected = "the add line printed for a Spike counterpart is taken by fgraph add spike as printed, or says what the developer must add before running it"
+steps = "Not written as commands from an empty repository: the line is printed only for a counterpart read from a tracker (Azure DevOps), which a throwaway repository does not have. Read in the code by drafter haiku-s0299 on 2026-12-14, not run: add_line of src/flowgraph/tracker/new_lines.py builds the line; tests/tracker/test_new_lines.py line 72 pins only its prefix."
+seen_on = "ad649fe93"

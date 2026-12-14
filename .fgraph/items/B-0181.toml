@@ -14,3 +14,13 @@ observed = "Each exits 0. Of a guard the three helps say only, at --guard, \"its
 expected = "Each exits 0. The helps say that fgraph complete takes the files under development.test_paths from the commit given, that fgraph commit refuses a Task that changes no file, and what a guard Task that changes no file is completed at."
 steps = "fgraph add task --help\nfgraph commit --help\nfgraph complete --help"
 seen_on = "fgraph 0.57.0"
+
+[[tasks]]
+id = "T-1718"
+state = "backlog"
+title = "Write the expected of B-0181 as a strict xfail test -> tests/functional/test_guard_task_helps.py pins what the helps of commit and complete say"
+description = "Changes tests/functional/test_guard_task_helps.py alone, a new file marked functional, run in process through tests/functional/command.py. Run it once with --runxfail before the commit and see it fail.\nOut of bounds: every file under src and docs, and every other test file."
+check = "uv run pytest -q tests/functional/test_guard_task_helps.py"
+guard = true
+expected_output = "tests/functional/test_guard_task_helps.py, one test marked pytest.mark.xfail(strict=True) that runs fgraph commit --help and fgraph complete --help in process, normalizes the whitespace, and asserts that commit says \"fgraph refuses a Task that changes no file\" and complete says \"the red proof takes the files under development.test_paths from the commit given\" and \"a guard Task that changes no file is completed at a commit that changes no file outside the record\"."
+created = 2026-12-14 11:58:40+00:00

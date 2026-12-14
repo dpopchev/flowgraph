@@ -18,6 +18,11 @@ progress = [
 ]
 filed_during = "S-0299"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0186 on 2026-12-15 on main after f87006b16, no tracker reached: the add line built in process by add_line of flowgraph.tracker.new_lines for a counterpart of the kind spike, then each line run once as printed in a fresh throwaway record. A text lacking both lines prints \"fgraph add spike --hypothesis TODO --description 'Compare two parsers. / falsified by: / budget:' --external-name 'AB#9' -- 'Compare two parsers'\", the two added lines with nothing after the colon; run as printed, exit 2, \"fgraph: error: a Spike's --description has no falsified by: line and no budget: line; give each on its own line, as falsified by: what would show the hypothesis wrong / budget: the time or the runs the test takes\". A text lacking budget: alone prints its description ending \"falsified by: x / budget:\"; run as printed, exit 2, \"... has no budget: line; give each on its own line, as budget: the time or the runs the test takes\". A text holding both lines is printed unchanged; run as printed, exit 0, \"added Q-0001\". So the line says what the developer must add before running it, the second way of the expected (B-0186#1), and is taken as printed once the text holds both lines."
+on = 2026-12-14 22:54:45+00:00
+
 [criterion]
 observed = "the add line that src/flowgraph/tracker/new_lines.py add_line (lines 44-53 at 31b3f51d0) prints for a counterpart of the kind spike reads \"fgraph add spike --hypothesis TODO --description TEXT\", TEXT the counterpart's text; run as printed, fgraph add spike exits 2 with the refusal of S-0299 unless TEXT holds a falsified by: line and a budget: line"
 expected = "the add line printed for a Spike counterpart is taken by fgraph add spike as printed, or says what the developer must add before running it"

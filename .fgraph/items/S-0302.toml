@@ -95,13 +95,14 @@ commit = "5c45a72fe01c292937092bbd1600f0e8db0e3207"
 
 [[tasks]]
 id = "T-1737"
-state = "backlog"
+state = "started"
 title = "Restore the blank steps case of the reproduced Bug test"
 description = "Changes tests/parser/test_add_bug_reproduced.py alone. T-1734 turned its case of blank steps with the seen on \"v\" into a case of the seen on form, so no test of that file refuses blank steps any more: the seen on is checked first. Give the blank steps a seen on that is taken, 0.58.0, and expect the refusal of the steps as before T-1734 (EmptyPartError, match \"^steps is empty$\"); drop the pair (\" \", \"v\") from the test of the seen on form. If blank steps with a taken seen on is not refused so, block this Task waiting on coordinator with what it raised. This is now the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/parser/test_add_bug_reproduced.py -k blank_steps"
 guard = true
 expected_output = "tests/parser/test_add_bug_reproduced.py holds a test named test_a_blank_steps_is_refused_naming_the_part: an add with blank steps and a seen on of 0.58.0 is refused with EmptyPartError, \"steps is empty\"; the test of a seen on that is no form keeps the blank seen on case alone, with steps \"s\"."
 created = 2026-12-14 19:01:01+00:00
+started = 2026-12-14 19:01:31+00:00
 
 [[knowledge]]
 kind = "finding"

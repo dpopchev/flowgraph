@@ -19,13 +19,14 @@ seen_on = "fgraph 0.57.0"
 
 [[tasks]]
 id = "T-1700"
-state = "backlog"
+state = "started"
 title = "Write the criterion of B-0180 as two strict xfail tests -> tests/functional/test_land_approval_wording.py pins where the approval of a landing is given"
 description = "Changes tests/functional/test_land_approval_wording.py alone, a new file. The first test runs fgraph land --help with no record, as the criterion tests of B-0178 and B-0179 do; the second reads the description of the tool land from the listed tools of the closing tools of fgraph mcp. Each asserts its words on the line of --approved or in the description alone, never the whole help or the whole array. Under the marks both tests are collected and reported xfailed.\nOut of bounds: every file under src and docs, every other test file, and the ceiling of the size of the tools array."
 check = "uv run pytest -q tests/functional/test_land_approval_wording.py"
 guard = true
 expected_output = "The functional test file tests/functional/test_land_approval_wording.py with two tests, each marked pytest.mark.xfail(strict=True): one asserts the words \"given on the command line alone\" and \"pull request\" in the help fgraph land --help prints, joined on whitespace, exit 0; one asserts the same words in the description of the tool land as fgraph mcp lists it."
 created = 2026-12-14 09:33:46+00:00
+started = 2026-12-14 09:54:08+00:00
 
 [[tasks]]
 id = "T-1701"

@@ -20,3 +20,13 @@ measures = [
     "of a sample of 50 live standing lines of the record of flowgraph, each read as a rule of the domain or as a note on how work was planned or done, how many the option places on the right side",
     "the writes of the record the option changes",
 ]
+
+[[tasks]]
+id = "T-1775"
+state = "backlog"
+title = "Write the proposed answer of Q-0022"
+description = "Changes the record alone, by one progress note on the Spike, written in its worktree with the tool note of fgraph, kind progress. The sample is 50 live standing lines of this record, chosen before any option is applied and listed by ref; each is first read by hand as a rule of the domain or as a note on how work was planned or done, then each option is applied to it. The Spike is falsified when no option places 40 of the 50 on the right side, and its budget is one sample and one session: at the budget an answer not reached is reported as inconclusive, with a narrower Spike proposed. No file of the repository is changed and this text names none."
+check = "uv run fgraph show Q-0022 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'"
+guard = true
+expected_output = "A progress note on Q-0022 that opens with \"Proposed answer: \" and one of its three options, then the decision proposed, then the run that shows it: for each option, how many of the 50 sampled live standing lines it places on the right side and the writes of the record it changes, with the refs of the lines it places wrong."
+created = 2026-12-14 21:30:13+00:00

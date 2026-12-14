@@ -71,12 +71,13 @@ commit = "14b33a8dfe53d6cd243829cbf36ab67a284ec3c8"
 
 [[tasks]]
 id = "T-1735"
-state = "backlog"
+state = "started"
 title = "Rewrite the Bug row of the domain model for the seen on"
 description = "Changes docs/domain-model.md alone, near its line 83, where it says \"as a version\". Plain ASCII, wrapped as the lines around it.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q \"a version or a commit sha\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, in its row of a Bug, says that what it was seen on is a version or a commit sha."
 created = 2026-12-14 18:29:08+00:00
+started = 2026-12-14 18:52:05+00:00
 
 [[tasks]]
 id = "T-1736"

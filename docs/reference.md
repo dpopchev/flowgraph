@@ -2560,6 +2560,10 @@ fgraph tracker pull
 # AB#9	new	Made by hand	fgraph add story --given TODO --when TODO --then TODO --description 'what it is' --external-name 'AB#9' -- 'Made by hand'
 ```
 
+For a Spike the description ends with each of the lines `falsified by:` and
+`budget:` its text lacks, each with no text after the colon, to fill before the
+line is run; `fgraph add spike` refuses the line until then.
+
 Once that line is run, the item names the counterpart, so the next pull lists
 nothing for it and the next push creates no second counterpart.
 

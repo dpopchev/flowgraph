@@ -16,6 +16,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-14 16:33:16+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0300 on 2026-12-14 on main after 9a4bad6e7, in a throwaway record made by fgraph init with one Story added (S-0001). fgraph add task \"Write a -> done\" --parent S-0001 --output \"a and b\" --description \"Changes tests/item/a.py, b.py\": exit 0, stdout \"added T-0001 to S-0001\", stderr \"fgraph: warning: T-0001: b.py names no file: write its path from the repository root, as tests/item/b.py\". The Then holds, one run."
+on = 2026-12-14 16:34:08+00:00
+
 [criterion]
 given = "a record with a Story"
 when = "the developer runs fgraph add task with the description \"Changes tests/item/a.py, b.py\""

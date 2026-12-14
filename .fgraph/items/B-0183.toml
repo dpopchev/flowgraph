@@ -13,6 +13,9 @@ started = 2026-12-14 19:50:22+00:00
 completed = 2026-12-14 20:20:55+00:00
 agent = "sonnet-b0183"
 commit = "d683ca5ba"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-14 20:20:56+00:00 },
+]
 
 [criterion]
 observed = "fgraph add task exits 0, prints \"added T-0001 to Q-0001\" and no line about the word wi/. The first fgraph complete exits 2 with the last line \"fgraph: error: T-0001 cannot complete: the commit SHA changes none of the files its brief names\". fgraph amend exits 2 with \"fgraph: error: T-0001 is started: its title, its output and its check are amended in Backlog alone\". The second fgraph complete exits 2 with the same line as the first: the Task cannot be completed, only removed and added again without the word."

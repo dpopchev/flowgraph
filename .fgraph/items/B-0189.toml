@@ -14,3 +14,13 @@ observed = "fgraph seed work --landed 1 exits 0 and prints, among the lines of i
 expected = "fgraph seed work --landed 1 exits 0 and prints, among the lines of its steps, \"fgraph add task Write seed-1.txt --parent S-0001 --output seed-1.txt --check test -f seed-1.txt\". fgraph -d work/.fgraph show T-0001 exits 0 and its first line is \"T-0001  Write seed-1.txt\", with no \" -> \" in it."
 steps = "fgraph seed work --landed 1\nfgraph -d work/.fgraph show T-0001"
 seen_on = "0.58.0"
+
+[[tasks]]
+id = "T-1796"
+state = "backlog"
+title = "Write the steps test of B-0189"
+description = "Changes tests/parser/test_seed_task_title.py alone, a new file that uses the helpers of tests/parser/seed_run.py (seeded_in, ran) and the marker the tests of tests/parser/test_seed.py carry. It lives beside the tests of seed, which run real git, and not under tests/functional, whose helper runs a fake git. Run it once with --runxfail before the commit and see it fail on the title \"Write seed-1.txt -> committed\".\nOut of bounds: every file under src and docs, tests/parser/seed_run.py, and every other test file."
+check = "uv run pytest -q tests/parser/test_seed_task_title.py"
+guard = true
+expected_output = "tests/parser/test_seed_task_title.py, the steps of B-0189 run in process on a real git repository as tests/parser/test_seed.py runs fgraph seed: one test marked pytest.mark.xfail(strict=True) that seeds with --landed 1, sees exit 0, reads T-0001 with -d naming the record of the seeded directory and --format json, and asserts that its title holds no \" -> \"."
+created = 2026-12-14 23:14:44+00:00

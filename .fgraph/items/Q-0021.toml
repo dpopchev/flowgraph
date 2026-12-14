@@ -1,5 +1,5 @@
 id = "Q-0021"
-state = "started"
+state = "completed"
 title = "Settled: how fgraph makes or enforces the one Task of a Spike"
 description = "Filed from an inbox note of the session of the instructions of the developer, of 2026-12-14 (align fgraph), its first unknown and its second output wanted, as written: a Spike's one Task, enforced or made by fgraph. Today the instructions tell every repository to add that Task as a guard whose check reads the progress entries of the Spike for a line that starts with \"Proposed answer: \", and whose text names no path, since fgraph complete reads a named path as a file the commit must change; the note says the model of the spike kind declares the kind only. The two options are the note's, not decided there; the two measures and the two lines below are the coordinator's, the note giving none.\nfalsified by: neither option removes a rule from the instructions: each still needs the same lines written for every repository; the answer is then that the Task stays as it is.\nbudget: one read of the code of fgraph complete and of the spike kind, and one seeded record per option.\nHalt at the landing: the developer picks the option; the lane proposes it."
 about = [
@@ -10,9 +10,13 @@ about = [
 complexity = "low"
 created = 2026-12-14 09:07:42+00:00
 started = 2026-12-14 11:22:28+00:00
+completed = 2026-12-14 11:45:00+00:00
 agent = "haiku-q0021"
+commit = "097cdfdcb"
 
 [criterion]
+decision = "fgraph makes the one Task of a Spike itself: fgraph add task on a Spike with no --check gives the Task the read of the Spike's progress entries for \"Proposed answer: \" as its check and makes it a guard, a second Task of a Spike is refused, and the instructions of the developer cite that rule in place of stating it. Why: it holds 3 of the 4 rules the instructions state (one Task, guard, check; the fourth, no path in its text, falls away since no check reads the text) against 2 for a flag, in about 5 files of the package against about 11 and no new stored form (the comparison of haiku-q0021, estimated from the code at 2050315ee, not run). Not taken: a flag of fgraph add task that makes a progress-only Task, which leaves a second Task allowed. Decided by the developer on 2026-12-14 (built-in)."
+answer = "built-in check: fgraph provides the check of the one Task of a Spike"
 options = [
     "built-in check: fgraph provides the check of the one Task of a Spike",
     "flag: fgraph add task takes a flag that makes a progress-only Task",
@@ -34,6 +38,17 @@ created = 2026-12-14 11:09:49+00:00
 started = 2026-12-14 11:22:46+00:00
 completed = 2026-12-14 11:25:50+00:00
 commit = "2050315ee"
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph makes the one Task of a Spike itself: fgraph add task on a Spike with no --check gives the Task the read of the Spike's progress entries for \"Proposed answer: \" as its check and makes it a guard, a second Task of a Spike is refused, and the instructions of the developer cite that rule in place of stating it. Why: it holds 3 of the 4 rules the instructions state (one Task, guard, check; the fourth, no path in its text, falls away since no check reads the text) against 2 for a flag, in about 5 files of the package against about 11 and no new stored form (the comparison of haiku-q0021, estimated from the code at 2050315ee, not run). Not taken: a flag of fgraph add task that makes a progress-only Task, which leaves a second Task allowed. Decided by the developer on 2026-12-14 (built-in). (answer built-in check: fgraph provides the check of the one Task of a Spike)"
+noted = 2026-12-14 11:45:00+00:00
+mark = "standing"
+about = [
+    "spike",
+    "task",
+    "guard",
+]
 
 [[progress]]
 text = "Proposed answer: built-in check: fgraph provides the check of the one Task of a Spike.\nDecision proposed: fgraph makes the one Task of a Spike itself -- an add with no check gives it the progress-read check, a second Task of a Spike is refused, and the instructions cite that rule instead of stating it. It wins on the measures: 3 of the 4 quoted rules held by fgraph against 2 for the flag, and about 5 source files against about 11. The flag is the answer only if a Spike needs a Task whose check is not the progress read, or if one Task per Spike is unwanted.\n\nOption 1 -- built-in check: fgraph provides the check of the one Task of a Spike\n- Measure 1, rules held by fgraph: 3 of 4. One Task (a second add refused), guard (the built-in Task is a Guard), check (the progress read for \"Proposed answer: \" built from the id). The fourth rule, no path in the text, falls away because no check reads the text. Today fgraph holds 0 of 4 (OBSERVED seed run: a second Task T-0002 accepted, a path in a title T-0003 accepted, a check demanded by the development).\n- Measure 2, files of the package (estimated from the code): src/flowgraph/work_item/task_commands.py:47-65 (add_task: refuse a second Task of a Spike, default the check), src/flowgraph/item/commands.py:218-247 (write_task passes the built-in check), src/flowgraph/spike/model.py (the check text from the id), src/flowgraph/parser/add.py:50 (--check not required for a Spike), plus their tests: about 5 files. The stored Task is unchanged (a Guard with a command).\n- Developer types: fgraph add task \"Write the comparison of Q-0021 -> a progress note on Q-0021\" --parent Q-0021 --output \"a progress note on Q-0021 that opens with its proposed answer\"; fgraph start T-nnnn; fgraph note Q-0021 --progress \"Proposed answer: ...\"; fgraph complete T-nnnn --commit SHA of that note.\n\nOption 2 -- flag: fgraph add task takes a flag that makes a progress-only Task\n- Measure 1, rules held by fgraph: 2 of 4. The flag makes a Guard and the progress read (guard, check). One Task is not held: the flag does not stop a second Task. The fourth rule falls away as in option 1.\n- Measure 2, files of the package (estimated): src/flowgraph/parser/add.py:50 (new flag), src/flowgraph/parser/stated.py:94, src/flowgraph/mcp/planning.py:60, src/flowgraph/task/check.py:39-50 (a new check variant), src/flowgraph/task/model.py:168-183 (make_task), src/flowgraph/work_item/task_commands.py:47-65, src/flowgraph/item/commands.py:218-247, src/flowgraph/held/task_file.py (persists the new variant; the guard flag at lines 42-226), src/flowgraph/task/amend.py:51-73, src/flowgraph/status/show_task.py:39, src/flowgraph/brief/document.py:59, src/flowgraph/parser/amend.py: about 11 files and a change of the stored form.\n- Developer types: fgraph add task \"Write the comparison of Q-0021 -> a progress note on Q-0021\" --parent Q-0021 --output \"a progress note on Q-0021 that opens with its proposed answer\" --progress-only (the flag name is proposed); then start, note and complete as in option 1.\n\nTried in a seeded record (local/scratch/seed-base, untracked, development on): the baseline form works today. The add with --guard and the progress-read check was accepted; start T-0001 ran in the spike worktree; the check exited 4 before the note and 0 after `fgraph note Q-0001 --progress \"Proposed answer: ...\"`; fgraph committed the note as a5423d3 (record only, no commit of the Task); `fgraph complete T-0001 --commit a5423d3` completed it. Neither option could be run: each needs a tracked change, which this Task does not make, so both are read from the code."

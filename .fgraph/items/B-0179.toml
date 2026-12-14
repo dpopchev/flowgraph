@@ -18,13 +18,14 @@ seen_on = "fgraph 0.57.0"
 
 [[tasks]]
 id = "T-1698"
-state = "backlog"
+state = "started"
 title = "Write the criterion of B-0179 as a strict xfail test -> tests/functional/test_land_help_landing.py names the lines of a landing the help of land lacks"
 description = "Changes tests/functional/test_land_help_landing.py alone, a new file. The test runs the command as the criterion test of B-0178 does, joins the printed help on whitespace, and asserts exit 0 and these phrases: \"run: WHEN -> THEN\", \"not started: WHY\", \"pushed main to REMOTE\", \"tagged TAG at SHA\", \"installed: CMD passed\", and \"starts the next work item of the Feature\". It asserts those phrases alone and never the whole help, since B-0180 adds to the same help after it; \"landed ID at SHA\" is already printed since B-0178 and is no phrase of this test. Under the mark the test is collected and reported xfailed.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_land_help_landing.py"
 guard = true
 expected_output = "The functional test tests/functional/test_land_help_landing.py, one test marked pytest.mark.xfail(strict=True), that runs fgraph land --help with no record, asserts exit 0 and asserts each phrase of the amended expected of B-0179 in the help joined on whitespace."
 created = 2026-12-14 09:33:42+00:00
+started = 2026-12-14 09:45:51+00:00
 
 [[tasks]]
 id = "T-1699"

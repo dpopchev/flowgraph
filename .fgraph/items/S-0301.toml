@@ -35,6 +35,15 @@ check = "uv run pytest -q tests/parser/test_title_verb.py"
 expected_output = "src/flowgraph/parser/title_verb.py with the function that gives, for the add of a Task, the warning line of a title that opens with Handle, Update or Work on followed by a space, and none for any other title, another kind or an output with no added line; tests/parser/test_title_verb.py with its cases, passing."
 created = 2026-12-14 16:59:31+00:00
 
+[[tasks]]
+id = "T-1729"
+state = "backlog"
+title = "Wire the title verb warning into fgraph add task"
+description = "Changes src/flowgraph/parser/add_warnings.py (adds the line of src/flowgraph/parser/title_verb.py after the lines it writes today), docs/reference.md (one sentence after the sentence of a bare file name, in the paragraph of the lines an add writes on stderr) and tests/functional/test_add_task_title_verb.py (the xfail mark removed in this same commit). The tool add_task keeps its description. Run make check with PYTHONDONTWRITEBYTECODE=1 after the last edit and before the commit; a test this Task does not name that fails by the new line is a block waiting on coordinator, with its id, never an edit.\nOut of bounds: src/flowgraph/parser/refusals.py, src/flowgraph/item/commands.py, src/flowgraph/parser/add.py, fgraph amend, every file under src/flowgraph/mcp, src/flowgraph/cli.py."
+check = "uv run pytest -q --runxfail tests/functional/test_add_task_title_verb.py"
+expected_output = "fgraph add task with a title opening with Handle, Update or Work on exits 0, prints its added line and writes \"fgraph: warning: T-nnnn: the title opens with VERB, which names no change: write the verb of the change in its place, as Add or Change\" on stderr; any other title writes no such line; docs/reference.md names the line; tests/functional/test_add_task_title_verb.py holds no xfail mark and passes."
+created = 2026-12-14 16:59:32+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "How a Task title that is not of the form is told is not decided: the inbox note of 2026-12-14 that S-0301 is filed from offers a refusal at fgraph add task or a warning. The developer decides when the item is ordered; the invariants of S-0301 say the title is named and hold under each. Not chosen by the coordinator."

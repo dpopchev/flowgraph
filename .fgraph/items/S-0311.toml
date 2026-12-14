@@ -62,13 +62,15 @@ commit = "036742a5a87a48e1f0ce8b8974879f9345d8648c"
 
 [[tasks]]
 id = "T-1782"
-state = "started"
+state = "completed"
 title = "Write the one Task of a Spike into the reference"
 description = "Changes docs/reference.md alone, near its lines 862 and 1212. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"a Spike holds one Task\" -- docs/reference.md"
 expected_output = "docs/reference.md, in its paragraph on adding a Task with --check and in its line on the tool add_task, says that \"a Spike holds one Task\": added with no --check it is a guard whose check fgraph builds, the built check shown, it needs jq on the machine, and a second Task is refused with its line."
 created = 2026-12-14 22:14:34+00:00
 started = 2026-12-14 22:21:48+00:00
+completed = 2026-12-14 22:22:09+00:00
+commit = "2d758dfa3970460ff2384f41714f4ba373e50e29"
 
 [[tasks]]
 id = "T-1783"

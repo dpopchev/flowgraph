@@ -19,59 +19,77 @@ seen_on = "9a4bad6e7"
 
 [[tasks]]
 id = "T-1788"
-state = "backlog"
+state = "completed"
 title = "Write the steps test of B-0187"
 description = "Changes tests/functional/test_add_task_title_help.py alone, a new file run in process through tests/functional/command.py, in the style of tests/functional/test_spike_options_added.py. Run it once with --runxfail before the commit and see both tests fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_add_task_title_help.py"
 guard = true
 expected_output = "tests/functional/test_add_task_title_help.py, the steps of B-0187 run in process, two tests each marked pytest.mark.xfail(strict=True): fgraph add task --help exits 0 and its help of the title holds \"an action verb and its work object, with no arrow or target state\"; it exits 0 and its help of --output holds \"the result of the Task, written once here\". Each reads the help with its line breaks folded, so a wrapped line still matches."
 created = 2026-12-14 22:51:41+00:00
+started = 2026-12-14 22:54:26+00:00
+completed = 2026-12-14 22:55:06+00:00
+commit = "6789b2e823dd70677031b3850a8a049f5941df8d"
 
 [[tasks]]
 id = "T-1789"
-state = "backlog"
+state = "completed"
 title = "Raise the ceiling of the listed tools by the measured forty-three characters"
 description = "Changes tests/mcp/tools/test_listed_size.py alone, as the standing line B-0154#2 rules: the ceiling is raised by the measured size, 19663 to 19706, in a Task that changes only that file. The forty-three characters are those of the description of the argument title of the tool add_task, \"an action verb and its work object, with no arrow or target state\", in place of the one every add tool shares, measured by the draft of haiku-b0187 on main at 4ff0efd4d.\nOut of bounds: every tool description, every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/mcp/tools/test_listed_size.py"
 guard = true
 expected_output = "CEILING of tests/mcp/tools/test_listed_size.py is 19706, with a comment line that says \"19706 with the title of the tool add_task named by its rule, B-0187\"; the test passes."
 created = 2026-12-14 22:51:43+00:00
+started = 2026-12-14 22:55:09+00:00
+completed = 2026-12-14 22:55:26+00:00
+commit = "7b61c8f1ff7af4f5180d0e1e7fdcf61629ee273d"
 
 [[tasks]]
 id = "T-1790"
-state = "backlog"
+state = "completed"
 title = "Describe the title of the tool add_task by the rule of a Task title"
 description = "Changes src/flowgraph/mcp/adds.py (the arguments of add_task give title its own description, those words exactly, so the listed tools measure at most 19706) and tests/mcp/adds/test_add_task_title.py (new, written first and seen failing: the listed description of the title of add_task, read as tests/mcp/tools/test_listed_size.py reads the listed tools, and the title of add_story unchanged). A failing ceiling of tests/mcp/tools/test_listed_size.py is a block waiting on coordinator, with the size measured. Lines at most 100 characters; a module at most 250 lines.\nOut of bounds: src/flowgraph/mcp/planning.py, every other file under src/flowgraph/mcp, tests/mcp/tools/test_listed_size.py, the docs, and every other test file."
 check = "uv run pytest -q tests/mcp/adds/test_add_task_title.py"
 expected_output = "The argument title of the tool add_task of fgraph mcp is described \"an action verb and its work object, with no arrow or target state\"; the title of every other add tool and of the tool amend keeps its description. tests/mcp/adds/test_add_task_title.py holds the case of add_task and the case of one other add tool unchanged, passing."
 created = 2026-12-14 22:51:44+00:00
+started = 2026-12-14 22:55:37+00:00
+completed = 2026-12-14 22:56:07+00:00
+commit = "ee7635828a6036ea6cd4e3519b739ded119e90bf"
 
 [[tasks]]
 id = "T-1791"
-state = "backlog"
+state = "completed"
 title = "Replace the help of the title and of --output of fgraph add task"
 description = "Changes src/flowgraph/parser/add.py (the help of the title of a Task, near its line 39, and of its --output) and tests/functional/test_add_task_title_help.py (the two xfail marks removed in this same commit). Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id. Lines at most 100 characters; a module at most 250 lines.\nOut of bounds: src/flowgraph/parser/amend.py, src/flowgraph/cli.py, src/flowgraph/command/seed.py, every file under src/flowgraph/mcp, the docs, and every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_add_task_title_help.py"
 expected_output = "fgraph add task --help exits 0, describes TITLE as \"an action verb and its work object, with no arrow or target state; its result is written in --output\" and --output as \"the expected output: the result of the Task, written once here\"; the help of every other kind is unchanged; tests/functional/test_add_task_title_help.py holds no xfail mark and passes."
 created = 2026-12-14 22:51:45+00:00
+started = 2026-12-14 22:56:12+00:00
+completed = 2026-12-14 22:59:47+00:00
+commit = "af9b4d9c093d38cf9b06ce47642aef384a7407af"
 
 [[tasks]]
 id = "T-1792"
-state = "backlog"
+state = "completed"
 title = "Write the rule of a Task title into the reference"
 description = "Changes docs/reference.md alone, near its lines 1185-1186. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. What it says of the title of a Story and the arrow of a check stay as they are. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"an action verb and its work object, with no arrow or target state\" -- docs/reference.md"
 expected_output = "docs/reference.md, where it says what the title of a Task is, says that a Task title is \"an action verb and its work object, with no arrow or target state\", and that --output says what is there once the Task is completed, written once; the old form is gone from it."
 created = 2026-12-14 22:51:46+00:00
+started = 2026-12-14 22:59:53+00:00
+completed = 2026-12-14 23:00:11+00:00
+commit = "b6bb65d2f649523a4c703222de6995c4ddbe4d6c"
 
 [[tasks]]
 id = "T-1793"
-state = "backlog"
+state = "completed"
 title = "Write the rule of a Task title into the domain model"
 description = "Changes docs/domain-model.md alone, near its lines 43, 58-72 and 114-116. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. Its rows on the outcome of a Story, its lines on the arrow of a check and its kept question near its end stay as they are. If the check already passes before the edit, block this Task waiting on coordinator. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"an action verb and its work object, with no arrow or target state\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md states the title of a Task as \"an action verb and its work object, with no arrow or target state\" in its row of the forms, its paragraph and block on the form of a Task title, its table of what a Task ends in, now headed by the result written in --output, and its bullet on a Task being done or not done; it says the outcome form is the developer's of 2026-11-20 and the form of a Task title of 2026-12-14 (S-0301#3); the old form is gone from it."
 created = 2026-12-14 22:51:47+00:00
+started = 2026-12-14 23:00:13+00:00
+completed = 2026-12-14 23:03:39+00:00
+commit = "e02b239f2c28eaed4ccc143901a08ee75158f4a0"
 
 [[knowledge]]
 kind = "finding"

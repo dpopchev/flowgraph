@@ -1182,9 +1182,9 @@ README names them in its prose as before.
 A work item in Backlog is listed with the count of its Tasks in brackets, `[]` while it holds
 none.
 
-Write the Tasks of a Story, then show it with them. A Task title names the
-output: an imperative verb, the specific artifact, and the target state or
-constraint; `--output` says what is there once the Task is completed:
+Write the Tasks of a Story, then show it with them. A Task title is
+an action verb and its work object, with no arrow or target state; `--output`
+says what is there once the Task is completed, the result written once:
 
 ```sh
 fgraph add task "Add the show command to src/flowgraph/cli.py, listing a Story" \

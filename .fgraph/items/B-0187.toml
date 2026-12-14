@@ -44,6 +44,15 @@ check = "uv run pytest -q tests/mcp/adds/test_add_task_title.py"
 expected_output = "The argument title of the tool add_task of fgraph mcp is described \"an action verb and its work object, with no arrow or target state\"; the title of every other add tool and of the tool amend keeps its description. tests/mcp/adds/test_add_task_title.py holds the case of add_task and the case of one other add tool unchanged, passing."
 created = 2026-12-14 22:51:44+00:00
 
+[[tasks]]
+id = "T-1791"
+state = "backlog"
+title = "Replace the help of the title and of --output of fgraph add task"
+description = "Changes src/flowgraph/parser/add.py (the help of the title of a Task, near its line 39, and of its --output) and tests/functional/test_add_task_title_help.py (the two xfail marks removed in this same commit). Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id. Lines at most 100 characters; a module at most 250 lines.\nOut of bounds: src/flowgraph/parser/amend.py, src/flowgraph/cli.py, src/flowgraph/command/seed.py, every file under src/flowgraph/mcp, the docs, and every other test file."
+check = "uv run pytest -q --runxfail tests/functional/test_add_task_title_help.py"
+expected_output = "fgraph add task --help exits 0, describes TITLE as \"an action verb and its work object, with no arrow or target state; its result is written in --output\" and --output as \"the expected output: the result of the Task, written once here\"; the help of every other kind is unchanged; tests/functional/test_add_task_title_help.py holds no xfail mark and passes."
+created = 2026-12-14 22:51:45+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Also stating the old form, from the note of the session of ~/.claude of 2026-12-14 (its S-0069) and the schema of the tool: the tool add_task of fgraph mcp describes its title as \"what is true once done\", the words every add tool uses, while S-0301#3 makes the title of a Task an action verb and its work object. Not in the steps of B-0187, which run the command line alone: its drafter says whether the tool description joins this Bug (the ceiling of tests/mcp/tools/test_listed_size.py then moves by the size measured, B-0154#2) or is filed on its own."

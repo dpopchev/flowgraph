@@ -787,9 +787,11 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   saved whole.
 - The work items that take it are those that take a new Task: one in Backlog,
   started or blocked; a completed or a removed one refuses. A started or
-  blocked Task takes `--description` with its deviation (B-0052) and refuses
-  its title, its output and its check, as
-  `T-0001 is started: its title, its output and its check are amended in Backlog alone`;
+  blocked Task takes `--description` with its deviation (B-0052); a started one
+  takes `--output` with its deviation too (B-0183) and refuses its title and its check, as
+  `T-0001 is started: its title and its check are amended in Backlog alone`; a blocked one
+  refuses its title, its output and its check, as
+  `T-0001 is blocked: its title, its output and its check are amended in Backlog alone`;
   a completed Task stays refused, `T-0001 is completed already`. A part that is no part
   of a Task is refused naming it, `T-0001 has no then: a Task is amended by
   its title, its output, its check, its guard and its description`, and `--output` or
@@ -1174,7 +1176,11 @@ markup, before a comma -- is not named. `src/gate.py` is named in `changed: src/
 the gate`, and is not named in `tests/src/gate.py` or in `src/gate.pyi`. A complete whose brief
 names such a path is also refused at a sha that changes none of the files its brief names
 (`check_sha_names_task` of `src/flowgraph/development/named_sha.py`, B-0135); a brief that names
-no path is not judged.
+no path is not judged. The refusal names the words it read as paths, sorted and joined by a
+comma, as `T-0001 cannot complete: the commit SHA changes none of the files its brief names;
+its brief reads as paths: wi/, src/a.py` (B-0183). The add of a guard Task of a Spike whose
+brief holds such a word warns on stderr, exit 0, since a Spike is committed in the record alone
+(B-0183).
 
 `--format json` prints the same as one JSON document, a contract: the keys are sorted, the
 indent is two, the text ends with a newline, a key that holds nothing is `null` and a list that

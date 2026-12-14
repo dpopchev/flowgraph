@@ -73,12 +73,13 @@ commit = "3d8060ad66f29001762ddf5ac6816417cd4deeff"
 
 [[tasks]]
 id = "T-1689"
-state = "backlog"
+state = "started"
 title = "Write the movement of a term in the reference -> docs/reference.md shows fgraph flow --about"
 description = "Changes docs/reference.md alone. After the examples of fgraph flow: what is counted (the work items completed directly about the term; the commits that changed a file of the term, any commit of the history of main, a merge by what it brought to its first parent, each commit once; the files of a term as fgraph about lists them, with the coarseness that read states), that the open Bugs are those in the Backlog or in progress, that the work that can start is read as fgraph status reads it, that --last is read and not used with a term, that a name that is no term is refused with exit 2, and that fgraph flow with no --about is unchanged. The example holds the text and the JSON the functional test of S-0295 asserts. Plain ASCII, the lines wrapped as the lines around them.\nOut of bounds: the domain model and the readme, which hold no text of fgraph flow; every file under src and tests."
 check = "grep -q -F -- 'fgraph flow --about' docs/reference.md"
 expected_output = "docs/reference.md shows fgraph flow --about TERM after the examples of fgraph flow: a paragraph and an example of its text and of its JSON."
 created = 2026-12-14 08:06:05+00:00
+started = 2026-12-14 08:15:52+00:00
 
 [[tasks]]
 id = "T-1690"

@@ -19,7 +19,15 @@ ADD_BUG = [
     *("add", "bug", "a bug title", "--observed", "it fails", "--expected", "it works"),
     *("--steps", "fgraph init", "--seen-on", "fgraph 0.37.0"),
 ]
-ADD_SPIKE = ["add", "spike", "a title", "--hypothesis", "is it so?"]
+ADD_SPIKE = [
+    "add",
+    "spike",
+    "a title",
+    "--hypothesis",
+    "is it so?",
+    "--description",
+    "falsified by: x\nbudget: one run",
+]
 ADD_FEATURE = ["add", "feature", "a feature", "--criterion", "one"]
 INVARIANTS = [
     *("amend", "S-0001", "--invariant", "one invariant", "--invariant", "another invariant"),

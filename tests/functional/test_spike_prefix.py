@@ -15,6 +15,7 @@ pytestmark = pytest.mark.functional
 ADD_SPIKE = [
     *("add", "spike", "a spike title"),
     *("--hypothesis", "Can one file per item hold the record?"),
+    *("--description", "falsified by: the check fails\nbudget: one run"),
 ]
 SPIKE_FILE = Path(".fgraph") / "items" / "Q-0001.toml"
 

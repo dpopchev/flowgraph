@@ -14,6 +14,7 @@ pytestmark = pytest.mark.functional
 ADD_SPIKE = [
     *("add", "spike", "a spike title"),
     *("--hypothesis", "Can one file per item hold the record?"),
+    *("--description", "falsified by: the check fails\nbudget: one run"),
 ]
 ADD_TASK = ["add", "task", "a task title", "--parent", "Q-0001", "--output", "an output"]
 STARTED = [ADD_SPIKE, ADD_TASK, ["start", "Q-0001"], ["start", "T-0001"]]
@@ -39,7 +40,7 @@ class TestAStartedSpikeCompletedWithItsDecisionAndTheAnswerNo:
     def test_show_lists_the_answer_beside_the_decision(
         self, completed: Outcome, tmp_path: Path
     ) -> None:
-        assert fgraph(["show", "Q-0001"], tmp_path).out.splitlines()[4:6] == [
+        assert fgraph(["show", "Q-0001"], tmp_path).out.splitlines()[6:8] == [
             "  decision     no: one file is too big",
             "  answer       no",
         ]

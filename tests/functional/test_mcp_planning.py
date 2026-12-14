@@ -120,13 +120,20 @@ MOVES: Sequence[tuple[str, dict[str, object], Sequence[str]]] = (
     ),
     (
         "add_spike",
-        {"title": "a spike title", "hypothesis": "Can one file hold it?", "about": ["gate"]},
+        {
+            "title": "a spike title",
+            "hypothesis": "Can one file hold it?",
+            "description": "falsified by: x\nbudget: one run",
+            "about": ["gate"],
+        },
         (
             "add",
             "spike",
             "a spike title",
             "--hypothesis",
             "Can one file hold it?",
+            "--description",
+            "falsified by: x\nbudget: one run",
             "--about",
             "gate",
         ),

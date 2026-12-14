@@ -137,7 +137,15 @@ class TestABlockedStoryUnblocked:
             id="bug",
         ),
         pytest.param(
-            ["add", "spike", "a spike title", "--hypothesis", "Can it be blocked?"],
+            [
+                "add",
+                "spike",
+                "a spike title",
+                "--hypothesis",
+                "Can it be blocked?",
+                "--description",
+                "falsified by: x\nbudget: one run",
+            ],
             "Q-0001",
             id="spike",
         ),

@@ -44,7 +44,7 @@ def repository(base: Path) -> tuple[FakeGit, Path]:
     (path / ".fgraph" / "config.toml").write_text(config, "utf-8")
     repo.commit_all(path, "chore: turn the development on")
     spike = ["add", "spike", "Which way", "--option", "one file", "--option", "one table"]
-    spike += ["--measure", "m"]
+    spike += ["--measure", "m", "--description", "falsified by: x\nbudget: one run"]
     task = ["add", "task", "a task title", "--parent", "Q-0001"]
     task += ["--output", "changed: work.txt", "--check", "test -f work.txt"]
     worktree = path.parent / f"{path.name}.worktrees" / LEAF

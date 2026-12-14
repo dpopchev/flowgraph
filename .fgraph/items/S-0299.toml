@@ -20,41 +20,53 @@ invariants = [
 
 [[tasks]]
 id = "T-1714"
-state = "backlog"
+state = "completed"
 title = "Write the criterion of S-0299 as a functional test -> tests/functional/test_spike_description_lines.py pins the refusal and the add"
 description = "Changes tests/functional/test_spike_description_lines.py alone, a new file; in process, as the other functional tests. Run it once with --runxfail before the commit and see the refusal tests fail (the drafter saw 3 failed, 1 passed).\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_spike_description_lines.py"
 guard = true
 expected_output = "tests/functional/test_spike_description_lines.py, its tests of the refusal (a Spike's description without falsified by:, without budget:, and with neither) marked pytest.mark.xfail(strict=True), its test of a Spike added with both lines plain, since it holds today."
 created = 2026-12-14 11:33:10+00:00
+started = 2026-12-14 11:45:51+00:00
+completed = 2026-12-14 11:46:39+00:00
+commit = "1df4b6d8353dba5bb310937bf190794ca2b84974"
 
 [[tasks]]
 id = "T-1715"
-state = "backlog"
+state = "completed"
 title = "Give the Spikes added by the existing tests both lines -> every test that adds a Spike writes falsified by: and budget: in its description"
 description = "Changes tests/functional/test_add_external_name.py, tests/functional/test_add_untagged_warning.py, tests/functional/test_amends_refused.py, tests/functional/test_amend_story_forms.py, tests/functional/test_block_work_item.py, tests/functional/test_complete_spike_answer.py, tests/functional/test_complete_spike.py, tests/functional/test_depends_on_refused.py, tests/functional/test_filed_during_refused.py, tests/functional/test_knowledge_command.py, tests/functional/test_knowledge_live.py, tests/functional/test_knowledge_search.py, tests/functional/test_land_decision_line.py, tests/functional/test_land_run_line.py, tests/functional/test_mcp_land_spike.py, tests/functional/test_mcp_planning.py, tests/functional/test_realizes.py, tests/functional/test_release_verified.py, tests/functional/test_show_spike_verified_table.py, tests/functional/test_spike_options_added.py, tests/functional/test_spike_options_landed.py, tests/functional/test_spike_options_shown.py, tests/functional/test_spike_prefix.py, tests/functional/test_verify_kinds.py, tests/mcp/planning/test_amend_spike_options.py and tests/parser/test_amend_spike_options.py: the drafter found these 78 tests failing once the refusal lands. Where a file adds Spikes through one helper or fixture, give the helper the two lines once. A test that pins the whole text of fgraph show or brief may then print the description: change its expected text to match, and say each such test in the hand-back. Nothing is asserted anew.\nOut of bounds: every file under src and docs, and tests/functional/test_spike_description_lines.py."
 check = "uv run pytest -q tests/functional/test_add_external_name.py tests/functional/test_add_untagged_warning.py tests/functional/test_amends_refused.py tests/functional/test_amend_story_forms.py tests/functional/test_block_work_item.py tests/functional/test_complete_spike_answer.py tests/functional/test_complete_spike.py tests/functional/test_depends_on_refused.py tests/functional/test_filed_during_refused.py tests/functional/test_knowledge_command.py tests/functional/test_knowledge_live.py tests/functional/test_knowledge_search.py tests/functional/test_land_decision_line.py tests/functional/test_land_run_line.py tests/functional/test_mcp_land_spike.py tests/functional/test_mcp_planning.py tests/functional/test_realizes.py tests/functional/test_release_verified.py tests/functional/test_show_spike_verified_table.py tests/functional/test_spike_options_added.py tests/functional/test_spike_options_landed.py tests/functional/test_spike_options_shown.py tests/functional/test_spike_prefix.py tests/functional/test_verify_kinds.py tests/mcp/planning/test_amend_spike_options.py tests/parser/test_amend_spike_options.py"
 guard = true
 expected_output = "Each Spike the listed test files add holds a description with a line \"falsified by: ...\" and a line \"budget: ...\", and every one of those tests passes as before."
 created = 2026-12-14 11:33:12+00:00
+started = 2026-12-14 11:46:47+00:00
+completed = 2026-12-14 11:53:19+00:00
+commit = "31ba291258af818eb9a72720f17bd46a961f2bc4"
 
 [[tasks]]
 id = "T-1716"
-state = "backlog"
+state = "completed"
 title = "Refuse a Spike whose description lacks falsified by: or budget: -> fgraph add spike exits 2 naming the missing line"
 description = "Changes src/flowgraph/spike/description.py (new: the read of the two lines and the refusal), src/flowgraph/parser/added.py, src/flowgraph/parser/refusals.py, src/flowgraph/parser/add.py and tests/functional/test_spike_description_lines.py (the xfail marks removed in this same commit). A line is recognised at the start of a line after optional spaces, case aside, with its colon and some text after it on that line. Both forms of a Spike, hypothesis and options, ask both lines. The tool add_spike is refused by the same code, since it runs the add of the command line; its description is not changed. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit.\nOut of bounds: src/flowgraph/cli.py (248 lines, not grown), fgraph amend of a Spike, every other src module, docs, every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_spike_description_lines.py"
 expected_output = "fgraph add spike, and the tool add_spike, with a description lacking either line, or with no description, exits 2 with one line naming each missing line and showing how to write it, and adds nothing; with both lines it adds the Spike as today; the help of --description of fgraph add spike names the two lines; tests/functional/test_spike_description_lines.py holds no xfail mark and passes."
 created = 2026-12-14 11:33:15+00:00
+started = 2026-12-14 11:53:29+00:00
+completed = 2026-12-14 12:03:38+00:00
+commit = "02a9af8a3849439391c7d5a5295d1b8dcfe78794"
 
 [[tasks]]
 id = "T-1717"
-state = "backlog"
+state = "completed"
 title = "Write the two lines of a Spike in the reference -> docs/reference.md names falsified by: and budget: and its examples carry them"
 description = "Changes docs/reference.md alone: the drafter found the section of the Spike near its line 3831 and the examples near its lines 3820 and 3863. Plain ASCII, wrapped as the lines around it.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"falsified by:\" -- docs/reference.md"
 expected_output = "docs/reference.md, in its section on the Spike, says that its description holds a line falsified by: and a line budget:, how each is recognised and that an add without one is refused; its examples of fgraph add spike carry a description with both lines."
 created = 2026-12-14 11:33:17+00:00
+started = 2026-12-14 12:03:48+00:00
+completed = 2026-12-14 12:49:26+00:00
+commit = "a75da0c8f3e55fc1808ceb5afc3248131f2a8a94"
 
 [[knowledge]]
 kind = "finding"

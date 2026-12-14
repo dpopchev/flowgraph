@@ -30,7 +30,15 @@ ADD_BUG = [
     "fgraph 0.37.0",
 ]
 ADD_UPKEEP = ["add", "upkeep", "an upkeep title", *CRITERION]
-ADD_SPIKE = ["add", "spike", "a spike title", "--hypothesis", "Can one file hold it?"]
+ADD_SPIKE = [
+    "add",
+    "spike",
+    "a spike title",
+    "--hypothesis",
+    "Can one file hold it?",
+    "--description",
+    "falsified by: x\nbudget: one run",
+]
 ADD_FEATURE = ["add", "feature", "a feature title", "--criterion", "a criterion"]
 
 

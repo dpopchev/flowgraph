@@ -46,7 +46,18 @@ SECOND_SUPERSEDE = (
 )
 
 SPIKE = [
-    (1, ["add", "spike", "a spike title", "--hypothesis", "Can one file hold it?"]),
+    (
+        1,
+        [
+            "add",
+            "spike",
+            "a spike title",
+            "--hypothesis",
+            "Can one file hold it?",
+            "--description",
+            "falsified by: x\nbudget: one run",
+        ],
+    ),
     (1, ["add", "task", "a task title", "--parent", "Q-0001", "--output", "an output"]),
     (5, ["start", "Q-0001"]),
     (5, ["start", "T-0001"]),

@@ -64,7 +64,18 @@ KINDS = {
             "fgraph 0.37.0",
         ],
     ),
-    "spike": ("Q-0001", ["add", "spike", "a title", "--hypothesis", "is it so?"]),
+    "spike": (
+        "Q-0001",
+        [
+            "add",
+            "spike",
+            "a title",
+            "--hypothesis",
+            "is it so?",
+            "--description",
+            "falsified by: x\nbudget: one run",
+        ],
+    ),
 }
 
 

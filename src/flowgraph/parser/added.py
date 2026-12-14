@@ -10,6 +10,7 @@ from flowgraph.item.commands import Written, add_item, kind_named
 from flowgraph.parent import NO_CRITERION, realizes_asked
 from flowgraph.parser.stated import criterion_added
 from flowgraph.record import Now
+from flowgraph.spike.description import check_spike_description
 from flowgraph.store.store import Store
 from flowgraph.work_item import Complexity, make_complexity
 
@@ -25,8 +26,11 @@ def _complexity_asked(word: str | None) -> Complexity | None:
 def item_added(args: argparse.Namespace, store: Store, now: Now) -> Written:
     """Add the work item of the kind the arguments name, with its relations; what it says.
 
-    Raises the refusal of the add; nothing is saved.
+    A Spike whose description lacks a line falsified by: or budget: is refused first. Raises the
+    refusal of the add; nothing is saved.
     """
+    if args.kind == "spike":
+        check_spike_description(args.description)
     kind = kind_named(args.kind)
     under = parent_named(args.parent, store)
     criterion = criterion_added(args)

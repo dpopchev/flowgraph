@@ -17,3 +17,9 @@ invariants = [
     "a part-of term whose whole is covered further up its part-of chain is not listed as term-no-module either",
     "note, with no part-of relation and no module of its own, stays listed as term-no-module",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Left open by the inbox note of 2026-12-14, for the developer when S-0304 is ordered: whether a part-of term whose whole has a module, but whose type is not found in that module, is listed as term-no-module or as a finding of its own kind."
+noted = 2026-12-14 11:32:38+00:00
+mark = "open"

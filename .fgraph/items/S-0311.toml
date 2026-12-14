@@ -29,3 +29,13 @@ check = "uv run pytest -q tests/functional/test_spike_task_built.py"
 guard = true
 expected_output = "tests/functional/test_spike_task_built.py, run in process on a record with the development on and a Spike in Backlog with no Task, two tests marked pytest.mark.xfail(strict=True): fgraph add task with a title, --parent Q-0001 and --output, with no --check, exits 0 with \"added T-0001 to Q-0001\", and fgraph show T-0001 --format json reads guard true and the check that reads the progress entries of Q-0001 for one that starts with \"Proposed answer: \"; a second fgraph add task on that Spike exits 2 with the last line \"fgraph: error: Q-0001 holds its one Task, T-0001: a Spike holds one Task\" and the Spike still holds one Task. One unmarked test that holds today: a Task of a Story added with no --check is refused with the line fgraph gives today."
 created = 2026-12-14 22:14:31+00:00
+
+[[tasks]]
+id = "T-1780"
+state = "backlog"
+title = "Raise the ceiling of the listed tools by the measured nineteen characters"
+description = "Changes tests/mcp/tools/test_listed_size.py alone, as the standing line B-0154#2 rules: the ceiling is raised by the measured size, 19644 to 19663, in a Task that changes only that file. The nineteen characters are those of \", not for a Spike's\" at the end of the description of the argument check of the tool add_task, measured by the draft of sonnet-s0311 on main at 45a21a26a.\nOut of bounds: every tool description, every file under src and docs, and every other test file."
+check = "uv run pytest -q tests/mcp/tools/test_listed_size.py"
+guard = true
+expected_output = "CEILING of tests/mcp/tools/test_listed_size.py is 19663, with a comment line that says \"19663 with the check of a Spike's Task left to fgraph in the tool add_task, S-0311\"; the test passes."
+created = 2026-12-14 22:14:32+00:00

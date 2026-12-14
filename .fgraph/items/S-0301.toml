@@ -1,7 +1,7 @@
 id = "S-0301"
 state = "backlog"
-title = "A developer is told when the title of a Task is not a verb, an artifact and its target state"
-description = "Filed as written from an inbox note of the session of the instructions of the developer, of 2026-12-14 (align fgraph), its fifth output wanted: fgraph add task refuses a title not of the form <verb> <artifact> -> <target state>, and the verbs Handle, Update and Work on; today only the help names the form, and the rule is the Task row of the planning rules of the developer. Whether the title is refused at the add, exit 2, or added with a warning is not decided: the open Finding of this item, decided by the developer when it is ordered. Constraint of the note: a new refusal prints the line that fixes it. Not said by the note and left to its drafter, reported before its lane starts: the Tasks the record already holds, fgraph amend of a title, and the tool add_task of fgraph mcp."
+title = "A developer is told when the title of a Task opens with a verb that names no change"
+description = "Filed from an inbox note of the session of the instructions of the developer, of 2026-12-14 (align fgraph), its fifth output wanted, and rewritten on 2026-12-14 by the decision S-0301#3: the title of a Task is an action verb and its work object, and its result is written once, in its expected output, so no arrow is asked of a title and fgraph checks only the verbs that name no change: Handle, Update and Work on. Told by a warning, exit 0, never a refusal (S-0301#2, kept in S-0301#3). fgraph amend of a title stays silent; the Tasks the record already holds are not rechecked."
 about = [
     "task",
 ]
@@ -12,9 +12,8 @@ created = 2026-12-14 09:07:49+00:00
 given = "a record with a Story"
 when = "the developer runs fgraph add task with a title"
 invariants = [
-    "a title with no -> between an artifact and a target state is named as not of the form <verb> <artifact> -> <target state>, with the form to write",
-    "a title that opens with Handle, Update or Work on is named with the verb it opens with",
-    "a title of the form that opens with another verb is added with no such line, exit 0",
+    "a title that opens with Handle, Update or Work on is added, exit 0, with a line on stderr that names the verb it opens with and says to write the verb of the change in its place",
+    "a title that opens with another word, Updates among them, is added with no such line, exit 0",
 ]
 
 [[tasks]]

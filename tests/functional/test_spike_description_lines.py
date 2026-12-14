@@ -31,15 +31,12 @@ class TestASpikeDescriptionWithoutFalsifiedBy:
     def added(self, tmp_path: Path) -> Outcome:
         return fgraph(add_spike("Compare two parsers.", BUDGET), tmp_path)
 
-    @pytest.mark.xfail(strict=True, reason="T-1716 refuses it")
     def test_add_is_refused_with_exit_two(self, added: Outcome) -> None:
         assert added.status == 2
 
-    @pytest.mark.xfail(strict=True, reason="T-1716 names the line")
     def test_refusal_names_the_falsified_by_line(self, added: Outcome) -> None:
         assert "falsified by:" in added.err
 
-    @pytest.mark.xfail(strict=True, reason="T-1716 adds nothing")
     def test_nothing_is_added(self, added: Outcome, tmp_path: Path) -> None:
         assert not (tmp_path / SPIKE_FILE).exists()
 
@@ -49,15 +46,12 @@ class TestASpikeDescriptionWithoutBudget:
     def added(self, tmp_path: Path) -> Outcome:
         return fgraph(add_spike("Compare two parsers.", FALSIFIED), tmp_path)
 
-    @pytest.mark.xfail(strict=True, reason="T-1716 refuses it")
     def test_add_is_refused_with_exit_two(self, added: Outcome) -> None:
         assert added.status == 2
 
-    @pytest.mark.xfail(strict=True, reason="T-1716 names the line")
     def test_refusal_names_the_budget_line(self, added: Outcome) -> None:
         assert "budget:" in added.err
 
-    @pytest.mark.xfail(strict=True, reason="T-1716 adds nothing")
     def test_nothing_is_added(self, added: Outcome, tmp_path: Path) -> None:
         assert not (tmp_path / SPIKE_FILE).exists()
 
@@ -67,11 +61,9 @@ class TestASpikeDescriptionWithNeitherLine:
     def added(self, tmp_path: Path) -> Outcome:
         return fgraph(add_spike("Compare two parsers."), tmp_path)
 
-    @pytest.mark.xfail(strict=True, reason="T-1716 refuses it")
     def test_add_is_refused_with_exit_two(self, added: Outcome) -> None:
         assert added.status == 2
 
-    @pytest.mark.xfail(strict=True, reason="T-1716 names the falsified by: line")
     def test_refusal_names_the_falsified_by_line(self, added: Outcome) -> None:
         assert "falsified by:" in added.err
 
@@ -81,7 +73,6 @@ class TestASpikeAddedWithNoDescription:
     def added(self, tmp_path: Path) -> Outcome:
         return fgraph(add_spike(), tmp_path)
 
-    @pytest.mark.xfail(strict=True, reason="T-1716 refuses it")
     def test_add_is_refused_with_exit_two(self, added: Outcome) -> None:
         assert added.status == 2
 

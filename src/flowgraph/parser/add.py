@@ -174,5 +174,13 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
             "--about", action="append", metavar="TERM", help="a term it is about; once per term"
         )
     for kind in made.values():
-        kind.add_argument("--description", default="", metavar="TEXT", help="free text, optional")
+        kind.add_argument(
+            "--description",
+            default="",
+            metavar="TEXT",
+            help="a Spike's description holds a line falsified by: and a line budget:, each on its "
+            "own line, or it is refused; free text, optional, for the others"
+            if kind is spike
+            else "free text, optional",
+        )
     return {**made, "term": term}

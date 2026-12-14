@@ -14,6 +14,16 @@ given = "a record with the term order and the term order-line related part-of or
 when = "the developer runs fgraph about order-line"
 then = "its model lists the type OrderLine with its path src/order.py, read from the module of its whole, exit 0"
 
+[[tasks]]
+id = "T-1752"
+state = "backlog"
+title = "Write the criterion test of S-0305"
+description = "Changes tests/functional/test_about_part_model.py alone, a new file built as tests/functional/test_about_model.py is, run in process through tests/functional/command.py. Run it once with --runxfail before the commit and see both tests fail.\nOut of bounds: every file under src and docs, and every other test file."
+check = "uv run pytest -q tests/functional/test_about_part_model.py"
+guard = true
+expected_output = "tests/functional/test_about_part_model.py, run in process on a record built as the Given says with src/order.py, two tests marked pytest.mark.xfail(strict=True): fgraph about order-line exits 0 and prints under \"model (1)\" the line \"    OrderLine  src/order.py  (via order)\" with its field under it; fgraph about order-line --format json exits 0 with a model of one entry, its path src/order.py, its via order, its one type OrderLine."
+created = 2026-12-14 20:36:58+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "The model of a part-of term is read from the module of its whole where fgraph about reads every model today, under src/ of the repository, and the path it prints is the one from the repository root, src/order.py; the Given and the Then of S-0305 were reworded from order.py to src/order.py in Backlog. Why: the draft of sonnet-s0305 on 2026-12-14 found that a module at the root of the repository is not read by fgraph about (read_model of src/flowgraph/about/modelled.py looks under src/ alone), so the criterion as written could not hold without widening where every model is read. Not taken: reading modules at the root of the repository. Decided by the developer on 2026-12-14 (go with the recommendations)."

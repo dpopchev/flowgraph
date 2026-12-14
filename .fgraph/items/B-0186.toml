@@ -1,5 +1,5 @@
 id = "B-0186"
-state = "backlog"
+state = "started"
 title = "Cut the add lines fgraph tracker prints for a Spike counterpart that fgraph add spike refuses from every one to none"
 description = "Filed from the open finding S-0299#1 once S-0299 landed at ad649fe93, which made the printed line refused. A TODO placeholder after falsified by: and budget: would pass the refusal, which reads only non-blank text after each colon, so it is no fix on its own."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-14 12:53:16+00:00
+started = 2026-12-14 22:36:12+00:00
+agent = "haiku-b0186"
 filed_during = "S-0299"
 
 [criterion]

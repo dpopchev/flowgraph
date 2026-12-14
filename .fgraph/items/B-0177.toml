@@ -32,13 +32,15 @@ commit = "93fd1395ea40b162c6cb8d5fa8a6909da0f6a65f"
 
 [[tasks]]
 id = "T-1711"
-state = "started"
+state = "completed"
 title = "Name the record inside the folder given in the refusal of --dir -> the refusal ends with its record when the folder holds one"
 description = "Changes src/flowgraph/record/location.py, src/flowgraph/cli.py, tests/record/location/test_why_no_record.py and tests/functional/test_dir_names_record_inside.py. The refusal why_no_record takes the test of a folder as an injected callable and adds the suffix when the record folder is inside; src/flowgraph/cli.py passes it at the line that builds the refusal, replacing that line and staying at 248 lines; the unit test of the refusal gains a callable that answers no and a case with the record folder inside. The xfail mark leaves the functional test in the same commit. Keep every line within 100 characters, the docstring of the refusal included. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit.\nOut of bounds: every other module of src; tests/conftest.py; the docs; what any other refusal prints."
 check = "uv run pytest -q --runxfail tests/functional/test_dir_names_record_inside.py"
 expected_output = "fgraph -d DIR, where DIR holds no record but DIR/.fgraph is a folder, exits 2 with \"fgraph: error: --dir DIR holds no record: no config.toml and no items in it; its record is DIR/.fgraph\", DIR as given; where DIR holds no record folder the refusal is unchanged; tests/functional/test_dir_names_record_inside.py holds no xfail mark and passes."
 created = 2026-12-14 11:01:31+00:00
 started = 2026-12-14 11:11:27+00:00
+completed = 2026-12-14 11:12:17+00:00
+commit = "3ab770bdb373f47377bac321d5381599b5e92adf"
 
 [[tasks]]
 id = "T-1712"

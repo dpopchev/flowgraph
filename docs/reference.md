@@ -62,7 +62,13 @@ package named after no project term, by name; the modules are read from the disk
 (each folder directly under a folder of `src/` is a package; every file stem and folder name at
 any depth, but those starting with `_` or `.`, is a name), and a term and a name match when they
 are equal after lowercase, a hyphen read as an underscore and one trailing `s` dropped; a record
-with no `src/` lists nothing under the two kinds (S-0271). It writes nothing and takes no lock (S-0230, S-0244). `--format json`
+with no `src/` lists nothing under the two kinds (S-0271). A part-of term is not listed under
+`term-no-module` when a module named after one of its part-of ancestors, nearest first to any
+depth, defines a type named after it (S-0304): a type and a term match when they are equal after
+lowercase, `-` and `_` removed and one trailing `s` dropped, so `OrderLine`, `order-line` and
+`order_lines` agree. A folder is read whole, every file below it counting, and a module that is not
+valid Python is skipped; the line of a part still listed is unchanged and does not say where it
+looked. It writes nothing and takes no lock (S-0230, S-0244). `--format json`
 prints the same findings as one JSON document, `{"kinds": [{"kind": "item-about-no-term",
 "found": [{"bucket": ..., "subject": ID, "title": ...}]}, {"kind": "term-nothing-is-about",
 "found": [{"bucket": null, "subject": NAME, "title": MEANING}]}]}`, keys sorted, every kind present

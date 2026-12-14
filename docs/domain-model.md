@@ -3313,7 +3313,10 @@ and its merge tool.
   state) as its name, `new`, its title and a `fgraph add` line with
   `--description` and `--external-name` and the parts of its criterion as
   `TODO` (S-0287#2); the kind is read back from the type and the kind tag by
-  `flowgraph.tracker.new_lines`, the Story the fallback. It writes nothing.
+  `flowgraph.tracker.new_lines`, the Story the fallback. For a Spike the description
+  ends with each of the lines `falsified by:` and `budget:` its text lacks, each
+  with no text after the colon, so `fgraph add spike` refuses the line until they
+  are filled in. It writes nothing.
 - A drift of a state is a move of the item, never a text (S-0286#1): a
   counterpart moved to the removed state removes its item under every
   resolution, through `remove_named` on `main` as `fgraph remove` does, its

@@ -3768,8 +3768,10 @@ An Upkeep is kept as `items/U-0001.toml`, its Tasks inside it.
 
 A Bug is a behavior that fails. Its criterion is what is observed and what is
 expected instead, the commands that reproduce it from an empty repository and what it was seen on, and its id
-counts on its own, `B-0001`. `--steps` and `--seen-on` are free text, never blank, and
-an add without either exits 2 naming it; fgraph gives seen on no default:
+counts on its own, `B-0001`. `--steps` is free text, never blank. `--seen-on` takes a version
+(0.58.0, v0.58.0 or fgraph 0.58.0) or a commit sha of 7 to 40 hex digits; any other text is
+refused at an add and an amend, exit 2, and nothing is changed. An add without either exits 2
+naming it; fgraph gives seen on no default:
 
 ```sh
 fgraph add bug "Cut the tracebacks fgraph --dir prints for a file from 1 to 0" \

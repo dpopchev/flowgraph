@@ -39,6 +39,15 @@ about = [
     "term",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "fgraph seed prints the folder it built, and fgraph -d refuses that folder: -d takes the record folder inside it. Seen once on 2026-12-14 by lane haiku-q0020 on fgraph 0.57.0: after fgraph seed local/scratch/q20/rec --landed 0 (exit 0), fgraph -d of the printed folder exited 2 with \"holds no record: no config.toml and no items in it\", and fgraph -d of its .fgraph ran. Not decided whether it is a defect: the help of -d says the record directory, so the refusal is as written; open is whether the seed should print the path -d takes, or the refusal name it. Not filed as a Bug, its expected being undecided; for the developer."
+noted = 2026-12-14 07:02:56+00:00
+mark = "open"
+about = [
+    "record",
+]
+
 [[progress]]
 text = "Proposed answer: no. The mixed cycle is allowed and no read of the record is wrong on it: the three reads end, and each lists every term and every line once.\n\nProposed decision: keep the mixed cycle (mix-one is-a mix-two, mix-two part-of mix-one) as allowed, as a standing line for the coordinator to note; file no Bug.\n\nProbe, on a seeded record (local/scratch/q20/rec, untracked, fgraph 0.57.0 run from this worktree), terms mix-one, mix-two, mix-three (mix-three outside the cycle), one work item and one standing line per term. fgraph relate exit 0 for both edges.\n\n1. timeout 60 fgraph -d .../.fgraph about mix-one --through: exit=0. Terms: mix-two once. Lines: S-0002#1 once, S-0001#1 once.\n2. timeout 60 fgraph -d .../.fgraph about mix-two --through: exit=0. Terms: mix-one once. Lines: S-0002#1 once, S-0001#1 once.\n3. timeout 60 fgraph -d .../.fgraph about mix-three --through: exit=0. Lines: S-0003#1 once. No term reached.\n4. timeout 60 fgraph -d .../.fgraph graph: exit=0. Nodes: each of the 3 terms once, each of the 3 work items once, each of the 3 standing lines once. Edges: is a mix-one -> mix-two and part of mix-two -> mix-one, once each.\n5. timeout 60 fgraph -d .../.fgraph shortfall: exit=0. All seven kinds print (0); no term or line listed.\n\nFalsifier not met: no read timed out (exit 124), none exited non-zero, none listed a term or a line twice."
 noted = 2026-12-14 06:56:33+00:00

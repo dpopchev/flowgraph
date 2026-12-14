@@ -147,3 +147,20 @@ about = [
     "term",
     "side",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The 22 names of the terms of the process are a closed set in the code and stay on the side of the process; a term of any other name is of the project unless its file says side = \"process\", put there by fgraph amend TERM --side process and taken back by --side project. Why: a project words its own process, and flowgraph holds words of its process that are none of the 22, all listed under project while the name alone said the side (F-0054#1). A term file with no side reads as of the project, so no file of a record changed; the refusals of the amend, the rename and the removal of a term stay by the 22 names alone. Not taken: the side kept in every term file, or as a list in the configuration (S-0308#1). Landed with S-0308 at b146f580e; decided by the developer on 2026-12-14 with the tree of F-0054 (split, then agree), which names this replacement of S-0193#2."
+noted = 2026-12-14 21:45:28+00:00
+mark = "standing"
+about = [
+    "term",
+    "side",
+]
+governs = [
+    "src/flowgraph/term/process.py",
+    "src/flowgraph/term/model.py",
+]
+supersedes = [
+    "S-0193#2",
+]

@@ -45,7 +45,8 @@ def land_command(commands: Commands) -> argparse.ArgumentParser:
     land.add_argument(
         "--approved",
         action="store_true",
-        help="the developer approved the landing: needed under development.approver = developer",
+        help="the developer approved the landing, given on the command line alone or by the merge "
+        "of a pull request: needed under development.approver = developer",
     )
     add_decision(land)
     return land

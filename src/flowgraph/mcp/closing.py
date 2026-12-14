@@ -51,7 +51,13 @@ def _verify(given: VerifyArguments) -> list[str]:
 
 
 CLOSING_TOOLS = (
-    Tool("land", "Land a work item on main", LandArguments, _land),
+    Tool(
+        "land",
+        "Land a work item on main; approval is given on the command line alone, or by a pull "
+        "request's merge",
+        LandArguments,
+        _land,
+    ),
     Tool(
         "verify",
         "Keep the answer of a completed work item; a no files a Bug",

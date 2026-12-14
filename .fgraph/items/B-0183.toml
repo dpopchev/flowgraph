@@ -21,3 +21,15 @@ kind = "finding"
 text = "The fix of B-0183 is not decided, for the developer when it is ordered: the refusal prints the words it read as paths; or a one-segment directory word such as wi/ is not read as a path; or a guard Task is exempt at a commit of the record alone; or fgraph add task warns. Also open: whether fgraph amend of a started Task takes its expected output with a deviation, as it takes its description. The answer of Q-0021 bears on it: under the option built-in check the Task of a Spike gets its check from fgraph and names no path."
 noted = 2026-12-14 11:32:36+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "B-0183 is fixed by two changes: the refusal of fgraph complete names each word it read as a path, and fgraph add task warns, exit 0, when the brief of a guard Task holds a word complete would read as a path, while the Task can still be amended. Why: it is the answer given for S-0300#2 and S-0301#3, a warning at the add; and the rule that a commit must change a file its brief names stays whole for a Task that names a real file. Not taken: a one-segment directory word such as wi/ not read as a path; a guard Task exempt at a commit of the record alone, which would let a guard Task that names a real test file complete at a commit that lacks it. Q-0021#1 and its Story S-0311 remove the main case, the Task of a Spike. Decided by the developer on 2026-12-14 (go with the recommendations); the exact expected of the Bug is amended from the draft of haiku-b0183 before its first Task."
+noted = 2026-12-14 19:40:34+00:00
+about = [
+    "guard",
+    "task",
+]
+supersedes = [
+    "B-0183#1",
+]

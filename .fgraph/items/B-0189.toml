@@ -33,3 +33,12 @@ description = "Changes src/flowgraph/command/seed.py (the one title, near its li
 check = "uv run pytest -q --runxfail tests/parser/test_seed_task_title.py"
 expected_output = "fgraph seed gives each Task it adds the title \"Write NAME\", NAME the file the Task writes, and prints it so in the line of its add step; the expected output and the check of the seeded Task are unchanged; tests/parser/test_seed_task_title.py holds no xfail mark and passes."
 created = 2026-12-14 23:14:45+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The steps and the observed of B-0189 were made exact by the coordinator on 2026-12-15 from the run of drafter haiku-b0189 (fgraph 0.58.0, source of main at 68545e50f), as its description said they would be: its second step as filed, fgraph -d work show T-0001, exits 2 with \"--dir work holds no record: no config.toml and no items in it; its record is work/.fgraph\", so the step names work/.fgraph; seed prints the title in the line of its add step and fgraph show prints \"T-0001  Write seed-1.txt -> committed\"; with --landed 3 all three titles hold the arrow. The expected output of the seeded Task is \"seed-1.txt\" and its check \"test -f seed-1.txt\", neither says committed, so the title loses nothing without the arrow. The test lives under tests/parser beside the tests of seed, which run real git, not under tests/functional. No doc shows the seeded title (git grep \"Write seed\", exit 1). The sample broke no test: 10002 passed with the integration tests left out; make check and pyright were not run by the draft. Seen in seed beside the Bug, not filed, for the developer to file or drop: the seeded Task holds no description, so it names no file; the lines seed prints for its steps are not quoted, so they cannot be pasted into a shell; the seeded Story is titled \"Seeded story N\", which says nothing that is true once it is completed."
+noted = 2026-12-14 23:14:45+00:00
+mark = "open"
+about = [
+    "task",
+]

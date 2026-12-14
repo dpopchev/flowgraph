@@ -42,6 +42,15 @@ check = "uv run pytest -q --runxfail tests/functional/test_about_part_model.py"
 expected_output = "fgraph about order-line prints \"    OrderLine  src/order.py  (via order)\" with its fields under \"model (1)\"; --format json holds the key via on every entry of model, the name of the whole or null for the module of the term itself; a part with a module of its own lists that module first, with no via; a part whose type is in no module of its wholes prints no model, exit 0, as today; tests/functional/test_about_part_model.py holds no xfail mark and passes."
 created = 2026-12-14 20:37:01+00:00
 
+[[tasks]]
+id = "T-1755"
+state = "backlog"
+title = "Write the model of a part into the domain model"
+description = "Changes docs/domain-model.md alone, near its lines 1003-1009. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
+check = "git grep -q -F \"(via WHOLE)\" -- docs/domain-model.md"
+expected_output = "docs/domain-model.md, where it says what the model of a term reads and leaves out, says that a term that is part of another is also read from the modules of its part-of ancestors, only the types named after it, each marked \"(via WHOLE)\"."
+created = 2026-12-14 20:37:02+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "The model of a part-of term is read from the module of its whole where fgraph about reads every model today, under src/ of the repository, and the path it prints is the one from the repository root, src/order.py; the Given and the Then of S-0305 were reworded from order.py to src/order.py in Backlog. Why: the draft of sonnet-s0305 on 2026-12-14 found that a module at the root of the repository is not read by fgraph about (read_model of src/flowgraph/about/modelled.py looks under src/ alone), so the criterion as written could not hold without widening where every model is read. Not taken: reading modules at the root of the repository. Decided by the developer on 2026-12-14 (go with the recommendations)."

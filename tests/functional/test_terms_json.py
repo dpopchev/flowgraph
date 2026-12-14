@@ -25,12 +25,14 @@ LISTED = [
         "means": "an invoice that refunds an earlier one",
         "is_a": ["invoice"],
         "part_of": [],
+        "side": "project",
     },
     {
         "name": "invoice",
         "means": "a bill issued to a customer for goods or services",
         "is_a": [],
         "part_of": [],
+        "side": "project",
     },
 ]
 TEXT = (

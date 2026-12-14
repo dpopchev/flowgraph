@@ -12,6 +12,7 @@ from flowgraph.across.term_item import TermShown, terms_held, terms_text
 from flowgraph.across.term_mermaid import terms_mermaid
 from flowgraph.knowledge import knowledge_fields
 from flowgraph.store.store import Store
+from flowgraph.term.process import term_of
 
 
 class TermsFormat(StrEnum):
@@ -47,9 +48,9 @@ def term_json(shown: TermShown) -> str:
 
 
 def terms_json(store: Store, names: Sequence[str] = ()) -> str:
-    """The terms of the record as a JSON list by name: name, means, is_a and part_of of each.
+    """The terms of the record as a JSON list by name: name, means, is_a, part_of and side of each.
 
-    The names alone, when given; every term of the record for none.
+    The names alone, when given; every term of the record for none. The side is read from the name.
     """
     terms = terms_held(store, names)
     document = [
@@ -58,6 +59,7 @@ def terms_json(store: Store, names: Sequence[str] = ()) -> str:
             "means": term.meaning,
             "name": term.name,
             "part_of": list(term.part_of),
+            "side": term_of(term.name).value,
         }
         for term in terms
     ]

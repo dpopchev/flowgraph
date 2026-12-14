@@ -35,6 +35,9 @@ def git(repo: Path, *args: str) -> bytes:
 
 def digest(repo: Path) -> str:
     tree = git(repo, "diff", "HEAD") + git(repo, "status", "--porcelain")
+    for rel in git(repo, "ls-files", "-o", "--exclude-standard", "-z").split(b"\0"):
+        if rel:
+            tree += git(repo, "hash-object", "--", rel.decode())
     return hashlib.sha256(tree).hexdigest()
 
 
@@ -73,6 +76,23 @@ def test_a_passing_check_leaves_the_digest_of_the_tree(repo: Path, tmp_path: Pat
 def test_a_changed_tracked_file_no_longer_matches_the_marker(repo: Path, tmp_path: Path) -> None:
     make_check(repo, tmp_path / "fail.flag")
     (repo / "notes.txt").write_text("second\n")
+    assert marker(repo) != digest(repo)
+
+
+def test_a_passing_check_with_an_untracked_file_leaves_its_digest(
+    repo: Path, tmp_path: Path
+) -> None:
+    (repo / "u.txt").write_text("one\n")
+    assert make_check(repo, tmp_path / "fail.flag") == 0
+    assert marker(repo) == digest(repo)
+
+
+def test_an_untracked_file_changed_after_a_pass_no_longer_matches(
+    repo: Path, tmp_path: Path
+) -> None:
+    (repo / "u.txt").write_text("one\n")
+    make_check(repo, tmp_path / "fail.flag")
+    (repo / "u.txt").write_text("two\n")
     assert marker(repo) != digest(repo)
 
 

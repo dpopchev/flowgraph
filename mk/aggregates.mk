@@ -23,7 +23,7 @@ endif
 .PHONY: check
 check: check-unmark $(CHECKS) ## Run every check -- each layer
 	$(call log_done,all checks passed)
-	@if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then { git diff HEAD; git status --porcelain; } | sha256sum | cut -d' ' -f1 > "$$(git rev-parse --git-path check-passed)"; fi
+	@if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then { git diff HEAD; git status --porcelain; git ls-files -o --exclude-standard -z | xargs -0 -r git hash-object --; } | sha256sum | cut -d' ' -f1 > "$$(git rev-parse --git-path check-passed)"; fi
 
 .PHONY: deliverables
 deliverables: $(DELIVERABLES) ## Build every deliverable -- every Task close runs it

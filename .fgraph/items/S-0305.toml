@@ -16,6 +16,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-14 20:50:16+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0305 on 2026-12-14 on main after e002ebe2c, in a throwaway record with the terms order and order-line, order-line part-of order, and src/order.py defining Order and OrderLine (quantity: int). fgraph about order-line: exit 0, \"order-line / means  the order-line / part of  order / added  2026-12-14 UTC / model (1) / OrderLine  src/order.py  (via order) / quantity: int\"; the type Order is not listed under it. fgraph about order-line --format json: exit 0, model of one entry, path \"src/order.py\", via \"order\", its one type OrderLine with the field quantity: int. Control, fgraph about order: exit 0, \"model (2)\" with \"Order  src/order.py\" and \"OrderLine  src/order.py\", no via."
+on = 2026-12-14 20:51:33+00:00
+
 [criterion]
 given = "a record with the term order and the term order-line related part-of order, and a module src/order.py defining the types Order and OrderLine"
 when = "the developer runs fgraph about order-line"

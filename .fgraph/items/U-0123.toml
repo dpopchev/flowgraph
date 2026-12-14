@@ -20,6 +20,11 @@ depends_on = [
 ]
 filed_during = "S-0294"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-u0123 on 2026-12-14 in a throwaway record (fgraph seed --landed 1, then the term gate added), each of the six runs of fgraph about once with the fgraph of main after ca25b4e08 and once with a clone at ca25b4e08^1 (c8994807b), compared by cmp: the item S-0001, the term gate and the file ./seed-1.txt, in text and with --format json, all exit 0 on both versions, stdout and stderr identical in each pair. The file text names S-0001 and its Task T-0001 with their commit. Two runs needed a second pass, from the coordinator's brief: the file was first given as seed-1.txt, which is read as an id by B-0126#3 and refused alike on both versions, and the first item run of the clone carried the lines of uv building its new environment; both reran clean. The runner misquoted the rerun of the item with a commit column; the coordinator read the kept files: both print \"S-0001  Seeded story 1\", cmp 0 on stdout and stderr, exit 0 and 0. git grep -n about_item ca25b4e08 -- src tests printed nothing, exit 1. The one git read of a file is pinned by tests/functional/test_about_file_reads.py, which passed in the gate of the landing; the runner did not count it."
+on = 2026-12-14 10:19:41+00:00
+
 [criterion]
 given = "main after S-0294 has landed, where the answer of fgraph about of one id is rendered in two functions of the about package, about_item and about_said"
 when = "the developer runs fgraph about of a work item, of a term and of a file, each in text and with --format json"

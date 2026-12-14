@@ -24,10 +24,11 @@ measures = [
 
 [[tasks]]
 id = "T-1713"
-state = "backlog"
+state = "started"
 title = "Write the comparison of Q-0021 -> a progress note on Q-0021 that opens with its proposed answer"
 description = "Read-only on every tracked file: the one write is the progress note, made in the worktree of Q-0021 with the tool note, kind progress. Read how fgraph complete judges a Task today (the red it asks, the files of the commit it takes, the guard), how the spike kind is modeled, and the rules about the Task of a Spike that the instructions of the developer state for every repository, as the description of Q-0021 quotes them. For each option, say which of those rules fgraph would then hold itself, so the instructions could cite it in place of stating it, and estimate the files of the package it would change; try each in one seeded record made under the untracked scratch folder of the worktree, the git identity of each commit from the environment of the run. Say for each what a developer would type to add and complete the Task of a Spike. At the budget with no option ahead, the note says so and proposes that the Task stays as it is."
 check = "uv run fgraph show Q-0021 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'"
 guard = true
 expected_output = "A progress note on Q-0021 whose text starts with \"Proposed answer: \" and one of its two options, then the proposed decision, then each option with its value on the two measures and the read or the run that shows it."
 created = 2026-12-14 11:09:49+00:00
+started = 2026-12-14 11:22:46+00:00

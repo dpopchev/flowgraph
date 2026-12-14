@@ -44,3 +44,12 @@ description = "Changes src/flowgraph/across/term_document.py (terms_json adds \"
 check = "uv run pytest -q --runxfail tests/functional/test_terms_side.py"
 expected_output = "Each entry of fgraph terms --format json, and of the answer of the tool terms, holds \"side\": \"project\" or \"side\": \"process\", read from the name as fgraph terms groups it today; the description of the tool terms names side among the keys; the text of fgraph terms is unchanged; tests/functional/test_terms_side.py holds no xfail mark and passes."
 created = 2026-12-14 21:09:05+00:00
+
+[[tasks]]
+id = "T-1764"
+state = "backlog"
+title = "Write the side of a term into the reference"
+description = "Changes docs/reference.md alone, near its lines 21-22. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
+check = "git grep -q -F \"is_a, part_of and side\" -- docs/reference.md"
+expected_output = "docs/reference.md, where it lists the keys of the JSON of fgraph terms, lists them as name, means, \"is_a, part_of and side\", and says that side is project or process, read from the name."
+created = 2026-12-14 21:09:06+00:00

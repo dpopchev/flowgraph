@@ -25,3 +25,14 @@ mark = "open"
 about = [
     "task",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph add task warns, exit 0, when the title of a Task has no \" -> \" with text on both sides, or opens with Handle, Update or Work on, one line on stderr per fault; fgraph amend --title stays silent; whether the first word is a verb is not checked, since no word list is kept. Why: the draft of haiku-s0301 on 2026-12-14 at f90cb3f66 broke 6 tests in 2 files with a warning against 1828 failing ids in 276 files with a refusal, which would also take src/flowgraph/item/commands.py past 250 lines; 1013 of the 1726 titles of the record would be caught, 2 of the 327 from T-1400 on. Not taken: a refusal at add. Decided by the developer on 2026-12-14 (warn), as for S-0300#2."
+noted = 2026-12-14 16:52:44+00:00
+about = [
+    "task",
+]
+supersedes = [
+    "S-0301#1",
+]

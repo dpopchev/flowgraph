@@ -6,6 +6,7 @@ of a test is built with the steps it needs alone.
 
 from collections.abc import Iterable, Sequence
 from contextlib import AbstractContextManager
+from datetime import datetime
 from pathlib import Path
 
 from flowgraph.development.git import GitError
@@ -35,6 +36,11 @@ def knows_no_commit(commit: str) -> None:
 def knows_no_commits(commits: Iterable[str]) -> dict[str, list[str] | None]:
     """The `changed_files_of` of a work tree built without it: it knows no commit."""
     return {commit: None for commit in commits if commit}
+
+
+def knows_no_changes(since: datetime) -> list[tuple[datetime, list[str]]]:
+    """The `changes_since` of a work tree built without it: no commit is read."""
+    return []
 
 
 def touches_no_path(path: str) -> bool:

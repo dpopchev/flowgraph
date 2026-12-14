@@ -118,6 +118,8 @@ class FakeGit:
     """The commits each read of the files of commits asked for, one entry per git command."""
     dates: dict[str, datetime] = field(default_factory=dict)
     """The time of each commit a test dated, by its sha; a commit not dated has none."""
+    since_reads: list[datetime] = field(default_factory=list)
+    """The time each read of the commits since a time asked for, one entry per git command."""
 
     def __post_init__(self) -> None:
         self.checkout.mkdir(parents=True, exist_ok=True)
@@ -313,6 +315,18 @@ class FakeGit:
         self.reads.append((sha,))
         return self.files_of(sha)
 
+    def changes_since(self, top: Path, since: datetime) -> list[tuple[datetime, list[str]]]:
+        """The time and files of each dated commit of the first-parent history of the folder at
+        or after since, newest first."""
+        self.since_reads.append(since)
+        found, commit = [], self.head(top)
+        while commit.sha:
+            when = self.dates.get(commit.sha)
+            if when is not None and when >= since:
+                found.append((when, self.files_of(commit.sha) or []))
+            commit = self.commits[commit.parents[0]]
+        return sorted(found, key=lambda each: each[0], reverse=True)
+
     def files_of(self, sha: str) -> list[str] | None:
         try:
             commit = self.at(sha)
@@ -476,6 +490,7 @@ class FakeGit:
             checked_out_with_tests=self.checked_out_with_tests,
             changed_files=self.changed_files,
             changed_files_of=self.changed_files_of,
+            changes_since=partial(self.changes_since, top),
             uncommitted_files=lambda: self.uncommitted(top),
             branch_files=lambda: differs(
                 self.base(self.at("main"), self.head(top)).tree, self.head(top).tree

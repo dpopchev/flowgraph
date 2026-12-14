@@ -6,7 +6,7 @@ from flowgraph.about import document as about_document
 from flowgraph.development.version import Bump
 from flowgraph.graph import JSON
 from flowgraph.parser.amend import amend_command
-from flowgraph.parser.base import Commands, new_command
+from flowgraph.parser.base import Commands, WholeWordsFormatter, new_command
 from flowgraph.parser.board import add_board
 from flowgraph.parser.brief import brief_command
 from flowgraph.parser.decision_options import add_decision
@@ -139,7 +139,14 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
         metavar="FORMAT",
         help=f"the format it prints: {JSON}, the default",
     )
-    relate = new_command(commands, "relate", "relate a term to another: is-a or part-of")
+    relate = new_command(
+        commands,
+        "relate",
+        "relate a term to another: is-a or part-of",
+        "A relation is written on main alone. A call on the branch of a work item, wi/ID-slug, is "
+        "refused: the relation is added from the checkout of main.",
+    )
+    relate.formatter_class = WholeWordsFormatter
     relate.add_argument("first", metavar="TERM", help="the term that is a kind or a part")
     relate.add_argument("kind", metavar="KIND", help=f"the kind of relation: {' or '.join(KINDS)}")
     relate.add_argument("second", metavar="TERM", help="the term it is a kind of or part of")

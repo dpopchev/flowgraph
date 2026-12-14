@@ -3,7 +3,7 @@ a Feature and a term."""
 
 import argparse
 
-from flowgraph.parser.base import Commands, new_command
+from flowgraph.parser.base import Commands, WholeWordsFormatter, new_command
 from flowgraph.parser.case import case_split
 from flowgraph.parser.renamed import refuse_renamed
 
@@ -153,7 +153,14 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
         metavar="TEXT",
         help="what the user experiences; give it once per criterion",
     )
-    term = new_command(kinds, "term", "a word of the project, with what it means")
+    term = new_command(
+        kinds,
+        "term",
+        "a word of the project, with what it means",
+        "A term is written on main alone. A call on the branch of a work item, wi/ID-slug, is "
+        "refused: the term is added from the checkout of main.",
+    )
+    term.formatter_class = WholeWordsFormatter
     term.add_argument("name", metavar="NAME", help="lowercase words joined by -; it is its id")
     term.add_argument("--means", required=True, metavar="TEXT", help="what the term means")
     made = {

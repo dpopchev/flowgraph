@@ -28,13 +28,11 @@ def _says_where_written(helped: Outcome) -> tuple[int, bool, bool, bool]:
     )
 
 
-@pytest.mark.xfail(strict=True, reason="B-0182: the help of add term does not say where it writes")
 def test_add_term_help_says_where_a_term_is_written(tmp_path: Path) -> None:
     helped = fgraph(["add", "term", "--help"], tmp_path, record=False)
     assert _says_where_written(helped) == (0, True, True, True)
 
 
-@pytest.mark.xfail(strict=True, reason="B-0182: the help of relate does not say where it writes")
 def test_relate_help_says_where_a_relation_is_written(tmp_path: Path) -> None:
     helped = fgraph(["relate", "--help"], tmp_path, record=False)
     assert _says_where_written(helped) == (0, True, True, True)

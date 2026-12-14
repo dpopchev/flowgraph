@@ -53,3 +53,14 @@ description = "Changes docs/domain-model.md alone, near its lines 3311-3316. Pla
 check = "git grep -q -F \"with no text after the colon\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, in its lines on the add lines fgraph tracker pull lists, says that the add line of a Spike ends its description with the lines falsified by: and budget: its text lacks, each \"with no text after the colon\"."
 created = 2026-12-14 22:36:08+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Of the two ways the expected of B-0186 leaves open, the coordinator took the second on 2026-12-15, from the draft of haiku-b0186 (main at b5775a403, fgraph 0.58.0): the printed line says what must be added, its description ending with each of the lines \"falsified by:\" and \"budget:\" the counterpart's text lacks, with no text after the colon. Run as printed it is refused, exit 2, by the line of fgraph add spike that says how to write them; with one filled in the refusal names the other; with both it is added (each run by the draft). Not taken: the line taken as printed, which needs \"falsified by: TODO\" and \"budget: TODO\"; the draft ran it, exit 0, and the record then holds a Spike with both lines hollow, the state S-0299 refuses and the description of B-0186 rules out. Seen today: fgraph tracker drift and fgraph tracker pull print \"fgraph add spike --hypothesis TODO --description TEXT --external-name NAME -- TITLE\", refused as printed when TEXT lacks the lines; one test pins the line, by its prefix alone. The sample broke no test, 9990 passed. Not tried by the draft: make check, whether the tracker may import the rule of the spike under the import rule, a text that already holds a blank falsified by: line. The hypothesis of the printed line stays TODO, as the parts of every other kind do."
+noted = 2026-12-14 22:36:09+00:00
+mark = "open"
+about = [
+    "tracker",
+    "counterpart",
+    "spike",
+]

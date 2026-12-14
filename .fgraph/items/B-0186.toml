@@ -46,13 +46,15 @@ commit = "85a61b038f72715a67268f966807a9a641809207"
 
 [[tasks]]
 id = "T-1786"
-state = "started"
+state = "completed"
 title = "Write the lines of a Spike's add line into the reference"
 description = "Changes docs/reference.md alone, near its lines 2555-2556. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"with no text after the colon\" -- docs/reference.md"
 expected_output = "docs/reference.md, after its sentence on the parts of the criterion printed as TODO, says that the add line of a Spike ends its description with the lines falsified by: and budget: its text lacks, each \"with no text after the colon\", to fill before the line is run, and that fgraph add spike refuses the line until then."
 created = 2026-12-14 22:36:08+00:00
 started = 2026-12-14 22:44:48+00:00
+completed = 2026-12-14 22:45:08+00:00
+commit = "d828eb16b717266230e864c3e37923c188e5c762"
 
 [[tasks]]
 id = "T-1787"

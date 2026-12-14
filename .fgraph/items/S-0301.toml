@@ -26,6 +26,15 @@ guard = true
 expected_output = "tests/functional/test_add_task_title_verb.py with two tests run in process on a record with a Story: a title opening with Update is added, exit 0, with a line on stderr naming that verb, marked pytest.mark.xfail(strict=True); a title opening with Updates is added, exit 0, with no such line, unmarked."
 created = 2026-12-14 16:52:46+00:00
 
+[[tasks]]
+id = "T-1728"
+state = "backlog"
+title = "Add the rule of the verb a Task title opens with"
+description = "Changes src/flowgraph/parser/title_verb.py (new) and tests/parser/test_title_verb.py (new). Cases: Handle, Update and Work on each name their verb; \"Updates the reader\" and \"Workshop notes\" open with no such verb; a title with or without an arrow is treated alike; another kind has no line; an output with no added line has none. The line reads \"the title opens with VERB, which names no change: write the verb of the change in its place, as Add or Change\". Write the tests first and see the check fail. Nothing calls the module until the last Task of this item. Lines at most 100 characters.\nOut of bounds: every other file under src and docs, and every other test file."
+check = "uv run pytest -q tests/parser/test_title_verb.py"
+expected_output = "src/flowgraph/parser/title_verb.py with the function that gives, for the add of a Task, the warning line of a title that opens with Handle, Update or Work on followed by a space, and none for any other title, another kind or an output with no added line; tests/parser/test_title_verb.py with its cases, passing."
+created = 2026-12-14 16:59:31+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "How a Task title that is not of the form is told is not decided: the inbox note of 2026-12-14 that S-0301 is filed from offers a refusal at fgraph add task or a warning. The developer decides when the item is ordered; the invariants of S-0301 say the title is named and hold under each. Not chosen by the coordinator."

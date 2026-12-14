@@ -1,7 +1,6 @@
 """The criterion of S-0300: an add of a Task naming a bare file after the first of a group warns.
 
 Run end to end on a record in a temporary directory, through the file adapters of the package.
-Strict xfail until the warning exists: the mark is removed in the commit that adds it.
 """
 
 from pathlib import Path
@@ -27,7 +26,6 @@ def record(tmp_path: Path) -> Path:
     return tmp_path
 
 
-@pytest.mark.xfail(strict=True, reason="S-0300: the warning of a bare name is not written yet")
 def test_a_task_naming_a_bare_file_warns_on_stderr_and_is_added(record: Path) -> None:
     done = fgraph(
         [

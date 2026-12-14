@@ -24,7 +24,8 @@ def with_warnings(
 ) -> Said:
     """The said with the warnings its command adds: none for a command but add and start."""
     if args.command == "add":
-        said = replace(said, warning=said.warning + add_warnings(args, config, said.out))
+        warned = add_warnings(args, config, said.out, path.parent)
+        said = replace(said, warning=said.warning + warned)
     if args.command == "start":
         warned = passing_warning(said.out, store, path, open_git, cwd, config, run_red)
         said = replace(said, warning=said.warning + warned)

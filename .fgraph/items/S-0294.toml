@@ -110,12 +110,13 @@ waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-1684"
-state = "backlog"
+state = "started"
 title = "Read the links of fgraph about of one id once in about_said -> about of a file makes one git read again"
 description = "Changes src/flowgraph/about/said.py alone. As T-1681 committed it at bc3a7cf1f, about_said calls about_item and then reads the links again for the warning, so fgraph about of a file reads git twice and the functional test of its one git read fails (the rule of B-0139#1), which make check showed before the last Task. about_said reads the links once and renders the answer and the warnings from them; what fgraph about prints, on the output and on the error stream, is unchanged for an item, a term and a file, in text and in JSON. The check fails at bc3a7cf1f and passes with the change; the tests of T-1681 keep passing.\nOut of bounds: every other file; about_item keeps its signature and its callers; the body of the rendering that the two functions now share is filed as an Upkeep of its own and is not merged here."
 check = "uv run pytest -q tests/functional/test_about_file_reads.py tests/about/test_model_unread.py"
 expected_output = "A change in src/flowgraph/about/said.py: about_said reads the links of its id once and builds the text or the JSON and the warning lines from that one read, so the functional test of the one git read of fgraph about of a file passes again."
 created = 2026-12-14 07:44:33+00:00
+started = 2026-12-14 07:45:10+00:00
 
 [[knowledge]]
 kind = "finding"

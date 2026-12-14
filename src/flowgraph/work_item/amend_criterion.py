@@ -26,6 +26,7 @@ from flowgraph.criterion import (
     make_reproduced,
     make_scenario,
 )
+from flowgraph.criterion.seen_on import make_seen_on
 
 
 class CriterionParts(Protocol):
@@ -135,7 +136,8 @@ def amended_criterion(named: str, was: Criterion, amendment: CriterionParts) -> 
     Invariants and Cases keep theirs when the given or the when is rewritten, and turn back into one
     state when the then is; a comparison turns into a question when the hypothesis is. Raises
     NoSuchPartError when it names a part of another form of criterion or the criterion is
-    answered, and EmptyPartError when a part is blank.
+    answered, EmptyPartError when a part is blank, and SeenOnError when a seen on given is neither a
+    version nor a commit sha.
     """
     for form, parts in PARTS.items():
         foreign = not isinstance(was, form)
@@ -147,6 +149,8 @@ def amended_criterion(named: str, was: Criterion, amendment: CriterionParts) -> 
         )
         if stated:
             raise NoSuchPartError(f"{named} has no {listed(stated)}: it states {STATES[type(was)]}")
+    if amendment.seen_on is not None:
+        make_seen_on(amendment.seen_on)
     match was:
         case Scenario() | Invariants() | Cases():
             return _then_amended(was, amendment)

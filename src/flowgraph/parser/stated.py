@@ -20,6 +20,7 @@ from flowgraph.criterion import (
     make_reproduced,
     make_scenario,
 )
+from flowgraph.criterion.seen_on import make_seen_on
 from flowgraph.development.commit import OpenGit
 from flowgraph.knowledge import DEVIATION, KnowledgeLine, make_knowledge_line
 from flowgraph.parent import parent_asked, realizes_asked
@@ -34,15 +35,16 @@ def criterion_added(args: argparse.Namespace) -> OpenCriterion:
     A Story given --invariant states its Then in invariants, one given --case in cases; a Spike
     given --option compares its options on its measures. Raises EmptyPartError naming the first
     part that is blank, FailingTestError when a Bug's --test is not PATH::NAME on one line,
-    InvariantsError or CasesError when fewer invariants or cases are given than the Then takes,
-    and ComparisonError when a Spike's options or measures are malformed or --measure is given
-    with --hypothesis.
+    SeenOnError when a Bug's seen on is neither a version nor a commit sha, InvariantsError or
+    CasesError when fewer invariants or cases are given than the Then takes, and ComparisonError
+    when a Spike's options or measures are malformed or --measure is given with --hypothesis.
     """
     match args.kind:
         case "bug":
+            seen_on = make_seen_on(args.seen_on)
             if args.test is not None:
-                return make_failing(args.observed, args.expected, args.test, args.seen_on)
-            return make_reproduced(args.observed, args.expected, args.steps, args.seen_on)
+                return make_failing(args.observed, args.expected, args.test, seen_on)
+            return make_reproduced(args.observed, args.expected, args.steps, seen_on)
         case "spike" if args.option is not None:
             return make_comparison(args.option, args.measure or [])
         case "spike":

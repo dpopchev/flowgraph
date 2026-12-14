@@ -16,7 +16,7 @@ pytestmark = pytest.mark.functional
 ADDS = {
     "story": ["--given", "a", "--when", "b", "--then", "c"],
     "upkeep": ["--given", "a", "--when", "b", "--then", "c"],
-    "bug": ["--observed", "o", "--expected", "e", "--steps", "s", "--seen-on", "v1"],
+    "bug": ["--observed", "o", "--expected", "e", "--steps", "s", "--seen-on", "0.58.0"],
     "spike": ["--hypothesis", "is it so", "--description", "falsified by: x\nbudget: one run"],
     "feature": ["--criterion", "what the user sees"],
 }

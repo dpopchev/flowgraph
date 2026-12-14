@@ -21,59 +21,90 @@ invariants = [
 
 [[tasks]]
 id = "T-1731"
-state = "backlog"
+state = "completed"
 title = "Write the criterion test of S-0302"
 description = "Changes tests/functional/test_bug_seen_on_form.py alone, a new file run in process through tests/functional/command.py. Run it once with --runxfail before the commit and see the marked tests fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_bug_seen_on_form.py"
 guard = true
 expected_output = "tests/functional/test_bug_seen_on_form.py, run in process on a record: fgraph add bug with a seen on of 0.58.0, v0.58.0, \"fgraph 0.58.0\", a sha of 7 and one of 40 hex digits is added, exit 0, unmarked since it holds today; with \"a commit\", 0.58, a sha of 6 hex digits, an upper-case sha, a version with text around it, or a blank, it exits 2 with a last line that names a version and a commit sha and nothing is added, marked pytest.mark.xfail(strict=True); fgraph amend of the seen on of a Bug in the Backlog takes and refuses the same, marked pytest.mark.xfail(strict=True)."
 created = 2026-12-14 18:29:01+00:00
+started = 2026-12-14 18:29:53+00:00
+completed = 2026-12-14 18:31:18+00:00
+commit = "68cce16fff6d2a4572ee6191eac4501c2f0898a9"
 
 [[tasks]]
 id = "T-1732"
-state = "backlog"
+state = "completed"
 title = "Write the form check of a seen on"
 description = "Changes src/flowgraph/criterion/seen_on.py (new) and tests/criterion/test_seen_on.py (new). The whole text must match: refused are 0.58, 0.58.0.1, \"fgraph v0.58.0\", an upper-case sha, 6 or 41 hex digits, a value with a space or other text around it, a blank. The line of the error reads \"--seen-on takes a version (0.58.0, v0.58.0 or fgraph 0.58.0) or a commit sha of 7 to 40 hex digits, not 'TEXT'\". Write the tests first and see the check fail. Nothing calls the module until the Task that wires it. Lines at most 100 characters.\nOut of bounds: every other file under src and docs, and every other test file."
 check = "uv run pytest -q tests/criterion/test_seen_on.py"
 expected_output = "src/flowgraph/criterion/seen_on.py with make_seen_on(text), which returns a seen on that is a version (0.58.0, v0.58.0 or \"fgraph 0.58.0\", each number with no leading zero) or a commit sha of 7 to 40 lowercase hex digits, and raises SeenOnError for any other text, a blank included; tests/criterion/test_seen_on.py with the taken and the refused cases, passing."
 created = 2026-12-14 18:29:03+00:00
+started = 2026-12-14 18:31:22+00:00
+completed = 2026-12-14 18:33:05+00:00
+commit = "2e29305f27c24f3438dd51367b91110d0fe4eab8"
 
 [[tasks]]
 id = "T-1733"
-state = "backlog"
+state = "completed"
 title = "Raise the ceiling of the listed tools for the seen on descriptions"
 description = "Changes tests/mcp/tools/test_listed_size.py alone, by the standing line B-0154#2: a ceiling is raised by the size measured, in a Task of its own. The size today is 19550.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/mcp/tools/test_listed_size.py"
 guard = true
 expected_output = "CEILING of tests/mcp/tools/test_listed_size.py is 19578, the size the drafter measured with the two seen on descriptions of the next Task, with a comment naming S-0302; its test passes."
 created = 2026-12-14 18:29:05+00:00
+started = 2026-12-14 18:33:11+00:00
+completed = 2026-12-14 18:33:46+00:00
+commit = "ecbed3f8aeb317b3fbc7d733109a7e8977d0dba7"
 
 [[tasks]]
 id = "T-1734"
-state = "backlog"
+state = "completed"
 title = "Wire the seen on form check into add bug and amend"
 description = "Changes src/flowgraph/parser/stated.py (the criterion of an added Bug passes its seen on through make_seen_on of src/flowgraph/criterion/seen_on.py), src/flowgraph/parser/refusals.py (SeenOnError joins the refused errors), src/flowgraph/work_item/amend_criterion.py (an amend that gives a seen on to a Bug checks it, after the check that the item is a Bug), src/flowgraph/parser/add.py and src/flowgraph/parser/amend.py (the help of --seen-on), src/flowgraph/mcp/adds.py and src/flowgraph/mcp/planning.py (the descriptions of seen_on, the listed size then 19578) and tests/functional/test_bug_seen_on_form.py (the xfail marks removed in this same commit). The existing tests whose Bugs hold a seen on such as v1, v, \"a version\" or \"a commit\" get a version or a sha, with nothing asserted anew: tests/functional/test_add_external_name.py, tests/functional/test_add_external_name_held.py, tests/functional/test_bug_test.py, tests/functional/test_flow_about.py, tests/functional/test_mcp_bug_test.py, tests/parser/test_add_bug_reproduced.py, tests/parser/test_add_bug_test.py and tests/work_item/test_work_item_amend_steps.py; the two blank cases of tests/parser/test_add_bug_reproduced.py now expect the line of the two forms. The rule is checked on what is given at an add or an amend alone: a read of the record never checks it, and the Bug that fgraph verify files keeps the sha of its commit. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id.\nOut of bounds: src/flowgraph/cli.py, src/flowgraph/held/file.py, src/flowgraph/work_item/verify.py, the docs."
 check = "uv run pytest -q --runxfail tests/functional/test_bug_seen_on_form.py"
 expected_output = "fgraph add bug, fgraph amend of a Bug, and the tools add_bug and amend refuse a seen on that is neither a version nor a commit sha, exit 2, with \"fgraph: error: --seen-on takes a version (0.58.0, v0.58.0 or fgraph 0.58.0) or a commit sha of 7 to 40 hex digits, not 'TEXT'\", nothing added or changed; a version or a sha is taken as today; the help of --seen-on and the two tool descriptions name both forms; tests/functional/test_bug_seen_on_form.py holds no xfail mark and passes."
 created = 2026-12-14 18:29:06+00:00
+started = 2026-12-14 18:33:50+00:00
+completed = 2026-12-14 18:52:00+00:00
+commit = "14b33a8dfe53d6cd243829cbf36ab67a284ec3c8"
 
 [[tasks]]
 id = "T-1735"
-state = "backlog"
+state = "completed"
 title = "Rewrite the Bug row of the domain model for the seen on"
 description = "Changes docs/domain-model.md alone, near its line 83, where it says \"as a version\". Plain ASCII, wrapped as the lines around it.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q \"a version or a commit sha\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, in its row of a Bug, says that what it was seen on is a version or a commit sha."
 created = 2026-12-14 18:29:08+00:00
+started = 2026-12-14 18:52:05+00:00
+completed = 2026-12-14 18:52:29+00:00
+commit = "5553b5ce2d6d5dc1a5514f61d27ab987a218119f"
 
 [[tasks]]
 id = "T-1736"
-state = "backlog"
+state = "completed"
 title = "Rewrite the seen on rule of the reference"
 description = "Changes docs/reference.md alone, near its lines 3771-3772. Plain ASCII, wrapped as the lines around it. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q \"a commit sha of 7 to 40 hex digits\" -- docs/reference.md"
 expected_output = "docs/reference.md, where it says that --steps and --seen-on are free text, says that --steps is free text and that --seen-on takes a version (0.58.0, v0.58.0 or fgraph 0.58.0) or a commit sha of 7 to 40 hex digits, and that any other text is refused at an add and an amend."
 created = 2026-12-14 18:29:10+00:00
+started = 2026-12-14 18:52:34+00:00
+completed = 2026-12-14 18:59:16+00:00
+commit = "5c45a72fe01c292937092bbd1600f0e8db0e3207"
+
+[[tasks]]
+id = "T-1737"
+state = "completed"
+title = "Restore the blank steps case of the reproduced Bug test"
+description = "Changes tests/parser/test_add_bug_reproduced.py alone. T-1734 turned its case of blank steps with the seen on \"v\" into a case of the seen on form, so no test of that file refuses blank steps any more: the seen on is checked first. Give the blank steps a seen on that is taken, 0.58.0, and expect the refusal of the steps as before T-1734 (EmptyPartError, match \"^steps is empty$\"); drop the pair (\" \", \"v\") from the test of the seen on form. If blank steps with a taken seen on is not refused so, block this Task waiting on coordinator with what it raised. This is now the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and docs, and every other test file."
+check = "uv run pytest -q tests/parser/test_add_bug_reproduced.py -k blank_steps"
+guard = true
+expected_output = "tests/parser/test_add_bug_reproduced.py holds a test named test_a_blank_steps_is_refused_naming_the_part: an add with blank steps and a seen on of 0.58.0 is refused with EmptyPartError, \"steps is empty\"; the test of a seen on that is no form keeps the blank seen on case alone, with steps \"s\"."
+created = 2026-12-14 19:01:01+00:00
+started = 2026-12-14 19:01:31+00:00
+completed = 2026-12-14 19:08:24+00:00
+commit = "a55122e0f81d082e775029868fe8b52883835a81"
 
 [[knowledge]]
 kind = "finding"

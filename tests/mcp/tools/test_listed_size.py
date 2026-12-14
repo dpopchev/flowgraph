@@ -18,7 +18,8 @@ pytestmark = pytest.mark.view
 # 19478 with the external_name of the tools add_story, add_upkeep, add_bug, add_spike and
 # add_feature, S-0287
 # 19550 with the approval wording of the help of --approved and of the tool land, B-0180
-CEILING = 19550
+# 19578 with the seen on descriptions of the tools add_bug and amend, S-0302
+CEILING = 19578
 
 
 def test_the_compact_tools_array_is_within_its_ceiling() -> None:

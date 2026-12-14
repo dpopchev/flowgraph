@@ -68,7 +68,7 @@ class BugArguments(_Piece):
     test: str | None = Field(
         default=None, description="the failing test as PATH::NAME, in place of steps"
     )
-    seen_on: str = Field(description="the version it was seen on")
+    seen_on: str = Field(description="a version or a commit sha it was seen on")
 
 
 class SpikeArguments(_Piece):

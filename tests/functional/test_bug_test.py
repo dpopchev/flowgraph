@@ -8,7 +8,7 @@ from tests.functional.command import fgraph
 
 pytestmark = pytest.mark.functional
 
-BASE = [*("add", "bug", "T", "--observed", "O", "--expected", "E", "--seen-on", "v1")]
+BASE = [*("add", "bug", "T", "--observed", "O", "--expected", "E", "--seen-on", "0.58.0")]
 
 
 def test_the_add_prints_the_id_and_show_prints_the_test(tmp_path: Path) -> None:
@@ -21,7 +21,7 @@ def test_the_add_prints_the_id_and_show_prints_the_test(tmp_path: Path) -> None:
         "  observed     O\n"
         "  expected     E\n"
         "  test         tests/x.py::test_y\n"
-        "  seen on      v1\n"
+        "  seen on      0.58.0\n"
         "Tasks (0)\n",
     )
 

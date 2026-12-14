@@ -92,7 +92,11 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
         help="in place of --steps, the id of a test that fails, as PATH::NAME on one line",
     )
     bug.add_argument(
-        "--seen-on", required=True, metavar="TEXT", help="what it was seen on, as a version"
+        "--seen-on",
+        required=True,
+        metavar="TEXT",
+        help="what it was seen on: a version (0.58.0, v0.58.0 or fgraph 0.58.0) or a commit sha "
+        "of 7 to 40 hex digits",
     )
     spike = new_command(
         kinds, "spike", "a question to answer, with its hypothesis or the options it compares"

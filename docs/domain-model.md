@@ -80,7 +80,7 @@ work ends in.
 |---|---|---|
 | `Feature` | one or more | a statement of what the user experiences, free form |
 | `Story` | exactly one | Given (initial state), When (action), Then (expected state) |
-| `Bug` | exactly one | Observed (what happens), Expected (what we wish to see), Steps (the commands that reproduce it from an empty repository) and Seen on (what it was seen on, as a version); a Bug filed before holds the first two alone |
+| `Bug` | exactly one | Observed (what happens), Expected (what we wish to see), Steps (the commands that reproduce it from an empty repository) and Seen on (what it was seen on: a version or a commit sha); a Bug filed before holds the first two alone |
 | `Upkeep` | exactly one | Given / When, where the When already runs, and a Then, one state or as invariants or as cases, says it still holds |
 | `Spike` | exactly one | a hypothesis, as a yes/no question, or a `Comparison`, two options or more compared on one measure or more, answered by one of its options (`Chosen`); `fgraph amend` moves a Spike in Backlog from one to the other |
 | `Task` | exactly one | Expected output: an artifact created, or a content change in a named artifact |

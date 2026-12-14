@@ -37,6 +37,15 @@ check = "uv run pytest -q --runxfail tests/functional/test_commit_last_task_gate
 expected_output = "fgraph commit of the one Task still open of its work item, and the tool commit, run the gate of development.gate in the worktree of the work item after the Task's own check, and while it exits non-zero refuse with exit 2 and 'T-nnnn cannot commit: it is the last open Task of S-nnnn and its gate development.gate = \"COMMAND\" exited with status N -- nothing is committed', no commit made; with another Task open, no gate, or the development off, no gate is run; tests/functional/test_commit_last_task_gate.py holds no xfail mark and passes."
 created = 2026-12-14 19:21:55+00:00
 
+[[tasks]]
+id = "T-1740"
+state = "backlog"
+title = "Write the gate of the last commit into the domain model"
+description = "Changes docs/domain-model.md alone, in its paragraph on the commit of a Task, near its lines 1223-1240. Plain ASCII, wrapped as the lines around it. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
+check = "git grep -q \"it is the last open Task of\" -- docs/domain-model.md"
+expected_output = "docs/domain-model.md, where it lists what fgraph commit refuses, says that the commit of the last open Task of a work item runs the gate of development.gate after the Task's check and is refused while it exits non-zero, with the words \"it is the last open Task of\", and that fgraph land keeps its own run."
+created = 2026-12-14 19:21:58+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Two choices the inbox note of 2026-12-14 leaves open, for the developer when S-0303 is ordered. (1) How fgraph knows the gate passed on that tree: it runs the gate itself at the commit of the last Task; or it reads a marker the gate leaves (the ~/.claude hook keeps a sha256 of git diff HEAD and git status --porcelain at the path git rev-parse --git-path check-passed prints). (2) Whether fgraph land then skips its own run of the gate when the last commit was gated. Not decided by the sender."

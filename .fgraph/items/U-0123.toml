@@ -49,3 +49,12 @@ created = 2026-12-14 10:03:27+00:00
 started = 2026-12-14 10:05:28+00:00
 completed = 2026-12-14 10:13:40+00:00
 commit = "7913f79d73968a81ad4ca4234b0f224cf984ec49"
+
+[[knowledge]]
+kind = "finding"
+text = "A check that greps the work tree for a name with grep -r also reads the ignored bytecode under __pycache__, so it passes or fails with the pytest runs before it: the check of T-1703, \"! grep -rq about_item src tests\", matched tests/about/__pycache__/test_about_item.cpython-314-pytest-9.2.0.pyc after the removal, since pytest writes the name of the test module and its path into it. Seen by lane haiku-u0123 on 2026-12-14, which removed the ignored file and ran the gate with PYTHONDONTWRITEBYTECODE=1; the Task was completed at 7913f79d7 with the check at exit 0, and no source still names about_item. The coordinator writes such a check with git grep from now on, which reads tracked files alone (\"! git grep -q NAME -- src tests\"). Not taken: renaming the test file, or setting PYTHONDONTWRITEBYTECODE in the Makefile, since the product is not at fault."
+noted = 2026-12-14 10:16:56+00:00
+about = [
+    "check",
+    "task",
+]

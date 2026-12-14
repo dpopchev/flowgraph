@@ -19,3 +19,13 @@ invariants = [
     "a record with no term prints a flowchart with no node, exit 0",
     "a format that is none of text, json and mermaid is refused, exit 2",
 ]
+
+[[tasks]]
+id = "T-1691"
+state = "backlog"
+title = "Write the criterion of S-0296 as a strict xfail test -> tests/functional/test_terms_mermaid.py holds its Given, When and three invariants"
+description = "Changes tests/functional/test_terms_mermaid.py alone, a new file. The record of the test holds the terms invoice, credit-note and invoice-line, credit-note is-a invoice and invoice-line part-of invoice. Invariant 1: fgraph terms --format mermaid exits 0 and prints exactly the line \"flowchart TD\", then one node line per term sorted by name, written as the id t_ and the name with each - as _, and the name as its label in quotes (  t_credit_note[\"credit-note\"]), then one edge line per relation sorted by its source, its kind and its target (  t_credit_note -->|is-a| t_invoice); every line is ASCII and no label holds a line break. With the name invoice given, the diagram holds that node alone and no edge whose other end is not drawn. Invariant 2: a record with no term prints \"flowchart TD\" alone, exit 0. Invariant 3: --format xml is refused, exit 2, the error line naming text, json and mermaid. A test that would pass before the format exists is asserted outside the mark or with a positive assert, so the strict mark holds. The mark stays on until the last Task of S-0296 removes it.\nOut of bounds: every file under src and docs, and the other test files."
+check = "uv run pytest -q tests/functional/test_terms_mermaid.py"
+guard = true
+expected_output = "The functional test tests/functional/test_terms_mermaid.py, marked pytest.mark.xfail(strict=True), that runs fgraph terms --format mermaid on a record of its own and asserts the three invariants of S-0296."
+created = 2026-12-14 08:33:13+00:00

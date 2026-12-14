@@ -27,3 +27,12 @@ about = [
     "model",
     "term",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Assumptions of the draft of S-0298 by haiku-s0298 on 2026-12-14, kept as built until the lack is felt: a class is an Enum when a base is written Enum, StrEnum, IntEnum, Flag or IntFlag, bare or as enum.X, or is a name imported from enum under another name in the same module, or is a class of the same module that is already an Enum; not followed: an Enum imported from another module or a library, the call form Enum(\"Color\", ...), import enum as e, a metaclass keyword. A member is a plain single-target assignment in the body of an Enum; a name starting with _ is no member; an annotated name with a value stays a field, as S-0294 reads it, which Python may count as a member. A value is printed when it is an ast.Constant, as ast.unparse writes it (single quotes); -1 or auto() print the name alone."
+noted = 2026-12-14 10:50:37+00:00
+mark = "open"
+about = [
+    "model",
+]

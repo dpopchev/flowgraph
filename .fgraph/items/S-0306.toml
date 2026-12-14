@@ -38,3 +38,12 @@ description = "Changes src/flowgraph/parser/command.py or src/flowgraph/parser/s
 check = "uv run pytest -q --runxfail tests/functional/test_amend_spike_description.py"
 expected_output = "fgraph amend of a Spike with --description, and the tool amend, exit 2 with the refusal line of fgraph add spike and write nothing when the description lacks falsified by: or budget: or is blank, in Backlog and started with a deviation alike; a description holding both lines is written as today; an amend that gives no --description is never checked; the help of --description of fgraph amend says that a Spike's holds both lines; tests/functional/test_amend_spike_description.py holds no xfail mark and passes."
 created = 2026-12-14 20:51:02+00:00
+
+[[tasks]]
+id = "T-1759"
+state = "backlog"
+title = "Write the amend refusal of a Spike's description into the reference"
+description = "Changes docs/reference.md alone, in its paragraph on fgraph amend and the description, near its line 4864. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
+check = "git grep -q \"amend refuses a Spike's description without\" -- docs/reference.md"
+expected_output = "docs/reference.md, where it says that fgraph amend --description \"\" clears a description, says that \"amend refuses a Spike's description without\" its falsified by: and budget: lines, a blank one included, exit 2, nothing written, with the line fgraph add spike gives."
+created = 2026-12-14 20:51:03+00:00

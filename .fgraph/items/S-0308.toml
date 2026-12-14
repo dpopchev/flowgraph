@@ -14,6 +14,9 @@ started = 2026-12-14 21:29:38+00:00
 completed = 2026-12-14 21:45:04+00:00
 agent = "sonnet-s0308"
 commit = "b146f580e"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-14 21:45:05+00:00 },
+]
 
 [criterion]
 given = "a record holding a term of the project whose name is none of the 22 of the process"

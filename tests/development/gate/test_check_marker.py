@@ -38,9 +38,12 @@ def digest(repo: Path) -> str:
     return hashlib.sha256(tree).hexdigest()
 
 
+def marker_file(repo: Path) -> Path:
+    return repo / git(repo, "rev-parse", "--git-path", "check-passed").decode().strip()
+
+
 def marker(repo: Path) -> str:
-    path = repo / git(repo, "rev-parse", "--git-path", "check-passed").decode().strip()
-    return path.read_text().strip()
+    return marker_file(repo).read_text().strip()
 
 
 def make_check(repo: Path, flag: Path) -> int:
@@ -71,3 +74,11 @@ def test_a_changed_tracked_file_no_longer_matches_the_marker(repo: Path, tmp_pat
     make_check(repo, tmp_path / "fail.flag")
     (repo / "notes.txt").write_text("second\n")
     assert marker(repo) != digest(repo)
+
+
+def test_a_failing_check_removes_the_marker_of_an_earlier_pass(repo: Path, tmp_path: Path) -> None:
+    make_check(repo, tmp_path / "fail.flag")
+    flag = tmp_path / "fail.flag"
+    flag.touch()
+    make_check(repo, flag)
+    assert not marker_file(repo).exists()

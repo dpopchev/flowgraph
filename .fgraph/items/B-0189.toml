@@ -1,5 +1,5 @@
 id = "B-0189"
-state = "started"
+state = "completed"
 title = "Cut the Task titles fgraph seed writes with an arrow and a target state from every one to none"
 description = "Found by the draft of B-0187 on 2026-12-15: beside the help and the docs, which B-0187 covers, the code of fgraph itself writes a Task title in the old form, against the standing decision S-0301#3. It is one line of src/flowgraph/command/seed.py, a module that stands at 250 lines, the limit; the draft's sample kept it at 250 and make check passed; no doc shows the title and no test pins \"-> committed\". Filed on its own and not folded into B-0187, whose steps and expected name the help of fgraph add task alone. Its Tasks are drafted before its start; the drafter runs the steps and makes the observed exact."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-14 22:51:11+00:00
 started = 2026-12-14 23:14:46+00:00
+completed = 2026-12-14 23:21:31+00:00
 agent = "haiku-b0189"
+commit = "7fd0f9e4b"
 filed_during = "B-0187"
 
 [criterion]

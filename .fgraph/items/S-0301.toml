@@ -15,6 +15,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-14 17:27:24+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0301 on 2026-12-14 on main after 85ef189a0, in a throwaway record made by fgraph init with one Story (S-0001), each as fgraph add task TITLE --parent S-0001 --output \"a line\". \"Handle the reader of the record\": exit 0, \"added T-0001 to S-0001\", stderr \"fgraph: warning: T-0001: the title opens with Handle, which names no change: write the verb of the change in its place, as Add or Change\". \"Update the reader of the record\": exit 0, added T-0002, the same line naming Update. \"Work on the reader of the record\": exit 0, added T-0003, the same line naming Work on. \"Updates the reader of the record\": exit 0, added T-0004, stderr empty. Invariants 1 and 2 held, one run each."
+on = 2026-12-14 17:28:41+00:00
+
 [criterion]
 given = "a record with a Story"
 when = "the developer runs fgraph add task with a title"

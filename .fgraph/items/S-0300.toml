@@ -43,12 +43,13 @@ commit = "8fbb9f01b9a6a7f1e71cb934f09904c922e4ac71"
 
 [[tasks]]
 id = "T-1726"
-state = "backlog"
+state = "started"
 title = "Warn on the add of a Task that names a bare file -> fgraph add task exits 0 and writes the line of each bare name on stderr"
 description = "Changes src/flowgraph/parser/add_warnings.py (add_warnings takes the root of the repository and adds the line of src/flowgraph/parser/bare_name.py after the unguarded line), src/flowgraph/said_warnings.py (its call of add_warnings passes the parent of the record folder), docs/reference.md (one sentence in the paragraph of the lines an add writes on stderr, near its line 146) and tests/functional/test_add_task_bare_name.py (the xfail mark removed in this same commit). The tool add_task keeps its description; its answer carries stderr as it does today. Run make check with PYTHONDONTWRITEBYTECODE=1 after the last edit and before the commit.\nOut of bounds: src/flowgraph/parser/command.py, src/flowgraph/parser/refusals.py, src/flowgraph/parser/add.py, src/flowgraph/parser/base.py, src/flowgraph/parser/item_commands.py, fgraph amend, every file under src/flowgraph/mcp, src/flowgraph/cli.py."
 check = "uv run pytest -q --runxfail tests/functional/test_add_task_bare_name.py"
 expected_output = "fgraph add task with the description \"Changes tests/item/a.py, b.py\" exits 0, prints \"added T-0001 to S-0001\", and writes on stderr \"fgraph: warning: T-0001: b.py names no file: write its path from the repository root, as tests/item/b.py\"; docs/reference.md says the line among those an add writes on stderr; tests/functional/test_add_task_bare_name.py holds no xfail mark and passes."
 created = 2026-12-14 16:16:35+00:00
+started = 2026-12-14 16:20:47+00:00
 
 [[knowledge]]
 kind = "finding"

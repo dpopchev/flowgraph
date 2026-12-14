@@ -1,5 +1,5 @@
 id = "U-0125"
-state = "started"
+state = "completed"
 title = "Keep the commit of the last Task of a work item going through the commit hook of ~/.claude, by make check leaving its check-passed marker"
 description = "Found by lane haiku-s0299 on 2026-12-14: the commit hook ~/.claude added on 2026-12-14 (its Bug B-0173, the inbox note filed as S-0303) refuses the commit of the last Task of a work item unless make check left a marker in the git dir; make check of flowgraph passed twice on that tree (9775 passed) and writes no marker, so T-1717 of S-0299 is blocked, and every later item would be. The marker, as that note describes it: a sha256 of git diff HEAD and git status --porcelain, kept at git rev-parse --git-path check-passed; its drafter reads the hook to match it exactly. Picked by the developer on 2026-12-14 (makefile) over a note asking ~/.claude to change the hook. S-0303 makes fgraph enforce the rule itself; once it lands, the marker may go."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-14 12:19:36+00:00
 started = 2026-12-14 12:28:55+00:00
+completed = 2026-12-14 12:40:42+00:00
 agent = "haiku-u0125"
+commit = "0895d3bb4"
 filed_during = "S-0299"
 
 [criterion]

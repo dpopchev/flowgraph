@@ -14,3 +14,13 @@ filed_during = "S-0295"
 given = "the record of flowgraph on main, with its work items, terms and the worktrees of its started work items"
 when = "the developer runs fgraph flow --about term --weeks 4 with a shim on the path that logs each git process"
 then = "the run prints what it printed before the change and starts at most 10 git processes beside the three that read the term, where it started 272"
+
+[[knowledge]]
+kind = "finding"
+text = "The baseline of U-0124 measured: fgraph flow --about worktree --weeks 4 on the record of flowgraph starts 275 git processes in the worktree of a work item and 241 on main, 272 and 239 of them locating the record or the work tree; the title's 272 was the count of the same run in a worktree, and is kept, the target of 10 standing. Measured by drafter sonnet-u0124 on 2026-12-14 on fgraph 0.58.0 at c43efd17c, by a git wrapper first on PATH and a patch of subprocess.run that agreed to the line: fgraph status 222 on main, fgraph about worktree 651 on main and 784 in a worktree, fgraph flow 402 on main, a seeded record of one term 10 to 27. The cause: the store of main is located again on every read of a term (main_store of the worktrees of the development, record_of_main then current_branch, and in a worktree find_worktree too), about 3 git calls per term, with no memo; so fgraph about TERM and fgraph status, outside the Then of U-0124, fall with it. A memo of the answers of one open_git kept for one run gave, in a sample: 275 to 10 in a worktree, 241 to 11 on main (2 or 3 of them reads), 222 to 9 for status, output byte-identical. Open: the memo is cleared only on add_worktree, and the landing path (merge, remove_worktree) was not read for a stale answer; a record with several started items on different branches may cost one branch --list and one worktree list per item, so the bound is about 8 plus 2 per such item; writes (add, start, complete), fgraph watch and fgraph mcp, one process of many runs, were not counted."
+noted = 2026-12-14 10:13:27+00:00
+mark = "open"
+about = [
+    "worktree",
+    "term",
+]

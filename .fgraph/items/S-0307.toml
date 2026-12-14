@@ -25,3 +25,13 @@ check = "uv run pytest -q tests/functional/test_terms_side.py"
 guard = true
 expected_output = "tests/functional/test_terms_side.py, run in process on a record with the term churn, of the project, and the term gate, of the process, two tests marked pytest.mark.xfail(strict=True): each entry of the JSON of fgraph terms --format json holds the key side, \"project\" for churn and \"process\" for gate; the answer of the tool terms of fgraph mcp holds the same."
 created = 2026-12-14 21:09:04+00:00
+
+[[tasks]]
+id = "T-1762"
+state = "backlog"
+title = "Raise the ceiling of the listed tools by the measured six characters"
+description = "Changes tests/mcp/tools/test_listed_size.py alone, as the standing line B-0154#2 rules: the ceiling is raised by the measured size, 19578 to 19584, in a Task that changes only that file. The six characters are those of \" and side\" less the \" and\" it replaces in the description of the tool terms, measured by the draft of haiku-s0307.\nOut of bounds: every tool description, every file under src and docs, and every other test file."
+check = "uv run pytest -q tests/mcp/tools/test_listed_size.py"
+guard = true
+expected_output = "CEILING of tests/mcp/tools/test_listed_size.py is 19584, with a comment line that says \"19584 with the side named in the description of the tool terms, S-0307\"; the test passes."
+created = 2026-12-14 21:09:04+00:00

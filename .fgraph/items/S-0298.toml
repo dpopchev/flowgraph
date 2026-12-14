@@ -23,13 +23,14 @@ invariants = [
 
 [[tasks]]
 id = "T-1706"
-state = "backlog"
+state = "started"
 title = "Write the criterion of S-0298 as a strict xfail test -> tests/functional/test_about_enum.py holds its Given, When and three invariants"
 description = "Changes tests/functional/test_about_enum.py alone, a new file, written as tests/functional/test_about_model.py builds its record and runs the command. The text asserted is the form of the decision of S-0298: each member a line \"NAME = VALUE\" under its type, the value as ast.unparse writes it ('high'). Under the mark the tests are collected and reported xfailed; run them once with --runxfail before the commit and see each fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_about_enum.py"
 guard = true
 expected_output = "The functional test tests/functional/test_about_enum.py, marked pytest.mark.xfail(strict=True) with the reason \"S-0298: the members of an Enum are not listed yet\", that builds a record with the term priority and a module src/shop/priority.py holding class Priority(Enum) with HIGH = \"high\" and LOW = \"low\", class Empty(Enum) with no member and class Ticket with annotated fields, runs fgraph about priority in text and with --format json, and asserts the three invariants: the members of Priority by name and value in the text and under its key members, Ticket with its fields and an empty members, Empty with no member and exit 0."
 created = 2026-12-14 10:50:38+00:00
+started = 2026-12-14 10:51:12+00:00
 
 [[tasks]]
 id = "T-1707"

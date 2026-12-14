@@ -19,6 +19,11 @@ depends_on = [
 ]
 filed_during = "S-0299"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0306 on 2026-12-14 on main after 0cb0accba, in a throwaway record with the Spike Q-0001 in Backlog, its description holding both lines, each as fgraph amend Q-0001 --description TEXT, once. Invariant 1: a text lacking budget: exits 2, the usage line then \"fgraph: error: a Spike's --description has no budget: line; give each on its own line, as budget: the time or the runs the test takes\"; a text lacking falsified by: exits 2 with \"... has no falsified by: line; give each on its own line, as falsified by: what would show the hypothesis wrong\"; a text with neither line and an empty text each exit 2 with \"... has no falsified by: line and no budget: line; give each on its own line, as falsified by: what would show the hypothesis wrong / budget: the time or the runs the test takes\"; fgraph show Q-0001 after the four reads the same as before them. The three lines are those fgraph add spike gives, as the draft of haiku-s0306 quoted them from a run of the add and as the verification of S-0299 holds the third; the add was not run again here. Invariant 2: the text \"Compare again. / falsified by: y / budget: two runs\" exits 0, \"amended Q-0001\", and fgraph show holds it."
+on = 2026-12-14 21:01:17+00:00
+
 [criterion]
 given = "a Spike in Backlog whose description holds a line falsified by: and a line budget:"
 when = "the developer runs fgraph amend of that Spike with --description"

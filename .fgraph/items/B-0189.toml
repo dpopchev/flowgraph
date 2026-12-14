@@ -10,7 +10,7 @@ created = 2026-12-14 22:51:11+00:00
 filed_during = "B-0187"
 
 [criterion]
-observed = "fgraph seed exits 0 and gives each Task it adds the title \"Write NAME -> committed\", NAME the file the Task writes: an arrow and a target state in the title of a Task. Read in the code on main at 4ff0efd4d by drafter haiku-b0187 (src/flowgraph/command/seed.py line 158), not run: the exact lines fgraph show prints are for its drafter to run and write here."
-expected = "fgraph seed exits 0 and gives each Task it adds the title \"Write NAME\", an action verb and its work object with no arrow, its result in its expected output; fgraph show of that Task prints no \" -> \" in its title line."
-steps = "fgraph seed work --landed 1\nfgraph -d work show T-0001"
+observed = "fgraph seed work --landed 1 exits 0 and prints, among the lines of its steps, \"fgraph add task Write seed-1.txt -> committed --parent S-0001 --output seed-1.txt --check test -f seed-1.txt\". fgraph -d work/.fgraph show T-0001 exits 0 and its first line is \"T-0001  Write seed-1.txt -> committed\"."
+expected = "fgraph seed work --landed 1 exits 0 and prints, among the lines of its steps, \"fgraph add task Write seed-1.txt --parent S-0001 --output seed-1.txt --check test -f seed-1.txt\". fgraph -d work/.fgraph show T-0001 exits 0 and its first line is \"T-0001  Write seed-1.txt\", with no \" -> \" in it."
+steps = "fgraph seed work --landed 1\nfgraph -d work/.fgraph show T-0001"
 seen_on = "0.58.0"

@@ -33,3 +33,12 @@ description = "Changes src/flowgraph/record/location.py, src/flowgraph/cli.py, t
 check = "uv run pytest -q --runxfail tests/functional/test_dir_names_record_inside.py"
 expected_output = "fgraph -d DIR, where DIR holds no record but DIR/.fgraph is a folder, exits 2 with \"fgraph: error: --dir DIR holds no record: no config.toml and no items in it; its record is DIR/.fgraph\", DIR as given; where DIR holds no record folder the refusal is unchanged; tests/functional/test_dir_names_record_inside.py holds no xfail mark and passes."
 created = 2026-12-14 11:01:31+00:00
+
+[[tasks]]
+id = "T-1712"
+state = "backlog"
+title = "Write the record named by the refusal of --dir in the domain model -> docs/domain-model.md quotes its suffix"
+description = "Changes docs/domain-model.md alone, the paragraph that quotes the refusal (the drafter found it at lines 2968 to 2970), in plain ASCII and wrapped as the lines around it. docs/reference.md describes the refusal without quoting its words and is not changed.\nOut of bounds: every file under src and tests, and every other doc."
+check = "git grep -q -F \"; its record is\" -- docs/domain-model.md"
+expected_output = "docs/domain-model.md, where it quotes the refusal of a --dir that holds no record, says that the refusal ends with \"; its record is DIR/.fgraph\" when the folder given holds the record folder."
+created = 2026-12-14 11:01:34+00:00

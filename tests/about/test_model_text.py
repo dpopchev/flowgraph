@@ -66,6 +66,7 @@ def test_the_model_in_the_json_is_the_path_and_the_types_with_bases_and_fields()
     assert document(links(ModelFile("src/order.py", (ORDER,))))["model"] == [
         {
             "path": "src/order.py",
+            "via": None,
             "types": [
                 {
                     "name": "Order",
@@ -79,6 +80,17 @@ def test_the_model_in_the_json_is_the_path_and_the_types_with_bases_and_fields()
             ],
         }
     ]
+
+
+def test_a_type_read_from_a_whole_ends_its_line_with_the_via() -> None:
+    text = term_about_text(links(ModelFile("src/order.py", (ENTITY,), "order")))
+    assert text == "  model (1)\n    Entity  src/order.py  (via order)\n"
+
+
+def test_a_type_read_from_a_whole_holds_its_via_in_the_json() -> None:
+    assert document(links(ModelFile("src/order.py", (ORDER,), "order")))["model"][0]["via"] == (
+        "order"
+    )
 
 
 def test_no_model_is_an_empty_list_in_the_json() -> None:

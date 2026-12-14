@@ -101,6 +101,7 @@ def _modelled(each: ModelFile) -> Part:
     """A module of the model of a term: its path and its types, each with its bases and members."""
     return {
         "path": each.path,
+        "via": each.via,
         "types": [
             {
                 "name": made.name,

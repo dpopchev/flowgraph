@@ -40,13 +40,11 @@ def model_of(out: str) -> list[dict[str, Any]]:
     return json.loads(out)["model"]
 
 
-@pytest.mark.xfail(strict=True, reason="S-0305: the part is not read from its whole yet")
 def test_the_text_lists_the_type_of_a_part_read_from_its_whole(project: Path) -> None:
     about = fgraph(["about", "order-line"], project)
     assert (about.status, TEXT in about.out) == (0, True)
 
 
-@pytest.mark.xfail(strict=True, reason="S-0305: the part is not read from its whole yet")
 def test_the_json_lists_the_type_of_a_part_read_from_its_whole(project: Path) -> None:
     about = fgraph(["about", "order-line", "--format", "json"], project)
     entries = model_of(about.out)
@@ -58,3 +56,39 @@ def test_the_json_lists_the_type_of_a_part_read_from_its_whole(project: Path) ->
         "order",
         ["OrderLine"],
     )
+
+
+def test_a_part_with_a_module_of_its_own_lists_that_module_first_with_no_via(
+    project: Path,
+) -> None:
+    write(project, "src/order_line.py", "class OrderLine:\n    price: int\n")
+    entries = model_of(fgraph(["about", "order-line", "--format", "json"], project).out)
+    assert [(each["path"], each["via"]) for each in entries] == [
+        ("src/order_line.py", None),
+        (MODULE, "order"),
+    ]
+
+
+def test_a_chain_of_two_levels_reads_the_module_of_the_farther_whole(project: Path) -> None:
+    fgraph(["add", "term", "shop", "--means", "a place to buy"], project)
+    fgraph(["relate", "order", "part-of", "shop"], project)
+    write(project, "src/shop.py", "class OrderLine:\n    pass\n")
+    entries = model_of(fgraph(["about", "order-line", "--format", "json"], project).out)
+    assert [(each["path"], each["via"]) for each in entries] == [
+        (MODULE, "order"),
+        ("src/shop.py", "shop"),
+    ]
+
+
+def test_a_part_of_two_wholes_lists_a_hit_from_each(project: Path) -> None:
+    fgraph(["add", "term", "basket", "--means", "what is carried"], project)
+    fgraph(["relate", "order-line", "part-of", "basket"], project)
+    write(project, "src/basket.py", "class OrderLine:\n    pass\n")
+    entries = model_of(fgraph(["about", "order-line", "--format", "json"], project).out)
+    assert sorted(each["via"] for each in entries) == ["basket", "order"]
+
+
+def test_a_type_in_no_module_of_its_wholes_prints_no_model(project: Path) -> None:
+    write(project, MODULE, "class Order:\n    pass\n")
+    about = fgraph(["about", "order-line"], project)
+    assert (about.status, "model" in about.out) == (0, False)

@@ -1,5 +1,5 @@
 id = "B-0181"
-state = "backlog"
+state = "started"
 title = "Cut what a guard Task changes in fgraph commit and fgraph complete that their helps do not say from every line to none"
 description = "Filed as written from an inbox note of the session of the instructions of the developer, of 2026-12-14 (align fgraph), fourth of its five lines of what is broken today. The note says the instructions of a lane tell it today to complete a guard Task that changes no file at a progress note, a rule the helps do not hold. Its term line, guard Task (a Task whose check passes on its first run, added with --guard), is the term guard the vocabulary already holds, so no term is added. Constraint of the note: the helps describe what fgraph does today, and no behavior changes with them."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-14 09:07:12+00:00
+started = 2026-12-14 12:53:12+00:00
+agent = "haiku-b0181"
 
 [criterion]
 observed = "Each exits 0. Of a guard the three helps say only, at --guard, \"its check is meant to pass on its first run, so fgraph complete asks no red of it\"."

@@ -18,7 +18,7 @@ then = "its model lists the type OrderLine with its path src/order.py, read from
 
 [[tasks]]
 id = "T-1752"
-state = "started"
+state = "completed"
 title = "Write the criterion test of S-0305"
 description = "Changes tests/functional/test_about_part_model.py alone, a new file built as tests/functional/test_about_model.py is, run in process through tests/functional/command.py. Run it once with --runxfail before the commit and see both tests fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_about_part_model.py"
@@ -26,6 +26,8 @@ guard = true
 expected_output = "tests/functional/test_about_part_model.py, run in process on a record built as the Given says with src/order.py, two tests marked pytest.mark.xfail(strict=True): fgraph about order-line exits 0 and prints under \"model (1)\" the line \"    OrderLine  src/order.py  (via order)\" with its field under it; fgraph about order-line --format json exits 0 with a model of one entry, its path src/order.py, its via order, its one type OrderLine."
 created = 2026-12-14 20:36:58+00:00
 started = 2026-12-14 20:37:38+00:00
+completed = 2026-12-14 20:38:13+00:00
+commit = "7920f716e063ecc4a7b4a21246ea0604021faa27"
 
 [[tasks]]
 id = "T-1753"

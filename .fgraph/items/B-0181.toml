@@ -16,6 +16,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-14 13:04:59+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0181 on 2026-12-14 on main after 7d1d206b9. fgraph commit --help: exit 0, its ID help reads \"the id of the started Task; fgraph refuses a Task that changes no file\". fgraph complete --help: exit 0, its --commit help reads \"the commit that holds its work: needed with the development on, optional with it off; the red proof takes the files under development.test_paths from the commit given; a guard Task that changes no file is completed at a commit that changes no file outside the record\". The three claims of the expected are said, one run each."
+on = 2026-12-14 13:05:36+00:00
+
 [criterion]
 observed = "Each exits 0. Of a guard the three helps say only, at --guard, \"its check is meant to pass on its first run, so fgraph complete asks no red of it\"."
 expected = "Each exits 0. The helps say that fgraph complete takes the files under development.test_paths from the commit given, that fgraph commit refuses a Task that changes no file, and what a guard Task that changes no file is completed at."

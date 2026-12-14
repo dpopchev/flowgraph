@@ -1,0 +1,23 @@
+id = "Q-0019"
+state = "backlog"
+title = "Settled: how the record holds the business model of a project beyond the meaning, is-a and part-of of its terms"
+description = "Asked by the developer on 2026-12-14: whether fgraph tracks the business model a project builds as it tracks its development. Seen that day: a term holds its name, its meaning, is-a and part-of alone (the tool terms), and fgraph relate takes no third kind. The standing lines the answer holds, or names as the one it proposes to supersede: F-0050#2 (a concept is a term; the role of a type in the model stays in the code that defines it; no link from a term to a module or a doc is stored; every other read is derived) and Q-0010#3 (the modules that model a term are read from their names). Not taken already, F-0050#3: a bounded context stored on a node, a weight or an enforcement word on an edge. An option that stores an attribute or a role on a term is not compared: it reopens F-0050#2, on the word of the developer alone. The five questions of the first measure, asked of a domain word X of a project: (1) what kinds of X exist; (2) what X is made of; (3) which code models X; (4) which rules hold for X; (5) how X relates to another word Y other than as a kind or a part. Each option is read on the record of flowgraph and on one seeded record, read-only on the tracked files; a probe is kept in the untracked scratch folder of the repository. The answer names what would follow in the skills of the developer that model a domain, as a sentence, not as work.\nfalsified by: no option answers more of the five questions than the glossary answers today; the answer is then glossary and the comparison stops there.\nbudget: one run of each read per option, on the record of flowgraph and on one seeded record.\nHalt at the landing: the developer picks the option; the lane proposes it."
+about = [
+    "term",
+    "graph",
+]
+complexity = "medium"
+created = 2026-12-14 06:54:16+00:00
+
+[criterion]
+options = [
+    "glossary: terms with their meaning, is-a and part-of as today, the model in the code",
+    "relation: one or more kinds of relation between terms beside is-a and part-of, nothing else stored",
+    "derived read: a read lists the types of the code under the term their module is named after, nothing stored",
+]
+measures = [
+    "of the five questions of the description, how many a read of the record answers",
+    "facts kept both in the code and in the record, 0 holding F-0050#2",
+    "what is written by hand for each term",
+    "files of the package changed, estimated from the code",
+]

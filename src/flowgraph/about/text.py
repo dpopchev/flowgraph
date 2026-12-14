@@ -3,7 +3,8 @@
 from datetime import UTC, tzinfo
 
 from flowgraph.about.links import FileLinks, ItemLinks, TermLinks, Touching
-from flowgraph.about.model import ModelMember
+from flowgraph.about.model import ModelMember, ModelType
+from flowgraph.about.modelled import ModelFile
 from flowgraph.across.knowledge_governed import governed_text
 from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.knowledge import KnowledgeRow, line_ref, line_text, superseded_text
@@ -58,15 +59,21 @@ def _modelled(links: TermLinks) -> str:
 
     Empty for none.
     """
-    types = [(each.path, made) for each in links.model for made in each.types]
+    types = [(each, made) for each in links.model for made in each.types]
     if not types:
         return ""
     return f"  model ({len(types)})\n" + "".join(
-        f"    {made.name}{f'({", ".join(made.bases)})' if made.bases else ''}  {path}\n"
+        _type_line(each, made)
         + "".join(f"      {_member_text(one)}\n" for one in made.members)
         + "".join(f"      {one.name}: {one.annotation}\n" for one in made.fields)
-        for path, made in types
+        for each, made in types
     )
+
+
+def _type_line(file: ModelFile, made: ModelType) -> str:
+    """The line of a type: its name with its bases, its path, and the whole it was read from."""
+    bases = f"({', '.join(made.bases)})" if made.bases else ""
+    return f"    {made.name}{bases}  {file.path}{_via(file.via or '')}\n"
 
 
 def _member_text(member: ModelMember) -> str:

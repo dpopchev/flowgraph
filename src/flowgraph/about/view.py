@@ -23,7 +23,7 @@ from flowgraph.about.links import (
     ReachedLine,
     TermLinks,
 )
-from flowgraph.about.modelled import read_model
+from flowgraph.about.modelled import ModelFile, read_model, read_part_model
 from flowgraph.about.term import terms_above
 from flowgraph.across.knowledge_list import collected, newest_first
 from flowgraph.across.knowledge_supersede import superseded_rows
@@ -97,6 +97,22 @@ def _feature_links(detail: FeatureDetail, feature: FeatureId, store: Store) -> I
     )
 
 
+def _model(
+    name: str, part_of: dict[str, Sequence[str]], root: Path
+) -> tuple[list[ModelFile], list[str]]:
+    """The model of a term: its own modules, then the types of its wholes named after it.
+
+    A path already read is not listed twice, and the unread of both reads are merged.
+    """
+    own, unread = read_model(name, root)
+    wholes, left = read_part_model(name, root, part_of)
+    read = {each.path for each in own}
+    return (
+        [*own, *(each for each in wholes if each.path not in read)],
+        [*unread, *(path for path in left if path not in unread)],
+    )
+
+
 def _term_links(
     name: str, store: Store, directory: Path, open_git: OpenGit, record: Path
 ) -> TermLinks:
@@ -123,7 +139,9 @@ def _term_links(
             if id(line) not in seen_lines:
                 seen_lines.add(id(line))
                 knowledge.append(ReachedLine(line, via))
-    model, unread = read_model(name, tree_root(record, open_git))
+    model, unread = _model(
+        name, {each: one.part_of for each, one in held.items()}, tree_root(record, open_git)
+    )
     return TermLinks(
         term.name,
         term.meaning,

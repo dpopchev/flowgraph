@@ -68,7 +68,7 @@ def test_the_text_lists_each_type_with_its_bases_and_its_fields(project: Path) -
 
 def test_the_json_lists_each_type_with_its_bases_and_its_fields(project: Path) -> None:
     about = fgraph(["about", "order", "--format", "json"], project)
-    assert (about.status, model_of(about)) == (0, [{"path": MODULE, "types": TYPES}])
+    assert (about.status, model_of(about)) == (0, [{"path": MODULE, "via": None, "types": TYPES}])
 
 
 def test_the_tool_about_answers_the_json_of_the_command(project: Path) -> None:

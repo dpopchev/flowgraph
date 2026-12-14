@@ -46,13 +46,15 @@ commit = "f5607a1e79cbeca6741a32e89d3bf186fd3efc37"
 
 [[tasks]]
 id = "T-1763"
-state = "started"
+state = "completed"
 title = "Add the side of each term to the JSON list of fgraph terms"
 description = "Changes src/flowgraph/across/term_document.py (terms_json adds \"side\", the value of term_of of src/flowgraph/term/process.py for the name), src/flowgraph/mcp/terms.py (the description of the tool terms reads \"each with its name, means, is_a, part_of and side\", those words exactly, so the listed tools measure 19584), tests/functional/test_terms_side.py (the two xfail marks removed in this same commit), tests/across/test_terms_document.py (the exact entry of test_a_term_is_listed_with_its_name_meaning_is_a_and_part_of gains \"side\": \"project\") and tests/functional/test_terms_json.py (each entry of LISTED gains its side). Nothing is stored on a term. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name, the ceiling of the listed tools included, is a block waiting on coordinator, with its id. Lines at most 100 characters.\nOut of bounds: src/flowgraph/term/process.py, src/flowgraph/across/term_item.py, tests/mcp/tools/test_listed_size.py, src/flowgraph/cli.py, the docs."
 check = "uv run pytest -q --runxfail tests/functional/test_terms_side.py"
 expected_output = "Each entry of fgraph terms --format json, and of the answer of the tool terms, holds \"side\": \"project\" or \"side\": \"process\", read from the name as fgraph terms groups it today; the description of the tool terms names side among the keys; the text of fgraph terms is unchanged; tests/functional/test_terms_side.py holds no xfail mark and passes."
 created = 2026-12-14 21:09:05+00:00
 started = 2026-12-14 21:10:45+00:00
+completed = 2026-12-14 21:14:18+00:00
+commit = "f29af264759a32e78e752bae9a7be2bbce09bd0f"
 
 [[tasks]]
 id = "T-1764"

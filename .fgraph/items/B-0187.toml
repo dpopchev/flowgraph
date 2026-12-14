@@ -20,3 +20,8 @@ kind = "finding"
 text = "Also stating the old form, from the note of the session of ~/.claude of 2026-12-14 (its S-0069) and the schema of the tool: the tool add_task of fgraph mcp describes its title as \"what is true once done\", the words every add tool uses, while S-0301#3 makes the title of a Task an action verb and its work object. Not in the steps of B-0187, which run the command line alone: its drafter says whether the tool description joins this Bug (the ceiling of tests/mcp/tools/test_listed_size.py then moves by the size measured, B-0154#2) or is filed on its own."
 noted = 2026-12-14 17:28:00+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "B-0187 may start: the rule it waited on landed in the instructions of the developer, S-0069 of ~/.claude on its main at 7d695053, by an inbox note of that session of 2026-12-14. The Task row of rules/planning.md there now reads: TITLE `<action verb> <work object>`, no arrow and no target state, EXPECTED OUTPUT, where the result is written once; the help and the docs of fgraph are to state a Task title the same way. Constraint of the note: the tools of a Feature and of a work item keep \"what is true once done\" as the meaning of their title, and add_task alone changes (B-0187#1, S-0301#4). The same form holds there in agents/drafter.md, the intake skill and the promote-helper skill."
+noted = 2026-12-14 18:30:00+00:00

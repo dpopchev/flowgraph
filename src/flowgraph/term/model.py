@@ -20,6 +20,7 @@ from flowgraph.criterion import EmptyPartError, said
 from flowgraph.held import HeldTime, NoOffsetError, write_checked
 from flowgraph.held.file_refusal import file_refusal
 from flowgraph.record.parse_memo import Parse
+from flowgraph.term.process import TermOf
 
 # The directory of every term inside a record, one file per term, named by its name.
 TERMS = "terms"
@@ -61,6 +62,7 @@ class Term:
     """A term of the project: its name, what it means, the time it was added and its relations.
 
     `is_a` names the terms it is a kind of and `part_of` those it is part of, each once, in order.
+    `side` is the side its file says; term_of gives the side it is read on.
     """
 
     name: str
@@ -68,6 +70,7 @@ class Term:
     added: datetime
     is_a: tuple[str, ...] = ()
     part_of: tuple[str, ...] = ()
+    side: TermOf = TermOf.PROJECT
 
 
 def make_term(name: str, meaning: str, added: datetime) -> Term:
@@ -134,6 +137,7 @@ class _TermFile(BaseModel):
     added: HeldTime
     is_a: list[str] = []
     part_of: list[str] = []
+    side: TermOf = TermOf.PROJECT
 
 
 def term_file(record: Path, name: str) -> Path:
@@ -150,7 +154,7 @@ def _read_file(path: Path, parse: Parse) -> Term:
     try:
         held = _TermFile.model_validate(parse(path.read_text(encoding="utf-8")))
         made = make_term(held.name, held.meaning, held.added)
-        return replace(made, is_a=tuple(held.is_a), part_of=tuple(held.part_of))
+        return replace(made, is_a=tuple(held.is_a), part_of=tuple(held.part_of), side=held.side)
     except ValidationError as error:
         raise TermFileError(f"{path} holds no term: {file_refusal(error)}") from error
     except (
@@ -198,6 +202,8 @@ def write_term(record: Path, term: Term) -> None:
         primitives["is_a"] = list(term.is_a)
     if term.part_of:
         primitives["part_of"] = list(term.part_of)
+    if term.side is TermOf.PROCESS:
+        primitives["side"] = term.side.value
     write_checked(
         path,
         primitives,

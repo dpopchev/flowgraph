@@ -18,19 +18,25 @@ seen_on = "fgraph 0.57.0"
 
 [[tasks]]
 id = "T-1698"
-state = "backlog"
+state = "completed"
 title = "Write the criterion of B-0179 as a strict xfail test -> tests/functional/test_land_help_landing.py names the lines of a landing the help of land lacks"
 description = "Changes tests/functional/test_land_help_landing.py alone, a new file. The test runs the command as the criterion test of B-0178 does, joins the printed help on whitespace, and asserts exit 0 and these phrases: \"run: WHEN -> THEN\", \"not started: WHY\", \"pushed main to REMOTE\", \"tagged TAG at SHA\", \"installed: CMD passed\", and \"starts the next work item of the Feature\". It asserts those phrases alone and never the whole help, since B-0180 adds to the same help after it; \"landed ID at SHA\" is already printed since B-0178 and is no phrase of this test. Under the mark the test is collected and reported xfailed.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_land_help_landing.py"
 guard = true
 expected_output = "The functional test tests/functional/test_land_help_landing.py, one test marked pytest.mark.xfail(strict=True), that runs fgraph land --help with no record, asserts exit 0 and asserts each phrase of the amended expected of B-0179 in the help joined on whitespace."
 created = 2026-12-14 09:33:42+00:00
+started = 2026-12-14 09:45:51+00:00
+completed = 2026-12-14 09:46:26+00:00
+commit = "f4ea7e831eca072375e3ea214b49cdbdf8109be2"
 
 [[tasks]]
 id = "T-1699"
-state = "backlog"
+state = "completed"
 title = "Describe what a landing prints after its merge in the help of land -> its lines in order, each delivery line with its key"
 description = "Changes src/flowgraph/parser/land_command.py and tests/functional/test_land_help_landing.py. The description of the parser of land, written by B-0178, gains a paragraph, and the xfail mark leaves the test in the same commit. The text to keep or tighten while the phrases of the test stay: A landing prints \"landed ID at SHA\", then \"run: WHEN -> THEN\" for the criterion to run on main at that commit: one line per invariant, a case reading \"run: WHEN with INPUT -> OUTPUT\", the expected of a Bug, nothing for a Spike. Then it starts the next work item of the Feature the landed one is under, or prints \"not started: WHY\" when that one cannot start. Then it prints what the delivery did: \"pushed main to REMOTE\" under delivery.push, \"tagged TAG at SHA\" under delivery.tag, \"installed: CMD passed\" under delivery.install. Before writing, read each of those lines where the landing prints it and each key where it is read, and report in the hand-back a phrase the code does not make true, never building it: the help describes what fgraph does today and no behavior changes. The paragraph of B-0178 and its test stay as they are. If the module passes 250 lines, block the Task with that line. Run make check before the commit.\nOut of bounds: src/flowgraph/cli.py; src/flowgraph/parser/item_commands.py; every file under src/flowgraph/mcp; the help line of --approved, which is B-0180; the code of the landing; the docs, which do not quote the help of land."
 check = "uv run pytest -q --runxfail tests/functional/test_land_help_landing.py"
 expected_output = "fgraph land --help prints, in its description, the phrases of the criterion test, exit 0, and tests/functional/test_land_help_landing.py holds no xfail mark and passes."
 created = 2026-12-14 09:33:44+00:00
+started = 2026-12-14 09:46:33+00:00
+completed = 2026-12-14 09:50:18+00:00
+commit = "152ae6000900401eeac676ae5b9c85edb33a64ba"

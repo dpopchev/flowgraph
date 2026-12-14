@@ -16,6 +16,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-14 09:45:00+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0178 on 2026-12-14 on main after 6f8e15542 (fgraph 0.58.0), one run of the steps as written, fgraph land --help from an empty directory with no record. The help printed a paragraph above its arguments: \"With development.merge = pull-request and tracker.name set, no --approved is needed: under development.approver = developer the merge of the pull request in the tracker is the approval, under agent the landing approves and completes it. Under development.approver = developer the first run prints \"pushed BRANCH to REMOTE\", \"opened its pull request: URL\" and \"ID is not completed: it waits for the merge of its pull request -- run fgraph land ID again once it is merged\", and exits 0; the run once it is merged completes the work item, with \"landed ID at SHA\".\" Each phrase of the expected is in it, read by the coordinator in the copy the runner handed back. The runner did not capture the exit status; the coordinator ran the same command once more at 6c32c8beb and it printed exit=0. Not run: a landing through a pull request against a tracker; what the help says of it was read in the code by the drafter and the lane."
+on = 2026-12-14 09:46:17+00:00
+
 [criterion]
 observed = "Exit 0. The help lists --message, --approved, --decision, --answer, --about and --governs and says nothing of a landing under development.merge = pull-request with tracker.name set."
 expected = "Exit 0. The help also says that under development.merge = pull-request with tracker.name set no --approved is needed; that under development.approver = developer the first run prints \"pushed BRANCH to REMOTE\", \"opened its pull request: URL\" and \"ID is not completed: it waits for the merge of its pull request -- run fgraph land ID again once it is merged\", and exits 0; and that the run once the pull request is merged completes the work item, with \"landed ID at SHA\"."

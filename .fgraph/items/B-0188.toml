@@ -1,5 +1,5 @@
 id = "B-0188"
-state = "started"
+state = "completed"
 title = "Cut the commits of a last Task that the commit hook refuses after a passing make check with an untracked file in the tree from every one to none"
 description = "Filed as written from the inbox note of the session of ~/.claude of 2026-12-14, the answer to the note of flowgraph U-0125: both gaps are fixed there (its B-0179, check-unmark in the template; its B-0180, the digest hashes each untracked file, developer decision B-0180#2: one hash per untracked file, never git add -N). The hook every lane runs already computes the new digest and flowgraph's mk/aggregates.mk writes the old one. The line of the template to copy (skills/bootstrap-project/assets/mk/aggregates.mk line 18): { git diff HEAD; git status --porcelain; git ls-files -o --exclude-standard -z | xargs -0 -r git hash-object --; } | sha256sum | cut -d' ' -f1, written to the same path. Constraints: the marker keeps one form in both repositories; xargs -0 -r needs GNU xargs; S-0303, once landed, may drop the marker. Seen on ~/.claude at 5527d7cb, not run in flowgraph by the sender."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-14 17:00:16+00:00
 started = 2026-12-14 17:00:31+00:00
+completed = 2026-12-14 17:10:26+00:00
 agent = "haiku-b0188"
+commit = "58852a2b0"
 
 [criterion]
 observed = "with an untracked file u.txt in the tree, make check passes and the marker at git rev-parse --git-path check-passed holds the sha256 of git diff HEAD then git status --porcelain alone; the commit hook of ~/.claude (at 5527d7cb) also hashes the content of each untracked file, so the two differ and fgraph commit of the last Task is refused with \"[FAIL] the last Task of a work item is committed after make check passes on the tree\""

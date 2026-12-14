@@ -55,13 +55,15 @@ commit = "fc19ecb11b7a9b5639be259cae79dfb86dfa3535"
 
 [[tasks]]
 id = "T-1755"
-state = "started"
+state = "completed"
 title = "Write the model of a part into the domain model"
 description = "Changes docs/domain-model.md alone, near its lines 1003-1009. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"(via WHOLE)\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, where it says what the model of a term reads and leaves out, says that a term that is part of another is also read from the modules of its part-of ancestors, only the types named after it, each marked \"(via WHOLE)\"."
 created = 2026-12-14 20:37:02+00:00
 started = 2026-12-14 20:43:51+00:00
+completed = 2026-12-14 20:44:13+00:00
+commit = "47864d26dc3e549b8b814e37cc160f4a8a3d1f34"
 
 [[tasks]]
 id = "T-1756"

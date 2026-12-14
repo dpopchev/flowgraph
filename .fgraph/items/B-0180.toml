@@ -46,3 +46,12 @@ created = 2026-12-14 09:33:48+00:00
 started = 2026-12-14 09:55:01+00:00
 completed = 2026-12-14 09:59:27+00:00
 commit = "b382b089b4e3561262738a19e7999c65f672d3c9"
+
+[[knowledge]]
+kind = "deviation"
+text = "The commit of T-1701 (b382b089b) also shortened the module docstring of the test file T-1700 had written and completed (994d11615), a closed output: the gate refused that line as longer than 100 characters, and lane haiku-b0180 shortened it in T-1701, which names the same file to remove its xfail marks, and said so in its hand-back. Kept by the coordinator on 2026-12-14 without a new Task, the change being one line of the docstring of a file the later Task names, and no assertion changed. The ceiling of the compact tools array is 19550, measured by the lane on its worktree (19475 before), by B-0154#2."
+noted = 2026-12-14 10:02:55+00:00
+about = [
+    "landing",
+    "mcp-server",
+]

@@ -26,6 +26,15 @@ guard = true
 expected_output = "tests/functional/test_complete_guard_brief_words.py, run in process with the steps of B-0183, three tests each marked pytest.mark.xfail(strict=True): the add of the guard Task of a Spike whose output holds wi/ exits 0 and writes \"fgraph: warning: T-0001 is a guard Task of a Spike whose brief reads as paths: wi/; fgraph complete asks its commit to change one of them: write the brief without them\"; fgraph complete at the commit of the note exits 2 with the last line ending \"changes none of the files its brief names; its brief reads as paths: wi/\"; fgraph amend of its output with a deviation exits 0 with \"amended T-0001 of Q-0001\" and fgraph complete then exits 0. One unmarked test, holding today: the add of a guard Task of a Story that names a test file writes no such warning."
 created = 2026-12-14 19:49:39+00:00
 
+[[tasks]]
+id = "T-1743"
+state = "backlog"
+title = "Print the words fgraph complete reads as paths in its refusal"
+description = "Changes src/flowgraph/development/named_sha.py (the message of check_sha_names_task gains the words), tests/development/named_sha/test_named_sha.py (its test of the message expects the new line, and one new test of the words, written first), tests/functional/test_complete_names_sha.py (its expected line gains the words) and tests/functional/test_complete_guard_brief_words.py (the xfail mark of the one test removed in this same commit). No outcome changes: what is refused today is refused, what completes completes. Lines at most 100 characters.\nOut of bounds: every other file under src and docs, and every other test file."
+check = "uv run pytest -q --runxfail tests/functional/test_complete_guard_brief_words.py -k refused_naming"
+expected_output = "The refusal of fgraph complete at a commit that changes none of the files a brief names ends with \"; its brief reads as paths: \" and the words read as paths, sorted, joined by \", \"; the test selected by -k refused_naming in tests/functional/test_complete_guard_brief_words.py holds no xfail mark and passes."
+created = 2026-12-14 19:49:48+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The fix of B-0183 is not decided, for the developer when it is ordered: the refusal prints the words it read as paths; or a one-segment directory word such as wi/ is not read as a path; or a guard Task is exempt at a commit of the record alone; or fgraph add task warns. Also open: whether fgraph amend of a started Task takes its expected output with a deviation, as it takes its description. The answer of Q-0021 bears on it: under the option built-in check the Task of a Spike gets its check from fgraph and names no path."

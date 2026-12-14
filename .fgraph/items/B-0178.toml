@@ -11,6 +11,6 @@ created = 2026-12-14 09:07:06+00:00
 
 [criterion]
 observed = "Exit 0. The help lists --message, --approved, --decision, --answer, --about and --governs and says nothing of a landing under development.merge = pull-request with tracker.name set."
-expected = "Exit 0. The help also says that under development.merge = pull-request with tracker.name set the landing takes no --approved, the lines it prints while it waits (\"pushed BRANCH to REMOTE\", \"opened its pull request: URL\", \"ID is not completed: it waits for the merge of its pull request -- run fgraph land ID again once it is merged\"), its exit status while it waits, and that the rerun after the merge completes the item."
+expected = "Exit 0. The help also says that under development.merge = pull-request with tracker.name set no --approved is needed; that under development.approver = developer the first run prints \"pushed BRANCH to REMOTE\", \"opened its pull request: URL\" and \"ID is not completed: it waits for the merge of its pull request -- run fgraph land ID again once it is merged\", and exits 0; and that the run once the pull request is merged completes the work item, with \"landed ID at SHA\"."
 steps = "fgraph land --help"
 seen_on = "fgraph 0.57.0"

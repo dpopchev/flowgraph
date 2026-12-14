@@ -1,0 +1,21 @@
+id = "S-0297"
+state = "backlog"
+title = "A developer reads the types of the code that no term names from fgraph shortfall"
+description = "A developer who asks which parts of the code the vocabulary does not name reads today the packages named after no term (package-no-term) and nothing below a package. The types are read as the model of a term reads them (S-0294): the top-level classes of the Python modules under src. The kind joins the registry of kinds S-0230#3 rules, with its count in the heading. Not counted before the filing: on the record of flowgraph the kind may list every error class and helper type, so its drafter counts the list on main first and says the number; a list too long to read is a finding for the developer, who may narrow the kind before its lane starts. Left out: a type of another language, a function, a type alias."
+parent = "F-0053"
+realizes = 3
+about = [
+    "term",
+    "model",
+]
+complexity = "medium"
+created = 2026-12-14 07:57:38+00:00
+
+[criterion]
+given = "a repository whose code defines the types OrderLine and Helper and whose record holds the term order-line alone"
+when = "the developer runs fgraph shortfall"
+invariants = [
+    "a new kind lists Helper with the path of its module",
+    "OrderLine, whose name read as words joined by - is a term, is not listed",
+    "a module that is not valid Python is skipped, exit 0",
+]

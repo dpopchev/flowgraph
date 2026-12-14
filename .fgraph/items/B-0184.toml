@@ -18,31 +18,40 @@ seen_on = "fgraph 0.58.0"
 
 [[tasks]]
 id = "T-1776"
-state = "backlog"
+state = "completed"
 title = "Write the steps test of B-0184"
 description = "Changes tests/functional/test_shortfall_process_packages.py alone, a new file run in process through tests/functional/command.py, built as tests/functional/test_shortfall_parts.py is. Run it once with --runxfail before the commit and see the two marked tests fail on the listed package.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_shortfall_process_packages.py"
 guard = true
 expected_output = "tests/functional/test_shortfall_process_packages.py, run in process with the steps of B-0184: on a record with the term story, of the process, and the package src/app/story, fgraph shortfall exits 0, its last line \"package-no-term (0)\" and no line \"  story\", marked pytest.mark.xfail(strict=True); the same for a term of the developer's own put on the process with fgraph amend gadget --side process and the package src/app/gadget, marked the same; and one unmarked control that holds today: a term of the project named widget with the package src/app/widget is not listed."
 created = 2026-12-14 21:53:05+00:00
+started = 2026-12-14 21:53:53+00:00
+completed = 2026-12-14 21:54:26+00:00
+commit = "a897ad2d3d60a26b5c2e639b7512daa9b78836ea"
 
 [[tasks]]
 id = "T-1777"
-state = "backlog"
+state = "completed"
 title = "Match the packages of package-no-term to the terms of both sides"
 description = "Changes src/flowgraph/shortfall/document.py (the kind package-no-term is given the names of every term of the record, not those of the project alone; the two kinds S-0244#1 rules keep the terms of the project alone) and tests/functional/test_shortfall_process_packages.py (the xfail marks removed in this same commit). The draft of this Task was not sampled against the suite: run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id. Lines at most 100 characters; a module at most 250 lines.\nOut of bounds: src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/terms.py, src/flowgraph/term/process.py, src/flowgraph/term/model.py, the docs, and every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_shortfall_process_packages.py"
 expected_output = "fgraph shortfall lists under package-no-term no package named after a term of the record, of the project or of the process, one of the 22 names and a term put there alike, matched by the rule the kind uses today for a term of the project; term-nothing-is-about and term-no-module are unchanged; tests/functional/test_shortfall_process_packages.py holds no xfail mark and passes."
 created = 2026-12-14 21:53:06+00:00
+started = 2026-12-14 21:54:30+00:00
+completed = 2026-12-14 21:57:30+00:00
+commit = "e92e7ccaee7a854507bf10f86cea871e281dad44"
 
 [[tasks]]
 id = "T-1778"
-state = "backlog"
+state = "completed"
 title = "Write the terms of both sides into the reference of package-no-term"
 description = "Changes docs/reference.md alone, near its lines 62-63. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"named after no term of the project or of the process\" -- docs/reference.md"
 expected_output = "docs/reference.md, where it describes the kind package-no-term, says it lists each package \"named after no term of the project or of the process\"."
 created = 2026-12-14 21:53:06+00:00
+started = 2026-12-14 21:57:33+00:00
+completed = 2026-12-14 22:00:19+00:00
+commit = "c62a5fb1b86d0d518e8a13e7500e75a0d0196a79"
 
 [[knowledge]]
 kind = "finding"

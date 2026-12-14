@@ -44,7 +44,12 @@ from flowgraph.parser.amend import means_beside
 from flowgraph.parser.checks import check_command
 from flowgraph.parser.land import land_said
 from flowgraph.parser.start import start_named
-from flowgraph.parser.stated import amendment_given, decision_given, deviation_given
+from flowgraph.parser.stated import (
+    amend_description_checked,
+    amendment_given,
+    decision_given,
+    deviation_given,
+)
 from flowgraph.parser.views import view_said
 from flowgraph.record import Config, Now
 from flowgraph.status import status_output, tops_asked, tops_of
@@ -91,6 +96,7 @@ def _written(
         case "amend" if is_term_id(args.id):
             return amend_term_item(args.id, args.means, means_beside(args), store, args.name)
         case "amend":
+            amend_description_checked(args)
             amended = None if is_feature_id(args.id) else args.id
             parts = amendment_given(args, amended, store)
             return amend_named(args.id, parts, args.criterion, store, deviation_given(args, now))

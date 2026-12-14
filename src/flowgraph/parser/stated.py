@@ -25,8 +25,20 @@ from flowgraph.development.commit import OpenGit
 from flowgraph.knowledge import DEVIATION, KnowledgeLine, make_knowledge_line
 from flowgraph.parent import parent_asked, realizes_asked
 from flowgraph.record import Now
+from flowgraph.spike.description import check_spike_description
+from flowgraph.spike.model import is_spike_id
 from flowgraph.store.store import Store
 from flowgraph.work_item import Amendment, make_complexity
+
+
+def amend_description_checked(args: argparse.Namespace) -> None:
+    """Raise SpikeDescriptionError when amend gives a Spike a description lacking its lines.
+
+    Only a description the command line or the tool gives is checked, and only of a Spike: a
+    tracker pull calls amend_named without it, so a pulled description is never refused here.
+    """
+    if args.description is not None and is_spike_id(args.id):
+        check_spike_description(args.description)
 
 
 def criterion_added(args: argparse.Namespace) -> OpenCriterion:

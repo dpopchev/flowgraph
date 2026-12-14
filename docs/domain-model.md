@@ -688,8 +688,10 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
 - It is not a move: the type of the item stays, and so do its id, its created
   time, its Tasks and its place in the queue.
 - Each part goes through the constructor an `add` uses, so a blank title or a
-  blank part of the criterion is refused. The description is optional free
-  text: a blank one clears it.
+  blank part of the criterion is refused. The description of a work item is
+  optional free text: a blank one clears it; a Spike's description is refused unless
+  it holds both lines, `falsified by:` and `budget:`, at the add and at an amend.
+  The description of a Task is unchanged.
 - An amendment that names no part is refused.
 - Only a work item in Backlog is amended: a started or blocked one is amended
   with its deviation, a completed or removed one refused.

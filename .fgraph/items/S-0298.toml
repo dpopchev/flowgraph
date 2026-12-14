@@ -47,6 +47,15 @@ check = "uv run pytest -q --runxfail tests/functional/test_about_enum.py tests/a
 expected_output = "fgraph about of a term prints, under each Enum of its model, one line \"NAME = VALUE\" per member (the name alone for a value that is no literal) before the fields of the type, and its --format json holds the key members, a list of name and value, on every type, empty for none; the text of a term with no Enum is unchanged; tests/functional/test_about_enum.py holds no xfail mark and passes."
 created = 2026-12-14 10:50:41+00:00
 
+[[tasks]]
+id = "T-1709"
+state = "backlog"
+title = "Write the members of an Enum in the docs -> docs/reference.md, docs/domain-model.md and README.md say the model of a term lists them"
+description = "Changes docs/reference.md, docs/domain-model.md and README.md, in plain ASCII, wrapped as the lines around them. The drafter found the passages at docs/reference.md lines 293 to 307, docs/domain-model.md lines 1003 to 1008 (its list of what is left out at line 1007) and README.md lines 52 and 53; read them on the main of the worktree before editing. Say only what the code of the Tasks before does.\nOut of bounds: every file under src and tests."
+check = "git grep -q -F 'NAME = value' -- docs/reference.md"
+expected_output = "docs/reference.md says, after its paragraph on the model of a term, that an Enum lists its members, each as NAME = value, how a class is known as an Enum, and the key members of each type in the JSON; docs/domain-model.md says the same in its passage on the model and drops the members of an Enum from what it leaves out; README.md names the members of an Enum beside the bases and fields of a type."
+created = 2026-12-14 10:50:43+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "The members of an Enum are a key of their own on each type of the model of a term, members, a list of name and value, empty for a class that is no Enum; the text prints each as \"NAME = VALUE\" under its type, before its fields, and the name alone when the value is no literal. Why: a member's value is not a type, so as a field with the value for annotation it would read as a field typed by the value; and a member stays with its Enum. Its cost: every type of the JSON of S-0294 gains \"members\": [], and two tests that pin that JSON gain the key. The Given was amended to hold an Enum with no member, since its third invariant could not be seen under a Given with one Enum of two members. Not taken: members as fields, a list per module. Decided by the developer on 2026-12-14 (go), from the draft of haiku-s0298."

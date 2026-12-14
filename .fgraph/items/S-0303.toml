@@ -17,3 +17,9 @@ invariants = [
     "after the gate passes on the same tree, the same command commits the Task as today",
     "a Task that is not the last open Task of its work item commits as today, with no gate asked",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Two choices the inbox note of 2026-12-14 leaves open, for the developer when S-0303 is ordered. (1) How fgraph knows the gate passed on that tree: it runs the gate itself at the commit of the last Task; or it reads a marker the gate leaves (the ~/.claude hook keeps a sha256 of git diff HEAD and git status --porcelain at the path git rev-parse --git-path check-passed prints). (2) Whether fgraph land then skips its own run of the gate when the last commit was gated. Not decided by the sender."
+noted = 2026-12-14 11:32:34+00:00
+mark = "open"

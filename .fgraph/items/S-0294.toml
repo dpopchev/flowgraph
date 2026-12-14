@@ -36,13 +36,15 @@ commit = "0a9ee6326b264057e22c21cfdd2240963a3dbd52"
 
 [[tasks]]
 id = "T-1678"
-state = "started"
+state = "completed"
 title = "Add the reader of the types of a Python source -> types_of returns each top-level type with its bases and fields"
 description = "Changes src/flowgraph/about/model.py and tests/about/test_model.py, both new. types_of(source: str) -> list[ModelType] reads the source with ast and does no I/O. A type is a class defined at the top level of the module, in the order of the source. Its bases are the text of each positional base as ast.unparse gives it (Base, Generic[T]); a keyword argument of the class line (metaclass) is left out. A field is an annotated name of the class body (x: int, x: int = 0), its annotation the text of ast.unparse; a plain assignment, a method and a nested class are no fields. A source that is not valid Python raises SyntaxError, left to the caller. One test per behavior, each seen failing first: no class, one class with no base, bases, fields with and without a default, a plain assignment and a method left out, a nested class left out, the order of the source, SyntaxError.\nOut of bounds: the members of an Enum and a field set in a method are not listed, kept as the open Finding of S-0294; no other file."
 check = "uv run pytest -q tests/about/test_model.py"
 expected_output = "The module src/flowgraph/about/model.py with the frozen ModelField (name, annotation), the frozen ModelType (name, bases, fields) and the pure function types_of(source), and its tests in tests/about/test_model.py."
 created = 2026-12-14 07:20:05+00:00
 started = 2026-12-14 07:22:41+00:00
+completed = 2026-12-14 07:23:22+00:00
+commit = "20dbe8530caf9ac6dadd08f13bd1466092193388"
 
 [[tasks]]
 id = "T-1679"

@@ -1,0 +1,17 @@
+id = "U-0126"
+state = "backlog"
+title = "Keep fgraph commit of a Task of a blocked work item answering as it did before the gate of the last commit"
+description = "Found by lane sonnet-s0303 on 2026-12-14 in its hand-back: of the conditions under which check_commit_gate of src/flowgraph/development/commit_gate.py runs no gate, two have no test, the work item that is blocked and an id that is no Task of a work item; tests/development/test_commit_gate.py covers no gate set and the development off, and the functional test the rest. Left to its drafter, reported before its lane starts: what fgraph commit answers today for a Task of a blocked work item (not run by the lane), and whether the branch of an id that is no Task can be reached past the checks that run before it; a branch that cannot be reached is removed, not tested."
+about = [
+    "gate",
+    "task",
+    "blocked",
+]
+complexity = "low"
+created = 2026-12-14 19:49:31+00:00
+filed_during = "S-0303"
+
+[criterion]
+given = "a started work item marked blocked, with one open Task, its check green, and a gate named by development.gate"
+when = "the developer runs fgraph commit T-nnnn --message TEXT in its worktree"
+then = "no gate is run, and the command exits and prints as it did at 27916d0ea, before S-0303"

@@ -31,13 +31,15 @@ commit = "7920f716e063ecc4a7b4a21246ea0604021faa27"
 
 [[tasks]]
 id = "T-1753"
-state = "started"
+state = "completed"
 title = "Add the read of the types of a part from the modules of its wholes"
 description = "Changes src/flowgraph/about/modelled.py and tests/about/test_modelled.py. The match of a type to a term and the walk of the part-of ancestors are imported from src/flowgraph/shortfall/parts.py (matches, wholes_of), landed with S-0304, never written again. Cases, written first, each with part_of in its name: a part read from the module of its whole; a chain of two levels, nearest first; two wholes, each hit with its via; a whole whose module holds no type of that name left out; a module of the whole that is not valid Python among the unread. Nothing is stored on a term (F-0050#2). Nothing calls the new function until the next Task. Lines at most 100 characters.\nOut of bounds: every other file under src and docs, and every other test file."
 check = "uv run pytest -q tests/about/test_modelled.py -k part_of"
 expected_output = "src/flowgraph/about/modelled.py: a model file carries via, the name of the whole whose module held it, empty for the module of the term itself; a function reads, for a term and its part-of ancestors nearest first, the module of each ancestor as the model of a term is read today and keeps only the types named after the term, by matches of src/flowgraph/shortfall/parts.py, leaving out a module that holds none; a module that is not valid Python is listed among the unread as today. tests/about/test_modelled.py holds its cases, each named with part_of, passing."
 created = 2026-12-14 20:37:00+00:00
 started = 2026-12-14 20:38:14+00:00
+completed = 2026-12-14 20:39:15+00:00
+commit = "5bed59beff46d801911537c45bd8023c01638ef7"
 
 [[tasks]]
 id = "T-1754"

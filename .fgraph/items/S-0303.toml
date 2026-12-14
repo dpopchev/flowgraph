@@ -16,6 +16,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-14 19:47:53+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0303 on 2026-12-14 on main after 9a934ecaf, in a throwaway record with the development on and development.gate = \"sh RUNDIR/gate.sh\", a script that appends a line to gate.log and exits 0 only when pass.flag exists, else 3. Invariant 1: fgraph commit T-0001 --message \"feat: add a\", the one Task of S-0001, exit 2, the usage line then 'fgraph: error: T-0001 cannot commit: it is the last open Task of S-0001 and its gate development.gate = \"sh RUNDIR/gate.sh\" exited with status 3 -- nothing is committed'; gate.log 1 line; git log of the branch unchanged. Invariant 2: after touch pass.flag the same command exits 0, \"committed T-0001 of S-0001 at 036df4b18e1180da6d61f6266b4d1d8addf64ed0\"; gate.log 2 lines. Invariant 3: fgraph commit T-0002, the first of the two Tasks of S-0002, exit 0, \"committed T-0002 of S-0002 at 37deae47...\", gate.log still 2 lines; after T-0002 was completed and T-0003 started, fgraph commit T-0003 exit 0, \"committed T-0003 of S-0002 at 9c344184...\", gate.log 3 lines. One setup error of the runner before the commit of T-0002 (a file of the other Task in the tree, refused as not named by its brief, no gate run), corrected and the command run once more."
+on = 2026-12-14 19:52:32+00:00
+
 [criterion]
 given = "a started work item with one open Task, its check green, and a gate named by development.gate"
 when = "the developer runs fgraph commit T-nnnn --message TEXT in that worktree, or the tool commit of fgraph mcp"

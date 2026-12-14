@@ -47,6 +47,15 @@ check = "uv run pytest -q --runxfail tests/functional/test_shortfall_parts.py"
 expected_output = "fgraph shortfall lists under term-no-module no part-of term for which a module named after one of its part-of ancestors, nearest first to any depth, defines a type named after it; a part whose type no such module holds stays listed, its line unchanged; a term with no part-of relation is listed as today; tests/functional/test_shortfall_parts.py holds no xfail mark and passes."
 created = 2026-12-14 19:54:35+00:00
 
+[[tasks]]
+id = "T-1751"
+state = "backlog"
+title = "Write the part-of read of term-no-module into the reference"
+description = "Changes docs/reference.md alone, near its lines 59-64. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
+check = "git grep -q \"defines a type named after\" -- docs/reference.md"
+expected_output = "docs/reference.md, in its paragraph on the kind term-no-module of fgraph shortfall, says that a part-of term is not listed when a module named after one of its part-of ancestors, nearest first to any depth, \"defines a type named after\" it; how a type is matched to a term (lowercase, - and _ removed, one trailing s dropped); that a folder is read whole and a module that is not valid Python is skipped; and that the line of a part still listed does not say where it looked."
+created = 2026-12-14 19:54:38+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Left open by the inbox note of 2026-12-14, for the developer when S-0304 is ordered: whether a part-of term whose whole has a module, but whose type is not found in that module, is listed as term-no-module or as a finding of its own kind."

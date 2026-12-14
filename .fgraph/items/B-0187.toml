@@ -81,3 +81,14 @@ mark = "open"
 kind = "finding"
 text = "B-0187 may start: the rule it waited on landed in the instructions of the developer, S-0069 of ~/.claude on its main at 7d695053, by an inbox note of that session of 2026-12-14. The Task row of rules/planning.md there now reads: TITLE `<action verb> <work object>`, no arrow and no target state, EXPECTED OUTPUT, where the result is written once; the help and the docs of fgraph are to state a Task title the same way. Constraint of the note: the tools of a Feature and of a work item keep \"what is true once done\" as the meaning of their title, and add_task alone changes (B-0187#1, S-0301#4). The same form holds there in agents/drafter.md, the intake skill and the promote-helper skill."
 noted = 2026-12-14 18:30:00+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The description of the title of the tool add_task joins B-0187, settling B-0187#1: it becomes \"an action verb and its work object, with no arrow or target state\", 43 characters of the listed tools, the ceiling raised 19663 to 19706 in its own Task (B-0154#2); the title of every other add tool and of the tool amend keeps \"what is true once done\" (S-0301#4). From the draft of haiku-b0187 on 2026-12-15 (main at 4ff0efd4d), agreed by the coordinator: today fgraph add task --help reads \"TITLE  a verb, the artifact and its target state\" and \"--output TEXT  the expected output\"; the old form is stated in src/flowgraph/parser/add.py line 39, docs/domain-model.md lines 43, 58-72 and 114-116 and docs/reference.md lines 1185-1186, the line numbers of the description of B-0187 being stale; no doc holds a sample Task title with an arrow and no test pins any of these texts; the help of --title of fgraph amend is about every kind and is left. The Task title fgraph seed writes, \"Write NAME -> committed\", is outside the help and the docs and is filed as B-0189. The sample broke no test, 9990 passed, make check passed."
+noted = 2026-12-14 22:51:48+00:00
+about = [
+    "task",
+]
+supersedes = [
+    "B-0187#1",
+]

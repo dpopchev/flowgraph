@@ -1,5 +1,5 @@
 id = "U-0123"
-state = "backlog"
+state = "started"
 title = "Keep the answer of fgraph about of one id rendered by one function, not by about_item and about_said both"
 description = "Found by lane sonnet-s0294 on 2026-12-14 while working S-0294, read from its hand-back and not from the code by the coordinator: to keep the one git read of fgraph about of a file (B-0139#1), about_said reads the links once and renders the text or the JSON itself for the three kinds of links, repeating the body of about_item, which stays and is used by the tests. The drafter of this Upkeep checks that first on main and says so if it does not hold."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-14 07:44:35+00:00
+started = 2026-12-14 10:03:31+00:00
+agent = "haiku-u0123"
 depends_on = [
     "S-0294",
 ]

@@ -32,13 +32,15 @@ commit = "30405ce827fe0f4cab206a85e70cb0648b2b8d60"
 
 [[tasks]]
 id = "T-1705"
-state = "started"
+state = "completed"
 title = "Remember the answers of one open_git for one run -> a run asks git once for the work tree of a directory, its branch, its ignore, its branches and its worktrees"
 description = "Changes src/flowgraph/development/remembered_git.py (new), src/flowgraph/store_views.py, tests/development/commit/test_remembered_git.py (new) and tests/functional/test_locate_reads.py (the xfail mark removed). The memo lives one run, one call of the composition of the stores, and no git command changes. It keeps the work tree per directory, none included, and answers current_branch and ignores once per arguments; it answers every find_branches(pattern) of one work tree from a single listing of all its branches, filtered by the pattern, and every find_worktree(branch) from a single find_worktrees, so the asks no longer grow with the number of started items; adding a worktree forgets what was kept. The unit tests: one directory asked twice opens once; a read is answered once; two patterns are answered from one listing and match what the port answers for each; two branches are answered from one list of worktrees; adding a worktree forgets what was kept, so a branch read after it sees the new worktree; a directory with no work tree is kept as none; two directories are kept apart. A pattern the filter cannot answer as git would (a character class, a double star) is passed to the port as it is, never guessed. The paths of a landing and of a start were read by the lane and use the raw open_git, which the memo does not wrap, so no stale answer reaches a read. If the count of the guard with 3 started Stories on their own branches stays above 10 after this, block this Task waiting on coordinator with the count by ask, and do not shrink the test. Type the forget callback with a Callable, no type ignore. Run make check before the commit.\nOut of bounds: src/flowgraph/cli.py (248 lines, not grown); src/flowgraph/development/git.py and the adapters of git; src/flowgraph/development/worktrees.py; what any command prints."
 check = "uv run pytest -q --runxfail tests/functional/test_locate_reads.py tests/development/commit/test_remembered_git.py"
 expected_output = "The module src/flowgraph/development/remembered_git.py holds remembered(open_git), which returns the same work tree for one directory and answers current_branch, find_branches, find_worktree, find_worktrees and ignores once per arguments, and forgets them when a worktree is added; the composition of the stores wraps its open_git with it; tests/development/commit/test_remembered_git.py pins it; tests/functional/test_locate_reads.py holds no xfail mark and passes."
 created = 2026-12-14 10:13:30+00:00
 started = 2026-12-14 10:19:59+00:00
+completed = 2026-12-14 10:34:02+00:00
+commit = "88ab93df7d330452a4818fe9d54c72c546c330a7"
 
 [[knowledge]]
 kind = "finding"

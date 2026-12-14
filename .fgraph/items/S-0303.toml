@@ -47,13 +47,15 @@ commit = "33561a70e5e495802e248ac53b2d309b2878010f"
 
 [[tasks]]
 id = "T-1740"
-state = "started"
+state = "completed"
 title = "Write the gate of the last commit into the domain model"
 description = "Changes docs/domain-model.md alone, in its paragraph on the commit of a Task, near its lines 1223-1240. Plain ASCII, wrapped as the lines around it. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q \"it is the last open Task of\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, where it lists what fgraph commit refuses, says that the commit of the last open Task of a work item runs the gate of development.gate after the Task's check and is refused while it exits non-zero, with the words \"it is the last open Task of\", and that fgraph land keeps its own run."
 created = 2026-12-14 19:21:58+00:00
 started = 2026-12-14 19:34:33+00:00
+completed = 2026-12-14 19:35:14+00:00
+commit = "f5e96ca4a4c8c8816ea6d0c2ed590289e4c0feb7"
 
 [[tasks]]
 id = "T-1741"

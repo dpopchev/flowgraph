@@ -1,0 +1,22 @@
+id = "S-0308"
+state = "backlog"
+title = "A developer puts a term of their own on the side of the process"
+description = "Replaces S-0193#2 (the 22 names in the code are all that says the side): a project words its own process (a sprint, a review) and flowgraph itself holds words of its process that are none of the 22 (lane, runner, guard and the like), all listed under project today. How the side is kept is the draft's; S-0193#1 names the cost of a mark in the file. Left out: fgraph add term --side; setting the side of the words of flowgraph, the developer's per term. Its Tasks are drafted before its start, against the main S-0302 leaves."
+parent = "F-0054"
+realizes = 2
+about = [
+    "term",
+    "side",
+]
+complexity = "medium"
+created = 2026-12-14 11:34:31+00:00
+
+[criterion]
+given = "a record holding a term of the project whose name is none of the 22 of the process"
+when = "the developer runs fgraph amend TERM --side process"
+invariants = [
+    "fgraph terms lists the term under process, and fgraph amend TERM --side project puts it back under project",
+    "the term is still amended, renamed and removed, as the 22 names of the process are not",
+    "one of the 22 names of the process given --side project is refused with exit 2 and nothing is written",
+    "on a wi/ branch the command is refused, as every write of a term is",
+]

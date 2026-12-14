@@ -32,12 +32,13 @@ commit = "30405ce827fe0f4cab206a85e70cb0648b2b8d60"
 
 [[tasks]]
 id = "T-1705"
-state = "backlog"
+state = "started"
 title = "Remember the answers of one open_git for one run -> a run asks git once for the work tree of a directory, its branch, its ignore, its branches and its worktrees"
 description = "Changes src/flowgraph/development/remembered_git.py (new), src/flowgraph/store_views.py, tests/development/commit/test_remembered_git.py (new) and tests/functional/test_locate_reads.py (the xfail mark removed). The memo lives one run, one call of the composition of the stores, and no git command changes. The unit tests: one directory asked twice opens once; a read is answered once per arguments; adding a worktree forgets what was kept, so a branch read after it sees the new worktree; a directory with no work tree is kept as none; two directories are kept apart. Before writing, read the path of a landing (the merge, the removal of a worktree, the steps after it) and of fgraph start, and say in the hand-back whether a read after one of them could get a stale answer from the memo; if one could, forget the memo there too only if the file is named here, else block this Task waiting on coordinator with the line. If the count of the guard with 3 started Stories on their own branches stays above 10 after the memo, block this Task waiting on coordinator with the count by ask, and do not shrink the test. Type the forget callback with a Callable, no type ignore. Run make check before the commit.\nOut of bounds: src/flowgraph/cli.py (248 lines, not grown); src/flowgraph/development/git.py and the adapters of git; src/flowgraph/development/worktrees.py; what any command prints."
 check = "uv run pytest -q --runxfail tests/functional/test_locate_reads.py tests/development/commit/test_remembered_git.py"
 expected_output = "The module src/flowgraph/development/remembered_git.py holds remembered(open_git), which returns the same work tree for one directory and answers current_branch, find_branches, find_worktree, find_worktrees and ignores once per arguments, and forgets them when a worktree is added; the composition of the stores wraps its open_git with it; tests/development/commit/test_remembered_git.py pins it; tests/functional/test_locate_reads.py holds no xfail mark and passes."
 created = 2026-12-14 10:13:30+00:00
+started = 2026-12-14 10:19:59+00:00
 
 [[knowledge]]
 kind = "finding"

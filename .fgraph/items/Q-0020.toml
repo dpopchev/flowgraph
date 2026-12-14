@@ -10,3 +10,13 @@ created = 2026-12-14 06:54:24+00:00
 
 [criterion]
 hypothesis = "if a cycle across is-a and part-of between terms makes a read of the record wrong, then fgraph about TERM --through, fgraph graph or fgraph shortfall, on a record where m1 is-a m2 and m2 part-of m1, does not end, repeats a term or lists a line twice"
+
+[[tasks]]
+id = "T-1676"
+state = "backlog"
+title = "Probe the three reads on a mixed cycle -> a progress note on Q-0020 that opens with its proposed answer"
+description = "Read-only on every tracked file: the one write is the progress note, made in the worktree of Q-0020 with the tool note, kind progress. In the untracked scratch folder, make a record with fgraph seed, add three terms, relate the first is-a the second and the second part-of the first, leave the third unrelated, add one work item about each term and note one standing line about each. Run fgraph about of each term with --through, fgraph graph and fgraph shortfall once each, with a time limit so a read that does not end is seen, and read each output for a term or a line listed twice. The identity of a commit in the seeded record comes from the environment of the run, never from git config."
+check = "uv run fgraph show Q-0020 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'"
+guard = true
+expected_output = "A progress note on Q-0020 whose text starts with \"Proposed answer: yes\" or \"Proposed answer: no\", then the proposed decision, then each command run with its exit status and the lines that show a term or a line listed once or twice."
+created = 2026-12-14 06:54:38+00:00

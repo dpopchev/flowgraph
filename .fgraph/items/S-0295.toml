@@ -108,3 +108,8 @@ mark = "open"
 about = [
     "term",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "Deviations of lane sonnet-s0295 from the drafted descriptions, read by the coordinator at its hand-back of 2026-12-14 and kept as built: (T-1688) the output of the movement of a term takes the files of the term and the commits since a time as two injected callables and no work tree, since the status package importing the about or the development package would close a pair of subpackages; it is wired in a new function of src/flowgraph/cli.py by T-1690, which leaves that module at 248 of 250 lines. The refusal of a name that is no term is raised before any git read and reads \"--about 'X' is no term of the record\"; a term with no file makes no read of the commits. src/flowgraph/status/flow_report.py gained two public names, the words of a week and the check of what was asked. (T-1685) the work that can start in the functional test is the one Story of the Backlog: a Bug of the Backlog with no Task cannot start and is listed among the open Bugs alone. --last with --about is checked (below 1 refused) and not used. Seen by the lane on the record of flowgraph in its worktree, not re-run by the coordinator: fgraph flow --about term --weeks 4 printed completed 24, 3, 0, 0 and commits 153, 107, 87, 130, no open Bug and nothing that can start, and its three git commands for the term (one cat-file, one log of the commits of the items, one log since the time) among 275 git processes of the run. Also seen: an untracked uv lock file appeared in the root of the worktree after uv run and made fgraph commit refuse T-1685 until removed."
+noted = 2026-12-14 08:27:21+00:00

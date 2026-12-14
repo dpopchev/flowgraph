@@ -81,13 +81,15 @@ commit = "b87fe087214a6ccb5f165563a03130f4b1ac32eb"
 
 [[tasks]]
 id = "T-1747"
-state = "started"
+state = "completed"
 title = "Write the words of the refusal and the amend of an output into the reference"
 description = "Changes docs/reference.md alone, near its lines 626-628, its paragraph on the lines an add writes on stderr, and its paragraph on fgraph amend of a started Task. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q \"reads as paths: \" -- docs/reference.md"
 expected_output = "docs/reference.md shows the refusal line of fgraph complete with its ending \"; its brief reads as paths: WORDS\", names the warning fgraph add task writes for a guard Task of a Spike among the lines an add writes on stderr, and says under fgraph amend that the expected output of a started Task is amended with --deviation while its title and its check are amended in Backlog alone."
 created = 2026-12-14 19:50:06+00:00
 started = 2026-12-14 20:11:27+00:00
+completed = 2026-12-14 20:17:08+00:00
+commit = "cfa08b74ed62c8231dc90efc2c9dc536123fcb28"
 
 [[knowledge]]
 kind = "finding"

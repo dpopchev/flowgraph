@@ -58,16 +58,13 @@ commit = "02a9af8a3849439391c7d5a5295d1b8dcfe78794"
 
 [[tasks]]
 id = "T-1717"
-state = "blocked"
+state = "started"
 title = "Write the two lines of a Spike in the reference -> docs/reference.md names falsified by: and budget: and its examples carry them"
 description = "Changes docs/reference.md alone: the drafter found the section of the Spike near its line 3831 and the examples near its lines 3820 and 3863. Plain ASCII, wrapped as the lines around it.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"falsified by:\" -- docs/reference.md"
 expected_output = "docs/reference.md, in its section on the Spike, says that its description holds a line falsified by: and a line budget:, how each is recognised and that an add without one is refused; its examples of fgraph add spike carry a description with both lines."
 created = 2026-12-14 11:33:17+00:00
 started = 2026-12-14 12:03:48+00:00
-since = 2026-12-14 12:11:05+00:00
-reason = "the commit gate of the ~/.claude hook refuses the commit of the last Task: make check passed on this tree (exit 0, all checks passed, log of 2026-12-14) but leaves no check-passed marker at git rev-parse --git-path check-passed, so the hook finds no marker to match the tree digest. Make check writes no marker in this repository (git grep finds none; the open finding S-0303 says the marker is not yet read). The docs/reference.md change is uncommitted in WT; T-1714 to T-1716 are committed and completed."
-waiting_on = "coordinator"
 
 [[knowledge]]
 kind = "finding"

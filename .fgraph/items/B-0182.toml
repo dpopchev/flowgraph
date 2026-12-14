@@ -16,6 +16,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-14 16:08:03+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0182 on 2026-12-14 on main after f68f5065d. fgraph add term --help: exit 0, it prints \"A term is written on main alone. A call on the branch of a work item, wi/ID-slug, is refused: the term is added from the checkout of main.\" fgraph relate --help: exit 0, it prints \"A relation is written on main alone. A call on the branch of a work item, wi/ID-slug, is refused: the relation is added from the checkout of main.\" Both claims of the expected are said in each, one run each."
+on = 2026-12-14 16:08:38+00:00
+
 [criterion]
 observed = "Each exits 0. Neither help says where a term or a relation may be written."
 expected = "Each exits 0. Both helps say that a term and a relation are written on main alone, and that a call on the branch of a work item, wi/ID-slug, is refused."

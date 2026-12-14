@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from flowgraph.about.model import ModelField, ModelType
-from flowgraph.about.modelled import ModelFile, read_model
+from flowgraph.about.modelled import ModelFile, read_model, read_part_model
 
 pytestmark = pytest.mark.view
 
@@ -68,3 +68,53 @@ def test_a_file_that_is_not_valid_python_is_left_out_and_listed(tmp_path: Path) 
 
 def test_a_root_with_no_src_gives_nothing(tmp_path: Path) -> None:
     assert read_model("order", tmp_path) == ([], [])
+
+
+LINE = ModelType("OrderLine", (), ())
+TWO = "class Order:\n    pass\n\n\nclass OrderLine:\n    pass\n"
+PART_OF = {"order-line": ["order"], "order": ["shop"]}
+
+
+def test_part_of_a_part_is_read_from_the_module_of_its_whole(tmp_path: Path) -> None:
+    write(tmp_path, "src/order.py", TWO)
+    assert read_part_model("order-line", tmp_path, PART_OF) == (
+        [ModelFile("src/order.py", (LINE,), "order")],
+        [],
+    )
+
+
+def test_part_of_a_chain_of_two_levels_is_read_nearest_first(tmp_path: Path) -> None:
+    write(tmp_path, "src/shop.py", "class OrderLine:\n    pass\n")
+    write(tmp_path, "src/order.py", TWO)
+    found, _ = read_part_model("order-line", tmp_path, PART_OF)
+    assert [(made.path, made.via) for made in found] == [
+        ("src/order.py", "order"),
+        ("src/shop.py", "shop"),
+    ]
+
+
+def test_part_of_two_wholes_lists_a_hit_from_each_with_its_via(tmp_path: Path) -> None:
+    write(tmp_path, "src/order.py", TWO)
+    write(tmp_path, "src/basket.py", TWO)
+    found, _ = read_part_model("order-line", tmp_path, {"order-line": ["order", "basket"]})
+    assert [(made.path, made.via) for made in found] == [
+        ("src/order.py", "order"),
+        ("src/basket.py", "basket"),
+    ]
+
+
+def test_part_of_a_whole_whose_module_holds_no_such_type_is_left_out(tmp_path: Path) -> None:
+    write(tmp_path, "src/order.py", "class Order:\n    pass\n")
+    assert read_part_model("order-line", tmp_path, PART_OF) == ([], [])
+
+
+def test_part_of_a_whole_module_that_is_not_valid_python_is_among_the_unread(
+    tmp_path: Path,
+) -> None:
+    write(tmp_path, "src/order.py", "class (:\n")
+    assert read_part_model("order-line", tmp_path, PART_OF) == ([], ["src/order.py"])
+
+
+def test_part_of_nothing_reads_nothing(tmp_path: Path) -> None:
+    write(tmp_path, "src/order.py", TWO)
+    assert read_part_model("order-line", tmp_path, {}) == ([], [])

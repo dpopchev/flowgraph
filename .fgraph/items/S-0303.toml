@@ -97,3 +97,13 @@ about = [
 supersedes = [
     "S-0303#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The tool commit of fgraph mcp has not yet been seen running the gate at a last commit: S-0303 was verified from the command line and by its tests in process. On 2026-12-14 lane sonnet-b0183 committed T-1747, the last Task of B-0183, through the tool commit in about 13 seconds with only \"committed T-1747 of B-0183 at cfa08b74e...\" printed, where make check takes near 4 minutes; the commit hook of ~/.claude had asked a passing make check on that tree first. Read as the cause, not proven: the fgraph mcp server of that session (pid 1209040) started at 19:32:32, before S-0303 was merged at 21:47:47, and a running server keeps the code it loaded. Settled when a tool commit of a last Task, in a session whose server started after the landing, is seen to run the gate, with how long the call took and whether the client moved it to the background; a tool commit that still runs no gate then is a Bug of S-0303."
+noted = 2026-12-14 20:21:18+00:00
+mark = "open"
+about = [
+    "gate",
+    "mcp-server",
+]

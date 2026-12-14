@@ -33,3 +33,9 @@ about = [
 supersedes = [
     "B-0183#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Left open by B-0183#2, for the developer before the first Task of B-0183: under the fix decided, a started guard Task whose brief holds such a word is still refused at fgraph complete, now with a line naming the word, and the way out is still to remove the Task and add a copy; so the title of B-0183, the locked-out Tasks cut \"from every one to none\", holds only for a Task whose warning at the add was heeded. Two ways to close it: fgraph amend of a started Task takes its expected output with a deviation, as it takes its description (the question B-0183#1 left open), so a locked-out Task is amended and completed; or the title is reworded to what the fix gives. The coordinator did not name this when recommending the fix; the comparison of haiku-b0183 gives the cost of the amend."
+noted = 2026-12-14 19:41:07+00:00
+mark = "open"

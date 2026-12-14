@@ -18,6 +18,11 @@ progress = [
 ]
 filed_during = "S-0303"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-u0126 on 2026-12-15 on main after 2e8f3e32d, each once, in throwaway records with development.gate set to a script that adds a line to a log and exits 0. On a started Story marked blocked with fgraph block S-0001 in its worktree, its one Task open and its check green: fgraph commit T-0001 --message \"feat: write\" exits 2, stdout empty, last line of stderr \"fgraph: error: T-0001 is not started: fgraph commit commits the work of the Task started\", the gate log at 0 lines before and after, so no gate is run. That is the answer recorded from 27916d0ea in U-0126#1; the commit before S-0303 was not run again here. Control, the same record not blocked: the same commit exits 0, prints \"committed T-0001 of S-0001 at 1755b783e9fc16d9a1b5bc72cff1d7ed5ad80256\", and the gate log goes from 0 lines to 1."
+on = 2026-12-14 23:15:26+00:00
+
 [criterion]
 given = "a started work item marked blocked, with one open Task, its check green, and a gate named by development.gate"
 when = "the developer runs fgraph commit T-nnnn --message TEXT in its worktree"

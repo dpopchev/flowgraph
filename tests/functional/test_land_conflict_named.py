@@ -24,6 +24,7 @@ pytestmark = pytest.mark.functional
 UNCHECKED: Effects = {
     "run_check": lambda command, directory: 0,
     "run_red": lambda command, directory: 0,
+    "run_gate": lambda command, directory: 0,
 }
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)

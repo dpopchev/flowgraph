@@ -14,6 +14,7 @@ from flowgraph.command.start_branch import check_branch_free
 from flowgraph.development import RunGate, check_slug_branched
 from flowgraph.development.approval import check_approved
 from flowgraph.development.commit import OpenGit
+from flowgraph.development.commit_gate import check_commit_gate
 from flowgraph.development.commit_held import check_commit_held
 from flowgraph.development.driver import check_complexity
 from flowgraph.development.limits import check_agent_limit, check_started_limit
@@ -44,6 +45,7 @@ def check_command(
     cwd: Path,
     run_check: RunGate,
     run_red: RunGate,
+    run_gate: RunGate,
 ) -> None:
     """Raise the refusal of the command when one of the checks before its write fails.
 
@@ -60,6 +62,8 @@ def check_command(
     does, and is refused while it fails (B-0093). A remove of a started or a blocked work item is
     made on main alone.
     An amend of a Task that gives a check is refused with the development off (S-0144).
+    A commit of the last open Task of its work item then runs the gate and is refused while it
+    fails (S-0303).
     A land is held for the developer under development.approver = developer before any git step
     (S-0099), ahead of the other refusals of a landing.
     A start checks that no started work item names a source or test file its Tasks name (S-0168).
@@ -100,6 +104,7 @@ def check_command(
         check_task_in_worktree(args.id, store, record, open_git)
     if args.command == "commit":
         check_task_run(args.id, store, record, open_git, cwd, run_check, "commit")
+        check_commit_gate(args.id, store, record, open_git, config, cwd, run_gate)
     if args.command == "remove":
         check_remove_on_main(args.id, store, record, open_git)
     if args.command == "land":

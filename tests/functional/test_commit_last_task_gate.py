@@ -25,7 +25,6 @@ REFUSAL = (
     "fgraph: error: T-0001 cannot commit: it is the last open Task of S-0001 and its gate "
     'development.gate = "make check" exited with status 3 -- nothing is committed'
 )
-MARK = pytest.mark.xfail(strict=True, reason="S-0303: the commit of the last Task runs no gate")
 
 
 class Gate:
@@ -71,7 +70,6 @@ def work(worktree: Path, n: int) -> None:
     (worktree / f"work{n}.txt").write_text(f"work {n}\n", encoding="utf-8")
 
 
-@MARK
 def test_a_failing_gate_refuses_the_commit_of_the_last_task(tmp_path: Path) -> None:
     repo, worktree = planned(tmp_path, 1)
     gate = Gate(3)
@@ -86,7 +84,6 @@ def test_a_failing_gate_refuses_the_commit_of_the_last_task(tmp_path: Path) -> N
     )
 
 
-@MARK
 def test_the_same_command_commits_once_the_gate_passes(tmp_path: Path) -> None:
     repo, worktree = planned(tmp_path, 1)
     gate = Gate(1, 0)
@@ -97,7 +94,6 @@ def test_the_same_command_commits_once_the_gate_passes(tmp_path: Path) -> None:
     assert (statuses, gate.asked) == ((2, 0), [worktree, worktree])
 
 
-@MARK
 def test_a_task_that_is_not_the_last_open_one_asks_no_gate(tmp_path: Path) -> None:
     repo, worktree = planned(tmp_path, 2)
     gate = Gate()

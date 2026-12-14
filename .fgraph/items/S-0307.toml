@@ -18,6 +18,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-14 21:23:56+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0307 on 2026-12-14 on main after d860adf04, in a throwaway record with the term churn, of the project, and the term gate, of the process. fgraph terms --format json: exit 0, stderr empty, [{\"is_a\": [], \"means\": \"the churn\", \"name\": \"churn\", \"part_of\": [], \"side\": \"project\"}, {\"is_a\": [], \"means\": \"the gate\", \"name\": \"gate\", \"part_of\": [], \"side\": \"process\"}]. Control, fgraph terms: exit 0, \"project (1) / churn  the churn / process (1) / gate  the gate\", its text as before. The tool terms of fgraph mcp over stdio (initialize, then tools/call of terms with the directory of the record; server version 0.58.0): the same JSON as the command, churn on project and gate on process."
+on = 2026-12-14 21:24:50+00:00
+
 [criterion]
 given = "a record holding one term of the project and one term of the process"
 when = "the developer runs fgraph terms --format json"

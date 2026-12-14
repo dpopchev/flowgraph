@@ -177,6 +177,7 @@ def test_the_keys_of_a_term_are_its_head_and_what_is_about_it() -> None:
         "kinds",
         "knowledge",
         "meaning",
+        "model",
         "name",
         "part_of",
         "parts",

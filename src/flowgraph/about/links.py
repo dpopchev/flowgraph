@@ -6,6 +6,7 @@ Data alone: `about/view.py` and `about/file.py` read them, `about/text.py` words
 from dataclasses import dataclass, field
 from datetime import datetime
 
+from flowgraph.about.modelled import ModelFile
 from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.brief.model import TermLine
 from flowgraph.knowledge import KnowledgeRow
@@ -88,6 +89,8 @@ class TermLinks:
     items: list[Reached] = field(default_factory=list[Reached])
     knowledge: list[ReachedLine] = field(default_factory=list[ReachedLine])
     files: list[CarriedFile] = field(default_factory=list[CarriedFile])
+    model: list[ModelFile] = field(default_factory=list[ModelFile])
+    unread: list[str] = field(default_factory=list[str])
 
 
 @dataclass(frozen=True)

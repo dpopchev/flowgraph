@@ -1348,7 +1348,9 @@ a term of the process (S-0216).
   `project (N)` then `process (N)`, each term two columns in by name with its
   meaning, a group that holds none left out, or says in one line that the record
   holds none; `fgraph terms --format json` lists them as one JSON list by name, each
-  with name, means, is_a and part_of, [] for none, and `fgraph show NAME` prints the term with its meaning; a name
+  with name, means, is_a and part_of, [] for none; `fgraph terms --format mermaid` draws them as a
+  Mermaid flowchart (S-0296), and any format that is none of text, json and mermaid is refused,
+  naming the three. `fgraph show NAME` prints the term with its meaning; a name
   that is no term of the record is refused.
 - The terms of the process are the 22 names PROCESS of
   `src/flowgraph/term/process.py` holds, the ones the record of flowgraph words;

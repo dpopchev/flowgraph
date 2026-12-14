@@ -44,6 +44,15 @@ check = "uv run pytest -q --runxfail tests/functional/test_complete_guard_brief_
 expected_output = "fgraph add task of a guard Task whose parent is a Spike and whose title, output or description holds a word fgraph complete reads as a path exits 0, prints its added line and writes \"fgraph: warning: T-nnnn is a guard Task of a Spike whose brief reads as paths: WORDS; fgraph complete asks its commit to change one of them: write the brief without them\"; a guard Task of any other work item, and a Task that is no guard, get no such line; the test selected by -k spike_guard_warns in tests/functional/test_complete_guard_brief_words.py holds no xfail mark and passes."
 created = 2026-12-14 19:49:54+00:00
 
+[[tasks]]
+id = "T-1745"
+state = "backlog"
+title = "Take the expected output of a started Task with a deviation"
+description = "Changes src/flowgraph/task/amend.py (a started Task takes its expected output with the deviation; the refusal of a title or a check names the two parts left), tests/task/test_task_amend.py and tests/functional/test_amend_started_task.py (their case of an output given to a started Task becomes the case taken with a deviation and refused without one; the cases of the title and the check expect the new line) and tests/functional/test_complete_guard_brief_words.py (the last xfail mark removed in this same commit). A blocked Task is left as it is today. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id. Lines at most 100 characters.\nOut of bounds: every other file under src and docs, and every other test file."
+check = "uv run pytest -q --runxfail tests/functional/test_complete_guard_brief_words.py -k amended_then_completed"
+expected_output = "fgraph amend T-nnnn --output TEXT --deviation TEXT of a started Task exits 0 and prints \"amended T-nnnn of ID\", the output changed and the deviation kept as for a description; without --deviation it is refused as an amend of a started Task's description is; the title and the check of a started Task stay refused, with a line that names those two parts; the test selected by -k amended_then_completed in tests/functional/test_complete_guard_brief_words.py holds no xfail mark and passes."
+created = 2026-12-14 19:49:59+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The fix of B-0183 is not decided, for the developer when it is ordered: the refusal prints the words it read as paths; or a one-segment directory word such as wi/ is not read as a path; or a guard Task is exempt at a commit of the record alone; or fgraph add task warns. Also open: whether fgraph amend of a started Task takes its expected output with a deviation, as it takes its description. The answer of Q-0021 bears on it: under the option built-in check the Task of a Spike gets its check from fgraph and names no path."

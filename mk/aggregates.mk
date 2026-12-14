@@ -10,9 +10,20 @@ clean: $(CLEANS) ## Run every clean -- inputs, keys, settings, scratch, .venv/ u
 ### Quality
 # ------------------------------------------------------------------------------
 
+.PHONY: check-unmark
+check-unmark:
+	@if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then rm -f "$$(git rev-parse --git-path check-passed)"; fi
+	$(call log_info,check-passed marker cleared before the checks)
+
+# Each check runs after the marker is cleared, also under make -j.
+ifneq ($(strip $(CHECKS)),)
+$(CHECKS): | check-unmark
+endif
+
 .PHONY: check
-check: $(CHECKS) ## Run every check -- each layer
+check: check-unmark $(CHECKS) ## Run every check -- each layer
 	$(call log_done,all checks passed)
+	@if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then { git diff HEAD; git status --porcelain; } | sha256sum | cut -d' ' -f1 > "$$(git rev-parse --git-path check-passed)"; fi
 
 .PHONY: deliverables
 deliverables: $(DELIVERABLES) ## Build every deliverable -- every Task close runs it

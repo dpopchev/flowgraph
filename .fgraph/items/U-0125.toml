@@ -1,0 +1,56 @@
+id = "U-0125"
+state = "completed"
+title = "Keep the commit of the last Task of a work item going through the commit hook of ~/.claude, by make check leaving its check-passed marker"
+description = "Found by lane haiku-s0299 on 2026-12-14: the commit hook ~/.claude added on 2026-12-14 (its Bug B-0173, the inbox note filed as S-0303) refuses the commit of the last Task of a work item unless make check left a marker in the git dir; make check of flowgraph passed twice on that tree (9775 passed) and writes no marker, so T-1717 of S-0299 is blocked, and every later item would be. The marker, as that note describes it: a sha256 of git diff HEAD and git status --porcelain, kept at git rev-parse --git-path check-passed; its drafter reads the hook to match it exactly. Picked by the developer on 2026-12-14 (makefile) over a note asking ~/.claude to change the hook. S-0303 makes fgraph enforce the rule itself; once it lands, the marker may go."
+about = [
+    "gate",
+]
+complexity = "low"
+created = 2026-12-14 12:19:36+00:00
+started = 2026-12-14 12:28:55+00:00
+completed = 2026-12-14 12:40:42+00:00
+agent = "haiku-u0125"
+commit = "0895d3bb4"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-14 12:40:43+00:00 },
+]
+filed_during = "S-0299"
+
+[criterion]
+given = "the worktree of a started work item whose last open Task is edited, its check green"
+when = "the lane runs make check in that worktree, then the tool commit of fgraph for that Task"
+invariants = [
+    "after make check passes, the marker the commit hook of ~/.claude reads is at the path git rev-parse --git-path check-passed prints, for that tree, and the commit of the last Task goes through",
+    "after make check fails, no marker for that tree is left, and the commit of the last Task stays refused",
+    "a file changed after a passing make check makes the marker no longer match, and the commit stays refused until make check passes again",
+]
+
+[[tasks]]
+id = "T-1720"
+state = "completed"
+title = "Write the marker of a passing make check in mk/aggregates.mk -> a passing check leaves the digest the commit hook reads"
+description = "Changes mk/aggregates.mk (the line of the template of ~/.claude, skills/bootstrap-project/assets/mk/aggregates.mk line 12, copied as it is after the log line of the recipe of check) and tests/development/gate/test_check_marker.py (new, marked edge): in a throwaway git repository whose commits take their identity from GIT_AUTHOR_NAME, GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME and GIT_COMMITTER_EMAIL, it copies the Makefile, mk/logging.mk, mk/help.mk, mk/environment.mk and mk/aggregates.mk with one fake layer that adds a check, runs make check, and asserts the marker equals the digest computed by the same git commands; then changes a tracked file and asserts it no longer matches. The tests may run make and git, never fgraph as a process (U-0091#2). Write the test first and see the check fail on the missing marker before the line is added.\nOut of bounds: every other file under mk, the Makefile, src, pyproject.toml, the docs, and everything under ~/.claude."
+check = "uv run pytest -q tests/development/gate/test_check_marker.py"
+expected_output = "A passing make check leaves at git rev-parse --git-path check-passed the sha256 of the raw bytes of git diff HEAD then git status --porcelain, as lowercase hex and one newline, and a tracked file changed after it no longer matches; tests/development/gate/test_check_marker.py holds the two tests that show it, and passes."
+created = 2026-12-14 12:28:42+00:00
+started = 2026-12-14 12:29:22+00:00
+completed = 2026-12-14 12:31:01+00:00
+commit = "05f556ae27e66a6f074500528494eb516a6a1ddc"
+
+[[tasks]]
+id = "T-1721"
+state = "completed"
+title = "Clear the marker before the checks of make check -> a failing check leaves no marker"
+description = "Changes mk/aggregates.mk (a target check-unmark that removes the file git rev-parse --git-path check-passed prints inside a work tree and ends with the log helper, as the rules of the Makefile ask of every recipe; check takes it as its first prerequisite, and each check of CHECKS takes it as an order-only prerequisite, so it runs first under make -j too) and tests/development/gate/test_check_marker.py (a test that passes the check once, makes the fake layer fail with no change to the tree, runs make check again and asserts no marker is left; the fake layer fails on a file outside the repository, so the tree and its digest stay the same). Write the test first and see the check fail on the stale marker. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; it now leaves the marker the commit hook reads.\nOut of bounds: every other file under mk, the Makefile, src, pyproject.toml, the docs, and everything under ~/.claude."
+check = "uv run pytest -q tests/development/gate/test_check_marker.py"
+expected_output = "make check removes the marker before any of its checks runs, so a failing make check leaves none even when the tree is unchanged since a pass; tests/development/gate/test_check_marker.py holds a third test that shows it, and its three tests pass."
+created = 2026-12-14 12:28:44+00:00
+started = 2026-12-14 12:31:09+00:00
+completed = 2026-12-14 12:37:33+00:00
+commit = "51f19cd1523574522a6432a5139a0ed917c4645d"
+
+[[knowledge]]
+kind = "finding"
+text = "The marker of U-0125 is the one the commit hook of ~/.claude reads, from the draft of haiku-u0125 on main at f16e79f2d (read in ~/.claude, not changed): the gate is wired on mcp__fgraph__commit in the frontmatter of agents/lane.md (lines 20 and 23), not in settings.json, and run_commit_gate of skills/fgraph/hooks/scope.py (lines 495-537) compares the file at git rev-parse --git-path check-passed with the sha256 of the raw bytes of git diff HEAD then git status --porcelain; the template writes it at skills/bootstrap-project/assets/mk/aggregates.mk line 12, which flowgraph's mk/aggregates.mk never copied. In the draft clone the marker equalled the hook's digest, and make check passed with the sample (9768 passed). Left to ~/.claude, sent as a note: the template leaves a stale marker after a failing check (T-1721 clears it here), and the digest does not change when an untracked file is edited, so the third invariant of U-0125 holds for a tracked file alone."
+noted = 2026-12-14 12:28:46+00:00
+mark = "open"

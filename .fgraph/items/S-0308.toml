@@ -111,13 +111,15 @@ commit = "afdf59e251d10091d2b163d9d9a82205c7649668"
 
 [[tasks]]
 id = "T-1773"
-state = "started"
+state = "completed"
 title = "Write the side of the tool amend into the agents doc"
 description = "Changes docs/agents.md alone, near its line 64. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"or, with side, the side of a term\" -- docs/agents.md"
 expected_output = "docs/agents.md, in its line on the tool amend, says that it changes \"or, with side, the side of a term\", project or process."
 created = 2026-12-14 21:29:34+00:00
 started = 2026-12-14 21:39:38+00:00
+completed = 2026-12-14 21:39:51+00:00
+commit = "a7f6f4131b198ff04f7eb3b78199d27e05b57406"
 
 [[tasks]]
 id = "T-1774"

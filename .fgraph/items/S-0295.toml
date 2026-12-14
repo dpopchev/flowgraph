@@ -65,3 +65,12 @@ description = "Changes docs/reference.md alone. After the examples of fgraph flo
 check = "grep -q -F -- 'fgraph flow --about' docs/reference.md"
 expected_output = "docs/reference.md shows fgraph flow --about TERM after the examples of fgraph flow: a paragraph and an example of its text and of its JSON."
 created = 2026-12-14 08:06:05+00:00
+
+[[tasks]]
+id = "T-1690"
+state = "backlog"
+title = "Wire --about into fgraph flow and remove the xfail mark -> the criterion of S-0295 runs green"
+description = "Changes src/flowgraph/parser/flow.py, src/flowgraph/cli.py and tests/functional/test_flow_about.py. In src/flowgraph/parser/flow.py the command flow gains the option --about TERM with its help line. In src/flowgraph/cli.py (226 lines, at or below 250 after) the case of flow calls the output of the movement of a term when --about is given and the present output otherwise. In tests/functional/test_flow_about.py the xfail mark is removed in this same commit, since the wiring is what makes the marked tests pass and a strict mark left on would fail the suite; nothing the test asserts is weakened. A part of the test that does not pass is a defect of an earlier Task of S-0295, reported in the hand-back and never fixed by editing the assert. It is the last Task of S-0295: make check is run before its commit.\nOut of bounds: the module of the movement of a term and the docs; a fix to the output of an earlier Task is a new Task asked of the coordinator."
+check = "uv run pytest -q --runxfail tests/functional/test_flow_about.py && ! grep -q 'xfail' tests/functional/test_flow_about.py"
+expected_output = "fgraph flow takes --about TERM and prints the movement of the term, its help naming the option; with no --about it prints what it prints today; tests/functional/test_flow_about.py holds no xfail mark and passes."
+created = 2026-12-14 08:06:15+00:00

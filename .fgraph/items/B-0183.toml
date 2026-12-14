@@ -45,12 +45,13 @@ commit = "27a938ef2fc9f6ba4a704a076109bd93eab5a61d"
 
 [[tasks]]
 id = "T-1744"
-state = "backlog"
+state = "started"
 title = "Warn the add of a guard Task of a Spike whose brief reads as paths"
 description = "Changes src/flowgraph/parser/add_warnings.py (the new line, after the lines it writes today, the words read by the same reading fgraph complete uses, path_words of src/flowgraph/work_item/paths.py), tests/parser/test_add_warnings_spike_guard.py (new: the cases of the rule, written first) and tests/functional/test_complete_guard_brief_words.py (the xfail mark of the one test removed in this same commit). tests/functional/test_add_task_unguarded.py is not changed: its test that a guard naming only test files does not warn must still pass. If add_warnings cannot tell that the parent is a Spike without a file this Task does not name, block the Task waiting on coordinator, naming the file. Lines at most 100 characters.\nOut of bounds: every other file under src and docs, and every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_complete_guard_brief_words.py -k spike_guard_warns"
 expected_output = "fgraph add task of a guard Task whose parent is a Spike and whose title, output or description holds a word fgraph complete reads as a path exits 0, prints its added line and writes \"fgraph: warning: T-nnnn is a guard Task of a Spike whose brief reads as paths: WORDS; fgraph complete asks its commit to change one of them: write the brief without them\"; a guard Task of any other work item, and a Task that is no guard, get no such line; the test selected by -k spike_guard_warns in tests/functional/test_complete_guard_brief_words.py holds no xfail mark and passes."
 created = 2026-12-14 19:49:54+00:00
+started = 2026-12-14 19:55:18+00:00
 
 [[tasks]]
 id = "T-1745"

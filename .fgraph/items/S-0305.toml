@@ -68,3 +68,9 @@ about = [
     "term",
     "model",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "What the draft of sonnet-s0305 on 2026-12-14 chose for the points S-0305 leaves open, agreed by the coordinator and kept as built until the lack is felt. For a part, only the types named after it are listed from the module of a whole, never the types of the whole itself; fgraph about of the whole is unchanged. The text marks such a line \"(via WHOLE)\", as the lines of items and knowledge are marked, and every entry of model in the JSON holds via, null for the module of the term itself, so the two tests that pin that JSON gain \"via\": None. All part-of ancestors are walked, nearest first to any depth, is-a not followed; a part of two wholes lists a hit from each; a part with a module of its own lists that module first, with no via; a part whose type is in no module of its wholes prints no model, exit 0. The match and the walk are those of src/flowgraph/shortfall/parts.py, landed with S-0304 at 6eb4aa5cf, so the drafted Task of the match shrank to an import. The draft's sample broke those two tests alone (2 failed, 9855 passed). Not tried: a whole that is a folder, the tool about over a live server."
+noted = 2026-12-14 20:37:05+00:00
+mark = "open"

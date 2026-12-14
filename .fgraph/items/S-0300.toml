@@ -24,6 +24,15 @@ guard = true
 expected_output = "tests/functional/test_add_task_bare_name.py, one test marked pytest.mark.xfail(strict=True) that adds, in process on a record in tmp_path, a Story then a Task whose description is \"Changes tests/item/a.py, b.py\", and asserts exit 0, \"added T-0001 to S-0001\" on stdout, and \"b.py names no file\" and \"tests/item/b.py\" on stderr."
 created = 2026-12-14 16:16:30+00:00
 
+[[tasks]]
+id = "T-1725"
+state = "backlog"
+title = "Add the rule of the bare names of a brief -> src/flowgraph/parser/bare_name.py gives each bare name after a group the path it means"
+description = "Changes src/flowgraph/parser/bare_name.py (new) and tests/parser/test_bare_name.py (new). A bare name is a word with a known extension (py md toml json txt sh yml yaml ini cfg lock csv html ts js rs) and no slash that follows a path with a slash after a comma, \"and\" or \"or\"; the texts are cut at \"Out of bounds:\" and read as src/flowgraph/work_item/paths.py reads a brief; a name whose full path is written elsewhere in the texts, or that is a file at the root of the repository, is not bare. The path it means is the name in the folder of the group's first path. The cases: a comma, and, or, the full path named elsewhere, a name after Out of bounds, a root file, a dotted name that is no file, a repeated name. Nothing calls the module until the last Task of this item. Lines at most 100 characters.\nOut of bounds: every other file under src and docs, and every other test file."
+check = "uv run pytest -q tests/parser/test_bare_name.py"
+expected_output = "src/flowgraph/parser/bare_name.py with bare_names(texts, root), the pairs of each bare name and the path it means, and bare_warning, the line of each; tests/parser/test_bare_name.py with its cases, passing."
+created = 2026-12-14 16:16:33+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "How a bare file name in the description of a Task is told is not decided: the inbox note of 2026-12-14 that S-0300 is filed from offers a refusal at fgraph add task, exit 2, with \"b.py names no file: write every path from the repository root (tests/item/b.py)\", or the add made, exit 0, with a warning line that names b.py, and names a warning of fgraph brief beside them. The developer decides when the item is ordered; the Then of S-0300 holds under each. Not chosen by the coordinator."

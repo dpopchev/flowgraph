@@ -1,5 +1,5 @@
 id = "S-0295"
-state = "started"
+state = "completed"
 title = "A developer reads the movement of one term from fgraph flow"
 description = "A developer who asks how much a domain word moves reads today the counts of the whole record alone (fgraph flow) and the files and the open work of a term without a count (fgraph about TERM, with --through). The files of a term are those fgraph about of the term lists, as S-0233#6 reads them: the files the commits of the completed work items directly about it changed; a commit that changed one of them counts in the week of its date. An open Bug is one in the Backlog or in progress; the work that can start is read as fgraph status reads it. Both the text and --format json hold the counts. Left out: the terms below the one asked, a count per file, a threshold or a warning on a count."
 parent = "F-0053"
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-14 07:57:23+00:00
 started = 2026-12-14 08:06:31+00:00
+completed = 2026-12-14 08:26:40+00:00
 agent = "sonnet-s0295"
+commit = "9a270a435"
 
 [criterion]
 given = "a record with a term, completed work items about it whose commits changed files, an open Bug about it and a Story about it in the Backlog that can start"

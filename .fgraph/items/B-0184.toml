@@ -41,3 +41,13 @@ description = "Changes docs/reference.md alone, near its lines 62-63. Plain ASCI
 check = "git grep -q -F \"named after no term of the project or of the process\" -- docs/reference.md"
 expected_output = "docs/reference.md, where it describes the kind package-no-term, says it lists each package \"named after no term of the project or of the process\"."
 created = 2026-12-14 21:53:06+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The draft of B-0184 by haiku-b0184 on 2026-12-14 (main at 392515c98, fgraph 0.58.0) was not sampled: the plain clone for its sample edit was refused to the drafter by the permission classifier of the session, so no edit and no run of the suite stands behind its Tasks, and the tests its fix breaks are not known; the lane runs make check before the commit of the fix and blocks on a test the Task does not name. Observed by the drafter: the steps of B-0184 reproduce on main after S-0308, \"package-no-term (1)\" and \"  story\"; the control widget is not listed; on this record the kind lists 24 packages, the 11 the Bug names among them. Read in the code, not run: the kind is given the terms of the project alone (_project_terms of src/flowgraph/shortfall/document.py), so a term of the process never reaches the match of packages_no_term; with the names of every term it would list 13. Chosen, agreed by the coordinator: a package named after a term a developer put on the process (fgraph amend TERM --side process) is left out too, since S-0308#2 makes it a term of the process, where today a probe lists it (\"package-no-term (1)\", \"  gadget\"); the match is the rule the kind uses today for a term of the project. docs/domain-model.md does not describe the kind and is not changed."
+noted = 2026-12-14 21:53:07+00:00
+mark = "open"
+about = [
+    "term",
+    "side",
+]

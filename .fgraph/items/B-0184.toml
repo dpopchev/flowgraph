@@ -43,12 +43,13 @@ commit = "e92e7ccaee7a854507bf10f86cea871e281dad44"
 
 [[tasks]]
 id = "T-1778"
-state = "backlog"
+state = "started"
 title = "Write the terms of both sides into the reference of package-no-term"
 description = "Changes docs/reference.md alone, near its lines 62-63. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"named after no term of the project or of the process\" -- docs/reference.md"
 expected_output = "docs/reference.md, where it describes the kind package-no-term, says it lists each package \"named after no term of the project or of the process\"."
 created = 2026-12-14 21:53:06+00:00
+started = 2026-12-14 21:57:33+00:00
 
 [[knowledge]]
 kind = "finding"

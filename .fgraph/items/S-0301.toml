@@ -19,11 +19,11 @@ invariants = [
 [[tasks]]
 id = "T-1727"
 state = "backlog"
-title = "Write the criterion of S-0301 as a strict xfail test -> tests/functional/test_add_task_title_form.py pins the warning of a title not of the form"
-description = "Changes tests/functional/test_add_task_title_form.py alone, a new file in the style of tests/functional/test_add_task_unguarded.py, run in process through tests/functional/command.py. Run it once with --runxfail before the commit and see the two marked tests fail.\nOut of bounds: every file under src and docs, and every other test file."
-check = "uv run pytest -q tests/functional/test_add_task_title_form.py"
+title = "Write the criterion test of S-0301"
+description = "Changes tests/functional/test_add_task_title_verb.py alone, a new file in the style of tests/functional/test_add_task_unguarded.py, run in process through tests/functional/command.py. Run it once with --runxfail before the commit and see the marked test fail.\nOut of bounds: every file under src and docs, and every other test file."
+check = "uv run pytest -q tests/functional/test_add_task_title_verb.py"
 guard = true
-expected_output = "tests/functional/test_add_task_title_form.py with three tests run in process on a record with a Story: a title with no arrow is added, exit 0, with the line naming the form on stderr, and a title opening with Update is added with the line naming that verb, both marked pytest.mark.xfail(strict=True); a title of the form opening with another verb is added, exit 0, with neither line, unmarked."
+expected_output = "tests/functional/test_add_task_title_verb.py with two tests run in process on a record with a Story: a title opening with Update is added, exit 0, with a line on stderr naming that verb, marked pytest.mark.xfail(strict=True); a title opening with Updates is added, exit 0, with no such line, unmarked."
 created = 2026-12-14 16:52:46+00:00
 
 [[knowledge]]

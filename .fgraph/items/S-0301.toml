@@ -45,3 +45,15 @@ about = [
 supersedes = [
     "S-0301#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The title of a Task is an action verb and its work object, and its result -- an output or an artifact that can be seen -- is written once, in its expected output, which fgraph add task already requires: a title holds no arrow and no target state. fgraph add task warns, exit 0, only when a title opens with Handle, Update or Work on, one line on stderr naming the verb; fgraph amend --title stays silent. Why: the arrow is punctuation that an unquoted shell reads as a redirect and that a search must escape, and every title with an arrow said its result twice, once after the arrow and once in the expected output (T-1727 as first filed); three slots divided by spaces alone cannot be told apart by fgraph. A warning, not a refusal: the draft of haiku-s0301 at f90cb3f66 broke 1828 test ids in 276 files with a refusal. Not taken: three slots in the title with no divider; keeping the arrow with the slots renamed. The 722 titles of the record with an arrow stay as written. The rule itself is the Task row of the planning rules of ~/.claude, sent there as a note. Decided by the developer on 2026-12-14 (warn, then field)."
+noted = 2026-12-14 16:59:27+00:00
+mark = "standing"
+about = [
+    "task",
+]
+supersedes = [
+    "S-0301#2",
+]

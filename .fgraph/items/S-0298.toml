@@ -11,10 +11,10 @@ created = 2026-12-14 09:03:58+00:00
 filed_during = "S-0294"
 
 [criterion]
-given = "a repository whose record holds the term priority and whose code holds a Python module named after it that defines an Enum with two members and a class that is no Enum"
+given = "a repository whose record holds the term priority and whose code holds a Python module named after it that defines an Enum with two members, an Enum with no member and a class that is no Enum"
 when = "the developer runs fgraph about priority"
 invariants = [
-    "the Enum is listed in the model with each of its members by name and value, in the text and in --format json",
-    "the class that is no Enum lists its annotated fields as today and no member",
+    "the Enum is listed in the model with each of its members by name and value: in the text one line per member under its type, in --format json a key members on its type",
+    "the class that is no Enum lists its annotated fields as today and no member, its key members empty",
     "an Enum with no member is listed with none, exit 0",
 ]

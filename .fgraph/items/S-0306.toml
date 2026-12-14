@@ -1,5 +1,5 @@
 id = "S-0306"
-state = "started"
+state = "completed"
 title = "fgraph amend refuses a Spike's description without its falsified by: and budget: lines"
 description = "Found by the draft of haiku-s0299 on 2026-12-14: S-0299 asks the two lines at the add alone; fgraph amend --description writes any description today and a blank one clears it, so both lines can be dropped after the add. Filed as its own Story, as the drafter proposed, rather than widening S-0299."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-14 11:33:18+00:00
 started = 2026-12-14 20:51:09+00:00
+completed = 2026-12-14 21:00:04+00:00
 agent = "haiku-s0306"
+commit = "0cb0accba"
 depends_on = [
     "S-0299",
 ]

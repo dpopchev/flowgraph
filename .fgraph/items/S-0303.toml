@@ -22,13 +22,14 @@ invariants = [
 
 [[tasks]]
 id = "T-1738"
-state = "backlog"
+state = "started"
 title = "Write the criterion test of S-0303"
 description = "Changes tests/functional/test_commit_last_task_gate.py alone, a new file run in process through tests/functional/command.py and tests/functional/fake_git.py. Each test asserts how often the gate was asked, so each fails today. Run it once with --runxfail before the commit and see the three tests fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_commit_last_task_gate.py"
 guard = true
 expected_output = "tests/functional/test_commit_last_task_gate.py with three tests run in process, the gate a fake that records its calls and the Task's check green, all marked pytest.mark.xfail(strict=True): with the last open Task and a gate that exits 3, fgraph commit exits 2 with the last line 'fgraph: error: T-0001 cannot commit: it is the last open Task of S-0001 and its gate development.gate = \"make check\" exited with status 3 -- nothing is committed' and the head of the branch unchanged; with a gate that exits 1 then 0, the first commit exits 2 and the same command then exits 0, the gate run twice in the worktree; with two Tasks, the commit of the first exits 0 with the gate never asked, and the commit of the second, once the first is completed, asks it once."
 created = 2026-12-14 19:21:52+00:00
+started = 2026-12-14 19:22:45+00:00
 
 [[tasks]]
 id = "T-1739"

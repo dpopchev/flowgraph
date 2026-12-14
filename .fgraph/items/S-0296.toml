@@ -49,13 +49,15 @@ commit = "407fd2f499555b2d3660f0f5d226600e96a6dfeb"
 
 [[tasks]]
 id = "T-1693"
-state = "started"
+state = "completed"
 title = "Write the mermaid format of fgraph terms in the docs -> docs/reference.md and docs/domain-model.md name it"
 description = "Changes docs/reference.md and docs/domain-model.md. In docs/reference.md, where fgraph terms and its JSON are described: a paragraph on --format mermaid with the diagram of the three terms the functional test of S-0296 asserts, how a node id is written, the order of the lines, that the names given narrow the diagram and an edge to a term not drawn is left out, that a record with no term prints the first line alone, and that the text is checked by its lines, no renderer being run. In docs/domain-model.md, where the formats of fgraph terms are stated: the format mermaid beside text and json, and the refusal of any other naming the three. Plain ASCII, the lines wrapped as the lines around them.\nOut of bounds: the readme, which states no format of fgraph terms; every file under src and tests."
 check = "grep -q -F -- 'fgraph terms --format mermaid' docs/reference.md && grep -q -F -- 'fgraph terms --format mermaid' docs/domain-model.md"
 expected_output = "docs/reference.md shows fgraph terms --format mermaid with the diagram of three terms, and docs/domain-model.md names the format beside text and json where it states the formats of fgraph terms."
 created = 2026-12-14 08:33:28+00:00
 started = 2026-12-14 08:36:08+00:00
+completed = 2026-12-14 08:36:35+00:00
+commit = "f2653e74991b2da5c32b7b55a17068f3422372e2"
 
 [[tasks]]
 id = "T-1694"

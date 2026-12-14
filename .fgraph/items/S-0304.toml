@@ -48,13 +48,15 @@ commit = "42a2b99abed18912baf42e2304b23100bed96859"
 
 [[tasks]]
 id = "T-1750"
-state = "started"
+state = "completed"
 title = "Read the types of the module of a whole into the terms with no module"
 description = "Changes src/flowgraph/shortfall/modules.py (the modules read gain, for each module or folder that defines a class, the names of its top-level classes, a folder read whole, a file that is not valid Python skipped; terms_no_module takes the part-of relations and drops a term covered through src/flowgraph/shortfall/parts.py), src/flowgraph/shortfall/document.py (the part-of relations of the terms of the record passed in), tests/shortfall/test_modules.py (new cases, written first: a part of two wholes, a whole that is a folder, a module that is not valid Python, a part with a module of its own) and tests/functional/test_shortfall_parts.py (the xfail marks removed in this same commit). Keep no entry for a module or a folder with no class: tests/shortfall/test_modules.py::test_read_modules_reads_packages_and_names_and_skips_underscore_and_dot fails otherwise. Nothing is stored on a term (F-0050#2); no kind is added (S-0304#2). Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id. Lines at most 100 characters.\nOut of bounds: src/flowgraph/shortfall/parts.py, src/flowgraph/cli.py, every file under src/flowgraph/about and src/flowgraph/parser, the docs."
 check = "uv run pytest -q --runxfail tests/functional/test_shortfall_parts.py"
 expected_output = "fgraph shortfall lists under term-no-module no part-of term for which a module named after one of its part-of ancestors, nearest first to any depth, defines a type named after it; a part whose type no such module holds stays listed, its line unchanged; a term with no part-of relation is listed as today; tests/functional/test_shortfall_parts.py holds no xfail mark and passes."
 created = 2026-12-14 19:54:35+00:00
 started = 2026-12-14 20:23:15+00:00
+completed = 2026-12-14 20:28:47+00:00
+commit = "167ec697f9634a2b832113d168b4082438933b3b"
 
 [[tasks]]
 id = "T-1751"

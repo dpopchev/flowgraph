@@ -20,7 +20,7 @@ then = "no gate is run, and the command exits and prints as it did at 27916d0ea,
 
 [[tasks]]
 id = "T-1794"
-state = "started"
+state = "completed"
 title = "Add the functional test of fgraph commit on a blocked work item"
 description = "Changes tests/functional/test_commit_blocked_gate.py alone, a new file run in process through tests/functional/command.py and tests/functional/fake_git.py, its gate fake as the one of tests/functional/test_commit_last_task_gate.py, copied and not shared. A guard: it passes on its first run, since the behavior already holds. Before the commit, see it fail once by taking out by hand the return of check_commit_gate of src/flowgraph/development/commit_gate.py for a blocked work item, then put that line back, and commit the test file alone with the source as it was.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_commit_blocked_gate.py"
@@ -28,6 +28,8 @@ guard = true
 expected_output = "tests/functional/test_commit_blocked_gate.py, run in process with a gate that records its calls: on a started work item marked blocked with fgraph block on the item, its one Task open and its check green, fgraph commit of that Task asks no gate, and exits 2 with the last line \"fgraph: error: T-0001 is not started: fgraph commit commits the work of the Task started\", the answer it gave at 27916d0ea; two tests, one assert each, passing."
 created = 2026-12-14 23:03:07+00:00
 started = 2026-12-14 23:06:29+00:00
+completed = 2026-12-14 23:07:27+00:00
+commit = "2edca08f79a215257749b76af2fbc6e71092a691"
 
 [[tasks]]
 id = "T-1795"

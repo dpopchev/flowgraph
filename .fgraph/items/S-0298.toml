@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "S-0294"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0298 on 2026-12-14 on main after fcde7dd5b (fgraph 0.58.0), in a throwaway repository made by fgraph seed with the term priority added and src/priority.py written with Priority(Enum) of HIGH = \"high\" and LOW = \"low\", Empty(Enum) with no member and Ticket with level: Priority and title: str. fgraph -d .fgraph about priority: exit 0, stderr empty, \"model (3)\" then \"Priority(Enum)  src/priority.py\" with \"HIGH = 'high'\" and \"LOW = 'low'\" under it, \"Empty(Enum)  src/priority.py\" with no line under it, \"Ticket  src/priority.py\" with \"level: Priority\" and \"title: str\". With --format json: exit 0, stderr empty, members [{\"name\": \"HIGH\", \"value\": \"'high'\"}, {\"name\": \"LOW\", \"value\": \"'low'\"}] on Priority, [] on Empty and on Ticket, Ticket's fields level and title as before. Invariants 1, 2 and 3 held, one run each."
+on = 2026-12-14 11:10:49+00:00
+
 [criterion]
 given = "a repository whose record holds the term priority and whose code holds a Python module named after it that defines an Enum with two members, an Enum with no member and a class that is no Enum"
 when = "the developer runs fgraph about priority"

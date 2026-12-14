@@ -57,3 +57,12 @@ description = "Changes docs/reference.md alone, near its lines 862 and 1212. Pla
 check = "git grep -q -F \"a Spike holds one Task\" -- docs/reference.md"
 expected_output = "docs/reference.md, in its paragraph on adding a Task with --check and in its line on the tool add_task, says that \"a Spike holds one Task\": added with no --check it is a guard whose check fgraph builds, the built check shown, it needs jq on the machine, and a second Task is refused with its line."
 created = 2026-12-14 22:14:34+00:00
+
+[[tasks]]
+id = "T-1783"
+state = "backlog"
+title = "Write the one Task of a Spike into the domain model"
+description = "Changes docs/domain-model.md alone, near its lines 146 and 164. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
+check = "git grep -q -F \"Proposed answer: \" -- docs/domain-model.md"
+expected_output = "docs/domain-model.md, in its paragraphs on the check of a Task and on a guard, says that the one Task of a Spike is given its check by fgraph, the read of a progress entry that starts with \"Proposed answer: \", and is a guard, and that a Spike holds no second Task."
+created = 2026-12-14 22:14:35+00:00

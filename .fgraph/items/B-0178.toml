@@ -19,7 +19,7 @@ seen_on = "fgraph 0.57.0"
 
 [[tasks]]
 id = "T-1695"
-state = "started"
+state = "completed"
 title = "Write the criterion of B-0178 as a strict xfail test -> tests/functional/test_land_help_pull_request.py names the lines the help of land lacks"
 description = "Changes tests/functional/test_land_help_pull_request.py alone, a new file. The test runs the command as the other tests of the help of a command do (the helper the functional tests of the command help use), joins the printed help on whitespace, since argparse wraps it, and asserts exit 0 and these six phrases: \"no --approved is needed\", \"pushed BRANCH to REMOTE\", \"opened its pull request: URL\", \"ID is not completed: it waits for the merge of its pull request -- run fgraph land ID again once it is merged\", \"exits 0\", \"landed ID at SHA\". It asserts those phrases alone and never the whole help, since B-0179 and B-0180 add to the same help after it. Under the mark the test is collected and reported xfailed.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_land_help_pull_request.py"
@@ -27,6 +27,8 @@ guard = true
 expected_output = "The functional test tests/functional/test_land_help_pull_request.py, one test marked pytest.mark.xfail(strict=True), that runs fgraph land --help with no record, asserts exit 0 and asserts each phrase of the amended expected of B-0178 in the help joined on whitespace."
 created = 2026-12-14 09:33:05+00:00
 started = 2026-12-14 09:34:17+00:00
+completed = 2026-12-14 09:34:50+00:00
+commit = "fc74242fc8187ddbffefedb104527b74cb222b1a"
 
 [[tasks]]
 id = "T-1696"

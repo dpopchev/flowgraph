@@ -58,13 +58,15 @@ commit = "f29af264759a32e78e752bae9a7be2bbce09bd0f"
 
 [[tasks]]
 id = "T-1764"
-state = "started"
+state = "completed"
 title = "Write the side of a term into the reference"
 description = "Changes docs/reference.md alone, near its lines 21-22. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"is_a, part_of and side\" -- docs/reference.md"
 expected_output = "docs/reference.md, where it lists the keys of the JSON of fgraph terms, lists them as name, means, \"is_a, part_of and side\", and says that side is project or process, read from the name."
 created = 2026-12-14 21:09:06+00:00
 started = 2026-12-14 21:14:19+00:00
+completed = 2026-12-14 21:14:38+00:00
+commit = "17fc236fb9634332571a85dd4307391edb02a3ea"
 
 [[tasks]]
 id = "T-1765"

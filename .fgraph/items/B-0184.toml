@@ -18,7 +18,7 @@ seen_on = "fgraph 0.58.0"
 
 [[tasks]]
 id = "T-1776"
-state = "started"
+state = "completed"
 title = "Write the steps test of B-0184"
 description = "Changes tests/functional/test_shortfall_process_packages.py alone, a new file run in process through tests/functional/command.py, built as tests/functional/test_shortfall_parts.py is. Run it once with --runxfail before the commit and see the two marked tests fail on the listed package.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_shortfall_process_packages.py"
@@ -26,6 +26,8 @@ guard = true
 expected_output = "tests/functional/test_shortfall_process_packages.py, run in process with the steps of B-0184: on a record with the term story, of the process, and the package src/app/story, fgraph shortfall exits 0, its last line \"package-no-term (0)\" and no line \"  story\", marked pytest.mark.xfail(strict=True); the same for a term of the developer's own put on the process with fgraph amend gadget --side process and the package src/app/gadget, marked the same; and one unmarked control that holds today: a term of the project named widget with the package src/app/widget is not listed."
 created = 2026-12-14 21:53:05+00:00
 started = 2026-12-14 21:53:53+00:00
+completed = 2026-12-14 21:54:26+00:00
+commit = "a897ad2d3d60a26b5c2e639b7512daa9b78836ea"
 
 [[tasks]]
 id = "T-1777"

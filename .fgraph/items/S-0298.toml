@@ -60,12 +60,13 @@ commit = "08687782ba1903bb743157446d0773ff2deaedc4"
 
 [[tasks]]
 id = "T-1709"
-state = "backlog"
+state = "started"
 title = "Write the members of an Enum in the docs -> docs/reference.md, docs/domain-model.md and README.md say the model of a term lists them"
 description = "Changes docs/reference.md, docs/domain-model.md and README.md, in plain ASCII, wrapped as the lines around them. The drafter found the passages at docs/reference.md lines 293 to 307, docs/domain-model.md lines 1003 to 1008 (its list of what is left out at line 1007) and README.md lines 52 and 53; read them on the main of the worktree before editing. Say only what the code of the Tasks before does.\nOut of bounds: every file under src and tests."
 check = "git grep -q -F 'NAME = value' -- docs/reference.md"
 expected_output = "docs/reference.md says, after its paragraph on the model of a term, that an Enum lists its members, each as NAME = value, how a class is known as an Enum, and the key members of each type in the JSON; docs/domain-model.md says the same in its passage on the model and drops the members of an Enum from what it leaves out; README.md names the members of an Enum beside the bases and fields of a type."
 created = 2026-12-14 10:50:43+00:00
+started = 2026-12-14 11:01:53+00:00
 
 [[knowledge]]
 kind = "decision"

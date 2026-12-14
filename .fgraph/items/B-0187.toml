@@ -53,6 +53,15 @@ check = "uv run pytest -q --runxfail tests/functional/test_add_task_title_help.p
 expected_output = "fgraph add task --help exits 0, describes TITLE as \"an action verb and its work object, with no arrow or target state; its result is written in --output\" and --output as \"the expected output: the result of the Task, written once here\"; the help of every other kind is unchanged; tests/functional/test_add_task_title_help.py holds no xfail mark and passes."
 created = 2026-12-14 22:51:45+00:00
 
+[[tasks]]
+id = "T-1792"
+state = "backlog"
+title = "Write the rule of a Task title into the reference"
+description = "Changes docs/reference.md alone, near its lines 1185-1186. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. What it says of the title of a Story and the arrow of a check stay as they are. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
+check = "git grep -q -F \"an action verb and its work object, with no arrow or target state\" -- docs/reference.md"
+expected_output = "docs/reference.md, where it says what the title of a Task is, says that a Task title is \"an action verb and its work object, with no arrow or target state\", and that --output says what is there once the Task is completed, written once; the old form is gone from it."
+created = 2026-12-14 22:51:46+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Also stating the old form, from the note of the session of ~/.claude of 2026-12-14 (its S-0069) and the schema of the tool: the tool add_task of fgraph mcp describes its title as \"what is true once done\", the words every add tool uses, while S-0301#3 makes the title of a Task an action verb and its work object. Not in the steps of B-0187, which run the command line alone: its drafter says whether the tool description joins this Bug (the ceiling of tests/mcp/tools/test_listed_size.py then moves by the size measured, B-0154#2) or is filed on its own."

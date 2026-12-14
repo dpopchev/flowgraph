@@ -5,6 +5,7 @@ import argparse
 from pathlib import Path
 
 from flowgraph.development.named_sha import words_read_as_paths
+from flowgraph.development.spike_task import spike_task_asked
 from flowgraph.parser.bare_name import bare_names, bare_warning
 from flowgraph.parser.process_term import process_term_warning
 from flowgraph.parser.title_verb import title_verb_warning
@@ -20,20 +21,17 @@ def add_warnings(args: argparse.Namespace, config: Config, out: str, root: Path)
     """
     untagged = untagged_warning(args.kind, getattr(args, "about", None), out)
     texts = tuple(getattr(args, name, "") or "" for name in ("title", "output", "description"))
+    enabled = config.development.enabled
+    parent = getattr(args, "parent", None) or ""
+    built = spike_task_asked(parent, getattr(args, "check", None), enabled)
+    guard = getattr(args, "guard", False) or (args.kind == "task" and built)
     unguarded = unguarded_warning(
-        args.kind,
-        getattr(args, "guard", False),
-        texts,
-        config.development.enabled,
-        config.development.test_paths,
-        out,
+        args.kind, guard, texts, enabled, config.development.test_paths, out
     )
     bare = bare_warnings(args.kind, getattr(args, "description", "") or "", out, root)
     verb = title_verb_warning(args.kind, getattr(args, "title", "") or "", out)
     process = process_term_warning(args.kind, getattr(args, "name", "") or "", out)
-    spike = spike_guard_warning(
-        args.kind, getattr(args, "guard", False), texts, config.development.enabled, out
-    )
+    spike = spike_guard_warning(args.kind, guard, texts, enabled, out)
     return untagged + unguarded + bare + verb + process + spike
 
 

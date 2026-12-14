@@ -42,6 +42,7 @@ from flowgraph.development.overlap import FilesHeldError
 from flowgraph.development.parallel import ParallelError
 from flowgraph.development.release import ReleaseError
 from flowgraph.development.scope import NotOnMainError, OutOfScopeError
+from flowgraph.development.spike_task import SpikeTaskError
 from flowgraph.development.sync import SyncError
 from flowgraph.development.task_check import CheckError, TaskCheckError
 from flowgraph.development.version import VersionError
@@ -147,6 +148,7 @@ REFUSED = (
     SyncError,
     VersionError,
     CheckError,
+    SpikeTaskError,
     GuardError,
     TaskCheckError,
     FilesNotNamedError,

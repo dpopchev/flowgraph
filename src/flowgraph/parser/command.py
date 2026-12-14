@@ -33,6 +33,7 @@ from flowgraph.development.commit import OpenGit, Said, commit_written
 from flowgraph.development.commit_task import commit_task
 from flowgraph.development.release import release_trunk
 from flowgraph.development.remove_started import branch_removed
+from flowgraph.development.spike_task import spike_task_asked, task_check_given
 from flowgraph.development.sync import sync_branch
 from flowgraph.item.commands import Written, reorder_item, write_task
 from flowgraph.item.hand import hand_item
@@ -73,6 +74,7 @@ def _written(
     """
     match args.command:
         case "add" if args.kind == "task":
+            enabled = config.development.enabled
             return write_task(
                 args.parent,
                 args.title,
@@ -80,8 +82,8 @@ def _written(
                 args.description,
                 store,
                 now,
-                args.check,
-                args.guard,
+                task_check_given(args.parent, args.check, enabled),
+                args.guard or spike_task_asked(args.parent, args.check, enabled),
             )
         case "add" if args.kind == "term":
             return add_term_item(args.name, args.means, store, now)

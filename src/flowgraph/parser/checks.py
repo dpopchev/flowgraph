@@ -24,6 +24,7 @@ from flowgraph.development.on_main import check_complete_on_main, check_start_on
 from flowgraph.development.overlap import check_files_free
 from flowgraph.development.parallel import check_parallel
 from flowgraph.development.remove_started import check_remove_on_main
+from flowgraph.development.spike_task import check_one_task, task_check_given
 from flowgraph.development.task_check import check_task_amended, check_task_checked
 from flowgraph.development.task_lint import check_task_lint
 from flowgraph.development.task_red import check_task_red
@@ -101,7 +102,10 @@ def check_command(
         check_complexity(args.id, store.load_work_item, config)
         check_branch_free(args.id, args.slug, store, record, open_git, config)
     if args.command == "add" and args.kind == "task":
-        check_task_checked(args.check, config.development.enabled, record / CONFIG)
+        enabled = config.development.enabled
+        check_one_task(args.parent, enabled, store)
+        built = task_check_given(args.parent, args.check, enabled)
+        check_task_checked(built, enabled, record / CONFIG)
     if args.command == "amend" and is_task_id(args.id):
         check_task_amended(args.check, config.development.enabled, record / CONFIG)
     if args.command == "amend" and args.means is not None and not is_term_id(args.id):

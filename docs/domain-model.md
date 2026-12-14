@@ -145,7 +145,11 @@ refuses a place below 1.
 The `check` of a Task is the command that checks it, one text, optional. With
 the development on (`development.enabled`) it is needed: `fgraph add task`
 without `--check` is refused with exit 2 naming it. With the development off it
-is refused, naming `development.enabled`. A blank one is refused where the Task
+is refused, naming `development.enabled`. The one Task of a Spike is the
+exception (S-0311): with no `--check` fgraph gives it the check that reads a
+progress entry of that Spike that starts with "Proposed answer: ", built by
+`spike_task_check` of `src/flowgraph/development/spike_task.py`, and it is a
+guard; a Spike holds no second Task, one removed not counted. A blank one is refused where the Task
 is built. A check whose shell words hold a bare `->` is refused, exit 2, with its
 line, the shell reads a bare -> as a redirection into a file (B-0046, the decision
 of the developer of 2026-11-30: refused at the write of

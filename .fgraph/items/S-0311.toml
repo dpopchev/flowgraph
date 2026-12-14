@@ -24,50 +24,65 @@ invariants = [
 
 [[tasks]]
 id = "T-1779"
-state = "backlog"
+state = "completed"
 title = "Write the criterion test of S-0311"
 description = "Changes tests/functional/test_spike_task_built.py alone, a new file run in process through tests/functional/command.py and tests/functional/fake_git.py, built as tests/functional/test_complete_guard_brief_words.py is. The check it expects, word for word: fgraph show Q-0001 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'. Run it once with --runxfail before the commit and see the two marked tests fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_spike_task_built.py"
 guard = true
 expected_output = "tests/functional/test_spike_task_built.py, run in process on a record with the development on and a Spike in Backlog with no Task, two tests marked pytest.mark.xfail(strict=True): fgraph add task with a title, --parent Q-0001 and --output, with no --check, exits 0 with \"added T-0001 to Q-0001\", and fgraph show T-0001 --format json reads guard true and the check that reads the progress entries of Q-0001 for one that starts with \"Proposed answer: \"; a second fgraph add task on that Spike exits 2 with the last line \"fgraph: error: Q-0001 holds its one Task, T-0001: a Spike holds one Task\" and the Spike still holds one Task. One unmarked test that holds today: a Task of a Story added with no --check is refused with the line fgraph gives today."
 created = 2026-12-14 22:14:31+00:00
+started = 2026-12-14 22:15:06+00:00
+completed = 2026-12-14 22:15:36+00:00
+commit = "cea025554953479607bb27706e1ecf23b77bc662"
 
 [[tasks]]
 id = "T-1780"
-state = "backlog"
+state = "completed"
 title = "Raise the ceiling of the listed tools by the measured nineteen characters"
 description = "Changes tests/mcp/tools/test_listed_size.py alone, as the standing line B-0154#2 rules: the ceiling is raised by the measured size, 19644 to 19663, in a Task that changes only that file. The nineteen characters are those of \", not for a Spike's\" at the end of the description of the argument check of the tool add_task, measured by the draft of sonnet-s0311 on main at 45a21a26a.\nOut of bounds: every tool description, every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/mcp/tools/test_listed_size.py"
 guard = true
 expected_output = "CEILING of tests/mcp/tools/test_listed_size.py is 19663, with a comment line that says \"19663 with the check of a Spike's Task left to fgraph in the tool add_task, S-0311\"; the test passes."
 created = 2026-12-14 22:14:32+00:00
+started = 2026-12-14 22:15:39+00:00
+completed = 2026-12-14 22:15:54+00:00
+commit = "a9f6ba59967ccde4bd0b610a1b8743928b6a3e8c"
 
 [[tasks]]
 id = "T-1781"
-state = "backlog"
+state = "completed"
 title = "Add the one Task of a Spike to fgraph add task"
 description = "Changes src/flowgraph/development/spike_task.py (new: the check built from the id of a Spike, whether the add asks for it, and the refusal of a second Task, a removed Task not counted and a completed one counted), src/flowgraph/parser/checks.py (the add of a Task calls the refusal, then asks for a check only where none is built), src/flowgraph/parser/command.py (the add of a Task passes the built check and the guard), src/flowgraph/parser/add_warnings.py (the warnings of a guard read the built guard as given), src/flowgraph/parser/refusals.py (the new error among the refused, so it exits 2 with one line), src/flowgraph/parser/add.py (the help of --check says it is not needed for the Task of a Spike), src/flowgraph/mcp/adds.py (the description of the argument check of the tool add_task ends \", not for a Spike's\", those words exactly, so the listed tools measure at most 19663), tests/functional/test_spike_task_built.py (the two xfail marks removed in this same commit, and a case for a Task added again once the first was removed), tests/development/test_spike_task.py (new: the built check, the refusal with a removed and with a completed Task, the development off, a Story as parent) and tests/parser/test_add_warnings_spike_guard.py (a built guard whose brief holds a word read as a path still warns, B-0183#6). The built check starts with fgraph, not with uv run. The unit cases are written first and seen failing. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name, the ceiling of the listed tools included, is a block waiting on coordinator, with its id and the size measured. Lines at most 100 characters; a module at most 250 lines.\nOut of bounds: src/flowgraph/cli.py, src/flowgraph/item/commands.py, src/flowgraph/work_item/task_commands.py, tests/mcp/tools/test_listed_size.py, the docs."
 check = "uv run pytest -q --runxfail tests/functional/test_spike_task_built.py"
 expected_output = "With the development on, fgraph add task on a Spike with no --check adds the Task as a guard, with or without --guard, its check the read of the progress entries of that Spike for one that starts with \"Proposed answer: \", built from the id of the Spike; any add of a Task on a Spike that holds a Task not removed is refused, exit 2, nothing added, with \"Q-0001 holds its one Task, T-0001: a Spike holds one Task\"; a --check given on the first Task of a Spike is taken as today; a Task of a Story with no --check is refused as today; with the development off nothing changes. tests/functional/test_spike_task_built.py holds no xfail mark and passes."
 created = 2026-12-14 22:14:33+00:00
+started = 2026-12-14 22:15:55+00:00
+completed = 2026-12-14 22:21:47+00:00
+commit = "036742a5a87a48e1f0ce8b8974879f9345d8648c"
 
 [[tasks]]
 id = "T-1782"
-state = "backlog"
+state = "completed"
 title = "Write the one Task of a Spike into the reference"
 description = "Changes docs/reference.md alone, near its lines 862 and 1212. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"a Spike holds one Task\" -- docs/reference.md"
 expected_output = "docs/reference.md, in its paragraph on adding a Task with --check and in its line on the tool add_task, says that \"a Spike holds one Task\": added with no --check it is a guard whose check fgraph builds, the built check shown, it needs jq on the machine, and a second Task is refused with its line."
 created = 2026-12-14 22:14:34+00:00
+started = 2026-12-14 22:21:48+00:00
+completed = 2026-12-14 22:22:09+00:00
+commit = "2d758dfa3970460ff2384f41714f4ba373e50e29"
 
 [[tasks]]
 id = "T-1783"
-state = "backlog"
+state = "completed"
 title = "Write the one Task of a Spike into the domain model"
 description = "Changes docs/domain-model.md alone, near its lines 146 and 164. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"Proposed answer: \" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, in its paragraphs on the check of a Task and on a guard, says that the one Task of a Spike is given its check by fgraph, the read of a progress entry that starts with \"Proposed answer: \", and is a guard, and that a Spike holds no second Task."
 created = 2026-12-14 22:14:35+00:00
+started = 2026-12-14 22:22:10+00:00
+completed = 2026-12-14 22:24:54+00:00
+commit = "8853189081ff3fc5887fb4c63d9ccc12f601d87b"
 
 [[knowledge]]
 kind = "finding"

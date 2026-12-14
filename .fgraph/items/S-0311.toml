@@ -1,0 +1,21 @@
+id = "S-0311"
+state = "backlog"
+title = "fgraph add task makes the one Task of a Spike itself, its check the read of the Spike's proposed answer"
+description = "Filed from the decision of Q-0021 (built-in check), decided by the developer on 2026-12-14. The comparison of haiku-q0021 estimated the files from the code at 2050315ee: src/flowgraph/work_item/task_commands.py (add_task, lines 47-65), src/flowgraph/item/commands.py (write_task, lines 218-247), src/flowgraph/spike/model.py and src/flowgraph/parser/add.py (line 50), and their tests; the stored Task is unchanged, a guard with a command. Once it lands, the instructions of the developer cite this rule in place of stating it, by a note to the session of ~/.claude."
+about = [
+    "spike",
+    "task",
+    "guard",
+]
+complexity = "medium"
+created = 2026-12-14 11:45:23+00:00
+filed_during = "Q-0021"
+
+[criterion]
+given = "a record with the development on and a Spike in Backlog with no Task"
+when = "the developer runs fgraph add task TITLE --parent Q-nnnn --output TEXT, with no --check"
+invariants = [
+    "the Task is added, exit 0, as a guard whose check reads the progress entries of that Spike for one that starts with \"Proposed answer: \", built from the id of the Spike",
+    "a second fgraph add task on that Spike is refused, exit 2, with a line naming its one Task, and nothing is added",
+    "a Task of a Story added with no --check is refused as today",
+]

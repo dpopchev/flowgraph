@@ -59,13 +59,15 @@ commit = "f5e96ca4a4c8c8816ea6d0c2ed590289e4c0feb7"
 
 [[tasks]]
 id = "T-1741"
-state = "started"
+state = "completed"
 title = "Write the gate of the last commit into the reference"
 description = "Changes docs/reference.md alone, in its paragraph on fgraph commit, near its lines 608-640. Plain ASCII, wrapped as the lines around it. If the check already passes before the edit, block this Task waiting on coordinator. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q \"it is the last open Task of\" -- docs/reference.md"
 expected_output = "docs/reference.md, in its section on fgraph commit, says that the commit of the last open Task of a work item runs the gate of development.gate in the worktree after the Task's own check, shows the refusal line 'T-nnnn cannot commit: it is the last open Task of S-nnnn and its gate development.gate = \"COMMAND\" exited with status N -- nothing is committed', says when no gate is run (another Task open, no gate, the development off) and that fgraph land keeps its own run."
 created = 2026-12-14 19:22:00+00:00
 started = 2026-12-14 19:35:16+00:00
+completed = 2026-12-14 19:42:53+00:00
+commit = "dd1c05896c6af05d83b63dea8d638492cc57d6b9"
 
 [[knowledge]]
 kind = "finding"

@@ -14,3 +14,13 @@ observed = "Each exits 0. Neither help says where a term or a relation may be wr
 expected = "Each exits 0. Both helps say that a term and a relation are written on main alone, and that a call on a wi/ branch is refused."
 steps = "fgraph add term --help\nfgraph relate --help"
 seen_on = "fgraph 0.57.0"
+
+[[tasks]]
+id = "T-1722"
+state = "backlog"
+title = "Write the expected of B-0182 as strict xfail tests -> tests/functional/test_term_help.py pins where the helps of add term and relate say a term is written"
+description = "Changes tests/functional/test_term_help.py alone, a new file run in process through tests/functional/command.py. Run it once with --runxfail before the commit and see both fail.\nOut of bounds: every file under src and docs, and every other test file."
+check = "uv run pytest -q tests/functional/test_term_help.py"
+guard = true
+expected_output = "tests/functional/test_term_help.py, two tests marked pytest.mark.xfail(strict=True), one running fgraph add term --help and one fgraph relate --help in process with no record, each asserting exit 0 and a text that says it is written on main alone and that the branch of a work item refuses it."
+created = 2026-12-14 13:01:18+00:00

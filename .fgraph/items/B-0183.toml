@@ -1,0 +1,17 @@
+id = "B-0183"
+state = "backlog"
+title = "Cut the guard Tasks locked out of completing at a commit of the record alone by a slash word in their brief from every one to none"
+description = "Filed as written from the inbox note of the session of ~/.claude of 2026-12-14 (the work of its Spike Q-0017). Read in the source of 0.58.0 by its subagent, not run: complete scans the title, the expected output and the description of the Task; a word with a slash counts as a path whether or not a file of that name exists; the guard flag is not consulted; a one-segment directory word can match no changed file. Constraint: the rule that a commit must change a file its brief names stays for a Task that names a real file. Outputs wanted also: fgraph add task tells a guard Task whose brief holds a word complete would read as a path, while it can still be amended."
+about = [
+    "guard",
+    "task",
+    "spike",
+]
+complexity = "low"
+created = 2026-12-14 11:32:21+00:00
+
+[criterion]
+observed = "fgraph complete of a started guard Task whose expected output holds the word wi/, at a commit that changes the item file of its Spike alone, exits non-zero and prints \"T-nnnn cannot complete: the commit SHA changes none of the files its brief names\"; fgraph amend refuses the expected output of the started Task, so the only way out is to remove the Task and add a copy without the word"
+expected = "not decided by the sender, one of two: fgraph complete completes the Task at that commit; or it refuses with a line that names the word wi/ as the path it read (the open Finding of this Bug holds the choice)"
+steps = "fgraph init; fgraph config set development.enabled true; fgraph add spike with one guard Task whose expected output holds the word wi/; fgraph start the Spike, then fgraph start the Task in its worktree; fgraph note the Spike --progress \"Proposed answer: x\"; fgraph complete the Task --commit SHA of that note"
+seen_on = "0.58.0"

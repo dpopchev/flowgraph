@@ -155,7 +155,7 @@ def landing(number: int) -> list[Step]:
         ),
         Run(
             (
-                *("add", "task", f"Write {name} -> committed", "--parent", story),
+                *("add", "task", f"Write {name}", "--parent", story),
                 *("--output", name, "--check", f"test -f {name}"),
             )
         ),

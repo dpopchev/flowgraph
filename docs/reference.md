@@ -3818,7 +3818,9 @@ or no of the hypothesis. Its id counts on its own, `Q-0001`, Q for question:
 
 ```sh
 fgraph add spike "Settle whether one file per item can hold the record" \
-  --hypothesis "Can one file per item hold the record?"
+  --hypothesis "Can one file per item hold the record?" \
+  --description "falsified by: a read of the record takes over a second
+budget: one run of the timing"
 # added Q-0001
 
 fgraph complete Q-0001 --commit 677f9b0 \
@@ -3829,11 +3831,20 @@ fgraph show Q-0001
 # Q-0001  Settle whether one file per item can hold the record
 #   bucket       completed
 #   commit       677f9b0
+#   description  falsified by: a read of the record takes over a second
+#                budget: one run of the timing
 #   hypothesis   Can one file per item hold the record?
 #   decision     one file per work item, its Tasks inside
 #   answer       yes
 # ...
 ```
+
+The description of a Spike holds a line `falsified by:`, what would show the hypothesis
+wrong, and a line `budget:`, the time or the runs the test takes, each on its own line
+with some text after its colon. The word is read at the start of a line after optional
+spaces, case aside. An add of a Spike, in either form, whose description lacks either line
+or has none exits 2, names each missing line with how to write it, and adds nothing; the
+tool add_spike is refused the same way.
 
 A Spike takes Tasks and moves as a Story does, and `fgraph land` takes
 `--decision` and `--answer` as `fgraph complete` does. `--answer` is `yes` or
@@ -3861,12 +3872,16 @@ once per measure, 1 or more, each on one line:
 
 ```sh
 fgraph add spike "Choose the store of the record" \
-  --option "one file per item" --option "one database" --measure "the size of a diff"
+  --option "one file per item" --option "one database" --measure "the size of a diff" \
+  --description "falsified by: one database reads the record faster than one file
+budget: one timed read of each"
 # added Q-0002
 
 fgraph show Q-0002
 # Q-0002  Choose the store of the record
 #   bucket       backlog
+#   description  falsified by: one database reads the record faster than one file
+#                budget: one timed read of each
 #   option 1     one file per item
 #   option 2     one database
 #   measure 1    the size of a diff

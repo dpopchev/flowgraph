@@ -23,7 +23,7 @@ MODULE = "src/shop/order.py"
 BROKEN = "src/other/order.py"
 TEXT = f"  model (2)\n    Entity  {MODULE}\n    Order(Entity)  {MODULE}\n      total: int\n"
 TYPES = [
-    {"name": "Entity", "bases": [], "fields": []},
+    {"name": "Entity", "bases": [], "fields": [], "members": []},
     {
         "name": "Order",
         "bases": ["Entity"],
@@ -31,6 +31,7 @@ TYPES = [
             {"name": "total", "annotation": "int"},
             {"name": "lines", "annotation": "list[Line]"},
         ],
+        "members": [],
     },
 ]
 

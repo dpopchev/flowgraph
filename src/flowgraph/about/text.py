@@ -3,6 +3,7 @@
 from datetime import UTC, tzinfo
 
 from flowgraph.about.links import FileLinks, ItemLinks, TermLinks, Touching
+from flowgraph.about.model import ModelMember
 from flowgraph.across.knowledge_governed import governed_text
 from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.knowledge import KnowledgeRow, line_ref, line_text, superseded_text
@@ -53,15 +54,24 @@ def term_about_text(links: TermLinks, zone: tzinfo = UTC) -> str:
 
 
 def _modelled(links: TermLinks) -> str:
-    """The model of a term, `model (N)` for N types, each with its fields; empty for none."""
+    """The model of a term: `model (N)` for N types, each with its members and fields.
+
+    Empty for none.
+    """
     types = [(each.path, made) for each in links.model for made in each.types]
     if not types:
         return ""
     return f"  model ({len(types)})\n" + "".join(
         f"    {made.name}{f'({", ".join(made.bases)})' if made.bases else ''}  {path}\n"
+        + "".join(f"      {_member_text(one)}\n" for one in made.members)
         + "".join(f"      {one.name}: {one.annotation}\n" for one in made.fields)
         for path, made in types
     )
+
+
+def _member_text(member: ModelMember) -> str:
+    """A member as `NAME = VALUE`, the name alone when its value is no literal."""
+    return member.name if member.value is None else f"{member.name} = {member.value}"
 
 
 def _carried(links: TermLinks) -> str:

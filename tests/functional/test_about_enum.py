@@ -12,10 +12,7 @@ import pytest
 
 from tests.functional.command import Outcome, fgraph
 
-pytestmark = [
-    pytest.mark.functional,
-    pytest.mark.xfail(strict=True, reason="S-0298: the members of an Enum are not listed yet"),
-]
+pytestmark = pytest.mark.functional
 
 PRIORITY_TERM = ["add", "term", "priority", "--means", "a rank of a ticket"]
 MODULE = "src/shop/priority.py"

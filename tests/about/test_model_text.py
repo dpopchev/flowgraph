@@ -8,7 +8,7 @@ import pytest
 
 from flowgraph.about.document import about_json
 from flowgraph.about.links import TermLinks
-from flowgraph.about.model import ModelField, ModelType
+from flowgraph.about.model import ModelField, ModelMember, ModelType
 from flowgraph.about.modelled import ModelFile
 from flowgraph.about.text import term_about_text
 
@@ -74,6 +74,7 @@ def test_the_model_in_the_json_is_the_path_and_the_types_with_bases_and_fields()
                         {"name": "total", "annotation": "int"},
                         {"name": "lines", "annotation": "list"},
                     ],
+                    "members": [],
                 }
             ],
         }
@@ -82,3 +83,14 @@ def test_the_model_in_the_json_is_the_path_and_the_types_with_bases_and_fields()
 
 def test_no_model_is_an_empty_list_in_the_json() -> None:
     assert document(links())["model"] == []
+
+
+PRIORITY = ModelType(
+    "Priority", ("Enum",), (), (ModelMember("HIGH", "'high'"), ModelMember("LOW", None))
+)
+
+
+def test_a_member_prints_its_name_and_its_value_under_its_enum() -> None:
+    text = term_about_text(links(ModelFile("src/priority.py", (PRIORITY,))))
+    listed = "  model (1)\n    Priority(Enum)  src/priority.py\n      HIGH = 'high'\n      LOW\n"
+    assert text == listed

@@ -1,0 +1,18 @@
+id = "S-0301"
+state = "backlog"
+title = "A developer is told when the title of a Task is not a verb, an artifact and its target state"
+description = "Filed as written from an inbox note of the session of the instructions of the developer, of 2026-12-14 (align fgraph), its fifth output wanted: fgraph add task refuses a title not of the form <verb> <artifact> -> <target state>, and the verbs Handle, Update and Work on; today only the help names the form, and the rule is the Task row of the planning rules of the developer. Whether the title is refused at the add, exit 2, or added with a warning is not decided: the open Finding of this item, decided by the developer when it is ordered. Constraint of the note: a new refusal prints the line that fixes it. Not said by the note and left to its drafter, reported before its lane starts: the Tasks the record already holds, fgraph amend of a title, and the tool add_task of fgraph mcp."
+about = [
+    "task",
+]
+complexity = "low"
+created = 2026-12-14 09:07:49+00:00
+
+[criterion]
+given = "a record with a Story"
+when = "the developer runs fgraph add task with a title"
+invariants = [
+    "a title with no -> between an artifact and a target state is named as not of the form <verb> <artifact> -> <target state>, with the form to write",
+    "a title that opens with Handle, Update or Work on is named with the verb it opens with",
+    "a title of the form that opens with another verb is added with no such line, exit 0",
+]

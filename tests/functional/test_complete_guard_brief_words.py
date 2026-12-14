@@ -86,7 +86,6 @@ def test_the_add_of_a_spike_guard_warns_of_the_path_word(repo: FakeGit) -> None:
     assert (added.status, added.out, added.err) == (0, "added T-0001 to Q-0001\n", WARNING)
 
 
-@pytest.mark.xfail(strict=True, reason="B-0183: the refusal does not name the words read")
 def test_complete_at_a_record_commit_is_refused_naming_the_words(repo: FakeGit) -> None:
     worktree, sha = started(repo, f"{OUTPUT}, written in wi/")
     refused = complete(worktree, repo, sha)

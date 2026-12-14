@@ -26,7 +26,7 @@ WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 ON = "[development]\nenabled = true\n"
 LINE = (
     "fgraph: error: T-0001 cannot complete: the commit {sha} changes none of the files its brief"
-    " names"
+    " names; its brief reads as paths: src/named.py"
 )
 
 

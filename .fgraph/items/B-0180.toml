@@ -1,5 +1,5 @@
 id = "B-0180"
-state = "started"
+state = "completed"
 title = "Cut the helps of a landing that do not say its approval is given on the command line alone from two to none"
 description = "Filed as written from an inbox note of the session of the instructions of the developer, of 2026-12-14 (align fgraph), third of its five lines of what is broken today. The note says the refusal of the tool is told today only in the opening lines of the module of the closing tools of fgraph mcp, read on fgraph 0.57.0 and not run by this session; its steps also read the description of the tool land, which the steps here do not, a read of the tools array being no command of an empty repository that the note gives. The rule itself is F-0022#1 and B-0150#3: the tool land takes no approval on purpose. Constraint of the note: the helps describe what fgraph does today, and no behavior changes with them."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-14 09:07:09+00:00
 started = 2026-12-14 09:53:47+00:00
+completed = 2026-12-14 10:02:50+00:00
 agent = "haiku-b0180"
+commit = "879fc59d3"
 
 [criterion]
 observed = "Exit 0. The help of the command says \"--approved the developer approved the landing\" and nothing of where the approval can be given; the description of the tool land of fgraph mcp does not say that it takes no approval."

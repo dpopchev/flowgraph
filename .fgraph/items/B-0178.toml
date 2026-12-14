@@ -24,3 +24,12 @@ check = "uv run pytest -q tests/functional/test_land_help_pull_request.py"
 guard = true
 expected_output = "The functional test tests/functional/test_land_help_pull_request.py, one test marked pytest.mark.xfail(strict=True), that runs fgraph land --help with no record, asserts exit 0 and asserts each phrase of the amended expected of B-0178 in the help joined on whitespace."
 created = 2026-12-14 09:33:05+00:00
+
+[[tasks]]
+id = "T-1696"
+state = "backlog"
+title = "Move the parser of land -> its own module, the parser of the item commands under 240 lines"
+description = "Changes src/flowgraph/parser/land_command.py (new), src/flowgraph/parser/decision_options.py (new) and src/flowgraph/parser/item_commands.py. Why: the parser of the item commands stands at 249 of the 250 lines a module may hold, so no line of help can be added to it. The block that builds the parser of land leaves it for land_command(commands) in the new module, and the private helper of the decision options leaves it as add_decision in the second new module, imported by both; the text of every option and of the summary line stays the same, byte for byte. Run the tests of the parser and of the help of the commands after the move, and the line-limit target of the Makefile.\nOut of bounds: src/flowgraph/cli.py, which stands at 248 lines and is not grown; any help text; every file under src/flowgraph/mcp; every test file; the docs."
+check = "test -f src/flowgraph/parser/land_command.py && test \"$(wc -l < src/flowgraph/parser/item_commands.py)\" -le 240"
+expected_output = "The module src/flowgraph/parser/land_command.py holds land_command(commands), the parser of land moved unchanged; the module src/flowgraph/parser/decision_options.py holds add_decision, the options of a decision that land, complete and remove share; src/flowgraph/parser/item_commands.py calls both and stands under 240 lines; fgraph land --help prints what it printed."
+created = 2026-12-14 09:33:07+00:00

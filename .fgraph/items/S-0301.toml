@@ -91,3 +91,11 @@ about = [
 supersedes = [
     "S-0301#2",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "S-0301#3 covers the title of a Task alone: its text says \"the title of a Task\", and the developer's review of 2026-12-14 was of the Task template; nothing was decided about the title of a Feature or of a work item, which stay what is true once the item is completed. The reason holds for a Task alone: a Task has an expected output to hold its result, while the result of a work item is its title and its Then. Asked by the session of ~/.claude (its S-0069#1) by an inbox note of 2026-12-14 and answered there by a note citing this line. Widening it to a work item or a Feature would be a new Decision of the developer."
+noted = 2026-12-14 17:27:58+00:00
+about = [
+    "task",
+]

@@ -24,3 +24,15 @@ kind = "finding"
 text = "Left open by the inbox note of 2026-12-14, for the developer when S-0304 is ordered: whether a part-of term whose whole has a module, but whose type is not found in that module, is listed as term-no-module or as a finding of its own kind."
 noted = 2026-12-14 11:32:38+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "A part-of term whose whole has a module, but whose type is not found in that module, is listed by fgraph shortfall under the kind it has today, term-no-module, and no kind of its own is added. Why: what the developer does about it is the same, the term has no code; and a new kind is one more list to read (S-0297 was removed for listing too much). The title, the Given and the invariants of S-0304 were reworded for it in Backlog: the term order-tag, part-of order with no type in the module of order, stays listed. Not taken: a finding of its own kind for that case. Decided by the developer on 2026-12-14 (go with the recommendations)."
+noted = 2026-12-14 19:40:20+00:00
+about = [
+    "term",
+    "model",
+]
+supersedes = [
+    "S-0304#1",
+]

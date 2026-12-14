@@ -1,5 +1,5 @@
 id = "S-0297"
-state = "backlog"
+state = "removed"
 title = "A developer reads the types of the code that no term names from fgraph shortfall"
 description = "A developer who asks which parts of the code the vocabulary does not name reads today the packages named after no term (package-no-term) and nothing below a package. The types are read as the model of a term reads them (S-0294): the top-level classes of the Python modules under src. The kind joins the registry of kinds S-0230#3 rules, with its count in the heading. Not counted before the filing: on the record of flowgraph the kind may list every error class and helper type, so its drafter counts the list on main first and says the number; a list too long to read is a finding for the developer, who may narrow the kind before its lane starts. Left out: a type of another language, a function, a type alias."
 parent = "F-0053"
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-14 07:57:38+00:00
+removed = 2026-12-14 08:57:39+00:00
+reason = "The kind would list too many types to read and act on: 447 lines on the record of flowgraph, more than every other kind of fgraph shortfall together, and no narrowing counted brings it under 161 (S-0297#1, the measurement of drafter sonnet-s0297 on main at 81cabdb27: 457 top-level classes, 19 named by a term; errors left out 309, only modules named after a term 277, both 188, only modules no term names 161). What it would show is read at a size that can be acted on from the packages named after no term (24), the terms no module is named after (19) and the model of a term in fgraph about. Not taken: narrowing the kind to 188 lines, five Tasks that change 35 existing tests. Filed again if the same count on a repository of few types, each meant as a domain word, gives a short list. Removed on the word of the developer of 2026-12-14 (remove)."
 
 [criterion]
 given = "a repository whose code defines the types OrderLine and Helper and whose record holds the term order-line alone"
@@ -25,6 +27,15 @@ kind = "finding"
 text = "The kind of S-0297 as written lists 447 types on the record of flowgraph, too long to read: measured by drafter sonnet-s0297 on 2026-12-14 on main at 81cabdb27, before any Task, as the description of S-0297 asked. Its probe read the top-level classes of the Python modules under src: 457 classes in 167 modules, none invalid; 19 named by a term by an exact match of the name read as words, 438 not, of which 129 are error classes, 18 Enum subclasses and 291 the rest; a sample build of the kind in a clone since removed printed \"type-no-term (447)\" (project terms, the shipped name rule) and 891 lines for the whole of fgraph shortfall, more than every other kind together. Narrowings counted on the 438, none chosen: (A) the classes that derive from an exception or end in Error left out, 309; (B) A and the Enum subclasses left out, 291; (C) only the types of a module or folder named after a term, 277; (D) A and C together, 188; (E) only the types of the modules no term names, 161; (F) only the types of the 24 packages named after no term, 395, or 279 without errors. Each narrowing adds a rule to the invariants of S-0297, a change of its criterion for the developer. Also found: the reader of types of S-0294 cannot be imported by the shortfall package, the about package importing it already, so the draft moves it to a package of its own; the draft holds five Tasks, its wiring changing 35 existing tests that pin the list of the kinds and the size of the tools array (19478 to 19489). No Task is filed: the developer decides first whether the kind is narrowed, kept as written or removed."
 noted = 2026-12-14 08:56:34+00:00
 mark = "open"
+about = [
+    "term",
+    "model",
+]
+
+[[knowledge]]
+kind = "decision"
+text = "The kind would list too many types to read and act on: 447 lines on the record of flowgraph, more than every other kind of fgraph shortfall together, and no narrowing counted brings it under 161 (S-0297#1, the measurement of drafter sonnet-s0297 on main at 81cabdb27: 457 top-level classes, 19 named by a term; errors left out 309, only modules named after a term 277, both 188, only modules no term names 161). What it would show is read at a size that can be acted on from the packages named after no term (24), the terms no module is named after (19) and the model of a term in fgraph about. Not taken: narrowing the kind to 188 lines, five Tasks that change 35 existing tests. Filed again if the same count on a repository of few types, each meant as a domain word, gives a short list. Removed on the word of the developer of 2026-12-14 (remove)."
+noted = 2026-12-14 08:57:39+00:00
 about = [
     "term",
     "model",

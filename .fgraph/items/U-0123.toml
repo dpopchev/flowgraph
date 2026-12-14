@@ -22,7 +22,7 @@ then = "each of the six runs prints on the output and on the error stream what i
 
 [[tasks]]
 id = "T-1702"
-state = "started"
+state = "completed"
 title = "Pin the answers of fgraph about of one id -> the text, the JSON and the tool about of an item, a term and a file keep their bytes"
 description = "Changes tests/functional/test_about_one_id_answers.py alone, a new file. Why: an Upkeep lands with the behavior proven unchanged, and the drafter haiku-u0123 found three gaps in the tests of today: no test pins the whole text of fgraph about of one id through the command, none asserts an empty error stream for an item, a file or a term with no broken module, and none pins the tool about of one term or one file. The expected bytes are captured by running the command on the parent of this Task, in the record the test builds, and written into the test as literals; a date or a sha the fixture cannot fix is replaced in the assertion by its form, said in a comment of one line. The test uses the helpers of the functional tests as they are.\nOut of bounds: every file under src; every other test file; the helpers of the functional tests."
 check = "uv run pytest -q tests/functional/test_about_one_id_answers.py"
@@ -30,6 +30,8 @@ guard = true
 expected_output = "The functional test file tests/functional/test_about_one_id_answers.py: on a record of its own with one work item, one term and one file, it runs fgraph about of each in text and with --format json, asserts each standard output equals the bytes the parent prints and each error stream is empty, and asserts the tool about of fgraph mcp answers the JSON of the command for the term and for the file."
 created = 2026-12-14 10:03:25+00:00
 started = 2026-12-14 10:03:51+00:00
+completed = 2026-12-14 10:05:23+00:00
+commit = "2f97015b7138f3bc5f69b629d2b2f11e7c85fea7"
 
 [[tasks]]
 id = "T-1703"

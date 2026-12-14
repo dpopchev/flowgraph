@@ -2968,7 +2968,9 @@ and its merge tool.
   fgraph.record names <path>, which is no directory -- run fgraph init, or name
   another with git config fgraph.record PATH`. A `--dir` that holds no record
   -- no `config.toml` and no `items` directory -- exits 2 with `fgraph: error:
-  --dir <path> holds no record: no config.toml and no items in it`, run before
+  --dir <path> holds no record: no config.toml and no items in it`, and ends
+  with `; its record is DIR/.fgraph` when the folder given holds the record
+  folder `.fgraph`, run before
   the configuration is loaded, so nothing is read or written; a record found by
   name or by the key is not asked; init alone runs with a directory that holds
   none; the Bug B-0054. Worktrees share the

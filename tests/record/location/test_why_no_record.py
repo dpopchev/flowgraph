@@ -10,6 +10,13 @@ pytestmark = pytest.mark.view
 
 
 def test_names_the_directory_given() -> None:
-    assert why_no_record(Path("/work/dir")) == (
+    assert why_no_record(Path("/work/dir"), lambda path: False) == (
         "--dir /work/dir holds no record: no config.toml and no items in it"
+    )
+
+
+def test_names_the_record_folder_inside_when_there_is_one() -> None:
+    assert why_no_record(Path("/work/dir"), lambda path: path == Path("/work/dir/.fgraph")) == (
+        "--dir /work/dir holds no record: no config.toml and no items in it"
+        "; its record is /work/dir/.fgraph"
     )

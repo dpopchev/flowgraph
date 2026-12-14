@@ -20,7 +20,7 @@ then = "each term holds its side, project or process"
 
 [[tasks]]
 id = "T-1761"
-state = "started"
+state = "completed"
 title = "Write the criterion test of S-0307"
 description = "Changes tests/functional/test_terms_side.py alone, a new file run in process through tests/functional/command.py, the tool half built as tests/functional/test_mcp_terms.py is. Run it once with --runxfail before the commit and see both tests fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_terms_side.py"
@@ -28,6 +28,8 @@ guard = true
 expected_output = "tests/functional/test_terms_side.py, run in process on a record with the term churn, of the project, and the term gate, of the process, two tests marked pytest.mark.xfail(strict=True): each entry of the JSON of fgraph terms --format json holds the key side, \"project\" for churn and \"process\" for gate; the answer of the tool terms of fgraph mcp holds the same."
 created = 2026-12-14 21:09:04+00:00
 started = 2026-12-14 21:09:57+00:00
+completed = 2026-12-14 21:10:26+00:00
+commit = "456b8739428419a1b7bece6d72c1f2930a7aee96"
 
 [[tasks]]
 id = "T-1762"

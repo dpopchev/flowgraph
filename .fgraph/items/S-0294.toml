@@ -83,3 +83,13 @@ check = "uv run pytest --runxfail -q tests/functional/test_about_model.py && ! g
 guard = true
 expected_output = "tests/functional/test_about_model.py without its xfail mark, passing: the Given, the When and the four invariants of S-0294 hold end to end, in the text, the JSON and the tool about."
 created = 2026-12-14 07:20:49+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-1677 to T-1683 of S-0294 are filed as drafter sonnet-s0294 drafted them on main at 16f7e91c2, agreed by the developer on 2026-12-14 (go) with these assumptions kept open, each widened by a later Story if the lack is felt: (1) a field is an annotated name of the class body alone, so the members of an Enum and a field set in a method are not listed; (2) the init module of a package is not read, the shipped name rule skipping a name that starts with _, so a type defined only there is missed; (3) the JSON of every term gains the key model, [] for none, while the text prints the section only for a model that is not empty; (4) a folder named after the term is read whole, at any depth, modules named after other terms included; (5) the tool about answers the JSON alone, so the warning for a module that is not valid Python does not reach it; (6) the root of the tree is read as fgraph shortfall reads it, not from the directory fgraph runs in. Changed by the coordinator at the filing: the warning is built in a new module of the about package and not in its view, which stands at 229 of 250 lines; the name skip is written in the read of the model and the modules of fgraph shortfall are not changed. Not settled: the drafter reads the two-word clause of Q-0010#3 (a two-word term against its joined module) as not in the shipped rule, purchase-order matching purchase_order and not purchaseorder; the coordinator did not read the code of the rule, and the read of S-0294 follows what is shipped. Runs of the drafter, in a clone since removed: the five new test files absent (pytest exit 4), the docs grep exit 1, and with the key model added to the document of a term the suite gave 1 failed, 9644 passed, the failure the key list of a term, named in T-1680; the text section and the description of the tool were not tried."
+noted = 2026-12-14 07:20:59+00:00
+mark = "open"
+about = [
+    "model",
+    "term",
+]

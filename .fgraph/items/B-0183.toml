@@ -20,58 +20,76 @@ seen_on = "0.58.0"
 
 [[tasks]]
 id = "T-1742"
-state = "backlog"
+state = "completed"
 title = "Write the steps test of B-0183"
 description = "Changes tests/functional/test_complete_guard_brief_words.py alone, a new file run in process through tests/functional/command.py and tests/functional/fake_git.py, as tests/functional/test_complete_names_sha.py does. Name the three marked tests so that -k refused_naming, -k spike_guard_warns and -k amended_then_completed each select one. Run it once with --runxfail before the commit and see the three fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_complete_guard_brief_words.py"
 guard = true
 expected_output = "tests/functional/test_complete_guard_brief_words.py, run in process with the steps of B-0183, three tests each marked pytest.mark.xfail(strict=True): the add of the guard Task of a Spike whose output holds wi/ exits 0 and writes \"fgraph: warning: T-0001 is a guard Task of a Spike whose brief reads as paths: wi/; fgraph complete asks its commit to change one of them: write the brief without them\"; fgraph complete at the commit of the note exits 2 with the last line ending \"changes none of the files its brief names; its brief reads as paths: wi/\"; fgraph amend of its output with a deviation exits 0 with \"amended T-0001 of Q-0001\" and fgraph complete then exits 0. One unmarked test, holding today: the add of a guard Task of a Story that names a test file writes no such warning."
 created = 2026-12-14 19:49:39+00:00
+started = 2026-12-14 19:51:14+00:00
+completed = 2026-12-14 19:53:14+00:00
+commit = "042aabf916f91088fab434a49dcd975ebf561be8"
 
 [[tasks]]
 id = "T-1743"
-state = "backlog"
+state = "completed"
 title = "Print the words fgraph complete reads as paths in its refusal"
 description = "Changes src/flowgraph/development/named_sha.py (the message of check_sha_names_task gains the words), tests/development/named_sha/test_named_sha.py (its test of the message expects the new line, and one new test of the words, written first), tests/functional/test_complete_names_sha.py (its expected line gains the words) and tests/functional/test_complete_guard_brief_words.py (the xfail mark of the one test removed in this same commit). No outcome changes: what is refused today is refused, what completes completes. Lines at most 100 characters.\nOut of bounds: every other file under src and docs, and every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_complete_guard_brief_words.py -k refused_naming"
 expected_output = "The refusal of fgraph complete at a commit that changes none of the files a brief names ends with \"; its brief reads as paths: \" and the words read as paths, sorted, joined by \", \"; the test selected by -k refused_naming in tests/functional/test_complete_guard_brief_words.py holds no xfail mark and passes."
 created = 2026-12-14 19:49:48+00:00
+started = 2026-12-14 19:53:23+00:00
+completed = 2026-12-14 19:55:06+00:00
+commit = "27a938ef2fc9f6ba4a704a076109bd93eab5a61d"
 
 [[tasks]]
 id = "T-1744"
-state = "backlog"
+state = "completed"
 title = "Warn the add of a guard Task of a Spike whose brief reads as paths"
 description = "Changes src/flowgraph/parser/add_warnings.py (the new line, after the lines it writes today, the words read by the same reading fgraph complete uses, path_words of src/flowgraph/work_item/paths.py), tests/parser/test_add_warnings_spike_guard.py (new: the cases of the rule, written first) and tests/functional/test_complete_guard_brief_words.py (the xfail mark of the one test removed in this same commit). tests/functional/test_add_task_unguarded.py is not changed: its test that a guard naming only test files does not warn must still pass. If add_warnings cannot tell that the parent is a Spike without a file this Task does not name, block the Task waiting on coordinator, naming the file. Lines at most 100 characters.\nOut of bounds: every other file under src and docs, and every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_complete_guard_brief_words.py -k spike_guard_warns"
 expected_output = "fgraph add task of a guard Task whose parent is a Spike and whose title, output or description holds a word fgraph complete reads as a path exits 0, prints its added line and writes \"fgraph: warning: T-nnnn is a guard Task of a Spike whose brief reads as paths: WORDS; fgraph complete asks its commit to change one of them: write the brief without them\"; a guard Task of any other work item, and a Task that is no guard, get no such line; the test selected by -k spike_guard_warns in tests/functional/test_complete_guard_brief_words.py holds no xfail mark and passes."
 created = 2026-12-14 19:49:54+00:00
+started = 2026-12-14 19:55:18+00:00
+completed = 2026-12-14 19:57:13+00:00
+commit = "48533341c014abed148fbf3319b1396acfe56168"
 
 [[tasks]]
 id = "T-1745"
-state = "backlog"
+state = "completed"
 title = "Take the expected output of a started Task with a deviation"
-description = "Changes src/flowgraph/task/amend.py (a started Task takes its expected output with the deviation; the refusal of a title or a check names the two parts left), tests/task/test_task_amend.py and tests/functional/test_amend_started_task.py (their case of an output given to a started Task becomes the case taken with a deviation and refused without one; the cases of the title and the check expect the new line) and tests/functional/test_complete_guard_brief_words.py (the last xfail mark removed in this same commit). A blocked Task is left as it is today. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id. Lines at most 100 characters.\nOut of bounds: every other file under src and docs, and every other test file."
+description = "Changes src/flowgraph/task/amend.py (a started Task takes its expected output with the deviation; the refusal of a title or a check names the two parts left), tests/task/test_task_amend.py and tests/functional/test_amend_started_task.py (their case of an output given to a started Task becomes the case taken with a deviation and refused without one; the cases of the title and the check expect the new line), tests/work_item/test_work_item_task_amend.py and tests/functional/test_amend_task.py (the started case of each expects the new line of the two parts; the blocked case keeps the line of the three parts; nothing else asserted anew) and tests/functional/test_complete_guard_brief_words.py (the last xfail mark removed in this same commit). A blocked Task is left as it is today. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id. Lines at most 100 characters.\nOut of bounds: every other file under src and docs, and every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_complete_guard_brief_words.py -k amended_then_completed"
 expected_output = "fgraph amend T-nnnn --output TEXT --deviation TEXT of a started Task exits 0 and prints \"amended T-nnnn of ID\", the output changed and the deviation kept as for a description; without --deviation it is refused as an amend of a started Task's description is; the title and the check of a started Task stay refused, with a line that names those two parts; the test selected by -k amended_then_completed in tests/functional/test_complete_guard_brief_words.py holds no xfail mark and passes."
 created = 2026-12-14 19:49:59+00:00
+started = 2026-12-14 19:57:32+00:00
+completed = 2026-12-14 20:10:41+00:00
+commit = "fde8de194dcd541f52718d062c1aefa172c7b803"
 
 [[tasks]]
 id = "T-1746"
-state = "backlog"
+state = "completed"
 title = "Write the words of the refusal and the amend of an output into the domain model"
 description = "Changes docs/domain-model.md alone, near its lines 1170-1176 and wherever it states that the output of a started Task is amended in Backlog alone. Plain ASCII, wrapped as the lines around it, the searched words kept on one line.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q \"reads as paths: \" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md says, in its paragraph on the files a commit must change at fgraph complete, that the refusal names the words read as paths, with the words \"reads as paths: \"; that the add of a guard Task of a Spike warns of such a word; and, where it says what of a started Task is amended, that its expected output is amended with a deviation while its title and its check are amended in Backlog alone."
 created = 2026-12-14 19:50:03+00:00
+started = 2026-12-14 20:10:43+00:00
+completed = 2026-12-14 20:11:25+00:00
+commit = "b87fe087214a6ccb5f165563a03130f4b1ac32eb"
 
 [[tasks]]
 id = "T-1747"
-state = "backlog"
+state = "completed"
 title = "Write the words of the refusal and the amend of an output into the reference"
 description = "Changes docs/reference.md alone, near its lines 626-628, its paragraph on the lines an add writes on stderr, and its paragraph on fgraph amend of a started Task. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q \"reads as paths: \" -- docs/reference.md"
 expected_output = "docs/reference.md shows the refusal line of fgraph complete with its ending \"; its brief reads as paths: WORDS\", names the warning fgraph add task writes for a guard Task of a Spike among the lines an add writes on stderr, and says under fgraph amend that the expected output of a started Task is amended with --deviation while its title and its check are amended in Backlog alone."
 created = 2026-12-14 19:50:06+00:00
+started = 2026-12-14 20:11:27+00:00
+completed = 2026-12-14 20:17:08+00:00
+commit = "cfa08b74ed62c8231dc90efc2c9dc536123fcb28"
 
 [[knowledge]]
 kind = "finding"
@@ -110,3 +128,8 @@ supersedes = [
     "B-0183#2",
     "B-0183#3",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1745 names two more test files, tests/work_item/test_work_item_task_amend.py and tests/functional/test_amend_task.py: make check of lane sonnet-b0183 on 2026-12-14 showed one test in each expecting the old refusal line of a started Task, \"its title, its output and its check are amended in Backlog alone\", which this Task rewords to the two parts left (2 failed, 9874 passed). The draft's sample had not reworded the line, so it did not list them. Its check and its expected output are unchanged."
+noted = 2026-12-14 20:04:53+00:00

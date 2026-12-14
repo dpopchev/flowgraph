@@ -109,9 +109,19 @@ def test_a_commit_changing_no_named_file_is_refused_naming_the_sha() -> None:
     with pytest.raises(
         NoNamedFileError,
         match=r"^T-0001 cannot complete: the commit 3e9ae5c changes none of the files its brief"
-        r" names$",
+        r" names; its brief reads as paths: src/a.py$",
     ):
         check(["other.txt"])
+
+
+def test_the_refusal_names_each_word_read_as_a_path_sorted_and_joined() -> None:
+    item = task_texts(
+        "Change wi/ and src/b.py", "changed: src/a.py, wi/", "a word, 1.x, and src/b.py"
+    )
+    with pytest.raises(
+        NoNamedFileError, match=r"; its brief reads as paths: src/a.py, src/b.py, wi/$"
+    ):
+        check(["other.txt"], item)
 
 
 def test_a_commit_changing_a_named_file_passes() -> None:

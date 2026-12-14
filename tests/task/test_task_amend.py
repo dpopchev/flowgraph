@@ -34,6 +34,7 @@ BEGUN = started(TASK, ON)
 DONE = completed(BEGUN, ON, make_commit("abc1234"))
 HELD = blocked(BEGUN, "no key", "developer", ON)
 BACKLOG_ALONE = "its title, its output and its check are amended in Backlog alone"
+STARTED_ALONE = "its title and its check are amended in Backlog alone"
 
 
 @pytest.mark.parametrize(
@@ -87,7 +88,7 @@ def test_a_check_given_to_a_task_that_held_none_is_kept() -> None:
 @pytest.mark.parametrize(
     ("task", "error", "line"),
     [
-        (BEGUN, StartedAlreadyError, f"T-0001 is started: {BACKLOG_ALONE}"),
+        (BEGUN, StartedAlreadyError, f"T-0001 is started: {STARTED_ALONE}"),
         (
             blocked(BEGUN, "no key", "developer", ON),
             BlockedError,
@@ -131,17 +132,28 @@ def test_a_blank_description_clears_that_of_a_started_or_blocked_task(task: Task
     assert amended(task, TaskAmendment(description=" ")).description == ""
 
 
-@pytest.mark.parametrize("task", [BEGUN, HELD], ids=["started", "blocked"])
+def test_the_output_of_a_started_task_is_rewritten() -> None:
+    assert amended(BEGUN, TaskAmendment(expected_output="x")) == replace(BEGUN, expected_output="x")
+
+
+def test_a_blank_output_given_to_a_started_task_is_refused() -> None:
+    with pytest.raises(EmptyPartError, match="output"):
+        amended(BEGUN, TaskAmendment(expected_output=" "))
+
+
 @pytest.mark.parametrize(
-    "amendment",
-    [TaskAmendment(expected_output="x"), TaskAmendment(check="make lint")],
-    ids=["output", "check"],
+    ("task", "line"),
+    [(BEGUN, STARTED_ALONE), (HELD, BACKLOG_ALONE)],
+    ids=["started", "blocked"],
 )
-def test_an_output_or_a_check_given_to_a_started_or_blocked_task_is_refused(
-    task: TaskState, amendment: TaskAmendment
-) -> None:
-    with pytest.raises((StartedAlreadyError, BlockedError), match=BACKLOG_ALONE):
-        amended(task, amendment)
+def test_a_check_given_to_a_started_or_blocked_task_is_refused(task: TaskState, line: str) -> None:
+    with pytest.raises((StartedAlreadyError, BlockedError), match=line):
+        amended(task, TaskAmendment(check="make lint"))
+
+
+def test_an_output_given_to_a_blocked_task_is_refused() -> None:
+    with pytest.raises(BlockedError, match=BACKLOG_ALONE):
+        amended(HELD, TaskAmendment(expected_output="x"))
 
 
 def test_a_guard_given_to_a_task_in_backlog_makes_its_check_a_guard() -> None:

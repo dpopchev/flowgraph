@@ -24,17 +24,20 @@ from flowgraph.work_item import BlockedWorkItem
 from flowgraph.work_item.paths import names_path
 
 # The refusal of a completion at a commit that changes none of the files its brief names.
-NO_NAMED = "{id} cannot complete: the commit {sha} changes none of the files its brief names"
+NO_NAMED = (
+    "{id} cannot complete: the commit {sha} changes none of the files its brief names;"
+    " its brief reads as paths: {words}"
+)
 
 
 class NoNamedFileError(ValueError):
     """A completion at a commit that changes none of the files its brief names."""
 
 
-def names_a_file(texts: Iterable[str]) -> bool:
-    """Whether a text names a path: a word with a slash in it or a dotted extension."""
+def words_read_as_paths(texts: Iterable[str]) -> list[str]:
+    """The words of the texts, each cut at Out of bounds:, that name a path, sorted."""
     words = frozenset().union(*(path_words(text.partition(OUT_OF_BOUNDS)[0]) for text in texts))
-    return any(names_path(word) for word in words)
+    return sorted(word for word in words if names_path(word))
 
 
 def check_sha_names_task(
@@ -67,7 +70,8 @@ def check_sha_names_task(
     if task is None or work_tree is None:
         return
     texts = (task.title, task.expected_output, task.description)
-    if not names_a_file(texts):
+    read = words_read_as_paths(texts)
+    if not read:
         return
     changed = work_tree.changed_files(sha)
     if changed is None:
@@ -75,4 +79,6 @@ def check_sha_names_task(
     outside = outside_record(changed, record, work_tree.path)
     named = set(outside) - set(files_not_named(outside, texts))
     if not named:
-        raise NoNamedFileError(NO_NAMED.format(id=task_id_text(task_id), sha=sha))
+        raise NoNamedFileError(
+            NO_NAMED.format(id=task_id_text(task_id), sha=sha, words=", ".join(read))
+        )

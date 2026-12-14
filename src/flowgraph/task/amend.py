@@ -1,12 +1,13 @@
 """The amend of a Task, part by part: it is no move, the Task stays in its state.
 
-A Task in Backlog takes every part; a started or blocked one takes its description alone, its
-title, its output and its check being amended in Backlog alone.
+A Task in Backlog takes every part; a started one takes its description and its output, its
+title and its check being amended in Backlog alone; a blocked one takes its description alone.
 """
 
 from dataclasses import dataclass, replace
 from typing import assert_never
 
+from flowgraph.criterion import said
 from flowgraph.task.check import check_command, is_guard
 from flowgraph.task.id import task_id_text
 from flowgraph.task.model import (
@@ -22,6 +23,7 @@ from flowgraph.task.model import (
 from flowgraph.task.refusal import completed_already, is_blocked, task_removed
 
 ALONE = "its title, its output and its check are amended in Backlog alone"
+STARTED_ALONE = "its title and its check are amended in Backlog alone"
 
 
 @dataclass(frozen=True)
@@ -55,7 +57,8 @@ def _backlog_alone(amendment: TaskAmendment) -> bool:
 def amended(task: TaskState, amendment: TaskAmendment) -> Task | StartedTask | BlockedTask:
     """The Task rebuilt in its own state with the parts given, each other part as it was.
 
-    A blank description clears it. A started or blocked Task takes its description alone. Raises
+    A blank description clears it. A started Task takes its description and its output, a blocked
+    one its description alone. Raises
     EmptyPartError when a title, an output or a check given is blank, StartedAlreadyError when a
     started Task is given another part, BlockedError when a blocked one is, CompletedAlreadyError
     when it is completed and TaskRemovedError when it is removed.
@@ -73,9 +76,15 @@ def amended(task: TaskState, amendment: TaskAmendment) -> Task | StartedTask | B
                 is_guard(task.check) if amendment.guard is None else amendment.guard,
             )
         case StartedTask():
-            if _backlog_alone(amendment):
-                raise StartedAlreadyError(f"{named} is started: {ALONE}")
-            return replace(task, description=_description(amendment, task.description))
+            if _backlog_alone(replace(amendment, expected_output=None)):
+                raise StartedAlreadyError(f"{named} is started: {STARTED_ALONE}")
+            return replace(
+                task,
+                expected_output=said(
+                    "output", _given(amendment.expected_output, task.expected_output)
+                ),
+                description=_description(amendment, task.description),
+            )
         case BlockedTask():
             if _backlog_alone(amendment):
                 raise is_blocked(named, rest=f": {ALONE}")

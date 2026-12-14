@@ -66,3 +66,14 @@ description = "Changes docs/domain-model.md alone, near its lines 146 and 164. P
 check = "git grep -q -F \"Proposed answer: \" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, in its paragraphs on the check of a Task and on a guard, says that the one Task of a Spike is given its check by fgraph, the read of a progress entry that starts with \"Proposed answer: \", and is a guard, and that a Spike holds no second Task."
 created = 2026-12-14 22:14:35+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "What the coordinator chose on 2026-12-15 for the points S-0311 leaves open, from the draft of sonnet-s0311 (sampled on main at 45a21a26a, fgraph 0.58.0), told to the developer and kept as built until the lack is felt. The built check is the one filed by hand until now, starting with fgraph in place of uv run: fgraph show Q-nnnn --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'; it needs jq and fgraph on the PATH of whoever runs fgraph complete, and fails closed where one is missing (status 127). Not taken: a command of fgraph's own for the read, such as an option of fgraph show, which drops jq at the cost of a new option, a module and their tests. A --check given on the first Task of a Spike is taken as today, so the hand-written route stays; any second Task is refused whether a check is given or not; a removed Task is not counted, so a Task removed for a wrong brief is filed again, and a completed one is; the guard is implied. Both rules hold with the development on alone, as the Given of S-0311 says; with it off a Spike takes Tasks as today. The tool add_task follows the command, its description of check 19 characters longer, the ceiling raised 19644 to 19663 in its own Task (B-0154#2). Seen by the draft today: with no --check the add is refused, \"the development is on, so a Task is added with --check COMMAND\"; a second Task with a check is added; the whole path of a Spike's Task with the hand-written check runs end to end with no refusal. The sample broke the ceiling test alone, 9973 passed. Not tried by the draft: make check; the tool add_task end to end; the built check where jq or fgraph is missing from the PATH of the tool server."
+noted = 2026-12-14 22:14:35+00:00
+mark = "open"
+about = [
+    "spike",
+    "task",
+    "guard",
+]

@@ -10,11 +10,11 @@ complexity = "medium"
 created = 2026-12-14 11:32:19+00:00
 
 [criterion]
-given = "a started work item with one open Task, its check green, the gate of development.gate not yet passed on the tree of its worktree"
+given = "a started work item with one open Task, its check green, and a gate named by development.gate"
 when = "the developer runs fgraph commit T-nnnn --message TEXT in that worktree, or the tool commit of fgraph mcp"
 invariants = [
-    "the commit is refused, exit 2, with one line naming the gate of development.gate to run first, and nothing is committed",
-    "after the gate passes on the same tree, the same command commits the Task as today",
+    "while the gate exits non-zero the commit is refused, exit 2, with one line naming the gate of development.gate and the status it exited with, and nothing is committed",
+    "once the gate passes on the same tree, the same command commits the Task as today",
     "a Task that is not the last open Task of its work item commits as today, with no gate asked",
 ]
 

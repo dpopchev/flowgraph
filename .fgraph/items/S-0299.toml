@@ -46,13 +46,15 @@ commit = "31ba291258af818eb9a72720f17bd46a961f2bc4"
 
 [[tasks]]
 id = "T-1716"
-state = "started"
+state = "completed"
 title = "Refuse a Spike whose description lacks falsified by: or budget: -> fgraph add spike exits 2 naming the missing line"
 description = "Changes src/flowgraph/spike/description.py (new: the read of the two lines and the refusal), src/flowgraph/parser/added.py, src/flowgraph/parser/refusals.py, src/flowgraph/parser/add.py and tests/functional/test_spike_description_lines.py (the xfail marks removed in this same commit). A line is recognised at the start of a line after optional spaces, case aside, with its colon and some text after it on that line. Both forms of a Spike, hypothesis and options, ask both lines. The tool add_spike is refused by the same code, since it runs the add of the command line; its description is not changed. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit.\nOut of bounds: src/flowgraph/cli.py (248 lines, not grown), fgraph amend of a Spike, every other src module, docs, every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_spike_description_lines.py"
 expected_output = "fgraph add spike, and the tool add_spike, with a description lacking either line, or with no description, exits 2 with one line naming each missing line and showing how to write it, and adds nothing; with both lines it adds the Spike as today; the help of --description of fgraph add spike names the two lines; tests/functional/test_spike_description_lines.py holds no xfail mark and passes."
 created = 2026-12-14 11:33:15+00:00
 started = 2026-12-14 11:53:29+00:00
+completed = 2026-12-14 12:03:38+00:00
+commit = "02a9af8a3849439391c7d5a5295d1b8dcfe78794"
 
 [[tasks]]
 id = "T-1717"

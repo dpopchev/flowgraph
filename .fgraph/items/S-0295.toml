@@ -38,3 +38,12 @@ description = "Changes src/flowgraph/development/since_git.py (new), src/flowgra
 check = "uv run pytest -q tests/development/commit/test_changed_since.py"
 expected_output = "The work tree answers changes_since(since): for each commit of the history of HEAD committed at or after since, its committer time in UTC and the files it changed, a merge by what it brought to its first parent, read with one git command; with no git it answers an empty list; the fake git answers it from its dates and counts its reads."
 created = 2026-12-14 08:05:36+00:00
+
+[[tasks]]
+id = "T-1687"
+state = "backlog"
+title = "Read the files of a term with one git read -> fgraph about TERM asks git once, not once per commit"
+description = "Changes src/flowgraph/about/carried.py and tests/functional/test_about_term_reads.py (new). In src/flowgraph/about/carried.py the shell that reads the files of a term asks the work tree once for the files of all the commits, as fgraph about of a file does since B-0139, and hands the pure function its answers; the pure function keeps its signature. The new test builds four completed Stories about one term, each with a Task and a commit, runs fgraph about of the term, and asserts one read on the fake git and the same four ids and files listed as today. This is the read B-0139#1 left for when a term's read is seen slow: the movement of a term reads the files of a term on every run, and without it the cost is one git process per commit of the term.\nOut of bounds: the pure function of the files of a term and the read of the files of a file; what fgraph about of a term prints."
+check = "uv run pytest -q tests/functional/test_about_term_reads.py"
+expected_output = "A change in src/flowgraph/about/carried.py: the files of a term are read from the commits of the completed work items about it with one read of the files of several commits; fgraph about TERM lists the same files and ids as before."
+created = 2026-12-14 08:05:44+00:00

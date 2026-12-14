@@ -56,3 +56,9 @@ description = "Changes docs/domain-model.md alone, near its line 692. Plain ASCI
 check = "git grep -q \"a Spike's description is refused unless\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, where it says that the description of a work item is optional free text that a blank one clears, says that \"a Spike's description is refused unless\" it holds both lines, at the add and at an amend; its rule for the description of a Task is unchanged."
 created = 2026-12-14 20:51:04+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "What the coordinator chose on 2026-12-14 for the points S-0306 leaves open, from the draft of haiku-s0306, told to the developer and kept as built until the lack is felt. A started Spike amended with a deviation is refused the same as one in Backlog. An amend that gives no --description is never checked, so a Spike filed before S-0299 keeps a description lacking the lines while its other parts are amended; no Spike in Backlog or started lacks a line today. The refusal is the line of fgraph add spike word for word. A description pulled from the tracker is not checked, so a pull is never refused for it: the check sits where the command amend is handled, not in amend_named, which the tracker pull calls; the draft's sample had it in amend_named, so this placement was not sampled. The description of the tool amend still says \"a blank clears it\", untrue for a Spike once this lands: the listed tools stand at their ceiling of 19578 (B-0154#2), so it is left, and is reworded when a ceiling raise is next decided. Not tried: the amend of a completed or removed Spike with a lacking description, which may answer with either refusal."
+noted = 2026-12-14 20:51:06+00:00
+mark = "open"

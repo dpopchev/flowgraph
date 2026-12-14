@@ -1,5 +1,5 @@
 id = "Q-0020"
-state = "backlog"
+state = "started"
 title = "Settled: whether a cycle across is-a and part-of between terms makes a read of the record wrong"
 description = "Seen on 2026-12-14 on fgraph 0.57.0, in a throwaway record, by subagent haiku-ontology-probe: fgraph relate refuses a cycle of one kind, exit 2 (a2 is-a a1 after a1 is-a a2; a third is-a that closes three terms; p2 part-of p1 after p1 part-of p2) and a term related to itself, and takes a cycle across the two kinds, exit 0 (m1 is-a m2, then m2 part-of m1). The specification says a cycle of its kind is refused and that the walk to the terms above ends on a term already reached; no line read that day says the mixed cycle is meant. The probe: a seeded record with two terms so related, a third term outside the cycle, one work item about each and one standing line about each; each of the three reads is run once per term and its output read for a term or a line listed twice. Yes files a Bug with its steps; no is kept as the standing line that the mixed cycle is allowed.\nfalsified by: each of the three reads ends with exit 0 and lists every term and every line once; the answer is then no.\nbudget: one run of each of the three reads per term, on one seeded record."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-14 06:54:24+00:00
+started = 2026-12-14 06:54:53+00:00
+agent = "haiku-q0020"
 
 [criterion]
 hypothesis = "if a cycle across is-a and part-of between terms makes a read of the record wrong, then fgraph about TERM --through, fgraph graph or fgraph shortfall, on a record where m1 is-a m2 and m2 part-of m1, does not end, repeats a term or lists a line twice"

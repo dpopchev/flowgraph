@@ -63,3 +63,12 @@ description = "Changes docs/domain-model.md alone, near its line 83, where it sa
 check = "git grep -q \"a version or a commit sha\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, in its row of a Bug, says that what it was seen on is a version or a commit sha."
 created = 2026-12-14 18:29:08+00:00
+
+[[tasks]]
+id = "T-1736"
+state = "backlog"
+title = "Rewrite the seen on rule of the reference"
+description = "Changes docs/reference.md alone, near its lines 3771-3772. Plain ASCII, wrapped as the lines around it. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
+check = "git grep -q \"a commit sha of 7 to 40 hex digits\" -- docs/reference.md"
+expected_output = "docs/reference.md, where it says that --steps and --seen-on are free text, says that --steps is free text and that --seen-on takes a version (0.58.0, v0.58.0 or fgraph 0.58.0) or a commit sha of 7 to 40 hex digits, and that any other text is refused at an add and an amend."
+created = 2026-12-14 18:29:10+00:00

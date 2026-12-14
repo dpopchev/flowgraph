@@ -18,6 +18,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-14 21:45:05+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0308 on 2026-12-14 on main after b146f580e, in two throwaway records, each command once. Invariant 1: fgraph amend sprint --side process, exit 0, \"put sprint on the side of the process\"; fgraph terms prints \"process (2)\" with gate and sprint; the JSON gives sprint \"side\": \"process\"; its term file holds side = \"process\"; fgraph amend sprint --side project, exit 0, \"put sprint on the side of the project\", and fgraph terms prints \"project (1)\" with sprint and \"process (1)\" with gate, the JSON \"side\": \"project\". Invariant 2: with sprint on the process again, fgraph amend sprint --means \"a span\" exits 0 \"amended sprint\", fgraph amend sprint --name iteration exits 0 \"renamed sprint to iteration\" and fgraph terms lists iteration under process still, fgraph remove iteration --reason \"not used\" exits 0 \"removed iteration\"; the same three on gate each exit 2, \"gate cannot be amended: it is a term of the process\", \"... renamed ...\", \"... removed ...\". Invariant 3: fgraph amend gate --side project exits 2, \"fgraph: error: gate cannot be put on a side: it is a term of the process\"; git log -1 and git status --short read the same before and after. Invariant 4: in a record with the development on, in the worktree of the started Story S-0001, fgraph amend sprint --side process exits 2, \"fgraph: error: sprint is not put on a side here: the branch wi/S-0001-s writes S-0001 alone\"."
+on = 2026-12-14 21:46:31+00:00
+
 [criterion]
 given = "a record holding a term of the project whose name is none of the 22 of the process"
 when = "the developer runs fgraph amend TERM --side process"

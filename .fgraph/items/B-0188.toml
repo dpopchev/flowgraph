@@ -15,6 +15,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-14 17:10:27+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0188 on 2026-12-14 in a plain clone of main at 58852a2b0 with an untracked u.txt holding \"one\". make check: exit 0, \"9800 passed\", \"[DONE] all checks passed\"; the marker at .git/check-passed held 926e52a60c066556c7d7ff70da97d755092f2d4b35c0b0bfd30b726db634932c, equal to the sha256 of git diff HEAD, git status --porcelain and git hash-object of each untracked file not ignored. After u.txt was rewritten to \"two\" the digest was 79c37260be9195b418166e5f678d33e44499e9aba330d804b1dd0fe50c44d8e7 and the marker unchanged, no match. The commit half is the hook's: the last commit of B-0188 itself (T-1730 at 970a9787e) went through it after a passing make check."
+on = 2026-12-14 17:14:39+00:00
+
 [criterion]
 observed = "with an untracked file u.txt in the tree, make check passes and the marker at git rev-parse --git-path check-passed holds the sha256 of git diff HEAD then git status --porcelain alone; the commit hook of ~/.claude (at 5527d7cb) also hashes the content of each untracked file, so the two differ and fgraph commit of the last Task is refused with \"[FAIL] the last Task of a work item is committed after make check passes on the tree\""
 expected = "with an untracked file u.txt in the tree, make check passes and the marker equals the sha256 of git diff HEAD, git status --porcelain and git hash-object of each untracked file not ignored, as the hook computes it; after the content of u.txt changes, the marker no longer equals that digest"

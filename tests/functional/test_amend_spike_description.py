@@ -29,7 +29,6 @@ BOTH_LINES = (
     "Compare the two parsers again.\nfalsified by: a Spike amended with a line lacking\n"
     "budget: one run of the suite"
 )
-XFAIL = pytest.mark.xfail(strict=True, reason="S-0306: amend does not check a Spike's description")
 BUDGET_REFUSAL = (
     "fgraph: error: a Spike's --description has no budget: line; give each on its own line, as "
     "budget: the time or the runs the test takes"
@@ -44,14 +43,10 @@ BOTH_REFUSAL = (
     "time or the runs the test takes"
 )
 REFUSED = (
-    pytest.param(
-        "Compare two parsers.\nfalsified by: a Spike", BUDGET_REFUSAL, marks=XFAIL, id="no-budget"
-    ),
-    pytest.param(
-        "Compare two parsers.\nbudget: one run", FALSIFIED_REFUSAL, marks=XFAIL, id="no-falsified"
-    ),
-    pytest.param("Compare two parsers.", BOTH_REFUSAL, marks=XFAIL, id="neither"),
-    pytest.param("", BOTH_REFUSAL, marks=XFAIL, id="blank"),
+    pytest.param("Compare two parsers.\nfalsified by: a Spike", BUDGET_REFUSAL, id="no-budget"),
+    pytest.param("Compare two parsers.\nbudget: one run", FALSIFIED_REFUSAL, id="no-falsified"),
+    pytest.param("Compare two parsers.", BOTH_REFUSAL, id="neither"),
+    pytest.param("", BOTH_REFUSAL, id="blank"),
 )
 
 
@@ -87,6 +82,21 @@ class TestAmendOfASpikeWithoutItsLines:
     ) -> None:
         fgraph(amend_of(description), tmp_path)
         assert fgraph(SHOW, tmp_path).out == spike
+
+
+class TestAmendOfAStartedSpikeWithoutItsLines:
+    @pytest.fixture
+    def amended(self, tmp_path: Path, spike: str) -> Outcome:
+        fgraph(["start", "Q-0001"], tmp_path)
+        return fgraph(
+            [*amend_of("Compare two parsers."), "--deviation", "a changed question"], tmp_path
+        )
+
+    def test_is_refused_with_exit_two(self, amended: Outcome) -> None:
+        assert amended.status == 2
+
+    def test_last_line_is_the_refusal_of_add(self, amended: Outcome) -> None:
+        assert amended.err.splitlines()[-1] == BOTH_REFUSAL
 
 
 class TestAmendOfASpikeWithBothLines:

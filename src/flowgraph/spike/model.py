@@ -5,6 +5,7 @@ completed with the decision that answers it. Each Spike name stands for the name
 work item (`flowgraph.work_item`).
 """
 
+import re
 from collections.abc import Collection
 
 from flowgraph.criterion import Comparison, Hypothesis
@@ -47,6 +48,11 @@ def make_spike_id(number: int) -> SpikeId:
 def parse_spike_id(text: str) -> SpikeId:
     """The Spike id written as the text; raises SpikeIdError when it is not `Q-` and a number."""
     return parse_work_item_id(SPIKE, text)
+
+
+def is_spike_id(text: str) -> bool:
+    """True when the text is written as the id of a Spike: `Q`, an optional dash and a number."""
+    return re.fullmatch(r"[Qq]-?\d+", text) is not None
 
 
 def next_spike_id(taken: Collection[SpikeId]) -> SpikeId:

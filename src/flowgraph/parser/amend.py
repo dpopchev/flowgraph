@@ -52,7 +52,12 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
         "id", metavar="ID", help="the id of the work item, of the Feature or of the Task"
     )
     amend.add_argument("--title", metavar="TEXT", help="what is true once it is completed")
-    amend.add_argument("--description", metavar="TEXT", help="free text; a blank one clears it")
+    amend.add_argument(
+        "--description",
+        metavar="TEXT",
+        help="free text; a blank one clears it, but a Spike's holds its falsified by: and "
+        "budget: lines",
+    )
     amend.add_argument("--output", metavar="TEXT", help="the expected output, of a Task")
     amend.add_argument(
         "--check",

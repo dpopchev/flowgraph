@@ -44,16 +44,13 @@ commit = "938c7d70e1e2e0fbbd2095a56e21596cabca455e"
 
 [[tasks]]
 id = "T-1697"
-state = "blocked"
+state = "started"
 title = "Print the landing through a pull request in the help of land -> its lines, its exit status and the run after the merge"
 description = "Changes src/flowgraph/parser/land_command.py and tests/functional/test_land_help_pull_request.py. The parser of land gains a description, a constant of the module, and the xfail mark leaves the test in the same commit, so the gate is never red between two Tasks. The text the drafter tried, to keep or tighten while the six phrases stay: Under development.merge = pull-request with tracker.name set, no --approved is needed: under development.approver = developer the merge of its pull request is the approval, under agent the landing approves and completes it. Under developer its first run prints \"pushed BRANCH to REMOTE\", \"opened its pull request: URL\" and \"ID is not completed: it waits for the merge of its pull request -- run fgraph land ID again once it is merged\", and exits 0; the run once it is merged completes the work item, with \"landed ID at SHA\". The help describes what fgraph does today: no behavior changes, and a phrase the code does not make true is reported in the hand-back, never built. The summary line of the menu stays as it is. Run make check before the commit.\nOut of bounds: src/flowgraph/cli.py; src/flowgraph/parser/item_commands.py; every file under src/flowgraph/mcp; the help line of --approved, which is B-0180; the code of the approval and of the landing; the docs, which do not quote the help of land."
 check = "uv run pytest -q --runxfail tests/functional/test_land_help_pull_request.py"
 expected_output = "fgraph land --help prints a description that holds the six phrases of the criterion test, exit 0, and tests/functional/test_land_help_pull_request.py holds no xfail mark and passes."
 created = 2026-12-14 09:33:10+00:00
 started = 2026-12-14 09:40:14+00:00
-since = 2026-12-14 09:40:26+00:00
-reason = "The lane edited the files of T-1697 (src/flowgraph/parser/land_command.py: the description; tests/functional/test_land_help_pull_request.py: the xfail mark removed and two lines wrapped for E501) before starting it, so its check passes on first start and no red was seen. The edits are uncommitted in the worktree, make check exited 0 with them (9716 passed, [DONE] all checks passed). Waiting for the coordinator's decision: a fresh worktree state to re-run the red, or acceptance of the work as it stands."
-waiting_on = "coordinator"
 
 [[knowledge]]
 kind = "finding"

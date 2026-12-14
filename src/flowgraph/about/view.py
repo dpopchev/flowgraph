@@ -26,6 +26,7 @@ from flowgraph.about.links import (
     ReachedLine,
     TermLinks,
 )
+from flowgraph.about.modelled import read_model
 from flowgraph.about.term import terms_above
 from flowgraph.about.text import file_text, item_text, term_about_text
 from flowgraph.across.knowledge_list import collected, newest_first
@@ -38,6 +39,7 @@ from flowgraph.feature import FeatureDetail, feature_bucket, feature_detail
 from flowgraph.item.id import ItemIdError, parse_shown_id
 from flowgraph.parent import FeatureId, feature_id_text, parse_feature_id
 from flowgraph.relation import Standing, depended_on_by
+from flowgraph.shortfall.disk import tree_root
 from flowgraph.status import rows_by_id, rows_under
 from flowgraph.store.store import Store
 from flowgraph.term import TermNotFoundError, is_term_name
@@ -125,6 +127,7 @@ def _term_links(
             if id(line) not in seen_lines:
                 seen_lines.add(id(line))
                 knowledge.append(ReachedLine(line, via))
+    model, unread = read_model(name, tree_root(record, open_git))
     return TermLinks(
         term.name,
         term.meaning,
@@ -136,6 +139,8 @@ def _term_links(
         items,
         knowledge,
         term_files_here(name, store, directory, open_git, record),
+        model,
+        unread,
     )
 
 

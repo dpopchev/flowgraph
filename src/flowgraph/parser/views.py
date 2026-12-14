@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from flowgraph.about import about_item
+from flowgraph.about import about_said
 from flowgraph.about.line import line_shown
 from flowgraph.about.several import SEVERAL_THROUGH, several_about
 from flowgraph.about.through import AboutThroughError, through_item
@@ -87,8 +87,8 @@ def view_said(
                 return Said(
                     through_item(args.id[0], store, cwd, open_git, args.format, config.time.zone)
                 )
-            return Said(
-                about_item(args.id[0], store, cwd, open_git, record, args.format, config.time.zone)
+            return about_said(
+                args.id[0], store, cwd, open_git, record, args.format, config.time.zone
             )
         case "brief":
             return brief_output(

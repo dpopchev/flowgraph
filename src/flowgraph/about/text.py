@@ -48,6 +48,19 @@ def term_about_text(links: TermLinks, zone: tzinfo = UTC) -> str:
         + ("  knowledge\n" if knowledge else "")
         + "".join(knowledge)
         + _carried(links)
+        + _modelled(links)
+    )
+
+
+def _modelled(links: TermLinks) -> str:
+    """The model of a term, `model (N)` for N types, each with its fields; empty for none."""
+    types = [(each.path, made) for each in links.model for made in each.types]
+    if not types:
+        return ""
+    return f"  model ({len(types)})\n" + "".join(
+        f"    {made.name}{f'({", ".join(made.bases)})' if made.bases else ''}  {path}\n"
+        + "".join(f"      {one.name}: {one.annotation}\n" for one in made.fields)
+        for path, made in types
     )
 
 

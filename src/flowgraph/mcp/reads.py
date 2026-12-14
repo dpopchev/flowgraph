@@ -130,9 +130,9 @@ KNOWLEDGE = Tool(
 
 ABOUT = Tool(
     "about",
-    "List the links of a work item, Feature, term or file; with through true, of a term, the "
-    "live lines about it and its upper terms, their files and open work items; id may be a "
-    "list of ids",
+    "List links of a work item, Feature, term (and model) or file; through true, "
+    "of a term, the live lines about it and its upper terms, files and open work items; id may "
+    "be a list of ids",
     AboutArguments,
     _about,
 )

@@ -17,6 +17,7 @@ from flowgraph.about.links import (
     TermLinks,
     Touching,
 )
+from flowgraph.about.modelled import ModelFile
 from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.knowledge.model import KnowledgeRow, knowledge_fields, with_refs
 from flowgraph.store.store import KINDS
@@ -92,6 +93,22 @@ def _term(links: TermLinks) -> Part:
             {**entry_part(line.entry), "via": line.via or None} for line in links.knowledge
         ],
         "files": [{"path": each.path, "items": each.items} for each in links.files],
+        "model": [_modelled(each) for each in links.model],
+    }
+
+
+def _modelled(each: ModelFile) -> Part:
+    """A module of the model of a term: its path and its types with their bases and fields."""
+    return {
+        "path": each.path,
+        "types": [
+            {
+                "name": made.name,
+                "bases": list(made.bases),
+                "fields": [{"name": one.name, "annotation": one.annotation} for one in made.fields],
+            }
+            for made in each.types
+        ],
     }
 
 

@@ -23,68 +23,101 @@ invariants = [
 
 [[tasks]]
 id = "T-1677"
-state = "backlog"
+state = "completed"
 title = "Write the criterion of S-0294 as a strict xfail test -> tests/functional/test_about_model.py holds its Given, When and four invariants"
 description = "Changes tests/functional/test_about_model.py alone, a new file. Setup in tmp_path: a record that holds the term order, and a Python module named order under a package of src that defines class Entity and class Order(Entity), Order with the annotated fields total: int and lines: list[Line]. Invariant 1: fgraph about order exits 0 and lists both types, the base Entity, the two fields with their annotations, in the text and in --format json, and the tool about of fgraph mcp answers the same JSON as the command. Invariant 2: a term no module is named after exits 0 with no model section in the text and an empty model list in the JSON. Invariant 3: with a second matched module that is not valid Python, exit 0, the other types still listed, the path of the broken module named on the error stream. Invariant 4: the files of tmp_path, the record included, are the same before and after the read. The mark stays on until the last Task of S-0294 removes it; under the mark the test is collected and reported xfailed.\nOut of bounds: every file under src; the helpers of the functional tests are used as they are."
 check = "uv run pytest -q tests/functional/test_about_model.py"
 guard = true
 expected_output = "The functional test tests/functional/test_about_model.py, marked pytest.mark.xfail(strict=True), that runs fgraph about order on a record of its own and asserts the four invariants of S-0294."
 created = 2026-12-14 07:19:58+00:00
+started = 2026-12-14 07:21:28+00:00
+completed = 2026-12-14 07:22:40+00:00
+commit = "0a9ee6326b264057e22c21cfdd2240963a3dbd52"
 
 [[tasks]]
 id = "T-1678"
-state = "backlog"
+state = "completed"
 title = "Add the reader of the types of a Python source -> types_of returns each top-level type with its bases and fields"
 description = "Changes src/flowgraph/about/model.py and tests/about/test_model.py, both new. types_of(source: str) -> list[ModelType] reads the source with ast and does no I/O. A type is a class defined at the top level of the module, in the order of the source. Its bases are the text of each positional base as ast.unparse gives it (Base, Generic[T]); a keyword argument of the class line (metaclass) is left out. A field is an annotated name of the class body (x: int, x: int = 0), its annotation the text of ast.unparse; a plain assignment, a method and a nested class are no fields. A source that is not valid Python raises SyntaxError, left to the caller. One test per behavior, each seen failing first: no class, one class with no base, bases, fields with and without a default, a plain assignment and a method left out, a nested class left out, the order of the source, SyntaxError.\nOut of bounds: the members of an Enum and a field set in a method are not listed, kept as the open Finding of S-0294; no other file."
 check = "uv run pytest -q tests/about/test_model.py"
 expected_output = "The module src/flowgraph/about/model.py with the frozen ModelField (name, annotation), the frozen ModelType (name, bases, fields) and the pure function types_of(source), and its tests in tests/about/test_model.py."
 created = 2026-12-14 07:20:05+00:00
+started = 2026-12-14 07:22:41+00:00
+completed = 2026-12-14 07:23:22+00:00
+commit = "20dbe8530caf9ac6dadd08f13bd1466092193388"
 
 [[tasks]]
 id = "T-1679"
-state = "backlog"
+state = "completed"
 title = "Add the read of the model of a term from the disk -> read_model returns the types of each matched module and the paths left out"
 description = "Changes src/flowgraph/about/modelled.py and tests/about/test_modelled.py, both new. read_model(name: str, root: Path) -> tuple[list[ModelFile], list[str]] is the one effect of the model: it reads the Python files under the src folder of root. The match of a term to a module is the shipped rule of fgraph shortfall, its function normal imported and never copied: a file whose stem agrees with the term is read; a folder whose name agrees is a package and every Python file under it, at any depth, is read; a name that starts with _ or . is skipped as the shipped rule skips it, written here in one small private function. Each file read is one ModelFile, its path a posix path from root, the list sorted by path, its types those of types_of. A file that is not valid Python gives no ModelFile and its path joins the second list; the others are kept. A root with no src folder gives two empty lists. Tests on tmp_path, each seen failing first: a file by its stem, the trailing s, the hyphen read as an underscore, a package by its folder, a name starting with _ skipped, a broken file left out and listed, no src.\nOut of bounds: the modules of fgraph shortfall are imported and not changed; if importing them from the about package closes a pair of subpackages that the test of subpackage imports refuses, block this Task with that line and change nothing else."
 check = "uv run pytest -q tests/about/test_modelled.py"
 expected_output = "The module src/flowgraph/about/modelled.py with the frozen ModelFile (path, types) and read_model(name, root), which returns the ModelFile list of the modules named after the term and the list of the paths that are not valid Python, and its tests in tests/about/test_modelled.py."
 created = 2026-12-14 07:20:15+00:00
+started = 2026-12-14 07:23:25+00:00
+completed = 2026-12-14 07:24:17+00:00
+commit = "f607963c437d0d52728eda7fa1f3210e22e665bd"
 
 [[tasks]]
 id = "T-1680"
-state = "backlog"
+state = "completed"
 title = "Add the model to the answer of fgraph about of a term -> the text lists model (N) and the JSON holds the key model"
 description = "Changes src/flowgraph/about/links.py, src/flowgraph/about/view.py, src/flowgraph/about/text.py, src/flowgraph/about/document.py, src/flowgraph/mcp/reads.py, tests/about/test_model_text.py (new) and tests/about/test_about_document.py. In src/flowgraph/about/links.py the links of a term gain model, a list of ModelFile, and unread, a list of paths, each with an empty default so every present constructor stands. In src/flowgraph/about/view.py the links of a term are built with read_model of the term and the root of the tree, the root read as fgraph shortfall reads it; the file stands at 229 lines and must stay at or below 250. In src/flowgraph/about/text.py the text of a term gains, after the files section and only for a model that is not empty, the heading \"  model (N)\" with N the count of types, then per type \"    NAME(BASES)  PATH\" and under it per field \"      FIELD: ANNOTATION\"; an empty model prints nothing, so the text of a term with none is unchanged. In src/flowgraph/about/document.py the document of a term gains the key model: a list of {path, types}, each type {name, bases, fields}, each field {name, annotation}; [] for none. In src/flowgraph/mcp/reads.py the description of the tool about names the model of a term. In tests/about/test_about_document.py the list of the keys of a term gains model, the one existing test the draft saw fail. The new tests are seen failing first: the section for one and for two types, a type with no base and no field, no section for an empty model, the JSON shape, [] for none.\nOut of bounds: the warning for a file that is not valid Python is the next Task; the docs are a later Task; a test that pins the description of the tool, if the suite holds one, is reported in the hand-back and not edited."
 check = "uv run pytest -q tests/about/test_model_text.py tests/about/test_about_document.py"
 expected_output = "fgraph about TERM prints, after its files, a section model (N) with one line per type and one per field, only when the model is not empty; its --format json holds the key model, a list that is empty for none; the tool about says so in its description."
 created = 2026-12-14 07:20:25+00:00
+started = 2026-12-14 07:24:20+00:00
+completed = 2026-12-14 07:33:26+00:00
+commit = "0225f6d2e0f685708233ca2256dc08093bce7554"
 
 [[tasks]]
 id = "T-1681"
-state = "backlog"
+state = "completed"
 title = "Name a module that is not valid Python on the error stream -> fgraph about of its term exits 0 with a warning line and the rest of the model"
 description = "Changes src/flowgraph/about/said.py (new), src/flowgraph/about/__init__.py, src/flowgraph/parser/views.py and tests/about/test_model_unread.py (new). src/flowgraph/about/said.py holds about_said, which builds what the command says for one id: the text or the JSON that about_item gives today as its output, and one warning line per path of the unread list of the links of a term. src/flowgraph/about/__init__.py exports it. In src/flowgraph/parser/views.py the branch of about for a single id returns it, so the warning reaches the error stream; about_item keeps its signature and its callers. With --format json the output stays the JSON alone and the warning goes on the error stream. Tests, each seen failing first: one broken module gives one line with its path and the term, two give two lines, none gives no line, exit 0 each time, the JSON on the output unchanged by the warning.\nOut of bounds: the tool about answers the JSON alone and carries no warning, kept as the open Finding of S-0294; fgraph about of several ids is not changed."
 check = "uv run pytest -q tests/about/test_model_unread.py"
 expected_output = "fgraph about TERM, where a module named after the term is not valid Python, exits 0, prints the types of the other modules, and writes one line per such path on the error stream: \"fgraph: warning: PATH is not valid Python: left out of the model of TERM\"."
 created = 2026-12-14 07:20:34+00:00
+started = 2026-12-14 07:33:30+00:00
+completed = 2026-12-14 07:35:18+00:00
+commit = "bc3a7cf1f9e6c6692d8def5de2fbdb461b183f4f"
 
 [[tasks]]
 id = "T-1682"
-state = "backlog"
+state = "completed"
 title = "Write the model of a term in the docs -> docs/reference.md, docs/domain-model.md and README.md show it"
 description = "Changes docs/reference.md, docs/domain-model.md and README.md. In docs/reference.md, after the paragraph on the files of a term under fgraph about: the text and the JSON of the model, an example whose heading is model (2), the rule that matches a term to a module or package as shipped, what a type, a base and a field are (a top-level class, its positional bases, its annotated names), and the warning line for a module that is not valid Python. In docs/domain-model.md, in the contract of about of a term: the model is derived and nothing is stored (the decision of Q-0019), it reads Python types alone, the relation of two words shows as a field, and what is left out: the members of an Enum, a field set in a method, a type defined only in the init module of a package, a type whose name matches a term while its module is named after another. In README.md, where fgraph about is described: one sentence that a term lists the types of its module with their bases and fields. Plain ASCII, the lines wrapped as the lines around them.\nOut of bounds: no file under src or tests."
 check = "grep -q 'model (2)' docs/reference.md && grep -q 'bases and fields' docs/domain-model.md && grep -q 'bases and fields' README.md"
 expected_output = "docs/reference.md shows the section model (2) of fgraph about of a term with an example in text and JSON; docs/domain-model.md and README.md say a term lists the types of its module with their bases and fields."
 created = 2026-12-14 07:20:42+00:00
+started = 2026-12-14 07:35:23+00:00
+completed = 2026-12-14 07:35:56+00:00
+commit = "d4ea7b13c642faead7ecfa4ee21d141a3113ceb6"
 
 [[tasks]]
 id = "T-1683"
-state = "backlog"
+state = "completed"
 title = "Remove the xfail mark of the criterion of S-0294 -> tests/functional/test_about_model.py runs green"
 description = "Changes tests/functional/test_about_model.py alone: the mark is removed and nothing of what the test asserts is weakened. A part of the test that does not pass is a defect of an earlier Task of S-0294 and is reported in the hand-back, never fixed by editing the assert. It is the last Task of S-0294, so the gate of the landing finds no criterion mark left; make check is run before its commit.\nOut of bounds: every file under src and docs."
 check = "uv run pytest --runxfail -q tests/functional/test_about_model.py && ! grep -q 'xfail' tests/functional/test_about_model.py"
 guard = true
 expected_output = "tests/functional/test_about_model.py without its xfail mark, passing: the Given, the When and the four invariants of S-0294 hold end to end, in the text, the JSON and the tool about."
 created = 2026-12-14 07:20:49+00:00
+started = 2026-12-14 07:35:59+00:00
+completed = 2026-12-14 07:48:56+00:00
+commit = "4c4edea03fe6ab2c28032c43d00bcf16252fb2a0"
+
+[[tasks]]
+id = "T-1684"
+state = "completed"
+title = "Read the links of fgraph about of one id once in about_said -> about of a file makes one git read again"
+description = "Changes src/flowgraph/about/said.py alone. As T-1681 committed it at bc3a7cf1f, about_said calls about_item and then reads the links again for the warning, so fgraph about of a file reads git twice and the functional test of its one git read fails (the rule of B-0139#1), which make check showed before the last Task. about_said reads the links once and renders the answer and the warnings from them; what fgraph about prints, on the output and on the error stream, is unchanged for an item, a term and a file, in text and in JSON. The check fails at bc3a7cf1f and passes with the change; the tests of T-1681 keep passing.\nOut of bounds: every other file; about_item keeps its signature and its callers; the body of the rendering that the two functions now share is filed as an Upkeep of its own and is not merged here."
+check = "uv run pytest -q tests/functional/test_about_file_reads.py tests/about/test_model_unread.py"
+expected_output = "A change in src/flowgraph/about/said.py: about_said reads the links of its id once and builds the text or the JSON and the warning lines from that one read, so the functional test of the one git read of fgraph about of a file passes again."
+created = 2026-12-14 07:44:33+00:00
+started = 2026-12-14 07:45:10+00:00
+completed = 2026-12-14 07:45:42+00:00
+commit = "5f97516e97402b20694718bf86dbacb3f5635d20"
 
 [[knowledge]]
 kind = "finding"
@@ -95,3 +128,8 @@ about = [
     "model",
     "term",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1684 is added to S-0294 after its start, worked before T-1683: it changes src/flowgraph/about/said.py, the output of the closed T-1681, so that about_said reads the links once. Why: make check, run before the commit of T-1683, failed on the functional test of the one git read of fgraph about of a file (B-0139#1), about_said of T-1681 reading the links twice; lane sonnet-s0294 blocked T-1683 waiting on the coordinator, its commit refusing a file its brief does not name. The check, the expected output and the description of T-1683 are unchanged, and so are the Given, the When and the four invariants of S-0294. Not taken: naming the file in the started T-1683, a change of a started Task. Other deviations of the lane, read at its hand-back and kept as built: a type with no base prints as NAME and its path, with no empty parentheses; a module read that holds no type stays in the JSON as its path with an empty list of types, while the text counts types; a file that cannot be decoded is left out and named as one that is not valid Python; the description of the tool about is shortened so the size of the tools array stays under its ceiling, the tests that pin it not edited. The rendering the two functions share is filed as U-0123. Added by the coordinator on 2026-12-14."
+noted = 2026-12-14 07:44:43+00:00

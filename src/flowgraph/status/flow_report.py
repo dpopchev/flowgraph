@@ -102,13 +102,17 @@ def flow_report(
     )
 
 
+def week_label(week: int) -> str:
+    """The words of a window: `this week` for the first, then `1 week ago`, `2 weeks ago`."""
+    return "this week" if week == 0 else f"{week} week{'s' if week > 1 else ''} ago"
+
+
 def report_text(report: FlowReport) -> str:
     """The report as lines: one per window, this week first, then the median and the longest."""
     lines = [f"throughput, completed per week, last {len(report.weeks)} weeks"]
     for week, count in enumerate(report.weeks):
-        label = "this week" if week == 0 else f"{week} week{'s' if week > 1 else ''} ago"
         lines.append(
-            f"  {label}  {count}  terms {report.terms[week]}  noted {report.noted[week]}"
+            f"  {week_label(week)}  {count}  terms {report.terms[week]}  noted {report.noted[week]}"
             f"  superseded {report.superseded[week]}"
         )
     lines.append(f"cycle time, last {report.last} completed work items")
@@ -148,12 +152,9 @@ def knowledge_lines(store: Store, items: Iterable[tuple[Kind, WorkItemRow]]) -> 
     return [line for each in (*held, *features) for line in each.knowledge]
 
 
-def flow_output(store: Store, now: datetime, weeks: int, last: int, format_: str) -> str:
-    """The text or the JSON of the flow of the whole record, read at that clock.
-
-    Raises FlowAskedError naming the count when weeks or last is below 1, and the word and the two
-    formats when the format is neither; the record is not read then.
-    """
+def check_asked(weeks: int, last: int, format_: str) -> None:
+    """Raise FlowAskedError naming the count when weeks or last is below 1, and the word and the
+    two formats when the format is neither; the flow of the whole record and that of a term ask."""
     for name, count in (("--weeks", weeks), ("--last", last)):
         if count < 1:
             raise FlowAskedError(f"{name} {count} is below 1, the least it counts")
@@ -161,6 +162,14 @@ def flow_output(store: Store, now: datetime, weeks: int, last: int, format_: str
         raise FlowAskedError(
             f"--format {format_!r} is not {TEXT} or {JSON}, the two formats of flow"
         )
+
+
+def flow_output(store: Store, now: datetime, weeks: int, last: int, format_: str) -> str:
+    """The text or the JSON of the flow of the whole record, read at that clock.
+
+    Raises FlowAskedError as check_asked does; the record is not read then.
+    """
+    check_asked(weeks, last, format_)
     reader = timed(store, lambda: now)
     items = [(kind, row) for kind in KINDS for row in reader.find_work_item_rows(kind)]
     lines = knowledge_lines(store, items)

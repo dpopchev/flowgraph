@@ -37,7 +37,8 @@ def term_files_here(
     """The files of `term_files` for the record of the store, read from the git of the directory.
 
     Empty outside a git work tree. The folder of the record is left out when it is inside the work
-    tree; a record outside it has no file to leave out.
+    tree; a record outside it has no file to leave out. Git is read once for the commits of every
+    item about the term, never once per commit.
     """
     work_tree = open_git(directory)
     if work_tree is None:
@@ -45,7 +46,16 @@ def term_files_here(
     top = work_tree.path.resolve()
     folder = record.resolve()
     under = f"{folder.relative_to(top).as_posix()}/" if folder.is_relative_to(top) else None
-    return term_files(name, rows_by_id(store).values(), work_tree.changed_files, under)
+    rows = list(rows_by_id(store).values())
+    commits = [
+        commit
+        for row in rows
+        if row.state == COMPLETED and name in row.about
+        for commit in (row.commit, *(task.commit for task in row.tasks))
+        if commit
+    ]
+    answered = work_tree.changed_files_of(commits)
+    return term_files(name, rows, answered.get, under)
 
 
 def term_files(

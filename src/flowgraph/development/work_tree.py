@@ -8,6 +8,7 @@ steps of a landing and of a release are in flowgraph.development.steps.
 from collections.abc import Callable, Iterable, Sequence
 from contextlib import AbstractContextManager
 from dataclasses import dataclass
+from datetime import datetime
 from functools import partial
 from pathlib import Path
 
@@ -20,6 +21,7 @@ from flowgraph.development import (
     history_git,
     pull_git,
     rename_git,
+    since_git,
     tag_git,
     uncommitted_git,
 )
@@ -34,6 +36,7 @@ from flowgraph.development.no_steps import (
     ignores_nothing,
     keeps_sha,
     knows_identity,
+    knows_no_changes,
     knows_no_commit,
     knows_no_commits,
     lists_no_change,
@@ -87,6 +90,10 @@ class WorkTree:
     changed_files_of: Callable[[Iterable[str]], dict[str, list[str] | None]] = knows_no_commits
     """changed_files_of(commits) -> each commit given, an empty text left out, with what
     changed_files answers for it, read from git all at once, however many (B-0139)."""
+    changes_since: Callable[[datetime], list[tuple[datetime, list[str]]]] = knows_no_changes
+    """changes_since(since) -> the committer time in UTC and the paths from the top of each commit
+    of the history of HEAD committed at or after since, a merge by what it brought to its first
+    parent, newest first, read with one git command | [] on a repository with no commit."""
     uncommitted_files: Callable[[], list[str]] = lists_no_change
     """uncommitted_files() -> the paths from the top, sorted, once each: tracked and differing
     from HEAD, and untracked not ignored | refuses: a repository with no commit."""
@@ -160,6 +167,7 @@ def open_git(directory: Path) -> WorkTree | None:
         ignores=partial(git.ignores, top),
         changed_files=partial(git.changed_files, top),
         changed_files_of=partial(changed_git.changed_files_of, top),
+        changes_since=partial(since_git.changes_since, top),
         uncommitted_files=partial(uncommitted_git.uncommitted_files, top),
         branch_files=partial(uncommitted_git.branch_files, top, MAIN),
         landing=LandingSteps(

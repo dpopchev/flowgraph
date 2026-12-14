@@ -1413,6 +1413,62 @@ fgraph flow --weeks 2 --last 1 --format json
 # }
 ```
 
+`fgraph flow --about TERM` (S-0295) prints the movement of one term in the same weeks, `--weeks N`,
+this week first: the work items completed directly about the term, never about a term below it, and
+the commits that changed a file of the term. The files of a term are those `fgraph about TERM`
+lists, with the coarseness that read states (a file of an item about two terms is carried by both,
+and the folder of the record is left out); a commit is any commit of the history of the checkout,
+whichever item made it or none, counted once whatever the number of its files, in the week of its
+committer date, a merge by what it brought to its first parent, so a commit of a side branch is not
+counted on its own date. Outside a git work tree the term has no file and the commits are 0. Then
+it lists the open Bugs about the term, those in the Backlog or in progress, and the work items
+about it that can start, read as `fgraph status` reads it, with the limit of the configuration;
+each by its id, a Feature never. `--format json` prints the same numbers as one document with the
+sorted keys `about`, `can_start`, `commits`, `completed` and `open_bugs`. `--last` is read and not
+used with a term. A name that is no term is refused with exit 2, naming it. `fgraph flow` with no
+`--about` prints what it printed before.
+
+```sh
+fgraph flow --about shipment --weeks 3
+# term shipment, last 3 weeks
+#   this week  completed 1  commits 1
+#   1 week ago  completed 1  commits 1
+#   2 weeks ago  completed 0  commits 1
+# open Bugs (2)
+#   B-0001
+#   B-0002
+# can start (1)
+#   S-0004
+```
+
+```sh
+fgraph flow --about shipment --weeks 3 --format json
+# {
+#   "about": "shipment",
+#   "can_start": [
+#     "S-0004"
+#   ],
+#   "commits": {
+#     "weeks": [
+#       1,
+#       1,
+#       1
+#     ]
+#   },
+#   "completed": {
+#     "weeks": [
+#       1,
+#       1,
+#       0
+#     ]
+#   },
+#   "open_bugs": [
+#     "B-0001",
+#     "B-0002"
+#   ]
+# }
+```
+
 ```sh
 fgraph status --format json
 # {

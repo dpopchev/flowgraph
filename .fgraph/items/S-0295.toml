@@ -24,58 +24,76 @@ invariants = [
 
 [[tasks]]
 id = "T-1685"
-state = "backlog"
+state = "completed"
 title = "Write the criterion of S-0295 as a strict xfail test -> tests/functional/test_flow_about.py holds its Given, When and four invariants"
 description = "Changes tests/functional/test_flow_about.py (new) and tests/functional/fake_git.py. In tests/functional/fake_git.py the fake gains dates, a dict of sha to datetime, and a helper dated(sha, when); nothing reads them yet. The test builds at a fixed clock: a term; two completed Stories about it whose commits changed one file each, dated in different weeks; one commit of no item of the term that changed one of those files, dated; one open Bug about it in the Backlog and one started; a Story about it in the Backlog that can start; one completed Story about another term. Invariant 1: with --weeks 3, the counts per week of the work items completed about the term and of the commits that changed its files, in the text and in --format json. Invariant 2: the ids of the two open Bugs and of the Story that can start. Invariant 3: --about of a name that is no term exits 2 and the error line names it. Invariant 4: fgraph flow with no --about prints the text and the JSON it prints today, asserted outside the mark or with a positive assert so the strict mark holds. The mark stays on until the last Task of S-0295 removes it.\nOut of bounds: every file under src."
 check = "uv run pytest -q tests/functional/test_flow_about.py"
 guard = true
 expected_output = "The functional test tests/functional/test_flow_about.py, its tests marked pytest.mark.xfail(strict=True), that runs fgraph flow --about on the fake git at a fixed clock and asserts the four invariants of S-0295; the fake git of tests/functional/fake_git.py holds a date per commit."
 created = 2026-12-14 08:05:27+00:00
+started = 2026-12-14 08:06:59+00:00
+completed = 2026-12-14 08:09:38+00:00
+commit = "232c29311555d0baaa72b56bc1b2611f90b0798d"
 
 [[tasks]]
 id = "T-1686"
-state = "backlog"
+state = "completed"
 title = "Add the read of the commits since a time -> the work tree answers the time and the files of each commit in one git command"
 description = "Changes src/flowgraph/development/since_git.py (new), src/flowgraph/development/no_steps.py, src/flowgraph/development/work_tree.py, tests/functional/fake_git.py and tests/development/commit/test_changed_since.py (new). src/flowgraph/development/since_git.py holds the adapter: one run of git log bounded by the time asked, first parent, the names of the files, the committer time, parsed into a list of (datetime, list of paths). src/flowgraph/development/no_steps.py gains the answer of a work tree with no git, an empty list. src/flowgraph/development/work_tree.py (202 lines) gains the field changes_since and its binding. tests/functional/fake_git.py gains the method that answers from dates, counts its reads, and is bound where the fake is opened. tests/development/commit/test_changed_since.py runs real git in tmp_path with the identity and the committer dates given by the environment of each commit, never by git config: two commits dated apart, a merge, a commit before the time asked, an empty repository. Each test is seen failing first.\nOut of bounds: the commands, the parser and the status package; the read of the files of one commit stays as it is."
 check = "uv run pytest -q tests/development/commit/test_changed_since.py"
 expected_output = "The work tree answers changes_since(since): for each commit of the history of HEAD committed at or after since, its committer time in UTC and the files it changed, a merge by what it brought to its first parent, read with one git command; with no git it answers an empty list; the fake git answers it from its dates and counts its reads."
 created = 2026-12-14 08:05:36+00:00
+started = 2026-12-14 08:09:40+00:00
+completed = 2026-12-14 08:11:29+00:00
+commit = "1ea3689b376cbb22b013a759a9ae278bbbb1be58"
 
 [[tasks]]
 id = "T-1687"
-state = "backlog"
+state = "completed"
 title = "Read the files of a term with one git read -> fgraph about TERM asks git once, not once per commit"
 description = "Changes src/flowgraph/about/carried.py and tests/functional/test_about_term_reads.py (new). In src/flowgraph/about/carried.py the shell that reads the files of a term asks the work tree once for the files of all the commits, as fgraph about of a file does since B-0139, and hands the pure function its answers; the pure function keeps its signature. The new test builds four completed Stories about one term, each with a Task and a commit, runs fgraph about of the term, and asserts one read on the fake git and the same four ids and files listed as today. This is the read B-0139#1 left for when a term's read is seen slow: the movement of a term reads the files of a term on every run, and without it the cost is one git process per commit of the term.\nOut of bounds: the pure function of the files of a term and the read of the files of a file; what fgraph about of a term prints."
 check = "uv run pytest -q tests/functional/test_about_term_reads.py"
 expected_output = "A change in src/flowgraph/about/carried.py: the files of a term are read from the commits of the completed work items about it with one read of the files of several commits; fgraph about TERM lists the same files and ids as before."
 created = 2026-12-14 08:05:44+00:00
+started = 2026-12-14 08:11:32+00:00
+completed = 2026-12-14 08:12:44+00:00
+commit = "8f51ea862d15a308507178b4f9fdfa6f280ca8b0"
 
 [[tasks]]
 id = "T-1688"
-state = "backlog"
+state = "completed"
 title = "Write the movement of a term as a module -> flow_term_output answers the counts and the ids of a term, in text and JSON"
 description = "Changes src/flowgraph/status/flow_term.py (new), src/flowgraph/status/flow_report.py and tests/status/test_flow_term.py (new). TermFlow holds the term, the counts per week of the work items completed and of the commits, the ids of the open Bugs and the ids of the work that can start. Completed: the completed work items directly about the term, never about a term below it, counted in the windows fgraph flow already uses. Commits: each commit since the start of the oldest week asked that changed at least one file of the term, counted once whatever the number of its files, in the same windows; the files of the term are those fgraph about of the term lists, the folder of the record left out; outside a git work tree the files are none and the counts are 0. Open Bugs: the Bugs about the term in the Backlog or in progress, a blocked one included, in the order of the record. Can start: the work items about the term among those fgraph status says can start, read with the limit of the configuration; a Feature is not listed. Text: the line \"term NAME, last N weeks\", one line per week \"  this week  completed 2  commits 5\" in the words fgraph flow uses for the weeks, then \"open Bugs (N)\" and \"can start (N)\" each with its ids indented under it, a list with no id left out. JSON, keys sorted: about, can_start, commits {weeks}, completed {weeks}, open_bugs. In src/flowgraph/status/flow_report.py (177 lines) the check of the weeks, the last and the format asked moves into one function both outputs call; its public names stay. Tests, each seen failing first: the pure term_flow on rows and a fake read, a commit that changed two files counted once, a term with no file, the text, the JSON, the unknown term.\nOut of bounds: the command line and its parser, wired in the last Task; --last is read and not used with a term, said in the docs; if importing the about or the development package from the status package closes a pair of subpackages the suite refuses, block this Task with that line and change nothing else."
 check = "uv run pytest -q tests/status/test_flow_term.py"
 expected_output = "The module src/flowgraph/status/flow_term.py with the frozen TermFlow, the pure term_flow, the text and the JSON of it, and the shell flow_term_output; a name that is no term raises the refusal of flow, naming it."
 created = 2026-12-14 08:05:55+00:00
+started = 2026-12-14 08:12:47+00:00
+completed = 2026-12-14 08:15:49+00:00
+commit = "3d8060ad66f29001762ddf5ac6816417cd4deeff"
 
 [[tasks]]
 id = "T-1689"
-state = "backlog"
+state = "completed"
 title = "Write the movement of a term in the reference -> docs/reference.md shows fgraph flow --about"
 description = "Changes docs/reference.md alone. After the examples of fgraph flow: what is counted (the work items completed directly about the term; the commits that changed a file of the term, any commit of the history of main, a merge by what it brought to its first parent, each commit once; the files of a term as fgraph about lists them, with the coarseness that read states), that the open Bugs are those in the Backlog or in progress, that the work that can start is read as fgraph status reads it, that --last is read and not used with a term, that a name that is no term is refused with exit 2, and that fgraph flow with no --about is unchanged. The example holds the text and the JSON the functional test of S-0295 asserts. Plain ASCII, the lines wrapped as the lines around them.\nOut of bounds: the domain model and the readme, which hold no text of fgraph flow; every file under src and tests."
 check = "grep -q -F -- 'fgraph flow --about' docs/reference.md"
 expected_output = "docs/reference.md shows fgraph flow --about TERM after the examples of fgraph flow: a paragraph and an example of its text and of its JSON."
 created = 2026-12-14 08:06:05+00:00
+started = 2026-12-14 08:15:52+00:00
+completed = 2026-12-14 08:16:16+00:00
+commit = "a48fb4f9c3b54378889cf9b2690023dccb7cab38"
 
 [[tasks]]
 id = "T-1690"
-state = "backlog"
+state = "completed"
 title = "Wire --about into fgraph flow and remove the xfail mark -> the criterion of S-0295 runs green"
 description = "Changes src/flowgraph/parser/flow.py, src/flowgraph/cli.py and tests/functional/test_flow_about.py. In src/flowgraph/parser/flow.py the command flow gains the option --about TERM with its help line. In src/flowgraph/cli.py (226 lines, at or below 250 after) the case of flow calls the output of the movement of a term when --about is given and the present output otherwise. In tests/functional/test_flow_about.py the xfail mark is removed in this same commit, since the wiring is what makes the marked tests pass and a strict mark left on would fail the suite; nothing the test asserts is weakened. A part of the test that does not pass is a defect of an earlier Task of S-0295, reported in the hand-back and never fixed by editing the assert. It is the last Task of S-0295: make check is run before its commit.\nOut of bounds: the module of the movement of a term and the docs; a fix to the output of an earlier Task is a new Task asked of the coordinator."
 check = "uv run pytest -q --runxfail tests/functional/test_flow_about.py && ! grep -q 'xfail' tests/functional/test_flow_about.py"
 expected_output = "fgraph flow takes --about TERM and prints the movement of the term, its help naming the option; with no --about it prints what it prints today; tests/functional/test_flow_about.py holds no xfail mark and passes."
 created = 2026-12-14 08:06:15+00:00
+started = 2026-12-14 08:16:19+00:00
+completed = 2026-12-14 08:21:56+00:00
+commit = "dc831ec30c480b3a0cf77a2ac3035f03a413179f"
 
 [[knowledge]]
 kind = "finding"

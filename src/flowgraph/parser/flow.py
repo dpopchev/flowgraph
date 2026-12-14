@@ -29,6 +29,13 @@ def flow_command(commands: Commands) -> argparse.ArgumentParser:
         help="the last completed work items whose cycle time it takes: 10 by default, at least 1",
     )
     flow.add_argument(
+        "--about",
+        metavar="TERM",
+        help="print the movement of this term instead: the work items completed about it and "
+        "the commits that changed its files per week, its open Bugs and the work that can "
+        "start; --last is not used",
+    )
+    flow.add_argument(
         "--format",
         default=TEXT,
         metavar="FORMAT",

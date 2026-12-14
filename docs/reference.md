@@ -19,8 +19,9 @@ fgraph show S-0001#1        # the knowledge line of that ref, whole, with what s
 ```
 
 `fgraph terms --format json` prints the same terms as one JSON list ordered by name, each with
-name, means, is_a (the terms it is a kind of) and part_of (the terms it is part of), [] for a
-record with no term.
+name, means, is_a, part_of and side. is_a and part_of hold the terms it is a kind of and part of,
+[] for none. side is "project" or "process", read from the name alone: "process" for the 22 names
+the process of fgraph holds, "project" for every other term. A record with no term prints [].
 
 `fgraph terms --format mermaid` draws the same terms as a Mermaid flowchart. For the three terms
 invoice, credit-note (a kind of invoice) and invoice-line (part of invoice) it prints:

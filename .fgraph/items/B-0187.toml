@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "S-0301"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0187 on 2026-12-15 on main after cef15acfc, each command once. fgraph add task --help: exit 0; TITLE reads \"an action verb and its work object, with no arrow or target state; its result is written in --output\"; --output reads \"the expected output: the result of the Task, written once here\". Control: fgraph add story --help, exit 0, TITLE reads \"what is true once the Story is completed\", with no \"action verb\". Control: git grep -n -e \"the artifact and its target state\" -e \"a verb, the artifact\" -- src docs README.md in the checkout, exit 1, no line. Not run on main: the listing of the tool add_task over stdio; the lane read its title in the worktree as \"an action verb and its work object, with no arrow or target state\", the listed tools at 19706."
+on = 2026-12-14 23:06:52+00:00
+
 [criterion]
 observed = "fgraph add task --help exits 0 and describes the title as \"a verb, the artifact and its target state\""
 expected = "fgraph add task --help exits 0 and describes the title as an action verb and its work object, and says that the result is written in --output"

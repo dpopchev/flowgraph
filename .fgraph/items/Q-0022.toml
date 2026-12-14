@@ -1,0 +1,22 @@
+id = "Q-0022"
+state = "backlog"
+title = "Settled: what says the side of a knowledge line"
+description = "A side on a term does not by itself split the lines: Q-0020#1 (a rule of the domain: a cycle across is-a and part-of is allowed) and S-0229#6 (a note on a plan: three Tasks, complexity medium) are both about term alone. The Spike decides what the reads of lines of F-0054 filter by, before they are built.\nfalsified by: no option places 40 of the 50 sampled lines on the right side.\nbudget: one sample of 50 lines, one session."
+parent = "F-0054"
+about = [
+    "knowledge-line",
+    "side",
+]
+complexity = "medium"
+created = 2026-12-14 11:34:33+00:00
+
+[criterion]
+options = [
+    "the sides of the terms the line is about",
+    "a side given to the line when it is noted",
+    "the kind and the mark of the line as they are",
+]
+measures = [
+    "of a sample of 50 live standing lines of the record of flowgraph, each read as a rule of the domain or as a note on how work was planned or done, how many the option places on the right side",
+    "the writes of the record the option changes",
+]

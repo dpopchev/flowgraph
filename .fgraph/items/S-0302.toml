@@ -1,5 +1,5 @@
 id = "S-0302"
-state = "backlog"
+state = "started"
 title = "fgraph add bug and fgraph amend take a seen on that is a version or a commit alone"
 description = "Filed as written from an inbox note of the session of the instructions of the developer, of 2026-12-14 (align fgraph), its last output wanted: fgraph add bug and fgraph amend check --seen-on as a version or a commit sha; today it is free text, and the instructions ask the output of fgraph --version. Constraint of the note: a new refusal prints the line that fixes it. Not said by the note and left to its drafter, reported before its lane starts: which spellings of a version are taken (the output of fgraph --version, as \"fgraph 0.57.0\", a tag as v0.57.0, a bare 0.57.0), whether a sha is checked against the repository or by its form alone, the Bugs the record already holds, and the seen on a verify with no writes for the Bug it files."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-14 09:07:51+00:00
+started = 2026-12-14 18:29:14+00:00
+agent = "haiku-s0302"
 
 [criterion]
 given = "a record"

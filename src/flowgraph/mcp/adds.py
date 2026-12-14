@@ -98,6 +98,9 @@ class FeatureArguments(_Item):
 class TaskArguments(_Item):
     """The arguments of add_task: the work item it is written for and its expected output."""
 
+    title: str = Field(
+        description="an action verb and its work object, with no arrow or target state"
+    )
     parent: str = Field(description="the work item it is written for")
     output: str = Field(description="the expected output")
     check: str | None = Field(

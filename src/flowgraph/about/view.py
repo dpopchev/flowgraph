@@ -10,16 +10,13 @@ each term it is part of or a kind of, and those above them, to any depth.
 """
 
 from collections.abc import Sequence
-from datetime import UTC, tzinfo
 from pathlib import Path
 from typing import assert_never
 
 from flowgraph.about.carried import term_files_here
-from flowgraph.about.document import TEXT, about_json, chosen_about_format
 from flowgraph.about.file import file_links, is_file_here, is_governed, is_touched
 from flowgraph.about.links import (
     About,
-    FileLinks,
     ItemLinks,
     Linked,
     Reached,
@@ -28,11 +25,10 @@ from flowgraph.about.links import (
 )
 from flowgraph.about.modelled import read_model
 from flowgraph.about.term import terms_above
-from flowgraph.about.text import file_text, item_text, term_about_text
 from flowgraph.across.knowledge_list import collected, newest_first
 from flowgraph.across.knowledge_supersede import superseded_rows
 from flowgraph.across.relation_depends import bucketed, record_standing
-from flowgraph.across.term_item import items_about, term_head
+from flowgraph.across.term_item import items_about
 from flowgraph.brief.model import TermLine
 from flowgraph.development.commit import OpenGit
 from flowgraph.feature import FeatureDetail, feature_bucket, feature_detail
@@ -199,36 +195,5 @@ def about_links(item: str, store: Store, directory: Path, open_git: OpenGit, rec
             return _feature_links(detail, feature, store)
         case WorkItemId() as work_item:
             return _item_links(store.find_work_item_detail(work_item), store)
-        case _ as unreachable:
-            assert_never(unreachable)
-
-
-def about_item(
-    item: str,
-    store: Store,
-    directory: Path,
-    open_git: OpenGit,
-    record: Path,
-    format_: str = TEXT,
-    zone: tzinfo = UTC,
-) -> str:
-    """What fgraph about gives of what is named: a work item, a Feature, a term or a file.
-
-    The links of `about_links`, as JSON or worded as text, a term after its head, the words of
-    `fgraph show`. The format is text or json, chosen first: raises AboutFormatError naming both
-    for another, before anything is read. Raises what `about_links` raises. The days of the text
-    are in the zone.
-    """
-    chosen = chosen_about_format(format_)
-    links = about_links(item, store, directory, open_git, record)
-    if chosen != TEXT:
-        return about_json(links)
-    match links:
-        case ItemLinks():
-            return item_text(links, zone)
-        case TermLinks():
-            return term_head(links.name, store, zone) + term_about_text(links, zone)
-        case FileLinks():
-            return file_text(links, zone)
         case _ as unreachable:
             assert_never(unreachable)

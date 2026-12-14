@@ -22,10 +22,10 @@ def about_said(
     format_: str = TEXT,
     zone: tzinfo = UTC,
 ) -> Said:
-    """The answer of `about_item`, and a warning line for each module of a term not valid Python.
+    """The answer of fgraph about of one id, and a warning for each module not valid Python.
 
     The links are read once, so the git reads of a file stay one. The warning goes on the error
-    stream whatever the format, so the JSON stays the JSON alone. Raises what `about_item`
+    stream whatever the format, so the JSON stays the JSON alone. Raises what `about_links`
     raises, the format first, before anything is warned.
     """
     chosen = chosen_about_format(format_)

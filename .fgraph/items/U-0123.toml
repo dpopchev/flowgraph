@@ -22,19 +22,25 @@ then = "each of the six runs prints on the output and on the error stream what i
 
 [[tasks]]
 id = "T-1702"
-state = "backlog"
+state = "completed"
 title = "Pin the answers of fgraph about of one id -> the text, the JSON and the tool about of an item, a term and a file keep their bytes"
 description = "Changes tests/functional/test_about_one_id_answers.py alone, a new file. Why: an Upkeep lands with the behavior proven unchanged, and the drafter haiku-u0123 found three gaps in the tests of today: no test pins the whole text of fgraph about of one id through the command, none asserts an empty error stream for an item, a file or a term with no broken module, and none pins the tool about of one term or one file. The expected bytes are captured by running the command on the parent of this Task, in the record the test builds, and written into the test as literals; a date or a sha the fixture cannot fix is replaced in the assertion by its form, said in a comment of one line. The test uses the helpers of the functional tests as they are.\nOut of bounds: every file under src; every other test file; the helpers of the functional tests."
 check = "uv run pytest -q tests/functional/test_about_one_id_answers.py"
 guard = true
 expected_output = "The functional test file tests/functional/test_about_one_id_answers.py: on a record of its own with one work item, one term and one file, it runs fgraph about of each in text and with --format json, asserts each standard output equals the bytes the parent prints and each error stream is empty, and asserts the tool about of fgraph mcp answers the JSON of the command for the term and for the file."
 created = 2026-12-14 10:03:25+00:00
+started = 2026-12-14 10:03:51+00:00
+completed = 2026-12-14 10:05:23+00:00
+commit = "2f97015b7138f3bc5f69b629d2b2f11e7c85fea7"
 
 [[tasks]]
 id = "T-1703"
-state = "backlog"
+state = "completed"
 title = "Remove about_item from the about package -> about_said alone renders the answer of fgraph about of one id"
 description = "Changes src/flowgraph/about/view.py, src/flowgraph/about/said.py, src/flowgraph/about/__init__.py and tests/about/test_about_item.py. about_item has no caller in src: the command reaches about_said alone, which renders the same text and JSON and adds the warning of a module that is not valid Python. In src/flowgraph/about/view.py the definition of about_item leaves, with each import only it used (234 lines to about 199); src/flowgraph/about/said.py changes its docstring alone, where it names about_item; src/flowgraph/about/__init__.py drops the export; tests/about/test_about_item.py imports and calls about_said and asserts what it asserted. Run the whole of tests/about and tests/functional/test_about_one_id_answers.py, then make check before the commit. The rule B-0126#3 that governs src/flowgraph/about/view.py, the reading of a path with no slash, is kept as it is.\nOut of bounds: the body of about_said and its warnings; src/flowgraph/parser/views.py; src/flowgraph/cli.py; the docs, which do not name about_item."
 check = "! grep -rq about_item src tests"
 expected_output = "No definition, export or call of about_item is left in src or tests; the test of the refusal of a format calls about_said; the runs pinned by tests/functional/test_about_one_id_answers.py print what they printed."
 created = 2026-12-14 10:03:27+00:00
+started = 2026-12-14 10:05:28+00:00
+completed = 2026-12-14 10:13:40+00:00
+commit = "7913f79d73968a81ad4ca4234b0f224cf984ec49"

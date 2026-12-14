@@ -32,13 +32,14 @@ commit = "6789b2e823dd70677031b3850a8a049f5941df8d"
 
 [[tasks]]
 id = "T-1789"
-state = "backlog"
+state = "started"
 title = "Raise the ceiling of the listed tools by the measured forty-three characters"
 description = "Changes tests/mcp/tools/test_listed_size.py alone, as the standing line B-0154#2 rules: the ceiling is raised by the measured size, 19663 to 19706, in a Task that changes only that file. The forty-three characters are those of the description of the argument title of the tool add_task, \"an action verb and its work object, with no arrow or target state\", in place of the one every add tool shares, measured by the draft of haiku-b0187 on main at 4ff0efd4d.\nOut of bounds: every tool description, every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/mcp/tools/test_listed_size.py"
 guard = true
 expected_output = "CEILING of tests/mcp/tools/test_listed_size.py is 19706, with a comment line that says \"19706 with the title of the tool add_task named by its rule, B-0187\"; the test passes."
 created = 2026-12-14 22:51:43+00:00
+started = 2026-12-14 22:55:09+00:00
 
 [[tasks]]
 id = "T-1790"

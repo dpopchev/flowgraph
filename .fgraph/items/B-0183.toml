@@ -7,13 +7,13 @@ about = [
     "task",
     "spike",
 ]
-complexity = "low"
+complexity = "medium"
 created = 2026-12-14 11:32:21+00:00
 
 [criterion]
-observed = "fgraph complete of a started guard Task whose expected output holds the word wi/, at a commit that changes the item file of its Spike alone, exits non-zero and prints \"T-nnnn cannot complete: the commit SHA changes none of the files its brief names\"; fgraph amend refuses the expected output of the started Task, so the only way out is to remove the Task and add a copy without the word"
-expected = "not decided by the sender, one of two: fgraph complete completes the Task at that commit; or it refuses with a line that names the word wi/ as the path it read (the open Finding of this Bug holds the choice)"
-steps = "fgraph init; fgraph config set development.enabled true; fgraph add spike with one guard Task whose expected output holds the word wi/; fgraph start the Spike, then fgraph start the Task in its worktree; fgraph note the Spike --progress \"Proposed answer: x\"; fgraph complete the Task --commit SHA of that note"
+observed = "fgraph add task exits 0, prints \"added T-0001 to Q-0001\" and no line about the word wi/. The first fgraph complete exits 2 with the last line \"fgraph: error: T-0001 cannot complete: the commit SHA changes none of the files its brief names\". fgraph amend exits 2 with \"fgraph: error: T-0001 is started: its title, its output and its check are amended in Backlog alone\". The second fgraph complete exits 2 with the same line as the first: the Task cannot be completed, only removed and added again without the word."
+expected = "fgraph add task exits 0, prints \"added T-0001 to Q-0001\", and writes on stderr \"fgraph: warning: T-0001 is a guard Task of a Spike whose brief reads as paths: wi/; fgraph complete asks its commit to change one of them: write the brief without them\". The first fgraph complete exits 2 with the last line \"fgraph: error: T-0001 cannot complete: the commit SHA changes none of the files its brief names; its brief reads as paths: wi/\". fgraph amend exits 0 and prints \"amended T-0001 of Q-0001\". The second fgraph complete exits 0 and prints \"completed T-0001 of Q-0001 at SHA\"."
+steps = "git init; git commit --allow-empty -m init; fgraph init; fgraph config set development.enabled true; fgraph add spike \"Settle the probe\" --hypothesis \"if the probe runs, then the answer is yes\" --description with the lines \"falsified by: the probe fails\" and \"budget: one run\"; fgraph add task \"Write the progress note of the probe\" --parent Q-0001 --output \"a progress note on Q-0001 that opens with its answer, written in wi/\" --check true --guard; fgraph start Q-0001; in its worktree fgraph start T-0001; fgraph note Q-0001 --progress \"Proposed answer: x\"; fgraph complete T-0001 --commit SHA of that note; fgraph amend T-0001 --output \"a progress note on Q-0001 that opens with its answer\" --deviation \"the output drops the directory word\"; fgraph complete T-0001 --commit SHA again"
 seen_on = "0.58.0"
 
 [[knowledge]]

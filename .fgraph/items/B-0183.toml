@@ -1,5 +1,5 @@
 id = "B-0183"
-state = "started"
+state = "completed"
 title = "Cut the guard Tasks locked out of completing at a commit of the record alone by a slash word in their brief from every one to none"
 description = "Filed as written from the inbox note of the session of ~/.claude of 2026-12-14 (the work of its Spike Q-0017). Read in the source of 0.58.0 by its subagent, not run: complete scans the title, the expected output and the description of the Task; a word with a slash counts as a path whether or not a file of that name exists; the guard flag is not consulted; a one-segment directory word can match no changed file. Constraint: the rule that a commit must change a file its brief names stays for a Task that names a real file. Outputs wanted also: fgraph add task tells a guard Task whose brief holds a word complete would read as a path, while it can still be amended."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-14 11:32:21+00:00
 started = 2026-12-14 19:50:22+00:00
+completed = 2026-12-14 20:20:55+00:00
 agent = "sonnet-b0183"
+commit = "d683ca5ba"
 
 [criterion]
 observed = "fgraph add task exits 0, prints \"added T-0001 to Q-0001\" and no line about the word wi/. The first fgraph complete exits 2 with the last line \"fgraph: error: T-0001 cannot complete: the commit SHA changes none of the files its brief names\". fgraph amend exits 2 with \"fgraph: error: T-0001 is started: its title, its output and its check are amended in Backlog alone\". The second fgraph complete exits 2 with the same line as the first: the Task cannot be completed, only removed and added again without the word."

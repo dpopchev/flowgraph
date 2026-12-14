@@ -1,5 +1,5 @@
 id = "F-0053"
-state = "backlog"
+state = "started"
 title = "A developer reads how a term moves, the vocabulary as a diagram and the types no term names, from the record and the code"
 description = "The three reads taken from the plan of a stored domain graph the developer pasted on 2026-12-14 and did not adopt (the Decision of that day on Q-0019), each derived from the record, git and the code with nothing stored; agreed by the developer as shown that day (go). Seen on main that day: fgraph flow takes --weeks, --last and --format alone; fgraph graph prints JSON alone and fgraph terms text or JSON; no kind of fgraph shortfall lists a type.\nLeft out: any stored domain node with an id of its own, any index or SQLite projection, a query language or a catalog of metrics, a diagram of the whole graph of the record, and the types of a language other than Python."
 about = [
@@ -8,6 +8,7 @@ about = [
     "graph",
 ]
 created = 2026-12-14 07:57:14+00:00
+started = 2026-12-14 08:06:31+00:00
 criteria = [
     "A developer sees, for one term, the work items completed about it and the commits that changed its files per week, and the open Bugs and the work about it that can start",
     "A developer sees the vocabulary, its terms and their is-a and part-of relations, as a Mermaid diagram that renders",

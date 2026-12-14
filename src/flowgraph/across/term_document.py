@@ -50,7 +50,7 @@ def term_json(shown: TermShown) -> str:
 def terms_json(store: Store, names: Sequence[str] = ()) -> str:
     """The terms of the record as a JSON list by name: name, means, is_a, part_of and side of each.
 
-    The names alone, when given; every term of the record for none. The side is read from the name.
+    The names alone, when given; every term of the record for none. The side is that of the term.
     """
     terms = terms_held(store, names)
     document = [
@@ -59,7 +59,7 @@ def terms_json(store: Store, names: Sequence[str] = ()) -> str:
             "means": term.meaning,
             "name": term.name,
             "part_of": list(term.part_of),
-            "side": term_of(term.name).value,
+            "side": term_of(term.name, term.side).value,
         }
         for term in terms
     ]

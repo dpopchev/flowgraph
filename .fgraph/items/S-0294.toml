@@ -1,0 +1,20 @@
+id = "S-0294"
+state = "backlog"
+title = "A developer reads the model of a term, the types of the code named after it with their bases and fields, from fgraph about TERM"
+description = "The read the decision of Q-0019 asks for, landed at 3029ed74c on the word of the developer of 2026-12-14 (derive), and agreed by the developer that day as shown (go). A developer or an agent who asks what models a domain word reads today only that no module is named after it (fgraph shortfall, term-no-module); with this the answer of fgraph about of a term holds its model. It holds without changing them: the decision of Q-0019 (nothing stored, Python types alone, a relation of two words read as a field); Q-0010#3 (a term is matched to a module or package by the shipped name rule, the modules read as S-0271#1 reads them); F-0050#2 (the role of a type stays in the code); S-0233#6 (the text of fgraph about of a term, as its files are listed); B-0126#3, which governs the view of about. Two points proposed by the coordinator and agreed with the tree, open to the drafter's findings: the read is a part of fgraph about TERM and no new command; a module that does not parse is left out and named on the error stream. Left out: a type whose name matches a term while its module is named after another term (the open point of the probe of Q-0019, four terms of its seeded record), the types of a language other than Python, any stored link, and fgraph graph, which gains no node."
+about = [
+    "term",
+    "model",
+]
+complexity = "medium"
+created = 2026-12-14 07:11:17+00:00
+
+[criterion]
+given = "a repository whose record holds the term order and whose code holds a Python module named after it that defines two types, one a kind of the other"
+when = "the developer runs fgraph about order"
+invariants = [
+    "the answer lists each type the module or package named after the term defines, with its bases and its fields by name and annotation, in the text and in --format json, and the tool about answers the same",
+    "a term no module is named after lists no type, exit 0",
+    "a module that is not valid Python is left out and named on the error stream, exit 0",
+    "the read writes nothing: the record and the work tree are as before",
+]

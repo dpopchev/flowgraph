@@ -83,7 +83,12 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
     complete.add_argument(
         "--commit",
         metavar="SHA",
-        help="the commit that holds its work: needed with the development on, optional with it off",
+        help=(
+            "the commit that holds its work: needed with the development on, optional with it off;"
+            " the red proof takes the files under development.test_paths from the commit given; a"
+            " guard Task that changes no file is completed at a commit that changes no file"
+            " outside the record"
+        ),
     )
     add_decision(complete)
     land = land_command(commands)

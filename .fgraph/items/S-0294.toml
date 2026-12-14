@@ -60,13 +60,15 @@ commit = "f607963c437d0d52728eda7fa1f3210e22e665bd"
 
 [[tasks]]
 id = "T-1680"
-state = "started"
+state = "completed"
 title = "Add the model to the answer of fgraph about of a term -> the text lists model (N) and the JSON holds the key model"
 description = "Changes src/flowgraph/about/links.py, src/flowgraph/about/view.py, src/flowgraph/about/text.py, src/flowgraph/about/document.py, src/flowgraph/mcp/reads.py, tests/about/test_model_text.py (new) and tests/about/test_about_document.py. In src/flowgraph/about/links.py the links of a term gain model, a list of ModelFile, and unread, a list of paths, each with an empty default so every present constructor stands. In src/flowgraph/about/view.py the links of a term are built with read_model of the term and the root of the tree, the root read as fgraph shortfall reads it; the file stands at 229 lines and must stay at or below 250. In src/flowgraph/about/text.py the text of a term gains, after the files section and only for a model that is not empty, the heading \"  model (N)\" with N the count of types, then per type \"    NAME(BASES)  PATH\" and under it per field \"      FIELD: ANNOTATION\"; an empty model prints nothing, so the text of a term with none is unchanged. In src/flowgraph/about/document.py the document of a term gains the key model: a list of {path, types}, each type {name, bases, fields}, each field {name, annotation}; [] for none. In src/flowgraph/mcp/reads.py the description of the tool about names the model of a term. In tests/about/test_about_document.py the list of the keys of a term gains model, the one existing test the draft saw fail. The new tests are seen failing first: the section for one and for two types, a type with no base and no field, no section for an empty model, the JSON shape, [] for none.\nOut of bounds: the warning for a file that is not valid Python is the next Task; the docs are a later Task; a test that pins the description of the tool, if the suite holds one, is reported in the hand-back and not edited."
 check = "uv run pytest -q tests/about/test_model_text.py tests/about/test_about_document.py"
 expected_output = "fgraph about TERM prints, after its files, a section model (N) with one line per type and one per field, only when the model is not empty; its --format json holds the key model, a list that is empty for none; the tool about says so in its description."
 created = 2026-12-14 07:20:25+00:00
 started = 2026-12-14 07:24:20+00:00
+completed = 2026-12-14 07:33:26+00:00
+commit = "0225f6d2e0f685708233ca2256dc08093bce7554"
 
 [[tasks]]
 id = "T-1681"

@@ -1,5 +1,5 @@
 id = "S-0307"
-state = "started"
+state = "completed"
 title = "A developer reads the side of each term from fgraph terms --format json"
 description = "The skeleton of F-0054: the side is read as fgraph reads it today, from the name, and is printed where it is not: the JSON of fgraph terms, which the tool terms of fgraph mcp answers, holds name, means, is_a and part_of alone, so an agent cannot read the side of a term through the tools. Nothing is stored by this Story. Its Tasks are drafted by a drafter before its start."
 parent = "F-0054"
@@ -11,7 +11,9 @@ about = [
 complexity = "low"
 created = 2026-12-14 11:34:30+00:00
 started = 2026-12-14 21:09:10+00:00
+completed = 2026-12-14 21:23:55+00:00
 agent = "haiku-s0307"
+commit = "d860adf04"
 
 [criterion]
 given = "a record holding one term of the project and one term of the process"

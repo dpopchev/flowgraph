@@ -99,13 +99,15 @@ commit = "f5d30d808fd16135480c2d445e16964312e63142"
 
 [[tasks]]
 id = "T-1772"
-state = "started"
+state = "completed"
 title = "Write the move of a term to a side into the reference"
 description = "Changes docs/reference.md alone, near its lines 21-24, 129-144 and 848. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"fgraph amend widget --side process\" -- docs/reference.md"
 expected_output = "docs/reference.md, after its paragraph on the rename of a term, holds the example \"fgraph amend widget --side process\", what it prints, how it is taken back, and each refusal with its line; where it says the side of the JSON of fgraph terms is read from the name alone it says the process for the 22 names and for a term put there, else the project; its line on the tool amend names side."
 created = 2026-12-14 21:29:33+00:00
 started = 2026-12-14 21:39:13+00:00
+completed = 2026-12-14 21:39:37+00:00
+commit = "afdf59e251d10091d2b163d9d9a82205c7649668"
 
 [[tasks]]
 id = "T-1773"

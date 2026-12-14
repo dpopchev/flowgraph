@@ -69,12 +69,13 @@ commit = "af9b4d9c093d38cf9b06ce47642aef384a7407af"
 
 [[tasks]]
 id = "T-1792"
-state = "backlog"
+state = "started"
 title = "Write the rule of a Task title into the reference"
 description = "Changes docs/reference.md alone, near its lines 1185-1186. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. What it says of the title of a Story and the arrow of a check stay as they are. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"an action verb and its work object, with no arrow or target state\" -- docs/reference.md"
 expected_output = "docs/reference.md, where it says what the title of a Task is, says that a Task title is \"an action verb and its work object, with no arrow or target state\", and that --output says what is there once the Task is completed, written once; the old form is gone from it."
 created = 2026-12-14 22:51:46+00:00
+started = 2026-12-14 22:59:53+00:00
 
 [[tasks]]
 id = "T-1793"

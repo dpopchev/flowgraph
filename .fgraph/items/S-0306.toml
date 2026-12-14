@@ -49,13 +49,15 @@ commit = "d44d837154c0138d111a1dff52678efc071e940d"
 
 [[tasks]]
 id = "T-1759"
-state = "started"
+state = "completed"
 title = "Write the amend refusal of a Spike's description into the reference"
 description = "Changes docs/reference.md alone, in its paragraph on fgraph amend and the description, near its line 4864. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q \"amend refuses a Spike's description without\" -- docs/reference.md"
 expected_output = "docs/reference.md, where it says that fgraph amend --description \"\" clears a description, says that \"amend refuses a Spike's description without\" its falsified by: and budget: lines, a blank one included, exit 2, nothing written, with the line fgraph add spike gives."
 created = 2026-12-14 20:51:03+00:00
 started = 2026-12-14 20:54:22+00:00
+completed = 2026-12-14 20:54:51+00:00
+commit = "3077e31662d09af9c56080ed20750f54da153aad"
 
 [[tasks]]
 id = "T-1760"

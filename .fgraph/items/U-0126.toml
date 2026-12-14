@@ -35,3 +35,13 @@ check = "uv run pytest -q tests/functional/test_commit_no_task_gate.py"
 guard = true
 expected_output = "tests/functional/test_commit_no_task_gate.py, run in process with a gate that records its calls, in the worktree of a started work item: fgraph commit S-0001 asks no gate and exits 2 with \"fgraph: error: 'S-0001' is no Task id: it is T- and a number\"; fgraph commit T-9999 asks no gate and exits 2 with \"fgraph: error: no Task T-9999 in the record\"; four tests, one assert each, passing."
 created = 2026-12-14 23:03:09+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Both questions the description of U-0126 left to its drafter are answered, by the draft of haiku-u0126 on 2026-12-15 (main at a020816a7, compared with a clone at 27916d0ea, both fgraph 0.58.0). A work item is marked blocked by fgraph block on the item, run in its worktree; fgraph commit of its Task then exits 2 with \"fgraph: error: T-0001 is not started: fgraph commit commits the work of the Task started\" and the gate is not called, line for line the same at main and at 27916d0ea, so the Then of U-0126 holds today and its Task adds the missing test alone. fgraph block on the Task leaves the item started and gives the same line and no gate, by the branch of no started Task, not the blocked one. The branch of an id that is no Task is reached: fgraph commit S-0001 and fgraph commit T-9999 pass check_commit_gate, which returns, and are refused after it by commit_task, exit 2, no gate; with that return taken out the sample failed with UnboundLocalError, so the branch is tested, not removed. Each new test was seen failing in the sample with its condition broken by hand, and passing with it restored; the full suite with both files: 10003 passed. Control: the same commit on a work item not blocked commits and calls the gate once. docs/reference.md lines 665-669 state the blocked condition and stay true. Not tried by the draft: make check on the new files."
+noted = 2026-12-14 23:03:11+00:00
+about = [
+    "gate",
+    "task",
+    "blocked",
+]

@@ -63,13 +63,15 @@ commit = "82a957b05c80e2de08824812869de386a6110c90"
 
 [[tasks]]
 id = "T-1769"
-state = "started"
+state = "completed"
 title = "Read the stored side of a term in every list of terms"
 description = "Changes src/flowgraph/across/term_item.py (the text of fgraph terms groups by the side of the term, not of its name), src/flowgraph/across/term_document.py (the side of the JSON, landed with S-0307, is that of the term; the draft did not sample this file), src/flowgraph/context/read.py, src/flowgraph/shortfall/terms.py and src/flowgraph/shortfall/document.py (each reads the side of the terms held, not of their names) and tests/functional/test_term_side_read.py (new, run in process through tests/functional/command.py on a record whose term file is written with the key, since no command writes it until a later Task). The cases are written first and seen failing. src/flowgraph/context/read.py is governed by S-0261#1, which this change does not touch. Lines at most 100 characters; a module at most 250 lines.\nOut of bounds: every file under src/flowgraph/term, src/flowgraph/parser and src/flowgraph/mcp, src/flowgraph/across/term_amend.py, the docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_term_side_read.py"
 expected_output = "On a record whose term file of sprint holds side = \"process\": fgraph terms lists sprint under process; fgraph terms --format json gives it \"side\": \"process\"; fgraph context lists it on its line process:; fgraph shortfall leaves it out of term-nothing-is-about and of term-no-module, as it leaves the 22 names out. tests/functional/test_term_side_read.py holds these four cases, passing."
 created = 2026-12-14 21:29:31+00:00
 started = 2026-12-14 21:32:37+00:00
+completed = 2026-12-14 21:33:47+00:00
+commit = "def629fe78ee67285e638e766b31cf7835bbc257"
 
 [[tasks]]
 id = "T-1770"

@@ -98,7 +98,7 @@ def _term(links: TermLinks) -> Part:
 
 
 def _modelled(each: ModelFile) -> Part:
-    """A module of the model of a term: its path and its types with their bases and fields."""
+    """A module of the model of a term: its path and its types, each with its bases and members."""
     return {
         "path": each.path,
         "types": [
@@ -106,6 +106,7 @@ def _modelled(each: ModelFile) -> Part:
                 "name": made.name,
                 "bases": list(made.bases),
                 "fields": [{"name": one.name, "annotation": one.annotation} for one in made.fields],
+                "members": [{"name": one.name, "value": one.value} for one in made.members],
             }
             for made in each.types
         ],

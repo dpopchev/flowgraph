@@ -303,8 +303,20 @@ of its class line as written, its fields the annotated names of its class body
 nothing is stored. The text prints the section only for a model that is not
 empty, one line of a type with its bases and its path and one of each field under
 it; `--format json` holds `model` as a list of `path` and `types`, each type a
-`name`, its `bases` and its `fields`, each field a `name` and an `annotation`,
-`[]` for none. The tool `about` of `fgraph mcp` answers the same JSON.
+`name`, its `bases`, its `fields` and its `members`, each field a `name` and an
+`annotation`, each member a `name` and a `value`, `[]` for none. The tool `about`
+of `fgraph mcp` answers the same JSON.
+
+An Enum lists its members. A class is an Enum when a base is `Enum`, `StrEnum`,
+`IntEnum`, `Flag` or `IntFlag`, written bare or as `enum.X`, or under the name the
+module imports it as from `enum`, or when a base is an Enum of the same module
+above it. Each member is a plain assignment in its body whose name does not start
+with `_`; the text prints it as `NAME = value` under its type, before its fields,
+the value as Python writes a literal (`'high'`), and the name alone when the value
+is no literal, such as `-1` or `auto()`. The JSON holds it as a `name` and a
+`value`, the value null for no literal. Left out: an Enum imported from another
+module, the call form `Enum("Color", ...)`, `import enum as e`, and a metaclass
+keyword.
 
 ```sh
 fgraph about order

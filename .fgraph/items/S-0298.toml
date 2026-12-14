@@ -23,40 +23,52 @@ invariants = [
 
 [[tasks]]
 id = "T-1706"
-state = "backlog"
+state = "completed"
 title = "Write the criterion of S-0298 as a strict xfail test -> tests/functional/test_about_enum.py holds its Given, When and three invariants"
 description = "Changes tests/functional/test_about_enum.py alone, a new file, written as tests/functional/test_about_model.py builds its record and runs the command. The text asserted is the form of the decision of S-0298: each member a line \"NAME = VALUE\" under its type, the value as ast.unparse writes it ('high'). Under the mark the tests are collected and reported xfailed; run them once with --runxfail before the commit and see each fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_about_enum.py"
 guard = true
 expected_output = "The functional test tests/functional/test_about_enum.py, marked pytest.mark.xfail(strict=True) with the reason \"S-0298: the members of an Enum are not listed yet\", that builds a record with the term priority and a module src/shop/priority.py holding class Priority(Enum) with HIGH = \"high\" and LOW = \"low\", class Empty(Enum) with no member and class Ticket with annotated fields, runs fgraph about priority in text and with --format json, and asserts the three invariants: the members of Priority by name and value in the text and under its key members, Ticket with its fields and an empty members, Empty with no member and exit 0."
 created = 2026-12-14 10:50:38+00:00
+started = 2026-12-14 10:51:12+00:00
+completed = 2026-12-14 10:52:06+00:00
+commit = "3aa806fbda64742835d35bb3d9d50dd24f1e82d3"
 
 [[tasks]]
 id = "T-1707"
-state = "backlog"
+state = "completed"
 title = "Add the members of an Enum to the reader of the model -> types_of lists each member of an Enum with the text of its literal value"
 description = "Changes src/flowgraph/about/model.py (45 lines, about 105 after) and tests/about/test_model.py. The reader stays pure: it reads one source and no other file. The new tests: an Enum lists each member by name and the text of its literal value; an Enum with no member lists none; a member whose value is no literal has no value; an Enum is known by a base named as the enum module writes it, bare or as enum.X; an Enum imported under another name is an Enum; a subclass of a local Enum is an Enum; a class that is no Enum has no member; a name starting with an underscore is no member. The default of members keeps every existing constructor of ModelType valid.\nOut of bounds: src/flowgraph/about/text.py, src/flowgraph/about/document.py and every other file."
 check = "uv run pytest -q tests/about/test_model.py"
 expected_output = "src/flowgraph/about/model.py holds the frozen ModelMember (name, value, none when the value is no literal) and ModelType gains members, a tuple of ModelMember empty by default, filled for a class it knows as an Enum by the rules of the open Finding of S-0298; tests/about/test_model.py pins it."
 created = 2026-12-14 10:50:40+00:00
+started = 2026-12-14 10:52:13+00:00
+completed = 2026-12-14 10:54:44+00:00
+commit = "b59f9fd73ff8e80dcf6aa8226e14a4b7f8c94df6"
 
 [[tasks]]
 id = "T-1708"
-state = "backlog"
+state = "completed"
 title = "Show the members of an Enum in the text and the JSON of a term -> fgraph about of a term prints each member under its type and its JSON holds members on each type"
 description = "Changes src/flowgraph/about/text.py, src/flowgraph/about/document.py, tests/about/test_model_text.py, tests/functional/test_about_model.py and tests/functional/test_about_enum.py. The two tests that pin the JSON of the model of S-0294 exactly gain \"members\": [] on each type, and nothing else of them changes: the test of the JSON in tests/about/test_model_text.py and the constant TYPES in tests/functional/test_about_model.py; tests/about/test_model_text.py gains a test that a member prints its name and its value under its Enum. The xfail mark leaves tests/functional/test_about_enum.py in the same commit, and nothing it asserts is weakened. The description of the tool about is not changed, so the ceiling of the tools array does not move. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit.\nOut of bounds: src/flowgraph/about/model.py, done by the Task before; src/flowgraph/mcp/reads.py; src/flowgraph/cli.py; the docs."
 check = "uv run pytest -q --runxfail tests/functional/test_about_enum.py tests/about/test_model_text.py"
 expected_output = "fgraph about of a term prints, under each Enum of its model, one line \"NAME = VALUE\" per member (the name alone for a value that is no literal) before the fields of the type, and its --format json holds the key members, a list of name and value, on every type, empty for none; the text of a term with no Enum is unchanged; tests/functional/test_about_enum.py holds no xfail mark and passes."
 created = 2026-12-14 10:50:41+00:00
+started = 2026-12-14 10:54:52+00:00
+completed = 2026-12-14 11:01:28+00:00
+commit = "08687782ba1903bb743157446d0773ff2deaedc4"
 
 [[tasks]]
 id = "T-1709"
-state = "backlog"
+state = "completed"
 title = "Write the members of an Enum in the docs -> docs/reference.md, docs/domain-model.md and README.md say the model of a term lists them"
 description = "Changes docs/reference.md, docs/domain-model.md and README.md, in plain ASCII, wrapped as the lines around them. The drafter found the passages at docs/reference.md lines 293 to 307, docs/domain-model.md lines 1003 to 1008 (its list of what is left out at line 1007) and README.md lines 52 and 53; read them on the main of the worktree before editing. Say only what the code of the Tasks before does.\nOut of bounds: every file under src and tests."
 check = "git grep -q -F 'NAME = value' -- docs/reference.md"
 expected_output = "docs/reference.md says, after its paragraph on the model of a term, that an Enum lists its members, each as NAME = value, how a class is known as an Enum, and the key members of each type in the JSON; docs/domain-model.md says the same in its passage on the model and drops the members of an Enum from what it leaves out; README.md names the members of an Enum beside the bases and fields of a type."
 created = 2026-12-14 10:50:43+00:00
+started = 2026-12-14 11:01:53+00:00
+completed = 2026-12-14 11:06:46+00:00
+commit = "8395617440e83b964f7dd2d35e5e63dedb9e01a2"
 
 [[knowledge]]
 kind = "decision"

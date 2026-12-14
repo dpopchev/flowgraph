@@ -1001,12 +1001,13 @@ its count and each linked item is one line, its id, its bucket and its title.
   The link is coarse: every file of a work item about two terms is carried by both. Outside
   a git work tree the files are an empty list and about does not refuse.
   A term also lists, under `model (N)`, its model (Q-0019): the types of the modules named
-  after it, each with its bases and fields. It is derived from the code and nothing is
-  stored. It reads Python types alone (`src/flowgraph/about/model.py`), a relation of two
-  words showing as a field. The module is matched by the name rule of `fgraph shortfall`.
-  Left out: the members of an Enum, a field set in a method, a type defined only in the init
-  module of a package, and a type whose name matches a term while its module is named after
-  another. A module that is not valid Python is left out and named on the error stream.
+  after it, each with its bases, its fields and, for an Enum, its members as `NAME = value`.
+  It is derived from the code and nothing is stored. It reads Python types alone
+  (`src/flowgraph/about/model.py`), a relation of two words showing as a field. The module
+  is matched by the name rule of `fgraph shortfall`.
+  Left out: a field set in a method, a type defined only in the init module of a package,
+  and a type whose name matches a term while its module is named after another. A module
+  that is not valid Python is left out and named on the error stream.
 - A text that is no id and no term name, or a term name the record holds no term of,
   is read as the path of a file when it is a file from the directory fgraph runs in.
   A file a later commit deleted is answered the same (S-0080): a text is read as the

@@ -21,3 +21,13 @@ kind = "finding"
 text = "The fix of B-0185 is not decided, for the developer when it is ordered: fgraph sync of a work tree whose Task is blocked merges main and keeps the uncommitted edit (git merge refuses only a file the merge itself changes); or the refusal drops its advice to block the Task and names only committing the Task's work. Today a lane whose last Task's commit is refused can get main's changes only by setting its edit aside outside git, as S-0299 did on 2026-12-14."
 noted = 2026-12-14 12:42:30+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "The two fixes of B-0185#1 compared by drafter haiku-b0185 on 2026-12-15 (main at 0f9fd799a, baseline 10008 passed), the pick still the developer's: no state exists in which blocking lets fgraph sync run, since sync reads the tracked files changed (git diff --name-only HEAD) and never the record; the advice came with B-0070 (c1a60fbdf, 2026-12-05). Reword: one file, src/flowgraph/development/sync.py, 61 to 59 lines, the refusal ending \"-- commit the Task's work, then sync\", one existing test to change (tests/functional/test_sync.py::TestAnUncommittedChange::test_sync_is_refused_naming_the_file), no doc; a lane with an uncommitted edit still gets main only by setting the edit aside. Letting the sync run, sampled without reading the block (the refusal removed for every uncommitted edit): the same file, 61 to 54 lines, two existing tests to change (that one and ::test_the_change_is_still_there), docs/reference.md near its line 3555 to change. What git does then, run with the merge command of sync: main changed another file, exit 0, the edit unchanged; main changed the edited file, in other lines or the same, exit 2, \"Your local changes to the following files would be overwritten by merge\", nothing changed and no merge left; a conflict in a committed file, exit 1, and git merge --abort, which sync runs, keeps the edit. So the expected \"merges main and keeps the uncommitted edit\" holds only where main changed no file the edit has. Letting the sync run for a blocked Task alone needs a read of the record that sync does not make today; it was not sampled. Not tried: the conflict through fgraph, make check on the samples."
+noted = 2026-12-14 23:33:54+00:00
+mark = "open"
+about = [
+    "blocked",
+    "worktree",
+]

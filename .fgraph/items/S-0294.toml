@@ -143,3 +143,16 @@ about = [
 kind = "deviation"
 text = "T-1684 is added to S-0294 after its start, worked before T-1683: it changes src/flowgraph/about/said.py, the output of the closed T-1681, so that about_said reads the links once. Why: make check, run before the commit of T-1683, failed on the functional test of the one git read of fgraph about of a file (B-0139#1), about_said of T-1681 reading the links twice; lane sonnet-s0294 blocked T-1683 waiting on the coordinator, its commit refusing a file its brief does not name. The check, the expected output and the description of T-1683 are unchanged, and so are the Given, the When and the four invariants of S-0294. Not taken: naming the file in the started T-1683, a change of a started Task. Other deviations of the lane, read at its hand-back and kept as built: a type with no base prints as NAME and its path, with no empty parentheses; a module read that holds no type stays in the JSON as its path with an empty list of types, while the text counts types; a file that cannot be decoded is left out and named as one that is not valid Python; the description of the tool about is shortened so the size of the tools array stays under its ceiling, the tests that pin it not edited. The rendering the two functions share is filed as U-0123. Added by the coordinator on 2026-12-14."
 noted = 2026-12-14 07:44:43+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Of the assumptions of S-0294#1, two are closed and four stay open, kept as built until the lack is felt, reviewed by the developer on 2026-12-14 at the close of F-0053 (go). Closed: the members of an Enum not being listed is filed as S-0298; and the two-word clause of Q-0010#3 holds as shipped, read that day by subagent haiku-s0294 in the function normal of the modules of fgraph shortfall (lowercase, a hyphen read as an underscore, one trailing s dropped): for the term purchase-order a module or a folder named purchase_order matches and one named purchaseorder does not, so joined means joined by the underscore and no line is superseded. Still open: the init module of a package is not read, so a type defined only there is missed; a folder named after the term is read whole, at any depth; the tool about answers the JSON alone, so the warning for a module that is not valid Python does not reach it; the root of the tree is read as fgraph shortfall reads it and not from the directory fgraph runs in. Kept without question: the JSON of every term holds the key model, empty for none."
+noted = 2026-12-14 09:04:42+00:00
+mark = "open"
+about = [
+    "model",
+    "term",
+]
+supersedes = [
+    "S-0294#1",
+]

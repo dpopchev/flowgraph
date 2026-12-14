@@ -38,13 +38,14 @@ commit = "9a6da668828b9fad0c4541ab727c1ae01b84852b"
 
 [[tasks]]
 id = "T-1767"
-state = "backlog"
+state = "started"
 title = "Raise the ceiling of the listed tools by the measured sixty characters"
 description = "Changes tests/mcp/tools/test_listed_size.py alone, as the standing line B-0154#2 rules: the ceiling is raised by the measured size, 19584 to 19644, in a Task that changes only that file. The sixty characters are those of the argument side of the tool amend with the description \"project or process\", measured by the draft of sonnet-s0308 on a base of 19578.\nOut of bounds: every tool description, every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/mcp/tools/test_listed_size.py"
 guard = true
 expected_output = "CEILING of tests/mcp/tools/test_listed_size.py is 19644, with a comment line that says \"19644 with the side of the tool amend, S-0308\"; the test passes."
 created = 2026-12-14 21:29:29+00:00
+started = 2026-12-14 21:31:08+00:00
 
 [[tasks]]
 id = "T-1768"

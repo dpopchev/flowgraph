@@ -15,6 +15,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-14 22:03:03+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0184 on 2026-12-15 on main after 7c16487b3 (fgraph 0.58.0), the steps of B-0184 as written in an empty throwaway repository. fgraph shortfall: exit 0, \"item-about-no-term (0) / term-nothing-is-about (0) / standing-line-no-file-no-term (0) / standing-line-path-gone (0) / doc-no-standing-line (0) / term-no-module (0) / package-no-term (0)\", the last line \"package-no-term (0)\" and no line \"  story\". Control, a package src/app/orphan that no term names, added and committed the same way: fgraph shortfall exits 0 and ends \"package-no-term (1) / orphan\", so the kind still lists a package no term names. On the record of flowgraph the kind went from 24 packages to 13 in the worktree of the lane, none of the 11 named after a term of the process among them."
+on = 2026-12-14 22:04:03+00:00
+
 [criterion]
 observed = "fgraph shortfall exits 0 and prints, as its last two lines, \"package-no-term (1)\" and \"  story\". On the record of flowgraph at b0aa36fc1 the kind lists 24 packages, 11 of them named after a term of the process: bug, criterion, development, feature, record, spike, story, task, term, upkeep, work_item."
 expected = "fgraph shortfall exits 0 and prints \"package-no-term (0)\" as its last line, with no line \"  story\" under it: a package a term of the process names is not listed."

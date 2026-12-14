@@ -1,0 +1,21 @@
+id = "S-0306"
+state = "backlog"
+title = "fgraph amend refuses a Spike's description without its falsified by: and budget: lines"
+description = "Found by the draft of haiku-s0299 on 2026-12-14: S-0299 asks the two lines at the add alone; fgraph amend --description writes any description today and a blank one clears it, so both lines can be dropped after the add. Filed as its own Story, as the drafter proposed, rather than widening S-0299."
+about = [
+    "spike",
+]
+complexity = "low"
+created = 2026-12-14 11:33:18+00:00
+depends_on = [
+    "S-0299",
+]
+filed_during = "S-0299"
+
+[criterion]
+given = "a Spike in Backlog whose description holds a line falsified by: and a line budget:"
+when = "the developer runs fgraph amend of that Spike with --description"
+invariants = [
+    "a description lacking either line, or a blank one, is refused, exit 2, with the line of the refusal of fgraph add spike, and the Spike is unchanged",
+    "a description holding both lines is written as today, exit 0",
+]

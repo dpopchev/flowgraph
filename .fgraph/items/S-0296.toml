@@ -85,3 +85,8 @@ about = [
     "term",
     "graph",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "Deviations of lane haiku-s0296 from the drafted descriptions, read by the coordinator at its hand-back of 2026-12-14 and kept as built: (T-1691) the strict xfail mark is on each of the four tests and not on the module; (T-1692) the module of the diagram holds one small private helper for the sort key; (T-1694) the help line of --format listed its formats by name and not from the enum, so the parser module was edited to name mermaid, as its Task says. Corrected by the coordinator: the hand-back said the diagram of the whole vocabulary of flowgraph holds 96 nodes; counted in the worktree of S-0296 before the landing, it holds 60 node lines with 60 distinct ids and 52 edge lines. One run of make check by the lane sent its output to a stray file under the system temporary folder by mistake; the lane removed the file and ran the gate again, 9715 passed."
+noted = 2026-12-14 08:47:31+00:00

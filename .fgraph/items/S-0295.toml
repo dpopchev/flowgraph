@@ -17,6 +17,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-14 08:26:41+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "verified: at 9a270a435 on main (checkout head a8391e458, fgraph 0.57.0), by runner sonnet-s0295 on 2026-12-14 in a throwaway repository of its own with the term shipment, one completed Story about it whose commit changed a file, a Bug and a Story about it. Invariant 1: fgraph flow --about shipment --weeks 3 exit 0, \"term shipment, last 3 weeks\", \"this week  completed 1  commits 1\", then two weeks of 0 and 0; --format json exit 0 with completed {weeks [1,0,0]} and commits {weeks [1,0,0]}. Invariant 2, first run INCONCLUSIVE: the Story of the Backlog held no Task and could not start, so the Bug alone was listed under open Bugs and under can start, as fgraph status said; run again once on the word of the coordinator with the Given built (a Task added to S-0002, B-0001 given a Task and started): \"open Bugs (1)\" B-0001 and \"can start (1)\" S-0002, in the text and in the JSON; fgraph status --format json on that record, read by the coordinator, answered can_start [\"S-0002\"] and next_to_start S-0002, the text of status printing no can start line in that state. Invariant 3: fgraph flow --about nope exit 2, \"fgraph: error: --about 'nope' is no term of the record\". Invariant 4: fgraph flow and fgraph flow --format json printed byte-identical text and JSON (cmp) with the fgraph of main and with a plain clone at the first parent of the merge, 8c33ef6f1, on the same record. One run per invariant, the second invariant twice as said."
+on = 2026-12-14 08:29:43+00:00
+
 [criterion]
 given = "a record with a term, completed work items about it whose commits changed files, an open Bug about it and a Story about it in the Backlog that can start"
 when = "the developer runs fgraph flow --about TERM"

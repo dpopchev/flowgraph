@@ -22,13 +22,15 @@ invariants = [
 
 [[tasks]]
 id = "T-1720"
-state = "started"
+state = "completed"
 title = "Write the marker of a passing make check in mk/aggregates.mk -> a passing check leaves the digest the commit hook reads"
 description = "Changes mk/aggregates.mk (the line of the template of ~/.claude, skills/bootstrap-project/assets/mk/aggregates.mk line 12, copied as it is after the log line of the recipe of check) and tests/development/gate/test_check_marker.py (new, marked edge): in a throwaway git repository whose commits take their identity from GIT_AUTHOR_NAME, GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME and GIT_COMMITTER_EMAIL, it copies the Makefile, mk/logging.mk, mk/help.mk, mk/environment.mk and mk/aggregates.mk with one fake layer that adds a check, runs make check, and asserts the marker equals the digest computed by the same git commands; then changes a tracked file and asserts it no longer matches. The tests may run make and git, never fgraph as a process (U-0091#2). Write the test first and see the check fail on the missing marker before the line is added.\nOut of bounds: every other file under mk, the Makefile, src, pyproject.toml, the docs, and everything under ~/.claude."
 check = "uv run pytest -q tests/development/gate/test_check_marker.py"
 expected_output = "A passing make check leaves at git rev-parse --git-path check-passed the sha256 of the raw bytes of git diff HEAD then git status --porcelain, as lowercase hex and one newline, and a tracked file changed after it no longer matches; tests/development/gate/test_check_marker.py holds the two tests that show it, and passes."
 created = 2026-12-14 12:28:42+00:00
 started = 2026-12-14 12:29:22+00:00
+completed = 2026-12-14 12:31:01+00:00
+commit = "05f556ae27e66a6f074500528494eb516a6a1ddc"
 
 [[tasks]]
 id = "T-1721"
